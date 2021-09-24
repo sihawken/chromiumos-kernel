@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d2dac6_96d20476",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-09-24T10:38:45Z",
+      "side": 1,
+      "message": "I don\u0027t actually have any Veyron devices to test this on, and using earlyprintk or earlycon requires the AP firmware to have set up the pinmuxes correctly.\n\nMy goal is to switch the `build_kernel_image.sh` script to using earlycon for ARM (ARM64 kernels are grouped under ARM), and this seems to be the last active ARM platform that doesn\u0027t have the stdout-path property for earlycon.\n\nFor ARM64 platforms, if they didn\u0027t have the property, they wouldn\u0027t have worked either way, as ARM64 doesn\u0027t support earlyprintk.",
+      "revId": "ee7345c081a86889f8e4a347aee34765f6305165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
