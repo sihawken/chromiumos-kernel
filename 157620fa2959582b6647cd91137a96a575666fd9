@@ -16,6 +16,24 @@
       "message": "From a pick perspective the stack looks good to me. Thanks for picking these! Please make sure things are still working when you mark the stack Verified+1, especially servo v4. ",
       "revId": "157620fa2959582b6647cd91137a96a575666fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d466fb_9af80b70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318427
+      },
+      "writtenOn": "2021-09-24T06:34:54Z",
+      "side": 1,
+      "message": "RTL8153-DD and servo v4 works fine after applying these CLs.",
+      "parentUuid": "9a9f1674_2d1b91fa",
+      "revId": "157620fa2959582b6647cd91137a96a575666fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
