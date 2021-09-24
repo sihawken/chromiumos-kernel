@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9451d689_2592b3da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2021-09-24T21:56:57Z",
+      "side": 1,
+      "message": "Performed merge and diffed output and got the same result.\n\nLooking at the matfunc results, core drop looks good. Do we know if we\u0027re enforcing strict p/f criteria on the perf results?\n\nIf so, treat +2 as -1, but if not, this patch gets a +2.",
+      "revId": "45b1b3b5d7b6e0e3d11a483bccaa0c3ecf73c666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
