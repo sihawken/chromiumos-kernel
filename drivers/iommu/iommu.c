@@ -2763,6 +2763,17 @@ bool iommu_dev_feature_enabled(struct device *dev, enum iommu_dev_features feat)
 }
 EXPORT_SYMBOL_GPL(iommu_dev_feature_enabled);
 
+bool iommu_dev_has_pi_support(struct device *dev)
+{
+	const struct iommu_ops *ops = dev->bus->iommu_ops;
+
+	if (ops && ops->dev_has_pi_support)
+		return ops->dev_has_pi_support(dev);
+
+	return false;
+}
+EXPORT_SYMBOL_GPL(iommu_dev_has_pi_support);
+
 /*
  * Aux-domain specific attach/detach.
  *

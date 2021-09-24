@@ -19,6 +19,7 @@
 #include <linux/vfio.h>
 #include <linux/wait.h>
 #include <linux/slab.h>
+#include <linux/iommu.h>
 
 #include "vfio_pci_private.h"
 
@@ -347,6 +348,11 @@ static int vfio_msi_set_vector_signal(struct vfio_pci_device *vdev,
 		kfree(vdev->ctx[vector].name);
 		eventfd_ctx_put(trigger);
 		return ret;
+	}
+
+	if (!iommu_dev_has_pi_support(&pdev->dev)) {
+		vdev->ctx[vector].trigger = trigger;
+		return 0;
 	}
 
 	vdev->ctx[vector].producer.token = trigger;

@@ -5881,6 +5881,18 @@ intel_iommu_dev_feat_enabled(struct device *dev, enum iommu_dev_features feat)
 	return false;
 }
 
+static bool
+intel_iommu_dev_has_pi_support(struct device *dev)
+{
+	struct intel_iommu *iommu;
+
+	iommu = device_to_iommu(dev, NULL, NULL);
+	if (!iommu)
+		return false;
+
+	return cap_pi_support(iommu->cap);
+}
+
 static int
 intel_iommu_aux_get_pasid(struct iommu_domain *domain, struct device *dev)
 {
@@ -5935,6 +5947,7 @@ const struct iommu_ops intel_iommu_ops = {
 	.dev_feat_enabled	= intel_iommu_dev_feat_enabled,
 	.dev_enable_feat	= intel_iommu_dev_enable_feat,
 	.dev_disable_feat	= intel_iommu_dev_disable_feat,
+	.dev_has_pi_support	= intel_iommu_dev_has_pi_support,
 	.is_attach_deferred	= intel_iommu_is_attach_deferred,
 	.def_domain_type	= device_def_domain_type,
 	.pgsize_bitmap		= INTEL_IOMMU_PGSIZES,
