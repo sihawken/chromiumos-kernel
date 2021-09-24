@@ -10312,6 +10312,24 @@ bool kvm_arch_has_assigned_device(struct kvm *kvm)
 }
 EXPORT_SYMBOL_GPL(kvm_arch_has_assigned_device);
 
+void kvm_arch_start_irq_bypass(struct kvm *kvm)
+{
+	atomic_inc(&kvm->arch.irq_bypass_device_count);
+}
+EXPORT_SYMBOL_GPL(kvm_arch_start_irq_bypass);
+
+void kvm_arch_end_irq_bypass(struct kvm *kvm)
+{
+	atomic_dec(&kvm->arch.irq_bypass_device_count);
+}
+EXPORT_SYMBOL_GPL(kvm_arch_end_irq_bypass);
+
+bool kvm_arch_has_irq_bypass_device(struct kvm *kvm)
+{
+	return atomic_read(&kvm->arch.irq_bypass_device_count);
+}
+EXPORT_SYMBOL_GPL(kvm_arch_has_irq_bypass_device);
+
 void kvm_arch_register_noncoherent_dma(struct kvm *kvm)
 {
 	atomic_inc(&kvm->arch.noncoherent_dma_count);
@@ -10342,7 +10360,7 @@ int kvm_arch_irq_bypass_add_producer(struct irq_bypass_consumer *cons,
 		container_of(cons, struct kvm_kernel_irqfd, consumer);
 
 	irqfd->producer = prod;
-
+	kvm_arch_start_irq_bypass(irqfd->kvm);
 	return kvm_x86_ops->update_pi_irte(irqfd->kvm,
 					   prod->irq, irqfd->gsi, 1);
 }
@@ -10367,6 +10385,8 @@ void kvm_arch_irq_bypass_del_producer(struct irq_bypass_consumer *cons,
 	if (ret)
 		printk(KERN_INFO "irq bypass consumer (token %p) unregistration"
 		       " fails: %d\n", irqfd->consumer.token, ret);
+
+	kvm_arch_end_irq_bypass(irqfd->kvm);
 }
 
 int kvm_arch_update_irqfd_routing(struct kvm *kvm, unsigned int host_irq,

@@ -1382,8 +1382,7 @@ static void vmx_vcpu_pi_put(struct kvm_vcpu *vcpu)
 {
 	struct pi_desc *pi_desc = vcpu_to_pi_desc(vcpu);
 
-	if (!kvm_arch_has_assigned_device(vcpu->kvm) ||
-		!irq_remapping_cap(IRQ_POSTING_CAP)  ||
+	if (!kvm_arch_has_irq_bypass_device(vcpu->kvm) ||
 		!kvm_vcpu_apicv_active(vcpu))
 		return;
 
@@ -7380,8 +7379,7 @@ static int pi_pre_block(struct kvm_vcpu *vcpu)
 	struct pi_desc old, new;
 	struct pi_desc *pi_desc = vcpu_to_pi_desc(vcpu);
 
-	if (!kvm_arch_has_assigned_device(vcpu->kvm) ||
-		!irq_remapping_cap(IRQ_POSTING_CAP)  ||
+	if (!kvm_arch_has_irq_bypass_device(vcpu->kvm) ||
 		!kvm_vcpu_apicv_active(vcpu))
 		return 0;
 
@@ -7480,8 +7478,7 @@ static int vmx_update_pi_irte(struct kvm *kvm, unsigned int host_irq,
 	struct vcpu_data vcpu_info;
 	int idx, ret = 0;
 
-	if (!kvm_arch_has_assigned_device(kvm) ||
-		!irq_remapping_cap(IRQ_POSTING_CAP) ||
+	if (!kvm_arch_has_irq_bypass_device(kvm) ||
 		!kvm_vcpu_apicv_active(kvm->vcpus[0]))
 		return 0;
 
