@@ -16,6 +16,24 @@
       "message": "Is the plan to submit first as CHROMIUM patch?",
       "revId": "60ce830bdbb2c439564de2942403744928320baa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af3df4cc_80a27d69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2021-09-24T04:22:47Z",
+      "side": 1,
+      "message": "Yep, the plan is to submit this as a CHROMIUM first while we work on the refactoring as Luiz suggested.",
+      "parentUuid": "59589a2b_2fe12f20",
+      "revId": "60ce830bdbb2c439564de2942403744928320baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
