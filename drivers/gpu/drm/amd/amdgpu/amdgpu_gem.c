@@ -249,13 +249,15 @@ out_unlock:
 static int amdgpu_gem_object_mmap(struct drm_gem_object *obj, struct vm_area_struct *vma)
 {
 	struct amdgpu_bo *bo = gem_to_amdgpu_bo(obj);
+	struct amdgpu_device *adev = amdgpu_ttm_adev(bo->tbo.bdev);
 
 	if (amdgpu_ttm_tt_get_usermm(bo->tbo.ttm))
 		return -EPERM;
 	if (bo->flags & AMDGPU_GEM_CREATE_NO_CPU_ACCESS)
 		return -EPERM;
 
-	return drm_gem_ttm_mmap(obj, vma);
+	//return drm_gem_ttm_mmap(obj, vma);
+	return ttm_bo_mmap(vma->vm_file, vma, &adev->mman.bdev);
 }
 
 static const struct drm_gem_object_funcs amdgpu_gem_object_funcs = {
