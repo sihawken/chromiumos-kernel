@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74af0aee_b4d652aa",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar-r3.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-24T17:04:32Z",
+      "side": 1,
+      "message": "This will need the sn65dsi86 include? Same with older revs. ...and remove from the dtsi.",
+      "revId": "b25d8ce1fed95ccafb75978e9142a5fab8593f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
