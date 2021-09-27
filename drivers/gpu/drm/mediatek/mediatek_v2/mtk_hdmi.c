@@ -53,7 +53,7 @@ static const char * const mtk_hdmi_clk_names[MTK_HDMI_CLK_COUNT] = {
 //can.zeng todo verify
 struct mtk_hdmi *global_mtk_hdmi;
 
-unsigned char mtk_hdmi_log = 1;
+unsigned char mtk_hdmi_log = 0;
 
 #define HDMI_LOG(fmt, arg...) \
 	do {	if (mtk_hdmi_log) { \
