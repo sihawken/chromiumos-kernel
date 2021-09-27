@@ -1387,10 +1387,12 @@ mtk_cam_video_register_device(struct mtk_cam_dev *cam,
 
 	/* Initialize vbq */
 	vbq->type = node->desc.buf_type;
-	if (vbq->type == V4L2_BUF_TYPE_META_OUTPUT)
+	if (vbq->type == V4L2_BUF_TYPE_META_OUTPUT) {
 		vbq->io_modes = VB2_MMAP;
-	else
+		vbq->allow_cache_hints = 1;
+	} else {
 		vbq->io_modes = VB2_MMAP | VB2_DMABUF;
+	}
 
 	if (node->desc.smem_alloc) {
 		vbq->bidirectional = 1;

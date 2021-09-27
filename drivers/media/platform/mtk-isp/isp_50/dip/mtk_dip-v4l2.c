@@ -928,6 +928,7 @@ static int mtk_dip_video_device_v4l2_register(struct mtk_dip_pipe *pipe,
 	vbq->min_buffers_needed = 0;
 	vbq->drv_priv = pipe;
 	vbq->lock = &node->dev_q.lock;
+	vbq->allow_cache_hints = 1;
 
 	ret = vb2_queue_init(vbq);
 	if (ret) {
