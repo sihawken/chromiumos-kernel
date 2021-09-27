@@ -16,6 +16,24 @@
       "message": "wrong bug id ???",
       "revId": "aa72257f74a03f0fab369d0bd66b0b3157ad0547",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06334663_e4ca0c99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-09-27T00:16:16Z",
+      "side": 1,
+      "message": "Sorry, this is a leak from another experimental job with a sandbox issue id.",
+      "parentUuid": "023bdc0e_1a4e157d",
+      "revId": "aa72257f74a03f0fab369d0bd66b0b3157ad0547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
