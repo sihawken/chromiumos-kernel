@@ -715,7 +715,7 @@ static int dcc_enable(struct dcc_drvdata *drvdata)
 		drvdata->enable[list] = true;
 
 		/* 5. Configure trigger */
-		dcc_writel(drvdata, BIT(9), DCC_LL_CFG(list));
+		dcc_secure_writel(drvdata, BIT(9), DCC_LL_CFG(list));
 	}
 
 err:
