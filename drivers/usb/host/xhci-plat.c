@@ -349,7 +349,7 @@ static int xhci_plat_probe(struct platform_device *pdev)
 			goto disable_usb_phy;
 	}
 
-	if ((xhci->quirks & XHCI_SKIP_PHY_INIT) || (priv && (priv->quirks & XHCI_SKIP_PHY_INIT)))
+//	if ((xhci->quirks & XHCI_SKIP_PHY_INIT) || (priv && (priv->quirks & XHCI_SKIP_PHY_INIT)))
 		hcd->skip_phy_initialization = 1;
 
 	if (priv && (priv->quirks & XHCI_SG_TRB_CACHE_SIZE_QUIRK))
@@ -456,7 +456,7 @@ static void xhci_dwc3_suspend_quirk(struct usb_hcd *hcd)
 				ss_phy_mode |= PHY_MODE_USB_HOST_SS;
 		}
 	}
-	phy_set_mode(dwc->usb2_generic_phy, dwc->hs_phy_mode);
+	//phy_set_mode(dwc->usb2_generic_phy, dwc->hs_phy_mode);
 	phy_set_mode(dwc->usb3_generic_phy, ss_phy_mode);
 
 	if (usb_wakeup_enabled_descendants(hcd->self.root_hub))
@@ -515,6 +515,9 @@ static int __maybe_unused xhci_plat_runtime_suspend(struct device *dev)
 	ret = xhci_priv_suspend_quirk(hcd);
 	if (ret)
 		return ret;
+
+	if (of_device_is_compatible(dev->parent->of_node, "snps,dwc3"))
+		xhci_dwc3_suspend_quirk(hcd);
 
 	return xhci_suspend(xhci, true);
 }
