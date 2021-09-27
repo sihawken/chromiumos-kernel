@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e8ee55_1b22dd51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-09-27T06:58:08Z",
+      "side": 1,
+      "message": "Makes less sense to BACKPORT them.  Could you cherry-pick more MT8192 patches to make them apply smoothly?",
+      "revId": "36771c4476930d5e075fe3ab86987f9386f7ec69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
