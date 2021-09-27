@@ -694,7 +694,7 @@ void mdp_set_scenario(struct img_ipi_frameparam *param,
 	u32 width = frame->format.fmt.pix_mp.width;
 	u32 height = frame->format.fmt.pix_mp.height;
 
-	if((width * height) >= (1920 * 1080))
+	if((width * height) >= (2560 * 1440))
 	{
 		param->type = MDP_STREAM_TYPE_DUAL_BITBLT;
 	}
