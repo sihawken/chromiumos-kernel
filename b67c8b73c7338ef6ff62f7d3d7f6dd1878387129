@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcc74c8c_27197733",
+        "filename": "include/uapi/linux/videodev2.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1453317
+      },
+      "writtenOn": "2021-09-28T14:18:24Z",
+      "side": 1,
+      "message": "should we upload a diff patch in sys-kernel/linux-headers/files/ and apply the diff patch in sys-kernel/linux-headers/linux-headers-4.14.ebuild ??",
+      "revId": "b67c8b73c7338ef6ff62f7d3d7f6dd1878387129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
