@@ -104,6 +104,24 @@
       "parentUuid": "d4814ac6_a23ea37d",
       "revId": "dca3e1a40a68be73b6673faacaaf44037cefc541",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84baa5d0_f5e138fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-09-28T09:39:30Z",
+      "side": 1,
+      "message": "Can you also try with: sudo \u0027--user\u003d#603\u0027 cros_camera_test \u0027--gtest_filter\u003dCamera3FrameTest/*\u0027 --3a_timeout_multiplier\u003d2 --camera_hal_path\u003d/usr/lib/camera_hal/rockchip-isp1.so",
+      "parentUuid": "d4814ac6_a23ea37d",
+      "revId": "dca3e1a40a68be73b6673faacaaf44037cefc541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
