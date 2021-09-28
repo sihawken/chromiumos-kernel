@@ -2115,10 +2115,27 @@ static void mtk_dp_bridge_enable(struct drm_bridge *bridge)
 	}
 }
 
+static enum drm_mode_status
+mtk_dp_bridge_mode_valid(struct drm_bridge *bridge,
+			  const struct drm_display_info *info,
+			  const struct drm_display_mode *mode)
+{
+	struct mtk_dp *mtk_dp = dp_from_bridge(bridge);
+	u32 rx_linkrate;
+
+	rx_linkrate = (u32)mtk_dp->training_info.ubLinkRate * 270000;
+
+	if (rx_linkrate * mtk_dp->training_info.ubLinkLaneCount < mode->clock * 24 / 8)
+		return MODE_CLOCK_HIGH;
+
+	return MODE_OK;
+}
+
 static const struct drm_bridge_funcs mtk_dp_bridge_funcs = {
 	.detach = mtk_dp_bridge_detach,
 	.attach = mtk_dp_bridge_attach,
 	.mode_fixup = mtk_dp_bridge_mode_fixup,
+	.mode_valid = mtk_dp_bridge_mode_valid,
 	.disable = mtk_dp_bridge_disable,
 	.post_disable = mtk_dp_bridge_post_disable,
 	.mode_set = mtk_dp_bridge_mode_set,
