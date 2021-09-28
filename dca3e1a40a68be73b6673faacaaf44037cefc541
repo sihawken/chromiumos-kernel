@@ -68,6 +68,24 @@
       "message": "@Dafna, is there any effort to upstream this change? I cannot remember what we resolved about it.",
       "revId": "dca3e1a40a68be73b6673faacaaf44037cefc541",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4814ac6_a23ea37d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-09-28T05:13:21Z",
+      "side": 1,
+      "message": "I just tested my device without this change, but with the data offset hack (otherwise the image is bad), and it seems to work fine.\n\nAlso this change results in kernel panics when combined with the recent videobuf2 changes from b/167319762 (https://lore.kernel.org/all/20210909112430.61243-1-senozhatsky@chromium.org/). The follow-up fix (https://lore.kernel.org/linux-media/20210928034634.333785-1-senozhatsky@chromium.org/) did not fix things for this change.",
+      "parentUuid": "bf70448c_75d80759",
+      "revId": "dca3e1a40a68be73b6673faacaaf44037cefc541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
