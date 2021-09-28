@@ -122,6 +122,24 @@
       "parentUuid": "d4814ac6_a23ea37d",
       "revId": "dca3e1a40a68be73b6673faacaaf44037cefc541",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1626b83_03269de2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-09-28T10:15:43Z",
+      "side": 1,
+      "message": "BUILD_ID\u003d14179.0.0\n\nFor `min_buffers_needed\u003d0`:\n```\n[\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d] 466 tests from 12 test suites ran. (145233 ms total)\n[  PASSED  ] 462 tests.\n[  SKIPPED ] 4 tests, listed below:\n[  SKIPPED ] Camera3FrameTest/Camera3PortraitModeTest.BasicOperation/0\n[  SKIPPED ] Camera3FrameTest/Camera3PortraitModeTest.BasicOperation/1\n[  SKIPPED ] Camera3FrameTest/Camera3PortraitModeTest.NoFace/0\n[  SKIPPED ] Camera3FrameTest/Camera3PortraitModeTest.NoFace/1\n```\nthough there are loads of warnings and errors.\n\nFor `min_buffers_needed\u003e0`:\n```\n204 FAILED TESTS\n```\n\nI\u0027ll attach the full logs on b:197575417.",
+      "parentUuid": "84baa5d0_f5e138fd",
+      "revId": "dca3e1a40a68be73b6673faacaaf44037cefc541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
