@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5853591f_1151035b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-09-28T20:15:29Z",
+      "side": 1,
+      "message": "you need an empty line after TEST, otherwise CQ bots will reject it, please update the other CLs as well.",
+      "revId": "bdf7274e117e810d415ffeb27b9a62c3c1cf8215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
