@@ -86,6 +86,24 @@
       "parentUuid": "bf70448c_75d80759",
       "revId": "dca3e1a40a68be73b6673faacaaf44037cefc541",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71d2f4d0_580c254a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-09-28T08:36:24Z",
+      "side": 1,
+      "message": "Turns out the fix did fix things. I was testing a stale kernel. Not sure if emerge or update_kernel.sh is to blame.\n\nIf `min_buffers_needed` isn\u0027t set to 0, it seems cros-camera will crash once after boot, but then recover. The camera is usable after this.\n```\n[  413.264180] init: cros-camera main process (4199) terminated with status 104\n[  413.272682] init: cros-camera main process ended, respawning\n```",
+      "parentUuid": "d4814ac6_a23ea37d",
+      "revId": "dca3e1a40a68be73b6673faacaaf44037cefc541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
