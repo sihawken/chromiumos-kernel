@@ -16,6 +16,24 @@
       "message": "This will need the sn65dsi86 include? Same with older revs. ...and remove from the dtsi.",
       "revId": "b25d8ce1fed95ccafb75978e9142a5fab8593f98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b153a1e4_1b7fb536",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar-r3.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-09-29T00:58:02Z",
+      "side": 1,
+      "message": "Let\u0027s merge into the discussion here: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3172029/7..8/arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts#b12",
+      "parentUuid": "74af0aee_b4d652aa",
+      "revId": "b25d8ce1fed95ccafb75978e9142a5fab8593f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
