@@ -139,6 +139,28 @@ void debugfs_file_put(struct dentry *dentry)
 EXPORT_SYMBOL_GPL(debugfs_file_put);
 
 /*
+ * The crash.KernelWarning tast needs access to the debugfs in order to trigger
+ * a crash.
+ */
+static int is_file_provoke_crash_direct(struct file *filp)
+{
+	char *buf = kmalloc(PATH_MAX, GFP_KERNEL);
+	char *path = NULL;
+	int ret = 0;
+
+	if (!buf)
+		return 0;
+
+	path = dentry_path(filp->f_path.dentry, buf, PATH_MAX);
+	if (!IS_ERR(path) && strcmp(path, "/provoke-crash/DIRECT") == 0)
+		ret = 1;
+
+	kfree(buf);
+
+	return ret;
+}
+
+/*
  * Only permit access to world-readable files when the kernel is locked down.
  * We also need to exclude any file that has ways to write or alter it as root
  * can bypass the permissions check.
@@ -152,6 +174,13 @@ static int debugfs_locked_down(struct inode *inode,
 	    !real_fops->unlocked_ioctl &&
 	    !real_fops->compat_ioctl &&
 	    !real_fops->mmap)
+		return 0;
+
+	/* b/193010812: Allow access to the provoke-crash/DIRECT file even
+	 * when the system is locked-down. This file is used by the
+	 * crash.KernelWarning tast.
+	 */
+	if (is_file_provoke_crash_direct(filp))
 		return 0;
 
 	if (security_locked_down(LOCKDOWN_DEBUGFS))
