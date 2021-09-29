@@ -92,6 +92,30 @@
       },
       "revId": "d402e329212e7bce899e9bb7dcf8853da98d07bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b390bf9_23800769",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-29T14:56:46Z",
+      "side": 1,
+      "message": "Hrm, let\u0027s see. I guess the problem is that you can\u0027t do:\n\n```\n\u0026panel {\n  compatible \u003d \"blah\";\n};\n```\n\nUntil _after_ a panel node has been defined, right? So can we just change the order so that the panel include file goes first? AKA something like this in a lazor dts file:\n\n```\n#include \"sc7180-trogdor-parade-ps8640.dtsi\"\n#include \"sc7180-trogdor-lazor.dtsi\"\n```\n\nThe only problem I think you\u0027ll run into is that `edp_brij_i2c` won\u0027t be defined for the bridge chip dtsi file, but I don\u0027t think that\u0027s a big stumbling block. Just move it so that the bridge chip dtsi files each define it. It would even be fine to totally move the definition of `edp_brij_i2c` out of trogdor.dtsi (yes, you duplicate the status\u003dokay and speed in the two bridge chip dtsi files, but I think that\u0027s fine). ...and actually then you could get rid of the references to this i2c bus in mrbland and wormdingler.",
+      "parentUuid": "483c8d7c_eacf182c",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "d402e329212e7bce899e9bb7dcf8853da98d07bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
