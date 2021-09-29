@@ -46,35 +46,6 @@ static struct of_device_id mtk_vdec_drv_ids[] = {
 	{},
 };
 
-static inline int mtk_vdec_compare_of(struct device *dev, void *data)
-{
-	return dev->of_node == data;
-}
-
-static inline void mtk_vdec_release_of(struct device *dev, void *data)
-{
-	of_node_put(data);
-}
-
-static inline int mtk_vdec_bind(struct device *dev)
-{
-	struct mtk_vcodec_dev *data = dev_get_drvdata(dev);
-
-	return component_bind_all(dev, data);
-}
-
-static inline void mtk_vdec_unbind(struct device *dev)
-{
-	struct mtk_vcodec_dev *data = dev_get_drvdata(dev);
-
-	component_unbind_all(dev, data);
-}
-
-static const struct component_master_ops mtk_vdec_ops = {
-	.bind = mtk_vdec_bind,
-	.unbind = mtk_vdec_unbind,
-};
-
 /* Wake up context wait_queue */
 static void wake_up_ctx(struct mtk_vcodec_ctx *ctx)
 {
@@ -94,20 +65,19 @@ static int mtk_vcodec_get_hw_count(struct mtk_vcodec_dev *dev)
 		return 0;
 }
 
-static struct component_match *mtk_vcodec_match_add(
-	struct mtk_vcodec_dev *vdec_dev)
+static int mtk_vcodec_match_add(struct mtk_vcodec_ctx *ctx)
 {
+	struct mtk_vcodec_dev *vdec_dev = ctx->dev;
 	struct platform_device *pdev = vdec_dev->plat_dev;
-	struct component_match *match = NULL;
+	struct device_node *comp_node;
+	enum mtk_vdec_hw_id comp_idx;
+	const struct of_device_id *of_id;
 	int i;
 
 	for (i = 0; i < ARRAY_SIZE(mtk_vdec_drv_ids); i++) {
-		struct device_node *comp_node;
-		enum mtk_vdec_hw_id comp_idx;
-		const struct of_device_id *of_id;
-
+		of_id = &mtk_vdec_drv_ids[i];
 		comp_node = of_find_compatible_node(NULL, NULL,
-			mtk_vdec_drv_ids[i].compatible);
+			of_id->compatible);
 		if (!comp_node)
 			continue;
 
@@ -117,22 +87,18 @@ static struct component_match *mtk_vcodec_match_add(
 			continue;
 		}
 
-		of_id = of_match_node(mtk_vdec_drv_ids, comp_node);
-		if (!of_id) {
-			dev_err(&pdev->dev, "Failed to get match node\n");
-			return ERR_PTR(-EINVAL);
-		}
-
 		comp_idx = (enum mtk_vdec_hw_id)of_id->data;
-		mtk_v4l2_debug(4, "Get component:hw_id(%d),vdec_dev(0x%p),comp_node(0x%p)\n",
+		mtk_v4l2_debug(0, "Get component:hw_id(%d),vdec_dev(0x%p),comp_node(0x%p)\n",
 			comp_idx, vdec_dev, comp_node);
 		vdec_dev->component_node[comp_idx] = comp_node;
 
-		component_match_add_release(&pdev->dev, &match, mtk_vdec_release_of,
-			mtk_vdec_compare_of, comp_node);
+		if(!test_bit(comp_idx, vdec_dev->hardware_bitmap)) {
+			dev_err(&pdev->dev, "hardware comp_idx[%d] is not ready.\n", comp_idx);
+			return -EINVAL;
+		}
 	}
 
-	return match;
+	return 0;
 }
 
 static irqreturn_t mtk_vcodec_dec_irq_handler(int irq, void *priv)
@@ -198,24 +164,6 @@ static int mtk_vcodec_get_reg_bases(struct mtk_vcodec_dev *dev)
 	}
 
 	return ret;
-}
-
-static int mtk_vcodec_init_master(struct mtk_vcodec_dev *dev)
-{
-	struct platform_device *pdev = dev->plat_dev;
-	struct component_match *match;
-	int ret = 0;
-
-	match = mtk_vcodec_match_add(dev);
-	if (IS_ERR_OR_NULL(match))
-		return -EINVAL;
-
-	platform_set_drvdata(pdev, dev);
-	ret = component_master_add_with_match(&pdev->dev, &mtk_vdec_ops, match);
-	if (ret < 0)
-		return ret;
-
-	return 0;
 }
 
 static int mtk_vcodec_init_dec_params(struct mtk_vcodec_dev *dev)
@@ -330,6 +278,7 @@ static int fops_vcodec_open(struct file *file)
 	list_add(&ctx->list, &dev->ctx_list);
 
 	mutex_unlock(&dev->dev_mutex);
+	ret = mtk_vcodec_match_add(ctx);
 	mtk_v4l2_debug(0, "%s decoder [%d]", dev_name(&dev->plat_dev->dev),
 			ctx->id);
 	return ret;
@@ -436,6 +385,7 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 			"mtk-%s", "core");
 		dev->num_core = 0;
 	}
+	platform_set_drvdata(pdev, dev);
 
 	if (of_get_property(pdev->dev.of_node, "dma-ranges", NULL))
 		dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(34));
@@ -492,6 +442,12 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 		goto err_event_workq;
 	}
 
+	ret = of_platform_populate(pdev->dev.of_node, NULL, NULL, &pdev->dev);
+	if (ret) {
+		mtk_v4l2_err("of_platform_populate failed");
+		goto err_event_workq;
+	}
+
 	if (dev->vdec_pdata->uses_stateless_api) {
 		dev->mdev_dec.dev = &pdev->dev;
 		strscpy(dev->mdev_dec.model, MTK_VCODEC_DEC_NAME,
@@ -526,17 +482,7 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 	mtk_v4l2_debug(0, "decoder registered as /dev/video%d",
 		vfd_dec->num);
 
-	if(dev->is_support_comp) {
-		ret = mtk_vcodec_init_master(dev);
-		if (ret < 0)
-			goto err_component_match;
-	} else {
-		platform_set_drvdata(pdev, dev);
-	}
-
 	return 0;
-err_component_match:
-	video_unregister_device(vfd_dec);
 err_dec_reg:
 	if (dev->vdec_pdata->uses_stateless_api)
 		media_device_unregister(&dev->mdev_dec);

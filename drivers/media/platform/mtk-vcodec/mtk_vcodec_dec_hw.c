@@ -18,46 +18,24 @@
 #include "mtk_vcodec_intr.h"
 #include "mtk_vcodec_util.h"
 
-static int mtk_vdec_comp_bind(struct device *dev, struct device *master,
-	void *data)
-{
-	struct mtk_vdec_comp_dev *comp_dev = dev_get_drvdata(dev);
-	struct mtk_vcodec_dev *master_dev = data;
-	int i;
-
-	for (i = 0; i < MTK_VDEC_HW_MAX; i++) {
-		if (dev->of_node != master_dev->component_node[i])
-			continue;
-
-		master_dev->comp_dev[i] = comp_dev;
-		comp_dev->comp_idx = i;
-		comp_dev->master_dev = master_dev;
-		break;
-	}
-
-	if (i == MTK_VDEC_HW_MAX) {
-		dev_err(dev, "Failed to get component node\n");
-		return -EINVAL;
-	}
-
-	comp_dev->reg_base[VDEC_COMP_SYS] =
-		master_dev->reg_base[VDEC_COMP_SYS];
-	set_bit(comp_dev->comp_idx, master_dev->hardware_bitmap);
-
-	return 0;
-}
-
-static void mtk_vdec_comp_unbind(struct device *dev, struct device *master,
-	void *data)
-{
-	struct mtk_vdec_comp_dev *comp_dev = dev_get_drvdata(dev);
-
-	comp_dev->reg_base[VDEC_COMP_SYS] = NULL;
-}
-
-static const struct component_ops mtk_vdec_hw_component_ops = {
-	.bind = mtk_vdec_comp_bind,
-	.unbind = mtk_vdec_comp_unbind,
+static const struct of_device_id mtk_vdec_comp_ids[] = {
+	{
+		.compatible = "mediatek,mtk-vcodec-lat",
+		.data = (void *)MTK_VDEC_LAT0,
+	},
+	{
+		.compatible = "mediatek,mtk-vcodec-core",
+		.data = (void *)MTK_VDEC_CORE,
+	},
+	{
+		.compatible = "mediatek,mtk-vcodec-lat-soc",
+		.data = (void *)MTK_VDEC_LAT_SOC,
+	},
+	{
+		.compatible = "mediatek,mtk-vcodec-core1",
+		.data = (void *)MTK_VDEC_CORE1,
+	},
+	{},
 };
 
 /* Wake up core context wait_queue */
@@ -129,68 +107,72 @@ static int mtk_vdec_comp_init_irq(struct mtk_vdec_comp_dev *dev)
 
 static int mtk_vdec_comp_probe(struct platform_device *pdev)
 {
-	struct mtk_vdec_comp_dev *dev;
+	struct device *dev = &pdev->dev;
+	struct mtk_vdec_comp_dev *comp_dev;
+	struct mtk_vcodec_dev *master_dev;
+	int comp_idx;
+	const struct of_device_id *of_id;
 	int ret;
 
-	dev = devm_kzalloc(&pdev->dev, sizeof(*dev), GFP_KERNEL);
-	if (!dev)
+	if (!dev->parent) {
+		dev_err(&pdev->dev, "parent is not ready");
+		return -EPROBE_DEFER;
+	}
+
+	master_dev = dev_get_drvdata(dev->parent);
+	if (!master_dev) {
+		dev_err(&pdev->dev, "failed to get master device");
+		return -EPROBE_DEFER;
+	}
+
+	comp_dev = devm_kzalloc(&pdev->dev, sizeof(*comp_dev), GFP_KERNEL);
+	if (!comp_dev)
 		return -ENOMEM;
 
-	dev->plat_dev = pdev;
-	spin_lock_init(&dev->irqlock);
+	comp_dev->plat_dev = pdev;
+	spin_lock_init(&comp_dev->irqlock);
 
-	ret = mtk_vcodec_init_dec_pm(dev->plat_dev, &dev->pm);
+	of_id = of_match_device(mtk_vdec_comp_ids,&pdev->dev);
+	comp_idx = (enum mtk_vdec_hw_id)of_id->data;
+	ret = mtk_vcodec_init_dec_pm(comp_dev->plat_dev, &comp_dev->pm);
 	if (ret) {
 		dev_err(&pdev->dev, "Failed to get mt vcodec clock source");
 		return ret;
 	}
 
-	dev->reg_base[VDEC_COMP_MISC] =
-		devm_platform_ioremap_resource(pdev, 0);
-	if (IS_ERR((__force void *)dev->reg_base[VDEC_COMP_MISC])) {
-		ret = PTR_ERR((__force void *)dev->reg_base[VDEC_COMP_MISC]);
+	comp_dev->reg_base[VDEC_COMP_MISC] =
+		devm_platform_ioremap_resource_byname(pdev, "reg-base");
+	if (IS_ERR((__force void *)comp_dev->reg_base[VDEC_COMP_MISC])) {
+		ret = PTR_ERR((__force void *)comp_dev->reg_base[VDEC_COMP_MISC]);
 		goto err;
 	}
 
 	if (of_get_property(pdev->dev.of_node, "dma-ranges", NULL))
 		dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(34));
 
-	ret = mtk_vdec_comp_init_irq(dev);
+	ret = mtk_vdec_comp_init_irq(comp_dev);
 	if (ret) {
 		dev_err(&pdev->dev, "Failed to register irq handler.\n");
 	}
 
-	platform_set_drvdata(pdev, dev);
-
-	ret = component_add(&pdev->dev, &mtk_vdec_hw_component_ops);
-	if (ret) {
-		dev_err(&pdev->dev, "Failed to add component: %d\n", ret);
-		goto err;
+	dev_err(&pdev->dev, "comp_idx: %d.\n", comp_idx);
+	if (comp_idx < MTK_VDEC_HW_MAX) {
+		master_dev->comp_dev[comp_idx] = comp_dev;
+		comp_dev->comp_idx = comp_idx;
+		comp_dev->master_dev = master_dev;
+		comp_dev->reg_base[VDEC_COMP_SYS] =
+			master_dev->reg_base[VDEC_COMP_SYS];
+		set_bit(comp_dev->comp_idx, master_dev->hardware_bitmap);
 	}
 
+	platform_set_drvdata(pdev, comp_dev);
 	return 0;
 err:
-	mtk_vcodec_release_dec_pm(&dev->pm);
+	mtk_vcodec_release_dec_pm(&comp_dev->pm);
 	return ret;
 }
 
-static const struct of_device_id mtk_vdec_comp_ids[] = {
-	{
-		.compatible = "mediatek,mtk-vcodec-lat",
-	},
-	{
-		.compatible = "mediatek,mtk-vcodec-core",
-	},
-	{
-		.compatible = "mediatek,mtk-vcodec-lat-soc",
-	},
-	{
-		.compatible = "mediatek,mtk-vcodec-core1",
-	},
-	{},
-};
 MODULE_DEVICE_TABLE(of, mtk_vdec_comp_ids);
-
 struct platform_driver mtk_vdec_comp_driver = {
 	.probe	= mtk_vdec_comp_probe,
 	.driver	= {

@@ -8,7 +8,6 @@
 #ifndef _MTK_VCODEC_DRV_H_
 #define _MTK_VCODEC_DRV_H_
 
-#include <linux/component.h>
 #include <linux/io.h>
 #include <linux/platform_device.h>
 #include <linux/videodev2.h>
