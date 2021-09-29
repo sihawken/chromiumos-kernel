@@ -68,6 +68,30 @@
       },
       "revId": "d402e329212e7bce899e9bb7dcf8853da98d07bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "483c8d7c_eacf182c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-09-29T00:45:50Z",
+      "side": 1,
+      "message": "It\u0027ll be tricky to include bridge dts in every board rev.\n\nBecause we add compatible to panel node in sc7180-trogdor-\u003cboard\u003e.dtsi, so the bridge dts has to be included in dtsi file.\n\nIf we want to include bridge dts in every board rev, we\u0027ll need to add the same panel compatible in every board rev too, which doesn\u0027t sound ideal.\n\nI can\u0027t find a clean solution here. If you have any good ideas, please let me know.",
+      "parentUuid": "46239fe6_e93280f9",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "d402e329212e7bce899e9bb7dcf8853da98d07bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
