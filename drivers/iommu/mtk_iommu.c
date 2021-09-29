@@ -258,8 +258,11 @@ static void mtk_iommu_tlb_flush_range_sync(unsigned long iova, size_t size,
 
 	for_each_m4u(data, head) {
 		if (has_pm) {
-			if (pm_runtime_get_if_in_use(data->dev) <= 0)
+			if (pm_runtime_get_if_in_use(data->dev) <= 0) {
+				dev_err(data->dev, "tlb flush %lx.size %lx skip.\n",
+					iova, (unsigned long)size);
 				continue;
+			}
 		}
 
 		curbank = &data->bank[bank->id];
@@ -293,6 +296,9 @@ static void mtk_iommu_tlb_flush_range_sync(unsigned long iova, size_t size,
 	}
 }
 
+static phys_addr_t mtk_iommu_iova_to_phys(struct iommu_domain *domain,
+					  dma_addr_t iova);
+
 static irqreturn_t mtk_iommu_isr(int irq, void *dev_id)
 {
 	struct mtk_iommu_bank_data *bank = dev_id;
@@ -304,6 +310,7 @@ static irqreturn_t mtk_iommu_isr(int irq, void *dev_id)
 	void __iomem *base = bank->base;
 	u64 fault_iova, fault_pa;
 	bool layer, write;
+	phys_addr_t pa;
 
 	/* Read error info from registers */
 	int_state = readl_relaxed(base + REG_MMU_FAULT_ST1);
@@ -342,10 +349,12 @@ static irqreturn_t mtk_iommu_isr(int irq, void *dev_id)
 
 	if (report_iommu_fault(&dom->domain, bank->pdev, fault_iova,
 			       write ? IOMMU_FAULT_WRITE : IOMMU_FAULT_READ)) {
+		pa = mtk_iommu_iova_to_phys(&dom->domain, fault_iova);
 		dev_err_ratelimited(
 			bank->pdev,
-			"fault type=0x%x iova=0x%llx pa=0x%llx master=0x%x(larb=%d port=%d) layer=%d %s\n",
-			int_state, fault_iova, fault_pa, regval, fault_larb, fault_port,
+			"fault type=0x%x iova=0x%llx pa=0x%llx(%llx) master=0x%x(larb=%d port=%d) layer=%d %s\n",
+			int_state, fault_iova, fault_pa, (unsigned long long)pa,
+			regval, fault_larb, fault_port,
 			layer, write ? "write" : "read");
 	}
 
@@ -1165,6 +1174,7 @@ static int __maybe_unused mtk_iommu_runtime_suspend(struct device *dev)
 	void __iomem *base;
 	int i = 0;
 
+	dev_err(dev, "%s \n", __func__);
 	base = data->bank[i].base;
 	reg->wr_len_ctrl = readl_relaxed(base + REG_MMU_WR_LEN_CTRL);
 	reg->misc_ctrl = readl_relaxed(base + REG_MMU_MISC_CTRL);
@@ -1198,6 +1208,19 @@ static int __maybe_unused mtk_iommu_runtime_resume(struct device *dev)
 	}
 
 	/*
+	 * User may allocate dma buffer before they call pm_runtime_get,
+	 * then it will lack the necessary tlb flush.
+	 *
+	 * We have no good reason to request the user call dma_alloc_xx
+	 * after pm_runtime_get.
+	 *
+	 * Thus, Make sure the tlb always is clean after each PM resume.
+	 */
+	__mtk_iommu_tlb_flush_all(&data->bank[0]);
+
+	dev_err(dev, "%s \n", __func__);
+
+	/*
 	 * Uppon first resume, only enable the clk and return, since the values of the
 	 * registers are not yet set.
 	 */
@@ -1220,16 +1243,6 @@ static int __maybe_unused mtk_iommu_runtime_resume(struct device *dev)
 		writel_relaxed(reg->ivrp_paddr[i], base + REG_MMU_IVRP_PADDR);
 		writel(m4u_dom->cfg.arm_v7s_cfg.ttbr & MMU_PT_ADDR_MASK,
 		       base + REG_MMU_PT_BASE_ADDR);
-		/*
-		 * User may allocate dma buffer before they call pm_runtime_get,
-		 * then it will lack the necessary tlb flush.
-		 *
-		 * We have no good reason to request the user call dma_alloc_xx
-		 * after pm_runtime_get.
-		 *
-		 * Thus, Make sure the tlb always is clean after each PM resume.
-		 */
-		__mtk_iommu_tlb_flush_all(&data->bank[i]);
 	} while (++i < data->plat_data->bank_nr);
 	return 0;
 }
