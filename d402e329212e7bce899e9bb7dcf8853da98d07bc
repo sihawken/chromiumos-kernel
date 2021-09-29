@@ -116,6 +116,30 @@
       },
       "revId": "d402e329212e7bce899e9bb7dcf8853da98d07bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a15e66_3b8889bb",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-09-29T18:08:39Z",
+      "side": 1,
+      "message": "Thanks for the suggestion.\nI\u0027ll update the patches in upstream and here.",
+      "parentUuid": "0b390bf9_23800769",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "d402e329212e7bce899e9bb7dcf8853da98d07bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
