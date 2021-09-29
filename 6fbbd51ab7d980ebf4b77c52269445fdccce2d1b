@@ -16,6 +16,24 @@
       "message": "should we upload a diff patch in sys-kernel/linux-headers/files/ and apply the diff patch in sys-kernel/linux-headers/linux-headers-4.14.ebuild ??",
       "revId": "6fbbd51ab7d980ebf4b77c52269445fdccce2d1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af7cc287_8136d2b6",
+        "filename": "include/uapi/linux/videodev2.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-09-29T01:55:08Z",
+      "side": 1,
+      "message": "There is a CL that modifies sys-kernel headers, it will take a bit of time to land it. The vb2 uAPI changes break chromeos image build right now - strace has hard-coded checks for sizeof() of -\u003ereserved fields. Either we need to tweak sys-kernel headers and make strace happy, or we need to uprev strace.\n\ncrrev.com/c/3161664",
+      "parentUuid": "890c494c_0d3f6e61",
+      "revId": "6fbbd51ab7d980ebf4b77c52269445fdccce2d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
