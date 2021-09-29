@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "868f55bf_fd7d30d8",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2021-09-29T08:18:49Z",
+      "side": 1,
+      "message": "Here lost the id++;\nit impact the bt_offload adding in.",
+      "revId": "0f90fef691b6d61a599287ce72ad75687a4a54bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
