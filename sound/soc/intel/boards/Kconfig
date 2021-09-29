@@ -511,6 +511,7 @@ config SND_SOC_INTEL_SOF_AMP_ONLY_MACH
 	select SND_SOC_DMIC
 	select SND_SOC_HDAC_HDMI
 	select SND_SOC_INTEL_HDA_DSP_COMMON
+	select SND_SOC_INTEL_SOF_CIRRUS_COMMON
 	help
 	   This adds support for ASoC machine driver for SOF platforms
 	   with speaker amplifier only.
