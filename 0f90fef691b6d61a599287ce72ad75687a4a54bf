@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2a485ca_9969b31f",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-29T09:46:24Z",
+      "side": 1,
+      "message": "one item can remove comma.",
+      "revId": "0f90fef691b6d61a599287ce72ad75687a4a54bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "868f55bf_fd7d30d8",
         "filename": "sound/soc/intel/boards/sof_nau8825.c",
         "patchSetId": 8
@@ -14,6 +31,24 @@
       "writtenOn": "2021-09-29T08:18:49Z",
       "side": 1,
       "message": "Here lost the id++;\nit impact the bt_offload adding in.",
+      "revId": "0f90fef691b6d61a599287ce72ad75687a4a54bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ea0ff46_b4e380e9",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-29T09:46:24Z",
+      "side": 1,
+      "message": "OK. I\u0027ll fix it.",
+      "parentUuid": "868f55bf_fd7d30d8",
       "revId": "0f90fef691b6d61a599287ce72ad75687a4a54bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
