@@ -33,6 +33,29 @@
       "message": "Did you cherry-pick this from a 5.4 version? I just recently rebased this to 5.10 (with support for shmem) perhaps you should just cherry-pick this version from CrOS: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3100666 commit: 5df5269cc8f0402d76fab9303276eceae537d978",
       "revId": "951246a894a38024fdd9228ccb034b315de780b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51288adf_c0224389",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2024,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2021-09-30T15:15:30Z",
+      "side": 1,
+      "message": "I think the correct way to take the mmap lock now is mmap_read_lock(mm)/mmap_read_unlock(mm);",
+      "range": {
+        "startLine": 2024,
+        "startChar": 2,
+        "endLine": 2024,
+        "endChar": 28
+      },
+      "revId": "951246a894a38024fdd9228ccb034b315de780b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
