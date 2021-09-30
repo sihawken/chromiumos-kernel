@@ -16,6 +16,23 @@
       "message": "Just for a record: process_madvice was introduced in 5.10+ but Android R uses this /proc/$PID/reclaim method so this patch is only needed with the combination with R. Android S+ + 5.10+ kernel will not need this.\n\nc.f. https://b.corp.google.com/issues/201616470#comment1, https://b.corp.google.com/issues/172216461#comment41",
       "revId": "951246a894a38024fdd9228ccb034b315de780b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9340b874_8d565e52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2021-09-30T14:53:19Z",
+      "side": 1,
+      "message": "Did you cherry-pick this from a 5.4 version? I just recently rebased this to 5.10 (with support for shmem) perhaps you should just cherry-pick this version from CrOS: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3100666 commit: 5df5269cc8f0402d76fab9303276eceae537d978",
+      "revId": "951246a894a38024fdd9228ccb034b315de780b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
