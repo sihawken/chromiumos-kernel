@@ -142,6 +142,10 @@ ap_ts_pen_1v8: &i2c13 {
 	status = "okay";
 };
 
+&pmk8350_rtc {
+        status = "disabled";
+};
+
 &soc {
 	edp_power_supply: edp_power {
 		compatible = "regulator-fixed";
