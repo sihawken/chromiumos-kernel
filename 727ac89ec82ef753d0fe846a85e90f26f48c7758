@@ -16,6 +16,24 @@
       "message": "@Sean Paul, I do not see any differences between upstream patch and the one I have uploaded. Can you please review. \n",
       "revId": "727ac89ec82ef753d0fe846a85e90f26f48c7758",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb8ddcbd_a224c867",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-09-30T03:35:53Z",
+      "side": 1,
+      "message": "Hi Sanrio,\n\nThe Sean Paul script is automated, so it is looking at differneces between the patch listed in the commit message and the patch here.\n\nFWIW, I see some outstanding comments on that patch in the patchwork site. Have those been addressed? Can you please upload the version of this patch which was submitted upstream?\n\nWe want to avoid patches that have clear reservations from the upstream maintainers.",
+      "parentUuid": "8f8cd1cb_db427099",
+      "revId": "727ac89ec82ef753d0fe846a85e90f26f48c7758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
