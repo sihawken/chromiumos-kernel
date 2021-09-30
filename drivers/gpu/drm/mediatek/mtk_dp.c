@@ -425,43 +425,23 @@ static bool mdrv_DPTx_CheckSinkLock(struct mtk_dp *mtk_dp, u8 *pDPCD20x, u8 *pDP
 {
 	bool bLocked = true;
 
-	if (mtk_dp->training_info.bSinkEXTCAP_En) {
-		switch (mtk_dp->training_info.ubLinkLaneCount) {
-		case DP_LANECOUNT_1:
-			if ((pDPCD200C[0] & 0x07) != 0x07)
-				bLocked = false;
-			break;
-		case DP_LANECOUNT_2:
-			if ((pDPCD200C[0] & 0x77) != 0x77)
-				bLocked = false;
-			break;
-		case DP_LANECOUNT_4:
-			if ((pDPCD200C[0] != 0x77) || (pDPCD200C[1] != 0x77))
-				bLocked = false;
-			break;
-		}
-
-		if ((pDPCD200C[2]&BIT0) == 0)
+	switch (mtk_dp->training_info.ubLinkLaneCount) {
+	case DP_LANECOUNT_1:
+		if ((pDPCD20x[2] & 0x07) != 0x07)
 			bLocked = false;
-	} else {
-		switch (mtk_dp->training_info.ubLinkLaneCount) {
-		case DP_LANECOUNT_1:
-			if ((pDPCD20x[2] & 0x07) != 0x07)
-				bLocked = false;
-			break;
-		case DP_LANECOUNT_2:
-			if ((pDPCD20x[2] & 0x77) != 0x77)
-				bLocked = false;
-			break;
-		case DP_LANECOUNT_4:
-			if (((pDPCD20x[2] != 0x77) || (pDPCD20x[3] != 0x77)))
-				bLocked = false;
-			break;
-		}
-
-		if ((pDPCD20x[4]&BIT0) == 0)
+		break;
+	case DP_LANECOUNT_2:
+		if ((pDPCD20x[2] & 0x77) != 0x77)
 			bLocked = false;
+		break;
+	case DP_LANECOUNT_4:
+		if (((pDPCD20x[2] != 0x77) || (pDPCD20x[3] != 0x77)))
+			bLocked = false;
+		break;
 	}
+
+	if ((pDPCD20x[4]&BIT0) == 0)
+		bLocked = false;
 
 	if (!bLocked) {
 		if (mtk_dp->training_state > DPTX_NTSTATE_TRAINING_PRE)
@@ -807,14 +787,6 @@ static int mdrv_DPTx_TrainingFlow(struct mtk_dp *mtk_dp, u8 ubLaneRate, u8 ubLan
 			drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00202,
 				ubTempValue, 0x6);
 
-			if (mtk_dp->training_info.bSinkEXTCAP_En) {
-				drm_dp_dpcd_read(&mtk_dp->aux, DPCD_0200C,
-					ubDPCD200C, 0x3);
-				ubTempValue[0] = ubDPCD200C[0];
-				ubTempValue[1] = ubDPCD200C[1];
-				ubTempValue[2] = ubDPCD200C[2];
-			}
-
 			if (drm_dp_clock_recovery_ok(ubTempValue,
 				ubTargetLaneCount)) {
 				mtk_dp->training_info.cr_done = true;
@@ -875,13 +847,6 @@ static int mdrv_DPTx_TrainingFlow(struct mtk_dp *mtk_dp, u8 ubLaneRate, u8 ubLan
 
 			drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00202,
 				ubTempValue, 0x6);
-			if (mtk_dp->training_info.bSinkEXTCAP_En) {
-				drm_dp_dpcd_read(&mtk_dp->aux, DPCD_0200C,
-					ubDPCD200C, 0x3);
-				ubTempValue[0] |= ubDPCD200C[0];
-				ubTempValue[1] |= ubDPCD200C[1];
-				ubTempValue[2] |= ubDPCD200C[2];
-			}
 
 			if (!drm_dp_clock_recovery_ok(ubTempValue,
 				ubTargetLaneCount)) {
@@ -944,21 +909,18 @@ static bool mdrv_DPTx_CheckSinkCap(struct mtk_dp *mtk_dp)
 
 	drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00000, bTempBuffer, 0x10);
 
+	mtk_dp->training_info.ubDPCD_REV = bTempBuffer[0x0];
+
 	mtk_dp->training_info.bSinkEXTCAP_En = (bTempBuffer[0x0E]&BIT7) ?
 		true : false;
 
-	mtk_dp->training_info.bSinkEXTCAP_En = false;
-
-	if (mtk_dp->training_info.bSinkEXTCAP_En)
+	if (mtk_dp->training_info.bSinkEXTCAP_En) {
 		drm_dp_dpcd_read(&mtk_dp->aux, DPCD_02200, bTempBuffer, 0x10);
-
-	mtk_dp->training_info.ubDPCD_REV = bTempBuffer[0x0];
+		mtk_dp->training_info.ubDPCD_REV = bTempBuffer[0x0];
+	}
 
 	memcpy(mtk_dp->rx_cap, bTempBuffer, 0x10);
 	mtk_dp->rx_cap[0xe] &= 0x7F;
-
-	if (mtk_dp->training_info.ubDPCD_REV >= 0x14)
-		mdrv_DPTx_FEC_Ready(mtk_dp, FEC_BIT_ERROR_COUNT);
 
 #if !ENABLE_DPTX_FIX_LRLC
 	mtk_dp->training_info.ubLinkRate =
@@ -1009,14 +971,6 @@ static bool mdrv_DPTx_CheckSinkCap(struct mtk_dp *mtk_dp)
 			drm_dp_dpcd_write(&mtk_dp->aux, DPCD_02003,
 				bTempBuffer, 0x1);
 	}
-
-	drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00600, bTempBuffer, 0x1);
-	if (bTempBuffer[0x0] != 0x1) {
-		bTempBuffer[0x0] = 0x1;
-		drm_dp_dpcd_write(&mtk_dp->aux, DPCD_00600, bTempBuffer, 0x1);
-	}
-
-	drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00200, bTempBuffer, 0x2);
 
 	return true;
 }
