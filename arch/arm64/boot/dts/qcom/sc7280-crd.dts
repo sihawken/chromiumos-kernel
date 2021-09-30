@@ -43,6 +43,10 @@ ap_h1_spi: &spi14 {};
 	pins = "gpio51";
 };
 
+&pmk8350_rtc {
+        status = "disabled";
+};
+
 &tlmm {
         ap_ec_int_l: ap-ec-int-l {
                 pins = "gpio18";
