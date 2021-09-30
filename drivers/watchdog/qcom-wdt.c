@@ -19,6 +19,9 @@
 #include <linux/of_device.h>
 #include <soc/qcom/memory_dump.h>
 
+#include <linux/console.h>
+#include <asm/cacheflush.h>
+
 static struct qcom_wdt *wdata;
 
 #define MAX_CPU_CTX_SIZE	2048
@@ -158,6 +161,19 @@ static int qcom_wdt_set_pretimeout(struct watchdog_device *wdd,
 	return qcom_wdt_start(wdd);
 }
 
+static void qcom_prepare_wdt_trigger(void)
+{
+	pr_emerg("\n");
+	pr_emerg("**********************************************************\n");
+	pr_emerg("** Replaying console for crash                          **\n");
+	pr_emerg("**                                                      **\n");
+	pr_emerg("**********************************************************\n");
+	console_flush_on_panic(CONSOLE_REPLAY_ALL);
+	flush_cache_all();
+	mb();
+	mdelay(3000);
+}
+
 void qcom_wdt_bite(void)
 {
 	u32 timeout;
@@ -171,6 +187,8 @@ void qcom_wdt_bite(void)
 		__raw_readl(wdt_addr(wdata, WDT_EN)),
 		__raw_readl(wdt_addr(wdata, WDT_BARK_TIME)),
 		__raw_readl(wdt_addr(wdata, WDT_BITE_TIME)));
+
+	qcom_prepare_wdt_trigger();
 
 	/*
 	 * Trigger watchdog bite:
@@ -324,10 +342,8 @@ static const struct qcom_wdt_match_data match_data_kpss = {
 static int qcom_wdt_panic_handler(struct notifier_block *self,
 				unsigned long v, void *p)
 {
-	if (IS_ENABLED(CONFIG_QCOM_WDT_BITE_ON_PANIC) && in_panic) {
-	        pr_emerg("Triggering watchdog bite\n");
+	if (IS_ENABLED(CONFIG_QCOM_WDT_BITE_ON_PANIC) && in_panic)
 		qcom_wdt_bite();
-	}
 
 	return NOTIFY_DONE;
 }
