@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccd3b6b8_3c49ffa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-09-30T12:14:55Z",
+      "side": 1,
+      "message": "Conflict: drivers/pci/controller/pci-aardvark.c\nMerge in upstream version of \"31bd6cd06a183 PCI: aardvark: Increase polling delay to 1.5s while waiting for PIO response\".",
+      "revId": "bcfc7ef357bf2f5eb531138e9d71d1e42696e6f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
