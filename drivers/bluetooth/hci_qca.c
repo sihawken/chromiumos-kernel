@@ -1596,7 +1596,6 @@ static int qca_regulator_init(struct hci_uart *hu)
 	enum qca_btsoc_type soc_type = qca_soc_type(hu);
 	struct qca_serdev *qcadev;
 	int ret;
-	bool sw_ctrl_state;
 
 	/* Check for vregs status, may be hci down has turned
 	 * off the voltage regulator.
@@ -1630,8 +1629,8 @@ static int qca_regulator_init(struct hci_uart *hu)
 		gpiod_set_value_cansleep(qcadev->bt_en, 1);
 		msleep(50);
 		if (qcadev->sw_ctrl) {
-			sw_ctrl_state = gpiod_get_value_cansleep(qcadev->sw_ctrl);
-			bt_dev_dbg(hu->hdev, "SW_CTRL is %d", sw_ctrl_state);
+			bt_dev_dbg(hu->hdev, "SW_CTRL is %d",
+				   gpiod_get_value_cansleep(qcadev->sw_ctrl));
 		}
 	}
 
@@ -1641,18 +1640,17 @@ static int qca_regulator_init(struct hci_uart *hu)
 		ret = qca_send_power_pulse(hu, true);
 		if (ret)
 			return ret;
-	}
-
-	/* Now the device is in ready state to communicate with host.
-	 * To sync host with device we need to reopen port.
-	 * Without this, we will have RTS and CTS synchronization
-	 * issues.
-	 */
-	serdev_device_close(hu->serdev);
-	ret = serdev_device_open(hu->serdev);
-	if (ret) {
-		bt_dev_err(hu->hdev, "failed to open port");
-		return ret;
+		/* Now the device is in ready state to communicate with host.
+		 * To sync host with device we need to reopen port.
+		 * Without this, we will have RTS and CTS synchronization
+		 * issues.
+		 */
+		serdev_device_close(hu->serdev);
+		ret = serdev_device_open(hu->serdev);
+		if (ret) {
+		  bt_dev_err(hu->hdev, "failed to open port");
+		  return ret;
+		}
 	}
 
 	hci_uart_set_flow_control(hu, false);
