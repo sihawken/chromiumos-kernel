@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f07618ee_f93011a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-09-30T11:17:24Z",
+      "side": 1,
+      "message": "Just for a record: process_madvice was introduced in 5.10+ but Android R uses this /proc/$PID/reclaim method so this patch is only needed with the combination with R. Android S+ + 5.10+ kernel will not need this.\n\nc.f. https://b.corp.google.com/issues/201616470#comment1, https://b.corp.google.com/issues/172216461#comment41",
+      "revId": "951246a894a38024fdd9228ccb034b315de780b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
