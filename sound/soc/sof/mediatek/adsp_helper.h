@@ -8,7 +8,7 @@
 #define __ADSP_HELPER_H__
 
 #include "adsp_pcm.h"
-#include "adsp_ipc.h"
+#include <linux/firmware/mediatek/adsp-ipc.h>
 
 /*
  * Global important adsp data structure.
@@ -18,14 +18,12 @@ struct adsp_chip_info {
 	phys_addr_t pa_dram; /* adsp dram physical base */
 	phys_addr_t pa_shared_dram; /* adsp dram physical base */
 	phys_addr_t pa_cfgreg;
-	phys_addr_t pa_mboxreg[DSP_MBOX_NUM];
 	u32 sramsize;
 	u32 dramsize;
 	u32 cfgregsize;
 	void __iomem *va_sram; /* corresponding to pa_sram */
 	void __iomem *va_dram; /* corresponding to pa_dram */
 	void __iomem *va_cfgreg;
-	void __iomem *va_mboxreg[DSP_MBOX_NUM];
 	void __iomem *shared_sram; /* part of  va_sram */
 	void __iomem *shared_dram; /* part of  va_dram */
 	phys_addr_t adsp_bootup_addr;
@@ -37,9 +35,9 @@ struct adsp_priv {
 	struct snd_sof_dev *sdev;
 
 	/* DSP IPC handler */
-	struct mbox_controller *adsp_mbox;
-	struct mtk_adsp_ipi ipi[DSP_MBOX_NUM];
-
+	//struct mbox_controller *adsp_mbox;
+	struct mtk_adsp_ipc *dsp_ipc;
+	struct platform_device *ipc_dev;
 
 	struct adsp_chip_info *adsp;
 
