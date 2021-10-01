@@ -22,6 +22,30 @@
       },
       "revId": "6252e50204420d0216bd0e50b6ec0aa502f41e67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66fd8ccf_fc41360b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1463882
+      },
+      "writtenOn": "2021-10-01T05:39:30Z",
+      "side": 1,
+      "message": "It is FROMLIST. I updated it. Thank you.",
+      "parentUuid": "14711c94_1df37c2c",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "6252e50204420d0216bd0e50b6ec0aa502f41e67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
