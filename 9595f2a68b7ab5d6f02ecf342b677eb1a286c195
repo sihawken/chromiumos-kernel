@@ -3,6 +3,121 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e629506_55fdbd85",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-10-01T13:42:27Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 9
+      },
+      "revId": "9595f2a68b7ab5d6f02ecf342b677eb1a286c195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba90be39_664dde24",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-10-01T13:42:27Z",
+      "side": 1,
+      "message": "Move this whole section to ps8640_pre_enable() right after the pm_runtime_get_sync()",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 365,
+        "endChar": 27
+      },
+      "revId": "9595f2a68b7ab5d6f02ecf342b677eb1a286c195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43c38c57_03eabcc8",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-10-01T13:42:27Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 387,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 9
+      },
+      "revId": "9595f2a68b7ab5d6f02ecf342b677eb1a286c195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c0a671_39df47dd",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-10-01T13:42:27Z",
+      "side": 1,
+      "message": "Move this to ps8640_post_disable() right after pm_runtime_put",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 28
+      },
+      "revId": "9595f2a68b7ab5d6f02ecf342b677eb1a286c195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c4ad2a_e0ad2c53",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-10-01T13:42:27Z",
+      "side": 1,
+      "message": "Should either be pm_runtime_put_sync_suspend() or pm_runtime_put_autosuspend() depending on whether the poweroff is critical. The first is probably \"safer\" and the second more performant.",
+      "range": {
+        "startLine": 435,
+        "startChar": 1,
+        "endLine": 435,
+        "endChar": 20
+      },
+      "revId": "9595f2a68b7ab5d6f02ecf342b677eb1a286c195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba40afbb_5f31988e",
         "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
         "patchSetId": 1
