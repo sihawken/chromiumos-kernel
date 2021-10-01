@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5492b76_675a70b1",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-10-01T15:11:00Z",
+      "side": 1,
+      "message": "Oh, hrm. Actually, we need the wait for gpio9 (which I guess signals HPD) also before the aux channel commands. Ugh. The problem is that some code might try to \"runtime resume\" the bridge chip sometimes even when the panel isn\u0027t turned on.\n\nI guess one solution is this:\n* We add a state variable \"saw_hpd_high\".\n* In both pre_enable() and aux_transfer() we call a function like ps8640_check_for_hpd() that checks for HPD (gpio9) (should be protected by a mutex since aux channel and pre_enable() can be called concurrently).\n* If HPD is seen high and the state variable \"saw_hpd_high\" is false then we delay for 50 ms (why exactly do we need this delay?) and set \"saw_hpd_high\".\n* Whenever we power off we set \"saw_hpd_delay\" to false.\n\nI _think_ that would work, but overall it gets into the question about what that 50 ms delay is for. Do we really need it?",
+      "parentUuid": "ba90be39_664dde24",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 365,
+        "endChar": 27
+      },
+      "revId": "9595f2a68b7ab5d6f02ecf342b677eb1a286c195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43c38c57_03eabcc8",
         "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
         "patchSetId": 1
