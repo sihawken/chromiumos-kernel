@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d7c4422_9052cc60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000169
+      },
+      "writtenOn": "2021-10-01T02:19:54Z",
+      "side": 1,
+      "message": "Thank you for the heads up.\nI wasn\u0027t aware that this CL was also cherry-picked to our 5.10 kernel.",
+      "parentUuid": "9340b874_8d565e52",
+      "revId": "951246a894a38024fdd9228ccb034b315de780b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51288adf_c0224389",
