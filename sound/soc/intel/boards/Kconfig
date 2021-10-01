@@ -10,6 +10,20 @@ menuconfig SND_SOC_INTEL_MACH
          Note that the answer to this question doesn't directly affect the
          kernel: saying N will just cause the configurator to skip all
          the questions about Intel ASoC machine drivers.
+         
+config SND_SOC_INTEL_JSL_DA7219_RT1015_MACH
+	tristate "JSL with DA7219 and RT1015 in I2S Mode"
+	depends on I2C && ACPI && GPIOLIB
+	depends on MFD_INTEL_LPSS || COMPILE_TEST
+	depends on SND_HDA_CODEC_HDMI && SND_SOC_SOF_HDA_AUDIO_CODEC
+	select SND_SOC_DA7219
+	select SND_SOC_RT1015
+	select SND_SOC_DMIC
+	help
+	  This adds support for ASoC machine driver for JSL platforms
+	  with DA7219 + RT1015 I2S audio codec.
+	  Say Y if you have such a device.
+	  If unsure select "N".         
 
 if SND_SOC_INTEL_MACH
 
