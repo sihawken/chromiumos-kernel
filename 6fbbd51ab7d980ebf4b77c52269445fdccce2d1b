@@ -34,6 +34,24 @@
       "parentUuid": "890c494c_0d3f6e61",
       "revId": "6fbbd51ab7d980ebf4b77c52269445fdccce2d1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e0b383b_e99dc0d0",
+        "filename": "include/uapi/linux/videodev2.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-10-02T00:02:22Z",
+      "side": 1,
+      "message": "strace uprev and sys-kernel CLs have landed.",
+      "parentUuid": "af7cc287_8136d2b6",
+      "revId": "6fbbd51ab7d980ebf4b77c52269445fdccce2d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
