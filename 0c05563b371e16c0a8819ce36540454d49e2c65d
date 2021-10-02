@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e63eb223_269c30d4",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-10-02T00:08:03Z",
+      "side": 1,
+      "message": "maybe typo?\ns/;;/;/",
+      "revId": "0c05563b371e16c0a8819ce36540454d49e2c65d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
