@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0430000_883bcb01",
+        "filename": "arch/x86/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1516044
+      },
+      "writtenOn": "2021-10-04T00:09:48Z",
+      "side": 0,
+      "message": "why not address this on the other file,  with \"#CONFIG_ZONE_DMA32 is not set\" ?  (Same as what we did for CONFIG_ZONE_DMA)...\n\n(starting to understand this config better :) )",
+      "range": {
+        "startLine": 336,
+        "startChar": 1,
+        "endLine": 336,
+        "endChar": 21
+      },
+      "revId": "83233e4b9b7b5b947ddd60cf97a1013c6b7375ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d6adc24_4c8f91af",
+        "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1516044
+      },
+      "writtenOn": "2021-10-04T00:09:48Z",
+      "side": 0,
+      "message": "don\u0027t we need to add a comment   #CONFIG_MEMCG is not set ?  \nThat\u0027s how it works for the others...",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "83233e4b9b7b5b947ddd60cf97a1013c6b7375ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
