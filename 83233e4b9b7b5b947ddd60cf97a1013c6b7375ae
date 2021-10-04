@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db9288ee_bda7b49c",
+        "filename": "arch/x86/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2021-10-04T04:13:34Z",
+      "side": 0,
+      "message": "`def_bool` can\u0027t be overwritten by `is not set`.",
+      "parentUuid": "e1a42700_499864e1",
+      "range": {
+        "startLine": 336,
+        "startChar": 1,
+        "endLine": 336,
+        "endChar": 21
+      },
+      "revId": "83233e4b9b7b5b947ddd60cf97a1013c6b7375ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d6adc24_4c8f91af",
         "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
         "patchSetId": 5
@@ -85,6 +109,30 @@
       "side": 0,
       "message": "That\u0027s what\n    $ make ${ARCH}_arcvm_defconfig\n    $ make savedefconfig\n    $ mv defconfig \\\n      arch/${ARCH}/configs/${ARCH}_arcvm_defconfig\ngave me.",
       "parentUuid": "2d6adc24_4c8f91af",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "83233e4b9b7b5b947ddd60cf97a1013c6b7375ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d5df0c1_9b399fbe",
+        "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2021-10-04T04:13:34Z",
+      "side": 0,
+      "message": "`#CONFIG_X is not set` overwrites option X enabled by default, i.e.,\n```\nconfig X\n    default y\n```\n\nMEMCG is not enabled by default and therefore we don\u0027t need to overwrite it.",
+      "parentUuid": "d60a048a_dd4fd270",
       "range": {
         "startLine": 15,
         "startChar": 0,
