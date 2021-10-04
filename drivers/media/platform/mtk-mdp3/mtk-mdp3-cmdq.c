@@ -14,11 +14,16 @@
 
 #include "mdp-platform.h"
 #include "mmsys_mutex.h"
+#include <linux/ktime.h>
 
 #define DISP_MUTEX_MDP_FIRST	(5)
 #define DISP_MUTEX_MDP_COUNT	(5)
 
 #define MDP_PATH_MAX_COMPS	IMG_MAX_COMPONENTS
+
+extern ktime_t fps_start;
+extern ktime_t fps_duration;
+extern u32 frame_seq;
 
 struct mdp_path {
 	struct mdp_dev		*mdp_dev;
@@ -399,6 +404,7 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 {
 	struct mdp_cmdq_cb_param *cb_param;
 	struct mdp_dev *mdp;
+	ktime_t time_diff;
 
 	if (!data.data) {
 		mdp_err("%s:no callback data\n", __func__);
@@ -446,6 +452,11 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 			wake_up(&mdp->callback_wq);
 		}
 	}
+
+	if (cb_param->finalize && fps_start != 0) {
+		time_diff = ktime_sub(ktime_get(), fps_start);
+		pr_err("[MDP time]  Subtotal: %d callback %lld ms, dur. %lld ms\n", cb_param->frame_index, ktime_to_ms(time_diff), ktime_to_ms(fps_duration));
+	}
 }
 
 int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
@@ -456,12 +467,16 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	struct mdp_comp *comps[MDP_DUAL_PIPE] = {0};
 	enum mdp_stream_type scenario = param->param->type;
 	int i, ret, id, pipe_num = 1;
+	ktime_t time_stemp, time_diff = 0;
 
 	if (atomic_read(&mdp->suspended))
 		return -ECANCELED;
 
 	if (is_dual_pipe(scenario))
 		pipe_num = 2;
+
+	// time measure
+	time_stemp = ktime_get();
 
 	atomic_inc(&mdp->job_count);
 
@@ -500,6 +515,21 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		}
 	}
 
+	if (fps_start != 0) {
+		time_diff = ktime_sub(ktime_get(), time_stemp);
+		fps_duration = ktime_add(fps_duration, time_diff);
+		if (time_diff > 0)
+			pr_err("[MDP time]    *COST* after path config %lld us\n", ktime_to_us(time_diff));
+		else
+			pr_err("[MDP time]    *COST* after path config 0\n");
+		time_diff = ktime_sub(ktime_get(), fps_start);
+		if (time_diff > 0)
+			pr_err("[MDP time]  Subtotal: CMDQ path config done %lld ms, dur. %lld ms\n", ktime_to_ms(time_diff), ktime_to_ms(fps_duration));
+		else
+			pr_err("[MDP time]  Subtotal: CMDQ path config done 0\n");
+	}
+
+
 	if (param->wait) {
 	    pm_runtime_get_sync(&mdp->pdev->dev);
 	    mdp_comp_clock_on(&mdp->pdev->dev, &mdp->mm_mutex);
@@ -524,6 +554,7 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		goto err_clock_off;
 	} else {
 		for (id = 0; id < pipe_num; id++) {
+			time_stemp = ktime_get();
 			cb_param[id] = kzalloc(sizeof(*cb_param[id]), GFP_KERNEL);
 			if (!cb_param[id]) {
 				ret = -ENOMEM;
@@ -548,24 +579,52 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 			cb_param[id]->comps = comps[id];
 			cb_param[id]->num_comps = param->config[id].num_components;
 			cb_param[id]->mdp_ctx = param->mdp_ctx;
+			cb_param[id]->frame_index = frame_seq;
+
+			time_diff = ktime_sub(ktime_get(), time_stemp);
+			fps_duration = ktime_add(fps_duration, time_diff);
+			if (time_diff > 0)
+				pr_err("[MDP time]    *COST* alloc %lld us\n", ktime_to_us(time_diff));
+			else
+				pr_err("[MDP time]    *COST* alloc 0\n");
+			
 		}
+		time_diff = ktime_sub(ktime_get(), fps_start);
+		if (time_diff > 0)
+			pr_err("[MDP time]  Subtotal: CMDQ alloc done %lld ms, dur. %lld ms\n", ktime_to_ms(time_diff), ktime_to_ms(fps_duration));
+		else
+			pr_err("[MDP time]  Subtotal: CMDQ alloc done 0\n");
 
 		pm_runtime_get_sync(&mdp->pdev->dev);
 		mdp_comp_clock_on(&mdp->pdev->dev, &mdp->mm_mutex);
 		for (id = 0; id < pipe_num; id++) {
+			time_stemp = ktime_get();
 			mdp_comp_clocks_on(&mdp->pdev->dev, cb_param[id]->comps,
 					   cb_param[id]->num_comps);
-
 			atomic_inc(&mdp->cmdq_count);
 			ret = cmdq_pkt_flush_async(cmd[id].pkt,
 						   mdp_handle_cmdq_callback,
 						   (void *)cb_param[id]);
+			if (fps_start != 0) {
+				time_diff = ktime_sub(ktime_get(), time_stemp);
+				fps_duration = ktime_add(fps_duration, time_diff);
+				if (time_diff > 0)
+					pr_err("[MDP time]    *COST* after async flush %lld us\n", ktime_to_us(time_diff));
+				else
+					pr_err("[MDP time]    *COST* after async flush 0\n");
+				time_diff = ktime_sub(ktime_get(), fps_start);
+				if (time_diff > 0)
+					pr_err("[MDP time]  Subtotal: CMDQ async flush done %lld ms, dur. %lld ms\n", ktime_to_ms(time_diff), ktime_to_ms(fps_duration));
+				else
+					pr_err("[MDP time]  Subtotal: CMDQ async flush done 0\n");
+			}
 			if (ret) {
 				mdp_err("%s:%d cmdq_pkt_flush_async fail!\n", __func__, id);
 				atomic_dec(&mdp->cmdq_count);
 				goto err_clock_off;
 			}
 		}
+
 	}
 	return 0;
 

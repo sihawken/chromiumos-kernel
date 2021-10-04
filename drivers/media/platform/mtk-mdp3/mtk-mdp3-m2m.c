@@ -10,6 +10,11 @@
 #include <media/videobuf2-dma-contig.h>
 #include "mtk-mdp3-m2m.h"
 #include "mdp-platform.h"
+#include <linux/ktime.h>
+
+ktime_t fps_start = 0;
+ktime_t fps_duration = 0;
+u32 frame_seq = 0;
 
 static inline struct mdp_m2m_ctx *fh_to_ctx(struct v4l2_fh *fh)
 {
@@ -101,11 +106,26 @@ static void mdp_m2m_worker(struct work_struct *work)
 	struct mdp_cmdq_param task = {0};
 	enum vb2_buffer_state vb_state = VB2_BUF_STATE_ERROR;
 	int ret;
+	ktime_t time_stemp;
+	ktime_t time_diff;
 
 	if (mdp_m2m_ctx_is_state_set(ctx, MDP_M2M_CTX_ERROR)) {
 		dev_err(&ctx->mdp_dev->pdev->dev,
 			"mdp_m2m_ctx is in error state\n");
 		goto worker_end;
+	}
+
+	if (fps_start != 0) {
+		time_stemp = ktime_get();
+		fps_duration = 0;
+		time_diff = ktime_sub(time_stemp, fps_start);
+		frame_seq = (frame_seq + 1) % 100;
+		pr_err("[MDP time]................................................ start %d\n", frame_seq);
+		if (time_diff > 0)
+			pr_err("[MDP time]*** Pre-round %lld ms, FPS %d ***\n", ktime_to_ms(time_diff), (1000ULL) / ktime_to_ms(time_diff));
+		else
+			pr_err("[MDP time]*** Pre-round 0 ***\n");
+		fps_start = time_stemp;
 	}
 
 	param.frame_no = ctx->curr_param.frame_no;
@@ -119,6 +139,16 @@ static void mdp_m2m_worker(struct work_struct *work)
 #if MDP_DUAL_PIPE_SUPPORT
 	mdp_set_scenario(ctx->mdp_dev, &param, frame);
 #endif
+	if (fps_start != 0) {
+		time_diff = ktime_sub(ktime_get(), time_stemp);
+		fps_duration = ktime_add(fps_duration, time_diff);
+		if (time_diff > 0)
+			pr_err("[MDP time]	  *COST* Buffer src cost %lld us\n", ktime_to_us(time_diff));
+		else
+			pr_err("[MDP time]	  *COST* Buffer src config cost 0\n");
+		time_stemp = ktime_get();
+	}
+
 
 	frame = ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
 	dst_vb = v4l2_m2m_next_dst_buf(ctx->m2m_ctx);
@@ -127,11 +157,37 @@ static void mdp_m2m_worker(struct work_struct *work)
 	dst_vb->vb2_buf.timestamp = src_vb->vb2_buf.timestamp;
 	param.timestamp = src_vb->vb2_buf.timestamp;
 
+	if (fps_start != 0) {
+		time_diff = ktime_sub(ktime_get(), time_stemp);
+		fps_duration = ktime_add(fps_duration, time_diff);
+		if (time_diff > 0)
+			pr_err("[MDP time]    *COST* Buffer out config cost %lld us\n", ktime_to_us(time_diff));
+		else
+			pr_err("[MDP time]    *COST* Buffer out config cost 0\n");
+		time_stemp = ktime_get();
+	}
+
 	ret = mdp_vpu_process(&ctx->vpu, &param);
 	if (ret) {
 		dev_err(&ctx->mdp_dev->pdev->dev,
 			"VPU MDP process failed: %d\n", ret);
 		goto worker_end;
+	}
+	if (fps_start != 0) {
+		time_diff = ktime_sub(ktime_get(), time_stemp);
+		fps_duration = ktime_add(fps_duration, time_diff);
+		if (time_diff > 0)
+			pr_err("[MDP time]    *COST* SCP only %lld us\n", ktime_to_us(time_diff));
+		else
+			pr_err("[MDP time]    *COST* SCP only 0\n");
+		time_stemp = ktime_get();
+	}
+	if (fps_start != 0) {
+		time_diff = ktime_sub(ktime_get(), fps_start);
+		if (time_diff > 0)
+			pr_err("[MDP time]  Subtotal: VPU done %lld ms, dur. %lld ms\n", ktime_to_ms(time_diff), ktime_to_ms(fps_duration));
+		else
+			pr_err("[MDP time]  Subtotal: VPU done 0\n");
 	}
 
 	task.config = ctx->vpu.config;
@@ -147,6 +203,14 @@ static void mdp_m2m_worker(struct work_struct *work)
 		dev_err(&ctx->mdp_dev->pdev->dev,
 			"CMDQ sendtask failed: %d\n", ret);
 		goto worker_end;
+	}
+	if (fps_start != 0) {
+		time_diff = ktime_sub(ktime_get(), fps_start);
+		if (time_diff > 0)
+			pr_err("[MDP time]  Subtotal: CMDQ done %lld ms, dur. %lld ms\n", ktime_to_ms(time_diff), ktime_to_ms(fps_duration));
+		else
+			pr_err("[MDP time]  Subtotal: CMDQ done 0\n");
+		pr_err("[MDP time]^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ %d end\n", frame_seq);
 	}
 
 	return;
@@ -665,6 +729,8 @@ static int mdp_m2m_open(struct file *file)
 	}
 	ctx->fh.m2m_ctx = ctx->m2m_ctx;
 
+	fps_start = ktime_get();
+	printk("moudy debug start %lld \n", fps_start);
 	INIT_WORK(&ctx->work, mdp_m2m_worker);
 
 	ret = mdp_frameparam_init(&ctx->curr_param);
@@ -724,6 +790,10 @@ static int mdp_m2m_release(struct file *file)
 
 	mdp_dbg(1, "%s [%d]", dev_name(&mdp->pdev->dev), ctx->id);
 	kfree(ctx);
+
+	fps_start = 0;
+	fps_duration = 0;
+	frame_seq = 0;
 
 	return 0;
 }

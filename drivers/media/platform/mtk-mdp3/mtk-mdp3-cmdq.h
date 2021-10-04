@@ -49,6 +49,7 @@ struct mdp_cmdq_cb_param {
 	u8 num_comps;
 	void *mdp_ctx;
 	bool finalize;
+	u32 frame_index;
 };
 
 struct mdp_dev;
