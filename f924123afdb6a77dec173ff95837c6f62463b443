@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2d23315_f35df569",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-10-04T05:22:09Z",
+      "side": 1,
+      "message": "With these CLs properly applied we\u0027re getting some issues with the balloon inflating too much and the VM constantly LMKDing things.\nWe\u0027ll have to wait until that issue is fixed before moving on with these CLs.\n\nSee the bug for more details.",
+      "revId": "f924123afdb6a77dec173ff95837c6f62463b443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
