@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c52c3fc0_e3621caf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-10-04T21:14:51Z",
+      "side": 1,
+      "message": "Hey, here\u0027s what I put in my email a few days ago, I hope you received it:\n\nI appreciate your willingness to keep things neat, but I don\u0027t think\nthe driver self IDing itself is very orthodox. I can\u0027t find any other\ndriver doing this. What happens if the kernel decides to already use\nan ID for something else (like another i2c controller) that this\ndevice already wants to grab from the dt?\n\nYou might get a NACK for this upstream.\n\nAliases should be simple enough and there is prior art on other\ndevices for this. I\u0027m familiar with rk3288.dtsi\u0027s way, for example. I\nguess something similar should be done (with all HPS peripherals) in\nour socfpga_arria10.dtsi.",
+      "revId": "71ed1b60a4fac322d27fdd1074c8ea2dfb786e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb4af4f2_143327b1",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-10-04T21:14:51Z",
+      "side": 1,
+      "message": "It should be like this.",
+      "revId": "71ed1b60a4fac322d27fdd1074c8ea2dfb786e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2aaece6_e5a7d893",
+        "filename": "arch/arm/boot/dts/socfpga_arria10.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-10-04T21:14:51Z",
+      "side": 1,
+      "message": "Perhaps add aliases {i2c0\u003d....} in here.",
+      "revId": "71ed1b60a4fac322d27fdd1074c8ea2dfb786e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
