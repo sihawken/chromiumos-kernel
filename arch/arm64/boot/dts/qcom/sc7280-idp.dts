@@ -83,6 +83,10 @@
 	};
 };
 
+&remoteproc_wpss {
+	status = "okay";
+};
+
 &bluetooth {
 	vddio-supply = <&vreg_l19b_1p8>;
 };
