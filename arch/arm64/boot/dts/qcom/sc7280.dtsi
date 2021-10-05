@@ -3311,7 +3311,7 @@
 				      <0 0xaea1000 0 0x400>;
 
 				interrupt-parent = <&mdss>;
-				interrupts = <14 IRQ_TYPE_NONE>;
+				interrupts = <14>;
 
 				clocks = <&rpmhcc RPMH_CXO_CLK>,
 					 <&gcc GCC_EDP_CLKREF_EN>,
