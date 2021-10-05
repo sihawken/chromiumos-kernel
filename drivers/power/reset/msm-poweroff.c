@@ -61,7 +61,7 @@ static struct notifier_block restart_nb = {
 	.priority = 128,
 };
 
-static void do_msm_poweroff(void)
+static void __maybe_unused do_msm_poweroff(void)
 {
 #if IS_ENABLED(CONFIG_POWER_RESET_MSM_DOWNLOAD_MODE)
 	writel(0, dload_imem_addr);
@@ -125,8 +125,6 @@ static int msm_restart_probe(struct platform_device *pdev)
 		return -ENXIO;
 
 	register_restart_handler(&restart_nb);
-
-	pm_power_off = do_msm_poweroff;
 
 	return 0;
 }
