@@ -46,6 +46,30 @@
       },
       "revId": "7ce6d53782d88638941cc687cfcedc78625fc0bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b2d9205_71dee618",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4052,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-10-05T01:48:38Z",
+      "side": 1,
+      "message": "CLUSTER_MAX limits isolated and skipped, but not scanned. We still can scan significantly more than nr_to_scan.",
+      "parentUuid": "9fa05b10_cb4699b9",
+      "range": {
+        "startLine": 4052,
+        "startChar": 0,
+        "endLine": 4052,
+        "endChar": 49
+      },
+      "revId": "7ce6d53782d88638941cc687cfcedc78625fc0bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
