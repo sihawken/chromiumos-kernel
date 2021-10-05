@@ -28,7 +28,7 @@ static struct notifier_block restart_nb = {
 	.priority = 128,
 };
 
-static void do_msm_poweroff(void)
+static void __maybe_unused do_msm_poweroff(void)
 {
 	deassert_pshold(&restart_nb, 0, NULL);
 }
@@ -44,8 +44,6 @@ static int msm_restart_probe(struct platform_device *pdev)
 		return PTR_ERR(msm_ps_hold);
 
 	register_restart_handler(&restart_nb);
-
-	pm_power_off = do_msm_poweroff;
 
 	return 0;
 }
