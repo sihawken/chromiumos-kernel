@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f6a768f_84640e77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-05T13:38:52Z",
+      "side": 1,
+      "message": "Upstream had quite a few comments regarding this patch - including an alternative solution proposed by the driver maintainer (Hayes Wang). Can we pick up the alternative solution instead?",
+      "revId": "d5a41a612663eb92fb01d067ef39df0158c66b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
