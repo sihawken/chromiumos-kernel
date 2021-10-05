@@ -467,7 +467,7 @@
 	// 		};
 	//
 	// 		sound_multimedia2_codec: codec {
-	// 			sound-dai = <&mdss_dp>;
+	// 			sound-dai = <&msm_dp>;
 	// 		};
 	// 	};
 	// };
@@ -870,17 +870,15 @@ ap_h1_i2c: &i2c12 {
 // };
 //
 // &mdss {
-// 	status = "okay";
+//	status = "okay";
 // };
-//
-// &mdss_dp {
-// 	status = "okay";
-// 	pinctrl-names = "default";
-// 	pinctrl-0 = <&dp_hot_plug_det>;
-// 	data-lanes = <0 1>;
-// 	vdda-1p2-supply = <&vdda_usb_ss_dp_1p2>;
-// 	vdda-0p9-supply = <&vdda_usb_ss_dp_core>;
-// };
+
+&msm_dp {
+	status = "okay";
+	data-lanes = <0 1>;
+	vdda-1p2-supply = <&vdda_usb_ss_dp_1p2>;
+	vdda-0p9-supply = <&vdda_usb_ss_dp_core>;
+};
 
 &pcie1 {
         status = "okay";
