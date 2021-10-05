@@ -117,12 +117,12 @@ int apu_power_device_register(enum DVFS_USER user, struct platform_device *pdev)
 }
 
 // dedicated to unregister from a cooling device
-void apu_power_device_unregister(enum DVFS_USER user)
+void apu_power_device_unregister(enum DVFS_USER user, struct platform_device *pdev)
 {
 	mutex_lock(&power_ctl_mtx);
 
 #if APUSYS_DEVFREQ_COOLING
-	unregister_devfreq_cooling(user);
+	unregister_devfreq_cooling(pdev, user);
 #endif
 	mutex_unlock(&power_ctl_mtx);
 

@@ -263,6 +263,9 @@ static void mdw_rpmsg_remove(struct rpmsg_device *rpdev)
 	struct mdw_device *mdev = dev_get_drvdata(&rpdev->dev);
 
 	mdev->dev_funcs->sw_deinit(mdev);
+	if (atomic_read(&g_inited))
+		atomic_dec(&g_inited);
+
 	mdw_dev_deinit(mdev);
 	mdw_dbg_deinit();
 	mdw_sysfs_deinit(mdev);

@@ -55,7 +55,7 @@ extern uint32_t efuse[APUSYS_EFUSE_NUM];
 uint8_t apusys_freq_to_opp(enum DVFS_VOLTAGE_DOMAIN buck_domain, uint32_t freq);
 
 int register_devfreq_cooling(struct platform_device *pdev, enum DVFS_USER user);
-void unregister_devfreq_cooling(enum DVFS_USER user);
+void unregister_devfreq_cooling(struct platform_device *pdev, enum DVFS_USER user);
 void start_monitor_devfreq_cooling(enum DVFS_USER user);
 void stop_monitor_devfreq_cooling(enum DVFS_USER user);
 

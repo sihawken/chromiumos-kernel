@@ -434,11 +434,17 @@ out_free_rproc:
 
 static int apu_remove(struct platform_device *pdev)
 {
+	struct device *dev = &pdev->dev;
 	struct mtk_apu *apu = platform_get_drvdata(pdev);
 	struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
 
 	if (hw_ops->exit)
 		hw_ops->exit(apu);
+
+	dev_pm_genpd_remove_notifier(dev);
+	pm_runtime_put_sync(&pdev->dev);
+
+	apusys_post_exit();
 
 	rproc_del(apu->rproc);
 
@@ -457,6 +463,7 @@ static int apu_remove(struct platform_device *pdev)
 		return -EINVAL;
 	}
 	hw_ops->apu_memmap_remove(apu);
+	pm_runtime_disable(dev);
 
 	rproc_free(apu->rproc);
 

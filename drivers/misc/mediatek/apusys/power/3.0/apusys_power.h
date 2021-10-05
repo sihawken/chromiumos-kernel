@@ -89,7 +89,7 @@ struct apusys_power_device {
 /* APUSYS Common Usage */
 extern bool apusys_power_check(void);
 extern int apu_power_device_register(enum DVFS_USER, struct platform_device *pdev);
-extern void apu_power_device_unregister(enum DVFS_USER);
+extern void apu_power_device_unregister(enum DVFS_USER, struct platform_device *pdev);
 extern int apu_power_callback_device_register(enum POWER_CALLBACK_USER user,
 		void (*power_on_callback)(void *para),
 		void (*power_off_callback)(void *para));

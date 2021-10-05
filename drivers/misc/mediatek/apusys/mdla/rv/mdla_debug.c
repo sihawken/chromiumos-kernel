@@ -148,6 +148,7 @@ void mdla_debugfs_exit(void)
 	mutex_destroy(&mdla_ipi_mtx);
 	apu_ctrl_unregister_channel(MDLA_SEND_CMD_COMPL_ID);
 #endif
+#if 0
 	REMOVE_MDLA_DEBUGFS(timeout);
 	REMOVE_MDLA_DEBUGFS(poweroff_time);
 	REMOVE_MDLA_DEBUGFS(ulog);
@@ -169,6 +170,8 @@ void mdla_debugfs_exit(void)
 	REMOVE_MDLA_DEBUGFS(C14);
 	REMOVE_MDLA_DEBUGFS(C15);
 	REMOVE_MDLA_DEBUGFS(preempt_times);
+#endif
+	debugfs_remove_recursive(mdla_droot);
 }
 
 #if 0

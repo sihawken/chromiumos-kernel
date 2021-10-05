@@ -280,6 +280,21 @@ static int opp_tbl_to_freq_tbl(struct device *dev, enum DVFS_USER user)
 	return ret;
 }
 
+static void remove_opp_tbl(struct device *dev, enum DVFS_USER user)
+{
+	enum DVFS_VOLTAGE_DOMAIN buck_domain;
+	int opp_num;
+	unsigned long freq;
+
+	buck_domain = apusys_user_to_buck_domain[user];
+
+	LOG_INF("%s buck_domain:%d\n", __func__, buck_domain);
+	for (opp_num = 0 ; opp_num < APUSYS_MAX_NUM_OPPS ; opp_num++) {
+		freq = apusys_opps.opps[opp_num][buck_domain].freq * 1000;
+		dev_pm_opp_remove(dev, freq);
+	}
+}
+
 // all core user can call this API but only leading_user can afford instance
 int register_devfreq_cooling(struct platform_device *pdev, enum DVFS_USER user)
 {
@@ -368,8 +383,9 @@ remove_devfreq:
 EXPORT_SYMBOL(register_devfreq_cooling);
 
 // all core user can call this API but only leading_user can afford instance
-void unregister_devfreq_cooling(enum DVFS_USER user)
+void unregister_devfreq_cooling(struct platform_device *pdev, enum DVFS_USER user)
 {
+	struct device *dev = &pdev->dev;
 	struct apu_pwr_devfreq_st *apu_pwr_devfreq_ptr;
 	enum DVFS_USER_TYPE user_type;
 
@@ -392,16 +408,20 @@ void unregister_devfreq_cooling(enum DVFS_USER user)
 			apu_pwr_devfreq_ptr->apu_devfreq->dev.parent,
 			apu_pwr_devfreq_ptr->apu_devfreq);
 
-	if (apu_pwr_devfreq_ptr->apu_devfreq_cooling)
+	if (apu_pwr_devfreq_ptr->apu_devfreq_cooling) {
 		devfreq_cooling_unregister(
 			apu_pwr_devfreq_ptr->apu_devfreq_cooling);
+		apu_pwr_devfreq_ptr->apu_devfreq_cooling = NULL;
+	}
 
 	if (apu_pwr_devfreq_ptr->apu_devfreq) {
 		devm_devfreq_remove_device(
 			apu_pwr_devfreq_ptr->apu_devfreq->dev.parent,
 			apu_pwr_devfreq_ptr->apu_devfreq);
+		apu_pwr_devfreq_ptr->apu_devfreq = NULL;
 	}
 
+	remove_opp_tbl(dev, user);
 	apu_pwr_devfreq_ptr->ref_cnt = 0;
 }
 EXPORT_SYMBOL(unregister_devfreq_cooling);
@@ -483,7 +503,7 @@ int register_devfreq_cooling(struct platform_device *pdev, enum DVFS_USER user)
 }
 EXPORT_SYMBOL(register_devfreq_cooling);
 
-void unregister_devfreq_cooling(enum DVFS_USER user)
+void unregister_devfreq_cooling(struct platform_device *pdev, enum DVFS_USER user)
 {
 }
 EXPORT_SYMBOL(unregister_devfreq_cooling);

@@ -62,17 +62,13 @@ static int mdla_probe(struct platform_device *pdev)
 
 static int mdla_remove(struct platform_device *pdev)
 {
-	int ret = 0;
 	struct device *dev = &pdev->dev;
 
 	//ret = apu_device_power_off(MDLA0);
 	dev_info(dev, "mdla remove start\n");
-	if (!ret) {
-		dev_info(dev, "%s power off mdla device success\n", __func__);
-	} else {
-		dev_info(dev, "%s power off mdla device %d fail\n", __func__);
-		return -1;
-	}
+
+	mdla_ipi_deinit();
+	apu_power_device_unregister(MDLA0, pdev);
 	kfree(platform_get_drvdata(pdev));
 	dev_info(dev, "%s remove pass\n", __func__);
 	return 0;

@@ -638,6 +638,7 @@ static int sw_logger_create_sysfs(struct device *dev)
 static void sw_logger_remove_sysfs(struct device *dev)
 {
 	sysfs_remove_bin_file(root_dir, &bin_attr_apusys_log);
+	kobject_put(root_dir);
 }
 
 static int sw_logger_create_debugfs(struct device *dev)
