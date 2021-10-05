@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d094720a_da1e08c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-10-05T16:23:43Z",
+      "side": 1,
+      "message": "I still haven\u0027t  heard anything after the original Reviewed-by from Mika on the pdx86 maintainer\u0027s branch, which is disappointing. I\u0027m going to go ahead and submit this, and hopefully revert + replace once we have some finality on the upstream patch.",
+      "revId": "b4f7f7f44a52bc342d8022e7484896554e84c93b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
