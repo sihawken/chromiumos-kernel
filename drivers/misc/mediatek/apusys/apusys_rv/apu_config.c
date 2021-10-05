@@ -80,7 +80,7 @@ int apu_config_setup(struct mtk_apu *apu)
 		goto out;
 	}
 
-	#if 0
+	#if 1
 	ret = vpu_set_init_info(apu);
 	if (ret) {
 		dev_err(apu->dev, "apu vpu config init failed\n");
@@ -103,7 +103,7 @@ out:
 void apu_config_remove(struct mtk_apu *apu)
 {
 	apu_ipi_config_remove(apu);
-	#if 0
+	#if 1
 	vpu_init_info_remove(apu);
 	#endif
 	dma_free_coherent(apu->dev, CONFIG_SIZE,

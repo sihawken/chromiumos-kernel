@@ -147,9 +147,8 @@ void apu_timesync_remove(struct mtk_apu *apu);
 extern const struct mtk_apu_platdata mt8195_platdata;
 extern const struct mtk_apu_platdata mt8192_platdata;
 
-//extern int vpu_set_init_info(struct mtk_apu *apu);
-//extern int vpu_init_info_remove(struct mtk_apu *apu);
-
+extern int vpu_set_init_info(struct mtk_apu *apu);
+extern int vpu_init_info_remove(struct mtk_apu *apu);
 extern int apu_deepidle_init(struct mtk_apu *apu);
 extern void apu_deepidle_exit(struct mtk_apu *apu);
 #endif /* APU_H */
