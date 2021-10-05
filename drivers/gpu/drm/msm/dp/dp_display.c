@@ -424,7 +424,7 @@ static int dp_display_usbpd_configure_cb(struct device *dev)
 {
 	struct dp_display_private *dp = dev_get_dp_display_private(dev);
 
-	dp_display_host_init(dp, false);
+	dp_display_host_init(dp, true);
 
 	return dp_display_process_hpd_high(dp);
 }
@@ -1464,9 +1464,16 @@ void msm_dp_irq_postinstall(struct msm_dp *dp_display)
 
 	dp = container_of(dp_display, struct dp_display_private, dp_display);
 
+	// Need to run the kthread regardless of hpd being anything beyond a
+	// simple high/low
 	dp_hpd_event_setup(dp);
 
-	dp_add_event(dp, EV_HPD_INIT_SETUP, 0, dp->id * 10);
+	if (of_property_read_bool(dp->pdev->dev.of_node, "no-hpd")) {
+		enable_irq(dp->irq);
+		dp_hpd_connect(dp->usbpd, true);
+	} else {
+		dp_add_event(dp, EV_HPD_INIT_SETUP, 0, dp->id * 10);
+	}
 }
 
 void msm_dp_debugfs_init(struct msm_dp *dp_display, struct drm_minor *minor)
