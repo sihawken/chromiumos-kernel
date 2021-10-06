@@ -727,6 +727,8 @@ static int mdrv_DPTx_TrainingFlow(struct mtk_dp *mtk_dp, u8 ubLaneRate, u8 ubLan
 	memset(ubTempValue, 0x0, sizeof(ubTempValue));
 	memset(ubDPCP_Buffer1, 0x0, sizeof(ubDPCP_Buffer1));
 
+	dev_info(mtk_dp->dev, "training on ubLaneRate = 0x%x, ubLaneCount = 0x%x\n", ubLaneRate, ubLaneCount);
+
 	drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00600, ubTempValue, 0x1);
 	if (ubTempValue[0] != 0x01) {
 		ubTempValue[0] = 0x01;
@@ -928,11 +930,6 @@ static bool mdrv_DPTx_CheckSinkCap(struct mtk_dp *mtk_dp)
 	mtk_dp->training_info.ubLinkLaneCount =
 		((bTempBuffer[0x2]&0x1F) >= MAX_LANECOUNT) ?
 		MAX_LANECOUNT : (bTempBuffer[0x2]&0x1F);
-
-	if (mtk_dp->training_info.ubLinkRate > 0x14) {
-		if (mtk_dp->training_info.ubLinkLaneCount > 2)
-			mtk_dp->training_info.ubLinkLaneCount = 2;
-	}
 #endif
 
 #if ENABLE_DPTX_FIX_TPS2
@@ -1060,10 +1057,6 @@ int mdrv_DPTx_SetTrainingStart(struct mtk_dp *mtk_dp)
 		mtk_dp->training_info.ubLinkLaneCount =
 			(ubLaneCount >= MAX_LANECOUNT) ?
 			MAX_LANECOUNT : ubLaneCount;
-		if (mtk_dp->training_info.ubLinkRate > 0x14) {
-			if (mtk_dp->training_info.ubLinkLaneCount > 2)
-				mtk_dp->training_info.ubLinkLaneCount = 2;
-		}
 #endif
 		if (mtk_dp->training_info.bSinkEXTCAP_En)
 			drm_dp_dpcd_read(&mtk_dp->aux, DPCD_02002, ubTemp, 0x1);
@@ -2087,7 +2080,10 @@ mtk_dp_bridge_mode_valid(struct drm_bridge *bridge,
 
 	rx_linkrate = (u32)mtk_dp->training_info.ubLinkRate * 270000;
 
-	if (rx_linkrate * mtk_dp->training_info.ubLinkLaneCount < mode->clock * 24)
+	if (rx_linkrate * mtk_dp->training_info.ubLinkLaneCount < mode->clock * 24 / 3)
+		return MODE_CLOCK_HIGH;
+
+	if (mode->clock > 600000)
 		return MODE_CLOCK_HIGH;
 
 	return MODE_OK;
