@@ -46,6 +46,30 @@
       },
       "revId": "a124a9b48ce633c131d6bf2baa292c8cd04e3b1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aed7dfa_60ea4335",
+        "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1516044
+      },
+      "writtenOn": "2021-10-06T23:27:05Z",
+      "side": 0,
+      "message": "you can add it in this CL,  as long as this CL by cwd@ gets merged first:  https://chromium-review.googlesource.com/c/chromiumos/platform2/+/3202032  .   Maybe do cq-depend.",
+      "parentUuid": "38cfbf6d_7f266784",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 29
+      },
+      "revId": "a124a9b48ce633c131d6bf2baa292c8cd04e3b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
