@@ -22,6 +22,30 @@
       },
       "revId": "a124a9b48ce633c131d6bf2baa292c8cd04e3b1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38cfbf6d_7f266784",
+        "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-10-06T00:53:24Z",
+      "side": 0,
+      "message": "That\u0027s in the next CL, or am I misunderstanding?",
+      "parentUuid": "5b73f760_20af06ef",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 29
+      },
+      "revId": "a124a9b48ce633c131d6bf2baa292c8cd04e3b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
