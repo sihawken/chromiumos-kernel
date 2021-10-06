@@ -16,6 +16,24 @@
       "message": "Upstream had quite a few comments regarding this patch - including an alternative solution proposed by the driver maintainer (Hayes Wang). Can we pick up the alternative solution instead?",
       "revId": "d5a41a612663eb92fb01d067ef39df0158c66b1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bcae9e2_9cb2ad6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-10-06T02:58:16Z",
+      "side": 1,
+      "message": "Hsin-yi,\nCould you help to respin the fix?",
+      "parentUuid": "5f6a768f_84640e77",
+      "revId": "d5a41a612663eb92fb01d067ef39df0158c66b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
