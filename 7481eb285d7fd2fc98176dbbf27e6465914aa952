@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e653502_7d2e89f5",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-10-06T03:44:57Z",
+      "side": 1,
+      "message": "I think this is a problem. Let\u0027s remove for now?",
+      "range": {
+        "startLine": 634,
+        "startChar": 0,
+        "endLine": 634,
+        "endChar": 25
+      },
+      "revId": "7481eb285d7fd2fc98176dbbf27e6465914aa952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
