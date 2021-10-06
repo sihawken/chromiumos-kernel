@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33bcd94d_d834a02d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524102
+      },
+      "writtenOn": "2021-10-06T07:38:17Z",
+      "side": 1,
+      "message": "Hey,\n\nI based this idea on this driver:\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/input/joystick/adc-joystick.c?h\u003dv5.15-rc3#n107\nwhich uses the `reg` field for the device number. Here, reg is already\nused for something else, so I added a new one.\n\nI will try to upstream this for now. If that doesn\u0027t work, I\u0027ll do the aliases.",
+      "parentUuid": "c52c3fc0_e3621caf",
+      "revId": "71ed1b60a4fac322d27fdd1074c8ea2dfb786e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb4af4f2_143327b1",
