@@ -36,6 +36,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81cd1647_03ae72c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-10-06T13:50:40Z",
+      "side": 1,
+      "message": "It doesn\u0027t matter if aliases are not self contained and a little awkward. Using aliases is how other drivers do this and it\u0027s just what people would expect. There\u0027s no reason to innovate and do something different. Just use aliases.",
+      "revId": "71ed1b60a4fac322d27fdd1074c8ea2dfb786e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb4af4f2_143327b1",
