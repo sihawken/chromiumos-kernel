@@ -141,6 +141,30 @@
       },
       "revId": "83233e4b9b7b5b947ddd60cf97a1013c6b7375ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87000efe_ab8ab43c",
+        "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1516044
+      },
+      "writtenOn": "2021-10-06T00:41:46Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "8d5df0c1_9b399fbe",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "83233e4b9b7b5b947ddd60cf97a1013c6b7375ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
