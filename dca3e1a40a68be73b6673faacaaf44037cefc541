@@ -140,6 +140,24 @@
       "parentUuid": "84baa5d0_f5e138fd",
       "revId": "dca3e1a40a68be73b6673faacaaf44037cefc541",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fbdb4c3_4a36c415",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-10-06T04:09:32Z",
+      "side": 1,
+      "message": "So I guess this is still needed for now. There was no reply from Dafna. Should I land this and the next CL for the time being?",
+      "parentUuid": "d1626b83_03269de2",
+      "revId": "dca3e1a40a68be73b6673faacaaf44037cefc541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
