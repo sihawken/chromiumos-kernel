@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2388c132_0fceaead",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318427
+      },
+      "writtenOn": "2021-10-06T09:34:13Z",
+      "side": 1,
+      "message": "RTL8153-DD works fine after applying this series.",
+      "revId": "70778cc4bc84676ab0b71642f061c3dc2a6e7b8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
