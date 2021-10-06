@@ -34,6 +34,24 @@
       "parentUuid": "5f6a768f_84640e77",
       "revId": "d5a41a612663eb92fb01d067ef39df0158c66b1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a87f899_75761e6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-10-06T03:51:01Z",
+      "side": 1,
+      "message": "Yes, We\u0027ve already verified the alternative solution in CL:3195359. However, it seems that a few reviewers have different opinions. (eg. whether EPROTO should recover)\n\nBut the alternative is recently in the tree:　https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git/commit/?id\u003dbaf33d7a7564. So let\u0027s use this version.",
+      "parentUuid": "9bcae9e2_9cb2ad6d",
+      "revId": "d5a41a612663eb92fb01d067ef39df0158c66b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
