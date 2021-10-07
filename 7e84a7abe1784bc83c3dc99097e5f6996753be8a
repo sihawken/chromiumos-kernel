@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb512355_f5a3905e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2021-10-07T07:33:29Z",
+      "side": 1,
+      "message": "Thanks for Nuvoton team following up OEM KANO and BRASK project!\nHi David, as per our discussion, I answer below regarding to your findings,\n\n1. yes, please included CONFIG_SND_SOC_INTEL_SOF_NAU8825_MACH\u003dm in chromeos kernel config.\n2. add Chromebox support by quirk table.\n3. no need MODULE_ALIAS anymore by using MODULE_DEVICE_TABLE.",
+      "revId": "7e84a7abe1784bc83c3dc99097e5f6996753be8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99efe44_4785b131",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2021-10-07T07:33:29Z",
+      "side": 1,
+      "message": "Hi David,\n  I refer to add the chromebox support here. Instead of using soc_intel_is_adl(). Thanks!\n  \n\t\t.driver_data \u003d (kernel_ulong_t)(SOF_NAU8825_SSP_CODEC(0) |\n\t\t\t\t\tSOF_NAU8825_NUM_HDMIDEV(4)),",
+      "revId": "7e84a7abe1784bc83c3dc99097e5f6996753be8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbebf8e4_7dbd593b",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2021-10-07T07:33:29Z",
+      "side": 1,
+      "message": "Hi David,\n  You are right! Remove all MODULE_ALIAS. MODULE_DEVICE_TABLE can take care of it!",
+      "revId": "7e84a7abe1784bc83c3dc99097e5f6996753be8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
