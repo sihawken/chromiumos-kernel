@@ -104,6 +104,24 @@
       "parentUuid": "bbebf8e4_7dbd593b",
       "revId": "7e84a7abe1784bc83c3dc99097e5f6996753be8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97d325d8_9e93649c",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-10-07T12:00:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1bb6358_f05dd81f",
+      "revId": "7e84a7abe1784bc83c3dc99097e5f6996753be8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
