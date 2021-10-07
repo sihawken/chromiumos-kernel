@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6eb1c511_93b90d76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-10-07T08:18:29Z",
+      "side": 1,
+      "message": "Hi Mac,\nAbout question 1, would it need to add extra patch to gerrit? If yes, I can provide it that is based on current 5.10.70?",
+      "parentUuid": "cb512355_f5a3905e",
+      "revId": "7e84a7abe1784bc83c3dc99097e5f6996753be8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b99efe44_4785b131",
         "filename": "sound/soc/intel/boards/sof_nau8825.c",
         "patchSetId": 9
@@ -31,6 +49,24 @@
       "writtenOn": "2021-10-07T07:33:29Z",
       "side": 1,
       "message": "Hi David,\n  I refer to add the chromebox support here. Instead of using soc_intel_is_adl(). Thanks!\n  \n\t\t.driver_data \u003d (kernel_ulong_t)(SOF_NAU8825_SSP_CODEC(0) |\n\t\t\t\t\tSOF_NAU8825_NUM_HDMIDEV(4)),",
+      "revId": "7e84a7abe1784bc83c3dc99097e5f6996753be8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df17a93d_7655cb9c",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-10-07T08:18:29Z",
+      "side": 1,
+      "message": "Hi Mac,\nOK, I\u0027ll follow this method.",
+      "parentUuid": "b99efe44_4785b131",
       "revId": "7e84a7abe1784bc83c3dc99097e5f6996753be8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
