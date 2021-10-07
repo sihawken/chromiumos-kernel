@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78ed3d93_b4821546",
+        "filename": "drivers/clk/rockchip/clk-rk3399.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-10-07T18:28:02Z",
+      "side": 1,
+      "message": "In CL:1574581 (the 4.19 pick of the rk3288 version of this patch), I had a note:\n\n```\n[dianders: changed naming to match commit bf297420cce5 (\"clk:\n rockchip: Limit use of USB PHY clock to USB on rk3288\")]\n```\n \nIt doesn\u0027t really matter, but you could do that too. ;-)",
+      "range": {
+        "startLine": 152,
+        "startChar": 55,
+        "endLine": 152,
+        "endChar": 65
+      },
+      "revId": "5e238c55bbdcb3eb510793ac2273a57f4426913b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
