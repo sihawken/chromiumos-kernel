@@ -86,6 +86,24 @@
       "message": "Hi David,\n  You are right! Remove all MODULE_ALIAS. MODULE_DEVICE_TABLE can take care of it!",
       "revId": "7e84a7abe1784bc83c3dc99097e5f6996753be8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1bb6358_f05dd81f",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-10-07T08:19:35Z",
+      "side": 1,
+      "message": "Hi Mac,\nI\u0027ll refine it.",
+      "parentUuid": "bbebf8e4_7dbd593b",
+      "revId": "7e84a7abe1784bc83c3dc99097e5f6996753be8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
