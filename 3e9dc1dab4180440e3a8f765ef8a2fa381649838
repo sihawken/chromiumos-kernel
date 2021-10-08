@@ -22,6 +22,30 @@
       },
       "revId": "3e9dc1dab4180440e3a8f765ef8a2fa381649838",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18617c23_436a2194",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-10-08T22:35:02Z",
+      "side": 1,
+      "message": "Actually, it _might_ be better to use dev_err(). I\u0027m not sure that the drm_dev that I got is specific to the bridge chip...\n\nIn any case, all the ALL CAPITAL ones are deprecated.\n\nhttps://patchwork.freedesktop.org/patch/msgid/20210921082757.RFC.1.Ibd82d98145615fa55f604947dc6a696cc82e8e43@changeid",
+      "parentUuid": "c23ef2e4_898ca9e6",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "3e9dc1dab4180440e3a8f765ef8a2fa381649838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
