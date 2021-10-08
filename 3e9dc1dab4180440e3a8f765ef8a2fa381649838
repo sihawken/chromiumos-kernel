@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23ef2e4_898ca9e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-10-08T22:17:36Z",
+      "side": 1,
+      "message": "What\u0027s the benefit of replacing DRM_ERROR() with drm_err()? I don\u0027t see much difference in the log?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "3e9dc1dab4180440e3a8f765ef8a2fa381649838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
