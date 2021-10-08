@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a13c41b_e7317688",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-10-08T02:57:16Z",
+      "side": 1,
+      "message": "Same comment about UPSTREAM",
+      "revId": "72f2358985f5869f2ede8eb33abd71b43cc0847d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
