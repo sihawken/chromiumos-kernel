@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2d65d2c_0cdbe463",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-10-08T03:05:21Z",
+      "side": 1,
+      "message": "I guess there are a bunch of patches that we don\u0027t want to pick?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 39
+      },
+      "revId": "4fd42400e41943b224d5ef108121fe50c02c2bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
