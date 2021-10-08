@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8b21a639_c9c5cc95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2021-10-08T22:42:37Z",
+      "side": 1,
+      "message": "Done. \nI corrected the patch sequence to match with upstream",
+      "parentUuid": "40c9e947_b7aabb32",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 73
+      },
+      "revId": "094f1d3ae2e62e51bf303078f6b85809107bad86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a5e205ef_98b7786e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
