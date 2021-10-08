@@ -46,6 +46,30 @@
       },
       "revId": "3e9dc1dab4180440e3a8f765ef8a2fa381649838",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b32df1c_60127068",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-10-08T22:46:24Z",
+      "side": 1,
+      "message": "Ah, ok.\nThanks for the pointer.\nI\u0027ve never figured out the rules for picking the logging functions.",
+      "parentUuid": "18617c23_436a2194",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "3e9dc1dab4180440e3a8f765ef8a2fa381649838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
