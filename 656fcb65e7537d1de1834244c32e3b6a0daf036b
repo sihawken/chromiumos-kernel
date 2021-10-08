@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08f58532_2a6921e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2021-10-08T07:11:08Z",
+      "side": 1,
+      "message": "All current images for shipping Mediatek based Chrome OS devices use kernels newer than chromeos-4.4.  Therefore this CL is a no-op.",
+      "revId": "656fcb65e7537d1de1834244c32e3b6a0daf036b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
