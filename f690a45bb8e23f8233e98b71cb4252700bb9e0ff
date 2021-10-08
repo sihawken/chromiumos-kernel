@@ -22,6 +22,30 @@
       },
       "revId": "f690a45bb8e23f8233e98b71cb4252700bb9e0ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "835c5f95_15a3ef0c",
+        "filename": "drivers/clk/rockchip/clk-rk3399.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-10-08T23:43:32Z",
+      "side": 1,
+      "message": "ha, I never read \"dmy\" as a short version of \"dummy\". Oops.\n\nI did intend to leave \"my\" as a junk placeholder. And I was intentionally dropping \"dummy\"-related stuff (now that you mentioned it), since I think that\u0027s a go/coil thing. But \"my\" might not actually be the best replacement ;)\n\nI\u0027ll come up with an alternative.",
+      "parentUuid": "c695203d_e1e904f9",
+      "range": {
+        "startLine": 152,
+        "startChar": 23,
+        "endLine": 152,
+        "endChar": 25
+      },
+      "revId": "f690a45bb8e23f8233e98b71cb4252700bb9e0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
