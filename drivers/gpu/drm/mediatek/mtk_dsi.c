@@ -31,6 +31,7 @@
 #include "mtk_drm_ddp_comp.h"
 
 #define DSI_START		0x00
+#define DSI_VM_START		BIT(16)
 
 #define DSI_INTEN		0x08
 
@@ -40,6 +41,7 @@
 #define TE_RDY_INT_FLAG			BIT(2)
 #define VM_DONE_INT_FLAG		BIT(3)
 #define EXT_TE_RDY_INT_FLAG		BIT(4)
+#define VM_CMD_DONE_INT_FLAG		BIT(5)
 #define DSI_BUSY			BIT(31)
 
 #define DSI_CON_CTRL		0x10
@@ -131,6 +133,8 @@
 
 #define DSI_VM_CMD_CON		0x130
 #define VM_CMD_EN			BIT(0)
+#define VM_LONG_PKT			BIT(1)
+#define TS_VBP_EN			BIT(4)
 #define TS_VFP_EN			BIT(5)
 
 #define DSI_SHADOW_DEBUG	0x190U
@@ -141,9 +145,9 @@
 #define SHORT_PACKET			0
 #define LONG_PACKET			2
 #define BTA				BIT(2)
-#define DATA_ID				(0xff << 8)
-#define DATA_0				(0xff << 16)
-#define DATA_1				(0xff << 24)
+#define DATA_ID				(0xffUL << 8)
+#define DATA_0				(0xffUL << 16)
+#define DATA_1				(0xffUL << 24)
 
 #define MMSYS_SW_RST_DSI_B BIT(25)
 
@@ -360,7 +364,7 @@ static void mtk_dsi_set_mode(struct mtk_dsi *dsi)
 static void mtk_dsi_set_vm_cmd(struct mtk_dsi *dsi)
 {
 	mtk_dsi_mask(dsi, DSI_VM_CMD_CON, VM_CMD_EN, VM_CMD_EN);
-	mtk_dsi_mask(dsi, DSI_VM_CMD_CON, TS_VFP_EN, TS_VFP_EN);
+	mtk_dsi_mask(dsi, DSI_VM_CMD_CON, TS_VFP_EN | TS_VBP_EN, TS_VFP_EN | TS_VBP_EN);
 }
 
 static void mtk_dsi_ps_control_vact(struct mtk_dsi *dsi)
@@ -549,7 +553,8 @@ static void mtk_dsi_set_cmd_mode(struct mtk_dsi *dsi)
 
 static void mtk_dsi_set_interrupt_enable(struct mtk_dsi *dsi)
 {
-	u32 inten = LPRX_RD_RDY_INT_FLAG | CMD_DONE_INT_FLAG | VM_DONE_INT_FLAG;
+	u32 inten = LPRX_RD_RDY_INT_FLAG | CMD_DONE_INT_FLAG |
+		    VM_DONE_INT_FLAG | VM_CMD_DONE_INT_FLAG;
 
 	writel(inten, dsi->regs + DSI_INTEN);
 }
@@ -587,15 +592,18 @@ static irqreturn_t mtk_dsi_irq(int irq, void *dev_id)
 {
 	struct mtk_dsi *dsi = dev_id;
 	u32 status, tmp;
-	u32 flag = LPRX_RD_RDY_INT_FLAG | CMD_DONE_INT_FLAG | VM_DONE_INT_FLAG;
+	u32 flag = LPRX_RD_RDY_INT_FLAG | CMD_DONE_INT_FLAG | VM_DONE_INT_FLAG
+		   | VM_CMD_DONE_INT_FLAG;
 
 	status = readl(dsi->regs + DSI_INTSTA) & flag;
 
 	if (status) {
-		do {
-			mtk_dsi_mask(dsi, DSI_RACK, RACK, RACK);
-			tmp = readl(dsi->regs + DSI_INTSTA);
-		} while (tmp & DSI_BUSY);
+		if ((readl(dsi->regs + DSI_MODE_CTRL) & MODE) == 0) {
+			do {
+				mtk_dsi_mask(dsi, DSI_RACK, RACK, RACK);
+				tmp = readl(dsi->regs + DSI_INTSTA);
+			} while (tmp & DSI_BUSY);
+		}
 
 		mtk_dsi_mask(dsi, DSI_INTSTA, status, 0);
 		mtk_dsi_irq_data_set(dsi, status);
@@ -937,13 +945,48 @@ static void mtk_dsi_cmdq(struct mtk_dsi *dsi, const struct mipi_dsi_msg *msg)
 	mtk_dsi_mask(dsi, DSI_CMDQ_SIZE, CMDQ_SIZE, cmdq_size);
 }
 
+static void mtk_dsi_vm_cmdq(struct mtk_dsi *dsi, const struct mipi_dsi_msg *msg)
+{
+	const char *tx_buf = msg->tx_buf;
+	u8 config, cmdq_size, cmdq_off, type = msg->type;
+	u32 reg_val, cmdq_mask, i;
+
+	config = (msg->tx_len > 2) ? VM_LONG_PKT : 0;
+
+	if (msg->tx_len > 2) {
+		cmdq_size = 1 + (msg->tx_len + 3) / 4;
+		cmdq_off = 4;
+		cmdq_mask = VM_LONG_PKT | DATA_ID | DATA_0 | DATA_1;
+		reg_val = (msg->tx_len << 16) | (type << 8) | config;
+	} else {
+		cmdq_size = 1;
+		cmdq_off = 2;
+		cmdq_mask = VM_LONG_PKT | DATA_ID;
+		reg_val = (type << 8) | config;
+	}
+
+	for (i = 0; i < msg->tx_len; i++)
+		mtk_dsi_mask(dsi, (DSI_VM_CMD_CON + cmdq_off + i) & (~0x3U),
+			     (0xffUL << (((i + cmdq_off) & 3U) * 8U)),
+			     tx_buf[i] << (((i + cmdq_off) & 3U) * 8U));
+
+	mtk_dsi_mask(dsi, DSI_VM_CMD_CON, cmdq_mask, reg_val);
+	mtk_dsi_mask(dsi, DSI_START, DSI_VM_START, 0);
+
+	mtk_dsi_mask(dsi, DSI_START, DSI_VM_START, DSI_VM_START);
+}
+
 static ssize_t mtk_dsi_host_send_cmd(struct mtk_dsi *dsi,
 				     const struct mipi_dsi_msg *msg, u8 flag)
 {
-	mtk_dsi_wait_for_idle(dsi);
 	mtk_dsi_irq_data_clear(dsi, flag);
-	mtk_dsi_cmdq(dsi, msg);
-	mtk_dsi_start(dsi);
+	if (msg->flags & MIPI_DSI_MSG_USE_LPM) {
+		mtk_dsi_wait_for_idle(dsi);
+		mtk_dsi_cmdq(dsi, msg);
+		mtk_dsi_start(dsi);
+	} else {
+		mtk_dsi_vm_cmdq(dsi, msg);
+	}
 
 	if (!mtk_dsi_wait_for_irq_done(dsi, flag, 2000))
 		return -ETIME;
@@ -960,13 +1003,16 @@ static ssize_t mtk_dsi_host_transfer(struct mipi_dsi_host *host,
 	void *src_addr;
 	u8 irq_flag = CMD_DONE_INT_FLAG;
 
-	if (readl(dsi->regs + DSI_MODE_CTRL) & MODE) {
+	if (readl(dsi->regs + DSI_MODE_CTRL) & MODE && msg->flags & MIPI_DSI_MSG_USE_LPM) {
 		DRM_ERROR("dsi engine is not command mode\n");
 		return -EINVAL;
 	}
 
 	if (MTK_DSI_HOST_IS_READ(msg->type))
 		irq_flag |= LPRX_RD_RDY_INT_FLAG;
+
+	if (readl(dsi->regs + DSI_MODE_CTRL) & MODE)
+		irq_flag = VM_CMD_DONE_INT_FLAG;
 
 	if (mtk_dsi_host_send_cmd(dsi, msg, irq_flag) < 0)
 		return -ETIME;
