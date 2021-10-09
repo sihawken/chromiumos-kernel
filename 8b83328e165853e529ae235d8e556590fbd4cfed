@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06fc5d4f_0168f2af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2021-10-09T15:11:56Z",
+      "side": 1,
+      "message": "I saw that the automated script had errors, like forge errors and some accounting errros so I wanted to see if I was going to have any forge errors. I did not. I\u0027ll abort this one and wait for William to fix the script since it looks like it affected all release versions.",
+      "revId": "8b83328e165853e529ae235d8e556590fbd4cfed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
