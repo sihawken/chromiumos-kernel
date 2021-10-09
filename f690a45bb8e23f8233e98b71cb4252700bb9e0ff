@@ -46,6 +46,30 @@
       },
       "revId": "f690a45bb8e23f8233e98b71cb4252700bb9e0ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9df71010_5d5df077",
+        "filename": "drivers/clk/rockchip/clk-rk3399.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-10-09T00:00:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "835c5f95_15a3ef0c",
+      "range": {
+        "startLine": 152,
+        "startChar": 23,
+        "endLine": 152,
+        "endChar": 25
+      },
+      "revId": "f690a45bb8e23f8233e98b71cb4252700bb9e0ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
