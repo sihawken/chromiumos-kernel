@@ -16,6 +16,23 @@
       "message": "I saw that the automated script had errors, like forge errors and some accounting errros so I wanted to see if I was going to have any forge errors. I did not. I\u0027ll abort this one and wait for William to fix the script since it looks like it affected all release versions.",
       "revId": "8b83328e165853e529ae235d8e556590fbd4cfed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aab2ae5_4ac9c825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-10-09T16:18:20Z",
+      "side": 1,
+      "message": "Just a reminder - when a CL is abandoned, its Hashtags has to be removed too, as merge_kernel and auto_merge will both use this tag to search for the corresponding CL for a merge.\nIn the future, maybe we can add some improvements on CL search by not only checking CL\u0027s hashtags but also its status.   ",
+      "revId": "8b83328e165853e529ae235d8e556590fbd4cfed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
