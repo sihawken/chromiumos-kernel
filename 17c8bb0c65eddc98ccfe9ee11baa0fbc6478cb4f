@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45970845_d2f61c03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-10T19:00:06Z",
+      "side": 1,
+      "message": "Yes, the patches are also apply in \nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2747776/\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3216764/\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3216765/\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3216766/",
+      "parentUuid": "c17bb189_3704760e",
+      "revId": "17c8bb0c65eddc98ccfe9ee11baa0fbc6478cb4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1662e8f9_e1d96645",
