@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c868bff_c5c6806f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-10T19:07:10Z",
+      "side": 1,
+      "message": "\u003e\u003e\u003e\u003e\u003e\u003e Feedback 1\n !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n !! NOTE: This patch has been referenced in the Fixes: tag of another commit. If\n !!       you haven\u0027t already, consider backporting the following patch[es]:\n !!  4d1014c1816c drivers core: Fix oops when driver probe fails\n !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n\u003e\u003e\u003e\u003e\u003e\u003e Feedback 2\n\nThe patch is also backport in:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3216769/",
+      "revId": "d1f3399612f2ab986e8ac728fe49dc46ba30de7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
