@@ -1085,7 +1085,6 @@ static int _set_opp(struct device *dev, struct opp_table *opp_table,
 	}
 
 	opp_table->enabled = true;
-	dev_pm_opp_put(old_opp);
 
 	/* Make sure current_opp doesn't get freed */
 	dev_pm_opp_get(opp);
