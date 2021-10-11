@@ -14,6 +14,11 @@ static inline bool kvm_check_and_clear_guest_paused(void)
 	return false;
 }
 
+static inline u64 kvm_get_suspend_time(void)
+{
+	return 0;
+}
+
 static inline unsigned int kvm_arch_para_features(void)
 {
 	return 0;
