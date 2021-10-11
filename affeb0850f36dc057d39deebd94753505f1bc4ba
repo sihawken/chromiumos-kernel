@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f690a015_1d8fa49e",
+        "filename": "drivers/soc/mediatek/apusys/vpu/5.0/vpu_main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-11T10:20:21Z",
+      "side": 1,
+      "message": "Use device link to replace device_is_bound.",
+      "range": {
+        "startLine": 81,
+        "startChar": 13,
+        "endLine": 81,
+        "endChar": 28
+      },
+      "revId": "affeb0850f36dc057d39deebd94753505f1bc4ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
