@@ -11,6 +11,7 @@
 #include <linux/module.h>
 #include <linux/of_device.h>
 #include <linux/of.h>
+#include <linux/pm_runtime.h>
 #include <media/v4l2-event.h>
 #include <media/v4l2-mem2mem.h>
 #include <media/videobuf2-dma-contig.h>
@@ -242,16 +243,18 @@ static int mtk_vcodec_init_dec_params(struct mtk_vcodec_dev *dev)
 			return ret;
 		}
 
-		ret = mtk_vcodec_init_dec_pm(dev->plat_dev, &dev->pm);
+		ret = mtk_vcodec_init_dec_clk(dev->plat_dev, &dev->pm);
 		if (ret < 0) {
 			dev_err(&pdev->dev, "failed to get mt vcodec clock source");
 			return ret;
 		}
+
+		pm_runtime_enable(&pdev->dev);
 	}
 
 	ret = mtk_vcodec_get_reg_bases(dev);
 	if (ret && !dev->is_support_comp)
-		mtk_vcodec_release_dec_pm(&dev->pm);
+		pm_runtime_disable(&pdev->dev);
 
 	return ret;
 }
@@ -604,7 +607,7 @@ static int mtk_vcodec_dec_remove(struct platform_device *pdev)
 		video_unregister_device(dev->vfd_dec);
 
 	v4l2_device_unregister(&dev->v4l2_dev);
-	mtk_vcodec_release_dec_pm(&dev->pm);
+	pm_runtime_disable(&pdev->dev);
 	mtk_vcodec_fw_release(dev->fw_handler);
 	return 0;
 }

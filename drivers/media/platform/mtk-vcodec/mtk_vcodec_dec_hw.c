@@ -9,6 +9,7 @@
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/of_device.h>
+#include <linux/pm_runtime.h>
 #include <linux/slab.h>
 
 #include "mtk_vcodec_drv.h"
@@ -139,7 +140,7 @@ static int mtk_vdec_comp_probe(struct platform_device *pdev)
 	dev->plat_dev = pdev;
 	spin_lock_init(&dev->irqlock);
 
-	ret = mtk_vcodec_init_dec_pm(dev->plat_dev, &dev->pm);
+	ret = mtk_vcodec_init_dec_clk(dev->plat_dev, &dev->pm);
 	if (ret) {
 		dev_err(&pdev->dev, "Failed to get mt vcodec clock source");
 		return ret;
@@ -149,7 +150,7 @@ static int mtk_vdec_comp_probe(struct platform_device *pdev)
 		devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR((__force void *)dev->reg_base[VDEC_COMP_MISC])) {
 		ret = PTR_ERR((__force void *)dev->reg_base[VDEC_COMP_MISC]);
-		goto err;
+		return ret;
 	}
 
 	if (of_get_property(pdev->dev.of_node, "dma-ranges", NULL))
@@ -165,12 +166,10 @@ static int mtk_vdec_comp_probe(struct platform_device *pdev)
 	ret = component_add(&pdev->dev, &mtk_vdec_hw_component_ops);
 	if (ret) {
 		dev_err(&pdev->dev, "Failed to add component: %d\n", ret);
-		goto err;
+		return ret;
 	}
 
-	return 0;
-err:
-	mtk_vcodec_release_dec_pm(&dev->pm);
+	pm_runtime_enable(&pdev->dev);
 	return ret;
 }
 
