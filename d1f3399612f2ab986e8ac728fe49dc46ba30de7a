@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "35acd14d_48a93018",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-12T08:50:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ce64d8af_2881440e",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "d1f3399612f2ab986e8ac728fe49dc46ba30de7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4c868bff_c5c6806f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -54,6 +78,42 @@
       "writtenOn": "2021-10-12T02:59:04Z",
       "side": 1,
       "message": "See d090b70ede023 (\"driver core: add deferring probe reason to devices_deferred property\")",
+      "revId": "d1f3399612f2ab986e8ac728fe49dc46ba30de7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "488b26cb_f36ad114",
+        "filename": "drivers/base/dd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-12T08:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58a4ec16_f1397727",
+      "revId": "d1f3399612f2ab986e8ac728fe49dc46ba30de7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f563aaa_4fc00175",
+        "filename": "drivers/base/dd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-12T08:50:10Z",
+      "side": 1,
+      "message": "Done\nI also add the dependency patch in:\nCL:3218183 UPSTREAM: driver core: add deferring probe reason to devices_deferred property",
+      "parentUuid": "58a4ec16_f1397727",
       "revId": "d1f3399612f2ab986e8ac728fe49dc46ba30de7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
