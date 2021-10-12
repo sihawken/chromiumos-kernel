@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce64d8af_2881440e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-10-12T02:59:04Z",
+      "side": 1,
+      "message": "Looks like you need to cherry-pick further more patches for including linux/slab.h.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "d1f3399612f2ab986e8ac728fe49dc46ba30de7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4c868bff_c5c6806f",
@@ -14,6 +37,23 @@
       "writtenOn": "2021-10-10T19:07:10Z",
       "side": 1,
       "message": "\u003e\u003e\u003e\u003e\u003e\u003e Feedback 1\n !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n !! NOTE: This patch has been referenced in the Fixes: tag of another commit. If\n !!       you haven\u0027t already, consider backporting the following patch[es]:\n !!  4d1014c1816c drivers core: Fix oops when driver probe fails\n !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n\u003e\u003e\u003e\u003e\u003e\u003e Feedback 2\n\nThe patch is also backport in:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3216769/",
+      "revId": "d1f3399612f2ab986e8ac728fe49dc46ba30de7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58a4ec16_f1397727",
+        "filename": "drivers/base/dd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-10-12T02:59:04Z",
+      "side": 1,
+      "message": "See d090b70ede023 (\"driver core: add deferring probe reason to devices_deferred property\")",
       "revId": "d1f3399612f2ab986e8ac728fe49dc46ba30de7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
