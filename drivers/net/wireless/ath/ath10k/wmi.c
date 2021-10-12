@@ -1797,8 +1797,10 @@ int ath10k_wmi_cmd_send_nowait(struct ath10k *ar, struct sk_buff *skb,
 	trace_ath10k_wmi_cmd(ar, cmd_id, skb->data, skb->len);
 	ret = ath10k_htc_send(&ar->htc, ar->wmi.eid, skb);
 
-	if (ret)
+	if (ret) {
+		skb_pull(skb, sizeof(struct wmi_cmd_hdr));
 		goto err_pull;
+	}
 
 	return 0;
 
