@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6116d632_ae6fb841",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185474
+      },
+      "writtenOn": "2021-10-13T18:53:41Z",
+      "side": 1,
+      "message": "Already got approval for M94 and reverted in Stabilization branch",
+      "revId": "2be104f687cd76cec86343ff641fd68a79df273e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
