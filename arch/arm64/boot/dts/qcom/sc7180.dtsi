@@ -3221,8 +3221,8 @@
 			#clock-cells = <0>;
 		};
 
-		rpmh-sleep-stats@c3f0000 {
-			compatible = "qcom,rpmh-sleep-stats";
+		sram@c3f0000 {
+			compatible = "qcom,rpmh-stats";
 			reg = <0 0x0c3f0000 0 0x400>;
 		};
 
