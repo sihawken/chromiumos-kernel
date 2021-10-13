@@ -22,6 +22,29 @@
       },
       "revId": "f7adef9e83cc9fbb1e517db32096c9b55d2ce8d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f0a5e5_c2c36a7c",
+        "filename": "arch/x86/include/asm/irq_vectors.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-10-13T01:07:29Z",
+      "side": 1,
+      "message": "This changes the value of an already used define. Can this break VM migration?",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 32
+      },
+      "revId": "f7adef9e83cc9fbb1e517db32096c9b55d2ce8d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
