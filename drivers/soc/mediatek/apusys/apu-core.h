@@ -13,6 +13,8 @@ int apu_power_drv_init(struct apusys_core_info *info);
 void apu_power_drv_exit(void);
 int sw_logger_init(struct apusys_core_info *info);
 void sw_logger_exit(void);
+int mdw_init(struct apusys_core_info *info);
+void mdw_exit(void);
 int apu_rproc_init(struct apusys_core_info *info);
 void apu_rproc_exit(void);
 
@@ -23,6 +25,7 @@ void apu_rproc_exit(void);
 static int (*apusys_init_func[])(struct apusys_core_info *) = {
 	apu_power_drv_init,
 	sw_logger_init,
+	mdw_init,
 	apu_rproc_init,
 };
 
@@ -32,6 +35,7 @@ static int (*apusys_init_func[])(struct apusys_core_info *) = {
  */
 static void (*apusys_exit_func[])(void) = {
 	apu_rproc_exit,
+	mdw_exit,
 	sw_logger_exit,
 	apu_power_drv_exit,
 };
