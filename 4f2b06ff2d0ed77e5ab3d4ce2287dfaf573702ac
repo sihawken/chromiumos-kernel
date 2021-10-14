@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08927c3f_0d795c21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-10-14T17:44:58Z",
+      "side": 1,
+      "message": "Hello Sanrio, it doesn\u0027t look likw we\u0027re going to have an agreement upstream in time. So lets take this in. However, can you please refreh this with the v5 posted upstream?",
+      "revId": "4f2b06ff2d0ed77e5ab3d4ce2287dfaf573702ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
