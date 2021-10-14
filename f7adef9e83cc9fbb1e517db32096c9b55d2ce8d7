@@ -45,6 +45,30 @@
       },
       "revId": "f7adef9e83cc9fbb1e517db32096c9b55d2ce8d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25227a93_c9355ba8",
+        "filename": "arch/x86/include/asm/irq_vectors.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-10-14T08:10:52Z",
+      "side": 1,
+      "message": "Maybe... but it looks like changing the LOCAL_TIMER_VECTOR is a common way to add a new system vector as far as I checked the commit history.",
+      "parentUuid": "d9f0a5e5_c2c36a7c",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 32
+      },
+      "revId": "f7adef9e83cc9fbb1e517db32096c9b55d2ce8d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
