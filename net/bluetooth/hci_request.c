@@ -992,7 +992,8 @@ void hci_req_add_le_passive_scan(struct hci_request *req)
 	bt_dev_dbg(hdev, "LE passive scan with accept list = %d",
 		   filter_policy);
 	memset(&param_cp, 0, sizeof(param_cp));
-	param_cp.type = LE_SCAN_PASSIVE;
+	param_cp.type = hci_is_adv_monitoring(hdev) ? LE_SCAN_ACTIVE :
+							LE_SCAN_PASSIVE;
 	param_cp.interval = cpu_to_le16(interval);
 	param_cp.window = cpu_to_le16(window);
 	param_cp.own_address_type = own_addr_type;
