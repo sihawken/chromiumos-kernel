@@ -81,6 +81,18 @@
 		stdout-path = "serial0:115200n8";
 	};
 
+	nvme_3v3_regulator: nvme-3v3-regulator {
+		compatible = "regulator-fixed";
+		regulator-name = "VLDO_3V3";
+
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+
+		enable-active-high;
+		pinctrl-names = "default";
+		pinctrl-0 = <&nvme_pwren>;
+	};
+
 	/* FIXED REGULATORS - parents above children */
 
 	/* This is the top level supply and variable voltage */
@@ -882,16 +894,20 @@ ap_h1_i2c: &i2c12 {
 };
 
 &pcie1 {
-        status = "okay";
+	status = "okay";
+	perst-gpio = <&tlmm 2 GPIO_ACTIVE_LOW>;
 
-        vdda-supply = <&vdda_pcie1_core>;
+	vddpe-3v3-supply = <&nvme_3v3_regulator>;
+
+	pinctrl-names = "default";
+	pinctrl-0 = <&pcie1_reset_n>, <&pcie1_wake_n>;
 };
 
 &pcie1_phy {
-        status = "okay";
+	status = "okay";
 
-        vdda-phy-supply = <&vdda_pcie1_core>;
-        vdda-pll-supply = <&vdda_pcie1_1p2>;
+	vdda-phy-supply = <&vreg_l10c_0p8>;
+	vdda-pll-supply = <&vreg_l6b_1p2>;
 };
 
 &pm7325_gpios {
@@ -1188,32 +1204,6 @@ ap_spi_fp: &spi11 {
 
 /* PINCTRL - additions to nodes defined in sc7280.dtsi */
 
-&pcie1_default_state {
-	clkreq {
-		bias-pull-up;
-	};
-
-	reset-n {
-		pins = "gpio87";
-		function = "gpio";
-
-		drive-strength = <16>;
-		output-low;
-		bias-disable;
-	};
-
-	wake-n {
-		drive-strength = <2>;
-		bias-pull-up;
-	};
-
-	nvme-n {
-		// TODO
-		// pins = "gpio19";
-		bias-pull-up;
-	};
-};
-
 &qspi_cs0 {
 	bias-disable;
 };
@@ -1429,6 +1419,27 @@ ap_spi_fp: &spi11 {
 	hp_irq: hp-irq {
 		pins = "gpio101";
 		function = "gpio";
+		bias-pull-up;
+	};
+
+	nvme_pwren: nvme-pwren {
+		function = "gpio";
+	};
+
+	pcie1_reset_n: pcie1-reset-n {
+		pins = "gpio2";
+		function = "gpio";
+
+		drive-strength = <16>;
+		output-low;
+		bias-disable;
+	};
+
+	pcie1_wake_n: pcie1-wake-n {
+		pins = "gpio3";
+		function = "gpio";
+
+		drive-strength = <2>;
 		bias-pull-up;
 	};
 
