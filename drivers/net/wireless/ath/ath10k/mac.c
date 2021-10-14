@@ -9,7 +9,6 @@
 
 #include <net/cfg80211.h>
 #include <net/mac80211.h>
-#include <linux/etherdevice.h>
 #include <linux/acpi.h>
 
 #include "hif.h"
