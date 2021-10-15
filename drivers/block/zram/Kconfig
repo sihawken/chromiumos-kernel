@@ -28,6 +28,17 @@ config ZRAM_WRITEBACK
 
 	 See Documentation/admin-guide/blockdev/zram.rst for more information.
 
+config ZRAM_WRITEBACK_INTEGRITY_CHECK
+       bool "Perform an integrity check on pages written to a backing device"
+       depends on ZRAM && ZRAM_WRITEBACK
+       select CRC32
+       help
+	 When a page is written back a crc32 will be calculated and verified.
+	 In the event a corrupted page is detected the zram block read will
+	 result in an -EIO.
+
+	 See Documentation/admin-guide/blockdev/zram.rst for more information.
+
 config ZRAM_MEMORY_TRACKING
 	bool "Track zRam block status"
 	depends on ZRAM && DEBUG_FS

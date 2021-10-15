@@ -66,6 +66,9 @@ struct zram_table_entry {
 #ifdef CONFIG_ZRAM_MEMORY_TRACKING
 	ktime_t ac_time;
 #endif
+#ifdef CONFIG_ZRAM_WRITEBACK_INTEGRITY_CHECK
+	u32 crc;
+#endif
 };
 
 struct zram_stats {

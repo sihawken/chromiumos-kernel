@@ -21,6 +21,7 @@
 #include <linux/bitops.h>
 #include <linux/blkdev.h>
 #include <linux/buffer_head.h>
+#include <linux/crc32.h>
 #include <linux/device.h>
 #include <linux/genhd.h>
 #include <linux/highmem.h>
@@ -137,6 +138,18 @@ static void zram_set_obj_size(struct zram *zram,
 
 	zram->table[index].flags = (flags << ZRAM_FLAG_SHIFT) | size;
 }
+
+#ifdef CONFIG_ZRAM_WRITEBACK_INTEGRITY_CHECK
+static void zram_set_crc(struct zram *zram, u32 index, u32 crc)
+{
+	zram->table[index].crc = crc;
+}
+
+static u32 zram_get_crc(struct zram *zram, u32 index)
+{
+	return zram->table[index].crc;
+}
+#endif
 
 static inline bool zram_allocated(struct zram *zram, u32 index)
 {
@@ -635,6 +648,7 @@ static ssize_t writeback_store(struct device *dev,
 	ssize_t ret = len;
 	int mode, err;
 	unsigned long blk_idx = 0;
+	void __maybe_unused *pg_mem;
 
 	if (sysfs_streq(buf, "idle"))
 		mode = IDLE_WRITEBACK;
@@ -757,6 +771,11 @@ static ssize_t writeback_store(struct device *dev,
 			goto next;
 		}
 
+#ifdef CONFIG_ZRAM_WRITEBACK_INTEGRITY_CHECK
+		pg_mem = kmap_atomic(bio_vec.bv_page);
+		zram_set_crc(zram, index, crc32(0, pg_mem, bio_vec.bv_len));
+		kunmap_atomic(pg_mem);
+#endif
 		zram_free_page(zram, index);
 		zram_clear_flag(zram, index, ZRAM_UNDER_WB);
 		zram_set_flag(zram, index, ZRAM_WB);
@@ -1232,15 +1251,34 @@ static int __zram_bvec_read(struct zram *zram, struct page *page, u32 index,
 	zram_slot_lock(zram, index);
 	if (zram_test_flag(zram, index, ZRAM_WB)) {
 		struct bio_vec bvec;
-
+#ifdef CONFIG_ZRAM_WRITEBACK_INTEGRITY_CHECK
+		u32 expected_crc;
+		expected_crc = zram_get_crc(zram, index);
+#endif
 		zram_slot_unlock(zram, index);
 
 		bvec.bv_page = page;
 		bvec.bv_len = PAGE_SIZE;
 		bvec.bv_offset = 0;
-		return read_from_bdev(zram, &bvec,
+		ret = read_from_bdev(zram, &bvec,
 				zram_get_element(zram, index),
 				bio, partial_io);
+#ifdef CONFIG_ZRAM_WRITEBACK_INTEGRITY_CHECK
+		if (!ret) {
+			void *pg_mem;
+			u32 crc;
+
+			/* validate the crc */
+			pg_mem = kmap_atomic(bvec.bv_page);
+			crc = crc32(0, pg_mem, bvec.bv_len);
+			kunmap_atomic(pg_mem);
+
+			if (crc != expected_crc)
+				return -EIO;
+		}
+#endif
+
+		return ret;
 	}
 
 	handle = zram_get_handle(zram, index);

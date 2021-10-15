@@ -382,6 +382,14 @@ budget in next setting is user's job.
 If admin wants to measure writeback count in a certain period, he could
 know it via /sys/block/zram0/bd_stat's 3rd column.
 
+writeback integrity
+===================
+
+With CONFIG_ZRAM_WRITEBACK_INTEGRITY_CHECK pages written to the backing store
+will have a crc32 validated on readback. In the event that the page was
+corrupted the zram block read will fail with -EIO. This feature introduces
+an additional 32 bits of overhead for each zram block.
+
 memory tracking
 ===============
 
