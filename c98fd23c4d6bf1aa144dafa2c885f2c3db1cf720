@@ -1,0 +1,42 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2805dac8_ceda1596",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-16T01:05:28Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --silentoldconfig Kconfig\n  CHK     include/config/kernel.release\n  CHK     include/generated/uapi/linux/version.h\n  CHK     include/generated/utsrelease.h\n  CHK     scripts/mod/devicetable-offsets.h\n  CHK     include/generated/timeconst.h\n  CHK     include/generated/bounds.h\n  CHK     include/generated/asm-offsets.h\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  GZIP    kernel/config_data.gz\n  CHK     kernel/config_data.h\n  CHECK   drivers/gpu/drm/msm/dsi/dsi.c\n  CC      drivers/gpu/drm/msm/dsi/dsi.o\n  AR      drivers/gpu/drm/msm/msm.o\n  AR      drivers/gpu/drm/msm/built-in.o\n  AR      drivers/gpu/drm/built-in.o\n  AR      drivers/gpu/built-in.o\n  AR      drivers/built-in.o\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CHECK   init/version.c\n  CC      init/version.o\n  AR      init/built-in.o\n  AR      built-in.o\n  LD      vmlinux.o\n  MODPOST vmlinux.o\n  KSYM    .tmp_kallsyms1.o\n  KSYM    .tmp_kallsyms2.o\n  LD      vmlinux\n  SORTEX  vmlinux\n  SYSMAP  System.map\n  OBJCOPY arch/arm64/boot/Image\n  Building modules, stage 2.\n  GZIP    arch/arm64/boot/Image.gz\n  MODPOST 222 modules\n",
+      "revId": "c98fd23c4d6bf1aa144dafa2c885f2c3db1cf720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e0fd5810_93f03f35",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-16T01:05:28Z",
+      "side": 1,
+      "message": "stderr:\nIn file included from ./include/linux/workqueue.h:9,\n                 from ./include/linux/srcu.h:34,\n                 from ./include/linux/notifier.h:16,\n                 from ./include/linux/memory_hotplug.h:7,\n                 from ./include/linux/mmzone.h:913,\n                 from ./include/linux/gfp.h:6,\n                 from ./include/linux/idr.h:16,\n                 from ./include/linux/kernfs.h:14,\n                 from ./include/linux/sysfs.h:16,\n                 from ./include/linux/kobject.h:21,\n                 from ./include/linux/device.h:17,\n                 from ./include/linux/of_platform.h:14,\n                 from drivers/gpu/drm/msm/dsi/dsi.h:17,\n                 from drivers/gpu/drm/msm/dsi/dsi.c:14:\n./include/linux/timer.h: In function ‘timer_setup’:\n./include/linux/timer.h:179:23: warning: cast between incompatible function types from ‘void (*)(struct timer_list *)’ to ‘void (*)(long unsigned int)’ [-Wcast-function-type]\n  179 |  __setup_timer(timer, (TIMER_FUNC_TYPE)callback,\n      |                       ^\n./include/linux/timer.h:144:25: note: in definition of macro ‘__setup_timer’\n  144 |   (_timer)-\u003efunction \u003d (_fn);    \\\n      |                         ^~~\nIn file included from ./include/linux/workqueue.h:9,\n                 from ./include/linux/rhashtable.h:26,\n                 from ./include/linux/ipc.h:7,\n                 from ./include/uapi/linux/sem.h:5,\n                 from ./include/linux/sem.h:9,\n                 from ./include/linux/sched.h:15,\n                 from ./arch/arm64/include/asm/compat.h:25,\n                 from ./arch/arm64/include/asm/stat.h:23,\n                 from ./include/linux/stat.h:6,\n                 from ./include/linux/module.h:10,\n                 from init/version.c:10:\n./include/linux/timer.h: In function ‘timer_setup’:\n./include/linux/timer.h:179:23: warning: cast between incompatible function types from ‘void (*)(struct timer_list *)’ to ‘void (*)(long unsigned int)’ [-Wcast-function-type]\n  179 |  __setup_timer(timer, (TIMER_FUNC_TYPE)callback,\n      |                       ^\n./include/linux/timer.h:144:25: note: in definition of macro ‘__setup_timer’\n  144 |   (_timer)-\u003efunction \u003d (_fn);    \\\n      |                         ^~~\n",
+      "revId": "c98fd23c4d6bf1aa144dafa2c885f2c3db1cf720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
