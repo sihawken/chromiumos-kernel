@@ -35,7 +35,7 @@
 #define MTK_V4L2_BENCHMARK	0
 #define WAIT_INTR_TIMEOUT_MS	1000
 #define VDEC_LAT_ARCH(hw_arch) ((hw_arch) >= MTK_VDEC_LAT_SINGLE_CORE)
-
+#define VDEC_IS_INNER_RACING(capability) (capability & MTK_VCODEC_INNER_RACING)
 /**
  * enum mtk_hw_reg_idx - MTK hw register base index
  */
@@ -374,6 +374,7 @@ enum mtk_vdec_format_types {
 	MTK_VDEC_FORMAT_H264_SLICE = 0x100,
 	MTK_VDEC_FORMAT_VP8_FRAME = 0x200,
 	MTK_VDEC_FORMAT_VP9_FRAME = 0x400,
+	MTK_VCODEC_INNER_RACING = 0x20000,
 };
 
 /**
@@ -498,7 +499,12 @@ struct mtk_vcodec_enc_pdata {
  * core_lock: spin lock to protect the struct usage
  * num_core: number of buffers ready to be processed
  *
+ * @vdec_is_inner_racing: vdec is inner racing mode
  * @hardware_bitmap: used to record hardware is exist
+ *
+ * @dec_active_cnt: used to mark whether need to record register value
+ * @vdec_racing_info: record register value
+ * @dec_racing_info_mutex: mutex lock used for inner racing mode
  */
 struct mtk_vcodec_dev {
 	struct v4l2_device v4l2_dev;
@@ -547,7 +553,13 @@ struct mtk_vcodec_dev {
 	struct list_head core_queue;
 	spinlock_t core_lock;
 	int num_core;
+
+	int vdec_is_inner_racing;
 	DECLARE_BITMAP(hardware_bitmap, MTK_VDEC_HW_MAX);
+
+	atomic_t dec_active_cnt;
+	__u32 vdec_racing_info[68];
+	struct mutex dec_racing_info_mutex;
 };
 
 static inline struct mtk_vcodec_ctx *fh_to_ctx(struct v4l2_fh *fh)
