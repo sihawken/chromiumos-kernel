@@ -341,8 +341,8 @@ static int vdec_h264_slice_init(struct mtk_vcodec_ctx *ctx)
 		(int)sizeof(struct vdec_h264_slice_lat_dec_param),
 		(int)sizeof(struct mtk_h264_dpb_info),
 		vsi_size);
-	mtk_vcodec_debug(inst, "lat H264 instance >> %p, codec_type = 0x%x",
-		inst, inst->vpu.codec_type);
+	mtk_vcodec_debug(inst, "lat H264 instance >> %p, codec_type = 0x%x, racing = %d",
+		inst, inst->vpu.codec_type, inst->ctx->dev->dec_capability);
 
 	ctx->drv_handle = inst;
 	return 0;
@@ -461,7 +461,7 @@ static int vdec_h264_slice_core_decode(struct vdec_lat_buf *lat_buf)
 
 vdec_dec_end:
 	vdec_msg_queue_update_ube_rptr(&lat_buf->ctx->msg_queue,
-		inst->vsi_core->trans_end);
+		share_info->trans_end);
 	ctx->dev->vdec_pdata->cap_to_disp(ctx, fb, dec_err);
 	mtk_vcodec_debug(inst, "core decode done err=%d", err);
 	ctx->decoded_frame_cnt++;
@@ -564,6 +564,17 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 		goto err_free_fb_out;
 	}
 
+	share_info->trans_end = inst->ctx->msg_queue.wdma_addr.dma_addr +
+		inst->vsi->wdma_end_addr_offset;
+	share_info->trans_start = inst->ctx->msg_queue.wdma_wptr_addr;
+	share_info->nal_info = inst->vsi->dec.nal_info;
+
+	if (VDEC_IS_INNER_RACING(inst->ctx->dev->dec_capability)) {
+		memcpy(&share_info->h264_slice_params, &inst->vsi->h264_slice_params,
+			sizeof(share_info->h264_slice_params));
+		vdec_msg_queue_buf_to_core(inst->ctx->dev, lat_buf);
+	}
+
 	if (nal_type == NAL_NON_IDR_SLICE || nal_type == NAL_IDR_SLICE) {
 		/* wait decoder done interrupt */
 		timeout = mtk_vcodec_wait_for_comp_done_ctx(
@@ -583,14 +594,19 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 
 	share_info->trans_end = inst->ctx->msg_queue.wdma_addr.dma_addr +
 		inst->vsi->wdma_end_addr_offset;
-	share_info->trans_start = inst->ctx->msg_queue.wdma_wptr_addr;
-	share_info->nal_info = inst->vsi->dec.nal_info;
 	vdec_msg_queue_update_ube_wptr(&lat_buf->ctx->msg_queue,
 		share_info->trans_end);
 
-	memcpy(&share_info->h264_slice_params, &inst->vsi->h264_slice_params,
-		sizeof(share_info->h264_slice_params));
-	vdec_msg_queue_buf_to_core(inst->ctx->dev, lat_buf);
+	if (!VDEC_IS_INNER_RACING(inst->ctx->dev->dec_capability)) {
+		memcpy(&share_info->h264_slice_params, &inst->vsi->h264_slice_params,
+			sizeof(share_info->h264_slice_params));
+		vdec_msg_queue_buf_to_core(inst->ctx->dev, lat_buf);
+	}
+	mtk_vcodec_debug(inst, "lat crc: 0x%x 0x%x 0x%x",
+		inst->vsi->dec.crc[0],
+		inst->vsi->dec.crc[1],
+		inst->vsi->dec.crc[2]);
+
 	mtk_vcodec_debug(inst, "- NALU[%d] type=%d -\n", inst->num_nalu,
 			 nal_type);
 	return 0;
