@@ -13,6 +13,8 @@ apu-objs += apu-ipi.o
 apu-objs += apu-mbox.o
 apu-objs += mt81xx-plat.o
 apu-$(CONFIG_DEBUG_FS) += apu-sw-logger.o
+apu-$(CONFIG_MTK_APU_DEBUG) += apu-excep.o
+apu-$(CONFIG_MTK_APU_DEBUG) += apu-procfs.o
 
 apu-objs += mdw_drv.o
 apu-objs += mdw_ioctl.o
