@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a43736_94b6c031",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-10-18T18:10:23Z",
+      "side": 1,
+      "message": "Marking Realtek\u0027s verified after rebase.",
+      "revId": "9eb749ca1ea9522056c12f42e1fd0e0dcd16f8df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
