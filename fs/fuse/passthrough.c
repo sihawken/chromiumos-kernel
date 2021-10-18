@@ -80,8 +80,11 @@ ssize_t fuse_passthrough_read_iter(struct kiocb *iocb_fuse,
 	struct fuse_file *ff = fuse_filp->private_data;
 	struct file *passthrough_filp = ff->passthrough.filp;
 
+        printk("[FUSE-LOG] read iter");
+
 	if (!iov_iter_count(iter))
 		return 0;
+        printk("[FUSE-LOG] read iter: processing");
 
 	old_cred = override_creds(ff->passthrough.cred);
 	if (is_sync_kiocb(iocb_fuse)) {
@@ -109,6 +112,7 @@ out:
 
 	fuse_file_accessed(fuse_filp, passthrough_filp);
 
+        printk("[FUSE-LOG] read iter: done");
 	return ret;
 }
 
@@ -123,8 +127,12 @@ ssize_t fuse_passthrough_write_iter(struct kiocb *iocb_fuse,
 	struct file *passthrough_filp = ff->passthrough.filp;
 	struct inode *passthrough_inode = file_inode(passthrough_filp);
 
+        printk("[FUSE-LOG] write iter");
+
 	if (!iov_iter_count(iter))
 		return 0;
+
+        printk("[FUSE-LOG] write iter: processing");
 
 	inode_lock(fuse_inode);
 
@@ -161,6 +169,7 @@ ssize_t fuse_passthrough_write_iter(struct kiocb *iocb_fuse,
 out:
 	revert_creds(old_cred);
 	inode_unlock(fuse_inode);
+        printk("[FUSE-LOG] write iter: done");
 
 	return ret;
 }
