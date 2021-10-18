@@ -27,6 +27,11 @@
  */
 #define DMA_ATTR_WRITE_COMBINE		(1UL << 2)
 /*
+ *  * DMA_ATTR_NON_CONSISTENT: Lets the platform to choose to return either
+ *   * consistent or non-consistent memory as it sees fit.
+ *    */
+#define DMA_ATTR_NON_CONSISTENT		(1UL << 3)
+/*
  * DMA_ATTR_NO_KERNEL_MAPPING: Lets the platform to avoid creating a kernel
  * virtual mapping for the allocated buffer.
  */
