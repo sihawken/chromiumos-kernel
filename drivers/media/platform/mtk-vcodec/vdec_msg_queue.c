@@ -14,7 +14,8 @@
 
 #define VDEC_LAT_SLICE_HEADER_SZ    (640 * 1024)
 #define VDEC_ERR_MAP_SZ_AVC         ((8192 / 16) * (4352 / 16) / 8)
-
+#define VDEC_RD_MV_BUFFER_SZ        (((4096 * 2304 >> 4) + 1024) << 1)
+#define VDEC_LAT_TILE_SZ            (64 *4096)
 static int vde_msg_queue_get_trans_size(int width, int height)
 {
 	if (width > 1920 || height > 1088)
@@ -30,6 +31,7 @@ int vdec_msg_queue_init(
 	int private_size)
 {
 	struct vdec_lat_buf *lat_buf;
+	unsigned int rd_mv_size = 0;
 	int i, err;
 
 	init_waitqueue_head(&msg_queue->lat_read);
@@ -64,7 +66,21 @@ int vdec_msg_queue_init(
 			mtk_v4l2_err("failed to allocate wdma_addr buf[%d]", i);
 			return -ENOMEM;
 		}
-
+		if (ctx->current_codec == V4L2_PIX_FMT_AV1_FRAME) {
+			lat_buf->rd_mv_addr.size = VDEC_RD_MV_BUFFER_SZ;
+			err = mtk_vcodec_mem_alloc(ctx, &lat_buf->rd_mv_addr);
+			if (err) {
+				mtk_v4l2_err("failed to allocate rd_mv_addr buf[%d]", i);
+				return -ENOMEM;
+			}
+			lat_buf->tile_addr.size = VDEC_LAT_TILE_SZ;
+			err = mtk_vcodec_mem_alloc(ctx, &lat_buf->tile_addr);
+			if (err) {
+				mtk_v4l2_err("failed to allocate tile_addr buf[%d]", i);
+				return -ENOMEM;
+			}		
+		}
+	
 		lat_buf->private_data = kzalloc(private_size, GFP_KERNEL);
 		if (!lat_buf->private_data) {
 			mtk_v4l2_err("failed to allocate private_data[%d]", i);
@@ -223,6 +239,13 @@ void vdec_msg_queue_deinit(
 			mtk_vcodec_mem_free(ctx, mem);
 
 		mem = &lat_buf->slice_bc_addr;
+		if (mem->va)
+			mtk_vcodec_mem_free(ctx, mem);
+		mem = &lat_buf->rd_mv_addr;
+		if (mem->va)
+			mtk_vcodec_mem_free(ctx, mem);
+
+		mem = &lat_buf->tile_addr;
 		if (mem->va)
 			mtk_vcodec_mem_free(ctx, mem);
 
