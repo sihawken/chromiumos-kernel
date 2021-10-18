@@ -16,6 +16,24 @@
       "message": "Same question here re: reordering before the vrefresh removal",
       "revId": "2b0b12131d574d1129fe936eb62bdab8fd2e2c5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35ef29a3_2135487a",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3435,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-10-18T13:49:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1157f886_d4ddc8f2",
+      "revId": "2b0b12131d574d1129fe936eb62bdab8fd2e2c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
