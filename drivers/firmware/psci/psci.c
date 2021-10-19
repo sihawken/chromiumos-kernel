@@ -318,7 +318,6 @@ static int psci_sys_reset(struct notifier_block *nb, unsigned long action,
 
 	flush_cache_all();
 	mb();
-	mdelay(3000);
 
 	if ((reboot_mode == REBOOT_WARM || reboot_mode == REBOOT_SOFT) &&
 	    psci_system_reset2_supported) {
