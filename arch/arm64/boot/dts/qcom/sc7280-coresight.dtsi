@@ -650,7 +650,7 @@
 				};
 			};
 
-			port@18 {
+			port@1b {
 				reg = <27>;
 				tpda_dlct5_in_tpdm_dlct: endpoint {
 					remote-endpoint =
@@ -658,7 +658,7 @@
 				};
 			};
 
-			port@19 {
+			port@1c {
 				reg = <28>;
 				tpda_dlct5_in_tpdm_ipcc: endpoint {
 					remote-endpoint =
