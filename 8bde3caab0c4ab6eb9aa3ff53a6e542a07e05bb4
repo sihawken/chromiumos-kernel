@@ -33,6 +33,24 @@
       "message": "This line fails to compile on my ChromeOS chroot while running |emerge-herobrine sys-kernel/chromeos-kernel-5_10|\n\nThe error is:\n\n```\n/mnt/host/source/src/third_party/kernel/v5.10/drivers/media/platform/qcom/venus/pm_helpers.c:883:6: error: incompatible pointer to integer conversion assigning to \u0027int\u0027 from \u0027struct opp_table *\u0027 [-Werror,-Wint-conversion]\n        ret \u003d devm_pm_opp_attach_genpd(dev, res-\u003eopp_pmdomain, \u0026opp_virt_dev);\n            ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n```\n\nAre you not seeing the failure? If not, have you run |cros-workon-herobrine start sys-kernel/chromeos-kernel-5_10| before running emerge?",
       "revId": "8bde3caab0c4ab6eb9aa3ff53a6e542a07e05bb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5909a7c4_7c85c3f4",
+        "filename": "drivers/media/platform/qcom/venus/pm_helpers.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1496528
+      },
+      "writtenOn": "2021-10-19T08:17:41Z",
+      "side": 1,
+      "message": "Hi Nathan,\n\nThanks for checking it.\n\nTo resolve this issue we need to port the other changes (non-video) in series \nhttps://patchwork.linuxtv.org/project/linux-media/list/?series\u003d4858\u0026state\u003d*\n\nthis series adds multiple resource managed OPP APIs.\nWe will need to port changes 01-06 in the series, to be able to port this video change.",
+      "parentUuid": "af7382d6_7e048a35",
+      "revId": "8bde3caab0c4ab6eb9aa3ff53a6e542a07e05bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
