@@ -22,6 +22,30 @@
       },
       "revId": "239f4a9d2abfb8eae23fc42005b02428949eeb5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be98bdb0_4c8b1f56",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-quackingstick.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1187265
+      },
+      "writtenOn": "2021-10-19T23:59:43Z",
+      "side": 1,
+      "message": "new patchset fix it, done.",
+      "parentUuid": "ada7b2d5_23048868",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 6
+      },
+      "revId": "239f4a9d2abfb8eae23fc42005b02428949eeb5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
