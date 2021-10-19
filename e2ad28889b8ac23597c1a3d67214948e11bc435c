@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d22f8e30_f871b77a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2021-10-19T05:47:33Z",
+      "side": 1,
+      "message": "Oh, I\u0027m too careless. I\u0027ve modified it",
+      "parentUuid": "e5d12907_639d6a46",
+      "range": {
+        "startLine": 10,
+        "startChar": 56,
+        "endLine": 10,
+        "endChar": 62
+      },
+      "revId": "e2ad28889b8ac23597c1a3d67214948e11bc435c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed66aa55_c189382b",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-18T15:54:05Z",
       "side": 1,
       "message": "Can you move to somewhere before tlmm? Like L40?",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 2
+      },
+      "revId": "e2ad28889b8ac23597c1a3d67214948e11bc435c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7261880f_2895d981",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2021-10-19T05:47:33Z",
+      "side": 1,
+      "message": "I\u0027ve moved it.",
+      "parentUuid": "ed66aa55_c189382b",
       "range": {
         "startLine": 191,
         "startChar": 0,
