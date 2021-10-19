@@ -16,6 +16,24 @@
       "message": "Did https://patchwork.kernel.org/project/alsa-devel/patch/20210924141446.19804-1-mac.chiang@intel.com/ get applied upstream? If not we should just revert it then apply this patch.",
       "revId": "307dfb5cca19d4ced43198f57f0ec17dcd950c05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b8dd765_92140c20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1191834
+      },
+      "writtenOn": "2021-10-19T01:16:11Z",
+      "side": 1,
+      "message": "It\u0027s still under review, however, it includes other changes for MAX98390 which are necessary.",
+      "parentUuid": "dde93c5e_c6f762fd",
+      "revId": "307dfb5cca19d4ced43198f57f0ec17dcd950c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
