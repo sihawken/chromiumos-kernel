@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a593216_5896e82e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-10-20T07:20:37Z",
+      "side": 1,
+      "message": "this function is only used by the guest side so it is merged into guest side patch.",
+      "parentUuid": "60e0634a_e3bfd82e",
+      "range": {
+        "startLine": 10,
+        "startChar": 23,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "f7adef9e83cc9fbb1e517db32096c9b55d2ce8d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9f0a5e5_c2c36a7c",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "Maybe... but it looks like changing the LOCAL_TIMER_VECTOR is a common way to add a new system vector as far as I checked the commit history.",
       "parentUuid": "d9f0a5e5_c2c36a7c",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 32
+      },
+      "revId": "f7adef9e83cc9fbb1e517db32096c9b55d2ce8d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7409fd60_560d9e55",
+        "filename": "arch/x86/include/asm/irq_vectors.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-10-20T07:20:37Z",
+      "side": 1,
+      "message": "Finally, I decided to reuse HYPERVISOR_CALLBACK_VECTOR for this as per upstream\u0027s suggestion.",
+      "parentUuid": "25227a93_c9355ba8",
       "range": {
         "startLine": 112,
         "startChar": 0,
