@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "732f2374_adc36241",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-20T14:33:58Z",
+      "side": 1,
+      "message": "\u003e\u003e\u003e\u003e\u003e\u003e Feedback 1\n !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n !! NOTE: This patch has been referenced in the Fixes: tag of another commit. If\n !!       you haven\u0027t already, consider backporting the following patch[es]:\n !!  68d237056e007 scatterlist: protect parameters of the sg_table related macros\n !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n\u003e\u003e\u003e\u003e\u003e\u003e Feedback 2\n\nThe patch is also backport in:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3233673/1\n",
+      "revId": "326b096ec1131c650f19a58393303c5195c15282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
