@@ -22,14 +22,14 @@ DECLARE_EVENT_CLASS(rpm_internal,
 	TP_ARGS(dev, flags),
 
 	TP_STRUCT__entry(
-		__string(       name,		dev_name(dev)	)
-		__field(        int,            flags           )
-		__field(        int ,   	usage_count	)
-		__field(        int ,   	disable_depth   )
-		__field(        int ,   	runtime_auto	)
-		__field(        int ,   	request_pending	)
-		__field(        int ,   	irq_safe	)
-		__field(        int ,   	child_count 	)
+		__string(name, dev_name(dev))
+		__field(int, flags)
+		__field(int, usage_count)
+		__field(int, disable_depth)
+		__field(int, runtime_auto)
+		__field(int, request_pending)
+		__field(int, irq_safe)
+		__field(int, child_count)
 	),
 
 	TP_fast_assign(
@@ -69,6 +69,12 @@ DEFINE_EVENT(rpm_internal, rpm_resume,
 	TP_ARGS(dev, flags)
 );
 DEFINE_EVENT(rpm_internal, rpm_idle,
+
+	TP_PROTO(struct device *dev, int flags),
+
+	TP_ARGS(dev, flags)
+);
+DEFINE_EVENT(rpm_internal, rpm_usage,
 
 	TP_PROTO(struct device *dev, int flags),
 

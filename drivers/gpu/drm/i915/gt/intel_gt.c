@@ -27,6 +27,8 @@ void intel_gt_init_early(struct intel_gt *gt, struct drm_i915_private *i915)
 
 	spin_lock_init(&gt->irq_lock);
 
+	mutex_init(&gt->tlb_invalidate_lock);
+
 	INIT_LIST_HEAD(&gt->closed_vma);
 	spin_lock_init(&gt->closed_lock);
 
@@ -647,4 +649,121 @@ void intel_gt_info_print(const struct intel_gt_info *info,
 	drm_printf(p, "available engines: %x\n", info->engine_mask);
 
 	intel_sseu_dump(&info->sseu, p);
+}
+
+static bool
+get_reg_and_bit(const struct intel_engine_cs *engine,
+		const bool gen8, const i915_reg_t *regs, const unsigned int num,
+		i915_reg_t *reg, u32 *bit)
+{
+	const unsigned int class = engine->class;
+	unsigned int b;
+
+	if (drm_WARN_ON_ONCE(&engine->i915->drm,
+			     class >= num || !regs[class].reg))
+		return false;
+
+	*reg = regs[class];
+
+	if (gen8 && class == VIDEO_DECODE_CLASS) {
+		reg->reg += 4 * engine->instance;
+		b = 0;
+	} else {
+		b = engine->instance;
+	}
+
+	*bit = BIT(b);
+
+	return true;
+}
+
+void intel_gt_invalidate_tlbs(struct intel_gt *gt)
+{
+	static const i915_reg_t gen8_regs[] = {
+		[RENDER_CLASS]			= _MMIO(0x4260),
+		[VIDEO_DECODE_CLASS]		= _MMIO(0x4264),
+		[VIDEO_ENHANCEMENT_CLASS]	= _MMIO(0x4270),
+		[COPY_ENGINE_CLASS]		= _MMIO(0x426c),
+	};
+
+	static const i915_reg_t gen12_regs[] = {
+		[RENDER_CLASS]                  = _MMIO(0xced8),
+		[VIDEO_DECODE_CLASS]            = _MMIO(0xcedc),
+		[VIDEO_ENHANCEMENT_CLASS]       = _MMIO(0xcee0),
+		[COPY_ENGINE_CLASS]             = _MMIO(0xcee4),
+	};
+	struct drm_i915_private *i915 = gt->i915;
+	struct intel_uncore *uncore = gt->uncore;
+	struct intel_engine_cs *engine;
+	enum intel_engine_id id;
+	const i915_reg_t *regs;
+	unsigned int num = 0;
+
+	if (IS_TIGERLAKE(i915)) {
+		regs = gen12_regs;
+		num = ARRAY_SIZE(gen12_regs);
+	} else if (INTEL_GEN(i915) >= 8 && INTEL_GEN(i915) <= 9) {
+		regs = gen8_regs;
+		num = ARRAY_SIZE(gen8_regs);
+	} else if (INTEL_GEN(i915) < 8) { /* ??? */
+		return;
+	}
+
+	if (drm_WARN_ON_ONCE(&i915->drm, !num))
+		return;
+
+	GEM_TRACE("\n");
+
+	/* FIXME FIXME FIXME
+	 *
+	 * Bspec 44366 says:
+	 *
+	 * """
+	 * To ensure proper invalidation of the TLBs, SW has to ensure
+	 * the corresponding engine's HW pipeline is flushed and cleared
+	 * from all its memory accesses. Otherwise HW cannot guarantee
+	 * the proper invalidation for TLBs.
+	 * """
+	 *
+	 * Therefore I think this will not be 100% reliable when called with
+	 * active engines. Instead of mmio flushing an idle barrier based scheme
+	 * is likely required.
+	 */
+
+	mutex_lock(&gt->tlb_invalidate_lock);
+	intel_uncore_forcewake_get(uncore, FORCEWAKE_ALL);
+
+	for_each_engine(engine, gt, id) {
+		i915_reg_t reg;
+		u32 bit;
+
+		if (!get_reg_and_bit(engine, regs == gen8_regs, regs, num,
+				     &reg, &bit))
+			continue;
+
+		intel_uncore_write_fw(uncore, reg, bit);
+	}
+
+	for_each_engine(engine, gt, id) {
+		const unsigned int timeout_ms = 1;
+		i915_reg_t reg;
+		u32 bit;
+		int ret;
+
+		if (!get_reg_and_bit(engine, regs == gen8_regs, regs, num,
+				     &reg, &bit))
+			continue;
+
+		ret = __intel_wait_for_register_fw(uncore,
+						   reg, bit, 0,
+						   50, timeout_ms,
+						   NULL);
+		if (ret)
+			drm_notice(&gt->i915->drm,
+				   "%s TLB invalidation did not complete in %ums!\n",
+				   engine->name, timeout_ms);
+	}
+
+	intel_uncore_forcewake_put(uncore, FORCEWAKE_ALL);
+	mutex_unlock(&gt->tlb_invalidate_lock);
 }
