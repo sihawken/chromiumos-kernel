@@ -97,10 +97,19 @@
 
 #define DEVICE_TYPE_RC				0x4
 
+#define PCIE20_CAP (0x70)
+#define PCIE20_CAP_LINKCAP (PCIE20_CAP + 0xc)
+
+#define PCIE_CAP_ASPM_L0S (BIT(10))
+#define PCIE_CAP_ASPM_L1 (BIT(11))
+
+#define CORE_CLK_2AUX_CLK_MUX_DIS (BIT(3))
+
 #define QCOM_PCIE_2_1_0_MAX_SUPPLY	3
 #define QCOM_PCIE_2_1_0_MAX_CLOCKS	5
 
 #define QCOM_PCIE_CRC8_POLYNOMIAL (BIT(2) | BIT(1) | BIT(0))
+
 
 struct qcom_pcie_resources_2_1_0 {
 	struct clk_bulk_data clks[QCOM_PCIE_2_1_0_MAX_CLOCKS];
@@ -209,6 +218,8 @@ struct qcom_pcie {
 };
 
 #define to_qcom_pcie(x)		dev_get_drvdata((x)->dev)
+
+static void qcom_pcie_config_aspm(struct qcom_pcie *pcie);
 
 static void qcom_ep_reset_assert(struct qcom_pcie *pcie)
 {
@@ -1256,6 +1267,11 @@ static int qcom_pcie_init_2_7_0(struct qcom_pcie *pcie)
 	val |= BIT(4);
 	writel(val, pcie->parf + PCIE20_PARF_MHI_CLOCK_RESET_CTRL);
 
+	/* Clear PARF PM control bit to enter L1 state */
+	val = readl(pcie->parf + PCIE20_PARF_PM_CTRL);
+	val &= ~BIT(5);
+	writel(val, pcie->parf + PCIE20_PARF_PM_CTRL);
+
 	if (IS_ENABLED(CONFIG_PCI_MSI)) {
 		val = readl(pcie->parf + PCIE20_PARF_AXI_MSTR_WR_ADDR_HALT);
 		val |= BIT(31);
@@ -1406,6 +1422,8 @@ static int qcom_pcie_host_init(struct pcie_port *pp)
 			goto err;
 	}
 
+	qcom_pcie_config_aspm(pcie);
+
 	return 0;
 
 err:
@@ -1524,6 +1542,69 @@ static const struct dw_pcie_ops dw_pcie_ops = {
 	.link_up = qcom_pcie_link_up,
 	.start_link = qcom_pcie_start_link,
 };
+
+static void qcom_pcie_config_aspm(struct qcom_pcie *pcie)
+{
+	u32 reg, val;
+	struct dw_pcie *pci = pcie->pci;
+	u32 l1ss_cap_id_offset, l1ss_cap_offset;
+
+	/* enable write access to DBI register space */
+	dw_pcie_dbi_ro_wr_en(pci);
+
+	reg = dw_pcie_readl_dbi(pci, PCIE20_CAP_LINKCAP);
+	reg >>= 10;
+
+	if (reg & PCI_EXP_LNKCTL_ASPM_L0S) {
+		val = dw_pcie_readl_dbi(pci, PCIE20_CAP_LINKCAP);
+		val |= PCIE_CAP_ASPM_L0S;
+		dw_pcie_writel_dbi(pci, PCIE20_CAP_LINKCAP, val);
+		dev_err(pci->dev, "ASPM configured for L0s");
+	} else
+		dev_err(pci->dev, "L0s doesnt support");
+
+	if (reg & PCI_EXP_LNKCTL_ASPM_L1) {
+		val = dw_pcie_readl_dbi(pci, PCIE20_CAP_LINKCAP);
+		val |= PCIE_CAP_ASPM_L1;
+		dw_pcie_writel_dbi(pci, PCIE20_CAP_LINKCAP, val);
+		dev_err(pci->dev, "ASPM configured for L1");
+	} else
+		dev_err(pci->dev, "L1 doesnt support");
+
+	l1ss_cap_id_offset = dw_pcie_find_ext_capability(pci, PCI_EXT_CAP_ID_L1SS);
+	if (!l1ss_cap_id_offset) {
+		dev_err(pci->dev,
+			 "PCIe:L1ss capability register not found\n");
+		goto done;
+	}
+
+	l1ss_cap_offset = l1ss_cap_id_offset + PCI_L1SS_CAP;
+
+	dev_err(pci->dev, " Debug logs DBI Register 0x%x\n", l1ss_cap_offset);
+
+	reg = dw_pcie_readl_dbi(pci, l1ss_cap_offset);
+
+	if (!(reg & PCI_L1SS_CAP_PCIPM_L1_2) &&
+		!(reg & PCI_L1SS_CAP_PCIPM_L1_1) &&
+		!(reg & PCI_L1SS_CAP_ASPM_L1_2) &&
+		!(reg & PCI_L1SS_CAP_ASPM_L1_1)) {
+		dev_err(pci->dev, " L1ss not supported\n");
+		goto done;
+	}
+
+	dev_err(pci->dev, " L1ss configured \n");
+	//reg |= (1 << 16) | (9 << 19);
+	dw_pcie_writel_dbi(pci, l1ss_cap_offset, reg);
+
+	/* Enable AUX clk and Core clk async for L1SS */
+	val = readl(pcie->parf + PCIE20_PARF_SYS_CTRL);
+	val &= ~CORE_CLK_2AUX_CLK_MUX_DIS;
+	writel(val, pcie->parf + PCIE20_PARF_SYS_CTRL);
+
+done:
+	/* disable write access to RO register */
+	dw_pcie_dbi_ro_wr_dis(pci);
+}
 
 static int qcom_pcie_probe(struct platform_device *pdev)
 {
