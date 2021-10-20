@@ -254,5 +254,6 @@ struct prctl_mm_map {
 # define PR_SCHED_CORE_SHARE_TO		2 /* push core_sched cookie to pid */
 # define PR_SCHED_CORE_SHARE_FROM	3 /* pull core_sched cookie to pid */
 # define PR_SCHED_CORE_MAX		4
+# define PR_SCHED_CORE_UNIQUE   5 /* create new core_sched cookie on each subsequent fork to this thread */
 
 #endif /* _LINUX_PRCTL_H */

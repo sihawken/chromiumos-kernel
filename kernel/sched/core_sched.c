@@ -107,7 +107,11 @@ static unsigned long sched_core_clone_cookie(struct task_struct *p)
 void sched_core_fork(struct task_struct *p)
 {
 	RB_CLEAR_NODE(&p->core_node);
-	p->core_cookie = sched_core_clone_cookie(current);
+	if (p->flags & PF_NEWCOOKIE_ONFORK){
+		p->core_cookie = sched_core_alloc_cookie();
+	}
+	else
+		p->core_cookie = sched_core_clone_cookie(current);
 }
 
 void sched_core_free(struct task_struct *p)
@@ -162,7 +166,6 @@ int sched_core_share_pid(unsigned int cmd, pid_t pid, enum pid_type type,
 		err = -EPERM;
 		goto out;
 	}
-
 	switch (cmd) {
 	case PR_SCHED_CORE_GET:
 		if (type != PIDTYPE_PID || uaddr & 7) {
@@ -197,6 +200,21 @@ int sched_core_share_pid(unsigned int cmd, pid_t pid, enum pid_type type,
 		cookie = sched_core_clone_cookie(task);
 		__sched_core_set(current, cookie);
 		goto out;
+	case PR_SCHED_CORE_UNIQUE:
+		cookie = sched_core_alloc_cookie();
+		if (!cookie) {
+			err = -ENOMEM;
+			goto out;
+		}
+
+		__sched_core_set(current, cookie);
+		spin_lock_irq(&current->sighand->siglock);
+		p = current;
+		for_each_thread(current, p) {
+			p->flags = p->flags & 0x20000000;
+		}
+		spin_unlock_irq(&current->sighand->siglock);
+		goto out;
 
 	default:
 		err = -EINVAL;
@@ -229,4 +247,3 @@ out:
 	put_task_struct(task);
 	return err;
 }
-
