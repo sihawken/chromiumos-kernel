@@ -16,6 +16,23 @@
       "message": "Hi Sujith\n\nwould you help review this change.\n",
       "revId": "4ad39ca28ead94a0d05669d4cc1c8b4bf42ba23d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5351d1c_cb565f18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-10-21T01:51:57Z",
+      "side": 1,
+      "message": "I cannot verify this modification because I do not have hw re-worked board yet.",
+      "revId": "4ad39ca28ead94a0d05669d4cc1c8b4bf42ba23d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
