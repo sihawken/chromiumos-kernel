@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57164851_8ba51a8c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-10-21T19:43:24Z",
+      "side": 1,
+      "message": "Urgh this is wrong. We don\u0027t have the SPM config on 5.10 either. I got confused. It\u0027s introduced in commit 60f3692b5f0b (\"cpuidle: qcom_spm: Detach state machine from main SPM handling\").",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 48
+      },
+      "revId": "970c7a3087259569e636c5f5ff32e9a23f9c092b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
