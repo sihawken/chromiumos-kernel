@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55902d34_7beff5df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108196
+      },
+      "writtenOn": "2021-10-21T23:29:16Z",
+      "side": 1,
+      "message": "Was able to successfully set HDCP on ADL Brya proto 2 using an external display display (LG 4K 27UD88) in separate tests through 2 docks:\nDell USB-C dock: SLM-PLT-C1 PLT-00\nDell TBT3 dock: WD19TB\n1. Turning on extended DRM logging (echo 0xe \u003e /sys/module/drm/parameters/debug) and then monitoring dmesg in a separate shell (dmesg -w) \n2. Running \u0027modetest -c\u0027 to find connector ID of external display\n3. Running \u0027stop ui\u0027\n4. Running \"modetest -w [CONN]:\u0027HDCP Content Type\u0027:1\"\n5. Running \"modetest -w [CONN]:\u0027Content Protection\u0027:1\"\n6. Running \u0027start ui\u0027 and seeing successful HDCP connection set up in dmesg and proper training of GUI on external display",
+      "revId": "4ee17eb129310031d8adcef8ddd3b44f103b4ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
