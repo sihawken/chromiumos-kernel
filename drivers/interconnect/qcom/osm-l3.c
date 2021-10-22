@@ -117,12 +117,12 @@ static const struct qcom_icc_desc sc7180_icc_osm_l3 = {
 DEFINE_QNODE(sc7280_epss_apps_l3, SC7280_MASTER_EPSS_L3_APPS, 32, SC7280_SLAVE_EPSS_L3);
 DEFINE_QNODE(sc7280_epss_l3, SC7280_SLAVE_EPSS_L3, 32);
 
-static const struct qcom_osm_l3_node *sc7280_epss_l3_nodes[] = {
+static const struct qcom_icc_node *sc7280_epss_l3_nodes[] = {
 	[MASTER_EPSS_L3_APPS] = &sc7280_epss_apps_l3,
 	[SLAVE_EPSS_L3_SHARED] = &sc7280_epss_l3,
 };
 
-static const struct qcom_osm_l3_desc sc7280_icc_epss_l3 = {
+static const struct qcom_icc_desc sc7280_icc_epss_l3 = {
 	.nodes = sc7280_epss_l3_nodes,
 	.num_nodes = ARRAY_SIZE(sc7280_epss_l3_nodes),
 	.lut_row_size = EPSS_LUT_ROW_SIZE,
