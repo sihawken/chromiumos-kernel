@@ -43,6 +43,10 @@ ap_h1_spi: &spi14 {};
         status = "disabled";
 };
 
+&pm8350c_pwm{
+	status = "okay";
+};
+
 &tlmm {
         ap_ec_int_l: ap-ec-int-l {
                 pins = "gpio18";
