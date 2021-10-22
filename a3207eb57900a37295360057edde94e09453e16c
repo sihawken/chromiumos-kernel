@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a96a505_2ee3eb64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2021-10-22T17:49:56Z",
+      "side": 1,
+      "message": "Copying from b/184895604:\n\nWe previously landed 25 patches (this patch and everything under it) as CHROMIUM. In this new series, there is only a single squashed revert commit (\"Remove previous t7xx driver\"), which makes it difficult for us and for our kernel maintainers to tell whether it cleans up all the old CHROMIUM patches. Can we create a revert commit for each of these patches, so it\u0027s crystal clear that there are no patches accidentally left behind? Let\u0027s mark each of these 25 revert CLs with BUG\u003db:197895466 so that they get tracked properly.",
+      "revId": "a3207eb57900a37295360057edde94e09453e16c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
