@@ -1,0 +1,99 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "79db07d0_5b0cfc7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-23T01:01:07Z",
+      "side": 1,
+      "message": "stderr:\ndrivers/ptp/ptp_clock.c:252:26: error: no member \u0027vclock_index\u0027 in struct ptp_clock\ndrivers/ptp/ptp_clock.c:254:24: error: no member \u0027kworker\u0027 in struct ptp_clock\ndrivers/ptp/ptp_clock.c:255:25: error: undefined identifier \u0027kthread_destroy_worker\u0027\nIn file included from ./arch/arm64/include/asm/hw_breakpoint.h:20,\n                 from ./arch/arm64/include/asm/processor.h:41,\n                 from ./arch/arm64/include/asm/spinlock.h:21,\n                 from include/linux/spinlock.h:87,\n                 from include/linux/rcupdate.h:38,\n                 from include/linux/idr.h:18,\n                 from drivers/ptp/ptp_clock.c:20:\n./arch/arm64/include/asm/cpufeature.h: In function ‘cpuid_feature_extract_field’:\n./arch/arm64/include/asm/cpufeature.h:167:3: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]\n  167 |   cpuid_feature_extract_signed_field(features, field) :\n      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/ptp/ptp_clock.c: In function ‘ptp_clock_register’:\ndrivers/ptp/ptp_clock.c:252:12: error: ‘struct ptp_clock’ has no member named ‘vclock_index’\n  252 |   kfree(ptp-\u003evclock_index);\n      |            ^~\ndrivers/ptp/ptp_clock.c:254:10: error: ‘struct ptp_clock’ has no member named ‘kworker’\n  254 |   if (ptp-\u003ekworker)\n      |          ^~\ndrivers/ptp/ptp_clock.c:255:18: error: implicit declaration of function ‘kthread_destroy_worker’ [-Werror\u003dimplicit-function-declaration]\n  255 |                  kthread_destroy_worker(ptp-\u003ekworker);\n      |                  ^~~~~~~~~~~~~~~~~~~~~~\ndrivers/ptp/ptp_clock.c:255:44: error: ‘struct ptp_clock’ has no member named ‘kworker’\n  255 |                  kthread_destroy_worker(ptp-\u003ekworker);\n      |                                            ^~\ncc1: some warnings being treated as errors\nmake[2]: *** [scripts/Makefile.build:280: drivers/ptp/ptp_clock.o] Error 1\nmake[1]: *** [scripts/Makefile.build:487: drivers/ptp] Error 2\nmake[1]: *** Waiting for unfinished jobs....\nmake: *** [Makefile:1030: drivers] Error 2\n",
+      "revId": "493a07c46be6dcf69b8480dfa4ece720b6f4011c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "af4e8c14_3ed4cda7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-23T01:01:07Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --silentoldconfig Kconfig\n  CHK     include/config/kernel.release\n  CHK     include/generated/uapi/linux/version.h\n  CHK     include/generated/utsrelease.h\n  CHK     scripts/mod/devicetable-offsets.h\n  CHK     include/generated/timeconst.h\n  CHK     include/generated/bounds.h\n  CHK     include/generated/asm-offsets.h\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  GZIP    kernel/config_data.gz\n  CHK     kernel/config_data.h\n  CHECK   drivers/ptp/ptp_clock.c\n  CC [M]  drivers/ptp/ptp_clock.o\n",
+      "revId": "493a07c46be6dcf69b8480dfa4ece720b6f4011c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a380f687_cc545b80",
+        "filename": "drivers/ptp/ptp_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-23T01:01:07Z",
+      "side": 1,
+      "message": "drivers/ptp/ptp_clock.c:252:26: error: no member \u0027vclock_index\u0027 in struct ptp_clock\ndrivers/ptp/ptp_clock.c:252:12: error: ‘struct ptp_clock’ has no member named ‘vclock_index’\n  252 |   kfree(ptp-\u003evclock_index);\n      |            ^~\n",
+      "revId": "493a07c46be6dcf69b8480dfa4ece720b6f4011c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5aa20565_563cf3f2",
+        "filename": "drivers/ptp/ptp_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-23T01:01:07Z",
+      "side": 1,
+      "message": "drivers/ptp/ptp_clock.c:254:24: error: no member \u0027kworker\u0027 in struct ptp_clock\ndrivers/ptp/ptp_clock.c:254:10: error: ‘struct ptp_clock’ has no member named ‘kworker’\n  254 |   if (ptp-\u003ekworker)\n      |          ^~\n",
+      "revId": "493a07c46be6dcf69b8480dfa4ece720b6f4011c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8e1a966d_2f6b8efb",
+        "filename": "drivers/ptp/ptp_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-23T01:01:07Z",
+      "side": 1,
+      "message": "drivers/ptp/ptp_clock.c:255:25: error: undefined identifier \u0027kthread_destroy_worker\u0027\nIn file included from ./arch/arm64/include/asm/hw_breakpoint.h:20,\n                 from ./arch/arm64/include/asm/processor.h:41,\n                 from ./arch/arm64/include/asm/spinlock.h:21,\n                 from include/linux/spinlock.h:87,\n                 from include/linux/rcupdate.h:38,\n                 from include/linux/idr.h:18,\n                 from drivers/ptp/ptp_clock.c:20:\n./arch/arm64/include/asm/cpufeature.h: In function ‘cpuid_feature_extract_field’:\n./arch/arm64/include/asm/cpufeature.h:167:3: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]\n  167 |   cpuid_feature_extract_signed_field(features, field) :\n      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/ptp/ptp_clock.c: In function ‘ptp_clock_register’:\ndrivers/ptp/ptp_clock.c:255:18: error: implicit declaration of function ‘kthread_destroy_worker’ [-Werror\u003dimplicit-function-declaration]\n  255 |                  kthread_destroy_worker(ptp-\u003ekworker);\n      |                  ^~~~~~~~~~~~~~~~~~~~~~\ndrivers/ptp/ptp_clock.c:255:44: error: ‘struct ptp_clock’ has no member named ‘kworker’\n  255 |                  kthread_destroy_worker(ptp-\u003ekworker);\n      |                                            ^~\n",
+      "revId": "493a07c46be6dcf69b8480dfa4ece720b6f4011c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
