@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5fc2b832_546bd867",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-23T01:03:08Z",
+      "side": 1,
+      "message": "stderr:\ndrivers/ptp/ptp_clock.c:283:26: error: no member \u0027vclock_index\u0027 in struct ptp_clock\nIn file included from ./include/linux/workqueue.h:9,\n                 from ./include/linux/srcu.h:34,\n                 from ./include/linux/notifier.h:16,\n                 from ./include/linux/memory_hotplug.h:7,\n                 from ./include/linux/mmzone.h:913,\n                 from ./include/linux/gfp.h:6,\n                 from ./include/linux/idr.h:16,\n                 from drivers/ptp/ptp_clock.c:20:\n./include/linux/timer.h: In function ‘timer_setup’:\n./include/linux/timer.h:179:23: warning: cast between incompatible function types from ‘void (*)(struct timer_list *)’ to ‘void (*)(long unsigned int)’ [-Wcast-function-type]\n  179 |  __setup_timer(timer, (TIMER_FUNC_TYPE)callback,\n      |                       ^\n./include/linux/timer.h:144:25: note: in definition of macro ‘__setup_timer’\n  144 |   (_timer)-\u003efunction \u003d (_fn);    \\\n      |                         ^~~\ndrivers/ptp/ptp_clock.c: In function ‘ptp_clock_register’:\ndrivers/ptp/ptp_clock.c:283:12: error: ‘struct ptp_clock’ has no member named ‘vclock_index’\n  283 |   kfree(ptp-\u003evclock_index);\n      |            ^~\nmake[2]: *** [scripts/Makefile.build:329: drivers/ptp/ptp_clock.o] Error 1\nmake[1]: *** [scripts/Makefile.build:588: drivers/ptp] Error 2\nmake[1]: *** Waiting for unfinished jobs....\nmake: *** [Makefile:1064: drivers] Error 2\n",
+      "revId": "8c075efc3e6ade81bf819c3aafa32fd5ec3d2a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c74205ef_e53f3c3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-23T01:03:08Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --silentoldconfig Kconfig\n  CHK     include/config/kernel.release\n  CHK     include/generated/uapi/linux/version.h\n  CHK     include/generated/utsrelease.h\n  CHK     scripts/mod/devicetable-offsets.h\n  CHK     include/generated/timeconst.h\n  CHK     include/generated/bounds.h\n  CHK     include/generated/asm-offsets.h\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  GZIP    kernel/config_data.gz\n  CHK     kernel/config_data.h\n  CHECK   drivers/ptp/ptp_clock.c\n  CC [M]  drivers/ptp/ptp_clock.o\n",
+      "revId": "8c075efc3e6ade81bf819c3aafa32fd5ec3d2a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c42570e1_a60d961a",
+        "filename": "drivers/ptp/ptp_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-23T01:03:08Z",
+      "side": 1,
+      "message": "drivers/ptp/ptp_clock.c:283:26: error: no member \u0027vclock_index\u0027 in struct ptp_clock\nIn file included from ./include/linux/workqueue.h:9,\n                 from ./include/linux/srcu.h:34,\n                 from ./include/linux/notifier.h:16,\n                 from ./include/linux/memory_hotplug.h:7,\n                 from ./include/linux/mmzone.h:913,\n                 from ./include/linux/gfp.h:6,\n                 from ./include/linux/idr.h:16,\n                 from drivers/ptp/ptp_clock.c:20:\n./include/linux/timer.h: In function ‘timer_setup’:\n./include/linux/timer.h:179:23: warning: cast between incompatible function types from ‘void (*)(struct timer_list *)’ to ‘void (*)(long unsigned int)’ [-Wcast-function-type]\n  179 |  __setup_timer(timer, (TIMER_FUNC_TYPE)callback,\n      |                       ^\n./include/linux/timer.h:144:25: note: in definition of macro ‘__setup_timer’\n  144 |   (_timer)-\u003efunction \u003d (_fn);    \\\n      |                         ^~~\ndrivers/ptp/ptp_clock.c: In function ‘ptp_clock_register’:\ndrivers/ptp/ptp_clock.c:283:12: error: ‘struct ptp_clock’ has no member named ‘vclock_index’\n  283 |   kfree(ptp-\u003evclock_index);\n      |            ^~\n",
+      "revId": "8c075efc3e6ade81bf819c3aafa32fd5ec3d2a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
