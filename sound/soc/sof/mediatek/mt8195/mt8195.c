@@ -350,13 +350,13 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 	if (ret)
 		return ret;
 
-	ret = platform_parse_clock(&pdev->dev);
+	ret = mt8195_adsp_init_clock(sdev);
 	if (ret) {
-		dev_err(sdev->dev, "platform_parse_clock failed\n");
+		dev_err(sdev->dev, "mt8195_adsp_init_clock failed\n");
 		return -EINVAL;
 	}
 
-	ret = adsp_clock_on(&pdev->dev);
+	ret = adsp_clock_on(sdev);
 	if (ret) {
 		dev_err(sdev->dev, "adsp_clock_on fail!\n");
 		return -EINVAL;
@@ -365,7 +365,6 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 	ret = adsp_sram_power_on(sdev->dev, true);
 	if (ret) {
 		dev_err(sdev->dev, "adsp_sram_power_on fail!\n");
-		ret = -EINVAL;
 		goto exit_clk_disable;
 	}
 
@@ -446,7 +445,7 @@ exit_pdev_unregister:
 exit_sram_disable:
 	adsp_sram_power_on(&pdev->dev, false);
 exit_clk_disable:
-	adsp_clock_off(&pdev->dev);
+	adsp_clock_off(sdev);
 
 	return ret;
 }
@@ -455,7 +454,7 @@ static int mt8195_dsp_remove(struct snd_sof_dev *sdev)
 {
 	struct platform_device *pdev = container_of(sdev->dev, struct platform_device, dev);
 
-	adsp_clock_off(&pdev->dev);
+	adsp_clock_off(sdev);
 	adsp_sram_power_on(&pdev->dev, false);
 	pm_runtime_disable(&pdev->dev);
 	return 0;
@@ -470,7 +469,7 @@ static int mt8195_dsp_runtime_suspend(struct snd_sof_dev *sdev)
 	sof_hifixdsp_shutdown(sdev);
 
 	/*turn off adsp clock*/
-	adsp_clock_off(&pdev->dev);
+	adsp_clock_off(sdev);
 
 	/*power down adsp sram*/
 	adsp_sram_power_on(&pdev->dev, false);
@@ -480,11 +479,10 @@ static int mt8195_dsp_runtime_suspend(struct snd_sof_dev *sdev)
 
 static int mt8195_dsp_runtime_resume(struct snd_sof_dev *sdev)
 {
-	struct platform_device *pdev = container_of(sdev->dev, struct platform_device, dev);
 	int ret;
 
 	/*turn on adsp clock*/
-	ret = adsp_clock_on(&pdev->dev);
+	ret = adsp_clock_on(sdev);
 	if (ret) {
 		dev_err(sdev->dev, "adsp_clock_on fail!\n");
 		return ret;
@@ -630,8 +628,8 @@ const struct snd_sof_dsp_ops sof_mt8195_ops = {
 	/* PM */
 	.suspend	= mt8195_dsp_suspend,
 	.resume 	= mt8195_dsp_resume,
-	.runtime_suspend		= mt8195_dsp_runtime_suspend,
-	.runtime_resume			= mt8195_dsp_runtime_resume,
+	//.runtime_suspend		= mt8195_dsp_runtime_suspend,
+	//.runtime_resume			= mt8195_dsp_runtime_resume,
 
 	/* ALSA HW info flags */
 	.hw_info =	SNDRV_PCM_INFO_MMAP |

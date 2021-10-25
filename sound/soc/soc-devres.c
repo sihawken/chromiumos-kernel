@@ -69,7 +69,7 @@ int devm_snd_soc_register_component(struct device *dev,
 {
 	const struct snd_soc_component_driver **ptr;
 	int ret;
-
+	dev_err(dev, "devm_snd_soc_register_component name %s, num_dai%d\n", cmpnt_drv->name, num_dai);
 	ptr = devres_alloc(devm_component_release, sizeof(*ptr), GFP_KERNEL);
 	if (!ptr)
 		return -ENOMEM;

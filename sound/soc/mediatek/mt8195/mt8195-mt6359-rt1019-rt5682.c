@@ -1239,6 +1239,8 @@ static int mt8195_mt6359_rt1019_rt5682_dev_probe(struct platform_device *pdev)
 
 	int ret, i;
 
+	dev_err(&pdev->dev, "mt8195_mt6359_rt1019_rt5682_dev_probe\n");
+
 	card->dev = &pdev->dev;
 
 #if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
@@ -1307,6 +1309,7 @@ static int mt8195_mt6359_rt1019_rt5682_dev_probe(struct platform_device *pdev)
 		return -ENOMEM;
 
 	snd_soc_card_set_drvdata(card, priv);
+	dev_err(&pdev->dev, "devm_snd_soc_register_card\n");
 
 	ret = devm_snd_soc_register_card(&pdev->dev, card);
 	if (ret)

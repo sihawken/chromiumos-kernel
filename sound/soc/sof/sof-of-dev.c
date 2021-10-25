@@ -67,6 +67,7 @@ static const struct dev_pm_ops sof_of_pm = {
 static void sof_of_probe_complete(struct device *dev)
 {
 	/* allow runtime_pm */
+#if 1	
 	pm_runtime_set_autosuspend_delay(dev, SND_SOF_SUSPEND_DELAY_MS);
 	pm_runtime_use_autosuspend(dev);
 	pm_runtime_set_active(dev);
@@ -74,6 +75,13 @@ static void sof_of_probe_complete(struct device *dev)
 
 	pm_runtime_mark_last_busy(dev);
 	pm_runtime_put_autosuspend(dev);
+#else
+	pm_runtime_set_autosuspend_delay(dev, SND_SOF_SUSPEND_DELAY_MS);
+	pm_runtime_use_autosuspend(dev);
+	pm_runtime_mark_last_busy(dev);
+	pm_runtime_set_active(dev);
+	pm_runtime_enable(dev);
+#endif
 }
 
 static int sof_of_probe(struct platform_device *pdev)

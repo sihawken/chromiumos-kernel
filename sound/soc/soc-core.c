@@ -891,8 +891,8 @@ static int soc_dai_link_sanity_check(struct snd_soc_card *card,
 		 */
 		if (!!platform->name == !!platform->of_node) {
 			dev_err(card->dev,
-				"ASoC: Neither/both platform name/of_node are set for %s\n",
-				link->name);
+				"ASoC: Neither/both platform name/of_node are set for %s, platform %s\n",
+				link->name, platform->name);
 			return -EINVAL;
 		}
 
@@ -1643,7 +1643,8 @@ static void soc_check_tplg_fes(struct snd_soc_card *card)
 match:
 		/* machine matches, so override the rtd data */
 		for_each_card_prelinks(card, i, dai_link) {
-
+			dev_err(card->dev, "card dai_link name :  %s, dai_link name :%s\n",
+				card->dai_link[i].name, dai_link->name);
 			/* ignore this FE */
 			if (dai_link->dynamic) {
 				dai_link->ignore = true;
@@ -1660,10 +1661,16 @@ match:
 			}
 
 			if (component->dev->of_node)
+			{
 				dai_link->platforms->of_node = component->dev->of_node;
+				dev_err(card->dev, "component->dev->of_node\n");
+			}
 			else
+			{
 				dai_link->platforms->name = component->name;
-
+				dev_err(card->dev, "component->name %s\n", component->name);
+			}
+			dev_err(card->dev, "dai_link name :%s, no_pcm %d\n", dai_link->name, dai_link->no_pcm);			
 			/* convert non BE into BE */
 			if (!dai_link->no_pcm) {
 				dai_link->no_pcm = 1;

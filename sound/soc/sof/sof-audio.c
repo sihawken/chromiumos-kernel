@@ -540,6 +540,7 @@ int sof_machine_register(struct snd_sof_dev *sdev, void *pdata)
 	drv_name = plat_data->machine->drv_name;
 	mach = plat_data->machine;
 	size = sizeof(*plat_data->machine);
+	dev_err(sdev->dev, "sof_machine_register created machine\n");
 
 	/* register machine driver, pass machine info as pdata */
 	plat_data->pdev_mach =
@@ -549,6 +550,8 @@ int sof_machine_register(struct snd_sof_dev *sdev, void *pdata)
 		return PTR_ERR(plat_data->pdev_mach);
 
 	dev_dbg(sdev->dev, "created machine %s\n",
+		dev_name(&plat_data->pdev_mach->dev));
+	dev_err(sdev->dev, "created machine %s\n",
 		dev_name(&plat_data->pdev_mach->dev));
 
 	return 0;

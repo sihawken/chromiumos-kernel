@@ -9,21 +9,20 @@
 #ifndef __MT8195_CLK_H
 #define __MT8195_CLK_H
 
+struct snd_sof_dev;
+
 /*DSP clock*/
-enum ADSP_CLK_ID {
+enum adsp_clk_id {
 	CLK_TOP_ADSP,
 	CLK_TOP_CLK26M,
 	CLK_TOP_AUDIO_LOCAL_BUS,
 	CLK_TOP_MAINPLL_D7_D2,
 	CLK_SCP_ADSP_AUDIODSP,
 	CLK_TOP_AUDIO_H,
-	ADSP_CLK_NUM
+	ADSP_CLK_MAX
 };
 
-int platform_parse_clock(struct device *dev);
-int adsp_default_clk_init(struct device *dev, int enable);
-int adsp_enable_clock(struct device *dev);
-void adsp_disable_clock(struct device *dev);
-int adsp_clock_on(struct device *dev);
-int adsp_clock_off(struct device *dev);
+int mt8195_adsp_init_clock(struct snd_sof_dev *sdev);
+int adsp_clock_on(struct snd_sof_dev *sdev);
+int adsp_clock_off(struct snd_sof_dev *sdev);
 #endif

@@ -3187,6 +3187,7 @@ static int mt8195_afe_pcm_dev_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to apply cg patch\n");
 		goto err_pm_put;
 	}
+	dev_err(dev, "mt8195_afe_pcm_dev_probe : devm_snd_soc_register_component \n");
 
 	/* register component */
 	ret = devm_snd_soc_register_component(dev, &mt8195_afe_component,
