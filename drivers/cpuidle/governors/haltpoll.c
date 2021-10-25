@@ -91,6 +91,7 @@ static void adjust_poll_limit(struct cpuidle_device *dev, u64 block_ns)
 			val = guest_halt_poll_ns;
 
 		dev->poll_limit_ns = val;
+		trace_printk("grow_poll_limit_ns: %d\n", val);
 	} else if (block_ns > guest_halt_poll_ns &&
 		   guest_halt_poll_allow_shrink) {
 		unsigned int shrink = guest_halt_poll_shrink;
@@ -100,7 +101,10 @@ static void adjust_poll_limit(struct cpuidle_device *dev, u64 block_ns)
 			val = 0;
 		else
 			val /= shrink;
+		if (val < guest_halt_poll_grow_start)
+			val = 0;
 		dev->poll_limit_ns = val;
+		trace_printk("shrink_poll_limit_ns: %d\n", val);
 	}
 }
 
