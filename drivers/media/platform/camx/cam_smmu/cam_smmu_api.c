@@ -1255,8 +1255,11 @@ static int cam_smmu_map_to_pool(struct iommu_domain *domain,
 	 * iommu_map_sgtable() will map the entire sgtable, even if
 	 * the assumed buffer size is smaller. Use the real buffer size
 	 * for IOVA space allocation to take care of this.
+	 * Only spam the system log if the size is different than zero
+	 * as the user-space might set the size to zero when it does
+	 * not want to calculate it.
 	 */
-	WARN_ON_ONCE(buffer_size > *size);
+	WARN_ON_ONCE(*size && buffer_size > *size);
 
 	*iova = gen_pool_alloc(pool, buffer_size);
 	if (!*iova)
