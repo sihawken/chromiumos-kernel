@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85bb9918_02a2dc94",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/vendor-cmd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1497757
+      },
+      "writtenOn": "2021-10-25T18:08:08Z",
+      "side": 1,
+      "message": "nit: Prior to this change the mutex was unlocked before the assignment here. Is there a need to serialize access to mvm-\u003etxp_cmd?",
+      "range": {
+        "startLine": 634,
+        "startChar": 1,
+        "endLine": 634,
+        "endChar": 27
+      },
+      "revId": "d52738220ffe9e30aecb4cf64df9803e3dcb2059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
