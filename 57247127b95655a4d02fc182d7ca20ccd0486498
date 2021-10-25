@@ -16,6 +16,24 @@
       "message": "Please indicate where is the merge approval. thanks! ",
       "revId": "57247127b95655a4d02fc182d7ca20ccd0486498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cabc6a3_521b53bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-10-25T20:55:31Z",
+      "side": 1,
+      "message": "its on b/202483740 which has been rejected. @Tyler, please put merge request bug in BUG tag for future CLs.",
+      "parentUuid": "7ff17957_020e0974",
+      "revId": "57247127b95655a4d02fc182d7ca20ccd0486498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
