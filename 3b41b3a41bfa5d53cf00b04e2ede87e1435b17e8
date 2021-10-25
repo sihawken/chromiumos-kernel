@@ -22,6 +22,30 @@
       },
       "revId": "3b41b3a41bfa5d53cf00b04e2ede87e1435b17e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae4d1844_e5f394c8",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1424529
+      },
+      "writtenOn": "2021-10-25T15:45:40Z",
+      "side": 0,
+      "message": "When we enable CONFIG_HSA_AMD, then CONFIG_AMD_IOMMU_V2 is getting removed in \"chromeos-amd-stoneyridge.flavour.config\". But we have verified \"CONFIG_AMD_IOMMU_V2\" is part of final generated config.\n\n\"CONFIG_AMD_IOMMU_V2\" is the default requirement for \"CONFIG_HSA_AMD\"",
+      "parentUuid": "6c491e31_a61e3ff7",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "3b41b3a41bfa5d53cf00b04e2ede87e1435b17e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
