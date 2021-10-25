@@ -46,6 +46,30 @@
       },
       "revId": "3b41b3a41bfa5d53cf00b04e2ede87e1435b17e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a7b1b36_a364906d",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2021-10-25T15:57:08Z",
+      "side": 0,
+      "message": "Apparently there is a new `imply` keyword:\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.10/drivers/gpu/drm/amd/amdkfd/Kconfig;l\u003d9",
+      "parentUuid": "ae4d1844_e5f394c8",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "3b41b3a41bfa5d53cf00b04e2ede87e1435b17e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
