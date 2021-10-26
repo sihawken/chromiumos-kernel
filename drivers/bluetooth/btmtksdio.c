@@ -652,6 +652,8 @@ static int btmtksdio_open(struct hci_dev *hdev)
 		bt_dev_err(bdev->hdev, "write clear read2 fail, err = %d", err);
 		goto err_release_irq;
 	}
+	if (test_and_set_bit(HCI_RUNNING, &hdev->flags))
+		goto err_release_irq;
 
 	if (val & C_INT_CLR_CTRL)
 		bt_dev_info(bdev->hdev, "%s write clear", __func__);
@@ -683,6 +685,9 @@ static int btmtksdio_close(struct hci_dev *hdev)
 	int err;
 
 	sdio_claim_host(bdev->func);
+
+	if (!test_and_clear_bit(HCI_RUNNING, &hdev->flags))
+		return 0;
 
 	/* Disable interrupt */
 	sdio_writel(bdev->func, C_INT_EN_CLR, MTK_REG_CHLPCR, NULL);
@@ -1412,6 +1417,7 @@ static int btmtksdio_runtime_suspend(struct device *dev)
 {
 	struct sdio_func *func = dev_to_sdio_func(dev);
 	struct btmtksdio_dev *bdev;
+	struct hci_dev *hdev;
 	u32 status;
 	int err;
 	int ret = 0;
@@ -1421,14 +1427,19 @@ static int btmtksdio_runtime_suspend(struct device *dev)
 	if (!bdev)
 		return 0;
 
+	err = sdio_enable_func(bdev->func);
 	sdio_claim_host(bdev->func);
 
-	sdio_writel(bdev->func, C_FW_OWN_REQ_SET, MTK_REG_CHLPCR, &err);
-	if (err < 0)
-		goto out;
+	hdev = bdev->hdev;
 
-	err = readx_poll_timeout(btmtksdio_drv_own_query, bdev, status,
-				 !(status & C_COM_DRV_OWN), 2000, 1000000);
+	if (test_bit(HCI_RUNNING, &hdev->flags)) {
+			sdio_writel(bdev->func, C_FW_OWN_REQ_SET, MTK_REG_CHLPCR, &err);
+		if (err < 0)
+			goto out;
+
+		err = readx_poll_timeout(btmtksdio_drv_own_query, bdev, status,
+					 !(status & C_COM_DRV_OWN), 2000, 1000000);
+	}
 
 	if (func) {
 		pm_flags = sdio_get_host_pm_caps(func);
@@ -1447,9 +1458,9 @@ static int btmtksdio_runtime_suspend(struct device *dev)
 		bt_dev_err(bdev->hdev, "sdio_func is not specified");
 		return 0;
 	}
-out:
-	bt_dev_info(bdev->hdev, "status (%d) return ownership to device", err);
 
+	bt_dev_info(bdev->hdev, "status (%d) return ownership to device", err);
+out:
 	sdio_release_host(bdev->func);
 
 	return err;
