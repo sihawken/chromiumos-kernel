@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a76560_a9f3bd6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2021-10-26T17:54:06Z",
+      "side": 1,
+      "message": "Retrying - the amd64-generic-kernel builder failed with a compiler crash on some code that is not modified in this patch, which is worrying but probably not caused by this change.\n",
+      "revId": "da39352ee76ff8a3d46d628fb62bb20eaaf3aff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
