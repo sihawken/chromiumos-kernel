@@ -1412,6 +1412,7 @@ static int btmtksdio_runtime_suspend(struct device *dev)
 {
 	struct sdio_func *func = dev_to_sdio_func(dev);
 	struct btmtksdio_dev *bdev;
+	struct hci_dev *hdev;
 	u32 status;
 	int err;
 	int ret = 0;
@@ -1420,6 +1421,12 @@ static int btmtksdio_runtime_suspend(struct device *dev)
 	bdev = sdio_get_drvdata(func);
 	if (!bdev)
 		return 0;
+
+	hdev = bdev->hdev;
+	if(!test_bit(HCI_RUNNING, &hdev->flags))
+		return 0;
+
+	sdio_set_host_pm_flags(func, MMC_PM_KEEP_POWER);
 
 	sdio_claim_host(bdev->func);
 
@@ -1447,9 +1454,9 @@ static int btmtksdio_runtime_suspend(struct device *dev)
 		bt_dev_err(bdev->hdev, "sdio_func is not specified");
 		return 0;
 	}
-out:
-	bt_dev_info(bdev->hdev, "status (%d) return ownership to device", err);
 
+	bt_dev_info(bdev->hdev, "status (%d) return ownership to device", err);
+out:
 	sdio_release_host(bdev->func);
 
 	return err;
