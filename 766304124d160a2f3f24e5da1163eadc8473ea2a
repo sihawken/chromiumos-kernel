@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6ba3a68_568dc5ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477752
+      },
+      "writtenOn": "2021-10-26T15:56:50Z",
+      "side": 1,
+      "message": "M94 is already in stable channel now, this CL will affect all devices using rt5682.\nSo it\u0027s not likely being merged on M94, maybe we can discuss with TAM to use stabilize branch for FSI.",
+      "revId": "766304124d160a2f3f24e5da1163eadc8473ea2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
