@@ -16,6 +16,24 @@
       "message": "Click the `Rebase` button up top and rebase on the main branch. Right now this CL is still depending on the abandoned one so the CQ can\u0027t continue.",
       "revId": "8e319367658613ccefea970ee43991e058b65cbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18585bac_f35f91ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1424529
+      },
+      "writtenOn": "2021-10-26T15:16:22Z",
+      "side": 1,
+      "message": "Thanks for poiniting out.",
+      "parentUuid": "2562ea48_32466dc7",
+      "revId": "8e319367658613ccefea970ee43991e058b65cbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
