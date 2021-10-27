@@ -3753,6 +3753,17 @@
 				bias-pull-up;
 			};
 
+			amp_en: amp-en {
+				pinmux {
+					pins = "gpio63";
+					function = "gpio";
+				};
+				pinconf {
+					pins = "gpio63";
+					bias-pull-down;
+				};
+			};
+
 			dp_hot_plug_det: dp-hot-plug-det {
 				pins = "gpio47";
 				function = "dp_hot";
