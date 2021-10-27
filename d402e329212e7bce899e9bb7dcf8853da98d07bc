@@ -212,6 +212,30 @@
       },
       "revId": "d402e329212e7bce899e9bb7dcf8853da98d07bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6deab2d_a7ea5046",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-10-27T21:22:41Z",
+      "side": 1,
+      "message": "\u003e Does having a \u0027mipi_panel\u0027 node and a \u0027panel\u0027 node that refers to an eDP panel sidestep the issue? I don\u0027t fully understand the problem but I find the ifdef approach pretty ugly! Sorry.\n\nNot really. The problem as I remember it is basically that you can\u0027t _add_ to a node before it\u0027s defined. So this is OK:\n\n```\npanel: p {\n  stuff;\n};\n\n\u0026panel {\n  more_stuff;\n}\n```\n\nThis is also OK since it just _refers_ to something before it\u0027s defined:\n\n```\nsomething_else {\n  my-panel \u003d \u003c\u0026panel\u003e;\n}\n\npanel: p {\n  stuff;\n};\n```\n\nThis is _not_ OK:\n\n```\n\u0026panel {\n  more_stuff;\n}\n\npanel: p {\n  stuff;\n};\n```\n\nThe problem here is that our bridge \"fragment\"s want to _add_ stuff to nodes defined in `sc7180.dtsi`. Then the board `dtsi` file wants to add stuff to nodes defined in the bridge fragment. So basically we have this in \"sc7180-trogdor-lazor.dtsi\" file:\n\n```\n#include \"sc7180-trogdor.dtsi\" // which includes \"sc7180.dtsi\"\n\n...\n\u0026panel {\n    compatible \"the-lazor-panel\";\n}\n```\n\n...so how do we write the \"sc7180-trogdor-lazor-r9.dtsi\" file? Two options, neither of which work:\n\nFails because the \"parade\" dtsi file needs to add to a node defined in \"sc7180.dtsi\":\n```\n#include \"sc7180-trogdor-parade-ps8640.dtsi\"\n#include \"sc7180-trogdor-lazor.dtsi\"\n```\n\nFails because the \"lazor\" dtsi file needs to add to a node defined in \"sc7180-trogdor-parade-ps8640.dtsi\":\n```\n#include \"sc7180-trogdor-lazor.dtsi\"\n#include \"sc7180-trogdor-parade-ps8640.dtsi\"\n```\n\nAnother solution I can think of that don\u0027t involve the #ifdef:\n* Pull the include of \"sc7180.dtsi\" out of \"sc7180-trogdor.dtsi\" and make individual boards include it. AKA:\n\n```\n#include \"sc7180-trogdor.dtsi\"\n#include \"sc7180-trogdor-parade-ps8640.dtsi\"\n#include \"sc7180-trogdor-lazor.dtsi\"\n```",
+      "parentUuid": "e62bd127_d5177eaa",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "d402e329212e7bce899e9bb7dcf8853da98d07bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
