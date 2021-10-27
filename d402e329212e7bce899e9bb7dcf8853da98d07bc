@@ -284,6 +284,30 @@
       },
       "revId": "d402e329212e7bce899e9bb7dcf8853da98d07bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b5219a0_454f26df",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-10-27T21:59:21Z",
+      "side": 1,
+      "message": "The triple include sounds OK to me.",
+      "parentUuid": "b84956ee_2d1373ef",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "d402e329212e7bce899e9bb7dcf8853da98d07bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
