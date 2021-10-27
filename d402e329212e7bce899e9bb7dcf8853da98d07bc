@@ -236,6 +236,30 @@
       },
       "revId": "d402e329212e7bce899e9bb7dcf8853da98d07bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "906bc40e_461f1bca",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-10-27T21:34:17Z",
+      "side": 1,
+      "message": "Here is the problem:\n\n* \"panel\" node is defined in the bridge dtsi (e.g. sc7180-trogdor-parade-ps8640.dtsi) and overridden in the per-device dtsi (e.g. sc7180-trogdor-lazor.dtsi).\n\n\u003d\u003e (1) So bridge dtsi must included before per-device dtsi.\n\n* \"dsi0_out\" node is defined in per-SOC dtsi (e.g. sc7180.dtsi) and overridden in the bridge dtsi.\n\n\u003d\u003e (2) So per-SOC dtsi must be included before bridge dtsi.\n\nAlso: (3) We include per-SOC dtsi in the beginning of per-device dtsi.\n\nBasically, we are stuck because (1)(2)(3) are mutual exclusive.\n\nDoug\u0027s #ifdef trick can get rid of the limitation of (1), even though the trick looks a bit ugly.\n\nOtherwise, we can redundantly override \"panel\" code (for the compatible string) in the dts file of every board/sku rev, which doesn\u0027t look better either.",
+      "parentUuid": "e62bd127_d5177eaa",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "d402e329212e7bce899e9bb7dcf8853da98d07bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
