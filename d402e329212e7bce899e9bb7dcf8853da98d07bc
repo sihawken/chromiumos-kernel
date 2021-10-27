@@ -164,6 +164,30 @@
       },
       "revId": "d402e329212e7bce899e9bb7dcf8853da98d07bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50fd15f1_74123642",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-10-27T20:22:40Z",
+      "side": 1,
+      "message": "\u003e Hi Doug,\n\u003e \n\u003e I found this approach still doesn\u0027t work, because we override dsi0_out node in the bridge dts fragment, while dsi is defined in sc7180.dtsi.\n\u003e Can we go back to the \"delete-node\" route?\n\nUgh. I\u0027m slightly hesitant to suggest this since it\u0027s a slippery slope, but I\u0027m not a massive fan of the \"delete-node\" route (Stephen: I\u0027m super interested in your opinion here if you think this is too ugly). Anyway, here goes...\n\nSo we could leverage the pre-processor to help us here. All of the device tree nodes run through the C processor which is why we can do #includes and reference #defines from there.\n\nSo, in theory, we could do this on all the new devices (before the #includes):\n\n```\n#define TROGDOR_WITH_PS8640_EDP_BRIDGE\n```\n\n...and then you just do this:\n\n```\n#include \"sc7180-trogdor.dtsi\"\n\n/* \n * Use the preprocessor to pickup the right bridge chip. This allows us\n * to get the bridge chip definitions in the right place: after the \n * include of sc7180.dtsi (so `dsi0_out` is defined) but before we need\n * to refer to \u0026panel below.\n */\n#if defined(TROGDOR_WITH_PS8640_EDP_BRIDGE)\n# include \"sc7180-trogdor-parade-ps8640.dtsi\"\n#else\n# include \"sc7180-trogdor-ti-sn65dsi86.dtsi\"\n#endif\n```\n\nI think as long as we limit #ifdef hackery to just that then it\u0027s not too ugly. AKA: please don\u0027t use #ifdefs willy nilly anywhere else in the device tree files.",
+      "parentUuid": "b9685a0a_46c974dc",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "d402e329212e7bce899e9bb7dcf8853da98d07bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
