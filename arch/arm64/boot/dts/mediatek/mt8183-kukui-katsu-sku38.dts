@@ -14,6 +14,12 @@
 };
 
 &i2c0 {
+<<<<<<< HEAD   (6ce58b UPSTREAM: net: tighten bad gso csum offset check in virtio_n)
+=======
+	status = "okay";
+
+	/delete-node/touchscreen@10;
+>>>>>>> CHANGE (67ea05 CHROMIUM: arm64: dts: mt8183: fix I2C bus unit address forma)
 	touchscreen1: touchscreen@5d {
 		compatible = "goodix,gt7375p";
 		reg = <0x5d>;
