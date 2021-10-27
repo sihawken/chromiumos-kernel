@@ -16,6 +16,24 @@
       "message": "Is that BUG ID right?  Also, do we build any platforms with this arch?",
       "revId": "36e08c5f7fe805dee420784dd8f4b838c3648c28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da6c01e_d590dbab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-10-27T00:54:41Z",
+      "side": 1,
+      "message": "The bug ID is the one introducing the problem. AS for \"do we build any platform with this arch\" - we don\u0027t, but 0-day does. We want to have such problems fixed tyo be able to use the 0-day build service.",
+      "parentUuid": "c4097e23_33e7a67b",
+      "revId": "36e08c5f7fe805dee420784dd8f4b838c3648c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
