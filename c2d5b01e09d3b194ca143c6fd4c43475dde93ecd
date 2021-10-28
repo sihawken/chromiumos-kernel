@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b41bc8b_f0d96638",
+        "filename": "drivers/iio/proximity/sx9324.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-10-28T23:13:49Z",
+      "side": 1,
+      "message": "dev_dbg()? Or just remove?",
+      "range": {
+        "startLine": 478,
+        "startChar": 1,
+        "endLine": 478,
+        "endChar": 8
+      },
+      "revId": "c2d5b01e09d3b194ca143c6fd4c43475dde93ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "471ffa40_1a660a15",
+        "filename": "drivers/iio/proximity/sx9324.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-10-28T23:13:49Z",
+      "side": 1,
+      "message": "0 is a valid irq. Should be \u003c 0",
+      "range": {
+        "startLine": 1727,
+        "startChar": 1,
+        "endLine": 1727,
+        "endChar": 22
+      },
+      "revId": "c2d5b01e09d3b194ca143c6fd4c43475dde93ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a7f5131_9de7f2fe",
+        "filename": "drivers/iio/proximity/sx9324.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-10-28T23:13:49Z",
+      "side": 1,
+      "message": "Let the flags come from firmware",
+      "revId": "c2d5b01e09d3b194ca143c6fd4c43475dde93ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed9d8151_1034e2d4",
+        "filename": "drivers/iio/proximity/sx9324.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1733,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-10-28T23:13:49Z",
+      "side": 1,
+      "message": "Drop the define and inline it please.",
+      "range": {
+        "startLine": 1733,
+        "startChar": 4,
+        "endLine": 1733,
+        "endChar": 19
+      },
+      "revId": "c2d5b01e09d3b194ca143c6fd4c43475dde93ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d708b7c3_8df98d5e",
+        "filename": "drivers/iio/proximity/sx9324.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-10-28T23:13:49Z",
+      "side": 1,
+      "message": "Use /* to match kernel style comments please.",
+      "range": {
+        "startLine": 1780,
+        "startChar": 1,
+        "endLine": 1780,
+        "endChar": 4
+      },
+      "revId": "c2d5b01e09d3b194ca143c6fd4c43475dde93ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "625f72bd_9ac26055",
+        "filename": "drivers/iio/proximity/sx9324.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1822,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-10-28T23:13:49Z",
+      "side": 1,
+      "message": "Drop comma please",
+      "range": {
+        "startLine": 1822,
+        "startChar": 4,
+        "endLine": 1822,
+        "endChar": 5
+      },
+      "revId": "c2d5b01e09d3b194ca143c6fd4c43475dde93ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21594106_ad9282cd",
+        "filename": "drivers/iio/proximity/sx9324.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-10-28T23:13:49Z",
+      "side": 1,
+      "message": "Can we get rid of the define and just inline it?",
+      "range": {
+        "startLine": 1828,
+        "startChar": 10,
+        "endLine": 1828,
+        "endChar": 28
+      },
+      "revId": "c2d5b01e09d3b194ca143c6fd4c43475dde93ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
