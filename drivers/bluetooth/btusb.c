@@ -3395,6 +3395,7 @@ static int btusb_setup_qca(struct hci_dev *hdev)
 
 	ver_rom = le32_to_cpu(ver.rom_version);
 
+	info = &qca_devices_table[7];
 	for (i = 0; i < ARRAY_SIZE(qca_devices_table); i++) {
 		if (ver_rom == qca_devices_table[i].rom_version)
 			info = &qca_devices_table[i];
