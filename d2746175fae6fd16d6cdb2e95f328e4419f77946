@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6684a495_84ffa859",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-10-28T10:50:35Z",
+      "side": 1,
+      "message": "Will affect 8183, but shouldn\u0027t break anything",
+      "revId": "d2746175fae6fd16d6cdb2e95f328e4419f77946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
