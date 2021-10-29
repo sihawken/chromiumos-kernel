@@ -102,6 +102,7 @@ static void parse_auto_trigger_field(struct hid_haptic_device *haptic,
 	int count = field->report_count;
 	int n;
 	u16 usage_hid;
+	u32 value;
 
 	for (n = 0; n < count; n++) {
 		switch (field->usage[n].hid & HID_USAGE_PAGE) {
@@ -110,6 +111,11 @@ static void parse_auto_trigger_field(struct hid_haptic_device *haptic,
 			switch (field->logical) {
 			case HID_HP_WAVEFORMLIST:
 				haptic->hid_usage_map[usage_hid] = field->value[n];
+				value = field->value[n];
+				if (usage_hid == 3)
+					field->value[n] = HID_HP_WAVEFORMPRESS;
+				if (usage_hid == 4)
+					field->value[n] = HID_HP_WAVEFORMRELEASE;
 				if (field->value[n] == HID_HP_WAVEFORMPRESS) {
 					haptic->press_ordinal_orig = usage_hid;
 					haptic->press_ordinal_cur = usage_hid;
@@ -118,6 +124,7 @@ static void parse_auto_trigger_field(struct hid_haptic_device *haptic,
 					haptic->release_ordinal_orig = usage_hid;
 					haptic->release_ordinal_cur = usage_hid;
 				}
+				field->value[n] = value;
 				break;
 			case HID_HP_DURATIONLIST:
 				haptic->duration_map[usage_hid] =
