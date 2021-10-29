@@ -16,6 +16,23 @@
       "message": "Rebase onto 57c222410395eda7bad0bd7a5cc4ccc0930c5272",
       "revId": "df282938c65601efb1ef1d239e38507990f3dc8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ae7581_106d29f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-10-29T06:31:55Z",
+      "side": 1,
+      "message": "Hi Tzung-Bi,\n\nOnly interested: What the meaning of \"Auto-Submit /Bot-Commit/ Commit-Queue/ Owners-Override\" in the webpage? Is there some wiki to explain this?\nThanks.",
+      "revId": "df282938c65601efb1ef1d239e38507990f3dc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
