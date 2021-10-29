@@ -87,6 +87,24 @@
       "parentUuid": "c45b2edc_bacc47fc",
       "revId": "df282938c65601efb1ef1d239e38507990f3dc8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba35cf3_efb0e97d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-10-29T10:15:39Z",
+      "side": 1,
+      "message": "Oh. It looks CQ+2 contain CQ+1. If \"CQ+1\" test pass，then go to merge.\nThanks very much for your kindly reply.",
+      "parentUuid": "f87e62ec_1fd21bd8",
+      "revId": "df282938c65601efb1ef1d239e38507990f3dc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
