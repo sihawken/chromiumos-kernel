@@ -16,6 +16,24 @@
       "message": "Usually, footers (e.g. Cq-Depend, Change-Id) will have a blank line separated from previous content.",
       "revId": "569014b8483110eaa0fcf0000d560d12437dab63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60cd389e_38898b0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1470933
+      },
+      "writtenOn": "2021-10-29T03:49:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a59bf6f_ecce1a0b",
+      "revId": "569014b8483110eaa0fcf0000d560d12437dab63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
