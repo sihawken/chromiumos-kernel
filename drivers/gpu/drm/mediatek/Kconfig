@@ -47,4 +47,13 @@ config DRM_MEDIATEK_HDMI_SUSPEND_LOW_POWER
 	  Choose this option if you want to disable/enable
 	  clock and power domain when platform enter suspend,
 	  and this config depends on DRM_MEDIATEK_HDMI.
+
+config DRM_MEDIATEK_HDMI_MT8195_SUSPEND_LOW_POWER
+	tristate "DRM HDMI SUSPEND LOW POWER Support for Mediatek mt8195 SoCs"
+	depends on DRM_MEDIATEK_HDMI
+	help
+	  DRM/KMS HDMI SUSPEND_LOW_POWER for Mediatek SoCs.
+	  Choose this option if you want to disable/enable
+	  clock and power domain when platform enter suspend,
+	  and this config depends on DRM_MEDIATEK_HDMI.
 source "drivers/gpu/drm/mediatek/mediatek_v2/Kconfig"
