@@ -80,13 +80,15 @@ static unsigned int max_segment;
 
 static unsigned long default_nslabs = IO_TLB_DEFAULT_SIZE >> IO_TLB_SHIFT;
 
+static unsigned int io_tlb_segsize = IO_TLB_SEGSIZE;
+
 static int __init
 setup_io_tlb_npages(char *str)
 {
 	if (isdigit(*str)) {
-		/* avoid tail segment of size < IO_TLB_SEGSIZE */
+		/* avoid tail segment of size < io_tlb_segsize */
 		default_nslabs =
-			ALIGN(simple_strtoul(str, &str, 0), IO_TLB_SEGSIZE);
+			ALIGN(simple_strtoul(str, &str, 0), io_tlb_segsize);
 	}
 	if (*str == ',')
 		++str;
@@ -149,7 +151,7 @@ void swiotlb_print_info(void)
 
 static inline unsigned long io_tlb_offset(unsigned long val)
 {
-	return val & (IO_TLB_SEGSIZE - 1);
+	return val & (io_tlb_segsize - 1);
 }
 
 static inline unsigned long nr_slots(u64 val)
@@ -194,7 +196,7 @@ static void swiotlb_init_io_tlb_mem(struct io_tlb_mem *mem, phys_addr_t start,
 
 	spin_lock_init(&mem->lock);
 	for (i = 0; i < mem->nslabs; i++) {
-		mem->slots[i].list = IO_TLB_SEGSIZE - io_tlb_offset(i);
+		mem->slots[i].list = io_tlb_segsize - io_tlb_offset(i);
 		mem->slots[i].orig_addr = INVALID_PHYS_ADDR;
 		mem->slots[i].alloc_size = 0;
 	}
@@ -481,7 +483,7 @@ found:
 			alloc_size - (offset + ((i - index) << IO_TLB_SHIFT));
 	}
 	for (i = index - 1;
-	     io_tlb_offset(i) != IO_TLB_SEGSIZE - 1 &&
+	     io_tlb_offset(i) != io_tlb_segsize - 1 &&
 	     mem->slots[i].list; i--)
 		mem->slots[i].list = ++count;
 
@@ -559,7 +561,7 @@ static void swiotlb_release_slots(struct device *dev, phys_addr_t tlb_addr)
 	 * with slots below and above the pool being returned.
 	 */
 	spin_lock_irqsave(&mem->lock, flags);
-	if (index + nslots < ALIGN(index + 1, IO_TLB_SEGSIZE))
+	if (index + nslots < ALIGN(index + 1, io_tlb_segsize))
 		count = mem->slots[index + nslots].list;
 	else
 		count = 0;
@@ -579,7 +581,7 @@ static void swiotlb_release_slots(struct device *dev, phys_addr_t tlb_addr)
 	 * available (non zero)
 	 */
 	for (i = index - 1;
-	     io_tlb_offset(i) != IO_TLB_SEGSIZE - 1 && mem->slots[i].list;
+	     io_tlb_offset(i) != io_tlb_segsize - 1 && mem->slots[i].list;
 	     i--)
 		mem->slots[i].list = ++count;
 	mem->used -= nslots;
@@ -657,7 +659,7 @@ dma_addr_t swiotlb_map(struct device *dev, phys_addr_t paddr, size_t size,
 
 size_t swiotlb_max_mapping_size(struct device *dev)
 {
-	return ((size_t)IO_TLB_SIZE) * IO_TLB_SEGSIZE;
+	return ((size_t)IO_TLB_SIZE) * io_tlb_segsize;
 }
 
 bool is_swiotlb_active(struct device *dev)
@@ -792,6 +794,7 @@ static const struct reserved_mem_ops rmem_swiotlb_ops = {
 static int __init rmem_swiotlb_setup(struct reserved_mem *rmem)
 {
 	unsigned long node = rmem->fdt_node;
+	const __be32 *prop;
 
 	if (of_get_flat_dt_prop(node, "reusable", NULL) ||
 	    of_get_flat_dt_prop(node, "linux,cma-default", NULL) ||
@@ -802,6 +805,17 @@ static int __init rmem_swiotlb_setup(struct reserved_mem *rmem)
 	if (PageHighMem(pfn_to_page(PHYS_PFN(rmem->base)))) {
 		pr_err("Restricted DMA pool must be accessible within the linear mapping.");
 		return -EINVAL;
+	}
+
+	/*
+	 * Check if customize IO_TLB_SEGSIZE is set. Use the maximum one.
+	 */
+	prop = of_get_flat_dt_prop(node, "io-tlb-segsize", NULL);
+	if (prop) {
+		u32 val = be32_to_cpu(*prop);
+
+		if (hweight32(val) == 1)
+			io_tlb_segsize = max(io_tlb_segsize, val);
 	}
 
 	rmem->ops = &rmem_swiotlb_ops;
