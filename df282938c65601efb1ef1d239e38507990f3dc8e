@@ -69,6 +69,24 @@
       "parentUuid": "1b0c6a14_5e4069e8",
       "revId": "df282938c65601efb1ef1d239e38507990f3dc8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f87e62ec_1fd21bd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-10-29T08:16:23Z",
+      "side": 1,
+      "message": "To merge to CrOS tree, it needs to pass some tests.\n\nCQ+1 \u003d\u003e only run the tests\nCQ+2 \u003d\u003e if the tests pass, merge to CrOS tree\n\nIf a CL has passed the tests by CQ+1, CQ+2 won\u0027t re-run the tests.  Thus, faster.\n\nSome people will use CQ+1 before CQ+2.",
+      "parentUuid": "c45b2edc_bacc47fc",
+      "revId": "df282938c65601efb1ef1d239e38507990f3dc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
