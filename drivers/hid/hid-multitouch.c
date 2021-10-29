@@ -170,6 +170,8 @@ struct mt_report_data {
 struct mt_haptic_effect {
 	__u8 *report_buf;
 	struct list_head control;
+	__s32 intensity;
+	__s32 ordinal;
 	spinlock_t control_lock;
 };
 
@@ -203,7 +205,7 @@ struct mt_haptic_device {
 #define RELEASE_HID_EFFECT_ID 0
 #define PRESS_HID_EFFECT_ID 1
 	struct mt_haptic_effect *effect;
-	__u8 *stop_effect_buf;
+	struct mt_haptic_effect stop_effect;
 };
 
 struct mt_device {
@@ -1891,13 +1893,15 @@ static void mt_parse_auto_trigger_field(struct mt_haptic_device *haptic,
 }
 
 static void mt_ff_fill_effect_buf(struct hid_report *rep,
-				  struct ff_hid_effect *effect, u8 *buf,
+				  struct ff_hid_effect *effect,
+				  struct mt_haptic_effect *haptic_effect,
 				  int waveform_ordinal)
 {
 	struct hid_usage *usage;
 	struct hid_field *field;
 	s32 value;
 	int i, j;
+	u8 *buf = haptic_effect->report_buf;
 
 	for (i = 0; i < rep->maxfield; i++) {
 		field = rep->field[i];
@@ -1918,6 +1922,7 @@ static void mt_ff_fill_effect_buf(struct hid_report *rep,
 						(field->logical_maximum -
 						 field->logical_minimum) / 100;
 				}
+				haptic_effect->intensity = value;
 				break;
 			case HID_HP_REPEATCOUNT:
 				value = effect->repeat_count;
@@ -1927,6 +1932,7 @@ static void mt_ff_fill_effect_buf(struct hid_report *rep,
 				break;
 			case HID_HP_MANUALTRIGGER:
 				value = waveform_ordinal;
+				haptic_effect->ordinal = value;
 				break;
 			default:
 				break;
@@ -2010,7 +2016,7 @@ static int hid_mt_ff_upload_effect(struct input_dev *dev,
 	}
 	/* Fill the buffer for the efect id */
 	mt_ff_fill_effect_buf(haptic->manual_trigger_report, &effect->u.hid,
-			      haptic->effect[effect->id].report_buf, ordinal);
+			      &haptic->effect[effect->id], ordinal);
 
 	return 0;
 }
@@ -2019,17 +2025,42 @@ static int hid_mt_ff_playback(struct input_dev *dev, int effect_id, int value)
 {
 	struct hid_device *hdev = input_get_drvdata(dev);
 	struct mt_haptic_device *haptic = dev->ff->private;
-	int ret;
+	struct hid_report *rep = haptic->manual_trigger_report;
+	struct mt_haptic_effect *haptic_effect = &haptic->effect[effect_id];
+	struct hid_field *field;
+	struct hid_usage *usage;
+	int i, j;
 
-	ret = hid_hw_output_report(hdev, haptic->stop_effect_buf,
-				   haptic->manual_trigger_report_len);
-	if (ret)
-		return ret;
+	if (value) {
+		/* Would need some lock? */
+		for (i = 0; i < rep->maxfield; i++) {
+			field = rep->field[i];
+			/* Ignore if report count is out of bounds. */
+			if (field->report_count < 1)
+				continue;
 
-	if (value)
-		return hid_hw_output_report(hdev,
-					    haptic->effect[effect_id].report_buf,
-					    haptic->manual_trigger_report_len);
+			for (j = 0; j < field->maxusage; j++) {
+				usage = &field->usage[j];
+
+				switch (usage->hid) {
+				case HID_HP_INTENSITY:
+					value = haptic->effect->intensity;
+					break;
+				case HID_HP_MANUALTRIGGER:
+					value = haptic_effect->ordinal;
+					break;
+				default:
+					break;
+				}
+
+				field->value[j] = value;
+			}
+		}
+
+		dev_info(&hdev->dev, "Playing effect!\n");
+		hid_hw_request(hdev, haptic->manual_trigger_report,
+			       HID_REQ_SET_REPORT);
+	}
 
 	return 0;
 }
@@ -2099,7 +2130,7 @@ static int hid_mt_ff_erase(struct input_dev *dev, int effect_id)
 		}
 		mt_ff_fill_effect_buf(haptic->manual_trigger_report,
 				      &effect.u.hid,
-				      haptic->effect[effect_id].report_buf,
+				      &haptic->effect[effect_id],
 				      ordinal);
 		break;
 	case PRESS_HID_EFFECT_ID:
@@ -2114,7 +2145,7 @@ static int hid_mt_ff_erase(struct input_dev *dev, int effect_id)
 		}
 		mt_ff_fill_effect_buf(haptic->manual_trigger_report,
 				      &effect.u.hid,
-				      haptic->effect[effect_id].report_buf,
+				      &haptic->effect[effect_id],
 				      ordinal);
 		break;
 	default:
@@ -2129,8 +2160,8 @@ static void hid_mt_ff_destroy(struct ff_device *ff)
 	struct mt_haptic_device *haptic = ff->private;
 	int r;
 
-	kfree(haptic->stop_effect_buf);
-	haptic->stop_effect_buf = NULL;
+	kfree(haptic->stop_effect.report_buf);
+	haptic->stop_effect.report_buf = NULL;
 
 	if (haptic->effect) {
 		for (r = 0; r < ff->max_effects; r++)
@@ -2225,17 +2256,17 @@ static int mt_ff_init(struct hid_device *hdev)
 		INIT_LIST_HEAD(&haptic->effect[r].control);
 		spin_lock_init(&haptic->effect[r].control_lock);
 	}
-	haptic->stop_effect_buf =
+	haptic->stop_effect.report_buf =
 		hid_alloc_report_buf(haptic->manual_trigger_report,
 				     GFP_KERNEL);
-	if (!haptic->stop_effect_buf) {
+	if (!haptic->stop_effect.report_buf) {
 		dev_err(&hdev->dev,
 			"Failed to allocate a buffer for stop effect.\n");
 		ret = -ENOMEM;
 		goto buffer_free;
 	}
 	mt_ff_fill_effect_buf(haptic->manual_trigger_report,
-			      &stop_effect, haptic->stop_effect_buf,
+			      &stop_effect, &haptic->stop_effect,
 			      HID_MT_FF_ORDINAL_WAVEFORMSTOP);
 
 
@@ -2315,7 +2346,7 @@ release_free:
 input_free:
 	input_ff_destroy(dev);
 stop_buffer_free:
-	kfree(haptic->stop_effect_buf);
+	kfree(haptic->stop_effect.report_buf);
 buffer_free:
 	while (--r >= 0)
 		kfree(haptic->effect[r].report_buf);
