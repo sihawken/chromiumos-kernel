@@ -33,6 +33,24 @@
       "message": "Hi Tzung-Bi,\n\nOnly interested: What the meaning of \"Auto-Submit /Bot-Commit/ Commit-Queue/ Owners-Override\" in the webpage? Is there some wiki to explain this?\nThanks.",
       "revId": "df282938c65601efb1ef1d239e38507990f3dc8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b0c6a14_5e4069e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-10-29T07:53:38Z",
+      "side": 1,
+      "message": "Yong, I couldn\u0027t find a webpage for them.  I would give you some brief explanation of my understanding.\n\nAuto-Submit: if CL author mark +1, when reviewers CR+2, the Gerrit WebUI will automatic mark CQ+2 (but the reviewers can manually disable it).\n\nBot-Commit: there are some bots will use the label (e.g. rubber stamping).  I guess you won\u0027t use them.\n\nCommit-Queue: CQ+2 means it wants to queue to merge to CrOS tree.  CQ+1 means try tests but not landing.\n\nOwners-Override: some repositories need owners\u0027 approval for CQ+2.  The label is a override for the setting.  I guess you won\u0027t use it.",
+      "parentUuid": "c1ae7581_106d29f4",
+      "revId": "df282938c65601efb1ef1d239e38507990f3dc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
