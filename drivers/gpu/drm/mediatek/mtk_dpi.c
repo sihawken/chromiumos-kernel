@@ -431,11 +431,11 @@ static void mtk_dpi_config_color_format(struct mtk_dpi *dpi,
 
 static void mtk_dpi_get_output_format(struct mtk_dpi *dpi)
 {
-	enum hdmi_colorspace colorspace;
-	enum hdmi_colorimetry colorimtery;
-	enum hdmi_extended_colorimetry extended_colorimetry;
-	enum hdmi_quantization_range quantization_range;
-	enum hdmi_ycc_quantization_range ycc_quantization_range;
+	enum hdmi_colorspace colorspace = HDMI_COLORSPACE_RGB;
+	enum hdmi_colorimetry colorimtery = HDMI_COLORIMETRY_ITU_709;
+	enum hdmi_extended_colorimetry extended_colorimetry = HDMI_EXTENDED_COLORIMETRY_BT2020;
+	enum hdmi_quantization_range quantization_range = HDMI_QUANTIZATION_RANGE_DEFAULT;
+	enum hdmi_ycc_quantization_range ycc_quantization_range = HDMI_YCC_QUANTIZATION_RANGE_LIMITED;
 
 	pr_notice("%s\n", __func__);
 
@@ -447,9 +447,9 @@ static void mtk_dpi_get_output_format(struct mtk_dpi *dpi)
 #endif
 
 	if (dpi->bypass_matrix != true) {
-		get_hdmi_colorspace_colorimetry(&dpi->bridge,
-			&colorspace, &colorimtery, &extended_colorimetry,
-			&quantization_range, &ycc_quantization_range);
+//		get_hdmi_colorspace_colorimetry(&dpi->bridge,
+//			&colorspace, &colorimtery, &extended_colorimetry,
+//			&quantization_range, &ycc_quantization_range);
 
 		if (colorspace == HDMI_COLORSPACE_RGB) {
 			if ((quantization_range == HDMI_QUANTIZATION_RANGE_DEFAULT) ||
