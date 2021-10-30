@@ -27,6 +27,7 @@
 		i2c7 = &i2c7;
 		i2c8 = &i2c8;
 		i2c9 = &i2c9;
+		rdma1 = &rdma1;
 	};
 
 	cpus {
@@ -872,6 +873,17 @@
 		compatible = "mediatek,mt8186-mmsys", "syscon";
 		reg = <0 0x14000000 0 0x1000>;
 		#clock-cells = <1>;
+		mboxes = <&gce 0 CMDQ_THR_PRIO_HIGHEST>,
+			 <&gce 1 CMDQ_THR_PRIO_HIGHEST>;
+		mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0 0x1000>;
+	};
+
+	mutex: mutex@14001000 {
+		compatible = "mediatek,mt8169-disp-mutex",
+			     "mediatek,mt8186-disp-mutex";
+		reg = <0 0x14001000 0 0x1000>;
+		interrupts = <GIC_SPI 295 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&mmsys CLK_MM_DISP_MUTEX0>;
 	};
 
 	smi_common: smi@14002000 {
@@ -906,6 +918,92 @@
 		power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
 	};
 
+	ovl0: ovl@14005000 {
+		compatible = "mediatek,mt8169-disp-ovl",
+			     "mediatek,mt8183-disp-ovl";
+		reg = <0 0x14005000 0 0x1000>;
+		power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
+		interrupts = <GIC_SPI 297 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&mmsys CLK_MM_DISP_OVL0>;
+		mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x5000 0x1000>;
+		iommus = <&iommu_mm IOMMU_PORT_L0_OVL_RDMA0>;
+	};
+
+	ovl0_2l: ovl@14006000 {
+		compatible = "mediatek,mt8169-disp-ovl-2l",
+			     "mediatek,mt8183-disp-ovl-2l";
+		reg = <0 0x14006000 0 0x1000>;
+		power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
+		interrupts = <GIC_SPI 298 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&mmsys CLK_MM_DISP_OVL0_2L>;
+		mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x6000 0x1000>;
+		iommus = <&iommu_mm IOMMU_PORT_L1_OVL_2L_RDMA0>;
+	};
+
+	rdma0: rdma@14007000 {
+		compatible = "mediatek,mt8169-disp-rdma",
+			     "mediatek,mt8183-disp-rdma";
+		reg = <0 0x14007000 0 0x1000>;
+		interrupts = <GIC_SPI 299 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&mmsys CLK_MM_DISP_RDMA0>;
+		mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x7000 0x1000>;
+		iommus = <&iommu_mm IOMMU_PORT_L1_DISP_RDMA0>;
+	};
+
+	color0: color@14009000 {
+		compatible = "mediatek,mt8169-disp-color",
+			     "mediatek,mt8173-disp-color";
+		reg = <0 0x14009000 0 0x1000>;
+		interrupts = <GIC_SPI 301 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&mmsys CLK_MM_DISP_COLOR0>;
+		mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x8000 0x1000>;
+	};
+
+	ccorr0: ccorr@1400b000 {
+		compatible = "mediatek,mt8169-disp-ccorr",
+			     "mediatek,mt8183-disp-ccorr";
+		reg = <0 0x1400b000 0 0x1000>;
+		interrupts = <GIC_SPI 302 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&mmsys CLK_MM_DISP_CCORR0>;
+		mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0xb000 0x1000>;
+	};
+
+	aal0: aal@1400c000 {
+		compatible = "mediatek,mt8169-disp-aal",
+			     "mediatek,mt8183-disp-aal";
+		reg = <0 0x1400c000 0 0x1000>;
+		interrupts = <GIC_SPI 304 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&mmsys CLK_MM_DISP_AAL0>;
+		mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0xc000 0x1000>;
+	};
+
+	gamma0: gamma@1400d000 {
+		compatible = "mediatek,mt8169-disp-gamma",
+			     "mediatek,mt8183-disp-gamma";
+		reg = <0 0x1400d000 0 0x1000>;
+		interrupts = <GIC_SPI 305 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&mmsys CLK_MM_DISP_GAMMA0>;
+		mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0xd000 0x1000>;
+	};
+
+	postmask0: postmask@1400e000 {
+		compatible = "mediatek,mt8169-disp-postmask",
+			     "mediatek,mt8186-disp-postmask";
+		reg = <0 0x1400e000 0 0x1000>;
+		interrupts = <GIC_SPI 306 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&mmsys CLK_MM_DISP_POSTMASK0>;
+		mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0xe000 0x1000>;
+	};
+
+	dither0: dither@1400f000 {
+		compatible = "mediatek,mt8169-disp-dither",
+			     "mediatek,mt8183-disp-dither";
+		reg = <0 0x1400f000 0 0x1000>;
+		interrupts = <GIC_SPI 307 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&mmsys CLK_MM_DISP_DITHER0>;
+		mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0xf000 0x1000>;
+	};
+
 	iommu_mm: iommu@14016000 {
 		compatible = "mediatek,mt8186-iommu-mm";
 		reg = <0 0x14016000 0 0x1000>;
@@ -918,6 +1016,16 @@
 		clock-names = "bclk";
 		power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
 		#iommu-cells = <1>;
+	};
+
+	rdma1: rdma@1401f000 {
+		compatible = "mediatek,mt8169-disp-rdma",
+			     "mediatek,mt8183-disp-rdma";
+		reg = <0 0x1401f000 0 0x1000>;
+		interrupts = <GIC_SPI 308 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&mmsys CLK_MM_DISP_RDMA0>;
+		mediatek,gce-client-reg = <&gce SUBSYS_1401XXXX 0xf000 0x1000>;
+		iommus = <&iommu_mm IOMMU_PORT_L1_DISP_RDMA1>;
 	};
 
 	wpesys: clock-controller@14020000 {
