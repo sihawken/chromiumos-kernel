@@ -39,6 +39,30 @@
       },
       "revId": "d52738220ffe9e30aecb4cf64df9803e3dcb2059",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41ce9725_24dd2549",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/vendor-cmd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2021-10-30T00:31:01Z",
+      "side": 1,
+      "message": "@Golan, can you explain the change?\n\nThe equivalent patch \"CHROMIUM: iwl7000: mvm: handle SAR tables before the interface up\" didn\u0027t change the locking mechanism.",
+      "parentUuid": "85bb9918_02a2dc94",
+      "range": {
+        "startLine": 634,
+        "startChar": 1,
+        "endLine": 634,
+        "endChar": 27
+      },
+      "revId": "d52738220ffe9e30aecb4cf64df9803e3dcb2059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
