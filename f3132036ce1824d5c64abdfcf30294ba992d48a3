@@ -16,6 +16,23 @@
       "message": "Hi Mac, thanks for sending this to upstream. Please add FROMLIST tag and BUG\u003d/TEST\u003d lines when ready.\nhttps://chromium.googlesource.com/chromiumos/docs/+/refs/heads/main/kernel_development.md#upstream_backport_fromlist_and-you",
       "revId": "f3132036ce1824d5c64abdfcf30294ba992d48a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5f6d500_18e67834",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-11-01T04:39:46Z",
+      "side": 1,
+      "message": "There should be a CL to enable sof-nau8825 as module, something like https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3168977",
+      "revId": "f3132036ce1824d5c64abdfcf30294ba992d48a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
