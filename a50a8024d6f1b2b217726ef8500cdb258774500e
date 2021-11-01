@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a917674c_226ff5d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-11-01T14:03:43Z",
+      "side": 1,
+      "message": "merge conflict in my local",
+      "revId": "a50a8024d6f1b2b217726ef8500cdb258774500e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
