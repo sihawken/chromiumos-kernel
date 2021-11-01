@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a29b1970_e6d41c00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-11-01T16:33:46Z",
+      "side": 1,
+      "message": "brya\n\nalso please normalize after and mark in the comment that you normalized",
+      "revId": "64fd04cc9bedcd7dc92ba892e33a65ac4f4fd8b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
