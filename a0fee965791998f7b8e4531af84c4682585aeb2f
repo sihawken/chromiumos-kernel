@@ -22,6 +22,52 @@
       },
       "revId": "a0fee965791998f7b8e4531af84c4682585aeb2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08f39fd9_c40706ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-01T21:53:42Z",
+      "side": 1,
+      "message": "List the bug that the 5.4 patch had too:\n\n```\nBUG\u003db:197904644, b:183236163\n```\n\nWhich will help people know that the fix made it over to 5.10 too.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "a0fee965791998f7b8e4531af84c4682585aeb2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2febf93_c8de2c8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-01T21:53:42Z",
+      "side": 1,
+      "message": "Use the same ID as the 5.4 pick. That will help gerrit link the two of them:\n\n```\nChange-Id: I7d07a3ba6936275953635a6685fecaefba45c411\n```",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 52
+      },
+      "revId": "a0fee965791998f7b8e4531af84c4682585aeb2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
