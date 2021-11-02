@@ -87,6 +87,30 @@
       },
       "revId": "d52738220ffe9e30aecb4cf64df9803e3dcb2059",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a229d62e_1591558f",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/vendor-cmd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1502653
+      },
+      "writtenOn": "2021-11-02T16:38:09Z",
+      "side": 1,
+      "message": "Thinking about it more - checking iwl_mvm_firmware_running() without the lock seems a bit racy, but in practice it really won\u0027t make a huge difference. Worst case, we re-run the check and get -EIO, but that would really only happen if the firmware is crashing at the same time, or if userspace is also doing \u0027ip l s wlan0 down\u0027 or the like at the same time.",
+      "parentUuid": "d8f43671_f5d1f9f2",
+      "range": {
+        "startLine": 634,
+        "startChar": 1,
+        "endLine": 634,
+        "endChar": 27
+      },
+      "revId": "d52738220ffe9e30aecb4cf64df9803e3dcb2059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
