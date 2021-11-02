@@ -111,6 +111,30 @@
       },
       "revId": "d52738220ffe9e30aecb4cf64df9803e3dcb2059",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c963300_fb637bf8",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/vendor-cmd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1497757
+      },
+      "writtenOn": "2021-11-02T21:32:30Z",
+      "side": 1,
+      "message": "Implied in the original question (but not asked) was whether the locking change was intentional, and if serialization is important with respect to the driver state and model. I don\u0027t understand this driver well enough to say (although I\u0027m trying to catch up), but it would be useful if someone could comment if the change is intentional.\n\nIf the change in behavior is not intentional, it seems like there\u0027s no harm in keeping the existing behavior, i.e., updating the change to maintain the locking semantics?",
+      "parentUuid": "a229d62e_1591558f",
+      "range": {
+        "startLine": 634,
+        "startChar": 1,
+        "endLine": 634,
+        "endChar": 27
+      },
+      "revId": "d52738220ffe9e30aecb4cf64df9803e3dcb2059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
