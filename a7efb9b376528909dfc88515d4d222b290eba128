@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b9c89b_a48d6581",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682-sof.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-11-02T11:24:57Z",
+      "side": 1,
+      "message": "Move it after sof_comp and initialization is unnecessary. thanks",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 11
+      },
+      "revId": "a7efb9b376528909dfc88515d4d222b290eba128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59c4cf1a_21fe7454",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682-sof.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-11-02T11:24:57Z",
+      "side": 1,
+      "message": "initialization is unnecessary. thanks",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 44
+      },
+      "revId": "a7efb9b376528909dfc88515d4d222b290eba128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a00388aa_2875b2c0",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682-sof.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-11-02T11:24:57Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 41
+      },
+      "revId": "a7efb9b376528909dfc88515d4d222b290eba128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
