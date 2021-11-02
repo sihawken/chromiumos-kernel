@@ -63,6 +63,30 @@
       },
       "revId": "d52738220ffe9e30aecb4cf64df9803e3dcb2059",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8f43671_f5d1f9f2",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/vendor-cmd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1502653
+      },
+      "writtenOn": "2021-11-02T08:23:27Z",
+      "side": 1,
+      "message": "Hm. I does seem safer to serialize access to that, even if it\u0027s just a rarely used data field and a partial update won\u0027t really kill the firmware I guess.\n\nThe other patch you mention didn\u0027t change it, but also the entire iwl_mvm_sar_select_profile() was already locked.\n\nOh, but then - checking iwl_mvm_firmware_running() not under the mutex seems racy, so IMHO the other patch has a bug there, not related to data, but related to the check.",
+      "parentUuid": "41ce9725_24dd2549",
+      "range": {
+        "startLine": 634,
+        "startChar": 1,
+        "endLine": 634,
+        "endChar": 27
+      },
+      "revId": "d52738220ffe9e30aecb4cf64df9803e3dcb2059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
