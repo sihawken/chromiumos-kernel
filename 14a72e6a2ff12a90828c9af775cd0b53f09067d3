@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b4b7cdc_12c38edd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-11-03T20:47:01Z",
+      "side": 1,
+      "message": "Ha, sorry, didn\u0027t actually give you much time",
+      "parentUuid": "f871b706_e6d8530e",
+      "revId": "14a72e6a2ff12a90828c9af775cd0b53f09067d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa5e7233_cd16f2a5",
@@ -100,6 +118,30 @@
       "writtenOn": "2021-11-03T20:39:00Z",
       "side": 1,
       "message": "I think these are supposed to be the other way around:\n db[1]!\u003d0: entering PSR, wait for fully active remote frame buffer.\n db[1]\u003d\u003d0: exiting PSR, wait for either\n ...\n\nAt least according to my reading of the code below.",
+      "range": {
+        "startLine": 1002,
+        "startChar": 2,
+        "endLine": 1003,
+        "endChar": 42
+      },
+      "revId": "14a72e6a2ff12a90828c9af775cd0b53f09067d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfea002b_d2da769e",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-11-03T20:47:01Z",
+      "side": 1,
+      "message": "oops, you\u0027re right.\n\nI might as well get that right and send another version.",
+      "parentUuid": "aa5e7233_cd16f2a5",
       "range": {
         "startLine": 1002,
         "startChar": 2,
