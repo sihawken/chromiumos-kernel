@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b03414a_26dcb509",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340962
+      },
+      "writtenOn": "2021-11-03T20:57:49Z",
+      "side": 1,
+      "message": "No worries. Had to gather some context before I could review your patch. Sorry for the delay!",
+      "parentUuid": "6b4b7cdc_12c38edd",
+      "revId": "14a72e6a2ff12a90828c9af775cd0b53f09067d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa5e7233_cd16f2a5",
