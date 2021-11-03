@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: GPL-2.0
+/dts-v1/;
+
+#include "socfpga_arria10_mercury_aa1.dts"
+
+/ {
+	sound@c0060000 {
+		compatible = "google,snd_chameleonv3";
+		reg = <0xc0060000 0x100>;
+	};
+};
