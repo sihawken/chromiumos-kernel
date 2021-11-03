@@ -196,6 +196,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d67291_db7b6c99",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2021-11-03T03:39:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "89768817_cd4fc723",
+      "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecd02b64_ec442d3a",
