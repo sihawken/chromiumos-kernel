@@ -232,7 +232,7 @@ int mt7921_register_device(struct mt7921_dev *dev)
 	dev->pm.stats.last_doze_event = jiffies;
 
 	/* TODO: mt7921s run sleep mode on default  */
-	if (mt76_is_mmio(&dev->mt76)) {
+	if (mt76_is_mmio(&dev->mt76) || mt76_is_sdio(&dev->mt76)) {
 		dev->pm.enable = true;
 		dev->pm.ds_enable = true;
 	}
