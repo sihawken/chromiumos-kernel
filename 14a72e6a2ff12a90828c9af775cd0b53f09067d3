@@ -50,6 +50,24 @@
       "message": "Reviewed upstream, but will leave it to bridge maintainers to apply. Thank you for digging into this!",
       "revId": "14a72e6a2ff12a90828c9af775cd0b53f09067d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be6e47c6_b0e0d2b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-11-03T20:11:34Z",
+      "side": 1,
+      "message": "Thanks!\n\nI\u0027ve mostly been waiting for FROMGIT before landing, but we\u0027re starting the merge window so that\u0027ll be a little while. I suppose I can open a \"needs-upstreaming\" tracking bug if this doesn\u0027t land upstream before I\u0027m done with $BUG.",
+      "parentUuid": "c203486e_255d00d3",
+      "revId": "14a72e6a2ff12a90828c9af775cd0b53f09067d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
