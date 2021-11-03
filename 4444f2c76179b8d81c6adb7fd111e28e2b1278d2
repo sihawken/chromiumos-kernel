@@ -70,6 +70,24 @@
       "parentUuid": "e2ee6a31_54296817",
       "revId": "4444f2c76179b8d81c6adb7fd111e28e2b1278d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f100de2_2d85df5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497757
+      },
+      "writtenOn": "2021-11-03T23:22:44Z",
+      "side": 1,
+      "message": "I guess I misinterpreted https://screenshot.googleplex.com/9oAXhsMjwDMJf6i.\n\nFrom groeck: The main problem with the robot is that it (currently) evaluates the entire file, so one gets lots of false positives. I guess CoP is just generating noise here, and since this is the first time I\u0027ve seen it I misinterpreted it.\n\nMarking resolved.",
+      "parentUuid": "993f9f52_e3a8f941",
+      "revId": "4444f2c76179b8d81c6adb7fd111e28e2b1278d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
