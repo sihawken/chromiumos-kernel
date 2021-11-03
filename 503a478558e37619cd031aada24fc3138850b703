@@ -16,6 +16,24 @@
       "message": "please rebase series",
       "revId": "503a478558e37619cd031aada24fc3138850b703",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c3d055_78c202c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2021-11-03T03:39:01Z",
+      "side": 1,
+      "message": "Rebased.",
+      "parentUuid": "fd0ade5a_3916705a",
+      "revId": "503a478558e37619cd031aada24fc3138850b703",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
