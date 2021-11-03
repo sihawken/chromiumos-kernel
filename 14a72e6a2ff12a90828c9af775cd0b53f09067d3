@@ -33,6 +33,23 @@
       "message": "I have no knowledge of eDP specifics, but the commit log makes sense and the code matches the intent described.",
       "revId": "14a72e6a2ff12a90828c9af775cd0b53f09067d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c203486e_255d00d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-11-03T19:32:26Z",
+      "side": 1,
+      "message": "Reviewed upstream, but will leave it to bridge maintainers to apply. Thank you for digging into this!",
+      "revId": "14a72e6a2ff12a90828c9af775cd0b53f09067d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
