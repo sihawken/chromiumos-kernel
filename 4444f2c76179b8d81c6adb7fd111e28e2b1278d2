@@ -16,6 +16,24 @@
       "message": "The autopatches and build failures is new to me. The build is failing for missing function declarations, I assume that means some dependency was missed. What is normally done for cases like this? Should we try to find the missing dependency (assuming there is one)?\n\narch/arm64/kernel/vdso/vgettimeofday.c:9:5: error: no previous prototype for ‘__kernel_clock_gettime’ [-Werror\u003dmissing-prototypes]\n    9 | int __kernel_clock_gettime(clockid_t clock,\n      |     ^~~~~~~~~~~~~~~~~~~~~~\narch/arm64/kernel/vdso/vgettimeofday.c:15:5: error: no previous prototype for ‘__kernel_gettimeofday’ [-Werror\u003dmissing-prototypes]\n   15 | int __kernel_gettimeofday(struct __kernel_old_timeval *tv,\n      |     ^~~~~~~~~~~~~~~~~~~~~\narch/arm64/kernel/vdso/vgettimeofday.c:21:5: error: no previous prototype for ‘__kernel_clock_getres’ [-Werror\u003dmissing-prototypes]\n   21 | int __kernel_clock_getres(clockid_t clock_id,\n      |     ^~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\nmake[1]: *** [scripts/Makefile.build:280: arch/arm64/kernel/vdso/vgettimeofday.o] ",
       "revId": "4444f2c76179b8d81c6adb7fd111e28e2b1278d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a439b8f_2d9b40d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497757
+      },
+      "writtenOn": "2021-11-03T16:21:32Z",
+      "side": 1,
+      "message": "Also, is there any Chromebooks that use mt7615? I don\u0027t know of any devices, and I\u0027ll follow up to see. If there are no users of this driver, does that affect whether or not to work to merge this change?",
+      "parentUuid": "e4ca37a1_4aec4fd8",
+      "revId": "4444f2c76179b8d81c6adb7fd111e28e2b1278d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
