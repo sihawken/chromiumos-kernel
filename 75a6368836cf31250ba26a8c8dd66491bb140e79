@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec16edc_ee651b90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-11-03T01:38:33Z",
+      "side": 1,
+      "message": "On the backports, could you please explain in the commit message what has changed and why it was not feasible to backport the dependencies? Each BACKPORT/downstream change introduces future conflicts/technical debt for us.",
+      "revId": "75a6368836cf31250ba26a8c8dd66491bb140e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
