@@ -16,6 +16,23 @@
       "message": "Ideally I can get some feedback upstream from Sean, but barring that, it might make sense to get feedback from *someone*. Any takers?",
       "revId": "14a72e6a2ff12a90828c9af775cd0b53f09067d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f53701_f8d686ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-11-03T03:14:38Z",
+      "side": 1,
+      "message": "I have no knowledge of eDP specifics, but the commit log makes sense and the code matches the intent described.",
+      "revId": "14a72e6a2ff12a90828c9af775cd0b53f09067d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
