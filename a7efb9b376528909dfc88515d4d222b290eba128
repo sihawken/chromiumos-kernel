@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "896fb794_58066fac",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682-sof.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1469103
+      },
+      "writtenOn": "2021-11-03T02:47:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52b9c89b_a48d6581",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 11
+      },
+      "revId": "a7efb9b376528909dfc88515d4d222b290eba128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59c4cf1a_21fe7454",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19678488_631b0524",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682-sof.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1469103
+      },
+      "writtenOn": "2021-11-03T02:47:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59c4cf1a_21fe7454",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 44
+      },
+      "revId": "a7efb9b376528909dfc88515d4d222b290eba128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a00388aa_2875b2c0",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-11-02T11:24:57Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 41
+      },
+      "revId": "a7efb9b376528909dfc88515d4d222b290eba128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58122518_f34e274a",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682-sof.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1469103
+      },
+      "writtenOn": "2021-11-03T02:47:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a00388aa_2875b2c0",
       "range": {
         "startLine": 242,
         "startChar": 0,
