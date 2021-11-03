@@ -135,6 +135,30 @@
       },
       "revId": "d52738220ffe9e30aecb4cf64df9803e3dcb2059",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b93fa33_6aab1c2c",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/vendor-cmd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1502653
+      },
+      "writtenOn": "2021-11-03T07:37:18Z",
+      "side": 1,
+      "message": "Well, I did make the change intentionally, since we use the mvm-\u003etxp_cmd in other paths that might then race.\n\nNow that you made me think about it, I realized that it\u0027s not really going to matter since we\u0027ll send a valid command one way or the other, but in order to make it race-free (and know exactly what we sent on success) we should have the locking.\n\nSimilarly, iwl_mvm_firmware_running() should be under the lock so we consistently either send the command here or in the startup path. I\u0027ve done a patch to also change it for the other case you mentioned.\n\nHowever, then I saw that there are a lot of other places with iwl_mvm_firmware_running() being used outside the lock, and reasoned that this was mostly OK if we were just sending something and not trying to store state for the future like we do here.",
+      "parentUuid": "2c963300_fb637bf8",
+      "range": {
+        "startLine": 634,
+        "startChar": 1,
+        "endLine": 634,
+        "endChar": 27
+      },
+      "revId": "d52738220ffe9e30aecb4cf64df9803e3dcb2059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
