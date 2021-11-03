@@ -183,6 +183,30 @@
       },
       "revId": "d52738220ffe9e30aecb4cf64df9803e3dcb2059",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37da6aa0_18699962",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/vendor-cmd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2021-11-03T16:38:36Z",
+      "side": 1,
+      "message": "Thanks Johannes! I think we can land this CL :-)",
+      "parentUuid": "694a4652_ed0089fa",
+      "range": {
+        "startLine": 634,
+        "startChar": 1,
+        "endLine": 634,
+        "endChar": 27
+      },
+      "revId": "d52738220ffe9e30aecb4cf64df9803e3dcb2059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
