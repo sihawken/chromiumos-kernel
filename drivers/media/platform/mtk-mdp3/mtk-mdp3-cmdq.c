@@ -5,6 +5,7 @@
  */
 
 #include <linux/platform_device.h>
+#include <linux/pm_runtime.h>
 #include "mtk-mdp3-cmdq.h"
 #include "mtk-mdp3-comp.h"
 #include "mtk-mdp3-core.h"
@@ -70,6 +71,7 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 		if (is_output_disable(ctx->param, count))
 			continue;
 		switch (ctx->comp->id) {
+#if 0
 		/**********************************************
 		 * Name            MSB LSB
 		 * DISP_MUTEX_MOD   23   0
@@ -86,15 +88,38 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 		 *  23 mdp_aal
 		 *  24 mdp_ccorr
 		 **********************************************/
+ #endif
+      /**********************************************
+         * Name            MSB LSB
+         * MDP_MUTEX_MOD0   31   0
+         * MDP_MUTEX_MOD1    1   0
+         *
+         * Specifies which modules are in this mutex.
+         * Every bit denotes a module. Bit definition:
+         *  0 mdp_rdma0
+         *  1 mdp_rdma1
+         *  2 mdp_aal0
+         *  3 mdp_aal1
+         *  4 mdp_hdr0
+         *  5 mdp_rsz0
+         *  6 mdp_rsz1
+         *  7 mdp_wrot0
+         *  8 mdp_wrot1
+         *  9 mdp_tdshp0
+         * 10 mdp_tdshp1
+         * 11 isp_relay0
+         * 12 isp_relay1
+         * 13 mdp_color0
+         **********************************************/
 		case MDP_AAL0:
-			subfrm->mutex_mod |= 1 << 23;
+			subfrm->mutex_mod |= 1 << 2;
 			break;
-		case MDP_CCORR0:
-			subfrm->mutex_mod |= 1 << 24;
+		case MDP_HDR0:
+			subfrm->mutex_mod |= 1 << 4;
 			break;
 		case MDP_COLOR0:
 			if (mdp_color)
-				subfrm->mutex_mod |= 1 << 13;
+				subfrm->mutex_mod |= 1 << 14;
 			break;
 		case MDP_WDMA:
 			subfrm->mutex_mod |= 1 << 8;
@@ -105,20 +130,20 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 			subfrm->sofs[subfrm->num_sofs++] = MDP_WROT0;
 			break;
 		case MDP_TDSHP0:
-			subfrm->mutex_mod |= 1 << 6;
+			subfrm->mutex_mod |= 1 << 9;
 			subfrm->sofs[subfrm->num_sofs++] = MDP_TDSHP0;
 			break;
 		case MDP_SCL1:
-			subfrm->mutex_mod |= 1 << 5;
+			subfrm->mutex_mod |= 1 << 6;
 			subfrm->sofs[subfrm->num_sofs++] = MDP_SCL1;
 			break;
 		case MDP_SCL0:
-			subfrm->mutex_mod |= 1 << 4;
+			subfrm->mutex_mod |= 1 << 5;
 			subfrm->sofs[subfrm->num_sofs++] = MDP_SCL0;
 			break;
 		case MDP_RDMA0:
 			mutex_id = DISP_MUTEX_MDP_FIRST + 1;
-			subfrm->mutex_mod |= 1 << 2;
+			subfrm->mutex_mod |= 1 << 0;
 			subfrm->sofs[subfrm->num_sofs++] = MDP_RDMA0;
 			break;
 		case MDP_IMGI:
@@ -183,9 +208,11 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 			case MDP_SCL1:
 				MM_REG_CLEAR(cmd, RSZ1_SOF);
 				break;
+			/*
 			case MDP_WDMA:
 				MM_REG_CLEAR(cmd, WDMA0_SOF);
 				break;
+			*/
 			case MDP_WROT0:
 #if WROT0_DISP_SRAM_SHARING
 				MM_REG_WAIT_NO_CLEAR(cmd, WROT0_SRAM_READY);
@@ -216,9 +243,11 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 			case MDP_SCL1:
 				MM_REG_WAIT(cmd, RSZ1_SOF);
 				break;
+			/*
 			case MDP_WDMA:
 				MM_REG_WAIT(cmd, WDMA0_SOF);
 				break;
+			*/
 			case MDP_WROT0:
 				MM_REG_WAIT(cmd, WROT0_SOF);
 				break;
@@ -491,6 +520,10 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	cb_param->comps = comps;
 	cb_param->num_comps = param->config->num_components;
 	cb_param->mdp_ctx = param->mdp_ctx;
+	pm_runtime_get_sync(&mdp->pdev->dev);
+	mdp_comp_clock_on(&mdp->pdev->dev, &mdp->mm_mutex);
+	mdp_comp_clocks_on(&mdp->pdev->dev, cb_param->comps,
+			cb_param->num_comps);
 
 	cmdq_pkt_finalize(cmd.pkt);
 	ret = cmdq_pkt_flush_async(cmd.pkt,

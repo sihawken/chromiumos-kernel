@@ -71,6 +71,8 @@ static void mdp_vpu_ipi_handle_frame_ack(void *data, unsigned int len,
 		(struct img_ipi_frameparam *)(unsigned long)addr->va;
 	struct mdp_vpu_ctx *ctx =
 		(struct mdp_vpu_ctx *)(unsigned long)param->drv_data;
+	struct mdp_dev *mdp = vpu_to_mdp(ctx->vpu_dev);
+	dev_err(&mdp->pdev->dev, "[XD]VPU MDP ack:%d\n", param->state);
 
 	if (param->state) {
 		struct mdp_dev *mdp = vpu_to_mdp(ctx->vpu_dev);
@@ -301,12 +303,18 @@ int mdp_vpu_process(struct mdp_vpu_ctx *ctx, struct img_ipi_frameparam *param)
 	memset((void *)ctx->vpu_dev->work, 0, ctx->vpu_dev->work_size);
 	memset(ctx->config, 0, sizeof(*ctx->config));
 	param->config_data.va = (unsigned long)ctx->config;
+		dev_err(&mdp->pdev->dev, "[XD]param->config_data.va %px!",
+		param->config_data.va);
 	param->config_data.pa = ctx->inst_addr;
+	dev_err(&mdp->pdev->dev, "[XD]param->config_data.pa %px!",
+		param->config_data.pa);
 	param->drv_data = (unsigned long)ctx;
 
 	memcpy((void *)ctx->vpu_dev->work, param, sizeof(*param));
 	addr.pa = ctx->vpu_dev->work_addr;
 	addr.va = (phys_addr_t)ctx->vpu_dev->work;
+	dev_err(&mdp->pdev->dev, "[XD]addr.pa %px va %px!",
+		addr.pa,addr.va);
 	return mdp_vpu_sendmsg(ctx->vpu_dev, SCP_IPI_MDP_FRAME,
 		&addr, sizeof(addr));
 }

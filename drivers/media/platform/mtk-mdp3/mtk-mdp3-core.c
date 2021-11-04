@@ -23,6 +23,7 @@ module_param_named(debug, mtk_mdp_debug, int, 0644);
 
 static const struct of_device_id mdp_of_ids[] = {
 	{ .compatible = "mediatek,mt8183-mdp3", },
+	{ .compatible = "mediatek,mt8186-mdp3", },
 	{},
 };
 MODULE_DEVICE_TABLE(of, mdp_of_ids);
@@ -132,7 +133,7 @@ static int mdp_probe(struct platform_device *pdev)
 	}
 
 	mdp->rproc_handle = scp_get_rproc(mdp->scp);
-	dev_info(&pdev->dev, "MDP rproc_handle: %pK", mdp->rproc_handle);
+	dev_info(&pdev->dev, "MDP rproc_handle: %px", mdp->rproc_handle);
 
 	mutex_init(&mdp->vpu_lock);
 	mutex_init(&mdp->m2m_lock);
@@ -151,6 +152,7 @@ static int mdp_probe(struct platform_device *pdev)
 #endif
 
 	vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
+	dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(34));
 
 	ret = v4l2_device_register(dev, &mdp->v4l2_dev);
 	if (ret) {
