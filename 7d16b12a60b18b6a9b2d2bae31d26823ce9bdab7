@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a13cef_c4867263",
+        "filename": "sound/soc/intel/avs/topology.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-11-04T21:15:06Z",
+      "side": 1,
+      "message": "isnt this already declared because you included the header?",
+      "revId": "7d16b12a60b18b6a9b2d2bae31d26823ce9bdab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
