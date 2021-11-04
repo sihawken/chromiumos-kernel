@@ -1354,7 +1354,9 @@
 			reg = <0 0x11c10000 0 0x1000>;
 			#address-cells = <1>;
 			#size-cells = <1>;
-
+			dp_calibration: dp_data {
+				reg = <0x1ac 0x10>;
+			};
 			lvts_e_data1: data1 {
 				reg = <0x1bc 0x14>;
 			};
@@ -3612,6 +3614,8 @@
 			status = "disabled";
 			compatible = "mediatek,mt8195-dp-tx";
 			reg = <0 0x1c500000 0 0x8000>;
+			nvmem-cells = <&dp_calibration>;
+			nvmem-cell-names = "dp_calibration_data";
 			power-domains = <&spm MT8195_POWER_DOMAIN_EPD_TX>;
 			interrupts = <GIC_SPI 676 IRQ_TYPE_LEVEL_HIGH 0>;
 		};
@@ -3619,6 +3623,8 @@
 		dp_tx: dp_tx@1c600000 {
 			compatible = "mediatek,mt8195-dp-tx";
 			reg = <0 0x1c600000 0 0x8000>;
+			nvmem-cells = <&dp_calibration>;
+			nvmem-cell-names = "dp_calibration_data";
 			power-domains = <&spm MT8195_POWER_DOMAIN_DP_TX>;
 			interrupts = <GIC_SPI 458 IRQ_TYPE_LEVEL_HIGH 0>;
 			status = "disabled";
