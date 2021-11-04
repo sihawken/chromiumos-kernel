@@ -18,6 +18,7 @@
 #include <linux/of_address.h>
 #include <linux/fs.h>
 #include <linux/seq_file.h>
+#include <linux/debugfs.h>
 #include <linux/proc_fs.h>
 #include <linux/arm-smccc.h>
 
@@ -26,6 +27,8 @@
 
 static struct dfd_drv *drv;
 const struct plt_cfg_dfd cfg_dfd;
+
+#define DFD_DEBUGFS 1
 
 /* return -1 for error indication */
 int dfd_setup(void)
@@ -124,7 +127,7 @@ static int dfd_dump_file_open(struct inode *inode, struct file *file)
 }
 
 
-#if 0
+#if DFD_DEBUGFS
 static const struct file_operations  dfd_dump_file_ops = {
         .owner = THIS_MODULE,
         .open = dfd_dump_file_open,
@@ -132,8 +135,8 @@ static const struct file_operations  dfd_dump_file_ops = {
         .llseek = seq_lseek,
         .release = single_release,
 };
-#endif
 
+#else
 
 static const struct proc_ops dfd_dump_file_ops = {
 	.proc_open = dfd_dump_file_open,
@@ -141,13 +144,29 @@ static const struct proc_ops dfd_dump_file_ops = {
 	.proc_lseek = seq_lseek,
 	.proc_release = single_release,
 };
+#endif
 
+
+static int dfd_create_path(void)
+{
+
+#if DFD_DEBUGFS
+	if (!debugfs_create_file("dfd_dump", 0444, NULL, NULL, &dfd_dump_file_ops)) {
+		return 0;
+	}
+#else
+	if (!proc_create("dfd_dump", 0444, NULL, &dfd_dump_file_ops)) {
+		return 0;
+	}
+#endif
+
+	return 1;
+}
 
 static int __init dfd_init(void)
 {
 	struct device_node *dev_node, *infra_node;
-	unsigned int val;
-	struct proc_dir_entry *entry;
+	unsigned int val;	
 
 	drv = kzalloc(sizeof(struct dfd_drv), GFP_KERNEL);
 	if (!drv) {
@@ -214,10 +233,10 @@ static int __init dfd_init(void)
 		}
 	}
 
-	entry = proc_create("dfd_dump", 0444, NULL, &dfd_dump_file_ops);
-	if (!entry) {
-		pr_err("dfd_dump: failed to create proc entry\n");
-	}
+	if (!dfd_create_path())
+		pr_err("dfd_dump: dfd_create_path Failed\n");
+
+
 	dfd_setup();
 
 	return 0;
