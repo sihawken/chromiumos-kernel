@@ -34,6 +34,24 @@
       "parentUuid": "52a13cef_c4867263",
       "revId": "7d16b12a60b18b6a9b2d2bae31d26823ce9bdab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80e39f18_ab255ecd",
+        "filename": "sound/soc/intel/avs/topology.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-11-05T19:32:34Z",
+      "side": 1,
+      "message": "if it compiles its fine by me :) thanks for keeping bisect-ability",
+      "parentUuid": "c0482ed4_b47ac602",
+      "revId": "7d16b12a60b18b6a9b2d2bae31d26823ce9bdab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
