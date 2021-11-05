@@ -16,6 +16,24 @@
       "message": "isnt this already declared because you included the header?",
       "revId": "7d16b12a60b18b6a9b2d2bae31d26823ce9bdab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0482ed4_b47ac602",
+        "filename": "sound/soc/intel/avs/topology.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2021-11-05T13:11:28Z",
+      "side": 1,
+      "message": "This line a so called temporary code, it\u0027s removed and replaced by actual, full definition in follow up patch: PCM operations (which adds pcm.c file). I did add it here, temporarily, so code compiles during every step of the series, keeping git bisect happy.\n\nIf there are better ways of doing this, I\u0027m up for a change.",
+      "parentUuid": "52a13cef_c4867263",
+      "revId": "7d16b12a60b18b6a9b2d2bae31d26823ce9bdab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
