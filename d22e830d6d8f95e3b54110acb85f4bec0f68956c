@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e196f6_e4a77aa9",
+        "filename": "sound/soc/intel/avs/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-11-05T21:21:54Z",
+      "side": 1,
+      "message": "nit: ideally you would put a space above to make it look like this isn\u0027t supposed to be part of the loop",
+      "revId": "d22e830d6d8f95e3b54110acb85f4bec0f68956c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
