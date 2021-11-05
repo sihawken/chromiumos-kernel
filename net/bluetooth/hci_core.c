@@ -1577,7 +1577,8 @@ setup_failed:
 	    hci_dev_test_flag(hdev, HCI_VENDOR_DIAG) && hdev->set_diag)
 		ret = hdev->set_diag(hdev, true);
 
-	msft_do_open(hdev);
+	if (!hci_dev_test_flag(hdev, HCI_USER_CHANNEL))
+		msft_do_open(hdev);
 
 	clear_bit(HCI_INIT, &hdev->flags);
 
