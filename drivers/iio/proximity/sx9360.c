@@ -646,6 +646,107 @@ static int sx9360_write_raw(struct iio_dev *indio_dev,
 	return -EINVAL;
 }
 
+/* TODO(gwendal): for debug only */
+#ifndef REMOVE_AFTER_DEBUG
+static ssize_t sx9360_show_ctrl_attr(struct device *dev,
+				     struct device_attribute *dev_attr,
+				     char *buf)
+{
+	struct iio_dev_attr *this_attr = to_iio_dev_attr(dev_attr);
+	struct iio_dev *indio_dev = dev_to_iio_dev(dev);
+	struct sx_common_data *data = iio_priv(indio_dev);
+	unsigned int val;
+	int ret;
+
+	mutex_lock(&data->mutex);
+	ret = regmap_read(data->regmap, this_attr->address, &val);
+	mutex_unlock(&data->mutex);
+	if (ret)
+		return ret;
+
+	return scnprintf(buf, PAGE_SIZE, "0x%02X\n", val);
+}
+
+static ssize_t sx9360_store_ctrl_attr(struct device *dev,
+				      struct device_attribute *dev_attr,
+				      const char *buf, size_t len)
+{
+	struct iio_dev_attr *this_attr = to_iio_dev_attr(dev_attr);
+	struct iio_dev *indio_dev = dev_to_iio_dev(dev);
+	struct sx_common_data *data = iio_priv(indio_dev);
+	u8 val;
+	int ret;
+
+	if (kstrtou8(buf, 0, &val))
+		return -EINVAL;
+
+	mutex_lock(&data->mutex);
+	ret = regmap_write(data->regmap, this_attr->address, val);
+	mutex_unlock(&data->mutex);
+	if (ret)
+		return ret;
+
+	return len;
+}
+
+#define SX9360_REG_RW(_regname, _reg) \
+IIO_DEVICE_ATTR(sx9360_##_regname, 0644, sx9360_show_ctrl_attr, \
+		sx9360_store_ctrl_attr, _reg)
+
+static SX9360_REG_RW(IRQ_SRC, SX9360_REG_IRQ_SRC);
+static SX9360_REG_RW(STAT, SX9360_REG_STAT);
+static SX9360_REG_RW(IRQ_MSK, SX9360_REG_IRQ_MSK);
+static SX9360_REG_RW(IRQ_CFG, SX9360_REG_IRQ_CFG);
+static SX9360_REG_RW(GNRL_CTRL0, SX9360_REG_GNRL_CTRL0);
+static SX9360_REG_RW(GNRL_CTRL1, SX9360_REG_GNRL_CTRL1);
+static SX9360_REG_RW(GNRL_CTRL2, SX9360_REG_GNRL_CTRL2);
+static SX9360_REG_RW(AFE_CTRL1, SX9360_REG_AFE_CTRL1);
+static SX9360_REG_RW(AFE_PARAM0_PHR, SX9360_REG_AFE_PARAM0_PHR);
+static SX9360_REG_RW(AFE_PARAM1_PHR, SX9360_REG_AFE_PARAM1_PHR);
+static SX9360_REG_RW(AFE_PARAM0_PHM, SX9360_REG_AFE_PARAM0_PHM);
+static SX9360_REG_RW(AFE_PARAM1_PHM, SX9360_REG_AFE_PARAM1_PHM);
+static SX9360_REG_RW(PROX_CTRL0_PHR, SX9360_REG_PROX_CTRL0_PHR);
+static SX9360_REG_RW(PROX_CTRL0_PHM, SX9360_REG_PROX_CTRL0_PHM);
+static SX9360_REG_RW(PROX_CTRL1, SX9360_REG_PROX_CTRL1);
+static SX9360_REG_RW(PROX_CTRL2, SX9360_REG_PROX_CTRL2);
+static SX9360_REG_RW(PROX_CTRL3, SX9360_REG_PROX_CTRL3);
+static SX9360_REG_RW(PROX_CTRL4, SX9360_REG_PROX_CTRL4);
+static SX9360_REG_RW(PROX_CTRL5, SX9360_REG_PROX_CTRL5);
+static SX9360_REG_RW(REF_CORR0, SX9360_REG_REF_CORR0);
+static SX9360_REG_RW(REF_CORR1, SX9360_REG_REF_CORR1);
+static SX9360_REG_RW(WHOAMI, SX9360_REG_WHOAMI);
+
+static struct attribute *sx9360_attributes[] = {
+	&iio_dev_attr_sx9360_IRQ_SRC.dev_attr.attr,
+	&iio_dev_attr_sx9360_STAT.dev_attr.attr,
+	&iio_dev_attr_sx9360_IRQ_MSK.dev_attr.attr,
+	&iio_dev_attr_sx9360_IRQ_CFG.dev_attr.attr,
+	&iio_dev_attr_sx9360_GNRL_CTRL0.dev_attr.attr,
+	&iio_dev_attr_sx9360_GNRL_CTRL1.dev_attr.attr,
+	&iio_dev_attr_sx9360_GNRL_CTRL2.dev_attr.attr,
+	&iio_dev_attr_sx9360_AFE_CTRL1.dev_attr.attr,
+	&iio_dev_attr_sx9360_AFE_PARAM0_PHR.dev_attr.attr,
+	&iio_dev_attr_sx9360_AFE_PARAM1_PHR.dev_attr.attr,
+	&iio_dev_attr_sx9360_AFE_PARAM0_PHM.dev_attr.attr,
+	&iio_dev_attr_sx9360_AFE_PARAM1_PHM.dev_attr.attr,
+	&iio_dev_attr_sx9360_PROX_CTRL0_PHR.dev_attr.attr,
+	&iio_dev_attr_sx9360_PROX_CTRL0_PHM.dev_attr.attr,
+	&iio_dev_attr_sx9360_PROX_CTRL1.dev_attr.attr,
+	&iio_dev_attr_sx9360_PROX_CTRL2.dev_attr.attr,
+	&iio_dev_attr_sx9360_PROX_CTRL3.dev_attr.attr,
+	&iio_dev_attr_sx9360_PROX_CTRL4.dev_attr.attr,
+	&iio_dev_attr_sx9360_PROX_CTRL5.dev_attr.attr,
+	&iio_dev_attr_sx9360_REF_CORR0.dev_attr.attr,
+	&iio_dev_attr_sx9360_REF_CORR1.dev_attr.attr,
+	&iio_dev_attr_sx9360_WHOAMI.dev_attr.attr,
+	NULL
+};
+
+static const struct attribute_group sx9360_attribute_group = {
+	.attrs = sx9360_attributes,
+};
+#endif  /* REMOVE_AFTER_DEBUG */
+
 /* Activate all channels and perform an initial compensation. */
 static int sx9360_init_compensation(struct iio_dev *indio_dev)
 {
@@ -701,6 +802,9 @@ static const struct sx_common_chip_info sx9360_chip_info = {
 	.iio_channels = sx9360_channels,
 	.num_iio_channels = ARRAY_SIZE(sx9360_channels),
 	.iio_info =  {
+#ifndef REMOVE_AFTER_DEBUG
+		.attrs = &sx9360_attribute_group,
+#endif
 		.read_raw = sx9360_read_raw,
 		.read_avail = sx9360_read_avail,
 		.read_event_value = sx9360_read_event_val,
