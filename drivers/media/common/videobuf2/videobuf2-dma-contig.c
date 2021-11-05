@@ -247,6 +247,7 @@ static void *vb2_dc_alloc(struct vb2_buffer *vb,
 	buf->vb = vb;
 	buf->non_coherent_mem = vb->vb2_queue->non_coherent_mem;
 
+	buf->non_coherent_mem = true;
 	buf->size = size;
 	/* Prevent the device from being released while the buffer is used */
 	buf->dev = get_device(dev);

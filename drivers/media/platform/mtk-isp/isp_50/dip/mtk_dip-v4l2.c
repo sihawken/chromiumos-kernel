@@ -284,11 +284,10 @@ static int mtk_dip_vb2_meta_buf_init(struct vb2_buffer *vb)
 
 	dev_buf->scp_daddr[0] = vb2_dma_contig_plane_dma_addr(vb, 0);
 	buf_paddr = dev_buf->scp_daddr[0];
-	dev_buf->isp_daddr[0] =	dma_map_resource(pipe->dip_dev->dev,
-						 buf_paddr,
+	dev_buf->isp_daddr[0] =	dma_map_single(pipe->dip_dev->dev,
+						 phys_to_virt(buf_paddr),
 						 vb->planes[0].length,
-						 DMA_BIDIRECTIONAL,
-						 DMA_ATTR_SKIP_CPU_SYNC);
+						 DMA_BIDIRECTIONAL);
 	if (dma_mapping_error(pipe->dip_dev->dev,
 			      dev_buf->isp_daddr[0])) {
 		dev_err(pipe->dip_dev->dev,
@@ -928,6 +927,7 @@ static int mtk_dip_video_device_v4l2_register(struct mtk_dip_pipe *pipe,
 	vbq->min_buffers_needed = 0;
 	vbq->drv_priv = pipe;
 	vbq->lock = &node->dev_q.lock;
+	vbq->allow_cache_hints = 1;
 
 	ret = vb2_queue_init(vbq);
 	if (ret) {

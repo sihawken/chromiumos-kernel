@@ -1050,8 +1050,8 @@ static int mtk_fd_hw_get_scp_mem(struct mtk_fd_dev *fd)
 	 * This reserved memory is also be used by FD HW.
 	 * Need to get iova address for FD DMA.
 	 */
-	addr = dma_map_resource(dev, addr, MTK_FD_HW_WORK_BUF_SIZE,
-				DMA_TO_DEVICE, DMA_ATTR_SKIP_CPU_SYNC);
+	addr = dma_map_single(dev, phys_to_virt(addr), MTK_FD_HW_WORK_BUF_SIZE,
+				DMA_TO_DEVICE);
 	if (dma_mapping_error(dev, addr)) {
 		dev_err(dev, "Failed to map scp iova\n");
 		ret = -ENOMEM;

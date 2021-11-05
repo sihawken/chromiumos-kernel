@@ -58,9 +58,9 @@ int mtk_dip_hw_working_buf_pool_init(struct mtk_dip_dev *dip_dev)
 	working_buf_paddr = dip_dev->working_buf_mem_scp_daddr;
 
 	dip_dev->working_buf_mem_isp_daddr =
-		dma_map_resource(dip_dev->dev, working_buf_paddr,
+		dma_map_single(dip_dev->dev, phys_to_virt(working_buf_paddr),
 				 dip_dev->working_buf_mem_size,
-				 DMA_BIDIRECTIONAL, DMA_ATTR_SKIP_CPU_SYNC);
+				 DMA_BIDIRECTIONAL);
 	if (dma_mapping_error(dip_dev->dev,
 			      dip_dev->working_buf_mem_isp_daddr)) {
 		dev_err(dip_dev->dev,
