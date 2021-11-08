@@ -25,6 +25,8 @@
 
 #include <linux/in.h>
 #include <linux/in6.h>
+#include <linux/ktime.h>
+#include <linux/timekeeping.h>
 
 struct prefix_info {
 	__u8			type;
@@ -420,8 +422,59 @@ static inline bool ip6_ignore_linkdown(const struct net_device *dev)
 
 void inet6_ifa_finish_destroy(struct inet6_ifaddr *ifp);
 
+extern char ifa_put_log1[1000][512];
+extern int ifa_put_log1_iter;
+
+static void ifa_put_log(struct inet6_ifaddr *ifp, struct net_device *dev)
+{
+	if (!strncmp(dev->name, "veth0", sizeof("veth0")) &&
+	    !(ifp->flags & IFA_F_PERMANENT)) {
+		struct timespec64 ts;
+		ktime_get_ts64(&ts);
+		snprintf(ifa_put_log1[ifa_put_log1_iter], 512,
+			"%s(): %d %lld.%ld dev %s ifp:%p ref_cnt %d caller %pS -> %pS -> %pS -> %pS -> %pn",
+			__func__, __LINE__, ts.tv_sec, ts.tv_nsec, dev->name,
+			ifp,
+			refcount_read(&ifp->refcnt),
+			__builtin_return_address(4),
+			__builtin_return_address(3),
+			__builtin_return_address(2),
+			__builtin_return_address(1),
+			__builtin_return_address(0));
+		ifa_put_log1_iter++;
+		if (ifa_put_log1_iter > 999)
+			ifa_put_log1_iter = 0;
+	}
+}
+
+extern char ifa_hold_log1[1000][512];
+extern int ifa_hold_log1_iter;
+
+static void ifa_hold_log(struct inet6_ifaddr *ifp, struct net_device *dev)
+{
+	if (!strncmp(dev->name, "veth0", sizeof("veth0")) &&
+	    !(ifp->flags & IFA_F_PERMANENT)) {
+		struct timespec64 ts;
+		ktime_get_ts64(&ts);
+		snprintf(ifa_hold_log1[ifa_hold_log1_iter], 512,
+			"%s(): %d %lld.%ld dev %s ifp:%p ref_cnt %d caller %pS -> %pS -> %pS -> %pS -> %pn",
+			__func__, __LINE__, ts.tv_sec, ts.tv_nsec, dev->name,
+			ifp,
+			refcount_read(&ifp->refcnt),
+			__builtin_return_address(4),
+			__builtin_return_address(3),
+			__builtin_return_address(2),
+			__builtin_return_address(1),
+			__builtin_return_address(0));
+		ifa_hold_log1_iter++;
+		if (ifa_hold_log1_iter > 999)
+			ifa_hold_log1_iter = 0;
+	}
+}
+
 static inline void in6_ifa_put(struct inet6_ifaddr *ifp)
 {
+	ifa_put_log(ifp, ifp->idev->dev);
 	if (refcount_dec_and_test(&ifp->refcnt))
 		inet6_ifa_finish_destroy(ifp);
 }
@@ -433,6 +486,7 @@ static inline void __in6_ifa_put(struct inet6_ifaddr *ifp)
 
 static inline void in6_ifa_hold(struct inet6_ifaddr *ifp)
 {
+	ifa_hold_log(ifp, ifp->idev->dev);
 	refcount_inc(&ifp->refcnt);
 }
 
