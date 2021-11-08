@@ -96,6 +96,11 @@
 #define IPV6_MAX_STRLEN \
 	sizeof("ffff:ffff:ffff:ffff:ffff:ffff:255.255.255.255")
 
+char ifa_hold_log1[1000][512];
+int ifa_hold_log1_iter;
+char ifa_put_log1[1000][512];
+int ifa_put_log1_iter;
+
 static inline u32 cstamp_delta(unsigned long cstamp)
 {
 	return (cstamp - INITIAL_JIFFIES) * 100UL / HZ;
