@@ -93,6 +93,27 @@
 		#clock-cells = <1>;
 	};
 
+	pio: pinctrl@10005000 {
+		compatible = "mediatek,mt8186-pinctrl";
+		reg = <0 0x10005000 0 0x1000>,
+			<0 0x10002000 0 0x0200>,
+			<0 0x10002200 0 0x0200>,
+			<0 0x10002400 0 0x0200>,
+			<0 0x10002600 0 0x0200>,
+			<0 0x10002A00 0 0x0200>,
+			<0 0x10002c00 0 0x0200>,
+			<0 0x1000b000 0 0x1000>;
+		reg-names = "gpio_base", "iocfg_lt_base", "iocfg_lm_base",
+			"iocfg_lb_base", "iocfg_bl_base", "iocfg_rb_base",
+			"iocfg_rt_base", "eint";
+		gpio-controller;
+		#gpio-cells = <2>;
+		gpio-ranges = <&pio 0 0 185>;
+		interrupt-controller;
+		interrupts = <GIC_SPI 186 IRQ_TYPE_LEVEL_HIGH>;
+		#interrupt-cells = <2>;
+	};
+
 	scpsys: syscon@10006000 {
 		compatible = "syscon", "simple-mfd";
 		reg = <0 0x10006000 0 0x1000>;
