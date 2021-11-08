@@ -6,6 +6,7 @@
 #include <linux/of.h>
 #include <linux/module.h>
 #include <linux/kernel.h>
+#include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include <media/v4l2-event.h>
 #include <media/v4l2-ioctl.h>
@@ -845,13 +846,22 @@ static int cam_cpas_subdev_register(struct platform_device *pdev)
 	return rc;
 }
 
-static int cam_cpas_dev_component_bind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_cpas_dev_probe(struct platform_device *pdev)
 {
+	struct device_node *crm_intf;
+	struct platform_device *crm_pdev;
 	struct cam_cpas_hw_caps *hw_caps;
 	struct cam_hw_intf *hw_intf;
 	int rc;
-	struct platform_device *pdev = to_platform_device(dev);
+
+	/* Check, that the CRM interface is available */
+	crm_intf = of_parse_phandle(pdev->dev.of_node, "crm_intf", 0);
+	crm_pdev = of_find_device_by_node(crm_intf);
+	if (!crm_pdev || !crm_pdev->dev.driver) {
+		CAM_DBG(CAM_CPAS, "Probe deferred, until CRM become ready");
+		return -EPROBE_DEFER;
+	}
+	put_device(&crm_pdev->dev);
 
 	if (g_cpas_intf) {
 		CAM_ERR(CAM_CPAS, "cpas component already binded");
@@ -892,13 +902,13 @@ static int cam_cpas_dev_component_bind(struct device *dev,
 
 	g_cpas_intf->probe_done = true;
 	CAM_DBG(CAM_CPAS,
-		"Component bound successfully %d, %d.%d.%d, %d.%d.%d, 0x%x",
+		"CPAS probed successfully %d, %d.%d.%d, %d.%d.%d, 0x%x",
 		hw_caps->camera_family, hw_caps->camera_version.major,
 		hw_caps->camera_version.minor, hw_caps->camera_version.incr,
 		hw_caps->cpas_version.major, hw_caps->cpas_version.minor,
 		hw_caps->cpas_version.incr, hw_caps->camera_capability);
 
-	return rc;
+	return 0;
 
 error_hw_remove:
 	cam_cpas_hw_remove(g_cpas_intf->hw_intf);
@@ -906,16 +916,16 @@ error_destroy_mem:
 	mutex_destroy(&g_cpas_intf->intf_lock);
 	kfree(g_cpas_intf);
 	g_cpas_intf = NULL;
-	CAM_ERR(CAM_CPAS, "CPAS component bind failed");
+	CAM_ERR(CAM_CPAS, "CPAS probe failed");
+
 	return rc;
 }
 
-static void cam_cpas_dev_component_unbind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_cpas_dev_remove(struct platform_device *pdev)
 {
 	if (!CAM_CPAS_INTF_INITIALIZED()) {
 		CAM_ERR(CAM_CPAS, "cpas intf not initialized");
-		return;
+		return 0;
 	}
 
 	mutex_lock(&g_cpas_intf->intf_lock);
@@ -926,34 +936,7 @@ static void cam_cpas_dev_component_unbind(struct device *dev,
 	mutex_destroy(&g_cpas_intf->intf_lock);
 	kfree(g_cpas_intf);
 	g_cpas_intf = NULL;
-}
 
-#if 0
-const static struct component_ops cam_cpas_dev_component_ops = {
-	.bind = cam_cpas_dev_component_bind,
-	.unbind = cam_cpas_dev_component_unbind,
-};
-#endif
-
-static int cam_cpas_dev_probe(struct platform_device *pdev)
-{
-	int rc = 0;
-
-#if 0
-	CAM_DBG(CAM_CPAS, "Adding CPAS INTF component");
-	rc = component_add(&pdev->dev, &cam_cpas_dev_component_ops);
-	if (rc)
-		CAM_ERR(CAM_CPAS, "failed to add component rc: %d", rc);
-#endif
-
-	return rc;
-}
-
-static int cam_cpas_dev_remove(struct platform_device *pdev)
-{
-#if 0
-	component_del(&pdev->dev, &cam_cpas_dev_component_ops);
-#endif
 	return 0;
 }
 
@@ -962,7 +945,7 @@ static const struct of_device_id cam_cpas_dt_match[] = {
 	{}
 };
 
-struct platform_driver cam_cpas_driver = {
+static struct platform_driver cam_cpas_driver = {
 	.probe = cam_cpas_dev_probe,
 	.remove = cam_cpas_dev_remove,
 	.driver = {
@@ -973,15 +956,7 @@ struct platform_driver cam_cpas_driver = {
 	},
 };
 
-int cam_cpas_dev_init_module(void)
-{
-	return platform_driver_register(&cam_cpas_driver);
-}
-
-void cam_cpas_dev_exit_module(void)
-{
-	platform_driver_unregister(&cam_cpas_driver);
-}
+module_platform_driver(cam_cpas_driver);
 
 MODULE_DESCRIPTION("MSM CPAS driver");
 MODULE_LICENSE("GPL v2");
