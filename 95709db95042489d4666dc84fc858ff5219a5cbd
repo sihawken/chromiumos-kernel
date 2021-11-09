@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49f00978_3bb7b4f1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2021-11-09T12:46:02Z",
+      "side": 1,
+      "message": "Yes.\nFailed to enable",
+      "parentUuid": "582ee2e6_fb04e970",
+      "revId": "95709db95042489d4666dc84fc858ff5219a5cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d77114b5_6ed51614",
         "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
         "patchSetId": 4
