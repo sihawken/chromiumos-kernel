@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7d3cfd_1b4d7457",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1713,
+      "author": {
+        "id": 1517228
+      },
+      "writtenOn": "2021-11-09T10:33:12Z",
+      "side": 1,
+      "message": "if `has_fec` is now always false, shouldn\u0027t we remove this function entirely?",
+      "revId": "95709db95042489d4666dc84fc858ff5219a5cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d336a249_f6997fce",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2273,
+      "author": {
+        "id": 1517228
+      },
+      "writtenOn": "2021-11-09T10:33:12Z",
+      "side": 1,
+      "message": "kfree can be used on a NULL pointer (ie: the test is useless).\nThough, I\u0027ve adressed it myself already.",
+      "revId": "95709db95042489d4666dc84fc858ff5219a5cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38974163_848bbadc",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2525,
+      "author": {
+        "id": 1517228
+      },
+      "writtenOn": "2021-11-09T10:33:12Z",
+      "side": 1,
+      "message": "whitespace.",
+      "revId": "95709db95042489d4666dc84fc858ff5219a5cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "582ee2e6_fb04e970",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1517228
+      },
+      "writtenOn": "2021-11-09T10:33:12Z",
+      "side": 1,
+      "message": "\"Failed to enable\" ?",
+      "revId": "95709db95042489d4666dc84fc858ff5219a5cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d77114b5_6ed51614",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1517228
+      },
+      "writtenOn": "2021-11-09T10:33:12Z",
+      "side": 1,
+      "message": "do not submit commented code.\naddressed myself.",
+      "revId": "95709db95042489d4666dc84fc858ff5219a5cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cc6636d_dafad369",
+        "filename": "drivers/phy/mediatek/phy-mtk-dp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1517228
+      },
+      "writtenOn": "2021-11-09T10:33:12Z",
+      "side": 1,
+      "message": "dos format.\naddressed myself in upstream patches.",
+      "revId": "95709db95042489d4666dc84fc858ff5219a5cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
