@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: (GPL-2.0+ OR MIT)
 /*
- * Google Lazor board device tree source
+ * Google Kingoftown board device tree source
  *
  * Copyright 2021 Google LLC.
  */
@@ -8,8 +8,51 @@
 /dts-v1/;
 
 #include "sc7180-trogdor-kingoftown.dtsi"
+#include "sc7180-lite.dtsi"
+
+/delete-node/ &sn65dsi86_bridge;
+
+#include "sc7180-trogdor-parade-ps8640.dtsi"
 
 / {
 	model = "Google Kingoftown (rev1+)";
 	compatible = "google,kingoftown", "qcom,sc7180";
+};
+
+&ap_ts_pen_1v8 {
+        ap_ts: touchscreen@10 {
+                compatible = "elan,ekth3500";
+                reg = <0x10>;
+                pinctrl-names = "default";
+                pinctrl-0 = <&ts_int_l>, <&ts_reset_l>;
+
+                interrupt-parent = <&tlmm>;
+                interrupts = <9 IRQ_TYPE_LEVEL_LOW>;
+
+                vcc33-supply = <&pp3300_ts>;
+
+                reset-gpios = <&tlmm 8 GPIO_ACTIVE_LOW>;
+        };
+};
+
+&panel {
+	compatible = "auo,b116xa01";
+};
+
+&trackpad {
+	interrupts = <0 IRQ_TYPE_EDGE_FALLING>;
+};
+
+&wifi {
+	qcom,ath10k-calibration-variant = "GO_KINGOFTOWN";
+};
+
+/* PINCTRL - modifications to sc7180-trogdor.dtsi */
+
+&ts_reset_l {
+	pinconf {
+		/* This pin is not connected on -rev0, pull up to park. */
+		/delete-property/bias-disable;
+		bias-pull-up;
+	};
 };
