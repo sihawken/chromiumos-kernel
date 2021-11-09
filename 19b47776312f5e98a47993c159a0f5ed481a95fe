@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afaa8323_33f106ed",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2021-11-09T09:44:01Z",
+      "side": 1,
+      "message": "\"Failed to enable tvd pll clock\"?",
+      "range": {
+        "startLine": 467,
+        "startChar": 21,
+        "endLine": 467,
+        "endChar": 38
+      },
+      "revId": "19b47776312f5e98a47993c159a0f5ed481a95fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94199230_fc227298",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2021-11-09T09:44:01Z",
+      "side": 1,
+      "message": "Don\u0027t we need to unprepare `dpi-\u003etvd_clk` when we fail to enable other clocks?",
+      "range": {
+        "startLine": 494,
+        "startChar": 0,
+        "endLine": 494,
+        "endChar": 10
+      },
+      "revId": "19b47776312f5e98a47993c159a0f5ed481a95fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

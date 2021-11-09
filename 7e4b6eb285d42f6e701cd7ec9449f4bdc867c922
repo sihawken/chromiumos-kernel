@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fe9bd2f_b91d6a90",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2021-11-09T09:44:01Z",
+      "side": 0,
+      "message": "`mtk_dpi_power_on` won\u0027t call `mtk_dpi_enable(dpi)` anymore. Will this cause any side effect?\n\ne.g., `mtk_dpi_start` calls `mtk_dpi_power_on`. Doesn\u0027t it assume that the DPI will be enabled after `mtk_dpi_power_on` is called?",
+      "revId": "7e4b6eb285d42f6e701cd7ec9449f4bdc867c922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fd83dbb_33aff31f",
+        "filename": "drivers/phy/mediatek/phy-mtk-dp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2021-11-09T09:44:01Z",
+      "side": 0,
+      "message": "Please re-upload this file in unix format.",
+      "revId": "7e4b6eb285d42f6e701cd7ec9449f4bdc867c922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
