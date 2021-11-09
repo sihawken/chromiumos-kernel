@@ -45,6 +45,52 @@
       },
       "revId": "19b47776312f5e98a47993c159a0f5ed481a95fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6dcf5af_8dec5ca6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2021-11-09T09:50:44Z",
+      "side": 1,
+      "message": "This is changed back to dbg in the next CL.",
+      "range": {
+        "startLine": 521,
+        "startChar": 5,
+        "endLine": 521,
+        "endChar": 9
+      },
+      "revId": "19b47776312f5e98a47993c159a0f5ed481a95fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c407aaa_3f42a161",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2021-11-09T09:50:44Z",
+      "side": 1,
+      "message": "This is changed back to dbg in the next CL.",
+      "range": {
+        "startLine": 546,
+        "startChar": 5,
+        "endLine": 546,
+        "endChar": 9
+      },
+      "revId": "19b47776312f5e98a47993c159a0f5ed481a95fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
