@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42d56d57_2bc9411e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-11-09T23:10:40Z",
+      "side": 1,
+      "message": "This revert, not surprisingly, reintroduces the build failures fixed by the reverted patch. Where is the announced v3 of the patch series, and does it avoid the problem ?\n",
+      "revId": "22adb7840eaea049c693cece0bd54fb4d010f937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
