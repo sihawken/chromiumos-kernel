@@ -20,3 +20,12 @@
 &panel {
 	compatible = "boe,tv101wum-n53";
 };
+
+&alc5682 {
+	compatible = "realtek,rt5682s";
+};
+
+&sound {
+	compatible = "google,sc7180-trogdor";
+	model = "sc7180-rt5682s-max98357a-1mic";
+};
