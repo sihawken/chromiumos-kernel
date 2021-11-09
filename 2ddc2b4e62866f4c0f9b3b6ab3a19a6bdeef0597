@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c65af5_1051b3f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2021-11-09T17:13:02Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure you can just drop this patch.  security/chromiumos/lsm.c is the same between chromeos-5.4 and chromeos-5.4-arcvm.\n\nIt\u0027s true that this link traversal check was removed in Ben\u0027s original version of this patch:\n\nhttp://go/crrv/c/2122916\n\nBut that turned out to be a mistake, per Mattias\u0027s post-mortem comments on that patch (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2122916/comments/41ed1114_a8d639d1 and http://b/153399200).\n\nThis check was reintroduced here:\n\nhttp://go/crrv/c/2151712\n\nwhich your patch is essentially reverting, reintroducing the issue described in  http://b/153399200\n\nI think you can just use the first two patches in this series, drop the third, and you should be good to go.",
+      "revId": "2ddc2b4e62866f4c0f9b3b6ab3a19a6bdeef0597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
