@@ -972,7 +972,10 @@ static irqreturn_t lpass_dma_interrupt_handler(
 				"error writing to irqclear reg: %d\n", rv);
 			return IRQ_NONE;
 		}
+
+	if(printk_ratelimit()) {
 		dev_warn(soc_runtime->dev, "xrun warning\n");
+	}
 		snd_pcm_stop_xrun(substream);
 		ret = IRQ_HANDLED;
 	}
