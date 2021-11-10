@@ -16,6 +16,24 @@
       "message": "This revert, not surprisingly, reintroduces the build failures fixed by the reverted patch. Where is the announced v3 of the patch series, and does it avoid the problem ?\n",
       "revId": "22adb7840eaea049c693cece0bd54fb4d010f937",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84adcd5b_977f3845",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-11-10T02:23:30Z",
+      "side": 1,
+      "message": "yeah, I expected the failure and please wait until reverting the original change that introduces the problematic `include` line (https://crrev.com/c/3267751 is the revert CL). I\u0027m submitting those changes separately since the revert was blocked by merge conflict by this fixup.\n\nv3 patch is here and it does not include \u003clinux/kvm_host.h\u003e into timekeeping.c anymore so the problem will not happen again.\n\nhttps://lore.kernel.org/kvm/20211020210348.RFC.v3.4.I9c4e7c844507384b546e6d1ea1a5286996eed908@changeid/",
+      "parentUuid": "42d56d57_2bc9411e",
+      "revId": "22adb7840eaea049c693cece0bd54fb4d010f937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
