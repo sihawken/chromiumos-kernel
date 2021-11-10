@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e329de6b_8b43f180",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-11-10T14:58:19Z",
+      "side": 1,
+      "message": "Change this to BUG\u003db:203741636",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 13
+      },
+      "revId": "9c85d987053714d180605bc43f1b6b2bbaccc92e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18cb232b_e4f5c8d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-11-10T14:58:19Z",
+      "side": 1,
+      "message": "Looks ok to me. Please mark this Verified+1 once you have tested it.",
+      "revId": "9c85d987053714d180605bc43f1b6b2bbaccc92e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
