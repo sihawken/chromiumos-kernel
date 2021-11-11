@@ -16,6 +16,24 @@
       "message": "This patch is already present in 5.10 (landed upstream in 5.10)",
       "revId": "9de79edd957f4c5751596bfd358d790518e5fc44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b5bf991_f4997927",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-11-11T20:12:07Z",
+      "side": 1,
+      "message": "Intel, so then if you rebase this series on top of latest 5.10 branch, you won\u0027t need this patch. Can you please rebase and upload to gerrit?",
+      "parentUuid": "0b2957cd_01eacc7c",
+      "revId": "9de79edd957f4c5751596bfd358d790518e5fc44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
