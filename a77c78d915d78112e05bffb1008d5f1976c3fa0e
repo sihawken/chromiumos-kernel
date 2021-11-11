@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62307e11_807596f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-11-11T22:13:28Z",
+      "side": 1,
+      "message": "Has this landed in linux-next? If so, please use\n\"FROMGIT: Bluetooth: hci_qca: update WCN6750 initialization sequence\"\n\nPlease follow https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md#upstream_backport_fromlist_and-you to apply the the title prefix.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 58
+      },
+      "revId": "a77c78d915d78112e05bffb1008d5f1976c3fa0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bd2e92e_a244ed81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-11-11T22:13:28Z",
+      "side": 1,
+      "message": "Please include \"BUG\u003d\" and \"TEST\u003d\" section as illustrated in \nhttps://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md#upstream_backport_fromlist_and-you.\n\nBUG\u003db:186449343\nTEST\u003d\"some test description\"",
+      "revId": "a77c78d915d78112e05bffb1008d5f1976c3fa0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
