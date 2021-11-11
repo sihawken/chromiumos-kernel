@@ -319,6 +319,8 @@ static int cmdq_suspend(struct device *dev)
 	for (i = 0; i < cmdq->thread_nr; i++) {
 		thread = &cmdq->thread[i];
 		if (!list_empty(&thread->task_busy_list)) {
+			/* try to finish all task in thread */
+			cmdq_mbox_flush(thread->chan, 2000);
 			task_running = true;
 			break;
 		}
@@ -602,6 +604,9 @@ static int cmdq_probe(struct platform_device *pdev)
 			return PTR_ERR(cmdq->clocks[alias_id].clk);
 		}
 	}
+
+   if (cmdq->gce_num != sizeof(cmdq->clocks)/sizeof(cmdq->clocks[0]))
+     dev_err(dev, "GCE CLK number is wrong!!!");
 
 	cmdq->mbox.dev = dev;
 	cmdq->mbox.chans = devm_kcalloc(dev, cmdq->thread_nr,
