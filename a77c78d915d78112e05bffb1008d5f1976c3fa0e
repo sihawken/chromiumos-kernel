@@ -39,6 +39,23 @@
       "message": "Please include \"BUG\u003d\" and \"TEST\u003d\" section as illustrated in \nhttps://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md#upstream_backport_fromlist_and-you.\n\nBUG\u003db:186449343\nTEST\u003d\"some test description\"",
       "revId": "a77c78d915d78112e05bffb1008d5f1976c3fa0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9024af2c_bc786f98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-11-11T22:14:46Z",
+      "side": 1,
+      "message": "If this series of patches haven\u0027t landed in upstream, please make sure it landed in linux-next before marking/sending them for review.",
+      "revId": "a77c78d915d78112e05bffb1008d5f1976c3fa0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
