@@ -21,4 +21,5 @@ mtk_t7xx-y:=	t7xx_pci.o \
 		t7xx_netdev.o \
 		t7xx_port_char.o  \
 		t7xx_port_tty.o \
-		t7xx_tty_ops.o
+		t7xx_tty_ops.o \
+		t7xx_pci_rescan.o

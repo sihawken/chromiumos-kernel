@@ -1,3 +1,4 @@
+
 // SPDX-License-Identifier: GPL-2.0-only
 /*
  * Copyright (c) 2021, MediaTek Inc.
@@ -18,6 +19,7 @@
 #include "t7xx_pcie_mac.h"
 #include "t7xx_port.h"
 #include "t7xx_port_proxy.h"
+#include "t7xx_pci_rescan.h"
 
 #define RGU_RESET_DELAY_US	20
 #define PORT_RESET_DELAY_US	2000
@@ -151,7 +153,7 @@ static int mtk_acpi_reset(struct mtk_pci_dev *mtk_dev, char *fn_name)
 
 int mtk_acpi_fldr_func(struct mtk_pci_dev *mtk_dev)
 {
-	return mtk_acpi_reset(mtk_dev, "._RST");
+	return mtk_acpi_reset(mtk_dev, "_RST");
 }
 
 static void reset_device_via_pmic(struct mtk_pci_dev *mtk_dev)
@@ -176,6 +178,10 @@ static irqreturn_t rgu_isr_thread(int irq, void *data)
 
 	msleep(RGU_RESET_DELAY_US);
 	reset_device_via_pmic(modem->mtk_dev);
+
+	if (!modem->mtk_dev->hp_enable)
+		mtk_queue_rescan_work(mtk_dev->pdev);
+
 	return IRQ_HANDLED;
 }
 
