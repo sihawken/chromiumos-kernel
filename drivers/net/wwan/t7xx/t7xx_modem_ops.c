@@ -231,6 +231,7 @@ static void md_exception(struct mtk_modem *md, enum hif_ex_stage stage)
 	}
 
 	cldma_exception(ID_CLDMA1, stage);
+	cldma_exception(ID_CLDMA0, stage);
 
 	if (stage == HIF_EX_INIT)
 		mhccif_h2d_swint_trigger(mtk_dev, H2D_CH_EXCEPTION_ACK);

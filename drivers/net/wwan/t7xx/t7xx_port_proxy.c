@@ -85,6 +85,8 @@ static struct t7xx_port md_ccci_ports[] = {
 	 0, &ctl_port_ops, 0xff, "ccci_ctrl",},
     	{0xFFFF, 0xFFFF, 0, 0, 0, 0, ID_CLDMA0, PORT_F_RX_CHAR_NODE|PORT_F_RAW_DATA,
 		&char_port_ops, 1, "brom_download",},
+	{0xFFFF, 0xFFFF, 1, 1, 1, 1, ID_CLDMA0, PORT_F_RX_CHAR_NODE|PORT_F_RAW_DATA,
+                &char_port_ops, 21, "ttyDUMP",},/*Dump Port for Exception Flow*/
 	{CCCI_SAP_CONTROL_TX, CCCI_SAP_CONTROL_RX, 0, 0, 0, 0, ID_CLDMA0, 0,
                 &ctl_port_ops, 0xFF, "ccci_sap_ctrl",},
 };

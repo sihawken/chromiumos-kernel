@@ -352,6 +352,7 @@ static inline void brom_stage_event_handling(struct ccci_fsm_ctl *ctl,
 		start_brom_event_start_timer(ctl);
 		break;
 	case BROM_EVENT_RESET:
+		dev_info(dev, "BROM event reset received !\n");
 		if (unlikely(!ctl->md)) {
 			pr_err("ccci_modem is null");
 			return;
@@ -363,6 +364,43 @@ static inline void brom_stage_event_handling(struct ccci_fsm_ctl *ctl,
 		dev_err(dev, "Brom Event region content error\n");
 		break;
 	}
+}
+
+static inline void lk_stage_event_handling(struct ccci_fsm_ctl *ctl,
+        unsigned int dummy_reg)
+{
+        unsigned char lk_event;
+        struct t7xx_port *pd_port;
+        struct mtk_modem *md;
+
+        /*get lk event id*/
+        lk_event = (dummy_reg & LK_EVENT_MASK)>>8;
+        switch (lk_event) {
+        case LK_EVENT_NORMAL:
+                pr_info("Device enter next stage from LK stage/n");
+                break;
+        case LK_EVENT_CREATE_PD_PORT:
+                md = ctl->md;
+                //dump_status_before_mrdump(md->mtk_dev);
+                cldma_hif_hw_init(ID_CLDMA0);
+                cldma_stop(ID_CLDMA0);
+		cldma_switch_cfg(ID_CLDMA0, HIF_CFG2);
+                //switch_port_cfg(ctl->md_id, PORT_CFG1);
+		pr_info("creating the ttyDUMP port.. \n");
+                pd_port = port_get_by_name("ttyDUMP");
+                if (pd_port != NULL)
+                        pd_port->ops->enable_chl(pd_port);
+                else
+                        pr_err("can't find PD port/n");
+                cldma_start(ID_CLDMA0);
+                break;
+        case LK_EVENT_RESET:
+                /*send r&r event to r&r thread*/
+                break;
+        default:
+                pr_err("Brom Event region content error\n");
+                break;
+        }
 }
 
 static void fsm_stopped_handler(struct ccci_fsm_ctl *ctl)
@@ -513,6 +551,11 @@ static void fsm_routine_start(struct ccci_fsm_ctl *ctl, struct ccci_fsm_command 
                         brom_stage_event_handling(ctl,
                                 dev_status);
 			break;
+		case LK_STAGE:
+                        da_down_stage_flag = false;
+                        stop_brom_event_start_timer(ctl);
+                        lk_stage_event_handling(ctl, dev_status);
+                        break;
 		case LINUX_STAGE:
 			da_down_stage_flag = false;
 			stop_brom_event_start_timer(ctl);
@@ -723,7 +766,7 @@ void ccci_fsm_recv_md_interrupt(enum md_irq_type type)
 		atomic_set(&ctl->exp_flg, 1);
 		wake_up(&ctl->async_hk_wq);
 		fsm_append_command(ctl, CCCI_COMMAND_EXCEPTION,
-				   FIELD_PREP(FSM_EX_REASON, EXCEPTION_EE));
+				   FIELD_PREP(FSM_EX_REASON, EXCEPTION_EVENT));
 	}
 }
 
