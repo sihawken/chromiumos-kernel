@@ -290,7 +290,7 @@
 	vddpe-3v3-supply = <&nvme_3v3_regulator>;
 
 	pinctrl-names = "default";
-	pinctrl-0 = <&pcie1_reset_n>, <&pcie1_wake_n>;
+	pinctrl-0 = <&pcie1_default_state>;
 };
 
 &pcie1_phy {
@@ -298,6 +298,25 @@
 
 	vdda-phy-supply = <&vreg_l10c_0p8>;
 	vdda-pll-supply = <&vreg_l6b_1p2>;
+};
+
+&pcie1_default_state {
+	reset-n {
+		pins = "gpio2";
+		function = "gpio";
+
+		drive-strength = <16>;
+		output-low;
+		bias-disable;
+	};
+
+	wake-n {
+		pins = "gpio3";
+		function = "gpio";
+
+		drive-strength = <2>;
+		bias-pull-up;
+	};
 };
 
 &pmk8350_vadc {
@@ -563,23 +582,6 @@
 
 	nvme_pwren: nvme-pwren {
 		function = "gpio";
-	};
-
-	pcie1_reset_n: pcie1-reset-n {
-		pins = "gpio2";
-		function = "gpio";
-
-		drive-strength = <16>;
-		output-low;
-		bias-disable;
-	};
-
-	pcie1_wake_n: pcie1-wake-n {
-		pins = "gpio3";
-		function = "gpio";
-
-		drive-strength = <2>;
-		bias-pull-up;
 	};
 
 	qup_uart7_sleep_cts: qup-uart7-sleep-cts {
