@@ -12,7 +12,6 @@
 
 #include <linux/gpio/consumer.h>
 #include <linux/regulator/consumer.h>
-#include <linux/firmware.h>
 #include <sound/core.h>
 #include <sound/cs35l41.h>
 
