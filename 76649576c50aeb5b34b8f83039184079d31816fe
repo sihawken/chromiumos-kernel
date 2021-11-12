@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ecf1b95_62396c7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477752
+      },
+      "writtenOn": "2021-11-12T08:18:56Z",
+      "side": 1,
+      "message": "This is dts only version of crrev/c/3274676, pending on the final patch",
+      "revId": "76649576c50aeb5b34b8f83039184079d31816fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
