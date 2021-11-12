@@ -34,6 +34,7 @@
 #include "hci_debugfs.h"
 #include "a2mp.h"
 #include "amp.h"
+#include "aosp.h"
 #include "smp.h"
 #include "msft.h"
 
@@ -5159,6 +5160,32 @@ static void hci_disconn_phylink_complete_evt(struct hci_dev *hdev,
 }
 #endif
 
+#define QUALITY_SPEC_NA			0x0
+#define QUALITY_SPEC_INTEL_TELEMETRY	0x1
+#define QUALITY_SPEC_AOSP_BQR		0x2
+
+static bool quality_report_evt(struct hci_dev *hdev, struct sk_buff *skb)
+{
+	u8 quality_spec;
+
+	if (aosp_has_quality_report(hdev)) {
+		if (!aosp_is_quality_report_evt(skb))
+			return false;
+
+		quality_spec = QUALITY_SPEC_AOSP_BQR;
+
+		if (!aosp_quality_report_data(skb))
+			return false;
+
+	} else {
+		return false;
+	}
+
+	mgmt_quality_report(hdev, skb, quality_spec);
+
+	return true;
+}
+
 static void le_conn_update_addr(struct hci_conn *conn, bdaddr_t *bdaddr,
 				u8 bdaddr_type, bdaddr_t *local_rpa)
 {
@@ -6451,7 +6478,9 @@ void hci_event_packet(struct hci_dev *hdev, struct sk_buff *skb)
 		break;
 
 	case HCI_EV_VENDOR:
-		msft_vendor_evt(hdev, skb);
+		/* Check supported vendor specificiations. */
+		if (!quality_report_evt(hdev, skb))
+			msft_vendor_evt(hdev, skb);
 		break;
 
 	default:
