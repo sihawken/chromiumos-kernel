@@ -1086,22 +1086,6 @@ void mdp_comp_clock_off(struct device *dev, struct mdp_comp *comp)
 		pm_runtime_put(comp->comp_dev);
 }
 
-void mdp_comp_clocks_on(struct device *dev, struct mdp_comp *comps, int num)
-{
-	int i;
-
-	for (i = 0; i < num; i++)
-		mdp_comp_clock_on(dev, &comps[i]);
-}
-
-void mdp_comp_clocks_off(struct device *dev, struct mdp_comp *comps, int num)
-{
-	int i;
-
-	for (i = 0; i < num; i++)
-		mdp_comp_clock_off(dev, &comps[i]);
-}
-
 static int mdp_get_subsys_id(struct device *dev, struct device_node *node,
 			     struct mdp_comp *comp)
 {
@@ -1306,6 +1290,7 @@ void mdp_component_deinit(struct mdp_dev *mdp)
 	mdp_comp_deinit(&mdp->mm_mutex);
 	for (i = 0; i < ARRAY_SIZE(mdp->comp); i++) {
 		if (mdp->comp[i]) {
+			pm_runtime_disable(mdp->comp[i]->comp_dev);
 			mdp_comp_deinit(mdp->comp[i]);
 			kfree(mdp->comp[i]);
 		}

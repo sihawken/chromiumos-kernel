@@ -92,6 +92,28 @@ void mdp_vpu_put_locked(struct mdp_dev *mdp)
 	}
 }
 
+void mdp_comp_clocks_on(struct mdp_dev *mdp)
+{
+	int i;
+
+	for (i = 0; i < MDP_MAX_COMP_COUNT; i++)
+		if (mdp->comp[i] && mdp->comp[i]->occupied) {
+			printk("moudy debug clock on %d\n", i);
+			mdp_comp_clock_on(&mdp->pdev->dev, mdp->comp[i]);
+		}
+}
+
+void mdp_comp_clocks_off(struct mdp_dev *mdp)
+{
+	int i;
+
+	for (i = 0; i < MDP_MAX_COMP_COUNT; i++)
+		if (mdp->comp[i] && mdp->comp[i]->occupied) {
+			printk("moudy debug clock off %d\n", i);
+			mdp_comp_clock_off(&mdp->pdev->dev, mdp->comp[i]);
+		}
+}
+
 static int mdp_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -165,6 +187,7 @@ static int mdp_probe(struct platform_device *pdev)
 		goto err_unregister_device;
 	}
 
+//	pm_runtime_enable(dev);
 	dev_dbg(dev, "mdp-%d registered successfully\n", pdev->id);
 	return 0;
 
@@ -231,6 +254,8 @@ static int __maybe_unused mdp_suspend(struct device *dev)
 		}
 	}
 
+	mdp_comp_clocks_off(mdp);
+
 	return 0;
 }
 
@@ -240,11 +265,14 @@ static int __maybe_unused mdp_resume(struct device *dev)
 
 	atomic_set(&mdp->suspended, 0);
 
+	mdp_comp_clocks_on(mdp);
+
 	return 0;
 }
 
 static const struct dev_pm_ops mdp_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS(mdp_suspend, mdp_resume)
+	SET_RUNTIME_PM_OPS(mdp_suspend, mdp_resume, NULL)
 };
 
 static struct platform_driver mdp_driver = {
