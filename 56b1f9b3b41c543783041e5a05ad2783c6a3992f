@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63403568_4c6efbae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2021-11-15T18:07:05Z",
+      "side": 1,
+      "message": "Hi Curtis, Ben,\n\nThis has been to prove to help improve PC state and helps for power. Its already got merged in ADL/5.10 kernel and got tested in last few test cycles: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3106352.\n\nCan you please help review \u0026 merge?",
+      "revId": "56b1f9b3b41c543783041e5a05ad2783c6a3992f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
