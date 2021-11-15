@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "09e96447_08e3fd5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2021-11-15T22:22:32Z",
+      "side": 1,
+      "message": "Hi Curtis,\nYes, it is related to power and performance. There is no specific bug reported in TGL products. During PnP evaluations, this came up and fed to ADL kernel, so putting in TGL too as PnP team actively testing with TGL systems.\n\nCan I add ADL bug to this or do we need a new partner bug for this to merge ? Please suggest.",
+      "parentUuid": "4615a5d1_ce8a6ca1",
+      "revId": "56b1f9b3b41c543783041e5a05ad2783c6a3992f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "63403568_4c6efbae",
