@@ -23,6 +23,11 @@
 #define IMG_IPI_FRAME   3
 #define IMG_IPI_DEBUG   4
 
+struct img_timeval {
+	int32_t	tv_sec;
+	int32_t	tv_usec;
+} __attribute__ ((__packed__));
+
 struct img_addr {
 	u64 va; /* Used for Linux OS access */
 	u32 pa; /* Used for CM4 access */
@@ -95,7 +100,7 @@ struct img_output {
 struct img_ipi_frameparam {
 	u32 index;
 	u32 frame_no;
-	u64 timestamp;
+	struct img_timeval timestamp;
 	u8 type; /* enum mdp_stream_type */
 	u8 state;
 	u8 num_inputs;
@@ -103,7 +108,7 @@ struct img_ipi_frameparam {
 	u64 drv_data;
 	struct img_input inputs[IMG_MAX_HW_INPUTS];
 	struct img_output outputs[IMG_MAX_HW_OUTPUTS];
-	struct tuning_addr tuning_data;
+	struct img_addr tuning_data;
 	struct img_addr subfrm_data;
 	struct img_sw_addr config_data;
 	struct img_sw_addr self_data;
