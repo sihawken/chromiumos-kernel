@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22958155_ecb7c51a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 62
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-11-15T06:16:26Z",
+      "side": 1,
+      "message": "\u003e\u003e\u003e\u003e\u003e\u003e\u003e Issue 1\n\nYour commit message is missing the patchwork URL. It should be in the\nform:\n    (am from https://patchwork.project.org/.../)",
+      "revId": "ea62b5ed3ecde0f1518a8ca5b36090720ff6f3f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
