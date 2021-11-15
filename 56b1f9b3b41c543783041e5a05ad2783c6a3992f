@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4615a5d1_ce8a6ca1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-11-15T18:22:05Z",
+      "side": 1,
+      "message": "i am assuming this is related to a hotword or power bug, please associate it",
+      "revId": "56b1f9b3b41c543783041e5a05ad2783c6a3992f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "63403568_4c6efbae",
