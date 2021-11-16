@@ -11,6 +11,7 @@
 #include <linux/skbuff.h>
 #include <linux/spinlock.h>
 #include <linux/string.h>
+#include <linux/wwan.h>
 
 #include "t7xx_hif_cldma.h"
 #include "t7xx_modem_ops.h"
@@ -768,13 +769,33 @@ err_netlink:
 	return ret;
 }
 
+int port_ee_disable_wwan(void)
+{
+	struct t7xx_port *port;
+	int i;
+
+	if (!port_prox) {
+		pr_notice("port_status notify: proxy not initiated\n");
+		return -EFAULT;
+	}
+
+	/* port uninit */
+	for (i = 0; i < port_prox->port_number; i++) {
+		port = port_prox->ports + i;
+		if (port && port->mtk_wwan_port)
+			wwan_port_txoff(port->mtk_wwan_port);
+	}
+
+	return 0;
+}
+
 void port_proxy_uninit(void)
 {
 	struct t7xx_port *port;
 	int i;
 
 	for_each_proxy_port(i, port, port_prox)
-		if (port->ops->uninit)
+		if (port && port->ops && port->ops->uninit)
 			port->ops->uninit(port);
 
 	unregister_chrdev_region(MKDEV(port_prox->major, port_prox->minor_base),

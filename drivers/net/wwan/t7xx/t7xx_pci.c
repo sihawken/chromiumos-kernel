@@ -1,3 +1,4 @@
+
 // SPDX-License-Identifier: GPL-2.0-only
 /*
  * Copyright (c) 2021, MediaTek Inc.
@@ -21,6 +22,7 @@
 #include "t7xx_pcie_mac.h"
 #include "t7xx_reg.h"
 #include "t7xx_skb_util.h"
+#include "t7xx_pci_rescan.h"
 
 #define	PCI_IREG_BASE			0
 #define	PCI_EREG_BASE			2
@@ -695,6 +697,9 @@ static int mtk_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 		}
 	}
 
+	pdev->current_state = PCI_D0;
+	mtk_dev->pdev = pdev;
+
 	IREG_BASE(mtk_dev) = pcim_iomap_table(pdev)[PCI_IREG_BASE];
 	mtk_dev->base_addr.pcie_ext_reg_base = pcim_iomap_table(pdev)[PCI_EREG_BASE];
 
@@ -719,9 +724,12 @@ static int mtk_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	if (ret)
 		goto err;
 
+	mtk_rescan_done();
 	mtk_pcie_mac_set_int(mtk_dev, MHCCIF_INT);
 	mtk_pcie_mac_interrupts_en(mtk_dev);
 	pci_set_master(pdev);
+	if (!mtk_dev->hp_enable)
+		pci_ignore_hotplug(pdev);
 
 	return 0;
 
@@ -766,6 +774,16 @@ static struct pci_driver mtk_pci_driver = {
 
 static int __init mtk_pci_init(void)
 {
+	int ret;
+
+	mtk_pci_dev_rescan();
+
+	ret = mtk_rescan_init();
+	if (ret) {
+		pr_err("Failed to init mtk rescan work\n");
+		return ret;
+	}
+
 	return pci_register_driver(&mtk_pci_driver);
 }
 module_init(mtk_pci_init);
@@ -773,6 +791,7 @@ module_init(mtk_pci_init);
 static void __exit mtk_pci_cleanup(void)
 {
 	pci_unregister_driver(&mtk_pci_driver);
+	mtk_rescan_deinit();
 }
 module_exit(mtk_pci_cleanup);
 

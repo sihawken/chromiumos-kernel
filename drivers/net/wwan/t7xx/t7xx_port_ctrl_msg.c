@@ -63,6 +63,11 @@ static void control_msg_handler(struct t7xx_port *port, struct sk_buff *skb)
 	struct ccci_fsm_ctl *ctl;
 	int ret = 0;
 
+	if (!skb) {
+		pr_err("No SKB to read");
+		return;
+	}
+
 	skb_pull(skb, sizeof(struct ccci_header));
 	ctrl_msg_h = (struct ctrl_msg_header *)skb->data;
 	ctl = fsm_get_entry();

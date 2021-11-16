@@ -90,5 +90,6 @@ void port_proxy_uninit(void);
 int port_proxy_init(struct mtk_modem *md);
 void port_proxy_md_status_notify(unsigned int state);
 struct t7xx_port *port_proxy_get_port(int major, int minor);
+int port_ee_disable_wwan(void);
 
 #endif /* __T7XX_PORT_PROXY_H__ */

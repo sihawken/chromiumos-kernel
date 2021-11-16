@@ -528,6 +528,12 @@ void ccmni_exit(struct mtk_pci_dev *mtk_dev)
 	struct ccmni_ctl_block *ctlb;
 
 	ctlb = mtk_dev->ccmni_ctlb;
+
+	if (!mtk_dev) {
+		pr_err("The mtk_dev is NULL err\n");
+		return;
+	}
+
 	/* unregister FSM notifier */
 	fsm_notifier_unregister(&ctlb->md_status_notify);
 	wwan_unregister_ops(&ctlb->mtk_dev->pdev->dev);

@@ -72,6 +72,7 @@ struct mtk_pci_dev {
 
 	struct ccmni_ctl_block	*ccmni_ctlb;
 	bool			rgu_pci_irq_en;
+	bool			hp_enable;
 	struct skb_pools	pools;
 };
 

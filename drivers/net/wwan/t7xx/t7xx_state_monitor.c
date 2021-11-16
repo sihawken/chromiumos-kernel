@@ -19,6 +19,7 @@
 #include "t7xx_pcie_mac.h"
 #include "t7xx_port.h"
 #include "t7xx_port_proxy.h"
+#include "t7xx_pci_rescan.h"
 
 #define FSM_DRM_DISABLE_DELAY_MS 200
 #define FSM_EX_REASON GENMASK(23, 16)
@@ -153,7 +154,7 @@ static void fsm_routine_exception(struct ccci_fsm_ctl *ctl, struct ccci_fsm_comm
 	int cnt;
 
 	dev = &ctl->md->mtk_dev->pdev->dev;
-	dev_err(dev, "exception %d, from %ps\n", reason, __builtin_return_address(0));
+	dev_err(dev, "exception %d, from %ps current state = %d \n", reason, __builtin_return_address(0), ctl->curr_state);
 	/* state sanity check */
 	if (ctl->curr_state != CCCI_FSM_READY && ctl->curr_state != CCCI_FSM_STARTING) {
 		if (cmd)
@@ -171,6 +172,7 @@ static void fsm_routine_exception(struct ccci_fsm_ctl *ctl, struct ccci_fsm_comm
 		break;
 
 	case EXCEPTION_EVENT:
+		port_ee_disable_wwan();
 		fsm_broadcast_state(ctl, MD_STATE_EXCEPTION);
 		mtk_pci_pm_exp_detected(ctl->md->mtk_dev);
 		mtk_md_exception_handshake(ctl->md);
@@ -322,6 +324,7 @@ static inline void brom_stage_event_handling(struct ccci_fsm_ctl *ctl,
 			dl_port->ops->disable_chl(dl_port);
 		else
 			dev_err(dev, "can't found DL port\n");
+		start_brom_event_start_timer(ctl);
 		break;
 	case BROM_EVENT_JUMP_DA:
 		dev_info(dev, "jump DA and wait reset signal\n");
@@ -349,13 +352,18 @@ static inline void brom_stage_event_handling(struct ccci_fsm_ctl *ctl,
 		start_brom_event_start_timer(ctl);
 		break;
 	case BROM_EVENT_RESET:
+		if (unlikely(!ctl->md)) {
+			pr_err("ccci_modem is null");
+			return;
+		}
+ 		host_event_notify(ctl->md, 1);
+		mtk_queue_rescan_work(ctl->md->mtk_dev->pdev);
 		break;
 	default:
 		dev_err(dev, "Brom Event region content error\n");
 		break;
 	}
 }
-
 
 static void fsm_stopped_handler(struct ccci_fsm_ctl *ctl)
 {
