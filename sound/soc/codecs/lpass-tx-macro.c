@@ -1687,7 +1687,7 @@ static int swclk_gate_enable(struct clk_hw *hw)
 	struct tx_macro *tx = to_tx_macro(hw);
 	struct regmap *regmap = tx->regmap;
 
-	clk_prepare_enable(tx->clks[2].clk);
+	clk_prepare_enable(tx->clks[3].clk);
 	tx_macro_mclk_enable(tx, true);
 	if (tx->reset_swr)
 		regmap_update_bits(regmap, CDC_TX_CLK_RST_CTRL_SWR_CONTROL,
@@ -1714,7 +1714,7 @@ static void swclk_gate_disable(struct clk_hw *hw)
 			   CDC_TX_SWR_CLK_EN_MASK, 0x0);
 
 	tx_macro_mclk_enable(tx, false);
-	clk_disable_unprepare(tx->clks[2].clk);
+	clk_disable_unprepare(tx->clks[3].clk);
 }
 
 static int swclk_gate_is_enabled(struct clk_hw *hw)
@@ -1752,7 +1752,7 @@ static struct clk *tx_macro_register_mclk_output(struct tx_macro *tx)
 	struct clk_init_data init;
 	int ret;
 
-	parent_clk_name = __clk_get_name(tx->clks[3].clk);
+	parent_clk_name = __clk_get_name(tx->clks[2].clk);
 
 	init.name = clk_name;
 	init.ops = &swclk_gate_ops;
@@ -1831,7 +1831,7 @@ static int tx_macro_probe(struct platform_device *pdev)
 	tx->dev = dev;
 
 	/* set MCLK and NPL rates */
-	clk_set_rate(tx->clks[2].clk, 2 * MCLK_FREQ);
+	clk_set_rate(tx->clks[2].clk, MCLK_FREQ);
 	clk_set_rate(tx->clks[3].clk, 2 * MCLK_FREQ);
 
 	ret = clk_bulk_prepare_enable(TX_NUM_CLKS_MAX, tx->clks);
@@ -1876,10 +1876,9 @@ static int __maybe_unused tx_macro_runtime_suspend(struct device *dev)
 
 	regcache_cache_only(tx->regmap, true);
 	regcache_mark_dirty(tx->regmap);
-
 	clk_disable_unprepare(tx->clks[2].clk);
 	clk_disable_unprepare(tx->clks[3].clk);
-	clk_disable_unprepare(tx->clks[4].clk);
+	//clk_disable_unprepare(tx->clks[4].clk);
 
 	return 0;
 }
@@ -1890,7 +1889,7 @@ static int __maybe_unused tx_macro_runtime_resume(struct device *dev)
 
 	clk_prepare_enable(tx->clks[2].clk);
 	clk_prepare_enable(tx->clks[3].clk);
-	clk_prepare_enable(tx->clks[4].clk);
+	//clk_prepare_enable(tx->clks[4].clk);
 	regcache_cache_only(tx->regmap, false);
 	regcache_sync(tx->regmap);
 

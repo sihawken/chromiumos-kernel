@@ -764,7 +764,7 @@ static SOC_ENUM_SINGLE_DECL(rx_macro_rx5_enum, SND_SOC_NOPM, 0, rx_macro_mux_tex
 
 static const struct snd_kcontrol_new rx_mix_tx1_mux =
 		SOC_DAPM_ENUM("RX MIX TX1_MUX Mux", rx_mix_tx1_mux_enum);
-static const struct snd_kcontrol_new rx_mix_tx2_mux = 
+static const struct snd_kcontrol_new rx_mix_tx2_mux =
 		SOC_DAPM_ENUM("RX MIX TX2_MUX Mux", rx_mix_tx2_mux_enum);
 static const struct snd_kcontrol_new rx_int0_2_mux =
 		SOC_DAPM_ENUM("rx_int0_2", rx_int0_2_enum);
@@ -3423,7 +3423,7 @@ static int swclk_gate_enable(struct clk_hw *hw)
 {
 	struct rx_macro *rx = to_rx_macro(hw);
 
-	clk_prepare_enable(rx->clks[2].clk);
+	clk_prepare_enable(rx->clks[3].clk);
 	rx_macro_mclk_enable(rx, true);
 	if (rx->reset_swr)
 		regmap_update_bits(rx->regmap, CDC_RX_CLK_RST_CTRL_SWR_CONTROL,
@@ -3445,11 +3445,11 @@ static void swclk_gate_disable(struct clk_hw *hw)
 {
 	struct rx_macro *rx = to_rx_macro(hw);
 
-	regmap_update_bits(rx->regmap, CDC_RX_CLK_RST_CTRL_SWR_CONTROL, 
+	regmap_update_bits(rx->regmap, CDC_RX_CLK_RST_CTRL_SWR_CONTROL,
 			   CDC_RX_SWR_CLK_EN_MASK, 0);
 
 	rx_macro_mclk_enable(rx, false);
-	clk_disable_unprepare(rx->clks[2].clk);
+	clk_disable_unprepare(rx->clks[3].clk);
 }
 
 static int swclk_gate_is_enabled(struct clk_hw *hw)
@@ -3487,7 +3487,7 @@ static struct clk *rx_macro_register_mclk_output(struct rx_macro *rx)
 	struct clk_init_data init;
 	int ret;
 
-	parent_clk_name = __clk_get_name(rx->clks[3].clk);
+	parent_clk_name = __clk_get_name(rx->clks[2].clk);
 
 	init.name = clk_name;
 	init.ops = &swclk_gate_ops;
@@ -3551,7 +3551,7 @@ static int rx_macro_probe(struct platform_device *pdev)
 	rx->dev = dev;
 
 	/* set MCLK and NPL rates */
-	clk_set_rate(rx->clks[2].clk, 2 * MCLK_FREQ);
+	clk_set_rate(rx->clks[2].clk, MCLK_FREQ);
 	clk_set_rate(rx->clks[3].clk, 2 * MCLK_FREQ);
 
 	ret = clk_bulk_prepare_enable(RX_NUM_CLKS_MAX, rx->clks);
@@ -3600,9 +3600,8 @@ static int __maybe_unused rx_macro_runtime_suspend(struct device *dev)
 	regcache_mark_dirty(rx->regmap);
 
 	clk_disable_unprepare(rx->clks[2].clk);
-	pr_err("DEBUG: %s RX NPL disable: %d \n", __func__, __LINE__);
 	clk_disable_unprepare(rx->clks[3].clk);
-	clk_disable_unprepare(rx->clks[4].clk);
+	//clk_disable_unprepare(rx->clks[4].clk);
 
 	return 0;
 }
@@ -3613,7 +3612,7 @@ static int __maybe_unused rx_macro_runtime_resume(struct device *dev)
 
 	clk_prepare_enable(rx->clks[2].clk);
 	clk_prepare_enable(rx->clks[3].clk);
-	clk_prepare_enable(rx->clks[4].clk);
+	//clk_prepare_enable(rx->clks[4].clk);
 	regcache_cache_only(rx->regmap, false);
 	regcache_sync(rx->regmap);
 	return 0;

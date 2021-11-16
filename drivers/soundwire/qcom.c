@@ -545,18 +545,18 @@ static irqreturn_t qcom_swrm_wake_irq_handler(int irq, void *dev_id)
 	 * resume all the slaves which must have potentially generated this
 	 * interrupt, this should also wake the controller at the same time
 	 */
-        list_for_each_entry(slave, &swrm->bus.slaves, node) {
+    list_for_each_entry(slave, &swrm->bus.slaves, node) {
 		ret = pm_runtime_get_sync(&slave->dev);
-	        if (ret < 0 && ret != -EACCES) {
-		        dev_err_ratelimited(swrm->dev,
+		if (ret < 0 && ret != -EACCES) {
+			dev_err_ratelimited(swrm->dev,
 					    "pm_runtime_get_sync failed in %s, ret %d\n",  __func__, ret);
-	                pm_runtime_put_noidle(&slave->dev);
+			pm_runtime_put_noidle(&slave->dev);
 			ret = IRQ_NONE;
 			goto err;
 		}
 	}
 
-        list_for_each_entry(slave, &swrm->bus.slaves, node) {
+    list_for_each_entry(slave, &swrm->bus.slaves, node) {
 		pm_runtime_mark_last_busy(&slave->dev);
 		pm_runtime_put_autosuspend(&slave->dev);
 	}
@@ -1465,7 +1465,6 @@ static int swrm_runtime_resume(struct device *dev)
 
 	if (ctrl->wake_irq > 0) {
 		if (unlikely(!irq_get_irq_data(ctrl->wake_irq))) {
-			pr_err("%s: irq data is NULL\n", __func__);
 			return IRQ_NONE;
 		}
 		if (!irqd_irq_disabled(irq_get_irq_data(ctrl->wake_irq)))
@@ -1502,6 +1501,7 @@ static int swrm_runtime_resume(struct device *dev)
 	if (ret < 0)
 		dev_err(ctrl->dev, "bus failed to exit clock stop %d\n", ret);
 
+	pm_runtime_mark_last_busy(dev);
 	return 0;
 }
 
@@ -1509,7 +1509,7 @@ static int __maybe_unused swrm_runtime_suspend(struct device *dev)
 {
 	struct qcom_swrm_ctrl *ctrl = dev_get_drvdata(dev);
 	int ret;
-
+	dev_err(dev, "DEBUG:  %s[%d]+++++++ \n", __func__, __LINE__);
 	if (!ctrl->clk_stop_bus_reset) {
 		/* Mask bus clash interrupt */
 		ctrl->intr_mask &= ~SWRM_INTERRUPT_STATUS_MASTER_CLASH_DET;
@@ -1536,7 +1536,6 @@ static int __maybe_unused swrm_runtime_suspend(struct device *dev)
 		if (irqd_irq_disabled(irq_get_irq_data(ctrl->wake_irq)))
 			enable_irq(ctrl->wake_irq);
 	}
-
 	return 0;
 }
 
