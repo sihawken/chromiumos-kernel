@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aa28b990_97d463ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2021-11-16T23:01:53Z",
+      "side": 1,
+      "message": "Feedback from upstream:  This has already been fixed as part of https://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/commit/?id\u003d2128939fe2e771645dd88e1938c27fdf96bd1cd0.\n\nI\u0027ll drop this CL and merge committed upstream fix.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "a05561c6cbe5cc8a0b3a31b12eb13d92bfaa025f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "72f112f3_7c6d074c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
