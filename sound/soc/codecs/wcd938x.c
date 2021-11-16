@@ -1152,6 +1152,7 @@ static bool wcd938x_readonly_register(struct device *dev, unsigned int reg)
 	case WCD938X_ANA_MBHC_RESULT_1:
 	case WCD938X_ANA_MBHC_RESULT_2:
 	case WCD938X_ANA_MBHC_RESULT_3:
+	case WCD938X_ANA_MBHC_MECH:
 	case WCD938X_MBHC_MOISTURE_DET_FSM_STATUS:
 	case WCD938X_TX_1_2_SAR2_ERR:
 	case WCD938X_TX_1_2_SAR1_ERR:
@@ -1174,6 +1175,9 @@ static bool wcd938x_readonly_register(struct device *dev, unsigned int reg)
 	case WCD938X_DIGITAL_INTR_STATUS_0:
 	case WCD938X_DIGITAL_INTR_STATUS_1:
 	case WCD938X_DIGITAL_INTR_STATUS_2:
+	case WCD938X_DIGITAL_INTR_CLEAR_0:
+	case WCD938X_DIGITAL_INTR_CLEAR_1:
+	case WCD938X_DIGITAL_INTR_CLEAR_2:
 	case WCD938X_DIGITAL_SWR_HM_TEST_0:
 	case WCD938X_DIGITAL_SWR_HM_TEST_1:
 	case WCD938X_DIGITAL_EFUSE_T_DATA_0:
@@ -1223,6 +1227,9 @@ static bool wcd938x_readable_register(struct device *dev, unsigned int reg)
 {
 	bool ret;
 
+	if(reg <= WCD938X_BASE_ADDRESS)
+		return false;
+
 	ret = wcd938x_readonly_register(dev, reg);
 	if (!ret)
 		return wcd938x_rdwr_register(dev, reg);
@@ -1232,6 +1239,9 @@ static bool wcd938x_readable_register(struct device *dev, unsigned int reg)
 
 static bool wcd938x_writeable_register(struct device *dev, unsigned int reg)
 {
+	if(reg <= WCD938X_BASE_ADDRESS)
+		return false;
+
 	return wcd938x_rdwr_register(dev, reg);
 }
 
@@ -4375,7 +4385,7 @@ static int wcd938x_bind(struct device *dev)
 		return PTR_ERR(wcd938x->regmap);
 	}
 
-	ret = wcd938x_irq_init(wcd938x, dev);
+	ret = wcd938x_irq_init(wcd938x, wcd938x->txdev);
 	if (ret) {
 		dev_err(dev, "%s: IRQ init failed: %d\n", __func__, ret);
 		return ret;
