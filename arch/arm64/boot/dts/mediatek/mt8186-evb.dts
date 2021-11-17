@@ -456,6 +456,10 @@
 	status = "okay";
 };
 
+&mfg0 {
+	domain-supply = <&mt6358_vgpu_reg>;
+};
+
 &mmc0 {
 	status = "okay";
 	pinctrl-names = "default", "state_uhs";
