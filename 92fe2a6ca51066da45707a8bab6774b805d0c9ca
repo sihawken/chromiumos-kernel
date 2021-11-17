@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ca9c91_bd0894fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477752
+      },
+      "writtenOn": "2021-11-17T06:59:40Z",
+      "side": 1,
+      "message": "Please request merge approval on issue.\nPending on merge approval.",
+      "revId": "92fe2a6ca51066da45707a8bab6774b805d0c9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
