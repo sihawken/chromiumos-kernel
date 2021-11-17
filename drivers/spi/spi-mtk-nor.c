@@ -108,6 +108,7 @@ struct mtk_nor {
 	bool wbuf_en;
 	bool has_irq;
 	bool high_dma;
+	bool need_adjust_sf_cnt;
 	struct completion op_done;
 };
 
@@ -554,7 +555,14 @@ static int mtk_nor_spi_mem_prg(struct mtk_nor *sp, const struct spi_mem_op *op)
 	}
 
 	// trigger op
-	writel(prg_len * BITS_PER_BYTE, sp->base + MTK_NOR_REG_PRG_CNT);
+	/****************************************************************************
+	*FOR MT8139/MT8169 sample data delay one clock cycle(in read sr, id ...) so
+	*wen increase one clock count in these operation.
+	*****************************************************************************/
+	if (sp->need_adjust_sf_cnt && rx_len)
+		writel((prg_len * BITS_PER_BYTE) + 1, sp->base + MTK_NOR_REG_PRG_CNT);
+	else
+		writel(prg_len * BITS_PER_BYTE, sp->base + MTK_NOR_REG_PRG_CNT);
 	ret = mtk_nor_cmd_exec(sp, MTK_NOR_CMD_PROGRAM,
 			       prg_len * BITS_PER_BYTE);
 	if (ret)
@@ -644,7 +652,10 @@ static int mtk_nor_transfer_one_message(struct spi_controller *master,
 		trx_len += t->len;
 	}
 
-	writel(trx_len * BITS_PER_BYTE, sp->base + MTK_NOR_REG_PRG_CNT);
+	if (sp->need_adjust_sf_cnt)
+		writel((trx_len * BITS_PER_BYTE) + 1, sp->base + MTK_NOR_REG_PRG_CNT);
+	else
+		writel(trx_len * BITS_PER_BYTE, sp->base + MTK_NOR_REG_PRG_CNT);
 
 	stat = mtk_nor_cmd_exec(sp, MTK_NOR_CMD_PROGRAM,
 				trx_len * BITS_PER_BYTE);
@@ -758,6 +769,7 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	struct clk *spi_clk, *ctlr_clk, *axi_clk;
 	int ret, irq;
 	unsigned long dma_bits;
+	bool need_adjust_sf_cnt;
 
 	base = devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR(base))
@@ -780,6 +792,11 @@ static int mtk_nor_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "failed to set dma mask(%lu)\n", dma_bits);
 		return -EINVAL;
 	}
+
+	if (of_property_read_bool(pdev->dev.of_node, "need_adjust_sf_cnt"))
+		need_adjust_sf_cnt = true;
+	else
+		need_adjust_sf_cnt = false;
 
 	ctlr = devm_spi_alloc_master(&pdev->dev, sizeof(*sp));
 	if (!ctlr) {
@@ -809,6 +826,7 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	sp->ctlr_clk = ctlr_clk;
 	sp->axi_clk = axi_clk;
 	sp->high_dma = (dma_bits > 32);
+	sp->need_adjust_sf_cnt = need_adjust_sf_cnt;
 	sp->buffer = dmam_alloc_coherent(&pdev->dev,
 				MTK_NOR_BOUNCE_BUF_SIZE + MTK_NOR_DMA_ALIGN,
 				&sp->buffer_dma, GFP_KERNEL);
