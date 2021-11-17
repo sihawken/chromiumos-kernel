@@ -1237,6 +1237,8 @@ config ACPI_CHROMEOS
 	bool "ChromeOS specific ACPI extensions"
 	depends on ACPI
 	depends on CHROME_PLATFORMS
+	depends on DRM
+	select DRM_PRIVACY_SCREEN
 	select NVRAM
 	select CHROMEOS
 	help
