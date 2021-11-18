@@ -16,6 +16,24 @@
       "message": "This patch is completely wrong. First, g_edid_break is u8 and thus never \u003c 0.\nSecond, the condition is not an error check but a check if the returned value is \u003e 0, and the break is not an error break but a break out of the switch statement, to continue with the outer loop. This patch introduces a bug unstead of fixing one (because it now continues with the memcpy() even after g_edid_break returned a value \u003e 0, which it shouldn\u0027t).\n",
       "revId": "7e66bfb31b69ff083ddad09f7ea332d559d3aa87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95fcf637_04b90fff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-11-18T19:32:58Z",
+      "side": 1,
+      "message": "Thanks for checking the issue.\nv2: https://lore.kernel.org/lkml/20211118193002.407168-1-hsinyi@chromium.org/T/#u\nand explanation in v1: https://lore.kernel.org/lkml/CAJMQK-iZ5dc0ghYZ_0F3N2QQ3cfsvOdUMg6q0WsaDTMUQvXtdg@mail.gmail.com/",
+      "parentUuid": "e87910ae_4e532ec5",
+      "revId": "7e66bfb31b69ff083ddad09f7ea332d559d3aa87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
