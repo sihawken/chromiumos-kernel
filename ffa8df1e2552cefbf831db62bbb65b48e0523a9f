@@ -16,6 +16,24 @@
       "message": "Do we have the patch that enables AOSP on MTK?",
       "revId": "ffa8df1e2552cefbf831db62bbb65b48e0523a9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c0a10a_c13a864e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-11-18T02:07:23Z",
+      "side": 1,
+      "message": "Mediatek is upstreaming their patch to enable AOSP on their own, and will cherry-pick it back as a CHROMIUM patch later. Thanks.",
+      "parentUuid": "05c97037_9a76dc55",
+      "revId": "ffa8df1e2552cefbf831db62bbb65b48e0523a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
