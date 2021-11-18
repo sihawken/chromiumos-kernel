@@ -16,6 +16,24 @@
       "message": "Please request merge approval on issue.\nPending on merge approval.",
       "revId": "92fe2a6ca51066da45707a8bab6774b805d0c9ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a79e23f_a799762d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1424732
+      },
+      "writtenOn": "2021-11-18T07:49:38Z",
+      "side": 1,
+      "message": "we got the merged approval for R96",
+      "parentUuid": "e1ca9c91_bd0894fe",
+      "revId": "92fe2a6ca51066da45707a8bab6774b805d0c9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
