@@ -34,6 +34,24 @@
       "parentUuid": "e87910ae_4e532ec5",
       "revId": "7e66bfb31b69ff083ddad09f7ea332d559d3aa87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e5f949_0ce39e96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-11-18T23:57:04Z",
+      "side": 1,
+      "message": "I suspect the code (including v2 of your patch) only works accidentally because the error condition was really ignored. Errors from segments_edid_read() are still ignored, and g_edid_break is probably never 1 in the real world. I guess it is mostly a don\u0027t care, but it would really make sense for someone who knows the chip has a closer look.",
+      "parentUuid": "95fcf637_04b90fff",
+      "revId": "7e66bfb31b69ff083ddad09f7ea332d559d3aa87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
