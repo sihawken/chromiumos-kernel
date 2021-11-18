@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e88f6554_35c7086b",
+        "filename": "drivers/iommu/dma-iommu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-11-18T06:02:57Z",
+      "side": 1,
+      "message": "A side note: ditto, original code is differ here, but we are OK.",
+      "range": {
+        "startLine": 815,
+        "startChar": 0,
+        "endLine": 846,
+        "endChar": 1
+      },
+      "revId": "29fcfb696fca117bc13184910d7dad15f33382ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
