@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e87910ae_4e532ec5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-11-18T16:26:01Z",
+      "side": 1,
+      "message": "This patch is completely wrong. First, g_edid_break is u8 and thus never \u003c 0.\nSecond, the condition is not an error check but a check if the returned value is \u003e 0, and the break is not an error break but a break out of the switch statement, to continue with the outer loop. This patch introduces a bug unstead of fixing one (because it now continues with the memcpy() even after g_edid_break returned a value \u003e 0, which it shouldn\u0027t).\n",
+      "revId": "7e66bfb31b69ff083ddad09f7ea332d559d3aa87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
