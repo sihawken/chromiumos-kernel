@@ -549,6 +549,15 @@ static const struct tpm_class_ops cr50_i2c = {
 	.req_canceled = &cr50_i2c_req_canceled,
 };
 
+static bool always_shutdown_on_suspend(struct device *dev)
+{
+	u8 val = 0;
+#ifdef CONFIG_ACPI
+	device_property_read_u8(dev, "always-shutdown-on-suspend", &val);
+#endif
+	return val;
+}
+
 static int cr50_i2c_init(struct i2c_client *client)
 {
 	struct device *dev = &client->dev;
@@ -569,6 +578,8 @@ static int cr50_i2c_init(struct i2c_client *client)
 	/* cr50 is a TPM 2.0 chip */
 	chip->flags |= TPM_CHIP_FLAG_TPM2;
 	chip->flags |= TPM_CHIP_FLAG_FIRMWARE_POWER_MANAGED;
+	if (always_shutdown_on_suspend(dev))
+		chip->flags |= TPM_CHIP_FLAG_ALWAYS_SHUTDOWN_ON_SUSPEND;
 
 	/* Default timeouts */
 	chip->timeout_a = msecs_to_jiffies(TIS_SHORT_TIMEOUT);

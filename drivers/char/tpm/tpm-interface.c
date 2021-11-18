@@ -403,7 +403,8 @@ int tpm_pm_suspend(struct device *dev)
 		goto suspended;
 
 	if ((chip->flags & TPM_CHIP_FLAG_FIRMWARE_POWER_MANAGED) &&
-	    !pm_suspend_via_firmware())
+	    !pm_suspend_via_firmware() &&
+	    !(chip->flags & TPM_CHIP_FLAG_ALWAYS_SHUTDOWN_ON_SUSPEND))
 		goto suspended;
 
 	if (!tpm_chip_start(chip)) {
