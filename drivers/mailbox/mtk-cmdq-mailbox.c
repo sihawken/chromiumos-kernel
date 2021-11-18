@@ -16,6 +16,8 @@
 #include <linux/mailbox_controller.h>
 #include <linux/mailbox/mtk-cmdq-mailbox.h>
 #include <linux/of_device.h>
+#include <linux/of_address.h>
+#include <linux/ktime.h>
 
 #define CMDQ_OP_CODE_MASK		(0xff << CMDQ_OP_CODE_SHIFT)
 #define CMDQ_NUM_CMD(t)			(t->cmd_buf_size / CMDQ_INST_SIZE)
@@ -54,6 +56,7 @@
 
 #define CMDQ_JUMP_BY_OFFSET		0x10000000
 #define CMDQ_JUMP_BY_PA			0x10000001
+#define CMDQ_GET_TIME_US	(ktime_to_ns(ktime_get())/1000)
 
 /*
  * instruction time-out
@@ -69,6 +72,7 @@ struct cmdq_thread {
 	void __iomem		*base;
 	struct list_head	task_busy_list;
 	u32			priority;
+	u32			idx;
 };
 
 struct cmdq_task {
@@ -87,6 +91,7 @@ struct cmdq {
 	u32			irq_mask;
 	struct cmdq_thread	*thread;
 	struct clk_bulk_data	clocks[CMDQ_GCE_NUM_MAX];
+	void __iomem		*infra_base;
 	bool			suspended;
 	u8			shift_pa;
 	bool			control_by_sw;
@@ -330,6 +335,19 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 	if (list_empty(&thread->task_busy_list)) {
 		WARN_ON(clk_bulk_enable(cmdq->gce_num, cmdq->clocks));
 
+		/* Confirm with GCE HW designer... */
+		if (task->thread->idx == 1) {
+			udelay(3);
+		}
+
+		/*if (thread->idx == 1 && cmdq->infra_base) {
+			//pr_info("froce enable clk");
+			u32 mask = BIT(8)|BIT(9);
+			u32 tmp = readl(cmdq->infra_base + 0x90);
+			tmp = (tmp & ~mask) | (0 & mask);
+			writel(tmp, cmdq->infra_base + 0x90);
+		}*/
+
 		/*
 		 * The thread reset will clear thread related register to 0,
 		 * including pc, end, priority, irq, suspend and enable. Thus
@@ -337,6 +355,18 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 		 * thread and make it running.
 		 */
 		WARN_ON(cmdq_thread_reset(cmdq, thread) < 0);
+
+		/*if (task->thread->idx == 1) {
+			int i = 0;
+			u32 cmd_cnt = task->pkt->cmd_buf_size / CMDQ_INST_SIZE;;
+
+			pr_info("cmd_cnt=%d\n", cmd_cnt);
+
+			for (i = 0; i < task->pkt->cmd_buf_size; i+=CMDQ_INST_SIZE) {
+				pr_info("cmd_buf[%d]=0x%08x %08x,", (i/CMDQ_INST_SIZE),
+					readl(task->pkt->va_base+i+4), readl(task->pkt->va_base+i));
+			}
+		}*/
 
 		writel(task->pa_base >> cmdq->shift_pa,
 		       thread->base + CMDQ_THR_CURR_ADDR);
@@ -529,6 +559,11 @@ static int cmdq_remove(struct platform_device *pdev)
 	return 0;
 }
 
+static const struct of_device_id infra_of_ids[] = {
+	{.compatible = "mediatek,mt8195-infracfg_ao"},
+	{}
+};
+
 static int cmdq_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -599,6 +634,29 @@ static int cmdq_probe(struct platform_device *pdev)
 		}
 	}
 
+	pr_info("start find infracfg_ao\n");
+
+	for_each_child_of_node(phandle->parent, node) {
+		struct platform_device *pinfra_dev;
+		const struct of_device_id *of_id;
+
+		of_id = of_match_node(infra_of_ids, node);
+		if (!of_id)
+			continue;
+
+		pinfra_dev = of_find_device_by_node(node);
+		if (!pinfra_dev)
+			continue;
+
+		pr_info("find infracfg_ao!!!\n");
+
+		cmdq->infra_base = of_iomap(node, 0);
+		if (IS_ERR(cmdq->infra_base)) {
+			pr_info("failed to ioremap infra_base\n");
+		}
+		break;
+	}
+
 	cmdq->mbox.dev = dev;
 	cmdq->mbox.chans = devm_kcalloc(dev, cmdq->thread_nr,
 					sizeof(*cmdq->mbox.chans), GFP_KERNEL);
@@ -619,6 +677,7 @@ static int cmdq_probe(struct platform_device *pdev)
 		return -ENOMEM;
 
 	for (i = 0; i < cmdq->thread_nr; i++) {
+		cmdq->thread[i].idx = i;
 		cmdq->thread[i].base = cmdq->base + CMDQ_THR_BASE +
 				CMDQ_THR_SIZE * i;
 		INIT_LIST_HEAD(&cmdq->thread[i].task_busy_list);

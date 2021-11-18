@@ -566,6 +566,18 @@ static void mtk_drm_crtc_update_config(struct mtk_drm_crtc *mtk_crtc,
 	}
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	if (mtk_crtc->cmdq_client.chan) {
+		/*if (drm_crtc_index(&mtk_crtc->base) == 1) {
+			pr_info("cmdq_vblank_cnt=%d, pending_planes=%d, pending_async_planes=%d", mtk_crtc->cmdq_vblank_cnt,
+				mtk_crtc->pending_planes, mtk_crtc->pending_async_planes);
+
+			if (mtk_crtc->cmdq_vblank_cnt >= 0) {
+				// do nothing
+			} else {
+				mbox_flush(mtk_crtc->cmdq_client.chan, 2000);
+			}
+		} else {
+			mbox_flush(mtk_crtc->cmdq_client.chan, 2000);
+		}*/
 		mbox_flush(mtk_crtc->cmdq_client.chan, 2000);
 		cmdq_handle->cmd_buf_size = 0;
 		cmdq_pkt_clear_event(cmdq_handle, mtk_crtc->cmdq_event);
@@ -602,7 +614,7 @@ static void mtk_crtc_ddp_irq(void *data)
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	if (!priv->data->shadow_register && !mtk_crtc->cmdq_client.chan)
 		mtk_crtc_ddp_config(crtc, NULL);
-	else if (--mtk_crtc->cmdq_vblank_cnt == 0)
+	else if (mtk_crtc->cmdq_vblank_cnt > 0 && --mtk_crtc->cmdq_vblank_cnt == 0)
 		DRM_ERROR("mtk_crtc %d CMDQ execute command timeout!\n",
 			  drm_crtc_index(&mtk_crtc->base));
 #else
