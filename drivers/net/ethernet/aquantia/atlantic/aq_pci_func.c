@@ -82,6 +82,14 @@ static int aq_pci_probe_get_hw_by_id(struct pci_dev *pdev,
 	if (pdev->vendor != PCI_VENDOR_ID_AQUANTIA)
 		return -EINVAL;
 
+	/* b/190008710
+	 * ChromeOS security team ran fuzz testing against B0 version
+	 * of the HW and not any other versions. If other versions need
+	 * to be supported by ChromeOS, they need to go through fuzz testing.
+	 */
+	if (pdev->revision != AQ_HWREV_2)
+		return -EINVAL;
+
 	for (i = 0; i < ARRAY_SIZE(hw_atl_boards); i++) {
 		if (hw_atl_boards[i].devid == pdev->device &&
 		    (hw_atl_boards[i].revision == AQ_HWREV_ANY ||
@@ -378,4 +386,3 @@ void aq_pci_func_unregister_driver(void)
 {
 	pci_unregister_driver(&aq_pci_ops);
 }
-
