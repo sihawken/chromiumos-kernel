@@ -70,6 +70,24 @@
       "parentUuid": "09e5f949_0ce39e96",
       "revId": "7e66bfb31b69ff083ddad09f7ea332d559d3aa87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4374cf1f_4a2801c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-11-19T09:22:37Z",
+      "side": 1,
+      "message": "The error handle for segments_edid_read() is in a23e0a2a222a56fbd001a37c19b16efdf97ae017 (\"drm/bridge: anx7625: Propagate errors from sp_tx_edid_read()\")",
+      "parentUuid": "d82b1180_73629090",
+      "revId": "7e66bfb31b69ff083ddad09f7ea332d559d3aa87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
