@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7331041f_a9519ba6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 250
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-11-22T07:31:02Z",
+      "side": 1,
+      "message": "Please justify the CL.\n\nThe commit title looks like adding log??",
+      "revId": "ae88af31fecc1e92cc5c5ac8458cb488d30abd1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
