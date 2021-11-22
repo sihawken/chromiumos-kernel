@@ -5757,6 +5757,7 @@ static void apex_pci_fixup_class(struct pci_dev *pdev)
 DECLARE_PCI_FIXUP_CLASS_HEADER(0x1ac1, 0x089a,
 			       PCI_CLASS_NOT_DEFINED, 8, apex_pci_fixup_class);
 
+<<<<<<< HEAD   (f82173 FROMGIT: drm/mediatek: Clear pending flag when cmdq packet i)
 static void chromeos_internal_but_untrusted_device(struct pci_dev *pdev)
 {
 	if (dmi_match(DMI_SYS_VENDOR, "Google")) {
@@ -5767,3 +5768,10 @@ static void chromeos_internal_but_untrusted_device(struct pci_dev *pdev)
 /* 5G Modem on x86 systems (Brya onwards) */
 DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_MEDIATEK, 0x4d75,
 			chromeos_internal_but_untrusted_device);
+=======
+static void nvidia_ion_ahci_fixup(struct pci_dev *pdev)
+{
+	pdev->dev_flags |= PCI_DEV_FLAGS_HAS_MSI_MASKING;
+}
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_NVIDIA, 0x0ab8, nvidia_ion_ahci_fixup);
+>>>>>>> BRANCH (99957d Linux 5.10.81)
