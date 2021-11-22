@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5e48c9b_2d39db04",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 108
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-11-22T06:51:38Z",
+      "side": 1,
+      "message": "rev1",
+      "range": {
+        "startLine": 7,
+        "startChar": 47,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "78b508d3fdc23696695538c72920a3ae137a25ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
