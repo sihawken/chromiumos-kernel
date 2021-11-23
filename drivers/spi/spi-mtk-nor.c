@@ -108,6 +108,7 @@ struct mtk_nor {
 	bool wbuf_en;
 	bool has_irq;
 	bool high_dma;
+	bool need_adjust_sf_cnt;
 	struct completion op_done;
 };
 
@@ -349,6 +350,7 @@ static int mtk_nor_dma_exec(struct mtk_nor *sp, u32 from, unsigned int length,
 	writel(dma_addr + length, sp->base + MTK_NOR_REG_DMA_END_DADR);
 
 	if (sp->high_dma) {
+		pr_info("high_dma\n");
 		writel(upper_32_bits(dma_addr),
 		       sp->base + MTK_NOR_REG_DMA_DADR_HB);
 		writel(upper_32_bits(dma_addr + length),
@@ -356,6 +358,7 @@ static int mtk_nor_dma_exec(struct mtk_nor *sp, u32 from, unsigned int length,
 	}
 
 	if (sp->has_irq) {
+		pr_info("has_irq\n");
 		reinit_completion(&sp->op_done);
 		mtk_nor_rmw(sp, MTK_NOR_REG_IRQ_EN, MTK_NOR_IRQ_DMA, 0);
 	}
@@ -384,6 +387,7 @@ static int mtk_nor_read_bounce(struct mtk_nor *sp, const struct spi_mem_op *op)
 {
 	unsigned int rdlen;
 	int ret;
+	pr_info("zz debug use mtk_nor_read_bounce\n");
 
 	if (op->data.nbytes & MTK_NOR_DMA_ALIGN_MASK)
 		rdlen = (op->data.nbytes + MTK_NOR_DMA_ALIGN) & ~MTK_NOR_DMA_ALIGN_MASK;
@@ -408,6 +412,7 @@ static int mtk_nor_read_dma(struct mtk_nor *sp, const struct spi_mem_op *op)
 
 	dma_addr = dma_map_single(sp->dev, op->data.buf.in,
 				  op->data.nbytes, DMA_FROM_DEVICE);
+	pr_info("zz debug dma_addr:0x%x buf.in:0x%x nbytes:%d\n", dma_addr, op->data.buf.in, op->data.nbytes);
 
 	if (dma_mapping_error(sp->dev, dma_addr))
 		return -EINVAL;
@@ -554,7 +559,14 @@ static int mtk_nor_spi_mem_prg(struct mtk_nor *sp, const struct spi_mem_op *op)
 	}
 
 	// trigger op
-	writel(prg_len * BITS_PER_BYTE, sp->base + MTK_NOR_REG_PRG_CNT);
+	/****************************************************************************
+	*FOR MT8139/MT8169 sample data delay one clock cycle(in read sr, id ...) so
+	*wen increase one clock count in these operation.
+	*****************************************************************************/
+	if (sp->need_adjust_sf_cnt && rx_len)
+		writel((prg_len * BITS_PER_BYTE) + 1, sp->base + MTK_NOR_REG_PRG_CNT);
+	else
+		writel(prg_len * BITS_PER_BYTE, sp->base + MTK_NOR_REG_PRG_CNT);
 	ret = mtk_nor_cmd_exec(sp, MTK_NOR_CMD_PROGRAM,
 			       prg_len * BITS_PER_BYTE);
 	if (ret)
@@ -644,7 +656,10 @@ static int mtk_nor_transfer_one_message(struct spi_controller *master,
 		trx_len += t->len;
 	}
 
-	writel(trx_len * BITS_PER_BYTE, sp->base + MTK_NOR_REG_PRG_CNT);
+	if (sp->need_adjust_sf_cnt)
+		writel((trx_len * BITS_PER_BYTE) + 1, sp->base + MTK_NOR_REG_PRG_CNT);
+	else
+		writel(trx_len * BITS_PER_BYTE, sp->base + MTK_NOR_REG_PRG_CNT);
 
 	stat = mtk_nor_cmd_exec(sp, MTK_NOR_CMD_PROGRAM,
 				trx_len * BITS_PER_BYTE);
@@ -746,6 +761,7 @@ static const struct spi_controller_mem_ops mtk_nor_mem_ops = {
 static const struct of_device_id mtk_nor_match[] = {
 	{ .compatible = "mediatek,mt8192-nor", .data = (void *)36 },
 	{ .compatible = "mediatek,mt8173-nor", .data = (void *)32 },
+	{ .compatible = "mediatek,mt8169-nor", .data = (void *)32 },
 	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(of, mtk_nor_match);
@@ -756,8 +772,10 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	struct mtk_nor *sp;
 	void __iomem *base;
 	struct clk *spi_clk, *ctlr_clk, *axi_clk;
-	int ret, irq;
+	//int ret, irq;
+	int ret;
 	unsigned long dma_bits;
+	bool need_adjust_sf_cnt;
 
 	base = devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR(base))
@@ -780,6 +798,11 @@ static int mtk_nor_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "failed to set dma mask(%lu)\n", dma_bits);
 		return -EINVAL;
 	}
+
+	if (of_property_read_bool(pdev->dev.of_node, "need_adjust_sf_cnt"))
+		need_adjust_sf_cnt = true;
+	else
+		need_adjust_sf_cnt = false;
 
 	ctlr = devm_spi_alloc_master(&pdev->dev, sizeof(*sp));
 	if (!ctlr) {
@@ -809,6 +832,7 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	sp->ctlr_clk = ctlr_clk;
 	sp->axi_clk = axi_clk;
 	sp->high_dma = (dma_bits > 32);
+	sp->need_adjust_sf_cnt = need_adjust_sf_cnt;
 	sp->buffer = dmam_alloc_coherent(&pdev->dev,
 				MTK_NOR_BOUNCE_BUF_SIZE + MTK_NOR_DMA_ALIGN,
 				&sp->buffer_dma, GFP_KERNEL);
@@ -827,7 +851,7 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	sp->spi_freq = clk_get_rate(sp->spi_clk);
 
 	mtk_nor_init(sp);
-
+#if 0
 	irq = platform_get_irq_optional(pdev, 0);
 
 	if (irq < 0) {
@@ -842,7 +866,7 @@ static int mtk_nor_probe(struct platform_device *pdev)
 			sp->has_irq = true;
 		}
 	}
-
+#endif
 	pm_runtime_set_autosuspend_delay(&pdev->dev, -1);
 	pm_runtime_use_autosuspend(&pdev->dev);
 	pm_runtime_set_active(&pdev->dev);

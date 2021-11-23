@@ -96,6 +96,24 @@
 			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
 		};
 	};
+
+	nor_pins_default: nordefault {
+		pins0 {
+			pinmux = <PINMUX_GPIO38__FUNC_SPINOR_IO0>,
+				 <PINMUX_GPIO36__FUNC_SPINOR_CK>,
+				 <PINMUX_GPIO39__FUNC_SPINOR_IO1>;
+			drive-strength = <MTK_DRIVE_6mA>;
+			bias-pull-down;
+		};
+
+		pins1 {
+			pinmux = <PINMUX_GPIO37__FUNC_SPINOR_CS>,
+				 <PINMUX_GPIO40__FUNC_SPINOR_IO2>,
+				 <PINMUX_GPIO41__FUNC_SPINOR_IO3>;
+			drive-strength = <MTK_DRIVE_6mA>;
+			bias-pull-up;
+		};
+	};
 };
 
 &mmc0 {
@@ -117,6 +135,17 @@
 	mediatek,hs400-ds-dly3 = <0x14>;
 	vmmc-supply = <&mt6358_vemc_reg>;
 	vqmmc-supply = <&mt6358_vio18_reg>;
+};
+
+&nor_flash {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&nor_pins_default>;
+	flash@0 {
+		compatible = "jedec,spi-nor";
+		reg = <0>;
+		spi-max-frequency = <52000000>;
+	};
 };
 
 &xhci {
