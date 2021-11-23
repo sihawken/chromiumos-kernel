@@ -16,6 +16,23 @@
       "message": "Per https://issuetracker.google.com/188699440#comment69, with this patch from upstream, performance is noticeably improved in TGL when iommu is enabled",
       "revId": "27b7c34046eab711287c3e9e23fd0add59dc4048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3b444b2_215ab3ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1515643
+      },
+      "writtenOn": "2021-11-23T01:40:07Z",
+      "side": 1,
+      "message": "Appears to introduce (or worsen?) stability issues. Will add details in the bug report.",
+      "revId": "27b7c34046eab711287c3e9e23fd0add59dc4048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
