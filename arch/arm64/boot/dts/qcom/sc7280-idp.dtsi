@@ -278,7 +278,7 @@
 		};
 	};
 };
-
+/*
 &wcd938x {
 	compatible = "qcom,wcd9380-codec";
 	#sound-dai-cells = <1>;
@@ -398,6 +398,8 @@
 		};
 	};
 };
+*/
+
 
 &mdss {
 	status = "okay";

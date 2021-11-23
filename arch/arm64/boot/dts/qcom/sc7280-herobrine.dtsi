@@ -427,56 +427,6 @@
 		};
 	};
 
-	// TODO: lpass mising
-	// sound: sound {
-	// 	// TODO: compatible/model?
-	// 	compatible = "google,sc7180-trogdor";
-	// 	model = "sc7180-rt5682-max98357a-1mic";
-	//
-	// 	audio-routing =
-	// 		"Headphone Jack", "HPOL",
-	// 		"Headphone Jack", "HPOR";
-	//
-	// 	#address-cells = <1>;
-	// 	#size-cells = <0>;
-	//
-	// 	dai-link@0 {
-	// 		link-name = "MultiMedia0";
-	// 		reg = <MI2S_PRIMARY>;
-	// 		cpu {
-	// 			sound-dai = <&lpass_cpu MI2S_PRIMARY>;
-	// 		};
-	//
-	// 		sound_multimedia0_codec: codec {
-	// 			sound-dai = <&alc5682 0 /* aif1 */>;
-	// 		};
-	// 	};
-	//
-	// 	dai-link@1 {
-	// 		link-name = "MultiMedia1";
-	// 		reg = <MI2S_SECONDARY>;
-	// 		cpu {
-	// 			sound-dai = <&lpass_cpu MI2S_SECONDARY>;
-	// 		};
-	//
-	// 		sound_multimedia1_codec: codec {
-	// 			sound-dai = <&max98360a>;
-	// 		};
-	// 	};
-	//
-	// 	dai-link@5 {
-	// 		link-name = "MultiMedia2";
-	// 		reg = <LPASS_DP_RX>;
-	// 		cpu {
-	// 			sound-dai = <&lpass_cpu LPASS_DP_RX>;
-	// 		};
-	//
-	// 		sound_multimedia2_codec: codec {
-	// 			sound-dai = <&msm_dp>;
-	// 		};
-	// 	};
-	// };
-
 	usb_hub: usb-hub {
 		compatible = "realtek,rts5411", "onboard-usb-hub";
 		vdd-supply = <&pp3300_hub>;
@@ -760,8 +710,9 @@ hp_i2c: &i2c0 {
 		VBAT-supply = <&pp3300_audio>;
 
 		realtek,dmic1-data-pin = <1>;
-		realtek,dmic1-clk-pin = <1>;
+		realtek,dmic1-clk-pin = <2>;
 		realtek,jd-src = <1>;
+		realtek,dmic-clk-rate-hz = <2048000>;
 	};
 };
 
@@ -845,30 +796,30 @@ ap_h1_i2c: &i2c12 {
 // 	modem-init;
 // };
 //
-// &lpass_cpu {
-// 	status = "okay";
-//
-// 	pinctrl-names = "default";
-// 	pinctrl-0 = <&sec_mi2s_active>, <&pri_mi2s_active>, <&pri_mi2s_mclk_active>;
-//
-// 	#address-cells = <1>;
-// 	#size-cells = <0>;
-//
-// 	mi2s@0 {
-// 		reg = <MI2S_PRIMARY>;
-// 		qcom,playback-sd-lines = <1>;
-// 		qcom,capture-sd-lines = <0>;
-// 	};
-//
-// 	mi2s@1 {
-// 		reg = <MI2S_SECONDARY>;
-// 		qcom,playback-sd-lines = <0>;
-// 	};
-//
-// 	hdmi@5 {
-// 		reg = <LPASS_DP_RX>;
-// 	};
-// };
+&lpass_cpu {
+	status = "okay";
+
+	pinctrl-names = "default";
+	pinctrl-0 = <&sec_mi2s_active>, <&pri_mi2s_active>, <&pri_mi2s_mclk_active>;
+
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	mi2s-primary@0 {
+		reg = <MI2S_PRIMARY>;
+		qcom,playback-sd-lines = <1>;
+		qcom,capture-sd-lines = <0>;
+	};
+
+	mi2s-secondary@1 {
+		reg = <MI2S_SECONDARY>;
+		qcom,playback-sd-lines = <0>;
+	};
+
+	hdmi-primary@5 {
+		reg = <LPASS_DP_RX>;
+	};
+};
 
 &mdp {
 	status = "okay";
@@ -1195,7 +1146,6 @@ ap_spi_fp: &spi11 {
 };
 
 /* PINCTRL - additions to nodes defined in sc7280.dtsi */
-
 &qspi_cs0 {
 	bias-disable;
 };
@@ -1314,6 +1264,60 @@ ap_spi_fp: &spi11 {
 		/* Force backlight to be disabled to match state at boot. */
 		output-low;
 	};
+};
+
+&sound {
+	compatible = "google,sc7280-herobrine";
+	model = "sc7280-rt5682-max98360a-1mic";
+
+	status = "okay";
+	audio-routing =
+		"Headphone Jack", "HPOL",
+		"Headphone Jack", "HPOR";
+
+	#address-cells = <1>;
+	#size-cells = <0>;
+	#sound-dai-cells = <0>;
+
+	dai-link@0 {
+		link-name = "Primary MI2S Playback";
+		reg = <MI2S_PRIMARY>;
+		cpu {
+			sound-dai = <&lpass_cpu MI2S_PRIMARY>;
+		};
+
+		codec {
+			sound-dai = <&alc5682 0 /* aif1 */>;
+		};
+	};
+
+	dai-link@1 {
+		link-name = "Secondary MI2S Playback";
+		reg = <MI2S_SECONDARY>;
+		cpu {
+			sound-dai = <&lpass_cpu MI2S_SECONDARY>;
+		};
+
+		codec {
+			sound-dai = <&max98360a>;
+		};
+	};
+
+	dai-link@5 {
+		link-name = "DP Playback";
+		reg = <LPASS_DP_RX>;
+		cpu {
+			sound-dai = <&lpass_cpu LPASS_DP_RX>;
+		};
+
+		codec {
+			sound-dai = <&msm_dp>;
+		};
+	};
+};
+
+&max98360a{
+	sdmode-gpios = <&tlmm 57 GPIO_ACTIVE_HIGH>;
 };
 
 &tlmm {
@@ -1454,6 +1458,39 @@ ap_spi_fp: &spi11 {
 		function = "gpio";
 		/* Has external pullup */
 		bias-disable;
+	};
+
+	pri_mi2s_active: primary_mi2s_active {
+		sclk {
+			pins = "gpio97";
+			function = "mi2s0_sck";
+			drive-strength = <16>;
+		};
+
+		ws {
+			pins = "gpio100";
+			function = "mi2s0_ws";
+			drive-strength = <16>;
+		};
+
+		data0 {
+			pins = "gpio98";
+			function = "mi2s0_data0";
+			drive-strength = <16>;
+		};
+
+		data1 {
+			pins = "gpio99";
+			function = "mi2s0_data1";
+			drive-strength = <16>;
+		};
+	};
+
+	pri_mi2s_mclk_active: pri-mi2s-mclk-active {
+		pinmux {
+			pins = "gpio96";
+			function = "pri_mi2s";
+		};
 	};
 
 	qup_spi8_cs_gpio_init_high: qup-spi8-cs-gpio-init-high {
