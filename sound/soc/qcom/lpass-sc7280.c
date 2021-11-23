@@ -18,34 +18,30 @@
 
 static struct snd_soc_dai_driver sc7280_lpass_cpu_dai_driver[] = {
 	{
-		.id = LPASS_CDC_DMA_RX0,
-		.name = "CDC DMA RX",
+		.id = MI2S_PRIMARY,
+		.name = "Primary MI2S",
 		.playback = {
-			.stream_name = "WCD Playback",
-			.formats		= SNDRV_PCM_FMTBIT_S16,
+			.stream_name = "Primary MI2S Playback",
+			.formats	= SNDRV_PCM_FMTBIT_S16,
 			.rates = SNDRV_PCM_RATE_48000,
-			.rate_min		= 48000,
-			.rate_max		= 48000,
+			.rate_min	= 48000,
+			.rate_max	= 48000,
 			.channels_min	= 2,
 			.channels_max	= 2,
 		},
-		.ops	= &asoc_qcom_lpass_wcd_dai_ops,
-	},
-	{
-		.id = LPASS_CDC_DMA_TX3,
-		.name = "CDC DMA TX",
 		.capture = {
-			.stream_name = "WCD Capture",
-			.formats = SNDRV_PCM_FMTBIT_S16,
+			.stream_name = "Primary MI2S Capture",
+			.formats = SNDRV_PCM_FMTBIT_S16 |
+				SNDRV_PCM_FMTBIT_S32,
 			.rates = SNDRV_PCM_RATE_48000,
-			.rate_min		= 48000,
-			.rate_max		= 48000,
-			.channels_min	= 1,
+			.rate_min	= 48000,
+			.rate_max	= 48000,
+			.channels_min	= 2,
 			.channels_max	= 2,
 		},
-		.ops	= &asoc_qcom_lpass_wcd_dai_ops,
+		.probe	= &asoc_qcom_lpass_cpu_dai_probe,
+		.ops    = &asoc_qcom_lpass_cpu_dai_ops,
 	},
-
 	{
 		.id = MI2S_SECONDARY,
 		.name = "Secondary MI2S",
@@ -76,6 +72,34 @@ static struct snd_soc_dai_driver sc7280_lpass_cpu_dai_driver[] = {
 		.ops	= &asoc_qcom_lpass_hdmi_dai_ops,
 	},
 	{
+		.id = LPASS_CDC_DMA_RX0,
+		.name = "CDC DMA RX",
+		.playback = {
+			.stream_name = "WCD Playback",
+			.formats		= SNDRV_PCM_FMTBIT_S16,
+			.rates = SNDRV_PCM_RATE_48000,
+			.rate_min		= 48000,
+			.rate_max		= 48000,
+			.channels_min	= 2,
+			.channels_max	= 2,
+		},
+		.ops	= &asoc_qcom_lpass_wcd_dai_ops,
+	},
+	{
+		.id = LPASS_CDC_DMA_TX3,
+		.name = "CDC DMA TX",
+		.capture = {
+			.stream_name = "WCD Capture",
+			.formats = SNDRV_PCM_FMTBIT_S16,
+			.rates = SNDRV_PCM_RATE_48000,
+			.rate_min		= 48000,
+			.rate_max		= 48000,
+			.channels_min	= 1,
+			.channels_max	= 2,
+		},
+		.ops	= &asoc_qcom_lpass_wcd_dai_ops,
+	},
+	{
 		.id = LPASS_CDC_DMA_VA_TX0,
 		.name = "CDC DMA VA",
 		.capture = {
@@ -89,6 +113,7 @@ static struct snd_soc_dai_driver sc7280_lpass_cpu_dai_driver[] = {
 		},
 		.ops	= &asoc_qcom_lpass_wcd_dai_ops,
 	},
+
 };
 
 static int sc7280_lpass_alloc_dma_channel(struct lpass_data *drvdata,
@@ -184,7 +209,6 @@ static int sc7280_lpass_init(struct platform_device *pdev)
 	struct lpass_data *drvdata = platform_get_drvdata(pdev);
 	struct lpass_variant *variant = drvdata->variant;
 	struct device *dev = &pdev->dev;
-	int ret;
 
 	drvdata->clks = devm_kcalloc(dev, variant->num_clks,
 					sizeof(*drvdata->clks), GFP_KERNEL);
@@ -265,6 +289,12 @@ static struct lpass_variant sc7280_data = {
 	.rdma_intf			= REG_FIELD_ID(0xC000, 12, 15, 5, 0x1000),
 	.rdma_fifowm			= REG_FIELD_ID(0xC000, 1, 5, 5, 0x1000),
 	.rdma_enable			= REG_FIELD_ID(0xC000, 0, 0, 5, 0x1000),
+	.wrdma_dyncclk		= REG_FIELD_ID(0x18000, 22, 22, 4, 0x1000),
+	.wrdma_bursten		= REG_FIELD_ID(0x18000, 21, 21, 4, 0x1000),
+	.wrdma_wpscnt		= REG_FIELD_ID(0x18000, 17, 20, 4, 0x1000),
+	.wrdma_intf		= REG_FIELD_ID(0x18000, 12, 16, 4, 0x1000),
+	.wrdma_fifowm		= REG_FIELD_ID(0x18000, 1, 5, 4, 0x1000),
+	.wrdma_enable		= REG_FIELD_ID(0x18000, 0, 0, 4, 0x1000),
 
 	.rxtx_rdma_enable		= REG_FIELD_ID(0xC000, 0, 0, 7, 0x1000),
 	.rxtx_rdma_fifowm		= REG_FIELD_ID(0xC000, 1, 11, 7, 0x1000),
@@ -381,11 +411,10 @@ static struct lpass_variant sc7280_data = {
 	.dai_driver				= sc7280_lpass_cpu_dai_driver,
 	.num_dai				= ARRAY_SIZE(sc7280_lpass_cpu_dai_driver),
 	.dai_osr_clk_names		= (const char *[]) {
-							   "null",
+							   "mclk0",
 							   "null"
 							},
 	.dai_bit_clk_names		= (const char *[]) {
-								"null",
 								"lpass_core_cc_ext_if0_ibit_clk",
 								"lpass_core_cc_ext_if1_ibit_clk"
 							},
