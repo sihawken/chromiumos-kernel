@@ -166,7 +166,7 @@ ap_ts_pen_1v8: &i2c13 {
 
 		pwms = <&pm8350c_pwm 3 65535>;
 		power-supply = <&edp_power_supply>;
-		enable-gpio = <&pm8350c_gpios 7 GPIO_ACTIVE_HIGH>;
+		enable-gpios = <&pm8350c_gpios 6 GPIO_ACTIVE_HIGH>, <&pm8350c_gpios 7 GPIO_ACTIVE_HIGH>;
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&backlight_pwm_default>;
