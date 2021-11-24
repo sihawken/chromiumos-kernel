@@ -32,3 +32,4 @@ hdmi/pci
 debug TOT
 apu-upstream
 mt8195 apusys ToT
+cherry TOT-2781499
