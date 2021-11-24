@@ -745,6 +745,25 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 		}
 	mtk_drm_crtc_update_config(mtk_crtc, !!mtk_crtc->event);
 }
+static bool mtk_drm_crtc_get_scanout_position(struct drm_crtc *crtc,
+					   bool in_vblank_irq, int *vpos, int *hpos,
+					   ktime_t *stime, ktime_t *etime,
+					   const struct drm_display_mode *mode)
+{
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	struct mtk_ddp_comp *comp;
+	int i;
+	bool ret = false;
+
+	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
+		comp = mtk_crtc->ddp_comp[i];
+		mtk_ddp_comp_get_scanout_position(comp,
+				  in_vblank_irq, vpos, hpos,
+				  stime, etime, mode);
+	}
+
+	return ret;
+}
 
 static const struct drm_crtc_funcs mtk_crtc_funcs = {
 	.set_config		= drm_atomic_helper_set_config,
@@ -764,6 +783,7 @@ static const struct drm_crtc_helper_funcs mtk_crtc_helper_funcs = {
 	.atomic_flush	= mtk_drm_crtc_atomic_flush,
 	.atomic_enable	= mtk_drm_crtc_atomic_enable,
 	.atomic_disable	= mtk_drm_crtc_atomic_disable,
+	.get_scanout_position = mtk_drm_crtc_get_scanout_position,
 };
 
 static int mtk_drm_crtc_init(struct drm_device *drm,

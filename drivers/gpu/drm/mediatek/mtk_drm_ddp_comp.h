@@ -16,6 +16,7 @@ struct drm_crtc;
 struct drm_device;
 struct mtk_plane_state;
 struct drm_crtc_state;
+struct drm_display_mode;
 
 enum mtk_ddp_comp_type {
 	MTK_DISP_AAL,
@@ -70,6 +71,10 @@ struct mtk_ddp_comp_funcs {
 	void (*bgclr_in_off)(struct device *dev);
 	void (*ctm_set)(struct device *dev,
 			struct drm_crtc_state *state);
+	bool (*get_scanout_position)(struct device *dev,
+					   bool in_vblank_irq, int *vpos, int *hpos,
+					   ktime_t *stime, ktime_t *etime,
+					   const struct drm_display_mode *mode);
 };
 
 struct mtk_ddp_comp {
@@ -187,6 +192,17 @@ static inline void mtk_ddp_ctm_set(struct mtk_ddp_comp *comp,
 {
 	if (comp->funcs && comp->funcs->ctm_set)
 		comp->funcs->ctm_set(comp->dev, state);
+}
+
+static inline void mtk_ddp_comp_get_scanout_position(struct mtk_ddp_comp *comp,
+						bool in_vblank_irq, int *vpos, int *hpos,
+						ktime_t *stime, ktime_t *etime,
+						const struct drm_display_mode *mode)
+{
+	if (comp->funcs && comp->funcs->get_scanout_position)
+		comp->funcs->get_scanout_position(comp->dev,
+						  in_vblank_irq, vpos, hpos,
+						  stime, etime, mode);
 }
 
 int mtk_ddp_comp_get_id(struct device_node *node,

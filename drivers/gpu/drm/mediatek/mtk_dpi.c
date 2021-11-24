@@ -15,6 +15,7 @@
 #include <linux/pinctrl/consumer.h>
 #include <linux/platform_device.h>
 #include <linux/types.h>
+#include <linux/ktime.h>
 
 #include <video/videomode.h>
 
@@ -794,6 +795,53 @@ void mtk_dpi_stop(struct device *dev)
 	struct mtk_dpi *dpi = dev_get_drvdata(dev);
 
 	mtk_dpi_power_off(dpi);
+}
+
+bool mtk_dpi_get_scanout_position(struct device *dev,
+			    bool in_vblank_irq, int *vpos, int *hpos,
+			    ktime_t *stime, ktime_t *etime,
+			    const struct drm_display_mode *mode)
+{
+	struct mtk_dpi *dpi = dev_get_drvdata(dev);
+	int line_count = 0;
+	int line, vsw, vbp, vactive_start, vactive_end, vfp_end;
+
+	/*
+	 *Target location for timestamp taken immediately before
+	 *scanout position query. Can be NULL to skip timestamp.
+	 */
+	vsw = mode->crtc_vsync_end - mode->crtc_vsync_start;
+	vbp = mode->crtc_vtotal - mode->crtc_vsync_end;
+
+	vactive_start = vsw + vbp + 1;
+	vactive_end = vactive_start + mode->crtc_vdisplay;
+	vfp_end = mode->crtc_vtotal;
+
+	*stime = ktime_get();
+	line_count = (readl(dpi->regs + DPI_STATUS) & VCOUNTER);
+
+	if (line_count < vactive_start)
+		line_count -= vactive_start;
+	else if (line_count > vactive_end)
+		line_count = line_count - vfp_end - vactive_start;
+	else
+		line_count -= vactive_start;
+	/*
+	 * Returns vpos as a positive number while in active scanout area.
+	 * Returns vpos as a negative number inside vblank, counting the number
+	 * of scanlines to go until end of vblank, e.g., -1 means "one scanline
+	 * until start of active scanout / end of vblank."
+	 */
+	*vpos = line_count;
+	*hpos = 0; //keep 0, no this information;
+
+	/*
+	 *Target location for timestamp taken immediately after
+	 *scanout position query. Can be NULL to skip timestamp.
+	 */
+	*etime = ktime_get();
+
+	return true;
 }
 
 static int mtk_dpi_bind(struct device *dev, struct device *master, void *data)

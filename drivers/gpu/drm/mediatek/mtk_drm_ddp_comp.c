@@ -304,6 +304,7 @@ static const struct mtk_ddp_comp_funcs ddp_dither = {
 static const struct mtk_ddp_comp_funcs ddp_dpi = {
 	.start = mtk_dpi_start,
 	.stop = mtk_dpi_stop,
+	.get_scanout_position = mtk_dpi_get_scanout_position,
 };
 
 static const struct mtk_ddp_comp_funcs ddp_dsc = {
