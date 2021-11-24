@@ -16,6 +16,24 @@
       "message": "EN_SPKR GPIO has changed at each build Proto0, Proto2, EVT. AGPIO31 only applies to Proto2 hardware. Can this be changed with respect to each build?",
       "revId": "ed3b1144820860a60a76281cfc3f0a63ecf5b7bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d6f760d_50422f3d",
+        "filename": "sound/soc/amd/renoir/rn-rt5682-rt1019.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2021-11-24T14:58:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e4db314_5acb5acd",
+      "revId": "ed3b1144820860a60a76281cfc3f0a63ecf5b7bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
