@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12fe1873_9dd679bb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 283
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-11-25T07:24:18Z",
+      "side": 1,
+      "message": "This is unused.  Can be removed.",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 0
+      },
+      "revId": "2efc36d8422dd9a7566c1f5c8844683c6ad4f016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
