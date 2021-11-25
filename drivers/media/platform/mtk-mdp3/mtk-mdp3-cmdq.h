@@ -12,6 +12,12 @@
 #include <linux/soc/mediatek/mtk-cmdq.h>
 #include "mtk-img-ipi.h"
 
+enum mdp_cmdq_id {
+	MDP_CMDQ_ID_MAIN,
+	MDP_CMDQ_ID_DL,
+	MDP_CMDQ_ID_MAX
+};
+
 struct platform_device *mdp_get_plat_device(struct platform_device *pdev);
 
 int mdp_cmdq_sendtask(struct platform_device *pdev, struct img_config *config,
@@ -31,6 +37,7 @@ struct mdp_cmdq_param {
 	void (*cmdq_cb)(struct cmdq_cb_data data);
 	void *cb_data;
 	void *mdp_ctx;
+	enum mdp_cmdq_id id;
 };
 
 struct mdp_cmdq_cb_param {
@@ -42,6 +49,7 @@ struct mdp_cmdq_cb_param {
 	struct mdp_comp *comps;
 	u8 num_comps;
 	void *mdp_ctx;
+	enum mdp_cmdq_id id;
 };
 
 struct mdp_dev;

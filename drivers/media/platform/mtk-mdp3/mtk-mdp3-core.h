@@ -10,6 +10,7 @@
 #include <media/v4l2-device.h>
 #include <media/v4l2-mem2mem.h>
 #include "mtk-mdp3-comp.h"
+#include "mtk-mdp3-cmdq.h"
 #include "mtk-mdp3-vpu.h"
 
 #define MDP_MODULE_NAME	"mtk-mdp3"
@@ -48,7 +49,7 @@ struct mdp_dev {
 	/* synchronization protect for m2m device operation */
 	struct mutex		m2m_lock;
 	atomic_t		suspended;
-	atomic_t		job_count;
+	atomic_t		job_count[MDP_CMDQ_ID_MAX];
 };
 
 int mdp_vpu_get_locked(struct mdp_dev *mdp);

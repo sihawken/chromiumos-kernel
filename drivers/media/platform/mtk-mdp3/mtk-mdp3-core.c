@@ -219,14 +219,14 @@ static int __maybe_unused mdp_suspend(struct device *dev)
 
 	atomic_set(&mdp->suspended, 1);
 
-	if (atomic_read(&mdp->job_count)) {
+	if (atomic_read(&mdp->job_count[MDP_CMDQ_ID_MAIN])) {
 		ret = wait_event_timeout(mdp->callback_wq,
-					 !atomic_read(&mdp->job_count),
+					 !atomic_read(&mdp->job_count[MDP_CMDQ_ID_MAIN]),
 					 2 * HZ);
 		if (ret == 0) {
 			dev_err(dev,
 				"%s:flushed cmdq task incomplete, count=%d\n",
-				__func__, atomic_read(&mdp->job_count));
+				__func__, atomic_read(&mdp->job_count[MDP_CMDQ_ID_MAIN]));
 			return -EBUSY;
 		}
 	}

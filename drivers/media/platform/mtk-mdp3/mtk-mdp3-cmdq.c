@@ -366,7 +366,7 @@ static void mdp_auto_release_work(struct work_struct *work)
 	kfree(cb_param->comps);
 	kfree(cb_param);
 
-	atomic_dec(&mdp->job_count);
+	atomic_dec(&mdp->job_count[cb_param->id]);
 	wake_up(&mdp->callback_wq);
 }
 
@@ -413,7 +413,7 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 		kfree(cb_param->comps);
 		kfree(cb_param);
 
-		atomic_dec(&mdp->job_count);
+		atomic_dec(&mdp->job_count[cb_param->id]);
 		wake_up(&mdp->callback_wq);
 	}
 }
@@ -429,11 +429,11 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	if (atomic_read(&mdp->suspended))
 		return -ECANCELED;
 
-	atomic_inc(&mdp->job_count);
+	atomic_inc(&mdp->job_count[param->id]);
 
 	cmd.pkt = cmdq_pkt_create(mdp->cmdq_clt, SZ_16K);
 	if (IS_ERR(cmd.pkt)) {
-		atomic_dec(&mdp->job_count);
+		atomic_dec(&mdp->job_count[param->id]);
 		wake_up(&mdp->callback_wq);
 		return PTR_ERR(cmd.pkt);
 	}
@@ -491,6 +491,7 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	cb_param->comps = comps;
 	cb_param->num_comps = param->config->num_components;
 	cb_param->mdp_ctx = param->mdp_ctx;
+	cb_param->id = param->id;
 
 	cmdq_pkt_finalize(cmd.pkt);
 	ret = cmdq_pkt_flush_async(cmd.pkt,
@@ -507,7 +508,7 @@ err_clock_off:
 						cb_param->num_comps);
 err_destroy_pkt:
 	cmdq_pkt_destroy(cmd.pkt);
-	atomic_dec(&mdp->job_count);
+	atomic_dec(&mdp->job_count[param->id]);
 	wake_up(&mdp->callback_wq);
 	kfree(comps);
 	kfree(cb_param);
@@ -520,13 +521,27 @@ int mdp_cmdq_sendtask(struct platform_device *pdev, struct img_config *config,
 		      void (*cmdq_cb)(struct cmdq_cb_data data), void *cb_data)
 {
 	struct mdp_dev *mdp = platform_get_drvdata(pdev);
+	int ret;
 	struct mdp_cmdq_param task = {
 		.config = config,
 		.param = param,
 		.composes[0] = compose,
 		.cmdq_cb = cmdq_cb,
 		.cb_data = cb_data,
+		.id = MDP_CMDQ_ID_DL,
 	};
+
+	if (atomic_read(&mdp->job_count[task.id])) {
+		ret = wait_event_timeout(mdp->callback_wq,
+					 !atomic_read(&mdp->job_count[task.id]),
+					 2 * HZ);
+		if (ret == 0) {
+			dev_err(&mdp->pdev->dev,
+				"%s:flushed cmdq task incomplete, count=%d\n",
+				__func__, atomic_read(&mdp->job_count[task.id]));
+			return -EBUSY;
+		}
+	}
 
 	return mdp_cmdq_send(mdp, &task);
 }

@@ -136,6 +136,7 @@ static void mdp_m2m_worker(struct work_struct *work)
 	task.cmdq_cb = NULL;
 	task.cb_data = NULL;
 	task.mdp_ctx = ctx;
+	task.id = MDP_CMDQ_ID_MAIN;
 
 	ret = mdp_cmdq_send(ctx->mdp_dev, &task);
 	if (ret) {
