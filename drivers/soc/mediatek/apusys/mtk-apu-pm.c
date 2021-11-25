@@ -17,6 +17,7 @@
 #include <linux/pm_domain.h>
 #include <linux/regmap.h>
 #include <linux/regulator/consumer.h>
+#include <linux/module.h>
 
 #define APU_PD_IPUIF_HW_CG		BIT(0)
 #define APU_PD_RPC_AUTO_BUCK		BIT(1)
@@ -32,21 +33,15 @@
 /*conn_clr, conn1_clr, vcore_clr */
 #define CG_CLR	(0xFFFFFFFF)
 
-/* mt8192 rpc_sw_type */
-#define MT8192_RPC_SW_TYPE0	(0x200)
-#define MT8192_RPC_SW_TYPE1	(0x210)
-#define MT8192_RPC_SW_TYPE2	(0x220)
-#define MT8192_RPC_SW_TYPE3	(0x230)
-#define MT8192_RPC_SW_TYPE4	(0x240)
-#define MT8192_RPC_SW_TYPE6	(0x260)
-#define MT8192_RPC_SW_TYPE7	(0x270)
+/* mt8192 rpc_sw_type (0..7) */
+#define MT8192_RPC_SW_TYPE(x)	(0x200 + ((x) * 0x10))
 
 /* rpc_sw_type*/
 static const struct reg_sequence mt8192_rpc_sw_type[] = {
-	{ MT8192_RPC_SW_TYPE0, 0xFF },
-	{ MT8192_RPC_SW_TYPE2, 0x7 },
-	{ MT8192_RPC_SW_TYPE3, 0x7 },
-	{ MT8192_RPC_SW_TYPE6, 0x3 },
+	{ MT8192_RPC_SW_TYPE(0), 0xFF },
+	{ MT8192_RPC_SW_TYPE(2), 0x7 },
+	{ MT8192_RPC_SW_TYPE(3), 0x7 },
+	{ MT8192_RPC_SW_TYPE(6), 0x3 },
 };
 
 struct apu_top_domain {
@@ -65,7 +60,7 @@ struct apu_top_domain {
 	u32 rpc_top_intf_pwr_rdy;
 	u32 pwr_rdy;
 	const struct reg_sequence *rpc_sw_type;
-	int rpc_sw_ntype;
+	int num_rpc_sw;
 };
 
 static struct apu_top_domain mt8192_top_reg = {
@@ -75,15 +70,15 @@ static struct apu_top_domain mt8192_top_reg = {
 	.wake_apu = BIT(0),
 	.spm_other_pwr = 0x178,
 	.pwr_status = BIT(5),
-	.conn_clr = 0x008,
-	.vcore_clr = 0x008,
-	.rpc_top_con = 0x000,
+	.conn_clr = 0x8,
+	.vcore_clr = 0x8,
+	.rpc_top_con = 0x0,
 	.rpc_top_con_init_mask = 0x49E,
-	.rpc_top_sel = 0x004,
-	.rpc_top_intf_pwr_rdy = 0x044,
+	.rpc_top_sel = 0x4,
+	.rpc_top_intf_pwr_rdy = 0x44,
 	.pwr_rdy = BIT(0),
 	.rpc_sw_type = mt8192_rpc_sw_type,
-	.rpc_sw_ntype = ARRAY_SIZE(mt8192_rpc_sw_type),
+	.num_rpc_sw = ARRAY_SIZE(mt8192_rpc_sw_type),
 };
 
 struct apusys {
@@ -131,29 +126,83 @@ static int apu_top_init_hw(struct apu_domain *pd)
 	struct apusys *apusys = pd->apusys;
 	int ret;
 
+	if (APU_PD_CAPS(pd, APU_PD_IPUIF_HW_CG)) {
+		ret = clk_prepare_enable(pd->clk_top_conn);
+		if (ret) {
+			dev_err(apusys->dev, "Failed enable top_conn clk\n");
+			return ret;
+		}
+
+		ret = clk_set_parent(pd->clk_top_ipu_if, pd->clk_on_def);
+		if (ret) {
+			dev_err(apusys->dev, "Failed set ipu_if mux\n");
+			goto err_clk;
+		}
+
+		/* The ipu_if clock is gating by HW. Only enable once. */
+		if (!__clk_is_enabled(pd->clk_top_ipu_if)) {
+			ret = clk_prepare_enable(pd->clk_top_ipu_if);
+			if (ret) {
+				dev_err(apusys->dev, "Failed enable ipu_if\n");
+				goto err_clk;
+			}
+		}
+	} else {
+		ret = clk_bulk_prepare_enable(pd->num_clks, pd->clks);
+		if (ret)
+			goto err_clk;
+	}
+
 	/*
 	 * set memory type to PD or sleep group
 	 * sw_type register for each memory group, set to PD mode default
 	 */
-	if (pd->data->topd->rpc_sw_ntype) {
+	if (pd->data->topd->num_rpc_sw) {
 		ret = regmap_register_patch(apusys->rpc,
 					    pd->data->topd->rpc_sw_type,
-					    pd->data->topd->rpc_sw_ntype);
-		if (ret < 0) {
+					    pd->data->topd->num_rpc_sw);
+		if (ret) {
 			dev_err(apusys->dev, "Failed to rpc patch: %d\n", ret);
-			return ret;
+			goto err_clk;
 		}
 	}
 
 	/* mask RPC IRQ and bypass WFI */
-	regmap_set_bits(apusys->rpc, pd->data->topd->rpc_top_sel,
-			pd->data->topd->rpc_top_con_init_mask);
+	ret = regmap_set_bits(apusys->rpc, pd->data->topd->rpc_top_sel,
+			      pd->data->topd->rpc_top_con_init_mask);
+	if (ret)
+		goto err_clk;
 
-	if (APU_PD_CAPS(pd, APU_PD_RPC_AUTO_BUCK))
-		regmap_set_bits(apusys->rpc,
-				pd->data->topd->rpc_top_con, APU_BUCK_ELS_EN);
+	if (APU_PD_CAPS(pd, APU_PD_RPC_AUTO_BUCK)) {
+		ret = regmap_set_bits(apusys->rpc,
+				      pd->data->topd->rpc_top_con,
+				      APU_BUCK_ELS_EN);
+		if (ret)
+			goto err_clk;
+	}
+
+	if (APU_PD_CAPS(pd, APU_PD_IPUIF_HW_CG)) {
+		clk_disable_unprepare(pd->clk_top_conn);
+		ret = clk_set_parent(pd->clk_top_ipu_if, pd->clk_off);
+		if (ret) {
+			dev_err(apusys->dev, "Failed set ipu_if rate\n");
+			goto err_clk;
+		}
+	} else {
+		clk_bulk_disable_unprepare(pd->num_clks, pd->clks);
+	}
 
 	return 0;
+
+err_clk:
+	if (APU_PD_CAPS(pd, APU_PD_IPUIF_HW_CG)) {
+		clk_disable_unprepare(pd->clk_top_conn);
+		clk_disable_unprepare(pd->clk_top_ipu_if);
+	} else {
+		clk_bulk_disable_unprepare(pd->num_clks, pd->clks);
+	}
+
+	return ret;
 }
 
 static const struct apu_domain_data apu_domain_data_mt8192[] = {
@@ -178,21 +227,26 @@ static int apu_top_power_on(struct generic_pm_domain *genpd)
 
 	if (apusys->vsram_supply) {
 		ret = regulator_enable(apusys->vsram_supply);
-		if (ret < 0)
+		if (ret)
 			return ret;
 	}
 
 	if (pd->domain_supply) {
 		ret = regulator_enable(pd->domain_supply);
-		if (ret < 0)
+		if (ret)
 			goto err_regulator;
 	}
 
-	regmap_clear_bits(apusys->scpsys, pd->data->topd->spm_ext_buck_iso,
-			  pd->data->topd->spm_ext_buck_iso_mask);
+	ret = regmap_clear_bits(apusys->scpsys,
+				pd->data->topd->spm_ext_buck_iso,
+				pd->data->topd->spm_ext_buck_iso_mask);
+	if (ret)
+		goto err_regulator;
 
-	regmap_set_bits(apusys->rpc, pd->data->topd->rpc_top_sel,
-			pd->data->topd->rpc_top_con_init_mask);
+	ret = regmap_set_bits(apusys->rpc, pd->data->topd->rpc_top_sel,
+			      pd->data->topd->rpc_top_con_init_mask);
+	if (ret)
+		goto err_regulator;
 
 	if (APU_PD_CAPS(pd, APU_PD_IPUIF_HW_CG)) {
 		ret = clk_prepare_enable(pd->clk_top_conn);
@@ -207,7 +261,6 @@ static int apu_top_power_on(struct generic_pm_domain *genpd)
 			goto err_clk;
 		}
 
-		/* The ipu_if clock is gatting by HW. Only enable once. */
 		if (!__clk_is_enabled(pd->clk_top_ipu_if)) {
 			ret = clk_prepare_enable(pd->clk_top_ipu_if);
 			if (ret) {
@@ -221,9 +274,11 @@ static int apu_top_power_on(struct generic_pm_domain *genpd)
 			goto err_clk;
 	}
 
-	regmap_set_bits(apusys->scpsys,
-			pd->data->topd->spm_cross_wake_m01,
-			pd->data->topd->wake_apu);
+	ret = regmap_set_bits(apusys->scpsys,
+			      pd->data->topd->spm_cross_wake_m01,
+			      pd->data->topd->wake_apu);
+	if (ret)
+		goto err_clk;
 
 	ret = regmap_read_poll_timeout(apusys->scpsys,
 				       pd->data->topd->spm_other_pwr,
@@ -231,7 +286,7 @@ static int apu_top_power_on(struct generic_pm_domain *genpd)
 				       (tmp & pd->data->topd->pwr_status) ==
 				       pd->data->topd->pwr_status,
 				       MTK_POLL_DELAY_US, MTK_POLL_TIMEOUT);
-	if (ret < 0) {
+	if (ret) {
 		dev_err(apusys->dev, "apu top on wait SPM PWR_ACK != 0\n");
 		goto err_clk;
 	}
@@ -241,19 +296,31 @@ static int apu_top_power_on(struct generic_pm_domain *genpd)
 				       tmp, (tmp & pd->data->topd->pwr_rdy) ==
 				       pd->data->topd->pwr_rdy,
 				       MTK_POLL_DELAY_US, MTK_POLL_TIMEOUT);
-	if (ret < 0) {
+	if (ret) {
 		dev_err(apusys->dev, "apu top on wait RPC PWR_RDY != 0\n");
 		goto err_clk;
 	}
 
-	if (apusys->vcore)
-		regmap_write(apusys->vcore, pd->data->topd->vcore_clr, CG_CLR);
+	if (apusys->vcore) {
+		ret = regmap_write(apusys->vcore,
+				   pd->data->topd->vcore_clr, CG_CLR);
+		if (ret)
+			goto err_clk;
+	}
 
-	if (apusys->conn)
-		regmap_write(apusys->conn, pd->data->topd->conn_clr, CG_CLR);
+	if (apusys->conn) {
+		ret = regmap_write(apusys->conn,
+				   pd->data->topd->conn_clr, CG_CLR);
+		if (ret)
+			goto err_clk;
+	}
 
-	if (apusys->conn1)
-		regmap_write(apusys->conn1, pd->data->topd->conn1_clr, CG_CLR);
+	if (apusys->conn1) {
+		ret = regmap_write(apusys->conn1,
+				   pd->data->topd->conn1_clr, CG_CLR);
+		if (ret)
+			goto err_clk;
+	}
 
 	return 0;
 
@@ -279,27 +346,44 @@ static int apu_top_power_off(struct generic_pm_domain *genpd)
 	struct apusys *apusys = pd->apusys;
 	int ret, tmp;
 
-	if (apusys->vcore)
-		regmap_write(apusys->vcore, pd->data->topd->vcore_clr, CG_CLR);
+	if (apusys->vcore) {
+		ret = regmap_write(apusys->vcore,
+				   pd->data->topd->vcore_clr, CG_CLR);
+		if (ret)
+			return ret;
+	}
 
-	if (apusys->conn)
-		regmap_write(apusys->conn, pd->data->topd->conn_clr, CG_CLR);
+	if (apusys->conn) {
+		ret = regmap_write(apusys->conn,
+				   pd->data->topd->conn_clr, CG_CLR);
+		if (ret)
+			return ret;
+	}
 
-	if (apusys->conn1)
-		regmap_write(apusys->conn1, pd->data->topd->conn1_clr, CG_CLR);
+	if (apusys->conn1) {
+		ret = regmap_write(apusys->conn1,
+				   pd->data->topd->conn1_clr, CG_CLR);
+		if (ret)
+			return ret;
+	}
 
-	regmap_clear_bits(apusys->scpsys,
-			  pd->data->topd->spm_cross_wake_m01,
-			  pd->data->topd->wake_apu);
+	ret = regmap_clear_bits(apusys->scpsys,
+				pd->data->topd->spm_cross_wake_m01,
+				pd->data->topd->wake_apu);
+	if (ret)
+		return ret;
 
-	regmap_set_bits(apusys->rpc, pd->data->topd->rpc_top_con, SLEEP_REQ);
+	ret = regmap_set_bits(apusys->rpc,
+			      pd->data->topd->rpc_top_con, SLEEP_REQ);
+	if (ret)
+		return ret;
 
 	ret = regmap_read_poll_timeout(apusys->rpc,
 				       pd->data->topd->rpc_top_intf_pwr_rdy,
 				       tmp,
 				       (tmp & pd->data->topd->pwr_rdy) == 0x0,
 				       MTK_POLL_DELAY_US, MTK_POLL_TIMEOUT);
-	if (ret < 0) {
+	if (ret) {
 		dev_err(apusys->dev, "apu top off wait RPC PWR_RDY != 0\n");
 		return ret;
 	}
@@ -308,7 +392,7 @@ static int apu_top_power_off(struct generic_pm_domain *genpd)
 				       pd->data->topd->spm_other_pwr, tmp,
 				       (tmp & pd->data->topd->pwr_status) == 0x0,
 				       MTK_POLL_DELAY_US, MTK_POLL_TIMEOUT);
-	if (ret < 0) {
+	if (ret) {
 		dev_err(apusys->dev, "apu top off wait SPM PWR_ACK != 0\n");
 		return ret;
 	}
@@ -324,19 +408,21 @@ static int apu_top_power_off(struct generic_pm_domain *genpd)
 		clk_bulk_disable_unprepare(pd->num_clks, pd->clks);
 	}
 
-	regmap_set_bits(apusys->scpsys,
-			pd->data->topd->spm_ext_buck_iso,
-			pd->data->topd->spm_ext_buck_iso_mask);
+	ret = regmap_set_bits(apusys->scpsys,
+			      pd->data->topd->spm_ext_buck_iso,
+			      pd->data->topd->spm_ext_buck_iso_mask);
+	if (ret)
+		return ret;
 
 	if (apusys->vsram_supply) {
 		ret = regulator_disable(apusys->vsram_supply);
-		if (ret < 0)
+		if (ret)
 			return ret;
 	}
 
 	if (pd->domain_supply) {
 		ret = regulator_disable(pd->domain_supply);
-		if (ret < 0)
+		if (ret)
 			return ret;
 	}
 
@@ -356,7 +442,7 @@ static struct generic_pm_domain *apu_add_one_domain(struct apusys *apusys,
 	ret = of_property_read_u32(node, "reg", &id);
 	if (ret) {
 		dev_dbg(apusys->dev, "%pOF: invalid reg: %d\n", node, ret);
-		return ERR_PTR(-EINVAL);
+		return ERR_PTR(ret);
 	}
 
 	if (id >= apusys->data->num_domains) {
@@ -374,8 +460,14 @@ static struct generic_pm_domain *apu_add_one_domain(struct apusys *apusys,
 	pd->apusys = apusys;
 
 	pd->domain_supply = devm_regulator_get_optional(apusys->dev, "domain");
-	if (IS_ERR(pd->domain_supply))
-		pd->domain_supply = NULL;
+	if (IS_ERR(pd->domain_supply)) {
+		ret = PTR_ERR(pd->domain_supply);
+		if (ret != -EPROBE_DEFER) {
+			dev_dbg(apusys->dev, "domain_supply fail, ret=%d", ret);
+			apusys->vsram_supply = NULL;
+		}
+		return ERR_PTR(ret);
+	}
 
 	/*
 	 * For HW using ipu_if, the clock is switched to 26M
@@ -433,15 +525,15 @@ static struct generic_pm_domain *apu_add_one_domain(struct apusys *apusys,
 	}
 
 	if (apusys->domains[id]) {
-		ret = -EINVAL;
+		ret = -EEXIST;
 		dev_err(apusys->dev, "domain id %d already exists\n", id);
 		goto err_put_clocks;
 	}
 
 	/* set rpc hw init status */
 	ret = apu_top_init_hw(pd);
-	if (ret < 0) {
-		dev_dbg(apusys->dev, "top init fail ret = %d\n", ret);
+	if (ret) {
+		dev_err(apusys->dev, "top init fail ret = %d\n", ret);
 		goto err_put_clocks;
 	}
 
@@ -452,20 +544,11 @@ static struct generic_pm_domain *apu_add_one_domain(struct apusys *apusys,
 	pd->genpd.power_off = apu_top_power_off;
 	pd->genpd.power_on = apu_top_power_on;
 
-	/*
-	 * Initially turn on all domains to make the domains usable
-	 * with !CONFIG_PM and to get the hardware in sync with the
-	 * software.  The unused domains will be switched off during
-	 * late_init time.
-	 */
-	ret = pd->genpd.power_on(&pd->genpd);
-	if (ret < 0) {
-		dev_dbg(apusys->dev, "%pOF: power on domain fail: %d\n",
-			node, ret);
+	ret = pm_genpd_init(&pd->genpd, NULL, true);
+	if (ret) {
+		dev_err(apusys->dev, "init power domain fail\n");
 		goto err_put_clocks;
 	}
-
-	pm_genpd_init(&pd->genpd, NULL, false);
 
 	apusys->domains[id] = &pd->genpd;
 
@@ -487,15 +570,12 @@ static void apu_remove_one_domain(struct apu_domain *pd)
 {
 	int ret;
 
-	if (pd->genpd.power_off)
-		pd->genpd.power_off(&pd->genpd);
-
 	/*
 	 * We're in the error cleanup already, so we only complain,
 	 * but won't emit another error on top of the original one.
 	 */
 	ret = pm_genpd_remove(&pd->genpd);
-	if (ret < 0)
+	if (ret)
 		dev_dbg(pd->apusys->dev,
 			"Remove domain '%s' : %d - state may be inconsistent\n",
 			pd->genpd.name, ret);
@@ -554,6 +634,7 @@ static int apu_pm_probe(struct platform_device *pdev)
 	if (!apusys)
 		return -ENOMEM;
 
+	platform_set_drvdata(pdev, apusys);
 	apusys->dev = dev;
 	apusys->data = data;
 	apusys->pd_data.domains = apusys->domains;
@@ -586,17 +667,17 @@ static int apu_pm_probe(struct platform_device *pdev)
 	/* apusys conn */
 	apusys->conn = syscon_regmap_lookup_by_phandle_optional(np, "mediatek,apu-conn");
 	if (IS_ERR(apusys->conn))
-		dev_info(dev, "No optional phandle apu-conn\n");
+		dev_dbg(dev, "No optional phandle apu-conn\n");
 
 	/* apusys conn1 */
 	apusys->conn1 = syscon_regmap_lookup_by_phandle_optional(np, "mediatek,apu-conn1");
 	if (IS_ERR(apusys->conn1))
-		dev_info(dev, "No optional phandle apu-conn1\n");
+		dev_dbg(dev, "No optional phandle apu-conn1\n");
 
 	/* apusys vcore */
 	apusys->vcore = syscon_regmap_lookup_by_phandle_optional(np, "mediatek,apu-vcore");
 	if (IS_ERR(apusys->vcore))
-		dev_info(dev, "No optional phandle apu-vcore\n");
+		dev_dbg(dev, "No optional phandle apu-vcore\n");
 
 	for_each_available_child_of_node(np, node) {
 		struct generic_pm_domain *domain;
@@ -622,12 +703,25 @@ err_cleanup_domains:
 	return ret;
 }
 
+static int apu_pm_remove(struct platform_device *pdev)
+{
+	struct apusys *apusys = platform_get_drvdata(pdev);
+
+	of_genpd_del_provider(pdev->dev.of_node);
+	apu_domain_cleanup(apusys);
+
+	return 0;
+}
+
 static struct platform_driver apu_pm_driver = {
 	.probe = apu_pm_probe,
+	.remove = apu_pm_remove,
 	.driver = {
 		.name = "mtk-apu-pm",
 		.suppress_bind_attrs = true,
 		.of_match_table = apu_pm_of_match,
 	},
 };
-builtin_platform_driver(apu_pm_driver);
+module_platform_driver(apu_pm_driver);
+MODULE_DESCRIPTION("APU Power Domain Driver");
+MODULE_LICENSE("GPL v2");
