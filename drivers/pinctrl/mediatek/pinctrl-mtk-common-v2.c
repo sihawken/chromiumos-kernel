@@ -201,7 +201,9 @@ int mtk_hw_set_value(struct mtk_pinctrl *hw, const struct mtk_pin_desc *desc,
 
 	if (value < 0 || value > pf.mask)
 		return -EINVAL;
-
+        printk("desc->number:%d, field:%d, value:%dd", desc->number, field, value);
+        if (desc->number ==  9)
+                dump_stack();
 	if (!pf.next)
 		mtk_rmw(hw, pf.index, pf.offset, pf.mask << pf.bitpos,
 			(value & pf.mask) << pf.bitpos);
