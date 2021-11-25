@@ -16,6 +16,24 @@
       "message": "Please add CHROMIUM: tag",
       "revId": "25cb6dc3e9f9e310dbeb99a9dbbb665aea1487bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "923c3916_2a386ca9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-11-25T02:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73035737_c1773f38",
+      "revId": "25cb6dc3e9f9e310dbeb99a9dbbb665aea1487bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
