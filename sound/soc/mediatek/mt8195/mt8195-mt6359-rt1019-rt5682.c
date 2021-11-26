@@ -1048,17 +1048,31 @@ static int mt8195_mt6359_rt1019_rt5682_dev_probe(struct platform_device *pdev)
 		}
 	}
 
+<<<<<<< HEAD   (f45ca6 Revert "CHROMIUM: vfs: Add support for superblock-level drop)
+=======
+	priv = devm_kzalloc(&pdev->dev, sizeof(*priv), GFP_KERNEL);
+	if (!priv) {
+		of_node_put(platform_node);
+		return -ENOMEM;
+	}
+
+>>>>>>> BRANCH (f00712 Linux 5.15.5)
 	snd_soc_card_set_drvdata(card, priv);
 
 	ret = devm_snd_soc_register_card(&pdev->dev, card);
 	if (ret) {
 		dev_err(&pdev->dev, "%s snd_soc_register_card fail %d\n",
 			__func__, ret);
+<<<<<<< HEAD   (f45ca6 Revert "CHROMIUM: vfs: Add support for superblock-level drop)
 		of_node_put(priv->hdmi_node);
 		of_node_put(priv->dp_node);
 		of_node_put(priv->platform_node);
 	}
 
+=======
+
+	of_node_put(platform_node);
+>>>>>>> BRANCH (f00712 Linux 5.15.5)
 	return ret;
 }
 
