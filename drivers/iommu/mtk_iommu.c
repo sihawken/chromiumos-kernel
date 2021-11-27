@@ -657,8 +657,9 @@ static phys_addr_t mtk_iommu_iova_to_phys(struct iommu_domain *domain,
 
 static struct iommu_device *mtk_iommu_probe_device(struct device *dev)
 {
+	unsigned int flag = DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS;
 	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(dev);
-	struct mtk_iommu_data *data;
+	struct mtk_iommu_data *data, *curdata;
 	struct device_link *link;
 	struct device *larbdev;
 	unsigned int larbid, larbidx, i;
@@ -684,10 +685,19 @@ static struct iommu_device *mtk_iommu_probe_device(struct device *dev)
 			}
 		}
 		larbdev = data->larb_imu[larbid].dev;
-		link = device_link_add(dev, larbdev,
-				DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS);
+		link = device_link_add(dev, larbdev, flag);
 		if (!link)
 			dev_err(dev, "Unable to link %s\n", dev_name(larbdev));
+	} else if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_APU)) {
+		/*
+		 * The APU IOMMU HWs must work together. The consumer device
+		 * must connect with all the apu iommu HWs at the same time.
+		 */
+		for_each_m4u(curdata, data->hw_list) {
+			link = device_link_add(dev, curdata->dev, flag);
+			if (!link)
+				dev_err(dev, "Unable to link %s\n", dev_name(curdata->dev));
+		}
 	}
 	return &data->iommu;
 }
@@ -695,7 +705,7 @@ static struct iommu_device *mtk_iommu_probe_device(struct device *dev)
 static void mtk_iommu_release_device(struct device *dev)
 {
 	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(dev);
-	struct mtk_iommu_data *data;
+	struct mtk_iommu_data *data, *curdata;
 	struct device *larbdev;
 	unsigned int larbid;
 
@@ -708,6 +718,9 @@ static void mtk_iommu_release_device(struct device *dev)
 		larbid = MTK_M4U_TO_LARB(fwspec->ids[0]);
 		larbdev = data->larb_imu[larbid].dev;
 		device_link_remove(dev, larbdev);
+	} else if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_APU)) {
+		for_each_m4u(curdata, data->hw_list)
+			device_link_remove(dev, curdata->dev);
 	}
 
 	iommu_fwspec_free(dev);
@@ -979,37 +992,6 @@ static int mtk_iommu_mm_dts_parse(struct device *dev,
 	return 0;
 }
 
-static int mtk_iommu_apu_prepare(struct device *dev)
-{
-	struct device_node *apupower_node;
-	struct platform_device *apudev;
-	struct device_link *link;
-
-	apupower_node = of_find_compatible_node(NULL, NULL, "mediatek,apusys-power");
-	if (!apupower_node) {
-		dev_warn(dev, "Can't find apu power node!\n");
-		return -EINVAL;
-	}
-
-	if (!of_device_is_available(apupower_node)) {
-		of_node_put(apupower_node);
-		return -EPERM;
-	}
-
-	apudev = of_find_device_by_node(apupower_node);
-	if (!apudev) {
-		of_node_put(apupower_node);
-		return -EPROBE_DEFER;
-	}
-	dev_warn(dev, "get apu power node %s.\n", dev_name(&apudev->dev));
-	link = device_link_add(&apudev->dev, dev, DL_FLAG_PM_RUNTIME);
-	if (!link)
-		dev_err(dev, "Unable link %s.\n", apudev->name);
-
-	of_node_put(apupower_node);
-	return 0;
-}
-
 static int mtk_iommu_probe(struct platform_device *pdev)
 {
 	struct mtk_iommu_data   *data;
@@ -1108,10 +1090,6 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 		}
 
 		data->pericfg = infracfg;
-	} else if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_APU)) {
-		ret = mtk_iommu_apu_prepare(dev);
-		if (ret)
-			goto out_runtime_disable;
 	}
 
 	platform_set_drvdata(pdev, data);
