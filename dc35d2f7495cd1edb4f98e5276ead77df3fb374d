@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed044796_44eac3d2",
+        "filename": "drivers/media/platform/qcom/venus/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2021-11-29T20:04:10Z",
+      "side": 1,
+      "message": "The original change for crrev.com/c/2625991 adds nullptr checks for |core-\u003edev_dec| and |core-\u003edev_enc| before using them.\n\nIs the nullptr guard no longer valid?",
+      "revId": "dc35d2f7495cd1edb4f98e5276ead77df3fb374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
