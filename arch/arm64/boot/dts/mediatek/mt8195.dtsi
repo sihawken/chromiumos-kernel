@@ -3829,10 +3829,6 @@
 		mbox-names = "mbox0", "mbox1";
 		mboxes = <&adsp_mailbox0>, <&adsp_mailbox1>;
 		status = "disabled";
-
-		mediatek,dptx-codec = <&dp_tx>;
-		model = "m8195_r1019_5682s";
-		mediatek,platform = <&afe>;
 	};
 
 	adsp_mailbox0: adsp_mailbox0@10816000 {

@@ -373,15 +373,17 @@
 };
 
 &sound {
-//	pinctrl-names = "default";
-//	pinctrl-0 = <&aud_pins_default>;
-//	status = "okay";
-	status = "disabled";
+	pinctrl-names = "default";
+	pinctrl-0 = <&aud_pins_default>;
+	mediatek,adsp = <&adsp>;
+	mediatek,dai-link = "DL2_FE", "DL3_FE", "DL10_FE", "UL4_FE",
+			"UL5_FE", "DPTX_BE", "ETDM1_IN_BE", "ETDM2_IN_BE",
+			"ETDM1_OUT_BE", "ETDM2_OUT_BE","UL_SRC1_BE",
+			"AFE_SOF_DL2", "AFE_SOF_DL3", "AFE_SOF_UL4", "AFE_SOF_UL5";
+	status = "okay";
 };
 
 &adsp {
-	pinctrl-names = "default";
-	pinctrl-0 = <&aud_pins_default>;
 	status = "okay";
 };
 
