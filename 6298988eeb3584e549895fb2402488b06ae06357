@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec72c1e_77a82413",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-11-29T22:23:14Z",
+      "side": 1,
+      "message": "here too?",
+      "revId": "6298988eeb3584e549895fb2402488b06ae06357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "864ad172_6119dbd5",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-11-29T22:23:14Z",
+      "side": 1,
+      "message": "run `chromeos/scripts/kernelconfig olddefconfig` to get the correct ordering\n\nyou\u0027ll also notice that others aren\u0027t normalizing their configs too...",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "6298988eeb3584e549895fb2402488b06ae06357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe9b656f_d76e9a4c",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-11-29T22:23:14Z",
+      "side": 1,
+      "message": "one wrinkle in this approach: do we actually support that for GPU drivers? I thought Chrome hates it if the GPU isn\u0027t up before it starts, and we don\u0027t load most modules until after we get to the login screen\n\nthere\u0027s a chance this works ok because chrome will crash-loop until we eventually (30 seconds later) stop waiting (see /etc/init/failsafe-delay.conf) and continue to load modules, etc., anyway\n\nor I could be wrong, and someone has improved this situation",
+      "range": {
+        "startLine": 25,
+        "startChar": 19,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "6298988eeb3584e549895fb2402488b06ae06357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "049884ce_92a39bad",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-11-29T22:23:14Z",
+      "side": 1,
+      "message": "hint: it goes alphabetically above this line",
+      "revId": "6298988eeb3584e549895fb2402488b06ae06357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
