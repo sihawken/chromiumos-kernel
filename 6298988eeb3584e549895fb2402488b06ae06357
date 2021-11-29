@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e92dd892_d75f1df5",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1474527
+      },
+      "writtenOn": "2021-11-29T22:35:52Z",
+      "side": 1,
+      "message": "I did not notice a difference between module vs built in, i.e. any crashloop timeout, but I agree let\u0027s take the safest approach and have it built-in because the driver will not probe anyway if it is not explicitly enabled in the DT.\n\nI have a slightly unrelated question: I\u0027m adding this to the chromeos-[5_4,5_10,5_15] branches, where do I need to add it for the upstream kernel build? I see branching is a bit different for the kernel-upstream ebuild variant?",
+      "parentUuid": "fe9b656f_d76e9a4c",
+      "range": {
+        "startLine": 25,
+        "startChar": 19,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "6298988eeb3584e549895fb2402488b06ae06357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "049884ce_92a39bad",
         "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
         "patchSetId": 1
