@@ -16,6 +16,24 @@
       "message": "this kernel is shared with GLK and ADL, you cannot disable SOF",
       "revId": "b3e0895a706ece79f12ac21a2433dc21c4103e6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "827ea8d3_026acfaa",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-11-29T21:28:13Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "6ff73e54_de562973",
+      "revId": "b3e0895a706ece79f12ac21a2433dc21c4103e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
