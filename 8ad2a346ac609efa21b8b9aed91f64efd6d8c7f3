@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2511a0e_38e99cab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-11-30T17:08:15Z",
+      "side": 1,
+      "message": "Rubber stamper is quite picky and doesn\u0027t handle clean a-\u003eb-\u003ec cherry picks unless both a and b have been merged. Replacing with a-\u003ec cherry pick and trying again.\n\n",
+      "revId": "8ad2a346ac609efa21b8b9aed91f64efd6d8c7f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
