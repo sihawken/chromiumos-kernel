@@ -16,6 +16,23 @@
       "message": "Unless there\u0027s a conflict there\u0027s not really a reason to base this on the normalization, so I rebased it to ToT for you and it can land.",
       "revId": "cb1a557d203ce6f06d20d64192afdf6dcf2d7e50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b2cefc_9c98deea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:39:51Z",
+      "side": 1,
+      "message": "Oh, though you might have to +2 it too since by rebasing it I became the uploader. Yay our new policies!",
+      "revId": "cb1a557d203ce6f06d20d64192afdf6dcf2d7e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
