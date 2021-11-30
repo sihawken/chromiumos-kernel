@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f98afa56_4c331b4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469103
+      },
+      "writtenOn": "2021-11-30T06:35:29Z",
+      "side": 1,
+      "message": "Hi Tzung-Bi,\n\nWe don\u0027t need to merge these revert patches, because the original patches are still in TOT.",
+      "revId": "1c61c3b381b8ee9755edb18dfc7556fab1a67bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
