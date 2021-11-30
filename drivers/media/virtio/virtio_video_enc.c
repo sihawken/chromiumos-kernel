@@ -534,6 +534,9 @@ static int virtio_video_enc_s_parm(struct file *file, void *priv,
 
 	if (V4L2_TYPE_IS_OUTPUT(a->type)) {
 		frame_interval = timeperframe->numerator * (u64)USEC_PER_SEC;
+		if (!timeperframe->denominator)
+			return -EINVAL;
+
 		do_div(frame_interval, timeperframe->denominator);
 		if (!frame_interval)
 			return -EINVAL;
