@@ -16,6 +16,24 @@
       "message": "Hi Tzung-Bi,\n\nWe don\u0027t need to merge these revert patches, because the original patches are still in TOT.",
       "revId": "1c61c3b381b8ee9755edb18dfc7556fab1a67bb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30986566_85bb71a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-11-30T07:18:35Z",
+      "side": 1,
+      "message": "That was an accident.  Someone rebase the patches...",
+      "parentUuid": "f98afa56_4c331b4f",
+      "revId": "1c61c3b381b8ee9755edb18dfc7556fab1a67bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
