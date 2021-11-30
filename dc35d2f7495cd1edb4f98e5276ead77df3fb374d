@@ -34,6 +34,24 @@
       "parentUuid": "ed044796_44eac3d2",
       "revId": "dc35d2f7495cd1edb4f98e5276ead77df3fb374d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d98f88c8_af89ed36",
+        "filename": "drivers/media/platform/qcom/venus/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2021-11-30T23:42:23Z",
+      "side": 1,
+      "message": "I think adding the checks would be safest for now. Thanks.\n\nI\u0027ve created https://partnerissuetracker.corp.google.com/issues/208505598 to follow up with either:\n\n1. upstreaming the change, or\n2. removing it from the Chromium OS downstream repo.",
+      "parentUuid": "232f0387_9441a824",
+      "revId": "dc35d2f7495cd1edb4f98e5276ead77df3fb374d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
