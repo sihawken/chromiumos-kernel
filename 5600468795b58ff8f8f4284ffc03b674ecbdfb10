@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edfe83a7_81be3f6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-11-30T08:58:49Z",
+      "side": 1,
+      "message": "Joshua, could we start to merge the following patches:\nFROMLIST: mt76: fix timestamp check in tx_status (https://crrev.com/c/3308125)\nFROMLIST: mt76: mt7921s: fix the device cannot sleep deeply in suspend (https://crrev.com/c/3291951)\nFROMLIST: mt76: mt7921: move mt76_connac_mcu_set_hif_suspend to bus-related files (https://crrev.com/c/3291950)",
+      "revId": "5600468795b58ff8f8f4284ffc03b674ecbdfb10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
