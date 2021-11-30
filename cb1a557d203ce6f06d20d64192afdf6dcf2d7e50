@@ -33,6 +33,23 @@
       "message": "Oh, though you might have to +2 it too since by rebasing it I became the uploader. Yay our new policies!",
       "revId": "cb1a557d203ce6f06d20d64192afdf6dcf2d7e50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76ac7dc5_9b20f12c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:49:35Z",
+      "side": 1,
+      "message": "Ah! Actually, this is probably not normalized anymore. I think this is part of what\u0027s wrong/confusing about the normalization CL. Since PANFROST has \"select\" statements in it then it mucks up the defaults after PANFROST is enabled. So really you should do.\n\n1. With no changes, normalize.\n2. Commit that CL.\n3. Add your panfrost changes and normalize.\n4. Commit that CL.\n\nIf CL #2 doesn\u0027t conflict with CL #1 then you can upload them with no dependencies. Otherwise you need to upload CL #2 atop CL #1.\n\nDoes that make sense?",
+      "revId": "cb1a557d203ce6f06d20d64192afdf6dcf2d7e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
