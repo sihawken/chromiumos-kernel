@@ -521,7 +521,7 @@ static int cmdq_suspend(struct device *dev)
 		thread = &cmdq->thread[i];
 		if (!list_empty(&thread->task_busy_list)) {
 			/* try to clear all task in this thread */
-			cmdq_mbox_flush(thread->chan, 2000);
+			//cmdq_mbox_flush(thread->chan, 2000);
 			dev_warn(dev, "thread[%d] exist running task(s) in suspend\n", i);
 		}
 	}

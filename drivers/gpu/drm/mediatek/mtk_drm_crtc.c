@@ -10,6 +10,7 @@
 #include <linux/soc/mediatek/mtk-cmdq.h>
 #include <linux/soc/mediatek/mtk-mmsys.h>
 #include <linux/soc/mediatek/mtk-mutex.h>
+#include <linux/ktime.h>
 
 #include <asm/barrier.h>
 
@@ -24,6 +25,8 @@
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_gem.h"
 #include "mtk_drm_plane.h"
+
+#define CMDQ_GET_TIME_US	(ktime_to_ns(ktime_get())/1000)
 
 /*
  * struct mtk_drm_crtc - MediaTek specific crtc structure.
@@ -66,6 +69,7 @@ struct mtk_drm_crtc {
 	/* lock for display hardware access */
 	struct mutex			hw_lock;
 	bool				config_updating;
+	struct completion		cmplt;
 };
 
 struct mtk_crtc_state {
@@ -315,6 +319,7 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 	}
 
 	mtk_crtc->cmdq_vblank_cnt = 0;
+	complete(&mtk_crtc->cmplt);
 }
 #endif
 
@@ -524,7 +529,7 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 }
 
 static void mtk_drm_crtc_update_config(struct mtk_drm_crtc *mtk_crtc,
-				       bool needs_vblank)
+				       bool needs_vblank, bool blocking)
 {
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	struct cmdq_pkt *cmdq_handle = &mtk_crtc->cmdq_handle;
@@ -533,6 +538,7 @@ static void mtk_drm_crtc_update_config(struct mtk_drm_crtc *mtk_crtc,
 	struct mtk_drm_private *priv = crtc->dev->dev_private;
 	unsigned int pending_planes = 0, pending_async_planes = 0;
 	int i;
+	u64 start, end;
 
 	mutex_lock(&mtk_crtc->hw_lock);
 	mtk_crtc->config_updating = true;
@@ -568,6 +574,8 @@ static void mtk_drm_crtc_update_config(struct mtk_drm_crtc *mtk_crtc,
 	if (mtk_crtc->cmdq_client.chan) {
 		mbox_flush(mtk_crtc->cmdq_client.chan, 2000);
 		cmdq_handle->cmd_buf_size = 0;
+		mtk_crtc->cmdq_client.client.tx_block = blocking;
+		mtk_crtc->cmdq_client.client.tx_tout = (blocking) ? 1000 : 0;
 		cmdq_pkt_clear_event(cmdq_handle, mtk_crtc->cmdq_event);
 		cmdq_pkt_wfe(cmdq_handle, mtk_crtc->cmdq_event, false);
 		mtk_crtc_ddp_config(crtc, cmdq_handle);
@@ -585,8 +593,14 @@ static void mtk_drm_crtc_update_config(struct mtk_drm_crtc *mtk_crtc,
 		 */
 		mtk_crtc->cmdq_vblank_cnt = 3;
 
+		start = CMDQ_GET_TIME_US;
 		mbox_send_message(mtk_crtc->cmdq_client.chan, cmdq_handle);
 		mbox_client_txdone(mtk_crtc->cmdq_client.chan, 0);
+		if (blocking)
+			wait_for_completion(&mtk_crtc->cmplt);
+		end = CMDQ_GET_TIME_US;
+
+		pr_info("blocking:%d, cost=%llu us\n", blocking, end-start);
 	}
 #endif
 	mtk_crtc->config_updating = false;
@@ -650,7 +664,7 @@ void mtk_drm_crtc_async_update(struct drm_crtc *crtc, struct drm_plane *plane,
 	if (!mtk_crtc->enabled)
 		return;
 
-	mtk_drm_crtc_update_config(mtk_crtc, false);
+	mtk_drm_crtc_update_config(mtk_crtc, false, false);
 }
 
 static void mtk_drm_crtc_atomic_enable(struct drm_crtc *crtc,
@@ -699,7 +713,7 @@ static void mtk_drm_crtc_atomic_disable(struct drm_crtc *crtc,
 	}
 	mtk_crtc->pending_planes = true;
 
-	mtk_drm_crtc_update_config(mtk_crtc, false);
+	mtk_drm_crtc_update_config(mtk_crtc, false, true);
 	/* Wait for planes to be disabled */
 	drm_crtc_wait_one_vblank(crtc);
 
@@ -743,7 +757,7 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 			mtk_ddp_gamma_set(mtk_crtc->ddp_comp[i], crtc->state);
 			mtk_ddp_ctm_set(mtk_crtc->ddp_comp[i], crtc->state);
 		}
-	mtk_drm_crtc_update_config(mtk_crtc, !!mtk_crtc->event);
+	mtk_drm_crtc_update_config(mtk_crtc, !!mtk_crtc->event, false);
 }
 
 static const struct drm_crtc_funcs mtk_crtc_funcs = {
@@ -954,7 +968,10 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 	mtk_crtc->cmdq_client.client.dev = mtk_crtc->mmsys_dev;
 	mtk_crtc->cmdq_client.client.tx_block = false;
 	mtk_crtc->cmdq_client.client.knows_txdone = true;
+	mtk_crtc->cmdq_client.client.tx_tout = 0;
 	mtk_crtc->cmdq_client.client.rx_callback = ddp_cmdq_cb;
+
+	init_completion(&mtk_crtc->cmplt);
 	mtk_crtc->cmdq_client.chan =
 			mbox_request_channel(&mtk_crtc->cmdq_client.client, i);
 	if (IS_ERR(mtk_crtc->cmdq_client.chan)) {
