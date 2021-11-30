@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "605c597c_d2801656",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474527
+      },
+      "writtenOn": "2021-11-30T11:34:04Z",
+      "side": 1,
+      "message": "@Brian I\u0027ve created a new CL which does the config normalization then rebased this one on top of it, keeping the  values normalized. Please tell me if you are ok with this approach then I\u0027ll apply it to v5.4 and v5.10 as well. Thanks!",
+      "revId": "fbafb2ce4a9473f78f92cb7754878c01fe5cfbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
