@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db4a3001_a7b50e40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 231
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-12-01T04:57:29Z",
+      "side": 1,
+      "message": "I checkout the v8 series backported in this chain and it can\u0027t compile:\n\ncc58c4af0c9a41 FROMLIST: soc: mediatek: mutex: add functions that operate registers by CMDQ\n65e193f01f68ca FROMLIST: soc: mediatek: mmsys: add support for ISP control\n344745edc67151 BACKPORT: FROMLIST: soc: mediatek: mmsys: add support for MDP\n39e9ab0a54e7f0 FROMLIST: soc: mediatek: mutex: add support for MDP\n8646ba2d763147 FROMLIST: media: mtk-mdp3: fix several settings from upstream review\nb37b0803daba60 FROMLIST: arm64: dts: mt8183: Fix Mediatek MDP3 sub-component\n\n/mnt/host/source/src/third_party/kernel/v5.10/drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:1217:6: error: unused variable \u0027i\u0027 [-Werror,-Wunused-variable]\n        int i, ret;\n            ^\n1 error generated.\n/mnt/host/source/src/third_party/kernel/v5.10/drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:135:3: error: implicit declaration of function \u0027mtk_mutex_add_mdp_mod\u0027 [-Werror,-Wimplicit-function-declaration]\n                mtk_mutex_add_mdp_mod(mutex[mutex_id], subfrm-\u003emutex_mod, cmd);\n                ^\n/mnt/host/source/src/third_party/kernel/v5.10/drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:135:3: note: did you mean \u0027mtk_mutex_add_comp\u0027?\n/mnt/host/source/src/third_party/kernel/v5.10/include/linux/soc/mediatek/mtk-mutex.h:17:6: note: \u0027mtk_mutex_add_comp\u0027 declared here\nvoid mtk_mutex_add_comp(struct mtk_mutex *mutex,\n     ^\n",
+      "revId": "490c71982d1b561af2d65615e1753e2c92d5bcae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7b65446_d5602afd",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
         "patchSetId": 231
