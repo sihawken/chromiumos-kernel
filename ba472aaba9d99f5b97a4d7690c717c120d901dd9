@@ -46,6 +46,30 @@
       },
       "revId": "ba472aaba9d99f5b97a4d7690c717c120d901dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae89a65e_711c84e5",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-01T15:51:42Z",
+      "side": 1,
+      "message": "\u003e Good catch! I changed this back to \u003dy and I see `CONFIG_DEVFREQ_GOV_SIMPLE_ONDEMAND\u003dy` also got removed. Still no conflicts.\n\nRight. This is because it\u0027s now \"selected\" by panfrost and thus it (and PM_DEVFREQ) are now default and go out of the \"defconfig\". That\u0027s totally fine, though if we ever _disable_ panfrost it\u0027s something we\u0027d have to be aware of it(we\u0027d have to re-add them back in).\n\n\n\u003e Unrelated question: do you want me to repeat this process for v5.10 and v5.4 so I can enable panfrost in those as well?\n\nYes, thanks!",
+      "parentUuid": "f1156610_244d4acc",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 21
+      },
+      "revId": "ba472aaba9d99f5b97a4d7690c717c120d901dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
