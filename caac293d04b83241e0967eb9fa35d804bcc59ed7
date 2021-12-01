@@ -16,6 +16,23 @@
       "message": "Thanks for the fix! I also created a fix for the Android V4L2 encoder.",
       "revId": "caac293d04b83241e0967eb9fa35d804bcc59ed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67b4cc59_c839b7f8",
+        "filename": "drivers/media/virtio/virtio_video_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-12-01T01:41:49Z",
+      "side": 1,
+      "message": "As per the V4L2 doc (https://www.kernel.org/doc/html/v4.9/media/uapi/v4l/vidioc-g-parm.html), about the timeperframe field:\n\n\"To reset manually applications can just set this field to zero.\"\n\nSo having a zero denominator is a valid use-case, in which case it seems we should just reset to the default value (which may mean no limit?)",
+      "revId": "caac293d04b83241e0967eb9fa35d804bcc59ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
