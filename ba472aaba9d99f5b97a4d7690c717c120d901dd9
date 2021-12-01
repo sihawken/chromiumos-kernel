@@ -22,6 +22,30 @@
       },
       "revId": "ba472aaba9d99f5b97a4d7690c717c120d901dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1156610_244d4acc",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1474527
+      },
+      "writtenOn": "2021-12-01T15:47:57Z",
+      "side": 1,
+      "message": "Good catch! I changed this back to \u003dy and I see `CONFIG_DEVFREQ_GOV_SIMPLE_ONDEMAND\u003dy` also got removed. Still no conflicts.\n\nUnrelated question: do you want me to repeat this process for v5.10 and v5.4 so I can enable panfrost in those as well?",
+      "parentUuid": "81f8dfe9_9b6eff8f",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 21
+      },
+      "revId": "ba472aaba9d99f5b97a4d7690c717c120d901dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
