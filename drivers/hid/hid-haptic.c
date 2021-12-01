@@ -400,7 +400,7 @@ static void effect_set_default(struct ff_effect *effect)
 	effect->type = FF_HID;
 	effect->id = -1;
 	effect->u.hid.hid_usage = HID_HP_WAVEFORMNONE & HID_USAGE;
-	effect->u.hid.intensity = 100;
+	effect->u.hid.intensity = 20;
 	effect->u.hid.retrigger_period = 0;
 	effect->u.hid.repeat_count = 0;
 }
