@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e45fa86_6bf0df22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-01T05:29:34Z",
+      "side": 1,
+      "message": "BUG\u003db:193742018",
+      "revId": "25ec42f09b1c4ef6391393312aea7d88f2999153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
