@@ -16,6 +16,24 @@
       "message": "Somewhat of a blind +2 since I don\u0027t know this code very well. Normally I also don\u0027t like picking patches in the middle of the series without picking the earlier ones, but since you sent the series I assume you know that it\u0027s safe. Presumably we\u0027ll pick the rest eventually anyway since we want v4l2 compliant on chromeos-5.15 anyway?",
       "revId": "a09d3bd83a1d389f7f45e0fd344bc1be5e642213",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "461c14b6_7d02c770",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-12-01T21:20:30Z",
+      "side": 1,
+      "message": "Lets add the whole series. Do not leave for tomorrow what you can do today :P",
+      "parentUuid": "4b6c5d55_f093b886",
+      "revId": "a09d3bd83a1d389f7f45e0fd344bc1be5e642213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
