@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaea7883_4d665255",
+        "filename": "drivers/media/usb/uvc/uvc_metadata.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-12-01T06:05:33Z",
+      "side": 1,
+      "message": "I liked the previous name better! Meta TA-DA!",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 41
+      },
+      "revId": "e33ab07851bb8e92f3cfccfd8755bae0744169fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
