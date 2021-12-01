@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04678254_321e508e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288602
+      },
+      "writtenOn": "2021-12-01T00:03:30Z",
+      "side": 1,
+      "message": "Thanks for the fix! I also created a fix for the Android V4L2 encoder.",
+      "revId": "caac293d04b83241e0967eb9fa35d804bcc59ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
