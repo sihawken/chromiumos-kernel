@@ -22,6 +22,30 @@
       },
       "revId": "2b1198e86f70f91f750baa419067bcb82ee60083",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f2e44af_af560be5",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-crd.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-12-01T19:36:11Z",
+      "side": 1,
+      "message": "true, missed that, but needs to be fixed upstream",
+      "parentUuid": "95f39ab8_72c8dd26",
+      "range": {
+        "startLine": 82,
+        "startChar": 11,
+        "endLine": 82,
+        "endChar": 19
+      },
+      "revId": "2b1198e86f70f91f750baa419067bcb82ee60083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
