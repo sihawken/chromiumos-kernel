@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7b65446_d5602afd",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 231
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-12-01T04:55:32Z",
+      "side": 1,
+      "message": "Where is this function defined? It\u0027s removed in later CL?",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 23
+      },
+      "revId": "490c71982d1b561af2d65615e1753e2c92d5bcae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
