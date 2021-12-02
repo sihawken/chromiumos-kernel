@@ -118,6 +118,30 @@
       },
       "revId": "4deb27e505e2d724e2625f4d25ff1de169be475e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dd43653_8260735d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-02T23:04:29Z",
+      "side": 1,
+      "message": "\u003e @Brian Yes, the \"wrong\" driver fails to probe. I have not studied the full implications or effects of one or the other driver failing to probe. In theory each probe() should fail early, cleanup and leave the HW in a sane state, but who knows what these drivers do between their various revisions. 😊\n\nSure, each should [*] clean up after themselves. If one fails and the other succeeds, then I guess technically this is OK. That tends to spam up the logs, but maybe no other harm?\n\n\u003e If you think it is more prudent, we could go back to my initial proposal of multiplexing the drivers via the portage USE flag + cfg fragment?\n\nI\u0027m not sure. This makes me a little uneasy, but maybe that\u0027s unwarranted. I wonder what Mediatek owners think.\n\nAnyway, I see you already landed the 5.15 change, but it seems like at the very least this description could be written more accurately.\n\n[*] \"Should\" is sometimes a gaping hole; many drivers aren\u0027t very well tested w.r.t. error handling and cleanup.",
+      "parentUuid": "e16c3ade_a9efd932",
+      "range": {
+        "startLine": 11,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "4deb27e505e2d724e2625f4d25ff1de169be475e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
