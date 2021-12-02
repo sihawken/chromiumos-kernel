@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43ad3f1f_6807d408",
+        "filename": "drivers/soc/mediatek/apusys/apu-ipi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-12-02T09:31:42Z",
+      "side": 1,
+      "message": "hi, Pi-cheng,\nIf I remove the log, the ipi will timeout when after modprobe apu.",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 3
+      },
+      "revId": "5e333d2fd9a5d29571b1b873a32a6786fc99e178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
