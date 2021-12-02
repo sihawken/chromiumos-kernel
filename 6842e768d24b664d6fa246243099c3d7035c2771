@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ae04bc3_2c65eb28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-02T22:24:36Z",
+      "side": 1,
+      "message": "* Part of a 21-part series upstream \u003chttps://lore.kernel.org/all/20210618122923.385938-1-ribalda@chromium.org/\u003e\n* We have all 21 parts if you could ones that already came in through stable.\n* Parts are in roughly the same order as landed upstream (patch 2 and 3 are swapped but it doesn\u0027t matter).\n* No other pathes in `drivers/media/usb/uvc/` in mainline that aren\u0027t part of our picks. The only one I see right now that\u0027s not part of this 21-part series is removing the unused include which is picked after this. Also, 5.15 is super close to mainline so seems highly unlikely that there are missing hidden dependencies.",
+      "revId": "6842e768d24b664d6fa246243099c3d7035c2771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
