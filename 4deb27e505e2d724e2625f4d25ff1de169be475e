@@ -46,6 +46,30 @@
       },
       "revId": "4deb27e505e2d724e2625f4d25ff1de169be475e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eee71703_309fe04b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-02T20:04:13Z",
+      "side": 1,
+      "message": "So IIUC, the presence of certain extra non-upstream properties (or lack of certain upstream ones) causes only one driver to probe successfully and the other will EPROBE_DEFER (and then we try the other if needed)? Because both are potential probe() candidates. Or are we depending on some implementation specifics about which driver gets tried first?\n\nSorry, I\u0027m not actually that familiar with providing 2 drivers for the same device. I\u0027m just hoping we\u0027re not adding a land-mine here.",
+      "parentUuid": "9b57f8fa_c36f7ffa",
+      "range": {
+        "startLine": 11,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "4deb27e505e2d724e2625f4d25ff1de169be475e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
