@@ -142,6 +142,30 @@
       },
       "revId": "4deb27e505e2d724e2625f4d25ff1de169be475e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ead263a2_30e73f2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1474527
+      },
+      "writtenOn": "2021-12-02T23:27:42Z",
+      "side": 1,
+      "message": "Yes, I\u0027ll try to improve the commit message to make it more clear, sure. Sorry for moving so fast. We can drop the 5.15 change if you wish then re-land, or we could even go the USE flag + cfg fragment approach if you wish. I\u0027m open to all variants.\n\nLet\u0027s see what MTK owners think.",
+      "parentUuid": "4dd43653_8260735d",
+      "range": {
+        "startLine": 11,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "4deb27e505e2d724e2625f4d25ff1de169be475e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
