@@ -166,6 +166,30 @@
       },
       "revId": "4deb27e505e2d724e2625f4d25ff1de169be475e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7232c098_eb0c3ca4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-02T23:32:37Z",
+      "side": 1,
+      "message": "I\u0027m with Brian in being a little uneasy about relying on the drivers to play nicely if they\u0027re both trying to probe. I\u0027d rather we do _something_ that makes it more deterministic. \n\nI still don\u0027t really love the eclass snippet, but it might be OK in the short term if these drivers really are both trying to probe. The only other things I can think of is to have some type of CHROMIUM patch that _will_ change the compatible one way or the other. This wouldn\u0027t be something that would go upstream but would allow us to switch over one board at a time... I would tend to prefer that over the USE flags just because it\u0027s less \"surprising\". I always tend to assume that the kernels for all the boards in the same family are interchangable (in fact, I just build one kernel and send it over to all similar boards by adding \"--board\u003d\" to update_kernel). If we have per-board USE flags that change important drivers then that would be surprising to me and hard to discover. However, a local hack to change dts compatible would be easy to discover.\n\nHappy to let mediatek owners decide, though...",
+      "parentUuid": "ead263a2_30e73f2e",
+      "range": {
+        "startLine": 11,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "4deb27e505e2d724e2625f4d25ff1de169be475e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
