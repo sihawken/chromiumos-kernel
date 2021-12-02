@@ -16,6 +16,24 @@
       "message": "I\u0027m looking at the patch and it doesn\u0027t seem to be reviewed by anyone upstream, besides that it\u0027s also FROMLIST which we greatly discourage.\n\nIs there a stressing reason why this is needed right now before waiting for a review and a merge upstream?",
       "revId": "e600870633c6169bffa66e9483eb2785cf14a9eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4aae416_16eb249e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 71
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2021-12-02T07:02:38Z",
+      "side": 1,
+      "message": "This patch has been internal Reviewed-by: CK Hu \u003cck.hu@mediatek.com\u003e.\nIt will be Reviewed-by: Chun-Kuang Hu \u003cchunkuang.hu@kernel.org\u003e maybe tomorrow.",
+      "parentUuid": "20ee2e6d_7caf8297",
+      "revId": "e600870633c6169bffa66e9483eb2785cf14a9eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
