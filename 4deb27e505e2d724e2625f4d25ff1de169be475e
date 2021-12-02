@@ -70,6 +70,30 @@
       },
       "revId": "4deb27e505e2d724e2625f4d25ff1de169be475e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14a24574_883ab70c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-02T20:07:05Z",
+      "side": 1,
+      "message": "\u003e the other will EPROBE_DEFER (and then we try the other if needed)?\n\nActually, it\u0027s more likely the \"wrong\" one will fail with a different error code (ENODEV?), because the properties it expects will be missing entirely, rather than present but not-yet-active. And I don\u0027t know what happens if one driver hits ENODEV.",
+      "parentUuid": "eee71703_309fe04b",
+      "range": {
+        "startLine": 11,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "4deb27e505e2d724e2625f4d25ff1de169be475e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
