@@ -15,6 +15,33 @@
 		stdout-path = "serial0:921600n8";
 	};
 
+	ppvarn_lcd: ppvarn-lcd {
+		compatible = "regulator-fixed";
+		regulator-name = "ppvarn_lcd";
+		pinctrl-name = "default";
+		pinctrl-0 = <&ppvarn_lcd_en>;
+		enable-active-high;
+		gpio = <&pio 53 GPIO_ACTIVE_HIGH>;
+	};
+
+	ppvarp_lcd: ppvarp-lcd {
+		compatible = "regulator-fixed";
+		regulator-name = "ppvarp_lcd";
+		pinctrl-name = "default";
+		pinctrl-0 = <&ppvarn_lcd_en>;
+		enable-active-high;
+		gpio = <&pio 52 GPIO_ACTIVE_HIGH>;
+	};
+
+	pp1800_lcd: pp1800-lcd {
+		compatible = "regulator-fixed";
+		regulator-name = "pp1800_lcd";
+		pinctrl-name = "default";
+		pinctrl-0 = <&pp1800_lcd_en>;
+		enable-active-high;
+		gpio = <&pio 54 GPIO_ACTIVE_HIGH>;
+	};
+
 	usb_p0_vbus: regulator@0 {
 		compatible = "regulator-fixed";
 		regulator-name = "vbus0";
@@ -34,6 +61,47 @@
 		regulator-always-on;
 		gpio = <&pio 94 GPIO_ACTIVE_HIGH>;
 	};
+};
+
+&disp_dsi {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+	panel0 {
+		compatible = "boe,tv101wum-nl6";
+		reg = <0>;
+		enable-gpios = <&pio 98 0>;
+		leden-gpios = <&pio 49 0>;
+		avdd-supply = <&ppvarn_lcd>;
+		avee-supply = <&ppvarp_lcd>;
+		pp1800-supply = <&pp1800_lcd>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&panel_pins_default>;
+		status = "okay";
+		port {
+			panel_in: endpoint {
+				remote-endpoint = <&dsi_out>;
+			};
+		};
+	};
+
+	ports {
+		port {
+			dsi_out: endpoint {
+				remote-endpoint = <&panel_in>;
+			};
+		};
+	};
+};
+
+&disp_pwm {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pwm0_gpio_def_cfg>;
+	status = "okay";
+};
+
+&mipi_tx_config {
+	status = "okay";
 };
 
 &pio {
@@ -112,6 +180,43 @@
 				 <PINMUX_GPIO41__FUNC_SPINOR_IO3>;
 			drive-strength = <MTK_DRIVE_6mA>;
 			bias-pull-up;
+		};
+	};
+
+	ppvarp_lcd_en: ppvarp-lcd-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO52__FUNC_GPIO52>;
+			output-high;
+		};
+	};
+
+	ppvarn_lcd_en: ppvarn-lcd-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO53__FUNC_GPIO53>;
+			output-high;
+		};
+	};
+
+	pp1800_lcd_en: pp1800-lcd-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO54__FUNC_GPIO54>;
+			output-high;
+		};
+	};
+
+	panel_pins_default: panel_pins_default {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO98__FUNC_GPIO98>,
+				<PINMUX_GPIO49__FUNC_GPIO49>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+
+	pwm0_gpio_def_cfg: pwm0default {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO97__FUNC_DISP_PWM>;
+			output-high;
 		};
 	};
 
