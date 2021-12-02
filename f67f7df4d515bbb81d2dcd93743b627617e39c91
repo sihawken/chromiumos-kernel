@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91355bcb_6f0651de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2021-12-02T05:50:01Z",
+      "side": 1,
+      "message": "The merge conflict resolution looks reasonable. Thanks.\n\nLooking at the missing commit that you mentioned, is there any benefit to making VIDC_WORK_MODE_1 get used for low SD decode and on Trogdor? If so, we should probably cherry-pick [0] well.\n\n[0]: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d1ad175952bbcafabd75b399e7fb656ac8ca5d7a5",
+      "revId": "f67f7df4d515bbb81d2dcd93743b627617e39c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
