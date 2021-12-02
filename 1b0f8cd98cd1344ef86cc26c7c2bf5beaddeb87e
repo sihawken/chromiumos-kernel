@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "303ed0b2_9cae0184",
+        "filename": "drivers/hid/hid-haptic.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-12-02T19:31:10Z",
+      "side": 1,
+      "message": "ordinal will be the last match or 0 if there is no match. Is this intended ?",
+      "revId": "1b0f8cd98cd1344ef86cc26c7c2bf5beaddeb87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ff6bca_63dcb226",
+        "filename": "drivers/hid/hid-haptic.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-12-02T19:31:10Z",
+      "side": 1,
+      "message": "i will never be \u003c 1 here since it is initialized with 1 above. In reality, i will always be either 1 or equal to haptic-\u003emax_waveform_id since the loop does not have an abort condition.",
+      "revId": "1b0f8cd98cd1344ef86cc26c7c2bf5beaddeb87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c08997b8_521e9029",
+        "filename": "drivers/hid/hid-haptic.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-12-02T19:31:10Z",
+      "side": 1,
+      "message": "This finds the last match. Is this intentional ? Why not the first match ? That warrants an explanation.",
+      "revId": "1b0f8cd98cd1344ef86cc26c7c2bf5beaddeb87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "005c9434_1548d59b",
+        "filename": "drivers/hid/hid-haptic.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-12-02T19:31:10Z",
+      "side": 1,
+      "message": "kzalloc followed by sprintf (overwriting it) seems pointless.",
+      "revId": "1b0f8cd98cd1344ef86cc26c7c2bf5beaddeb87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7269e118_970bb5c9",
+        "filename": "drivers/hid/hid-haptic.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-12-02T19:31:10Z",
+      "side": 1,
+      "message": "Unless I am missing something this (and all subsequent error handling) leaks \"name\".",
+      "revId": "1b0f8cd98cd1344ef86cc26c7c2bf5beaddeb87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
