@@ -69,6 +69,24 @@
       "parentUuid": "67b4cc59_c839b7f8",
       "revId": "caac293d04b83241e0967eb9fa35d804bcc59ed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7254ddf6_f3c4e4b5",
+        "filename": "drivers/media/virtio/virtio_video_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-12-02T06:34:40Z",
+      "side": 1,
+      "message": "If the entire `timeperframe` field is zero\u0027d, then the denominator is necessarily going to be zero as well. Unless you want to reset if the entire field is zero, and return -EINVAL if the denominator is zero but not the numerator? In this case I think this patch is still the right place to do it.\n\nUnfortunately the doc is not very clear about what should be done when invalid values are passed. Typically for V4L2 controls the driver will set the closest valid values and never return an error (requiring the client to check for the adjusted values), but I am not sure whether this logic also applies to S_PARM...",
+      "parentUuid": "ff0af771_9448e5ab",
+      "revId": "caac293d04b83241e0967eb9fa35d804bcc59ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
