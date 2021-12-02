@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75476fcd_797b9a30",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-m2m.c",
+        "patchSetId": 236
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-12-02T13:50:03Z",
+      "side": 0,
+      "message": "These 2 lines are added in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3281656\n\nDo we need to update them when backporting v9?",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 88
+      },
+      "revId": "39caeb5a1c8da2fe1ad97a8935667f7d0df60a56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
