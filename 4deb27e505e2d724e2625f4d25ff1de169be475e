@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79b408a7_bfcc60cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-02T18:33:57Z",
+      "side": 1,
+      "message": "is that actually true? if I\u0027m reading right, both drivers bind to the same compatible strings (modulo a few seemingly-irrelevant diffs) -- which makes sense. What actually differentiates?\n\n(It kinda seems like one *shouldn\u0027t* be specifying drivers in DT -- that\u0027s a SW thing, not a HW description.)",
+      "range": {
+        "startLine": 11,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "4deb27e505e2d724e2625f4d25ff1de169be475e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
