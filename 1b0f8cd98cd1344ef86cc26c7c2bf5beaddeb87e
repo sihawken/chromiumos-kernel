@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa37d19_1f9b4f02",
+        "filename": "drivers/hid/hid-haptic.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-12-03T16:28:36Z",
+      "side": 1,
+      "message": "Ack, adding break here. There should be just a single match.",
+      "parentUuid": "303ed0b2_9cae0184",
+      "revId": "1b0f8cd98cd1344ef86cc26c7c2bf5beaddeb87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08ff6bca_63dcb226",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-12-02T19:31:10Z",
       "side": 1,
       "message": "i will never be \u003c 1 here since it is initialized with 1 above. In reality, i will always be either 1 or equal to haptic-\u003emax_waveform_id since the loop does not have an abort condition.",
+      "revId": "1b0f8cd98cd1344ef86cc26c7c2bf5beaddeb87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d089167_92668c08",
+        "filename": "drivers/hid/hid-haptic.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-12-03T16:28:36Z",
+      "side": 1,
+      "message": "Ack. Brainfart, I think I meant to compare ordinal against 1.",
+      "parentUuid": "08ff6bca_63dcb226",
       "revId": "1b0f8cd98cd1344ef86cc26c7c2bf5beaddeb87e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "870b20b2_9b52de8c",
+        "filename": "drivers/hid/hid-haptic.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-12-03T16:28:36Z",
+      "side": 1,
+      "message": "Ack. Just didn\u0027t add `break` here. First match is OK, though I would expect there is just going to be a single match; is it common for a hid device to have multiple inputs with HID_DG_TOUCHPAD application?",
+      "parentUuid": "c08997b8_521e9029",
+      "revId": "1b0f8cd98cd1344ef86cc26c7c2bf5beaddeb87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "005c9434_1548d59b",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae5a1980_d2f46bc5",
+        "filename": "drivers/hid/hid-haptic.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-12-03T16:28:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "005c9434_1548d59b",
+      "revId": "1b0f8cd98cd1344ef86cc26c7c2bf5beaddeb87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7269e118_970bb5c9",
@@ -82,6 +154,24 @@
       "writtenOn": "2021-12-02T19:31:10Z",
       "side": 1,
       "message": "Unless I am missing something this (and all subsequent error handling) leaks \"name\".",
+      "revId": "1b0f8cd98cd1344ef86cc26c7c2bf5beaddeb87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4459bc12_191d07de",
+        "filename": "drivers/hid/hid-haptic.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-12-03T16:28:36Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "7269e118_970bb5c9",
       "revId": "1b0f8cd98cd1344ef86cc26c7c2bf5beaddeb87e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
