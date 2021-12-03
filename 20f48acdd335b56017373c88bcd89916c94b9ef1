@@ -16,6 +16,23 @@
       "message": "The patch has refreshed to v4.  Jason already synced the code with CK (one of MTK\u0027s maintainer) offline.\n\nOnce we get R-b tags on the upstream mailing list, we could start to merge the patch first.",
       "revId": "20f48acdd335b56017373c88bcd89916c94b9ef1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa41f3b_889e98c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 74
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-03T00:49:52Z",
+      "side": 1,
+      "message": "Got R-b on upstream mailing list",
+      "revId": "20f48acdd335b56017373c88bcd89916c94b9ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
