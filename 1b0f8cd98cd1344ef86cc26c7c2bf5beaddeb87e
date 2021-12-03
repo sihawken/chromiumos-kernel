@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbee4b75_ab4da210",
+        "filename": "drivers/hid/hid-haptic.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-12-03T16:37:09Z",
+      "side": 1,
+      "message": "I don\u0027t know if there can/will be more than one match(es). That isn\u0027t the point, though. If a single match is expected, break; should be there because it is more efficient. The code, as it was, only makes sense if \"last match\" is explicitly wanted, and that should be documented to prevent people looking at the code from wondering if the missing break is intentional.",
+      "parentUuid": "870b20b2_9b52de8c",
+      "revId": "1b0f8cd98cd1344ef86cc26c7c2bf5beaddeb87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "005c9434_1548d59b",
