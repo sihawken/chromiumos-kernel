@@ -548,12 +548,15 @@ static void apu_power_work_fn(struct work_struct *work)
 static int apu_power_genpd_notifier(struct notifier_block *nb,
 				    unsigned long event, void *data)
 {
+	struct mtk_apu *apu = container_of(apu_pwr_work, struct mtk_apu, pwr_work);
 	switch (event) {
 	case GENPD_NOTIFY_OFF:
+		apu->top_genpd = false;
 		pr_info("%s: apu top off\n", __func__);
 		queue_work(apu_pwr_wq, apu_pwr_work);
 		break;
 	case GENPD_NOTIFY_ON:
+		apu->top_genpd = true;
 		pr_info("%s: apu top on\n", __func__);
 		break;
 	default:
@@ -577,7 +580,6 @@ static int apu_probe(struct platform_device *pdev)
 	struct mtk_apu_hw_ops *hw_ops;
 	char *fw_name = "mrv.elf";
 	int ret = 0;
-	struct device_link *link;
 
 	dev_info(dev, "%s: enter\n", __func__);
 	data = (struct mtk_apu_platdata *)of_device_get_match_data(dev);
@@ -613,22 +615,12 @@ static int apu_probe(struct platform_device *pdev)
 	/* detect mandaotry platform data*/
 	if (!hw_ops->apu_memmap_init || !hw_ops->apu_memmap_remove ||
 	    !hw_ops->start || !hw_ops->stop ||
-	    !hw_ops->power_init ||
 	    !hw_ops->power_on || !hw_ops->power_off ||
 	    !apu->platdata->ipi_attrs) {
 		WARN_ON(1);
 		return -EINVAL;
 	}
 
-	if (data->flags & F_AUTO_BOOT) {
-		ret = hw_ops->power_init(apu);
-		if (ret)
-			goto out_free_rproc;
-
-		link = device_link_add(dev, apu->power_dev, DL_FLAG_PM_RUNTIME);
-		if (!link)
-			dev_err(dev, "unable to link\n");
-	}
 	pm_runtime_enable(&pdev->dev);
 	pm_runtime_get_sync(&pdev->dev);
 

@@ -153,41 +153,6 @@ static int mt81xx_rproc_stop(struct mtk_apu *apu)
 	return 0;
 }
 
-
-static int mt81xx_apu_power_init(struct mtk_apu *apu)
-{
-	struct device *dev = apu->dev;
-	struct device_node *np;
-	struct platform_device *pdev;
-
-	/* power dev */
-	np = of_parse_phandle(dev->of_node, "mediatek,apusys-power", 0);
-	if (!np) {
-		dev_info(dev, "failed to parse apusys_power node\n");
-		return -EINVAL;
-	}
-
-	if (!of_device_is_available(np)) {
-		dev_info(dev, "unable to find apusys_power node\n");
-		of_node_put(np);
-		return -ENODEV;
-	}
-
-	pdev = of_find_device_by_node(np);
-	if (!pdev) {
-		dev_info(dev, "apusys_power is not ready yet\n");
-		of_node_put(np);
-		return -EPROBE_DEFER;
-	}
-
-	dev_info(dev, "%s: get power_dev, name=%s\n", __func__, pdev->name);
-
-	apu->power_dev = &pdev->dev;
-	of_node_put(np);
-
-	return 0;
-}
-
 static int mt81xx_apu_power_on(struct mtk_apu *apu)
 {
 	int ret;
@@ -223,13 +188,13 @@ static int mt81xx_apu_power_off(struct mtk_apu *apu)
 		dev_info(apu->dev,
 			 "%s: call to put_sync(dev) failed, ret=%d\n",
 			 __func__, ret);
-		return ret;
+		goto error_genpd;
 	}
 
 	/* polling APU TOP rpm state till suspended */
 	dev_info(apu->dev, "start polling power off\n");
 	timeout = 500;
-	while (!pm_runtime_suspended(apu->power_dev) && timeout-- > 0)
+	while (apu->top_genpd && timeout-- > 0)
 		msleep(20);
 	if (timeout <= 0) {
 		dev_info(apu->dev, "%s: polling power off timeout!!\n",
@@ -237,15 +202,15 @@ static int mt81xx_apu_power_off(struct mtk_apu *apu)
 		apu_ipi_unlock(apu);
 		WARN_ON(0);
 		ret = -ETIMEDOUT;
-		goto error_get_power_dev;
+		goto error_genpd;
 	}
 
 	dev_info(apu->dev, "polling power done\n");
 
 	return 0;
 
-error_get_power_dev:
-	pm_runtime_get_sync(apu->power_dev);
+error_genpd:
+	pm_runtime_get_sync(apu->dev);
 
 	return ret;
 }
@@ -332,7 +297,6 @@ const struct mtk_apu_platdata mt8192_platdata = {
 		.resume	= mt81xx_rproc_resume,
 		.apu_memmap_init = mt81xx_apu_memmap_init,
 		.apu_memmap_remove = mt81xx_apu_memmap_remove,
-		.power_init = mt81xx_apu_power_init,
 		.power_on = mt81xx_apu_power_on,
 		.power_off = mt81xx_apu_power_off,
 	},
@@ -347,7 +311,6 @@ const struct mtk_apu_platdata mt8195_platdata = {
 		.resume	= mt81xx_rproc_resume,
 		.apu_memmap_init = mt81xx_apu_memmap_init,
 		.apu_memmap_remove = mt81xx_apu_memmap_remove,
-		.power_init = mt81xx_apu_power_init,
 		.power_on = mt81xx_apu_power_on,
 		.power_off = mt81xx_apu_power_off,
 	},

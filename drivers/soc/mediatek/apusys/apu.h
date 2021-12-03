@@ -210,6 +210,7 @@ struct mtk_apu {
 	struct device *power_dev;
 	bool boot_done;
 	struct work_struct pwr_work;
+	bool top_genpd;
 
 	/* logger and debug */
 	struct dentry *dbg_root;
