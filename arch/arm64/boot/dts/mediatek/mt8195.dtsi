@@ -3060,14 +3060,10 @@
 			reg = <0 0x19000000 0 0x1000>,
 			      <0 0x19001000 0 0x1000>,
 			      <0 0x19002000 0 0x10>,
-			      <0 0x19021000 0 0x1000>,
-			      <0 0x190f2000 0 0x1000>,
 			      <0 0x1df00000 0 0x20000>;
 			reg-names = "apu_mbox",
 				    "md32_sysctrl",
 				    "apu_wdt",
-				    "apu_sctrl_reviser",
-				    "apu_ao_ctl",
 				    "md32_tcm";
 			mediatek,apusys-power = <&apusys_power>;
 			power-domains = <&apuspm 0>;
@@ -3178,20 +3174,9 @@
 			mediatek,apu-conn = <&apu_conn>;
 			mediatek,apu-conn1 = <&apu_conn1>;
 			mediatek,apu-vcore = <&apu_vcore>;
-			mediatek,apu-acc = <&apu_acc>;
-			mediatek,apu-ao-ctrl = <&apu_ao_ctrl>;
-
 			apu_top: power-domain@0 {
 				reg = <0>;
 				#power-domain-cells = <0>;
-				clocks = <&apusys_pll CLK_APUSYS_PLL_APUPLL>,
-					 <&apusys_pll CLK_APUSYS_PLL_NPUPLL>,
-					 <&apusys_pll CLK_APUSYS_PLL_APUPLL1>,
-					 <&apusys_pll CLK_APUSYS_PLL_APUPLL2>;
-				clock-names = "clk_apupll_apupll",
-					      "clk_apupll_npupll",
-					      "clk_apupll_apupll1",
-					      "clk_apupll_apupll2";
 			};
 		};
 
@@ -3203,14 +3188,6 @@
 			reg-names = "apu_pcu",
 				    "apu_spare";
 			power-domains = <&apuspm 0>;
-			clocks = <&apusys_pll CLK_APUSYS_PLL_APUPLL>,
-				 <&apusys_pll CLK_APUSYS_PLL_NPUPLL>,
-				 <&apusys_pll CLK_APUSYS_PLL_APUPLL1>,
-				 <&apusys_pll CLK_APUSYS_PLL_APUPLL2>;
-			clock-names = "clk_apupll_apupll",
-				      "clk_apupll_npupll",
-				      "clk_apupll_apupll1",
-				      "clk_apupll_apupll2";
 
 			apu_combo_iommu0 {
 				compatible = "mediatek,apu_combo_iommu0";
@@ -3223,21 +3200,11 @@
 			};
 		};
 
-		apu_ao_ctrl: syscon@190f2000 {
-			compatible = "mediatek,mt8195-apu_ao-ctrl", "syscon";
-			reg = <0 0x190f2000 0 0x1000>;
+		apusys_pll: clock-controller@190f3000 {
+			compatible = "mediatek,mt8195-apusys_pll";
+			reg = <0 0x190f3000 0 0x1000>;
+			#clock-cells = <1>;
 		};
-
-                apusys_pll: clock-controller@190f3000 {
-                        compatible = "mediatek,mt8195-apusys_pll";
-                        reg = <0 0x190f3000 0 0x1000>;
-                        #clock-cells = <1>;
-                };
-
-                apu_acc: syscon@190f4000 {
-                        compatible = "mediatek,mt8195-apu-acc", "syscon";
-                        reg = <0 0x190f4000 0 0x100>;
-                };
 
 		vencsys: clock-controller@1a000000 {
 			compatible = "mediatek,mt8195-vencsys";
