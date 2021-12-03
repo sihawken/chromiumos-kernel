@@ -190,6 +190,30 @@
       },
       "revId": "4deb27e505e2d724e2625f4d25ff1de169be475e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "503437ad_2331e70e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-12-03T10:44:26Z",
+      "side": 1,
+      "message": "I\u0027m unfamiliar with probing multiple drivers, but I also prefer to have some hack to obviously distinguish which driver will be used without actually booting the device.\n\nI\u0027m staring at \nhttps://elixir.bootlin.com/linux/v5.15.6/source/arch/arm64/boot/dts/mediatek/mt8183.dtsi#L1206\nversus\nhttps://crrev.com/c/2605963/12/arch/arm64/boot/dts/mediatek/mt8183.dtsi#982\nbut I can\u0027t tell which property is the key to switch between the Bifrost and Panfrost driver...",
+      "parentUuid": "7232c098_eb0c3ca4",
+      "range": {
+        "startLine": 11,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "4deb27e505e2d724e2625f4d25ff1de169be475e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
