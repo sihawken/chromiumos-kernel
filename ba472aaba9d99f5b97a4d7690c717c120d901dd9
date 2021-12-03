@@ -94,6 +94,30 @@
       },
       "revId": "ba472aaba9d99f5b97a4d7690c717c120d901dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc20a0ff_818cd8bd",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-03T17:31:02Z",
+      "side": 1,
+      "message": "\u003e \u003e Right. This is because it\u0027s now \"selected\" by panfrost and thus it (and PM_DEVFREQ) are now default and go out of the \"defconfig\". That\u0027s totally fine, though if we ever _disable_ panfrost it\u0027s something we\u0027d have to be aware of it(we\u0027d have to re-add them back in).\n\u003e \n\u003e I\u0027ve struggled with this once before, and I now hit this again but still have no idea what\u0027s the best practice from CrOS-kernel perspective, so I\u0027d like to extend this a bit to learn what I should do when porting the new Mali vendor driver (WIP on that).\n\u003e \n\u003e Once there was an issue b/174330893 that a driver did the similar and explicitly selected a few devfreq-related kconfigs (e.g. PM_DEVFREQ, DEVFREQ_THERMAL, and DEVFREQ_GOV_SIMPLE_ONDEMAND), so the kernelconfig script erased those from the common config, and broke them down into flavoured platform config files *except MTK\u0027s*.\n\u003e Then after some kernel and driver uprevs, the legacy driver was dropped but no one remembered to add those configs back, which then caused serious performance regression as a consequence on the new GPU driver.\n\u003e \n\u003e I know I can just be on the same side and select those configs to make my life easier, however the mine is still there which will hurt someone again years after, and a more general question is to what extent should I select the needed config to secure my driver and without breaking the common config? The common config means \"everyone needs these things\" but the explicit selection somehow breaks the rule through the kernelconfig script.\n\u003e \n\u003e Some thoughts I have right now:\n\u003e 1. just select the configs, and believe life finds its way out\n\u003e 2. depend on common configs, and be the sheriff to guard them as long as I can\n\u003e 3. modify kernelconfig to make it still merge common configs, but stop breaking them down to platform-only configs once they are merged\n\u003e \n\u003e I used to be (2) but now feel that doesn\u0027t work in long term, now wonder if (3) makes any sense, if not I\u0027ll just become (1).\n\u003e \n\u003e (or maybe I should just start a thread on chatty kernel? Don\u0027t know if this worths a discussion)\n\nI think it all boils down to: \"you\u0027re damned if you do and you\u0027re damned if you don\u0027t\".\n\n...but more seriously, if you want a little history lesson here, you could start by looking at go/mini-splitconfigs. This is when, after much debate, we changed from the splitconfig being based on \"full\" configs to being \"defconfigs\". \n\nThe specific problem you ran into is only a problem because we\u0027re storing \"defconfigs\". Back when the split config was full configs then it simply wasn\u0027t a problem. ...so you might argue that we should switch back. The problem is that just opens up landmines in the _opposite_ direction. If someone (like upstream) changes a default to be something more secure / more performant then we won\u0027t notice it because we explicitly codified the old values. This, indeed, happened in the past and caused much teeth gnashing.\n\nWhat are the solutions?\n* You can add important configs to the tast test src/platform/tast-tests/src/chromiumos/tast/local/bundles/cros/kernel/config_verify.go. Then at least there\u0027s something trying to confirm that important configs are set.\n* If someone wanted to they could implement a bot that helps out. I\u0027ve filed a public bug b/209014481 for this.",
+      "parentUuid": "0402c186_6e544c36",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 21
+      },
+      "revId": "ba472aaba9d99f5b97a4d7690c717c120d901dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
