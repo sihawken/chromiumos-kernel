@@ -15,14 +15,12 @@
 #include <linux/of_irq.h>
 #include <linux/of.h>
 #include <linux/of_platform.h>
+#include <linux/remoteproc/mtk-apu-config.h>
 
 /* internal headers */
 #include "vpu_cmn.h"
 #include "vpu_debug.h"
 #include "vpu_loadimage.h"
-
-/* Test code, should modify */
-#include "apu-config.h"
 
 #if 1
 /* Reserve the original solution in case the later fails
