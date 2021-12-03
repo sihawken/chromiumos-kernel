@@ -70,6 +70,30 @@
       },
       "revId": "ba472aaba9d99f5b97a4d7690c717c120d901dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0402c186_6e544c36",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-12-03T09:00:07Z",
+      "side": 1,
+      "message": "\u003e Right. This is because it\u0027s now \"selected\" by panfrost and thus it (and PM_DEVFREQ) are now default and go out of the \"defconfig\". That\u0027s totally fine, though if we ever _disable_ panfrost it\u0027s something we\u0027d have to be aware of it(we\u0027d have to re-add them back in).\n\nI\u0027ve struggled with this once before, and I now hit this again but still have no idea what\u0027s the best practice from CrOS-kernel perspective, so I\u0027d like to extend this a bit to learn what I should do when porting the new Mali vendor driver (WIP on that).\n\nOnce there was an issue b/174330893 that a driver did the similar and explicitly selected a few devfreq-related kconfigs (e.g. PM_DEVFREQ, DEVFREQ_THERMAL, and DEVFREQ_GOV_SIMPLE_ONDEMAND), so the kernelconfig script erased those from the common config, and broke them down into flavoured platform config files *except MTK\u0027s*.\nThen after some kernel and driver uprevs, the legacy driver was dropped but no one remembered to add those configs back, which then caused serious performance regression as a consequence on the new GPU driver.\n\nI know I can just be on the same side and select those configs to make my life easier, however the mine is still there which will hurt someone again years after, and a more general question is to what extent should I select the needed config to secure my driver and without breaking the common config? The common config means \"everyone needs these things\" but the explicit selection somehow breaks the rule through the kernelconfig script.\n\nSome thoughts I have right now:\n1. just select the configs, and believe life finds its way out\n2. depend on common configs, and be the sheriff to guard them as long as I can\n3. modify kernelconfig to make it still merge common configs, but stop breaking them down to platform-only configs once they are merged\n\nI used to be (2) but now feel that doesn\u0027t work in long term, now wonder if (3) makes any sense, if not I\u0027ll just become (1).\n\n(or maybe I should just start a thread on chatty kernel? Don\u0027t know if this worths a discussion)",
+      "parentUuid": "ae89a65e_711c84e5",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 21
+      },
+      "revId": "ba472aaba9d99f5b97a4d7690c717c120d901dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
