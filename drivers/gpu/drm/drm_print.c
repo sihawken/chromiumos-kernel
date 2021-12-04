@@ -41,7 +41,7 @@
  * __drm_debug_syslog: Enable debug output to system logs
  * Bitmask of DRM_UT_x. See include/drm/drm_print.h for details.
  */
-unsigned int __drm_debug_syslog;
+unsigned int __drm_debug_syslog = 0x2;
 EXPORT_SYMBOL(__drm_debug_syslog);
 
 /*
@@ -313,10 +313,10 @@ void drm_dev_dbg(const struct device *dev, enum drm_debug_category category,
 		vaf.va = &args;
 
 		if (dev)
-			dev_printk(KERN_DEBUG, dev, "[" DRM_NAME ":%ps] %pV",
+			dev_printk(KERN_ERR, dev, "[" DRM_NAME ":%ps] %pV",
 				__builtin_return_address(0), &vaf);
 		else
-			printk(KERN_DEBUG "[" DRM_NAME ":%ps] %pV",
+			printk(KERN_ERR "[" DRM_NAME ":%ps] %pV",
 			__builtin_return_address(0), &vaf);
 
 		va_end(args);

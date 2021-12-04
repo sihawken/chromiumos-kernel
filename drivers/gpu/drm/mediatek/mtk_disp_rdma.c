@@ -3,6 +3,8 @@
  * Copyright (c) 2015 MediaTek Inc.
  */
 
+#include <drm/drm_print.h>
+
 #include <linux/clk.h>
 #include <linux/component.h>
 #include <linux/module.h>
@@ -255,6 +257,8 @@ void mtk_rdma_layer_config(struct device *dev, unsigned int idx,
 static int mtk_disp_rdma_bind(struct device *dev, struct device *master,
 			      void *data)
 {
+	DRM_DEBUG_DRIVER("+");
+
 	return 0;
 
 }
@@ -276,6 +280,8 @@ static int mtk_disp_rdma_probe(struct platform_device *pdev)
 	struct resource *res;
 	int irq;
 	int ret;
+
+	DRM_DEBUG_DRIVER("+");
 
 	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)
@@ -335,6 +341,8 @@ static int mtk_disp_rdma_probe(struct platform_device *pdev)
 		pm_runtime_disable(dev);
 		dev_err(dev, "Failed to add component: %d\n", ret);
 	}
+
+	DRM_DEBUG_DRIVER("-");
 
 	return ret;
 }

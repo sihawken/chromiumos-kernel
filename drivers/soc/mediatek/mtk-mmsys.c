@@ -4,6 +4,8 @@
  * Author: James Liao <jamesjj.liao@mediatek.com>
  */
 
+#include <drm/drm_print.h>
+
 #include <linux/device.h>
 #include <linux/io.h>
 #include <linux/of_device.h>
@@ -116,6 +118,8 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 	struct mtk_mmsys *mmsys;
 	int ret;
 
+	DRM_DEBUG_DRIVER("+");
+
 	mmsys = devm_kzalloc(dev, sizeof(*mmsys), GFP_KERNEL);
 	if (!mmsys)
 		return -ENOMEM;
@@ -141,6 +145,8 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 		platform_device_unregister(clks);
 		return PTR_ERR(drm);
 	}
+
+	DRM_DEBUG_DRIVER("-");
 
 	return 0;
 }

@@ -237,7 +237,10 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	struct device *dma_dev;
 	int ret;
 
+	DRM_DEBUG_DRIVER("+");
+
 	if (!iommu_present(&platform_bus_type)) {
+		DRM_WARN_ONCE("iommo not present");
 		//return -EPROBE_DEFER;
 	}
 
@@ -321,6 +324,8 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	drm_kms_helper_poll_init(drm);
 	drm_mode_config_reset(drm);
 
+	DRM_DEBUG_DRIVER("-");
+
 	return 0;
 
 err_component_unbind:
@@ -395,6 +400,8 @@ static int mtk_drm_bind(struct device *dev)
 	struct drm_device *drm;
 	int ret;
 
+	DRM_DEBUG_DRIVER("+");
+
 	drm = drm_dev_alloc(&mtk_drm_driver, dev);
 	if (IS_ERR(drm))
 		return PTR_ERR(drm);
@@ -411,6 +418,8 @@ static int mtk_drm_bind(struct device *dev)
 		goto err_deinit;
 
 	drm_fbdev_generic_setup(drm, 32);
+
+	DRM_DEBUG_DRIVER("-");
 
 	return 0;
 
@@ -556,6 +565,8 @@ static int mtk_drm_probe(struct platform_device *pdev)
 	int ret;
 	int i;
 
+	DRM_DEBUG_DRIVER("+");
+
 	private = devm_kzalloc(dev, sizeof(*private), GFP_KERNEL);
 	if (!private)
 		return -ENOMEM;
@@ -628,6 +639,7 @@ static int mtk_drm_probe(struct platform_device *pdev)
 		ret = mtk_ddp_comp_init(node, &private->ddp_comp[comp_id], comp_id);
 		if (ret) {
 			of_node_put(node);
+			DRM_ERROR("Failed to comp %d init ret %d", comp_id, ret);
 			goto err_node;
 		}
 	}
@@ -643,8 +655,12 @@ static int mtk_drm_probe(struct platform_device *pdev)
 	platform_set_drvdata(pdev, private);
 
 	ret = component_master_add_with_match(dev, &mtk_drm_ops, match);
-	if (ret)
+	if (ret) {
+		DRM_ERROR("Failed to add master component ret %d", ret);
 		goto err_pm;
+	}
+
+	DRM_DEBUG_DRIVER("-");
 
 	return 0;
 
@@ -722,8 +738,12 @@ static struct platform_driver * const mtk_drm_drivers[] = {
 
 static int __init mtk_drm_init(void)
 {
+	DRM_DEBUG_DRIVER("+");
+
 	return platform_register_drivers(mtk_drm_drivers,
 					 ARRAY_SIZE(mtk_drm_drivers));
+
+	DRM_DEBUG_DRIVER("-");
 }
 
 static void __exit mtk_drm_exit(void)

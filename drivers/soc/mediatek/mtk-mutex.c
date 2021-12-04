@@ -3,6 +3,8 @@
  * Copyright (c) 2015 MediaTek Inc.
  */
 
+#include <drm/drm_print.h>
+
 #include <linux/clk.h>
 #include <linux/iopoll.h>
 #include <linux/module.h>
@@ -504,6 +506,8 @@ static int mtk_mutex_probe(struct platform_device *pdev)
 	struct resource *regs;
 	int i;
 
+	DRM_DEBUG_DRIVER("+");
+
 	mtx = devm_kzalloc(dev, sizeof(*mtx), GFP_KERNEL);
 	if (!mtx)
 		return -ENOMEM;
@@ -530,6 +534,8 @@ static int mtk_mutex_probe(struct platform_device *pdev)
 	}
 
 	platform_set_drvdata(pdev, mtx);
+
+	DRM_DEBUG_DRIVER("-");
 
 	return 0;
 }
