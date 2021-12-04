@@ -303,6 +303,7 @@ int aq_ring_rx_clean(struct aq_ring_s *self,
 
 		if (!buff->is_eop) {
 			unsigned int frag_cnt = 0U;
+			unsigned int frag_lensum = 0U;
 			buff_ = buff;
 			do {
 				bool is_rsc_completed;
@@ -313,6 +314,7 @@ int aq_ring_rx_clean(struct aq_ring_s *self,
 				}
 
 				frag_cnt++;
+				frag_lensum += buff_->len;
 				next_ = buff_->next,
 				buff_ = &self->buff_ring[next_];
 				is_rsc_completed =
@@ -334,6 +336,11 @@ int aq_ring_rx_clean(struct aq_ring_s *self,
 				buff->is_cso_err |= buff_->is_cso_err;
 
 			} while (!buff_->is_eop);
+
+			if (frag_lensum == 0) {
+				err = -EINVAL;
+				goto err_exit;
+			}
 
 			if (buff->is_error || buff->is_cso_err) {
 				buff_ = buff;
