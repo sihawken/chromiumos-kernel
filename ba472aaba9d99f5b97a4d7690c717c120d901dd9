@@ -118,6 +118,30 @@
       },
       "revId": "ba472aaba9d99f5b97a4d7690c717c120d901dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c0e2d2_87632554",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-12-06T12:16:07Z",
+      "side": 1,
+      "message": "Thanks for the pointer and clarification! The defconfigs approach was all I know so it\u0027s nice to learn the ins and outs and know my case is a known downside which has already been discussed. (and I have no mean to ask for rollback - just didn\u0027t know the history)\n\nI think I\u0027ll just stick with selecting the configs in the driver-level Kconfig, which should introduce least burden to coexist with Panfrost. A bot that checks the diff of generated configs sounds like a good enough long-term solution for my case without interfering how current splitconfig works.\n\nAlso I\u0027m not sure whether the configs I care are as important as those already in config_verify.go so I\u0027ll skip on that.",
+      "parentUuid": "cc20a0ff_818cd8bd",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 21
+      },
+      "revId": "ba472aaba9d99f5b97a4d7690c717c120d901dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
