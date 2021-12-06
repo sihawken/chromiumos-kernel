@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2656335c_c5a21b37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330130
+      },
+      "writtenOn": "2021-12-06T04:36:57Z",
+      "side": 1,
+      "message": "Re-generate patch by \"git cherry-pick -x ...\"",
+      "revId": "4bd2bbb8153610061f9c28834f00a028f8ce6931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
