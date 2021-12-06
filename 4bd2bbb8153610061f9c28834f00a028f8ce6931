@@ -16,6 +16,23 @@
       "message": "Re-generate patch by \"git cherry-pick -x ...\"",
       "revId": "4bd2bbb8153610061f9c28834f00a028f8ce6931",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2030e188_9c3e0676",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2021-12-06T04:46:54Z",
+      "side": 1,
+      "message": "Pls add the \"Conflicts\"  section to inform the files you had to manually patch also a viable reason of why you cannot do a clean porting of the solution.",
+      "revId": "4bd2bbb8153610061f9c28834f00a028f8ce6931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
