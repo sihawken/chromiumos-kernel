@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb5f565_60c149c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2021-12-07T17:07:52Z",
+      "side": 1,
+      "message": "Able to verify 1000 iterations of suspend/resume cycles in DC.",
+      "revId": "abce71a97bf42dfd822d47dc11ca33ebed8e6f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
