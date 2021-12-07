@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "018ded58_20a221af",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-07T22:52:23Z",
+      "side": 1,
+      "message": "\u003e \u003e Isn\u0027t sorting these going to cause everything to get shuffled compared to how we had it before?\n\u003e \n\u003e This piece is verbatim from the splitconfig script (which was already in python; now merged here). I\u0027m not sure what you\u0027re saying changed.\n\u003e \n\u003e \u003e Maybe you should use orderedset / ordereddict in python?\n\u003e \n\u003e I don\u0027t think this will help, but maybe I misunderstood the above.\n\nHuh. Somehow I thought out configs were ordered like they were in a kernel defconfig, but I\u0027m clearly wrong.",
+      "parentUuid": "8fbde649_7a6f7176",
+      "range": {
+        "startLine": 76,
+        "startChar": 29,
+        "endLine": 76,
+        "endChar": 35
+      },
+      "revId": "f93be9e70277711a8b0bf556113a24821c9697ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "311a88c1_aacc1d5d",
