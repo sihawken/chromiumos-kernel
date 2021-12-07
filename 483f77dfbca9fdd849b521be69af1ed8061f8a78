@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ea3e867_2e4dde26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-07T16:42:54Z",
+      "side": 1,
+      "message": "A few problems:\n* This patch has landed upstream and thus we shouldn\u0027t do a local fixup. The fix needs to be posted upstream.\n* A fix _has_ been posted upstream. See \u003chttps://lore.kernel.org/r/20211207131642.5313-1-guozhengkui@vivo.com/\u003e. So we should pick it FROMLIST.\n* Except that the fix is wrong. See \u003chttps://lore.kernel.org/all/Ya96KOynsO478cVx@ripper/\u003e\n\nHopefully a v2 will be re-posted in short order and we can wait for that to be posted so we can land FROMLIST?",
+      "revId": "483f77dfbca9fdd849b521be69af1ed8061f8a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
