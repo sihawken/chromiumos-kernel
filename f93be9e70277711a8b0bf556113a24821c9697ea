@@ -22,6 +22,30 @@
       },
       "revId": "f93be9e70277711a8b0bf556113a24821c9697ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25281392_73972872",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-07T01:38:51Z",
+      "side": 1,
+      "message": "I already did that, but it\u0027s still lacking IIUC -- for one, it means I have to do weird things to parse CTRL-C, CTRL-D, CTRL-Z, ...",
+      "parentUuid": "849e8a46_a55e7931",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 37
+      },
+      "revId": "f93be9e70277711a8b0bf556113a24821c9697ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
