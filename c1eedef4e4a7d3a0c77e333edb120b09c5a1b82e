@@ -16,6 +16,47 @@
       "message": "Is this going to be sent upstream?",
       "revId": "c1eedef4e4a7d3a0c77e333edb120b09c5a1b82e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa930bd_7d3b04bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2021-12-07T07:09:12Z",
+      "side": 1,
+      "message": "This CL will not be sent to upstream since the current machine drive is different from the upstream one(SOF). Please send the upstream on SOF path. Thanks.",
+      "parentUuid": "98e18f51_318de310",
+      "revId": "c1eedef4e4a7d3a0c77e333edb120b09c5a1b82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cb1c201_59f27bbc",
+        "filename": "sound/soc/amd/renoir/rn-rt5682-rt1019.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2021-12-07T07:09:12Z",
+      "side": 1,
+      "message": "It\u0027s it possible to print error instead of returning false?",
+      "range": {
+        "startLine": 745,
+        "startChar": 2,
+        "endLine": 745,
+        "endChar": 34
+      },
+      "revId": "c1eedef4e4a7d3a0c77e333edb120b09c5a1b82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
