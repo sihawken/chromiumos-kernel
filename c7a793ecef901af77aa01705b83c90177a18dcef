@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65770a38_2fff2f01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-07T06:57:14Z",
+      "side": 1,
+      "message": "dtsi change should separate to another patch",
+      "revId": "c7a793ecef901af77aa01705b83c90177a18dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f103f30_bcc2d262",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-07T06:57:14Z",
+      "side": 1,
+      "message": "If you are using atomic operation, I guess you don\u0027t need to lock anymore.",
+      "revId": "c7a793ecef901af77aa01705b83c90177a18dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "157cf418_183e92ad",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-07T06:57:14Z",
+      "side": 1,
+      "message": "If you are using atomic operation, I guess you don\u0027t need to lock anymore.",
+      "revId": "c7a793ecef901af77aa01705b83c90177a18dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d85a5c_020c077f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-07T06:57:14Z",
+      "side": 1,
+      "message": "Remove.",
+      "revId": "c7a793ecef901af77aa01705b83c90177a18dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "514b244b_761380b7",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-07T06:57:14Z",
+      "side": 1,
+      "message": "%x  ?",
+      "range": {
+        "startLine": 344,
+        "startChar": 79,
+        "endLine": 344,
+        "endChar": 80
+      },
+      "revId": "c7a793ecef901af77aa01705b83c90177a18dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
