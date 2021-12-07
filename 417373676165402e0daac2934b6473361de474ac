@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83b0c459_0868b603",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-12-07T03:32:57Z",
+      "side": 1,
+      "message": "Hi Howard, could you review this series of CL?\nI made a mistake when reverting the last series of CL, this is the correct CL to revert.\n\nScript for CR+2\nfor cl in 3319796 3319797 3319798 3319799 3319800 3319801 3319802 3319803; do gerrit label-cr $cl 2; done",
+      "revId": "417373676165402e0daac2934b6473361de474ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
