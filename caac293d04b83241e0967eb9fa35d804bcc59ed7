@@ -87,6 +87,24 @@
       "parentUuid": "ff0af771_9448e5ab",
       "revId": "caac293d04b83241e0967eb9fa35d804bcc59ed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa42da1_726eeb8d",
+        "filename": "drivers/media/virtio/virtio_video_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1525062
+      },
+      "writtenOn": "2021-12-07T14:09:14Z",
+      "side": 1,
+      "message": "Thank you again! I decided not to return an error as you suggested and also to replace any zero value in the passed fraction with current values. Unfortunately this solution still requires special care with the denominator as initial FPS can be zero. An additional change was also required in `virtio_video_timeperframe_from_info` function as it\u0027s return value was inverse.\n\nNote that this logic doesn\u0027t allow changing non 0 FPS stream back to 0 FPS, but if the stream is 0 FPS and FPS is set to 0 then it stays 0 FPS.",
+      "parentUuid": "7254ddf6_f3c4e4b5",
+      "revId": "caac293d04b83241e0967eb9fa35d804bcc59ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "Please add comment(s) to this section, possibly with a reference to the docs, etc.",
       "revId": "249a9cfa9b2d82f7e12f8f37c46e3b92c9be5020",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48989c70_3b4397be",
+        "filename": "drivers/media/virtio/virtio_video_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1525062
+      },
+      "writtenOn": "2021-12-07T14:09:14Z",
+      "side": 1,
+      "message": "Should I also remove this error return in this patch and keep the current frame rate in such case?",
+      "revId": "249a9cfa9b2d82f7e12f8f37c46e3b92c9be5020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
