@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4bf3c029_3ef1e00e",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-07T22:30:09Z",
+      "side": 1,
+      "message": "Isn\u0027t sorting these going to cause everything to get shuffled compared to how we had it before?\n\nMaybe you should use orderedset / ordereddict in python?",
+      "range": {
+        "startLine": 76,
+        "startChar": 29,
+        "endLine": 76,
+        "endChar": 35
+      },
+      "revId": "f93be9e70277711a8b0bf556113a24821c9697ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "311a88c1_aacc1d5d",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-07T22:30:09Z",
+      "side": 1,
+      "message": "Not that I\u0027ve ever used it myself, but should this be `shutil.which()` ?",
+      "range": {
+        "startLine": 102,
+        "startChar": 22,
+        "endLine": 102,
+        "endChar": 42
+      },
+      "revId": "f93be9e70277711a8b0bf556113a24821c9697ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "849e8a46_a55e7931",
         "filename": "chromeos/scripts/kernelconfig",
         "patchSetId": 1
@@ -67,6 +113,75 @@
         "startChar": 0,
         "endLine": 120,
         "endChar": 37
+      },
+      "revId": "f93be9e70277711a8b0bf556113a24821c9697ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "696e321e_a152692d",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-07T22:30:09Z",
+      "side": 1,
+      "message": "Why not define at the top level? Just so you don\u0027t have to pass `builddir` as an argument?",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 55
+      },
+      "revId": "f93be9e70277711a8b0bf556113a24821c9697ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81ac5dd5_840cf188",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-07T22:30:09Z",
+      "side": 1,
+      "message": "nit: seems weird to use join for all dirs except this one?",
+      "range": {
+        "startLine": 166,
+        "startChar": 69,
+        "endLine": 166,
+        "endChar": 70
+      },
+      "revId": "f93be9e70277711a8b0bf556113a24821c9697ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92dcce1b_5ca3b8cb",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-07T22:30:09Z",
+      "side": 1,
+      "message": "Don\u0027t need to listify before calling join(). It can take a generator. AKA, this works:\n\n numbers \u003d \u0027\\n\u0027.join(str(i) for i in range(10))\n \nYou don\u0027t need:\n\n numbers \u003d \u0027\\n\u0027.join([str(i) for i in range(10)])",
+      "range": {
+        "startLine": 173,
+        "startChar": 29,
+        "endLine": 173,
+        "endChar": 30
       },
       "revId": "f93be9e70277711a8b0bf556113a24821c9697ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
