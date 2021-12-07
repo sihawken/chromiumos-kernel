@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ac145a2_91c92145",
+        "filename": "kernel/dma/coiommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2021-12-07T08:49:47Z",
+      "side": 1,
+      "message": "I think there are two races here. The first occurs if another thread comes in and marks the page before we decrement the count. In that case, clear_accessed gets ignored, so I would call that a benign race. However, if another thread marks the pfn between us decrementing the count and clearing the flag, then we could end up improperly clearing the accessed flag. Maybe that\u0027s okay, since I think it only messes up access tracking a little bit.\n\nCan you add a comment acknowledging the first benign race? And for the second race, I think it could be resolved by making this a cmpxchg. Or just acknowledge this race too and state it\u0027s not worth addressing.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 22
+      },
+      "revId": "9d48a82bba4c1f293f647facabdcc2439f4840af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ac94102_a585bdf7",
+        "filename": "kernel/dma/coiommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2021-12-07T08:49:47Z",
+      "side": 1,
+      "message": "What is this check for? Can it actually happen without some sort of undefined behavior/memory corruption? If this check fails, what does that mean?",
+      "range": {
+        "startLine": 645,
+        "startChar": 0,
+        "endLine": 646,
+        "endChar": 12
+      },
+      "revId": "9d48a82bba4c1f293f647facabdcc2439f4840af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1894c65d_172cc092",
+        "filename": "kernel/dma/coiommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2021-12-07T08:49:47Z",
+      "side": 1,
+      "message": "nit: move this parenthetical statement to the end of this sentence.",
+      "range": {
+        "startLine": 683,
+        "startChar": 18,
+        "endLine": 683,
+        "endChar": 32
+      },
+      "revId": "9d48a82bba4c1f293f647facabdcc2439f4840af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e38cc0b_61fbc6f7",
+        "filename": "kernel/dma/coiommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2021-12-07T08:49:47Z",
+      "side": 1,
+      "message": "nit: To prevent map_count from exceeding",
+      "range": {
+        "startLine": 684,
+        "startChar": 13,
+        "endLine": 684,
+        "endChar": 45
+      },
+      "revId": "9d48a82bba4c1f293f647facabdcc2439f4840af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
