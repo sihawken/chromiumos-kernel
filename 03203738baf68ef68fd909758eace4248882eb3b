@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f61969b_4e1528aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1391801
+      },
+      "writtenOn": "2021-12-07T04:33:20Z",
+      "side": 1,
+      "message": "Cherry-picked the changes and built+flashed the kernel.  Upon boot the DUT sets default EPB\u003d7.  Looks good to me.",
+      "revId": "03203738baf68ef68fd909758eace4248882eb3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
