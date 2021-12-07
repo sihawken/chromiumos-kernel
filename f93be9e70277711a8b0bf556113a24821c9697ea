@@ -46,6 +46,30 @@
       },
       "revId": "f93be9e70277711a8b0bf556113a24821c9697ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c07053_9fa06d31",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-07T22:04:07Z",
+      "side": 1,
+      "message": "Ah, good point. OK, fair enough.",
+      "parentUuid": "25281392_73972872",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 37
+      },
+      "revId": "f93be9e70277711a8b0bf556113a24821c9697ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
