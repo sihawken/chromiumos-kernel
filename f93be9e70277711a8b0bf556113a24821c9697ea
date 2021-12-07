@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "849e8a46_a55e7931",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-07T01:10:52Z",
+      "side": 1,
+      "message": "In case you want it, it\u0027s basically:\n\n```\nstdin_fd \u003d sys.stdin.fileno()\nold_settings \u003d termios.tcgetattr(stdin_fd)\nc \u003d None\ntry:\n    tty.setraw(stdin_fd)\n    c \u003d os.read(stdin_fd, 1)\nfinally:\n    termios.tcsetattr(stdin_fd, termios.TCSADRAIN, old_settings)\n\nif c is not None:\n    print(\"you pressed \u0027%s\u0027\" % c)\n```",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 37
+      },
+      "revId": "f93be9e70277711a8b0bf556113a24821c9697ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
