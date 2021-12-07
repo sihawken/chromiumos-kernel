@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fbde649_7a6f7176",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-07T22:49:43Z",
+      "side": 1,
+      "message": "\u003e Isn\u0027t sorting these going to cause everything to get shuffled compared to how we had it before?\n\nThis piece is verbatim from the splitconfig script (which was already in python; now merged here). I\u0027m not sure what you\u0027re saying changed.\n\n\u003e Maybe you should use orderedset / ordereddict in python?\n\nI don\u0027t think this will help, but maybe I misunderstood the above.",
+      "parentUuid": "4bf3c029_3ef1e00e",
+      "range": {
+        "startLine": 76,
+        "startChar": 29,
+        "endLine": 76,
+        "endChar": 35
+      },
+      "revId": "f93be9e70277711a8b0bf556113a24821c9697ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "311a88c1_aacc1d5d",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-07T22:30:09Z",
       "side": 1,
       "message": "Not that I\u0027ve ever used it myself, but should this be `shutil.which()` ?",
+      "range": {
+        "startLine": 102,
+        "startChar": 22,
+        "endLine": 102,
+        "endChar": 42
+      },
+      "revId": "f93be9e70277711a8b0bf556113a24821c9697ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ca8122_afe1becc",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-07T22:49:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "311a88c1_aacc1d5d",
       "range": {
         "startLine": 102,
         "startChar": 22,
@@ -141,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f5c85a8_0d90dcf5",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-07T22:49:43Z",
+      "side": 1,
+      "message": "yeah, laziness I guess. changed.",
+      "parentUuid": "696e321e_a152692d",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 55
+      },
+      "revId": "f93be9e70277711a8b0bf556113a24821c9697ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81ac5dd5_840cf188",
@@ -164,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db7d7b36_f39ea1cc",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-07T22:49:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81ac5dd5_840cf188",
+      "range": {
+        "startLine": 166,
+        "startChar": 69,
+        "endLine": 166,
+        "endChar": 70
+      },
+      "revId": "f93be9e70277711a8b0bf556113a24821c9697ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92dcce1b_5ca3b8cb",
@@ -177,6 +273,30 @@
       "writtenOn": "2021-12-07T22:30:09Z",
       "side": 1,
       "message": "Don\u0027t need to listify before calling join(). It can take a generator. AKA, this works:\n\n numbers \u003d \u0027\\n\u0027.join(str(i) for i in range(10))\n \nYou don\u0027t need:\n\n numbers \u003d \u0027\\n\u0027.join([str(i) for i in range(10)])",
+      "range": {
+        "startLine": 173,
+        "startChar": 29,
+        "endLine": 173,
+        "endChar": 30
+      },
+      "revId": "f93be9e70277711a8b0bf556113a24821c9697ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9dab38_78fe8a6d",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-07T22:49:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92dcce1b_5ca3b8cb",
       "range": {
         "startLine": 173,
         "startChar": 29,
