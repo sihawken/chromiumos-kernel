@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "383c4dba_fd3a8171",
+        "filename": "kernel/dma/coiommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2021-12-08T08:23:53Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s necessary to be more defensive than other dma-iommu.c or direct.c. For example, if one of the sg pointers is null, then one of dma_direct_map_sg or dma_direct_unmap_sg would have already blown up.\n\nIf you really want to check arguments, that should be done at the entry to the module, and malformed arguments should just be rejected. Sprinkling extra code throughout the module to deal with malformed inputs just makes everything harder to read and understand.",
+      "parentUuid": "a9bf819b_8a1e39b5",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 3
+      },
+      "revId": "5d803c8186b556e28cfd0768bfe303720c15ce1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c46e1724_b056cd27",
         "filename": "kernel/dma/coiommu.c",
         "patchSetId": 1
