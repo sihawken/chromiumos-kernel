@@ -302,8 +302,12 @@ struct hid_data {
 	bool inrange_state;
 	bool invert_state;
 	bool tipswitch;
+<<<<<<< HEAD   (c9c2b7 FIXUP: BACKPORT: ASoC: rt5682s: Add driver for ALC5682I-VS c)
 	bool barrelswitch;
 	bool barrelswitch2;
+=======
+	bool confidence;
+>>>>>>> BRANCH (c01d4d Linux 4.14.257)
 	int x;
 	int y;
 	int pressure;
