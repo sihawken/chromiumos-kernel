@@ -214,6 +214,30 @@
       },
       "revId": "4deb27e505e2d724e2625f4d25ff1de169be475e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "088caab4_be46c615",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1474527
+      },
+      "writtenOn": "2021-12-08T10:20:30Z",
+      "side": 1,
+      "message": "Sorry for the delay, I was buried under a ton of other stuff and finally found some time to get back to this.\n\nI propose an alternative solution to the ones discussed which would avoid both the extra Kconfig fragment and the non-upstreamable DT fork hack.\n\nThe proposed solution is this: Let\u0027s blacklist the unnecessary driver based on the existing \"panfrost\" portage chipset/board USE flag (currently used for deciding userspace driver implementations like mesa-panfrost). Drivers can be blacklisted even if they\u0027re bulit-in by passing a kernel cmdline boot parameter.\n\n\nThe unnecessary kernel driver is useless because the userspace part is missing, so blacklisting it makes sense and it also ensures it won\u0027t be probed.\n\nWhat do you think?",
+      "parentUuid": "503437ad_2331e70e",
+      "range": {
+        "startLine": 11,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "4deb27e505e2d724e2625f4d25ff1de169be475e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
