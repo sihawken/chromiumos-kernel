@@ -104,10 +104,21 @@ static unsigned long sched_core_clone_cookie(struct task_struct *p)
 	return cookie;
 }
 
-void sched_core_fork(struct task_struct *p)
+void sched_core_fork(struct task_struct *p, unsigned long clone_flags)
 {
 	RB_CLEAR_NODE(&p->core_node);
-	p->core_cookie = sched_core_clone_cookie(current);
+
+	/*
+	 * XXX: In ChromeOS, we require child processes to get a new unique
+	 * cookie if the parents have a cookie. This is different from default
+	 * upstream behavior. Until we can upstream this behavior, add it to
+	 * the new upstream interface so that ARC containers work correctly.
+	 */
+	if (current->core_cookie && !(clone_flags & CLONE_THREAD)) {
+		p->core_cookie = sched_core_alloc_cookie();
+	} else {
+		p->core_cookie = sched_core_clone_cookie(current);
+	}
 }
 
 void sched_core_free(struct task_struct *p)

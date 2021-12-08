@@ -2200,7 +2200,7 @@ static __latent_entropy struct task_struct *copy_process(
 
 	klp_copy_process(p);
 
-	sched_core_fork(p);
+	sched_core_fork(p, clone_flags);
 
 	spin_lock(&current->sighand->siglock);
 
