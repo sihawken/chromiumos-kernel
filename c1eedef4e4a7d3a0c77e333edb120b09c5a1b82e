@@ -57,6 +57,30 @@
       },
       "revId": "c1eedef4e4a7d3a0c77e333edb120b09c5a1b82e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26d952b0_4b1a1021",
+        "filename": "sound/soc/amd/renoir/rn-rt5682-rt1019.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2021-12-08T16:35:18Z",
+      "side": 1,
+      "message": "Hi Yu-hsuan,\n\nThis case will enter only when the Gpiod library not used or system went totally wrong.\n\n\n\nif gpio is not defined in devicetree/ACPI table the pointer will return NULL.\nif defined it will return a valid pointer.",
+      "parentUuid": "3cb1c201_59f27bbc",
+      "range": {
+        "startLine": 745,
+        "startChar": 2,
+        "endLine": 745,
+        "endChar": 34
+      },
+      "revId": "c1eedef4e4a7d3a0c77e333edb120b09c5a1b82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
