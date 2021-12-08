@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b36d1b1_b51be3b5",
+        "filename": "kernel/dma/coiommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2021-12-08T08:56:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "383c4dba_fd3a8171",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 3
+      },
+      "revId": "5d803c8186b556e28cfd0768bfe303720c15ce1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c46e1724_b056cd27",
@@ -283,6 +307,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "719c82a9_e20a38d3",
+        "filename": "kernel/dma/coiommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2021-12-08T08:56:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "791a974d_aeb423fb",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 3
+      },
+      "revId": "5d803c8186b556e28cfd0768bfe303720c15ce1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9712583_caf9439d",
@@ -296,6 +344,30 @@
       "writtenOn": "2021-12-07T03:33:00Z",
       "side": 1,
       "message": "Same as earlier comment.",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 12
+      },
+      "revId": "5d803c8186b556e28cfd0768bfe303720c15ce1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "999b4004_5d1957b8",
+        "filename": "kernel/dma/coiommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2021-12-08T08:56:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e9712583_caf9439d",
       "range": {
         "startLine": 252,
         "startChar": 0,
