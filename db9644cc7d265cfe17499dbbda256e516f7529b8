@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b22bc60b_f778fdf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-12-08T08:53:16Z",
+      "side": 1,
+      "message": "Please also need to apply this one together, \"CHROMIUM: ASoC: SOF: override Felwinter\u0027s topology for Brya factory branch ONLY\" https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3308591",
+      "revId": "db9644cc7d265cfe17499dbbda256e516f7529b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
