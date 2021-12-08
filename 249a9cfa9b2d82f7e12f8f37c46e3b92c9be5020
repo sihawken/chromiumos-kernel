@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18a138d3_6727c718",
+        "filename": "drivers/media/virtio/virtio_video_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1525062
+      },
+      "writtenOn": "2021-12-08T10:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cc606ea_6ef4df3d",
+      "revId": "249a9cfa9b2d82f7e12f8f37c46e3b92c9be5020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48989c70_3b4397be",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "Not quite sure. Can you take a look at other implementations (vicodec should be good as a reference) and see what they do in such cases?",
       "parentUuid": "48989c70_3b4397be",
+      "revId": "249a9cfa9b2d82f7e12f8f37c46e3b92c9be5020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b9e8e3_65541b44",
+        "filename": "drivers/media/virtio/virtio_video_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1525062
+      },
+      "writtenOn": "2021-12-08T10:07:58Z",
+      "side": 1,
+      "message": "Unfortunately vicodec doesn\u0027t implement VIDIOC_S_PARM ioctl. I\u0027ve checked other drivers and none of the ones I checked returned errors when parameters are incorrect. Most drivers only return EINVAL whenever the type of the stream isn\u0027t output.",
+      "parentUuid": "5088ecfe_ef52ba6a",
       "revId": "249a9cfa9b2d82f7e12f8f37c46e3b92c9be5020",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
