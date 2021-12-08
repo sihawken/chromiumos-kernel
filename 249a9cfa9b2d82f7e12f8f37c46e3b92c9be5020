@@ -33,6 +33,24 @@
       "message": "Should I also remove this error return in this patch and keep the current frame rate in such case?",
       "revId": "249a9cfa9b2d82f7e12f8f37c46e3b92c9be5020",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5088ecfe_ef52ba6a",
+        "filename": "drivers/media/virtio/virtio_video_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-12-08T05:38:59Z",
+      "side": 1,
+      "message": "Not quite sure. Can you take a look at other implementations (vicodec should be good as a reference) and see what they do in such cases?",
+      "parentUuid": "48989c70_3b4397be",
+      "revId": "249a9cfa9b2d82f7e12f8f37c46e3b92c9be5020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
