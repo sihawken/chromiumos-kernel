@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "563fa549_ac570e4a",
+        "filename": "drivers/hid/hid-haptic.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-12-08T21:33:25Z",
+      "side": 1,
+      "message": "Thanks for noticing that!",
+      "parentUuid": "60a00f2c_a6c43504",
+      "revId": "f44f9a6bdc734abe48d071bc26dd2c14b6465839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "689290f1_6f4f7889",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-12-08T19:57:55Z",
       "side": 1,
       "message": "ditto above",
+      "revId": "f44f9a6bdc734abe48d071bc26dd2c14b6465839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "657270a4_e81359eb",
+        "filename": "drivers/hid/hid-haptic.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-12-08T21:33:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "689290f1_6f4f7889",
       "revId": "f44f9a6bdc734abe48d071bc26dd2c14b6465839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
