@@ -262,6 +262,23 @@
       },
       "revId": "4deb27e505e2d724e2625f4d25ff1de169be475e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b9086bc_e6b31295",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-08T15:58:57Z",
+      "side": 1,
+      "message": "I honestly think a CHROMIUM patch is the right answer here. Something like this:\n* Add a CHROMIUM patch that changes the _panfrost_ driver to search for a different compatible string. Something super obvious that it\u0027s not upstream, like \"mali-DOWNSTREAM-CHROMIUM-HACK\".\n* As you experimenting with boards, add a CHROMIUM patch that changes that board to the panfrost compatible string.\n* If/when we switch over to panfrost then we can revert the CHROMIUM patches and turn off (and delete?) the downstream driver.\n\n\nI guess the other option, like you said, is to go back to the USE flag that let you pick one vs. the other. I guess the one advantage of the USE flag is that it lets you setup two builders in parallel and you can produce both a panfrost and non-panfrost image.",
+      "revId": "4deb27e505e2d724e2625f4d25ff1de169be475e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
