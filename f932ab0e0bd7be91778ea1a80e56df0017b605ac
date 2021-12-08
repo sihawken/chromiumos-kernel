@@ -51,6 +51,24 @@
       "message": "I didn\u0027t deeply analyze every last line but I\u0027ve given it a thorough once-over and it looks fine to me. Presumably we could give it a shot for a while and see how it goes...",
       "revId": "f932ab0e0bd7be91778ea1a80e56df0017b605ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bc86e27_9daa14ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-08T00:14:14Z",
+      "side": 1,
+      "message": "Sounds OK to me. +Guenter, in case he has some verification for the rebase scripts (which use genconfig in unique and interesting ways).\n\nI tried genconfig a bit more and fixed one small bug, so that\u0027ll need a re-review anyway.",
+      "parentUuid": "fcd47243_f8fab14e",
+      "revId": "f932ab0e0bd7be91778ea1a80e56df0017b605ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
