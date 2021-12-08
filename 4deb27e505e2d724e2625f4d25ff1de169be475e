@@ -238,6 +238,30 @@
       },
       "revId": "4deb27e505e2d724e2625f4d25ff1de169be475e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4ea9646_f1dd9464",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-08T15:51:32Z",
+      "side": 1,
+      "message": "\u003e The proposed solution is this: Let\u0027s blacklist the unnecessary driver based on the existing \"panfrost\" portage chipset/board USE flag (currently used for deciding userspace driver implementations like mesa-panfrost). Drivers can be blacklisted even if they\u0027re bulit-in by passing a kernel cmdline boot parameter.\n\u003e \n\u003e \n\u003e The unnecessary kernel driver is useless because the userspace part is missing, so blacklisting it makes sense and it also ensures it won\u0027t be probed.\n\u003e \n\u003e What do you think?\n\nIt\u0027s a good thought, but in general kernel command line parameters are something we try to avoid. The kernel command line quickly gets unwieldy as it grows and in general our infra doesn\u0027t make it easy to constantly put things in there.",
+      "parentUuid": "088caab4_be46c615",
+      "range": {
+        "startLine": 11,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "4deb27e505e2d724e2625f4d25ff1de169be475e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
