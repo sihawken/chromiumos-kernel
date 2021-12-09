@@ -264,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7646abfd_78d599bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1474527
+      },
+      "writtenOn": "2021-12-09T10:59:35Z",
+      "side": 1,
+      "message": "Cool, thanks for the feedback, I\u0027ll post patches to change the panfrost DT compatible string after which we can also land this knowing the driver won\u0027t be used.",
+      "parentUuid": "b4ea9646_f1dd9464",
+      "range": {
+        "startLine": 11,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "4deb27e505e2d724e2625f4d25ff1de169be475e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4b9086bc_e6b31295",
