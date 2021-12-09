@@ -16,6 +16,24 @@
       "message": "Thanks! Given that Vinod has already applied it (just apparently not pushed to git.kernel.org), I think if we want another day we can do FROMGIT. Then we\u0027ll have a git hash and that will help future runs of the Linux Patches Robot, which can\u0027t identify fixes \"FROMLIST\". I\u0027ll snooze till tomorrow and check back. If nothing is pushed by Monday let\u0027s just land the FROMLIST. Sound OK?\n\nAs long as we\u0027re careful I think we can still keep the Pre-CQ run results since it\u0027s supposed to not care about commit message changes.",
       "revId": "1b874dfdcf2b00be5d7652d67621255541eb63c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "531aaeb0_ec08e983",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-12-09T19:04:58Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "5487a332_01f49226",
+      "revId": "1b874dfdcf2b00be5d7652d67621255541eb63c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
