@@ -16,6 +16,7 @@
 #include <linux/mailbox_controller.h>
 #include <linux/mailbox/mtk-cmdq-mailbox.h>
 #include <linux/of_device.h>
+#include <linux/arm-smccc.h>
 
 #define CMDQ_OP_CODE_MASK		(0xff << CMDQ_OP_CODE_SHIFT)
 #define CMDQ_NUM_CMD(t)			(t->cmd_buf_size / CMDQ_INST_SIZE)
@@ -82,6 +83,7 @@ struct cmdq_task {
 struct cmdq {
 	struct mbox_controller	mbox;
 	void __iomem		*base;
+	u32			pa_base;
 	int			irq;
 	u32			thread_nr;
 	u32			irq_mask;
@@ -92,6 +94,7 @@ struct cmdq {
 	bool			control_by_sw;
 	u32			gce_num;
 	u32			fetch_delay;
+	void __iomem		*spm_base;
 };
 
 struct gce_plat {
@@ -109,6 +112,51 @@ u8 cmdq_get_shift_pa(struct mbox_chan *chan)
 	return cmdq->shift_pa;
 }
 EXPORT_SYMBOL(cmdq_get_shift_pa);
+
+static void cmdq_dbg_enable(struct cmdq *cmdq)
+{
+	struct arm_smccc_res res;
+	unsigned int para = (cmdq->pa_base == 0x10320000) ? 0 : 1;
+	arm_smccc_smc(0x82000518, 0, para, 0, 0, 0, 0, 0, &res);
+
+	pr_info("[CMDQ]%s cmd:0x%x, id:0x%x, ret:0x%lx, 0x%lx", __func__, 0, para, res.a0, res.a1);
+}
+
+/*static void cmdq_dump_dbg_reg(struct cmdq *cmdq, int line)
+{
+#define GCE_DBG_CTL			0x3000
+#define GCE_DBG0			0x3004
+#define GCE_DBG1			0x3008
+#define GCE_DBG2			0x300c
+#define GCE_DBG3			0x3010
+
+	unsigned int para = (cmdq->pa_base == 0x10320000) ? 0 : 1;
+	u32 dbg0[3], dbg1[4], dbg2[6], dbg3[1], i;
+
+	// debug select
+	for (i = 0; i < 6; i++) {
+		writel((i << 8) | (i << 4) | i, cmdq->base + GCE_DBG_CTL);
+
+		if (i < 3) {
+			dbg0[i] = readl(cmdq->base + GCE_DBG0);
+			dbg1[i] = readl(cmdq->base + GCE_DBG1);
+			dbg2[i] = readl(cmdq->base + GCE_DBG2);
+			dbg3[i] = readl(cmdq->base + GCE_DBG3);
+		} else if (i == 4) {
+			dbg1[i] = readl(cmdq->base + GCE_DBG1);
+			dbg2[i] = readl(cmdq->base + GCE_DBG2);
+		} else {
+			dbg2[i] = readl(cmdq->base + GCE_DBG2);
+		}
+	}
+
+	pr_info("line %d: gce_id:%u [dbg0]v:0x%08x, en:0x%x, sus:0x%x [dbg1]prefetch_pc0~3:0x%08x, 0x%08x, 0x%08x, 0x%08x [dbg2]pc:%#x, mask:%#x, inst:0x%08x %08x, state:%#x, bus:%#x [dbg3]tpr:0x%x\n",
+		line, para,
+		dbg0[0], dbg0[1], dbg0[2],
+		dbg1[0], dbg1[1], dbg1[2], dbg1[3],
+		dbg2[0], dbg2[1], dbg2[3], dbg2[2], dbg2[4], dbg2[5],
+		dbg3[0]);
+}*/
 
 static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
 {
@@ -145,6 +193,7 @@ static void cmdq_init(struct cmdq *cmdq)
 	writel(CMDQ_THR_ACTIVE_SLOT_CYCLES, cmdq->base + CMDQ_THR_SLOT_CYCLES);
 	for (i = 0; i <= CMDQ_MAX_EVENT; i++)
 		writel(i, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
+	cmdq_dbg_enable(cmdq);
 	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
 }
 
@@ -283,6 +332,18 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 
 	if (list_empty(&thread->task_busy_list)) {
 		cmdq_thread_disable(cmdq, thread);
+		//cmdq_dump_dbg_reg(cmdq, __LINE__);
+		if (cmdq->spm_base) {
+			u32 gce_req_mask = BIT(5)|BIT(6)|BIT(7)|BIT(8)|BIT(9)|BIT(10)|BIT(11)|BIT(12);
+			u32 req_sta2 = readl(cmdq->spm_base + 0x120);
+
+			if ((req_sta2 & gce_req_mask) != 0) {
+				pr_info("[before clk_disable:%d]Detect req_sta2=0x%08x has GCE request! Force clear it!\n", __LINE__, req_sta2);
+				// force clear spm req_sta
+				writel(0x7, ioremap(0x10320000, PAGE_SIZE) + GCE_GCTL_VALUE);
+				writel(0x7, ioremap(0x10330000, PAGE_SIZE) + GCE_GCTL_VALUE);
+			}
+		}
 		clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
 	}
 }
@@ -328,6 +389,20 @@ static int cmdq_suspend(struct device *dev)
 	if (task_running)
 		dev_warn(dev, "exist running task(s) in suspend\n");
 
+	if (cmdq->spm_base) {
+		u32 gce_req_mask = BIT(5)|BIT(6)|BIT(7)|BIT(8)|BIT(9)|BIT(10)|BIT(11)|BIT(12);
+		u32 req_sta2 = readl(cmdq->spm_base + 0x120);
+
+		if ((req_sta2 & gce_req_mask) != 0) {
+			pr_info("[before clk_unprepare:%d]Detect req_sta2=0x%08x has GCE request! Force clear it!\n", __LINE__, req_sta2);
+
+			WARN_ON(clk_bulk_enable(cmdq->gce_num, cmdq->clocks));
+			// force clear spm req_sta
+			writel(0x7, ioremap(0x10320000, PAGE_SIZE) + GCE_GCTL_VALUE);
+			writel(0x7, ioremap(0x10330000, PAGE_SIZE) + GCE_GCTL_VALUE);
+			clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
+		}
+	}
 	clk_bulk_unprepare(cmdq->gce_num, cmdq->clocks);
 
 	return 0;
@@ -357,6 +432,7 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 	struct cmdq *cmdq = dev_get_drvdata(chan->mbox->dev);
 	struct cmdq_task *task;
 	unsigned long curr_pa, end_pa;
+	//int i;
 
 	/* Client should not flush new tasks if suspended. */
 	WARN_ON(cmdq->suspended);
@@ -396,6 +472,12 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 		       thread->base + CMDQ_THR_CURR_ADDR);
 		writel((task->pa_base + pkt->cmd_buf_size) >> cmdq->shift_pa,
 		       thread->base + CMDQ_THR_END_ADDR);
+
+		/*pr_info("cmd_num=%d, pc:0x%08x end:0x%08x",
+			task->pkt->cmd_buf_size/8, readl(thread->base + CMDQ_THR_CURR_ADDR), readl(thread->base + CMDQ_THR_END_ADDR));*/
+
+		/*for (i = 0; i < task->pkt->cmd_buf_size; i+=8)
+			pr_info("cmd_buf[%d]=0x%08x %08x", i/8, readl(task->pkt->va_base+i+4), readl(task->pkt->va_base+i));*/
 
 		writel(CMDQ_INSTN_TIMEOUT_CYCLES, thread->base + CMDQ_THR_INSTN_TIMEOUT_CYCLES);
 		writel(thread->priority, thread->base + CMDQ_THR_PRIORITY);
@@ -456,6 +538,18 @@ static void cmdq_mbox_shutdown(struct mbox_chan *chan)
 	}
 
 	cmdq_thread_disable(cmdq, thread);
+	//cmdq_dump_dbg_reg(cmdq, __LINE__);
+	if (cmdq->spm_base) {
+		u32 gce_req_mask = BIT(5)|BIT(6)|BIT(7)|BIT(8)|BIT(9)|BIT(10)|BIT(11)|BIT(12);
+		u32 req_sta2 = readl(cmdq->spm_base + 0x120);
+
+		if ((req_sta2 & gce_req_mask) != 0) {
+			pr_info("[before clk_disable:%d]Detect req_sta2=0x%08x has GCE request! Force clear it!\n", __LINE__, req_sta2);
+			// force clear spm req_sta
+			writel(0x7, ioremap(0x10320000, PAGE_SIZE) + GCE_GCTL_VALUE);
+			writel(0x7, ioremap(0x10330000, PAGE_SIZE) + GCE_GCTL_VALUE);
+		}
+	}
 	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
 
 done:
@@ -502,6 +596,18 @@ static int cmdq_mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 
 	cmdq_thread_resume(thread);
 	cmdq_thread_disable(cmdq, thread);
+	//cmdq_dump_dbg_reg(cmdq, __LINE__);
+	if (cmdq->spm_base) {
+		u32 gce_req_mask = BIT(5)|BIT(6)|BIT(7)|BIT(8)|BIT(9)|BIT(10)|BIT(11)|BIT(12);
+		u32 req_sta2 = readl(cmdq->spm_base + 0x120);
+
+		if ((req_sta2 & gce_req_mask) != 0) {
+			pr_info("[before clk_disable:%d]Detect req_sta2=0x%08x has GCE request! Force clear it!\n", __LINE__, req_sta2);
+			// force clear spm req_sta
+			writel(0x7, ioremap(0x10320000, PAGE_SIZE) + GCE_GCTL_VALUE);
+			writel(0x7, ioremap(0x10330000, PAGE_SIZE) + GCE_GCTL_VALUE);
+		}
+	}
 	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
 
 out:
@@ -562,6 +668,7 @@ static int cmdq_probe(struct platform_device *pdev)
 		return -ENOMEM;
 
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	cmdq->pa_base = res->start;
 	cmdq->base = devm_ioremap_resource(dev, res);
 	if (IS_ERR(cmdq->base)) {
 		dev_err(dev, "failed to ioremap gce\n");
@@ -613,6 +720,11 @@ static int cmdq_probe(struct platform_device *pdev)
 			dev_err(dev, "failed to get gce clk\n");
 			return PTR_ERR(cmdq->clocks[alias_id].clk);
 		}
+	}
+
+	cmdq->spm_base = ioremap(0x10006000, PAGE_SIZE);
+	if (IS_ERR(cmdq->spm_base)) {
+		pr_info("failed to ioremap spm_base\n");
 	}
 
 	cmdq->mbox.dev = dev;
