@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e547733_b3b64521",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2021-12-09T21:37:10Z",
+      "side": 1,
+      "message": "Note, actual difference from upstream patch is in the hunk context, ie:\n```\n diff --git a/drivers/gpu/drm/msm/adreno/adreno_gpu.c b/drivers/gpu/drm/msm/adreno/adreno_gpu.c\n-index b289e4d9e76a..cc0c15eb9567 100644\n+index 47cb40bdbd43..f33cfa4ef1c8 100644\n --- a/drivers/gpu/drm/msm/adreno/adreno_gpu.c\n +++ b/drivers/gpu/drm/msm/adreno/adreno_gpu.c\n-@@ -514,7 +514,6 @@ int adreno_gpu_state_get(struct msm_gpu *gpu, struct msm_gpu_state *state)\n+@@ -504,7 +504,6 @@ int adreno_gpu_state_get(struct msm_gpu *gpu, struct msm_gpu_state *state)\n  \tstruct adreno_gpu *adreno_gpu \u003d to_adreno_gpu(gpu);\n  \tint i, count \u003d 0;\n  \n -\tWARN_ON(gpu-\u003eneeds_hw_init);\n- \tWARN_ON(!mutex_is_locked(\u0026gpu-\u003edev-\u003estruct_mutex));\n+ \tWARN_ON(!mutex_is_locked(\u0026gpu-\u003elock));\n  \n  \tkref_init(\u0026state-\u003eref);\n\n```",
+      "revId": "09a293538bc366194e0f1935708436d5dc06afaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
