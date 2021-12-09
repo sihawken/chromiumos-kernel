@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "388455c0_f83877f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-09T03:07:22Z",
+      "side": 1,
+      "message": "If this truly is the same on -r0 and -r1, why wouldn\u0027t you put it in the kingoftown.dtsi ?",
+      "revId": "0015963e37d15b154d58824af21294989e5a74fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
