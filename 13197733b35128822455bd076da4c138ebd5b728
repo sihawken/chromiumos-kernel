@@ -22,6 +22,30 @@
       },
       "revId": "13197733b35128822455bd076da4c138ebd5b728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b6d851_29fb962e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-12-09T23:59:41Z",
+      "side": 1,
+      "message": "I don\u0027t think it is a bug, but rather the driver behavior.",
+      "parentUuid": "8371c42a_fad47f90",
+      "range": {
+        "startLine": 10,
+        "startChar": 7,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "13197733b35128822455bd076da4c138ebd5b728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
