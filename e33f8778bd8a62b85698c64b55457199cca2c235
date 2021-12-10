@@ -16,6 +16,23 @@
       "message": "Document the changes:\n\nFixes commit bdd2340af3f (\"CHROMIUM: ASoC: Intel: avs: Enable kernel configs\"): The variables added are not defined in any Kconfig file.",
       "revId": "e33f8778bd8a62b85698c64b55457199cca2c235",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e4bb957_1df82165",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-10T18:55:25Z",
+      "side": 1,
+      "message": "Hummm, I\u0027m wondering if I don\u0027t have the ARM compiler that is what is causing this. I\u0027ll abandon this for now. ",
+      "revId": "e33f8778bd8a62b85698c64b55457199cca2c235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
