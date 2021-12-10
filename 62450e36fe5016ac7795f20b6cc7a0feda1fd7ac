@@ -16,6 +16,24 @@
       "message": "did you normalize your config after this change?",
       "revId": "62450e36fe5016ac7795f20b6cc7a0feda1fd7ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d10abb2f_439931ff",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2021-12-10T10:10:12Z",
+      "side": 1,
+      "message": "No, I haven\u0027t, but this change is already present in the chromeos-5.10 (as it was merged together with other commits as a one merge commit). I see that after that there was issued normalization: (git log ./chromeos/config/):\ncommit c9fd7380ffa544616d620c8f8fcdb448028d1914\nAuthor: Adrian Ratiu \u003cadrian.ratiu@collabora.corp-partner.google.com\u003e\nDate:   Wed Dec 1 18:47:02 2021 +0200\n\n    CHROMIUM: config: normalize configs",
+      "parentUuid": "32d4fb99_eefcd3e3",
+      "revId": "62450e36fe5016ac7795f20b6cc7a0feda1fd7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
