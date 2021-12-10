@@ -46,6 +46,30 @@
       },
       "revId": "13197733b35128822455bd076da4c138ebd5b728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "353f69d4_c6156ae5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2021-12-10T15:42:27Z",
+      "side": 1,
+      "message": "I was more asking if Intel platforms support this large allocation?",
+      "parentUuid": "f2b6d851_29fb962e",
+      "range": {
+        "startLine": 10,
+        "startChar": 7,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "13197733b35128822455bd076da4c138ebd5b728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
