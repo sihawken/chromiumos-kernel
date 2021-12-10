@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2de1453_a86c7b9e",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-12-10T17:33:34Z",
+      "side": 0,
+      "message": "Trying ./chromeos/scripts/kernelconfig olddefconfig on ToT, I only see the intel stuff being removed. You may want to rebase and check again.",
+      "revId": "6ab63761386dc8a117bc3f4206c7cda70dc5ef7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
