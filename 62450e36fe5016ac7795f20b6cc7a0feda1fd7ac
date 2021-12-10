@@ -34,6 +34,24 @@
       "parentUuid": "32d4fb99_eefcd3e3",
       "revId": "62450e36fe5016ac7795f20b6cc7a0feda1fd7ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce645e71_5b2a47c2",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-12-10T11:34:22Z",
+      "side": 1,
+      "message": "ah yea oops, i should have caught that, we should have that before we merged",
+      "parentUuid": "d10abb2f_439931ff",
+      "revId": "62450e36fe5016ac7795f20b6cc7a0feda1fd7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
