@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32d4fb99_eefcd3e3",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-12-10T09:23:38Z",
+      "side": 1,
+      "message": "did you normalize your config after this change?",
+      "revId": "62450e36fe5016ac7795f20b6cc7a0feda1fd7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
