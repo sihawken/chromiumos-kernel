@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8160313_8107564c",
+        "filename": "sound/soc/intel/boards/glk_rt5682_max98357a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1360892
+      },
+      "writtenOn": "2021-12-11T07:05:40Z",
+      "side": 1,
+      "message": "\u0027ret\u0027 is not used here. have you compiled this module?",
+      "revId": "6778c26792de9688f702e3593b5896b73e4b6b1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
