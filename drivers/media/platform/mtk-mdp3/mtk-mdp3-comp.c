@@ -510,22 +510,22 @@ static int init_rsz(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
 		value = (1 << 25);
 		mask = (1 << 25);
 		alias_id = data->config_table[CONFIG_VPP1_HW_DCM_1ST_DIS0];
-		mtk_mmsys_write_reg(ctx->comp->mdp_dev->mdp_mmsys2,
-				    cmd, alias_id, value, mask);
+		mtk_mmsys_mdp_write_config(ctx->comp->mdp_dev->mdp_mmsys2,
+					   cmd, alias_id, value, mask);
 
 		alias_id = data->config_table[CONFIG_VPP1_HW_DCM_2ND_DIS0];
-		mtk_mmsys_write_reg(ctx->comp->mdp_dev->mdp_mmsys2,
-				    cmd, alias_id, value, mask);
+		mtk_mmsys_mdp_write_config(ctx->comp->mdp_dev->mdp_mmsys2,
+					   cmd, alias_id, value, mask);
 
 		value = (1 << 4 | 1 << 5);
 		mask = (1 << 4 | 1 << 5);
 		alias_id = data->config_table[CONFIG_VPP1_HW_DCM_1ST_DIS1];
-		mtk_mmsys_write_reg(ctx->comp->mdp_dev->mdp_mmsys2,
-				    cmd, alias_id, value, mask);
+		mtk_mmsys_mdp_write_config(ctx->comp->mdp_dev->mdp_mmsys2,
+					   cmd, alias_id, value, mask);
 
 		alias_id = data->config_table[CONFIG_VPP1_HW_DCM_2ND_DIS1];
-		mtk_mmsys_write_reg(ctx->comp->mdp_dev->mdp_mmsys2,
-				    cmd, alias_id, value, mask);
+		mtk_mmsys_mdp_write_config(ctx->comp->mdp_dev->mdp_mmsys2,
+					   cmd, alias_id, value, mask);
 	}
 
 	return 0;
@@ -608,14 +608,16 @@ static int config_rsz_subfrm(struct mdp_comp_ctx *ctx,
 			merge = ctx->comp->mdp_dev->comp[MDP_MERGE2];
 
 			alias_id = data->config_table[CONFIG_SVPP2_BUF_BF_RSZ_SWITCH];
-			mtk_mmsys_write_reg(ctx->comp->mdp_dev->mdp_mmsys2, cmd,
-					    alias_id, subfrm->rsz_switch, 0xFFFFFFFF);
+			mtk_mmsys_mdp_write_config(ctx->comp->mdp_dev->mdp_mmsys2,
+						   cmd, alias_id,
+						   subfrm->rsz_switch, 0xFFFFFFFF);
 		} else if (id == MDP_COMP_RSZ3) {
 			merge = ctx->comp->mdp_dev->comp[MDP_MERGE3];
 
 			alias_id = data->config_table[CONFIG_SVPP3_BUF_BF_RSZ_SWITCH];
-			mtk_mmsys_write_reg(ctx->comp->mdp_dev->mdp_mmsys2, cmd,
-					    alias_id, subfrm->rsz_switch, 0xFFFFFFFF);
+			mtk_mmsys_mdp_write_config(ctx->comp->mdp_dev->mdp_mmsys2,
+						   cmd, alias_id,
+						   subfrm->rsz_switch, 0xFFFFFFFF);
 		} else {
 			goto subfrm_done;
 		}
@@ -1249,16 +1251,19 @@ static int config_wrot_frame(struct mdp_comp_ctx *ctx,
 			if (wrot->vpp02vpp1) {
 				// Disable DCM (VPP02VPP1_RELAY)
 				alias_id = data->config_table[CONFIG_VPP0_HW_DCM_1ST_DIS0];
-				mtk_mmsys_write_reg(ctx->comp->mdp_dev->mdp_mmsys, cmd,
-						    alias_id, 0x4000, 0xFFFFFFFF);
+				mtk_mmsys_mdp_write_config(ctx->comp->mdp_dev->mdp_mmsys,
+							   cmd, alias_id, 0x4000,
+							   0xFFFFFFFF);
 				// Set default size
 				alias_id = data->config_table[CONFIG_VPP0_DL_IRELAY_WR];
-				mtk_mmsys_write_reg(ctx->comp->mdp_dev->mdp_mmsys2, cmd,
-						    alias_id, 0x0, 0xFFFFFFFF);
+				mtk_mmsys_mdp_write_config(ctx->comp->mdp_dev->mdp_mmsys2,
+							   cmd, alias_id, 0x0,
+							   0xFFFFFFFF);
 			} else {
 				alias_id = data->config_table[CONFIG_VPP0_HW_DCM_1ST_DIS0];
-				mtk_mmsys_write_reg(ctx->comp->mdp_dev->mdp_mmsys, cmd,
-						    alias_id, 0x0, 0xFFFFFFFF);
+				mtk_mmsys_mdp_write_config(ctx->comp->mdp_dev->mdp_mmsys,
+							   cmd, alias_id, 0x0,
+							   0xFFFFFFFF);
 			}
 		}
 	}
@@ -2293,8 +2298,8 @@ int mdp_hyfbc_patch(struct mdp_dev *mdp, struct mmsys_cmdq_cmd *cmd,
 		     (0x1 << 23) + (0x1 << 20), 0x00900000);
 
 	alias_id = mdp->mdp_data->config_table[CONFIG_VPP0_HW_DCM_1ST_DIS0];
-	mtk_mmsys_write_reg(mdp->mdp_mmsys, cmd,
-			    alias_id, 0x0, 0xFFFFFFFF);
+	mtk_mmsys_mdp_write_config(mdp->mdp_mmsys, cmd,
+				   alias_id, 0x0, 0xFFFFFFFF);
 
 	mtk_wrot = mdp->mdp_data->comp_data[wrot].match.public_id;
 	/* Set mutex modules */
