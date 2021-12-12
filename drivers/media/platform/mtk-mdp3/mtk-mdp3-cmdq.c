@@ -836,6 +836,7 @@ static void mdp_auto_release_work(struct work_struct *work)
 {
 	struct mdp_cmdq_cb_param *cb_param;
 	struct mdp_dev *mdp;
+	u32 mutex_id;
 	int i;
 	bool finalize;
 
@@ -846,11 +847,14 @@ static void mdp_auto_release_work(struct work_struct *work)
 
 	if (finalize) {
 		i = mdp_get_mutex_idx(mdp->mdp_data, MDP_PIPE_RDMA0);
-		mtk_mutex_unprepare(mdp->mdp_mutex[mdp->mdp_data->pipe_info[i].mutex_id]);
+		mutex_id = mdp->mdp_data->pipe_info[i].mutex_id;
+		mtk_mutex_unprepare(mdp->mdp_mutex[mutex_id]);
 
 		i = mdp_get_mutex_idx(mdp->mdp_data, MDP_PIPE_RDMA1);
-		if (i >= 0)
-			mtk_mutex_unprepare(mdp->mdp_mutex2[mdp->mdp_data->pipe_info[i].mutex_id]);
+		if (i >= 0) {
+			mutex_id = mdp->mdp_data->pipe_info[i].mutex_id;
+			mtk_mutex_unprepare(mdp->mdp_mutex2[mutex_id]);
+		}
 	}
 	mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
 			    cb_param->num_comps);
@@ -880,18 +884,23 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 	mdp = cb_param->mdp;
 	dev = &mdp->pdev->dev;
 
-	cb_param->finalize = (atomic_dec_and_test(&mdp->cmdq_count));
+	if (mdp->mdp_data->mdp_cfg->mdp_version_8195) {
+		cb_param->finalize = (atomic_dec_and_test(&mdp->cmdq_count));
+	} else {
+		cb_param->finalize = true;
+		atomic_dec(&mdp->cmdq_count);
+	}
 
 	if (cb_param->finalize && cb_param->mdp_ctx)
 		mdp_m2m_job_finish(cb_param->mdp_ctx);
 
 #ifdef MDP_DEBUG
-		if (data.sta < 0) {
-				struct mdp_func_struct *p_func = mdp_get_func();
+	if (data.sta < 0) {
+		struct mdp_func_struct *p_func = mdp_get_func();
 
-				p_func->mdp_dump_mmsys_config();
-				mdp_dump_info(~0, 1);
-		}
+		p_func->mdp_dump_mmsys_config();
+		mdp_dump_info(~0, 1);
+	}
 #endif
 
 	if (cb_param->user_cmdq_cb) {
@@ -902,7 +911,11 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 		cb_param->user_cmdq_cb(user_cb_data);
 	}
 
-	mdp_cmdq_pkt_free(cb_param->pkt);
+	if (mdp->mdp_data->mdp_cfg->mdp_version_8195)
+		mdp_cmdq_pkt_free(cb_param->pkt);
+	else
+		cmdq_pkt_destroy(cb_param->pkt);
+
 	INIT_WORK(&cb_param->auto_release_work, mdp_auto_release_work);
 	if (!queue_work(mdp->clock_wq, &cb_param->auto_release_work)) {
 		dev_err(dev, "%s:queue_work fail!\n", __func__);
@@ -940,8 +953,14 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		return -ECANCELED;
 
 	atomic_inc(&mdp->job_count);
-	mbox_flush(mdp->cmdq_clt->chan, MDP_CMDQ_TIMEOUT);
-	cmd.pkt = mdp_cmdq_pkt_get(mdp->cmdq_clt);
+
+	if (mdp->mdp_data->mdp_cfg->mdp_version_8195) {
+		mbox_flush(mdp->cmdq_clt->chan, MDP_CMDQ_TIMEOUT);
+		cmd.pkt = mdp_cmdq_pkt_get(mdp->cmdq_clt);
+	} else {
+		cmd.pkt = cmdq_pkt_create(mdp->cmdq_clt, SZ_16K);
+	}
+
 	if (IS_ERR(cmd.pkt)) {
 		atomic_dec(&mdp->job_count);
 		wake_up(&mdp->callback_wq);
@@ -949,7 +968,7 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	}
 	cmd.event = &mdp->event[0];
 
-	path = kzalloc(sizeof(struct mdp_path) * MDP_DUAL_PIPE, GFP_KERNEL);
+	path = kcalloc(sizeof(struct mdp_path), MDP_DUAL_PIPE, GFP_KERNEL);
 	if (!path) {
 		ret = -ENOMEM;
 		goto err_destroy_pkt;
@@ -1035,14 +1054,14 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		}
 	}
 
-	cb_param = kzalloc(sizeof(*cb_param), GFP_KERNEL);
+	cb_param = kzalloc(sizeof(struct mdp_cmdq_cb_param), GFP_KERNEL);
 	if (!cb_param) {
 		ret = -ENOMEM;
 		goto err_destroy_pkt;
 	}
 
-	comps = kcalloc(param->config[PATH_0].num_components, sizeof(*comps),
-			GFP_KERNEL);
+	comps = kcalloc(param->config[PATH_0].num_components,
+			sizeof(struct mdp_comp), GFP_KERNEL);
 	if (!comps) {
 		ret = -ENOMEM;
 		goto err_destroy_pkt;
@@ -1064,7 +1083,7 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	cb_param->mdp_ctx = param->mdp_ctx;
 
 	if (is_dual_pipe(scenario)) {
-		cb_param_d = kzalloc(sizeof(*cb_param_d), GFP_KERNEL);
+		cb_param_d = kzalloc(sizeof(struct mdp_cmdq_cb_param), GFP_KERNEL);
 		if (!cb_param_d) {
 			ret = -ENOMEM;
 			goto err_destroy_pkt;
@@ -1120,6 +1139,8 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 			goto err_clock_off;
 		}
 	}
+
+	kfree(path);
 	return 0;
 
 err_clock_off:
