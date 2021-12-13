@@ -87,6 +87,24 @@
       "parentUuid": "5088ecfe_ef52ba6a",
       "revId": "249a9cfa9b2d82f7e12f8f37c46e3b92c9be5020",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c491259f_4557b50d",
+        "filename": "drivers/media/virtio/virtio_video_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-12-13T12:01:51Z",
+      "side": 1,
+      "message": "Thanks for checking. That would be in line with what happens with controls and the general behavior of V4L2 - I guess we should try to make this driver converge towards this as well (v4l2-compliance may also provide some guidance).",
+      "parentUuid": "73b9e8e3_65541b44",
+      "revId": "249a9cfa9b2d82f7e12f8f37c46e3b92c9be5020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
