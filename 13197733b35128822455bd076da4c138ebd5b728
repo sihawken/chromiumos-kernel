@@ -70,6 +70,30 @@
       },
       "revId": "13197733b35128822455bd076da4c138ebd5b728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03802253_088573fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-12-13T17:13:31Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t have data points for Intel platform. Also the MSI vectors are being used in ath11k driver, so its possible out of chromeos, not many platforms are using it yet.",
+      "parentUuid": "353f69d4_c6156ae5",
+      "range": {
+        "startLine": 10,
+        "startChar": 7,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "13197733b35128822455bd076da4c138ebd5b728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
