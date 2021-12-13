@@ -33,6 +33,24 @@
       "message": "IIUC we should reset the frame interval if zero was supplied - this means whether the numerator \u003d\u003d 0 (in which case the user supplied a zero-value, or denominator \u003d\u003d 0 (technically an infinite value, but let\u0027s take it as a zero). Thus I\u0027d instead see something like:\n\n    if (!timeperframe-\u003enumerator || !timeperframe-\u003edenominator) {\n        struct v4l2_fract stps;\n        \n        virtio_video_timeperframe_from_info(\u0026stream-\u003ein_info, \u0026stps);\n        timeperframe-\u003enumerator \u003d stps.numerator;\n        timeperframe-\u003edenominator \u003d stps.denominator;\n    }\n\nBesides, when that happens I think you can directly set frame_rate to stream-\u003ein_info.frame_rate and jump to line 562.",
       "revId": "942bc4b8c799b6b1e08386a32b2a31f95b5d06ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86ce6d80_95c82c1e",
+        "filename": "drivers/media/virtio/virtio_video_enc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1525062
+      },
+      "writtenOn": "2021-12-13T13:15:42Z",
+      "side": 1,
+      "message": "I\u0027ve seen both approaches. This one in qcom-venus driver and replacing both values if at least one is zero (coda \u0026 vivid drivers). So I believe it is up to us how we want this to behave. I leave the decision to you :)\n\nv4l2-compliance ensures that none of the numerator and denominator are zero after calling VIDIOC_S_PARM. So both of this logics are fine, but the initial frame rate of the encoder probably should be altered.\n\nI agree about the jump, but the if with V4L2_TYPE_IS_OUTPUT(a-\u003etype) check would have to be moved as well.",
+      "parentUuid": "5d993456_9354b4e6",
+      "revId": "942bc4b8c799b6b1e08386a32b2a31f95b5d06ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
