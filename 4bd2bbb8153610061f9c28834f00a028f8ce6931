@@ -51,6 +51,24 @@
       "parentUuid": "2030e188_9c3e0676",
       "revId": "4bd2bbb8153610061f9c28834f00a028f8ce6931",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecec9f16_0a1671d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2021-12-13T07:48:57Z",
+      "side": 1,
+      "message": "Pls add this reason for backport in commit, can refer CL:2131825\ne.g., \nConflicts:\n\tdrivers/gpu/drm/amd/display/dc/clk_mgr/clk_mgr.c\n \t[shirish.s: fixed trivial conflicts due to skipping\n         intermediate patches that had more complex\n         dependencies]",
+      "parentUuid": "6a7c07fd_f7cc8ba4",
+      "revId": "4bd2bbb8153610061f9c28834f00a028f8ce6931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
