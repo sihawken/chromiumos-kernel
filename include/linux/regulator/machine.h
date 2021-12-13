@@ -153,6 +153,8 @@ struct notification_limit {
  *		      regulator_active_discharge values are used for
  *		      initialisation.
  * @enable_time: Turn-on time of the rails (unit: microseconds)
+ * @off_on_delay: After turning off the rail, must stay off for at least this
+ *                long before turning on again (unit: microseconds).
  */
 struct regulation_constraints {
 
@@ -204,6 +206,7 @@ struct regulation_constraints {
 	unsigned int settling_time_up;
 	unsigned int settling_time_down;
 	unsigned int enable_time;
+	unsigned int off_on_delay;
 
 	unsigned int active_discharge;
 
