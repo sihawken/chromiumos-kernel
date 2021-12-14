@@ -51,6 +51,24 @@
       "parentUuid": "5d993456_9354b4e6",
       "revId": "942bc4b8c799b6b1e08386a32b2a31f95b5d06ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1986aed4_fe3905bd",
+        "filename": "drivers/media/virtio/virtio_video_enc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-12-14T04:33:52Z",
+      "side": 1,
+      "message": "As long as we pass v4l2-compliance the behavior should be valid, so I have no strong opinion really. So I guess this can get merged.",
+      "parentUuid": "86ce6d80_95c82c1e",
+      "revId": "942bc4b8c799b6b1e08386a32b2a31f95b5d06ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
