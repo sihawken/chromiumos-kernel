@@ -110,6 +110,7 @@ struct mtk_mmsys_driver_data {
 	const u32 *mdp_mmsys_configs;
 	const unsigned int mdp_num_mmsys_configs;
 	bool vppsys;
+	bool has_gce_client_reg;
 };
 
 /*
