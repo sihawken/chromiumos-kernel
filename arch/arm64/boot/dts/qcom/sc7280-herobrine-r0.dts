@@ -8,7 +8,7 @@
 #include "sc7280-herobrine.dtsi"
 
 / {
-	model = "Google Herobrine";
-	compatible = "google,herobrine",
+	model = "Google Herobrine (rev0)";
+	compatible = "google,herobrine-rev0",
 		     "qcom,sc7280";
 };
