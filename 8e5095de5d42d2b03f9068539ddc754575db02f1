@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3874e8c_377503bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1509718
+      },
+      "writtenOn": "2021-12-15T07:36:27Z",
+      "side": 1,
+      "message": "based-on UPSTREAM TOT re-port lcm",
+      "revId": "8e5095de5d42d2b03f9068539ddc754575db02f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
