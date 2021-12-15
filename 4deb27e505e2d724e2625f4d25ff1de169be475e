@@ -290,6 +290,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "36deb670_f53c480f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1474527
+      },
+      "writtenOn": "2021-12-15T10:08:30Z",
+      "side": 1,
+      "message": "The panfrost compat string CLs landed so we can now land this as well. Marking this as resolved. Thank you!",
+      "parentUuid": "7646abfd_78d599bc",
+      "range": {
+        "startLine": 11,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "4deb27e505e2d724e2625f4d25ff1de169be475e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4b9086bc_e6b31295",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
