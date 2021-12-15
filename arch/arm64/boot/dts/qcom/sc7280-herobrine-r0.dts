@@ -24,7 +24,7 @@
 
 / {
 	model = "Google Herobrine (rev0)";
-	compatible = "google,herobrine",
+	compatible = "google,herobrine-rev0",
 		     "qcom,sc7280";
 };
 
