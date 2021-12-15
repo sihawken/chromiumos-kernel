@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b9d9e3_accb0c56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1335022
+      },
+      "writtenOn": "2021-12-15T00:57:26Z",
+      "side": 1,
+      "message": "Code-wise LGTM. Please address the comment from bot review (Sean Paul)",
+      "revId": "a415b219ceca2dbae9177f785f27077cae1c1161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
