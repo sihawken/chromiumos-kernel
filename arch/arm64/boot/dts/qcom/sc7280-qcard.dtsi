@@ -293,6 +293,38 @@
 	modem-init;
 };
 
+/* NOTE: Not all Qcards have eDP stuffed */
+&mdss_edp {
+	/*
+	 * TODO:
+	 * - The dt bindings don't mention these supplies, which is a bug.
+	 * - It's likely an error that the regulators are going to both the
+	 *   PHY and the eDP. Probably goes to only one???
+	 */
+	vdda-1p2-supply = <&vdd_a_edp_0_1p2>;
+	vdda-0p9-supply = <&vdd_a_edp_0_0p9>;
+};
+
+/* NOTE: Not all Qcards have eDP stuffed */
+&mdss_edp_phy {
+	/*
+	 * TODO:
+	 * - These are not the names that the driver is looking for.
+	 *   It's looking for "vdda-phy-supply" and "vdda-pll-supply".
+	 * - The PHY dt bindings don't mention these supplies, which is a bug.
+	 * - It's likely an error that the regulators are going to both the
+	 *   PHY and the eDP. Probably goes to only one???
+	 */
+	vdda-1p2-supply = <&vdd_a_edp_0_1p2>;
+	vdda-0p9-supply = <&vdd_a_edp_0_0p9>;
+};
+
+&pm8350c_pwm {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&pmic_edp_bl_pwm>;
+};
+
 &pcie1_phy {
 	vdda-phy-supply = <&vreg_l10c_0p88>;
 	vdda-pll-supply = <&vreg_l6b_1p2>;
@@ -382,6 +414,10 @@ mos_bt_uart: &uart7 {
  * NOTE: In general if pins leave the Qcard then the pinctrl goes in the
  * baseboard or board device tree, not here.
  */
+
+&edp_hot_plug_det {
+	bias-pull-down;
+};
 
 /*
  * For ts_i2c
