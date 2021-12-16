@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58f7b152_1ec06fc9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2021-12-16T04:14:08Z",
+      "side": 1,
+      "message": "Only BACKPORT is enough if the patch is from UPSTREAM.",
+      "revId": "9adaee3b175615ca1f635db5e58ce8c25f67ab74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
