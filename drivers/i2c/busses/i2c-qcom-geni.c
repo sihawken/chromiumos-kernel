@@ -406,7 +406,7 @@ static int geni_i2c_rx_one_msg(struct geni_i2c_dev *gi2c, struct i2c_msg *msg,
 	size_t len = msg->len;
 	struct i2c_msg *cur;
 
-	dma_buf = i2c_get_dma_safe_msg_buf(msg, 32);
+	dma_buf = NULL; // i2c_get_dma_safe_msg_buf(msg, 32);
 	if (dma_buf)
 		geni_se_select_mode(se, GENI_SE_DMA);
 	else
@@ -445,7 +445,7 @@ static int geni_i2c_tx_one_msg(struct geni_i2c_dev *gi2c, struct i2c_msg *msg,
 	size_t len = msg->len;
 	struct i2c_msg *cur;
 
-	dma_buf = i2c_get_dma_safe_msg_buf(msg, 32);
+	dma_buf = NULL; //i2c_get_dma_safe_msg_buf(msg, 32);
 	if (dma_buf)
 		geni_se_select_mode(se, GENI_SE_DMA);
 	else
@@ -552,7 +552,7 @@ static int geni_i2c_gsi_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
 		else
 			peripheral.op = I2C_WRITE;
 
-		dma_buf = i2c_get_dma_safe_msg_buf(&msgs[i], 1);
+		dma_buf = NULL; //i2c_get_dma_safe_msg_buf(&msgs[i], 1);
 		if (!dma_buf) {
 			ret = -ENOMEM;
 			goto geni_i2c_gsi_xfer_out;
@@ -913,6 +913,7 @@ static int __maybe_unused geni_i2c_runtime_resume(struct device *dev)
 			gi2c->se_mode = GSI_ONLY;
 			geni_se_select_mode(&gi2c->se, GENI_GPI_DMA);
 			dev_dbg(gi2c->se.dev, "i2c GSI mode\n");
+			dev_info(gi2c->se.dev, "DOUG: GSI is bad!\n");
 		} else {
 			int gi2c_tx_depth = geni_se_get_tx_fifo_depth(&gi2c->se);
 
