@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ced280b_9e3f6095",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 134
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-16T09:25:53Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand.  Could it be rephrased?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 52
+      },
+      "revId": "eab1a209a49cc46dfd4d0f8e3c740cd8a5eb9254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "604a88b2_677fe45a",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.c",
+        "patchSetId": 134
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-16T09:25:53Z",
+      "side": 1,
+      "message": "Could it have some doc to explain the return value?",
+      "revId": "eab1a209a49cc46dfd4d0f8e3c740cd8a5eb9254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cc1aa96_ced5e767",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.c",
+        "patchSetId": 134
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-16T09:25:53Z",
+      "side": 1,
+      "message": "Can it use memcmp()?",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 51
+      },
+      "revId": "eab1a209a49cc46dfd4d0f8e3c740cd8a5eb9254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23a60c3_e5216d38",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.c",
+        "patchSetId": 134
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-16T09:25:53Z",
+      "side": 1,
+      "message": "If memcmp() \u003d\u003d 0, could it skip to memcpy()?",
+      "revId": "eab1a209a49cc46dfd4d0f8e3c740cd8a5eb9254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
