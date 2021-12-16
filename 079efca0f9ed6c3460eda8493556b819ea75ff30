@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e23080c9_d28c0065",
+        "filename": "sound/soc/intel/boards/glk_rt5682_max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1470152
+      },
+      "writtenOn": "2021-12-16T11:34:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1890aacb_9c7d65a3",
+      "revId": "079efca0f9ed6c3460eda8493556b819ea75ff30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c06829f8_3d477a6b",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-12-10T07:03:13Z",
       "side": 1,
       "message": "I think we can add \u0027.asoc_plat_name \u003d \"0000:00:0e.0\",\u0027 here like other entry.",
+      "revId": "079efca0f9ed6c3460eda8493556b819ea75ff30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "714ffd9e_b8bcdf30",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-glk-match.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1470152
+      },
+      "writtenOn": "2021-12-16T11:34:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c06829f8_3d477a6b",
       "revId": "079efca0f9ed6c3460eda8493556b819ea75ff30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
