@@ -741,17 +741,17 @@ ts_i2c: &i2c13 {
 	status = "okay";
 	clock-frequency = <400000>;
 
-	ap_ts: touchscreen@10 {
+	ap_ts: touchscreen@5c {
 		compatible = "hid-over-i2c";
-		reg = <0x10>;
+		reg = <0x5c>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&ts_int_conn>, <&ts_rst_conn>;
 
 		interrupt-parent = <&tlmm>;
 		interrupts = <55 IRQ_TYPE_LEVEL_LOW>;
 
-		post-power-on-delay-ms = <20>;
-		hid-descr-addr = <0x0001>;
+		post-power-on-delay-ms = <500>;
+		hid-descr-addr = <0x0000>;
 
 		vdd-supply = <&ts_avdd>;
 	};
