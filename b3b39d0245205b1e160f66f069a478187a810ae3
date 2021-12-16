@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df9e03c4_75115f8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 162
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-16T08:57:47Z",
+      "side": 1,
+      "message": "Please try to refactor.\n\nis_dual_pipe() doesn\u0027t fit in to the existing code.",
+      "revId": "b3b39d0245205b1e160f66f069a478187a810ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d264a167_12c0387f",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 162
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-16T08:57:47Z",
+      "side": 1,
+      "message": "It can still use *path",
+      "range": {
+        "startLine": 855,
+        "startChar": 23,
+        "endLine": 855,
+        "endChar": 38
+      },
+      "revId": "b3b39d0245205b1e160f66f069a478187a810ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad728f40_129adab9",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 162
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-16T08:57:47Z",
+      "side": 1,
+      "message": "You should change to \"paths\" for the case.",
+      "range": {
+        "startLine": 855,
+        "startChar": 1,
+        "endLine": 855,
+        "endChar": 5
+      },
+      "revId": "b3b39d0245205b1e160f66f069a478187a810ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cfa9fe1_a14fbaa4",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 162
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-16T08:57:47Z",
+      "side": 1,
+      "message": "Please try to refactor the loop.",
+      "range": {
+        "startLine": 872,
+        "startChar": 0,
+        "endLine": 873,
+        "endChar": 9
+      },
+      "revId": "b3b39d0245205b1e160f66f069a478187a810ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afb1f3ca_ff2bee33",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 162
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-16T08:57:47Z",
+      "side": 1,
+      "message": "What about for loop for MDP_DUAL_PIPE?",
+      "range": {
+        "startLine": 903,
+        "startChar": 0,
+        "endLine": 917,
+        "endChar": 2
+      },
+      "revId": "b3b39d0245205b1e160f66f069a478187a810ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1a08f38_a0b89d3e",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 162
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-16T08:57:47Z",
+      "side": 1,
+      "message": "Please try to refactor",
+      "range": {
+        "startLine": 926,
+        "startChar": 0,
+        "endLine": 938,
+        "endChar": 2
+      },
+      "revId": "b3b39d0245205b1e160f66f069a478187a810ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a600a42_ceb06be3",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 162
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-16T08:57:47Z",
+      "side": 1,
+      "message": "Please try to refactor.",
+      "range": {
+        "startLine": 953,
+        "startChar": 0,
+        "endLine": 973,
+        "endChar": 3
+      },
+      "revId": "b3b39d0245205b1e160f66f069a478187a810ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4930a406_2315a23c",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-m2m.c",
+        "patchSetId": 162
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-16T08:57:47Z",
+      "side": 1,
+      "message": "Is the change compatible to older platform?\n\nDoesn\u0027t it need to check support_dual_pipe first?",
+      "revId": "b3b39d0245205b1e160f66f069a478187a810ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
