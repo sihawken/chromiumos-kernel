@@ -282,6 +282,50 @@
 
 	/* BOARD-SPECIFIC TOP LEVEL NODES */
 
+	backlight: backlight {
+		compatible = "pwm-backlight";
+
+		/* TODO: how much of this do we want: */
+		/* The panels don't seem to like anything below ~ 5% */
+		/*
+		brightness-levels = <
+			196 256 324 400 484 576 676 784 900 1024 1156 1296
+			1444 1600 1764 1936 2116 2304 2500 2704 2916 3136
+			3364 3600 3844 4096
+		>;
+		num-interpolated-steps = <64>;
+		default-brightness-level = <951>;
+		*/
+
+		pwms = <&pm8350c_pwm 3 65535>;
+		enable-gpios = <&pm8350c_gpios 7 GPIO_ACTIVE_HIGH>;
+		power-supply = <&vreg_edp_bl>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&pmic_edp_bl_en>;
+	};
+
+	/*
+	 * TODO: This belongs under the eDP controller and should use the
+	 * generic "edp-panel" once that's implemented.
+	 */
+	panel: panel {
+		compatible = "sharp,lq140m1jw46";
+
+		power-supply = <&vreg_edp_3p3>;
+		backlight = <&backlight>;
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			port@0 {
+				reg = <0>;
+				edp_panel_in: endpoint {
+					remote-endpoint = <&mdss_edp_out>;
+				};
+			};
+		};
+	};
+
 	pwmleds {
 		compatible = "pwm-leds";
 		status = "disabled";
@@ -355,6 +399,18 @@ ap_i2c_tpm: &i2c14 {
 		interrupt-parent = <&tlmm>;
 		interrupts = <104 IRQ_TYPE_EDGE_RISING>;
 	};
+};
+
+&mdss {
+	status = "okay";
+};
+
+&mdss_edp_out {
+	remote-endpoint = <&edp_panel_in>;
+};
+
+&mdss_mdp {
+	status = "okay";
 };
 
 /* NVMe drive, enabled on a per-board basis */
