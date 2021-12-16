@@ -16,6 +16,23 @@
       "message": "Only BACKPORT is enough if the patch is from UPSTREAM.",
       "revId": "9adaee3b175615ca1f635db5e58ce8c25f67ab74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52535b82_19ef85cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2021-12-16T04:16:06Z",
+      "side": 1,
+      "message": "Are these changes that you are introducing already upstreamed?\nIs it possible to point corresponding linux version where they landed for future reference.",
+      "revId": "9adaee3b175615ca1f635db5e58ce8c25f67ab74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
