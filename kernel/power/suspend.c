@@ -384,6 +384,20 @@ void __weak arch_suspend_enable_irqs(void)
 	local_irq_enable();
 }
 
+unsigned long suspend_bulk;
+unsigned long suspend_count;
+
+static u32 spm_reg(u32 ofs)
+{
+	static void __iomem *spm_base;
+
+	if (spm_base == NULL)
+		spm_base = ioremap(0x10006000, PAGE_SIZE);
+
+	return readl(spm_base + ofs);
+}
+
+
 /**
  * suspend_enter - Make the system enter the given sleep state.
  * @state: System sleep state to enter.
@@ -448,11 +462,21 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
 	if (!error) {
 		*wakeup = pm_wakeup_pending();
 		if (!(suspend_test(TEST_CORE) || *wakeup)) {
+			unsigned long i = suspend_bulk ? suspend_bulk : 1;
+
+			for (; i > 0; i--) {
+				suspend_count++;
+				pr_notice("%s():%d: i: %lu, suspend_count: %lu\n", __func__, __LINE__, i, suspend_count);
+
 			trace_suspend_resume(TPS("machine_suspend"),
 				state, true);
 			error = suspend_ops->enter(state);
 			trace_suspend_resume(TPS("machine_suspend"),
 				state, false);
+
+				if (spm_reg(0x634) != BIT(0))
+					break;	/* exit if it's not pcm_timer wakeup */
+			}
 		} else if (*wakeup) {
 			error = -EBUSY;
 		}
