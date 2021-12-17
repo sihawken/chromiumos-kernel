@@ -34,6 +34,24 @@
       "parentUuid": "20247344_89bcbe65",
       "revId": "1ac201efecb26e6e313c97d524834035fd372620",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "492dda66_e201cbce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2021-12-17T00:32:53Z",
+      "side": 1,
+      "message": "@Rajat, I think broke Sean Paul\u0027s script: It is not recognizing links like this\nhttps://lore.kernel.org/lkml/20211211163327.3093169-1-srinivas.pandruvada@linux.intel.com/)\n\nunfortunately, arch.x86 does not use patchworks. so the recommendation from the script won\u0027t work.\n\nlet me know how to proceed.",
+      "parentUuid": "e855a66f_48ca88b3",
+      "revId": "1ac201efecb26e6e313c97d524834035fd372620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
