@@ -716,7 +716,7 @@ struct snd_soc_dai_link {
 	 * DMA controller stop sequence will be invoked first followed by
 	 * CPU DAI driver stop sequence
 	 */
-	unsigned int stop_dma_first:1;
+	unsigned int stop_dma_first:10;
 
 #ifdef CONFIG_SND_SOC_TOPOLOGY
 	struct snd_soc_dobj dobj; /* For topology */

@@ -157,6 +157,7 @@ static struct snd_soc_dai_link cz_dai_rt5650[] = {
 				| SND_SOC_DAIFMT_CBM_CFM,
 		.init = cz_init,
 		.ops = &cz_aif1_play_ops,
+		.stop_dma_first = 2,
 		SND_SOC_DAILINK_REG(designware1, codec, platform),
 	},
 	{
@@ -165,6 +166,7 @@ static struct snd_soc_dai_link cz_dai_rt5650[] = {
 		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_NB_NF
 				| SND_SOC_DAIFMT_CBM_CFM,
 		.ops = &cz_aif1_cap_ops,
+		.stop_dma_first = 3,
 		SND_SOC_DAILINK_REG(designware2, codec, platform),
 	},
 };

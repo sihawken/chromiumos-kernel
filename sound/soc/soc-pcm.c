@@ -1056,6 +1056,8 @@ start_err:
 	case SNDRV_PCM_TRIGGER_STOP:
 	case SNDRV_PCM_TRIGGER_SUSPEND:
 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
+		printk("----------- DEBUG: dai_link->stop_dma_first=%d ----------",
+				rtd->dai_link->stop_dma_first);
 		if (rtd->dai_link->stop_dma_first) {
 			ret = snd_soc_pcm_component_trigger(substream, cmd, rollback);
 			if (ret < 0)

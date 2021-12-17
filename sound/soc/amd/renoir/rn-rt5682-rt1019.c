@@ -511,6 +511,7 @@ static struct snd_soc_dai_link acp3x_rn_5682_dai[] = {
 		.init = acp3x_rn_5682_init,
 		.dpcm_playback = 1,
 		.dpcm_capture = 1,
+		.stop_dma_first = 8,
 		.ops = &acp3x_rn_5682_ops,
 		SND_SOC_DAILINK_REG(acp3x_i2s, rt5682, i2s_platform),
 	},
