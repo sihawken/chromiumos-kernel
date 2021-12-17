@@ -939,6 +939,21 @@ ap_i2c_tpm: &i2c14 {
 	cd-gpios = <&tlmm 91 GPIO_ACTIVE_LOW>;
 };
 
+ap_spi_fp: &spi9 {
+	status = "okay";
+	pinctrl-0 = <&qup_spi9_data_clk>, <&qup_spi9_cs_gpio_init_high>, <&qup_spi9_cs_gpio>;
+	cs-gpios = <&tlmm 39 GPIO_ACTIVE_LOW>;
+	cros_ec_fp: ec@0 {
+		compatible = "google,cros-ec-spi";
+		reg = <0>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <61 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&fp_to_ap_irq_l>, <&fp_rst_l>, <&fpmcu_boot0>;
+		spi-max-frequency = <3000000>;
+	};
+};
+
 ap_ec_spi: &spi10 {
 	status = "okay";
 
@@ -1138,6 +1153,18 @@ mos_bt_uart: &uart7 {
 	drive-strength = <8>;
 	/* High-Z when no transfers; nice to park the lines */
 	bias-pull-up;
+};
+
+/* For ap_spi_fp */
+&qup_spi9_data_clk {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+/* For ap_spi_fp */
+&qup_spi9_cs_gpio {
+	drive-strength = <2>;
+	bias-disable;
 };
 
 /* For ap_ec_spi */
@@ -1549,11 +1576,25 @@ mos_bt_uart: &uart7 {
 		bias-disable;
 	};
 
+	fp_rst_l: fp-rst-l {
+		pins = "gpio78";
+		function = "gpio";
+		output-high;
+		bias-disable;
+	};
+
 	fp_to_ap_irq_l: fp-to-ap-irq-l {
 		pins = "gpio61";
 		function = "gpio";
 		input-enable;
 		/* Has external pullup */
+		bias-disable;
+	};
+
+	fpmcu_boot0: fpmcu-boot0 {
+		pins = "gpio68";
+		function = "gpio";
+		output-low;
 		bias-disable;
 	};
 
@@ -1584,6 +1625,12 @@ mos_bt_uart: &uart7 {
 
 		/* Has external pull */
 		bias-disable;
+	};
+
+	/* For ap_spi_fp */
+	qup_spi9_cs_gpio_init_high: qup-spi9-cs-gpio-init-high {
+		pins = "gpio39";
+		output-high;
 	};
 
 	/* For ap_ec_spi */
