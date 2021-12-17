@@ -192,6 +192,7 @@ struct ath11k_hw_params {
 	const struct ath11k_hw_tcl_wbm_ring_map *tcl_wbm_map;
 	bool smp2p_wow_exit;
 	bool supports_regdb;
+	bool supports_rssi_stats;
 };
 
 struct ath11k_hw_ops {
