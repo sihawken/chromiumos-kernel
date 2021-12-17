@@ -33,6 +33,23 @@
       "message": "Owner of R97 has approved",
       "revId": "cdc5b51e111f24037aca6823d54df221abcef66f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd5649ba_ebc0840d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273086
+      },
+      "writtenOn": "2021-12-17T05:38:27Z",
+      "side": 1,
+      "message": "Merge Approval at: https://b.corp.google.com/issues/206057702#comment32",
+      "revId": "cdc5b51e111f24037aca6823d54df221abcef66f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
