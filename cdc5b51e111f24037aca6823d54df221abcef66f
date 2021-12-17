@@ -16,6 +16,23 @@
       "message": "Hi judyhsiao\n\nThe release R97 CL may require following the merge request process.",
       "revId": "cdc5b51e111f24037aca6823d54df221abcef66f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f50120e_a6f6f0b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2021-12-17T01:48:01Z",
+      "side": 1,
+      "message": "Owner of R97 has approved",
+      "revId": "cdc5b51e111f24037aca6823d54df221abcef66f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
