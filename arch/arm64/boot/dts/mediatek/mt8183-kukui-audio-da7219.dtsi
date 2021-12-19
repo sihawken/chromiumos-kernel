@@ -12,7 +12,7 @@
 		compatible = "dlg,da7219";
 		reg = <0x1a>;
 		interrupt-parent = <&pio>;
-		interrupts = <165 IRQ_TYPE_LEVEL_LOW 165 0>;
+		interrupts = <17 IRQ_TYPE_LEVEL_LOW 17 0>;
 
 		dlg,micbias-lvl = <2600>;
 		dlg,mic-amp-in-sel = "diff";
@@ -42,7 +42,7 @@
 &pio {
 	da7219_pins: da7219_pins {
 		pins1 {
-			pinmux = <PINMUX_GPIO165__FUNC_GPIO165>;
+			pinmux = <PINMUX_GPIO17__FUNC_GPIO17>;
 			input-enable;
 			bias-pull-up;
 		};

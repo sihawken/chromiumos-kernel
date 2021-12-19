@@ -103,7 +103,6 @@ int devm_snd_soc_register_card(struct device *dev, struct snd_soc_card *card)
 {
 	struct snd_soc_card **ptr;
 	int ret;
-
 	ptr = devres_alloc(devm_card_release, sizeof(*ptr), GFP_KERNEL);
 	if (!ptr)
 		return -ENOMEM;
