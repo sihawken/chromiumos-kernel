@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efad25be_069a5556",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-12-20T19:50:40Z",
+      "side": 1,
+      "message": "Hi Dmitry,\n\nI could really use your advice when it comes to reverting the effects of input_ff_create() with input_ff_destroy().\nPlease see inline.\n\nRegards,\nAngela",
+      "revId": "f6fba5ea1932d6518952e9e948f57556db11abbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e24a0b8_9857d903",
+        "filename": "drivers/hid/hid-haptic.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-12-20T19:50:40Z",
+      "side": 1,
+      "message": "Dmitry, could you please advise if there are any better solutions when there is a failure and we decide to destroy ff part of input device and just use the regular input?\nWhat I could see is that input_ff_create() can change callbacks and this in turn causes crash as dev-\u003eff is NULL.",
+      "revId": "f6fba5ea1932d6518952e9e948f57556db11abbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
