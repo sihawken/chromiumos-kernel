@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ebcf8cf_3cfc1da5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T05:14:26Z",
+      "side": 1,
+      "message": "So it is obviously the patch can divide into 2 patches:\n1. modify dual pipe criteria\n2. modify frame_change criteria",
+      "revId": "bc47b736d2066228ea2407c1de8767efc650bb4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9afd460_e5b5c32a",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T05:14:26Z",
+      "side": 1,
+      "message": "The part doesn\u0027t look like a criteria change.",
+      "range": {
+        "startLine": 1170,
+        "startChar": 0,
+        "endLine": 1181,
+        "endChar": 0
+      },
+      "revId": "bc47b736d2066228ea2407c1de8767efc650bb4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c06467f1_c25803f1",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T05:14:26Z",
+      "side": 1,
+      "message": "param.frame_change \u003d (ctx-\u003eframe_count[MDP_M2M_SRC] \u003d\u003d 0);",
+      "revId": "bc47b736d2066228ea2407c1de8767efc650bb4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
