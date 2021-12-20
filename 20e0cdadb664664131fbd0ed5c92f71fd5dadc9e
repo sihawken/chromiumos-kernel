@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac70121_f229e136",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 135
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T05:37:50Z",
+      "side": 1,
+      "message": "Frame change criteria has modified in \"CHROMIUM: media: platform: mtk-mdp3: Modify dual pipe and frame_change criteria\".\n\nDoes it need to change again?  Could they in the same patch?\n\n\n\nPlease mark as fixed for previous comments so that I could follow.",
+      "revId": "20e0cdadb664664131fbd0ed5c92f71fd5dadc9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
