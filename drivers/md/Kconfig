@@ -295,6 +295,17 @@ config DM_CRYPT
 
 	  If unsure, say N.
 
+config DM_ELWIN
+  tristate "ELWIN target support"
+	depends on BLK_DEV_DM
+  ---help---
+    This device-mapper target allows you to create a device that performs
+    non-persistent integrity tagging scheme for the data. The purpose of
+    the target is to be used with swap devices, where persistence of tags
+    is not required. The intent is to provide a more efficient integrity
+    functionality than dm-integrity when persistence across reboot is not
+    required.
+
 config DM_VERITY_CHROMEOS
 	tristate "Support Chrome OS specific verity error behavior"
 	depends on DM_VERITY
