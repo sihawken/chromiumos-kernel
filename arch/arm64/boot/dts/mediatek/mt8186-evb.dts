@@ -16,13 +16,13 @@
 	};
 
 	panel: panel {
-		compatible = "innolux,n140hca-eac";
+		compatible = "auo,b116xw03";
 		power-supply = <&pp3300_panel>;
 		backlight = <&backlight_lcd0>;
 
 		port {
 			panel_in: endpoint {
-				remote-endpoint = <&anx7625_out>;
+				remote-endpoint = <&ps8640_out>;
 			};
 		};
 	};
@@ -80,11 +80,19 @@
 	backlight_lcd0: backlight_lcd0 {
 		compatible = "pwm-backlight";
 		pwms = <&disp_pwm 0 500000>;
+		power-supply = <&ppvar_sys>;
 		enable-gpios = <&pio 152 0>;
 		brightness-levels = <0 1023>;
 		num-interpolated-steps = <1023>;
 		default-brightness-level = <576>;
 		status = "okay";
+	};
+
+	ppvar_sys: ppvar-sys {
+		compatible = "regulator-fixed";
+		regulator-name = "ppvar_sys";
+		regulator-always-on;
+		regulator-boot-on;
 	};
 
 	usb_p0_vbus: regulator@0 {
@@ -128,7 +136,7 @@
 	ports {
 		port {
 			dsi_out: endpoint {
-				remote-endpoint = <&anx7625_in>;
+				remote-endpoint = <&ps8640_in>;
 			};
 		};
 	};
@@ -420,7 +428,7 @@
 		};
 	};
 
-	anx7625_pins: anx7625-pins {
+	/*anx7625_pins: anx7625-pins {
 		pins1 {
 			pinmux = <PINMUX_GPIO96__FUNC_GPIO96>,
 				 <PINMUX_GPIO98__FUNC_GPIO98>;
@@ -430,6 +438,14 @@
 			pinmux = <PINMUX_GPIO4__FUNC_GPIO4>;
 			input-enable;
 			bias-pull-up;
+		};
+	};*/
+
+	ps8640_pins: ps8640_pins {
+		pins1 {
+			pinmux = <PINMUX_GPIO96__FUNC_GPIO96>,
+				 <PINMUX_GPIO98__FUNC_GPIO98>;
+			output-low;
 		};
 	};
 
@@ -465,7 +481,57 @@
 &i2c0 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c0_pins>;
+	#address-cells = <1>;
+	#size-cells = <0>;
 	status = "okay";
+
+	/delete-node/anx7625@58;
+
+	ps8640: edp-bridge@8 {
+		compatible = "parade,ps8640";
+		reg = <0x8>;
+		powerdown-gpios = <&pio 96 GPIO_ACTIVE_LOW>;
+		reset-gpios = <&pio 98 GPIO_ACTIVE_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ps8640_pins>;
+		vdd12-supply = <&mt6358_vrf12_reg>;
+		vdd33-supply = <&mt6358_vcn33_bt_reg>;
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+
+				ps8640_in: endpoint {
+					remote-endpoint = <&dsi_out>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+
+				ps8640_out: endpoint {
+					remote-endpoint = <&panel_in>;
+				};
+			};
+		};
+
+		/*aux-bus {
+			panel {
+				compatible = "auo,b116xw03";
+				power-supply = <&pp3300_panel>;
+				backlight = <&backlight_lcd0>;
+
+				port {
+					panel_in: endpoint {
+						remote-endpoint = <&ps8640_out>;
+					};
+				};
+			};
+		};*/
+	};
 };
 
 &i2c1 {
