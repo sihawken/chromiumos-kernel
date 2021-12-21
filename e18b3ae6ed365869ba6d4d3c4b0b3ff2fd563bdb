@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94821173_8112bc13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 166
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T06:01:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "015b70fc_d088786e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "e18b3ae6ed365869ba6d4d3c4b0b3ff2fd563bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec2107a8_a183061a",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-21T03:26:07Z",
       "side": 1,
       "message": "Remove them as I think the patch is no longer a FROMLIST.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 34
+      },
+      "revId": "e18b3ae6ed365869ba6d4d3c4b0b3ff2fd563bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bfde9f0_b8fb0357",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 166
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T06:01:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec2107a8_a183061a",
       "range": {
         "startLine": 12,
         "startChar": 0,
@@ -66,6 +114,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbc1f354_c44d41eb",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 166
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T06:01:32Z",
+      "side": 1,
+      "message": "because cb_param will be freed at the bottom of the function\nfor consistency, I use local variable instead",
+      "parentUuid": "ba4220e5_bef99eb4",
+      "revId": "e18b3ae6ed365869ba6d4d3c4b0b3ff2fd563bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbb2e16a_d0023182",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
         "patchSetId": 166
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9fa9a1d3_f8b11420",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 166
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T06:01:32Z",
+      "side": 1,
+      "message": "because cb_param will be freed at the bottom of the function\nfor consistency, I use local variable instead",
+      "parentUuid": "bbb2e16a_d0023182",
+      "range": {
+        "startLine": 730,
+        "startChar": 5,
+        "endLine": 730,
+        "endChar": 13
+      },
+      "revId": "e18b3ae6ed365869ba6d4d3c4b0b3ff2fd563bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e8d279c_bf296c72",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
         "patchSetId": 166
@@ -100,6 +190,30 @@
       "writtenOn": "2021-12-21T03:26:07Z",
       "side": 1,
       "message": "cb_param-\u003efinalize",
+      "range": {
+        "startLine": 747,
+        "startChar": 5,
+        "endLine": 747,
+        "endChar": 13
+      },
+      "revId": "e18b3ae6ed365869ba6d4d3c4b0b3ff2fd563bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb57097_f826ab5f",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 166
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T06:01:32Z",
+      "side": 1,
+      "message": "cb_param was freed at previous line\nso use cb_param-\u003efinalize will cause use-after-freed",
+      "parentUuid": "4e8d279c_bf296c72",
       "range": {
         "startLine": 747,
         "startChar": 5,
