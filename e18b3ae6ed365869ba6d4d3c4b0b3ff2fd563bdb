@@ -222,6 +222,30 @@
       },
       "revId": "e18b3ae6ed365869ba6d4d3c4b0b3ff2fd563bdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0968c4ec_9031d728",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 166
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-21T06:11:48Z",
+      "side": 1,
+      "message": "Could the 2 kfree()s move to the bottom of function?",
+      "parentUuid": "9eb57097_f826ab5f",
+      "range": {
+        "startLine": 747,
+        "startChar": 5,
+        "endLine": 747,
+        "endChar": 13
+      },
+      "revId": "e18b3ae6ed365869ba6d4d3c4b0b3ff2fd563bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
