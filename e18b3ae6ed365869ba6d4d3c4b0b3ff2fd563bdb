@@ -246,6 +246,30 @@
       },
       "revId": "e18b3ae6ed365869ba6d4d3c4b0b3ff2fd563bdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8fdc46c_2aa825bc",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 166
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T06:14:14Z",
+      "side": 1,
+      "message": "the last two line is for suspend\nit has to been executed after all mdp process is done\nso I think it can\u0027t be called before free function",
+      "parentUuid": "0968c4ec_9031d728",
+      "range": {
+        "startLine": 747,
+        "startChar": 5,
+        "endLine": 747,
+        "endChar": 13
+      },
+      "revId": "e18b3ae6ed365869ba6d4d3c4b0b3ff2fd563bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
