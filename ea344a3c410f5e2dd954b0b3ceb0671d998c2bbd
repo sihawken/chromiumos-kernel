@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a023930_1313f20d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497757
+      },
+      "writtenOn": "2021-12-21T16:46:29Z",
+      "side": 1,
+      "message": "Because \"Deren Wu \u003cderen.wu@mediatek.com\u003e\" is the uploader, they will need to include a Signed-off-by to satisfy the review bot. Alternatively, since Sean Wang is already on the Signed-off-by field, if Sean were to reupload the series, no changes to the commit message is required.",
+      "revId": "ea344a3c410f5e2dd954b0b3ceb0671d998c2bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
