@@ -16,6 +16,23 @@
       "message": "Adding Łukasz, Grzegorz and Tomasz as reviewers.\n\nGuys, please look at this change and the rest in the chain and please let me know if you have any remarks so that I could improve the source.\n\nRegards.\nAngela",
       "revId": "85dbdef4123d0c896aa7439d8e09c9ca7b77e867",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a7c3668_1849e8db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-12-22T18:29:10Z",
+      "side": 1,
+      "message": "I\u0027m moving Semihalf guys to CC in order to emphasize the fact this is optional as it was already sent to upstream as V1.\nIf you have some input lets go over them here and Angela will send V2 after additional internal round.",
+      "revId": "85dbdef4123d0c896aa7439d8e09c9ca7b77e867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
