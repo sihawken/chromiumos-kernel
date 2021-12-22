@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30dc139f_3e860d14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2021-12-22T17:06:58Z",
+      "side": 1,
+      "message": "Nit: Could you use the same Change-Id as the now-merged 5.15 CL crrev.com/c/3337887\n\nI.e.\n```\nChange-Id: I3288cd1ef7a2b9aa2d84479fa328441aa8d7c6d0\n```\n\nThis helps maintain the \"cherry-picks\" Gerrit metadata. Many thanks!",
+      "revId": "eabdc9fc05d74d2c1864f23b49eb9dc483451e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
