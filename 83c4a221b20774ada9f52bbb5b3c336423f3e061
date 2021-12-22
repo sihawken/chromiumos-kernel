@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f7a7797_bdd4644d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-12-22T17:52:11Z",
+      "side": 1,
+      "message": "Seems Shan script is happy but technically the branch \"master\" is missing in repo specification. I assume we do not have to specify master branch.",
+      "revId": "83c4a221b20774ada9f52bbb5b3c336423f3e061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cce0e56_c70b9bbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-12-22T17:52:11Z",
+      "side": 1,
+      "message": "Please mark verification when ready.",
+      "revId": "83c4a221b20774ada9f52bbb5b3c336423f3e061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
