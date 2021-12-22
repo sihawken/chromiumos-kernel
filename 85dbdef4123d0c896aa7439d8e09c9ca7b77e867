@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a4c7e0c_77200ba7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-12-22T10:33:36Z",
+      "side": 1,
+      "message": "Adding Łukasz, Grzegorz and Tomasz as reviewers.\n\nGuys, please look at this change and the rest in the chain and please let me know if you have any remarks so that I could improve the source.\n\nRegards.\nAngela",
+      "revId": "85dbdef4123d0c896aa7439d8e09c9ca7b77e867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
