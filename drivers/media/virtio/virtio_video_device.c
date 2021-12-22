@@ -696,6 +696,8 @@ int virtio_video_subscribe_event(struct v4l2_fh *fh,
 	struct virtio_video_device *vvd = to_virtio_vd(fh->vdev);
 
 	switch (sub->type) {
+	case V4L2_EVENT_CTRL:
+		return v4l2_ctrl_subscribe_event(fh, sub);
 	case V4L2_EVENT_EOS:
 		return v4l2_event_subscribe(fh, sub, 0, NULL);
 	case V4L2_EVENT_SOURCE_CHANGE:
@@ -727,12 +729,49 @@ void virtio_video_queue_res_chg_event(struct virtio_video_stream *stream)
 	v4l2_event_queue_fh(&stream->fh, &ev_src_ch);
 }
 
+static void
+virtio_video_queue_ctrl_event(struct virtio_video_stream *stream, int cid,
+			     int value,
+			     int changes)
+{
+	struct virtio_video_device *vvd;
+	struct v4l2_event ev_ctrl;
+	struct v4l2_ctrl *ctrl;
+
+	vvd = to_virtio_vd(stream->video_dev);
+	ctrl = v4l2_ctrl_find(&stream->ctrl_handler, cid);
+
+	ev_ctrl.type = V4L2_EVENT_CTRL;
+	ev_ctrl.id = cid;
+	ev_ctrl.u.ctrl.changes = changes;
+	ev_ctrl.u.ctrl.type = ctrl->type;
+	ev_ctrl.u.ctrl.flags = ctrl->flags;
+	ev_ctrl.u.ctrl.value = value;
+	ev_ctrl.u.ctrl.minimum  = ctrl->minimum;
+	ev_ctrl.u.ctrl.maximum  = ctrl->maximum;
+	ev_ctrl.u.ctrl.step = ctrl->step;
+	ev_ctrl.u.ctrl.default_value = ctrl->default_value;
+
+	v4l2_event_queue_fh(&stream->fh, &ev_ctrl);
+}
+
 int virtio_video_update_params(struct virtio_video *vv,
 			       struct virtio_video_stream *stream,
 			       struct video_format_info *format_info,
 			       uint32_t queue_type)
 {
-	int ret;
+	struct video_format_info *stream_info;
+	struct virtio_video_device *vvd;
+	int ret, min_buffers;
+	bool is_encoder, is_input;
+
+	if (queue_type == VIRTIO_VIDEO_QUEUE_TYPE_INPUT)
+		stream_info = &stream->in_info;
+	else
+		stream_info = &stream->out_info;
+
+	vvd = to_virtio_vd(stream->video_dev);
+	min_buffers = stream_info->min_buffers;
 
 	if (format_info) {
 		ret = virtio_video_cmd_set_params(vv, stream, format_info,
@@ -740,8 +779,27 @@ int virtio_video_update_params(struct virtio_video *vv,
 		if (ret)
 			return ret;
 	}
+	ret = virtio_video_cmd_get_params(vv, stream, queue_type);
+	if (ret)
+		return ret;
 
-	return virtio_video_cmd_get_params(vv, stream, queue_type);
+	is_encoder = vvd->type == VIRTIO_VIDEO_DEVICE_ENCODER;
+	is_input = queue_type == VIRTIO_VIDEO_QUEUE_TYPE_INPUT;
+
+	if (min_buffers != stream_info->min_buffers) {
+		if (is_input && is_encoder)
+			virtio_video_queue_ctrl_event(stream,
+						      V4L2_CID_MIN_BUFFERS_FOR_OUTPUT,
+						      stream_info->min_buffers,
+						      V4L2_EVENT_CTRL_CH_VALUE);
+		else if (!is_input && !is_encoder)
+			virtio_video_queue_ctrl_event(stream,
+						      V4L2_CID_MIN_BUFFERS_FOR_CAPTURE,
+						      stream_info->min_buffers,
+						      V4L2_EVENT_CTRL_CH_VALUE);
+	}
+
+	return 0;
 }
 
 void virtio_video_buf_done(struct virtio_video_buffer *virtio_vb,
