@@ -828,9 +828,9 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	for (i = 0; i < get_pipe_num(scenario); i++) {
 		cmd[i].pkt = cmdq_pkt_create(mdp->cmdq_clt[i], SZ_16K);
 		if (IS_ERR(cmd[i].pkt)) {
-			atomic_dec(&mdp->job_count);
-			wake_up(&mdp->callback_wq);
-			return PTR_ERR(cmd[i].pkt);
+			ret = PTR_ERR(cmd[i].pkt);
+			dev_err(dev, "%s path %d cmdq_pkt_create error\n", __func__, i);
+			goto err_destroy_pkt;
 		}
 		cmd[i].event = &mdp->event[0];
 	}
@@ -838,6 +838,7 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	paths = kzalloc(sizeof(struct mdp_path) * MDP_DUAL_PIPE, GFP_KERNEL);
 	if (!paths) {
 		ret = -ENOMEM;
+		dev_err(dev, "%s alloc paths error\n", __func__);
 		goto err_destroy_pkt;
 	}
 
@@ -859,7 +860,7 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		ret = mdp_path_ctx_init(mdp, &paths[i]);
 		if (ret) {
 			dev_err(dev, "%s mdp_path_ctx_init error at path %d\n", __func__, i);
-			goto err_destroy_pkt;
+			goto err_destroy_paths;
 		}
 	}
 
@@ -881,15 +882,17 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 
 	if (mdp->mdp_data->mdp_cfg->mdp_version_8195) {
 		ret = mdp_hyfbc_config(mdp, &cmd[0], &paths[0], param);
-		if (ret)
-			goto err_destroy_pkt;
+		if (ret) {
+			dev_err(dev, "%s mdp_hyfbc_config error\n", __func__);
+			goto err_clock_off;
+		}
 	}
 
 	for (i = 0; i < get_pipe_num(scenario); i++) {
 		ret = mdp_path_config(mdp, &cmd[i], &paths[i]);
 		if (ret) {
 			dev_err(dev, "path %d mdp_path_config error\n", i);
-			goto err_destroy_pkt;
+			goto err_clock_off;
 		}
 	}
 
@@ -897,14 +900,16 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		cb_param[i] = kzalloc(sizeof(struct mdp_cmdq_cb_param), GFP_KERNEL);
 		if (!cb_param[i]) {
 			ret = -ENOMEM;
-			goto err_destroy_pkt;
+			dev_err(dev, "%s path %d alloc cb_param error \n", __func__, i);
+			goto err_destroy_cb_param;
 		}
 
 		comps[i] = kcalloc(param->config[i].num_components,
 				   sizeof(struct mdp_comp), GFP_KERNEL);
 		if (!comps[i]) {
 			ret = -ENOMEM;
-			goto err_destroy_pkt;
+			dev_err(dev, "%s path %d alloc comps error \n", __func__, i);
+			goto err_destroy_cb_param;
 		}
 
 		for (j = 0; j < param->config[i].num_components; j++) {
@@ -938,12 +943,17 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 					   (void *)cb_param[i]);
 		if (ret) {
 			dev_err(dev, "pkt %d cmdq_pkt_flush_async fail!\n", i);
-			goto err_clock_off;
+			goto err_destroy_cb_param;
 		}
 	}
 	kfree(paths);
 	return 0;
 
+err_destroy_cb_param:
+	for (i = 0; i < get_pipe_num(scenario); i++) {
+		kfree(comps[i]);
+		kfree(cb_param[i]);
+	}
 err_clock_off:
 	i = mdp_get_mutex_idx(mdp->mdp_data, MDP_PIPE_RDMA0);
 	mtk_mutex_unprepare(mdp->mdp_mutex[mdp->mdp_data->pipe_info[i].mutex_id]);
@@ -953,19 +963,22 @@ err_clock_off:
 		mtk_mutex_unprepare(mdp->mdp_mutex2[mdp->mdp_data->pipe_info[i].mutex_id]);
 
 	for (i = 0; i < get_pipe_num(scenario); i++) {
-		mdp_comp_clocks_off(&mdp->pdev->dev, cb_param[i]->comps,
-				    cb_param[i]->num_comps);
+		for (j = 0; j < param->config[i].num_components; j++) {
+			if (is_dummy_engine(mdp, paths[i].config->components[j].type))
+				continue;
+
+			mdp_comp_clock_off(&mdp->pdev->dev, paths[i].comps[j].comp);
+		}
 	}
+err_destroy_paths:
+	kfree(paths);
 err_destroy_pkt:
+	for (i = 0; i < get_pipe_num(scenario); i++) {
+		if(!IS_ERR(cmd[i].pkt))
+			cmdq_pkt_destroy(cmd[i].pkt);
+	}
 	atomic_dec(&mdp->job_count);
 	wake_up(&mdp->callback_wq);
-	for (i = 0; i < get_pipe_num(scenario); i++) {
-		cmdq_pkt_destroy(cmd[i].pkt);
-		atomic_dec(&mdp->cmdq_count[cb_param[i]->cmdq_user]);
-		kfree(comps[i]);
-		kfree(cb_param[i]);
-	}
-	kfree(paths);
 
 	return ret;
 }
