@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f159a530_b87165b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2021-12-23T08:25:25Z",
+      "side": 1,
+      "message": "Based on Sean\u0027s autobot \n\"4128359666793 drm/i915: Use the correct max source link rate for MST\" \n\nLouis,\nCan you check if its also required to be ported?\n\nOther than that, LGTM.\n\n",
+      "revId": "54cef25258a4c064f762da034368bfc9f1cbc7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
