@@ -667,6 +667,33 @@
 		function = "gpio";
 		bias-pull-down;
 	};
+
+        wcd938x_reset_active: wcd938x_reset_active {
+                mux {
+                        pins = "gpio83";
+                        function = "gpio";
+                };
+
+                config {
+                        pins = "gpio83";
+                        drive-strength = <16>;
+                        output-high;
+                };
+        };
+
+        wcd938x_reset_sleep: wcd938x_reset_sleep {
+                mux {
+                        pins = "gpio83";
+                        function = "gpio";
+                };
+
+                config {
+                        pins = "gpio83";
+                        drive-strength = <16>;
+                        bias-disable;
+                        output-low;
+                };
+        };
 };
 
 &remoteproc_wpss {
