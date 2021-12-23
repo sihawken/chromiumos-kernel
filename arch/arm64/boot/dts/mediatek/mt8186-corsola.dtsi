@@ -596,6 +596,13 @@
 		interrupts = <13 IRQ_TYPE_LEVEL_LOW>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&ec_ap_int_odl>;
+
+		i2c_tunnel: i2c-tunnel {
+			compatible = "google,cros-ec-i2c-tunnel";
+			google,remote-bus = <1>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+		};
 	};
 };
 
@@ -667,3 +674,5 @@
 		mtk,rpmsg-name = "cros-ec-rpmsg";
 	};
 };
+
+#include <arm/cros-ec-keyboard.dtsi>
