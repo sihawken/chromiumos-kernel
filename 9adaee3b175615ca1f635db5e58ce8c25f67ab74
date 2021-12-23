@@ -51,6 +51,24 @@
       "message": "Are these changes that you are introducing already upstreamed?\nIs it possible to point corresponding linux version where they landed for future reference.",
       "revId": "9adaee3b175615ca1f635db5e58ce8c25f67ab74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da6abae0_8996b9a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1330130
+      },
+      "writtenOn": "2021-12-23T07:34:10Z",
+      "side": 1,
+      "message": "Yes, changes are upstreamed, and landed on Kernel 5.16-rc4",
+      "parentUuid": "52535b82_19ef85cb",
+      "revId": "9adaee3b175615ca1f635db5e58ce8c25f67ab74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
