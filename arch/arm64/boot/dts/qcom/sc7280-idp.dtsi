@@ -574,11 +574,22 @@
 };
 
 &tlmm {
-	bt_en: bt-en {
-		pins = "gpio85";
-		function = "gpio";
-		output-low;
-		bias-disable;
+	amp_en: amp-en {
+		pinmux {
+			pins = "gpio63";
+			function = "gpio";
+		};
+		pinconf {
+			pins = "gpio63";
+			bias-pull-down;
+		};
+	};
+
+        bt_en: bt-en {
+                pins = "gpio85";
+                function = "gpio";
+                output-low;
+                bias-disable;
 	};
 
 	nvme_pwren: nvme-pwren {
