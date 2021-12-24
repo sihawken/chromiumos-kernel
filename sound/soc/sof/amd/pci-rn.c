@@ -53,6 +53,7 @@ static const struct sof_dev_desc renoir_desc = {
 	.resindex_pcicfg_base	= -1,
 	.resindex_imr_base	= -1,
 	.irqindex_host_ipc	= -1,
+	.ipc_timeout            = ACP_IPC_TIMEOUT,
 	.chip_info		= &renoir_chip_info,
 	.default_fw_path	= "amd/sof",
 	.default_tplg_path	= "amd/sof-tplg",
