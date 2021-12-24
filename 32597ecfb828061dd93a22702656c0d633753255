@@ -22,6 +22,30 @@
       },
       "revId": "32597ecfb828061dd93a22702656c0d633753255",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a824cb57_fbcde94b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1512417
+      },
+      "writtenOn": "2021-12-24T06:26:23Z",
+      "side": 1,
+      "message": "In MT6366.dtsi, the regulator name is mt6358_xxx...",
+      "parentUuid": "d0793cc5_6c70f703",
+      "range": {
+        "startLine": 652,
+        "startChar": 0,
+        "endLine": 656,
+        "endChar": 0
+      },
+      "revId": "32597ecfb828061dd93a22702656c0d633753255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
