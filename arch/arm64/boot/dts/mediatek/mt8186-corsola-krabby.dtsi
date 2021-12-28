@@ -6,20 +6,6 @@
 /dts-v1/;
 #include "mt8186-corsola.dtsi"
 
-/ {
-	panel: panel {
-		compatible = "auo,b116xw03";
-		power-supply = <&pp3300_panel>;
-		backlight = <&backlight_lcd0>;
-
-		port {
-			panel_in: endpoint {
-				remote-endpoint = <&ps8640_out>;
-			};
-		};
-	};
-};
-
 &disp_dsi {
 	ports {
 		port {
@@ -64,7 +50,7 @@
 			};
 		};
 
-		/*aux-bus {
+		aux-bus {
 			panel {
 				compatible = "auo,b116xw03";
 				power-supply = <&pp3300_panel>;
@@ -76,6 +62,6 @@
 					};
 				};
 			};
-		};*/
+		};
 	};
 };
