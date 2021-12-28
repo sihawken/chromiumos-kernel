@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65837017_c4fc331b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-12-28T19:44:17Z",
+      "side": 1,
+      "message": "I conditioned the quirk by BIOS release year (earlier than 2022) and checking if we are on Coral family. This is deliberate as this quirk will only work on specific boards with Coreboot older than year of finding of this bug in hope we will fix it along with finalization of kernel uprev.\n\nKeep in mind that this HDMI issue will hit all platforms which cross the 5.2 kernel version while having Coreboot without fix introduced in 2017 Coreboot patch \"UPSTREAM: drv/intel/gma/opregion: fix opregion version for Windows\"\n",
+      "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
