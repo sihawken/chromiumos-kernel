@@ -86,6 +86,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b6257bd_d5c28fc7",
+        "filename": "drivers/gpu/drm/i915/display/intel_opregion.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-12-29T19:53:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbdd561b_d126c197",
+      "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fa0358a_27b3338e",
@@ -99,6 +117,24 @@
       "writtenOn": "2021-12-29T14:45:34Z",
       "side": 1,
       "message": "New line please",
+      "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5976f41_92f8dabc",
+        "filename": "drivers/gpu/drm/i915/display/intel_opregion.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-12-29T19:53:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fa0358a_27b3338e",
       "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +156,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ad09a03_5bd499be",
+        "filename": "drivers/gpu/drm/i915/display/intel_opregion.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-12-29T19:53:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "305d816e_dc64080e",
+      "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54c87244_a6272aad",
@@ -133,6 +187,24 @@
       "writtenOn": "2021-12-29T14:45:34Z",
       "side": 1,
       "message": "New line please",
+      "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0439c59_7fa88ace",
+        "filename": "drivers/gpu/drm/i915/display/intel_opregion.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-12-29T19:53:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54c87244_a6272aad",
       "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -171,6 +243,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b5825e7_48ce6116",
+        "filename": "drivers/gpu/drm/i915/display/intel_opregion.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-12-29T19:53:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10b27dd3_e2832705",
+      "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab74c9fc_3671248d",
+        "filename": "drivers/gpu/drm/i915/display/intel_opregion.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-12-29T19:53:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8fe990b_7fb2bec3",
+      "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4b83607_ca13acbf",
@@ -188,6 +296,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69bff68e_e81ac38d",
+        "filename": "drivers/gpu/drm/i915/display/intel_opregion.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-12-29T19:53:00Z",
+      "side": 1,
+      "message": "Thought about that but over is anonymous struct type. But it seems this can be achieved by typeof macro. Done.",
+      "parentUuid": "b4b83607_ca13acbf",
+      "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f352837f_bfec6e06",
@@ -201,6 +327,24 @@
       "writtenOn": "2021-12-29T14:48:04Z",
       "side": 1,
       "message": "You can safely avoid breaking the line.",
+      "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4f7133c_1c8efddb",
+        "filename": "drivers/gpu/drm/i915/display/intel_opregion.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-12-29T19:53:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f352837f_bfec6e06",
       "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -239,6 +383,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09454f61_7cafb621",
+        "filename": "drivers/gpu/drm/i915/display/intel_opregion.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-12-29T19:53:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f2d4da9_cb30c0a0",
+      "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86363ddc_21bf8594",
+        "filename": "drivers/gpu/drm/i915/display/intel_opregion.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-12-29T19:53:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9f0e5b9_8f715c23",
+      "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d045e283_775be107",
@@ -252,6 +432,24 @@
       "writtenOn": "2021-12-29T14:48:04Z",
       "side": 1,
       "message": "You can safely avoid breaking the line.",
+      "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e874242_b478c15f",
+        "filename": "drivers/gpu/drm/i915/display/intel_opregion.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-12-29T19:53:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d045e283_775be107",
       "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
