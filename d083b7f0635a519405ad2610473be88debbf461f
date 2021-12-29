@@ -16,6 +16,23 @@
       "message": "I don\u0027t have time to verify this ... am I right that a dry-run probably won\u0027t either? (ie we don\u0027t ever force the link speed in our lab)",
       "revId": "d083b7f0635a519405ad2610473be88debbf461f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c4cff7_84dba24a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-12-29T07:53:10Z",
+      "side": 1,
+      "message": "I couldn\u0027t figure out what failed with the cros_test_platform but it appears that the r8152 driver was able to discover the device, initialize it properly, and negotiate a link with it\u0027s ethernet link partner (switch). So something higher level failed. Going to resubmit.",
+      "revId": "d083b7f0635a519405ad2610473be88debbf461f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
