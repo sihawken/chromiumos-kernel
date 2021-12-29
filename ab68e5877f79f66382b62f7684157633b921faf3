@@ -33,6 +33,125 @@
       "message": "I moved everybody to CC. If you would like to review please move yourself to reviewers.",
       "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9adf3ab5_79cc9dcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528042
+      },
+      "writtenOn": "2021-12-29T14:45:34Z",
+      "side": 1,
+      "message": "Some minor comments below.",
+      "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fa0358a_27b3338e",
+        "filename": "drivers/gpu/drm/i915/display/intel_opregion.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1528042
+      },
+      "writtenOn": "2021-12-29T14:45:34Z",
+      "side": 1,
+      "message": "New line please",
+      "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "305d816e_dc64080e",
+        "filename": "drivers/gpu/drm/i915/display/intel_opregion.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1528042
+      },
+      "writtenOn": "2021-12-29T14:45:34Z",
+      "side": 1,
+      "message": "I would remove \"{\" brackets after for, since single expression is beneath it, but it is up to you.",
+      "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54c87244_a6272aad",
+        "filename": "drivers/gpu/drm/i915/display/intel_opregion.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1528042
+      },
+      "writtenOn": "2021-12-29T14:45:34Z",
+      "side": 1,
+      "message": "New line please",
+      "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8fe990b_7fb2bec3",
+        "filename": "drivers/gpu/drm/i915/display/intel_opregion.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1528042
+      },
+      "writtenOn": "2021-12-29T14:45:34Z",
+      "side": 1,
+      "message": "Remove not needed extra line",
+      "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b83607_ca13acbf",
+        "filename": "drivers/gpu/drm/i915/display/intel_opregion.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1528042
+      },
+      "writtenOn": "2021-12-29T14:45:34Z",
+      "side": 1,
+      "message": "I would add extra pointer for \u0026over and therefore reduce all expression using it.",
+      "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f2d4da9_cb30c0a0",
+        "filename": "drivers/gpu/drm/i915/display/intel_opregion.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1528042
+      },
+      "writtenOn": "2021-12-29T14:45:34Z",
+      "side": 1,
+      "message": "I would add extra new line to increase readability.",
+      "revId": "ab68e5877f79f66382b62f7684157633b921faf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
