@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6be7b7ab_9405ba25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1512777
+      },
+      "writtenOn": "2021-12-29T03:08:24Z",
+      "side": 1,
+      "message": "chromeos",
+      "range": {
+        "startLine": 16,
+        "startChar": 30,
+        "endLine": 16,
+        "endChar": 39
+      },
+      "revId": "0aacb583423289064db43cf9eb61bc70e56cf838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
