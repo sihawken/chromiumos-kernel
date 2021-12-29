@@ -33,6 +33,23 @@
       "message": "I couldn\u0027t figure out what failed with the cros_test_platform but it appears that the r8152 driver was able to discover the device, initialize it properly, and negotiate a link with it\u0027s ethernet link partner (switch). So something higher level failed. Going to resubmit.",
       "revId": "d083b7f0635a519405ad2610473be88debbf461f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7816038_09a5655c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-12-29T23:04:23Z",
+      "side": 1,
+      "message": "autotestserv crashed.",
+      "revId": "d083b7f0635a519405ad2610473be88debbf461f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
