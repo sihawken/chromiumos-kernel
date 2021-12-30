@@ -71,6 +71,8 @@ int mt7921s_mcu_init(struct mt7921_dev *dev)
 
 	set_bit(MT76_STATE_MCU_RUNNING, &dev->mphy.state);
 
+	dev->fw_mailbox_own_ack = mt7921s_mcu_fw_lp_ack(dev);
+
 	return 0;
 }
 
@@ -88,6 +90,14 @@ int mt7921s_mcu_drv_pmctrl(struct mt7921_dev *dev)
 
 	err = readx_poll_timeout(mt76s_read_pcr, &dev->mt76, status,
 				 status & WHLPCR_IS_DRIVER_OWN, 2000, 1000000);
+
+	if (test_bit(MT76_STATE_MCU_RUNNING, &dev->mphy.state) &&
+		dev->fw_mailbox_own_ack &&
+		!err){
+		err = readx_poll_timeout(mt76s_read_rm3r, &dev->mt76, status,
+				 status & BIT(0), 2000, 1000000);
+	}
+
 	sdio_release_host(func);
 
 	if (err < 0) {
@@ -111,15 +121,26 @@ int mt7921s_mcu_fw_pmctrl(struct mt7921_dev *dev)
 	struct mt76_phy *mphy = &dev->mt76.phy;
 	struct mt76_connac_pm *pm = &dev->pm;
 	int err = 0;
+	int ack_err = 0;
 	u32 status;
 
 	sdio_claim_host(func);
+
+	if (test_bit(MT76_STATE_MCU_RUNNING, &dev->mphy.state) &&
+		dev->fw_mailbox_own_ack){
+		ack_err = readx_poll_timeout(mt76s_clear_rm3r, &dev->mt76, status,
+				 !(status & BIT(0)), 2000, 1000000);
+	}
 
 	sdio_writel(func, WHLPCR_FW_OWN_REQ_SET, MCR_WHLPCR, NULL);
 
 	err = readx_poll_timeout(mt76s_read_pcr, &dev->mt76, status,
 				 !(status & WHLPCR_IS_DRIVER_OWN), 2000, 1000000);
 	sdio_release_host(func);
+
+	if (ack_err < 0) {
+		dev_err(dev->mt76.dev, "MailBox ack not cleared\n");
+	}
 
 	if (err < 0) {
 		dev_err(dev->mt76.dev, "firmware own failed\n");
@@ -132,4 +153,19 @@ int mt7921s_mcu_fw_pmctrl(struct mt7921_dev *dev)
 				pm->stats.last_wake_event;
 
 	return err;
+}
+
+bool mt7921s_mcu_fw_lp_ack(struct mt7921_dev *dev)
+{
+	struct mt76_sdio *sdio = &dev->mt76.sdio;
+	int ret;
+	u32 val = 0;
+
+	sdio_claim_host(sdio->func);
+
+	val = sdio_readl(sdio->func, MCR_D2HRM2R, &ret);
+
+	sdio_release_host(sdio->func);
+
+	return (!ret && val)?true:false;
 }

@@ -33,6 +33,28 @@ u32 mt76s_read_pcr(struct mt76_dev *dev)
 }
 EXPORT_SYMBOL_GPL(mt76s_read_pcr);
 
+u32 mt76s_read_rm3r(struct mt76_dev *dev)
+{
+	struct mt76_sdio *sdio = &dev->sdio;
+
+	return sdio_readl(sdio->func, MCR_D2HRM3R, NULL);
+}
+EXPORT_SYMBOL_GPL(mt76s_read_rm3r);
+
+u32 mt76s_clear_rm3r(struct mt76_dev *dev)
+{
+	struct mt76_sdio *sdio = &dev->sdio;
+	u32 val = 0;
+
+	val = sdio_readl(sdio->func, MCR_D2HRM3R, NULL);
+	if (val) {
+		sdio_writel(sdio->func, H2D_SW_INT_CLEAR_MAILBOX_ACK, MCR_WSICR, NULL);
+	}
+
+	return val;
+}
+EXPORT_SYMBOL_GPL(mt76s_clear_rm3r);
+
 static u32 mt76s_read_mailbox(struct mt76_dev *dev, u32 offset)
 {
 	struct sdio_func *func = dev->sdio.func;

@@ -1257,6 +1257,8 @@ u32 mt76s_rr(struct mt76_dev *dev, u32 offset);
 void mt76s_wr(struct mt76_dev *dev, u32 offset, u32 val);
 u32 mt76s_rmw(struct mt76_dev *dev, u32 offset, u32 mask, u32 val);
 u32 mt76s_read_pcr(struct mt76_dev *dev);
+u32 mt76s_read_rm3r(struct mt76_dev *dev);
+u32 mt76s_clear_rm3r(struct mt76_dev *dev);
 void mt76s_write_copy(struct mt76_dev *dev, u32 offset,
 		      const void *data, int len);
 void mt76s_read_copy(struct mt76_dev *dev, u32 offset,
