@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5feed3ed_bdf249a9",
+        "filename": "drivers/net/wireless/mediatek/mt76/mt7921/sdio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1445620
+      },
+      "writtenOn": "2022-01-02T16:54:25Z",
+      "side": 1,
+      "message": "The patch doesn\u0027t make sense for me because mt7921_register_device has to rely on sdio.txrx_worker to complete the whole device initialization.\n\nIt is supposed that all of the data structures the driver relies on should be created and\nready before we are going to initialize the device with mt7921_init_hardware.\n\nMay I know which delayed work is not initialized in order properly to cause the kernel panic in this case? and it seemed to be the kernel panic happens right before mt7921_init_hardware is being called, right?",
+      "revId": "3a8c3419d30be6bf58c5bae33c320914af2fdcc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
