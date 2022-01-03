@@ -440,6 +440,11 @@ enum pwrap_regs {
 	/* MT8516 only regs */
 	PWRAP_OP_TYPE,
 	PWRAP_MSB_FIRST,
+
+	/* MT8195 only regs */
+	PWRAP_INF_BUSY_STA,
+	PWRAP_OTHER_BUSY_STA_0,
+	PWRAP_OTHER_BUSY_STA_1,
 };
 
 static int mt2701_regs[] = {
@@ -963,6 +968,9 @@ static int mt8183_regs[] = {
 
 static int mt8195_regs[] = {
 	[PWRAP_INIT_DONE2] =		0x0,
+	[PWRAP_INF_BUSY_STA] =		0x18,
+	[PWRAP_OTHER_BUSY_STA_0] =	0x1C,
+	[PWRAP_OTHER_BUSY_STA_1] =	0x20,
 	[PWRAP_STAUPD_CTRL] =		0x4C,
 	[PWRAP_TIMER_EN] =		0x3E4,
 	[PWRAP_INT_EN] =		0x420,
@@ -1193,12 +1201,43 @@ static int pwrap_wait_for_state(struct pmic_wrapper *wrp,
 		bool (*fp)(struct pmic_wrapper *))
 {
 	unsigned long timeout;
+	u32 v1, v2, v3, v4;
 
-	timeout = jiffies + usecs_to_jiffies(10000);
+	timeout = jiffies + usecs_to_jiffies(1000);
 
 	do {
 		if (time_after(jiffies, timeout))
-			return fp(wrp) ? 0 : -ETIMEDOUT;
+		{
+			u32 val;
+			val = pwrap_get_fsm_state(wrp);
+			if((void *) fp == (void *)pwrap_is_fsm_idle)
+			{
+				dev_info(wrp->dev, "FSM wait for idle, current FSM:%d", val);
+			}
+			else if ((void *) fp == (void *)pwrap_is_fsm_vldclr)
+			{
+				dev_info(wrp->dev, "FSM wait for vldclr, current FSM:%d", val);
+			}
+			else
+			{
+				dev_info(wrp->dev, "current FSM:%d", val);
+			}
+			/* Dump busy log : start */
+			v1 = pwrap_readl(wrp, PWRAP_INF_BUSY_STA);
+			v2 = pwrap_readl(wrp, PWRAP_OTHER_BUSY_STA_0);
+			v3 = pwrap_readl(wrp, PWRAP_OTHER_BUSY_STA_1);
+			v4 = pwrap_readl(wrp, PWRAP_WACS2_RDATA);
+			dev_info(wrp->dev, \
+				"PWRAP_INF_BUSY_STA=0x%x\n \
+				PWRAP_OTHER_BUSY_STA_0=0x%x\n \
+				PWRAP_OTHER_BUSY_STA_1=0x%x\n, \
+				PWRAP_WACS2_RDATA=0x%x\n", \
+				v1, v2, v3, v4);
+			/* Dump busy log : end */
+		
+			return -ETIMEDOUT;
+		}
+
 		if (fp(wrp))
 			return 0;
 	} while (1);
