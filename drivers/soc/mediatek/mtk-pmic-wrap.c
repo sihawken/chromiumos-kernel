@@ -440,6 +440,11 @@ enum pwrap_regs {
 	/* MT8516 only regs */
 	PWRAP_OP_TYPE,
 	PWRAP_MSB_FIRST,
+
+	/* MT8195 only regs */
+	PWRAP_INF_BUSY_STA,
+	PWRAP_OTHER_BUSY_STA_0,
+	PWRAP_OTHER_BUSY_STA_1,
 };
 
 static int mt2701_regs[] = {
@@ -963,6 +968,9 @@ static int mt8183_regs[] = {
 
 static int mt8195_regs[] = {
 	[PWRAP_INIT_DONE2] =		0x0,
+	[PWRAP_INF_BUSY_STA] =		0x18,
+	[PWRAP_OTHER_BUSY_STA_0] =	0x1C,
+	[PWRAP_OTHER_BUSY_STA_1] =	0x20,
 	[PWRAP_STAUPD_CTRL] =		0x4C,
 	[PWRAP_TIMER_EN] =		0x3E4,
 	[PWRAP_INT_EN] =		0x420,
@@ -1190,19 +1198,75 @@ static bool pwrap_is_fsm_idle_and_sync_idle(struct pmic_wrapper *wrp)
 }
 
 static int pwrap_wait_for_state(struct pmic_wrapper *wrp,
-		bool (*fp)(struct pmic_wrapper *))
+                   bool (*fp)(struct pmic_wrapper *))
 {
-	unsigned long timeout;
+          unsigned long timeout;
+          unsigned long j1, j2, j3, j4, j5 = 0, j6 = 0, j7 = 0, j8 = 0;
+		  unsigned long count = 0;
+          u32 v1, v3, v4, v41;
+          u32 val;
 
-	timeout = jiffies + usecs_to_jiffies(10000);
+          timeout = jiffies + usecs_to_jiffies(500);
 
-	do {
-		if (time_after(jiffies, timeout))
-			return fp(wrp) ? 0 : -ETIMEDOUT;
-		if (fp(wrp))
-			return 0;
-	} while (1);
+          do {
+                   count++;
+                   j1 = jiffies;
+                   if (fp(wrp))
+                             return 0;
+                   j2 = jiffies;
+
+                   /* Dump busy log : start */
+                   j3 = jiffies;
+                   v1 = pwrap_readl(wrp, PWRAP_INF_BUSY_STA);
+                   v3 = pwrap_readl(wrp, PWRAP_OTHER_BUSY_STA_1);
+                   v4 = pwrap_readl(wrp, PWRAP_WACS2_RDATA);
+                   j4 = jiffies;
+
+                   if( ((v1!=0x400)&&(v1!=0x0)) || (v3!=0x0) ) {
+                             dev_info(wrp->dev, \
+                                      "#PWRAP_INF_BUSY_STA=0x%x\n \
+                                      #PWRAP_OTHER_BUSY_STA_1=0x%x\n, \
+                                      #PWRAP_WACS2_RDATA=0x%x\n, \
+                                      #jiffies=%ld, timeout=%ld, j1=%ld, j2=%ld, j3=%ld, j4=%ld, j5=%ld, j6=%ld, j7=%ld, j8=%ld, count=%ld\n", \
+                                      v1, v3, v4, jiffies, timeout, j1, j2, j3, j4, j5, j6, j7, j8, count);
+                   }
+                   /* Dump busy log : end */
+
+                   if (time_after(jiffies, timeout))
+                   {
+                             val = pwrap_get_fsm_state(wrp);
+
+                             j5 = jiffies;
+                             if((void *) fp == (void *)pwrap_is_fsm_idle)
+                                      dev_info(wrp->dev, "FSM wait for idle, current FSM:%d", val);
+                             else if ((void *) fp == (void *)pwrap_is_fsm_vldclr)
+                                      dev_info(wrp->dev, "FSM wait for vldclr, current FSM:%d", val);
+                             else
+                                      dev_info(wrp->dev, "current FSM:%d", val);
+                             j6 = jiffies;
+
+                             /* Dump busy log : start */
+                             j7 = jiffies;
+                             v1 = pwrap_readl(wrp, PWRAP_INF_BUSY_STA);
+                             v3 = pwrap_readl(wrp, PWRAP_OTHER_BUSY_STA_1);
+                             v41 = pwrap_readl(wrp, PWRAP_WACS2_RDATA);
+                             j8 = jiffies;
+
+                             dev_info(wrp->dev, \
+                                      "PWRAP_INF_BUSY_STA=0x%x\n \
+                                      PWRAP_OTHER_BUSY_STA_1=0x%x\n, \
+                                      PWRAP_WACS2_RDATA=0x%x\n, \
+                                      PWRAP_WACS2_RDATA_v41=0x%x\n, \
+                                      jiffies=%ld, timeout=%ld, j1=%ld, j2=%ld, j3=%ld, j4=%ld, j5=%ld, j6=%ld, j7=%ld, j8=%ld, count=%ld\n", \
+                                      v1, v3, v4, v41, jiffies, timeout, j1, j2, j3, j4, j5, j6, j7, j8, count);
+                             /* Dump busy log : end */
+
+                             return fp(wrp) ? 0 : -ETIMEDOUT;
+                   }
+
+          } while (1);
 }
+
 
 static int pwrap_read16(struct pmic_wrapper *wrp, u32 adr, u32 *rdata)
 {
