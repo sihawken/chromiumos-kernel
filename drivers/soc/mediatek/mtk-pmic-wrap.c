@@ -440,6 +440,20 @@ enum pwrap_regs {
 	/* MT8516 only regs */
 	PWRAP_OP_TYPE,
 	PWRAP_MSB_FIRST,
+
+	PWRAP_INF_BUSY_STA,
+	PWRAP_INF_EN,
+	PWRAP_ARB_EN,
+	PWRAP_ARB_STA_0,
+	PWRAP_ARB_STA_9,
+	PWRAP_CMD_ISSUE_EN,
+	PWRAP_CMD_ISSUE_STA_0,
+	PWRAP_CMD_ISSUE_STA_1,
+	PWRAP_IRQ_FLAG_RAW_0,
+	PWRAP_IRQ_FLAG_RAW_1,
+	PWRAP_IRQ_FLAG_RAW_2,
+	PWRAP_IRQ_FLAG_RAW_3,
+	PWRAP_IRQ_FLAG_RAW_4,
 };
 
 static int mt2701_regs[] = {
@@ -976,6 +990,20 @@ static int mt8195_regs[] = {
 	[PWRAP_SWINF_2_RDATA_31_0] =	0x894,
 	[PWRAP_WACS2_VLDCLR] =		0x8A4,
 	[PWRAP_WACS2_RDATA] =		0x8A8,
+
+	[PWRAP_INF_BUSY_STA] =		0x18,
+	[PWRAP_INF_EN] =		0x24,
+	[PWRAP_ARB_EN] =		0x150,
+	[PWRAP_ARB_STA_0] =		0x374,
+	[PWRAP_ARB_STA_9] =		0x398,
+	[PWRAP_CMD_ISSUE_EN] =		0x3B8,
+	[PWRAP_CMD_ISSUE_STA_0] =	0x3BC,
+	[PWRAP_CMD_ISSUE_STA_1] =	0x3C0,
+	[PWRAP_IRQ_FLAG_RAW_0] =	0x424,
+	[PWRAP_IRQ_FLAG_RAW_1] =	0x434,
+	[PWRAP_IRQ_FLAG_RAW_2] =	0x444,
+	[PWRAP_IRQ_FLAG_RAW_3] =	0x454,
+	[PWRAP_IRQ_FLAG_RAW_4] =	0x464,
 };
 
 static int mt8516_regs[] = {
@@ -1189,6 +1217,7 @@ static bool pwrap_is_fsm_idle_and_sync_idle(struct pmic_wrapper *wrp)
 		(val & PWRAP_STATE_SYNC_IDLE0);
 }
 
+#define TEST_VER 0
 static int pwrap_wait_for_state(struct pmic_wrapper *wrp,
 		bool (*fp)(struct pmic_wrapper *))
 {
@@ -1197,8 +1226,42 @@ static int pwrap_wait_for_state(struct pmic_wrapper *wrp,
 	timeout = jiffies + usecs_to_jiffies(10000);
 
 	do {
-		if (time_after(jiffies, timeout))
-			return fp(wrp) ? 0 : -ETIMEDOUT;
+		if (time_after(jiffies, timeout)) {
+#if TEST_VER == 0
+			dev_info(wrp->dev, "clear in read/write16\n");
+#elif TEST_VER == 1
+			dev_info(wrp->dev, "loop before stack_dump\n");
+#else
+#error
+#endif
+			dev_info(wrp->dev, "1 PWRAP_WACS2_RDATA %u\n", pwrap_readl(wrp, PWRAP_WACS2_RDATA));
+			dev_info(wrp->dev, "1 pwrap_get_fsm_state %u\n", pwrap_get_fsm_state(wrp));
+
+			dev_info(wrp->dev, "PWRAP_INF_BUSY_STA %x\n", pwrap_readl(wrp, PWRAP_INF_BUSY_STA));
+			dev_info(wrp->dev, "PWRAP_INF_EN %x\n", pwrap_readl(wrp, PWRAP_INF_EN));
+			dev_info(wrp->dev, "PWRAP_ARB_EN %x\n", pwrap_readl(wrp, PWRAP_ARB_EN));
+			dev_info(wrp->dev, "PWRAP_ARB_STA_0 %x\n", pwrap_readl(wrp, PWRAP_ARB_STA_0));
+			dev_info(wrp->dev, "PWRAP_ARB_STA_9 %x\n", pwrap_readl(wrp, PWRAP_ARB_STA_9));
+			dev_info(wrp->dev, "PWRAP_CMD_ISSUE_EN %x\n", pwrap_readl(wrp, PWRAP_CMD_ISSUE_EN));
+			dev_info(wrp->dev, "PWRAP_CMD_ISSUE_STA_0 %x\n", pwrap_readl(wrp, PWRAP_CMD_ISSUE_STA_0));
+			dev_info(wrp->dev, "PWRAP_CMD_ISSUE_STA_1 %x\n", pwrap_readl(wrp, PWRAP_CMD_ISSUE_STA_1));
+			dev_info(wrp->dev, "PWRAP_IRQ_FLAG_RAW_0 %x\n", pwrap_readl(wrp, PWRAP_IRQ_FLAG_RAW_0));
+			dev_info(wrp->dev, "PWRAP_IRQ_FLAG_RAW_1 %x\n", pwrap_readl(wrp, PWRAP_IRQ_FLAG_RAW_1));
+			dev_info(wrp->dev, "PWRAP_IRQ_FLAG_RAW_2 %x\n", pwrap_readl(wrp, PWRAP_IRQ_FLAG_RAW_2));
+			dev_info(wrp->dev, "PWRAP_IRQ_FLAG_RAW_3 %x\n", pwrap_readl(wrp, PWRAP_IRQ_FLAG_RAW_3));
+			dev_info(wrp->dev, "PWRAP_IRQ_FLAG_RAW_4 %x\n", pwrap_readl(wrp, PWRAP_IRQ_FLAG_RAW_4));
+
+			pwrap_writel(wrp, 1, PWRAP_WACS2_VLDCLR);
+			dev_info(wrp->dev, "2 PWRAP_WACS2_RDATA %u\n", pwrap_readl(wrp, PWRAP_WACS2_RDATA));
+			dev_info(wrp->dev, "2 pwrap_get_fsm_state %u\n", pwrap_get_fsm_state(wrp));
+
+			while( pwrap_readl(wrp, PWRAP_INF_BUSY_STA) == 0x6) {
+				pwrap_writel(wrp, 1, PWRAP_WACS2_VLDCLR);
+				dev_info(wrp->dev, "3 PWRAP_WACS2_RDATA %u\n", pwrap_readl(wrp, PWRAP_WACS2_RDATA));
+			}
+			dump_stack();
+			return -ETIMEDOUT;
+		}
 		if (fp(wrp))
 			return 0;
 	} while (1);
@@ -1208,7 +1271,9 @@ static int pwrap_read16(struct pmic_wrapper *wrp, u32 adr, u32 *rdata)
 {
 	int ret;
 	u32 val;
-
+#if TEST_VER == 0
+pwrap_leave_fsm_vldclr(wrp);
+#endif
 	ret = pwrap_wait_for_state(wrp, pwrap_is_fsm_idle);
 	if (ret) {
 		pwrap_leave_fsm_vldclr(wrp);
@@ -1272,7 +1337,9 @@ static int pwrap_read(struct pmic_wrapper *wrp, u32 adr, u32 *rdata)
 static int pwrap_write16(struct pmic_wrapper *wrp, u32 adr, u32 wdata)
 {
 	int ret;
-
+#if TEST_VER == 0
+pwrap_leave_fsm_vldclr(wrp);
+#endif
 	ret = pwrap_wait_for_state(wrp, pwrap_is_fsm_idle);
 	if (ret) {
 		pwrap_leave_fsm_vldclr(wrp);
