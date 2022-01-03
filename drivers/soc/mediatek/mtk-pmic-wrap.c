@@ -440,6 +440,15 @@ enum pwrap_regs {
 	/* MT8516 only regs */
 	PWRAP_OP_TYPE,
 	PWRAP_MSB_FIRST,
+
+	PWRAP_INF_BUSY_STA,
+	PWRAP_INF_EN,
+	PWRAP_ARB_EN,
+	PWRAP_ARB_STA_0,
+	PWRAP_ARB_STA_9,
+	PWRAP_CMD_ISSUE_EN,
+	PWRAP_CMD_ISSUE_STA_0,
+	PWRAP_CMD_ISSUE_STA_1,
 };
 
 static int mt2701_regs[] = {
@@ -976,6 +985,15 @@ static int mt8195_regs[] = {
 	[PWRAP_SWINF_2_RDATA_31_0] =	0x894,
 	[PWRAP_WACS2_VLDCLR] =		0x8A4,
 	[PWRAP_WACS2_RDATA] =		0x8A8,
+
+	[PWRAP_INF_BUSY_STA] =		0x18,
+	[PWRAP_INF_EN] =		0x24,
+	[PWRAP_ARB_EN] =		0x150,
+	[PWRAP_ARB_STA_0] =		0x374,
+	[PWRAP_ARB_STA_9] =		0x398,
+	[PWRAP_CMD_ISSUE_EN] =		0x3B8,
+	[PWRAP_CMD_ISSUE_STA_0] =	0x3BC,
+	[PWRAP_CMD_ISSUE_STA_1] =	0x3C0,
 };
 
 static int mt8516_regs[] = {
@@ -1197,8 +1215,19 @@ static int pwrap_wait_for_state(struct pmic_wrapper *wrp,
 	timeout = jiffies + usecs_to_jiffies(10000);
 
 	do {
-		if (time_after(jiffies, timeout))
-			return fp(wrp) ? 0 : -ETIMEDOUT;
+		if (time_after(jiffies, timeout)) {
+			dev_info(wrp->dev, "pwrap_get_fsm_state %u\n", pwrap_get_fsm_state(wrp));
+			dev_info(wrp->dev, "PWRAP_INF_BUSY_STA %x\n", pwrap_readl(wrp, PWRAP_INF_BUSY_STA));
+			dev_info(wrp->dev, "PWRAP_INF_EN %x\n", pwrap_readl(wrp, PWRAP_INF_EN));
+			dev_info(wrp->dev, "PWRAP_ARB_EN %x\n", pwrap_readl(wrp, PWRAP_ARB_EN));
+			dev_info(wrp->dev, "PWRAP_ARB_STA_0 %x\n", pwrap_readl(wrp, PWRAP_ARB_STA_0));
+			dev_info(wrp->dev, "PWRAP_ARB_STA_9 %x\n", pwrap_readl(wrp, PWRAP_ARB_STA_9));
+			dev_info(wrp->dev, "PWRAP_CMD_ISSUE_EN %x\n", pwrap_readl(wrp, PWRAP_CMD_ISSUE_EN));
+			dev_info(wrp->dev, "PWRAP_CMD_ISSUE_STA_0 %x\n", pwrap_readl(wrp, PWRAP_CMD_ISSUE_STA_0));
+			dev_info(wrp->dev, "PWRAP_CMD_ISSUE_STA_1 %x\n", pwrap_readl(wrp, PWRAP_CMD_ISSUE_STA_1));
+			dump_stack();
+			return -ETIMEDOUT;
+		}
 		if (fp(wrp))
 			return 0;
 	} while (1);
@@ -1208,6 +1237,8 @@ static int pwrap_read16(struct pmic_wrapper *wrp, u32 adr, u32 *rdata)
 {
 	int ret;
 	u32 val;
+
+	pwrap_leave_fsm_vldclr(wrp);
 
 	ret = pwrap_wait_for_state(wrp, pwrap_is_fsm_idle);
 	if (ret) {
