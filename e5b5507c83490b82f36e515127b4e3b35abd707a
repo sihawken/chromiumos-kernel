@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9b2689f_dc61f10a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-01-03T09:19:54Z",
+      "side": 1,
+      "message": "Adding more folks to CC (Lukasz Majczak and Łukasz Bartosik).",
+      "revId": "e5b5507c83490b82f36e515127b4e3b35abd707a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
