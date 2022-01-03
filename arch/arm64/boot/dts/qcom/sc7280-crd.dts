@@ -203,6 +203,10 @@ ap_ts_pen_1v8: &i2c13 {
 	pinctrl-0 = <&edp_bl_pwm>;
 };
 
+&wcd938x {
+	qcom,us-euro-gpios = <&tlmm 81 0>;
+};
+
 &tlmm {
 	edp_panel_power: edp-panel-power {
 		pins = "gpio80";
