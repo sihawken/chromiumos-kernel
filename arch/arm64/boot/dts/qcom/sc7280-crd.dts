@@ -184,6 +184,10 @@ ap_ts_pen_1v8: &i2c13 {
 	};
 };
 
+&wcd938x {
+	qcom,us-euro-gpios = <&tlmm 81 0>;
+};
+
 &tlmm {
 	edp_hot_plug_det: edp-hot-plug-det {
 		pins = "gpio60";
