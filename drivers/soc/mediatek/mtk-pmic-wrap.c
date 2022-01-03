@@ -440,6 +440,11 @@ enum pwrap_regs {
 	/* MT8516 only regs */
 	PWRAP_OP_TYPE,
 	PWRAP_MSB_FIRST,
+
+	/* MT8195 only regs */
+	PWRAP_INF_BUSY_STA,
+	PWRAP_OTHER_BUSY_STA_0,
+	PWRAP_OTHER_BUSY_STA_1,
 };
 
 static int mt2701_regs[] = {
@@ -963,6 +968,9 @@ static int mt8183_regs[] = {
 
 static int mt8195_regs[] = {
 	[PWRAP_INIT_DONE2] =		0x0,
+	[PWRAP_INF_BUSY_STA] =		0x18,
+	[PWRAP_OTHER_BUSY_STA_0] =	0x1C,
+	[PWRAP_OTHER_BUSY_STA_1] =	0x20,
 	[PWRAP_STAUPD_CTRL] =		0x4C,
 	[PWRAP_TIMER_EN] =		0x3E4,
 	[PWRAP_INT_EN] =		0x420,
@@ -1141,11 +1149,16 @@ static void pwrap_writel(struct pmic_wrapper *wrp, u32 val, enum pwrap_regs reg)
 	writel(val, wrp->base + wrp->master->regs[reg]);
 }
 
+u32 g_fsm_rdata=0;
+u32 g_fsm_wanted=0;
+
 static u32 pwrap_get_fsm_state(struct pmic_wrapper *wrp)
 {
 	u32 val;
 
 	val = pwrap_readl(wrp, PWRAP_WACS2_RDATA);
+	g_fsm_rdata = val;
+
 	if (HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB))
 		return PWRAP_GET_WACS_ARB_FSM(val);
 	else
@@ -1154,11 +1167,13 @@ static u32 pwrap_get_fsm_state(struct pmic_wrapper *wrp)
 
 static bool pwrap_is_fsm_idle(struct pmic_wrapper *wrp)
 {
+	g_fsm_wanted = PWRAP_WACS_FSM_IDLE;
 	return pwrap_get_fsm_state(wrp) == PWRAP_WACS_FSM_IDLE;
 }
 
 static bool pwrap_is_fsm_vldclr(struct pmic_wrapper *wrp)
 {
+	g_fsm_wanted = PWRAP_WACS_FSM_WFVLDCLR;
 	return pwrap_get_fsm_state(wrp) == PWRAP_WACS_FSM_WFVLDCLR;
 }
 
@@ -1189,16 +1204,33 @@ static bool pwrap_is_fsm_idle_and_sync_idle(struct pmic_wrapper *wrp)
 		(val & PWRAP_STATE_SYNC_IDLE0);
 }
 
+extern u64 mtk_timer_get_cnt(u8 timer);
 static int pwrap_wait_for_state(struct pmic_wrapper *wrp,
 		bool (*fp)(struct pmic_wrapper *))
 {
 	unsigned long timeout;
+	unsigned long j1=0, j2=0;
+	unsigned long count=0;
+	u64 v1=0, v2=0;
 
-	timeout = jiffies + usecs_to_jiffies(10000);
+	v1 = mtk_timer_get_cnt(6);
+	j1 = jiffies;
+	timeout = jiffies + usecs_to_jiffies(5000);
 
 	do {
-		if (time_after(jiffies, timeout))
-			return fp(wrp) ? 0 : -ETIMEDOUT;
+		++count;
+		if (time_after(jiffies, timeout)) {
+			if (fp(wrp)) {
+				return 0;
+			} else {
+				v2 = mtk_timer_get_cnt(6);
+				j2 = jiffies;
+				dev_info(wrp->dev, \
+					"v1=0x%x, v2=0x%x, timeout=%ld, j1=%ld, j2=%ld, count=%ld, g_fsm_rdata=%ld, g_fsm_wanted=%ld \n", \
+					v1, v2, timeout, j1, j2, count, g_fsm_rdata, g_fsm_wanted);
+				return -ETIMEDOUT;
+			}
+		}
 		if (fp(wrp))
 			return 0;
 	} while (1);
