@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "180be2a9_d5c78034",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-04T17:55:50Z",
+      "side": 1,
+      "message": "This needs to actually _land_ upstream somewhere before you can tag it FROMGIT. I don\u0027t think it has. Presumably Bjorn was on vacation for the holidays like many in the US? It might already be too late to land without waiting a few weeks for the merge window to open and close again? If this is desperate we could re-tag and land FROMLIST and file a tracking bug.",
+      "revId": "af7d4c0ce801cdb33e3ac20b3cb046feb25d2285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
