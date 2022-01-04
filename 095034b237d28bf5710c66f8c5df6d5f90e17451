@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca8775c_c59bc96a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-01-04T22:47:43Z",
+      "side": 1,
+      "message": "is there an upstream plan for this? otherwise it looks like we will just hit it again on the next uprev",
+      "revId": "095034b237d28bf5710c66f8c5df6d5f90e17451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
