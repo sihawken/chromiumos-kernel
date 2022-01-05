@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20b63528_4eae712f",
+        "filename": "drivers/soc/mediatek/mtk-pmic-wrap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1470933
+      },
+      "writtenOn": "2022-01-05T03:32:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef15563c_3fc87c29",
+      "range": {
+        "startLine": 1197,
+        "startChar": 38,
+        "endLine": 1197,
+        "endChar": 42
+      },
+      "revId": "010c5184beda6dbe11077ea393c3e959a490eb85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d198b98_639e83d8",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b73cd8_bbe0b3b7",
+        "filename": "drivers/soc/mediatek/mtk-pmic-wrap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1470933
+      },
+      "writtenOn": "2022-01-05T03:32:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d198b98_639e83d8",
+      "range": {
+        "startLine": 1202,
+        "startChar": 3,
+        "endLine": 1202,
+        "endChar": 13
+      },
+      "revId": "010c5184beda6dbe11077ea393c3e959a490eb85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bc40805_e863f9aa",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-01-05T02:37:46Z",
       "side": 1,
       "message": "return ETIMEDOUT directly.",
+      "range": {
+        "startLine": 1203,
+        "startChar": 3,
+        "endLine": 1203,
+        "endChar": 9
+      },
+      "revId": "010c5184beda6dbe11077ea393c3e959a490eb85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4895351_b52a8efd",
+        "filename": "drivers/soc/mediatek/mtk-pmic-wrap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1470933
+      },
+      "writtenOn": "2022-01-05T03:32:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bc40805_e863f9aa",
       "range": {
         "startLine": 1203,
         "startChar": 3,
