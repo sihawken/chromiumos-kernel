@@ -731,6 +731,7 @@ static int __maybe_unused xhci_mtk_suspend(struct device *dev)
 		goto restart_poll_rh;
 
 	clk_bulk_disable_unprepare(BULK_CLKS_NUM, mtk->clks);
+	xhci_err(xhci, "XHCI suspend finished\n");
 	usb_wakeup_set(mtk, true);
 	return 0;
 
@@ -764,6 +765,7 @@ static int __maybe_unused xhci_mtk_resume(struct device *dev)
 	usb_hcd_poll_rh_status(xhci->shared_hcd);
 	set_bit(HCD_FLAG_POLL_RH, &hcd->flags);
 	usb_hcd_poll_rh_status(hcd);
+	xhci_err(xhci, "XHCI resume done\n");
 	return 0;
 
 disable_clks:
