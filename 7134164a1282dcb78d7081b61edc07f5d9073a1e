@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b661ad27_7d18dd26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-01-06T00:13:06Z",
+      "side": 1,
+      "message": "I wonder if I should resubmit these for a proper FROMLIST version -- the bindings are all upstream, so this shouldn\u0027t be controversial",
+      "revId": "7134164a1282dcb78d7081b61edc07f5d9073a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
