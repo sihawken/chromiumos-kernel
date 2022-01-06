@@ -16,6 +16,24 @@
       "message": "I wonder if I should resubmit these for a proper FROMLIST version -- the bindings are all upstream, so this shouldn\u0027t be controversial",
       "revId": "7134164a1282dcb78d7081b61edc07f5d9073a1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18560832_11490bee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-01-06T05:45:53Z",
+      "side": 1,
+      "message": "I think so. And hopefully we can get it merged.",
+      "parentUuid": "b661ad27_7d18dd26",
+      "revId": "7134164a1282dcb78d7081b61edc07f5d9073a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
