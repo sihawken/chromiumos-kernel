@@ -306,7 +306,6 @@ static int psci_sys_reset(struct notifier_block *nb, unsigned long action,
 #if IS_ENABLED(CONFIG_POWER_RESET_MSM_DOWNLOAD_MODE)
 		if (dload_imem_addr) {
 			writel(0, dload_imem_addr);
-			iounmap(dload_imem_addr);
 		}
 #endif
 
@@ -315,9 +314,6 @@ static int psci_sys_reset(struct notifier_block *nb, unsigned long action,
 			writel(1, msm_sdi_disable);
 #endif
 	}
-
-	flush_cache_all();
-	mb();
 
 	if ((reboot_mode == REBOOT_WARM || reboot_mode == REBOOT_SOFT) &&
 	    psci_system_reset2_supported) {
