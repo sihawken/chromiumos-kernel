@@ -16,6 +16,23 @@
       "message": "Please re-upload this with your Signed-off-by tag added. Thanks!",
       "revId": "aa6c6678350bb543a5bf70bba8795382c9568e1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d665ad94_79223b23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-01-06T18:07:41Z",
+      "side": 1,
+      "message": "Also, please upload these patches for kernel chromeos-5.4 and kernel chromeos-5.15 too.",
+      "revId": "aa6c6678350bb543a5bf70bba8795382c9568e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
