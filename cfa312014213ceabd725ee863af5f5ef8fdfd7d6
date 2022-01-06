@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83e93a39_931b81f1",
+        "filename": "kernel/dma/coiommu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-01-06T00:17:36Z",
+      "side": 1,
+      "message": "nit: can you move this comment to above the coiommu_clear_flag line?",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 5
+      },
+      "revId": "cfa312014213ceabd725ee863af5f5ef8fdfd7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
