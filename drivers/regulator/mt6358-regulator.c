@@ -688,6 +688,65 @@ static struct mt6358_regulator_info mt6366_regulators[] = {
 		    MT6358_LDO_VSRAM_CON1, 0x7f),
 };
 
+unsigned int g_reg_addr;
+static ssize_t show_pmic_access(struct device *dev,
+				struct device_attribute *attr,
+				char *buf)
+{
+	struct mt6397_chip *mt6397 = dev_get_drvdata(dev->parent);
+	int ret;
+	unsigned int val;
+
+	ret = regmap_read(mt6397->regmap, g_reg_addr, &val);
+	pr_info("[%s] 0x%x = 0x%x\n", __func__, g_reg_addr, val);
+	return sprintf(buf, "0x%x = 0x%x\n", g_reg_addr, val);
+}
+
+static ssize_t store_pmic_access(struct device *dev,
+				 struct device_attribute *attr,
+				 const char *buf,
+				 size_t size)
+{
+	int ret = 0;
+	char *pvalue = NULL, *addr, *val;
+	unsigned int reg_value = 0;
+	unsigned int reg_address = 0;
+	struct mt6397_chip *mt6397 = dev_get_drvdata(dev->parent);
+
+	pr_info("[%s]\n", __func__);
+	if (buf != NULL && size != 0) {
+		pr_info("[%s] size is %d, buf is %s\n"
+			, __func__, (int)size, buf);
+
+		if (!mt6397) {
+			pr_info("[%s] cannot get regmap\n", __func__);
+			return size;
+		}
+
+		pvalue = (char *)buf;
+		addr = strsep(&pvalue, " ");
+		val = strsep(&pvalue, " ");
+		if (addr)
+			ret = kstrtou32(addr, 16, (unsigned int *)&reg_address);
+		if (val) {
+			ret = kstrtou32(val, 16, (unsigned int *)&reg_value);
+
+			pr_info("[%s] write PMU reg 0x%x with value 0x%x !\n"
+				, __func__, reg_address, reg_value);
+			ret = regmap_write(mt6397->regmap, reg_address, reg_value);
+		} else {
+			ret = regmap_read(mt6397->regmap, reg_address, &reg_value);
+			pr_info("[%s] read PMU reg 0x%x with value 0x%x !\n"
+				, __func__, reg_address, reg_value);
+		}
+	}
+	g_reg_addr = reg_address;
+	return size;
+}
+
+/*664*/
+static DEVICE_ATTR(pmic_access, 0664, show_pmic_access, store_pmic_access);
+
 static int mt6358_regulator_probe(struct platform_device *pdev)
 {
 	struct mt6397_chip *mt6397 = dev_get_drvdata(pdev->dev.parent);
@@ -718,6 +777,8 @@ static int mt6358_regulator_probe(struct platform_device *pdev)
 			return PTR_ERR(rdev);
 		}
 	}
+
+	device_create_file(&(pdev->dev), &dev_attr_pmic_access);
 
 	return 0;
 }
