@@ -704,8 +704,11 @@ ap_ts_pen: &i2c13 {
 
 &pcie1 {
         status = "okay";
+	perst-gpio = <&tlmm 2 GPIO_ACTIVE_LOW>;
 
         vdda-supply = <&vdda_pcie1_core>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&ssd_rst_l>, <&pe_wake_odl>;
 };
 
 &pcie1_phy {
@@ -1352,6 +1355,15 @@ ap_ec_spi: &spi8 {
 		bias-disable;
 	};
 
+	pe_wake_odl: pe-wake-odl {
+		pins = "gpio3";
+		function = "gpio";
+		drive-strength = <2>;
+
+		/* Has external pull */
+		bias-disable;
+	};
+
 	qup_spi8_cs_gpio_init_high: qup-spi8-cs-gpio-init-high {
 		pins = "gpio35";
 		output-high;
@@ -1408,6 +1420,14 @@ ap_ec_spi: &spi8 {
 		 * to prevent BT SoC from receiving garbage during sleep.
 		 */
 		bias-pull-up;
+	};
+
+	ssd_rst_l: ssd-rst-l {
+		pins = "gpio2";
+		function = "gpio";
+		drive-strength = <16>;	/* TODO: really? */
+		output-low;
+		bias-disable;
 	};
 
 	tp_int_odl: tp-int-odl {
