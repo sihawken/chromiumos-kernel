@@ -825,7 +825,7 @@ ap_i2c_tpm: &i2c14 {
 	vddpe-3v3-supply = <&pp3300_ssd>;
 
 	pinctrl-names = "default";
-	pinctrl-0 = <&ssd_rst_l>, <&pe_wake_odl>;
+	pinctrl-0 = <&pcie1_default_state>, <&ssd_rst_l>, <&pe_wake_odl>;
 };
 
 &pcie1_phy {
