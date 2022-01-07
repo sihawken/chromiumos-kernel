@@ -9805,14 +9805,14 @@ void mgmt_remote_name(struct hci_dev *hdev, bdaddr_t *bdaddr, u8 link_type,
 {
 	struct sk_buff *skb;
 	struct mgmt_ev_device_found *ev;
-	u16 eir_len;
+	u16 eir_len = 0;
 
 	if (name_len)
-		skb = mgmt_alloc_skb(hdev, MGMT_EV_DEVICE_FOUND, 2 + name_len);
-	else
-		skb = mgmt_alloc_skb(hdev, MGMT_EV_DEVICE_FOUND, 0);
+		eir_len = 2 + name_len;
 
-	ev = skb_put(skb, sizeof(*ev));
+	skb = mgmt_alloc_skb(hdev, MGMT_EV_DEVICE_FOUND, eir_len);
+
+	ev = skb_put(skb, sizeof(*ev) + eir_len);
 	bacpy(&ev->addr.bdaddr, bdaddr);
 	ev->addr.type = link_to_bdaddr(link_type, addr_type);
 	ev->rssi = rssi;
