@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9787776c_554d03ae",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-09T08:59:03Z",
+      "side": 0,
+      "message": "Is this patch compiled with MTK ToT?\nKrabby is also using this for panel regulator. If you change the name here, please also change for krabby.",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "f564e3933cbffdd5f7b54bc4e3b8531bcdd0fcc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
