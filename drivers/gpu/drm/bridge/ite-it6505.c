@@ -1,3 +1,4 @@
+#define DEBUG
 // SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 /*
  * Copyright (c) 2020, The Linux Foundation. All rights reserved.
@@ -884,7 +885,14 @@ static void it6505_aux_reset(struct it6505 *it6505)
 
 static void it6505_reset_logic(struct it6505 *it6505)
 {
-	regmap_write(it6505->regmap, REG_RESET_CTRL, ALL_LOGIC_RESET);
+	struct device *dev = &it6505->client->dev;
+	int err;
+
+	err = regmap_write(it6505->regmap, REG_RESET_CTRL, ALL_LOGIC_RESET);
+	if (err < 0) {
+		DRM_DEV_ERROR(dev, "write failed reg[0x%x] = 0x%x err = %d",
+			      REG_RESET_CTRL, ALL_LOGIC_RESET, err);
+	}
 	usleep_range(1000, 1500);
 }
 
@@ -2518,6 +2526,7 @@ static int it6505_poweron(struct it6505 *it6505)
 	}
 
 	if (pdata->pwr18) {
+		DRM_DEV_DEBUG_DRIVER(dev, "Enabling VDD18");
 		err = regulator_enable(pdata->pwr18);
 		if (err) {
 			DRM_DEV_DEBUG_DRIVER(dev, "Failed to enable VDD18: %d",
@@ -2527,6 +2536,7 @@ static int it6505_poweron(struct it6505 *it6505)
 	}
 
 	if (pdata->ovdd) {
+		DRM_DEV_DEBUG_DRIVER(dev, "Enabling OVDD");
 		/* time interval between IVDD and OVDD at least be 1ms */
 		usleep_range(1000, 2000);
 		err = regulator_enable(pdata->ovdd);
@@ -2537,6 +2547,7 @@ static int it6505_poweron(struct it6505 *it6505)
 	}
 	/* time interval between OVDD and SYSRSTN at least be 10ms */
 	if (pdata->gpiod_reset) {
+		DRM_DEV_DEBUG_DRIVER(dev, "gpiod reset");
 		usleep_range(10000, 20000);
 		gpiod_set_value_cansleep(pdata->gpiod_reset, 0);
 		usleep_range(1000, 2000);
@@ -2664,6 +2675,7 @@ static void it6505_extcon_work(struct work_struct *work)
 	struct device *dev = &it6505->client->dev;
 	int state = extcon_get_state(it6505->extcon, EXTCON_DISP_DP);
 	unsigned int pwroffretry = 0;
+	int err;
 
 	if (it6505->enable_drv_hold)
 		return;
@@ -2674,7 +2686,10 @@ static void it6505_extcon_work(struct work_struct *work)
 	if (state > 0) {
 		DRM_DEV_DEBUG_DRIVER(dev, "start to power on");
 		msleep(100);
-		it6505_poweron(it6505);
+		err = it6505_poweron(it6505);
+		if (err) {
+			DRM_DEV_DEBUG_DRIVER(dev, "failed to power on: %d", err);
+		}
 	} else {
 		DRM_DEV_DEBUG_DRIVER(dev, "start to power off");
 		while (it6505_poweroff(it6505) && pwroffretry++ < 5) {
