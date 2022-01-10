@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c5e5d6_d090210e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-01-10T14:34:12Z",
+      "side": 1,
+      "message": "Should be based on CL:3376162 (\"FROMGIT: arm64: dts: qcom: sc7180: Add DisplayPort node\")",
+      "revId": "9ca1511758205736f1f0d4f0df1ab58722bb2a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
