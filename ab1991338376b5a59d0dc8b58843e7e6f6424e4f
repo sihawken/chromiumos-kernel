@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f6a8bc_71d9e5c9",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-01-10T07:32:34Z",
+      "side": 1,
+      "message": "This doesn\u0027t handle the unlikely case (at least for our platforms) where the GPIO is not yet available and needs deferred probing.",
+      "revId": "ab1991338376b5a59d0dc8b58843e7e6f6424e4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
