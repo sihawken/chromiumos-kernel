@@ -1156,19 +1156,15 @@ static void acpi_gpe_event_work_fn(struct work_struct *work)
 	struct acpi_gpe_event_work *gew = container_of(work, typeof(*gew), work);
 	acpi_status status;
 	acpi_handle gpe_device;
-	char name[16];
 
 	status = acpi_get_gpe_device(gew->gpe_number, &gpe_device);
 	if (ACPI_FAILURE(status)) {
 		gpe_device = NULL;
 	}
 
-	snprintf(name, sizeof(name), "GPE%02X", gew->gpe_number);
-	acpi_handle_debug(gpe_device,
-			  "Generating %s event\n", name);
-	acpi_bus_generate_netlink_event(
-			"gpe", name,
-			0, 0);
+	acpi_handle_debug(gpe_device, "Generating %d event\n", gew->gpe_number);
+
+	acpi_bus_generate_netlink_event( "gpe", "GPE", 0x90, gew->gpe_number);
 	kfree(gew);
 }
 
