@@ -1089,6 +1089,7 @@ int mdp_vpu_get_locked(struct mdp_dev *mdp)
 {
 	int ret = 0;
 
+printk("[ROY] %s, %d\n", __func__, mdp->vpu_count);
 	if (mdp->vpu_count++ == 0) {
 		ret = rproc_boot(mdp->rproc_handle);
 		if (ret) {
@@ -1145,6 +1146,7 @@ void mdp_video_device_release(struct video_device *vdev)
 	mdp_debug_deinit();
 #endif
 
+printk("[ROY] %s\n", __func__);
 	mdp_vpu_shared_mem_free(&mdp->vpu);
 	v4l2_m2m_release(mdp->m2m_dev);
 	kfree(mdp);

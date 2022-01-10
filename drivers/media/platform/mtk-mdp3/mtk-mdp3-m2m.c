@@ -407,6 +407,7 @@ static int mdp_m2m_streamon(struct file *file, void *fh,
 		}
 	}
 
+printk("[ROY] %s, state: %d\n", __func__, mdp_m2m_ctx_is_state_set(ctx, MDP_VPU_INIT));
 	if (!mdp_m2m_ctx_is_state_set(ctx, MDP_VPU_INIT)) {
 		ret = mdp_vpu_get_locked(ctx->mdp_dev);
 		if (ret)
@@ -421,6 +422,7 @@ static int mdp_m2m_streamon(struct file *file, void *fh,
 		}
 		mdp_m2m_ctx_set_state(ctx, MDP_VPU_INIT);
 	}
+printk("[ROY] %s, state: %d\n", __func__, mdp_m2m_ctx_is_state_set(ctx, MDP_VPU_INIT));
 
 	return v4l2_m2m_streamon(file, ctx->m2m_ctx, type);
 }
@@ -725,6 +727,7 @@ static int mdp_m2m_release(struct file *file)
 
 	mutex_lock(&mdp->m2m_lock);
 	v4l2_m2m_ctx_release(ctx->m2m_ctx);
+printk("[ROY] %s, state: %d\n", __func__, mdp_m2m_ctx_is_state_set(ctx, MDP_VPU_INIT));
 	if (mdp_m2m_ctx_is_state_set(ctx, MDP_VPU_INIT)) {
 		mdp_vpu_ctx_deinit(&ctx->vpu);
 		mdp_vpu_put_locked(mdp);
