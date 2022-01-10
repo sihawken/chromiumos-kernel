@@ -100,6 +100,113 @@
 	};
 };
 
+&i2c3 {
+	clock-frequency = <400000>;
+	anx_bridge_dp: anx7625-dp@58 {
+		compatible = "analogix,anx7625";
+		reg = <0x58>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&anx7625_dp_pins>;
+		interrupt-parent = <&pio>;
+		interrupts = <8 IRQ_TYPE_LEVEL_LOW>;
+		enable-gpios = <&pio 176 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 177 GPIO_ACTIVE_HIGH>;
+		vdd10-supply = <&pp1100_dpbrdg>;
+		vdd18-supply = <&pp1800_dpbrdg_dx>;
+		vdd33-supply = <&pp3300_dpbrdg_dx>;
+		anx,tx-rx-to-two-ports;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				anx7625_dp_in: endpoint {
+					remote-endpoint = <&dpi_out>;
+				};
+			};
+		};
+
+		anx_mux0 {
+			compatible = "typec-mode-switch";
+			reg = <0>;
+			accessory;
+
+			port {
+				anx_typec0: endpoint {
+					remote-endpoint = <&typec_port0>;
+				};
+			};
+		};
+
+		anx_mux1 {
+			compatible = "typec-mode-switch";
+			reg = <1>;
+			accessory;
+
+			port {
+				anx_typec1: endpoint {
+					remote-endpoint = <&typec_port1>;
+				};
+			};
+		};
+	};
+};
+
+&cros_ec {
+	typec {
+		compatible = "google,cros-ec-typec";
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		usb_c0: connector@0 {
+			compatible = "usb-c-connector";
+			reg = <0>;
+			label = "left";
+			power-role = "dual";
+			data-role = "host";
+			try-power-role = "source";
+
+			ports {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				port@1 {
+					reg = <1>;
+
+					typec_port0: endpoint {
+						remote-endpoint = <&anx_typec0>;
+					};
+				};
+			};
+		};
+
+		usb_c1: connector@1 {
+			compatible = "usb-c-connector";
+			reg = <1>;
+			label = "right";
+			power-role = "dual";
+			data-role = "host";
+			try-power-role = "source";
+
+			ports {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				port@1 {
+					reg = <1>;
+
+					typec_port1: endpoint {
+						remote-endpoint = <&anx_typec1>;
+					};
+				};
+			};
+		};
+	};
+};
+
 &pio {
 	dpi_pin_default: dpi_pin_default {
 		pins_cmd_dat {
@@ -143,6 +250,20 @@
 				<PINMUX_GPIO102__FUNC_DPI_DE>,
 				<PINMUX_GPIO99__FUNC_DPI_PCLK>;
 				drive-strength = <MTK_DRIVE_6mA>;
+		};
+	};
+
+	/* dp brigde anx7625bh */
+	anx7625_dp_pins: anx7625bh-pins {
+		pins1 {
+			pinmux = <PINMUX_GPIO176__FUNC_GPIO176>,
+				 <PINMUX_GPIO177__FUNC_GPIO177>;
+			output-low;
+		};
+		pins2 {
+			pinmux = <PINMUX_GPIO8__FUNC_GPIO8>;
+			input-enable;
+			bias-pull-up;
 		};
 	};
 };
