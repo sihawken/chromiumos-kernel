@@ -16,6 +16,24 @@
       "message": "Look at seanbot\u0027s comment.s I think you removed an extra blank line by mistake?",
       "revId": "fc9e4d81ed88df1fcfaf6d5ebc41bef0bd01d2b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb4e107_18e4232e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-01-10T21:33:46Z",
+      "side": 1,
+      "message": "Unfortunately, this seems to be an edge case that am not sure why the script is not picking up. I double checked the cherry-pick  and upstream , its the same exact but my push shows i deleted that extra line.",
+      "parentUuid": "185f0671_5db01a99",
+      "revId": "fc9e4d81ed88df1fcfaf6d5ebc41bef0bd01d2b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
