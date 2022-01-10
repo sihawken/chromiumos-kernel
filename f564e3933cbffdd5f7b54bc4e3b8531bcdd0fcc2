@@ -22,6 +22,30 @@
       },
       "revId": "f564e3933cbffdd5f7b54bc4e3b8531bcdd0fcc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc5cc21b_1415c7ec",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1509718
+      },
+      "writtenOn": "2022-01-10T01:42:12Z",
+      "side": 0,
+      "message": "Because DTS compatible use \"google,corsola\" now, kingler will boot with mt8186-corsola-krabby.dtb, so my local build comment \u0027mt8186-corsola-krabby.dtb\u0027 as bellow.  I will upload a new changeset to change panel regulator for krabby.\n\ndiff --git a/arch/arm64/boot/dts/mediatek/Makefile b/arch/arm64/boot/dts/mediatek/Makefile\nindex db9732ffab0e..0535c2dcd8d0 100644\n--- a/arch/arm64/boot/dts/mediatek/Makefile\n+++ b/arch/arm64/boot/dts/mediatek/Makefile\n@@ -51,4 +51,4 @@ dtb-$(CONFIG_ARCH_MEDIATEK) +\u003d mt8183-pumpkin.dtb\n dtb-$(CONFIG_ARCH_MEDIATEK) +\u003d mt8192-evb.dtb\n dtb-$(CONFIG_ARCH_MEDIATEK) +\u003d mt8516-pumpkin.dtb\n dtb-$(CONFIG_ARCH_MEDIATEK) +\u003d mt8186-corsola-kingler.dtb\n-dtb-$(CONFIG_ARCH_MEDIATEK) +\u003d mt8186-corsola-krabby.dtb\n+# dtb-$(CONFIG_ARCH_MEDIATEK) +\u003d mt8186-corsola-krabby.dtb",
+      "parentUuid": "9787776c_554d03ae",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "f564e3933cbffdd5f7b54bc4e3b8531bcdd0fcc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
