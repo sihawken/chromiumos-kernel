@@ -11,7 +11,25 @@
 #define BTMTK_WMT_REG_READ 0x2
 
 #define MT7921_PINMUX_0 0x70005050
+
+/* Bit 27:24, GPIO6 set to function 1
+ * Bit 31:28, GPIO7 set to function 1
+ */
+#define MT7921_PINMUX_0_SETTING 0x11000000
+
 #define MT7921_PINMUX_1 0x70005054
+
+/* Bit 7:4,   GPIO9  set to function 1
+ * Bit 11:8,  GPIO10 set to function 2
+ * Bit 15:12, GPIO11 set to function 1
+ */
+#define MT7921_PINMUX_1_SETTING 0x00000121
+
+#define MT7921_BT_SUBSYS_RST 0x70002610
+
+/* Bit 8, enable trigger by GPIO
+ */
+#define MT7921_BT_SUBSYS_RST_SETTING 0x00000080
 
 enum {
 	BTMTK_WMT_PATCH_DWNLD = 0x1,
