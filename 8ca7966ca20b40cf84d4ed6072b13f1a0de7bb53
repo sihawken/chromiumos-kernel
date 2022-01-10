@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ef46c92_330fc9d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-01-10T14:31:36Z",
+      "side": 1,
+      "message": "Should be based on CL:3373965 (\"FROMGIT: arm64: dts: qcom: sc7180: Base dynamic CPU power coefficients in reality\")",
+      "revId": "8ca7966ca20b40cf84d4ed6072b13f1a0de7bb53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
