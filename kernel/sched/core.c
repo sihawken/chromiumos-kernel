@@ -179,7 +179,7 @@ static void sched_core_flush(int cpu)
 	rq->core->core_task_seq++;
 }
 
-static void sched_core_enqueue(struct rq *rq, struct task_struct *p)
+void sched_core_enqueue(struct rq *rq, struct task_struct *p)
 {
 	struct rb_node *parent, **node;
 	struct task_struct *node_task;
@@ -187,6 +187,9 @@ static void sched_core_enqueue(struct rq *rq, struct task_struct *p)
 	rq->core->core_task_seq++;
 
 	if (!p->core_cookie)
+		return;
+
+	if (sched_core_enqueued(p))
 		return;
 
 	node = &rq->core_tree.rb_node;
@@ -206,7 +209,7 @@ static void sched_core_enqueue(struct rq *rq, struct task_struct *p)
 	rb_insert_color(&p->core_node, &rq->core_tree);
 }
 
-static void sched_core_dequeue(struct rq *rq, struct task_struct *p)
+void sched_core_dequeue(struct rq *rq, struct task_struct *p)
 {
 	rq->core->core_task_seq++;
 
@@ -4933,6 +4936,21 @@ pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
 				p = sched_core_find(rq_i, cookie);
 			if (!p)
 				p = idle_sched_class.pick_task(rq_i);
+		}
+
+		/*
+		 * Currently running process might not be in the runqueue if fair class.
+		 * If it is of the same cookie as cookie_pick and has more priority,
+		 * then select it.
+		 */
+		if (rq_i != this_rq() && !is_task_rq_idle(rq_i->curr) &&
+				rq_i->curr->core_cookie == cookie) {
+
+			/* If sched_core_find() returned idle, current wins. */
+			if (is_task_rq_idle(p) || prio_less(p, rq_i->curr, fi_before)) {
+				p = rq_i->curr;
+			}
+
 		}
 
 		rq_i->core_pick = p;
