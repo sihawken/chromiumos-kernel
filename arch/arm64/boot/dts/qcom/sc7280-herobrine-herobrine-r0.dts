@@ -119,6 +119,7 @@
 		pinctrl-0 = <&en_pp3300_dx_edp>;
 
 		vin-supply = <&pp3300_z1>;
+		regulator-always-on;
 	};
 
 	pp3300_fp:
@@ -313,6 +314,44 @@
 	};
 
 	/* BOARD-SPECIFIC TOP LEVEL NODES */
+
+	backlight: backlight {
+		compatible = "pwm-backlight";
+
+		/* The panels don't seem to like anything below ~ 5% */
+		brightness-levels = <
+			196 256 324 400 484 576 676 784 900 1024 1156 1296
+			1444 1600 1764 1936 2116 2304 2500 2704 2916 3136
+			3364 3600 3844 4096
+		>;
+		num-interpolated-steps = <64>;
+		default-brightness-level = <951>;
+
+		pwms = <&cros_ec_pwm 1>;
+		enable-gpios = <&pm8350c_gpios 4 GPIO_ACTIVE_HIGH>; // TODO: also used by msm_edp
+		power-supply = <&ppvar_sys>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ap_bl_en>;
+	};
+
+	panel {
+		compatible = "boe,nv133fhm-n62";
+		power-supply = <&pp3300_edp>;
+		backlight = <&backlight>;
+
+		no-hpd;
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			port@0 {
+				reg = <0>;
+				edp_panel_in: endpoint {
+					remote-endpoint = <&edp_out>;
+				};
+			};
+		};
+	};
 
 	gpio_keys: gpio-keys {
 		compatible = "gpio-keys";
@@ -633,6 +672,34 @@ ap_ts_pen: &i2c13 {
 		hid-descr-addr = <0x0001>;
 
 		vdd-supply = <&pp3300_ts>;
+	};
+};
+
+&edp_phy {
+	status = "okay";
+};
+
+&mdp {
+	status = "okay";
+};
+
+&mdss {
+	status = "okay";
+};
+
+&msm_edp {
+	status = "okay";
+	data-lanes = <0 1>;
+	no-hpd;
+
+	/* TODO: some of this should move to sc7280.dtsi */
+	ports {
+		port@1 {
+			reg = <1>;
+			edp_out: endpoint {
+				remote-endpoint = <&edp_panel_in>;
+			};
+		};
 	};
 };
 
