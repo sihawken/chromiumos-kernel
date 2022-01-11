@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "314931c3_3b4c2919",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-11T17:23:55Z",
+      "side": 1,
+      "message": "Seems OK. I\u0027m definitely still not the most comfortable with reviewing scheduler changes in general, but this does appear to be a fairly self-contained patch.\n\nGiven that the \"Conflicts\" here are because we have FROMLIST stuff, IMO a better solution would be to revert / re-reland the FROMLIST patches with cleaner versions to avoid more merge conflicts going forward...",
+      "revId": "3393f74878eda123ccddc1a44c7dd11de2bd7896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
