@@ -1483,6 +1483,7 @@ void msm_dp_irq_postinstall(struct msm_dp *dp_display)
 	dp_hpd_event_setup(dp);
 
 	if (of_property_read_bool(dp->pdev->dev.of_node, "no-hpd")) {
+		dp_display_host_init(dp);
 		enable_irq(dp->irq);
 		dp_hpd_connect(dp->usbpd, true);
 	} else {
