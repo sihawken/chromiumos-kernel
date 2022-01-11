@@ -16,6 +16,23 @@
       "message": "Mark, are we missing another patch maybe?\n\n[1m/build/asurada/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.170-r2877/work/chromeos-kernel-5_4-5.4.170/drivers/bluetooth/btusb.c:3749:3: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mimplicit declaration of function \u0027hci_set_aosp_capable\u0027 [-Werror,-Wimplicit-function-declaration]\u001b[0m\n                hci_set_aosp_capable(hdev);\n\u001b[0;1;32m                ^\n\u001b[0m1 error generated.\nmake[3]: *** [/build/asurada/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.170-r2877/work/chromeos-kernel-5_4-5.4.170/scripts/Makefile.build:261: drivers/bluetooth/btusb.o] Error 1\n",
       "revId": "91edf8e73093f643dc254dc9500fae7fb2afa786",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9530c9fd_e9ea0d39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-01-11T01:00:45Z",
+      "side": 1,
+      "message": "I happened to cherry-pick Mark-YW\u0027s upstream patch back to chrome os kernel 5.4 last night -- https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3377444\n\nAnd yes, Michael is correct. There are a number of dependencies before this patch can land: to revert the old enablement patch, to cherry-pick the AOSP functionality patches, and then to land this one.\n\nHi Mark-YW, thanks for cherry-picking this patch! If you do not mind, could we abandon this one? In this way, I am able to land all the patches in a batch in the desired order. Thanks!",
+      "revId": "91edf8e73093f643dc254dc9500fae7fb2afa786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
