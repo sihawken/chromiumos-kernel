@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f21046c8_9c72a8da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2022-01-11T11:03:12Z",
+      "side": 1,
+      "message": "Deepak,\n\nFor the patches to merge can your switch your -1 to +1.\n\nThanks.",
+      "revId": "b6cacaebdcb01e6bc15f8095217f5e20ed59f8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
