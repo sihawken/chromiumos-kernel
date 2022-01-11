@@ -52,6 +52,24 @@
       "parentUuid": "17bb5adb_59a43b09",
       "revId": "3a8c3419d30be6bf58c5bae33c320914af2fdcc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "326e14b3_d860a953",
+        "filename": "drivers/net/wireless/mediatek/mt76/mt7921/sdio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2022-01-11T15:32:58Z",
+      "side": 1,
+      "message": "Sorry for the delayed response.\n\nThe event which causes the crash is\n    case MCU_EVENT_SCAN_DONE:",
+      "parentUuid": "bcf1ada3_968efe12",
+      "revId": "3a8c3419d30be6bf58c5bae33c320914af2fdcc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
