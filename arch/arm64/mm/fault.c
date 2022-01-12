@@ -44,6 +44,14 @@
 
 #include <trace/hooks/fault.h>
 
+
+void __add_stat(struct file* file,
+				unsigned int type,
+				int bytes,
+				uint64_t ticks);
+#define ARC_TRACE_PG_FAULT 3
+
+
 struct fault_info {
 	int	(*fn)(unsigned long far, unsigned int esr,
 		      struct pt_regs *regs);
@@ -578,7 +586,7 @@ static int __kprobes do_page_fault(unsigned long far, unsigned int esr,
 
 	perf_sw_event(PERF_COUNT_SW_PAGE_FAULTS, 1, regs, addr);
 
-	/*
+	/*do_user_addr_fault
 	 * let's try a speculative page fault without grabbing the
 	 * mmap_sem.
 	 */
@@ -612,7 +620,17 @@ retry:
 
 	if (!vma || !can_reuse_spf_vma(vma, addr))
 		vma = find_vma(mm, addr);
+
+	{ uint64_t start = ktime_get_ns();
+
+		
 	fault = __do_page_fault(vma, addr, mm_flags, vm_flags, regs);
+        
+	if (vma)
+		__add_stat(vma->vm_file, ARC_TRACE_PG_FAULT, 4096 /* page_size */, ktime_get_ns() - start);
+	else
+		__add_stat(0 , ARC_TRACE_PG_FAULT, 4096 /* page_size */, ktime_get_ns() - start);
+	}
 
 	/* Quick path to respond to signals */
 	if (fault_signal_pending(fault, regs)) {

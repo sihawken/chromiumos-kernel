@@ -2861,6 +2861,8 @@ static int do_new_mount(struct path *path, const char *fstype, int sb_flags,
 	struct file_system_type *type;
 	struct fs_context *fc;
 	const char *subtype = NULL;
+	const char* raw_path = NULL;
+	char buffer[256] = {0};
 	int err = 0;
 
 	if (!fstype)
@@ -2880,7 +2882,11 @@ static int do_new_mount(struct path *path, const char *fstype, int sb_flags,
 			}
 		}
 	}
-
+	
+	
+        raw_path = dentry_path_raw(path->dentry, buffer, sizeof(buffer));
+	printk("#### MOUNT %s %s %s %s\n", raw_path ? raw_path : "no_path", fstype, name, subtype ? subtype : "no_subtype");
+		
 	fc = fs_context_for_mount(type, sb_flags);
 	put_filesystem(type);
 	if (IS_ERR(fc))

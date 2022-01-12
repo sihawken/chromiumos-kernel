@@ -29,6 +29,13 @@
  * deactivate the pages and clear PG_Referenced.
  */
 
+void __add_stat(struct file* file,
+				unsigned int type,
+				int bytes,
+				uint64_t ticks);
+#define ARC_TRACE_ADVISE 5
+
+
 int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
 {
 	struct inode *inode;
@@ -180,10 +187,20 @@ EXPORT_SYMBOL(generic_fadvise);
 
 int vfs_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
 {
-	if (file->f_op->fadvise)
-		return file->f_op->fadvise(file, offset, len, advice);
+	int ret;
+	uint64_t start = ktime_get_ns();
 
-	return generic_fadvise(file, offset, len, advice);
+
+	if (file->f_op->fadvise)
+		ret = file->f_op->fadvise(file, offset, len, advice);
+	else 
+	    ret = generic_fadvise(file, offset, len, advice);
+
+	if (!ret && (advice == POSIX_FADV_WILLNEED)) {
+		__add_stat(file, ARC_TRACE_ADVISE, len, ktime_get_ns() - start);
+	}
+
+	return ret;
 }
 EXPORT_SYMBOL(vfs_fadvise);
 
