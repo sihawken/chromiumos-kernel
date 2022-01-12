@@ -16,6 +16,23 @@
       "message": "With crosvm now supporting GET/SET_PARAMS_EXT, we can switch the guest kernel to these commands and let it select the memory type it wants for both queues. PTAL!",
       "revId": "aeebf8dfb888784855da3db457caca06ee117d11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ebf6904_213bce4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-01-12T09:37:25Z",
+      "side": 1,
+      "message": "Oops, turns out we need to merge crrev/c/3382501 (and wait for another crosvm uprev) before merging this CL.",
+      "revId": "aeebf8dfb888784855da3db457caca06ee117d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
