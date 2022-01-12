@@ -18,6 +18,23 @@
 	};
 };
 
+&i2c1 {
+	touchscreen@10 {
+                compatible = "hid-over-i2c";
+                reg = <0x10>;
+                interrupt-parent = <&pio>;
+                interrupts = <12 IRQ_TYPE_LEVEL_LOW>;
+
+                pinctrl-names = "default";
+                pinctrl-0 = <&touchscreen_pins>;
+
+                post-power-on-delay-ms = <10>;
+                hid-descr-addr = <0x0001>;
+
+                vdd-supply = <&pp3300_s3>;
+        };
+};
+
 &i2c2 {
 	trackpad@2c {
 		compatible = "hid-over-i2c";
