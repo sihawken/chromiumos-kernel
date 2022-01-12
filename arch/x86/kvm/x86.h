@@ -6,8 +6,9 @@
 #include <asm/pvclock.h>
 #include "kvm_cache_regs.h"
 
-#define KVM_DEFAULT_PLE_GAP		128
-#define KVM_VMX_DEFAULT_PLE_WINDOW	4096
+// Disabling pause loop exiting to avoid PAUSE_INSTRUCTION performance overheads
+#define KVM_DEFAULT_PLE_GAP		0
+#define KVM_VMX_DEFAULT_PLE_WINDOW	0
 #define KVM_DEFAULT_PLE_WINDOW_GROW	2
 #define KVM_DEFAULT_PLE_WINDOW_SHRINK	0
 #define KVM_VMX_DEFAULT_PLE_WINDOW_MAX	UINT_MAX
