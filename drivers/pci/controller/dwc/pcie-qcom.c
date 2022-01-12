@@ -1643,6 +1643,8 @@ static int qcom_pcie_send_pme_turnoff_msg(struct qcom_pcie *pcie)
 
 static void qcom_pcie_host_disable(struct qcom_pcie *pcie)
 {
+	struct qcom_pcie_resources_2_7_0 *res = &pcie->res.v2_7_0;
+
 	/* Assert the reset of endpoint */
 	qcom_ep_reset_assert(pcie);
 
@@ -1650,6 +1652,8 @@ static void qcom_pcie_host_disable(struct qcom_pcie *pcie)
 	phy_power_off(pcie->phy);
 
 	writel(1, pcie->parf + PCIE20_PARF_PHY_CTRL);
+
+	clk_disable_unprepare(res->ref_clk_src);
 
 	pcie->ops->post_deinit(pcie);
 
@@ -1743,6 +1747,7 @@ static struct platform_driver qcom_pcie_driver = {
 		.name = "qcom-pcie",
 		.pm = &qcom_pcie_pm_ops,
 		.suppress_bind_attrs = true,
+		.pm = &qcom_pcie_pm_ops,
 		.of_match_table = qcom_pcie_match,
 	},
 };
