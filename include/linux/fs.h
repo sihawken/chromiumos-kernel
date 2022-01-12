@@ -1855,6 +1855,7 @@ struct iov_iter;
 
 struct file_operations {
 	struct module *owner;
+	const char* hint_name;
 	loff_t (*llseek) (struct file *, loff_t, int);
 	ssize_t (*read) (struct file *, char __user *, size_t, loff_t *);
 	ssize_t (*write) (struct file *, const char __user *, size_t, loff_t *);

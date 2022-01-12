@@ -4504,7 +4504,7 @@ static int tracing_release(struct inode *inode, struct file *file)
 	return 0;
 }
 
-static int tracing_release_generic_tr(struct inode *inode, struct file *file)
+int tracing_release_generic_tr(struct inode *inode, struct file *file)
 {
 	struct trace_array *tr = inode->i_private;
 
@@ -8946,6 +8946,10 @@ static __init void create_trace_instances(struct dentry *d_tracer)
 	mutex_unlock(&event_mutex);
 }
 
+extern const struct file_operations rb_arc_on_fops;
+extern const struct file_operations rb_arc_read_fops;
+
+
 static void
 init_tracer_tracefs(struct trace_array *tr, struct dentry *d_tracer)
 {
@@ -9004,6 +9008,11 @@ init_tracer_tracefs(struct trace_array *tr, struct dentry *d_tracer)
 
 	trace_create_file("buffer_percent", 0444, d_tracer,
 			tr, &buffer_percent_fops);
+
+	trace_create_file("tracing_arc_on", 0644, d_tracer,
+			  tr, &rb_arc_on_fops);
+	trace_create_file("tracing_arc_read", 0444, d_tracer,
+			  tr, &rb_arc_read_fops);
 
 	create_trace_options_dir(tr);
 

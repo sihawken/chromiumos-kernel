@@ -2325,6 +2325,7 @@ static long fuse_dev_ioctl(struct file *file, unsigned int cmd,
 
 const struct file_operations fuse_dev_operations = {
 	.owner		= THIS_MODULE,
+	.hint_name = "fuse_dev_operations",
 	.open		= fuse_dev_open,
 	.llseek		= no_llseek,
 	.read_iter	= fuse_dev_read,

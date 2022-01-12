@@ -229,18 +229,21 @@ out:
 }
 
 static const struct file_operations fuse_ctl_abort_ops = {
+	.hint_name = "fuse_ctl_abort_ops",
 	.open = nonseekable_open,
 	.write = fuse_conn_abort_write,
 	.llseek = no_llseek,
 };
 
 static const struct file_operations fuse_ctl_waiting_ops = {
+	.hint_name = "fuse_ctl_waiting_ops",
 	.open = nonseekable_open,
 	.read = fuse_conn_waiting_read,
 	.llseek = no_llseek,
 };
 
 static const struct file_operations fuse_conn_max_background_ops = {
+	.hint_name = "fuse_conn_max_background_ops",
 	.open = nonseekable_open,
 	.read = fuse_conn_max_background_read,
 	.write = fuse_conn_max_background_write,
@@ -248,6 +251,7 @@ static const struct file_operations fuse_conn_max_background_ops = {
 };
 
 static const struct file_operations fuse_conn_congestion_threshold_ops = {
+	.hint_name = "fuse_conn_congestion_threshold_ops",
 	.open = nonseekable_open,
 	.read = fuse_conn_congestion_threshold_read,
 	.write = fuse_conn_congestion_threshold_write,
@@ -255,6 +259,7 @@ static const struct file_operations fuse_conn_congestion_threshold_ops = {
 };
 
 static const struct file_operations fuse_conn_file_system_ops = {
+	.hint_name = "fuse_conn_file_system_ops",
 	.open = nonseekable_open,
 	.read = fuse_conn_file_system_read,
 	.llseek = no_llseek,

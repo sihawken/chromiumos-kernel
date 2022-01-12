@@ -1195,12 +1195,22 @@ struct file *file_open_root(struct dentry *dentry, struct vfsmount *mnt,
 }
 EXPORT_SYMBOL(file_open_root);
 
+#define ARC_TRACE_OPEN 4
+void __add_stat(struct file* file,
+				unsigned int type,
+				int bytes,
+				uint64_t ticks);
+
+#define TRACE_START() uint64_t start = ktime_get_ns();
+#define TRACE_END(_file) __add_stat(_file, ARC_TRACE_OPEN, 0, ktime_get_ns() - start);
+
 static long do_sys_openat2(int dfd, const char __user *filename,
 			   struct open_how *how)
 {
 	struct open_flags op;
 	int fd = build_open_flags(how, &op);
 	struct filename *tmp;
+	TRACE_START()
 
 	if (fd)
 		return fd;
@@ -1219,6 +1229,7 @@ static long do_sys_openat2(int dfd, const char __user *filename,
 			fsnotify_open(f);
 			fd_install(fd, f);
 			trace_do_sys_open(tmp->name, how->flags, how->mode);
+			TRACE_END(f)
 		}
 	}
 	putname(tmp);

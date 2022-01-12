@@ -1154,6 +1154,12 @@ bool fault_in_kernel_space(unsigned long address)
 	return address >= TASK_SIZE_MAX;
 }
 
+void __add_stat(struct file* file,
+				unsigned int type,
+				int bytes,
+				uint64_t ticks);
+#define ARC_TRACE_PG_FAULT 3
+
 /*
  * Called for all faults where 'address' is part of the kernel address
  * space.  Might get called for faults that originate from *code* that
@@ -1393,7 +1399,12 @@ good_area:
 	 * userland). The return to userland is identified whenever
 	 * FAULT_FLAG_USER|FAULT_FLAG_KILLABLE are both set in flags.
 	 */
+
+	{ uint64_t start = ktime_get_ns();
+
 	fault = handle_mm_fault(vma, address, flags, regs);
+
+	__add_stat(vma->vm_file, ARC_TRACE_PG_FAULT, 4096 /* page_size */, ktime_get_ns() - start);}
 
 	/* Quick path to respond to signals */
 	if (fault_signal_pending(fault, regs)) {
