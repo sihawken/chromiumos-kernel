@@ -478,6 +478,8 @@ void vpu_mem_exit(void)
 	list_sort(NULL, &vpu_drv->vi, vpu_iova_cmp);
 	list_for_each_safe(ptr, tmp, &vpu_drv->vi) {
 		i = list_entry(ptr, struct vpu_iova, list);
+		if (i == NULL)
+			continue;
 		t = i->time;
 		nsec = do_div(t, 1000000000);
 		pr_info(
@@ -521,11 +523,13 @@ dma_addr_t vpu_iova_alloc(struct platform_device *pdev,
 	if (i->bin == VPU_MEM_ALLOC) {
 		ret = vpu_mem_alloc(pdev, i, iova);
 		iova = i->m.pa;
+		i->iova = iova;
 	/* map from vpu firmware loaded at bootloader */
 	} else if (i->size) {
 		iova = vpu_map_to_iova(pdev,
 			(void *)(base + i->bin), i->size, iova,
 			&i->sgt);
+		i->iova = iova;
 	} else {
 		dev_info(&pdev->dev,
 			"%s: unknown setting (%x, %x, %x)\n",

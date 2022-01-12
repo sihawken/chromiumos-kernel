@@ -777,7 +777,7 @@ void *read_img(struct vpu_device *vpu_device)
 
 int vpu_lk(struct vpu_device *vpu_device, struct platform_device *pdev)
 {
-	int i, ret = 0, num;
+	int i, ret = 0, num = 0;
 	int *overlap = NULL;
 	u32 *pIramNum;
 	u64 mblock, head_dst, iram_off = 0, offset = 0, pre_dst = 0;
@@ -935,6 +935,8 @@ int vpu_lk(struct vpu_device *vpu_device, struct platform_device *pdev)
 			LOG_CRI("preload overlap\n");
 	}
 exit:
+	for (i = 0 ; i < num ; i++)
+		release_firmware(vpu_drv->fw[i]);
 	if (img)
 		kfree(img);
 	if (overlap)
