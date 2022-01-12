@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66812830_2985dcaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-01-12T08:13:13Z",
+      "side": 1,
+      "message": "With crosvm now supporting GET/SET_PARAMS_EXT, we can switch the guest kernel to these commands and let it select the memory type it wants for both queues. PTAL!",
+      "revId": "aeebf8dfb888784855da3db457caca06ee117d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
