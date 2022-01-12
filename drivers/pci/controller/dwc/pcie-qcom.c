@@ -1735,6 +1735,8 @@ static void qcom_pcie_host_disable(struct qcom_pcie *pcie)
 
 	writel(1, pcie->parf + PCIE20_PARF_PHY_CTRL);
 
+	clk_disable_unprepare(res->ref_clk_src);
+
 	/* Disable pipe clock */
 	pcie->ops->post_deinit(pcie);
 
@@ -1833,6 +1835,7 @@ static struct platform_driver qcom_pcie_driver = {
 	.driver = {
 		.name = "qcom-pcie",
 		.suppress_bind_attrs = true,
+		.pm = &qcom_pcie_pm_ops,
 		.of_match_table = qcom_pcie_match,
 	},
 };
