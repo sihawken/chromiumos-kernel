@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "017f7cc5_f24d8127",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500840
+      },
+      "writtenOn": "2022-01-13T11:30:02Z",
+      "side": 1,
+      "message": "Instead of reverting these can we please test once with this CL(https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3385386) which might be the real culprit",
+      "revId": "3b2dd06ccb569ae3a2a3368ee1369192297eeea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
