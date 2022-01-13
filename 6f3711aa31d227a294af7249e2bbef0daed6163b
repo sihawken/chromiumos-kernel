@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "693cfb5d_2261787a",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-13T11:38:20Z",
+      "side": 1,
+      "message": "If cci devfreq is not ready, it shouldn\u0027t set frequency. So do you mean that the default cci freq is high before cci devfreq is ready?",
+      "range": {
+        "startLine": 259,
+        "startChar": 6,
+        "endLine": 259,
+        "endChar": 66
+      },
+      "revId": "6f3711aa31d227a294af7249e2bbef0daed6163b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd4014bf_15846f44",
         "filename": "drivers/cpufreq/mediatek-cpufreq.c",
         "patchSetId": 1
