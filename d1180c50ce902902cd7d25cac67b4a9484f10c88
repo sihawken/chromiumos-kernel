@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "636f036b_c2f2a6c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-14T22:34:52Z",
+      "side": 1,
+      "message": "7-patch cleanup series described by `git log --oneline 342e5f9fc73f^..342e5f9fc73f \u0026\u0026 git show 342e5f9fc73f`, AKA:\n\n```\n    This series contains a somewhat unrelated set of changes, some\n    inspired by some recent work posted for back-port.  For the most\n    part they\u0027re meant to improve the code without changing it\u0027s\n    functionality.  Each basically stands on its own.\n```\n\nTaking these keeps us close to upstream and makes it easier to pick future patches, which we\u0027re likely to do.",
+      "revId": "d1180c50ce902902cd7d25cac67b4a9484f10c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
