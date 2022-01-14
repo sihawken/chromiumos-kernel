@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c345154b_7747e1b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2022-01-14T02:45:32Z",
+      "side": 1,
+      "message": "Please add CHROMIUM:",
+      "revId": "1382a83a8d7b4ecca7cbd5b6a927919845fa4693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2546330e_86a3e119",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2022-01-14T02:45:32Z",
+      "side": 1,
+      "message": "Please add b:214465829 too",
+      "revId": "1382a83a8d7b4ecca7cbd5b6a927919845fa4693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
