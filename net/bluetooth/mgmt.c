@@ -3821,6 +3821,12 @@ static const u8 rpa_resolution_uuid[16] = {
 	0xea, 0x11, 0x73, 0xc2, 0x48, 0xa1, 0xc0, 0x15,
 };
 
+#define hci_dev_le_state_simultaneous(hdev) \
+	(test_bit(HCI_QUIRK_VALID_LE_STATES, &hdev->quirks) && \
+		(hdev->le_states[4] & 0x08) &&  /* Central */ \
+		(hdev->le_states[4] & 0x40) &&  /* Peripheral */ \
+		(hdev->le_states[3] & 0x10))    /* Simultaneous */
+
 static int read_exp_features_info(struct sock *sk, struct hci_dev *hdev,
 				  void *data, u16 data_len)
 {
@@ -3842,15 +3848,11 @@ static int read_exp_features_info(struct sock *sk, struct hci_dev *hdev,
 		idx++;
 	}
 #endif
-
-	if (hdev) {
-		if (test_bit(HCI_QUIRK_VALID_LE_STATES, &hdev->quirks) &&
-		    (hdev->le_states[4] & 0x08) &&	/* Central */
-		    (hdev->le_states[4] & 0x40) &&	/* Peripheral */
-		    (hdev->le_states[3] & 0x10))	/* Simultaneous */
-			flags = BIT(0);
-		else
-			flags = 0;
+	if (hdev && hci_dev_le_state_simultaneous(hdev)) {
+		// This is temporary until the kernel is brought up to date
+		// with upstream and has the remaining controller flags
+		// preceding HCI_LE_SIMULTANEOUS_ROLES.
+		flags = BIT(0);
 
 		memcpy(rp->features[idx].uuid, simult_central_periph_uuid, 16);
 		rp->features[idx].flags = cpu_to_le32(flags);
@@ -3968,7 +3970,7 @@ static int set_zero_key_func(struct sock *sk, struct hci_dev *hdev,
 		hci_dev_clear_flag(hdev, HCI_ENABLE_LL_PRIVACY);
 
 		if (changed)
-			exp_ll_privacy_feature_changed(false, hdev, sk);
+			exp_debug_feature_changed(false, sk);
 	}
 
 	hci_sock_set_flag(sk, HCI_MGMT_EXP_FEATURE_EVENTS);
@@ -4018,8 +4020,8 @@ static int set_debug_func(struct sock *sk, struct hci_dev *hdev,
 				MGMT_OP_SET_EXP_FEATURE, 0,
 				&rp, sizeof(rp));
 
-	if (changed)
-		exp_debug_feature_changed(val, sk);
+	if(changed)
+		exp_quality_report_feature_changed(val, sk);
 
 	return err;
 }
