@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee0d414c_84dd1259",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-01-14T02:14:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5788bb96_4f18d24d",
+      "range": {
+        "startLine": 714,
+        "startChar": 11,
+        "endLine": 714,
+        "endChar": 12
+      },
+      "revId": "aeebf8dfb888784855da3db457caca06ee117d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5948efa_8bcd3c7c",
@@ -88,6 +112,30 @@
       "writtenOn": "2022-01-13T12:42:36Z",
       "side": 1,
       "message": "nit: no need because you already said \"future versions\"",
+      "range": {
+        "startLine": 437,
+        "startChar": 46,
+        "endLine": 437,
+        "endChar": 59
+      },
+      "revId": "aeebf8dfb888784855da3db457caca06ee117d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80984e59_5e6fd25b",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-01-14T02:14:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5948efa_8bcd3c7c",
       "range": {
         "startLine": 437,
         "startChar": 46,
