@@ -437,6 +437,15 @@ ap_i2c_tpm: &i2c14 {
 	status = "okay";
 };
 
+&msm_dp {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&dp_hot_plug_det>;
+	data-lanes = <0 1>;
+	vdda-1p2-supply = <&vdd_a_usbssdp_0_1p2>;
+	vdda-0p9-supply = <&vdd_a_usbssdp_0_core>;
+};
+
 /* For nvme; not all herobrine boards have; boards set status = "okay" */
 &pcie1 {
 	pinctrl-names = "default";
