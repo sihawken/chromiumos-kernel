@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53fba21c_d771f18e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-17T11:23:15Z",
+      "side": 1,
+      "message": "The major difference between 8186 and 8183 is inter_clk and sram proc is used for former but not latter. I would suggest to have 2 patches: \n1. mtk-cci support for 8183\n2. Add suport for 8186 (handle inter_clk and sram, voltage tracking)",
+      "revId": "6f3711aa31d227a294af7249e2bbef0daed6163b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "693cfb5d_2261787a",
@@ -152,6 +169,29 @@
         "startChar": 16,
         "endLine": 193,
         "endChar": 17
+      },
+      "revId": "6f3711aa31d227a294af7249e2bbef0daed6163b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c13bef2_917a6042",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-17T11:23:15Z",
+      "side": 1,
+      "message": "8183 doesn\u0027t have inter_clk, so you may need to handle both cases here.",
+      "range": {
+        "startLine": 203,
+        "startChar": 51,
+        "endLine": 203,
+        "endChar": 60
       },
       "revId": "6f3711aa31d227a294af7249e2bbef0daed6163b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
