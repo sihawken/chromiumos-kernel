@@ -86,6 +86,167 @@
       },
       "revId": "6f3711aa31d227a294af7249e2bbef0daed6163b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2f420b_4813c118",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-17T11:11:23Z",
+      "side": 1,
+      "message": "Looks like the cci devfreq can\u0027t be more than intermediate_voltage. So the opps larger than intermediate_voltage will never be used? Any idea why this isn\u0027t happens on mt8183?",
+      "range": {
+        "startLine": 179,
+        "startChar": 25,
+        "endLine": 179,
+        "endChar": 45
+      },
+      "revId": "6f3711aa31d227a294af7249e2bbef0daed6163b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7c835f5_13a85108",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-17T11:11:23Z",
+      "side": 1,
+      "message": "if voltage is not changed, we don\u0027t need to change voltage.",
+      "range": {
+        "startLine": 193,
+        "startChar": 16,
+        "endLine": 193,
+        "endChar": 17
+      },
+      "revId": "6f3711aa31d227a294af7249e2bbef0daed6163b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f50ad1c_fb55f838",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-17T11:11:23Z",
+      "side": 1,
+      "message": "this is read but not used?",
+      "range": {
+        "startLine": 273,
+        "startChar": 1,
+        "endLine": 273,
+        "endChar": 10
+      },
+      "revId": "6f3711aa31d227a294af7249e2bbef0daed6163b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28cf72c3_b33aca27",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-17T11:11:23Z",
+      "side": 1,
+      "message": "return dev_err_probe(...). \n\nSame for below",
+      "range": {
+        "startLine": 322,
+        "startChar": 2,
+        "endLine": 326,
+        "endChar": 13
+      },
+      "revId": "6f3711aa31d227a294af7249e2bbef0daed6163b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e83683_3cc2c089",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-17T11:11:23Z",
+      "side": 1,
+      "message": "mt8183 doesn\u0027t have this clock. Please make sure the driver works on old platform as well.",
+      "range": {
+        "startLine": 330,
+        "startChar": 1,
+        "endLine": 330,
+        "endChar": 56
+      },
+      "revId": "6f3711aa31d227a294af7249e2bbef0daed6163b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6299c9e_b3ad6c00",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-17T11:11:23Z",
+      "side": 1,
+      "message": "IS_ERR_OR_NULL.",
+      "range": {
+        "startLine": 353,
+        "startChar": 36,
+        "endLine": 353,
+        "endChar": 42
+      },
+      "revId": "6f3711aa31d227a294af7249e2bbef0daed6163b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8599a769_4cd3aed8",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-17T11:11:23Z",
+      "side": 1,
+      "message": "just re-use mtk_cci_devfreq_target() instead of creating a similar function",
+      "range": {
+        "startLine": 398,
+        "startChar": 7,
+        "endLine": 398,
+        "endChar": 34
+      },
+      "revId": "6f3711aa31d227a294af7249e2bbef0daed6163b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
