@@ -58,6 +58,6 @@ void mdp_debug_init(struct platform_device *pDevice);
 void mdp_debug_deinit(void);
 struct mdp_func_struct *mdp_get_func(void);
 int32_t mdp_dump_info(uint64_t comp_flag, int log_level);
-
+int mdp_dump_buffer(unsigned char *buffer, unsigned int size, unsigned char *filename);
 
 #endif  /* __MTK_MDP3_DEBUG_H__ */

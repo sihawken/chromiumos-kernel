@@ -10,6 +10,13 @@
 #include "mtk-mdp3-core.h"
 #include "mtk-mdp3-regs.h"
 #include "mtk-mdp3-m2m.h"
+#include "mtk-mdp3-debug.h"
+
+extern void* src_vb_va[IMG_MAX_PLANES];
+extern unsigned int src_dumpSize[IMG_MAX_PLANES];
+
+extern void* dst_vb_va[IMG_MAX_PLANES];
+extern unsigned int dst_dumpSize[IMG_MAX_PLANES];
 
 #define FHD (1920 * 1080)
 
@@ -471,6 +478,7 @@ static void mdp_prepare_buffer(struct img_image_buffer *b,
 {
 	struct v4l2_pix_format_mplane *pix_mp = &frame->format.fmt.pix_mp;
 	unsigned int i;
+	void *start_addr = NULL;
 
 	b->format.colorformat = frame->mdp_fmt->mdp_color;
 	b->format.ycbcr_prof = frame->ycbcr_prof;
@@ -505,6 +513,20 @@ static void mdp_prepare_buffer(struct img_image_buffer *b,
 
 		b->iova[i] = vb2_dma_contig_plane_dma_addr(vb, i) +
 			     vb->planes[i].data_offset;
+		start_addr = vb2_plane_vaddr(vb, i);
+
+		if(frame->format.type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
+			dst_vb_va[i] = vb2_plane_vaddr(vb, i);
+			dst_dumpSize[i] = b->format.plane_fmt[i].size +
+			     vb->planes[i].data_offset;
+			printk("MDP dump dst %d stride %d, size %d, iova %x\n", i, b->format.plane_fmt[i].stride, b->format.plane_fmt[i].size, b->iova[i]);
+		}
+		if(frame->format.type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
+			src_vb_va[i] = vb2_plane_vaddr(vb, i);
+			src_dumpSize[i] = b->format.plane_fmt[i].size +
+			     vb->planes[i].data_offset;
+			printk("MDP dump src %d stride %d, size %d, iova %x\n", i, b->format.plane_fmt[i].stride, b->format.plane_fmt[i].size, b->iova[i]);
+		}
 	}
 	for (; i < MDP_COLOR_GET_PLANE_COUNT(b->format.colorformat); ++i) {
 		u32 stride = mdp_fmt_get_stride_contig(frame->mdp_fmt,
@@ -527,6 +549,19 @@ static void mdp_prepare_buffer(struct img_image_buffer *b,
 							    b->format.colorformat);
 		}
 		b->iova[i] = b->iova[i - 1] + b->format.plane_fmt[i - 1].size;
+		if (i > 0)
+			start_addr += b->format.plane_fmt[i - 1].size;
+
+		if(frame->format.type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
+			dst_vb_va[i] = start_addr;
+			dst_dumpSize[i] = b->format.plane_fmt[i].size;
+			printk("MDP dump dst %d addr %x, stride %d, size %d, iova %x\n", i, (uintptr_t)start_addr, b->format.plane_fmt[i].stride, b->format.plane_fmt[i].size, b->iova[i]);
+		}
+		if(frame->format.type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
+			src_vb_va[i] = start_addr;
+			src_dumpSize[i] = b->format.plane_fmt[i].size;
+			printk("MDP dump src %d addr %x, stride %d, size %d, iova %x\n", i, (uintptr_t)start_addr, b->format.plane_fmt[i].stride, b->format.plane_fmt[i].size, b->iova[i]);
+		}
 	}
 	b->usage = frame->usage;
 }
@@ -602,6 +637,7 @@ void mdp_set_dst_config(struct img_output *out,
 int mdp_frameparam_init(struct mdp_frameparam *param)
 {
 	struct mdp_frame *frame;
+	u32 i;
 
 	if (!param)
 		return -EINVAL;
@@ -631,6 +667,14 @@ int mdp_frameparam_init(struct mdp_frameparam *param)
 	frame->crop.c.height = param->output.format.fmt.pix_mp.height;
 	frame->compose.width = frame->format.fmt.pix_mp.width;
 	frame->compose.height = frame->format.fmt.pix_mp.height;
+
+	for (i = 0; i < IMG_MAX_PLANES; i++) {
+		src_vb_va[i] = NULL;
+		src_dumpSize[i] = 0;
+
+		dst_vb_va[i] = NULL;
+		dst_dumpSize[i] = 0;
+	}
 
 	return 0;
 }

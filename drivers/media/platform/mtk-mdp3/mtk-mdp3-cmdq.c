@@ -13,6 +13,12 @@
 
 #include "mtk-mdp3-debug.h"
 
+extern void* src_vb_va[IMG_MAX_PLANES];
+extern unsigned int src_dumpSize[IMG_MAX_PLANES];
+
+extern void* dst_vb_va[IMG_MAX_PLANES];
+extern unsigned int dst_dumpSize[IMG_MAX_PLANES];
+
 #define MDP_PATH_MAX_COMPS	IMG_MAX_COMPONENTS
 #define BYTE_PER_MB_Y				(4)
 #define BYTE_PER_MB_C				(2)
@@ -722,11 +728,28 @@ static void mdp_auto_release_work(struct work_struct *work)
 	bool finalize;
 	u32 cmdq_user;
 
+	mdp_dump_buffer((unsigned char *)dst_vb_va[0], dst_dumpSize[0], "/lib/firmware/mdp_dst_dump_0.bin");
+	mdp_dump_buffer((unsigned char *)dst_vb_va[1], dst_dumpSize[1], "/lib/firmware/mdp_dst_dump_1.bin");
+	mdp_dump_buffer((unsigned char *)dst_vb_va[2], dst_dumpSize[2], "/lib/firmware/mdp_dst_dump_2.bin");
+
 	cb_param = container_of(work, struct mdp_cmdq_cb_param,
 				auto_release_work);
 	cmdq_user = cb_param->cmdq_user;
 	mdp = cb_param->mdp;
 	finalize = cb_param->finalize;
+
+	if (cb_param->finalize && cb_param->mdp_ctx)
+		mdp_m2m_job_finish(cb_param->mdp_ctx);
+
+	if (cb_param->user_cmdq_cb) {
+		struct cmdq_cb_data user_cb_data;
+
+		user_cb_data.sta = 0;
+		user_cb_data.data = cb_param->user_cb_data;
+		cb_param->user_cmdq_cb(user_cb_data);
+	}
+
+	cmdq_pkt_destroy(cb_param->pkt);
 
 	mdp->stage_flag[cmdq_user] |= MDP_STAGE_RELEASE_START;
 
@@ -782,9 +805,6 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 	else
 		cb_param->finalize = true;
 
-	if (cb_param->finalize && cb_param->mdp_ctx)
-		mdp_m2m_job_finish(cb_param->mdp_ctx);
-
 	mdp->stage_flag[cb_param->cmdq_user] |= MDP_STAGE_M2M_JOB_DONE;
 
 #ifdef MDP_DEBUG
@@ -795,18 +815,8 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 				mdp_dump_info(~0, 1);
 		}
 #endif
-
-	if (cb_param->user_cmdq_cb) {
-		struct cmdq_cb_data user_cb_data;
-
-		user_cb_data.sta = data.sta;
-		user_cb_data.data = cb_param->user_cb_data;
-		cb_param->user_cmdq_cb(user_cb_data);
-	}
-
 	mdp->stage_flag[cb_param->cmdq_user] |= MDP_STAGE_SEND_CB;
 
-	cmdq_pkt_destroy(cb_param->pkt);
 	INIT_WORK(&cb_param->auto_release_work, mdp_auto_release_work);
 	if (!queue_work(mdp->clock_wq, &cb_param->auto_release_work)) {
 		dev_err(dev, "%s:queue_work fail!\n", __func__);
@@ -929,6 +939,10 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 			goto err_clock_off;
 		}
 	}
+
+	mdp_dump_buffer((unsigned char *)src_vb_va[1], src_dumpSize[1], "/lib/firmware/mdp_src_dump_1.bin");
+	mdp_dump_buffer((unsigned char *)src_vb_va[0], src_dumpSize[0], "/lib/firmware/mdp_src_dump_0.bin");
+	mdp_dump_buffer((unsigned char *)src_vb_va[2], src_dumpSize[2], "/lib/firmware/mdp_src_dump_2.bin");
 
 	/* Prepare cmdq callback info */
 	for (i = 0; i < get_pipe_num(scenario); i++) {

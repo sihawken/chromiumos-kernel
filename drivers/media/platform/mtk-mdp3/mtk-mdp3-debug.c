@@ -20,6 +20,13 @@
 #include "mtk-mdp3-core.h"
 #include "mtk-mdp3-debug.h"
 #include "mtk-mdp3-regs.h"
+#include <linux/fs.h>
+
+void* src_vb_va[IMG_MAX_PLANES] = {NULL};
+unsigned int src_dumpSize[IMG_MAX_PLANES] = {0};
+
+void* dst_vb_va[IMG_MAX_PLANES] = {NULL};
+unsigned int dst_dumpSize[IMG_MAX_PLANES] = {0};
 
 struct mdp_module_base_va {
 	void __iomem *MDP_RDMA0_VA;
@@ -968,4 +975,34 @@ void mdp_debug_deinit(void)
 {
 	mdp_deinit_module_base_VA();
 	mdp_unmap_mmsys_VA();
+}
+
+int mdp_dump_buffer(unsigned char *buffer, unsigned int size, unsigned char *filename)
+{
+	struct file *file_path = NULL;
+	mm_segment_t old_fs;
+	long long int u4Begin_size = 0;
+
+	if(buffer == NULL || filename == NULL) {
+		printk("Null pointer check fail\n");
+		return 0;
+	}
+
+	file_path = filp_open(filename, O_RDWR | O_CREAT, 0644);
+	if (IS_ERR(file_path))	{
+		printk("error open file name(%s)\n", filename);
+		return 0;
+	}
+
+	old_fs = get_fs();
+	set_fs(KERNEL_DS);
+	vfs_write(file_path, buffer, size, &u4Begin_size);
+	set_fs(old_fs);
+	filp_close(file_path, NULL);
+
+	printk("MDP dump %x, %s, %x-%x\n", (uintptr_t)buffer, filename, size, u4Begin_size);
+
+	file_path = NULL;
+
+	return 1;
 }
