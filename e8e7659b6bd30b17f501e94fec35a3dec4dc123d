@@ -34,6 +34,24 @@
       "parentUuid": "2822dbfd_8cba6df1",
       "revId": "e8e7659b6bd30b17f501e94fec35a3dec4dc123d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "402bc607_a4180819",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-01-18T23:20:06Z",
+      "side": 1,
+      "message": "Presumably it grows the image size, so it should only be enabled for applicable Intel configurations. That might be pineview or denverton - I don\u0027t know which one is used by ADL.",
+      "parentUuid": "7c636aae_0a9d5e2a",
+      "revId": "e8e7659b6bd30b17f501e94fec35a3dec4dc123d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
