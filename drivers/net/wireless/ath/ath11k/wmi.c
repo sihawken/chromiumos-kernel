@@ -7473,3 +7473,59 @@ int ath11k_wmi_wow_enable(struct ath11k *ar)
 
 	return ath11k_wmi_cmd_send(ar->wmi, skb, WMI_WOW_ENABLE_CMDID);
 }
+
+int ath11k_wmi_pdev_set_tablesar_sar_param(struct ath11k *ar, const u8 *sar_val)
+{
+	struct ath11k_pdev_wmi *wmi = ar->wmi;
+	struct wmi_pdev_set_tablesar_sar_cmd *cmd;
+	struct sk_buff *skb;
+	size_t tlv_len;
+
+	skb = ath11k_wmi_alloc_skb(wmi->wmi_ab, sizeof(*cmd));
+	if (!skb)
+		return -ENOMEM;
+
+	cmd = (struct wmi_pdev_set_tablesar_sar_cmd *)skb->data;
+	/* There are 3 TLVs in wmi_pdev_set_sar_table_cmd */
+	tlv_len = sizeof(*cmd) - TLV_HDR_SIZE * 3 - TABLESAR_SAR_LEN_ALIGNED -
+		  TABLESAR_RSVD1_LEN_ALIGNED;
+	cmd->tlv_header = FIELD_PREP(WMI_TLV_TAG, WMI_TAG_PDEV_SET_TABLESAR_SAR_CMD) |
+			  FIELD_PREP(WMI_TLV_LEN, tlv_len);
+	cmd->pdev_id = ar->pdev->pdev_id;
+	cmd->sar_len = TABLESAR_SAR_LEN;
+	cmd->rsvd_len = TABLESAR_RSVD1_LEN;
+
+	cmd->tlv_sar.header = FIELD_PREP(WMI_TLV_TAG, WMI_TAG_ARRAY_BYTE) |
+			      FIELD_PREP(WMI_TLV_LEN, TABLESAR_SAR_LEN_ALIGNED);
+	memcpy(cmd->sar_tbl, sar_val, TABLESAR_SAR_LEN);
+
+	cmd->tlv_rsvd.header = FIELD_PREP(WMI_TLV_TAG, WMI_TAG_ARRAY_BYTE) |
+			       FIELD_PREP(WMI_TLV_LEN, TABLESAR_RSVD1_LEN_ALIGNED);
+
+	return ath11k_wmi_cmd_send(wmi, skb, WMI_PDEV_SET_TABLESAR_SAR_CMDID);
+}
+
+int ath11k_wmi_pdev_set_tablesar_geo_param(struct ath11k *ar)
+{
+	struct ath11k_pdev_wmi *wmi = ar->wmi;
+	struct wmi_pdev_set_tablesar_geo_cmd *cmd;
+	struct sk_buff *skb;
+	size_t tlv_len;
+
+	skb = ath11k_wmi_alloc_skb(wmi->wmi_ab, sizeof(*cmd));
+	if (!skb)
+		return -ENOMEM;
+
+	cmd = (struct wmi_pdev_set_tablesar_geo_cmd *)skb->data;
+	/* There are 2 TLVs in wmi_pdev_set_geo_table_cmd */
+	tlv_len = sizeof(*cmd) - TLV_HDR_SIZE * 2 - TABLESAR_RSVD2_LEN_ALIGNED;
+	cmd->tlv_header = FIELD_PREP(WMI_TLV_TAG, WMI_TAG_PDEV_SET_TABLESAR_GEO_CMD) |
+			  FIELD_PREP(WMI_TLV_LEN, tlv_len);
+	cmd->pdev_id = ar->pdev->pdev_id;
+	cmd->rsvd_len = TABLESAR_RSVD2_LEN;
+
+	cmd->tlv_rsvd.header = FIELD_PREP(WMI_TLV_TAG, WMI_TAG_ARRAY_BYTE) |
+			       FIELD_PREP(WMI_TLV_LEN, TABLESAR_RSVD2_LEN_ALIGNED);
+
+	return ath11k_wmi_cmd_send(wmi, skb, WMI_PDEV_SET_TABLESAR_GEO_CMDID);
+}
