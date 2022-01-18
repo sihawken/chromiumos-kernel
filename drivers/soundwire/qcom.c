@@ -1414,8 +1414,9 @@ static int qcom_swrm_probe(struct platform_device *pdev)
 	}
 
 	qcom_swrm_init(ctrl);
-	wait_for_completion_timeout(&ctrl->enumeration,
-				    msecs_to_jiffies(TIMEOUT_MS));
+
+	/*wait_for_completion_timeout(&ctrl->enumeration,
+				    msecs_to_jiffies(TIMEOUT_MS));*/
 	ret = qcom_swrm_register_dais(ctrl);
 	if (ret)
 		goto err_master_add;
