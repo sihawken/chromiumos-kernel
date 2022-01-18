@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "715299bb_7bcd269d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-01-18T20:23:10Z",
+      "side": 1,
+      "message": "Thanks. I\u0027m waiting on them for the BSP changes anyway, so I\u0027ll probably wait a little.",
+      "parentUuid": "84b327d8_bcca18af",
+      "revId": "90f40fedabf7d7728e704f9fb37919d38b6531af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b7a19373_f57ebf39",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2022-01-17T07:15:33Z",
       "side": 1,
       "message": "I would probably have written `if (dp-\u003eplugged_cb)`, but that\u0027s just a minor nitpick.",
+      "revId": "90f40fedabf7d7728e704f9fb37919d38b6531af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4241d2d_92d9a3b1",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-01-18T20:23:10Z",
+      "side": 1,
+      "message": "Huh, not sure why I picked this particular form. Looking at other implementations, they actually check both. If I need to submit another revision, I\u0027ll probably change this.",
+      "parentUuid": "b7a19373_f57ebf39",
       "revId": "90f40fedabf7d7728e704f9fb37919d38b6531af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
