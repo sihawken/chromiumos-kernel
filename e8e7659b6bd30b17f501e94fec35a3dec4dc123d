@@ -16,6 +16,24 @@
       "message": "Does this work for Intel and AMD CPUs ?",
       "revId": "e8e7659b6bd30b17f501e94fec35a3dec4dc123d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c636aae_0a9d5e2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2022-01-18T23:10:31Z",
+      "side": 1,
+      "message": "Only for Intel ADL at this point (it is guarded by a cpu feature so it should be disabled on for devices that do not enumerate the feature: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3373769/7/arch/x86/kernel/keylocker.c). Is there a better place to put the config?",
+      "parentUuid": "2822dbfd_8cba6df1",
+      "revId": "e8e7659b6bd30b17f501e94fec35a3dec4dc123d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
