@@ -97,6 +97,56 @@ struct i2c_hid_desc {
 	__le32 reserved;
 } __packed;
 
+<<<<<<< HEAD   (8fa690 FROMGIT: drm/bridge: anx7625: Update audio status while dete)
+=======
+struct i2c_hid_cmd {
+	unsigned int registerIndex;
+	__u8 opcode;
+	unsigned int length;
+	bool wait;
+};
+
+union command {
+	u8 data[0];
+	struct cmd {
+		__le16 reg;
+		__u8 reportTypeID;
+		__u8 opcode;
+		__u8 reportID;
+	} __packed c;
+};
+
+#define I2C_HID_CMD(opcode_) \
+	.opcode = opcode_, .length = 4, \
+	.registerIndex = offsetof(struct i2c_hid_desc, wCommandRegister)
+
+/* fetch HID descriptor */
+static const struct i2c_hid_cmd hid_descr_cmd = { .length = 2 };
+/* fetch report descriptors */
+static const struct i2c_hid_cmd hid_report_descr_cmd = {
+		.registerIndex = offsetof(struct i2c_hid_desc,
+			wReportDescRegister),
+		.opcode = 0x00,
+		.length = 2 };
+/* commands */
+static const struct i2c_hid_cmd hid_reset_cmd =		{ I2C_HID_CMD(0x01),
+							  .wait = true };
+static const struct i2c_hid_cmd hid_get_report_cmd =	{ I2C_HID_CMD(0x02) };
+static const struct i2c_hid_cmd hid_set_report_cmd =	{ I2C_HID_CMD(0x03) };
+static const struct i2c_hid_cmd hid_set_power_cmd =	{ I2C_HID_CMD(0x08) };
+static const struct i2c_hid_cmd hid_no_cmd =		{ .length = 0 };
+
+/*
+ * These definitions are not used here, but are defined by the spec.
+ * Keeping them here for documentation purposes.
+ *
+ * static const struct i2c_hid_cmd hid_get_idle_cmd = { I2C_HID_CMD(0x04) };
+ * static const struct i2c_hid_cmd hid_set_idle_cmd = { I2C_HID_CMD(0x05) };
+ * static const struct i2c_hid_cmd hid_get_protocol_cmd = { I2C_HID_CMD(0x06) };
+ * static const struct i2c_hid_cmd hid_set_protocol_cmd = { I2C_HID_CMD(0x07) };
+ */
+
+>>>>>>> CHANGE (a990b9 FROMLIST: HID: i2c-hid: fix handling numbered reports with I)
 /* The main device structure */
 struct i2c_hid {
 	struct i2c_client	*client;	/* i2c client */
@@ -192,6 +242,7 @@ static int i2c_hid_xfer(struct i2c_hid *ihid,
 		n++;
 	}
 
+<<<<<<< HEAD   (8fa690 FROMGIT: drm/bridge: anx7625: Update audio status while dete)
 	if (recv_len) {
 		msgs[n].addr = client->addr;
 		msgs[n].flags = (client->flags & I2C_M_TEN) |
@@ -199,6 +250,18 @@ static int i2c_hid_xfer(struct i2c_hid *ihid,
 		msgs[n].len = recv_len;
 		msgs[n].buf = recv_buf;
 		n++;
+=======
+	if (length > 2) {
+		cmd->c.opcode = command->opcode;
+		if (reportID < 0x0F) {
+			cmd->c.reportTypeID = reportType << 4 | reportID;
+		} else {
+			cmd->c.reportTypeID = reportType << 4 | 0x0F;
+			cmd->c.reportID = reportID;
+			length++;
+		}
+	}
+>>>>>>> CHANGE (a990b9 FROMLIST: HID: i2c-hid: fix handling numbered reports with I)
 
 		set_bit(I2C_HID_READ_PENDING, &ihid->flags);
 	}
@@ -211,6 +274,55 @@ static int i2c_hid_xfer(struct i2c_hid *ihid,
 	if (ret != n)
 		return ret < 0 ? ret : -EIO;
 
+<<<<<<< HEAD   (8fa690 FROMGIT: drm/bridge: anx7625: Update audio status while dete)
+=======
+	ret = 0;
+
+	if (wait && (ihid->quirks & I2C_HID_QUIRK_NO_IRQ_AFTER_RESET)) {
+		msleep(100);
+	} else if (wait) {
+		i2c_hid_dbg(ihid, "%s: waiting...\n", __func__);
+		if (!wait_event_timeout(ihid->wait,
+				!test_bit(I2C_HID_RESET_PENDING, &ihid->flags),
+				msecs_to_jiffies(5000)))
+			ret = -ENODATA;
+		i2c_hid_dbg(ihid, "%s: finished.\n", __func__);
+	}
+
+	return ret;
+}
+
+static int i2c_hid_command(struct i2c_client *client,
+		const struct i2c_hid_cmd *command,
+		unsigned char *buf_recv, int data_len)
+{
+	return __i2c_hid_command(client, command, 0, 0, NULL, 0,
+				buf_recv, data_len);
+}
+
+static int i2c_hid_get_report(struct i2c_client *client, u8 reportType,
+		u8 reportID, unsigned char *buf_recv, int data_len)
+{
+	struct i2c_hid *ihid = i2c_get_clientdata(client);
+	u8 args[2];
+	int ret;
+	int args_len = 0;
+	u16 readRegister = le16_to_cpu(ihid->hdesc.wDataRegister);
+
+	i2c_hid_dbg(ihid, "%s\n", __func__);
+
+	args[args_len++] = readRegister & 0xFF;
+	args[args_len++] = readRegister >> 8;
+
+	ret = __i2c_hid_command(client, &hid_get_report_cmd, reportID,
+		reportType, args, args_len, buf_recv, data_len);
+	if (ret) {
+		dev_err(&client->dev,
+			"failed to retrieve report from device.\n");
+		return ret;
+	}
+
+>>>>>>> CHANGE (a990b9 FROMLIST: HID: i2c-hid: fix handling numbered reports with I)
 	return 0;
 }
 
@@ -336,9 +448,20 @@ static int i2c_hid_set_or_send_report(struct i2c_hid *ihid,
 	if (data_len > ihid->bufsize)
 		return -EINVAL;
 
+<<<<<<< HEAD   (8fa690 FROMGIT: drm/bridge: anx7625: Update audio status while dete)
 	if (!do_set && le16_to_cpu(ihid->hdesc.wMaxOutputLength) == 0)
+=======
+	size =		2			/* size */ +
+			(reportID ? 1 : 0)	/* reportID */ +
+			data_len		/* buf */;
+	args_len =	2			/* dataRegister */ +
+			size			/* args */;
+
+	if (!use_data && maxOutputLength == 0)
+>>>>>>> CHANGE (a990b9 FROMLIST: HID: i2c-hid: fix handling numbered reports with I)
 		return -ENOSYS;
 
+<<<<<<< HEAD   (8fa690 FROMGIT: drm/bridge: anx7625: Update audio status while dete)
 	if (do_set) {
 		/* Command register goes first */
 		*(__le16 *)ihid->cmdbuf = ihid->hdesc.wCommandRegister;
@@ -355,6 +478,16 @@ static int i2c_hid_set_or_send_report(struct i2c_hid *ihid,
 		put_unaligned_le16(le16_to_cpu(ihid->hdesc.wDataRegister),
 				   ihid->cmdbuf + length);
 		length += sizeof(__le16);
+=======
+	/*
+	 * use the data register for feature reports or if the device does not
+	 * support the output register
+	 */
+	if (use_data) {
+		args[index++] = dataRegister & 0xFF;
+		args[index++] = dataRegister >> 8;
+		hidcmd = &hid_set_report_cmd;
+>>>>>>> CHANGE (a990b9 FROMLIST: HID: i2c-hid: fix handling numbered reports with I)
 	} else {
 		/*
 		 * With simple "send report" all data goes into the output
