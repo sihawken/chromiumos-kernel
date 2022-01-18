@@ -279,9 +279,23 @@ static const struct dmi_system_id rt1019_dev_id[] = {
 	{},
 };
 
+static const struct dmi_system_id rt1019_0_dev_id[] = {
+        {
+                .matches = {
+                        DMI_MATCH(DMI_SYS_VENDOR, "Google"),
+                        DMI_MATCH(DMI_PRODUCT_NAME, "Dewatt"),
+                },
+        },
+	{},
+};
+
 SND_SOC_DAILINK_DEF(rt1019,
 	DAILINK_COMP_ARRAY(COMP_CODEC("i2c-10EC1019:00", "rt1019-aif"),
 			  COMP_CODEC("i2c-10EC1019:01", "rt1019-aif")));
+
+SND_SOC_DAILINK_DEF(rt1019_0,
+        DAILINK_COMP_ARRAY(COMP_CODEC("i2c-10EC1019:00", "rt1019-aif"),
+                          COMP_CODEC("i2c-10EC1019:01", "rt1019-aif")));
 
 SND_SOC_DAILINK_DEF(rt1019_1,
 	DAILINK_COMP_ARRAY(COMP_CODEC("i2c-10EC1019:02", "rt1019-aif"),
@@ -301,6 +315,17 @@ static struct snd_soc_codec_conf rt1019_conf[] = {
 		 .dlc = COMP_CODEC_CONF("i2c-10EC1019:01"),
 		 .name_prefix = "Right",
 	},
+};
+
+static struct snd_soc_codec_conf rt1019_0_conf[] = {
+        {
+                 .dlc = COMP_CODEC_CONF("i2c-10EC1019:01"),
+                 .name_prefix = "Left",
+        },
+        {
+                 .dlc = COMP_CODEC_CONF("i2c-10EC1019:00"),
+                 .name_prefix = "Right",
+        },
 };
 
 static struct snd_soc_codec_conf rt1019_1_conf[] = {
@@ -518,6 +543,12 @@ int acp_sofdsp_dai_links_create(struct snd_soc_card *card)
 				card->codec_conf = rt1019_1_conf;
 				card->num_configs = ARRAY_SIZE(rt1019_1_conf);
 			}
+			if (dmi_check_system(rt1019_0_dev_id)) {
+				links[i].codecs = rt1019_0;
+				links[i].num_codecs = ARRAY_SIZE(rt1019_0);
+				card->codec_conf = rt1019_0_conf;
+				card->num_configs = ARRAY_SIZE(rt1019_0_conf);
+			}
 		}
 		if (drv_data->amp_codec_id == MAX98360A) {
 			links[i].codecs = max98360a;
@@ -619,6 +650,12 @@ int acp_legacy_dai_links_create(struct snd_soc_card *card)
 				links[i].num_codecs = ARRAY_SIZE(rt1019_1);
 				card->codec_conf = rt1019_1_conf;
 				card->num_configs = ARRAY_SIZE(rt1019_1_conf);
+			}
+			if (dmi_check_system(rt1019_0_dev_id)) {
+				links[i].codecs = rt1019_0;
+				links[i].num_codecs = ARRAY_SIZE(rt1019_0);
+				card->codec_conf = rt1019_0_conf;
+				card->num_configs = ARRAY_SIZE(rt1019_0_conf);
 			}
 		}
 		if (drv_data->amp_codec_id == MAX98360A) {
