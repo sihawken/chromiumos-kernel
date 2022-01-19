@@ -34,6 +34,23 @@
       "parentUuid": "b6e2e893_a95f3a4d",
       "revId": "923e6adfb9dbafbbb188e2d617ffa6af2fc8f2cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3300227_98138c4f",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-01-19T17:57:27Z",
+      "side": 1,
+      "message": "why did you change this bit value? that doesn\u0027t seem right, now future cherrypicks will also have to update their value and this kernel will be out of alignment with upstream",
+      "revId": "923e6adfb9dbafbbb188e2d617ffa6af2fc8f2cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
