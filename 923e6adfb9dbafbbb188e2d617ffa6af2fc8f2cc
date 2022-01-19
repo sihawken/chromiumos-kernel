@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e2e893_a95f3a4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2022-01-19T10:18:14Z",
+      "side": 1,
+      "message": "The commit message look weird and only this patch is not enough. Which device are you working on?",
+      "revId": "923e6adfb9dbafbbb188e2d617ffa6af2fc8f2cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
