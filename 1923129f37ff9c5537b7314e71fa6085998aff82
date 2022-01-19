@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b20d6f7_fdda2154",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1526607
+      },
+      "writtenOn": "2022-01-19T21:40:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f8f9780_f9fe352c",
+      "revId": "1923129f37ff9c5537b7314e71fa6085998aff82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4375c922_df6ba78f",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-01-14T22:54:49Z",
       "side": 1,
       "message": "Can this be in hci_core.h just like the original patch? https://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/commit/?id\u003d4fc9857ab8c6cfe2152df3288c8cf3300b929f1a",
+      "revId": "1923129f37ff9c5537b7314e71fa6085998aff82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f58183_b5c3a1df",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3824,
+      "author": {
+        "id": 1526607
+      },
+      "writtenOn": "2022-01-19T21:40:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4375c922_df6ba78f",
       "revId": "1923129f37ff9c5537b7314e71fa6085998aff82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "921c4f71_922e2cd0",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3973,
+      "author": {
+        "id": 1526607
+      },
+      "writtenOn": "2022-01-19T21:40:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2bcea06_3f9286b6",
+      "revId": "1923129f37ff9c5537b7314e71fa6085998aff82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58516025_6fd70962",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-01-14T22:54:49Z",
       "side": 1,
       "message": "can we leave this unchanged?",
+      "revId": "1923129f37ff9c5537b7314e71fa6085998aff82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51d5de6_d893a315",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4024,
+      "author": {
+        "id": 1526607
+      },
+      "writtenOn": "2022-01-19T21:40:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58516025_6fd70962",
       "revId": "1923129f37ff9c5537b7314e71fa6085998aff82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
