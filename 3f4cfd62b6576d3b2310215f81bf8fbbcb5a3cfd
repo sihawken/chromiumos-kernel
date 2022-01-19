@@ -22,6 +22,30 @@
       },
       "revId": "3f4cfd62b6576d3b2310215f81bf8fbbcb5a3cfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00842106_3e98d6b1",
+        "filename": "drivers/crypto/ccp/tee-dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2022-01-19T19:02:03Z",
+      "side": 1,
+      "message": "yeah, it\u0027s UPSTREAM patch so didn\u0027t do any local changes. However, I will pass on the review comments. Thanks.",
+      "parentUuid": "75846526_27e32a9b",
+      "range": {
+        "startLine": 330,
+        "startChar": 1,
+        "endLine": 330,
+        "endChar": 28
+      },
+      "revId": "3f4cfd62b6576d3b2310215f81bf8fbbcb5a3cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
