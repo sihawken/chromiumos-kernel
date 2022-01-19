@@ -198,6 +198,9 @@
 		pinctrl-0 = <&wf_cam_en>;
 
 		vin-supply = <&pp3300_z1>;
+
+		regulator-boot-on;
+		regulator-always-on;
 	};
 
 	pp2850_wf_cam: pp2850-wf-cam-regulator {
@@ -354,7 +357,28 @@
 			max-brightness = <1023>;
 		};
 	};
+
+	uf_cam_i2c: uf-cam-i2c {
+		compatible = "i2c-gpio";
+		gpios = <&tlmm 69 GPIO_ACTIVE_HIGH>, /* sda */
+			<&tlmm 70 GPIO_ACTIVE_HIGH>; /* scl */
+		#address-cells = <1>;
+		#size-cells = <0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&uf_cam_sda_gpio>, <&uf_cam_scl_gpio>;
+	};
+
+	wf_cam_i2c: wf-cam-i2c {
+		compatible = "i2c-gpio";
+		gpios = <&tlmm 73 GPIO_ACTIVE_HIGH>, /* sda */
+			<&tlmm 74 GPIO_ACTIVE_HIGH>; /* scl */
+		#address-cells = <1>;
+		#size-cells = <0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&wf_cam_sda_gpio>, <&wf_cam_scl_gpio>;
+	};
 };
+
 
 /*
  * BOARD-LOCAL NAMES FOR REGULATORS THAT CONNECT TO QCARD
@@ -976,5 +1000,37 @@ ap_ec_spi: &spi10 {
 		/* Has external pulldown */
 		bias-disable;
 		drive-strength = <2>;
+	};
+
+	uf_cam_sda_gpio: uf-cam-sda-gpio {
+		pins = "gpio69";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+		output-low;
+	};
+
+	uf_cam_scl_gpio: uf-cam-scl-gpio {
+		pins = "gpio70";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+		output-low;
+	};
+
+	wf_cam_sda_gpio: wf-cam-sda-gpio {
+		pins = "gpio73";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+		output-low;
+	};
+
+	wf_cam_scl_gpio: wf-cam-scl-gpio {
+		pins = "gpio74";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+		output-low;
 	};
 };
