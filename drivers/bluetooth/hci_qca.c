@@ -219,6 +219,7 @@ struct qca_serdev {
 	struct hci_uart	 serdev_hu;
 	struct gpio_desc *bt_en;
 	struct gpio_desc *sw_ctrl;
+	struct gpio_desc *wl_en;
 	struct clk	 *susclk;
 	enum qca_btsoc_type btsoc_type;
 	struct qca_power *bt_power;
@@ -1597,6 +1598,7 @@ static int qca_regulator_init(struct hci_uart *hu)
 	struct qca_serdev *qcadev;
 	int ret;
 	bool sw_ctrl_state;
+	int wl_en_state = 0;
 
 	/* Check for vregs status, may be hci down has turned
 	 * off the voltage regulator.
@@ -1624,10 +1626,16 @@ static int qca_regulator_init(struct hci_uart *hu)
 	}
 
 	/* For wcn6750 need to enable gpio bt_en */
-	if (qcadev->bt_en) {
+	if (qcadev->wl_en && qcadev->bt_en) {
 		gpiod_set_value_cansleep(qcadev->bt_en, 0);
 		msleep(50);
-		gpiod_set_value_cansleep(qcadev->bt_en, 1);
+		wl_en_state = gpiod_get_value_cansleep(qcadev->wl_en);
+		if (wl_en_state) {
+			gpiod_set_value_cansleep(qcadev->bt_en, 1);
+		} else {
+			msleep(100);
+			gpiod_set_value_cansleep(qcadev->bt_en, 1);
+		}
 		msleep(50);
 		if (qcadev->sw_ctrl) {
 			sw_ctrl_state = gpiod_get_value_cansleep(qcadev->sw_ctrl);
@@ -2056,6 +2064,10 @@ static int qca_serdev_probe(struct serdev_device *serdev)
 		}
 
 		qcadev->bt_power->vregs_on = false;
+
+		qcadev->wl_en = devm_gpiod_get_optional(&serdev->dev, "w_enable", GPIOD_ASIS);
+		if (!qcadev->wl_en && data->soc_type == QCA_WCN6750)
+			dev_err(&serdev->dev, "failed to acquire WL_EN gpio");
 
 		qcadev->bt_en = devm_gpiod_get_optional(&serdev->dev, "enable",
 					       GPIOD_OUT_LOW);
