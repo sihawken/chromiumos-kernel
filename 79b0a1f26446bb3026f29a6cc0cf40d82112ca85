@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dde2d686_18f675df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2022-01-19T09:16:32Z",
+      "side": 1,
+      "message": "DEVFREQ_THERMAL disappeared on MTK platforms (see https://crrev.com/c/3400563).",
+      "revId": "79b0a1f26446bb3026f29a6cc0cf40d82112ca85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
