@@ -16,6 +16,24 @@
       "message": "The Kconfig disappeared on MTK platform because https://crrev.com/c/3334328/4/drivers/gpu/arm/valhall/Kconfig#28.\n\nFei, do you think \"depend DEVFREQ_THERMAL\" makes more sense?",
       "revId": "d54afcf872448889021fa48c12e690d4c338a00c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e0494be_8fc066d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-01-19T11:31:44Z",
+      "side": 1,
+      "message": "I had the same thought before (and actually I was following that approach before), but then I gave up after seeing https://crrev.com/c/3306423.\n\nAlthough I can make Mali follow the rule and depend on needed configs, it\u0027s not practical to be aware of every incoming Kconfig changes and protect the MTK configs forever. Anyone can be the rule-breaker.\nAnd in this case, without selecting the configs, Mali becomes fragile against every Kconfig changes because any of them can be the potential offender.\n\nIt look like this has been discussed before and be considered as the trade-off to accomplish splitconfig design, so we might not want to roll this back just for this purpose.\n\nIn addition, to address this issue, Brian is working on b/209014481 to make a bot and keep config sane.",
+      "parentUuid": "1f2fa6a4_47af50a7",
+      "revId": "d54afcf872448889021fa48c12e690d4c338a00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
