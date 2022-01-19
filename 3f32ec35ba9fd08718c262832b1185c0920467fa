@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2210979e_ff11dc83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-01-19T22:22:53Z",
+      "side": 1,
+      "message": "Tryjob for verification:\n$ cros tryjob -g 3403021 coral-release-tryjob\nTryjob submitted!\nTo view your tryjobs, visit:\nhttps://ci.chromium.org/b/8824570336999209537\n",
+      "revId": "3f32ec35ba9fd08718c262832b1185c0920467fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
