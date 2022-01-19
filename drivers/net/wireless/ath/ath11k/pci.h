@@ -53,6 +53,24 @@
 #define WLAON_QFPROM_PWR_CTRL_REG		0x01f8031c
 #define QFPROM_PWR_CTRL_VDD4BLOW_MASK		0x4
 
+<<<<<<< HEAD   (06c2da UPSTREAM: drm/i915/dp: Store DSC DPCD capabilities in the co)
+=======
+#define PCIE_GPIO_CFG_REG			0x0180e000
+#define PCIE_GPIO_RESET_VAL			0xc5
+
+struct ath11k_msi_user {
+	char *name;
+	int num_vectors;
+	u32 base_vector;
+};
+
+struct ath11k_msi_config {
+	int total_vectors;
+	int total_users;
+	struct ath11k_msi_user *users;
+};
+
+>>>>>>> CHANGE (fff028 FROMLIST: ath11k: Reset PCIE_GPIO_CFG_REG register when powe)
 enum ath11k_pci_flags {
 	ATH11K_PCI_ASPM_RESTORE,
 };
