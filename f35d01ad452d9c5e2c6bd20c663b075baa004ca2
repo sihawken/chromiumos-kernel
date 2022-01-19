@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fc43f21_c3de408e",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1573,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-01-19T22:54:50Z",
+      "side": 1,
+      "message": "Just pass 0 instead?",
+      "range": {
+        "startLine": 1573,
+        "startChar": 12,
+        "endLine": 1573,
+        "endChar": 37
+      },
+      "revId": "f35d01ad452d9c5e2c6bd20c663b075baa004ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
