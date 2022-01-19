@@ -99,6 +99,8 @@ struct vpu_driver {
 	bool vpu_load_image;
 	const struct firmware *fw[VPU_NUMS_IMAGE_HEADER];
 	struct prop_params prop;
+
+	struct vpu_probe_info probe_info[VPU_NUM_MAX];
 };
 
 enum vpu_state {

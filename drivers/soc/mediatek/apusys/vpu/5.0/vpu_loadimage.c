@@ -135,11 +135,7 @@
 #define IRAM_MAIN_HDR_SIZE (4 + MAIN_SEG_MAX * sizeof(struct iram_desc))
 #define MAIN_IRAM_DESC_HDR_SIZE   ALIGN(IRAM_MAIN_HDR_SIZE, ALIGN_16)
 
-//#define LOG_CRI(format, args...)  dprintf(CRITICAL, MODULE_NAME format, ##args)
-//#define vpu_drv_debug(format, args...)  dprintf(INFO, MODULE_NAME format, ##args)
 #define LOG_CRI(format, args...)  pr_info(MODULE_NAME format, ##args);
-//#define LOG_INF(format, args...)  pr_info(MODULE_NAME format, ##args);
-
 
 #define DT_ID            "id"
 #define DT_IRAM_DAT      "iram-data"
@@ -149,10 +145,6 @@
 #define DT_BIN_SZ        "bin-size"
 #define DT_HEAD          "img-head"
 #define DT_PRE_BIN       "pre-bin"
-
-/*#if (SCRATCH_SIZE < MAX_PART_SIZE)
-#error SCRATCH_SIZE < MAX_PART_SIZE
-#endif*/
 
 #define PARTITION_HEADER_SZ		(0x200)
 #define PLATFORM			"mt-8192"
@@ -273,17 +265,6 @@ struct install_params {
 	int  *overlap;
 	struct img_header *part_hdr;
 };
-
-/*struct prop_params {
-	u64 dsp_num;
-	u64 mblock;
-	u64 aligned_size;
-	u64 head_offset;
-	u64 preload_offset;
-	u64 iram_off;
-	u64 alg_offset;
-	u64 total_alg_sz;
-};*/
 
 struct img_header {
 	int version;
@@ -703,9 +684,6 @@ void *read_img(struct vpu_device *vpu_device)
 	unsigned long bin_size = 0, hdr_total = 0;
 	struct img_header *head = NULL;
 	struct img_info *info = kzalloc(total_num * sizeof(struct img_info), GFP_KERNEL);
-	//unsigned int img_buf = (unsigned int)SCRATCH_ADDR +
-	//			SCRATCH_SIZE - DEF_RSRV_SIZE; //start from tail to avoid polluting kernel zimage
-	//void *part = (void *)img_buf;
 
 	if (!info) {
 		LOG_CRI("kzalloc fail\n");
@@ -717,14 +695,6 @@ void *read_img(struct vpu_device *vpu_device)
 		name = part_name[i];
 		max = part_size[i];
 
-
-		/*if ((len = mboot_common_load_part(
-			name, name, (unsigned long)part)) < 0) {
-			LOG_CRI("%s partition read error. len = %d\n",
-				name, len);
-			free(info);
-			return NULL;
-		}*/
 		if ((len = request_firmware(
 			&(vpu_drv->fw[i]), g_vpu_image_name[i], vpu_device->dev)) < 0) {
 			pr_info("%s: vpu_fw fail: %d\n", __func__, len);
@@ -757,7 +727,6 @@ void *read_img(struct vpu_device *vpu_device)
 		vpu_drv_debug("total preload mem size: 0x%x\n", head->mem_size);
 		hdr_total += head->hdr_size;
 		pre_cnt += head->pre_num;
-		//part += max;
 
 		// cam_vpu1.img carries only main program & preload and does not carry normal libraries
 		if (i)
@@ -801,8 +770,6 @@ int vpu_lk(struct vpu_device *vpu_device, struct platform_device *pdev)
 		ret = -EPROBE_DEFER;
 		pr_info("%s: read_img error: %d\n", __func__, ret);
 		goto exit;
-		//ret = -EINVAL;
-		//goto exit;
 	}
 
 	if (vpu_device->id == 0) {
@@ -818,12 +785,10 @@ int vpu_lk(struct vpu_device *vpu_device, struct platform_device *pdev)
 			}
 		vpu_drv->bin_pa= r.start;
 		vpu_drv->bin_va= memremap(r.start, resource_size(&r), MEMREMAP_WB);
-		//vpu_drv->bin_va = ioremap(vpu_drv->bin_pa, resource_size(&r));
 		vpu_drv->bin_size = resource_size(&r);
 		dev_info(vpu_device->dev, "Allocated reserved memory, vaddr: 0x%0llX, paddr: 0x%0llX, size:0x%x\n", (u64)vpu_drv->bin_va, vpu_drv->bin_pa, vpu_drv->bin_size);
 	}
 
-	//overlap = calloc((img->pre_cnt + 1), sizeof(int));
 	overlap = kzalloc((img->pre_cnt + 1) * sizeof(int), GFP_KERNEL);
 	extra_size = img->total_extra_sz;
 
@@ -838,8 +803,6 @@ int vpu_lk(struct vpu_device *vpu_device, struct platform_device *pdev)
 		aligned_size += ALIGN_64K;
 
 	LOG_CRI("aligned_size is 0x%llx.\n", aligned_size);
-	//mblock = (u32)mblock_reserve_ext(&g_boot_arg->mblock_info,
-	//	 (u64)aligned_size, ADDR_ALIGN, ADDR_MAX, 0, "vpu_binary");
 	mblock = (u64)vpu_drv->bin_va;
 
 

@@ -12,6 +12,9 @@ struct vpu_device;
 void vpu_emi_mpu_set(unsigned long start, unsigned int size);
 bool vpu_is_disabled(struct vpu_device *vd);
 
+#define VPU_NUM_MAX 2
+#define VPU_DTS_NODE "mediatek,mt8195-vpu_core"
+
 /* 20180703, 00:00: vpu log mechanism */
 #define HOST_VERSION	(0x18070300)
 
