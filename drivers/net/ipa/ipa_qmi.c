@@ -9,6 +9,7 @@
 #include <linux/slab.h>
 #include <linux/qrtr.h>
 #include <linux/soc/qcom/qmi.h>
+#include <linux/pm_runtime.h>
 
 #include "ipa.h"
 #include "ipa_endpoint.h"
@@ -440,6 +441,26 @@ static void ipa_client_init_driver_work(struct work_struct *work)
 	} else {
 		/* If any error occurs we need to cancel the transaction */
 		qmi_txn_cancel(&txn);
+	}
+	/* Remove IPA Clock Vote after QMI Handshake Complete */
+	ipa_qmi_q6_handshake_complete(ipa);
+}
+
+/* Perform Operations in IPA Clock Vote after the QMI Handshake Compelete */
+void ipa_qmi_q6_handshake_complete(struct ipa *ipa){
+	
+	static bool already;
+	struct device *dev;
+	dev = &ipa->pdev->dev;
+
+	if(!already) {
+		already = true;
+		return;
+	}
+		
+	if (ipa->uc_loaded){
+		pm_runtime_mark_last_busy(dev);
+		(void)pm_runtime_put_autosuspend(dev);
 	}
 }
 

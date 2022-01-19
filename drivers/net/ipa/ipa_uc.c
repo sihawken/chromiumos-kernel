@@ -194,13 +194,10 @@ void ipa_uc_deconfig(struct ipa *ipa)
 /* Take a proxy power reference for the microcontroller */
 void ipa_uc_power(struct ipa *ipa)
 {
-	static bool already;
 	struct device *dev;
 	int ret;
 
-	if (already)
-		return;
-	already = true;		/* Only do this on first boot */
+	/*Voting for IPA Clock in BEFORE POWERUP SSR event */
 
 	/* This power reference dropped in ipa_uc_response_hdlr() above */
 	dev = &ipa->pdev->dev;

@@ -61,4 +61,11 @@ int ipa_qmi_setup(struct ipa *ipa);
  */
 void ipa_qmi_teardown(struct ipa *ipa);
 
+/**
+ * ipa_qmi_q6_handshake_complete - Remove IPA clock vote after 
+ * IPA Q6 handshake complete.
+ * @ipa:		IPA pointer
+ */
+void ipa_qmi_q6_handshake_complete(struct ipa *ipa);
+
 #endif /* !_IPA_QMI_H_ */
