@@ -71,6 +71,8 @@ static void mdp_vpu_ipi_handle_frame_ack(void *data, unsigned int len,
 		(struct img_ipi_frameparam *)(unsigned long)addr->va;
 	struct mdp_vpu_ctx *ctx =
 		(struct mdp_vpu_ctx *)(unsigned long)param->drv_data;
+	struct mdp_dev *mdp = vpu_to_mdp(ctx->vpu_dev);
+	dev_err(&mdp->pdev->dev, "[XD]VPU MDP ack:%d\n", param->state);
 
 	if (param->state) {
 		struct mdp_dev *mdp = vpu_to_mdp(ctx->vpu_dev);
