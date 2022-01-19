@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abd557b0_db6920ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-01-19T21:20:09Z",
+      "side": 1,
+      "message": "AFAICT the early return exists in 4.19, which works on this hardware. Have you dug into why the payload update is failing and what is different between 4.14 and 4.19?",
+      "revId": "4e3c24d1076746ffd6179586c73f3f1106ec30b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
