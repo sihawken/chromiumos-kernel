@@ -16,6 +16,24 @@
       "message": "The commit message look weird and only this patch is not enough. Which device are you working on?",
       "revId": "923e6adfb9dbafbbb188e2d617ffa6af2fc8f2cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cdb0049_5923ba9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1191834
+      },
+      "writtenOn": "2022-01-19T12:55:16Z",
+      "side": 1,
+      "message": "this is cp from v5.10, to support rt5682s on dooly, variant of puff.",
+      "parentUuid": "b6e2e893_a95f3a4d",
+      "revId": "923e6adfb9dbafbbb188e2d617ffa6af2fc8f2cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
