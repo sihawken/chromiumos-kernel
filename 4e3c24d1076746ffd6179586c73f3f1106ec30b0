@@ -16,6 +16,24 @@
       "message": "AFAICT the early return exists in 4.19, which works on this hardware. Have you dug into why the payload update is failing and what is different between 4.14 and 4.19?",
       "revId": "4e3c24d1076746ffd6179586c73f3f1106ec30b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a827879_2cc71eac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1328396
+      },
+      "writtenOn": "2022-01-20T18:50:44Z",
+      "side": 1,
+      "message": "Now that I think about it, I think the fix is the best fix.\n\nWhat\u0027s happening is that the `drm_dp_create_payload_step2` call can really fail for legitimate reasons. Yet, what the original code is doing is that we immediately stop looping over the rest of the displays and not giving them a chance to work.\n\nIn our case on 4.14, a sideband message is sent to the displays yet it never receives a reply. Comparing to 4.19 is unfair as the code looks radically different. However, in 4.14, it seems that not getting a reply back for a `DP_ALLOCATE_PAYLOAD` doesn\u0027t prevent a screen from functioning. Either way, the return of this function is not always checked, it\u0027s just a command being sent without worrying about its return value inside `intel_mst_enable_dp`. So what I\u0027m changing instead is just giving each monitor a chance to create its payload without making one dependent on the other.\n\nIndeed, this lack of response can be a bug, but I feel it\u0027s a different one. Here we\u0027re fixing the concept of aborting everything due to 1 failure.",
+      "parentUuid": "abd557b0_db6920ce",
+      "revId": "4e3c24d1076746ffd6179586c73f3f1106ec30b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
