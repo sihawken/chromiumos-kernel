@@ -51,6 +51,24 @@
       "message": "why did you change this bit value? that doesn\u0027t seem right, now future cherrypicks will also have to update their value and this kernel will be out of alignment with upstream",
       "revId": "923e6adfb9dbafbbb188e2d617ffa6af2fc8f2cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26567e47_7014231b",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1191834
+      },
+      "writtenOn": "2022-01-20T01:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3300227_98138c4f",
+      "revId": "923e6adfb9dbafbbb188e2d617ffa6af2fc8f2cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
