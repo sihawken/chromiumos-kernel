@@ -12,6 +12,13 @@
 #include <linux/timer.h>
 
 #define CMDQ_NO_TIMEOUT		0xffffffffu
+#define CMDQ_ADDR_HIGH(addr)	((u32)(((addr) >> 16) & GENMASK(31, 0)))
+#define CMDQ_ADDR_LOW(addr)	((u16)(addr) | BIT(1))
+#ifdef U8_MAX
+#define CMDQ_SUBSYS_NOT_SUPPORT U8_MAX
+#else
+#define CMDQ_SUBSYS_NOT_SUPPORT ((u8)~0U)
+#endif
 
 struct cmdq_pkt;
 
