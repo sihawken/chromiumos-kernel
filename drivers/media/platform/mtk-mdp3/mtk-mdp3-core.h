@@ -53,7 +53,6 @@ struct mdp_platform_config {
 	bool support_multi_larb;
 	u8 tdshp_dyn_contrast_version;
 	u32 gce_event_offset;
-	bool gce_direct_addr;
 };
 
 struct mtk_mdp_driver_data {

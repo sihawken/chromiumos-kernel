@@ -197,7 +197,7 @@ static u32 mdp_fmt_get_ufo_plane_size(u32 width, u32 height, u32 plane)
 	u32 ysize = width * height;
 	u32 exsize;
 
-	exsize = ((ysize + 255) >> 8 + 128);
+	exsize = (((ysize + 255) >> 8) + 128);
 	exsize = ((exsize + 63) >> 6) << 6;
 
 	if (plane == 1) {
@@ -521,7 +521,7 @@ static void mdp_prepare_buffer(struct img_image_buffer *b,
 				mdp_fmt_get_afbc_plane_size(pix_mp->width,
 							    pix_mp->height,
 							    b->format.colorformat);
-		} else if (MDP_COLOR_IS_UFP(fmt->mdp_color)) {
+		} else if (MDP_COLOR_IS_UFP(b->format.colorformat)) {
 			b->format.plane_fmt[i].size =
 				mdp_fmt_get_ufo_plane_size(pix_mp->width,
 							   pix_mp->height, i);
@@ -549,7 +549,7 @@ static void mdp_prepare_buffer(struct img_image_buffer *b,
 				mdp_fmt_get_afbc_plane_size(pix_mp->width,
 							    pix_mp->height,
 							    b->format.colorformat);
-		} else if (MDP_COLOR_IS_UFP(fmt->mdp_color)) {
+		} else if (MDP_COLOR_IS_UFP(b->format.colorformat)) {
 			b->format.plane_fmt[i].size =
 				mdp_fmt_get_ufo_plane_size(pix_mp->width,
 							   pix_mp->height, i);

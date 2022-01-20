@@ -56,7 +56,6 @@ static const struct mtk_mdp_driver_data mt8192_mdp_driver_data = {
 	.pipe_info_len = ARRAY_SIZE(mt8192_pipe_info),
 	.format = mt8192_formats,
 	.format_len = ARRAY_SIZE(mt8192_formats),
-	.gce_direct_addr = true;
 };
 
 static const struct of_device_id mdp_of_ids[] = {

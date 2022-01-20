@@ -2026,10 +2026,7 @@ static int mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
 			break;
 	}
 
-	if (mdp->mdp_data->mdp_cfg->gce_direct_addr)
-		comp->subsys_id = MDP_GCE_SUBSYS_NONE;
-	else
-		mdp_get_subsys_id(mdp, dev, node, comp);
+	mdp_get_subsys_id(mdp, dev, node, comp);
 
 	return 0;
 }
