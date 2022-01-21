@@ -78,6 +78,7 @@
 #define PWRAP_CAP_INT1_EN	BIT(3)
 #define PWRAP_CAP_WDT_SRC1	BIT(4)
 #define PWRAP_CAP_ARB		BIT(5)
+#define PWRAP_CAP_LCD		BIT(6)
 
 /* defines for slave device wrapper registers */
 enum dew_regs {
@@ -446,6 +447,28 @@ enum pwrap_regs {
 	PWRAP_INF_BUSY_STA,
 	PWRAP_OTHER_BUSY_STA_0,
 	PWRAP_OTHER_BUSY_STA_1,
+	PWRAP_ARB_MODE,
+	PWRAP_LAT_CNTER_CTRL,
+	PWRAP_LAT_CNTER_EN,
+	PWRAP_LAT_LIMIT_LOADING,
+	PWRAP_LAT_LIMIT_2,
+	PWRAP_LAT_LIMIT_3,
+	PWRAP_LAT_LIMIT_4,
+	PWRAP_LAT_LIMIT_5,
+	PWRAP_LAT_LIMIT_6,
+	PWRAP_LAT_LIMIT_8,
+	PWRAP_LAT_LIMIT_9,
+	PWRAP_LAT_LIMIT_10,
+	PWRAP_LAT_LIMIT_11,
+	PWRAP_LAT_LIMIT_12,
+	PWRAP_LAT_LIMIT_13,
+	PWRAP_LAT_LIMIT_14,
+	PWRAP_LAT_LIMIT_15,
+	PWRAP_LAT_LIMIT_16,
+	PWRAP_LAT_LIMIT_17,
+	PWRAP_LAT_LIMIT_18,
+	PWRAP_LAT_LIMIT_19,
+	PWRAP_LAT_LIMIT_20,
 };
 
 static int mt2701_regs[] = {
@@ -973,6 +996,28 @@ static int mt8195_regs[] = {
 	[PWRAP_OTHER_BUSY_STA_0] =	0x1C,
 	[PWRAP_OTHER_BUSY_STA_1] =	0x20,
 	[PWRAP_STAUPD_CTRL] =		0x4C,
+	[PWRAP_ARB_MODE] =		0x154,
+	[PWRAP_LAT_CNTER_CTRL] =	0x1DC,
+	[PWRAP_LAT_CNTER_EN] =		0x1E0,
+	[PWRAP_LAT_LIMIT_LOADING] =	0x1E4,
+	[PWRAP_LAT_LIMIT_2] =		0x1F0,
+	[PWRAP_LAT_LIMIT_3] =		0x1F4,
+	[PWRAP_LAT_LIMIT_4] =		0x1F8,
+	[PWRAP_LAT_LIMIT_5] =		0x1FC,
+	[PWRAP_LAT_LIMIT_6] =		0x200,
+	[PWRAP_LAT_LIMIT_8] =		0x208,
+	[PWRAP_LAT_LIMIT_9] =		0x20C,
+	[PWRAP_LAT_LIMIT_10] =		0x210,
+	[PWRAP_LAT_LIMIT_11] =		0x214,
+	[PWRAP_LAT_LIMIT_12] =		0x218,
+	[PWRAP_LAT_LIMIT_13] =		0x21C,
+	[PWRAP_LAT_LIMIT_14] =		0x220,
+	[PWRAP_LAT_LIMIT_15] =		0x224,
+	[PWRAP_LAT_LIMIT_16] =		0x228,
+	[PWRAP_LAT_LIMIT_17] =		0x22C,
+	[PWRAP_LAT_LIMIT_18] =		0x230,
+	[PWRAP_LAT_LIMIT_19] =		0x234,
+	[PWRAP_LAT_LIMIT_20] =		0x238,
 	[PWRAP_TIMER_EN] =		0x3E4,
 	[PWRAP_INT_EN] =		0x420,
 	[PWRAP_INT_FLG] =		0x428,
@@ -2094,7 +2139,7 @@ static struct pmic_wrapper_type pwrap_mt8195 = {
 	.int1_en_all = 0,
 	.spi_w = PWRAP_MAN_CMD_SPI_WRITE,
 	.wdt_src = PWRAP_WDT_SRC_MASK_ALL,
-	.caps = PWRAP_CAP_INT1_EN | PWRAP_CAP_ARB,
+	.caps = PWRAP_CAP_INT1_EN | PWRAP_CAP_ARB | PWRAP_CAP_LCD ,
 	.init_reg_clock = pwrap_common_init_reg_clock,
 	.init_soc_specific = NULL,
 };
@@ -2159,6 +2204,7 @@ static int pwrap_probe(struct platform_device *pdev)
 	struct device_node *np = pdev->dev.of_node;
 	const struct of_device_id *of_slave_id = NULL;
 	struct resource *res;
+	u32 rdata;
 
 	if (np->child)
 		of_slave_id = of_match_node(of_slave_match_tbl, np->child);
@@ -2291,6 +2337,46 @@ static int pwrap_probe(struct platform_device *pdev)
 			       "mt-pmic-pwrap", wrp);
 	if (ret)
 		goto err_out2;
+
+	/* Latency Counter Dowm Function */
+	if (HAS_CAP(wrp->master->caps, PWRAP_CAP_LCD)) {
+		dev_info(wrp->dev, "[pwrap_probe] Enable Latency Counter Dowm Function\n");
+
+		switch (wrp->master->type) {
+		case PWRAP_MT8195:
+			rdata = pwrap_readl(wrp, PWRAP_TIMER_EN);
+			pwrap_writel(wrp, rdata | 0x1, PWRAP_TIMER_EN);
+			rdata = pwrap_readl(wrp, PWRAP_ARB_MODE);
+			pwrap_writel(wrp, rdata & 0xFFFFFFFE, PWRAP_ARB_MODE);
+			rdata = pwrap_readl(wrp, PWRAP_LAT_CNTER_CTRL);
+			pwrap_writel(wrp, (rdata & 0xFFFFFFC1) | 0x19 << 1, PWRAP_LAT_CNTER_CTRL);
+			pwrap_writel(wrp, 0xFFFFFFFF, PWRAP_LAT_CNTER_EN);
+			pwrap_writel(wrp, 0xA, PWRAP_LAT_LIMIT_2);
+			pwrap_writel(wrp, 0xA, PWRAP_LAT_LIMIT_3);
+			pwrap_writel(wrp, 0x32, PWRAP_LAT_LIMIT_4);
+			pwrap_writel(wrp, 0x32, PWRAP_LAT_LIMIT_5);
+			pwrap_writel(wrp, 0x32, PWRAP_LAT_LIMIT_6);
+			pwrap_writel(wrp, 0x64, PWRAP_LAT_LIMIT_8);
+			pwrap_writel(wrp, 0x64, PWRAP_LAT_LIMIT_9);
+			pwrap_writel(wrp, 0x64, PWRAP_LAT_LIMIT_10);
+			pwrap_writel(wrp, 0x64, PWRAP_LAT_LIMIT_11);
+			pwrap_writel(wrp, 0x28, PWRAP_LAT_LIMIT_12);
+			pwrap_writel(wrp, 0x64, PWRAP_LAT_LIMIT_13);
+			pwrap_writel(wrp, 0xC8, PWRAP_LAT_LIMIT_14);
+			pwrap_writel(wrp, 0xC8, PWRAP_LAT_LIMIT_15);
+			pwrap_writel(wrp, 0xC8, PWRAP_LAT_LIMIT_16);
+			pwrap_writel(wrp, 0xC8, PWRAP_LAT_LIMIT_17);
+			pwrap_writel(wrp, 0xC8, PWRAP_LAT_LIMIT_18);
+			pwrap_writel(wrp, 0xC8, PWRAP_LAT_LIMIT_19);
+			pwrap_writel(wrp, 0xC8, PWRAP_LAT_LIMIT_20);
+			pwrap_writel(wrp, 0xFFFFFFFF, PWRAP_LAT_LIMIT_LOADING);
+			rdata = pwrap_readl(wrp, PWRAP_LAT_CNTER_CTRL);
+			pwrap_writel(wrp, rdata | 0x1, PWRAP_LAT_CNTER_CTRL);
+			break;
+		default:
+			break;
+		}
+	}
 
 	wrp->regmap = devm_regmap_init(wrp->dev, NULL, wrp, wrp->slave->regmap);
 	if (IS_ERR(wrp->regmap)) {
