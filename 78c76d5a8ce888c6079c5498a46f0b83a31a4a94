@@ -16,6 +16,24 @@
       "message": "This patch (v2) is incorrect, it looks like all the patches for sx9324 have been merged together.",
       "revId": "78c76d5a8ce888c6079c5498a46f0b83a31a4a94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6986fab2_52391fdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-01-24T22:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14f02783_8ad4fb75",
+      "revId": "78c76d5a8ce888c6079c5498a46f0b83a31a4a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
