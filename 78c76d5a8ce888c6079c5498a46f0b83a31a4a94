@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14f02783_8ad4fb75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-01-24T06:04:57Z",
+      "side": 1,
+      "message": "This patch (v2) is incorrect, it looks like all the patches for sx9324 have been merged together.",
+      "revId": "78c76d5a8ce888c6079c5498a46f0b83a31a4a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
