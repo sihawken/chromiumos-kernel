@@ -33,6 +33,24 @@
       "message": "I should also note that I\u0027m still not convinced that we understand the root cause. Without understanding that I\u0027m hesitant to call this \"fixed\".",
       "revId": "9decc0733fec28cdbc500906f591f197837deb74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6835b8bf_bbdf0e05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187265
+      },
+      "writtenOn": "2022-01-24T08:26:32Z",
+      "side": 1,
+      "message": "Hi Doug,\nSince we had verify other limozeen\u0027s panel can light up without error, and it will not affect other panel setting.\nCan we considerate this CL as work around?",
+      "parentUuid": "6ef153e0_3b04fc1f",
+      "revId": "9decc0733fec28cdbc500906f591f197837deb74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
