@@ -67,6 +67,15 @@
 #define OV5675_REG_FORMAT1		0x3820
 #define OV5675_REG_FORMAT2		0x373d
 
+/* BLC Control */
+#define OV5675_REG_BLC_CTRL10		0x4010
+#define OV5675_REG_BLC_CTRL11		0x4011
+#define OV5675_REG_BLC_CTRL10_OFF	0xb0
+#define OV5675_REG_BLC_CTRL11_OFF	0xef
+
+#define	OV5675_ANAL_GAIN_1_DOT_5X	192	/* AG = 1.5x */
+#define	OV5675_ANAL_GAIN_2X		256	/* AG = 2.x */
+
 #define to_ov5675(_sd)			container_of(_sd, struct ov5675, sd)
 
 enum {
@@ -685,6 +694,24 @@ static int ov5675_set_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_ANALOGUE_GAIN:
 		ret = ov5675_write_reg(ov5675, OV5675_REG_ANALOG_GAIN,
 				       OV5675_REG_VALUE_16BIT, ctrl->val);
+
+		/*
+		 *  Disable BLC when AG in the range of 1.5x ~ 2x
+		 *  to fix HDRnet black level problem.
+		 */
+		if (ctrl->val >= OV5675_ANAL_GAIN_1_DOT_5X &&
+		    ctrl->val <= OV5675_ANAL_GAIN_2X) {
+			ret = ov5675_write_reg(ov5675, OV5675_REG_BLC_CTRL10,
+					       OV5675_REG_VALUE_08BIT,
+					       OV5675_REG_BLC_CTRL10_OFF);
+			if (ret)
+				break;
+
+			ret = ov5675_write_reg(ov5675, OV5675_REG_BLC_CTRL11,
+					       OV5675_REG_VALUE_08BIT,
+					       OV5675_REG_BLC_CTRL11_OFF);
+		}
+
 		break;
 
 	case V4L2_CID_DIGITAL_GAIN:
