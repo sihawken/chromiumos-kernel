@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b6f2359_1b7b7670",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-24T10:51:08Z",
+      "side": 1,
+      "message": "make the \"20\" in to a #define",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 1
+      },
+      "revId": "26d11a5749e5ada7feddcd35c550e61b619114fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bdc968e_adb0e7e8",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-24T10:51:08Z",
+      "side": 1,
+      "message": "this is read and checked if \u003c0, but not used later in this function.\n\nSame as ccidevfreq, can\u0027t we just reuse mtk_cpufreq_set_target()?",
+      "range": {
+        "startLine": 366,
+        "startChar": 1,
+        "endLine": 366,
+        "endChar": 10
+      },
+      "revId": "26d11a5749e5ada7feddcd35c550e61b619114fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0195240c_ba0887db",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-24T10:51:08Z",
+      "side": 1,
+      "message": "original values are:\n\n#define MIN_VOLT_SHIFT\t\t(100000)\n#define MAX_VOLT_SHIFT\t\t(200000)\n#define MAX_VOLT_LIMIT\t\t(1150000)\n#define VOLT_TOL\t\t(10000)\n\nare the new values compatible to old platforms like mt8183?\n\nIf not sure, please made them into platform data",
+      "range": {
+        "startLine": 512,
+        "startChar": 1,
+        "endLine": 516,
+        "endChar": 31
+      },
+      "revId": "26d11a5749e5ada7feddcd35c550e61b619114fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
