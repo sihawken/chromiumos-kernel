@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "002dbda4_2e34a717",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-01-25T20:06:34Z",
+      "side": 1,
+      "message": "Choose the upstream version: 2efc459d06f16300 (\"sysfs: Add sysfs_emit and sysfs_emit_at to format sysfs output\"\n\n\n../../../platform/dev/contrib/fromupstream.py -b b:198262468 -t \"build and check error\" upstream://2efc459d06f16300\n\nWhen I use the comment above, there are conflicts. The end CL will have BACKPORT title, not FROMGIT.",
+      "revId": "b228b85adde309ba83e969d61ffdbf08b336ed12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
