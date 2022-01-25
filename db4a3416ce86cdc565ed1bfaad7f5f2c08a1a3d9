@@ -16,6 +16,23 @@
       "message": "I am starting the validation.",
       "revId": "db4a3416ce86cdc565ed1bfaad7f5f2c08a1a3d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2651cc94_84896529",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-01-25T21:33:11Z",
+      "side": 1,
+      "message": "Can you look at the previous CLs e.g. https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3308065 , we should keep shortlogs from the merge base to the Top commit after merge. This is good for record keeping. The same goes for other CL chains for different kernel versions for core 67.",
+      "revId": "db4a3416ce86cdc565ed1bfaad7f5f2c08a1a3d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
