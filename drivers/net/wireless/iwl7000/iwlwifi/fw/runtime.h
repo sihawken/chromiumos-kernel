@@ -157,7 +157,12 @@ struct iwl_fw_runtime {
 	u32 geo_rev;
 	u32 geo_num_profiles;
 	bool geo_enabled;
+<<<<<<< HEAD   (769913 UPSTREAM: drm/i915/pxp: Hold RPM wakelock during PXP unbind)
 	union iwl_ppag_table_cmd ppag_table;
+=======
+	struct iwl_ppag_chain ppag_chains[IWL_NUM_CHAIN_LIMITS];
+	u32 ppag_flags;
+>>>>>>> BRANCH (e19a97 Merge remote-tracking branch 'upstream/chromeos-5.4' into ch)
 	u32 ppag_ver;
 	struct iwl_sar_offset_mapping_cmd sgom_table;
 	bool sgom_enabled;
