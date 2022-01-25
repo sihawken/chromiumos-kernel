@@ -236,6 +236,14 @@
 		status = "disabled";
 	};
 
+	rt1019p: rt1019p {
+		compatible = "realtek,rt1019p";
+		pinctrl-names = "default";
+		pinctrl-0 = <&rt1019p_pins_default>;
+		sdb-gpios = <&pio 150 GPIO_ACTIVE_HIGH>;
+		status = "disabled";
+	};
+
 	sound: sound {
 		mediatek,platform = <&afe>;
 		pinctrl-names = "aud_clk_mosi_off",
@@ -827,6 +835,13 @@
 		};
 	};
 
+	rt1019p_pins_default: rt1019p_pins {
+		pins {
+			pinmux = <PINMUX_GPIO150__FUNC_GPIO150>;
+			output-low;
+		};
+	};
+
 	spi_pins_0: spi0@0 {
 		pins_spi {
 			pinmux = <PINMUX_GPIO36__FUNC_SPI0_CLK_A>,
@@ -1198,6 +1213,7 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 	status = "okay";
+
 	da7219: da7219@1a {
 		pinctrl-names = "default";
 		pinctrl-0 = <&da7219_pins>;
@@ -1228,6 +1244,17 @@
 			dlg,b-c-btn-thr = <0x21>;
 			dlg,c-mic-btn-thr = <0x3E>;
 		};
+	};
+
+	rt5682s: rt5682s@1a {
+		compatible = "realtek,rt5682s";
+		reg = <0x1a>;
+		interrupt-parent = <&pio>;
+		interrupts = <17 IRQ_TYPE_EDGE_BOTH>;
+		realtek,jd-src = <1>;
+		AVDD-supply = <&mt6358_vio18_reg>;
+		MICVDD-supply = <&pp3300_z2>;
+		status = "disabled";
 	};
 };
 
