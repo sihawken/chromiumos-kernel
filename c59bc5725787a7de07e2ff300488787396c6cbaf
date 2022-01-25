@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d36e8c19_aaa0eb02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2022-01-25T19:52:37Z",
+      "side": 1,
+      "message": "Not setting CQ+2 since this needs a V+1 (please set that once you have tested the 5.15 kernel), but otherwise looks good to me.",
+      "revId": "c59bc5725787a7de07e2ff300488787396c6cbaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
