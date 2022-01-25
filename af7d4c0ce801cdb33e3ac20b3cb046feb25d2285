@@ -33,6 +33,23 @@
       "message": "Hi Bala,\n\nIt looks to me that the patch has landed in kernel next[1]. Can you help with updating this patch so that we can close this thread?\n\n[1] https://lore.kernel.org/lkml/YcNVRNqAbfAYpCWH@ripper/T/",
       "revId": "af7d4c0ce801cdb33e3ac20b3cb046feb25d2285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "494100f1_6bf6edc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2022-01-25T04:58:26Z",
+      "side": 1,
+      "message": "Hi Sai,\n\nThis patch didn\u0027t seem to land anywhere, what is the plan to land this in either Qualcomm branch or bluetooth-next?",
+      "revId": "af7d4c0ce801cdb33e3ac20b3cb046feb25d2285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
