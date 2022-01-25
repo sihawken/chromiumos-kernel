@@ -1397,8 +1397,16 @@ static int anx7625_usb_mux_set(struct typec_mux *mux,
 	data->has_dp = (state->alt && state->alt->svid == USB_TYPEC_DP_SID &&
 			state->alt->mode == USB_TYPEC_DP_MODE);
 
-	new_has_dp = ctx->typec_ports[0].has_dp || ctx->typec_ports[1].has_dp;
+	printk("anx7625_usb_mux_set 1: ctx->typec_ports[0/1].has_dp=%d %d\n", ctx->typec_ports[0].has_dp, ctx->typec_ports[1].has_dp);
 
+	if (ctx->typec_ports[0].has_dp == 0)
+		ctx->typec_ports[1].has_dp = 1;
+
+	if (ctx->typec_ports[0].has_dp == 1)
+		ctx->typec_ports[1].has_dp = 0;
+
+	new_has_dp = ctx->typec_ports[0].has_dp || ctx->typec_ports[1].has_dp;
+	printk("anx7625_usb_mux_set 2: ctx->typec_ports[0/1].has_dp=%d %d\n", ctx->typec_ports[0].has_dp, ctx->typec_ports[1].has_dp);
 	/* dp on, power on first */
 	if (!old_has_dp && new_has_dp)
 		pm_runtime_get_sync(dev);
