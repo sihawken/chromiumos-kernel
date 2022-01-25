@@ -1429,7 +1429,7 @@
 			#address-cells = <2>;
 			#size-cells = <2>;
 			ranges;
-			iommus = <&apps_smmu 0x43 0x0>;
+			iommus = <&apps_smmu 0x43 0x0>, <&apps_smmu 0x40 0x0>;
 			status = "disabled";
 
 			i2c8: i2c@a80000 {

@@ -93,6 +93,10 @@
 	vddio-supply = <&vreg_l18b_1p8>;
 };
 
+&ap_h1_i2c {
+	status = "okay";
+};
+
 ap_tp_i2c: &i2c0 {
 	status = "okay";
 	clock-frequency = <400000>;
