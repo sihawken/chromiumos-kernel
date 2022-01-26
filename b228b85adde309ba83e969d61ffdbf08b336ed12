@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e1583d75_c37787cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000439
+      },
+      "writtenOn": "2022-01-26T07:10:11Z",
+      "side": 1,
+      "message": "I can get it with \"../../../platform/dev/contrib/fromupstream.py -b b:198262468 -t \"build and check error\" https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux.git#master/2efc459d06f16300\"\n\nAnd push CL in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3412569",
+      "parentUuid": "d7f3a91a_aa10e141",
+      "revId": "b228b85adde309ba83e969d61ffdbf08b336ed12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "598fa29f_953e2424",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -49,6 +67,23 @@
       "writtenOn": "2022-01-26T01:44:55Z",
       "side": 1,
       "message": "@Gwendal,\n\nCould you help me to solve the problem ?",
+      "revId": "b228b85adde309ba83e969d61ffdbf08b336ed12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80fbb6d8_f3ee0380",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000439
+      },
+      "writtenOn": "2022-01-26T07:10:11Z",
+      "side": 1,
+      "message": "I have uploaded new patch on https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3412569 after I fix.",
       "revId": "b228b85adde309ba83e969d61ffdbf08b336ed12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
