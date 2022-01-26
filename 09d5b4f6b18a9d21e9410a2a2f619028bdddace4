@@ -16,6 +16,24 @@
       "message": "This commit (from UPSTREAM) is a sequel to the commit 121d08a011e0 (also from UPSTREAM). 121d08a011e0 led to this warning: https://groups.google.com/g/cros-kernel-buildreports/c/TpaZwUERIo4/m/BDB9f6ThAAAJ?hl\u003denl.",
       "revId": "09d5b4f6b18a9d21e9410a2a2f619028bdddace4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d055b98_f3ffe6aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-01-26T15:01:21Z",
+      "side": 1,
+      "message": "In other words, the already applied patch (121d08a011e0) doesn\u0027t make much if any sense without this patch.",
+      "parentUuid": "57b96ee7_afcc5e91",
+      "revId": "09d5b4f6b18a9d21e9410a2a2f619028bdddace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
