@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe10643_c8db1427",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-26T06:55:26Z",
+      "side": 1,
+      "message": "Please split dts and driver into different CLs",
+      "revId": "af2e2eff115d88f23e91b57432eb994631846cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba80109c_a068ac06",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-krabby.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-26T06:55:26Z",
+      "side": 1,
+      "message": "both kingler and krabby need this, can move to corsola.dtsi",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 127,
+        "endChar": 19
+      },
+      "revId": "af2e2eff115d88f23e91b57432eb994631846cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1716e51_f28a0794",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-26T06:55:26Z",
+      "side": 1,
+      "message": "We can remove the debug before pull into ToT, otherwise there would be too many logs",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "af2e2eff115d88f23e91b57432eb994631846cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6e67b40_b9398ffb",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-26T06:55:26Z",
+      "side": 1,
+      "message": "It\u0027s okay now. But please export it into dt binding or other configurable platform data. Since mt8183 max lane is 4.",
+      "revId": "af2e2eff115d88f23e91b57432eb994631846cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7deba9e1_3e2ca151",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-26T06:55:26Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 305,
+        "startChar": 26,
+        "endLine": 305,
+        "endChar": 32
+      },
+      "revId": "af2e2eff115d88f23e91b57432eb994631846cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
