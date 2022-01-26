@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53082408_83020bc1",
+        "filename": "sound/soc/sof/sof-pci-dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1112716
+      },
+      "writtenOn": "2022-01-26T07:15:58Z",
+      "side": 1,
+      "message": "Sorry, this one is correct we don\u0027t need any modification.\nPlease make sure the same change is also merged to linux/sof-dev public git.Thanks.",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 54
+      },
+      "revId": "05183d7afbab002bf32b6f579750eae747ce4e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
