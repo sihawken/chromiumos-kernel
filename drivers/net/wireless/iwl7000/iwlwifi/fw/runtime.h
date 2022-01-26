@@ -157,7 +157,12 @@ struct iwl_fw_runtime {
 	u32 geo_rev;
 	u32 geo_num_profiles;
 	bool geo_enabled;
+<<<<<<< HEAD   (26a3cf Revert "CHROMIUM: chromeos: config: stoneyridge: Add SOF sup)
 	union iwl_ppag_table_cmd ppag_table;
+=======
+	struct iwl_ppag_chain ppag_chains[IWL_NUM_CHAIN_LIMITS];
+	u32 ppag_flags;
+>>>>>>> BRANCH (768528 Merge remote-tracking branch 'upstream/chromeos-5.10' into c)
 	u32 ppag_ver;
 	struct iwl_sar_offset_mapping_cmd sgom_table;
 	bool sgom_enabled;
