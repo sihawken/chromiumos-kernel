@@ -51,6 +51,24 @@
       "message": "Presumably this is also needed in 5.15",
       "revId": "09d5b4f6b18a9d21e9410a2a2f619028bdddace4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb4d3632_bee2f5d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-01-26T20:01:58Z",
+      "side": 1,
+      "message": "The offending patch was applied and reverted there because its initial version caused a crash. The final patch wasn\u0027t applied as result. So we would either need to apply both patches to chromeos-5.15 or none.",
+      "parentUuid": "af424e7d_26af4d0c",
+      "revId": "09d5b4f6b18a9d21e9410a2a2f619028bdddace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
