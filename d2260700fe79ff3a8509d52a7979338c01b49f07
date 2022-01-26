@@ -33,6 +33,23 @@
       "message": "Adding Eric and Bhanu from the recommendation in the kernel and friends chat group.",
       "revId": "d2260700fe79ff3a8509d52a7979338c01b49f07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3898898_beb0cd7f",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2022-01-26T23:32:11Z",
+      "side": 1,
+      "message": "Where is the Chrome OS Type C driver depending on USB_ROLE_SWITCH? I wonder if it\u0027d be better to directly enable the type c driver here and make it select CONFIG_USB_ROLE_SWITCH instead.",
+      "revId": "d2260700fe79ff3a8509d52a7979338c01b49f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
