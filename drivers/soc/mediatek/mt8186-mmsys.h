@@ -3,6 +3,7 @@
 #ifndef __SOC_MEDIATEK_MT8186_MMSYS_H
 #define __SOC_MEDIATEK_MT8186_MMSYS_H
 
+#define MT8186_MMSYS_DUMMY0				0x400
 #define MT8186_MMSYS_OVL_CON			0xF04
 #define MT8186_MMSYS_OVL0_CON_MASK			0x3
 #define MT8186_MMSYS_OVL0_2L_CON_MASK			0xC
@@ -108,6 +109,10 @@ static const struct mtk_mmsys_routes mmsys_mt8186_routing_table[] = {
 		MT8186_DISP_DPI0_SEL_IN, MT8186_DPI0_SEL_IN_MASK,
 		MT8186_DPI0_FROM_RDMA1
 	},
+};
+
+static const struct mtk_mmsys_config mmsys_mt8186_config_table[] = {
+	{ MMSYS_CONFIG_DPI, 0, MT8186_MMSYS_DUMMY0, GENMASK(1, 0), 0},
 };
 
 #endif /* __SOC_MEDIATEK_MT8183_MMSYS_H */
