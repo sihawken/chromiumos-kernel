@@ -837,6 +837,13 @@ static const struct dmi_system_id chromebook_broken_opregion_version[] = {
 			DMI_MATCH(DMI_PRODUCT_FAMILY, "Google_Coral"),
 		},
 	},
+	{
+		.callback = chromebook_broken_opregion_version_callback,
+		.ident = "Chromebook Snappy (Reef baseboard)",
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_FAMILY, "Google_Reef"),
+		},
+	},
 	{ }
 };
 
