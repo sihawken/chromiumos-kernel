@@ -3,20 +3,20 @@
 # See this page for more details:
 # http://dev.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-configuration
 
-family=chromeos
+family=$1
 
-flavourconf=$(find ${family}/config -name $1.flavour.config)
+flavourconf=$(find chromeos/config/${family} -name $2.flavour.config)
 if [ ! -f "${flavourconf}" ]; then
-    echo "Found no flavour configuration for '$1'." 1>&2
+    echo "Found no flavour configuration for '$2'." 1>&2
     exit 1
 fi
 
-outputfile="${2:-.config}"
+outputfile="${3:-.config}"
 
 archconfdir=$(dirname ${flavourconf})
 arch=$(basename ${archconfdir})
 
 # Generate .config
-cat "${family}/config/base.config" \
+cat "chromeos/config/${family}/base.config" \
     "${archconfdir}/common.config" \
     "${flavourconf}" > "${outputfile}"
