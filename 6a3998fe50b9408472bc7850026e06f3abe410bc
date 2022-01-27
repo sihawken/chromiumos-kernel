@@ -16,6 +16,23 @@
       "message": "Carrying +2 over as only commit message has changed since last version.",
       "revId": "6a3998fe50b9408472bc7850026e06f3abe410bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba740a0f_20b23cbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-01-27T09:37:48Z",
+      "side": 1,
+      "message": "Urrk, we now require approval from non-uploader. :( keiichiw@, sorry for can you +2 again? I have only added one TEST line to the commit log and that was enough to remove your +2 apparently. :/",
+      "revId": "6a3998fe50b9408472bc7850026e06f3abe410bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
