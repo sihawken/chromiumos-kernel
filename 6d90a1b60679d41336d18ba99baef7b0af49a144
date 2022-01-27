@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe8c983_77430bcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-01-27T14:26:17Z",
+      "side": 1,
+      "message": "fs/ext4/ioctl.c\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n                range.minlen \u003d max((unsigned int)range.minlen,\n                                   q-\u003elimits.discard_granularity);\n                ret \u003d ext4_trim_fs(sb, \u0026range, flags);\n||||||| b0ee52316847\n                range.minlen \u003d max((unsigned int)range.minlen,\n                                   q-\u003elimits.discard_granularity);\n                ret \u003d ext4_trim_fs(sb, \u0026range);\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n                ret \u003d ext4_trim_fs(sb, \u0026range);\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v4.4.300\n\nupstream removes max check.  so accept that.\nupstream c8b75d33e1fc2 moved that check elsewhere.\n",
+      "revId": "6d90a1b60679d41336d18ba99baef7b0af49a144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
