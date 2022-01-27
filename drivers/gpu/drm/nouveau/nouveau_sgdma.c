@@ -104,7 +104,11 @@ nouveau_sgdma_create_ttm(struct ttm_buffer_object *bo, uint32_t page_flags)
 	else
 		nvbe->ttm.ttm.func = &nv50_sgdma_backend;
 
+<<<<<<< HEAD   (1f989f BACKPORT: drm/i915/dp: Do not grab crtc modeset lock in inte)
 	if (ttm_dma_tt_init(&nvbe->ttm, bo, page_flags)) {
+=======
+	if (ttm_dma_tt_init(&nvbe->ttm, bdev, size, page_flags, dummy_read_page)) {
+>>>>>>> BRANCH (bbb957 Linux 4.14.263)
 		kfree(nvbe);
 		return NULL;
 	}

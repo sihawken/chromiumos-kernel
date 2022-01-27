@@ -991,9 +991,13 @@ resizefs_out:
 		    sizeof(range)))
 			return -EFAULT;
 
+<<<<<<< HEAD   (1f989f BACKPORT: drm/i915/dp: Do not grab crtc modeset lock in inte)
 		range.minlen = max((unsigned int)range.minlen,
 				   q->limits.discard_granularity);
 		ret = ext4_trim_fs(sb, &range, flags);
+=======
+		ret = ext4_trim_fs(sb, &range);
+>>>>>>> BRANCH (bbb957 Linux 4.14.263)
 		if (ret < 0)
 			return ret;
 
