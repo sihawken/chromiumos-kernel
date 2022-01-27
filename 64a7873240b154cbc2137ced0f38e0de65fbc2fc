@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80e404e_48869959",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2022-01-27T00:39:51Z",
+      "side": 1,
+      "message": "Resolved the conflict by re-sync then re-merge, Running CQ+1 to confirm it was resolved.\n",
+      "revId": "64a7873240b154cbc2137ced0f38e0de65fbc2fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
