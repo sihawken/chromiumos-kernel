@@ -243,6 +243,7 @@ static void *vb2_dc_alloc(struct vb2_buffer *vb,
 		return ERR_PTR(-ENOMEM);
 
 	buf->attrs = vb->vb2_queue->dma_attrs;
+<<<<<<< HEAD   (418dd1 UPSTREAM: mt76: fix key pointer overwrite in mt7921s_write_t)
 	buf->dma_dir = vb->vb2_queue->dma_dir;
 	buf->vb = vb;
 	buf->non_coherent_mem = vb->vb2_queue->non_coherent_mem;
@@ -258,6 +259,13 @@ static void *vb2_dc_alloc(struct vb2_buffer *vb,
 
 	if (ret) {
 		dev_err(dev, "dma alloc of size %ld failed\n", size);
+=======
+	buf->cookie = dma_alloc_attrs(dev, size, &buf->dma_addr,
+				      GFP_KERNEL | vb->vb2_queue->gfp_flags,
+				      buf->attrs);
+	if (!buf->cookie) {
+		dev_err(dev, "dma_alloc_coherent of size %lu failed\n", size);
+>>>>>>> BRANCH (e8a299 Linux 5.15.17)
 		kfree(buf);
 		return ERR_PTR(-ENOMEM);
 	}
@@ -298,9 +306,9 @@ static int vb2_dc_mmap(void *buf_priv, struct vm_area_struct *vma)
 
 	vma->vm_ops->open(vma);
 
-	pr_debug("%s: mapped dma addr 0x%08lx at 0x%08lx, size %ld\n",
-		__func__, (unsigned long)buf->dma_addr, vma->vm_start,
-		buf->size);
+	pr_debug("%s: mapped dma addr 0x%08lx at 0x%08lx, size %lu\n",
+		 __func__, (unsigned long)buf->dma_addr, vma->vm_start,
+		 buf->size);
 
 	return 0;
 }
