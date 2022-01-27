@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ebd24c6_e49158de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-01-27T18:41:33Z",
+      "side": 1,
+      "message": "Thanks for the review, Rob.\n\nJust wanted to clarify, who are we waiting on to provide a +2 here? Is it Eric, Bhanu or Diana?",
+      "revId": "d2260700fe79ff3a8509d52a7979338c01b49f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3898898_beb0cd7f",
