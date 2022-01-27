@@ -68,6 +68,24 @@
       "parentUuid": "d3898898_beb0cd7f",
       "revId": "d2260700fe79ff3a8509d52a7979338c01b49f07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3acf2f0b_a23784cd",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2022-01-27T00:37:12Z",
+      "side": 1,
+      "message": "Thank you for the links. So we need CROS_EC_TYPEC enabled so the tests can access type c info from the EC. I don\u0027t know if enabling USB_ROLE_SWITCH will cause unexpected side effects. Did functionally test the type-c ports after enabling this?",
+      "parentUuid": "8e756bfd_baeb6ab4",
+      "revId": "d2260700fe79ff3a8509d52a7979338c01b49f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
