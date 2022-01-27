@@ -16,6 +16,23 @@
       "message": "Resolved the conflict by re-sync then re-merge, Running CQ+1 to confirm it was resolved.\n",
       "revId": "64a7873240b154cbc2137ced0f38e0de65fbc2fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "078741f0_27c30cc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-01-27T01:36:24Z",
+      "side": 1,
+      "message": "please add a CQ-depend on FW CL. You should create a circular dependency on the FW CLs because it is possible some of the changes in driver go along with updated FW.",
+      "revId": "64a7873240b154cbc2137ced0f38e0de65fbc2fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
