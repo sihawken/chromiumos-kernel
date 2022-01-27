@@ -346,24 +346,11 @@
 
 				ssusb@MT8186_POWER_DOMAIN_SSUSB {
 					reg = <MT8186_POWER_DOMAIN_SSUSB>;
-					clocks = <&topckgen CLK_TOP_SSUSB_XHCI>,
-						 <&topckgen CLK_TOP_SSUSB_TOP_1P>,
-						 <&topckgen CLK_TOP_SSUSB_XHCI_1P>,
-						 <&topckgen CLK_TOP_USB_TOP>,
-						 <&infracfg_ao CLK_INFRA_AO_SSUSB_TOP_REF>;
-					clock-names= "ssusb0", "ssusb1", "ssusb2", "ssusb3", "ssusb-0";
 					#power-domain-cells = <0>;
 				};
 
 				ssusb_p1@MT8186_POWER_DOMAIN_SSUSB_P1 {
 					reg = <MT8186_POWER_DOMAIN_SSUSB_P1>;
-					clocks = <&topckgen CLK_TOP_SSUSB_XHCI>,
-						 <&topckgen CLK_TOP_SSUSB_TOP_1P>,
-						 <&topckgen CLK_TOP_SSUSB_XHCI_1P>,
-						 <&topckgen CLK_TOP_USB_TOP>,
-						 <&infracfg_ao CLK_INFRA_AO_SSUSB_TOP_P1_REF>;
-					clock-names= "ssusb_p10", "ssusb_p11", "ssusb_p12",
-							 "ssusb_p13", "ssusb_p1-0";
 					#power-domain-cells = <0>;
 				};
 
@@ -915,8 +902,9 @@
 			clocks = <&topckgen CLK_TOP_USB_TOP>,
 				 <&infracfg_ao CLK_INFRA_AO_SSUSB_TOP_XHCI>,
 				 <&infracfg_ao CLK_INFRA_AO_SSUSB_TOP_HCLK>,
-				 <&infracfg_ao CLK_INFRA_AO_ICUSB>;
-			clock-names = "sys_ck", "ref_ck", "mcu_ck", "dma_ck";
+				 <&infracfg_ao CLK_INFRA_AO_ICUSB>,
+				 <&infracfg_ao CLK_INFRA_AO_SSUSB_TOP_REF>;
+			clock-names = "sys_ck", "ref_ck", "mcu_ck", "dma_ck", "xhci_ck";
 			power-domains = <&spm MT8186_POWER_DOMAIN_SSUSB>;
 			#address-cells = <2>;
 			#size-cells = <2>;
@@ -934,8 +922,9 @@
 				   <&u3port1 PHY_TYPE_USB3>;
 			clocks = <&infracfg_ao CLK_INFRA_AO_SSUSB_TOP_P1_SYS>,
 				 <&infracfg_ao CLK_INFRA_AO_SSUSB_TOP_P1_XHCI>,
-				 <&infracfg_ao CLK_INFRA_AO_SSUSB_TOP_P1_HCLK>;
-			clock-names = "sys_ck", "ref_ck", "mcu_ck";
+				 <&infracfg_ao CLK_INFRA_AO_SSUSB_TOP_P1_HCLK>,
+				 <&infracfg_ao CLK_INFRA_AO_SSUSB_TOP_P1_REF>;
+			clock-names = "sys_ck", "ref_ck", "mcu_ck", "xhci_ck";
 			power-domains = <&spm MT8186_POWER_DOMAIN_SSUSB_P1>;
 			#address-cells = <2>;
 			#size-cells = <2>;
