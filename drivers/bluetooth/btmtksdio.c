@@ -1247,8 +1247,14 @@ static int btmtksdio_runtime_suspend(struct device *dev)
 	if (!bdev)
 		return 0;
 
+<<<<<<< HEAD   (82670c CHROMIUM: media: intel/ipu6: calculate the TSC based on the )
 	if (!test_bit(BTMTKSDIO_FUNC_ENABLED, &bdev->tx_state))
 		return 0;
+=======
+	sdio_set_host_pm_flags(func, MMC_PM_KEEP_POWER);
+
+	sdio_claim_host(bdev->func);
+>>>>>>> BRANCH (a83eb3 CHROMIUM: Revert "ath11k: clear the keys properly via DISABL)
 
 	sdio_set_host_pm_flags(func, MMC_PM_KEEP_POWER);
 

@@ -368,7 +368,12 @@ struct hid_item {
 /* BIT(9) reserved for backward compatibility, was NO_INIT_INPUT_REPORTS */
 #define HID_QUIRK_ALWAYS_POLL			BIT(10)
 #define HID_QUIRK_INPUT_PER_APP			BIT(11)
+<<<<<<< HEAD   (82670c CHROMIUM: media: intel/ipu6: calculate the TSC based on the )
 #define HID_QUIRK_DEVICE_IS_DIGITIZER		BIT(12)
+=======
+#define HID_QUIRK_X_INVERT			BIT(12)
+#define HID_QUIRK_Y_INVERT			BIT(13)
+>>>>>>> BRANCH (a83eb3 CHROMIUM: Revert "ath11k: clear the keys properly via DISABL)
 #define HID_QUIRK_SKIP_OUTPUT_REPORTS		BIT(16)
 #define HID_QUIRK_SKIP_OUTPUT_REPORT_ID		BIT(17)
 #define HID_QUIRK_NO_OUTPUT_REPORTS_ON_INTR_EP	BIT(18)

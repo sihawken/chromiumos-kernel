@@ -2104,12 +2104,19 @@ static int default_attr_update(struct amdgpu_device *adev, struct amdgpu_device_
 		}
 	}
 
+<<<<<<< HEAD   (82670c CHROMIUM: media: intel/ipu6: calculate the TSC based on the )
 	if (DEVICE_ATTR_IS(pp_dpm_dcefclk)) {
 		/* SMU MP1 does not support dcefclk level setting */
 		if (asic_type >= CHIP_NAVI10) {
 			dev_attr->attr.mode &= ~S_IWUGO;
 			dev_attr->store = NULL;
 		}
+=======
+	/* setting should not be allowed from VF */
+	if (amdgpu_sriov_vf(adev)) {
+		dev_attr->attr.mode &= ~S_IWUGO;
+		dev_attr->store = NULL;
+>>>>>>> BRANCH (a83eb3 CHROMIUM: Revert "ath11k: clear the keys properly via DISABL)
 	}
 
 #undef DEVICE_ATTR_IS

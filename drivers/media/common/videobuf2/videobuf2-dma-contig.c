@@ -242,6 +242,7 @@ static void *vb2_dc_alloc(struct vb2_buffer *vb,
 	if (!buf)
 		return ERR_PTR(-ENOMEM);
 
+<<<<<<< HEAD   (82670c CHROMIUM: media: intel/ipu6: calculate the TSC based on the )
 	buf->attrs = vb->vb2_queue->dma_attrs;
 	buf->dma_dir = vb->vb2_queue->dma_dir;
 	buf->vb = vb;
@@ -258,6 +259,13 @@ static void *vb2_dc_alloc(struct vb2_buffer *vb,
 
 	if (ret) {
 		dev_err(dev, "dma alloc of size %ld failed\n", size);
+=======
+	buf->attrs = attrs;
+	buf->cookie = dma_alloc_attrs(dev, size, &buf->dma_addr,
+					GFP_KERNEL | gfp_flags, buf->attrs);
+	if (!buf->cookie) {
+		dev_err(dev, "dma_alloc_coherent of size %lu failed\n", size);
+>>>>>>> BRANCH (a83eb3 CHROMIUM: Revert "ath11k: clear the keys properly via DISABL)
 		kfree(buf);
 		return ERR_PTR(-ENOMEM);
 	}
@@ -298,9 +306,9 @@ static int vb2_dc_mmap(void *buf_priv, struct vm_area_struct *vma)
 
 	vma->vm_ops->open(vma);
 
-	pr_debug("%s: mapped dma addr 0x%08lx at 0x%08lx, size %ld\n",
-		__func__, (unsigned long)buf->dma_addr, vma->vm_start,
-		buf->size);
+	pr_debug("%s: mapped dma addr 0x%08lx at 0x%08lx, size %lu\n",
+		 __func__, (unsigned long)buf->dma_addr, vma->vm_start,
+		 buf->size);
 
 	return 0;
 }

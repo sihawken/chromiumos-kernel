@@ -332,8 +332,11 @@ static int venus_probe(struct platform_device *pdev)
 	if (ret)
 		goto err_core_put;
 
+<<<<<<< HEAD   (82670c CHROMIUM: media: intel/ipu6: calculate the TSC based on the )
 	venus_assign_register_offsets(core);
 
+=======
+>>>>>>> BRANCH (a83eb3 CHROMIUM: Revert "ath11k: clear the keys properly via DISABL)
 	ret = v4l2_device_register(dev, &core->v4l2_dev);
 	if (ret)
 		goto err_core_deinit;
@@ -352,11 +355,11 @@ static int venus_probe(struct platform_device *pdev)
 
 	ret = venus_firmware_init(core);
 	if (ret)
-		goto err_runtime_disable;
+		goto err_of_depopulate;
 
 	ret = venus_boot(core);
 	if (ret)
-		goto err_runtime_disable;
+		goto err_firmware_deinit;
 
 	ret = hfi_core_resume(core, true);
 	if (ret)
@@ -388,6 +391,10 @@ err_dev_unregister:
 	v4l2_device_unregister(&core->v4l2_dev);
 err_venus_shutdown:
 	venus_shutdown(core);
+err_firmware_deinit:
+	venus_firmware_deinit(core);
+err_of_depopulate:
+	of_platform_depopulate(dev);
 err_runtime_disable:
 	pm_runtime_put_noidle(dev);
 	pm_runtime_set_suspended(dev);
@@ -429,6 +436,11 @@ static int venus_remove(struct platform_device *pdev)
 
 	hfi_destroy(core);
 
+<<<<<<< HEAD   (82670c CHROMIUM: media: intel/ipu6: calculate the TSC based on the )
+=======
+	v4l2_device_unregister(&core->v4l2_dev);
+
+>>>>>>> BRANCH (a83eb3 CHROMIUM: Revert "ath11k: clear the keys properly via DISABL)
 	mutex_destroy(&core->pm_lock);
 	mutex_destroy(&core->lock);
 	venus_dbgfs_deinit(core);
@@ -475,7 +487,12 @@ static __maybe_unused int venus_runtime_suspend(struct device *dev)
 err_video_path:
 	icc_set_bw(core->cpucfg_path, kbps_to_icc(1000), 0);
 err_cpucfg_path:
+<<<<<<< HEAD   (82670c CHROMIUM: media: intel/ipu6: calculate the TSC based on the )
 	pm_ops->core_power(core, POWER_ON);
+=======
+	if (pm_ops->core_power)
+		pm_ops->core_power(core, POWER_ON);
+>>>>>>> BRANCH (a83eb3 CHROMIUM: Revert "ath11k: clear the keys properly via DISABL)
 
 	return ret;
 }
