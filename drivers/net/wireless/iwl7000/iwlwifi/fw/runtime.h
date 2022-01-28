@@ -157,7 +157,12 @@ struct iwl_fw_runtime {
 	u32 geo_rev;
 	u32 geo_num_profiles;
 	bool geo_enabled;
+<<<<<<< HEAD   (472063 CHROMIUM: iwl7000: chromeOS: update and use own ieee80211_da)
 	union iwl_ppag_table_cmd ppag_table;
+=======
+	struct iwl_ppag_chain ppag_chains[IWL_NUM_CHAIN_LIMITS];
+	u32 ppag_flags;
+>>>>>>> BRANCH (02b976 Merge remote-tracking branch 'upstream/chromeos-4.19' into c)
 	u32 ppag_ver;
 	struct iwl_sar_offset_mapping_cmd sgom_table;
 	bool sgom_enabled;
