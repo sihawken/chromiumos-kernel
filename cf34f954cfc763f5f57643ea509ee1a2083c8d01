@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47379584_70c9b057",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-01-28T11:07:50Z",
+      "side": 1,
+      "message": "line is too long",
+      "revId": "cf34f954cfc763f5f57643ea509ee1a2083c8d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a90187_1e93683d",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-01-28T11:07:50Z",
+      "side": 1,
+      "message": "this code base uses single quotes, not double quotes",
+      "revId": "cf34f954cfc763f5f57643ea509ee1a2083c8d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
