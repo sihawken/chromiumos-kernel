@@ -158,6 +158,24 @@
       "parentUuid": "128e9982_4ba683e0",
       "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e231c3_1e8b2c68",
+        "filename": "chromeos/config/termina/x86_64/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-01-31T16:55:17Z",
+      "side": 1,
+      "message": "\u003e We are not discussing what is being built and/or shipped, we are discussing why CONFIG_KVM is not in base.config.\n\nit sounds like you\u0027re being obtuse on purpose\n\nwe don\u0027t want armel for termina.  if we can avoid producing it, then don\u0027t produce it.  if the scripts operate based on what files are here, then delete the files.  if the scripts have armel hardcoded, then maybe we should update the scripts to not hardcode armel for the termina family.  then everything shakes out better.\n\nif you want to do that as a follow up CL in this series, i\u0027d understand.  but from looking at the current stack, it\u0027s not bisectable as-is, so i\u0027m guessing doing it together isn\u0027t a problem.",
+      "parentUuid": "1d9b8260_2e6bc88c",
+      "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
