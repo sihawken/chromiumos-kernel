@@ -104,6 +104,24 @@
       "parentUuid": "bf917bb1_c413a187",
       "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33d00b70_0fb79b32",
+        "filename": "chromeos/config/termina/x86_64/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-01-31T16:30:36Z",
+      "side": 1,
+      "message": "that\u0027s because that\u0027s what the scripts enforce.  it has nothing to do with what we\u0027re actually building or want.  we\u0027ve never built a 32-bit arm termina kernel.  all the arm devices shipping Crostini use 64-bit aarch64 kernels inside the VM.  we never shipped Crostini on a 32-bit arm device, and we\u0027re planning on never doing that since we\u0027re not planning on ever doing a 32-bit arm device again.",
+      "parentUuid": "128e9982_4ba683e0",
+      "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
