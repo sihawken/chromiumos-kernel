@@ -50,6 +50,24 @@
       "message": "why isn\u0027t this set in base.config ?",
       "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2abca9d7_a6cc942e",
+        "filename": "chromeos/config/termina/x86_64/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-01-31T15:56:39Z",
+      "side": 1,
+      "message": "Possibly because we still have arm (32-bit) configurations and those don\u0027t support KVM.",
+      "parentUuid": "56b3f9c2_25ca712d",
+      "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
