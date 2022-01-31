@@ -16,6 +16,23 @@
       "message": "seems fine to me, but up to the kernel team how they want to manage these things, and final naming as to how to differentiate the different kernel family types",
       "revId": "6333208e3513f4b7e37a93d4371e547856d052d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3421243_408ba4eb",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-01-31T18:15:33Z",
+      "side": 1,
+      "message": "To address Mike\u0027s concern should we make this a dictionary of arches for families, or should we adjust the code elsewhere to skip generating \u003carch\u003e/common.config if there are no flavors for the given arch?",
+      "revId": "6333208e3513f4b7e37a93d4371e547856d052d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
