@@ -33,6 +33,24 @@
       "message": "To address Mike\u0027s concern should we make this a dictionary of arches for families, or should we adjust the code elsewhere to skip generating \u003carch\u003e/common.config if there are no flavors for the given arch?",
       "revId": "6333208e3513f4b7e37a93d4371e547856d052d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e056c73_6aebc8fb",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-01-31T18:29:20Z",
+      "side": 1,
+      "message": "I was thinking of having code explicitly not to generate a common.config file if it turns out to be  empty. Having dictionary also is a viable option, but implementing the logic in code seems to be a bit more maintainable I suppose.  Thoughts?",
+      "parentUuid": "d3421243_408ba4eb",
+      "revId": "6333208e3513f4b7e37a93d4371e547856d052d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
