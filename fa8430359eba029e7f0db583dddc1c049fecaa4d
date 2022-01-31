@@ -140,6 +140,24 @@
       "parentUuid": "33d00b70_0fb79b32",
       "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d9b8260_2e6bc88c",
+        "filename": "chromeos/config/termina/x86_64/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-01-31T16:43:22Z",
+      "side": 1,
+      "message": "I have used the kernelconfig script to split configs. The script is not really doing an intelligent split. It does goes through all the configs and filters the common ones to base.cfg and then goes to arch folders to filter out common configs in the arch to common.cfg. I haven\u0027t manually rearranged much after the script did its job. I thought it should be okay to keep it as it is, but can manually work on it if needed.",
+      "parentUuid": "128e9982_4ba683e0",
+      "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
