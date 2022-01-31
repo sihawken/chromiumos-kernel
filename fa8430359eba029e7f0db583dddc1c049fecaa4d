@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12862e3b_e4761af7",
+        "filename": "chromeos/config/termina/arm64/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-01-31T20:38:19Z",
+      "side": 1,
+      "message": "yes, you are right. This was there in the existing config and I was thinking to have as it is. We could probably revisit and remove unwanted CONFIGS as a separate CL",
+      "parentUuid": "4f6980f8_c18c64d5",
+      "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a32969ae_382afdb8",
         "filename": "chromeos/config/termina/arm64/common.config",
         "patchSetId": 3
@@ -65,6 +83,24 @@
       "writtenOn": "2022-01-31T20:19:40Z",
       "side": 1,
       "message": "I think this is covered in a different patch in this series, but we should not need an armel guest kernel for termina.",
+      "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35b1f513_b1b58067",
+        "filename": "chromeos/config/termina/armel/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-01-31T20:38:19Z",
+      "side": 1,
+      "message": "Sure, will remove this. It was a byproduct of the script. Now that I have fixed the script, this would not be present any more.",
+      "parentUuid": "9e6a9a6f_4c54d146",
       "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
