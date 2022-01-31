@@ -68,6 +68,24 @@
       "parentUuid": "56b3f9c2_25ca712d",
       "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf917bb1_c413a187",
+        "filename": "chromeos/config/termina/x86_64/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-01-31T15:59:01Z",
+      "side": 1,
+      "message": "we aren\u0027t building 32-bit termina kernels anywhere.  we never have.\n\nmaybe the configs/scripts are trying to enforce it though.  not sure how hard it would be to disable armel support for the termina family.",
+      "parentUuid": "2abca9d7_a6cc942e",
+      "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
