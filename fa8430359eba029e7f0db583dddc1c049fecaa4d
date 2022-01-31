@@ -122,6 +122,24 @@
       "parentUuid": "128e9982_4ba683e0",
       "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d1b0c0a_fa8108be",
+        "filename": "chromeos/config/termina/x86_64/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-01-31T16:42:58Z",
+      "side": 1,
+      "message": "We are not discussing what is being built and/or shipped, we are discussing why CONFIG_KVM is not in base.config.",
+      "parentUuid": "33d00b70_0fb79b32",
+      "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
