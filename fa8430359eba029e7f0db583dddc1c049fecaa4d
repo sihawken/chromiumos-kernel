@@ -176,6 +176,24 @@
       "parentUuid": "1d9b8260_2e6bc88c",
       "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc95ca0_d81dab93",
+        "filename": "chromeos/config/termina/x86_64/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-01-31T17:18:08Z",
+      "side": 1,
+      "message": "I am not obtuse on purpose. You asked \"why isn\u0027t this set in base.config ?\", and I answered your question. Sure, I absolutely agree that it makes a lot of sense to drop armel configurations for termina (or, in other words, to only generate configs for an architecture if the architecture directory exists). However, again, that is not what you (initially) asked.\nI am not handling this series. I am not asking for any follow-up commits. I was just trying to answer your question. It appears that my answer upset you. My sincere apologies; that was not my intention. I\u0027ll stay out of the discussion to avoid future mishaps.",
+      "parentUuid": "f5e231c3_1e8b2c68",
+      "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
