@@ -86,6 +86,24 @@
       "parentUuid": "2abca9d7_a6cc942e",
       "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "128e9982_4ba683e0",
+        "filename": "chromeos/config/termina/x86_64/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-01-31T16:14:23Z",
+      "side": 1,
+      "message": "This CL does create termina/armel/common.config.",
+      "parentUuid": "bf917bb1_c413a187",
+      "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
