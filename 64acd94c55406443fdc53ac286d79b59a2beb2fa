@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fce7a98_0d133fdb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-02-01T15:53:37Z",
+      "side": 1,
+      "message": "Some spaces",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "64acd94c55406443fdc53ac286d79b59a2beb2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f48edce_c43caceb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-02-01T15:53:37Z",
+      "side": 1,
+      "message": "Many upstream maintainers frown on the complete lack of a description here. The first line is the title and then the description is the later lines.",
+      "revId": "64acd94c55406443fdc53ac286d79b59a2beb2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb2b32a2_7eaa512e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-02-01T15:53:37Z",
+      "side": 1,
+      "message": "Some problems, but also this needs to be posted upstream to mailing lists.",
+      "revId": "64acd94c55406443fdc53ac286d79b59a2beb2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f13a23f1_c4dac6aa",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-crd.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-02-01T15:53:37Z",
+      "side": 1,
+      "message": "Aren\u0027t these (bluetooth0, serial1) already in sc7280-idp.dtsi, which you include above?",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "64acd94c55406443fdc53ac286d79b59a2beb2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "633c412b_c6329605",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-crd.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-02-01T15:53:37Z",
+      "side": 1,
+      "message": "\u0026bluetooth should be sorted here since the sort order for the i2c nodes is based on the node name being referenced, not the new label being added. Thus they sort as \u0026i2c0, not \"ap_tp_i2c\".",
+      "revId": "64acd94c55406443fdc53ac286d79b59a2beb2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
