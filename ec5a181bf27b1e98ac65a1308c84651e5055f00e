@@ -16,6 +16,23 @@
       "message": "Qcom, posted CL chain to upgrade mac80211 driver in sync with upstream. I am planning to try this way of merging the patches.",
       "revId": "ec5a181bf27b1e98ac65a1308c84651e5055f00e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6217c1d_d6498982",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-02-01T18:27:41Z",
+      "side": 1,
+      "message": "can you\n(a) make sure this passes build tests;\n(b) try to get someone from the wifi team to take a pass at this? It\u0027s OK if they\u0027re not kernel experts, but it would be good to try.\n(c) put a few notes about the \"why?\"\nI\u0027m willing to review after that, so re-add me to the Attention Set.\n\nParticularly for (c): e.g., why all the reverts? Were the conflicts in the original UPSTREAM cherry-picks that made it cleaner to revert and reapply? That doesn\u0027t make a lot of sense, if they were UPSTREAM and not BACKPORT.\n\nAnd did you get any kind of Sean-bot checks for this? That\u0027s a big reason I like individual CLs: I have to do less effort on checking that your UPSTREAM cherry-pick really matches upstream.",
+      "revId": "ec5a181bf27b1e98ac65a1308c84651e5055f00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
