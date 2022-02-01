@@ -227,6 +227,8 @@ struct q6v5 {
 	size_t mba_size;
 	size_t dp_size;
 
+	phys_addr_t mdata_phys;
+
 	phys_addr_t mpss_phys;
 	phys_addr_t mpss_reloc;
 	size_t mpss_size;
@@ -1003,40 +1005,43 @@ static void q6v5proc_halt_axi_port(struct q6v5 *qproc,
 
 static int q6v5_mpss_init_image(struct q6v5 *qproc, const struct firmware *fw)
 {
-	unsigned long dma_attrs = DMA_ATTR_FORCE_CONTIGUOUS;
-	dma_addr_t phys;
 	void *metadata;
 	int mdata_perm;
 	int xferop_ret;
 	size_t size;
-	void *ptr;
+	void *mdata_region;
 	int ret;
 
 	metadata = qcom_mdt_read_metadata(fw, &size);
 	if (IS_ERR(metadata))
 		return PTR_ERR(metadata);
 
-	ptr = dma_alloc_attrs(qproc->dev, size, &phys, GFP_KERNEL, dma_attrs);
-	if (!ptr) {
+	mdata_region = memremap(qproc->mdata_phys, size, MEMREMAP_WC);
+	if (!mdata_region) {
 		kfree(metadata);
-		dev_err(qproc->dev, "failed to allocate mdt buffer\n");
-		return -ENOMEM;
+		dev_err(qproc->dev, "unable to map memory region: %pa+%zx\n",
+			&qproc->mdata_phys, size);
+		return -EBUSY;
 	}
 
-	memcpy(ptr, metadata, size);
+	memcpy(mdata_region, metadata, size);
+
+	memunmap(mdata_region);
+
+	mb();
 
 	/* Hypervisor mapping to access metadata by modem */
 	mdata_perm = BIT(QCOM_SCM_VMID_HLOS);
 	ret = q6v5_xfer_mem_ownership(qproc, &mdata_perm, false, true,
-				      phys, size);
+				      qproc->mdata_phys, size);
 	if (ret) {
 		dev_err(qproc->dev,
 			"assigning Q6 access to metadata failed: %d\n", ret);
 		ret = -EAGAIN;
-		goto free_dma_attrs;
+		goto free_mdata;
 	}
 
-	writel(phys, qproc->rmb_base + RMB_PMI_META_DATA_REG);
+	writel(qproc->mdata_phys, qproc->rmb_base + RMB_PMI_META_DATA_REG);
 	writel(RMB_CMD_META_DATA_READY, qproc->rmb_base + RMB_MBA_COMMAND_REG);
 
 	ret = q6v5_rmb_mba_wait(qproc, RMB_MBA_META_DATA_AUTH_SUCCESS, 1000);
@@ -1047,13 +1052,12 @@ static int q6v5_mpss_init_image(struct q6v5 *qproc, const struct firmware *fw)
 
 	/* Metadata authentication done, remove modem access */
 	xferop_ret = q6v5_xfer_mem_ownership(qproc, &mdata_perm, true, false,
-					     phys, size);
+					     qproc->mdata_phys, size);
 	if (xferop_ret)
 		dev_warn(qproc->dev,
 			 "mdt buffer not reclaimed system may become unstable\n");
 
-free_dma_attrs:
-	dma_free_attrs(qproc->dev, size, ptr, phys, dma_attrs);
+free_mdata:
 	kfree(metadata);
 
 	return ret < 0 ? ret : 0;
@@ -1934,6 +1938,17 @@ static int q6v5_alloc_memory_region(struct q6v5 *qproc)
 
 	qproc->mpss_phys = qproc->mpss_reloc = r.start;
 	qproc->mpss_size = resource_size(&r);
+
+	node = of_parse_phandle(qproc->dev->of_node, "memory-region", 2);
+
+	ret = of_address_to_resource(node, 0, &r);
+	if (ret) {
+		dev_err(qproc->dev, "unable to resolve mdata region\n");
+		return ret;
+	}
+	of_node_put(node);
+
+	qproc->mdata_phys = r.start;
 
 	return 0;
 }
