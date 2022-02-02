@@ -39,6 +39,8 @@
 #define REG_RESET	0x118
 #define REG_ERRORSTATUS	0x124
 #define REG_IOCOLOR	0x300
+#define REG_IODATARATE	0x304
+#define REG_IOPIXELMODE	0x308
 
 #define REG_IRQ_MASK	0x1008
 #define REG_IRQ_CLR	0x100c
@@ -834,6 +836,8 @@ static int fb_probe(struct platform_device *pdev)
 	/* initialize hw */
 	writel(1, vdev->iobase + REG_RESET);
 	writel(0, vdev->iobase + REG_DEVSAMEAB);
+	writel(1, vdev->iobase + REG_IODATARATE);
+	writel(1, vdev->iobase + REG_IOPIXELMODE);
 
 	/* initialize rest of driver struct */
 	vdev->dev = dev;
