@@ -34,6 +34,23 @@
       "parentUuid": "94628640_0426b953",
       "revId": "41ab035d06f15980a64f50c21434080d0647ce54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78c3908_3fd5e261",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2022-02-02T16:31:12Z",
+      "side": 1,
+      "message": "CQ is broken atm. Raul will resubmit when it\u0027s working again.",
+      "revId": "41ab035d06f15980a64f50c21434080d0647ce54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
