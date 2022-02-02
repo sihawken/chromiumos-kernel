@@ -16,6 +16,24 @@
       "message": "Has this patch been sent for review upstream?",
       "revId": "41ab035d06f15980a64f50c21434080d0647ce54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c37eb63_39212a14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375936
+      },
+      "writtenOn": "2022-02-02T09:13:01Z",
+      "side": 1,
+      "message": "sent for upstream review. Let this patch to be merged as chromium-patch at this moment, will revert once we have upstream review.",
+      "parentUuid": "94628640_0426b953",
+      "revId": "41ab035d06f15980a64f50c21434080d0647ce54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
