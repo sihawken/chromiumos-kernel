@@ -1666,11 +1666,41 @@ static int __maybe_unused qcom_pcie_pm_suspend_noirq(struct device *dev)
 	int ret = 0;
 	struct qcom_pcie *pcie = dev_get_drvdata(dev);
 	struct dw_pcie *pci = pcie->pci;
+	struct pcie_port *pp = &pci->pp;
+	struct pci_bus *child, *root_bus = NULL;
+	struct pci_dev *pdev;
 
 	if (!dw_pcie_link_up(pci)) {
 		dev_dbg(dev, "Power has been turned off already\n");
 		return ret;
 	}
+
+	list_for_each_entry(child, &pp->bridge->bus->children, node) {
+		if (child->parent == pp->bridge->bus) {
+			root_bus = child;
+			break;
+		}
+	}
+
+	if (!root_bus) {
+		dev_err(pci->dev, "Failed to find devices\n");
+		return ret;
+	}
+
+	list_for_each_entry(pdev, &root_bus->devices, bus_list) {
+		if (PCI_SLOT(pdev->devfn) == 0){
+			pp->pci_dev = pdev;
+			break;
+		}
+	}
+
+	ret = pci_save_state(pdev);
+	if (ret) {
+		dev_err(dev, "fail to save state.\n", ret);
+		return ret;
+	}
+
+	pci->saved_state = pci_store_saved_state(pdev);
 
 	/* Send PME turnoff msg */
 	ret = qcom_pcie_send_pme_turnoff_msg(pcie);
@@ -1690,6 +1720,7 @@ static int __maybe_unused qcom_pcie_pm_resume_noirq(struct device *dev)
 	struct qcom_pcie *pcie = dev_get_drvdata(dev);
 	struct dw_pcie *pci = pcie->pci;
 	struct pcie_port *pp = &pci->pp;
+	struct pci_dev *pdev = pp->pci_dev;
 
 	/* Initialize PCIe host */
 	ret = qcom_pcie_host_init(pp);
@@ -1706,6 +1737,12 @@ static int __maybe_unused qcom_pcie_pm_resume_noirq(struct device *dev)
 	ret = dw_pcie_wait_for_link(pci);
 	if (ret)
 		dev_err(dev, "Link never came up, Resume failed\n");
+
+	if (pdev) {
+		dev_dbg(dev, "PCIe : restore config space\n");
+		pci_load_and_free_saved_state(pdev, &pci->saved_state);
+		pci_restore_state(pdev);
+	}
 
 	return ret;
 }

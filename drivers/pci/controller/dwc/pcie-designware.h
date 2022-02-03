@@ -193,6 +193,7 @@ struct pcie_port {
 	u16			msi_msg;
 	dma_addr_t		msi_data;
 	struct irq_chip		*msi_irq_chip;
+	struct pci_dev 		*pci_dev;
 	u32			num_vectors;
 	u32			irq_mask[MAX_MSI_CTRLS];
 	struct pci_host_bridge  *bridge;
@@ -269,6 +270,7 @@ struct dw_pcie {
 	struct pcie_port	pp;
 	struct dw_pcie_ep	ep;
 	const struct dw_pcie_ops *ops;
+	struct pci_saved_state  *saved_state;
 	unsigned int		version;
 	int			num_lanes;
 	int			link_gen;
