@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06a9aea9_6f20d68b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-02-03T19:55:07Z",
+      "side": 1,
+      "message": "Looks good to me. I shall incorporate this in splitconfig CL as well. Thanks",
+      "revId": "7fe9359e09ec3dcac831752f9ce9cf6bf3d09f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
