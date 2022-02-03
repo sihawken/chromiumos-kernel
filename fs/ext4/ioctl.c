@@ -609,9 +609,13 @@ resizefs_out:
 		    sizeof(range)))
 			return -EFAULT;
 
+<<<<<<< HEAD   (90921f Revert "BACKPORT: FROMGIT: Bluetooth: Fix Advertisement Moni)
 		range.minlen = max((unsigned int)range.minlen,
 				   q->limits.discard_granularity);
 		ret = ext4_trim_fs(sb, &range, flags);
+=======
+		ret = ext4_trim_fs(sb, &range);
+>>>>>>> BRANCH (db882c CHROMIUM: Revert "drm/i915: Flush TLBs before releasing back)
 		if (ret < 0)
 			return ret;
 

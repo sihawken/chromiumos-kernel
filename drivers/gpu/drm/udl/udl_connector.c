@@ -30,9 +30,15 @@ static bool udl_get_edid_block(struct udl_device *udl, int block_idx,
 	for (i = 0; i < EDID_LENGTH; i++) {
 		int bval = (i + block_idx * EDID_LENGTH) << 8;
 		ret = usb_control_msg(udl->udev,
+<<<<<<< HEAD   (90921f Revert "BACKPORT: FROMGIT: Bluetooth: Fix Advertisement Moni)
 				      usb_rcvctrlpipe(udl->udev, 0),
 					  (0x02), (0x80 | (0x02 << 5)), bval,
 					  0xA1, read_buff, 2, HZ);
+=======
+				      usb_rcvctrlpipe(udl->udev, 0), (0x02),
+				      (0x80 | (0x02 << 5)), i << 8, 0xA1, rbuf, 2,
+				      1000);
+>>>>>>> BRANCH (db882c CHROMIUM: Revert "drm/i915: Flush TLBs before releasing back)
 		if (ret < 1) {
 			DRM_ERROR("Read EDID byte %d failed err %x\n", i, ret);
 			kfree(read_buff);

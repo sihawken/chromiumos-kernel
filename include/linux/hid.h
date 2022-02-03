@@ -797,6 +797,14 @@ static inline bool hid_is_using_ll_driver(struct hid_device *hdev,
 	return hdev->ll_driver == driver;
 }
 
+<<<<<<< HEAD   (90921f Revert "BACKPORT: FROMGIT: Bluetooth: Fix Advertisement Moni)
+=======
+static inline bool hid_is_usb(struct hid_device *hdev)
+{
+	return hid_is_using_ll_driver(hdev, &usb_hid_driver);
+}
+
+>>>>>>> BRANCH (db882c CHROMIUM: Revert "drm/i915: Flush TLBs before releasing back)
 #define	PM_HINT_FULLON	1<<5
 #define PM_HINT_NORMAL	1<<1
 

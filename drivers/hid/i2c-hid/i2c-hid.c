@@ -803,6 +803,7 @@ struct hid_ll_driver i2c_hid_ll_driver = {
 	.raw_request = i2c_hid_raw_request,
 };
 EXPORT_SYMBOL_GPL(i2c_hid_ll_driver);
+<<<<<<< HEAD   (90921f Revert "BACKPORT: FROMGIT: Bluetooth: Fix Advertisement Moni)
 
 static int i2c_hid_hw_power_on(struct i2c_hid *ihid)
 {
@@ -831,6 +832,8 @@ static int i2c_hid_hw_power_off(struct i2c_hid *ihid)
 
 	return regulator_disable(ihid->supply);
 }
+=======
+>>>>>>> BRANCH (db882c CHROMIUM: Revert "drm/i915: Flush TLBs before releasing back)
 
 static int i2c_hid_init_irq(struct i2c_client *client)
 {
