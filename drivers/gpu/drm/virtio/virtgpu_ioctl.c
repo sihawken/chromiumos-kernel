@@ -857,7 +857,11 @@ static int virtio_gpu_context_init_ioctl(struct drm_device *dev,
 	if (vfpriv->ring_idx_mask) {
 		valid_ring_mask = 0;
 		for (i = 0; i < vfpriv->num_rings; i++)
+<<<<<<< HEAD   (70f116 CHROMIUM: config: enable CONFIG_XFRM_INTERFACE)
 			valid_ring_mask |= 1ULL << i;
+=======
+			valid_ring_mask |= 1 << i;
+>>>>>>> BRANCH (c57684 BACKPORT: drm/amd/display: Changed pipe split policy to allo)
 
 		if (~valid_ring_mask & vfpriv->ring_idx_mask) {
 			ret = -EINVAL;
