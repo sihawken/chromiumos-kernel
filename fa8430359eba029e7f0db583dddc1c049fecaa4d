@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d2b1058_0fe8c8a2",
+        "filename": "chromeos/config/termina/arm64/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-04T08:41:24Z",
+      "side": 1,
+      "message": "if you aren\u0027t getting to them in your patchseries, please file bug(s) for the team to investigate.  these excess unused options are not free.",
+      "parentUuid": "12862e3b_e4761af7",
+      "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a32969ae_382afdb8",
         "filename": "chromeos/config/termina/arm64/common.config",
         "patchSetId": 3
@@ -298,6 +316,24 @@
       "side": 1,
       "message": "I am not obtuse on purpose. You asked \"why isn\u0027t this set in base.config ?\", and I answered your question. Sure, I absolutely agree that it makes a lot of sense to drop armel configurations for termina (or, in other words, to only generate configs for an architecture if the architecture directory exists). However, again, that is not what you (initially) asked.\nI am not handling this series. I am not asking for any follow-up commits. I was just trying to answer your question. It appears that my answer upset you. My sincere apologies; that was not my intention. I\u0027ll stay out of the discussion to avoid future mishaps.",
       "parentUuid": "f5e231c3_1e8b2c68",
+      "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce80595e_f04b6dac",
+        "filename": "chromeos/config/termina/x86_64/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-02-04T08:41:24Z",
+      "side": 1,
+      "message": "no worries\n\nit seems CONFIG_KVM still isn\u0027t showing up in the latest PS even though we only have x86_64 \u0026 arm64.   i\u0027m guessing the difference in defaults is to blame at this point -- arm64 defaults it to on while x86_64 does not.  kind of feels like something splitconfig should handle more intelligently, but that\u0027s not something we can/should address here.",
+      "parentUuid": "adc95ca0_d81dab93",
       "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
