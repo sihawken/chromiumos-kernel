@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0eeba00_fd2f166d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2022-02-04T22:34:06Z",
+      "side": 1,
+      "message": "Which fpga version does this actually work with? I can\u0027t find anything that sets REG_VERSION \u003d 0xc0fb0000 in the verilog CLs.\n\nCan you provide a binary?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 4
+      },
+      "revId": "89445cb11a11de9a3c1a211f6aaa7ffb899c7c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74eb4191_7435eefb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2022-02-04T22:34:06Z",
+      "side": 1,
+      "message": "So here I was wondering why I didn\u0027t have a /dev/video0. Then I checked dmesg.\n\n\u003e [    2.962847] chv3-fb c0050000.video: wrong framebuffer version: expected 0fb0000, got 112233\n\nHurray, can confirm that this CL works great!",
+      "revId": "89445cb11a11de9a3c1a211f6aaa7ffb899c7c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
