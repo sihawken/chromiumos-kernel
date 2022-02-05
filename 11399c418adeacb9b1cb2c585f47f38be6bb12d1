@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2302c91d_584943fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2022-02-05T02:27:56Z",
+      "side": 1,
+      "message": "Marking +1 as LGTM for sending to upstream review.",
+      "revId": "11399c418adeacb9b1cb2c585f47f38be6bb12d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
