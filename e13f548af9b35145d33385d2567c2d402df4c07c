@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da9e5c0_20070eb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-02-05T13:46:31Z",
+      "side": 1,
+      "message": "The commit message SHA is wrong, it\u0027s this one:\nd491a2c2cf96 jiasheng@iscas.ac.cn      2022-01-27  ASoC: mediatek: Check for error clk pointer\n",
+      "revId": "e13f548af9b35145d33385d2567c2d402df4c07c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
