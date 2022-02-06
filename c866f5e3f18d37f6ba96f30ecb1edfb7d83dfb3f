@@ -69,6 +69,24 @@
       "parentUuid": "769dc52c_c2a98d5b",
       "revId": "c866f5e3f18d37f6ba96f30ecb1edfb7d83dfb3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b40a1c39_eafdcb86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-02-06T17:07:26Z",
+      "side": 1,
+      "message": "Good question. That was not intentional. It was supposed to be a separate CL.",
+      "parentUuid": "9cfc3532_56443ec5",
+      "revId": "c866f5e3f18d37f6ba96f30ecb1edfb7d83dfb3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
