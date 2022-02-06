@@ -628,6 +628,104 @@ static const struct cs35l41_otp_packed_element_t otp_map_2[CS35L41_NUM_OTP_ELEM]
 	{ 0x00017044,	0,	24 }, /*LOT_NUMBER*/
 };
 
+static const struct reg_sequence cs35l41_safe_to_reset[] = {
+	{ 0x00000040,			0x00000055 },
+	{ 0x00000040,			0x000000AA },
+	{ 0x0000393C,			0x000000C0, 6000},
+	{ 0x0000393C,			0x00000000 },
+	{ 0x00007414,			0x00C82222 },
+	{ 0x0000742C,			0x00000000 },
+	{ 0x00000040,			0x000000CC },
+	{ 0x00000040,			0x00000033 },
+};
+
+static const struct reg_sequence cs35l41_active_to_safe[] = {
+	{ 0x00000040,			0x00000055 },
+	{ 0x00000040,			0x000000AA },
+	{ 0x00007438,			0x00585941 },
+	{ CS35L41_PWR_CTRL1,		0x00000000 },
+	{ 0x0000742C,			0x00000009, 3000 },
+	{ 0x00007438,			0x00580941 },
+	{ 0x00000040,			0x000000CC },
+	{ 0x00000040,			0x00000033 },
+};
+
+static const struct reg_sequence cs35l41_safe_to_active[] = {
+	{ 0x00000040,			0x00000055 },
+	{ 0x00000040,			0x000000AA },
+	{ 0x0000742C,			0x0000000F },
+	{ 0x0000742C,			0x00000079 },
+	{ 0x00007438,			0x00585941 },
+	{ CS35L41_PWR_CTRL1,		0x00000001, 3000 }, // GLOBAL_EN = 1
+	{ 0x0000742C,			0x000000F9 },
+	{ 0x00007438,			0x00580941 },
+	{ 0x00000040,			0x000000CC },
+	{ 0x00000040,			0x00000033 },
+};
+
+static const struct reg_sequence cs35l41_reset_to_safe[] = {
+	{ 0x00000040,			0x00000055 },
+	{ 0x00000040,			0x000000AA },
+	{ 0x00007438,			0x00585941 },
+	{ 0x00007414,			0x08C82222 },
+	{ 0x0000742C,			0x00000009 },
+	{ 0x00000040,			0x000000CC },
+	{ 0x00000040,			0x00000033 },
+};
+
+void cs35l41_init_ext_boost(struct regmap *regmap, int vspk_switch)
+{
+	if (vspk_switch)
+		regmap_write(regmap, CS35L41_GPIO1_CTRL1, 0x00000001);
+
+	regmap_multi_reg_write(regmap, cs35l41_reset_to_safe, ARRAY_SIZE(cs35l41_reset_to_safe));
+};
+EXPORT_SYMBOL_GPL(cs35l41_init_ext_boost);
+
+bool cs35l41_can_reset(struct regmap *regmap, int vspk_switch, enum cs35l41_boost_type b_type)
+{
+	if (b_type != CS35L41_EXT_BOOST)
+		return true;
+
+	/* There is only one laptop that this returns false. */
+	if (unlikely(!vspk_switch))
+		return false;
+
+	regmap_write(regmap, CS35L41_GPIO1_CTRL1, 0x00000001);
+	regmap_multi_reg_write(regmap, cs35l41_safe_to_reset, ARRAY_SIZE(cs35l41_safe_to_reset));
+
+	return true;
+};
+EXPORT_SYMBOL_GPL(cs35l41_can_reset);
+
+void cs35l41_global_enable(struct regmap *regmap, enum cs35l41_boost_type b_type, int vspk_switch,
+			   int enable)
+{
+	switch (b_type) {
+	case CS35L41_INT_BOOST:
+		regmap_update_bits(regmap, CS35L41_PWR_CTRL1, CS35L41_GLOBAL_EN_MASK,
+				   enable << CS35L41_GLOBAL_EN_SHIFT);
+		usleep_range(3000, 3100);
+		break;
+	case CS35L41_EXT_BOOST:
+		if (enable) {
+			if (vspk_switch)
+				regmap_write(regmap, CS35L41_GPIO1_CTRL1, 0x00008001);
+			regmap_multi_reg_write(regmap, cs35l41_safe_to_active,
+					       ARRAY_SIZE(cs35l41_safe_to_active));
+		} else {
+			regmap_multi_reg_write(regmap, cs35l41_active_to_safe,
+					       ARRAY_SIZE(cs35l41_active_to_safe));
+			if (vspk_switch)
+				regmap_write(regmap, CS35L41_GPIO1_CTRL1, 0x00000001);
+		}
+		break;
+	default:
+		break;
+	}
+};
+EXPORT_SYMBOL_GPL(cs35l41_global_enable);
+
 static const struct reg_sequence cs35l41_reva0_errata_patch[] = {
 	{ 0x00003854,			 0x05180240 },
 	{ CS35L41_VIMON_SPKMON_RESYNC,	 0x00000000 },

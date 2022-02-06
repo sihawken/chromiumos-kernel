@@ -785,4 +785,9 @@ int cs35l41_set_channels(struct device *dev, struct regmap *reg,
 int cs35l41_boost_config(struct device *dev, struct regmap *regmap, int boost_ind, int boost_cap,
 			 int boost_ipk);
 
+void cs35l41_init_ext_boost(struct regmap *regmap, int vspk_switch);
+bool cs35l41_can_reset(struct regmap *regmap, int vspk_switch, enum cs35l41_boost_type b_type);
+void cs35l41_global_enable(struct regmap *regmap, enum cs35l41_boost_type b_type, int vspk_switch,
+			   int enable);
+
 #endif /* __CS35L41_H */
