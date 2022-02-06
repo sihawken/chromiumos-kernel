@@ -34,6 +34,24 @@
       "parentUuid": "ddce0270_d656a176",
       "revId": "b74f937614f7a41af4b35233158652040e763338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a64dcb_3aa9ea7b",
+        "filename": "drivers/net/ipa/ipa_endpoint.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-02-06T22:47:51Z",
+      "side": 1,
+      "message": "Maybe it is c90, not c99, but either case it is not supported in the version of C expected to be supported in the Linux kernel.",
+      "parentUuid": "0ca2247f_8bcc23fb",
+      "revId": "b74f937614f7a41af4b35233158652040e763338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
