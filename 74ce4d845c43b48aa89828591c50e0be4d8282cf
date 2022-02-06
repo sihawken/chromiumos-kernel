@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfdc549c_0cdb5b9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-02-06T02:13:13Z",
+      "side": 1,
+      "message": "\ndrivers/net/ipa/ipa_endpoint.c\n\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n        if (!endpoint-\u003ereplenish_enabled) {\n                if (add_one)\n                        atomic_inc(\u0026endpoint-\u003ereplenish_saved);\n||||||| f255ac9e8776\n        if (!endpoint-\u003ereplenish_enabled) {\n                if (count)\n                        atomic_add(count, \u0026endpoint-\u003ereplenish_saved);\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n        if (!test_bit(IPA_REPLENISH_ENABLED, endpoint-\u003ereplenish_flags)) {\n                if (count)\n                        atomic_add(count, \u0026endpoint-\u003ereplenish_saved);\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v5.10.97\n\n\nchange our conditional of replinish_enabled to test_bit like upstream did.\n\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n||||||| f255ac9e8776\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n        /* If already active, just update the backlog */\n        if (test_and_set_bit(IPA_REPLENISH_ACTIVE, endpoint-\u003ereplenish_flags)) {\n                if (count)\n                        atomic_add(count, \u0026endpoint-\u003ereplenish_backlog);\n                return;\n        }\n\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v5.10.97\n\naccept upstream, but mod:  atomic_add-\u003eatomic_inc\n\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n        if (add_one)\n                atomic_inc(\u0026endpoint-\u003ereplenish_backlog);\n||||||| f255ac9e8776\n        IF (count)\n                atomic_add(count, \u0026endpoint-\u003ereplenish_backlog);\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n        clear_bit(IPA_REPLENISH_ACTIVE, endpoint-\u003ereplenish_flags);\n\n        if (count)\n                atomic_add(count, \u0026endpoint-\u003ereplenish_backlog);\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v5.10.97\n\n\nthis adds clear_bit before doing atomic_add, so add it ahead of ours as well.\n",
+      "revId": "74ce4d845c43b48aa89828591c50e0be4d8282cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
