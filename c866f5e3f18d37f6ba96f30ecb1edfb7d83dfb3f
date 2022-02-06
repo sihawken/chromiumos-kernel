@@ -16,6 +16,24 @@
       "message": "The fix for the reported compile problem is a poor-man\u0027s fix. It should work, but is far from optimal. I reported the problem upstream. When it is fixed in v5.15.y, we\u0027ll probably get a conflict.",
       "revId": "c866f5e3f18d37f6ba96f30ecb1edfb7d83dfb3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "769dc52c_c2a98d5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-02-06T02:13:01Z",
+      "side": 1,
+      "message": "Next upstream stable release will revert the patch causing the problem solved manually here as well as the patch introducing the problem in the first place.",
+      "parentUuid": "12440ebf_7069f738",
+      "revId": "c866f5e3f18d37f6ba96f30ecb1edfb7d83dfb3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
