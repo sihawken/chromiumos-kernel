@@ -34,6 +34,41 @@
       "parentUuid": "12440ebf_7069f738",
       "revId": "c866f5e3f18d37f6ba96f30ecb1edfb7d83dfb3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cfc3532_56443ec5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-02-06T16:47:35Z",
+      "side": 1,
+      "message": "Also I\u0027m just curious why the mtk-scpsys.c bug was done here rather than as a stand alone revert commit? ",
+      "revId": "c866f5e3f18d37f6ba96f30ecb1edfb7d83dfb3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "017e573e_9bd93fd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-02-06T16:47:35Z",
+      "side": 1,
+      "message": "I see the fix is required, but I dont\u0027 see the failure. Can you give more context about this?",
+      "parentUuid": "769dc52c_c2a98d5b",
+      "revId": "c866f5e3f18d37f6ba96f30ecb1edfb7d83dfb3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
