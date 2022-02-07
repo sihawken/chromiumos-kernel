@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51066c12_8a43ef80",
+        "filename": "chromeos/config/termina/arm64/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-02-07T15:09:53Z",
+      "side": 1,
+      "message": "Done: https://buganizer.corp.google.com/issues/218303496",
+      "parentUuid": "6d2b1058_0fe8c8a2",
+      "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a32969ae_382afdb8",
         "filename": "chromeos/config/termina/arm64/common.config",
         "patchSetId": 3
