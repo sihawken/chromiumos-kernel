@@ -1684,7 +1684,11 @@ void bfq_del_bfqq_busy(struct bfq_data *bfqd, struct bfq_queue *bfqq,
 
 	bfq_clear_bfqq_busy(bfqq);
 
+<<<<<<< HEAD   (f85a69 CHROMIUM: arm64: dts: mt8183: Remove unuse SAR table in kern)
 	bfqd->busy_queues[bfqq->ioprio_class - 1]--;
+=======
+	bfqd->busy_queues--;
+>>>>>>> BRANCH (78eea3 CHROMIUM: Revert "fortify: Explicitly disable Clang support")
 
 	if (bfqq->wr_coeff > 1)
 		bfqd->wr_busy_queues--;

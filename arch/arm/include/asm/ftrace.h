@@ -16,6 +16,15 @@ extern void __gnu_mcount_nc(void);
 
 #ifdef CONFIG_DYNAMIC_FTRACE
 struct dyn_arch_ftrace {
+<<<<<<< HEAD   (f85a69 CHROMIUM: arm64: dts: mt8183: Remove unuse SAR table in kern)
+=======
+#ifdef CONFIG_OLD_MCOUNT
+	bool	old_mcount;
+#endif
+#ifdef CONFIG_ARM_MODULE_PLTS
+	struct module *mod;
+#endif
+>>>>>>> BRANCH (78eea3 CHROMIUM: Revert "fortify: Explicitly disable Clang support")
 };
 
 static inline unsigned long ftrace_call_adjust(unsigned long addr)

@@ -2148,6 +2148,19 @@ static int __init console_setup(char *str)
 	char *s, *options, *brl_options = NULL;
 	int idx;
 
+<<<<<<< HEAD   (f85a69 CHROMIUM: arm64: dts: mt8183: Remove unuse SAR table in kern)
+=======
+	/*
+	 * console="" or console=null have been suggested as a way to
+	 * disable console output. Use ttynull that has been created
+	 * for exacly this purpose.
+	 */
+	if (str[0] == 0 || strcmp(str, "null") == 0) {
+		__add_preferred_console("ttynull", 0, NULL, NULL);
+		return 1;
+	}
+
+>>>>>>> BRANCH (78eea3 CHROMIUM: Revert "fortify: Explicitly disable Clang support")
 	if (_braille_console_setup(&str, &brl_options))
 		return 1;
 
