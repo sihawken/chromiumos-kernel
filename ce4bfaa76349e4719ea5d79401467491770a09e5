@@ -16,6 +16,24 @@
       "message": "Not that it matters, but why u32 and not int as in the upstream kernel ?",
       "revId": "ce4bfaa76349e4719ea5d79401467491770a09e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f76269c1_018e79c0",
+        "filename": "drivers/net/ipa/ipa_endpoint.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-02-07T00:25:14Z",
+      "side": 1,
+      "message": "I did not think to compare with upstream. So I went with u32 because that\u0027s the function argument \u0027count\u0027 type used in v5.10.98. I would rather have them aligned so will fix this.",
+      "parentUuid": "8d2b7647_b9b1af11",
+      "revId": "ce4bfaa76349e4719ea5d79401467491770a09e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
