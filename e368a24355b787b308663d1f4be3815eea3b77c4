@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "deddf97a_3387e7e4",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-02-07T11:39:03Z",
+      "side": 1,
+      "message": "Not needed, I remove it.",
+      "parentUuid": "3cfdf974_0b8d94e7",
+      "range": {
+        "startLine": 290,
+        "startChar": 6,
+        "endLine": 290,
+        "endChar": 16
+      },
+      "revId": "e368a24355b787b308663d1f4be3815eea3b77c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06469843_61d9d662",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-28T12:59:43Z",
       "side": 1,
       "message": "mt8186 is not using fake_efuse. so this is not needed in mt8186 efuse parsing, we can rely on svs_is_supported().\n\nIf for future platform, it\u0027s possible to use fake efuse and the efuse value are same, maybe we can set another function svs_is_not_supported() and set the efuse value there.",
+      "range": {
+        "startLine": 2058,
+        "startChar": 11,
+        "endLine": 2058,
+        "endChar": 21
+      },
+      "revId": "e368a24355b787b308663d1f4be3815eea3b77c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec36d69d_053de5e8",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2058,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-02-07T11:39:03Z",
+      "side": 1,
+      "message": "Not needed, I remove it.",
+      "parentUuid": "06469843_61d9d662",
       "range": {
         "startLine": 2058,
         "startChar": 11,
