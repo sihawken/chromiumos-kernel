@@ -147,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78f8192_d63a02e0",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-crd.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-02-07T16:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09181297_6c305994",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "64acd94c55406443fdc53ac286d79b59a2beb2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "633c412b_c6329605",
@@ -178,6 +202,24 @@
       "side": 1,
       "message": "i will consider this in next patchset",
       "parentUuid": "633c412b_c6329605",
+      "revId": "64acd94c55406443fdc53ac286d79b59a2beb2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f596d3_1b6b8807",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-crd.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-02-07T16:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29ac78ff_5977a0b0",
       "revId": "64acd94c55406443fdc53ac286d79b59a2beb2fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
