@@ -407,6 +407,7 @@ int i915_vma_bind(struct i915_vma *vma,
 	if (work && (bind_flags & ~vma_flags) & vma->vm->bind_async_flags) {
 		struct dma_fence *prev;
 
+<<<<<<< HEAD   (282321 CHROMIUM: Merge 'v5.4.173' into release-R96-14268.B-chromeos)
 		work->vma = vma;
 		work->cache_level = cache_level;
 		work->flags = bind_flags | I915_VMA_ALLOC;
@@ -441,6 +442,13 @@ int i915_vma_bind(struct i915_vma *vma,
 	}
 
 	atomic_or(bind_flags, &vma->flags);
+=======
+	vma->flags |= bind_flags;
+
+	if (vma->obj)
+		set_bit(I915_BO_WAS_BOUND_BIT, &vma->obj->flags);
+
+>>>>>>> BRANCH (7959b9 CHROMIUM: Revert "ASoC: mediatek: Check for error clk pointe)
 	return 0;
 }
 

@@ -345,7 +345,12 @@ struct hid_item {
 /* BIT(9) reserved for backward compatibility, was NO_INIT_INPUT_REPORTS */
 #define HID_QUIRK_ALWAYS_POLL			BIT(10)
 #define HID_QUIRK_INPUT_PER_APP			BIT(11)
+<<<<<<< HEAD   (282321 CHROMIUM: Merge 'v5.4.173' into release-R96-14268.B-chromeos)
 #define HID_QUIRK_DEVICE_IS_DIGITIZER		BIT(12)
+=======
+#define HID_QUIRK_X_INVERT			BIT(12)
+#define HID_QUIRK_Y_INVERT			BIT(13)
+>>>>>>> BRANCH (7959b9 CHROMIUM: Revert "ASoC: mediatek: Check for error clk pointe)
 #define HID_QUIRK_SKIP_OUTPUT_REPORTS		BIT(16)
 #define HID_QUIRK_SKIP_OUTPUT_REPORT_ID		BIT(17)
 #define HID_QUIRK_NO_OUTPUT_REPORTS_ON_INTR_EP	BIT(18)
