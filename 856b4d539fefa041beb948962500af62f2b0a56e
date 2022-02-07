@@ -33,6 +33,23 @@
       "message": "ditto comments on other patch, this change was misshandled, but we shouldnt go back to broken behaviour",
       "revId": "856b4d539fefa041beb948962500af62f2b0a56e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be63831_581cbe1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-02-07T18:09:12Z",
+      "side": 1,
+      "message": "what is the status here?\n",
+      "revId": "856b4d539fefa041beb948962500af62f2b0a56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
