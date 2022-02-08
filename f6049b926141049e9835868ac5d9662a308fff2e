@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d25fc9ec_89105aef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-08T07:38:51Z",
+      "side": 1,
+      "message": "please add BUG\u003d and TEST\u003d",
+      "revId": "f6049b926141049e9835868ac5d9662a308fff2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
