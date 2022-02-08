@@ -22,6 +22,30 @@
       },
       "revId": "61bd87c3ee210460afebf4760edbbec04d9560c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f059e6b5_b46525a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-02-08T23:45:08Z",
+      "side": 1,
+      "message": "sadly am not sure how to make it one line on the UI. in the commit message in my linux environment its oneline. would appreciate any pointers\n\nPlease take a look at the below commit. it seems to show up on multiple lines on the UI.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3424350",
+      "parentUuid": "927490f4_b788de3f",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 107
+      },
+      "revId": "61bd87c3ee210460afebf4760edbbec04d9560c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
