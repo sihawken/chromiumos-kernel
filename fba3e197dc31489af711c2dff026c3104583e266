@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "506a3346_db18eb10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116026
+      },
+      "writtenOn": "2022-02-08T04:34:15Z",
+      "side": 1,
+      "message": "Could we avoid the conflicts by pulling in https://patchwork.freedesktop.org/patch/465192/?series\u003d96869\u0026rev\u003d5?",
+      "revId": "fba3e197dc31489af711c2dff026c3104583e266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
