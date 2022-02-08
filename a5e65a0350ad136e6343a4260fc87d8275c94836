@@ -22,6 +22,30 @@
       },
       "revId": "a5e65a0350ad136e6343a4260fc87d8275c94836",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb880d8_34123999",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2262,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-02-08T07:33:43Z",
+      "side": 1,
+      "message": "Since the efuse_check is determined as a constant for each IC. No need being declared in svs struct. I remove it.",
+      "parentUuid": "10ddea2c_3d59ef56",
+      "range": {
+        "startLine": 2262,
+        "startChar": 1,
+        "endLine": 2262,
+        "endChar": 23
+      },
+      "revId": "a5e65a0350ad136e6343a4260fc87d8275c94836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
