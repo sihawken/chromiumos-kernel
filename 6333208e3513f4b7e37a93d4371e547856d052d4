@@ -87,6 +87,24 @@
       "parentUuid": "094abe41_43813f10",
       "revId": "6333208e3513f4b7e37a93d4371e547856d052d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8f911cf_2c2a1ce2",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-02-08T20:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d53c214f_e672fd49",
+      "revId": "6333208e3513f4b7e37a93d4371e547856d052d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
