@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "660c0729_9e67fddb",
+        "filename": "chromeos/config/termina/arm64/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-02-08T20:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51066c12_8a43ef80",
+      "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a32969ae_382afdb8",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "The script basically splits into base, common and flavor based on the commonality and I haven\u0027t individually gone through these configs. As we have more boards with different arches, this would ultimately come down to base.config. Would it be okay to leave it as it is now. I can have a pass and try to bring down arch independent stuff if you feel that it is better to have it in this CL itself.",
       "parentUuid": "a32969ae_382afdb8",
+      "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2e686b6_6e975406",
+        "filename": "chromeos/config/termina/arm64/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-02-08T20:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ede6267_d9eb8424",
       "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -142,6 +178,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "558cf64e_52b06902",
+        "filename": "chromeos/config/termina/arm64/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-02-08T20:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebd3471f_f25ec321",
+      "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e6a9a6f_4c54d146",
@@ -173,6 +227,24 @@
       "side": 1,
       "message": "Sure, will remove this. It was a byproduct of the script. Now that I have fixed the script, this would not be present any more.",
       "parentUuid": "9e6a9a6f_4c54d146",
+      "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9886ce29_4aad5f4a",
+        "filename": "chromeos/config/termina/armel/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-02-08T20:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35b1f513_b1b58067",
       "revId": "fa8430359eba029e7f0db583dddc1c049fecaa4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
