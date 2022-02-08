@@ -46,6 +46,30 @@
       },
       "revId": "61bd87c3ee210460afebf4760edbbec04d9560c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5fd0c93_8ba34217",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-02-08T23:52:59Z",
+      "side": 1,
+      "message": "\u003e Please take a look at the below commit. it seems to show up on multiple lines on the UI.\n\n\u003e https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3424350\n\nThat\u0027s just on the main CL page. Look at the Commit Message file and you\u0027ll see it is 1 line in the CL you mentioned:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3424350/4//COMMIT_MSG#16\n\n\u003e sadly am not sure how to make it one line on the UI. in the commit message in my linux environment its oneline. would appreciate any pointers\n\nThat\u0027s not what Gerrit thinks (it is split across L14-L15).\nYou should be able to just modify this using `git commit --amend`.\n\nI don\u0027t know if you\u0027re git text editor preferences are causing the line to wrap for some reason.\n\nAgain, this is just a hunch. I\u0027m not sure why SeanBot isn\u0027t picking this up, but we do need that script to run, so we have an audit log that it was checked against upstream.",
+      "parentUuid": "f059e6b5_b46525a5",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 107
+      },
+      "revId": "61bd87c3ee210460afebf4760edbbec04d9560c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
