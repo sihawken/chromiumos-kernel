@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "927490f4_b788de3f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-02-08T23:40:35Z",
+      "side": 1,
+      "message": "I think the reason the script is complaining is that this is being split across multiple lines. Please let it be 1 line only.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 107
+      },
+      "revId": "61bd87c3ee210460afebf4760edbbec04d9560c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
