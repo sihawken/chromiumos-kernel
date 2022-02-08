@@ -16,6 +16,24 @@
       "message": "Have you uploaded this using the fromupstream.py script?\n\nIt is not clear why the seanpaul@ upstream bot isn\u0027t working here.",
       "revId": "332f0221aaa46b93ddd99b048129b76aebf1078a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a1c458_05ec4d66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-02-08T01:06:56Z",
+      "side": 1,
+      "message": "@Prashant, it seems this is an edge case that Seanpaul\u0027s script isn\u0027t able to handle.  for some reason it is not able to pick changes from URl like\nhttps://lore.kernel.org/linux-pci/20220127025418.1989642-2-kai.heng.feng@canonical.com/\n\nWe ran into something similar earlier:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3167190",
+      "parentUuid": "481429cb_756daeef",
+      "revId": "332f0221aaa46b93ddd99b048129b76aebf1078a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
