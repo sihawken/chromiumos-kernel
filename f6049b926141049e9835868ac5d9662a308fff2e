@@ -16,6 +16,24 @@
       "message": "please add BUG\u003d and TEST\u003d",
       "revId": "f6049b926141049e9835868ac5d9662a308fff2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bd31952_58d16449",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-02-08T07:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d25fc9ec_89105aef",
+      "revId": "f6049b926141049e9835868ac5d9662a308fff2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
