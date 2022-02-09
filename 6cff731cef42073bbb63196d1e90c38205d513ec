@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "790ee2dd_0f49cf43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2022-02-09T16:47:16Z",
+      "side": 1,
+      "message": "Hi Katherine,\n\nIt seems to me that no existing platform on kernel 5.10 is effected by this regression. Why are we reverting these for kernel 5.10?",
+      "revId": "6cff731cef42073bbb63196d1e90c38205d513ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
