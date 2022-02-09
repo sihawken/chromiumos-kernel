@@ -16,6 +16,24 @@
       "message": "Please submit this series if nothing is pending.",
       "revId": "f9fa2c5e02a5ea1dc7bbb4532e06bf0b706742ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc4b083f_0801b326",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-02-09T01:02:37Z",
+      "side": 1,
+      "message": "done!",
+      "parentUuid": "d68f0723_b36e3a50",
+      "revId": "f9fa2c5e02a5ea1dc7bbb4532e06bf0b706742ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
