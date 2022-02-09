@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e5c49eb_b6c1855a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2022-02-09T17:46:21Z",
+      "side": 1,
+      "message": "nit: please apply proper prefix(e.g. UPSTREAM, FROMGIT, FROMLIST, BACKPORT)to the title.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "7b74dfa64c4611aba575f1a1b526b83d5fda04d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ff876d1_a181b4fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2022-02-09T17:46:21Z",
+      "side": 1,
+      "message": "Please add Signed-off-by line with your contact info along with BUG and TEST here and elsewhere in this series. Thanks.",
+      "revId": "7b74dfa64c4611aba575f1a1b526b83d5fda04d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
