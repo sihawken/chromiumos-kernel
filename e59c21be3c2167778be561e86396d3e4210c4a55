@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e20a9f73_de7e3427",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-02-09T01:27:51Z",
+      "side": 1,
+      "message": "conflict arose that we use a pointer for active, but we can accept the main\nchange from upstream which is scnprintf -\u003e sysfs_emit_at\n",
+      "revId": "e59c21be3c2167778be561e86396d3e4210c4a55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
