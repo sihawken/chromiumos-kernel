@@ -8,6 +8,8 @@
 #include <linux/sched/clock.h>
 #include <linux/sched/idle.h>
 
+#include <linux/kvm_para.h>
+
 #define POLL_IDLE_RELAX_COUNT	200
 
 static int __cpuidle poll_idle(struct cpuidle_device *dev,
@@ -26,6 +28,12 @@ static int __cpuidle poll_idle(struct cpuidle_device *dev,
 
 		while (!need_resched()) {
 			cpu_relax();
+
+			if (!kvm_arch_single_task_running()) {
+				dev->poll_time_limit = true;
+				break;
+			}
+
 			if (loop_count++ < POLL_IDLE_RELAX_COUNT)
 				continue;
 
