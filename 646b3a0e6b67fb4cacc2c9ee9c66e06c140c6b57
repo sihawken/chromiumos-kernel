@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22ad8fcf_f1aeb7bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-02-09T03:21:30Z",
+      "side": 1,
+      "message": "Please disassociate this patch from the one before. These seem like two independent patches.\n\nMaking the previous one a parent of this one means that we can\u0027t submit this one (while the other one is still under review).\n\nYou can re-upload this patch (alone) on a new kernel branch (locally) to accomplish this.",
+      "revId": "646b3a0e6b67fb4cacc2c9ee9c66e06c140c6b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
