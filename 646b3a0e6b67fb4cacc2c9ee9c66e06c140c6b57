@@ -16,6 +16,23 @@
       "message": "Please disassociate this patch from the one before. These seem like two independent patches.\n\nMaking the previous one a parent of this one means that we can\u0027t submit this one (while the other one is still under review).\n\nYou can re-upload this patch (alone) on a new kernel branch (locally) to accomplish this.",
       "revId": "646b3a0e6b67fb4cacc2c9ee9c66e06c140c6b57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ec62ee_5a54bb08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-02-09T03:24:39Z",
+      "side": 1,
+      "message": "To be honest, I\u0027m not entirely sure if we need this patch to fix the issue you are seeing, because I\u0027m not sure if we use DPC. Intel, have you checked if this patch is really needed?",
+      "revId": "646b3a0e6b67fb4cacc2c9ee9c66e06c140c6b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
