@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7619abd_fe38bb72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-09T04:51:31Z",
+      "side": 1,
+      "message": "all comments are not addressed, please drop from ToT. Also, please \n1. revert current code\n2. add mt8183-cci (you can rename it to mediatek-cci-devfreq.\n3. add mt8186 support (intermediate clock)\n\nAlso, please split cpufreq change into cpufreq patch",
+      "revId": "527eefb2dccd7dbfed209f012584b413241c3693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
