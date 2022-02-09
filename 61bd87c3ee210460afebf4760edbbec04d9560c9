@@ -70,6 +70,30 @@
       },
       "revId": "61bd87c3ee210460afebf4760edbbec04d9560c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1b79914_867df720",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-02-09T01:29:13Z",
+      "side": 1,
+      "message": "I went ahead and re-uploaded this. You\u0027ll notice that the SeanPaul script runs fine now.\n\nI re-used the exact same bug and test lines that you had used.\n\nPlease ensure this patch (and the other patch) is picked to 5.15 too.\n\nIn general, any fixes we are cherrypicking from upstream should go to both 5.10 and 5.15 (and re-use the Change-Id so that they are linked in Gerrit)",
+      "parentUuid": "b5fd0c93_8ba34217",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 107
+      },
+      "revId": "61bd87c3ee210460afebf4760edbbec04d9560c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

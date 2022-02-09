@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "287e4d2c_6f24f2f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-02-09T01:29:13Z",
+      "side": 1,
+      "message": "If you\u0027re uploading the patch, you need to add a S-o-b from yourself.",
+      "revId": "ae331c4701595f66324ffde16560b836f196f26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
