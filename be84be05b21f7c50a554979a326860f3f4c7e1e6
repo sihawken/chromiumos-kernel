@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deca0a21_7482eff0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2022-02-09T02:57:42Z",
+      "side": 1,
+      "message": "Hi David, this patch is ready for review. We verified manually on volteer. Both sound and wifi working now. Also tested with tast run case shared by Junichi and it also shows wifi driver can successfully rebind.",
+      "revId": "be84be05b21f7c50a554979a326860f3f4c7e1e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
