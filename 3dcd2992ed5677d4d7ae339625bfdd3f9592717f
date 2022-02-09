@@ -16,6 +16,24 @@
       "message": "nit: rely",
       "revId": "3dcd2992ed5677d4d7ae339625bfdd3f9592717f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70134705_65e32adb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-02-09T17:36:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "557b625d_b5f1efc8",
+      "revId": "3dcd2992ed5677d4d7ae339625bfdd3f9592717f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
