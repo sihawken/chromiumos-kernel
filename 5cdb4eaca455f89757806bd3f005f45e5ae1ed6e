@@ -33,6 +33,23 @@
       "message": "Caused by http://b/218889179. Do not try to rebuild or submit until resolved.",
       "revId": "5cdb4eaca455f89757806bd3f005f45e5ae1ed6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8a57ace_b44e6a40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-02-10T19:46:37Z",
+      "side": 1,
+      "message": "Even though this one passed, it did so because pinning had not landed when the this CL\u0027s teseting completed. It might be possible that pinning will have to be reverted and if so that means if this CL landed,  it could end up in the next 2 week  LTC to customers, which we would not want.",
+      "revId": "5cdb4eaca455f89757806bd3f005f45e5ae1ed6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
