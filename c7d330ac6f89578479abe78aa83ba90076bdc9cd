@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "788feb4c_86de6eaa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-11T07:42:48Z",
+      "side": 1,
+      "message": "please link to correct bug: b:204165812\nthe same for other CLs.",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 15
+      },
+      "revId": "c7d330ac6f89578479abe78aa83ba90076bdc9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a3718dc_413bb63b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-11T07:42:48Z",
+      "side": 1,
+      "message": "we can merge the fromgit patches, please rebase to 5.15 tot and link to correct tree and apply correct tag/branch.",
+      "revId": "c7d330ac6f89578479abe78aa83ba90076bdc9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
