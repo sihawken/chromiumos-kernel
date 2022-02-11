@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43de285a_60f33d43",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-11T09:37:42Z",
+      "side": 1,
+      "message": "please link to correct bug: b:204165812\nthe same for other CLs.",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 15
+      },
+      "revId": "a632dc78d0a22bacfde3f520fecca5eab2f18d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "335a6867_59b0b8eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-11T09:37:42Z",
+      "side": 1,
+      "message": "Please link to correct tree and apply correct tag/branch.",
+      "revId": "a632dc78d0a22bacfde3f520fecca5eab2f18d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
