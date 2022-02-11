@@ -968,6 +968,7 @@
 				 <PINMUX_GPIO129__FUNC_SCL1>;
 			bias-pull-up = <MTK_PULL_SET_RSEL_001>;
 			input-enable;
+			drive-strength = <MTK_DRIVE_2mA>;
 		};
 	};
 
@@ -977,6 +978,7 @@
 				 <PINMUX_GPIO131__FUNC_SCL2>;
 			bias-pull-up = <MTK_PULL_SET_RSEL_001>;
 			input-enable;
+			drive-strength = <MTK_DRIVE_2mA>;
 		};
 	};
 
