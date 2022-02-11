@@ -160,6 +160,12 @@ config CROS_KBD_LED_BACKLIGHT_ACPI
 	help
 	  This option enables keyboard backlight LEDs with ACPI backend.
 
+config CROS_KBD_LED_BACKLIGHT_EC_PWM
+	tristate "ChromeOS keyboard backlight with EC PWM backend"
+	depends on CROS_EC
+	help
+	  This option enables keyboard backlight LEDs with EC PWM backend.
+
 config CROS_EC_CHARDEV
 	tristate "ChromeOS EC miscdevice"
 	depends on MFD_CROS_EC_DEV
