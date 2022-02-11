@@ -8,8 +8,12 @@
 #include <dt-bindings/pinctrl/mt8186-pinfunc.h>
 #include <dt-bindings/gpio/gpio.h>
 / {
+	aliases {
+		serial0 = &uart0;
+	};
+
 	chosen {
-		stdout-path = "serial0:921600n8";
+		stdout-path = "serial0:115200n8";
 	};
 
 	pp1000_edpbrdg: pp1000-edpbrdg-regulator {
