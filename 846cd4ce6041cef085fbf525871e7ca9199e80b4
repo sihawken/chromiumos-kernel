@@ -50,6 +50,23 @@
       "message": "Thank you very much Yunfei. It\u0027s great to see FROMGIT instead of previous FROMLIST or CHROMIUM CLs!",
       "revId": "846cd4ce6041cef085fbf525871e7ca9199e80b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36675503_b307280c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-02-12T01:21:05Z",
+      "side": 1,
+      "message": "For other changes, I see that many of them are reported -1 from Sean Paul\u0027s robot due to some issues. Please take a look at these and resolve the issues. \n\nThank you.",
+      "revId": "846cd4ce6041cef085fbf525871e7ca9199e80b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
