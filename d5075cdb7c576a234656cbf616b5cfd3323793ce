@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd3183f5_69a34f5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-12T17:10:10Z",
+      "side": 1,
+      "message": "Besides rename the patch, can you also fix the comment in v8 here: https://patchwork.kernel.org/project/linux-mediatek/patch/1616499241-4906-5-git-send-email-andrew-sh.cheng@mediatek.com/#24067835",
+      "revId": "d5075cdb7c576a234656cbf616b5cfd3323793ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
