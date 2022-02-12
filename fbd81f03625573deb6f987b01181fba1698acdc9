@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b7eaeea_5d3965e0",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-12T17:43:40Z",
+      "side": 1,
+      "message": "cci won\u0027t set vproc nutil cpufreq is ready since it used passive governor: cci will only change freq when cpufreq changes.\nIs the hang due to `clock-frequency \u003d \u003c2000000000\u003e;` freq is set to max in dts?\n\nIf you remove the cci-freq and remove the code here to set to max freq, will it still crash? It still crashes, then probably not related to cci.",
+      "range": {
+        "startLine": 513,
+        "startChar": 2,
+        "endLine": 513,
+        "endChar": 56
+      },
+      "revId": "fbd81f03625573deb6f987b01181fba1698acdc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5783de6_742e2e6f",
         "filename": "drivers/cpufreq/mediatek-cpufreq.c",
         "patchSetId": 14
