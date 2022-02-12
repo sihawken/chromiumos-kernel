@@ -33,6 +33,23 @@
       "message": "LGTM",
       "revId": "846cd4ce6041cef085fbf525871e7ca9199e80b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9746c0a7_d08dbb3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-02-12T00:45:29Z",
+      "side": 1,
+      "message": "Thank you very much Yunfei. It\u0027s great to see FROMGIT instead of previous FROMLIST or CHROMIUM CLs!",
+      "revId": "846cd4ce6041cef085fbf525871e7ca9199e80b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
