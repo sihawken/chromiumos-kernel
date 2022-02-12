@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "635e4446_a14b268c",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-12T17:50:18Z",
+      "side": 1,
+      "message": "how about link cci node to cpu if we have this kind of dependency:\n```\ncci0: cci {\n  ...\n};\n\ncpuX {\n   cci \u003d \u003c\u0026cci0\u003e;\n};\n```\nand link the node by cci property. In this way we don\u0027t need to limit the node name to be \"cci\" string. And you can add cci property in cpufreq binding. I think this will be more likely to be accepted by upstream.",
+      "range": {
+        "startLine": 240,
+        "startChar": 6,
+        "endLine": 240,
+        "endChar": 26
+      },
+      "revId": "6a8cf31f1e42924f2acb8a8c91b18408271a89f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
