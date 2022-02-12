@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c399baa4_8426d331",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-12T16:41:29Z",
+      "side": 1,
+      "message": "nit: sort the header.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "fbd81f03625573deb6f987b01181fba1698acdc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b43fedb4_ee5fd118",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-12T16:41:29Z",
+      "side": 1,
+      "message": "don\u0027t copy these. Make it:\nstruct mtk_cpufreq_platform_data *soc_data;\n(and name is not required.)",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "revId": "fbd81f03625573deb6f987b01181fba1698acdc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5783de6_742e2e6f",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-12T16:41:29Z",
+      "side": 1,
+      "message": "match \u003d dev_get_platdata(\u0026pdev-\u003edev);\nif (!match || !match-\u003edata)\n  return -ENODEV;",
+      "range": {
+        "startLine": 646,
+        "startChar": 1,
+        "endLine": 647,
+        "endChar": 22
+      },
+      "revId": "fbd81f03625573deb6f987b01181fba1698acdc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "788bfcbc_abd626cc",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-12T16:41:29Z",
+      "side": 1,
+      "message": "info-\u003esoc_data \u003d match-\u003edata;",
+      "revId": "fbd81f03625573deb6f987b01181fba1698acdc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab3a4e63_5be0804b",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-12T16:41:29Z",
+      "side": 1,
+      "message": "I think the name don\u0027t need to be different with others.",
+      "range": {
+        "startLine": 702,
+        "startChar": 1,
+        "endLine": 702,
+        "endChar": 26
+      },
+      "revId": "fbd81f03625573deb6f987b01181fba1698acdc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
