@@ -16,6 +16,24 @@
       "message": "description does not describe the patch well, also why is it chromium?",
       "revId": "f2fadeec195925fefe00eed2aa3d2ea6e6b7d654",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b0f948_ea090a65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2022-02-14T14:19:27Z",
+      "side": 1,
+      "message": "This patch is to fix the compile error when backporting from main branch. We can ignore it for now since the development of the codec driver is still ongoing.",
+      "parentUuid": "8cbc059f_3f36a0b2",
+      "revId": "f2fadeec195925fefe00eed2aa3d2ea6e6b7d654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
