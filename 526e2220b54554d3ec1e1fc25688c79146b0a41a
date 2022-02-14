@@ -16,6 +16,23 @@
       "message": "this patch is different from the FROMGIT. please pull necessary dependent patches.",
       "revId": "526e2220b54554d3ec1e1fc25688c79146b0a41a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f0a245b_450544c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2022-02-14T11:54:49Z",
+      "side": 1,
+      "message": "v1 don\u0027t has this issue while v2 has.\n\n@Yunfei, What does the v2 comes from?, Did you change locally?",
+      "revId": "526e2220b54554d3ec1e1fc25688c79146b0a41a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
