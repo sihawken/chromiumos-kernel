@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95493e34_2b084b59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2022-02-14T07:56:03Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi\n\nHow to fix these error, need to using new branch to cherry-pick again？\nThank you for your patch, I had a cracking time reading through it! Here is some\nfeedback for you.\n\n------------------\n\nThe following issue was found with your patch:\n\nThe commit hash(es) you\u0027ve provided in your commit message could not be found\nupstream. The following hash/remote/branch tuple(s) were tried:\n  sha\u003d7235e7e33044 branch\u003dbr-v5.18d remote\u003dgit://linuxtv.org/hverkuil/media_tree.git\nPlease double check your commit hash is valid in the upstream tree, and please\nfully specify the remote tree and branch for FROMGIT changes (see below):\n    (cherry picked from commit \u003ccommit SHA\u003e\n     \u003cremote git url\u003e \u003cremote git branch\u003e)\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e Want to retry?",
+      "revId": "ae1e4e3498d7e4a2f2c0cc11084d4335c218ab6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
