@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f4ff9d6_f69f04aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2022-02-14T08:17:02Z",
+      "side": 1,
+      "message": "Whether I can use media_tree directly?\n\nFROMGIT: media: mtk-vcodec: Get numbers of register bases from DT\n\n    Different platforms may have different numbers of register bases. Gets the\n    numbers of register bases from dts (sizeof(u32) * 4 bytes for each).\n\n    Signed-off-by: Yunfei Dong \u003cyunfei.dong@mediatek.com\u003e\n    Reviewed-by: Tzung-Bi Shih \u003ctzungbi@google.com\u003e\n    Signed-off-by: Hans Verkuil \u003chverkuil-cisco@xs4all.nl\u003e\n    Signed-off-by: Mauro Carvalho Chehab \u003cmchehab@kernel.org\u003e\n    (cherry picked from commit d1c51b730209490bb8cc1c489399f1f1ddb690d9\n     git://linuxtv.org/media_tree.git master)\n\n    BUG\u003db:204165812\n    TEST\u003dTEST\u003demerge-corsola chromeos-kernel-5_15\n\n    Signed-off-by: mtk12024 \u003cyunfei.dong@mediatek.corp-partner.google.com\u003e\n    Change-Id: I969f7ea88ab8373d6ea6a6f722897e3d38b72aa0",
+      "parentUuid": "b3164685_b3c3a0e4",
+      "range": {
+        "startLine": 16,
+        "startChar": 43,
+        "endLine": 16,
+        "endChar": 52
+      },
+      "revId": "ae1e4e3498d7e4a2f2c0cc11084d4335c218ab6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "95493e34_2b084b59",
