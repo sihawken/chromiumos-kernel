@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3164685_b3c3a0e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-14T08:08:23Z",
+      "side": 1,
+      "message": "for-v5.18d",
+      "range": {
+        "startLine": 16,
+        "startChar": 43,
+        "endLine": 16,
+        "endChar": 52
+      },
+      "revId": "ae1e4e3498d7e4a2f2c0cc11084d4335c218ab6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "95493e34_2b084b59",
@@ -14,6 +37,24 @@
       "writtenOn": "2022-02-14T07:56:03Z",
       "side": 1,
       "message": "Hi Hsin-Yi\n\nHow to fix these error, need to using new branch to cherry-pick again？\nThank you for your patch, I had a cracking time reading through it! Here is some\nfeedback for you.\n\n------------------\n\nThe following issue was found with your patch:\n\nThe commit hash(es) you\u0027ve provided in your commit message could not be found\nupstream. The following hash/remote/branch tuple(s) were tried:\n  sha\u003d7235e7e33044 branch\u003dbr-v5.18d remote\u003dgit://linuxtv.org/hverkuil/media_tree.git\nPlease double check your commit hash is valid in the upstream tree, and please\nfully specify the remote tree and branch for FROMGIT changes (see below):\n    (cherry picked from commit \u003ccommit SHA\u003e\n     \u003cremote git url\u003e \u003cremote git branch\u003e)\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e Want to retry?",
+      "revId": "ae1e4e3498d7e4a2f2c0cc11084d4335c218ab6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fab18ad1_8921e743",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-14T08:08:23Z",
+      "side": 1,
+      "message": "you can use https://git.linuxtv.org/hverkuil/media_tree.git/commit/?h\u003dfor-v5.18d\u0026id\u003d7235e7e330445dfbf002f0b8a936ae32ffd9f2dd\n\nthe branch is for-v5.18d",
+      "parentUuid": "95493e34_2b084b59",
       "revId": "ae1e4e3498d7e4a2f2c0cc11084d4335c218ab6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
