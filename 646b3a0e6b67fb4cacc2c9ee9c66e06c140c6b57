@@ -33,6 +33,24 @@
       "message": "To be honest, I\u0027m not entirely sure if we need this patch to fix the issue you are seeing, because I\u0027m not sure if we use DPC. Intel, have you checked if this patch is really needed?",
       "revId": "646b3a0e6b67fb4cacc2c9ee9c66e06c140c6b57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df5cfc9b_7ba98dfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-02-15T04:07:41Z",
+      "side": 1,
+      "message": "I believe this was pulled also because it was part of the same series.\nOur testing indicates this patch is not needed.",
+      "parentUuid": "d5ec62ee_5a54bb08",
+      "revId": "646b3a0e6b67fb4cacc2c9ee9c66e06c140c6b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
