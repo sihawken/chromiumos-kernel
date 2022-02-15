@@ -34,6 +34,24 @@
       "parentUuid": "8cbc059f_3f36a0b2",
       "revId": "f2fadeec195925fefe00eed2aa3d2ea6e6b7d654",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22f8d640_8b50f308",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-02-15T21:07:22Z",
+      "side": 1,
+      "message": "Got it, the compile error is blocking the integration as the bottom patch cannot compile right now on our allyesconfig tests",
+      "parentUuid": "25b0f948_ea090a65",
+      "revId": "f2fadeec195925fefe00eed2aa3d2ea6e6b7d654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
