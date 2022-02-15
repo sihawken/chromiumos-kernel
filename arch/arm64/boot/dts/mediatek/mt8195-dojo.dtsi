@@ -33,6 +33,22 @@
 	status = "okay";
 };
 
+&i2c2 {
+	max98390_r: max98390@38 {
+		compatible = "maxim,max98390";
+		reg = <0x38>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&max98390_pins_default>;
+		status = "disabled";
+	};
+
+	max98390_l: max98390@39 {
+		compatible = "maxim,max98390";
+		reg = <0x39>;
+		status = "disabled";
+	};
+};
+
 &keyboard_controller {
 	function-row-physmap = <
 		MATRIX_KEY(0x00, 0x02, 0)	/* T1 */
@@ -64,6 +80,15 @@
 
 &pcie0 {
 	status = "okay";
+};
+
+&pio {
+	max98390_pins_default: max98390_pins {
+		pins {
+			pinmux = <PINMUX_GPIO100__FUNC_GPIO100>;
+			output-high;
+		};
+	};
 };
 
 &touchscreen {

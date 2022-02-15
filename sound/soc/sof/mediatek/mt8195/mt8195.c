@@ -32,7 +32,7 @@
 #define CONTINUOUS_UPDATE_POSITION 1
 
 static struct snd_soc_acpi_mach sof_mt8195_mach = {
-	.drv_name = "mt8195_mt6359_rt1019_rt5682",
+	.drv_name = "mt8195_mt6359_max98390_rt5682",
 	.sof_tplg_filename = "sof-mt8195-mt6359-rt1019-rt5682.tplg",
 };
 
