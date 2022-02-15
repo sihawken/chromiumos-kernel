@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7437c9a9_3837da75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-02-15T23:27:29Z",
+      "side": 1,
+      "message": "Here is a partial implementation of the kernel hardening work, which I wanted to upload for review while I\u0027m OOO. The stack is a combination of Matthew Garrett\u0027s original secure hibernation series [1], plus the last 3 commits in the stack which are mine (though the TPM-backed keys CL is roughly equivalent to one of Matthew\u0027s patches).\n\nThere are three patches missing, which I\u0027d plan to get to when I get back. Roughly, they are:\n\nFirst and second, equivalents to patches 8 and 9 in Matthew\u0027s series, but applied on top of this work. Basically, wiring PCR23 into the sealing and unsealing of the generated kernel key. Matthew\u0027s work should apply in a pretty 1:1 fashion here.\n\nThird, a change which complements this top change, allowing usermode to push in encrypted data *before* giving the kernel its key material. These gyrations allow me to save encrypted data directly to its final page location during preloading, solving a \"double reservation\" problem I have where space for the resumed hibernation data ends being both reserved in the kernel, and taking up userspace memory, before the user has successfully authenticated. With this new last change in place, we can push encrypted user data in, and then the kernel can decrypt it in-place when the key is finally available. \n\n[1] https://patchwork.kernel.org/project/linux-pm/cover/20210220013255.1083202-1-matthewgarrett@google.com/\n\nFor more context into why this approach and the overall design need for this, see the hibernation \u0026 kernel hardening design doc:\n\nhttps://docs.google.com/document/d/1Ar00d2o5ZzGzLkHPX5Ip0JxA4HNPYxsxnpaMuoF5KrI/edit?resourcekey\u003d0-Fyc7g0kUdYAqjpG2yCSWbg#heading\u003dh.5irk4csrpu0y",
+      "revId": "999f23d74ab736f80b780c08c06b5bcbc7070933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
