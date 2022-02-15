@@ -247,6 +247,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5446fe87_b254befe",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-15T19:08:42Z",
+      "side": 1,
+      "message": "You can refer to the dts in 5.10, there\u0027s no intermediate clock assigned to cci. Can you share the hw design schematic so we can take a look?",
+      "parentUuid": "cfa37b61_de776316",
+      "range": {
+        "startLine": 203,
+        "startChar": 51,
+        "endLine": 203,
+        "endChar": 60
+      },
+      "revId": "6f3711aa31d227a294af7249e2bbef0daed6163b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f50ad1c_fb55f838",
         "filename": "drivers/devfreq/mtk-cci-devfreq.c",
         "patchSetId": 1
