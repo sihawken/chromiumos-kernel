@@ -52,6 +52,24 @@
       "parentUuid": "25b0f948_ea090a65",
       "revId": "f2fadeec195925fefe00eed2aa3d2ea6e6b7d654",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "820b6bca_f8b79050",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2022-02-16T09:09:33Z",
+      "side": 1,
+      "message": "I added a cq-depend to the broken commit and set this one to ready. The machine driver above is under review in sof github. Will backport the driver after merged.",
+      "parentUuid": "22f8d640_8b50f308",
+      "revId": "f2fadeec195925fefe00eed2aa3d2ea6e6b7d654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
