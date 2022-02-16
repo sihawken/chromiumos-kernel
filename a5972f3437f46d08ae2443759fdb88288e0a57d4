@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cab7af1_9e95e3d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-16T06:45:16Z",
+      "side": 1,
+      "message": "hi Rex and Allen, please revert 4ffc4eb  and d572bdc to avoid conflict.",
+      "revId": "a5972f3437f46d08ae2443759fdb88288e0a57d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
