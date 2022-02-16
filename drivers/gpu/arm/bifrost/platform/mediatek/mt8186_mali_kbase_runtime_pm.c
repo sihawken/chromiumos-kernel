@@ -108,9 +108,11 @@ static int pm_domain_init(struct kbase_device *kbdev)
 		return -EINVAL;
 	}
 
-	if (WARN(num_domains > ARRAY_SIZE(kbdev->pm_domain_devs),
-			"Too many supplies in compatible structure.\n"))
+	if (num_domains > ARRAY_SIZE(kbdev->pm_domain_devs)) {
+		dev_err(kbdev->dev,
+			"Too many supplies in compatible structure.\n");
 		return -EINVAL;
+	}
 
 	err = of_property_read_string_array(kbdev->dev->of_node,
 					    "power-domain-names",
