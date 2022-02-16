@@ -14,9 +14,6 @@
 #include "xhci.h"
 #include "xhci-dbgcap.h"
 
-static int dbc_tty_init(void);
-static void dbc_tty_exit(void);
-
 static struct tty_driver *dbc_tty_driver;
 
 static inline struct dbc_port *dbc_to_port(struct xhci_dbc *dbc)
@@ -474,16 +471,12 @@ int xhci_dbc_tty_probe(struct xhci_hcd *xhci)
 	struct dbc_port		*port;
 	int			status;
 
-	/* dbc_tty_init will be called by module init() in the future */
-	status = dbc_tty_init();
-	if (status)
-		return status;
+	if (!dbc_tty_driver)
+		return -ENODEV;
 
 	port = kzalloc(sizeof(*port), GFP_KERNEL);
-	if (!port) {
-		status = -ENOMEM;
-		goto out;
-	}
+	if (!port)
+		return -ENOMEM;
 
 	dbc->driver = &dbc_driver;
 	dbc->priv = port;
@@ -492,9 +485,15 @@ int xhci_dbc_tty_probe(struct xhci_hcd *xhci)
 	dbc_tty_driver->driver_state = port;
 
 	return 0;
+<<<<<<< HEAD   (93fd17 UPSTREAM: media: uvcvideo: Refactor power_line_frequency_con)
 out:
 	/* dbc_tty_exit will be called by module_exit() in the future */
 	dbc_tty_exit();
+=======
+out2:
+	kfree(port);
+
+>>>>>>> CHANGE (66ceb2 UPSTREAM: xhci: dbc: Don't call dbc_tty_init() on every dbc )
 	return status;
 }
 
@@ -509,12 +508,9 @@ void xhci_dbc_tty_remove(struct xhci_dbc *dbc)
 	dbc->driver = NULL;
 	dbc->priv = NULL;
 	kfree(port);
-
-	/* dbc_tty_exit will be called by  module_exit() in the future */
-	dbc_tty_exit();
 }
 
-static int dbc_tty_init(void)
+int dbc_tty_init(void)
 {
 	int		ret;
 
@@ -544,7 +540,7 @@ static int dbc_tty_init(void)
 	return ret;
 }
 
-static void dbc_tty_exit(void)
+void dbc_tty_exit(void)
 {
 	if (dbc_tty_driver) {
 		tty_unregister_driver(dbc_tty_driver);
