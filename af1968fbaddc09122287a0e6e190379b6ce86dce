@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b30640b6_26ce08f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-02-16T16:27:42Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nkernel/sysctl.c\n\ne69f08ba23a3 daniel@iogearbox.net      2022-02-16  bpf: Add kconfig knob for disabling unpriv bpf by default\n\n2bcf687efdfa daniel@iogearbox.net      2021-07-19  BACKPORT: bpf: Add kconfig knob for disabling unpriv bpf by default\n\n\nWe already had the ame patch from upstream but with a tiny difference that the upstream patch removed a comment\nwhich caused the conflict, so use upstream\u0027s version of the conflict.\n\n\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nsecurity/integrity/integrity_audit.c\n\ngCloud:~/src/kernels/v4.14$ git lom v4.14.266..v4.14.267 -- security/integrity/integrity_audit.c\n340f61fc19a8 xkernel.wang@foxmail.com  2022-02-16  integrity: check the return value of audit_log_start()\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n        ab \u003d audit_log_start(audit_context(), GFP_KERNEL, audit_msgno);\n||||||| 21ad423fe521\n        ab \u003d audit_log_start(current-\u003eaudit_context, GFP_KERNEL, audit_msgno);\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n        ab \u003d audit_log_start(current-\u003eaudit_context, GFP_KERNEL, audit_msgno);\n        if (!ab)\n                return;\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v4.14.267\n\n\nKeeping out first arg mod to audit_log_start, but adding in the check for\nreturning NULL.\n",
+      "revId": "af1968fbaddc09122287a0e6e190379b6ce86dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
