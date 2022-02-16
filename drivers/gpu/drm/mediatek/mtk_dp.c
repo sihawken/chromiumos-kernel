@@ -29,6 +29,7 @@
 #include <sound/hdmi-codec.h>
 #include <video/videomode.h>
 
+#include "mtk_dp_autotest.h"
 #include "mtk_dp_reg.h"
 
 #define MTK_DP_AUX_WAIT_REPLY_COUNT 20
@@ -187,6 +188,7 @@ struct mtk_dp {
 	hdmi_codec_plugged_cb plugged_cb;
 	struct device *codec_dev;
 	u8 connector_eld[MAX_ELD_BYTES];
+	struct dp_cts_auto_req cts_req;
 };
 
 enum mtk_dp_sdp_type {
@@ -1615,6 +1617,9 @@ static void mtk_dp_hpd_sink_event(struct mtk_dp *mtk_dp)
 	locked = drm_dp_channel_eq_ok(link_status,
 				      mtk_dp->train_info.lane_count);
 	dev_dbg(mtk_dp->dev, "Read link status locked: 0x%x\n", locked);
+
+	mtk_dp_checksinkesi(&mtk_dp->cts_req);
+
 	if (!locked && mtk_dp->train_state > MTK_DP_TRAIN_STATE_TRAINING_PRE)
 		mtk_dp->train_state = MTK_DP_TRAIN_STATE_TRAINING_PRE;
 
@@ -3036,6 +3041,10 @@ static int mtk_dp_probe(struct platform_device *pdev)
 	mtk_dp->bridge.ops =
 		DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_HPD;
 	drm_bridge_add(&mtk_dp->bridge);
+
+	mtk_dp->cts_req.aux = &mtk_dp->aux;
+	mtk_dp->cts_req.regs = mtk_dp->regs;
+	mtk_dp->cts_req.is_edp = mtk_dp_is_edp(mtk_dp);
 
 	pm_runtime_enable(dev);
 	pm_runtime_get_sync(dev);
