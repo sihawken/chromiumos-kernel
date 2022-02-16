@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2b57a48_62746b34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-02-16T22:25:30Z",
+      "side": 1,
+      "message": "IMO we can land and file a bug to revert/re-add once this lands upstream. That should also block the uprev bug unless we\u0027re planning on landing the FROMLIST to 5.15 too...",
+      "revId": "136fcc553c0599d7982c23184c7fcf4a8017e98d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
