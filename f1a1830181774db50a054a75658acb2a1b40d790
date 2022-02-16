@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e88a109_e0129f5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-16T08:31:21Z",
+      "side": 1,
+      "message": "mediatek-drm-fixes",
+      "range": {
+        "startLine": 33,
+        "startChar": 72,
+        "endLine": 33,
+        "endChar": 78
+      },
+      "revId": "f1a1830181774db50a054a75658acb2a1b40d790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
