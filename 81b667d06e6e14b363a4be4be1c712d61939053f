@@ -34,6 +34,24 @@
       "parentUuid": "748179e8_b2e096be",
       "revId": "81b667d06e6e14b363a4be4be1c712d61939053f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d3575c3_54ce1483",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2022-02-17T19:20:38Z",
+      "side": 1,
+      "message": "I agree. Added arm-generic change in crrev.com/c/3469290.",
+      "parentUuid": "c720e4b8_9a8390c7",
+      "revId": "81b667d06e6e14b363a4be4be1c712d61939053f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
