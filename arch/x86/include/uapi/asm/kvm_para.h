@@ -62,7 +62,8 @@ struct kvm_steal_time {
 	__u32 version;
 	__u32 flags;
 	__u8  preempted;
-	__u8  u8_pad[3];
+	__u8  need_resched;
+	__u8  u8_pad[2];
 	__u32 pad[11];
 };
 
