@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "748179e8_b2e096be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1171009
+      },
+      "writtenOn": "2022-02-17T17:57:41Z",
+      "side": 1,
+      "message": "Denis, can we just disable kernel afdo on arm-generic? It is not a real chromebook so having afdo enabled there is not super useful.\n\nhttps://source.corp.google.com/chromeos_public/src/overlays/overlay-arm-generic/profiles/base/package.use;l\u003d1",
+      "revId": "81b667d06e6e14b363a4be4be1c712d61939053f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
