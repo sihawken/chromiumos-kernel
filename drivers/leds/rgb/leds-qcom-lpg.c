@@ -1375,8 +1375,6 @@ static const struct lpg_data pm8150l_lpg_data = {
 };
 
 static const struct lpg_data pm8350c_pwm_data = {
-	.pwm_9bit_mask = BIT(2),
-
 	.num_channels = 4,
 	.channels = (const struct lpg_channel_data[]) {
 		{ .base = 0xe800 },
