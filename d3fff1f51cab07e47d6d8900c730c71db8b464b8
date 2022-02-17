@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2027c80d_b03877b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-17T18:00:14Z",
+      "side": 1,
+      "message": "hi Daocai, \n\nplease resend this patch and cc me. (hsinyi@chromium.org)",
+      "revId": "d3fff1f51cab07e47d6d8900c730c71db8b464b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
