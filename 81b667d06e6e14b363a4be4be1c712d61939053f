@@ -16,6 +16,24 @@
       "message": "Denis, can we just disable kernel afdo on arm-generic? It is not a real chromebook so having afdo enabled there is not super useful.\n\nhttps://source.corp.google.com/chromeos_public/src/overlays/overlay-arm-generic/profiles/base/package.use;l\u003d1",
       "revId": "81b667d06e6e14b363a4be4be1c712d61939053f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c720e4b8_9a8390c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1171009
+      },
+      "writtenOn": "2022-02-17T17:58:41Z",
+      "side": 1,
+      "message": "Also note that we are probably not going to get any useful field data from arm32 chromebooks for 5.4 kernel. Veyron which was the last device uses 4.19.",
+      "parentUuid": "748179e8_b2e096be",
+      "revId": "81b667d06e6e14b363a4be4be1c712d61939053f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
