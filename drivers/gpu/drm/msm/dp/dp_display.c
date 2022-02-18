@@ -29,6 +29,7 @@
 #include "dp_debug.h"
 
 #define HPD_STRING_SIZE 30
+#define MAX_PIXEL_RATE 285550
 
 enum {
 	ISR_DISCONNECTED,
@@ -936,6 +937,9 @@ int dp_display_validate_mode(struct msm_dp *dp, u32 mode_pclk_khz)
 		return -EINVAL;
 	}
 
+	if (mode_pclk_khz >  MAX_PIXEL_RATE)
+                return MODE_BAD;
+
 	dp_display = container_of(dp, struct dp_display_private, dp_display);
 	link_info = &dp_display->panel->link_info;
 
@@ -1501,9 +1505,6 @@ int msm_dp_display_enable(struct msm_dp *dp, struct drm_encoder *encoder)
 		return -EINVAL;
 	}
 
-	if (dp->connector_type == DRM_MODE_CONNECTOR_eDP)
-		dp_hpd_plug_handle(dp_display, 0);
-
 	mutex_lock(&dp_display->event_mutex);
 
 	/* stop sentinel checking */
@@ -1567,9 +1568,6 @@ int msm_dp_display_disable(struct msm_dp *dp, struct drm_encoder *encoder)
 	struct dp_display_private *dp_display;
 
 	dp_display = container_of(dp, struct dp_display_private, dp_display);
-
-	if (dp->connector_type == DRM_MODE_CONNECTOR_eDP)
-		dp_hpd_unplug_handle(dp_display, 0);
 
 	mutex_lock(&dp_display->event_mutex);
 

@@ -17,9 +17,6 @@
 #define DP_MAX_PIXEL_CLK_KHZ	675000
 #define DP_MAX_NUM_DP_LANES	4
 
-/* Maximum validated clock */
-#define EDP_MAX_PIXEL_CLK_KHZ	285550
-
 enum dp_pm_type {
 	DP_CORE_PM,
 	DP_CTRL_PM,
