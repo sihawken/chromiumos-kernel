@@ -395,6 +395,7 @@ static const struct mtk_ddp_comp_funcs ddp_ovl_adaptor = {
 	.layer_config = mtk_ovl_adaptor_layer_config,
 	.enable_vblank = mtk_ovl_adaptor_enable_vblank,
 	.disable_vblank = mtk_ovl_adaptor_disable_vblank,
+	.dma_dev_get = mtk_ovl_adaptor_dma_dev_get,
 };
 
 static const char * const mtk_ddp_comp_stem[MTK_DDP_COMP_TYPE_MAX] = {
