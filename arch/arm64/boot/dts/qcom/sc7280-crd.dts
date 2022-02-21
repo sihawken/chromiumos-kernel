@@ -56,6 +56,8 @@
 
 		power-supply = <&backlight_3v3_regulator>;
 		pwms = <&pm8350c_pwm 3 65535>;
+
+		enable-gpios = <&pm8350c_gpios 6 GPIO_ACTIVE_HIGH>;
 	};
 
 	edp_panel: edp-panel {
