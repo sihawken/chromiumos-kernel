@@ -140,6 +140,15 @@ ap_ts_pen_1v8: &i2c13 {
 	};
 };
 
+&mdss_dsi {
+       status = "disabled";
+
+};
+
+&mdss_dsi_phy {
+       status = "disabled";
+};
+
 &mdss {
 	status = "okay";
 };
