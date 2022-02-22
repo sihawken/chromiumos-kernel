@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0799d9f_175a9972",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-02-22T16:34:05Z",
+      "side": 1,
+      "message": "Two-part series upstream. Described by:\n```\ngit log --oneline 156a532b4812^..156a532b4812; git show 156a532b4812\n```",
+      "revId": "248c49254cec0d8bddddab0f21828b4844fa6e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
