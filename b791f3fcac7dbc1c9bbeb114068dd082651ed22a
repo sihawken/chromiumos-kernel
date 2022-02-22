@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3097a5e_553bc9a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-22T05:35:15Z",
+      "side": 1,
+      "message": "hi Allen, ps 16 is the reviewed version. When you rebase the kernel, the old unreviewed version overwrites the new version.",
+      "revId": "b791f3fcac7dbc1c9bbeb114068dd082651ed22a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
