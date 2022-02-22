@@ -72,6 +72,7 @@ MODULE_LICENSE("GPL");
 #define MT_QUIRK_WIN8_PTP_BUTTONS	BIT(18)
 #define MT_QUIRK_SEPARATE_APP_REPORT	BIT(19)
 #define MT_QUIRK_FORCE_MULTI_INPUT	BIT(20)
+#define MT_QUIRK_DROP_REPEATED_SLOT	BIT(21)
 
 #define MT_INPUTMODE_TOUCHSCREEN	0x02
 #define MT_INPUTMODE_TOUCHPAD		0x03
@@ -104,11 +105,21 @@ struct mt_usages {
 	bool *confidence_state;	/* is the touch made by a finger? */
 };
 
+struct mt_slot_state {
+	__s32 x, y, cx, cy, p, w, h, a;
+	__s32 contactid;	/* the device ContactID assigned to this slot */
+	bool tip_state;	/* is the touch valid? */
+	bool inrange_state;	/* is the finger in proximity of the sensor? */
+	bool confidence_state;	/* is the touch made by a finger? */
+};
+
 struct mt_application {
 	struct list_head list;
 	unsigned int application;
 	unsigned int report_id;
 	struct list_head mt_usages;	/* mt usages list */
+
+	struct mt_slot_state *mt_slot_state;
 
 	__s32 quirks;
 
@@ -117,6 +128,7 @@ struct mt_application {
 
 	__s32 *raw_cc;			/* contact count in the report */
 	int left_button_state;		/* left button state */
+	int touch_change;		/* if touch change detected */
 	unsigned int mt_flags;		/* flags to pass to input-mt */
 
 	unsigned long *pending_palm_slots;	/* slots where we reported palm
@@ -212,6 +224,7 @@ static void mt_post_parse(struct mt_device *td, struct mt_application *app);
 #define MT_CLS_GOOGLE				0x0111
 #define MT_CLS_RAZER_BLADE_STEALTH		0x0112
 #define MT_CLS_SMART_TECH			0x0113
+#define MT_CLS_ILITEK_016E			0x0114
 
 #define MT_DEFAULT_MAXCONTACT	10
 #define MT_MAX_MAXCONTACT	250
@@ -371,6 +384,15 @@ static const struct mt_class mt_classes[] = {
 			MT_QUIRK_CONTACT_CNT_ACCURATE |
 			MT_QUIRK_SEPARATE_APP_REPORT,
 	},
+	{ .name = MT_CLS_ILITEK_016E,
+		.quirks = MT_QUIRK_ALWAYS_VALID |
+			MT_QUIRK_IGNORE_DUPLICATES |
+			MT_QUIRK_HOVERING |
+			MT_QUIRK_CONTACT_CNT_ACCURATE |
+			MT_QUIRK_STICKY_FINGERS |
+			MT_QUIRK_WIN8_PTP_BUTTONS |
+			MT_QUIRK_DROP_REPEATED_SLOT,
+		.export_all_inputs = true },
 	{ }
 };
 
@@ -769,7 +791,8 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 			return 1;
 		case HID_DG_CONFIDENCE:
 			if ((cls->name == MT_CLS_WIN_8 ||
-			     cls->name == MT_CLS_WIN_8_FORCE_MULTI_INPUT) &&
+			     cls->name == MT_CLS_WIN_8_FORCE_MULTI_INPUT ||
+			     cls->name == MT_CLS_ILITEK_016E) &&
 				(field->application == HID_DG_TOUCHPAD ||
 				 field->application == HID_DG_TOUCHSCREEN))
 				app->quirks |= MT_QUIRK_CONFIDENCE;
@@ -945,7 +968,13 @@ static void mt_sync_frame(struct mt_device *td, struct mt_application *app,
 	}
 
 	input_mt_sync_frame(input);
-	input_event(input, EV_MSC, MSC_TIMESTAMP, app->timestamp);
+	if (app->quirks & MT_QUIRK_DROP_REPEATED_SLOT) {
+		if (app->touch_change)
+			input_event(input, EV_MSC, MSC_TIMESTAMP, app->timestamp);
+		app->touch_change = 0;
+	} else {
+		input_event(input, EV_MSC, MSC_TIMESTAMP, app->timestamp);
+	}
 	input_sync(input);
 
 	mt_release_pending_palms(td, app, input);
@@ -992,6 +1021,35 @@ static int mt_touch_event(struct hid_device *hid, struct hid_field *field,
 	return 1;
 }
 
+static void mt_clear_slot_states(struct mt_slot_state *mt_slot_state,
+				 int size)
+{
+	int i;
+
+	for (i = 0; i < size; i++)
+		mt_slot_state[i].tip_state = 0;
+}
+
+static void mt_fill_slot_state(struct mt_slot_state *mt_slot_state,
+		struct mt_usages *slot)
+{
+	mt_slot_state->x = *slot->x;
+	mt_slot_state->y = *slot->y;
+	mt_slot_state->tip_state = *slot->tip_state;
+}
+
+static bool mt_is_slot_state_equal(struct mt_slot_state *state1,
+		struct mt_slot_state *state2)
+{
+	if (state1->x != state2->x)
+		return false;
+	if (state1->y != state2->y)
+		return false;
+	if (state1->tip_state != state2->tip_state)
+		return false;
+	return true;
+}
+
 static int mt_process_slot(struct mt_device *td, struct input_dev *input,
 			    struct mt_application *app,
 			    struct mt_usages *slot)
@@ -1004,6 +1062,7 @@ static int mt_process_slot(struct mt_device *td, struct input_dev *input,
 	int active;
 	int slotnum;
 	int tool = MT_TOOL_FINGER;
+	struct mt_slot_state state = {0};
 
 	if (!slot)
 		return -EINVAL;
@@ -1064,6 +1123,22 @@ static int mt_process_slot(struct mt_device *td, struct input_dev *input,
 		}
 	}
 
+	if (app->quirks & MT_QUIRK_DROP_REPEATED_SLOT) {
+		mt_fill_slot_state(&state, slot);
+		/* Check if every field in the slot is the same as before.
+		 * Some touchscreens report the same position for several
+		 * frames even though the finger is no longer on the surface.
+		 * This is actually being recognised as the finger remaining in
+		 * one position, which causes scrolling to be stopped.
+		 * Ignore such packets so that the scrolling continues
+		 * and the touchscreen reports the finger liftoff.
+		 */
+		if (!mt_is_slot_state_equal(&state,
+					    &app->mt_slot_state[slotnum]))
+			app->touch_change |= (active ||
+					      app->mt_slot_state[slotnum].tip_state);
+		app->mt_slot_state[slotnum] = state;
+	}
 	input_mt_slot(input, slotnum);
 	input_mt_report_slot_state(input, tool, active);
 	if (active) {
@@ -1300,6 +1375,18 @@ static int mt_touch_input_configured(struct hid_device *hdev,
 					       GFP_KERNEL);
 	if (!app->pending_palm_slots)
 		return -ENOMEM;
+
+	if (app->quirks & MT_QUIRK_DROP_REPEATED_SLOT) {
+		app->mt_slot_state = devm_kcalloc(&hi->input->dev,
+						  td->maxcontacts,
+						  sizeof(*app->mt_slot_state),
+						  GFP_KERNEL);
+		if (!app->mt_slot_state)
+			return -ENOMEM;
+		mt_clear_slot_states(app->mt_slot_state, td->maxcontacts);
+		app->mt_flags |= INPUT_MT_DIMINISH_TIMESTAMP;
+	}
+
 
 	ret = input_mt_init_slots(input, td->maxcontacts, app->mt_flags);
 	if (ret)
@@ -1579,6 +1666,7 @@ static int mt_input_configured(struct hid_device *hdev, struct hid_input *hi)
 	struct hid_report *report;
 	int ret;
 
+	// ILITEK touchscreen won't be haptic...
 	if (td->is_haptic_touchpad && (td->mtclass.name == MT_CLS_WIN_8 ||
 	    td->mtclass.name == MT_CLS_WIN_8_FORCE_MULTI_INPUT)) {
 		if (hid_haptic_input_configured(hdev, td->haptic, hi) == 0)
@@ -1698,6 +1786,11 @@ static void mt_release_contacts(struct hid_device *hid)
 
 	list_for_each_entry(application, &td->applications, list) {
 		application->num_received = 0;
+		if (application->quirks & MT_QUIRK_DROP_REPEATED_SLOT) {
+			application->touch_change = 0;
+			mt_clear_slot_states(application->mt_slot_state,
+					     td->maxcontacts);
+		}
 	}
 }
 
@@ -2051,6 +2144,11 @@ static const struct hid_device_id mt_devices[] = {
 	{  .driver_data = MT_CLS_NSMU,
 		MT_USB_DEVICE(USB_VENDOR_ID_ILITEK,
 			USB_DEVICE_ID_ILITEK_MULTITOUCH) },
+
+	/* Ilitek 106E touchscreen */
+	{  .driver_data = MT_CLS_ILITEK_016E,
+		HID_DEVICE(HID_BUS_ANY, HID_GROUP_MULTITOUCH_WIN_8,
+			USB_VENDOR_ID_ILITEK, USB_DEVICE_ID_ILITEK_016E) },
 
 	/* LG Melfas panel */
 	{ .driver_data = MT_CLS_LG,
