@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b20dfaa5_34f61ec2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365044
+      },
+      "writtenOn": "2022-02-22T22:13:06Z",
+      "side": 1,
+      "message": "I don\u0027t know why this patch always shows \"merge conflict\". Maybe we need to merge 3482475 first and rebase?",
+      "revId": "0c72aa4c8151ff6eae5bd7c344bdc1454141863f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
