@@ -40,6 +40,11 @@ properties:
               - mediatek,mt8195-disp-ovl
           - enum:
               - mediatek,mt8183-disp-ovl
+      - items:
+          - enum:
+              - mediatek,mt8186-disp-ovl
+          - enum:
+              - mediatek,mt8192-disp-ovl
 
   reg:
     maxItems: 1
