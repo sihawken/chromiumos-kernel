@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0381092a_bdea0dba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-02-23T10:56:18Z",
+      "side": 1,
+      "message": "This CL is labeled as BACKPORT. What is the difference between this CL and the upstream patch under review?\nIf there is any difference, please explain it in the commit message.",
+      "revId": "b66247f2e1dab4e6e890e2c6f1209db71d2b8659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
