@@ -151,13 +151,11 @@ int configure_and_run_dma(struct acp_dev_data *adata, unsigned int src_addr,
 	return ret;
 }
 
-static int psp_fw_validate(struct acp_dev_data *adata)
+static int psp_mbox_ready(struct acp_dev_data *adata)
 {
 	struct snd_sof_dev *sdev = adata->dev;
 	int timeout;
 	u32 data;
-
-	smn_write(adata->smn_dev, MP0_C2PMSG_26_REG, MBOX_ACP_SHA_DMA_COMMAND);
 
 	for (timeout = ACP_PSP_TIMEOUT_COUNTER; timeout > 0; timeout--) {
 		msleep(20);
@@ -166,8 +164,25 @@ static int psp_fw_validate(struct acp_dev_data *adata)
 			return 0;
 	}
 
-	dev_err(sdev->dev, "FW validation timedout: status %x\n", data & MBOX_STATUS_MASK);
+	dev_dbg(sdev->dev, "PSP error status %x\n", data & MBOX_STATUS_MASK);
 	return -ETIMEDOUT;
+}
+
+static int psp_send_cmd(struct acp_dev_data *adata)
+{
+	struct snd_sof_dev *sdev = adata->dev;
+
+	/* Check if PSP is ready for new command */
+	if (psp_mbox_ready(adata))
+		return -EBUSY;
+
+	smn_write(adata->smn_dev, MP0_C2PMSG_26_REG, MBOX_ACP_SHA_DMA_COMMAND);
+
+	/* Check MBOX ready as PSP ack */
+	if (psp_mbox_ready(adata))
+		return -ETIMEDOUT;
+
+	return 0;
 }
 
 int configure_and_run_sha_dma(struct acp_dev_data *adata, void *image_addr,
@@ -209,9 +224,11 @@ int configure_and_run_sha_dma(struct acp_dev_data *adata, void *image_addr,
 		return ret;
 	}
 
-	ret = psp_fw_validate(adata);
-	if (ret)
+	ret = psp_send_cmd(adata);
+	if (ret) {
+		dev_err(sdev->dev, "PSP send cmd error: %d\n", ret);
 		return ret;
+	}
 
 	fw_qualifier = snd_sof_dsp_read(sdev, ACP_DSP_BAR, ACP_SHA_DSP_FW_QUALIFIER);
 	if (!(fw_qualifier & DSP_FW_RUN_ENABLE)) {
