@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95cc6ab6_95498cdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-02-23T14:41:02Z",
+      "side": 1,
+      "message": "Sure. Don\u0027t expect it to fix anything, though. Given the #define / endianness of trogdor the change doesn\u0027t actually do anything other than avoid the build warning.\n",
+      "revId": "3537f1f9fb3300510994f0059ed2180f09c46159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
