@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f34b60f_1bf65a6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2022-02-23T09:08:55Z",
+      "side": 1,
+      "message": "Please tag it with \"FROMLIST: BACKPORT:\" as it\u0027s not merged on upstream yet.",
+      "revId": "129254b4f4608a41b99788d88f6bedb800eda1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
