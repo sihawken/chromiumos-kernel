@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de862490_0b474609",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2022-02-23T02:44:29Z",
+      "side": 1,
+      "message": "the subject should be UPSTREAM: iommu: Statically set module owner\nThe script automatically adds \"UPSTREAM:\" tag you do not need to add anything more",
+      "revId": "dd5c4289d2f34273cb28f88bf9476d9bf0efb354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
