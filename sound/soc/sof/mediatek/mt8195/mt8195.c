@@ -453,12 +453,22 @@ static int mt8195_dsp_suspend(struct snd_sof_dev *sdev, u32 target_state)
 	}
 
 	/* turn off adsp clock */
-	return adsp_clock_off(sdev);
+	ret = adsp_clock_off(sdev);
+
+	pm_runtime_put_sync(sdev->dev);
+	dev_info(sdev->dev, "mt8195_dsp_suspend pm_runtime_put_sync!\n");
+
+	return ret;
+	//return adsp_clock_off(sdev);
 }
 
 static int mt8195_dsp_resume(struct snd_sof_dev *sdev)
 {
 	int ret;
+
+	dev_info(sdev->dev, "mt8195_dsp_resume pm_runtime_get_sync!\n");
+
+	pm_runtime_get_sync(sdev->dev);
 
 	/* turn on adsp clock */
 	ret = adsp_clock_on(sdev);
