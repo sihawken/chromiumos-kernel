@@ -16,6 +16,24 @@
       "message": "This CL is labeled as BACKPORT. What is the difference between this CL and the upstream patch under review?\nIf there is any difference, please explain it in the commit message.",
       "revId": "b66247f2e1dab4e6e890e2c6f1209db71d2b8659",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e146868a_6c5d025f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2022-02-24T07:12:40Z",
+      "side": 1,
+      "message": "The code is the same,  but there are some conflicts when git am.\nthe code line number is different.",
+      "parentUuid": "0381092a_bdea0dba",
+      "revId": "b66247f2e1dab4e6e890e2c6f1209db71d2b8659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
