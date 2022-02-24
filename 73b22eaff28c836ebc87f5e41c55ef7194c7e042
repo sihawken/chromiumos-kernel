@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d287d45d_f095ba92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-24T12:25:32Z",
+      "side": 1,
+      "message": "overall looks good. Thanks for the cleanup. But you probably need to split this change into 2 patches when upstreaming, otherwise the change is not easy to review:\n1. cleanup: including rename info to drv, and all the error handling. \n2. support 8186: add soc data and revise mtk_cpufreq_voltage_tracking",
+      "revId": "73b22eaff28c836ebc87f5e41c55ef7194c7e042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "132ac1e5_aab84cd3",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-24T12:25:32Z",
+      "side": 1,
+      "message": "why do we want to change the order here that proc is get before freq?",
+      "range": {
+        "startLine": 238,
+        "startChar": 1,
+        "endLine": 244,
+        "endChar": 2
+      },
+      "revId": "73b22eaff28c836ebc87f5e41c55ef7194c7e042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1603f90_92dc2bbc",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-24T12:25:32Z",
+      "side": 1,
+      "message": "why remove the old code to set the freq to old freq:\n```\nclk_set_parent(cpu_clk, info-\u003einter_clk);\nclk_set_rate(armpll, old_freq_hz);\nclk_set_parent(cpu_clk, armpll);\n```",
+      "range": {
+        "startLine": 300,
+        "startChar": 3,
+        "endLine": 300,
+        "endChar": 10
+      },
+      "revId": "73b22eaff28c836ebc87f5e41c55ef7194c7e042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
