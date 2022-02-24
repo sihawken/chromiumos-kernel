@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46af3875_e2a7b802",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-02-24T12:06:04Z",
+      "side": 1,
+      "message": "It is possible that cci would start before cpufreq is ready.\nThe driver can not assume or depend on the behavior of cci devfreq certain governor.\n\nIf cci devfreq go first to lower down voltage and cpufreq did not register regulator and starts with higher frequency, this is the potential case which would lead to high-freq-low-voltage.\n\nAs I know, dts nodes provide the max frequency of the clock CPU used. CCF would not actively change the frequency.",
+      "parentUuid": "7b7eaeea_5d3965e0",
+      "range": {
+        "startLine": 513,
+        "startChar": 2,
+        "endLine": 513,
+        "endChar": 56
+      },
+      "revId": "fbd81f03625573deb6f987b01181fba1698acdc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5783de6_742e2e6f",
