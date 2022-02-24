@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd875fc3_34952236",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-02-24T12:58:52Z",
+      "side": 1,
+      "message": "If cci devfreq go first to lower down voltage and cpufreq did not register regulator and start with higher frequency, this is the potential case which would lead to high-freq-low-voltage.",
+      "parentUuid": "693cfb5d_2261787a",
+      "range": {
+        "startLine": 259,
+        "startChar": 6,
+        "endLine": 259,
+        "endChar": 66
+      },
+      "revId": "6f3711aa31d227a294af7249e2bbef0daed6163b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd4014bf_15846f44",
@@ -95,6 +119,30 @@
       "side": 1,
       "message": "mt8183 also used cci",
       "parentUuid": "fd4014bf_15846f44",
+      "range": {
+        "startLine": 477,
+        "startChar": 7,
+        "endLine": 477,
+        "endChar": 26
+      },
+      "revId": "6f3711aa31d227a294af7249e2bbef0daed6163b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa868d93_d90da78c",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-02-24T12:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20369a4b_50e0a497",
       "range": {
         "startLine": 477,
         "startChar": 7,
@@ -175,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad9c9a1_8987ec3f",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-02-24T12:58:52Z",
+      "side": 1,
+      "message": "This is common case for all ICs and make sure the power rail supply enough voltage.\nThe voltage is determined by max(inter_volt, opp_volt).",
+      "parentUuid": "9d2f420b_4813c118",
+      "range": {
+        "startLine": 179,
+        "startChar": 25,
+        "endLine": 179,
+        "endChar": 45
+      },
+      "revId": "6f3711aa31d227a294af7249e2bbef0daed6163b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7c835f5_13a85108",
@@ -188,6 +260,30 @@
       "writtenOn": "2022-01-17T11:11:23Z",
       "side": 1,
       "message": "if voltage is not changed, we don\u0027t need to change voltage.",
+      "range": {
+        "startLine": 193,
+        "startChar": 16,
+        "endLine": 193,
+        "endChar": 17
+      },
+      "revId": "6f3711aa31d227a294af7249e2bbef0daed6163b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72dbd8a9_6e18294e",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-02-24T12:58:52Z",
+      "side": 1,
+      "message": "We DO need to let regulator clients\u0027 tell their target voltage to regulator framework.\n\nLet\u0027s consider the case. Given client A, B and regulator framework practical output R.\nAt first,\nT0 A: 600 mV, B: 600 mV, R: 600 mV\nif A wants to change target voltage to 1000 mV, R goes to 1000 mV\nT1 A: 1000 mV, B: 600 mV, R: 1000 mV\nnote that if B wants to change to 1000 mV as well, but doesn\u0027t tell R.\nT2 A: 1000 mV, B: 600 mV, R: 1000 mV\nnothing change, because of ignoring equal case. but B needs 1000 mV!\nnow A wants to go down to 500 mV, R goes to 600 mV \u003c B\u0027s requirement\nit will crash.",
+      "parentUuid": "a7c835f5_13a85108",
       "range": {
         "startLine": 193,
         "startChar": 16,
@@ -259,6 +355,30 @@
       "side": 1,
       "message": "You can refer to the dts in 5.10, there\u0027s no intermediate clock assigned to cci. Can you share the hw design schematic so we can take a look?",
       "parentUuid": "cfa37b61_de776316",
+      "range": {
+        "startLine": 203,
+        "startChar": 51,
+        "endLine": 203,
+        "endChar": 60
+      },
+      "revId": "6f3711aa31d227a294af7249e2bbef0daed6163b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c066e87b_a2b3508e",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-02-24T12:58:52Z",
+      "side": 1,
+      "message": "In cci node, it should change as below.\nclocks \u003d \u003c\u0026mcucfg CLK_MCU_BUS_SEL\u003e, \u003c\u0026topckgen CLK_TOP_ARMPLL_DIV_PLL1\u003e;\nclock-names \u003d \"cci\", \"intermediate\";\n\nBy this change, cci can use intermediate clock as well in MT8183.\nFor the newest patch (2022/2/24), I verify it on MT8183 successfully.",
+      "parentUuid": "5446fe87_b254befe",
       "range": {
         "startLine": 203,
         "startChar": 51,
@@ -400,6 +520,30 @@
       "side": 1,
       "message": "I will give it a try.",
       "parentUuid": "84e83683_3cc2c089",
+      "range": {
+        "startLine": 330,
+        "startChar": 1,
+        "endLine": 330,
+        "endChar": 56
+      },
+      "revId": "6f3711aa31d227a294af7249e2bbef0daed6163b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f7cfd25_0d07b403",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-02-24T12:58:52Z",
+      "side": 1,
+      "message": "closed.\nsplit to 8183/8186 cci patch.",
+      "parentUuid": "feb26915_6c448414",
       "range": {
         "startLine": 330,
         "startChar": 1,
