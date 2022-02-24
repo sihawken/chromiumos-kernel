@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b49275_10e4be50",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-24T15:19:16Z",
+      "side": 1,
+      "message": "Ack. You can move this part into the cleanup patch as mentioned in the previous comment, and state this in the commit message.",
+      "parentUuid": "9ce6ae85_e6909255",
+      "range": {
+        "startLine": 238,
+        "startChar": 1,
+        "endLine": 244,
+        "endChar": 2
+      },
+      "revId": "73b22eaff28c836ebc87f5e41c55ef7194c7e042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1603f90_92dc2bbc",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Not necessary to recover the clock frequency if scaling down voltage failed.",
       "parentUuid": "c1603f90_92dc2bbc",
+      "range": {
+        "startLine": 300,
+        "startChar": 3,
+        "endLine": 300,
+        "endChar": 10
+      },
+      "revId": "73b22eaff28c836ebc87f5e41c55ef7194c7e042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e3db8b_67de82cf",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-24T15:19:16Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "ec443862_f82b41cb",
       "range": {
         "startLine": 300,
         "startChar": 3,
