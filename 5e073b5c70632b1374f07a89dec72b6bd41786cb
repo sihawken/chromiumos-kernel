@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3583f1a_331b8d9b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-02-25T07:04:06Z",
+      "side": 1,
+      "message": "This seems to be the same as MT8192 upstream: https://elixir.bootlin.com/linux/v5.17-rc5/source/drivers/gpu/drm/mediatek/mtk_disp_ovl.c#L459\n\nAssuming the hardware is indeed compatible, it would make more sense to use mt8192 compatibles as fallback in the DT, and drop the driver changes.",
+      "revId": "5e073b5c70632b1374f07a89dec72b6bd41786cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
