@@ -769,6 +769,10 @@ ACPI_HW_DEPENDENT_RETURN_STATUS(acpi_status
 ACPI_HW_DEPENDENT_RETURN_STATUS(acpi_status
 				 acpi_remove_gpe_block(acpi_handle gpe_device))
 
+ACPI_HW_DEPENDENT_RETURN_STATUS(acpi_status
+				acpi_forward_gpe(acpi_handle gpe_device,
+						 u32 gpe_number, u8 is_forwarded))
+
 /*
  * Resource interfaces
  */

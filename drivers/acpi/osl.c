@@ -1149,6 +1149,7 @@ EXPORT_SYMBOL(acpi_os_wait_events_complete);
 struct acpi_gpe_event_work {
 	struct work_struct work;
 	u32 gpe_number;
+	bool forward;
 };
 
 static void acpi_gpe_event_work_fn(struct work_struct *work)
@@ -1162,13 +1163,15 @@ static void acpi_gpe_event_work_fn(struct work_struct *work)
 		gpe_device = NULL;
 	}
 
-	acpi_handle_debug(gpe_device, "Generating %d event\n", gew->gpe_number);
+	acpi_handle_debug(gpe_device, "Generating %d%s event\n",
+			  gew->gpe_number, gew->forward ? " forward" : "");
 
-	acpi_bus_generate_netlink_event( "gpe", "GPE", 0x90, gew->gpe_number);
+	acpi_bus_generate_netlink_event( "gpe", "GPE", 0x90 | gew->forward,
+					 gew->gpe_number);
 	kfree(gew);
 }
 
-acpi_status acpi_os_gpe_event_schedule(u32 gpe_number)
+acpi_status acpi_os_gpe_event_schedule(u32 gpe_number, bool forward)
 {
 	struct acpi_gpe_event_work *gew;
 
@@ -1182,6 +1185,7 @@ acpi_status acpi_os_gpe_event_schedule(u32 gpe_number)
 
 	INIT_WORK(&gew->work, acpi_gpe_event_work_fn);
 	gew->gpe_number = gpe_number;
+	gew->forward = forward;
 
 	if (!queue_work_on(0, kacpid_wq, &gew->work)) {
 		kfree(gew);

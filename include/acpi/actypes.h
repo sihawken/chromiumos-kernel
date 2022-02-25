@@ -750,6 +750,7 @@ typedef u32 acpi_event_status;
 #define ACPI_EVENT_FLAG_ENABLE_SET      (acpi_event_status) 0x08
 #define ACPI_EVENT_FLAG_HAS_HANDLER     (acpi_event_status) 0x10
 #define ACPI_EVENT_FLAG_MASKED          (acpi_event_status) 0x20
+#define ACPI_EVENT_FLAG_FORWARDED       (acpi_event_status) 0x40
 #define ACPI_EVENT_FLAG_SET             ACPI_EVENT_FLAG_STATUS_SET
 
 /* Actions for acpi_set_gpe, acpi_gpe_wakeup, acpi_hw_low_set_gpe */
@@ -785,6 +786,7 @@ typedef u32 acpi_event_status;
 #define ACPI_GPE_CAN_WAKE               (u8) 0x10
 #define ACPI_GPE_AUTO_ENABLED           (u8) 0x20
 #define ACPI_GPE_INITIALIZED            (u8) 0x40
+#define ACPI_GPE_FORWARD                (u8) 0x80
 
 /*
  * Flags for GPE and Lock interfaces

@@ -7,6 +7,8 @@
  *
  *****************************************************************************/
 
+#include <linux/interrupt.h>
+#include <linux/acpi.h>
 #include <acpi/acpi.h>
 #include "accommon.h"
 #include "acevents.h"
@@ -137,6 +139,19 @@ acpi_ev_mask_gpe(struct acpi_gpe_event_info *gpe_event_info, u8 is_masked)
 						  ACPI_GPE_ENABLE);
 		}
 	}
+
+	return_ACPI_STATUS(AE_OK);
+}
+
+acpi_status
+acpi_ev_forward_gpe(struct acpi_gpe_event_info *gpe_event_info, u8 is_forwarded)
+{
+	ACPI_FUNCTION_TRACE(ev_forward_gpe);
+
+	if (is_forwarded)
+		gpe_event_info->flags |= ACPI_GPE_FORWARD;
+	else
+		gpe_event_info->flags &= ~ACPI_GPE_FORWARD;
 
 	return_ACPI_STATUS(AE_OK);
 }
@@ -598,7 +613,7 @@ acpi_status acpi_ev_finish_gpe(struct acpi_gpe_event_info *gpe_event_info)
 	 */
 	(void)acpi_hw_low_set_gpe(gpe_event_info, ACPI_GPE_CONDITIONAL_ENABLE);
 	gpe_event_info->disable_for_dispatch = FALSE;
-	acpi_os_gpe_event_schedule(gpe_event_info->gpe_number);
+	acpi_os_gpe_event_schedule(gpe_event_info->gpe_number, false);
 	return (AE_OK);
 }
 
@@ -696,7 +711,11 @@ acpi_ev_detect_gpe(struct acpi_namespace_node *gpe_device,
 
 	/* Found an active GPE */
 
-	if (ACPI_GPE_DISPATCH_TYPE(gpe_event_info->flags) ==
+	if (gpe_event_info->flags & ACPI_GPE_FORWARD) {
+		disable_irq_nosync(acpi_sci_irq);
+		acpi_os_gpe_event_schedule(gpe_number, true);
+		int_status |= ACPI_INTERRUPT_HANDLED;
+	} else if (ACPI_GPE_DISPATCH_TYPE(gpe_event_info->flags) ==
 	    ACPI_GPE_DISPATCH_RAW_HANDLER) {
 
 		/* Dispatch the event to a raw handler */
@@ -717,7 +736,7 @@ acpi_ev_detect_gpe(struct acpi_namespace_node *gpe_device,
 		int_status |=
 		    gpe_handler_info->address(gpe_device, gpe_number,
 					      gpe_handler_info->context);
-		acpi_os_gpe_event_schedule(gpe_number);
+		acpi_os_gpe_event_schedule(gpe_number, false);
 		flags = acpi_os_acquire_lock(acpi_gbl_gpe_lock);
 	} else {
 		/* Dispatch the event to a standard handler or method. */
