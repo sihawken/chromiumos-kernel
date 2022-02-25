@@ -31,6 +31,25 @@
 #include "mt8195-clk.h"
 
 #define CONTINUOUS_UPDATE_POSITION 1
+#define EMI_DCM_CHECK
+#define SCP_DCM_CHECK
+#define BUSPROTECT_CHECK
+
+#ifdef EMI_DCM_CHECK
+void __iomem *va_emidcm1, *va_emidcm2,*va_emidcm3;
+#define EMIDCM1 0x10002028
+#define EMIDCM2 0x1030E028
+#define EMIDCM3 0x10002038
+#endif
+#ifdef EMI_DCM_CHECK
+void __iomem *va_scpdcm1, *va_scpdcm2;
+#define SCPDCM1 0x10750328
+#define SCPDCM2 0x1075032C
+#endif
+#ifdef BUSPROTECT_CHECK
+void __iomem *va_busprotect;
+#define BUSPROTECT 0x10001710
+#endif
 
 static struct snd_soc_acpi_mach sof_mt8195_mach = {
 	.drv_name = "mt8195_mt6359_rt1019_rt5682",
@@ -414,6 +433,49 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 
 	mtk_adsp_stream_init(sdev);
 
+#ifdef EMI_DCM_CHECK
+	va_emidcm1 = devm_ioremap(sdev->dev, EMIDCM1, 0x4);
+	if (!va_emidcm1) {
+		dev_err(sdev->dev, "failed to ioremap emi dcm 1 base %#x\n",
+			EMIDCM1);
+		return -ENOMEM;
+	}
+	va_emidcm2 = devm_ioremap(sdev->dev, EMIDCM2, 0x4);
+	if (!va_emidcm2) {
+		dev_err(sdev->dev, "failed to ioremap emi dcm 2 base %#x\n",
+			EMIDCM2);
+		return -ENOMEM;
+	}
+	va_emidcm3 = devm_ioremap(sdev->dev, EMIDCM3, 0x4);
+	if (!va_emidcm3) {
+		dev_err(sdev->dev, "failed to ioremap emi dcm 3 base %#x\n",
+			EMIDCM3);
+		return -ENOMEM;
+	}	
+#endif
+#ifdef SCP_DCM_CHECK
+		va_scpdcm1 = devm_ioremap(sdev->dev, SCPDCM1, 0x4);
+		if (!va_scpdcm1) {
+			dev_err(sdev->dev, "failed to ioremap scp dcm 1 base %#x\n",
+				SCPDCM1);
+			return -ENOMEM;
+		}
+		va_scpdcm2 = devm_ioremap(sdev->dev, SCPDCM2, 0x4);
+		if (!va_scpdcm2) {
+			dev_err(sdev->dev, "failed to ioremap scp dcm 2 base %#x\n",
+				SCPDCM2);
+			return -ENOMEM;
+		}
+#endif
+#ifdef BUSPROTECT_CHECK
+	va_busprotect = devm_ioremap(sdev->dev, BUSPROTECT, 0x4);
+	if (!va_busprotect) {
+		dev_err(sdev->dev, "failed to ioremap bus protect base %#x\n",
+		BUSPROTECT);
+		return -ENOMEM;
+	}
+#endif
+
 	return 0;
 
 exit_pdev_unregister:
@@ -450,6 +512,16 @@ static int mt8195_dsp_suspend(struct snd_sof_dev *sdev, u32 target_state)
 	struct platform_device *pdev = container_of(sdev->dev, struct platform_device, dev);
 	int ret;
 	int reset_sw = 0, sleep_cnt = 0, dbg_pc , adsp_wfi_fail = 0 , sleep_try = 10000;
+#ifdef EMI_DCM_CHECK
+		u32 pa_emidcm1, pa_emidcm2, pa_emidcm3;
+#endif
+#ifdef SCP_DCM_CHECK
+		u32 pa_scpdcm1, pa_scpdcm2;
+#endif
+#ifdef BUSPROTECT_CHECK
+		u32 pa_busprotect;
+#endif	
+	
 	/* stall and reset dsp */
 	reset_sw = snd_sof_dsp_read(sdev, DSP_REG_BAR, DSP_RESET_SW);
 	dbg_pc = snd_sof_dsp_read(sdev, DSP_REG_BAR, DSP_PDEBUGPC);
@@ -477,6 +549,24 @@ static int mt8195_dsp_suspend(struct snd_sof_dev *sdev, u32 target_state)
 	dev_err(sdev->dev, "YC_TEST mt8195_dsp_suspend 2 reset_sw 0x%x, dbg_pc 0x%x, GPR1F 0x%x, pc error 0x%x, sw_reset error 0x%x , sleep max%d try %d", reset_sw, dbg_pc,
 			snd_sof_dsp_read(sdev, DSP_REG_BAR, DSP_GPR1F), snd_sof_dsp_read(sdev, DSP_REG_BAR, DSP_GPR1E), snd_sof_dsp_read(sdev, DSP_REG_BAR, DSP_GPR1D), sleep_try, sleep_cnt);
 
+#ifdef EMI_DCM_CHECK
+		pa_emidcm1 = readl(va_emidcm1);
+		pa_emidcm2 = readl(va_emidcm2);
+		pa_emidcm3 = readl(va_emidcm3);		
+		dev_info(sdev->dev, "mt8195_dsp_suspend EMIDCM : 0x%x: 0x%x,0x%x:  0x%x,0x%x:  0x%x!\n",
+			EMIDCM1, pa_emidcm1, EMIDCM2, pa_emidcm2, EMIDCM3, pa_emidcm3);
+#endif
+#ifdef SCP_DCM_CHECK
+		pa_scpdcm1 = readl(va_scpdcm1);
+		pa_scpdcm2 = readl(va_scpdcm2);
+		dev_info(sdev->dev, "mt8195_dsp_suspend SCPDCM : 0x%x: 0x%x, 0x%x: 0x%x!\n",
+				SCPDCM1, pa_scpdcm1, SCPDCM2, pa_scpdcm2);
+#endif
+#ifdef BUSPROTECT_CHECK
+		pa_busprotect = readl(va_busprotect);
+		dev_info(sdev->dev, "mt8195_dsp_suspend BUSPROTECT : 0x%x: 0x%x!\n",
+			BUSPROTECT, pa_busprotect);
+#endif
 	/* stall and reset dsp */
 	sof_hifixdsp_shutdown(sdev);
 
@@ -500,11 +590,42 @@ static int mt8195_dsp_suspend(struct snd_sof_dev *sdev, u32 target_state)
 static int mt8195_dsp_resume(struct snd_sof_dev *sdev)
 {
 	int ret;
+#ifdef EMI_DCM_CHECK
+		u32 pa_emidcm1, pa_emidcm2, pa_emidcm3;
+#endif
+#ifdef SCP_DCM_CHECK
+		u32 pa_scpdcm1, pa_scpdcm2;
+#endif
+#ifdef BUSPROTECT_CHECK
+		u32 pa_busprotect;
+#endif
 
 	dev_info(sdev->dev, "mt8195_dsp_resume pm_runtime_get_sync!\n");
 
 	pm_runtime_get_sync(sdev->dev);
 
+
+	//0x1000_2028[20:19] = 2'b11
+	//0x1030_E028[19] = 1'b1
+	//0x1000_2038[8] = 1'b1
+#ifdef EMI_DCM_CHECK
+	pa_emidcm1 = readl(va_emidcm1);
+	pa_emidcm2 = readl(va_emidcm2);
+	pa_emidcm3 = readl(va_emidcm3);
+	dev_info(sdev->dev, "mt8195_dsp_resume EMIDCM : 0x%x: 0x%x,0x%x:  0x%x,0x%x:  0x%x!\n",
+		EMIDCM1, pa_emidcm1, EMIDCM2, pa_emidcm2, EMIDCM3, pa_emidcm3);
+#endif
+#ifdef SCP_DCM_CHECK
+	pa_scpdcm1 = readl(va_scpdcm1);
+	pa_scpdcm2 = readl(va_scpdcm2);
+	dev_info(sdev->dev, "mt8195_dsp_resume SCPDCM : 0x%x: 0x%x, 0x%x: 0x%x!\n",
+			SCPDCM1, pa_scpdcm1, SCPDCM2, pa_scpdcm2);
+#endif
+#ifdef BUSPROTECT_CHECK
+	pa_busprotect = readl(va_busprotect);
+	dev_info(sdev->dev, "mt8195_dsp_resume BUSPROTECT : 0x%x: 0x%x!\n",
+			BUSPROTECT, pa_busprotect);
+#endif
 	/* turn on adsp clock */
 	ret = adsp_clock_on(sdev);
 	if (ret) {
