@@ -16,7 +16,7 @@
 #include <linux/types.h>
 
 #define DRV_NAME		"cros-ec-pchg"
-#define PCHG_DIR_NAME		"PCHG%d"
+#define PCHG_DIR_NAME		"peripheral%d"
 #define PCHG_DIR_NAME_LENGTH	sizeof("PCHG" __stringify(EC_PCHG_MAX_PORTS))
 #define PCHG_CACHE_UPDATE_DELAY	msecs_to_jiffies(500)
 
