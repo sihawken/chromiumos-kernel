@@ -395,6 +395,18 @@
 		MICVDD-supply = <&pp3300_g>;
 		VBAT-supply = <&pp3300_ldo_z>;
 	};
+
+	rt5682s@1a {
+		compatible = "realtek,rt5682s";
+		reg = <0x1a>;
+		interrupt-parent = <&pio>;
+		interrupts = <18 IRQ_TYPE_LEVEL_LOW>;
+		realtek,jd-src = <1>;
+		status = "disabled";
+
+		AVDD-supply = <&mt6359_vio18_ldo_reg>;
+		MICVDD-supply = <&pp3300_g>;
+	};
 };
 
 &i2c2 {
