@@ -31,6 +31,7 @@
 #include "mt8195-clk.h"
 
 #define CONTINUOUS_UPDATE_POSITION 1
+#define WDT_SWSYSRST 0x10007018
 
 static struct snd_soc_acpi_mach sof_mt8195_mach = {
 	.drv_name = "mt8195_mt6359_rt1019_rt5682",
@@ -308,6 +309,39 @@ static int mt8195_run(struct snd_sof_dev *sdev)
 	adsp_bootup_addr = SRAM_PHYS_BASE_FROM_DSP_VIEW;
 	dev_dbg(sdev->dev, "HIFIxDSP boot from base : 0x%08X\n", adsp_bootup_addr);
 	sof_hifixdsp_boot_sequence(sdev, adsp_bootup_addr);
+
+	return 0;
+}
+
+static int mt8195_reset(struct snd_sof_dev *sdev)
+{
+	void __iomem *va_toprgurst;
+	u32 toprgu_reset, ret;
+
+	/* reset audio local bus, adsp ao domain and dsp sram */
+	va_toprgurst = devm_ioremap(sdev->dev, WDT_SWSYSRST, 0x4);
+	if (!va_toprgurst) {
+		dev_err(sdev->dev, "failed to ioremap swsysrest %#x\n",
+			WDT_SWSYSRST);
+		return -ENOMEM;
+	}
+
+	toprgu_reset = readl(va_toprgurst);
+	dev_info(sdev->dev, "mt8195_reset toprgu_reset : 0x%x", toprgu_reset);
+	toprgu_reset = 0x88200000;
+	writel(toprgu_reset, va_toprgurst);
+	toprgu_reset = readl(va_toprgurst);
+	dev_info(sdev->dev, "mt8195_reset toprgu_reset[21] high : 0x%x", toprgu_reset);
+	toprgu_reset = 0x88000000;
+	writel(toprgu_reset, va_toprgurst);
+	toprgu_reset = readl(va_toprgurst);
+	dev_info(sdev->dev, "mt8195_reset toprgu_reset[21] low : 0x%x", toprgu_reset);
+
+	iounmap(va_toprgurst);
+	/* power on adsp sram */
+	ret = adsp_sram_power_on(sdev->dev, true);
+	if (ret)
+		dev_err(sdev->dev, "adsp_sram_power_on fail!\n");
 
 	return 0;
 }
@@ -657,6 +691,7 @@ const struct snd_sof_dsp_ops sof_mt8195_ops = {
 
 	/* DSP core boot */
 	.run		= mt8195_run,
+	.reset 		= mt8195_reset,
 
 	/* Block IO */
 	.block_read	= sof_block_read,
