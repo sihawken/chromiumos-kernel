@@ -246,6 +246,8 @@ static int input_handle_abs_event(struct input_dev *dev,
 		if (*pold == *pval)
 			return INPUT_IGNORE_EVENT;
 
+		if (mt && is_mt_event)
+			input_mt_mark_change(mt);
 		*pold = *pval;
 	}
 

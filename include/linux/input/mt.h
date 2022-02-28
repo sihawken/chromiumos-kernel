@@ -18,6 +18,9 @@
 #define INPUT_MT_TRACK		0x0008	/* use in-kernel tracking */
 #define INPUT_MT_SEMI_MT	0x0010	/* semi-mt device, finger count handled manually */
 #define INPUT_MT_TOTAL_FORCE	0x0020	/* calculate total force from slots pressure */
+#define INPUT_MT_DIMINISH_TIMESTAMP	0x0040	/* modify timestamp if the
+						 * difference is too big.
+						 */
 
 /**
  * struct input_mt_slot - represents the state of an input MT slot
@@ -39,6 +42,9 @@ struct input_mt_slot {
  * @flags: input_mt operation flags
  * @frame: increases every time input_mt_sync_frame() is called
  * @red: reduced cost matrix for in-kernel tracking
+ * @prev_timestamp: timestamp of the last differing mt_frame, INPUT_CLK_MONO
+ * @previous_touch_on: true if in the last/previous frame any slot was active
+ * @frame_changed: true if any slot changes compared to last frame sync
  * @slots: array of slots holding current values of tracked contacts
  */
 struct input_mt {
@@ -48,6 +54,9 @@ struct input_mt {
 	unsigned int flags;
 	unsigned int frame;
 	int *red;
+	ktime_t prev_timestamp;
+	bool previous_touch_on;
+	bool frame_changed;
 	struct input_mt_slot slots[];
 };
 
@@ -72,6 +81,11 @@ static inline bool input_mt_is_used(const struct input_mt *mt,
 				    const struct input_mt_slot *slot)
 {
 	return slot->frame == mt->frame;
+}
+
+static inline void input_mt_mark_change(struct input_mt *mt)
+{
+	mt->frame_changed = true;
 }
 
 int input_mt_init_slots(struct input_dev *dev, unsigned int num_slots,

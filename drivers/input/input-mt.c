@@ -89,6 +89,11 @@ int input_mt_init_slots(struct input_dev *dev, unsigned int num_slots,
 	for (i = 0; i < num_slots; i++)
 		input_mt_set_value(&mt->slots[i], ABS_MT_TRACKING_ID, -1);
 
+	if (mt->flags & INPUT_MT_DIMINISH_TIMESTAMP) {
+		mt->previous_touch_on = false;
+		mt->frame_changed = false;
+		mt->prev_timestamp = ktime_set(0, 0);
+	}
 	/* Mark slots as 'unused' */
 	mt->frame = 1;
 
@@ -227,6 +232,28 @@ void input_mt_report_pointer_emulation(struct input_dev *dev, bool use_count)
 	}
 
 	input_event(dev, EV_KEY, BTN_TOUCH, count > 0);
+
+#define INPUT_MT_TIMESTAMP_DIFF_THRESH_NS 70000000
+	if (mt->flags & INPUT_MT_DIMINISH_TIMESTAMP) {
+		ktime_t new_ts = input_get_timestamp(dev)[INPUT_CLK_MONO];
+		struct timespec64 ts;
+		ktime_t ts_diff;
+
+		if (mt->previous_touch_on && mt->frame_changed) {
+			ts_diff = ktime_sub(new_ts, mt->prev_timestamp);
+			ts = ktime_to_timespec64(ts_diff);
+			if (ts.tv_sec > 0 ||
+			    ts.tv_nsec > INPUT_MT_TIMESTAMP_DIFF_THRESH_NS) {
+				new_ts = ktime_add_ns(mt->prev_timestamp,
+					     INPUT_MT_TIMESTAMP_DIFF_THRESH_NS);
+				input_set_timestamp(dev, new_ts);
+			}
+		}
+		if (mt->frame_changed)
+			mt->prev_timestamp = new_ts;
+		mt->previous_touch_on = !!count;
+		mt->frame_changed = false;
+	}
 
 	if (use_count) {
 		if (count == 0 &&
