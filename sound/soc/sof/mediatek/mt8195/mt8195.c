@@ -312,6 +312,33 @@ static int mt8195_run(struct snd_sof_dev *sdev)
 	return 0;
 }
 
+static int mt8195_reset(struct snd_sof_dev *sdev)
+{
+	void __iomem *va_toprgurst;
+	u32 toprgu_reset, ret = 0;
+
+	/* reset audio local bus, adsp ao domain and dsp sram */
+	va_toprgurst = devm_ioremap(sdev->dev, WDT_SWSYSRST, 0x4);
+	if (!va_toprgurst) {
+		dev_err(sdev->dev, "failed to ioremap swsysrest %#x\n",
+			WDT_SWSYSRST);
+		return -ENOMEM;
+	}
+
+	toprgu_reset = (SWSYSRST_ENABLE | ADSP_RST);
+	writel(toprgu_reset, va_toprgurst);
+	toprgu_reset = SWSYSRST_ENABLE;
+	writel(toprgu_reset, va_toprgurst);
+	iounmap(va_toprgurst);
+
+	/* power on adsp sram again due to sw reset*/
+	ret = adsp_sram_power_on(sdev->dev, true);
+	if (ret)
+		dev_err(sdev->dev, "adsp_sram_power_on fail!\n");
+
+	return ret;
+}
+
 static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 {
 	struct platform_device *pdev = container_of(sdev->dev, struct platform_device, dev);
@@ -657,6 +684,7 @@ const struct snd_sof_dsp_ops sof_mt8195_ops = {
 
 	/* DSP core boot */
 	.run		= mt8195_run,
+	.reset 		= mt8195_reset,
 
 	/* Block IO */
 	.block_read	= sof_block_read,

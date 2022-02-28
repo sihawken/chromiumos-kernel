@@ -15,6 +15,7 @@ struct snd_sof_dev;
 #define DSP_REG_BASE			0x10803000
 #define SCP_CFGREG_BASE			0x10724000
 #define DSP_SYSAO_BASE			0x1080C000
+#define TOPRGU_BASE			0x10007000
 
 /*****************************************************************************
  *                  R E G I S T E R       TABLE
@@ -127,6 +128,11 @@ struct snd_sof_dev;
 #define ADSP_SRAM_POOL_CON		(DSP_SYSAO_BASE + 0x30)
 #define DSP_SRAM_POOL_PD_MASK		0xf
 #define DSP_EMI_MAP_ADDR		(DSP_SYSAO_BASE + 0x81c)
+
+/* toprgu sw reset */
+#define WDT_SWSYSRST			(TOPRGU_BASE + 0x18)
+#define ADSP_RST			BIT(21)
+#define SWSYSRST_ENABLE			0x88000000
 
 /* DSP memories */
 #define MBOX_OFFSET	0x800000 /* DRAM */
