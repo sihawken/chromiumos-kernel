@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "939fce8b_95105d60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505104
+      },
+      "writtenOn": "2022-02-28T09:08:47Z",
+      "side": 1,
+      "message": "Hi Henry,\n\nWe need this CL to fix the problem which affects the headphone test in our toolkit for RMA center. Please help give CQ+2. Thanks.",
+      "revId": "a3cc29235390661a5513d303ee64e56a19801326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
