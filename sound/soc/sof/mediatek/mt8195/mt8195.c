@@ -32,6 +32,9 @@
 
 #define CONTINUOUS_UPDATE_POSITION 1
 #define WDT_SWSYSRST 0x10007018
+#define EMIDCM1 0x10002028
+#define EMIDCM2 0x1030E028
+#define EMIDCM3 0x10002038
 
 static struct snd_soc_acpi_mach sof_mt8195_mach = {
 	.drv_name = "mt8195_mt6359_rt1019_rt5682",
@@ -351,6 +354,8 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 	struct platform_device *pdev = container_of(sdev->dev, struct platform_device, dev);
 	struct adsp_priv *priv;
 	int ret;
+	void __iomem *va_emidcm1, *va_emidcm2,*va_emidcm3;
+	u32 pa_emidcm1, pa_emidcm2, pa_emidcm3;
 
 	priv = devm_kzalloc(&pdev->dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)
@@ -447,6 +452,37 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 	sdev->dsp_box.offset = mt8195_get_mailbox_offset(sdev);
 
 	mtk_adsp_stream_init(sdev);
+
+	va_emidcm1 = devm_ioremap(sdev->dev, EMIDCM1, 0x4);
+	if (!va_emidcm1) {
+		dev_err(sdev->dev, "failed to ioremap emi dcm 1 base %#x\n",
+			EMIDCM1);
+		return -ENOMEM;
+	}
+	va_emidcm2 = devm_ioremap(sdev->dev, EMIDCM2, 0x4);
+	if (!va_emidcm2) {
+		dev_err(sdev->dev, "failed to ioremap emi dcm 2 base %#x\n",
+			EMIDCM2);
+		return -ENOMEM;
+	}
+	va_emidcm3 = devm_ioremap(sdev->dev, EMIDCM3, 0x4);
+	if (!va_emidcm3) {
+		dev_err(sdev->dev, "failed to ioremap emi dcm 3 base %#x\n",
+			EMIDCM3);
+		return -ENOMEM;
+	}
+	pa_emidcm1 = readl(va_emidcm1);
+	pa_emidcm2 = readl(va_emidcm2);
+	pa_emidcm2 &= ~(BIT(3));
+	writel(pa_emidcm2, va_emidcm2);
+	pa_emidcm2 = readl(va_emidcm2);
+	pa_emidcm3 = readl(va_emidcm3);
+	dev_info(sdev->dev, "mt8195_dsp_suspend EMIDCM : 0x%x: 0x%x,0x%x:  0x%x,0x%x:  0x%x!\n",
+		 EMIDCM1, pa_emidcm1, EMIDCM2, pa_emidcm2, EMIDCM3, pa_emidcm3);
+
+	iounmap(va_emidcm1);
+	iounmap(va_emidcm2);
+	iounmap(va_emidcm3);
 
 	return 0;
 
