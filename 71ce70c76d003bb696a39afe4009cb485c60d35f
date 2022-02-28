@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39d77e14_c9d60b40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409379
+      },
+      "writtenOn": "2022-02-28T13:13:35Z",
+      "side": 1,
+      "message": "This CL is no longer needed as the patch was pulled in as part of https://crrev.com/c/3414593.\nhttps://source.chromium.org/chromiumos/_/chromium/chromiumos/third_party/kernel/+/69e97ab3d3c1f69fb909babf021e6ffa7b1f37c2\n",
+      "revId": "71ce70c76d003bb696a39afe4009cb485c60d35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
