@@ -597,6 +597,7 @@ static void mt8195_adsp_dump(struct snd_sof_dev *sdev, u32 flags)
 	u32 dbg_pc, dbg_data, dbg_bus0, dbg_bus1, dbg_inst;
 	u32 dbg_ls0stat, dbg_ls1stat, faultbus, faultinfo;
 	u32 swreset;
+	u32 dspgpr1e;
 
 	/* dump debug registers */
 	dbg_pc = snd_sof_dsp_read(sdev, DSP_REG_BAR, DSP_PDEBUGPC);
@@ -614,6 +615,13 @@ static void mt8195_adsp_dump(struct snd_sof_dev *sdev, u32 flags)
 		 dbg_pc, dbg_data, dbg_bus0, dbg_bus1, swreset);
 	dev_info(sdev->dev, "ls0stat 0x%x, ls1stat 0x%x, faultbus 0x%x, faultinfo 0x%x",
 		 dbg_ls0stat, dbg_ls1stat, faultbus, faultinfo);
+
+	dev_info(sdev->dev, "adsp dump : while loop : set 0x108030a8 as 1 to leave loop");
+	snd_sof_dsp_write(sdev, DSP_REG_BAR, DSP_GPR1E, 0x0);
+	do {
+		dspgpr1e = snd_sof_dsp_read(sdev, DSP_REG_BAR, DSP_GPR1E);
+		msleep(10);
+	} while (!dspgpr1e);
 
 	mtk_adsp_dump(sdev, flags);
 }
