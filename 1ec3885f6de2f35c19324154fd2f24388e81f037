@@ -51,6 +51,24 @@
       "message": "Another question about this part: normally a small delay is needed after asserting reset. Is this needed here, or is the implicit delay caused by instructions enough?",
       "revId": "1ec3885f6de2f35c19324154fd2f24388e81f037",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be936115_b5673ec8",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195-loader.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2022-03-01T05:19:38Z",
+      "side": 1,
+      "message": "Basically Cadence don\u0027t mention that but I think it should be better to add small delay for it. How about 10ms? https://github.com/thesofproject/linux/blob/topic/sof-dev/sound/soc/sof/intel/bdw.c#L106",
+      "parentUuid": "df02e48b_b3f75385",
+      "revId": "1ec3885f6de2f35c19324154fd2f24388e81f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
