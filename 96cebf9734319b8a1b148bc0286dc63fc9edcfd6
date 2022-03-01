@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69e8c8b9_cb433087",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-03-01T11:48:42Z",
+      "side": 1,
+      "message": "two patch are conflict.(IOMMU and DRM)\n\nToday\u0027s linux-next merge of the drm tree got a conflict in:\n\n  Documentation/devicetree/bindings/display/mediatek/mediatek,disp.txt\n\nbetween commit:\n\n  6d0990e6e844 (\"media: dt-binding: mediatek: Get rid of mediatek,larb for multimedia HW\")\n\nfrom the v4l-dvb tree and commit:\n\n  4ed545e7d100 (\"dt-bindings: display: mediatek: disp: split each block to individual yaml\")\n\nfrom the drm tree.\n\n",
+      "revId": "96cebf9734319b8a1b148bc0286dc63fc9edcfd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
