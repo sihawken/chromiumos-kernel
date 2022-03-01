@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e84fad0a_906c13da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-03-01T04:07:24Z",
+      "side": 1,
+      "message": "I think this CL makes sense, but I would split it into two CLs.",
+      "revId": "1ec3885f6de2f35c19324154fd2f24388e81f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df02e48b_b3f75385",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195-loader.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-03-01T04:07:24Z",
+      "side": 1,
+      "message": "Another question about this part: normally a small delay is needed after asserting reset. Is this needed here, or is the implicit delay caused by instructions enough?",
+      "revId": "1ec3885f6de2f35c19324154fd2f24388e81f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
