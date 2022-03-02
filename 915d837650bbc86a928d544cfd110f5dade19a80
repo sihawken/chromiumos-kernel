@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7c33488_d6b9c762",
+        "filename": "chromeos/scripts/prepareconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-03-02T21:41:56Z",
+      "side": 1,
+      "message": "Can this page be updated?",
+      "range": {
+        "startLine": 4,
+        "startChar": 2,
+        "endLine": 4,
+        "endChar": 86
+      },
+      "revId": "915d837650bbc86a928d544cfd110f5dade19a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
