@@ -123,6 +123,24 @@
       "message": "Reading the bug hasn\u0027t convinced me that disabling KCMP is a good plan.\n\nMaybe instead a CHROMIUM patch to specifically disallow KCMP_SYSVSEM (if that can\u0027t be done via selinux)?",
       "revId": "927795022a47aca06a3998f8fece59dbcbc5c0ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61f60473_191cfdb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-03-02T22:13:02Z",
+      "side": 1,
+      "message": "In 5.4, the kcmp syscall is unavailable (it\u0027s hidden behind some other CONFIG option that\u0027s disabled; I forget which one offhand). So zork (5.4) and grunt (was 4.14, recently uprevved) have survived without kcmp available.\n\nIn 5.10, the commit that pulled kcmp out to its own config was reverted. I expressed a preference to do something like Stephen has done here, but it looks like that thread petered off without that change being made.",
+      "parentUuid": "c5a713b2_235d98ff",
+      "revId": "927795022a47aca06a3998f8fece59dbcbc5c0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
