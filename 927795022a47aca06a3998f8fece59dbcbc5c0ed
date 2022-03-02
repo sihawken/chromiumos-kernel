@@ -141,6 +141,24 @@
       "parentUuid": "c5a713b2_235d98ff",
       "revId": "927795022a47aca06a3998f8fece59dbcbc5c0ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "559925ee_4fbcd803",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2022-03-02T22:25:10Z",
+      "side": 1,
+      "message": "I would have to spend some time convincing myself that we can\u0027t hit the weird corner case issues that kcmp protects against.  It was split out into it\u0027s own kconfig option specifically for mesa.  I don\u0027t think removing it is a good idea.",
+      "parentUuid": "61f60473_191cfdb5",
+      "revId": "927795022a47aca06a3998f8fece59dbcbc5c0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
