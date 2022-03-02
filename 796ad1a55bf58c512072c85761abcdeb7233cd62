@@ -16,6 +16,24 @@
       "message": "Does this need a Cq-Depend on the linux-firmware change that renames the files?",
       "revId": "796ad1a55bf58c512072c85761abcdeb7233cd62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe43ee2_91de8f26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516803
+      },
+      "writtenOn": "2022-03-02T07:02:58Z",
+      "side": 1,
+      "message": "linux-firmware files are not yet upstreamed and we are following up on that. These kernel patches wont break build and wont affect existing binaries. So, we can go ahead.",
+      "parentUuid": "cff36d33_129833cb",
+      "revId": "796ad1a55bf58c512072c85761abcdeb7233cd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
