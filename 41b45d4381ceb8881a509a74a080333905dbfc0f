@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "264d4279_64b73bf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-03-02T05:13:16Z",
+      "side": 1,
+      "message": "Charlton: Can you enhance this with a check that ensures this is only disabled for these panels ON REDRIX only? You can use DMI based checks to check for platform.\n\nSean: please see https://buganizer.corp.google.com/issues/216826833#comment22 so I think we may need this as CHROMIUM CL for FSI",
+      "revId": "41b45d4381ceb8881a509a74a080333905dbfc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
