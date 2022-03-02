@@ -13,6 +13,7 @@
 #include <linux/fs.h>
 #include <linux/init.h>
 #include <linux/kernel.h>
+#include <linux/kcmp.h>
 #include <linux/module.h>
 #include <linux/prctl.h>
 #include <linux/sched/types.h>
@@ -151,6 +152,14 @@ static asmlinkage long android_keyctl(struct pt_regs *regs)
 	return -EACCES;
 }
 
+static asmlinkage long android_kcmp(pid_t pid1, pid_t pid2, int type,
+			 unsigned long idx1, unsigned long idx2)
+{
+	if (type == KCMP_SYSVSEM)
+		return -EACCES;
+
+	return ksys_kcmp(pid1, pid2, type, idx1, idx2);
+}
 
 static asmlinkage long android_setpriority(struct pt_regs *regs)
 {
