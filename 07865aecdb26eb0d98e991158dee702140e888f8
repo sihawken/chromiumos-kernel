@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0da0e71_c372e6dc",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-03-02T09:52:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5fd3a46_895c0052",
+      "range": {
+        "startLine": 203,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 60
+      },
+      "revId": "07865aecdb26eb0d98e991158dee702140e888f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9c73030_5cc3d97d",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-24T16:29:46Z",
       "side": 1,
       "message": "Set cci freq and voltage to max during init to ...",
+      "range": {
+        "startLine": 386,
+        "startChar": 4,
+        "endLine": 386,
+        "endChar": 29
+      },
+      "revId": "07865aecdb26eb0d98e991158dee702140e888f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f831d875_e15dc5ee",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-03-02T09:52:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9c73030_5cc3d97d",
       "range": {
         "startLine": 386,
         "startChar": 4,
