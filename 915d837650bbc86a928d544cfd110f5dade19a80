@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e25bf6db_d0438c23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2022-03-02T23:02:19Z",
+      "side": 1,
+      "message": "Seems like this should do the right thing in most cases.",
+      "revId": "915d837650bbc86a928d544cfd110f5dade19a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7c33488_d6b9c762",
