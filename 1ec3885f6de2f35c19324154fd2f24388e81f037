@@ -105,6 +105,24 @@
       "parentUuid": "0b1e6eb9_6e913ae3",
       "revId": "1ec3885f6de2f35c19324154fd2f24388e81f037",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d526149a_f04cbbf9",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195-loader.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2022-03-03T12:54:58Z",
+      "side": 1,
+      "message": "ok. I added it. thanks.",
+      "parentUuid": "21274a71_44bc74aa",
+      "revId": "1ec3885f6de2f35c19324154fd2f24388e81f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
