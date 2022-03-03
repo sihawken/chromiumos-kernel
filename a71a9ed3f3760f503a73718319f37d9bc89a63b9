@@ -22,6 +22,30 @@
       },
       "revId": "a71a9ed3f3760f503a73718319f37d9bc89a63b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9a0782_40cc3c94",
+        "filename": "chromeos/scripts/prepareconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-03T20:19:03Z",
+      "side": 1,
+      "message": "I was mostly hoping to clue people in to the fact that they need the eclass update. Long term it probably will make sense and (presuambly) the only way to get the message is if you\u0027re running manually. That\u0027s why I added the 2nd line. We could delete the crrev reference eventually though it\u0027s probably not a huge deal.",
+      "parentUuid": "61ef2458_999dd531",
+      "range": {
+        "startLine": 7,
+        "startChar": 59,
+        "endLine": 7,
+        "endChar": 78
+      },
+      "revId": "a71a9ed3f3760f503a73718319f37d9bc89a63b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
