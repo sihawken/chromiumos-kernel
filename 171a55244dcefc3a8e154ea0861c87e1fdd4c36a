@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7419f81_723ce4d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-03-03T04:32:53Z",
+      "side": 1,
+      "message": "This adds a devfreq driver for the Cache Coherent Interconnect (CCI)\nof the Mediatek MT8183.\n\nOn the MT8183 the CCI is supplied by the same regulator as the LITTLE\ncores. The driver is notified when the regulator voltage changes\n(driven by cpufreq) and adjusts the CCI frequency to the maximum\npossible value.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "171a55244dcefc3a8e154ea0861c87e1fdd4c36a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "078f0231_d5513666",
         "filename": "drivers/cpufreq/mediatek-cpufreq.c",
         "patchSetId": 6
