@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "078f0231_d5513666",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-03-03T04:32:23Z",
+      "side": 1,
+      "message": "wrong patch?\n\nAll the changes in this patch should be in the cleanup patch. CL:3499491",
+      "range": {
+        "startLine": 395,
+        "startChar": 3,
+        "endLine": 396,
+        "endChar": 9
+      },
+      "revId": "171a55244dcefc3a8e154ea0861c87e1fdd4c36a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
