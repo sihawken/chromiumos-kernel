@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61ef2458_999dd531",
+        "filename": "chromeos/scripts/prepareconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2022-03-03T19:22:08Z",
+      "side": 1,
+      "message": "I guess this can be updated once we have a more permanent bit of documentation to link to, but it\u0027s probably fine for now.",
+      "range": {
+        "startLine": 7,
+        "startChar": 59,
+        "endLine": 7,
+        "endChar": 78
+      },
+      "revId": "a71a9ed3f3760f503a73718319f37d9bc89a63b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
