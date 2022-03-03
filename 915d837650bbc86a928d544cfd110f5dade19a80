@@ -116,6 +116,24 @@
       "parentUuid": "ee67eddf_fb9054b7",
       "revId": "915d837650bbc86a928d544cfd110f5dade19a80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61dd807a_0184df6a",
+        "filename": "chromeos/scripts/prepareconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-03T15:39:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c6e883b_ae11f43f",
+      "revId": "915d837650bbc86a928d544cfd110f5dade19a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
