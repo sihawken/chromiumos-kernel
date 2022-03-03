@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0619c9e_6e8eea70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-03-03T07:50:12Z",
+      "side": 1,
+      "message": "It\u0027s nice that you transformed the \nDocumentation/devicetree/bindings/cpufreq/cpufreq-mediatek.txt int yaml 😊\n\nPlease also delete that file.\n\nThe commit title should be: \ndt-bindings: cpufreq: transform cpufreq-mediatek into yaml.\n\nyou can separate the cci property into another patch, so this patch should simply be transform txt into yaml",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 59
+      },
+      "revId": "2f9461ad88dd6541d865e83e6c2aac67d156c854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc518aae_f17d72f5",
+        "filename": "Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-03-03T07:50:12Z",
+      "side": 1,
+      "message": "please keep one of the old examples: mt7623 or mt8173",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 9
+      },
+      "revId": "2f9461ad88dd6541d865e83e6c2aac67d156c854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
