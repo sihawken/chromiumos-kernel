@@ -56,6 +56,24 @@
       "message": "Can we just have a clear error here instead? I am not sure how much of \"I partially synced and stuff does not quite work\" case we want to support.",
       "revId": "915d837650bbc86a928d544cfd110f5dade19a80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee67eddf_fb9054b7",
+        "filename": "chromeos/scripts/prepareconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-03T14:57:17Z",
+      "side": 1,
+      "message": "Sure, I can do that. Maybe one of you guys can take charge of updating the doc that Stephen points at, then? That doc shows running the script without any special environment variables as `./chromeos/scripts/prepareconfig chromeos-tegra2`",
+      "parentUuid": "d52556b8_98384fd2",
+      "revId": "915d837650bbc86a928d544cfd110f5dade19a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
