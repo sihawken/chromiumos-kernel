@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb3c7df_f08a0fd0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-03-03T12:33:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0619c9e_6e8eea70",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 59
+      },
+      "revId": "2f9461ad88dd6541d865e83e6c2aac67d156c854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc518aae_f17d72f5",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-03T07:50:12Z",
       "side": 1,
       "message": "please keep one of the old examples: mt7623 or mt8173",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 9
+      },
+      "revId": "2f9461ad88dd6541d865e83e6c2aac67d156c854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ab20ee_cf27adb4",
+        "filename": "Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-03-03T12:33:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc518aae_f17d72f5",
       "range": {
         "startLine": 71,
         "startChar": 0,
