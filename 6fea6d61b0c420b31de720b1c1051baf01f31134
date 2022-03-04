@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64158aea_48ea4cff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-03-04T04:44:22Z",
+      "side": 1,
+      "message": "Besides what, also state why. The major reason we use this governor (passive) is because cpu and cci shared vproc. Highly recommend to use the original commit message, then add additional notes for voltage tracking. The following don\u0027t need to be in the commit message.\n\n1. add config ARM_MEDIATEK_CCI_DEVFREQ to support mtk cci devfreq.\n2. add cci devfreq driver for mt8183.\n3. add platform data to collect parameters for each SoC platform.\n6. add specific platform data to support mt8183.\n7. add compatible for mt8183.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 29
+      },
+      "revId": "6fea6d61b0c420b31de720b1c1051baf01f31134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
