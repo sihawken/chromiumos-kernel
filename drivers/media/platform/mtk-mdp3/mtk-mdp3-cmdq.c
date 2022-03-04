@@ -503,6 +503,7 @@ static int mdp_path_ctx_init(struct mdp_dev *mdp, struct mdp_path *path)
 		return -EINVAL;
 
 	for (index = 0; index < config->num_components; index++) {
+
 		if (is_dummy_engine(mdp, config->components[index].type))
 			continue;
 
@@ -606,7 +607,6 @@ static int mdp_path_config(struct mdp_dev *mdp, struct mmsys_cmdq_cmd *cmd,
 	const struct img_config *config = path->config;
 	struct mdp_comp_ctx *ctx;
 	int index, count, ret;
-
 	/* Config path frame */
 	/* Reset components */
 	for (index = 0; index < config->num_components; index++) {
@@ -648,6 +648,7 @@ static int mdp_path_config(struct mdp_dev *mdp, struct mmsys_cmdq_cmd *cmd,
 		if (ret)
 			return ret;
 	}
+
 	return 0;
 }
 
@@ -925,7 +926,6 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	atomic_set(&mdp->cmdq_count[param->cmdq_user], get_pipe_num(scenario));
 	for (i = 0; i < get_pipe_num(scenario); i++) {
 		cmdq_pkt_finalize(cmd[i].pkt);
-
 		ret = cmdq_pkt_flush_async(cmd[i].pkt,
 					   mdp_handle_cmdq_callback,
 					   (void *)cb_param[i]);

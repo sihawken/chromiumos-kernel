@@ -54,51 +54,6 @@ enum mt8186_mdp_comp_id {
 };
 
 static const struct mdp_comp_data mt8186_mdp_comp_data[MDP_MAX_COMP_COUNT] = {
-	[MDP_COMP_WPEI] = {
-		{MDP_COMP_TYPE_WPEI, 0, MT8186_MDP_COMP_WPEI},
-		{0, 0, 0},
-		{0, 0, 0}
-	},
-	[MDP_COMP_WPEO] = {
-		{MDP_COMP_TYPE_EXTO, 2, MT8186_MDP_COMP_WPEO},
-		{0, 0, 0},
-		{0, 0, 0}
-	},
-	[MDP_COMP_WPEI2] = {
-		{MDP_COMP_TYPE_WPEI, 1, MT8186_MDP_COMP_WPEI2},
-		{0, 0, 0},
-		{0, 0, 0}
-	},
-	[MDP_COMP_WPEO2] = {
-		{MDP_COMP_TYPE_EXTO, 3, MT8186_MDP_COMP_WPEO2},
-		{0, 0, 0},
-		{0, 0, 0},
-	},
-	[MDP_COMP_ISP_IMGI] = {
-		{MDP_COMP_TYPE_IMGI, 0, MT8186_MDP_COMP_ISP_IMGI},
-		{0, 0, 4},
-		{0, 0, 0}
-	},
-	[MDP_COMP_ISP_IMGO] = {
-		{MDP_COMP_TYPE_EXTO, 0, MT8186_MDP_COMP_ISP_IMGO},
-		{0, 0, 4},
-		{0, 0, 0}
-	},
-	[MDP_COMP_ISP_IMG2O] = {
-		{MDP_COMP_TYPE_EXTO, 1, MT8186_MDP_COMP_ISP_IMG2O},
-		{0, 0, 0},
-		{0, 0, 0}
-	},
-	[MDP_COMP_CAMIN] = {
-		{MDP_COMP_TYPE_DL_PATH1, 0, MT8186_MDP_COMP_CAMIN},
-		{2, 2, 1},
-		{0, 0, 0}
-	},
-	[MDP_COMP_CAMIN2] = {
-		{MDP_COMP_TYPE_DL_PATH2, 1, MT8186_MDP_COMP_CAMIN2},
-		{2, 4, 1},
-		{0, 0, 0}
-	},
 	[MDP_COMP_RDMA0] = {
 		{MDP_COMP_TYPE_RDMA, 0, MT8186_MDP_COMP_RDMA0},
 		{2, 0, 0},
@@ -143,7 +98,7 @@ static const struct mdp_comp_data mt8186_mdp_comp_data[MDP_MAX_COMP_COUNT] = {
 #endif
 
 	[MDP_COMP_MDPOT0] = {
-		{MDP_COMP_TYPE_PATH1, 0, MT8186_MDP_COMP_PATH1},
+		{MDP_COMP_TYPE_MDPOT, 0, MT8186_MDP_COMP_MDPOT0},
 		{0, 0, 0},
 		{0, 0, 0}
 	},
@@ -171,25 +126,6 @@ static const enum mdp_comp_event mt8186_mdp_event[] = {
 	WROT0_DONE,
 	WROT1_SOF,
 	WROT1_DONE
-	/*,
-	ISP_P2_0_DONE,
-	ISP_P2_1_DONE,
-	ISP_P2_2_DONE,
-	ISP_P2_3_DONE,
-	ISP_P2_4_DONE,
-	ISP_P2_5_DONE,
-	ISP_P2_6_DONE,
-	ISP_P2_7_DONE,
-	ISP_P2_8_DONE,
-	ISP_P2_9_DONE,
-	ISP_P2_10_DONE,
-	ISP_P2_11_DONE,
-	ISP_P2_12_DONE,
-	ISP_P2_13_DONE,
-	ISP_P2_14_DONE,
-	WPE_DONE,
-	WPE_B_DONE
-	*/
 };
 
 static const struct mdp_pipe_info mt8186_pipe_info[] = {
