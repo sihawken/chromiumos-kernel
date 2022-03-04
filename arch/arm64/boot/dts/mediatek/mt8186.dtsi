@@ -45,6 +45,7 @@
 		mdp3_color0 = &mdp3_color0;
 		mdp3_wrot0 = &mdp3_wrot0;
 		mdp3_wrot1 = &mdp3_wrot1;
+		mdp3_mdpot0 = &mdp3_mdpot0;
 		mdp3_mutex0 = &mdp3_mutex0;
 	};
 
@@ -1539,6 +1540,7 @@
 			reg = <0 0x14001000 0 0x1000>;
 			interrupts = <GIC_SPI 295 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&mmsys CLK_MM_DISP_MUTEX0>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1401XXXX 0x1000 0x1000>;
 			mediatek,gce-events = <CMDQ_EVENT_DISP_STREAM_DONE_ENG_EVENT_0>,
 					      <CMDQ_EVENT_DISP_STREAM_DONE_ENG_EVENT_1>;
 		};
@@ -1891,6 +1893,7 @@
 			reg = <0 0x1b000000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0 0x1000>;
 			#clock-cells = <1>;
+			mboxes = <&gce 2 CMDQ_THR_PRIO_HIGHEST>;
 			clocks = <&mdpsys CLK_MDP_IMG_DL_ASYNC0>,
 				<&mdpsys CLK_MDP_IMG_DL_ASYNC1>,
 				<&mdpsys CLK_MDP_IMG_DL_ASYNC2>,
@@ -1964,7 +1967,7 @@
 		};
 
 		mdp3_hdr0: mdp3_hdr0@1b007000 {
-			compatible = "mediatek,mt8186-mdp3-hdr";
+			compatible = "mediatek,mt8186-mdp3-hdr0";
 			mediatek,mdp3-id = <0>;
 			reg = <0 0x1b007000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0x7000 0x1000>;
@@ -1974,7 +1977,7 @@
 		};
 
 		mdp3_aal0: mdp3_aal0@1b005000 {
-			compatible = "mediatek,mt8186-mdp3-aal";
+			compatible = "mediatek,mt8186-mdp3-aal0";
 			mediatek,mdp3-id = <0>;
 			reg = <0 0x1b005000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0x5000 0x1000>;
@@ -1984,7 +1987,7 @@
 		};
 
 		mdp3_rsz0: mdp3_rsz0@1b008000 {
-			compatible = "mediatek,mt8186-mdp3-rsz";
+			compatible = "mediatek,mt8186-mdp3-rsz0";
 			mediatek,mdp3-id = <0>;
 			reg = <0 0x1b008000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0x8000 0x1000>;
@@ -1993,7 +1996,7 @@
 		};
 
 		mdp3_rsz1: mdp3_rsz1@1b009000 {
-			compatible = "mediatek,mt8186-mdp3-rsz";
+			compatible = "mediatek,mt8186-mdp3-rsz1";
 			mediatek,mdp3-id = <1>;
 			reg = <0 0x1b009000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0x9000 0x1000>;
@@ -2002,7 +2005,7 @@
 		};
 
 		mdp3_tdshp0: mdp3_tdshp0@1b00c000 {
-			compatible = "mediatek,mt8186-mdp3-tdshp";
+			compatible = "mediatek,mt8186-mdp3-tdshp0";
 			reg = <0 0x1b00c000 0 0x1000>;
 			mediatek,mdp3-id = <0>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0xc000 0x1000>;
@@ -2011,17 +2014,17 @@
 		};
 
 		mdp3_color0: mdp3_color0@1b00e000 {
-			compatible = "mediatek,mt8186-mdp3-color";
+			compatible = "mediatek,mt8186-mdp3-color0";
 			mediatek,mdp3-id = <0>;
 			reg = <0 0x1b00e000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0xe000 0x1000>;
 			power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
-			clocks = <&clk26m>;
+			clocks = <&mdpsys CLK_MDP_COLOR>;
 			clock-names = "MDP_COLOR0";
 		};
 
 		mdp3_wrot0: mdp3_wrot0@1b00a000 {
-			compatible = "mediatek,mt8186-mdp3-wrot";
+			compatible = "mediatek,mt8186-mdp3-wrot0";
 			mediatek,mdp3-id = <0>;
 			/*mdp3-comp-ids = <0>;*/
 			reg = <0 0x1b00a000 0 0x1000>;
@@ -2034,7 +2037,20 @@
 		};
 
 		mdp3_wrot1: mdp3_wrot1@1b00b000 {
-			compatible = "mediatek,mt8186-mdp3-wrot";
+			compatible = "mediatek,mt8186-mdp3-wrot1";
+			mediatek,mdp3-id = <1>;
+			/*mdp3-comp-ids = <0>;*/
+			reg = <0 0x1b00b000 0 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0xb000 0x1000>;
+			power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
+			clocks = <&mdpsys CLK_MDP_WROT1>;
+			clock-names = "MDP_WROT1";
+			mediatek,larbs = <&larb2>;
+			iommus = <&iommu_mm IOMMU_PORT_L2_MDP_WROT1>;
+		};
+
+		mdp3_mdpot0: mdp3_mdpot0@1b00b000 {
+			compatible = "mediatek,mt8186-mdp3-mdpot0";
 			mediatek,mdp3-id = <1>;
 			/*mdp3-comp-ids = <0>;*/
 			reg = <0 0x1b00b000 0 0x1000>;
@@ -2048,11 +2064,11 @@
 
 		mdp3_rdma0: mdp3_rdma0@1b003000 {
 			compatible = "mediatek,mt8186-mdp3",
-				"mediatek,mt8186-mdp3-rdma";
+				"mediatek,mt8186-mdp3-rdma0";
 			mediatek,scp = <&scp>;
 			mediatek,mdp3-id = <0>;
-			mdp3-comps = "mediatek,mt8186-mdp3-dl","mediatek,mt8186-mdp3-imgi","mediatek,mt8186-mdp3-path";
-			mdp3-comp-ids = <0 0 0>;
+			mdp3-comps = "mediatek,mt8186-mdp3-path";
+			mdp3-comp-ids = <0>;
 			reg = <0 0x1b003000 0 0x1000>,
 					 <0 0x14000000 0 0x1000>,
 					 <0 0x15020000 0 0x1000>;
@@ -2084,7 +2100,7 @@
 			dma-ranges = <0x2 0x0 0x0 0x40000000 0x1 0x0>;
 			mediatek,dma_mask_bit = <34>;
 			mediatek,larbs = <&larb2>;
-			mediatek,mmsys = <&mdpsys_config>;
+			mediatek,mmsys = <&mdpsys>;
 			mediatek,mm-mutex = <&mdp3_mutex0>;
 			mediatek,mailbox-gce = <&gce>;
 			mmsys_config_base = <0x14000000 1 0xffff0000>;
@@ -2100,6 +2116,7 @@
 			mdp3-color0 = <&mdp3_color0>;/* debug only*/
 			mdp3-wrot0 = <&mdp3_wrot0>; /* debug only */
 			mdp3-wrot1 = <&mdp3_wrot1>; /* debug only */
+			mdp3-mdpot0 = <&mdp3_mdpot0>; /* debug only */
 			gce-subsys = <&gce 0x14000000 SUBSYS_1400XXXX>,
 				<&gce 0x14010000 SUBSYS_1401XXXX>,
 				<&gce 0x14020000 SUBSYS_1402XXXX>,
@@ -2407,7 +2424,9 @@
 
 		bring-up {
 			compatible = "mediatek,clk-bring-up";
-			clocks = <&infracfg_ao CLK_INFRA_AO_UART0>;
+			clocks = <&infracfg_ao CLK_INFRA_AO_UART0>,
+			 <&infracfg_ao CLK_INFRA_AO_DEBUGTOP>,
+			 <&topckgen CLK_TOP_I2C>;
 		};
 	};
 };
