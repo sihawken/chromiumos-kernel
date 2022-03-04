@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6414861e_75be3d1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 28
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-03-04T04:47:47Z",
+      "side": 1,
+      "message": "please state why you\u0027re doing these. What\u0027s the reason?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 70
+      },
+      "revId": "0b0b4256127c88c23b8b6f34798c4345076d1bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
