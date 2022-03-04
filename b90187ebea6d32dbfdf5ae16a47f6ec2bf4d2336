@@ -16,6 +16,24 @@
       "message": "Suggest to make it into paragraphs.\n\nThis...\n\nOn....\n\nAdd...\n\nAdd...",
       "revId": "b90187ebea6d32dbfdf5ae16a47f6ec2bf4d2336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c4c1d4c_8f82e792",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-03-04T06:59:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98d727d6_662bb1ab",
+      "revId": "b90187ebea6d32dbfdf5ae16a47f6ec2bf4d2336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
