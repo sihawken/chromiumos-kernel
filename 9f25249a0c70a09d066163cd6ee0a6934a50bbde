@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71950b5d_883ea284",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-03-04T05:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e5fe11b_d89d4f87",
+      "range": {
+        "startLine": 7,
+        "startChar": 24,
+        "endLine": 7,
+        "endChar": 30
+      },
+      "revId": "9f25249a0c70a09d066163cd6ee0a6934a50bbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5dd3f01_e4c194a5",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66bbb555_f8f82309",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-03-04T05:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5dd3f01_e4c194a5",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 13
+      },
+      "revId": "9f25249a0c70a09d066163cd6ee0a6934a50bbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87af034a_d091cafe",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-03-03T04:30:59Z",
       "side": 1,
       "message": "IS_ERR_OR_NULL\n\nif is_ccifreq_support is presented, cci should not be empty.",
+      "range": {
+        "startLine": 393,
+        "startChar": 6,
+        "endLine": 393,
+        "endChar": 12
+      },
+      "revId": "9f25249a0c70a09d066163cd6ee0a6934a50bbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "241dd1f9_e57938ad",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-03-04T05:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87af034a_d091cafe",
       "range": {
         "startLine": 393,
         "startChar": 6,
