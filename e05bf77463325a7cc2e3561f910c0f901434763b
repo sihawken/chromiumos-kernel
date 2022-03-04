@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfb1caf7_7a13f29b",
+        "filename": "drivers/opp/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-04T21:36:21Z",
+      "side": 1,
+      "message": "Pretty nitty, but could you swap the order and put this _after_ `dev_pm_opp_get_voltage_supply()`? Then:\n* dev_pm_opp_get_voltage() and dev_pm_opp_get_voltage_supply() are next to each other.\n* The ordering matches the ordering you picked when you resolved this in the header file.",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 58
+      },
+      "revId": "e05bf77463325a7cc2e3561f910c0f901434763b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
