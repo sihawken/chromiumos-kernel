@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47f21c97_ec1d41bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-03-04T05:53:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7419f81_723ce4d3",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "171a55244dcefc3a8e154ea0861c87e1fdd4c36a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "078f0231_d5513666",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-03T04:32:23Z",
       "side": 1,
       "message": "wrong patch?\n\nAll the changes in this patch should be in the cleanup patch. CL:3499491",
+      "range": {
+        "startLine": 395,
+        "startChar": 3,
+        "endLine": 396,
+        "endChar": 9
+      },
+      "revId": "171a55244dcefc3a8e154ea0861c87e1fdd4c36a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c45cc83_08120fe2",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-03-04T05:53:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "078f0231_d5513666",
       "range": {
         "startLine": 395,
         "startChar": 3,
