@@ -16,6 +16,24 @@
       "message": "Hi Brent, this file was moved, please rebase these changes",
       "revId": "5425d7a9bcc15340b5fe42b20587f09940bcb625",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6cdefdf_f2e791b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2022-03-06T07:54:54Z",
+      "side": 1,
+      "message": "rebased and build success on my local machine",
+      "parentUuid": "c27d248e_ca8ac2eb",
+      "revId": "5425d7a9bcc15340b5fe42b20587f09940bcb625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
