@@ -39,6 +39,30 @@
       },
       "revId": "a92adce2160922ee7d5fdc4f81bc691fd175ee0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73ff1c8e_a4f7dd67",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-03-07T23:52:51Z",
+      "side": 1,
+      "message": "I suppose that makes sense.\n\nI believe the next highest OPP (600 MHz / 0.925 V) comes out to about .5 W dynamic (1.3 W total). It behaves just as well for me, at least in my temperature environment.",
+      "parentUuid": "81c2dbae_86b39709",
+      "range": {
+        "startLine": 833,
+        "startChar": 24,
+        "endLine": 833,
+        "endChar": 28
+      },
+      "revId": "a92adce2160922ee7d5fdc4f81bc691fd175ee0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
