@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b72eebfa_707d9243",
+        "filename": "drivers/remoteproc/mtk_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2022-03-07T09:18:56Z",
+      "side": 1,
+      "message": "Would like to call out the reserved bits rather than just available bits. This will help us to document clearly about the change.\n\nIt will be something like:\n#define MT8195_SCP_L1TCM_SRAM_PDN_RESERVED_RXI_RESET BIT(?)\n#define MT8195_SCP_L1TCM_SRAM_PDN_RESERVED_BIT_1 BIT(1)\n#define MT8195_SCP_L1TCM_SRAM_PDN_RESERVED_BIT_2 BIT(2)\n...\n\n#define MT8195_SCP_L1TCM_SRAM_PDN_RESERVED_BITS \\\n(MT8195_SCP_L1TCM_SRAM_PDN_RESERVED_RXI_RESET | MT8195_SCP_L1TCM_SRAM_PDN_RESERVED_RXI_BIT_1 | ...)",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "c285506773020fe3b3cbe4a27d17eb813ee856ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c334e038_04da8887",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2022-03-07T09:18:56Z",
+      "side": 1,
+      "message": "Use reserved_mask instead",
+      "range": {
+        "startLine": 368,
+        "startChar": 50,
+        "endLine": 368,
+        "endChar": 69
+      },
+      "revId": "c285506773020fe3b3cbe4a27d17eb813ee856ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "936b1282_c4a35d0e",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2022-03-07T09:18:56Z",
+      "side": 1,
+      "message": "This is almost a duplicate of mt8192. I\u0027m thinking of creating a set of mt8195_power_on/off_sram() and using `if (of_device_is_compatible(scp-\u003edev-\u003eof_node, \"mediatek,mt8195-scp\"))` in mt8192_scp_before_load() and mt8192_scp_stop() to keep the similar call flow.",
+      "range": {
+        "startLine": 417,
+        "startChar": 11,
+        "endLine": 417,
+        "endChar": 33
+      },
+      "revId": "c285506773020fe3b3cbe4a27d17eb813ee856ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
