@@ -54,7 +54,7 @@ static void mdp_m2m_process_done(void *priv, int vb_state)
 {
 	struct mdp_m2m_ctx *ctx = priv;
 	struct vb2_v4l2_buffer *src_vbuf, *dst_vbuf;
-
+	pr_err("--->mdp_m2m_process_done\n");
 	src_vbuf = (struct vb2_v4l2_buffer *)
 			v4l2_m2m_src_buf_remove(ctx->m2m_ctx);
 	dst_vbuf = (struct vb2_v4l2_buffer *)
@@ -140,6 +140,8 @@ static void mdp_m2m_worker(struct work_struct *work)
 			"--->mdp_cmdq_send\n");
 
 	ret = mdp_cmdq_send(ctx->mdp_dev, &task);
+		dev_err(&ctx->mdp_dev->pdev->dev,
+			"<---mdp_cmdq_send ret %d\n",ret);
 	if (ret) {
 		dev_err(&ctx->mdp_dev->pdev->dev,
 			"CMDQ sendtask failed: %d\n", ret);

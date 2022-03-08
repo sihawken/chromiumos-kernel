@@ -17,6 +17,7 @@
 #include "mt8183_mdp.h"
 #include "mt8195_mdp.h"
 #include "mt8186_mdp.h"
+#include "mtk-mdp3-debug.h"
 
 static const struct mtk_mdp_driver_data mt8183_mdp_driver_data = {
 	.mdp_cfg = &mt8183_plat_cfg,
@@ -255,7 +256,7 @@ static int mdp_probe(struct platform_device *pdev)
 
 	for (i = 0; i < mdp->mdp_data->pipe_info_len; i++) {
 		mutex_id = mdp->mdp_data->pipe_info[i].mutex_id;
-
+		pr_err("[probe]i %d mutex_id %d",mdp->mdp_data->pipe_info[i].mutex_id);
 		if (mdp->mdp_data->pipe_info[i].mmsys_id != 0) {
 			if (mdp->mdp_mutex2[mutex_id])
 				continue;
@@ -333,6 +334,7 @@ static int mdp_probe(struct platform_device *pdev)
 	init_waitqueue_head(&mdp->callback_wq);
 	ida_init(&mdp->mdp_ida);
 	platform_set_drvdata(pdev, mdp);
+	mdp_debug_init(pdev);
 
 	vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
 
