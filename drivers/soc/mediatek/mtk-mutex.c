@@ -233,7 +233,7 @@
 #define MT8186_MUTEX_MDP_START			0
 #define MT8186_MUTEX_MDP_MOD_MASK		0x07FFFFFF
 #define MT8186_MUTEX_MDP_SOF_MASK		0x00000007
-#define MT8186_MUTEX_MOD_MDP_RDMA0		BIT(1)
+#define MT8186_MUTEX_MOD_MDP_RDMA0		BIT(0)
 #define MT8186_MUTEX_MOD_MDP_RSZ0		BIT(5)
 #define MT8186_MUTEX_MOD_MDP_RSZ1		BIT(6)
 #define MT8186_MUTEX_MOD_MDP_HDR0		BIT(4)
@@ -247,7 +247,7 @@
 #define MT8183_MDP_PIPE_WPEI                   (MT8183_MUTEX_MDP_START + 2)
 #define MT8183_MDP_PIPE_WPEI2                  (MT8183_MUTEX_MDP_START + 3)
 
-#define MT8186_MDP_PIPE_RDMA0                  (MT8186_MUTEX_MDP_START + 1)
+#define MT8186_MDP_PIPE_RDMA0                  (MT8186_MUTEX_MDP_START)
 
 #define MT8195_MUTEX_MDP_MOD_MASK		0xFFFFFFFF
 #define MT8195_MUTEX_MDP_MOD1_MASK		0x000000FF
@@ -602,6 +602,17 @@ static const struct mtk_mutex_data mt8186_mutex_driver_data = {
 	.mutex_mdp_mod_mask = MT8186_MUTEX_MDP_MOD_MASK,
 	.mutex_mdp_sof_mask = MT8186_MUTEX_MDP_SOF_MASK,
 };
+
+static const struct mtk_mutex_data mt8186_mdp_mutex_driver_data = {
+	.mutex_mod_reg = MT8186_MUTEX0_MOD0,
+	.mutex_sof_reg = MT8186_MUTEX0_SOF0,
+	.mutex_mdp_offset = mt8186_mutex_mdp_offset,
+	.mutex_mdp_mod = mt8186_mutex_mdp_mod,
+	.mutex_mdp_mod_mask = MT8186_MUTEX_MDP_MOD_MASK,
+	.mutex_mdp_sof_mask = MT8186_MUTEX_MDP_SOF_MASK,
+	.has_gce_client_reg = true,
+};
+
 
 static const struct mtk_mutex_data mt8192_mutex_driver_data = {
 	.mutex_mod = mt8192_mutex_mod,
@@ -977,7 +988,7 @@ static const struct of_device_id mutex_driver_dt_match[] = {
 	{ .compatible = "mediatek,mt8195-vpp1-mutex",
 	  .data = &mt8195_vpp1_mutex_driver_data},
 	{ .compatible = "mediatek,mt8186-mdp3-mutex0",
-	  .data = &mt8186_mutex_driver_data},
+	  .data = &mt8186_mdp_mutex_driver_data},
 	{},
 };
 MODULE_DEVICE_TABLE(of, mutex_driver_dt_match);
