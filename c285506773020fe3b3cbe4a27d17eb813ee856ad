@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a5fa355_0a86340d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1470933
+      },
+      "writtenOn": "2022-03-08T02:08:42Z",
+      "side": 1,
+      "message": "The value after reset is 0xFFFF_FFFF. However, firmware power on it at this CL. https://chromium-review.googlesource.com/c/chromiumos/third_party/coreboot/+/2835362/42/src/soc/mediatek/mt8195/scp.c",
+      "parentUuid": "dcc27e5f_a9e336d8",
+      "revId": "c285506773020fe3b3cbe4a27d17eb813ee856ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b72eebfa_707d9243",
         "filename": "drivers/remoteproc/mtk_common.h",
         "patchSetId": 3
