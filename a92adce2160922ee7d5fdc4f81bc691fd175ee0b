@@ -63,6 +63,30 @@
       },
       "revId": "a92adce2160922ee7d5fdc4f81bc691fd175ee0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b958429_2a867e4f",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-03-08T19:11:08Z",
+      "side": 1,
+      "message": "ping, can I get another stamp on this?",
+      "parentUuid": "73ff1c8e_a4f7dd67",
+      "range": {
+        "startLine": 833,
+        "startChar": 24,
+        "endLine": 833,
+        "endChar": 28
+      },
+      "revId": "a92adce2160922ee7d5fdc4f81bc691fd175ee0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
