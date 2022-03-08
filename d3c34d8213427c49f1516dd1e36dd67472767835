@@ -16,6 +16,24 @@
       "message": "where does this patch originate from Brent? I don\u0027t see it github",
       "revId": "d3c34d8213427c49f1516dd1e36dd67472767835",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "818379d9_091b2219",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2022-03-08T09:53:41Z",
+      "side": 1,
+      "message": "It\u0027s a bugfix for original rt1308 driver. I\u0027ll submit the patch to alsa-dev afterward. However, there is no sound from speaker after this issue is resolve and ODM has no bandwidth for this now. I\u0027ll continue debug after I get a workable device.",
+      "parentUuid": "7da54e85_652f96dd",
+      "revId": "d3c34d8213427c49f1516dd1e36dd67472767835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
