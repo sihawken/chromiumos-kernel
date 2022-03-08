@@ -10,6 +10,8 @@
 #include "mtk-mdp3-comp.h"
 #include "mtk-mdp3-core.h"
 #include "mtk-mdp3-m2m.h"
+#include "mtk-mdp3-debug.h"
+
 
 #define MDP_PATH_MAX_COMPS	IMG_MAX_COMPONENTS
 #define BYTE_PER_MB_Y				(4)
@@ -542,6 +544,7 @@ static int mdp_path_config_subfrm(struct mmsys_cmdq_cmd *cmd,
 				mmsys_dev = path->mdp_dev->mdp_mmsys;
 		}
 
+
 		mtk_mmsys_write_reg_by_cmdq(mmsys_dev, cmd,
 					    set->reg, set->value, 0xFFFFFFFF);
 	}
@@ -627,6 +630,7 @@ static int mdp_path_config(struct mdp_dev *mdp, struct mmsys_cmdq_cmd *cmd,
 			continue;
 
 		ctx = &path->comps[index];
+
 		ret = call_op(ctx, config_frame, cmd, compose);
 		if (ret)
 			return ret;
@@ -648,6 +652,7 @@ static int mdp_path_config(struct mdp_dev *mdp, struct mmsys_cmdq_cmd *cmd,
 		if (ret)
 			return ret;
 	}
+
 	return 0;
 }
 
@@ -761,6 +766,15 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 
 	if (cb_param->finalize && cb_param->mdp_ctx)
 		mdp_m2m_job_finish(cb_param->mdp_ctx);
+
+#if 0
+		if (1) {
+			struct mdp_func_struct *p_func = mdp_get_func();
+			dev_err(dev, "callback %s:queue_work!\n", __func__);
+			p_func->mdp_dump_mmsys_config();
+			mdp_dump_info(~0, 1);
+		}
+#endif
 
 	if (cb_param->user_cmdq_cb) {
 		struct cmdq_cb_data user_cb_data;

@@ -17,6 +17,7 @@
 #include "mt8183_mdp.h"
 #include "mt8195_mdp.h"
 #include "mt8186_mdp.h"
+#include "mtk-mdp3-debug.h"
 
 static const struct mtk_mdp_driver_data mt8183_mdp_driver_data = {
 	.mdp_cfg = &mt8183_plat_cfg,
@@ -249,7 +250,6 @@ static int mdp_probe(struct platform_device *pdev)
 
 	for (i = 0; i < mdp->mdp_data->pipe_info_len; i++) {
 		mutex_id = mdp->mdp_data->pipe_info[i].mutex_id;
-
 		if (mdp->mdp_data->pipe_info[i].mmsys_id != 0) {
 			if (mdp->mdp_mutex2[mutex_id])
 				continue;
@@ -262,7 +262,6 @@ static int mdp_probe(struct platform_device *pdev)
 				goto err_return;
 			}
 		} else {
-				dev_err(dev, "mdp->mdp_mutex\n");
 			if (mdp->mdp_mutex[mutex_id])
 				continue;
 			mdp->mdp_mutex[mutex_id] =
@@ -305,7 +304,7 @@ static int mdp_probe(struct platform_device *pdev)
 	}
 
 	mdp->rproc_handle = scp_get_rproc(mdp->scp);
-	dev_err(&pdev->dev, "MDP rproc_handle: %pK", mdp->rproc_handle);
+	dev_dbg(&pdev->dev, "MDP rproc_handle: %pK", mdp->rproc_handle);
 
 	mutex_init(&mdp->vpu_lock);
 	mutex_init(&mdp->m2m_lock);
@@ -327,6 +326,7 @@ static int mdp_probe(struct platform_device *pdev)
 	init_waitqueue_head(&mdp->callback_wq);
 	ida_init(&mdp->mdp_ida);
 	platform_set_drvdata(pdev, mdp);
+	mdp_debug_init(pdev);
 
 	vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
 
@@ -344,7 +344,7 @@ static int mdp_probe(struct platform_device *pdev)
 	}
 
 success_return:
-	dev_err(dev, "mdp-%d registered successfully\n", pdev->id);
+	dev_err(dev, "mdp%d registered successfully\n", pdev->id);
 	return 0;
 
 err_unregister_device:

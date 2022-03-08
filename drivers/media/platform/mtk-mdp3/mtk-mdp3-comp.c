@@ -27,6 +27,8 @@
 #include "mdp_reg_wdma.h"
 #include "mdp_reg_isp.h"
 
+#include "mtk-mdp3-debug.h"
+
 #define is_wrot(id) \
 	((mdp)->mdp_data->comp_data[id].match.type == MDP_COMP_TYPE_WROT)
 #define byte2pixel(byte) ((byte) / 2)
@@ -1034,6 +1036,7 @@ static int config_pad_frame(struct mdp_comp_ctx *ctx,
 			    struct mmsys_cmdq_cmd *cmd,
 			    const struct v4l2_rect *compose)
 {
+
 	return 0;
 }
 
@@ -1062,6 +1065,7 @@ static const struct mdp_comp_ops pad_ops = {
 
 static int init_tcc(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
 {
+
 	return 0;
 }
 
@@ -1069,12 +1073,14 @@ static int config_tcc_frame(struct mdp_comp_ctx *ctx,
 			    struct mmsys_cmdq_cmd *cmd,
 			    const struct v4l2_rect *compose)
 {
+
 	return 0;
 }
 
 static int config_tcc_subfrm(struct mdp_comp_ctx *ctx,
 			     struct mmsys_cmdq_cmd *cmd, u32 index)
 {
+
 	return 0;
 }
 
@@ -1394,6 +1400,7 @@ static int init_ccorr(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
 {
 	phys_addr_t base = ctx->comp->reg_base;
 	u8 subsys_id = ctx->comp->subsys_id;
+
 
 	/* CCORR enable */
 	MM_REG_WRITE(cmd, subsys_id, base, MDP_CCORR_EN, BIT(0), BIT(0));
@@ -2008,7 +2015,6 @@ static int mdp_get_subsys_id(struct mdp_dev *mdp, struct device *dev, struct dev
 	}
 
 	comp->subsys_id = cmdq_reg.subsys;
-	dev_dbg(&comp_pdev->dev, "subsys id=%d\n", cmdq_reg.subsys);
 
 	return 0;
 }
@@ -2199,6 +2205,7 @@ int mdp_component_init(struct mdp_dev *mdp)
 		comp->comp_dev = &pdev->dev;
 		pm_runtime_enable(comp->comp_dev);
 	}
+
 	return 0;
 
 err_init_comps:
