@@ -13,8 +13,15 @@
 #define MM_REG_WRITE_MASK(cmd, id, base, ofst, val, mask, ...) \
 	cmdq_pkt_write_mask((cmd)->pkt, id, \
 		(base) + (ofst), (val), (mask), ##__VA_ARGS__)
+#if 0
 #define MM_REG_WRITE(cmd, id, base, ofst, val, mask, ...) \
 	pr_err("id %d, base %px, ofst %x, val %x, mask %x",id, base, ofst, val, mask); \
+	MM_REG_WRITE_MASK(cmd, id, base, ofst, val, \
+		(((mask) & (ofst##_MASK)) == (ofst##_MASK)) ? \
+			(0xffffffff) : (mask), ##__VA_ARGS__)
+#endif
+
+#define MM_REG_WRITE(cmd, id, base, ofst, val, mask, ...) \
 	MM_REG_WRITE_MASK(cmd, id, base, ofst, val, \
 		(((mask) & (ofst##_MASK)) == (ofst##_MASK)) ? \
 			(0xffffffff) : (mask), ##__VA_ARGS__)

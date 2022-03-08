@@ -9,7 +9,7 @@
 
 static const struct mdp_platform_config mt8186_plat_cfg = {
 	.rdma_support_10bit             = true,
-	.rdma_rsz1_sram_sharing         = true,
+	.rdma_rsz1_sram_sharing         = false,
 	.rdma_upsample_repeat_only      = true,
 	.rsz_disable_dcm_small_sample   = false,
 	.wrot_filter_constraint         = false,
@@ -102,11 +102,11 @@ static const struct mdp_comp_data mt8186_mdp_comp_data[MDP_MAX_COMP_COUNT] = {
 	[MDP_COMP_RDMA0] = {
 		{MDP_COMP_TYPE_RDMA, 0, MT8186_MDP_COMP_RDMA0},
 		{2, 0, 0},
-		{0, BIT(1), 0},
+		{0, BIT(0), 0},
 	},
 	[MDP_COMP_AAL0] = {
 		{MDP_COMP_TYPE_AAL, 0, MT8186_MDP_COMP_AAL0},
-		{0, 0, 0},
+		{1, 0, 0},
 		{0, BIT(2), 0},
 	},
 	[MDP_COMP_HDR0] = {
@@ -126,7 +126,7 @@ static const struct mdp_comp_data mt8186_mdp_comp_data[MDP_MAX_COMP_COUNT] = {
 	},
 	[MDP_COMP_TDSHP0] = {
 		{MDP_COMP_TYPE_TDSHP, 0, MT8186_MDP_COMP_TDSHP0},
-		{0, 0, 0},
+		{1, 0, 0},
 		{0, BIT(9), 0}
 	},
 #if 0
@@ -193,7 +193,7 @@ static const enum mdp_comp_event mt8186_mdp_event[] = {
 };
 
 static const struct mdp_pipe_info mt8186_pipe_info[] = {
-	{MDP_PIPE_RDMA0, 0, 1}
+	{MDP_PIPE_RDMA0, 0, 0, 0}
 };
 
 static const struct mdp_format mt8186_formats[] = {

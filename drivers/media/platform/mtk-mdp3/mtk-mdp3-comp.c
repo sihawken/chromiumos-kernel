@@ -27,6 +27,8 @@
 #include "mdp_reg_wdma.h"
 #include "mdp_reg_isp.h"
 
+#include "mtk-mdp3-debug.h"
+
 #define is_wrot(id) \
 	((mdp)->mdp_data->comp_data[id].match.type == MDP_COMP_TYPE_WROT)
 #define byte2pixel(byte) ((byte) / 2)
@@ -413,6 +415,7 @@ static int config_fg_frame(struct mdp_comp_ctx *ctx,
 	phys_addr_t base = ctx->comp->reg_base;
 	u16 subsys_id = ctx->comp->subsys_id;
 
+
 	MM_REG_WRITE(cmd, subsys_id, base, MDP_FG_FG_CTRL_0, fg->ctrl_0, 0x1);
 	MM_REG_WRITE(cmd, subsys_id, base, MDP_FG_FG_CK_EN, fg->ck_en, 0x7);
 	return 0;
@@ -424,6 +427,7 @@ static int config_fg_subfrm(struct mdp_comp_ctx *ctx,
 	const struct mdp_fg_subfrm *subfrm = &ctx->param->fg.subfrms[index];
 	phys_addr_t base = ctx->comp->reg_base;
 	u16 subsys_id = ctx->comp->subsys_id;
+
 
 	MM_REG_WRITE(cmd, subsys_id, base, MDP_FG_TILE_INFO_0, subfrm->info_0, 0xFFFFFFFF);
 	MM_REG_WRITE(cmd, subsys_id, base, MDP_FG_TILE_INFO_1, subfrm->info_1, 0xFFFFFFFF);
@@ -596,6 +600,7 @@ static int advance_rsz_subfrm(struct mdp_comp_ctx *ctx,
 			      struct mmsys_cmdq_cmd *cmd, u32 index)
 {
 	const struct mdp_platform_config *mdp_cfg = __get_plat_cfg(ctx);
+
 
 	if (mdp_cfg && mdp_cfg->rsz_disable_dcm_small_sample) {
 		const struct img_comp_subfrm *csf = &ctx->param->subfrms[index];
@@ -1034,6 +1039,7 @@ static int config_pad_frame(struct mdp_comp_ctx *ctx,
 			    struct mmsys_cmdq_cmd *cmd,
 			    const struct v4l2_rect *compose)
 {
+
 	return 0;
 }
 
@@ -1062,6 +1068,7 @@ static const struct mdp_comp_ops pad_ops = {
 
 static int init_tcc(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
 {
+
 	return 0;
 }
 
@@ -1069,12 +1076,14 @@ static int config_tcc_frame(struct mdp_comp_ctx *ctx,
 			    struct mmsys_cmdq_cmd *cmd,
 			    const struct v4l2_rect *compose)
 {
+
 	return 0;
 }
 
 static int config_tcc_subfrm(struct mdp_comp_ctx *ctx,
 			     struct mmsys_cmdq_cmd *cmd, u32 index)
 {
+
 	return 0;
 }
 
@@ -1394,6 +1403,7 @@ static int init_ccorr(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
 {
 	phys_addr_t base = ctx->comp->reg_base;
 	u8 subsys_id = ctx->comp->subsys_id;
+
 
 	/* CCORR enable */
 	MM_REG_WRITE(cmd, subsys_id, base, MDP_CCORR_EN, BIT(0), BIT(0));
@@ -2008,7 +2018,6 @@ static int mdp_get_subsys_id(struct mdp_dev *mdp, struct device *dev, struct dev
 	}
 
 	comp->subsys_id = cmdq_reg.subsys;
-	dev_dbg(&comp_pdev->dev, "subsys id=%d\n", cmdq_reg.subsys);
 
 	return 0;
 }
@@ -2038,8 +2047,6 @@ static int mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
 	int clk_num;
 	int clk_ofst;
 	int i;
-
-	dev_err(dev, "mdp_comp_init id %d\n", id);
 
 	if (id < 0 || id >= MDP_MAX_COMP_COUNT) {
 		dev_err(dev, "Invalid component id %d\n", id);
@@ -2101,9 +2108,6 @@ static int mdp_sub_comps_create(struct mdp_dev *mdp, struct device_node *node)
 	struct property *prop;
 	const char *name;
 	int index = 0;
-	struct device *dev = &mdp->pdev->dev;
-
-	dev_err(dev, "--->mdp_sub_comps_create\n");
 
 	of_property_for_each_string(node, "mediatek,mdp3-comps", prop, name) {
 		const struct of_device_id *matches = mdp_sub_comp_dt_ids;
@@ -2161,7 +2165,6 @@ int mdp_component_init(struct mdp_dev *mdp)
 	struct device_node *node, *parent;
 	struct platform_device *pdev;
 	int ret;
-	dev_err(dev, "--->mdp_component_init \n");
 
 	parent = dev->of_node->parent;
 	/* Iterate over sibling MDP function blocks */
@@ -2180,7 +2183,7 @@ int mdp_component_init(struct mdp_dev *mdp)
 		}
 
 		id = (enum mtk_mdp_comp_id)of_id->data;
-		dev_err(dev, "component %pOF id %d prepare mdp_comp_create\n", node,id);
+
 		comp = mdp_comp_create(mdp, node, id);
 		if (IS_ERR(comp))
 			goto err_init_comps;
@@ -2206,7 +2209,7 @@ int mdp_component_init(struct mdp_dev *mdp)
 		comp->comp_dev = &pdev->dev;
 		pm_runtime_enable(comp->comp_dev);
 	}
-		dev_err(dev, "<---mdp_component_init \n");
+
 	return 0;
 
 err_init_comps:

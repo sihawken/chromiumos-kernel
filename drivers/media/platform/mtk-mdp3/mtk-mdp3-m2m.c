@@ -121,8 +121,7 @@ static void mdp_m2m_worker(struct work_struct *work)
 	param.timestamp = src_vb->vb2_buf.timestamp;
 
 	ret = mdp_vpu_process(&ctx->vpu, &param);
-	dev_err(&ctx->mdp_dev->pdev->dev,
-			"mdp_vpu_process: %d\n", ret);
+
 	if (ret) {
 		dev_err(&ctx->mdp_dev->pdev->dev,
 			"VPU MDP process failed: %d\n", ret);
@@ -136,8 +135,6 @@ static void mdp_m2m_worker(struct work_struct *work)
 	task.cb_data = NULL;
 	task.mdp_ctx = ctx;
 	task.cmdq_user = MDP_CMDQ_V4L2;
-	dev_err(&ctx->mdp_dev->pdev->dev,
-			"--->mdp_cmdq_send\n");
 
 	ret = mdp_cmdq_send(ctx->mdp_dev, &task);
 	if (ret) {

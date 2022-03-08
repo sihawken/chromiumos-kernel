@@ -10,6 +10,8 @@
 #include "mtk-mdp3-comp.h"
 #include "mtk-mdp3-core.h"
 #include "mtk-mdp3-m2m.h"
+#include "mtk-mdp3-debug.h"
+
 
 #define MDP_PATH_MAX_COMPS	IMG_MAX_COMPONENTS
 #define BYTE_PER_MB_Y				(4)
@@ -98,7 +100,6 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 
 	/* Default value */
 	memset(subfrm, 0, sizeof(*subfrm));
-	//pr_err("mdp_path_subfrm_require num_com %d",config->num_components);
 
 	for (index = 0; index < config->num_components; index++) {
 		if (is_dummy_engine(path->mdp_dev, config->components[index].type))
@@ -109,8 +110,6 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 			continue;
 
 		public_id = path->comps[index].comp->public_id;
-	//	pr_err("index, %d,public_id %d mutex.mod %d",
-		//	index, public_id,data->comp_data[public_id].mutex.mod);
 		switch (public_id) {
 		case MDP_COMP_ISP_IMGI:
 			j = mdp_get_mutex_idx(data, MDP_PIPE_IMGI);
@@ -330,7 +329,6 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 
 	subfrm->mutex_id = mutex_id;
 	subfrm->mutex2_id = mutex2_id;
-	//pr_err("public_id %d mutex.mod %d",public_id,data->comp_data[public_id].mutex.mod);
 	if (mutex_id == MDP_PIPE_NONE && mutex2_id == MDP_PIPE_NONE) {
 		dev_err(dev, "No mutex assigned");
 		return -EINVAL;
@@ -501,16 +499,11 @@ static int mdp_path_ctx_init(struct mdp_dev *mdp, struct mdp_path *path)
 {
 	const struct img_config *config = path->config;
 	int index, ret;
-	struct device *dev = &mdp->pdev->dev;
 
 	if (config->num_components < 1)
 		return -EINVAL;
 
 	for (index = 0; index < config->num_components; index++) {
-		dev_info(dev, "index %d mdp_path_ctx_init component inner type %d id %d",
-			index, config->components[index].type,
-			config->components[index].id);
-
 		if (is_dummy_engine(mdp, config->components[index].type))
 			continue;
 
@@ -535,15 +528,13 @@ static int mdp_path_config_subfrm(struct mmsys_cmdq_cmd *cmd,
 	const struct mtk_mdp_driver_data *data = path->mdp_dev->mdp_data;
 	struct mdp_comp_ctx *ctx;
 	int index, ret;
-	pr_err("--->mdp_path_config_subfrm");
+	struct mdp_func_struct *p_func = mdp_get_func();
 
 	/* Acquire components */
 	ret = mdp_path_subfrm_require(&subfrm, path, cmd, count);
 	if (ret)
 		return ret;
 	/* Enable mux settings */
-	//pr_err("Enable mux settings ctrl->num_sets, %d",
-		//	ctrl->num_sets);
 	for (index = 0; index < ctrl->num_sets; index++) {
 		set = &ctrl->sets[index];
 		if (data->mdp_cfg->mdp_version_8195) {
@@ -552,9 +543,9 @@ static int mdp_path_config_subfrm(struct mmsys_cmdq_cmd *cmd,
 			else
 				mmsys_dev = path->mdp_dev->mdp_mmsys;
 		}
-		/*pr_err("mmsys_dev,%p cmd, %d  set->reg %px",
-			mmsys_dev, cmd->event,set->reg);
-*/
+
+		
+		p_func->mdp_set_mmsys_config();
 		mtk_mmsys_write_reg_by_cmdq(mmsys_dev, cmd,
 					    set->reg, set->value, 0xFFFFFFFF);
 	}
@@ -605,10 +596,6 @@ static int mdp_path_config_subfrm(struct mmsys_cmdq_cmd *cmd,
 			else
 				mmsys_dev = path->mdp_dev->mdp_mmsys;
 		}
-	//pr_err("Disable mux settings");
-	/*	pr_err("mmsys_dev,%p cmd, %d  set->reg %px",
-			mmsys_dev, cmd->event,set->reg);
-*/
 		mtk_mmsys_write_reg_by_cmdq(mmsys_dev, cmd,
 					    set->reg, 0, 0xFFFFFFFF);
 	}
@@ -622,7 +609,7 @@ static int mdp_path_config(struct mdp_dev *mdp, struct mmsys_cmdq_cmd *cmd,
 	const struct img_config *config = path->config;
 	struct mdp_comp_ctx *ctx;
 	int index, count, ret;
-	pr_err("-->mdp_path_config begin");
+
 	/* Config path frame */
 	/* Reset components */
 	for (index = 0; index < config->num_components; index++) {
@@ -643,7 +630,7 @@ static int mdp_path_config(struct mdp_dev *mdp, struct mmsys_cmdq_cmd *cmd,
 			continue;
 
 		ctx = &path->comps[index];
-		pr_err("index %d config_frame",index);
+
 		ret = call_op(ctx, config_frame, cmd, compose);
 		if (ret)
 			return ret;
@@ -659,14 +646,13 @@ static int mdp_path_config(struct mdp_dev *mdp, struct mmsys_cmdq_cmd *cmd,
 	for (index = 0; index < config->num_components; index++) {
 		if (is_dummy_engine(mdp, config->components[index].type))
 			continue;
-		pr_err("index %d post_process",index);
 
 		ctx = &path->comps[index];
 		ret = call_op(ctx, post_process, cmd);
 		if (ret)
 			return ret;
 	}
-		pr_err("<--mdp_path_config end");
+
 	return 0;
 }
 
@@ -781,6 +767,15 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 	if (cb_param->finalize && cb_param->mdp_ctx)
 		mdp_m2m_job_finish(cb_param->mdp_ctx);
 
+#if 0
+		if (1) {
+			struct mdp_func_struct *p_func = mdp_get_func();
+			dev_err(dev, "callback %s:queue_work!\n", __func__);
+			p_func->mdp_dump_mmsys_config();
+			mdp_dump_info(~0, 1);
+		}
+#endif
+
 	if (cb_param->user_cmdq_cb) {
 		struct cmdq_cb_data user_cb_data;
 
@@ -840,8 +835,6 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 
 	/* Prepare path info */
 	for (i = 0; i < get_pipe_num(scenario); i++) {
-		
-		dev_err(dev, "mdp_path_ctx_init i %d\n",i);
 		paths[i] = kzalloc(sizeof(*paths[i]), GFP_KERNEL);
 		if (!paths[i]) {
 			ret = -ENOMEM;
@@ -869,7 +862,6 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 			goto err_destroy_paths;
 		}
 	}
-	dev_err(dev, "mdp_path_ctx_init ok\n");
 
 	/* Setup clock and cmdq buffer */
 	i = mdp_get_mutex_idx(mdp->mdp_data, MDP_PIPE_RDMA0);
@@ -903,7 +895,6 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 			goto err_clock_off;
 		}
 	}
-	dev_err(dev, "mdp_path_config ok\n");
 
 	/* Prepare cmdq callback info */
 	for (i = 0; i < get_pipe_num(scenario); i++) {
@@ -913,7 +904,6 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 			dev_err(dev, "%s path %d alloc cb_param error\n", __func__, i);
 			goto err_destroy_cb_param;
 		}
-		dev_err(dev, "kzalloc  cb_param ok\n");
 
 		comps[i] = kcalloc(param->config[i].num_components,
 				   sizeof(struct mdp_comp), GFP_KERNEL);
@@ -922,7 +912,6 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 			dev_err(dev, "%s path %d alloc comps error\n", __func__, i);
 			goto err_destroy_cb_param;
 		}
-		dev_err(dev, "kzalloc  num_components ok\n");
 
 		for (j = 0; j < param->config[i].num_components; j++) {
 			if (is_dummy_engine(mdp, paths[i]->config->components[j].type))
@@ -941,7 +930,6 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		cb_param[i]->cmdq_user = param->cmdq_user;
 		cb_param[i]->dualpipe = (get_pipe_num(scenario) > 1 ? true : false);
 	}
-	dev_err(dev, "Prepare cmdq callback info ok\n");
 
 	/* Flush cmdq */
 	if (atomic_read(&mdp->cmdq_count[param->cmdq_user]))
@@ -950,14 +938,11 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 
 	atomic_set(&mdp->cmdq_count[param->cmdq_user], get_pipe_num(scenario));
 	for (i = 0; i < get_pipe_num(scenario); i++) {
-			dev_err(dev, "Prepare cmdq_pkt_finalize\n");
 		cmdq_pkt_finalize(cmd[i].pkt);
-		dev_err(dev, "Prepare cmdq_pkt_flush_async\n");
 
 		ret = cmdq_pkt_flush_async(cmd[i].pkt,
 					   mdp_handle_cmdq_callback,
 					   (void *)cb_param[i]);
-			dev_err(dev, "cmdq_pkt_flush_async end\n");
 		if (ret) {
 			dev_err(dev, "pkt %d cmdq_pkt_flush_async fail!\n", i);
 			goto err_destroy_cmdq_request;
