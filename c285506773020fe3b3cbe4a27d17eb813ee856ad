@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47faf17e_9bab5b78",
+        "filename": "drivers/remoteproc/mtk_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1470933
+      },
+      "writtenOn": "2022-03-09T02:05:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cfa36fc_5ab2f9d9",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "c285506773020fe3b3cbe4a27d17eb813ee856ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c334e038_04da8887",
@@ -96,6 +120,30 @@
       "writtenOn": "2022-03-07T09:18:56Z",
       "side": 1,
       "message": "Use reserved_mask instead",
+      "range": {
+        "startLine": 368,
+        "startChar": 50,
+        "endLine": 368,
+        "endChar": 69
+      },
+      "revId": "c285506773020fe3b3cbe4a27d17eb813ee856ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ce7dc3e_6c849be3",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1470933
+      },
+      "writtenOn": "2022-03-09T02:05:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c334e038_04da8887",
       "range": {
         "startLine": 368,
         "startChar": 50,
