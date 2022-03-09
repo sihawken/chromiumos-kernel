@@ -275,7 +275,7 @@ int cam_soc_util_get_level_from_string(const char *string,
  *
  * @soc_info:           Device soc struct to be populated
  * @req_level:          Requested level
- * @apply_level         Level to apply
+ * @apply_level:        Level to apply
  *
  * @return:             success or failure
  */

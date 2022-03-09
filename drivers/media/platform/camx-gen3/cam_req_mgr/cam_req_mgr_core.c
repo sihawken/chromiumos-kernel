@@ -248,7 +248,8 @@ static void __cam_req_mgr_find_dev_name(
  *
  * Notify all devices of frame skipping
  *
- * @link  : link on which we are applying these settings
+ * @link    : link on which we are applying these settings
+ * @trigger : trigger point
  *
  */
 static int __cam_req_mgr_notify_frame_skip(
@@ -325,6 +326,7 @@ static int __cam_req_mgr_notify_frame_skip(
  * attempts to apply same req
  *
  * @link  : link on which the req could not be applied
+ * @dev   : connected device
  *
  */
 static int __cam_req_mgr_notify_error_on_link(
@@ -797,9 +799,11 @@ static int __cam_req_mgr_check_next_req_slot(
  *
  * send request id to be applied to each device connected on link
  *
- * @link     : pointer to link whose input queue and req tbl are
- *             traversed through
- * @in_q     : pointer to input request queue
+ * @link       : pointer to link whose input queue and req tbl are
+ *               traversed through
+ * @in_q       : pointer to input request queue
+ * @trigger    : trigger point
+ * @failed_dev : failed device
  *
  * @return   : 0 for success, negative for failure
  *
@@ -1160,10 +1164,11 @@ static int32_t __cam_req_mgr_find_slot_for_req(
  * Here master corresponds to the link having a higher
  * max_delay (pd) compared to the slave link.
  *
- * @link     : Pointer to link whose input queue and req tbl are
- *             traversed through
- * @slot     : Pointer to the current slot being processed
- * @return   : 0 for success, negative for failure
+ * @link      : Pointer to link whose input queue and req tbl are
+ *              traversed through
+ * @sync_link : Pointer to the sync link for synchronization
+ * @slot      : Pointer to the current slot being processed
+ * @return    : 0 for success, negative for failure
  *
  */
 static int __cam_req_mgr_check_sync_for_mslave(
@@ -1347,14 +1352,17 @@ static int __cam_req_mgr_check_sync_for_mslave(
 
 
 /**
- * __cam_req_mgr_check_sync_request_is_ready()
+ * __cam_req_mgr_check_sync_req_is_ready()
  *
  * processes requests during sync mode
  *
- * @link     : pointer to link whose input queue and req tbl are
- *             traversed through
- * @slot     : pointer to the current slot being processed
- * @return   : 0 for success, negative for failure
+ * @link      : pointer to link whose input queue and req tbl are
+ *              traversed through
+ * @sync_link : Pointer to the sync link for synchronization
+ * @slot      : pointer to the current slot being processed
+ * @trigger   : trigger point
+ *
+ * @return    : 0 for success, negative for failure
  *
  */
 static int __cam_req_mgr_check_sync_req_is_ready(
@@ -1711,10 +1719,11 @@ static enum crm_req_eof_trigger_type __cam_req_mgr_check_for_eof(
  *
  * processes read index in request queue and traverse through table
  *
- * @link     : pointer to link whose input queue and req tbl are
- *             traversed through
+ * @link         : pointer to link whose input queue and req tbl are
+ *                traversed through
+ * @trigger_data : contains information about frame_id, link etc.
  *
- * @return   : 0 for success, negative for failure
+ * @return       : 0 for success, negative for failure
  *
  */
 static int __cam_req_mgr_process_req(struct cam_req_mgr_core_link *link,
@@ -2118,7 +2127,7 @@ static int  __cam_req_mgr_setup_in_q(struct cam_req_mgr_req_data *req)
 }
 
 /**
- * __cam_req_mgr_reset_req_tbl()
+ * __cam_req_mgr_reset_in_q()
  *
  * Initialize req table data
  * @req   : request queue pointer
@@ -2320,7 +2329,7 @@ static void __cam_req_mgr_destroy_subdev(
 }
 
 /**
- * __cam_req_mgr_destroy_link_info()
+ * __cam_req_mgr_disconnect_link()
  *
  * Unlinks all devices on the link
  * @link     : pointer to link

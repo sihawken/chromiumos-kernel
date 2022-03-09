@@ -27,8 +27,10 @@
  *                          enqueue the event for further handling
  * @bottom_half_enqueue_func:
  *                          Function used to enqueue the bottom_half event
+ * @irq_bh_api:             IRQ bottom half API
  * @list_node:              list_head struct used for overall handler List
  * @th_list_node:           list_head struct used for top half handler List
+ * @index:                  event handler index
  */
 struct cam_irq_evt_handler {
 	enum cam_irq_priority_level        priority;
@@ -87,6 +89,8 @@ struct cam_irq_register_obj {
  * @hdl_idx:                Unique identity of handler assigned on Subscribe.
  *                          Used to Unsubscribe.
  * @lock:                   Lock for use by controller
+ * @th_payload:             Event payload structure passed to the Top Half
+ *                          handler functions.
  * @clear_all:              Flag to indicate whether to clear entire status
  *                          register
  */

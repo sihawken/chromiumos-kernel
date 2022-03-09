@@ -506,14 +506,16 @@ static int cam_sensor_handle_slave_info(
 }
 
 /**
- * Name : cam_sensor_i2c_command_parser
- * Description : Parse CSL CCI packet and apply register settings
- * Parameters :  io_master        input  master information
- *               i2c_reg_settings output register settings to fill
- *               cmd_desc         input  command description
- *               num_cmd_buffers  input  number of command buffers to process
- *               io_cfg           input  buffer details for read operation only
- * Description :
+ * cam_sensor_i2c_command_parser
+ *
+ * Parse CSL CCI packet and apply register settings
+ *
+ * @io_master:        input  master information
+ * @i2c_reg_settings: output register settings to fill
+ * @cmd_desc:         input  command description
+ * @num_cmd_buffers:  input  number of command buffers to process
+ * @io_cfg:           input  buffer details for read operation only
+ *
  * Handle multiple I2C RD/WR and WAIT cmd formats in one command
  * buffer, for example, a command buffer of m x RND_WR + 1 x HW_
  * WAIT + n x RND_WR with num_cmd_buf = 1. Do not exepect RD/WR
