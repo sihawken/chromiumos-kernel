@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "268592bd_a42ea1a2",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-03-09T07:17:39Z",
+      "side": 1,
+      "message": "Nit, don\u0027t need the parentheses around \"GENMASK(i, 0) \u0026 ~reserved_mask\".",
+      "revId": "f129d23c367a1eebcb862a0f54fd24a69b6c469f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

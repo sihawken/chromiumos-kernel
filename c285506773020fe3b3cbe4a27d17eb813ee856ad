@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c7c428_46451ad8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-03-09T07:17:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a5fa355_0a86340d",
+      "revId": "c285506773020fe3b3cbe4a27d17eb813ee856ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b72eebfa_707d9243",
@@ -191,6 +209,30 @@
       "side": 1,
       "message": "Having of_device_is_compatible() sprinkled around is generally frowned upon though, as it is hard to keep track of, and generally makes the code messier.",
       "parentUuid": "936b1282_c4a35d0e",
+      "range": {
+        "startLine": 417,
+        "startChar": 11,
+        "endLine": 417,
+        "endChar": 33
+      },
+      "revId": "c285506773020fe3b3cbe4a27d17eb813ee856ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c885a005_8a2b77e1",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-03-09T07:17:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3fd6061_5ba77f94",
       "range": {
         "startLine": 417,
         "startChar": 11,
