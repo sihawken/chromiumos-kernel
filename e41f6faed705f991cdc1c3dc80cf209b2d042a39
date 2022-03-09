@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "059fc190_f3b493f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2022-03-09T23:09:16Z",
+      "side": 1,
+      "message": "I think it needs the following changes and related changes to work correctly. Please verify. This also touched all other IOMMU drivers.\n\n\ncommit 46983fcd67ac5a830d41ebe3755314db67a6dd16\nAuthor: Robin Murphy \u003crobin.murphy@arm.com\u003e\nDate:   Wed Aug 11 13:21:15 2021 +0100\n\n    iommu: Pull IOVA cookie management into the core\n    \n    Now that everyone has converged on iommu-dma for IOMMU_DOMAIN_DMA\n    support, we can abandon the notion of drivers being responsible for the\n    cookie type, and consolidate all the management into the core code.\n\n\ncommit 3d31d4e7a3ef6e5951d185cb5924b53cf9cbd0e1\nAuthor: Robin Murphy \u003crobin.murphy@arm.com\u003e\nDate:   Mon Sep 13 13:40:06 2021 +0100\n\n    iommu/dma: Unexport IOVA cookie management\n    \n    IOVA cookies are now got and put by core code, so we no longer need to\n    export these to modular drivers. The export for getting MSI cookies\n    stays, since VFIO can still be a module, but it was already relying on\n    someone else putting them, so that aspect is unaffected.\n",
+      "revId": "e41f6faed705f991cdc1c3dc80cf209b2d042a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
