@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d52266e6_a19c6896",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513623
+      },
+      "writtenOn": "2022-03-10T02:26:42Z",
+      "side": 1,
+      "message": "Hi Micah,\n\nIt seems I have no right to trigger the CQ DRY RUN. Could you please trigger the CQ DRY RUN and merge process? Thanks.",
+      "revId": "298cb314cf8d3c3d5a71d831537f9924b57e6986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
