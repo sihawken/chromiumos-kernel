@@ -9,7 +9,12 @@
 /* Max len for tag name for header while dumping cmd buffer*/
 #define CAM_CDM_CMD_TAG_MAX_LEN 32
 
+/* maximum number of device block */
+#define CAM_SOC_MAX_BLOCK 7
+
 #include <linux/types.h>
+
+struct cam_soc_reg_map;
 
 enum cam_cdm_command {
 	CAM_CDM_CMD_UNUSED = 0x0,
@@ -251,5 +256,23 @@ void cam_cdm_util_dump_cmd_buf(
 int cam_cdm_util_dump_cmd_bufs_v2(
 	struct cam_cdm_cmd_buf_dump_info *dump_info);
 
+/**
+ * cam_cdm_util_cmd_buf_write()
+ *
+ * @brief:                Util function to write cdm command buffers
+ *
+ * @current_device_base:  Current device base
+ * @cmd_buf:              Pointer to command buffer
+ * @cmd_buf_size:         Size of command buffer
+ * @base_table:           Information about the mapped register space
+ * @base_array_size:      Base array size
+ * @bl_tag:               Slot value at which the next bl cmd will be written
+ *
+ * return SUCCESS/FAILURE
+ */
+int cam_cdm_util_cmd_buf_write(void __iomem **current_device_base,
+	uint32_t *cmd_buf, uint32_t cmd_buf_size,
+	struct cam_soc_reg_map *base_table[CAM_SOC_MAX_BLOCK],
+	uint32_t base_array_size, uint8_t bl_tag);
 
 #endif /* _CAM_CDM_UTIL_H_ */

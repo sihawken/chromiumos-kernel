@@ -9,6 +9,8 @@
 #include <media/cam_req_mgr.h>
 #include "cam_req_mgr_util_priv.h"
 
+struct cam_context;
+
 /**
  * state of a handle(session/device)
  * @HDL_FREE: free handle
@@ -165,6 +167,19 @@ int32_t cam_req_mgr_util_deinit(void);
  * cleaned
  */
 int32_t cam_req_mgr_util_free_hdls(void);
+
+/**
+ * cam_get_dev_handle_info()
+ *
+ * @brief:       provides the active dev index.
+ *
+ * @handle:      pointer to struct v4l2_dev
+ * @ctx:         pointer to struct cam_context
+ * @dev_index:   dev index
+ *
+ */
+int32_t cam_get_dev_handle_info(uint64_t handle,
+    struct cam_context **ctx, int32_t dev_index);
 
 /**
  * cam_get_dev_handle_status() - get dev handles status
