@@ -175,8 +175,25 @@
 
 		gpio = <&tlmm 51 GPIO_ACTIVE_HIGH>;
 		enable-active-high;
-		pinctrl-names = "default";
-		pinctrl-0 = <&ssd_en>;
+
+		/*
+		 * Some versions of the bootloader seem to just rely on the
+		 * fact that SSD_EN has a default pullup to turn PCIe on.
+		 * To avoid glitching, we'll add an unused "init" pinctrl
+		 * entry which will push the "default" to happen _after_ the
+		 * regulator probes. This effectively means that we don't
+		 * disable the pullup until after the regulator's output
+		 * has been configured.
+		 */
+		pinctrl-names = "init", "default";
+		pinctrl-1 = <&ssd_en>;
+
+		/*
+		 * The bootloaer may have left PCIe configured. Powering this
+		 * off while the PCIe clocks are still running isn't great,
+		 * so it's better to default to this regulator being on.
+		 */
+		regulator-boot-on;
 
 		vin-supply = <&pp3300_z1>;
 	};
