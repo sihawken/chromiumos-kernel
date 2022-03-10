@@ -25,6 +25,7 @@
 #include <linux/clk.h>
 #include <linux/clk-provider.h>
 #include <linux/clkdev.h>
+#include "hda_dsp_common.h"
 
 #define KBL_REALTEK_CODEC_DAI "rt5663-aif"
 #define KBL_REALTEK_DMIC_CODEC_DAI "rt5514-aif1"
@@ -57,6 +58,7 @@ struct kbl_codec_private {
 	struct clk *ssp0_sclk;
 	struct clk *ssp1_mclk;
 	struct clk *ssp1_sclk;
+	bool common_hdmi_codec_drv;
 };
 
 enum {
@@ -737,6 +739,15 @@ static int kabylake_card_late_probe(struct snd_soc_card *card)
 	int err, i = 0;
 	char jack_name[NAME_SIZE];
 
+	pr_info("%s: common_hdmi_codec_drv %d\n", __func__, ctx->common_hdmi_codec_drv);
+
+	if (ctx->common_hdmi_codec_drv) {
+		pcm = list_first_entry(&ctx->hdmi_pcm_list, struct kbl_hdmi_pcm,
+				       head);
+		component = pcm->codec_dai->component;
+		return hda_dsp_hdmi_build_controls(card, component);
+	}
+
 	list_for_each_entry(pcm, &ctx->hdmi_pcm_list, head) {
 		component = pcm->codec_dai->component;
 		snprintf(jack_name, sizeof(jack_name),
@@ -839,6 +850,9 @@ static int kabylake_audio_probe(struct platform_device *pdev)
 	if (ret != 0)
 		return ret;
 
+	ctx->common_hdmi_codec_drv = mach->mach_params.common_hdmi_codec_drv;
+	//ctx->common_hdmi_codec_drv = IS_ENABLED(CONFIG_SND_HDA_CODEC_HDMI);
+
 	return devm_snd_soc_register_card(&pdev->dev, &kabylake_audio_card);
 }
 
@@ -863,3 +877,4 @@ module_platform_driver(kabylake_audio)
 MODULE_DESCRIPTION("Audio Machine driver-RT5663 RT5514 & MAX98927");
 MODULE_AUTHOR("Harsha Priya <harshapriya.n@intel.com>");
 MODULE_LICENSE("GPL v2");
+MODULE_IMPORT_NS(SND_SOC_INTEL_HDA_DSP_COMMON);
