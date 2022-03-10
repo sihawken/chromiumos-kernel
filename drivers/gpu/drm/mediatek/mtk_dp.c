@@ -2940,6 +2940,166 @@ static int mtk_dp_register_audio_driver(struct device *dev)
 	return 0;
 }
 
+#define debugfs_autotest
+
+#ifdef debugfs_autotest
+
+extern int mtk_drm_dp_debugfs_init(void);
+extern void cts_mtk_dp_checksinkesi(struct dp_cts_auto_req *mtk_dp);
+
+struct mtk_dp *g_mtk_dp;
+struct mtk_dp *g_mtk_edp;
+
+static void cts_mtk_dp_hpd_sink_event(struct mtk_dp *mtk_dp)
+{
+	ssize_t ret;
+	u8 sink_count;
+	u8 link_status[DP_LINK_STATUS_SIZE] = {};
+	u32 sink_count_reg;
+	u32 link_status_reg;
+	bool locked;
+
+	sink_count_reg = DP_SINK_COUNT_ESI;
+	link_status_reg = DP_LANE0_1_STATUS;
+
+	ret = drm_dp_dpcd_readb(&mtk_dp->aux, sink_count_reg, &sink_count);
+	if (ret < 0) {
+		drm_info(mtk_dp->drm_dev, "Read sink count failed: %ld\n", ret);
+		return;
+	}
+
+	ret = drm_dp_dpcd_readb(&mtk_dp->aux, DP_SINK_COUNT, &sink_count);
+	if (ret < 0) {
+		drm_info(mtk_dp->drm_dev,
+			 "Read DP_SINK_COUNT_ESI failed: %ld\n", ret);
+		return;
+	}
+
+	ret = drm_dp_dpcd_read(&mtk_dp->aux, link_status_reg, link_status,
+			       sizeof(link_status));
+	if (!ret) {
+		drm_info(mtk_dp->drm_dev, "Read link status failed: %ld\n",
+			 ret);
+		return;
+	}
+
+	locked = drm_dp_channel_eq_ok(link_status,
+				      mtk_dp->train_info.lane_count);
+	dev_info(mtk_dp->dev, "Read link status locked: 0x%x\n", locked);
+
+	cts_mtk_dp_checksinkesi(&mtk_dp->cts_req);
+
+	if (!locked && mtk_dp->train_state > MTK_DP_TRAIN_STATE_TRAINING_PRE)
+		mtk_dp->train_state = MTK_DP_TRAIN_STATE_TRAINING_PRE;
+
+	if (link_status[1] & DP_REMOTE_CONTROL_COMMAND_PENDING)
+		drm_dp_dpcd_writeb(&mtk_dp->aux, DP_DEVICE_SERVICE_IRQ_VECTOR,
+				   DP_REMOTE_CONTROL_COMMAND_PENDING);
+
+	if (DP_GET_SINK_COUNT(sink_count) &&
+	    (link_status[2] & DP_DOWNSTREAM_PORT_STATUS_CHANGED)) {
+		mtk_dp_edid_free(mtk_dp);
+		mtk_dp->train_info.check_cap_count = 0;
+		mtk_dp->train_state = MTK_DP_TRAIN_STATE_CHECKEDID;
+		msleep(20);
+	}
+}
+
+
+static irqreturn_t cts_mtk_dp_hpd_event_thread(int hpd, struct mtk_dp *mtk_dp, u32 patter_type)
+{
+	int event;
+	u8 buf[DP_RECEIVER_CAP_SIZE] = {};
+
+	event = mtk_dp_plug_state(mtk_dp) ? connector_status_connected :
+						  connector_status_disconnected;
+
+	if (event < 0)
+		return IRQ_HANDLED;
+
+	if (mtk_dp->drm_dev) {
+		dev_info(mtk_dp->dev, "drm_helper_hpd_irq_event\n");
+		drm_helper_hpd_irq_event(mtk_dp->bridge.dev);
+	}
+
+	if (mtk_dp->train_info.cable_state_change) {
+		mtk_dp->train_info.cable_state_change = false;
+
+		mtk_dp->train_state = MTK_DP_TRAIN_STATE_STARTUP;
+
+		if (!mtk_dp->train_info.cable_plugged_in ||
+		    !mtk_dp_plug_state(mtk_dp)) {
+			mtk_dp_video_mute(mtk_dp, true);
+			mtk_dp_audio_mute(mtk_dp, true);
+
+			mtk_dp_initialize_priv_data(mtk_dp);
+			mtk_dp_set_idle_pattern(mtk_dp, true);
+			if (mtk_dp->has_fec)
+				mtk_dp_fec_enable(mtk_dp, false);
+			mtk_dp_sdp_stop_sending(mtk_dp);
+
+			mtk_dp_edid_free(mtk_dp);
+			mtk_dp_update_bits(mtk_dp, MTK_DP_TOP_PWR_STATE,
+					   DP_PWR_STATE_BANDGAP_TPLL,
+					   DP_PWR_STATE_MASK);
+		} else {
+			mtk_dp_update_bits(mtk_dp, MTK_DP_TOP_PWR_STATE,
+					   DP_PWR_STATE_BANDGAP_TPLL_LANE,
+					   DP_PWR_STATE_MASK);
+			drm_dp_read_dpcd_caps(&mtk_dp->aux, buf);
+			mtk_dp->train_info.link_rate =
+				min_t(int, MTK_DP_MAX_LINK_RATE,
+				      buf[DP_MAX_LINK_RATE]);
+			mtk_dp->train_info.lane_count =
+				min_t(int, MTK_DP_MAX_LANES,
+				      drm_dp_max_lane_count(buf));
+		}
+	}
+
+	if (mtk_dp->train_info.irq_status & MTK_DP_HPD_INTERRUPT) {
+		dev_info(mtk_dp->dev, "MTK_DP_HPD_INTERRUPT\n");
+		mtk_dp->train_info.irq_status &= ~MTK_DP_HPD_INTERRUPT;
+		cts_mtk_dp_hpd_sink_event(mtk_dp);
+	}
+
+	return IRQ_HANDLED;
+}
+
+void mtk_debugfs_set_dp_phy_test_pattern(u8 pattern_type)
+{
+	if (pattern_type > 0 && pattern_type < 6) {
+		g_mtk_dp->cts_req.cts_DPCD_201 = BIT(1);
+		g_mtk_dp->cts_req.cts_DPCD_218 = BIT(3);
+		g_mtk_dp->cts_req.cts_DPCD_248 = pattern_type;
+		g_mtk_dp->train_info.irq_status = MTK_DP_HPD_INTERRUPT;
+
+		cts_mtk_dp_hpd_event_thread(0, g_mtk_dp, pattern_type);
+
+	} else {
+		g_mtk_dp->cts_req.cts_DPCD_201 = 0;
+		g_mtk_dp->cts_req.cts_DPCD_218 = 0;
+		g_mtk_dp->cts_req.cts_DPCD_248 = 0;
+	}
+}
+
+void mtk_debugfs_set_edp_phy_test_pattern(u8 pattern_type)
+{
+	if (pattern_type > 0 && pattern_type < 6) {
+		g_mtk_edp->cts_req.cts_DPCD_201 = BIT(1);
+		g_mtk_edp->cts_req.cts_DPCD_218 = BIT(3);
+		g_mtk_edp->cts_req.cts_DPCD_248 = pattern_type;
+		g_mtk_edp->train_info.irq_status = MTK_DP_HPD_INTERRUPT;
+
+		cts_mtk_dp_hpd_event_thread(0, g_mtk_edp, pattern_type);
+	} else {
+		g_mtk_edp->cts_req.cts_DPCD_201 = 0;
+		g_mtk_edp->cts_req.cts_DPCD_218 = 0;
+		g_mtk_edp->cts_req.cts_DPCD_248 = 0;
+	}
+}
+
+#endif
+
 static int mtk_dp_probe(struct platform_device *pdev)
 {
 	struct mtk_dp *mtk_dp;
@@ -3048,6 +3208,17 @@ static int mtk_dp_probe(struct platform_device *pdev)
 
 	pm_runtime_enable(dev);
 	pm_runtime_get_sync(dev);
+
+	if (mtk_dp_is_edp(mtk_dp))
+		g_mtk_edp = mtk_dp;
+	else
+		g_mtk_dp = mtk_dp;
+
+	if (!mtk_dp_is_edp(mtk_dp)) {
+		ret = mtk_drm_dp_debugfs_init();
+		if (ret)
+			dev_err(dev, "Failed to initialize mtk dp debugfs\n");
+	}
 
 	return 0;
 }

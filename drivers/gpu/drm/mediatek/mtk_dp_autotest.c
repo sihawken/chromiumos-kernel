@@ -2129,3 +2129,221 @@ void mtk_dp_checksinkesi(struct dp_cts_auto_req *mtk_dp)
 	}
 }
 
+bool cts_mdrv_DPTx_PHY_AutoTest(struct dp_cts_auto_req *mtk_dp, u8 ubDPCD_201)
+{
+	bool bAutoTestIRQ = false;
+	u8 ubDPCD_218 = 0x0;
+	u8 ubTempBuffer[0x10];
+	u8 ubDPCD_248;
+	u16 usSYMERRCNT_N;             // for sym Error Count
+	// for  1.sym Error Count (DPCD0210-0217)  / 2.PHY 80b(DPCD_0250-0259)
+	u8 ubDPCDRDBUF[10];
+	u8 ubTEST_LINK_RATE;   // DPCD_219
+	u8 ubTEST_LANE_COUNT;  // DPCD_220
+
+	memset(ubTempBuffer, 0x0, sizeof(ubTempBuffer));
+	pr_info("PHY_AutoTest Start\n");
+	pr_info("DPCD 201 = 0x%x\n", ubDPCD_201);
+
+	if (ubDPCD_201 & BIT(1)) {
+		bAutoTestIRQ = true;
+		drm_dp_dpcd_write(mtk_dp->aux, DPCD_00201, &ubDPCD_201, 0x1);
+		usleep_range(1000, 2000);
+		drm_dp_dpcd_read(mtk_dp->aux, DPCD_00218, &ubDPCD_218, 0x1);
+		pr_info("DPCD 218 = 0x%x\n", ubDPCD_218);
+
+		switch (mtk_dp->cts_DPCD_218 & 0xFF)	{
+		case BIT(0)://TEST_LINK_TRAINING:
+			pr_info("TEST_LINK_TRAINING\n");
+			ubTempBuffer[0x0] = 0x01;
+			drm_dp_dpcd_write(mtk_dp->aux, DPCD_00260,
+				ubTempBuffer, 0x1);
+			drm_dp_dpcd_read(mtk_dp->aux, DPCD_00219,
+				&ubTEST_LINK_RATE, 0x1);
+			drm_dp_dpcd_read(mtk_dp->aux, DPCD_00220,
+				&ubTEST_LANE_COUNT, 0x1);
+			mtk_dp->bDPTxAutoTest_EN = true;
+
+			if ((ubTEST_LINK_RATE != 0x0) &&
+				(ubTEST_LANE_COUNT != 0x0)) {
+				mtk_dp->ubLinkRate
+					= ubTEST_LINK_RATE;
+				mtk_dp->ubLinkLaneCount =
+					ubTEST_LANE_COUNT;
+				ubTempBuffer[0x0] = 0x0;
+				drm_dp_dpcd_write(mtk_dp->aux, DPCD_00102,
+					ubTempBuffer, 0x1);
+				ubTempBuffer[0x0] = 0x2;
+				drm_dp_dpcd_write(mtk_dp->aux, DPCD_00600,
+					ubTempBuffer, 0x1);
+				mdrv_DPTx_SetTrainingStart(mtk_dp);
+			}
+			return true;
+			break;
+
+		case BIT(1): //TEST_VIDEO_PATTERN
+			pr_info("TEST_PATTERN\n");
+			mtk_dp->bDPTxAutoTest_EN = true;
+			mdrv_DPTx_Video_PG_AutoTest(mtk_dp);
+/*
+ *			ubTempBuffer[0x0] = 0x01;
+ *			drm_dp_dpcd_write(mtk_dp->aux, DPCD_00260,
+ *				ubTempBuffer, 0x1);
+ */
+			return true;
+			break;
+
+		case (BIT(1) | BIT(5))://(TEST_VIDEO_PATTERN | TEST_AUDIO_PATTERN)
+			pr_info("TEST VIDEO/AUDIO PATTERN\n");
+			mtk_dp->bDPTxAutoTest_EN = true;
+			mdrv_DPTx_Video_PG_AutoTest(mtk_dp);
+			mdrv_DPTx_Audio_PG_AutoTest(mtk_dp);
+			ubTempBuffer[0x0] = 0x01;
+			drm_dp_dpcd_write(mtk_dp->aux, DPCD_00260,
+				ubTempBuffer, 0x1);
+			return true;
+
+		case BIT(2): //TEST_EDID_READ
+			pr_info("TEST_EDID_R\n");
+			if (mtk_dp->edid)
+				kfree(mtk_dp->edid);
+			mtk_dp->edid = mtk_dp_handle_edid(mtk_dp);
+			msleep(20);
+			ubTempBuffer[0x0] = mtk_dp->edid->checksum;
+			drm_dp_dpcd_write(mtk_dp->aux, DPCD_00261, ubTempBuffer, 0x1);
+			ubTempBuffer[0x0] = 0x05;
+			drm_dp_dpcd_write(mtk_dp->aux, DPCD_00260, ubTempBuffer, 0x1);
+			return true;
+			break;
+
+		case BIT(3)://TEST_PHY_PATTERN
+			pr_info("PHY_TEST_PATTERN");
+			drm_dp_dpcd_read(mtk_dp->aux, 0x00248,
+				&ubDPCD_248, 0x1);
+			drm_dp_dpcd_read(mtk_dp->aux, 0x00220,
+				&ubTEST_LANE_COUNT, 0x1);
+			mdrv_DPTx_PHY_AdjustSwingPre(mtk_dp, ubTEST_LANE_COUNT);
+			switch (mtk_dp->cts_DPCD_248&0x07) {
+			case PATTERN_NONE:
+				mdrv_DPTx_PHY_PatternSetting(mtk_dp,
+					PATTERN_NONE, ubTEST_LANE_COUNT);
+				ubTempBuffer[0x0] = 0x01;
+				drm_dp_dpcd_write(mtk_dp->aux,
+					DPCD_00260, ubTempBuffer, 0x1);
+				break;
+			case PATTERN_D10_2:
+				mdrv_DPTx_PHY_PatternSetting(mtk_dp,
+					PATTERN_D10_2, ubTEST_LANE_COUNT);
+				usleep_range(2000, 3000);
+				ubTempBuffer[0x0] = 0x01;
+				drm_dp_dpcd_write(mtk_dp->aux, DPCD_00260,
+					ubTempBuffer, 0x1);
+				break;
+			case PATTERN_SYMBOL_ERR:
+				mdrv_DPTx_PHY_PatternSetting(mtk_dp,
+					PATTERN_SYMBOL_ERR, ubTEST_LANE_COUNT);
+				ubTempBuffer[0x0] = 0x01;
+				drm_dp_dpcd_write(mtk_dp->aux, DPCD_00260,
+					ubTempBuffer, 0x1);
+				usSYMERRCNT_N = 0x0005;
+				msleep(1000);
+				drm_dp_dpcd_read(mtk_dp->aux, DPCD_00210,
+					ubDPCDRDBUF, 8);
+				break;
+			case PATTERN_PRBS7:
+				mdrv_DPTx_PHY_PatternSetting(mtk_dp,
+					PATTERN_PRBS7, ubTEST_LANE_COUNT);
+				ubTempBuffer[0x0] = 0x01;
+				drm_dp_dpcd_write(mtk_dp->aux, DPCD_00260,
+					ubTempBuffer, 0x1);
+				msleep(1000);
+				drm_dp_dpcd_read(mtk_dp->aux, DPCD_00210,
+					ubDPCDRDBUF, 8);
+				break;
+			case PATTERN_80B:
+				mdrv_DPTx_PHY_PatternSetting(mtk_dp,
+					PATTERN_80B, ubTEST_LANE_COUNT);
+				drm_dp_dpcd_read(mtk_dp->aux, DPCD_00250,
+					ubDPCDRDBUF, 10);
+				ubTempBuffer[0x0] = 0x01;
+				drm_dp_dpcd_write(mtk_dp->aux, DPCD_00260,
+					ubTempBuffer, 0x1);
+				break;
+
+			case PATTERN_HBR2_COM_EYE:
+				mdrv_DPTx_PHY_PatternSetting(mtk_dp,
+					PATTERN_HBR2_COM_EYE,
+					ubTEST_LANE_COUNT);
+				ubTempBuffer[0x0] = 0x01;
+				drm_dp_dpcd_write(mtk_dp->aux, DPCD_00260,
+					ubTempBuffer, 0x1);
+				drm_dp_dpcd_read(mtk_dp->aux, DPCD_00210,
+					ubDPCDRDBUF, 8);
+				ubTempBuffer[0x0] = 0x01;
+				drm_dp_dpcd_write(mtk_dp->aux, DPCD_00260,
+					ubTempBuffer, 0x1);
+				break;
+			case CP2520_PATTERN3:
+				mhal_DPTx_SetTxTrainingPattern(mtk_dp, BIT(7));
+				mhal_DPTx_SetTxLane(mtk_dp,
+					ubTEST_LANE_COUNT / 2);
+				break;
+			default:
+				break;
+			};
+			break;
+
+		default:
+			pr_info("DPCD 218 Not support\n");
+			return false;
+		}
+	} else {
+		bAutoTestIRQ = false;
+		return false;
+	}
+
+	usleep_range(1000, 2000);
+	mdrv_DPTx_CheckSSC(mtk_dp);
+	return true;
+}
+
+void cts_mtk_dp_checksinkesi(struct dp_cts_auto_req *mtk_dp)
+{
+	u8 ubTempValue;
+	u8 ubDPCD20x[6];
+	u8 ubDPCD2002[2];
+	u8 bTempBuffer[0x10];
+
+	memset(ubDPCD20x, 0x0, sizeof(ubDPCD20x));
+	memset(ubDPCD2002, 0x0, sizeof(ubDPCD2002));
+
+	drm_dp_dpcd_read(mtk_dp->aux, DPCD_02002, ubDPCD2002, 0x2);
+	drm_dp_dpcd_read(mtk_dp->aux, DPCD_00200, ubDPCD20x, 0x6);
+	drm_dp_dpcd_read(mtk_dp->aux, DPCD_00000, bTempBuffer, 0x10);
+
+	mtk_dp->bSinkEXTCAP_En = (bTempBuffer[0x0E]&BIT(7)) ?
+		true : false;
+
+	if (mtk_dp->bSinkEXTCAP_En) {
+		drm_dp_dpcd_read(mtk_dp->aux, DPCD_02200, bTempBuffer, 0x10);
+	}
+
+	memcpy(mtk_dp->rx_cap, bTempBuffer, 0x10);
+	mtk_dp->rx_cap[0xe] &= 0x7F;
+
+	memcpy(mtk_dp->rx_cap, bTempBuffer, 0x10);
+
+	if ((mtk_dp->cts_DPCD_201&BIT(1))) {
+		if (!cts_mdrv_DPTx_PHY_AutoTest(mtk_dp, mtk_dp->cts_DPCD_201)) {
+			if (mtk_dp->training_state > DPTX_NTSTATE_TRAINING_PRE)
+				mtk_dp->training_state
+					= DPTX_NTSTATE_TRAINING_PRE;
+		}
+	}
+
+	if (ubDPCD20x[0x1]&BIT(0)) { // not support, clrear it.
+		ubTempValue = BIT(0);
+		drm_dp_dpcd_write(mtk_dp->aux, DPCD_00201, &ubTempValue, 0x1);
+	}
+}
+

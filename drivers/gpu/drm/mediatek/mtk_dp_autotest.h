@@ -101,6 +101,9 @@ struct dp_cts_auto_req {
 	unsigned int test_aduio_channel_count;
 	unsigned int test_aduio_samling_rate;
 	struct dp_cts_auto_dptx_timing dp_cts_outbl;
+	u8 cts_DPCD_201;
+	u8 cts_DPCD_218;
+	u8 cts_DPCD_248;
 };
 
 enum DPTX_TRAINING_STATE {
