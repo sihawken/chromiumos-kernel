@@ -66,7 +66,11 @@
 #define ARM64_HAS_TLB_RANGE			56
 #define ARM64_MTE				57
 #define ARM64_WORKAROUND_1508412		58
+<<<<<<< HEAD   (2259e2 CHROMIUM: net: wwan: t7xx: Enable DEBUGFS config)
 #define ARM64_HW_AF				59
+=======
+#define ARM64_SPECTRE_BHB			59
+>>>>>>> BRANCH (67c781 Linux 5.10.105)
 
 #define ARM64_NCAPS				60
 

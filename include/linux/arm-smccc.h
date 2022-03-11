@@ -89,6 +89,7 @@
 			   ARM_SMCCC_SMC_32,				\
 			   0, 0x7fff)
 
+<<<<<<< HEAD   (2259e2 CHROMIUM: net: wwan: t7xx: Enable DEBUGFS config)
 #define ARM_SMCCC_VENDOR_HYP_CALL_UID_FUNC_ID				\
 	ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL,				\
 			   ARM_SMCCC_SMC_32,				\
@@ -112,6 +113,12 @@
 			   ARM_SMCCC_SMC_32,				\
 			   ARM_SMCCC_OWNER_VENDOR_HYP,			\
 			   ARM_SMCCC_KVM_FUNC_FEATURES)
+=======
+#define ARM_SMCCC_ARCH_WORKAROUND_3					\
+	ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL,				\
+			   ARM_SMCCC_SMC_32,				\
+			   0, 0x3fff)
+>>>>>>> BRANCH (67c781 Linux 5.10.105)
 
 #define SMCCC_ARCH_WORKAROUND_RET_UNAFFECTED	1
 
