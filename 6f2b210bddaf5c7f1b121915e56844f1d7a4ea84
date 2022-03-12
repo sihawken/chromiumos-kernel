@@ -16,6 +16,24 @@
       "message": "UPSTREAM not UPSTREAN?",
       "revId": "6f2b210bddaf5c7f1b121915e56844f1d7a4ea84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f10947d_f72cb4a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1526837
+      },
+      "writtenOn": "2022-03-12T01:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "014b22b6_35539023",
+      "revId": "6f2b210bddaf5c7f1b121915e56844f1d7a4ea84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
