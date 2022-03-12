@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2acb7d4e_f20e1816",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-03-12T04:32:35Z",
+      "side": 1,
+      "message": "ld.lld: error: undefined symbol: ksys_kcmp",
+      "revId": "edc0d752bb61da79381648a0868d7c19e049701a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
