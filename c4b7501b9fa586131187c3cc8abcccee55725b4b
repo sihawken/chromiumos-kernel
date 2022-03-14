@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ee2f3d2_73bb49ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2022-03-14T15:44:40Z",
+      "side": 1,
+      "message": "Hi Tzung-Bi, saw from b/218437692 that you hit some issue with the kernel ec pwm channel driver. I hit few issues as well while working on the Zephyr port of the EC PWM driver, and wrote this to make the kernel send PWM type requests rather than generic channel ones, hence decoupling the kernel dtsi config from the specific EC hardware configuration.\n\nI\u0027m familiar with the upstreaming process, but I figured I could use an internal review first, would you let me know what you think of this change? It\u0027s tested on Trogdor for v5.4, if you don\u0027t see any issue I can rebase it on upstream and send it out.\n\nThanks!",
+      "revId": "c4b7501b9fa586131187c3cc8abcccee55725b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
