@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84de5475_6578e2ca",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-herobrine-r1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-14T23:27:16Z",
+      "side": 1,
+      "message": "Maybe put the regulators _above_ the `ADDITIONS TO NODES DEFINED IN PARENT DEVICE TREE FILES` and add a new heading, like:\n\n```\n/* \n * ADDITIONS TO FIXED REGULATORS DEFINED IN PARENT DEVICE TREE FILES \n *\n * Sort order matches the order in the parent files (parents before children).\n */\n```\n\nMostly to make it obvious why your sort order for these nodes isn\u0027t alphabetical like the nodes below.\n\n...and actually, your sort order is not consistent. It\u0027s neither \"parents above children\" nor \"alphabetical\". Maybe fix that and then document it?",
+      "revId": "d21373a257486f3ca7d34c2f984834e9da334299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1962954_a1934628",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-herobrine-r1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-14T23:27:16Z",
+      "side": 1,
+      "message": "Are you sure about this? It was disabled before. If it really should be \"okay\" can you make it a separate patch?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 2
+      },
+      "revId": "d21373a257486f3ca7d34c2f984834e9da334299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
