@@ -33,6 +33,46 @@
       "message": "Please don\u0027t use opal@googlers.com\n\n",
       "revId": "b4ebcbf59645bf3cafa827f714168e0e635c12b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa83ad24_5de1dcea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2022-03-14T20:37:35Z",
+      "side": 1,
+      "message": "Look good in general, just one question.",
+      "revId": "b4ebcbf59645bf3cafa827f714168e0e635c12b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1fa91d9_454d7a36",
+        "filename": "drivers/cpufreq/intel_pstate.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2022-03-14T20:37:35Z",
+      "side": 1,
+      "message": "Why do we want these condition?\n\nIs it possible the some device would want default EPP to be higher than 0x80 for thermal / power reason, like thin and light tablet?",
+      "range": {
+        "startLine": 1587,
+        "startChar": 0,
+        "endLine": 1589,
+        "endChar": 44
+      },
+      "revId": "b4ebcbf59645bf3cafa827f714168e0e635c12b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
