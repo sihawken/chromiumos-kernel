@@ -1,0 +1,100 @@
+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: "http://devicetree.org/schemas/soc/qcom/qcom,camera-flash.yaml#"
+$schema: "http://devicetree.org/meta-schemas/core.yaml#"
+
+title: Qualcomm Camera Flash binding
+
+maintainers:
+
+description:
+  The camera Flash driver provides the definitions for
+  enabling and disabling LED Torch/Flash by requesting it to
+  PMIC/I2C/GPIO based hardware. It provides the functions for
+  the Client to control the Flash hardware.
+
+properties:
+  compatible:
+    - const: qcom,camera-flash
+
+  reg:
+    description: Register values.
+
+  flash-source:
+    description: Should contain array of phandles to Flash source nodes.
+
+  torch-source:
+    description: Should contain array of phandles to torch source nodes.
+
+  switch-source:
+    description: Should contain phandle to switch source nodes.
+
+  slave-id:
+    description:
+      Should contain i2c slave address, device id address
+		  and expected id read value.
+
+  cci-master:
+    description:
+      Should contain i2c master id to be used for this
+      camera flash.
+
+  max-current:
+    description: Max current in mA supported by flash
+
+  max-duration:
+    description: Max duration in ms flash can glow.
+
+  wled-flash-support:
+    description: To identity wled flash hardware support.
+
+  gpios:
+    description: Should specify the gpios to be used for the flash.
+
+  gpio-req-tbl-num:
+    description: Should specify the gpio table index.
+
+  gpio-req-tbl-flags:
+    description: Should specify the gpio functions.
+
+  gpio-req-tbl-label:
+    description: Should specify the gpio labels.
+
+  gpio-flash-reset:
+    description: Should contain index to gpio used by flash's "flash reset" pin.
+
+  gpio-flash-en:
+    description: Should contain index to gpio used by flash's "flash enable" pin.
+
+  gpio-flash-now:
+    description: Should contain index to gpio used by flash's "flash now" pin.
+
+required:
+  - compatible
+  - reg
+
+examples:
+  qcom,camera-flash@0 {
+      reg = <0x00 0x00>;
+      cell-index = <0>;
+      compatible = "qcom,camera-flash";
+      flash-source = <&pmi8998_flash0 &pmi8998_flash1>;
+      torch-source = <&pmi8998_torch0 &pmi8998_torch1>;
+      switch-source = <&pmi8998_switch0>;
+      wled-flash-support;
+      qcom,slave-id = <0x00 0x00 0x0011>;
+      qcom,cci-master = <0>;
+      gpios = <&msmgpio 23 0>,
+          <&msmgpio 24 0>;
+          <&msmgpio 25 0>;
+      qcom,gpio-flash-reset = <0>;
+      qcom,gpio-flash-en = <0>;
+      qcom,gpio-flash-now = <1>;
+      qcom,gpio-req-tbl-num = <0 1>;
+      qcom,gpio-req-tbl-flags = <0 0>;
+      qcom,gpio-req-tbl-label = "FLASH_EN",
+          "FLASH_NOW";
+      qcom,max-current = <1500>;
+      qcom,max-duration = <1200>;
+  };

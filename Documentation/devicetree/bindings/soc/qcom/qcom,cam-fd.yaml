@@ -1,0 +1,146 @@
+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: "http://devicetree.org/schemas/soc/qcom/qcom,cam-fd.yaml#"
+$schema: "http://devicetree.org/meta-schemas/core.yaml#"
+
+title: Qualcomm Camera Face Detection binding
+
+maintainers:
+
+description:
+  The  camera Face Detection device provides dependency definitions
+  for enabling Camera FD HW. Camera FD is implemented in multiple
+  device nodes.
+
+properties:
+  compatible:
+    const: qcom,cam-fd
+
+  compat-hw-name:
+    items:
+    - const: qcom,fd
+
+  num-fd:
+    description: Number of supported FD HW blocks.
+
+required:
+  - compatible
+  - compat-hw-name
+  - num-fd
+
+patternProperties:
+  "qcom,fd@[0-9a-f]+$":
+    properties:
+      compatible:
+        enum:
+          - qcom,fd41
+          - qcom,fd501
+          - qcom,fd600
+
+      reg:
+        minItems: 1
+
+      reg-names:
+        items:
+          - const: fd_core
+          - const: fd_wrapper
+
+      reg-cam-base:
+        description:
+          Offset of the register space compared to
+          to Camera base register space.
+
+      interrupts:
+        maxItems: 1
+
+      interrupt-names:
+        items:
+          - const: fd
+
+      regulator-names:
+        description: Name of the regulator resources for FD HW.
+        items:
+          - const: camss-vdd
+
+      camss-vdd-supply:
+        description:
+        Regulator reference corresponding to the names listed
+        in "regulator-names".
+
+      clock-names:
+        items:
+          - const: gcc_ahb_clk
+          - const: gcc_axi_clk
+          - const: soc_ahb_clk
+          - const: cpas_ahb_clk
+          - const: camnoc_axi_clk
+          - const: fd_core_clk_src
+          - const: fd_core_clk
+          - const: fd_core_uar_clk
+
+      clocks:
+        description: All clock phandle and source clocks
+
+      src-clock-name:
+        items:
+          - const: fd_core_clk_src
+
+      clock-cntl-level:
+        items:
+          - const: svs
+
+      clock-rates:
+        description: List of clock rates in Hz for FD HW.
+
+    required:
+      - compatible
+      - reg
+      - reg-names
+      - reg-cam-base
+      - interrupts
+      - interrupt-names
+      - clock-names
+      - clock-rates
+      - clock-cntl-level
+      - src-clock-name
+      - clocks
+
+additionalProperties: false
+
+examples:
+  qcom,cam-fd {
+    compatible = "qcom,cam-fd";
+    compat-hw-name = "qcom,fd";
+    num-fd = <1>;
+    cam_fd: qcom,fd@ac5a000 {
+        compatible = "qcom,fd501";
+        reg-names = "fd_core", "fd_wrapper";
+        reg = <0xac5a000 0x1000>,
+            <0xac5b000 0x400>;
+        reg-cam-base = <0x5a000 0x5b000>;
+        interrupt-names = "fd";
+        interrupts = <0 462 0>;
+        regulator-names = "camss-vdd";
+        camss-vdd-supply = <&titan_top_gdsc>;
+        clock-names = "gcc_ahb_clk",
+            "gcc_axi_clk",
+            "soc_ahb_clk",
+            "cpas_ahb_clk",
+            "camnoc_axi_clk",
+            "fd_core_clk_src",
+            "fd_core_clk",
+            "fd_core_uar_clk";
+        clocks = <&clock_gcc GCC_CAMERA_AHB_CLK>,
+            <&clock_gcc GCC_CAMERA_AXI_CLK>,
+            <&clock_camcc CAM_CC_SOC_AHB_CLK>,
+            <&clock_camcc CAM_CC_CPAS_AHB_CLK>,
+            <&clock_camcc CAM_CC_CAMNOC_AXI_CLK>,
+            <&clock_camcc CAM_CC_FD_CORE_CLK_SRC>,
+            <&clock_camcc CAM_CC_FD_CORE_CLK>,
+            <&clock_camcc CAM_CC_FD_CORE_UAR_CLK>;
+        src-clock-name = "fd_core_clk_src";
+        clock-cntl-level = "svs";
+        clock-rates = <0 0 0 0 0 400000000 0 0>;
+    };
+  };

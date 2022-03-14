@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: "http://devicetree.org/schemas/soc/qcom/qcom,ois.yaml#"
+$schema: "http://devicetree.org/meta-schemas/core.yaml#"
+
+title: Qualcomm OIS binding
+
+maintainers:
+
+properties:
+  compatible:
+    - const: qcom,ois
+
+  reg:
+    maxItems: 1
+
+  cam_vaf-supply:
+    description: should contain regulator from which AF voltage is supplied
+
+  regulator-names:
+    items:
+      - const: cam_vaf
+
+  rgltr-cntrl-support:
+    description:
+      This property specifies if the regulator control is supported
+      e.g. rgltr-min-voltage.
+
+  rgltr-min-voltage:
+    description:
+      Should contain minimum voltage level for regulators
+      mentioned in regulator-names property.
+
+  rgltr-max-voltage:
+    description:
+      Should contain maximum voltage level for regulators
+      mentioned in regulator-names property.
+
+  rgltr-load-current:
+    description:
+      Should contain the maximum current in microamps required for
+      the regulators mentioned in regulator-names property.
+
+  cci-device:
+    description:
+      should contain i2c device id to be used
+
+  cci-master:
+    description:
+      should contain i2c master id to be used
+
+  use-shared-clk:
+    description:
+      This property is required if the clk is shared clk between different
+      sensor and ois, if this device need to be opened together.
+
+required:
+  - compatible
+  - reg
+
+examples:
+  qcom,ois@0 {
+      cell-index = <0>;
+      reg = <0x0>;
+      compatible = "qcom,ois";
+      cci-device = <0>;
+      cci-master = <0>;
+      cam_vaf-supply = <&pmi8998_bob>;
+      regulator-names = "cam_vaf";
+      rgltr-cntrl-support;
+      rgltr-min-voltage = <2800000>;
+      rgltr-max-voltage = <2800000>;
+      rgltr-load-current = <100000>;
+  };

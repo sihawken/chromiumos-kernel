@@ -1,0 +1,96 @@
+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: "http://devicetree.org/schemas/soc/qcom/qcom,ppi.yaml#"
+$schema: "http://devicetree.org/meta-schemas/core.yaml#"
+
+title: Qualcomm PPI binding
+
+maintainers:
+
+properties:
+  compatible:
+    enum:
+      - qcom,ppi
+      - qcom,ppi100
+
+  reg:
+    maxItems: 1
+
+  reg-names:
+    items:
+      - const: ppi
+
+  reg-cam-base:
+    description: Offset of PPI in camera hw block.
+
+  interrupts:
+    maxItems: 1
+
+  interrupt-names:
+    items:
+      - const: ppi
+
+  regulator-names:
+    description: Name of the regulator resources for PPI HW.
+    items:
+      - const: gdscr
+      - const: refgen
+
+  gdscr-supply:
+    description:
+      Regulator reference corresponding to the names listed
+      in "regulator-names".
+
+  clock-names:
+    items:
+      - const: cphy_rx_clk_src
+      - const: ppi0_clk
+
+  clocks:
+    description: All clock phandle and source clocks
+
+  src-clock-name:
+    items:
+      - const: cphy_rx_clk_src
+
+  clock-cntl-level:
+    items:
+      - const: turbo
+
+  clock-rates:
+    description: List of clock rates in Hz for PPI HW.
+
+required:
+  - compatible
+  - reg
+  - reg-names
+  - reg-cam-base
+  - interrupts
+  - interrupt-names
+  - clock-names
+  - clock-rates
+  - clock-cntl-level
+  - src-clock-name
+  - clocks
+
+additionalProperties: false
+
+examples:
+  qcom,ppi0@ace0000 {
+    compatible = "qcom,ppi100";
+    reg-names = "ppi";
+    reg = <0xace0000 0x200>;
+    reg-cam-base = <0xe0000>;
+    interrupt-names = "ppi";
+    interrupts = <0 202 0>;
+    regulator-names = "gdscr", "refgen";
+    gdscr-supply = <&titan_top_gdsc>;
+    clocks = <&clock_camcc CAM_CC_CPHY_RX_CLK_SRC>,
+            <&clock_camcc CAM_CC_PPI0_CLK>,
+            <&clock_camcc CAM_CC_CSI0PHYTIMER_CLK_SRC>,
+            <&clock_camcc CAM_CC_CSI0PHYTIMER_CLK>;
+    clock-names = "cphy_rx_clk_src", "ppi0_clk"
+    clock-rates = <400000000 0 300000000 0>;
+    clock-cntl-level = "turbo";
+  };

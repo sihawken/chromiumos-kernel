@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: "http://devicetree.org/schemas/soc/qcom/qcom,tpg.yaml#"
+$schema: "http://devicetree.org/meta-schemas/core.yaml#"
+
+title: Qualcomm TPG binding
+
+maintainers:
+
+properties:
+  compatible:
+    enum:
+      - qcom,tpg
+      - qcom,tpg101
+      - qcom,tpg102
+      - qcom,tpg103
+
+required:
+  - compatible
+
+additionalProperties: false
+
+examples:
+  qcom,tpg {
+    compatible = "qcom,tpg101";
+  };

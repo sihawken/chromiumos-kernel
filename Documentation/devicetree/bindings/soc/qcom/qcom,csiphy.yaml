@@ -1,0 +1,132 @@
+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: "http://devicetree.org/schemas/soc/qcom/qcom,csiphy.yaml#"
+$schema: "http://devicetree.org/meta-schemas/core.yaml#"
+
+title: Qualcomm Camera Serial Interface Physical Layer binding
+
+maintainers:
+
+description:
+  CSIPHY is used to receive sensor data received over
+  MIPI channel and decode them as per MIPI CSI standard.
+
+properties:
+  compatible:
+    enum:
+      - qcom,csiphy-v1.2.1
+    const:
+      - qcom,csiphy
+
+  reg:
+    description:
+      Offset and length of the register set
+      for the device for the csiphy operating in
+      compatible mode.
+    maxItems: 1
+
+  reg-names:
+    items:
+      - const: csiphy
+
+  reg-cam-base:
+    description: Offset of CSIPHY in camera hw block.
+
+  interrupts:
+    maxItems: 1
+
+  interrupt-names:
+    items:
+      - enum:
+        - csiphy0
+        - csiphy1
+        - csiphy2
+        - csiphy3
+        - csiphy4
+
+  power-domains:
+    description: A phandle to respective power domain node.
+    maxItem: 1
+
+  clock-names:
+    items:
+      - const:
+        - cphy_rx_clk_src
+      - enum:
+        - csiphy0_clk
+        - csiphy1_clk
+        - csiphy2_clk
+        - csiphy3_clk
+        - csiphy4_clk
+      - enum:
+        - csi0phytimer_clk_src
+        - csi1phytimer_clk_src
+        - csi2phytimer_clk_src
+        - csi3phytimer_clk_src
+        - csi4phytimer_clk_src
+      - enum:
+        - csi0phytimer_clk
+        - csi1phytimer_clk
+        - csi2phytimer_clk
+        - csi3phytimer_clk
+        - csi4phytimer_clk
+
+  clocks:
+    description: All clock phandle and source clocks
+
+  src-clock-name:
+    items:
+      - enum:
+        - csi0phytimer_clk_src
+        - csi1phytimer_clk_src
+        - csi2phytimer_clk_src
+        - csi3phytimer_clk_src
+        - csi4phytimer_clk_src
+
+  clock-cntl-level:
+    items:
+      - const: lowsvs
+      - const: svs
+
+  clock-rates:
+    description: List of clock rates in Hz for CSIPHY HW.
+
+required:
+  - compatible
+  - reg
+  - reg-names
+  - reg-cam-base
+  - interrupts
+  - interrupt-names
+  - clock-names
+  - clock-rates
+  - clock-cntl-level
+  - src-clock-name
+  - clocks
+
+additionalProperties: false
+
+examples:
+  cam_csiphy0: qcom,csiphy@0ace0000 {
+      compatible = "qcom,csiphy-v1.2.1", "qcom,csiphy";
+      reg = <0 0x0ace0000 0 0x2000>;
+      reg-names = "csiphy";
+      reg-cam-base = <0xe0000>;
+      interrupts = <GIC_SPI 477 IRQ_TYPE_EDGE_RISING>;
+      interrupt-names = "csiphy0";
+      power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+      clocks = <&camcc CAM_CC_CPHY_RX_CLK_SRC>,
+        <&camcc CAM_CC_CSIPHY0_CLK>,
+        <&camcc CAM_CC_CSI0PHYTIMER_CLK_SRC>,
+        <&camcc CAM_CC_CSI0PHYTIMER_CLK>;
+      clock-names = "cphy_rx_clk_src",
+        "csiphy0_clk",
+        "csi0phytimer_clk_src",
+        "csi0phytimer_clk";
+      src-clock-name = "csi0phytimer_clk_src";
+      clock-cntl-level = "lowsvs", "svs";
+      clock-rates =
+        <300000000 0 300000000 0>,
+        <400000000 0 300000000 0>;
+    };
