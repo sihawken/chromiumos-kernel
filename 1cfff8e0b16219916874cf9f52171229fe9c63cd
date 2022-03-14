@@ -16,6 +16,41 @@
       "message": "Not 100% required, but it helps if you can use the same Change-Id as other picks of the same patch. In this case:\n\n```\nChange-Id: I19d4d05e204cde555b84ad848f1683250552dd50\n```\n\n...would help gerrit lead us to \u003chttps://crrev.com/c/3496563\u003e.\n\nLooking at that patch train, I get the impression that we also need (\"arm64: Add assembly annotations for weak-PI-alias madness\"), don\u0027t we? Hence vote -1. That comes right before this one in the upstream post of the patch. ...and I think this won\u0027t compile without it?\n\nI\u0027ll also note that Robin said to be careful with backporting this patch at \u003chttps://lore.kernel.org/r/7341895d-0c69-5a84-6dfe-f228a05df03b@arm.com\u003e. Presumably it woudl be fine / obvious if we\u0027re getting a failure? At least the big failure I see reported with it upstream was about meson mmc and I don\u0027t think anyone is running that hardware on this kernel.",
       "revId": "1cfff8e0b16219916874cf9f52171229fe9c63cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e15c93ea_9058bc07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2022-03-14T22:09:29Z",
+      "side": 1,
+      "message": "Thanks Doug for catching it!\n\nI re-used the Change-Id to link to CLs, see crrev.com/c/3522895.\n\n\u003e I\u0027ll also note that Robin said to be careful with backporting this patch at ...\n\nI checked the meson code in v5.10 and it looks like we have the fixes for that bug anyway:   \nhttps://chromium.git.corp.google.com/chromiumos/third_party/kernel/+/03096a46019e733db2f438dc6c1eec64293174f5\nhttps://chromium.git.corp.google.com/chromiumos/third_party/kernel/+/e5cb3680b958ed3eb66504c0865f767d760cc9cd",
+      "parentUuid": "417765f3_8c58a1fd",
+      "revId": "1cfff8e0b16219916874cf9f52171229fe9c63cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb795701_a9adb9bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2022-03-14T22:09:29Z",
+      "side": 1,
+      "message": "Thanks for the review.\n\nI created a new CL chain:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3522895 which will be linked with\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3496563",
+      "revId": "1cfff8e0b16219916874cf9f52171229fe9c63cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
