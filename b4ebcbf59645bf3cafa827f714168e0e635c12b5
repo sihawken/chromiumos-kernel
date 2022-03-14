@@ -73,6 +73,30 @@
       },
       "revId": "b4ebcbf59645bf3cafa827f714168e0e635c12b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4db9d5_4e44efc5",
+        "filename": "drivers/cpufreq/intel_pstate.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-03-14T21:42:45Z",
+      "side": 1,
+      "message": "For those cases we will have to redefine balance_power. We want to reach 1 core max with balance_performance. So goal is still more",
+      "parentUuid": "d1fa91d9_454d7a36",
+      "range": {
+        "startLine": 1587,
+        "startChar": 0,
+        "endLine": 1589,
+        "endChar": 44
+      },
+      "revId": "b4ebcbf59645bf3cafa827f714168e0e635c12b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
