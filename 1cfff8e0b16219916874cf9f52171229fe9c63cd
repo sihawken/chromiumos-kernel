@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "417765f3_8c58a1fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-14T21:16:15Z",
+      "side": 1,
+      "message": "Not 100% required, but it helps if you can use the same Change-Id as other picks of the same patch. In this case:\n\n```\nChange-Id: I19d4d05e204cde555b84ad848f1683250552dd50\n```\n\n...would help gerrit lead us to \u003chttps://crrev.com/c/3496563\u003e.\n\nLooking at that patch train, I get the impression that we also need (\"arm64: Add assembly annotations for weak-PI-alias madness\"), don\u0027t we? Hence vote -1. That comes right before this one in the upstream post of the patch. ...and I think this won\u0027t compile without it?\n\nI\u0027ll also note that Robin said to be careful with backporting this patch at \u003chttps://lore.kernel.org/r/7341895d-0c69-5a84-6dfe-f228a05df03b@arm.com\u003e. Presumably it woudl be fine / obvious if we\u0027re getting a failure? At least the big failure I see reported with it upstream was about meson mmc and I don\u0027t think anyone is running that hardware on this kernel.",
+      "revId": "1cfff8e0b16219916874cf9f52171229fe9c63cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
