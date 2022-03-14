@@ -1,0 +1,149 @@
+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: "http://devicetree.org/schemas/soc/qcom/qcom,cam-ife-csid.yaml#"
+$schema: "http://devicetree.org/meta-schemas/core.yaml#"
+
+title: Qualcomm IFE CSID binding
+
+maintainers:
+
+description:
+  Camera IFE CSID device provides the definitions for enabling
+  the IFE CSID hardware. It also provides the functions for the client
+  to control the IFE CSID hardware.
+
+properties:
+  compatible:
+    enum:
+      - qcom,csid
+      - qcom,csid-lite165
+      - qcom,csid-lite170
+      - qcom,csid-lite175
+      - qcom,csid-lite480
+      - qcom,csid-lite580
+      - qcom,csid165_204
+      - qcom,csid170_200
+      - qcom,csid175_200
+      - qcom,csid175
+      - qcom,csid480
+      - qcom,csid530
+      - qcom,csid580
+      - qcom,csid-custom480
+      - qcom,csid-custom580
+
+  reg:
+    maxItems: 1
+
+  reg-names:
+    items:
+      - const: csid
+      - const: csid-lite
+
+  reg-cam-base:
+    description: Offset of CSID in camera hw block.
+
+  interrupts:
+    maxItems: 1
+
+  interrupt-names:
+    items:
+      - enum:
+        - csid0
+        - csid1
+        - csid2
+        - csid-lite0
+        - csid-lite1
+
+  power-domains:
+    description: A phandle to respective power domain node.
+    maxItem: 1
+
+  power-domain-names:
+    items:
+      - const: titan_top
+      - enum:
+        - ife0
+        - ife1
+        - ife2
+
+  clock-names:
+    items:
+      - const: ife_csid_clk_src
+      - const: ife_csid_clk
+      - const: ife_cphy_rx_clk
+      - const: ife_clk_src
+      - const: ife_clk
+      - const: ife_axi_clk
+
+  clocks:
+    description: All clock phandle and source clocks
+
+  src-clock-name:
+    items:
+      - enum:
+        - ife_clk_src
+        - ife_csid_clk_src
+
+  clock-cntl-level:
+    items:
+      - const: lowsvs
+      - const: svs
+      - const: svs_l1
+      - const: turbo
+
+  clock-rates:
+    description: List of clock rates in Hz for CSID HW.
+
+  clock-control-debugfs:
+    description: Enable/Disable clk rate control.
+
+required:
+  - compatible
+  - reg
+  - reg-names
+  - reg-cam-base
+  - interrupts
+  - interrupt-names
+  - clock-names
+  - clock-rates
+  - clock-cntl-level
+  - src-clock-name
+  - clocks
+
+additionalProperties: false
+
+examples:
+  cam_csid0: qcom,csid0@acb3000 {
+      compatible = "qcom,csid165_204";
+      reg-names = "csid";
+      reg = <0 0xacb3000 0 0x1000>;
+      reg-cam-base = <0xb3000>;
+      interrupt-names = "csid0";
+      interrupts = <GIC_SPI 464 IRQ_TYPE_EDGE_RISING>;
+      power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>,
+          <&camcc CAM_CC_IFE_0_GDSC>;
+      power-domain-names = "titan_top", "ife0";
+      clock-names =
+        "ife_csid_clk_src",
+        "ife_csid_clk",
+        "ife_cphy_rx_clk",
+        "ife_clk_src",
+        "ife_clk",
+        "ife_axi_clk";
+      clocks =
+        <&camcc CAM_CC_IFE_0_CSID_CLK_SRC>,
+        <&camcc CAM_CC_IFE_0_CSID_CLK>,
+        <&camcc CAM_CC_IFE_0_CPHY_RX_CLK>,
+        <&camcc CAM_CC_IFE_0_CLK_SRC>,
+        <&camcc CAM_CC_IFE_0_CLK>,
+        <&camcc CAM_CC_IFE_0_AXI_CLK>;
+      clock-rates =
+        <300000000 0 0 380000000 0 0>,
+        <400000000 0 0 510000000 0 0>,
+        <400000000 0 0 637000000 0 0>,
+        <400000000 0 0 760000000 0 0>;
+      clock-cntl-level = "lowsvs", "svs", "svs_l1", "turbo";
+      src-clock-name = "ife_csid_clk_src";
+      clock-control-debugfs = "true";
+    };

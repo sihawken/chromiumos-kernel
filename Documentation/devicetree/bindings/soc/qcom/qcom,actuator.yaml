@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: "http://devicetree.org/schemas/soc/qcom/qcom,actuator.yaml#"
+$schema: "http://devicetree.org/meta-schemas/core.yaml#"
+
+title: Qualcomm Actuator binding
+
+maintainers:
+
+properties:
+  compatible:
+    - const: qcom,actuator
+
+  cam_vaf-supply:
+    description: should contain regulator from which AF voltage is supplied
+
+  regulator-names:
+    items:
+      - const: cam_vaf
+
+  rgltr-cntrl-support:
+    description:
+      This property specifies if the regulator control is supported
+      e.g. rgltr-min-voltage.
+
+  rgltr-min-voltage:
+    description:
+      Should contain minimum voltage level for regulators
+      mentioned in regulator-names property.
+
+  rgltr-max-voltage:
+    description:
+      Should contain maximum voltage level for regulators
+      mentioned in regulator-names property.
+
+  rgltr-load-current:
+    description:
+      Should contain the maximum current in microamps required for
+      the regulators mentioned in regulator-names property.
+
+  cci-device:
+    description:
+      should contain i2c device id to be used
+
+  cci-master:
+    description:
+      should contain i2c master id to be used
+
+required:
+  - compatible
+
+examples:
+  qcom,actuator@0 {
+      cell-index = <1>;
+      compatible = "qcom,actuator";
+      cam_vaf-supply = <&cam_af0>;
+      regulator-names = "cam_vaf";
+      rgltr-cntrl-support;
+      rgltr-min-voltage = <2850000>;
+      rgltr-max-voltage = <2850000>;
+      rgltr-load-current = <0>;
+      cci-device = <0>;
+      cci-master = <1>;
+    };

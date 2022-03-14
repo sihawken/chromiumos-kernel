@@ -1,0 +1,241 @@
+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: "http://devicetree.org/schemas/soc/qcom/qcom,cci.yaml#"
+$schema: "http://devicetree.org/meta-schemas/core.yaml#"
+
+title: Qualcomm Camera Control Interface binding
+
+maintainers:
+
+properties:
+  compatible:
+    - const: qcom,cci
+    - const: simple-bus
+
+  "#address-cells":
+    const: 2
+
+  "#size-cells":
+    const: 2
+
+  reg:
+    maxItems: 1
+
+  reg-names:
+    items:
+      - const: cci
+
+  reg-cam-base:
+    description: Offset of CCI in camera hw block.
+
+  interrupts:
+    maxItems: 1
+
+  interrupt-names:
+    items:
+      - const: cci
+
+  power-domains:
+    description: A phandle to respective power domain node.
+    maxItem: 1
+
+  clock-names:
+    items:
+      - enum:
+        - cci_0_clk_src
+        - cci_1_clk_src
+      - enum:
+        - cci_0_clk
+        - cci_1_clk
+
+  clocks:
+    description: All clock phandle and source clocks
+
+  src-clock-name:
+    items:
+      - enum:
+        - cci_0_clk_src
+        - cci_1_clk_src
+
+  clock-cntl-level:
+    items:
+      - const: lowsvs
+
+  pinctrl-names:
+    description:
+      List of names to assign the shared pin state
+      defined in pinctrl device node.
+
+  pinctrl-<0..n>:
+    description:
+      Lists phandles each pointing to the pin configuration
+      node within a pin controller. These pin configurations
+      are installed in the pinctrl device node.
+
+  gpios:
+    description: Should specify the gpios to be used for the CCI.
+
+  gpio-req-tbl-num:
+    description: Should specify the gpio table index.
+
+  gpio-req-tbl-flags:
+    description: Should specify the gpio functions.
+
+  gpio-req-tbl-label:
+    description:
+      Should specify the gpio labels in gpio-req-tbl-num
+      property (in the same order).
+
+
+required:
+  - compatible
+  - reg
+  - reg-names
+  - reg-cam-base
+  - interrupts
+  - interrupt-names
+  - clock-names
+  - clock-rates
+  - clock-cntl-level
+  - src-clock-name
+  - clocks
+
+patternProperties:
+  "i2c_freq_(100Khz|400Khz|custom|1Mhz)_cci(0|1): qcom,i2c_(standard|fast|custom|fast_plus)_mode":
+
+  description:
+    qcom,i2c_standard_mode - node should contain clock settings for
+		100Khz
+    qcom,i2c_fast_mode - node should contain clock settings for
+		400Khz
+    qcom,i2c_custom_mode - node can contain clock settings for
+		frequencies other than 100Khz and 400Khz which is specific to usecase.
+		Currently it has settings for 375Khz.
+    qcom,i2c_fast_plus_mode - node should contain clock
+		settings for 1Mhz
+
+  properties:
+    hw-thigh:
+      description: Should contain high period of the SCL clock in terms of CCI clock cycle
+
+    hw-tlow:
+      description: Should contain high period of the SCL clock in terms of CCI clock cycle
+
+    hw-tsu-sto:
+      description: Should contain setup time for STOP condition
+
+    hw-tsu-sta:
+      description: Should contain setup time for Repeated START condition
+
+    hw-thd-dat:
+      description: Should contain hold time for the data
+
+    hw-thd-sta:
+      description: Should contain hold time for START condition
+
+    hw-tbuf:
+      description: Should contain free time between a STOP and a START condition
+
+    hw-scl-stretch-en:
+      description: Should contain enable or disable clock stretching
+
+    hw-trdhld:
+      description: Should contain internal hold time for SDA
+
+    hw-tsp:
+      description: Should contain filtering of glitches
+
+additionalProperties: false
+
+examples:
+  cam_cci0: qcom,cci@ac4a000 {
+      #address-cells = <2>;
+      #size-cells = <2>;
+      ranges;
+      cell-index = <0>;
+      cpas_intf = <&cpas>;
+      compatible = "qcom,cci", "simple-bus";
+      reg = <0 0xac4a000 0 0x1000>;
+      reg-names = "cci";
+      reg-cam-base = <0x4a000>;
+      interrupt-names = "cci";
+      interrupts = <GIC_SPI 460 IRQ_TYPE_EDGE_RISING>;
+      power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+      clocks = <&camcc CAM_CC_CCI_0_CLK_SRC>,
+        <&camcc CAM_CC_CCI_0_CLK>;
+      clock-names = "cci_0_clk_src",
+        "cci_0_clk";
+      src-clock-name = "cci_0_clk_src";
+      clock-cntl-level = "lowsvs";
+      clock-rates = <37500000 0>;
+      pinctrl-names = "cam_default", "cam_suspend";
+      pinctrl-0 = <&cci0_active &cci1_active>;
+      pinctrl-1 = <&cci0_suspend &cci1_suspend>;
+      gpios = <&tlmm 69 0>,
+        <&tlmm 70 0>,
+        <&tlmm 71 0>,
+        <&tlmm 72 0>;
+      gpio-req-tbl-num = <0 1 2 3>;
+      gpio-req-tbl-flags = <1 1 1 1>;
+      gpio-req-tbl-label = "CCI_I2C_DATA0",
+            "CCI_I2C_CLK0",
+            "CCI_I2C_DATA1",
+            "CCI_I2C_CLK1";
+
+      i2c_freq_100Khz_cci0: qcom,i2c_standard_mode {
+        hw-thigh = <201>;
+        hw-tlow = <174>;
+        hw-tsu-sto = <204>;
+        hw-tsu-sta = <231>;
+        hw-thd-dat = <22>;
+        hw-thd-sta = <162>;
+        hw-tbuf = <227>;
+        hw-scl-stretch-en = <0>;
+        hw-trdhld = <6>;
+        hw-tsp = <3>;
+        cci-clk-src = <37500000>;
+      };
+
+      i2c_freq_400Khz_cci0: qcom,i2c_fast_mode {
+        hw-thigh = <38>;
+        hw-tlow = <56>;
+        hw-tsu-sto = <40>;
+        hw-tsu-sta = <40>;
+        hw-thd-dat = <22>;
+        hw-thd-sta = <35>;
+        hw-tbuf = <62>;
+        hw-scl-stretch-en = <0>;
+        hw-trdhld = <6>;
+        hw-tsp = <3>;
+        cci-clk-src = <37500000>;
+      };
+
+      i2c_freq_custom_cci0: qcom,i2c_custom_mode {
+        hw-thigh = <38>;
+        hw-tlow = <56>;
+        hw-tsu-sto = <40>;
+        hw-tsu-sta = <40>;
+        hw-thd-dat = <22>;
+        hw-thd-sta = <35>;
+        hw-tbuf = <62>;
+        hw-scl-stretch-en = <1>;
+        hw-trdhld = <6>;
+        hw-tsp = <3>;
+        cci-clk-src = <37500000>;
+      };
+
+      i2c_freq_1Mhz_cci0: qcom,i2c_fast_plus_mode {
+        hw-thigh = <16>;
+        hw-tlow = <22>;
+        hw-tsu-sto = <17>;
+        hw-tsu-sta = <18>;
+        hw-thd-dat = <16>;
+        hw-thd-sta = <15>;
+        hw-tbuf = <24>;
+        hw-scl-stretch-en = <0>;
+        hw-trdhld = <3>;
+        hw-tsp = <3>;
+        cci-clk-src = <37500000>;
+      };
+    };

@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: "http://devicetree.org/schemas/soc/qcom/qcom,cam-custom.yaml#"
+$schema: "http://devicetree.org/meta-schemas/core.yaml#"
+
+title: Qualcomm Camera Custom binding
+
+maintainers:
+
+properties:
+  compatible:
+    enum:
+      - qcom,cam-custom
+      - qcom,cam_custom_hw_sub_mod
+
+required:
+  - compatible
+
+additionalProperties: false
+
+examples:
+  qcom,cam-custom {
+    compatible = "qcom,cam-custom";
+  };

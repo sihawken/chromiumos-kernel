@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: "http://devicetree.org/schemas/soc/qcom/qcom,cam-sync.yaml#"
+$schema: "http://devicetree.org/meta-schemas/core.yaml#"
+
+title: Qualcomm Camera Synchronizationbinding
+
+maintainers:
+
+description: Camera SYNC device provides synchronization of the requests.
+
+properties:
+  compatible:
+    const: qcom,cam-sync
+
+required:
+  - compatible
+
+additionalProperties: false
+
+examples:
+  qcom,cam-sync {
+    compatible = "qcom,cam-sync";
+  };

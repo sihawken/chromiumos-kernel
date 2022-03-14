@@ -1,0 +1,134 @@
+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: "http://devicetree.org/schemas/soc/qcom/qcom,cam-cdm.yaml#"
+$schema: "http://devicetree.org/meta-schemas/core.yaml#"
+
+title: Qualcomm Camera Data Mover binding
+
+maintainers:
+
+description:
+  CDM (Camera Data Mover) is module intended to provide means for fast programming
+  camera registers and lookup tables.
+
+properties:
+  compatible:
+    - const: qcom,cam-cdm-intf
+
+  "#address-cells":
+    const: 2
+
+  "#size-cells":
+    const: 2
+
+  label:
+    - items:
+      - const: cam-cdm-intf
+
+  num-hw-cdm:
+    description: Number of supported HW blocks.
+
+  cdm-client-names:
+    - items:
+      - const: vfe
+      - const: jpegdma
+      - const: jpegenc
+      - const: lrmecdm
+
+required:
+  - compatible
+  - num-hw-cdm
+
+patternProperties:
+  "qcom,cpas-cdm0@[0-9a-f]+$":
+    properties:
+      compatible:
+        - enum:
+            - qcom,cam-cdm-intf
+            - qcom,cam170-cpas-cdm0
+
+      label:
+        - const: cpas-cdm
+
+      reg:
+        maxItems: 1
+
+      reg-names:
+        items:
+          - const: cpas-cdm
+
+      reg-cam-base:
+        description: Offset of CDM in camera hw block.
+
+      interrupts:
+        maxItems: 1
+
+      interrupt-names:
+        items:
+          - const: cpas-cdm
+
+      power-domains:
+        description: A phandle to respective power domain node.
+        maxItem: 1
+
+      clock-names:
+        items:
+          - const: cam_cc_cpas_slow_ahb_clk
+          - const: cam_cc_cpas_ahb_clk
+
+      clocks:
+        description: All clock phandle and source clocks
+
+      clock-cntl-level:
+        items:
+          - const: svs
+
+      cdm-client-names:
+        description: List of Clients supported by CDM.
+
+    required:
+      - compatible
+      - reg
+      - reg-names
+      - reg-cam-base
+      - interrupts
+      - interrupt-names
+      - clock-names
+      - clock-rates
+      - clock-cntl-level
+      - clocks
+
+additionalProperties: false
+
+examples:
+  qcom,cam-cdm-intf {
+      #address-cells = <2>;
+      #size-cells = <2>;
+      compatible = "qcom,cam-cdm-intf";
+      label = "cam-cdm-intf";
+      num-hw-cdm = <1>;
+      cdm-client-names = "vfe",
+        "jpegdma",
+        "jpegenc",
+        "lrmecdm";
+
+      qcom,cpas-cdm0@ac48000 {
+        compatible = "qcom,cam170-cpas-cdm0";
+        label = "cpas-cdm";
+        reg = <0 0xac48000 0 0x1000>;
+        reg-names = "cpas-cdm";
+        reg-cam-base = <0x48000>;
+        interrupts = <GIC_SPI 461 IRQ_TYPE_EDGE_RISING>;
+        interrupt-names = "cpas-cdm";
+        power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+        clock-names = "cam_cc_cpas_slow_ahb_clk",
+          "cam_cc_cpas_ahb_clk";
+        clocks = <&camcc CAM_CC_SLOW_AHB_CLK_SRC>,
+          <&camcc CAM_CC_CPAS_AHB_CLK>;
+        clock-rates = <0 0>;
+        clock-cntl-level = "svs";
+        cdm-client-names = "ife0", "ife1", "ife2",
+                "ife3", "ife4", "dualife";
+      };
+  };

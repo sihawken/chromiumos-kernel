@@ -1,0 +1,92 @@
+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: "http://devicetree.org/schemas/soc/qcom/qcom,msm-cam-smmu.yaml#"
+$schema: "http://devicetree.org/meta-schemas/core.yaml#"
+
+title: Qualcomm MSM Camera SMMU binding
+
+maintainers:
+
+description:
+  The MSM camera SMMU device provides SMMU context bank definitions
+  for all HW blocks that need to map IOVA to physical memory. These
+  definitions consist of various properties that define how the
+  IOVA address space is laid out for each HW block in the camera
+  subsystem.
+
+properties:
+  compatible:
+    - const: qcom,msm-cam-smmu
+    - const: simple-bus
+
+  msm_cam_smmu_ife:
+    type: object
+
+    compatible:
+      - enum:
+        - qcom,msm-cam-smmu-cb
+        - qcom,msm-cam-smmu-fw-dev
+
+    iommus:
+      description:
+        First cell is phandle of the iommu, second cell is stream id
+        and third cell is SMR mask.
+
+    label:
+      description: Should specify a string label to identify the context bank.
+
+    patternProperties:
+      "[0-9a-f]+_iova_mem_map":
+        properties:
+          patternProperties:
+            "iova-mem-region-(io|shared|firmware|secondary-heap)":
+              properties:
+                iova-region-name:
+                  description: Should specify a string label to identify the IOVA region.
+
+                iova-region-start:
+                  description: Should specify start IOVA for region.
+
+                iova-region-len:
+                  description: Should specify length for IOVA region.
+
+                iova-region-id:
+                  description: Should specify the numerical identifier for IOVA region.
+
+required:
+  - compatible
+
+examples:
+  smmu: qcom,cam_smmu {
+      compatible = "qcom,msm-cam-smmu", "simple-bus";
+
+      msm_cam_smmu_ife {
+        compatible = "qcom,msm-cam-smmu-cb";
+        iommus = <&apps_smmu 0x800 0x4E0>,
+          <&apps_smmu 0x820 0x4E0>,
+          <&apps_smmu 0x840 0x4E0>,
+          <&apps_smmu 0x860 0x4E0>,
+          <&apps_smmu 0x880 0x4E0>,
+          <&apps_smmu 0x8A0 0x4E0>,
+          <&apps_smmu 0x8C0 0x4E0>,
+          <&apps_smmu 0x8E0 0x4E0>,
+          <&apps_smmu 0xC00 0x4E0>,
+          <&apps_smmu 0xC20 0x4E0>,
+          <&apps_smmu 0xC40 0x4E0>,
+          <&apps_smmu 0xC60 0x4E0>,
+          <&apps_smmu 0xC80 0x4E0>,
+          <&apps_smmu 0xCA0 0x4E0>,
+          <&apps_smmu 0xCC0 0x4E0>,
+          <&apps_smmu 0xCE0 0x4E0>;
+        label = "ife";
+        ife_iova_mem_map: iova-mem-map {
+          /* IO region is approximately 3.4 GB */
+          iova-mem-region-io {
+            iova-region-name = "io";
+            iova-region-start = <0x7400000>;
+            iova-region-len = <0xd8c00000>;
+            iova-region-id = <0x3>;
+          };
+        };
+      };

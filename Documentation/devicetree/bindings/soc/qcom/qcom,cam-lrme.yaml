@@ -1,0 +1,116 @@
+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: "http://devicetree.org/schemas/soc/qcom/qcom,cam-lrme.yaml#"
+$schema: "http://devicetree.org/meta-schemas/core.yaml#"
+
+title: Qualcomm LRME binding
+
+maintainers:
+
+description:
+  The camera Low Resolution Motion Estimation device provides dependency
+  definitions for enabling Camera LRME HW. Camera LRME is implemented in
+  multiple device nodes.
+
+properties:
+  compatible:
+    const: qcom,cam-lrme
+
+    arch-compat:
+    - items:
+      - const: lrme
+
+  "#address-cells":
+    const: 2
+
+  "#size-cells":
+    const: 2
+
+  patternProperties:
+    "cam_lrme: qcom,lrme@[0-9a-f]+$":
+      properties:
+        compatible:
+          const: qcom,lrme
+
+        reg:
+          minItems: 1
+
+        reg-names:
+          items:
+            - const: lrme
+
+        reg-cam-base:
+          description:
+            Offset of the register space compared to
+            to Camera base register space.
+
+        interrupts:
+          maxItems: 1
+
+        interrupt-names:
+          items:
+            - const: lrme
+
+        power-domains:
+          description: A phandle to respective power domain node.
+          maxItem: 1
+
+  clock-names:
+    items:
+      - const: lrme_clk_src
+      - const: lrme_clk
+
+  clocks:
+    description: All clock phandle and source clocks
+
+  src-clock-name:
+    items:
+      - const: lrme_clk_src
+
+  clock-cntl-level:
+    items:
+      - const: lowsvs
+      - const: svs
+      - const: svs_l1
+      - const: nominal
+      - const: turbo
+
+  clock-rates:
+    description: List of clock rates in Hz for LRME HW.
+
+  required:
+    - compatible
+    - arch-compat
+
+examples:
+  cam_lrme_mgr: qcom,cam-lrme {
+      #address-cells = <2>;
+      #size-cells = <2>;
+      cpas_intf = <&cpas>;
+      compatible = "qcom,cam-lrme";
+      arch-compat = "lrme";
+
+      cam_lrme: qcom,lrme@ac6b000 {
+        cell-index = <0>;
+        compatible = "qcom,lrme";
+        reg-names = "lrme";
+        reg = <0 0xac6b000 0 0x1000>;
+        reg-cam-base = <0x6b000>;
+        interrupt-names = "lrme";
+        interrupts = <GIC_SPI 476 IRQ_TYPE_EDGE_RISING>;
+        power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+        clock-names = "lrme_clk_src",
+          "lrme_clk";
+        clocks = <&camcc CAM_CC_LRME_CLK_SRC>,
+          <&camcc CAM_CC_LRME_CLK>;
+        clock-rates = <240000000 240000000>,
+          <300000000 300000000>,
+          <320000000 320000000>,
+          <400000000 400000000>,
+          <400000000 400000000>;
+        clock-cntl-level = "lowsvs", "svs", "svs_l1", "nominal",
+          "turbo";
+        src-clock-name = "lrme_clk_src";
+      };
+    };

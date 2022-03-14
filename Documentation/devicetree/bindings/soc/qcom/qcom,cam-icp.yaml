@@ -1,0 +1,346 @@
+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: "http://devicetree.org/schemas/soc/qcom/qcom,cam-icp.yaml#"
+$schema: "http://devicetree.org/meta-schemas/core.yaml#"
+
+title: Qualcomm Camera ICP binding
+
+maintainers:
+
+description:
+  The camera ICP devices are implemented multiple device nodes.
+  The root icp device node has properties defined to hint the driver
+  about the number of A5,IPE and BPS nodes available during the
+  probe sequence.
+
+properties:
+  compatible:
+    const: qcom,cam-icp
+
+  "#address-cells":
+    const: 2
+
+  "#size-cells":
+    const: 2
+
+  compat-hw-name:
+    items:
+      - const: qcom,a5
+      - const: qcom,ipe0
+      - const: qcom,bps
+
+  num-a5:
+    description: Number of supported A5 processors.
+
+  num-ipe:
+    description: Number of supported IPE HW blocks.
+
+  num-bps:
+    description: Number of supported BPS HW blocks.
+
+  icp_pc_en:
+    description: Specifies ICP power collapse enablement
+
+  ipe_bps_pc_en:
+    description: Specifies IPE/BPS power collapse enablement
+
+  "cam_bps: qcom,bps":
+    properties:
+      compatible:
+        const: qcom,cam-bps
+
+      reg:
+        minItems: 1
+
+      reg-names:
+        items:
+          - const: bps_top
+
+      reg-cam-base:
+        description:
+          Offset of the register space compared to
+          to Camera base register space.
+
+      power-domains:
+        description: A phandle to respective power domain node.
+        maxItem: 1
+
+      clock-names:
+        items:
+          - const: bps_ahb_clk
+          - const: bps_areg_clk
+          - const: bps_axi_clk
+          - const: bps_clk_src
+          - const: bps_clk
+
+      clocks:
+        description: All clock phandle and source clocks
+
+      src-clock-name:
+        items:
+          - const: bps_clk_src
+
+      clock-cntl-level:
+        items:
+          - const: lowsvs
+          - const: svs
+          - const: svs_l1
+          - const: nominal
+          - const: turbo
+
+      clock-rates:
+        description: List of clock rates in Hz for FD HW.
+
+      clock-control-debugfs:
+        description: Enable/Disable clk rate control.
+
+  "cam_ipe0: qcom,ipe0":
+    properties:
+      compatible:
+        const: qcom,cam-ipe
+
+      reg:
+        minItems: 1
+
+      reg-names:
+        items:
+          - const: ipe0_top
+
+      reg-cam-base:
+        description:
+          Offset of the register space compared to
+          to Camera base register space.
+
+      power-domains:
+        description: A phandle to respective power domain node.
+        maxItem: 1
+
+      clock-names:
+        items:
+          - const: ipe_0_ahb_clk
+          - const: ipe_0_areg_clk
+          - const: ipe_0_axi_clk
+          - const: ipe_0_clk_src
+          - const: ipe_0_clk
+
+      clocks:
+        description: All clock phandle and source clocks
+
+      src-clock-name:
+        items:
+          - const: ipe_0_clk_src
+
+      clock-cntl-level:
+        items:
+          - const: lowsvs
+          - const: svs
+          - const: svs_l1
+          - const: nominal
+          - const: turbo
+
+      clock-rates:
+        description: List of clock rates in Hz for FD HW.
+
+      clock-control-debugfs:
+        description: Enable/Disable clk rate control.
+
+  patternProperties:
+    "cam_a5: qcom,a5@[0-9a-f]+$":
+      properties:
+        compatible:
+          const: qcom,cam-a5
+
+        reg:
+          minItems: 1
+
+        reg-names:
+          items:
+            - const: a5_qgic
+            - const: a5_sierra
+            - const: a5_csr
+
+        reg-cam-base:
+          description:
+            Offset of the register space compared to
+            to Camera base register space.
+
+        interrupts:
+          maxItems: 1
+
+        interrupt-names:
+          items:
+            - const: a5
+
+        power-domains:
+          description: A phandle to respective power domain node.
+          maxItem: 1
+
+        clock-names:
+          items:
+            - const: soc_fast_ahb
+            - const: icp_ahb_clk
+            - const: icp_clk_src
+            - const: icp_clk
+
+        clocks:
+          description: All clock phandle and source clocks
+
+        src-clock-name:
+          items:
+            - const: icp_clk_src
+
+        clock-cntl-level:
+          items:
+            - const: lowsvs
+            - const: svs
+            - const: svs_l1
+            - const: nominal
+            - const: turbo
+
+        clock-rates:
+          description: List of clock rates in Hz for FD HW.
+
+        clock-control-debugfs:
+          description: Enable/Disable clk rate control.
+
+        fw_name:
+          description: Name of firmware image.
+
+        ubwc-ipe-fetch-cfg:
+          description: UBWC ipe fetch configuration.
+
+        ubwc-ipe-write-cfg:
+          description: UBWC ipe write configuration.
+
+        ubwc-bps-fetch-cfg:
+          description: UBWC bps fetch configuration.
+
+        ubwc-bps-write-cfg:
+          description: UBWC bps write configuration.
+
+        qos-val:
+          description: qos value.
+
+required:
+  - compatible
+  - compat-hw-name
+  - num-a5
+  - num-ipe
+  - num-bps
+
+examples:
+  qcom,cam-icp {
+    #address-cells = <2>;
+    #size-cells = <2>;
+    compatible = "qcom,cam-icp";
+    compat-hw-name = "qcom,a5",
+      "qcom,ipe0",
+      "qcom,bps";
+    num-a5 = <1>;
+    num-ipe = <1>;
+    num-bps = <1>;
+    icp_pc_en;
+
+    cam_a5: qcom,a5@ac00000 {
+      cell-index = <0>;
+      compatible = "qcom,cam-a5";
+      reg = <0 0xac00000 0 0x6000>,
+        <0 0xac10000 0 0x8000>,
+        <0 0xac18000 0 0x3000>;
+      reg-names = "a5_qgic", "a5_sierra", "a5_csr";
+      reg-cam-base = <0x00000 0x10000 0x18000>;
+      interrupts = <GIC_SPI 463 IRQ_TYPE_EDGE_RISING>;
+      interrupt-names = "a5";
+      power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+      clock-names =
+        "soc_fast_ahb",
+        "icp_ahb_clk",
+        "icp_clk_src",
+        "icp_clk";
+      src-clock-name = "icp_clk_src";
+      clocks =
+        <&camcc CAM_CC_FAST_AHB_CLK_SRC>,
+        <&camcc CAM_CC_ICP_AHB_CLK>,
+        <&camcc CAM_CC_ICP_CLK_SRC>,
+        <&camcc CAM_CC_ICP_CLK>;
+      clock-rates =
+        <100000000 0 400000000 0>,
+        <200000000 0 400000000 0>,
+        <300000000 0 600000000 0>,
+        <400000000 0 600000000 0>,
+        <400000000 0 600000000 0>;
+      clock-cntl-level = "lowsvs", "svs", "svs_l1",
+            "nominal", "turbo";
+      fw_name = "qcom/CAMERA_ICP_170.elf";
+      ubwc-ipe-fetch-cfg = <0x7073 0x707b>;
+      ubwc-ipe-write-cfg = <0x161cf 0x161ef>;
+      ubwc-bps-fetch-cfg = <0x7073 0x707b>;
+      ubwc-bps-write-cfg = <0x161cf 0x161ef>;
+      qos-val = <0x00000A0A>;
+    };
+
+    cam_bps: qcom,bps {
+      cell-index = <0>;
+      compatible = "qcom,cam-bps";
+      reg = <0 0xac6f000 0 0x8000>;
+      reg-names = "bps_top";
+      reg-cam-base = <0x6f000>;
+      power-domains = <&camcc CAM_CC_BPS_GDSC>;
+      clock-names =
+        "bps_ahb_clk",
+        "bps_areg_clk",
+        "bps_axi_clk",
+        "bps_clk_src",
+        "bps_clk";
+      src-clock-name = "bps_clk_src";
+      clock-control-debugfs = "true";
+      clocks =
+        <&camcc CAM_CC_BPS_AHB_CLK>,
+        <&camcc CAM_CC_BPS_AREG_CLK>,
+        <&camcc CAM_CC_BPS_AXI_CLK>,
+        <&camcc CAM_CC_BPS_CLK_SRC>,
+        <&camcc CAM_CC_BPS_CLK>;
+
+      clock-rates =
+        <0 0 0 200000000 0>,
+        <0 0 0 400000000 0>,
+        <0 0 0 480000000 0>,
+        <0 0 0 600000000 0>,
+        <0 0 0 600000000 0>;
+      clock-cntl-level = "lowsvs", "svs", "svs_l1",
+          "nominal", "turbo";
+    };
+
+    cam_ipe0: qcom,ipe0 {
+      cell-index = <0>;
+      compatible = "qcom,cam-ipe";
+      reg = <0 0xac87000 0 0xa000>;
+      reg-names = "ipe0_top";
+      reg-cam-base = <0x87000>;
+      power-domains = <&camcc CAM_CC_IPE_0_GDSC>;
+      clock-names =
+        "ipe_0_ahb_clk",
+        "ipe_0_areg_clk",
+        "ipe_0_axi_clk",
+        "ipe_0_clk_src",
+        "ipe_0_clk";
+      src-clock-name = "ipe_0_clk_src";
+      clock-control-debugfs = "true";
+      clocks =
+        <&camcc CAM_CC_IPE_0_AHB_CLK>,
+        <&camcc CAM_CC_IPE_0_AREG_CLK>,
+        <&camcc CAM_CC_IPE_0_AXI_CLK>,
+        <&camcc CAM_CC_IPE_0_CLK_SRC>,
+        <&camcc CAM_CC_IPE_0_CLK>;
+
+      clock-rates =
+        <0 0 0 300000000 0>,
+        <0 0 0 430000000 0>,
+        <0 0 0 520000000 0>,
+        <0 0 0 600000000 0>,
+        <0 0 0 600000000 0>;
+      clock-cntl-level = "lowsvs", "svs", "svs_l1",
+          "nominal", "turbo";
+    };
+  };
