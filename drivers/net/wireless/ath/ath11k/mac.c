@@ -5543,7 +5543,7 @@ static int ath11k_mac_mgmt_tx(struct ath11k *ar, struct sk_buff *skb,
 
 	skb_queue_tail(q, skb);
 	atomic_inc(&ar->num_pending_mgmt_tx);
-	queue_work(ar->ab->workqueue, &ar->wmi_mgmt_tx_work);
+	queue_work(ar->ab->workqueue_aux, &ar->wmi_mgmt_tx_work);
 
 	return 0;
 }
@@ -6067,9 +6067,15 @@ void ath11k_mac_11d_scan_start(struct ath11k *ar, u32 vdev_id)
 		ar->vdev_id_11d_scan = vdev_id;
 		if (ar->state_11d == ATH11K_11D_PREPARING)
 			ar->state_11d = ATH11K_11D_RUNNING;
+		goto ret;
 	}
 
 fin:
+	if (ar->state_11d == ATH11K_11D_PREPARING) {
+		ar->state_11d = ATH11K_11D_IDLE;
+		complete(&ar->completed_11d_scan);
+	}
+ret:
 	mutex_unlock(&ar->ab->vdev_id_11d_lock);
 }
 
