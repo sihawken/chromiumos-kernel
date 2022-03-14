@@ -16,6 +16,23 @@
       "message": "CHROMIUM: config: Enable CONFIG_PHY_MTK_PCIE",
       "revId": "a23c7c14b4c312f0ea2450b554b07a3618ce0ef5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96db03c7_7bc63129",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-03-14T05:22:54Z",
+      "side": 1,
+      "message": "I think we also need to modify dts file?",
+      "revId": "a23c7c14b4c312f0ea2450b554b07a3618ce0ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
