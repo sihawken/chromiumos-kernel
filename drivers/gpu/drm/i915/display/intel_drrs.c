@@ -151,7 +151,11 @@ static void intel_drrs_set_state(struct drm_i915_private *dev_priv,
 {
 	struct intel_dp *intel_dp = dev_priv->drrs.dp;
 	struct intel_crtc *crtc = to_intel_crtc(crtc_state->uapi.crtc);
-	struct drm_display_mode *mode;
+	struct intel_connector *connector = intel_dp->attached_connector;
+	const struct drm_display_mode *downclock_mode =
+		intel_panel_downclock_mode(connector, &crtc_state->hw.adjusted_mode);
+	const struct drm_display_mode *fixed_mode =
+		intel_panel_fixed_mode(connector, &crtc_state->hw.adjusted_mode);
 
 	if (!intel_dp) {
 		drm_dbg_kms(&dev_priv->drm, "DRRS not supported.\n");
@@ -186,11 +190,11 @@ static void intel_drrs_set_state(struct drm_i915_private *dev_priv,
 	dev_priv->drrs.refresh_rate_type = refresh_type;
 
 	if (refresh_type == DRRS_LOW_RR)
-		mode = intel_dp->attached_connector->panel.downclock_mode;
-	else
-		mode = intel_dp->attached_connector->panel.fixed_mode;
 	drm_dbg_kms(&dev_priv->drm, "eDP Refresh Rate set to : %dHz\n",
-		    drm_mode_vrefresh(mode));
+		    drm_mode_vrefresh(downclock_mode));
+	else
+	drm_dbg_kms(&dev_priv->drm, "eDP Refresh Rate set to : %dHz\n",
+		    drm_mode_vrefresh(fixed_mode));
 }
 
 static void
