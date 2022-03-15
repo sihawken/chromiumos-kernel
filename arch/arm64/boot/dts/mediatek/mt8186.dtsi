@@ -690,9 +690,8 @@
 			      <0 0x10002A00 0 0x0200>,
 			      <0 0x10002c00 0 0x0200>,
 			      <0 0x1000b000 0 0x1000>;
-			reg-names = "gpio_base", "iocfg_lt_base", "iocfg_lm_base",
-				    "iocfg_lb_base", "iocfg_bl_base", "iocfg_rb_base",
-				    "iocfg_rt_base", "eint";
+			reg-names = "iocfg0", "iocfg_lt", "iocfg_lm", "iocfg_lb",
+				    "iocfg_bl", "iocfg_rb", "iocfg_rt", "eint";
 			gpio-controller;
 			#gpio-cells = <2>;
 			gpio-ranges = <&pio 0 0 185>;
