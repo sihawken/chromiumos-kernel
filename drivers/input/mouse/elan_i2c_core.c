@@ -160,55 +160,21 @@ static int elan_get_fwinfo(u16 ic_type, u8 iap_version, u16 *validpage_count,
 	return 0;
 }
 
-static int elan_enable_power(struct elan_tp_data *data)
+static int elan_set_power(struct elan_tp_data *data, bool on)
 {
 	int repeat = ETP_RETRY_COUNT;
 	int error;
 
-	error = regulator_enable(data->vcc);
-	if (error) {
-		dev_err(&data->client->dev,
-			"failed to enable regulator: %d\n", error);
-		return error;
-	}
-
 	do {
-		error = data->ops->power_control(data->client, true);
+		error = data->ops->power_control(data->client, on);
 		if (error >= 0)
 			return 0;
 
 		msleep(30);
 	} while (--repeat > 0);
 
-	dev_err(&data->client->dev, "failed to enable power: %d\n", error);
-	return error;
-}
-
-static int elan_disable_power(struct elan_tp_data *data)
-{
-	int repeat = ETP_RETRY_COUNT;
-	int error;
-
-	do {
-		error = data->ops->power_control(data->client, false);
-		if (!error) {
-			error = regulator_disable(data->vcc);
-			if (error) {
-				dev_err(&data->client->dev,
-					"failed to disable regulator: %d\n",
-					error);
-				/* Attempt to power the chip back up */
-				data->ops->power_control(data->client, true);
-				break;
-			}
-
-			return 0;
-		}
-
-		msleep(30);
-	} while (--repeat > 0);
-
-	dev_err(&data->client->dev, "failed to disable power: %d\n", error);
+	dev_err(&data->client->dev, "failed to set power %s: %d\n",
+		on ? "on" : "off", error);
 	return error;
 }
 
@@ -1297,6 +1263,7 @@ static int __maybe_unused elan_suspend(struct device *dev)
 
 	if (!data->input->inhibited) {
 
+<<<<<<< HEAD   (556747 CHROMIUM: Merge 'v4.14.264' into release-R96-14268.B-chromeo)
 		disable_irq(client->irq);
 
 		if (device_may_wakeup(dev)) {
@@ -1305,9 +1272,26 @@ static int __maybe_unused elan_suspend(struct device *dev)
 			data->irq_wake = (enable_irq_wake(client->irq) == 0);
 		} else {
 			ret = elan_disable_power(data);
+=======
+	if (device_may_wakeup(dev)) {
+		ret = elan_sleep(data);
+		/* Enable wake from IRQ */
+		data->irq_wake = (enable_irq_wake(client->irq) == 0);
+	} else {
+		ret = elan_set_power(data, false);
+		if (ret)
+			goto err;
+
+		ret = regulator_disable(data->vcc);
+		if (ret) {
+			dev_err(dev, "error %d disabling regulator\n", ret);
+			/* Attempt to power the chip back up */
+			elan_set_power(data, true);
+>>>>>>> BRANCH (af48f5 Linux 4.14.271)
 		}
 	}
 
+err:
 	mutex_unlock(&data->sysfs_mutex);
 	return ret;
 }
@@ -1318,6 +1302,7 @@ static int __maybe_unused elan_resume(struct device *dev)
 	struct elan_tp_data *data = i2c_get_clientdata(client);
 	int ret = 0;
 
+<<<<<<< HEAD   (556747 CHROMIUM: Merge 'v4.14.264' into release-R96-14268.B-chromeo)
 	/* Defer activation if inhibited */
 	if (!data->input->inhibited) {
 
@@ -1328,9 +1313,36 @@ static int __maybe_unused elan_resume(struct device *dev)
 
 		ret = elan_reactivate(data);
 		enable_irq(client->irq);
+=======
+	if (!device_may_wakeup(dev)) {
+		error = regulator_enable(data->vcc);
+		if (error) {
+			dev_err(dev, "error %d enabling regulator\n", error);
+			goto err;
+		}
+	} else if (data->irq_wake) {
+		disable_irq_wake(client->irq);
+		data->irq_wake = false;
+>>>>>>> BRANCH (af48f5 Linux 4.14.271)
 	}
 
+<<<<<<< HEAD   (556747 CHROMIUM: Merge 'v4.14.264' into release-R96-14268.B-chromeo)
 	return ret;
+=======
+	error = elan_set_power(data, true);
+	if (error) {
+		dev_err(dev, "power up when resuming failed: %d\n", error);
+		goto err;
+	}
+
+	error = elan_initialize(data);
+	if (error)
+		dev_err(dev, "initialize when resuming failed: %d\n", error);
+
+err:
+	enable_irq(data->client->irq);
+	return error;
+>>>>>>> BRANCH (af48f5 Linux 4.14.271)
 }
 
 static SIMPLE_DEV_PM_OPS(elan_pm_ops, elan_suspend, elan_resume);
