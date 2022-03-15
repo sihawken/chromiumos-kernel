@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15549478_1d76311f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-herobrine-r1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-03-15T19:39:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84de5475_6578e2ca",
+      "revId": "d21373a257486f3ca7d34c2f984834e9da334299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1962954_a1934628",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-03-14T23:27:16Z",
       "side": 1,
       "message": "Are you sure about this? It was disabled before. If it really should be \"okay\" can you make it a separate patch?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 2
+      },
+      "revId": "d21373a257486f3ca7d34c2f984834e9da334299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4a15e27_8fea566b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-herobrine-r1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-03-15T19:39:19Z",
+      "side": 1,
+      "message": "true, it wasn\u0027t \u0027okay\u0027, I removed it",
+      "parentUuid": "f1962954_a1934628",
       "range": {
         "startLine": 27,
         "startChar": 0,
