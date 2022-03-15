@@ -22,6 +22,30 @@
       },
       "revId": "5b33144afa1a095cefd14dc2b39b05e8a23fe50a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f1f7b2_34df0d1a",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-03-15T05:07:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0b05150_176d223b",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 37
+      },
+      "revId": "5b33144afa1a095cefd14dc2b39b05e8a23fe50a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
