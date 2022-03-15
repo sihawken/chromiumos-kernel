@@ -70,6 +70,24 @@
       "parentUuid": "f39772fd_7b1527ce",
       "revId": "90796042975612476e6fea2d1bc1ffba495dbf0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22ea03e2_83e21e43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2022-03-15T13:41:40Z",
+      "side": 1,
+      "message": "Hi Shiva,\n\nAny updates regarding the above comments? To draw a conclusion, I suggest to run bi-directional WAN/LAN routing test to see if this CL make any difference in the peak performance.",
+      "parentUuid": "ffded3a9_5ec15408",
+      "revId": "90796042975612476e6fea2d1bc1ffba495dbf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
