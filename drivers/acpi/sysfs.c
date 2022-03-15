@@ -9,6 +9,7 @@
 #include <linux/kernel.h>
 #include <linux/moduleparam.h>
 #include <linux/acpi.h>
+#include <linux/interrupt.h>
 
 #include "internal.h"
 
@@ -719,6 +720,8 @@ static ssize_t counter_show(struct kobject *kobj,
 		size += sprintf(buf + size, " masked  ");
 	else
 		size += sprintf(buf + size, " unmasked");
+	if (status & ACPI_EVENT_FLAG_FORWARDED)
+		size += sprintf(buf + size, " forwarded");
 
 end:
 	size += sprintf(buf + size, "\n");
@@ -741,12 +744,24 @@ static ssize_t counter_set(struct kobject *kobj,
 	unsigned long tmp;
 
 	if (index == num_gpes + ACPI_NUM_FIXED_EVENTS + COUNT_SCI) {
-		int i;
-		for (i = 0; i < num_counters; ++i)
-			all_counters[i].count = 0;
-		acpi_gpe_count = 0;
-		acpi_irq_handled = 0;
-		acpi_irq_not_handled = 0;
+		if (!strcmp(buf, "disable\n")) {
+			if (acpi_sci_irq_valid())
+				disable_irq_nosync(acpi_sci_irq);
+			else
+				result = -EINVAL;
+		} else if (!strcmp(buf, "enable\n")) {
+			if (acpi_sci_irq_valid())
+				enable_irq(acpi_sci_irq);
+			else
+				result = -EINVAL;
+		} else {
+			int i;
+			for (i = 0; i < num_counters; ++i)
+				all_counters[i].count = 0;
+			acpi_gpe_count = 0;
+			acpi_irq_handled = 0;
+			acpi_irq_not_handled = 0;
+		}
 		goto end;
 	}
 
@@ -755,10 +770,19 @@ static ssize_t counter_set(struct kobject *kobj,
 	if (result)
 		goto end;
 
-	if (!(status & ACPI_EVENT_FLAG_HAS_HANDLER)) {
-		printk(KERN_WARNING PREFIX
-		       "Can not change Invalid GPE/Fixed Event status\n");
-		return -EINVAL;
+	if (!strcmp(buf, "forward\n")) {
+		if (index >= num_gpes) {
+			printk(KERN_WARNING PREFIX
+			       "Can only forward GPEs\n");
+			return -EINVAL;
+		}
+	} else {
+		if (!(status & (ACPI_EVENT_FLAG_HAS_HANDLER |
+				ACPI_EVENT_FLAG_FORWARDED))) {
+			printk(KERN_WARNING PREFIX
+			       "Can not change Invalid GPE/Fixed Event status\n");
+			return -EINVAL;
+		}
 	}
 
 	if (index < num_gpes) {
@@ -775,6 +799,12 @@ static ssize_t counter_set(struct kobject *kobj,
 			result = acpi_mask_gpe(handle, index, TRUE);
 		else if (!strcmp(buf, "unmask\n"))
 			result = acpi_mask_gpe(handle, index, FALSE);
+		else if (!strcmp(buf, "forward\n") &&
+			 !(status & ACPI_EVENT_FLAG_FORWARDED))
+			result = acpi_forward_gpe(handle, index, TRUE);
+		else if (!strcmp(buf, "unforward\n") &&
+			 (status & ACPI_EVENT_FLAG_FORWARDED))
+			result = acpi_forward_gpe(handle, index, FALSE);
 		else if (!kstrtoul(buf, 0, &tmp))
 			all_counters[index].count = tmp;
 		else

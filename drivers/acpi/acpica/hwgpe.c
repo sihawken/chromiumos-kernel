@@ -269,6 +269,9 @@ acpi_hw_get_gpe_status(struct acpi_gpe_event_info *gpe_event_info,
 		local_event_status |= ACPI_EVENT_FLAG_HAS_HANDLER;
 	}
 
+	if (gpe_event_info->flags & ACPI_GPE_FORWARD)
+		local_event_status |= ACPI_EVENT_FLAG_FORWARDED;
+
 	/* Get the info block for the entire GPE register */
 
 	gpe_register_info = gpe_event_info->register_info;

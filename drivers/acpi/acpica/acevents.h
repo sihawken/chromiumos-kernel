@@ -69,6 +69,9 @@ acpi_status
 acpi_ev_mask_gpe(struct acpi_gpe_event_info *gpe_event_info, u8 is_masked);
 
 acpi_status
+acpi_ev_forward_gpe(struct acpi_gpe_event_info *gpe_event_info, u8 is_forwarded);
+
+acpi_status
 acpi_ev_add_gpe_reference(struct acpi_gpe_event_info *gpe_event_info,
 			  u8 clear_on_enable);
 
