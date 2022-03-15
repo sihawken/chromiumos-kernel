@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e138184_a984d2a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-03-15T01:38:58Z",
+      "side": 1,
+      "message": "Sean, what is purpose of these patches, are they fixing specific issue ? I attached bug on this CL is for upstreaming, so is it just syncing the chromeos driver with upstream ?",
+      "revId": "73489c901e5d05da715acdce2ebc1be3ee2098f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
