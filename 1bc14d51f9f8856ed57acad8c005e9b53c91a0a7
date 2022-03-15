@@ -16,6 +16,24 @@
       "message": "Hi Abhishek, can all of the CHROMIUM: iwl7000: Merge commits have the same change-id? Thanks!",
       "revId": "1bc14d51f9f8856ed57acad8c005e9b53c91a0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b301810_237e089e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-03-15T19:23:21Z",
+      "side": 1,
+      "message": "I am not sure if that is what we should do, because then the gerrit will show as cherry-picks which is incorrect ... if you idea is to have a collective look for all the CLs, then I guess that is what the hashtags are going to be used for. So I would prefer to not force the commit ids to be same .... happy to discuss if you think otherwise (Also, this would mean that there will a completely new CL and I will have to change the Cq-Depends on all CLs) .",
+      "parentUuid": "76c979e8_2d809fce",
+      "revId": "1bc14d51f9f8856ed57acad8c005e9b53c91a0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
