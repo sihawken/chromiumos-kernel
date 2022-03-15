@@ -16,6 +16,24 @@
       "message": "Sean, what is purpose of these patches, are they fixing specific issue ? I attached bug on this CL is for upstreaming, so is it just syncing the chromeos driver with upstream ?",
       "revId": "73489c901e5d05da715acdce2ebc1be3ee2098f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c948005e_5622a03b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1445620
+      },
+      "writtenOn": "2022-03-15T02:07:56Z",
+      "side": 1,
+      "message": "Yes, the purpose I added the patch just to sync the chromeos driver with the upstream, especially for the fixup patches in the upstream would be added first and it can help integrate the following patches easily and with less conflict.\n\nThe patch is not to fix the problem reported from the chromeos, and it simply generally fixed the rate reporting to the userspace, for example, we can see the rate via `iw dev wlan0 station dump`, or UI if it can support.",
+      "parentUuid": "8e138184_a984d2a9",
+      "revId": "73489c901e5d05da715acdce2ebc1be3ee2098f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
