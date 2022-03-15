@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c979e8_2d809fce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2022-03-15T19:14:45Z",
+      "side": 1,
+      "message": "Hi Abhishek, can all of the CHROMIUM: iwl7000: Merge commits have the same change-id? Thanks!",
+      "revId": "1bc14d51f9f8856ed57acad8c005e9b53c91a0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
