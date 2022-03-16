@@ -4097,6 +4097,8 @@ pick_task(struct rq *rq, const struct sched_class *class, struct task_struct *ma
 	return cookie_pick;
 }
 
+static void queue_core_balance(struct rq *rq);
+
 static struct task_struct *
 pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
 {
@@ -4128,7 +4130,13 @@ pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
 			put_prev_task(rq, prev);
 			set_next_task(rq, next);
 		}
+<<<<<<< HEAD   (c6ac31 FIXUP: CHROMIUM: img-rogue/1.13: fix gcc11 warning comment i)
 		return next;
+=======
+
+		rq->core_pick = NULL;
+		goto out;
+>>>>>>> CHANGE (a4069d UPSTREAM: sched/core: Fix forceidle balancing)
 	}
 
 
@@ -4155,6 +4163,7 @@ pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
 	rq->core->core_task_seq++;
 	need_sync = !!rq->core->core_cookie;
 
+<<<<<<< HEAD   (c6ac31 FIXUP: CHROMIUM: img-rogue/1.13: fix gcc11 warning comment i)
 	/* reset state */
 	rq->core->core_cookie = 0UL;
 	for_each_cpu(i, smt_mask) {
@@ -4166,6 +4175,23 @@ pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
 			need_sync = true;
 			fi_before = true;
 			rq_i->core_forceidle = false;
+=======
+	/*
+	 * Optimize for common case where this CPU has no cookies
+	 * and there are no cookied tasks running on siblings.
+	 */
+	if (!need_sync) {
+		next = pick_task(rq);
+		if (!next->core_cookie) {
+			rq->core_pick = NULL;
+			/*
+			 * For robustness, update the min_vruntime_fi for
+			 * unconstrained picks as well.
+			 */
+			WARN_ON_ONCE(fi_before);
+			task_vruntime_update(rq, next, false);
+			goto out_set_next;
+>>>>>>> CHANGE (a4069d UPSTREAM: sched/core: Fix forceidle balancing)
 		}
 
 		if (i != cpu)
@@ -4316,6 +4342,7 @@ next_class:;
 		WARN_ON_ONCE(!cookie_match(next, rq_i->core_pick));
 	}
 
+<<<<<<< HEAD   (c6ac31 FIXUP: CHROMIUM: img-rogue/1.13: fix gcc11 warning comment i)
 	if (!fi_before && need_sync) {
 		for_each_cpu(i, smt_mask) {
 			struct rq *rq_i = cpu_rq(i);
@@ -4325,7 +4352,14 @@ next_class:;
 		}
 	}
 done:
+=======
+out_set_next:
+>>>>>>> CHANGE (a4069d UPSTREAM: sched/core: Fix forceidle balancing)
 	set_next_task(rq, next);
+out:
+	if (rq->core->core_forceidle_count && next == rq->idle)
+		queue_core_balance(rq);
+
 	return next;
 }
 
@@ -4423,7 +4457,7 @@ static void sched_core_balance(struct rq *rq)
 
 static DEFINE_PER_CPU(struct callback_head, core_balance_head);
 
-void queue_core_balance(struct rq *rq)
+static void queue_core_balance(struct rq *rq)
 {
 	if (!sched_core_enabled(rq))
 		return;
