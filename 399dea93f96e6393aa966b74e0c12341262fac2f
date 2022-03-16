@@ -34,6 +34,24 @@
       "parentUuid": "53785dab_5ae66834",
       "revId": "399dea93f96e6393aa966b74e0c12341262fac2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "830c1711_38a09908",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1209154
+      },
+      "writtenOn": "2022-03-16T02:16:05Z",
+      "side": 1,
+      "message": "This patch already exists in the chromeos-5.4 branch, and ELAN plans to extend it to future branches. At the same time, we also ask @Dmitry to assist in uploading it to the Linux Kernel.",
+      "parentUuid": "e1accb12_abecde92",
+      "revId": "399dea93f96e6393aa966b74e0c12341262fac2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
