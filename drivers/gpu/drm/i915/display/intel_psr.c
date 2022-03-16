@@ -1416,7 +1416,8 @@ static void psr_force_hw_tracking_exit(struct intel_dp *intel_dp)
 	if (intel_dp->psr.psr2_sel_fetch_enabled)
 		intel_de_rmw(dev_priv,
 			     PSR2_MAN_TRK_CTL(intel_dp->psr.transcoder), 0,
-			     man_trk_ctl_single_full_frame_bit_get(dev_priv));
+			     man_trk_ctl_single_full_frame_bit_get(dev_priv) |
+			     man_trk_ctl_partial_frame_bit_get(dev_priv));
 
 	/*
 	 * Display WA #0884: skl+
