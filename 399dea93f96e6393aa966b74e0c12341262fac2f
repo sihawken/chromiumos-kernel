@@ -70,6 +70,24 @@
       "parentUuid": "830c1711_38a09908",
       "revId": "399dea93f96e6393aa966b74e0c12341262fac2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9525c156_f1552a60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1209154
+      },
+      "writtenOn": "2022-03-16T03:13:32Z",
+      "side": 1,
+      "message": "According to b/174243344 it is EC to detect lid close/open and send inhibit/uninhibit command, so revert https://crrev.com/c/2568614 patch.\n\nFor the situation from idle to suspend, this patch is required if EC does not handle it.",
+      "parentUuid": "3f0e52ac_246c2b5d",
+      "revId": "399dea93f96e6393aa966b74e0c12341262fac2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
