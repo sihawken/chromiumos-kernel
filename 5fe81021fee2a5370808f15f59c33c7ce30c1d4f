@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7faae595_ea847886",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-03-16T15:35:52Z",
+      "side": 1,
+      "message": "Here in commit 8e0f0d84e28478b1ab3001ffde23a172f6527cf0, the following code was added:\n```\n       for_each_possible_cpu(cpu_tmp) {\n               ret \u003d cpufreq_get_policy(\u0026policy, cpu_tmp);\n               if (ret \u003c 0)\n                       continue;\n\n               per_cpu(cpufreq_max, cpu_tmp) \u003d policy.max;\n               per_cpu(cpufreq_cur, cpu_tmp) \u003d policy.cur;\n       }\n```\n which made this file (drivers/devfreq/rk3399_dmc.c) dependent on CPU_FREQ config. cpufreq_get_policy doesn\u0027t have a static inline version (like some other functions in cpufreq.h), so added CPU_FREQ as a dependency in the ARM_RK3399_DMC_DEVFREQ.",
+      "revId": "5fe81021fee2a5370808f15f59c33c7ce30c1d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
