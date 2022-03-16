@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa0723f9_1e1395a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-03-16T14:49:11Z",
+      "side": 1,
+      "message": "You tested morphius with the 5.10 kernel?",
+      "range": {
+        "startLine": 15,
+        "startChar": 31,
+        "endLine": 15,
+        "endChar": 39
+      },
+      "revId": "399dea93f96e6393aa966b74e0c12341262fac2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "53785dab_5ae66834",
@@ -86,6 +109,24 @@
       "side": 1,
       "message": "According to b/174243344 it is EC to detect lid close/open and send inhibit/uninhibit command, so revert https://crrev.com/c/2568614 patch.\n\nFor the situation from idle to suspend, this patch is required if EC does not handle it.",
       "parentUuid": "3f0e52ac_246c2b5d",
+      "revId": "399dea93f96e6393aa966b74e0c12341262fac2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d7d795_df7da574",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-03-16T14:49:11Z",
+      "side": 1,
+      "message": "Morphius/zork is using the 5.4 kernel and AFAIK the trackpoint is working.\n\nI didn\u0027t realize they were two separate issues. The EC does handle lid open/close.",
+      "parentUuid": "9525c156_f1552a60",
       "revId": "399dea93f96e6393aa966b74e0c12341262fac2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
