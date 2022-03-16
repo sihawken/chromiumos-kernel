@@ -16,6 +16,23 @@
       "message": "According to our yesterday discussion I am sharing mentioned WIP\u0026hacky patches.",
       "revId": "7e10c17b6db5cb8028877119f7129bc25539c56b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d97eb924_1216c4a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-03-16T19:03:16Z",
+      "side": 1,
+      "message": "This CL is outdated (since the corresponding improvement has been incorporated into CL:3516527) so please remove it from manaTEE-vGPE and maybe also abandon it.",
+      "revId": "7e10c17b6db5cb8028877119f7129bc25539c56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
