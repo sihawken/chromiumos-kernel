@@ -52,6 +52,24 @@
       "parentUuid": "e1accb12_abecde92",
       "revId": "399dea93f96e6393aa966b74e0c12341262fac2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f0e52ac_246c2b5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-03-16T02:27:31Z",
+      "side": 1,
+      "message": "The patch was reverted because accorting to the bug it was rendering the trackpoint unoperable after suspend-to-ram.\n\nThe question I asked on the bug is what kind of difference (in practical terms) we will see between suspending the trackping vs it being idle.\n\nI suppose we need to revert this on 5.4 as well, we probably do not have any devices with 5.4 and Elan trackpoints...",
+      "parentUuid": "830c1711_38a09908",
+      "revId": "399dea93f96e6393aa966b74e0c12341262fac2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
