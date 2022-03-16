@@ -16,6 +16,24 @@
       "message": "According to b/174243344 these patches were reverted on ToT. Do they work now? Also why have these not landed upstream yet?",
       "revId": "399dea93f96e6393aa966b74e0c12341262fac2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1accb12_abecde92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1209154
+      },
+      "writtenOn": "2022-03-16T02:14:44Z",
+      "side": 1,
+      "message": "I don\u0027t have permission to read this issue.\nAs far as I know, the laptop lid open/close commands should be sent from the EC because the driver is not ready yet. But the suspend command can be sent from the driver.",
+      "parentUuid": "53785dab_5ae66834",
+      "revId": "399dea93f96e6393aa966b74e0c12341262fac2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
