@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c1dc24b_671921a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2022-03-16T14:56:08Z",
+      "side": 1,
+      "message": "Hi Rajat,\n\nThanks for this contribution. Could you please send this patch upstream? Prashant and I will review it there.\n\nMake sure to cc chrome-platform@lists.linux.dev as that is where Prashant and I are doing upstream reviews for this and other cros-ec drivers.",
+      "revId": "c11bd99ede3e85f3d331705ac306d0ad27ecda4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
