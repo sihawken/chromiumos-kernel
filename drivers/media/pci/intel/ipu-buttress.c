@@ -1207,6 +1207,10 @@ u64 ipu_buttress_tsc_ticks_to_ns(u64 ticks)
 	/*
 	 * TSC clock frequency is 19.2MHz,
 	 * converting TSC tick count to ns is calculated by:
+<<<<<<< HEAD   (98c41a UPSTREAM: drm/i915/execlists: Ignore discrepancies in pendin)
+=======
+	 * Example (TSC clock frequency is 19.2MHz):
+>>>>>>> CHANGE (bb5deb CHROMIUM: intel/ipu6: fix typo in ipu-buttress.c)
 	 * ns = ticks * 1000 000 000 / 19.2Mhz
 	 *    = ticks * 1000 000 000 / 19200000Hz
 	 *    = ticks * 10000 / 192 ns
@@ -1303,6 +1307,31 @@ int ipu_buttress_init(struct ipu_device *isp)
 	writel(BUTTRESS_IRQS, isp->base + BUTTRESS_REG_ISR_CLEAR);
 	writel(BUTTRESS_IRQS, isp->base + BUTTRESS_REG_ISR_ENABLE);
 
+<<<<<<< HEAD   (98c41a UPSTREAM: drm/i915/execlists: Ignore discrepancies in pendin)
+=======
+	/* get ref_clk frequency by reading the indication in btrs control */
+	val = readl(isp->base + BUTTRESS_REG_BTRS_CTRL);
+	val &= BUTTRESS_REG_BTRS_CTRL_REF_CLK_IND;
+	val >>= 8;
+
+	switch (val) {
+	case 0x0:
+		b->ref_clk = 240;
+		break;
+	case 0x1:
+		b->ref_clk = 192;
+		break;
+	case 0x2:
+		b->ref_clk = 384;
+		break;
+	default:
+		dev_warn(&isp->pdev->dev,
+			 "Unsupported ref clock, use 19.2Mhz by default.\n");
+		b->ref_clk = 192;
+		break;
+	}
+
+>>>>>>> CHANGE (bb5deb CHROMIUM: intel/ipu6: fix typo in ipu-buttress.c)
 	rval = device_create_file(&isp->pdev->dev,
 				  &dev_attr_psys_fused_min_freq);
 	if (rval) {
