@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69e6007c_1a5efc8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2022-03-17T16:13:46Z",
+      "side": 1,
+      "message": "LGTM, but it needs someone else to CQ+2",
+      "revId": "20b7b943c32646542fde7fbacdd5c834e5c21b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
