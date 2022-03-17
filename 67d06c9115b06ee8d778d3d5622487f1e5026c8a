@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd3227ca_bf5ebd76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-03-17T17:24:24Z",
+      "side": 1,
+      "message": "note for upstream: If your commit message has the word \"fixes\" in it, you will likely have to add a \"Fixes\" tag.",
+      "range": {
+        "startLine": 9,
+        "startChar": 252,
+        "endLine": 9,
+        "endChar": 262
+      },
+      "revId": "67d06c9115b06ee8d778d3d5622487f1e5026c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85af2f0b_133af4a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-03-17T17:24:24Z",
+      "side": 1,
+      "message": "Is this really something limited to Chromebooks? It sounds like this would affect *any* USB4 device+host router combo.",
+      "range": {
+        "startLine": 9,
+        "startChar": 125,
+        "endLine": 9,
+        "endChar": 135
+      },
+      "revId": "67d06c9115b06ee8d778d3d5622487f1e5026c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f39a1071_7141d319",
