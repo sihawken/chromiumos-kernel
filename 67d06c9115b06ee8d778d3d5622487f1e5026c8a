@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f9b4a56_d803f23a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2022-03-17T17:30:41Z",
+      "side": 1,
+      "message": "The commit title should describe the content of the commit, not a description of the problem.\n\nYou should rephrase this as \n\n\"Enable USB4/TBT routers to wake from S0iX or other sleep states\"\n\nOr something.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "67d06c9115b06ee8d778d3d5622487f1e5026c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd3227ca_bf5ebd76",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -37,6 +60,54 @@
       "writtenOn": "2022-03-17T17:24:24Z",
       "side": 1,
       "message": "Is this really something limited to Chromebooks? It sounds like this would affect *any* USB4 device+host router combo.",
+      "range": {
+        "startLine": 9,
+        "startChar": 125,
+        "endLine": 9,
+        "endChar": 135
+      },
+      "revId": "67d06c9115b06ee8d778d3d5622487f1e5026c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cda16935_1fadc5f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2022-03-17T17:30:41Z",
+      "side": 1,
+      "message": "Yeah, unless, Rajat, you can identify a commit where this regressed, this would be better phrased as new functionality.",
+      "parentUuid": "dd3227ca_bf5ebd76",
+      "range": {
+        "startLine": 9,
+        "startChar": 252,
+        "endLine": 9,
+        "endChar": 262
+      },
+      "revId": "67d06c9115b06ee8d778d3d5622487f1e5026c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9946bdbf_9b45423e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2022-03-17T17:30:41Z",
+      "side": 1,
+      "message": "Yeah, agreed. This is in common thunderbolt code affecting all USB4/Thunderbolt, so Rajat, change the message to be more generic.",
+      "parentUuid": "85af2f0b_133af4a0",
       "range": {
         "startLine": 9,
         "startChar": 125,
