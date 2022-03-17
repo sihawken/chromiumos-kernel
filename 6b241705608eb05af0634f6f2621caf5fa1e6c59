@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6433528_2b99be13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-03-17T22:23:13Z",
+      "side": 1,
+      "message": "temporarily removing myself from reviewer. Will readd my self once I start the merge again (I need to fix the Intel build failure due to this patch series and loop in Intel to review).",
+      "revId": "6b241705608eb05af0634f6f2621caf5fa1e6c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
