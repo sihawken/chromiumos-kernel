@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "877c0b38_d9818382",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-03-17T22:51:02Z",
+      "side": 1,
+      "message": "started CQ, I do not think build is good enough, did you test the wifi functionality with these changes ? I do not expect to run complete suite, but atleast the simple connect tests  and few cycles of suspend resume.\nAlso once verified can you mark verified +1 ?",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "73489c901e5d05da715acdce2ebc1be3ee2098f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e138184_a984d2a9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
