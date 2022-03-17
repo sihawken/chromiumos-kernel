@@ -16,6 +16,23 @@
       "message": "Hi Rajat,\n\nThanks for this contribution. Could you please send this patch upstream? Prashant and I will review it there.\n\nMake sure to cc chrome-platform@lists.linux.dev as that is where Prashant and I are doing upstream reviews for this and other cros-ec drivers.",
       "revId": "c11bd99ede3e85f3d331705ac306d0ad27ecda4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee02b5f9_38ff097c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-03-17T17:15:03Z",
+      "side": 1,
+      "message": "I don\u0027t see any userspace user of this flag/field. We\u0027re going to be updating the Type C driver to using alt mode kernel drivers, and this will be fixed then. Let\u0027s avoid adding piecemeal changes which don\u0027t have a significant userspace advantage and will be made obsolete soon.",
+      "revId": "c11bd99ede3e85f3d331705ac306d0ad27ecda4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
