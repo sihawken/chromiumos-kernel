@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "059d0659_5391e00e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-03-18T02:57:46Z",
+      "side": 1,
+      "message": "Ready for review for Monday branch opening\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nDocumentation/admin-guide/sysctl/kernel.rst\n\nIncoming patch 1:\nc230f6ba1011 daniel@iogearbox.net      2022-02-16  bpf: Add kconfig knob for disabling unpriv bpf by default\n\nPreviously cherry-picked as:\nb8ff3e5a9020 daniel@iogearbox.net 2021-07-16 BACKPORT: bpf: Add kconfig knob for disabling unpriv bpf by default\n\nUptsteam made adjustments to this patch, so take upstream\u0027s side of this conflict.\n\nverified with diff HEAD^1 to make sure desired changes were made.\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\ndrivers/input/mouse/elan_i2c_core.c\n\nIncoming patch 1:\n52b984b17df9 hdegoede@redhat.com       2022-03-08  Input: elan_i2c - fix regulator enable count imbalance after suspend/resume\nIncoming patch 2:\n16eb602eaddf hdegoede@redhat.com       2022-03-08  Input: elan_i2c - move regulator_[en|dis]able() out of elan_[en|dis]able_power()\n\nsee b/223426708.  Dropping these patches as the easist/safest thing to do for the moment.\n\nBecause of the continuous staging that we are doing in LTS, prefer not reverting the incoming branch and instead\njust removing the incoming all incoming patch fragments inline (not just the conflicts). luckily they are\nall in this one file.\n\ngit checkout HEAD  -- drivers/input/mouse/elan_i2c_core.c\n\n\nverified with diff HEAD^1 to make sure desired changes were made. no diffs.\n\n\n\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nkernel/sysctl.c\n\nIncoming patch 2:\nc230f6ba1011 daniel@iogearbox.net      2022-02-16  bpf: Add kconfig knob for disabling unpriv bpf by default\n\n\nPreviously cherry-picked as:\nb8ff3e5a9020 daniel@iogearbox.net 2021-07-16 BACKPORT: bpf: Add kconfig knob for disabling unpriv bpf by default\n\n\nbecause of a comment.  remove comment to be same as upstream.\n\nthese are flagged by my script as being slightly different, so checked for those differences.\nin fact the merge ended up also duplicating the definition of bpf_unpriv_handler\nremoved our duplicate side, upsteam has a slight change in the conditional check too.\n\nverified with diff HEAD^1 to make sure desired changes were made.\n",
+      "revId": "2f7e2459706a117fd8bce5eaadffa0c83e1e478b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
