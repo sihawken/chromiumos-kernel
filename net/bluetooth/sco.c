@@ -589,6 +589,12 @@ static int sco_sock_connect(struct socket *sock, struct sockaddr *addr, int alen
 	hci_dev_lock(hdev);
 
 	lock_sock(sk);
+	if (sco_pi(sk)->conn) {
+		err = -EBUSY;
+		hci_dev_unlock(hdev);
+		hci_dev_put(hdev);
+		goto done;
+	}
 
 	/* Set destination address and psm */
 	bacpy(&sco_pi(sk)->dst, &sa->sco_bdaddr);
