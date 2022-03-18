@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51f5dab5_f8120c8b",
+        "filename": "virt/lib/platirqforward.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1454267
+      },
+      "writtenOn": "2022-03-18T15:06:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efe3aa95_c62647c6",
+      "revId": "f12c5334a66aa45a87511954ff717f7137d6f280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d6321aa_98f816fa",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-03-18T01:25:07Z",
       "side": 1,
       "message": "I wonder if we should have some logging around here in case requesting interrupt fails so that it is easier to diagnose.",
+      "revId": "f12c5334a66aa45a87511954ff717f7137d6f280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2704757_e1c629a1",
+        "filename": "virt/lib/platirqforward.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1454267
+      },
+      "writtenOn": "2022-03-18T15:06:29Z",
+      "side": 1,
+      "message": "true, added.",
+      "parentUuid": "0d6321aa_98f816fa",
       "revId": "f12c5334a66aa45a87511954ff717f7137d6f280",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
