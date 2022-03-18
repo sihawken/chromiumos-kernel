@@ -16,6 +16,29 @@
       "message": "I was hoping to wait for this to land upstream first, but since CRD is now working on ToT and has PCIe and using this dts fragment, we probably don\u0027t want to wait too long. ...and looks like the merge window got delayed so we\u0027d have to wait until April. Let\u0027s send it in?",
       "revId": "7cd422815a23247562b6458efb5c0638515372fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb3b7c1_ee66a459",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-03-18T23:26:41Z",
+      "side": 1,
+      "message": "bootloader",
+      "range": {
+        "startLine": 184,
+        "startChar": 9,
+        "endLine": 184,
+        "endChar": 18
+      },
+      "revId": "7cd422815a23247562b6458efb5c0638515372fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
