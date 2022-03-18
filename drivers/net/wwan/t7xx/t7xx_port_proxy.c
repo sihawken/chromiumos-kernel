@@ -634,3 +634,14 @@ int t7xx_port_proxy_chl_enable_disable(struct port_proxy *port_prox, unsigned in
 
 	return 0;
 }
+
+void t7xx_port_proxy_ee_disable_wwan(struct port_proxy *port_prox)
+{
+	struct t7xx_port *port;
+	int i;
+
+	for_each_proxy_port(i, port, port_prox) {
+		if (port->wwan_port)
+			wwan_port_txoff(port->wwan_port);
+	}
+}
