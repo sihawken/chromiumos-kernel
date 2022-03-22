@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8168561_44ff7046",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2022-03-22T05:24:37Z",
+      "side": 1,
+      "message": "Patches from alex\u0027s git need to be marked as FROMLIST and not FROMGIT.\nOnly Dave Airlie\u0027s repo can be referred as FROMGIT.",
+      "revId": "bad9c4b92a2a4887cef5fe0638a92aae5b1f810a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
