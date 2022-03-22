@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd4481d5_0727a119",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-22T11:12:03Z",
+      "side": 1,
+      "message": "except query, no comments ",
+      "revId": "391513b13c5b5a40412ebbf1211fb9e544e27b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8737f125_5d9a8a84",
+        "filename": "drivers/media/platform/camx-gen3/include/uapi/media/cam_sync.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-22T11:12:03Z",
+      "side": 1,
+      "message": "is it to fix warnings given by CI tool? if yes could you please paste the warning?",
+      "revId": "391513b13c5b5a40412ebbf1211fb9e544e27b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
