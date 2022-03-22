@@ -50,6 +50,24 @@
       "message": "please use proper labels and tags",
       "revId": "2a48870a8e9ab947c3a21210043a46ece154c31c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4783b1c1_d586d76c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-03-22T19:27:00Z",
+      "side": 1,
+      "message": "the link suggests FROMLIST",
+      "parentUuid": "8c8d35be_582c628f",
+      "revId": "2a48870a8e9ab947c3a21210043a46ece154c31c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
