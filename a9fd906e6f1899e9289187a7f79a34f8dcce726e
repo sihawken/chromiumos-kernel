@@ -1,0 +1,342 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4775ac12_a02b6f4d",
+        "filename": "arch/arm64/boot/dts/qcom/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-22T21:17:21Z",
+      "side": 1,
+      "message": "Should be sorted alphabetically.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 58
+      },
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd97fdcf_845b3e95",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie-r0.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-22T21:17:21Z",
+      "side": 1,
+      "message": "Looks wrong.",
+      "range": {
+        "startLine": 3,
+        "startChar": 10,
+        "endLine": 3,
+        "endChar": 18
+      },
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df941c1b_d5bcba9e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie-r0.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-22T21:17:21Z",
+      "side": 1,
+      "message": "Creating a new file? Use this year.",
+      "range": {
+        "startLine": 5,
+        "startChar": 13,
+        "endLine": 5,
+        "endChar": 17
+      },
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c12f8bb_9059dc81",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie-r0.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-22T21:17:21Z",
+      "side": 1,
+      "message": "These two files are already included in the dtsi, no?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 43
+      },
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ea31767_07b3c461",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie-r0.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-22T21:17:21Z",
+      "side": 1,
+      "message": "Should really be rev0+ since we\u0027ll want this to match all boards until we have a reason not to.",
+      "range": {
+        "startLine": 15,
+        "startChar": 28,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b6f50b_72ba7a18",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie-r0.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-22T21:17:21Z",
+      "side": 1,
+      "message": "Two issues:\n* The newest version should generally have no \"-rev\" at all.\n* I don\u0027t know what \"-rev20\" is.",
+      "range": {
+        "startLine": 16,
+        "startChar": 14,
+        "endLine": 16,
+        "endChar": 63
+      },
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1d7c3bd_2d55234f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie-r0.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-22T21:17:21Z",
+      "side": 1,
+      "message": "Is there an extra blank line at the end of this file? If so, remove.",
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8daf79f4_04c63eb2",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-22T21:17:21Z",
+      "side": 1,
+      "message": "Gelarshie?",
+      "range": {
+        "startLine": 3,
+        "startChar": 10,
+        "endLine": 3,
+        "endChar": 16
+      },
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50ff1683_c4032485",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-22T21:17:21Z",
+      "side": 1,
+      "message": "Creating a new file? Use this year.",
+      "range": {
+        "startLine": 5,
+        "startChar": 13,
+        "endLine": 5,
+        "endChar": 17
+      },
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2818d018_5c4f813c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-22T21:17:21Z",
+      "side": 1,
+      "message": "Blank line between these nodes?",
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda3477b_a0397b07",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-22T21:17:21Z",
+      "side": 1,
+      "message": "Fix the indentation. See coachz dtsi.",
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc57d26a_3bb215cc",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-22T21:17:21Z",
+      "side": 1,
+      "message": "Fix the indentation. See coachz dtsi.",
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7897d0ee_a9abf309",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-22T21:17:21Z",
+      "side": 1,
+      "message": "Just remove it. It\u0027s disabled by default, no?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0faef100_d3e46f0e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-22T21:17:21Z",
+      "side": 1,
+      "message": "Looks wrong. I assume this is something you just hacked and forgot about?",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 29
+      },
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5545bb01_b241f101",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-22T21:17:21Z",
+      "side": 1,
+      "message": "blank line?",
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed38b576_453bf84d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-22T21:17:21Z",
+      "side": 1,
+      "message": "See the comment above.",
+      "range": {
+        "startLine": 287,
+        "startChar": 6,
+        "endLine": 287,
+        "endChar": 21
+      },
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
