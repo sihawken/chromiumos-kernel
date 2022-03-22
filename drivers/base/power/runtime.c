@@ -1067,6 +1067,7 @@ int __pm_runtime_idle(struct device *dev, int rpmflags)
 
 	spin_lock_irqsave(&dev->power.lock, flags);
 	retval = rpm_idle(dev, rpmflags);
+	pr_err("[%s] dev:%d, retval:%d \n", __func__, dev_name(dev), retval);
 	spin_unlock_irqrestore(&dev->power.lock, flags);
 
 	return retval;
@@ -1131,6 +1132,7 @@ int __pm_runtime_resume(struct device *dev, int rpmflags)
 
 	spin_lock_irqsave(&dev->power.lock, flags);
 	retval = rpm_resume(dev, rpmflags);
+	pr_err("[%s] dev:%s, retval:%d \n", __func__, dev_name(dev), retval);
 	spin_unlock_irqrestore(&dev->power.lock, flags);
 
 	return retval;
