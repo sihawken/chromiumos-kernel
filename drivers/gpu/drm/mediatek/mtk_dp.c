@@ -3038,7 +3038,10 @@ static int mtk_dp_probe(struct platform_device *pdev)
 	drm_bridge_add(&mtk_dp->bridge);
 
 	pm_runtime_enable(dev);
-	pm_runtime_get_sync(dev);
+	ret = pm_runtime_get_sync(dev);
+	if (ret) {
+		dev_err(dev, "Failed to pm_runtime_get_sync, err %d\n", ret);
+	}
 
 	return 0;
 }
@@ -3078,8 +3081,12 @@ static int mtk_dp_suspend(struct device *dev)
 static int mtk_dp_resume(struct device *dev)
 {
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
+	int ret;
 
-	pm_runtime_get_sync(dev);
+	ret = pm_runtime_get_sync(dev);
+	if (ret) {
+		dev_err(dev, "Failed to pm_runtime_get_sync, err %d\n", ret);
+	}
 
 	mtk_dp_init_port(mtk_dp);
 	mtk_dp_power_enable(mtk_dp);

@@ -246,12 +246,16 @@ void mtk_ovl_adaptor_clk_disable(struct device *dev)
 
 		if (i < OVL_ADAPTOR_MERGE0) {
 			mtk_mdp_rdma_clk_disable(comp);
-			pm_runtime_put(comp);
 		} else if (i < OVL_ADAPTOR_ETHDR0) {
 			mtk_merge_clk_disable(comp);
 		} else {
 			mtk_ethdr_clk_disable(comp);
 		}
+	}
+
+	for (i = 0; i < OVL_ADAPTOR_MERGE0; i++) {
+		comp = ovl_adaptor->ovl_adaptor_comp[i];
+		pm_runtime_put(comp);
 	}
 }
 
