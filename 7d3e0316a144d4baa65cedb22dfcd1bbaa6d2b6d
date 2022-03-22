@@ -16,6 +16,24 @@
       "message": "Could you describe how to compile with this? e.g. emerge-xxxx chromeos-kernel-5_4",
       "revId": "7d3e0316a144d4baa65cedb22dfcd1bbaa6d2b6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ae4328c_5e3495e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1515574
+      },
+      "writtenOn": "2022-03-22T05:20:02Z",
+      "side": 1,
+      "message": "Thanks, I had modified the description.",
+      "parentUuid": "d4472ee3_94ac7e21",
+      "revId": "7d3e0316a144d4baa65cedb22dfcd1bbaa6d2b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
