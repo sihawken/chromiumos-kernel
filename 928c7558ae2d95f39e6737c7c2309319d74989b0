@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f0816ec_d269456c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2022-03-23T23:15:10Z",
+      "side": 1,
+      "message": "second run seems to be failing with bunch of Printer and Borealis tests (why?)\n\nhttps://ci.chromium.org/ui/p/chromeos/builders/test_runner/test_runner/b8818881517671359857/overview\n",
+      "revId": "928c7558ae2d95f39e6737c7c2309319d74989b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
