@@ -34,6 +34,24 @@
       "parentUuid": "b9c8ddbd_1a2b4bc2",
       "revId": "5c51a582d0264b8941b46727b229204d9734b294",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25e73ef4_506ffed9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-03-23T22:41:29Z",
+      "side": 1,
+      "message": "Yes, the Sean Paul bot is correct in that you need your sign off as well. Its very quick to add. git commit --amend -s\n\nAlso nit but there should be no space between the am from and the end of the patch",
+      "parentUuid": "126f0906_662a9bef",
+      "revId": "5c51a582d0264b8941b46727b229204d9734b294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
