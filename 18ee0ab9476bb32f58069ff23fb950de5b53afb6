@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bcad63e_966b9d07",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie-r0.dts",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-23T21:19:41Z",
+      "side": 1,
+      "message": "You want a carriage return here. So you _don\u0027t_ want the \"New newline at end of right file.\" message that you see below but you also don\u0027t want an extra blank like like you had with v6.",
+      "revId": "18ee0ab9476bb32f58069ff23fb950de5b53afb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f27d421_62b7916f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-23T21:19:41Z",
+      "side": 1,
+      "message": "Since this is a new board, should we just move to \"edp-panel\" as the compatible? Then if/when we decide that we need to second source we\u0027ll be ready.",
+      "range": {
+        "startLine": 123,
+        "startChar": 15,
+        "endLine": 123,
+        "endChar": 31
+      },
+      "revId": "18ee0ab9476bb32f58069ff23fb950de5b53afb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b41857f3_613b26cf",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-23T21:19:41Z",
+      "side": 1,
+      "message": "GPIO 12. Backlight enable, not panel enable.",
+      "range": {
+        "startLine": 225,
+        "startChar": 6,
+        "endLine": 225,
+        "endChar": 19
+      },
+      "revId": "18ee0ab9476bb32f58069ff23fb950de5b53afb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
