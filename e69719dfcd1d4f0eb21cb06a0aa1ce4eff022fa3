@@ -16,6 +16,23 @@
       "message": "I\u0027d like Micah to take a look",
       "revId": "e69719dfcd1d4f0eb21cb06a0aa1ce4eff022fa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6279a8eb_75d1c6ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2022-03-23T19:49:02Z",
+      "side": 1,
+      "message": "Could you explain why it\u0027s easy for the root port and DMA engine to coordinate with each other on native via device link and why this is difficult across the host\u003c-\u003eguest VM boundary? Is it impossible in the ManaTEE architecture? or just difficult?",
+      "revId": "e69719dfcd1d4f0eb21cb06a0aa1ce4eff022fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
