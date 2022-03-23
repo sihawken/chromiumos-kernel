@@ -715,6 +715,30 @@
       },
       "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b15320c_cce3f3dc",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1515574
+      },
+      "writtenOn": "2022-03-23T12:33:52Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "ed38b576_453bf84d",
+      "range": {
+        "startLine": 287,
+        "startChar": 6,
+        "endLine": 287,
+        "endChar": 21
+      },
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
