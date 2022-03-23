@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04b6c350_0bc1fcaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-03-23T10:42:03Z",
+      "side": 1,
+      "message": "hi Moudy, \n\nShould these fixes applied to your patch sent to the list?",
+      "revId": "4e2448e3623714eb5dfc5d3a778dc0c1bb424ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
