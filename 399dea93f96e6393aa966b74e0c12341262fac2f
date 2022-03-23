@@ -129,6 +129,23 @@
       "parentUuid": "9525c156_f1552a60",
       "revId": "399dea93f96e6393aa966b74e0c12341262fac2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f363e1c_1fee3e37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1329118
+      },
+      "writtenOn": "2022-03-23T01:07:54Z",
+      "side": 1,
+      "message": "Does this CL plan to merge into kernel 5.10? Since primus is using kernel 5.10 and elan trackpoint.",
+      "revId": "399dea93f96e6393aa966b74e0c12341262fac2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
