@@ -285,6 +285,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf4b55eb_b75b4d42",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie-r0.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1515574
+      },
+      "writtenOn": "2022-03-23T12:23:27Z",
+      "side": 1,
+      "message": "No resolved yet",
+      "parentUuid": "e10c3cb8_4755583f",
+      "range": {
+        "startLine": 16,
+        "startChar": 14,
+        "endLine": 16,
+        "endChar": 63
+      },
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1d7c3bd_2d55234f",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie-r0.dts",
         "patchSetId": 6
@@ -296,6 +320,24 @@
       "writtenOn": "2022-03-22T21:17:21Z",
       "side": 1,
       "message": "Is there an extra blank line at the end of this file? If so, remove.",
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34aee5db_147a4438",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie-r0.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1515574
+      },
+      "writtenOn": "2022-03-23T12:23:27Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "e1d7c3bd_2d55234f",
       "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
