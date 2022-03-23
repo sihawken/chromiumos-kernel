@@ -33,6 +33,24 @@
       "message": "Could you explain why it\u0027s easy for the root port and DMA engine to coordinate with each other on native via device link and why this is difficult across the host\u003c-\u003eguest VM boundary? Is it impossible in the ManaTEE architecture? or just difficult?",
       "revId": "e69719dfcd1d4f0eb21cb06a0aa1ce4eff022fa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28928544_103d7e8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340346
+      },
+      "writtenOn": "2022-03-23T23:33:04Z",
+      "side": 1,
+      "message": "On native, root port and TBT DMA engine are in one machine, but on ManaTEE, physical pcie root port are in host, while TBT DMA engine are passthrough into guest, devlink is a kernel component and could link them across host\u003c-\u003eguest,so virtual root port is supplied in CrOS and devlink could link virtual root port and TBT DMA engine in CrOS. \nUnder vfio pci framework, it is impossible to passthrough physical root port into vm.",
+      "parentUuid": "6279a8eb_75d1c6ab",
+      "revId": "e69719dfcd1d4f0eb21cb06a0aa1ce4eff022fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
