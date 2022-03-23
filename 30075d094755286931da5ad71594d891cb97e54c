@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fce2aae_d6d3e4c7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-03-23T07:32:38Z",
+      "side": 1,
+      "message": "This is really messy, as these components don\u0027t all exist on the same board. And the device node name should be \"codec\", so you end up redefining the same node.\n\nIf you want to share the definition between the difference revisions while keeping the number of files / combinations small, I suggest moving each part into a separate .dtsi file.\n\n`mt8192-asurada-rt5682.dtsi` for\n\n```\n\u0026i2c1 {\n        pinctrl-names \u003d \"default\";\n        pinctrl-0 \u003d \u003c\u0026i2c1_pins\u003e;\n\tstatus \u003d \"okay\";\n\tclock-frequency \u003d \u003c400000\u003e;\n\n        rt5682: codec@1a {\n                ....\n        };\n};\n```\nAnd one for `rt5682s` and another one for `rt1015_l` + `rt1015_r`.\n\nOr just copy the definitions into each `mt8192-asurada-audio-*.dtsi` to keep things simple, but keep them out of `mt8192-asurada.dtsi`.",
+      "revId": "30075d094755286931da5ad71594d891cb97e54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffc552d2_f7cab6e2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-03-23T07:32:38Z",
+      "side": 1,
+      "message": "This should live in the same file as the rt1015p nodes.",
+      "revId": "30075d094755286931da5ad71594d891cb97e54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
