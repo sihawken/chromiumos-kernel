@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3062f3e6_efc26807",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530347
+      },
+      "writtenOn": "2022-03-24T07:55:26Z",
+      "side": 1,
+      "message": "Hi Mars,\nCan you double confirm with this test command/CL?\n\nI can\u0027t find any Gelarshie related dtb after compiling kernel with `emerge-strongbad chromeos-kernel-5_4\", it only got `coachz` and `homestar`. \nAnd also, the full build log didn\u0027t exist any kind of `gelarshie` pattern.\n\nFrom part of build log:\n...\n  DTC     arch/arm64/boot/dts/qcom/sc7180-idp.dtb\n  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz-r0.dtb\n  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz-r0-lte.dtb\n  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz-r1.dtb\n  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz-r1-lte.dtb\n  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz-r3.dtb\n  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz-r3-lte.dtb\n  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar-r0.dtb\n  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar-r2.dtb\n  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar-r3.dtb\n  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar-r4.dtb\n  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-kingoftown-r0.dtb\n  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-kingoftown-r1.dtb\n  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r0.dtb\n  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r0-lte.dtb\n...\n",
+      "revId": "b231ae20b724b52831928828866eb24afee38730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a801acc0_5df9b16b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 14
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1530347
+      },
+      "writtenOn": "2022-03-24T07:55:26Z",
+      "side": 1,
+      "message": "Does Gelarshie using pm6150l?",
+      "revId": "b231ae20b724b52831928828866eb24afee38730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "799f2408_12fd295b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 14
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1530347
+      },
+      "writtenOn": "2022-03-24T07:55:26Z",
+      "side": 1,
+      "message": "Does Gelarshie using pm6150l?",
+      "revId": "b231ae20b724b52831928828866eb24afee38730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e15ca8d9_eef2acd8",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 14
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1530347
+      },
+      "writtenOn": "2022-03-24T07:55:26Z",
+      "side": 1,
+      "message": "EOL should be removed",
+      "revId": "b231ae20b724b52831928828866eb24afee38730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
