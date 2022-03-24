@@ -4,6 +4,8 @@
  * Author: James Liao <jamesjj.liao@mediatek.com>
  */
 
+#include <linux/clk.h>
+#include <linux/clk-provider.h>
 #include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/io.h>
@@ -120,6 +122,55 @@ struct mtk_mmsys {
 	struct cmdq_client_reg cmdq_base;
 	phys_addr_t addr;
 };
+
+static int mtk_mmsys_mt8195_get_match_data(const struct mtk_mmsys_driver_data** data,
+					   struct device *dev)
+{
+	int len, i;
+	struct clk *clk;
+	const char *clk_name;
+	const char * const clk_names[] = { "cfg_vpp0", "cfg_vpp1", "cfg_vdo0", "cfg_vdo1"};
+
+	clk = devm_clk_get(dev, NULL);
+	if (IS_ERR(clk)) {
+		dev_err(dev, "failed to get mmsys clk\n");
+		return PTR_ERR(clk);
+	}
+
+	clk_name = __clk_get_name(clk);
+	if (!clk_name) {
+		dev_info(dev, "failed to get mmsys clk name:%s\n");
+		return -EINVAL;
+	}
+
+	len = strlen(clk_name);
+
+	for (i = 0; i < ARRAY_SIZE(clk_names); i++) {
+		int min_len = (len < strlen(clk_names[i])) ? len : strlen(clk_names[i]);
+
+		if (strncmp(clk_name, clk_names[i], min_len) == 0)
+			break;
+	}
+
+	switch (i) {
+	case 0:
+		*data = &mt8195_vppsys0_driver_data;
+		break;
+	case 1:
+		*data = &mt8195_vppsys1_driver_data;
+		break;
+	case 2:
+		*data = &mt8195_vdosys0_driver_data;
+		break;
+	case 3:
+		*data = &mt8195_vdosys1_driver_data;
+		break;
+	default:
+		return -EINVAL;
+	}
+
+	return 0;
+}
 
 void mtk_mmsys_ddp_connect(struct device *dev,
 			   enum mtk_ddp_comp_id cur,
@@ -409,8 +460,8 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	mmsys->data = of_device_get_match_data(&pdev->dev);
-	if (!mmsys->data) {
+	mmsys->data = of_device_get_match_data(dev);
+	if (!mmsys->data && mtk_mmsys_mt8195_get_match_data(&mmsys->data, dev) < 0) {
 		dev_err(dev, "Couldn't get match driver data\n");
 		return -EINVAL;
 	}
@@ -494,22 +545,7 @@ static const struct of_device_id of_match_mtk_mmsys[] = {
 		.compatible = "mediatek,mt8192-mmsys",
 		.data = &mt8192_mmsys_driver_data,
 	},
-	{
-		.compatible = "mediatek,mt8195-vppsys0",
-		.data = &mt8195_vppsys0_driver_data,
-	},
-	{
-		.compatible = "mediatek,mt8195-vppsys1",
-		.data = &mt8195_vppsys1_driver_data,
-	},
-	{
-		.compatible = "mediatek,mt8195-vdosys0",
-		.data = &mt8195_vdosys0_driver_data,
-	},
-	{
-		.compatible = "mediatek,mt8195-vdosys1",
-		.data = &mt8195_vdosys1_driver_data,
-	},
+	{	.compatible = "mediatek,mt8195-mmsys" },
 	{
 		.compatible = "mediatek,mt8365-mmsys",
 		.data = &mt8365_mmsys_driver_data,

@@ -1789,10 +1789,11 @@
 		};
 
 		vppsys0: clock-controller@14000000 {
-			compatible = "mediatek,mt8195-vppsys0";
+			compatible = "mediatek,mt8195-mmsys";
 			reg = <0 0x14000000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce1 SUBSYS_1400XXXX 0 0x1000>;
 			#clock-cells = <1>;
+			clocks = <&topckgen CLK_TOP_CFG_VPP0>;
 		};
 
 		mdp3_rdma0: mdp_rdma0@14001000 {
@@ -2176,10 +2177,11 @@
 		};
 
 		vppsys1: clock-controller@14f00000 {
-			compatible = "mediatek,mt8195-vppsys1";
+			compatible = "mediatek,mt8195-mmsys";
 			reg = <0 0x14f00000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce1 SUBSYS_14f0XXXX 0 0x1000>;
 			#clock-cells = <1>;
+			clocks = <&topckgen CLK_TOP_CFG_VPP1>;
 		};
 
 		vpp1_mutex: vpp1_mutex@14f01000 {
@@ -3303,10 +3305,11 @@
 		};
 
 		vdosys0: clock-controller@1c01a000 {
-			compatible = "mediatek,mt8195-vdosys0";
+			compatible = "mediatek,mt8195-mmsys";
 			reg = <0 0x1c01a000 0 0x1000>;
 			mboxes = <&gce0 0 CMDQ_THR_PRIO_4>;
 			#clock-cells = <1>;
+			clocks = <&topckgen CLK_TOP_CFG_VDO0>;
 		};
 
 		smi_common_vdo: smi@1c01b000 {
@@ -3336,12 +3339,13 @@
 		};
 
 		vdosys1: clock-controller@1c100000 {
-			compatible = "mediatek,mt8195-vdosys1";
+			compatible = "mediatek,mt8195-mmsys";
 			reg = <0 0x1c100000 0 0x1000>;
 			mboxes = <&gce0 1 CMDQ_THR_PRIO_4>;
 			mediatek,gce-client-reg = <&gce0 SUBSYS_1c10XXXX 0x0000 0x1000>;
 			#clock-cells = <1>;
 			#reset-cells = <1>;
+			clocks = <&topckgen CLK_TOP_CFG_VDO1>;
 		};
 
 		mutex1: disp_mutex0@1c101000 {
