@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe6186b_331197b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-03-24T09:02:07Z",
+      "side": 1,
+      "message": "Hi Jingle, thank you for the patch.\nThis change seems to be a stripped change to what we discussed last time (that\u0027s what we needed).\nAs said on our meeting this proposal is introducing custom HID command which will likely not be accepted by upstream. The idea is clear. IMHO We need to discuss the solution which will be more likely accepted, like using existing HID commands (HID_POWER?).",
+      "revId": "3fe01bd18c12155c14bde53e9d4fd0c052be0317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
