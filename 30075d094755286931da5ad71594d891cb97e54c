@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7f87512_1a07f632",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2022-03-24T05:45:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3fce2aae_d6d3e4c7",
+      "revId": "30075d094755286931da5ad71594d891cb97e54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffc552d2_f7cab6e2",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-03-23T07:32:38Z",
       "side": 1,
       "message": "This should live in the same file as the rt1015p nodes.",
+      "revId": "30075d094755286931da5ad71594d891cb97e54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f504ce_4759bfbb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2022-03-24T05:45:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ffc552d2_f7cab6e2",
       "revId": "30075d094755286931da5ad71594d891cb97e54c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
