@@ -97,6 +97,7 @@ struct mtk_mmsys_config {
 };
 
 struct mtk_mmsys_driver_data {
+	const u32 io_start;
 	const char *clk_driver;
 	const struct mtk_mmsys_routes *routes;
 	const unsigned int num_routes;
@@ -109,6 +110,11 @@ struct mtk_mmsys_driver_data {
 	const unsigned int mdp_num_mmsys_configs;
 	bool vppsys;
 	bool has_gce_client_reg;
+};
+
+struct mtk_mmsys_match_data {
+	unsigned short num_drv_data;
+	const struct mtk_mmsys_driver_data *drv_data[];
 };
 
 /*
