@@ -272,6 +272,30 @@
       },
       "revId": "18ee0ab9476bb32f58069ff23fb950de5b53afb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "424c1d36_d380f262",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-24T14:59:55Z",
+      "side": 1,
+      "message": "\u003e Change to BL_EN is no effect\n\nI wasn\u0027t suggesting you change it. Please move it back to whatever is in schematic. I was merely pointing out that GPIO 12 was the _backlight_ enable, not the panel enable. Thus it shouldn\u0027t be listed as the panel enable.",
+      "parentUuid": "39c8dfa8_bc23be9a",
+      "range": {
+        "startLine": 225,
+        "startChar": 6,
+        "endLine": 225,
+        "endChar": 19
+      },
+      "revId": "18ee0ab9476bb32f58069ff23fb950de5b53afb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

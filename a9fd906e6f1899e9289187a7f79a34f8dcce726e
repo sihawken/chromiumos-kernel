@@ -757,6 +757,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f17b2f3_534256cf",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-24T14:59:55Z",
+      "side": 1,
+      "message": "\u003e 1. I remove the  /delete-property/ backlight;  \n\u003e 2. but then the _backlight_ will control GPIO 12, right? \u003d\u003e Yes\n\u003e 3. isn\u0027t it the backlight enable anyway \u003d\u003e there is no display backlight driver on Gelarshie so GPIO12 default is low.\n\nI\u0027m totally confused. I think this has the same display as coachz, is that right? ...and on coachz there are two signals that go to the eDP connector and are used by the panel: the backlight enable GPIO and the PWM. These two signals control the backlight that\u0027s on the panel, right? Has something changed in gelarshie?\n\nAssuming that coachz is the same as gelarshie in this respect, then we should have the same device tree bits. That means:\n* We use the \"pwm-backlight\" driver to control the backlight.\n* GPIO 12 is controlled by the pwm-backlight driver.\n\nIf gelarshie somehow has a different backlight solution compared to coachz then can you explain what\u0027s different?",
+      "parentUuid": "32b12176_0b57dc20",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 29
+      },
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5545bb01_b241f101",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
         "patchSetId": 6
