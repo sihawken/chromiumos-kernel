@@ -296,6 +296,30 @@
       },
       "revId": "18ee0ab9476bb32f58069ff23fb950de5b53afb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8e1fc2a_7ef6c6f7",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1515574
+      },
+      "writtenOn": "2022-03-24T15:17:11Z",
+      "side": 1,
+      "message": "Hi Douglas,\n\nThanks for your suggestions, let me change to AP_EDP_BKLTEN.",
+      "parentUuid": "424c1d36_d380f262",
+      "range": {
+        "startLine": 225,
+        "startChar": 6,
+        "endLine": 225,
+        "endChar": 19
+      },
+      "revId": "18ee0ab9476bb32f58069ff23fb950de5b53afb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
