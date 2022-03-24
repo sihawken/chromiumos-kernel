@@ -4,6 +4,8 @@
  * Author: James Liao <jamesjj.liao@mediatek.com>
  */
 
+#include <linux/clk.h>
+#include <linux/clk-provider.h>
 #include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/io.h>
@@ -74,12 +76,14 @@ static const struct mtk_mmsys_driver_data mt8192_mmsys_driver_data = {
 };
 
 static const struct mtk_mmsys_driver_data mt8195_vdosys0_driver_data = {
+	.clk_name = "cfg_vdo0",
 	.clk_driver = "clk-mt8195-vdo0",
 	.routes = mmsys_mt8195_routing_table,
 	.num_routes = ARRAY_SIZE(mmsys_mt8195_routing_table),
 };
 
 static const struct mtk_mmsys_driver_data mt8195_vdosys1_driver_data = {
+	.clk_name = "cfg_vdo1",
 	.clk_driver = "clk-mt8195-vdo1",
 	.routes = mmsys_mt8195_routing_table,
 	.num_routes = ARRAY_SIZE(mmsys_mt8195_routing_table),
@@ -97,6 +101,7 @@ static const struct mtk_mmsys_driver_data mt8365_mmsys_driver_data = {
 };
 
 static const struct mtk_mmsys_driver_data mt8195_vppsys0_driver_data = {
+	.clk_name = "cfg_vpp0",
 	.clk_driver = "clk-mt8195-vpp0",
 	.mdp_mmsys_configs = mmsys_mt8195_mdp_vppsys_config_table,
 	.mdp_num_mmsys_configs = ARRAY_SIZE(mmsys_mt8195_mdp_vppsys_config_table),
@@ -105,11 +110,17 @@ static const struct mtk_mmsys_driver_data mt8195_vppsys0_driver_data = {
 };
 
 static const struct mtk_mmsys_driver_data mt8195_vppsys1_driver_data = {
+	.clk_name = "cfg_vpp1",
 	.clk_driver = "clk-mt8195-vpp1",
 	.mdp_mmsys_configs = mmsys_mt8195_mdp_vppsys_config_table,
 	.mdp_num_mmsys_configs = ARRAY_SIZE(mmsys_mt8195_mdp_vppsys_config_table),
 	.vppsys = true,
 	.has_gce_client_reg = true,
+};
+
+static const struct of_device_id mtk_clk_platform_labels[] = {
+	{ .compatible = "mediatek,mt8195-mmsys",
+	  .data = (void *)"clk-mt8195"},
 };
 
 struct mtk_mmsys {
@@ -120,6 +131,47 @@ struct mtk_mmsys {
 	struct cmdq_client_reg cmdq_base;
 	phys_addr_t addr;
 };
+
+static int mtk_mmsys_get_match_data_by_clk_name(const struct mtk_mmsys_driver_data** data,
+						struct device *dev)
+{
+	int i;
+	struct clk *clk;
+	const char *clk_name;
+	const struct of_device_id *of_id = of_match_node(mtk_clk_platform_labels,
+							 dev->of_node);
+	const struct mtk_mmsys_driver_data *drvdata[] = {
+		&mt8195_vppsys0_driver_data,
+		&mt8195_vppsys1_driver_data,
+		&mt8195_vdosys0_driver_data,
+		&mt8195_vdosys1_driver_data,
+	};
+
+	if (!of_id || !of_id->data) {
+		dev_err(dev, "Can't find match clk platform labels\n");
+		return -EINVAL;
+	}
+
+	clk = devm_clk_get(dev, NULL);
+	if (IS_ERR(clk)) {
+		dev_err(dev, "failed to get mmsys clk\n");
+		return PTR_ERR(clk);
+	}
+	clk_name = __clk_get_name(clk);
+	if (!clk_name) {
+		dev_err(dev, "invalid mmsys clk name\n");
+		return -EINVAL;
+	}
+
+	for (i = 0; i < ARRAY_SIZE(drvdata); i++)
+		if (strncmp(drvdata[i]->clk_name, clk_name, strlen(clk_name)) == 0 &&
+		    strncmp(drvdata[i]->clk_driver, of_id->data, strlen(of_id->data)) == 0) {
+			*data = drvdata[i];
+			return 0;
+		}
+
+	return -EINVAL;
+}
 
 void mtk_mmsys_ddp_connect(struct device *dev,
 			   enum mtk_ddp_comp_id cur,
@@ -409,8 +461,8 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	mmsys->data = of_device_get_match_data(&pdev->dev);
-	if (!mmsys->data) {
+	mmsys->data = of_device_get_match_data(dev);
+	if (!mmsys->data && mtk_mmsys_get_match_data_by_clk_name(&mmsys->data, dev) < 0) {
 		dev_err(dev, "Couldn't get match driver data\n");
 		return -EINVAL;
 	}
@@ -494,22 +546,7 @@ static const struct of_device_id of_match_mtk_mmsys[] = {
 		.compatible = "mediatek,mt8192-mmsys",
 		.data = &mt8192_mmsys_driver_data,
 	},
-	{
-		.compatible = "mediatek,mt8195-vppsys0",
-		.data = &mt8195_vppsys0_driver_data,
-	},
-	{
-		.compatible = "mediatek,mt8195-vppsys1",
-		.data = &mt8195_vppsys1_driver_data,
-	},
-	{
-		.compatible = "mediatek,mt8195-vdosys0",
-		.data = &mt8195_vdosys0_driver_data,
-	},
-	{
-		.compatible = "mediatek,mt8195-vdosys1",
-		.data = &mt8195_vdosys1_driver_data,
-	},
+	{	.compatible = "mediatek,mt8195-mmsys" },
 	{
 		.compatible = "mediatek,mt8365-mmsys",
 		.data = &mt8365_mmsys_driver_data,

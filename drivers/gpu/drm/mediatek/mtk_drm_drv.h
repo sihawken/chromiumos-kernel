@@ -21,6 +21,8 @@ struct drm_property;
 struct regmap;
 
 struct mtk_mmsys_driver_data {
+	const char* clk_name;
+	const char* clk_platform;
 	const enum mtk_ddp_comp_id *main_path;
 	unsigned int main_len;
 	const enum mtk_ddp_comp_id *ext_path;
