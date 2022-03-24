@@ -733,6 +733,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32b12176_0b57dc20",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1515574
+      },
+      "writtenOn": "2022-03-24T13:43:44Z",
+      "side": 1,
+      "message": "If remove the \"/delete-property/ backlight;\" then display will black.",
+      "parentUuid": "9fc274a3_675537a4",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 29
+      },
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5545bb01_b241f101",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
         "patchSetId": 6
