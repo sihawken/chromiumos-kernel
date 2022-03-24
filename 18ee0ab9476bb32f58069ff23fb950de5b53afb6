@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "003e76ac_65ad4932",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1515574
+      },
+      "writtenOn": "2022-03-24T14:08:13Z",
+      "side": 1,
+      "message": "\"boe,nv110wtm-n61\" change to \"edp-panel\" no effect after verified.",
+      "parentUuid": "3b99f76b_57b6ec07",
+      "range": {
+        "startLine": 123,
+        "startChar": 15,
+        "endLine": 123,
+        "endChar": 31
+      },
+      "revId": "18ee0ab9476bb32f58069ff23fb950de5b53afb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b41857f3_613b26cf",
