@@ -51,6 +51,23 @@
       "parentUuid": "6279a8eb_75d1c6ab",
       "revId": "e69719dfcd1d4f0eb21cb06a0aa1ce4eff022fa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b6bdd58_5845b297",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340346
+      },
+      "writtenOn": "2022-03-24T00:01:43Z",
+      "side": 1,
+      "message": "Devlink is created at kernel tb_acpi_add_link() in drivers/thunderbolt/acpi.c, the acpi device node of pcie root port and xhci have \"usb4-host-interface\" property in dsdt or ssdt table.",
+      "revId": "e69719dfcd1d4f0eb21cb06a0aa1ce4eff022fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
