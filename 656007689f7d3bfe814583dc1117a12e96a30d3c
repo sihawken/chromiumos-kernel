@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "689b70a5_38addaca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2022-03-24T14:32:25Z",
+      "side": 1,
+      "message": "This series patch is same as upstream v7 version. We are waiting for the merger.\nhttps://patchwork.kernel.org/project/alsa-devel/cover/20220324064511.10665-1-jiaxin.yu@mediatek.com/",
+      "revId": "656007689f7d3bfe814583dc1117a12e96a30d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
