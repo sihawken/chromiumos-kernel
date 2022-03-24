@@ -34,6 +34,23 @@
       "parentUuid": "7f0816ec_d269456c",
       "revId": "928c7558ae2d95f39e6737c7c2309319d74989b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42cd560d_f9473ab0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2022-03-24T02:39:31Z",
+      "side": 1,
+      "message": "stopping CQ because we\u0027re waiting for revert",
+      "revId": "928c7558ae2d95f39e6737c7c2309319d74989b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
