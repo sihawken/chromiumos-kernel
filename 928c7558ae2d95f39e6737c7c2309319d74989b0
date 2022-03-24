@@ -16,6 +16,24 @@
       "message": "second run seems to be failing with bunch of Printer and Borealis tests (why?)\n\nhttps://ci.chromium.org/ui/p/chromeos/builders/test_runner/test_runner/b8818881517671359857/overview\n",
       "revId": "928c7558ae2d95f39e6737c7c2309319d74989b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3435abd8_785b4677",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2022-03-24T02:26:32Z",
+      "side": 1,
+      "message": "borealis tests are skipped, (why does it say UNEXPECTEDLY_SKIPPED?).\n\nprinter tests seem to be failing with timeout.\n\n```\nPrint job failed: autotestPrivate.removePrinter() failed: cdp.Runtime: Evaluate: context deadline exceeded: failed to run lp: context deadline exceeded\n```\n\nFrom looking at stainless dashboard it seems like about 1% of this test is failing. Not sure if there\u0027s a pattern.",
+      "parentUuid": "7f0816ec_d269456c",
+      "revId": "928c7558ae2d95f39e6737c7c2309319d74989b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
