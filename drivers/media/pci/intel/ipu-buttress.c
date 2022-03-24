@@ -805,6 +805,9 @@ int ipu_buttress_authenticate(struct ipu_device *isp)
 	 * Write address of FIT table to FW_SOURCE register
 	 * Let's use fw address. I.e. not using FIT table yet
 	 */
+	dev_info(&isp->pdev->dev,"pkg_dir_dma_addr = %x\n",
+		 isp->pkg_dir_dma_addr);
+
 	data = lower_32_bits(isp->pkg_dir_dma_addr);
 	writel(data, isp->base + BUTTRESS_REG_FW_SOURCE_BASE_LO);
 
