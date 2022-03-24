@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cedf0b6_68b45948",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-24T15:45:38Z",
+      "side": 1,
+      "message": "Almost right. ...the other thing we\u0027ll want done is to have this posted to the mailing lists and picked back FROMLIST. We\u0027re trying to do that sooner even for dts files to avoid the technical debt. That\u0027ll also help us in our uprev to 5.15.\n\nNOTE: In order to do this, you\u0027ll have to break into two patches: one that adds the upstream stuff and then a separate CHROMIUM one that adds non-upstream things. I\u0027d have to check, but in the very least I know that the \"camera.dtsi\" file that\u0027s included here isn\u0027t upstream.",
+      "revId": "bdb4d13e6d37b455422e5d485eb606d39f24aebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35118afe_5e260fdb",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie-r0.dts",
+        "patchSetId": 17
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-24T15:45:38Z",
+      "side": 1,
+      "message": "So this still needs to change to:\n\n```\ncompatible \u003d \"google,gelarshie\", \"qcom,sc7180\";\n```\n\nSince it\u0027s the only and default gelarshie you want it specified without any revision numbers.",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 79
+      },
+      "revId": "bdb4d13e6d37b455422e5d485eb606d39f24aebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e48afa0a_9b79aae2",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-24T15:45:38Z",
+      "side": 1,
+      "message": "One too many \"C\"s",
+      "range": {
+        "startLine": 225,
+        "startChar": 15,
+        "endLine": 225,
+        "endChar": 16
+      },
+      "revId": "bdb4d13e6d37b455422e5d485eb606d39f24aebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
