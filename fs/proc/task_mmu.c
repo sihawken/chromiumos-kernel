@@ -19,6 +19,7 @@
 #include <linux/shmem_fs.h>
 #include <linux/uaccess.h>
 #include <linux/pkeys.h>
+#include <linux/random.h>
 #include <linux/mm_inline.h>
 
 #include <asm/elf.h>
@@ -1860,7 +1861,9 @@ enum reclaim_type {
 };
 
 struct walk_data {
+	long nr_to_try;
 	enum reclaim_type type;
+	bool limited;
 };
 
 static int deactivate_pte_range(pmd_t *pmd, unsigned long addr,
@@ -1977,6 +1980,8 @@ static int reclaim_pte_range(pmd_t *pmd, unsigned long addr,
 
 	ptl = pmd_trans_huge_lock(pmd, vma);
 	if (ptl) {
+		if (data->limited && data->nr_to_try <= 0)
+			goto huge_unlock;
 		if (!pmd_present(*pmd))
 			goto huge_unlock;
 
@@ -2009,6 +2014,8 @@ static int reclaim_pte_range(pmd_t *pmd, unsigned long addr,
 		ClearPageReferenced(page);
 		test_and_clear_page_young(page);
 		list_add(&page->lru, &page_list);
+		if (data->limited)
+			data->nr_to_try -= hpage_nr_pages(page);
 huge_unlock:
 		spin_unlock(ptl);
 		reclaim_pages(&page_list);
@@ -2021,6 +2028,8 @@ huge_unlock:
 regular_page:
 	orig_pte = pte_offset_map_lock(vma->vm_mm, pmd, addr, &ptl);
 	for (pte = orig_pte; addr < end; pte++, addr += PAGE_SIZE) {
+		if (data->limited && data->nr_to_try <= 0)
+			break;
 		ptent = *pte;
 		if (!pte_present(ptent))
 			continue;
@@ -2070,6 +2079,8 @@ regular_page:
 		ptep_test_and_clear_young(vma, addr, pte);
 		ClearPageReferenced(page);
 		test_and_clear_page_young(page);
+		if (data->limited)
+			data->nr_to_try--;
 		if (isolated >= SWAP_CLUSTER_MAX) {
 			pte_unmap_unlock(orig_pte, ptl);
 			reclaim_pages(&page_list);
@@ -2092,9 +2103,11 @@ static ssize_t reclaim_write(struct file *file, const char __user *buf,
 	struct task_struct *task;
 	char buffer[PROC_NUMBUF];
 	struct mm_struct *mm;
-	struct vm_area_struct *vma;
+	struct vm_area_struct *start, *vma;
 	enum reclaim_type type;
-	char *type_buf;
+	long num;
+	bool limited;
+	char *tok, *type_buf;
 
 	memset(buffer, 0, sizeof(buffer));
 	if (count > sizeof(buffer) - 1)
@@ -2104,18 +2117,25 @@ static ssize_t reclaim_write(struct file *file, const char __user *buf,
 		return -EFAULT;
 
 	type_buf = strstrip(buffer);
-	if (!strcmp(type_buf, "file"))
+	tok = strsep(&type_buf, " ");
+	if (!strcmp(tok, "file"))
 		type = RECLAIM_FILE;
-	else if (!strcmp(type_buf, "anon"))
+	else if (!strcmp(tok, "anon"))
 		type = RECLAIM_ANON;
 #ifdef CONFIG_SHMEM
-	else if (!strcmp(type_buf, "shmem"))
+	else if (!strcmp(tok, "shmem"))
 		type = RECLAIM_SHMEM;
 #endif
-	else if (!strcmp(type_buf, "all"))
+	else if (!strcmp(tok, "all"))
 		type = RECLAIM_ALL;
 	else
 		return -EINVAL;
+
+	tok = strsep(&type_buf, " ");
+	limited = true;
+	num = 0;
+	if (!tok || kstrtol(tok, 10, &num) < 0)
+		limited = false;
 
 	task = get_proc_task(file->f_path.dentry->d_inode);
 	if (!task)
@@ -2129,10 +2149,31 @@ static ssize_t reclaim_write(struct file *file, const char __user *buf,
 
 		struct walk_data reclaim_data = {
 			.type = type,
+			.nr_to_try = num,
+			.limited = limited,
 		};
 
 		down_read(&mm->mmap_sem);
-		for (vma = mm->mmap; vma; vma = vma->vm_next) {
+
+		if (limited) {
+			unsigned int start_idx;
+
+			/*
+			 * Try to start at a random VMA to avoid always
+			 * reclaiming the same pages.
+			 */
+			start_idx = get_random_int() % mm->map_count;
+			for (start = mm->mmap; start_idx && start; start_idx--,
+			    start = start->vm_next);
+			BUG_ON(!start);
+		} else
+			start = mm->mmap;
+
+		/* Wrap around if we still need to try more pages */
+		for (vma = start; vma != start; vma = vma->vm_next ?
+		    vma->vm_next : mm->mmap) {
+			if (reclaim_data.limited && reclaim_data.nr_to_try <= 0)
+				break;
 			if (is_vm_hugetlb_page(vma))
 				continue;
 
