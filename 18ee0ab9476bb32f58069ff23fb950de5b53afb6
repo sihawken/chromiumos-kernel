@@ -224,6 +224,30 @@
       },
       "revId": "18ee0ab9476bb32f58069ff23fb950de5b53afb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39c8dfa8_bc23be9a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1515574
+      },
+      "writtenOn": "2022-03-24T13:47:04Z",
+      "side": 1,
+      "message": "Change to BL_EN is no effect",
+      "parentUuid": "acf8fb43_8593e376",
+      "range": {
+        "startLine": 225,
+        "startChar": 6,
+        "endLine": 225,
+        "endChar": 19
+      },
+      "revId": "18ee0ab9476bb32f58069ff23fb950de5b53afb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
