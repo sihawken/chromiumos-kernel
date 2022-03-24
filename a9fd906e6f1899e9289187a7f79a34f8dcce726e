@@ -331,6 +331,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "741d0960_18216681",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie-r0.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1515574
+      },
+      "writtenOn": "2022-03-24T07:43:51Z",
+      "side": 1,
+      "message": "System need to check rev id for choose dts file but rev value should 0 on proto. We will check it.",
+      "parentUuid": "65f832bc_60ae4308",
+      "range": {
+        "startLine": 16,
+        "startChar": 14,
+        "endLine": 16,
+        "endChar": 63
+      },
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1d7c3bd_2d55234f",
@@ -673,6 +697,30 @@
       "side": 1,
       "message": "Well definitely remove the `/delete-property/ backlight;`. ...but then the _backlight_ will control GPIO 12, right? ...and isn\u0027t it the backlight enable anyway?",
       "parentUuid": "a8d50f63_e631ccaf",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 29
+      },
+      "revId": "a9fd906e6f1899e9289187a7f79a34f8dcce726e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc274a3_675537a4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1515574
+      },
+      "writtenOn": "2022-03-24T07:43:51Z",
+      "side": 1,
+      "message": "1. I remove the `/delete-property/ backlight;` \n2. but then the _backlight_ will control GPIO 12, right? \u003d\u003e Yes\n3. isn\u0027t it the backlight enable anyway \u003d\u003e there is no display backlight driver on Gelarshie so GPIO12 default is low.",
+      "parentUuid": "7c4a3122_136a377b",
       "range": {
         "startLine": 127,
         "startChar": 0,

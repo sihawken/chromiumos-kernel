@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa60d50c_d861e943",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie-r0.dts",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1515574
+      },
+      "writtenOn": "2022-03-24T07:43:51Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "5bcad63e_966b9d07",
+      "revId": "18ee0ab9476bb32f58069ff23fb950de5b53afb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f27d421_62b7916f",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0c3f818_fd58ef80",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1515574
+      },
+      "writtenOn": "2022-03-24T07:43:51Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "9f27d421_62b7916f",
+      "range": {
+        "startLine": 123,
+        "startChar": 15,
+        "endLine": 123,
+        "endChar": 31
+      },
+      "revId": "18ee0ab9476bb32f58069ff23fb950de5b53afb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b41857f3_613b26cf",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-03-23T21:19:41Z",
       "side": 1,
       "message": "GPIO 12. Backlight enable, not panel enable.",
+      "range": {
+        "startLine": 225,
+        "startChar": 6,
+        "endLine": 225,
+        "endChar": 19
+      },
+      "revId": "18ee0ab9476bb32f58069ff23fb950de5b53afb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb486941_07951eb1",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1515574
+      },
+      "writtenOn": "2022-03-24T07:43:51Z",
+      "side": 1,
+      "message": "If AP_EDP_BKLTEN change to BL_EN then is GPIO_ACTIVE_HIGH still pull high or not?",
+      "parentUuid": "b41857f3_613b26cf",
       "range": {
         "startLine": 225,
         "startChar": 6,
