@@ -16,6 +16,24 @@
       "message": "this is always true, as this has been set just above at line 2330 to true.\nit his intentional?",
       "revId": "6b70632798ac6eb7eb1554bce4832a8c06a2279e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3fb32d2_56f9b181",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2332,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2022-03-25T10:17:02Z",
+      "side": 1,
+      "message": "Yes， if (train_info-\u003ecable_state_change)  can be removed.",
+      "parentUuid": "c687e599_b1e02f7a",
+      "revId": "6b70632798ac6eb7eb1554bce4832a8c06a2279e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
