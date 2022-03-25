@@ -117,6 +117,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed45a7e0_1eeb0b6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2022-03-25T16:21:04Z",
+      "side": 1,
+      "message": "I\u0027ll +2 for now assuming some of the comments will get addressed, hopefully we can continue comments on the CL as needed to fully understand the hack.",
+      "revId": "e69719dfcd1d4f0eb21cb06a0aa1ce4eff022fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "167107af_955a273c",
@@ -201,6 +218,30 @@
       "side": 1,
       "message": "the root port is always power up in this 15s. \nIn the PME handler, I call pm_runtime_get() which will power up pcie root port, and forbid it enter into power down again as I increase its reference count, timer handler runs 15s later, here I call pm_runtime_put() which decrease its reference count, then pcie root port restore to state like without this hack.   \nAt the beginning children devices aren\u0027t connected under pcie root port, pcie root port should be power down always. The root port will be power up during the whole hotplug process. Later child device is connected under pcie root port, once child device enter power down, pcie root port will enter into power down also.",
       "parentUuid": "d53cf9f2_083b2e5b",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 1
+      },
+      "revId": "e69719dfcd1d4f0eb21cb06a0aa1ce4eff022fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f53c7b9_1c49168a",
+        "filename": "drivers/pci/pcie/pme.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2022-03-25T16:21:04Z",
+      "side": 1,
+      "message": "ah ok, so if there is an active child device the virtual root port will stay powered on regardless of this hack? so what is the corner case this hack is targeting? a child device triggers a PME event while the system is suspended and then the child device goes back to sleep within \u003c15s, causing the root port to also sleep within \u003c15s?",
+      "parentUuid": "abf3a2b1_198ea1b7",
       "range": {
         "startLine": 58,
         "startChar": 0,
