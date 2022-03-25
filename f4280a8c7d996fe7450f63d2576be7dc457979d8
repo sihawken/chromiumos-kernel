@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3488dc0e_9b035163",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-25T20:11:39Z",
+      "side": 1,
+      "message": "What is a power consumption impact of the change? Did you verify it still meets chromeos requirements with the patch? Can you provide any links to numbers? Improving performance is good and well wanted for this module, at the same time there was quite some struggle IIRC to make it meet battery life targets.",
+      "revId": "f4280a8c7d996fe7450f63d2576be7dc457979d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
