@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f214c7dc_0c8d8390",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 21
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-03-25T19:28:17Z",
+      "side": 1,
+      "message": "This is an exact copy of the CoachZ configuration. Has this been really tested/tuned on Gelarshie hardware? If not let\u0027s add the thermal configuration later, it probably isn\u0027t critical at this point.",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 3
+      },
+      "revId": "114b3ad101df24597c045f1af125b899944eb1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e3a718_38a80aaf",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 21
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-03-25T19:28:17Z",
+      "side": 1,
+      "message": "there was discussion about using a thermistor that is connected to `pm6150l_adc`, but currently these entries aren\u0027t used. Let\u0027s add them later when it is clear that they are really needed and have a corresponding thermal zone entry.",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 2
+      },
+      "revId": "114b3ad101df24597c045f1af125b899944eb1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
