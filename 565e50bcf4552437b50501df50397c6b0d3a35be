@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "986e2833_0549c9d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-03-25T19:33:06Z",
+      "side": 1,
+      "message": "On future platforms I am going to start pushing back on this, now that we have the ability to change topology name as a module param we should investigate the ability to do this as a kernel boot param.",
+      "revId": "565e50bcf4552437b50501df50397c6b0d3a35be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
