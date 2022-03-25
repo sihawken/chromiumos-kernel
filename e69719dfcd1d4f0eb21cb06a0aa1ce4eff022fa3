@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "49ef36d4_f0c744d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2022-03-25T02:14:14Z",
+      "side": 1,
+      "message": "could you add \"HACK\" at the start of this line?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "e69719dfcd1d4f0eb21cb06a0aa1ce4eff022fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "adb8a9ed_d43d42b4",
@@ -66,6 +89,98 @@
       "writtenOn": "2022-03-24T00:01:43Z",
       "side": 1,
       "message": "Devlink is created at kernel tb_acpi_add_link() in drivers/thunderbolt/acpi.c, the acpi device node of pcie root port and xhci have \"usb4-host-interface\" property in dsdt or ssdt table.",
+      "revId": "e69719dfcd1d4f0eb21cb06a0aa1ce4eff022fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "167107af_955a273c",
+        "filename": "drivers/pci/pcie/pme.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2022-03-25T02:14:14Z",
+      "side": 1,
+      "message": "is this a callback that gets called automatically 15s after the mod_timer() function runs below?",
+      "range": {
+        "startLine": 53,
+        "startChar": 12,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "e69719dfcd1d4f0eb21cb06a0aa1ce4eff022fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d53cf9f2_083b2e5b",
+        "filename": "drivers/pci/pcie/pme.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2022-03-25T02:14:14Z",
+      "side": 1,
+      "message": "so the root port is always powered down 15s after the PME is injected into the guest? I guess root ports mostly stay powered down except for when doing brief things like routing hot plug interrupts?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 1
+      },
+      "revId": "e69719dfcd1d4f0eb21cb06a0aa1ce4eff022fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fed66db_f3c81c85",
+        "filename": "drivers/pci/pcie/pme.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2022-03-25T02:14:14Z",
+      "side": 1,
+      "message": "could you add a comment above to describe the purpose of start_timer",
+      "range": {
+        "startLine": 143,
+        "startChar": 76,
+        "endLine": 143,
+        "endChar": 87
+      },
+      "revId": "e69719dfcd1d4f0eb21cb06a0aa1ce4eff022fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c0f1d1b_589212f2",
+        "filename": "drivers/pci/pcie/pme.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2022-03-25T02:14:14Z",
+      "side": 1,
+      "message": "I guess if we have multiple PMEs within 15s then we will have multiple outstanding callbacks waiting to run 15s later and power down the root port?",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 13
+      },
       "revId": "e69719dfcd1d4f0eb21cb06a0aa1ce4eff022fa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
