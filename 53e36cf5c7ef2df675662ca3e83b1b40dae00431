@@ -70,6 +70,23 @@
       "parentUuid": "cffa6cb7_bf2556e0",
       "revId": "53e36cf5c7ef2df675662ca3e83b1b40dae00431",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a9bd47b_f2935bc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513487
+      },
+      "writtenOn": "2022-03-25T12:14:36Z",
+      "side": 1,
+      "message": "brya failures on dry run were unrelated. Going for CQ.",
+      "revId": "53e36cf5c7ef2df675662ca3e83b1b40dae00431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
