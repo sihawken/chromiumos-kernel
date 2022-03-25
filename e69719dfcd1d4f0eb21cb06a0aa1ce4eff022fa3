@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "32c54fa0_46231bdb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1340346
+      },
+      "writtenOn": "2022-03-25T03:00:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "49ef36d4_f0c744d5",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "e69719dfcd1d4f0eb21cb06a0aa1ce4eff022fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "adb8a9ed_d43d42b4",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -116,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe49a3a_b04c40ac",
+        "filename": "drivers/pci/pcie/pme.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1340346
+      },
+      "writtenOn": "2022-03-25T03:00:57Z",
+      "side": 1,
+      "message": "yes, it is timer handler.",
+      "parentUuid": "167107af_955a273c",
+      "range": {
+        "startLine": 53,
+        "startChar": 12,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "e69719dfcd1d4f0eb21cb06a0aa1ce4eff022fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d53cf9f2_083b2e5b",
@@ -129,6 +177,30 @@
       "writtenOn": "2022-03-25T02:14:14Z",
       "side": 1,
       "message": "so the root port is always powered down 15s after the PME is injected into the guest? I guess root ports mostly stay powered down except for when doing brief things like routing hot plug interrupts?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 1
+      },
+      "revId": "e69719dfcd1d4f0eb21cb06a0aa1ce4eff022fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abf3a2b1_198ea1b7",
+        "filename": "drivers/pci/pcie/pme.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1340346
+      },
+      "writtenOn": "2022-03-25T03:00:57Z",
+      "side": 1,
+      "message": "the root port is always power up in this 15s. \nIn the PME handler, I call pm_runtime_get() which will power up pcie root port, and forbid it enter into power down again as I increase its reference count, timer handler runs 15s later, here I call pm_runtime_put() which decrease its reference count, then pcie root port restore to state like without this hack.   \nAt the beginning children devices aren\u0027t connected under pcie root port, pcie root port should be power down always. The root port will be power up during the whole hotplug process. Later child device is connected under pcie root port, once child device enter power down, pcie root port will enter into power down also.",
+      "parentUuid": "d53cf9f2_083b2e5b",
       "range": {
         "startLine": 58,
         "startChar": 0,
@@ -162,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47fad4c_60105b39",
+        "filename": "drivers/pci/pcie/pme.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1340346
+      },
+      "writtenOn": "2022-03-25T03:00:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6fed66db_f3c81c85",
+      "range": {
+        "startLine": 143,
+        "startChar": 76,
+        "endLine": 143,
+        "endChar": 87
+      },
+      "revId": "e69719dfcd1d4f0eb21cb06a0aa1ce4eff022fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c0f1d1b_589212f2",
@@ -175,6 +271,30 @@
       "writtenOn": "2022-03-25T02:14:14Z",
       "side": 1,
       "message": "I guess if we have multiple PMEs within 15s then we will have multiple outstanding callbacks waiting to run 15s later and power down the root port?",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 13
+      },
+      "revId": "e69719dfcd1d4f0eb21cb06a0aa1ce4eff022fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7fc69ee_23a51f0b",
+        "filename": "drivers/pci/pcie/pme.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1340346
+      },
+      "writtenOn": "2022-03-25T03:00:57Z",
+      "side": 1,
+      "message": "As pcie root port is power up in this 15s, so no more PMEs could happen in this 15S. PME is wekeup event, it is enabled only when device enter power down. Once device exit from power down, PME is disabled.",
+      "parentUuid": "7c0f1d1b_589212f2",
       "range": {
         "startLine": 255,
         "startChar": 4,
