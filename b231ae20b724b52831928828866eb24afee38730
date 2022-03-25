@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6228c371_52078139",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 14
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1515574
+      },
+      "writtenOn": "2022-03-25T07:30:48Z",
+      "side": 1,
+      "message": "Hi Kenny,\n\nI add pm6150l and post issue number to commit message.",
+      "parentUuid": "287bccc2_74c91391",
+      "revId": "b231ae20b724b52831928828866eb24afee38730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "799f2408_12fd295b",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Yes, I will create the issue and upload other CLs for this feature.",
       "parentUuid": "799f2408_12fd295b",
+      "revId": "b231ae20b724b52831928828866eb24afee38730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad0c99d_5c071ad0",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 14
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1515574
+      },
+      "writtenOn": "2022-03-25T07:30:48Z",
+      "side": 1,
+      "message": "I add pm6150l and post issue number to commit message.",
+      "parentUuid": "b1fea0a0_0b501663",
       "revId": "b231ae20b724b52831928828866eb24afee38730",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
