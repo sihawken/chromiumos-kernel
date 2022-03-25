@@ -34,6 +34,24 @@
       "parentUuid": "f4d86586_15650951",
       "revId": "53e36cf5c7ef2df675662ca3e83b1b40dae00431",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cffa6cb7_bf2556e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-03-25T02:41:04Z",
+      "side": 1,
+      "message": "Bot couldn\u0027t review b/c the link wasn\u0027t a patchwork link, so it left without a review (leaving the old -1 in tact).",
+      "parentUuid": "448e8d88_9f83868f",
+      "revId": "53e36cf5c7ef2df675662ca3e83b1b40dae00431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
