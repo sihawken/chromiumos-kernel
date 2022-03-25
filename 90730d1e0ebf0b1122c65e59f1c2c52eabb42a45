@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e3710ae_2886770b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2022-03-25T19:34:03Z",
+      "side": 1,
+      "message": "what about 00:1c.0? isn\u0027t it just the TypeC PCIe root ports which are passed into the guest (and even in that case they still remain in the host, but are \u0027logically\u0027 given to the guest)? Does the line below prevent the main system root port from powering down? I\u0027ve still never gotten a good mental model of host bridge vs root port, so I might be mixing something up here :)\n\nReading (https://source.corp.google.com/chromeos_public/src/platform/initramfs/hypervisor/crosvm-direct.sh;rcl\u003dcb955a62fd6ae25e3777c9b1e0c199eba4970605;l\u003d14) I guess we are giving (virtual?) ownership of all root ports (including 1c.0) to the guest?",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 54
+      },
+      "revId": "90730d1e0ebf0b1122c65e59f1c2c52eabb42a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
