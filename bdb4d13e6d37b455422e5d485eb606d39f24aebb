@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40b27713_72712fd9",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie-r0.dts",
+        "patchSetId": 17
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1515574
+      },
+      "writtenOn": "2022-03-25T06:14:27Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "35118afe_5e260fdb",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 79
+      },
+      "revId": "bdb4d13e6d37b455422e5d485eb606d39f24aebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e48afa0a_9b79aae2",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-24T15:45:38Z",
       "side": 1,
       "message": "One too many \"C\"s",
+      "range": {
+        "startLine": 225,
+        "startChar": 15,
+        "endLine": 225,
+        "endChar": 16
+      },
+      "revId": "bdb4d13e6d37b455422e5d485eb606d39f24aebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe27c28_0db44b61",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1515574
+      },
+      "writtenOn": "2022-03-25T06:14:27Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "e48afa0a_9b79aae2",
       "range": {
         "startLine": 225,
         "startChar": 15,
