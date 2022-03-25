@@ -1604,6 +1604,8 @@
 				 <&topckgen CLK_TOP_TVDPLL_D8>,
 				 <&topckgen CLK_TOP_TVDPLL_D16>;
 			clock-names = "pixel", "engine", "pll", "tvdpll_d2", "tvdpll_d4", "tvdpll_d8", "tvdpll_d16";
+			assigned-clocks = <&topckgen CLK_TOP_DPI>;
+			assigned-clock-parents = <&topckgen CLK_TOP_TVDPLL_D2>;
 		};
 
 		ccorr0: ccorr@1400b000 {
