@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a6fb28_8eeb6e6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-25T21:42:16Z",
+      "side": 1,
+      "message": "I expect FIXUP to be used for fixes of things that we picked form upstream or lists. In this case, we didn\u0027t. Just use CHROMIUM ?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "37bfc4cb155fb8f6c21b2a503ad77c01788775e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
