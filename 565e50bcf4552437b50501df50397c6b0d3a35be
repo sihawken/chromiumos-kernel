@@ -16,6 +16,24 @@
       "message": "On future platforms I am going to start pushing back on this, now that we have the ability to change topology name as a module param we should investigate the ability to do this as a kernel boot param.",
       "revId": "565e50bcf4552437b50501df50397c6b0d3a35be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8eb111c_e8377b5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2022-03-26T01:38:23Z",
+      "side": 1,
+      "message": "Just curious the method you mean does it something like the fw_path in module_param?\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.10/sound/soc/sof/sof-pci-dev.c;l\u003d24 , https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.10/sound/soc/sof/sof-pci-dev.c;l\u003d187\n\nstatic char *fw_path;\nmodule_param(fw_path, charp, 0444);\nMODULE_PARM_DESC(fw_path, \"alternate path for SOF firmware.\");\n...\n...\nint sof_pci_probe(struct pci_dev *pci, const struct pci_device_id *pci_id)\n{\n...\n...\n\t/* alternate fw and tplg filenames ? */\n\tif (fw_path) {\n\t\tsof_pdata-\u003efw_filename_prefix \u003d fw_path;\n\n\t\tdev_dbg(dev,\n\t\t\t\"Module parameter used, changed fw path to %s\\n\",\n\t\t\tsof_pdata-\u003efw_filename_prefix);\n\n\t} else if (dmi_check_system(community_key_platforms)) {\n...",
+      "parentUuid": "986e2833_0549c9d1",
+      "revId": "565e50bcf4552437b50501df50397c6b0d3a35be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
