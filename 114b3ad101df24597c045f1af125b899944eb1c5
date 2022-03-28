@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d63e91e7_84704963",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 21
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1515574
+      },
+      "writtenOn": "2022-03-28T10:24:12Z",
+      "side": 1,
+      "message": "OK, let me remove this part.We will create thermal issue and CL after thermal team verified.",
+      "parentUuid": "f214c7dc_0c8d8390",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 3
+      },
+      "revId": "114b3ad101df24597c045f1af125b899944eb1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2e3a718_38a80aaf",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-25T19:28:17Z",
       "side": 1,
       "message": "there was discussion about using a thermistor that is connected to `pm6150l_adc`, but currently these entries aren\u0027t used. Let\u0027s add them later when it is clear that they are really needed and have a corresponding thermal zone entry.",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 2
+      },
+      "revId": "114b3ad101df24597c045f1af125b899944eb1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea8b55ee_c98764a0",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-gelarshie.dtsi",
+        "patchSetId": 21
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1515574
+      },
+      "writtenOn": "2022-03-28T10:24:12Z",
+      "side": 1,
+      "message": "OK, let me remove this part.",
+      "parentUuid": "f2e3a718_38a80aaf",
       "range": {
         "startLine": 145,
         "startChar": 0,
