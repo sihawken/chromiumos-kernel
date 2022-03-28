@@ -16,6 +16,121 @@
       "message": "Here is a partial implementation of the kernel hardening work, which I wanted to upload for review while I\u0027m OOO. The stack is a combination of Matthew Garrett\u0027s original secure hibernation series [1], plus the last 3 commits in the stack which are mine (though the TPM-backed keys CL is roughly equivalent to one of Matthew\u0027s patches).\n\nThere are three patches missing, which I\u0027d plan to get to when I get back. Roughly, they are:\n\nFirst and second, equivalents to patches 8 and 9 in Matthew\u0027s series, but applied on top of this work. Basically, wiring PCR23 into the sealing and unsealing of the generated kernel key. Matthew\u0027s work should apply in a pretty 1:1 fashion here.\n\nThird, a change which complements this top change, allowing usermode to push in encrypted data *before* giving the kernel its key material. These gyrations allow me to save encrypted data directly to its final page location during preloading, solving a \"double reservation\" problem I have where space for the resumed hibernation data ends being both reserved in the kernel, and taking up userspace memory, before the user has successfully authenticated. With this new last change in place, we can push encrypted user data in, and then the kernel can decrypt it in-place when the key is finally available. \n\n[1] https://patchwork.kernel.org/project/linux-pm/cover/20210220013255.1083202-1-matthewgarrett@google.com/\n\nFor more context into why this approach and the overall design need for this, see the hibernation \u0026 kernel hardening design doc:\n\nhttps://docs.google.com/document/d/1Ar00d2o5ZzGzLkHPX5Ip0JxA4HNPYxsxnpaMuoF5KrI/edit?resourcekey\u003d0-Fyc7g0kUdYAqjpG2yCSWbg#heading\u003dh.5irk4csrpu0y",
       "revId": "999f23d74ab736f80b780c08c06b5bcbc7070933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "443f3a73_ba360d95",
+        "filename": "include/uapi/linux/suspend_ioctls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T00:48:53Z",
+      "side": 1,
+      "message": "If you are using kernel keyring in the previous CL, wouldn\u0027t it make more sense to use them here too? That would alleviate the need to keep the key in userspace hiberman to allow cryptohome push it straight to kernel",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "999f23d74ab736f80b780c08c06b5bcbc7070933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25da4416_bd85bf1c",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T00:48:53Z",
+      "side": 1,
+      "message": "where this 32 comes from?",
+      "range": {
+        "startLine": 63,
+        "startChar": 41,
+        "endLine": 63,
+        "endChar": 43
+      },
+      "revId": "999f23d74ab736f80b780c08c06b5bcbc7070933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f70203e3_7dc92c80",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T00:48:53Z",
+      "side": 1,
+      "message": "just channelling myself from enc CL - make sure both you area types with different key are padded to a fixed size.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 2
+      },
+      "revId": "999f23d74ab736f80b780c08c06b5bcbc7070933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55cea3f9_eaf170fd",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T00:48:53Z",
+      "side": 1,
+      "message": "And if not? we are going to potentially go ravaging through user data with a wrong key?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 9
+      },
+      "revId": "999f23d74ab736f80b780c08c06b5bcbc7070933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e8e524_106b42ab",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T00:48:53Z",
+      "side": 1,
+      "message": "In general, this key switch is kinda out of place - that would be better driven by the snapshot layer. May whole this afair should be done a bit differently. Currently all of it is too tied to TPM, thus upstream will likely be very unhappy about it. Something more generic is necessary, e.g. generic encryption part + modifiable key generators.",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 0
+      },
+      "revId": "999f23d74ab736f80b780c08c06b5bcbc7070933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
