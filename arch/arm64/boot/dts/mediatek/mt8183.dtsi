@@ -839,6 +839,11 @@
 			#clock-cells = <1>;
 		};
 
+		fhctl@1000ce00 {
+			compatible = "mediatek,mt8183-fhctl";
+			reg = <0 0x1000ce00 0 0x1000>;
+		};
+
 		pwrap: pwrap@1000d000 {
 			compatible = "mediatek,mt8183-pwrap";
 			reg = <0 0x1000d000 0 0x1000>;
