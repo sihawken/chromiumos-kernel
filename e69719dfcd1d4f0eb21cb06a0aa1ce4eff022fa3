@@ -252,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2913bd1_c9a558ad",
+        "filename": "drivers/pci/pcie/pme.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1340346
+      },
+      "writtenOn": "2022-03-28T00:08:21Z",
+      "side": 1,
+      "message": "This is before child device found in CrOS. Please reference this slides: https://docs.google.com/presentation/d/14gqu_7C1sMmWu8eEhCPS1JAuW2IaHAGhNNwxxWXXInw/edit?usp\u003dsharing, this patch\u0027s purpose is stated in slide 6, 9 and 11,12",
+      "parentUuid": "7f53c7b9_1c49168a",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 1
+      },
+      "revId": "e69719dfcd1d4f0eb21cb06a0aa1ce4eff022fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fed66db_f3c81c85",
