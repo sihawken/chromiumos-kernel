@@ -386,6 +386,7 @@ static void int3400_notify(acpi_handle handle,
 
 	switch (event) {
 	case INT3400_THERMAL_TABLE_CHANGED:
+<<<<<<< HEAD   (57a04b Merge "CHROMIUM: Merge 'v5.4.187' into release-R96-14268.B-c)
 		therm_event = THERMAL_TABLE_CHANGED;
 		break;
 	case INT3400_KEEP_ALIVE:
@@ -394,6 +395,22 @@ static void int3400_notify(acpi_handle handle,
 	case INT3400_ODVP_CHANGED:
 		evaluate_odvp(priv);
 		therm_event = THERMAL_DEVICE_POWER_CAPABILITY_CHANGED;
+=======
+		thermal_prop[0] = kasprintf(GFP_KERNEL, "NAME=%s",
+				priv->thermal->type);
+		thermal_prop[1] = kasprintf(GFP_KERNEL, "TEMP=%d",
+				priv->thermal->temperature);
+		thermal_prop[2] = kasprintf(GFP_KERNEL, "TRIP=");
+		thermal_prop[3] = kasprintf(GFP_KERNEL, "EVENT=%d",
+				THERMAL_TABLE_CHANGED);
+		thermal_prop[4] = NULL;
+		kobject_uevent_env(&priv->thermal->device.kobj, KOBJ_CHANGE,
+				thermal_prop);
+		kfree(thermal_prop[0]);
+		kfree(thermal_prop[1]);
+		kfree(thermal_prop[2]);
+		kfree(thermal_prop[3]);
+>>>>>>> BRANCH (2845ff Linux 5.4.188)
 		break;
 	default:
 		/* Ignore unknown notification codes sent to INT3400 device */
