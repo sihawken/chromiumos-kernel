@@ -33,6 +33,24 @@
       "message": "Hi Hsin-Yi,\nThis patch is to fix the share memory alloc. changes that was imported at 8195, and actually involved the result of two changes : 3412570 and 3482962.\nBecause 8195 upstream was previously blocked by 8183, 3482962 can\u0027t be merged in fromlist mode currently.\nAs far as I know, 8195 upstream will be updated recently and this patch will be imported.\n",
       "revId": "4e2448e3623714eb5dfc5d3a778dc0c1bb424ec5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "437f1a74_427f5c8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-03-28T06:11:48Z",
+      "side": 1,
+      "message": "Noted. Thanks Moudy",
+      "parentUuid": "5a2693a9_867c2f1c",
+      "revId": "4e2448e3623714eb5dfc5d3a778dc0c1bb424ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
