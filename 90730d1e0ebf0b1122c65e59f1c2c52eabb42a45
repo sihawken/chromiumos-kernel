@@ -22,6 +22,30 @@
       },
       "revId": "90730d1e0ebf0b1122c65e59f1c2c52eabb42a45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25c093b2_00843887",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1340346
+      },
+      "writtenOn": "2022-03-28T08:50:57Z",
+      "side": 1,
+      "message": "yes, all the pcie root ports\u0027s power management are in guest. we don\u0027t distinguish TypeC root ports and 00:1c.0/7/1d.0",
+      "parentUuid": "2e3710ae_2886770b",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 54
+      },
+      "revId": "90730d1e0ebf0b1122c65e59f1c2c52eabb42a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
