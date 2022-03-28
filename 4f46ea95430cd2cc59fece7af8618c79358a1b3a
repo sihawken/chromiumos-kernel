@@ -16,6 +16,23 @@
       "message": "The fact that we\u0027re adding it to another board makes me question the assertion in \u003chttps://lore.kernel.org/r/1643573719-32095-2-git-send-email-quic_rajeevny@quicinc.com/\u003e that:\n\n```\nIn most cases, the default values of DSI PHY tuning registers should be\nsufficient as they are fully optimized.\n```\n\nIn any case, I\u0027ll assume you\u0027ve done all the reserach / testing to make sure this is good for you. Looks like the right way to specify it.\n\n+joebar since quackingstick isn\u0027t upstream yet but he\u0027s planning on helping with that.",
       "revId": "4f46ea95430cd2cc59fece7af8618c79358a1b3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf2a77b8_7c483f9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-28T16:06:34Z",
+      "side": 1,
+      "message": "Please set V+1 if you want this to go in.",
+      "revId": "4f46ea95430cd2cc59fece7af8618c79358a1b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
