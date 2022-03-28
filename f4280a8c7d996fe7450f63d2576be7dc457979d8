@@ -33,6 +33,24 @@
       "message": "The patch was refused by the maintainer: See https://patchwork.kernel.org/project/linux-mmc/patch/20210705090050.15077-1-reniuschengl@gmail.com/\n\nHis concern is there is a layer violation: looking in the low level driver that we have a pattern of 4K read IOs to stay or leave high power mode looks hacky.\n\nThe suggestion was to enter low power state when it is known there are not IO in progress.",
       "revId": "f4280a8c7d996fe7450f63d2576be7dc457979d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17f54412_3b4b9ff0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T21:16:21Z",
+      "side": 1,
+      "message": "NVM, patch is already in our 5.4",
+      "parentUuid": "3488dc0e_9b035163",
+      "revId": "f4280a8c7d996fe7450f63d2576be7dc457979d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
