@@ -33,6 +33,24 @@
       "message": "Please set V+1 if you want this to go in.",
       "revId": "4f46ea95430cd2cc59fece7af8618c79358a1b3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab47804e_2573affb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1539167
+      },
+      "writtenOn": "2022-03-29T00:39:52Z",
+      "side": 1,
+      "message": "Thanks for your reminder. We had verified this with hard-coded register value in driver earlier. But We want to make sure the change in devicetree is the same. Once we get the test result from LAB I will set V+1.\nBTW I\u0027ve checked that registers are changed as expected by \u0027busybox devmem\u0027.",
+      "parentUuid": "cf2a77b8_7c483f9f",
+      "revId": "4f46ea95430cd2cc59fece7af8618c79358a1b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
