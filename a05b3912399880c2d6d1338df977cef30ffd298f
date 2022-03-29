@@ -33,6 +33,24 @@
       "message": "let\u0027s revert both. we should add FROMLIST patches if they NACKed upstream",
       "revId": "a05b3912399880c2d6d1338df977cef30ffd298f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05430125_0735f974",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-03-29T22:12:42Z",
+      "side": 1,
+      "message": "Alex, I assume you meant that \"we should NOT add FROMLIST patches if they are Nack\u0027ed upstream\". \n\nGwendal, so how do you want to handle this? Perhaps we can discuss this in the email thread titled \"HP-Survivor (Anahera) for Hynix EMMC 64GB discussion\"?",
+      "parentUuid": "46ccd2f9_c68521e4",
+      "revId": "a05b3912399880c2d6d1338df977cef30ffd298f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
