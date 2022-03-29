@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d18b9630_8053d34b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-03-29T07:05:27Z",
+      "side": 1,
+      "message": "Use single FIXUP: and add \"(take 2)\" or similar at the end",
+      "revId": "2de4cf969f3437a17ebcbaf5f06580aa6ec3f670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e0f527d4_130524cd",
