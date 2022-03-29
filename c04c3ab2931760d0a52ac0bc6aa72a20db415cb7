@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca210ffc_d2bf04ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453317
+      },
+      "writtenOn": "2022-03-29T03:01:41Z",
+      "side": 1,
+      "message": "Squash into 3090389: TEST-ONLY: MT8195: camera sensor driver porting \nPlease abandon it.",
+      "revId": "c04c3ab2931760d0a52ac0bc6aa72a20db415cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
