@@ -34,6 +34,24 @@
       "parentUuid": "98342a4b_62008695",
       "revId": "0387716bacc1bedc3866000007cbbfe0280f9a89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26d018bc_5d5a47c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-29T17:13:40Z",
+      "side": 1,
+      "message": "\u003e Yes, could you help to Code-Review +2?\n\nNext step was _supposed_ to be to post to the upstream mailing lists, then pick back FROMLIST. \n\nhttps://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#how-do-i-send-a-patch-upstream\n\nWhile we were originally landing dts files CHROMIUM and upstreaming them later, that\u0027s really not scaling well because we can\u0027t keep up with all the new machines that are added.",
+      "parentUuid": "4381eda6_6d000143",
+      "revId": "0387716bacc1bedc3866000007cbbfe0280f9a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
