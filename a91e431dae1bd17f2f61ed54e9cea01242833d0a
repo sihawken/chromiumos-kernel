@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f5c0ae0_4e772b38",
+        "filename": "drivers/vfio/pci/vfio_pci_config.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2022-03-29T21:21:50Z",
+      "side": 1,
+      "message": "This is the offset for the \"BIST\" register, right? Can you add a comment saying that since the name doesn\u0027t match up",
+      "range": {
+        "startLine": 522,
+        "startChar": 39,
+        "endLine": 522,
+        "endChar": 58
+      },
+      "revId": "a91e431dae1bd17f2f61ed54e9cea01242833d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
