@@ -69,6 +69,24 @@
       "parentUuid": "46ccd2f9_c68521e4",
       "revId": "a05b3912399880c2d6d1338df977cef30ffd298f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73ffbf7e_3890c3dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2022-03-29T22:47:22Z",
+      "side": 1,
+      "message": "yes yes, we should NOT add FROMLIST patches if they are nacked.\n\nas I said - let\u0027s revert.",
+      "parentUuid": "57162c2a_983c5939",
+      "revId": "a05b3912399880c2d6d1338df977cef30ffd298f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
