@@ -16,6 +16,24 @@
       "message": "Why the location for v4.14 different from v4.19?\nLet\u0027s pick the same location for both.",
       "revId": "53504fcf3536f1a7fd2a4bbca813e72329e15024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea8be61_e236cb62",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-03-29T13:34:25Z",
+      "side": 1,
+      "message": "Done. Good catch! Thanks. Have picked up the same location.",
+      "parentUuid": "57246c22_b6f13008",
+      "revId": "53504fcf3536f1a7fd2a4bbca813e72329e15024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
