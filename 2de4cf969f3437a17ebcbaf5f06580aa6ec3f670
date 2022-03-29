@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0f527d4_130524cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-03-29T06:54:53Z",
+      "side": 1,
+      "message": "In a previous commit (bd790870df961f54aa56038955c57b796c8fac4b) of mine, I put #ifdef CONFIG_PM conditional around some extern functions to correct the no-previous-prototype error, but should have put the conditional around the static functions and variables too which are used by these extern functions. Now did that. Is the `FIXUP: FIXUP:` tag fine? or should it just be a `FIXUP:`?",
+      "revId": "2de4cf969f3437a17ebcbaf5f06580aa6ec3f670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
