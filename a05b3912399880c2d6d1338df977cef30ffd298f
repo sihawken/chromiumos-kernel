@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88ae9897_f22a2a88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-03-29T22:01:26Z",
+      "side": 1,
+      "message": "I should have marked my comment -1, will do next time: given this patch will never go upstream, we have just added some technical debt in the kernel Guenter mentions every month at the kernel meeting. [It should have not have been in 5.4 either].",
+      "revId": "a05b3912399880c2d6d1338df977cef30ffd298f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
