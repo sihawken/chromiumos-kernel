@@ -51,6 +51,24 @@
       "parentUuid": "46ccd2f9_c68521e4",
       "revId": "a05b3912399880c2d6d1338df977cef30ffd298f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57162c2a_983c5939",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-03-29T22:27:34Z",
+      "side": 1,
+      "message": "I\u0027d strongly argue that we should _not_ add FROMLIST patches if rejected upstream unless they are absolutely necessary. That is clearly not the case here. Unfortunately, we keep adding severe technical debt to our kernels. Worse, there is not even a note clarifying that this \"FROMLIST\" patch has been rejected upstream.\nThe maintainer suggested a different solution. There was some back and forth, but I did not get the impression that the solution suggested by the maintainer was ever seriously considered.\nIn this context ... why is this patch applied to stable releases ? Is it more critical than [often rejected] security patches ?",
+      "parentUuid": "46ccd2f9_c68521e4",
+      "revId": "a05b3912399880c2d6d1338df977cef30ffd298f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
