@@ -46,6 +46,30 @@
       },
       "revId": "a91e431dae1bd17f2f61ed54e9cea01242833d0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "231f646b_fb1c914b",
+        "filename": "drivers/vfio/pci/vfio_pci_config.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2022-03-29T22:50:35Z",
+      "side": 1,
+      "message": "What is the purpose of this vfio_basic_config_read stuff if it neither triggers PM op calls nor reads device PCI power state?",
+      "parentUuid": "23d283ea_bda93b6b",
+      "range": {
+        "startLine": 522,
+        "startChar": 39,
+        "endLine": 522,
+        "endChar": 58
+      },
+      "revId": "a91e431dae1bd17f2f61ed54e9cea01242833d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
