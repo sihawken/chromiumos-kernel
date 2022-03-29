@@ -22,6 +22,30 @@
       },
       "revId": "a91e431dae1bd17f2f61ed54e9cea01242833d0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d283ea_bda93b6b",
+        "filename": "drivers/vfio/pci/vfio_pci_config.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2022-03-29T22:44:53Z",
+      "side": 1,
+      "message": "Or is \"BIST\" only used by pci_pm_hyp_current_state() which comes in a later patch (3552660)?",
+      "parentUuid": "0f5c0ae0_4e772b38",
+      "range": {
+        "startLine": 522,
+        "startChar": 39,
+        "endLine": 522,
+        "endChar": 58
+      },
+      "revId": "a91e431dae1bd17f2f61ed54e9cea01242833d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
