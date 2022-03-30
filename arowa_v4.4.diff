@@ -1,0 +1,37 @@
+From 536c726ba290fcaa01997516c702905f556ca309 Mon Sep 17 00:00:00 2001
+From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Date: Thu, 10 Mar 2022 18:00:21 +0200
+Subject: CHROMIUM: iwl7000: mvm: Don't fail if PPAG isn't supported
+
+When we're copying the PPAG table into the cmd structure we're failing
+if the table doesn't exist in ACPI or is invalid, or if the FW doesn't
+support PPAG setting etc.
+
+This is wrong because those are valid scenarios.  Fix this by not
+failing in those cases.
+
+Change-Id: I6a9c65149c2c3c11337f3a802dff22f514a3a436
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Signed-off-by: Luca Coelho <luciano.coelho@intel.com>
+iwl7000-tree: bfd21f232687d9ec26c32de3cf554b3bf03cbdb3
+---
+ drivers/net/wireless/iwl7000/iwlwifi/mvm/fw.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/iwl7000/iwlwifi/mvm/fw.c b/drivers/net/wireless/iwl7000/iwlwifi/mvm/fw.c
+index 8fba40b809160..a9d93c63ee25f 100644
+--- a/drivers/net/wireless/iwl7000/iwlwifi/mvm/fw.c
++++ b/drivers/net/wireless/iwl7000/iwlwifi/mvm/fw.c
+@@ -1099,8 +1099,9 @@ int iwl_mvm_ppag_send_cmd(struct iwl_mvm *mvm)
+ 	int ret, cmd_size;
+ 
+ 	ret = iwl_read_ppag_table(&mvm->fwrt, &cmd, &cmd_size);
++	/* Not supporting PPAG table is a valid scenario */
+ 	if(ret < 0)
+-		return ret;
++		return 0;
+ 
+ 	IWL_DEBUG_RADIO(mvm, "Sending PER_PLATFORM_ANT_GAIN_CMD\n");
+ 	ret = iwl_mvm_send_cmd_pdu(mvm, WIDE_ID(PHY_OPS_GROUP,
+-- 
+cgit 1.2.3-1.el7
