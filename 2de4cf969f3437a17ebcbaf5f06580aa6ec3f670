@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d77d356c_3f53274e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-03-30T14:06:32Z",
+      "side": 1,
+      "message": "Updated the commit message.",
+      "parentUuid": "d18b9630_8053d34b",
+      "revId": "2de4cf969f3437a17ebcbaf5f06580aa6ec3f670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e0f527d4_130524cd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
