@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84bad410_58fe4708",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 93
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453317
+      },
+      "writtenOn": "2022-03-30T09:24:24Z",
+      "side": 1,
+      "message": "CAMSYS driver Build Pass and split the migration changes to another patch.",
+      "revId": "a1ee7a86b2866b65224ff90e89157f545d2ce76d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
