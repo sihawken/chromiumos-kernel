@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ae9f9d4_e0619b57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-03-30T14:52:24Z",
+      "side": 1,
+      "message": "Also add b:227399430 which was filed against this problem by syzcaller.",
+      "revId": "d734d39afd2a7f64318b4323ebedc67270578457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c83198b_cbbf6dcc",
         "filename": "drivers/bluetooth/btintel.c",
         "patchSetId": 2
