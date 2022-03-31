@@ -33,6 +33,24 @@
       "message": "%lu, not %zu. This is sizeof(), which returns unsigned long.",
       "revId": "d734d39afd2a7f64318b4323ebedc67270578457",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d6e6d0b_abf99c6c",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1429,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-03-31T14:19:52Z",
+      "side": 1,
+      "message": "%zu is for size_t which is the return type for sizeof(). Here size_t is equal to unsigned long.",
+      "parentUuid": "2c83198b_cbbf6dcc",
+      "revId": "d734d39afd2a7f64318b4323ebedc67270578457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
