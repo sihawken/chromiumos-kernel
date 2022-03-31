@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "98c5171c_bc38de1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1209154
+      },
+      "writtenOn": "2022-03-31T01:28:24Z",
+      "side": 1,
+      "message": "According to b/226215983 the suspend command has been sent from EC. This cherry-pick should be abandoned.",
+      "parentUuid": "b50c7806_f35d9a84",
+      "range": {
+        "startLine": 15,
+        "startChar": 31,
+        "endLine": 15,
+        "endChar": 39
+      },
+      "revId": "399dea93f96e6393aa966b74e0c12341262fac2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "53785dab_5ae66834",
