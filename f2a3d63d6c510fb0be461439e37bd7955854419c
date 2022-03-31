@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aecfe7f_a243f7de",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-03-31T12:34:30Z",
+      "side": 1,
+      "message": "note: should be info-\u003esram_reg !\u003d NULL;",
+      "range": {
+        "startLine": 371,
+        "startChar": 31,
+        "endLine": 371,
+        "endChar": 55
+      },
+      "revId": "f2a3d63d6c510fb0be461439e37bd7955854419c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
