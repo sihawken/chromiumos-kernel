@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2010f59_6ee11d8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 64
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-03-31T05:54:31Z",
+      "side": 1,
+      "message": "fromlist: https://lore.kernel.org/lkml/11e9d1dbd49a298116a50b8d94faeef5046c97d5.camel@mediatek.com/\n\nno need to refresh fromlist, let\u0027s just wait fromgit",
+      "revId": "3b7fdad0fb7e7663f7e33a9bc65420bc8598e7af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
