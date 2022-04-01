@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e560d7a_09a48604",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-04-01T16:48:48Z",
+      "side": 1,
+      "message": "https://lore.kernel.org/lkml/56c5870e-bc41-39be-6b53-785396d8812b@linaro.org/\n\nMaintainer suggested to use the original .txt since there\u0027s no compatible. So we can remove this CL, and add the cci example in original .txt",
+      "revId": "33eb077c4390f64a0acda0d6da392a43ab41d4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
