@@ -88,6 +88,24 @@
       "parentUuid": "e5ce670a_b8c6b42e",
       "revId": "9c6275c43932ad21aa29c2edf32815da2154e1a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee45f3b3_963df8d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-04-01T09:09:23Z",
+      "side": 1,
+      "message": "\u003e Doesn\u0027t it fix f072dc4ed86\n\n\nWell, I don\u0027t know if it Fixes actually anything. At this point I look at it merely as:\n```we don\u0027t need ghc there and we don\u0027t need to keep a bunch of pointers per-VCPU; a normal kvm guest write should suffice. AND MAYBE cached memslot is a problem, but I don\u0027t know```\n\nBut like I said in the bug (b/226225375) I\u0027m not stating that this solves the problem.",
+      "parentUuid": "e5ce670a_b8c6b42e",
+      "revId": "9c6275c43932ad21aa29c2edf32815da2154e1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
