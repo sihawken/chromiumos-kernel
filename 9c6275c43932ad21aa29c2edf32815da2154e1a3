@@ -34,6 +34,24 @@
       "parentUuid": "7e6bebf4_1fac238f",
       "revId": "9c6275c43932ad21aa29c2edf32815da2154e1a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd4b7550_11a394c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-04-01T09:04:35Z",
+      "side": 1,
+      "message": "Doesn\u0027t it fix f072dc4ed86 (\"BACKPORT: FROMLIST: kvm/x86: virtual suspend time injection: Implement host side\")?",
+      "parentUuid": "a2e2ac32_249c3fa3",
+      "revId": "9c6275c43932ad21aa29c2edf32815da2154e1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
