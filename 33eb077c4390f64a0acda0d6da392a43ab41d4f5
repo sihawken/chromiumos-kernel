@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "659b20d7_d86e3dc2",
+        "filename": "Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-01T17:52:33Z",
+      "side": 1,
+      "message": "software",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "33eb077c4390f64a0acda0d6da392a43ab41d4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e932de1_70562d2b",
         "filename": "Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek.yaml",
         "patchSetId": 7
