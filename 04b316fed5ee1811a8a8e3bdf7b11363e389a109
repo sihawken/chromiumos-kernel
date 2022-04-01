@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "721696ef_cc3c383b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2022-04-01T09:45:05Z",
+      "side": 1,
+      "message": "Thanks Sergey, I think your analysis is true and this change did not broke suspend time injection so looks good to me.",
+      "revId": "04b316fed5ee1811a8a8e3bdf7b11363e389a109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
