@@ -16,6 +16,98 @@
       "message": "https://lore.kernel.org/lkml/56c5870e-bc41-39be-6b53-785396d8812b@linaro.org/\n\nMaintainer suggested to use the original .txt since there\u0027s no compatible. So we can remove this CL, and add the cci example in original .txt",
       "revId": "33eb077c4390f64a0acda0d6da392a43ab41d4f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea9240f7_f15c95fc",
+        "filename": "Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-01T17:02:44Z",
+      "side": 1,
+      "message": "MediaTek",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "33eb077c4390f64a0acda0d6da392a43ab41d4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e932de1_70562d2b",
+        "filename": "Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-01T17:02:44Z",
+      "side": 1,
+      "message": "MediaTek",
+      "range": {
+        "startLine": 13,
+        "startChar": 14,
+        "endLine": 13,
+        "endChar": 23
+      },
+      "revId": "33eb077c4390f64a0acda0d6da392a43ab41d4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "232b6c74_553dcb87",
+        "filename": "Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-01T17:02:44Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 21,
+        "startChar": 14,
+        "endLine": 21,
+        "endChar": 30
+      },
+      "revId": "33eb077c4390f64a0acda0d6da392a43ab41d4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e41c99e4_b9fb1ee6",
+        "filename": "Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-01T17:02:44Z",
+      "side": 1,
+      "message": "A parent of \"cpu\" clock which is",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "33eb077c4390f64a0acda0d6da392a43ab41d4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
