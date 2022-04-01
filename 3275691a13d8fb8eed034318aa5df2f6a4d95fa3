@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32fc24be_42f184cd",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-04-01T08:36:35Z",
+      "side": 1,
+      "message": "instead of -1, can we give a meaningful ERRNO?",
+      "range": {
+        "startLine": 352,
+        "startChar": 4,
+        "endLine": 352,
+        "endChar": 13
+      },
+      "revId": "3275691a13d8fb8eed034318aa5df2f6a4d95fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
