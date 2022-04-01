@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2a9cd57_aa8ba738",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-04-01T08:27:08Z",
+      "side": 1,
+      "message": "Just wanted to say how much I loved the commit message.\n\nThanks Sergey :)",
+      "revId": "8a0fbd29063831e83d33e80d3abec973d43be87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
