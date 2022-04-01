@@ -22,6 +22,30 @@
       },
       "revId": "3275691a13d8fb8eed034318aa5df2f6a4d95fa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7053bbc8_2bdc1e7b",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-01T10:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32fc24be_42f184cd",
+      "range": {
+        "startLine": 352,
+        "startChar": 4,
+        "endLine": 352,
+        "endChar": 13
+      },
+      "revId": "3275691a13d8fb8eed034318aa5df2f6a4d95fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
