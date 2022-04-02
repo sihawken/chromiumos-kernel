@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2746c34a_7df6d503",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2022-04-02T00:44:16Z",
+      "side": 1,
+      "message": "Since we\u0027re no longer shipping any devices with rtw89 on v5.4, could we maybe just remove everything from 5.4 instead of continuing to port fixes over?",
+      "revId": "f3ed1f47f45fc2c1879b4dde0d88c9a7549282d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
