@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6e14e50_11b0a162",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-04-05T16:33:20Z",
+      "side": 1,
+      "message": "FYI CONFIG_PINCTRL_SC7280_LPASS_LPI doesn\u0027t exist. dropping it here: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3570338/\n\nconsider running \u0027chromeos/scripts/kernelconfig olddefconfig\u0027 or \u0027chromeos/scripts/kernelconfig checkconfig\u0027 next time",
+      "revId": "e3a2a0b2fdcef422b5cbcfcedba89ec60d090dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
