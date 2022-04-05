@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b1c1e45_be4e5e38",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 9576,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-04-05T01:16:05Z",
+      "side": 1,
+      "message": "I wonder if it would make sense to do this and the interrupt only on one VCPU.",
+      "revId": "4256345865966ca62830b7c09f1da66232f5d134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
