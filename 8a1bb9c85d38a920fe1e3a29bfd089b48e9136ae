@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c040d336_ee7e3a6b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-06T06:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3e2bbb2_38df6376",
+      "revId": "8a1bb9c85d38a920fe1e3a29bfd089b48e9136ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3799b8a6_7defb8e4",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-04-01T17:21:56Z",
       "side": 1,
       "message": "avoid race condition for regulators between notify and policy",
+      "range": {
+        "startLine": 44,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 65
+      },
+      "revId": "8a1bb9c85d38a920fe1e3a29bfd089b48e9136ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e35df628_df0e9446",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-06T06:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3799b8a6_7defb8e4",
       "range": {
         "startLine": 44,
         "startChar": 27,
