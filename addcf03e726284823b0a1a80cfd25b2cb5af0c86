@@ -34,6 +34,29 @@
       "parentUuid": "92deebbb_88c5db68",
       "revId": "addcf03e726284823b0a1a80cfd25b2cb5af0c86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44cf40cc_8acfdfaf",
+        "filename": "drivers/misc/mei/hdcp/mei_hdcp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-04-06T19:31:00Z",
+      "side": 1,
+      "message": "Why not just check dev-\u003edriver-\u003ename !\u003d NULL ?\n\nWhat if the sent device is *not* PCI and doesn\u0027t have a driver name bound to it?\n\nI just did a quick grep of the word \"PCI\" and I don\u0027t see any reference to it in this file..",
+      "range": {
+        "startLine": 788,
+        "startChar": 6,
+        "endLine": 788,
+        "endChar": 24
+      },
+      "revId": "addcf03e726284823b0a1a80cfd25b2cb5af0c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
