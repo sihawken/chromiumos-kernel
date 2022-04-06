@@ -34,6 +34,23 @@
       "parentUuid": "56d2d436_1f194d8c",
       "revId": "b42a5ae60580c23e82bb6d4425d61aff1467a82b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff0a7d29_0dba71d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2022-04-06T22:25:43Z",
+      "side": 1,
+      "message": "Hi Curtis, Could you please +2 again to trigger a merge?",
+      "revId": "b42a5ae60580c23e82bb6d4425d61aff1467a82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
