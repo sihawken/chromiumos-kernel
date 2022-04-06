@@ -16,6 +16,24 @@
       "message": "Hey Benson, quick question on PCI device and driver.",
       "revId": "addcf03e726284823b0a1a80cfd25b2cb5af0c86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "400f10cc_3e46c873",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525977
+      },
+      "writtenOn": "2022-04-06T19:10:48Z",
+      "side": 1,
+      "message": "Would the commit message I wrote make sense? I am not sure if I can go from \"component may not have a driver bound\" to \"we need to check if it is PCI device\".",
+      "parentUuid": "92deebbb_88c5db68",
+      "revId": "addcf03e726284823b0a1a80cfd25b2cb5af0c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
