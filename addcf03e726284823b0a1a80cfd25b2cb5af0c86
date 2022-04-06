@@ -57,6 +57,30 @@
       },
       "revId": "addcf03e726284823b0a1a80cfd25b2cb5af0c86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1825f3b4_12a5fe73",
+        "filename": "drivers/misc/mei/hdcp/mei_hdcp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1525977
+      },
+      "writtenOn": "2022-04-06T23:09:25Z",
+      "side": 1,
+      "message": "Hey Prashant,\n\nThe main reason I am not adding a NULL check on `dev-\u003edriver` is because Greg thinks string compare of the driver name to \"i915\" needs to be refactored.\n\nHere are the conversations regarding adding a NULL check:\nhttps://lore.kernel.org/all/20220330211913.2068108-1-wonchung@google.com/\nhttps://lore.kernel.org/all/20220331084918.2592699-1-wonchung@google.com/\n\nI added a check for PCI device since this callback seems to expect PCI device for the component being matched. Also, sound/hda has a similar check in its component_match callback for i915 driver.\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/sound/hda/hdac_i915.c#n105\n\nI think my commit message is quite confusing since I am concluding that \"we need to check if it is a PCI device\" because \"component may not have a driver bound\". It can also cause a NULL pointer dereference again if the component device is a PCI device without a driver bound. One quick question: can there be a PCI device without a driver bound?\n\nThanks,\nWon",
+      "parentUuid": "44cf40cc_8acfdfaf",
+      "range": {
+        "startLine": 788,
+        "startChar": 6,
+        "endLine": 788,
+        "endChar": 24
+      },
+      "revId": "addcf03e726284823b0a1a80cfd25b2cb5af0c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
