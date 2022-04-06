@@ -384,11 +384,13 @@ void iwl_dbg_tlv_del_timers(struct iwl_trans *trans)
 	struct list_head *timer_list = &trans->dbg.periodic_trig_list;
 	struct iwl_dbg_tlv_timer_node *node, *tmp;
 
+	mutex_lock(&trans->dbg.periodic_trig_mutex);
 	list_for_each_entry_safe(node, tmp, timer_list, list) {
-		del_timer(&node->timer);
+		del_timer_sync(&node->timer);
 		list_del(&node->list);
 		kfree(node);
 	}
+	mutex_unlock(&trans->dbg.periodic_trig_mutex);
 }
 IWL_EXPORT_SYMBOL(iwl_dbg_tlv_del_timers);
 
@@ -528,6 +530,7 @@ void iwl_dbg_tlv_init(struct iwl_trans *trans)
 
 	INIT_LIST_HEAD(&trans->dbg.debug_info_tlv_list);
 	INIT_LIST_HEAD(&trans->dbg.periodic_trig_list);
+	mutex_init(&trans->dbg.periodic_trig_mutex);
 
 	for (i = 0; i < ARRAY_SIZE(trans->dbg.time_point); i++) {
 		struct iwl_dbg_tlv_time_point_data *tp =
@@ -1004,6 +1007,7 @@ static void iwl_dbg_tlv_set_periodic_trigs(struct iwl_fw_runtime *fwrt)
 		timer_setup(&timer_node->timer,
 			    iwl_dbg_tlv_periodic_trig_handler, 0);
 
+		mutex_lock(&fwrt->trans->dbg.periodic_trig_mutex);
 		list_add_tail(&timer_node->list,
 			      &fwrt->trans->dbg.periodic_trig_list);
 
@@ -1011,6 +1015,7 @@ static void iwl_dbg_tlv_set_periodic_trigs(struct iwl_fw_runtime *fwrt)
 
 		mod_timer(&timer_node->timer,
 			  jiffies + msecs_to_jiffies(collect_interval));
+		mutex_unlock(&fwrt->trans->dbg.periodic_trig_mutex);
 	}
 }
 

@@ -790,6 +790,7 @@ struct iwl_imr_data {
  * @debug_info_tlv_list: list of debug info TLVs
  * @time_point: array of debug time points
  * @periodic_trig_list: periodic triggers list
+ * @periodic_trig_mutex: mutex to protect periodic_trig_list
  * @domains_bitmap: bitmap of active domains other than &IWL_FW_INI_DOMAIN_ALWAYS_ON
  * @ucode_preset: preset based on ucode
  */
@@ -824,6 +825,7 @@ struct iwl_trans_debug {
 	struct iwl_dbg_tlv_time_point_data
 		time_point[IWL_FW_INI_TIME_POINT_NUM];
 	struct list_head periodic_trig_list;
+	struct mutex periodic_trig_mutex;
 
 	u32 domains_bitmap;
 	u32 ucode_preset;
