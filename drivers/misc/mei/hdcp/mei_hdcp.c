@@ -21,6 +21,7 @@
 #include <linux/uuid.h>
 #include <linux/mei_cl_bus.h>
 #include <linux/component.h>
+#include <linux/pci.h>
 #include <drm/drm_connector.h>
 #include <drm/i915_component.h>
 #include <drm/i915_mei_hdcp_interface.h>
@@ -784,7 +785,8 @@ static int mei_hdcp_component_match(struct device *dev, int subcomponent,
 {
 	struct device *base = data;
 
-	if (strcmp(dev->driver->name, "i915") ||
+	if (!dev_is_pci(dev) ||
+	    strcmp(dev->driver->name, "i915") ||
 	    subcomponent != I915_COMPONENT_HDCP)
 		return 0;
 
