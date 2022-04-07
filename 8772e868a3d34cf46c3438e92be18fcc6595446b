@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01f974eb_681b0441",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T10:51:45Z",
+      "side": 1,
+      "message": "Is this patch upstreamed?",
+      "revId": "8772e868a3d34cf46c3438e92be18fcc6595446b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
