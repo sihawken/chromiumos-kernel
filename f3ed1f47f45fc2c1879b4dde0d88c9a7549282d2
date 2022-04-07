@@ -16,6 +16,24 @@
       "message": "Since we\u0027re no longer shipping any devices with rtw89 on v5.4, could we maybe just remove everything from 5.4 instead of continuing to port fixes over?",
       "revId": "f3ed1f47f45fc2c1879b4dde0d88c9a7549282d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f86a1e2_2afdf334",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1428217
+      },
+      "writtenOn": "2022-04-07T02:59:13Z",
+      "side": 1,
+      "message": "Did you mean a CL to remove entire driver from v5.4 ?\nIf so, how do you expect this patchset to go ?\nAfter it is merged, then I upload another CL to remove all.\nOr, I abandon it ahead.",
+      "parentUuid": "2746c34a_7df6d503",
+      "revId": "f3ed1f47f45fc2c1879b4dde0d88c9a7549282d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
