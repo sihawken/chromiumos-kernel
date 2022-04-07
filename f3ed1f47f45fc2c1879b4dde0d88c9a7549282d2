@@ -34,6 +34,24 @@
       "parentUuid": "2746c34a_7df6d503",
       "revId": "f3ed1f47f45fc2c1879b4dde0d88c9a7549282d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbfb5558_6deeb488",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2022-04-07T04:40:08Z",
+      "side": 1,
+      "message": "Could you abandon these changes and then remove the driver?",
+      "parentUuid": "3f86a1e2_2afdf334",
+      "revId": "f3ed1f47f45fc2c1879b4dde0d88c9a7549282d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
