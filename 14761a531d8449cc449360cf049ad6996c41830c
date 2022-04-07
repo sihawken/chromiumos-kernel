@@ -16,6 +16,24 @@
       "message": "No need to lock here - we are fetching a scalar.",
       "revId": "14761a531d8449cc449360cf049ad6996c41830c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87810de9_94b06ad1",
+        "filename": "drivers/vfio/pci/vfio_pci_config.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-04-07T08:09:44Z",
+      "side": 1,
+      "message": "The lock here is mainly to prevent getting its power state if a device is in the middle of a PM op. PM operations always acquire the device lock first.\nI can add a comment here if that helps make it clearer.",
+      "parentUuid": "14c4f6a3_414b108b",
+      "revId": "14761a531d8449cc449360cf049ad6996c41830c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
