@@ -34,6 +34,24 @@
       "parentUuid": "14c4f6a3_414b108b",
       "revId": "14761a531d8449cc449360cf049ad6996c41830c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4de0f8fc_21539049",
+        "filename": "drivers/vfio/pci/vfio_pci_config.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-07T16:49:36Z",
+      "side": 1,
+      "message": "How does this help? The state value will be obsolete the moment you release the lock.",
+      "parentUuid": "87810de9_94b06ad1",
+      "revId": "14761a531d8449cc449360cf049ad6996c41830c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
