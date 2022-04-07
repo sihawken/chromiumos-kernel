@@ -461,6 +461,8 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 	status = "okay";
+	clock-frequency = <400000>;
+	i2c-scl-internal-delay-ns = <8000>;
 };
 
 &i2c2 {
@@ -469,6 +471,8 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 	status = "okay";
+	clock-frequency = <400000>;
+	i2c-scl-internal-delay-ns = <10000>;
 };
 
 &i2c3 {
