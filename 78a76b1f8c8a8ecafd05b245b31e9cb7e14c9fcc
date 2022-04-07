@@ -34,6 +34,24 @@
       "parentUuid": "ced9a772_6257c51a",
       "revId": "78a76b1f8c8a8ecafd05b245b31e9cb7e14c9fcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b1a9572_d5c06725",
+        "filename": "drivers/pci/pci-sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-07T20:21:56Z",
+      "side": 1,
+      "message": "As I mentioned in another CL, the value fetched becomes stable/obsolete as soon as you release the lock, so there is no point in locking it in the first place given that reads of scalar values of native size are consistent.",
+      "parentUuid": "095d594c_81dea838",
+      "revId": "78a76b1f8c8a8ecafd05b245b31e9cb7e14c9fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
