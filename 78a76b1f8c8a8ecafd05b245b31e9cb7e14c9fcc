@@ -16,6 +16,24 @@
       "message": "There is no need to lock to fetch a scalar.",
       "revId": "78a76b1f8c8a8ecafd05b245b31e9cb7e14c9fcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "095d594c_81dea838",
+        "filename": "drivers/pci/pci-sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-04-07T08:11:44Z",
+      "side": 1,
+      "message": "This is to prevent getting a power state when the device is undergoing a PM op: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3552658/comments/14c4f6a3_414b108b\nI can add a comment here if it helps.",
+      "parentUuid": "ced9a772_6257c51a",
+      "revId": "78a76b1f8c8a8ecafd05b245b31e9cb7e14c9fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
