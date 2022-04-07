@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14c4f6a3_414b108b",
+        "filename": "drivers/vfio/pci/vfio_pci_config.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-07T01:21:57Z",
+      "side": 1,
+      "message": "No need to lock here - we are fetching a scalar.",
+      "revId": "14761a531d8449cc449360cf049ad6996c41830c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
