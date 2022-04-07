@@ -16,6 +16,24 @@
       "message": "please run ./chromeos/scripts/kernelconfig olddefconfig\n\nDo you think this should be added into chromiumos-arm64.flavour.config?",
       "revId": "e54321612013e4910df06ee3253b1e6d024625b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "657496db_a8cad944",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-04-07T03:44:17Z",
+      "side": 1,
+      "message": "`chromiumos-arm64.flavour.config` already contains `CONFIG_MWIFIEX_SDIO`.",
+      "parentUuid": "5ec734b7_73e64d24",
+      "revId": "e54321612013e4910df06ee3253b1e6d024625b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
