@@ -1,0 +1,279 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87b91430_301741ad",
+        "filename": "Documentation/devicetree/bindings/devfreq/mtk-cci.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:17:13Z",
+      "side": 1,
+      "message": "MediaTek",
+      "revId": "e2c9b2b07390d428ad6ed0b9d4451d0f34e56e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95889abc_6b3340b3",
+        "filename": "Documentation/devicetree/bindings/devfreq/mtk-cci.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:17:13Z",
+      "side": 1,
+      "message": "to scale",
+      "range": {
+        "startLine": 13,
+        "startChar": 68,
+        "endLine": 13,
+        "endChar": 79
+      },
+      "revId": "e2c9b2b07390d428ad6ed0b9d4451d0f34e56e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58dce43a_8270ad1b",
+        "filename": "Documentation/devicetree/bindings/devfreq/mtk-cci.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:17:13Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "e2c9b2b07390d428ad6ed0b9d4451d0f34e56e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e00ceb59_a0137c67",
+        "filename": "Documentation/devicetree/bindings/devfreq/mtk-cci.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:17:13Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 13,
+        "startChar": 43,
+        "endLine": 13,
+        "endChar": 44
+      },
+      "revId": "e2c9b2b07390d428ad6ed0b9d4451d0f34e56e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4469cb17_6a273a69",
+        "filename": "Documentation/devicetree/bindings/devfreq/mtk-cci.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:17:13Z",
+      "side": 1,
+      "message": "Cache Coherent Interconnect (CCI)",
+      "range": {
+        "startLine": 13,
+        "startChar": 11,
+        "endLine": 13,
+        "endChar": 39
+      },
+      "revId": "e2c9b2b07390d428ad6ed0b9d4451d0f34e56e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74acfa1a_7a60439e",
+        "filename": "Documentation/devicetree/bindings/devfreq/mtk-cci.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:17:13Z",
+      "side": 1,
+      "message": "the clock frequency",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "e2c9b2b07390d428ad6ed0b9d4451d0f34e56e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1de92810_1c3e7345",
+        "filename": "Documentation/devicetree/bindings/devfreq/mtk-cci.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:17:13Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "e2c9b2b07390d428ad6ed0b9d4451d0f34e56e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a16938c8_4e8e3f04",
+        "filename": "Documentation/devicetree/bindings/devfreq/mtk-cci.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:17:13Z",
+      "side": 1,
+      "message": "the voltage",
+      "revId": "e2c9b2b07390d428ad6ed0b9d4451d0f34e56e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c8270cf_7e544db0",
+        "filename": "Documentation/devicetree/bindings/devfreq/mtk-cci.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:17:13Z",
+      "side": 1,
+      "message": "the same power supplies",
+      "range": {
+        "startLine": 14,
+        "startChar": 57,
+        "endLine": 14,
+        "endChar": 58
+      },
+      "revId": "e2c9b2b07390d428ad6ed0b9d4451d0f34e56e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "953b68a4_06b4d00f",
+        "filename": "Documentation/devicetree/bindings/devfreq/mtk-cci.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:17:13Z",
+      "side": 1,
+      "message": "The",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "e2c9b2b07390d428ad6ed0b9d4451d0f34e56e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d4ee8e7_70b54f4b",
+        "filename": "Documentation/devicetree/bindings/devfreq/mtk-cci.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:17:13Z",
+      "side": 1,
+      "message": "A parent of \"cpu\" clock which",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "e2c9b2b07390d428ad6ed0b9d4451d0f34e56e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca2465e3_ad7615fb",
+        "filename": "Documentation/devicetree/bindings/devfreq/mtk-cci.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:17:13Z",
+      "side": 1,
+      "message": "When it presents",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 27
+      },
+      "revId": "e2c9b2b07390d428ad6ed0b9d4451d0f34e56e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4988cbb6_c06b0af4",
+        "filename": "Documentation/devicetree/bindings/devfreq/mtk-cci.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:17:13Z",
+      "side": 1,
+      "message": "I think we can use 8183 for this example.\nThe clock series of 8186 is not accepted.\nIf you use 8186, there will be build error for binding.\nPlease check the MT8183.dtsi to rewrite this example",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 6
+      },
+      "revId": "e2c9b2b07390d428ad6ed0b9d4451d0f34e56e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
