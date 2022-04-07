@@ -81,6 +81,30 @@
       },
       "revId": "addcf03e726284823b0a1a80cfd25b2cb5af0c86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef662d9b_59ce9e4c",
+        "filename": "drivers/misc/mei/hdcp/mei_hdcp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-04-07T19:18:52Z",
+      "side": 1,
+      "message": "\u003e Hey Prashant,\n\u003e \n\u003e The main reason I am not adding a NULL check on `dev-\u003edriver` is because Greg thinks string compare of the driver name to \"i915\" needs to be refactored.\n\nI concur with Greg, name matching is a wrong way to go about this. But, while it is there, having a null check seems reasonable to me. But, I don\u0027t want to wade into your ongoing upstream discussion, so follow whatever you have decided upstream.\n\n\u003e \n\u003e Here are the conversations regarding adding a NULL check:\n\u003e https://lore.kernel.org/all/20220330211913.2068108-1-wonchung@google.com/\n\u003e https://lore.kernel.org/all/20220331084918.2592699-1-wonchung@google.com/\n\u003e \n\u003e I added a check for PCI device since this callback seems to expect PCI device for the component being matched. Also, sound/hda has a similar check in its component_match callback for i915 driver.\n\u003e https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/sound/hda/hdac_i915.c#n105\n\u003e \n\u003e I think my commit message is quite confusing since I am concluding that \"we need to check if it is a PCI device\" because \"component may not have a driver bound\". It can also cause a NULL pointer dereference again if the component device is a PCI device without a driver bound. One quick question: can there be a PCI device without a driver bound?\n\u003e \n\nNot sure, since I\u0027m not familiar with ACPI device/driver binding logic. Perhaps it can?",
+      "parentUuid": "1825f3b4_12a5fe73",
+      "range": {
+        "startLine": 788,
+        "startChar": 6,
+        "endLine": 788,
+        "endChar": 24
+      },
+      "revId": "addcf03e726284823b0a1a80cfd25b2cb5af0c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
