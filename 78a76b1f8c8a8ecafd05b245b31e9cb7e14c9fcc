@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ced9a772_6257c51a",
+        "filename": "drivers/pci/pci-sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-07T01:21:04Z",
+      "side": 1,
+      "message": "There is no need to lock to fetch a scalar.",
+      "revId": "78a76b1f8c8a8ecafd05b245b31e9cb7e14c9fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
