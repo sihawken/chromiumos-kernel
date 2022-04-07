@@ -52,6 +52,24 @@
       "parentUuid": "095d594c_81dea838",
       "revId": "78a76b1f8c8a8ecafd05b245b31e9cb7e14c9fcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4de9627_fa30154e",
+        "filename": "drivers/pci/pci-sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-04-07T23:06:18Z",
+      "side": 1,
+      "message": "I think there is a point, because in coordinated PM, a passthru device\u0027s power state is mainly controlled by the guest.\nI would like to avoid a situation where a guest-initiated PM op is still in progress in the hypervisor and another guest kernel thread tries to acquire the power state. On native it\u0027s safe because everything is controlled by the device lock (pci_dev-\u003ecurrent_state is usually used while a device lock is held), but now that we have the hypervisor domain, a PM operation in the guest is not necessarily \"complete\" just because a PM op in the guest released its device lock. It all comes down to the release of the device lock in the hypervisor.",
+      "parentUuid": "9b1a9572_d5c06725",
+      "revId": "78a76b1f8c8a8ecafd05b245b31e9cb7e14c9fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
