@@ -16,6 +16,24 @@
       "message": "please run \u0027chromeos/scripts/kernelconfig olddefconfig\u0027 -- your CL will change, because this config is already the default",
       "revId": "2db4fec45600767ca1f6fa14b96a7b1878bbd383",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d03e767_3d616668",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1329118
+      },
+      "writtenOn": "2022-04-07T00:50:29Z",
+      "side": 1,
+      "message": "Done. Thank you Brian.",
+      "parentUuid": "02c1f8d4_bbb31581",
+      "revId": "2db4fec45600767ca1f6fa14b96a7b1878bbd383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
