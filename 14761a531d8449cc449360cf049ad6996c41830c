@@ -52,6 +52,24 @@
       "parentUuid": "87810de9_94b06ad1",
       "revId": "14761a531d8449cc449360cf049ad6996c41830c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22592c31_3b8b89bc",
+        "filename": "drivers/vfio/pci/vfio_pci_config.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-04-07T23:07:06Z",
+      "side": 1,
+      "message": "I updated the other CL with some of my thoughts on this: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3564910/comments/ced9a772_6257c51a",
+      "parentUuid": "4de0f8fc_21539049",
+      "revId": "14761a531d8449cc449360cf049ad6996c41830c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
