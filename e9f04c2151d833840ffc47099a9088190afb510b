@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9ca15c4_76fea99c",
+        "filename": "include/acpi/acpixf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-04-07T20:23:28Z",
+      "side": 1,
+      "message": "Actually can you try leaving this to ACPI_DEBUG_DEFAULT, and see if that results in TOO MUCH debug output? If so, we can do 0x2",
+      "range": {
+        "startLine": 247,
+        "startChar": 38,
+        "endLine": 247,
+        "endChar": 41
+      },
+      "revId": "e9f04c2151d833840ffc47099a9088190afb510b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
