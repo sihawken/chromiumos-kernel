@@ -16,6 +16,24 @@
       "message": "@runyang,\nwill you upstream this patch?",
       "revId": "67f0099b1f11a0977e3c8e9acb66539a0956b703",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e523d8f_18f261f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 65
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526208
+      },
+      "writtenOn": "2022-04-08T01:18:41Z",
+      "side": 1,
+      "message": "Yes,I will upstream this patch.",
+      "parentUuid": "e0ee06e6_bad05a96",
+      "revId": "67f0099b1f11a0977e3c8e9acb66539a0956b703",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
