@@ -541,49 +541,49 @@ static const struct mtk_mmsys_routes mmsys_mt8195_routing_table[] = {
 
 /*
  * mtk_mmsys_config table is used for config mmsys reg in runtime.
- * MMSYS_CONFIG_MERGE_ASYNC_WIDTH: config merge async width
- * MMSYS_CONFIG_MERGE_ASYNC_HEIGHT: config merge async height
- * MMSYS_CONFIG_HDR_BE_ASYNC_WIDTH: config hdr_be async width
- * MMSYS_CONFIG_HDR_BE_ASYNC_HEIGHT: config hdr_be async height
- * MMSYS_CONFIG_MIXER_IN_ALPHA_ODD: config mixer odd channel 9bit alpha value
- * MMSYS_CONFIG_MIXER_IN_ALPHA_EVEN: config mixer even channel 9bit alpha value
- * MMSYS_CONFIG_MIXER_IN_CH_SWAP: config mixer input RGB channel swap
- * MMSYS_CONFIG_HDR_ALPHA_SEL: config alpha source
- * MMSYS_CONFIG_MIXER_IN_MODE: config mixer pad mode(bypass/even extend mode)
- * MMSYS_CONFIG_MIXER_IN_BIWIDTH: config mixer pad width. formula: width / 2 - 1
+ * mergeX_async_width: config merge async width
+ * mergeX_async_width: config merge async height
+ * hdr_be_async_width: config hdr_be async width
+ * mergeX_async_height: config hdr_be async height
+ * mixer_inX_alpha_odd: config mixer odd channel 9bit alpha value
+ * mixer_inX_alpha_even: config mixer even channel 9bit alpha value
+ * mixer_inX_ch_swap: config mixer input RGB channel swap
+ * mixer_inX_alpha_sel: config mixer input alpha source
+ * mixer_inX_mode: config mixer pad mode(bypass/even extend mode)
+ * mixer_inX_biwidth: config mixer pad width. formula: width / 2 - 1
  */
 static const struct mtk_mmsys_config mmsys_mt8195_config_table[] = {
-	{ MMSYS_CONFIG_MERGE_ASYNC_WIDTH, 0, MT8195_VDO1_MERGE0_ASYNC_CFG_WD, GENMASK(13, 0), 0},
-	{ MMSYS_CONFIG_MERGE_ASYNC_HEIGHT, 0, MT8195_VDO1_MERGE0_ASYNC_CFG_WD, GENMASK(29, 16), 16},
-	{ MMSYS_CONFIG_MERGE_ASYNC_WIDTH, 1, MT8195_VDO1_MERGE1_ASYNC_CFG_WD, GENMASK(13, 0), 0},
-	{ MMSYS_CONFIG_MERGE_ASYNC_HEIGHT, 1, MT8195_VDO1_MERGE1_ASYNC_CFG_WD, GENMASK(29, 16), 16},
-	{ MMSYS_CONFIG_MERGE_ASYNC_WIDTH, 2, MT8195_VDO1_MERGE2_ASYNC_CFG_WD, GENMASK(13, 0), 0},
-	{ MMSYS_CONFIG_MERGE_ASYNC_HEIGHT, 2, MT8195_VDO1_MERGE2_ASYNC_CFG_WD, GENMASK(29, 16), 16},
-	{ MMSYS_CONFIG_MERGE_ASYNC_WIDTH, 3, MT8195_VDO1_MERGE3_ASYNC_CFG_WD, GENMASK(13, 0), 0},
-	{ MMSYS_CONFIG_MERGE_ASYNC_HEIGHT, 3, MT8195_VDO1_MERGE3_ASYNC_CFG_WD, GENMASK(29, 16), 16},
-	{ MMSYS_CONFIG_HDR_BE_ASYNC_WIDTH, 0, MT8195_VDO1_HDRBE_ASYNC_CFG_WD, GENMASK(13, 0), 0},
-	{ MMSYS_CONFIG_HDR_BE_ASYNC_HEIGHT, 0, MT8195_VDO1_HDRBE_ASYNC_CFG_WD, GENMASK(29, 16), 16},
-	{ MMSYS_CONFIG_MIXER_IN_ALPHA_ODD, 1, MT8195_VDO1_MIXER_IN1_ALPHA, GENMASK(8, 0), 0},
-	{ MMSYS_CONFIG_MIXER_IN_ALPHA_EVEN, 1, MT8195_VDO1_MIXER_IN1_ALPHA, GENMASK(24, 16), 16},
-	{ MMSYS_CONFIG_MIXER_IN_ALPHA_ODD, 2, MT8195_VDO1_MIXER_IN2_ALPHA, GENMASK(8, 0), 0},
-	{ MMSYS_CONFIG_MIXER_IN_ALPHA_EVEN, 2, MT8195_VDO1_MIXER_IN2_ALPHA, GENMASK(24, 16), 16},
-	{ MMSYS_CONFIG_MIXER_IN_ALPHA_ODD, 3, MT8195_VDO1_MIXER_IN3_ALPHA, GENMASK(8, 0), 0},
-	{ MMSYS_CONFIG_MIXER_IN_ALPHA_EVEN, 3, MT8195_VDO1_MIXER_IN3_ALPHA, GENMASK(24, 16), 16},
-	{ MMSYS_CONFIG_MIXER_IN_ALPHA_ODD, 4, MT8195_VDO1_MIXER_IN4_ALPHA, GENMASK(8, 0), 0},
-	{ MMSYS_CONFIG_MIXER_IN_ALPHA_EVEN, 4, MT8195_VDO1_MIXER_IN4_ALPHA, GENMASK(24, 16), 16},
-	{ MMSYS_CONFIG_MIXER_IN_CH_SWAP, 4, MT8195_VDO1_MIXER_IN4_PAD, GENMASK(4, 4), 4},
-	{ MMSYS_CONFIG_HDR_ALPHA_SEL, 1, MT8195_VDO1_HDR_TOP_CFG, GENMASK(20, 20), 20},
-	{ MMSYS_CONFIG_HDR_ALPHA_SEL, 2, MT8195_VDO1_HDR_TOP_CFG, GENMASK(21, 21), 21},
-	{ MMSYS_CONFIG_HDR_ALPHA_SEL, 3, MT8195_VDO1_HDR_TOP_CFG, GENMASK(22, 22), 22},
-	{ MMSYS_CONFIG_HDR_ALPHA_SEL, 4, MT8195_VDO1_HDR_TOP_CFG, GENMASK(23, 23), 23},
-	{ MMSYS_CONFIG_MIXER_IN_MODE, 1, MT8195_VDO1_MIXER_IN1_PAD, GENMASK(1, 0), 0},
-	{ MMSYS_CONFIG_MIXER_IN_MODE, 2, MT8195_VDO1_MIXER_IN2_PAD, GENMASK(1, 0), 0},
-	{ MMSYS_CONFIG_MIXER_IN_MODE, 3, MT8195_VDO1_MIXER_IN3_PAD, GENMASK(1, 0), 0},
-	{ MMSYS_CONFIG_MIXER_IN_MODE, 4, MT8195_VDO1_MIXER_IN4_PAD, GENMASK(1, 0), 0},
-	{ MMSYS_CONFIG_MIXER_IN_BIWIDTH, 1, MT8195_VDO1_MIXER_IN1_PAD, GENMASK(31, 16), 16},
-	{ MMSYS_CONFIG_MIXER_IN_BIWIDTH, 2, MT8195_VDO1_MIXER_IN2_PAD, GENMASK(31, 16), 16},
-	{ MMSYS_CONFIG_MIXER_IN_BIWIDTH, 3, MT8195_VDO1_MIXER_IN3_PAD, GENMASK(31, 16), 16},
-	{ MMSYS_CONFIG_MIXER_IN_BIWIDTH, 4, MT8195_VDO1_MIXER_IN4_PAD, GENMASK(31, 16), 16},
+	{ "merge0_async_width", MT8195_VDO1_MERGE0_ASYNC_CFG_WD, GENMASK(13, 0), 0},
+	{ "merge0_async_height", MT8195_VDO1_MERGE0_ASYNC_CFG_WD, GENMASK(29, 16), 16},
+	{ "merge1_async_width", MT8195_VDO1_MERGE1_ASYNC_CFG_WD, GENMASK(13, 0), 0},
+	{ "merge1_async_height", MT8195_VDO1_MERGE1_ASYNC_CFG_WD, GENMASK(29, 16), 16},
+	{ "merge2_async_width", MT8195_VDO1_MERGE2_ASYNC_CFG_WD, GENMASK(13, 0), 0},
+	{ "merge2_async_height", MT8195_VDO1_MERGE2_ASYNC_CFG_WD, GENMASK(29, 16), 16},
+	{ "merge3_async_width", MT8195_VDO1_MERGE3_ASYNC_CFG_WD, GENMASK(13, 0), 0},
+	{ "merge3_async_height", MT8195_VDO1_MERGE3_ASYNC_CFG_WD, GENMASK(29, 16), 16},
+	{ "hdr_be_async_width", MT8195_VDO1_HDRBE_ASYNC_CFG_WD, GENMASK(13, 0), 0},
+	{ "hdr_be_async_height", MT8195_VDO1_HDRBE_ASYNC_CFG_WD, GENMASK(29, 16), 16},
+	{ "mixer_in1_alpha_odd", MT8195_VDO1_MIXER_IN1_ALPHA, GENMASK(8, 0), 0},
+	{ "mixer_in1_alpha_even", MT8195_VDO1_MIXER_IN1_ALPHA, GENMASK(24, 16), 16},
+	{ "mixer_in2_alpha_odd", MT8195_VDO1_MIXER_IN2_ALPHA, GENMASK(8, 0), 0},
+	{ "mixer_in2_alpha_even", MT8195_VDO1_MIXER_IN2_ALPHA, GENMASK(24, 16), 16},
+	{ "mixer_in3_alpha_odd", MT8195_VDO1_MIXER_IN3_ALPHA, GENMASK(8, 0), 0},
+	{ "mixer_in3_alpha_even", MT8195_VDO1_MIXER_IN3_ALPHA, GENMASK(24, 16), 16},
+	{ "mixer_in4_alpha_odd", MT8195_VDO1_MIXER_IN4_ALPHA, GENMASK(8, 0), 0},
+	{ "mixer_in4_alpha_even", MT8195_VDO1_MIXER_IN4_ALPHA, GENMASK(24, 16), 16},
+	{ "mixer_in4_ch_swap", MT8195_VDO1_MIXER_IN4_PAD, GENMASK(4, 4), 4},
+	{ "mixer_in1_alpha_sel", MT8195_VDO1_HDR_TOP_CFG, GENMASK(20, 20), 20},
+	{ "mixer_in2_alpha_sel", MT8195_VDO1_HDR_TOP_CFG, GENMASK(21, 21), 21},
+	{ "mixer_in3_alpha_sel", MT8195_VDO1_HDR_TOP_CFG, GENMASK(22, 22), 22},
+	{ "mixer_in4_alpha_sel", MT8195_VDO1_HDR_TOP_CFG, GENMASK(23, 23), 23},
+	{ "mixer_in1_mode", MT8195_VDO1_MIXER_IN1_PAD, GENMASK(1, 0), 0},
+	{ "mixer_in2_mode", MT8195_VDO1_MIXER_IN2_PAD, GENMASK(1, 0), 0},
+	{ "mixer_in3_mode", MT8195_VDO1_MIXER_IN3_PAD, GENMASK(1, 0), 0},
+	{ "mixer_in4_mode", MT8195_VDO1_MIXER_IN4_PAD, GENMASK(1, 0), 0},
+	{ "mixer_in1_biwidth", MT8195_VDO1_MIXER_IN1_PAD, GENMASK(31, 16), 16},
+	{ "mixer_in2_biwidth", MT8195_VDO1_MIXER_IN2_PAD, GENMASK(31, 16), 16},
+	{ "mixer_in3_biwidth", MT8195_VDO1_MIXER_IN3_PAD, GENMASK(31, 16), 16},
+	{ "mixer_in4_biwidth", MT8195_VDO1_MIXER_IN4_PAD, GENMASK(31, 16), 16},
 };
 
 static const u32 mmsys_mt8195_mdp_vppsys_config_table[] = {

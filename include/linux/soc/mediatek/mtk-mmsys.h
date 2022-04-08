@@ -74,19 +74,6 @@ enum mtk_ddp_comp_id {
 	DDP_COMPONENT_ID_MAX,
 };
 
-enum mtk_mmsys_config_type {
-	MMSYS_CONFIG_MERGE_ASYNC_WIDTH,
-	MMSYS_CONFIG_MERGE_ASYNC_HEIGHT,
-	MMSYS_CONFIG_HDR_BE_ASYNC_WIDTH,
-	MMSYS_CONFIG_HDR_BE_ASYNC_HEIGHT,
-	MMSYS_CONFIG_HDR_ALPHA_SEL,
-	MMSYS_CONFIG_MIXER_IN_ALPHA_ODD,
-	MMSYS_CONFIG_MIXER_IN_ALPHA_EVEN,
-	MMSYS_CONFIG_MIXER_IN_CH_SWAP,
-	MMSYS_CONFIG_MIXER_IN_MODE,
-	MMSYS_CONFIG_MIXER_IN_BIWIDTH,
-};
-
 enum mtk_mdp_comp_id {
 	MDP_COMP_NONE = -1,	/* Invalid engine */
 
@@ -210,8 +197,17 @@ void mtk_mmsys_ddp_disconnect(struct device *dev,
 			      enum mtk_ddp_comp_id cur,
 			      enum mtk_ddp_comp_id next);
 
-void mtk_mmsys_ddp_config(struct device *dev, enum mtk_mmsys_config_type config,
-			  u32 id, u32 val, struct cmdq_pkt *cmdq_pkt);
+void mtk_mmsys_merge_async_config(struct device *dev, int idx, int width,
+				  int height, struct cmdq_pkt *cmdq_pkt);
+
+void mtk_mmsys_hdr_confing(struct device *dev, int be_width, int be_height,
+			   struct cmdq_pkt *cmdq_pkt);
+
+void mtk_mmsys_mixer_in_config(struct device *dev, int idx, bool alpha_sel, u16 alpha,
+			       u8 mode, u32 biwidth, struct cmdq_pkt *cmdq_pkt);
+
+void mtk_mmsys_mixer_in_channel_swap(struct device *dev, int idx, bool channel_swap,
+				     struct cmdq_pkt *cmdq_pkt);
 
 void mtk_mmsys_mdp_isp_ctrl(struct device *dev, struct mmsys_cmdq_cmd *cmd,
 			    enum mtk_mdp_comp_id id);

@@ -89,8 +89,7 @@ struct mtk_mmsys_routes {
 };
 
 struct mtk_mmsys_config {
-	enum mtk_mmsys_config_type config;
-	u32 id;
+	char *config;
 	u32 addr;
 	u32 mask;
 	u32 shift;
