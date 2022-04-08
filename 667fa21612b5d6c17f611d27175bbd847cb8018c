@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38d4fd84_2826035a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-04-08T23:16:51Z",
+      "side": 1,
+      "message": "One nit: the convention with BACKPORT is to mention why the BACKPORT is added https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#upstream_backport_fromlist_and-you , which seems to missing here.",
+      "revId": "667fa21612b5d6c17f611d27175bbd847cb8018c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
