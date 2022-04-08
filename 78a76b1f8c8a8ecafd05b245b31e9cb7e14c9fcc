@@ -88,6 +88,24 @@
       "parentUuid": "f4de9627_fa30154e",
       "revId": "78a76b1f8c8a8ecafd05b245b31e9cb7e14c9fcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93701eba_02d46377",
+        "filename": "drivers/pci/pci-sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-04-08T08:39:28Z",
+      "side": 1,
+      "message": "Good point - after giving this some thought, I now believe the guest should be able to coordinate a power state read and a power transition by itself, and there shouldn\u0027t be a power transition for a passthru device when this state is being read. After a PM op call returns from the hypervisor, the power state should be stable. There shouldn\u0027t be a case where the guest releases a device lock while the device is still in power transition in the hypervisor.\nI will remove the lock operations.",
+      "parentUuid": "e3d87e15_2bd787f3",
+      "revId": "78a76b1f8c8a8ecafd05b245b31e9cb7e14c9fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
