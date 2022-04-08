@@ -105,6 +105,30 @@
       },
       "revId": "addcf03e726284823b0a1a80cfd25b2cb5af0c86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de6e98d6_29c92171",
+        "filename": "drivers/misc/mei/hdcp/mei_hdcp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1525977
+      },
+      "writtenOn": "2022-04-08T01:13:15Z",
+      "side": 1,
+      "message": "Got it. I will discuss further with mei maintainer and share updates in this CL. Currently, the maintainer is not very responsive, so I can find another person I can discuss this with.\n\nI also changed the commit message a bit, specifically mentioning that this is for using component framework in usb4 port.",
+      "parentUuid": "ef662d9b_59ce9e4c",
+      "range": {
+        "startLine": 788,
+        "startChar": 6,
+        "endLine": 788,
+        "endChar": 24
+      },
+      "revId": "addcf03e726284823b0a1a80cfd25b2cb5af0c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
