@@ -70,6 +70,24 @@
       "parentUuid": "9b1a9572_d5c06725",
       "revId": "78a76b1f8c8a8ecafd05b245b31e9cb7e14c9fcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3d87e15_2bd787f3",
+        "filename": "drivers/pci/pci-sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-08T04:13:20Z",
+      "side": 1,
+      "message": "But holding device lock for the duration of flag read is not going to help - you may read the state and know that at that point of time there was not a power transition, but that transition may start immediately after the lock is released.",
+      "parentUuid": "f4de9627_fa30154e",
+      "revId": "78a76b1f8c8a8ecafd05b245b31e9cb7e14c9fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
