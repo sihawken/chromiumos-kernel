@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e1fc17f3_a37544ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2022-04-08T15:14:58Z",
+      "side": 1,
+      "message": "Done. Thanks for the tip!",
+      "parentUuid": "159dccb6_d9627c26",
+      "revId": "cea7bc7c9f94ddd7125a2580eeff9816cbc495e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "38b4b93a_0521cf99",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "\u003e Note: I added Doug since this is my first backport and I wanted to make sure the commit message meets expectations.\n\nYeah, the commit message looks reasonable. The one thing I always do in this case is to make a serious effort at what things would look like if I simply picked the extra patches needed to get a clean pick. Despite the fact that we end up picking some extra patches that we might or might not need, long term it often works out better. We\u0027ll likely want to pick more patches in the same area and making all the picks cleaner / easier can be a big win. In this case, it seems like the extra patches are venus related and we might actually want to pick those patches later anyway? Would it be better to pick them now and avoid going through these same conflicts again down the road?\n\nI haven\u0027t done that checking myself in this case, though. If you and Fritz are convinced that a BACKPORT is correct in this case vs. picking extra patches then that should be OK. Yell if you want me to take a peek.",
       "parentUuid": "0a9ff0b6_b05dbee2",
+      "revId": "cea7bc7c9f94ddd7125a2580eeff9816cbc495e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cf2c1d3_cb9de64a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2022-04-08T15:14:58Z",
+      "side": 1,
+      "message": "Thanks for that perspective.\n\nI took a look and we eventually get to needing pull in a collection of documenation changes to avoid conflicts. The V4L2 Sphinx documenation was moved some time after 5.4. The commit count had gotten pretty large \u003e10 at this point, so I stopped digging.\n\nFor Venus driver, we are hoping for 2 or 3 fixes from QC before Trodgor uprev is planned in August, so I am okay with carrying the tech debt of backporting.",
+      "parentUuid": "68e34684_a639d632",
       "revId": "cea7bc7c9f94ddd7125a2580eeff9816cbc495e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
