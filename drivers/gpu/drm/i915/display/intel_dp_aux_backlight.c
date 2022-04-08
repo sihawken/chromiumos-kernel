@@ -702,7 +702,8 @@ intel_dp_aux_supports_vesa_backlight(struct intel_connector *connector)
 	 * work just fine using normal PWM controls anyway.
 	 */
 	if ((intel_dp->edp_dpcd[1] & DP_EDP_TCON_BACKLIGHT_ADJUSTMENT_CAP) &&
-	    (intel_dp->edp_dpcd[1] & DP_EDP_BACKLIGHT_AUX_ENABLE_CAP) &&
+	    ((intel_dp->edp_dpcd[1] & DP_EDP_BACKLIGHT_AUX_ENABLE_CAP) ||
+	     drm_dp_has_quirk(&intel_dp->desc, DP_DPCD_QUIRK_FORCE_BACKLIGHT_AUX_ENABLE_CAP)) &&
 	    (intel_dp->edp_dpcd[2] & DP_EDP_BACKLIGHT_BRIGHTNESS_AUX_SET_CAP)) {
 		drm_dbg_kms(&i915->drm, "AUX Backlight Control Supported!\n");
 		return true;

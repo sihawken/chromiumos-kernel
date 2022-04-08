@@ -2111,6 +2111,14 @@ enum drm_dp_quirk {
 	 * the DP_MAX_LINK_RATE register reporting a lower max multiplier.
 	 */
 	DP_DPCD_QUIRK_CAN_DO_MAX_LINK_RATE_3_24_GBPS,
+	/**
+	 * DP_DPCD_QUIRK_FORCE_BACKLIGHT_AUX_ENABLE_CAP:
+	 *
+	 * Chromebook Nocturne eDP Tianma TL123GDMP01-00 Panel (with DP696 TCON)
+	 * reports no support for enable/disable the backlight via AUX channel,
+	 * it seems not to be true, as it was working this way before.
+	 */
+	DP_DPCD_QUIRK_FORCE_BACKLIGHT_AUX_ENABLE_CAP,
 };
 
 /**
