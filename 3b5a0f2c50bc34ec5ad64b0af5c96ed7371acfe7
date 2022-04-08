@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "750b193e_83bc2d78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2022-04-08T22:54:38Z",
+      "side": 1,
+      "message": "Removing myself from attention set - it looks like this should be taken from upstream.",
+      "revId": "3b5a0f2c50bc34ec5ad64b0af5c96ed7371acfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
