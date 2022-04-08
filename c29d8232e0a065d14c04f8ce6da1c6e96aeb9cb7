@@ -52,6 +52,24 @@
       "parentUuid": "02f7c5ee_78b0a339",
       "revId": "c29d8232e0a065d14c04f8ce6da1c6e96aeb9cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e27eea69_d75fc588",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2022-04-08T10:04:12Z",
+      "side": 1,
+      "message": "I have built and changed kernel to this point precisely, i.e. refs/changes/87/3576187/1.\nThen, test tast.wifi.reset. But, my DUT doesn\u0027t seem to get bricked.\n\nCould you kindly check if these patches are really the cause ?",
+      "parentUuid": "57575b5f_ec218112",
+      "revId": "c29d8232e0a065d14c04f8ce6da1c6e96aeb9cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
