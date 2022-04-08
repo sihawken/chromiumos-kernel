@@ -874,10 +874,13 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 		if (!plarbdev) {
 			of_node_put(larbnode);
 			return -ENODEV;
+<<<<<<< HEAD   (6e6038 CHROMIUM: config: Enable xt_qtaguid)
 		}
 		if (!plarbdev->dev.driver) {
 			of_node_put(larbnode);
 			return -EPROBE_DEFER;
+=======
+>>>>>>> BRANCH (06f50c Linux 5.15.33)
 		}
 		data->larb_imu[id].dev = &plarbdev->dev;
 

@@ -810,8 +810,13 @@ static dma_addr_t iommu_dma_map_page(struct device *dev, struct page *page,
 		size_t padding_size, aligned_size;
 
 		aligned_size = iova_align(iovad, size);
+<<<<<<< HEAD   (6e6038 CHROMIUM: config: Enable xt_qtaguid)
 		phys = swiotlb_tbl_map_single(dev, phys, size,
 					      aligned_size, dir, attrs);
+=======
+		phys = swiotlb_tbl_map_single(dev, phys, size, aligned_size,
+					      iova_mask(iovad), dir, attrs);
+>>>>>>> BRANCH (06f50c Linux 5.15.33)
 
 		if (phys == DMA_MAPPING_ERROR)
 			return DMA_MAPPING_ERROR;

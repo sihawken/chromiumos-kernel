@@ -29,7 +29,11 @@ dtc-objs	+= yamltree.o
 # To include <yaml.h> installed in a non-default path
 HOSTCFLAGS_yamltree.o := $(shell $(HOSTPKG_CONFIG) --cflags yaml-0.1)
 # To link libyaml installed in a non-default path
+<<<<<<< HEAD   (6e6038 CHROMIUM: config: Enable xt_qtaguid)
 HOSTLDLIBS_dtc	:= $(shell $(HOSTPKG_CONFIG) yaml-0.1 --libs)
+=======
+HOSTLDLIBS_dtc	:= $(shell pkg-config --libs yaml-0.1)
+>>>>>>> BRANCH (06f50c Linux 5.15.33)
 endif
 
 # Generated files need one more search path to include headers in source tree

@@ -109,7 +109,10 @@ allOf:
               - mediatek,mt2701-smi-larb
               - mediatek,mt2712-smi-larb
               - mediatek,mt6779-smi-larb
+<<<<<<< HEAD   (6e6038 CHROMIUM: config: Enable xt_qtaguid)
               - mediatek,mt8186-smi-larb
+=======
+>>>>>>> BRANCH (06f50c Linux 5.15.33)
               - mediatek,mt8192-smi-larb
               - mediatek,mt8195-smi-larb
 
