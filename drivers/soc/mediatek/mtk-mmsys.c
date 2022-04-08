@@ -328,43 +328,142 @@ static const struct reset_control_ops mtk_mmsys_reset_ops = {
 	.reset = mtk_mmsys_reset,
 };
 
-void mtk_mmsys_ddp_config(struct device *dev, enum mtk_mmsys_config_type config,
-			  u32 id, u32 val, struct cmdq_pkt *cmdq_pkt)
+static void mtk_mmsys_write_reg(struct device *dev, u32 offset, u32 mask, u32 val,
+				struct cmdq_pkt *cmdq_pkt)
+{
+	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
+	u32 tmp;
+
+	if (cmdq_pkt && mmsys->cmdq_base.size) {
+		cmdq_pkt_write_mask(cmdq_pkt, mmsys->cmdq_base.subsys,
+				    mmsys->cmdq_base.offset + offset, val,
+				    mask);
+	} else {
+		tmp = readl(mmsys->regs + offset);
+
+		tmp = (tmp & ~mask) | val;
+		writel(tmp, mmsys->regs + offset);
+	}
+}
+
+static bool mtk_mmsys_get_config(struct device *dev, char *config, int *index)
 {
 	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
 	const struct mtk_mmsys_config *mmsys_config = mmsys->data->config;
-	u32 reg_val;
-	u32 mask;
-	u32 offset;
-	u32 tmp;
+	int i;
+
+	if (!mmsys->data->num_configs)
+		return false;
+
+	for (i = 0; i < mmsys->data->num_configs; i++)
+		if (strcmp(mmsys_config[i].config, config) == 0)
+			break;
+	if (i == mmsys->data->num_configs)
+		return false;
+
+	*index = i;
+	return true;
+}
+
+void mtk_mmsys_merge_async_config(struct device *dev, int idx, int width,
+				  int height, struct cmdq_pkt *cmdq_pkt)
+{
+	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
+	const struct mtk_mmsys_config *mmsys_config = mmsys->data->config;
+	char config[50];
 	int i;
 
 	if (!mmsys->data->num_configs)
 		return;
 
-	for (i = 0; i < mmsys->data->num_configs; i++)
-		if (config == mmsys_config[i].config && id == mmsys_config[i].id)
-			break;
+	snprintf(config, 50, "merge%d_async_width", idx);
+	if (mtk_mmsys_get_config(dev, config, &i))
+		mtk_mmsys_write_reg(dev, mmsys_config[i].addr, mmsys_config[i].mask,
+				    width << mmsys_config[i].shift, cmdq_pkt);
 
-	if (i == mmsys->data->num_configs)
+	snprintf(config, 50, "merge%d_async_height", idx);
+	if (mtk_mmsys_get_config(dev, config, &i))
+		mtk_mmsys_write_reg(dev, mmsys_config[i].addr, mmsys_config[i].mask,
+				    height << mmsys_config[i].shift, cmdq_pkt);
+}
+EXPORT_SYMBOL_GPL(mtk_mmsys_merge_async_config);
+
+void mtk_mmsys_hdr_confing(struct device *dev, int be_width, int be_height,
+			   struct cmdq_pkt *cmdq_pkt)
+{
+	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
+	const struct mtk_mmsys_config *mmsys_config = mmsys->data->config;
+	char config[50];
+	int i;
+
+	if (!mmsys->data->num_configs)
 		return;
 
-	offset = mmsys_config[i].addr;
-	mask = mmsys_config[i].mask;
-	reg_val = val << mmsys_config[i].shift;
+	snprintf(config, 50, "hdr_be_async_width");
+	if (mtk_mmsys_get_config(dev, config, &i))
+		mtk_mmsys_write_reg(dev, mmsys_config[i].addr, mmsys_config[i].mask,
+				    be_width << mmsys_config[i].shift, cmdq_pkt);
 
-	if (cmdq_pkt && mmsys->cmdq_base.size) {
-		cmdq_pkt_write_mask(cmdq_pkt, mmsys->cmdq_base.subsys,
-				    mmsys->cmdq_base.offset + offset, reg_val,
-				    mask);
-	} else {
-		tmp = readl(mmsys->regs + offset);
-
-		tmp = (tmp & ~mask) | reg_val;
-		writel(tmp, mmsys->regs + offset);
-	}
+	snprintf(config, 50, "hdr_be_async_height");
+	if (mtk_mmsys_get_config(dev, config, &i))
+		mtk_mmsys_write_reg(dev, mmsys_config[i].addr, mmsys_config[i].mask,
+				    be_height << mmsys_config[i].shift, cmdq_pkt);
 }
-EXPORT_SYMBOL_GPL(mtk_mmsys_ddp_config);
+EXPORT_SYMBOL_GPL(mtk_mmsys_hdr_confing);
+
+void mtk_mmsys_mixer_in_config(struct device *dev, int idx, bool alpha_sel, u16 alpha,
+			       u8 mode, u32 biwidth, struct cmdq_pkt *cmdq_pkt)
+{
+	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
+	const struct mtk_mmsys_config *mmsys_config = mmsys->data->config;
+	char config[50];
+	int i;
+
+	if (!mmsys->data->num_configs)
+		return;
+
+	snprintf(config, 50, "mixer_in%d_alpha_odd", idx);
+	if (mtk_mmsys_get_config(dev, config, &i))
+		mtk_mmsys_write_reg(dev, mmsys_config[i].addr, mmsys_config[i].mask,
+				    alpha << mmsys_config[i].shift, cmdq_pkt);
+
+	snprintf(config, 50, "mixer_in%d_alpha_even", idx);
+	if (mtk_mmsys_get_config(dev, config, &i))
+		mtk_mmsys_write_reg(dev, mmsys_config[i].addr, mmsys_config[i].mask,
+				    alpha << mmsys_config[i].shift, cmdq_pkt);
+
+	snprintf(config, 50, "mixer_in%d_alpha_sel", idx);
+	if (mtk_mmsys_get_config(dev, config, &i))
+		mtk_mmsys_write_reg(dev, mmsys_config[i].addr, mmsys_config[i].mask,
+				    alpha_sel << mmsys_config[i].shift, cmdq_pkt);
+
+	snprintf(config, 50, "mixer_in%d_mode", idx);
+	if (mtk_mmsys_get_config(dev, config, &i))
+		mtk_mmsys_write_reg(dev, mmsys_config[i].addr, mmsys_config[i].mask,
+				    mode << mmsys_config[i].shift, cmdq_pkt);
+
+	snprintf(config, 50, "mixer_in%d_biwidth", idx);
+	if (mtk_mmsys_get_config(dev, config, &i))
+		mtk_mmsys_write_reg(dev, mmsys_config[i].addr, mmsys_config[i].mask,
+				    biwidth << mmsys_config[i].shift, cmdq_pkt);
+
+}
+EXPORT_SYMBOL_GPL(mtk_mmsys_mixer_in_config);
+
+void mtk_mmsys_mixer_in_channel_swap(struct device *dev, int idx, bool channel_swap,
+				     struct cmdq_pkt *cmdq_pkt)
+{
+	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
+	const struct mtk_mmsys_config *mmsys_config = mmsys->data->config;
+	char config[50];
+	int i;
+
+	snprintf(config, 50, "mixer_in%d_ch_swap", idx);
+	if (mtk_mmsys_get_config(dev, config, &i))
+		mtk_mmsys_write_reg(dev, mmsys_config[i].addr, mmsys_config[i].mask,
+				    channel_swap << mmsys_config[i].shift, cmdq_pkt);
+}
+EXPORT_SYMBOL_GPL(mtk_mmsys_mixer_in_channel_swap);
 
 void mtk_mmsys_mdp_write_config(struct device *dev,
 			 struct mmsys_cmdq_cmd *cmd,

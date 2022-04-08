@@ -130,10 +130,8 @@ void mtk_ovl_adaptor_layer_config(struct device *dev, unsigned int idx,
 		l_w = align_width;
 	}
 	mtk_merge_advance_config(merge, l_w, r_w, pending->height, 0, 0, cmdq_pkt);
-	mtk_mmsys_ddp_config(ovl_adaptor->mmsys_dev, MMSYS_CONFIG_MERGE_ASYNC_WIDTH,
-			     idx, align_width / 2, cmdq_pkt);
-	mtk_mmsys_ddp_config(ovl_adaptor->mmsys_dev, MMSYS_CONFIG_MERGE_ASYNC_HEIGHT,
-			     idx, pending->height, cmdq_pkt);
+	mtk_mmsys_merge_async_config(ovl_adaptor->mmsys_dev, idx, align_width / 2,
+				     pending->height, cmdq_pkt);
 
 	rdma_config.width = l_w;
 	rdma_config.height = pending->height;
