@@ -34,6 +34,24 @@
       "parentUuid": "258001e7_be137dd6",
       "revId": "c29d8232e0a065d14c04f8ce6da1c6e96aeb9cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57575b5f_ec218112",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2022-04-08T07:46:39Z",
+      "side": 1,
+      "message": "I will double check this patchset again in case sth is missed.\nCould you share some logs about it if any?",
+      "parentUuid": "02f7c5ee_78b0a339",
+      "revId": "c29d8232e0a065d14c04f8ce6da1c6e96aeb9cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
