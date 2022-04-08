@@ -70,6 +70,24 @@
       "parentUuid": "4de0f8fc_21539049",
       "revId": "14761a531d8449cc449360cf049ad6996c41830c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c59521bc_a6121333",
+        "filename": "drivers/vfio/pci/vfio_pci_config.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-04-08T08:43:38Z",
+      "side": 1,
+      "message": "I will remove the lock operations.",
+      "parentUuid": "22592c31_3b8b89bc",
+      "revId": "14761a531d8449cc449360cf049ad6996c41830c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
