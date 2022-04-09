@@ -70,6 +70,24 @@
       "parentUuid": "57575b5f_ec218112",
       "revId": "c29d8232e0a065d14c04f8ce6da1c6e96aeb9cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01574f0d_6e5b707f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2022-04-09T00:55:08Z",
+      "side": 1,
+      "message": "Actually, it looks like what\u0027s happening is that USB is unable to recover after a few iterations. dmesg gives a bunch of USB errors, and lsusb doesn\u0027t show the adapter until I unplug and replug. I\u0027ve tried running suspend/resume cycles over and over again, but that won\u0027t trigger it. I\u0027m on OS version 14676.0.0 and FW version 14503.0.0. I\u0027ve run wifi.Reset at least 3 or 4 times and it has happened every time so far.\n\nUnfortunately, I can\u0027t get full system logs because I lose the ssh connection every time, but I\u0027ll attach /var/log/messages in the bug. Can you try syncing OS versions and re-running the test? In the meantime, I may try another device.\n\nHere are some relevant log snippets:\n\n2022-04-08T23:35:24.138781Z WARNING kernel: [ 6119.049306] r8152 2-2:1.0 eth0: Tx timeout\n2022-04-08T23:35:24.666970Z WARNING kernel: [ 6119.577502] r8152 2-2:1.0 eth0: Tx status -2\n2022-04-08T23:35:24.667028Z WARNING kernel: [ 6119.577581] r8152 2-2:1.0 eth0: Tx status -2\n2022-04-08T23:35:24.667034Z WARNING kernel: [ 6119.577623] r8152 2-2:1.0 eth0: Tx status -2\n2022-04-08T23:35:24.667490Z WARNING kernel: [ 6119.577691] r8152 2-2:1.0 eth0: Tx status -2\n...\n2022-04-08T23:35:35.914749Z WARNING kernel: [ 6130.825302] r8152 2-2:1.0 eth0: Tx timeout\n...\n2022-04-08T23:35:47.547455Z ERR kernel: [ 6142.457187] r8152 2-2:1.0 eth0: Get ether addr fail\n...\n2022-04-08T23:36:30.301521Z ERR kernel: [ 6185.211372] usb 1-2: device descriptor read/64, error -110\n2022-04-08T23:36:30.403527Z INFO kernel: [ 6185.313450] usb usb1-port2: attempt power cycle\n2022-04-08T23:36:30.783522Z INFO kernel: [ 6185.693356] usb 1-2: new high-speed USB device number 13 using xhci_hcd\n...\n2022-04-08T23:36:35.819520Z WARNING kernel: [ 6190.729506] xhci_hcd 0000:03:00.3: Timeout while waiting for setup device command\n2022-04-08T23:36:41.451518Z WARNING kernel: [ 6196.361378] xhci_hcd 0000:03:00.3: Timeout while waiting for setup device command\n2022-04-08T23:36:41.659514Z ERR kernel: [ 6196.569292] usb 1-2: device not accepting address 13, error -62\n2022-04-08T23:36:41.773519Z INFO kernel: [ 6196.683347] usb 1-2: new high-speed USB device number 14 using xhci_hcd\n2022-04-08T23:36:47.083497Z WARNING kernel: [ 6201.993377] xhci_hcd 0000:03:00.3: Timeout while waiting for setup device command\n2022-04-08T23:36:52.715552Z WARNING kernel: [ 6207.625377] xhci_hcd 0000:03:00.3: Timeout while waiting for setup device command\n2022-04-08T23:36:52.923523Z ERR kernel: [ 6207.833339] usb 1-2: device not accepting address 14, error -62\n2022-04-08T23:36:52.923571Z ERR kernel: [ 6207.833476] usb usb1-port2: unable to enumerate USB device",
+      "parentUuid": "e27eea69_d75fc588",
+      "revId": "c29d8232e0a065d14c04f8ce6da1c6e96aeb9cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
