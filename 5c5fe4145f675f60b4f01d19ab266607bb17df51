@@ -16,6 +16,24 @@
       "message": "Inconsistent use of tabs/spaces here",
       "revId": "5c5fe4145f675f60b4f01d19ab266607bb17df51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cff7620_c822897b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada-audio-rt5682s.dtsi",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2022-04-09T10:42:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "117cc9aa_4cff804e",
+      "revId": "5c5fe4145f675f60b4f01d19ab266607bb17df51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
