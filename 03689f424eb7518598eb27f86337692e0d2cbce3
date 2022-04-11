@@ -16,6 +16,24 @@
       "message": "drop this blank line",
       "revId": "03689f424eb7518598eb27f86337692e0d2cbce3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6093b32_9641786a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2022-04-11T13:08:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b78b0451_6eda4e7f",
+      "revId": "03689f424eb7518598eb27f86337692e0d2cbce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
