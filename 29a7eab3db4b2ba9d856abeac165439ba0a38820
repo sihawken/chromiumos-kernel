@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0505a1df_8d453262",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-04-11T16:48:40Z",
+      "side": 1,
+      "message": "Nit: s/realibly/reliably/",
+      "revId": "29a7eab3db4b2ba9d856abeac165439ba0a38820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2379ef91_671d1eed",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-04-11T16:48:40Z",
+      "side": 1,
+      "message": "Nit: s/is visual/to be visible/",
+      "revId": "29a7eab3db4b2ba9d856abeac165439ba0a38820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
