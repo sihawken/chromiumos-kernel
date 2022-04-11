@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc8f23c_edf6ec0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-04-11T11:23:25Z",
+      "side": 1,
+      "message": "It would be good to add \"HACK:\" here (and btw in CL:3516953 too, if it wasn\u0027t already merged), to make it easier not to forget to revert it after fixing the root cause of b:228433429.",
+      "revId": "012eb061961f171d295b70ba038663f27c8ad1bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "dca7840c_58f22e92",
