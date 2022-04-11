@@ -16,6 +16,23 @@
       "message": "Just found out one issue on idle sleep. Again, this patch can be reverted after we can reliably bring host to s0ix.\n\nWithout this patch, it has high chances that it can\u0027t wakeup from idle sleep.",
       "revId": "012eb061961f171d295b70ba038663f27c8ad1bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06bc41e1_0f52ef82",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-04-11T09:22:53Z",
+      "side": 1,
+      "message": "Can you add a comment explaining why we do this?",
+      "revId": "012eb061961f171d295b70ba038663f27c8ad1bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
