@@ -15,8 +15,6 @@
 #define MFG_DEBUG_SEL 0x170
 #define MFG_DEBUG_TOP 0x178
 #define BUS_IDLE_BIT 0x4
-#define MFG_TIMESTAMP 0x130
-#define TOP_TSVALUEB_EN 0x3
 
 struct mt_platform_context mt8186_platform_context = {
 	.gpu_pd_num = GPU_PD_NUM,
@@ -30,6 +28,10 @@ struct mt_platform_context mt8186_platform_context = {
 	.gpu_freq_khz_min = 299000,
 	.gpu_freq_khz_max = 1000000,
 	.auto_suspend_delay = 50,
+	.mfg = {
+		.reg_timestamp = 0x130,
+		.top_tsvalueb_en = 0x3,
+	}
 };
 
 enum gpu_clk_idx {mux, pll, main, sub, cg};
@@ -138,17 +140,6 @@ static void check_bus_idle(struct kbase_device *kbdev)
 	} while ((val & BUS_IDLE_BIT) != BUS_IDLE_BIT);
 }
 
-static void enable_timestamp_register(struct kbase_device *kbdev)
-{
-	struct mt_platform_context *ctx = kbdev->platform_context;
-	struct mfg_base *mfg = &ctx->mfg;
-
-	/* MFG_TIMESTAMP (0x13fb_f130) bit [0:0]: TOP_TSVALUEB_EN,
-	 * write 1 into 0x13fb_f130 bit 0 to enable timestamp register
-	 */
-	writel(TOP_TSVALUEB_EN, mfg->g_mfg_base + MFG_TIMESTAMP);
-}
-
 static int pm_callback_power_on(struct kbase_device *kbdev)
 {
 	int error, err, r_idx, p_idx;
@@ -188,9 +179,9 @@ static int pm_callback_power_on(struct kbase_device *kbdev)
 		goto clk_err;
 	}
 
-	mfg->is_powered = true;
-
 	enable_timestamp_register(kbdev);
+
+	mfg->is_powered = true;
 
 	return 1;
 

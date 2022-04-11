@@ -36,6 +36,15 @@ void unmap_mfg_base(struct mfg_base *mfg)
 	iounmap(mfg->g_mfg_base);
 }
 
+void enable_timestamp_register(struct kbase_device *kbdev)
+{
+	struct mt_platform_context *ctx = kbdev->platform_context;
+	struct mfg_base *mfg = &ctx->mfg;
+
+	/* Set register MFG_TIMESTAMP to TOP_TSVALEUB_EN */
+	writel(mfg->top_tsvalueb_en, mfg->g_mfg_base + mfg->reg_timestamp);
+}
+
 void pm_domain_term(struct kbase_device *kbdev)
 {
 	int i;

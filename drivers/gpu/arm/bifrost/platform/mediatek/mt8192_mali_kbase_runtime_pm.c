@@ -38,6 +38,10 @@ struct mt_platform_context mt8192_platform_context = {
 	.gpu_freq_khz_min = 358000,
 	.gpu_freq_khz_max = 950000,
 	.auto_suspend_delay = 100,
+	.mfg = {
+		.reg_timestamp = 0x130,
+		.top_tsvalueb_en = 0x3,
+	}
 };
 
 enum gpu_clk_idx {main, sub, mux, cg};
@@ -178,6 +182,8 @@ static int pm_callback_power_on(struct kbase_device *kbdev)
 			error);
 		return error;
 	}
+
+	enable_timestamp_register(kbdev);
 
 	mfg->is_powered = true;
 
