@@ -24,6 +24,7 @@
 #include <linux/mmc/host.h>
 #include <linux/mmc/sdio_ids.h>
 #include <linux/mmc/sdio_func.h>
+#include <linux/mmc/sdio.h>
 
 #include <net/bluetooth/bluetooth.h>
 #include <net/bluetooth/hci_core.h>
@@ -139,6 +140,8 @@ struct btmtksdio_dev {
 	const struct btmtksdio_data *data;
 
 	struct gpio_desc *reset;
+
+	bool inband_wakeup_supported;
 };
 
 static int mtk_hci_wmt_sync(struct hci_dev *hdev,
@@ -631,8 +634,27 @@ static int btmtksdio_open(struct hci_dev *hdev)
 	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
 	u32 val;
 	int err;
+	u8 data;
 
 	sdio_claim_host(bdev->func);
+
+	/* SDIO CCCR Interrupt Extension Register EAI bit Interrupt Mode:
+	 *   0b: Asychronous Interrupr is disabled
+	 *   1b: Asychronous Interrupt is enabled
+	 * If this bit was set to 1, means SDIO host support inband wakeup
+	 *	 #define SDIO_CCCR_INTERRUPT_EXT	0x16
+	 *	 #define SDIO_INTERRUPT_EXT_EAI	(1 << 1)
+	 * CCCR Register ware in SDIO function 0, read it first
+	 */
+	data = sdio_f0_readb(bdev->func, SDIO_CCCR_INTERRUPT_EXT, &err);
+	if (err < 0)
+		goto err_release_host;
+	bt_dev_err(hdev, "SDIO_CCCR_INTERRUPT_EXT (0x%x)", data);
+
+	if (data & SDIO_INTERRUPT_EXT_EAI)
+		bdev->inband_wakeup_supported = true;
+	else
+		bdev->inband_wakeup_supported = false;
 
 	err = sdio_enable_func(bdev->func);
 	if (err < 0)
@@ -1172,7 +1194,7 @@ static int btmtksdio_setup(struct hci_dev *hdev)
 	if (enable_autosuspend)
 		pm_runtime_allow(bdev->dev);
 
-	bt_dev_info(hdev, "Device setup in %llu usecs", duration);
+	bt_dev_info(hdev, "Device setup in %llu usecs, inband wakeup support %d", duration, bdev->inband_wakeup_supported);
 
 	return 0;
 }
@@ -1293,6 +1315,14 @@ static bool btmtksdio_sdio_wakeup(struct hci_dev *hdev)
 		.enable_delay = cpu_to_le16(0xc80),
 		.wakeup_delay = cpu_to_le16(0x20),
 	};
+
+	/* If sdio host support inband wakeup, should not send command to controller
+	 * for wakeup by BT with eint pin, SDIO host will wakeup system by SDIO interrupt
+	 */
+	if (bdev->inband_wakeup_supported) {
+		bt_dev_err(hdev, "inband wakeup support, return!");
+		return may_wakeup;
+	}
 
 	if (may_wakeup && bdev->data->chipid == 0x7921) {
 		struct sk_buff *skb;
@@ -1434,7 +1464,7 @@ static int btmtksdio_runtime_suspend(struct device *dev)
 
 	err = btmtksdio_fw_pmctrl(bdev);
 
-	bt_dev_dbg(bdev->hdev, "status (%d) return ownership to device", err);
+	bt_dev_info(bdev->hdev, "status (%d) return owner ship to device", err);
 
 	return err;
 }
@@ -1454,7 +1484,7 @@ static int btmtksdio_runtime_resume(struct device *dev)
 
 	err = btmtksdio_drv_pmctrl(bdev);
 
-	bt_dev_dbg(bdev->hdev, "status (%d) get ownership from device", err);
+	bt_dev_info(bdev->hdev, "status (%d) get owner ship from device", err);
 
 	return err;
 }
