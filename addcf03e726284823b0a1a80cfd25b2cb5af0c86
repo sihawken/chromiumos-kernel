@@ -129,6 +129,30 @@
       },
       "revId": "addcf03e726284823b0a1a80cfd25b2cb5af0c86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8299c3c3_a75427c1",
+        "filename": "drivers/misc/mei/hdcp/mei_hdcp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1525977
+      },
+      "writtenOn": "2022-04-12T16:43:25Z",
+      "side": 1,
+      "message": "Hey Prashant, would this look okay to create a patch and send upstream?",
+      "parentUuid": "de6e98d6_29c92171",
+      "range": {
+        "startLine": 788,
+        "startChar": 6,
+        "endLine": 788,
+        "endChar": 24
+      },
+      "revId": "addcf03e726284823b0a1a80cfd25b2cb5af0c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
