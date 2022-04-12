@@ -70,6 +70,24 @@
       "parentUuid": "26d018bc_5d5a47c8",
       "revId": "0387716bacc1bedc3866000007cbbfe0280f9a89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "875e6075_b721e5c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530347
+      },
+      "writtenOn": "2022-04-12T09:20:28Z",
+      "side": 1,
+      "message": "Hi Mars,\nSince Gelarshie is put on hold right now, maybe we could wait until it merged into upstream first, and then cherry-pick back afterward.",
+      "parentUuid": "3abd7897_7f897b3d",
+      "revId": "0387716bacc1bedc3866000007cbbfe0280f9a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
