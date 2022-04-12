@@ -52,6 +52,24 @@
       "parentUuid": "4381eda6_6d000143",
       "revId": "0387716bacc1bedc3866000007cbbfe0280f9a89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3abd7897_7f897b3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1515574
+      },
+      "writtenOn": "2022-04-12T08:42:47Z",
+      "side": 1,
+      "message": "Hi Douglas,\n\nI had post the upstream mail list as below,\n\nhttps://github.com/intel-lab-lkp/linux/commit/18677c7abfdfc9a72daa7cfc3011314b098b361a\n\nDo we need to modify the patch and merge to github first?\nOr you can help to upstream the patch to CHROMIUM directly.\n\nThanks.",
+      "parentUuid": "26d018bc_5d5a47c8",
+      "revId": "0387716bacc1bedc3866000007cbbfe0280f9a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
