@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ddc3ad9_a02f648a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 96
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1361523
+      },
+      "writtenOn": "2022-04-12T08:21:51Z",
+      "side": 1,
+      "message": "IMGSYS driver build pass",
+      "revId": "59b522cde2a75d42ce87cbf38fc848bef0e2a7da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
