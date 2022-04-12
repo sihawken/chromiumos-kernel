@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1374d82c_363af0e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-04-12T19:16:31Z",
+      "side": 1,
+      "message": "Approval to land these on hold pending discussion on http://b/185364793",
+      "revId": "f05103a2ee3d88dc5e722e90e40c367915613183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
