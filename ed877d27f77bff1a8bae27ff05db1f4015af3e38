@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c91a4f03_8830843f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-13T20:00:00Z",
+      "side": 1,
+      "message": "I do not think we need callbacks. If drivers wants to do fancy initialization it can supply more elaborate module init/exit functions instead if using module_hid_dirver() macro to define stub implementations.",
+      "revId": "ed877d27f77bff1a8bae27ff05db1f4015af3e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
