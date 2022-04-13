@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac1bd0b_faaa224b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-13T20:19:09Z",
+      "side": 1,
+      "message": "I\u0027d split this into 2 generic component and hid-haptic part and sent the generic one upstream/picked up as FROMLIST.",
+      "revId": "4fdc0354427c02739aaa43c777c4ff05affff59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
