@@ -363,6 +363,9 @@ static int btmtksdio_drv_pmctrl(struct btmtksdio_dev *bdev)
 	err = readx_poll_timeout(btmtksdio_drv_own_query, bdev, status,
 				 status & C_COM_DRV_OWN, 2000, 1000000);
 
+	if (err < 0)
+		bt_dev_err(bdev->hdev, "Cannot get ownership from device0");
+
 	if (!err && bdev->data->lp_mbox_supported &&
 	    test_bit(BTMTKSDIO_PATCH_ENABLED, &bdev->tx_state))
 		err = readx_poll_timeout(btmtksdio_drv_own_query_79xx, bdev,
@@ -373,7 +376,7 @@ out:
 	sdio_release_host(bdev->func);
 
 	if (err < 0)
-		bt_dev_err(bdev->hdev, "Cannot get ownership from device");
+		bt_dev_err(bdev->hdev, "Cannot get ownership from device1");
 
 	return err;
 }
@@ -885,6 +888,14 @@ static int mt79xx_setup(struct hci_dev *hdev, const char *fwname)
 		return err;
 	}
 
+	err = btmtksdio_fw_pmctrl(bdev);
+	if (err < 0)
+		return err;
+
+	err = btmtksdio_drv_pmctrl(bdev);
+	if (err < 0)
+		return err;
+
 	/* Enable Bluetooth protocol */
 	wmt_params.op = BTMTK_WMT_FUNC_CTRL;
 	wmt_params.flag = 0;
@@ -1127,14 +1138,6 @@ static int btmtksdio_setup(struct hci_dev *hdev)
 			 "mediatek/BT_RAM_CODE_MT%04x_1_%x_hdr.bin",
 			 dev_id & 0xffff, (fw_version & 0xff) + 1);
 		err = mt79xx_setup(hdev, fwname);
-		if (err < 0)
-			return err;
-
-		err = btmtksdio_fw_pmctrl(bdev);
-		if (err < 0)
-			return err;
-
-		err = btmtksdio_drv_pmctrl(bdev);
 		if (err < 0)
 			return err;
 
