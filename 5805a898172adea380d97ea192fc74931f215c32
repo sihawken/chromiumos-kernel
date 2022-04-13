@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a9b5071_610a5bf5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-13T01:43:35Z",
+      "side": 1,
+      "message": "This needs to be marked as CHROMIUM if you are not planning to post it on the list as a followup to Sean\u0027s patch.",
+      "revId": "5805a898172adea380d97ea192fc74931f215c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b4767d9a_6cc15e0c",
@@ -14,6 +31,57 @@
       "writtenOn": "2022-04-13T01:12:26Z",
       "side": 1,
       "message": "This is different from Suleiman\u0027s \"Use refined tsc value\" patch in that it unifies access to this variable and replaces every use of cpu_tsc_khz with this. \n\nI am working on either having seanjc@google.com update his \"do not snapshot tsc\" patch with this or get it to upstream independently but posting this to get fix into chromeos faster",
+      "revId": "5805a898172adea380d97ea192fc74931f215c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc83f6ce_58026e55",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2592,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-13T01:43:35Z",
+      "side": 1,
+      "message": "static?",
+      "revId": "5805a898172adea380d97ea192fc74931f215c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28d7f320_20cb388f",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-13T01:43:35Z",
+      "side": 1,
+      "message": "Instead of having conditional here can we make sure that we seed the right value into per-cput variables to begin with in case of constant TSC?",
+      "revId": "5805a898172adea380d97ea192fc74931f215c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77da627_8707fdef",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2620,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-13T01:43:35Z",
+      "side": 1,
+      "message": "There are more calls to __cpU_tsc_khz(), can we audit them and see if they also need be changed?",
       "revId": "5805a898172adea380d97ea192fc74931f215c32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
