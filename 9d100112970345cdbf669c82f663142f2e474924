@@ -69,6 +69,24 @@
       "parentUuid": "02a279ab_69826886",
       "revId": "9d100112970345cdbf669c82f663142f2e474924",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5388d14_65e576a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-04-13T22:41:10Z",
+      "side": 1,
+      "message": "\u003e Ok. Let\u0027s land it. I assume go/herobrine:needsupstream doesn\u0027t exist?\n\nYeah, I\u0027ve just been using the trogdor one because it\u0027s pretty much the same folks involved. If you want to create the herobrine equivalent that\u0027s fine too... I guess you could create a new hotlist or we could rename the existing hotlist if we can come up with a good unified name?",
+      "parentUuid": "1a8a5650_8733362d",
+      "revId": "9d100112970345cdbf669c82f663142f2e474924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
