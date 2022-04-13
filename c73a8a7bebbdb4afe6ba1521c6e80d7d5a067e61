@@ -16,6 +16,24 @@
       "message": "Please fix the merge conflicts",
       "revId": "c73a8a7bebbdb4afe6ba1521c6e80d7d5a067e61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bf00bab_dee0af52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-04-13T16:28:37Z",
+      "side": 1,
+      "message": "Hi Parth, what merge conflicts? Gerrit is reporting a merge conflict simply because  it can\u0027t merge directly to main, it depends on the patch below. See the struct for the register patch list.",
+      "parentUuid": "381f1fae_6343deb8",
+      "revId": "c73a8a7bebbdb4afe6ba1521c6e80d7d5a067e61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
