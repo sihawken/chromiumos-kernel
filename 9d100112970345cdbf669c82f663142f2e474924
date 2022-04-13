@@ -51,6 +51,24 @@
       "message": "No objection from me for this to land earlier, but please file a tracking bug and link it here if you haven\u0027t already done so. I don\u0027t know this file myself very well, but +2 based on Alex\u0027s review / testing and all your research.\n\nNOTE: I responded upstream, but presumably this can also be fixed by removing the item from the .dtsi file. That would give us double the chances to get it landed upstream sooner. ;-)",
       "revId": "9d100112970345cdbf669c82f663142f2e474924",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a8a5650_8733362d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-04-13T22:39:28Z",
+      "side": 1,
+      "message": "Ok. Let\u0027s land it. I assume go/herobrine:needsupstream doesn\u0027t exist?",
+      "parentUuid": "02a279ab_69826886",
+      "revId": "9d100112970345cdbf669c82f663142f2e474924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
