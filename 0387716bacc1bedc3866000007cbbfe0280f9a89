@@ -88,6 +88,24 @@
       "parentUuid": "3abd7897_7f897b3d",
       "revId": "0387716bacc1bedc3866000007cbbfe0280f9a89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50dc29e1_0513c1a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-04-13T21:18:14Z",
+      "side": 1,
+      "message": "I\u0027m not sure what a github link to a CHROMIUM patch is for? \n\nIt looks like there are still comments on your most recent patch + a request to respin. I see \u003chttps://lore.kernel.org/r/CAJKOXPf38LTFzjP0mDEu0wo3AmTPLgU_jv7t+TXxJTuVtoVkVw@mail.gmail.com/\u003e.\n\nYou should be responding to / resolving upstream feedback.",
+      "parentUuid": "875e6075_b721e5c0",
+      "revId": "0387716bacc1bedc3866000007cbbfe0280f9a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
