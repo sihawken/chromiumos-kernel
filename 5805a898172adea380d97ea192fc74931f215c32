@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "885d2f60_49381736",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1529254
+      },
+      "writtenOn": "2022-04-13T02:17:20Z",
+      "side": 1,
+      "message": "I am planning to either post it as followup or just have Sean amend his (since it still isn\u0027t merged despite Paolo saying its queued)\n\nI guess I wanted feedback and have this ready in case we need to push faster as everyone wants this fixed before M102 will be promoted to \"beta\" on April 28",
+      "parentUuid": "2a9b5071_610a5bf5",
+      "revId": "5805a898172adea380d97ea192fc74931f215c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b4767d9a_6cc15e0c",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a06689b6_8b390153",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2592,
+      "author": {
+        "id": 1529254
+      },
+      "writtenOn": "2022-04-13T02:17:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dc83f6ce_58026e55",
+      "revId": "5805a898172adea380d97ea192fc74931f215c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28d7f320_20cb388f",
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6893363c_0c9cfa81",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 1529254
+      },
+      "writtenOn": "2022-04-13T02:17:20Z",
+      "side": 1,
+      "message": "Not really, the whole issue is that since we build kvm into kernel it is initialized before TSC is calibrated. Most of the world use kvm as a module and never experience these. There is some explanation of the approach here in Sean\u0027s patch: https://lore.kernel.org/all/20220225013929.3577699-1-seanjc@google.com/",
+      "parentUuid": "28d7f320_20cb388f",
+      "revId": "5805a898172adea380d97ea192fc74931f215c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e77da627_8707fdef",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-04-13T01:43:35Z",
       "side": 1,
       "message": "There are more calls to __cpU_tsc_khz(), can we audit them and see if they also need be changed?",
+      "revId": "5805a898172adea380d97ea192fc74931f215c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "487e1e9f_6c218481",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2620,
+      "author": {
+        "id": 1529254
+      },
+      "writtenOn": "2022-04-13T02:17:20Z",
+      "side": 1,
+      "message": "I don\u0027t believe I missed any reads of this, which ones are you thinking about?",
+      "parentUuid": "e77da627_8707fdef",
       "revId": "5805a898172adea380d97ea192fc74931f215c32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
