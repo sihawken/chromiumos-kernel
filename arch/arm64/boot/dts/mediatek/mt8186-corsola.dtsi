@@ -1491,6 +1491,7 @@
 	status = "okay";
 	pinctrl-names = "default";
 	pinctrl-0 = <&scp_pins>;
+	firmware-name = "scp.img";
 
 	cros_ec {
 		compatible = "google,cros-ec-rpmsg";
