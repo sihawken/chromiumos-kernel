@@ -34,6 +34,23 @@
       "parentUuid": "9414d31f_02ecdfd9",
       "revId": "9d100112970345cdbf669c82f663142f2e474924",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a279ab_69826886",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-04-13T20:57:51Z",
+      "side": 1,
+      "message": "No objection from me for this to land earlier, but please file a tracking bug and link it here if you haven\u0027t already done so. I don\u0027t know this file myself very well, but +2 based on Alex\u0027s review / testing and all your research.\n\nNOTE: I responded upstream, but presumably this can also be fixed by removing the item from the .dtsi file. That would give us double the chances to get it landed upstream sooner. ;-)",
+      "revId": "9d100112970345cdbf669c82f663142f2e474924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
