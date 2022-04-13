@@ -42,6 +42,11 @@
 	};
 };
 
+&keyboard_controller {
+	/delete-property/keypad,num-rows;
+	/delete-property/keypad,num-columns;
+};
+
 &i2c0 {
 	status = "okay";
 

@@ -41,6 +41,11 @@
 	};
 };
 
+&keyboard_controller {
+	/delete-property/keypad,num-rows;
+	/delete-property/keypad,num-columns;
+};
+
 &bluetooth {
 	firmware-name = "nvm_00440302_i2s_eu.bin";
 };
