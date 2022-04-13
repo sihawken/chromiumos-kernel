@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4767d9a_6cc15e0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529254
+      },
+      "writtenOn": "2022-04-13T01:12:26Z",
+      "side": 1,
+      "message": "This is different from Suleiman\u0027s \"Use refined tsc value\" patch in that it unifies access to this variable and replaces every use of cpu_tsc_khz with this. \n\nI am working on either having seanjc@google.com update his \"do not snapshot tsc\" patch with this or get it to upstream independently but posting this to get fix into chromeos faster",
+      "revId": "5805a898172adea380d97ea192fc74931f215c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
