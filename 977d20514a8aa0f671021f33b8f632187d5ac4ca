@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf91b3dd_1ff83cea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469103
+      },
+      "writtenOn": "2022-04-14T02:15:54Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1:\n\u003e \n\u003e The change is not in the configured time window. Rubber Stamper is only allowed to review reverts within 1 second(s). Learn more: go/rubber-stamper-user-guide.\n\n",
+      "revId": "977d20514a8aa0f671021f33b8f632187d5ac4ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
