@@ -22,6 +22,53 @@
       },
       "revId": "eb6c24d58faf644069298dae6a54a7757271f405",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52966cfd_6287eca6",
+        "filename": "chromeos/config/chromeos/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-04-14T18:02:45Z",
+      "side": 0,
+      "message": "it\u0027s \u0027select\u0027ed by DM_INTEGRITY, so its default is \u003dy. We only save non-default options in these configs.",
+      "parentUuid": "17c5fe6a_63d6b79b",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "eb6c24d58faf644069298dae6a54a7757271f405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c220cc09_abd6496f",
+        "filename": "chromeos/config/chromeos/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-04-14T18:02:45Z",
+      "side": 0,
+      "message": "@bgeffon: if you want ZRAM enabled *everywhere* (currently it\u0027s not on reven configurations), you need to enable a compatible CRYPTO option there. e.g.:\n\necho CONFIG_CRYPTO_LZO\u003dm \u003e\u003e chromeos/config/chromeos/base.config\necho CONFIG_ZRAM\u003dm \u003e\u003e chromeos/config/chromeos/base.config\nchromeos/scripts/kernelconfig olddefconfig\n\nThen you\u0027ll see that ZRAM\u003dm, ZRAM_MEMORY_TRACKING\u003dy, etc., will stay here in base.config.",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 477,
+        "endChar": 23
+      },
+      "revId": "eb6c24d58faf644069298dae6a54a7757271f405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
