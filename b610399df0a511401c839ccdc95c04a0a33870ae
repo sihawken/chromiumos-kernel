@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3518e18b_d2da574e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-04-14T17:11:10Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this was a flake or not. These patches are touching wifi and I\u0027m seeing the following test errors: \n\n* bluetooth_AdapterSAHealth.sa_valid_address_test\n* bluetooth_AdapterSAHealth.sa_basic_test\n* bluetooth_AdapterSAHealth.sa_dbus_api_tests\n\nThe DUT is failing to provision. Could there be a kernel panic early on?",
+      "revId": "b610399df0a511401c839ccdc95c04a0a33870ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
