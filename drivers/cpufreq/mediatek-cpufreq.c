@@ -52,6 +52,7 @@ struct mtk_cpu_dvfs_info {
 	int opp_cpu;
 	unsigned long opp_freq;
 	const struct mtk_cpufreq_platform_data *soc_data;
+	int trcking_retry_max;
 };
 
 static struct platform_device *cpufreq_pdev;
@@ -86,6 +87,7 @@ static int mtk_cpufreq_voltage_tracking(struct mtk_cpu_dvfs_info *info,
 	struct regulator *proc_reg = info->proc_reg;
 	struct regulator *sram_reg = info->sram_reg;
 	int pre_vproc, pre_vsram, new_vsram, vsram, vproc, ret;
+	int count = 0;
 
 	pre_vproc = regulator_get_voltage(proc_reg);
 	if (pre_vproc < 0) {
@@ -151,6 +153,12 @@ static int mtk_cpufreq_voltage_tracking(struct mtk_cpu_dvfs_info *info,
 
 		pre_vproc = vproc;
 		pre_vsram = vsram;
+
+		if (count++ > info->trcking_retry_max) {
+			dev_err(info->cpu_dev,
+				"over loop count(%d), failed to set voltage: %d\n", count);
+			return -EINVAL;
+		}
 	} while (vproc != new_vproc || vsram != new_vsram);
 
 	return 0;
@@ -336,8 +344,11 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 {
 	struct device *cpu_dev;
 	struct dev_pm_opp *opp;
+	const struct mtk_cpufreq_platform_data *data;
 	unsigned long rate;
 	int ret;
+
+	data = info->soc_data;
 
 	cpu_dev = get_cpu_device(cpu);
 	if (!cpu_dev) {
@@ -436,6 +447,12 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 	 * for this CPU power domain.
 	 */
 	info->need_voltage_tracking = (info->sram_reg != NULL);
+
+	/* Expected value multiply by 3. */
+	info->trcking_retry_max =
+		3 * DIV_ROUND_UP(max(data->sram_max_volt, data->proc_max_volt) -
+				 data->sram_min_volt,
+				 data->min_volt_shift);
 
 	return 0;
 
