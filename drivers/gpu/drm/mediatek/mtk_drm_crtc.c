@@ -24,7 +24,6 @@
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_gem.h"
 #include "mtk_drm_plane.h"
-
 /*
  * struct mtk_drm_crtc - MediaTek specific crtc structure.
  * @base: crtc object.
@@ -38,6 +37,19 @@
  *
  * TODO: Needs update: this header is missing a bunch of member descriptions.
  */
+struct mtk_disp_gamma {
+	struct clk *clk;
+	void __iomem *regs;
+	struct cmdq_client_reg cmdq_reg;
+	const struct mtk_disp_gamma_data *data;
+};
+
+struct mtk_disp_gamma_data {
+		bool has_dither;
+		bool lut_diff;
+		int lut_size;
+};
+
 struct mtk_drm_crtc {
 	struct drm_crtc			base;
 	bool				enabled;
@@ -962,9 +974,11 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 		mtk_crtc->ddp_comp[i] = comp;
 
 		if (comp->funcs) {
-			if (comp->funcs->gamma_set)
-				gamma_lut_size = MTK_LUT_SIZE;
-
+			if (comp->funcs->gamma_set){
+				if (comp->funcs->gamma_size)
+					gamma_lut_size = comp->funcs->gamma_size(0);
+				
+			}
 			if (comp->funcs->ctm_set)
 				has_ctm = true;
 		}
