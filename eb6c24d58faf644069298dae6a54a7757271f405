@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17c5fe6a_63d6b79b",
+        "filename": "chromeos/config/chromeos/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-04-14T17:05:02Z",
+      "side": 0,
+      "message": "Does this get added back somewhere else, am I missing something?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "eb6c24d58faf644069298dae6a54a7757271f405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
