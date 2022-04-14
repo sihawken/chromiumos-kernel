@@ -122,6 +122,22 @@
 			qcom,client-id = <1>;
 			qcom,vmid = <15>;
 		};
+
+		dump_mem: mem_dump_region {
+			compatible = "shared-dma-pool";
+			reusable;
+			size = <0 0x2400000>;
+		};
+
+		/* global autoconfigured region for contiguous allocations */
+		linux,cma {
+			compatible = "shared-dma-pool";
+			alloc-ranges = <0 0x00000000 0 0xffffffff>;
+			reusable;
+			alignment = <0 0x400000>;
+			size = <0 0x4000000>;
+			linux,cma-default;
+		};
 	};
 
 	cpus {
@@ -657,6 +673,94 @@
 		ranges = <0 0 0 0 0x10 0>;
 		dma-ranges = <0 0 0 0 0x10 0>;
 		compatible = "simple-bus";
+
+		qcom,msm-imem@146aa000 {
+			compatible = "qcom,msm-imem";
+			reg = <0 0x146aa000 0 0x2000>;
+			ranges = <0x0 0 0x0 0x146aa000 0x0 0x2000>;
+			#address-cells = <2>;
+			#size-cells = <2>;
+
+			mem_dump_table@10 {
+				compatible = "qcom,msm-imem-mem_dump_table";
+				reg = <0 0x10 0 8>;
+			};
+
+			kaslr_offset@6d0 {
+				compatible = "qcom,msm-imem-kaslr_offset";
+				reg = <0 0x6d0 0 12>;
+			};
+
+			pil@94c {
+			        compatible = "qcom,msm-imem-pil";
+			        reg = <0x0 0x94c 0x0 0x4>;
+			};
+
+			dload_mode@1c00 {
+			        compatible = "qcom,msm-imem-dload_mode";
+			        reg = <0 0x1c00 0 0x4>;
+			};
+		};
+
+		mem_dump {
+			compatible = "qcom,mem-dump";
+			memory-region = <&dump_mem>;
+
+			rpmh {
+				qcom,dump-size = <0x2000000>;
+				qcom,dump-id = <0xec>;
+			};
+
+			rpm_sw {
+				qcom,dump-size = <0x28000>;
+				qcom,dump-id = <0xea>;
+			};
+
+			pmic {
+				qcom,dump-size = <0x10000>;
+				qcom,dump-id = <0xe4>;
+			};
+
+			fcm {
+				qcom,dump-size = <0x8400>;
+				qcom,dump-id = <0xee>;
+			};
+
+			etf_swao {
+				qcom,dump-size = <0x10000>;
+				qcom,dump-id = <0xf1>;
+			};
+
+			etr_reg {
+				qcom,dump-size = <0x1000>;
+				qcom,dump-id = <0x100>;
+			};
+
+			etfswao_reg {
+				qcom,dump-size = <0x1000>;
+				qcom,dump-id = <0x102>;
+			};
+
+			misc_data {
+				qcom,dump-size = <0x1000>;
+				qcom,dump-id = <0xe8>;
+			};
+
+			etf_lpass {
+				qcom,dump-size = <0x4000>;
+				qcom,dump-id = <0xf4>;
+			};
+
+			etflpass_reg {
+				qcom,dump-size = <0x1000>;
+				qcom,dump-id = <0x104>;
+			};
+		};
+
+		restart@c264000 {
+			compatible = "qcom,pshold";
+			reg = <0 0x0c264000 0 0x4>;
+		};
 
 		gcc: clock-controller@100000 {
 			compatible = "qcom,gcc-sc7180";
