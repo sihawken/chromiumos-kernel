@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "612b3044_81056784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-04-14T23:07:19Z",
+      "side": 1,
+      "message": "please make sure you run the pre-submits in the future (i.e., `repo upload`, and DON\u0027T use --no-verify):\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3587548",
+      "revId": "125babdda332adb7418462dc836cca74a6724a52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
