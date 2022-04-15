@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6190e1c4_a5a1baf4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 2014,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-04-15T20:27:44Z",
+      "side": 1,
+      "message": "This node overlaps with lpasscc. I reported it on the list but I suspect Bjorn won\u0027t rework the tree to drop this patch. I assume we\u0027ll fix forward.",
+      "range": {
+        "startLine": 2014,
+        "startChar": 0,
+        "endLine": 2014,
+        "endChar": 34
+      },
+      "revId": "3a90a958b354465fbba7695668d4dc17911d2dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
