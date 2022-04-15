@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c732a9f_a73f0f40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360892
+      },
+      "writtenOn": "2022-04-15T02:10:31Z",
+      "side": 1,
+      "message": "Already merged by patch bot\n\ncommit f5876f515b78f9d8f854e5796ea336b48acb6ee3\nAuthor: Linux Patches Robot \u003clinux-patches-robot@chromeos-missing-patches.google.com.iam.gserviceaccount.com\u003e\nDate:   Mon Mar 28 01:20:02 2022 +0000\n\n    UPSTREAM: ASoC: cs35l41: Fix max number of TX channels\n\n    This device only has 4 TX channels.\n\n    Fixes: fe1024d50477b (\"ASoC: cs35l41: Combine adjacent register writes\")\n    Signed-off-by: Lucas Tanure \u003ctanureal@opensource.cirrus.com\u003e\n    Acked-by: Charles Keepax \u003cckeepax@opensource.cirrus.com\u003e\n    Link: https://lore.kernel.org/r/20220303173059.269657-3-tanureal@opensource.cirrus.com\n    Signed-off-by: Mark Brown \u003cbroonie@kernel.org\u003e\n    (cherry picked from commit 16639d39bdf577168d3fe34315917a94365c8d19)\n\n    BUG\u003db:186972464\n    TEST\u003dODM tests audio function on Vell\n\n    Signed-off-by: Linux Patches Robot \u003clinux-patches-robot@chromeos-missing-patches.google.com.iam.gserviceaccount.com\u003e\n    Change-Id: Ie9f0c81bdf8b12dc7b4425e3a0b2504f9e0f3461\n    Reviewed-on: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3555121\n    Reviewed-by: Sean Paul \u003cseanpaul@chromium.org\u003e\n    Reviewed-by: Curtis Malainey \u003ccujomalainey@chromium.org\u003e\n    Commit-Queue: Guenter Roeck \u003cgroeck@chromium.org\u003e\n    Tested-by: Guenter Roeck \u003cgroeck@chromium.org\u003e\n",
+      "revId": "25129478e83421f453df657ad01661e70771a15f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
