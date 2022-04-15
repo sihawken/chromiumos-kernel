@@ -52,6 +52,47 @@
       "parentUuid": "f83a35f0_c3c70d68",
       "revId": "8c1b644bd6771b0e0ef50ec097f32a41ccf9b6c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4997a337_b57f3ed3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1493278
+      },
+      "writtenOn": "2022-04-15T09:49:38Z",
+      "side": 1,
+      "message": "This is not what I mean. \nAssume the lut is 3, 2, 1. The data written to lut_base will be 3, 1, 1. Right?\nMy assumption is the processing accepting 3, 1, 1 needs to know the original 3, 2, 1 because they are the intended values. I don\u0027t understand how 3, 2, 1 can be reconstructed from 3, 1, 1. Or my assumption is incorrect. If that so can you show me how the lut will be used.",
+      "parentUuid": "266ec88e_c06469d9",
+      "revId": "8c1b644bd6771b0e0ef50ec097f32a41ccf9b6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5022295_177005f6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1493278
+      },
+      "writtenOn": "2022-04-15T09:49:38Z",
+      "side": 1,
+      "message": "Why abs is needed here? How can the original intended color is recovered after the abs is applied?",
+      "range": {
+        "startLine": 80,
+        "startChar": 14,
+        "endLine": 80,
+        "endChar": 17
+      },
+      "revId": "8c1b644bd6771b0e0ef50ec097f32a41ccf9b6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
