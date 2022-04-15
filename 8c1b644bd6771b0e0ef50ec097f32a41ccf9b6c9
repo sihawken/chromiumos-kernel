@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7060156a_2b0684f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2022-04-15T10:57:52Z",
+      "side": 1,
+      "message": "3, 1, 1 only software write to hardware register.\n hardware know which register is gamma lut value, and which is diff value\n hardware will recover the gamma lut to 3 2 1 to process data",
+      "parentUuid": "4997a337_b57f3ed3",
+      "revId": "8c1b644bd6771b0e0ef50ec097f32a41ccf9b6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5022295_177005f6",
@@ -85,6 +103,30 @@
       "writtenOn": "2022-04-15T09:49:38Z",
       "side": 1,
       "message": "Why abs is needed here? How can the original intended color is recovered after the abs is applied?",
+      "range": {
+        "startLine": 80,
+        "startChar": 14,
+        "endLine": 80,
+        "endChar": 17
+      },
+      "revId": "8c1b644bd6771b0e0ef50ec097f32a41ccf9b6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edba831c_258815b1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2022-04-15T10:57:52Z",
+      "side": 1,
+      "message": "mediatek gamma support both increase and decrease gamma lut\nincrease lut like 0 2 4 6 8\ndecrease lut like 8 6 4 2 0\nabs could cover both these two use case",
+      "parentUuid": "a5022295_177005f6",
       "range": {
         "startLine": 80,
         "startChar": 14,
