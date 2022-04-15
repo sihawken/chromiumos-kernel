@@ -38,6 +38,13 @@ static const struct of_device_id of_match_clk_mt2701_hif[] = {
 	{}
 };
 
+static struct mtk_clk_rst_data clk_rst_data = {
+	.supported = true,
+	.version = MTK_RST_V1,
+	.reg_num = 1,
+	.reg_ofs = 0x34,
+};
+
 static int clk_mt2701_hif_probe(struct platform_device *pdev)
 {
 	struct clk_onecell_data *clk_data;
@@ -57,9 +64,9 @@ static int clk_mt2701_hif_probe(struct platform_device *pdev)
 		return r;
 	}
 
-	mtk_register_reset_controller(node, 1, 0x34);
+	r = mtk_clk_register_rst_ctrl(node, &clk_rst_data);
 
-	return 0;
+	return r;
 }
 
 static struct platform_driver clk_mt2701_hif_drv = {
