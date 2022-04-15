@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d789af_90d24d70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2022-04-15T11:04:51Z",
+      "side": 1,
+      "message": "software set 3, 1, 1\nhardare know the second 1 is diff value, then use last value 3 - diff value 1 can reconstructed 2.\nhardware just need revert this process",
+      "parentUuid": "7060156a_2b0684f8",
+      "revId": "8c1b644bd6771b0e0ef50ec097f32a41ccf9b6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5022295_177005f6",
