@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8896616d_1db24fbc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2022-04-15T17:37:42Z",
+      "side": 1,
+      "message": "BUG\u003dinsert ramdump bug here\nTEST\u003dHow do you exercise ramdump (and ideally how do you exercise just this CL)",
+      "revId": "5f8a54108f97377b1aa507b0e9d7e51bc462bb2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd276678_3ab964d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2022-04-15T17:37:42Z",
+      "side": 1,
+      "message": "Is there a reason why most of these patches can\u0027t be sent upstream and submitted properly? Otherwise it seems like we have the yearly \"how does ramdump work?\" bugs.",
+      "revId": "5f8a54108f97377b1aa507b0e9d7e51bc462bb2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
