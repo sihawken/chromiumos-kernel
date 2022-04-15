@@ -978,11 +978,6 @@ static int __maybe_unused mtk_pcie_suspend_noirq(struct device *dev)
 		return err;
 	}
 
-	/* Pull down the PERST# pin */
-	val = readl_relaxed(port->base + PCIE_RST_CTRL_REG);
-	val |= PCIE_PE_RSTB;
-	writel_relaxed(val, port->base + PCIE_RST_CTRL_REG);
-
 	dev_dbg(port->dev, "entered L2 states successfully");
 
 	mtk_pcie_irq_save(port);
