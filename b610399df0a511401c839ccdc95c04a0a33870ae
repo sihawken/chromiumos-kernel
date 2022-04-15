@@ -52,6 +52,24 @@
       "parentUuid": "870a2d74_bd9a1c08",
       "revId": "b610399df0a511401c839ccdc95c04a0a33870ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66ccebbe_e245ea8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-04-15T14:51:56Z",
+      "side": 1,
+      "message": "The fix for hana has landed. Feel free to CQ+2. Thanks for your patience.",
+      "parentUuid": "729887f1_8fab2d78",
+      "revId": "b610399df0a511401c839ccdc95c04a0a33870ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
