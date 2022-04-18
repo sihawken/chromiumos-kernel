@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a876a29a_2982e00e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1326443
+      },
+      "writtenOn": "2022-04-18T05:38:43Z",
+      "side": 1,
+      "message": "I thought since it is not to be merged, will skip this. But will add this in next version. Steps to collect ramdump is more detailed and is present in the bug in a better way, will just add a test to enter download mode like sysrq-trigger.",
+      "parentUuid": "8896616d_1db24fbc",
+      "revId": "5f8a54108f97377b1aa507b0e9d7e51bc462bb2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cd276678_3ab964d9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2022-04-15T17:37:42Z",
       "side": 1,
       "message": "Is there a reason why most of these patches can\u0027t be sent upstream and submitted properly? Otherwise it seems like we have the yearly \"how does ramdump work?\" bugs.",
+      "revId": "5f8a54108f97377b1aa507b0e9d7e51bc462bb2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acaa8281_fa3826ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326443
+      },
+      "writtenOn": "2022-04-18T05:38:43Z",
+      "side": 1,
+      "message": "There was already an attempt but it wasn\u0027t accepted - https://lore.kernel.org/lkml/cover.1628757036.git.saiprakash.ranjan@codeaurora.org/\n\nAnd these patches are just the tip of the iceberg, there are a lot of other debug patches which are needed by internal teams, so even if we do upstream a few of this, we still have enough work on other debug patches. So once a year doesn\u0027t sound too bad, I can support them as I am already supporting debug patches for internal teams.\n\nNote that remoteproc panic changes might be sent upstream when I discussed with Sibi.",
+      "parentUuid": "cd276678_3ab964d9",
       "revId": "5f8a54108f97377b1aa507b0e9d7e51bc462bb2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
