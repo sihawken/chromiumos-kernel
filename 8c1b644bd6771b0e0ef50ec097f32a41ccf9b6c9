@@ -201,6 +201,30 @@
       },
       "revId": "8c1b644bd6771b0e0ef50ec097f32a41ccf9b6c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f43b6b_08b4ff26",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1493278
+      },
+      "writtenOn": "2022-04-18T07:24:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0882773d_2eebcb02",
+      "range": {
+        "startLine": 80,
+        "startChar": 14,
+        "endLine": 80,
+        "endChar": 17
+      },
+      "revId": "8c1b644bd6771b0e0ef50ec097f32a41ccf9b6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
