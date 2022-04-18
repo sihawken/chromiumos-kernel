@@ -153,6 +153,30 @@
       },
       "revId": "8c1b644bd6771b0e0ef50ec097f32a41ccf9b6c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b261706b_8185263f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1493278
+      },
+      "writtenOn": "2022-04-18T03:48:03Z",
+      "side": 1,
+      "message": "So the lut is either increasing or decreasing but not alternating. For example, 3,2,1,2 is not possible. Is it correct?",
+      "parentUuid": "edba831c_258815b1",
+      "range": {
+        "startLine": 80,
+        "startChar": 14,
+        "endLine": 80,
+        "endChar": 17
+      },
+      "revId": "8c1b644bd6771b0e0ef50ec097f32a41ccf9b6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
