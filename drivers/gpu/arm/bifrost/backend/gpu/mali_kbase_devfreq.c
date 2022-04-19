@@ -492,7 +492,10 @@ static int kbase_devfreq_init_core_mask_table(struct kbase_device *kbdev)
 		goto skip_volt_bin;
 	}
 
+	dev_err(kbdev->dev, "Buffer: 0x%X\n", *buf);
+
 	table_count = of_property_count_u32_elems(kbdev->dev->of_node, "volt-bin-mapping");
+	dev_err(kbdev->dev, "table_count %d\n", table_count);
 
 	if (table_count > MAX_TABS)
 		table_count = MAX_TABS;
@@ -506,6 +509,7 @@ static int kbase_devfreq_init_core_mask_table(struct kbase_device *kbdev)
 		if (*buf == table_mapping[idx]) {
 			err = snprintf(opp_microvolt_name, sizeof(opp_microvolt_name),
 					"opp-microvolt-bin%d", table_mapping[idx]);
+			dev_err(kbdev->dev, "Idx: %d microvolt name %s\n", idx, opp_microvolt_name);
 			if (err < 0) {
 				dev_err(kbdev->dev, "Invalid opp microvolt name\n");
 				goto skip_volt_bin;
@@ -632,8 +636,8 @@ skip_volt_bin:
 		}
 #endif
 
-		dev_info(kbdev->dev, "OPP %d : opp_freq=%llu core_mask=%llx\n",
-				i, opp_freq, core_mask);
+		dev_info(kbdev->dev, "OPP %d : opp_freq=%llu vgpu:%u vsram:%u core_mask=%llx\n",
+				i, opp_freq, opp_volts[0], opp_volts[1], core_mask);
 
 		i++;
 	}
