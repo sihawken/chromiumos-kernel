@@ -139,26 +139,16 @@ static int sc7280_rt5682_init(struct snd_soc_pcm_runtime *rtd)
 				SND_SOC_DAIFMT_I2S);
 
 	/* Configure PLL1 for codec */
-	/*
 	ret = snd_soc_dai_set_pll(codec_dai, RT5682S_PLL2, RT5682S_PLL_S_MCLK,
 					DEFAULT_MCLK_RATE, RT5682_PLL1_FREQ);
-	*/
 
-	ret = snd_soc_dai_set_pll(codec_dai, RT5682S_PLL1, RT5682S_PLL_S_BCLK1,
-					1536000, RT5682_PLL1_FREQ);
 	if (ret) {
 			dev_err(rtd->dev, "can't set codec pll: %d\n", ret);
 			return ret;
 	}
 
 	/* Configure sysclk for codec */
-	/*
 	ret = snd_soc_dai_set_sysclk(codec_dai, RT5682S_SCLK_S_PLL2,
-					RT5682_PLL1_FREQ,
-					SND_SOC_CLOCK_IN);
-	*/
-
-	ret = snd_soc_dai_set_sysclk(codec_dai, RT5682S_SCLK_S_PLL1,
 					RT5682_PLL1_FREQ,
 					SND_SOC_CLOCK_IN);
 
