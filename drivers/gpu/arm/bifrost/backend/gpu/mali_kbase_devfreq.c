@@ -612,8 +612,8 @@ static int kbase_devfreq_init_core_mask_table(struct kbase_device *kbdev)
 		}
 #endif
 
-		dev_info(kbdev->dev, "OPP %d : opp_freq=%llu core_mask=%llx\n",
-				i, opp_freq, core_mask);
+		dev_info(kbdev->dev, "OPP %d : opp_freq=%llu vgpu:%u vsram:%u core_mask=%llx\n",
+				i, opp_freq, opp_volts[0], opp_volts[1], core_mask);
 
 		i++;
 	}
