@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e68f8ce_29d6f8f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355245
+      },
+      "writtenOn": "2022-04-19T07:13:44Z",
+      "side": 1,
+      "message": "don\u0027t we need to enable it for arm64 as well?",
+      "revId": "d1641da3aa26cabe0b63fd312f41147e455f5d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
