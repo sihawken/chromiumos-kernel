@@ -491,12 +491,16 @@ static int kbase_devfreq_init_core_mask_table(struct kbase_device *kbdev)
 		goto choosing_opp_idx;
 	}
 
+	dev_err(kbdev->dev, "Buffer: 0x%X\n", *buf);
+
 	err = of_property_read_u32(kbdev->dev->of_node, "volt-bin-mask", &vb_mask);
 
 	if (err != 0)
 		goto choosing_opp_idx;
+	dev_err(kbdev->dev, "VB_mask %d\n", vb_mask);
 
 	table_count = of_property_count_u32_elems(kbdev->dev->of_node, "volt-bin-mapping");
+	dev_err(kbdev->dev, "table_count %d\n", table_count);
 
 	if (table_count > MAX_TABS)
 		table_count = MAX_TABS;
@@ -507,12 +511,14 @@ static int kbase_devfreq_init_core_mask_table(struct kbase_device *kbdev)
 		goto choosing_opp_idx;
 
 	for (idx = 0; idx < table_count; idx++) {
+		dev_err(kbdev->dev, "Idx: %d table_mapping %d\n", idx, table_mapping[idx]);
 		if ((*buf & vb_mask) == table_mapping[idx])
 			opp_table_idx = idx;
 	}
 
 choosing_opp_idx:
 	kfree(buf);
+	dev_err(kbdev->dev, "Using opp index: %d\n", opp_table_idx);
 	opp_node = of_parse_phandle(kbdev->dev->of_node,
 			"operating-points-v2", opp_table_idx);
 
@@ -628,8 +634,8 @@ choosing_opp_idx:
 		}
 #endif
 
-		dev_info(kbdev->dev, "OPP %d : opp_freq=%llu core_mask=%llx\n",
-				i, opp_freq, core_mask);
+		dev_info(kbdev->dev, "OPP %d : opp_freq=%llu vgpu:%u vsram:%u core_mask=%llx\n",
+				i, opp_freq, opp_volts[0], opp_volts[1], core_mask);
 
 		i++;
 	}
