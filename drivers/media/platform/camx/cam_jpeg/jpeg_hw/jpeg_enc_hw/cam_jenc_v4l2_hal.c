@@ -38,7 +38,6 @@
 #define JENC_IRQ_TYPE_SESSION_DONE 0x1
 
 #define JENC_DQT_TABLE_COL  8
-#define JENC_MAX_DMI_INDEX 64
 #define JENC_DQT_QFP_SHIFT 20
 
 // QC JFIF Header and definition
@@ -1210,48 +1209,54 @@ static void jenc_hal_dmi_tables_apply(struct jenc_context *jctx, struct vb2_buff
 		dev_err(jctx->dev, "Get plane vaddr failed\n");
 	}
 
-	/* DMI upload start sequence */
-	wr_pair.off = JENC_DMI_ADDR_REG;
-	wr_pair.val = addr.w32;
-	cam_jpeg_enc_write(jctx->jenc->hw_priv, &wr_pair, 1);
+	if (jctx->quality_programmed != jctx->quality_requested) {
+		/* DMI upload start sequence */
+		wr_pair.off = JENC_DMI_ADDR_REG;
+		wr_pair.val = addr.w32;
+		cam_jpeg_enc_write(jctx->jenc->hw_priv, &wr_pair, 1);
 
-	wr_pair.off = JENC_DMI_CFG_REG;
-	wr_pair.val = pcfg.w32;
-	cam_jpeg_enc_write(jctx->jenc->hw_priv, &wr_pair, 1);
+		wr_pair.off = JENC_DMI_CFG_REG;
+		wr_pair.val = pcfg.w32;
+		cam_jpeg_enc_write(jctx->jenc->hw_priv, &wr_pair, 1);
 
-	/* DMI Luma upload */
-	for (i = 0; i < ARRAY_SIZE(dqt_luma_base); i++) {
-		dqt_val = jenc_hal_calculate_dqt(jctx, dqt_luma_base[i]);
-		idx = zz_lookup_table[i];
-		dqt_ptr->dqt_table1[idx] = dqt_val;
-		reg_val = div_u64((u32)U16_MAX + 1, dqt_val);
-		wr_pair.off = JENC_DMI_DATA_REG;
-		wr_pair.val = clamp_t(u32, reg_val, 0, U16_MAX);
-		if (cam_jpeg_enc_write(jctx->jenc->hw_priv, &wr_pair, 1))
-			break;
+		/* DMI Luma upload */
+		for (i = 0; i < ARRAY_SIZE(dqt_luma_base); i++) {
+			dqt_val = jenc_hal_calculate_dqt(jctx, dqt_luma_base[i]);
+			idx = zz_lookup_table[i];
+			jctx->last_dqt_table1[idx] = dqt_val;
+			reg_val = div_u64((u32)U16_MAX + 1, dqt_val);
+			wr_pair.off = JENC_DMI_DATA_REG;
+			wr_pair.val = clamp_t(u32, reg_val, 0, U16_MAX);
+			if (cam_jpeg_enc_write(jctx->jenc->hw_priv, &wr_pair, 1))
+				break;
+		}
+
+		/* DMI Chroma upload */
+		for (i = 0; i < ARRAY_SIZE(dqt_chroma_base); i++) {
+			dqt_val = jenc_hal_calculate_dqt(jctx, dqt_chroma_base[i]);
+			idx = zz_lookup_table[i];
+			jctx->last_dqt_table2[idx] = dqt_val;
+			reg_val = div_u64((u32)U16_MAX + 1, dqt_val);
+			wr_pair.off = JENC_DMI_DATA_REG;
+			wr_pair.val = clamp_t(u32, reg_val, 0, U16_MAX);
+			if (cam_jpeg_enc_write(jctx->jenc->hw_priv, &wr_pair, 1))
+				break;
+		}
+
+		/* DMI upload end sequence */
+		wr_pair.off = JENC_DMI_CFG_REG;
+		wr_pair.val = addr.w32;
+		cam_jpeg_enc_write(jctx->jenc->hw_priv, &wr_pair, 1);
+
+		jctx->quality_programmed = jctx->quality_requested;
+
+		dev_dbg(jctx->dev, "%s ctx:%p quality_programmed:%d\n", __func__, jctx,
+			jctx->quality_programmed);
 	}
 
-	/* DMI Chroma upload */
-	for (i = 0; i < ARRAY_SIZE(dqt_chroma_base); i++) {
-		dqt_val = jenc_hal_calculate_dqt(jctx, dqt_chroma_base[i]);
-		idx = zz_lookup_table[i];
-		dqt_ptr->dqt_table2[idx] = dqt_val;
-		reg_val = div_u64((u32)U16_MAX + 1, dqt_val);
-		wr_pair.off = JENC_DMI_DATA_REG;
-		wr_pair.val = clamp_t(u32, reg_val, 0, U16_MAX);
-		if (cam_jpeg_enc_write(jctx->jenc->hw_priv, &wr_pair, 1))
-			break;
-	}
-
-	/* DMI upload end sequence */
-	wr_pair.off = JENC_DMI_CFG_REG;
-	wr_pair.val = addr.w32;
-	cam_jpeg_enc_write(jctx->jenc->hw_priv, &wr_pair, 1);
-
-	jctx->quality_programmed = jctx->quality_requested;
-
-	dev_dbg(jctx->dev, "%s ctx:%p quality_programmed:%d\n", __func__, jctx,
-		jctx->quality_programmed);
+	/* Copy the DQT tables in output buffer */
+	memcpy(dqt_ptr->dqt_table1, jctx->last_dqt_table1, sizeof(dqt_ptr->dqt_table1));
+	memcpy(dqt_ptr->dqt_table2, jctx->last_dqt_table2, sizeof(dqt_ptr->dqt_table2));
 }
 
 struct jenc_bufq *jenc_hal_get_bufq(struct jenc_context *jctx,
@@ -1321,8 +1326,7 @@ int jenc_hal_process_exec(struct jenc_context *jctx,
 		return rc;
 
 	mutex_lock(&jctx->quality_mutex);
-	if (jctx->quality_requested != jctx->quality_programmed)
-		jenc_hal_dmi_tables_apply(jctx, &dst_vb->vb2_buf);
+	jenc_hal_dmi_tables_apply(jctx, &dst_vb->vb2_buf);
 	mutex_unlock(&jctx->quality_mutex);
 
 	jenc_hal_setup_we_engine(jctx, dbq);
