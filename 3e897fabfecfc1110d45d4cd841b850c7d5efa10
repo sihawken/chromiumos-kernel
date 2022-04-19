@@ -16,6 +16,23 @@
       "message": "trigger FW assert and check 7921 reset success",
       "revId": "3e897fabfecfc1110d45d4cd841b850c7d5efa10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aefefd76_063f881c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2022-04-19T16:18:34Z",
+      "side": 1,
+      "message": "LGTM, but Tzung-bi, can you help us take a look? ",
+      "revId": "3e897fabfecfc1110d45d4cd841b850c7d5efa10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
