@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc86076_d0d3f543",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-04-19T10:29:02Z",
+      "side": 1,
+      "message": "Bingbu, can you also \u0027Verify\u0027 CLs that we want to land immediately?",
+      "revId": "c921f0ea4b44ba10be739f045c9d002195804486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
