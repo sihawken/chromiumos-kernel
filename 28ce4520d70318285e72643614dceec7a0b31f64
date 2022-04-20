@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19eb4fd0_b61ca2f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477672
+      },
+      "writtenOn": "2022-04-20T08:05:58Z",
+      "side": 1,
+      "message": "Hi YH,\n Please help to do CQ+2, thank you~",
+      "revId": "28ce4520d70318285e72643614dceec7a0b31f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
