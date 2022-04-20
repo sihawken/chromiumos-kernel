@@ -16,6 +16,23 @@
       "message": "Conflicts described in patch header",
       "revId": "ae19958c8192bfd689f4040e4a4f66ff58ed2145",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "231434d7_99eb086c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-04-20T19:10:08Z",
+      "side": 1,
+      "message": "Verification tryjob for Caroline 4.19\n$ cros tryjob -g 3597112 caroline-release-tryjob\nhttps://ci.chromium.org/b/8816338136282551041\n",
+      "revId": "ae19958c8192bfd689f4040e4a4f66ff58ed2145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
