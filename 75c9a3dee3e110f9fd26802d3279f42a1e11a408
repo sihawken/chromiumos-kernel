@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7340ba36_81ce9630",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2022-04-20T19:49:24Z",
+      "side": 1,
+      "message": "One nit around renaming the \u0027done\u0027 label to \u0027out_set_next\u0027, but this looks good to me.",
+      "revId": "75c9a3dee3e110f9fd26802d3279f42a1e11a408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f5fc5be_a83d8237",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4235,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2022-04-20T19:49:24Z",
+      "side": 1,
+      "message": "I think this should be s/done/out_set_next/ for consistency with the parent patch?\nThe case they are checking for is a bit different, but the result is the same: optimize for the normal case, choose the next task, and go to done/out_set_next to set the next task, balance and exit.\n\nBasically in the parent patch there was a s/done/out_set_next/g for this function, and we should probably follow suit for consistency.",
+      "revId": "75c9a3dee3e110f9fd26802d3279f42a1e11a408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba7f27d_6962b4d4",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4329,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2022-04-20T19:49:24Z",
+      "side": 1,
+      "message": "s/done/out_set_next/",
+      "revId": "75c9a3dee3e110f9fd26802d3279f42a1e11a408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
