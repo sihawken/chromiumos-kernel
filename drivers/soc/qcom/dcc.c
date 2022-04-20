@@ -1586,7 +1586,8 @@ static void dcc_shutdown(struct platform_device *pdev)
 
 static const struct of_device_id dcc_match_table[] = {
 	{ .compatible = "qcom,sm8150-dcc", .data = &sm8150_cfg },
-	{ .compatible = "qcom,sc7280-dcc", .data = &sc7280_cfg }
+	{ .compatible = "qcom,sc7280-dcc", .data = &sc7280_cfg },
+	{ }
 };
 
 static struct platform_driver dcc_driver = {
