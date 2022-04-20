@@ -511,6 +511,24 @@ static int msft_add_monitor_sync(struct hci_dev *hdev,
 	return status;
 }
 
+/* This function requires the caller holds hdev->lock */
+static void clear_on_resume(struct hci_dev *hdev)
+{
+	struct monitored_device *dev, *tmp_dev;
+
+	hdev->advmon_pend_notify = false;
+
+	list_for_each_entry_safe(dev, tmp_dev, &hdev->monitored_devices, list) {
+		if (dev->notified)
+			mgmt_adv_monitor_device_lost(hdev, dev->handle,
+						     &dev->bdaddr,
+						     dev->addr_type);
+
+		list_del(&dev->list);
+		kfree(dev);
+	}
+}
+
 /* This function requires the caller holds hci_req_sync_lock */
 int msft_resume_sync(struct hci_dev *hdev)
 {
@@ -566,6 +584,12 @@ void msft_do_open(struct hci_dev *hdev)
 	}
 
 	if (msft_monitor_supported(hdev)) {
+		/* Clear already tracked devices on resume. Once the monitors
+		 * are reregistered, devices in range will be found again after
+		 * system resume.
+		 */
+		clear_on_resume(hdev);
+
 		msft->resuming = true;
 		msft_set_filter_enable(hdev, true);
 		/* Monitors get removed on power off, so we need to explicitly
