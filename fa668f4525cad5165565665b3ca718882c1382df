@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "390f37c9_a2e696c0",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-04-20T16:50:28Z",
+      "side": 1,
+      "message": "Maybe it\u0027s better to name it `first_ec_gpe`, just for consistency with `first_ec`.",
+      "revId": "fa668f4525cad5165565665b3ca718882c1382df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1533cc2b_68e69846",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1760,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-04-20T16:50:28Z",
+      "side": 1,
+      "message": "Can we avoid this alloc/free? E.g. maybe just call `acpi_evaluate_integer(handle, \"_GPE\", NULL, \u0026tmp)` in the manatee hyp case.",
+      "revId": "fa668f4525cad5165565665b3ca718882c1382df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
