@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e2f9771_90c94dc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365044
+      },
+      "writtenOn": "2022-04-21T18:26:33Z",
+      "side": 1,
+      "message": "Instead of declaring a new variable primary_ec_gpe, how about reuse first_ec and add a new flag EC_FLAGS_TRANSACTIONS_PROHIBITED/DISALLOWED?\n\nThis may need more code, but seems more readable. Just my two cents.",
+      "revId": "fa668f4525cad5165565665b3ca718882c1382df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "390f37c9_a2e696c0",
