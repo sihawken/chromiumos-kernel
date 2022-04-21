@@ -139,8 +139,6 @@ void mtk_mdp_comp_clock_off(struct mtk_mdp_comp *comp)
 			continue;
 		clk_disable_unprepare(comp->clk[i]);
 	}
-	
-	pm_runtime_put_sync(comp->dev);
 }
 
 /*
