@@ -52,6 +52,24 @@
       "parentUuid": "ad75dd4a_87b4a259",
       "revId": "574994d633fec8470b7a8eb135dcf6ff410169e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a95523f_bd7027b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-04-21T15:16:55Z",
+      "side": 1,
+      "message": "So, what is the next step here? It sounds like you are saying IPU in 5.15 is missing a whole lot of patches. Lalith, is it causing a crash? Sergey, can we disable it in the kernel config until camera team gets all the patches?",
+      "parentUuid": "407771cb_c37aa0e6",
+      "revId": "574994d633fec8470b7a8eb135dcf6ff410169e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
