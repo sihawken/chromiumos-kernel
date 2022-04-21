@@ -33,6 +33,24 @@
       "message": "Can we avoid this alloc/free? E.g. maybe just call `acpi_evaluate_integer(handle, \"_GPE\", NULL, \u0026tmp)` in the manatee hyp case.",
       "revId": "fa668f4525cad5165565665b3ca718882c1382df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38359a1a_69c02af2",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1760,
+      "author": {
+        "id": 1454267
+      },
+      "writtenOn": "2022-04-21T11:50:39Z",
+      "side": 1,
+      "message": "Yes, we could but one can say that would be code duplication and personally I don\u0027t have strong preference.\n\nHere again come back my thoughts how to partition EC functionality between ChromeOS and hypervisor to avoid hacks like that.",
+      "parentUuid": "1533cc2b_68e69846",
+      "revId": "fa668f4525cad5165565665b3ca718882c1382df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
