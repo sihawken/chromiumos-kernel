@@ -70,6 +70,24 @@
       "parentUuid": "407771cb_c37aa0e6",
       "revId": "574994d633fec8470b7a8eb135dcf6ff410169e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eca411a_ddc2b393",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2022-04-21T18:08:35Z",
+      "side": 1,
+      "message": "I understand that the patches are there. Sergey says he could not see it because 5.15 commit that adds IPU6 squashes all fixup patches",
+      "parentUuid": "5a95523f_bd7027b6",
+      "revId": "574994d633fec8470b7a8eb135dcf6ff410169e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
