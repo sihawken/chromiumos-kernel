@@ -34,6 +34,24 @@
       "parentUuid": "97ddcfa0_1df615ac",
       "revId": "574994d633fec8470b7a8eb135dcf6ff410169e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "407771cb_c37aa0e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-04-21T02:42:20Z",
+      "side": 1,
+      "message": "OK... that\u0027s because 5.15 commit that adds IPU6 squashes all fixup patches\n\n```\nCHROMIUM: media: intel-ipu6: copy IPU6 driver from v5.4 branch\n    \n    This CL copies Intel IPU6 driver from v5.4 branch to v5.10 branch.\n    \n    BUG\u003db:183779754\n    TEST\u003d\"Run kernel build and camera function tests\"\n        \n    [rebase515(groeck):\n      Squashed commits:\n        CHROMIUM: media: intel-ipu6: driver porting to kernel 5.10\n        CHROMIUM: media: intel-ipu6: add support for IPU6EP\n        CHROMIUM: media: intel-ipu6: update FW ABI\n        CHROMIUM: media: intel-ipu6: FW trace clean up and add watchpoint trace\n        CHROMIUM: media: intel-ipu6: avoid using large frame in stack\n        CHROMIUM: media: intel-ipu6: fix coding style and align with Intel internal repo\n        CHROMIUM: media: intel-ipu6: refine psys power gating\n        CHROMIUM: media: intel-ipu6: remove csi2 error check in stream off\n        CHROMIUM: media: intel-ipu6: add cropping support for SOC BE\n        CHROMIUM: media: intel-ipu6: inherit dma parameters from parent\n        CHROMIUM: media: intel-ipu6: MMU driver refactoring\n        CHROMIUM: media/ipu6: make ipu6ep fw cells static\n        CHROMIUM: media/ipu6: make ipu6 fw cells static\n        CHROMIUM: media/ipu6: ipu_fw_psys_pg_dump() can be a no-op\n        CHROMIUM: media/ipu6: remove tsc_lock\n        CHROMIUM: media/ipu6: remove ipu_isys_isr_run()\n        CHROMIUM: media/ipu6: reimplement ipu_buttress_tsc_read()\n        CHROMIUM: media/ipu6: unexport ipu_put_fw_mgs_buf\n        CHROMIUM: media/ipu6: unexport ipu_mmu_init\n        CHROMIUM: media/ipu6: unexport ipu_mmu_cleanup\n        CHROMIUM: media/ipu6: unexport ipu_buttress_authenticate\n        CHROMIUM: media/ipu6: unexport ipu_psys_compat_ioctl32\n        CHROMIUM: media/ipu6: constrify regs configs\n        CHROMIUM: media/ipu6: move global cq_bitmap_lock into pool struct\n        CHROMIUM: media/ipu6: remove unused resource_pool_started\n        CHROMIUM: media/ipu6: remove is_ppg_kcmd() macro\n        CHROMIUM: media/ipu6: remove psys watchdog\n        CHROMIUM: media/ipu6: remove exessive logging in ipu_psys_kcmd_start()\n        CHROMIUM: media/ipu6: remove error label on ipu_psys_create_buffer_set()\n        CHROMIUM: media/ipu6: use hweight32() to count set bits\n        CHROMIUM: media/ipu6: fix a dma_unmap issue\n        FIXUP: CHROMIUM: media: intel-ipu6: copy IPU6 driver from v5.4 branch\n        FIXUP: debugfs_create_bool doesn\u0027t return a value\n      Kernel API changes:\n        v4l2_subdev_pad_config -\u003e v4l2_subdev_state\n    ]\n```",
+      "parentUuid": "ad75dd4a_87b4a259",
+      "revId": "574994d633fec8470b7a8eb135dcf6ff410169e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
