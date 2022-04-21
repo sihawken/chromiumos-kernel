@@ -16,6 +16,24 @@
       "message": "Isn\u0027t 5.15 missing a whole lot of IPU6 patches?",
       "revId": "574994d633fec8470b7a8eb135dcf6ff410169e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad75dd4a_87b4a259",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-04-21T02:32:03Z",
+      "side": 1,
+      "message": "Unless I\u0027m doing something wrong, I see almost no IPU6 cherry-picks in 5.15. We absolutely definitely need to bring 5.15 IPU6 code base to the same state as in 5.4 and 5.10 first.",
+      "parentUuid": "97ddcfa0_1df615ac",
+      "revId": "574994d633fec8470b7a8eb135dcf6ff410169e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
