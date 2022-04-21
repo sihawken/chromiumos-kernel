@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e87e4ca_e97e70c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-04-21T18:24:01Z",
+      "side": 1,
+      "message": "Unfortunately that requirement is not explained here, and it is not explained in the bug either. How are future developers expected to know what this is about ?",
+      "revId": "e0343bd1ca90b59b9824cf80e8a748be4f204098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "848aadc8_ad82059a",
+        "filename": "drivers/md/dm-ioctl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-04-21T18:24:01Z",
+      "side": 1,
+      "message": "If the goal is to prevent canceling deferred removes, or to prevent new opens from happening, why isn\u0027t that done using the same mechanism that is also used to cancel deferred removes (ie with some kind of @prevent_reopen or @prevent_cancel_remove message) similar to @cancel_deferred_remove ?",
+      "revId": "e0343bd1ca90b59b9824cf80e8a748be4f204098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
