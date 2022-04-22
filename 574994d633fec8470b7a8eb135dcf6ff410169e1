@@ -88,6 +88,24 @@
       "parentUuid": "5a95523f_bd7027b6",
       "revId": "574994d633fec8470b7a8eb135dcf6ff410169e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d8f0583_1d75ac6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-04-22T03:38:59Z",
+      "side": 1,
+      "message": "Yes, sorry for the confusion. I got confused, that squashed CL came as a surprise, and then I confused you.\n\nOK, so... 5.15 is missing 10 patches, from what I can tell. I will create cherry picks and upload them separately.\n\nAnd from now on for 5.15 we will do \"traditional\" cherry picks - patch by patch. Just like we do for 5.4, etc.",
+      "parentUuid": "4eca411a_ddc2b393",
+      "revId": "574994d633fec8470b7a8eb135dcf6ff410169e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
