@@ -1819,9 +1819,8 @@
 			compatible = "mediatek,mt8183-vcodec-enc";
 			#address-cells = <2>;
 			#size-cells = <2>;
-			mediatek,platform = "platform:mt8186";
-			mediatek,ipm = <2>;
 			reg = <0 0x17020000 0 0x2000>;  /* VENC_GCON */
+			interrupts = <GIC_SPI 243 IRQ_TYPE_LEVEL_HIGH>;
 			iommus = <&iommu_mm IOMMU_PORT_L7_VENC_RCPU>,
 				 <&iommu_mm IOMMU_PORT_L7_VENC_REC>,
 				 <&iommu_mm IOMMU_PORT_L7_VENC_BSDMA>,
@@ -1831,13 +1830,11 @@
 				 <&iommu_mm IOMMU_PORT_L7_VENC_CUR_CHROMA>,
 				 <&iommu_mm IOMMU_PORT_L7_VENC_REF_LUMA>,
 				 <&iommu_mm IOMMU_PORT_L7_VENC_REF_CHROMA>;
-			meddiatek,larbs = <&larb7>;
-			interrupts = <GIC_SPI 243 IRQ_TYPE_LEVEL_HIGH>;
 			dma-ranges = <0x1 0x0 0x1 0x0 0x1 0x0>;
-			power-domains = <&spm MT8186_POWER_DOMAIN_VENC>;
 			mediatek,scp = <&scp>;
 			clocks = <&vencsys CLK_VENC_CKE1_VENC>;
 			clock-names = "MT_CG_VENC";
+			power-domains = <&spm MT8186_POWER_DOMAIN_VENC>;
 		};
 
 		larb7: smi@17010000 {
