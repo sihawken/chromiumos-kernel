@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f1ce014_67f2e7e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-22T01:55:49Z",
+      "side": 1,
+      "message": "hi Hsin-yi,\nI am working on infra reset for MT8192/MT8195/MT8186.\nIf we want to modify the reset, we still need to apply this binding patch for MT8195.\nPlease help to merge this patch.\nThanks!",
+      "revId": "f44f48e37a5602bd79b5b4dfda9e60f5fd62c630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
