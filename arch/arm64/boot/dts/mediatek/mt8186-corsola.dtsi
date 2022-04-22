@@ -97,7 +97,7 @@
 		enable-active-high;
 		regulator-boot-on;
 		gpio = <&pio 29 GPIO_ACTIVE_HIGH>;
-		vin-supply = <&mt6358_vs2_reg>;
+		vin-supply = <&mt6366_vs2_reg>;
 	};
 
 	/* dp bridge anx7625bh regulators config */
@@ -109,7 +109,7 @@
 		enable-active-high;
 		regulator-boot-on;
 		gpio = <&pio 36 GPIO_ACTIVE_HIGH>;
-		vin-supply = <&mt6358_vs2_reg>;
+		vin-supply = <&mt6366_vs2_reg>;
 	};
 
 	pp1800_alw: regulator5 {
@@ -129,7 +129,7 @@
 		enable-active-high;
 		regulator-boot-on;
 		gpio = <&pio 39 GPIO_ACTIVE_HIGH>;
-		vin-supply = <&mt6358_vio18_reg>;
+		vin-supply = <&mt6366_vio18_reg>;
 	};
 
 	pp1800_edpbrdg_dx: pp1800-edpbrdg-dx-regulator {
@@ -140,7 +140,7 @@
 		enable-active-high;
 		regulator-boot-on;
 		gpio = <&pio 30 GPIO_ACTIVE_HIGH>;
-		vin-supply = <&mt6358_vio18_reg>;
+		vin-supply = <&mt6366_vio18_reg>;
 	};
 
 	pp3300_alw: regulator6 {
@@ -364,48 +364,48 @@
 };
 
 &cci {
-	proc-supply = <&mt6358_vproc12_reg>;
-	sram-supply = <&mt6358_vsram_proc12_reg>;
+	proc-supply = <&mt6366_vproc12_reg>;
+	sram-supply = <&mt6366_vsram_proc12_reg>;
 };
 
 &cpu0 {
-	proc-supply = <&mt6358_vproc12_reg>;
-	sram-supply = <&mt6358_vsram_proc12_reg>;
+	proc-supply = <&mt6366_vproc12_reg>;
+	sram-supply = <&mt6366_vsram_proc12_reg>;
 };
 
 &cpu1 {
-	proc-supply = <&mt6358_vproc12_reg>;
-	sram-supply = <&mt6358_vsram_proc12_reg>;
+	proc-supply = <&mt6366_vproc12_reg>;
+	sram-supply = <&mt6366_vsram_proc12_reg>;
 };
 
 &cpu2 {
-	proc-supply = <&mt6358_vproc12_reg>;
-	sram-supply = <&mt6358_vsram_proc12_reg>;
+	proc-supply = <&mt6366_vproc12_reg>;
+	sram-supply = <&mt6366_vsram_proc12_reg>;
 };
 
 &cpu3 {
-	proc-supply = <&mt6358_vproc12_reg>;
-	sram-supply = <&mt6358_vsram_proc12_reg>;
+	proc-supply = <&mt6366_vproc12_reg>;
+	sram-supply = <&mt6366_vsram_proc12_reg>;
 };
 
 &cpu4 {
-	proc-supply = <&mt6358_vproc12_reg>;
-	sram-supply = <&mt6358_vsram_proc12_reg>;
+	proc-supply = <&mt6366_vproc12_reg>;
+	sram-supply = <&mt6366_vsram_proc12_reg>;
 };
 
 &cpu5 {
-	proc-supply = <&mt6358_vproc12_reg>;
-	sram-supply = <&mt6358_vsram_proc12_reg>;
+	proc-supply = <&mt6366_vproc12_reg>;
+	sram-supply = <&mt6366_vsram_proc12_reg>;
 };
 
 &cpu6 {
-	proc-supply = <&mt6358_vproc11_reg>;
-	sram-supply = <&mt6358_vsram_proc11_reg>;
+	proc-supply = <&mt6366_vproc11_reg>;
+	sram-supply = <&mt6366_vsram_proc11_reg>;
 };
 
 &cpu7 {
-	proc-supply = <&mt6358_vproc11_reg>;
-	sram-supply = <&mt6358_vsram_proc11_reg>;
+	proc-supply = <&mt6366_vproc11_reg>;
+	sram-supply = <&mt6366_vsram_proc11_reg>;
 };
 
 &disp_dpi {
@@ -429,8 +429,8 @@
 
 &gpu {
 	supply-names = "mali","mali_sram";
-	mali-supply = <&mt6358_vgpu_reg>;
-	mali_sram-supply = <&mt6358_vsram_gpu_reg>;
+	mali-supply = <&mt6366_vgpu_reg>;
+	mali_sram-supply = <&mt6366_vsram_gpu_reg>;
 	operating-points-v2 = <&gpu_opp_table>;
 
 	power_model@0 {
@@ -533,7 +533,7 @@
 		interrupt-parent = <&pio>;
 		interrupts = <17 IRQ_TYPE_EDGE_BOTH>;
 		realtek,jd-src = <1>;
-		AVDD-supply = <&mt6358_vio18_reg>;
+		AVDD-supply = <&mt6366_vio18_reg>;
 		MICVDD-supply = <&pp3300_z2>;
 		status = "disabled";
 	};
@@ -564,7 +564,7 @@
 };
 
 &mfg0 {
-	domain-supply = <&mt6358_vgpu_reg>;
+	domain-supply = <&mt6366_vgpu_reg>;
 };
 
 &mipi_tx_config {
@@ -588,8 +588,8 @@
 	cap-mmc-hw-reset;
 	hs400-ds-delay = <0x11814>;
 	mediatek,hs400-ds-dly3 = <0x14>;
-	vmmc-supply = <&mt6358_vemc_reg>;
-	vqmmc-supply = <&mt6358_vio18_reg>;
+	vmmc-supply = <&mt6366_vemc_reg>;
+	vqmmc-supply = <&mt6366_vio18_reg>;
 };
 
 &mmc1 {
@@ -617,17 +617,17 @@
 	mmc-pwrseq = <&wifi_pwrseq>;
 };
 
-&mt6358_vemc_reg {
+&mt6366_vemc_reg {
 	/* eMMC max voltage set to 3.0V */
 	regulator-max-microvolt = <3000000>;
 };
 
-&mt6358_vmc_reg {
+&mt6366_vmc_reg {
 	/* SDIO IO power fixed to 1.8V */
 	regulator-max-microvolt = <1800000>;
 };
 
-&mt6358codec {
+&mt6366codec {
         mediatek,dmic-mode = <1>; /* one-wire */
 };
 

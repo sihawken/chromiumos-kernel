@@ -120,8 +120,8 @@
 		reset-gpios = <&pio 98 GPIO_ACTIVE_LOW>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&ps8640_pins>;
-		vdd12-supply = <&mt6358_vrf12_reg>;
-		vdd33-supply = <&mt6358_vcn33_bt_reg>;
+		vdd12-supply = <&mt6366_vrf12_reg>;
+		vdd33-supply = <&mt6366_vcn33_bt_reg>;
 
 		ports {
 			#address-cells = <1>;
@@ -200,7 +200,7 @@
 		reg = <0x5c>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&it6505_pins>;
-		ovdd-supply = <&mt6358_vsim2_reg>;
+		ovdd-supply = <&mt6366_vsim2_reg>;
 		pwr18-supply = <&pp1800_dpbrdg_dx>;
 		reset-gpios = <&pio 177 0>;
 		hpd-gpios = <&pio 10 0>;
@@ -251,8 +251,8 @@
 		pinctrl-0 = <&sar_sensor_pins>;
 		interrupt-parent = <&pio>;
 		interrupts = <5 IRQ_TYPE_LEVEL_LOW>;
-		vdd-supply = <&mt6358_vio18_reg>;
-		svdd-supply = <&mt6358_vio18_reg>;
+		vdd-supply = <&mt6366_vio18_reg>;
+		svdd-supply = <&mt6366_vio18_reg>;
 	};
 };
 
@@ -277,12 +277,12 @@
 	};
 };
 
-&mt6358_vcn33_bt_reg {
+&mt6366_vcn33_bt_reg {
         /* ps8640 3.3V power supply */
         regulator-max-microvolt = <3300000>;
 };
 
-&mt6358_vsim2_reg {
+&mt6366_vsim2_reg {
 	regulator-min-microvolt = <2700000>;
 	regulator-max-microvolt = <2700000>;
 };
