@@ -20,6 +20,7 @@
 #define PLAT_IRQ_FORWARD_TYPE       (';')
 #define PLAT_IRQ_FORWARD_BASE       100
 #define GPE_FORWARD_BASE	    130
+#define FIXED_EVENT_FORWARD_BASE    140
 
 /**
  *
@@ -56,7 +57,21 @@ struct gpe_forward_set {
 	__u32	gpe_host_nr;
 };
 
-/* ---- IOCTLs for GPE Forwarding ---- */
-#define ACPI_GPE_FORWARD_SET _IO(PLAT_IRQ_FORWARD_TYPE, GPE_FORWARD_BASE)
+/**
+ *
+ * Register ACPI Fixed Event and combine with SCI.
+ *
+ */
+struct fixed_event_forward_set {
+	__u32	argsz;
+	__u32	action_flags;
+#define ACPI_FIXED_EVENT_FORWARD_SET_TRIGGER	(1 << 0)
+#define ACPI_FIXED_EVENT_FORWARD_CLEAR_TRIGGER	(1 << 1)
+	__u32	event_nr;
+};
+
+/* ---- IOCTLs for ACPI Events Forwarding ---- */
+#define ACPI_GPE_FORWARD_SET		_IO(PLAT_IRQ_FORWARD_TYPE, GPE_FORWARD_BASE)
+#define ACPI_FIXED_EVENT_FORWARD_SET	_IO(PLAT_IRQ_FORWARD_TYPE, FIXED_EVENT_FORWARD_BASE)
 
 #endif /* _UAPI_LINUX_PLATIRQFORWARD_H */

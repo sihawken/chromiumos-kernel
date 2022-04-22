@@ -36,6 +36,7 @@ static DEFINE_MUTEX(plat_fwd_irq_mutex);
 static LIST_HEAD(plat_fwd_irq_list);
 
 static LIST_HEAD(gpes_list);
+static struct plat_irq_forward *fixed_evts[ACPI_NUM_FIXED_EVENTS];
 
 static int plat_irq_forward_unmask_handler_level(int irq, void *data)
 {
@@ -310,10 +311,8 @@ int plat_irq_forward_ioctl(void *device_data, unsigned long arg)
 	return 0;
 }
 
-static u32 gpe_forward_handler_level(acpi_handle dev, u32 gpe, void *data)
+static u32 acpi_event_handler_trigger_sci(struct plat_irq_forward *sci)
 {
-	struct gpe_fwd *gf = data;
-	struct plat_irq_forward *sci = gf->sci;
 	unsigned long flags;
 	bool already_masked;
 
@@ -336,6 +335,18 @@ static u32 gpe_forward_handler_level(acpi_handle dev, u32 gpe, void *data)
 		eventfd_signal(sci->trigger, 1);
 
 	return ACPI_INTERRUPT_HANDLED;
+}
+
+static u32 gpe_forward_handler_level(acpi_handle dev, u32 gpe, void *data)
+{
+	struct gpe_fwd *gf = data;
+
+	return acpi_event_handler_trigger_sci(gf->sci);
+}
+
+static u32 fixed_event_forward_handler_level(void *data)
+{
+	return acpi_event_handler_trigger_sci((struct plat_irq_forward *) data);
 }
 
 static struct gpe_fwd *gpe_fwd_find(uint32_t gpe)
@@ -444,6 +455,78 @@ int gpe_forward_ioctl(void *device_data, unsigned long arg)
 	return 0;
 }
 
+static int fixed_event_set_ioctl_trigger(uint32_t event)
+{
+	struct plat_irq_forward *sci;
+	acpi_status status;
+	int ret;
+
+	if (event > ACPI_EVENT_MAX)
+		return -EINVAL;
+
+	mutex_lock(&plat_fwd_irq_mutex);
+	// We must already have a trigger for the SCI before we add a fixed event
+	sci = plat_irq_forward_find(acpi_gbl_FADT.sci_interrupt);
+	if (!sci) {
+		ret = -ENXIO;
+		goto out;
+	}
+
+	if (fixed_evts[event]) {
+		ret = -EEXIST;
+		goto out;
+	}
+
+	status = acpi_install_fixed_event_raw_handler(event, fixed_event_forward_handler_level,
+						      sci);
+	if (ACPI_FAILURE(status)) {
+		ret = -EINVAL;
+		goto out;
+	}
+
+	fixed_evts[event] = sci;
+	ret = 0;
+
+out:
+	mutex_unlock(&plat_fwd_irq_mutex);
+	return ret;
+}
+
+static void fixed_event_clear_ioctl_trigger(uint32_t event)
+{
+	if (event > ACPI_EVENT_MAX)
+		return;
+
+	mutex_lock(&plat_fwd_irq_mutex);
+
+	if (fixed_evts[event]) {
+		acpi_remove_fixed_event_handler(event, fixed_event_forward_handler_level);
+		fixed_evts[event] = NULL;
+	}
+
+	mutex_unlock(&plat_fwd_irq_mutex);
+}
+
+static int fixed_event_forward_ioctl(void *device_data, unsigned long arg)
+{
+	struct fixed_event_forward_set hdr;
+
+	if (copy_from_user(&hdr, (void __user *)arg, sizeof(hdr)))
+		return -EFAULT;
+
+	switch (hdr.action_flags) {
+	case ACPI_FIXED_EVENT_FORWARD_SET_TRIGGER:
+		return fixed_event_set_ioctl_trigger(hdr.event_nr);
+	case ACPI_FIXED_EVENT_FORWARD_CLEAR_TRIGGER:
+		fixed_event_clear_ioctl_trigger(hdr.event_nr);
+		break;
+	default:
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
 /**
  * Platform IRQ Forwarding fd, /dev/plat-irq-forward
  */
@@ -458,6 +541,9 @@ static long plat_irq_forward_fops_unl_ioctl(struct file *filep,
 		break;
 	case ACPI_GPE_FORWARD_SET:
 		ret = gpe_forward_ioctl(filep, arg);
+		break;
+	case ACPI_FIXED_EVENT_FORWARD_SET:
+		ret = fixed_event_forward_ioctl(filep, arg);
 		break;
 	default:
 		ret = -EINVAL;
