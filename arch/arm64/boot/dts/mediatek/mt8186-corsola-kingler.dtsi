@@ -32,7 +32,7 @@
 					reg = <1>;
 
 					typec_port0: endpoint {
-						remote-endpoint = <&anx_typec0>;
+						remote-endpoint = <&ite_typec0>;
 					};
 				};
 			};
@@ -54,7 +54,7 @@
 					reg = <1>;
 
 					typec_port1: endpoint {
-						remote-endpoint = <&anx_typec1>;
+						remote-endpoint = <&ite_typec1>;
 					};
 				};
 			};
@@ -75,12 +75,28 @@
 	ports {
 		port {
 			dsi_out: endpoint {
-				remote-endpoint = <&anx7625_in>;
+				remote-endpoint = <&ps8640_in>;
 			};
 		};
 	};
 };
 
+&disp_dpi {
+        pinctrl-names = "sleep", "default";
+        pinctrl-0 = <&dpi_pin_default>;
+        pinctrl-1 = <&dpi_pin_func>;
+        status = "okay";
+
+        ports {
+                port {
+                        dpi_out: endpoint {
+                                remote-endpoint = <&it6505_in>;
+                        };
+                };
+        };
+};
+
+/*
 &disp_dpi {
 	ports {
 		port {
@@ -90,6 +106,7 @@
 		};
 	};
 };
+*/
 
 &dmic_codec {
 	status = "okay";
@@ -98,37 +115,36 @@
 &i2c0 {
 	clock-frequency = <400000>;
 
-	anx_bridge: anx7625@58 {
-		compatible = "analogix,anx7625";
-		reg = <0x58>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&anx7625_pins>;
-		panel_flags = <1>;
-		enable-gpios = <&pio 96 GPIO_ACTIVE_HIGH>;
-		reset-gpios = <&pio 98 GPIO_ACTIVE_HIGH>;
-		vdd10-supply = <&pp1000_edpbrdg>;
-		vdd18-supply = <&pp1800_edpbrdg_dx>;
-		vdd33-supply = <&pp3300_edp_dx>;
-		#address-cells = <1>;
-		#size-cells = <0>;
+	ps8640: edp-bridge@8 {
+                compatible = "parade,ps8640";
+                reg = <0x8>;
+                powerdown-gpios = <&pio 96 GPIO_ACTIVE_LOW>;
+                reset-gpios = <&pio 98 GPIO_ACTIVE_LOW>;
+                pinctrl-names = "default";
+                pinctrl-0 = <&ps8640_pins>;
+                vdd12-supply = <&mt6358_vrf12_reg>;
+                vdd33-supply = <&mt6358_vcn33_bt_reg>;
 
-		port@0 {
-			reg = <0>;
+                ports {
+                        #address-cells = <1>;
+                        #size-cells = <0>;
 
-			anx7625_in: endpoint {
-				remote-endpoint = <&dsi_out>;
-				bus-type = <5>;
-				data-lanes = <0 1 2 3>;
-			};
-		};
+                        port@0 {
+                                reg = <0>;
 
-		port@1 {
-			reg = <1>;
+                                ps8640_in: endpoint {
+                                        remote-endpoint = <&dsi_out>;
+                                };
+                        };
 
-			anx7625_out: endpoint {
-				remote-endpoint = <&panel_in>;
-			};
-		};
+                        port@1 {
+                                reg = <1>;
+
+                                ps8640_out: endpoint {
+                                        remote-endpoint = <&panel_in>;
+                                };
+                        };
+                };
 
 		aux-bus {
 			panel: panel {
@@ -138,7 +154,7 @@
 
 				port {
 					panel_in: endpoint {
-						remote-endpoint = <&anx7625_out>;
+						remote-endpoint = <&ps8640_out>;
 					};
 				};
 			};
@@ -174,60 +190,56 @@
 };
 
 &i2c3 {
-	clock-frequency = <400000>;
-	anx_bridge_dp: anx7625-dp@58 {
-		compatible = "analogix,anx7625";
-		reg = <0x58>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&anx7625_dp_pins>;
-		interrupt-parent = <&pio>;
-		interrupts = <8 IRQ_TYPE_LEVEL_LOW>;
-		enable-gpios = <&pio 176 GPIO_ACTIVE_HIGH>;
-		reset-gpios = <&pio 177 GPIO_ACTIVE_HIGH>;
-		vdd10-supply = <&pp1100_dpbrdg>;
-		vdd18-supply = <&pp1800_dpbrdg_dx>;
-		vdd33-supply = <&pp3300_dpbrdg_dx>;
-		analogix,audio-enable;
-		anx,tx-rx-to-two-ports;
-		#address-cells = <1>;
-		#size-cells = <0>;
+        clock-frequency = <100000>;
 
-		ports {
-			#address-cells = <1>;
-			#size-cells = <0>;
+        it6505dptx: it6505dptx@5c {
+                #address-cells = <1>;
+                #size-cells = <0>;
+                compatible = "ite,it6505";
+                status = "okay";
+                interrupt-parent = <&pio>;
+                interrupts = <8 IRQ_TYPE_LEVEL_LOW 8 0>;
+                reg = <0x5c>;
+                pinctrl-names = "default";
+                pinctrl-0 = <&it6505_pins>;
+                ovdd-supply = <&mt6358_vsim2_reg>;
+                pwr18-supply = <&pp1800_dpbrdg_dx>;
+                reset-gpios = <&pio 177 0>;
+                hpd-gpios = <&pio 10 0>;
+                no-laneswap;
+                max-lane-count = <2>;
+                max-dpi-pixel-clock = <150000>;
 
-			port@0 {
-				reg = <0>;
-				anx7625_dp_in: endpoint {
-					remote-endpoint = <&dpi_out>;
-				};
-			};
-		};
+                port {
+                        it6505_in: endpoint {
+                                remote-endpoint = <&dpi_out>;
+                        };
+                };
 
-		anx_mux0 {
-			compatible = "typec-mode-switch";
-			reg = <0>;
-			accessory;
+                ite_mux0 {
+                        compatible = "typec-mode-switch";
+                        reg = <0>;
+                        accessory;
 
-			port {
-				anx_typec0: endpoint {
-					remote-endpoint = <&typec_port0>;
-				};
-			};
-		};
+                        port {
+                                ite_typec0: endpoint {
+                                        remote-endpoint = <&typec_port0>;
+                                };
+                        };
+                };
 
-		anx_mux1 {
-			compatible = "typec-mode-switch";
-			reg = <1>;
-			accessory;
+                ite_mux1 {
+                        compatible = "typec-mode-switch";
+                        reg = <1>;
+                        accessory;
 
-			port {
-				anx_typec1: endpoint {
-					remote-endpoint = <&typec_port1>;
-				};
-			};
-		};
-	};
+                        port {
+                                ite_typec1: endpoint {
+                                        remote-endpoint = <&typec_port1>;
+                                };
+                        };
+                };
+        };
 };
 
 &i2c_tunnel {
@@ -245,7 +257,8 @@
 };
 
 &pio {
-	/* dp brigde anx7625bh */
+
+/*
 	anx7625_dp_pins: anx7625bh-pins {
 		pins1 {
 			pinmux = <PINMUX_GPIO176__FUNC_GPIO176>,
@@ -259,10 +272,78 @@
 			bias-pull-up;
 		};
 	};
+*/
+
+        dpi_pin_default: dpi_pin_default {
+                pins_cmd_dat {
+                        pinmux = <PINMUX_GPIO103__FUNC_GPIO103>,
+                                 <PINMUX_GPIO104__FUNC_GPIO104>,
+                                 <PINMUX_GPIO105__FUNC_GPIO105>,
+                                 <PINMUX_GPIO106__FUNC_GPIO106>,
+                                 <PINMUX_GPIO107__FUNC_GPIO107>,
+                                 <PINMUX_GPIO108__FUNC_GPIO108>,
+                                 <PINMUX_GPIO109__FUNC_GPIO109>,
+                                 <PINMUX_GPIO110__FUNC_GPIO110>,
+                                 <PINMUX_GPIO111__FUNC_GPIO111>,
+                                 <PINMUX_GPIO112__FUNC_GPIO112>,
+                                 <PINMUX_GPIO113__FUNC_GPIO113>,
+                                 <PINMUX_GPIO114__FUNC_GPIO114>,
+                                 <PINMUX_GPIO101__FUNC_GPIO101>,
+                                 <PINMUX_GPIO100__FUNC_GPIO100>,
+                                 <PINMUX_GPIO102__FUNC_GPIO102>,
+                                 <PINMUX_GPIO99__FUNC_GPIO99>;
+                        drive-strength = <MTK_DRIVE_10mA>;
+                        output-low;
+                };
+        };
+
+        dpi_pin_func: dpi_pin_func {
+                pins_cmd_dat {
+                        pinmux = <PINMUX_GPIO103__FUNC_DPI_DATA0>,
+                                 <PINMUX_GPIO104__FUNC_DPI_DATA1>,
+                                 <PINMUX_GPIO105__FUNC_DPI_DATA2>,
+                                 <PINMUX_GPIO106__FUNC_DPI_DATA3>,
+                                 <PINMUX_GPIO107__FUNC_DPI_DATA4>,
+                                 <PINMUX_GPIO108__FUNC_DPI_DATA5>,
+                                 <PINMUX_GPIO109__FUNC_DPI_DATA6>,
+                                 <PINMUX_GPIO110__FUNC_DPI_DATA7>,
+                                 <PINMUX_GPIO111__FUNC_DPI_DATA8>,
+                                 <PINMUX_GPIO112__FUNC_DPI_DATA9>,
+                                 <PINMUX_GPIO113__FUNC_DPI_DATA10>,
+                                 <PINMUX_GPIO114__FUNC_DPI_DATA11>,
+                                 <PINMUX_GPIO101__FUNC_DPI_HSYNC>,
+                                 <PINMUX_GPIO100__FUNC_DPI_VSYNC>,
+                                 <PINMUX_GPIO102__FUNC_DPI_DE>,
+                                 <PINMUX_GPIO99__FUNC_DPI_PCLK>;
+                        drive-strength = <MTK_DRIVE_10mA>;
+                };
+        };
+
+        it6505_pins: it6505_pins {
+                pins_hpd {
+                        pinmux = <PINMUX_GPIO10__FUNC_GPIO10>;
+                        input-enable;
+                        bias-pull-up;
+                };
+
+                pins_int {
+                        pinmux = <PINMUX_GPIO8__FUNC_GPIO8>;
+                        input-enable;
+                        bias-pull-up;
+                };
+
+                pins_reset {
+                        pinmux = <PINMUX_GPIO177__FUNC_GPIO177>;
+                        output-low;
+                        bias-pull-up;
+                };
+        };
+
+
 };
 
 &sound {
 	compatible = "mediatek,mt8186_mt6366_max98357_rt5682s_sound";
-	mediatek,hdmi-codec = <&anx_bridge_dp>;
+	mediatek,hdmi-codec = <&it6505dptx>;
 	status = "okay";
 };
