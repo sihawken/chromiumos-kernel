@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e6c1da_42838542",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2022-04-26T18:09:51Z",
+      "side": 1,
+      "message": "Ah, I see. Could you add that explanation to the commit messages for these patches, though? That will make it easier to find for future reference.",
+      "parentUuid": "0be154cd_66ccccc4",
+      "range": {
+        "startLine": 15,
+        "startChar": 51,
+        "endLine": 16,
+        "endChar": 13
+      },
+      "revId": "766522f1d043425f0cc18736d3b52a2f1c14537d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1744355c_edbb2dae",
