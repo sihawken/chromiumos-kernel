@@ -31,6 +31,8 @@
 #include <linux/version.h>
 #include <linux/pm_opp.h>
 
+#include <linux/nvmem-consumer.h>
+
 #include "mali_kbase_devfreq.h"
 
 /**
@@ -459,12 +461,39 @@ static int kbase_devfreq_init_core_mask_table(struct kbase_device *kbdev)
 	 */
 	return 0;
 #else
-	struct device_node *opp_node = of_parse_phandle(kbdev->dev->of_node,
-			"operating-points-v2", 2);
+	struct nvmem_cell *cell;
+	u32 *buf;
+	size_t len;
+	struct device_node *opp_node;
 	struct device_node *node;
 	int i = 0;
+	int idx;
 	int count;
 	u64 shader_present = kbdev->gpu_props.props.raw_props.shader_present;
+
+	cell = nvmem_cell_get(kbdev->dev, "vb");
+	if(IS_ERR(cell)) {
+		pr_err("Invalid cell\n");
+		return 0;
+	}
+	buf = (u32 *)nvmem_cell_read(cell, &len);
+        nvmem_cell_put(cell);
+
+	if(IS_ERR(buf)) {
+		pr_err("Invalid buf\n");
+		return 0;
+	}
+
+	pr_err("Data len: %d\n", len);
+
+	for (idx=0;idx<len;idx++) {
+		pr_err("Idx: %d val: 0x%X\n", idx, buf[idx]);
+	}
+
+	opp_node = of_parse_phandle(kbdev->dev->of_node,
+                        "operating-points-v2", 0);
+
+	kfree(buf);
 
 	if (!opp_node)
 		return 0;
