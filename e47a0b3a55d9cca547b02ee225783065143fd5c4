@@ -16,6 +16,23 @@
       "message": "Verification tryjob for Eve: $ cros tryjob -g 3597113 eve-release-tryjob\nhttps://ci.chromium.org/b/8816338080087034689\n",
       "revId": "e47a0b3a55d9cca547b02ee225783065143fd5c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab5e5f32_ec363927",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-04-26T10:52:56Z",
+      "side": 1,
+      "message": "$ cros tryjob -g 3597113 eve-release-tryjob\nhttps://ci.chromium.org/b/8815825841324100049\n",
+      "revId": "e47a0b3a55d9cca547b02ee225783065143fd5c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
