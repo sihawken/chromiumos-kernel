@@ -119,6 +119,10 @@ ap_ts_pen_1v8: &i2c4 {
 	status = "disabled";
 };
 
+&keyboard_controller {
+	compatible = "google,cros-ec-keyb-switches", "google,cros-ec-keyb";
+};
+
 &mdp {
 	chromium-enable-overlays;
 };
