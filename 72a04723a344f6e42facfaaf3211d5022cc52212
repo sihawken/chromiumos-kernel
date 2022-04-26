@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97375b64_f0b0d3a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-26T18:13:02Z",
+      "side": 1,
+      "message": "I do not believe this is the right approach, I guess we need to resurrect https://crrev.com/c/461349 instead.",
+      "revId": "72a04723a344f6e42facfaaf3211d5022cc52212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
