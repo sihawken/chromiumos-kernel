@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0be154cd_66ccccc4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-04-26T05:29:57Z",
+      "side": 1,
+      "message": "DTS should reflect what the device looks like. And we only need to enable the drivers that is really used. But Due to the 2nd source design, the burnet devices using different touchscreen are using the same DTS (SKUs, can\u0027t be distinguished by compatible), and all mediatek boards all use the same kernel config. \n\nSo if we can configure the kernel configs for each board, we won\u0027t see this issue. Thus the workaround is useless for upstream.",
+      "parentUuid": "f2259d48_5b86c2a2",
+      "range": {
+        "startLine": 15,
+        "startChar": 51,
+        "endLine": 16,
+        "endChar": 13
+      },
+      "revId": "766522f1d043425f0cc18736d3b52a2f1c14537d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1744355c_edbb2dae",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "440dd7bd_24e85317",
+        "filename": "drivers/hid/i2c-hid/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-04-26T05:29:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8bbbfc7_ef4b1bcc",
+      "range": {
+        "startLine": 51,
+        "startChar": 15,
+        "endLine": 51,
+        "endChar": 19
+      },
+      "revId": "766522f1d043425f0cc18736d3b52a2f1c14537d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48f0e9d3_86a01473",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-04-25T18:01:47Z",
       "side": 1,
       "message": "Maybe a clearer phrasing would be \"Force the driver to probe the device synchronously\"?",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "766522f1d043425f0cc18736d3b52a2f1c14537d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "418e2692_f54f3107",
+        "filename": "drivers/hid/i2c-hid/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-04-26T05:29:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48f0e9d3_86a01473",
       "range": {
         "startLine": 55,
         "startChar": 3,
