@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfa53f61_7239ce0c",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4235,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-04-26T11:33:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f5fc5be_a83d8237",
+      "revId": "75c9a3dee3e110f9fd26802d3279f42a1e11a408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cba7f27d_6962b4d4",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-04-20T19:49:24Z",
       "side": 1,
       "message": "s/done/out_set_next/",
+      "revId": "75c9a3dee3e110f9fd26802d3279f42a1e11a408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5401e39f_08e42a57",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4329,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-04-26T11:33:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cba7f27d_6962b4d4",
       "revId": "75c9a3dee3e110f9fd26802d3279f42a1e11a408",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

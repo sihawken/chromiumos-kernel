@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f065f3_95aec5e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-04-26T11:33:17Z",
+      "side": 1,
+      "message": "@Ross agree. Updated both code and commit msg in conflicts section",
+      "revId": "7728724404fc7f71ab2b14cc27d610683deeab0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
