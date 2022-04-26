@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "656d1ae4_3a4cffd1",
+        "filename": "drivers/platform/x86/amd-pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-04-26T18:31:18Z",
+      "side": 1,
+      "message": "I think we need to pull in https://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86.git/commit/?h\u003dfor-next\u0026id\u003d854abe25ddb0d33532f15cca7eb5240b02f7db6b.  As the Sean bot points out your BACKPORT is missing the `amd_pmc_setup_smu_logging` before reading the metrics table.",
+      "range": {
+        "startLine": 272,
+        "startChar": 1,
+        "endLine": 272,
+        "endChar": 14
+      },
+      "revId": "04e957d91ebc2eb8ff7e654e54dbc63611aa649c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
