@@ -87,6 +87,24 @@
       "parentUuid": "c1bfe69f_e9734542",
       "revId": "4ea03c44a29bbbbe61968c9aec64c1e880a7a7fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76cdc8c7_e6859d3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-04-27T16:16:19Z",
+      "side": 1,
+      "message": "If you plan to launch on 5.15 I see no reason to backport this series, once manatee is launched it\u0027s Guenter and friends who will be stuck maintaining this series (for several years) when it\u0027s no longer needed.",
+      "parentUuid": "79fb0a1b_52e0872a",
+      "revId": "4ea03c44a29bbbbe61968c9aec64c1e880a7a7fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
