@@ -51,6 +51,24 @@
       "message": "This seems like a very risky idea, why are we not just considering 5.15 as the manatee base kernel? Backporting dozens of patches like this to save 2.5MB/GB/mapping today seems risky. I understand in the future it may be more, but why don\u0027t we cross that bridge when we get there? Every 6 weeks Guenter has to rebase the upstream stable kernels on to this with such a large set of changes can make that task much more difficult.",
       "revId": "4ea03c44a29bbbbe61968c9aec64c1e880a7a7fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1bfe69f_e9734542",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-04-27T01:24:42Z",
+      "side": 1,
+      "message": "Sorry not every 6 weeks, it\u0027s much more frequent with the cadence of the stable kernel releases.",
+      "parentUuid": "300c6aa7_936a21dc",
+      "revId": "4ea03c44a29bbbbe61968c9aec64c1e880a7a7fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
