@@ -39,6 +39,23 @@
       "message": "if this is not meant to be submitted please make WIP",
       "revId": "05142a092b6c015673bb04a47854c5c5cb592039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "821b2092_3774c16c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2022-04-27T07:01:55Z",
+      "side": 1,
+      "message": "two problems:\n1. bt offload is missing\n2. cs42l42 will share topology with alc5682 so no new topology needed\n\nplease try following two patches:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3412968/1\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3359407/4\n\n",
+      "revId": "05142a092b6c015673bb04a47854c5c5cb592039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
