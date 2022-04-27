@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afaf9689_3ab96b38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2022-04-27T13:47:17Z",
+      "side": 1,
+      "message": "Since this is blocking the factory image building, let\u0027s revert it until the owner submits the patch to fix it.",
+      "revId": "1eea91cda1ddd485745e786e84ef106fc0e5e98b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
