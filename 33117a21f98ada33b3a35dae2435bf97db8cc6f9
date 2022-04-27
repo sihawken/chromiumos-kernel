@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ca075e_e684fcd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1406728
+      },
+      "writtenOn": "2022-04-27T14:24:41Z",
+      "side": 1,
+      "message": "This change is actually moves check of the \"(intel_dp-\u003eedp_dpcd[1] \u0026 DP_EDP_BACKLIGHT_AUX_ENABLE_CAP)\" to the intel_dp_aux_vesa_enable_backlight() function - Gerrit shows more changes due to added indentation.\nI have verified it on Nocturne.",
+      "revId": "33117a21f98ada33b3a35dae2435bf97db8cc6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
