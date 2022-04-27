@@ -69,6 +69,24 @@
       "parentUuid": "300c6aa7_936a21dc",
       "revId": "4ea03c44a29bbbbe61968c9aec64c1e880a7a7fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79fb0a1b_52e0872a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-04-27T02:45:37Z",
+      "side": 1,
+      "message": "My explanation of the memory savings was a little unclear. With ARCVM and crostini running, there are a minimum of 5 required mappings with size approximately equal to the size of physical memory, so 12.5MB/GB of system memory will be used by this metadata. The initial implementation of virtio-vhost-user we have today is inefficient, so a single sibling VM takes 10-20 mappings - I guess that\u0027s more of a reason to fix virtio-vhost-user than to backport these changes. However, even acknowledging that, ~100MB of memory on an 8GB device is not insignificant. I would like to have as accurate a view of ManaTEE memory usage when evaluating its overhead and performance.\n\nManaTEE will launch on a 5.15 kernel. However, our primary development device until then will be brya, which runs a 5.10 kernel. dtor@, can you comment on the feasibility of using a 5.15 kernel for brya-manatee? It looks like the first batch of Intel platforms may uprev to 5.15 before we migrate away from the 5.10-manatee branch. Maybe we could migrate brya-manatee from 5.10-manatee directly to 5.15? Brya will still be on 5.10 at that point, but using a more recent kernel might be okay (we\u0027re already doing that with 5.10-manatee instead of 5.4 on volteer-manatee).",
+      "parentUuid": "c1bfe69f_e9734542",
+      "revId": "4ea03c44a29bbbbe61968c9aec64c1e880a7a7fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
