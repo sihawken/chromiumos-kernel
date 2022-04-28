@@ -178,6 +178,7 @@ struct mt_device {
 
 	struct work_struct lid_work;
 	struct mutex mode_mutex;
+	struct completion resume_done;
 	bool lid_switch;
 };
 
@@ -634,8 +635,14 @@ static void lid_work_handler(struct work_struct *work)
 					    lid_work);
 	struct hid_device *hdev = td->hdev;
 
+	wait_for_completion(&td->resume_done);
 	mutex_lock(&td->mode_mutex);
 	mt_set_modes(hdev, HID_LATENCY_NORMAL, false, false);
+	/* Elan's touchpad VID 323B needs this delay to handle both switch
+	 * surface off and switch surface on and trigger recalibration
+	 * properly.
+	 */
+	msleep(50);
 	mt_set_modes(hdev, HID_LATENCY_NORMAL, true, true);
 	mutex_unlock(&td->mode_mutex);
 }
@@ -1916,6 +1923,8 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
 	INIT_LIST_HEAD(&td->applications);
 	INIT_LIST_HEAD(&td->reports);
 
+	init_completion(&td->resume_done);
+	complete_all(&td->resume_done);
 	INIT_LIST_HEAD(&td->list);
 	INIT_WORK(&td->lid_work, lid_work_handler);
 	mutex_init(&td->mode_mutex);
@@ -1992,6 +2001,8 @@ static int mt_suspend(struct hid_device *hdev, pm_message_t state)
 	mt_set_modes(hdev, HID_LATENCY_HIGH, true, true);
 	mutex_unlock(&td->mode_mutex);
 
+	reinit_completion(&td->resume_done);
+
 	if (td->is_haptic_touchpad)
 		hid_haptic_suspend(hdev, haptic);
 
@@ -2012,6 +2023,7 @@ static int mt_reset_resume(struct hid_device *hdev)
 	if (td->is_haptic_touchpad)
 		hid_haptic_resume(hdev, haptic);
 
+	complete_all(&td->resume_done);
 	return 0;
 }
 
@@ -2033,6 +2045,7 @@ static int mt_resume(struct hid_device *hdev)
 	if (td->is_haptic_touchpad)
 		hid_haptic_resume(hdev, haptic);
 
+	complete_all(&td->resume_done);
 	return 0;
 }
 #endif
