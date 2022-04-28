@@ -16,6 +16,24 @@
       "message": "Vineeth, https://chromium.googlesource.com/chromiumos/platform/dev-util/+/HEAD/contrib/fromupstream.py helps generating properly formatted commit messages.",
       "revId": "3640119ded3c680f42aa1a0f42346b64cdefff2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcff4da3_cd54ff19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-04-28T16:36:14Z",
+      "side": 1,
+      "message": "Thanks Dmitry! I didn\u0027t know about this helper script.. Will use this from now on to pull patches from upstream. thanks",
+      "parentUuid": "96018fcb_5e39066f",
+      "revId": "3640119ded3c680f42aa1a0f42346b64cdefff2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
