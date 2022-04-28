@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c70ea487_c01f6b9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-04-28T01:27:20Z",
+      "side": 1,
+      "message": "ping; I\u0027d like to keep this synced between the two branches supporting familiar (5.10 and 5.15)",
+      "revId": "56e86f779f7e6ebaf1b948c96d2145ea41a0f552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
