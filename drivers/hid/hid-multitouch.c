@@ -176,9 +176,18 @@ struct mt_device {
 	struct list_head applications;
 	struct list_head reports;
 
-	struct work_struct lid_work;
 	struct mutex mode_mutex;
 	bool lid_switch;
+	/* What should be the default value? The device can be turnt on
+	 * without opening the lid, cannot it?
+	 */
+	bool switch_on;
+};
+
+struct mt_lid_work {
+	struct work_struct work;
+	struct mt_device *td;
+	bool lid_closed;
 };
 
 static struct workqueue_struct *mt_mode_wq;
@@ -385,14 +394,46 @@ static const struct mt_class mt_classes[] = {
 	{ }
 };
 
+static void mt_set_modes(struct hid_device *hdev, enum latency_mode latency,
+			 bool surface_switch, bool button_switch);
+
+static void lid_work_handler(struct work_struct *work)
+{
+
+	struct mt_lid_work *lid_work = container_of(work, struct mt_lid_work,
+						    work);
+	struct mt_device *td = lid_work->td;
+	struct hid_device *hdev = td->hdev;
+	bool switch_on = !lid_work->lid_closed;
+
+	mutex_lock(&td->mode_mutex);
+	mt_set_modes(hdev, HID_LATENCY_NORMAL, switch_on, switch_on);
+	td->switch_on = switch_on;
+	mutex_unlock(&td->mode_mutex);
+
+	kfree(lid_work);
+}
+
 static void mt_input_lid_event(struct input_handle *handle, unsigned int type,
 			     unsigned int code, int value)
 {
 	struct mt_device *td, *n;
+	struct mt_lid_work *lid_work;
 
-	if (type == EV_SW && code == SW_LID && !value) {
-		list_for_each_entry_safe(td, n, &mt_devices_with_lid_handler, list)
-			queue_work(mt_mode_wq, &td->lid_work);
+	if (type == EV_SW && code == SW_LID) {
+		list_for_each_entry_safe(td, n, &mt_devices_with_lid_handler,
+				list) {
+			lid_work = kzalloc(sizeof(*lid_work), GFP_ATOMIC);
+			if (lid_work) {
+				lid_work->td = td;
+				lid_work->lid_closed = !!value;
+				INIT_WORK(&lid_work->work, lid_work_handler);
+				queue_work(mt_mode_wq, &lid_work->work);
+			} else {
+				dev_err(&td->hdev->dev,
+					"Could not allocate a lid work.\n");
+			}
+		}
 	}
 }
 
@@ -622,22 +663,6 @@ static struct mt_usages *mt_allocate_usage(struct hid_device *hdev,
 	list_add_tail(&usage->list, &application->mt_usages);
 
 	return usage;
-}
-
-static void mt_set_modes(struct hid_device *hdev, enum latency_mode latency,
-			 bool surface_switch, bool button_switch);
-
-static void lid_work_handler(struct work_struct *work)
-{
-
-	struct mt_device *td = container_of(work, struct mt_device,
-					    lid_work);
-	struct hid_device *hdev = td->hdev;
-
-	mutex_lock(&td->mode_mutex);
-	mt_set_modes(hdev, HID_LATENCY_NORMAL, false, false);
-	mt_set_modes(hdev, HID_LATENCY_NORMAL, true, true);
-	mutex_unlock(&td->mode_mutex);
 }
 
 static const struct dmi_system_id mt_lid_handler_dmi_table[] = {
@@ -1917,8 +1942,8 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
 	INIT_LIST_HEAD(&td->reports);
 
 	INIT_LIST_HEAD(&td->list);
-	INIT_WORK(&td->lid_work, lid_work_handler);
 	mutex_init(&td->mode_mutex);
+	td->switch_on = true;
 
 	if (id->vendor == HID_ANY_ID && id->product == HID_ANY_ID)
 		td->serial_maybe = true;
@@ -1961,7 +1986,7 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
 		dev_warn(&hdev->dev, "Cannot allocate sysfs group for %s\n",
 				hdev->name);
 
-	mt_set_modes(hdev, HID_LATENCY_NORMAL, true, true);
+	mt_set_modes(hdev, HID_LATENCY_NORMAL, td->switch_on, td->switch_on);
 
 	if (td->is_haptic_touchpad) {
 		if (hid_haptic_init(hdev, &td->haptic)) {
@@ -1989,7 +2014,7 @@ static int mt_suspend(struct hid_device *hdev, pm_message_t state)
 
 	mutex_lock(&td->mode_mutex);
 	/* High latency is desirable for power savings during S3/S0ix */
-	mt_set_modes(hdev, HID_LATENCY_HIGH, true, true);
+	mt_set_modes(hdev, HID_LATENCY_HIGH, td->switch_on, td->switch_on);
 	mutex_unlock(&td->mode_mutex);
 
 	if (td->is_haptic_touchpad)
@@ -2006,7 +2031,7 @@ static int mt_reset_resume(struct hid_device *hdev)
 	mt_release_contacts(hdev);
 
 	mutex_lock(&td->mode_mutex);
-	mt_set_modes(hdev, HID_LATENCY_NORMAL, true, true);
+	mt_set_modes(hdev, HID_LATENCY_NORMAL, td->switch_on, td->switch_on);
 	mutex_unlock(&td->mode_mutex);
 
 	if (td->is_haptic_touchpad)
@@ -2027,7 +2052,7 @@ static int mt_resume(struct hid_device *hdev)
 	hid_hw_idle(hdev, 0, 0, HID_REQ_SET_IDLE);
 
 	mutex_lock(&td->mode_mutex);
-	mt_set_modes(hdev, HID_LATENCY_NORMAL, true, true);
+	mt_set_modes(hdev, HID_LATENCY_NORMAL, td->switch_on, td->switch_on);
 	mutex_unlock(&td->mode_mutex);
 
 	if (td->is_haptic_touchpad)
@@ -2043,7 +2068,7 @@ static int mt_reset(struct hid_device *hdev)
 	struct hid_haptic_device *haptic = td->haptic;
 
 	mt_release_contacts(hdev);
-	mt_set_modes(hdev, HID_LATENCY_NORMAL, true, true);
+	mt_set_modes(hdev, HID_LATENCY_NORMAL, td->switch_on, td->switch_on);
 
 	if (td->is_haptic_touchpad)
 		hid_haptic_reset(hdev, haptic);
