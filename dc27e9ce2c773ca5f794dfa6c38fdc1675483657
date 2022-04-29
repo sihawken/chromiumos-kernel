@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bee6527_157e58e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-04-29T10:04:17Z",
+      "side": 1,
+      "message": "Hi Manish, could you try CP this patch first?\nhttps://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/commit/?id\u003de96741437ef0a5d18144e790ac894397efda0924\n\nhopefully it could be cherry-picked cleanly so this CL can be a pure UPSTREAM patch.",
+      "revId": "dc27e9ce2c773ca5f794dfa6c38fdc1675483657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
