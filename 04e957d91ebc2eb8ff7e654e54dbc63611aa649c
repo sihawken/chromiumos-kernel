@@ -46,6 +46,30 @@
       },
       "revId": "04e957d91ebc2eb8ff7e654e54dbc63611aa649c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39707728_94152fff",
+        "filename": "drivers/platform/x86/amd-pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-04-30T19:32:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2627244_d0e5b1e8",
+      "range": {
+        "startLine": 272,
+        "startChar": 1,
+        "endLine": 272,
+        "endChar": 14
+      },
+      "revId": "04e957d91ebc2eb8ff7e654e54dbc63611aa649c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
