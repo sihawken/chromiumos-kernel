@@ -34,6 +34,24 @@
       "parentUuid": "5bee6527_157e58e1",
       "revId": "dc27e9ce2c773ca5f794dfa6c38fdc1675483657",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1727dc9_25331bc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-04-30T05:05:41Z",
+      "side": 1,
+      "message": "Oh, is eir.h missing?\n\nCan we do it this way: CP the patch I suggested above, then create the file eir.h with only eir_precalc_len inside.\n\nThis way, the engineer who works on LL privacy patch would be aware of the existence of this CL and react accordingly. Otherwise I afraid the rest of the original CL would just get forgotten (e.g. if nothing else is calling eir_precalc_len, we would forgot that such a function actually exists).",
+      "parentUuid": "7f9094d5_7fe9e682",
+      "revId": "dc27e9ce2c773ca5f794dfa6c38fdc1675483657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
