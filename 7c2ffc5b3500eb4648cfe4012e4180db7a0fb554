@@ -16,6 +16,24 @@
       "message": "The original patch cherry-picks cleanly from upstream, not sure why we are cherry picking from our internal branch",
       "revId": "7c2ffc5b3500eb4648cfe4012e4180db7a0fb554",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f287d0_00d4d547",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-04-30T00:47:28Z",
+      "side": 1,
+      "message": "I tried once on crrev/c/3614814, the function `snd_sof_ipc_set_get_comp_data` requires 4 parameters in the current state but the patch is on upstsream where it only takes 2 parameters\n\nI can try to fetch the corresponding dependencies.",
+      "parentUuid": "65469b82_fab4b3ee",
+      "revId": "7c2ffc5b3500eb4648cfe4012e4180db7a0fb554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
