@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ce96ed_53e3d80a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1512301
+      },
+      "writtenOn": "2022-05-02T00:11:04Z",
+      "side": 1,
+      "message": "LGTM. \n\nBut, out of curiosity:\n1. Could we refer to the commit that patches the firmware here?\n2. Does this mean that any release that may be created after this CL is merged, will definitely incorporate the new firmware with the fix for the underlying issue?\n\nThanks.",
+      "revId": "20cb02e05d6f8a059a26643d39b93cc6a0eb18a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
