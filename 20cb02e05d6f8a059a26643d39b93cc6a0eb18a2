@@ -16,6 +16,24 @@
       "message": "LGTM. \n\nBut, out of curiosity:\n1. Could we refer to the commit that patches the firmware here?\n2. Does this mean that any release that may be created after this CL is merged, will definitely incorporate the new firmware with the fix for the underlying issue?\n\nThanks.",
       "revId": "20cb02e05d6f8a059a26643d39b93cc6a0eb18a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc971d96_46dc55b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2022-05-02T00:32:26Z",
+      "side": 1,
+      "message": "To Mani\u0027s point ...\n\nThe kernel Dependency on fixed FW should be noted programmatically by adding a CQDepends to this CL on the \"firmware pin CL\" that updated the FW in the OS image.\n\nFurther, it may be necessary to ensure all lab devices have had FW updated (perhaps semi-manually by adjusting stable_versions) before landing this CL.\n\n-djk",
+      "tag": "mailMessageId\u003d\u003cCAGS+omCC\u003d_RAHpiZO2oBQ0V1oczZjXoXziegorMk0+TAVjTyuw@mail.gmail.com\u003e",
+      "revId": "20cb02e05d6f8a059a26643d39b93cc6a0eb18a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
