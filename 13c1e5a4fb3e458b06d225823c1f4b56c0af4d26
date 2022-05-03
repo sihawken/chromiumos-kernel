@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ffc390_c0d13f08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-05-03T16:42:02Z",
+      "side": 1,
+      "message": "Raul,\n\nPTAL\n\nhttps://b.corp.google.com/issues/225022810#comment68\n\n\u003e Merge approved for M102.",
+      "revId": "13c1e5a4fb3e458b06d225823c1f4b56c0af4d26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
