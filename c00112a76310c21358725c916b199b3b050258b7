@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "9aee4f33_25c87a5f",
         "filename": "drivers/net/ethernet/stmicro/stmmac/Makefile",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "shouldn\u0027t be here.\n\nyou should put in alphabeticam order.",
       "revId": "c00112a76310c21358725c916b199b3b050258b7",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "9aee4f33_85d506f6",
         "filename": "drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c",
@@ -31,10 +32,10 @@
       "side": 1,
       "message": "please in order,\n\ne.g:\n.....\n#include \u003clinux/of_device.h\u003e\n#include \u003clinux/of_gpio.h\u003e\n#include \u003clinux/of_net.h\u003e\n....\n#include \u003clinux/mfd/syscon.h\u003e\t\t\n#include \u003clinux/regulator/consumer.h\u003e",
       "revId": "c00112a76310c21358725c916b199b3b050258b7",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "da0d27eb_9c544916",
         "filename": "drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c",
@@ -48,10 +49,10 @@
       "side": 1,
       "message": "\\n",
       "revId": "c00112a76310c21358725c916b199b3b050258b7",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "fa082bdb_dde51fee",
         "filename": "drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c",
@@ -65,10 +66,10 @@
       "side": 1,
       "message": "\\n",
       "revId": "c00112a76310c21358725c916b199b3b050258b7",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "fa082bdb_1dc8375f",
         "filename": "drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c",
@@ -82,10 +83,10 @@
       "side": 1,
       "message": "can we add static?",
       "revId": "c00112a76310c21358725c916b199b3b050258b7",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "9aee4f33_25b23ada",
         "filename": "drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c",
@@ -99,10 +100,10 @@
       "side": 1,
       "message": "Can you use usleep_range(1,5)?",
       "revId": "c00112a76310c21358725c916b199b3b050258b7",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "9aee4f33_058296e2",
         "filename": "drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c",
@@ -116,10 +117,10 @@
       "side": 1,
       "message": "Please use dev_err() in the context",
       "revId": "c00112a76310c21358725c916b199b3b050258b7",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "da0d27eb_5cb631fc",
         "filename": "drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c",
@@ -133,10 +134,10 @@
       "side": 1,
       "message": "dev_dbg()",
       "revId": "c00112a76310c21358725c916b199b3b050258b7",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "da0d27eb_dcc9a187",
         "filename": "drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c",
@@ -150,8 +151,133 @@
       "side": 1,
       "message": "I think we don\u0027t need it,you can get irq from dts.",
       "revId": "c00112a76310c21358725c916b199b3b050258b7",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
+  "submitRequirementResults": [
+    {
+      "submitRequirement": {
+        "name": "Code-Owners",
+        "description": {
+          "value": "User with the code owner override approved the change"
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "has:enabled_code-owners"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "has:approval_code-owners"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "label:Owners-Override\u003d+1"
+          }
+        },
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"has:enabled_code-owners"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["has:enabled_code-owners"]}
+      },
+      "submittabilityExpressionResult": {},
+      "overrideExpressionResult": {},
+      "patchSetCommitId": "c00112a76310c21358725c916b199b3b050258b7",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Code-Review",
+        "description": {
+          "value": "Submit requirement for the \u0027Code-Review\u0027 label"
+        },
+        "applicabilityExpression": {},
+        "submittabilityExpression": {
+          "expressionString": "label:Code-Review\u003dMAX,user\u003dnon_uploader -label:Code-Review\u003dMIN"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "label:Bot-Commit\u003d+1"
+          }
+        },
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {},
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Code-Review=MAX,user=non_uploader -label:Code-Review=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Code-Review=MAX,user=non_uploader","label:Code-Review=MIN"]}
+      },
+      "overrideExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Bot-Commit=+1"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Bot-Commit=+1"]}
+      },
+      "patchSetCommitId": "c00112a76310c21358725c916b199b3b050258b7",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Review-Enforcement",
+        "description": {
+          "value": "Two Google employees must approve the change. Uploading the change or voting positively on Code-Review count as approval."
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "is:review-enforced_gerrit"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "is:review-enforcement-satisfied_gerrit"
+        },
+        "overrideExpression": {},
+        "allowOverrideInChildProjects": false
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"is:review-enforced_gerrit"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["is:review-enforced_gerrit"]}
+      },
+      "submittabilityExpressionResult": {},
+      "overrideExpressionResult": {},
+      "patchSetCommitId": "c00112a76310c21358725c916b199b3b050258b7",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Verified",
+        "description": {
+          "value": "CI or human verified the change"
+        },
+        "applicabilityExpression": {},
+        "submittabilityExpression": {
+          "expressionString": "label:Verified\u003dMAX AND -label:Verified\u003dMIN"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "label:Bot-Commit\u003d+1"
+          }
+        },
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {},
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Verified=MAX AND -label:Verified=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Verified=MAX","label:Verified=MIN"]}
+      },
+      "overrideExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Bot-Commit=+1"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Bot-Commit=+1"]}
+      },
+      "patchSetCommitId": "c00112a76310c21358725c916b199b3b050258b7",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
     }
   ]
 }
