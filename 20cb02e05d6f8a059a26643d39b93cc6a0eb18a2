@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "df8cbd77_e2f55267",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2022-05-03T07:20:38Z",
+      "side": 1,
+      "message": "Responding to both Daniel and Mani here...\n\nLooking at http://cs/chromeos_internal/infra/config/lab_platform/stable_version_data/stable_versions.cfg;l\u003d1464;rcl\u003d34b451f5643153f9b20def9418fe99c3e7f60c7a the min stable version for \"cros\" that hana and elm are set to is R90-13816.25.0.\n\nLooking at Goldeneye, that release uses firmware Google_Hana.8438.206.0\n\nhttps://crrev.com/c/2336380 says that the change landed in 8438.198.0\n\nTo corroborate, the min stable version for hana in the \"firmware\" hierarchy is set to Google_Hana.8438.206.0\n\nthe \"faft\" hierarchy is set to hana-firmware/R53-8438.180.0 but I don\u0027t think that applies here. (it\u0027s not even mentioned in http://g3doc/company/teams/chrome/ops/fleet/software/teams/os-fleet-automation/skylab/stable-version-workflow?cl\u003d446125829)\n\nSo I think we are good to make sure that DUTs in the lab have a new enough firmware version for this revert.",
+      "parentUuid": "24ce96ed_53e3d80a",
+      "revId": "20cb02e05d6f8a059a26643d39b93cc6a0eb18a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bc971d96_46dc55b2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
