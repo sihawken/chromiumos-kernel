@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "578949a7_53ee44a9",
         "filename": "/COMMIT_MSG",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "This also fixes chrome-os-partner:51005. Will add it to this field part of next patchset.",
       "revId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "1774317a_db7b4b00",
         "filename": "/COMMIT_MSG",
@@ -32,10 +33,10 @@
       "message": "This is fix for the ELD issue and not FW error 21.\nso 51020 is not the right bug.\nPlease correct in next patch set",
       "parentUuid": "578949a7_53ee44a9",
       "revId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "bcd26ae5_55335ef3",
         "filename": "/COMMIT_MSG",
@@ -50,10 +51,10 @@
       "message": "Thanks for pointing it out. Will fix it in next patch set.",
       "parentUuid": "1774317a_db7b4b00",
       "revId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "578949a7_aefe47c9",
         "filename": "sound/soc/codecs/hdac_hdmi.c",
@@ -67,10 +68,10 @@
       "side": 1,
       "message": "If we can turn on power here, why do we have to turn on power in the PCI device driver? Can it be moved to this driver and save the work?\n\nAlso, if we can perform this work here, why was the codec resume callback used before?",
       "revId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "1774317a_beebddcb",
         "filename": "sound/soc/codecs/hdac_hdmi.c",
@@ -85,10 +86,10 @@
       "message": "On the first question, the controller sequencing requires the codec power to be active before the controller initialization for proper enumeration of codec. Otherwise for this special case it is required to keep the codec ON since the skl_resume didn\u0027t happen to put codec power to ON.\n\nCan you please elaborate more on the second comment?",
       "parentUuid": "578949a7_aefe47c9",
       "revId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "dc471e66_a6472847",
         "filename": "sound/soc/codecs/hdac_hdmi.c",
@@ -103,10 +104,10 @@
       "message": "Before this set of changes, the resume callback in struct snd_soc_codec_driver was used instead of this dev_pm_ops callback. Was there a reason for that? Is there some sequencing that has to be maintained on resume?",
       "parentUuid": "1774317a_beebddcb",
       "revId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "bcfeea6d_b218c096",
         "filename": "sound/soc/codecs/hdac_hdmi.c",
@@ -121,10 +122,10 @@
       "message": "Thanks for clarification. \nYes it was done as part of initial design to align PM calls with machine driver like it is done for some codec drivers. But as the codec driver is tightly coupled with SKL controller which is a PCI device, this requires the ops need to be registered as dev_pm ops. This will make sure controller and driver PM sequence are in sync. We are still in the process of optimizing the codec power flow. Hoping to share some working patches soon.",
       "parentUuid": "dc471e66_a6472847",
       "revId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "dc0f1e77_09640dc3",
         "filename": "sound/soc/codecs/hdac_hdmi.c",
@@ -139,10 +140,10 @@
       "message": "Where is the codec enumerated in the controller resume? Are you referring to skl_init_chip?",
       "parentUuid": "bcfeea6d_b218c096",
       "revId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "dc0f1e77_8990fdc6",
         "filename": "sound/soc/codecs/hdac_hdmi.c",
@@ -157,8 +158,133 @@
       "message": "Basically, do we have to enumerate the codec during the resume path of the controller, or can it happen later?",
       "parentUuid": "dc0f1e77_09640dc3",
       "revId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
+  "submitRequirementResults": [
+    {
+      "submitRequirement": {
+        "name": "Code-Owners",
+        "description": {
+          "value": "User with the code owner override approved the change"
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "has:enabled_code-owners"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "has:approval_code-owners"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "label:Owners-Override\u003d+1"
+          }
+        },
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"has:enabled_code-owners"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["has:enabled_code-owners"]}
+      },
+      "submittabilityExpressionResult": {},
+      "overrideExpressionResult": {},
+      "patchSetCommitId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Code-Review",
+        "description": {
+          "value": "Submit requirement for the \u0027Code-Review\u0027 label"
+        },
+        "applicabilityExpression": {},
+        "submittabilityExpression": {
+          "expressionString": "label:Code-Review\u003dMAX,user\u003dnon_uploader -label:Code-Review\u003dMIN"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "label:Bot-Commit\u003d+1"
+          }
+        },
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {},
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Code-Review=MAX,user=non_uploader -label:Code-Review=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Code-Review=MAX,user=non_uploader","label:Code-Review=MIN"]}
+      },
+      "overrideExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Bot-Commit=+1"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Bot-Commit=+1"]}
+      },
+      "patchSetCommitId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Review-Enforcement",
+        "description": {
+          "value": "Two Google employees must approve the change. Uploading the change or voting positively on Code-Review count as approval."
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "is:review-enforced_gerrit"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "is:review-enforcement-satisfied_gerrit"
+        },
+        "overrideExpression": {},
+        "allowOverrideInChildProjects": false
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"is:review-enforced_gerrit"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["is:review-enforced_gerrit"]}
+      },
+      "submittabilityExpressionResult": {},
+      "overrideExpressionResult": {},
+      "patchSetCommitId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Verified",
+        "description": {
+          "value": "CI or human verified the change"
+        },
+        "applicabilityExpression": {},
+        "submittabilityExpression": {
+          "expressionString": "label:Verified\u003dMAX AND -label:Verified\u003dMIN"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "label:Bot-Commit\u003d+1"
+          }
+        },
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {},
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Verified=MAX AND -label:Verified=MIN"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["label:Verified=MAX"],"failingAtoms":["label:Verified=MIN"]}
+      },
+      "overrideExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Bot-Commit=+1"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Bot-Commit=+1"]}
+      },
+      "patchSetCommitId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
     }
   ]
 }
