@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f25da0_bce6a046",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2022-05-03T11:51:54Z",
+      "side": 1,
+      "message": "It looks ok to me. You can upstream the patch. Please remove all unnecessary words like \"[test]\" \"BUG\" \"TEST\" and \"Change-Id\" before submitting patch.",
+      "revId": "02be62f07bc892851b886080fcb529e024e774a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
