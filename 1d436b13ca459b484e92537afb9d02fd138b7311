@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "d06c3e17_7c3c5175",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "where is that documented? As far as I know this isn\u0027t forbidden",
       "revId": "1d436b13ca459b484e92537afb9d02fd138b7311",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "904d66b1_df059f42",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
@@ -32,10 +33,10 @@
       "message": "Yeah, probably this is allowed by DRM.  But, what would you like us to do when userspace requests flip to front buffer when a driver has page_flip with implicit sync semantics?\n\na) let the flip continue, deadlock when userspace submits a job to the GPU driver that tries to acquire the front buffer fence, and have the kernel hang when userspace subsequently disables the CRTC. (the crtc hangs waiting for the flip to complete, but the flip never completes because the gpu driver is still waiting on front buffer fence).\n- This is the current behavior, which is fine as long as Chrome behaves and doesn\u0027t try to (erroneously?) flip to  front buffer.\n\nb) release fence, let flip continue, gpu can get front buffer fence (even though it is onscreen), gpu renders onto front buffer (possibly causing visible artifacts), but flip completes without deadlock/hang\n\nc) (b) but with a WARN_ON() to signal that userspace is doing something unexpected, and we can catch via crash reports.\n- This is what this patch does.\n\nd) something else?",
       "parentUuid": "d06c3e17_7c3c5175",
       "revId": "1d436b13ca459b484e92537afb9d02fd138b7311",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "f055c239_4cc9db2b",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
@@ -50,10 +51,10 @@
       "message": "From what I can see, all the other drivers are going to do a real flip and return a valid vblank message if requested. There is no reason that rockchip should behave differently.\n\nDoing b) seems correct to me; painting on the front buffer will not always happen (and if that\u0027s what user space wants, after all, why not).",
       "parentUuid": "904d66b1_df059f42",
       "revId": "1d436b13ca459b484e92537afb9d02fd138b7311",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "305cba63_dc0be124",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
@@ -73,10 +74,10 @@
         "endChar": 23
       },
       "revId": "1d436b13ca459b484e92537afb9d02fd138b7311",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "50592e72_bab8b127",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
@@ -97,8 +98,133 @@
         "endChar": 23
       },
       "revId": "1d436b13ca459b484e92537afb9d02fd138b7311",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
+  "submitRequirementResults": [
+    {
+      "submitRequirement": {
+        "name": "Code-Owners",
+        "description": {
+          "value": "User with the code owner override approved the change"
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "has:enabled_code-owners"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "has:approval_code-owners"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "label:Owners-Override\u003d+1"
+          }
+        },
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"has:enabled_code-owners"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["has:enabled_code-owners"]}
+      },
+      "submittabilityExpressionResult": {},
+      "overrideExpressionResult": {},
+      "patchSetCommitId": "1d436b13ca459b484e92537afb9d02fd138b7311",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Code-Review",
+        "description": {
+          "value": "Submit requirement for the \u0027Code-Review\u0027 label"
+        },
+        "applicabilityExpression": {},
+        "submittabilityExpression": {
+          "expressionString": "label:Code-Review\u003dMAX,user\u003dnon_uploader -label:Code-Review\u003dMIN"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "label:Bot-Commit\u003d+1"
+          }
+        },
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {},
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Code-Review=MAX,user=non_uploader -label:Code-Review=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Code-Review=MAX,user=non_uploader","label:Code-Review=MIN"]}
+      },
+      "overrideExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Bot-Commit=+1"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Bot-Commit=+1"]}
+      },
+      "patchSetCommitId": "1d436b13ca459b484e92537afb9d02fd138b7311",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Review-Enforcement",
+        "description": {
+          "value": "Two Google employees must approve the change. Uploading the change or voting positively on Code-Review count as approval."
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "is:review-enforced_gerrit"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "is:review-enforcement-satisfied_gerrit"
+        },
+        "overrideExpression": {},
+        "allowOverrideInChildProjects": false
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"is:review-enforced_gerrit"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["is:review-enforced_gerrit"]}
+      },
+      "submittabilityExpressionResult": {},
+      "overrideExpressionResult": {},
+      "patchSetCommitId": "1d436b13ca459b484e92537afb9d02fd138b7311",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Verified",
+        "description": {
+          "value": "CI or human verified the change"
+        },
+        "applicabilityExpression": {},
+        "submittabilityExpression": {
+          "expressionString": "label:Verified\u003dMAX AND -label:Verified\u003dMIN"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "label:Bot-Commit\u003d+1"
+          }
+        },
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {},
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Verified=MAX AND -label:Verified=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Verified=MAX","label:Verified=MIN"]}
+      },
+      "overrideExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Bot-Commit=+1"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Bot-Commit=+1"]}
+      },
+      "patchSetCommitId": "1d436b13ca459b484e92537afb9d02fd138b7311",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
     }
   ]
 }
