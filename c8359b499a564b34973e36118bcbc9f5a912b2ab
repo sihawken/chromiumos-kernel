@@ -16,6 +16,24 @@
       "message": "Nit: You could be specific in the subject:\n\nRename variable g_mfg_base to mfg_base_addr",
       "revId": "c8359b499a564b34973e36118bcbc9f5a912b2ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25ed582e_28d4aeca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-05-04T09:50:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e102dbe_a0b73a18",
+      "revId": "c8359b499a564b34973e36118bcbc9f5a912b2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
