@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c20d343b_fa8fab4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409379
+      },
+      "writtenOn": "2022-05-04T04:38:33Z",
+      "side": 1,
+      "message": "This patch has reached Linus\u0027 source tree and hence should be UPSTREAM instead.\n\nI created https://crrev.com/c/3626658 to replace this CL.",
+      "revId": "803ae9da1cc77414a0be3846b16b55c94c998c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
