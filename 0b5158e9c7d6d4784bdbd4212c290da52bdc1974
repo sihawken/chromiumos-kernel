@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5f94546_a6e99096",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409379
+      },
+      "writtenOn": "2022-05-04T11:34:34Z",
+      "side": 1,
+      "message": "https://crrev.com/c/3626658 has been merged, this CL is no longer needed.",
+      "revId": "0b5158e9c7d6d4784bdbd4212c290da52bdc1974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
