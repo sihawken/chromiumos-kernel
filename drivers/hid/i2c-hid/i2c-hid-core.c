@@ -1152,10 +1152,13 @@ static int i2c_hid_core_resume(struct device *dev)
 	 * However some ALPS touchpads generate IRQ storm without reset, so
 	 * let's still reset them here.
 	 */
-	if (ihid->quirks & I2C_HID_QUIRK_RESET_ON_RESUME)
+	if (ihid->quirks & I2C_HID_QUIRK_RESET_ON_RESUME) {
 		ret = i2c_hid_hwreset(client);
-	else
+	} else {
+		mutex_lock(&ihid->reset_lock);
 		ret = i2c_hid_set_power(client, I2C_HID_PWR_ON);
+		mutex_unlock(&ihid->reset_lock);
+	}
 
 	if (ret)
 		return ret;
