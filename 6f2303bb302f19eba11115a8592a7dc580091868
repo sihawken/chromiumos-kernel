@@ -16,6 +16,24 @@
       "message": "Looks like this line could either be removed, or you forgot to add the \"Cq-Depend\" CL number?",
       "revId": "6f2303bb302f19eba11115a8592a7dc580091868",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c43f2d7_ba13447b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2022-05-04T06:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e890b73a_203a431d",
+      "revId": "6f2303bb302f19eba11115a8592a7dc580091868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
