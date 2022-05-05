@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e074ef0b_091d7274",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-05-05T17:16:37Z",
+      "side": 1,
+      "message": "I\u0027m happy with this, but IMO it\u0027s in Dmitry\u0027s court to confirm he\u0027s good with it.",
+      "revId": "dfaacb1433a619d6ae00d1cf35ba68ccb1da2872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
