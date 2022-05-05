@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d46c6ca_53a2452d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6366.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-05-05T07:20:52Z",
+      "side": 1,
+      "message": "The min/max voltage (and other constraints) are supposed to be those of the consumer, or in the case of multiple consumers, the intersection of the constraints of all consumers.\n\nThe voltage range of the regulator is already implied by the compatible string, and known to the driver. What is not known is the acceptable voltage range of any and all devices connected to it.\n\nSo in this case, assuming it feeds the DRAM, the voltage range should be the recommended range as given by the JEDEC specs or memory chip datasheets.\n\nIf the regulator is not used, constraints should not be given.\n\nIt is easier to think of the device tree as describing integration details. Chip internal specifics are implied by the compatible string and do not need to be described again.\n\nAnd normally we describe the constraints in the board .dts (or .dtsi in this case).\n\nPlease also add this to your internal wiki regarding upstream practices. Thanks.",
+      "revId": "f830c6ada9f076a9ac46dbfaf18c1d215df4e03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
