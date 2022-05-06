@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bff2a3f2_56ab2d98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-05-06T17:07:37Z",
+      "side": 1,
+      "message": "$ cros tryjob -g 3597113 caroline-release-tryjob\nhttps://ci.chromium.org/b/8814896280226693105\n",
+      "revId": "11a4eb1efd932dc20ada7e9ca5a4dbab9f16111b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
