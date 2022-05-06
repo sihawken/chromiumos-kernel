@@ -557,7 +557,7 @@ intel_dp_link_training_clock_recovery(struct intel_dp *intel_dp,
 	 * we want to prevent any sync from triggering that corner case.
 	 */
 	if (intel_dp->dpcd[DP_DPCD_REV] >= DP_DPCD_REV_14)
-		max_cr_tries = 10;
+		max_cr_tries = 80;
 	else
 		max_cr_tries = 80;
 
@@ -574,14 +574,13 @@ intel_dp_link_training_clock_recovery(struct intel_dp *intel_dp,
 		}
 
 		if (drm_dp_clock_recovery_ok(link_status, crtc_state->lane_count)) {
-			drm_dbg_kms(&i915->drm, "clock recovery OK\n");
+			drm_dbg_kms(&i915->drm, "clock recovery OK, voltage_tries:%d cr_tries:%d\n", voltage_tries, cr_tries);
 			return true;
 		}
 
-		if (voltage_tries == 5) {
+		if (voltage_tries >= 5) {
 			drm_dbg_kms(&i915->drm,
-				    "Same voltage tried 5 times\n");
-			return false;
+				    "Same voltage_tries %d times with voltage %d\n", voltage_tries, voltage);
 		}
 
 		if (max_vswing_reached) {
@@ -603,8 +602,10 @@ intel_dp_link_training_clock_recovery(struct intel_dp *intel_dp,
 		if ((intel_dp->train_set[0] & DP_TRAIN_VOLTAGE_SWING_MASK) ==
 		    voltage)
 			++voltage_tries;
-		else
+		else {
 			voltage_tries = 1;
+			drm_dbg_kms(&i915->drm, "Voltage %d:%d\n", voltage, (intel_dp->train_set[0] & DP_TRAIN_VOLTAGE_SWING_MASK));
+		}
 
 		if (intel_dp_link_max_vswing_reached(intel_dp, crtc_state))
 			max_vswing_reached = true;
