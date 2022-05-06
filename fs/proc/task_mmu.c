@@ -1845,6 +1845,7 @@ enum reclaim_type {
 
 struct walk_data {
 	unsigned long nr_to_try;
+	unsigned long nr_reclaimed;
 	enum reclaim_type type;
 };
 
@@ -1999,6 +2000,7 @@ static int reclaim_pte_range(pmd_t *pmd, unsigned long addr,
 		 */
 		data->nr_to_try -= min_t(unsigned long, data->nr_to_try,
 		    hpage_nr_pages(page));
+		data->nr_reclaimed += hpage_nr_pages(page);
 
 		/* Clear all the references to make sure it gets reclaimed */
 		pmdp_test_and_clear_young(vma, addr, pmd);
@@ -2064,6 +2066,7 @@ regular_page:
 
 		isolated++;
 		data->nr_to_try--;
+		data->nr_reclaimed++;
 		list_add(&page->lru, &page_list);
 		if (isolated >= SWAP_CLUSTER_MAX) {
 			pte_unmap_unlock(orig_pte, ptl);
@@ -2118,6 +2121,8 @@ static ssize_t reclaim_write(struct file *file, const char __user *buf,
 	if (!tok || kstrtol(tok, 10, &num) < 0)
 		num = ULONG_MAX;
 
+	//printk(KERN_INFO "XDBG: reclaim start with %d limit pages\n", num);
+
 	task = get_proc_task(file->f_path.dentry->d_inode);
 	if (!task)
 		return -ESRCH;
@@ -2127,6 +2132,7 @@ static ssize_t reclaim_write(struct file *file, const char __user *buf,
 		struct walk_data reclaim_data = {
 			.type = type,
 			.nr_to_try = num,
+			.nr_reclaimed = 0,
 		};
 
 		struct mm_walk reclaim_walk = {
@@ -2211,6 +2217,9 @@ static ssize_t reclaim_write(struct file *file, const char __user *buf,
 		}
 		up_read(&mm->mmap_sem);
 		mmput(mm);
+		//printk(KERN_INFO
+		//    "XDBG: v5 actually reclaimed %d pages\n",
+		//    reclaim_data.nr_reclaimed);
 	}
 	put_task_struct(task);
 
