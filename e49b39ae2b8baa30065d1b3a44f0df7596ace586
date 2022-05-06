@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bbc3d3e_12fb9766",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-05-06T14:30:14Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "e49b39ae2b8baa30065d1b3a44f0df7596ace586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
