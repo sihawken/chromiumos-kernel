@@ -2499,17 +2499,12 @@ static void uvc_ctrl_prune_entity(struct uvc_device *dev,
 
 static int uvc_ctrl_init_roi(struct uvc_device *dev, struct uvc_control *ctrl)
 {
-	struct uvc_roi *def;
 	int ret;
 
-	if (WARN_ON(sizeof(struct uvc_roi) != ctrl->info.size))
-		return -EINVAL;
-
-	def = (struct uvc_roi *)uvc_ctrl_data(ctrl, UVC_CTRL_DATA_DEF);
-
 	ret = uvc_query_ctrl(dev, UVC_GET_DEF, ctrl->entity->id, dev->intfnum,
-			     UVC_CT_REGION_OF_INTEREST_CONTROL, def,
-			     sizeof(struct uvc_roi));
+			     UVC_CT_REGION_OF_INTEREST_CONTROL,
+			     uvc_ctrl_data(ctrl, UVC_CTRL_DATA_DEF),
+			     ctrl->info.size);
 	if (ret)
 		goto out;
 
@@ -2527,8 +2522,9 @@ static int uvc_ctrl_init_roi(struct uvc_device *dev, struct uvc_control *ctrl)
 	 * always have properly configured ROI.
 	 */
 	ret = uvc_query_ctrl(dev, UVC_SET_CUR, 1, dev->intfnum,
-			     UVC_CT_REGION_OF_INTEREST_CONTROL, def,
-			     sizeof(struct uvc_roi));
+			     UVC_CT_REGION_OF_INTEREST_CONTROL,
+			     uvc_ctrl_data(ctrl, UVC_CTRL_DATA_DEF),
+			     ctrl->info.size);
 out:
 	if (ret)
 		dev_err(&dev->udev->dev, "Failed to fixup ROI (%d).\n", ret);
