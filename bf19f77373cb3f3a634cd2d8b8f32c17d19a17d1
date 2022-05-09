@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1757f932_2dcd20c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-05-09T08:20:47Z",
+      "side": 1,
+      "message": "Conflicts:\ndrivers/usb/host/xhci-ring.c\n(stable) 229f1c61831b USB: Fix xhci event ring dequeue pointer ERDP update issue\nconflicts with\n(cros branch) d10e6dbccd00 UPSTREAM: xhci: Add adaptive interrupt rate for isoch TRBs with XHCI_AVOID_BEI quirk\nResolution: keep both\n\narch/x86/power/cpu.c\n(stable) d2401a68d86f x86/cpu: Load microcode during restore_processor_state()\nconflicts with\n(cros branch) 6ba7b9b73807 FROMLIST: x86/PM/keylocker: Restore internal wrapping key on resume from ACPI S3/4\nResolution: keep both\n",
+      "revId": "bf19f77373cb3f3a634cd2d8b8f32c17d19a17d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
