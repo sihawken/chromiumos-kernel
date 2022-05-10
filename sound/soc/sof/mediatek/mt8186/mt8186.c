@@ -530,6 +530,7 @@ static int mt8186_ipc_msg_data(struct snd_sof_dev *sdev,
 	return 0;
 }
 
+#if 0
 static int mt8186_ipc_pcm_params(struct snd_sof_dev *sdev,
 				 struct snd_pcm_substream *substream,
 				 const struct sof_ipc_pcm_params_reply *reply)
@@ -549,6 +550,7 @@ static int mt8186_ipc_pcm_params(struct snd_sof_dev *sdev,
 
 	return 0;
 }
+#endif
 
 static struct snd_soc_dai_driver mt8186_dai[] = {
 {
