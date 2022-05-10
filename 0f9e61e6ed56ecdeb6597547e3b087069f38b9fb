@@ -16,6 +16,24 @@
       "message": "We don\u0027t need to wait to enable typec HPD messages as the EC is currently toggling the pin going to AP. The software messaging approach isn\u0027t blocking DP because we have the right hardware. Should we just land this then to unblock DP?",
       "revId": "0f9e61e6ed56ecdeb6597547e3b087069f38b9fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e418560b_c47c3535",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-05-10T19:32:39Z",
+      "side": 1,
+      "message": "Yeah, I\u0027ve been debating. I\u0027m OK w/ it if you see value. You\u0027re thinking of landing it as a CHROMIUM patch and filing a bug or actually posting it to the list and seeing if we can land it with HPD as a GPIO?",
+      "parentUuid": "0caccbd5_f29c7cc3",
+      "revId": "0f9e61e6ed56ecdeb6597547e3b087069f38b9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
