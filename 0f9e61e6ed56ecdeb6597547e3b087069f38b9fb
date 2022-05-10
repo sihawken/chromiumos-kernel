@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0caccbd5_f29c7cc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-05-10T19:11:22Z",
+      "side": 1,
+      "message": "We don\u0027t need to wait to enable typec HPD messages as the EC is currently toggling the pin going to AP. The software messaging approach isn\u0027t blocking DP because we have the right hardware. Should we just land this then to unblock DP?",
+      "revId": "0f9e61e6ed56ecdeb6597547e3b087069f38b9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
