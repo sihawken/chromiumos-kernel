@@ -163,6 +163,7 @@ static int tb_retimer_nvm_authenticate(struct tb_retimer *rt, bool auth_only)
 	ret = usb4_port_retimer_nvm_authenticate(rt->port, rt->index);
 	if (ret)
 		return ret;
+	rt->nvm->authenticating = true;
 
 	usleep_range(100, 150);
 
@@ -175,8 +176,12 @@ static int tb_retimer_nvm_authenticate(struct tb_retimer *rt, bool auth_only)
 	if (!ret) {
 		rt->auth_status = status;
 		return status ? -EINVAL : 0;
+		if(status) {
+			/*something went wrong */
+			rt->nvm->authenticating = false;
+			return -EINVAL;
+		}
 	}
-
 	return 0;
 }
 
@@ -229,6 +234,10 @@ static ssize_t nvm_authenticate_store(struct device *dev,
 	ret = kstrtoint(buf, 10, &val);
 	if (ret)
 		goto exit_unlock;
+	if(rt->nvm->authenticating) {
+		ret = -EBUSY;
+		goto exit_unlock;
+	}
 
 	/* Always clear status */
 	rt->auth_status = 0;
