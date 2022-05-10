@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dcdfd59_077be891",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-05-10T10:23:34Z",
+      "side": 1,
+      "message": "Thank you for fixing the bug! Just nits.",
+      "revId": "0e22972c1cfebbda1a70787b8e21671b0ef43bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a68d362a_5188c6d4",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 3993,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-05-10T10:23:34Z",
+      "side": 1,
+      "message": "Remove this blank line?",
+      "revId": "0e22972c1cfebbda1a70787b8e21671b0ef43bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc2e8c1c_c5ede97e",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 4076,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-05-10T10:23:34Z",
+      "side": 1,
+      "message": "Remove this blank line?",
+      "revId": "0e22972c1cfebbda1a70787b8e21671b0ef43bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
