@@ -2340,7 +2340,7 @@
 
 				trips {
 					threshold: trip-point@0 {
-						temperature = <58000>;
+						temperature = <53000>;
 						hysteresis = <2000>;
 						type = "passive";
 					};
