@@ -16,6 +16,24 @@
       "message": "please address Pierre\u0027s comments then push another patchset",
       "revId": "1f6be1ab35b41cd1f3b69d714bb73f2a84ee10d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0f4cfa7_5eba99c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407289
+      },
+      "writtenOn": "2022-05-11T08:18:08Z",
+      "side": 1,
+      "message": "Hi Curtis,\nWe have modified patch as Pierre\u0027s comments, please help to review. Thanks.",
+      "parentUuid": "6744bee8_ce05c5c0",
+      "revId": "1f6be1ab35b41cd1f3b69d714bb73f2a84ee10d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
