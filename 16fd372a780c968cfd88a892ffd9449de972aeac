@@ -16,6 +16,23 @@
       "message": "of_device_get_match_data returns (const void *), which needs to be dereferenced before assigning. \nbuild-report: https://groups.google.com/d/msgid/cros-kernel-buildreports/202205042209.CKvjDDep-lkp%40intel.com",
       "revId": "16fd372a780c968cfd88a892ffd9449de972aeac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d90e223_e33efc88",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-05-11T15:34:46Z",
+      "side": 1,
+      "message": "Unfortunately this is wrong. Correct, this is a pointer, but the pointer is initialized with the enum.\n\n{\n        .compatible \u003d \"mediatek,mt8173-mdp-rdma\",\n        .data \u003d (void *)MTK_MDP_RDMA\n}, \n\nso dereferencing it would result in a crash. The typecast needs to be modified instead. Something like\n\n    (enum mtk_mdp_comp_type)(long)of_device_get_match_data(dev);\n    \nis needed. Actually, a typecast to long should be sufficient.\n\n    (long)of_device_get_match_data(dev);",
+      "revId": "16fd372a780c968cfd88a892ffd9449de972aeac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
