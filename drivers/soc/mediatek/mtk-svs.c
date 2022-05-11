@@ -287,6 +287,7 @@ struct svs_platform {
 	u32 bank_max;
 	u32 *efuse;
 	u32 *tefuse;
+	bool fake_efuse;
 };
 
 struct svs_platform_data {
@@ -1686,6 +1687,30 @@ static bool svs_mt8195_efuse_parsing(struct svs_platform *svsp)
 	struct nvmem_cell *cell;
 	u32 idx, i, ft_pgm, vmin, golden_temp;
 
+	if (svsp->fake_efuse) {
+		dev_info(svsp->dev, "fake efuse\n");
+		svsp->efuse[0] = 0x00000000;
+		svsp->efuse[1] = 0x00000000;
+		svsp->efuse[2] = 0x00000000;
+		svsp->efuse[3] = 0x00000000;
+		svsp->efuse[4] = 0x00000000;
+		svsp->efuse[5] = 0x00000000;
+		svsp->efuse[6] = 0x00000000;
+		svsp->efuse[7] = 0x00000000;
+		svsp->efuse[8] = 0x9eaf70c0;
+		svsp->efuse[9] = 0x299b240b;
+		svsp->efuse[10] = 0x4462244d;
+		svsp->efuse[11] = 0x00000000;
+		svsp->efuse[12] = 0x00000000;
+		svsp->efuse[13] = 0x00000000;
+		svsp->efuse[14] = 0x00000000;
+		svsp->efuse[15] = 0x00000000;
+		svsp->efuse[16] = 0x00000000;
+		svsp->efuse[17] = 0x00000000;
+		svsp->efuse[18] = 0x00000000;
+		svsp->efuse[19] = 0xffffff0f;
+	}
+
 	for (i = 0; i < svsp->efuse_max; i++)
 		if (svsp->efuse[i])
 			dev_info(svsp->dev, "M_HW_RES%d: 0x%08x\n",
@@ -1729,6 +1754,12 @@ static bool svs_mt8195_efuse_parsing(struct svs_platform *svsp)
 		svsb->vmax += svsb->dvt_fixed;
 	}
 
+//	if (svsp->fake_efuse) {
+//		svsb->mts = 0x1fb; /* 507 */
+//		svsb->bts = 0x6d1; /* 1745 */
+//		return true;
+//	}
+
 	/* Thermal efuse parsing */
 	cell = nvmem_cell_get(svsp->dev, "t-calibration-data");
 	if (IS_ERR_OR_NULL(cell)) {
@@ -1747,6 +1778,14 @@ static bool svs_mt8195_efuse_parsing(struct svs_platform *svsp)
 
 	svsp->tefuse_max /= sizeof(u32);
 	nvmem_cell_put(cell);
+
+	if (svsp->fake_efuse) {
+		svsp->tefuse[0] = 0x00145100;
+		svsp->tefuse[1] = 0x4bfe004b;
+		svsp->tefuse[2] = 0xf2001476;
+		svsp->tefuse[3] = 0x004cae00;
+		svsp->tefuse[4] = 0x4c96004c;
+	}
 
 	for (i = 0; i < svsp->tefuse_max; i++)
 		if (svsp->tefuse[i] != 0)
@@ -1851,6 +1890,30 @@ static bool svs_mt8186_efuse_parsing(struct svs_platform *svsp)
 	struct nvmem_cell *cell;
 	u32 idx, i, golden_temp;
 
+	if (svsp->fake_efuse) {
+		dev_info(svsp->dev, "fake efuse\n");
+		svsp->efuse[0] = 0x00030002;
+		svsp->efuse[1] = 0x65152c38;
+		svsp->efuse[2] = 0x9aea2438;
+		svsp->efuse[3] = 0x47142c0d;
+		svsp->efuse[4] = 0x7a152c3d;
+		svsp->efuse[5] = 0x7c152c3d;
+		svsp->efuse[6] = 0x231a2451;
+		svsp->efuse[7] = 0x00000000;
+		svsp->efuse[8] = 0x00000000;
+		svsp->efuse[9] = 0x00000000;
+		svsp->efuse[10] = 0x00000000;
+		svsp->efuse[11] = 0x00000000;
+		svsp->efuse[12] = 0x00000000;
+		svsp->efuse[13] = 0x1b031b03;
+		svsp->efuse[14] = 0x1b031b03;
+		svsp->efuse[15] = 0x1b031b03;
+		svsp->efuse[16] = 0x00000000;
+		svsp->efuse[17] = 0x00000000;
+		svsp->efuse[18] = 0x00000000;
+		svsp->efuse[19] = 0x40000005;
+	}
+
 	for (i = 0; i < svsp->efuse_max; i++)
 		if (svsp->efuse[i])
 			dev_info(svsp->dev, "M_HW_RES%d: 0x%08x\n",
@@ -1929,6 +1992,14 @@ static bool svs_mt8186_efuse_parsing(struct svs_platform *svsp)
 	svsp->tefuse_max /= sizeof(u32);
 	nvmem_cell_put(cell);
 
+	if (svsp->fake_efuse) {
+		svsp->tefuse[0] = 0x00145100;
+		svsp->tefuse[1] = 0x4bfe004b;
+		svsp->tefuse[2] = 0xf2001476;
+		svsp->tefuse[3] = 0x004cae00;
+		svsp->tefuse[4] = 0x4c96004c;
+	}
+
 	golden_temp = (svsp->tefuse[0] >> 24) & GENMASK(7, 0);
 	if (!golden_temp)
 		golden_temp = 50;
@@ -1950,6 +2021,29 @@ static bool svs_mt8183_efuse_parsing(struct svs_platform *svsp)
 	int adc_ge_t, adc_oe_t, ge, oe, gain, degc_cali, adc_cali_en_t;
 	int o_slope, o_slope_sign, ts_id;
 	u32 idx, i, ft_pgm, mts, temp0, temp1, temp2;
+
+	if (svsp->fake_efuse) {
+		dev_info(svsp->dev, "fake efuse\n");
+		svsp->efuse[0] = 0x00220080;
+		svsp->efuse[1] = 0xa7fdfb5b;
+		svsp->efuse[2] = 0x47cb47cb;
+		svsp->efuse[3] = 0xa7fdfb5b;
+		svsp->efuse[4] = 0xa7fdfaaf;
+		svsp->efuse[5] = 0x47e54b81;
+		svsp->efuse[6] = 0xa7fd86a6;
+		svsp->efuse[7] = 0xa7fd3564;
+		svsp->efuse[8] = 0x4be54be8;
+		svsp->efuse[9] = 0xa7fd1d15;
+		svsp->efuse[10] = 0x00000000;
+		svsp->efuse[11] = 0x00000000;
+		svsp->efuse[12] = 0x00000000;
+		svsp->efuse[13] = 0x00000000;
+		svsp->efuse[14] = 0x263e65cb;
+		svsp->efuse[15] = 0x00480029;
+		svsp->efuse[16] = 0xa7fdc240;
+		svsp->efuse[17] = 0x47e547e8;
+		svsp->efuse[18] = 0xa7fdda42;
+	}
 
 	for (i = 0; i < svsp->efuse_max; i++)
 		if (svsp->efuse[i])
@@ -2043,6 +2137,12 @@ static bool svs_mt8183_efuse_parsing(struct svs_platform *svsp)
 
 	svsp->tefuse_max /= sizeof(u32);
 	nvmem_cell_put(cell);
+
+	if (svsp->fake_efuse) {
+		svsp->tefuse[0] = 0x02ed7567;
+		svsp->tefuse[1] = 0x9fdf7176;
+		svsp->tefuse[2] = 0xbc5f2f60;
+	}
 
 	/* Thermal efuse parsing */
 	adc_ge_t = (svsp->tefuse[1] >> 22) & GENMASK(9, 0);
@@ -2233,6 +2333,8 @@ static int svs_mt8195_platform_probe(struct svs_platform *svsp)
 	struct svs_bank *svsb;
 	u32 idx;
 
+	svsp->fake_efuse = true;
+
 	svsp->rst = devm_reset_control_get_optional(svsp->dev, "svs_rst");
 	if (IS_ERR(svsp->rst))
 		return dev_err_probe(svsp->dev, PTR_ERR(svsp->rst),
@@ -2299,6 +2401,8 @@ static int svs_mt8186_platform_probe(struct svs_platform *svsp)
 	struct svs_bank *svsb;
 	u32 idx;
 
+	svsp->fake_efuse = true;
+
 	svsp->rst = devm_reset_control_get_optional(svsp->dev, "svs_rst");
 	if (IS_ERR(svsp->rst))
 		return dev_err_probe(svsp->dev, PTR_ERR(svsp->rst),
@@ -2342,6 +2446,8 @@ static int svs_mt8183_platform_probe(struct svs_platform *svsp)
 	struct device *dev;
 	struct svs_bank *svsb;
 	u32 idx;
+
+	svsp->fake_efuse = true;
 
 	dev = svs_add_device_link(svsp, "thermal");
 	if (IS_ERR(dev))
