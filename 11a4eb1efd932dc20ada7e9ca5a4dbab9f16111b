@@ -16,6 +16,23 @@
       "message": "$ cros tryjob -g 3597113 caroline-release-tryjob\nhttps://ci.chromium.org/b/8814896280226693105\n",
       "revId": "11a4eb1efd932dc20ada7e9ca5a4dbab9f16111b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63470f28_71ae8975",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000172
+      },
+      "writtenOn": "2022-05-12T15:03:04Z",
+      "side": 1,
+      "message": "+2 per b/189715044#comment120",
+      "revId": "11a4eb1efd932dc20ada7e9ca5a4dbab9f16111b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
