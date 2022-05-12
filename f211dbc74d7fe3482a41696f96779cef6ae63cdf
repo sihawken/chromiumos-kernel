@@ -16,6 +16,23 @@
       "message": "$ cros tryjob -g 3597113 eve-release-tryjob\nhttps://ci.chromium.org/b/8814899872497108817\n",
       "revId": "f211dbc74d7fe3482a41696f96779cef6ae63cdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f5b1ef7_f6c4ae90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000172
+      },
+      "writtenOn": "2022-05-12T15:03:13Z",
+      "side": 1,
+      "message": "+2 per b/189715044#comment120",
+      "revId": "f211dbc74d7fe3482a41696f96779cef6ae63cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
