@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "803abb77_9c4644d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2022-05-12T05:04:38Z",
+      "side": 1,
+      "message": "Hi Stéphane, Drew, may I get your help to review the four CLs? Thanks!",
+      "revId": "35d3bc5951166911ca597ade6178c0d48935e8cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
