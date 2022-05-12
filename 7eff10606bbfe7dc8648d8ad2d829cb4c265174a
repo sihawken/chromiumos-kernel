@@ -16,6 +16,24 @@
       "message": "Brent do we still need this chain?",
       "revId": "7eff10606bbfe7dc8648d8ad2d829cb4c265174a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ece93cd_509104f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360892
+      },
+      "writtenOn": "2022-05-12T07:33:27Z",
+      "side": 1,
+      "message": "Yes. We well use this chain to reland machine driver for cs35l41.",
+      "parentUuid": "9cb01d09_adebff73",
+      "revId": "7eff10606bbfe7dc8648d8ad2d829cb4c265174a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
