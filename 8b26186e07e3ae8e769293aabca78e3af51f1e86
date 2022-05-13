@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59953b04_1591d1f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-05-13T20:14:47Z",
+      "side": 1,
+      "message": "Hi Lukasz,\nCHROMIUM patches should be reserved for only those few cases where a change has been proposed upstream and cannot be upstreamed (usually for non-technical reasons). In this case, since the solution exists upstream we should try to cherry-pick the upstream patch.\n\nAdditionally, graphics patches should have at least one person on the graphics team cc\u0027d.\n\nThis patch is causing issues with my 5.10 kernel forklift, so I\u0027m going to kick off a revert. I\u0027ll upload the forklift for you to inspect, perhaps the dependencies will be fulfilled with it.",
+      "revId": "8b26186e07e3ae8e769293aabca78e3af51f1e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
