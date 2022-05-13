@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91163bdb_91a962ad",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2022-05-13T22:24:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4ed324f8_da9c596d",
+      "revId": "42b6cc8108275b83e82310175543b307264949cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4721ff24_331f8129",
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "Actually `psp_i2c_access_count` is unsigned (u32). BTW, if there are more releases than acquires, we got a big problem and not entering this if won\u0027t help too much in debug I believe.",
       "parentUuid": "4721ff24_331f8129",
+      "revId": "42b6cc8108275b83e82310175543b307264949cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "782eabc5_b2e75b48",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2022-05-13T22:24:30Z",
+      "side": 1,
+      "message": "Fair enough. In that case checking for psp_i2c_access_count\u003d\u003d0 and printing an error in psp_release_i2c_bus would keep this from ever underflowing.",
+      "parentUuid": "3abe980c_4dd6b6fb",
       "revId": "42b6cc8108275b83e82310175543b307264949cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
