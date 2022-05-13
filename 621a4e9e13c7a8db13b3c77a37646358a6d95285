@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b047bd6e_6787b7f2",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-05-13T15:40:50Z",
+      "side": 1,
+      "message": "nit: `arbitration_acquired` isn\u0027t very accurate, since you can\u0027t actually acquire arbitration.\n\nInstead, I think this should be called something like `i2c_bus_owned` or `x86_owns_i2c_bus`.",
+      "revId": "621a4e9e13c7a8db13b3c77a37646358a6d95285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89999cc7_da8b8a32",
         "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
         "patchSetId": 2
@@ -14,6 +31,30 @@
       "writtenOn": "2022-05-13T15:19:18Z",
       "side": 1,
       "message": "Can we replace this with `if (!delayed_work_pending(\u0026release_queue) \u0026\u0026 arbitration_acquired)`? That should let us remove the extra `force_release` variable.",
+      "range": {
+        "startLine": 340,
+        "startChar": 1,
+        "endLine": 340,
+        "endChar": 21
+      },
+      "revId": "621a4e9e13c7a8db13b3c77a37646358a6d95285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be1ff91_a99a57b4",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-05-13T15:40:50Z",
+      "side": 1,
+      "message": "Using `delayed_work_pending()` won\u0027t work, since the pending work was already performed and the work queue is now empty.   I think the `force_release`-type flag is the right approach, since it\u0027s simpler than rescheduling `release_queue` with a shorter timeout (1ms? 5ms?) and potentially starving the PSP as more I2C transactions are continuously performed.",
+      "parentUuid": "89999cc7_da8b8a32",
       "range": {
         "startLine": 340,
         "startChar": 1,
