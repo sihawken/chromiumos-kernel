@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a3aef5a_faf7f2c7",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-05-13T22:27:14Z",
+      "side": 1,
+      "message": "nit: controller or ctrlr. The bus is the SDA/SCL lines all the peripherals are connected to.",
+      "range": {
+        "startLine": 60,
+        "startChar": 25,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "revId": "42b6cc8108275b83e82310175543b307264949cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c2e98a3_2f596d4d",
         "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
         "patchSetId": 3
@@ -177,6 +200,52 @@
         "startChar": 0,
         "endLine": 316,
         "endChar": 15
+      },
+      "revId": "42b6cc8108275b83e82310175543b307264949cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dd9939f_c7ebd563",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-05-13T22:27:14Z",
+      "side": 1,
+      "message": "Instead of `x86_owns_i2c_bus`, can we just use this variable? i.e., `psp_i2c_sem_acquired \u003d\u003d 0` means no lock is held, `\u003e 0` means we have a lock. When we just clear it in `release_bus_now` after doing the debug print.",
+      "range": {
+        "startLine": 318,
+        "startChar": 1,
+        "endLine": 318,
+        "endChar": 21
+      },
+      "revId": "42b6cc8108275b83e82310175543b307264949cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cd9356c_0cfae68a",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-05-13T22:27:14Z",
+      "side": 1,
+      "message": "nit: Just for my own sanity, can you move this up before the `schedule_delayed_work`?",
+      "range": {
+        "startLine": 322,
+        "startChar": 1,
+        "endLine": 322,
+        "endChar": 25
       },
       "revId": "42b6cc8108275b83e82310175543b307264949cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
