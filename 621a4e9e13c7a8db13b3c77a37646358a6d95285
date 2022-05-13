@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65e6e93d_8a85e33c",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1421833
+      },
+      "writtenOn": "2022-05-13T21:46:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b047bd6e_6787b7f2",
+      "revId": "621a4e9e13c7a8db13b3c77a37646358a6d95285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89999cc7_da8b8a32",
@@ -113,6 +131,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdfcc9cf_f22800b1",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1421833
+      },
+      "writtenOn": "2022-05-13T21:46:42Z",
+      "side": 1,
+      "message": "Sounds like a good idea - done.",
+      "parentUuid": "598aa637_760bafec",
+      "range": {
+        "startLine": 340,
+        "startChar": 1,
+        "endLine": 340,
+        "endChar": 21
+      },
+      "revId": "621a4e9e13c7a8db13b3c77a37646358a6d95285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4896edcb_e1c2b23f",
@@ -126,6 +168,30 @@
       "writtenOn": "2022-05-13T15:19:18Z",
       "side": 1,
       "message": "Maybe move this into a release_bus_now() method to reduce the duplication from above?",
+      "range": {
+        "startLine": 341,
+        "startChar": 2,
+        "endLine": 346,
+        "endChar": 53
+      },
+      "revId": "621a4e9e13c7a8db13b3c77a37646358a6d95285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67e47e0d_815e7b95",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1421833
+      },
+      "writtenOn": "2022-05-13T21:46:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4896edcb_e1c2b23f",
       "range": {
         "startLine": 341,
         "startChar": 2,
