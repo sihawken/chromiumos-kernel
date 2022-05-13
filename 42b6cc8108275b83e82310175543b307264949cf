@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ed324f8_da9c596d",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1421833
+      },
+      "writtenOn": "2022-05-13T22:08:46Z",
+      "side": 1,
+      "message": "Error messages are printed inside `psp_send_i2c_req`, so I think there is no need to add more here.",
+      "parentUuid": "4c2e98a3_2f596d4d",
+      "revId": "42b6cc8108275b83e82310175543b307264949cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4721ff24_331f8129",
         "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
         "patchSetId": 3
@@ -48,6 +66,42 @@
       "writtenOn": "2022-05-13T21:52:30Z",
       "side": 1,
       "message": "nit: brackets not needed",
+      "revId": "42b6cc8108275b83e82310175543b307264949cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b9483f_e20fdc39",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1421833
+      },
+      "writtenOn": "2022-05-13T22:08:46Z",
+      "side": 1,
+      "message": "ACK.",
+      "parentUuid": "7f498e54_841b3552",
+      "revId": "42b6cc8108275b83e82310175543b307264949cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3abe980c_4dd6b6fb",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1421833
+      },
+      "writtenOn": "2022-05-13T22:08:46Z",
+      "side": 1,
+      "message": "Actually `psp_i2c_access_count` is unsigned (u32). BTW, if there are more releases than acquires, we got a big problem and not entering this if won\u0027t help too much in debug I believe.",
+      "parentUuid": "4721ff24_331f8129",
       "revId": "42b6cc8108275b83e82310175543b307264949cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
