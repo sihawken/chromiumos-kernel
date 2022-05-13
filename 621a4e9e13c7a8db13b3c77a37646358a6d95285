@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89999cc7_da8b8a32",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-05-13T15:19:18Z",
+      "side": 1,
+      "message": "Can we replace this with `if (!delayed_work_pending(\u0026release_queue) \u0026\u0026 arbitration_acquired)`? That should let us remove the extra `force_release` variable.",
+      "range": {
+        "startLine": 340,
+        "startChar": 1,
+        "endLine": 340,
+        "endChar": 21
+      },
+      "revId": "621a4e9e13c7a8db13b3c77a37646358a6d95285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4896edcb_e1c2b23f",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-05-13T15:19:18Z",
+      "side": 1,
+      "message": "Maybe move this into a release_bus_now() method to reduce the duplication from above?",
+      "range": {
+        "startLine": 341,
+        "startChar": 2,
+        "endLine": 346,
+        "endChar": 53
+      },
+      "revId": "621a4e9e13c7a8db13b3c77a37646358a6d95285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
