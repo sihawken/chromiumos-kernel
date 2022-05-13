@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0fe2b98_8da749f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-05-13T22:22:26Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "42b6cc8108275b83e82310175543b307264949cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c2e98a3_2f596d4d",
@@ -102,6 +119,29 @@
       "side": 1,
       "message": "Actually `psp_i2c_access_count` is unsigned (u32). BTW, if there are more releases than acquires, we got a big problem and not entering this if won\u0027t help too much in debug I believe.",
       "parentUuid": "4721ff24_331f8129",
+      "revId": "42b6cc8108275b83e82310175543b307264949cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d16c67a5_791f880a",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-05-13T22:22:26Z",
+      "side": 1,
+      "message": "Unrelated to this CL, but:\n\nHow does the caller know that the bus acquisition failed so it shouldn\u0027t use it, since we always return `0`, regardless of success/fail of `psp_send_i2c_req()`?   It seems like we should return `status` at the end instead.",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 15
+      },
       "revId": "42b6cc8108275b83e82310175543b307264949cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
