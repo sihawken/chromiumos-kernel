@@ -182,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee7428c6_b31c63c8",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1421833
+      },
+      "writtenOn": "2022-05-13T22:52:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "782eabc5_b2e75b48",
+      "revId": "42b6cc8108275b83e82310175543b307264949cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d16c67a5_791f880a",
@@ -195,6 +213,30 @@
       "writtenOn": "2022-05-13T22:22:26Z",
       "side": 1,
       "message": "Unrelated to this CL, but:\n\nHow does the caller know that the bus acquisition failed so it shouldn\u0027t use it, since we always return `0`, regardless of success/fail of `psp_send_i2c_req()`?   It seems like we should return `status` at the end instead.",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 15
+      },
+      "revId": "42b6cc8108275b83e82310175543b307264949cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1231f44_c7d96b24",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1421833
+      },
+      "writtenOn": "2022-05-13T22:52:09Z",
+      "side": 1,
+      "message": "Actually I2C transactions will still be issued, even if we fail with ACQUIRE command. Currently, we are only printing an error message, that arbitration failed, but then continue to execute as usual.\n\nWe are discussing in another thread about how we can improve this - whether x86 should stop all activities on I2C bus forever if PSP is blocking in? Or rather crash somehow?",
+      "parentUuid": "d16c67a5_791f880a",
       "range": {
         "startLine": 314,
         "startChar": 0,
@@ -230,6 +272,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de9bea9d_0ee075bf",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1421833
+      },
+      "writtenOn": "2022-05-13T22:52:09Z",
+      "side": 1,
+      "message": "This seems to be a nice idea, can get rid of the next global.",
+      "parentUuid": "9dd9939f_c7ebd563",
+      "range": {
+        "startLine": 318,
+        "startChar": 1,
+        "endLine": 318,
+        "endChar": 21
+      },
+      "revId": "42b6cc8108275b83e82310175543b307264949cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5cd9356c_0cfae68a",
         "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
         "patchSetId": 3
@@ -241,6 +307,30 @@
       "writtenOn": "2022-05-13T22:27:14Z",
       "side": 1,
       "message": "nit: Just for my own sanity, can you move this up before the `schedule_delayed_work`?",
+      "range": {
+        "startLine": 322,
+        "startChar": 1,
+        "endLine": 322,
+        "endChar": 25
+      },
+      "revId": "42b6cc8108275b83e82310175543b307264949cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "130c58a7_25439a0c",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1421833
+      },
+      "writtenOn": "2022-05-13T22:52:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5cd9356c_0cfae68a",
       "range": {
         "startLine": 322,
         "startChar": 1,
