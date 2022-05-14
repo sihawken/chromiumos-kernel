@@ -84,6 +84,24 @@
       "message": "The previous CQ failure was due to an unrelated issue:\n\nhttp://b/232105954 | \"crostini.* tests failing: Failed to install Crostini: failed to install Crostini from UI: error in installer dialog: Error installing Linux: Error starting the virtual machine.\"\n\nI was seeing a new GTS failure with this patch, though, which I\u0027m trying to reproduce now before hitting CQ+2 again.\n\nHere\u0027s the new failure I\u0027m looking at:\n\n05-11 01:55:11 I/ModuleListener: [504/517] com.google.android.media.gts.WidevineYouTubePerformanceTests#testL1Cenc1080P60 FAILURE: java.lang.Exception: Failed components: \u003c Performance Test: Device failed to meet expectations. The mean weighted interframe time was 26.428418 where the expected value was 16.666667. Some more useful information: mean\u003d26.428418 variance\u003d3103.008605 samples\u003d1858\n\nI\u0027ve reproduced this twice in a row when running GTS with the new kernel, and without the change it passes.  I do get several other tests that \"failed to meet expectations\" both with and without this change, though, so it might be that this test is just flaky and I happened to have 2 failures in a row.  I\u0027m doing more targeted testing now to confirm.",
       "revId": "11a4eb1efd932dc20ada7e9ca5a4dbab9f16111b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb58eeb_776c554d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2022-05-14T21:02:56Z",
+      "side": 1,
+      "message": "I am still seeing GTS regressions with this patch. 😞\nNeed to debug more, but I don\u0027t think we\u0027ve seen the deadlock that this patch is trying to fix on v4.19, so if we are introducing reliably reproducible performance regressions, I\u0027m worried that the cure may be worse than the disease, and we should perhaps skip this patch.\n\nI\u0027ll debug further \u0026 let you know what I find.",
+      "parentUuid": "4ae826f3_096d26ad",
+      "revId": "11a4eb1efd932dc20ada7e9ca5a4dbab9f16111b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
