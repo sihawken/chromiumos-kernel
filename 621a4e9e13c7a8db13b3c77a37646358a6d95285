@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad11ef31_401e7620",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-05-16T20:30:10Z",
+      "side": 1,
+      "message": "Actually arbitration_acquired is no longer used in the latest version of CL.",
+      "parentUuid": "d94259e6_985665ca",
+      "revId": "621a4e9e13c7a8db13b3c77a37646358a6d95285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f507417f_010660f2",
@@ -72,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c9c2b5b_1d1d896a",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-05-16T20:30:10Z",
+      "side": 1,
+      "message": "This shouldn\u0027t happen - the only entity which is scheduling a release is deferred callback. And inside this callback, we are not starting the time once again.\n\nAlso in the corner case when there is an ACQUIRE between this function and forced release, timer won\u0027t be started again.",
+      "parentUuid": "f507417f_010660f2",
+      "revId": "621a4e9e13c7a8db13b3c77a37646358a6d95285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1071ad14_9a627c4f",
         "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
         "patchSetId": 2
@@ -83,6 +119,24 @@
       "writtenOn": "2022-05-16T19:55:43Z",
       "side": 1,
       "message": "does this need to move up in the event that we had failed release on 259? We could be using the bus without proper ownership.",
+      "revId": "621a4e9e13c7a8db13b3c77a37646358a6d95285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b37598_8fee6f49",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-05-16T20:30:10Z",
+      "side": 1,
+      "message": "This variable is replaced by usage of psp_i2c_sem_acquired in the v4.",
+      "parentUuid": "1071ad14_9a627c4f",
       "revId": "621a4e9e13c7a8db13b3c77a37646358a6d95285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

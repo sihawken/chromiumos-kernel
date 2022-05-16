@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f6f05be_84fc02e1",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-05-16T20:30:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "67437dd9_2dae5b23",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 15
+      },
+      "revId": "a5e2e0140fd736ec91056b16af77f1910d8e4105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef9412eb_851a6587",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26bea02e_4defb35a",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-05-16T20:30:10Z",
+      "side": 1,
+      "message": "Correct.",
+      "parentUuid": "ef9412eb_851a6587",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 24
+      },
+      "revId": "a5e2e0140fd736ec91056b16af77f1910d8e4105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b9e17e1_77eecf5a",
         "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
         "patchSetId": 4
@@ -60,6 +108,30 @@
       "writtenOn": "2022-05-16T15:31:35Z",
       "side": 1,
       "message": "Can be removed.\n\nIs this type of status checking a convention in case more code is added later?   I would expect the next CL to add the status checking if it\u0027s necessary, to avoid keeping these checks until they\u0027re needed.",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 357,
+        "endChar": 16
+      },
+      "revId": "a5e2e0140fd736ec91056b16af77f1910d8e4105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c7e4469_9d2e9c20",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-05-16T20:30:10Z",
+      "side": 1,
+      "message": "I agree that this shouldn\u0027t be here. Will fix this in next version.",
+      "parentUuid": "2b9e17e1_77eecf5a",
       "range": {
         "startLine": 356,
         "startChar": 0,
