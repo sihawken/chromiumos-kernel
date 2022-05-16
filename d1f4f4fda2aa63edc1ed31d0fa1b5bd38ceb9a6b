@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf7aaf0_a08a9077",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-05-16T21:06:16Z",
+      "side": 1,
+      "message": "Hrmm, I don\u0027t think we need this anymore. We don\u0027t really care how many times the bus has been locked, but only if the bus has been locked. This is taken care of by the `psp_i2c_sem_acquired` check below.\n\nBy leaving this check here we can run into the following problem:\n* Increment account count to 1\n* Try and acquire the lock\n* Fail to acquire the lock and return 0\n* Try and acquire a nested lock, so increment count to 2\n* bail early and skip acquiring the bus",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 15
+      },
+      "revId": "d1f4f4fda2aa63edc1ed31d0fa1b5bd38ceb9a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
