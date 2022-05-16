@@ -120,6 +120,24 @@
       "parentUuid": "3bb58eeb_776c554d",
       "revId": "11a4eb1efd932dc20ada7e9ca5a4dbab9f16111b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32da9f92_fea6fa1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000172
+      },
+      "writtenOn": "2022-05-16T04:17:46Z",
+      "side": 1,
+      "message": "Skylake boards (caroline, sentry) are 4.19 + ARC-P container and Cometlake (hatch, puff) are 4.9 + ARC-R VM.\n\nI haven\u0027t see GtsMediaTestCases significantly being unstable on those boards, so I\u0027m also +1 to skip if there are any concerns.",
+      "parentUuid": "1acdcbc0_9b7f92b9",
+      "revId": "11a4eb1efd932dc20ada7e9ca5a4dbab9f16111b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
