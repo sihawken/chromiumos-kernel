@@ -70,6 +70,30 @@
       },
       "revId": "d1f4f4fda2aa63edc1ed31d0fa1b5bd38ceb9a6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9994efb0_f6e9f91d",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-05-16T21:41:11Z",
+      "side": 1,
+      "message": "OK - I see now. I misunderstood you initially.\n\nRight, this check is redundant now.",
+      "parentUuid": "ac107bbd_7f0da32c",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 15
+      },
+      "revId": "d1f4f4fda2aa63edc1ed31d0fa1b5bd38ceb9a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
