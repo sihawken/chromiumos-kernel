@@ -38,6 +38,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d94259e6_985665ca",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2022-05-16T19:55:43Z",
+      "side": 1,
+      "message": "do we need an initial value for arbitration_acquired since it\u0027s  not initialized anywhere?",
+      "revId": "621a4e9e13c7a8db13b3c77a37646358a6d95285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f507417f_010660f2",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2022-05-16T19:55:43Z",
+      "side": 1,
+      "message": "Is it possible to get into this function where we\u0027ve previously scheduled it but had a forced release? If that\u0027s the case, do we need to check for arbitration_acquired\u003d\u003dfalse and then skip over any release commands rather than re-running them?",
+      "revId": "621a4e9e13c7a8db13b3c77a37646358a6d95285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1071ad14_9a627c4f",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2022-05-16T19:55:43Z",
+      "side": 1,
+      "message": "does this need to move up in the event that we had failed release on 259? We could be using the bus without proper ownership.",
+      "revId": "621a4e9e13c7a8db13b3c77a37646358a6d95285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89999cc7_da8b8a32",
         "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
         "patchSetId": 2
