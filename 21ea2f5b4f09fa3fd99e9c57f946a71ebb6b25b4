@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "039a983b_a3cad1d8",
+        "filename": "sound/soc/intel/boards/sof_cs42l42.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-05-16T14:23:36Z",
+      "side": 1,
+      "message": "you are ignoring what you set ret to.",
+      "revId": "21ea2f5b4f09fa3fd99e9c57f946a71ebb6b25b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
