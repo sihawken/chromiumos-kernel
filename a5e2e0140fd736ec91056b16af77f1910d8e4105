@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef9412eb_851a6587",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-05-16T14:57:59Z",
+      "side": 1,
+      "message": "You could simplify this as\n\n```\npsp_i2c_access_count++;\nif (psp_i2c_access_count) \u003e 1)\n    goto cleanup;\n```",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 24
+      },
+      "revId": "a5e2e0140fd736ec91056b16af77f1910d8e4105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
