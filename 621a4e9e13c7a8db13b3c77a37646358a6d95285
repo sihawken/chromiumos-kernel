@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "396cfe81_f8b4ccc5",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-05-16T23:23:53Z",
+      "side": 1,
+      "message": "Thinking about this more and also discussing with Tim and Raul - you may be right here. There is a possibility that deferred function comes into picture after forced release, due to non-mutex behavior of `delayed_work_pending()`.\n\nIn next version, I\u0027ve added a guard into `psp_release_i2c_bus_deferred` which checks for `psp_i2c_sem_adcuired !\u003d 0` before releasing the bus.",
+      "parentUuid": "1c9c2b5b_1d1d896a",
+      "revId": "621a4e9e13c7a8db13b3c77a37646358a6d95285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1071ad14_9a627c4f",
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "This variable is replaced by usage of psp_i2c_sem_acquired in the v4.",
       "parentUuid": "1071ad14_9a627c4f",
+      "revId": "621a4e9e13c7a8db13b3c77a37646358a6d95285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db0efcec_46c84615",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-05-16T23:23:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49b37598_8fee6f49",
       "revId": "621a4e9e13c7a8db13b3c77a37646358a6d95285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
