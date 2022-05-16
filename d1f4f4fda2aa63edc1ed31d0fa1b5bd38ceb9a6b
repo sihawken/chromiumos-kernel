@@ -22,6 +22,30 @@
       },
       "revId": "d1f4f4fda2aa63edc1ed31d0fa1b5bd38ceb9a6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a8576e9_920a1e3a",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-05-16T21:26:05Z",
+      "side": 1,
+      "message": "I think we need to keep track of number of acquires/releases in order to properly handle \"force release\" case. We shouldn\u0027t release the bus on the very next release after deferred function, but on the _last_ release in the sequence after deferred function.\n\nConsider 2 nested acquires after deferred function but before `psp_release_i2c_bus`. We need to actually RELEASE the controller after second call to psp_release_i2c_bus.\n\u0027psp_i2c_access_count` allows us to do this.\n\n\u003e Try and acquire the lock\n\u003e Fail to acquire the lock and return 0\nWhich lock are you talking about here? If we fail to ACQUIRE semaphore, we are marking PSP as broken and never try to ACQUIRE it later on.",
+      "parentUuid": "fbf7aaf0_a08a9077",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 15
+      },
+      "revId": "d1f4f4fda2aa63edc1ed31d0fa1b5bd38ceb9a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
