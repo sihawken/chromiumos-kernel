@@ -915,6 +915,74 @@
 			#clock-cells = <1>;
 		};
 
+		fhctl: fhctl@1000ce00 {
+			compatible = "mediatek,mt8186-fhctl";
+			reg = <0 0x1000ce00 0 0x200>,
+			      <0 0x1000c000 0 0xe00>;
+			domain = "top";
+			method = "fhctl-ap";
+
+			armpll_ll {
+				fh-id = <0>;
+				perms = <0x10>;
+			};
+
+			armpll_bl {
+				fh-id = <1>;
+				perms = <0x10>;
+			};
+
+			ccipll {
+				fh-id = <2>;
+				perms = <0x10>;
+			};
+
+			mainpll {
+				fh-id = <3>;
+				perms = <0x1c>;
+			};
+
+			mmpll {
+				fh-id = <4>;
+				perms = <0x1c>;
+			};
+
+			tvdpll {
+				fh-id = <5>;
+				perms = <0x1c>;
+			};
+
+			mpll {
+				fh-id = <6>;
+				perms = <0x10>;
+			};
+
+			adsppll {
+				fh-id = <7>;
+				perms = <0x1c>;
+			};
+
+			mfgpll {
+				fh-id = <8>;
+				perms = <0x1c>;
+			};
+
+			nnapll {
+				fh-id = <9>;
+				perms = <0x1c>;
+			};
+
+			nna2pll {
+				fh-id = <10>;
+				perms = <0x1c>;
+			};
+
+			msdcpll {
+				fh-id = <11>;
+				perms = <0x1c>;
+			};
+		};
+
 		pwrap: pwrap@1000d000 {
 			compatible = "mediatek,mt8186-pwrap", "syscon";
 			reg = <0 0x1000d000 0 0x1000>;
