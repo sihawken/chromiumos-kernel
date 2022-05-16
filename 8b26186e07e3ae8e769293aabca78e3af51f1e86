@@ -16,6 +16,24 @@
       "message": "Hi Lukasz,\nCHROMIUM patches should be reserved for only those few cases where a change has been proposed upstream and cannot be upstreamed (usually for non-technical reasons). In this case, since the solution exists upstream we should try to cherry-pick the upstream patch.\n\nAdditionally, graphics patches should have at least one person on the graphics team cc\u0027d.\n\nThis patch is causing issues with my 5.10 kernel forklift, so I\u0027m going to kick off a revert. I\u0027ll upload the forklift for you to inspect, perhaps the dependencies will be fulfilled with it.",
       "revId": "8b26186e07e3ae8e769293aabca78e3af51f1e86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e8ec65d_02b19242",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2022-05-16T06:10:34Z",
+      "side": 1,
+      "message": "Sean, I have described in the commit message why I used CHROMIUM patch - maybe it is not very clear - The actual upstream \"fix\" is fact a feature so I don\u0027t believe maintainers would accept backporting the feature in the vanilla kernel. Right, I could do the BACKPORT to the chromeos tree, but the upstream has changes a lot since 5.10 and it will not be a single patch but a number patches adding other features, changes etc. so I think it is an overkill. Without this patch blacklight doesn\u0027t work on Nocturne - it works full on and when one turns it off it cannot be restored without a reset. I\u0027m very sorry that it breaks you forklift and I\u0027m very eager to help you with this, because we need this change in 5.10.",
+      "parentUuid": "59953b04_1591d1f8",
+      "revId": "8b26186e07e3ae8e769293aabca78e3af51f1e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
