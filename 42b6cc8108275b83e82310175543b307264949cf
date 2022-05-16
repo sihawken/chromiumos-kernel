@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e9db41_e6c63292",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-05-16T13:28:11Z",
+      "side": 1,
+      "message": "Correct. I\u0027m removing this variable in next version, however I have changed the comment which was using \"bus\".",
+      "parentUuid": "5a3aef5a_faf7f2c7",
+      "range": {
+        "startLine": 60,
+        "startChar": 25,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "revId": "42b6cc8108275b83e82310175543b307264949cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c2e98a3_2f596d4d",
@@ -200,6 +224,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c087d448_67ca89ab",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-05-16T13:28:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6b9483f_e20fdc39",
+      "revId": "42b6cc8108275b83e82310175543b307264949cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d16c67a5_791f880a",
@@ -318,6 +360,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ef2c583_005b4b62",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-05-16T13:28:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de9bea9d_0ee075bf",
+      "range": {
+        "startLine": 318,
+        "startChar": 1,
+        "endLine": 318,
+        "endChar": 21
+      },
+      "revId": "42b6cc8108275b83e82310175543b307264949cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cd9356c_0cfae68a",
@@ -355,6 +421,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "5cd9356c_0cfae68a",
+      "range": {
+        "startLine": 322,
+        "startChar": 1,
+        "endLine": 322,
+        "endChar": 25
+      },
+      "revId": "42b6cc8108275b83e82310175543b307264949cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a53bbe86_36bc81e3",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-05-16T13:28:11Z",
+      "side": 1,
+      "message": "I dropped this variable in next version.",
+      "parentUuid": "130c58a7_25439a0c",
       "range": {
         "startLine": 322,
         "startChar": 1,
