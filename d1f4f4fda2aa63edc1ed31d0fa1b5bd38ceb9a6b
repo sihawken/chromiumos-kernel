@@ -46,6 +46,30 @@
       },
       "revId": "d1f4f4fda2aa63edc1ed31d0fa1b5bd38ceb9a6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac107bbd_7f0da32c",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-05-16T21:33:01Z",
+      "side": 1,
+      "message": "I wasn\u0027t suggesting removing the `psp_i2c_access_count++;`, just the `if (psp_i2c_access_count \u003e 1)` block. That check seems redundant since `if (psp_i2c_sem_acquired)` is what is actually guarding the `PSP_I2C_REQ_ACQUIRE` call.",
+      "parentUuid": "9a8576e9_920a1e3a",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 15
+      },
+      "revId": "d1f4f4fda2aa63edc1ed31d0fa1b5bd38ceb9a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
