@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7366cd0a_5244d966",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-05-17T01:28:48Z",
+      "side": 1,
+      "message": "If we moved this check into `release_bus_now` we could simplify this condition and the one in `psp_release_i2c_bus_deferred`.",
+      "range": {
+        "startLine": 337,
+        "startChar": 46,
+        "endLine": 337,
+        "endChar": 66
+      },
+      "revId": "03182d80559cb2d2d0820320310b177ce465bfd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
