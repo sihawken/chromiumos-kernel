@@ -106,6 +106,24 @@
       "parentUuid": "1042240d_b73d685a",
       "revId": "0f9e61e6ed56ecdeb6597547e3b087069f38b9fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa63a618_d950d431",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-05-17T00:47:55Z",
+      "side": 1,
+      "message": "Yeah! Then we can close the bug once this lands and unblock other DP activities.",
+      "parentUuid": "4cbda36d_c0c9c380",
+      "revId": "0f9e61e6ed56ecdeb6597547e3b087069f38b9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
