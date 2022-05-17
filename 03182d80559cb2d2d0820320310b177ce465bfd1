@@ -46,6 +46,30 @@
       },
       "revId": "03182d80559cb2d2d0820320310b177ce465bfd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1db5a49_130a849e",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1421833
+      },
+      "writtenOn": "2022-05-17T11:22:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeac46d1_09fc2942",
+      "range": {
+        "startLine": 337,
+        "startChar": 46,
+        "endLine": 337,
+        "endChar": 66
+      },
+      "revId": "03182d80559cb2d2d0820320310b177ce465bfd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
