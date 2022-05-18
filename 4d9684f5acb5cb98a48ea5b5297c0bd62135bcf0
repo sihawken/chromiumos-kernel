@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d46d5b9b_4bfdfa2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360284
+      },
+      "writtenOn": "2022-05-18T21:52:29Z",
+      "side": 1,
+      "message": "Comparing the patch to upstream I think the problem here is that git pulls the changes in the section in question differently in 5.15 from how it pulls it in upstream: \n\n\t\t.interface_modes \u003d BIT(NL80211_IFTYPE_STATION) |\n\t\t\t\t\tBIT(NL80211_IFTYPE_AP),\n\t\t.supports_monitor \u003d false,\n\t\t.supports_shadow_regs \u003d true,\n\t\t.idle_ps \u003d true,\n\t\t.supports_sta_ps \u003d true,\n\t\t.cold_boot_calib \u003d false,\n\t\t.supports_suspend \u003d true,\n\t\t.hal_desc_sz \u003d sizeof(struct hal_rx_desc_wcn6855),\n\t\t.fix_l1ss \u003d false,\n\t\t.credit_flow \u003d true,\n\t\t.max_tx_ring \u003d DP_TCL_NUM_RING_MAX_QCA6390,\n\t\t.hal_params \u003d \u0026ath11k_hw_hal_params_qca6390,\n\t\t.supports_dynamic_smps_6ghz \u003d false,\n\t\t.alloc_cacheable_memory \u003d false,\n\t\t.wakeup_mhi \u003d true,\n\t\t\nThe reason for this git wierdness is because in the upstream, the patch https://crrev.com/c/3555371 comes after this patch, while in 5.15, we already have https://crrev.com/c/3555371 merged. Importantly, this *does not* cause any merge conflicts or result in any backporting. It simply means that the git diffs from the patches look very slightly different, despite the fact that they are functionally identical.\n\nWe *could* resolve this by reverting https://crrev.com/c/3555371 and re-applying it after this patch, but I don\u0027t think that\u0027s worth it just to get the diffs to line up. ",
+      "revId": "4d9684f5acb5cb98a48ea5b5297c0bd62135bcf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
