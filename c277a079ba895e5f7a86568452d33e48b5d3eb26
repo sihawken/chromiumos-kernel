@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58254515_a566a89a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-05-18T18:38:11Z",
+      "side": 1,
+      "message": "I assume issues should be fixed in a follow-up patch upstream?",
+      "revId": "c277a079ba895e5f7a86568452d33e48b5d3eb26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "688d634e_153ebb89",
+        "filename": "Documentation/devicetree/bindings/input/google,cros-ec-keyb.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-05-18T18:38:11Z",
+      "side": 1,
+      "message": "Pretty sure this is wrong because it means something different than what you want. You need fewer dashes, I think. AKA:\n\n```\n      - description: ChromeOS EC with only buttons/switches\n        items:\n          - const: google,cros-ec-keyb-switches\n      - description: ChromeOS EC with keyboard and possibly buttons/switches\n        items:\n          - const: google,cros-ec-keyb\n```\n\nLooks like that got changed after I added my Reviewed-by. Doh!",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "c277a079ba895e5f7a86568452d33e48b5d3eb26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e553553e_4b78cafd",
+        "filename": "Documentation/devicetree/bindings/input/google,cros-ec-keyb.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-05-18T18:38:11Z",
+      "side": 1,
+      "message": "Rob has been removing these, I think. See, for instance, commit dca669354e6f (\"dt-bindings: Another pass removing cases of \u0027allOf\u0027 containing a \u0027$ref\u0027\").\n\nI think I noticed that patch upstream sometime after I gave my Reviewed-by.",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 48
+      },
+      "revId": "c277a079ba895e5f7a86568452d33e48b5d3eb26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
