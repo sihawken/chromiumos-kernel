@@ -70,6 +70,24 @@
       "parentUuid": "7333e0d1_239b5f4d",
       "revId": "cc0bcd3db5e41dc96297bfab9e516a3973831cd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8581854c_743d350e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-05-18T03:00:30Z",
+      "side": 1,
+      "message": "I see. Please update the commit message to new links (https://lore.kernel.org/all/20220518013140.1467326-1-terry_chen@wistron.corp-partner.google.com/, https://patchwork.kernel.org/project/alsa-devel/patch/20220518013140.1467326-1-terry_chen@wistron.corp-partner.google.com/) so Sean Paul bot won\u0027t complain. Also please address Pierre\u0027s comment here.\nhttps://patchwork.kernel.org/project/alsa-devel/patch/20220518013140.1467326-1-terry_chen@wistron.corp-partner.google.com/",
+      "parentUuid": "acf14f0c_7beb7b2e",
+      "revId": "cc0bcd3db5e41dc96297bfab9e516a3973831cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
