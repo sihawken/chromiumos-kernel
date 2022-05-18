@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a05666bc_320034f4",
+        "filename": "Documentation/devicetree/bindings/input/google,cros-ec-keyb.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-05-18T19:30:04Z",
+      "side": 1,
+      "message": "Maybe dtor can fix it? I\u0027ll send an update on the list.",
+      "parentUuid": "688d634e_153ebb89",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "c277a079ba895e5f7a86568452d33e48b5d3eb26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e553553e_4b78cafd",
         "filename": "Documentation/devicetree/bindings/input/google,cros-ec-keyb.yaml",
         "patchSetId": 4
