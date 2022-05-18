@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5b34119_039c346f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 109
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T09:30:11Z",
+      "side": 1,
+      "message": "https://patchwork.kernel.org/project/linux-mediatek/patch/20220513073621.12923-1-mandyjh.liu@mediatek.com/",
+      "revId": "b63bc4d011109df48bd6c8b4b2462453a1d92815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
