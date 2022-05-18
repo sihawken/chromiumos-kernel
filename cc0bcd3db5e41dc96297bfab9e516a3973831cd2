@@ -88,6 +88,24 @@
       "parentUuid": "acf14f0c_7beb7b2e",
       "revId": "cc0bcd3db5e41dc96297bfab9e516a3973831cd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f1188e_81303f2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-05-18T03:12:09Z",
+      "side": 1,
+      "message": "It would be better to update the upstream patch and update the link to the newest patchset. If it would still need modification in here, use the `BACKPORT: FROMLIST` tag instead of simply `FROMLIST`.",
+      "parentUuid": "8581854c_743d350e",
+      "revId": "cc0bcd3db5e41dc96297bfab9e516a3973831cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
