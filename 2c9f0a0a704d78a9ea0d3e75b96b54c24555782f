@@ -16,6 +16,23 @@
       "message": "hi Yunfei, please check verified+1 if you have verified this CL",
       "revId": "2c9f0a0a704d78a9ea0d3e75b96b54c24555782f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9368b477_ccea5143",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-05-18T22:36:55Z",
+      "side": 1,
+      "message": "LGTM.",
+      "revId": "2c9f0a0a704d78a9ea0d3e75b96b54c24555782f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
