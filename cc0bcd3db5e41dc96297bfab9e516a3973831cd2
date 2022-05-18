@@ -34,6 +34,24 @@
       "parentUuid": "9dacf0f1_ce3a1a5f",
       "revId": "cc0bcd3db5e41dc96297bfab9e516a3973831cd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7333e0d1_239b5f4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-05-18T00:53:06Z",
+      "side": 1,
+      "message": "Hi Terry, as mentioned by Pierre, you should either 1) `return -NOMEM` at the end or 2) use `return ret` and set the variable in the lines. \n\nIt would be better updating the patch on upstream as well, and ensuring this patch is `FROMLIST` without any modification, and reland as `UPSTREAM` if merged into linus\u0027 tree. Any thoughts?",
+      "parentUuid": "72ca787d_97c8307e",
+      "revId": "cc0bcd3db5e41dc96297bfab9e516a3973831cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
