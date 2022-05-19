@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "977ee402_6d1ad924",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-05-19T05:17:19Z",
+      "side": 1,
+      "message": "made a small change here in chromeos-5.10 only to avoid backporting multiple upstream commits.",
+      "revId": "75c1a5f412b317f8c30a0a3655eb6620bc71cd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
