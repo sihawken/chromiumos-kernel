@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "179cca0b_603173cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-05-20T20:58:37Z",
+      "side": 1,
+      "message": "I\u0027ve \"started\" the review on this, since Stephen mentioned my comment responses weren\u0027t generating emails for him (my guess is it was because it was WIP).\n\nThat said, I have no intention of merging these changes, hence the self -2.",
+      "revId": "1ac1120653556526055c0bf015e82ed1491119b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
