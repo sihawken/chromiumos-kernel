@@ -121,6 +121,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13280ede_b73131df",
+        "filename": "Documentation/devicetree/bindings/usb/typec-switch.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-05-20T19:44:34Z",
+      "side": 1,
+      "message": "Maybe allow more than 1 port, but port@0 is for \"incoming\" data lines from the USB-C connector?\n\nThat way, the driver can use port@1,2,3 for outgoing endpoints, if they need it?",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 7
+      },
+      "revId": "4e9efafcd96cf62c301c88984f7e1f60444b2643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7790d760_1e680cce",
         "filename": "Documentation/devicetree/bindings/usb/typec-switch.yaml",
         "patchSetId": 1
