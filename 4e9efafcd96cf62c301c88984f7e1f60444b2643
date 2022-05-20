@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2cc1611_879bc576",
+        "filename": "Documentation/devicetree/bindings/usb/typec-switch.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-05-20T18:18:06Z",
+      "side": 1,
+      "message": "This can be removed.",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 9
+      },
+      "revId": "4e9efafcd96cf62c301c88984f7e1f60444b2643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c1e9410_082622ef",
+        "filename": "Documentation/devicetree/bindings/usb/typec-switch.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-05-20T18:18:06Z",
+      "side": 1,
+      "message": "What is the actual device? The binding is generic and should be made specific to fsa4480 by having a compatible with the vendor prefix and part number, i.e. \u003cvendor\u003e,fsa4480",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "4e9efafcd96cf62c301c88984f7e1f60444b2643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7790d760_1e680cce",
+        "filename": "Documentation/devicetree/bindings/usb/typec-switch.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-05-20T18:18:06Z",
+      "side": 1,
+      "message": "and",
+      "range": {
+        "startLine": 35,
+        "startChar": 41,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "4e9efafcd96cf62c301c88984f7e1f60444b2643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12bcf97_0b8a78cf",
+        "filename": "Documentation/devicetree/bindings/usb/typec-switch.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-05-20T18:18:06Z",
+      "side": 1,
+      "message": "Remove this extra node?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 19
+      },
+      "revId": "4e9efafcd96cf62c301c88984f7e1f60444b2643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
