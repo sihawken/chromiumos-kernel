@@ -42,7 +42,6 @@ struct mdp_cmdq_cb_param {
 
 struct mdp_dev;
 
-void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg);
 int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param);
 
 #endif  /* __MTK_MDP3_CMDQ_H__ */

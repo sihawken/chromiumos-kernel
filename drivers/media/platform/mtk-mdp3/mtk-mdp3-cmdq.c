@@ -4,12 +4,12 @@
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
+#include <linux/mailbox_controller.h>
 #include <linux/platform_device.h>
 #include "mtk-mdp3-cmdq.h"
 #include "mtk-mdp3-comp.h"
 #include "mtk-mdp3-core.h"
 #include "mtk-mdp3-m2m.h"
-#include <linux/mailbox_controller.h>
 #include "mtk-mdp3-debug.h"
 
 #define MDP_PATH_MAX_COMPS	IMG_MAX_COMPONENTS
@@ -320,15 +320,15 @@ static void mdp_auto_release_work(struct work_struct *work)
 	mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
 			    cb_param->num_comps);
 
-	kfree(cb_param->comps);
-	kfree(cb_param);
-
 	atomic_dec(&mdp->job_count);
 	wake_up(&mdp->callback_wq);
+
 	cmdq_pkt_destroy(cb_param->pkt);
+	kfree(cb_param->comps);
+	kfree(cb_param);
 }
 
-void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
+static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
 {
 	struct mdp_cmdq_cb_param *cb_param;
 	struct cmdq_cb_data *data;
@@ -372,12 +372,12 @@ void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
 		mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
 				    cb_param->num_comps);
 
-		kfree(cb_param->comps);
-		kfree(cb_param);
-
 		atomic_dec(&mdp->job_count);
 		wake_up(&mdp->callback_wq);
+
 		cmdq_pkt_destroy(cb_param->pkt);
+		kfree(cb_param->comps);
+		kfree(cb_param);
 	}
 }
 
@@ -466,6 +466,7 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	cb_param->num_comps = param->config->num_components;
 	cb_param->mdp_ctx = param->mdp_ctx;
 	cmd.pkt->async_cb.data = (void *)cb_param;
+	mdp->cmdq_clt->client.rx_callback = mdp_handle_cmdq_callback;
 
 	dma_sync_single_for_device(mdp->cmdq_clt->chan->mbox->dev,
 				   cmd.pkt->pa_base, cmd.pkt->cmd_buf_size,
