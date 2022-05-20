@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bab11f2_86c8026c",
+        "filename": "sound/soc/amd/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2022-05-20T07:51:30Z",
+      "side": 1,
+      "message": "Just curious why you backported this config. Will it be used?",
+      "revId": "53ed78f673ece99f98da8677d15a813e6e6961f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
