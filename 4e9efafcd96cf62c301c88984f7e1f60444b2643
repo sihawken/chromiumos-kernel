@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10be740a_41aeea2d",
+        "filename": "Documentation/devicetree/bindings/usb/typec-switch.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-05-20T19:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d40a553e_147cdaae",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 9
+      },
+      "revId": "4e9efafcd96cf62c301c88984f7e1f60444b2643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c1e9410_082622ef",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "7790d760_1e680cce",
+      "range": {
+        "startLine": 35,
+        "startChar": 41,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "4e9efafcd96cf62c301c88984f7e1f60444b2643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dc312a2_c0ab90a5",
+        "filename": "Documentation/devicetree/bindings/usb/typec-switch.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-05-20T19:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33db60b1_c375a86b",
       "range": {
         "startLine": 35,
         "startChar": 41,
