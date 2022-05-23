@@ -193,6 +193,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2015e4d_46fe9ba4",
+        "filename": "Documentation/devicetree/bindings/usb/typec-switch.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-05-23T23:14:45Z",
+      "side": 1,
+      "message": "\u003e I\u0027m still not sure if it would make sense to have a \u0027typec-switch\u0027 bindings, the\n\u0027mode-switch\u0027 and \u0027orientation-switch\u0027 properties already exist, just adding them to the hardware specific node with switch functionality seems sufficient.\n\nThe issue is that if we make it the device\u0027s top level property, then every |port| (even pre-existing, and unrelated ones) can classify as a |typec-switch|, unless one enforces an additional rule on the port numbering (e.g only port \"3\" is for the typec switch), and that seems brittle and tedious. There might also be multiple Type-C connector\u0027s lines coming in, so \u003e 1 |port| which need separate switches.\n\nEncapsulating the switches in a dedicated node helps ensure the |port|s which need switches registered for them are easily identifiable and parse-able, and not conflated with other |port|s in the device.\n\nTo clarify: I\u0027m not strongly attached to the concept of a separate |typec-switch| binding. If it\u0027s not a popular one (upstream), we can drop it, but I do think for a particular device , we should group the switches and their ports in child nodes, even if it is specific to that device\u0027s binding (e.g like Bjorn\u0027s series).",
+      "parentUuid": "678e39c0_8c6ee1b1",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "4e9efafcd96cf62c301c88984f7e1f60444b2643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13280ede_b73131df",
         "filename": "Documentation/devicetree/bindings/usb/typec-switch.yaml",
         "patchSetId": 1
