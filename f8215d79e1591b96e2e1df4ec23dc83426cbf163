@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2938c3d6_5c56e261",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-05-23T23:41:14Z",
+      "side": 1,
+      "message": "Chen-Yu, is seanbot\u0027s message relevant here? Do we need to do something to reflect it? \n\nI did see your discussion with Daniel in the chat about dynamic array change. I assume it is also because dyanmic array change was not part of the patch as Daniel pointed out?",
+      "revId": "f8215d79e1591b96e2e1df4ec23dc83426cbf163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
