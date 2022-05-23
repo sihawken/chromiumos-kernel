@@ -230,6 +230,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b044bcef_d525659d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330130
+      },
+      "writtenOn": "2022-05-23T04:09:14Z",
+      "side": 1,
+      "message": "CL:3392102 is to fix issue in the func: intel_dp_mst_encoder_init() in intel_dp_mst.c. Checked latest code in kernel-5.10 on Chromium tree, the required CLs are already merged with two patches:\n    Patch-1: 6b2902b45cf32 by Nikola Cornij on Fri Apr 30 17:45:31 2021\n    Patch-2: 1be1c0efb343e by Nikola Cornij on Wed May 12 17:00:11 2021\nSo, the intel function is already in right logic. ONLY this CL should be merged.",
+      "parentUuid": "0a65a794_c14a887f",
+      "revId": "54cef25258a4c064f762da034368bfc9f1cbc7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "327dd395_3f95ed9a",
