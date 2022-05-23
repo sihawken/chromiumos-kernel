@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63d4adc0_edd851f0",
+        "filename": "Documentation/devicetree/bindings/usb/typec-switch.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-05-23T17:10:42Z",
+      "side": 1,
+      "message": "\u003e USB connectors are different because they are passive, a type C (or type A, ...) connector on board X is essentially the same as the type C connector on board Y.\n\nSpeaking specifically regarding the binding |usb-c-connector|, that is not true. The |usb-c-connector| binding [1] defines things like Source/Sink PDOs and and other power properties which are implemented differently based on the connected hardware (TCPC, PMIC etc), and are not reliant on the \"passive\" USB connector, but they are still properties in the binding.\n\n\u003e \n\u003e The fsa4480 however is an active component and the way it handles mode or orientation switching will most likely be different from how other components do it.  At least part of the functionality will have to be implemented in a fsa4480 specific driver, not a generic USB Type-C Switch driver.\n\nI only used |fsa4480| as an example (might not have been clear); I\u0027m not aware of it\u0027s hardware internals. anx7625 would be a better example since it literally has a switch block (called a |crosspoint-switch|) for this.\n\n\u003e \n\u003e What exactly would a \"typec-switch\" driver do, besides interacting with the hardware to perform the mode/orientation switching (which would be HW specific code)?\n\nPrimarily mode and orientation swtiching; remember that mode switching basically conveys PD VDOs for each alternate mode, so that includes things like HPD for DP too.\n\n[1] https://www.kernel.org/doc/Documentation/devicetree/bindings/connector/usb-connector.yaml",
+      "parentUuid": "1eaf37de_794c0e4a",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "4e9efafcd96cf62c301c88984f7e1f60444b2643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13280ede_b73131df",
         "filename": "Documentation/devicetree/bindings/usb/typec-switch.yaml",
         "patchSetId": 1
