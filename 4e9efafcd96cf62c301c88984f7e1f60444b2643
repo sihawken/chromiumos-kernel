@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1eaf37de_794c0e4a",
+        "filename": "Documentation/devicetree/bindings/usb/typec-switch.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-05-23T16:23:43Z",
+      "side": 1,
+      "message": "USB connectors are different because they are passive, a type C (or type A, ...) connector on board X is essentially the same as the type C connector on board Y.\n\nThe fsa4480 however is an active component and the way it handles mode or orientation switching will most likely be different from how other components do it.  At least part of the functionality will have to be implemented in a fsa4480 specific driver, not a generic USB Type-C Switch driver.\n\nWhat exactly would a \"typec-switch\" driver do, besides interacting with the hardware to perform the mode/orientation switching (which would be HW specific code)?",
+      "parentUuid": "299634b8_03714bf3",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "4e9efafcd96cf62c301c88984f7e1f60444b2643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13280ede_b73131df",
         "filename": "Documentation/devicetree/bindings/usb/typec-switch.yaml",
         "patchSetId": 1
