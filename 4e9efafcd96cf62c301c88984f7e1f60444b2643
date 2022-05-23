@@ -169,6 +169,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "678e39c0_8c6ee1b1",
+        "filename": "Documentation/devicetree/bindings/usb/typec-switch.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-05-23T22:55:03Z",
+      "side": 1,
+      "message": "I see, there is a \u0027usb-c-connector\u0027 compatible string, however there is no driver that gets probed based on that compatible string as far as I can tell. Haven\u0027t seen that before ...\n\nThe drivers don\u0027t even seem to care about the compatible string, cros_ec_typec just assumes that all ports are of the correct type.\n\nI guess the connector binding serves to unify properties among different implementations of USB connectors, rather than every connector doing its own thing.\n\nI\u0027m still not sure if it would make sense to have a \u0027typec-switch\u0027 bindings, the\n\u0027mode-switch\u0027 and \u0027orientation-switch\u0027 properties already exist, just adding them to the hardware specific node with switch functionality seems sufficient.",
+      "parentUuid": "63d4adc0_edd851f0",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "4e9efafcd96cf62c301c88984f7e1f60444b2643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13280ede_b73131df",
         "filename": "Documentation/devicetree/bindings/usb/typec-switch.yaml",
         "patchSetId": 1
