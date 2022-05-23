@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dc8ff1d_a0647efd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-05-23T05:25:22Z",
+      "side": 1,
+      "message": "The CLs should be ready up to this one, but feel free review the rest if you want to.\n(I have some trouble with the MT8183 power domain migration in this moment)",
+      "revId": "f6eb87ac53f975d8c681fc0e15e59aabcafd825c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
