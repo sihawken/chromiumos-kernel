@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b82202bc_f1821680",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-05-23T21:46:52Z",
+      "side": 1,
+      "message": "nit: just pointing out about chars limit if you want to fix.\n\n- I know this is probably coming from the original CL\n- I also know this is annoying for you too. 😊\n- Not sure about our requirement for these FROMLIST changes.",
+      "revId": "1d96b62ed31d881b47379435f32a5cecf5c92b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ce404cd_e2216820",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-05-23T21:46:52Z",
+      "side": 1,
+      "message": "LGTM with one nit. ",
+      "revId": "1d96b62ed31d881b47379435f32a5cecf5c92b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
