@@ -16,6 +16,24 @@
       "message": "Plese post a v2 upstream as per Hans comments upstream, and then use that one.",
       "revId": "12df516caa4587fdf695c07e64e3e395bcae5e0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd9db8c_e49ae7df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1329118
+      },
+      "writtenOn": "2022-05-23T00:32:01Z",
+      "side": 1,
+      "message": "\u003e Plese post a v2 upstream as per Hans comments upstream, and then use that one.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3650162",
+      "parentUuid": "1dc89222_ca2286d7",
+      "revId": "12df516caa4587fdf695c07e64e3e395bcae5e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
