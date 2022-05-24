@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a910f40_5546a736",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-05-24T01:39:02Z",
+      "side": 0,
+      "message": "I am wondering if we keep this code to disable adv instance but treat the error code 0x42 (Unknown Advertising Identifier) as no error. \n\nSomething like this (we may need to find the correct #define for 0x42):\nif (err \u0026\u0026 err !\u003d 0x42)\n\treturn err;\n     \nBecause the intention here is to disable the existing adv instance on the controller before we update the parameters. So, if the instance is not present on the controller, then that\u0027s okay and we may proceed with updating the parameters.",
+      "range": {
+        "startLine": 734,
+        "startChar": 2,
+        "endLine": 734,
+        "endChar": 10
+      },
+      "revId": "8c4d68359be8d69af5d053d21f0d8108b74408b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
