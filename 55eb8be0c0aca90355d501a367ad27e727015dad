@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b08cd5_c386875e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2022-05-24T13:22:09Z",
+      "side": 1,
+      "message": "1. Please add the BUG and TEST field.\n2. It\u0027s better to change the name to `CHROMIUM: config: stoneyridge: Remove Audio configs which is not used`",
+      "revId": "55eb8be0c0aca90355d501a367ad27e727015dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
