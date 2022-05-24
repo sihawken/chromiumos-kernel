@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ebb5d14_18a25ee5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2022-05-24T01:28:09Z",
+      "side": 1,
+      "message": "between title and message need one line",
+      "range": {
+        "startLine": 8,
+        "startChar": 60,
+        "endLine": 8,
+        "endChar": 64
+      },
+      "revId": "91c69dab05110376443bda3ad1ffe20c9be55dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0208c9c_a3982c16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2022-05-24T01:28:09Z",
+      "side": 1,
+      "message": "no need in new line",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 4
+      },
+      "revId": "91c69dab05110376443bda3ad1ffe20c9be55dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f4e935_5d78df4e",
+        "filename": "drivers/media/platform/mediatek/vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1627,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2022-05-24T01:28:09Z",
+      "side": 1,
+      "message": "Why need to add -1, another thing need add space between -",
+      "range": {
+        "startLine": 1627,
+        "startChar": 19,
+        "endLine": 1627,
+        "endChar": 20
+      },
+      "revId": "91c69dab05110376443bda3ad1ffe20c9be55dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d6cfc0f_421aa5e8",
+        "filename": "drivers/media/platform/mediatek/vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2097,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2022-05-24T01:28:09Z",
+      "side": 1,
+      "message": "better to add new line below",
+      "range": {
+        "startLine": 2097,
+        "startChar": 1,
+        "endLine": 2097,
+        "endChar": 2
+      },
+      "revId": "91c69dab05110376443bda3ad1ffe20c9be55dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6969c01b_4e5d9eb7",
+        "filename": "drivers/media/platform/mediatek/vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2118,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2022-05-24T01:28:09Z",
+      "side": 1,
+      "message": "May no need to add {}",
+      "range": {
+        "startLine": 2118,
+        "startChar": 1,
+        "endLine": 2118,
+        "endChar": 2
+      },
+      "revId": "91c69dab05110376443bda3ad1ffe20c9be55dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb9d79f_1b4583fb",
+        "filename": "drivers/media/platform/mediatek/vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2123,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2022-05-24T01:28:09Z",
+      "side": 1,
+      "message": "1: need to align style\n2: looks the same with line 2126",
+      "range": {
+        "startLine": 2123,
+        "startChar": 21,
+        "endLine": 2123,
+        "endChar": 33
+      },
+      "revId": "91c69dab05110376443bda3ad1ffe20c9be55dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3326e5ff_dd89ead8",
+        "filename": "drivers/media/platform/mediatek/vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2129,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2022-05-24T01:28:09Z",
+      "side": 1,
+      "message": "this line too long, can reduce something",
+      "range": {
+        "startLine": 2129,
+        "startChar": 48,
+        "endLine": 2129,
+        "endChar": 60
+      },
+      "revId": "91c69dab05110376443bda3ad1ffe20c9be55dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe630302_141b7f5b",
+        "filename": "drivers/media/platform/mediatek/vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2022-05-24T01:28:09Z",
+      "side": 1,
+      "message": "Whether this change will influence non inner racing mode?",
+      "range": {
+        "startLine": 2220,
+        "startChar": 65,
+        "endLine": 2220,
+        "endChar": 73
+      },
+      "revId": "91c69dab05110376443bda3ad1ffe20c9be55dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
