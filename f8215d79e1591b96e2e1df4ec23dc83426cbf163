@@ -16,6 +16,24 @@
       "message": "Chen-Yu, is seanbot\u0027s message relevant here? Do we need to do something to reflect it? \n\nI did see your discussion with Daniel in the chat about dynamic array change. I assume it is also because dyanmic array change was not part of the patch as Daniel pointed out?",
       "revId": "f8215d79e1591b96e2e1df4ec23dc83426cbf163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d4a989f_c31f9590",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-05-24T03:17:06Z",
+      "side": 1,
+      "message": "Seanbot\u0027s message gives a (not so easy to read) diff between the diff of this CL and the upstream one.\n\nAnd yes, this backports the dynamic array v4l2 uAPI, as Daniel\u0027s patch depends on it.",
+      "parentUuid": "2938c3d6_5c56e261",
+      "revId": "f8215d79e1591b96e2e1df4ec23dc83426cbf163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
