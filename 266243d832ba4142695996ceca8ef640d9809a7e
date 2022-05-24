@@ -16,6 +16,40 @@
       "message": "lol no one can seem to agree what to do with this control, i have seen it be a dapm switch, to just a gpio auto toggled by the driver, and now back to dapm and a kcontrol.",
       "revId": "266243d832ba4142695996ceca8ef640d9809a7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4225f682_fe067f7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-05-24T21:09:00Z",
+      "side": 1,
+      "message": "upstream rejected this solution, not sure we want to use it",
+      "revId": "266243d832ba4142695996ceca8ef640d9809a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86e655ce_61a57c92",
+        "filename": "sound/soc/codecs/max98357a.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-05-24T21:09:00Z",
+      "side": 1,
+      "message": "!! to filter type.",
+      "revId": "266243d832ba4142695996ceca8ef640d9809a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
