@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f531783d_a8a64a75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-05-24T13:53:16Z",
+      "side": 1,
+      "message": "Please change the Change-Id of this patch, as the previous chain is totally messed up. The new chain failed again since the Change-Id of this patch was not updated.",
+      "revId": "3c342a12fc06640e74e9a9531eaf36dfffacee6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
