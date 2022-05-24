@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4619144a_a211bfd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-05-24T21:06:17Z",
+      "side": 1,
+      "message": "lol no one can seem to agree what to do with this control, i have seen it be a dapm switch, to just a gpio auto toggled by the driver, and now back to dapm and a kcontrol.",
+      "revId": "266243d832ba4142695996ceca8ef640d9809a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
