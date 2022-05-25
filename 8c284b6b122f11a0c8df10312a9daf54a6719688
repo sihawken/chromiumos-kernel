@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76412bb9_9630967b",
+        "filename": "drivers/iommu/intel/iommu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 5399,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-05-25T06:38:29Z",
+      "side": 0,
+      "message": "This function used IOMMU_DEV_FEAT_AUX. But this flag is removed in the previous patch. Please update this function.",
+      "range": {
+        "startLine": 5399,
+        "startChar": 18,
+        "endLine": 5399,
+        "endChar": 42
+      },
+      "revId": "8c284b6b122f11a0c8df10312a9daf54a6719688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
