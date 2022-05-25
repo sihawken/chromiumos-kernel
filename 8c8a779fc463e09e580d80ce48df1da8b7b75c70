@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13d64b02_12443d8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-05-25T21:09:20Z",
+      "side": 1,
+      "message": "FWIW, I agree with your analysis and I have no problem calling this UPSTREAM.",
+      "revId": "8c8a779fc463e09e580d80ce48df1da8b7b75c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
