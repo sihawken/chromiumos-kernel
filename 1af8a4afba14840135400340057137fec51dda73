@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "517fc71e_a315d5c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-05-26T16:40:16Z",
+      "side": 1,
+      "message": "Does 52407c220c44c8dcc6aa8aa35ffc8a2db3c849a9 (drm/i915/rpl-s: Add PCI IDS for Raptor Lake S) apply cleanly beneath this? If so, this one might apply cleanly as well.",
+      "revId": "1af8a4afba14840135400340057137fec51dda73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
