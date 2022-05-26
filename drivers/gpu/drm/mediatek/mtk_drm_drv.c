@@ -206,7 +206,9 @@ static const enum mtk_ddp_comp_id mt8195_mtk_ddp_ext_routes_1[] = {
 };
 
 static const struct mtk_drm_route mt8195_mtk_ddp_ext_routes[] = {
+#ifdef CONFIG_DRM_MEDIATEK_DPTX
 	{ARRAY_SIZE(mt8195_mtk_ddp_ext_routes_0), mt8195_mtk_ddp_ext_routes_0},
+#endif
 	{ARRAY_SIZE(mt8195_mtk_ddp_ext_routes_1), mt8195_mtk_ddp_ext_routes_1}
 };
 
