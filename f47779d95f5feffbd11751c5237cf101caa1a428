@@ -34,6 +34,24 @@
       "parentUuid": "c0f1245b_868e7ed7",
       "revId": "f47779d95f5feffbd11751c5237cf101caa1a428",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88c71b40_9029cdee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2022-05-26T07:20:33Z",
+      "side": 1,
+      "message": "Sorry that I read b/233579392 comment #1 more carefully and changed my mind.\nSince the plan is to disable it in launched projects (Tomato only) and enable it in the ongoing followers (curently Dojo only, might be more in the future), we should set supports-cqe in mt8195-cherry.dtsi and /delete-property/supports-cqe in mt8195-tomato.dtsi.",
+      "parentUuid": "36e88338_16bbb36f",
+      "revId": "f47779d95f5feffbd11751c5237cf101caa1a428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
