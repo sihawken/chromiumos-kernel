@@ -13,8 +13,6 @@
 #include <linux/spinlock.h>
 #include <linux/types.h>
 
-#include "reset.h"
-
 #define MAX_MUX_GATE_BIT	31
 #define INVALID_MUX_GATE_BIT	(MAX_MUX_GATE_BIT + 1)
 
@@ -195,10 +193,15 @@ struct clk *mtk_clk_register_ref2usb_tx(const char *name,
 struct mtk_clk_desc {
 	const struct mtk_gate *clks;
 	size_t num_clks;
-	const struct mtk_clk_rst_desc *rst_desc;
+	char *rst_name;
 };
 
 int mtk_clk_simple_probe(struct platform_device *pdev);
 int mtk_clk_simple_remove(struct platform_device *pdev);
+
+extern mtk_rst_init(struct device *dev, struct device_node *np,
+		    const char *name);
+extern mtk_rst_remove(struct device *dev, struct device_node *np,
+		      const char *name);
 
 #endif /* __DRV_CLK_MTK_H */
