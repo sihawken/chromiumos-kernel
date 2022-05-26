@@ -717,8 +717,9 @@ EXPORT_SYMBOL(input_close_device);
  */
 static void input_dev_release_keys(struct input_dev *dev)
 {
+	struct input_mt *mt = dev->mt;
 	bool need_sync = false;
-	int code;
+	int code, i;
 
 	if (is_event_supported(EV_KEY, dev->evbit, EV_MAX)) {
 		for_each_set_bit(code, dev->key, KEY_CNT) {
@@ -726,8 +727,26 @@ static void input_dev_release_keys(struct input_dev *dev)
 			need_sync = true;
 		}
 
-		if (need_sync)
+		if (need_sync) {
+			/* Inactivate slots since BTN_TOUCH = 0 */
+			if (mt) {
+				for (i = 0; i < mt->num_slots; i++) {
+					if (input_mt_get_value(&mt->slots[i],
+							       ABS_MT_TRACKING_ID) ==
+					    -1)
+						continue;
+					input_mt_set_value(&mt->slots[i],
+							   ABS_MT_TRACKING_ID,
+							   -1);
+					input_pass_event(dev, EV_ABS,
+							ABS_MT_SLOT, i);
+					input_pass_event(dev, EV_ABS,
+							 ABS_MT_TRACKING_ID,
+							 -1);
+				}
+			}
 			input_pass_event(dev, EV_SYN, SYN_REPORT, 1);
+		}
 
 		memset(dev->key, 0, sizeof(dev->key));
 	}
