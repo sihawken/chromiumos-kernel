@@ -172,7 +172,6 @@ static void mtk_drm_cmdq_pkt_destroy(struct cmdq_pkt *pkt)
 static void mtk_drm_crtc_destroy(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
-	int i;
 
 	DRM_INFO("crtc destroy\n");
 
@@ -186,13 +185,6 @@ static void mtk_drm_crtc_destroy(struct drm_crtc *crtc)
 		mtk_crtc->cmdq_client.chan = NULL;
 	}
 #endif
-
-	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
-		struct mtk_ddp_comp *comp;
-
-		comp = mtk_crtc->ddp_comp[i];
-		mtk_ddp_comp_unregister_vblank_cb(comp);
-	}
 
 	drm_crtc_cleanup(crtc);
 }
@@ -726,11 +718,13 @@ static int mtk_drm_crtc_update_output(struct drm_crtc *crtc,
 
 	for (i = 0; i < mtk_crtc->conn_route_nr; i++) {
 		route_len = conn_routes[i].route_len;
-		comp_id = conn_routes[i].route_ddp[route_len - 1];
-		if (priv->comp_node[comp_id]) {
-			if ((1 << priv->ddp_comp[comp_id].encoder_index) == encoder_mask) {
-				route_index = i;
-				break;
+		if (route_len > 0) {
+			comp_id = conn_routes[i].route_ddp[route_len - 1];
+			if (priv->comp_node[comp_id]) {
+				if ((1 << priv->ddp_comp[comp_id].encoder_index) == encoder_mask) {
+					route_index = i;
+					break;
+				}
 			}
 		}
 	}
@@ -806,6 +800,7 @@ static void mtk_drm_crtc_atomic_enable(struct drm_crtc *crtc,
 		return;
 	}
 
+	mtk_ddp_comp_register_vblank_cb(comp, mtk_crtc_ddp_irq, crtc);
 	drm_crtc_vblank_on(crtc);
 	mtk_crtc->enabled = true;
 }
@@ -844,6 +839,7 @@ static void mtk_drm_crtc_atomic_disable(struct drm_crtc *crtc,
 	drm_crtc_wait_one_vblank(crtc);
 
 	drm_crtc_vblank_off(crtc);
+	mtk_ddp_comp_unregister_vblank_cb(comp);
 	mtk_crtc_ddp_hw_fini(mtk_crtc);
 	ret = pm_runtime_put(comp->dev);
 	if (ret < 0)
@@ -1046,8 +1042,10 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 
 		for (i = 0; i < conn_routes_num; i++) {
 			route_len = conn_routes[i].route_len;
-			comp_id = conn_routes[i].route_ddp[route_len - 1];
-			mtk_ddp_comp_encoder_index_set(&priv->ddp_comp[comp_id]);
+			if (route_len > 0) {
+				comp_id = conn_routes[i].route_ddp[route_len - 1];
+				mtk_ddp_comp_encoder_index_set(&priv->ddp_comp[comp_id]);
+			}
 		}
 
 		mtk_crtc->conn_route_nr = conn_routes_num;
@@ -1082,9 +1080,6 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 			if (comp->funcs->ctm_set)
 				has_ctm = true;
 		}
-
-		mtk_ddp_comp_register_vblank_cb(comp, mtk_crtc_ddp_irq,
-						&mtk_crtc->base);
 	}
 
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)

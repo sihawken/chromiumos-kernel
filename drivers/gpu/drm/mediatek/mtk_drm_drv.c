@@ -189,7 +189,9 @@ static const enum mtk_ddp_comp_id mt8195_mtk_ddp_main[] = {
 	DDP_COMPONENT_DITHER,
 	DDP_COMPONENT_DSC0,
 	DDP_COMPONENT_MERGE0,
+#ifdef CONFIG_DRM_MEDIATEK_EDP
 	DDP_COMPONENT_DP_INTF0,
+#endif
 };
 
 static const enum mtk_ddp_comp_id mt8195_mtk_ddp_ext[] = {
@@ -198,11 +200,15 @@ static const enum mtk_ddp_comp_id mt8195_mtk_ddp_ext[] = {
 };
 
 static const enum mtk_ddp_comp_id mt8195_mtk_ddp_ext_routes_0[] = {
+#ifdef CONFIG_DRM_MEDIATEK_DPTX
 	DDP_COMPONENT_DP_INTF1
+#endif
 };
 
 static const enum mtk_ddp_comp_id mt8195_mtk_ddp_ext_routes_1[] = {
+#ifdef CONFIG_DRM_MEDIATEK_HDMI
 	DDP_COMPONENT_DPI1
+#endif
 };
 
 static const struct mtk_drm_route mt8195_mtk_ddp_ext_routes[] = {
