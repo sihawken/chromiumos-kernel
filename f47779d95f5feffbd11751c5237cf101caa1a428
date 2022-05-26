@@ -16,6 +16,24 @@
       "message": "According to b/233579392 comment #2:\n`wenbin@, could you help to prepare the CL for turning on the CQE feature on Dojo ONLY?`\n\nPlease enable it in mt8195-dojo.dtsi.",
       "revId": "f47779d95f5feffbd11751c5237cf101caa1a428",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36e88338_16bbb36f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1376397
+      },
+      "writtenOn": "2022-05-26T06:30:50Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "c0f1245b_868e7ed7",
+      "revId": "f47779d95f5feffbd11751c5237cf101caa1a428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
