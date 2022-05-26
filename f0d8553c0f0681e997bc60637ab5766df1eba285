@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fd4d3a0_039818ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2022-05-26T09:11:17Z",
+      "side": 1,
+      "message": "Please test it with both Dojo / Tomato devices and vote verified +1.",
+      "revId": "f0d8553c0f0681e997bc60637ab5766df1eba285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
