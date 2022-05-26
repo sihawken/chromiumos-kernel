@@ -199,6 +199,7 @@ static int mt7921s_suspend(struct device *__dev)
 	struct mt76_dev *mdev = &dev->mt76;
 	int err;
 
+	dev_info(dev->mt76.dev, "[Debug] %s +", __func__); //Debug
 	pm->suspended = true;
 	set_bit(MT76_STATE_SUSPEND, &mdev->phy.state);
 
@@ -239,6 +240,7 @@ static int mt7921s_suspend(struct device *__dev)
 
 	sdio_set_host_pm_flags(func, MMC_PM_KEEP_POWER);
 
+	dev_info(dev->mt76.dev, "[Debug] %s -", __func__); //Debug
 	return 0;
 
 restore_txrx_worker:
@@ -257,6 +259,7 @@ restore_suspend:
 	clear_bit(MT76_STATE_SUSPEND, &mdev->phy.state);
 	pm->suspended = false;
 
+	dev_info(dev->mt76.dev, "[Debug] %s - err=%d", __func__, err); //Debug
 	return err;
 }
 
@@ -268,6 +271,7 @@ static int mt7921s_resume(struct device *__dev)
 	struct mt76_dev *mdev = &dev->mt76;
 	int err;
 
+	dev_info(dev->mt76.dev, "[Debug] %s +", __func__); //Debug
 	clear_bit(MT76_STATE_SUSPEND, &mdev->phy.state);
 
 	err = mt7921_mcu_drv_pmctrl(dev);
@@ -289,6 +293,7 @@ static int mt7921s_resume(struct device *__dev)
 
 	pm->suspended = false;
 
+	dev_info(dev->mt76.dev, "[Debug] %s -", __func__); //Debug
 	return err;
 }
 
