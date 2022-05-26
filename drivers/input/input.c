@@ -174,14 +174,6 @@ static void input_pass_values(struct input_dev *dev,
 	}
 }
 
-static void input_pass_event(struct input_dev *dev,
-			     unsigned int type, unsigned int code, int value)
-{
-	struct input_value vals[] = { { type, code, value } };
-
-	input_pass_values(dev, vals, ARRAY_SIZE(vals));
-}
-
 /*
  * Generate software autorepeat event. Note that we take
  * dev->event_lock here to avoid racing with input_event
@@ -460,6 +452,15 @@ void input_event(struct input_dev *dev,
 }
 EXPORT_SYMBOL(input_event);
 
+void input_event_unsafe(struct input_dev *dev, unsigned int type,
+			unsigned int code, int value)
+{
+	if (is_event_supported(type, dev->evbit, EV_MAX))
+		input_handle_event(dev, type, code, value);
+}
+EXPORT_SYMBOL(input_event_unsafe);
+
+
 /**
  * input_inject_event() - send input event from input handler
  * @handle: input handle to send event through
@@ -722,12 +723,12 @@ static void input_dev_release_keys(struct input_dev *dev)
 
 	if (is_event_supported(EV_KEY, dev->evbit, EV_MAX)) {
 		for_each_set_bit(code, dev->key, KEY_CNT) {
-			input_pass_event(dev, EV_KEY, code, 0);
+			input_event_unsafe(dev, EV_KEY, code, 0);
 			need_sync = true;
 		}
 
 		if (need_sync)
-			input_pass_event(dev, EV_SYN, SYN_REPORT, 1);
+			input_event_unsafe(dev, EV_SYN, SYN_REPORT, 1);
 
 		memset(dev->key, 0, sizeof(dev->key));
 	}
@@ -1772,7 +1773,10 @@ static int input_inhibit_device(struct input_dev *dev)
 	}
 
 	spin_lock_irq(&dev->event_lock);
+	input_mt_release_slots(dev);
 	input_dev_release_keys(dev);
+	/* If no new events, then it will be ignored */
+	input_event_unsafe(dev, EV_SYN, SYN_REPORT, 1);
 	input_dev_toggle(dev, false);
 	spin_unlock_irq(&dev->event_lock);
 

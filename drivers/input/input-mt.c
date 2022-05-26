@@ -273,6 +273,19 @@ static void __input_mt_drop_unused(struct input_dev *dev, struct input_mt *mt)
 	}
 }
 
+static void __input_mt_drop_unused_unsafe(struct input_dev *dev, struct input_mt *mt)
+{
+	int i;
+
+	for (i = 0; i < mt->num_slots; i++) {
+		if (!input_mt_is_used(mt, &mt->slots[i])) {
+			input_event_unsafe(dev, EV_ABS, ABS_MT_SLOT, i);
+			input_event_unsafe(dev, EV_ABS, ABS_MT_TRACKING_ID, -1);
+		}
+	}
+}
+
+
 /**
  * input_mt_drop_unused() - Inactivate slots not seen in this frame
  * @dev: input device with allocated MT slots
@@ -289,6 +302,27 @@ void input_mt_drop_unused(struct input_dev *dev)
 	}
 }
 EXPORT_SYMBOL(input_mt_drop_unused);
+
+/**
+ * input_mt_release_slots() - Inactivate all slots
+ * @dev: input device with allocated MT slots
+ *
+ * Lift all active slots.
+ */
+void input_mt_release_slots(struct input_dev *dev)
+{
+	struct input_mt *mt = dev->mt;
+
+	if (mt) {
+		/* This will effectively mark all slots unused. */
+		mt->frame++;
+
+		__input_mt_drop_unused_unsafe(dev, mt);
+		input_event_unsafe(dev, EV_ABS, ABS_PRESSURE, 0);
+		mt->frame++;
+	}
+}
+EXPORT_SYMBOL(input_mt_release_slots);
 
 /**
  * input_mt_sync_frame() - synchronize mt frame
