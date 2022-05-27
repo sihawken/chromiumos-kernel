@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceaea7a2_d6cba47d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-05-27T17:15:45Z",
+      "side": 1,
+      "message": "Series is incomplete.\n\nWhat happened with https://crrev.com/c/3671932 (\"BACKPORT: FROMLIST: arm64: dts: qcom: sc7280: add lpass lpi pin controller node\")",
+      "revId": "14aad7643510e001062e08e512e5c661f32001ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
