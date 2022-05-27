@@ -558,6 +558,25 @@ struct i915_request *intel_context_get_active_request(struct intel_context *ce)
 	return active;
 }
 
+void intel_context_bind_parent_child(struct intel_context *parent,
+				     struct intel_context *child)
+{
+	/*
+	 * Callers responsibility to validate that this function is used
+	 * correctly but we use GEM_BUG_ON here ensure that they do.
+	 */
+	GEM_BUG_ON(intel_context_is_pinned(parent));
+	GEM_BUG_ON(intel_context_is_child(parent));
+	GEM_BUG_ON(intel_context_is_pinned(child));
+	GEM_BUG_ON(intel_context_is_child(child));
+	GEM_BUG_ON(intel_context_is_parent(child));
+
+	parent->parallel.child_index = parent->parallel.number_children++;
+	list_add_tail(&child->parallel.child_link,
+		      &parent->parallel.child_list);
+	child->parallel.parent = parent;
+}
+
 u64 intel_context_get_total_runtime_ns(const struct intel_context *ce)
 {
 	u64 total, active;
@@ -583,23 +602,28 @@ u64 intel_context_get_avg_runtime_ns(struct intel_context *ce)
 	return avg;
 }
 
-void intel_context_bind_parent_child(struct intel_context *parent,
-				     struct intel_context *child)
+bool intel_context_ban(struct intel_context *ce, struct i915_request *rq)
 {
-	/*
-	 * Callers responsibility to validate that this function is used
-	 * correctly but we use GEM_BUG_ON here ensure that they do.
-	 */
-	GEM_BUG_ON(intel_context_is_pinned(parent));
-	GEM_BUG_ON(intel_context_is_child(parent));
-	GEM_BUG_ON(intel_context_is_pinned(child));
-	GEM_BUG_ON(intel_context_is_child(child));
-	GEM_BUG_ON(intel_context_is_parent(child));
+	bool ret = intel_context_set_banned(ce);
 
-	parent->parallel.child_index = parent->parallel.number_children++;
-	list_add_tail(&child->parallel.child_link,
-		      &parent->parallel.child_list);
-	child->parallel.parent = parent;
+	trace_intel_context_ban(ce);
+
+	if (ce->ops->revoke)
+		ce->ops->revoke(ce, rq,
+				INTEL_CONTEXT_BANNED_PREEMPT_TIMEOUT_MS);
+
+	return ret;
+}
+
+bool intel_context_exit_nonpersistent(struct intel_context *ce,
+				      struct i915_request *rq)
+{
+	bool ret = intel_context_set_exiting(ce);
+
+	if (ce->ops->revoke)
+		ce->ops->revoke(ce, rq, ce->engine->props.preempt_timeout_ms);
+
+	return ret;
 }
 
 #if IS_ENABLED(CONFIG_DRM_I915_SELFTEST)
