@@ -93,6 +93,17 @@ config MTK_T7XX
 
 	  If unsure, say N.
 
+config FIBOCOM_WWAN
+	tristate "Fibocom WWAN driver for QCOM-based USB modems"
+	help
+	  Enables Fibocom QCOM-based USB WWAN device power support on MTK8186
+	  platform for Chrome OS.
+
+	  If you have Fibocom QCOM-based USB WWAN Modules and wish to use it in
+	  MT8186 platform for Chrome OS say Y/M here.
+
+	  If unsure, say N.
+
 endif # WWAN
 
 endmenu

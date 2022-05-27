@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+
+---
+title: Fibocom fm101 enable Driver
+
+maintainers:
+  - Yi.Deng <Deng.Yi@fibocom.com>
+
+description: |
+  The Driver is to enable FM101 Module when chromeOS start.
+
+ properties:
+  compatible:
+    const: fibocom,wwan-fm101
+
+  lte_w_disable-gpios:
+    maxItems: 1
+    description: A connection to the 'lte-w-disable' pin.
+
+  sar_detect-gpios:
+    maxItems: 1
+    description: A connection to the 'sar-detect' pin.
+
+  m2_power-gpios:
+    maxItems: 1
+    description: A connection to the 'm2-power' pin.
+
+  poweroff-gpios:
+    maxItems: 1
+    description: A connection to the 'poweroff' pin.
+
+  reset-gpios:
+    maxItems: 1
+    description: A connection to the 'reset' pin.
+
+ required:
+  - compatible
+  - lte_w_disable-gpios
+  - sar_detect-gpios
+  - m2_power-gpios
+  - poweroff-gpios
+  - reset-gpios
+
+examples:
+  - |
+
+    fibocom_wwan_fm101 {
+        compatible = "fibocom,wwan-fm101";
+        lte-w-disable = <&pio 178 GPIO_ACTIVE_HIGH>;
+        sar-detect = <&pio 179 GPIO_ACTIVE_HIGH>;
+        m2-power = <&pio 180 GPIO_ACTIVE_HIGH>;
+        poweroff = <&pio 181 GPIO_ACTIVE_HIGH>;
+        reset = <&pio 182 GPIO_ACTIVE_HIGH>;
+    };
