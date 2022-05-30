@@ -8,13 +8,4 @@
 
 #include <linux/videodev2.h>
 
-/**
- * E V E N T
- */
-#define V4L2_EVENT_REQUEST_DRAINED (V4L2_EVENT_PRIVATE_START + 1)
-#define V4L2_EVENT_REQUEST_DUMPED  (V4L2_EVENT_PRIVATE_START + 2)
-
-/* To be upstream */
-#define V4L2_BUF_FLAG_TIMESTAMP_BOOT		0x00008000
-
 #endif /* _MTK_CAMERA_VIDEODEV2_H */
