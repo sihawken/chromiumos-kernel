@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "514d5948_f024d911",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2622,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-05-31T16:59:11Z",
+      "side": 1,
+      "message": "Please add a check here to do nothing if |num_typec_switches \u003c 2| (for the case where only 1 switch is registered: All data lanes from a single Type C port are connected to the ANX7625 crosspoint switch)",
+      "revId": "9fe63953e1fe803e1bcc29dd353f67024544a67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e61c95e2_fcb5d5e8",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
         "patchSetId": 2
