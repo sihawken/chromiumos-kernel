@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60f40017_fcee9f72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-05-31T16:23:49Z",
+      "side": 1,
+      "message": "mgmt.h changes are missing in crrev/c/3568708, perhaps a problem with cherry-pick order? conflicted lines in hci_core.h seem to be already present? or maybe crrev/c/3568595 revert did not revert clean?\n",
+      "revId": "01ffe0e3fd4390df2e083777550106b7189a95d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
