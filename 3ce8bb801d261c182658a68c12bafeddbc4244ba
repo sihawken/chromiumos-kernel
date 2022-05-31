@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e05b617_92853ff1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-05-31T23:17:48Z",
+      "side": 1,
+      "message": "Is this still needed? Please tag the patch correctly and re-upload if so, otherwise please abandon this CL. Thanks!",
+      "revId": "3ce8bb801d261c182658a68c12bafeddbc4244ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
