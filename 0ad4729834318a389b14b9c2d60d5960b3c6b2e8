@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13730651_82d39c9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-05-31T22:42:52Z",
+      "side": 1,
+      "message": "please at least read the description of the commit when resolving a merge so you get an idea what the commit is trying to do.",
+      "revId": "0ad4729834318a389b14b9c2d60d5960b3c6b2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
