@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "757faa33_69f562ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-05-31T20:50:37Z",
+      "side": 1,
+      "message": "@Drew, any chance you can provide for me the logs. CQ seems to be failing for some reason and am not sure if it is related to these patches",
+      "revId": "8ddcd42d44f7a4d42d613d89a736cf1ba4a672db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
