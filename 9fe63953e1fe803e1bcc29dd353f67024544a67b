@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e61c95e2_fcb5d5e8",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-05-31T16:57:37Z",
+      "side": 1,
+      "message": "Let\u0027s use the Pin Out alternative term here, it is more concise and arguably more commonly used.\n\nSo:\nA10:A11 -\u003e RX2\nB10_B11 -\u003e RX1\n\netc.",
+      "range": {
+        "startLine": 59,
+        "startChar": 20,
+        "endLine": 59,
+        "endChar": 27
+      },
+      "revId": "9fe63953e1fe803e1bcc29dd353f67024544a67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02881ff3_42ace38d",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-05-31T16:57:37Z",
+      "side": 1,
+      "message": "The datasheet refers to these as |DPTX0| so let\u0027s follow that. It is in any case a more informative term than |ML0|.",
+      "range": {
+        "startLine": 59,
+        "startChar": 16,
+        "endLine": 59,
+        "endChar": 19
+      },
+      "revId": "9fe63953e1fe803e1bcc29dd353f67024544a67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
