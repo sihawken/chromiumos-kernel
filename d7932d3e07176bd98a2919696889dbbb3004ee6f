@@ -16,6 +16,24 @@
       "message": "Hi, please take a look at my comment in the original CL:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3578856/comments/59953b04_1591d1f8",
       "revId": "d7932d3e07176bd98a2919696889dbbb3004ee6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b29b1472_dbed75e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1467080
+      },
+      "writtenOn": "2022-05-31T20:36:12Z",
+      "side": 1,
+      "message": "This revert never landed and I don\u0027t see any comments about the right way to get the original fix landed.  Is there a good path forward?",
+      "parentUuid": "7d637cc5_f262b636",
+      "revId": "d7932d3e07176bd98a2919696889dbbb3004ee6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
