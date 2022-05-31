@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d88edf74_43419aec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-05-31T23:04:45Z",
+      "side": 1,
+      "message": "looks like this is a conflict from our bot, not sure how these two patches co-existed upstream, but lets revert this bot\u0027s commit (938c7887a38cb) so this lands cleanly",
+      "revId": "0f0e0f05feab77e7f0ac2081777303c7da4f3d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
