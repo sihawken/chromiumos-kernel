@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79db71df_b9a61e2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-05-31T17:36:28Z",
+      "side": 1,
+      "message": "I do not like this implementation, but is appears valid at least for the intel, qcom and cadence cases. It requires the sdw master to reset the slaves on its resume rather than having the device do it itself, im guessing there is a reason in the spec but still looks fishy as you have to go through the whole tree to find the reset path for the irq disable.",
+      "revId": "f2267027503c402c59f7496f8ef224a6c2212990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
