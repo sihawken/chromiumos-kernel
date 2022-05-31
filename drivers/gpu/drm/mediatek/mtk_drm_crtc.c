@@ -67,6 +67,10 @@ struct mtk_drm_crtc {
 	/* lock for display hardware access */
 	struct mutex			hw_lock;
 	bool				config_updating;
+
+	u32				atomic_cnt;
+	u32				event_cnt;
+	u32				irq_cnt;
 };
 
 struct mtk_crtc_state {
@@ -92,6 +96,15 @@ static void mtk_drm_crtc_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
 {
 	struct drm_crtc *crtc = &mtk_crtc->base;
 
+	DRM_DEBUG_DRIVER("mtk_crtc 0x%px enable %d atomic_cnt %d %d %d 0x%px pending %d\n",
+			 mtk_crtc,
+			 mtk_crtc->enabled,
+			 mtk_crtc->atomic_cnt,
+			 mtk_crtc->event_cnt,
+			 mtk_crtc->irq_cnt,
+			 mtk_crtc->event,
+			 mtk_crtc->pending_needs_vblank);
+
 	if (!crtc->dev)
 		DRM_WARN("crtc 0x%px already free=== %s %d\n", crtc, __func__, __LINE__);
 
@@ -107,6 +120,8 @@ static void mtk_drm_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
 {
 	struct drm_crtc *crtc = &mtk_crtc->base;
 	unsigned long flags;
+
+	mtk_crtc->irq_cnt++;
 
 	if (!crtc->dev)
 		DRM_WARN("crtc 0x%px already free!!!! %s %d\n", crtc, __func__, __LINE__);
@@ -309,8 +324,18 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 	struct mtk_crtc_state *state;
 	unsigned int i;
 
-	if (data->sta < 0)
+	if (data->sta < 0) {
+		DRM_ERROR("cmdq callback error %d\n", data->sta);
 		return;
+	}
+
+	DRM_DEBUG_DRIVER("mtk_crtc 0x%px atomic_cnt %d %d %d 0x%px pending %d\n",
+			 mtk_crtc,
+			 mtk_crtc->atomic_cnt,
+			 mtk_crtc->event_cnt,
+			 mtk_crtc->irq_cnt,
+			 mtk_crtc->event,
+			 mtk_crtc->pending_needs_vblank);
 
 	state = to_mtk_crtc_state(mtk_crtc->base.state);
 
@@ -429,6 +454,14 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 						  plane_state, NULL);
 	}
 
+	DRM_DEBUG_DRIVER("mtk_crtc 0x%px atomic_cnt %d %d %d 0x%px pending %d\n",
+			 mtk_crtc,
+			 mtk_crtc->atomic_cnt,
+			 mtk_crtc->event_cnt,
+			 mtk_crtc->irq_cnt,
+			 mtk_crtc->event,
+			 mtk_crtc->pending_needs_vblank);
+
 	return 0;
 
 err_mutex_unprepare:
@@ -476,6 +509,18 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_drm_crtc *mtk_crtc)
 		crtc->state->event = NULL;
 		spin_unlock_irq(&crtc->dev->event_lock);
 	}
+
+	DRM_DEBUG_DRIVER("mtk_crtc 0x%px atomic_cnt %d %d %d 0x%px pending %d\n",
+			 mtk_crtc,
+			 mtk_crtc->atomic_cnt,
+			 mtk_crtc->event_cnt,
+			 mtk_crtc->irq_cnt,
+			 mtk_crtc->event,
+			 mtk_crtc->pending_needs_vblank);
+
+	mtk_crtc->atomic_cnt = 0;
+	mtk_crtc->event_cnt = 0;
+	mtk_crtc->irq_cnt = 0;
 }
 
 static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
@@ -660,6 +705,15 @@ static int mtk_drm_crtc_enable_vblank(struct drm_crtc *crtc)
 
 	DRM_INFO("%s crtc %d enable vblank\n", __func__, drm_crtc_index(crtc));
 
+	DRM_DEBUG_DRIVER("mtk_crtc 0x%px enable %d atomic_cnt %d %d %d 0x%px pending %d\n",
+			 mtk_crtc,
+			 mtk_crtc->enabled,
+			 mtk_crtc->atomic_cnt,
+			 mtk_crtc->event_cnt,
+			 mtk_crtc->irq_cnt,
+			 mtk_crtc->event,
+			 mtk_crtc->pending_needs_vblank);
+
 	mtk_ddp_comp_enable_vblank(comp);
 
 	return 0;
@@ -671,6 +725,15 @@ static void mtk_drm_crtc_disable_vblank(struct drm_crtc *crtc)
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
 
 	DRM_INFO("%s crtc %d disable vblank\n", __func__, drm_crtc_index(crtc));
+
+	DRM_DEBUG_DRIVER("mtk_crtc 0x%px enable %d atomic_cnt %d %d %d 0x%px pending %d\n",
+			 mtk_crtc,
+			 mtk_crtc->enabled,
+			 mtk_crtc->atomic_cnt,
+			 mtk_crtc->event_cnt,
+			 mtk_crtc->irq_cnt,
+			 mtk_crtc->event,
+			 mtk_crtc->pending_needs_vblank);
 
 	mtk_ddp_comp_disable_vblank(comp);
 }
@@ -692,8 +755,24 @@ void mtk_drm_crtc_async_update(struct drm_crtc *crtc, struct drm_plane *plane,
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
-	if (!mtk_crtc->enabled)
+	if (!mtk_crtc->enabled) {
+		DRM_ERROR("mtk_crtc 0x%px atomic_cnt %d %d %d 0x%px pending %d crtc already disabled\n",
+			 mtk_crtc,
+			 mtk_crtc->atomic_cnt,
+			 mtk_crtc->event_cnt,
+			 mtk_crtc->irq_cnt,
+			 mtk_crtc->event,
+			 mtk_crtc->pending_needs_vblank);
 		return;
+	}
+
+	DRM_DEBUG_DRIVER("mtk_crtc 0x%px atomic_cnt %d %d %d 0x%px pending %d\n",
+			 mtk_crtc,
+			 mtk_crtc->atomic_cnt,
+			 mtk_crtc->event_cnt,
+			 mtk_crtc->irq_cnt,
+			 mtk_crtc->event,
+			 mtk_crtc->pending_needs_vblank);
 
 	mtk_drm_crtc_update_config(mtk_crtc, false);
 }
@@ -705,7 +784,7 @@ static void mtk_drm_crtc_atomic_enable(struct drm_crtc *crtc,
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
 	int ret;
 
-	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
+	DRM_INFO("%s %d\n", __func__, crtc->base.id);
 
 	ret = pm_runtime_resume_and_get(comp->dev);
 	if (ret < 0)
@@ -729,9 +808,17 @@ static void mtk_drm_crtc_atomic_disable(struct drm_crtc *crtc,
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
 	int i, ret;
 
-	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
-	if (!mtk_crtc->enabled)
+	DRM_INFO("%s %d\n", __func__, crtc->base.id);
+	if (!mtk_crtc->enabled) {
+		DRM_ERROR("mtk_crtc 0x%px atomic_cnt %d %d %d 0x%px pending %d crtc already disabled\n",
+			 mtk_crtc,
+			 mtk_crtc->atomic_cnt,
+			 mtk_crtc->event_cnt,
+			 mtk_crtc->irq_cnt,
+			 mtk_crtc->event,
+			 mtk_crtc->pending_needs_vblank);
 		return;
+	}
 
 	/* Set all pending plane state to disabled */
 	for (i = 0; i < mtk_crtc->layer_nr; i++) {
@@ -776,12 +863,25 @@ static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
 	if (mtk_crtc->event && mtk_crtc_state->base.event)
 		DRM_ERROR("new event while there is still a pending event\n");
 
+	mtk_crtc->atomic_cnt++;
+
 	if (mtk_crtc_state->base.event) {
 		mtk_crtc_state->base.event->pipe = drm_crtc_index(crtc);
 		WARN_ON(drm_crtc_vblank_get(crtc) != 0);
 		mtk_crtc->event = mtk_crtc_state->base.event;
 		mtk_crtc_state->base.event = NULL;
+		mtk_crtc->event_cnt++;
 	}
+
+	DRM_DEBUG_DRIVER("mtk_crtc 0x%px enable %d atomic_cnt %d %d %d 0x%px pending %d\n",
+			 mtk_crtc,
+			 mtk_crtc->enabled,
+			 mtk_crtc->atomic_cnt,
+			 mtk_crtc->event_cnt,
+			 mtk_crtc->irq_cnt,
+			 mtk_crtc->event,
+			 mtk_crtc->pending_needs_vblank);
+
 }
 
 static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
@@ -795,6 +895,15 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 			mtk_ddp_gamma_set(mtk_crtc->ddp_comp[i], crtc->state);
 			mtk_ddp_ctm_set(mtk_crtc->ddp_comp[i], crtc->state);
 		}
+
+	DRM_DEBUG_DRIVER("mtk_crtc 0x%px enable %d atomic_cnt %d %d %d 0x%px pending %d\n",
+			 mtk_crtc,
+			 mtk_crtc->enabled,
+			 mtk_crtc->atomic_cnt,
+			 mtk_crtc->event_cnt,
+			 mtk_crtc->irq_cnt,
+			 mtk_crtc->event,
+			 mtk_crtc->pending_needs_vblank);
 	mtk_drm_crtc_update_config(mtk_crtc, !!mtk_crtc->event);
 }
 
