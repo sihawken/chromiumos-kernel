@@ -34,6 +34,24 @@
       "parentUuid": "ba0917f7_9c4d16e2",
       "revId": "7e236797dc5553045ef878bb346fa794fa9bcac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb296428_b546759a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-06-01T17:29:21Z",
+      "side": 1,
+      "message": "That doesn\u0027t explain why its dropped? Are you saying all these patches are pulled from our 5.4 tree? These should be freshly cherry picked from upstream.",
+      "parentUuid": "b050fc4d_71a517b3",
+      "revId": "7e236797dc5553045ef878bb346fa794fa9bcac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
