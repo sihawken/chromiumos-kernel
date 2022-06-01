@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a2f2704_0f563063",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2622,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-06-01T17:21:33Z",
+      "side": 1,
+      "message": "\u003e Shouldn\u0027t we just omit the  mode-switch  node in DT if we don\u0027t need it?\n\nI don\u0027t know if there is an easy way (through DT bindings) to guarantee that the node *doesn\u0027t* have |mode-switch| if only 1 switch is registered (since compatible `typec-switch` can be *both* a |mode-switch| and a |orientation-switch| by design).",
+      "parentUuid": "234012ed_5314d342",
+      "revId": "9fe63953e1fe803e1bcc29dd353f67024544a67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e61c95e2_fcb5d5e8",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
         "patchSetId": 2
