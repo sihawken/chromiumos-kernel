@@ -16,6 +16,23 @@
       "message": "I\u0027m not picking the last two CLs to 5.4 since they are only cleanup CLs. I think we can stop backporting patches to 5.4 at this point (and work on 5.10 exclusively for development).",
       "revId": "27d47a6768dbce9d9b9c74b6ce455b08f3516584",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4cb205c_8e487d44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-06-01T21:59:02Z",
+      "side": 1,
+      "message": "Friendly ping, just some CLs from upstream that would be good to pick to 5.10.",
+      "revId": "27d47a6768dbce9d9b9c74b6ce455b08f3516584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
