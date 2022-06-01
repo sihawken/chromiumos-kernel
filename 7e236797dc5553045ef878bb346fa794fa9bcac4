@@ -16,6 +16,24 @@
       "message": "why was the machine driver change dropped? That seems pretty important.",
       "revId": "7e236797dc5553045ef878bb346fa794fa9bcac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b050fc4d_71a517b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2022-06-01T01:52:29Z",
+      "side": 1,
+      "message": "we backported the patch to v5.4 since it\u0027s for jsl boards",
+      "parentUuid": "ba0917f7_9c4d16e2",
+      "revId": "7e236797dc5553045ef878bb346fa794fa9bcac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
