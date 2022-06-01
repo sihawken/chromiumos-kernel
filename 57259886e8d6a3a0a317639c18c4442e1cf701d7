@@ -45,6 +45,30 @@
       },
       "revId": "57259886e8d6a3a0a317639c18c4442e1cf701d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f49be660_57600862",
+        "filename": "Documentation/devicetree/bindings/usb/typec-switch.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-06-01T18:10:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d38d490_9b45fa97",
+      "range": {
+        "startLine": 13,
+        "startChar": 35,
+        "endLine": 13,
+        "endChar": 49
+      },
+      "revId": "57259886e8d6a3a0a317639c18c4442e1cf701d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
