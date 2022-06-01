@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2461b6d8_6e42d9e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-06-01T17:43:05Z",
+      "side": 1,
+      "message": "ports",
+      "range": {
+        "startLine": 10,
+        "startChar": 45,
+        "endLine": 10,
+        "endChar": 56
+      },
+      "revId": "685e79bd23b9c370e83a21cd7cc23415117a44b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15f34c74_0b48d197",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-06-01T17:43:05Z",
+      "side": 1,
+      "message": "Should add another switch to this example, otherwise it isn\u0027t an accurate representation of a use case.",
+      "range": {
+        "startLine": 209,
+        "startChar": 16,
+        "endLine": 219,
+        "endChar": 18
+      },
+      "revId": "685e79bd23b9c370e83a21cd7cc23415117a44b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
