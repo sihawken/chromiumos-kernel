@@ -36,6 +36,13 @@
 	};
 };
 
+&dpi0 {
+	pinctrl-names = "sleep", "default";
+	pinctrl-0 = <&dpi_pin_default>;
+	pinctrl-1 = <&dpi_pin_func>;
+	status = "okay";
+};
+
 &i2c1 {
 	touchscreen: touchscreen@10 {
 		compatible = "hid-over-i2c";

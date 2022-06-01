@@ -24,6 +24,7 @@
 		i2c9 = &i2c9;
 		mmc0 = &mmc0;
 		mmc1 = &mmc1;
+		rdma1 = &rdma1;
 		serial0 = &uart0;
 	};
 
@@ -392,6 +393,19 @@
 &cpu7 {
 	proc-supply = <&mt6366_vproc11_reg>;
 	sram-supply = <&mt6366_vsram_proc11_reg>;
+};
+
+&dpi0 {
+	status = "okay";
+	pinctrl-names = "sleep", "default";
+	pinctrl-0 = <&dpi_pin_default>;
+	pinctrl-1 = <&dpi_pin_func>;
+};
+
+&dsi0 {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
 };
 
 &pwm0 {
