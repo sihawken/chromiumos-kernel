@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa9c8a90_fc571f1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-06-01T14:19:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1df25f33_c6ae7706",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "a6e8e8551be308f682c93694cd459bd4af630742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba172018_918a2fdf",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-31T20:04:51Z",
       "side": 1,
       "message": "nit: configures",
+      "range": {
+        "startLine": 10,
+        "startChar": 50,
+        "endLine": 10,
+        "endChar": 59
+      },
+      "revId": "a6e8e8551be308f682c93694cd459bd4af630742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ee4dc51_46d4b6a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-06-01T14:19:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba172018_918a2fdf",
       "range": {
         "startLine": 10,
         "startChar": 50,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88820c47_f9e1f20f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-06-01T14:19:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad9922b2_bad58465",
+      "revId": "a6e8e8551be308f682c93694cd459bd4af630742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "561666da_d2e96b99",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be2c99b_aad9fd24",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2607,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-06-01T14:19:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "561666da_d2e96b99",
+      "range": {
+        "startLine": 2607,
+        "startChar": 25,
+        "endLine": 2607,
+        "endChar": 31
+      },
+      "revId": "a6e8e8551be308f682c93694cd459bd4af630742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d841925_a8067ec0",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-05-31T20:04:51Z",
       "side": 1,
       "message": "I don\u0027t think \"has_dp\" is the best term for what this is describing. `dp_connected` seems more apppropriate.",
+      "range": {
+        "startLine": 459,
+        "startChar": 6,
+        "endLine": 459,
+        "endChar": 12
+      },
+      "revId": "a6e8e8551be308f682c93694cd459bd4af630742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0380c3fc_410e917d",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-06-01T14:19:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d841925_a8067ec0",
       "range": {
         "startLine": 459,
         "startChar": 6,
