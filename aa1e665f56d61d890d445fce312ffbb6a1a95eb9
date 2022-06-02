@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72137c3a_5808febb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-06-02T11:30:08Z",
+      "side": 1,
+      "message": "Hi Abhishek, could you review this CL?\n\nI\u0027m not sure whether we can remove the entire function or it is still needed.\nThis also exists upstream and I\u0027m not sure whether the double call to hci_dev_suspend() happens only in our case or also for the linux community as well.",
+      "revId": "aa1e665f56d61d890d445fce312ffbb6a1a95eb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
