@@ -16,6 +16,14 @@
 #include <linux/mfd/mt6397/rtc.h>
 #include <linux/mod_devicetable.h>
 
+/*debug information*/
+static int rtc_show_time;
+static int rtc_show_alarm = 1;
+
+module_param(rtc_show_time, int, 0644);
+module_param(rtc_show_alarm, int, 0644);
+
+
 static int mtk_rtc_write_trigger(struct mt6397_rtc *rtc)
 {
 	int ret;
@@ -44,6 +52,7 @@ static irqreturn_t mtk_rtc_irq_handler_thread(int irq, void *data)
 	int ret;
 
 	ret = regmap_read(rtc->regmap, rtc->addr_base + RTC_IRQ_STA, &irqsta);
+	dev_notice(rtc->rtc_dev->dev.parent, "%s:%d\n", __func__, irqsta);
 	if ((ret >= 0) && (irqsta & RTC_IRQ_STA_AL)) {
 		rtc_update_irq(rtc->rtc_dev, 1, RTC_IRQF | RTC_AF);
 		irqen = irqsta & ~RTC_IRQ_EN_AL;
@@ -112,6 +121,14 @@ static int mtk_rtc_read_time(struct device *dev, struct rtc_time *tm)
 	days = div_s64(time, 86400);
 	tm->tm_wday = (days + 4) % 7;
 
+	if (rtc_show_time) {
+		dev_notice(rtc->rtc_dev->dev.parent,
+			"read tc time = %04d/%02d/%02d (%d) %02d:%02d:%02d\n",
+			tm->tm_year + RTC_BASE_YEAR, tm->tm_mon + 1,
+			tm->tm_mday, tm->tm_wday, tm->tm_hour,
+			tm->tm_min, tm->tm_sec);
+	}
+
 exit:
 	return ret;
 }
@@ -121,6 +138,11 @@ static int mtk_rtc_set_time(struct device *dev, struct rtc_time *tm)
 	struct mt6397_rtc *rtc = dev_get_drvdata(dev);
 	int ret;
 	u16 data[RTC_OFFSET_COUNT];
+
+	dev_notice(rtc->rtc_dev->dev.parent,
+			"set tc time = %04d/%02d/%02d %02d:%02d:%02d\n",
+			tm->tm_year + RTC_BASE_YEAR, tm->tm_mon + 1, tm->tm_mday,
+			tm->tm_hour, tm->tm_min, tm->tm_sec);
 
 	tm->tm_year -= RTC_MIN_YEAR_OFFSET;
 	tm->tm_mon++;
@@ -181,6 +203,11 @@ static int mtk_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alm)
 	tm->tm_year += RTC_MIN_YEAR_OFFSET;
 	tm->tm_mon--;
 
+	dev_notice(rtc->rtc_dev->dev.parent,
+		"read al time = %04d/%02d/%02d %02d:%02d:%02d (%d)\n",
+		 tm->tm_year + RTC_BASE_YEAR, tm->tm_mon + 1, tm->tm_mday,
+		 tm->tm_hour, tm->tm_min, tm->tm_sec, alm->enabled);
+
 	return 0;
 err_exit:
 	mutex_unlock(&rtc->lock);
@@ -197,7 +224,32 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
 	tm->tm_year -= RTC_MIN_YEAR_OFFSET;
 	tm->tm_mon++;
 
+	dev_notice(rtc->rtc_dev->dev.parent,
+		"set al time = %04d/%02d/%02d %02d:%02d:%02d (%d)\n",
+		  tm->tm_year + RTC_MIN_YEAR, tm->tm_mon, tm->tm_mday,
+		  tm->tm_hour, tm->tm_min, tm->tm_sec, alm->enabled);
+
 	mutex_lock(&rtc->lock);
+
+	switch (alm->enabled) {
+	case 3:
+	/* enable power-on alarm with logo */
+				mtk_rtc_save_pwron_time(rtc, true, tm);
+        break;
+	case 4:
+	/* disable power-on alarm */
+				mtk_rtc_save_pwron_time(rtc, false, tm);
+        break;
+	default:
+				break;
+	}
+	ret = regmap_update_bits(rtc->regmap,
+				rtc->addr_base + RTC_PDN2, RTC_PDN2_PWRON_ALARM, 0);
+	if (ret < 0)
+		goto exit;
+	mtk_rtc_write_trigger(rtc);
+
+
 	ret = regmap_bulk_read(rtc->regmap, rtc->addr_base + RTC_AL_SEC,
 			       data, RTC_OFFSET_COUNT);
 	if (ret < 0)
