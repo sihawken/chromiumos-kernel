@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "170505dd_fc89c609",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-06-06T14:42:26Z",
+      "side": 1,
+      "message": "The latest patchset also adds a debug message in the mux_set callback.",
+      "revId": "ce3502194d47662f1a575c0ace369af444c79997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
