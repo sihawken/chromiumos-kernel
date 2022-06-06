@@ -22,6 +22,30 @@
       },
       "revId": "fd86761015c3b3323fa31d692918fb23e3931fac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d0f8a3d_5bbe1452",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2656,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-06-06T15:58:15Z",
+      "side": 1,
+      "message": "Sorry, please disregard this comment. It was a obsolete draft comment that I accidentally sent.",
+      "parentUuid": "d267e408_9fb4b177",
+      "range": {
+        "startLine": 2656,
+        "startChar": 2,
+        "endLine": 2656,
+        "endChar": 16
+      },
+      "revId": "fd86761015c3b3323fa31d692918fb23e3931fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
