@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d267e408_9fb4b177",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2656,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-06-06T15:48:51Z",
+      "side": 1,
+      "message": "checkpatch says this should be `-EINVAL`.\n\nHowever, I think it\u0027s better to just return 0 here, with a comment. EINVAL would get propagated upwards and cause errors in the port driver, even though there is no error.",
+      "range": {
+        "startLine": 2656,
+        "startChar": 2,
+        "endLine": 2656,
+        "endChar": 16
+      },
+      "revId": "fd86761015c3b3323fa31d692918fb23e3931fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
