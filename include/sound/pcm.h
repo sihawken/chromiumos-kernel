@@ -396,7 +396,12 @@ struct snd_pcm_runtime {
 	wait_queue_head_t sleep;	/* poll sleep */
 	wait_queue_head_t tsleep;	/* transfer sleep */
 	struct fasync_struct *fasync;
+<<<<<<< HEAD   (70f97a CHROMIUM: arm64: dts: qcom: Fix pazquel p-sensor even more)
 	bool stop_operating;		/* sync_stop will be called */
+=======
+	struct mutex buffer_mutex;	/* protect for buffer changes */
+	atomic_t buffer_accessing;	/* >0: in r/w operation, <0: blocked */
+>>>>>>> BRANCH (35c647 Linux 5.4.197)
 
 	/* -- private section -- */
 	void *private_data;
