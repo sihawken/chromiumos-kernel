@@ -631,6 +631,7 @@ int tpm2_prepare_space(struct tpm_chip *chip, struct tpm_space *space, u32 cc,
 		       u8 *cmd);
 int tpm2_commit_space(struct tpm_chip *chip, struct tpm_space *space,
 		      u32 cc, u8 *buf, size_t *bufsiz);
+<<<<<<< HEAD   (577a87 CHROMIUM: Bluetooth: let HCI_QUALITY_REPORT persist over ada)
 
 extern const struct seq_operations tpm2_binary_b_measurements_seqops;
 
@@ -653,4 +654,8 @@ static inline int tpm_read_log_of(struct tpm_chip *chip)
 
 int tpm_bios_log_setup(struct tpm_chip *chip);
 void tpm_bios_log_teardown(struct tpm_chip *chip);
+=======
+int tpm_devs_add(struct tpm_chip *chip);
+void tpm_devs_remove(struct tpm_chip *chip);
+>>>>>>> BRANCH (b8f3be Linux 4.14.282)
 #endif
