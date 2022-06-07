@@ -16,6 +16,24 @@
       "message": "Updated the series after addressing the comments.\n\nPTAL, and lmk if you\u0027re OK with it. If so, I\u0027ll send it out the next business day.",
       "revId": "a2af850ce60ccd11c47200701cad7464924c1fe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6288c518_28c35cac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-06-07T04:05:20Z",
+      "side": 1,
+      "message": "The latest series LGTM. Thanks for your efforts on this!",
+      "parentUuid": "3052ad94_b8eec455",
+      "revId": "a2af850ce60ccd11c47200701cad7464924c1fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
