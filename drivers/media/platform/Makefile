@@ -86,6 +86,8 @@ obj-$(CONFIG_VIDEO_MEDIATEK_ISP_DIP)	+= mtk-isp/isp_50/
 
 obj-$(CONFIG_MTK_SENINF)		+= mtk-isp/isp_50/
 
+obj-$(CONFIG_VIDEO_MTK_ISP_7_CAMSYS)    += mtk-isp/isp_70/
+
 obj-$(CONFIG_VIDEO_QCOM_CAMSS)		+= qcom/camss/
 
 obj-$(CONFIG_VIDEO_QCOM_VENUS)		+= qcom/venus/
