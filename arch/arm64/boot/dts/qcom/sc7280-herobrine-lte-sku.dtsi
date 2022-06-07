@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)                                                                                                                                                          
+  /*
+   * Google Trogdor dts fragment for LTE SKUs
+   *
+   * Copyright 2020 Google LLC.
+   */
+
+/* Modem setup is different on Chrome setups than typical Qualcomm setup */
+&remoteproc_mpss {                                
+     status = "okay";                              
+     compatible = "qcom,sc7280-mss-pil";           
+     iommus = <&apps_smmu 0x124 0x0>, <&apps_smmu 0x488 0x7>;
+     memory-region = <&mba_mem>, <&mpss_mem>;      
+     firmware-name = "qcom/sc7280-herobrine/modem/mba.mbn",                                                                                                                                             
+             "qcom/sc7280-herobrine/modem/qdsp6sw.mbn";
+};                     
