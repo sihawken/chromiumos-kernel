@@ -81,6 +81,30 @@
       },
       "revId": "e5e132453031d65373cbbf2192854f566b16d719",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6594cb2_2dcbc1d8",
+        "filename": "drivers/gpu/drm/evdi/evdi_ioc32.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-08T21:31:23Z",
+      "side": 1,
+      "message": "Regarding GFP_USER: Other code using it doesn\u0027t use __put_user() to write into it. Also, drm_ioctl_kernel() assumes that the request pointer is in kernel space, so passing a pure userspace pointer to it won\u0027t do much good.",
+      "parentUuid": "61a8f1da_7432e6d2",
+      "range": {
+        "startLine": 80,
+        "startChar": 9,
+        "endLine": 80,
+        "endChar": 10
+      },
+      "revId": "e5e132453031d65373cbbf2192854f566b16d719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
