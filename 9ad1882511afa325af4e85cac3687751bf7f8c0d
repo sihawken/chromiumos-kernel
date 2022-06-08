@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed05775_89ee66cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-06-08T01:00:10Z",
+      "side": 1,
+      "message": "or, can y\u0027all nuke the dead 5.4-manatee checkout and ebuild?",
+      "revId": "9ad1882511afa325af4e85cac3687751bf7f8c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
