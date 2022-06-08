@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ededd3_7ca3d0df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-08T15:53:56Z",
+      "side": 1,
+      "message": "This may also need to handle EVDI_DDCCI_RESPONSE and evdi_painter_ddcci_response_ioctl since struct drm_evdi_ddcci_response includes a pointer. I may completely miss the mark, though.\n",
+      "revId": "e5e132453031d65373cbbf2192854f566b16d719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
