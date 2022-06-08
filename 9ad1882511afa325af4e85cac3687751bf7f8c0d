@@ -16,6 +16,24 @@
       "message": "or, can y\u0027all nuke the dead 5.4-manatee checkout and ebuild?",
       "revId": "9ad1882511afa325af4e85cac3687751bf7f8c0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ccc551_fe8741a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2022-06-08T15:48:53Z",
+      "side": 1,
+      "message": "I think we are only using 5.10 for manatee now, so this is probably a good idea, but I\u0027ll leave that to someone who is more up to date on the kernel situation.",
+      "parentUuid": "fed05775_89ee66cd",
+      "revId": "9ad1882511afa325af4e85cac3687751bf7f8c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
