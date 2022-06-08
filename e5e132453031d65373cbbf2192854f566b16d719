@@ -16,6 +16,47 @@
       "message": "This may also need to handle EVDI_DDCCI_RESPONSE and evdi_painter_ddcci_response_ioctl since struct drm_evdi_ddcci_response includes a pointer. I may completely miss the mark, though.\n",
       "revId": "e5e132453031d65373cbbf2192854f566b16d719",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b96b97_67d45c4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-06-08T20:18:52Z",
+      "side": 1,
+      "message": "Good catch! I don\u0027t know if that ioctl is being run but I suppose if it is then maybe that\u0027s causing problems. On chromeos-5.4 it isn\u0027t part of the compat ioctl list so I don\u0027t think it would be the issue.",
+      "parentUuid": "88ededd3_7ca3d0df",
+      "revId": "e5e132453031d65373cbbf2192854f566b16d719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eba8efa_c58b004b",
+        "filename": "drivers/gpu/drm/evdi/evdi_ioc32.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-06-08T20:18:52Z",
+      "side": 1,
+      "message": "On chromeos-5.15 this condition is being hit. I guess GFP_USER allocation isn\u0027t accessible for some reason, or possibly a __put_user() call is failing.",
+      "range": {
+        "startLine": 80,
+        "startChar": 9,
+        "endLine": 80,
+        "endChar": 10
+      },
+      "revId": "e5e132453031d65373cbbf2192854f566b16d719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
