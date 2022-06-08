@@ -105,6 +105,30 @@
       },
       "revId": "e5e132453031d65373cbbf2192854f566b16d719",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d7390fb_c4ea6294",
+        "filename": "drivers/gpu/drm/evdi/evdi_ioc32.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-08T21:34:15Z",
+      "side": 1,
+      "message": "GFP_USER documentation:\n * %GFP_USER is for userspace allocations that also need to be directly\n * accessibly by the kernel or hardware. It is typically used by hardware\n * for buffers that are mapped to userspace (e.g. graphics) that hardware\n * still must DMA to. cpuset limits are enforced for these allocations.",
+      "parentUuid": "a6594cb2_2dcbc1d8",
+      "range": {
+        "startLine": 80,
+        "startChar": 9,
+        "endLine": 80,
+        "endChar": 10
+      },
+      "revId": "e5e132453031d65373cbbf2192854f566b16d719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
