@@ -52,6 +52,24 @@
       "parentUuid": "37ccc551_fe8741a2",
       "revId": "9ad1882511afa325af4e85cac3687751bf7f8c0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86780e6b_b0d77422",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-06-08T17:37:21Z",
+      "side": 1,
+      "message": "technically, trogdor64-manatee is using it I see. but it...isn\u0027t in great shape and probably nobody cares:\n\nhttps://ci.chromium.org/p/chromeos/builders/postsubmit/trogdor64-manatee-postsubmit?limit\u003d200\n\nI\u0027ll put up CLs to drop:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/overlays/board-overlays/+/3696203\netc.",
+      "parentUuid": "25df6111_4eaaef32",
+      "revId": "9ad1882511afa325af4e85cac3687751bf7f8c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
