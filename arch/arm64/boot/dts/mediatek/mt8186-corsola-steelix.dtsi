@@ -20,6 +20,7 @@
 		compatible = "gpio-keys";
 		pinctrl-names = "default";
 		pinctrl-0 = <&pen_eject>;
+		status = "okay";
 
 		pen_insert: pen-insert {
 			label = "Pen Insert";
@@ -41,13 +42,14 @@
 		status = "okay";
 	};
 
-	fibocom_wwan_fm101 {
+	fibocom_wwan_fm101:fibocom_wwan_fm101 {
 		compatible = "fibocom,wwan-fm101";
 		lte-w-disable-gpios = <&pio 178 GPIO_ACTIVE_HIGH>;
 		sar-detect-gpios = <&pio 179 GPIO_ACTIVE_HIGH>;
 		m2-power-gpios = <&pio 180 GPIO_ACTIVE_HIGH>;
 		poweroff-gpios = <&pio 181 GPIO_ACTIVE_HIGH>;
 		reset-gpios = <&pio 182 GPIO_ACTIVE_HIGH>;
+		status = "okay";
 	};
 };
 
@@ -193,6 +195,7 @@
 		post-power-on-delay-ms = <10>;
 		hid-descr-addr = <0x0001>;
 		vdd-supply = <&pp3300_s3>;
+		status = "okay";
 	};
 };
 

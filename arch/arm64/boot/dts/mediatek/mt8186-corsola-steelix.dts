@@ -10,3 +10,7 @@
 	model = "Google Steelix board";
 	compatible = "google,corsola", "google,steelix", "mediatek,mt8186";
 };
+
+&fibocom_wwan_fm101 {
+	status = "disabled";
+};
