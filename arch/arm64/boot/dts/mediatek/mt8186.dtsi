@@ -1071,12 +1071,12 @@
 			interrupt-names = "wdt";
 			clocks = <&topckgen CLK_TOP_AUDIODSP>,
 				 <&topckgen CLK_TOP_ADSP_BUS>;
-			clock-names = "audiodsp_sel",
-				      "adsp_bus_sel";
+			clock-names = "audiodsp",
+				      "adsp_bus";
 			assigned-clocks = <&topckgen CLK_TOP_AUDIODSP>;
 			assigned-clock-parents = <&apmixedsys CLK_APMIXED_ADSPPLL>;
 			power-domains = <&spm MT8186_POWER_DOMAIN_ADSP_TOP>;
-			mbox-names = "mbox0", "mbox1";
+			mbox-names = "rx", "tx";
 			mboxes = <&adsp_mailbox0>, <&adsp_mailbox1>;
 			status = "disabled";
 		};
