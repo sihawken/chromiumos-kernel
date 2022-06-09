@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caed7571_261dba6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-06-09T19:34:28Z",
+      "side": 1,
+      "message": "In this CL and in all the rest ones, how \"Merge patch from upstream\" qualifies as test ?\nThis needs to be changed to reflect the exact test done.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 30
+      },
+      "revId": "1ea87054c80bb498cb1037850a73efb1bcbea07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
