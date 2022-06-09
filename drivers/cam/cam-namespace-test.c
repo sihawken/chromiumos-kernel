@@ -78,6 +78,7 @@ static void ns_release(struct kunit *test)
 	KUNIT_EXPECT_FALSE(test, release_flag);
 	cam_ns_release(&ns);
 	KUNIT_EXPECT_TRUE(test, release_flag);
+	KUNIT_EXPECT_FALSE(test, release_flag); //Just me testing cop
 }
 
 static void obj_init(struct kunit *test)
