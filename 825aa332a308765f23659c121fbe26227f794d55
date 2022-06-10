@@ -16,6 +16,24 @@
       "message": "b//235383719  and http://omg/55006",
       "revId": "825aa332a308765f23659c121fbe26227f794d55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ac518cc_5daa3f3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-10T20:33:38Z",
+      "side": 1,
+      "message": "There is also a P0 Bluetooth bug (b/235323088) which doesn\u0027t help either. Fortunately this was not a merge regression.",
+      "parentUuid": "b3769636_7a77733c",
+      "revId": "825aa332a308765f23659c121fbe26227f794d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
