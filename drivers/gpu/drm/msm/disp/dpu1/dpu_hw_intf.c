@@ -181,6 +181,12 @@ static void dpu_hw_intf_setup_timing_engine(struct dpu_hw_intf *ctx,
 		active_v_start = display_v_start;
 		active_v_end = active_v_start + (p->yres * hsync_period) - 1;
 
+<<<<<<< HEAD   (9ad2e8 FROMGIT: lib/list_debug.c: Detect uninitialized lists)
+=======
+		display_v_start += p->hsync_pulse_width + p->h_back_porch;
+		display_v_end   -= p->h_front_porch; 
+
+>>>>>>> BRANCH (aed236 Linux 5.15.46)
 		active_hctl = (active_h_end << 16) | active_h_start;
 		display_hctl = active_hctl;
 

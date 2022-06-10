@@ -730,7 +730,10 @@ static int __init mtk_cpufreq_driver_init(void)
 {
 	struct device_node *np;
 	const struct of_device_id *match;
+<<<<<<< HEAD   (9ad2e8 FROMGIT: lib/list_debug.c: Detect uninitialized lists)
 	const struct mtk_cpufreq_platform_data *data;
+=======
+>>>>>>> BRANCH (aed236 Linux 5.15.46)
 	int err;
 
 	np = of_find_node_by_path("/");
@@ -755,8 +758,12 @@ static int __init mtk_cpufreq_driver_init(void)
 	 * and the device registration codes are put here to handle defer
 	 * probing.
 	 */
+<<<<<<< HEAD   (9ad2e8 FROMGIT: lib/list_debug.c: Detect uninitialized lists)
 	cpufreq_pdev = platform_device_register_data(NULL, "mtk-cpufreq", -1,
 						     data, sizeof(*data));
+=======
+	cpufreq_pdev = platform_device_register_simple("mtk-cpufreq", -1, NULL, 0);
+>>>>>>> BRANCH (aed236 Linux 5.15.46)
 	if (IS_ERR(cpufreq_pdev)) {
 		pr_err("failed to register mtk-cpufreq platform device\n");
 		platform_driver_unregister(&mtk_cpufreq_platdrv);

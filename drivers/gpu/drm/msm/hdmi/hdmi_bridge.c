@@ -282,6 +282,7 @@ static enum drm_mode_status msm_hdmi_bridge_mode_valid(struct drm_bridge *bridge
 	long actual, requested;
 
 	requested = 1000 * mode->clock;
+<<<<<<< HEAD   (9ad2e8 FROMGIT: lib/list_debug.c: Detect uninitialized lists)
 
 	/* for mdp5/apq8074, we manage our own pixel clk (as opposed to
 	 * mdp4/dtv stuff where pixel clk is assigned to mdp/encoder
@@ -294,6 +295,17 @@ static enum drm_mode_status msm_hdmi_bridge_mode_valid(struct drm_bridge *bridge
 		actual = clk_round_rate(hdmi->pwr_clks[0], requested);
 	else
 		actual = requested;
+=======
+	actual = kms->funcs->round_pixclk(kms,
+			requested, hdmi_bridge->hdmi->encoder);
+
+	/* for mdp5/apq8074, we manage our own pixel clk (as opposed to
+	 * mdp4/dtv stuff where pixel clk is assigned to mdp/encoder
+	 * instead):
+	 */
+	if (config->pwr_clk_cnt > 0)
+		actual = clk_round_rate(hdmi->pwr_clks[0], actual);
+>>>>>>> BRANCH (aed236 Linux 5.15.46)
 
 	DBG("requested=%ld, actual=%ld", requested, actual);
 

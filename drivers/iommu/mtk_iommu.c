@@ -654,6 +654,7 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 	if (region_id < 0)
 		return region_id;
 
+<<<<<<< HEAD   (9ad2e8 FROMGIT: lib/list_debug.c: Detect uninitialized lists)
 	bankid = mtk_iommu_get_bank_id(dev, data->plat_data);
 	mutex_lock(&dom->mutex);
 	if (!dom->bank) {
@@ -663,6 +664,13 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 		ret = mtk_iommu_domain_finalise(dom, frstdata, region_id);
 		if (ret) {
 			mutex_unlock(&dom->mutex);
+=======
+	if (!dom->data) {
+		/* Data is in the frstdata in sharing pgtable case. */
+		frstdata = mtk_iommu_get_m4u_data();
+
+		if (mtk_iommu_domain_finalise(dom, frstdata, domid))
+>>>>>>> BRANCH (aed236 Linux 5.15.46)
 			return -ENODEV;
 		}
 		dom->bank = &data->bank[bankid];
@@ -670,13 +678,22 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 	mutex_unlock(&dom->mutex);
 
 	mutex_lock(&data->mutex);
+<<<<<<< HEAD   (9ad2e8 FROMGIT: lib/list_debug.c: Detect uninitialized lists)
 	bank = &data->bank[bankid];
 	if (!bank->m4u_dom) { /* Initialize the M4U HW for each a BANK */
+=======
+	if (!data->m4u_dom) { /* Initialize the M4U HW */
+>>>>>>> BRANCH (aed236 Linux 5.15.46)
 		ret = pm_runtime_resume_and_get(m4udev);
+<<<<<<< HEAD   (9ad2e8 FROMGIT: lib/list_debug.c: Detect uninitialized lists)
 		if (ret < 0) {
 			dev_err(m4udev, "pm get fail(%d) in attach.\n", ret);
 			goto err_unlock;
 		}
+=======
+		if (ret < 0)
+			goto err_unlock;
+>>>>>>> BRANCH (aed236 Linux 5.15.46)
 
 		ret = mtk_iommu_hw_init(data, bankid);
 		if (ret) {
@@ -691,7 +708,12 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 	}
 	mutex_unlock(&data->mutex);
 
+<<<<<<< HEAD   (9ad2e8 FROMGIT: lib/list_debug.c: Detect uninitialized lists)
 	return mtk_iommu_config(data, dev, true, region_id);
+=======
+	mtk_iommu_config(data, dev, true, domid);
+	return 0;
+>>>>>>> BRANCH (aed236 Linux 5.15.46)
 
 err_unlock:
 	mutex_unlock(&data->mutex);
@@ -863,7 +885,11 @@ static struct iommu_group *mtk_iommu_device_group(struct device *dev)
 		return ERR_PTR(groupid);
 
 	mutex_lock(&data->mutex);
+<<<<<<< HEAD   (9ad2e8 FROMGIT: lib/list_debug.c: Detect uninitialized lists)
 	group = data->m4u_group[groupid];
+=======
+	group = data->m4u_group[domid];
+>>>>>>> BRANCH (aed236 Linux 5.15.46)
 	if (!group) {
 		group = iommu_group_alloc();
 		if (!IS_ERR(group))
@@ -1287,6 +1313,7 @@ static int mtk_iommu_remove(struct platform_device *pdev)
 
 	list_del(&data->list);
 
+<<<<<<< HEAD   (9ad2e8 FROMGIT: lib/list_debug.c: Detect uninitialized lists)
 	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM)) {
 		device_link_remove(data->smicomm_dev, &pdev->dev);
 		component_master_del(&pdev->dev, &mtk_iommu_com_ops);
@@ -1296,6 +1323,9 @@ static int mtk_iommu_remove(struct platform_device *pdev)
 		bus_set_iommu(&pci_bus_type, NULL);
 #endif
 	}
+=======
+	device_link_remove(data->smicomm_dev, &pdev->dev);
+>>>>>>> BRANCH (aed236 Linux 5.15.46)
 	pm_runtime_disable(&pdev->dev);
 	for (i = 0; i < data->plat_data->banks_num; i++) {
 		bank = &data->bank[i];
