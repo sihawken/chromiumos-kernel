@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "433d1477_609c3af5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-06-10T22:31:45Z",
+      "side": 1,
+      "message": "other than a few notes, this essentially matches the port I\u0027ve been playing with locally already, so LGTM\n\nI guess awaiting upstreaming though?",
+      "revId": "a09ddb12f50aa50b31b194ccb048445ac73f9fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d6482ae_d130400c",
+        "filename": "sound/soc/rockchip/rockchip_i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-06-10T22:31:45Z",
+      "side": 1,
+      "message": "I\u0027d personally rework the indentation here, to align with the new parenthesis placement. Same with most of the other `ret \u003d ` additions.",
+      "range": {
+        "startLine": 132,
+        "startChar": 3,
+        "endLine": 132,
+        "endChar": 4
+      },
+      "revId": "a09ddb12f50aa50b31b194ccb048445ac73f9fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "352b9d48_0455c475",
+        "filename": "sound/soc/rockchip/rockchip_i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-06-10T22:31:45Z",
+      "side": 1,
+      "message": "include the value of `ret` in here?",
+      "range": {
+        "startLine": 182,
+        "startChar": 40,
+        "endLine": 182,
+        "endChar": 45
+      },
+      "revId": "a09ddb12f50aa50b31b194ccb048445ac73f9fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3461fe2a_b34623d5",
+        "filename": "sound/soc/rockchip/rockchip_i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-06-10T22:31:45Z",
+      "side": 1,
+      "message": "this would probably be `dev_dbg()` at best. Same with L731.",
+      "range": {
+        "startLine": 724,
+        "startChar": 2,
+        "endLine": 724,
+        "endChar": 10
+      },
+      "revId": "a09ddb12f50aa50b31b194ccb048445ac73f9fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
