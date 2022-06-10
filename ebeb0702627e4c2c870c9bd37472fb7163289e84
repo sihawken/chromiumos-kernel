@@ -34,6 +34,24 @@
       "parentUuid": "e0e91471_b0f44706",
       "revId": "ebeb0702627e4c2c870c9bd37472fb7163289e84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c5bcd1_5190ef9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-10T23:21:31Z",
+      "side": 1,
+      "message": "\u003e It\u0027s basically v1 of this patch from the list right? If so then we can use FROMLIST?\n\nIt\u0027s \"safer\" than v1 because in v1 I moved the registration from one place to the other. Here I left it in both places.\n\nIt feels at least slightly disingenuous to call it a FROMLIST at this point. I guess it\u0027s just naming at this point. I\u0027m not super worried because at least we\u0027re not adding any upstream debt and once we transition off 5.4 we can just revert this so we don\u0027t ever burden people doing stable merges...",
+      "parentUuid": "6c792017_7f40958e",
+      "revId": "ebeb0702627e4c2c870c9bd37472fb7163289e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
