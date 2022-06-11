@@ -16,6 +16,24 @@
       "message": "The min/max voltage (and other constraints) are supposed to be those of the consumer, or in the case of multiple consumers, the intersection of the constraints of all consumers.\n\nThe voltage range of the regulator is already implied by the compatible string, and known to the driver. What is not known is the acceptable voltage range of any and all devices connected to it.\n\nSo in this case, assuming it feeds the DRAM, the voltage range should be the recommended range as given by the JEDEC specs or memory chip datasheets.\n\nIf the regulator is not used, constraints should not be given.\n\nIt is easier to think of the device tree as describing integration details. Chip internal specifics are implied by the compatible string and do not need to be described again.\n\nAnd normally we describe the constraints in the board .dts (or .dtsi in this case).\n\nPlease also add this to your internal wiki regarding upstream practices. Thanks.",
       "revId": "a1b593b006ab4f9b8183522efe13005c554e1d9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "770e7b2f_e7cb5ad2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6366.dtsi",
+        "patchSetId": 95
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1542107
+      },
+      "writtenOn": "2022-06-11T01:51:17Z",
+      "side": 1,
+      "message": "regulator-min-microvolt and regulator-max-microvolt value is the spec of buck \u0026 ldo。\nUser can set appropriate voltage by regulator API.",
+      "parentUuid": "21276bc6_a7c33dcd",
+      "revId": "a1b593b006ab4f9b8183522efe13005c554e1d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
