@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db6e5e17_249b5c07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-13T16:02:40Z",
+      "side": 1,
+      "message": "patch set 2 takes the revert into account (variable rename)\n",
+      "revId": "0aaa0372ac896c76a64dc566e39ab6399a202837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
