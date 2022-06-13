@@ -34,6 +34,24 @@
       "parentUuid": "21276bc6_a7c33dcd",
       "revId": "a1b593b006ab4f9b8183522efe13005c554e1d9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0beae7f_1f8f38a6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6366.dtsi",
+        "patchSetId": 95
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-06-13T03:42:32Z",
+      "side": 1,
+      "message": "No. The constraints (min/max-microvolt) provided in the combined dtb should be the intersection of constraints of all the consumers of that power rail. Certainly DRAM cannot be powered at 2.0V or 0.5V.\n\nIn the future, these should not be included in the PMIC dtsi file. They should be set at the board level _with_ appropriate values.",
+      "parentUuid": "770e7b2f_e7cb5ad2",
+      "revId": "a1b593b006ab4f9b8183522efe13005c554e1d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
