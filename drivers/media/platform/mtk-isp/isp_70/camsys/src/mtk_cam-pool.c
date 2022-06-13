@@ -14,24 +14,20 @@
 #include <linux/spinlock.h>
 
 #include "mtk_cam.h"
-#include "mtk_cam-smem.h"
 #include "mtk_cam-pool.h"
 
-#ifndef CONFIG_MTK_SCP
 #include <linux/platform_data/mtk_ccd.h>
 #include <linux/rpmsg/mtk_ccd_rpmsg.h>
 #include <linux/remoteproc/mtk_ccd_mem.h>
 #include <uapi/linux/mtk_ccd_controls.h>
-#endif
 
 int mtk_cam_working_buf_pool_init(struct mtk_cam_ctx *ctx)
 {
-	int i;
-	struct mem_obj smem;
-	struct mtk_ccd *ccd;
-	void *mem_priv;
-	int dmabuf_fd;
-	struct dma_buf *dbuf;
+	int i, ret;
+	void *ptr;
+	dma_addr_t addr;
+	struct mtk_cam_device *cam = ctx->cam;
+	struct device *dev = cam->dev;
 	const int working_buf_size = round_up(CQ_BUF_SIZE, PAGE_SIZE);
 	const int msg_buf_size = round_up(IPI_FRAME_BUF_SIZE, PAGE_SIZE);
 
@@ -40,28 +36,34 @@ int mtk_cam_working_buf_pool_init(struct mtk_cam_ctx *ctx)
 	ctx->buf_pool.cam_freelist.cnt = 0;
 	ctx->buf_pool.working_buf_size = CAM_CQ_BUF_NUM * working_buf_size;
 	ctx->buf_pool.msg_buf_size = CAM_CQ_BUF_NUM * msg_buf_size;
-	ccd = (struct mtk_ccd *)ctx->cam->rproc_handle->priv;
 
 	/* working buffer */
-	smem.len = ctx->buf_pool.working_buf_size;
-	mem_priv = mtk_ccd_get_buffer(ccd, &smem);
-	if (IS_ERR(mem_priv))
-		return PTR_ERR(mem_priv);
-	dmabuf_fd = mtk_ccd_get_buffer_fd(ccd, mem_priv);
-	dbuf = mtk_ccd_get_buffer_dmabuf(ccd, mem_priv);
-	ctx->buf_pool.working_buf_va = smem.va;
-	ctx->buf_pool.working_buf_iova = smem.iova;
-	ctx->buf_pool.working_buf_fd = dmabuf_fd;
+	ptr = dma_alloc_coherent(cam->smem_dev, ctx->buf_pool.working_buf_size,
+				 &addr, GFP_KERNEL);
+	if (!ptr)
+		return -ENOMEM;
+	ctx->buf_pool.working_buf_scp_addr = addr;
+	ctx->buf_pool.working_buf_va = ptr;
+	dev_dbg(dev, "working buf scp addr:%pad va:%pK size %d\n",
+		&addr, ptr, ctx->buf_pool.working_buf_size);
+	addr = dma_map_resource(dev, addr, ctx->buf_pool.working_buf_size,
+				DMA_BIDIRECTIONAL, DMA_ATTR_SKIP_CPU_SYNC);
+	if (dma_mapping_error(dev, addr)) {
+		dev_err(dev, "failed to map scp iova\n");
+		ret = -ENOMEM;
+		goto fail_free_mem;
+	}
+	ctx->buf_pool.working_buf_iova = addr;
 
 	/* msg buffer */
-	smem.len = ctx->buf_pool.msg_buf_size;
-	mem_priv = mtk_ccd_get_buffer(ccd, &smem);
-	if (IS_ERR(mem_priv))
-		return PTR_ERR(mem_priv);
-	dmabuf_fd = mtk_ccd_get_buffer_fd(ccd, mem_priv);
-	dbuf = mtk_ccd_get_buffer_dmabuf(ccd, mem_priv);
-	ctx->buf_pool.msg_buf_va = smem.va;
-	ctx->buf_pool.msg_buf_fd = dmabuf_fd;
+	ptr = dma_alloc_coherent(cam->smem_dev, ctx->buf_pool.msg_buf_size,
+				 &addr, GFP_KERNEL);
+	if (!ptr)
+		return -ENOMEM;
+	ctx->buf_pool.msg_buf_scp_addr = addr;
+	ctx->buf_pool.msg_buf_va = ptr;
+	dev_dbg(dev, "msg buf scp addr:%pad va:%pK size %d\n",
+		&addr, ptr, ctx->buf_pool.msg_buf_size);
 
 	for (i = 0; i < CAM_CQ_BUF_NUM; i++) {
 		struct mtk_cam_working_buf_entry *buf = &ctx->buf_pool.working_buf[i];
@@ -73,40 +75,60 @@ int mtk_cam_working_buf_pool_init(struct mtk_cam_ctx *ctx)
 
 		buf->buffer.va = ctx->buf_pool.working_buf_va + offset;
 		buf->buffer.iova = ctx->buf_pool.working_buf_iova + offset;
+		buf->buffer.scp_addr = ctx->buf_pool.working_buf_scp_addr + offset;
 		buf->buffer.size = working_buf_size;
 		buf->msg_buffer.va = ctx->buf_pool.msg_buf_va + offset_msg;
+		buf->msg_buffer.scp_addr = ctx->buf_pool.msg_buf_scp_addr + offset_msg;
 		buf->msg_buffer.size = msg_buf_size;
 		buf->s_data = NULL;
 
-		dev_dbg(ctx->cam->dev, "%s:ctx(%d):buf(%d), iova(%pad)\n",
-			__func__, ctx->stream_id, i, &buf->buffer.iova);
+		dev_dbg(ctx->cam->dev, "%s:ctx(%d):buf(%d), iova(%pad), scp_addr (%pad)\n",
+			__func__, ctx->stream_id, i, &buf->buffer.iova, &buf->buffer.scp_addr);
 
 		/* meta buffer */
-		smem.len = mtk_cam_get_meta_size(MTKCAM_IPI_RAW_META_STATS_1);
-		mem_priv = mtk_ccd_get_buffer(ccd, &smem);
-		if (IS_ERR(mem_priv))
-			return PTR_ERR(mem_priv);
-		buf->meta_buffer.fd = mtk_ccd_get_buffer_fd(ccd, mem_priv);
-		dbuf = mtk_ccd_get_buffer_dmabuf(ccd, mem_priv);
-		buf->meta_buffer.va = smem.va;
-		buf->meta_buffer.iova = smem.iova;
-		buf->meta_buffer.size = smem.len;
+		buf->meta_buffer.size = 
+			mtk_cam_get_meta_size(MTKCAM_IPI_RAW_META_STATS_1);
+		ptr = dma_alloc_coherent(cam->smem_dev, buf->meta_buffer.size,
+					 &addr, GFP_KERNEL);
+		if (!ptr)
+			return -ENOMEM;
+		buf->meta_buffer.scp_addr = addr;
+		buf->meta_buffer.va = ptr;
+		dev_dbg(dev, "meta buf scp addr:%pad va:%pK\n", &addr, ptr);
+		addr = dma_map_resource(dev, addr, buf->meta_buffer.size,
+					DMA_BIDIRECTIONAL, DMA_ATTR_SKIP_CPU_SYNC);
+		if (dma_mapping_error(dev, addr)) {
+			dev_err(dev, "failed to map scp iova\n");
+			ret = -ENOMEM;
+			dma_free_coherent(cam->smem_dev, buf->meta_buffer.size,
+					  buf->meta_buffer.va,
+					  buf->meta_buffer.scp_addr);
+			buf->meta_buffer.scp_addr = 0;
+			goto fail_free_mem;
+		}
+		buf->meta_buffer.iova = addr;
 
-		dev_dbg(ctx->cam->dev,
-			 "%s:meta_buf[%d]:va(%d),iova(%pad),fd(%d),size(%d)\n",
-			 __func__, i, buf->meta_buffer.va, &buf->meta_buffer.iova,
-			 buf->meta_buffer.fd, buf->meta_buffer.size);
+		dev_dbg(dev,
+			"%s:meta_buf[%d]:va(%d),iova(%pad),scp_addr(%pad),size(%d)\n",
+			__func__, i, buf->meta_buffer.va, &buf->meta_buffer.iova,
+			buf->meta_buffer.scp_addr, buf->meta_buffer.size);
 
 		list_add_tail(&buf->list_entry, &ctx->buf_pool.cam_freelist.list);
 		ctx->buf_pool.cam_freelist.cnt++;
 	}
 
 	dev_info(ctx->cam->dev,
-		"%s: ctx(%d): cq buffers init, freebuf cnt(%d),fd(%d)\n",
-		__func__, ctx->stream_id, ctx->buf_pool.cam_freelist.cnt,
-		dmabuf_fd);
+		"%s: ctx(%d): cq buffers init, freebuf cnt(%d)\n",
+		__func__, ctx->stream_id, ctx->buf_pool.cam_freelist.cnt);
 
 	return 0;
+fail_free_mem:
+	dma_free_coherent(cam->smem_dev, ctx->buf_pool.working_buf_size,
+			  ctx->buf_pool.working_buf_va,
+			  ctx->buf_pool.working_buf_scp_addr);
+	ctx->buf_pool.working_buf_scp_addr = 0;
+
+	return ret;
 }
 
 void mtk_cam_working_buf_pool_release(struct mtk_cam_ctx *ctx)
@@ -114,7 +136,7 @@ void mtk_cam_working_buf_pool_release(struct mtk_cam_ctx *ctx)
 	struct mtk_cam_working_buf_entry *buf;
 	struct mtk_ccd *ccd = ctx->cam->rproc_handle->priv;
 	struct mem_obj smem;
-	int fd, i;
+	int i;
 
 	/* meta buffer */
 	for (i = 0; i < CAM_CQ_BUF_NUM; i++) {
@@ -123,9 +145,7 @@ void mtk_cam_working_buf_pool_release(struct mtk_cam_ctx *ctx)
 		smem.va = buf->meta_buffer.va;
 		smem.iova = buf->meta_buffer.iova;
 		smem.len = buf->meta_buffer.size;
-		fd = buf->meta_buffer.fd;
 
-		mtk_ccd_put_buffer_fd(ccd, &smem, fd);
 		mtk_ccd_put_buffer(ccd, &smem);
 		dev_dbg(ctx->cam->dev,
 			"%s:ctx(%d):meta buffers[%d] release, mem iova(%pad), sz(%d)\n",
@@ -138,9 +158,7 @@ void mtk_cam_working_buf_pool_release(struct mtk_cam_ctx *ctx)
 	smem.va = ctx->buf_pool.working_buf_va;
 	smem.iova = ctx->buf_pool.working_buf_iova;
 	smem.len = ctx->buf_pool.working_buf_size;
-	fd = ctx->buf_pool.working_buf_fd;
 
-	mtk_ccd_put_buffer_fd(ccd, &smem, fd);
 	mtk_ccd_put_buffer(ccd, &smem);
 
 	dev_dbg(ctx->cam->dev,
@@ -151,8 +169,6 @@ void mtk_cam_working_buf_pool_release(struct mtk_cam_ctx *ctx)
 	smem.va = ctx->buf_pool.msg_buf_va;
 	smem.iova = 0;
 	smem.len = ctx->buf_pool.msg_buf_size;
-	fd = ctx->buf_pool.msg_buf_fd;
-	mtk_ccd_put_buffer_fd(ccd, &smem, fd);
 	mtk_ccd_put_buffer(ccd, &smem);
 
 	dev_dbg(ctx->cam->dev,
@@ -217,10 +233,10 @@ int mtk_cam_img_working_buf_pool_init(struct mtk_cam_ctx *ctx, int buf_num)
 	struct mtk_ccd *ccd;
 	struct mtk_cam_video_device *vdev;
 	void *mem_priv;
-	int dmabuf_fd;
 	int working_buf_size;
 	struct dma_buf *dbuf;
 
+	return 0;
 	if (buf_num > CAM_IMG_BUF_NUM) {
 		dev_info(ctx->cam->dev,
 		"%s: ctx(%d): image buffers number too large(%d)\n",
@@ -242,11 +258,9 @@ int mtk_cam_img_working_buf_pool_init(struct mtk_cam_ctx *ctx, int buf_num)
 	mem_priv = mtk_ccd_get_buffer(ccd, &smem);
 	if (IS_ERR(mem_priv))
 		return PTR_ERR(mem_priv);
-	dmabuf_fd = mtk_ccd_get_buffer_fd(ccd, mem_priv);
 	dbuf = mtk_ccd_get_buffer_dmabuf(ccd, mem_priv);
 	ctx->img_buf_pool.working_img_buf_va = smem.va;
 	ctx->img_buf_pool.working_img_buf_iova = smem.iova;
-	ctx->img_buf_pool.working_img_buf_fd = dmabuf_fd;
 
 	for (i = 0; i < buf_num; i++) {
 		struct mtk_cam_img_working_buf_entry *buf = &ctx->img_buf_pool.img_working_buf[i];
@@ -274,15 +288,12 @@ int mtk_cam_img_working_buf_pool_init(struct mtk_cam_ctx *ctx, int buf_num)
 
 void mtk_cam_img_working_buf_pool_release(struct mtk_cam_ctx *ctx)
 {
-	int fd;
 	struct mtk_ccd *ccd = ctx->cam->rproc_handle->priv;
 	struct mem_obj smem;
 
 	smem.va = ctx->img_buf_pool.working_img_buf_va;
 	smem.iova = ctx->img_buf_pool.working_img_buf_iova;
 	smem.len = ctx->img_buf_pool.working_img_buf_size;
-	fd = ctx->img_buf_pool.working_img_buf_fd;
-	mtk_ccd_put_buffer_fd(ccd, &smem, fd);
 	mtk_ccd_put_buffer(ccd, &smem);
 	ctx->img_buf_pool.working_img_buf_size = 0;
 
