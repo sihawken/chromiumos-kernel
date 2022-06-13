@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0714366_f187f92a",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-06-13T06:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad34e113_0031b892",
+      "revId": "f9b31c3331f7a7db825d193e197d012eeaf27374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7814dae_67c3e89b",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e79336_f5c2d5ee",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-06-13T06:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7814dae_67c3e89b",
+      "revId": "f9b31c3331f7a7db825d193e197d012eeaf27374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eed26d00_e5610a8e",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-06-13T02:00:10Z",
       "side": 1,
       "message": "Could you document when these events are sent, and also mention that synchronous deflation can happen if the device updates target before acking the pressure event buffer.\n\nI think that\u0027s an important part of the API, and it\u0027s just implicit (and I didn\u0027t understand it the first time I read the code).",
+      "revId": "f9b31c3331f7a7db825d193e197d012eeaf27374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16936142_ef3bedd4",
+        "filename": "include/uapi/linux/virtio_balloon.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-06-13T06:38:01Z",
+      "side": 1,
+      "message": "This is the bindings for the virtio spec. Adding documentation here would just be duplicating that.",
+      "parentUuid": "eed26d00_e5610a8e",
       "revId": "f9b31c3331f7a7db825d193e197d012eeaf27374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
