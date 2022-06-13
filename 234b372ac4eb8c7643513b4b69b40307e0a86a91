@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a1015b8_9228e2f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2022-06-13T20:21:21Z",
+      "side": 1,
+      "message": "+1 for the background reason, didn\u0027t check if GPIO45 is the right one",
+      "revId": "234b372ac4eb8c7643513b4b69b40307e0a86a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
