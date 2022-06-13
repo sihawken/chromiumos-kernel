@@ -129,6 +129,30 @@
       },
       "revId": "e5e132453031d65373cbbf2192854f566b16d719",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22641fb1_6fa90d2a",
+        "filename": "drivers/gpu/drm/evdi/evdi_ioc32.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-06-13T20:37:32Z",
+      "side": 1,
+      "message": "drm_ioctl_kernel has been around for quite some time (2017 via 7f0dfc1625db (\"new helper: drm_ioctl_kernel()\")). Is there a reason why this code isn\u0027t using drm_ioctl_kernel() all the time?",
+      "parentUuid": "1d7390fb_c4ea6294",
+      "range": {
+        "startLine": 80,
+        "startChar": 9,
+        "endLine": 80,
+        "endChar": 10
+      },
+      "revId": "e5e132453031d65373cbbf2192854f566b16d719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
