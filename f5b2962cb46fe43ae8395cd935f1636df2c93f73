@@ -33,6 +33,24 @@
       "message": "Hi , \nThe patches need a rebase, will push the rebased changes shortly",
       "revId": "f5b2962cb46fe43ae8395cd935f1636df2c93f73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd71a527_6a8c094a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305548
+      },
+      "writtenOn": "2022-06-13T05:32:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b28d01a4_ddc22744",
+      "revId": "f5b2962cb46fe43ae8395cd935f1636df2c93f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
