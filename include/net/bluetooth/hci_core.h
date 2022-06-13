@@ -416,7 +416,10 @@ struct hci_dev {
 	__u32		clock;
 	__u16		advmon_allowlist_duration;
 	__u16		advmon_no_filter_duration;
+<<<<<<< HEAD   (61a534 FROMLIST: arm64: dts: rockchip: Assign RK3399 VDU clock rate)
 	__u8		enable_advmon_interleave_scan;
+=======
+>>>>>>> BRANCH (e2e52b Linux 5.10.121)
 
 	__u16		devid_source;
 	__u16		devid_vendor;
@@ -610,9 +613,12 @@ struct hci_dev {
 
 	struct delayed_work	interleave_scan;
 
+<<<<<<< HEAD   (61a534 FROMLIST: arm64: dts: rockchip: Assign RK3399 VDU clock rate)
 	struct list_head	monitored_devices;
 	bool			advmon_pend_notify;
 
+=======
+>>>>>>> BRANCH (e2e52b Linux 5.10.121)
 #if IS_ENABLED(CONFIG_BT_LEDS)
 	struct led_trigger	*power_led;
 #endif

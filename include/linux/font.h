@@ -17,7 +17,10 @@ struct font_desc {
     int idx;
     const char *name;
     unsigned int width, height;
+<<<<<<< HEAD   (61a534 FROMLIST: arm64: dts: rockchip: Assign RK3399 VDU clock rate)
     unsigned int charcount;
+=======
+>>>>>>> BRANCH (e2e52b Linux 5.10.121)
     const void *data;
     int pref;
 };

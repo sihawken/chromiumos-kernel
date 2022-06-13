@@ -306,6 +306,62 @@ void __hci_req_write_fast_connectable(struct hci_request *req, bool enable)
 }
 
 static void start_interleave_scan(struct hci_dev *hdev)
+<<<<<<< HEAD   (61a534 FROMLIST: arm64: dts: rockchip: Assign RK3399 VDU clock rate)
+=======
+{
+	hdev->interleave_scan_state = INTERLEAVE_SCAN_NO_FILTER;
+	queue_delayed_work(hdev->req_workqueue,
+			   &hdev->interleave_scan, 0);
+}
+
+static bool is_interleave_scanning(struct hci_dev *hdev)
+{
+	return hdev->interleave_scan_state != INTERLEAVE_SCAN_NONE;
+}
+
+static void cancel_interleave_scan(struct hci_dev *hdev)
+{
+	bt_dev_dbg(hdev, "cancelling interleave scan");
+
+	cancel_delayed_work_sync(&hdev->interleave_scan);
+
+	hdev->interleave_scan_state = INTERLEAVE_SCAN_NONE;
+}
+
+/* Return true if interleave_scan wasn't started until exiting this function,
+ * otherwise, return false
+ */
+static bool __hci_update_interleaved_scan(struct hci_dev *hdev)
+{
+	/* If there is at least one ADV monitors and one pending LE connection
+	 * or one device to be scanned for, we should alternate between
+	 * allowlist scan and one without any filters to save power.
+	 */
+	bool use_interleaving = hci_is_adv_monitoring(hdev) &&
+				!(list_empty(&hdev->pend_le_conns) &&
+				  list_empty(&hdev->pend_le_reports));
+	bool is_interleaving = is_interleave_scanning(hdev);
+
+	if (use_interleaving && !is_interleaving) {
+		start_interleave_scan(hdev);
+		bt_dev_dbg(hdev, "starting interleave scan");
+		return true;
+	}
+
+	if (!use_interleaving && is_interleaving)
+		cancel_interleave_scan(hdev);
+
+	return false;
+}
+
+/* This function controls the background scanning based on hdev->pend_le_conns
+ * list. If there are pending LE connection we start the background scanning,
+ * otherwise we stop it.
+ *
+ * This function requires the caller holds hdev->lock.
+ */
+static void __hci_update_background_scan(struct hci_request *req)
+>>>>>>> BRANCH (e2e52b Linux 5.10.121)
 {
 	hdev->interleave_scan_state = INTERLEAVE_SCAN_NO_FILTER;
 	queue_delayed_work(hdev->req_workqueue,
@@ -345,10 +401,51 @@ static bool __hci_update_interleaved_scan(struct hci_dev *hdev)
 				    HCI_ADV_MONITOR_EXT_NONE;
 	bool is_interleaving = is_interleave_scanning(hdev);
 
+<<<<<<< HEAD   (61a534 FROMLIST: arm64: dts: rockchip: Assign RK3399 VDU clock rate)
 	if (use_interleaving && !is_interleaving) {
 		start_interleave_scan(hdev);
 		bt_dev_dbg(hdev, "starting interleave scan");
 		return true;
+=======
+	BT_DBG("%s ADV monitoring is %s", hdev->name,
+	       hci_is_adv_monitoring(hdev) ? "on" : "off");
+
+	if (list_empty(&hdev->pend_le_conns) &&
+	    list_empty(&hdev->pend_le_reports) &&
+	    !hci_is_adv_monitoring(hdev)) {
+		/* If there is no pending LE connections or devices
+		 * to be scanned for or no ADV monitors, we should stop the
+		 * background scanning.
+		 */
+
+		/* If controller is not scanning we are done. */
+		if (!hci_dev_test_flag(hdev, HCI_LE_SCAN))
+			return;
+
+		hci_req_add_le_scan_disable(req, false);
+
+		BT_DBG("%s stopping background scanning", hdev->name);
+	} else {
+		/* If there is at least one pending LE connection, we should
+		 * keep the background scan running.
+		 */
+
+		/* If controller is connecting, we should not start scanning
+		 * since some controllers are not able to scan and connect at
+		 * the same time.
+		 */
+		if (hci_lookup_le_connect(hdev))
+			return;
+
+		/* If controller is currently scanning, we stop it to ensure we
+		 * don't miss any advertising (due to duplicates filter).
+		 */
+		if (hci_dev_test_flag(hdev, HCI_LE_SCAN))
+			hci_req_add_le_scan_disable(req, false);
+
+		hci_req_add_le_passive_scan(req);
+		bt_dev_dbg(hdev, "starting background scanning");
+>>>>>>> BRANCH (e2e52b Linux 5.10.121)
 	}
 
 	if (!use_interleaving && is_interleaving)
@@ -481,8 +578,13 @@ static int add_to_accept_list(struct hci_request *req,
 	}
 
 	/* During suspend, only wakeable devices can be in accept list */
+<<<<<<< HEAD   (61a534 FROMLIST: arm64: dts: rockchip: Assign RK3399 VDU clock rate)
 	if (hdev->suspended &&
 	    !test_bit(HCI_CONN_FLAG_REMOTE_WAKEUP, params->flags))
+=======
+	if (hdev->suspended && !hci_conn_test_flag(HCI_CONN_FLAG_REMOTE_WAKEUP,
+						   params->current_flags))
+>>>>>>> BRANCH (e2e52b Linux 5.10.121)
 		return 0;
 
 	*num_entries += 1;
@@ -532,7 +634,12 @@ static u8 update_accept_list(struct hci_request *req)
 	 */
 	bool allow_rpa = hdev->suspended;
 
+<<<<<<< HEAD   (61a534 FROMLIST: arm64: dts: rockchip: Assign RK3399 VDU clock rate)
 	if (use_ll_privacy(hdev))
+=======
+	if (use_ll_privacy(hdev) &&
+	    hci_dev_test_flag(hdev, HCI_ENABLE_LL_PRIVACY))
+>>>>>>> BRANCH (e2e52b Linux 5.10.121)
 		allow_rpa = true;
 
 	/* Go through the current accept list programmed into the
@@ -593,11 +700,23 @@ static u8 update_accept_list(struct hci_request *req)
 
 	/* Use the allowlist unless the following conditions are all true:
 	 * - We are not currently suspending
+<<<<<<< HEAD   (61a534 FROMLIST: arm64: dts: rockchip: Assign RK3399 VDU clock rate)
 	 * - There are 1 or more ADV monitors registered and it's not offloaded
 	 * - Interleaved scanning is not currently using the allowlist
+=======
+	 * - There are 1 or more ADV monitors registered
+	 * - Interleaved scanning is not currently using the allowlist
+	 *
+	 * Once the controller offloading of advertisement monitor is in place,
+	 * the above condition should include the support of MSFT extension
+	 * support.
+>>>>>>> BRANCH (e2e52b Linux 5.10.121)
 	 */
 	if (!idr_is_empty(&hdev->adv_monitors_idr) && !hdev->suspended &&
+<<<<<<< HEAD   (61a534 FROMLIST: arm64: dts: rockchip: Assign RK3399 VDU clock rate)
 	    hci_get_adv_monitor_offload_ext(hdev) == HCI_ADV_MONITOR_EXT_NONE &&
+=======
+>>>>>>> BRANCH (e2e52b Linux 5.10.121)
 	    hdev->interleave_scan_state != INTERLEAVE_SCAN_ALLOWLIST)
 		return 0x00;
 
@@ -751,8 +870,12 @@ void hci_req_add_le_passive_scan(struct hci_request *req)
 				      &own_addr_type))
 		return;
 
+<<<<<<< HEAD   (61a534 FROMLIST: arm64: dts: rockchip: Assign RK3399 VDU clock rate)
 	if (hdev->enable_advmon_interleave_scan &&
 	    __hci_update_interleaved_scan(hdev))
+=======
+	if (__hci_update_interleaved_scan(hdev))
+>>>>>>> BRANCH (e2e52b Linux 5.10.121)
 		return;
 
 	bt_dev_dbg(hdev, "interleave state %d", hdev->interleave_scan_state);
@@ -806,8 +929,87 @@ void hci_req_add_le_passive_scan(struct hci_request *req)
 	bt_dev_dbg(hdev, "LE passive scan with accept list = %d",
 		   filter_policy);
 	hci_req_start_scan(req, LE_SCAN_PASSIVE, interval, window,
+<<<<<<< HEAD   (61a534 FROMLIST: arm64: dts: rockchip: Assign RK3399 VDU clock rate)
 			   own_addr_type, filter_policy, filter_dup,
 			   addr_resolv);
+=======
+			   own_addr_type, filter_policy, addr_resolv);
+}
+
+static u8 get_adv_instance_scan_rsp_len(struct hci_dev *hdev, u8 instance)
+{
+	struct adv_info *adv_instance;
+
+	/* Instance 0x00 always set local name */
+	if (instance == 0x00)
+		return 1;
+
+	adv_instance = hci_find_adv_instance(hdev, instance);
+	if (!adv_instance)
+		return 0;
+
+	if (adv_instance->flags & MGMT_ADV_FLAG_APPEARANCE ||
+	    adv_instance->flags & MGMT_ADV_FLAG_LOCAL_NAME)
+		return 1;
+
+	return adv_instance->scan_rsp_len;
+}
+
+static void hci_req_clear_event_filter(struct hci_request *req)
+{
+	struct hci_cp_set_event_filter f;
+
+	memset(&f, 0, sizeof(f));
+	f.flt_type = HCI_FLT_CLEAR_ALL;
+	hci_req_add(req, HCI_OP_SET_EVENT_FLT, 1, &f);
+
+	/* Update page scan state (since we may have modified it when setting
+	 * the event filter).
+	 */
+	__hci_req_update_scan(req);
+}
+
+static void hci_req_set_event_filter(struct hci_request *req)
+{
+	struct bdaddr_list_with_flags *b;
+	struct hci_cp_set_event_filter f;
+	struct hci_dev *hdev = req->hdev;
+	u8 scan = SCAN_DISABLED;
+
+	/* Always clear event filter when starting */
+	hci_req_clear_event_filter(req);
+
+	list_for_each_entry(b, &hdev->accept_list, list) {
+		if (!hci_conn_test_flag(HCI_CONN_FLAG_REMOTE_WAKEUP,
+					b->current_flags))
+			continue;
+
+		memset(&f, 0, sizeof(f));
+		bacpy(&f.addr_conn_flt.bdaddr, &b->bdaddr);
+		f.flt_type = HCI_FLT_CONN_SETUP;
+		f.cond_type = HCI_CONN_SETUP_ALLOW_BDADDR;
+		f.addr_conn_flt.auto_accept = HCI_CONN_SETUP_AUTO_ON;
+
+		bt_dev_dbg(hdev, "Adding event filters for %pMR", &b->bdaddr);
+		hci_req_add(req, HCI_OP_SET_EVENT_FLT, sizeof(f), &f);
+		scan = SCAN_PAGE;
+	}
+
+	hci_req_add(req, HCI_OP_WRITE_SCAN_ENABLE, 1, &scan);
+}
+
+static void hci_req_config_le_suspend_scan(struct hci_request *req)
+{
+	/* Before changing params disable scan if enabled */
+	if (hci_dev_test_flag(req->hdev, HCI_LE_SCAN))
+		hci_req_add_le_scan_disable(req, false);
+
+	/* Configure params and enable scanning */
+	hci_req_add_le_passive_scan(req);
+
+	/* Block suspend notifier on response */
+	set_bit(SUSPEND_SCAN_ENABLE, req->hdev->suspend_tasks);
+>>>>>>> BRANCH (e2e52b Linux 5.10.121)
 }
 
 static void cancel_adv_timeout(struct hci_dev *hdev)

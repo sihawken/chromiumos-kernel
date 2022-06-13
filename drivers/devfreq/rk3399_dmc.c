@@ -860,11 +860,21 @@ static int rk3399_dmcfreq_remove(struct platform_device *pdev)
 {
 	struct rk3399_dmcfreq *dmcfreq = dev_get_drvdata(&pdev->dev);
 
+<<<<<<< HEAD   (61a534 FROMLIST: arm64: dts: rockchip: Assign RK3399 VDU clock rate)
 	WARN_ON(cpufreq_unregister_notifier(&dmcfreq->cpufreq_trans_nb,
 					    CPUFREQ_TRANSITION_NOTIFIER));
 	WARN_ON(cpufreq_unregister_notifier(&dmcfreq->cpufreq_policy_nb,
 					    CPUFREQ_POLICY_NOTIFIER));
 	cancel_work_sync(&dmcfreq->boost_work);
+=======
+	devfreq_event_disable_edev(dmcfreq->edev);
+
+	/*
+	 * Before remove the opp table we need to unregister the opp notifier.
+	 */
+	devm_devfreq_unregister_opp_notifier(dmcfreq->dev, dmcfreq->devfreq);
+	dev_pm_opp_of_remove_table(dmcfreq->dev);
+>>>>>>> BRANCH (e2e52b Linux 5.10.121)
 
 	return devfreq_remove_governor(&rk3399_dfi_governor);
 }

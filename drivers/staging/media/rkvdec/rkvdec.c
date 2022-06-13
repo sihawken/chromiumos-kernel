@@ -1027,6 +1027,15 @@ static int rkvdec_probe(struct platform_device *pdev)
 	if (ret)
 		return ret;
 
+<<<<<<< HEAD   (61a534 FROMLIST: arm64: dts: rockchip: Assign RK3399 VDU clock rate)
+=======
+	/*
+	 * Bump ACLK to max. possible freq. (500 MHz) to improve performance
+	 * When 4k video playback.
+	 */
+	clk_set_rate(rkvdec->clocks[0].clk, 500 * 1000 * 1000);
+
+>>>>>>> BRANCH (e2e52b Linux 5.10.121)
 	rkvdec->regs = devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR(rkvdec->regs))
 		return PTR_ERR(rkvdec->regs);
