@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "033c145a_678a281c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273510
+      },
+      "writtenOn": "2022-06-13T20:40:17Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with this code, so I\u0027m mostly trusting you and Nicolas :)",
+      "revId": "10144d40ae8c2e21bdedc993d17667527883cc01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a97d0550_a86cf398",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1273510
+      },
+      "writtenOn": "2022-06-13T20:40:17Z",
+      "side": 1,
+      "message": "This can return either 0 (maybe [1]? I don\u0027t know what guarantees we have at this point) or `vb-\u003eplanes[i].length` as `unsigned long`. If it returns 0, and `vb-\u003eplanes[i].data_offset` (an `unsigned int`) is not 0, then it looks like the substraction wraps around [2] thus making this likely `\u003e q_data-\u003esizeimage[i]` and accepting the buffer even though it doesn\u0027t seem valid.\n\nThe same would happen in general if `vb-\u003eplanes[i].data_offset \u003e vb2_plane_size(vb, i)`.\n\nDo we have the following guarantees at this point in the code?\n\n1) That `vb2_plane_size()` won\u0027t return 0.\n\n2) That `vb-\u003eplanes[i].data_offset \u003c\u003d vb-\u003eplanes[i].length`.\n\nIf not, you\u0027ll need to account for those, it seems.\n\n[1] https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.10/include/media/videobuf2-core.h;l\u003d1179-1185\n[2] https://onecompiler.com/c/3y6yje9q5",
+      "range": {
+        "startLine": 796,
+        "startChar": 6,
+        "endLine": 796,
+        "endChar": 27
+      },
+      "revId": "10144d40ae8c2e21bdedc993d17667527883cc01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0ef7991_ce98f275",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1273510
+      },
+      "writtenOn": "2022-06-13T20:40:17Z",
+      "side": 1,
+      "message": "nit: You may want to adapt this error message to include the data_offset.",
+      "range": {
+        "startLine": 798,
+        "startChar": 17,
+        "endLine": 798,
+        "endChar": 59
+      },
+      "revId": "10144d40ae8c2e21bdedc993d17667527883cc01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b9a0765_7d1d2d04",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1273510
+      },
+      "writtenOn": "2022-06-13T20:40:17Z",
+      "side": 1,
+      "message": "Does this just print an error? I don\u0027t see how the invalid buffer gets rejected.",
+      "range": {
+        "startLine": 798,
+        "startChar": 3,
+        "endLine": 800,
+        "endChar": 26
+      },
+      "revId": "10144d40ae8c2e21bdedc993d17667527883cc01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
