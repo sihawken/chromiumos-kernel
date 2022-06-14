@@ -83,6 +83,7 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 		if (is_output_disable(ctx->param, count))
 			continue;
 		id = ctx->comp->id;
+		//pr_err("before mtk_mutex_write_mod %d",index);
 		mtk_mutex_write_mod(mutex[mutex_id],
 				    data->mdp_mutex_table_idx[id], false);
 	}
@@ -144,9 +145,11 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 			case MDP_COMP_RSZ1:
 				MM_REG_CLEAR(cmd, RSZ1_SOF);
 				break;
+/*
 			case MDP_COMP_WDMA:
 				MM_REG_CLEAR(cmd, WDMA0_SOF);
 				break;
+*/
 			case MDP_COMP_WROT0:
 				MM_REG_CLEAR(cmd, WROT0_SOF);
 				break;
@@ -173,9 +176,11 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 			case MDP_COMP_RSZ1:
 				MM_REG_WAIT(cmd, RSZ1_SOF);
 				break;
+/*
 			case MDP_COMP_WDMA:
 				MM_REG_WAIT(cmd, WDMA0_SOF);
 				break;
+*/
 			case MDP_COMP_WROT0:
 				MM_REG_WAIT(cmd, WROT0_SOF);
 				break;
@@ -216,6 +221,7 @@ static int mdp_path_config_subfrm(struct mdp_cmdq_cmd *cmd,
 	struct mdp_comp_ctx *ctx;
 	int index, ret;
 
+
 	/* Acquire components */
 	ret = mdp_path_subfrm_require(&subfrm, path, cmd, count);
 	if (ret)
@@ -223,6 +229,7 @@ static int mdp_path_config_subfrm(struct mdp_cmdq_cmd *cmd,
 	/* Enable mux settings */
 	for (index = 0; index < ctrl->num_sets; index++) {
 		set = &ctrl->sets[index];
+
 		cmdq_pkt_write_mask(&cmd->pkt, set->subsys_id, set->reg,
 				    set->value, 0xFFFFFFFF);
 	}
@@ -353,15 +360,19 @@ static void mdp_auto_release_work(struct work_struct *work)
 	mdp = cmd->mdp;
 
 	mtk_mutex_unprepare(mdp->mdp_mutex[MDP_PIPE_RDMA0]);
+
 	mdp_comp_clocks_off(&mdp->pdev->dev, cmd->comps,
 			    cmd->num_comps);
 
 	atomic_dec(&mdp->job_count);
+
 	wake_up(&mdp->callback_wq);
 
 	mdp_cmdq_pkt_destroy(&cmd->pkt);
 	kfree(cmd->comps);
 	kfree(cmd);
+
+	return;
 }
 
 static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
@@ -377,7 +388,9 @@ static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
 	}
 
 	data = (struct cmdq_cb_data *)mssg;
+
 	cmd = container_of(data->pkt, struct mdp_cmdq_cmd, pkt);
+
 	mdp = cmd->mdp;
 	dev = &mdp->pdev->dev;
 
@@ -403,6 +416,7 @@ static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
 		wake_up(&mdp->callback_wq);
 
 		mdp_cmdq_pkt_destroy(&cmd->pkt);
+
 		kfree(cmd->comps);
 		kfree(cmd);
 	}
@@ -466,6 +480,12 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		goto err_cmdq_data;
 	}
 
+	for (i = 0; i < param->config->num_components; i++) {
+		mdp_comp_clock_on(&mdp->pdev->dev, path->comps[i].comp);
+	}
+
+	mtk_mutex_prepare(mdp->mdp_mutex[MDP_PIPE_RDMA0]);
+
 	cmd->event = &mdp->event[0];
 	ret = mdp_path_config(mdp, cmd, path);
 	if (ret) {
@@ -486,10 +506,6 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	cmd->num_comps = param->config->num_components;
 	cmd->mdp_ctx = param->mdp_ctx;
 
-	mtk_mutex_prepare(mdp->mdp_mutex[MDP_PIPE_RDMA0]);
-	for (i = 0; i < param->config->num_components; i++)
-		mdp_comp_clock_on(&mdp->pdev->dev, path->comps[i].comp);
-
 	dma_sync_single_for_device(mdp->cmdq_clt->chan->mbox->dev,
 				   cmd->pkt.pa_base, cmd->pkt.cmd_buf_size,
 				   DMA_TO_DEVICE);
@@ -498,6 +514,7 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		dev_err(dev, "mbox send message fail %d!\n", ret);
 		goto err_clock_off;
 	}
+
 	mbox_client_txdone(mdp->cmdq_clt->chan, 0);
 
 	kfree(path);
