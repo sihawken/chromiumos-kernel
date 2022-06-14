@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "863d28e4_ac73de5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-06-14T16:22:32Z",
+      "side": 1,
+      "message": "Please address seanbot\u0027s comment and restore the change to the rkl_info struct.",
+      "revId": "a7837746b5becb2d38cb1f0dc0752a8929301585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
