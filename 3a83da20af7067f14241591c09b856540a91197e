@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc022aee_1d8c5d70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-06-14T01:13:59Z",
+      "side": 1,
+      "message": "I was hoping I could get rubber-stamper to handle this, but I guess since I first cherry-picked a moment too early, it hates me now...\n\nCan I get a stamp?",
+      "revId": "3a83da20af7067f14241591c09b856540a91197e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
