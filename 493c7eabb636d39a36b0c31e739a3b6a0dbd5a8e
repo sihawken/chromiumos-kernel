@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f987e3ec_3b3290b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-06-14T22:54:17Z",
+      "side": 1,
+      "message": "drivers/iommu/mtk_iommu.c\n\nIncoming patch 1:\n884d0c4ba85c yong.wu@mediatek.com      2022-06-07  iommu/mediatek: Add list_del in mtk_iommu_remove\n\nCreates a conflict because it\u0027s trying to modify mtk_iommu_remove(), but that function was\nremoved by:\n\n3573e61237c1 FROMLIST: iommu/mediatek: Use builtin_platform_driver\n\ndon\u0027t make any changes to our side.\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\ndrivers/nfc/st21nfca/se.c\n\nCaused by 2 of the 3 patches I sent upsteam being backported. only the\ntwo for now is fine, but one of those doesn\u0027t apply cleanly due to existing\npatching we have done. our side is actually more correct than the 2 incoming patches.\n\n\nStarting with the 2nd set of conflicts, stable is just adding in a free, to an otherwise bogus set of checks that are fixed in the yet to arrive 3rd patch. so we definitely do not want to accept this second set at all. The check we were doing on our side is not only doing what stable is attempting to do, it already had the free, and it combined the params tag check that the first hunk was attempting to correct by adding free.\n\nSo keep our side on both conflics.\n\nOnce the 3rd patch arrives all, it\u0027ll all be clean and will match in all kernel versions too.\n\n",
+      "revId": "493c7eabb636d39a36b0c31e739a3b6a0dbd5a8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
