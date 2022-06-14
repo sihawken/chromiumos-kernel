@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a5cc3e_7d627bc4",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1526622
+      },
+      "writtenOn": "2022-06-14T14:21:06Z",
+      "side": 1,
+      "message": "I think we\u0027re ok actually. `vb-\u003eplanes[i].data_offset \u003c\u003d vb-\u003eplanes[i].length` is actually verified here: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.10/drivers/media/common/videobuf2/videobuf2-v4l2.c;l\u003d95",
+      "parentUuid": "a97d0550_a86cf398",
+      "range": {
+        "startLine": 796,
+        "startChar": 6,
+        "endLine": 796,
+        "endChar": 27
+      },
+      "revId": "10144d40ae8c2e21bdedc993d17667527883cc01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0ef7991_ce98f275",
@@ -88,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03bde7b9_005e1b6b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1526622
+      },
+      "writtenOn": "2022-06-14T14:21:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0ef7991_ce98f275",
+      "range": {
+        "startLine": 798,
+        "startChar": 17,
+        "endLine": 798,
+        "endChar": 59
+      },
+      "revId": "10144d40ae8c2e21bdedc993d17667527883cc01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b9a0765_7d1d2d04",
@@ -101,6 +149,30 @@
       "writtenOn": "2022-06-13T20:40:17Z",
       "side": 1,
       "message": "Does this just print an error? I don\u0027t see how the invalid buffer gets rejected.",
+      "range": {
+        "startLine": 798,
+        "startChar": 3,
+        "endLine": 800,
+        "endChar": 26
+      },
+      "revId": "10144d40ae8c2e21bdedc993d17667527883cc01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4fdab9c_a1a183be",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1526622
+      },
+      "writtenOn": "2022-06-14T14:21:06Z",
+      "side": 1,
+      "message": "The encoder has a \"return -EINVAL\" statement right after this line. Looks like someone forgot to include that in the decoder. I\u0027ll add it in this CL.",
+      "parentUuid": "1b9a0765_7d1d2d04",
       "range": {
         "startLine": 798,
         "startChar": 3,
