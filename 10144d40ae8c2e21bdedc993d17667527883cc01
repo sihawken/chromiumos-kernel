@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc2dbb63_957783b7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1273510
+      },
+      "writtenOn": "2022-06-14T21:40:32Z",
+      "side": 1,
+      "message": "\u003e I think we\u0027re ok actually.  vb-\u003eplanes[i].data_offset \u003c\u003d vb-\u003eplanes[i].length  is actually verified here: \u003e https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.10/drivers/media/common/videobuf2/videobuf2-v4l2.c;l\u003d95\n\nI\u0027m having some troubles with this though:\n\n1) It\u0027s not clear that `__verify_length()` is called always before `vb2ops_vdec_buf_prepare()` or `vb2ops_venc_buf_prepare()`. Maybe it is, but I haven\u0027t found all paths.\n\n2) `__verify_length()` has many branches, some checking against the length in a vb2_buffer and others checking against the length in a v4l2_buffer. It\u0027s not clear that the relevant branches are reached before we reach the code in this CL.\n\nIf we\u0027re not very sure, I\u0027d rather be defensive in this case and return -EINVAL if `vb-\u003eplanes[i].data_offset \u003e vb2_plane_size(vb, i)`.",
+      "parentUuid": "584da6fb_46e88403",
+      "range": {
+        "startLine": 796,
+        "startChar": 6,
+        "endLine": 796,
+        "endChar": 27
+      },
+      "revId": "10144d40ae8c2e21bdedc993d17667527883cc01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0ef7991_ce98f275",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 2
