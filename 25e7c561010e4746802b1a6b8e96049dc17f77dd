@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd56ab05_9282d80a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-15T00:08:52Z",
+      "side": 1,
+      "message": "Lots of things not quite right here. Also this should be based atop Matthias\u0027s patch[1] and also sent upstream.\n\nI commented on some of the things that are wrong but there were enough that I didn\u0027t do an exhaustive search.\n\n[1] https://lore.kernel.org/all/20220510104656.1.Id98b473e08c950f9a461826dde187ef7705a928c@changeid/",
+      "revId": "25e7c561010e4746802b1a6b8e96049dc17f77dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93af872c_abc00f49",
+        "filename": "arch/arm64/boot/dts/qcom/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-15T00:08:52Z",
+      "side": 1,
+      "message": "this should be herobrine-herobrine-r1-lte. One of the herobrines is the `baseboard` name and the other the actual board name.",
+      "range": {
+        "startLine": 81,
+        "startChar": 34,
+        "endLine": 81,
+        "endChar": 54
+      },
+      "revId": "25e7c561010e4746802b1a6b8e96049dc17f77dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf6aee19_d68ff722",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-lte-sku.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-15T00:08:52Z",
+      "side": 1,
+      "message": "wrong indentation?",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 5
+      },
+      "revId": "25e7c561010e4746802b1a6b8e96049dc17f77dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7ace4f0_e310829c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-lte-sku.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-15T00:08:52Z",
+      "side": 1,
+      "message": "whitespace damage",
+      "range": {
+        "startLine": 11,
+        "startChar": 40,
+        "endLine": 11,
+        "endChar": 41
+      },
+      "revId": "25e7c561010e4746802b1a6b8e96049dc17f77dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec258296_bf059672",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-lte-sku.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-15T00:08:52Z",
+      "side": 1,
+      "message": "All of this stuff is already in `sc7280-chrome-common.dtsi` so it needs to be removed from there if you\u0027re going to add it here.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 45
+      },
+      "revId": "25e7c561010e4746802b1a6b8e96049dc17f77dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73baa3a7_80da7c6a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-r1-lte.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-15T00:08:52Z",
+      "side": 1,
+      "message": "Trogdor?",
+      "range": {
+        "startLine": 3,
+        "startChar": 10,
+        "endLine": 3,
+        "endChar": 17
+      },
+      "revId": "25e7c561010e4746802b1a6b8e96049dc17f77dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73dc3339_dc204d01",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-r1-lte.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-15T00:08:52Z",
+      "side": 1,
+      "message": "2020?",
+      "range": {
+        "startLine": 5,
+        "startChar": 13,
+        "endLine": 5,
+        "endChar": 17
+      },
+      "revId": "25e7c561010e4746802b1a6b8e96049dc17f77dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a24a6c8_13097a6e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-r1-lte.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-15T00:08:52Z",
+      "side": 1,
+      "message": "tabs, not spaces",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 6
+      },
+      "revId": "25e7c561010e4746802b1a6b8e96049dc17f77dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fe80110_77fcd816",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-r1-lte.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-15T00:08:52Z",
+      "side": 1,
+      "message": "indentation",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 1
+      },
+      "revId": "25e7c561010e4746802b1a6b8e96049dc17f77dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "759120c2_56dc45fe",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-villager-r0-lte.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-15T00:08:52Z",
+      "side": 1,
+      "message": "Not rev0+, right? ...because it doesn\u0027t include rev1.",
+      "range": {
+        "startLine": 12,
+        "startChar": 26,
+        "endLine": 12,
+        "endChar": 33
+      },
+      "revId": "25e7c561010e4746802b1a6b8e96049dc17f77dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f59f1a4_ff757d77",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-villager-r1-lte.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-15T00:08:52Z",
+      "side": 1,
+      "message": "Probably shouldn\u0027t include `rev1` so it can be rev1+",
+      "range": {
+        "startLine": 13,
+        "startChar": 31,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "25e7c561010e4746802b1a6b8e96049dc17f77dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
