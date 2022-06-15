@@ -16,6 +16,23 @@
       "message": "Hi Abhishek, could you review this CL?\n\nI\u0027m not sure whether we can remove the entire function or it is still needed.\nThis also exists upstream and I\u0027m not sure whether the double call to hci_dev_suspend() happens only in our case or also for the linux community as well.",
       "revId": "aa1e665f56d61d890d445fce312ffbb6a1a95eb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c78b0c_3d670d60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-06-15T16:48:04Z",
+      "side": 1,
+      "message": "You should upstream this too. Upstream seems to think drivers are allowed to trigger suspend/resume directly via hci_suspend_dev and hci_resume_dev:\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/commit/?id\u003de1b77d68feea20e59dd9a797e3bc520282cd4b25",
+      "revId": "aa1e665f56d61d890d445fce312ffbb6a1a95eb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
