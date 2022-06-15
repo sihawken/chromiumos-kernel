@@ -161,6 +161,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b96fb589_2e6f7aa1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1526622
+      },
+      "writtenOn": "2022-06-15T20:02:31Z",
+      "side": 1,
+      "message": "Upon further inspection, I actually think Andres is right. __verify_length() doesn\u0027t verify CAPTURE planes. I\u0027ve added the integer underflow check as well.",
+      "parentUuid": "4bfc5fbd_34ef1087",
+      "range": {
+        "startLine": 796,
+        "startChar": 6,
+        "endLine": 796,
+        "endChar": 27
+      },
+      "revId": "10144d40ae8c2e21bdedc993d17667527883cc01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0ef7991_ce98f275",
