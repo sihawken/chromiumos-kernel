@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cfaecdd_1fa29320",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273510
+      },
+      "writtenOn": "2022-06-15T22:30:43Z",
+      "side": 1,
+      "message": "This looks reasonable to me after the last batch of comments is addressed.\n\nThanks Justin!",
+      "revId": "0c8a91fc0688aee5460e69de4ac5adf130c28717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3565462_aed29ec4",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1273510
+      },
+      "writtenOn": "2022-06-15T22:30:43Z",
+      "side": 1,
+      "message": "Question for my understanding: where is this called from? I haven\u0027t been able to find a call site. I just want to make sure the call sites are handling an error returned from here.",
+      "range": {
+        "startLine": 784,
+        "startChar": 4,
+        "endLine": 784,
+        "endChar": 27
+      },
+      "revId": "0c8a91fc0688aee5460e69de4ac5adf130c28717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9412d309_bc5b236d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1273510
+      },
+      "writtenOn": "2022-06-15T22:30:43Z",
+      "side": 1,
+      "message": "The fact that `vb2_plane_size()` has the following:\n\n  if (plane_no \u003c vb-\u003enum_planes)\n    return vb-\u003eplanes[plane_no].length;\n  return 0;\n\nmakes me wonder if it\u0027s legitimate for `i` to be `\u003e\u003d vb-\u003enum_planes` (in the sense that it could happen, not that it\u0027s valid). Should we add something like\n\n  if (i \u003e\u003d vb-\u003enum_planes)\n    return -EINVAL;\n    \nso that `vb-\u003eplanes[i]` doesn\u0027t go out-of-bounds?\n\nSame for encoding.",
+      "range": {
+        "startLine": 796,
+        "startChar": 6,
+        "endLine": 796,
+        "endChar": 32
+      },
+      "revId": "0c8a91fc0688aee5460e69de4ac5adf130c28717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23317cb7_7fa86e93",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1273510
+      },
+      "writtenOn": "2022-06-15T22:30:43Z",
+      "side": 1,
+      "message": "nit: Change these two to %u since they\u0027re both `unsigned int`.",
+      "range": {
+        "startLine": 803,
+        "startChar": 56,
+        "endLine": 803,
+        "endChar": 64
+      },
+      "revId": "0c8a91fc0688aee5460e69de4ac5adf130c28717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f11d87c_228af5ac",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1273510
+      },
+      "writtenOn": "2022-06-15T22:30:43Z",
+      "side": 1,
+      "message": "-",
+      "range": {
+        "startLine": 803,
+        "startChar": 54,
+        "endLine": 803,
+        "endChar": 55
+      },
+      "revId": "0c8a91fc0688aee5460e69de4ac5adf130c28717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59907e39_693c9d9b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1273510
+      },
+      "writtenOn": "2022-06-15T22:30:43Z",
+      "side": 1,
+      "message": "-",
+      "range": {
+        "startLine": 847,
+        "startChar": 54,
+        "endLine": 847,
+        "endChar": 55
+      },
+      "revId": "0c8a91fc0688aee5460e69de4ac5adf130c28717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a81eddd6_37cdd2c0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1273510
+      },
+      "writtenOn": "2022-06-15T22:30:43Z",
+      "side": 1,
+      "message": "%u",
+      "range": {
+        "startLine": 847,
+        "startChar": 56,
+        "endLine": 847,
+        "endChar": 64
+      },
+      "revId": "0c8a91fc0688aee5460e69de4ac5adf130c28717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
