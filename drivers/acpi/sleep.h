@@ -2,6 +2,7 @@
 
 extern void acpi_enable_wakeup_devices(u8 sleep_state);
 extern void acpi_disable_wakeup_devices(u8 sleep_state);
+extern void acpi_mark_gpe_disabling_for_wakeup(u8 sleep_state);
 extern bool acpi_check_wakeup_handlers(void);
 
 extern struct list_head acpi_wakeup_device_list;
@@ -21,6 +22,7 @@ extern int acpi_s2idle_prepare(void);
 extern int acpi_s2idle_prepare_late(void);
 extern bool acpi_s2idle_wake(void);
 extern void acpi_s2idle_restore_early(void);
+extern void acpi_s2idle_restore_early_sleep(void);
 extern void acpi_s2idle_restore(void);
 extern void acpi_s2idle_end(void);
 

@@ -355,6 +355,8 @@ u32 acpi_ev_gpe_detect(struct acpi_gpe_xrupt_info *gpe_xrupt_list)
 	acpi_cpu_flags flags;
 	u32 i;
 	u32 j;
+	u32 status_flag;
+	bool status_pending;
 
 	ACPI_FUNCTION_NAME(ev_gpe_detect);
 
@@ -392,7 +394,8 @@ u32 acpi_ev_gpe_detect(struct acpi_gpe_xrupt_info *gpe_xrupt_list)
 			 * register, we can safely ignore the entire register.
 			 */
 			if (!(gpe_register_info->enable_for_run |
-			      gpe_register_info->enable_for_wake)) {
+			      gpe_register_info->enable_for_wake |
+				  gpe_register_info->disabling_for_wake)) {
 				ACPI_DEBUG_PRINT((ACPI_DB_INTERRUPTS,
 						  "Ignore disabled registers for GPE %02X-%02X: "
 						  "RunEnable=%02X, WakeEnable=%02X\n",
@@ -407,6 +410,8 @@ u32 acpi_ev_gpe_detect(struct acpi_gpe_xrupt_info *gpe_xrupt_list)
 						  enable_for_wake));
 				continue;
 			}
+
+			status_pending = false;
 
 			/* Now look at the individual GPEs in this byte register */
 
@@ -424,8 +429,15 @@ u32 acpi_ev_gpe_detect(struct acpi_gpe_xrupt_info *gpe_xrupt_list)
 				int_status |=
 				    acpi_ev_detect_gpe(gpe_device,
 						       gpe_event_info,
-						       gpe_number);
+						       gpe_number, &status_flag);
+				status_pending |= status_flag;
 				flags = acpi_os_acquire_lock(acpi_gbl_gpe_lock);
+			}
+
+			if (gpe_register_info->disabling_for_wake && !status_pending) {
+				acpi_set_gpe_wake_mask(gpe_device, gpe_number,
+						ACPI_GPE_DISABLE);
+				gpe_register_info->disabling_for_wake = false;
 			}
 		}
 
@@ -624,7 +636,8 @@ acpi_status acpi_ev_finish_gpe(struct acpi_gpe_event_info *gpe_event_info)
 
 u32
 acpi_ev_detect_gpe(struct acpi_namespace_node *gpe_device,
-		   struct acpi_gpe_event_info *gpe_event_info, u32 gpe_number)
+		   struct acpi_gpe_event_info *gpe_event_info, u32 gpe_number,
+		   u32 *status_flag)
 {
 	u32 int_status = ACPI_INTERRUPT_NOT_HANDLED;
 	u8 enabled_status_byte;
@@ -679,6 +692,8 @@ acpi_ev_detect_gpe(struct acpi_namespace_node *gpe_device,
 			  gpe_register_info->enable_for_run,
 			  gpe_register_info->enable_for_wake));
 
+	if (status_flag)
+		*status_flag = status_reg & register_bit;
 	enabled_status_byte = (u8)(status_reg & enable_reg);
 	if (!(enabled_status_byte & register_bit)) {
 		goto error_exit;

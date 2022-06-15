@@ -117,7 +117,7 @@ acpi_status acpi_enable_gpe(acpi_handle gpe_device, u32 gpe_number)
 				acpi_os_release_lock(acpi_gbl_gpe_lock, flags);
 				(void)acpi_ev_detect_gpe(gpe_device,
 							 gpe_event_info,
-							 gpe_number);
+							 gpe_number, NULL);
 				flags = acpi_os_acquire_lock(acpi_gbl_gpe_lock);
 			}
 		} else {
@@ -553,6 +553,36 @@ unlock_and_exit:
 
 ACPI_EXPORT_SYMBOL(acpi_set_gpe_wake_mask)
 
+acpi_status
+acpi_mark_gpe_disabling_wake(acpi_handle gpe_device, u32 gpe_number)
+{
+	acpi_status status = AE_NOT_FOUND;
+	struct acpi_gpe_event_info *gpe_event_info;
+	struct acpi_gpe_register_info *gpe_register_info;
+	acpi_cpu_flags flags;
+
+	flags = acpi_os_acquire_lock(acpi_gbl_gpe_lock);
+
+	/*
+	 * Ensure that we have a valid GPE number and that this GPE is in
+	 * fact a wake GPE
+	 */
+	gpe_event_info = acpi_ev_get_gpe_event_info(gpe_device, gpe_number);
+	if (gpe_event_info && gpe_event_info->flags & ACPI_GPE_CAN_WAKE) {
+		if (gpe_event_info->flags & ACPI_GPE_CAN_WAKE) {
+			gpe_register_info = gpe_event_info->register_info;
+			if (gpe_register_info) {
+				gpe_register_info->disabling_for_wake = true;
+				status = AE_OK;
+			}
+		}
+	}
+	acpi_os_release_lock(acpi_gbl_gpe_lock, flags);
+	return_ACPI_STATUS(status);
+}
+
+ACPI_EXPORT_SYMBOL(acpi_mark_gpe_disabling_wake);
+
 /*******************************************************************************
  *
  * FUNCTION:    acpi_clear_gpe
@@ -654,7 +684,7 @@ u32 acpi_dispatch_gpe(acpi_handle gpe_device, u32 gpe_number)
 {
 	ACPI_FUNCTION_TRACE(acpi_dispatch_gpe);
 
-	return acpi_ev_detect_gpe(gpe_device, NULL, gpe_number);
+	return acpi_ev_detect_gpe(gpe_device, NULL, gpe_number, NULL);
 }
 
 ACPI_EXPORT_SYMBOL(acpi_dispatch_gpe)

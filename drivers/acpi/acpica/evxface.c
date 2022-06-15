@@ -978,7 +978,7 @@ acpi_remove_gpe_handler(acpi_handle gpe_device,
 
 			acpi_os_release_lock(acpi_gbl_gpe_lock, flags);
 			(void)acpi_ev_detect_gpe(gpe_device, gpe_event_info,
-						 gpe_number);
+						 gpe_number, NULL);
 			flags = acpi_os_acquire_lock(acpi_gbl_gpe_lock);
 		}
 	}

@@ -790,6 +790,11 @@ bool acpi_s2idle_wake(void)
 	return false;
 }
 
+void acpi_s2idle_restore_early_sleep(void)
+{
+	acpi_mark_gpe_disabling_for_wakeup(ACPI_STATE_S0);
+}
+
 void acpi_s2idle_restore(void)
 {
 	/*
@@ -821,6 +826,7 @@ static const struct platform_s2idle_ops acpi_s2idle_ops = {
 	.begin = acpi_s2idle_begin,
 	.prepare = acpi_s2idle_prepare,
 	.wake = acpi_s2idle_wake,
+	.restore_early = acpi_s2idle_restore_early_sleep,
 	.restore = acpi_s2idle_restore,
 	.end = acpi_s2idle_end,
 };

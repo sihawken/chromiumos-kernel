@@ -72,11 +72,25 @@ void acpi_disable_wakeup_devices(u8 sleep_state)
 			 || dev->wakeup.prepare_count))
 			continue;
 
-		acpi_set_gpe_wake_mask(dev->wakeup.gpe_device, dev->wakeup.gpe_number,
-				ACPI_GPE_DISABLE);
-
 		if (device_may_wakeup(&dev->dev))
 			acpi_disable_wakeup_device_power(dev);
+	}
+}
+
+void acpi_mark_gpe_disabling_for_wakeup(u8 sleep_state)
+{
+	struct acpi_device *dev, *tmp;
+
+	list_for_each_entry_safe(dev, tmp, &acpi_wakeup_device_list,
+				 wakeup_list) {
+		if (!dev->wakeup.flags.valid
+		    || sleep_state > (u32) dev->wakeup.sleep_state
+		    || !(device_may_wakeup(&dev->dev)
+			 || dev->wakeup.prepare_count))
+			continue;
+
+		acpi_mark_gpe_disabling_wake(dev->wakeup.gpe_device,
+				dev->wakeup.gpe_number);
 	}
 }
 
