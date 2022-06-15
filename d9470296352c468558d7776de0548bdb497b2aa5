@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3c48204_6a483f2f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-chrome-common.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-15T15:11:57Z",
+      "side": 1,
+      "message": "This whole thing needs to be moved over to `sc7280-herobrine-lte-sku.dtsi`, right?\n\n...you also need to make sure that you include `sc7280-herobrine-lte-sku.dtsi` from places like sc7280-idp.dtsi and `sc7280-herobrine-crd.dts`",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 2
+      },
+      "revId": "d9470296352c468558d7776de0548bdb497b2aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "761c86e9_a507a5df",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-herobrine-r1-lte.dts",
         "patchSetId": 8
@@ -14,6 +37,52 @@
       "writtenOn": "2022-06-15T10:15:05Z",
       "side": 1,
       "message": "Hi Jimmy, this file should be based on sc7280-herobrine-herobrine-r1.dts. There should not be \"Villager\" here.",
+      "revId": "d9470296352c468558d7776de0548bdb497b2aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1b3464_1acb4802",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-herobrine-r1-lte.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-15T15:11:57Z",
+      "side": 1,
+      "message": "Villager?",
+      "range": {
+        "startLine": 12,
+        "startChar": 22,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "d9470296352c468558d7776de0548bdb497b2aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e37a31f_98c33b44",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-herobrine-r1-lte.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-15T15:11:57Z",
+      "side": 1,
+      "message": "villager?",
+      "range": {
+        "startLine": 13,
+        "startChar": 27,
+        "endLine": 13,
+        "endChar": 35
+      },
       "revId": "d9470296352c468558d7776de0548bdb497b2aa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
