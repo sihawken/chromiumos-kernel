@@ -137,6 +137,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bfc5fbd_34ef1087",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1526622
+      },
+      "writtenOn": "2022-06-15T15:02:07Z",
+      "side": 1,
+      "message": "__verify_length() is used for pretty much all v4l2 drivers afaik, so if there\u0027s a problem with it, we have a bunch bigger issue than just this MTK vcodec driver.\n\nIs there a specific code path that you\u0027re worried about?",
+      "parentUuid": "fc2dbb63_957783b7",
+      "range": {
+        "startLine": 796,
+        "startChar": 6,
+        "endLine": 796,
+        "endChar": 27
+      },
+      "revId": "10144d40ae8c2e21bdedc993d17667527883cc01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0ef7991_ce98f275",
