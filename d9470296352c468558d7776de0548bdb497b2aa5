@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "761c86e9_a507a5df",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-herobrine-r1-lte.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1523594
+      },
+      "writtenOn": "2022-06-15T10:15:05Z",
+      "side": 1,
+      "message": "Hi Jimmy, this file should be based on sc7280-herobrine-herobrine-r1.dts. There should not be \"Villager\" here.",
+      "revId": "d9470296352c468558d7776de0548bdb497b2aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
