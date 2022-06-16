@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51e722be_ddbac8ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-06-16T13:19:01Z",
+      "side": 1,
+      "message": "Conflicts: arch/x86/kernel/cpu/bugs.c\n\n3bbbad8a22a9f \u0027x86/speculation/mmio: Add sysfs reporting for Processor MMIO Stale\u0027 in stable release conflicts with\n2f9d222bfc2fb \u0027FROMLIST: sched: Add a coresched command line option\u0027 in cros branch.\nResolution: They are unrelated, keep both.\n",
+      "revId": "d4f163e487c33608447f00eb85540188ec48af81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
