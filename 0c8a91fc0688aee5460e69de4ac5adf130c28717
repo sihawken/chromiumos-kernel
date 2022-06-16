@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90408bf3_f609fcb4",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1526622
+      },
+      "writtenOn": "2022-06-16T15:25:20Z",
+      "side": 1,
+      "message": "This was extremely tough to follow, but I believe the call chain more or less starts here: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/upstream/drivers/media/common/videobuf2/videobuf2-core.c;l\u003d1676\n\nvb2_core_qbuf() -\u003e __buf_prepare() -\u003e [__prepare_mmap() or __prepare_userptr() or __prepare_dmabuf()] -\u003e call_vb_qop(vb, buf_prepare, vb) -\u003e vb2ops_vdec_buf_prepare()",
+      "parentUuid": "b3565462_aed29ec4",
+      "range": {
+        "startLine": 784,
+        "startChar": 4,
+        "endLine": 784,
+        "endChar": 27
+      },
+      "revId": "0c8a91fc0688aee5460e69de4ac5adf130c28717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9412d309_bc5b236d",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-15T22:30:43Z",
       "side": 1,
       "message": "The fact that `vb2_plane_size()` has the following:\n\n  if (plane_no \u003c vb-\u003enum_planes)\n    return vb-\u003eplanes[plane_no].length;\n  return 0;\n\nmakes me wonder if it\u0027s legitimate for `i` to be `\u003e\u003d vb-\u003enum_planes` (in the sense that it could happen, not that it\u0027s valid). Should we add something like\n\n  if (i \u003e\u003d vb-\u003enum_planes)\n    return -EINVAL;\n    \nso that `vb-\u003eplanes[i]` doesn\u0027t go out-of-bounds?\n\nSame for encoding.",
+      "range": {
+        "startLine": 796,
+        "startChar": 6,
+        "endLine": 796,
+        "endChar": 32
+      },
+      "revId": "0c8a91fc0688aee5460e69de4ac5adf130c28717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bfd9e93_b476ca79",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1526622
+      },
+      "writtenOn": "2022-06-16T15:25:20Z",
+      "side": 1,
+      "message": "I think it might be up to the caller to do that validation.\n\n+nicolas.dufresne@ was mentioning that this type of defensive coding isn\u0027t considered good practice in Linux, but I don\u0027t know enough about the style guides to have an opinion on adding that check.",
+      "parentUuid": "9412d309_bc5b236d",
       "range": {
         "startLine": 796,
         "startChar": 6,
@@ -110,6 +158,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c03a62_04528e43",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1526622
+      },
+      "writtenOn": "2022-06-16T15:25:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23317cb7_7fa86e93",
+      "range": {
+        "startLine": 803,
+        "startChar": 56,
+        "endLine": 803,
+        "endChar": 64
+      },
+      "revId": "0c8a91fc0688aee5460e69de4ac5adf130c28717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad29da0a_4d05bc15",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1526622
+      },
+      "writtenOn": "2022-06-16T15:25:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f11d87c_228af5ac",
+      "range": {
+        "startLine": 803,
+        "startChar": 54,
+        "endLine": 803,
+        "endChar": 55
+      },
+      "revId": "0c8a91fc0688aee5460e69de4ac5adf130c28717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59907e39_693c9d9b",
@@ -151,6 +247,54 @@
         "startChar": 56,
         "endLine": 847,
         "endChar": 64
+      },
+      "revId": "0c8a91fc0688aee5460e69de4ac5adf130c28717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ddbcebc_389010a8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1526622
+      },
+      "writtenOn": "2022-06-16T15:25:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a81eddd6_37cdd2c0",
+      "range": {
+        "startLine": 847,
+        "startChar": 56,
+        "endLine": 847,
+        "endChar": 64
+      },
+      "revId": "0c8a91fc0688aee5460e69de4ac5adf130c28717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b58ac115_739bebfd",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1526622
+      },
+      "writtenOn": "2022-06-16T15:25:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59907e39_693c9d9b",
+      "range": {
+        "startLine": 847,
+        "startChar": 54,
+        "endLine": 847,
+        "endChar": 55
       },
       "revId": "0c8a91fc0688aee5460e69de4ac5adf130c28717",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
