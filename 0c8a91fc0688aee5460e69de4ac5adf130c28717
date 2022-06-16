@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3021453e_97c0b40a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1273510
+      },
+      "writtenOn": "2022-06-16T15:54:30Z",
+      "side": 1,
+      "message": "Normally, I\u0027d agree with you, but the fact that `vb2_plane_size()` is already doing an analogous check makes me wonder. Maybe that check was too defensive in the first place?",
+      "parentUuid": "9bfd9e93_b476ca79",
+      "range": {
+        "startLine": 796,
+        "startChar": 6,
+        "endLine": 796,
+        "endChar": 32
+      },
+      "revId": "0c8a91fc0688aee5460e69de4ac5adf130c28717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23317cb7_7fa86e93",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 6
