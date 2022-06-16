@@ -136,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80d65650_a488c4e0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1526622
+      },
+      "writtenOn": "2022-06-16T15:59:53Z",
+      "side": 1,
+      "message": "I think it might have been too defensive. I did a little more poking and found this check here: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/upstream/drivers/media/common/videobuf2/videobuf2-v4l2.c;l\u003d392\n\nIt seems this gets called directly from vb2_qbuf().",
+      "parentUuid": "3021453e_97c0b40a",
+      "range": {
+        "startLine": 796,
+        "startChar": 6,
+        "endLine": 796,
+        "endChar": 32
+      },
+      "revId": "0c8a91fc0688aee5460e69de4ac5adf130c28717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23317cb7_7fa86e93",
