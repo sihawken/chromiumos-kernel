@@ -124,6 +124,9 @@ static int op_jenc_vb2_buf_prepare(struct vb2_buffer *vb)
 	pix_mp = &bufq->vf.fmt.pix_mp;
 
 	for (i = 0; i < pix_mp->num_planes; i++) {
+		if (vb_plane_size(vb, i) - vb->planes[i].data_offset
+		    < (pix_mp.width * pix_mp.height))
+		    return -EINVAL;
 		rc = jenc_hal_dma_buffer_acquire(jctx, vb, i);
 		if (rc)
 			break;
