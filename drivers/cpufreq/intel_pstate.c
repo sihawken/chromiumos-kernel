@@ -25,6 +25,7 @@
 #include <linux/acpi.h>
 #include <linux/vmalloc.h>
 #include <linux/pm_qos.h>
+#include <linux/manatee.h>
 #include <trace/events/power.h>
 
 #include <asm/div64.h>
@@ -2596,6 +2597,14 @@ static int __intel_pstate_cpu_init(struct cpufreq_policy *policy)
 	intel_pstate_init_acpi_perf_limits(policy);
 
 	policy->fast_switch_possible = true;
+
+	/*
+	 * Loading intel_pstate on ManaTEE hypervisor to enable ITMT, but won't
+	 * actually be doing CPU freq scaling
+	 */
+	if (manatee_hyp_domain())
+		kfree(cpu);
+		return -EOPNOTSUPP;
 
 	return 0;
 }
