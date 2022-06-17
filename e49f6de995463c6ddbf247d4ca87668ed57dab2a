@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c507fcc6_89a96eb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2022-06-17T19:34:36Z",
+      "side": 1,
+      "message": "On next update, please tag all the vfio-pci suspend/resume/pm related stuff with \nBUG\u003db:236404010",
+      "revId": "e49f6de995463c6ddbf247d4ca87668ed57dab2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
