@@ -210,6 +210,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6606016e_6613cce4",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1547107
+      },
+      "writtenOn": "2022-06-17T12:57:25Z",
+      "side": 1,
+      "message": "The existing validation is not sufficient if you produce fixed size raw images. What the OUTPUT queue validation does is limtied to checking that bytesused \u003c\u003d length \u0026\u0026 bytesused - data_offset \u003e 0. For raw picture data, we need the remaining of bytesused - data_offset to be the size of the plane, as this is the size the HW will be writing.\n\ndata_offset have always been designed to be used with variable length data, in which case its always up to the driver to check. Note, we started a private discussion with Hans for further direction on how to fix the core. But this will have implication on our hacks to actually use that from CAPTURE queues.",
+      "parentUuid": "487a59bd_81124c74",
+      "range": {
+        "startLine": 796,
+        "startChar": 6,
+        "endLine": 796,
+        "endChar": 32
+      },
+      "revId": "0c8a91fc0688aee5460e69de4ac5adf130c28717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23317cb7_7fa86e93",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 6
