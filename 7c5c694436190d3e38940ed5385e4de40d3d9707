@@ -16,6 +16,24 @@
       "message": "This one seems was merged into gerrit already, see ,\n\ncommit 11d174216dd904c84f23c3da95842f2fe2acfa97\nAuthor:     Linux Patches Robot \u003clinux-patches-robot@chromeos-missing-patches.google.com.iam.gserviceaccount.com\u003e\nAuthorDate: Wed Jun 1 01:28:09 2022 +0000\nCommit:     Chromeos LUCI \u003cchromeos-scoped@luci-project-accounts.iam.gserviceaccount.com\u003e\nCommitDate: Thu Jun 2 00:10:06 2022 +0000\n\n    UPSTREAM: rtw89: ser: fix unannotated fall-through\n    \n    add `break` to fix warning of unannotated fall-through between switch\n    labels.\n",
       "revId": "7c5c694436190d3e38940ed5385e4de40d3d9707",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75db1163_531ff548",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2022-06-17T00:11:00Z",
+      "side": 1,
+      "message": "Good call. Realtek, can we remove this one?",
+      "parentUuid": "26307f2b_c9c7affb",
+      "revId": "7c5c694436190d3e38940ed5385e4de40d3d9707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
