@@ -16,6 +16,75 @@
       "message": "Jinjian have update the code, please review.",
       "revId": "d9d95fc57feb12d0a609ab9b1774d4ea2a1a53f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7413a9c3_97311a31",
+        "filename": "drivers/net/wwan/fibocom_wwan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-17T13:57:17Z",
+      "side": 1,
+      "message": "please at least compile the driver to make sure it worked. The naming convention of variable won\u0027t use Uppercase for the first letter.",
+      "range": {
+        "startLine": 87,
+        "startChar": 45,
+        "endLine": 87,
+        "endChar": 58
+      },
+      "revId": "d9d95fc57feb12d0a609ab9b1774d4ea2a1a53f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a000db3_468b568f",
+        "filename": "drivers/net/wwan/fibocom_wwan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-17T13:57:17Z",
+      "side": 1,
+      "message": "wwan-fm101",
+      "range": {
+        "startLine": 103,
+        "startChar": 29,
+        "endLine": 103,
+        "endChar": 39
+      },
+      "revId": "d9d95fc57feb12d0a609ab9b1774d4ea2a1a53f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "674cd200_fc0aa257",
+        "filename": "drivers/net/wwan/fibocom_wwan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-17T13:57:17Z",
+      "side": 1,
+      "message": "you can use static const struct dev_pm_ops to define suspend/resume functions.\n\nPlease refer to other drivers for the usage if it\u0027s not clear.",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 37
+      },
+      "revId": "d9d95fc57feb12d0a609ab9b1774d4ea2a1a53f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
