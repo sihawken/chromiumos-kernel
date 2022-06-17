@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ca15de3_b19d200e",
+        "filename": "arch/arm64/boot/dts/qcom/Makefile",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-17T16:49:29Z",
+      "side": 1,
+      "message": "Sort this next to herobrine-r1",
+      "range": {
+        "startLine": 81,
+        "startChar": 34,
+        "endLine": 81,
+        "endChar": 64
+      },
+      "revId": "c8d8250adb68ec2112b8ec66ee3d86b75e6da7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf8e8fb5_64b9a260",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-herobrine-r1-lte.dts",
         "patchSetId": 9
