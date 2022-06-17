@@ -16,6 +16,23 @@
       "message": "Hi Abhishek, could you please confirm if this is still needed for 5.15.",
       "revId": "257145ff7a8fdbc762878ea99b575a1101e99b0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7692e46e_c8d673a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-06-17T18:37:38Z",
+      "side": 1,
+      "message": "No, you can drop this. We\u0027re landing the new HFP apis and this will get reverted from the other kernels too.",
+      "revId": "257145ff7a8fdbc762878ea99b575a1101e99b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
