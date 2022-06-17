@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00956dcf_deb3eb41",
+        "filename": "arch/arm64/boot/dts/qcom/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1541987
+      },
+      "writtenOn": "2022-06-17T07:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93af872c_abc00f49",
+      "range": {
+        "startLine": 81,
+        "startChar": 34,
+        "endLine": 81,
+        "endChar": 54
+      },
+      "revId": "25e7c561010e4746802b1a6b8e96049dc17f77dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf6aee19_d68ff722",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-15T00:08:52Z",
       "side": 1,
       "message": "wrong indentation?",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 5
+      },
+      "revId": "25e7c561010e4746802b1a6b8e96049dc17f77dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aaa6e48_0a9fe67e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-lte-sku.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1541987
+      },
+      "writtenOn": "2022-06-17T07:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf6aee19_d68ff722",
       "range": {
         "startLine": 2,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3236359c_e378509c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-lte-sku.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1541987
+      },
+      "writtenOn": "2022-06-17T07:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7ace4f0_e310829c",
+      "range": {
+        "startLine": 11,
+        "startChar": 40,
+        "endLine": 11,
+        "endChar": 41
+      },
+      "revId": "25e7c561010e4746802b1a6b8e96049dc17f77dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec258296_bf059672",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-06-15T00:08:52Z",
       "side": 1,
       "message": "All of this stuff is already in `sc7280-chrome-common.dtsi` so it needs to be removed from there if you\u0027re going to add it here.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 45
+      },
+      "revId": "25e7c561010e4746802b1a6b8e96049dc17f77dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32f80b66_ba08d65a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-lte-sku.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1541987
+      },
+      "writtenOn": "2022-06-17T07:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec258296_bf059672",
       "range": {
         "startLine": 10,
         "startChar": 0,
@@ -225,6 +321,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47591f6_a12afb8f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-villager-r0-lte.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1541987
+      },
+      "writtenOn": "2022-06-17T07:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "759120c2_56dc45fe",
+      "range": {
+        "startLine": 12,
+        "startChar": 26,
+        "endLine": 12,
+        "endChar": 33
+      },
+      "revId": "25e7c561010e4746802b1a6b8e96049dc17f77dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f59f1a4_ff757d77",
@@ -238,6 +358,30 @@
       "writtenOn": "2022-06-15T00:08:52Z",
       "side": 1,
       "message": "Probably shouldn\u0027t include `rev1` so it can be rev1+",
+      "range": {
+        "startLine": 13,
+        "startChar": 31,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "25e7c561010e4746802b1a6b8e96049dc17f77dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac6d904_2dc3709f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-villager-r1-lte.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1541987
+      },
+      "writtenOn": "2022-06-17T07:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f59f1a4_ff757d77",
       "range": {
         "startLine": 13,
         "startChar": 31,

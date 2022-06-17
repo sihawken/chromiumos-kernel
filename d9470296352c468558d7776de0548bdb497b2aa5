@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82009a56_dcf59e5f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-chrome-common.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1541987
+      },
+      "writtenOn": "2022-06-17T07:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3c48204_6a483f2f",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 2
+      },
+      "revId": "d9470296352c468558d7776de0548bdb497b2aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "761c86e9_a507a5df",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-06-15T10:15:05Z",
       "side": 1,
       "message": "Hi Jimmy, this file should be based on sc7280-herobrine-herobrine-r1.dts. There should not be \"Villager\" here.",
+      "revId": "d9470296352c468558d7776de0548bdb497b2aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a4776fc_6df2d86b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-herobrine-r1-lte.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1541987
+      },
+      "writtenOn": "2022-06-17T07:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "761c86e9_a507a5df",
       "revId": "d9470296352c468558d7776de0548bdb497b2aa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde42d63_dff7649c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-herobrine-r1-lte.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1541987
+      },
+      "writtenOn": "2022-06-17T07:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a1b3464_1acb4802",
+      "range": {
+        "startLine": 12,
+        "startChar": 22,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "d9470296352c468558d7776de0548bdb497b2aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e37a31f_98c33b44",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-06-15T15:11:57Z",
       "side": 1,
       "message": "villager?",
+      "range": {
+        "startLine": 13,
+        "startChar": 27,
+        "endLine": 13,
+        "endChar": 35
+      },
+      "revId": "d9470296352c468558d7776de0548bdb497b2aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f6dd4b7_0e9a8ab3",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-herobrine-r1-lte.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1541987
+      },
+      "writtenOn": "2022-06-17T07:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e37a31f_98c33b44",
       "range": {
         "startLine": 13,
         "startChar": 27,
