@@ -22,6 +22,30 @@
       },
       "revId": "993dbbfc7eee46635d6a687c336a1ca0cdc0e46b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77f67c0b_71b39b7a",
+        "filename": "sound/soc/intel/avs/pcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-06-20T14:50:18Z",
+      "side": 1,
+      "message": "This mem is allocated via devm_xxx() so it\u0027s freed when relevant device is being removed. component-\u003edev is an instance of struct platform_device. All such devices are created during bus (HDAudio bus) device probe. It then invokes functions found in board_selection.c to populate its children - the very platform_device instances I just mentioned.\n\nWhen given machine board driver is being unloaded e.g.: avs_rt274, or when entire bus driver is being unloaded the memory assigned via devm_xxx() is freed.",
+      "parentUuid": "50013a31_82276a4c",
+      "range": {
+        "startLine": 1103,
+        "startChar": 1,
+        "endLine": 1103,
+        "endChar": 5
+      },
+      "revId": "993dbbfc7eee46635d6a687c336a1ca0cdc0e46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
