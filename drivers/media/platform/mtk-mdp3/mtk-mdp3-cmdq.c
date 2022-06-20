@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2022 MediaTek Inc.
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
@@ -35,7 +35,7 @@ struct mdp_path_subfrm {
 	u32	num_sofs;
 };
 
-static bool is_output_disable(const struct img_compparam *param, u32 count)
+static bool is_output_disabled(const struct img_compparam *param, u32 count)
 {
 	return (count < param->num_subfrms) ?
 		(param->frame.output_disable ||
@@ -81,7 +81,7 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 	/* Set mutex mod */
 	for (index = 0; index < config->num_components; index++) {
 		ctx = &path->comps[index];
-		if (is_output_disable(ctx->param, count))
+		if (is_output_disabled(ctx->param, count))
 			continue;
 		id = ctx->comp->id;
 		mtk_mutex_write_mod(mutex[mutex_id],
@@ -91,7 +91,7 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 	/* Set SOF */
 	for (index = 0; index < config->num_components; index++) {
 		ctx = &path->comps[index];
-		if (is_output_disable(ctx->param, count))
+		if (is_output_disabled(ctx->param, count))
 			continue;
 		id = ctx->comp->id;
 		switch (id) {
@@ -197,7 +197,7 @@ static int mdp_path_ctx_init(struct mdp_dev *mdp, struct mdp_path *path)
 		return -EINVAL;
 
 	for (index = 0; index < config->num_components; index++) {
-		ret = mdp_comp_ctx_init(mdp, &path->comps[index],
+		ret = mdp_comp_ctx_config(mdp, &path->comps[index],
 					&config->components[index],
 					path->param);
 		if (ret)
@@ -230,7 +230,7 @@ static int mdp_path_config_subfrm(struct mdp_cmdq_cmd *cmd,
 	/* Config sub-frame information */
 	for (index = (config->num_components - 1); index >= 0; index--) {
 		ctx = &path->comps[index];
-		if (is_output_disable(ctx->param, count))
+		if (is_output_disabled(ctx->param, count))
 			continue;
 		ret = call_op(ctx, config_subfrm, cmd, count);
 		if (ret)
@@ -243,7 +243,7 @@ static int mdp_path_config_subfrm(struct mdp_cmdq_cmd *cmd,
 	/* Wait components done */
 	for (index = 0; index < config->num_components; index++) {
 		ctx = &path->comps[index];
-		if (is_output_disable(ctx->param, count))
+		if (is_output_disabled(ctx->param, count))
 			continue;
 		ret = call_op(ctx, wait_comp_event, cmd);
 		if (ret)
@@ -343,6 +343,7 @@ static void mdp_cmdq_pkt_destroy(struct cmdq_pkt *pkt)
 	dma_unmap_single(client->chan->mbox->dev, pkt->pa_base, pkt->buf_size,
 			 DMA_TO_DEVICE);
 	kfree(pkt->va_base);
+	pkt->va_base = NULL;
 }
 
 static void mdp_auto_release_work(struct work_struct *work)
@@ -362,7 +363,9 @@ static void mdp_auto_release_work(struct work_struct *work)
 
 	mdp_cmdq_pkt_destroy(&cmd->pkt);
 	kfree(cmd->comps);
+	cmd->comps = NULL;
 	kfree(cmd);
+	cmd = NULL;
 }
 
 static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
@@ -414,7 +417,9 @@ static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
 
 		mdp_cmdq_pkt_destroy(&cmd->pkt);
 		kfree(cmd->comps);
+		cmd->comps = NULL;
 		kfree(cmd);
+		cmd = NULL;
 	}
 }
 
@@ -497,8 +502,11 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	cmd->mdp_ctx = param->mdp_ctx;
 
 	mtk_mutex_prepare(mdp->mdp_mutex[MDP_PIPE_RDMA0]);
-	for (i = 0; i < param->config->num_components; i++)
-		mdp_comp_clock_on(&mdp->pdev->dev, path->comps[i].comp);
+	ret = mdp_comp_clocks_on(&mdp->pdev->dev, cmd->comps, cmd->num_comps);
+	if (ret) {
+		dev_err(dev, "comp %d failed to enable clock!\n", ret);
+		goto err_clock_off;
+	}
 
 	dma_sync_single_for_device(mdp->cmdq_clt->chan->mbox->dev,
 				   cmd->pkt.pa_base, cmd->pkt.cmd_buf_size,

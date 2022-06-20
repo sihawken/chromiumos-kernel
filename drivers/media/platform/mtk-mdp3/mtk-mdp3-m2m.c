@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2022 MediaTek Inc.
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
@@ -90,9 +90,6 @@ static void mdp_m2m_device_run(void *priv)
 	frame = ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
 	dst_vb = v4l2_m2m_next_dst_buf(ctx->m2m_ctx);
 	mdp_set_dst_config(&param.outputs[0], frame, &dst_vb->vb2_buf);
-
-	param.timestamp.tv_sec = (u32)(src_vb->vb2_buf.timestamp >> 32);
-	param.timestamp.tv_usec = (u32)(src_vb->vb2_buf.timestamp & 0xFFFFFFFF);
 
 	ret = mdp_vpu_process(&ctx->vpu, &param);
 	if (ret) {

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2022 MediaTek Inc.
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
@@ -164,6 +164,7 @@ void mdp_vpu_put_locked(struct mdp_dev *mdp)
 void mdp_video_device_release(struct video_device *vdev)
 {
 	struct mdp_dev *mdp = (struct mdp_dev *)video_get_drvdata(vdev);
+	int i;
 
 	scp_put(mdp->scp);
 
@@ -173,7 +174,10 @@ void mdp_video_device_release(struct video_device *vdev)
 	pm_runtime_disable(&mdp->pdev->dev);
 
 	vb2_dma_contig_clear_max_seg_size(&mdp->pdev->dev);
-	mdp_component_deinit(mdp);
+
+	mdp_comp_destroy(mdp);
+	for (i = 0; i < MDP_PIPE_MAX; i++)
+		mtk_mutex_put(mdp->mdp_mutex[i]);
 
 #ifdef MDP_DEBUG
 	mdp_debug_deinit();
@@ -246,9 +250,9 @@ static int mdp_probe(struct platform_device *pdev)
 	}
 	of_node_put(mdp_node);
 
-	ret = mdp_component_init(mdp);
+	ret = mdp_comp_config(mdp);
 	if (ret) {
-		dev_err(dev, "Failed to initialize mdp components\n");
+		dev_err(dev, "Failed to config mdp components\n");
 		goto err_return;
 	}
 
@@ -322,8 +326,10 @@ err_destroy_clock_wq:
 err_destroy_job_wq:
 	destroy_workqueue(mdp->job_wq);
 err_deinit_comp:
-	mdp_component_deinit(mdp);
+	mdp_comp_destroy(mdp);
 err_return:
+	for (i = 0; i < MDP_PIPE_MAX; i++)
+		mtk_mutex_put(mdp->mdp_mutex[i]);
 	kfree(mdp);
 	dev_dbg(dev, "Errno %d\n", ret);
 	return ret;

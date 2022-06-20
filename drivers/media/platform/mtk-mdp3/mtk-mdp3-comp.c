@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2022 MediaTek Inc.
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
@@ -660,27 +660,33 @@ static int mdp_comp_get_id(enum mdp_comp_type type, int alias_id)
 	return -ENODEV;
 }
 
-void mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp)
+int mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp)
 {
-	int i, err;
+	int i, ret;
 
 	if (comp->comp_dev) {
-		err = pm_runtime_get_sync(comp->comp_dev);
-		if (err < 0)
+		ret = pm_runtime_get_sync(comp->comp_dev);
+		if (ret < 0) {
 			dev_err(dev,
 				"Failed to get power, err %d. type:%d id:%d\n",
-				err, comp->type, comp->id);
+				ret, comp->type, comp->id);
+			return ret;
+		}
 	}
 
 	for (i = 0; i < ARRAY_SIZE(comp->clks); i++) {
 		if (IS_ERR_OR_NULL(comp->clks[i]))
 			continue;
-		err = clk_prepare_enable(comp->clks[i]);
-		if (err)
+		ret = clk_prepare_enable(comp->clks[i]);
+		if (ret) {
 			dev_err(dev,
 				"Failed to enable clk %d. type:%d id:%d\n",
 				i, comp->type, comp->id);
+			return ret;
+		}
 	}
+
+	return 0;
 }
 
 void mdp_comp_clock_off(struct device *dev, struct mdp_comp *comp)
@@ -697,12 +703,15 @@ void mdp_comp_clock_off(struct device *dev, struct mdp_comp *comp)
 		pm_runtime_put(comp->comp_dev);
 }
 
-void mdp_comp_clocks_on(struct device *dev, struct mdp_comp *comps, int num)
+int mdp_comp_clocks_on(struct device *dev, struct mdp_comp *comps, int num)
 {
 	int i;
 
 	for (i = 0; i < num; i++)
-		mdp_comp_clock_on(dev, &comps[i]);
+		if (mdp_comp_clock_on(dev, &comps[i]) != 0)
+			return ++i;
+
+	return 0;
 }
 
 void mdp_comp_clocks_off(struct device *dev, struct mdp_comp *comps, int num)
@@ -795,6 +804,15 @@ static int mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
 	return 0;
 }
 
+static void mdp_comp_deinit(struct mdp_comp *comp)
+{
+	if (!comp)
+		return;
+
+	if (comp->regs)
+		iounmap(comp->regs);
+}
+
 static struct mdp_comp *mdp_comp_create(struct mdp_dev *mdp,
 					struct device_node *node,
 					enum mtk_mdp_comp_id id)
@@ -824,7 +842,7 @@ static struct mdp_comp *mdp_comp_create(struct mdp_dev *mdp,
 	return comp;
 }
 
-static int mdp_sub_comps_create(struct mdp_dev *mdp)
+static int mdp_comp_sub_create(struct mdp_dev *mdp)
 {
 	struct device *dev = &mdp->pdev->dev;
 	struct device_node *node, *parent;
@@ -864,32 +882,21 @@ static int mdp_sub_comps_create(struct mdp_dev *mdp)
 	return 0;
 }
 
-static void mdp_comp_deinit(struct mdp_comp *comp)
-{
-	if (!comp)
-		return;
-
-	if (comp->regs)
-		iounmap(comp->regs);
-}
-
-void mdp_component_deinit(struct mdp_dev *mdp)
+void mdp_comp_destroy(struct mdp_dev *mdp)
 {
 	int i;
-
-	for (i = 0; i < MDP_PIPE_MAX; i++)
-		mtk_mutex_put(mdp->mdp_mutex[i]);
 
 	for (i = 0; i < ARRAY_SIZE(mdp->comp); i++) {
 		if (mdp->comp[i]) {
 			pm_runtime_disable(mdp->comp[i]->comp_dev);
 			mdp_comp_deinit(mdp->comp[i]);
 			kfree(mdp->comp[i]);
+			mdp->comp[i] = NULL;
 		}
 	}
 }
 
-int mdp_component_init(struct mdp_dev *mdp)
+int mdp_comp_config(struct mdp_dev *mdp)
 {
 	struct device *dev = &mdp->pdev->dev;
 	struct device_node *node, *parent;
@@ -950,20 +957,20 @@ int mdp_component_init(struct mdp_dev *mdp)
 		pm_runtime_enable(comp->comp_dev);
 	}
 
-	ret = mdp_sub_comps_create(mdp);
+	ret = mdp_comp_sub_create(mdp);
 	if (ret)
 		goto err_init_comps;
 
 	return 0;
 
 err_init_comps:
-	mdp_component_deinit(mdp);
+	mdp_comp_destroy(mdp);
 	return ret;
 }
 
-int mdp_comp_ctx_init(struct mdp_dev *mdp, struct mdp_comp_ctx *ctx,
-		      const struct img_compparam *param,
-	const struct img_ipi_frameparam *frame)
+int mdp_comp_ctx_config(struct mdp_dev *mdp, struct mdp_comp_ctx *ctx,
+			const struct img_compparam *param,
+			const struct img_ipi_frameparam *frame)
 {
 	struct device *dev = &mdp->pdev->dev;
 	int i;
