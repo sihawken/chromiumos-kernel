@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2022 MediaTek Inc.
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
@@ -11,6 +11,10 @@
 #include "mtk-mdp3-regs.h"
 #include "mtk-mdp3-m2m.h"
 
+/*
+ * All 10-bit related formats are not added in the basic format list,
+ * please add the corresponding format settings before use.
+ */
 static const struct mdp_format mdp_formats[] = {
 	{
 		.pixelformat	= V4L2_PIX_FMT_GREY,
@@ -309,24 +313,21 @@ enum mdp_ycbcr_profile mdp_map_ycbcr_prof_mplane(struct v4l2_format *f,
 	}
 }
 
-static void mdp_bound_align_image(u32 *w, unsigned int wmin, unsigned int wmax,
-				  unsigned int walign,
-				  u32 *h, unsigned int hmin, unsigned int hmax,
-				  unsigned int halign, unsigned int salign)
+static void mdp_bound_align_image(u32 *w, u32 *h,
+				  struct v4l2_frmsize_stepwise *s,
+				  unsigned int salign)
 {
-	unsigned int org_w, org_h, wstep, hstep;
+	unsigned int org_w, org_h;
 
 	org_w = *w;
 	org_h = *h;
-	v4l_bound_align_image(w, wmin, wmax, walign, h, hmin, hmax, halign,
+	v4l_bound_align_image(w, s->min_width, s->max_width, s->step_width,
+			      h, s->min_height, s->max_height, s->step_height,
 			      salign);
 
-	wstep = 1 << walign;
-	hstep = 1 << halign;
-	if (*w < org_w && (*w + wstep) <= wmax)
-		*w += wstep;
-	if (*h < org_h && (*h + hstep) <= hmax)
-		*h += hstep;
+	s->min_width = org_w;
+	s->min_height = org_h;
+	v4l2_apply_frmsize_constraints(w, h, s);
 }
 
 static int mdp_clamp_align(s32 *x, int min, int max, unsigned int align)
@@ -373,7 +374,8 @@ const struct mdp_format *mdp_try_fmt_mplane(struct v4l2_format *f,
 	struct v4l2_pix_format_mplane *pix_mp = &f->fmt.pix_mp;
 	const struct mdp_format *fmt;
 	const struct mdp_pix_limit *pix_limit;
-	u32 wmin, wmax, hmin, hmax, org_w, org_h;
+	struct v4l2_frmsize_stepwise s;
+	u32 org_w, org_h;
 	unsigned int i;
 
 	fmt = mdp_find_fmt(pix_mp->pixelformat, f->type);
@@ -401,16 +403,16 @@ const struct mdp_format *mdp_try_fmt_mplane(struct v4l2_format *f,
 
 	pix_limit = V4L2_TYPE_IS_OUTPUT(f->type) ? &param->limit->out_limit :
 						&param->limit->cap_limit;
-	wmin = pix_limit->wmin;
-	wmax = pix_limit->wmax;
-	hmin = pix_limit->hmin;
-	hmax = pix_limit->hmax;
+	s.min_width = pix_limit->wmin;
+	s.amax_width = pix_limit->wmax;
+	s.step_width = fmt->walign;
+	s.min_height = pix_limit->hmin;
+	s.max_height = pix_limit->hmax;
+	s.step_height = fmt->halign;
 	org_w = pix_mp->width;
 	org_h = pix_mp->height;
 
-	mdp_bound_align_image(&pix_mp->width, wmin, wmax, fmt->walign,
-			      &pix_mp->height, hmin, hmax, fmt->halign,
-			      fmt->salign);
+	mdp_bound_align_image(&pix_mp->width, &pix_mp->height, &s, fmt->salign);
 	if (org_w != pix_mp->width || org_h != pix_mp->height)
 		dev_dbg(dev, "%d: size change: %ux%u to %ux%u", ctx_id,
 			org_w, org_h, pix_mp->width, pix_mp->height);
@@ -421,12 +423,15 @@ const struct mdp_format *mdp_try_fmt_mplane(struct v4l2_format *f,
 	pix_mp->num_planes = fmt->num_planes;
 
 	for (i = 0; i < pix_mp->num_planes; ++i) {
-		u32 min_bpl = (pix_mp->width * fmt->row_depth[i]) / 8;
+		u32 min_bpl = (pix_mp->width * fmt->row_depth[i]) >> 3;
+		u32 max_bpl = (pix_limit->wmax * fmt->row_depth[i]) >> 3;
 		u32 bpl = pix_mp->plane_fmt[i].bytesperline;
 		u32 si;
 
 		if (bpl < min_bpl)
 			bpl = min_bpl;
+		if (bpl > max_bpl)
+			bpl = max_bpl;
 		si = (bpl * pix_mp->height * fmt->depth[i]) / fmt->row_depth[i];
 
 		pix_mp->plane_fmt[i].bytesperline = bpl;

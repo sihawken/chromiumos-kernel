@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2022 MediaTek Inc.
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
@@ -172,14 +172,14 @@ struct mdp_comp_ops {
 
 struct mdp_dev;
 
-int mdp_component_init(struct mdp_dev *mdp);
-void mdp_component_deinit(struct mdp_dev *mdp);
-void mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp);
+int mdp_comp_config(struct mdp_dev *mdp);
+void mdp_comp_destroy(struct mdp_dev *mdp);
+int mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp);
 void mdp_comp_clock_off(struct device *dev, struct mdp_comp *comp);
-void mdp_comp_clocks_on(struct device *dev, struct mdp_comp *comps, int num);
+int mdp_comp_clocks_on(struct device *dev, struct mdp_comp *comps, int num);
 void mdp_comp_clocks_off(struct device *dev, struct mdp_comp *comps, int num);
-int mdp_comp_ctx_init(struct mdp_dev *mdp, struct mdp_comp_ctx *ctx,
-		      const struct img_compparam *param,
-		      const struct img_ipi_frameparam *frame);
+int mdp_comp_ctx_config(struct mdp_dev *mdp, struct mdp_comp_ctx *ctx,
+			const struct img_compparam *param,
+			const struct img_ipi_frameparam *frame);
 
 #endif  /* __MTK_MDP3_COMP_H__ */
