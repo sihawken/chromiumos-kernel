@@ -131,10 +131,23 @@ static void part_stat_read_all(struct block_device *part,
 		int group;
 
 		for (group = 0; group < NR_STAT_GROUPS; group++) {
+#ifdef RECORD_IO_SIZE_DISTRIBUTION
+			int bucket;
+#endif  // RECORD_IO_SIZE_DISTRIBUTION
 			stat->nsecs[group] += ptr->nsecs[group];
 			stat->sectors[group] += ptr->sectors[group];
 			stat->ios[group] += ptr->ios[group];
 			stat->merges[group] += ptr->merges[group];
+
+#ifdef RECORD_IO_SIZE_DISTRIBUTION
+			for (bucket = 0; bucket < IO_SIZE_DIST_BUCKET_COUNT;
+			     bucket++) {
+				stat->in_size_dist[group].buckets[bucket] +=
+					ptr->in_size_dist[group].buckets[bucket];
+				stat->out_size_dist[group].buckets[bucket] +=
+					ptr->out_size_dist[group].buckets[bucket];
+			}
+#endif  // RECORD_IO_SIZE_DISTRIBUTION
 		}
 
 		stat->io_ticks += ptr->io_ticks;
@@ -900,6 +913,19 @@ ssize_t part_size_show(struct device *dev,
 	return sprintf(buf, "%llu\n", bdev_nr_sectors(dev_to_bdev(dev)));
 }
 
+#ifdef RECORD_IO_SIZE_DISTRIBUTION
+ssize_t part_iodist_show(struct device *dev,
+		         struct device_attribute *attr, char *buf)
+{
+	struct block_device *bdev = dev_to_bdev(dev);
+	struct disk_stats stat;
+
+	part_stat_read_all(bdev, &stat);
+
+	return sprintf(buf, IO_SIZE_DIST_PRINT_FORMAT(stat));
+}
+#endif  //RECORD_IO_SIZE_DISTRIBUTION
+
 ssize_t part_stat_show(struct device *dev,
 		       struct device_attribute *attr, char *buf)
 {
@@ -1006,6 +1032,9 @@ static DEVICE_ATTR(stat, 0444, part_stat_show, NULL);
 static DEVICE_ATTR(inflight, 0444, part_inflight_show, NULL);
 static DEVICE_ATTR(badblocks, 0644, disk_badblocks_show, disk_badblocks_store);
 static DEVICE_ATTR(diskseq, 0444, diskseq_show, NULL);
+#ifdef RECORD_IO_SIZE_DISTRIBUTION
+static DEVICE_ATTR(iodist, 0444, part_iodist_show, NULL);
+#endif  // RECORD_IO_SIZE_DISTRIBUTION
 
 #ifdef CONFIG_FAIL_MAKE_REQUEST
 ssize_t part_fail_show(struct device *dev,
@@ -1058,6 +1087,9 @@ static struct attribute *disk_attrs[] = {
 #ifdef CONFIG_FAIL_IO_TIMEOUT
 	&dev_attr_fail_timeout.attr,
 #endif
+#ifdef RECORD_IO_SIZE_DISTRIBUTION
+	&dev_attr_iodist.attr,
+#endif  // RECORD_IO_SIZE_DISTRIBUTION
 	NULL
 };
 

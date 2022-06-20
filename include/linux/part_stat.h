@@ -5,11 +5,53 @@
 #include <linux/genhd.h>
 #include <asm/local.h>
 
+#define RECORD_IO_SIZE_DISTRIBUTION
+
+#ifdef RECORD_IO_SIZE_DISTRIBUTION
+
+#define IO_SIZE_DIST_SHIFT_BASE 9
+#define IO_SIZE_DIST_SHIFT_MAX 20
+#define IO_SIZE_DIST_BUCKET_COUNT (IO_SIZE_DIST_SHIFT_MAX - IO_SIZE_DIST_SHIFT_BASE + 1)
+
+#define IO_SIZE_DIST_PRINT_PATTERN \
+	"%8lu %8lu %8lu %8lu %8lu %8lu %8lu %8lu %8lu %8lu %8lu %8lu %8lu\n"
+#define IO_SIZE_DIST_PRINT_VALS(d) \
+	 d[0], d[1], d[2], d[3], d[4], d[5], d[6], d[7], d[8], d[9], d[10], d[11]
+#define IO_SIZE_DIST_PRINT_FORMAT(s) \
+	IO_SIZE_DIST_PRINT_PATTERN IO_SIZE_DIST_PRINT_PATTERN \
+	IO_SIZE_DIST_PRINT_PATTERN IO_SIZE_DIST_PRINT_PATTERN, \
+	IO_SIZE_DIST_PRINT_VALS(s.in_size_dist[STAT_READ].buckets), \
+	IO_SIZE_DIST_PRINT_VALS(s.out_size_dist[STAT_READ].buckets), \
+	IO_SIZE_DIST_PRINT_VALS(s.in_size_dist[STAT_WRITE].buckets), \
+	IO_SIZE_DIST_PRINT_VALS(s.out_size_dist[STAT_WRITE].buckets)
+
+static inline unsigned int io_size_to_dist_bucket(unsigned int bytes)
+{
+	if (bytes <= (1 << IO_SIZE_DIST_SHIFT_BASE))
+		return 0;
+
+	return min(IO_SIZE_DIST_SHIFT_MAX, order_base_2(bytes)) - IO_SIZE_DIST_SHIFT_BASE;
+}
+
+/*
+ * Bucket number of requests per size. Sizes are to be rounded tro the nearest
+ * higher power of two (starting from 512-bytes up to 1MiB).
+ */
+struct io_size_distribution {
+unsigned long buckets[IO_SIZE_DIST_BUCKET_COUNT];
+};
+
+#endif  // RECORD_IO_SIZE_DISTRIBUTION
+
 struct disk_stats {
 	u64 nsecs[NR_STAT_GROUPS];
 	unsigned long sectors[NR_STAT_GROUPS];
 	unsigned long ios[NR_STAT_GROUPS];
 	unsigned long merges[NR_STAT_GROUPS];
+#ifdef RECORD_IO_SIZE_DISTRIBUTION
+	struct io_size_distribution in_size_dist[NR_STAT_GROUPS];
+	struct io_size_distribution out_size_dist[NR_STAT_GROUPS];
+#endif  // RECORD_IO_SIZE_DISTRIBUTION
 	unsigned long io_ticks;
 	local_t in_flight[2];
 };

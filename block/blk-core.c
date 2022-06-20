@@ -1039,6 +1039,15 @@ blk_qc_t submit_bio_noacct(struct bio *bio)
 }
 EXPORT_SYMBOL(submit_bio_noacct);
 
+#ifdef RECORD_IO_SIZE_DISTRIBUTION
+static void blk_account_record_in_size_dist(struct bio *bio)
+{
+	const int sgrp = op_stat_group(bio_op(bio));
+	part_stat_inc(bio->bi_bdev,
+		in_size_dist[sgrp].buckets[io_size_to_dist_bucket(bio_sectors(bio) << 9)]);
+}
+#endif  //RECORD_IO_SIZE_DISTRIBUTION
+
 /**
  * submit_bio - submit a bio to the block device layer for I/O
  * @bio: The &struct bio which describes the I/O
@@ -1077,6 +1086,8 @@ blk_qc_t submit_bio(struct bio *bio)
 			count_vm_events(PGPGIN, count);
 		}
 	}
+
+	blk_account_record_in_size_dist(bio);
 
 	/*
 	 * If we're reading data that is part of the userspace workingset, count
@@ -1251,6 +1262,10 @@ static void blk_account_io_completion(struct request *req, unsigned int bytes)
 
 		part_stat_lock();
 		part_stat_add(req->part, sectors[sgrp], bytes >> 9);
+#ifdef RECORD_IO_SIZE_DISTRIBUTION
+		part_stat_inc(req->part,
+			out_size_dist[sgrp].buckets[io_size_to_dist_bucket(bytes)]);
+#endif  //RECORD_IO_SIZE_DISTRIBUTION
 		part_stat_unlock();
 	}
 }
