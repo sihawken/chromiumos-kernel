@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e6c93cf_5fa2ed37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-06-20T04:15:37Z",
+      "side": 1,
+      "message": "We need tags and description, please check https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#Upstream-development for the proper tag.",
+      "revId": "de8f413022be468c767f06fdfa4c5b40dbc014cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50572fab_230f38fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-06-20T04:15:37Z",
+      "side": 1,
+      "message": "Also we need `BUG\u003d` and `TEST\u003d`. As an example please check https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3472002.",
+      "revId": "de8f413022be468c767f06fdfa4c5b40dbc014cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f7df39_5053cb88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-06-20T04:15:37Z",
+      "side": 1,
+      "message": "Hi Vitaly, thanks for the patch. But we need proper doc in order to merge this patch. ",
+      "revId": "de8f413022be468c767f06fdfa4c5b40dbc014cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
