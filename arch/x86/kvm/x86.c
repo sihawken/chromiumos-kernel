@@ -2077,6 +2077,13 @@ static inline void adjust_tsc_offset_guest(struct kvm_vcpu *vcpu,
 {
 	u64 tsc_offset = kvm_x86_ops->read_l1_tsc_offset(vcpu);
 	kvm_vcpu_write_tsc_offset(vcpu, tsc_offset + adjustment);
+	{
+		u64 host_tsc = rdtsc();
+:
+		pr_notice("CHROMIUM: vcpu%d TSC adjustment = %lld done. host_tsc = %llu, guest_tsc = %llu\n",
+				vcpu->vcpu_idx, adjustment,
+				host_tsc, kvm_read_l1_tsc(vcpu, host_tsc));
+	}
 }
 
 static inline void adjust_tsc_offset_host(struct kvm_vcpu *vcpu, s64 adjustment)
@@ -3582,6 +3589,27 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
 		adjust_tsc_offset_host(vcpu, vcpu->arch.tsc_offset_adjustment);
 		vcpu->arch.tsc_offset_adjustment = 0;
 		kvm_make_request(KVM_REQ_CLOCK_UPDATE, vcpu);
+		{
+			u64 host_tsc = rdtsc();
+			u64 guest_tsc = kvm_read_l1_tsc(vcpu, host_tsc);
+
+			pr_notice("CHROMIUM: %s: tsc_offset_adjustment: vcpu%d: host_tsc=%llu guest_tsc=%llu\n",
+					__func__,
+					vcpu->vcpu_id, host_tsc, guest_tsc);
+		}
+	}
+	if (unlikely(vcpu->arch.tsc_offset_adjustment_guest)) {
+		adjust_tsc_offset_guest(vcpu, vcpu->arch.tsc_offset_adjustment_guest);
+		vcpu->arch.tsc_offset_adjustment_guest = 0;
+		kvm_make_request(KVM_REQ_CLOCK_UPDATE, vcpu);
+		{
+			u64 host_tsc = rdtsc();
+			u64 guest_tsc = kvm_read_l1_tsc(vcpu, host_tsc);
+
+			pr_notice("CHROMIUM: %s: tsc_offset_adjustment_guest: vcpu%d: host_tsc=%llu guest_tsc=%llu\n",
+					__func__,
+					vcpu->vcpu_id, host_tsc, guest_tsc);
+		}
 	}
 
 	if (unlikely(vcpu->cpu != cpu) || kvm_check_tsc_unstable()) {
@@ -8198,24 +8226,18 @@ static void vcpu_do_suspend_time_adjustment(struct kvm_vcpu *vcpu,
 		.vector = HYPERVISOR_CALLBACK_VECTOR
 	};
 	u64 last_suspend_duration = 0;
-	s64 adj;
-
+	/* tsc adjustment is already done in kvm_arch_hardware_enable */
 	spin_lock(&vcpu->suspend_time_ns_lock);
 	if (total_ns > vcpu->suspend_time_ns) {
 		last_suspend_duration = total_ns - vcpu->suspend_time_ns;
 		vcpu->suspend_time_ns = total_ns;
 	}
 	spin_unlock(&vcpu->suspend_time_ns_lock);
-
 	if (!last_suspend_duration) {
 		/* It looks like the suspend is not happened yet. Retry. */
 		kvm_make_request(KVM_REQ_SUSPEND_TIME_ADJ, vcpu);
 		return;
 	}
-
-	adj = get_cpu_tsc_khz() *
-		div_u64(last_suspend_duration, 1000000);
-	adjust_tsc_offset_host(vcpu, -adj);
 	/*
 	 * This request should be processed before
 	 * the first vmenter after resume to avoid
@@ -8439,6 +8461,15 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
 	local_irq_disable();
 	vcpu->mode = IN_GUEST_MODE;
 
+	{
+		u64 current_guest_tsc = kvm_read_l1_tsc(vcpu, rdtsc());
+		if (vcpu->arch.last_guest_tsc >
+			current_guest_tsc) {
+			pr_notice("CHROMIUM: Detected vcpu%d guest TSC rewinding! %llu -> %llu\n",
+					vcpu->vcpu_idx, vcpu->arch.last_guest_tsc, current_guest_tsc);
+		}
+	}
+
 	srcu_read_unlock(&vcpu->kvm->srcu, vcpu->srcu_idx);
 
 	/*
@@ -8527,7 +8558,9 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
 	if (hw_breakpoint_active())
 		hw_breakpoint_restore();
 
-	vcpu->arch.last_guest_tsc = kvm_read_l1_tsc(vcpu, rdtsc());
+	vcpu->arch.last_host_tsc = rdtsc();
+	vcpu->arch.last_guest_tsc =
+		kvm_read_l1_tsc(vcpu, vcpu->arch.last_host_tsc);
 
 	vcpu->mode = OUTSIDE_GUEST_MODE;
 	smp_wmb();
@@ -9589,38 +9622,26 @@ int kvm_arch_hardware_enable(void)
 	struct kvm_vcpu *vcpu;
 	int i;
 	int ret;
+	u64 delta_cyc;
 	u64 local_tsc;
 	u64 max_tsc = 0;
-	bool stable, backwards_tsc = false;
+	bool backwards_tsc = false;
 
 	kvm_shared_msr_cpu_online();
 	ret = kvm_x86_ops->hardware_enable();
 	if (ret != 0)
 		return ret;
 
-	local_tsc = rdtsc();
-	stable = !kvm_check_tsc_unstable();
-	list_for_each_entry(kvm, &vm_list, vm_list) {
-		kvm_for_each_vcpu(i, vcpu, kvm) {
-			if (!stable && vcpu->cpu == smp_processor_id())
-				kvm_make_request(KVM_REQ_CLOCK_UPDATE, vcpu);
-			if (stable && vcpu->arch.last_host_tsc > local_tsc) {
-				backwards_tsc = true;
-				if (vcpu->arch.last_host_tsc > max_tsc)
-					max_tsc = vcpu->arch.last_host_tsc;
-			}
-		}
-	}
-
 	/*
+	 * Do TSC Adjustment to compensate TSC jumps / rewinds around suspends.
+	 *
 	 * Sometimes, even reliable TSCs go backwards.  This happens on
 	 * platforms that reset TSC during suspend or hibernate actions, but
-	 * maintain synchronization.  We must compensate.  Fortunately, we can
-	 * detect that condition here, which happens early in CPU bringup,
-	 * before any KVM threads can be running.  Unfortunately, we can't
-	 * bring the TSCs fully up to date with real time, as we aren't yet far
-	 * enough into CPU bringup that we know how much real time has actually
-	 * elapsed; our helper function, ktime_get_boottime_ns() will be using boot
+	 * maintain synchronization.
+	 * Unfortunately, we can't bring the TSCs fully up to date with
+	 * real time, as we aren't yet far enough into CPU bringup that
+	 * we know how much real time has actually elapsed;
+	 * our helper function, ktime_get_boottime_ns() will be using boot
 	 * variables that haven't been updated yet.
 	 *
 	 * So we simply find the maximum observed TSC above, then record the
@@ -9637,29 +9658,98 @@ int kvm_arch_hardware_enable(void)
 	 * smaller; this would require additional padding adjustment, which is
 	 * why we set last_host_tsc to the local tsc observed here.
 	 *
-	 * N.B. - this code below runs only on platforms with reliable TSC,
-	 * as that is the only way backwards_tsc is set above.  Also note
-	 * that this runs for ALL vcpus, which is not a bug; all VCPUs should
-	 * have the same delta_cyc adjustment applied if backwards_tsc
-	 * is detected.  Note further, this adjustment is only done once,
-	 * as we reset last_host_tsc on all VCPUs to stop this from being
-	 * called multiple times (one for each physical CPU bringup).
+	 * N.B. - this adjustment runs only on platforms with stable TSC.
+	 * Also note that this runs for ALL vcpus per VM, which is not a bug;
+	 * all VCPUs in a VM should have the same delta_cyc adjustment applied
+	 * if backwards_tsc is detected.
+	 * Note further, this adjustment is only done once
+	 * per each physical CPU has been brought up to stop this from being
+	 * called multiple times.
 	 *
 	 * Platforms with unreliable TSCs don't have to deal with this, they
 	 * will be compensated by the logic in vcpu_load, which sets the TSC to
 	 * catchup mode.  This will catchup all VCPUs to real time, but cannot
 	 * guarantee that they stay in perfect synchronization.
 	 */
-	if (backwards_tsc) {
-		u64 delta_cyc = max_tsc - local_tsc;
-		list_for_each_entry(kvm, &vm_list, vm_list) {
+	if (kvm_check_tsc_unstable()) {
+		/*
+		 * We don't have anything meaningful that can be done
+		 * if host's TSC is unstable so just request
+		 * the CLOCK update.
+		 * KVM_REQ_CLOCK_UPDATE is only needed per VM,
+		 * so let's choose the one.
+		 */
+		list_for_each_entry(kvm, &vm_list, vm_list)
+			kvm_for_each_vcpu(i, vcpu, kvm)
+				if (vcpu->cpu == smp_processor_id())
+					kvm_make_request(KVM_REQ_CLOCK_UPDATE,
+							 vcpu);
+		return 0;
+	}
+	/* Now, TSC is stable so we can do some adjustments. */
+	local_tsc = rdtsc();
+	list_for_each_entry(kvm, &vm_list, vm_list) {
+		/* Calculate max_tsc and check if there is a backwards tsc */
+		kvm_for_each_vcpu(i, vcpu, kvm) {
+			if (vcpu->arch.last_host_tsc > local_tsc) {
+				backwards_tsc = true;
+				if (vcpu->arch.last_host_tsc > max_tsc)
+					max_tsc = vcpu->arch.last_host_tsc;
+			}
+		}
+	}
+	/* delta_cyc should be the same across all the VCPUs on this host */
+	delta_cyc = max_tsc - local_tsc;
+	pr_notice("CHROMIUM: delta_cyc: %llu\n", delta_cyc);
+	list_for_each_entry(kvm, &vm_list, vm_list) {
+		if (virt_suspend_time_enabled(kvm)) {
+			s64 max_tsc_adj_guest = 0;
+			pr_notice("CHROMIUM: recovering old TSC values\n");
+			kvm_for_each_vcpu(i, vcpu, kvm) {
+				s64 tsc_adj_guest =
+					vcpu->arch.last_guest_tsc -
+					kvm_read_l1_tsc(vcpu, local_tsc);
+				pr_notice("CHROMIUM: vcpu%d last guest TSC: %llu\n",
+					  i, vcpu->arch.last_guest_tsc);
+				if (tsc_adj_guest > max_tsc_adj_guest)
+					max_tsc_adj_guest = tsc_adj_guest;
+			}
+			pr_notice("CHROMIUM: max_tsc_adj_guest = %lld\n",
+				  max_tsc_adj_guest);
+			kvm_for_each_vcpu(i, vcpu, kvm) {
+				vcpu->arch.tsc_offset_adjustment_guest += max_tsc_adj_guest;
+				vcpu->arch.last_guest_tsc =
+					kvm_read_l1_tsc(vcpu, local_tsc);
+				vcpu->arch.last_host_tsc = local_tsc;
+				kvm_make_request(KVM_REQ_MASTERCLOCK_UPDATE,
+						 vcpu);
+
+				pr_notice("CHROMIUM: vcpu%d: TSC adjusted to %llu\n",
+					  i, vcpu->arch.last_guest_tsc);
+			}
+			/*
+			 * We have to disable TSC offset matching.. if you were
+			 * booting a VM while issuing an S4 host suspend....
+			 * you may have some problem.  Solving this issue is
+			 * left as an exercise to the reader.
+			 */
+			kvm->arch.last_tsc_nsec = 0;
+			kvm->arch.last_tsc_write = 0;
+		} else if (backwards_tsc) {
 			kvm->arch.backwards_tsc_observed = true;
+			/*
+			 * When the machine has backward_tsc or virtual suspend
+			 * time injection is enabled for the VM, TSC observed
+			 * by the guest should be constant and non-stop
+			 * (but stops during the host's suspension).
+			 * So recover the max_tsc value to avoid
+			 * time jumping backwards.
+			 */
 			kvm_for_each_vcpu(i, vcpu, kvm) {
 				vcpu->arch.tsc_offset_adjustment += delta_cyc;
 				vcpu->arch.last_host_tsc = local_tsc;
 				kvm_make_request(KVM_REQ_MASTERCLOCK_UPDATE, vcpu);
 			}
-
 			/*
 			 * We have to disable TSC offset matching.. if you were
 			 * booting a VM while issuing an S4 host suspend....
