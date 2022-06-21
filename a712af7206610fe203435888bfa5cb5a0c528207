@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18cac0dd_461d2e96",
+        "filename": "drivers/net/wwan/fibocom_wwan.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-21T03:09:04Z",
+      "side": 1,
+      "message": "this is identical to fm101_platform_runtime_suspend.",
+      "range": {
+        "startLine": 130,
+        "startChar": 11,
+        "endLine": 130,
+        "endChar": 32
+      },
+      "revId": "a712af7206610fe203435888bfa5cb5a0c528207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21697af8_0649e412",
+        "filename": "drivers/net/wwan/fibocom_wwan.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-21T03:09:04Z",
+      "side": 1,
+      "message": "you didn\u0027t enable pm_runtime in probe(). Please refer to other drivers for usage.",
+      "range": {
+        "startLine": 178,
+        "startChar": 4,
+        "endLine": 178,
+        "endChar": 22
+      },
+      "revId": "a712af7206610fe203435888bfa5cb5a0c528207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
