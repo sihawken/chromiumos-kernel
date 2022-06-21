@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99a50c58_e5dfdf1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2022-06-21T13:47:15Z",
+      "side": 1,
+      "message": "Could you change it to CHROMIUM patch since it\u0027s rejected by upstream? Thanks.",
+      "revId": "934caefae4ce8b83af1f02e7d3ca2c1f5c1e1f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
