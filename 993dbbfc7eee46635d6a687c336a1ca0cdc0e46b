@@ -46,6 +46,30 @@
       },
       "revId": "993dbbfc7eee46635d6a687c336a1ca0cdc0e46b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e836bdc_8a7f21cb",
+        "filename": "sound/soc/intel/avs/pcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-06-21T02:37:25Z",
+      "side": 1,
+      "message": "I see. Thanks for the detailed explanation.",
+      "parentUuid": "77f67c0b_71b39b7a",
+      "range": {
+        "startLine": 1103,
+        "startChar": 1,
+        "endLine": 1103,
+        "endChar": 5
+      },
+      "revId": "993dbbfc7eee46635d6a687c336a1ca0cdc0e46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
