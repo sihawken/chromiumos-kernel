@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a0e2cca_62678432",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-21T17:58:33Z",
+      "side": 1,
+      "message": "I haven\u0027t done a final review, but maybe time to move this to the mailing lists? This should be sent upstream and we should pick it back FROMGIT or FROMLIST.",
+      "revId": "927f11ef2820e6a10138e35533d483eb41d09adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e56d8cb0_df8486c9",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-herobrine-r1-lte.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-21T17:58:33Z",
+      "side": 1,
+      "message": "tabs vs. spaces",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 8
+      },
+      "revId": "927f11ef2820e6a10138e35533d483eb41d09adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cffd51a_df821ed4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-lte-sku.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-21T17:58:33Z",
+      "side": 1,
+      "message": "tabs vs. spaces",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "927f11ef2820e6a10138e35533d483eb41d09adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
