@@ -119,7 +119,6 @@
 
 			anx7625_in: endpoint {
 				remote-endpoint = <&dsi_out>;
-				bus-type = <5>;
 				data-lanes = <0 1 2 3>;
 			};
 		};
@@ -202,6 +201,7 @@
 			port@0 {
 				reg = <0>;
 				anx7625_dp_in: endpoint {
+					bus-type = <7>;
 					remote-endpoint = <&dpi_out>;
 				};
 			};
