@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50cea9bd_67a4e12c",
+        "filename": "Documentation/devicetree/bindings/net/fibocom,fm101.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-21T19:41:28Z",
+      "side": 1,
+      "message": "remove extra space. same for others.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 2
+      },
+      "revId": "de0d70e656329d2dbbaf2e995f888cba816df333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85a525e6_238da1b1",
+        "filename": "Documentation/devicetree/bindings/net/fibocom,fm101.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-21T19:41:28Z",
+      "side": 1,
+      "message": "wwan-fm101",
+      "range": {
+        "startLine": 14,
+        "startChar": 19,
+        "endLine": 14,
+        "endChar": 29
+      },
+      "revId": "de0d70e656329d2dbbaf2e995f888cba816df333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318f63a7_bcc15f1b",
+        "filename": "Documentation/devicetree/bindings/net/fibocom,fm101.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-21T19:41:28Z",
+      "side": 1,
+      "message": "no need for this...",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 28
+      },
+      "revId": "de0d70e656329d2dbbaf2e995f888cba816df333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7665e84a_327357d6",
+        "filename": "Documentation/devicetree/bindings/net/fibocom,fm101.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-21T19:41:28Z",
+      "side": 1,
+      "message": "wwan-fm101",
+      "range": {
+        "startLine": 49,
+        "startChar": 30,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "de0d70e656329d2dbbaf2e995f888cba816df333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adcabe5c_dc129974",
+        "filename": "Documentation/devicetree/bindings/net/fibocom,fm101.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-21T19:41:28Z",
+      "side": 1,
+      "message": "lte-w-disable-gpios\nsame for other gpios",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "revId": "de0d70e656329d2dbbaf2e995f888cba816df333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c2dec4b_55e25f51",
+        "filename": "drivers/net/wwan/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-21T19:41:28Z",
+      "side": 1,
+      "message": "This delay spec was not limited for \" ChromeOS depend on MTK platform devices\", right? If so, please do not limit the usage of this driver. Any other devices which requires this delay can use the driver.",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 63
+      },
+      "revId": "de0d70e656329d2dbbaf2e995f888cba816df333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab541af0_9e7c538a",
+        "filename": "drivers/net/wwan/fibocom_wwan.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-21T19:41:28Z",
+      "side": 1,
+      "message": "use /* for this description, instead of //\n\nPlease refer to other drivers for example.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 60
+      },
+      "revId": "de0d70e656329d2dbbaf2e995f888cba816df333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27b8d3d6_a0014716",
+        "filename": "drivers/net/wwan/fibocom_wwan.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-21T19:41:28Z",
+      "side": 1,
+      "message": "driver indent is tab, not space.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 4
+      },
+      "revId": "de0d70e656329d2dbbaf2e995f888cba816df333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
