@@ -51,11 +51,11 @@ static int max_98373_hw_params(struct snd_pcm_substream *substream,
 	int j;
 
 	for_each_rtd_codec_dais(rtd, j, codec_dai) {
-		if (!strcmp(codec_dai->component->name, MAX_98373_DEV0_NAME)) {
+		if (!strcmp(codec_dai->component->name, MAX_98396_DEV0_NAME)) {
 			/* DEV0 tdm slot configuration */
 			snd_soc_dai_set_tdm_slot(codec_dai, 0x03, 3, 8, 32);
 		}
-		if (!strcmp(codec_dai->component->name, MAX_98373_DEV1_NAME)) {
+		if (!strcmp(codec_dai->component->name, MAX_98396_DEV1_NAME)) {
 			/* DEV1 tdm slot configuration */
 			snd_soc_dai_set_tdm_slot(codec_dai, 0x0C, 3, 8, 32);
 		}
@@ -110,7 +110,6 @@ EXPORT_SYMBOL_NS(max_98373_trigger, SND_SOC_INTEL_SOF_MAXIM_COMMON);
 
 struct snd_soc_ops max_98373_ops = {
 	.hw_params = max_98373_hw_params,
-	.trigger = max_98373_trigger,
 };
 EXPORT_SYMBOL_NS(max_98373_ops, SND_SOC_INTEL_SOF_MAXIM_COMMON);
 
@@ -315,6 +314,39 @@ void max_98390_set_codec_conf(struct snd_soc_card *card, int ch)
 EXPORT_SYMBOL_NS(max_98390_set_codec_conf, SND_SOC_INTEL_SOF_MAXIM_COMMON);
 
 /*
+ * Maxim MAX9896
+ */
+static struct snd_soc_codec_conf max_98396_codec_conf[] = {
+        {
+                .dlc = COMP_CODEC_CONF(MAX_98396_DEV0_NAME),
+                .name_prefix = "Left",
+        },
+        {
+                .dlc = COMP_CODEC_CONF(MAX_98396_DEV1_NAME),
+                .name_prefix = "Right",
+        },
+};
+
+struct snd_soc_dai_link_component max_98396_components[] = {
+        {
+		.name = MAX_98396_DEV0_NAME,
+		.dai_name = MAX_98396_CODEC_DAI,
+        },
+        {
+		.name = MAX_98396_DEV1_NAME,
+		.dai_name = MAX_98396_CODEC_DAI,
+        },
+};
+EXPORT_SYMBOL_NS(max_98396_components, SND_SOC_INTEL_SOF_MAXIM_COMMON);
+
+void max_98396_set_codec_conf(struct snd_soc_card *card)
+{
+        card->codec_conf = max_98396_codec_conf;
+        card->num_configs = ARRAY_SIZE(max_98396_codec_conf);
+}
+EXPORT_SYMBOL_NS(max_98396_set_codec_conf, SND_SOC_INTEL_SOF_MAXIM_COMMON);
+
+/*
  * Maxim MAX98357A/MAX98360A
  */
 static const struct snd_kcontrol_new max_98357a_kcontrols[] = {
@@ -388,6 +420,15 @@ void max_98360a_dai_link(struct snd_soc_dai_link *link)
 	link->init = max_98357a_init;
 }
 EXPORT_SYMBOL_NS(max_98360a_dai_link, SND_SOC_INTEL_SOF_MAXIM_COMMON);
+
+void max_98396_dai_link(struct snd_soc_dai_link *link)
+{
+	link->codecs = max_98396_components;
+	link->num_codecs = ARRAY_SIZE(max_98396_components);
+	link->init = max_98373_spk_codec_init;
+	link->ops = &max_98373_ops;
+}
+EXPORT_SYMBOL_NS(max_98396_dai_link, SND_SOC_INTEL_SOF_MAXIM_COMMON);
 
 MODULE_DESCRIPTION("ASoC Intel SOF Maxim helpers");
 MODULE_LICENSE("GPL");
