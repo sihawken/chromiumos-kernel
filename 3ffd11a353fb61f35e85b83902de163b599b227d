@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "088f4fce_39f3e57f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1537042
+      },
+      "writtenOn": "2022-06-22T23:03:24Z",
+      "side": 1,
+      "message": "This is part 2 of the EC sysfs magic number export patch, containing all the code.\n\nThe only tricky part was the ec_hypervisor_passthrough flag, which I changed to be a compile-time constant after finding it not set during EC probing at early boot.",
+      "revId": "3ffd11a353fb61f35e85b83902de163b599b227d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
