@@ -16,6 +16,24 @@
       "message": "Is there an upstream revert here?",
       "revId": "6daa2a406143e486c78f87db62bfce182aafdbac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "164cc2ee_7286b64e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1517407
+      },
+      "writtenOn": "2022-06-22T19:10:16Z",
+      "side": 1,
+      "message": "Abhishek, Is this change reverted in upstream ?",
+      "parentUuid": "a229cd6f_099d3952",
+      "revId": "6daa2a406143e486c78f87db62bfce182aafdbac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
