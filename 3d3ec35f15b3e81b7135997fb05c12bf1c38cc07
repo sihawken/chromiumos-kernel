@@ -33,6 +33,24 @@
       "message": "Is it necessary to make this builtin as opposed to a module?\n\nIt seems OK to include it but it might not always be necessary (non efi machines).\n\nKeep in mind if the module is a module `/proc/filesystems` won\u0027t include it until the module is loaded.",
       "revId": "3d3ec35f15b3e81b7135997fb05c12bf1c38cc07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61874cdc_e244f27d",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1479707
+      },
+      "writtenOn": "2022-06-22T19:16:13Z",
+      "side": 1,
+      "message": "After some discussion, here\u0027s where I think we ended up:\n\nIf we make this a module we end up having to do additional work in the startup scripts to load the module. We could let the `mount` call attempt to load it, but I was asked to gate the mount call, and that gating gets much more complicated in the module case.\n\nBasically, if it\u0027s a module the decision to load/not load has to happen somewhere in the startup scripts, complicating things for minimal benefit.\n\nMaking this builtin will use the existing kernel logic, keeping the startup scripts simple, at the cost of a little space in the kernel.\n\nI\u0027ll try to add a short explanation of this to the commit message, in case people in the future are considering switching is to a module.",
+      "parentUuid": "4bd76b5b_cf62f326",
+      "revId": "3d3ec35f15b3e81b7135997fb05c12bf1c38cc07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
