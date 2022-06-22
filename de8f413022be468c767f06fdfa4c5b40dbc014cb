@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3401589e_3dcdbd7b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-06-22T09:27:01Z",
+      "side": 1,
+      "message": "Please add a description of the change. Quoting from the link\n\n\u003e The message should not only describe what, but also why, you have created the change.",
+      "parentUuid": "9e6c93cf_5fa2ed37",
+      "revId": "de8f413022be468c767f06fdfa4c5b40dbc014cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50572fab_230f38fd",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-20T04:15:37Z",
       "side": 1,
       "message": "Also we need `BUG\u003d` and `TEST\u003d`. As an example please check https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3472002.",
+      "revId": "de8f413022be468c767f06fdfa4c5b40dbc014cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b51923a_298b20be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-06-22T09:27:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50572fab_230f38fd",
       "revId": "de8f413022be468c767f06fdfa4c5b40dbc014cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
