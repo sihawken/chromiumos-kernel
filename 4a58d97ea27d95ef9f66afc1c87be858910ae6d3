@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1905ad3f_88678895",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-06-22T22:54:59Z",
+      "side": 1,
+      "message": "I was trying to give you chromeos/scripts/ OWNERS approval ;)",
+      "revId": "4a58d97ea27d95ef9f66afc1c87be858910ae6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
