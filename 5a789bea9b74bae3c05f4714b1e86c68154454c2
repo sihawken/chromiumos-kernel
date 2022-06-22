@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "625c078c_d085006e",
+        "filename": "drivers/net/wwan/Kconfig",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-22T11:13:09Z",
+      "side": 1,
+      "message": "what do you mean by QCOM-based?\n\ntristate \"Fibocom WWAN fm101 driver\"\n\nhelps\n  Controls the powering sequence of Fibocom WWAN fm101 module.",
+      "parentUuid": "d9657050_741a9bd1",
+      "range": {
+        "startLine": 99,
+        "startChar": 3,
+        "endLine": 104,
+        "endChar": 0
+      },
+      "revId": "5a789bea9b74bae3c05f4714b1e86c68154454c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d20a250f_129bd206",
         "filename": "drivers/net/wwan/fibocom_wwan.c",
         "patchSetId": 10
@@ -42,6 +66,52 @@
         "startChar": 0,
         "endLine": 1,
         "endChar": 40
+      },
+      "revId": "5a789bea9b74bae3c05f4714b1e86c68154454c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c84fdf5_407d881c",
+        "filename": "drivers/net/wwan/fibocom_wwan.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-22T11:13:09Z",
+      "side": 1,
+      "message": "remove this line.",
+      "range": {
+        "startLine": 3,
+        "startChar": 3,
+        "endLine": 3,
+        "endChar": 34
+      },
+      "revId": "5a789bea9b74bae3c05f4714b1e86c68154454c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7500179d_d9d62b4e",
+        "filename": "drivers/net/wwan/fibocom_wwan.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-22T11:13:09Z",
+      "side": 1,
+      "message": "Please rephrase this sentence.",
+      "range": {
+        "startLine": 4,
+        "startChar": 2,
+        "endLine": 4,
+        "endChar": 46
       },
       "revId": "5a789bea9b74bae3c05f4714b1e86c68154454c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
