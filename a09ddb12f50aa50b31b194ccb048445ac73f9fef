@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f52fd08_41b33620",
+        "filename": "sound/soc/rockchip/rockchip_i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2022-06-23T08:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d6482ae_d130400c",
+      "range": {
+        "startLine": 132,
+        "startChar": 3,
+        "endLine": 132,
+        "endChar": 4
+      },
+      "revId": "a09ddb12f50aa50b31b194ccb048445ac73f9fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "352b9d48_0455c475",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c9e870c_70ee0a96",
+        "filename": "sound/soc/rockchip/rockchip_i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2022-06-23T08:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "352b9d48_0455c475",
+      "range": {
+        "startLine": 182,
+        "startChar": 40,
+        "endLine": 182,
+        "endChar": 45
+      },
+      "revId": "a09ddb12f50aa50b31b194ccb048445ac73f9fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3461fe2a_b34623d5",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-06-10T22:31:45Z",
       "side": 1,
       "message": "this would probably be `dev_dbg()` at best. Same with L731.",
+      "range": {
+        "startLine": 724,
+        "startChar": 2,
+        "endLine": 724,
+        "endChar": 10
+      },
+      "revId": "a09ddb12f50aa50b31b194ccb048445ac73f9fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b93d61d_57cc8f34",
+        "filename": "sound/soc/rockchip/rockchip_i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2022-06-23T08:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3461fe2a_b34623d5",
       "range": {
         "startLine": 724,
         "startChar": 2,
