@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65f7d562_d8a69fdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1510874
+      },
+      "writtenOn": "2022-06-23T11:05:26Z",
+      "side": 1,
+      "message": "Yes, exactly. We are in a process of upstreaming real solution.",
+      "parentUuid": "365b5990_50763f69",
+      "revId": "bc54efe0594be10ff0c4cd401836dcaeb030f499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed0bd335_91f45488",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-23T04:45:13Z",
       "side": 1,
       "message": "Why do we have this line? In this scope `asoc_component_prefix` is sure to be non-empty.",
+      "revId": "bc54efe0594be10ff0c4cd401836dcaeb030f499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a6dfbb4_edb53e0a",
+        "filename": "sound/soc/codecs/wm_adsp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1510874
+      },
+      "writtenOn": "2022-06-23T11:05:26Z",
+      "side": 1,
+      "message": "Yes, this is redundant check. Removed.",
+      "parentUuid": "ed0bd335_91f45488",
       "revId": "bc54efe0594be10ff0c4cd401836dcaeb030f499",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
