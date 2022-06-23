@@ -1389,7 +1389,10 @@ static struct stream_encoder *dcn31_stream_encoder_create(
 		kfree(vpg);
 		kfree(afmt);
 		return NULL;
+<<<<<<< HEAD   (8b372f UPSTREAM: dt-bindings: mailbox: add definition for mt8186)
 	}
+=======
+>>>>>>> BRANCH (ee0390 Linux 5.15.49)
 
 	dcn30_dio_stream_encoder_construct(enc1, ctx, ctx->dc_bios,
 					eng_id, vpg, afmt,
