@@ -282,6 +282,31 @@ static int mdp_m2m_querycap(struct file *file, void *fh,
 	return 0;
 }
 
+static int mdp_m2m_enum_framesizes(struct file *file, void *fh,
+				   struct v4l2_frmsizeenum *sizes)
+{
+	struct video_device *vdev = video_devdata(file);
+	struct mdp_dev *mdp = video_get_drvdata(vdev);
+	struct mdp_pix_limit *out_limit = &mdp->mdp_data->def_limit->out_limit;
+	struct mdp_pix_limit *cap_limit = &mdp->mdp_data->def_limit->cap_limit;
+
+	if (sizes->index)
+		return -EINVAL;
+
+	if (mdp_find_fmt(sizes->pixel_format, V4L2_BUF_TYPE_VIDEO_CAPTURE) == NULL)
+		return -EINVAL;
+
+	sizes->type = V4L2_FRMSIZE_TYPE_CONTINUOUS;
+	sizes->stepwise.min_width = max(out_limit->wmin, cap_limit->wmin);
+	sizes->stepwise.max_width = min(out_limit->wmax, cap_limit->wmax);
+	sizes->stepwise.step_width = 1;
+	sizes->stepwise.min_height = max(out_limit->hmin, cap_limit->hmin);
+	sizes->stepwise.max_height = min(out_limit->hmax, cap_limit->hmax);
+	sizes->stepwise.step_height = 1;
+
+	return 0;
+}
+
 static int mdp_m2m_enum_fmt_mplane(struct file *file, void *fh,
 				   struct v4l2_fmtdesc *f)
 {
@@ -540,6 +565,7 @@ static int mdp_m2m_s_selection(struct file *file, void *fh,
 
 static const struct v4l2_ioctl_ops mdp_m2m_ioctl_ops = {
 	.vidioc_querycap		= mdp_m2m_querycap,
+	.vidioc_enum_framesizes		= mdp_m2m_enum_framesizes,
 	.vidioc_enum_fmt_vid_cap	= mdp_m2m_enum_fmt_mplane,
 	.vidioc_enum_fmt_vid_out	= mdp_m2m_enum_fmt_mplane,
 	.vidioc_g_fmt_vid_cap_mplane	= mdp_m2m_g_fmt_mplane,
