@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df107548_be736554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2022-06-23T21:25:31Z",
+      "side": 1,
+      "message": "We may need to also add these 2 patches as per sean-bot. Can you please check?\n\n37bd59d3cef8e platform/x86: intel_pmc_core: Uninitialized data in pmc_core_lpm_latch_mode_write()\n !!  dd5566d6d80c2 platform/x86: intel_pmc_core: Fix \"unsigned \u0027ret\u0027 is never less than zero\" smatch warning",
+      "revId": "24afa33105d90860688143917cffb94da09e8166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
