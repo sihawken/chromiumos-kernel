@@ -16,6 +16,24 @@
       "message": "On next update, please tag all the vfio-pci suspend/resume/pm related stuff with \nBUG\u003db:236404010",
       "revId": "e49f6de995463c6ddbf247d4ca87668ed57dab2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "670abc8a_d4f00f1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1517407
+      },
+      "writtenOn": "2022-06-23T05:35:04Z",
+      "side": 1,
+      "message": "Thanks Dominik. Updated all VFIO and Suspend resume patches in this patchset chain with Bug reference.",
+      "parentUuid": "c507fcc6_89a96eb9",
+      "revId": "e49f6de995463c6ddbf247d4ca87668ed57dab2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
