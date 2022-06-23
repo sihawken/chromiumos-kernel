@@ -75,6 +75,8 @@
 #define MADV_POPULATE_READ	22	/* populate (prefault) page tables readable */
 #define MADV_POPULATE_WRITE	23	/* populate (prefault) page tables writable */
 
+#define MADV_REMOVE_LOCKED	24	/* remove these pages and resources, even if locked */
+
 /* compatibility flags */
 #define MAP_FILE	0
 

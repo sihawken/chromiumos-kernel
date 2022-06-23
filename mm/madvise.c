@@ -48,6 +48,7 @@ static int madvise_need_mmap_write(int behavior)
 {
 	switch (behavior) {
 	case MADV_REMOVE:
+	case MADV_REMOVE_LOCKED:
 	case MADV_WILLNEED:
 	case MADV_DONTNEED:
 	case MADV_COLD:
@@ -887,7 +888,8 @@ static long madvise_populate(struct vm_area_struct *vma,
  */
 static long madvise_remove(struct vm_area_struct *vma,
 				struct vm_area_struct **prev,
-				unsigned long start, unsigned long end)
+				unsigned long start, unsigned long end,
+				unsigned long behavior)
 {
 	loff_t offset;
 	int error;
@@ -896,7 +898,7 @@ static long madvise_remove(struct vm_area_struct *vma,
 
 	*prev = NULL;	/* tell sys_madvise we drop mmap_lock */
 
-	if (vma->vm_flags & VM_LOCKED)
+	if (vma->vm_flags & VM_LOCKED && !(behavior & MADV_REMOVE_LOCKED))
 		return -EINVAL;
 
 	f = vma->vm_file;
@@ -984,7 +986,8 @@ madvise_vma(struct vm_area_struct *vma, struct vm_area_struct **prev,
 {
 	switch (behavior) {
 	case MADV_REMOVE:
-		return madvise_remove(vma, prev, start, end);
+	case MADV_REMOVE_LOCKED:
+		return madvise_remove(vma, prev, start, end, behavior);
 	case MADV_WILLNEED:
 		return madvise_willneed(vma, prev, start, end);
 	case MADV_COLD:
@@ -1012,6 +1015,7 @@ madvise_behavior_valid(int behavior)
 	case MADV_SEQUENTIAL:
 	case MADV_RANDOM:
 	case MADV_REMOVE:
+	case MADV_REMOVE_LOCKED:
 	case MADV_WILLNEED:
 	case MADV_DONTNEED:
 	case MADV_FREE:
