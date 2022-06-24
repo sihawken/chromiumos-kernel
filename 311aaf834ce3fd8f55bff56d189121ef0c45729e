@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09627e9b_9b9429b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-06-24T02:19:18Z",
+      "side": 1,
+      "message": "Accepting with reverting in mind. The bug won\u0027t close unless this is reverted.",
+      "revId": "311aaf834ce3fd8f55bff56d189121ef0c45729e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
