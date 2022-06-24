@@ -34,6 +34,24 @@
       "parentUuid": "df107548_be736554",
       "revId": "24afa33105d90860688143917cffb94da09e8166",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01bed42f_a57cff1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-06-24T21:59:51Z",
+      "side": 1,
+      "message": "I have pulled seanbots recommendations as well\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3724183/1\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3724184/1",
+      "parentUuid": "aa2646cf_28bdf491",
+      "revId": "24afa33105d90860688143917cffb94da09e8166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
