@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b262eea7_99ab9efd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 117
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-24T08:32:52Z",
+      "side": 1,
+      "message": "hi Jiaxin,\n\nIf this patch is required, please upstream it. Adding Xin Ji to review too.",
+      "revId": "f1bfea05683f44bd577bb1f71d0642f48908df4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
