@@ -16,6 +16,24 @@
       "message": "Can you update this to reflect that Lenovo already sent the patch to the school for testing and they verified that it fixes the issue?",
       "revId": "c547244271a7f9d7ad7759fcc912bc37238036c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7f59e36_c2854874",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1359130
+      },
+      "writtenOn": "2022-06-24T06:55:09Z",
+      "side": 1,
+      "message": "Hi Matthew,\nCheng have updated on ticket: Lenovo FAE will arrange the testing when school.\nThe patch is to fix wrong mac setting, which will keep RX core in hang status until de-associating from AP.\nWe think this is a important patch and need to be merged.\nThansk!",
+      "parentUuid": "dd5b669a_fcd20159",
+      "revId": "c547244271a7f9d7ad7759fcc912bc37238036c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
