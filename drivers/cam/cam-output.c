@@ -23,6 +23,8 @@ void *__cam_output_next_entry(struct cam_koutput *output, size_t sz)
 	ptr = output->base;
 	output->base += sz;
 
+	WARN_ON(1);
+
 	return ptr;
 }
 ALLOW_ERROR_INJECTION(__cam_output_next_entry, NULL);
