@@ -209,9 +209,12 @@ static int vfio_pci_setup_barmap(struct vfio_pci_device *vdev, int bar)
 	if (vdev->barmap[bar])
 		return 0;
 
-	ret = pci_request_selected_regions(pdev, 1 << bar, "vfio");
-	if (ret)
-		return ret;
+	if (!vdev->skipped_barmap[bar]) {
+		ret = pci_request_selected_regions(pdev, 1 << bar, "vfio");
+		if (ret)
+			return ret;
+	}
+	vdev->skipped_barmap[bar] = false;
 
 	io = pci_iomap(pdev, bar, 0);
 	if (!io) {
