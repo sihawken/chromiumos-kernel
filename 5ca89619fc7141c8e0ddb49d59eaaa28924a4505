@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "856e06b4_d1a6c746",
+        "filename": "drivers/net/wwan/fibocom_wwan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1436607
+      },
+      "writtenOn": "2022-06-24T00:50:50Z",
+      "side": 1,
+      "message": "Yes, but I\u0027m not sure if the sequence or other of remove is different from shutdown or not, I only know the sequence of module shutdown from the fm101 spec. Maybe need to confirm with fibocom",
+      "parentUuid": "260f88ed_a3ab5dba",
+      "revId": "5ca89619fc7141c8e0ddb49d59eaaa28924a4505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78ef8294_5b9391f4",
         "filename": "drivers/net/wwan/fibocom_wwan.c",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-23T23:23:31Z",
       "side": 1,
       "message": "Add a empty line to align with `fm101_platform_remove`.",
+      "revId": "5ca89619fc7141c8e0ddb49d59eaaa28924a4505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "050d66f0_1b4ea7af",
+        "filename": "drivers/net/wwan/fibocom_wwan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1436607
+      },
+      "writtenOn": "2022-06-24T00:50:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78ef8294_5b9391f4",
       "revId": "5ca89619fc7141c8e0ddb49d59eaaa28924a4505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
