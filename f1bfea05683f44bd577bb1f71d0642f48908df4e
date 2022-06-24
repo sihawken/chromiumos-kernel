@@ -16,6 +16,46 @@
       "message": "hi Jiaxin,\n\nIf this patch is required, please upstream it. Adding Xin Ji to review too.",
       "revId": "f1bfea05683f44bd577bb1f71d0642f48908df4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7b21d2d_54779516",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 117
+      },
+      "lineNbr": 1915,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-24T08:35:15Z",
+      "side": 1,
+      "message": "why this is set to ERROR?",
+      "range": {
+        "startLine": 1915,
+        "startChar": 1,
+        "endLine": 1915,
+        "endChar": 14
+      },
+      "revId": "f1bfea05683f44bd577bb1f71d0642f48908df4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "010ec111_80f4a38d",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 117
+      },
+      "lineNbr": 1929,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-24T08:35:15Z",
+      "side": 1,
+      "message": "if ret contains error, should return here instead of continuing?",
+      "revId": "f1bfea05683f44bd577bb1f71d0642f48908df4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
