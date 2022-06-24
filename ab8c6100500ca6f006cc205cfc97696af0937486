@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d45ca06_5ed8dbdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-24T14:45:41Z",
+      "side": 1,
+      "message": "Instead of backport, just pick one extra patch: `276aa42e9ff3 zcomp: Use ARRAY_SIZE() for backends list`. This keeps us closer to upstream. Backports lead to more backports and more work.",
+      "revId": "ab8c6100500ca6f006cc205cfc97696af0937486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
