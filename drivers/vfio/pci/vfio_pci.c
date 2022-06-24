@@ -1688,7 +1688,11 @@ static int vfio_pci_mmap(struct vfio_device *core_vdev, struct vm_area_struct *v
 	 * Even though we don't make use of the barmap for the mmap,
 	 * we need to request the region and the barmap tracks that.
 	 */
-	if (!vdev->barmap[index]) {
+	// MANATEE: ManaTEE only uses vfio for virtio-vhost-user devices, whose
+	// mappings should be cached. Setting up the barmap would lock all
+	// mappings in to being uncached-minus. It's unclear what the above
+	// comment refers to, but vvu works fine even if this is skipped.
+	if (!manatee_chromeos_domain() && !vdev->barmap[index]) {
 		ret = pci_request_selected_regions(pdev,
 						   1 << index, "vfio-pci");
 		if (ret)
@@ -1702,7 +1706,11 @@ static int vfio_pci_mmap(struct vfio_device *core_vdev, struct vm_area_struct *v
 	}
 
 	vma->vm_private_data = vdev;
-	vma->vm_page_prot = pgprot_noncached(vma->vm_page_prot);
+	// MANATEE: ManaTEE only uses vfio for virtio-vhost-user devices, whose
+	// mappings should be cached. Long term, we should move away from
+	// vfio-pci to perhaps virtio-pmem.
+	if (!manatee_chromeos_domain())
+		vma->vm_page_prot = pgprot_noncached(vma->vm_page_prot);
 	vma->vm_pgoff = (pci_resource_start(pdev, index) >> PAGE_SHIFT) + pgoff;
 
 	/*
