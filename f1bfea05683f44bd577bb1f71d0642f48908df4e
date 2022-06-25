@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd5c9e6c_16509ed9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 117
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2022-06-25T03:37:17Z",
+      "side": 1,
+      "message": "Hi, Hsin-Yi\n\nIt is better for FAE(ANX) to help upstream with their own drivers\n\n",
+      "revId": "f1bfea05683f44bd577bb1f71d0642f48908df4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7b21d2d_54779516",
