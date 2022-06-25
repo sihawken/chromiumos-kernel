@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73954795_6325a3af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 117
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-25T08:52:22Z",
+      "side": 1,
+      "message": "makes sense. \nhi Xin Ji, \n\nCan you check the patch is fine, address the comments, then upstream it?",
+      "parentUuid": "fd5c9e6c_16509ed9",
+      "revId": "f1bfea05683f44bd577bb1f71d0642f48908df4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7b21d2d_54779516",
