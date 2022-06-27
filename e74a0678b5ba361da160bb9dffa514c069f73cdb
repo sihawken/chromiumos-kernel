@@ -46,6 +46,30 @@
       },
       "revId": "e74a0678b5ba361da160bb9dffa514c069f73cdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66e1c665_101989fd",
+        "filename": "drivers/cam/cam-entity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1545822
+      },
+      "writtenOn": "2022-06-27T00:49:41Z",
+      "side": 1,
+      "message": "Understood. Thanks!",
+      "parentUuid": "c73134e9_01aebf5d",
+      "range": {
+        "startLine": 434,
+        "startChar": 5,
+        "endLine": 434,
+        "endChar": 14
+      },
+      "revId": "e74a0678b5ba361da160bb9dffa514c069f73cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
