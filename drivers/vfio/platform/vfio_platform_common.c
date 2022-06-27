@@ -648,6 +648,21 @@ static int vfio_platform_mmap(struct vfio_device *core_vdev, struct vm_area_stru
 	return -EINVAL;
 }
 
+
+static int vfio_platform_irq_set_wake(struct vfio_device *core_vdev, int hwirq, bool on)
+{
+	struct vfio_platform_device *vdev =
+		container_of(core_vdev, struct vfio_platform_device, vdev);
+	int i;
+
+	for (i = 0; i < vdev->num_irqs; i++) {
+		if (vdev->irqs[i].hwirq == hwirq)
+			return irq_set_irq_wake(hwirq, on);
+	}
+
+	return 0;
+}
+
 static const struct vfio_device_ops vfio_platform_ops = {
 	.name		= "vfio-platform",
 	.open		= vfio_platform_open,
@@ -656,6 +671,7 @@ static const struct vfio_device_ops vfio_platform_ops = {
 	.read		= vfio_platform_read,
 	.write		= vfio_platform_write,
 	.mmap		= vfio_platform_mmap,
+	.irq_set_wake	= vfio_platform_irq_set_wake,
 };
 
 static int vfio_platform_of_probe(struct vfio_platform_device *vdev,
