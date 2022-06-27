@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba45473f_010831a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-06-27T08:30:05Z",
+      "side": 1,
+      "message": "Unresolved conflicts:\n\ninclude/net/bluetooth/hci_core.h\n5702c3c6576d7 Bluetooth: Interleave with allowlist scan\nConflicts with \n13f5c5965519a BACKPORT: Bluetooth: Interleave with allowlist scan (the same change as 5702c3c6576d7 in stable release)\n3d6ff6a3cafd1 UPSTREAM: Bluetooth: Add toggle to switch off interleave scan\nResolution:\nKeep both changes by picking the cros version.\n\nnet/bluetooth/hci_event.c\n8ace1e63550a4 Bluetooth: use hdev lock for accept_list and reject_list in conn req\n792f8b0e748c9 Bluetooth: use inclusive language when filtering devices\nConflicts with:\na14daa5347bac FROMGIT: Bluetooth: use inclusive language when filtering devices (the same patch as 792f8b0e748c9)\nResolution: \nKeep both changes by picking the stable release version..\n\nnet/bluetooth/hci_request.c\n792f8b0e748c9 Bluetooth: use inclusive language when filtering devices\nc024f6f11d4d2 Bluetooth: LL privacy allow RPA\n5702c3c6576d7 Bluetooth: Interleave with allowlist scan\nConflicts with\n13f5c5965519a BACKPORT: Bluetooth: Interleave with allowlist scan (the same patch as 5702c3c6576d7)\na14daa5347bac FROMGIT: Bluetooth: use inclusive language when filtering devices (the same patch as 792f8b0e748c9)\nResolution:\nBased on cros version, merge in c024f6f11d4d2\n\n\nnet/bluetooth/mgmt_config.c\n5702c3c6576d7 Bluetooth: Interleave with allowlist scan\nConflicts with\n13f5c5965519a BACKPORT: Bluetooth: Interleave with allowlist scan (the same patch as 5702c3c6576d7)\nResolution:\nThe same patch is already in the cros branch, keep the cros version.\n",
+      "revId": "88c328d7abfe538e77786664a9bd4e0baa6d5e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
