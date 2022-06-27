@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec1ece12_d671b3b8",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 118
+      },
+      "lineNbr": 1923,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-27T06:52:53Z",
+      "side": 1,
+      "message": "This is identical to L#1930, why do we have to write twice for HDMI_DSP_A case?",
+      "range": {
+        "startLine": 1920,
+        "startChar": 0,
+        "endLine": 1923,
+        "endChar": 24
+      },
+      "revId": "e6edf5412b7996272b84cde6435820907f8c6586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
