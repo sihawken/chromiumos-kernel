@@ -110,6 +110,30 @@
       },
       "revId": "e788d622f09d82f059adc125cec569eb67395c62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f28eed5_4f1721d3",
+        "filename": "drivers/cam/cam-output.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-06-27T05:20:50Z",
+      "side": 1,
+      "message": "IOW this function is output init, so it accesses all members directly, which seems OK to me.",
+      "parentUuid": "5efaac01_e2dcbf7b",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "e788d622f09d82f059adc125cec569eb67395c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
