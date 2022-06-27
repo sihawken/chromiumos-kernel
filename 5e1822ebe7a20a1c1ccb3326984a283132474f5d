@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef2a1a6d_0c8eb903",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-27T15:16:35Z",
+      "side": 1,
+      "message": "Update to 5.10.126; there must have been a severe problem in 5.10.125.\n",
+      "revId": "5e1822ebe7a20a1c1ccb3326984a283132474f5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
