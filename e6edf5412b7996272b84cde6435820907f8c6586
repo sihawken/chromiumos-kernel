@@ -22,6 +22,30 @@
       },
       "revId": "e6edf5412b7996272b84cde6435820907f8c6586",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b0e4094_9835e84d",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 118
+      },
+      "lineNbr": 1923,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2022-06-27T07:53:08Z",
+      "side": 1,
+      "message": "I think #1930 should be removed?",
+      "parentUuid": "ec1ece12_d671b3b8",
+      "range": {
+        "startLine": 1920,
+        "startChar": 0,
+        "endLine": 1923,
+        "endChar": 24
+      },
+      "revId": "e6edf5412b7996272b84cde6435820907f8c6586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
