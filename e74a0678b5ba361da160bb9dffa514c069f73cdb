@@ -22,6 +22,30 @@
       },
       "revId": "e74a0678b5ba361da160bb9dffa514c069f73cdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c73134e9_01aebf5d",
+        "filename": "drivers/cam/cam-entity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-06-27T00:38:55Z",
+      "side": 1,
+      "message": "Those checks are too cheap to worry about, I guess, - a bunch of integer comparisons (if ARCH defines access_ok() at all). My main motivation here is to avoid mixing __FOO and FOO functions for user copy out.",
+      "parentUuid": "f9a33442_df79b68b",
+      "range": {
+        "startLine": 434,
+        "startChar": 5,
+        "endLine": 434,
+        "endChar": 14
+      },
+      "revId": "e74a0678b5ba361da160bb9dffa514c069f73cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
