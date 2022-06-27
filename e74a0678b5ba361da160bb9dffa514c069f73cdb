@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a33442_df79b68b",
+        "filename": "drivers/cam/cam-entity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2022-06-27T00:33:21Z",
+      "side": 1,
+      "message": "Do we still need the checked-API, even if we call access_ok() in cam_output_clear()/cam_output_init()?\n\nI have no objection to the change if we merge cam_put_clear() into cam_output_init(), because access_ok() will be called far from here and becomes non-obvious that it is safe.",
+      "range": {
+        "startLine": 434,
+        "startChar": 5,
+        "endLine": 434,
+        "endChar": 14
+      },
+      "revId": "e74a0678b5ba361da160bb9dffa514c069f73cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
