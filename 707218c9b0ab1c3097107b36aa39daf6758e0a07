@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66462fb9_a10dc946",
+        "filename": "include/linux/syscalls.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1546718
+      },
+      "writtenOn": "2022-06-27T17:11:31Z",
+      "side": 1,
+      "message": "mount_attr is not required",
+      "revId": "707218c9b0ab1c3097107b36aa39daf6758e0a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
