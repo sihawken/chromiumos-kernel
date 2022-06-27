@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc3f5822_83fb220d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-06-27T04:17:47Z",
+      "side": 1,
+      "message": "Does this depends on crrev/c/3723461?\n\nAlso, make sure you get permission to merge to R104 before actually proceed to merging.",
+      "revId": "54fbcc5e3d6237cacf8954a0b286745d0f6dece8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
