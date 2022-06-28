@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "505157ef_bf720f1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-28T05:39:29Z",
+      "side": 1,
+      "message": "This should really be sent upstream and not pollute our kernel branches as private patch. There should be a bug, and a tag (FROMLIST, FROMGIT, CHROMIUM) is needed. If the tag is CHROMIUM, explain why it can not be sent upstream.\n\n",
+      "revId": "9cc7fc7a51d613895d8e191c75905a96d69a9e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
