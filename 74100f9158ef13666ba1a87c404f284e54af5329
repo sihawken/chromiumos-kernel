@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cb6ecbc_ebb5878f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-28T16:59:22Z",
+      "side": 1,
+      "message": "Same diff since patch 1. No idea why my cr+2 was removed.",
+      "revId": "74100f9158ef13666ba1a87c404f284e54af5329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
