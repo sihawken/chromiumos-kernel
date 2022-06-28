@@ -12,13 +12,13 @@
 #include <linux/types.h>
 #include <linux/vfio.h>
 #include <linux/irq.h>
-
+#include <asm/ptrace.h>
 #include "vfio_platform_private.h"
 
 static void vfio_platform_mask(struct vfio_platform_irq *irq_ctx)
 {
 	unsigned long flags;
-
+	printk("vfio_platform_irq: vfio_platform_mask, hwirq is %d", irq_ctx->hwirq);
 	spin_lock_irqsave(&irq_ctx->lock, flags);
 
 	if (!irq_ctx->masked) {
@@ -32,7 +32,7 @@ static void vfio_platform_mask(struct vfio_platform_irq *irq_ctx)
 static int vfio_platform_mask_handler(void *opaque, void *unused)
 {
 	struct vfio_platform_irq *irq_ctx = opaque;
-
+	printk("vfio_platform_irq: vfio_platform_mask_handler, hwirq is %d",irq_ctx->hwirq);
 	vfio_platform_mask(irq_ctx);
 
 	return 0;
@@ -51,7 +51,7 @@ static int vfio_platform_set_irq_mask(struct vfio_platform_device *vdev,
 
 	if (flags & VFIO_IRQ_SET_DATA_EVENTFD) {
 		int32_t fd = *(int32_t *)data;
-
+		printk("vfio_platform_irq: vfio_platform_set_irq_mask, fd = %d ,vfio_virqfd_enable . name is %s", fd, vdev->name);
 		if (fd >= 0)
 			return vfio_virqfd_enable((void *) &vdev->irqs[index],
 						  vfio_platform_mask_handler,
@@ -78,7 +78,6 @@ static int vfio_platform_set_irq_mask(struct vfio_platform_device *vdev,
 static void vfio_platform_unmask(struct vfio_platform_irq *irq_ctx)
 {
 	unsigned long flags;
-
 	spin_lock_irqsave(&irq_ctx->lock, flags);
 
 	if (irq_ctx->masked) {
@@ -92,7 +91,7 @@ static void vfio_platform_unmask(struct vfio_platform_irq *irq_ctx)
 static int vfio_platform_unmask_handler(void *opaque, void *unused)
 {
 	struct vfio_platform_irq *irq_ctx = opaque;
-
+	printk("vfio_platform_irq: vfio_platform_unmask_handler, irq hw is %d",irq_ctx->hwirq);
 	vfio_platform_unmask(irq_ctx);
 
 	return 0;
@@ -112,6 +111,7 @@ static int vfio_platform_set_irq_unmask(struct vfio_platform_device *vdev,
 	if (flags & VFIO_IRQ_SET_DATA_EVENTFD) {
 		int32_t fd = *(int32_t *)data;
 
+		printk("vfio_platform_irq: vfio_platform_set_irq_unmask, fd = %d ,vfio_virqfd_enable . name is %s ,hwirq is %d, irqname is %s", fd, vdev->name, vdev->irqs[index].hwirq, vdev->irqs[index].name);
 		if (fd >= 0)
 			return vfio_virqfd_enable((void *) &vdev->irqs[index],
 						  vfio_platform_unmask_handler,
@@ -141,7 +141,7 @@ static irqreturn_t vfio_automasked_irq_handler(int irq, void *dev_id)
 	struct vfio_platform_irq *irq_ctx = dev_id;
 	unsigned long flags;
 	int ret = IRQ_NONE;
-
+	printk("vfio_platform_irq: vfio_automasked_irq_handler, irq_ctx->masked is %d",irq_ctx->masked);
 	spin_lock_irqsave(&irq_ctx->lock, flags);
 
 	if (!irq_ctx->masked) {
@@ -154,28 +154,37 @@ static irqreturn_t vfio_automasked_irq_handler(int irq, void *dev_id)
 
 	spin_unlock_irqrestore(&irq_ctx->lock, flags);
 
-	if (ret == IRQ_HANDLED)
+	if (ret == IRQ_HANDLED){
 		eventfd_signal(irq_ctx->trigger, 1);
-
+		printk("vfio_platform_irq, irq_handler, hwirq is %d, name is %s, the count is %d, irq_ctx->masked is %d", 
+			irq_ctx->hwirq, irq_ctx->name, irq_ctx->count,irq_ctx->masked);
+	}
+	
 	return ret;
 }
 
 static irqreturn_t vfio_irq_handler(int irq, void *dev_id)
 {
 	struct vfio_platform_irq *irq_ctx = dev_id;
-
 	eventfd_signal(irq_ctx->trigger, 1);
-
+	printk("vfio_platform_irq, vfio_irq_handler, irq_ctx hwirq is %d, name is %s, the count is %d", irq_ctx->hwirq, irq_ctx->name, irq_ctx->count);
 	return IRQ_HANDLED;
 }
+/*
+static irqreturn_t buttons_interrupt(int irq, void *dev_id)
+{	
 
+    return 0;
+}
+*/
 static int vfio_set_trigger(struct vfio_platform_device *vdev, int index,
 			    int fd, irq_handler_t handler)
 {
 	struct vfio_platform_irq *irq = &vdev->irqs[index];
 	struct eventfd_ctx *trigger;
 	int ret;
-
+	//handler = buttons_interrupt;
+	printk("vfio_platform_irq: vfio_set_trigger, fd is %d, vdev is %s", fd, vdev->name);
 	if (irq->trigger) {
 		irq_clear_status_flags(irq->hwirq, IRQ_NOAUTOEN);
 		free_irq(irq->hwirq, irq);
@@ -183,12 +192,13 @@ static int vfio_set_trigger(struct vfio_platform_device *vdev, int index,
 		eventfd_ctx_put(irq->trigger);
 		irq->trigger = NULL;
 	}
-
+	printk("vfio_set_trigger, 2");
 	if (fd < 0) /* Disable only */
 		return 0;
 
 	irq->name = kasprintf(GFP_KERNEL, "vfio-irq[%d](%s)",
 						irq->hwirq, vdev->name);
+	printk("vfio_set_trigger, irq name is %s",irq->name);
 	if (!irq->name)
 		return -ENOMEM;
 
@@ -197,21 +207,22 @@ static int vfio_set_trigger(struct vfio_platform_device *vdev, int index,
 		kfree(irq->name);
 		return PTR_ERR(trigger);
 	}
-
+	printk("vfio_set_trigger, 3");
 	irq->trigger = trigger;
-
+	printk("vfio_set_trigger, 4");
 	irq_set_status_flags(irq->hwirq, IRQ_NOAUTOEN);
 	ret = request_irq(irq->hwirq, handler, 0, irq->name, irq);
+	printk("vfio_set_trigger, 5, ret is %d",ret);
 	if (ret) {
 		kfree(irq->name);
 		eventfd_ctx_put(trigger);
 		irq->trigger = NULL;
 		return ret;
 	}
-
+	printk("vfio_set_trigger, 6, irq-> masked is %d", irq->masked);
 	if (!irq->masked)
 		enable_irq(irq->hwirq);
-
+	printk("vfio_set_trigger, 7");
 	return 0;
 }
 
@@ -222,6 +233,7 @@ static int vfio_platform_set_irq_trigger(struct vfio_platform_device *vdev,
 {
 	struct vfio_platform_irq *irq = &vdev->irqs[index];
 	irq_handler_t handler;
+	printk("vfio_platform_irq: vfio_platform_set_irq_trigger, the args are index: %d, start: %d, count: %d. flags: %d, vdev->irqs[index].flags:%d",index, start, count, flags, vdev->irqs[index].flags);
 
 	if (vdev->irqs[index].flags & VFIO_IRQ_INFO_AUTOMASKED)
 		handler = vfio_automasked_irq_handler;
@@ -229,14 +241,17 @@ static int vfio_platform_set_irq_trigger(struct vfio_platform_device *vdev,
 		handler = vfio_irq_handler;
 
 	if (!count && (flags & VFIO_IRQ_SET_DATA_NONE))
+	{	
+		printk("vfio_platform_irq: vfio_platform_set_irq_trigger, VFIO_IRQ_SET_DATA_NONE");
 		return vfio_set_trigger(vdev, index, -1, handler);
+	}
 
 	if (start != 0 || count != 1)
 		return -EINVAL;
 
 	if (flags & VFIO_IRQ_SET_DATA_EVENTFD) {
 		int32_t fd = *(int32_t *)data;
-
+		printk("vfio_platform_irq: vfio_platform_set_irq_trigger, VFIO_IRQ_SET_DATA_EVENTFD, fd is %d", fd);
 		return vfio_set_trigger(vdev, index, fd, handler);
 	}
 
@@ -245,7 +260,7 @@ static int vfio_platform_set_irq_trigger(struct vfio_platform_device *vdev,
 
 	} else if (flags & VFIO_IRQ_SET_DATA_BOOL) {
 		uint8_t trigger = *(uint8_t *)data;
-
+		printk("vfio_platform_irq: vfio_platform_set_irq_trigger, VFIO_IRQ_SET_DATA_BOOL, trigger is %d", trigger);
 		if (trigger)
 			handler(irq->hwirq, irq);
 	}
@@ -263,12 +278,15 @@ int vfio_platform_set_irqs_ioctl(struct vfio_platform_device *vdev,
 
 	switch (flags & VFIO_IRQ_SET_ACTION_TYPE_MASK) {
 	case VFIO_IRQ_SET_ACTION_MASK:
+		printk("vfio_platform_irq: vfio_platform_set_irqs_ioctl, VFIO_IRQ_SET_ACTION_MASK");
 		func = vfio_platform_set_irq_mask;
 		break;
 	case VFIO_IRQ_SET_ACTION_UNMASK:
+		printk("vfio_platform_irq: vfio_platform_set_irqs_ioctl, VFIO_IRQ_SET_ACTION_UNMASK");
 		func = vfio_platform_set_irq_unmask;
 		break;
 	case VFIO_IRQ_SET_ACTION_TRIGGER:
+		printk("vfio_platform_irq: vfio_platform_set_irqs_ioctl, VFIO_IRQ_SET_ACTION_TRIGGER");
 		func = vfio_platform_set_irq_trigger;
 		break;
 	}
@@ -282,7 +300,7 @@ int vfio_platform_set_irqs_ioctl(struct vfio_platform_device *vdev,
 int vfio_platform_irq_init(struct vfio_platform_device *vdev)
 {
 	int cnt = 0, i;
-
+	printk("vfio_platform_irq: vfio_platform_irq_init");
 	while (vdev->get_irq(vdev, cnt) >= 0)
 		cnt++;
 
@@ -320,10 +338,12 @@ err:
 void vfio_platform_irq_cleanup(struct vfio_platform_device *vdev)
 {
 	int i;
-
+	printk("vfio_platform_irq: vfio_platform_irq_cleanup");
 	for (i = 0; i < vdev->num_irqs; i++)
+	{
+		printk("vfio_set_trigger, vfio_platform_irq_cleanup");
 		vfio_set_trigger(vdev, i, -1, NULL);
-
+	}
 	vdev->num_irqs = 0;
 	kfree(vdev->irqs);
 }

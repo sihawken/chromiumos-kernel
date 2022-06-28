@@ -47,8 +47,10 @@ static void vfio_mdev_release(struct vfio_device *core_vdev)
 	struct mdev_parent *parent = mdev->type->parent;
 
 	if (likely(parent->ops->release))
+	{	
+		printk("vfio_mdev_release");
 		parent->ops->release(mdev);
-
+	}
 	module_put(THIS_MODULE);
 }
 

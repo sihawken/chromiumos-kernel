@@ -29,6 +29,9 @@ void acpi_platform_init(void);
 void acpi_pnp_init(void);
 void acpi_int340x_thermal_init(void);
 void acpi_elan0000_init(void);
+#ifdef CONFIG_ELAN9050
+void acpi_elan9050_init(void);
+#endif
 #ifdef CONFIG_ARM_AMBA
 void acpi_amba_init(void);
 #else

@@ -25,9 +25,8 @@
 #include <linux/seqlock.h>
 #include <linux/irqbypass.h>
 #include <trace/events/kvm.h>
-
 #include <kvm/iodev.h>
-
+#include <asm/ptrace.h>
 #ifdef CONFIG_HAVE_KVM_IRQFD
 
 static struct workqueue_struct *irqfd_cleanup_wq;
@@ -44,15 +43,21 @@ irqfd_inject(struct work_struct *work)
 	struct kvm_kernel_irqfd *irqfd =
 		container_of(work, struct kvm_kernel_irqfd, inject);
 	struct kvm *kvm = irqfd->kvm;
-
+	if(irqfd->gsi==15 ||irqfd->gsi== 100)
+		printk("eventfd: irqfd_inject irqfd gsi is %d",irqfd->gsi);
 	if (!irqfd->resampler) {
+		if(irqfd->gsi==15||irqfd->gsi== 100)
+			printk("eventfd: irqfd_inject irqfd gsi is %d , !irqfd->resampler",irqfd->gsi);
 		kvm_set_irq(kvm, KVM_USERSPACE_IRQ_SOURCE_ID, irqfd->gsi, 1,
 				false);
 		kvm_set_irq(kvm, KVM_USERSPACE_IRQ_SOURCE_ID, irqfd->gsi, 0,
 				false);
-	} else
+	} else {
+		if(irqfd->gsi==15||irqfd->gsi== 100)
+			printk("eventfd: irqfd_inject irqfd gsi is %d , irqfd->resampler",irqfd->gsi);
 		kvm_set_irq(kvm, KVM_IRQFD_RESAMPLE_IRQ_SOURCE_ID,
 			    irqfd->gsi, 1, false);
+	}
 }
 
 /*
@@ -67,18 +72,24 @@ irqfd_resampler_ack(struct kvm_irq_ack_notifier *kian)
 	struct kvm *kvm;
 	struct kvm_kernel_irqfd *irqfd;
 	int idx;
+	int ret;
 
 	resampler = container_of(kian,
 			struct kvm_kernel_irqfd_resampler, notifier);
 	kvm = resampler->kvm;
 
-	kvm_set_irq(kvm, KVM_IRQFD_RESAMPLE_IRQ_SOURCE_ID,
+	ret = kvm_set_irq(kvm, KVM_IRQFD_RESAMPLE_IRQ_SOURCE_ID,
 		    resampler->notifier.gsi, 0, false);
 
 	idx = srcu_read_lock(&kvm->irq_srcu);
 
-	list_for_each_entry_rcu(irqfd, &resampler->list, resampler_link)
+	list_for_each_entry_rcu(irqfd, &resampler->list, resampler_link){
+		if(irqfd->gsi==15||irqfd->gsi== 100) {
+			printk("eventfd: irqfd_resampler_ack irqfd gsi is %d, resamplefd :%d",irqfd->gsi, irqfd->resamplefd);
+		}
 		eventfd_signal(irqfd->resamplefd, 1);
+		
+	}
 
 	srcu_read_unlock(&kvm->irq_srcu, idx);
 }
@@ -130,12 +141,14 @@ irqfd_shutdown(struct work_struct *work)
 	 * until all previously outstanding events have completed
 	 */
 	flush_work(&irqfd->inject);
-
+	printk("eventfd ,irqfd_shutdown irqfd->gsi is %d", irqfd->gsi);
+	
 	if (irqfd->resampler) {
+		if(irqfd->gsi==15||irqfd->gsi==100)
+			printk("eventfd ,irqfd_shutdown irqfd->gsi is %d, irqfd->resampler", irqfd->gsi);
 		irqfd_resampler_shutdown(irqfd);
 		eventfd_ctx_put(irqfd->resamplefd);
 	}
-
 	/*
 	 * It is now safe to release the object's resources
 	 */
@@ -193,6 +206,8 @@ irqfd_wakeup(wait_queue_entry_t *wait, unsigned mode, int sync, void *key)
 	int idx;
 
 	if (flags & EPOLLIN) {
+		if(irqfd->gsi == 15||irqfd->gsi==100)
+			printk("eventfd, irqfd_wakeup");
 		idx = srcu_read_lock(&kvm->irq_srcu);
 		do {
 			seq = read_seqcount_begin(&irqfd->irq_entry_sc);
@@ -222,8 +237,8 @@ irqfd_wakeup(wait_queue_entry_t *wait, unsigned mode, int sync, void *key)
 		 * other side is required to acquire wqh->lock, which we hold
 		 */
 		if (irqfd_is_active(irqfd))
-			irqfd_deactivate(irqfd);
-
+			//irqfd_deactivate(irqfd);
+		printk("eventfd, irqfd_wakeup irqfd_deactivate, irq is %d", irqfd->gsi);
 		spin_unlock_irqrestore(&kvm->irqfds.lock, iflags);
 	}
 
@@ -319,16 +334,29 @@ kvm_irqfd_assign(struct kvm *kvm, struct kvm_irqfd *args)
 
 	irqfd->eventfd = eventfd;
 
+	if(irqfd->gsi == 15||irqfd->gsi==100)
+	{
+		printk("eventfd, irqfd->gsi is %d, args->fd is %d, args->resamplefd : %d",irqfd->gsi,args->fd ,args->resamplefd);
+	}
+
 	if (args->flags & KVM_IRQFD_FLAG_RESAMPLE) {
 		struct kvm_kernel_irqfd_resampler *resampler;
-
 		resamplefd = eventfd_ctx_fdget(args->resamplefd);
+		if(args->gsi==100)
+			printk("eventfd, KVM_IRQFD_FLAG_RESAMPLE , event is %d, args-> resamplefd is %d, resamplefd is %d",args->fd, args->resamplefd, resamplefd);
 		if (IS_ERR(resamplefd)) {
 			ret = PTR_ERR(resamplefd);
 			goto fail;
 		}
 
 		irqfd->resamplefd = resamplefd;
+
+
+		if(irqfd->gsi == 15||irqfd->gsi==100)
+		{
+			printk("eventfd, irqfd->gsi is %d, args->fd is %d, irqfd->resamplefd is %d",irqfd->gsi, args->fd, irqfd->resamplefd);
+		}
+
 		INIT_LIST_HEAD(&irqfd->resampler_link);
 
 		mutex_lock(&kvm->irqfds.resampler_lock);
@@ -341,7 +369,16 @@ kvm_irqfd_assign(struct kvm *kvm, struct kvm_irqfd *args)
 			}
 		}
 
+		if(irqfd->gsi == 15||irqfd->gsi==100)
+		{
+			printk("eventfd, irqfd->gsi is %d, resampler->notifier.gsi %d, irqfd->gsi is %d",irqfd->gsi,resampler->notifier.gsi, irqfd->gsi);
+		}
+
 		if (!irqfd->resampler) {
+			
+			if(irqfd->gsi == 15||irqfd->gsi==100)
+				printk("eventfd, irqfd->gsi is %d, !irqfd->resampler",irqfd->gsi);
+		
 			resampler = kzalloc(sizeof(*resampler),
 					    GFP_KERNEL_ACCOUNT);
 			if (!resampler) {
@@ -400,8 +437,16 @@ kvm_irqfd_assign(struct kvm *kvm, struct kvm_irqfd *args)
 	 */
 	events = vfs_poll(f.file, &irqfd->pt);
 
-	if (events & EPOLLIN)
+	if((irqfd->gsi == 15||irqfd->gsi==100) && events)
+	{
+		printk("eventfd, irqfd->gsi is %d, args->fd is %d, events vfs_poll",irqfd->gsi,args->fd);
+	}
+
+	if (events & EPOLLIN) {
+		if(irqfd->gsi == 15||irqfd->gsi==100)
+			printk("eventfd, irqfd->gsi is %d, args->fd is %d, events inject",irqfd->gsi, args->fd);
 		schedule_work(&irqfd->inject);
+	}
 
 #ifdef CONFIG_HAVE_KVM_IRQ_BYPASS
 	if (kvm_arch_has_irq_bypass()) {
@@ -457,7 +502,6 @@ bool kvm_irq_has_notifier(struct kvm *kvm, unsigned irqchip, unsigned pin)
 				srcu_read_unlock(&kvm->irq_srcu, idx);
 				return true;
 			}
-
 	srcu_read_unlock(&kvm->irq_srcu, idx);
 
 	return false;
@@ -543,6 +587,7 @@ kvm_irqfd_deassign(struct kvm *kvm, struct kvm_irqfd *args)
 			 * we flush workqueue below (we synchronize with
 			 * kvm_irq_routing_update using irqfds.lock).
 			 */
+			printk("eventfd, kvm_irqfd_deassign, irq is %d", irqfd->gsi);
 			write_seqcount_begin(&irqfd->irq_entry_sc);
 			irqfd->irq_entry.type = 0;
 			write_seqcount_end(&irqfd->irq_entry_sc);
@@ -571,7 +616,6 @@ kvm_irqfd(struct kvm *kvm, struct kvm_irqfd *args)
 
 	if (args->flags & KVM_IRQFD_FLAG_DEASSIGN)
 		return kvm_irqfd_deassign(kvm, args);
-
 	return kvm_irqfd_assign(kvm, args);
 }
 
@@ -587,7 +631,11 @@ kvm_irqfd_release(struct kvm *kvm)
 	spin_lock_irq(&kvm->irqfds.lock);
 
 	list_for_each_entry_safe(irqfd, tmp, &kvm->irqfds.items, list)
+	{
 		irqfd_deactivate(irqfd);
+			if(irqfd->gsi == 15 ||irqfd->gsi ==100)
+		printk("eventfd, kvm_irqfd_release ,kvm_irqfd_deassign, irq is %d", irqfd->gsi);
+	}
 
 	spin_unlock_irq(&kvm->irqfds.lock);
 

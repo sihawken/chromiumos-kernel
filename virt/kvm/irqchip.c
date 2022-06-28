@@ -93,7 +93,8 @@ int kvm_set_irq(struct kvm *kvm, int irq_source_id, u32 irq, int level,
 
 		ret = r + ((ret < 0) ? 0 : ret);
 	}
-
+	if(irq==15)
+		printk("eventfd, kvm_set_irq ret is %d, irq_source_id is %d ,irq is %d, level is %d", ret, irq_source_id, irq, level);
 	return ret;
 }
 

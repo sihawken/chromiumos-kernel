@@ -110,8 +110,9 @@ int vfio_virqfd_enable(void *opaque,
 	struct eventfd_ctx *ctx;
 	struct virqfd *virqfd;
 	int ret = 0;
+	int tempfd = fd;
 	__poll_t events;
-
+	printk("virqfd: vfio_virqfd_enable, origin fd : %d",tempfd);
 	virqfd = kzalloc(sizeof(*virqfd), GFP_KERNEL);
 	if (!virqfd)
 		return -ENOMEM;
@@ -124,7 +125,7 @@ int vfio_virqfd_enable(void *opaque,
 
 	INIT_WORK(&virqfd->shutdown, virqfd_shutdown);
 	INIT_WORK(&virqfd->inject, virqfd_inject);
-
+	
 	irqfd = fdget(fd);
 	if (!irqfd.file) {
 		ret = -EBADF;
@@ -138,7 +139,7 @@ int vfio_virqfd_enable(void *opaque,
 	}
 
 	virqfd->eventfd = ctx;
-
+	printk("virqfd: vfio_virqfd_enable, irqfd : %d, irqfd.file : %d, ctx is %d", irqfd, irqfd.file, ctx);
 	/*
 	 * virqfds can be released by closing the eventfd or directly
 	 * through ioctl.  These are both done through a workqueue, so
@@ -164,14 +165,17 @@ int vfio_virqfd_enable(void *opaque,
 	init_poll_funcptr(&virqfd->pt, virqfd_ptable_queue_proc);
 
 	events = vfs_poll(irqfd.file, &virqfd->pt);
-
+	printk("virqfd: vfio_virqfd_enable, vfs_poll associate eventfd to irqfd, irqfd is %d", irqfd);
 	/*
 	 * Check if there was an event already pending on the eventfd
 	 * before we registered and trigger it as if we didn't miss it.
 	 */
 	if (events & EPOLLIN) {
-		if ((!handler || handler(opaque, data)) && thread)
+		printk("virqfd: events & EPOLLIN, schedule_work , irqfd is %d", irqfd);
+		if ((!handler || handler(opaque, data)) && thread) {
+			printk("virqfd: vfio_virqfd_enable, schedule_work , irqfd is %d", irqfd);
 			schedule_work(&virqfd->inject);
+		}
 	}
 
 	/*

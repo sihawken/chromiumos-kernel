@@ -936,7 +936,7 @@ static long vfio_ioctl_check_extension(struct vfio_container *container,
 {
 	struct vfio_iommu_driver *driver;
 	long ret = 0;
-
+	
 	down_read(&container->group_lock);
 
 	driver = container->iommu_driver;
@@ -1013,7 +1013,7 @@ static long vfio_ioctl_set_iommu(struct vfio_container *container,
 {
 	struct vfio_iommu_driver *driver;
 	long ret = -ENODEV;
-
+	//pr_info("vfio_ioctl_set_iommu");
 	down_write(&container->group_lock);
 
 	/*
@@ -1066,6 +1066,7 @@ static long vfio_ioctl_set_iommu(struct vfio_container *container,
 
 		ret = __vfio_container_attach_groups(container, driver, data);
 		if (ret) {
+			printk("vfio_ioctl_set_iommu, release the module, ret is %d",ret);
 			driver->ops->release(data);
 			module_put(driver->ops->owner);
 			continue;
@@ -1226,6 +1227,7 @@ static void __vfio_group_unset_container(struct vfio_group *group)
 
 	/* Detaching the last group deprivileges a container, remove iommu */
 	if (driver && list_empty(&container->group_list)) {
+		printk("__vfio_group_unset_container , release");
 		driver->ops->release(container->iommu_data);
 		module_put(driver->ops->owner);
 		container->iommu_driver = NULL;
@@ -1367,26 +1369,25 @@ static int vfio_group_get_device_fd(struct vfio_group *group, char *buf)
 	//if (group->noiommu && !capable(CAP_SYS_RAWIO))
 	//	return -EPERM;
 	//noiommu_group = group->iommu_group;
-	pr_info("vfio_group_get_device_fd, the buf is %s", buf);
+	//pr_info("vfio_group_get_device_fd, the buf is %s", buf);
 	//pr_info("vfio_group_get_device_fd, the group is %s", (group->iommu_group)->name);
 
 	device = vfio_device_get_from_name(group, buf);
 
 	dev = device -> dev;
 
-	pr_info("vfio_group_get_device_fd, the device is %s", dev->init_name);
+	//pr_info("vfio_group_get_device_fd, the device is %s", dev->init_name);
 
 	if (IS_ERR(device)) {
 		pr_info("vfio_group_get_device_fd, IS_ERR");
 		return PTR_ERR(device);
 	}
 
-	pr_info("vfio_group_get_device_fd, ================1");
+	//pr_info("vfio_group_get_device_fd, ================1");
 	ret = device->ops->open(device);  //error
 
 	
 	if (ret) {
-		pr_info("vfio_group_get_device_fd, ===============2, ret is %d",ret);
 		vfio_device_put(device);
 		return ret;
 	}
@@ -1397,6 +1398,7 @@ static int vfio_group_get_device_fd(struct vfio_group *group, char *buf)
 	 */
 	ret = get_unused_fd_flags(O_CLOEXEC);
 	if (ret < 0) {
+		printk("vfio_group_get_device_fd , release");
 		device->ops->release(device);
 		vfio_device_put(device);
 		return ret;
@@ -1405,6 +1407,7 @@ static int vfio_group_get_device_fd(struct vfio_group *group, char *buf)
 	filep = anon_inode_getfile("[vfio-device]", &vfio_device_fops,
 				   device, O_RDWR);
 	if (IS_ERR(filep)) {
+		printk("vfio_group_get_device_fd, release not filp");
 		put_unused_fd(ret);
 		ret = PTR_ERR(filep);
 		device->ops->release(device);
@@ -1562,13 +1565,13 @@ static const struct file_operations vfio_group_fops = {
  */
 static int vfio_device_fops_release(struct inode *inode, struct file *filep)
 {
-	struct vfio_device *device = filep->private_data;
-
-	device->ops->release(device);
-
-	vfio_group_try_dissolve_container(device->group);
-
-	vfio_device_put(device);
+	//struct vfio_device *device = filep->private_data;
+	printk("vfio_device_fops_release, device->ops->release(device)");
+	//device->ops->release(device);
+	printk("vfio_device_fops_release, vfio_group_try_dissolve_container(device->group)");
+	//vfio_group_try_dissolve_container(device->group);
+	printk("vfio_device_fops_release, vfio_device_put(device)");
+	//vfio_device_put(device);
 
 	return 0;
 }
@@ -1610,7 +1613,7 @@ static ssize_t vfio_device_fops_write(struct file *filep,
 static int vfio_device_fops_mmap(struct file *filep, struct vm_area_struct *vma)
 {
 	struct vfio_device *device = filep->private_data;
-
+	//pr_info("ramoops, vfio_device_fops_mmap, vma start is %llx, end is %llx", vma->vm_start, vma->vm_end);
 	if (unlikely(!device->ops->mmap))
 		return -EINVAL;
 
@@ -1874,7 +1877,7 @@ int vfio_pin_pages(struct device *dev, unsigned long *user_pfn, int npage,
 	struct vfio_group *group;
 	struct vfio_iommu_driver *driver;
 	int ret;
-
+	//pr_info("ramoop, vfio_pin_pages");
 	if (!dev || !user_pfn || !phys_pfn || !npage)
 		return -EINVAL;
 

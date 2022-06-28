@@ -225,6 +225,7 @@ static int __iommu_probe_device(struct device *dev, struct list_head *group_list
 	group = iommu_group_get_for_dev(dev);
 	if (IS_ERR(group)) {
 		ret = PTR_ERR(group);
+		printk("__iommu_probe_device release!");
 		goto out_release;
 	}
 	iommu_group_put(group);

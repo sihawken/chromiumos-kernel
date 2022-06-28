@@ -51,3 +51,7 @@ endif
 config ELAN0000
 	bool "allow create platform device"
 	default n
+
+config ELAN9050
+        bool "allow create platform device"
+        default n

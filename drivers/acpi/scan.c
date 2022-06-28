@@ -2339,6 +2339,9 @@ int __init acpi_scan_init(void)
 #ifdef 	CONFIG_ELAN0000
 	acpi_elan0000_init();
 #endif
+#ifdef  CONFIG_ELAN9050
+	acpi_elan9050_init();
+#endif
 	acpi_amba_init();
 	acpi_init_lpit();
 
