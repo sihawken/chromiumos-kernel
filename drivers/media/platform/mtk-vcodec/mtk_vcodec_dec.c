@@ -793,10 +793,18 @@ int vb2ops_vdec_buf_prepare(struct vb2_buffer *vb)
 	q_data = mtk_vdec_get_q_data(ctx, vb->vb2_queue->type);
 
 	for (i = 0; i < q_data->fmt->num_planes; i++) {
-		if (vb2_plane_size(vb, i) < q_data->sizeimage[i]) {
-			mtk_v4l2_err("data will not fit into plane %d (%lu < %d)",
+		if (vb->planes[i].data_offset > vb2_plane_size(vb, i)) {
+			mtk_v4l2_err("data offset larger than plane size");
+			return -EINVAL;
+		}
+
+		if (vb2_plane_size(vb, i) - vb->planes[i].data_offset
+		    < q_data->sizeimage[i]) {
+			mtk_v4l2_err("data will not fit into plane %d (%lu - %u < %u)",
 				i, vb2_plane_size(vb, i),
+				vb->planes[i].data_offset,
 				q_data->sizeimage[i]);
+			return -EINVAL;
 		}
 	}
 
@@ -999,6 +1007,7 @@ int mtk_vcodec_dec_queue_init(void *priv, struct vb2_queue *src_vq,
 	src_vq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
 	src_vq->lock		= &ctx->dev->dev_mutex;
 	src_vq->dev             = &ctx->dev->plat_dev->dev;
+	src_vq->allow_cache_hints = 1;
 
 	ret = vb2_queue_init(src_vq);
 	if (ret) {
@@ -1014,6 +1023,7 @@ int mtk_vcodec_dec_queue_init(void *priv, struct vb2_queue *src_vq,
 	dst_vq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
 	dst_vq->lock		= &ctx->dev->dev_mutex;
 	dst_vq->dev             = &ctx->dev->plat_dev->dev;
+	dst_vq->allow_cache_hints = 1;
 
 	ret = vb2_queue_init(dst_vq);
 	if (ret)
