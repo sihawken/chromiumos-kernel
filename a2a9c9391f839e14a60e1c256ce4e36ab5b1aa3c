@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86332e73_90e1f2f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-28T00:05:27Z",
+      "side": 1,
+      "message": "This is the wrong hash. Should be 1c5aa0372634655d47b04f82373336645719fc7c",
+      "range": {
+        "startLine": 21,
+        "startChar": 27,
+        "endLine": 21,
+        "endChar": 67
+      },
+      "revId": "a2a9c9391f839e14a60e1c256ce4e36ab5b1aa3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f73519fb_38c6f694",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-28T00:05:27Z",
+      "side": 1,
+      "message": "LGTM other than the wrong git hash in the commit message. To confirm, I did:\n```\ngit revert --no-edit 9e4810b4e1abd550183b93daf5fea79e85b4d5b7\ngit cherry-pick 1c5aa0372634655d47b04f82373336645719fc7c\ngit cherry-pick fdf6a2f533115ec5d4d9629178f8196331f1ac50\ngit diff a2a9c9391f839e14a60e1c256ce4e36ab5b1aa3c\n```\n\nAKA I reverted the stable merge, picked cleanly upstream, picked the clean version of the stable merge, and diffed with what you had. It matched.",
+      "revId": "a2a9c9391f839e14a60e1c256ce4e36ab5b1aa3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
