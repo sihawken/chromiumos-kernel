@@ -308,11 +308,13 @@ void mt76s_txrx_worker(struct mt76_sdio *sdio)
 		ret = mt76s_tx_run_queue(dev, dev->q_mcu[MT_MCUQ_WM]);
 		if (ret > 0)
 			nframes += ret;
+		if (dev->enable_debug && nframes > 0) dev_info(dev->dev, "[Debug] %s tx %d frames", __func__, nframes);
 
 		/* rx */
 		ret = mt76s_rx_handler(dev);
 		if (ret > 0)
 			nframes += ret;
+		if (dev->enable_debug && ret > 0) dev_info(dev->dev, "[Debug] %s rx %d frames", __func__, ret);
 
 		if (test_bit(MT76_MCU_RESET, &dev->phy.state) ||
 		    test_bit(MT76_STATE_SUSPEND, &dev->phy.state)) {
@@ -339,6 +341,7 @@ void mt76s_sdio_irq(struct sdio_func *func)
 		return;
 
 	sdio_writel(sdio->func, WHLPCR_INT_EN_CLR, MCR_WHLPCR, NULL);
+	if (dev->enable_debug) dev_info(dev->dev, "[Debug] %s txrx_sched", __func__);
 	mt76_worker_schedule(&sdio->txrx_worker);
 }
 EXPORT_SYMBOL_GPL(mt76s_sdio_irq);

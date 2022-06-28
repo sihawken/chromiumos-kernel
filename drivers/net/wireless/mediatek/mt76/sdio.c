@@ -487,7 +487,10 @@ static void mt76s_status_worker(struct mt76_worker *w)
 	} while (nframes > 0);
 
 	if (resched)
+	{
+		if (dev->enable_debug) dev_info(dev->dev, "[Debug] %s txrx_sched", __func__);
 		mt76_worker_schedule(&dev->sdio.txrx_worker);
+	}
 }
 
 static void mt76s_tx_status_data(struct work_struct *work)
@@ -581,6 +584,7 @@ static void mt76s_tx_kick(struct mt76_dev *dev, struct mt76_queue *q)
 {
 	struct mt76_sdio *sdio = &dev->sdio;
 
+	if (dev->enable_debug) dev_info(dev->dev, "[Debug] %s txrx_sched", __func__);
 	mt76_worker_schedule(&sdio->txrx_worker);
 }
 

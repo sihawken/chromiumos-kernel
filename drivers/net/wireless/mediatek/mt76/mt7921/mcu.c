@@ -226,7 +226,7 @@ int mt7921_mcu_fill_message(struct mt76_dev *mdev, struct sk_buff *skb,
 	if (cmd == MCU_UNI_CMD(HIF_CTRL) ||
 	    cmd == MCU_UNI_CMD(SUSPEND) ||
 	    cmd == MCU_UNI_CMD(OFFLOAD))
-		mdev->mcu.timeout = HZ;
+		mdev->mcu.timeout = 3 * HZ;
 	else
 		mdev->mcu.timeout = 3 * HZ;
 
@@ -1254,15 +1254,20 @@ int mt7921_mcu_drv_pmctrl(struct mt7921_dev *dev)
 	struct mt76_phy *mphy = &dev->mt76.phy;
 	struct mt76_connac_pm *pm = &dev->pm;
 	int err = 0;
+	bool skip = false;
 
 	mutex_lock(&pm->mutex);
 
 	if (!test_bit(MT76_STATE_PM, &mphy->state))
+	{
+		skip = true;
 		goto out;
+	}
 
 	err = __mt7921_mcu_drv_pmctrl(dev);
 out:
 	mutex_unlock(&pm->mutex);
+	if (skip) dev_info(dev->mt76.dev, "[Debug] %s skip", __func__);
 
 	if (err)
 		mt7921_reset(&dev->mt76);
@@ -1276,15 +1281,20 @@ int mt7921_mcu_fw_pmctrl(struct mt7921_dev *dev)
 	struct mt76_phy *mphy = &dev->mt76.phy;
 	struct mt76_connac_pm *pm = &dev->pm;
 	int err = 0;
+	bool skip = false;
 
 	mutex_lock(&pm->mutex);
 
 	if (mt76_connac_skip_fw_pmctrl(mphy, pm))
+	{
+		skip = true;
 		goto out;
+	}
 
 	err = __mt7921_mcu_fw_pmctrl(dev);
 out:
 	mutex_unlock(&pm->mutex);
+	if (skip) dev_info(dev->mt76.dev, "[Debug] %s skip", __func__);
 
 	if (err)
 		mt7921_reset(&dev->mt76);

@@ -346,9 +346,14 @@ static void mt7921_remove_interface(struct ieee80211_hw *hw,
 	struct mt7921_phy *phy = mt7921_hw_phy(hw);
 	int idx = msta->wcid.idx;
 
+	dev_info(dev->mt76.dev, "[Debug] %s +++", __func__);
 	mt7921_mutex_acquire(dev);
 	mt76_connac_free_pending_tx_skbs(&dev->pm, &msta->wcid);
+	dev->mt76.enable_debug = true;
+	dev_info(dev->mt76.dev, "[Debug] %s cmd +", __func__);
 	mt76_connac_mcu_uni_add_dev(&dev->mphy, vif, &mvif->sta.wcid, false);
+	dev_info(dev->mt76.dev, "[Debug] %s cmd -", __func__);
+	dev->mt76.enable_debug = false;
 
 	rcu_assign_pointer(dev->mt76.wcid[idx], NULL);
 
@@ -362,6 +367,7 @@ static void mt7921_remove_interface(struct ieee80211_hw *hw,
 	spin_unlock_bh(&dev->sta_poll_lock);
 
 	mt76_packet_id_flush(&dev->mt76, &msta->wcid);
+	dev_info(dev->mt76.dev, "[Debug] %s ---", __func__);
 }
 
 static int mt7921_set_channel(struct mt7921_phy *phy)

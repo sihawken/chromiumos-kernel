@@ -1530,12 +1530,14 @@ void mt7921_pm_wake_work(struct work_struct *work)
 						pm.wake_work);
 	mphy = dev->phy.mt76;
 
+	dev_info(dev->mt76.dev, "[Debug] %s", __func__);
 	if (!mt7921_mcu_drv_pmctrl(dev)) {
 		struct mt76_dev *mdev = &dev->mt76;
 		int i;
 
 		if (mt76_is_sdio(mdev)) {
 			mt76_connac_pm_dequeue_skbs(mphy, &dev->pm);
+			if (mdev->enable_debug) dev_info(mdev->dev, "[Debug] %s txrx_sched", __func__);
 			mt76_worker_schedule(&mdev->sdio.txrx_worker);
 		} else {
 			mt76_for_each_q_rx(mdev, i)
@@ -1581,6 +1583,7 @@ void mt7921_pm_power_save_work(struct work_struct *work)
 		goto out;
 	}
 
+	dev_info(dev->mt76.dev, "[Debug] %s", __func__);
 	if (!mt7921_mcu_fw_pmctrl(dev)) {
 		cancel_delayed_work_sync(&mphy->mac_work);
 		return;
