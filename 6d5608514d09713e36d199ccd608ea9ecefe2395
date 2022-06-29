@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4f1761c_3feff769",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-29T04:24:37Z",
+      "side": 1,
+      "message": "Forgot: Each of the commits in the merge branch should have an \"UPSTREAM:\" or \"BACKPORT:\" tag.",
+      "revId": "6d5608514d09713e36d199ccd608ea9ecefe2395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
