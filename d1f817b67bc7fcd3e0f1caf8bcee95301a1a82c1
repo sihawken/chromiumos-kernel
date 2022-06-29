@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34f0f72c_ad944a5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-29T20:55:51Z",
+      "side": 1,
+      "message": "We don\u0027t really need these, but might as well keep the dtsi files matching.",
+      "revId": "d1f817b67bc7fcd3e0f1caf8bcee95301a1a82c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
