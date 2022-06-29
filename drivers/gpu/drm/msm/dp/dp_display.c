@@ -315,7 +315,8 @@ static void dp_display_unbind(struct device *dev, struct device *master,
 	kthread_stop(dp->ev_tsk);
 
 	/* disable all HPD interrupts */
-	dp_catalog_hpd_config_intr(dp->catalog, DP_DP_HPD_INT_MASK, false);
+	if (dp->core_initialized)
+		dp_catalog_hpd_config_intr(dp->catalog, DP_DP_HPD_INT_MASK, false);
 
 	kthread_stop(dp->ev_tsk);
 
@@ -420,9 +421,14 @@ end:
 
 static void dp_display_host_phy_init(struct dp_display_private *dp)
 {
+<<<<<<< HEAD   (dd04e9 UPSTREAM: drm/amdgpu: invert the logic in amdgpu_device_shou)
 	drm_dbg_dp(dp->drm_dev, "type=%d core_init=%d phy_init=%d\n",
 		dp->dp_display.connector_type, dp->core_initialized,
 		dp->phy_initialized);
+=======
+	DRM_DEBUG_DP("core_init=%d phy_init=%d\n",
+			dp->core_initialized, dp->phy_initialized);
+>>>>>>> BRANCH (372384 Linux 5.15.51)
 
 	if (!dp->phy_initialized) {
 		dp_ctrl_phy_init(dp->ctrl);
@@ -432,9 +438,14 @@ static void dp_display_host_phy_init(struct dp_display_private *dp)
 
 static void dp_display_host_phy_exit(struct dp_display_private *dp)
 {
+<<<<<<< HEAD   (dd04e9 UPSTREAM: drm/amdgpu: invert the logic in amdgpu_device_shou)
 	drm_dbg_dp(dp->drm_dev, "type=%d core_init=%d phy_init=%d\n",
 		dp->dp_display.connector_type, dp->core_initialized,
 		dp->phy_initialized);
+=======
+	DRM_DEBUG_DP("core_init=%d phy_init=%d\n",
+			dp->core_initialized, dp->phy_initialized);
+>>>>>>> BRANCH (372384 Linux 5.15.51)
 
 	if (dp->phy_initialized) {
 		dp_ctrl_phy_exit(dp->ctrl);
@@ -444,9 +455,13 @@ static void dp_display_host_phy_exit(struct dp_display_private *dp)
 
 static void dp_display_host_init(struct dp_display_private *dp)
 {
+<<<<<<< HEAD   (dd04e9 UPSTREAM: drm/amdgpu: invert the logic in amdgpu_device_shou)
 	drm_dbg_dp(dp->drm_dev, "type=%d core_init=%d phy_init=%d\n",
 		dp->dp_display.connector_type, dp->core_initialized,
 		dp->phy_initialized);
+=======
+	DRM_DEBUG_DP("core_initialized=%d\n", dp->core_initialized);
+>>>>>>> BRANCH (372384 Linux 5.15.51)
 
 	dp_power_init(dp->power, false);
 	dp_ctrl_reset_irq_ctrl(dp->ctrl, true);
@@ -456,9 +471,13 @@ static void dp_display_host_init(struct dp_display_private *dp)
 
 static void dp_display_host_deinit(struct dp_display_private *dp)
 {
+<<<<<<< HEAD   (dd04e9 UPSTREAM: drm/amdgpu: invert the logic in amdgpu_device_shou)
 	drm_dbg_dp(dp->drm_dev, "type=%d core_init=%d phy_init=%d\n",
 		dp->dp_display.connector_type, dp->core_initialized,
 		dp->phy_initialized);
+=======
+	DRM_DEBUG_DP("core_initialized=%d\n", dp->core_initialized);
+>>>>>>> BRANCH (372384 Linux 5.15.51)
 
 	dp_ctrl_reset_irq_ctrl(dp->ctrl, false);
 	dp_aux_deinit(dp->aux);
@@ -472,7 +491,18 @@ static int dp_display_usbpd_configure_cb(struct device *dev)
 
 	dp_display_host_phy_init(dp);
 
+<<<<<<< HEAD   (dd04e9 UPSTREAM: drm/amdgpu: invert the logic in amdgpu_device_shou)
 	return dp_display_process_hpd_high(dp);
+=======
+	dp = container_of(g_dp_display,
+			struct dp_display_private, dp_display);
+
+	dp_display_host_phy_init(dp);
+
+	rc = dp_display_process_hpd_high(dp);
+end:
+	return rc;
+>>>>>>> BRANCH (372384 Linux 5.15.51)
 }
 
 static int dp_display_usbpd_disconnect_cb(struct device *dev)
@@ -594,6 +624,11 @@ static int dp_hpd_plug_handle(struct dp_display_private *dp, u32 data)
 		return 0;
 	}
 
+<<<<<<< HEAD   (dd04e9 UPSTREAM: drm/amdgpu: invert the logic in amdgpu_device_shou)
+=======
+	dp->hpd_state = ST_CONNECT_PENDING;
+
+>>>>>>> BRANCH (372384 Linux 5.15.51)
 	ret = dp_display_usbpd_configure_cb(&dp->pdev->dev);
 	if (ret) {	/* link train failed */
 		dp->hpd_state = ST_DISCONNECTED;
@@ -727,8 +762,14 @@ static int dp_irq_hpd_handle(struct dp_display_private *dp, u32 data)
 
 	dp_display_usbpd_attention_cb(&dp->pdev->dev);
 
+<<<<<<< HEAD   (dd04e9 UPSTREAM: drm/amdgpu: invert the logic in amdgpu_device_shou)
 	drm_dbg_dp(dp->drm_dev, "After, type=%d hpd_state=%d\n",
 			dp->dp_display.connector_type, state);
+=======
+	dp_display_usbpd_attention_cb(&dp->pdev->dev);
+
+	DRM_DEBUG_DP("hpd_state=%d\n", state);
+>>>>>>> BRANCH (372384 Linux 5.15.51)
 
 	mutex_unlock(&dp->event_mutex);
 
@@ -878,7 +919,7 @@ static int dp_display_enable(struct dp_display_private *dp, u32 data)
 		return 0;
 	}
 
-	rc = dp_ctrl_on_stream(dp->ctrl);
+	rc = dp_ctrl_on_stream(dp->ctrl, data);
 	if (!rc)
 		dp_display->power_on = true;
 
@@ -1381,12 +1422,15 @@ static int dp_pm_resume(struct device *dev)
 
 	dp_catalog_ctrl_hpd_config(dp->catalog);
 
+<<<<<<< HEAD   (dd04e9 UPSTREAM: drm/amdgpu: invert the logic in amdgpu_device_shou)
 
 	if (!dp->dp_display.is_edp)
 		dp_catalog_hpd_config_intr(dp->catalog,
 				DP_DP_HPD_PLUG_INT_MASK |
 				DP_DP_HPD_UNPLUG_INT_MASK,
 				true);
+=======
+>>>>>>> BRANCH (372384 Linux 5.15.51)
 
 	if (dp_catalog_link_is_connected(dp->catalog)) {
 		/*
@@ -1447,16 +1491,29 @@ static int dp_pm_suspend(struct device *dev)
 		dp_ctrl_off_link_stream(dp->ctrl);
 
 	dp_display_host_phy_exit(dp);
+<<<<<<< HEAD   (dd04e9 UPSTREAM: drm/amdgpu: invert the logic in amdgpu_device_shou)
 
 	/* host_init will be called at pm_resume */
 	dp_display_host_deinit(dp);
 
 	dp->hpd_state = ST_SUSPENDED;
+=======
+>>>>>>> BRANCH (372384 Linux 5.15.51)
 
+<<<<<<< HEAD   (dd04e9 UPSTREAM: drm/amdgpu: invert the logic in amdgpu_device_shou)
 	drm_dbg_dp(dp->drm_dev,
 		"After, type=%d core_inited=%d phy_inited=%d power_on=%d\n",
 		dp->dp_display.connector_type, dp->core_initialized,
 		dp->phy_initialized, dp_display->power_on);
+=======
+	/* host_init will be called at pm_resume */
+	dp_display_host_deinit(dp);
+
+	dp->hpd_state = ST_SUSPENDED;
+
+	DRM_DEBUG_DP("After, core_inited=%d power_on=%d\n",
+			dp->core_initialized, dp_display->power_on);
+>>>>>>> BRANCH (372384 Linux 5.15.51)
 
 	mutex_unlock(&dp->event_mutex);
 
@@ -1665,6 +1722,7 @@ void dp_bridge_enable(struct drm_bridge *drm_bridge)
 	int rc = 0;
 	struct dp_display_private *dp_display;
 	u32 state;
+	bool force_link_train = false;
 
 	dp_display = container_of(dp, struct dp_display_private, dp_display);
 	if (!dp_display->dp_mode.drm_mode.clock) {
@@ -1699,10 +1757,17 @@ void dp_bridge_enable(struct drm_bridge *drm_bridge)
 
 	state =  dp_display->hpd_state;
 
+<<<<<<< HEAD   (dd04e9 UPSTREAM: drm/amdgpu: invert the logic in amdgpu_device_shou)
 	if (state == ST_DISPLAY_OFF)
 		dp_display_host_phy_init(dp_display);
+=======
+	if (state == ST_DISPLAY_OFF) {
+		dp_display_host_phy_init(dp_display);
+		force_link_train = true;
+	}
+>>>>>>> BRANCH (372384 Linux 5.15.51)
 
-	dp_display_enable(dp_display, 0);
+	dp_display_enable(dp_display, force_link_train);
 
 	rc = dp_display_post_enable(dp);
 	if (rc) {
@@ -1710,10 +1775,6 @@ void dp_bridge_enable(struct drm_bridge *drm_bridge)
 		dp_display_disable(dp_display, 0);
 		dp_display_unprepare(dp);
 	}
-
-	/* manual kick off plug event to train link */
-	if (state == ST_DISPLAY_OFF)
-		dp_add_event(dp_display, EV_IRQ_HPD_INT, 0, 0);
 
 	/* completed connection */
 	dp_display->hpd_state = ST_CONNECTED;

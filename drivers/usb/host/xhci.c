@@ -807,12 +807,22 @@ void xhci_shutdown(struct usb_hcd *hcd)
 	spin_lock_irqsave(&xhci->lock, flags);
 	xhci_halt(xhci);
 
+<<<<<<< HEAD   (dd04e9 UPSTREAM: drm/amdgpu: invert the logic in amdgpu_device_shou)
 	/* Power off USB3 ports*/
 	for (i = 0; i < xhci->usb3_rhub.num_ports; i++)
 		xhci_set_port_power(xhci, xhci->shared_hcd, i, false, &flags);
 	/* Power off USB2 ports*/
 	for (i = 0; i < xhci->usb2_rhub.num_ports; i++)
 		xhci_set_port_power(xhci, xhci->main_hcd, i, false, &flags);
+=======
+	/* Power off USB2 ports*/
+	for (i = 0; i < xhci->usb2_rhub.num_ports; i++)
+		xhci_set_port_power(xhci, xhci->main_hcd, i, false, &flags);
+
+	/* Power off USB3 ports*/
+	for (i = 0; i < xhci->usb3_rhub.num_ports; i++)
+		xhci_set_port_power(xhci, xhci->shared_hcd, i, false, &flags);
+>>>>>>> BRANCH (372384 Linux 5.15.51)
 
 	/* Workaround for spurious wakeups at shutdown with HSW */
 	if (xhci->quirks & XHCI_SPURIOUS_WAKEUP)
