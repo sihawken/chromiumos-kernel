@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf44edff_f4e2aec1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-29T03:21:27Z",
+      "side": 1,
+      "message": "That really looks like a completely wrong/misleading subject line.",
+      "revId": "85b7a2da9c46083e078c59362541cabcdabebd9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ea84065_d72a3343",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-29T03:21:27Z",
+      "side": 1,
+      "message": "... and description",
+      "revId": "85b7a2da9c46083e078c59362541cabcdabebd9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
