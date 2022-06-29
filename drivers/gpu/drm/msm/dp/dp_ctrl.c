@@ -1704,10 +1704,16 @@ int dp_ctrl_on_link(struct dp_ctrl *dp_ctrl)
 			break;
 		} else if (training_step == DP_TRAINING_1) {
 			/* link train_1 failed */
+<<<<<<< HEAD   (1e3865 CHROMIUM: ASoC: wm_adsp: Support asoc_component_prefix in fi)
 			if (!dp_catalog_link_is_connected(ctrl->catalog))
 				break;
 
 			dp_ctrl_read_link_status(ctrl, link_status);
+=======
+			if (!dp_catalog_link_is_connected(ctrl->catalog)) {
+				break;
+			}
+>>>>>>> BRANCH (deb587 Linux 5.10.127)
 
 			rc = dp_ctrl_link_rate_down_shift(ctrl);
 			if (rc < 0) { /* already in RBR = 1.6G */
@@ -1728,6 +1734,7 @@ int dp_ctrl_on_link(struct dp_ctrl *dp_ctrl)
 				}
 			}
 		} else if (training_step == DP_TRAINING_2) {
+<<<<<<< HEAD   (1e3865 CHROMIUM: ASoC: wm_adsp: Support asoc_component_prefix in fi)
 			/* link train_2 failed */
 			if (!dp_catalog_link_is_connected(ctrl->catalog))
 				break;
@@ -1740,6 +1747,14 @@ int dp_ctrl_on_link(struct dp_ctrl *dp_ctrl)
 			else
 				rc = dp_ctrl_link_lane_down_shift(ctrl);
 
+=======
+			/* link train_2 failed, lower lane rate */
+			if (!dp_catalog_link_is_connected(ctrl->catalog)) {
+				break;
+			}
+
+			rc = dp_ctrl_link_lane_down_shift(ctrl);
+>>>>>>> BRANCH (deb587 Linux 5.10.127)
 			if (rc < 0) {
 				/* end with failure */
 				break; /* lane == 1 already */
@@ -1763,6 +1778,17 @@ int dp_ctrl_on_link(struct dp_ctrl *dp_ctrl)
 		 */
 		dp_ctrl_clear_training_pattern(ctrl);
 
+<<<<<<< HEAD   (1e3865 CHROMIUM: ASoC: wm_adsp: Support asoc_component_prefix in fi)
+=======
+	/*
+	 * keep transmitting idle pattern until video ready
+	 * to avoid main link from loss of sync
+	 */
+	if (rc == 0)  /* link train successfully */
+		dp_ctrl_push_idle(dp_ctrl);
+	else  {
+		/* link training failed */
+>>>>>>> BRANCH (deb587 Linux 5.10.127)
 		dp_ctrl_deinitialize_mainlink(ctrl);
 		rc = -ECONNRESET;
 	}

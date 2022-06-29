@@ -103,6 +103,8 @@ struct dp_display_private {
 	struct dp_display_mode dp_mode;
 	struct msm_dp dp_display;
 
+	bool encoder_mode_set;
+
 	/* wait for audio signaling */
 	struct completion audio_comp;
 
@@ -282,7 +284,8 @@ static void dp_display_unbind(struct device *dev, struct device *master,
 	struct msm_drm_private *priv = drm->dev_private;
 
 	/* disable all HPD interrupts */
-	dp_catalog_hpd_config_intr(dp->catalog, DP_DP_HPD_INT_MASK, false);
+	if (dp->core_initialized)
+		dp_catalog_hpd_config_intr(dp->catalog, DP_DP_HPD_INT_MASK, false);
 
 	kthread_stop(dp->ev_tsk);
 
@@ -322,9 +325,31 @@ static void dp_display_send_hpd_event(struct msm_dp *dp_display)
 }
 
 
+<<<<<<< HEAD   (1e3865 CHROMIUM: ASoC: wm_adsp: Support asoc_component_prefix in fi)
+static int dp_display_send_hpd_notification(struct dp_display_private *dp,
+					    bool hpd)
+=======
+static void dp_display_set_encoder_mode(struct dp_display_private *dp)
+>>>>>>> BRANCH (deb587 Linux 5.10.127)
+{
+<<<<<<< HEAD   (1e3865 CHROMIUM: ASoC: wm_adsp: Support asoc_component_prefix in fi)
+=======
+	struct msm_drm_private *priv = dp->dp_display.drm_dev->dev_private;
+	struct msm_kms *kms = priv->kms;
+
+	if (!dp->encoder_mode_set && dp->dp_display.encoder &&
+				kms->funcs->set_encoder_mode) {
+		kms->funcs->set_encoder_mode(kms,
+				dp->dp_display.encoder, false);
+
+		dp->encoder_mode_set = true;
+	}
+}
+
 static int dp_display_send_hpd_notification(struct dp_display_private *dp,
 					    bool hpd)
 {
+>>>>>>> BRANCH (deb587 Linux 5.10.127)
 	if ((hpd && dp->dp_display.is_connected) ||
 			(!hpd && !dp->dp_display.is_connected)) {
 		DRM_DEBUG_DP("HPD already %s\n", (hpd ? "on" : "off"));
@@ -337,7 +362,10 @@ static int dp_display_send_hpd_notification(struct dp_display_private *dp,
 
 	dp->dp_display.is_connected = hpd;
 
+<<<<<<< HEAD   (1e3865 CHROMIUM: ASoC: wm_adsp: Support asoc_component_prefix in fi)
 	DRM_DEBUG_DP("hpd=%d\n", hpd);
+=======
+>>>>>>> BRANCH (deb587 Linux 5.10.127)
 	dp_display_send_hpd_event(&dp->dp_display);
 
 	return 0;
@@ -395,6 +423,8 @@ static void dp_display_host_init(struct dp_display_private *dp, int reset)
 
 	if (dp->usbpd->orientation == ORIENTATION_CC2)
 		flip = true;
+
+	dp_display_set_encoder_mode(dp);
 
 	dp_power_init(dp->power, flip);
 	dp_ctrl_host_init(dp->ctrl, flip, reset);
@@ -469,10 +499,15 @@ static int dp_display_handle_irq_hpd(struct dp_display_private *dp)
 {
 	u32 sink_request = dp->link->sink_request;
 
+<<<<<<< HEAD   (1e3865 CHROMIUM: ASoC: wm_adsp: Support asoc_component_prefix in fi)
 	DRM_DEBUG_DP("%d\n", sink_request);
 	if (dp->hpd_state == ST_DISCONNECTED) {
 		if (sink_request & DP_LINK_STATUS_UPDATED) {
 			DRM_DEBUG_DP("Disconnected sink_request: %d\n", sink_request);
+=======
+	if (dp->hpd_state == ST_DISCONNECTED) {
+		if (sink_request & DP_LINK_STATUS_UPDATED) {
+>>>>>>> BRANCH (deb587 Linux 5.10.127)
 			DRM_ERROR("Disconnected, no DP_LINK_STATUS_UPDATED\n");
 			return -EINVAL;
 		}
@@ -490,13 +525,35 @@ static int dp_display_usbpd_attention_cb(struct device *dev)
 {
 	int rc = 0;
 	u32 sink_request;
+<<<<<<< HEAD   (1e3865 CHROMIUM: ASoC: wm_adsp: Support asoc_component_prefix in fi)
 	struct dp_display_private *dp = dev_get_dp_display_private(dev);
+=======
+	struct dp_display_private *dp;
+	struct dp_usbpd *hpd;
+
+	if (!dev) {
+		DRM_ERROR("invalid dev\n");
+		return -EINVAL;
+	}
+
+	dp = container_of(g_dp_display,
+			struct dp_display_private, dp_display);
+	if (!dp) {
+		DRM_ERROR("no driver data found\n");
+		return -ENODEV;
+	}
+>>>>>>> BRANCH (deb587 Linux 5.10.127)
+
+	hpd = dp->usbpd;
 
 	/* check for any test request issued by sink */
 	rc = dp_link_process_request(dp->link);
 	if (!rc) {
 		sink_request = dp->link->sink_request;
+<<<<<<< HEAD   (1e3865 CHROMIUM: ASoC: wm_adsp: Support asoc_component_prefix in fi)
 		DRM_DEBUG_DP("hpd_state=%d sink_request=%d\n", dp->hpd_state, sink_request);
+=======
+>>>>>>> BRANCH (deb587 Linux 5.10.127)
 		if (sink_request & DS_PORT_STATUS_CHANGED)
 			rc = dp_display_handle_port_ststus_changed(dp);
 		else
@@ -519,7 +576,10 @@ static int dp_hpd_plug_handle(struct dp_display_private *dp, u32 data)
 	mutex_lock(&dp->event_mutex);
 
 	state =  dp->hpd_state;
+<<<<<<< HEAD   (1e3865 CHROMIUM: ASoC: wm_adsp: Support asoc_component_prefix in fi)
 	DRM_DEBUG_DP("hpd_state=%d\n", state);
+=======
+>>>>>>> BRANCH (deb587 Linux 5.10.127)
 	if (state == ST_DISPLAY_OFF || state == ST_SUSPENDED) {
 		mutex_unlock(&dp->event_mutex);
 		return 0;
@@ -545,6 +605,7 @@ static int dp_hpd_plug_handle(struct dp_display_private *dp, u32 data)
 	if (ret) {	/* link train failed */
 		hpd->hpd_high = 0;
 		dp->hpd_state = ST_DISCONNECTED;
+<<<<<<< HEAD   (1e3865 CHROMIUM: ASoC: wm_adsp: Support asoc_component_prefix in fi)
 
 		if (ret == -ECONNRESET) { /* cable unplugged */
 			dp->core_initialized = false;
@@ -554,10 +615,23 @@ static int dp_hpd_plug_handle(struct dp_display_private *dp, u32 data)
 		/* start sentinel checking in case of missing uevent */
 		dp_add_event(dp, EV_CONNECT_PENDING_TIMEOUT, 0, tout);
 	}
+=======
+>>>>>>> BRANCH (deb587 Linux 5.10.127)
 
+<<<<<<< HEAD   (1e3865 CHROMIUM: ASoC: wm_adsp: Support asoc_component_prefix in fi)
 	/* enable HDP irq_hpd/replug interrupt */
 	dp_catalog_hpd_config_intr(dp->catalog,
 		DP_DP_IRQ_HPD_INT_MASK | DP_DP_HPD_REPLUG_INT_MASK, true);
+=======
+		if (ret == -ECONNRESET) { /* cable unplugged */
+			dp->core_initialized = false;
+		}
+
+	} else {
+		/* start sentinel checking in case of missing uevent */
+		dp_add_event(dp, EV_CONNECT_PENDING_TIMEOUT, 0, tout);
+	}
+>>>>>>> BRANCH (deb587 Linux 5.10.127)
 
 	mutex_unlock(&dp->event_mutex);
 
@@ -608,6 +682,7 @@ static int dp_hpd_unplug_handle(struct dp_display_private *dp, u32 data)
 	mutex_lock(&dp->event_mutex);
 
 	state = dp->hpd_state;
+<<<<<<< HEAD   (1e3865 CHROMIUM: ASoC: wm_adsp: Support asoc_component_prefix in fi)
 
 	/* disable irq_hpd/replug interrupts */
 	dp_catalog_hpd_config_intr(dp->catalog,
@@ -628,6 +703,9 @@ static int dp_hpd_unplug_handle(struct dp_display_private *dp, u32 data)
 	}
 
 	if (state == ST_DISCONNECT_PENDING) {
+=======
+	if (state == ST_DISCONNECT_PENDING || state == ST_DISCONNECTED) {
+>>>>>>> BRANCH (deb587 Linux 5.10.127)
 		mutex_unlock(&dp->event_mutex);
 		return 0;
 	}
@@ -691,11 +769,16 @@ static int dp_irq_hpd_handle(struct dp_display_private *dp, u32 data)
 
 	/* irq_hpd can happen at either connected or disconnected state */
 	state =  dp->hpd_state;
+<<<<<<< HEAD   (1e3865 CHROMIUM: ASoC: wm_adsp: Support asoc_component_prefix in fi)
 	if (state == ST_DISPLAY_OFF || state == ST_SUSPENDED) {
+=======
+	if (state == ST_DISPLAY_OFF) {
+>>>>>>> BRANCH (deb587 Linux 5.10.127)
 		mutex_unlock(&dp->event_mutex);
 		return 0;
 	}
 
+<<<<<<< HEAD   (1e3865 CHROMIUM: ASoC: wm_adsp: Support asoc_component_prefix in fi)
 	if (state == ST_CONNECT_PENDING) {
 		/* wait until ST_CONNECTED */
 		dp_add_event(dp, EV_IRQ_HPD_INT, 0, 1); /* delay = 1 */
@@ -715,6 +798,12 @@ static int dp_irq_hpd_handle(struct dp_display_private *dp, u32 data)
 		dp->core_initialized = false;
 	}
 	DRM_DEBUG_DP("hpd_state=%d\n", state);
+=======
+	ret = dp_display_usbpd_attention_cb(&dp->pdev->dev);
+	if (ret == -ECONNRESET) { /* cable unplugged */
+		dp->core_initialized = false;
+	}
+>>>>>>> BRANCH (deb587 Linux 5.10.127)
 
 	mutex_unlock(&dp->event_mutex);
 
@@ -860,6 +949,11 @@ static int dp_display_enable(struct dp_display_private *dp, u32 data)
 		return 0;
 	}
 
+	if (dp_display->power_on) {
+		DRM_DEBUG_DP("Link already setup, return\n");
+		return 0;
+	}
+
 	rc = dp_ctrl_on_stream(dp->ctrl);
 	if (!rc)
 		dp_display->power_on = true;
@@ -889,6 +983,9 @@ static int dp_display_post_enable(struct msm_dp *dp_display)
 static int dp_display_disable(struct dp_display_private *dp, u32 data)
 {
 	struct msm_dp *dp_display = &dp->dp_display;
+
+	if (!dp_display->power_on)
+		return 0;
 
 	if (!dp_display->power_on)
 		return 0;
@@ -1334,12 +1431,17 @@ static int dp_pm_resume(struct device *dev)
 
 	dp_catalog_ctrl_hpd_config(dp->catalog);
 
+<<<<<<< HEAD   (1e3865 CHROMIUM: ASoC: wm_adsp: Support asoc_component_prefix in fi)
 	/*
 	 * set sink to normal operation mode -- D0
 	 * before dpcd read
 	 */
 	dp_link_psm_config(dp->link, &dp->panel->link_info, false);
+=======
+	status = dp_catalog_link_is_connected(dp->catalog);
+>>>>>>> BRANCH (deb587 Linux 5.10.127)
 
+<<<<<<< HEAD   (1e3865 CHROMIUM: ASoC: wm_adsp: Support asoc_component_prefix in fi)
 	if (dp_catalog_link_is_connected(dp->catalog)) {
 		sink_count = drm_dp_read_sink_count(dp->aux);
 		if (sink_count < 0)
@@ -1354,11 +1456,17 @@ static int dp_pm_resume(struct device *dev)
 	 * also only signal audio when disconnected
 	 */
 	if (dp->link->sink_count) {
+=======
+	if (status)
+>>>>>>> BRANCH (deb587 Linux 5.10.127)
 		dp->dp_display.is_connected = true;
-	} else {
+	else
 		dp->dp_display.is_connected = false;
+<<<<<<< HEAD   (1e3865 CHROMIUM: ASoC: wm_adsp: Support asoc_component_prefix in fi)
 		dp_display_handle_plugged_change(dp_display, false);
 	}
+=======
+>>>>>>> BRANCH (deb587 Linux 5.10.127)
 
 	DRM_DEBUG_DP("After, sink_count=%d is_connected=%d core_inited=%d power_on=%d\n",
 			dp->link->sink_count, dp->dp_display.is_connected,
@@ -1395,9 +1503,12 @@ static int dp_pm_suspend(struct device *dev)
 	/* host_init will be called at pm_resume */
 	dp->core_initialized = false;
 
+<<<<<<< HEAD   (1e3865 CHROMIUM: ASoC: wm_adsp: Support asoc_component_prefix in fi)
 	DRM_DEBUG_DP("After, core_inited=%d power_on=%d\n",
 			dp->core_initialized, dp_display->power_on);
 
+=======
+>>>>>>> BRANCH (deb587 Linux 5.10.127)
 	mutex_unlock(&dp->event_mutex);
 
 	return 0;
@@ -1550,7 +1661,11 @@ int msm_dp_display_enable(struct msm_dp *dp, struct drm_encoder *encoder)
 	state =  dp_display->hpd_state;
 
 	if (state == ST_DISPLAY_OFF)
+<<<<<<< HEAD   (1e3865 CHROMIUM: ASoC: wm_adsp: Support asoc_component_prefix in fi)
 		dp_display_host_init(dp_display, true);
+=======
+		dp_display_host_init(dp_display);
+>>>>>>> BRANCH (deb587 Linux 5.10.127)
 
 	dp_display_enable(dp_display, 0);
 
