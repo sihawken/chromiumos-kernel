@@ -16,6 +16,23 @@
       "message": "Note that this and the related dt-bindings patch were reverted at the last second before v5.17 was released. The bus-type value is all wrong. The driver changes were kept around, so this will still work.",
       "revId": "b5505d370763503983185e757baa1f4d61d3db6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15b610ea_e7b4814c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-06-29T08:19:15Z",
+      "side": 1,
+      "message": "This is no longer correct, nor needed.",
+      "revId": "b5505d370763503983185e757baa1f4d61d3db6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
