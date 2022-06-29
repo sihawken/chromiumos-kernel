@@ -390,7 +390,10 @@ struct hci_dev {
 	__u32		clock;
 	__u16		advmon_allowlist_duration;
 	__u16		advmon_no_filter_duration;
+<<<<<<< HEAD   (b133e2 CHROMIUM: Merge 'v5.10.118' into release-R96-14268.B-chromeo)
 	__u8		enable_advmon_interleave_scan;
+=======
+>>>>>>> BRANCH (9cae50 Linux 5.10.126)
 
 	__u16		devid_source;
 	__u16		devid_vendor;
