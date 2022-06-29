@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4714ff2b_0f896ea7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273388
+      },
+      "writtenOn": "2022-06-29T08:59:01Z",
+      "side": 1,
+      "message": "currently ath11k_reg_update_chan_list() with wait\u003dtrue only run in workqueue of struct ath11k_base, so it will not effect the suspend/resume time cost.\nIt means it has a thread owned by ath11k, maybe it wait 20s o 40s, but it should not disturb suspend/resume, \nbecause they are many thread is sleep state in system for all time.\nonly the wait run in the thread of suspend/resume, such as wiphy_resume/wiphy_suspend, then it will disturb system suspend/resume. \nyou can see the log below, it takes 26863/48201 usecs for suspend/resume.\n[  181.276887] ieee80211 phy0: calling wiphy_suspend+0x0/0x105 [cfg80211] @ 3901, parent: 0000:01:00.0\n[  181.304407] ieee80211 phy0: wiphy_suspend+0x0/0x105 [cfg80211] returned 0 after 26863 usecs\n[  190.848246] ieee80211 phy0: calling wiphy_resume+0x0/0x137 [cfg80211] @ 3897, parent: 0000:01:00.0\n[  190.897629] ieee80211 phy0: wiphy_resume+0x0/0x137 [cfg80211] returned 0 after 48201 usecs",
+      "revId": "9e230cb527e861648fb379b8137997f2ce1ed11c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
