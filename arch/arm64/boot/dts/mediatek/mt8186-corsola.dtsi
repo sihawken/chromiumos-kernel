@@ -324,24 +324,13 @@
 		status = "disabled";
 	};
 
-	usb_p0_vbus: regulator@0 {
-		compatible = "regulator-fixed";
-		regulator-name = "vbus0";
-		regulator-min-microvolt = <5000000>;
-		regulator-max-microvolt = <5000000>;
-		enable-active-high;
-		regulator-always-on;
-		gpio = <&pio 91 GPIO_ACTIVE_HIGH>;
-	};
-
-	usb_p1_vbus: regulator@1 {
+	usb_p1_vbus: vbus-regulator {
 		compatible = "regulator-fixed";
 		regulator-name = "vbus1";
 		regulator-min-microvolt = <5000000>;
 		regulator-max-microvolt = <5000000>;
 		enable-active-high;
-		regulator-always-on;
-		gpio = <&pio 94 GPIO_ACTIVE_HIGH>;
+		gpio = <&pio 148 GPIO_ACTIVE_HIGH>;
 	};
 
 	wifi_pwrseq: wifi-pwrseq {
@@ -1599,7 +1588,7 @@
 };
 
 &xhci0 {
-	vbus-supply = <&usb_p0_vbus>;
+	vbus-supply = <&pp3300_s3>;
 	status = "okay";
 };
 
