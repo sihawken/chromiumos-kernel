@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b5c9825_d1c5a53e",
+        "filename": "Documentation/devicetree/bindings/net/fibocom,fm101.yaml",
+        "patchSetId": 16
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-30T02:53:07Z",
+      "side": 1,
+      "message": "Is the power sequence only for ChromeOS platform? If not, why do you need to state it here? If yes, this means different platform requests different power sequence?",
+      "range": {
+        "startLine": 10,
+        "startChar": 44,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "636516ca221fd657092ac12693255c47962fbf73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a022514_b96697e1",
+        "filename": "drivers/net/wwan/Kconfig",
+        "patchSetId": 16
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-30T02:53:07Z",
+      "side": 1,
+      "message": "Is the power sequence only for MTK platform? If not, why do you need to state it here? If yes, this means different platform requests different power sequence?",
+      "revId": "636516ca221fd657092ac12693255c47962fbf73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
