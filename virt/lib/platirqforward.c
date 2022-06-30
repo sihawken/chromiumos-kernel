@@ -188,7 +188,19 @@ static int platform_set_irqs_ioctl_trigger(uint32_t irq_number_host, void *data,
 
 	irq->irq_num = irq_number_host;
 	irq->flags = flags;
-	irq->is_masked = false;
+
+	/*
+	 * For level-triggered interrupts we postpone enabling irq until the first
+	 * unmask event in plat_irq_forward_unmask_handler_level(), assuming that
+	 * we receive this event when the guest unmasks this irq for the first time.
+	 * This way we prevent receiving bogus interrupts when a device is in an
+	 * undefined state yet, not properly initialized by its guest driver.
+	 *
+	 * NOTE: this relies on a change in KVM for sending resample events not only
+	 * when the guest issues EOI but also when the guest unmasks irq.
+	 */
+	irq->is_masked = is_level;
+
 	spin_lock_init(&irq->spinlock);
 	list_add(&irq->list, &plat_fwd_irq_list);
 
@@ -233,15 +245,6 @@ int platform_set_irqs_ioctl_level_unmask(uint32_t irq_number_host, void *data,
 	error = plat_irq_forward_irqfd_enable(
 				plat_irq_forward_unmask_handler_level,
 				irq, &irq->unmask, fd);
-
-	if (!(flags & PLAT_IRQ_FORWARD_SET_LEVEL_SCI_FOR_GPE_UNMASK_EVENTFD)) {
-		/*
-		 * TODO: Investigate whether we can postphone enabling
-		 * until guest requests it.
-		 */
-		enable_irq(irq->irq_num);
-		pr_info("%s: %d is enabled.\n", __func__, irq->irq_num);
-	}
 
 err:
 	mutex_unlock(&plat_fwd_irq_mutex);
