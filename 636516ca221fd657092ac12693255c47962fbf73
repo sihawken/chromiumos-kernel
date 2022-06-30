@@ -26,6 +26,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab14ae34_dfc68b60",
+        "filename": "Documentation/devicetree/bindings/net/fibocom,fm101.yaml",
+        "patchSetId": 16
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-30T02:57:25Z",
+      "side": 1,
+      "message": "This is lte-w-disable\n\nSame for below",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "636516ca221fd657092ac12693255c47962fbf73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e97a6a1d_7912b091",
+        "filename": "Documentation/devicetree/bindings/net/fibocom,fm101.yaml",
+        "patchSetId": 16
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-30T02:57:25Z",
+      "side": 1,
+      "message": "wrong name",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "636516ca221fd657092ac12693255c47962fbf73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a022514_b96697e1",
         "filename": "drivers/net/wwan/Kconfig",
         "patchSetId": 16
