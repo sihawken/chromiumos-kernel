@@ -20,7 +20,7 @@
 #include <linux/sched.h>
 #include <linux/sched/idle.h>
 #include <linux/hypervisor.h>
-
+#include <linux/kallsyms.h>
 #include "smpboot.h"
 
 enum {
@@ -276,6 +276,11 @@ int smp_call_function_single(int cpu, smp_call_func_t func, void *info,
 	int this_cpu;
 	int err;
 
+	char fname[KSYM_SYMBOL_LEN];
+	sprint_symbol(fname, (unsigned long)func);
+
+	printk(KERN_INFO "[%s] : cpu = %d, func = %s, info = %d, wait = %d\n",__func__, cpu, fname, info, wait);
+
 	/*
 	 * prevent preemption and reschedule on another processor,
 	 * as well as CPU removal
@@ -414,6 +419,10 @@ void smp_call_function_many(const struct cpumask *mask,
 {
 	struct call_function_data *cfd;
 	int cpu, next_cpu, this_cpu = smp_processor_id();
+	char fname[KSYM_SYMBOL_LEN];
+	sprint_symbol(fname, (unsigned long)func);
+
+	printk(KERN_INFO "[%s] : fun = %s, info = %d, wait = %d, mask = %llx\n", __func__, fname, info, wait, mask);
 
 	/*
 	 * Can deadlock when called with interrupts disabled.
