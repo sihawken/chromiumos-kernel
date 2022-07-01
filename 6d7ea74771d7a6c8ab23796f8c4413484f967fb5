@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86209927_c989a975",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-villager-r1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-07-01T23:33:09Z",
+      "side": 1,
+      "message": "Are you sure that this is all you need for villager?\n\nComparing the end result of what you have now with what you had before, it looks like a bunch of things migrated from the `wcd9385.dtsi` file to the CRD file. I assume that means we also need to migrate them to the villager file? Like:\n\nLike all this stuff:\n```\n\u0026lpass_rx_macro {\n\tstatus \u003d \"okay\";\n};\n\n\u0026lpass_tx_macro {\n\tstatus \u003d \"okay\";\n};\n\n\u0026lpass_va_macro {\n\tstatus \u003d \"okay\";\n};\n\n\u0026swr0 {\n\tstatus \u003d \"okay\";\n};\n\n\u0026swr1 {\n\tstatus \u003d \"okay\";\n};\n\n\u0026wcd9385 {\n\tstatus \u003d \"okay\";\n};\n\n\n\n\u0026lpass_dmic01_clk {\n\tdrive-strength \u003d \u003c8\u003e;\n\tbias-disable;\n};\n\n\u0026lpass_dmic01_clk_sleep {\n\tdrive-strength \u003d \u003c2\u003e;\n};\n\n\u0026lpass_dmic01_data {\n\tbias-pull-down;\n};\n\n\u0026lpass_dmic23_clk {\n\tdrive-strength \u003d \u003c8\u003e;\n\tbias-disable;\n};\n\n\u0026lpass_dmic23_clk_sleep {\n\tdrive-strength \u003d \u003c2\u003e;\n};\n\n\u0026lpass_dmic23_data {\n\tbias-pull-down;\n};\n\n\u0026lpass_rx_swr_clk {\n\tdrive-strength \u003d \u003c2\u003e;\n\tslew-rate \u003d \u003c1\u003e;\n\tbias-disable;\n};\n\n\u0026lpass_rx_swr_clk_sleep {\n\tbias-pull-down;\n};\n\n\u0026lpass_rx_swr_data {\n\tdrive-strength \u003d \u003c2\u003e;\n\tslew-rate \u003d \u003c1\u003e;\n\tbias-bus-hold;\n};\n\n\u0026lpass_rx_swr_data_sleep {\n\tbias-pull-down;\n};\n\n\u0026lpass_tx_swr_clk {\n\tdrive-strength \u003d \u003c2\u003e;\n\tslew-rate \u003d \u003c1\u003e;\n\tbias-disable;\n};\n\n\u0026lpass_tx_swr_clk_sleep {\n\tbias-pull-down;\n};\n\n\u0026lpass_tx_swr_data {\n\tdrive-strength \u003d \u003c2\u003e;\n\tslew-rate \u003d \u003c1\u003e;\n\tbias-bus-hold;\n};\n```\n\nI\u0027m not sure why exactly those migrated--I haven\u0027t been following the discussion upstream...",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 46
+      },
+      "revId": "6d7ea74771d7a6c8ab23796f8c4413484f967fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
