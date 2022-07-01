@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6344dffa_6130bfeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525637
+      },
+      "writtenOn": "2022-07-01T08:53:50Z",
+      "side": 1,
+      "message": "Hi reviewers,\n\nThis CL is basically a hci_sync version of https://crrev.com/c/2598001 + https://crrev.com/c/2580543.\n\nPlease help take a look, thanks!",
+      "revId": "41b50bc9346309203b77f8705937f0f32c8f4685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
