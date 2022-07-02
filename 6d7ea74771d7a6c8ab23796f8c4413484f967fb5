@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c785908b_5483ae79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2022-07-02T07:36:38Z",
+      "side": 1,
+      "message": "I am asking Qcom to upstream sc7280-herobrine-audio-wcd9385.dtsi with this version: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.15/arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-wcd9385.dtsi?q\u003dsc7280-herobrine-audio-wcd9385.dts\u0026ss\u003dchromiumos%2Fchromiumos%2Fcodesearch",
+      "revId": "6d7ea74771d7a6c8ab23796f8c4413484f967fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86209927_c989a975",
