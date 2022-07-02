@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e96e1b_969a251c",
+        "filename": "drivers/gpu/drm/amd/display/dc/dcn10/dcn10_hw_sequencer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1309,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2022-07-02T21:34:40Z",
+      "side": 1,
+      "message": "Sounds like we are working around another bug? Is there a tracker for the fix? Or is this working as intended?",
+      "revId": "8fc2cbbdbf595844d6b09f76413ee75210f69efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e041f1_079e77fb",
+        "filename": "drivers/gpu/drm/amd/display/dc/dcn10/dcn10_hw_sequencer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2022-07-02T21:34:40Z",
+      "side": 1,
+      "message": "nit: obtain",
+      "range": {
+        "startLine": 1312,
+        "startChar": 56,
+        "endLine": 1312,
+        "endChar": 62
+      },
+      "revId": "8fc2cbbdbf595844d6b09f76413ee75210f69efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
