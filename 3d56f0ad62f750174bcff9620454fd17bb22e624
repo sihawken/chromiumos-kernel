@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c591b88b_1103e801",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-07-02T18:40:56Z",
+      "side": 1,
+      "message": "Stable release includes 580bd75f91c3 (\"drm: remove drm_fb_helper_modinit\") which conflicts with various other changes made in chromeos-4.14. The conflicts are however due to context changes, and the removed code looks exactly the same. Keep both the stable release change as well as the local changes.\n\n",
+      "revId": "3d56f0ad62f750174bcff9620454fd17bb22e624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
