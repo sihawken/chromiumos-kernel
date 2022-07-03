@@ -81,6 +81,30 @@
       },
       "revId": "8fc2cbbdbf595844d6b09f76413ee75210f69efc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fb8a30c_b8d5d2a6",
+        "filename": "drivers/gpu/drm/amd/display/dc/dcn10/dcn10_hw_sequencer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2022-07-03T22:58:36Z",
+      "side": 1,
+      "message": "Ahh, better to leave as is.",
+      "parentUuid": "70b12890_b3ec06f7",
+      "range": {
+        "startLine": 1312,
+        "startChar": 56,
+        "endLine": 1312,
+        "endChar": 62
+      },
+      "revId": "8fc2cbbdbf595844d6b09f76413ee75210f69efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
