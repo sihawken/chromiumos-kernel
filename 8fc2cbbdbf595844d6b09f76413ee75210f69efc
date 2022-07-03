@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "413f7a77_91cae01f",
+        "filename": "drivers/gpu/drm/amd/display/dc/dcn10/dcn10_hw_sequencer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1309,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2022-07-03T17:32:51Z",
+      "side": 1,
+      "message": "Hi Rob,\nThis is working as intended. The fix is targeted towards lower bin part which has lesser display pipes due to one pipe fused. The same silicon with unfused part has 4 display pipes. So, the right method is to check timing_generator_count instead of num_timing_generator.",
+      "parentUuid": "d3e96e1b_969a251c",
+      "revId": "8fc2cbbdbf595844d6b09f76413ee75210f69efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2e041f1_079e77fb",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-02T21:34:40Z",
       "side": 1,
       "message": "nit: obtain",
+      "range": {
+        "startLine": 1312,
+        "startChar": 56,
+        "endLine": 1312,
+        "endChar": 62
+      },
+      "revId": "8fc2cbbdbf595844d6b09f76413ee75210f69efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70b12890_b3ec06f7",
+        "filename": "drivers/gpu/drm/amd/display/dc/dcn10/dcn10_hw_sequencer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2022-07-03T17:32:51Z",
+      "side": 1,
+      "message": "It\u0027s a UPSTREAM patch, do we want to edit and mark it as BACKPORT or continue with the same spelling mistake in comment ?",
+      "parentUuid": "a2e041f1_079e77fb",
       "range": {
         "startLine": 1312,
         "startChar": 56,
