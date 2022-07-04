@@ -2678,6 +2678,9 @@ intel_dp_compute_config(struct intel_encoder *encoder,
 	struct intel_digital_connector_state *intel_conn_state =
 		to_intel_digital_connector_state(conn_state);
 	int ret = 0, output_bpp;
+	const struct drm_display_mode *fixed_mode;
+	const struct drm_display_mode *downclock_mode =
+	                intel_panel_downclock_mode(intel_connector, &pipe_config->hw.adjusted_mode);
 
 	if (HAS_PCH_SPLIT(dev_priv) && !HAS_DDI(dev_priv) && port != PORT_A)
 		pipe_config->has_pch_encoder = true;
@@ -2753,14 +2756,20 @@ intel_dp_compute_config(struct intel_encoder *encoder,
 			       &pipe_config->dp_m_n,
 			       pipe_config->fec_enable);
 
-	if (intel_connector->panel.downclock_mode != NULL &&
+	if (INTEL_GEN(dev_priv) >= 9 || IS_BROADWELL(dev_priv))
+		pipe_config->seamless_m_n = true;
+
+	if (!downclock_mode)
+		DRM_ERROR("Vidya: downclock mode is NULL\n");
+
+	if (downclock_mode != NULL &&
 		dev_priv->vbt.drrs_type == SEAMLESS_DRRS_SUPPORT) {
 			pipe_config->has_drrs = true;
 			if (INTEL_GEN(dev_priv) >= 9 || IS_BROADWELL(dev_priv))
 				pipe_config->seamless_m_n = true;
 			intel_link_compute_m_n(output_bpp,
 					       pipe_config->lane_count,
-					       intel_connector->panel.downclock_mode->clock,
+					       downclock_mode->clock,
 					       pipe_config->port_clock,
 					       &pipe_config->dp_m2_n2,
 					       pipe_config->fec_enable);
@@ -6634,6 +6643,7 @@ static int intel_dp_get_modes(struct drm_connector *connector)
 {
 	struct intel_connector *intel_connector = to_intel_connector(connector);
 	struct edid *edid;
+	int num_modes = 0;
 
 	edid = intel_connector->detect_edid;
 	if (edid) {
@@ -6659,11 +6669,11 @@ static int intel_dp_get_modes(struct drm_connector *connector)
 					      intel_dp->downstream_ports);
 		if (mode) {
 			drm_mode_probed_add(connector, mode);
-			return 1;
+			num_modes++;
 		}
 	}
 
-	return 0;
+	return num_modes;
 }
 
 static int
@@ -7387,7 +7397,10 @@ static void intel_dp_set_drrs_state(struct drm_i915_private *dev_priv,
 {
 	struct intel_dp *intel_dp = dev_priv->drrs.dp;
 	struct intel_crtc *intel_crtc = to_intel_crtc(crtc_state->uapi.crtc);
+	struct intel_connector *intel_connector = intel_dp->attached_connector;
 	enum drrs_refresh_rate_type index = DRRS_HIGH_RR;
+	const struct drm_display_mode *downclock_mode =
+	                intel_panel_downclock_mode(intel_connector, &crtc_state->hw.adjusted_mode);
 
 	if (refresh_rate <= 0) {
 		drm_dbg_kms(&dev_priv->drm,
@@ -7411,7 +7424,7 @@ static void intel_dp_set_drrs_state(struct drm_i915_private *dev_priv,
 		return;
 	}
 
-	if (intel_dp->attached_connector->panel.downclock_mode->vrefresh ==
+	if (downclock_mode->vrefresh ==
 			refresh_rate)
 		index = DRRS_LOW_RR;
 
@@ -7512,6 +7525,8 @@ void intel_edp_drrs_disable(struct intel_dp *intel_dp,
 			    const struct intel_crtc_state *old_crtc_state)
 {
 	struct drm_i915_private *dev_priv = dp_to_i915(intel_dp);
+	const struct drm_display_mode *fixed_mode =
+		intel_panel_preferred_fixed_mode(intel_dp->attached_connector);
 
 	if (!old_crtc_state->has_drrs)
 		return;
@@ -7523,8 +7538,7 @@ void intel_edp_drrs_disable(struct intel_dp *intel_dp,
 	}
 
 	if (dev_priv->drrs.refresh_rate_type == DRRS_LOW_RR)
-		intel_dp_set_drrs_state(dev_priv, old_crtc_state,
-			intel_dp->attached_connector->panel.fixed_mode->vrefresh);
+		intel_dp_set_drrs_state(dev_priv, old_crtc_state, fixed_mode->vrefresh);
 
 	dev_priv->drrs.dp = NULL;
 	mutex_unlock(&dev_priv->drrs.mutex);
@@ -7534,13 +7548,21 @@ void intel_edp_drrs_disable(struct intel_dp *intel_dp,
 
 static void intel_edp_drrs_downclock_work(struct work_struct *work)
 {
+	return;
+
+#if 0
 	struct drm_i915_private *dev_priv =
 		container_of(work, typeof(*dev_priv), drrs.work.work);
 	struct intel_dp *intel_dp;
+	struct intel_crtc *intel_crtc = container_of(work, typeof(*intel_crtc), drrs.work.work);
+	const struct drm_display_mode *downclock_mode;
+	struct intel_connector *intel_connector; = intel_dp->attached_connector;
 
 	mutex_lock(&dev_priv->drrs.mutex);
 
 	intel_dp = dev_priv->drrs.dp;
+	intel_connector = intel_dp->attached_connector;
+	downclock_mode = intel_panel_downclock_mode(intel_connector, &(intel_crtc->config)->hw.adjusted_mode);
 
 	if (!intel_dp)
 		goto unlock;
@@ -7557,11 +7579,12 @@ static void intel_edp_drrs_downclock_work(struct work_struct *work)
 		struct drm_crtc *crtc = dp_to_dig_port(intel_dp)->base.base.crtc;
 
 		intel_dp_set_drrs_state(dev_priv, to_intel_crtc(crtc)->config,
-			intel_dp->attached_connector->panel.downclock_mode->vrefresh);
+			downclock_mode->vrefresh);
 	}
 
 unlock:
 	mutex_unlock(&dev_priv->drrs.mutex);
+#endif
 }
 
 /**
@@ -7577,6 +7600,8 @@ unlock:
 void intel_edp_drrs_invalidate(struct drm_i915_private *dev_priv,
 			       unsigned int frontbuffer_bits)
 {
+	return;
+#if 0
 	struct drm_crtc *crtc;
 	enum pipe pipe;
 
@@ -7600,9 +7625,10 @@ void intel_edp_drrs_invalidate(struct drm_i915_private *dev_priv,
 	/* invalidate means busy screen hence upclock */
 	if (frontbuffer_bits && dev_priv->drrs.refresh_rate_type == DRRS_LOW_RR)
 		intel_dp_set_drrs_state(dev_priv, to_intel_crtc(crtc)->config,
-			dev_priv->drrs.dp->attached_connector->panel.fixed_mode->vrefresh);
+			fixed_mode->vrefresh);
 
 	mutex_unlock(&dev_priv->drrs.mutex);
+#endif
 }
 
 /**
@@ -7620,6 +7646,8 @@ void intel_edp_drrs_invalidate(struct drm_i915_private *dev_priv,
 void intel_edp_drrs_flush(struct drm_i915_private *dev_priv,
 			  unsigned int frontbuffer_bits)
 {
+	return;
+#if 0
 	struct drm_crtc *crtc;
 	enum pipe pipe;
 
@@ -7653,6 +7681,7 @@ void intel_edp_drrs_flush(struct drm_i915_private *dev_priv,
 		schedule_delayed_work(&dev_priv->drrs.work,
 				msecs_to_jiffies(1000));
 	mutex_unlock(&dev_priv->drrs.mutex);
+#endif
 }
 
 /**
@@ -7713,7 +7742,7 @@ intel_dp_drrs_init(struct intel_connector *connector)
 	INIT_DELAYED_WORK(&dev_priv->drrs.work, intel_edp_drrs_downclock_work);
 	mutex_init(&dev_priv->drrs.mutex);
 
-	intel_panel_add_edid_downclock_mode(connector);
+	//intel_panel_add_edid_downclock_mode(connector);
 
 	dev_priv->drrs.refresh_rate_type = DRRS_HIGH_RR;
 	drm_dbg_kms(&dev_priv->drm,
@@ -7727,7 +7756,6 @@ static bool intel_edp_init_connector(struct intel_dp *intel_dp,
 	struct drm_device *dev = &dev_priv->drm;
 	struct drm_connector *connector = &intel_connector->base;
 	struct drm_display_mode *fixed_mode;
-	struct drm_display_mode *downclock_mode = NULL;
 	bool has_dpcd;
 	enum pipe pipe = INVALID_PIPE;
 	intel_wakeref_t wakeref;
@@ -7784,8 +7812,8 @@ static bool intel_edp_init_connector(struct intel_dp *intel_dp,
 	}
 	intel_connector->edid = edid;
 
-	intel_panel_add_edid_fixed_modes(intel_connector,
-		dev_priv->vbt.drrs_type != DRRS_TYPE_NONE);
+	intel_panel_add_edid_fixed_modes(intel_connector, 1);
+//		dev_priv->vbt.drrs_type != DRRS_TYPE_NONE);
 
 	/* fallback to VBT if available for eDP */
 	if (!intel_panel_preferred_fixed_mode(intel_connector))

@@ -222,9 +222,10 @@ static enum drm_mode_status
 intel_dvo_mode_valid(struct drm_connector *connector,
 		     struct drm_display_mode *mode)
 {
+	struct intel_connector *intel_connector = to_intel_connector(connector);
 	struct intel_dvo *intel_dvo = intel_attached_dvo(to_intel_connector(connector));
 	const struct drm_display_mode *fixed_mode =
-		to_intel_connector(connector)->panel.fixed_mode;
+		intel_panel_fixed_mode(intel_connector, mode);
 	int max_dotclk = to_i915(connector->dev)->max_dotclk_freq;
 	int target_clock = mode->clock;
 
@@ -380,6 +381,7 @@ static const struct drm_encoder_funcs intel_dvo_enc_funcs = {
 	.destroy = intel_dvo_enc_destroy,
 };
 
+#if 0
 /*
  * Attempts to get a fixed panel timing for LVDS (currently only the i830).
  *
@@ -400,6 +402,7 @@ intel_dvo_get_current_mode(struct intel_encoder *encoder)
 
 	return mode;
 }
+#endif
 
 static enum port intel_dvo_port(i915_reg_t dvo_reg)
 {
@@ -552,7 +555,7 @@ void intel_dvo_init(struct drm_i915_private *dev_priv)
 			 * headers, likely), so for now, just get the current
 			 * mode being output through DVO.
 			 */
-			intel_panel_init(intel_connector->panel);
+			intel_panel_init(intel_connector);
 			intel_dvo->panel_wants_dither = true;
 		}
 

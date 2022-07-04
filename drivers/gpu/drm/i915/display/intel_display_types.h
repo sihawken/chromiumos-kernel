@@ -224,6 +224,12 @@ struct intel_encoder {
 	const struct drm_connector *audio_connector;
 };
 
+enum drrstype {
+	DRRS_TYPE_NONE,
+	DRRS_TYPE_STATIC,
+	DRRS_TYPE_SEAMLESS,
+};
+
 struct intel_panel {
 	struct list_head fixed_modes;
 

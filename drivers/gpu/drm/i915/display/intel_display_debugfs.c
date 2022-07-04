@@ -601,6 +601,7 @@ static void intel_panel_info(struct seq_file *m, struct intel_connector *connect
 	list_for_each_entry(fixed_mode, &connector->panel.fixed_modes, head)
 		intel_seq_print_mode(m, 2, fixed_mode);
 
+}
 
 static void intel_hdcp_info(struct seq_file *m,
 			    struct intel_connector *intel_connector)
@@ -1061,7 +1062,6 @@ static void drrs_status_per_crtc(struct seq_file *m,
 {
 	struct drm_i915_private *dev_priv = to_i915(dev);
 	struct i915_drrs *drrs = &dev_priv->drrs;
-	int vrefresh = 0;
 	struct drm_connector *connector;
 	struct drm_connector_list_iter conn_iter;
 
@@ -1096,21 +1096,6 @@ static void drrs_status_per_crtc(struct seq_file *m,
 		panel = &drrs->dp->attached_connector->panel;
 		seq_printf(m, "\t\tBusy_frontbuffer_bits: 0x%X",
 					drrs->busy_frontbuffer_bits);
-
-		seq_puts(m, "\n\t\t");
-		if (drrs->refresh_rate_type == DRRS_HIGH_RR) {
-			seq_puts(m, "DRRS_State: DRRS_HIGH_RR\n");
-			vrefresh = panel->fixed_mode->vrefresh;
-		} else if (drrs->refresh_rate_type == DRRS_LOW_RR) {
-			seq_puts(m, "DRRS_State: DRRS_LOW_RR\n");
-			vrefresh = panel->downclock_mode->vrefresh;
-		} else {
-			seq_printf(m, "DRRS_State: Unknown(%d)\n",
-						drrs->refresh_rate_type);
-			mutex_unlock(&drrs->mutex);
-			return;
-		}
-		seq_printf(m, "\t\tVrefresh: %d", vrefresh);
 
 		seq_puts(m, "\n\t\t");
 		mutex_unlock(&drrs->mutex);
