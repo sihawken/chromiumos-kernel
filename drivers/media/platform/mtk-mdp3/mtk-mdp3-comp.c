@@ -193,7 +193,7 @@ static int wait_rdma_event(struct mdp_comp_ctx *ctx, struct mdp_cmdq_cmd *cmd)
 	u8 subsys_id = ctx->comp->subsys_id;
 
 	if (ctx->comp->alias_id == 0)
-		MM_REG_WAIT(cmd, RDMA0_DONE);
+		MM_REG_WAIT(cmd, ctx->comp->gce_event[MDP_GCE_EVENT_EOF]);
 	else
 		dev_err(dev, "Do not support RDMA1_DONE event\n");
 
@@ -417,7 +417,7 @@ static int wait_wrot_event(struct mdp_comp_ctx *ctx, struct mdp_cmdq_cmd *cmd)
 	u8 subsys_id = ctx->comp->subsys_id;
 
 	if (ctx->comp->alias_id == 0)
-		MM_REG_WAIT(cmd, WROT0_DONE);
+		MM_REG_WAIT(cmd, ctx->comp->gce_event[MDP_GCE_EVENT_EOF]);
 	else
 		dev_err(dev, "Do not support WROT1_DONE event\n");
 
@@ -522,7 +522,7 @@ static int wait_wdma_event(struct mdp_comp_ctx *ctx, struct mdp_cmdq_cmd *cmd)
 	phys_addr_t base = ctx->comp->reg_base;
 	u8 subsys_id = ctx->comp->subsys_id;
 
-	MM_REG_WAIT(cmd, WDMA0_DONE);
+	MM_REG_WAIT(cmd, ctx->comp->gce_event[MDP_GCE_EVENT_EOF]);
 	/* Disable WDMA */
 	MM_REG_WRITE(cmd, subsys_id, base, WDMA_EN, 0x0, BIT(0));
 	return 0;
@@ -648,6 +648,22 @@ static const struct mdp_comp_info mdp_comp_dt_info[MDP_MAX_COMP_COUNT] = {
 	[MDP_COMP_WDMA]		= {1, 0, 0},
 	[MDP_COMP_CCORR0]	= {1, 0, 0},
 };
+
+static bool is_dma_capable(const enum mdp_comp_type type)
+{
+	return (type == MDP_COMP_TYPE_RDMA ||
+		type == MDP_COMP_TYPE_WROT ||
+		type == MDP_COMP_TYPE_WDMA);
+}
+
+static bool is_bypass_gce_event(const enum mdp_comp_type type)
+{
+	/*
+	 * Subcomponent PATH is only used for the direction of data flow and
+	 * dose not need to wait for GCE event.
+	 */
+	return (type == MDP_COMP_TYPE_PATH);
+}
 
 static int mdp_comp_get_id(enum mdp_comp_type type, int alias_id)
 {
@@ -778,6 +794,7 @@ static int mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
 	int clk_num;
 	int clk_ofst;
 	int i;
+	s32 event;
 
 	if (id < 0 || id >= MDP_MAX_COMP_COUNT) {
 		dev_err(dev, "Invalid component id %d\n", id);
@@ -800,6 +817,26 @@ static int mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
 	}
 
 	mdp_get_subsys_id(dev, node, comp);
+
+	/* Set GCE SOF event */
+	if (is_bypass_gce_event(comp->type) ||
+	    of_property_read_u32_index(node, "mediatek,gce-events",
+				       MDP_GCE_EVENT_SOF, &event))
+		event = MDP_GCE_NO_EVENT;
+
+	comp->gce_event[MDP_GCE_EVENT_SOF] = event;
+
+	/* Set GCE EOF event */
+	if (is_dma_capable(comp->type)) {
+		if (of_property_read_u32_index(node, "mediatek,gce-events",
+					       MDP_GCE_EVENT_EOF, &event)) {
+			dev_err(dev, "Component id %d has no EOF\n", id);
+			return -EINVAL;
+		}
+	} else
+		event = MDP_GCE_NO_EVENT;
+
+	comp->gce_event[MDP_GCE_EVENT_EOF] = event;
 
 	return 0;
 }
@@ -941,9 +978,7 @@ int mdp_comp_config(struct mdp_dev *mdp)
 
 		/* Only DMA capable components need the pm control */
 		comp->comp_dev = NULL;
-		if (comp->type != MDP_COMP_TYPE_RDMA &&
-		    comp->type != MDP_COMP_TYPE_WROT &&
-		    comp->type != MDP_COMP_TYPE_WDMA)
+		if (!is_dma_capable(comp->type))
 			continue;
 
 		pdev = of_find_device_by_node(node);
