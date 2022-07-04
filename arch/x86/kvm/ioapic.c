@@ -37,6 +37,7 @@
 #include <linux/slab.h>
 #include <linux/export.h>
 #include <linux/nospec.h>
+#include <linux/manatee.h>
 #include <asm/processor.h>
 #include <asm/page.h>
 #include <asm/current.h>
@@ -369,7 +370,8 @@ static void ioapic_write_indirect(struct kvm_ioapic *ioapic, u32 val)
 		mask_after = e->fields.mask;
 		if (mask_before != mask_after) {
 			kvm_fire_mask_notifiers(ioapic->kvm, KVM_IRQCHIP_IOAPIC, index, mask_after);
-			if (!mask_after && ioapic->ack_pending & (1 << index)) {
+			if (!mask_after && (ioapic->ack_pending & (1 << index) ||
+			    manatee_hyp_domain())) {
 				spin_unlock(&ioapic->lock);
 				kvm_notify_acked_irq(ioapic->kvm, KVM_IRQCHIP_IOAPIC, index);
 				spin_lock(&ioapic->lock);
