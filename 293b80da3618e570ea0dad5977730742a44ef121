@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d77bbb26_08054f7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-07-04T01:05:22Z",
+      "side": 1,
+      "message": "I assume the code to set max_provision_sectors in dm-thin is not here, as only only the loop device calls blk_queue_max_provision_sectors().",
+      "revId": "293b80da3618e570ea0dad5977730742a44ef121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f3f7229_a2f7c3df",
+        "filename": "drivers/md/dm-table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1698,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-07-04T01:05:22Z",
+      "side": 1,
+      "message": "Prefer positive logic and use !device_provision_capable() in dm_table_supports_provision().",
+      "revId": "293b80da3618e570ea0dad5977730742a44ef121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
