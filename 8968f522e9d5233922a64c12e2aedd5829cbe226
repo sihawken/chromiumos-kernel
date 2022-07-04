@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "394c27a5_b95b4dbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2022-07-04T05:54:22Z",
+      "side": 1,
+      "message": "You could pick upstream commit c654dc379379 (\"drm/i915/selftests: remove duplicate include in mock_region.c\") for this CL.",
+      "revId": "8968f522e9d5233922a64c12e2aedd5829cbe226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
