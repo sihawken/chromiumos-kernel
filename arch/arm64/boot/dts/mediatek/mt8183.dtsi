@@ -1926,33 +1926,7 @@
 			interrupts = <GIC_SPI 217 IRQ_TYPE_LEVEL_LOW>;
 			power-domains = <&spm MT8183_POWER_DOMAIN_DISP>;
 			mediatek,gce-events = <CMDQ_EVENT_MUTEX_STREAM_DONE0>,
-					      <CMDQ_EVENT_MUTEX_STREAM_DONE1>,
-					      <CMDQ_EVENT_MDP_RDMA0_SOF>,
-					      <CMDQ_EVENT_MDP_RDMA0_EOF>,
-					      <CMDQ_EVENT_MDP_RSZ0_SOF>,
-					      <CMDQ_EVENT_MDP_RSZ1_SOF>,
-					      <CMDQ_EVENT_MDP_TDSHP_SOF>,
-					      <CMDQ_EVENT_MDP_WROT0_SOF>,
-					      <CMDQ_EVENT_MDP_WROT0_EOF>,
-					      <CMDQ_EVENT_MDP_WDMA0_SOF>,
-					      <CMDQ_EVENT_MDP_WDMA0_EOF>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_0>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_1>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_2>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_3>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_4>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_5>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_6>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_7>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_8>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_9>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_10>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_11>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_12>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_13>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_14>,
-					      <CMDQ_EVENT_WPE_A_DONE>,
-					      <CMDQ_EVENT_SPE_B_DONE>;
+					      <CMDQ_EVENT_MUTEX_STREAM_DONE1>;
 		};
 
 		larb0: larb@14017000 {

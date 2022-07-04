@@ -7,7 +7,6 @@
 #ifndef __MTK_MDP3_COMP_H__
 #define __MTK_MDP3_COMP_H__
 
-#include <linux/soc/mediatek/mtk-mmsys.h>
 #include "mtk-mdp3-cmdq.h"
 
 #define MM_REG_WRITE_MASK(cmd, id, base, ofst, val, mask, ...) \

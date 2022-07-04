@@ -38,7 +38,6 @@ struct mdp_platform_config {
 	bool	rdma_upsample_repeat_only;
 	bool	rsz_disable_dcm_small_sample;
 	bool	wrot_filter_constraint;
-	u32	gce_event_offset;
 };
 
 /* indicate which mutex is used by each pipepline */
@@ -54,6 +53,7 @@ struct mtk_mdp_driver_data {
 	const struct of_device_id *mdp_probe_infra;
 	const struct mdp_platform_config *mdp_cfg;
 	const u32 *mdp_mutex_table_idx;
+	const u32 *mdp_gce_event;
 };
 
 struct mdp_dev {

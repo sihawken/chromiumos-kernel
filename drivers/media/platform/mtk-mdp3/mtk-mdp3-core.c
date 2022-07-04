@@ -4,6 +4,7 @@
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
+#include <dt-bindings/gce/mt8183-gce.h>
 #include <linux/clk.h>
 #include <linux/module.h>
 #include <linux/of_platform.h>
@@ -27,7 +28,6 @@ static const struct mdp_platform_config mt8183_plat_cfg = {
 	.rdma_upsample_repeat_only	= true,
 	.rsz_disable_dcm_small_sample	= false,
 	.wrot_filter_constraint		= false,
-	.gce_event_offset		= 2,
 };
 
 static const struct of_device_id mt8183_mdp_probe_infra[MDP_INFRA_MAX] = {
@@ -47,10 +47,40 @@ static const u32 mt8183_mutex_idx[MDP_MAX_COMP_COUNT] = {
 	[MDP_COMP_CCORR0] = MUTEX_MOD_IDX_MDP_CCORR0,
 };
 
+static const u32 mt8183_gce_event[MDP_MAX_EVENT_COUNT] = {
+	[RDMA0_SOF] = CMDQ_EVENT_MDP_RDMA0_SOF,
+	[RDMA0_DONE] = CMDQ_EVENT_MDP_RDMA0_EOF,
+	[RSZ0_SOF] = CMDQ_EVENT_MDP_RSZ0_SOF,
+	[RSZ1_SOF] = CMDQ_EVENT_MDP_RSZ1_SOF,
+	[TDSHP0_SOF] = CMDQ_EVENT_MDP_TDSHP_SOF,
+	[WROT0_SOF] = CMDQ_EVENT_MDP_WROT0_SOF,
+	[WROT0_DONE] = CMDQ_EVENT_MDP_WROT0_EOF,
+	[WDMA0_SOF] = CMDQ_EVENT_MDP_WDMA0_SOF,
+	[WDMA0_DONE] = CMDQ_EVENT_MDP_WDMA0_EOF,
+	[ISP_P2_0_DONE] = CMDQ_EVENT_ISP_FRAME_DONE_P2_0,
+	[ISP_P2_1_DONE] = CMDQ_EVENT_ISP_FRAME_DONE_P2_1,
+	[ISP_P2_2_DONE] = CMDQ_EVENT_ISP_FRAME_DONE_P2_2,
+	[ISP_P2_3_DONE] = CMDQ_EVENT_ISP_FRAME_DONE_P2_3,
+	[ISP_P2_4_DONE] = CMDQ_EVENT_ISP_FRAME_DONE_P2_4,
+	[ISP_P2_5_DONE] = CMDQ_EVENT_ISP_FRAME_DONE_P2_5,
+	[ISP_P2_6_DONE] = CMDQ_EVENT_ISP_FRAME_DONE_P2_6,
+	[ISP_P2_7_DONE] = CMDQ_EVENT_ISP_FRAME_DONE_P2_7,
+	[ISP_P2_8_DONE] = CMDQ_EVENT_ISP_FRAME_DONE_P2_8,
+	[ISP_P2_9_DONE] = CMDQ_EVENT_ISP_FRAME_DONE_P2_9,
+	[ISP_P2_10_DONE] = CMDQ_EVENT_ISP_FRAME_DONE_P2_10,
+	[ISP_P2_11_DONE] = CMDQ_EVENT_ISP_FRAME_DONE_P2_11,
+	[ISP_P2_12_DONE] = CMDQ_EVENT_ISP_FRAME_DONE_P2_12,
+	[ISP_P2_13_DONE] = CMDQ_EVENT_ISP_FRAME_DONE_P2_13,
+	[ISP_P2_14_DONE] = CMDQ_EVENT_ISP_FRAME_DONE_P2_14,
+	[WPE_DONE] = CMDQ_EVENT_WPE_A_DONE,
+	[WPE_B_DONE] = CMDQ_EVENT_SPE_B_DONE
+};
+
 static const struct mtk_mdp_driver_data mt8183_mdp_driver_data = {
 	.mdp_probe_infra = mt8183_mdp_probe_infra,
 	.mdp_cfg = &mt8183_plat_cfg,
 	.mdp_mutex_table_idx = mt8183_mutex_idx,
+	.mdp_gce_event = mt8183_gce_event,
 };
 
 static const struct of_device_id mdp_of_ids[] = {
@@ -192,9 +222,7 @@ static int mdp_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct mdp_dev *mdp;
-	struct device_node *mdp_node;
 	struct platform_device *mm_pdev;
-	u32 event_ofst;
 	int ret, i;
 
 	mdp = kzalloc(sizeof(*mdp), GFP_KERNEL);
@@ -226,29 +254,11 @@ static int mdp_probe(struct platform_device *pdev)
 		}
 	}
 
-	mdp_node = dev_of_node(&mm_pdev->dev);
-	if (!mdp_node) {
-		ret = -ENODEV;
-		goto err_return;
-	}
-	event_ofst = mdp->mdp_data->mdp_cfg->gce_event_offset;
-	for (i = RDMA0_SOF; i < MDP_MAX_EVENT_COUNT; i++) {
-		s32 event_id;
-
-		if (!dev)
-			return -EINVAL;
-
-		if (of_property_read_u32_index(mdp_node,
-					       "mediatek,gce-events",
-					       i + event_ofst, &event_id)) {
-			dev_err(dev, "can't parse gce-events property");
-
-			return -ENODEV;
-		}
-		mdp->event[i] = (event_id < 0) ? -i : event_id;
-		dev_dbg(dev, "Get event id:%d\n", mdp->event[i]);
-	}
-	of_node_put(mdp_node);
+	if (mdp->mdp_data->mdp_gce_event)
+		for (i = RDMA0_SOF; i < MDP_MAX_EVENT_COUNT; i++)
+			mdp->event[i] = mdp->mdp_data->mdp_gce_event[i];
+	else
+		dev_err(dev, "No GCE events are set.");
 
 	ret = mdp_comp_config(mdp);
 	if (ret) {
