@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4cf0421_106c140d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-07-06T15:19:03Z",
+      "side": 1,
+      "message": "\u003e crash.SelinuxViolation.mock_consent:  SetUpCrashTest failed: failed to get daemon store\n\nNothing related to this patch.",
+      "parentUuid": "dda7d10e_a4998e12",
+      "revId": "8fc2cbbdbf595844d6b09f76413ee75210f69efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3e96e1b_969a251c",
