@@ -34,6 +34,24 @@
       "parentUuid": "04e97cc8_1eb0063e",
       "revId": "686076767f26a3e273d5122dbb59f27398065488",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a358e650_a02b9b8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-07-06T15:55:33Z",
+      "side": 1,
+      "message": "\u003e We didn\u0027t find the previous commit: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3681662 in upstream, but our commit will depend on that commit.\n\nRight. That was a temporary change downstream that we want to remove / replace with upstream ASAP. If you need the -r1 dts file to exist upstream then your patches should add it.",
+      "parentUuid": "539c5e0a_d476466c",
+      "revId": "686076767f26a3e273d5122dbb59f27398065488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
