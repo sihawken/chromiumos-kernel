@@ -478,6 +478,20 @@ static void ps8640_bridge_detach(struct drm_bridge *bridge)
 	drm_dp_aux_unregister(&bridge_to_ps8640(bridge)->aux);
 }
 
+static enum drm_connector_status ps8640_bridge_detect(struct drm_bridge *bridge)
+{
+	struct ps8640 *ps_bridge = bridge_to_ps8640(bridge);
+	struct device *dev = &ps_bridge->page[PAGE0_DP_CNTL]->dev;
+	int ret;
+
+	pm_runtime_get_sync(dev);
+	ret = _ps8640_wait_hpd_asserted(ps_bridge, 200 * 1000);
+	pm_runtime_put_autosuspend(dev);
+
+	return !ret ? connector_status_connected :
+		      connector_status_disconnected;
+}
+
 static struct edid *ps8640_bridge_get_edid(struct drm_bridge *bridge,
 					   struct drm_connector *connector)
 {
@@ -521,6 +535,7 @@ static void ps8640_runtime_disable(void *data)
 static const struct drm_bridge_funcs ps8640_bridge_funcs = {
 	.attach = ps8640_bridge_attach,
 	.detach = ps8640_bridge_detach,
+	.detect = ps8640_bridge_detect,
 	.get_edid = ps8640_bridge_get_edid,
 	.post_disable = ps8640_post_disable,
 	.pre_enable = ps8640_pre_enable,
@@ -638,6 +653,9 @@ static int ps8640_probe(struct i2c_client *client)
 	 */
 	if (!ps8640_of_panel_on_aux_bus(&client->dev))
 		ps_bridge->bridge.ops = DRM_BRIDGE_OP_EDID;
+
+	/* TEST-ONLY(b/237432849) */
+	ps_bridge->bridge.ops |= DRM_BRIDGE_OP_DETECT;
 
 	/*
 	 * Get MIPI DSI resources early. These can return -EPROBE_DEFER so
