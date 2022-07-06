@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dda7d10e_a4998e12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1424529
+      },
+      "writtenOn": "2022-07-06T07:34:38Z",
+      "side": 1,
+      "message": "Any inputs for the failure logs",
+      "revId": "8fc2cbbdbf595844d6b09f76413ee75210f69efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3e96e1b_969a251c",
         "filename": "drivers/gpu/drm/amd/display/dc/dcn10/dcn10_hw_sequencer.c",
         "patchSetId": 1
