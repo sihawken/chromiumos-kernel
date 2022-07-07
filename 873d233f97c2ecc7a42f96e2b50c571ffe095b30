@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1221a60_74521f6e",
+        "filename": "sound/soc/intel/avs/pcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-07T20:30:20Z",
+      "side": 1,
+      "message": "on start we pause first? is this an intermediate state between stopped and run?",
+      "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef2082b5_38ad687e",
+        "filename": "sound/soc/intel/avs/pcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-07T20:30:20Z",
+      "side": 1,
+      "message": "if im reading this right, this is the same as above, can we extract into another function?",
+      "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36282570_0ea824b1",
+        "filename": "sound/soc/intel/avs/pcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-07T20:30:20Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d06589b_3e797c0d",
+        "filename": "sound/soc/intel/avs/pcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-07T20:30:20Z",
+      "side": 1,
+      "message": "why xor?",
+      "range": {
+        "startLine": 928,
+        "startChar": 29,
+        "endLine": 928,
+        "endChar": 30
+      },
+      "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c9c158c_9d1ba07a",
+        "filename": "sound/soc/intel/avs/pcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-07T20:30:20Z",
+      "side": 1,
+      "message": "nit: might be worth breaking this apart for readibility e.g.\n\nif (!data-\u003epath)\n  return 0\nif (rtd-\u003edai_link-\u003eignore_suspend)\n  return 0",
+      "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52742e5e_4aa41f2f",
+        "filename": "sound/soc/intel/avs/pcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-07T20:30:20Z",
+      "side": 1,
+      "message": "is reset on failure done by asoc?",
+      "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
