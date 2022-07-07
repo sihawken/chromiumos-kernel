@@ -950,7 +950,6 @@ static int mtk_dp_aux_do_transfer(struct mtk_dp *mtk_dp, bool is_read, u8 cmd,
 
 		usleep_range(MTK_DP_AUX_WRITE_READ_WAIT_TIME_US,
 			     MTK_DP_AUX_WRITE_READ_WAIT_TIME_US * 2);
-		dev_err(mtk_dp->dev, "AUX err: wait completion timeout\n");
 		return -ETIMEDOUT;
 	}
 
@@ -2486,7 +2485,7 @@ static ssize_t mtk_dp_aux_transfer(struct drm_dp_aux *mtk_aux,
 	}
 
 	if (msg->size == 0) {
-		retry = 32;
+		retry = 7;
 		while (retry--) {
 			ret = mtk_dp_aux_do_transfer(mtk_dp, is_read, request,
 						     msg->address + accessed_bytes,
@@ -2500,7 +2499,7 @@ static ssize_t mtk_dp_aux_transfer(struct drm_dp_aux *mtk_aux,
 			size_t to_access =
 				min_t(size_t, DP_AUX_MAX_PAYLOAD_BYTES,
 				      msg->size - accessed_bytes);
-			retry = 32;
+			retry = 7;
 			while (retry--) {
 				ret = mtk_dp_aux_do_transfer(
 					mtk_dp, is_read, request,
