@@ -21,6 +21,7 @@
 #include <linux/magic.h>
 #include <linux/pseudo_fs.h>
 #include <linux/page_reporting.h>
+#include <linux/log2.h>
 
 /*
  * Balloon device works in 4K page units.  So each page is pointed to by
@@ -309,47 +310,53 @@ static void set_pfn_range(struct virtio_balloon *vb, struct page *page)
 static unsigned fill_balloon(struct virtio_balloon *vb, size_t num)
 {
 	unsigned num_allocated_pages;
-	unsigned num_pfns;
 	struct page *page;
 	bool out_of_puff = false;
 	LIST_HEAD(pages);
 	u64 start;
+	unsigned int order;
+	unsigned int i;
 
 	start = ktime_get_boottime_ns();
+
+	mutex_lock(&vb->balloon_lock);
 
 	/* We can only do one array worth at a time. */
 	num = min(num, ARRAY_SIZE(vb->pfns));
 
-	for (num_pfns = 0; num_pfns < num;
-	     num_pfns += VIRTIO_BALLOON_PAGES_PER_PAGE) {
-		struct page *page = balloon_page_alloc();
+	vb->num_pfns = 0;
+	vb->num_ranges = 0;
+	vb->ranges[0].length = 0;
+
+	while(num > 0) {
+		for (order = __ilog2_u64(num);
+			 order >= 0; order--) {
+			page = balloon_pages_alloc(order);
+			if (page) {
+				break;
+			}
+		}
 
 		if (!page) {
 			out_of_puff = true;
 			break;
 		}
 
-		balloon_page_push(&pages, page);
-	}
+		num -= (1<<order);
 
-	mutex_lock(&vb->balloon_lock);
+		for (i = 0; i < (1<<order); i++) {
+			balloon_page_enqueue(&vb->vb_dev_info, nth_page(page, i));
 
-	vb->num_pfns = 0;
-	vb->num_ranges = 0;
-	vb->ranges[0].length = 0;
+			vb->num_pages += VIRTIO_BALLOON_PAGES_PER_PAGE;
+			vb->num_pfns += VIRTIO_BALLOON_PAGES_PER_PAGE;
 
-	while ((page = balloon_page_pop(&pages))) {
-		balloon_page_enqueue(&vb->vb_dev_info, page);
+			if (needs_adjust_managed_page_count(vb))
+				adjust_managed_page_count(page, -1);
+		}
 
-		set_pfn_range(vb, page);
-		vb->num_pages += VIRTIO_BALLOON_PAGES_PER_PAGE;
-		vb->num_pfns += VIRTIO_BALLOON_PAGES_PER_PAGE;
-		if (needs_adjust_managed_page_count(vb))
-			adjust_managed_page_count(page, -1);
-	}
-
-	if (vb->ranges[vb->num_ranges].length != 0) {
-		vb->num_ranges++;
+		vb->ranges[vb->num_ranges].offset = cpu_to_virtio32(vb->vdev,
+					  page_to_balloon_pfn(page));
+		vb->ranges[vb->num_ranges].length = (1<<order) * VIRTIO_BALLOON_PAGES_PER_PAGE;
 	}
 
 	STEP3_ELAPSED_TIME += ktime_get_boottime_ns() - start;
