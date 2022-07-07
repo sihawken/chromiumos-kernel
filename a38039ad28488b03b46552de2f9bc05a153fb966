@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3d54236_77d08f11",
+        "filename": "sound/soc/intel/avs/boards/max98373.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-07T21:19:02Z",
+      "side": 1,
+      "message": "do we have any legacy devices with this chip? If not I would like to drop this patch",
+      "revId": "a38039ad28488b03b46552de2f9bc05a153fb966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
