@@ -16,6 +16,24 @@
       "message": "We agree to have this workaround patch implemented to catch R104 branch date while keep investigating the issue.\n\nHi Hilda,\nI move the core logic to btrtl.c, please verify the correctness.\nFeel free to propose changes as well.\n\nHi Ying, Miao,\nPlease review the patch.\n\nThanks~",
       "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b7237a3_e776e595",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-07-08T05:15:01Z",
+      "side": 1,
+      "message": "Btw, patchset#1 is directly applying b/233895851#comment48, and patchset#2 is my proposal after moving the core to btrtl.c.\nSo you can easily see the diff view between these two in Gerrit.",
+      "parentUuid": "bfe8abc5_16eefebf",
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
