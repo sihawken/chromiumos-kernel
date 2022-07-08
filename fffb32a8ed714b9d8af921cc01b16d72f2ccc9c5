@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82789136_edcf501d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2022-07-08T02:39:03Z",
+      "side": 1,
+      "message": "Oops, duplicate with https://crrev.com/c/3752185.  We can wait until https://crrev.com/c/3752185 landed and rebase again.",
+      "revId": "fffb32a8ed714b9d8af921cc01b16d72f2ccc9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
