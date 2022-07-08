@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe8abc5_16eefebf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-07-08T05:12:05Z",
+      "side": 1,
+      "message": "We agree to have this workaround patch implemented to catch R104 branch date while keep investigating the issue.\n\nHi Hilda,\nI move the core logic to btrtl.c, please verify the correctness.\nFeel free to propose changes as well.\n\nHi Ying, Miao,\nPlease review the patch.\n\nThanks~",
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
