@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c017118_f0d12733",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-07-08T07:50:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "45a5c0df_d44db199",
+      "range": {
+        "startLine": 922,
+        "startChar": 0,
+        "endLine": 923,
+        "endChar": 56
+      },
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e849481_4c57bb03",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 2
@@ -84,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1dc54c95_fcce92ac",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-07-08T07:50:17Z",
+      "side": 1,
+      "message": "I\u0027m reluctant to do so since that increases the area touched by this change and could increase burden when resolving conflicts. WDYT?",
+      "parentUuid": "7e849481_4c57bb03",
+      "range": {
+        "startLine": 905,
+        "startChar": 3,
+        "endLine": 906,
+        "endChar": 39
+      },
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44b7bc50_3227b896",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 2
@@ -95,6 +143,30 @@
       "writtenOn": "2022-07-08T07:29:49Z",
       "side": 1,
       "message": "nit: Move line 914 to 903 and replace count with len. It can avoid redundant checks.",
+      "range": {
+        "startLine": 909,
+        "startChar": 7,
+        "endLine": 909,
+        "endChar": 12
+      },
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fbbc1c4_38a7f767",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-07-08T07:50:17Z",
+      "side": 1,
+      "message": "count and len are two different things on the original patch.\nRealtek friends, do you have suggestions?",
+      "parentUuid": "44b7bc50_3227b896",
       "range": {
         "startLine": 909,
         "startChar": 7,
