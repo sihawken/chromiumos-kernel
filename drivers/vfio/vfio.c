@@ -1364,7 +1364,7 @@ static int vfio_group_get_device_fd(struct vfio_group *group, char *buf)
 
 	if (group->noiommu && !capable(CAP_SYS_RAWIO))
 		return -EPERM;
-
+	
 	device = vfio_device_get_from_name(group, buf);
 	if (IS_ERR(device))
 		return PTR_ERR(device);
