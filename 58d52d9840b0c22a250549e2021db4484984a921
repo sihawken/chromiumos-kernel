@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4289d84a_3ca20a22",
+        "filename": "sound/soc/intel/avs/dsp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-08T07:34:52Z",
+      "side": 1,
+      "message": "As per timers/timers-howto.rst documentation, udelay() is recommended for short delays ( \u003c ~10us) whereas usleep_range() is the go-to for longer delays (10us - 20ms). Here, we\u0027re going to sleep anywhere between 1ms and 2ms.",
+      "parentUuid": "b3f857e2_6bb17990",
+      "revId": "58d52d9840b0c22a250549e2021db4484984a921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef41ba21_ada0a9f9",
         "filename": "sound/soc/intel/avs/dsp.c",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-07T10:10:01Z",
       "side": 1,
       "message": "same here.",
+      "revId": "58d52d9840b0c22a250549e2021db4484984a921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc569e6_1413b16d",
+        "filename": "sound/soc/intel/avs/dsp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-08T07:34:52Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "ef41ba21_ada0a9f9",
       "revId": "58d52d9840b0c22a250549e2021db4484984a921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
