@@ -85,6 +85,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "565d96e1_5c1abc2c",
+        "filename": "drivers/bluetooth/btrtl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2022-07-08T09:19:25Z",
+      "side": 1,
+      "message": "I was wondering if some platforms also define CONFIG_BT_RTL even if it\u0027s not using RTK BT solutions. For example, Brya uses both Intel and Realtek solutions and thus the change will also impact non-RTK connectivity chips. Prefer to fix this at the firmware layer, otherwise, the quirk must be applied to only RTK solutions.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 79
+      },
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e849481_4c57bb03",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 2
