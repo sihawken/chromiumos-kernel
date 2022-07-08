@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e35b45f9_a9859df3",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2022-07-08T08:54:29Z",
+      "side": 1,
+      "message": "The cost should not be omitted if a spinlock is held, even for a few CPU cycles.",
+      "parentUuid": "1dc54c95_fcce92ac",
+      "range": {
+        "startLine": 905,
+        "startChar": 3,
+        "endLine": 906,
+        "endChar": 39
+      },
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44b7bc50_3227b896",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 2
