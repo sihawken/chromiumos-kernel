@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db9764c5_78d192db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2022-07-08T18:10:56Z",
+      "side": 1,
+      "message": "@Zhengping, can you help with checking if the patches in this relation chain are included in LL privacy patch series?",
+      "revId": "77bd63d920180676d2b56e8e39c59cafa1394655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
