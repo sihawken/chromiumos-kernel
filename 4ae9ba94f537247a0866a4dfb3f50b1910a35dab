@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "909c3aac_b4e6a4f3",
+        "filename": "drivers/bluetooth/btrtl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-07-08T09:23:13Z",
+      "side": 1,
+      "message": "\u003e Prefer to fix this at the firmware layer\nLikewise from me.\n\n\u003e otherwise, the quirk must be applied to only RTK solutions.\nIt is, BTUSB_USE_ALT3_FOR_WBS is only applied to RTK, despite the name doesn\u0027t make it clear.",
+      "parentUuid": "565d96e1_5c1abc2c",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 79
+      },
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e849481_4c57bb03",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 2
@@ -167,6 +191,30 @@
       "side": 1,
       "message": "The cost should not be omitted if a spinlock is held, even for a few CPU cycles.",
       "parentUuid": "1dc54c95_fcce92ac",
+      "range": {
+        "startLine": 905,
+        "startChar": 3,
+        "endLine": 906,
+        "endChar": 39
+      },
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6037d854_cd17c7b8",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-07-08T09:23:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e35b45f9_a9859df3",
       "range": {
         "startLine": 905,
         "startChar": 3,
