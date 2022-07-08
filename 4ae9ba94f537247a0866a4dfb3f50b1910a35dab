@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "82ca0b2d_47463faa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2022-07-08T18:22:20Z",
+      "side": 1,
+      "message": "Please mention the bug where the revert and the proper fix is tracked.",
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bfe8abc5_16eefebf",
@@ -85,6 +102,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62b4baf8_1c7e97b9",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2022-07-08T18:22:20Z",
+      "side": 1,
+      "message": "There are some magic numbers in this block, can we add a comment explaining that?",
+      "range": {
+        "startLine": 925,
+        "startChar": 0,
+        "endLine": 935,
+        "endChar": 3
+      },
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "565d96e1_5c1abc2c",
         "filename": "drivers/bluetooth/btrtl.h",
         "patchSetId": 2
@@ -125,6 +165,29 @@
         "startChar": 0,
         "endLine": 110,
         "endChar": 79
+      },
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d64d5ad_a2778b51",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2022-07-08T18:22:20Z",
+      "side": 1,
+      "message": "nit: please add a comment on why alt3 is used to tell whether to perform special processing.",
+      "range": {
+        "startLine": 904,
+        "startChar": 6,
+        "endLine": 904,
+        "endChar": 37
       },
       "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
