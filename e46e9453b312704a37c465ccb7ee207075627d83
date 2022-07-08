@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d079ce4_42d355cc",
+        "filename": "drivers/block/zram/zcomp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-07-08T20:11:05Z",
+      "side": 1,
+      "message": "Well that\u0027ll learn me to look more carefully...",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 81
+      },
+      "revId": "e46e9453b312704a37c465ccb7ee207075627d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
