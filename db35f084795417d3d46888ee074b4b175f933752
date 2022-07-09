@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3afc0513_5dab78cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-07-09T04:40:06Z",
+      "side": 1,
+      "message": "for the record, duplicate CL:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3750514\n\nbreaking CL (chumped, of course):\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3710348",
+      "revId": "db35f084795417d3d46888ee074b4b175f933752",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
