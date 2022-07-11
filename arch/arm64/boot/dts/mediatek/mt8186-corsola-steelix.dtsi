@@ -120,7 +120,7 @@
 };
 
 &dsi_out {
-	remote-endpoint = <&ps8640_in>;
+       remote-endpoint = <&ps8640_in>;
 };
 
 &i2c0 {
