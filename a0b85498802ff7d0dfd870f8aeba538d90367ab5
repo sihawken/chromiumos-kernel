@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7a5ecbd_bf12eb77",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-07-11T15:11:06Z",
+      "side": 1,
+      "message": "\u003e It seems the current typec_mux APIs does not allow us to put muxes into `ports` directly.\n\u003e \n\u003e When we try to get the `typec_mux` in `cros-ec-typec`, we use `fwnode_typec_mux_get` to find the mux fwnode. However, the API[1] searches for the parent of the port/ports nodes, so both of the ports end up getting `anx7625@58` as their mux.\n\nHmm. Upstream folks will ask, \"why does it have to be that way? why can\u0027t we change the API\" ? Can you add your rationale to the upstream discussion as a response to Stephen\u0027s threads?\n\n\u003e \n\u003e Do you think it makes sense to just put two \"switch\" nodes under the `anx7625` node, like what we did in the downstream approach (CL:2507199)? This still eliminates the \"switches\" layer in DT compared to our previous upstream attempt.\n\nThat brings us back to the original issue, which upstream maintainers have a problem with.",
+      "parentUuid": "ca3e1564_d7718ad1",
+      "revId": "a0b85498802ff7d0dfd870f8aeba538d90367ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63fc1f5c_33fb4355",
         "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
         "patchSetId": 9
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-11T11:13:44Z",
       "side": 1,
       "message": "By the way, a compatible string is still needed here (or somewhere between the endpoint and the top-level anx7625@58 node), otherwise the drivers won\u0027t probe successfully. The analysis was added in CL:3656215.",
+      "revId": "a0b85498802ff7d0dfd870f8aeba538d90367ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bca9585d_5369f3ca",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-07-11T15:11:06Z",
+      "side": 1,
+      "message": "\u003e By the way, a compatible string is still needed here (or somewhere between the endpoint and the top-level anx7625@58 node), otherwise the drivers won\u0027t probe successfully. \n\nIf that\u0027s the case, then maybe a custom compatible is necessary. Can you try adding a random compatible string to the DT nodes?\n\nOtherwise, this is going to be a problem: as you\u0027ve followed in the upstream discussion, the maintainers and Stephen don\u0027t see the use for a separate compatible.\n\nI\u0027d request you to chime in with your above explanation/rationale in the upstream discussion.",
+      "parentUuid": "63fc1f5c_33fb4355",
       "revId": "a0b85498802ff7d0dfd870f8aeba538d90367ab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
