@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df6a1c12_b25fc64e",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2022-07-11T06:29:16Z",
+      "side": 1,
+      "message": "Because an unexpected additional packet observed on USB bus. We found that this unexpected usb packet data is the data swap of the previous usb packet after the third byte. So use this rule to filter the unexpected usb packets.\nThanks.",
+      "parentUuid": "a6382dd9_d5328226",
+      "range": {
+        "startLine": 925,
+        "startChar": 0,
+        "endLine": 935,
+        "endChar": 3
+      },
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "565d96e1_5c1abc2c",
         "filename": "drivers/bluetooth/btrtl.h",
         "patchSetId": 2
@@ -463,6 +487,30 @@
       "side": 1,
       "message": "count and len are two different things on the original patch.\nRealtek friends, do you have suggestions?",
       "parentUuid": "44b7bc50_3227b896",
+      "range": {
+        "startLine": 909,
+        "startChar": 7,
+        "endLine": 909,
+        "endChar": 12
+      },
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f9a9cc_aea577b0",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2022-07-11T06:29:16Z",
+      "side": 1,
+      "message": "This check here is just for insurance.\nIn fact, using count or len can achieve a similar purpose. Thanks.",
+      "parentUuid": "2fbbc1c4_38a7f767",
       "range": {
         "startLine": 909,
         "startChar": 7,
