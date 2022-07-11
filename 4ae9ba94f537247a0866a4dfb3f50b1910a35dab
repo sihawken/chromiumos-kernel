@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7502f784_4c22cb0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-07-11T04:44:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82ca0b2d_47463faa",
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bfe8abc5_16eefebf",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -100,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f84d7167_d1eaec4c",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-07-11T04:44:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c017118_f0d12733",
+      "range": {
+        "startLine": 922,
+        "startChar": 0,
+        "endLine": 923,
+        "endChar": 56
+      },
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62b4baf8_1c7e97b9",
@@ -113,6 +155,30 @@
       "writtenOn": "2022-07-08T18:22:20Z",
       "side": 1,
       "message": "There are some magic numbers in this block, can we add a comment explaining that?",
+      "range": {
+        "startLine": 925,
+        "startChar": 0,
+        "endLine": 935,
+        "endChar": 3
+      },
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6382dd9_d5328226",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-07-11T04:44:09Z",
+      "side": 1,
+      "message": "RTK friends, please provide a brief explanation, thanks.",
+      "parentUuid": "62b4baf8_1c7e97b9",
       "range": {
         "startLine": 925,
         "startChar": 0,
@@ -170,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de185d93_acf4b6f8",
+        "filename": "drivers/bluetooth/btrtl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-07-11T04:44:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "909c3aac_b4e6a4f3",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 79
+      },
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d64d5ad_a2778b51",
@@ -183,6 +273,30 @@
       "writtenOn": "2022-07-08T18:22:20Z",
       "side": 1,
       "message": "nit: please add a comment on why alt3 is used to tell whether to perform special processing.",
+      "range": {
+        "startLine": 904,
+        "startChar": 6,
+        "endLine": 904,
+        "endChar": 37
+      },
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27eff583_c6e23f43",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-07-11T04:44:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d64d5ad_a2778b51",
       "range": {
         "startLine": 904,
         "startChar": 6,
@@ -278,6 +392,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "e35b45f9_a9859df3",
+      "range": {
+        "startLine": 905,
+        "startChar": 3,
+        "endLine": 906,
+        "endChar": 39
+      },
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3552e19_81874344",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-07-11T04:44:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6037d854_cd17c7b8",
       "range": {
         "startLine": 905,
         "startChar": 3,
