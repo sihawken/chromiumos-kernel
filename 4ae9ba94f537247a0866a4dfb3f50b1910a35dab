@@ -519,6 +519,30 @@
       },
       "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c93f1ba_f4938cc9",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-07-11T08:03:47Z",
+      "side": 1,
+      "message": "Hi Hilda, could you send a revision to this patch to gerrit, in order to address this comment? \nLikewise please also address the other comment about magic numbers.\nThanks.",
+      "parentUuid": "27f9a9cc_aea577b0",
+      "range": {
+        "startLine": 909,
+        "startChar": 7,
+        "endLine": 909,
+        "endChar": 12
+      },
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
