@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7aa3fdbf_17bba9d2",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-07-11T17:06:07Z",
+      "side": 1,
+      "message": "\u003e \u003e Can you add your rationale to the upstream discussion as a response to Stephen\u0027s threads?\n\u003e Which thread do you refer to? The \"v5 5/9\" one? Also, if the maintainers might ask me to update the API for our need, then what rationale do you want me to add?\n\nLet\u0027s see what they say to the current responses we have first (TBH, I\u0027m not sure what to say about  updating the API in case they ask about it).\n\n\u003e \n\u003e \u003e That brings us back to the original issue, which upstream maintainers have a problem with.\n\u003e I only see Stephen complains that a \"switches\" node looks like a bridge but it\u0027s not. Stephen also mentioned that:\n\u003e \n\u003e \u003e Why doesn\u0027t it work to merge everything inside usb-switch directly into the drm-bridge node?\"\n\nWe\u0027ll that\u0027s what we\u0027re trying to do, but we\u0027re running into the issues as you mentioned.",
+      "parentUuid": "2f99682d_726418a9",
+      "revId": "a0b85498802ff7d0dfd870f8aeba538d90367ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63fc1f5c_33fb4355",
         "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
         "patchSetId": 9
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "Just tried `compatible \u003d \"typec-meow\"\u0027`, and it worked :)\n\n\u003e I\u0027d request you to chime in with your above explanation/rationale in the upstream discussion.\nSure I\u0027ll add them to the thread along with the conclusions from the other comment thread here. Or, do you want me to move the entire discussion to the upstream discussion?",
       "parentUuid": "bca9585d_5369f3ca",
+      "revId": "a0b85498802ff7d0dfd870f8aeba538d90367ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e3b5194_a5706fe2",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-07-11T17:06:07Z",
+      "side": 1,
+      "message": "\u003e Just tried `compatible \u003d \"typec-meow\"\u0027`, and it worked :)\n\u003e \n\nLOL\n\n\u003e \u003e I\u0027d request you to chime in with your above explanation/rationale in the upstream discussion.\n\u003e Sure I\u0027ll add them to the thread along with the conclusions from the other comment thread here. Or, do you want me to move the entire discussion to the upstream discussion?\n\nIt\u0027ll have to be moved upstream, since Rob/maintainers will only have access to upstream mailing lists.",
+      "parentUuid": "9dfbc9d9_c84be355",
       "revId": "a0b85498802ff7d0dfd870f8aeba538d90367ab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
