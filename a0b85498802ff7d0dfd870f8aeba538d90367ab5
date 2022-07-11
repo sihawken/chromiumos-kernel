@@ -141,6 +141,24 @@
       "parentUuid": "9dfbc9d9_c84be355",
       "revId": "a0b85498802ff7d0dfd870f8aeba538d90367ab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aae7125_3fce1ee2",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-07-11T17:59:22Z",
+      "side": 1,
+      "message": "\u003e \u003e Just tried `compatible \u003d \"typec-meow\"\u0027`, and it worked :)\n\u003e \u003e \n\u003e \n\u003e LOL\n\nDoes it work with the current binding? i.e 1 port and 2 end-points for each switch?",
+      "parentUuid": "9e3b5194_a5706fe2",
+      "revId": "a0b85498802ff7d0dfd870f8aeba538d90367ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
