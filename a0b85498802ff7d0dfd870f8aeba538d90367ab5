@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca3e1564_d7718ad1",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-07-11T11:13:44Z",
+      "side": 1,
+      "message": "It seems the current typec_mux APIs does not allow us to put muxes into `ports` directly.\n\nWhen we try to get the `typec_mux` in `cros-ec-typec`, we use `fwnode_typec_mux_get` to find the mux fwnode. However, the API[1] searches for the parent of the port/ports nodes, so both of the ports end up getting `anx7625@58` as their mux.\n\nDo you think it makes sense to just put two \"switch\" nodes under the `anx7625` node, like what we did in the downstream approach (CL:2507199)? This still eliminates the \"switches\" layer in DT compared to our previous upstream attempt.\n\n[1]: The complete call path is:\n```\ncros_typec_get_switch_handles --\u003e\n  fwnode_typec_mux_get --\u003e\n    fwnode_connection_find_match --\u003e\n      fwnode_graph_devcon_match --\u003e\n        fwnode_graph_get_remote_port_parent --\u003e\n          fwnode_graph_get_port_parent --\u003e\n            of_fwnode_graph_get_port_parent\n```\nIn `of_fwnode_graph_get_port_parent`[2], we can see that it tries to find the parent node behind port/ports nodes.\n\n[2]: https://elixir.bootlin.com/linux/latest/source/drivers/of/property.c#L1006",
+      "revId": "a0b85498802ff7d0dfd870f8aeba538d90367ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63fc1f5c_33fb4355",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-07-11T11:13:44Z",
+      "side": 1,
+      "message": "By the way, a compatible string is still needed here (or somewhere between the endpoint and the top-level anx7625@58 node), otherwise the drivers won\u0027t probe successfully. The analysis was added in CL:3656215.",
+      "revId": "a0b85498802ff7d0dfd870f8aeba538d90367ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
