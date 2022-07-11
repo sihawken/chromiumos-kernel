@@ -110,52 +110,52 @@
 };
 
 &dsi_out {
-	remote-endpoint = <&ps8640_in>;
+        remote-endpoint = <&anx7625_in_>;
 };
 
 &i2c0 {
 	clock-frequency = <400000>;
 
-	ps8640: edp-bridge@8 {
-		compatible = "parade,ps8640";
-		reg = <0x8>;
-		powerdown-gpios = <&pio 96 GPIO_ACTIVE_LOW>;
-		reset-gpios = <&pio 98 GPIO_ACTIVE_LOW>;
+	anx_bridge: anx7625@58 {
+		compatible = "analogix,anx7625";
+		reg = <0x58>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&ps8640_pins>;
-		vdd12-supply = <&mt6366_vrf12_reg>;
-		vdd33-supply = <&mt6366_vcn33_bt_reg>;
+		pinctrl-0 = <&anx7625_pins>;
+		panel_flags = <1>;
+		enable-gpios = <&pio 96 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 98 GPIO_ACTIVE_HIGH>;
+		vdd10-supply = <&pp1000_edpbrdg>;
+		vdd18-supply = <&pp1800_edpbrdg_dx>;
+		vdd33-supply = <&pp3300_edp_dx>;
+		#address-cells = <1>;
+		#size-cells = <0>;
 
-		ports {
-			#address-cells = <1>;
-			#size-cells = <0>;
+		port@0 {
+			reg = <0>;
 
-			port@0 {
-				reg = <0>;
-
-				ps8640_in: endpoint {
-					remote-endpoint = <&dsi_out>;
-				};
+			anx7625_in_: endpoint {
+				remote-endpoint = <&dsi_out>;
+				data-lanes = <0 1 2 3>;
 			};
+		};
 
-			port@1 {
-				reg = <1>;
+		port@1 {
+			reg = <1>;
 
-				ps8640_out: endpoint {
-					remote-endpoint = <&panel_in>;
-				};
+			anx7625_out: endpoint {
+				remote-endpoint = <&panel_in>;
 			};
 		};
 
 		aux-bus {
-			panel {
+			panel: panel {
 				compatible = "auo,b116xw03";
 				power-supply = <&pp3300_disp_x>;
 				backlight = <&backlight_lcd0>;
 
 				port {
 					panel_in: endpoint {
-						remote-endpoint = <&ps8640_out>;
+						remote-endpoint = <&anx7625_out>;
 					};
 				};
 			};
