@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bc6be87_f818ee79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-07-11T23:56:43Z",
+      "side": 1,
+      "message": "Some of this seems to have been done in https://lore.kernel.org/r/1657197381-1271-1-git-send-email-quic_srivasam@quicinc.com\n\nNo idea if Bjorn will land it for this cycle or wait till the next. ...and, of course, Stephen has comments on it so that might make him less likely to land it.\n\nI think someone is going to need to wrangle all the audio patches and make it super easy for Bjorn to land. He seemed like he was having as hard a time as I was in following it in \u003chttps://lore.kernel.org/r/Ysb7rZ4tIpN9fm8w@builder.lan\u003e",
+      "revId": "6d7ea74771d7a6c8ab23796f8c4413484f967fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86209927_c989a975",
