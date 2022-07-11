@@ -1716,9 +1716,11 @@ void timekeeping_resume(void)
 	if (nsec > 0) {
 		ts_delta = ns_to_timespec64(nsec);
 		inject_sleeptime = true;
+		pr_notice("hikalium: clocksource\n");
 	} else if (timespec64_compare(&ts_new, &timekeeping_suspend_time) > 0) {
 		ts_delta = timespec64_sub(ts_new, timekeeping_suspend_time);
 		inject_sleeptime = true;
+		pr_notice("hikalium: persistent clock\n");
 	}
 
 	if (inject_sleeptime) {

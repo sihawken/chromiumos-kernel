@@ -678,6 +678,7 @@ struct kvm_vcpu_arch {
 	u64 last_guest_tsc;
 	u64 last_host_tsc;
 	u64 tsc_offset_adjustment;
+	u64 tsc_offset_adjustment_guest;
 	u64 this_tsc_nsec;
 	u64 this_tsc_write;
 	u64 this_tsc_generation;
@@ -764,6 +765,10 @@ struct kvm_vcpu_arch {
 		int boost;
 		struct gfn_to_hva_cache data;
 	} preempt_count;
+#endif
+
+#ifdef CONFIG_KVM_VIRT_SUSPEND_TIMING
+	bool waiting_for_suspend_time_adjustment;
 #endif
 
 	/*
