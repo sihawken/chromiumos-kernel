@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9585229_26976414",
+        "filename": "sound/soc/intel/avs/pcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-12T19:39:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9a3f8baa_da93fdb8",
+      "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef2082b5_38ad687e",
@@ -106,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70ecf8ed_c9aa37bf",
+        "filename": "sound/soc/intel/avs/pcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-12T19:39:01Z",
+      "side": 1,
+      "message": "ack, I see the minor differences. I would recommend passing in a function pointer that consumes the substream and dai to be called to handle these. But I can understand not wanting to do that for sake of simplicity. Your choice 😊",
+      "parentUuid": "389fddae_d75fe0c3",
+      "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d06589b_3e797c0d",
@@ -143,6 +179,30 @@
       "side": 1,
       "message": "Well, it does its job - both flags need to match for the condition to evaluate to TRUE.\n\nAnyway, this is an older version of the patch, will resend newer one. This check is already gone.",
       "parentUuid": "0d06589b_3e797c0d",
+      "range": {
+        "startLine": 928,
+        "startChar": 29,
+        "endLine": 928,
+        "endChar": 30
+      },
+      "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80567651_081e53b9",
+        "filename": "sound/soc/intel/avs/pcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-12T19:39:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aa88cbb7_b791f267",
       "range": {
         "startLine": 928,
         "startChar": 29,
@@ -219,6 +279,24 @@
       "side": 1,
       "message": "Why do you mean by _reset_?",
       "parentUuid": "52742e5e_4aa41f2f",
+      "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddb5d9cd_08c64a2d",
+        "filename": "sound/soc/intel/avs/pcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-12T19:39:01Z",
+      "side": 1,
+      "message": "in the event we fail hw_params, does ASoC set our state back to reset or do we sit in prepare? (can\u0027t remember who is expected to clean up the state)",
+      "parentUuid": "25cc1147_c5cedfce",
       "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
