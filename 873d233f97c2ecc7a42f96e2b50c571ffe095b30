@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a3f8baa_da93fdb8",
+        "filename": "sound/soc/intel/avs/pcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-12T18:55:02Z",
+      "side": 1,
+      "message": "Precisely. The state machine goes as:\nCREATE -\u003e RESET -\u003e PAUSE -\u003e RUN -\u003e PAUSE -\u003e RESET -\u003e DELETE",
+      "parentUuid": "e1221a60_74521f6e",
+      "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef2082b5_38ad687e",
         "filename": "sound/soc/intel/avs/pcm.c",
         "patchSetId": 6
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b9be694_fa13222e",
+        "filename": "sound/soc/intel/avs/pcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-12T18:55:02Z",
+      "side": 1,
+      "message": "There are small differences between each type of trigger() function. I\u0027m not sure the number of lines removed compensates for the increase in complexity.",
+      "parentUuid": "ef2082b5_38ad687e",
+      "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36282570_0ea824b1",
         "filename": "sound/soc/intel/avs/pcm.c",
         "patchSetId": 6
@@ -48,6 +84,24 @@
       "writtenOn": "2022-07-07T20:30:20Z",
       "side": 1,
       "message": "same here",
+      "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "389fddae_d75fe0c3",
+        "filename": "sound/soc/intel/avs/pcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-12T18:55:02Z",
+      "side": 1,
+      "message": "Here we are dealing with the HOST stream i.e. sound/hda/ext operations are not part of _FE_ domain.",
+      "parentUuid": "36282570_0ea824b1",
       "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -77,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa88cbb7_b791f267",
+        "filename": "sound/soc/intel/avs/pcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-12T18:55:02Z",
+      "side": 1,
+      "message": "Well, it does its job - both flags need to match for the condition to evaluate to TRUE.\n\nAnyway, this is an older version of the patch, will resend newer one. This check is already gone.",
+      "parentUuid": "0d06589b_3e797c0d",
+      "range": {
+        "startLine": 928,
+        "startChar": 29,
+        "endLine": 928,
+        "endChar": 30
+      },
+      "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c9c158c_9d1ba07a",
         "filename": "sound/soc/intel/avs/pcm.c",
         "patchSetId": 6
@@ -88,6 +166,24 @@
       "writtenOn": "2022-07-07T20:30:20Z",
       "side": 1,
       "message": "nit: might be worth breaking this apart for readibility e.g.\n\nif (!data-\u003epath)\n  return 0\nif (rtd-\u003edai_link-\u003eignore_suspend)\n  return 0",
+      "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa2045b4_a050faba",
+        "filename": "sound/soc/intel/avs/pcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-12T18:55:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8c9c158c_9d1ba07a",
       "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +201,24 @@
       "writtenOn": "2022-07-07T20:30:20Z",
       "side": 1,
       "message": "is reset on failure done by asoc?",
+      "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25cc1147_c5cedfce",
+        "filename": "sound/soc/intel/avs/pcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-12T18:55:02Z",
+      "side": 1,
+      "message": "Why do you mean by _reset_?",
+      "parentUuid": "52742e5e_4aa41f2f",
       "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
