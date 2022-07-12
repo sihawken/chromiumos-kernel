@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed31c672_9c64e569",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-07-12T19:27:03Z",
+      "side": 1,
+      "message": "There is not much to land at this point (except maybe the above patch) due to the clock stuff :(",
+      "parentUuid": "6bc6be87_f818ee79",
+      "revId": "6d7ea74771d7a6c8ab23796f8c4413484f967fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86209927_c989a975",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-villager-r1.dts",
         "patchSetId": 1
