@@ -548,11 +548,23 @@ static const unsigned int joycon_button_inputs_r[] = {
 	0 /* 0 signals end of array */
 };
 
+<<<<<<< HEAD   (17a493 CHROMIUM: drm/i915/pxp: enable userspace to pass vtags)
 /* We report joy-con d-pad inputs as buttons and pro controller as a hat. */
 static const unsigned int joycon_dpad_inputs_jc[] = {
 	BTN_DPAD_UP, BTN_DPAD_DOWN, BTN_DPAD_LEFT, BTN_DPAD_RIGHT,
 };
 
+=======
+<<<<<<< HEAD   (60c641 CHROMIUM: Merge 'v5.4.205' into chromeos-5.4)
+=======
+/* We report joy-con d-pad inputs as buttons and pro controller as a hat. */
+static const unsigned int joycon_dpad_inputs_jc[] = {
+	BTN_DPAD_UP, BTN_DPAD_DOWN, BTN_DPAD_LEFT, BTN_DPAD_RIGHT,
+	0 /* 0 signals end of array */
+};
+
+>>>>>>> CHANGE (a140ea FROMLIST: HID: nintendo: Add missing array termination)
+>>>>>>> CHANGE (e5d4dc FROMLIST: HID: nintendo: Add missing array termination)
 static DEFINE_MUTEX(joycon_input_num_mutex);
 static int joycon_input_create(struct joycon_ctlr *ctlr)
 {
