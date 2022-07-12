@@ -96,9 +96,12 @@ intel_panel_highest_mode(struct intel_connector *connector,
 	const struct drm_display_mode *fixed_mode, *best_mode = adjusted_mode;
 
 	/* pick the fixed_mode that has the highest clock */
-	list_for_each_entry(fixed_mode, &connector->base.probed_modes, head) {
-		if (fixed_mode->clock > best_mode->clock)
+	list_for_each_entry(fixed_mode, &connector->panel.fixed_modes, head) {
+		DRM_ERROR("Vidya: in list fixed_mode->clock = %d, best_mode->clock = %d\n", fixed_mode->clock, best_mode->clock);
+		if (fixed_mode->clock > best_mode->clock) {
+			DRM_ERROR("Condition worked, returning best_mode\n");
 			best_mode = fixed_mode;
+		}
 	}
 
 	return best_mode;

@@ -1300,12 +1300,20 @@ static int intel_dp_mode_clock(const struct intel_crtc_state *crtc_state,
 {
 	struct intel_connector *connector = to_intel_connector(conn_state->connector);
 	const struct drm_display_mode *adjusted_mode = &crtc_state->hw.adjusted_mode;
+	int panelclock;
+
+	DRM_ERROR("Vidya: In intel_dp_mode_clock adjusted mode %d and adusted_mode's crtc clock = %d\n", adjusted_mode->clock, adjusted_mode->crtc_clock);
 
 	/* FIXME a bit of a mess wrt clock vs. crtc_clock */
-	if (intel_panel_drrs_type(connector) == DRRS_TYPE_SEAMLESS)
-		return intel_panel_highest_mode(connector, adjusted_mode)->clock;
-	else
+	if (intel_panel_drrs_type(connector) == DRRS_TYPE_SEAMLESS) {
+		panelclock = intel_panel_highest_mode(connector, adjusted_mode)->clock;
+		DRM_ERROR("Vidya: panel highest = %d\n", panelclock);
+		return panelclock;
+	}
+	else {
+		DRM_ERROR("Vidya: printing adjusted crtc clock %d\n", adjusted_mode->crtc_clock);
 		return adjusted_mode->crtc_clock;
+	}
 }
 
 /* Optimize link config in order: max bpp, min clock, min lanes */
@@ -1315,13 +1323,16 @@ intel_dp_compute_link_config_wide(struct intel_dp *intel_dp,
 				  const struct drm_connector_state *conn_state,
 				  const struct link_config_limits *limits)
 {
-	int bpp, lane_count, clock = intel_dp_mode_clock(pipe_config, conn_state);
+	int i, bpp, lane_count, clock = intel_dp_mode_clock(pipe_config, conn_state);
 	int mode_rate, link_rate, link_avail;
+
+	DRM_ERROR("Vidya: clock = %d\n", clock);
 
 	for (bpp = limits->max_bpp; bpp >= limits->min_bpp; bpp -= 2 * 3) {
 		int output_bpp = intel_dp_output_bpp(pipe_config->output_format, bpp);
 
 		mode_rate = intel_dp_link_required(clock, output_bpp);
+		DRM_ERROR("Vidya: mode_rate = %d\n", mode_rate);
 
 		for (i = 0; i < intel_dp->num_common_rates; i++) {
 			link_rate = intel_dp_common_rate(intel_dp, i);
@@ -1903,7 +1914,6 @@ intel_dp_drrs_compute_config(struct intel_connector *connector,
 	struct drm_i915_private *i915 = to_i915(connector->base.dev);
 	const struct drm_display_mode *downclock_mode =
 		intel_panel_downclock_mode(connector, &pipe_config->hw.adjusted_mode);
-	struct intel_crtc *crtc = to_intel_crtc(pipe_config->uapi.crtc);
 	int pixel_clock;
 
 	if ((DISPLAY_VER(i915) >= 9 || IS_BROADWELL(i915)) &&
