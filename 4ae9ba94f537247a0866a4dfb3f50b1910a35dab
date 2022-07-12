@@ -615,6 +615,30 @@
       },
       "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd4cea93_a08cc44c",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-07-12T14:08:45Z",
+      "side": 1,
+      "message": "Hi Hilda, unfortunately I\u0027m not knowledgeable about the build pipeline. I always build the whole kernel. Let me just share a few tips I learned when facing similar problem.\n\n(1) `repo sync` the whole repo. Before so, it\u0027s advisable to checkout every project you have to HEAD, otherwise `repo sync` might fail. Retry the build.\n\n(2) There are two commands I frequently use to build the kernel:\n```\nUSE\u003d\"-cros-debug\" FEATURES\u003d\"noclean\" cros_workon_make --board\u003dguybrush --install chromeos-kernel-5_10\n\nUSE\u003d\"-cros-debug\" ./build_packages --board\u003dguybrush --autosetgov chromeos-kernel-5_10\n```\nI am not sure what are the differences between them, but when one fail I usually use the other one and it might success.\nUsually the 2nd command works better if you just setup the board for the 1st time, and the 1st command works better if you have executed the 2nd command before.\n\n(3) If all still fail, I would abandon the guybrush board and start over:\n```\ncros_workon --board\u003dguybrush stop chromeos-kernel-5_10\n\nsudo rm -rf /build/guybrush\n\nsetup_board --board\u003dguybrush\n\ncros_workon --board\u003dguybrush start chromeos-kernel-5_10\n\nUSE\u003d\"-cros-debug\" ./build_packages --board\u003dguybrush --autosetgov chromeos-kernel-5_10\n```\n\nLet me know if those works for you.",
+      "parentUuid": "eaed1da8_b5c53445",
+      "range": {
+        "startLine": 909,
+        "startChar": 7,
+        "endLine": 909,
+        "endChar": 12
+      },
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
