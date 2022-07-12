@@ -213,6 +213,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50289b73_6e91c723",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2022-07-12T11:48:01Z",
+      "side": 1,
+      "message": "About the magic number of if (!memcmp(p + 2, prev + 2, 8)), this is for detect the usb isoc pkt duplication case.\nThe detection range is the SCO data of 8 bytes after deducting the connection handle field.",
+      "parentUuid": "df6a1c12_b25fc64e",
+      "range": {
+        "startLine": 925,
+        "startChar": 0,
+        "endLine": 935,
+        "endChar": 3
+      },
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "565d96e1_5c1abc2c",
@@ -559,6 +583,30 @@
       "side": 1,
       "message": "Please use the same Change-Id (Ibd1abe54e7b7b8bfe19a99bd6c36d59533a3db84) when uploading the CL.",
       "parentUuid": "5c93f1ba_f4938cc9",
+      "range": {
+        "startLine": 909,
+        "startChar": 7,
+        "endLine": 909,
+        "endChar": 12
+      },
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaed1da8_b5c53445",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2022-07-12T11:48:01Z",
+      "side": 1,
+      "message": "Hi Archie, I\u0027m validating this comment modification, but updating btusb.ko on R105 encounters \"unknown symbol __raw_spin_lock_init\".\nHowever, updating the btusb.ko didn\u0027t happen this unknown symbol in the past.\nDo you know how to build the bluetooth module separately in R105?\nThank you.",
+      "parentUuid": "57f31b54_b9c64ed4",
       "range": {
         "startLine": 909,
         "startChar": 7,
