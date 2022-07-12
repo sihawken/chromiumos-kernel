@@ -195,6 +195,24 @@
       "parentUuid": "fbbcded2_3ee5a5e8",
       "revId": "a0b85498802ff7d0dfd870f8aeba538d90367ab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeffe9a1_9fec1392",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-07-12T19:35:21Z",
+      "side": 1,
+      "message": "I think one option we can explore is is to update the devcon graph matching code to also look for the remote endpoint itself (in addition to the port parent): https://elixir.bootlin.com/linux/v5.19-rc6/source/drivers/base/property.c#L1226\n\nI think that might allow things to work using existing end-points.\nThat could also help with the it6505 driver.\n\nI will work on this tomorrow, and try to prototype some code to share.\n\nCan you please share the most recent DT being used for kingler? I\u0027m sorry but my Gerrit dashboard is a bit of a mess so I\u0027m not sure what the latest link is.",
+      "parentUuid": "0d3a1286_45f757df",
+      "revId": "a0b85498802ff7d0dfd870f8aeba538d90367ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
