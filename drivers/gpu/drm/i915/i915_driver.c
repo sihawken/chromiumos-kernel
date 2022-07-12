@@ -69,7 +69,6 @@
 #include "gt/intel_gt_pm.h"
 #include "gt/intel_rc6.h"
 
-#include "pxp/intel_pxp.h"
 #include "pxp/intel_pxp_pm.h"
 #include "pxp/intel_pxp.h"
 
