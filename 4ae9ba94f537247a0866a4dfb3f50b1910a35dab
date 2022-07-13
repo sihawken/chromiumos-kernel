@@ -663,6 +663,30 @@
       },
       "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7cb9163_07a49d79",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2022-07-13T09:24:23Z",
+      "side": 1,
+      "message": "Since repo sync takes a long time, I tried (2) and (3) first but same situation. Now go back to (1) to try again.\nThank you for your information.",
+      "parentUuid": "dd4cea93_a08cc44c",
+      "range": {
+        "startLine": 909,
+        "startChar": 7,
+        "endLine": 909,
+        "endChar": 12
+      },
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
