@@ -213,6 +213,24 @@
       "parentUuid": "0d3a1286_45f757df",
       "revId": "a0b85498802ff7d0dfd870f8aeba538d90367ab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef2f308e_218d8f7e",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-07-13T04:57:35Z",
+      "side": 1,
+      "message": "I uploaded the dts I used to CL:3679178.\nIf you want to register the muxes with the endpoints, you might want to add `mode-switch` property to the endpoint nodes, so `typec_mux_match` can match the muxes.",
+      "parentUuid": "eeffe9a1_9fec1392",
+      "revId": "a0b85498802ff7d0dfd870f8aeba538d90367ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
