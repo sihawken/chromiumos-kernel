@@ -266,7 +266,13 @@ static __poll_t dma_buf_poll(struct file *file, poll_table *poll)
 			/* Paired with fput in dma_buf_poll_cb */
 			get_file(dmabuf->file);
 
+<<<<<<< HEAD   (64b6dc Revert "FROMLIST: ASoC: rt5682: Add fmw property to get name)
 			if (!dma_buf_poll_add_cb(resv, true, dcb))
+=======
+			if (!dma_buf_poll_shared(resv, dcb) &&
+			    !dma_buf_poll_excl(resv, dcb))
+
+>>>>>>> BRANCH (843dae Linux 5.15.54)
 				/* No callback queued, wake up any other waiters */
 				dma_buf_poll_cb(NULL, &dcb->cb);
 			else
@@ -289,7 +295,11 @@ static __poll_t dma_buf_poll(struct file *file, poll_table *poll)
 			/* Paired with fput in dma_buf_poll_cb */
 			get_file(dmabuf->file);
 
+<<<<<<< HEAD   (64b6dc Revert "FROMLIST: ASoC: rt5682: Add fmw property to get name)
 			if (!dma_buf_poll_add_cb(resv, false, dcb))
+=======
+			if (!dma_buf_poll_excl(resv, dcb))
+>>>>>>> BRANCH (843dae Linux 5.15.54)
 				/* No callback queued, wake up any other waiters */
 				dma_buf_poll_cb(NULL, &dcb->cb);
 			else

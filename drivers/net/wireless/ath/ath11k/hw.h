@@ -185,6 +185,7 @@ struct ath11k_hw_params {
 	u32 hal_desc_sz;
 	bool supports_regdb;
 	bool fix_l1ss;
+<<<<<<< HEAD   (64b6dc Revert "FROMLIST: ASoC: rt5682: Add fmw property to get name)
 	bool credit_flow;
 	u8 max_tx_ring;
 	const struct ath11k_hw_hal_params *hal_params;
@@ -204,6 +205,9 @@ struct ath11k_hw_params {
 	u8 dp_window_idx;
 	u8 ce_window_idx;
 	bool fixed_fw_mem;
+=======
+	bool wakeup_mhi;
+>>>>>>> BRANCH (843dae Linux 5.15.54)
 };
 
 struct ath11k_hw_ops {

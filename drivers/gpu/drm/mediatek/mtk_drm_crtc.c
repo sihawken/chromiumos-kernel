@@ -55,7 +55,10 @@ struct mtk_drm_crtc {
 	struct cmdq_pkt			cmdq_handle;
 	u32				cmdq_event;
 	u32				cmdq_vblank_cnt;
+<<<<<<< HEAD   (64b6dc Revert "FROMLIST: ASoC: rt5682: Add fmw property to get name)
 	wait_queue_head_t		cb_blocking_queue;
+=======
+>>>>>>> BRANCH (843dae Linux 5.15.54)
 #endif
 
 	struct device			*mmsys_dev;
@@ -157,11 +160,14 @@ static void mtk_drm_crtc_destroy(struct drm_crtc *crtc)
 	mtk_mutex_put(mtk_crtc->mutex);
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	mtk_drm_cmdq_pkt_destroy(&mtk_crtc->cmdq_handle);
+<<<<<<< HEAD   (64b6dc Revert "FROMLIST: ASoC: rt5682: Add fmw property to get name)
 
 	if (mtk_crtc->cmdq_client.chan) {
 		mbox_free_channel(mtk_crtc->cmdq_client.chan);
 		mtk_crtc->cmdq_client.chan = NULL;
 	}
+=======
+>>>>>>> BRANCH (843dae Linux 5.15.54)
 #endif
 
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
@@ -286,6 +292,7 @@ struct mtk_ddp_comp *mtk_drm_ddp_comp_for_plane(struct drm_crtc *crtc,
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 {
+<<<<<<< HEAD   (64b6dc Revert "FROMLIST: ASoC: rt5682: Add fmw property to get name)
 	struct cmdq_cb_data *data = mssg;
 	struct cmdq_client *cmdq_cl = container_of(cl, struct cmdq_client, client);
 	struct mtk_drm_crtc *mtk_crtc = container_of(cmdq_cl, struct mtk_drm_crtc, cmdq_client);
@@ -325,6 +332,12 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 
 	mtk_crtc->cmdq_vblank_cnt = 0;
 	wake_up(&mtk_crtc->cb_blocking_queue);
+=======
+	struct cmdq_client *cmdq_cl = container_of(cl, struct cmdq_client, client);
+	struct mtk_drm_crtc *mtk_crtc = container_of(cmdq_cl, struct mtk_drm_crtc, cmdq_client);
+
+	mtk_crtc->cmdq_vblank_cnt = 0;
+>>>>>>> BRANCH (843dae Linux 5.15.54)
 }
 #endif
 

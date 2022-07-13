@@ -479,7 +479,11 @@ set_proto_ctx_engines_bond(struct i915_user_extension __user *base, void *data)
 	if (GRAPHICS_VER(i915) >= 12 && !IS_TIGERLAKE(i915) &&
 	    !IS_ROCKETLAKE(i915) && !IS_ALDERLAKE_S(i915)) {
 		drm_dbg(&i915->drm,
+<<<<<<< HEAD   (64b6dc Revert "FROMLIST: ASoC: rt5682: Add fmw property to get name)
 			"Bonding not supported on this platform\n");
+=======
+			"Bonding on gen12+ aside from TGL, RKL, and ADL_S not supported\n");
+>>>>>>> BRANCH (843dae Linux 5.15.54)
 		return -ENODEV;
 	}
 

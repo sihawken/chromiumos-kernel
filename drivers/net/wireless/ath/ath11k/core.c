@@ -90,6 +90,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.hal_desc_sz = sizeof(struct hal_rx_desc_ipq8074),
 		.supports_regdb = false,
 		.fix_l1ss = true,
+<<<<<<< HEAD   (64b6dc Revert "FROMLIST: ASoC: rt5682: Add fmw property to get name)
 		.credit_flow = false,
 		.max_tx_ring = DP_TCL_NUM_RING_MAX,
 		.hal_params = &ath11k_hw_hal_params_ipq8074,
@@ -109,6 +110,9 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.dp_window_idx = 0,
 		.ce_window_idx = 0,
 		.fixed_fw_mem = false,
+=======
+		.wakeup_mhi = false,
+>>>>>>> BRANCH (843dae Linux 5.15.54)
 	},
 	{
 		.hw_rev = ATH11K_HW_IPQ6018_HW10,
@@ -165,6 +169,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.hal_desc_sz = sizeof(struct hal_rx_desc_ipq8074),
 		.supports_regdb = false,
 		.fix_l1ss = true,
+<<<<<<< HEAD   (64b6dc Revert "FROMLIST: ASoC: rt5682: Add fmw property to get name)
 		.credit_flow = false,
 		.max_tx_ring = DP_TCL_NUM_RING_MAX,
 		.hal_params = &ath11k_hw_hal_params_ipq8074,
@@ -184,6 +189,9 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.dp_window_idx = 0,
 		.ce_window_idx = 0,
 		.fixed_fw_mem = false,
+=======
+		.wakeup_mhi = false,
+>>>>>>> BRANCH (843dae Linux 5.15.54)
 	},
 	{
 		.name = "qca6390 hw2.0",
@@ -239,6 +247,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.hal_desc_sz = sizeof(struct hal_rx_desc_ipq8074),
 		.supports_regdb = false,
 		.fix_l1ss = true,
+<<<<<<< HEAD   (64b6dc Revert "FROMLIST: ASoC: rt5682: Add fmw property to get name)
 		.credit_flow = true,
 		.max_tx_ring = DP_TCL_NUM_RING_MAX_QCA6390,
 		.hal_params = &ath11k_hw_hal_params_qca6390,
@@ -258,6 +267,9 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.dp_window_idx = 0,
 		.ce_window_idx = 0,
 		.fixed_fw_mem = false,
+=======
+		.wakeup_mhi = true,
+>>>>>>> BRANCH (843dae Linux 5.15.54)
 	},
 	{
 		.name = "qcn9074 hw1.0",
@@ -313,6 +325,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.hal_desc_sz = sizeof(struct hal_rx_desc_qcn9074),
 		.supports_regdb = false,
 		.fix_l1ss = true,
+<<<<<<< HEAD   (64b6dc Revert "FROMLIST: ASoC: rt5682: Add fmw property to get name)
 		.credit_flow = false,
 		.max_tx_ring = DP_TCL_NUM_RING_MAX,
 		.hal_params = &ath11k_hw_hal_params_ipq8074,
@@ -332,6 +345,9 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.dp_window_idx = 3,
 		.ce_window_idx = 2,
 		.fixed_fw_mem = false,
+=======
+		.wakeup_mhi = false,
+>>>>>>> BRANCH (843dae Linux 5.15.54)
 	},
 	{
 		.name = "wcn6855 hw2.0",
@@ -460,6 +476,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.hal_desc_sz = sizeof(struct hal_rx_desc_wcn6855),
 		.supports_regdb = true,
 		.fix_l1ss = false,
+<<<<<<< HEAD   (64b6dc Revert "FROMLIST: ASoC: rt5682: Add fmw property to get name)
 		.credit_flow = true,
 		.max_tx_ring = DP_TCL_NUM_RING_MAX_QCA6390,
 		.hal_params = &ath11k_hw_hal_params_qca6390,
@@ -552,6 +569,9 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.dp_window_idx = 1,
 		.ce_window_idx = 2,
 		.fixed_fw_mem = true,
+=======
+		.wakeup_mhi = true,
+>>>>>>> BRANCH (843dae Linux 5.15.54)
 	},
 };
 

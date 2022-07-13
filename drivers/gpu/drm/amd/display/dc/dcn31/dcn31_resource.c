@@ -2045,7 +2045,11 @@ bool dcn31_validate_bandwidth(struct dc *dc,
 	goto validate_out;
 
 validate_fail:
+<<<<<<< HEAD   (64b6dc Revert "FROMLIST: ASoC: rt5682: Add fmw property to get name)
 	DC_LOG_WARNING("Mode Validation Warning: %s failed validation.\n",
+=======
+	DC_LOG_WARNING("Mode Validation Warning: %s failed alidation.\n",
+>>>>>>> BRANCH (843dae Linux 5.15.54)
 		dml_get_status_message(context->bw_ctx.dml.vba.ValidationStatus[context->bw_ctx.dml.vba.soc.num_states]));
 
 	BW_VAL_TRACE_SKIP(fail);
