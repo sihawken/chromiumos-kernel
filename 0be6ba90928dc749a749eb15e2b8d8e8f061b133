@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a06fdd9d_2b2c285e",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-07-13T16:13:14Z",
+      "side": 1,
+      "message": "This sysfs entry may be useful without manatee as well?",
+      "revId": "0be6ba90928dc749a749eb15e2b8d8e8f061b133",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
