@@ -98,6 +98,30 @@
       },
       "revId": "6d7ea74771d7a6c8ab23796f8c4413484f967fb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3814b8c9_30c193fc",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-villager-r1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-07-13T15:50:03Z",
+      "side": 1,
+      "message": "\u003e Yeah, I missed to move these manually.\n\u003e \n\u003e It wasn\u0027t part of the upstream discussion, it\u0027s something I did in our tree to avoid duplication. Eventually it should be done upstream. Not sure why Srini only does it partially in https://patchwork.kernel.org/project/linux-arm-msm/patch/1657197381-1271-1-git-send-email-quic_srivasam@quicinc.com/ ¯\\_(ツ)_/¯\n\nI _think_ it was to avoid dependencies on the other series? Only the pinctrl stuff has landed so far, so he was trying to move that stuff first?",
+      "parentUuid": "8ac9ff2a_8b88e4b0",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 46
+      },
+      "revId": "6d7ea74771d7a6c8ab23796f8c4413484f967fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
