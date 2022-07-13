@@ -249,6 +249,24 @@
       "parentUuid": "ef2f308e_218d8f7e",
       "revId": "a0b85498802ff7d0dfd870f8aeba538d90367ab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81156f1d_e7f0f46b",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-07-13T22:28:54Z",
+      "side": 1,
+      "message": "\u003e If you want to register the muxes with the endpoints, you might want to add  mode-switch  property to the endpoint nodes, so  typec_mux_match  can match the muxes.\n\nyeah, I figured that. But, that will end up being a problem for it6505. Rob\u0027s recent response says the DT binding shouldn\u0027t have anything related to Type-C (especially since that bridge isn\u0027t explicitly meant to support Type-C connectors). The driver should just check the end-points to figure out whether a Type-C connector is on the other end, and register things accordingly.\n\nBTW, would it possible to provide a test image (or a recipe) that boots? I\u0027m trying to build with the patchsets (CL:3290835) and it doesn\u0027t seem to work....",
+      "parentUuid": "c6c76082_d1ea4e8b",
+      "revId": "a0b85498802ff7d0dfd870f8aeba538d90367ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
