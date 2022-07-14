@@ -267,6 +267,24 @@
       "parentUuid": "c6c76082_d1ea4e8b",
       "revId": "a0b85498802ff7d0dfd870f8aeba538d90367ab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e648b7_44ae9377",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-07-14T03:53:32Z",
+      "side": 1,
+      "message": "\u003e The Corsola TOT patch (CL:3290835) doesn\u0027t seem to be work anymore (not PS 176, and not PS 205 either), on top of a ToT kernel 5.15.\nBoth PS176 and PS205 work on my Kingler device..., though the panel was black with PS176 (but SSH-able).\nDo you have any error logs for this?\n\n\u003e The driver should just check the end-points to figure out whether a Type-C connector is on the other end, and register things accordingly.\nCurrently the typec muxes are searched by cros-ec-typec, so it always starts from a Type-C connector. Does that mean you want to make `typec_mux_match` always return true?\n\n\u003e BTW, would it possible to provide a test image (or a recipe) that boots? I\u0027m trying to build with the patchsets (CL:3290835) and it doesn\u0027t seem to work....\n14973.0.0 test image also works for me.",
+      "parentUuid": "81156f1d_e7f0f46b",
+      "revId": "a0b85498802ff7d0dfd870f8aeba538d90367ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
