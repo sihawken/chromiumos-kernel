@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adba7d80_55e09177",
+        "filename": "drivers/scsi/ufs/ufshcd-pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1135259
+      },
+      "writtenOn": "2022-07-14T11:41:31Z",
+      "side": 1,
+      "message": "\"fn \u003e\u003d 32\" -\u003e \"(fn) \u003e\u003d 32\".\n\n\"*\" -\u003e \"\u0026\".\n\nAlso I would put INTEL in the name and support symbolic names e.g.\n\n#define __INTEL_DSM_SUPPORTED(host, fn) \\\n\t((fn) \u003c 32 \u0026\u0026 (fn) \u003e\u003d 0 \u0026\u0026 ((host)-\u003edsm_fns \u0026 (1 \u003c\u003c (fn))))\n\n#define INTEL_DSM_SUPPORTED(host, name) \\\n\t__INTEL_DSM_SUPPORTED(host, INTEL_DSM_##name)",
+      "revId": "967009e7558a95318cdafa2a952a18f5bd2a6a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
