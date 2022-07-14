@@ -285,6 +285,24 @@
       "parentUuid": "81156f1d_e7f0f46b",
       "revId": "a0b85498802ff7d0dfd870f8aeba538d90367ab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d442c285_6859f375",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-07-14T17:12:35Z",
+      "side": 1,
+      "message": "\u003e Both PS176 and PS205 work on my Kingler device..., though the panel was black with PS176 (but SSH-able).\nDo you have any error logs for this?\n\nNope. The UART logs just stop at \"jumping to kernel...\"\nAre there any other patches besides that one ?\n\n\u003e Currently the typec muxes are searched by cros-ec-typec, so it always starts from a Type-C connector. Does that mean you want to make  typec_mux_match  always return true?\n\nNot quite; I\u0027d like to update the devcon to look for the node itself, in addition to port_parent. Something like this:\n```\ndiff --git a/drivers/base/property.c b/drivers/base/property.c\nindex f710f8a9459a..378911dbf12b 100644\n--- a/drivers/base/property.c\n+++ b/drivers/base/property.c\n@@ -1298,6 +1298,16 @@ static unsigned int fwnode_graph_devcon_matches(struct fwnode_handle *fwnode,\n                        break;\n                }\n \n+               /* First do a match check for the node itself. */\n+               struct fwnode_handle *remote_ep \u003d fwnode_graph_get_remote_endpoint(ep);\n+               if (fwnode_device_is_available(ep)) {\n+                       ret \u003d match(ep, con_id, data);\n+                       if (ret) {\n+                               if (matches)\n+                                       matches[count] \u003d ret;\n+                               count++;\n+                       }\n+               }\n+\n                node \u003d fwnode_graph_get_remote_port_parent(ep);\n                if (!fwnode_device_is_available(node)) {\n                        fwnode_handle_put(node);\n```\n\n\u003e 14973.0.0 test image also works for me.\n\nHmm. Let me try that; although the issue is in the kernel, so I\u0027m likely missing some patch.",
+      "parentUuid": "b4e648b7_44ae9377",
+      "revId": "a0b85498802ff7d0dfd870f8aeba538d90367ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
