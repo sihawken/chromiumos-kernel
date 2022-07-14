@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f733d4c_eac66b69",
+        "filename": "sound/soc/intel/avs/pcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-14T16:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b9be694_fa13222e",
+      "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36282570_0ea824b1",
@@ -297,6 +315,24 @@
       "side": 1,
       "message": "in the event we fail hw_params, does ASoC set our state back to reset or do we sit in prepare? (can\u0027t remember who is expected to clean up the state)",
       "parentUuid": "25cc1147_c5cedfce",
+      "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cb66629_be65f5cd",
+        "filename": "sound/soc/intel/avs/pcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-14T16:08:52Z",
+      "side": 1,
+      "message": "If this fails, stream dies. -\u003ehw_free() may get called regardless (so the driver needs to be prepared to handle -\u003ehw_free() when stream is in invalid state) and -\u003eshutdown() we is always guaranteed to be called when coming back from failing stream preparation.\n\n-\u003eprepare() is called before stream start and after any XRUN to bring hw back from erroneous state.",
+      "parentUuid": "ddb5d9cd_08c64a2d",
       "revId": "873d233f97c2ecc7a42f96e2b50c571ffe095b30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
