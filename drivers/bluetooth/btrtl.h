@@ -147,7 +147,12 @@ int btrtl_get_uart_settings(struct hci_dev *hdev,
 			    struct btrtl_device_info *btrtl_dev,
 			    unsigned int *controller_baudrate,
 			    u32 *device_baudrate, bool *flow_control);
+<<<<<<< HEAD   (4c65d7 UPSTREAM: eventfs: Fix a possible null pointer dereference i)
 void btrtl_set_driver_name(struct hci_dev *hdev, const char *driver_name);
+=======
+int btrtl_usb_recv_isoc(u16 pos, u8 *data, u8 *buffer, int len,
+			u16 wMaxPacketSize);
+>>>>>>> CHANGE (828ad3 CHROMIUM: Bluetooth: btusb: Workaround for spotty SCO qualit)
 
 #else
 
@@ -191,8 +196,15 @@ static inline int btrtl_get_uart_settings(struct hci_dev *hdev,
 	return -ENOENT;
 }
 
+<<<<<<< HEAD   (4c65d7 UPSTREAM: eventfs: Fix a possible null pointer dereference i)
 static inline void btrtl_set_driver_name(struct hci_dev *hdev, const char *driver_name)
 {
+=======
+static inline int btrtl_usb_recv_isoc(u16 pos, u8 *data, u8 *buffer, int len,
+				      u16 wMaxPacketSize)
+{
+	return -EOPNOTSUPP;
+>>>>>>> CHANGE (828ad3 CHROMIUM: Bluetooth: btusb: Workaround for spotty SCO qualit)
 }
 
 #endif
