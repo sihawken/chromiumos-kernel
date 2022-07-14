@@ -687,6 +687,30 @@
       },
       "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e2dabd_5d6ffc4a",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-07-14T05:32:47Z",
+      "side": 1,
+      "message": "Hi, how are things going?\nLet\u0027s push this today, if possible.",
+      "parentUuid": "e7cb9163_07a49d79",
+      "range": {
+        "startLine": 909,
+        "startChar": 7,
+        "endLine": 909,
+        "endChar": 12
+      },
+      "revId": "4ae9ba94f537247a0866a4dfb3f50b1910a35dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
