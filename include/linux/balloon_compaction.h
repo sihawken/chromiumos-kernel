@@ -61,6 +61,7 @@ struct balloon_dev_info {
 };
 
 extern struct page *balloon_page_alloc(void);
+struct page *balloon_pages_alloc(unsigned int order);
 extern void balloon_page_enqueue(struct balloon_dev_info *b_dev_info,
 				 struct page *page);
 extern struct page *balloon_page_dequeue(struct balloon_dev_info *b_dev_info);
