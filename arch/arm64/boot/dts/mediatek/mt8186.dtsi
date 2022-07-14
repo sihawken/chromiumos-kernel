@@ -2086,13 +2086,6 @@
 			mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0 0x1000>;
 			#clock-cells = <1>;
 			mboxes = <&gce 2 CMDQ_THR_PRIO_HIGHEST>;
-			clocks = <&mdpsys CLK_MDP_IMG_DL_ASYNC0>,
-				 <&mdpsys CLK_MDP_IMG_DL_ASYNC1>,
-				 <&mdpsys CLK_MDP_IMG_DL_ASYNC2>,
-				 <&mdpsys CLK_MDP_IMG_DL_RELAY0_ASYNC0>,
-				 <&mdpsys CLK_MDP_IMG_DL_RELAY1_ASYNC1>,
-				 <&mdpsys CLK_MDP_IMG_DL_RELAY2_ASYNC2>,
-				 <&mdpsys CLK_MDP_APB_BUS>;
 		};
 
 		mdp3_mutex0: mdp3-mutex@1b001000 {
