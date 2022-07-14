@@ -768,8 +768,9 @@ config MANATEE
 
 	  If in doubt, say "N".
 
-menuconfig HYPERVISOR_GUEST
+config HYPERVISOR_GUEST
 	bool "Linux guest support"
+	default y
 	help
 	  Say Y here to enable options for running Linux under various hyper-
 	  visors. This option enables basic hypervisor detection and platform
