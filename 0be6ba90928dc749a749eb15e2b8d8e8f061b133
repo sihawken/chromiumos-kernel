@@ -16,6 +16,24 @@
       "message": "This sysfs entry may be useful without manatee as well?",
       "revId": "0be6ba90928dc749a749eb15e2b8d8e8f061b133",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "228c0d4e_ae6fddc4",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-07-14T09:22:28Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this. Is there a use case you can think of?",
+      "parentUuid": "a06fdd9d_2b2c285e",
+      "revId": "0be6ba90928dc749a749eb15e2b8d8e8f061b133",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
