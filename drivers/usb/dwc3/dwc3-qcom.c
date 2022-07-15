@@ -716,6 +716,9 @@ static int dwc3_qcom_of_register_core(struct platform_device *pdev)
 		dev_err(dev, "failed to get dwc3 platform device\n");
 	}
 
+	if (!qcom->dwc3->dev.driver)
+		ret = -EPROBE_DEFER;
+
 node_put:
 	of_node_put(dwc3_np);
 
