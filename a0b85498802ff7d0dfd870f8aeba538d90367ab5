@@ -303,6 +303,24 @@
       "parentUuid": "b4e648b7_44ae9377",
       "revId": "a0b85498802ff7d0dfd870f8aeba538d90367ab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5740bdf3_846199c5",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-07-15T03:14:09Z",
+      "side": 1,
+      "message": "\u003e Nope. The UART logs just stop at \"jumping to kernel...\"\nYou need to add `earlycon console\u003dttyS0,115200` in the kernel command line to make sure you get the kernel logs from servo. But you need a bootable image to update them...\n\n\u003e Are there any other patches besides that one ?\nNo. I checkout the ToT commit, build, and update the kernel, and it boots.\nYou checkout the commit instead of cherry-picking it, right?",
+      "parentUuid": "d442c285_6859f375",
+      "revId": "a0b85498802ff7d0dfd870f8aeba538d90367ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
