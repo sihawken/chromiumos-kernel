@@ -59,6 +59,9 @@ typedef irqreturn_t (*t7xx_intr_callback)(int irq, void *param);
  * @md_pm_lock: protects PCIe sleep lock
  * @sleep_disable_count: PCIe L1.2 lock counter
  * @sleep_lock_acquire: indicates that sleep has been disabled
+ * @debugfs_dir: Debug FS directory for driver-specific entries
+ * @debugfs_wwan_dir: WWAN Debug FS directory entry
+ * @fastboot_dl_mode: 1 means to put modem in fastboot download mode
  */
 struct t7xx_pci_dev {
 	t7xx_intr_callback	intr_handler[EXT_INT_NUM];
@@ -79,6 +82,12 @@ struct t7xx_pci_dev {
 	spinlock_t		md_pm_lock;		/* Protects PCI resource lock */
 	unsigned int		sleep_disable_count;
 	struct completion	sleep_lock_acquire;
+
+#ifdef CONFIG_WWAN_DEBUGFS
+	struct dentry		*debugfs_dir;
+	struct dentry		*debugfs_wwan_dir;
+#endif
+	int			fastboot_dl_mode;
 };
 
 enum t7xx_pm_id {

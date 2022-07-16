@@ -32,6 +32,7 @@
 #include <linux/workqueue.h>
 
 #include "t7xx_cldma.h"
+#include "t7xx_debugfs.h"
 #include "t7xx_hif_cldma.h"
 #include "t7xx_mhccif.h"
 #include "t7xx_modem_ops.h"
@@ -167,6 +168,7 @@ static int t7xx_acpi_reset(struct t7xx_pci_dev *t7xx_dev, char *fn_name)
 		return -EFAULT;
 	}
 
+	acpi_os_free(buffer.pointer);
 #endif
 	return 0;
 }
@@ -181,6 +183,9 @@ static void t7xx_reset_device_via_pmic(struct t7xx_pci_dev *t7xx_dev)
 	u32 val;
 
 	val = ioread32(IREG_BASE(t7xx_dev) + T7XX_PCIE_MISC_DEV_STATUS);
+	if (val == 0xffffffff)
+		return;
+
 	if (val & MISC_RESET_TYPE_PLDR)
 		t7xx_acpi_reset(t7xx_dev, "MRST._RST");
 	else if (val & MISC_RESET_TYPE_FLDR)
@@ -778,6 +783,7 @@ void t7xx_md_exit(struct t7xx_pci_dev *t7xx_dev)
 
 	t7xx_fsm_append_cmd(md->fsm_ctl, FSM_CMD_PRE_STOP, FSM_CMD_FLAG_WAIT_FOR_COMPLETION);
 	t7xx_port_proxy_uninit(md->port_prox);
+	t7xx_debugfs_deinit(t7xx_dev);
 	t7xx_cldma_exit(md->md_ctrl[CLDMA_ID_AP]);
 	t7xx_cldma_exit(md->md_ctrl[CLDMA_ID_MD]);
 	t7xx_ccmni_exit(t7xx_dev);
