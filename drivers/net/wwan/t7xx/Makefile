@@ -19,6 +19,9 @@ mtk_t7xx-y:=	t7xx_pci.o \
 		t7xx_dpmaif.o \
 		t7xx_netdev.o \
 		t7xx_pci_rescan.o \
+		t7xx_uevent.o \
+		t7xx_port_devlink.o
 
 mtk_t7xx-$(CONFIG_WWAN_DEBUGFS) += \
 		t7xx_port_trace.o \
+		t7xx_debugfs.o
