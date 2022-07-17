@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "940f0a81_8388b96f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-07-17T00:20:18Z",
+      "side": 1,
+      "message": "For unknown reason, Joe seems to have chumped some but not all changes in this series and not in order. Chumping the rest which at least should be better than the weird halfway state we\u0027re in.",
+      "revId": "5c41f4c66a6c7459e8f6031bdcc2a31529959b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
