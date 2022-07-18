@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a77f32f_dfa9f9bd",
+        "filename": "drivers/md/dm-crypt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3573,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-07-18T00:51:50Z",
+      "side": 1,
+      "message": "I might be wrong though,so if you are sure this one should use 512 blocks, than it is ok",
+      "parentUuid": "f9532dd6_eaf8d75f",
+      "range": {
+        "startLine": 3573,
+        "startChar": 1,
+        "endLine": 3573,
+        "endChar": 47
+      },
+      "revId": "ad7f78a1169441a97365c6cbdc2437686abfbb91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ce62dc3_07a3f21c",
         "filename": "drivers/md/dm-table.c",
         "patchSetId": 2
