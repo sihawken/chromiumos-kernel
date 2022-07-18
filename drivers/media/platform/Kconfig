@@ -273,7 +273,7 @@ config VIDEO_MEDIATEK_MDP
 
 config VIDEO_MEDIATEK_MDP3
 	tristate "Mediatek MDP v3 driver"
-	depends on MTK_IOMMU || COMPLIE_TEST
+	depends on MTK_IOMMU || COMPILE_TEST
 	depends on VIDEO_DEV && VIDEO_V4L2
 	depends on ARCH_MEDIATEK || COMPILE_TEST
 	depends on HAS_DMA
@@ -286,7 +286,7 @@ config VIDEO_MEDIATEK_MDP3
 	default n
 	help
 	    It is a v4l2 driver and present in Mediatek MT8183 SoC.
-	    The driver supports for scaling and color space conversion.
+	    The driver supports scaling and color space conversion.
 
 	    To compile this driver as a module, choose M here: the
 	    module will be called mtk-mdp3.
