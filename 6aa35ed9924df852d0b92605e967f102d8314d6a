@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73ee3409_5b0be0e7",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 11
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-07-18T05:10:39Z",
+      "side": 1,
+      "message": "We need to update the example here to reflect the latest approach.",
+      "revId": "6aa35ed9924df852d0b92605e967f102d8314d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
