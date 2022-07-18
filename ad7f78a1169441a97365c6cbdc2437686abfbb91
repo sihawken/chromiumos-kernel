@@ -16,6 +16,98 @@
       "message": "This one is still wip, I have to figure out why the provision requests don\u0027t get passed to the thinpool",
       "revId": "ad7f78a1169441a97365c6cbdc2437686abfbb91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9532dd6_eaf8d75f",
+        "filename": "drivers/md/dm-crypt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3573,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-07-18T00:49:57Z",
+      "side": 1,
+      "message": "this assumes 512 block, you should use power of logic block above I recon",
+      "range": {
+        "startLine": 3573,
+        "startChar": 1,
+        "endLine": 3573,
+        "endChar": 47
+      },
+      "revId": "ad7f78a1169441a97365c6cbdc2437686abfbb91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ce62dc3_07a3f21c",
+        "filename": "drivers/md/dm-table.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-07-18T00:49:57Z",
+      "side": 1,
+      "message": "Is this correct? it assumes 512 blocks, should it account for what the dm target hints?",
+      "range": {
+        "startLine": 1871,
+        "startChar": 2,
+        "endLine": 1871,
+        "endChar": 52
+      },
+      "revId": "ad7f78a1169441a97365c6cbdc2437686abfbb91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9345b3b1_4fe46006",
+        "filename": "drivers/md/dm-thin.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4069,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-07-18T00:49:57Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 4069,
+        "startChar": 1,
+        "endLine": 4069,
+        "endChar": 47
+      },
+      "revId": "ad7f78a1169441a97365c6cbdc2437686abfbb91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79814b6c_c0fb569f",
+        "filename": "drivers/md/dm-thin.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4474,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-07-18T00:49:57Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 4474,
+        "startChar": 1,
+        "endLine": 4474,
+        "endChar": 46
+      },
+      "revId": "ad7f78a1169441a97365c6cbdc2437686abfbb91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
