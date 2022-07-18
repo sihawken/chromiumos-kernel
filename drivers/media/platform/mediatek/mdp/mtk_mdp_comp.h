@@ -26,12 +26,14 @@ enum mtk_mdp_comp_type {
  * @node:	list node to track sibing MDP components
  * @dev_node:	component device node
  * @clk:	clocks required for component
+ * @dev:	component's device
  * @type:	component type
  */
 struct mtk_mdp_comp {
 	struct list_head	node;
 	struct device_node	*dev_node;
 	struct clk		*clk[2];
+	struct device		*dev;
 	enum mtk_mdp_comp_type	type;
 };
 
