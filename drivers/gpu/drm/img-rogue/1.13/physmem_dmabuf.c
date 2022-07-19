@@ -53,7 +53,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <linux/err.h>
 #include <linux/slab.h>
 #include <linux/dma-buf.h>
-#include <linux/dma-buf-map.h>
 #include <linux/scatterlist.h>
 
 #include "img_types.h"
@@ -167,7 +166,7 @@ typedef struct _PMR_DMA_BUF_DATA_
 	IMG_BOOL bPoisonOnFree;
 
 	/* Mapping information. */
-	struct iosys_map sMap;
+	struct dma_buf_map sMap;
 
 	/* Modified by PMR lock/unlock */
 	struct sg_table *psSgTable;
@@ -257,7 +256,7 @@ static PVRSRV_ERROR PMRFinalizeDmaBuf(PMR_IMPL_PRIVDATA pvPriv)
 
 	if (psPrivData->bPoisonOnFree)
 	{
-		struct iosys_map sMap;
+		struct dma_buf_map sMap;
 		int err;
 #if (LINUX_VERSION_CODE < KERNEL_VERSION(5, 6, 0))
 		int i;
@@ -563,7 +562,7 @@ PhysmemCreateNewDmaBufBackedPMR(PVRSRV_DEVICE_NODE *psDevNode,
 
 	if (bZeroOnAlloc || bPoisonOnAlloc)
 	{
-		struct iosys_map sMap;
+		struct dma_buf_map sMap;
 		int err;
 #if (LINUX_VERSION_CODE <KERNEL_VERSION(5, 6, 0))
 		int i;
