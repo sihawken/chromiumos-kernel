@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e645a9f_fcba2772",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-07-19T23:23:44Z",
+      "side": 1,
+      "message": "Hi Chethan, I have implemented the .coredump() callback. Coredumps can be triggered by echoing to the \u0027coredump\u0027 sysfs entry (echo 1 \u003e /sys/devices/.../coredump). This function facilitates that. Could you please take a look? Thanks!",
+      "range": {
+        "startLine": 1412,
+        "startChar": 0,
+        "endLine": 1421,
+        "endChar": 1
+      },
+      "revId": "975fdab46c6435402296369e045c279a327dee51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
