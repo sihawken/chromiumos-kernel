@@ -70,6 +70,24 @@
       "parentUuid": "c7aed5ce_e825e700",
       "revId": "93864f1d9dc908639a3d7e5f4f4a8e8edb6c8ce3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0f7fc1c_87b5a9b0",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-07-19T17:43:03Z",
+      "side": 1,
+      "message": "Running olddefconfig inside chroot on this CL yields no changes, so the CL is good.",
+      "parentUuid": "e8c6c742_7ebc5ba6",
+      "revId": "93864f1d9dc908639a3d7e5f4f4a8e8edb6c8ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
