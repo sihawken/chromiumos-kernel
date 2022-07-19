@@ -400,9 +400,9 @@
 };
 
 &gpu {
-	supply-names = "mali","mali_sram";
+	supply-names = "mali","sram";
 	mali-supply = <&mt6366_vgpu_reg>;
-	mali_sram-supply = <&mt6366_vsram_gpu_reg>;
+	sram-supply = <&mt6366_vsram_gpu_reg>;
 	operating-points-v2 = <&gpu_opp_table>;
 	volt-bin-mapping = <3 4 5>;
 
