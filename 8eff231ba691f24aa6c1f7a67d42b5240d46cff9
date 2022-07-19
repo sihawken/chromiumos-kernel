@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8a888c9_c3ac6870",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-07-19T07:08:29Z",
+      "side": 1,
+      "message": "Thanks Archie! Verified on guybrush/dewatt with rtl8852au.",
+      "revId": "8eff231ba691f24aa6c1f7a67d42b5240d46cff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
