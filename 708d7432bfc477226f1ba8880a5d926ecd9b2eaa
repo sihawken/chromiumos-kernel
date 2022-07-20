@@ -46,6 +46,30 @@
       },
       "revId": "708d7432bfc477226f1ba8880a5d926ecd9b2eaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6fe968c_8ed15960",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-07-20T21:12:58Z",
+      "side": 1,
+      "message": "Yeah, I used:\n\n```\n$ git remote add amdgpu git@gitlab.freedesktop.org:agd5f/linux.git\n$ git remote update\n$ ../../../platform/dev/contrib/fromupstream.py -b b/190198917 -t \"Build kernel\" git://amdgpu/amd-staging-drm-next/86c762551468\n```\n\nIt applied cleanly and was able to upload without any issues.",
+      "parentUuid": "7d1b9c51_8675ed44",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 65
+      },
+      "revId": "708d7432bfc477226f1ba8880a5d926ecd9b2eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
