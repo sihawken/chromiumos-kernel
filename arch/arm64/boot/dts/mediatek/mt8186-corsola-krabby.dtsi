@@ -236,6 +236,8 @@
 };
 
 &i2c5 {
+	clock-frequency = <400000>;
+
 	rt5682s: rt5682s@1a {
 		compatible = "realtek,rt5682s";
 		reg = <0x1a>;

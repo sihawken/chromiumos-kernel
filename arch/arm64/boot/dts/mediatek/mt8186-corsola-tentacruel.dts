@@ -39,3 +39,6 @@
 		CROS_STD_MAIN_KEYMAP
 	>;
 };
+
+&i2c1 {
+	i2c-scl-internal-delay-ns = <10000>;
