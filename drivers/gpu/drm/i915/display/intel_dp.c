@@ -4363,7 +4363,7 @@ intel_dp_set_edid(struct intel_dp *intel_dp)
 
 	vrr_capable = intel_vrr_is_capable(connector);
 	drm_dbg_kms(&i915->drm, "[CONNECTOR:%d:%s] VRR capable: %s\n",
-		    connector->base.base.id, connector->base.name, str_yes_no(vrr_capable));
+		    connector->base.base.id, connector->base.name, yesno(vrr_capable));
 	drm_connector_set_vrr_capable_property(&connector->base, vrr_capable);
 
 	intel_dp_update_dfp(intel_dp, edid);
@@ -4943,7 +4943,7 @@ intel_edp_add_properties(struct intel_dp *intel_dp)
 	if (!fixed_mode)
 		return;
 
-	drm_connector_init_panel_orientation_property(connector);
+	drm_connector_init_panel_orientation_property(&connector->base);
 	drm_connector_set_panel_orientation_with_quirk(&connector->base,
 						       i915->vbt.orientation,
 						       fixed_mode->hdisplay,
