@@ -16,6 +16,24 @@
       "message": "Vikash, can you mark this CL as verified? That is blocking the merge. Thanks!",
       "revId": "bd0f28c05def65c5559b1b719c585fe6208defa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18aab419_bc6b1360",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269265
+      },
+      "writtenOn": "2022-07-21T03:54:53Z",
+      "side": 1,
+      "message": "Noted Nathan. Will keep Verified +1 for future CLs.",
+      "parentUuid": "a800cad8_d004fc71",
+      "revId": "bd0f28c05def65c5559b1b719c585fe6208defa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
