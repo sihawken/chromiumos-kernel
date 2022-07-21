@@ -100,7 +100,7 @@ enum virtio_video_profile {
 	VIRTIO_VIDEO_PROFILE_HEVC_MAIN10,
 	VIRTIO_VIDEO_PROFILE_HEVC_MAIN_STILL_PICTURE,
 	VIRTIO_VIDEO_PROFILE_HEVC_MAX =
-		VIRTIO_VIDEO_PROFILE_HEVC_MAIN_STILL_PICTURE,
+	VIRTIO_VIDEO_PROFILE_HEVC_MAIN_STILL_PICTURE,
 
 	/* VP8 */
 	VIRTIO_VIDEO_PROFILE_VP8_MIN = 0x300,
@@ -240,11 +240,54 @@ struct virtio_video_format_desc {
 	/* Followed by struct virtio_video_format_frame frames[] */
 };
 
+/* Stuff from v5 spec */
+struct virtio_video_codec_h264 {
+	__le32 profile; /* VIRTIO_VIDEO_PROFILE_H264_* */
+	__le32 level; /* VIRTIO_VIDEO_LEVEL_H264_* */
+};
+
+struct virtio_video_codec_hevc {
+	__le32 profile; /* VIRTIO_VIDEO_PROFILE_HEVC_* */
+};
+
+struct virtio_video_codec_vp8 {
+	__le32 profile; /* VIRTIO_VIDEO_PROFILE_VP8_* */
+};
+
+struct virtio_video_codec_vp9 {
+	__le32 profile; /* VIRTIO_VIDEO_PROFILE_VP9_* */
+};
+
+enum virtio_video_codec {
+	VIRTIO_VIDEO_CODEC_MPEG2 = 1, /* MPEG-2 Part 2 */
+	VIRTIO_VIDEO_CODEC_MPEG4, /* MPEG-4 Part 2 */
+	VIRTIO_VIDEO_CODEC_H264, /* H.264 */
+	VIRTIO_VIDEO_CODEC_HEVC, /* HEVC aka H.265*/
+	VIRTIO_VIDEO_CODEC_VP8, /* VP8 */
+	VIRTIO_VIDEO_CODEC_VP9, /* VP9 */
+};
+
+union virtio_video_codec_params {
+	struct virtio_video_codec_h264 h264;
+	struct virtio_video_codec_hevc hevc;
+	struct virtio_video_codec_vp8 vp8;
+	struct virtio_video_codec_vp9 vp9;
+};
+
+struct virtio_video_bitstream_format {
+	__le32 codec; /* VIRTIO_VIDEO_CODEC_* */
+	__u8 padding[4];
+	struct virtio_video_format_range bitrate;
+	struct virtio_video_format_range bitrate_peak;
+	union virtio_video_codec_params params;
+};
+
 struct virtio_video_query_capability_resp {
 	struct virtio_video_cmd_hdr hdr;
 	__le32 num_descs;
-	__u8 padding[4];
+	__le32 num_formats;
 	/* Followed by struct virtio_video_format_desc descs[] */
+	/* Followed by struct virtio_video_bitstream_format formats[] */
 };
 
 /* VIRTIO_VIDEO_CMD_STREAM_CREATE */
