@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b9b94f0_fed61f1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2022-07-21T13:56:56Z",
+      "side": 1,
+      "message": "Try job: https://ci.chromium.org/ui/p/chromeos/builders/general/Try/b8808022944162952753/overview",
+      "revId": "f1e0d0a761cfdad37b72a418df16d1ad728e2723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
