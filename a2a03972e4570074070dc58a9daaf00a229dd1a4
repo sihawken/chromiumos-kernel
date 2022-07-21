@@ -46,6 +46,30 @@
       },
       "revId": "a2a03972e4570074070dc58a9daaf00a229dd1a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc74de4_aba3e042",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1533082
+      },
+      "writtenOn": "2022-07-21T01:52:45Z",
+      "side": 1,
+      "message": "I had the order right, but I just did the conflict resolution wrong by leaving in some dead code before the call to put_page.",
+      "parentUuid": "8ee839f2_a4815ab5",
+      "range": {
+        "startLine": 28,
+        "startChar": 14,
+        "endLine": 30,
+        "endChar": 62
+      },
+      "revId": "a2a03972e4570074070dc58a9daaf00a229dd1a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
