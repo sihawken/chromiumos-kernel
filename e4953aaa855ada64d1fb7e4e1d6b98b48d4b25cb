@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dd8b709_960914f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-07-21T16:35:44Z",
+      "side": 1,
+      "message": "upstream patch removed some whitespace from `drivers/gpu/drm/i915/display/intel_dp_link_training.c` which is not present in chromeos-5.10",
+      "revId": "e4953aaa855ada64d1fb7e4e1d6b98b48d4b25cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
