@@ -16,6 +16,24 @@
       "message": "build report: https://groups.google.com/g/cros-kernel-buildreports/c/TiERksJjFXw/m/OCWjrir6AgAJ\n\nunlike 4.14 (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3784511/2), this required multiple backports since 2014, so simply moved pci_pm_default_resume and CONFIG_PM_SLEEP\u0027s to CONFIG_PM\u0027s (conditional) compilation block. This shouldn\u0027t affect any functionality since CONFIG_PM_SLEEP already selects CONFIG_PM in Kconfig.",
       "revId": "21c7e29ea75f00c97a6c0143e090aad3e711651e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e5c661_1c7bb34f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-07-25T14:02:46Z",
+      "side": 1,
+      "message": "sorry for wrong grammar 😊\n\nbuild report: https://groups.google.com/g/cros-kernel-buildreports/c/TiERksJjFXw/m/OCWjrir6AgAJ\n\nunlike 4.14 (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3784511/2), this required multiple backports since 2014, so simply moved pci_pm_default_resume *from* CONFIG_PM_SLEEP\u0027s to CONFIG_PM\u0027s (conditional) compilation block. This shouldn\u0027t affect any functionality since CONFIG_PM_SLEEP already selects CONFIG_PM in Kconfig.",
+      "parentUuid": "b1600fb3_0b5fd345",
+      "revId": "21c7e29ea75f00c97a6c0143e090aad3e711651e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
