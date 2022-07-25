@@ -165,8 +165,6 @@ static int cr50_i2c_read(struct tpm_chip *chip, u8 addr, u8 *buffer, size_t len)
 	};
 	int rc;
 
-	i2c_lock_bus(client->adapter, I2C_LOCK_SEGMENT);
-
 	/* Prepare for completion interrupt */
 	cr50_i2c_enable_tpm_irq(chip);
 
@@ -185,7 +183,6 @@ static int cr50_i2c_read(struct tpm_chip *chip, u8 addr, u8 *buffer, size_t len)
 
 out:
 	cr50_i2c_disable_tpm_irq(chip);
-	i2c_unlock_bus(client->adapter, I2C_LOCK_SEGMENT);
 
 	if (rc < 0)
 		return rc;
@@ -224,8 +221,6 @@ static int cr50_i2c_write(struct tpm_chip *chip, u8 addr, u8 *buffer,
 	if (len > CR50_MAX_BUFSIZE)
 		return -EINVAL;
 
-	i2c_lock_bus(client->adapter, I2C_LOCK_SEGMENT);
-
 	/* Prepend the 'register address' to the buffer */
 	priv->buf[0] = addr;
 	memcpy(priv->buf + 1, buffer, len);
@@ -243,7 +238,6 @@ static int cr50_i2c_write(struct tpm_chip *chip, u8 addr, u8 *buffer,
 
 out:
 	cr50_i2c_disable_tpm_irq(chip);
-	i2c_unlock_bus(client->adapter, I2C_LOCK_SEGMENT);
 
 	if (rc < 0)
 		return rc;
@@ -552,6 +546,24 @@ static bool tpm_cr50_i2c_is_firmware_power_managed(struct device *dev)
 	return val;
 }
 
+static int cr50_i2c_lock_bus(struct tpm_chip *chip, int loc)
+{
+	struct i2c_client *client = to_i2c_client(chip->dev.parent);
+
+	i2c_lock_bus(client->adapter, I2C_LOCK_SEGMENT);
+
+	return 0;
+}
+
+static int cr50_i2c_unlock_bus(struct tpm_chip *chip, int loc)
+{
+	struct i2c_client *client = to_i2c_client(chip->dev.parent);
+
+	i2c_unlock_bus(client->adapter, I2C_LOCK_SEGMENT);
+
+	return 0;
+}
+
 static const struct tpm_class_ops cr50_i2c = {
 	.flags = TPM_OPS_AUTO_STARTUP,
 	.status = &cr50_i2c_tis_status,
@@ -561,6 +573,8 @@ static const struct tpm_class_ops cr50_i2c = {
 	.req_complete_mask = TPM_STS_DATA_AVAIL | TPM_STS_VALID,
 	.req_complete_val = TPM_STS_DATA_AVAIL | TPM_STS_VALID,
 	.req_canceled = &cr50_i2c_req_canceled,
+	.request_locality = &cr50_i2c_lock_bus,
+	.relinquish_locality = &cr50_i2c_unlock_bus,
 };
 
 static int cr50_i2c_init(struct i2c_client *client)
@@ -610,6 +624,8 @@ static int cr50_i2c_init(struct i2c_client *client)
 			 CR50_TIMEOUT_NOIRQ_MS);
 	}
 
+	i2c_lock_bus(client->adapter, I2C_LOCK_SEGMENT);
+
 	rc = request_locality(chip, 0);
 	if (rc < 0) {
 		dev_err(dev, "Could not request locality\n");
@@ -623,6 +639,8 @@ static int cr50_i2c_init(struct i2c_client *client)
 		release_locality(chip, 1);
 		return rc;
 	}
+
+	i2c_unlock_bus(client->adapter, I2C_LOCK_SEGMENT);
 
 	vendor = le32_to_cpup((__le32 *)buf);
 	if (vendor != CR50_I2C_DID_VID && vendor != TI50_I2C_DID_VID) {
