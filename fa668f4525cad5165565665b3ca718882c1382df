@@ -68,6 +68,24 @@
       "parentUuid": "1533cc2b_68e69846",
       "revId": "fa668f4525cad5165565665b3ca718882c1382df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d1d9ebe_244ea4b5",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1760,
+      "author": {
+        "id": 1527882
+      },
+      "writtenOn": "2022-07-26T17:13:03Z",
+      "side": 1,
+      "message": "If we go with my EC sysfs patches, then we will be keeping first_ec allocated throughout the life of the kernel, with ec-\u003egpe containing a valid number.  (Although my patches don\u0027t touch the GPE for the host OS.)",
+      "parentUuid": "38359a1a_69c02af2",
+      "revId": "fa668f4525cad5165565665b3ca718882c1382df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
