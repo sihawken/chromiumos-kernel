@@ -16,6 +16,24 @@
       "message": "I think we need a closing bracket and opening bracket before this line?",
       "revId": "59b9f9ca31a688e0ec24d5859728be22da799dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "779ea7c5_92ce8bae",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-07-26T05:27:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d42eea5_90d00ee3",
+      "revId": "59b9f9ca31a688e0ec24d5859728be22da799dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
