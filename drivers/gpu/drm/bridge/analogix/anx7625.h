@@ -495,7 +495,6 @@ struct anx7625_data {
 	struct mipi_dsi_device *dsi;
 	struct drm_dp_aux aux;
 	struct anx7625_port_data typec_ports[2];
-	struct device_link *link;
 };
 
 #endif  /* __ANX7625_H__ */
