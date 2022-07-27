@@ -1016,6 +1016,15 @@ static const DECLARE_TLV_DB_SCALE(adc_vol_tlv, -1725, 75, 0);
 static const DECLARE_TLV_DB_SCALE(adc_bst_tlv, 0, 1200, 0);
 static const DECLARE_TLV_DB_SCALE(cbj_bst_tlv, -1200, 150, 0);
 
+static const char * const rt5682s_dac_data_select[] = {
+	"Slot0", "Slot1", "Slot2", "Slot3", "Slot4", "Slot5", "Slot6", "Slot7"
+};
+
+static SOC_ENUM_SINGLE_DECL(rt5682s_if1_dac_l_enum, RT5682S_DATA_SEL_CTRL_1,
+			12, rt5682s_dac_data_select);
+static SOC_ENUM_SINGLE_DECL(rt5682s_if1_dac_r_enum, RT5682S_DATA_SEL_CTRL_1,
+			8, rt5682s_dac_data_select);
+
 static const struct snd_kcontrol_new rt5682s_snd_controls[] = {
 	/* DAC Digital Volume */
 	SOC_DOUBLE_TLV("DAC1 Playback Volume", RT5682S_DAC1_DIG_VOL,
@@ -1034,6 +1043,10 @@ static const struct snd_kcontrol_new rt5682s_snd_controls[] = {
 	/* ADC Boost Volume Control */
 	SOC_DOUBLE_TLV("STO1 ADC Boost Gain Volume", RT5682S_STO1_ADC_BOOST,
 		RT5682S_STO1_ADC_L_BST_SFT, RT5682S_STO1_ADC_R_BST_SFT, 3, 0, adc_bst_tlv),
+
+	/* IF1 DAC Slot selection */
+	SOC_ENUM("IF1 DAC L Data Select", rt5682s_if1_dac_l_enum),
+	SOC_ENUM("IF1 DAC R Data Select", rt5682s_if1_dac_r_enum),
 };
 
 /**
