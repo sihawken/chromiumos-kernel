@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae956868_62c90845",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-07-27T07:11:50Z",
+      "side": 1,
+      "message": "Copied tzungbi@\u0027s comments in b/238834662 which is v5.10.31 merge (the resolution was supposed to be applied on v5.10.31)\n\nConflicts\narch/x86/kernel/cpu/bugs.c\nFROMLIST commit 2f9d222bfc2f (\"FROMLIST: sched: Add a coresched command line option\") in v5.10 conflicted with stable-rc commit 4004eb1f7c5e (\"x86/speculation: Remove x86_spec_ctrl_mask\").\n\nDisposition: preserve 2f9d222bfc2f.\n\ntools/objtool/elf.c\nUPSTREAM commit 8ba6186bf46e (\"UPSTREAM: rbtree: Add generic add and find helpers\") is already in v5.10; however, linux-stable-rc didn\u0027t pick 8ba6186bf46e.\n\nStable-rc commit 1a5ade2970ba (\"objtool: Extract elf_symbol_add()\") / UPSTREAM commit 9a7827b7789c (\"objtool: Extract elf_symbol_add()\") removes the code block anyway.\n\nDisposition: remove the code block.\n\nAnother compile error because of 8ba6186bf46e: rb_add() prototype changed.\n\nUPSTREAM:\n\nrb_add(\u0026sym-\u003enode, \u0026sym-\u003esec-\u003esymbol_tree, symbol_to_offset);\nLinux-stable-rc:\n\nrb_add(\u0026sym-\u003esec-\u003esymbol_tree, \u0026sym-\u003enode, symbol_to_offset);\nDisposition: keep using upstream version",
+      "revId": "1e69562cc65774f997f7b50810aae9ba2b693cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
