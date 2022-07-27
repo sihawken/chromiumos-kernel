@@ -210,7 +210,7 @@ static int acp_card_rt5682_hw_params(struct snd_pcm_substream *substream,
 	}
 
 	ret =  snd_soc_dai_set_fmt(codec_dai, SND_SOC_DAIFMT_DSP_A | SND_SOC_DAIFMT_NB_NF
-				   | SND_SOC_DAIFMT_CBP_CFP);
+				   | SND_SOC_DAIFMT_CBC_CFC);
 	if (ret < 0) {
 		dev_err(rtd->card->dev, "Failed to set dai fmt: %d\n", ret);
 		return ret;
@@ -264,6 +264,9 @@ static int acp_card_rt5682s_init(struct snd_soc_pcm_runtime *rtd)
 		return ret;
 	}
 
+	ret =  snd_soc_dai_set_fmt(codec_dai, SND_SOC_DAIFMT_DSP_A | SND_SOC_DAIFMT_NB_NF
+				   | SND_SOC_DAIFMT_CBC_CFC);
+
 	ret = snd_soc_dai_set_pll(codec_dai, RT5682S_PLL2, RT5682S_PLL_S_MCLK,
 				  PCO_PLAT_CLK, RT5682_PLL_FREQ);
 	if (ret < 0) {
@@ -277,6 +280,9 @@ static int acp_card_rt5682s_init(struct snd_soc_pcm_runtime *rtd)
 		dev_err(rtd->dev, "Failed to set codec SYSCLK: %d\n", ret);
 		return ret;
 	}
+
+	snd_soc_dai_set_pll(codec_dai, RT5682S_PLL1, RT5682S_PLL_S_BCLK1, 3072000, 24576000);
+	snd_soc_dai_set_sysclk(codec_dai, RT5682_SCLK_S_PLL1, 24576000, SND_SOC_CLOCK_IN);
 
 	/* Set tdm/i2s1 master bclk ratio */
 	ret = snd_soc_dai_set_bclk_ratio(codec_dai, 64);
