@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7756872_e0434e31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-07-27T16:55:32Z",
+      "side": 1,
+      "message": "Applied to all other branches, so apply to chromeos-5.10 as well.\n",
+      "revId": "a4836765f96917181bcc9cb799007af70467ae43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
