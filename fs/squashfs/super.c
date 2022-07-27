@@ -85,6 +85,7 @@ static int squashfs_fill_super(struct super_block *sb, struct fs_context *fc)
 	unsigned int fragments;
 	u64 lookup_table_start, xattr_id_table_start, next_table;
 	int err;
+	int metablock_size;
 
 	TRACE("Entered squashfs_fill_superblock\n");
 
@@ -204,8 +205,10 @@ static int squashfs_fill_super(struct super_block *sb, struct fs_context *fc)
 
 	err = -ENOMEM;
 
+    metablock_size = squashfs_cached_blks();
+    printk("#### metablock_size: %d", metablock_size);
 	msblk->block_cache = squashfs_cache_init("metadata",
-			squashfs_cached_blks(), SQUASHFS_METADATA_SIZE);
+			metablock_size, SQUASHFS_METADATA_SIZE);
 	if (msblk->block_cache == NULL)
 		goto failed_mount;
 

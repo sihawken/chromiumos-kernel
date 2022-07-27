@@ -625,6 +625,9 @@ ssize_t ksys_readahead(int fd, loff_t offset, size_t count)
 	ssize_t ret;
 	struct fd f;
 
+    //printk("#### ksys_readahead %d %d", (int)offset, (int)count);
+
+
 	ret = -EBADF;
 	f = fdget(fd);
 	if (!f.file || !(f.file->f_mode & FMODE_READ))
@@ -643,6 +646,8 @@ ssize_t ksys_readahead(int fd, loff_t offset, size_t count)
 	ret = vfs_fadvise(f.file, offset, count, POSIX_FADV_WILLNEED);
 out:
 	fdput(f);
+//	if (ret)
+  //    printk("#### ksys_readahead FAILED %d", ret);
 	return ret;
 }
 
