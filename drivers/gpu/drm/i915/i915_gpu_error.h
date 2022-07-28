@@ -125,6 +125,15 @@ struct intel_engine_coredump {
 	struct intel_engine_coredump *next;
 };
 
+struct intel_ctb_coredump {
+	u32 raw_head, head;
+	u32 raw_tail, tail;
+	u32 raw_status;
+	u32 desc_offset;
+	u32 cmds_offset;
+	u32 size;
+};
+
 struct intel_gt_coredump {
 	const struct intel_gt *_gt;
 	bool awake;
@@ -163,8 +172,19 @@ struct intel_gt_coredump {
 	struct intel_uc_coredump {
 		struct intel_uc_fw guc_fw;
 		struct intel_uc_fw huc_fw;
+<<<<<<< HEAD   (9773b7 FROMGIT: drm/i915: Fix TypeC mode initialization during syst)
 		struct i915_vma_coredump *guc_log;
 		bool is_guc_capture;
+=======
+		struct guc_info {
+			struct intel_ctb_coredump ctb[2];
+			struct i915_vma_coredump *vma_ctb;
+			struct i915_vma_coredump *vma_log;
+			u32 timestamp;
+			u16 last_fence;
+			bool is_guc_capture;
+		} guc;
+>>>>>>> CHANGE (2de01b UPSTREAM: drm/i915/guc: Record CTB info in error logs)
 	} *uc;
 
 	struct intel_gt_coredump *next;
