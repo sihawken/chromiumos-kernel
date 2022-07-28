@@ -441,7 +441,7 @@ static void vpu_bo_free(struct drm_gem_object *obj)
 		vpu_dbg(BO, "free: ctx (released) allocated %d mmu_mapped %d\n",
 			(bool)bo->sgt, bo->mmu_mapped);
 
-	WARN_ON(!dma_resv_test_signaled(obj->resv, DMA_RESV_USAGE_READ));
+	WARN_ON(!dma_resv_test_signaled(obj->resv, true));
 
 	vunmap(bo->kvaddr);
 
@@ -783,6 +783,19 @@ unlock:
 	mutex_unlock(&bo->lock);
 obj_put:
 	drm_gem_object_put(obj);
+	return ret;
+}
+
+int vpu_bo_wait_ioctl(struct drm_device *dev, void *data, struct drm_file *file)
+{
+	struct drm_vpu_bo_wait *args = data;
+	unsigned long timeout = drm_timeout_abs_to_jiffies(args->timeout_ns);
+	long ret;
+
+	ret = drm_gem_dma_resv_wait(file, args->handle, true, timeout);
+	if (ret == -ETIME)
+		ret = -ETIMEDOUT;
+
 	return ret;
 }
 
