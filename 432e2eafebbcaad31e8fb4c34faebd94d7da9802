@@ -22,6 +22,30 @@
       },
       "revId": "432e2eafebbcaad31e8fb4c34faebd94d7da9802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d1fc9d6_bf3e4621",
+        "filename": "drivers/base/power/sysfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-07-28T22:49:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1707aa32_88ce21e3",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 22
+      },
+      "revId": "432e2eafebbcaad31e8fb4c34faebd94d7da9802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
