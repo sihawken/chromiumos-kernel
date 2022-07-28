@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f54fd0_b4064373",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-07-28T19:38:28Z",
+      "side": 1,
+      "message": "Gerrit doesn\u0027t let me add swboyd@ as reviewer. Of course I can\u0027t review it either. Stephen - if Gerrit doesn\u0027t let you CR+2, let me know and I\u0027ll create another CL for it.",
+      "revId": "ff03faef1d0b203a6232a6da12d966d0ffb84e37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
