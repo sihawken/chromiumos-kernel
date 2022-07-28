@@ -16,6 +16,24 @@
       "message": "Hi Terry, would you mind rebasing this patch on top of https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3787750/2? Thanks.",
       "revId": "5007b78ec374467d966914a527e547003ec8fda7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3137d4b1_2f15a90a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407289
+      },
+      "writtenOn": "2022-07-28T06:23:58Z",
+      "side": 1,
+      "message": "Done, thanks.",
+      "parentUuid": "f34d7aba_b9fad037",
+      "revId": "5007b78ec374467d966914a527e547003ec8fda7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
