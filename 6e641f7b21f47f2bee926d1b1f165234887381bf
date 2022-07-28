@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f7ec509_644c98eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-07-28T13:45:39Z",
+      "side": 1,
+      "message": "Looks like this was trying to build chrome from scratch and failed.\n",
+      "revId": "6e641f7b21f47f2bee926d1b1f165234887381bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
