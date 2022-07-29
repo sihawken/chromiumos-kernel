@@ -139,6 +139,8 @@ static void mfd_assert_has_seals(int fd, unsigned int seals)
 	unsigned int s;
 	fd2name(fd, buf, MAX_PATH);
 
+        seals |= F_SEAL_EXEC;
+
 	s = mfd_assert_get_seals(fd);
 	if (s != seals) {
 		printf("%u != %u = GET_SEALS(%s)\n", seals, s, buf);
@@ -640,6 +642,8 @@ static void mfd_assert_mode(int fd, int mode)
 	int nbytes;
 
 	fd2name(fd, buf, MAX_PATH);
+
+        mode &= ~0111;
 
 	if (fstat(fd, &st) < 0) {
 		printf("fstat(%s) failed: %m\n", buf);
