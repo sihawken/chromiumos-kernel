@@ -987,7 +987,7 @@ static bool mtk_dp_set_swing_pre_emphasis(struct mtk_dp *mtk_dp, int lane_num,
 	if (lane_num < 0 || lane_num > 3)
 		return false;
 
-	dev_dbg(mtk_dp->dev,
+	dev_info(mtk_dp->dev,
 		"link training swing_val= 0x%x, preemphasis = 0x%x\n",
 		swing_val, preemphasis);
 
@@ -1593,6 +1593,8 @@ static void mtk_dp_hpd_sink_event(struct mtk_dp *mtk_dp)
 	sink_count_reg = DP_SINK_COUNT_ESI;
 	link_status_reg = DP_LANE0_1_STATUS;
 
+	dev_info(mtk_dp->dev, "%s start\n", __func__);
+
 	ret = drm_dp_dpcd_readb(&mtk_dp->aux, sink_count_reg, &sink_count);
 	if (ret < 0) {
 		drm_info(mtk_dp->drm_dev, "Read sink count failed: %ld\n", ret);
@@ -1648,6 +1650,8 @@ static void mtk_dp_train_update_swing_pre(struct mtk_dp *mtk_dp, int lanes,
 					  u8 dpcd_adjust_req[2])
 {
 	int lane;
+
+	dev_info(mtk_dp->dev, "%s start\n", __func__);
 
 	for (lane = 0; lane < lanes; ++lane) {
 		u8 val;
@@ -1711,10 +1715,12 @@ static int mtk_dp_train_flow(struct mtk_dp *mtk_dp, int target_link_rate,
 	iteration_count = 1;
 	prev_lane_adjust = 0xFF;
 
+	dev_info(mtk_dp->dev, "%s start\n", __func__);
+
 	mtk_dp_set_lanes(mtk_dp, target_lane_count / 2);
 	mtk_dp_phy_configure(mtk_dp, target_link_rate, target_lane_count);
 
-	dev_dbg(mtk_dp->dev,
+	dev_info(mtk_dp->dev,
 		"Link train target_link_rate = 0x%x, target_lane_count = 0x%x\n",
 		target_link_rate, target_lane_count);
 
@@ -2244,6 +2250,8 @@ static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 	if (event < 0)
 		return IRQ_HANDLED;
 
+	dev_info(mtk_dp->dev, "%s start\n", __func__);
+
 	if (mtk_dp->need_debounce && mtk_dp->train_info.cable_plugged_in)
 		msleep(100);
 
@@ -2304,8 +2312,11 @@ static irqreturn_t mtk_dp_hpd_isr_handler(struct mtk_dp *mtk_dp)
 
 	train_info->irq_status |= hwirq_status | swirq_status;
 
-	dev_dbg(mtk_dp->dev, "hpd isr HWIRQ status(0x%x) SWIRQ status(0x%x)\n",
+	dev_info(mtk_dp->dev, "%s start\n", __func__);
+
+	dev_info(mtk_dp->dev, "hpd isr HWIRQ status(0x%x) SWIRQ status(0x%x)\n",
 		hwirq_status, swirq_status);
+
 	if (!train_info->irq_status)
 		return IRQ_HANDLED;
 
@@ -2343,6 +2354,8 @@ static irqreturn_t mtk_dp_hpd_event(int hpd, void *dev)
 	u32 irq_status;
 
 	irq_status = mtk_dp_read(mtk_dp, MTK_DP_TOP_IRQ_STATUS);
+
+	dev_info(mtk_dp->dev, "%s start\n", __func__);
 
 	if (!irq_status)
 		return IRQ_HANDLED;
@@ -2396,6 +2409,8 @@ static enum drm_connector_status mtk_dp_bdg_detect(struct drm_bridge *bridge)
 	enum drm_connector_status ret = connector_status_disconnected;
 	u8 sink_count = 0;
 
+	dev_info(mtk_dp->dev, "%s start\n", __func__);
+
 	if (mtk_dp_is_edp(mtk_dp))
 		return connector_status_connected;
 
@@ -2415,6 +2430,8 @@ static struct edid *mtk_dp_get_edid(struct drm_bridge *bridge,
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
 	bool enabled = mtk_dp->enabled;
 	struct edid *new_edid = NULL;
+
+	dev_info(mtk_dp->dev, "%s start\n", __func__);
 
 	if (!enabled)
 		drm_bridge_chain_pre_enable(bridge);
@@ -2556,6 +2573,8 @@ static int mtk_dp_poweron(struct mtk_dp *mtk_dp)
 {
 	int ret = 0;
 
+	dev_info(mtk_dp->dev, "%s start\n", __func__);
+
 	mutex_lock(&mtk_dp->dp_lock);
 
 	ret = clk_prepare_enable(mtk_dp->dp_tx_clk);
@@ -2592,6 +2611,8 @@ static int mtk_dp_bridge_attach(struct drm_bridge *bridge,
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
 	int ret;
+
+	dev_info(mtk_dp->dev, "%s start\n", __func__);
 
 	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)) {
 		dev_err(mtk_dp->dev, "Driver does not provide a connector!");
@@ -2635,6 +2656,8 @@ static void mtk_dp_bridge_atomic_disable(struct drm_bridge *bridge,
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
 
+	dev_info(mtk_dp->dev, "%s start\n", __func__);
+
 	mtk_dp_video_mute(mtk_dp, true);
 	mtk_dp_audio_mute(mtk_dp, true);
 	mtk_dp->state = MTK_DP_STATE_IDLE;
@@ -2665,6 +2688,8 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 	struct drm_crtc_state *crtc_state;
 	int ret = 0;
 	int i;
+
+	dev_info(mtk_dp->dev, "%s start\n", __func__);
 
 	conn = drm_atomic_get_new_connector_for_encoder(old_state->base.state,
 							bridge->encoder);
@@ -2738,6 +2763,8 @@ mtk_dp_bridge_mode_valid(struct drm_bridge *bridge,
 	u32 rx_linkrate;
 	u32 bpp;
 
+	dev_info(mtk_dp->dev, "%s start\n", __func__);
+
 	bpp = info->color_formats & DRM_COLOR_FORMAT_YCBCR422 ? 16 : 24;
 	rx_linkrate = (u32)mtk_dp->train_info.link_rate * 27000;
 	if (rx_linkrate * mtk_dp->train_info.lane_count < mode->clock * bpp / 8)
@@ -2787,6 +2814,8 @@ static u32 *mtk_dp_bridge_atomic_get_input_bus_fmts(
 		&conn_state->connector->display_info;
 	u32 rx_linkrate;
 
+	dev_info(mtk_dp->dev, "%s start\n", __func__);
+
 	rx_linkrate = (u32)mtk_dp->train_info.link_rate * 27000;
 	*num_input_fmts = 0;
 	input_fmts = kcalloc(ARRAY_SIZE(mt8195_input_fmts), sizeof(*input_fmts),
@@ -2826,6 +2855,8 @@ static int mtk_dp_bridge_atomic_check(struct drm_bridge *bridge,
 	dev_info(mtk_dp->dev, "input format 0x%04x, output format 0x%04x\n",
 		 bridge_state->input_bus_cfg.format,
 		 bridge_state->output_bus_cfg.format);
+
+	dev_info(mtk_dp->dev, "%s start\n", __func__);
 
 	mtk_dp->input_fmt = input_bus_format;
 	if (mtk_dp->input_fmt == MEDIA_BUS_FMT_YUYV8_1X16)
