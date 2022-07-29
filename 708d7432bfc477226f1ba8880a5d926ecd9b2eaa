@@ -142,6 +142,30 @@
       },
       "revId": "708d7432bfc477226f1ba8880a5d926ecd9b2eaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7a3c322_72c4aa46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2022-07-29T21:10:56Z",
+      "side": 1,
+      "message": "@Tim:\nI think \"FROMGIT:\" is not the correct tag in this case since the patch was not available in any git repository.\nI have sent patch for review in upstream, we can get it as FROMGIT once reviewed by maintainers Or you can change to \"CHROMIUM\", if need to get prior.",
+      "parentUuid": "dc1f0400_066ca229",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 65
+      },
+      "revId": "708d7432bfc477226f1ba8880a5d926ecd9b2eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
