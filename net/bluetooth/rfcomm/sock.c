@@ -586,7 +586,11 @@ static int rfcomm_sock_sendmsg(struct socket *sock, struct msghdr *msg,
 
 	skb = bt_skb_sendmmsg(sk, msg, len, d->mtu, RFCOMM_SKB_HEAD_RESERVE,
 			      RFCOMM_SKB_TAIL_RESERVE);
+<<<<<<< HEAD   (9fbcda Revert "CHROMIUM: bluetooth: Track usermode connections")
 	if (IS_ERR_OR_NULL(skb))
+=======
+	if (IS_ERR(skb))
+>>>>>>> BRANCH (b275bf Linux 4.19.254)
 		return PTR_ERR(skb);
 
 	sent = rfcomm_dlc_send(d, skb);
