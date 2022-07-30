@@ -470,7 +470,11 @@ static inline struct sk_buff *bt_skb_sendmmsg(struct sock *sk,
 		struct sk_buff *tmp;
 
 		tmp = bt_skb_sendmsg(sk, msg, len, mtu, headroom, tailroom);
+<<<<<<< HEAD   (618f1e FROMLIST: thunderbolt: fix PCI device class after powering u)
 		if (IS_ERR_OR_NULL(tmp)) {
+=======
+		if (IS_ERR(tmp)) {
+>>>>>>> BRANCH (77ba2b Linux 5.4.208)
 			return skb;
 		}
 
