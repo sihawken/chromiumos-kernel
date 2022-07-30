@@ -519,7 +519,11 @@ static inline struct sk_buff *bt_skb_sendmmsg(struct sock *sk,
 		struct sk_buff *tmp;
 
 		tmp = bt_skb_sendmsg(sk, msg, len, mtu, headroom, tailroom);
+<<<<<<< HEAD   (e8ba80 FROMGIT: tty: serial: qcom-geni-serial: Fix get_clk_div_rate)
 		if (IS_ERR_OR_NULL(tmp)) {
+=======
+		if (IS_ERR(tmp)) {
+>>>>>>> BRANCH (7d8048 Linux 5.15.58)
 			return skb;
 		}
 

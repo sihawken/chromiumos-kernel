@@ -742,7 +742,11 @@ static int sco_sock_sendmsg(struct socket *sock, struct msghdr *msg,
 		return -EOPNOTSUPP;
 
 	skb = bt_skb_sendmsg(sk, msg, len, len, 0, 0);
+<<<<<<< HEAD   (e8ba80 FROMGIT: tty: serial: qcom-geni-serial: Fix get_clk_div_rate)
 	if (IS_ERR_OR_NULL(skb))
+=======
+	if (IS_ERR(skb))
+>>>>>>> BRANCH (7d8048 Linux 5.15.58)
 		return PTR_ERR(skb);
 
 	lock_sock(sk);

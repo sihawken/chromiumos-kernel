@@ -420,6 +420,11 @@ int mt7921_mcu_uni_rx_ba(struct mt7921_dev *dev,
 			 bool enable);
 void mt7921_scan_work(struct work_struct *work);
 int mt7921_mcu_uni_bss_ps(struct mt7921_dev *dev, struct ieee80211_vif *vif);
+<<<<<<< HEAD   (e8ba80 FROMGIT: tty: serial: qcom-geni-serial: Fix get_clk_div_rate)
+=======
+int __mt7921e_mcu_drv_pmctrl(struct mt7921_dev *dev);
+int __mt7921_mcu_drv_pmctrl(struct mt7921_dev *dev);
+>>>>>>> BRANCH (7d8048 Linux 5.15.58)
 int mt7921_mcu_drv_pmctrl(struct mt7921_dev *dev);
 int mt7921_mcu_fw_pmctrl(struct mt7921_dev *dev);
 void mt7921_pm_wake_work(struct work_struct *work);

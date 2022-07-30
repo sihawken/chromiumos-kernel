@@ -292,7 +292,8 @@ mt76x02_vif_init(struct mt76x02_dev *dev, struct ieee80211_vif *vif,
 	mt76_packet_id_init(&mvif->group_wcid);
 
 	mtxq = (struct mt76_txq *)vif->txq->drv_priv;
-	mtxq->wcid = &mvif->group_wcid;
+	rcu_assign_pointer(dev->mt76.wcid[MT_VIF_WCID(idx)], &mvif->group_wcid);
+	mtxq->wcid = MT_VIF_WCID(idx);
 }
 
 int
@@ -345,7 +346,11 @@ void mt76x02_remove_interface(struct ieee80211_hw *hw,
 	struct mt76x02_vif *mvif = (struct mt76x02_vif *)vif->drv_priv;
 
 	dev->mt76.vif_mask &= ~BIT(mvif->idx);
+<<<<<<< HEAD   (e8ba80 FROMGIT: tty: serial: qcom-geni-serial: Fix get_clk_div_rate)
 	mt76_packet_id_flush(&dev->mt76, &mvif->group_wcid);
+=======
+	rcu_assign_pointer(dev->mt76.wcid[mvif->group_wcid.idx], NULL);
+>>>>>>> BRANCH (7d8048 Linux 5.15.58)
 }
 EXPORT_SYMBOL_GPL(mt76x02_remove_interface);
 
