@@ -44,9 +44,9 @@ static void zcomp_strm_free(struct zcomp_strm *zstrm)
  * Initialize zcomp_strm structure with ->tfm initialized by backend, and
  * ->buffer. Return a negative value on error.
  */
-static int zcomp_strm_init(struct zcomp_strm *zstrm, struct zcomp *comp)
+static int zcomp_strm_init(struct zcomp_strm *zstrm, const char *name)
 {
-	zstrm->tfm = crypto_alloc_comp(comp->name, 0, 0);
+	zstrm->tfm = crypto_alloc_comp(name, 0, 0);
 	/*
 	 * allocate 2 pages. 1 for compressed data, plus 1 extra for the
 	 * case when compressed size is larger than the original one
@@ -107,9 +107,21 @@ struct zcomp_strm *zcomp_stream_get(struct zcomp *comp)
 	return this_cpu_ptr(comp->stream);
 }
 
-void zcomp_stream_put(struct zcomp *comp)
+struct zcomp_strm *zcomp_alt_stream_get(struct zcomp *comp)
 {
-	local_unlock(&comp->stream->lock);
+	struct zcomp_strm *zstrm = NULL;
+
+#ifdef CONFIG_ZRAM_ALT_COMPRESSOR
+	local_lock(&comp->alt_stream->lock);
+	zstrm = this_cpu_ptr(comp->alt_stream);
+#endif
+
+	return zstrm;
+}
+
+void zcomp_stream_put(struct zcomp_strm *zstrm)
+{
+	local_unlock(&zstrm->lock);
 }
 
 int zcomp_compress(struct zcomp_strm *zstrm,
@@ -155,9 +167,20 @@ int zcomp_cpu_up_prepare(unsigned int cpu, struct hlist_node *node)
 	zstrm = per_cpu_ptr(comp->stream, cpu);
 	local_lock_init(&zstrm->lock);
 
-	ret = zcomp_strm_init(zstrm, comp);
+	ret = zcomp_strm_init(zstrm, comp->name);
 	if (ret)
 		pr_err("Can't allocate a compression stream\n");
+
+#ifdef CONFIG_ZRAM_ALT_COMPRESSOR
+	if (ret)
+		return ret;
+
+	zstrm = per_cpu_ptr(comp->alt_stream, cpu);
+	ret = zcomp_strm_init(zstrm, comp->alt_name);
+	if (ret)
+		pr_err("Can't allocate alternative compression stream\n");
+#endif
+
 	return ret;
 }
 
@@ -179,6 +202,14 @@ static int zcomp_init(struct zcomp *comp)
 	if (!comp->stream)
 		return -ENOMEM;
 
+#ifdef CONFIG_ZRAM_ALT_COMPRESSOR
+	comp->alt_stream = alloc_percpu(struct zcomp_strm);
+	if (!comp->stream) {
+		ret = -ENOMEM;
+		goto cleanup;
+	}
+#endif
+
 	ret = cpuhp_state_add_instance(CPUHP_ZCOMP_PREPARE, &comp->node);
 	if (ret < 0)
 		goto cleanup;
@@ -186,6 +217,9 @@ static int zcomp_init(struct zcomp *comp)
 
 cleanup:
 	free_percpu(comp->stream);
+#ifdef CONFIG_ZRAM_ALT_COMPRESSOR
+	free_percpu(comp->alt_stream);
+#endif
 	return ret;
 }
 
@@ -193,6 +227,9 @@ void zcomp_destroy(struct zcomp *comp)
 {
 	cpuhp_state_remove_instance(CPUHP_ZCOMP_PREPARE, &comp->node);
 	free_percpu(comp->stream);
+#ifdef CONFIG_ZRAM_ALT_COMPRESSOR
+	free_percpu(comp->alt_stream);
+#endif
 	kfree(comp);
 }
 
@@ -204,7 +241,7 @@ void zcomp_destroy(struct zcomp *comp)
  * case of allocation error, or any other error potentially
  * returned by zcomp_init().
  */
-struct zcomp *zcomp_create(const char *compress)
+struct zcomp *zcomp_create(const char *compress, const char *alt_compress)
 {
 	struct zcomp *comp;
 	int error;
@@ -217,9 +254,18 @@ struct zcomp *zcomp_create(const char *compress)
 	if (!zcomp_available_algorithm(compress))
 		return ERR_PTR(-EINVAL);
 
+#ifdef CONFIG_ZRAM_ALT_COMPRESSOR
+	if (!zcomp_available_algorithm(alt_compress))
+		return ERR_PTR(-EINVAL);
+#endif
+
 	comp = kzalloc(sizeof(struct zcomp), GFP_KERNEL);
 	if (!comp)
 		return ERR_PTR(-ENOMEM);
+
+#ifdef CONFIG_ZRAM_ALT_COMPRESSOR
+	comp->alt_name = alt_compress;
+#endif
 
 	comp->name = compress;
 	error = zcomp_init(comp);

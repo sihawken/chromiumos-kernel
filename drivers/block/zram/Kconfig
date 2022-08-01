@@ -37,3 +37,12 @@ config ZRAM_MEMORY_TRACKING
 	  /sys/kernel/debug/zram/zramX/block_state.
 
 	  See Documentation/admin-guide/blockdev/zram.rst for more information.
+
+config ZRAM_ALT_COMPRESSOR
+	bool "Alternative compression stream"
+	depends on ZRAM
+	select CRYPTO_ZSTD
+	select CRYPTO_DEFLATE
+	help
+	  This adds alternative per-CPU compression stream which are used when
+	  default per-CPU compression stream cannot compress page.
