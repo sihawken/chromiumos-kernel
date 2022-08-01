@@ -50,6 +50,7 @@ enum zram_pageflags {
 	ZRAM_UNDER_WB,	/* page is under writeback */
 	ZRAM_HUGE,	/* Incompressible page */
 	ZRAM_IDLE,	/* not accessed page since last idle marking */
+	ZRAM_ALT_STREAM, /* Page compressed with alternative compressor */
 
 	__NR_ZRAM_PAGEFLAGS,
 };
@@ -87,6 +88,11 @@ struct zram_stats {
 	atomic64_t bd_reads;		/* no. of reads from backing device */
 	atomic64_t bd_writes;		/* no. of writes from backing device */
 #endif
+	atomic64_t alt_compress;
+	atomic64_t alt_compress_success;
+
+	atomic64_t recompress_max;
+	atomic64_t recompress_cur;
 };
 
 struct zram {
