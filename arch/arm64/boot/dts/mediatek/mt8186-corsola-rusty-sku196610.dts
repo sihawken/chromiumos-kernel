@@ -9,6 +9,17 @@
 / {
 	model = "Google Rusty sku196610 board";
 	compatible = "google,steelix-sku196610", "google,steelix", "mediatek,mt8186";
+
+        max98357a: max98357a {
+                compatible = "maxim,max98357a";
+                sdmode-gpios = <&pio 150 0>;
+                status = "okay";
+                #sound-dai-cells = <0>;
+        };
+};
+
+&rt1019p {
+	status = "disabled";
 };
 
 &gpio_keys {
@@ -69,4 +80,17 @@
 			};
 		};
 	};
+};
+
+&sound {
+        compatible = "mediatek,mt8186-mt6366-rt5682s-max98357-sound";
+        status = "okay";
+
+        playback-codecs {
+                sound-dai = <&it6505dptx>,<&max98357a>;
+        };
+
+        headset-codec {
+                sound-dai = <&rt5682s>;
+        };
 };
