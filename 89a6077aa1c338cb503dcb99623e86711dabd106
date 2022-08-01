@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b706591_55eb6a51",
+        "filename": "drivers/virtio/virtio_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-08-01T11:36:38Z",
+      "side": 1,
+      "message": "nit: remove this line (it will fallthrough next case with the same error code)",
+      "revId": "89a6077aa1c338cb503dcb99623e86711dabd106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20770a78_a1a2d89f",
+        "filename": "drivers/virtio/virtio_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-08-01T11:36:38Z",
+      "side": 1,
+      "message": "This construction is used 3 times in this driver, maybe it deserves for separate function?",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 56
+      },
+      "revId": "89a6077aa1c338cb503dcb99623e86711dabd106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af0daa4a_e6287872",
+        "filename": "drivers/virtio/virtio_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-08-01T11:36:38Z",
+      "side": 1,
+      "message": "nit: new line before return",
+      "revId": "89a6077aa1c338cb503dcb99623e86711dabd106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b07209a_dbee32d1",
+        "filename": "drivers/virtio/virtio_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-08-01T11:36:38Z",
+      "side": 1,
+      "message": "I am curious what \"no\" stands for?",
+      "range": {
+        "startLine": 205,
+        "startChar": 22,
+        "endLine": 205,
+        "endChar": 24
+      },
+      "revId": "89a6077aa1c338cb503dcb99623e86711dabd106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49aeb128_35db615f",
+        "filename": "drivers/virtio/virtio_pipe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-08-01T11:36:38Z",
+      "side": 1,
+      "message": "virtio_reset_device instead?",
+      "revId": "89a6077aa1c338cb503dcb99623e86711dabd106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
