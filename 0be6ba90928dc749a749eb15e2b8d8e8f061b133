@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "910bfd73_bc26d4a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-08-02T09:00:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cdea283f_a149bf55",
+      "revId": "0be6ba90928dc749a749eb15e2b8d8e8f061b133",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c9e113c_9da0b2d7",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef5dcd9_5e375325",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-08-02T09:00:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8c9e113c_9da0b2d7",
+      "revId": "0be6ba90928dc749a749eb15e2b8d8e8f061b133",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0de8f4c2_2764bee5",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-07-19T05:06:38Z",
       "side": 1,
       "message": "No need to check client for NULL-ness, so simply:\n\n  return sysfs_emit(...);",
+      "revId": "0be6ba90928dc749a749eb15e2b8d8e8f061b133",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea768c67_8728f6f3",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-08-02T09:00:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0de8f4c2_2764bee5",
       "revId": "0be6ba90928dc749a749eb15e2b8d8e8f061b133",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +191,24 @@
       "side": 1,
       "message": "I think we should make it not dependent on Manatee, but even if it were conditional doing it this way is racy. We need to put \u0027address\u0027 attribute into i2c_dev_attrs[] so that it gets created together with the device object representing i2c_client.\n\nIf conditionality is needed it should be implemented via is_visible() method of the attribute group.",
       "parentUuid": "f0ddb8ec_070a1e8d",
+      "revId": "0be6ba90928dc749a749eb15e2b8d8e8f061b133",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07945e58_31510ecb",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-08-02T09:00:33Z",
+      "side": 1,
+      "message": "got it, will make it unconditional",
+      "parentUuid": "6889197e_fbb394ef",
       "revId": "0be6ba90928dc749a749eb15e2b8d8e8f061b133",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
