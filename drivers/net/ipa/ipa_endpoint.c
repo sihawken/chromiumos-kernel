@@ -719,14 +719,24 @@ static void ipa_endpoint_init_aggr(struct ipa_endpoint *endpoint)
 
 	if (endpoint->data->aggregation) {
 		if (!endpoint->toward_ipa) {
+<<<<<<< HEAD   (e5740b FROMGIT: drm/i915/dmc: Update DMC to v2.16 on ADL-P)
 			bool close_eof;
+=======
+			u32 buffer_size;
+>>>>>>> BRANCH (70dd2d Linux 5.10.120)
 			u32 limit;
 
 			val |= u32_encode_bits(IPA_ENABLE_AGGR, AGGR_EN_FMASK);
 			val |= u32_encode_bits(IPA_GENERIC, AGGR_TYPE_FMASK);
 
+<<<<<<< HEAD   (e5740b FROMGIT: drm/i915/dmc: Update DMC to v2.16 on ADL-P)
 			limit = ipa_aggr_size_kb(IPA_RX_BUFFER_SIZE);
 			val |= aggr_byte_limit_encoded(version, limit);
+=======
+			buffer_size = IPA_RX_BUFFER_SIZE - NET_SKB_PAD;
+			limit = ipa_aggr_size_kb(buffer_size);
+			val |= u32_encode_bits(limit, AGGR_BYTE_LIMIT_FMASK);
+>>>>>>> BRANCH (70dd2d Linux 5.10.120)
 
 			limit = IPA_AGGR_TIME_LIMIT;
 			val |= aggr_time_limit_encoded(version, limit);
