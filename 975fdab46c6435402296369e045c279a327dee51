@@ -22,6 +22,30 @@
       },
       "revId": "975fdab46c6435402296369e045c279a327dee51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc1bfaf8_6a92f2d4",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-02T19:44:58Z",
+      "side": 1,
+      "message": "Hi Chethan,\n\nFriendly ping to review this patch. Actually, this patch was already reviewed under crrev/c/2697809. I have added a new function btintel_coredump() to it, so, I just need your help to review that part. Let me know if you need any more information.\n\nThanks!",
+      "parentUuid": "8e645a9f_fcba2772",
+      "range": {
+        "startLine": 1412,
+        "startChar": 0,
+        "endLine": 1421,
+        "endChar": 1
+      },
+      "revId": "975fdab46c6435402296369e045c279a327dee51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
