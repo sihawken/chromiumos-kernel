@@ -35,6 +35,8 @@
 
 #define ACPI_IDLE_STATE_START	(IS_ENABLED(CONFIG_ARCH_HAS_CPU_RELAX) ? 1 : 0)
 
+static bool idle_disable __read_mostly;
+module_param(idle_disable, bool, 0400);
 static unsigned int max_cstate __read_mostly = ACPI_PROCESSOR_MAX_POWER;
 module_param(max_cstate, uint, 0000);
 static unsigned int nocst __read_mostly;
@@ -1349,6 +1351,9 @@ int acpi_processor_power_init(struct acpi_processor *pr)
 {
 	int retval;
 	struct cpuidle_device *dev;
+
+	if (idle_disable)
+		return 0;
 
 	if (disabled_by_idle_boot_param())
 		return 0;
