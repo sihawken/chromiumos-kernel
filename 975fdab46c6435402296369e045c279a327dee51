@@ -84,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25be45da_8f912188",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2078,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-05T06:01:32Z",
+      "side": 1,
+      "message": "This hci_recv_frame() is called only if the skb is not passed to the devcoredump API. The API consumes the skb and frees it, so hci_recv_frame() is not called in that case.",
+      "parentUuid": "ae7c8cba_9497ea52",
+      "revId": "975fdab46c6435402296369e045c279a327dee51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c090202b_ae8f5011",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 3
@@ -95,6 +113,24 @@
       "writtenOn": "2022-08-05T04:24:14Z",
       "side": 1,
       "message": "After dumping all the intel diagnostics events, let the \"hci_recv_frame\" to be invoked in this function iteslf.",
+      "revId": "975fdab46c6435402296369e045c279a327dee51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c588922_757ab415",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2112,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-05T06:01:32Z",
+      "side": 1,
+      "message": "As mentioned in the above comment, hci_recv_frame() will be called only if it is not a coredump skb. \n\nSo, another way could be to return an error if the skb is not consumed by btusb_intel_diagnostics() and then only pass it to hci_recv_frame(), else return success. Something like this:\n\n\nstatic int btusb_intel_diagnostics(struct hci_dev *hdev, struct sk_buff *skb)\n{\n\tstruct intel_tlv *tlv \u003d (void *)\u0026skb-\u003edata[5];\n\n\t/* The first event is always an event type TLV */\n\tif (tlv-\u003etype !\u003d INTEL_TLV_TYPE_ID)\n\t\treturn -1;\t\t\t\t\t\t\u003c\u003c\u003c\u003c\u003c\u003c\n...\n\treturn 0;\n}\n\nstatic int btusb_recv_event_intel(struct hci_dev *hdev, struct sk_buff *skb)\n{\n...\n\t\tif (len \u003e\u003d sizeof(diagnostics_hdr) \u0026\u0026\n\t\t    memcmp(\u0026skb-\u003edata[2], diagnostics_hdr,\n\t\t\t   sizeof(diagnostics_hdr)) \u003d\u003d 0) {\n\t\t\tret \u003d btusb_intel_diagnostics(hdev, skb);\t\u003c\u003c\u003c\u003c\u003c\u003c\n\t\t\tif (!ret)\t\t\t\t\t\u003c\u003c\u003c\u003c\u003c\u003c\n\t\t\t\treturn 0;\t\t\t\t\u003c\u003c\u003c\u003c\u003c\u003c\n\t\t}\n\t}\n\n\treturn hci_recv_frame(hdev, skb);\n}\n\nLet me know if this looks better, or should I just keep the existing implementation?",
+      "parentUuid": "c090202b_ae8f5011",
       "revId": "975fdab46c6435402296369e045c279a327dee51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
