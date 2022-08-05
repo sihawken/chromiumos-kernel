@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a01ac2ca_d9de7f8a",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1417,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-05T22:08:20Z",
+      "side": 1,
+      "message": "Interestingly, this seems to work on my setups - hatch and dedede with the official release (HrP2). My understanding is that the periodic releases we receive (e.g. b/241259378) are the official releases. If that\u0027s the case, the command is already working. Can you please confirm?\n\nAlso, do you think it is okay to send this change upstream for review in the meantime?",
+      "parentUuid": "d1ce4af9_86fd5198",
+      "revId": "975fdab46c6435402296369e045c279a327dee51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e645a9f_fcba2772",
         "filename": "drivers/bluetooth/btintel.c",
         "patchSetId": 3
@@ -149,6 +167,24 @@
       "side": 1,
       "message": "Existing implementation look better, so lets keep it.",
       "parentUuid": "3c588922_757ab415",
+      "revId": "975fdab46c6435402296369e045c279a327dee51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77af1272_306b7169",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2112,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-05T22:08:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f383f2de_9c0e3eec",
       "revId": "975fdab46c6435402296369e045c279a327dee51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
