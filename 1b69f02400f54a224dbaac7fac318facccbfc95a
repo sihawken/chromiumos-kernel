@@ -33,6 +33,24 @@
       "message": "It looks fine to my untrained eye, but I would like to see it upstream first and at least first round of comments on lkml.",
       "revId": "1b69f02400f54a224dbaac7fac318facccbfc95a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adb9fd16_28a0e6a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1517407
+      },
+      "writtenOn": "2022-08-05T20:16:35Z",
+      "side": 1,
+      "message": "Thanks Dominik.\nErik sent this patch to Linux IOMMU Upstream list, and seems an equivalent patch is submitted by Tina in upstream. \n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/joro/iommu.git/commit/?h\u003dvirtio\u0026id\u003d7e62edd7a33accf02cb7abdc1bbe381d975b9b5a",
+      "parentUuid": "69d7ab9f_c4e10690",
+      "revId": "1b69f02400f54a224dbaac7fac318facccbfc95a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
