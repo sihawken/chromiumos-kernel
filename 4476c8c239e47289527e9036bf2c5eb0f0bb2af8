@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1548500_7e2de5fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-08-05T16:21:57Z",
+      "side": 1,
+      "message": "This isn\u0027t quite right. With what we have in the 5.10 tree today, I think the right backport would be to select `VIDEOMODE_HELPERS`. The problem is that upstream took a long time before they found this problem and by the time they fixed it `VIDEOMODE_HELPERS` had been rejiggered.\n\n...but if we change this to a backport and then later forklife the drm cleanups in then we won\u0027t notice...\n\nAny thoughts?",
+      "revId": "4476c8c239e47289527e9036bf2c5eb0f0bb2af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
