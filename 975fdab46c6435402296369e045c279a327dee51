@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1ce4af9_86fd5198",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1417,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2022-08-05T04:24:14Z",
+      "side": 1,
+      "message": "@Manish, This patch looks fine, however as discussed over the mail that currently the existing Intel VS command (0xfc4d) is not enabled on the Official FW release. Also as mentioned we are going through DCR process to support a new VS command that shall work on Official FW release as well.\n\nAlso the above shall simulate only \"FATAL EXCEPTION\" and i believe it should be ok to simulate only one type of exception to test dev core dump framework.",
+      "revId": "975fdab46c6435402296369e045c279a327dee51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e645a9f_fcba2772",
         "filename": "drivers/bluetooth/btintel.c",
         "patchSetId": 3
@@ -44,6 +61,40 @@
         "endLine": 1421,
         "endChar": 1
       },
+      "revId": "975fdab46c6435402296369e045c279a327dee51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae7c8cba_9497ea52",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2078,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2022-08-05T04:24:14Z",
+      "side": 1,
+      "message": "Instead of calling \"hci_recv_frame\" again here, let this function just dump the INTEL diagnostics events and return.",
+      "revId": "975fdab46c6435402296369e045c279a327dee51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c090202b_ae8f5011",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2112,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2022-08-05T04:24:14Z",
+      "side": 1,
+      "message": "After dumping all the intel diagnostics events, let the \"hci_recv_frame\" to be invoked in this function iteslf.",
       "revId": "975fdab46c6435402296369e045c279a327dee51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
