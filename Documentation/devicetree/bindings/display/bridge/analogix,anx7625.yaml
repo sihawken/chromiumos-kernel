@@ -113,8 +113,38 @@ properties:
 
       port@1:
         $ref: /schemas/graph.yaml#/properties/port
+        unevaluatedProperties: false
         description:
           Video port for panel or connector.
+
+        properties:
+          '#address-cells':
+            const: 1
+
+          '#size-cells':
+            const: 0
+
+        patternProperties:
+          "^endpoint@[0-3]$":
+            $ref: /schemas/graph.yaml#/$defs/endpoint-base
+            description:
+              endpoint@0,@1,@2,@3 refers to SSRX1, SSTX1, SSRX2, SSTX2 output
+	      pins, respectively.
+            additionalProperties: false
+
+            properties:
+              reg:
+                maxItems: 1
+
+              remote-endpoint: true
+
+              mode-switch:
+                type: boolean
+                description: Register this node as a Type-C mode switch or not.
+
+            required:
+              - reg
+              - remote-endpoint
 
     required:
       - port@0
@@ -165,8 +195,13 @@ examples:
 
                 mipi2dp_bridge_out: port@1 {
                     reg = <1>;
-                    anx7625_out: endpoint {
-                        remote-endpoint = <&panel_in>;
+                    anx7625_out_tx0: endpoint@2 {
+                        reg = <2>;
+                        remote-endpoint = <&panel_in_ep0>;
+                    };
+                    anx7625_out_tx1: endpoint@3 {
+                        reg = <3>;
+                        remote-endpoint = <&panel_in_ep1>;
                     };
                 };
             };
@@ -178,9 +213,72 @@ examples:
                     backlight = <&backlight_lcd0>;
 
                     port {
-                        panel_in: endpoint {
-                            remote-endpoint = <&anx7625_out>;
+                        panel_in_0: endpoint@0 {
+                            remote-endpoint = <&anx7625_out_tx0>;
                         };
+                        panel_in_1: endpoint@1 {
+                            remote-endpoint = <&anx7625_out_tx1>;
+                        };
+                    };
+                };
+            };
+        };
+    };
+  # Example with 2 USB Type-C connectors connected to output.
+  - |
+    #include <dt-bindings/gpio/gpio.h>
+
+    i2c1 {
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        encoder@58 {
+            compatible = "analogix,anx7625";
+            reg = <0x58>;
+            enable-gpios = <&pio 45 GPIO_ACTIVE_HIGH>;
+            reset-gpios = <&pio 73 GPIO_ACTIVE_HIGH>;
+            vdd10-supply = <&pp1000_mipibrdg>;
+            vdd18-supply = <&pp1800_mipibrdg>;
+            vdd33-supply = <&pp3300_mipibrdg>;
+            analogix,audio-enable;
+            analogix,lane0-swing = /bits/ 8 <0x14 0x54 0x64 0x74>;
+            analogix,lane1-swing = /bits/ 8 <0x14 0x54 0x64 0x74>;
+
+            ports {
+                #address-cells = <1>;
+                #size-cells = <0>;
+
+                mipi2dp_bridge_in2: port@0 {
+                    reg = <0>;
+                    anx7625_in2: endpoint {
+                        remote-endpoint = <&mipi_dsi>;
+                        bus-type = <7>;
+                        data-lanes = <0 1 2 3>;
+                    };
+                };
+
+                typec_switches: port@1 {
+                    #address-cells = <1>;
+                    #size-cells = <0>;
+                    reg = <1>;
+
+                    endpoint@0 {
+                        reg = <0>;
+                        mode-switch;
+                        remote-endpoint = <&typec_port0_ep0>;
+                    };
+                    endpoint@1 {
+                        reg = <1>;
+                        remote-endpoint = <&typec_port0_ep1>;
+                    };
+                    endpoint@2 {
+                        reg = <2>;
+                        mode-switch;
+                        remote-endpoint = <&typec_port1_ep0>;
+                    };
+                    endpoint@3 {
+                        reg = <3>;
+                        remote-endpoint = <&typec_port1_ep1>;
                     };
                 };
             };
