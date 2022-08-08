@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74c0ad6c_bd07a1cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-08-08T18:55:18Z",
+      "side": 1,
+      "message": "Fixes included in forklift: https://crrev.com/c/3785817/3 https://crrev.com/c/3785922/3",
+      "revId": "b7b58e5c9eabfd7d55e2f50b6cc2ed77b24729e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
