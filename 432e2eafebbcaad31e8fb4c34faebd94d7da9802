@@ -46,6 +46,30 @@
       },
       "revId": "432e2eafebbcaad31e8fb4c34faebd94d7da9802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "925ec24c_a4b73e4a",
+        "filename": "drivers/base/power/sysfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-08-08T09:46:52Z",
+      "side": 1,
+      "message": "I\u0027ve actually meant to add it in alphabetical order relative to existing headers, which is:\nacpi.h before #include \u003clinux/device.h\u003e etc. but since originally it is not alphabetically ordered anyway I think it is ok.",
+      "parentUuid": "3d1fc9d6_bf3e4621",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 22
+      },
+      "revId": "432e2eafebbcaad31e8fb4c34faebd94d7da9802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
