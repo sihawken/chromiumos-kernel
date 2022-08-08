@@ -34,6 +34,24 @@
       "parentUuid": "b1548500_7e2de5fe",
       "revId": "4476c8c239e47289527e9036bf2c5eb0f0bb2af8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8907f5d8_130cf865",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-08-08T15:24:45Z",
+      "side": 1,
+      "message": "That\u0027s fine with me. The only concern is that if the zero-day builders end up building with randconfig against this branch this could barf. If we want to land a temporary CHROMIUM patch to fix it we could. That could be reverted if someone does a big forklift. Happy to write that if you want.\n\nIf we\u0027re not worried about zero day running randconfig and noticing this problem then we can just abandon.",
+      "parentUuid": "999b5de9_a7061bf1",
+      "revId": "4476c8c239e47289527e9036bf2c5eb0f0bb2af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
