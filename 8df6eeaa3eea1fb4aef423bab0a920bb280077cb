@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "821634b6_640f9504",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1674,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-08-09T20:07:43Z",
+      "side": 0,
+      "message": "This should be:\n```\nif (!hdev-\u003esuspended \u0026\u0026 !use_ll_privacy(hdev) \u0026\u0026 hci_find_irk_by_addr(...))\n```\n\nWe only remove this logic for suspend because it needs to stay in place for normal operation.",
+      "revId": "8df6eeaa3eea1fb4aef423bab0a920bb280077cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
