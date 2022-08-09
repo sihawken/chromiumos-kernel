@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be6638cd_feee2f84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-08-09T14:38:09Z",
+      "side": 1,
+      "message": "Nit: You could probably use FIXUP prefix for situations like these",
+      "revId": "f134ba8da11354353fcbd9420bcf122f31512437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
