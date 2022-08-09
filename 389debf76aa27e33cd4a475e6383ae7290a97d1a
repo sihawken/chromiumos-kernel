@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "827a053a_c8953047",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-08-09T18:55:49Z",
+      "side": 1,
+      "message": "Please lets not replace the SX9310. In general, please don\u0027t remove any configs unless you know for sure that no one is using them:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/956274\n\nSo please ADD your config instead of replacing the old one. ",
+      "revId": "389debf76aa27e33cd4a475e6383ae7290a97d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
