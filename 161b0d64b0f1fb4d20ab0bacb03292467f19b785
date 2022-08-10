@@ -16,6 +16,23 @@
       "message": "Addressed review comment from Rajat.",
       "revId": "161b0d64b0f1fb4d20ab0bacb03292467f19b785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5e78a38_ecc28d86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-08-10T17:01:41Z",
+      "side": 1,
+      "message": "Please also cherry-pick this to chromeos 5.15 kernel branch",
+      "revId": "161b0d64b0f1fb4d20ab0bacb03292467f19b785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
