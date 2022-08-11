@@ -4,6 +4,8 @@
 #include <linux/bits.h>
 #include <linux/i2c.h>
 #include <linux/io-64-nonatomic-lo-hi.h>
+#include <linux/pci.h>
+#include <linux/pci_ids.h>
 #include <linux/psp-sev.h>
 #include <linux/types.h>
 #include <linux/workqueue.h>
@@ -12,8 +14,6 @@
 
 #include "i2c-designware-core.h"
 
-#define MSR_AMD_PSP_ADDR	0xc00110a2
-#define PSP_MBOX_OFFSET		0x10570
 #define PSP_CMD_TIMEOUT_US	(500 * USEC_PER_MSEC)
 
 #define PSP_I2C_COOLDOWN_TIME_MS 100
@@ -30,6 +30,12 @@
 #define PSP_MBOX_FIELDS_RESERVED	GENMASK(29, 24)
 #define PSP_MBOX_FIELDS_RECOVERY	BIT(30)
 #define PSP_MBOX_FIELDS_READY		BIT(31)
+
+#define PSP_MBOX_CMD_OFFSET		0x3810570
+#define PSP_MBOX_BUFFER_L_OFFSET	0x3810574
+#define PSP_MBOX_BUFFER_H_OFFSET	0x3810578
+
+#define AMD_CPU_ID_CZN			0x1630
 
 struct psp_req_buffer_hdr {
 	u32 total_size;
@@ -54,55 +60,62 @@ struct psp_mbox {
 
 static DEFINE_MUTEX(psp_i2c_access_mutex);
 static unsigned long psp_i2c_sem_acquired;
-static void __iomem *mbox_iomem;
 static u32 psp_i2c_access_count;
 static bool psp_i2c_mbox_fail;
 static struct device *psp_i2c_dev;
+static struct pci_dev *rdev;
 
 /*
  * Implementation of PSP-x86 i2c-arbitration mailbox introduced for AMD Cezanne
  * family of SoCs.
  */
 
-static int psp_get_mbox_addr(unsigned long *mbox_addr)
-{
-	unsigned long long psp_mmio;
-
-	if (rdmsrl_safe(MSR_AMD_PSP_ADDR, &psp_mmio))
-		return -EIO;
-
-	*mbox_addr = (unsigned long)(psp_mmio + PSP_MBOX_OFFSET);
-
-	return 0;
-}
-
 static int psp_mbox_probe(void)
 {
-	unsigned long mbox_addr;
-	int ret;
+	int rc;
 
-	ret = psp_get_mbox_addr(&mbox_addr);
-	if (ret)
-		return ret;
-
-	mbox_iomem = ioremap(mbox_addr, sizeof(struct psp_mbox));
-	if (!mbox_iomem)
-		return -ENOMEM;
+	rdev = pci_get_domain_bus_and_slot(0, 0, PCI_DEVFN(0, 0));
+	if (!rdev) {
+		dev_err(psp_i2c_dev, "Failed to get host bridge device\n");
+		pci_dev_put(rdev);
+		return = -ENODEV;
+	}
 
 	return 0;
 }
 
-/* Recovery field should be equal 0 to start sending commands */
-static int psp_check_mbox_recovery(struct psp_mbox __iomem *mbox)
+#define SMN_INDEX_ADDR	0xb8
+#define SMN_DATA_ADDR	0xbc
+
+static int smn_write(u32 smn_addr, u32 data)
+{
+	pci_write_config_dword(rdev, SMN_INDEX_ADDR, smn_addr);
+	pci_write_config_dword(rdev, SMN_DATA_ADDR, data);
+
+	return 0;
+}
+
+static u32 smn_read(u32 smn_addr)
 {
 	u32 tmp;
 
-	tmp = readl(&mbox->cmd_fields);
+	pci_write_config_dword(rdev, SMN_INDEX_ADDR, smn_addr);
+	pci_read_config_dword(rdev, SMN_DATA_ADDR, &tmp);
+
+	return tmp;
+}
+
+/* Recovery field should be equal 0 to start sending commands */
+static int psp_check_mbox_recovery(void)
+{
+	u32 tmp;
+
+	tmp = smn_read(PSP_MBOX_CMD_OFFSET);
 
 	return FIELD_GET(PSP_MBOX_FIELDS_RECOVERY, tmp);
 }
 
-static int psp_wait_cmd(struct psp_mbox __iomem *mbox)
+static int psp_wait_cmd(void)
 {
 	u32 tmp, expected;
 
@@ -113,30 +126,38 @@ static int psp_wait_cmd(struct psp_mbox __iomem *mbox)
 	 * Check for readiness of PSP mailbox in a tight loop in order to
 	 * process further as soon as command was consumed.
 	 */
-	return readl_poll_timeout(&mbox->cmd_fields, tmp, (tmp == expected),
-				  0, PSP_CMD_TIMEOUT_US);
+	return read_poll_timeout(smn_read, tmp, (tmp == expected), 0,
+			  PSP_CMD_TIMEOUT_US, 0, PSP_MBOX_CMD_OFFSET);
 }
 
 /* Status equal to 0 means that PSP succeed processing command */
-static u32 psp_check_mbox_sts(struct psp_mbox __iomem *mbox)
+static u32 psp_check_mbox_sts(void)
 {
 	u32 cmd_reg;
 
-	cmd_reg = readl(&mbox->cmd_fields);
+	cmd_reg = smn_read(PSP_MBOX_CMD_OFFSET);
 
 	return FIELD_GET(PSP_MBOX_FIELDS_STS, cmd_reg);
 }
 
+static void psp_wr_mbox_buffer(phys_addr_t buf)
+{
+	u32 buf_addr_h = upper_32_bits(buf);
+	u32 buf_addr_l = lower_32_bits(buf);
+
+	smn_write(PSP_MBOX_BUFFER_H_OFFSET, buf_addr_h);
+	smn_write(PSP_MBOX_BUFFER_L_OFFSET, buf_addr_l);
+}
+
 static int psp_send_cmd(struct psp_i2c_req *req)
 {
-	struct psp_mbox __iomem *mbox = mbox_iomem;
 	phys_addr_t req_addr;
 	u32 cmd_reg;
 
-	if (psp_check_mbox_recovery(mbox))
+	if (psp_check_mbox_recovery())
 		return -EIO;
 
-	if (psp_wait_cmd(mbox))
+	if (psp_wait_cmd())
 		return -EBUSY;
 
 	/*
@@ -145,16 +166,16 @@ static int psp_send_cmd(struct psp_i2c_req *req)
 	 * PSP. Use physical address of buffer, since PSP will map this region.
 	 */
 	req_addr = __psp_pa((void *)req);
-	writeq(req_addr, &mbox->i2c_req_addr);
+	psp_wr_mbox_buffer(req_addr);
 
 	/* Write command register to trigger processing */
 	cmd_reg = FIELD_PREP(PSP_MBOX_FIELDS_CMD, PSP_I2C_REQ_BUS_CMD);
-	writel(cmd_reg, &mbox->cmd_fields);
+	smn_write(PSP_MBOX_CMD_OFFSET, cmd_reg);
 
-	if (psp_wait_cmd(mbox))
+	if (psp_wait_cmd())
 		return -ETIMEDOUT;
 
-	if (psp_check_mbox_sts(mbox))
+	if (psp_check_mbox_sts())
 		return -EIO;
 
 	return 0;
@@ -418,8 +439,8 @@ int i2c_dw_amdpsp_probe_lock_support(struct dw_i2c_dev *dev)
 	return 0;
 }
 
-/* Unmap area used as a mailbox with PSP */
+/* Release host bridge PCI device */
 void i2c_dw_amdpsp_remove_lock_support(struct dw_i2c_dev *dev)
 {
-	iounmap(mbox_iomem);
+	pci_dev_put(rdev);
 }
