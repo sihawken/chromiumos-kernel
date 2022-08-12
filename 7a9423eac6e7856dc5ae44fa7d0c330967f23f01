@@ -16,6 +16,24 @@
       "message": "Please cherry-pick this to 5.10 also.",
       "revId": "7a9423eac6e7856dc5ae44fa7d0c330967f23f01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0242f8bd_ad668034",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386300
+      },
+      "writtenOn": "2022-08-12T10:25:37Z",
+      "side": 1,
+      "message": "This patch is already merged on 5.10 as https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3548217",
+      "parentUuid": "cdf2c012_76a8db27",
+      "revId": "7a9423eac6e7856dc5ae44fa7d0c330967f23f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
