@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdda37d3_44da67e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-08-12T18:15:25Z",
+      "side": 1,
+      "message": "Couple of quick questions.",
+      "revId": "97f3d2045a088fdb04e874948d7f9d7c3b0e0955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "551f7dac_f04e8f5a",
+        "filename": "drivers/acpi/acpica/aclocal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-08-12T18:15:25Z",
+      "side": 1,
+      "message": "wait_queue_head_t is a typedef ... not a struct in include/linux/wait.h\ntypedef struct wait_queue_head wait_queue_head_t\n\nShouldn\u0027t we add include instead of hacking type definitions?\nSorry cannot get the point here since like following definition does not give size to compiler and there is embedding of this type inside acpi_gpe_register_info.",
+      "revId": "97f3d2045a088fdb04e874948d7f9d7c3b0e0955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "996ef8d8_6834a86c",
+        "filename": "drivers/acpi/acpica/evxfgpe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-08-12T18:15:25Z",
+      "side": 1,
+      "message": "In case of error the waitqueue will not be initialized.\nShould this be an hard error condition?",
+      "revId": "97f3d2045a088fdb04e874948d7f9d7c3b0e0955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d1847ee_06b695f0",
+        "filename": "drivers/acpi/acpica/evxfgpe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-08-12T18:15:25Z",
+      "side": 1,
+      "message": "This looks like init will be called multiple times.\nThis can lead to event lost.\nShouldn\u0027t this waitqueue be initialized once?",
+      "revId": "97f3d2045a088fdb04e874948d7f9d7c3b0e0955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9be9272_8780757d",
+        "filename": "drivers/acpi/acpica/evxfgpe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-08-12T18:15:25Z",
+      "side": 1,
+      "message": "checking return code for timeout?\nTimeout is error?",
+      "revId": "97f3d2045a088fdb04e874948d7f9d7c3b0e0955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
