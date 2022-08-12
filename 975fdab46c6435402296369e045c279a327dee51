@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2968375d_94270539",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1417,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-12T07:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a01ac2ca_d9de7f8a",
+      "revId": "975fdab46c6435402296369e045c279a327dee51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e645a9f_fcba2772",
@@ -83,6 +101,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a671e7f1_ac443d63",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-12T07:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc1bfaf8_6a92f2d4",
+      "range": {
+        "startLine": 1412,
+        "startChar": 0,
+        "endLine": 1421,
+        "endChar": 1
+      },
+      "revId": "975fdab46c6435402296369e045c279a327dee51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae7c8cba_9497ea52",
@@ -114,6 +156,24 @@
       "side": 1,
       "message": "This hci_recv_frame() is called only if the skb is not passed to the devcoredump API. The API consumes the skb and frees it, so hci_recv_frame() is not called in that case.",
       "parentUuid": "ae7c8cba_9497ea52",
+      "revId": "975fdab46c6435402296369e045c279a327dee51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acaf5aeb_7c758fed",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2078,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-12T07:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25be45da_8f912188",
       "revId": "975fdab46c6435402296369e045c279a327dee51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
