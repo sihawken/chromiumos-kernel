@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae875530_cdf59050",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-08-12T23:33:17Z",
+      "side": 1,
+      "message": "I\u0027m far from an expert in this area, but LGTM assuming it works correctly.",
+      "revId": "40e4376c71841664513b5156e1c850a2c4b15801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e67554d_8bf87353",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-08-12T23:33:17Z",
+      "side": 1,
+      "message": "This is unused.",
+      "revId": "40e4376c71841664513b5156e1c850a2c4b15801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6415cd8a_da66eac4",
@@ -31,6 +65,52 @@
       "writtenOn": "2022-08-12T21:44:27Z",
       "side": 1,
       "message": "This field may be removed now.",
+      "revId": "40e4376c71841664513b5156e1c850a2c4b15801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d84533a_b6d47571",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-08-12T23:33:17Z",
+      "side": 1,
+      "message": "This should probably just be a `void`, since it\u0027ll always return `0` anyway.",
+      "range": {
+        "startLine": 90,
+        "startChar": 7,
+        "endLine": 90,
+        "endChar": 10
+      },
+      "revId": "40e4376c71841664513b5156e1c850a2c4b15801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "140ccd65_f672d8fc",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-08-12T23:33:17Z",
+      "side": 1,
+      "message": "Should this check that `phys_addr_t` is 64b?   Are there any concerns about supporting 32b builds?\n\n```\n#ifdef CONFIG_PHYS_ADDR_T_64BIT\ntypedef u64 phys_addr_t;\n#else\ntypedef u32 phys_addr_t;\n#endif\n```",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 49
+      },
       "revId": "40e4376c71841664513b5156e1c850a2c4b15801",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
