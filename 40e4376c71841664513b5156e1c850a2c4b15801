@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9296a2d3_ab247df5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-08-12T21:44:27Z",
+      "side": 1,
+      "message": "Request for comments, validated on guybrush.",
+      "revId": "40e4376c71841664513b5156e1c850a2c4b15801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6415cd8a_da66eac4",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-08-12T21:44:27Z",
+      "side": 1,
+      "message": "This field may be removed now.",
+      "revId": "40e4376c71841664513b5156e1c850a2c4b15801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff2bd0a7_cf84d72c",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-08-12T21:44:27Z",
+      "side": 1,
+      "message": "Need to cherry-pick commit changing this field from upstream to chromeos-5.10.",
+      "revId": "40e4376c71841664513b5156e1c850a2c4b15801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
