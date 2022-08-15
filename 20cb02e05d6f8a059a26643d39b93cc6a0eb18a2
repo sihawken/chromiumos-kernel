@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5020ea23_075b4f8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2022-08-15T03:48:10Z",
+      "side": 1,
+      "message": "\u003e Looking at Goldeneye, that release uses firmware Google_Hana.8438.206.0\n\nI accidentally did not check the firmware version for Hana, which caused us having to do https://crrev.com/c/3821542",
+      "parentUuid": "df8cbd77_e2f55267",
+      "revId": "20cb02e05d6f8a059a26643d39b93cc6a0eb18a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bc971d96_46dc55b2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
