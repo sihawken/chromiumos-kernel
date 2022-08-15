@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ed995ef2_b81776f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2022-08-15T03:48:54Z",
+      "side": 1,
+      "message": "\u003e I accidentally did not check the firmware version for Hana\n\nI meant to write firmware version for *Elm*",
+      "parentUuid": "5020ea23_075b4f8e",
+      "revId": "20cb02e05d6f8a059a26643d39b93cc6a0eb18a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bc971d96_46dc55b2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
