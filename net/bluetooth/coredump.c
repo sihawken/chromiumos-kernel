@@ -361,7 +361,7 @@ void hci_devcoredump_timeout(struct work_struct *work)
 
 	hci_devcoredump_update_state(hdev, HCI_DEVCOREDUMP_TIMEOUT);
 	dump_size = hdev->dump.tail - hdev->dump.head;
-	bt_dev_info(hdev, "Devcoredump timeout with size %u (expect %u)",
+	bt_dev_info(hdev, "Devcoredump timeout with size %u (expect %zu)",
 		    dump_size, hdev->dump.alloc_size);
 
 	/* Emit a devcoredump with the available data */
