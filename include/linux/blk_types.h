@@ -134,6 +134,12 @@ typedef u8 __bitwise blk_status_t;
  */
 #define BLK_STS_ZONE_ACTIVE_RESOURCE	((__force blk_status_t)16)
 
+/*
+ * BLK_STS_TOO_BIG will be returned when driver decides that the
+ * write was too large, it should not be retried with the same contents.
+ */
+#define BLK_STS_TOO_BIG ((__force blk_status_t)17)
+
 /**
  * blk_path_error - returns true if error may be path related
  * @error: status the request was completed with
@@ -155,6 +161,7 @@ static inline bool blk_path_error(blk_status_t error)
 	case BLK_STS_NEXUS:
 	case BLK_STS_MEDIUM:
 	case BLK_STS_PROTECTION:
+	case BLK_STS_TOO_BIG:
 		return false;
 	}
 
