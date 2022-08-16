@@ -101,6 +101,24 @@
       "message": "checking return code for timeout?\nTimeout is error?",
       "revId": "97f3d2045a088fdb04e874948d7f9d7c3b0e0955",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "938df58e_a3029779",
+        "filename": "drivers/acpi/acpica/evxfgpe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2022-08-16T10:14:42Z",
+      "side": 1,
+      "message": "bumping up this thread - what will happen if the event will not appear in 500ms? shall we retry (for a number of times)? log a clear error/warning message?\nThe second question - are sure we can safely sleep here? \nIn the line 679, this function acquires a spinlock (acpi_os_acquire_lock), so that is just rising my concerns here.",
+      "parentUuid": "f9be9272_8780757d",
+      "revId": "97f3d2045a088fdb04e874948d7f9d7c3b0e0955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
