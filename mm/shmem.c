@@ -1445,8 +1445,20 @@ static int shmem_writepage(struct page *page, struct writeback_control *wbc)
 
 		mutex_unlock(&shmem_swaplist_mutex);
 		BUG_ON(page_mapped(page));
-		swap_writepage(page, wbc);
-		return 0;
+		if (swap_writepage(page, wbc) != AOP_WRITEPAGE_ACTIVATE)
+			return 0;
+
+		if (shmem_add_to_page_cache(page, mapping, index,
+						swp_to_radix_entry(swap)))
+			return AOP_WRITEPAGE_ACTIVATE;
+
+		spin_lock_irq(&info->lock);
+		info->swapped--;
+		spin_unlock_irq(&info->lock);
+
+		swap_free(swap);
+		delete_from_swap_cache(page);
+		goto redirty;
 	}
 
 	mutex_unlock(&shmem_swaplist_mutex);

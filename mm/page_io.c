@@ -26,25 +26,29 @@
 #include <linux/uio.h>
 #include <linux/sched/task.h>
 
+#include "internal.h"
+
 void end_swap_bio_write(struct bio *bio)
 {
 	struct page *page = bio_first_page_all(bio);
 
 	if (bio->bi_status) {
-		SetPageError(page);
-		/*
-		 * We failed to write the page out to swap-space.
-		 * Re-dirty the page in order to avoid it being reclaimed.
-		 * Also print a dire warning that things will go BAD (tm)
-		 * very quickly.
-		 *
-		 * Also clear PG_reclaim to avoid rotate_reclaimable_page()
-		 */
 		set_page_dirty(page);
-		pr_alert_ratelimited("Write-error on swap-device (%u:%u:%llu)\n",
-				     MAJOR(bio_dev(bio)), MINOR(bio_dev(bio)),
-				     (unsigned long long)bio->bi_iter.bi_sector);
 		ClearPageReclaim(page);
+		if (bio->bi_status != BLK_STS_TOO_BIG) {
+			SetPageError(page);
+			/*
+			 * We failed to write the page out to swap-space.
+			 * Re-dirty the page in order to avoid it being reclaimed.
+			 * Also print a dire warning that things will go BAD (tm)
+			 * very quickly.
+			 *
+			 * Also clear PG_reclaim to avoid rotate_reclaimable_page()
+			 */
+			pr_alert_ratelimited("Write-error on swap-device (%u:%u:%llu)\n",
+					     MAJOR(bio_dev(bio)), MINOR(bio_dev(bio)),
+					     (unsigned long long)bio->bi_iter.bi_sector);
+		}
 	}
 	end_page_writeback(page);
 	bio_put(bio);
@@ -286,6 +290,10 @@ int __swap_writepage(struct page *page, struct writeback_control *wbc,
 	if (!ret) {
 		count_swpout_vm_event(page);
 		return 0;
+	} else if (ret == -E2BIG) {
+		set_page_dirty(page);
+		ClearPageReclaim(page);
+		return AOP_WRITEPAGE_ACTIVATE;
 	}
 
 	bio = bio_alloc(GFP_NOIO, 1);

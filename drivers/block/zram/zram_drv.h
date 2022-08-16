@@ -108,6 +108,8 @@ struct zram {
 	 * we can store in a disk.
 	 */
 	u64 disksize;	/* bytes */
+	/* this flag will cause zram stores of huge pages to return an error */
+	atomic_t fail_hugepage_writes;
 	char compressor[CRYPTO_MAX_ALG_NAME];
 	/*
 	 * zram is claimed so open request will be failed
