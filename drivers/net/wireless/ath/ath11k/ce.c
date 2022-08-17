@@ -751,6 +751,8 @@ int ath11k_ce_send(struct ath11k_base *ab, struct sk_buff *skb, u8 pipe_id,
 
 	srng = &ab->hal.srng_list[pipe->src_ring->hal_ring_id];
 
+	ath11k_info(ab, "SRNG-DEBUG: %s: srng id %d\n", __func__, srng->ring_id);
+
 	spin_lock_bh(&srng->lock);
 
 	ath11k_hal_srng_access_begin(ab, srng);
