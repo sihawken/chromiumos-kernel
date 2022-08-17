@@ -861,6 +861,11 @@ int security_bprm_creds_from_file(struct linux_binprm *bprm, struct file *file)
 	return call_int_hook(bprm_creds_from_file, 0, bprm, file);
 }
 
+int security_bprm_check_file(struct file *file)
+{
+	return call_int_hook(bprm_check_file, 0, file);
+}
+
 int security_bprm_check(struct linux_binprm *bprm)
 {
 	int ret;

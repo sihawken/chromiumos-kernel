@@ -75,6 +75,7 @@
 #include "internal.h"
 
 #include <trace/events/sched.h>
+#include <linux/shmem_fs.h>
 
 static int bprm_creds_from_file(struct linux_binprm *bprm);
 
@@ -928,6 +929,10 @@ static struct file *do_open_execat(int fd, struct filename *name, int flags)
 	err = -EACCES;
 	if (WARN_ON_ONCE(!S_ISREG(file_inode(file)->i_mode) ||
 			 path_noexec(&file->f_path)))
+		goto exit;
+
+	err = security_bprm_check_file(file);
+	if (err)
 		goto exit;
 
 	err = deny_write_access(file);
