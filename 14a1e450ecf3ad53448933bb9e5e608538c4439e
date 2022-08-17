@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73115b1c_1ce17934",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-08-17T01:03:20Z",
+      "side": 1,
+      "message": "\u003e TEST\u003dSanity checked basic camera functions\n\nThis triggers a pre-submit hook as not a valid TEST description. Can we please be more specific what was run and on which platform?",
+      "revId": "14a1e450ecf3ad53448933bb9e5e608538c4439e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
