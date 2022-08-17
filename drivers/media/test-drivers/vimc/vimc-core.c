@@ -59,6 +59,8 @@ enum vimc_data_link_ents {
 	RGB_YUV_CAPTURE,
 	LENS_A,
 	LENS_B,
+	OUTPUT_A,
+	OUTPUT_B,
 };
 
 /* Structure which describes ancillary links between entities */
@@ -127,21 +129,27 @@ static struct vimc_ent_config ent_config[] = {
 		.name = "Lens B",
 		.type = &vimc_lens_type
 	},
+	[OUTPUT_A] = {
+		.name = "Output A",
+		.type = &vimc_output_type
+	},
+	[OUTPUT_B] = {
+		.name = "Output B",
+		.type = &vimc_output_type
+	}
 };
 
 static const struct vimc_data_link data_links[] = {
 	/* Link: Sensor A (Pad 0)->(Pad 0) Debayer A */
-	VIMC_DATA_LINK(SENSOR_A, 0, DEBAYER_A, 0,
-		       MEDIA_LNK_FL_ENABLED | MEDIA_LNK_FL_IMMUTABLE),
+	VIMC_DATA_LINK(SENSOR_A, 0, DEBAYER_A, 0, 0),
 	/* Link: Sensor A (Pad 0)->(Pad 0) Raw Capture 0 */
 	VIMC_DATA_LINK(SENSOR_A, 0, RAW_CAPTURE_0, 0,
-		       MEDIA_LNK_FL_ENABLED | MEDIA_LNK_FL_IMMUTABLE),
+		       MEDIA_LNK_FL_ENABLED),
 	/* Link: Sensor B (Pad 0)->(Pad 0) Debayer B */
-	VIMC_DATA_LINK(SENSOR_B, 0, DEBAYER_B, 0,
-		       MEDIA_LNK_FL_ENABLED | MEDIA_LNK_FL_IMMUTABLE),
+	VIMC_DATA_LINK(SENSOR_B, 0, DEBAYER_B, 0, 0),
 	/* Link: Sensor B (Pad 0)->(Pad 0) Raw Capture 1 */
 	VIMC_DATA_LINK(SENSOR_B, 0, RAW_CAPTURE_1, 0,
-		       MEDIA_LNK_FL_ENABLED | MEDIA_LNK_FL_IMMUTABLE),
+		       MEDIA_LNK_FL_ENABLED),
 	/* Link: Debayer A (Pad 1)->(Pad 0) Scaler */
 	VIMC_DATA_LINK(DEBAYER_A, 1, SCALER, 0, MEDIA_LNK_FL_ENABLED),
 	/* Link: Debayer B (Pad 1)->(Pad 0) Scaler */
@@ -151,6 +159,10 @@ static const struct vimc_data_link data_links[] = {
 	/* Link: Scaler (Pad 1)->(Pad 0) RGB/YUV Capture */
 	VIMC_DATA_LINK(SCALER, 1, RGB_YUV_CAPTURE, 0,
 		       MEDIA_LNK_FL_ENABLED | MEDIA_LNK_FL_IMMUTABLE),
+	/* Link: Output A (Pad 0)->(Pad 0) Debayer A */
+	VIMC_DATA_LINK(OUTPUT_A, 0, DEBAYER_A, 0, 0),
+	/* Link: Output B (Pad 0)->(Pad 0) Debayer B */
+	VIMC_DATA_LINK(OUTPUT_B, 0, DEBAYER_B, 0, 0),
 };
 
 static const struct vimc_ancillary_link ancillary_links[] = {
