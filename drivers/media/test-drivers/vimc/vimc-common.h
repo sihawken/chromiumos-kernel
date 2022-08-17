@@ -172,6 +172,7 @@ extern struct vimc_ent_type vimc_debayer_type;
 extern struct vimc_ent_type vimc_scaler_type;
 extern struct vimc_ent_type vimc_capture_type;
 extern struct vimc_ent_type vimc_lens_type;
+extern struct vimc_ent_type vimc_output_type;
 
 /**
  * vimc_pix_map_by_index - get vimc_pix_map struct by its index
