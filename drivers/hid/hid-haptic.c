@@ -243,11 +243,14 @@ static void haptic_reset_work_handler(struct work_struct *work)
 
 	if (haptic->press_ordinal_cur && haptic->release_ordinal_cur)
 		switch_mode(hdev, haptic, HID_HAPTIC_MODE_KERNEL);
+	else
+		dev_info(&hdev->dev, "switch mode not performed\n");
 }
 
 
 void hid_haptic_reset(struct hid_device *hdev, struct hid_haptic_device *haptic)
 {
+	dev_info(&hdev->dev, "haptic reset\n");
 	if (haptic->wq)
 		queue_work(haptic->wq, &haptic->reset_work);
 }

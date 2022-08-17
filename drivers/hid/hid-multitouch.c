@@ -2050,6 +2050,7 @@ static int mt_reset(struct hid_device *hdev)
 	if (!(hdev->claimed & HID_CLAIMED_INPUT))
 		return -ENODEV;
 
+	dev_info(&hdev->dev, "reset\n");
 	mt_release_contacts(hdev);
 	mt_set_modes(hdev, HID_LATENCY_NORMAL, true, true);
 

@@ -932,6 +932,39 @@ static void i2c_hid_core_shutdown_tail(struct i2c_hid *ihid)
 	ihid->ops->shutdown_tail(ihid->ops);
 }
 
+static ssize_t i2c_hid_reset_store(struct device *dev,
+				   struct device_attribute *attr,
+				   const char *buf, size_t count)
+{
+	struct i2c_client *client = to_i2c_client(dev);
+	unsigned long val;
+
+	if (kstrtoul(buf, 0, &val))
+		return -EINVAL;
+
+	if (val)
+		i2c_hid_hwreset(client);
+	dev_info(&client->dev, "reset val: %d\n", val);
+
+	return count;
+}
+
+static DEVICE_ATTR_WO(i2c_hid_reset);
+
+static struct attribute *i2c_hid_sysfs_attrs[] = {
+	&dev_attr_i2c_hid_reset.attr,
+	NULL
+};
+
+static const struct attribute_group i2c_hid_attribute_group = {
+	.attrs = i2c_hid_sysfs_attrs,
+};
+
+static const struct attribute_group *i2c_hid_attribute_groups[] = {
+	&i2c_hid_attribute_group,
+	NULL
+};
+
 int i2c_hid_core_probe(struct i2c_client *client, struct i2chid_ops *ops,
 		       u16 hid_descriptor_address)
 {
@@ -1008,6 +1041,13 @@ int i2c_hid_core_probe(struct i2c_client *client, struct i2chid_ops *ops,
 	if (ret < 0) {
 		dev_err(&client->dev,
 			"Failed to fetch the HID Descriptor\n");
+		goto err_powered;
+	}
+
+	ret = devm_device_add_groups(&client->dev, i2c_hid_attribute_groups);
+	if (ret < 0) {
+		dev_err(&client->dev,
+			"Failed to create sysfs entries: %d\n", ret);
 		goto err_powered;
 	}
 
