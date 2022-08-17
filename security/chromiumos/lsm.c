@@ -33,6 +33,7 @@
 #include <linux/sched/task_stack.h>
 #include <linux/sched.h>	/* current and other task related stuff */
 #include <linux/security.h>
+#include <linux/shmem_fs.h>
 #include <uapi/linux/mount.h>
 
 #include "inode_mark.h"
@@ -252,11 +253,25 @@ int chromiumos_sb_eat_lsm_opts(char *options, void **mnt_opts)
 	return 0;
 }
 
+#ifdef CONFIG_MEMFD_CREATE
+int chromiumos_bprm_check_file(struct file *file)
+{
+	if (shmem_file(file)) {
+		pr_notice("%s: block memfd execution.", __func__);
+		return -EACCES;
+	}
+	return 0;
+}
+#endif
+
 static struct security_hook_list chromiumos_security_hooks[] = {
 	LSM_HOOK_INIT(sb_mount, chromiumos_security_sb_mount),
 	LSM_HOOK_INIT(inode_follow_link, chromiumos_security_inode_follow_link),
 	LSM_HOOK_INIT(file_open, chromiumos_security_file_open),
 	LSM_HOOK_INIT(sb_eat_lsm_opts, chromiumos_sb_eat_lsm_opts),
+#ifdef CONFIG_MEMFD_CREATE
+	LSM_HOOK_INIT(bprm_check_file, chromiumos_bprm_check_file),
+#endif
 };
 
 static int __init chromiumos_security_init(void)

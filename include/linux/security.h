@@ -288,6 +288,7 @@ int security_settime64(const struct timespec64 *ts, const struct timezone *tz);
 int security_vm_enough_memory_mm(struct mm_struct *mm, long pages);
 int security_bprm_creds_for_exec(struct linux_binprm *bprm);
 int security_bprm_creds_from_file(struct linux_binprm *bprm, struct file *file);
+int security_bprm_check_file(struct file *file);
 int security_bprm_check(struct linux_binprm *bprm);
 void security_bprm_committing_creds(struct linux_binprm *bprm);
 void security_bprm_committed_creds(struct linux_binprm *bprm);
@@ -606,6 +607,11 @@ static inline int security_bprm_creds_from_file(struct linux_binprm *bprm,
 						struct file *file)
 {
 	return cap_bprm_creds_from_file(bprm, file);
+}
+
+static inline int security_bprm_check_file(struct file *file)
+{
+	return 0;
 }
 
 static inline int security_bprm_check(struct linux_binprm *bprm)
