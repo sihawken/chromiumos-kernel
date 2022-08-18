@@ -59,6 +59,11 @@
  * 	should be cleared from current->personality.
  *	@bprm contains the linux_binprm structure.
  *	Return 0 if the hook is successful and permission is granted.
+ * @bprm_check_file:
+ *	This hook provides an opportunity to check file struct of the exec
+ *	before running it.
+ *	@file contains the struct file * to the executable file.
+ *	Return 0 if the hook is successful and permission is granted.
  * @bprm_check_security:
  *	This hook mediates the point when a search for a binary handler will
  *	begin.  It allows a check against the @bprm->cred->security value

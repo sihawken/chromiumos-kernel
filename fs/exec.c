@@ -75,6 +75,7 @@
 #include "internal.h"
 
 #include <trace/events/sched.h>
+#include <linux/shmem_fs.h>
 
 static int bprm_creds_from_file(struct linux_binprm *bprm);
 
@@ -1820,6 +1821,10 @@ static int bprm_execve(struct linux_binprm *bprm,
 	file = do_open_execat(fd, filename, flags);
 	retval = PTR_ERR(file);
 	if (IS_ERR(file))
+		goto out_unmark;
+
+	retval = security_bprm_check_file(file);
+	if (retval)
 		goto out_unmark;
 
 	sched_exec();
