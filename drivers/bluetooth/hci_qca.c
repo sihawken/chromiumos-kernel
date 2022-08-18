@@ -159,7 +159,9 @@ struct qca_data {
 	struct work_struct ws_tx_vote_off;
 	struct work_struct ctrl_memdump_evt;
 	struct delayed_work ctrl_memdump_timeout;
-	struct qca_memdump_data *qca_memdump;
+	u32 memdump_received_dump;
+	u32 memdump_current_seq_no;
+	u32 dump_size;
 	unsigned long flags;
 	struct completion drop_ev_comp;
 	wait_queue_head_t suspend_wait_q;
@@ -970,6 +972,34 @@ static int qca_recv_acl_data(struct hci_dev *hdev, struct sk_buff *skb)
 	return hci_recv_frame(hdev, skb);
 }
 
+int qca_dmp_hdr(struct hci_dev *hdev, char *buf, size_t size)
+{
+	char *ptr = buf;
+	size_t rem = size;
+	size_t read = 0;
+
+	/* TODO: Insert Controller Name */
+	read = snprintf(ptr, rem, "Controller Name:\n");
+	rem -= read;
+	ptr += read;
+
+	/* TODO: Insert Firmware Version */
+	read = snprintf(ptr, rem, "Firmware Version:\n");
+	rem -= read;
+	ptr += read;
+
+	/* TODO: Insert Driver name */
+	read = snprintf(ptr, rem, "Driver:\n");
+	rem -= read;
+	ptr += read;
+
+	read = snprintf(ptr, rem, "Vendor: Qualcomm\n");
+	rem -= read;
+	ptr += read;
+
+	return size - rem;
+}
+
 static void qca_controller_memdump(struct work_struct *work)
 {
 	struct qca_data *qca = container_of(work, struct qca_data,
@@ -977,12 +1007,8 @@ static void qca_controller_memdump(struct work_struct *work)
 	struct hci_uart *hu = qca->hu;
 	struct sk_buff *skb;
 	struct qca_memdump_event_hdr *cmd_hdr;
-	struct qca_memdump_data *qca_memdump = qca->qca_memdump;
 	struct qca_dump_size *dump;
-	char *memdump_buf;
-	char nullBuff[QCA_DUMP_PACKET_SIZE] = { 0 };
 	u16 seq_no;
-	u32 dump_size;
 	u32 rx_size;
 	enum qca_btsoc_type soc_type = qca_soc_type(hu);
 
@@ -996,17 +1022,6 @@ static void qca_controller_memdump(struct work_struct *work)
 		    qca->memdump_state == QCA_MEMDUMP_COLLECTED) {
 			mutex_unlock(&qca->hci_memdump_lock);
 			return;
-		}
-
-		if (!qca_memdump) {
-			qca_memdump = kzalloc(sizeof(struct qca_memdump_data),
-					      GFP_ATOMIC);
-			if (!qca_memdump) {
-				mutex_unlock(&qca->hci_memdump_lock);
-				return;
-			}
-
-			qca->qca_memdump = qca_memdump;
 		}
 
 		qca->memdump_state = QCA_MEMDUMP_COLLECTING;
@@ -1025,42 +1040,24 @@ static void qca_controller_memdump(struct work_struct *work)
 			set_bit(QCA_IBS_DISABLED, &qca->flags);
 			set_bit(QCA_MEMDUMP_COLLECTION, &qca->flags);
 			dump = (void *) skb->data;
-			dump_size = __le32_to_cpu(dump->dump_size);
-			if (!(dump_size)) {
+			qca->dump_size = __le32_to_cpu(dump->dump_size);
+			if (!(qca->dump_size)) {
 				bt_dev_err(hu->hdev, "Rx invalid memdump size");
-				kfree(qca_memdump);
 				kfree_skb(skb);
-				qca->qca_memdump = NULL;
 				mutex_unlock(&qca->hci_memdump_lock);
 				return;
 			}
 
 			bt_dev_info(hu->hdev, "QCA collecting dump of size:%u",
-				    dump_size);
+				    qca->dump_size);
 			queue_delayed_work(qca->workqueue,
 					   &qca->ctrl_memdump_timeout,
 					   msecs_to_jiffies(MEMDUMP_TIMEOUT_MS)
 					  );
-
-			skb_pull(skb, sizeof(dump_size));
-			memdump_buf = vmalloc(dump_size);
-			qca_memdump->ram_dump_size = dump_size;
-			qca_memdump->memdump_buf_head = memdump_buf;
-			qca_memdump->memdump_buf_tail = memdump_buf;
-		}
-
-		memdump_buf = qca_memdump->memdump_buf_tail;
-
-		/* If sequence no 0 is missed then there is no point in
-		 * accepting the other sequences.
-		 */
-		if (!memdump_buf) {
-			bt_dev_err(hu->hdev, "QCA: Discarding other packets");
-			kfree(qca_memdump);
-			kfree_skb(skb);
-			qca->qca_memdump = NULL;
-			mutex_unlock(&qca->hci_memdump_lock);
-			return;
+			skb_pull(skb, sizeof(qca->dump_size));
+			qca->memdump_current_seq_no  = 0;
+			qca->memdump_received_dump = 0;
+			hci_devcoredump_init(hu->hdev, qca->dump_size);
 		}
 
 		/* There could be chance of missing some packets from
@@ -1071,59 +1068,53 @@ static void qca_controller_memdump(struct work_struct *work)
 		 * sequence number field of packet sometimes has error
 		 * bits, so skip this checking for missing packet.
 		 */
-		while ((seq_no > qca_memdump->current_seq_no + 1) &&
+		while ((seq_no > qca->memdump_current_seq_no + 1) &&
 		       (soc_type != QCA_QCA6390) &&
 		       seq_no != QCA_LAST_SEQUENCE_NUM) {
 			bt_dev_err(hu->hdev, "QCA controller missed packet:%d",
-				   qca_memdump->current_seq_no);
-			rx_size = qca_memdump->received_dump;
+					qca->memdump_current_seq_no);
+			rx_size = qca->memdump_received_dump;
 			rx_size += QCA_DUMP_PACKET_SIZE;
-			if (rx_size > qca_memdump->ram_dump_size) {
+			if (rx_size > qca->dump_size) {
 				bt_dev_err(hu->hdev,
-					   "QCA memdump received %d, no space for missed packet",
-					   qca_memdump->received_dump);
+					"QCA memdump received %d, no space for missed packet",
+					qca->memdump_received_dump);
 				break;
 			}
-			memcpy(memdump_buf, nullBuff, QCA_DUMP_PACKET_SIZE);
-			memdump_buf = memdump_buf + QCA_DUMP_PACKET_SIZE;
-			qca_memdump->received_dump += QCA_DUMP_PACKET_SIZE;
-			qca_memdump->current_seq_no++;
+			hci_devcoredump_append_pattern(hu->hdev, 0x00, QCA_DUMP_PACKET_SIZE);
+			qca->memdump_received_dump  += QCA_DUMP_PACKET_SIZE;
+			qca->memdump_current_seq_no++;
 		}
 
-		rx_size = qca_memdump->received_dump + skb->len;
-		if (rx_size <= qca_memdump->ram_dump_size) {
+		rx_size = qca->memdump_received_dump + skb->len;
+		if (rx_size <= qca->dump_size) {
 			if ((seq_no != QCA_LAST_SEQUENCE_NUM) &&
-			    (seq_no != qca_memdump->current_seq_no))
+			    (seq_no != qca->memdump_current_seq_no)) {
 				bt_dev_err(hu->hdev,
 					   "QCA memdump unexpected packet %d",
 					   seq_no);
+			}
 			bt_dev_dbg(hu->hdev,
 				   "QCA memdump packet %d with length %d",
 				   seq_no, skb->len);
-			memcpy(memdump_buf, (unsigned char *)skb->data,
-			       skb->len);
-			memdump_buf = memdump_buf + skb->len;
-			qca_memdump->memdump_buf_tail = memdump_buf;
-			qca_memdump->current_seq_no = seq_no + 1;
-			qca_memdump->received_dump += skb->len;
+			hci_devcoredump_append(hu->hdev, skb);
+			qca->memdump_current_seq_no += 1;
+			qca->memdump_received_dump = rx_size;
 		} else {
 			bt_dev_err(hu->hdev,
-				   "QCA memdump received %d, no space for packet %d",
-				   qca_memdump->received_dump, seq_no);
+				   "QCA memdump received  no space for packet %d",
+				    qca->memdump_current_seq_no);
 		}
-		qca->qca_memdump = qca_memdump;
-		kfree_skb(skb);
+
 		if (seq_no == QCA_LAST_SEQUENCE_NUM) {
 			bt_dev_info(hu->hdev,
 				    "QCA memdump Done, received %d, total %d",
-				    qca_memdump->received_dump,
-				    qca_memdump->ram_dump_size);
-			memdump_buf = qca_memdump->memdump_buf_head;
-			dev_coredumpv(&hu->serdev->dev, memdump_buf,
-				      qca_memdump->received_dump, GFP_KERNEL);
+					qca->memdump_received_dump,
+				    qca->dump_size);
+			hci_devcoredump_complete(hu->hdev);
 			cancel_delayed_work(&qca->ctrl_memdump_timeout);
-			kfree(qca->qca_memdump);
-			qca->qca_memdump = NULL;
+			qca->memdump_received_dump = 0;
+			qca->memdump_current_seq_no = 0;
 			qca->memdump_state = QCA_MEMDUMP_COLLECTED;
 			clear_bit(QCA_MEMDUMP_COLLECTION, &qca->flags);
 		}
@@ -1132,6 +1123,7 @@ static void qca_controller_memdump(struct work_struct *work)
 	}
 
 }
+
 
 static int qca_controller_memdump_event(struct hci_dev *hdev,
 					struct sk_buff *skb)
@@ -1527,11 +1519,9 @@ static void qca_hw_error(struct hci_dev *hdev, u8 code)
 	mutex_lock(&qca->hci_memdump_lock);
 	if (qca->memdump_state != QCA_MEMDUMP_COLLECTED) {
 		bt_dev_err(hu->hdev, "clearing allocated memory due to memdump timeout");
-		if (qca->qca_memdump) {
-			vfree(qca->qca_memdump->memdump_buf_head);
-			kfree(qca->qca_memdump);
-			qca->qca_memdump = NULL;
-		}
+		hci_devcoredump_complete(hu->hdev);
+		qca->memdump_received_dump = 0;
+		qca->memdump_current_seq_no = 0;
 		qca->memdump_state = QCA_MEMDUMP_TIMEOUT;
 		cancel_delayed_work(&qca->ctrl_memdump_timeout);
 	}
@@ -1785,6 +1775,7 @@ out:
 		hu->hdev->set_bdaddr = qca_set_bdaddr_rome;
 	else
 		hu->hdev->set_bdaddr = qca_set_bdaddr;
+	hci_devcoredump_register(hdev, NULL, qca_dmp_hdr, NULL);
 
 	return ret;
 }
