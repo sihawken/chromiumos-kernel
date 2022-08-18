@@ -3115,6 +3115,13 @@ static int btusb_shutdown_intel_new(struct hci_dev *hdev)
 #define MTK_FW_ROM_PATCH_SEC_MAP_SIZE	64
 #define MTK_SEC_MAP_COMMON_SIZE	12
 #define MTK_SEC_MAP_NEED_SEND_SIZE	52
+#define MTK_DRIVER_NAME_LEN	16
+#define MTK_DUMP_END	"coredump end"
+
+enum {
+	BTMTK_DUMP_DISABLE,
+	BTMTK_DUMP_ACTIVE,
+};
 
 enum {
 	BTMTK_WMT_PATCH_DWNLD = 0x1,
@@ -3204,6 +3211,23 @@ struct btmtk_section_map {
 		} bin_info_spec;
 	};
 } __packed;
+
+struct btmtk_dump {
+	struct hci_dev *hdev;
+	char driver_name[MTK_DRIVER_NAME_LEN];
+	u32 dev_id;
+	u32 fw_version;
+	unsigned long flag;
+} __packed;
+
+struct btmtk_reset {
+	struct hci_dev *hdev;
+	struct work_struct work;
+} __packed;
+
+static struct btmtk_dump mtk_coredump_info;
+static struct btmtk_reset mtk_reset_worker;
+static void btusb_mtk_reset_work(struct work_struct *work);
 
 static void btusb_mtk_wmt_recv(struct urb *urb)
 {
@@ -3771,6 +3795,105 @@ static int btusb_mtk_id_get(struct btusb_data *data, u32 reg, u32 *id)
 	return btusb_mtk_reg_read(data, reg, id);
 }
 
+static void btusb_mtk_coredump(struct hci_dev *hdev)
+{
+	int err;
+
+	err = __hci_cmd_send(hdev, 0xfd5b, 0, NULL);
+	if ( err < 0 )
+		bt_dev_err(hdev, "Coredump failed (%d)", err);
+}
+
+static int btusb_mtk_dmp_hdr(struct hci_dev *hdev, char *buf, size_t size)
+{
+	char *ptr = buf;
+	size_t rem = size;
+	size_t read = 0;
+
+	read = snprintf(ptr, rem, "Controller Name: 0x%X\n", mtk_coredump_info.dev_id);
+	rem -= read;
+	ptr += read;
+
+	read = snprintf(ptr, rem, "Firmware Version: 0x%X\n", mtk_coredump_info.fw_version);
+	rem -= read;
+	ptr += read;
+
+	read = snprintf(ptr, rem, "Driver: %s\n", mtk_coredump_info.driver_name);
+	rem -= read;
+	ptr += read;
+
+	read = snprintf(ptr, rem, "Vendor: Mediatek\n");
+	rem -= read;
+	ptr += read;
+
+	return size - rem;
+}
+
+int btusb_mtk_process_coredump_pkt(struct hci_dev *hdev, struct sk_buff *skb)
+{
+	struct sk_buff *skb_dev_coredump;
+
+	/* if the disable bit is set, return directly */
+	if (test_bit(BTMTK_DUMP_DISABLE, &mtk_coredump_info.flag)) {
+		return hci_recv_diag(hdev, skb);
+	}
+	/* Clone skb for dev coedump */
+	skb_dev_coredump = skb_clone(skb, GFP_ATOMIC);
+	if (!skb_dev_coredump) {
+		bt_dev_err(hdev, "Failed to generate skb_mtk_debug");
+		return hci_recv_diag(hdev, skb);
+	}
+
+	if (!test_and_set_bit(BTMTK_DUMP_ACTIVE, &mtk_coredump_info.flag)) {
+		bt_dev_info(hdev,"FW dump begin");
+		/* Generate devcoredump from exception */
+		if (!hci_devcoredump_init(hdev, skb_dev_coredump->len)) {
+				hci_devcoredump_append(hdev, skb_dev_coredump);
+				clear_bit(BTMTK_DUMP_DISABLE, &mtk_coredump_info.flag);
+		} else {
+			bt_dev_err(hdev, "Failed to generate devcoredump");
+			/* If init devcoredump fail, mark this feature disable this time */
+			set_bit(BTMTK_DUMP_DISABLE, &mtk_coredump_info.flag);
+			kfree_skb(skb_dev_coredump);
+		}
+		return hci_recv_diag(hdev, skb);
+	}
+
+	hci_devcoredump_append(hdev, skb_dev_coredump);
+		/* When we receive last fw coredump pkt,the dump buf end of 'coredump end'
+		 * After coredump finish, driver should reset the controller.
+		 */
+	if (skb->len > 12 &&
+		!strncmp((char*)(&skb->data[skb->len -13]), MTK_DUMP_END, 12)) {
+		bt_dev_info(hdev,"FW dump end");
+		/* Reset all flag */
+		mtk_coredump_info.flag= 0;
+		hci_devcoredump_complete(hdev);
+		/* Trigger controller reset after coredump finish */
+		schedule_work(&mtk_reset_worker.work);
+	}
+	return hci_recv_diag(hdev, skb);
+}
+
+void btusb_mtk_register_coredump(struct hci_dev *hdev, u32 dev_id,
+					const char *name, u32 fw_version)
+{
+	/* Used for mt79xx devcroedump */
+	mtk_coredump_info.flag= 0;
+	mtk_coredump_info.hdev = hdev;
+	mtk_coredump_info.dev_id = dev_id;
+	mtk_coredump_info.fw_version = fw_version;
+
+	strncpy(mtk_coredump_info.driver_name, name, MTK_DRIVER_NAME_LEN - 1);
+	hci_devcoredump_register(hdev, btusb_mtk_coredump, btusb_mtk_dmp_hdr, NULL);
+}
+
+void btusb_mtk_init_reset_work(struct hci_dev *hdev)
+{
+	mtk_reset_worker.hdev = hdev;
+	INIT_WORK(&mtk_reset_worker.work, btusb_mtk_reset_work);
+}
+
 static int btusb_mtk_setup(struct hci_dev *hdev)
 {
 	struct btusb_data *data = hci_get_drvdata(hdev);
@@ -3806,6 +3929,10 @@ static int btusb_mtk_setup(struct hci_dev *hdev)
 			return err;
 		}
 	}
+	/* Used for support devcroedump */
+	btusb_mtk_register_coredump(hdev, dev_id, btusb_driver.name, fw_version);
+	/* init for controller reset */
+	btusb_mtk_init_reset_work(hdev);
 
 	switch (dev_id) {
 	case 0x7663:
@@ -3958,6 +4085,13 @@ static int btusb_mtk_shutdown(struct hci_dev *hdev)
 
 static void btusb_mtk_cmd_timeout(struct hci_dev *hdev)
 {
+	schedule_work(&mtk_reset_worker.work);
+}
+
+static void btusb_mtk_reset_work(struct work_struct *work)
+{
+	struct btmtk_reset *info = container_of(work, struct btmtk_reset, work);
+	struct hci_dev *hdev = info->hdev;
 	struct btusb_data *data = hci_get_drvdata(hdev);
 	u32 val;
 	int err, retry = 0;
@@ -4023,7 +4157,7 @@ static int btusb_recv_acl_mtk(struct btusb_data *data, struct sk_buff *skb)
 		 * suspend and thus disable auto-suspend.
 		 */
 		usb_disable_autosuspend(data->udev);
-		fallthrough;
+		return btusb_mtk_process_coredump_pkt(data->hdev, skb);
 	case 0x05ff:		/* Firmware debug logging 1 */
 	case 0x05fe:		/* Firmware debug logging 2 */
 		return hci_recv_diag(data->hdev, skb);
