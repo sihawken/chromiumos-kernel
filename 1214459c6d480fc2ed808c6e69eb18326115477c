@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0ef1b44_22a0271b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-08-18T10:11:37Z",
+      "side": 1,
+      "message": "The commit 4b5305decc84 is difficult to backport, so I just added picked the macro definition. \nThe macro is just a string, so seems innocuous to just pick it 😄.",
+      "revId": "1214459c6d480fc2ed808c6e69eb18326115477c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
