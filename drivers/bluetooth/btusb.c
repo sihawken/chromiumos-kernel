@@ -3115,6 +3115,20 @@ static int btusb_shutdown_intel_new(struct hci_dev *hdev)
 #define MTK_FW_ROM_PATCH_SEC_MAP_SIZE	64
 #define MTK_SEC_MAP_COMMON_SIZE	12
 #define MTK_SEC_MAP_NEED_SEND_SIZE	52
+#define MTK_DRIVER_NAME_LEN	16
+
+/* It is for mt79xx dev coredump */
+struct mtk_dump {
+	struct hci_dev *hdev;
+	char driver_name[MTK_DRIVER_NAME_LEN];
+	u32 dev_id;
+	u32 fw_version;
+	int dump_cnt;
+	u8 reset_flag;
+	struct delayed_work reset_work;
+};
+
+static struct mtk_dump mtk_coredump_info;
 
 enum {
 	BTMTK_WMT_PATCH_DWNLD = 0x1,
@@ -3771,6 +3785,176 @@ static int btusb_mtk_id_get(struct btusb_data *data, u32 reg, u32 *id)
 	return btusb_mtk_reg_read(data, reg, id);
 }
 
+static void btusb_mtk_coredump(struct hci_dev *hdev)
+{
+	int err;
+
+	err = __hci_cmd_send(hdev, 0xfd5b, 0, NULL);
+	if ( err < 0 )
+		bt_dev_err(hdev, "Coredump failed (%d)", err);
+}
+
+static int btusb_mtk_dmp_hdr(struct hci_dev *hdev, char *buf, size_t size)
+{
+	char *ptr = buf;
+	size_t rem = size;
+	size_t read = 0;
+
+	read = snprintf(ptr, rem, "Controller Name: 0x%X\n",mtk_coredump_info.dev_id);
+	rem -= read;
+	ptr += read;
+
+	read = snprintf(ptr, rem, "Firmware Version: 0x%X\n",mtk_coredump_info.fw_version);
+	rem -= read;
+	ptr += read;
+
+	read = snprintf(ptr, rem, "Driver: %s\n",mtk_coredump_info.driver_name);
+	rem -= read;
+	ptr += read;
+
+	read = snprintf(ptr, rem, "Vendor: Mediatek\n");
+	rem -= read;
+	ptr += read;
+
+	return size - rem;
+}
+
+static void btusb_mtk_reset_work(struct work_struct *work)
+{
+	u32 val;
+	int err, retry = 0;
+	struct mtk_dump *info = container_of(work, struct mtk_dump, reset_work.work);
+	struct hci_dev *hdev = info->hdev;
+	struct btusb_data *data = hci_get_drvdata(hdev);
+	bt_dev_info(hdev,"btusb_mtk_reset_work");
+
+	err = usb_autopm_get_interface(data->intf);
+	if (err < 0)
+		return;
+
+	usb_unlink_anchored_urbs(&data->intr_anchor);
+	usb_unlink_anchored_urbs(&data->bulk_anchor);
+	usb_unlink_anchored_urbs(&data->isoc_anchor);
+	usb_unlink_anchored_urbs(&data->diag_anchor);
+	usb_unlink_anchored_urbs(&data->ctrl_anchor);
+	usb_unlink_anchored_urbs(&data->tx_anchor);
+
+	/* It's Device EndPoint Reset Option Register */
+	bt_dev_dbg(hdev, "Initiating reset mechanism via uhw");
+	btusb_mtk_uhw_reg_write(data, MTK_EP_RST_OPT, MTK_EP_RST_IN_OUT_OPT);
+	btusb_mtk_uhw_reg_read(data, MTK_BT_WDT_STATUS, &val);
+
+	/* Reset the bluetooth chip via USB interface. */
+	btusb_mtk_uhw_reg_write(data, MTK_BT_SUBSYS_RST, 1);
+	btusb_mtk_uhw_reg_write(data, MTK_UDMA_INT_STA_BT, 0x000000FF);
+	btusb_mtk_uhw_reg_read(data, MTK_UDMA_INT_STA_BT, &val);
+	btusb_mtk_uhw_reg_write(data, MTK_UDMA_INT_STA_BT1, 0x000000FF);
+	btusb_mtk_uhw_reg_read(data, MTK_UDMA_INT_STA_BT1, &val);
+	/* MT7921 need to delay 20ms between toggle reset bit */
+	msleep(20);
+	btusb_mtk_uhw_reg_write(data, MTK_BT_SUBSYS_RST, 0);
+	btusb_mtk_uhw_reg_read(data, MTK_BT_SUBSYS_RST, &val);
+
+	/* Poll the register until reset is completed */
+	do {
+		btusb_mtk_uhw_reg_read(data, MTK_BT_MISC, &val);
+		if (val & MTK_BT_RST_DONE) {
+			bt_dev_dbg(hdev, "Bluetooth Reset Successfully");
+			break;
+		}
+
+		bt_dev_dbg(hdev, "Polling Bluetooth Reset CR");
+		retry++;
+		msleep(MTK_BT_RESET_WAIT_MS);
+	} while (retry < MTK_BT_RESET_NUM_TRIES);
+
+	btusb_mtk_id_get(data, 0x70010200, &val);
+	if (!val)
+		bt_dev_err(hdev, "Can't get device id, subsys reset fail.");
+
+	usb_queue_reset_device(data->intf);
+
+	clear_bit(BTUSB_HW_RESET_ACTIVE, &data->flags);
+}
+
+void btusb_mtk_cmd_timeout(struct hci_dev *hdev)
+{
+	/* We will trigger coredump and reset controller */
+	if (!mtk_coredump_info.reset_flag) {
+		/* start 10s timer to reset bt controller */
+		schedule_delayed_work(&mtk_coredump_info.reset_work, HCI_INIT_TIMEOUT);
+		mtk_coredump_info.reset_flag = 1;
+	}
+	btusb_mtk_coredump(hdev);
+}
+
+int btusb_mtk_process_coredump_pkt(struct hci_dev *hdev, struct sk_buff *skb)
+{
+	struct sk_buff *skb_mtk_debug;
+
+	skb_mtk_debug = skb_clone(skb, GFP_ATOMIC);
+	/* Generate a copy skb for mtk fw debug log */
+	if (!skb_mtk_debug){
+		bt_dev_err(hdev, "Failed to generate skb_mtk_debug");
+		return hci_recv_diag(hdev, skb);
+	}
+	/* When the firmware hangs, the device can no longer
+	* suspend and thus disable auto-suspend.
+	*/
+	if (mtk_coredump_info.dump_cnt == 0){
+		bt_dev_info(hdev,"FW dump begin");
+		/* Generate devcoredump from exception */
+		if (!hci_devcoredump_init(hdev, skb->len)) {
+				hci_devcoredump_append(hdev, skb);
+				mtk_coredump_info.dump_cnt++;
+		} else {
+			bt_dev_err(hdev, "Failed to generate devcoredump");
+			kfree_skb(skb);
+		}
+		if (!mtk_coredump_info.reset_flag) {
+			schedule_delayed_work(&mtk_coredump_info.reset_work, HCI_CMD_TIMEOUT);
+			mtk_coredump_info.reset_flag = 1;
+		}
+		return hci_recv_diag(hdev, skb_mtk_debug);
+	}
+
+	if (mtk_coredump_info.dump_cnt){
+		hci_devcoredump_append(hdev, skb);
+		mtk_coredump_info.dump_cnt++;
+	}
+		/* When we receive last fw coredump pkt,the dump buf end of 'end'
+		* we will release wake lock and reset counter for next coredump.
+		* After coredump finish, driver should reset the controller.
+		* Reset controller should after exit the acl process function,
+		* so we use the delayed work.
+		*/
+	if (!strncmp((char*)(&skb->data[skb->len -4]), "end", 3) && mtk_coredump_info.dump_cnt){
+		bt_dev_info(hdev,"FW dump end, total_length=%d",mtk_coredump_info.dump_cnt);
+		mtk_coredump_info.dump_cnt = 0;
+		hci_devcoredump_complete(hdev);
+		if (!mtk_coredump_info.reset_flag) {
+			schedule_delayed_work(&mtk_coredump_info.reset_work, HCI_CMD_TIMEOUT);
+			mtk_coredump_info.reset_flag = 1;
+		}
+	}
+	return hci_recv_diag(hdev, skb_mtk_debug);
+}
+
+void btusb_mtk_register_coredump(struct hci_dev *hdev, u32 dev_id,
+					const char *name, u32 fw_version)
+{
+	/* Used for mt79xx devcroedump */
+	mtk_coredump_info.reset_flag = 0;
+	mtk_coredump_info.hdev = hdev;
+	mtk_coredump_info.dev_id = dev_id;
+	mtk_coredump_info.fw_version = fw_version;
+
+	strncpy(mtk_coredump_info.driver_name, name, MTK_DRIVER_NAME_LEN - 1);
+	INIT_DELAYED_WORK(&mtk_coredump_info.reset_work, btusb_mtk_reset_work);
+	hci_devcoredump_register(hdev, btusb_mtk_coredump, btusb_mtk_dmp_hdr, NULL);
+}
+
+
 static int btusb_mtk_setup(struct hci_dev *hdev)
 {
 	struct btusb_data *data = hci_get_drvdata(hdev);
@@ -3806,6 +3990,8 @@ static int btusb_mtk_setup(struct hci_dev *hdev)
 			return err;
 		}
 	}
+	/* Used for mt79xx devcroedump */
+	btusb_mtk_register_coredump(hdev, dev_id, btusb_driver.name,fw_version);
 
 	switch (dev_id) {
 	case 0x7663:
@@ -3956,66 +4142,11 @@ static int btusb_mtk_shutdown(struct hci_dev *hdev)
 	return 0;
 }
 
-static void btusb_mtk_cmd_timeout(struct hci_dev *hdev)
-{
-	struct btusb_data *data = hci_get_drvdata(hdev);
-	u32 val;
-	int err, retry = 0;
-
-	/* It's MediaTek specific bluetooth reset mechanism via USB */
-	if (test_and_set_bit(BTUSB_HW_RESET_ACTIVE, &data->flags)) {
-		bt_dev_err(hdev, "last reset failed? Not resetting again");
-		return;
-	}
-
-	err = usb_autopm_get_interface(data->intf);
-	if (err < 0)
-		return;
-
-	btusb_stop_traffic(data);
-	usb_kill_anchored_urbs(&data->tx_anchor);
-
-	/* It's Device EndPoint Reset Option Register */
-	bt_dev_dbg(hdev, "Initiating reset mechanism via uhw");
-	btusb_mtk_uhw_reg_write(data, MTK_EP_RST_OPT, MTK_EP_RST_IN_OUT_OPT);
-	btusb_mtk_uhw_reg_read(data, MTK_BT_WDT_STATUS, &val);
-
-	/* Reset the bluetooth chip via USB interface. */
-	btusb_mtk_uhw_reg_write(data, MTK_BT_SUBSYS_RST, 1);
-	btusb_mtk_uhw_reg_write(data, MTK_UDMA_INT_STA_BT, 0x000000FF);
-	btusb_mtk_uhw_reg_read(data, MTK_UDMA_INT_STA_BT, &val);
-	btusb_mtk_uhw_reg_write(data, MTK_UDMA_INT_STA_BT1, 0x000000FF);
-	btusb_mtk_uhw_reg_read(data, MTK_UDMA_INT_STA_BT1, &val);
-	/* MT7921 need to delay 20ms between toggle reset bit */
-	msleep(20);
-	btusb_mtk_uhw_reg_write(data, MTK_BT_SUBSYS_RST, 0);
-	btusb_mtk_uhw_reg_read(data, MTK_BT_SUBSYS_RST, &val);
-
-	/* Poll the register until reset is completed */
-	do {
-		btusb_mtk_uhw_reg_read(data, MTK_BT_MISC, &val);
-		if (val & MTK_BT_RST_DONE) {
-			bt_dev_dbg(hdev, "Bluetooth Reset Successfully");
-			break;
-		}
-
-		bt_dev_dbg(hdev, "Polling Bluetooth Reset CR");
-		retry++;
-		msleep(MTK_BT_RESET_WAIT_MS);
-	} while (retry < MTK_BT_RESET_NUM_TRIES);
-
-	btusb_mtk_id_get(data, 0x70010200, &val);
-	if (!val)
-		bt_dev_err(hdev, "Can't get device id, subsys reset fail.");
-
-	usb_queue_reset_device(data->intf);
-
-	clear_bit(BTUSB_HW_RESET_ACTIVE, &data->flags);
-}
 
 static int btusb_recv_acl_mtk(struct btusb_data *data, struct sk_buff *skb)
 {
 	u16 handle = le16_to_cpu(hci_acl_hdr(skb)->handle);
+	struct hci_dev *hdev = data->hdev;
 
 	switch (handle) {
 	case 0xfc6f:		/* Firmware dump from device */
@@ -4023,10 +4154,10 @@ static int btusb_recv_acl_mtk(struct btusb_data *data, struct sk_buff *skb)
 		 * suspend and thus disable auto-suspend.
 		 */
 		usb_disable_autosuspend(data->udev);
-		fallthrough;
+		return btusb_mtk_process_coredump_pkt(hdev,skb);
 	case 0x05ff:		/* Firmware debug logging 1 */
 	case 0x05fe:		/* Firmware debug logging 2 */
-		return hci_recv_diag(data->hdev, skb);
+		return hci_recv_diag(hdev, skb);
 	}
 
 	return btusb_recv_acl(data, skb);
