@@ -910,7 +910,6 @@ struct hci_conn *hci_connect_le(struct hci_dev *hdev, bdaddr_t *dst,
 	err = hci_cmd_sync_queue(hdev, hci_connect_le_sync, conn,
 				 create_le_conn_complete);
 	if (err) {
-		hci_conn_del(conn);
 		return ERR_PTR(err);
 	}
 
