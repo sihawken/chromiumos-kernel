@@ -414,7 +414,7 @@ static int acp_reset(struct snd_sof_dev *sdev)
 					    ACP_REG_POLL_INTERVAL, ACP_REG_POLL_TIMEOUT_US);
 	if (ret < 0)
 		dev_err(sdev->dev, "timeout in releasing reset\n");
-
+	snd_sof_dsp_write(sdev, ACP_DSP_BAR, 0x1424, 0x03);
 	return ret;
 }
 

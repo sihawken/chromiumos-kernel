@@ -190,6 +190,8 @@ int acp_sof_ipc_msg_data(struct snd_sof_dev *sdev, struct snd_pcm_substream *sub
 
 	if (!substream || !sdev->stream_box.size)
 		acp_mailbox_read(sdev, offset, p, sz);
+	else
+		acp_mailbox_read(sdev, offset, p, sz);
 
 	return 0;
 }
