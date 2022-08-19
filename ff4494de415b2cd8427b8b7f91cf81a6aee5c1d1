@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "977a9163_1fe3ec81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150520
+      },
+      "writtenOn": "2022-08-19T07:40:06Z",
+      "side": 1,
+      "message": "minor comments below.\n\nAs I was reviewing this, what about just moving this information into a `modalias` sysfs file for all modules (built in and loaded)?  That would allow userspace to get this information easier for the running kernel instead of having a new file that is now needed to be added to the kernel packaging requirements.",
+      "revId": "ff4494de415b2cd8427b8b7f91cf81a6aee5c1d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36712819_2c64a510",
+        "filename": "include/linux/module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1150520
+      },
+      "writtenOn": "2022-08-19T07:40:06Z",
+      "side": 1,
+      "message": "we already know this, as we have this name in the /sys/modules/ directory for built-in modules, so why not just use what is already present?",
+      "range": {
+        "startLine": 248,
+        "startChar": 3,
+        "endLine": 248,
+        "endChar": 65
+      },
+      "revId": "ff4494de415b2cd8427b8b7f91cf81a6aee5c1d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a2f2f4d_d70472a0",
+        "filename": "scripts/mod/file2alias.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1150520
+      },
+      "writtenOn": "2022-08-19T07:40:06Z",
+      "side": 1,
+      "message": "you shouldn\u0027t have to add this to every single bus mod alias function, that feels odd.\n\nAnd if you really do need it, then you need to modify every \"do_*_entry\" function, not just a small subset.",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 24
+      },
+      "revId": "ff4494de415b2cd8427b8b7f91cf81a6aee5c1d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
