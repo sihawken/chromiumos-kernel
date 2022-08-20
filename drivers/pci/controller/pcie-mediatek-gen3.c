@@ -914,6 +914,23 @@ static int mtk_pcie_remove(struct platform_device *pdev)
 	return 0;
 }
 
+static inline void mtk_pcie_dump_reg(struct mtk_pcie_port *port, u32 offset)
+{
+	pr_info("Reg value @%#x: %#x\n",
+		offset, readl_relaxed(port->base + offset));
+}
+
+void mtk_pcie_dump_debug_info(struct pci_dev *dev)
+{
+	struct mtk_pcie_port *port = dev->bus->sysdata;
+
+	mtk_pcie_dump_reg(port, 0x150);
+	mtk_pcie_dump_reg(port, 0x184);
+	mtk_pcie_dump_reg(port, 0xe00);
+	mtk_pcie_dump_reg(port, 0xe04);
+	mtk_pcie_dump_reg(port, 0xe08);
+}
+
 static void __maybe_unused mtk_pcie_irq_save(struct mtk_pcie_port *port)
 {
 	int i;
