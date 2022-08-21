@@ -23,7 +23,7 @@
 
 #if IS_ENABLED(CONFIG_DEBUG_FS)
 
-/**
+/*
  * Show callback for the @c mem_profile debugfs file.
  *
  * This function is called to get the contents of the @c mem_profile debugfs

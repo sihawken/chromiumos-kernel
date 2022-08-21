@@ -929,7 +929,7 @@ static long kbasep_vinstr_hwcnt_reader_ioctl_get_hwver(
 	return put_user(ver, hwver);
 }
 
-/**
+/*
  * The hwcnt reader's ioctl command - get API version.
  * @cli:    The non-NULL pointer to the client
  * @arg:    Command's argument.
