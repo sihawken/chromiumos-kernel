@@ -471,11 +471,15 @@ void mark_page_accessed(struct page *page)
 {
 	page = compound_head(page);
 
+<<<<<<< HEAD   (26a92a CHROMIUM: arcvm: Disable USER_NS)
 	if (lru_gen_enabled()) {
 		page_inc_usage(page);
 		return;
 	}
 
+=======
+	trace_android_vh_mark_page_accessed(page);
+>>>>>>> BRANCH (ee965f Merge branch 'android12-5.10' into branch 'android12-5.10-lt)
 	if (!PageReferenced(page)) {
 		SetPageReferenced(page);
 	} else if (PageUnevictable(page)) {
