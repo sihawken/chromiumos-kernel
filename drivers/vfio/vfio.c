@@ -741,11 +741,19 @@ static int vfio_iommu_group_notifier(struct notifier_block *nb,
  * VFIO driver API
  */
 void vfio_init_group_dev(struct vfio_device *device, struct device *dev,
+<<<<<<< HEAD   (adfe4d FROMGIT: drm/i915/tc: Fix PHY ownership programming in HDMI )
 			 const struct vfio_device_ops *ops)
+=======
+			 const struct vfio_device_ops *ops, void *device_data)
+>>>>>>> BRANCH (0c910f Revert "Revert "drm/mediatek: Keep dsi as LP00 before dcs cm)
 {
 	init_completion(&device->comp);
 	device->dev = dev;
 	device->ops = ops;
+<<<<<<< HEAD   (adfe4d FROMGIT: drm/i915/tc: Fix PHY ownership programming in HDMI )
+=======
+	device->device_data = device_data;
+>>>>>>> BRANCH (0c910f Revert "Revert "drm/mediatek: Keep dsi as LP00 before dcs cm)
 }
 EXPORT_SYMBOL_GPL(vfio_init_group_dev);
 
@@ -797,6 +805,32 @@ int vfio_register_group_dev(struct vfio_device *device)
 	return 0;
 }
 EXPORT_SYMBOL_GPL(vfio_register_group_dev);
+<<<<<<< HEAD   (adfe4d FROMGIT: drm/i915/tc: Fix PHY ownership programming in HDMI )
+=======
+
+int vfio_add_group_dev(struct device *dev, const struct vfio_device_ops *ops,
+		       void *device_data)
+{
+	struct vfio_device *device;
+	int ret;
+
+	device = kzalloc(sizeof(*device), GFP_KERNEL);
+	if (!device)
+		return -ENOMEM;
+
+	vfio_init_group_dev(device, dev, ops, device_data);
+	ret = vfio_register_group_dev(device);
+	if (ret)
+		goto err_kfree;
+	dev_set_drvdata(dev, device);
+	return 0;
+
+err_kfree:
+	kfree(device);
+	return ret;
+}
+EXPORT_SYMBOL_GPL(vfio_add_group_dev);
+>>>>>>> BRANCH (0c910f Revert "Revert "drm/mediatek: Keep dsi as LP00 before dcs cm)
 
 /**
  * Get a reference to the vfio_device for a device.  Even if the
@@ -883,7 +917,11 @@ void vfio_unregister_group_dev(struct vfio_device *device)
 	rc = try_wait_for_completion(&device->comp);
 	while (rc <= 0) {
 		if (device->ops->request)
+<<<<<<< HEAD   (adfe4d FROMGIT: drm/i915/tc: Fix PHY ownership programming in HDMI )
 			device->ops->request(device, i++);
+=======
+			device->ops->request(device->device_data, i++);
+>>>>>>> BRANCH (0c910f Revert "Revert "drm/mediatek: Keep dsi as LP00 before dcs cm)
 
 		if (interrupted) {
 			rc = wait_for_completion_timeout(&device->comp,
@@ -926,6 +964,21 @@ void vfio_unregister_group_dev(struct vfio_device *device)
 
 	/* Matches the get in vfio_register_group_dev() */
 	vfio_group_put(group);
+<<<<<<< HEAD   (adfe4d FROMGIT: drm/i915/tc: Fix PHY ownership programming in HDMI )
+=======
+}
+EXPORT_SYMBOL_GPL(vfio_unregister_group_dev);
+
+void *vfio_del_group_dev(struct device *dev)
+{
+	struct vfio_device *device = dev_get_drvdata(dev);
+	void *device_data = device->device_data;
+
+	vfio_unregister_group_dev(device);
+	dev_set_drvdata(dev, NULL);
+	kfree(device);
+	return device_data;
+>>>>>>> BRANCH (0c910f Revert "Revert "drm/mediatek: Keep dsi as LP00 before dcs cm)
 }
 EXPORT_SYMBOL_GPL(vfio_unregister_group_dev);
 

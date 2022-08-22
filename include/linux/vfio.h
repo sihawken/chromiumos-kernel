@@ -24,6 +24,10 @@ struct vfio_device {
 	refcount_t refcount;
 	struct completion comp;
 	struct list_head group_next;
+<<<<<<< HEAD   (adfe4d FROMGIT: drm/i915/tc: Fix PHY ownership programming in HDMI )
+=======
+	void *device_data;
+>>>>>>> BRANCH (0c910f Revert "Revert "drm/mediatek: Keep dsi as LP00 before dcs cm)
 };
 
 /**
@@ -60,8 +64,18 @@ extern struct iommu_group *vfio_iommu_group_get(struct device *dev);
 extern void vfio_iommu_group_put(struct iommu_group *group, struct device *dev);
 
 void vfio_init_group_dev(struct vfio_device *device, struct device *dev,
+<<<<<<< HEAD   (adfe4d FROMGIT: drm/i915/tc: Fix PHY ownership programming in HDMI )
 			 const struct vfio_device_ops *ops);
 int vfio_register_group_dev(struct vfio_device *device);
+=======
+			 const struct vfio_device_ops *ops, void *device_data);
+int vfio_register_group_dev(struct vfio_device *device);
+extern int vfio_add_group_dev(struct device *dev,
+			      const struct vfio_device_ops *ops,
+			      void *device_data);
+
+extern void *vfio_del_group_dev(struct device *dev);
+>>>>>>> BRANCH (0c910f Revert "Revert "drm/mediatek: Keep dsi as LP00 before dcs cm)
 void vfio_unregister_group_dev(struct vfio_device *device);
 extern struct vfio_device *vfio_device_get_from_dev(struct device *dev);
 extern void vfio_device_put(struct vfio_device *device);
