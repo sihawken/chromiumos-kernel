@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b69431ec_c6f6e9f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2022-08-22T15:07:16Z",
+      "side": 1,
+      "message": "I think there are merits to both and from the security perspective the sysfs version is probably preferred for policies generated/evaluated at runtime. Having a built time list, makes it possible to compile a policy at build time. I feel like having per module modalias sysfs files would be more like the status-quo of calling mod-utils on a .ko file with this CL\u0027s build-time copy being like modules.aliases in /lib.\n\nDo you feel strongly that the aliases should all be grouped together? or would per-module, or per-driver make sense. Also, they wouldn\u0027t have to be mutually exclusive---we could expose it as a combined list, and also per module, and per driver.",
+      "parentUuid": "977a9163_1fe3ec81",
+      "revId": "ff4494de415b2cd8427b8b7f91cf81a6aee5c1d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36712819_2c64a510",
         "filename": "include/linux/module.h",
         "patchSetId": 1
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d28b4a4d_f166ba30",
+        "filename": "include/linux/module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2022-08-22T15:07:16Z",
+      "side": 1,
+      "message": "I will look for that.",
+      "parentUuid": "36712819_2c64a510",
+      "range": {
+        "startLine": 248,
+        "startChar": 3,
+        "endLine": 248,
+        "endChar": 65
+      },
+      "revId": "ff4494de415b2cd8427b8b7f91cf81a6aee5c1d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a2f2f4d_d70472a0",
         "filename": "scripts/mod/file2alias.c",
         "patchSetId": 1
@@ -54,6 +96,30 @@
       "writtenOn": "2022-08-19T07:40:06Z",
       "side": 1,
       "message": "you shouldn\u0027t have to add this to every single bus mod alias function, that feels odd.\n\nAnd if you really do need it, then you need to modify every \"do_*_entry\" function, not just a small subset.",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 24
+      },
+      "revId": "ff4494de415b2cd8427b8b7f91cf81a6aee5c1d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39297973_b9829353",
+        "filename": "scripts/mod/file2alias.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2022-08-22T15:07:16Z",
+      "side": 1,
+      "message": "I could add a field to the module struct, but it would be context sensitive (i.e. if two different callers were operating on the struct from different symbols the struct couldn\u0027t be in the correct state for both at the same time).",
+      "parentUuid": "5a2f2f4d_d70472a0",
       "range": {
         "startLine": 172,
         "startChar": 0,
