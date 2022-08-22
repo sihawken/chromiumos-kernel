@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6e6e8f7_6d6f3d20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314961
+      },
+      "writtenOn": "2022-08-22T07:34:32Z",
+      "side": 1,
+      "message": "Response to feedback 1\nBelow patch mentioned in feedback cannot be applied\n b340128432a2b ASoC: amd: vangogh: Use non-legacy DAI naming for cs35l41\n\nReason - on chromeos-5.15 kernel tip of tree - file - sound/soc/amd/vangogh/acp5x-mach.c does not exist. This patch contains only changes in this file",
+      "revId": "94d4a4a6beee4df67ffeab257855c0c11d3eeb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
