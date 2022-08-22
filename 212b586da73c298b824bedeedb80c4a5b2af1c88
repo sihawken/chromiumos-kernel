@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ddff068_a8f76bcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314961
+      },
+      "writtenOn": "2022-08-22T07:43:39Z",
+      "side": 1,
+      "message": "response to feedback 1\n\nBelow mentioned commit in feedback 1 exist in the patchset\n !!  7acf970a6fbb3 ASoC: SOF: ipc4-topology: Fix error code in sof_ipc4_volume_put()",
+      "revId": "212b586da73c298b824bedeedb80c4a5b2af1c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
