@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06ea2b54_47dd8254",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2022-08-22T12:19:02Z",
+      "side": 1,
+      "message": "It goes to upstream",
+      "parentUuid": "9dd93bca_01f778fb",
+      "revId": "97f3d2045a088fdb04e874948d7f9d7c3b0e0955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "551f7dac_f04e8f5a",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-12T18:15:25Z",
       "side": 1,
       "message": "wait_queue_head_t is a typedef ... not a struct in include/linux/wait.h\ntypedef struct wait_queue_head wait_queue_head_t\n\nShouldn\u0027t we add include instead of hacking type definitions?\nSorry cannot get the point here since like following definition does not give size to compiler and there is embedding of this type inside acpi_gpe_register_info.",
+      "revId": "97f3d2045a088fdb04e874948d7f9d7c3b0e0955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ee2d155_427df56f",
+        "filename": "drivers/acpi/acpica/aclocal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2022-08-22T12:19:02Z",
+      "side": 1,
+      "message": "I included \"\u003clinux/wait.h\u003e\" to avoid forward declaration",
+      "parentUuid": "551f7dac_f04e8f5a",
       "revId": "97f3d2045a088fdb04e874948d7f9d7c3b0e0955",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c0e6068_db17ab42",
+        "filename": "drivers/acpi/acpica/evxfgpe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2022-08-22T12:19:02Z",
+      "side": 1,
+      "message": "I move this \"init_waitqueue_head\" to parent function to make sure the init will be called only once.",
+      "parentUuid": "4d1847ee_06b695f0",
+      "revId": "97f3d2045a088fdb04e874948d7f9d7c3b0e0955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9be9272_8780757d",
         "filename": "drivers/acpi/acpica/evxfgpe.c",
         "patchSetId": 1
@@ -117,6 +171,24 @@
       "side": 1,
       "message": "bumping up this thread - what will happen if the event will not appear in 500ms? shall we retry (for a number of times)? log a clear error/warning message?\nThe second question - are sure we can safely sleep here? \nIn the line 679, this function acquires a spinlock (acpi_os_acquire_lock), so that is just rising my concerns here.",
       "parentUuid": "f9be9272_8780757d",
+      "revId": "97f3d2045a088fdb04e874948d7f9d7c3b0e0955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad8e4a9_545dcee0",
+        "filename": "drivers/acpi/acpica/evxfgpe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2022-08-22T12:19:02Z",
+      "side": 1,
+      "message": "We can only notify in logs that timeout occurs. If timeout occur then must be something wrong\n@Lukasz we can sleep as the \"acpi_os_acquire_lock\" is released in previous line",
+      "parentUuid": "938df58e_a3029779",
       "revId": "97f3d2045a088fdb04e874948d7f9d7c3b0e0955",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
