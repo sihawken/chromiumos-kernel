@@ -1819,6 +1819,7 @@ static int btintel_download_wait(struct hci_dev *hdev, ktime_t calltime, int mse
 		return -ETIMEDOUT;
 	}
 
+	bt_dev_err(hdev, "kaedbg22\n");
 	if (btintel_test_flag(hdev, INTEL_FIRMWARE_FAILED)) {
 		bt_dev_err(hdev, "Firmware loading failed");
 		return -ENOEXEC;
@@ -2778,11 +2779,15 @@ void btintel_secure_send_result(struct hci_dev *hdev,
 {
 	const struct intel_secure_send_result *evt = ptr;
 
-	if (len != sizeof(*evt))
+	if (len != sizeof(*evt)) {
+		bt_dev_err(hdev, "Invalid skb length: len = %u expected: %u", len, sizeof(*evt));
 		return;
+	}
 
-	if (evt->result)
+	if (evt->result) {
+		bt_dev_err(hdev, "FW load failed: evt->result = %d evt->status: %d", evt->result, evt->status);
 		btintel_set_flag(hdev, INTEL_FIRMWARE_FAILED);
+	}
 
 	if (btintel_test_and_clear_flag(hdev, INTEL_DOWNLOADING) &&
 	    btintel_test_flag(hdev, INTEL_FIRMWARE_LOADED))

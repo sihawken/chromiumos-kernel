@@ -769,6 +769,7 @@ static int intel_setup(struct hci_uart *hu)
 		goto done;
 	}
 
+	bt_dev_err(hdev, "kaedbg 11\n");
 	if (test_bit(STATE_FIRMWARE_FAILED, &intel->flags)) {
 		bt_dev_err(hdev, "Firmware loading failed");
 		err = -ENOEXEC;
