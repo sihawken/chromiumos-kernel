@@ -129,6 +129,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "525f2abe_e06d7d58",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1515362
+      },
+      "writtenOn": "2022-08-23T15:43:38Z",
+      "side": 1,
+      "message": "I am working with ACP team to adopt that as well at lower priority.  There is a patch series for them using it, but it wasn\u0027t working and I haven\u0027t gotten a chance to get back to it.",
+      "parentUuid": "f5f98652_f603b2f3",
+      "revId": "40e4376c71841664513b5156e1c850a2c4b15801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "140ccd65_f672d8fc",
         "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
         "patchSetId": 1
