@@ -147,6 +147,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "807bacdf_4b824719",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-08-23T16:58:57Z",
+      "side": 1,
+      "message": "That is great hint, thanks! Will take a look and try to adopt these symbols in my implementation.",
+      "parentUuid": "525f2abe_e06d7d58",
+      "revId": "40e4376c71841664513b5156e1c850a2c4b15801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "140ccd65_f672d8fc",
         "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
         "patchSetId": 1
