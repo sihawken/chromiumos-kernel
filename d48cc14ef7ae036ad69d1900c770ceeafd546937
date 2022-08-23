@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a7f7676_11ad7665",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-08-23T17:54:09Z",
+      "side": 1,
+      "message": "Please add a bug number.\n\nIf this isn\u0027t fixing a specific bug, please create a partner issue for backporting of patches (so that we can attach the appropriate hotlists to it).",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 8
+      },
+      "revId": "d48cc14ef7ae036ad69d1900c770ceeafd546937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc1fec0_75f80485",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-08-23T17:54:09Z",
+      "side": 1,
+      "message": "Hi Rajat, ",
+      "revId": "d48cc14ef7ae036ad69d1900c770ceeafd546937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
