@@ -34,6 +34,24 @@
       "parentUuid": "15ffc35c_c42464d3",
       "revId": "46435a5ba529eec1514805a0ae927485724dc916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f658591_385196f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-08-23T13:19:28Z",
+      "side": 1,
+      "message": "Can we also include the kernel-next branch in the reverts? It seems like it\u0027s there too.",
+      "parentUuid": "3073b886_0d6060ab",
+      "revId": "46435a5ba529eec1514805a0ae927485724dc916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
