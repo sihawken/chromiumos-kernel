@@ -912,6 +912,7 @@ static const struct platform_device_id board_ids[] = {
 					SOF_RT5682_SSP_AMP(1)),
 	},
 	{
+<<<<<<< HEAD   (213587 CHROMIUM: Add USB LAN "RTL8153CHvA" driver to support efuse )
 		.name = "jsl_rt5682s_rt1015",
 		.driver_data = (kernel_ulong_t)(SOF_RT5682_MCLK_EN |
 					SOF_RT5682_MCLK_24MHZ |
@@ -939,6 +940,14 @@ static const struct platform_device_id board_ids[] = {
 					SOF_RT5682S_HEADPHONE_CODEC_PRESENT |
 					SOF_SPEAKER_AMP_PRESENT |
 					SOF_MAX98360A_SPEAKER_AMP_PRESENT |
+=======
+		.name = "jsl_rt5682_rt1019",
+		.driver_data = (kernel_ulong_t)(SOF_RT5682_MCLK_EN |
+					SOF_RT5682_MCLK_24MHZ |
+					SOF_RT5682_SSP_CODEC(0) |
+					SOF_SPEAKER_AMP_PRESENT |
+					SOF_RT1019_SPEAKER_AMP_PRESENT |
+>>>>>>> CHANGE (5cac07 FROMLIST: ASoC: Intel: sof_rt5682: Add support for jsl_rt568)
 					SOF_RT5682_SSP_AMP(1)),
 	},
 	{ }
