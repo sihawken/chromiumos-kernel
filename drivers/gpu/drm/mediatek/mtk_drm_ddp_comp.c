@@ -131,6 +131,9 @@ void mtk_dither_set_common(void __iomem *regs, struct cmdq_client_reg *cmdq_reg,
 			   unsigned int bpc, unsigned int cfg,
 			   unsigned int dither_en, struct cmdq_pkt *cmdq_pkt)
 {
+
+	pf_info("%s cmdq_handle 0x%px bpc %d\n", __func__, cmdq_handle, bpc);
+
 	/* If bpc equal to 0, the dithering function didn't be enabled */
 	if (bpc == 0)
 		return;
@@ -152,6 +155,8 @@ void mtk_dither_set_common(void __iomem *regs, struct cmdq_client_reg *cmdq_reg,
 			      cmdq_reg, regs, DISP_REG_DITHER_16);
 		mtk_ddp_write(cmdq_pkt, dither_en, cmdq_reg, regs, cfg);
 	}
+
+	pf_info("%s DISP_DITHER_6 0x%x\n", __func__, readl(regs + DISP_DITHER_6));
 }
 
 static void mtk_dither_config(struct device *dev, unsigned int w,

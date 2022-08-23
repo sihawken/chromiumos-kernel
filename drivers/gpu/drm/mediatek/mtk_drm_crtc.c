@@ -399,6 +399,7 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 		if (i == 1)
 			mtk_ddp_comp_bgclr_in_on(comp);
 
+		pf_info("%s bpc %d\n", __func__, bpc);
 		mtk_ddp_comp_config(comp, width, height, vrefresh, bpc, NULL);
 		mtk_ddp_comp_start(comp);
 	}
@@ -483,6 +484,7 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 	 * queue update module registers on vblank.
 	 */
 	if (state->pending_config) {
+		pf_info("%s cmdq_handle 0x%px\n", __func__, cmdq_handle);
 		mtk_ddp_comp_config(comp, state->pending_width,
 				    state->pending_height,
 				    state->pending_vrefresh, 0,
