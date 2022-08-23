@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53bb9a53_2a4e8029",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-08-23T08:48:54Z",
+      "side": 1,
+      "message": "Hey, is it just the status bit that is important? Or should we care about the whole interrupt having been processed?",
+      "revId": "8e679de8735de219def2fd5dccca20bfc16c4681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b508b73_77822547",
+        "filename": "drivers/acpi/acpica/evgpe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-08-23T08:48:54Z",
+      "side": 1,
+      "message": "Won\u0027t that be a problem?",
+      "revId": "8e679de8735de219def2fd5dccca20bfc16c4681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebd2d0d6_a7441082",
+        "filename": "drivers/acpi/wakeup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-08-23T08:48:54Z",
+      "side": 1,
+      "message": "Is it enough just to wait for the status bit to be cleared? It seems to me it does not necessarily mean that the interrupt processing has finished (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3828682/comment/6b508b73_77822547/)",
+      "revId": "8e679de8735de219def2fd5dccca20bfc16c4681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
