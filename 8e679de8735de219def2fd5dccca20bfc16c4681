@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94374c88_aba340ca",
+        "filename": "drivers/acpi/acpica/evgpe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2022-08-23T09:43:07Z",
+      "side": 1,
+      "message": "can you more elaborate?",
+      "parentUuid": "6b508b73_77822547",
+      "revId": "8e679de8735de219def2fd5dccca20bfc16c4681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebd2d0d6_a7441082",
         "filename": "drivers/acpi/wakeup.c",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-23T08:48:54Z",
       "side": 1,
       "message": "Is it enough just to wait for the status bit to be cleared? It seems to me it does not necessarily mean that the interrupt processing has finished (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3828682/comment/6b508b73_77822547/)",
+      "revId": "8e679de8735de219def2fd5dccca20bfc16c4681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40785736_664b49c0",
+        "filename": "drivers/acpi/wakeup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2022-08-23T09:43:07Z",
+      "side": 1,
+      "message": "Waiting for status bit to be cleared is just enough. This flag must be cleared before next suspend.",
+      "parentUuid": "ebd2d0d6_a7441082",
       "revId": "8e679de8735de219def2fd5dccca20bfc16c4681",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
