@@ -44,7 +44,10 @@ static const struct drm_gem_object_funcs drm_gem_shmem_funcs = {
 	.vmap = drm_gem_shmem_object_vmap,
 	.vunmap = drm_gem_shmem_object_vunmap,
 	.mmap = drm_gem_shmem_object_mmap,
+<<<<<<< HEAD   (85bf6f CHROMIUM: config: reven: Copy some changes from v5.10)
 	.vm_ops = &drm_gem_shmem_vm_ops,
+=======
+>>>>>>> BRANCH (374bf3 Linux 5.15.61)
 };
 
 static struct drm_gem_shmem_object *
@@ -300,6 +303,7 @@ static int drm_gem_shmem_vmap_locked(struct drm_gem_shmem_object *shmem,
 		ret = dma_buf_vmap(obj->import_attach->dmabuf, map);
 		if (!ret) {
 			if (WARN_ON(map->is_iomem)) {
+				dma_buf_vunmap(obj->import_attach->dmabuf, map);
 				ret = -EIO;
 				goto err_put_pages;
 			}
@@ -353,8 +357,12 @@ err_zero_use:
  * Returns:
  * 0 on success or a negative error code on failure.
  */
+<<<<<<< HEAD   (85bf6f CHROMIUM: config: reven: Copy some changes from v5.10)
 int drm_gem_shmem_vmap(struct drm_gem_shmem_object *shmem,
 		       struct iosys_map *map)
+=======
+int drm_gem_shmem_vmap(struct drm_gem_shmem_object *shmem, struct dma_buf_map *map)
+>>>>>>> BRANCH (374bf3 Linux 5.15.61)
 {
 	int ret;
 
@@ -401,8 +409,12 @@ static void drm_gem_shmem_vunmap_locked(struct drm_gem_shmem_object *shmem,
  * This function hides the differences between dma-buf imported and natively
  * allocated objects.
  */
+<<<<<<< HEAD   (85bf6f CHROMIUM: config: reven: Copy some changes from v5.10)
 void drm_gem_shmem_vunmap(struct drm_gem_shmem_object *shmem,
 			  struct iosys_map *map)
+=======
+void drm_gem_shmem_vunmap(struct drm_gem_shmem_object *shmem, struct dma_buf_map *map)
+>>>>>>> BRANCH (374bf3 Linux 5.15.61)
 {
 	mutex_lock(&shmem->vmap_lock);
 	drm_gem_shmem_vunmap_locked(shmem, map);

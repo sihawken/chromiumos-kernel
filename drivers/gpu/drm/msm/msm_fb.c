@@ -21,10 +21,13 @@ struct msm_framebuffer {
 
 	/* Count of # of attached planes which need dirtyfb: */
 	refcount_t dirtyfb;
+<<<<<<< HEAD   (85bf6f CHROMIUM: config: reven: Copy some changes from v5.10)
 
 	/* Framebuffer per-plane address, if pinned, else zero: */
 	uint64_t iova[DRM_FORMAT_MAX_PLANES];
 	atomic_t prepare_count;
+=======
+>>>>>>> BRANCH (374bf3 Linux 5.15.61)
 };
 #define to_msm_framebuffer(x) container_of(x, struct msm_framebuffer, base)
 
@@ -85,6 +88,9 @@ int msm_framebuffer_prepare(struct drm_framebuffer *fb,
 		refcount_inc(&msm_fb->dirtyfb);
 
 	atomic_inc(&msm_fb->prepare_count);
+
+	if (needs_dirtyfb)
+		refcount_inc(&msm_fb->dirtyfb);
 
 	for (i = 0; i < n; i++) {
 		ret = msm_gem_get_and_pin_iova(fb->obj[i], aspace, &msm_fb->iova[i]);

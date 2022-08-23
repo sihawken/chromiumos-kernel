@@ -455,7 +455,11 @@ static int cros_ec_light_prox_probe(struct platform_device *pdev)
 		return -ENOMEM;
 
 	ret = cros_ec_sensors_core_init(pdev, indio_dev, true,
+<<<<<<< HEAD   (85bf6f CHROMIUM: config: reven: Copy some changes from v5.10)
 					cros_ec_light_capture);
+=======
+					cros_ec_sensors_capture);
+>>>>>>> BRANCH (374bf3 Linux 5.15.61)
 	if (ret)
 		return ret;
 
@@ -528,6 +532,7 @@ static int cros_ec_light_prox_probe(struct platform_device *pdev)
 
 	state->core.read_ec_sensors_data = cros_ec_sensors_read_cmd;
 
+<<<<<<< HEAD   (85bf6f CHROMIUM: config: reven: Copy some changes from v5.10)
 	if (num_channels > CROS_EC_LIGHT_PROX_MIN_CHANNELS) {
 		u8 sensor_num = state->core.param.info.sensor_num;
 
@@ -549,6 +554,10 @@ static int cros_ec_light_prox_probe(struct platform_device *pdev)
 		return cros_ec_sensors_core_register(dev, indio_dev,
 				cros_ec_sensors_push_data);
 	}
+=======
+	return cros_ec_sensors_core_register(dev, indio_dev,
+					     cros_ec_sensors_push_data);
+>>>>>>> BRANCH (374bf3 Linux 5.15.61)
 }
 
 static const struct platform_device_id cros_ec_light_prox_ids[] = {

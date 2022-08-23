@@ -26,7 +26,10 @@
  * @plane_fetch_bw: calculated BW per plane
  * @plane_clk: calculated clk per plane
  * @needs_dirtyfb: whether attached CRTC needs pixel data explicitly flushed
+<<<<<<< HEAD   (85bf6f CHROMIUM: config: reven: Copy some changes from v5.10)
  * @rotation: simplified drm rotation hint
+=======
+>>>>>>> BRANCH (374bf3 Linux 5.15.61)
  */
 struct dpu_plane_state {
 	struct drm_plane_state base;
@@ -41,7 +44,10 @@ struct dpu_plane_state {
 	u64 plane_clk;
 
 	bool needs_dirtyfb;
+<<<<<<< HEAD   (85bf6f CHROMIUM: config: reven: Copy some changes from v5.10)
 	unsigned int rotation;
+=======
+>>>>>>> BRANCH (374bf3 Linux 5.15.61)
 };
 
 /**

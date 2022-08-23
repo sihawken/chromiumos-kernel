@@ -124,7 +124,10 @@ static const struct drm_gem_object_funcs virtio_gpu_shmem_funcs = {
 	.vmap = drm_gem_shmem_object_vmap,
 	.vunmap = drm_gem_shmem_object_vunmap,
 	.mmap = drm_gem_shmem_object_mmap,
+<<<<<<< HEAD   (85bf6f CHROMIUM: config: reven: Copy some changes from v5.10)
 	.vm_ops = &drm_gem_shmem_vm_ops,
+=======
+>>>>>>> BRANCH (374bf3 Linux 5.15.61)
 };
 
 bool virtio_gpu_is_shmem(struct virtio_gpu_object *bo)
@@ -168,9 +171,15 @@ static int virtio_gpu_object_shmem_init(struct virtio_gpu_device *vgdev,
 	 * since virtio_gpu doesn't support dma-buf import from other devices.
 	 */
 	shmem->pages = drm_gem_shmem_get_sg_table(&bo->base);
+<<<<<<< HEAD   (85bf6f CHROMIUM: config: reven: Copy some changes from v5.10)
 	if (!shmem->pages) {
 		drm_gem_shmem_unpin(&bo->base);
 		return -EINVAL;
+=======
+	if (IS_ERR(shmem->pages)) {
+		drm_gem_shmem_unpin(&bo->base);
+		return PTR_ERR(shmem->pages);
+>>>>>>> BRANCH (374bf3 Linux 5.15.61)
 	}
 
 	if (use_dma_api) {

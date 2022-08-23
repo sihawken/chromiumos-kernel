@@ -54,8 +54,12 @@ enum mtk_dpi_out_channel_swap {
 };
 
 enum mtk_dpi_out_color_format {
+<<<<<<< HEAD   (85bf6f CHROMIUM: config: reven: Copy some changes from v5.10)
 	MTK_DPI_COLOR_FORMAT_RGB,
 	MTK_DPI_COLOR_FORMAT_YCBCR_422
+=======
+	MTK_DPI_COLOR_FORMAT_RGB
+>>>>>>> BRANCH (374bf3 Linux 5.15.61)
 };
 
 struct mtk_dpi {
@@ -417,6 +421,7 @@ static void mtk_dpi_config_disable_edge(struct mtk_dpi *dpi)
 static void mtk_dpi_config_color_format(struct mtk_dpi *dpi,
 					enum mtk_dpi_out_color_format format)
 {
+<<<<<<< HEAD   (85bf6f CHROMIUM: config: reven: Copy some changes from v5.10)
 	mtk_dpi_config_channel_swap(dpi, MTK_DPI_OUT_CHANNEL_SWAP_RGB);
 
 	if (format == MTK_DPI_COLOR_FORMAT_YCBCR_422) {
@@ -436,6 +441,13 @@ static void mtk_dpi_config_color_format(struct mtk_dpi *dpi,
 		if (dpi->conf->swap_input_support)
 			mtk_dpi_config_swap_input(dpi, false);
 	}
+=======
+	/* only support RGB888 */
+	mtk_dpi_config_yuv422_enable(dpi, false);
+	mtk_dpi_config_csc_enable(dpi, false);
+	mtk_dpi_config_swap_input(dpi, false);
+	mtk_dpi_config_channel_swap(dpi, MTK_DPI_OUT_CHANNEL_SWAP_RGB);
+>>>>>>> BRANCH (374bf3 Linux 5.15.61)
 }
 
 static void mtk_dpi_dual_edge(struct mtk_dpi *dpi)

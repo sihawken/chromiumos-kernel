@@ -14,7 +14,14 @@
 
 static inline struct mtk_clk_rst_data *to_mtk_clk_rst_data(struct reset_controller_dev *rcdev)
 {
+<<<<<<< HEAD   (85bf6f CHROMIUM: config: reven: Copy some changes from v5.10)
 	return container_of(rcdev, struct mtk_clk_rst_data, rcdev);
+=======
+	struct mtk_reset *data = container_of(rcdev, struct mtk_reset, rcdev);
+	unsigned int reg = data->regofs + ((id / 32) << 4);
+
+	return regmap_write(data->regmap, reg, BIT(id % 32));
+>>>>>>> BRANCH (374bf3 Linux 5.15.61)
 }
 
 static int mtk_reset_update(struct reset_controller_dev *rcdev,
@@ -23,9 +30,13 @@ static int mtk_reset_update(struct reset_controller_dev *rcdev,
 	struct mtk_clk_rst_data *data = to_mtk_clk_rst_data(rcdev);
 	unsigned int val = deassert ? 0 : ~0;
 
+<<<<<<< HEAD   (85bf6f CHROMIUM: config: reven: Copy some changes from v5.10)
 	return regmap_update_bits(data->regmap,
 				  data->desc->rst_bank_ofs[id / RST_NR_PER_BANK],
 				  BIT(id % RST_NR_PER_BANK), val);
+=======
+	return regmap_write(data->regmap, reg, BIT(id % 32));
+>>>>>>> BRANCH (374bf3 Linux 5.15.61)
 }
 
 static int mtk_reset_assert(struct reset_controller_dev *rcdev,
