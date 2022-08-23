@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3c91924_7704782e",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-08-23T22:36:53Z",
+      "side": 1,
+      "message": "Putting half of the logic above this check and the other half below it seems weird, why not just move this block up and drop the kfree entirely here.",
+      "range": {
+        "startLine": 1052,
+        "startChar": 0,
+        "endLine": 1058,
+        "endChar": 2
+      },
+      "revId": "7714116793419cc97b97e837606ea343f268aed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e152a6fb_cf338fba",
+        "filename": "drivers/block/zram/zram_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-08-23T22:36:53Z",
+      "side": 1,
+      "message": "This feels strange, why not just do:\n\n    struct zcomp *comp;\n    #if ZCOMP_MAX_STREAMS \u003d\u003d 2\n    struct zcomp *secondary_comp;\n    #endif\n\nThe name of the algorithm is already stored in zcomp anyway as zcomp-\u003ename. When you do a store to primary or secondary (if it\u0027s already not null just free the zcomp *). Otherwise create a new one and populate it with the name. And out the remaining fields on disksize_store?",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 44
+      },
+      "revId": "7714116793419cc97b97e837606ea343f268aed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
