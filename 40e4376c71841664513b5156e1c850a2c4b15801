@@ -111,6 +111,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5f98652_f603b2f3",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-08-23T15:37:22Z",
+      "side": 1,
+      "message": "Interesting. That function is using the 0x60 address: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.10/arch/x86/kernel/amd_nb.c;l\u003d146\n\nSGTM. This way we don\u0027t use the coreboot SMN INDEX/DATA pair.",
+      "parentUuid": "d55aa4e1_e42bd1f2",
+      "revId": "40e4376c71841664513b5156e1c850a2c4b15801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "140ccd65_f672d8fc",
         "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
         "patchSetId": 1
