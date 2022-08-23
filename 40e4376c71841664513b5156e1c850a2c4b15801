@@ -94,6 +94,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d55aa4e1_e42bd1f2",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1515362
+      },
+      "writtenOn": "2022-08-23T13:49:10Z",
+      "side": 1,
+      "message": "The kernel already has symbols for reading and writing to SMN (arch/x86/kernel/amd_nb.c).  How about use those instead of duplicating?",
+      "revId": "40e4376c71841664513b5156e1c850a2c4b15801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "140ccd65_f672d8fc",
         "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
         "patchSetId": 1
