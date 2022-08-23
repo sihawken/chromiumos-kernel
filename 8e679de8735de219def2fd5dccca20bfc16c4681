@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5796c1d3_952127d4",
+        "filename": "drivers/acpi/acpica/evgpe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-08-23T13:48:47Z",
+      "side": 1,
+      "message": "This clears the status bit, so it\u0027s not like the whole interrupt gets processed before the status bit is set. As you can see methods/handlers are triggered after this bit has been cleared. \nI don\u0027t follow what the exact flow if setting the bit and interrupt arriving is, it just seems more natural to me to synchronize against the end of the whole interrupt routine, in case there are some other dependencies.\nAs I said I don\u0027t understand the GPE events so I just wanted to ask if this is really how it should be synchronized.\nAn example of what exactly happened that let you detect the issue would be welcome in the commit message :) I could see some HPET mentions in the buganizer issue, but I am not sure if it\u0027s only fault is taking a CPU busy or anything more :)",
+      "parentUuid": "94374c88_aba340ca",
+      "revId": "8e679de8735de219def2fd5dccca20bfc16c4681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebd2d0d6_a7441082",
         "filename": "drivers/acpi/wakeup.c",
         "patchSetId": 2
