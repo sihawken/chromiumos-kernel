@@ -16,6 +16,24 @@
       "message": "Just curious - why do these reverts have CHROMIUM tag?",
       "revId": "46435a5ba529eec1514805a0ae927485724dc916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3073b886_0d6060ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-08-23T12:49:33Z",
+      "side": 1,
+      "message": "Because they are CHROMIUM specific patches. The revert does not originate FROMLIST, after all.",
+      "parentUuid": "15ffc35c_c42464d3",
+      "revId": "46435a5ba529eec1514805a0ae927485724dc916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
