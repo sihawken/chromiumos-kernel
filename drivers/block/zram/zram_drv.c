@@ -1117,9 +1117,66 @@ static ssize_t recomp_algorithm_store(struct device *dev,
 					      size_t len)
 {
 	struct zram *zram = dev_to_zram(dev);
+	struct zcomp *comp;
+	char *compressor;
+	size_t sz;
 	int ret;
 
-	ret = __comp_algorithm_store(zram, ZRAM_SECONDARY_ZCOMP, buf);
+	/*
+	 * FIXME
+	 *
+	 * THIS IS FOR EXPERIMENTATION ONLY. THIS COMMIT SHOULD BE REVERTED
+	 * OTHERWISE.
+	 *
+	 */
+	down_write(&zram->init_lock);
+	if (!init_done(zram)) {
+		pr_err("Configure recomp_algorithm after disksize\n");
+		ret = -EINVAL;
+		goto out;
+	}
+
+	if (!IS_ERR_OR_NULL(zram->comps[ZRAM_SECONDARY_ZCOMP])) {
+		pr_err("Secondary comp is already configured\n");
+		ret = -EBUSY;
+		goto out;
+	}
+
+	sz = strlen(buf);
+	if (sz >= CRYPTO_MAX_ALG_NAME) {
+		ret = -E2BIG;
+		goto out;
+	}
+
+	compressor = kstrdup(buf, GFP_KERNEL);
+	if (!compressor) {
+		ret = -ENOMEM;
+		goto out;
+	}
+
+	/* ignore trailing newline */
+	if (sz > 0 && compressor[sz - 1] == '\n')
+		compressor[sz - 1] = 0x00;
+
+	if (!zcomp_available_algorithm(compressor)) {
+		kfree(compressor);
+		ret = -EINVAL;
+		goto out;
+	}
+
+	comp_algorithm_set(zram, ZRAM_SECONDARY_ZCOMP, compressor);
+	comp = zcomp_create(zram->comp_algs[ZRAM_SECONDARY_ZCOMP]);
+	if (IS_ERR(comp)) {
+		pr_err("Cannot initialise %s compressing backend\n",
+		       zram->comp_algs[ZRAM_SECONDARY_ZCOMP]);
+		ret = PTR_ERR(comp);
+		goto out;
+	}
+
+	ret = 0;
+	zram->comps[ZRAM_SECONDARY_ZCOMP] = comp;
+out:
+	up_write(&zram->init_lock);
 	return ret ? ret : len;
 }
 #endif
@@ -1635,6 +1692,16 @@ static int zram_recompress(struct zram *zram,
 	void *src, *dst;
 	int ret;
 
+	/*
+	 * FIXME
+	 *
+	 * THIS IS FOR EXPERIMENTATION ONLY. THIS COMMIT SHOULD BE REVERTED
+	 * OTHERWISE.
+	 *
+	 */
+	if (WARN_ON(IS_ERR_OR_NULL(zram->comps[ZRAM_SECONDARY_ZCOMP])))
+		return -EINVAL;
+
 	handle_prev = zram_get_handle(zram, index);
 	if (!handle_prev)
 		return -EINVAL;
@@ -2047,7 +2114,6 @@ static ssize_t disksize_store(struct device *dev,
 	struct zcomp *comp;
 	struct zram *zram = dev_to_zram(dev);
 	int err;
-	u32 idx;
 
 	disksize = memparse(buf, NULL);
 	if (!disksize)
@@ -2066,17 +2132,22 @@ static ssize_t disksize_store(struct device *dev,
 		goto out_unlock;
 	}
 
-	for (idx = 0; idx < ZRAM_MAX_ZCOMPS; idx++) {
-		comp = zcomp_create(zram->comp_algs[idx]);
-		if (IS_ERR(comp)) {
-			pr_err("Cannot initialise %s compressing backend\n",
-			       zram->comp_algs[idx]);
-			err = PTR_ERR(comp);
-			goto out_free_comps;
-		}
-
-		zram->comps[idx] = comp;
+	/*
+	 * FIXME
+	 *
+	 * THIS IS FOR EXPERIMENTATION ONLY. THIS COMMIT SHOULD BE REVERTED
+	 * OTHERWISE.
+	 *
+	 */
+	comp = zcomp_create(zram->comp_algs[ZRAM_PRIMARY_ZCOMP]);
+	if (IS_ERR(comp)) {
+		pr_err("Cannot initialise %s compressing backend\n",
+		       zram->comp_algs[ZRAM_PRIMARY_ZCOMP]);
+		err = PTR_ERR(comp);
+		goto out_free_comps;
 	}
+
+	zram->comps[ZRAM_PRIMARY_ZCOMP] = comp;
 	zram->disksize = disksize;
 	set_capacity(zram->disk, zram->disksize >> SECTOR_SHIFT);
 
