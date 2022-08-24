@@ -183,6 +183,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6c1d0f0_97916422",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1515362
+      },
+      "writtenOn": "2022-08-24T21:24:05Z",
+      "side": 1,
+      "message": "I guess I would ask first if there is a need for `i2c-designware-platdrv` to be a `subsys_initcall`?  If it can potentially just come in later, that\u0027s the cleanest solution to me.\n\nHowever thinking about your idea the whole reason for this synchronization and node identification is that the driver also works on multi-node systems that you have a need to address SMN on the different nodes.\n\nSkyrim is a single APU.  How about a new helper function that explicitly sets `amd_northbridges` that drivers can call?  That way that stuff gets populated and you can just skip the init that is normally done later on.\n\nYou can call this function from `i2c-designware-platdrv` before your first use then too.",
+      "parentUuid": "e347296c_7c1350e5",
+      "revId": "40e4376c71841664513b5156e1c850a2c4b15801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "140ccd65_f672d8fc",
         "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
         "patchSetId": 1
