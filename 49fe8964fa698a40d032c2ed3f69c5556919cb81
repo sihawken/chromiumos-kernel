@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8fb1b2b_fc4bcd85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-08-24T17:13:26Z",
+      "side": 1,
+      "message": "- patch #2 of a 2-patch series, but patch #1 isn\u0027t one we need (bindings for a diff platform)\n",
+      "revId": "49fe8964fa698a40d032c2ed3f69c5556919cb81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
