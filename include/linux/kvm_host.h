@@ -28,6 +28,7 @@
 #include <linux/refcount.h>
 #include <linux/nospec.h>
 #include <linux/notifier.h>
+#include <linux/delay.h>
 #include <asm/signal.h>
 
 #include <linux/kvm.h>
@@ -1611,5 +1612,25 @@ static inline u64 vcpu_suspend_time_injected(struct kvm_vcpu *vcpu)
 	return 0;
 }
 #endif /* CONFIG_KVM_VIRT_SUSPEND_TIMING */
+
+/*
+ * This function is intended to replace the cpu_relax function in
+ * halt polling. If TPAUSE instruction is supported, use TPAUSE
+ * instead fo PAUSE to get better power saving and performance.
+ * Selecting 1 us is a compromise between scheduling latency and
+ * power saving.
+ */
+static inline void kvm_cpu_poll_pause(u64 timeout_ns)
+{
+#define NS_1000		1000
+#ifdef CONFIG_X86
+	if (static_cpu_has(X86_FEATURE_WAITPKG) && timeout_ns > NS_1000)
+		udelay(1);
+	else
+		cpu_relax();
+#else
+	cpu_relax();
+#endif
+}
 
 #endif
