@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ba92f38_54a84e07",
+        "filename": "drivers/acpi/acpica/evgpe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2022-08-24T09:16:46Z",
+      "side": 1,
+      "message": "Ok, I got your point. I moved the \"notifier\" to the place where the specific GPE interrupt is finished. It makes the synchronization mechanism more clear.",
+      "parentUuid": "5796c1d3_952127d4",
+      "revId": "8e679de8735de219def2fd5dccca20bfc16c4681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebd2d0d6_a7441082",
         "filename": "drivers/acpi/wakeup.c",
         "patchSetId": 2
