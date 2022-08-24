@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f89b4c57_4f944b30",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-08-24T02:38:38Z",
+      "side": 1,
+      "message": "Well, it\u0027s generally a good practice to do all the heavy lifting, like kmalloc(GFP_KERNEL), outside of any locks. Core kernel devs get grumpy even when they see kfree() being called under locks.",
+      "parentUuid": "a3c91924_7704782e",
+      "range": {
+        "startLine": 1052,
+        "startChar": 0,
+        "endLine": 1058,
+        "endChar": 2
+      },
+      "revId": "7714116793419cc97b97e837606ea343f268aed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e152a6fb_cf338fba",
         "filename": "drivers/block/zram/zram_drv.h",
         "patchSetId": 2
