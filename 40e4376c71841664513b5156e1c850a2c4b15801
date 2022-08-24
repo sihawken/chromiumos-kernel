@@ -165,6 +165,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e347296c_7c1350e5",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-08-24T21:06:06Z",
+      "side": 1,
+      "message": "There is one issue though with using arch/x86/kernel/amd_nb.c implementation. This module has an assumption that it is running after PCI enumeration is [completed](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.10/arch/x86/kernel/amd_nb.c;l\u003d540). i2c-designware-platdrv registration is a [subsys_initcall](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.10/drivers/i2c/busses/i2c-designware-platdrv.c;l\u003d502) and has no synchronization with PCI enumeration. I don\u0027t think we can modify this since this won\u0027t be accepted upstream. As a result `__amd_smn_rw` returns error when is called too early since number of `nb`s is not initialized.\n\nDo you have any elegant solution how to fix this?\n\nOne think which came to my mind is to modify `__amd_smn_rw()` so that caller may optionally provide pointer to `pci_dev` struct of root dev and if it is not NULL, `__amd_smn_rw()` will bypass verification of `node` and gathering of `nb-\u003eroot` device. We will still make use of synchronization of accesses to SMN from different threads. Don\u0027t have anything better in my mind right now..",
+      "parentUuid": "807bacdf_4b824719",
+      "revId": "40e4376c71841664513b5156e1c850a2c4b15801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "140ccd65_f672d8fc",
         "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
         "patchSetId": 1
