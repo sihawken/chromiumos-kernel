@@ -16,6 +16,24 @@
       "message": "Why remove it?",
       "revId": "453b227ace154c80075f0aa6484c93f4d5741857",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75097cfa_0b299d03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1537647
+      },
+      "writtenOn": "2022-08-24T02:59:13Z",
+      "side": 1,
+      "message": "We don\u0027t really need to remove it. The same interface has been implemented in sysfs which does not have the debugfs dependency so it\u0027s probably easier just to use that one and don\u0027t need the debugfs version of it. I think it\u0027s fine to keep it as well. WDYT?",
+      "parentUuid": "cbaaddbd_32906b9d",
+      "revId": "453b227ace154c80075f0aa6484c93f4d5741857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
