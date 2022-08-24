@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7d013257_2c2ef598",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1468813
+      },
+      "writtenOn": "2022-08-24T02:46:03Z",
+      "side": 1,
+      "message": "Hi Prashant,\nPartner bug was not created for the issue. We see logs relevant to disabling LPM which cause error. They should get resolved once this CL is applied.\nHave updated the BUG",
+      "parentUuid": "3a7f7676_11ad7665",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 8
+      },
+      "revId": "d48cc14ef7ae036ad69d1900c770ceeafd546937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "adc1fec0_75f80485",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
