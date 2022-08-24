@@ -16,6 +16,24 @@
       "message": "Can we cherry pick this into 5.4 and 5.15 too?",
       "revId": "abc3a8dc4b42c291f77743d52ec4ddb311619864",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a46175d1_8765dfdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-08-24T13:20:03Z",
+      "side": 1,
+      "message": "That was the plan. This fix is not critical to us, we don\u0027t do dynamic zram reconfiguration, but still would be nice to have.",
+      "parentUuid": "38c7ba4d_c6f2f9b3",
+      "revId": "abc3a8dc4b42c291f77743d52ec4ddb311619864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
