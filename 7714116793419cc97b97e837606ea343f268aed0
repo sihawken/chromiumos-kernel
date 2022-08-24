@@ -45,6 +45,30 @@
       },
       "revId": "7714116793419cc97b97e837606ea343f268aed0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86cf32de_279c5909",
+        "filename": "drivers/block/zram/zram_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-08-24T02:36:21Z",
+      "side": 1,
+      "message": "We need to store compressor names in zram first. Because \"echo LZO \u003e /sys/block/zram0/comp_algorithms\" happens BEFORE we have zcomp allocated. We create zcomp only when user-space writes to disksize. IOW zcomp creation is deferred.\n\nI will just do multi-zcomps in v2 of the series, instead of multi-streams.",
+      "parentUuid": "e152a6fb_cf338fba",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 44
+      },
+      "revId": "7714116793419cc97b97e837606ea343f268aed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
