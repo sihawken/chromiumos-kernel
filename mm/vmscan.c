@@ -1094,6 +1094,10 @@ static pageout_t pageout(struct page *page, struct address_space *mapping)
 			ClearPageReclaim(page);
 			return PAGE_ACTIVATE;
 		}
+		if (res == AOP_WRITEPAGE_CLEAN) {
+			ClearPageReclaim(page);
+			return PAGE_CLEAN;
+		}
 
 		if (!PageWriteback(page)) {
 			/* synchronous write or broken a_ops? */

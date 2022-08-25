@@ -449,6 +449,13 @@ config THP_SWAP
 
 	  For selection by architectures with reasonable THP sizes.
 
+config ZEROSWAP
+	bool "Drop zeropages ahead of swap (EXPERIMENTAL)"
+	depends on FRONTSWAP
+	help
+	  A small frontswap implementation that allows zero pages to be
+          dropped rather than landing in swap.
+
 #
 # UP and nommu archs use km based percpu allocator
 #
