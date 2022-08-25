@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a44f5c14_78226b7f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-08-25T09:06:50Z",
+      "side": 1,
+      "message": "this is expected since eDP won\u0027t be hotplugged.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "e26d96a1674ac4ed9409cc9e1a06393628381de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff593464_0cafae7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-08-25T09:06:50Z",
+      "side": 1,
+      "message": "this sounds like an unexpected panel behavior that panel should fix it.",
+      "range": {
+        "startLine": 12,
+        "startChar": 45,
+        "endLine": 13,
+        "endChar": 34
+      },
+      "revId": "e26d96a1674ac4ed9409cc9e1a06393628381de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e1f85cb1_63edaa6b",
