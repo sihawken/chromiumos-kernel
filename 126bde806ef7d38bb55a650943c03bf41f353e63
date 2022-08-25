@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68a3096d_554abd93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2022-08-25T18:23:45Z",
+      "side": 1,
+      "message": "+Ying for BT realtek bringup reviewer",
+      "revId": "126bde806ef7d38bb55a650943c03bf41f353e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41d058ce_879077e5",
