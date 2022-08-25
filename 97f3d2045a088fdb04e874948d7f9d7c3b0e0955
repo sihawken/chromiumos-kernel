@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a9850af_2236ab71",
+        "filename": "drivers/acpi/acpica/aclocal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-08-25T11:17:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ee2d155_427df56f",
+      "revId": "97f3d2045a088fdb04e874948d7f9d7c3b0e0955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "996ef8d8_6834a86c",
@@ -101,6 +119,24 @@
       "writtenOn": "2022-08-12T18:15:25Z",
       "side": 1,
       "message": "In case of error the waitqueue will not be initialized.\nShould this be an hard error condition?",
+      "revId": "97f3d2045a088fdb04e874948d7f9d7c3b0e0955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f37c318c_de30038e",
+        "filename": "drivers/acpi/acpica/evxfgpe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-08-25T11:17:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "996ef8d8_6834a86c",
       "revId": "97f3d2045a088fdb04e874948d7f9d7c3b0e0955",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -136,6 +172,24 @@
       "side": 1,
       "message": "I move this \"init_waitqueue_head\" to parent function to make sure the init will be called only once.",
       "parentUuid": "4d1847ee_06b695f0",
+      "revId": "97f3d2045a088fdb04e874948d7f9d7c3b0e0955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c15b152_42b23369",
+        "filename": "drivers/acpi/acpica/evxfgpe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-08-25T11:17:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c0e6068_db17ab42",
       "revId": "97f3d2045a088fdb04e874948d7f9d7c3b0e0955",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +243,24 @@
       "side": 1,
       "message": "We can only notify in logs that timeout occurs. If timeout occur then must be something wrong\n@Lukasz we can sleep as the \"acpi_os_acquire_lock\" is released in previous line",
       "parentUuid": "938df58e_a3029779",
+      "revId": "97f3d2045a088fdb04e874948d7f9d7c3b0e0955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba19680f_9e3a935a",
+        "filename": "drivers/acpi/acpica/evxfgpe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-08-25T11:17:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ad8e4a9_545dcee0",
       "revId": "97f3d2045a088fdb04e874948d7f9d7c3b0e0955",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

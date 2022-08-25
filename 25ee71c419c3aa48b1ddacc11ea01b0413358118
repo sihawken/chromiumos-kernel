@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dad144cd_e0dba818",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-08-25T11:17:30Z",
+      "side": 1,
+      "message": "Closing my comments as the code was fixed or comment is no longer relevant.\nThough I would like to review it once again from my side.",
+      "revId": "25ee71c419c3aa48b1ddacc11ea01b0413358118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
