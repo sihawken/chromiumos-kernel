@@ -2573,8 +2573,38 @@ err_free_buf:
 	return err;
 }
 
+/* 20220825 export symbol for WLAN PCIe debugging */
+static int btusb_mtk_reg_write(struct btusb_data *data, u32 reg, u32 val)
+{
+	struct hci_dev *hdev = data->hdev;
+	int pipe, err, size = sizeof(u32);
+	void *buf;
+
+	buf = kzalloc(size, GFP_KERNEL);
+	if (!buf)
+		return -ENOMEM;
+
+	put_unaligned_le32(val, buf);
+
+	bt_dev_info(hdev, "btusb_mtk_reg_write reg=%x, value=0x%08x", reg, buf);
+	pipe = usb_sndctrlpipe(data->udev, 0);
+	err = usb_control_msg(data->udev, pipe, 0x66,
+			      0x40,
+			      reg >> 16, reg & 0xffff,
+			      buf, size, USB_CTRL_SET_TIMEOUT);
+	if (err < 0)
+		goto err_free_buf;
+
+err_free_buf:
+	kfree(buf);
+
+	return err;
+}
+EXPORT_SYMBOL(btusb_mtk_reg_write);
+
 static int btusb_mtk_reg_read(struct btusb_data *data, u32 reg, u32 *val)
 {
+	struct hci_dev *hdev = data->hdev;
 	int pipe, err, size = sizeof(u32);
 	void *buf;
 
@@ -2592,11 +2622,13 @@ static int btusb_mtk_reg_read(struct btusb_data *data, u32 reg, u32 *val)
 
 	*val = get_unaligned_le32(buf);
 
+	bt_dev_info(hdev, "btusb_mtk_reg_read reg=%x, value=0x%08x", reg, *val);
 err_free_buf:
 	kfree(buf);
 
 	return err;
 }
+EXPORT_SYMBOL(btusb_mtk_reg_read);
 
 static int btusb_mtk_id_get(struct btusb_data *data, u32 reg, u32 *id)
 {
