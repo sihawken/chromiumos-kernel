@@ -16,6 +16,24 @@
       "message": "Hi Chris, please verify the change and then v+1, cq+2",
       "revId": "1b6368f7d979c4ec205fca6905b94c44287d488d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba76243_22c07576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-25T01:19:30Z",
+      "side": 1,
+      "message": "Compal(ODM) will help to verify if it can work with PID/VID 0489/e0c8. I\u0027ll give v+1 / cq +2 once this patch can work fine.",
+      "parentUuid": "4e0c0be3_570e1177",
+      "revId": "1b6368f7d979c4ec205fca6905b94c44287d488d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
