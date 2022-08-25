@@ -276,6 +276,8 @@ int __frontswap_store(struct page *page)
 		ret = ops->store(type, offset, page);
 		if (!ret) /* successful store */
 			break;
+		if (ret == AOP_WRITEPAGE_CLEAN)
+			return ret;
 	}
 	if (ret == 0) {
 		__frontswap_set(sis, offset);
@@ -283,6 +285,7 @@ int __frontswap_store(struct page *page)
 	} else {
 		inc_frontswap_failed_stores();
 	}
+
 	if (frontswap_writethrough_enabled)
 		/* report failure so swap also writes to swap device */
 		ret = -1;

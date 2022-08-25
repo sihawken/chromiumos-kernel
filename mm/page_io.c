@@ -194,10 +194,13 @@ int swap_writepage(struct page *page, struct writeback_control *wbc)
 		unlock_page(page);
 		goto out;
 	}
-	if (frontswap_store(page) == 0) {
+	ret = frontswap_store(page);
+	if (ret == 0) {
 		set_page_writeback(page);
 		unlock_page(page);
 		end_page_writeback(page);
+		goto out;
+	} else if (ret == AOP_WRITEPAGE_CLEAN) {
 		goto out;
 	}
 	ret = __swap_writepage(page, wbc, end_swap_bio_write);
