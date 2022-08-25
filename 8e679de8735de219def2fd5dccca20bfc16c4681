@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bd358f4_cc086246",
+        "filename": "drivers/acpi/acpica/evgpe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-08-25T12:41:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9ba92f38_54a84e07",
+      "revId": "8e679de8735de219def2fd5dccca20bfc16c4681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebd2d0d6_a7441082",
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "Waiting for status bit to be cleared is just enough. This flag must be cleared before next suspend.",
       "parentUuid": "ebd2d0d6_a7441082",
+      "revId": "8e679de8735de219def2fd5dccca20bfc16c4681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a77e9964_9c7f202f",
+        "filename": "drivers/acpi/wakeup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-08-25T12:41:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "40785736_664b49c0",
       "revId": "8e679de8735de219def2fd5dccca20bfc16c4681",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
