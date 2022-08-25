@@ -592,6 +592,13 @@ choice
 	  The selection made here can be overridden by using the kernel
 	  command line 'zswap.compressor=' option.
 
+config ZEROSWAP
+	bool "Drop zeropages ahead of swap (EXPERIMENTAL)"
+	depends on FRONTSWAP
+	help
+	  A small frontswap implementation that allows zero pages to be
+          dropped rather than landing in swap.
+
 config ZSWAP_COMPRESSOR_DEFAULT_DEFLATE
 	bool "Deflate"
 	select CRYPTO_DEFLATE

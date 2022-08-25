@@ -274,13 +274,13 @@ int __frontswap_store(struct page *page)
 	/* Try to store in each implementation, until one succeeds. */
 	for_each_frontswap_ops(ops) {
 		ret = ops->store(type, offset, page);
-		if (!ret) /* successful store */
+		if (!ret || ret == AOP_WRITEPAGE_ACTIVATE) /* successful store */
 			break;
 	}
 	if (ret == 0) {
 		__frontswap_set(sis, offset);
 		inc_frontswap_succ_stores();
-	} else {
+	} else if (ret != AOP_WRITEPAGE_ACTIVATE) {
 		inc_frontswap_failed_stores();
 	}
 	if (frontswap_writethrough_enabled)
