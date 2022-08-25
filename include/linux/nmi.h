@@ -124,11 +124,15 @@ int watchdog_nmi_probe(void);
 int watchdog_nmi_enable(unsigned int cpu);
 void watchdog_nmi_disable(unsigned int cpu);
 
+<<<<<<< HEAD   (4cbea3 FROMLIST: Bluetooth: hci_event: Fix checking conn for le_con)
 #ifdef CONFIG_HARDLOCKUP_DETECTOR_BUDDY_CPU
 extern void buddy_cpu_touch_watchdog(void);
 #else
 static inline void buddy_cpu_touch_watchdog(void) {}
 #endif
+=======
+void lockup_detector_reconfigure(void);
+>>>>>>> BRANCH (635460 Linux 4.19.256)
 
 /**
  * touch_nmi_watchdog - restart NMI watchdog timeout.
