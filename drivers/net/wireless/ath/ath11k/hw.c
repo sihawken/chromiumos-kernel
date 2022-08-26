@@ -2168,3 +2168,13 @@ const struct cfg80211_sar_capa ath11k_hw_sar_capa_wcn6855 = {
 	.num_freq_ranges = (ARRAY_SIZE(ath11k_hw_sar_freq_ranges_wcn6855)),
 	.freq_ranges = ath11k_hw_sar_freq_ranges_wcn6855,
 };
+
+const struct ath11k_hw_sram_dump sram_dump_qca6390 = {
+	.start = 0x01400000,
+	.end = 0x0171ffff,
+};
+
+const struct ath11k_hw_sram_dump sram_dump_wcn6855 = {
+	.start = 0x01400000,
+	.end = 0x0177ffff,
+};
