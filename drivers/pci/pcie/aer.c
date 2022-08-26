@@ -1088,6 +1088,8 @@ int aer_get_device_error_info(struct pci_dev *dev, struct aer_err_info *info)
 }
 
 extern void mtk_pcie_dump_debug_info(struct pci_dev *dev);
+void (*btusb_mtk_dump_cr_pcie_ptr)(void) = NULL;
+EXPORT_SYMBOL(btusb_mtk_dump_cr_pcie_ptr);
 static inline void aer_process_err_devices(struct aer_err_info *e_info)
 {
 	int i;
@@ -1096,6 +1098,8 @@ static inline void aer_process_err_devices(struct aer_err_info *e_info)
 	for (i = 0; i < e_info->error_dev_num && e_info->dev[i]; i++) {
 		if (aer_get_device_error_info(e_info->dev[i], e_info)) {
 			mtk_pcie_dump_debug_info(e_info->dev[i]);
+			if (btusb_mtk_dump_cr_pcie_ptr != NULL)
+			    btusb_mtk_dump_cr_pcie_ptr();
 			aer_print_error(e_info->dev[i], e_info);
 		}
 	}
