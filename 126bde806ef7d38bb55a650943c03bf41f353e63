@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c40a4e00_80453edc",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2022-08-26T01:42:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7bc891b8_266d7924",
+      "range": {
+        "startLine": 178,
+        "startChar": 23,
+        "endLine": 178,
+        "endChar": 28
+      },
+      "revId": "126bde806ef7d38bb55a650943c03bf41f353e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d82b4a9_fc574992",
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "Patch is correct, it is the same with linux upstream torvalds, https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/bluetooth/btrtl.c?id\u003d8b1d66b50437b65ef109f32270bd936ca5437a83#n317",
       "parentUuid": "9d82b4a9_fc574992",
+      "range": {
+        "startLine": 291,
+        "startChar": 16,
+        "endLine": 291,
+        "endChar": 21
+      },
+      "revId": "126bde806ef7d38bb55a650943c03bf41f353e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ca7f1e3_324bc8f2",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2022-08-26T01:42:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fd6122cf_c97372d7",
       "range": {
         "startLine": 291,
         "startChar": 16,
