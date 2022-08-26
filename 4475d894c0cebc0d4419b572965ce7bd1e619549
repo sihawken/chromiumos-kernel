@@ -16,6 +16,24 @@
       "message": "Hmm, pci_pm_op_call() is removed in CL:3789803, so from CL:3789803 until this CL it won\u0027t compile?",
       "revId": "4475d894c0cebc0d4419b572965ce7bd1e619549",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b77ed82_4eace8ab",
+        "filename": "drivers/base/power/sysfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1454267
+      },
+      "writtenOn": "2022-08-26T14:53:12Z",
+      "side": 0,
+      "message": "Yes, had that in mind to fix but forget to patch up eventually. CL:3789803 and  CL:3789806 have to be merged.",
+      "parentUuid": "51d6edf4_4c8b227b",
+      "revId": "4475d894c0cebc0d4419b572965ce7bd1e619549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
