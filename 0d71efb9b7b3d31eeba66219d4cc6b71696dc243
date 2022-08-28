@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1256d262_693765ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516044
+      },
+      "writtenOn": "2022-08-28T23:11:43Z",
+      "side": 1,
+      "message": "very interesting idea, thx for sharing!",
+      "revId": "0d71efb9b7b3d31eeba66219d4cc6b71696dc243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916c29c4_f4c9399a",
+        "filename": "mm/frontswap.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1516044
+      },
+      "writtenOn": "2022-08-28T23:11:43Z",
+      "side": 1,
+      "message": "for ChromeOS, what do you envision as the backing swap for this strategy? ZRAM? Or just bypass ZRAM and do writeback?",
+      "range": {
+        "startLine": 279,
+        "startChar": 2,
+        "endLine": 279,
+        "endChar": 13
+      },
+      "revId": "0d71efb9b7b3d31eeba66219d4cc6b71696dc243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17c5dd3b_df4355f7",
+        "filename": "mm/zeroswap.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1516044
+      },
+      "writtenOn": "2022-08-28T23:11:43Z",
+      "side": 1,
+      "message": "it would be really cool if there\u0027s a way to avoid this comparison loop, and somehow get the knowledge of \"whether the page is zeroes\" as a cheap byproduct of some other computation.\n\nEspecially true if this version is used with ZRAM as the backing store (as ZRAM will perform the same-page check one more time for pages that reach there).  Maybe this need to be combined with a method to disable same-page functionality in ZRAM.",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 2
+      },
+      "revId": "0d71efb9b7b3d31eeba66219d4cc6b71696dc243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
