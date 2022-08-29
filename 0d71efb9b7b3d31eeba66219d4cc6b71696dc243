@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b347fb0_1e66b41c",
+        "filename": "mm/frontswap.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-08-29T17:43:02Z",
+      "side": 1,
+      "message": "This would sit in from of zram, and rather than sending zero pages to zram it would just drop them and let them be on-demand faulted again.",
+      "parentUuid": "916c29c4_f4c9399a",
+      "range": {
+        "startLine": 279,
+        "startChar": 2,
+        "endLine": 279,
+        "endChar": 13
+      },
+      "revId": "0d71efb9b7b3d31eeba66219d4cc6b71696dc243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17c5dd3b_df4355f7",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-28T23:11:43Z",
       "side": 1,
       "message": "it would be really cool if there\u0027s a way to avoid this comparison loop, and somehow get the knowledge of \"whether the page is zeroes\" as a cheap byproduct of some other computation.\n\nEspecially true if this version is used with ZRAM as the backing store (as ZRAM will perform the same-page check one more time for pages that reach there).  Maybe this need to be combined with a method to disable same-page functionality in ZRAM.",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 2
+      },
+      "revId": "0d71efb9b7b3d31eeba66219d4cc6b71696dc243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00b2b812_cdf89fab",
+        "filename": "mm/zeroswap.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-08-29T17:43:02Z",
+      "side": 1,
+      "message": "Unfortunately there really isn\u0027t an easy way to determine that, we\u0027re forced to scan the entire page if it\u0027s dirty.",
+      "parentUuid": "17c5dd3b_df4355f7",
       "range": {
         "startLine": 24,
         "startChar": 1,
