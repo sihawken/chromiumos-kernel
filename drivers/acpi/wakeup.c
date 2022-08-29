@@ -72,6 +72,9 @@ void acpi_disable_wakeup_devices(u8 sleep_state)
 			 || dev->wakeup.prepare_count))
 			continue;
 
+		acpi_wait_for_gpe_status_flag(dev->wakeup.gpe_device,
+					      dev->wakeup.gpe_number);
+
 		acpi_set_gpe_wake_mask(dev->wakeup.gpe_device, dev->wakeup.gpe_number,
 				ACPI_GPE_DISABLE);
 
