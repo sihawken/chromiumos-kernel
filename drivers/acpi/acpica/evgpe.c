@@ -355,6 +355,7 @@ u32 acpi_ev_gpe_detect(struct acpi_gpe_xrupt_info *gpe_xrupt_list)
 	acpi_cpu_flags flags;
 	u32 i;
 	u32 j;
+	u8 gpe_can_wake;
 
 	ACPI_FUNCTION_NAME(ev_gpe_detect);
 
@@ -408,6 +409,8 @@ u32 acpi_ev_gpe_detect(struct acpi_gpe_xrupt_info *gpe_xrupt_list)
 				continue;
 			}
 
+			gpe_can_wake = 0;
+
 			/* Now look at the individual GPEs in this byte register */
 
 			for (j = 0; j < ACPI_GPE_REGISTER_WIDTH; j++) {
@@ -420,6 +423,7 @@ u32 acpi_ev_gpe_detect(struct acpi_gpe_xrupt_info *gpe_xrupt_list)
 						ACPI_GPE_REGISTER_WIDTH) + j];
 				gpe_number =
 				    j + gpe_register_info->base_gpe_number;
+				gpe_can_wake |= gpe_event_info->flags & ACPI_GPE_CAN_WAKE;
 				acpi_os_release_lock(acpi_gbl_gpe_lock, flags);
 				int_status |=
 				    acpi_ev_detect_gpe(gpe_device,
@@ -427,6 +431,10 @@ u32 acpi_ev_gpe_detect(struct acpi_gpe_xrupt_info *gpe_xrupt_list)
 						       gpe_number);
 				flags = acpi_os_acquire_lock(acpi_gbl_gpe_lock);
 			}
+
+			/* Notify the wakeup GPE event has been processed */
+			if (gpe_register_info->enable_for_wake && gpe_can_wake)
+				wake_up(&gpe_register_info->wake_mask_wq);
 		}
 
 		gpe_block = gpe_block->next;
