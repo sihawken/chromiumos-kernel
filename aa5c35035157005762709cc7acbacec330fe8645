@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35eb9e63_03f566e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-08-30T15:58:37Z",
+      "side": 1,
+      "message": "You might consider squashing in the \"fix broken build\" patch into this once to preserve bisect, if not that, at least reorder it on top of this",
+      "revId": "aa5c35035157005762709cc7acbacec330fe8645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
