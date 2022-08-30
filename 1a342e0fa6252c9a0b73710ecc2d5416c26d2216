@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "291253dc_ceb599b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 139
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453317
+      },
+      "writtenOn": "2022-08-30T06:44:44Z",
+      "side": 1,
+      "message": "EC migration for camsys #139",
+      "revId": "1a342e0fa6252c9a0b73710ecc2d5416c26d2216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
