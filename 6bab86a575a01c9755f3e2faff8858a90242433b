@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "120b1465_d7b31824",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2022-08-30T11:56:01Z",
+      "side": 1,
+      "message": "tab, same as below.",
+      "range": {
+        "startLine": 950,
+        "startChar": 0,
+        "endLine": 950,
+        "endChar": 40
+      },
+      "revId": "6bab86a575a01c9755f3e2faff8858a90242433b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
