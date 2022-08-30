@@ -16,6 +16,24 @@
       "message": "I love that it has the same Change-Id as the 4.4 patch. ;-)",
       "revId": "4de871a9401373baa27a318b7603d8b1b151be41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc8a5850_73998b5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-08-30T20:27:43Z",
+      "side": 1,
+      "message": "what a convenient hash collision ;)",
+      "parentUuid": "4f941f9c_f1a1ab6d",
+      "revId": "4de871a9401373baa27a318b7603d8b1b151be41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
