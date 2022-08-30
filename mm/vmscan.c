@@ -29,6 +29,7 @@
 #include <linux/buffer_head.h>	/* for try_to_release_page(),
 					buffer_heads_over_limit */
 #include <linux/mm_inline.h>
+#include <linux/mmu_notifier.h>
 #include <linux/backing-dev.h>
 #include <linux/rmap.h>
 #include <linux/topology.h>
@@ -1021,6 +1022,30 @@ static void handle_write_error(struct address_space *mapping,
 	unlock_page(page);
 }
 
+
+static bool unmap_one_anon_clean(struct page *page, struct vm_area_struct *vma,
+			unsigned long address, void *arg)
+{
+	struct mm_struct *const mm = vma->vm_mm;
+	pte_t *pte;
+	spinlock_t *ptl;
+	swp_entry_t entry;
+	pte = get_locked_pte(mm, address, &ptl);
+	if (!pte)
+		goto out;
+	/* All of our PTEs will have been swapped out with swap ptes */
+	BUG_ON(!is_swap_pte(*pte));
+	entry = pte_to_swp_entry(*pte);
+	flush_cache_page(vma, address, pte_pfn(*pte));
+	ptep_clear_flush_notify(vma, address, pte);
+	update_mmu_tlb(vma, address, pte);
+	page_remove_rmap(page, false);
+	pte_unmap_unlock(pte, ptl);
+	swap_free(entry);
+out:
+	return true;
+}
+
 /* possible outcome of pageout() */
 typedef enum {
 	/* failed to write page out, page is locked */
@@ -1095,7 +1120,12 @@ static pageout_t pageout(struct page *page, struct address_space *mapping)
 			return PAGE_ACTIVATE;
 		}
 		if (res == AOP_WRITEPAGE_CLEAN) {
+			struct rmap_walk_control rwc = {
+				.rmap_one = unmap_one_anon_clean,
+				.anon_lock = page_lock_anon_vma_read,
+			};
 			ClearPageReclaim(page);
+			rmap_walk(page, &rwc);
 			return PAGE_CLEAN;
 		}
 
@@ -1110,6 +1140,7 @@ static pageout_t pageout(struct page *page, struct address_space *mapping)
 
 	return PAGE_CLEAN;
 }
+
 
 /*
  * Same as remove_mapping, but if the page is removed from the mapping, it
