@@ -113,9 +113,13 @@ static int mtk_ccifreq_set_voltage(struct mtk_ccifreq_drv *drv, int new_voltage)
 		pre_voltage = voltage;
 		pre_vsram = vsram;
 
-		if (--retry_max < 0) {
+		if (--retry_max < 0 || voltage > vsram) {
 			dev_err(dev,
 				"over loop count, failed to set voltage\n");
+			dev_err(dev,
+				"### [%s] cci: new(%d, %d), cur(%d, %d), %u\n",
+				__func__, pre_voltage, new_vsram, voltage, vsram, retry_max);
+			BUG_ON(1);
 			return -EINVAL;
 		}
 	} while (voltage != new_voltage || vsram != new_vsram);

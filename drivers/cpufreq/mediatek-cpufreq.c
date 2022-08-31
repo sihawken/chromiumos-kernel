@@ -149,9 +149,13 @@ static int mtk_cpufreq_voltage_tracking(struct mtk_cpu_dvfs_info *info,
 		pre_vproc = vproc;
 		pre_vsram = vsram;
 
-		if (--retry < 0) {
+		if (--retry < 0 || vproc > vsram) {
 			dev_err(info->cpu_dev,
 				"over loop count, failed to set voltage\n");
+			dev_err(info->cpu_dev,
+				"### [%s] cpufreq%d: new(%d, %d), cur(%d, %d), retry:%u\n",
+				__func__, info->opp_cpu, new_vproc, new_vsram, vproc, vsram, retry);
+			BUG_ON(1);
 			return -EINVAL;
 		}
 	} while (vproc != new_vproc || vsram != new_vsram);
