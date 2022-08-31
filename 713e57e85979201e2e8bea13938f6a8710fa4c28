@@ -1,0 +1,262 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee39c3e7_8e077ec4",
+        "filename": "drivers/bluetooth/btmtk.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-31T12:17:25Z",
+      "side": 1,
+      "message": "align ( above",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 3
+      },
+      "revId": "713e57e85979201e2e8bea13938f6a8710fa4c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c75ca83e_806d4abc",
+        "filename": "drivers/bluetooth/btmtk.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-31T12:17:25Z",
+      "side": 1,
+      "message": "Is it be better to add one more state and use set_bit for initial state rather than just give a 0?",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 28
+      },
+      "revId": "713e57e85979201e2e8bea13938f6a8710fa4c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c552f311_5c64bdec",
+        "filename": "drivers/bluetooth/btmtk.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-31T12:17:25Z",
+      "side": 1,
+      "message": "need a space before string, so does #157",
+      "range": {
+        "startLine": 132,
+        "startChar": 19,
+        "endLine": 132,
+        "endChar": 20
+      },
+      "revId": "713e57e85979201e2e8bea13938f6a8710fa4c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35aa3dd1_eafc285e",
+        "filename": "drivers/bluetooth/btmtk.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-31T12:17:25Z",
+      "side": 1,
+      "message": "add a space before \u003d",
+      "range": {
+        "startLine": 159,
+        "startChar": 24,
+        "endLine": 159,
+        "endChar": 26
+      },
+      "revId": "713e57e85979201e2e8bea13938f6a8710fa4c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1864cf2a_ae018edf",
+        "filename": "drivers/bluetooth/btmtk.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-31T12:17:25Z",
+      "side": 1,
+      "message": "Could we set a label here rather than use so many \"return hci_recv_diag(hdev, skb);\" (line#121,128,146,167) here?",
+      "revId": "713e57e85979201e2e8bea13938f6a8710fa4c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c445ffd6_3c99cef2",
+        "filename": "drivers/bluetooth/btmtk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-31T12:17:25Z",
+      "side": 1,
+      "message": "align above (",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 3
+      },
+      "revId": "713e57e85979201e2e8bea13938f6a8710fa4c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26d2e640_05d4680c",
+        "filename": "drivers/bluetooth/btmtk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-31T12:17:25Z",
+      "side": 1,
+      "message": "align above (",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 3
+      },
+      "revId": "713e57e85979201e2e8bea13938f6a8710fa4c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99bfe0a9_63bcc22b",
+        "filename": "drivers/bluetooth/btmtk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-31T12:17:25Z",
+      "side": 1,
+      "message": "align above (",
+      "range": {
+        "startLine": 180,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 3
+      },
+      "revId": "713e57e85979201e2e8bea13938f6a8710fa4c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a0e744e_0e6b1c67",
+        "filename": "drivers/bluetooth/btmtk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-31T12:17:25Z",
+      "side": 1,
+      "message": "align above (",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 186,
+        "endChar": 3
+      },
+      "revId": "713e57e85979201e2e8bea13938f6a8710fa4c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f692ee0d_4ac9dc40",
+        "filename": "drivers/bluetooth/btmtksdio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-31T12:17:25Z",
+      "side": 1,
+      "message": "this should also align  ( above",
+      "range": {
+        "startLine": 1158,
+        "startChar": 5,
+        "endLine": 1158,
+        "endChar": 6
+      },
+      "revId": "713e57e85979201e2e8bea13938f6a8710fa4c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5450a4f6_e8e1096e",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2731,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-31T12:17:25Z",
+      "side": 1,
+      "message": "add a space here before fw_version",
+      "revId": "713e57e85979201e2e8bea13938f6a8710fa4c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c72ac89_c815704b",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2895,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-31T12:17:25Z",
+      "side": 1,
+      "message": "add a spce before skb",
+      "revId": "713e57e85979201e2e8bea13938f6a8710fa4c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
