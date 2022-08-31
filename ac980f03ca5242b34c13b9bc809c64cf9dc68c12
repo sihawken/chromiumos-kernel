@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac63abf6_5ccc872c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6366.dtsi",
+        "patchSetId": 178
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-08-31T12:36:04Z",
+      "side": 1,
+      "message": "2022",
+      "range": {
+        "startLine": 3,
+        "startChar": 17,
+        "endLine": 3,
+        "endChar": 21
+      },
+      "revId": "ac980f03ca5242b34c13b9bc809c64cf9dc68c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a01522b_e5384c01",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6366.dtsi",
+        "patchSetId": 178
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-08-31T12:36:04Z",
+      "side": 1,
+      "message": "avdd-supply",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "ac980f03ca5242b34c13b9bc809c64cf9dc68c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
