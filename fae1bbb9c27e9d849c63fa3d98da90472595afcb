@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "004810f2_e2b71e22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314961
+      },
+      "writtenOn": "2022-09-01T13:22:26Z",
+      "side": 1,
+      "message": "patches mentioned in feedback 1 is added in the current patch list",
+      "revId": "fae1bbb9c27e9d849c63fa3d98da90472595afcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
