@@ -7,8 +7,10 @@
 #include <linux/acpi.h>
 #include <linux/i2c.h>
 #include <linux/manatee.h>
+#include <linux/platform_device.h>
 #include <linux/pm_domain.h>
 #include <linux/slab.h>
+#include <linux/spi/spi.h>
 #include <linux/types.h>
 #include <linux/vhost_pipe.h>
 #include <linux/virtio_pipe.h>
@@ -158,6 +160,12 @@ static int acpi_pm_coord_handle_req(struct vhost_pipe_req *req)
 #ifdef CONFIG_I2C
 	dev = bus_find_device_by_name(&i2c_bus_type, NULL, hdr->dev_name);
 #endif
+#ifdef CONFIG_SPI_MASTER
+	if (!dev)
+		dev = bus_find_device_by_name(&spi_bus_type, NULL, hdr->dev_name);
+#endif
+	if (!dev)
+		dev = bus_find_device_by_name(&platform_bus_type, NULL, hdr->dev_name);
 	if (!dev) {
 		pr_debug("%s: failed to find dev for %s, skipping\n", __func__,
 			 hdr->dev_name);
