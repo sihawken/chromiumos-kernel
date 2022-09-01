@@ -16,6 +16,23 @@
       "message": "This should solve b/241512078#comment20 item 3.",
       "revId": "9998c2eb7944dd05fe203308997d9cec6883dc06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7fafb80_344a483b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1160139
+      },
+      "writtenOn": "2022-09-01T18:12:34Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "9998c2eb7944dd05fe203308997d9cec6883dc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
