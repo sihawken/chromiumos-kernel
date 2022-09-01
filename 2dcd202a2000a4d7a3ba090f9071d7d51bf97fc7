@@ -16,6 +16,24 @@
       "message": "misses fixes patch in chain",
       "revId": "2dcd202a2000a4d7a3ba090f9071d7d51bf97fc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fdfbaa5_da44e309",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362700
+      },
+      "writtenOn": "2022-09-01T01:41:44Z",
+      "side": 1,
+      "message": "pulled in ASoC: SOF: Intel: enable DMI L1 for playback streams",
+      "parentUuid": "d4d5a24c_3c5e6037",
+      "revId": "2dcd202a2000a4d7a3ba090f9071d7d51bf97fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
