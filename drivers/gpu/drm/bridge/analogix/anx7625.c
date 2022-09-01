@@ -1440,6 +1440,26 @@ static void anx7625_start_dp_work(struct anx7625_data *ctx)
 
 static int anx7625_read_hpd_status_p0(struct anx7625_data *ctx)
 {
+	int ret, val;
+
+	/* Set irq detect window to 2ms if HPD pin is high*/
+	val = anx7625_reg_read(ctx, ctx->i2c.tx_p0_client, 0x82);
+	if (val < 0)
+		return val;
+
+	if (!!(val & BIT(6))) {
+		ret = anx7625_reg_write(ctx, ctx->i2c.tx_p2_client,
+					HPD_DET_TIMER_BIT0_7, HPD_TIME & 0xFF);
+		ret |= anx7625_reg_write(ctx, ctx->i2c.tx_p2_client,
+					 HPD_DET_TIMER_BIT8_15,
+					 (HPD_TIME >> 8) & 0xFF);
+		ret |= anx7625_reg_write(ctx, ctx->i2c.tx_p2_client,
+					 HPD_DET_TIMER_BIT16_23,
+					 (HPD_TIME >> 16) & 0xFF);
+		if (ret < 0)
+			return ret;
+	}
+
 	return anx7625_reg_read(ctx, ctx->i2c.rx_p0_client, SYSTEM_STSTUS);
 }
 
@@ -2400,7 +2420,11 @@ static void anx7625_bridge_atomic_enable(struct drm_bridge *bridge,
 	ctx->connector = connector;
 
 	pm_runtime_get_sync(dev);
-	_anx7625_hpd_polling(ctx, 5000 * 100);
+	/*
+	 * Sometimes the HPD pull low in 2.5ms after HPD become HIGH
+	 * set polling duration to 1.5ms to avoid miss HPD change.
+	 */
+	_anx7625_hpd_polling(ctx, 1500 * 100);
 
 	anx7625_dp_start(ctx);
 }
