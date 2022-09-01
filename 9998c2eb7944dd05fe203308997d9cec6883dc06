@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b46c8a0f_ae065395",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350966
+      },
+      "writtenOn": "2022-09-01T04:07:02Z",
+      "side": 1,
+      "message": "This should solve b/241512078#comment20 item 3.",
+      "revId": "9998c2eb7944dd05fe203308997d9cec6883dc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
