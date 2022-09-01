@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d873cf85_15161b66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2022-09-01T04:18:21Z",
+      "side": 1,
+      "message": "Hi David, please take a look and help merge the patch, thanks!",
+      "revId": "1c534282bd0ef58aaf2dc737132440a27b5fc6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
