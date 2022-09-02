@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "715b02cd_a268824c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-09-02T14:12:32Z",
+      "side": 1,
+      "message": "Verified on trogdor/lazor. PTAL. Thanks!",
+      "revId": "8b4023041bb813b65ca598aab6a4d08462260673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
