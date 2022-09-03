@@ -55,7 +55,7 @@
 				regulator-name = "vproc11";
 				regulator-min-microvolt = <500000>;
 				regulator-max-microvolt = <1293750>;
-				regulator-ramp-delay = <6250>;
+				regulator-ramp-delay = <5000>;
 				regulator-enable-ramp-delay = <200>;
 				regulator-always-on;
 				regulator-allowed-modes = <0 1>;
@@ -65,7 +65,7 @@
 				regulator-name = "vproc12";
 				regulator-min-microvolt = <500000>;
 				regulator-max-microvolt = <1293750>;
-				regulator-ramp-delay = <6250>;
+				regulator-ramp-delay = <5000>;
 				regulator-enable-ramp-delay = <200>;
 				regulator-always-on;
 				regulator-allowed-modes = <0 1>;
@@ -190,7 +190,7 @@
 				regulator-name = "vsram_proc11";
 				regulator-min-microvolt = <500000>;
 				regulator-max-microvolt = <1293750>;
-				regulator-ramp-delay = <6250>;
+				regulator-ramp-delay = <5000>;
 				regulator-enable-ramp-delay = <240>;
 				regulator-always-on;
 			};
@@ -263,7 +263,7 @@
 				regulator-name = "vsram_proc12";
 				regulator-min-microvolt = <500000>;
 				regulator-max-microvolt = <1293750>;
-				regulator-ramp-delay = <6250>;
+				regulator-ramp-delay = <5000>;
 				regulator-enable-ramp-delay = <240>;
 				regulator-always-on;
 			};
