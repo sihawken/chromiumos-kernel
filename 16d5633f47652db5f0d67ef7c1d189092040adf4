@@ -22,6 +22,30 @@
       },
       "revId": "16d5633f47652db5f0d67ef7c1d189092040adf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d261429_cd773d90",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1522255
+      },
+      "writtenOn": "2022-09-05T12:25:21Z",
+      "side": 1,
+      "message": "Hi Hsin:\nThank you for your help. Yes, dpi_config will use the mtk_mmsys_update_bits function you added. I have tested it and may not need to rely on the nancy series. I will send a version based on your modification.",
+      "parentUuid": "fd16ce66_04e765e5",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 43
+      },
+      "revId": "16d5633f47652db5f0d67ef7c1d189092040adf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
