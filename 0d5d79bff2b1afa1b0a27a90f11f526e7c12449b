@@ -16,6 +16,24 @@
       "message": "Why CHROMIUM: ? That deserves an explanation.",
       "revId": "0d5d79bff2b1afa1b0a27a90f11f526e7c12449b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e551f2f9_2058b3f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2022-09-05T02:45:51Z",
+      "side": 1,
+      "message": "Chromium has `CHROMIUM` based SAR series.\nAnd, the patch is a fix for that.",
+      "parentUuid": "1f2d8b39_79745acd",
+      "revId": "0d5d79bff2b1afa1b0a27a90f11f526e7c12449b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
