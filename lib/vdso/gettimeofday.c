@@ -17,6 +17,7 @@ u64 vdso_calc_delta(u64 cycles, u64 last, u64 mask, u32 mult)
 }
 #endif
 
+<<<<<<< HEAD   (45e6da CHROMIUM: 5.4 chromeOS LSM to block memfd execution.)
 #ifndef __arch_vdso_hres_capable
 static inline bool __arch_vdso_hres_capable(void)
 {
@@ -38,6 +39,8 @@ static inline bool vdso_cycles_ok(u64 cycles)
 }
 #endif
 
+=======
+>>>>>>> BRANCH (d6deb3 Linux 5.4.212)
 static __always_inline int do_hres(const struct vdso_data *vd, clockid_t clk,
 		   struct __kernel_timespec *ts)
 {
