@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9144b8e_2385add9",
+        "filename": "drivers/bluetooth/btmtk.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-09-05T01:48:36Z",
+      "side": 1,
+      "message": "typo \"devcoredump\"",
+      "range": {
+        "startLine": 103,
+        "startChar": 20,
+        "endLine": 103,
+        "endChar": 32
+      },
+      "revId": "2d40f7b2a2fd63f92d28284f15c431f8be08c92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a688e5_10f2c820",
+        "filename": "drivers/bluetooth/btmtk.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-09-05T01:48:36Z",
+      "side": 1,
+      "message": "typo \"coredump\"",
+      "range": {
+        "startLine": 122,
+        "startChar": 22,
+        "endLine": 122,
+        "endChar": 30
+      },
+      "revId": "2d40f7b2a2fd63f92d28284f15c431f8be08c92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1997225_c74de2b9",
+        "filename": "drivers/bluetooth/btmtk.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-09-05T01:48:36Z",
+      "side": 1,
+      "message": "need one more space to align",
+      "range": {
+        "startLine": 154,
+        "startChar": 6,
+        "endLine": 154,
+        "endChar": 7
+      },
+      "revId": "2d40f7b2a2fd63f92d28284f15c431f8be08c92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "878bd24b_f9f1eeba",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2668,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-09-05T01:48:36Z",
+      "side": 1,
+      "message": "typo \"devcoredump\"",
+      "range": {
+        "startLine": 2668,
+        "startChar": 21,
+        "endLine": 2668,
+        "endChar": 33
+      },
+      "revId": "2d40f7b2a2fd63f92d28284f15c431f8be08c92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
