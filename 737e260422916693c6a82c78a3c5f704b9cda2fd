@@ -33,6 +33,24 @@
       "message": "I\u0027m not a WiFi expert, but a quick glance at this patch and it looks reasonable. Next step is to post to lists and seek feedback there, right? Then (assuming upstream doesn\u0027t land fast and we\u0027re in a hurry) pick FROMLIST and file a tracking bug to make sure it goes upstream?",
       "revId": "737e260422916693c6a82c78a3c5f704b9cda2fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bacee1a7_67aa45c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2022-09-06T23:15:59Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s the whole process. I also looped in Qualcomm engineer to look at this CL this morning. If they can provide feedback earlier at this CL, it works best for both of us. However, Qualcomm\u0027s feedback shouldn\u0027t not block our CHROMIUM CL from going to mailing list and ToT. In any events, I\u0027ll post it to Linux wireless mailing list and pull the FROMLIST with a tracking bug by EOW.",
+      "parentUuid": "2cbac64f_4de2a13b",
+      "revId": "737e260422916693c6a82c78a3c5f704b9cda2fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
