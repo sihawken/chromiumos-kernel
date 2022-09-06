@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f73fab42_72b67eb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-09-06T20:57:14Z",
+      "side": 1,
+      "message": "- 4 patches of a 5-patch series. We didn\u0027t take the clk change related to gcc-sm8450 but I think that\u0027s fine.\n",
+      "revId": "e2825cee049743a6c870992c5a7e214702ad8655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
