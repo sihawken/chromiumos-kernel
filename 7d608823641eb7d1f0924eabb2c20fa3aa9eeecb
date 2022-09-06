@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1360f242_68d4c2b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-09-06T21:00:41Z",
+      "side": 1,
+      "message": "- 6-patch series upstream. We have 1-4.\n- I probably would have picked the bindings fix (#5) but I guess that can happen later.\n- We don\u0027t need patch #6 right now since it\u0027s for sm8250.\n",
+      "revId": "7d608823641eb7d1f0924eabb2c20fa3aa9eeecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
