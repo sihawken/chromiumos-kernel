@@ -16,6 +16,23 @@
       "message": "Verified that all testing items are passing",
       "revId": "737e260422916693c6a82c78a3c5f704b9cda2fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cbac64f_4de2a13b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-09-06T23:09:09Z",
+      "side": 1,
+      "message": "I\u0027m not a WiFi expert, but a quick glance at this patch and it looks reasonable. Next step is to post to lists and seek feedback there, right? Then (assuming upstream doesn\u0027t land fast and we\u0027re in a hurry) pick FROMLIST and file a tracking bug to make sure it goes upstream?",
+      "revId": "737e260422916693c6a82c78a3c5f704b9cda2fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
