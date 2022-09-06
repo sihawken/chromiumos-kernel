@@ -844,6 +844,13 @@ config MEDIATEK_WATCHDOG
 	  To compile this driver as a module, choose M here: the
 	  module will be called mtk_wdt.
 
+config MTK_AEE_HANGDET
+	tristate "Enable AEE Kernel Hang Detector"
+	help
+	  MTK_AEE_HANGDET is the kernel config of hang detector feature
+	  designed by MTK, which is the mechanism to check if each cpu
+	  is alived. When cpu hang is detected, raise excetpion.
+
 config DIGICOLOR_WATCHDOG
 	tristate "Conexant Digicolor SoCs watchdog support"
 	depends on ARCH_DIGICOLOR || COMPILE_TEST
