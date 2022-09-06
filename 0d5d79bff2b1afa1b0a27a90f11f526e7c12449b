@@ -34,6 +34,24 @@
       "parentUuid": "1f2d8b39_79745acd",
       "revId": "0d5d79bff2b1afa1b0a27a90f11f526e7c12449b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0550d128_1d4ffcc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2022-09-06T17:49:32Z",
+      "side": 1,
+      "message": "b/211772409 for context, we\u0027re still using the vendor command for SAR since we haven\u0027t migrated to the common command in set_wifi_transmit_power yet, so we haven\u0027t been able to merge those patches.",
+      "parentUuid": "e551f2f9_2058b3f2",
+      "revId": "0d5d79bff2b1afa1b0a27a90f11f526e7c12449b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
