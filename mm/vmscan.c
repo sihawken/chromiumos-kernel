@@ -1090,15 +1090,21 @@ static pageout_t pageout(struct page *page, struct address_space *mapping)
 		res = mapping->a_ops->writepage(page, &wbc);
 		if (res < 0)
 			handle_write_error(mapping, page, res);
-		if (res == AOP_WRITEPAGE_ACTIVATE) {
-			ClearPageReclaim(page);
-			return PAGE_ACTIVATE;
-		}
 
-		if (!PageWriteback(page)) {
-			/* synchronous write or broken a_ops? */
+		/*
+		 * If !PageWriteback then it was a synchronous write or a broken
+		 * a_ops if res > 0 then it's an AOP value.
+		 */
+		if (!PageWriteback(page) || res > 0)
 			ClearPageReclaim(page);
-		}
+
+		if (res == AOP_WRITEPAGE_ACTIVATE)
+			return PAGE_ACTIVATE;
+		if (res == AOP_WRITEPAGE_CLEAN)
+			return PAGE_CLEAN;
+		if (res == AOP_WRITEPAGE_KEEP)
+			return PAGE_KEEP;
+
 		trace_mm_vmscan_writepage(page);
 		inc_node_page_state(page, NR_VMSCAN_WRITE);
 		return PAGE_SUCCESS;
