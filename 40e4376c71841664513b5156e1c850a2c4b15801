@@ -201,6 +201,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1c82426_18c399e8",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-09-07T10:36:40Z",
+      "side": 1,
+      "message": "\u003e I guess I would ask first if there is a need for  i2c-designware-platdrv  to be a  subsys_initcall ?  If it can potentially just come in later, that\u0027s the cleanest solution to me.\n\nOften devices on a I2C bus are very basic and required for bring up of other devices in the system (e.g. USB), thus need to have I2C controller up and running before enumerating them. There is a bunch of drivers inits under `drivers/i2c/busses/` registered as `subsys_initcall`, `i2c-designware` is not an exception.\n\n\u003e However thinking about your idea the whole reason for this synchronization and node identification is that the driver also works on multi-node systems that you have a need to address SMN on the different nodes.\n\u003e Skyrim is a single APU.  How about a new helper function that explicitly sets  amd_northbridges  that drivers can call?  That way that stuff gets populated and you can just skip the init that is normally done later on.\n\nActually synchronization makes sense also on non-multi-node systems, just to synchronize threads trying to access SMN in parallel, right?\n\nIt won\u0027t be enough to set `amd_northbridges` to 1 on single-node system, since [amd_cache_northbridges](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.10/arch/x86/kernel/amd_nb.c;l\u003d225) is doing more stuff, e.g. looking for northbridges/roots in list of PCI devs. We would need to copy almost whole body of this function.\n\nI would still vote for adding a fallback option to the `__amd_smn_rw()` which will either use additional `struct pci_dev*` parameter or `pci_get_domain_bus_and_slot(0, 0, PCI_DEVFN(0, 0))` explicitly in case `amd_northbridges.num` equals 0 and we know that `amd_cache_northbridges` wasn\u0027t executed yet.\n\nBTW, [amd_nb_misc_ids table in v5.10](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.10/arch/x86/kernel/amd_nb.c;l\u003d44) lacks some entries which are necessary for guybrush/skyrim (available in [kernel ToT driver](https://github.com/torvalds/linux/blob/master/arch/x86/kernel/amd_nb.c#L77)), thus `amd_cache_northbridges` always returns `-ENODEV` on my board. Should we file a bug for this?",
+      "parentUuid": "d6c1d0f0_97916422",
+      "revId": "40e4376c71841664513b5156e1c850a2c4b15801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "140ccd65_f672d8fc",
         "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
         "patchSetId": 1
