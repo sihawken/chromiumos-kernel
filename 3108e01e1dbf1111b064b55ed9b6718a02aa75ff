@@ -22,6 +22,30 @@
       },
       "revId": "3108e01e1dbf1111b064b55ed9b6718a02aa75ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "315008ef_5b0652c2",
+        "filename": "arch/x86/include/asm/cpufeatures.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-09-07T06:59:24Z",
+      "side": 1,
+      "message": "Yeah SPLIT_LOCK_DETECT and PER_THREAD_MBA and shouldn\u0027t be there, let me remove them.\nThe \"FREE!\" part was added in the 5.10 backport, so I think it\u0027s worth also bringing back here.",
+      "parentUuid": "ba3c4101_292b3c1d",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 25
+      },
+      "revId": "3108e01e1dbf1111b064b55ed9b6718a02aa75ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
