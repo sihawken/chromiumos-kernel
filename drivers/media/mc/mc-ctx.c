@@ -5,6 +5,13 @@
 #include <media/v4l2-fh.h>
 #include <media/v4l2-subdev.h>
 
+/* Instance is already queued on the job_queue */
+#define TRANS_QUEUED		(1 << 0)
+/* Instance is currently running in hardware */
+#define TRANS_RUNNING		(1 << 1)
+/* Instance is currently aborting */
+#define TRANS_ABORT		(1 << 2)
+
 static int __media_ctx_add_instance_entity(struct media_ctx *ctx,
 					   struct media_entity *entity)
 {
@@ -99,16 +106,158 @@ bool media_ctx_link_enabled(struct media_ctx *ctx,
 }
 EXPORT_SYMBOL_GPL(media_ctx_link_enabled);
 
-int media_ctx_init(struct media_ctx *ctx, struct media_device *mdev)
+static void media_ctx_try_queue(struct media_ctx *ctx)
+{
+	struct media_multi_instance_device *dev = ctx->multi_instance_dev;
+	unsigned long flags;
+
+	spin_lock_irqsave(&dev->job_spinlock, flags);
+
+	if (ctx->job_flags & (TRANS_ABORT | TRANS_QUEUED))
+		goto job_unlock;
+
+	if (!dev->ops->job_ready(ctx->priv))
+		goto job_unlock;
+
+	list_add_tail(&ctx->queue, &dev->job_queue);
+	ctx->job_flags |= TRANS_QUEUED;
+
+job_unlock:
+	spin_unlock_irqrestore(&dev->job_spinlock, flags);
+}
+
+static void media_ctx_try_run(struct media_multi_instance_device *dev)
+{
+	unsigned long flags;
+
+	spin_lock_irqsave(&dev->job_spinlock, flags);
+
+	if (dev->curr_ctx)
+		goto job_unlock;
+
+	if (list_empty(&dev->job_queue))
+		goto job_unlock;
+
+	dev->curr_ctx = list_first_entry(&dev->job_queue,
+					 struct media_ctx, queue);
+	dev->curr_ctx->job_flags |= TRANS_RUNNING;
+	spin_unlock_irqrestore(&dev->job_spinlock, flags);
+
+	dev->ops->device_run(dev->curr_ctx->priv);
+	return;
+
+job_unlock:
+	spin_unlock_irqrestore(&dev->job_spinlock, flags);
+}
+
+void media_ctx_try_schedule(struct media_ctx *ctx)
+{
+	media_ctx_try_queue(ctx);
+	media_ctx_try_run(ctx->multi_instance_dev);
+}
+EXPORT_SYMBOL_GPL(media_ctx_try_schedule);
+
+void media_ctx_job_cancel(struct media_ctx *ctx)
+{
+	struct media_multi_instance_device *dev = ctx->multi_instance_dev;
+	unsigned long flags;
+
+	spin_lock_irqsave(&dev->job_spinlock, flags);
+	ctx->job_flags |= TRANS_ABORT;
+	if (ctx->job_flags & TRANS_RUNNING) {
+		spin_unlock_irqrestore(&dev->job_spinlock, flags);
+		wait_event(ctx->finished, !(ctx->job_flags & TRANS_RUNNING));
+	} else if (ctx->job_flags & TRANS_QUEUED) {
+		list_del(&ctx->queue);
+		ctx->job_flags &= ~(TRANS_QUEUED | TRANS_RUNNING);
+		spin_unlock_irqrestore(&dev->job_spinlock, flags);
+	} else {
+		spin_unlock_irqrestore(&dev->job_spinlock, flags);
+	}
+}
+
+void media_ctx_stop_streaming(struct media_ctx *ctx)
+{
+	struct media_multi_instance_device *dev = ctx->multi_instance_dev;
+	unsigned long flags;
+
+	media_ctx_job_cancel(ctx);
+
+	spin_lock_irqsave(&dev->job_spinlock, flags);
+	/* We should not be scheduled anymore, since we're dropping a queue. */
+	if (ctx->job_flags & TRANS_QUEUED)
+		list_del(&ctx->queue);
+	ctx->job_flags = 0;
+
+	if (dev->curr_ctx == ctx) {
+		dev->curr_ctx = NULL;
+		wake_up(&ctx->finished);
+	}
+	spin_unlock_irqrestore(&dev->job_spinlock, flags);
+}
+EXPORT_SYMBOL_GPL(media_ctx_stop_streaming);
+
+static void media_ctx_run_work(struct work_struct *work)
+{
+	struct media_multi_instance_device *dev =
+		container_of(work, struct media_multi_instance_device,
+			     job_work);
+
+	media_ctx_try_run(dev);
+}
+
+void media_ctx_job_finish(struct media_ctx *ctx)
+{
+	struct media_multi_instance_device *dev = ctx->multi_instance_dev;
+	unsigned long flags;
+
+	spin_lock_irqsave(&dev->job_spinlock, flags);
+	if (!dev->curr_ctx || dev->curr_ctx != ctx) {
+		spin_unlock_irqrestore(&dev->job_spinlock, flags);
+		return;
+	}
+
+	list_del(&dev->curr_ctx->queue);
+	dev->curr_ctx->job_flags &= ~(TRANS_QUEUED | TRANS_RUNNING);
+	wake_up(&dev->curr_ctx->finished);
+	dev->curr_ctx = NULL;
+
+	spin_unlock_irqrestore(&dev->job_spinlock, flags);
+
+	media_ctx_try_queue(ctx);
+	schedule_work(&dev->job_work);
+}
+EXPORT_SYMBOL_GPL(media_ctx_job_finish);
+
+int media_multi_instance_device_init(struct media_multi_instance_device *dev,
+				     const struct media_multi_instance_ops *ops)
+{
+	if (!ops || WARN_ON(!ops->device_run || !ops->job_ready))
+		return -EINVAL;
+
+	dev->curr_ctx = NULL;
+	dev->ops = ops;
+	INIT_LIST_HEAD(&dev->job_queue);
+	spin_lock_init(&dev->job_spinlock);
+	INIT_WORK(&dev->job_work, media_ctx_run_work);
+
+	return 0;
+}
+EXPORT_SYMBOL_GPL(media_multi_instance_device_init);
+
+int media_ctx_init(struct media_ctx *ctx, struct media_device *mdev,
+		   struct media_multi_instance_device *multi_instance_dev)
 {
 	struct media_entity *entity;
 	struct media_link *link;
 	int ret = 0;
 
 	ctx->mdev = mdev;
+	ctx->multi_instance_dev = multi_instance_dev;
 
 	INIT_LIST_HEAD(&ctx->instance_links);
 	INIT_LIST_HEAD(&ctx->instance_entities);
+	init_waitqueue_head(&ctx->finished);
 
 	mutex_lock(&ctx->mdev->graph_mutex);
 	media_device_for_each_entity(entity, ctx->mdev) {
@@ -132,6 +281,8 @@ void media_ctx_free(struct media_ctx *ctx)
 {
 	struct media_link_instance *link, *templ;
 	struct media_entity_instance *entity, *tempe;
+
+	media_ctx_job_cancel(ctx);
 
 	mutex_lock(&ctx->mdev->graph_mutex);
 	list_for_each_entry_safe(entity, tempe, &ctx->instance_entities, list) {
@@ -185,10 +336,9 @@ static int media_ctx_add_subdev_fh(struct file *file, struct media_ctx *ctx)
 		return -EINVAL;
 
 	fh->vfh.media_ctx = ctx;
-	if (entity->flags | MEDIA_ENT_FL_INSTANCE) {
+	if (entity->flags & MEDIA_ENT_FL_INSTANCE) {
 		struct media_entity_instance *instance =
 			media_ctx_find_instance_entity(ctx, entity);
-
 		if (!instance)
 			return -EINVAL;
 
