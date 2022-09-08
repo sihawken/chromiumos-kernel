@@ -25,7 +25,7 @@
  *			entity generating the first base image to be
  *			processed in the pipeline.
  * @pipe_size:		size of @ved_pipeline
- * @kthread:		thread that generates the frames of the stream.
+ * @streaming:		whether the stream is on
  *
  * When the user call stream_on in a video device, struct vimc_stream is
  * used to keep track of all entities and subdevices that generates and
@@ -35,11 +35,15 @@ struct vimc_stream {
 	struct media_pipeline pipe;
 	struct vimc_ent_device *ved_pipeline[VIMC_STREAMER_PIPELINE_MAX_SIZE];
 	unsigned int pipe_size;
-	struct task_struct *kthread;
+	bool streaming;
 };
 
 int vimc_streamer_s_stream(struct vimc_stream *stream,
 			   struct vimc_ent_device *ved,
 			   int enable);
+
+void vimc_stream_run(void *priv);
+
+int vimc_stream_ready(void *priv);
 
 #endif  //_VIMC_STREAMER_H_

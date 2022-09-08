@@ -336,7 +336,9 @@ static void vimc_debayer_process_rgb_frame(struct vimc_debayer_device *vdebayer,
 	}
 }
 
-static int vimc_debayer_s_stream(struct v4l2_subdev *sd, int enable)
+static int vimc_debayer_s_stream(struct v4l2_subdev *sd,
+				 struct v4l2_subdev_fh *fh,
+				 int enable)
 {
 	struct vimc_debayer_device *vdebayer = v4l2_get_subdevdata(sd);
 
@@ -493,7 +495,8 @@ static void vimc_debayer_calc_rgb_sink(struct vimc_debayer_device *vdebayer,
 	}
 }
 
-static void *vimc_debayer_process_frame(struct vimc_ent_device *ved,
+static void *vimc_debayer_process_frame(struct media_ctx *ctx,
+					struct vimc_ent_device *ved,
 					const void *sink_frame)
 {
 	struct vimc_debayer_device *vdebayer =
@@ -513,6 +516,15 @@ static void *vimc_debayer_process_frame(struct vimc_ent_device *ved,
 		}
 
 	return vdebayer->src_frame;
+}
+
+static int vimc_debayer_job_ready(struct media_ctx *ctx,
+				  struct vimc_ent_device *ved)
+{
+	struct vimc_debayer_device *vdebayer =
+		container_of(ved, struct vimc_debayer_device, ved);
+
+	return vdebayer->src_frame != NULL;
 }
 
 static int vimc_debayer_s_ctrl(struct v4l2_ctrl *ctrl)
@@ -591,11 +603,12 @@ static struct vimc_ent_device *vimc_debayer_add(struct vimc_device *vimc,
 	ret = vimc_ent_sd_register(&vdebayer->ved, &vdebayer->sd, v4l2_dev,
 				   vcfg_name,
 				   MEDIA_ENT_F_PROC_VIDEO_PIXEL_ENC_CONV, 2,
-				   vdebayer->pads, &vimc_debayer_ops);
+				   vdebayer->pads, &vimc_debayer_ops, NULL);
 	if (ret)
 		goto err_free_hdl;
 
 	vdebayer->ved.process_frame = vimc_debayer_process_frame;
+	vdebayer->ved.job_ready = vimc_debayer_job_ready;
 	vdebayer->ved.dev = vimc->mdev.dev;
 	vdebayer->mean_win_size = vimc_debayer_ctrl_mean_win_size.def;
 

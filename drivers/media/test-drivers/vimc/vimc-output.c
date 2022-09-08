@@ -3,12 +3,13 @@
  * vimc-output.c Virtual Media Controller Driver
  *
  * Copyright (C) 2022 Yunke Cao <yunkec@google.com>
- */
+*/
 
 #include <media/v4l2-ioctl.h>
 #include <media/videobuf2-core.h>
 #include <media/videobuf2-dma-contig.h>
 #include <media/videobuf2-vmalloc.h>
+#include <media/v4l2-instance.h>
 
 #include "vimc-common.h"
 #include "vimc-streamer.h"
@@ -16,9 +17,13 @@
 struct vimc_output_device {
 	struct vimc_ent_device ved;
 	struct video_device vdev;
+	struct media_pad pad;
+};
+
+struct vimc_output_ctx {
+	struct vimc_output_device *dev;
+	struct v4l2_fh fh;
 	struct v4l2_pix_format format;
-	u32 src_code;
-	struct vb2_queue queue;
 	struct list_head buf_list;
 	u8 *frame;
 	/*
@@ -31,7 +36,6 @@ struct vimc_output_device {
 	spinlock_t qlock;
 	struct mutex lock;
 	u32 sequence;
-	struct media_pad pad;
 };
 
 static const struct v4l2_pix_format fmt_default = {
@@ -53,6 +57,11 @@ struct vimc_output_buffer {
 	struct list_head list;
 };
 
+static struct vimc_output_ctx *vimc_output_get_ctx(struct file *file)
+{
+	return container_of(file->private_data, struct vimc_output_ctx, fh);
+}
+
 static int vimc_output_querycap(struct file *file, void *priv,
 				struct v4l2_capability *cap)
 {
@@ -64,21 +73,34 @@ static int vimc_output_querycap(struct file *file, void *priv,
 	return 0;
 }
 
-static void vimc_output_get_format(struct vimc_ent_device *ved,
-				   struct v4l2_pix_format *fmt)
+static struct vimc_output_ctx *vimc_output_get_ctx_for_dev(
+				struct media_ctx *ctx,
+				struct vimc_output_device *dev)
 {
-	struct vimc_output_device *voutput = container_of(ved, struct vimc_output_device,
-						    ved);
+	struct media_entity_instance *instance =
+		media_ctx_find_instance_entity(ctx, &dev->vdev.entity);
+	return container_of(instance->fh_ptr.video_fh, struct vimc_output_ctx,
+			    fh);
+}
 
-	*fmt = voutput->format;
+static void vimc_output_get_format(struct media_ctx *ctx,
+				    struct vimc_ent_device *ved,
+				    struct v4l2_pix_format *fmt)
+{
+	struct vimc_output_device *voutput =
+		container_of(ved, struct vimc_output_device, ved);
+	struct vimc_output_ctx *voutput_ctx =
+		vimc_output_get_ctx_for_dev(ctx, voutput);
+
+	*fmt = voutput_ctx->format;
 }
 
 static int vimc_output_g_fmt_vid_out(struct file *file, void *priv,
 				     struct v4l2_format *f)
 {
-	struct vimc_output_device *voutput = video_drvdata(file);
+	struct vimc_output_ctx *ctx = vimc_output_get_ctx(file);
 
-	f->fmt.pix = voutput->format;
+	f->fmt.pix = ctx->format;
 
 	return 0;
 }
@@ -119,10 +141,11 @@ static int vimc_output_s_fmt_vid_out(struct file *file, void *priv,
 				     struct v4l2_format *f)
 {
 	struct vimc_output_device *voutput = video_drvdata(file);
+	struct vimc_output_ctx *ctx = vimc_output_get_ctx(file);
 	int ret;
 
 	/* Do not change the format while stream is on */
-	if (vb2_is_busy(&voutput->queue))
+	if (vb2_is_busy(&ctx->fh.instance_ctx->q))
 		return -EBUSY;
 
 	ret = vimc_output_try_fmt_vid_out(file, priv, f);
@@ -133,17 +156,17 @@ static int vimc_output_s_fmt_vid_out(struct file *file, void *priv,
 		"old:%dx%d (0x%x, %d, %d, %d, %d) "
 		"new:%dx%d (0x%x, %d, %d, %d, %d)\n", voutput->vdev.name,
 		/* old */
-		voutput->format.width, voutput->format.height,
-		voutput->format.pixelformat, voutput->format.colorspace,
-		voutput->format.quantization, voutput->format.xfer_func,
-		voutput->format.ycbcr_enc,
+		ctx->format.width, ctx->format.height,
+		ctx->format.pixelformat, ctx->format.colorspace,
+		ctx->format.quantization, ctx->format.xfer_func,
+		ctx->format.ycbcr_enc,
 		/* new */
 		f->fmt.pix.width, f->fmt.pix.height,
 		f->fmt.pix.pixelformat,	f->fmt.pix.colorspace,
 		f->fmt.pix.quantization, f->fmt.pix.xfer_func,
 		f->fmt.pix.ycbcr_enc);
 
-	voutput->format = f->fmt.pix;
+	ctx->format = f->fmt.pix;
 
 	return 0;
 }
@@ -194,16 +217,6 @@ static int vimc_output_enum_framesizes(struct file *file, void *fh,
 	return 0;
 }
 
-static const struct v4l2_file_operations vimc_output_fops = {
-	.owner		= THIS_MODULE,
-	.open		= v4l2_fh_open,
-	.release	= vb2_fop_release,
-	.read           = vb2_fop_read,
-	.poll		= vb2_fop_poll,
-	.unlocked_ioctl = video_ioctl2,
-	.mmap           = vb2_fop_mmap,
-};
-
 static const struct v4l2_ioctl_ops vimc_output_ioctl_ops = {
 	.vidioc_querycap = vimc_output_querycap,
 
@@ -213,39 +226,39 @@ static const struct v4l2_ioctl_ops vimc_output_ioctl_ops = {
 	.vidioc_enum_fmt_vid_out = vimc_output_enum_fmt_vid_out,
 	.vidioc_enum_framesizes = vimc_output_enum_framesizes,
 
-	.vidioc_reqbufs = vb2_ioctl_reqbufs,
-	.vidioc_create_bufs = vb2_ioctl_create_bufs,
-	.vidioc_prepare_buf = vb2_ioctl_prepare_buf,
-	.vidioc_querybuf = vb2_ioctl_querybuf,
-	.vidioc_qbuf = vb2_ioctl_qbuf,
-	.vidioc_dqbuf = vb2_ioctl_dqbuf,
-	.vidioc_expbuf = vb2_ioctl_expbuf,
-	.vidioc_streamon = vb2_ioctl_streamon,
-	.vidioc_streamoff = vb2_ioctl_streamoff,
+	.vidioc_reqbufs = v4l2_instance_ioctl_reqbufs,
+	.vidioc_create_bufs = v4l2_instance_ioctl_create_bufs,
+	.vidioc_prepare_buf = v4l2_instance_ioctl_prepare_buf,
+	.vidioc_querybuf = v4l2_instance_ioctl_querybuf,
+	.vidioc_qbuf = v4l2_instance_ioctl_qbuf,
+	.vidioc_dqbuf = v4l2_instance_ioctl_dqbuf,
+	.vidioc_expbuf = v4l2_instance_ioctl_expbuf,
+	.vidioc_streamon = v4l2_instance_ioctl_streamon,
+	.vidioc_streamoff = v4l2_instance_ioctl_streamoff,
 };
 
-static void vimc_output_return_all_buffers(struct vimc_output_device *voutput,
+static void vimc_output_return_all_buffers(struct vimc_output_ctx *ctx,
 					   enum vb2_buffer_state state)
 {
 	struct vimc_output_buffer *vbuf, *node;
 
-	spin_lock(&voutput->qlock);
+	spin_lock(&ctx->qlock);
 
-	list_for_each_entry_safe(vbuf, node, &voutput->buf_list, list) {
+	list_for_each_entry_safe(vbuf, node, &ctx->buf_list, list) {
 		list_del(&vbuf->list);
 		vb2_buffer_done(&vbuf->vb2.vb2_buf, state);
 	}
 
-	spin_unlock(&voutput->qlock);
+	spin_unlock(&ctx->qlock);
 }
 
 static int vimc_output_start_streaming(struct vb2_queue *vq, unsigned int count)
 {
-	struct vimc_output_device *voutput = vb2_get_drv_priv(vq);
+	struct vimc_output_ctx *ctx = vb2_get_drv_priv(vq);
 
-	voutput->sequence = 0;
-	voutput->frame = vmalloc(voutput->format.sizeimage);
-	if (!voutput->frame)
+	ctx->sequence = 0;
+	ctx->frame = vmalloc(ctx->format.sizeimage);
+	if (!ctx->frame)
 		return -ENOMEM;
 
 	return 0;
@@ -257,24 +270,30 @@ static int vimc_output_start_streaming(struct vb2_queue *vq, unsigned int count)
  */
 static void vimc_output_stop_streaming(struct vb2_queue *vq)
 {
-	struct vimc_output_device *voutput = vb2_get_drv_priv(vq);
+	struct vimc_output_ctx *ctx = vb2_get_drv_priv(vq);
+
+	media_ctx_stop_streaming(ctx->fh.media_ctx);
 
 	/* Release all active buffers */
-	vimc_output_return_all_buffers(voutput, VB2_BUF_STATE_ERROR);
+	vimc_output_return_all_buffers(ctx, VB2_BUF_STATE_ERROR);
 
-	vfree(voutput->frame);
+	vfree(ctx->frame);
 }
 
 static void vimc_output_buf_queue(struct vb2_buffer *vb2_buf)
 {
-	struct vimc_output_device *voutput = vb2_get_drv_priv(vb2_buf->vb2_queue);
-	struct vimc_output_buffer *buf = container_of(vb2_buf,
-						struct vimc_output_buffer,
-						vb2.vb2_buf);
+	struct vimc_output_ctx *ctx = vb2_get_drv_priv(vb2_buf->vb2_queue);
+	struct vimc_output_buffer *buf =
+		container_of(vb2_buf,
+			     struct vimc_output_buffer,
+			     vb2.vb2_buf);
 
-	spin_lock(&voutput->qlock);
-	list_add_tail(&buf->list, &voutput->buf_list);
-	spin_unlock(&voutput->qlock);
+	spin_lock(&ctx->qlock);
+	list_add_tail(&buf->list, &ctx->buf_list);
+	spin_unlock(&ctx->qlock);
+
+	if (vb2_is_streaming(vb2_buf->vb2_queue))
+		media_ctx_try_schedule(ctx->fh.media_ctx);
 }
 
 static int vimc_output_queue_setup(struct vb2_queue *vq,
@@ -283,21 +302,22 @@ static int vimc_output_queue_setup(struct vb2_queue *vq,
 				   unsigned int sizes[],
 				   struct device *alloc_devs[])
 {
-	struct vimc_output_device *voutput = vb2_get_drv_priv(vq);
+	struct vimc_output_ctx *ctx = vb2_get_drv_priv(vq);
 
 	if (*nplanes)
-		return sizes[0] < voutput->format.sizeimage ? -EINVAL : 0;
+		return sizes[0] < ctx->format.sizeimage ? -EINVAL : 0;
 	/* We don't support multiplanes for now */
 	*nplanes = 1;
-	sizes[0] = voutput->format.sizeimage;
+	sizes[0] = ctx->format.sizeimage;
 
 	return 0;
 }
 
 static int vimc_output_buffer_prepare(struct vb2_buffer *vb)
 {
-	struct vimc_output_device *voutput = vb2_get_drv_priv(vb->vb2_queue);
-	unsigned long size = voutput->format.sizeimage;
+	struct vimc_output_ctx *ctx = vb2_get_drv_priv(vb->vb2_queue);
+	struct vimc_output_device *voutput = ctx->dev;
+	unsigned long size = ctx->format.sizeimage;
 
 	if (vb2_plane_size(vb, 0) < size) {
 		dev_err(voutput->ved.dev, "%s: buffer too small (%lu < %lu)\n",
@@ -325,7 +345,98 @@ static const struct media_entity_operations vimc_output_mops = {
 	.link_validate		= vimc_vdev_link_validate,
 };
 
-static void vimc_output_release(struct vimc_ent_device *ved)
+static int queue_init(void *priv, struct vb2_queue *vq)
+{
+	struct vimc_output_ctx *ctx = priv;
+
+	vq->type = V4L2_BUF_TYPE_VIDEO_OUTPUT;
+	vq->io_modes = VB2_MMAP | VB2_DMABUF;
+	if (vimc_allocator == VIMC_ALLOCATOR_VMALLOC)
+		vq->io_modes |= VB2_USERPTR;
+	vq->drv_priv = ctx;
+	vq->buf_struct_size = sizeof(struct vimc_output_buffer);
+	vq->ops = &vimc_output_qops;
+	vq->mem_ops = vimc_allocator == VIMC_ALLOCATOR_DMA_CONTIG
+		   ? &vb2_dma_contig_memops : &vb2_vmalloc_memops;
+	vq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC;
+	vq->min_buffers_needed = 2;
+	vq->lock = &ctx->lock;
+	vq->dev = &ctx->dev->vdev.dev;
+
+	return vb2_queue_init(vq);
+}
+
+int vimc_output_open(struct file *file)
+{
+	struct vimc_output_device *dev = video_drvdata(file);
+	struct vimc_output_ctx *ctx = NULL;
+	const struct vimc_pix_map *vpix;
+	int ret;
+
+	ctx = kzalloc(sizeof(*ctx), GFP_KERNEL);
+	if (!ctx)
+		return -ENOMEM;
+
+	v4l2_fh_init(&ctx->fh, video_devdata(file));
+	file->private_data = &ctx->fh;
+
+	ctx->dev = dev;
+	mutex_init(&ctx->lock);
+	INIT_LIST_HEAD(&ctx->buf_list);
+	spin_lock_init(&ctx->qlock);
+
+	/* Set default frame format */
+	ctx->format = fmt_default;
+	vpix = vimc_pix_map_by_pixelformat(ctx->format.pixelformat);
+	ctx->format.bytesperline = ctx->format.width * vpix->bpp;
+	ctx->format.sizeimage = ctx->format.bytesperline * ctx->format.height;
+
+	ctx->fh.instance_ctx
+		= v4l2_instance_ctx_init(&dev->vdev, ctx, &queue_init);
+
+	if (IS_ERR(ctx->fh.instance_ctx)) {
+		ret = PTR_ERR(ctx->fh.instance_ctx);
+
+		v4l2_fh_exit(&ctx->fh);
+		kfree(ctx);
+		return ret;
+	}
+
+	v4l2_fh_add(&ctx->fh);
+
+	return 0;
+}
+
+static int vimc_output_release(struct file *file)
+{
+	struct vimc_output_ctx *ctx = vimc_output_get_ctx(file);
+
+	v4l2_fh_del(&ctx->fh);
+	v4l2_fh_exit(&ctx->fh);
+	kfree(ctx->fh.instance_ctx);
+	kfree(ctx);
+
+	return 0;
+}
+
+int vimc_output_fop_mmap(struct file *file, struct vm_area_struct *vma)
+{
+	struct vimc_output_ctx *ctx = vimc_output_get_ctx(file);
+
+	return v4l2_instance_mmap(ctx->fh.instance_ctx, vma);
+}
+
+static const struct v4l2_file_operations vimc_output_fops = {
+	.owner		= THIS_MODULE,
+	.open		= vimc_output_open,
+	.release	= vimc_output_release,
+	.read           = vb2_fop_read,
+	.poll		= vb2_fop_poll,
+	.unlocked_ioctl = video_ioctl2,
+	.mmap           = vimc_output_fop_mmap,
+};
+
+static void vimc_ent_output_release(struct vimc_ent_device *ved)
 {
 	struct vimc_output_device *voutput =
 		container_of(ved, struct vimc_output_device, ved);
@@ -334,7 +445,7 @@ static void vimc_output_release(struct vimc_ent_device *ved)
 	kfree(voutput);
 }
 
-static void vimc_output_unregister(struct vimc_ent_device *ved)
+static void vimc_ent_output_unregister(struct vimc_ent_device *ved)
 {
 	struct vimc_output_device *voutput =
 		container_of(ved, struct vimc_output_device, ved);
@@ -342,51 +453,74 @@ static void vimc_output_unregister(struct vimc_ent_device *ved)
 	vb2_video_unregister_device(&voutput->vdev);
 }
 
-static void *vimc_output_process_frame(struct vimc_ent_device *ved,
+static void *vimc_output_process_frame(struct media_ctx *ctx,
+				       struct vimc_ent_device *ved,
 				       const void *frame)
 {
-	struct vimc_output_device *voutput = container_of(ved, struct vimc_output_device,
-						    ved);
+	struct vimc_output_device *voutput =
+		container_of(ved, struct vimc_output_device, ved);
+	struct vimc_output_ctx *voutput_ctx =
+		vimc_output_get_ctx_for_dev(ctx, voutput);
 	struct vimc_output_buffer *vimc_buf;
 	void *vbuf;
 
-	spin_lock(&voutput->qlock);
+	spin_lock(&voutput_ctx->qlock);
 
 	/* Get the first entry of the list */
-	vimc_buf = list_first_entry_or_null(&voutput->buf_list,
+	vimc_buf = list_first_entry_or_null(&voutput_ctx->buf_list,
 					    typeof(*vimc_buf), list);
 	if (!vimc_buf) {
-		spin_unlock(&voutput->qlock);
+		spin_unlock(&voutput_ctx->qlock);
 		return ERR_PTR(-EAGAIN);
 	}
 
 	/* Remove this entry from the list */
 	list_del(&vimc_buf->list);
 
-	spin_unlock(&voutput->qlock);
+	spin_unlock(&voutput_ctx->qlock);
 
 	vbuf = vb2_plane_vaddr(&vimc_buf->vb2.vb2_buf, 0);
 
-	memcpy(voutput->frame, vbuf, voutput->format.sizeimage);
+	memcpy(voutput_ctx->frame, vbuf, voutput_ctx->format.sizeimage);
 
 	/* Set it as ready */
 	vb2_set_plane_payload(&vimc_buf->vb2.vb2_buf, 0,
-			      voutput->format.sizeimage);
+			      voutput_ctx->format.sizeimage);
 	vb2_buffer_done(&vimc_buf->vb2.vb2_buf, VB2_BUF_STATE_DONE);
 
-	return voutput->frame;
+	return voutput_ctx->frame;
 }
 
-static struct vimc_ent_device *vimc_output_add(struct vimc_device *vimc,
-					       const char *vcfg_name)
+static int vimc_output_job_ready(struct media_ctx *ctx,
+				 struct vimc_ent_device *ved)
+{
+	struct vimc_output_device *voutput =
+		container_of(ved, struct vimc_output_device, ved);
+	struct vimc_output_ctx *voutput_ctx =
+		vimc_output_get_ctx_for_dev(ctx, voutput);
+
+	if (!voutput_ctx || !voutput_ctx->frame)
+		return 0;
+
+	spin_lock(&voutput_ctx->qlock);
+	if (list_empty(&voutput_ctx->buf_list)) {
+		spin_unlock(&voutput_ctx->qlock);
+		return 0;
+	}
+	spin_unlock(&voutput_ctx->qlock);
+
+	return 1;
+}
+
+static struct vimc_ent_device *vimc_ent_output_add(struct vimc_device *vimc,
+						   const char *vcfg_name)
 {
 	struct v4l2_device *v4l2_dev = &vimc->v4l2_dev;
-	const struct vimc_pix_map *vpix;
 	struct vimc_output_device *voutput;
 	struct video_device *vdev;
-	struct vb2_queue *q;
 	int ret;
 
+	/* Allocate the vimc_output_device struct */
 	voutput = kzalloc(sizeof(*voutput), GFP_KERNEL);
 	if (!voutput)
 		return ERR_PTR(-ENOMEM);
@@ -394,53 +528,18 @@ static struct vimc_ent_device *vimc_output_add(struct vimc_device *vimc,
 	/* Initialize the media entity */
 	voutput->vdev.entity.name = vcfg_name;
 	voutput->vdev.entity.function = MEDIA_ENT_F_IO_V4L;
+	voutput->vdev.entity.flags = MEDIA_ENT_FL_INSTANCE;
 	voutput->pad.flags = MEDIA_PAD_FL_SOURCE;
 	ret = media_entity_pads_init(&voutput->vdev.entity,
 				     1, &voutput->pad);
 	if (ret)
 		goto err_free_voutput;
 
-	/* Initialize the lock */
-	mutex_init(&voutput->lock);
-
-	/* Initialize the vb2 queue */
-	q = &voutput->queue;
-	q->type = V4L2_BUF_TYPE_VIDEO_OUTPUT;
-	q->io_modes = VB2_MMAP | VB2_DMABUF;
-	if (vimc_allocator == VIMC_ALLOCATOR_VMALLOC)
-		q->io_modes |= VB2_USERPTR;
-	q->drv_priv = voutput;
-	q->buf_struct_size = sizeof(struct vimc_output_buffer);
-	q->ops = &vimc_output_qops;
-	q->mem_ops = vimc_allocator == VIMC_ALLOCATOR_DMA_CONTIG
-		   ? &vb2_dma_contig_memops : &vb2_vmalloc_memops;
-	q->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC;
-	q->min_buffers_needed = 2;
-	q->lock = &voutput->lock;
-	q->dev = v4l2_dev->dev;
-
-	ret = vb2_queue_init(q);
-	if (ret) {
-		dev_err(vimc->mdev.dev, "%s: vb2 queue init failed (err=%d)\n",
-			vcfg_name, ret);
-		goto err_clean_m_ent;
-	}
-
-	/* Initialize buffer list and its lock */
-	INIT_LIST_HEAD(&voutput->buf_list);
-	spin_lock_init(&voutput->qlock);
-
-	/* Set default frame format */
-	voutput->format = fmt_default;
-	vpix = vimc_pix_map_by_pixelformat(voutput->format.pixelformat);
-	voutput->format.bytesperline = voutput->format.width * vpix->bpp;
-	voutput->format.sizeimage = voutput->format.bytesperline *
-				 voutput->format.height;
-
 	/* Fill the vimc_ent_device struct */
 	voutput->ved.ent = &voutput->vdev.entity;
 	voutput->ved.process_frame = vimc_output_process_frame;
 	voutput->ved.vdev_get_format = vimc_output_get_format;
+	voutput->ved.job_ready = vimc_output_job_ready;
 	voutput->ved.dev = vimc->mdev.dev;
 
 	/* Initialize the video_device struct */
@@ -451,8 +550,6 @@ static struct vimc_ent_device *vimc_output_add(struct vimc_device *vimc,
 	vdev->release = video_device_release_empty;
 	vdev->fops = &vimc_output_fops;
 	vdev->ioctl_ops = &vimc_output_ioctl_ops;
-	vdev->lock = &voutput->lock;
-	vdev->queue = q;
 	vdev->v4l2_dev = v4l2_dev;
 	vdev->vfl_dir = VFL_DIR_TX;
 	strscpy(vdev->name, vcfg_name, sizeof(vdev->name));
@@ -477,7 +574,7 @@ err_free_voutput:
 }
 
 struct vimc_ent_type vimc_output_type = {
-	.add = vimc_output_add,
-	.unregister = vimc_output_unregister,
-	.release = vimc_output_release
+	.add = vimc_ent_output_add,
+	.unregister = vimc_ent_output_unregister,
+	.release = vimc_ent_output_release
 };

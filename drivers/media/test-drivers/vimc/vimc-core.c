@@ -4,7 +4,7 @@
  *
  * Copyright (C) 2015-2017 Helen Koike <helen.fornazier@gmail.com>
  */
-
+#define DEBUG
 #include <linux/dma-mapping.h>
 #include <linux/font.h>
 #include <linux/init.h>
@@ -14,6 +14,7 @@
 #include <media/tpg/v4l2-tpg.h>
 #include <media/v4l2-device.h>
 
+#include "vimc-streamer.h"
 #include "vimc-common.h"
 
 unsigned int vimc_allocator;
@@ -151,9 +152,9 @@ static const struct vimc_data_link data_links[] = {
 	VIMC_DATA_LINK(SENSOR_B, 0, RAW_CAPTURE_1, 0,
 		       MEDIA_LNK_FL_ENABLED),
 	/* Link: Debayer A (Pad 1)->(Pad 0) Scaler */
-	VIMC_DATA_LINK(DEBAYER_A, 1, SCALER, 0, MEDIA_LNK_FL_ENABLED),
+	VIMC_DATA_LINK(DEBAYER_A, 1, SCALER, 0, MEDIA_LNK_FL_ENABLED | MEDIA_LNK_FL_INSTANCE),
 	/* Link: Debayer B (Pad 1)->(Pad 0) Scaler */
-	VIMC_DATA_LINK(DEBAYER_B, 1, SCALER, 0, 0),
+	VIMC_DATA_LINK(DEBAYER_B, 1, SCALER, 0, MEDIA_LNK_FL_INSTANCE),
 	/* Link: RGB/YUV Input (Pad 0)->(Pad 0) Scaler */
 	VIMC_DATA_LINK(RGB_YUV_INPUT, 0, SCALER, 0, 0),
 	/* Link: Scaler (Pad 1)->(Pad 0) RGB/YUV Capture */
@@ -287,6 +288,75 @@ static void vimc_v4l2_dev_release(struct v4l2_device *v4l2_dev)
 	kfree(vimc);
 }
 
+atomic_t seq = ATOMIC_INIT(0);
+
+static int vimc_media_device_open(struct file *filp)
+{
+	struct vimc_ctx *vctx;
+	struct media_ctx *mctx;
+	struct media_devnode *devnode = media_devnode_data(filp);
+	struct vimc_device *dev =
+		container_of(devnode->media_dev, struct vimc_device, mdev);
+	int ret;
+
+	if (!devnode || !dev)
+		return -EINVAL;
+
+	vctx = kzalloc(sizeof(*vctx), GFP_KERNEL);
+	if (!vctx)
+		return -ENOMEM;
+
+	mctx = kzalloc(sizeof(*mctx), GFP_KERNEL);
+	if (!mctx) {
+		ret = -ENOMEM;
+		goto err_free_vctx;
+	}
+
+	vctx->dev = dev;
+
+	ret = media_ctx_init(mctx, devnode->media_dev, &dev->multi_instance_dev);
+	if (ret)
+		goto err_free_mctx;
+
+	ret = media_fh_init(&vctx->fh, devnode);
+	if (ret)
+		goto err_free_mctx;
+
+	vctx->fh.ctx = mctx;
+	media_fh_add(&vctx->fh);
+	filp->private_data = &vctx->fh;
+	vctx->seq = atomic_inc_return(&seq);
+
+	return 0;
+
+err_free_mctx:
+	kfree(mctx);
+err_free_vctx:
+	kfree(vctx);
+	return ret;
+}
+
+static int vimc_media_device_release(struct file *filp)
+{
+	struct media_fh *fh = media_fh(filp);
+	struct vimc_ctx *ctx =
+		container_of(fh, struct vimc_ctx, fh);
+
+	media_fh_del(fh);
+	media_ctx_free(fh->ctx);
+	kfree(fh->ctx);
+	kfree(ctx);
+	filp->private_data = NULL;
+
+	return 0;
+}
+
+static const struct media_file_operations vimc_media_device_fops = {
+	.open = vimc_media_device_open,
+	.ioctl = media_device_ioctl,
+	.release = vimc_media_device_release,
+};
+
 static int vimc_register_devices(struct vimc_device *vimc)
 {
 	int ret;
@@ -348,6 +418,11 @@ err_v4l2_unregister:
 	return ret;
 }
 
+static const struct media_multi_instance_ops vimc_multi_instance_ops = {
+	.device_run = vimc_stream_run,
+	.job_ready = vimc_stream_ready,
+};
+
 static int vimc_probe(struct platform_device *pdev)
 {
 	const struct font_desc *font = find_font("VGA8x16");
@@ -382,13 +457,19 @@ static int vimc_probe(struct platform_device *pdev)
 		 "platform:%s", VIMC_PDEV_NAME);
 	vimc->mdev.dev = &pdev->dev;
 	media_device_init(&vimc->mdev);
+	ret = media_multi_instance_device_init(
+		&vimc->multi_instance_dev,
+		&vimc_multi_instance_ops);
+	if (ret)
+		goto err;
 
 	ret = vimc_register_devices(vimc);
-	if (ret) {
-		media_device_cleanup(&vimc->mdev);
-		kfree(vimc);
-		return ret;
-	}
+	if (ret)
+		goto err;
+
+	vimc->mdev.uses_fh = true;
+	vimc->mdev.devnode->fops = &vimc_media_device_fops;
+
 	/*
 	 * the release cb is set only after successful registration.
 	 * if the registration fails, we release directly from probe
@@ -397,6 +478,11 @@ static int vimc_probe(struct platform_device *pdev)
 	vimc->v4l2_dev.release = vimc_v4l2_dev_release;
 	platform_set_drvdata(pdev, vimc);
 	return 0;
+
+err:
+	media_device_cleanup(&vimc->mdev);
+	kfree(vimc);
+	return ret;
 }
 
 static int vimc_remove(struct platform_device *pdev)
