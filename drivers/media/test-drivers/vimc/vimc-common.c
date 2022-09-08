@@ -4,7 +4,7 @@
  *
  * Copyright (C) 2015-2017 Helen Koike <helen.fornazier@gmail.com>
  */
-
+#define DEBUG
 #include <linux/init.h>
 #include <linux/module.h>
 
@@ -235,20 +235,34 @@ const struct vimc_pix_map *vimc_pix_map_by_pixelformat(u32 pixelformat)
 	return NULL;
 }
 
-static int vimc_get_pix_format(struct media_pad *pad,
+static int vimc_get_pix_format(struct media_ctx *ctx,
+			       struct media_pad *pad,
 			       struct v4l2_pix_format *fmt)
 {
 	if (is_media_entity_v4l2_subdev(pad->entity)) {
 		struct v4l2_subdev *sd =
 			media_entity_to_v4l2_subdev(pad->entity);
 		struct v4l2_subdev_format sd_fmt;
+		struct v4l2_subdev_state *sd_state;
 		const struct vimc_pix_map *pix_map;
 		int ret;
 
-		sd_fmt.which = V4L2_SUBDEV_FORMAT_ACTIVE;
+		if (pad->entity->flags & MEDIA_ENT_FL_MULTI_INSTANCE) {
+			struct media_entity_instance *instance =
+				media_ctx_find_instance_entity(ctx,
+							       pad->entity);
+			if (!instance || !instance->fh_ptr.subdev_fh)
+				return -EINVAL;
+
+			sd_fmt.which = V4L2_SUBDEV_FORMAT_INSTANCE;
+			sd_state = instance->fh_ptr.subdev_fh->instance_state;
+		} else {
+			sd_fmt.which = V4L2_SUBDEV_FORMAT_ACTIVE;
+			sd_state = NULL;
+		}
 		sd_fmt.pad = pad->index;
 
-		ret = v4l2_subdev_call(sd, pad, get_fmt, NULL, &sd_fmt);
+		ret = v4l2_subdev_call(sd, pad, get_fmt, sd_state, &sd_fmt);
 		if (ret)
 			return ret;
 
@@ -264,7 +278,7 @@ static int vimc_get_pix_format(struct media_pad *pad,
 		if (!ved->vdev_get_format)
 			return -ENOIOCTLCMD;
 
-		ved->vdev_get_format(ved, fmt);
+		ved->vdev_get_format(ctx, ved, fmt);
 	} else {
 		return -EINVAL;
 	}
@@ -272,16 +286,16 @@ static int vimc_get_pix_format(struct media_pad *pad,
 	return 0;
 }
 
-int vimc_vdev_link_validate(struct media_link *link)
+int vimc_vdev_link_validate(struct media_ctx *ctx, struct media_link *link)
 {
 	struct v4l2_pix_format source_fmt, sink_fmt;
 	int ret;
 
-	ret = vimc_get_pix_format(link->source, &source_fmt);
+	ret = vimc_get_pix_format(ctx, link->source, &source_fmt);
 	if (ret)
 		return ret;
 
-	ret = vimc_get_pix_format(link->sink, &sink_fmt);
+	ret = vimc_get_pix_format(ctx, link->sink, &sink_fmt);
 	if (ret)
 		return ret;
 
@@ -358,7 +372,8 @@ int vimc_ent_sd_register(struct vimc_ent_device *ved,
 			 u32 function,
 			 u16 num_pads,
 			 struct media_pad *pads,
-			 const struct v4l2_subdev_ops *sd_ops)
+			 const struct v4l2_subdev_ops *sd_ops,
+			 const struct v4l2_subdev_internal_ops *internal_ops)
 {
 	int ret;
 
@@ -369,6 +384,7 @@ int vimc_ent_sd_register(struct vimc_ent_device *ved,
 	v4l2_subdev_init(sd, sd_ops);
 	sd->entity.function = function;
 	sd->entity.ops = &vimc_ent_sd_mops;
+	sd->internal_ops = internal_ops;
 	sd->owner = THIS_MODULE;
 	strscpy(sd->name, name, sizeof(sd->name));
 	v4l2_set_subdevdata(sd, ved);

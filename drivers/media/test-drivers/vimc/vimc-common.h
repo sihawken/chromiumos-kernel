@@ -11,6 +11,7 @@
 #include <linux/platform_device.h>
 #include <linux/slab.h>
 #include <media/media-device.h>
+#include <media/media-fh.h>
 #include <media/v4l2-device.h>
 
 #define VIMC_PDEV_NAME "vimc"
@@ -108,10 +109,14 @@ struct vimc_pix_map {
 struct vimc_ent_device {
 	struct device *dev;
 	struct media_entity *ent;
-	void * (*process_frame)(struct vimc_ent_device *ved,
+	void * (*process_frame)(struct media_ctx *ctx,
+				struct vimc_ent_device *ved,
 				const void *frame);
-	void (*vdev_get_format)(struct vimc_ent_device *ved,
-			      struct v4l2_pix_format *fmt);
+	void (*vdev_get_format)(struct media_ctx *ctx,
+				struct vimc_ent_device *ved,
+				struct v4l2_pix_format *fmt);
+	int (*job_ready)(struct media_ctx *ctx,
+			 struct vimc_ent_device *ved);
 };
 
 /**
@@ -120,13 +125,21 @@ struct vimc_ent_device {
  * @pipe_cfg:	pointer to the vimc pipeline configuration structure
  * @ent_devs:	array of vimc_ent_device pointers
  * @mdev:	the associated media_device parent
+ * @multi_instance_Dev: the associated media_multi_instance_device
  * @v4l2_dev:	Internal v4l2 parent device
  */
 struct vimc_device {
 	const struct vimc_pipeline_config *pipe_cfg;
 	struct vimc_ent_device **ent_devs;
 	struct media_device mdev;
+	struct media_multi_instance_device multi_instance_dev;
 	struct v4l2_device v4l2_dev;
+};
+
+struct vimc_ctx {
+	struct vimc_device *dev;
+	struct media_fh fh;
+	int seq;
 };
 
 /**
@@ -217,6 +230,7 @@ const struct vimc_pix_map *vimc_pix_map_by_pixelformat(u32 pixelformat);
  * @pads:	the array of pads of the entity, the caller should set the
  *		flags of the pads
  * @sd_ops:	pointer to &struct v4l2_subdev_ops.
+ * @internal_ops: pointer to &struct v4l2_subdev_internal_ops.
  *
  * Helper function initialize and register the struct vimc_ent_device and struct
  * v4l2_subdev which represents a subdev node in the topology
@@ -228,15 +242,17 @@ int vimc_ent_sd_register(struct vimc_ent_device *ved,
 			 u32 function,
 			 u16 num_pads,
 			 struct media_pad *pads,
-			 const struct v4l2_subdev_ops *sd_ops);
+			 const struct v4l2_subdev_ops *sd_ops,
+			 const struct v4l2_subdev_internal_ops *internal_ops);
 
 /**
  * vimc_vdev_link_validate - validates a media link
  *
+ * @ctx: pointer to &struct media_ctx
  * @link: pointer to &struct media_link
  *
  * This function calls validates if a media link is valid for streaming.
  */
-int vimc_vdev_link_validate(struct media_link *link);
+int vimc_vdev_link_validate(struct media_ctx *ctx, struct media_link *link);
 
 #endif

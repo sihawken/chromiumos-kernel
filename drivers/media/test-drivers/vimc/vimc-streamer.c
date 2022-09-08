@@ -5,10 +5,9 @@
  * Copyright (C) 2018 Lucas A. M. Magalhães <lucmaga@gmail.com>
  *
  */
-
 #include <linux/init.h>
-#include <linux/freezer.h>
-#include <linux/kthread.h>
+#include <media/media-ctx.h>
+#include <media/v4l2-subdev.h>
 
 #include "vimc-streamer.h"
 
@@ -36,6 +35,22 @@ static struct media_entity *vimc_get_source_entity(struct media_entity *ent)
 	return NULL;
 }
 
+static struct v4l2_subdev_fh *find_subdev_fh(struct vimc_stream *stream,
+					     struct media_entity *ent)
+{
+	struct media_ctx *ctx = stream->pipe.graph.ctx;
+	struct media_entity_instance *instance;
+
+	if (ent->obj_type != MEDIA_ENTITY_TYPE_V4L2_SUBDEV)
+		return NULL;
+
+	instance = media_ctx_find_instance_entity(ctx, ent);
+	if (!instance)
+		return NULL;
+
+	return instance->fh_ptr.subdev_fh;
+}
+
 /**
  * vimc_streamer_pipeline_terminate - Disable stream in all ved in stream
  *
@@ -49,6 +64,7 @@ static void vimc_streamer_pipeline_terminate(struct vimc_stream *stream)
 {
 	struct vimc_ent_device *ved;
 	struct v4l2_subdev *sd;
+	struct v4l2_subdev_fh *fh;
 
 	while (stream->pipe_size) {
 		stream->pipe_size--;
@@ -59,7 +75,8 @@ static void vimc_streamer_pipeline_terminate(struct vimc_stream *stream)
 			continue;
 
 		sd = media_entity_to_v4l2_subdev(ved->ent);
-		v4l2_subdev_call(sd, video, s_stream, 0);
+		fh = find_subdev_fh(stream, &sd->entity);
+		v4l2_subdev_call(sd, video, s_stream, fh, 0);
 	}
 }
 
@@ -82,6 +99,7 @@ static int vimc_streamer_pipeline_init(struct vimc_stream *stream,
 	struct media_entity *entity;
 	struct video_device *vdev;
 	struct v4l2_subdev *sd;
+	struct v4l2_subdev_fh *fh;
 	int ret = 0;
 
 	stream->pipe_size = 0;
@@ -94,7 +112,8 @@ static int vimc_streamer_pipeline_init(struct vimc_stream *stream,
 
 		if (is_media_entity_v4l2_subdev(ved->ent)) {
 			sd = media_entity_to_v4l2_subdev(ved->ent);
-			ret = v4l2_subdev_call(sd, video, s_stream, 1);
+			fh = find_subdev_fh(stream, &sd->entity);
+			ret = v4l2_subdev_call(sd, video, s_stream, fh, 1);
 			if (ret && ret != -ENOIOCTLCMD) {
 				dev_err(ved->dev, "subdev_call error %s\n",
 					ved->ent->name);
@@ -134,45 +153,6 @@ static int vimc_streamer_pipeline_init(struct vimc_stream *stream,
 }
 
 /**
- * vimc_streamer_thread - Process frames through the pipeline
- *
- * @data:	vimc_stream struct of the current stream
- *
- * From the source to the sink, gets a frame from each subdevice and send to
- * the next one of the pipeline at a fixed framerate.
- *
- * Return:
- * Always zero (created as ``int`` instead of ``void`` to comply with
- * kthread API).
- */
-static int vimc_streamer_thread(void *data)
-{
-	struct vimc_stream *stream = data;
-	u8 *frame = NULL;
-	int i;
-
-	set_freezable();
-
-	for (;;) {
-		try_to_freeze();
-		if (kthread_should_stop())
-			break;
-
-		for (i = stream->pipe_size - 1; i >= 0; i--) {
-			frame = stream->ved_pipeline[i]->process_frame(
-					stream->ved_pipeline[i], frame);
-			if (!frame || IS_ERR(frame))
-				break;
-		}
-		//wait for 60hz
-		set_current_state(TASK_UNINTERRUPTIBLE);
-		schedule_timeout(HZ / 60);
-	}
-
-	return 0;
-}
-
-/**
  * vimc_streamer_s_stream - Start/stop the streaming on the media pipeline
  *
  * @stream:	the pointer to the stream structure of the current stream
@@ -197,42 +177,64 @@ int vimc_streamer_s_stream(struct vimc_stream *stream,
 		return -EINVAL;
 
 	if (enable) {
-		if (stream->kthread)
+		if (stream->streaming)
 			return 0;
 
 		ret = vimc_streamer_pipeline_init(stream, ved);
 		if (ret)
 			return ret;
 
-		stream->kthread = kthread_run(vimc_streamer_thread, stream,
-					      "vimc-streamer thread");
-
-		if (IS_ERR(stream->kthread)) {
-			ret = PTR_ERR(stream->kthread);
-			dev_err(ved->dev, "kthread_run failed with %d\n", ret);
-			vimc_streamer_pipeline_terminate(stream);
-			stream->kthread = NULL;
-			return ret;
-		}
+		stream->streaming = true;
 
 	} else {
-		if (!stream->kthread)
+		if (!stream->streaming)
 			return 0;
-
-		ret = kthread_stop(stream->kthread);
-		/*
-		 * kthread_stop returns -EINTR in cases when streamon was
-		 * immediately followed by streamoff, and the thread didn't had
-		 * a chance to run. Ignore errors to stop the stream in the
-		 * pipeline.
-		 */
-		if (ret)
-			dev_dbg(ved->dev, "kthread_stop returned '%d'\n", ret);
-
-		stream->kthread = NULL;
-
+		
 		vimc_streamer_pipeline_terminate(stream);
+		stream->streaming = false;
 	}
 
 	return 0;
+}
+
+void vimc_stream_run(void *priv)
+{
+	struct vimc_stream *stream = priv;
+	struct media_ctx *ctx;
+	u8 *frame = NULL;
+	int i;
+
+	if (!stream)
+		return;
+
+	ctx = stream->pipe.graph.ctx;
+
+	for (i = stream->pipe_size - 1; i >= 0; i--) {
+		frame = stream->ved_pipeline[i]->process_frame(
+				stream->pipe.graph.ctx,
+				stream->ved_pipeline[i], frame);
+		if (!frame || IS_ERR(frame))
+			break;
+	}
+
+	media_ctx_job_finish(ctx);
+}
+
+int vimc_stream_ready(void *priv)
+{
+	struct vimc_stream *stream = priv;
+	struct media_ctx *ctx = stream->pipe.graph.ctx;
+	int i;
+
+	if (!stream || !stream->streaming)
+		return 0;
+
+	for (i = stream->pipe_size - 1; i >= 0; i--) {
+		struct vimc_ent_device *dev = stream->ved_pipeline[i];
+
+		if (dev->job_ready && !dev->job_ready(ctx, dev))
+			return 0;
+	}
+
+	return 1;
 }

@@ -190,7 +190,8 @@ static const struct v4l2_subdev_pad_ops vimc_sensor_pad_ops = {
 	.set_fmt		= vimc_sensor_set_fmt,
 };
 
-static void *vimc_sensor_process_frame(struct vimc_ent_device *ved,
+static void *vimc_sensor_process_frame(struct media_ctx *ctx,
+				       struct vimc_ent_device *ved,
 				       const void *sink_frame)
 {
 	struct vimc_sensor_device *vsensor =
@@ -242,7 +243,9 @@ static void *vimc_sensor_process_frame(struct vimc_ent_device *ved,
 	return vsensor->frame;
 }
 
-static int vimc_sensor_s_stream(struct v4l2_subdev *sd, int enable)
+static int vimc_sensor_s_stream(struct v4l2_subdev *sd,
+				struct v4l2_subdev_fh *fh,
+				int enable)
 {
 	struct vimc_sensor_device *vsensor =
 				container_of(sd, struct vimc_sensor_device, sd);
@@ -425,7 +428,7 @@ static struct vimc_ent_device *vimc_sensor_add(struct vimc_device *vimc,
 	ret = vimc_ent_sd_register(&vsensor->ved, &vsensor->sd, v4l2_dev,
 				   vcfg_name,
 				   MEDIA_ENT_F_CAM_SENSOR, 1, &vsensor->pad,
-				   &vimc_sensor_ops);
+				   &vimc_sensor_ops, NULL);
 	if (ret)
 		goto err_free_tpg;
 
