@@ -16,6 +16,24 @@
       "message": "Don\u0027t you need to export the symbol for `amd_cache_northbridges` in this series?",
       "revId": "c8763708fc45ae96fef3810697c4dfda59defb39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "810efaf5_15580271",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-09-09T13:38:47Z",
+      "side": 1,
+      "message": "It is already [exported](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.10/arch/x86/kernel/amd_nb.c;l\u003d327) and I\u0027m including `\u003casm/amd_nb.h\u003e` in this CL.",
+      "parentUuid": "c7d81a0e_25aabcdb",
+      "revId": "c8763708fc45ae96fef3810697c4dfda59defb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
