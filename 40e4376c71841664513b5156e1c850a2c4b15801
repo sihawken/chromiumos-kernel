@@ -295,6 +295,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6bc4bce_f51f9fab",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-09-09T07:08:04Z",
+      "side": 1,
+      "message": "\u003e How about if you just export  amd_cache_northbridges  as a symbol and then it can be called twice?  You can call it in your really early use case and set it up so when it gets called later it\u0027s a no-op.\n\nYeah, this sounds really good. Have tried this before but then `amd_cache_northbridges` was failing on guybrush and I dropped this idea. With a cherry-pick below everything is working good. This is the cleanest solution I believe.\n\n\u003e Yeah I think some commits need to come back for it still for you to use it on Guybrush and Skyrim.\n\nCreated a buganizer ticket for this and prepare a cherry pick which is visible in this patch train.",
+      "parentUuid": "4352518d_c2270cfe",
+      "revId": "40e4376c71841664513b5156e1c850a2c4b15801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "140ccd65_f672d8fc",
@@ -342,6 +360,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe92aac_e0d80665",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-09-09T07:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95bfc5b5_c019ee83",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 49
+      },
+      "revId": "40e4376c71841664513b5156e1c850a2c4b15801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff2bd0a7_cf84d72c",
@@ -355,6 +397,24 @@
       "writtenOn": "2022-08-12T21:44:27Z",
       "side": 1,
       "message": "Need to cherry-pick commit changing this field from upstream to chromeos-5.10.",
+      "revId": "40e4376c71841664513b5156e1c850a2c4b15801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "783ccc15_44ba0c54",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-09-09T07:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff2bd0a7_cf84d72c",
       "revId": "40e4376c71841664513b5156e1c850a2c4b15801",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
