@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "575aa18d_5170278c",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-09-09T20:30:59Z",
+      "side": 1,
+      "message": "Thanks for the pointer! I will encounter this only when preparing patch for upstream.\n\nI believe we should cherry-pick `e1907d37514b8564ba18b4a768a35beee71cb011` to chromeos-5.10 and then apply this CL - properly modified - on top of this. What do you think?",
+      "parentUuid": "9257a03f_31ecdf2b",
+      "revId": "c8763708fc45ae96fef3810697c4dfda59defb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76e05041_3719882e",
         "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
         "patchSetId": 2
@@ -67,6 +85,30 @@
       "writtenOn": "2022-09-09T15:50:21Z",
       "side": 1,
       "message": "Does `psp_wait_cmd()` returning mean that the PSP has completed the command, or just consumed it and has started working on it (but hasn\u0027t necessarily completed it yet)?\n\nIf it\u0027s the latter, then this is racing the PSP and should also poll like `psp_wait_cmd()`.\n\nNote that this is based on the comment in `psp_wait_cmd()` which just states it\u0027s waiting for the command to be consumed, rather than completed.",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 14
+      },
+      "revId": "c8763708fc45ae96fef3810697c4dfda59defb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "726a433a_10e757b8",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-09-09T20:30:59Z",
+      "side": 1,
+      "message": "Not sure I get you correctly, but here is my explanation for `ACQUIRE` case.\n\nEven if PSP consumed (we returned from `psp_send_cmd()`) the `ACQUIRE` command it doesn\u0027t mean that bus is granted to x86. Status of the command (either `STS_OK` or `BUS_BUSY`) is checked later on (`check_i2c_req_sts()`). If bus is busy we will need to re-send the command. So we may say that in case of BUS_BUSY command is not completed - but this is probably not precise.\n\nComing back to the question - at the time we get out from `psp_wait_cmd()` PSP will no longer modify MBOX_STS field. This means that command is _completed_.",
+      "parentUuid": "76e05041_3719882e",
       "range": {
         "startLine": 177,
         "startChar": 0,
