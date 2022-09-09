@@ -68,6 +68,24 @@
       "message": "Although the change looks good, I would rather prefer doing it differently.\nAlso, ath11k_core_start_firmware() is a bit odd place to call device_get_mac_address().\n\nCan we make the changes in ath11k_mac_register()?\n\nLet\u0027s overwrite the mac_address that firmware provides in ath11k_mac_register().",
       "revId": "737e260422916693c6a82c78a3c5f704b9cda2fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "820834e7_6b3c1845",
+        "filename": "drivers/net/wireless/ath/ath11k/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2022-09-09T04:31:24Z",
+      "side": 1,
+      "message": "Sure thing! The patch is updated and tested on my side.",
+      "parentUuid": "4813d434_5492a954",
+      "revId": "737e260422916693c6a82c78a3c5f704b9cda2fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
