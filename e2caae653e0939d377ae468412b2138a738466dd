@@ -16,6 +16,24 @@
       "message": "jingyuan@ I thought only 4.4 needed the patch. Could you please provide some more context for applying the patch to 4.14? Thanks",
       "revId": "e2caae653e0939d377ae468412b2138a738466dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "466a4e82_9b0d5d61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536107
+      },
+      "writtenOn": "2022-09-09T22:00:40Z",
+      "side": 1,
+      "message": "I ran the gamepad test on all kernel versions just to make sure. I see the kernel crash also happens on 4.14 (Ampton). So I applied the patch to 4.14 as well. 4.19 - 5.15 look good to me.",
+      "parentUuid": "1eaa878f_d80c00cd",
+      "revId": "e2caae653e0939d377ae468412b2138a738466dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
