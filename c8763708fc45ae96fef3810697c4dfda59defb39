@@ -34,6 +34,29 @@
       "parentUuid": "c7d81a0e_25aabcdb",
       "revId": "c8763708fc45ae96fef3810697c4dfda59defb39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e05041_3719882e",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-09-09T15:50:21Z",
+      "side": 1,
+      "message": "Does `psp_wait_cmd()` returning mean that the PSP has completed the command, or just consumed it and has started working on it (but hasn\u0027t necessarily completed it yet)?\n\nIf it\u0027s the latter, then this is racing the PSP and should also poll like `psp_wait_cmd()`.\n\nNote that this is based on the comment in `psp_wait_cmd()` which just states it\u0027s waiting for the command to be consumed, rather than completed.",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 14
+      },
+      "revId": "c8763708fc45ae96fef3810697c4dfda59defb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
