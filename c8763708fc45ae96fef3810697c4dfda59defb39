@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cfbebf7_9c47d719",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-09-09T20:35:13Z",
+      "side": 1,
+      "message": "LGTM with Mario\u0027s comments addressed.",
+      "revId": "c8763708fc45ae96fef3810697c4dfda59defb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7d81a0e_25aabcdb",
@@ -109,6 +126,30 @@
       "side": 1,
       "message": "Not sure I get you correctly, but here is my explanation for `ACQUIRE` case.\n\nEven if PSP consumed (we returned from `psp_send_cmd()`) the `ACQUIRE` command it doesn\u0027t mean that bus is granted to x86. Status of the command (either `STS_OK` or `BUS_BUSY`) is checked later on (`check_i2c_req_sts()`). If bus is busy we will need to re-send the command. So we may say that in case of BUS_BUSY command is not completed - but this is probably not precise.\n\nComing back to the question - at the time we get out from `psp_wait_cmd()` PSP will no longer modify MBOX_STS field. This means that command is _completed_.",
       "parentUuid": "76e05041_3719882e",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 14
+      },
+      "revId": "c8763708fc45ae96fef3810697c4dfda59defb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "066fc7c5_50ac7a8d",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-09-09T20:35:13Z",
+      "side": 1,
+      "message": "\u003e Coming back to the question - at the time we get out from  psp_wait_cmd()  PSP will no longer modify MBOX_STS field. This means that command is _completed_.\n\nThis is what I was wondering about. Thanks.",
+      "parentUuid": "726a433a_10e757b8",
       "range": {
         "startLine": 177,
         "startChar": 0,
