@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9257a03f_31ecdf2b",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1515362
+      },
+      "writtenOn": "2022-09-09T16:05:29Z",
+      "side": 1,
+      "message": "Ah I\u0027m thinking about upstream.  Take a look at `e1907d37514b8564ba18b4a768a35beee71cb011`.  That might need to be reverted upstream then for this series to work.",
+      "parentUuid": "810efaf5_15580271",
+      "revId": "c8763708fc45ae96fef3810697c4dfda59defb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76e05041_3719882e",
         "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
         "patchSetId": 2
