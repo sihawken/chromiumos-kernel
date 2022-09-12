@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9bd24b4_a7f58b4d",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1515362
+      },
+      "writtenOn": "2022-09-12T15:39:56Z",
+      "side": 1,
+      "message": "Yup, that sounds good to me.",
+      "parentUuid": "575aa18d_5170278c",
+      "revId": "c8763708fc45ae96fef3810697c4dfda59defb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76e05041_3719882e",
         "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
         "patchSetId": 2
