@@ -508,6 +508,7 @@ static int mt7921_config(struct ieee80211_hw *hw, u32 changed)
 						    IEEE80211_IFACE_ITER_RESUME_ALL,
 						    mt7921_sniffer_interface_iter, dev);
 		dev->mt76.rxfilter = mt76_rr(dev, MT_WF_RFCR(0));
+		dev_info(dev->mt76.dev, "[%s] mt76.rxfilter=0x%08x\n", __FUNCTION__,dev->mt76.rxfilter);
 		mt7921_set_runtime_pm(dev);
 	}
 
@@ -550,6 +551,11 @@ static void mt7921_configure_filter(struct ieee80211_hw *hw,
 		phy->rxfilter |= !(flags & FIF_##_flag) * (_hw);	\
 	} while (0)
 
+	dev_info(dev->mt76.dev, "------------------------------------------------------\n", __FUNCTION__);
+	dev_info(dev->mt76.dev, "[%s] changed_flags=0x%08x\n", __FUNCTION__,changed_flags);
+	dev_info(dev->mt76.dev, "[%s] 1.rxfilter0=0x%08x\n", __FUNCTION__,phy->rxfilter);
+	dev_info(dev->mt76.dev, "[%s] total_flags=0x%08x\n", __FUNCTION__,*total_flags);
+
 	mt7921_mutex_acquire(dev);
 
 	phy->rxfilter &= ~(MT_WF_RFCR_DROP_OTHER_BSS |
@@ -576,12 +582,17 @@ static void mt7921_configure_filter(struct ieee80211_hw *hw,
 			     MT_WF_RFCR_DROP_NDPA);
 
 	*total_flags = flags;
+	dev_info(dev->mt76.dev, "[%s] 2.rxfilter0=0x%08x\n", __FUNCTION__,phy->rxfilter);
 	mt76_wr(dev, MT_WF_RFCR(0), phy->rxfilter);
+
+	dev_info(dev->mt76.dev, "[%s] 3.rxfilter0=0x%08x\n", __FUNCTION__,mt76_rr(dev, MT_WF_RFCR(0)));
 
 	if (*total_flags & FIF_CONTROL)
 		mt76_clear(dev, MT_WF_RFCR1(0), ctl_flags);
 	else
 		mt76_set(dev, MT_WF_RFCR1(0), ctl_flags);
+
+	dev_info(dev->mt76.dev, "[%s] 4.rxfilter1=0x%08x\n", __FUNCTION__,mt76_rr(dev, MT_WF_RFCR1(0)));
 
 	mt7921_mutex_release(dev);
 }
