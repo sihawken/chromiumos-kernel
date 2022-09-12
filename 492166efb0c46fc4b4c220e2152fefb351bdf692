@@ -16,6 +16,23 @@
       "message": "Hi David, please take a look and help merge the patch, thanks!",
       "revId": "492166efb0c46fc4b4c220e2152fefb351bdf692",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af1d8fe_5a5d645f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-12T15:38:19Z",
+      "side": 1,
+      "message": "@sean wang, can you verify the CL?",
+      "revId": "492166efb0c46fc4b4c220e2152fefb351bdf692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
