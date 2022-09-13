@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "150deb18_8ae57587",
+        "filename": "sound/soc/sof/ipc3-pcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1513304
+      },
+      "writtenOn": "2022-09-13T05:51:29Z",
+      "side": 1,
+      "message": "please ref: sof_pcm_hw_params\ndefault value is 0.",
+      "parentUuid": "3b274089_7c0fd8f9",
+      "revId": "6b2bdc540d51c52c80d2000262f1c7bcb2c6d52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fea29785_908394bf",
         "filename": "sound/soc/sof/sof-priv.h",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-13T03:38:37Z",
       "side": 1,
       "message": "you add cont_update_posn below, so I think you also add comment here. Can you send another patch to fix this?",
+      "revId": "6b2bdc540d51c52c80d2000262f1c7bcb2c6d52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e760e6ac_f2ccf858",
+        "filename": "sound/soc/sof/sof-priv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1513304
+      },
+      "writtenOn": "2022-09-13T05:51:29Z",
+      "side": 1,
+      "message": "this patch is upstream patch porting back. will keep this in current patch and need to send incremental patch to fixing this.",
+      "parentUuid": "fea29785_908394bf",
       "revId": "6b2bdc540d51c52c80d2000262f1c7bcb2c6d52e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
