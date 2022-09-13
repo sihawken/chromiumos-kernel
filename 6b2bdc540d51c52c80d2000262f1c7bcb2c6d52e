@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b274089_7c0fd8f9",
+        "filename": "sound/soc/sof/ipc3-pcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1544051
+      },
+      "writtenOn": "2022-09-13T03:38:37Z",
+      "side": 1,
+      "message": "I think this value is new member, is that reasonable to read the value without init it? Do we need to change somewhere else to give platform_params-\u003econt_update_posn value?",
+      "revId": "6b2bdc540d51c52c80d2000262f1c7bcb2c6d52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea29785_908394bf",
+        "filename": "sound/soc/sof/sof-priv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1544051
+      },
+      "writtenOn": "2022-09-13T03:38:37Z",
+      "side": 1,
+      "message": "you add cont_update_posn below, so I think you also add comment here. Can you send another patch to fix this?",
+      "revId": "6b2bdc540d51c52c80d2000262f1c7bcb2c6d52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
