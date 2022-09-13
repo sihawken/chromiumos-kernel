@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eaa22b5_9efaf024",
+        "filename": "drivers/md/dm-crypt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3573,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2022-09-13T23:23:39Z",
+      "side": 1,
+      "message": "No you are right, this was more of a hack to get things working at the time. Stacked devices should already get the current queue limits for stacking devices via blk_set_stacking_limits.",
+      "parentUuid": "3a77f32f_dfa9f9bd",
+      "range": {
+        "startLine": 3573,
+        "startChar": 1,
+        "endLine": 3573,
+        "endChar": 47
+      },
+      "revId": "ad7f78a1169441a97365c6cbdc2437686abfbb91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ce62dc3_07a3f21c",
@@ -78,6 +102,30 @@
       "writtenOn": "2022-07-18T00:49:57Z",
       "side": 1,
       "message": "Is this correct? it assumes 512 blocks, should it account for what the dm target hints?",
+      "range": {
+        "startLine": 1871,
+        "startChar": 2,
+        "endLine": 1871,
+        "endChar": 52
+      },
+      "revId": "ad7f78a1169441a97365c6cbdc2437686abfbb91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "151e98d4_a55513dd",
+        "filename": "drivers/md/dm-table.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2022-09-13T23:23:39Z",
+      "side": 1,
+      "message": "yeah, same as the other one; fixed to only set to 0 on disabling.",
+      "parentUuid": "0ce62dc3_07a3f21c",
       "range": {
         "startLine": 1871,
         "startChar": 2,
@@ -111,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1a91629_6e02a271",
+        "filename": "drivers/md/dm-thin.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4069,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2022-09-13T23:23:39Z",
+      "side": 1,
+      "message": "left over hack.",
+      "parentUuid": "9345b3b1_4fe46006",
+      "range": {
+        "startLine": 4069,
+        "startChar": 1,
+        "endLine": 4069,
+        "endChar": 47
+      },
+      "revId": "ad7f78a1169441a97365c6cbdc2437686abfbb91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79814b6c_c0fb569f",
@@ -124,6 +196,30 @@
       "writtenOn": "2022-07-18T00:49:57Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 4474,
+        "startChar": 1,
+        "endLine": 4474,
+        "endChar": 46
+      },
+      "revId": "ad7f78a1169441a97365c6cbdc2437686abfbb91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e6a15e5_6ab2ca32",
+        "filename": "drivers/md/dm-thin.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4474,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2022-09-13T23:23:39Z",
+      "side": 1,
+      "message": "matched discards here to be consistent;",
+      "parentUuid": "79814b6c_c0fb569f",
       "range": {
         "startLine": 4474,
         "startChar": 1,
