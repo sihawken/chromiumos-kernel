@@ -2600,6 +2600,14 @@ static void btusb_mtk_dump_cr_pcie(void)
 	btusb_mtk_reg_read(data, 0x740310FC, &val);
 	btusb_mtk_reg_read(data, 0x74031090, &val);
 	btusb_mtk_reg_read(data, 0x74031118, &val);
+
+	btusb_mtk_reg_write(data, 0x74030168, 0x22330100);
+	btusb_mtk_reg_write(data, 0x74030164, 0x81800100);
+	btusb_mtk_reg_read(data, 0x7403002C, &val);
+	btusb_mtk_reg_write(data, 0x74070950, 0x001D004A);
+	btusb_mtk_reg_read(data, 0x740709BC, &val);
+
+	btusb_mtk_reg_read(data, 0x74070A70, &val);
 }
 EXPORT_SYMBOL(btusb_mtk_dump_cr_pcie);
 
