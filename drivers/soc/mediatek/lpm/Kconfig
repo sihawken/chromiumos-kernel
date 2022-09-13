@@ -1,0 +1,35 @@
+config MTK_LOW_POWER_MODULE
+	tristate "Meditaek Low Power Module"
+	default y
+	help
+	  For MediaTek Low Power Module, such as CPU idle,
+	  CPU suspend low power enhencement.
+	  Select "y" if you want to enable low power features.
+	  Select "n" if unsure.
+
+config MTK_LPM_COMMON
+	tristate "Meditaek Low Power common Module"
+	help
+	  Select MTK_LPM_COMMON then Mediatek low module
+	  common feature will be enabled. The common
+	  feature will support basic LPM features.
+	  This config doesn't include debug related features.
+
+config MTK_LPM_DBG_COMMON
+	tristate "Meditaek Low Power common debug Module"
+	help
+	  Select MTK_LPM_DBG_COMMON then Mediatek low module
+	  common debug feature will be enabled. The common debug
+	  feature will support basic debug control and show the
+	  information to console.
+
+config MTK_LPM_MT8188
+	tristate "Specify Mediatek LPM Platform is MT8188"
+	default y
+	depends on MTK_LOW_POWER_MODULE
+	select MTK_LPM_DBG_COMMON
+	help
+	  Select MediaTek Low Power Module Platform is MT8188
+	  for power management.
+	  Set Y to select this feature for specific platform-mt8188.
+	  If unsure, set N to disable.

@@ -91,5 +91,6 @@ config MTK_IDDBG
 	help
 	  MTK_IDDBG
 
+source "drivers/soc/mediatek/lpm/Kconfig"
 
 endmenu

@@ -9,3 +9,4 @@ obj-$(CONFIG_MTK_MMSYS) += mtk-mmsys.o
 obj-$(CONFIG_MTK_MMSYS) += mtk-mutex.o
 obj-$(CONFIG_MTK_SVS) += mtk-svs.o
 obj-$(CONFIG_MTK_IDDBG) += dbg-util.o iddbg.o rgdbg.o spmdbg.o srdbg.o
+obj-$(CONFIG_MTK_LOW_POWER_MODULE) += lpm/
