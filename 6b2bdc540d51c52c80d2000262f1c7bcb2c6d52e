@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ef66f54_5fa0cf59",
+        "filename": "sound/soc/sof/ipc3-pcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1544051
+      },
+      "writtenOn": "2022-09-13T09:24:39Z",
+      "side": 1,
+      "message": "I see. Can we wait another upstream patch contain dsp-\u003eops-\u003epcm_hw_params callback change and merge them together?",
+      "parentUuid": "a31e0a40_657a9706",
+      "revId": "6b2bdc540d51c52c80d2000262f1c7bcb2c6d52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fea29785_908394bf",
         "filename": "sound/soc/sof/sof-priv.h",
         "patchSetId": 1
