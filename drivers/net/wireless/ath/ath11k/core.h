@@ -868,6 +868,8 @@ struct ath11k_base {
 		u32 subsystem_device;
 	} id;
 
+	struct work_struct sram_dump_work;
+
 	/* must be last */
 	u8 drv_priv[0] __aligned(sizeof(void *));
 };

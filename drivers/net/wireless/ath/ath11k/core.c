@@ -9,6 +9,7 @@
 #include <linux/remoteproc.h>
 #include <linux/firmware.h>
 #include <linux/of.h>
+#include <linux/devcoredump.h>
 #include "core.h"
 #include "dp_tx.h"
 #include "dp_rx.h"
@@ -1405,6 +1406,42 @@ static void ath11k_core_restart(struct work_struct *work)
 		ath11k_core_post_reconfigure_recovery(ab);
 }
 
+static void ath11k_core_dump_sram(struct work_struct *work)
+{
+	struct ath11k_base *ab = container_of(work, struct ath11k_base,
+					      sram_dump_work);
+	u8 *buf;
+	u32 start, end;
+	int ret;
+
+	if (!ab->hw_params.sram_dump)
+		return;
+
+	start = ab->hw_params.sram_dump->start;
+	end = ab->hw_params.sram_dump->end;
+
+	buf = vzalloc(end - start + 1);
+	if (!buf) {
+		ath11k_warn(ab, "%s: failed to alloc mem for sram dump\n",
+			    __func__);
+		goto exit;
+	}
+
+	ret = ath11k_hif_dump_sram(ab, buf, start, end);
+	if (ret) {
+		ath11k_warn(ab, "failed to dump sram: %d\n", ret);
+		vfree(buf);
+		goto exit;
+	}
+
+	dev_coredumpv(ab->dev, buf,
+		      le32_to_cpu(end - start + 1), GFP_KERNEL);
+
+exit:
+	queue_work(ab->workqueue_aux, &ab->reset_work);
+	return;
+}
+
 static void ath11k_core_reset(struct work_struct *work)
 {
 	struct ath11k_base *ab = container_of(work, struct ath11k_base, reset_work);
@@ -1590,6 +1627,8 @@ struct ath11k_base *ath11k_core_alloc(struct device *dev, size_t priv_size,
 	INIT_WORK(&ab->update_11d_work, ath11k_update_11d);
 	INIT_WORK(&ab->rfkill_work, ath11k_rfkill_work);
 	INIT_WORK(&ab->reset_work, ath11k_core_reset);
+	if (ab->hw_params.sram_dump)
+		INIT_WORK(&ab->sram_dump_work, ath11k_core_dump_sram);
 	timer_setup(&ab->rx_replenish_retry, ath11k_ce_rx_replenish_retry, 0);
 	init_completion(&ab->htc_suspend);
 	init_completion(&ab->wow.wakeup_completed);
