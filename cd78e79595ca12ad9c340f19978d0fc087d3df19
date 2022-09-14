@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d372b2c_9c631750",
+        "filename": "arch/x86/kernel/cpu/bugs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2022-09-14T19:53:36Z",
+      "side": 1,
+      "message": "This case falls through.  I don\u0027t think this was intended.",
+      "range": {
+        "startLine": 1209,
+        "startChar": 1,
+        "endLine": 1209,
+        "endChar": 22
+      },
+      "revId": "cd78e79595ca12ad9c340f19978d0fc087d3df19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
