@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70cbd26c_d9904570",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-09-14T17:28:12Z",
+      "side": 1,
+      "message": "I guess there\u0027s no such conflict with hw_params() or set_fmt()?",
+      "revId": "e3d055fe767a6bea619d8cb0d4dfa1ec4f14452d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
