@@ -857,6 +857,9 @@ static int venc_set_properties(struct venus_inst *inst)
 	if (inst->fmt_cap->pixfmt == V4L2_PIX_FMT_HEVC) {
 		quant_range.min_qp = ctr->hevc_min_qp;
 		quant_range.max_qp = ctr->hevc_max_qp;
+	} else if (inst->fmt_cap->pixfmt == V4L2_PIX_FMT_VP8) {
+		quant_range.min_qp = ctr->vp8_min_qp;
+		quant_range.max_qp = ctr->vp8_max_qp;
 	} else {
 		quant_range.min_qp = ctr->h264_min_qp;
 		quant_range.max_qp = ctr->h264_max_qp;
