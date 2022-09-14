@@ -16,6 +16,24 @@
       "message": "Can you attach the 5.10 bug this fixes to?",
       "revId": "37f5015e48918104e797b8381a045e3e718cd3cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cad9d8fa_3374ea78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1436607
+      },
+      "writtenOn": "2022-09-14T05:51:10Z",
+      "side": 1,
+      "message": "Fixed the ripple on 30% gray, found this issue on mt8183 makomo. mentioned in the bug b:241180467",
+      "parentUuid": "9a8f2094_01ad4999",
+      "revId": "37f5015e48918104e797b8381a045e3e718cd3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
