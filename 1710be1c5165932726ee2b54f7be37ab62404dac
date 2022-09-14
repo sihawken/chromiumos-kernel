@@ -16,6 +16,24 @@
       "message": "AS mentioned in the previous patch - this one and https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3889441 are in the wrong order",
       "revId": "1710be1c5165932726ee2b54f7be37ab62404dac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba4e55ff_758ee18f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129721
+      },
+      "writtenOn": "2022-09-14T12:15:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90201d4b_0612637a",
+      "revId": "1710be1c5165932726ee2b54f7be37ab62404dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
