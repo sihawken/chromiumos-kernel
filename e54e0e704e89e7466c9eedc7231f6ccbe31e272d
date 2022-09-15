@@ -16,6 +16,23 @@
       "message": "LGTM, thanks!",
       "revId": "e54e0e704e89e7466c9eedc7231f6ccbe31e272d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc7496a1_ace20dbb",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2022-09-15T04:22:20Z",
+      "side": 1,
+      "message": "I think it\u0027s no harm to set this flag for RTL8852CE, but we don\u0027t need this while using Alt. settings 6. Is my understanding correct?",
+      "revId": "e54e0e704e89e7466c9eedc7231f6ccbe31e272d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
