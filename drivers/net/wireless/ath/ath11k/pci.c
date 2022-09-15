@@ -12,6 +12,7 @@
 #include "hif.h"
 #include "mhi.h"
 #include "debug.h"
+#include "coredump.h"
 
 #define ATH11K_PCI_BAR_NUM		0
 #define ATH11K_PCI_DMA_MASK		32
@@ -1422,6 +1423,7 @@ static int ath11k_pci_probe(struct pci_dev *pdev,
 	ab->hif.ops = &ath11k_pci_hif_ops;
 	pci_set_drvdata(pdev, ab);
 	spin_lock_init(&ab_pci->window_lock);
+	INIT_WORK(&ab_pci->rddm_worker, ath11k_mhi_pm_rddm_worker);
 
 	ret = ath11k_pci_claim(ab_pci, pdev);
 	if (ret) {
