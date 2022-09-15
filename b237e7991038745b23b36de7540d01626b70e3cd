@@ -16,6 +16,24 @@
       "message": "Looks good to me but there\u0027s a merge conflict. Hilda, would you please take a look at it?",
       "revId": "b237e7991038745b23b36de7540d01626b70e3cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06fe04fd_74a93344",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-09-15T04:42:18Z",
+      "side": 1,
+      "message": "Ying, did you try to manually cherry-pick this CL and observe the merge conflict, or you only observed the merge conflict reported by gerrit?\n\nGerrit doesn\u0027t do a good job at reporting merge conflict, see b/229638192.",
+      "parentUuid": "011e7b4f_cc8c0bbb",
+      "revId": "b237e7991038745b23b36de7540d01626b70e3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
