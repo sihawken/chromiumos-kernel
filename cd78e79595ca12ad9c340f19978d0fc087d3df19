@@ -22,6 +22,30 @@
       },
       "revId": "cd78e79595ca12ad9c340f19978d0fc087d3df19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a6d9b1b_1e929fd6",
+        "filename": "arch/x86/kernel/cpu/bugs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-09-15T00:11:52Z",
+      "side": 1,
+      "message": "Thanks for catching that, fixed.",
+      "parentUuid": "7d372b2c_9c631750",
+      "range": {
+        "startLine": 1209,
+        "startChar": 1,
+        "endLine": 1209,
+        "endChar": 22
+      },
+      "revId": "cd78e79595ca12ad9c340f19978d0fc087d3df19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
