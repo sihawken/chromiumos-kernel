@@ -582,6 +582,8 @@ static void mt7921_configure_filter(struct ieee80211_hw *hw,
 			     MT_WF_RFCR_DROP_NDPA);
 
 	*total_flags = flags;
+	// drop not unicast to me frames
+	phy->rxfilter |= MT_WF_RFCR_DROP_OTHER_UC;
 	dev_info(dev->mt76.dev, "[%s] 2.rxfilter0=0x%08x\n", __FUNCTION__,phy->rxfilter);
 	mt76_wr(dev, MT_WF_RFCR(0), phy->rxfilter);
 
