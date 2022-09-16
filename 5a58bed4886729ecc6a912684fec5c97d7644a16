@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7e6b690_03d11b6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-09-16T16:27:46Z",
+      "side": 1,
+      "message": "nit: should follow the new",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "5a58bed4886729ecc6a912684fec5c97d7644a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "48626749_ec2f2ca1",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -19,6 +42,29 @@
         "startChar": 0,
         "endLine": 16,
         "endChar": 50
+      },
+      "revId": "5a58bed4886729ecc6a912684fec5c97d7644a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d9e9419_184c381d",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-09-16T16:27:46Z",
+      "side": 1,
+      "message": "For these functions that are shared between old (cezanne) and new, can you update the `req` parameter to `czn_req` to make it clear that it\u0027s specifically for that?",
+      "range": {
+        "startLine": 197,
+        "startChar": 49,
+        "endLine": 197,
+        "endChar": 52
       },
       "revId": "5a58bed4886729ecc6a912684fec5c97d7644a16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
