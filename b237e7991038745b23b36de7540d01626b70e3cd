@@ -52,6 +52,24 @@
       "parentUuid": "06fe04fd_74a93344",
       "revId": "b237e7991038745b23b36de7540d01626b70e3cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bef04fd8_1b692bba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2022-09-16T00:33:26Z",
+      "side": 1,
+      "message": "Hi Ying, I commited the patchset 2 using ToT. I didn\u0027t see conflict when I merge.\nBut I use the same change ID to submit (patchset 1 is WIP, patchset 2 is FROMLIST), Could this be the cause of the conflict? For example, should I need to do a git rebase or something like that?",
+      "parentUuid": "06fe04fd_74a93344",
+      "revId": "b237e7991038745b23b36de7540d01626b70e3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
