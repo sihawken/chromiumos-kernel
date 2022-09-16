@@ -34,6 +34,24 @@
       "parentUuid": "011e7b4f_cc8c0bbb",
       "revId": "b237e7991038745b23b36de7540d01626b70e3cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e451d9e_d6f631e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2022-09-16T00:31:43Z",
+      "side": 1,
+      "message": "I verified this on patchset 1 locally. There\u0027s no code change on patchset 2. Let me sync my v5.10 source tree and see why there\u0027s a conflict.",
+      "parentUuid": "06fe04fd_74a93344",
+      "revId": "b237e7991038745b23b36de7540d01626b70e3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
