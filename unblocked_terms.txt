@@ -1,0 +1,2 @@
+dummy
+# sound/drivers/dummy.c
