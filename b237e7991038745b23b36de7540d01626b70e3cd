@@ -88,6 +88,24 @@
       "parentUuid": "bef04fd8_1b692bba",
       "revId": "b237e7991038745b23b36de7540d01626b70e3cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcdb3069_8d34e3a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2022-09-16T01:27:18Z",
+      "side": 1,
+      "message": "This CL depends on the other 2. If we follow the order to cherrypick these 3 CLs, there\u0027s no conflict. So, the relation chain looks good to me.\nHowever, if I just sync v5.10 to ToT and cherrypick this CL, there\u0027s a conflict. \nI have submitted the other 2 CLs, once they\u0027re merged, I\u0027ll rebase this one to ToT, gerrit should be able to accept this CL then.\n\nBy the way, please don\u0027t use \u0027--no-verify\u0027 to skip the checks while repo upload. You can also run `${YOUR_WORKSPACE}/src/repohooks/pre-upload.py` to see the error.",
+      "parentUuid": "942dd54f_07f025b6",
+      "revId": "b237e7991038745b23b36de7540d01626b70e3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
