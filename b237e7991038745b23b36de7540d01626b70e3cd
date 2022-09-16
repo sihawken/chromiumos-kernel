@@ -70,6 +70,24 @@
       "parentUuid": "06fe04fd_74a93344",
       "revId": "b237e7991038745b23b36de7540d01626b70e3cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "942dd54f_07f025b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-09-16T00:37:03Z",
+      "side": 1,
+      "message": "Hi Hilda,\nAs long as you submit from ToT, that is good enough.\nUsing the same changeID is correct.",
+      "parentUuid": "bef04fd8_1b692bba",
+      "revId": "b237e7991038745b23b36de7540d01626b70e3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
