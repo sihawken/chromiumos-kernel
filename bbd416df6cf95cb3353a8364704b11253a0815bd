@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b3f44a_5997b900",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-09-16T20:29:23Z",
+      "side": 1,
+      "message": "Please update the bug tag to https://b.corp.google.com/issues/242112030",
+      "revId": "bbd416df6cf95cb3353a8364704b11253a0815bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
