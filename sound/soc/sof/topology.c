@@ -3363,7 +3363,7 @@ static int sof_link_load(struct snd_soc_component *scomp, int index,
 		 * inverted start BE, start FE, stop FE, stop BE
 		 */
 		link->trigger[SNDRV_PCM_STREAM_PLAYBACK] =
-					SND_SOC_DPCM_TRIGGER_PRE;
+					SND_SOC_DPCM_TRIGGER_POST;
 		link->trigger[SNDRV_PCM_STREAM_CAPTURE] =
 					SND_SOC_DPCM_TRIGGER_POST;
 
