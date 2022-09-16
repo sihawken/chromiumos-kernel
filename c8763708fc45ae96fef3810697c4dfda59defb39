@@ -125,6 +125,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c6e777_45e623d5",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1515362
+      },
+      "writtenOn": "2022-09-16T17:51:27Z",
+      "side": 1,
+      "message": "OK, I think we can close the comment thread here.  I left you some comments on the upstream submission.",
+      "parentUuid": "911c31ba_6b6dfdcb",
+      "revId": "c8763708fc45ae96fef3810697c4dfda59defb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76e05041_3719882e",
