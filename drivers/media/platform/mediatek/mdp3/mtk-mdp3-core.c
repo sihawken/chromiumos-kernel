@@ -14,6 +14,7 @@
 #include <media/videobuf2-dma-contig.h>
 #include "mtk-mdp3-core.h"
 #include "mtk-mdp3-m2m.h"
+#include "mtk-mdp3-debug.h"
 
 static const struct mdp_platform_config mt8183_plat_cfg = {
 	.rdma_support_10bit		= true,
@@ -283,6 +284,10 @@ static int mdp_probe(struct platform_device *pdev)
 	ida_init(&mdp->mdp_ida);
 	platform_set_drvdata(pdev, mdp);
 
+#ifdef MDP_DEBUG
+		mdp_debug_init(pdev);
+#endif
+
 	vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
 
 	ret = v4l2_device_register(dev, &mdp->v4l2_dev);
@@ -335,6 +340,7 @@ static int __maybe_unused mdp_suspend(struct device *dev)
 {
 	struct mdp_dev *mdp = dev_get_drvdata(dev);
 	int ret;
+	pr_err("---->%s\n", __func__);
 
 	atomic_set(&mdp->suspended, 1);
 
@@ -349,6 +355,7 @@ static int __maybe_unused mdp_suspend(struct device *dev)
 			return -EBUSY;
 		}
 	}
+	pr_err("<----%s\n", __func__);
 
 	return 0;
 }
@@ -356,8 +363,10 @@ static int __maybe_unused mdp_suspend(struct device *dev)
 static int __maybe_unused mdp_resume(struct device *dev)
 {
 	struct mdp_dev *mdp = dev_get_drvdata(dev);
+	pr_err("---->%s\n", __func__);
 
 	atomic_set(&mdp->suspended, 0);
+	pr_err("<----%s\n", __func__);
 
 	return 0;
 }

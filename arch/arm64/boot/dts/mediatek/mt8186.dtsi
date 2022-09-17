@@ -2012,6 +2012,16 @@
 				 <&gce 21 CMDQ_THR_PRIO_LOWEST>;
 			mediatek,gce-events = <CMDQ_EVENT_MDP_RDMA0_SOF>,
 					      <CMDQ_EVENT_MDP_RDMA0_FRAME_DONE>;
+			mediatek,mmsys = <&mdpsys>;
+		    mdp3-color0 = <&mdp3_color0>;
+		    mdp3-tdshp0 = <&mdp3_tdshp0>;
+		    mdp3-aal0 = <&mdp3_aal0>;
+		    mdp3-rsz0 = <&mdp3_rsz0>;
+		    mdp3-rsz1 = <&mdp3_rsz1>;
+		    mdp3-hdr0 = <&mdp3_hdr0>;
+		    mdp3-wrot0 = <&mdp3_wrot0>;
+		    mdp3-wrot1 = <&mdp3_wrot1>;
+		    mdp3-mutex0 = <&mdp3_mutex0>;
 		};
 
 		mdp3_aal0: mdp3-aal@1b005000 {
