@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d16171_c7fb6610",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-09-18T15:12:59Z",
+      "side": 1,
+      "message": "The upstream task doesn\u0027t explain why this is applied as CHROMIUM: patch and not even submitted upstream for review. Given the number of problems with the patch, it seems extremely unlikely that it will be accepted as-is, and it will likely require substantial rework. On top of that, it does not appear that the devicetree nodes have been reviewed, much less approved, meaning it may well be that the devicetree nodes and associated parsing will have to be modified. This may result in DT incompatibilities.\n",
+      "revId": "1935069f8e51cf02a33ba9d4bac8bf099761ca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "686fe214_deddd04f",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2515,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-09-18T15:12:59Z",
+      "side": 1,
+      "message": "This very much looks like a hack.",
+      "revId": "1935069f8e51cf02a33ba9d4bac8bf099761ca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3b9611c_89bcf11d",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3254,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-09-18T15:12:59Z",
+      "side": 1,
+      "message": "Are those devicetree nodes documented somewhere ?",
+      "revId": "1935069f8e51cf02a33ba9d4bac8bf099761ca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91853466_016d2929",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3260,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-09-18T15:12:59Z",
+      "side": 1,
+      "message": "This silently accepts and ignores if there are mote than two ports in the devicetree data, but the code below expects that there are _exactly_ two ports. What about systems with a single port ?",
+      "revId": "1935069f8e51cf02a33ba9d4bac8bf099761ca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a58cdae1_2fc872a0",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3285,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-09-18T15:12:59Z",
+      "side": 1,
+      "message": "What if a given system only supports a single Type-C port ?",
+      "revId": "1935069f8e51cf02a33ba9d4bac8bf099761ca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eebc4db_3ca61d62",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3286,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-09-18T15:12:59Z",
+      "side": 1,
+      "message": "Not really. An error from typec_mux_register() is silently ignored and returned as -ENODEV with this confusing error message. Then the calling code is perfectly fine with it if there is an extcon registration, making this error message quite confusing if that is the case.",
+      "revId": "1935069f8e51cf02a33ba9d4bac8bf099761ca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a417764d_2429eeb0",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3551,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-09-18T15:12:59Z",
+      "side": 1,
+      "message": "This ignores the error code returned from it6505_register_typec_switches().",
+      "revId": "1935069f8e51cf02a33ba9d4bac8bf099761ca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d025fe39_68c93e44",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3557,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-09-18T15:12:59Z",
+      "side": 1,
+      "message": "Can this return -EPROBE_DEFER ?",
+      "revId": "1935069f8e51cf02a33ba9d4bac8bf099761ca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
