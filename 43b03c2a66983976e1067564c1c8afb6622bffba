@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eef56b2_0777b9bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-09-18T22:24:16Z",
+      "side": 1,
+      "message": "Do you mean it happens because you have an order of backports differnt from the order in which they appear upstream? Can you just change the order then?",
+      "range": {
+        "startLine": 23,
+        "startChar": 17,
+        "endLine": 23,
+        "endChar": 69
+      },
+      "revId": "43b03c2a66983976e1067564c1c8afb6622bffba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
