@@ -22,6 +22,30 @@
       },
       "revId": "43b03c2a66983976e1067564c1c8afb6622bffba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a5b4eed_ceb25214",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1129721
+      },
+      "writtenOn": "2022-09-19T19:08:31Z",
+      "side": 1,
+      "message": "Upstream and backport order remains same, but it is not applying clean.\nAs discussed, I am not sure how it works in upstream, it seems like some history rewrite.\n\nI have minimized the backport change to single line.",
+      "parentUuid": "3eef56b2_0777b9bf",
+      "range": {
+        "startLine": 23,
+        "startChar": 17,
+        "endLine": 23,
+        "endChar": 69
+      },
+      "revId": "43b03c2a66983976e1067564c1c8afb6622bffba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
