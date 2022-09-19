@@ -5,7 +5,6 @@
 
 /dts-v1/;
 #include "mt8186-corsola-steelix.dtsi"
-
 / {
 	model = "Google Magneton sku393218/393221 board";
 	compatible = "google,steelix-sku393218", "google,steelix-sku393221",
@@ -22,4 +21,17 @@
 
 &usb_c1 {
 	status = "disabled";
+};
+
+&i2c2 {
+
+	touchpad@15 {
+		compatible = "elan,ekth3000";
+		reg = <0x15>;
+		interrupt-parent = <&pio>;
+		interrupts = <11 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-names = "default";
+		vcc-supply = <&pp3300_s3>;
+		wakeup-source;
+	};
 };
