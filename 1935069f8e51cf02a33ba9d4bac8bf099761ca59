@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88514ff0_b075971d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-09-19T10:39:38Z",
+      "side": 1,
+      "message": "This feature was sent upstream in [1], but the approach was rejected by the maintainers. Because the rejected version uses a slightly more complicated devicetree nodes, I applied an older downstream version instead of pulling them down as FROMLIST patches.\n\nBut on second thought, I think it\u0027s better to just pull down the series in [1] because they are reviewed by pmalani@ and the maintainers. I\u0027ll check your comments \nagain after applying the FROMLIST version.\n\nSorry for not including enough information in the upstream task, and thanks for the review.\n\n[1]: https://lore.kernel.org/all/20220622173605.1168416-1-pmalani@chromium.org/",
+      "parentUuid": "84d16171_c7fb6610",
+      "revId": "1935069f8e51cf02a33ba9d4bac8bf099761ca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "686fe214_deddd04f",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-18T15:12:59Z",
       "side": 1,
       "message": "This very much looks like a hack.",
+      "revId": "1935069f8e51cf02a33ba9d4bac8bf099761ca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42f1460e_e647fd0a",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2515,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-09-19T10:39:38Z",
+      "side": 1,
+      "message": "Yes it is... This was how it worked in the previous version, and I haven\u0027t figured out a nice way to handle this.",
+      "parentUuid": "686fe214_deddd04f",
       "revId": "1935069f8e51cf02a33ba9d4bac8bf099761ca59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -133,6 +169,24 @@
       "writtenOn": "2022-09-18T15:12:59Z",
       "side": 1,
       "message": "Can this return -EPROBE_DEFER ?",
+      "revId": "1935069f8e51cf02a33ba9d4bac8bf099761ca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b632b93_9bea1f79",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3557,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-09-19T10:39:38Z",
+      "side": 1,
+      "message": "I didn\u0027t see `devm_regmap_init_i2c` return `-EPROBE_DEFER` anywhere or any user handles or returms `-EPROBE_DEFER`.\n\nIs there a good way to know if a function can return `-EPROBE_DEFER`?",
+      "parentUuid": "d025fe39_68c93e44",
       "revId": "1935069f8e51cf02a33ba9d4bac8bf099761ca59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
