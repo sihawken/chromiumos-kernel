@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0682390b_b64e0412",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-09-19T14:29:21Z",
+      "side": 1,
+      "message": "That doesn\u0027t address my concerns; quite the opposite. The whole point of upstream submission is to make the patch set acceptable, not to give up after a while. The functionality itself seems desirable for upstream, so I am sure that it should be possible to find an acceptable implementation. I am not looking forward to have to deal with someone else implementing that acceptable code, and us having to deal with the divergence in the future.",
+      "parentUuid": "88514ff0_b075971d",
+      "revId": "1935069f8e51cf02a33ba9d4bac8bf099761ca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "686fe214_deddd04f",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Yes it is... This was how it worked in the previous version, and I haven\u0027t figured out a nice way to handle this.",
       "parentUuid": "686fe214_deddd04f",
+      "revId": "1935069f8e51cf02a33ba9d4bac8bf099761ca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a03230ec_c7e9b8e4",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2515,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-09-19T14:29:21Z",
+      "side": 1,
+      "message": "I have to say ... if such code is in the upstream submission, I can understand why it was rejected. There is no _guarantee_ that extcon_work or it6505_typec_mux_set has been triggered after 200ms ... or 400ms ... or one minute. Obviously some synchronization is missing. If we let this go in, we\u0027ll have to deal with the consequences at some point in the future, in the 0.0001% of cases in the field where 200ms was not enough.\nThis is an _interrupt handler_. Adding a delay, much less a delay of 200ms, at the beginning of an interrupt handler should be completely out of the question.",
+      "parentUuid": "42f1460e_e647fd0a",
       "revId": "1935069f8e51cf02a33ba9d4bac8bf099761ca59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -187,6 +223,24 @@
       "side": 1,
       "message": "I didn\u0027t see `devm_regmap_init_i2c` return `-EPROBE_DEFER` anywhere or any user handles or returms `-EPROBE_DEFER`.\n\nIs there a good way to know if a function can return `-EPROBE_DEFER`?",
       "parentUuid": "d025fe39_68c93e44",
+      "revId": "1935069f8e51cf02a33ba9d4bac8bf099761ca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdbedf9f_34e87c77",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3557,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-09-19T14:29:21Z",
+      "side": 1,
+      "message": "No, not really. It can return -EPROBE_DEFER if it needs to wait for a driver, which doesn\u0027t happen here. So the code is ok. Sorry for the noise.",
+      "parentUuid": "6b632b93_9bea1f79",
       "revId": "1935069f8e51cf02a33ba9d4bac8bf099761ca59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
