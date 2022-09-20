@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ba7503_952efcb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-09-20T06:21:52Z",
+      "side": 1,
+      "message": "Verified on Nereid Proto2, 15129.0.0.",
+      "revId": "da7bb2f3021bb79239c7160068ed113ecc6bc193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
