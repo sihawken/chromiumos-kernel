@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7d91978_26f3c255",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2022-09-20T14:17:34Z",
+      "side": 1,
+      "message": "nit: please fix the BUG\u003d field to properly track this in buganizer.",
+      "revId": "309ff0507b11060eabd5185858114c0f66a5be6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
