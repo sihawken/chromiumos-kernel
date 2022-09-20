@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e5bdbc_23190fe4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-09-20T05:18:47Z",
+      "side": 1,
+      "message": "\u003e This is landing on 5.4, should this reference to 4.19 be updated?\n\nThanks.",
+      "parentUuid": "39f5b3ee_946eb83d",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "0265904b556dfdbc65cd88a02ea0e114ecfd3b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d481307b_a5cf326f",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-09-20T01:12:43Z",
       "side": 1,
       "message": "Just to be sure, is this going to prevent the use of seccomp? If so this would be a problem as Crostini and ARCVM relies on it.\n\nSeccomp seems to be performed through another syscall, but I prefer to make sure.",
+      "revId": "0265904b556dfdbc65cd88a02ea0e114ecfd3b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07820837_72ae0fff",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-09-20T05:18:47Z",
+      "side": 1,
+      "message": "Yes. Seccomp is through another syscall. This blocks bpf syscall.",
+      "parentUuid": "d481307b_a5cf326f",
       "revId": "0265904b556dfdbc65cd88a02ea0e114ecfd3b41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
