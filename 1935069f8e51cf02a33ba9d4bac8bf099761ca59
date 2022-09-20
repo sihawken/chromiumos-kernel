@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f511653a_ba2a793b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-09-20T10:29:33Z",
+      "side": 1,
+      "message": "The FROMLIST series is uploaded and I created another issue to track the upstream status: b/247731050.\n\nI understand that the series is almost certainly different from the final upstream version, but we need this functionality and the series at least has better code quality.",
+      "parentUuid": "28ae088a_8a889d68",
+      "revId": "1935069f8e51cf02a33ba9d4bac8bf099761ca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "686fe214_deddd04f",
