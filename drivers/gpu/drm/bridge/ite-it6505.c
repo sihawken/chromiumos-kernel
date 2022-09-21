@@ -1399,6 +1399,9 @@ static void it6505_enable_audio_infoframe(struct it6505 *it6505)
 
 static void it6505_disable_audio(struct it6505 *it6505)
 {
+	struct device *dev = &it6505->client->dev;
+
+	dev_err(dev, "it6505_disable_audio start");
 	it6505_set_bits(it6505, REG_DATA_MUTE_CTRL, EN_AUD_MUTE, EN_AUD_MUTE);
 	it6505_set_bits(it6505, REG_AUDIO_SRC_CTRL, M_AUDIO_I2S_EN, 0x00);
 	it6505_set_bits(it6505, REG_INFOFRAME_CTRL, EN_AUD_CTRL_PKT, 0x00);
@@ -1411,6 +1414,7 @@ static void it6505_enable_audio(struct it6505 *it6505)
 	int regbe;
 
 	DRM_DEV_DEBUG_DRIVER(dev, "start");
+	dev_err(dev, "it6505_enable_audio start");
 	it6505_disable_audio(it6505);
 
 	it6505_setup_audio_channel_status(it6505);
@@ -2168,11 +2172,6 @@ static void it6505_link_train_ok(struct it6505 *it6505)
 	it6505_set_bits(it6505, REG_INFOFRAME_CTRL,
 			EN_VID_CTRL_PKT, EN_VID_CTRL_PKT);
 
-	if (it6505_audio_input(it6505)) {
-		DRM_DEV_DEBUG_DRIVER(dev, "Enable audio!");
-		it6505_enable_audio(it6505);
-	}
-
 	if (it6505->hdcp_desired)
 		it6505_start_hdcp(it6505);
 }
@@ -2786,6 +2785,9 @@ static int __maybe_unused it6505_audio_setup_hw_params(struct it6505 *it6505,
 			     params->sample_rate, params->sample_width,
 			     params->cea.channels);
 
+	dev_err(dev, "%s %d Hz, %d bit, %d channels\n", __func__,
+		params->sample_rate, params->sample_width,
+		params->cea.channels);
 	if (!it6505->bridge.encoder)
 		return -ENODEV;
 
@@ -2847,6 +2849,7 @@ static int it6505_audio_setup_trigger(struct it6505 *it6505,
 	struct device *dev = &it6505->client->dev;
 
 	DRM_DEV_DEBUG_DRIVER(dev, "event: %d", event);
+	dev_err(dev, "event: %d", event);
 
 	switch (event) {
 	case HDMI_CODEC_TRIGGER_EVENT_START:

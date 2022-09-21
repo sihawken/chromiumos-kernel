@@ -280,7 +280,34 @@ struct hdmi_codec_priv {
 	u8 iec_status[AES_IEC958_STATUS_SIZE];
 };
 
+static int hdmi_tx_event(struct snd_soc_dapm_widget *w,
+		struct snd_kcontrol *kcontrol, int event)
+{
+	struct snd_soc_component *component = snd_soc_dapm_to_component(w->dapm);
+	struct hdmi_codec_priv *hcp = snd_soc_component_get_drvdata(component);
+
+	dev_err(component->dev, "hdmi_tx_event test for jiaxin, event %d \n", event);
+
+	switch (event) {
+	case SND_SOC_DAPM_PRE_PMU:
+		if (hcp->hcd.ops->trigger)
+			hcp->hcd.ops->trigger(component->dev->parent, HDMI_CODEC_TRIGGER_EVENT_START);
+		break;
+	case SND_SOC_DAPM_POST_PMD:
+		if (hcp->hcd.ops->trigger)
+			hcp->hcd.ops->trigger(component->dev->parent, HDMI_CODEC_TRIGGER_EVENT_STOP);
+		break;
+	default:
+		break;
+	}
+
+	return 0;
+}
+
 static const struct snd_soc_dapm_widget hdmi_widgets[] = {
+	SND_SOC_DAPM_OUT_DRV_E("SDB", SND_SOC_NOPM, 0, 0, NULL, 0,
+		hdmi_tx_event,
+		SND_SOC_DAPM_POST_PMD | SND_SOC_DAPM_PRE_PMU),
 	SND_SOC_DAPM_OUTPUT("TX"),
 	SND_SOC_DAPM_OUTPUT("RX"),
 };
@@ -685,35 +712,6 @@ static int hdmi_codec_mute(struct snd_soc_dai *dai, int mute, int direction)
 	return -ENOTSUPP;
 }
 
-static int hdmi_codec_trigger(struct snd_pcm_substream *substream, int cmd,
-			      struct snd_soc_dai *dai)
-{
-	struct hdmi_codec_priv *hcp = snd_soc_dai_get_drvdata(dai);
-	int event;
-
-	if (!hcp->hcd.ops->trigger)
-		return 0;
-
-	switch (cmd) {
-	case SNDRV_PCM_TRIGGER_STOP:
-		event = HDMI_CODEC_TRIGGER_EVENT_STOP;
-		break;
-	case SNDRV_PCM_TRIGGER_START:
-		event = HDMI_CODEC_TRIGGER_EVENT_START;
-		break;
-	case SNDRV_PCM_TRIGGER_SUSPEND:
-		event = HDMI_CODEC_TRIGGER_EVENT_SUSPEND;
-		break;
-	case SNDRV_PCM_TRIGGER_RESUME:
-		event = HDMI_CODEC_TRIGGER_EVENT_RESUME;
-		break;
-	default:
-		return -EINVAL;
-	}
-
-	return hcp->hcd.ops->trigger(dai->dev->parent, event);
-}
-
 /*
  * This driver can select all SND_SOC_DAIFMT_CBx_CFx,
  * but need to be selected from Sound Card, not be auto selected.
@@ -740,7 +738,6 @@ static const struct snd_soc_dai_ops hdmi_codec_i2s_dai_ops = {
 	.prepare	= hdmi_codec_prepare,
 	.set_fmt	= hdmi_codec_i2s_set_fmt,
 	.mute_stream	= hdmi_codec_mute,
-	.trigger	= hdmi_codec_trigger,
 	.auto_selectable_formats	= &hdmi_codec_formats,
 	.num_auto_selectable_formats	= 1,
 };
@@ -750,7 +747,6 @@ static const struct snd_soc_dai_ops hdmi_codec_spdif_dai_ops = {
 	.shutdown	= hdmi_codec_shutdown,
 	.hw_params	= hdmi_codec_hw_params,
 	.mute_stream	= hdmi_codec_mute,
-	.trigger	= hdmi_codec_trigger,
 };
 
 #define HDMI_RATES	(SNDRV_PCM_RATE_32000 | SNDRV_PCM_RATE_44100 |\
@@ -848,18 +844,23 @@ static int hdmi_dai_probe(struct snd_soc_dai *dai)
 	struct hdmi_codec_daifmt *daifmt;
 	struct snd_soc_dapm_route route[] = {
 		{
-			.sink = "TX",
-			.source = dai->driver->playback.stream_name,
-		},
-		{
 			.sink = dai->driver->capture.stream_name,
 			.source = "RX",
 		},
+		{
+			.sink = "SDB",
+			.source = dai->driver->playback.stream_name,
+		},
+		{
+			.sink = "TX",
+			.source = "SDB",
+		},
+
 	};
 	int ret;
 
 	dapm = snd_soc_component_get_dapm(dai->component);
-	ret = snd_soc_dapm_add_routes(dapm, route, 2);
+	ret = snd_soc_dapm_add_routes(dapm, route, ARRAY_SIZE(route));
 	if (ret)
 		return ret;
 
