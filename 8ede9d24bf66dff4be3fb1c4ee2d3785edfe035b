@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f70d0f74_95b5f2f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-09-22T20:54:25Z",
+      "side": 1,
+      "message": "I don\u0027t think this fixes any known reported bugs, but seems like a good idea to take. I believe Kuogee found it by code inspection when looking at b/239641283.",
+      "revId": "8ede9d24bf66dff4be3fb1c4ee2d3785edfe035b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
