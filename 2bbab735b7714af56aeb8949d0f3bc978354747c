@@ -16,6 +16,23 @@
       "message": "Verified on ADL-N.",
       "revId": "2bbab735b7714af56aeb8949d0f3bc978354747c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "192bd6cd_22984902",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-09-22T19:10:16Z",
+      "side": 1,
+      "message": "Both fixes are included in this stack",
+      "revId": "2bbab735b7714af56aeb8949d0f3bc978354747c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
