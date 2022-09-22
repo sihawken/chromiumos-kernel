@@ -730,6 +730,17 @@ static bool tcp_in_window(const struct nf_conn *ct,
 			: "ACK is over the upper bound (ACKed data not seen yet)"
 			: "SEQ is under the lower bound (already ACKed data retransmitted)"
 			: "SEQ is over the upper bound (over the window of the receiver)");
+                if (!res && (ntohs(tcph->source) == 5001 || ntohs(tcph->dest) == 5001)) {
+                        printk("DANNY: !tcp_in_window\n");
+                        printk("  seq: 0x%x, ack: 0x%x, win: %u, end: 0x%x, receiver_offset: %u\n",
+                               seq, ack, win, end, receiver_offset);
+                        printk("  s->td_end: 0x%x, s->td_maxend: 0x%x, s->td_maxwin: %u, s->td_scale: %u\n",
+                               sender->td_end, sender->td_maxend, sender->td_maxwin,
+                               sender->td_scale);
+                        printk("  d->td_end: 0x%x, d->td_maxend: 0x%x, d->td_maxwin: %u, d->td_scale: %u\n",
+                               receiver->td_end, receiver->td_maxend, receiver->td_maxwin,
+                               receiver->td_scale);
+                }
 	}
 
 	pr_debug("tcp_in_window: res=%u sender end=%u maxend=%u maxwin=%u "
