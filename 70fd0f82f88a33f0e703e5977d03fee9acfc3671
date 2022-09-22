@@ -16,6 +16,23 @@
       "message": "Verified on ADL-N.",
       "revId": "70fd0f82f88a33f0e703e5977d03fee9acfc3671",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c4f2d4_4bf533ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-09-22T23:22:11Z",
+      "side": 1,
+      "message": "Please take care of Seanbot\u0027s comment",
+      "revId": "70fd0f82f88a33f0e703e5977d03fee9acfc3671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
