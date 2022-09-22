@@ -91,8 +91,6 @@ struct cmdq {
 	u8			shift_pa;
 	bool			control_by_sw;
 	u32			gce_num;
-	atomic_t		usage;
-	spinlock_t		lock;
 };
 
 struct gce_plat {
@@ -101,46 +99,6 @@ struct gce_plat {
 	bool control_by_sw;
 	u32 gce_num;
 };
-
-static s32 cmdq_clk_enable(struct cmdq *cmdq)
-{
-	s32 usage, ret;
-	unsigned long flags;
-
-	spin_lock_irqsave(&cmdq->lock, flags);
-
-	usage = atomic_inc_return(&cmdq->usage);
-
-	ret = clk_bulk_enable(cmdq->gce_num, cmdq->clocks);
-	if (usage <=0 || ret < 0) {
-		dev_err(cmdq->mbox.dev, "ref count %d ret %d suspend %d\n",
-			usage, ret, cmdq->suspended);
-	} else if (usage == 1) {
-		if (cmdq->control_by_sw)
-			writel((0x7 << 16) + 0x7, cmdq->base + GCE_GCTL_VALUE);
-	}
-
-	spin_unlock_irqrestore(&cmdq->lock, flags);
-
-	return ret;
-}
-
-static void cmdq_clk_disable(struct cmdq *cmdq)
-{
-	s32 usage;
-
-	usage = atomic_dec_return(&cmdq->usage);
-
-	if (usage < 0) {
-		dev_err(cmdq->mbox.dev, "ref count %d suspend %d\n",
-			usage, cmdq->suspended);
-	} else if (usage == 0) {
-		if (cmdq->control_by_sw)
-			writel(0x7, cmdq->base + GCE_GCTL_VALUE);
-	}
-
-	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
-}
 
 u8 cmdq_get_shift_pa(struct mbox_chan *chan)
 {
@@ -179,13 +137,11 @@ static void cmdq_init(struct cmdq *cmdq)
 {
 	int i;
 
-	WARN_ON(clk_bulk_enable(cmdq->gce_num, cmdq->clocks));
 	if (cmdq->control_by_sw)
 		writel(0x7, cmdq->base + GCE_GCTL_VALUE);
 	writel(CMDQ_THR_ACTIVE_SLOT_CYCLES, cmdq->base + CMDQ_THR_SLOT_CYCLES);
 	for (i = 0; i <= CMDQ_MAX_EVENT; i++)
 		writel(i, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
-	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
 }
 
 static int cmdq_thread_reset(struct cmdq *cmdq, struct cmdq_thread *thread)
@@ -351,11 +307,8 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 			break;
 	}
 
-	if (list_empty(&thread->task_busy_list)) {
+	if (list_empty(&thread->task_busy_list))
 		cmdq_thread_disable(cmdq, thread);
-
-		cmdq_clk_disable(cmdq);
-	}
 }
 
 static irqreturn_t cmdq_irq_handler(int irq, void *dev)
@@ -400,7 +353,9 @@ static int cmdq_suspend(struct device *dev)
 	if (task_running)
 		dev_warn(dev, "exist running task(s) in suspend\n");
 
-	clk_bulk_unprepare(cmdq->gce_num, cmdq->clocks);
+	if (cmdq->control_by_sw)
+		writel(0x7, cmdq->base + GCE_GCTL_VALUE);
+	clk_bulk_disable_unprepare(cmdq->gce_num, cmdq->clocks);
 	pr_err("<----%s:\n", __func__);
 
 	return 0;
@@ -411,7 +366,9 @@ static int cmdq_resume(struct device *dev)
 	struct cmdq *cmdq = dev_get_drvdata(dev);
 	pr_err("---->%s:\n", __func__);
 
-	WARN_ON(clk_bulk_prepare(cmdq->gce_num, cmdq->clocks));
+	WARN_ON(clk_bulk_prepare_enable(cmdq->gce_num, cmdq->clocks));
+	if (cmdq->control_by_sw)
+		writel((0x7 << 16) + 0x7, cmdq->base + GCE_GCTL_VALUE);
 	cmdq->suspended = false;
 		pr_err("<----%s:\n", __func__);
 	return 0;
@@ -421,7 +378,9 @@ static int cmdq_remove(struct platform_device *pdev)
 {
 	struct cmdq *cmdq = platform_get_drvdata(pdev);
 
-	clk_bulk_unprepare(cmdq->gce_num, cmdq->clocks);
+	if (cmdq->control_by_sw)
+		writel(0x7, cmdq->base + GCE_GCTL_VALUE);
+	clk_bulk_disable_unprepare(cmdq->gce_num, cmdq->clocks);
 	return 0;
 }
 
@@ -447,7 +406,6 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 	task->pkt = pkt;
 
 	if (list_empty(&thread->task_busy_list)) {
-		WARN_ON(cmdq_clk_enable(cmdq) < 0);
 		/*
 		 * The thread reset will clear thread related register to 0,
 		 * including pc, end, priority, irq, suspend and enable. Thus
@@ -520,7 +478,6 @@ static void cmdq_mbox_shutdown(struct mbox_chan *chan)
 	}
 
 	cmdq_thread_disable(cmdq, thread);
-	cmdq_clk_disable(cmdq);
 
 done:
 	/*
@@ -561,8 +518,6 @@ static int cmdq_mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 	cmdq_thread_resume(thread);
 	cmdq_thread_disable(cmdq, thread);
 
-	cmdq_clk_disable(cmdq);
-
 out:
 	spin_unlock_irqrestore(&thread->chan->lock, flags);
 	return 0;
@@ -572,8 +527,7 @@ wait:
 	spin_unlock_irqrestore(&thread->chan->lock, flags);
 	if (readl_poll_timeout_atomic(thread->base + CMDQ_THR_ENABLE_TASK,
 				      enable, enable == 0, 1, timeout)) {
-		dev_err(cmdq->mbox.dev,
-			"Fail to wait GCE thread 0x%x done\n",
+		dev_err(cmdq->mbox.dev, "Fail to wait GCE thread 0x%x done\n",
 			(u32)(thread->base - cmdq->base));
 
 		return -EFAULT;
@@ -706,9 +660,10 @@ static int cmdq_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, cmdq);
 
-	WARN_ON(clk_bulk_prepare(cmdq->gce_num, cmdq->clocks));
+	WARN_ON(clk_bulk_prepare_enable(cmdq->gce_num, cmdq->clocks));
+	if (cmdq->control_by_sw)
+		writel((0x7 << 16) + 0x7, cmdq->base + GCE_GCTL_VALUE);
 
-	spin_lock_init(&cmdq->lock);
 	cmdq_init(cmdq);
 
 	return 0;
