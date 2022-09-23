@@ -1053,20 +1053,13 @@ static int mtk_nor_remove(struct platform_device *pdev)
 
 static int __maybe_unused mtk_nor_runtime_suspend(struct device *dev)
 {
-	struct spi_controller *ctlr = dev_get_drvdata(dev);
-	struct mtk_nor *sp = spi_controller_get_devdata(ctlr);
-
-	mtk_nor_disable_clk(sp);
-
 	return 0;
 }
 
 static int __maybe_unused mtk_nor_runtime_resume(struct device *dev)
 {
-	struct spi_controller *ctlr = dev_get_drvdata(dev);
-	struct mtk_nor *sp = spi_controller_get_devdata(ctlr);
 
-	return mtk_nor_enable_clk(sp);
+	return 0;
 }
 
 static int __maybe_unused mtk_nor_suspend(struct device *dev)
