@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb7aa3da_30a5c981",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2022-09-23T00:59:38Z",
+      "side": 1,
+      "message": "Hi Benson and Prashant,\ncan you take a look at this CL to cherry-pick the kernel update which updates cros_ec.c to notify the PM core of wake events received while suspended? I built a v5.10 kernel image with this commit and checked both that brya boots as expected and that wakeup_count increments on HPD wake events from newer EC images.\n\nThanks,\nJameson",
+      "revId": "391a2ef7a88d80d806253560a71078fd4c0cc3ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
