@@ -16,6 +16,24 @@
       "message": "Hi Judy,\n\ninstead of this patch we could pick https://patchwork.kernel.org/project/linux-arm-msm/patch/1663674495-25748-1-git-send-email-quic_c_skakit@quicinc.com/ and https://patchwork.kernel.org/project/linux-arm-msm/patch/1663673683-7018-1-git-send-email-quic_c_skakit@quicinc.com/\n\nIn any case FROMLIST and CHROMIUM patches now require an upstream tracking bug (for herobrine and trogdor we already had our own process for FROMLIST patches): go/kernel-upstream-tracking-process\n\nA single bug should be ok, even though the patches are from different series.",
       "revId": "54f74635e239c022ebe7d87181c3689468c77e54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "346c018c_761f86b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-09-23T15:28:01Z",
+      "side": 1,
+      "message": "Just when I hit send I recalled that there is a bit more than the two patches. It also requires a bunch of reverts of FROMLIST patches to replace them with FROMGIT. The FROMGIT patches haven\u0027t landed in our tree yet because they are broken without the FROMLIST patches which didn\u0027t exist earlier.\n\nI have a local tree that I used for testing the FROMLIST patches. If we want to land the FROMLIST ones now I can do that from my local tree. Alternatively we could keep the CHROMIUM patch for now and replace it when the FROMLIST patches land in the maintainer tree. Since we need to do the tracking anyway it seems picking the FROMLIST patches would be more practical.",
+      "parentUuid": "1981967f_f8a62360",
+      "revId": "54f74635e239c022ebe7d87181c3689468c77e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
