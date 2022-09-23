@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59aec75d_98618264",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273388
+      },
+      "writtenOn": "2022-09-23T09:41:15Z",
+      "side": 1,
+      "message": "Hi Matthew,\n\nAs I told you before.\n\nWi-Fi is known to be able to receive frames from neighboring channels on the 2.4 GHz band due to the overlapping frequency ranges. This can actually speed up AP discovery and hiding such results.\n\nSo the BN197916309\u0027s test case https://chromium.googlesource.com/chromiumos/platform/tast-tests/+/refs/heads/main/src/chromiumos/tast/remote/bundles/cros/wifi/rrm_beacon_report.go#383 should made some change to match above scan result.",
+      "revId": "5043e2e8ac85f9e9054e5045d45514e85f6494db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
