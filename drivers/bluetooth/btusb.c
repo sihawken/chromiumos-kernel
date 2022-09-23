@@ -646,9 +646,20 @@ static void btusb_intel_cmd_timeout(struct hci_dev *hdev)
 {
 	struct btusb_data *data = hci_get_drvdata(hdev);
 	struct gpio_desc *reset_gpio = data->reset_gpio;
+	int err;
 
 	if (!reset_gpio) {
-		bt_dev_err(hdev, "No way to reset. Ignoring and continuing");
+		bt_dev_err(hdev, "Resetting usb device.");
+		/* This is not an unbalanced PM reference since the device will
+		 * reset.
+		 */
+		err = usb_autopm_get_interface(data->intf);
+		if (!err)
+			usb_queue_reset_device(data->intf);
+		else
+			bt_dev_err(hdev,
+				   "Failed usb_autopm_get_interface with %d",
+				   err);
 		return;
 	}
 
@@ -674,9 +685,20 @@ static void btusb_rtl_cmd_timeout(struct hci_dev *hdev)
 {
 	struct btusb_data *data = hci_get_drvdata(hdev);
 	struct gpio_desc *reset_gpio = data->reset_gpio;
+	int err;
 
 	if (!reset_gpio) {
-		bt_dev_err(hdev, "No gpio to reset Realtek device, ignoring");
+		bt_dev_err(hdev, "Resetting usb device.");
+		/* This is not an unbalanced PM reference since the device will
+		 * reset.
+		 */
+		err = usb_autopm_get_interface(data->intf);
+		if (!err)
+			usb_queue_reset_device(data->intf);
+		else
+			bt_dev_err(hdev,
+				   "Failed usb_autopm_get_interface with %d",
+				   err);
 		return;
 	}
 
