@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4edff038_2d635757",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-09-25T05:35:02Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "e2497bff_5bcdcc97",
+      "range": {
+        "startLine": 779,
+        "startChar": 1,
+        "endLine": 784,
+        "endChar": 2
+      },
+      "revId": "e139894d5b8acede86fad9fd557beaaa90421d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0abcd9dc_e1d2327e",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-23T06:32:32Z",
       "side": 0,
       "message": "please also keep this block in the mtk_dsi_poweroff().",
+      "range": {
+        "startLine": 796,
+        "startChar": 2,
+        "endLine": 801,
+        "endChar": 3
+      },
+      "revId": "e139894d5b8acede86fad9fd557beaaa90421d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c4f19ae_c29b02d3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-09-25T05:35:02Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "0abcd9dc_e1d2327e",
       "range": {
         "startLine": 796,
         "startChar": 2,
