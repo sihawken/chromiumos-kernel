@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c26263a5_d1ba794c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-09-26T14:24:19Z",
+      "side": 1,
+      "message": "Conflicts usually go together with BACKPORT, but you don\u0027t have a BACKPORT here.\n\nAlso: these patches should all really be uploaded in a single gerrit chain to avoid them conflicting with each other. I had to resolve a conflict upstream so I imagine that there will be problems here as well.\n\nLastly we should probably pick other panel patches before this one since they won\u0027t hurt and will avoid conflicts.\n\nIn this case, I\u0027ll do it for you.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "ac8fc5eee116e8d3c1bfbeb96472d7de5b5be540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
