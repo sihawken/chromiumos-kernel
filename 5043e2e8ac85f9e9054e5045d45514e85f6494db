@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3637b6b_3a78b798",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1273388
+      },
+      "writtenOn": "2022-09-26T03:36:38Z",
+      "side": 1,
+      "message": "I will test w/o this gerrits to see the ECSA test as 246839758(QCA6174: Devices disassociating due to inactivity reasons 4) said.\nAfter that, I will update the \"TEST\u003d XXXX\" in gerrits.",
+      "parentUuid": "6614b8f7_f67a6159",
+      "revId": "5043e2e8ac85f9e9054e5045d45514e85f6494db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "59aec75d_98618264",
