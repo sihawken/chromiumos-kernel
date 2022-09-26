@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f8af09_9d0e24e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1273388
+      },
+      "writtenOn": "2022-09-26T09:17:45Z",
+      "side": 1,
+      "message": "I have verified on kukui-release/R108-15139.0.0(5.10.144-19780-g220658d740c0).\nBeacon miss happened on this image for test channel switch of AP.\nafter apply below patch based on the kernel commit 220658d740c0,\n(BACKPORT: UPSTREAM: Revert \"ath10k: drop beacon and probe response which leak from other channel\")\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3914263\nnot happend beacon miss again for test channel switch of AP.\n\nbelow is log of wpa_supplicant for success switch channel after apply the patch(CL3914263)\nnl80211: Event message available\nnl80211: Drv Event 110 (NL80211_CMD_CH_SWITCH_STARTED_NOTIFY) received for wlan0\nnl80211: Channel switch started event\nnl80211: Channel type: 1\nwlan0: Event CH_SWITCH_STARTED (39) received\nwlan0: CTRL-EVENT-STARTED-CHANNEL-SWITCH freq\u003d5805 ht_enabled\u003d1 ch_offset\u003d0 ch_width\u003d20 MHz cf1\u003d5805 cf2\u003d0\nnl80211: Event message available\nnl80211: Drv Event 88 (NL80211_CMD_CH_SWITCH_NOTIFY) received for wlan0\nnl80211: Channel switch event\nnl80211: Channel type: 1\nwlan0: Event CH_SWITCH (38) received\nwlan0: CTRL-EVENT-CHANNEL-SWITCH freq\u003d5805 ht_enabled\u003d1 ch_offset\u003d0 ch_width\u003d20 MHz cf1\u003d5805 cf2\u003d0\nnl80211: Event message available\nnl80211: Drv Event 110 (NL80211_CMD_CH_SWITCH_STARTED_NOTIFY) received for wlan0\nnl80211: Channel switch started event\nnl80211: Channel type: 1\nwlan0: Event CH_SWITCH_STARTED (39) received\nwlan0: CTRL-EVENT-STARTED-CHANNEL-SWITCH freq\u003d5825 ht_enabled\u003d1 ch_offset\u003d0 ch_width\u003d20 MHz cf1\u003d5825 cf2\u003d0\nnl80211: Event message available\nnl80211: Drv Event 88 (NL80211_CMD_CH_SWITCH_NOTIFY) received for wlan0\nnl80211: Channel switch event\nnl80211: Channel type: 1\nwlan0: Event CH_SWITCH (38) received\nwlan0: CTRL-EVENT-CHANNEL-SWITCH freq\u003d5825 ht_enabled\u003d1 ch_offset\u003d0 ch_width\u003d20 MHz cf1\u003d5825 cf2\u003d0\nnl80211: Event message available\nnl80211: Drv Event 110 (NL80211_CMD_CH_SWITCH_STARTED_NOTIFY) received for wlan0\nnl80211: Channel switch started event\nnl80211: Channel type: 1\nwlan0: Event CH_SWITCH_STARTED (39) received\nwlan0: CTRL-EVENT-STARTED-CHANNEL-SWITCH freq\u003d5805 ht_enabled\u003d1 ch_offset\u003d0 ch_width\u003d20 MHz cf1\u003d5805 cf2\u003d0\nnl80211: Event message available\nnl80211: Drv Event 88 (NL80211_CMD_CH_SWITCH_NOTIFY) received for wlan0\nnl80211: Channel switch event\nnl80211: Channel type: 1\nwlan0: Event CH_SWITCH (38) received\nwlan0: CTRL-EVENT-CHANNEL-SWITCH freq\u003d5805 ht_enabled\u003d1 ch_offset\u003d0 ch_width\u003d20 MHz cf1\u003d5805 cf2\u003d0",
+      "parentUuid": "b3637b6b_3a78b798",
+      "revId": "5043e2e8ac85f9e9054e5045d45514e85f6494db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "59aec75d_98618264",
