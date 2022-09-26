@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fdee5ad_83920c9b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2022-09-26T16:18:04Z",
+      "side": 1,
+      "message": "Sorry I don\u0027t understand what test you did and can\u0027t really tell what\u0027s happening in these logs. Can you describe this more clearly in the TEST\u003d section? \"Test success for switch channel test\" doesn\u0027t tell me anything.",
+      "parentUuid": "68f8af09_9d0e24e9",
+      "revId": "5043e2e8ac85f9e9054e5045d45514e85f6494db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "59aec75d_98618264",
