@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e9d513_f981c9bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365585
+      },
+      "writtenOn": "2022-09-27T13:23:38Z",
+      "side": 1,
+      "message": "Verified RCU NOCB patches on arcvm kernel with ARCVM workloads.",
+      "revId": "b4b7636e3b5752ee1ee22cd5d7cfa357d14b431a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
