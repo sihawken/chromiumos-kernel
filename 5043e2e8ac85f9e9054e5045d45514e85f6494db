@@ -144,6 +144,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b522bc6b_87d75469",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2022-09-27T16:34:50Z",
+      "side": 1,
+      "message": "I won\u0027t +2 a change that I don\u0027t think is ready to be submitted. In general, please don\u0027t ask for approval on the grounds that you\u0027re in a rush to submit something.\n\nThanks for updating the TEST\u003d section, but it still doesn\u0027t tell me whether the test verifies that this patch fixes anything or if it just confirms that existing behavior isn\u0027t broken. From reading the most recent updates on the bug, what I gathered is that prior to this change, channel switch would cause the STA to disconnect because it would drop beacons, whereas that no longer happens. Can you update it to reflect that?",
+      "parentUuid": "9336c46d_50aae615",
+      "revId": "5043e2e8ac85f9e9054e5045d45514e85f6494db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "59aec75d_98618264",
