@@ -162,6 +162,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fd8abfa_b3475404",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-09-27T18:50:28Z",
+      "side": 1,
+      "message": "Probably you got me wrong, I never say that +2/+1 if you think the change is not ready.\n\nFor this change specifically, I thought it was very clear from the description.\nThis is actually an upstream patch for \"revert\" which says in the description the reason for revert i.e. it breaks mesh networks. So, irrespective of if this patch fixes the actual issue or not(which is most likely the case here, confirmation in progress) we should revert this.\nI could have modified the commit message description, but in general for any upstream patch that we pull, we do not change the original description.\nSpecifically talking about the code, it will drop beacons if the beacon is received from a channel other than the one that was scanned. I have added additional statements mentioning the behavior without this patch.\nI hope the background provides you more context.",
+      "parentUuid": "b522bc6b_87d75469",
+      "revId": "5043e2e8ac85f9e9054e5045d45514e85f6494db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "59aec75d_98618264",
