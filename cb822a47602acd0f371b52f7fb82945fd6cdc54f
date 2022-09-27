@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a069c75_22816c1e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2022-09-27T14:54:01Z",
+      "side": 1,
+      "message": "Please include the full command run, and at what point in the series it was run (especially when backporting a large chain from upstream, it\u0027s reasonable that bugs may be introduced at some point that are fixed later).  If the test suite was run against unreleased hardware, please redact information related to the hardware board, but indicate whether the test was run on x86/mt7921 or arm/mt7921 and whether that mt7921 bus used was sdio or pcie.  I\u0027ll admit that that information isn\u0027t necessarily useful for this cl, but it might apply to others.\n\nThis information will make it easier for reviewers to trust that the tests were adequate, run similar tests in different conditions, and reproduce the same results if necessary.",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "cb822a47602acd0f371b52f7fb82945fd6cdc54f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
