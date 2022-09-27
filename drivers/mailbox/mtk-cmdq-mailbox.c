@@ -115,6 +115,14 @@ static void cmdq_sw_ddr_enable(struct cmdq *cmdq, bool enable)
 		writel(GCE_CTRL_BY_SW, cmdq->base + GCE_GCTL_VALUE);
 }
 
+static void cmdq_clear_default_event(struct cmdq *cmdq)
+{
+	int i;
+
+	for (i = 0; i <= CMDQ_MAX_EVENT; i++)
+		writel(i, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
+}
+
 u8 cmdq_get_shift_pa(struct mbox_chan *chan)
 {
 	struct cmdq *cmdq = container_of(chan->mbox, struct cmdq, mbox);
@@ -351,6 +359,8 @@ static int cmdq_resume(struct device *dev)
 	cmdq->suspended = false;
 
 	cmdq_sw_ddr_enable(cmdq, true);
+
+	cmdq_clear_default_event(cmdq);
 
 	return 0;
 }
