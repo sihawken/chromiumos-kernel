@@ -182,6 +182,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fb331428_ee9164a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2022-09-27T19:14:31Z",
+      "side": 1,
+      "message": "I understand what the code is doing, and I wasn\u0027t asking you to modify the commit message. What I wanted to see was that in the TEST\u003d section, there was a clear description of the testing that was done to verify that this patch did what it claimed to do. After you\u0027ve updated it now, it\u0027s clear to me what the before and after was and I\u0027m happy to +2.",
+      "parentUuid": "1fd8abfa_b3475404",
+      "revId": "5043e2e8ac85f9e9054e5045d45514e85f6494db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "59aec75d_98618264",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
