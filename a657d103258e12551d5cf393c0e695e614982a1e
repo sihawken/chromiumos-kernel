@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10936d05_94e7fdf0",
+        "filename": "drivers/usb/host/xhci-mtk-sch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-09-28T23:52:32Z",
+      "side": 0,
+      "message": "7780b3dda212babc7b8988c9f8f82f5324e8f7cf is adding this in not removed it?",
+      "revId": "a657d103258e12551d5cf393c0e695e614982a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
