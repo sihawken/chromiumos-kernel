@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b39e523_4a800ce9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-09-28T12:02:05Z",
+      "side": 1,
+      "message": "v5.15.71 stable release merge\nUnresolved conflicts\n\ndrivers/gpu/drm/amd/amdgpu/amdgpu_device.c\n933832d23fba7 drm/amd/amdgpu: fixing read wrong pf2vf data in SRIOV\n7ba79d26d01b8 drm/amdgpu: make sure to init common IP before gmc\n10f0adf7151fd drm/amdgpu: Separate vf2pf work item init from virt data exchange\nconflict with the following existing commits:\n59a30ea9768df UPSTREAM: drm/amd/amdgpu: fixing read wrong pf2vf data in SRIOV\n741e1e3b1184c UPSTREAM: drm/amdgpu: Separate vf2pf work item init from virt data exchange\nResolution: merge 7ba79d26d01b8 into the CrOS branch.\n\ndrivers/gpu/drm/hisilicon/hibmc/Kconfig  \nd4ed5d2d04dd7 drm/hisilicon: Add depends on MMU\n36f5a04a705da drm/hisilicon/hibmc: Allow to be built if COMPILE_TEST is enabled\nconflict with the following existing commit:\n383f907c81cfd UPSTREAM: drm/hisilicon/hibmc: Allow to be built if COMPILE_TEST is enabled\nResolution: merge d4ed5d2d04dd7 into the CrOS branch.\n\ndrivers/usb/dwc3/gadget.c  \ncfeb9d8f37c59 usb: dwc3: gadget: Avoid duplicate requests to enable Run/Stop\n78bc2251d7b30 usb: dwc3: gadget: Don\u0027t modify GEVNTCOUNT in pullup()\n77aff22f080a2 usb: dwc3: gadget: Refactor pullup()\n2f6229d0393e4 usb: dwc3: gadget: Prevent repeat pullup()\n3c845b7bd5899 usb: dwc3: Issue core soft reset before enabling run/stop\n72fb3c2fb074f usb: dwc3: gadget: Avoid starting DWC3 gadget during UDC unbind\nconflict with the following existing commit:\n740ca46055a68 UPSTREAM: usb: dwc3: Issue core soft reset before enabling run/stop\nResolution: Merge 72fb3c2fb074f 2f6229d0393e4 77aff22f080a2 78bc2251d7b30 cfeb9d8f37c59 into CrOS branch",
+      "revId": "bc0ccc72e1c3b8fad2825dc20ba8e3fa70c3390b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
