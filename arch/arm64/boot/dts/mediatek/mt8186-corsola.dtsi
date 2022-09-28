@@ -8,6 +8,7 @@
 #include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/input/input.h>
 #include <dt-bindings/input/gpio-keys.h>
+#include <dt-bindings/spmi/spmi.h>
 
 / {
 	aliases {
@@ -398,11 +399,11 @@
 };
 
 &cpu6 {
-	proc-supply = <&mt6366_vproc11_reg>;
+	proc-supply = <&mt6315_6_vbuck1>;
 };
 
 &cpu7 {
-	proc-supply = <&mt6366_vproc11_reg>;
+	proc-supply = <&mt6315_6_vbuck1>;
 };
 
 &dpi0 {
@@ -1467,6 +1468,13 @@
 			input-enable;
 		};
 	};
+
+	spmi_pins: spmi {
+		pins_bus {
+				pinmux = <PINMUX_GPIO183__FUNC_SPMI_SCL>,
+						<PINMUX_GPIO184__FUNC_SPMI_SDA>;
+		};
+	};
 };
 
 &pwm0 {
@@ -1846,6 +1854,49 @@
 
 		mt6366rtc: mt6366rtc {
 			compatible = "mediatek,mt6366-rtc", "mediatek,mt6358-rtc";
+		};
+	};
+};
+
+&spmi {
+	pinctrl-names = "default";
+	pinctrl-0 = <&spmi_pins>;
+	status = "okay";
+
+	mt6315_6_regulator: mt6315@6 {
+		compatible = "mediatek,mt6315-regulator";
+		reg = <0x6 SPMI_USID>;
+
+		regulators {
+			mt6315_6_vbuck1: buck1 {
+					regulator-compatible = "vbuck1";
+					regulator-name = "6_vbuck1";
+					regulator-min-microvolt = <300000>;
+					regulator-max-microvolt = <1193750>;
+					regulator-enable-ramp-delay = <256>;
+					regulator-allowed-modes = <0 1 2>;
+					regulator-always-on;
+			};
+
+			mt6315_6_vbuck3: buck3 {
+					regulator-compatible = "vbuck3";
+					regulator-name = "6_vbuck3";
+					regulator-min-microvolt = <300000>;
+					regulator-max-microvolt = <1193750>;
+					regulator-enable-ramp-delay = <256>;
+					regulator-allowed-modes = <0 1 2>;
+					regulator-always-on;
+			};
+
+			mt6315_6_vbuck4: buck4 {
+					regulator-compatible = "vbuck4";
+					regulator-name = "6_vbuck4";
+					regulator-min-microvolt = <300000>;
+					regulator-max-microvolt = <1193750>;
+					regulator-enable-ramp-delay = <256>;
+					regulator-allowed-modes = <0 1 2>;
+					regulator-always-on;
+			};
 		};
 	};
 };
