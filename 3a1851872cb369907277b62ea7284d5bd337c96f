@@ -16,6 +16,24 @@
       "message": "Please rebase and fix the merge conflict for review.",
       "revId": "3a1851872cb369907277b62ea7284d5bd337c96f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1f960bd_d72f5d7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2022-09-28T01:45:55Z",
+      "side": 1,
+      "message": "I tried to rebase and merge whole CL chain onto the top of \"02a9e94ddcc0 (m/main, cros/chromeos-5.15) FROMLIST: arm64: dts: qcom: sc7280: Add the reset reg for lpass audiocc on SC7280\", and it seemed good.",
+      "parentUuid": "a3208048_018f8e1f",
+      "revId": "3a1851872cb369907277b62ea7284d5bd337c96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
