@@ -22,6 +22,30 @@
       },
       "revId": "cb822a47602acd0f371b52f7fb82945fd6cdc54f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f784434_23708e95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2022-09-28T01:43:21Z",
+      "side": 1,
+      "message": "I will update what testing we have done and what platform we have tested on in TEST\u003d section. thanks.",
+      "parentUuid": "2a069c75_22816c1e",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "cb822a47602acd0f371b52f7fb82945fd6cdc54f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
