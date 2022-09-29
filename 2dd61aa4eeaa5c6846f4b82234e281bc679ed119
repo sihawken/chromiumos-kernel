@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a859007_89a59517",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000172
+      },
+      "writtenOn": "2022-09-29T15:52:31Z",
+      "side": 1,
+      "message": "Could this cause any bad (side-) effect? If not LGTM.\n\nVTS is not yet mandatory for ARC-T.\nIn case we have any reason to avoid the CONFIG, we can still keep it disabled.\n(Though Android-U will start strictly mandating it.)",
+      "revId": "2dd61aa4eeaa5c6846f4b82234e281bc679ed119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
