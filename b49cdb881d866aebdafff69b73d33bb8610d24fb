@@ -52,6 +52,24 @@
       "parentUuid": "0012e395_b360955f",
       "revId": "b49cdb881d866aebdafff69b73d33bb8610d24fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20a127ce_babbe211",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228204
+      },
+      "writtenOn": "2022-09-29T04:42:32Z",
+      "side": 1,
+      "message": "Ben used to create and merge in ADL time. Same with v5.15 - reference :https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3900294",
+      "parentUuid": "1a5f2270_d45579f5",
+      "revId": "b49cdb881d866aebdafff69b73d33bb8610d24fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
