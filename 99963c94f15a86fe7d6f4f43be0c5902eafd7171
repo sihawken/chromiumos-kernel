@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "554ce754_47651043",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2022-09-29T22:44:17Z",
+      "side": 1,
+      "message": "Replaced the CL with FROMGIT. And added an upstream tracking bug.",
+      "revId": "99963c94f15a86fe7d6f4f43be0c5902eafd7171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

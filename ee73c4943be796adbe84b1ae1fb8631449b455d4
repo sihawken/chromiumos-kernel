@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "93735819_3f08ced2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2022-09-29T22:44:17Z",
+      "side": 1,
+      "message": "It\u0027s from device tree, which itself is spoofed by BIOS.",
+      "parentUuid": "6fd4d5c9_5b52f40b",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 12
+      },
+      "revId": "ee73c4943be796adbe84b1ae1fb8631449b455d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ac5847c0_db59a1d8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -71,6 +95,30 @@
       "writtenOn": "2022-09-15T00:46:37Z",
       "side": 1,
       "message": "mac_addr is defined of size ETH_ALEN, but here the size that is pushed is of ab-\u003emac_addr. looks like the assumption is that eth_Alen and ab-\u003emac_addr is always same ... is it a correct assumption?",
+      "range": {
+        "startLine": 8840,
+        "startChar": 44,
+        "endLine": 8840,
+        "endChar": 63
+      },
+      "revId": "ee73c4943be796adbe84b1ae1fb8631449b455d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62974105_ec0de542",
+        "filename": "drivers/net/wireless/ath/ath11k/mac.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 8840,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2022-09-29T22:44:17Z",
+      "side": 1,
+      "message": "Changed to sizeof(mac_addr)",
+      "parentUuid": "39d2bcbd_78c91e52",
       "range": {
         "startLine": 8840,
         "startChar": 44,
