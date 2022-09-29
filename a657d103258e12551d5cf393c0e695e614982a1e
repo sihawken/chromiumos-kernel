@@ -16,6 +16,24 @@
       "message": "7780b3dda212babc7b8988c9f8f82f5324e8f7cf is adding this in not removed it?",
       "revId": "a657d103258e12551d5cf393c0e695e614982a1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a203f58c_ead0bcfd",
+        "filename": "drivers/usb/host/xhci-mtk-sch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-09-29T01:15:22Z",
+      "side": 0,
+      "message": "When searching v6.0-rc7, here are the related commits:\n8b13ea05117ff usb: xhci-mtk: relax TT periodic bandwidth allocation\n76d55a633ab61 Revert \"usb: xhci-mtk: relax TT periodic bandwidth allocation\"\n548011957d1d7 usb: xhci-mtk: relax TT periodic bandwidth allocation\n\n7780b3dda212b in v5.10 stable release is the same as 548011957d1d7 in v6.0 but different from 8b13ea05117ff in v6.0, so I think, for this feature, v5.10  are two commits behind v6.0, that\u0027s why I decided to keep using the CrOS version.",
+      "parentUuid": "10936d05_94e7fdf0",
+      "revId": "a657d103258e12551d5cf393c0e695e614982a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
