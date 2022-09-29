@@ -34,6 +34,24 @@
       "parentUuid": "bf1b2e24_2417805a",
       "revId": "b49cdb881d866aebdafff69b73d33bb8610d24fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a5f2270_d45579f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-09-29T04:18:14Z",
+      "side": 1,
+      "message": "Hmm, but you are not the only person that hit this issue on landing big series. Another googler had the same error when they tried to land ~80 patches.\nMerge CL could be a good choice if it helps you to merge your series, but I have never done that before and I\u0027m not aware of any certain permission for creating one.",
+      "parentUuid": "0012e395_b360955f",
+      "revId": "b49cdb881d866aebdafff69b73d33bb8610d24fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
