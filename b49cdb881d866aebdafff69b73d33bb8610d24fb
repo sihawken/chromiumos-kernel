@@ -16,6 +16,24 @@
       "message": "Our CQ has poor support of landing a large amount of patches. You need to create a merge CL to land these patches.\n\nSee https://chromium.googlesource.com/chromiumos/docs/+/HEAD/contributing.md#how-do-i-upload-a-merge-cl-for-review",
       "revId": "b49cdb881d866aebdafff69b73d33bb8610d24fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0012e395_b360955f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-09-29T04:09:35Z",
+      "side": 1,
+      "message": "I think we are hitting a old bug. In fact, the build tag limit is 256, which 200 patch should not blow it up. \n\nI think we need to be added into certain groups to create merge CLs for kernel patches now.",
+      "parentUuid": "bf1b2e24_2417805a",
+      "revId": "b49cdb881d866aebdafff69b73d33bb8610d24fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
