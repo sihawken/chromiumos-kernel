@@ -16,6 +16,23 @@
       "message": "The bot\u0027s comments have been addressed so LGTM! (thanks Sean)",
       "revId": "cfb28c6b49a39dd1f71cbedd5a3b7ca2ee720cc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2f245e_ad381860",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1298110
+      },
+      "writtenOn": "2022-09-29T06:56:28Z",
+      "side": 1,
+      "message": "Verified on ADL-N.",
+      "revId": "cfb28c6b49a39dd1f71cbedd5a3b7ca2ee720cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
