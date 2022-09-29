@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b586a3d_78c198b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-09-29T23:44:14Z",
+      "side": 1,
+      "message": "I think this is what I was afraid of with porting this too far back:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/overlays/chromiumos-overlay/+/1894135\n\nBut that\u0027s not relevant, as this is a plenty new kernel. (Also, we\u0027re probably not doing any of the relevant linking here, as we\u0027re only building a minimal set of build-configuration tooling with this.)",
+      "revId": "0ae18f38195b82e1b8757ae57b232643843b227e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
