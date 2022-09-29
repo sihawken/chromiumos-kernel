@@ -16,6 +16,57 @@
       "message": "timvp@, ddavenport@, and markyacoub@ Please help review the CL. Thanks",
       "revId": "7556d57663a9fa738b97b1b9fadf9323370004cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ace402f_e8cb6354",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-09-29T21:26:09Z",
+      "side": 1,
+      "message": "For reference, here\u0027s the upstream patch:\n\nhttps://gitlab.freedesktop.org/agd5f/linux/-/commit/f36e12066481a318606eeb7b70209f49802fdd00?view\u003dparallel",
+      "revId": "7556d57663a9fa738b97b1b9fadf9323370004cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ab91793_b889885d",
+        "filename": "drivers/gpu/drm/amd/display/dc/inc/core_status.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-09-29T21:26:09Z",
+      "side": 1,
+      "message": "Upstream, this is `28`, since there are 2 other values that we\u0027re missing here.   Do we normally renumber to keep the values incrementing, or is it ok to leave it with the upstream value?\n\nLeaving this `28` to match upstream should behave correctly, and make backporting the CLs that added `DC_NO_LINK_ENC_RESOURCE` and `DC_FAIL_DP_PAYLOAD_ALLOCATION` easier (if they\u0027re ever needed).",
+      "revId": "7556d57663a9fa738b97b1b9fadf9323370004cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "021521ac_81cc7a5a",
+        "filename": "drivers/gpu/drm/amd/display/dc/inc/core_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-09-29T21:26:09Z",
+      "side": 1,
+      "message": "nit: Extra newline compared to upstream.",
+      "revId": "7556d57663a9fa738b97b1b9fadf9323370004cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
