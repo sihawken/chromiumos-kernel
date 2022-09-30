@@ -202,6 +202,16 @@ static u32 dwc_dphy_ifc_read_mask(struct ipu_isys *isys, u32 phy_id, u32 addr,
 	return ((val >> shift) & ((1 << width) - 1));
 }
 
+static void dwc_dphy_regdump(struct ipu_isys *isys, u32 phy_id)
+{
+	u32 reg;
+
+	for (reg = 0; reg < 0x1000; reg++)
+		dev_info(&isys->adev->dev, "DWC: dphy %d reg 0x%x = %x",
+			 phy_id, reg,
+			 dwc_dphy_ifc_read_mask(isys, phy_id, reg, 0, 8));
+}
+
 static int dwc_dphy_pwr_up(struct ipu_isys *isys, u32 phy_id)
 {
 	u32 fsm_state;
@@ -220,6 +230,7 @@ static int dwc_dphy_pwr_up(struct ipu_isys *isys, u32 phy_id)
 	if (ret) {
 		dev_err(&isys->adev->dev, "DPHY%d power up failed, state 0x%x",
 			phy_id, fsm_state);
+		dwc_dphy_regdump(isys, phy_id);
 		return ret;
 	}
 
