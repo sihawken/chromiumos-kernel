@@ -34,6 +34,24 @@
       "parentUuid": "a3208048_018f8e1f",
       "revId": "3a1851872cb369907277b62ea7284d5bd337c96f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8532cdb2_b5e9c3ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2022-09-30T13:53:42Z",
+      "side": 1,
+      "message": "It appears that there is still a conflict identified.  This LGTM otherwise.",
+      "parentUuid": "b1f960bd_d72f5d7c",
+      "revId": "3a1851872cb369907277b62ea7284d5bd337c96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
