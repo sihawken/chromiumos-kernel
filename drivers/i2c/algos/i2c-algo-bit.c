@@ -194,8 +194,7 @@ static int i2c_outb(struct i2c_adapter *i2c_adap, unsigned char c)
 	/* assert: scl is low (sda undef) */
 }
 
-
-static int i2c_inb(struct i2c_adapter *i2c_adap)
+static int i2c_inb(struct i2c_adapter *i2c_adap, bool zero_expected)
 {
 	/* read byte via i2c port, without start/stop sequence	*/
 	/* acknowledge is sent in i2c_read.			*/
@@ -206,17 +205,43 @@ static int i2c_inb(struct i2c_adapter *i2c_adap)
 	/* assert: scl is low */
 	sdahi(adap);
 	for (i = 0; i < 8; i++) {
+		unsigned char bit;
 		if (sclhi(adap) < 0) { /* timeout */
 			bit_dbg(1, &i2c_adap->dev,
 				"i2c_inb: timeout at bit #%d\n",
 				7 - i);
 			return -ETIMEDOUT;
 		}
+		bit = getsda(adap);
 		indata *= 2;
-		if (getsda(adap))
+		if (bit)
 			indata |= 0x01;
 		setscl(adap, 0);
 		udelay(i == 7 ? adap->udelay / 2 : adap->udelay);
+
+		// Right after you "clock in" the first bit of the 0b00000000 that the
+		// device is sending you, then reboot without touching the pins. Ideally
+		// you'd print something to the console and go into an infinite loop
+		// rather than trying to do a clean reboot.
+
+		if (i == 0 && bit == 0 && zero_expected) {
+			switch (adap->read_wedge_mode) {
+				case WEDGE_MODE_SPIN:
+					for (;;) {
+						dev_warn(&i2c_adap->dev, "wedge spin!\n");
+						mdelay(1000);
+					}
+					break;
+
+				case WEDGE_MODE_PANIC:
+					dev_warn(&i2c_adap->dev, "wedge panic!\n");
+					panic("wedge panic!");
+					break;
+
+			default:
+					break;
+			}
+		}
 	}
 	/* assert: scl is low */
 	return indata;
@@ -422,7 +447,9 @@ static int readbytes(struct i2c_adapter *i2c_adap, struct i2c_msg *msg)
 	const unsigned flags = msg->flags;
 
 	while (count > 0) {
-		inval = i2c_inb(i2c_adap);
+		// If the first two bytes were 0xc0 0x3f, then we expect the third to be 0x00.
+		bool zero_expected = rdcount == 2 && msg->buf[0] == 0xc0 && msg->buf[1] == 0x3f;
+		inval = i2c_inb(i2c_adap, zero_expected);
 		if (inval >= 0) {
 			*temp = inval;
 			rdcount++;
