@@ -12,6 +12,12 @@
 
 #include <linux/i2c.h>
 
+enum wedge_mode {
+	WEDGE_MODE_NONE,
+	WEDGE_MODE_SPIN,
+	WEDGE_MODE_PANIC,
+};
+
 /* --- Defines for bit-adapters ---------------------------------------	*/
 /*
  * This struct contains the hw-dependent functions of bit-style adapters to
@@ -34,6 +40,8 @@ struct i2c_algo_bit_data {
 				   maximum 50 us for SMBus */
 	int timeout;		/* in jiffies */
 	bool can_do_atomic;	/* callbacks don't sleep, we can be atomic */
+	enum wedge_mode read_wedge_mode;
+
 };
 
 int i2c_bit_add_bus(struct i2c_adapter *);
