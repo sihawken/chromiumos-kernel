@@ -33,6 +33,23 @@
       "message": "drivers/usb/host/xhci-mtk-sch.c I commented in one place, but seems like thre are multiple places where changes for 7780b3dda212babc7b8988c9f8f82f5324e8f7cf() are not implemented?  \n\nIt looks like it was previously cherry-picked, and then removed, and now it\u0027s basck again. So is it the intention that we should have this patch now?\n\n                                                                                                          \nc3b5db196b85 chunfeng.yun@mediatek.com 2021-09-27 UPSTREAM: Revert \"usb: xhci-mtk: relax TT periodic bandwidth allocation\" \n\na768a639d861 ikjn\n@chromium.org 2021-08-12 FROMGIT: usb: xhci-mtk: relax TT periodic bandwidth allocation",
       "revId": "d50229f7c6105c5df3eff0d693205b3554e93bf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d818261_8a8186a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-09-30T18:02:26Z",
+      "side": 1,
+      "message": "Hrmm, so this is breaking guybrush: https://buganizer.corp.google.com/issues/249762560#comment23\n\nIs it possible to revert a merge commit?",
+      "revId": "d50229f7c6105c5df3eff0d693205b3554e93bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
