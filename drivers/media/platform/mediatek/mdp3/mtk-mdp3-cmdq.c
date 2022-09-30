@@ -386,6 +386,9 @@ static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
 	//pr_err("<----%s\n", __func__);
 }
 
+struct mbox_chan *mdp_cmdq_chan;
+struct cmdq_pkt *mdp_cmdq_pkt;
+
 int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 {
 	struct mdp_path *path = NULL;
@@ -472,6 +475,9 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		dev_err(dev, "comp %d failed to enable clock!\n", ret);
 		goto err_clock_off;
 	}
+
+	mdp_cmdq_chan = mdp->cmdq_clt->chan;
+	mdp_cmdq_pkt = &cmd->pkt;
 
 	dma_sync_single_for_device(mdp->cmdq_clt->chan->mbox->dev,
 				   cmd->pkt.pa_base, cmd->pkt.cmd_buf_size,

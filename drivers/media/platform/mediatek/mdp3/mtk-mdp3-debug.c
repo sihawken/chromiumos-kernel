@@ -13,6 +13,8 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
+#include <linux/debugfs.h>
+#include <linux/fs.h>
 #include <linux/compiler_types.h>
 #include <linux/io.h>
 #include <linux/of_address.h>
@@ -896,6 +898,87 @@ int32_t mdp_dump_info(uint64_t comp_flag, int log_level)
 	mdp_dump_mutex_common(MDP_MUTEX_BASE, "MUTEX");
 	return 0;
 }
+
+extern u32 cmdq_get_curr_pa(struct mbox_chan *chan);
+extern void cmdq_dump_pkt(struct cmdq_pkt *pkt, u32 pa_curr);
+extern struct mbox_chan *mdp_cmdq_chan;
+extern struct cmdq_pkt *mdp_cmdq_pkt;
+
+static int mdp_dbg_process_cmd(char *cmd)
+{
+	char *opt;
+
+	printk("dbg cmd: %s\n", cmd);
+	opt = strsep(&cmd, " ");
+
+	if (strncmp(opt, "status", 6) == 0) {
+		struct mdp_func_struct *p_func = mdp_get_func();
+		u32 pa_curr = 0;
+
+		pa_curr = cmdq_get_curr_pa(mdp_cmdq_chan);
+		cmdq_dump_pkt(mdp_cmdq_pkt, pa_curr);
+
+		pr_info("dump mdp status\n");
+
+		p_func->mdp_dump_mmsys_config();
+		mdp_dump_info(~0, 1);
+	} else {
+		goto errcode;
+	}
+
+	return 0;
+
+errcode:
+	printk("opt %s cmd %s ", opt, cmd);
+	return -1;
+}
+
+static int mdp_dbg_open(struct inode *inode, struct file *file)
+{
+	file->private_data = inode->i_private;
+	return 0;
+}
+
+static ssize_t mdp_dbg_write(struct file *file, const char __user *ubuf,
+				    size_t count, loff_t *ppos)
+{
+	char str_buf[64];
+	size_t ret;
+
+	ret = count;
+	memset(str_buf, 0, sizeof(str_buf));
+
+	if (count > sizeof(str_buf))
+		count = sizeof(str_buf);
+
+	if (copy_from_user(str_buf, ubuf, count))
+		return -EFAULT;
+
+	str_buf[count] = 0;
+
+	mdp_dbg_process_cmd(str_buf);
+
+	return ret;
+}
+
+static const struct file_operations mdp_dbg_fops = {
+	.write = mdp_dbg_write,
+	.open = mdp_dbg_open,
+};
+
+static void mdp_dbg_create_node(void)
+{
+	struct dentry *dbgfs =
+	    debugfs_create_file("mtkmdp", S_IFREG | S_IRUGO |
+				S_IWUSR | S_IWGRP, NULL, NULL,
+				&mdp_dbg_fops);
+
+	if (IS_ERR(dbgfs))
+		return;
+
+	return;
+}
+
 void mdp_debug_init(struct platform_device *pDevice)
 {
 	pr_err("%s:start\n", __func__);
@@ -904,6 +987,8 @@ void mdp_debug_init(struct platform_device *pDevice)
 	mdp_map_mmsys_VA();
 	mdp_virtual_function_setting();
 	mdp_platform_function_setting();
+
+	mdp_dbg_create_node();
 	pr_err("%s:end\n", __func__);
 }
 void mdp_debug_deinit(void)

@@ -234,28 +234,56 @@ static void cmdq_task_exec_done(struct cmdq_task *task, int sta)
 	list_del(&task->list_entry);
 }
 
-static void cmdq_dump_ins(struct cmdq_task *task,bool timeout,u32 pa_curr)
+u32 cmdq_get_curr_pa(struct mbox_chan *chan)
+{
+	u32 pa_curr;
+	struct cmdq_thread *thread = NULL;
+	struct cmdq *cmdq = NULL;
+
+	if (!chan || !chan->con_priv || !chan->mbox || !chan->mbox->dev) {
+		pr_err("invalid chan\n");
+		return 0;
+	}
+
+	thread = (struct cmdq_thread *)chan->con_priv;
+	cmdq = dev_get_drvdata(chan->mbox->dev);
+
+	pa_curr = readl(thread->base + CMDQ_THR_CURR_ADDR) << cmdq->shift_pa;
+
+	return pa_curr;
+}
+EXPORT_SYMBOL(cmdq_get_curr_pa);
+
+void cmdq_dump_pkt(struct cmdq_pkt *pkt, u32 pa_curr)
 {
 	u32 *ins;
-	struct cmdq *cmdq = task->cmdq;
 	u32 i, *tmp;
 	dma_addr_t pa_base;
 
-	tmp = (u32*)task->pkt->va_base;
-	pa_base = task->pkt->pa_base;
+	if (!pkt) {
+		pr_err("invalid pkt\n");
+		return;
+	}
 
-	ins = (u32*)(task->pkt->va_base + (pa_curr - task->pkt->pa_base));
+	tmp = (u32*)pkt->va_base;
+	pa_base = pkt->pa_base;
 
-	dev_err(cmdq->mbox.dev,"CURR [GCE]ins 0x%x%x",task->pkt->cmd_buf_size,
-		*(ins+1),*ins);
+	ins = (u32*)(pkt->va_base + (pa_curr - pkt->pa_base));
 
-	for(i = 0;i<task->pkt->cmd_buf_size/8;i++)
-	{
+	pr_info("CURR [GCE] buf size %d pa_curr 0x%X  base 0x%X index %d ins 0x%x%x",
+		pkt->cmd_buf_size,
+		pa_curr,
+		pkt->pa_base,
+		(pa_curr - pkt->pa_base) / 8,
+		*(ins + 1), *ins);
+
+	for(i = 0; i < pkt->cmd_buf_size / 8; i++) {
 		pr_err("[cmdq] 0x%d 0x%08x 0x%08x%08x",
-			i,(pa_base + i),*(tmp+1),*tmp);
-		tmp+=2;
+			i, (pa_base + i), *(tmp + 1), *tmp);
+		tmp += 2;
 	}
 }
+EXPORT_SYMBOL(cmdq_dump_pkt);
 
 static void cmdq_task_handle_error(struct cmdq_task *task)
 {
@@ -313,7 +341,7 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 		} else if (err) {
 			dev_err(cmdq->mbox.dev,"pa_base %d task_end_pa 0x%x\n",
 				(curr_pa - task->pa_base)/8,curr_pa,task_end_pa);
-			cmdq_dump_ins(task, false, curr_pa);
+			cmdq_dump_pkt(task->pkt, curr_pa);
 
 			cmdq_task_exec_done(task, -ENOEXEC);
 			cmdq_task_handle_error(curr_task);
