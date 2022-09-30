@@ -202,6 +202,17 @@ static u32 dwc_dphy_ifc_read_mask(struct ipu_isys *isys, u32 phy_id, u32 addr,
 	return ((val >> shift) & ((1 << width) - 1));
 }
 
+static void dwc_dphy_regdump(struct ipu_isys *isys, u32 phy_id)
+{
+	u32 reg;
+
+	for (reg = 0; reg < 0x812; reg++)
+		dev_info(&isys->adev->dev, "--==DWC: dphy register dump==--\n");
+		dev_info(&isys->adev->dev, "DWC: dphy %d reg 0x%x = %x\n",
+			 phy_id, reg,
+			 dwc_dphy_ifc_read_mask(isys, phy_id, reg, 0, 8));
+}
+
 static int dwc_dphy_pwr_up(struct ipu_isys *isys, u32 phy_id)
 {
 	u32 fsm_state;
@@ -212,6 +223,9 @@ static int dwc_dphy_pwr_up(struct ipu_isys *isys, u32 phy_id)
 	usleep_range(10, 20);
 	dwc_dphy_write(isys, phy_id, IPU_DWC_DPHY_SHUTDOWNZ, 1);
 
+	dev_info(&isys->adev->dev, "wait phy power up ready...\n");
+	dwc_dphy_regdump(isys, phy_id);
+
 	ret = read_poll_timeout(dwc_dphy_ifc_read_mask, fsm_state,
 				(fsm_state == PHY_FSM_STATE_IDLE ||
 				 fsm_state == PHY_FSM_STATE_ULP), 100, timeout,
@@ -220,8 +234,11 @@ static int dwc_dphy_pwr_up(struct ipu_isys *isys, u32 phy_id)
 	if (ret) {
 		dev_err(&isys->adev->dev, "DPHY%d power up failed, state 0x%x",
 			phy_id, fsm_state);
+		dwc_dphy_regdump(isys, phy_id);
 		return ret;
 	}
+
+	dwc_dphy_regdump(isys, phy_id);
 
 	return 0;
 }
@@ -470,7 +487,9 @@ int ipu6_isys_dwc_phy_termcal_rext(struct ipu_isys *isys, u32 mbps)
 	dev_dbg(&isys->adev->dev, "phy %u term calibration with %u mbps",
 		phy_id, mbps);
 
+	dev_dbg(&isys->adev->dev, "phy %u reset\n", phy_id);
 	ipu6_isys_dwc_phy_reset(isys, phy_id);
+	dwc_dphy_regdump(isys, phy_id);
 
 	index = get_hsfreq_by_mbps(mbps);
 	if (index == DPHY_FREQ_RANGE_INVALID_INDEX) {
