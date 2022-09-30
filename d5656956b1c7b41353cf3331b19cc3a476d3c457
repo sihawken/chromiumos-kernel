@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5fcd198_628fcdec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2022-09-30T13:29:36Z",
+      "side": 1,
+      "message": "\u003e This patch is not fully upstream. Please open a tracking bug here: go/cros-kernel-technical-debt-bug and add a label UPSTREAM-TASK\u003db:XXXX referencing it. A member of the review committee will review the CL. Thank you.\n\nPlease fix.",
+      "parentUuid": "7fdd432e_7e09b8f6",
+      "revId": "d5656956b1c7b41353cf3331b19cc3a476d3c457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85c08408_d4dcbb95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2022-09-30T13:29:36Z",
+      "side": 1,
+      "message": "\u003e Please add cros-kernel-upstream-debt-review@google.com to the reviewers on the top CL of this set\n\nPlease fix.",
+      "parentUuid": "f83ac8ab_379cc8fd",
+      "revId": "d5656956b1c7b41353cf3331b19cc3a476d3c457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
