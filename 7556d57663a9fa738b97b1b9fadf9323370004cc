@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d4752fc_07ae8fa5",
+        "filename": "drivers/gpu/drm/amd/display/dc/inc/core_status.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2022-10-02T17:20:40Z",
+      "side": 1,
+      "message": "Sounds better. Modified as suggested. Thanks.",
+      "parentUuid": "7ab91793_b889885d",
+      "revId": "7556d57663a9fa738b97b1b9fadf9323370004cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "021521ac_81cc7a5a",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-09-29T21:26:09Z",
       "side": 1,
       "message": "nit: Extra newline compared to upstream.",
+      "revId": "7556d57663a9fa738b97b1b9fadf9323370004cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be83f3e6_b926560c",
+        "filename": "drivers/gpu/drm/amd/display/dc/inc/core_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2022-10-02T17:20:40Z",
+      "side": 1,
+      "message": "Corrected. Thanks",
+      "parentUuid": "021521ac_81cc7a5a",
       "revId": "7556d57663a9fa738b97b1b9fadf9323370004cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
