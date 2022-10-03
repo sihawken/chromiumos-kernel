@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1735ae_99c6a00e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2022-10-03T21:15:53Z",
+      "side": 1,
+      "message": "Since, kernel 5.16. The upstream changed the signature `void *device_get_mac_address(struct device *dev, char *addr, int alen);` to `void *device_get_mac_address(struct device *dev, char *addr);` along with many caller side code changes. If I change the API in 5.15, the users in the entire kernel will break too because of conflicting API.",
+      "parentUuid": "26a0a72f_48d29546",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "99963c94f15a86fe7d6f4f43be0c5902eafd7171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "554ce754_47651043",
