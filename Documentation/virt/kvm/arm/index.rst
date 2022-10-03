@@ -11,3 +11,6 @@ ARM
    psci
    pvtime
    ptp_kvm
+   getfreq
+   uclamp
+   get_freqtbl
