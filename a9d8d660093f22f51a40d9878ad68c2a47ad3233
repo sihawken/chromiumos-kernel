@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb1640f_46a8f19f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-03T22:40:02Z",
+      "side": 1,
+      "message": "Are we sure that this fixes the problem ? The guybrush failure seems to suggest that there is still some UI issue.",
+      "revId": "a9d8d660093f22f51a40d9878ad68c2a47ad3233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
