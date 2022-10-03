@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0ee9a1d2_5dbef754",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-10-03T21:28:35Z",
+      "side": 1,
+      "message": "I agree, there are multiple callers and change here will effect all. Resolving.",
+      "parentUuid": "0f1735ae_99c6a00e",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "99963c94f15a86fe7d6f4f43be0c5902eafd7171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "554ce754_47651043",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
