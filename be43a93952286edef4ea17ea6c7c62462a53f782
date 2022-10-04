@@ -16,6 +16,24 @@
       "message": "So my understanding is that not all matfunc failures are resolved. Can you list here which failures this does fix?",
       "revId": "be43a93952286edef4ea17ea6c7c62462a53f782",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ae2874d_1944f199",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2022-10-04T05:12:08Z",
+      "side": 1,
+      "message": "Sorry, I missed this one.\n\nCurrent patchset is to sync upstream/wireless-next first for the features listed in b:246879086.\nFor bug fixes, we will upload CLs later.",
+      "parentUuid": "208b3889_ac0268d7",
+      "revId": "be43a93952286edef4ea17ea6c7c62462a53f782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
