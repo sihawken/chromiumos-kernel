@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df1f3caa_ebde8bc8",
+        "filename": "drivers/gpu/drm/amd/display/dc/core/dc_resource.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2063,
+      "author": {
+        "id": 1328396
+      },
+      "writtenOn": "2022-10-04T15:23:50Z",
+      "side": 1,
+      "message": "Are we sure we want this here? this is meant to replace a change introduced by DP 2.0 commit. We don\u0027t have it on kernel5.10, so I\u0027m not sure if it should be added.",
+      "revId": "cecbb0042922b094ff122f71fb3b98adfcb50d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
