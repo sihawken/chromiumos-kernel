@@ -5608,6 +5608,15 @@ static inline int l2cap_conn_param_update_req(struct l2cap_conn *conn,
 	l2cap_send_cmd(conn, cmd->ident, L2CAP_CONN_PARAM_UPDATE_RSP,
 		       sizeof(rsp), &rsp);
 
+	if (hcon->type == LE_LINK) {
+		// if requested parameters are too restrictive
+		// fallback to configured defaults
+		if (min == 6 && max == 7) {
+			min = hcon->hdev->le_conn_min_interval;
+			max = hcon->hdev->le_conn_max_interval;
+		}
+	}
+
 	if (!err) {
 		u8 store_hint;
 

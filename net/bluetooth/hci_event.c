@@ -6464,6 +6464,12 @@ static void hci_le_remote_conn_param_req_evt(struct hci_dev *hdev, void *data,
 		params = hci_conn_params_lookup(hdev, &hcon->dst,
 						hcon->dst_type);
 		if (params) {
+			// if requested parameters are too restrictive
+			// fallback to configured defaults
+			if (min == 6 && max == 7) {
+				min = hdev->le_conn_min_interval;
+				max = hdev->le_conn_max_interval;
+			}
 			params->conn_min_interval = min;
 			params->conn_max_interval = max;
 			params->conn_latency = latency;
