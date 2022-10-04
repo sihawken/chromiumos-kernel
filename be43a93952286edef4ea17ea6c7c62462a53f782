@@ -34,6 +34,24 @@
       "parentUuid": "208b3889_ac0268d7",
       "revId": "be43a93952286edef4ea17ea6c7c62462a53f782",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e8a0ae9_af42d201",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2022-10-04T05:20:48Z",
+      "side": 1,
+      "message": "Right, but can you still update this to note that when you ran wifi_matfunc, not all items are passing? The way it\u0027s written now makes it seem like matfunc passed without failures.",
+      "parentUuid": "7ae2874d_1944f199",
+      "revId": "be43a93952286edef4ea17ea6c7c62462a53f782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
