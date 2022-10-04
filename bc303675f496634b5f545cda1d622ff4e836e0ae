@@ -46,6 +46,30 @@
       },
       "revId": "bc303675f496634b5f545cda1d622ff4e836e0ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2564e2f0_d361bb8e",
+        "filename": "drivers/media/pci/intel/ipu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-10-04T08:26:19Z",
+      "side": 1,
+      "message": "Make sense. Leave it as it is.\n\nThanks!",
+      "parentUuid": "2275fab1_50aed27c",
+      "range": {
+        "startLine": 601,
+        "startChar": 2,
+        "endLine": 601,
+        "endChar": 18
+      },
+      "revId": "bc303675f496634b5f545cda1d622ff4e836e0ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
