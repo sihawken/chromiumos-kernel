@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c44078_e8de8257",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-10-04T17:53:41Z",
+      "side": 1,
+      "message": "Same as the comment on the other CL, please provide the conflict section. Are you using the fromupstream.py script prsent in /platform/contrib/dev path ? If not, you should use this.",
+      "revId": "8daddb2ead291e2a99e41466c9cb2f9eed6139d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
