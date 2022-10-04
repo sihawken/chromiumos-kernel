@@ -16,6 +16,23 @@
       "message": "Added bug id.",
       "revId": "722de7cf58bd6eb27c82e671d4388c1bb859982e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c31f6e_c821917e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-04T01:58:42Z",
+      "side": 1,
+      "message": "Question asked earlier is still unanswered: Are you sure this is the correct os sufficient revert ? AFAICS CQ on guybrush still fails to provision after this revert has been applied.",
+      "revId": "722de7cf58bd6eb27c82e671d4388c1bb859982e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
