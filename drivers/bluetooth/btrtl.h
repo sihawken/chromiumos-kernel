@@ -52,6 +52,7 @@ struct rtl_vendor_config {
 	__u8 entry[];
 } __packed;
 
+<<<<<<< HEAD   (e131da UPSTREAM: clk: mediatek: pllfh: Don't log error for missing )
 struct rtl_epatch_header_v2 {
 	__u8   signature[8];
 	__u8   fw_version[8];
@@ -112,6 +113,28 @@ struct rtl_dump_info {
 struct btrealtek_data {
 	struct rtl_dump_info rtl_dump;
 };
+=======
+enum {
+	REALTEK_ALT6_CONTINUOUS_TX_CHIP,
+
+	__REALTEK_NUM_FLAGS,
+};
+
+struct btrealtek_data {
+	DECLARE_BITMAP(flags, __REALTEK_NUM_FLAGS);
+};
+
+#define btrealtek_set_flag(hdev, nr)					\
+	do {								\
+		struct btrealtek_data *realtek = hci_get_priv((hdev));	\
+		set_bit((nr), realtek->flags);				\
+	} while (0)
+
+#define btrealtek_get_flag(hdev)					\
+	(((struct btrealtek_data *)hci_get_priv(hdev))->flags)
+
+#define btrealtek_test_flag(hdev, nr)	test_bit((nr), btrealtek_get_flag(hdev))
+>>>>>>> CHANGE (1870bb UPSTREAM: Bluetooth: btrtl: Add btrealtek data struct)
 
 #if IS_ENABLED(CONFIG_BT_RTL)
 

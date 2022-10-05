@@ -4289,11 +4289,14 @@ static int btusb_probe(struct usb_interface *intf,
 	} else if (id->driver_info & BTUSB_REALTEK) {
 		/* Allocate extra space for Realtek device */
 		priv_size += sizeof(struct btrealtek_data);
+<<<<<<< HEAD   (e131da UPSTREAM: clk: mediatek: pllfh: Don't log error for missing )
 
 		data->recv_event = btusb_recv_event_realtek;
 	} else if (id->driver_info & BTUSB_MEDIATEK) {
 		/* Allocate extra space for Mediatek device */
 		priv_size += sizeof(struct btmediatek_data);
+=======
+>>>>>>> CHANGE (1870bb UPSTREAM: Bluetooth: btrtl: Add btrealtek data struct)
 	}
 
 	data->recv_acl = hci_recv_frame;
