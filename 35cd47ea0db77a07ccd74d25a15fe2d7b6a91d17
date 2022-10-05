@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e8bc8e_70554311",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-10-05T06:59:14Z",
+      "side": 1,
+      "message": "Approved - let\u0027s merge first and observe the dashboard.",
+      "revId": "35cd47ea0db77a07ccd74d25a15fe2d7b6a91d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
