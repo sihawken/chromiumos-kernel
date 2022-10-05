@@ -16,6 +16,23 @@
       "message": "On Brya:\n\n2022/10/04 14:44:17 Running command with output: status system-services\n2022/10/04 14:44:17 waitForUIToStabilize: UI has not stabilized yet",
       "revId": "1664f2b9d115f7d3462305a1899f01be6d46b6c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f5abdd6_e0c7b4db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-05T00:36:16Z",
+      "side": 1,
+      "message": "UI problem is seen in other CLs as well. Not caused by this set of CLs.",
+      "revId": "1664f2b9d115f7d3462305a1899f01be6d46b6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
