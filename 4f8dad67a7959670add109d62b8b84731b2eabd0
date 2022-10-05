@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6dff03c_c1236073",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-10-05T09:27:59Z",
+      "side": 1,
+      "message": "Conflicts:\ndrivers/thunderbolt/icm.c:\n  + [eafc3091fd65 thunderbolt: Add support for Intel Maple Ridge single port controller]\n  - [94338c3ffb0b thunderbolt: Add support for Intel Maple Ridge] \u003d\u003d [fbb1d17128ad UPSTREAM: thunderbolt: Add support for Intel Maple Ridge]\nResolution: Based on CrOS version merge in eafc3091fd65\n\ndrivers/thunderbolt/nhi.h:\n  + [eafc3091fd65 thunderbolt: Add support for Intel Maple Ridge single port controller]\n  - [94338c3ffb0b thunderbolt: Add support for Intel Maple Ridge] \u003d\u003d [fbb1d17128ad UPSTREAM: thunderbolt: Add support for Intel Maple Ridge]\nResolution: Based on CrOS version merge in eafc3091fd65\n\nsound/pci/hda/patch_hdmi.c:\n  + [e82ba533068c ALSA: hda/hdmi: fix warning about PCM count when used with SOF]\n  + [04c4d14cc5a3 ALSA: hda: Fix Nvidia dp infoframe]\n  - [431b85c4a202 ALSA: hda/hdmi: let new platforms assign the pcm slot dynamically] \u003d\u003d [f1a1dcb26236 UPSTREAM: ALSA: hda/hdmi: let new platforms assign the pcm slot dynamically]\nResolution: Based on CrOS version merge in e82ba533068c 04c4d14cc5a3",
+      "revId": "4f8dad67a7959670add109d62b8b84731b2eabd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
