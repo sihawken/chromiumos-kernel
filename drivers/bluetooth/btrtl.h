@@ -103,16 +103,16 @@ struct rtl_vendor_cmd {
 	__u8 param[5];
 } __packed;
 
-enum {
-	REALTEK_ALT6_CONTINUOUS_TX_CHIP,
-
-	__REALTEK_NUM_FLAGS,
-};
-
 struct rtl_dump_info {
 	const char *driver_name;
 	char *controller;
 	u32  fw_version;
+};
+
+enum {
+	REALTEK_ALT6_CONTINUOUS_TX_CHIP,
+
+	__REALTEK_NUM_FLAGS,
 };
 
 struct btrealtek_data {
