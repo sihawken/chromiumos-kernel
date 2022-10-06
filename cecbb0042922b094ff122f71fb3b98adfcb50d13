@@ -16,6 +16,24 @@
       "message": "Are we sure we want this here? this is meant to replace a change introduced by DP 2.0 commit. We don\u0027t have it on kernel5.10, so I\u0027m not sure if it should be added.",
       "revId": "cecbb0042922b094ff122f71fb3b98adfcb50d13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e88cb6b7_e127cfef",
+        "filename": "drivers/gpu/drm/amd/display/dc/core/dc_resource.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2063,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2022-10-06T08:24:57Z",
+      "side": 1,
+      "message": "Hi Mark,\nThe original patch of this CL was made after DP2.0 changes merged in upstream.\nIf we closely follow the commit message in this CL. It adds a link config structure that contains link configuration to enable a link which is populated during map pool resources after we validate link bandwidth. So, this fix removes link capability check during enable link process and\nuse link config instead. Thus, \"decide_link_settings\" function call is necessary here for DP signal type. Please let me know, if you need more clarity.",
+      "parentUuid": "df1f3caa_ebde8bc8",
+      "revId": "cecbb0042922b094ff122f71fb3b98adfcb50d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
