@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4031c12_79a4c5d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2022-10-06T17:51:19Z",
+      "side": 1,
+      "message": "Looks like these can be updated to UPSTREAM",
+      "revId": "19c41246a0dc1016b4efcf0a7b997494844c2a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
