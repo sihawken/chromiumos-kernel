@@ -33,6 +33,24 @@
       "message": "Update SHAs to reflect the commits in stable release branch.\nConflicts:\ndrivers/thunderbolt/icm.c:\n  + [b2ad53fbc0e16 thunderbolt: Add support for Intel Maple Ridge single port controller]\n  - [94338c3ffb0b thunderbolt: Add support for Intel Maple Ridge] \u003d\u003d [fbb1d17128ad UPSTREAM: thunderbolt: Add support for Intel Maple Ridge]\nResolution: Base on CrOS version and cherry-pick b2ad53fbc0e16\n\ndrivers/thunderbolt/nhi.h:\n  + [eafc3091fd65 thunderbolt: Add support for Intel Maple Ridge single port controller]\n  - [53e6282dde62b thunderbolt: Add support for Intel Maple Ridge] \u003d\u003d [fbb1d17128ad UPSTREAM: thunderbolt: Add support for Intel Maple Ridge]\nResolution: Based on CrOS version and cherry-pick eafc3091fd65\n\nsound/pci/hda/patch_hdmi.c:\n  + [98f722cc2438d ALSA: hda/hdmi: fix warning about PCM count when used with SOF]\n  + [29d849c3de577 ALSA: hda: Fix Nvidia dp infoframe]\n  - [24070d32c6ece ALSA: hda/hdmi: let new platforms assign the pcm slot dynamically] \u003d\u003d [f1a1dcb26236 UPSTREAM: ALSA: hda/hdmi: let new platforms assign the pcm slot dynamically]\nResolution: Basedon CrOS version and cherry-pick e82ba533068c 04c4d14cc5a3",
       "revId": "4f8dad67a7959670add109d62b8b84731b2eabd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6db4c4f3_5958eced",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-10-06T02:35:32Z",
+      "side": 1,
+      "message": "Oops, still have mistakes in the previous comment..\nConflicts:\ndrivers/thunderbolt/icm.c:\n  + [b2ad53fbc0e16 thunderbolt: Add support for Intel Maple Ridge single port controller]\n  - [94338c3ffb0b thunderbolt: Add support for Intel Maple Ridge] \u003d\u003d [fbb1d17128ad UPSTREAM: thunderbolt: Add support for Intel Maple Ridge]\nResolution: Base on CrOS version and cherry-pick b2ad53fbc0e16\n\ndrivers/thunderbolt/nhi.h:\n  + [eafc3091fd65 thunderbolt: Add support for Intel Maple Ridge single port controller]\n  - [53e6282dde62b thunderbolt: Add support for Intel Maple Ridge] \u003d\u003d [fbb1d17128ad UPSTREAM: thunderbolt: Add support for Intel Maple Ridge]\nResolution: Based on CrOS version and cherry-pick eafc3091fd65\n\nsound/pci/hda/patch_hdmi.c:\n  + [98f722cc2438d ALSA: hda/hdmi: fix warning about PCM count when used with SOF]\n  + [29d849c3de577 ALSA: hda: Fix Nvidia dp infoframe]\n  - [24070d32c6ece ALSA: hda/hdmi: let new platforms assign the pcm slot dynamically] \u003d\u003d [f1a1dcb26236 UPSTREAM: ALSA: hda/hdmi: let new platforms assign the pcm slot dynamically]\nResolution: Basedon CrOS version and cherry-pick 98f722cc2438d 29d849c3de577",
+      "parentUuid": "6fb55958_2dc57ca4",
+      "revId": "4f8dad67a7959670add109d62b8b84731b2eabd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
