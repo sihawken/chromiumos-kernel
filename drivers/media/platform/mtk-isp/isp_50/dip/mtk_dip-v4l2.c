@@ -726,6 +726,7 @@ static void mtk_dip_request_free(struct media_request *req)
 {
 	struct mtk_dip_request *dip_req = mtk_dip_media_req_to_dip_req(req);
 
+	pr_info("%s: dip_req(0x%px)\n", __func__, dip_req);
 	kfree(dip_req);
 }
 
