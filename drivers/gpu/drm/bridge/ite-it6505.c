@@ -3408,8 +3408,10 @@ static int it6505_typec_mux_set(struct typec_mux_dev *mux,
 
 	it6505_typec_ports_update(it6505);
 
-	if (!old_dp_connected && new_dp_connected)
+	if (!old_dp_connected && new_dp_connected) {
 		pm_runtime_get_sync(dev);
+		complete(&it6505->extcon_completion);
+	}
 
 	if (old_dp_connected && !new_dp_connected) {
 		pm_runtime_put_sync(dev);
