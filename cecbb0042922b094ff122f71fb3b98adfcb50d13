@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34cf172e_a6063421",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2022-10-07T04:07:58Z",
+      "side": 1,
+      "message": "Hi Raul,\nThis was tested on Grunt as well and confirmed by Louis to work fine: https://partnerissuetracker.corp.google.com/issues/244492896#comment55\n\nUpdated commit message with the TEST info for Grunt too.",
+      "parentUuid": "fed4166a_6d2b1d78",
+      "range": {
+        "startLine": 32,
+        "startChar": 37,
+        "endLine": 32,
+        "endChar": 45
+      },
+      "revId": "cecbb0042922b094ff122f71fb3b98adfcb50d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df1f3caa_ebde8bc8",
