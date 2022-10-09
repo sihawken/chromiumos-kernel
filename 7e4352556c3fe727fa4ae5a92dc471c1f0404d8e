@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5145c4a0_2a053c24",
+        "filename": "sound/soc/mediatek/mt8186/mt8186-mt6366-rt1019-rt5682s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-09T13:24:41Z",
+      "side": 1,
+      "message": "They are not similar. rt5682/mt6358 is audio codec, so you can use it for sound card driver. it6505 is an external display bridge.",
+      "parentUuid": "9fd8dc0d_65f8589e",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 58
+      },
+      "revId": "7e4352556c3fe727fa4ae5a92dc471c1f0404d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6301090_d2350726",
         "filename": "sound/soc/mediatek/mt8186/mt8186-mt6366-rt1019-rt5682s.c",
         "patchSetId": 2
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "This driver is audio machine driver, it should know which hdmi codec is used. Just like it knows that rt1019p and rt5682s are used.",
       "parentUuid": "e6301090_d2350726",
+      "range": {
+        "startLine": 853,
+        "startChar": 1,
+        "endLine": 853,
+        "endChar": 23
+      },
+      "revId": "7e4352556c3fe727fa4ae5a92dc471c1f0404d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "984e006a_15e84446",
+        "filename": "sound/soc/mediatek/mt8186/mt8186-mt6366-rt1019-rt5682s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-09T13:24:41Z",
+      "side": 1,
+      "message": "The control should be done within hdmi codec callbacks. If current function can\u0027t fulfill the use case, then it\u0027s hdmi codec that should be extended. In normal cases (I2S of internal speaker and external hdmi are separated), you don\u0027t even need this patch.\n\nYou can\u0027t directly modify the private data of the bridge driver. For example, kingler uses anx7625 instead of it6505, so the code here won\u0027t even work for kingler. And what if there\u0027s another project used another DP bridge?",
+      "parentUuid": "0e61c7bb_753b4dd3",
       "range": {
         "startLine": 853,
         "startChar": 1,
