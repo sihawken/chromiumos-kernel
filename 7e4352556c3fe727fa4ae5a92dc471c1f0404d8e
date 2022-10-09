@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa7ba799_71740d73",
+        "filename": "sound/soc/mediatek/mt8186/mt8186-mt6366-rt1019-rt5682s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-09T07:30:56Z",
+      "side": 1,
+      "message": "I don\u0027t think you can use this way.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 58
+      },
+      "revId": "7e4352556c3fe727fa4ae5a92dc471c1f0404d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6301090_d2350726",
+        "filename": "sound/soc/mediatek/mt8186/mt8186-mt6366-rt1019-rt5682s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-09T07:30:56Z",
+      "side": 1,
+      "message": "This driver shouldn\u0027t know that the bridge is using it6505. What if the bridge is anx7625?",
+      "range": {
+        "startLine": 853,
+        "startChar": 1,
+        "endLine": 853,
+        "endChar": 23
+      },
+      "revId": "7e4352556c3fe727fa4ae5a92dc471c1f0404d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
