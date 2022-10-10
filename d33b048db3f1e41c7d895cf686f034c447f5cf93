@@ -22,6 +22,30 @@
       },
       "revId": "d33b048db3f1e41c7d895cf686f034c447f5cf93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b68e9194_03b6e43b",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-10-10T17:47:40Z",
+      "side": 1,
+      "message": "3 options.\n1\u003e wait till secagentD finalize the command line option, then submit this change.\n2\u003e check in as, and modify it when secagentD updates.\n3\u003e Add logic, such as the string must start with secagentd string (might not work with minijail)",
+      "parentUuid": "02588431_d0a8d1a9",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 0
+      },
+      "revId": "d33b048db3f1e41c7d895cf686f034c447f5cf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
