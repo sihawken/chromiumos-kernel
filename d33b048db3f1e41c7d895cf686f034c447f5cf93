@@ -112,6 +112,30 @@
       },
       "revId": "d33b048db3f1e41c7d895cf686f034c447f5cf93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5350713_be1646a3",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2022-10-10T20:10:13Z",
+      "side": 1,
+      "message": "I disagree. Syncing commandline flags between repos in release branches will be a nightmare. It takes forever to get just 1 cl through cq let alone three synchronized cls each time we want to change something.\n\nSeparately, this also breaks our ability to pass test-specific flags during tast testing or changing logging verbosity, etc during development. \n\nRe. Fork vs exec: I don\u0027t think this will be an issue. The bprm_check_security runs during exec.\nRe. More logic and maintaining internal state: Agreed but storing state in task-\u003esecurity is something every other LSM does. It looks fairly straightforward IMO.",
+      "parentUuid": "3422f6fa_3e52f46e",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 0
+      },
+      "revId": "d33b048db3f1e41c7d895cf686f034c447f5cf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
