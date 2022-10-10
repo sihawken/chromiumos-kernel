@@ -136,6 +136,30 @@
       },
       "revId": "d33b048db3f1e41c7d895cf686f034c447f5cf93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "303b4e26_517a1349",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2022-10-10T20:23:01Z",
+      "side": 1,
+      "message": "If you want to avoid binprm or two hooks, checking just the \"executable\" portion of the commandline sounds okay to me. Let\u0027s please avoid checking any arguments. I don\u0027t think this string changes with or without minijail. I.e we don\u0027t want the minijail process to be able to call bpf pre-exec.\n\nBtw, I\u0027m not sure how secure get_cmdline is because it reads the string from the user memory of the running task.",
+      "parentUuid": "c5350713_be1646a3",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 0
+      },
+      "revId": "d33b048db3f1e41c7d895cf686f034c447f5cf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
