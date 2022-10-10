@@ -574,6 +574,8 @@ int hci_dev_close(__u16 dev)
 	if (hci_dev_test_and_clear_flag(hdev, HCI_AUTO_OFF))
 		cancel_delayed_work(&hdev->power_off);
 
+	hci_cmd_sync_clear(hdev);
+
 	err = hci_dev_do_close(hdev);
 
 done:
