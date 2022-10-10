@@ -16,6 +16,24 @@
       "message": "Same as the comment on the other CL, please provide the conflict section. Are you using the fromupstream.py script prsent in /platform/contrib/dev path ? If not, you should use this.",
       "revId": "8daddb2ead291e2a99e41466c9cb2f9eed6139d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91098fcb_aee853b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1517597
+      },
+      "writtenOn": "2022-10-10T03:17:55Z",
+      "side": 1,
+      "message": "The sram dump patches have been merged in upstream kernel, should I drop these two patches and resend the upstream version?",
+      "parentUuid": "04c44078_e8de8257",
+      "revId": "8daddb2ead291e2a99e41466c9cb2f9eed6139d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
