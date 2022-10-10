@@ -160,6 +160,30 @@
       },
       "revId": "d33b048db3f1e41c7d895cf686f034c447f5cf93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac16c7e8_43a30c8c",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-10-10T23:50:22Z",
+      "side": 1,
+      "message": "so 3\u003e is OK ? I agree with minijail shouldn\u0027t matter. \nkernel should make a copy of this user memory.",
+      "parentUuid": "303b4e26_517a1349",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 0
+      },
+      "revId": "d33b048db3f1e41c7d895cf686f034c447f5cf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
