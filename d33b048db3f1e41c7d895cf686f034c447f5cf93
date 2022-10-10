@@ -88,6 +88,30 @@
       },
       "revId": "d33b048db3f1e41c7d895cf686f034c447f5cf93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3422f6fa_3e52f46e",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-10-10T19:36:52Z",
+      "side": 1,
+      "message": "\u003eI don\u0027t think want any inter-dependencies between the kernel and the daemon. We will likely use commandline flags to \"enable\" the daemon after all the launch review is approved. So 1 and 2 are out.\n\n\u003eGiven that we\u0027re checking the path, tying the check to the binprm might be a better option. We can split the hook into two.\n\nWhen we implement the medium term solution (in the next 2 milestones I hope), the inter-dependencies between the kernel and daemon will be removed.\n\nThe main goal of this CL is securing BPF system wide, while giving secagentd access to bpf in the development phase, before we have a better solution in production.\n\n\n\u003eHook bprm_check_security\n\u003e1.1 Check if binprm-\u003eexecutable matches\n\u003e1.2 If yes, add a chromiumos lsm blob with a \"bpf_allowed\" flag to task-\u003esecurity\n\n\u003eHook bpf:\n\u003e2.1 Retrieve task-\u003esecurity and check if bpf_allowed\n\nIf secure_bpf can do the check needed, I would rather keep the logic in the same hook,  than using two hooks.\n\nWith two hooks, I need to consider handling fork vs exec by minijail,  keeping an extra attribute for maintaining internal state between 2 hooks, this is more logic involved and more testing. \n\nIMO: this is a thrown away solution, 1\u003e is the simplest, dev just need to update the const string when secagentd adds minijail or arguments, for next two milestones.",
+      "parentUuid": "1e24c972_a3dc7351",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 0
+      },
+      "revId": "d33b048db3f1e41c7d895cf686f034c447f5cf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
