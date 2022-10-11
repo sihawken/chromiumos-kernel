@@ -184,6 +184,30 @@
       },
       "revId": "d33b048db3f1e41c7d895cf686f034c447f5cf93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa8776b0_a3ee0aef",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2022-10-11T16:26:44Z",
+      "side": 1,
+      "message": "Yeah, (3) is okay with me.\n\nIIUC the kernel only makes a copy at the time of this bpf() call.",
+      "parentUuid": "ac16c7e8_43a30c8c",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 0
+      },
+      "revId": "d33b048db3f1e41c7d895cf686f034c447f5cf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
