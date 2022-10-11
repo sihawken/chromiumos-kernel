@@ -276,7 +276,7 @@ int adreno_get_param(struct msm_gpu *gpu, struct msm_file_private *ctx,
 		*value = adreno_gpu->base.fast_rate;
 		return 0;
 	case MSM_PARAM_TIMESTAMP:
-		if (adreno_gpu->funcs->get_timestamp) {
+		if (adreno_gpu->funcs->get_timestamp && false) {
 			int ret;
 
 			pm_runtime_get_sync(&gpu->pdev->dev);
