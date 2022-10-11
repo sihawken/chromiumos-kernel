@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec21e63f_9a2e5b84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1251287
+      },
+      "writtenOn": "2022-10-11T08:13:13Z",
+      "side": 1,
+      "message": "Hi Intel and Google sirs,\n\naccording to comment#44 results, we clicked the \"verified\" button. thanks for your fully support!",
+      "revId": "ee7b78e486b21c0d2a4a0ee6f2e446ac6b6bf2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
