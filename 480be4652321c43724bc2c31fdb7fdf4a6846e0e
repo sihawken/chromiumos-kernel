@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b104da0_cf9aaaa7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-10-12T19:51:40Z",
+      "side": 1,
+      "message": "A fix patch\n\n!! 68444d73d6a58 scsi: ufs: core: Fix ufshcd_probe_hba() prototype to match the definition\n\nIs missing from the chain",
+      "revId": "480be4652321c43724bc2c31fdb7fdf4a6846e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
