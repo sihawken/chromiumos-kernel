@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3791f825_241f308d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-10-12T19:55:20Z",
+      "side": 1,
+      "message": "same as the previos CL - seems like commit message has something wrong with it",
+      "revId": "6070797fb10f397278262a8d5f7a784cc3cc8dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
