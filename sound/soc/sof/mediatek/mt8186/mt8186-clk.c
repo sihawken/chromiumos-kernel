@@ -94,8 +94,13 @@ int mt8186_adsp_clock_on(struct snd_sof_dev *sdev)
 
 void mt8186_adsp_clock_off(struct snd_sof_dev *sdev)
 {
+	struct device *dev = sdev->dev;
+
+	dev_err(dev, "%s %d\n", __func__, __LINE__);
 	snd_sof_dsp_write(sdev, DSP_REG_BAR, ADSP_CK_EN, 0);
 	snd_sof_dsp_write(sdev, DSP_REG_BAR, ADSP_UART_CTRL, 0);
+	dev_err(dev, "%s %d\n", __func__, __LINE__);
 	adsp_disable_all_clock(sdev);
+	dev_err(dev, "%s %d\n", __func__, __LINE__);
 }
 

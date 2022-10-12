@@ -432,8 +432,13 @@ static int mt8186_dsp_remove(struct snd_sof_dev *sdev)
 
 static int mt8186_dsp_suspend(struct snd_sof_dev *sdev, u32 target_state)
 {
+	struct device *dev = sdev->dev;
+
+	dev_err(dev, "%s %d\n", __func__, __LINE__);
 	mt8186_sof_hifixdsp_shutdown(sdev);
+	dev_err(dev, "%s %d\n", __func__, __LINE__);
 	adsp_sram_power_off(sdev);
+	dev_err(dev, "%s %d\n", __func__, __LINE__);
 	mt8186_adsp_clock_off(sdev);
 
 	return 0;
