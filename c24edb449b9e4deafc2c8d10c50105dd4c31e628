@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63241447_2a01f287",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1328396
+      },
+      "writtenOn": "2022-10-12T15:18:22Z",
+      "side": 1,
+      "message": "Hello, looking at Sean Paul (bot) comment, it seems that this patch is missing 2 more patches that fix this one. Please add them as well.\n\nIn the commit message of this patch, please include what is the conflict with upstream and CrOS kernel 5.10 and why it can\u0027t be fixed (Basically, why it\u0027s BACKPORT not just UPSTREAM)\nthanks!",
+      "revId": "c24edb449b9e4deafc2c8d10c50105dd4c31e628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
