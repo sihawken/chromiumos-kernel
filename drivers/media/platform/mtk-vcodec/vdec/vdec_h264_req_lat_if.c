@@ -468,6 +468,19 @@ vdec_dec_end:
 	return 0;
 }
 
+static void vdec_h264_insert_startcode(unsigned char *buf, int *bs_size,
+	struct mtk_h264_pps_param *pps)
+{
+	if (*bs_size > 20 && pps->entropy_coding_mode_flag)
+		return;
+
+	buf[*bs_size] = 0;
+	buf[*bs_size + 1] = 0;
+	buf[*bs_size + 2] = 1;
+	buf[*bs_size + 3] = 0xff;
+	(*bs_size) += 4;
+}
+
 static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 	struct vdec_fb *fb, bool *res_chg)
 {
@@ -515,13 +528,15 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 	mtk_vcodec_debug(inst, "\n + NALU[%d] type %d +\n", inst->num_nalu,
 			 nal_type);
 
-	inst->vsi->dec.bs_buf_addr = (uint64_t)bs->dma_addr;
-	inst->vsi->dec.bs_buf_size = bs->size;
-
 	v4l2_m2m_buf_copy_metadata(&src_buf_info->m2m_buf.vb,
 		&lat_buf->ts_info, true);
 
 	vdec_h264_slice_fill_decode_parameters(inst, share_info);
+	vdec_h264_insert_startcode(buf, &bs->size, &share_info->h264_slice_params.pps);
+
+	inst->vsi->dec.bs_buf_addr = (uint64_t)bs->dma_addr;
+	inst->vsi->dec.bs_buf_size = bs->size;
+
 	*res_chg = inst->resolution_changed;
 	if (inst->resolution_changed) {
 		mtk_vcodec_debug(inst, "- resolution changed -");
