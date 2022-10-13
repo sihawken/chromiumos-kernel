@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "604c1f24_79301353",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-10-13T22:05:49Z",
+      "side": 1,
+      "message": "what was the conflict ? Please explain here.",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 53
+      },
+      "revId": "e96466f81f9cd9403dc886507acd29ddc2c0e82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
