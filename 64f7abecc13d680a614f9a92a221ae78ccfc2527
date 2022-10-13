@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b0ccf02_5a3db91b",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-10-13T18:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "524cce42_bcfd5cc1",
+      "range": {
+        "startLine": 241,
+        "startChar": 33,
+        "endLine": 241,
+        "endChar": 36
+      },
+      "revId": "64f7abecc13d680a614f9a92a221ae78ccfc2527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ee99b5f_c4a2deaa",
