@@ -1467,6 +1467,13 @@
 			input-enable;
 		};
 	};
+
+	spmi_pins: spmi {
+		pins_bus {
+			pinmux = <PINMUX_GPIO183__FUNC_SPMI_SCL>,
+				 <PINMUX_GPIO184__FUNC_SPMI_SDA>;
+		};
+	};
 };
 
 &pwm0 {
