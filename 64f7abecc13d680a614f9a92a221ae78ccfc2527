@@ -45,6 +45,30 @@
       },
       "revId": "64f7abecc13d680a614f9a92a221ae78ccfc2527",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf349f9f_abafd535",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2022-10-13T17:27:52Z",
+      "side": 1,
+      "message": "Actually, ignore that last part about the limit.\n\nAlthough, another thing I noticed is that get_cmdline returns a signed int. So even though \"it should never happen\", it\u0027s best to check `res \u003e 0` before reading buf[res - 1].",
+      "parentUuid": "6ee99b5f_c4a2deaa",
+      "range": {
+        "startLine": 242,
+        "startChar": 14,
+        "endLine": 242,
+        "endChar": 37
+      },
+      "revId": "64f7abecc13d680a614f9a92a221ae78ccfc2527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
