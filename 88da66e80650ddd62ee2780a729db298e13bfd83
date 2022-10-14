@@ -16,6 +16,23 @@
       "message": "SoB will be present in next patchset",
       "revId": "88da66e80650ddd62ee2780a729db298e13bfd83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce84e632_23555b4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-10-14T20:54:16Z",
+      "side": 1,
+      "message": "+2 with SoB",
+      "revId": "88da66e80650ddd62ee2780a729db298e13bfd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
