@@ -52,6 +52,24 @@
       "parentUuid": "58ff6b20_b38d376a",
       "revId": "78040294edfbb24baf743ed44e447ddd37c70ea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "addc86e4_261a2f39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000985
+      },
+      "writtenOn": "2022-10-14T22:58:18Z",
+      "side": 1,
+      "message": "We have staffed the work that will allow us to remove this hack (akhna@ owns it, and has already wrote the design doc for it: https://docs.google.com/document/d/1IY1a0o4p_ODY3F3PAvlN-ZIXI75LDDVzIsI7P2U2wEs/edit?resourcekey\u003d0-IeU9cDIkYEzztmyai4fKfA\n\nBased on that I\u0027m not concerned about this becoming permanent. Tell you what: I commit to reverting this before 2022 is over, no matter what.",
+      "parentUuid": "02921033_a6dddf3c",
+      "revId": "78040294edfbb24baf743ed44e447ddd37c70ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
