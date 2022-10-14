@@ -22,6 +22,30 @@
       },
       "revId": "e96466f81f9cd9403dc886507acd29ddc2c0e82b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab465e9d_3b897c88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1126328
+      },
+      "writtenOn": "2022-10-14T17:34:47Z",
+      "side": 1,
+      "message": "Hi Abhishek, I have updated this in backport notes in git message thanks!",
+      "parentUuid": "604c1f24_79301353",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 53
+      },
+      "revId": "e96466f81f9cd9403dc886507acd29ddc2c0e82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
