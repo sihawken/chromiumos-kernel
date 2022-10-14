@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11140b9a_f4ddec5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2022-10-14T05:22:35Z",
+      "side": 1,
+      "message": "Drew,\n\nWe have proto3 \u0026 EVT milestones on 10/20 \u0026 10/27 resp., hence there is a bandwidth issue to validate this forklift.\n\nIn order to avoid and un-anticipated issues, lets defer the merger of this patch until 11/1 at the least.\n\nThanks.",
+      "revId": "b6f849b98b7c7a66d17372408ecb8c9be69b6ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
