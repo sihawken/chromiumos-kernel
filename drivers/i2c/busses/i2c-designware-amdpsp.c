@@ -122,27 +122,6 @@ static int czn_psp_check_mbox_recovery(void)
 	return FIELD_GET(PSP_MBOX_FIELDS_RECOVERY, tmp);
 }
 
-static int czn_psp_wait_cmd(void)
-{
-	u32 tmp, expected;
-	int ret, status;
-
-	/* Expect mbox_cmd to be cleared and ready bit to be set by PSP */
-	expected = FIELD_PREP(PSP_MBOX_FIELDS_READY, 1);
-
-	/*
-	 * Check for readiness of PSP mailbox in a tight loop in order to
-	 * process further as soon as command was consumed.
-	 */
-	ret = read_poll_timeout(psp_smn_read, status,
-				(status < 0) || (tmp == expected), 0,
-				PSP_CMD_TIMEOUT_US, 0, smn_addr, &tmp);
-	if (status)
-		ret = status;
-
-	return ret;
-}
-
 static int psp_mbox_ready(u32 smn_addr)
 {
 	u32 tmp;
@@ -199,7 +178,7 @@ static int czn_psp_send_cmd(struct psp_i2c_req *req)
 	if (czn_psp_check_mbox_recovery())
 		return -EIO;
 
-	if (czn_psp_wait_cmd())
+	if (psp_mbox_ready(CZN_PSP_MBOX_CMD_OFFSET))
 		return -EBUSY;
 
 	/*
@@ -216,7 +195,7 @@ static int czn_psp_send_cmd(struct psp_i2c_req *req)
 	if (psp_smn_write(CZN_PSP_MBOX_CMD_OFFSET, cmd_reg))
 		return -EIO;
 
-	if (czn_psp_wait_cmd())
+	if (psp_mbox_ready(CZN_PSP_MBOX_CMD_OFFSET))
 		return -ETIMEDOUT;
 
 	if (czn_psp_check_mbox_sts())
