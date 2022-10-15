@@ -82,8 +82,8 @@ struct mtk_drm_gem_obj *mtk_drm_gem_create(struct drm_device *dev,
 	if (alloc_kmap)
 		mtk_gem->kvaddr = mtk_gem->cookie;
 
-	DRM_DEBUG_DRIVER("cookie = %p dma_addr = %pad size = %zu\n",
-			 mtk_gem->cookie, &mtk_gem->dma_addr,
+	DRM_DEBUG_DRIVER("cookie = %p dma_addr = 0x%X size = %zu\n",
+			 mtk_gem->cookie, mtk_gem->dma_addr,
 			 size);
 
 	return mtk_gem;
@@ -98,6 +98,9 @@ void mtk_drm_gem_free_object(struct drm_gem_object *obj)
 {
 	struct mtk_drm_gem_obj *mtk_gem = to_mtk_gem_obj(obj);
 	struct mtk_drm_private *priv = obj->dev->dev_private;
+
+	DRM_DEBUG_DRIVER("cookie = %p dma_addr = 0x%X\n",
+		 mtk_gem->cookie, mtk_gem->dma_addr);
 
 	if (mtk_gem->sg)
 		drm_prime_gem_destroy(obj, mtk_gem->sg);
@@ -218,6 +221,9 @@ struct drm_gem_object *mtk_gem_prime_import_sg_table(struct drm_device *dev,
 
 	mtk_gem->dma_addr = sg_dma_address(sg->sgl);
 	mtk_gem->sg = sg;
+
+	DRM_DEBUG_DRIVER("cookie = %p dma_addr = 0x%X\n",
+		 mtk_gem->cookie, mtk_gem->dma_addr);
 
 	return &mtk_gem->base;
 }

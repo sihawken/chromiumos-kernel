@@ -14,6 +14,9 @@
 #include <linux/pm_runtime.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
 
+#include <drm/drm_print.h>
+#include <drm/drm_vblank.h>
+
 #include "mtk_disp_drv.h"
 #include "mtk_drm_crtc.h"
 #include "mtk_drm_ddp_comp.h"
@@ -85,9 +88,19 @@ struct mtk_disp_ovl {
 static irqreturn_t mtk_disp_ovl_irq_handler(int irq, void *dev_id)
 {
 	struct mtk_disp_ovl *priv = dev_id;
+	struct drm_crtc *crtc = priv->vblank_cb_data;
+	u32 irq_val = readl(priv->regs + DISP_REG_OVL_INTSTA);
 
 	/* Clear frame completion interrupt */
 	writel(0x0, priv->regs + DISP_REG_OVL_INTSTA);
+
+#if 1
+	if (!(irq_val & OVL_FME_CPL_INT))
+		DRM_DEBUG_DRIVER("crtc %d vblank %d irq_val 0x%x\n",
+			crtc ? drm_crtc_index(crtc) : 0,
+			crtc ? drm_crtc_vblank_count(crtc) : 0,
+			irq_val);
+#endif
 
 	if (!priv->vblank_cb)
 		return IRQ_NONE;
@@ -259,6 +272,8 @@ void mtk_ovl_layer_off(struct device *dev, unsigned int idx,
 {
 	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
 
+	DRM_DEBUG_DRIVER("ovl %d off\n", idx);
+
 	mtk_ddp_write_mask(cmdq_pkt, 0, &ovl->cmdq_reg, ovl->regs,
 			   DISP_REG_OVL_SRC_CON, BIT(idx));
 	mtk_ddp_write(cmdq_pkt, 0, &ovl->cmdq_reg, ovl->regs,
@@ -318,6 +333,10 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 		mtk_ovl_layer_off(dev, idx, cmdq_pkt);
 		return;
 	}
+
+	DRM_DEBUG_DRIVER("ovl %d config 0x%X\n",
+		idx,
+		addr);
 
 	con = ovl_fmt_convert(ovl, fmt);
 	if (state->base.fb && state->base.fb->format->has_alpha)

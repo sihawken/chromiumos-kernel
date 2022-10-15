@@ -91,6 +91,9 @@ void drm_gem_fb_destroy(struct drm_framebuffer *fb)
 {
 	size_t i;
 
+	DRM_DEBUG_DRIVER("obj free = 0x%px\n",
+			 fb->obj[0]);
+
 	for (i = 0; i < ARRAY_SIZE(fb->obj); i++)
 		drm_gem_object_put(fb->obj[i]);
 
@@ -183,6 +186,9 @@ int drm_gem_fb_init_with_funcs(struct drm_device *dev,
 			goto err_gem_object_put;
 		}
 	}
+
+	DRM_DEBUG_DRIVER("fb init obj = 0x%px\n",
+			objs[0]);
 
 	ret = drm_gem_fb_init(dev, fb, mode_cmd, objs, i, funcs);
 	if (ret)

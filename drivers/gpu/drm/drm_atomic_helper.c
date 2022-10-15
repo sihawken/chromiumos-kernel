@@ -1587,6 +1587,9 @@ void drm_atomic_helper_commit_tail(struct drm_atomic_state *old_state)
 {
 	struct drm_device *dev = old_state->dev;
 
+	struct drm_crtc *crtc = old_state->crtcs[0].ptr;
+	struct drm_crtc_state *old_crtc_state, *new_crtc_state;
+
 	drm_atomic_helper_commit_modeset_disables(dev, old_state);
 
 	drm_atomic_helper_commit_planes(dev, old_state, 0);
@@ -1597,7 +1600,29 @@ void drm_atomic_helper_commit_tail(struct drm_atomic_state *old_state)
 
 	drm_atomic_helper_commit_hw_done(old_state);
 
+	if (crtc) {
+		old_crtc_state = old_state->crtcs[0].old_state;
+		new_crtc_state = old_state->crtcs[0].new_state;
+
+		DRM_DEBUG_DRIVER("crtc %d vblank %d active %d %d\n",
+			drm_crtc_index(crtc),
+			drm_crtc_vblank_count(crtc),
+			old_crtc_state ? old_crtc_state->active : 0,
+			new_crtc_state ? new_crtc_state->active : 0);
+	}
+
 	drm_atomic_helper_wait_for_vblanks(dev, old_state);
+
+	if (crtc) {
+		old_crtc_state = old_state->crtcs[0].old_state;
+		new_crtc_state = old_state->crtcs[0].new_state;
+
+		DRM_DEBUG_DRIVER("crtc %d vblank %d active %d %d\n",
+			drm_crtc_index(crtc),
+			drm_crtc_vblank_count(crtc),
+			old_crtc_state ? old_crtc_state->active : 0,
+			new_crtc_state ? new_crtc_state->active : 0);
+	}
 
 	drm_atomic_helper_cleanup_planes(dev, old_state);
 }
@@ -1616,6 +1641,8 @@ EXPORT_SYMBOL(drm_atomic_helper_commit_tail);
 void drm_atomic_helper_commit_tail_rpm(struct drm_atomic_state *old_state)
 {
 	struct drm_device *dev = old_state->dev;
+	struct drm_crtc *crtc = old_state->crtcs[0].ptr;
+	struct drm_crtc_state *old_crtc_state, *new_crtc_state;
 
 	drm_atomic_helper_commit_modeset_disables(dev, old_state);
 
@@ -1628,7 +1655,29 @@ void drm_atomic_helper_commit_tail_rpm(struct drm_atomic_state *old_state)
 
 	drm_atomic_helper_commit_hw_done(old_state);
 
+	if (crtc) {
+		old_crtc_state = old_state->crtcs[0].old_state;
+		new_crtc_state = old_state->crtcs[0].new_state;
+
+		DRM_DEBUG_DRIVER("crtc %d vblank %d active %d %d\n",
+			drm_crtc_index(crtc),
+			drm_crtc_vblank_count(crtc),
+			old_crtc_state ? old_crtc_state->active : 0,
+			new_crtc_state ? new_crtc_state->active : 0);
+	}
+
 	drm_atomic_helper_wait_for_vblanks(dev, old_state);
+
+	if (crtc) {
+		old_crtc_state = old_state->crtcs[0].old_state;
+		new_crtc_state = old_state->crtcs[0].new_state;
+
+		DRM_DEBUG_DRIVER("crtc %d vblank %d active %d %d\n",
+			drm_crtc_index(crtc),
+			drm_crtc_vblank_count(crtc),
+			old_crtc_state ? old_crtc_state->active : 0,
+			new_crtc_state ? new_crtc_state->active : 0);
+	}
 
 	drm_atomic_helper_cleanup_planes(dev, old_state);
 }

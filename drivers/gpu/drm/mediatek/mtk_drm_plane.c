@@ -161,6 +161,10 @@ static void mtk_plane_atomic_async_update(struct drm_plane *plane,
 	mtk_plane_update_new_state(new_state, new_plane_state);
 	wmb(); /* Make sure the above parameters are set before update */
 	new_plane_state->pending.async_dirty = true;
+
+	DRM_DEBUG_DRIVER("plane %d update addr 0x%X\n",
+		plane->index,
+		new_plane_state->pending.addr);
 	mtk_drm_crtc_async_update(new_state->crtc, plane, state);
 }
 
@@ -211,9 +215,26 @@ static void mtk_plane_atomic_disable(struct drm_plane *plane,
 	struct drm_plane_state *new_state = drm_atomic_get_new_plane_state(state,
 									   plane);
 	struct mtk_plane_state *mtk_plane_state = to_mtk_plane_state(new_state);
+
+	struct drm_plane_state *old_state = drm_atomic_get_old_plane_state(state,
+									   plane);
+
 	mtk_plane_state->pending.enable = false;
 	wmb(); /* Make sure the above parameter is set before update */
 	mtk_plane_state->pending.dirty = true;
+
+	DRM_DEBUG_DRIVER("plane %d disable new fb 0x%px old fb 0x%px\n",
+		plane->index,
+		new_state ? new_state->fb : NULL,
+		old_state ? old_state->fb : NULL);
+
+	if (new_state && new_state->fb)
+		DRM_DEBUG_DRIVER("plane %d new fb count %d\n",
+		plane->index, drm_framebuffer_read_refcount(new_state->fb));
+
+	if (old_state && old_state->fb)
+		DRM_DEBUG_DRIVER("plane %d old fb count %d\n",
+		plane->index, drm_framebuffer_read_refcount(old_state->fb));
 }
 
 static void mtk_plane_atomic_update(struct drm_plane *plane,
@@ -234,6 +255,10 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	mtk_plane_update_new_state(new_state, mtk_plane_state);
 	wmb(); /* Make sure the above parameters are set before update */
 	mtk_plane_state->pending.dirty = true;
+
+	DRM_DEBUG_DRIVER("plane %d update addr 0x%X\n",
+		plane->index,
+		mtk_plane_state->pending.addr);
 }
 
 static const struct drm_plane_helper_funcs mtk_plane_helper_funcs = {
