@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad120c6_97cd528a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-10-16T12:37:56Z",
+      "side": 1,
+      "message": "@luigi.santivetti@imagination.corp-partner.google.com \nby any chance are these double includes intentional or can we do them away?",
+      "revId": "04faaadb4462210ef252899d0c9b1f676d3349e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
