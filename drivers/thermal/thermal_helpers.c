@@ -86,6 +86,11 @@ int thermal_zone_get_temp(struct thermal_zone_device *tz, int *temp)
 
 	mutex_lock(&tz->lock);
 
+	if (!device_is_registered(&tz->device)) {
+		ret = -ENODEV;
+		goto exit_unlock;
+	}
+
 	ret = tz->ops->get_temp(tz, temp);
 	if (ret)
 		goto exit_unlock;
