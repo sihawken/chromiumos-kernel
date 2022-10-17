@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8706d28_283a7a0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1188659
+      },
+      "writtenOn": "2022-10-17T15:22:11Z",
+      "side": 1,
+      "message": "Depends on IMG-DDK 1.17 UM",
+      "revId": "07ff1a16886c116edb08a185f334a80e611f3e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
