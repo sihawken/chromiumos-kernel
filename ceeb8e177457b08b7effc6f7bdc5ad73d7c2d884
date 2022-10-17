@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "396def3f_041d5eb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-10-17T04:44:04Z",
+      "side": 1,
+      "message": "After second thought, I would like to hold this CL before checking the S3 power numbers.\nAlso, given that we currently don\u0027t reproduce the original issue, we don\u0027t need to hurry.",
+      "revId": "ceeb8e177457b08b7effc6f7bdc5ad73d7c2d884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
