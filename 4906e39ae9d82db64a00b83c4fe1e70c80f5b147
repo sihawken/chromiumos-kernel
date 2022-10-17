@@ -16,6 +16,24 @@
       "message": "Hi Sumeet, Please review this CL",
       "revId": "4906e39ae9d82db64a00b83c4fe1e70c80f5b147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19374818_dfe45f1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386300
+      },
+      "writtenOn": "2022-10-17T06:53:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfed3eb6_965509a2",
+      "revId": "4906e39ae9d82db64a00b83c4fe1e70c80f5b147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
