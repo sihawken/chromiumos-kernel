@@ -16,6 +16,24 @@
       "message": "same as the previos CL - seems like commit message has something wrong with it",
       "revId": "6070797fb10f397278262a8d5f7a784cc3cc8dfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d350f3ce_5f70a67e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129721
+      },
+      "writtenOn": "2022-10-17T06:40:16Z",
+      "side": 1,
+      "message": "Backported upstream patch now",
+      "parentUuid": "3791f825_241f308d",
+      "revId": "6070797fb10f397278262a8d5f7a784cc3cc8dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
