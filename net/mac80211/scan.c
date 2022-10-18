@@ -229,7 +229,11 @@ ieee80211_bss_info_update(struct ieee80211_local *local,
 						rx_status, beacon);
 	}
 
+<<<<<<< HEAD   (93d2ea CHROMIUM: PRESUBMIT: Support multi-bug for UPSTREAM-TASK)
 	kfree(elems);
+=======
+	kfree(elems.nontx_profile);
+>>>>>>> BRANCH (09be13 Linux 5.10.149)
 
 	return bss;
 }

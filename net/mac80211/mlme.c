@@ -3351,11 +3351,16 @@ static bool ieee80211_assoc_success(struct ieee80211_sub_if_data *sdata,
 		aid = 0; /* TODO */
 	}
 	capab_info = le16_to_cpu(mgmt->u.assoc_resp.capab_info);
+<<<<<<< HEAD   (93d2ea CHROMIUM: PRESUBMIT: Support multi-bug for UPSTREAM-TASK)
 	elems = ieee802_11_parse_elems(pos, len - (pos - (u8 *)mgmt), false,
 				       mgmt->bssid, assoc_data->bss->bssid);
 
 	if (!elems)
 		return false;
+=======
+	ieee802_11_parse_elems(pos, len - (pos - (u8 *)mgmt), false, elems,
+			       mgmt->bssid, NULL);
+>>>>>>> BRANCH (09be13 Linux 5.10.149)
 
 	if (elems->aid_resp)
 		aid = le16_to_cpu(elems->aid_resp->aid);
@@ -3456,8 +3461,12 @@ static bool ieee80211_assoc_success(struct ieee80211_sub_if_data *sdata,
 			sdata_info(sdata,
 				   "AP bug: VHT operation missing from AssocResp\n");
 		}
+<<<<<<< HEAD   (93d2ea CHROMIUM: PRESUBMIT: Support multi-bug for UPSTREAM-TASK)
 
 		kfree(bss_elems);
+=======
+		kfree(bss_elems.nontx_profile);
+>>>>>>> BRANCH (09be13 Linux 5.10.149)
 	}
 
 	/*
@@ -3775,10 +3784,15 @@ static void ieee80211_rx_mgmt_assoc_resp(struct ieee80211_sub_if_data *sdata,
 	    fils_decrypt_assoc_resp(sdata, (u8 *)mgmt, &len, assoc_data) < 0)
 		return;
 
+<<<<<<< HEAD   (93d2ea CHROMIUM: PRESUBMIT: Support multi-bug for UPSTREAM-TASK)
 	elems = ieee802_11_parse_elems(pos, len - (pos - (u8 *)mgmt), false,
 				       mgmt->bssid, assoc_data->bss->bssid);
 	if (!elems)
 		goto notify_driver;
+=======
+	ieee802_11_parse_elems(pos, len - (pos - (u8 *)mgmt), false, &elems,
+			       mgmt->bssid, NULL);
+>>>>>>> BRANCH (09be13 Linux 5.10.149)
 
 	if (status_code == WLAN_STATUS_ASSOC_REJECTED_TEMPORARILY &&
 	    elems->timeout_int &&
@@ -4118,7 +4132,11 @@ static void ieee80211_rx_mgmt_beacon(struct ieee80211_sub_if_data *sdata,
 		ifmgd->assoc_data->timeout = jiffies;
 		ifmgd->assoc_data->timeout_started = true;
 		run_again(sdata, ifmgd->assoc_data->timeout);
+<<<<<<< HEAD   (93d2ea CHROMIUM: PRESUBMIT: Support multi-bug for UPSTREAM-TASK)
 		kfree(elems);
+=======
+		kfree(elems.nontx_profile);
+>>>>>>> BRANCH (09be13 Linux 5.10.149)
 		return;
 	}
 
@@ -4297,8 +4315,12 @@ static void ieee80211_rx_mgmt_beacon(struct ieee80211_sub_if_data *sdata,
 				       true, deauth_buf);
 		ieee80211_report_disconnect(sdata, deauth_buf,
 					    sizeof(deauth_buf), true,
+<<<<<<< HEAD   (93d2ea CHROMIUM: PRESUBMIT: Support multi-bug for UPSTREAM-TASK)
 					    WLAN_REASON_DEAUTH_LEAVING,
 					    false);
+=======
+					    WLAN_REASON_DEAUTH_LEAVING);
+>>>>>>> BRANCH (09be13 Linux 5.10.149)
 		goto free;
 	}
 
@@ -4315,7 +4337,11 @@ static void ieee80211_rx_mgmt_beacon(struct ieee80211_sub_if_data *sdata,
 
 	ieee80211_bss_info_change_notify(sdata, changed);
 free:
+<<<<<<< HEAD   (93d2ea CHROMIUM: PRESUBMIT: Support multi-bug for UPSTREAM-TASK)
 	kfree(elems);
+=======
+	kfree(elems.nontx_profile);
+>>>>>>> BRANCH (09be13 Linux 5.10.149)
 }
 
 void ieee80211_sta_rx_queued_ext(struct ieee80211_sub_if_data *sdata,
