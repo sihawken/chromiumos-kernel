@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20e517f7_a3e457ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2022-10-18T10:29:57Z",
+      "side": 1,
+      "message": "You probably submit to the wrong branch. Dojo uses v5.10.",
+      "revId": "612c794450ee2905535430d24c47d45db3d4fc33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
