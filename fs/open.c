@@ -191,7 +191,7 @@ long do_sys_ftruncate(unsigned int fd, loff_t length, int small)
 		goto out_putf;
 
 	sb_start_write(inode->i_sb);
-	error = locks_verify_truncate(inode, f.file, length);
+	error = security_file_truncate(f.file);
 	if (!error)
 		error = security_path_truncate(&f.file->f_path);
 	if (!error)
