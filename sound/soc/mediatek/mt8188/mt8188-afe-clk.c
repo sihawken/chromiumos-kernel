@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * mt8188-afe-clk.c  --  Mediatek 8188 afe clock ctrl
+ * mt8188-afe-clk.c  --  MediaTek 8188 afe clock ctrl
  *
  * Copyright (c) 2022 MediaTek Inc.
  * Author: Bicycle Tsai <bicycle.tsai@mediatek.com>
@@ -307,7 +307,7 @@ static int mt8188_afe_enable_apll_tuner(struct mtk_base_afe *afe, unsigned int i
 		regmap_update_bits(afe->regmap,
 				   cfg->tuner_en_reg,
 				   cfg->tuner_en_maskbit << cfg->tuner_en_shift,
-				   1 << cfg->tuner_en_shift);
+				   BIT(cfg->tuner_en_shift));
 
 	spin_unlock_irqrestore(&cfg->ctrl_lock, flags);
 

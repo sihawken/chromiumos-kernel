@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Mediatek ALSA SoC AFE platform driver for 8188
+ * MediaTek ALSA SoC AFE platform driver for 8188
  *
  * Copyright (c) 2022 MediaTek Inc.
  * Author: Bicycle Tsai <bicycle.tsai@mediatek.com>
@@ -18,8 +18,6 @@
 #include <linux/of_platform.h>
 #include <linux/pm_runtime.h>
 #include <linux/reset.h>
-#include <linux/soc/mediatek/infracfg.h>
-#include <linux/soc/mediatek/mtk_sip_svc.h>
 #include <sound/pcm_params.h>
 #include "mt8188-afe-common.h"
 #include "mt8188-afe-clk.h"
@@ -27,12 +25,10 @@
 #include "../common/mtk-afe-platform-driver.h"
 #include "../common/mtk-afe-fe-dai.h"
 
-#define MTK_SIP_AUDIO_CONTROL MTK_SIP_SMC_CMD(0x517)
-
 #define MT8188_MEMIF_BUFFER_BYTES_ALIGN  (0x40)
 #define MT8188_MEMIF_DL7_MAX_PERIOD_SIZE (0x3fff)
 
-#define MEMIF_AXI_MINLEN 9 //register default value
+#define MEMIF_AXI_MINLEN 9 /* register default value */
 
 struct mtk_dai_memif_priv {
 	unsigned int asys_timing_sel;
@@ -410,9 +406,8 @@ static int mt8188_afe_fe_trigger(struct snd_pcm_substream *substream, int cmd,
 		}
 
 		/* enable interrupt */
-		regmap_update_bits(afe->regmap, irq_data->irq_en_reg,
-				   1 << irq_data->irq_en_shift,
-				   1 << irq_data->irq_en_shift);
+		regmap_set_bits(afe->regmap, irq_data->irq_en_reg,
+				BIT(irq_data->irq_en_shift));
 		return 0;
 	case SNDRV_PCM_TRIGGER_STOP:
 	case SNDRV_PCM_TRIGGER_SUSPEND:
@@ -424,12 +419,12 @@ static int mt8188_afe_fe_trigger(struct snd_pcm_substream *substream, int cmd,
 				__func__, id, ret);
 
 		/* disable interrupt */
-		regmap_update_bits(afe->regmap, irq_data->irq_en_reg,
-				   1 << irq_data->irq_en_shift,
-				   0 << irq_data->irq_en_shift);
+
+		regmap_clear_bits(afe->regmap, irq_data->irq_en_reg,
+				  BIT(irq_data->irq_en_shift));
 		/* and clear pending IRQ */
 		regmap_write(afe->regmap, irq_data->irq_clr_reg,
-			     1 << irq_data->irq_clr_shift);
+			     BIT(irq_data->irq_clr_shift));
 		return ret;
 	default:
 		return -EINVAL;
@@ -3142,67 +3137,6 @@ static int mt8188_afe_parse_of(struct mtk_base_afe *afe,
 	return 0;
 }
 
-#define MT8188_DELAY_US	10
-#define MT8188_TIMEOUT_US	USEC_PER_SEC
-
-static int bus_protect_enable(struct regmap *regmap)
-{
-	int ret;
-	u32 val;
-	u32 mask;
-
-	val = 0;
-	mask = MT8188_TOP_AXI_PROT_EN_2_AUDIO_STEP1;
-	regmap_write(regmap, MT8188_TOP_AXI_PROT_EN_2_SET, mask);
-
-	ret = regmap_read_poll_timeout(regmap, MT8188_TOP_AXI_PROT_EN_2_STA,
-				       val, (val & mask) == mask,
-				       MT8188_DELAY_US, MT8188_TIMEOUT_US);
-	if (ret)
-		return ret;
-
-	val = 0;
-	mask = MT8188_TOP_AXI_PROT_EN_2_AUDIO_STEP2;
-	regmap_write(regmap, MT8188_TOP_AXI_PROT_EN_2_SET, mask);
-
-	ret = regmap_read_poll_timeout(regmap, MT8188_TOP_AXI_PROT_EN_2_STA,
-				       val, (val & mask) == mask,
-				       MT8188_DELAY_US, MT8188_TIMEOUT_US);
-	if (ret)
-		return ret;
-
-	return 0;
-}
-
-static int bus_protect_disable(struct regmap *regmap)
-{
-	int ret;
-	u32 val;
-	u32 mask;
-
-	val = 0;
-	mask = MT8188_TOP_AXI_PROT_EN_2_AUDIO_STEP2;
-	regmap_write(regmap, MT8188_TOP_AXI_PROT_EN_2_CLR, mask);
-
-	ret = regmap_read_poll_timeout(regmap, MT8188_TOP_AXI_PROT_EN_2_STA,
-				       val, !(val & mask),
-				       MT8188_DELAY_US, MT8188_TIMEOUT_US);
-	if (ret)
-		return ret;
-
-	val = 0;
-	mask = MT8188_TOP_AXI_PROT_EN_2_AUDIO_STEP1;
-	regmap_write(regmap, MT8188_TOP_AXI_PROT_EN_2_CLR, mask);
-
-	ret = regmap_read_poll_timeout(regmap, MT8188_TOP_AXI_PROT_EN_2_STA,
-				       val, !(val & mask),
-				       MT8188_DELAY_US, MT8188_TIMEOUT_US);
-	if (ret)
-		return ret;
-
-	return 0;
-}
-
 static int mt8188_afe_pcm_dev_probe(struct platform_device *pdev)
 {
 	struct mtk_base_afe *afe;
@@ -3211,10 +3145,6 @@ static int mt8188_afe_pcm_dev_probe(struct platform_device *pdev)
 	int i, irq_id, ret;
 	struct snd_soc_component *component;
 	struct reset_control *rstc;
-	//void __iomem *bus_remap_ctrl;
-	struct regmap *infra_ao;
-	//uint32_t val;
-	struct arm_smccc_res res;
 
 	ret = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(33));
 	if (ret)
@@ -3238,35 +3168,17 @@ static int mt8188_afe_pcm_dev_probe(struct platform_device *pdev)
 		return dev_err_probe(dev, PTR_ERR(afe->base_addr),
 				     "AFE base_addr not found\n");
 
-	infra_ao = syscon_regmap_lookup_by_phandle(dev->of_node,
-						   "mediatek,infracfg");
-	if (IS_ERR(infra_ao))
-		return dev_err_probe(dev, PTR_ERR(infra_ao),
-				     "%s() Cannot find infra_ao controller\n",
-				     __func__);
-
 	/* reset controller to reset audio regs before regmap cache */
 	rstc = devm_reset_control_get_exclusive(dev, "audiosys");
 	if (IS_ERR(rstc))
 		return dev_err_probe(dev, PTR_ERR(rstc),
 				     "could not get audiosys reset\n");
 
-	ret = bus_protect_enable(infra_ao);
-	if (ret)
-		return dev_err_probe(dev, ret,
-				     "bus_protect_enable failed\n");
-
 	ret = reset_control_reset(rstc);
 	if (ret) {
 		dev_err(dev, "failed to trigger audio reset:%d\n", ret);
-		bus_protect_disable(infra_ao);
 		return ret;
 	}
-
-	ret = bus_protect_disable(infra_ao);
-	if (ret)
-		return dev_err_probe(dev, ret,
-				     "bus_protect_disable failed\n");
 
 	/* initial audio related clock */
 	ret = mt8188_afe_init_clock(afe);
@@ -3342,10 +3254,6 @@ static int mt8188_afe_pcm_dev_probe(struct platform_device *pdev)
 	ret = mt8188_afe_parse_of(afe, pdev->dev.of_node);
 	if (ret)
 		return ret;
-
-	/* init arm_smccc_smc call */
-	arm_smccc_smc(MTK_SIP_AUDIO_CONTROL, MTK_AUDIO_SMC_OP_INIT,
-		      0, 0, 0, 0, 0, 0, &res);
 
 	ret = devm_pm_runtime_enable(dev);
 	if (ret)
@@ -3424,7 +3332,7 @@ static int mt8188_afe_pcm_dev_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id mt8188_afe_pcm_dt_match[] = {
-	{ .compatible = "mediatek,mt8188-audio", },
+	{ .compatible = "mediatek,mt8188-afe", },
 	{},
 };
 MODULE_DEVICE_TABLE(of, mt8188_afe_pcm_dt_match);
@@ -3446,6 +3354,6 @@ static struct platform_driver mt8188_afe_pcm_driver = {
 
 module_platform_driver(mt8188_afe_pcm_driver);
 
-MODULE_DESCRIPTION("Mediatek ALSA SoC AFE platform driver for 8188");
+MODULE_DESCRIPTION("MediaTek SoC AFE platform driver for ALSA 8188");
 MODULE_AUTHOR("Chun-Chia.Chiu <chun-chia.chiu@mediatek.com>");
 MODULE_LICENSE("GPL");

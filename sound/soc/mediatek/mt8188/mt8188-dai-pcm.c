@@ -123,10 +123,10 @@ static int mtk_dai_pcm_configure(struct snd_pcm_substream *substream,
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt8188_afe_private *afe_priv = afe->platform_priv;
 	struct mtk_dai_pcmif_priv *pcmif_priv = NULL;
-	unsigned int slave_mode = 0;
-	unsigned int lrck_inv = 0;
-	unsigned int bck_inv = 0;
-	unsigned int fmt = 0;
+	unsigned int slave_mode;
+	unsigned int lrck_inv;
+	unsigned int bck_inv;
+	unsigned int fmt;
 	unsigned int bit_width = dai->sample_bits;
 	unsigned int val = 0;
 	unsigned int mask = 0;
@@ -146,14 +146,17 @@ static int mtk_dai_pcm_configure(struct snd_pcm_substream *substream,
 	fs = mt8188_afe_fs_timing(runtime->rate);
 	if (fs < 0)
 		return -EINVAL;
-	val |= PCM_INTF_CON2_SYNC_FREQ_MODE(fs);
+
+	val |= FIELD_PREP(PCM_INTF_CON2_SYNC_FREQ_MODE_MASK, fs);
 	mask |= PCM_INTF_CON2_SYNC_FREQ_MODE_MASK;
 
 	/* clk domain sel */
 	if (runtime->rate % 8000)
-		val |= PCM_INTF_CON2_CLK_DOMAIN_SEL(MTK_DAI_PCM_CLK_26M_441K);
+		val |= FIELD_PREP(PCM_INTF_CON2_CLK_DOMAIN_SEL_MASK,
+				  MTK_DAI_PCM_CLK_26M_441K);
 	else
-		val |= PCM_INTF_CON2_CLK_DOMAIN_SEL(MTK_DAI_PCM_CLK_26M_48K);
+		val |= FIELD_PREP(PCM_INTF_CON2_CLK_DOMAIN_SEL_MASK,
+				  MTK_DAI_PCM_CLK_26M_48K);
 	mask |= PCM_INTF_CON2_CLK_DOMAIN_SEL_MASK;
 
 	regmap_update_bits(afe->regmap, PCM_INTF_CON2, mask, val);
@@ -165,19 +168,20 @@ static int mtk_dai_pcm_configure(struct snd_pcm_substream *substream,
 	mode = mtk_dai_pcm_mode(runtime->rate);
 	if (mode < 0)
 		return -EINVAL;
-	val |= PCM_INTF_CON1_PCM_MODE(mode);
+
+	val |= FIELD_PREP(PCM_INTF_CON1_PCM_MODE_MASK, mode);
 	mask |= PCM_INTF_CON1_PCM_MODE_MASK;
 
 	/* pcm format */
-	val |= PCM_INTF_CON1_PCM_FMT(fmt);
+	val |= FIELD_PREP(PCM_INTF_CON1_PCM_FMT_MASK, fmt);
 	mask |= PCM_INTF_CON1_PCM_FMT_MASK;
 
 	/* pcm sync length */
 	if (fmt == MTK_DAI_PCM_FMT_MODEA ||
 	    fmt == MTK_DAI_PCM_FMT_MODEB)
-		val |= PCM_INTF_CON1_SYNC_LENGTH(1);
+		val |= FIELD_PREP(PCM_INTF_CON1_SYNC_LENGTH_MASK, 1);
 	else
-		val |= PCM_INTF_CON1_SYNC_LENGTH(bit_width);
+		val |= FIELD_PREP(PCM_INTF_CON1_SYNC_LENGTH_MASK, bit_width);
 	mask |= PCM_INTF_CON1_SYNC_LENGTH_MASK;
 
 	/* pcm bits, word length */
@@ -277,10 +281,10 @@ static int mtk_dai_pcm_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
 	}
 
 	switch (fmt & SND_SOC_DAIFMT_CLOCK_PROVIDER_MASK) {
-	case SND_SOC_DAIFMT_CBP_CFP:
+	case SND_SOC_DAIFMT_BC_FC:
 		pcmif_priv->slave_mode = 1;
 		break;
-	case SND_SOC_DAIFMT_CBC_CFC:
+	case SND_SOC_DAIFMT_BP_FP:
 		pcmif_priv->slave_mode = 0;
 		break;
 	default:

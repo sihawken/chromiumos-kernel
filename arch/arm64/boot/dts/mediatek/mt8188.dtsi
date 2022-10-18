@@ -970,7 +970,7 @@
 		};
 
 		afe: afe@10b10000 {
-			compatible = "mediatek,mt8188-audio";
+			compatible = "mediatek,mt8188-afe";
 			mediatek,topckgen = <&topckgen>;
 			mediatek,infracfg = <&infracfg_ao>;
 			power-domains = <&spm MT8188_POWER_DOMAIN_AUDIO>;

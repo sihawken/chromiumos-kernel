@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
- * mt8188-audsys-clk.h  --  Mediatek 8188 audsys clock definition
+ * mt8188-audsys-clk.h  --  MediaTek 8188 audsys clock definition
  *
  * Copyright (c) 2022 MediaTek Inc.
  * Author: Chun-Chia Chiu <chun-chia.chiu@mediatek.com>

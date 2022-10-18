@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
- * mt8188-afe-common.h  --  Mediatek 8188 audio driver definitions
+ * mt8188-afe-common.h  --  MediaTek 8188 audio driver definitions
  *
  * Copyright (c) 2022 MediaTek Inc.
  * Author: Bicycle Tsai <bicycle.tsai@mediatek.com>

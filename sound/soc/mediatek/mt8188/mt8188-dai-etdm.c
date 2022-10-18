@@ -592,27 +592,27 @@ static int mt8188_etdm_clk_src_sel_put(struct snd_kcontrol *kcontrol,
 		reg = ETDM_OUT1_CON4;
 		mask = ETDM_OUT_CON4_CLOCK_MASK;
 		shift = ETDM_OUT_CON4_CLOCK_SHIFT;
-		val = ETDM_OUT_CON4_CLOCK(source);
+		val = FIELD_PREP(ETDM_OUT_CON4_CLOCK_MASK, source);
 	} else if (!strcmp(kcontrol->id.name, "ETDM_OUT2_Clock_Source")) {
 		reg = ETDM_OUT2_CON4;
 		mask = ETDM_OUT_CON4_CLOCK_MASK;
 		shift = ETDM_OUT_CON4_CLOCK_SHIFT;
-		val = ETDM_OUT_CON4_CLOCK(source);
+		val = FIELD_PREP(ETDM_OUT_CON4_CLOCK_MASK, source);
 	} else if (!strcmp(kcontrol->id.name, "ETDM_OUT3_Clock_Source")) {
 		reg = ETDM_OUT3_CON4;
 		mask = ETDM_OUT_CON4_CLOCK_MASK;
 		shift = ETDM_OUT_CON4_CLOCK_SHIFT;
-		val = ETDM_OUT_CON4_CLOCK(source);
+		val = FIELD_PREP(ETDM_OUT_CON4_CLOCK_MASK, source);
 	} else if (!strcmp(kcontrol->id.name, "ETDM_IN1_Clock_Source")) {
 		reg = ETDM_IN1_CON2;
 		mask = ETDM_IN_CON2_CLOCK_MASK;
 		shift = ETDM_IN_CON2_CLOCK_SHIFT;
-		val = ETDM_IN_CON2_CLOCK(source);
+		val = FIELD_PREP(ETDM_IN_CON2_CLOCK_MASK, source);
 	} else if (!strcmp(kcontrol->id.name, "ETDM_IN2_Clock_Source")) {
 		reg = ETDM_IN2_CON2;
 		mask = ETDM_IN_CON2_CLOCK_MASK;
 		shift = ETDM_IN_CON2_CLOCK_SHIFT;
-		val = ETDM_IN_CON2_CLOCK(source);
+		val = FIELD_PREP(ETDM_IN_CON2_CLOCK_MASK, source);
 	}
 
 	if (reg) {
@@ -1094,8 +1094,7 @@ static int mt8188_afe_enable_etdm(struct mtk_base_afe *afe, int dai_id)
 		if (ret < 0)
 			goto out;
 
-		regmap_update_bits(afe->regmap, etdm_reg.con0,
-				   ETDM_CON0_EN, ETDM_CON0_EN);
+		regmap_set_bits(afe->regmap, etdm_reg.con0, ETDM_CON0_EN);
 	}
 
 out:
@@ -1123,8 +1122,8 @@ static int mt8188_afe_disable_etdm(struct mtk_base_afe *afe, int dai_id)
 			ret = get_etdm_reg(dai_id, &etdm_reg);
 			if (ret < 0)
 				goto out;
-			regmap_update_bits(afe->regmap, etdm_reg.con0,
-					   ETDM_CON0_EN, 0);
+			regmap_clear_bits(afe->regmap, etdm_reg.con0,
+					  ETDM_CON0_EN);
 		}
 	}
 
@@ -1208,31 +1207,32 @@ static int mt8188_etdm_sync_mode_slv(struct mtk_base_afe *afe, int dai_id)
 	case MT8188_AFE_IO_ETDM1_IN:
 		reg = ETDM_COWORK_CON1;
 		mask = ETDM_IN1_SLAVE_SEL_MASK;
-		val = ETDM_IN1_SLAVE_SEL(cowork_source_sel);
+		val = FIELD_PREP(ETDM_IN1_SLAVE_SEL_MASK, cowork_source_sel);
 		break;
 	case MT8188_AFE_IO_ETDM2_IN:
 		reg = ETDM_COWORK_CON2;
 		mask = ETDM_IN2_SLAVE_SEL_MASK;
-		val = ETDM_IN2_SLAVE_SEL(cowork_source_sel);
+		val = FIELD_PREP(ETDM_IN2_SLAVE_SEL_MASK, cowork_source_sel);
 		break;
 	case MT8188_AFE_IO_ETDM1_OUT:
 		reg = ETDM_COWORK_CON0;
 		mask = ETDM_OUT1_SLAVE_SEL_MASK;
-		val = ETDM_OUT1_SLAVE_SEL(cowork_source_sel);
+		val = FIELD_PREP(ETDM_OUT1_SLAVE_SEL_MASK, cowork_source_sel);
 		break;
 	case MT8188_AFE_IO_ETDM2_OUT:
 		reg = ETDM_COWORK_CON2;
 		mask = ETDM_OUT2_SLAVE_SEL_MASK;
-		val = ETDM_OUT2_SLAVE_SEL(cowork_source_sel);
+		val = FIELD_PREP(ETDM_OUT2_SLAVE_SEL_MASK, cowork_source_sel);
 		break;
 	case MT8188_AFE_IO_ETDM3_OUT:
 		reg = ETDM_COWORK_CON2;
 		mask = ETDM_OUT3_SLAVE_SEL_MASK;
-		val = ETDM_OUT3_SLAVE_SEL(cowork_source_sel);
+		val = FIELD_PREP(ETDM_OUT3_SLAVE_SEL_MASK, cowork_source_sel);
 		break;
 	default:
 		return 0;
 	}
+
 
 	regmap_update_bits(afe->regmap, reg, mask, val);
 
@@ -1262,27 +1262,27 @@ static int mt8188_etdm_sync_mode_mst(struct mtk_base_afe *afe, int dai_id)
 	case MT8188_AFE_IO_ETDM1_IN:
 		reg = ETDM_COWORK_CON1;
 		mask = ETDM_IN1_SYNC_SEL_MASK;
-		val = ETDM_IN1_SYNC_SEL(cowork_source_sel);
+		val = FIELD_PREP(ETDM_IN1_SYNC_SEL_MASK, cowork_source_sel);
 		break;
 	case MT8188_AFE_IO_ETDM2_IN:
 		reg = ETDM_COWORK_CON2;
 		mask = ETDM_IN2_SYNC_SEL_MASK;
-		val = ETDM_IN2_SYNC_SEL(cowork_source_sel);
+		val = FIELD_PREP(ETDM_IN2_SYNC_SEL_MASK, cowork_source_sel);
 		break;
 	case MT8188_AFE_IO_ETDM1_OUT:
 		reg = ETDM_COWORK_CON0;
 		mask = ETDM_OUT1_SYNC_SEL_MASK;
-		val = ETDM_OUT1_SYNC_SEL(cowork_source_sel);
+		val = FIELD_PREP(ETDM_OUT1_SYNC_SEL_MASK, cowork_source_sel);
 		break;
 	case MT8188_AFE_IO_ETDM2_OUT:
 		reg = ETDM_COWORK_CON2;
 		mask = ETDM_OUT2_SYNC_SEL_MASK;
-		val = ETDM_OUT2_SYNC_SEL(cowork_source_sel);
+		val = FIELD_PREP(ETDM_OUT2_SYNC_SEL_MASK, cowork_source_sel);
 		break;
 	case MT8188_AFE_IO_ETDM3_OUT:
 		reg = ETDM_COWORK_CON2;
 		mask = ETDM_OUT3_SYNC_SEL_MASK;
-		val = ETDM_OUT3_SYNC_SEL(cowork_source_sel);
+		val = FIELD_PREP(ETDM_OUT3_SYNC_SEL_MASK, cowork_source_sel);
 		break;
 	default:
 		return 0;
@@ -1294,8 +1294,7 @@ static int mt8188_etdm_sync_mode_mst(struct mtk_base_afe *afe, int dai_id)
 
 	regmap_update_bits(afe->regmap, reg, mask, val);
 
-	regmap_update_bits(afe->regmap,	etdm_reg.con0,
-			   ETDM_CON0_SYNC_MODE, ETDM_CON0_SYNC_MODE);
+	regmap_set_bits(afe->regmap, etdm_reg.con0, ETDM_CON0_SYNC_MODE);
 
 	return 0;
 }
@@ -1605,7 +1604,7 @@ static int mtk_dai_etdm_in_configure(struct mtk_base_afe *afe,
 	if (lrck_width > 0) {
 		mask |= (ETDM_IN_CON1_LRCK_AUTO_MODE |
 			ETDM_IN_CON1_LRCK_WIDTH_MASK);
-		val |= ETDM_IN_CON1_LRCK_WIDTH(lrck_width);
+		val |= FIELD_PREP(ETDM_IN_CON1_LRCK_WIDTH_MASK, lrck_width - 1);
 	}
 	regmap_update_bits(afe->regmap, etdm_reg.con1, mask, val);
 
@@ -1616,15 +1615,15 @@ static int mtk_dai_etdm_in_configure(struct mtk_base_afe *afe,
 	if (!slave_mode) {
 		mask |= ETDM_IN_CON2_UPDATE_GAP_MASK;
 		if (rate == 352800 || rate == 384000)
-			val |= ETDM_IN_CON2_UPDATE_GAP(4);
+			val |= FIELD_PREP(ETDM_IN_CON2_UPDATE_GAP_MASK, 4);
 		else
-			val |= ETDM_IN_CON2_UPDATE_GAP(3);
+			val |= FIELD_PREP(ETDM_IN_CON2_UPDATE_GAP_MASK, 3);
 	}
 	mask |= (ETDM_IN_CON2_MULTI_IP_2CH_MODE |
 		ETDM_IN_CON2_MULTI_IP_TOTAL_CH_MASK);
 	if (data_mode == MTK_DAI_ETDM_DATA_MULTI_PIN) {
 		val |= ETDM_IN_CON2_MULTI_IP_2CH_MODE |
-		       ETDM_IN_CON2_MULTI_IP_TOTAL_CH(channels);
+		       FIELD_PREP(ETDM_IN_CON2_MULTI_IP_TOTAL_CH_MASK, channels - 1);
 	}
 	regmap_update_bits(afe->regmap, etdm_reg.con2, mask, val);
 
@@ -1640,7 +1639,7 @@ static int mtk_dai_etdm_in_configure(struct mtk_base_afe *afe,
 	}
 	if (!slave_mode) {
 		mask |= ETDM_IN_CON3_FS_MASK;
-		val |= ETDM_IN_CON3_FS(get_etdm_fs_timing(rate));
+		val |= FIELD_PREP(ETDM_IN_CON3_FS_MASK, get_etdm_fs_timing(rate));
 	}
 	regmap_update_bits(afe->regmap, etdm_reg.con3, mask, val);
 
@@ -1710,7 +1709,8 @@ static int mtk_dai_etdm_out_configure(struct mtk_base_afe *afe,
 
 	/* con0 */
 	mask = ETDM_OUT_CON0_RELATCH_DOMAIN_MASK;
-	val = ETDM_OUT_CON0_RELATCH_DOMAIN(ETDM_RELATCH_TIMING_A1A2SYS);
+	val = FIELD_PREP(ETDM_OUT_CON0_RELATCH_DOMAIN_MASK,
+			 ETDM_RELATCH_TIMING_A1A2SYS);
 	regmap_update_bits(afe->regmap, etdm_reg.con0, mask, val);
 
 	mask = 0;
@@ -1720,7 +1720,7 @@ static int mtk_dai_etdm_out_configure(struct mtk_base_afe *afe,
 	if (lrck_width > 0) {
 		mask |= (ETDM_OUT_CON1_LRCK_AUTO_MODE |
 			ETDM_OUT_CON1_LRCK_WIDTH_MASK);
-		val |= ETDM_OUT_CON1_LRCK_WIDTH(lrck_width);
+		val |= FIELD_PREP(ETDM_OUT_CON1_LRCK_WIDTH_MASK, lrck_width - 1);
 	}
 	regmap_update_bits(afe->regmap, etdm_reg.con1, mask, val);
 
@@ -1730,7 +1730,7 @@ static int mtk_dai_etdm_out_configure(struct mtk_base_afe *afe,
 	if (!slave_mode) {
 		/* con4 */
 		mask |= ETDM_OUT_CON4_FS_MASK;
-		val |= ETDM_OUT_CON4_FS(get_etdm_fs_timing(rate));
+		val |= FIELD_PREP(ETDM_OUT_CON4_FS_MASK, get_etdm_fs_timing(rate));
 	}
 
 	mask |= ETDM_OUT_CON4_RELATCH_EN_MASK;
@@ -1739,7 +1739,7 @@ static int mtk_dai_etdm_out_configure(struct mtk_base_afe *afe,
 	else if (dai_id == MT8188_AFE_IO_ETDM2_OUT)
 		fs = MT8188_ETDM_OUT2_1X_EN;
 
-	val |= ETDM_OUT_CON4_RELATCH_EN(fs);
+	val |= FIELD_PREP(ETDM_OUT_CON4_RELATCH_EN_MASK, fs);
 
 	regmap_update_bits(afe->regmap, etdm_reg.con4, mask, val);
 
@@ -1774,8 +1774,6 @@ static int mtk_dai_etdm_mclk_configure(struct mtk_base_afe *afe, int dai_id)
 	int apll;
 	int apll_clk_id;
 	struct etdm_con_reg etdm_reg;
-	unsigned int val = 0;
-	unsigned int mask = 0;
 	int ret = 0;
 
 	if (clk_id < 0 || clkdiv_id < 0)
@@ -1785,10 +1783,12 @@ static int mtk_dai_etdm_mclk_configure(struct mtk_base_afe *afe, int dai_id)
 	if (ret < 0)
 		return ret;
 
-	mask |= ETDM_CON1_MCLK_OUTPUT;
 	if (etdm_data->mclk_dir == SND_SOC_CLOCK_OUT)
-		val |= ETDM_CON1_MCLK_OUTPUT;
-	regmap_update_bits(afe->regmap, etdm_reg.con1, mask, val);
+		regmap_set_bits(afe->regmap, etdm_reg.con1,
+				ETDM_CON1_MCLK_OUTPUT);
+	else
+		regmap_clear_bits(afe->regmap, etdm_reg.con1,
+				  ETDM_CON1_MCLK_OUTPUT);
 
 	if (etdm_data->mclk_freq) {
 		apll = etdm_data->mclk_apll;
@@ -1853,13 +1853,13 @@ static int mtk_dai_etdm_configure(struct mtk_base_afe *afe,
 
 	/* con0 */
 	mask |= ETDM_CON0_BIT_LEN_MASK;
-	val |= ETDM_CON0_BIT_LEN(bit_width);
+	val |= FIELD_PREP(ETDM_CON0_BIT_LEN_MASK, bit_width - 1);
 	mask |= ETDM_CON0_WORD_LEN_MASK;
-	val |= ETDM_CON0_WORD_LEN(wlen);
+	val |= FIELD_PREP(ETDM_CON0_WORD_LEN_MASK, wlen - 1);
 	mask |= ETDM_CON0_FORMAT_MASK;
-	val |= ETDM_CON0_FORMAT(etdm_data->format);
+	val |= FIELD_PREP(ETDM_CON0_FORMAT_MASK, etdm_data->format);
 	mask |= ETDM_CON0_CH_NUM_MASK;
-	val |= ETDM_CON0_CH_NUM(etdm_channels);
+	val |= FIELD_PREP(ETDM_CON0_CH_NUM_MASK, etdm_channels - 1);
 
 	mask |= ETDM_CON0_SLAVE_MODE;
 	if (slave_mode) {
@@ -2107,10 +2107,10 @@ static int mtk_dai_etdm_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
 	}
 
 	switch (fmt & SND_SOC_DAIFMT_CLOCK_PROVIDER_MASK) {
-	case SND_SOC_DAIFMT_CBP_CFP:
+	case SND_SOC_DAIFMT_BC_FC:
 		etdm_data->slave_mode = true;
 		break;
-	case SND_SOC_DAIFMT_CBC_CFC:
+	case SND_SOC_DAIFMT_BP_FP:
 		etdm_data->slave_mode = false;
 		break;
 	default:
@@ -2158,8 +2158,8 @@ static void mtk_dai_hdmitx_dptx_shutdown(struct snd_pcm_substream *substream,
 
 		/* disable dptx interface */
 		if (dai->id == MT8188_AFE_IO_DPTX)
-			regmap_update_bits(afe->regmap, AFE_DPTX_CON,
-					   AFE_DPTX_CON_ON_MASK, 0);
+			regmap_clear_bits(afe->regmap, AFE_DPTX_CON,
+					  AFE_DPTX_CON_ON);
 	}
 
 	mtk_dai_etdm_disable_mclk(afe, dai->id);
@@ -2266,8 +2266,7 @@ static int mtk_dai_hdmitx_dptx_prepare(struct snd_pcm_substream *substream,
 
 	/* enable dptx interface */
 	if (dai->id == MT8188_AFE_IO_DPTX)
-		regmap_update_bits(afe->regmap, AFE_DPTX_CON,
-				   AFE_DPTX_CON_ON_MASK, AFE_DPTX_CON_ON);
+		regmap_set_bits(afe->regmap, AFE_DPTX_CON, AFE_DPTX_CON_ON);
 
 	/* enable etdm_out3 */
 	ret = mt8188_afe_enable_etdm(afe, dai->id);

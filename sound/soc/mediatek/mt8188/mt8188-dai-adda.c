@@ -123,14 +123,10 @@ static int mt8188_adda_mtkaif_init(struct mtk_base_afe *afe)
 	unsigned int val = 0;
 
 	/* set rx protocol 2 & mtkaif_rxif_clkinv_adc inverse */
-	mask = (MTKAIF_RXIF_CLKINV_ADC | MTKAIF_RXIF_PROTOCOL2);
-	val = (MTKAIF_RXIF_CLKINV_ADC | MTKAIF_RXIF_PROTOCOL2);
+	regmap_set_bits(afe->regmap, AFE_ADDA_MTKAIF_CFG0,
+			MTKAIF_RXIF_CLKINV_ADC | MTKAIF_RXIF_PROTOCOL2);
 
-	regmap_update_bits(afe->regmap, AFE_ADDA_MTKAIF_CFG0, mask, val);
-
-	mask = RG_RX_PROTOCOL2;
-	val = RG_RX_PROTOCOL2;
-	regmap_update_bits(afe->regmap, AFE_AUD_PAD_TOP, mask, val);
+	regmap_set_bits(afe->regmap, AFE_AUD_PAD_TOP, RG_RX_PROTOCOL2);
 
 	if (!param->mtkaif_calibration_ok) {
 		dev_info(afe->dev, "%s(), calibration fail\n",  __func__);
@@ -153,9 +149,8 @@ static int mt8188_adda_mtkaif_init(struct mtk_base_afe *afe)
 
 	val = 0;
 	mask = (MTKAIF_RXIF_DELAY_DATA | MTKAIF_RXIF_DELAY_CYCLE_MASK);
-	val |= MTKAIF_RXIF_DELAY_CYCLE(delay_cycle) &
-	       MTKAIF_RXIF_DELAY_CYCLE_MASK;
-	val |= delay_data << MTKAIF_RXIF_DELAY_DATA_SHIFT;
+	val |= FIELD_PREP(MTKAIF_RXIF_DELAY_CYCLE_MASK, delay_cycle);
+	val |= FIELD_PREP(MTKAIF_RXIF_DELAY_DATA, delay_data);
 	regmap_update_bits(afe->regmap, AFE_ADDA_MTKAIF_RX_CFG2, mask, val);
 
 	return 0;
@@ -207,17 +202,16 @@ static int mtk_adda_dl_event(struct snd_soc_dapm_widget *w,
 static void mtk_adda_ul_mictype(struct mtk_base_afe *afe, bool dmic)
 {
 	unsigned int reg = AFE_ADDA_UL_SRC_CON0;
-	unsigned int val = 0;
-	unsigned int mask;
+	unsigned int val;
 
-	mask = (UL_SDM3_LEVEL_CTL | UL_MODE_3P25M_CH1_CTL |
-		UL_MODE_3P25M_CH2_CTL);
+	val = (UL_SDM3_LEVEL_CTL | UL_MODE_3P25M_CH1_CTL |
+	       UL_MODE_3P25M_CH2_CTL);
 
 	/* turn on dmic, ch1, ch2 */
 	if (dmic)
-		val = mask;
-
-	regmap_update_bits(afe->regmap, reg, mask, val);
+		regmap_set_bits(afe->regmap, reg, val);
+	else
+		regmap_clear_bits(afe->regmap, reg, val);
 }
 
 static int mtk_adda_ul_event(struct snd_soc_dapm_widget *w,
@@ -291,7 +285,7 @@ static int mtk_afe_adc_hires_connect(struct snd_soc_dapm_widget *source,
 		return 0;
 	}
 
-	return (adda_priv->ul_rate > ADDA_HIRES_THRES) ? 1 : 0;
+	return !!(adda_priv->ul_rate > ADDA_HIRES_THRES);
 }
 
 static int mtk_afe_dac_hires_connect(struct snd_soc_dapm_widget *source,
@@ -310,7 +304,7 @@ static int mtk_afe_dac_hires_connect(struct snd_soc_dapm_widget *source,
 		return 0;
 	}
 
-	return (adda_priv->dl_rate > ADDA_HIRES_THRES) ? 1 : 0;
+	return !!(adda_priv->dl_rate > ADDA_HIRES_THRES);
 }
 
 static const struct snd_kcontrol_new mtk_dai_adda_o176_mix[] = {
@@ -489,7 +483,8 @@ static int mtk_dai_da_configure(struct mtk_base_afe *afe,
 
 	/* set sampling rate */
 	mask |= DL_2_INPUT_MODE_CTL_MASK;
-	val |= DL_2_INPUT_MODE_CTL(afe_adda_dl_rate_transform(afe, rate));
+	val |= FIELD_PREP(DL_2_INPUT_MODE_CTL_MASK,
+			  afe_adda_dl_rate_transform(afe, rate));
 
 	/* turn off saturation */
 	mask |= DL_2_CH1_SATURATION_EN_CTL;
@@ -508,13 +503,9 @@ static int mtk_dai_da_configure(struct mtk_base_afe *afe,
 
 	regmap_update_bits(afe->regmap, AFE_ADDA_DL_SRC2_CON0, mask, val);
 
-	mask = 0;
-	val = 0;
-
 	/* new 2nd sdm */
-	mask |= DL_USE_NEW_2ND_SDM;
-	val |= DL_USE_NEW_2ND_SDM;
-	regmap_update_bits(afe->regmap, AFE_ADDA_DL_SDM_DCCOMP_CON, mask, val);
+	regmap_set_bits(afe->regmap, AFE_ADDA_DL_SDM_DCCOMP_CON,
+			DL_USE_NEW_2ND_SDM);
 
 	return 0;
 }
@@ -526,7 +517,8 @@ static int mtk_dai_ad_configure(struct mtk_base_afe *afe,
 	unsigned int mask = 0;
 
 	mask |= UL_VOICE_MODE_CTL_MASK;
-	val |= UL_VOICE_MODE_CTL(afe_adda_ul_rate_transform(afe, rate));
+	val |= FIELD_PREP(UL_VOICE_MODE_CTL_MASK,
+			  afe_adda_ul_rate_transform(afe, rate));
 
 	regmap_update_bits(afe->regmap, AFE_ADDA_UL_SRC_CON0,
 			   mask, val);

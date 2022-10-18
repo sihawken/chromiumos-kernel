@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
- * mt8188-afe-clk.h  --  Mediatek 8188 afe clock ctrl definition
+ * mt8188-afe-clk.h  --  MediaTek 8188 afe clock ctrl definition
  *
  * Copyright (c) 2022 MediaTek Inc.
  * Author: Bicycle Tsai <bicycle.tsai@mediatek.com>
