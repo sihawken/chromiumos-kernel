@@ -2,7 +2,23 @@
 /*
  * Copyright (c) 2022 MediaTek Inc.
  */
+#include "mt8186-corsola.dtsi"
 #include <dt-bindings/spmi/spmi.h>
+
+&cpu6 {
+	proc-supply = <&mt6315_6_vbuck1>;
+};
+&cpu7 {
+	proc-supply = <&mt6315_6_vbuck1>;
+};
+
+&opp1_14 {
+	opp-hz = /bits/ 64 <2050000000>;
+	opp-microvolt = <1118750>;
+};
+&opp1_15 {
+	opp-hz = /bits/ 64 <2200000000>;
+};
 
 &spmi {
 	status = "okay";
