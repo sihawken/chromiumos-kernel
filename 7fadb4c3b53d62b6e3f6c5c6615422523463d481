@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "853f9289_871dfc7c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2638,
+      "author": {
+        "id": 1328396
+      },
+      "writtenOn": "2022-10-18T17:36:59Z",
+      "side": 1,
+      "message": "something is off here as well\nin the upstream patch, i see\n```\n+\tif (mtk_dp-\u003etrain_info.cable_plugged_in) {\n+\t\tdrm_dp_dpcd_writeb(\u0026mtk_dp-\u003eaux, DP_SET_POWER, DP_SET_POWER_D3);\n+\t\tusleep_range(2000, 3000);\n+\t}\n+\n+\t/* power off aux */\n+\tmtk_dp_update_bits(mtk_dp, MTK_DP_TOP_PWR_STATE,\n+\t\t\t   DP_PWR_STATE_BANDGAP_TPLL,\n+\t\t\t   DP_PWR_STATE_MASK);\n```\nare you grabbing the right patch?",
+      "revId": "7fadb4c3b53d62b6e3f6c5c6615422523463d481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
