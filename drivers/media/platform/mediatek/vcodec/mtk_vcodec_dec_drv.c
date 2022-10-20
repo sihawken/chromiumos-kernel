@@ -25,6 +25,9 @@
 #include "mtk_vcodec_util.h"
 #include "mtk_vcodec_fw.h"
 
+static int mtk_vcodec_dec_cnt;
+module_param(mtk_vcodec_dec_cnt, int, 0644);
+
 static int mtk_vcodec_get_hw_count(struct mtk_vcodec_dev *dev)
 {
 	switch (dev->vdec_pdata->hw_arch) {
@@ -216,6 +219,7 @@ static int fops_vcodec_open(struct file *file)
 
 	list_add(&ctx->list, &dev->ctx_list);
 
+	mtk_vcodec_dec_cnt++;
 	mutex_unlock(&dev->dev_mutex);
 	mtk_v4l2_debug(0, "%s decoder [%d]", dev_name(&dev->plat_dev->dev),
 			ctx->id);
@@ -258,6 +262,7 @@ static int fops_vcodec_release(struct file *file)
 
 	list_del_init(&ctx->list);
 	kfree(ctx);
+	mtk_vcodec_dec_cnt--;
 	mutex_unlock(&dev->dev_mutex);
 	return 0;
 }
@@ -432,6 +437,7 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 	}
 
 	mtk_v4l2_debug(0, "decoder registered as /dev/video%d", vfd_dec->minor);
+	mtk_vcodec_dec_cnt = 0;
 
 	return 0;
 

@@ -5,6 +5,8 @@
 #include <media/v4l2-event.h>
 #include <media/v4l2-mem2mem.h>
 #include <linux/module.h>
+#include <linux/ktime.h>
+#include <linux/iommu.h>
 
 #include "mtk_vcodec_drv.h"
 #include "mtk_vcodec_dec.h"
@@ -128,6 +130,19 @@ static struct v4l2_frmsize_stepwise stepwise_fhd = {
 	.step_height = 16
 };
 
+bool mtk_vcodec_dbg;
+module_param(mtk_vcodec_dbg, bool, 0644);
+
+static unsigned long mtk_vdec_get_time(void)
+{
+	ktime_t start_time;
+
+	start_time = ktime_get();
+
+	return ktime_to_ns(start_time) / 1000;
+}
+
+
 static void mtk_vdec_stateless_cap_to_disp(struct mtk_vcodec_ctx *ctx, int error,
 					   struct media_request *src_buf_req)
 {
@@ -202,8 +217,10 @@ static void mtk_vdec_worker(struct work_struct *work)
 	struct media_request *src_buf_req;
 	enum vb2_buffer_state state;
 	bool res_chg = false;
-	int ret;
+	int ret, i;
+	unsigned long start_time = 0, end_time = 0;
 
+	start_time = mtk_vdec_get_time();
 	vb2_v4l2_src = v4l2_m2m_next_src_buf(ctx->m2m_ctx);
 	if (!vb2_v4l2_src) {
 		v4l2_m2m_job_finish(dev->m2m_dev_dec, ctx->m2m_ctx);
@@ -260,6 +277,29 @@ static void mtk_vdec_worker(struct work_struct *work)
 		v4l2_m2m_src_buf_remove(ctx->m2m_ctx);
 		v4l2_m2m_buf_done(vb2_v4l2_src, state);
 		v4l2_m2m_job_finish(dev->m2m_dev_dec, ctx->m2m_ctx);
+	}
+
+	end_time = mtk_vdec_get_time();
+	ctx->dev->decode_time_cnt++;
+	if (ctx->dev->decode_time_cnt == 200)
+		ctx->dev->decode_time_cnt = 0;
+
+	ctx->dev->decode_time[ctx->dev->decode_time_cnt] = end_time - start_time;
+	if (mtk_vcodec_dbg) {
+		mtk_vcodec_dbg = false;
+		mtk_v4l2_err("start to print log\n");
+		for(i = 0; i < 200 / 10; i++)
+			mtk_v4l2_err("%d %d %d %d %d %d %d %d %d %d\n",
+			ctx->dev->decode_time[i * 10],
+			ctx->dev->decode_time[i * 10 + 1],
+			ctx->dev->decode_time[i * 10 + 2],
+			ctx->dev->decode_time[i * 10 + 3],
+			ctx->dev->decode_time[i * 10 + 4],
+			ctx->dev->decode_time[i * 10 + 5],
+			ctx->dev->decode_time[i * 10 + 6],
+			ctx->dev->decode_time[i * 10 + 7],
+			ctx->dev->decode_time[i * 10 + 8],
+			ctx->dev->decode_time[i * 10 + 9]);
 	}
 }
 
