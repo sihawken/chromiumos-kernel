@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d932be29_4f70e84b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2022-10-21T17:02:47Z",
+      "side": 1,
+      "message": "Chumping with sheriff permission due to unrelated crostini failures holding up CQ.",
+      "revId": "7f1e119a4c8a2dd4d734588745aa4e97ac017e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
