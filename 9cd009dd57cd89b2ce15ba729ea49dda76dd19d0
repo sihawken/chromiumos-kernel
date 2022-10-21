@@ -16,6 +16,24 @@
       "message": "Would be good to also apply this to v5.15 in case someone (e.g VM team) is developing/testing with a non-standard config.",
       "revId": "9cd009dd57cd89b2ce15ba729ea49dda76dd19d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05752912_7de408d6",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-10-21T17:25:30Z",
+      "side": 1,
+      "message": "will do, if this pass dryrun test.",
+      "parentUuid": "85db1722_9eae4367",
+      "revId": "9cd009dd57cd89b2ce15ba729ea49dda76dd19d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
