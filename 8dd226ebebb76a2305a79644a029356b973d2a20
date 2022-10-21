@@ -34,6 +34,23 @@
       "parentUuid": "fb094090_a0b8e5fc",
       "revId": "8dd226ebebb76a2305a79644a029356b973d2a20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c80e1c1_c570b3ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2022-10-21T16:52:50Z",
+      "side": 1,
+      "message": "Received permission to chump from sheriff.",
+      "revId": "8dd226ebebb76a2305a79644a029356b973d2a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
