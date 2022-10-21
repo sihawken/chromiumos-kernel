@@ -1,0 +1,17 @@
+#bin/sh
+
+emerge-cherry -C sys-kernel/chromeos-kernel-upstream; emerge-cherry sys-kernel/chromeos-kernel-upstream
+
+echo "root=PARTUUID=%U/PARTNROFF=1 rootwait rw" > ~/boot_params
+vbutil_kernel --pack ~/new_kern.bin --keyblock /usr/share/vboot/devkeys/kernel.keyblock --signprivate /usr/share/vboot/devkeys/kernel_data_key.vbprivk --version 1 --config ~/boot_params --bootloader /lib64/bootstub/bootstub.efi --vmlinuz /build/cherry/boot/vmlinuz
+
+cd /build/cherry/var/cache/portage/sys-kernel/chromeos-kernel-upstream/
+make modules_install INSTALL_MOD_PATH=kernel_modules/
+unlink kernel_modules/lib/modules/6.0.0/build
+unlink kernel_modules/lib/modules/6.0.0/source
+
+cd /build/cherry/var/cache/portage/sys-kernel/chromeos-kernel-upstream/
+scp -r kernel_modules/lib/modules/ root@172.18.193.9:/tmp/
+scp /home/mtk24536/new_kern.bin root@172.18.193.9:/tmp/
+
+
