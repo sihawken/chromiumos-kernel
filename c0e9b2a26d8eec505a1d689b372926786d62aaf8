@@ -63,6 +63,30 @@
       },
       "revId": "c0e9b2a26d8eec505a1d689b372926786d62aaf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8b52cf4_7ae7c127",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-10-24T21:51:50Z",
+      "side": 1,
+      "message": "I suspect it is not because I didn\u0027t see code to set that.\nCould you please test this with the test binaries that I sent to you ? thanks.",
+      "parentUuid": "60e62478_d6c5e863",
+      "range": {
+        "startLine": 271,
+        "startChar": 20,
+        "endLine": 271,
+        "endChar": 28
+      },
+      "revId": "c0e9b2a26d8eec505a1d689b372926786d62aaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
