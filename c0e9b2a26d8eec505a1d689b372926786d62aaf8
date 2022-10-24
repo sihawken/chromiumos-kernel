@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c245f3f_d3e1ba36",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-10-24T22:34:36Z",
+      "side": 1,
+      "message": "kfree(cmdline)\n\nprintable_cmdline can return nil, best to check before using it at %s,\nI would check nil for bprm-\u003efilename too.\n\nThe reason is that addrss 0 might be filled with garbages.",
+      "range": {
+        "startLine": 266,
+        "startChar": 9,
+        "endLine": 266,
+        "endChar": 16
+      },
+      "revId": "c0e9b2a26d8eec505a1d689b372926786d62aaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "944b1588_742377e7",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 1
