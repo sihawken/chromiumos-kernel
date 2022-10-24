@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19df9d7f_9aed1eb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-10-24T13:33:50Z",
+      "side": 1,
+      "message": "The whole problem is the code dup which is a terrible idea from the beginning. We should not fix it this way but insist on Intel fix the root cause.\n\nI\u0027m against merge of this fix.",
+      "revId": "a5bf71c929b281f07be9f7e409c472c8f558c4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
