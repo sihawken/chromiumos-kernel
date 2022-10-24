@@ -34,6 +34,24 @@
       "parentUuid": "8518f641_916e76db",
       "revId": "68863d6d1294355e702c02caeaab4f1035d579f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17a52883_0a7ce1b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-10-24T19:08:29Z",
+      "side": 1,
+      "message": "Yes, you got it right, you need to create a new bug/task tracking this patch and also with regular updates on merge strategy. This should be done, only if it is an urgent patch, or else, I would say merge it later when it is accepted upstream.",
+      "parentUuid": "1606d59c_add2f0b5",
+      "revId": "68863d6d1294355e702c02caeaab4f1035d579f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
