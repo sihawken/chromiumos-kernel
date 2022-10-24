@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a23103f_5e0bd819",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1405027
+      },
+      "writtenOn": "2022-10-24T17:40:30Z",
+      "side": 1,
+      "message": "Hey Jeff, let me know if this looks ok to you so I can create CLs for all other kernel versions and add the appropriate reviewers. Thanks.",
+      "revId": "c0e9b2a26d8eec505a1d689b372926786d62aaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
