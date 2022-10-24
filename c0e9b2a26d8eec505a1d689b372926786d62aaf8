@@ -87,6 +87,30 @@
       },
       "revId": "c0e9b2a26d8eec505a1d689b372926786d62aaf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd4ad0c_f22b4d98",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1405027
+      },
+      "writtenOn": "2022-10-24T22:10:32Z",
+      "side": 1,
+      "message": "It\u0027s passed to the `bprm_execve` function by the caller right? and then it\u0027s used to open the file through `do_open_execat`. But yes I don\u0027t see where is is set explicitly so maybe it\u0027s best to drop it. Although I think even if it\u0027s not set it shouldn\u0027t be a problem.\n\nIt is present in all the examples you provided, with different values of `dev/fd/*`",
+      "parentUuid": "e8b52cf4_7ae7c127",
+      "range": {
+        "startLine": 271,
+        "startChar": 20,
+        "endLine": 271,
+        "endChar": 28
+      },
+      "revId": "c0e9b2a26d8eec505a1d689b372926786d62aaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
