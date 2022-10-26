@@ -128,6 +128,30 @@
       },
       "revId": "7b6defe73a2b2cc573b5d67c5501d1b3db4662db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34295cb1_af4543fe",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-10-26T19:57:22Z",
+      "side": 1,
+      "message": "It is good to test.\n\nthe behavior of printf(\"%s\", nullptr) is not defined. \nhttps://www.geeksforgeeks.org/g-fact-44-passing-null-to-printf-in-c/\n\naudit_log_fmt uses vsnprintf(), and vsnprintf is equivalent to the printf(),\nhttps://linux.die.net/man/3/vsnprintf\n\nThe reason the test give nullstr, I guess, might be due to virtual address starting from 0 are filled with 0 in chromeOS, but that might not always be the case, if attacker is able to fill in some data into 0 address, then this can be a large string there.  \n\nSo it is defensive coding to check for null in printf with %s.\n\nOther places calls audit_log_fmt also check null: such as:\n\nhttps://source.corp.google.com/chromeos_public/src/third_party/kernel/v5.15/security/selinux/avc.c;l\u003d685?q\u003daudit_log_format%20%25s\u0026sq\u003dsrc%2Fthird_party%2Fkernel%2Fv5.15%2F#:~:text\u003d684-,685,-686",
+      "parentUuid": "a9dc2af1_4846196e",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 50
+      },
+      "revId": "7b6defe73a2b2cc573b5d67c5501d1b3db4662db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
