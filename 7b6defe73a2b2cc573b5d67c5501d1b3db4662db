@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "712b9d70_113a6e1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1405027
+      },
+      "writtenOn": "2022-10-26T19:02:44Z",
+      "side": 1,
+      "message": "Yes, I just wanted to polish it before adding the owners and replicating it for other versions.",
+      "parentUuid": "fd61111c_82f0fcbd",
+      "revId": "7b6defe73a2b2cc573b5d67c5501d1b3db4662db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da16e949_4607458a",
