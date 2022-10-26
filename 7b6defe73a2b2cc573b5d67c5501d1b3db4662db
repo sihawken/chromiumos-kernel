@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da16e949_4607458a",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-10-26T04:57:02Z",
+      "side": 1,
+      "message": "It might be helpful to add pid  to audit log so we can debug\n\n\"ChromeOS LSM: memfd execution attempt, pid\u003d%d, ... \", \ntask_pid_nr(current), ...",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 54
+      },
+      "revId": "7b6defe73a2b2cc573b5d67c5501d1b3db4662db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e2be737_a4abd1e2",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 3
