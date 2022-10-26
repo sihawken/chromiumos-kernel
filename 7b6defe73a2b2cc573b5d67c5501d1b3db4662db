@@ -152,6 +152,30 @@
       },
       "revId": "7b6defe73a2b2cc573b5d67c5501d1b3db4662db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6407de5d_acc7561e",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1405027
+      },
+      "writtenOn": "2022-10-26T22:22:10Z",
+      "side": 1,
+      "message": "Understood. I added an in-line check for `cmdline`.",
+      "parentUuid": "34295cb1_af4543fe",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 50
+      },
+      "revId": "7b6defe73a2b2cc573b5d67c5501d1b3db4662db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
