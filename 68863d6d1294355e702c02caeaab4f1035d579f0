@@ -52,6 +52,24 @@
       "parentUuid": "1606d59c_add2f0b5",
       "revId": "68863d6d1294355e702c02caeaab4f1035d579f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f851d92b_0dae6b98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126328
+      },
+      "writtenOn": "2022-10-26T14:56:16Z",
+      "side": 1,
+      "message": "Hi, Abhishek I have discussed this with the colleagues who are working with the OEM and they said the patch is required for certain ongoing projects. details can be seen in the attached bug id at https://issuetracker.google.com/issues/255628578 the patch have pointed to, please take a look to see if the patch can be merged to support the downstream project.",
+      "parentUuid": "17a52883_0a7ce1b1",
+      "revId": "68863d6d1294355e702c02caeaab4f1035d579f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
