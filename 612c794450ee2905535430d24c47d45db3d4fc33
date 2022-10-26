@@ -50,6 +50,24 @@
       "message": "Also should have used I49da564c1628e544d94cd64de988667b46304716 as Change-Id instead of submitting a new patch.",
       "revId": "612c794450ee2905535430d24c47d45db3d4fc33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25176eed_d08b0036",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1554907
+      },
+      "writtenOn": "2022-10-26T02:53:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51c80872_078f2dca",
+      "revId": "612c794450ee2905535430d24c47d45db3d4fc33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
