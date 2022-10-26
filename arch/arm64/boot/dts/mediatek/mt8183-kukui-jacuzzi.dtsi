@@ -54,6 +54,7 @@
 
 		enable-active-high;
 		regulator-boot-on;
+		regulator-enable-ramp-delay = <2000000>;
 
 		gpio = <&pio 35 GPIO_ACTIVE_HIGH>;
 	};
