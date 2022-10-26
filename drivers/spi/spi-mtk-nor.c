@@ -80,6 +80,8 @@
 #define MTK_NOR_REG_DMA_FADR		0x71c
 #define MTK_NOR_REG_DMA_DADR		0x720
 #define MTK_NOR_REG_DMA_END_DADR	0x724
+#define MTK_NOR_REG_CG_DIS		0x728
+#define MTK_NOR_SFC_SW_RST		BIT(2)
 #define MTK_NOR_REG_DMA_DADR_HB		0x738
 #define MTK_NOR_REG_DMA_END_DADR_HB	0x73c
 
@@ -89,6 +91,7 @@
 #define MTK_NOR_DMA_ALIGN_MASK		(MTK_NOR_DMA_ALIGN - 1)
 // and we allocate a bounce buffer if destination address isn't aligned.
 #define MTK_NOR_BOUNCE_BUF_SIZE		PAGE_SIZE
+#define MTK_NOR_DMA_RETRIES		5
 
 // Buffered page program can do one 128-byte transfer
 #define MTK_NOR_PP_SIZE			128
@@ -437,7 +440,7 @@ static int mtk_nor_dma_exec(struct mtk_nor *sp, u32 from, unsigned int length,
 	}
 
 	if (ret < 0) {
-		debug_timeout = 1;
+		//debug_timeout = 1;
 		dev_err(sp->dev, "dma read timeout.\n");
 		print_nor_initial_register(sp);
 		pr_err("stop in here(%d), set 0x11000060 as 0x1F to continue...\n", __LINE__);
@@ -657,6 +660,7 @@ static int mtk_nor_spi_mem_prg(struct mtk_nor *sp, const struct spi_mem_op *op)
 static int mtk_nor_exec_op(struct spi_mem *mem, const struct spi_mem_op *op)
 {
 	struct mtk_nor *sp = spi_controller_get_devdata(mem->spi->master);
+	int retries = MTK_NOR_DMA_RETRIES;
 	int ret;
 
 	if ((op->data.nbytes == 0) ||
@@ -680,7 +684,15 @@ static int mtk_nor_exec_op(struct spi_mem *mem, const struct spi_mem_op *op)
 			mtk_nor_set_addr(sp, op);
 			return mtk_nor_read_pio(sp, op);
 		} else {
-			return mtk_nor_read_dma(sp, op);
+			while (mtk_nor_read_dma(sp, op) && retries--) {
+				dev_err(sp->dev, "retry dma read again: %d\n", retries);
+				mtk_nor_rmw(sp, MTK_NOR_REG_CG_DIS, 0, MTK_NOR_SFC_SW_RST);
+				mb();
+				mtk_nor_rmw(sp, MTK_NOR_REG_CG_DIS, MTK_NOR_SFC_SW_RST, 0);
+				mb();
+				writel(MTK_NOR_ENABLE_SF_CMD, sp->base + MTK_NOR_REG_WP);
+				mtk_nor_setup_bus(sp, op);
+			};
 		}
 	}
 
