@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ed8c797_2579ae14",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1405027
+      },
+      "writtenOn": "2022-10-26T19:00:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da16e949_4607458a",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 54
+      },
+      "revId": "7b6defe73a2b2cc573b5d67c5501d1b3db4662db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e2be737_a4abd1e2",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-26T00:06:29Z",
       "side": 1,
       "message": "if you move audit_log_end(ab) out of if/else, it will be one less line of code. (line 273 and line 280)",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 50
+      },
+      "revId": "7b6defe73a2b2cc573b5d67c5501d1b3db4662db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9dc2af1_4846196e",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1405027
+      },
+      "writtenOn": "2022-10-26T19:00:29Z",
+      "side": 1,
+      "message": "I realized I could use another higher-level function here that makes all three logging related calls: `audit_log`.\n\nI also did a test where `cmdline` is null (`char *cmdline \u003d NULL`) and realized this is not a problem when passed to `audit_log`. The log line just comes out like this: `cmd\u003d(null)`. So there\u0027s no need to check for `cmdline` being absent. I also checked calling `kfree(cmdline)` when it is NULL and that is OK too.",
+      "parentUuid": "9e2be737_a4abd1e2",
       "range": {
         "startLine": 280,
         "startChar": 0,
