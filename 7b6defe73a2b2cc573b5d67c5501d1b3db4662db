@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd61111c_82f0fcbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-10-26T00:00:52Z",
+      "side": 1,
+      "message": "LGTM, but you might need jorgelo or gnoack to approve.",
+      "revId": "7b6defe73a2b2cc573b5d67c5501d1b3db4662db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
