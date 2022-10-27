@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3938f196_eb34d672",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-10-27T05:48:37Z",
+      "side": 1,
+      "message": "drivers/gpu/drm/bridge/parade-ps8640.c:\n- [fe6eb3d0c874 drm/bridge: parade-ps8640: Fix regulator supply order] \u003d\u003d [c0613913470c FROMGIT: drm/bridge: parade-ps8640: Fix regulator supply order]\nResolution: Keep using CrOS version.\n\ninclude/linux/once.h:\n- [7aef5082c56e once: add DO_ONCE_SLOW() for sleepable contexts] \u003d\u003d [937e4c6e03a1 UPSTREAM: once: add DO_ONCE_SLOW() for sleepable contexts]\nResolution: Keep using CrOS version.\n\nlib/once.c:\n- [7aef5082c56e once: add DO_ONCE_SLOW() for sleepable contexts] \u003d\u003d [937e4c6e03a1 UPSTREAM: once: add DO_ONCE_SLOW() for sleepable contexts]\nResolution: Keep using CrOS version.\n\nnet/ipv4/inet_hashtables.c:\n- [7aef5082c56e once: add DO_ONCE_SLOW() for sleepable contexts] \u003d\u003d [937e4c6e03a1 UPSTREAM: once: add DO_ONCE_SLOW() for sleepable contexts]\nResolution: Keep using CrOS version.\n\nnet/netfilter/nf_conntrack_core.c:\n+ [5a6827cdc258 netfilter: conntrack: revisit the gc initial rescheduling bias]\n- [9c39ca418ba3 netfilter: conntrack: fix the gc rescheduling delay] \u003d\u003d [6bd0de55ea03 UPSTREAM: netfilter: conntrack: fix the gc rescheduling delay]\nResolution: Use CrOS version as the base and cherry-pick 5a6827cdc258.\n\ndrivers/gpu/drm/bridge/adv7511/adv7511_drv.c:\nf369fb4deed7a conflicts with\naa04f2542971d FROMGIT: drm/bridge: adv7533: Switch to devm MIPI-DSI helpers\nthey are unrelated, keep both changes.",
+      "revId": "ac4a16064a589d26a294913572e2fc98dd28aae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
