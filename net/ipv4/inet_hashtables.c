@@ -771,8 +771,13 @@ int __inet_hash_connect(struct inet_timewait_death_row *death_row,
 	if (likely(remaining > 1))
 		remaining &= ~1U;
 
+<<<<<<< HEAD   (dab25f CHROMIUM: config: Built-in PowerVR driver 1.17 and 1.13 as m)
 	get_random_sleepable_once(table_perturb,
 				  INET_TABLE_PERTURB_SIZE * sizeof(*table_perturb));
+=======
+	get_random_slow_once(table_perturb,
+			     INET_TABLE_PERTURB_SIZE * sizeof(*table_perturb));
+>>>>>>> BRANCH (bd8a59 Linux 5.15.75)
 	index = port_offset & (INET_TABLE_PERTURB_SIZE - 1);
 
 	offset = READ_ONCE(table_perturb[index]) + (port_offset >> 32);
