@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3f477e3_091da1ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-10-27T03:47:05Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btusb.c:\n+ [ea1b6b54098ce Bluetooth: btusb: mediatek: fix WMT failure during runtime suspend]\n- [07194ccbb14c9 Bluetooth: btusb: fix excessive stack usage] \u003d\u003d [2a0dc13341a3a UPSTREAM: Bluetooth: btusb: fix excessive stack usage]\n- [cdadf95435ff4 Bluetooth: btusb: Fine-tune mt7663 mechanism.] \u003d\u003d [67062c8a9b3ae UPSTREAM: Bluetooth: btusb: Fine-tune mt7663 mechanism.]\nResolution: Use CrOS version as the base and cherry-pick ea1b6b54098ce.\n\ndrivers/gpu/drm/amd/amdgpu/soc15.c:\n- [98ab15bfdcda7 Revert \"drm/amdgpu: move nbio sdma_doorbell_range() into sdma code for vega\"] \u003d\u003d [1bde630f3e264 Revert \"drm/amdgpu: move nbio sdma_doorbell_range() into sdma code for vega\"]\nResolution: Keep using CrOS version.\n\ndrivers/gpu/drm/bridge/parade-ps8640.c:\n+ [3f5889fd65004 drm/bridge: parade-ps8640: Fix regulator supply order]\n3f5889fd65004 conflicts with the following commit which in the CrOS branch -\ndb87d7e2debeb FROMGIT: drm/bridge: parade-ps8640: Populate devices on aux-bus\nResolution They are unrelated, keep both changes.\n\ndrivers/platform/chrome/cros_ec_proto.c:\nResolution: Keep using the CrOS version. The stable release version removes the initial value of ver_mask, which makes ver_mask become undefined when cros_ec_get_host_command_version_mask() in the later code returns 0. The upstream version of cros_ec_get_host_command_version_mask() does not have this problem. \n\ndrivers/thunderbolt/switch.c:\n68158654b583b conflicts with “4ff4f1babf059 FROMGIT: thunderbolt: Read router preferred credit allocation information” in cros branch. \nResolution: They are unrelated, keep both changes.\n\ninclude/linux/once.h:\n- [6cb54f21623d5 once: add DO_ONCE_SLOW() for sleepable contexts] \u003d\u003d [eb4b7b464f29a UPSTREAM: once: add DO_ONCE_SLOW() for sleepable contexts]\nResolution: Keep using CrOS version.\n\nlib/once.c:\n- [6cb54f21623d5 once: add DO_ONCE_SLOW() for sleepable contexts] \u003d\u003d [eb4b7b464f29a UPSTREAM: once: add DO_ONCE_SLOW() for sleepable contexts]\nResolution: Keep using CrOS version.\n\nnet/ipv4/inet_hashtables.c:\n- [6cb54f21623d5 once: add DO_ONCE_SLOW() for sleepable contexts] \u003d\u003d [eb4b7b464f29a UPSTREAM: once: add DO_ONCE_SLOW() for sleepable contexts]\nResolution: Keep using CrOS version.",
+      "revId": "2751b7366dcd4981cd63163abc60692a07c7a72c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
