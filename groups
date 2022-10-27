@@ -1,17 +1,18 @@
-# UUID                                  	Group Name
+# UUID                                                        	Group Name
 #
-08719c016429da926d76e70f6219d709b5eaceaf	chromeos-kernel-gru-committers
-1a717f127e166424040034e91d9d20a142f2eecd	chromeos-intel-graphics
-3b143af5c9c6d982e0f39c8d304af9f27160fd54	lakitu-comitters
-5d834a9344aa1ad51214402b66c9f752834d8612	chromeos-intel-wifi
-75b1926747e9c3affbdaa33bf6852122ea6d77a9	chromeos-kernel-owners
-77b6fb95f603f56085825a0ceb6c913db9d0f6da	jetstream-kernel-committers
-883d56008c888435c3d6478c4a67ef13e092ae2a	chromeos-kernel-mergers
-8fd256fcddfcf894601f12e4f6fd449eeb189371	chromeos-kernel-bluetooth-next-owners
-99d8472e7048286ce8a7386a221797d885ff3f91	Administrators
-9ed0b7e74c15606eeb990b7032ac3d08f5b8264e	chromeos-build-owners
-9f9f2e168d0147b76bce133d9e878a3b676dc4ec	chromeos-kernel-stable-merge
-c70777b3b2b15fd1baf444b2b6e968d75e3a405c	chromeos-committers
-ddd4610e8e382df00a6ea52ce4aa25820017d1c4	chromeos-kernel-robots
-ebcf4032f4895330ccdb0ceaa736d3fed93e8d63	chromeos-kernel-next-owners
-global:Registered-Users                 	Logged-in Public Users
+08719c016429da926d76e70f6219d709b5eaceaf                      	chromeos-kernel-gru-committers
+1a717f127e166424040034e91d9d20a142f2eecd                      	chromeos-intel-graphics
+3b143af5c9c6d982e0f39c8d304af9f27160fd54                      	lakitu-comitters
+5d834a9344aa1ad51214402b66c9f752834d8612                      	chromeos-intel-wifi
+75b1926747e9c3affbdaa33bf6852122ea6d77a9                      	chromeos-kernel-owners
+77b6fb95f603f56085825a0ceb6c913db9d0f6da                      	jetstream-kernel-committers
+883d56008c888435c3d6478c4a67ef13e092ae2a                      	chromeos-kernel-mergers
+8fd256fcddfcf894601f12e4f6fd449eeb189371                      	chromeos-kernel-bluetooth-next-owners
+99d8472e7048286ce8a7386a221797d885ff3f91                      	Administrators
+9ed0b7e74c15606eeb990b7032ac3d08f5b8264e                      	chromeos-build-owners
+9f9f2e168d0147b76bce133d9e878a3b676dc4ec                      	chromeos-kernel-stable-merge
+c70777b3b2b15fd1baf444b2b6e968d75e3a405c                      	chromeos-committers
+ddd4610e8e382df00a6ea52ce4aa25820017d1c4                      	chromeos-kernel-robots
+ebcf4032f4895330ccdb0ceaa736d3fed93e8d63                      	chromeos-kernel-next-owners
+global:Registered-Users                                       	Logged-in Public Users
+google:AI2Pq9qrYaP784kXDu4sy81mOdALQs79WUzpcopzTk8J5ylxcZk4ZPM	google/chromeos-camera-kernel@google.com
