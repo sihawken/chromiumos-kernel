@@ -33,6 +33,23 @@
       "message": "infra failures, retry.",
       "revId": "89226ff174ad58087637eb681d7316979d6fdb24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af6f04aa_5311cb0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-28T18:09:12Z",
+      "side": 1,
+      "message": "Martin mentioned that the problem appears to be caused by \"once: add DO_ONCE_SLOW() for sleepable contexts\".",
+      "revId": "89226ff174ad58087637eb681d7316979d6fdb24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
