@@ -304,7 +304,7 @@ static __poll_t rpmsg_eptdev_poll(struct file *filp, poll_table *wait)
 	if (eptdev->sig_pending)
 		mask |= EPOLLPRI;
 
-	mask |= rpmsg_polleptdev->ept, filp, wait);
+	mask |= rpmsg_poll(eptdev->ept, filp, wait);
 	mutex_unlock(&eptdev->ept_lock);	
 
 	return mask;
@@ -333,11 +333,7 @@ static long rpmsg_eptdev_ioctl(struct file *fp, unsigned int cmd,
 		break;
 	case RPMSG_DESTROY_EPT_IOCTL:
 		/* Don't allow to destroy a default endpoint. */
-		if (eptdev->default_ept) {
-			ret = -EINVAL;
-			break;
-		}
-		ret = rpmsg_chrdev_eptdev_destroy(&eptdev->dev, NULL);
+		ret = rpmsg_eptdev_destroy(&eptdev->dev, NULL);
 		break;
 	default:
 		ret = -EINVAL;

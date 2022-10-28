@@ -1023,7 +1023,7 @@ static int qcom_glink_set_flow_control(struct rpmsg_endpoint *ept, bool enable)
 	struct glink_channel *channel = to_glink_channel(ept);
 	struct qcom_glink *glink = channel->glink;
 	struct glink_msg msg;
-	u32 sigs;
+	u32 sigs = 0;
 
 	if (enable)
 		sigs |= NATIVE_DTR_SIG | NATIVE_RTS_SIG;

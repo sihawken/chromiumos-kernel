@@ -304,6 +304,14 @@ static inline __poll_t rpmsg_poll(struct rpmsg_endpoint *ept,
 	return 0;
 }
 
+static inline int rpmsg_set_flow_control(struct rpmsg_endpoint *ept, bool enable)
+{
+	/* This shouldn't be possible */
+	WARN_ON(1);
+
+	return -ENXIO;
+}
+
 #endif /* IS_ENABLED(CONFIG_RPMSG) */
 
 /* use a macro to avoid include chaining to get THIS_MODULE */
@@ -323,12 +331,3 @@ static inline __poll_t rpmsg_poll(struct rpmsg_endpoint *ept,
 			unregister_rpmsg_driver)
 
 #endif /* _LINUX_RPMSG_H */
-
-static inline int rpmsg_set_flow_control(struct rpmsg_endpoint *ept, bool enable)
-{
-	/* This shouldn't be possible */
-	WARN_ON(1);
-
-	return -ENXIO;
-}
-
