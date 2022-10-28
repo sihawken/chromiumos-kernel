@@ -64,17 +64,14 @@
 #define CMDQ_JUMP_BY_OFFSET		0x10000000
 #define CMDQ_JUMP_BY_PA			0x10000001
 
-struct cmdq_thread {
-	struct mbox_chan	*chan;
-	void __iomem		*base;
-	struct list_head	task_busy_list;
-	struct timer_list	timeout;
-	u32			timeout_ms;
-	struct work_struct	timeout_work;
-	u64			timer_mod;
-	u32			priority;
-	u32			idx;
-};
+/*
+ * instruction time-out
+ * cycles to issue instruction time-out interrupt for wait and poll instructions
+ * GCE axi_clock 156MHz
+ * 1 cycle = 6.41ns
+ * instruction time out 2^22*2*6.41ns = 53ms
+ */
+#define CMDQ_INSTN_TIMEOUT_CYCLES	22
 
 struct cmdq_task {
 	struct cmdq		*cmdq;
@@ -157,6 +154,36 @@ u32 cmdq_get_event(void *chan, u16 event_id)
 	return val;
 }
 EXPORT_SYMBOL(cmdq_get_event);
+
+void cmdq_clear_event(struct mbox_chan *chan, u16 event_id)
+{
+	struct cmdq *cmdq = container_of(((struct mbox_chan *)chan)->mbox, typeof(*cmdq), mbox);
+	struct cmdq_thread *thread = (struct cmdq_thread *)chan->con_priv;
+	unsigned long flags;
+
+	spin_lock_irqsave(&thread->chan->lock, flags);
+
+	writel(event_id, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
+
+	spin_unlock_irqrestore(&thread->chan->lock, flags);
+}
+EXPORT_SYMBOL(cmdq_clear_event);
+
+void cmdq_mbox_set_thread_timeout(void *chan, u32 timeout)
+{
+	struct cmdq_thread *thread = ((struct mbox_chan *)chan)->con_priv;
+	unsigned long flags;
+	u32 timeout_prv;
+
+	spin_lock_irqsave(&thread->chan->lock, flags);
+	timeout_prv = thread->timeout_ms;
+	thread->timeout_ms = timeout;
+	dev_info(((struct mbox_chan *)chan)->mbox->dev,
+		 "set thread-idx:%d timeout_ms from %d ms to %d ms",
+		 thread->idx, timeout_prv, thread->timeout_ms);
+	spin_unlock_irqrestore(&thread->chan->lock, flags);
+}
+EXPORT_SYMBOL(cmdq_mbox_set_thread_timeout);
 
 static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
 {
@@ -311,6 +338,17 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 		return;
 
 	curr_pa = readl(thread->base + CMDQ_THR_CURR_ADDR) << cmdq->pdata->shift;
+
+	task = list_first_entry_or_null(&thread->task_busy_list,
+		struct cmdq_task, list_entry);
+	if (task && task->pkt->loop) {
+		struct cmdq_cb_data data;
+
+		data.sta = err;
+		data.pkt = task->pkt;
+		mbox_chan_received_data(task->thread->chan, &data);
+		return;
+	}
 
 	list_for_each_entry_safe(task, tmp, &thread->task_busy_list,
 				 list_entry) {
@@ -624,7 +662,7 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 		writel(thread->priority, thread->base + CMDQ_THR_PRIORITY);
 		writel(CMDQ_THR_IRQ_EN, thread->base + CMDQ_THR_IRQ_ENABLE);
 		writel(CMDQ_THR_ENABLED, thread->base + CMDQ_THR_ENABLE_TASK);
-		if (thread->timeout_ms != 0) {
+		if (thread->timeout_ms != CMDQ_NO_TIMEOUT) {
 			mod_timer(&thread->timeout, jiffies +
 				msecs_to_jiffies(thread->timeout_ms));
 			thread->timer_mod = sched_clock();
@@ -702,6 +740,12 @@ done:
 	pm_runtime_mark_last_busy(cmdq->mbox.dev);
 	pm_runtime_put_autosuspend(cmdq->mbox.dev);
 }
+
+void cmdq_mbox_stop(struct mbox_chan *chan)
+{
+	cmdq_mbox_shutdown(chan);
+}
+EXPORT_SYMBOL(cmdq_mbox_stop);
 
 static int cmdq_mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 {

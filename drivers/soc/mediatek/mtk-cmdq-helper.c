@@ -8,15 +8,21 @@
 #include <linux/module.h>
 #include <linux/mailbox_controller.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
+#include <linux/soc/mediatek/cmdq-sec.h>
 
 #define CMDQ_WRITE_ENABLE_MASK	BIT(0)
 #define CMDQ_POLL_ENABLE_MASK	BIT(0)
 #define CMDQ_EOC_IRQ_EN		BIT(0)
+#define CMDQ_IMMEDIATE_VALUE	0
 #define CMDQ_REG_TYPE		1
 #define CMDQ_JUMP_RELATIVE	1
 
 #define CMDQ_GET_ARG_B(arg)		(((arg) & GENMASK(31, 16)) >> 16)
 #define CMDQ_GET_ARG_C(arg)		((arg) & GENMASK(15, 0))
+#define CMDQ_OPERAND_GET_IDX_VALUE(operand) \
+	((operand)->reg ? (operand)->idx : (operand)->value)
+#define CMDQ_OPERAND_TYPE(operand) \
+	((operand)->reg ? CMDQ_REG_TYPE : CMDQ_IMMEDIATE_VALUE)
 
 struct cmdq_instruction {
 	union {
@@ -148,6 +154,7 @@ void cmdq_pkt_destroy(struct cmdq_pkt *pkt)
 	dma_unmap_single(client->chan->mbox->dev, pkt->pa_base, pkt->buf_size,
 			 DMA_TO_DEVICE);
 	kfree(pkt->va_base);
+	kfree(pkt->sec_data);
 	kfree(pkt);
 }
 EXPORT_SYMBOL(cmdq_pkt_destroy);
@@ -249,7 +256,7 @@ EXPORT_SYMBOL(cmdq_pkt_read_reg);
 int cmdq_pkt_read_addr(struct cmdq_pkt *pkt, dma_addr_t addr, u16 dst_reg_idx)
 {
 	s32 err;
-	const u16 src_reg_idx = CMDQ_SPR_FOR_TEMP;
+	const u16 src_reg_idx = CMDQ_THR_SPR_IDX0;
 
 	err = cmdq_pkt_assign(pkt, src_reg_idx, CMDQ_ADDR_HIGH(addr));
 	if (err < 0)
@@ -312,6 +319,20 @@ int cmdq_pkt_write_s_value(struct cmdq_pkt *pkt, u8 high_addr_reg_idx,
 }
 EXPORT_SYMBOL(cmdq_pkt_write_s_value);
 
+int cmdq_pkt_write_s_reg_value(struct cmdq_pkt *pkt, u8 high_addr_reg_idx,
+			   u32 value)
+{
+	struct cmdq_instruction inst = {};
+
+	inst.op = CMDQ_CODE_WRITE_S;
+	inst.arg_a_type = CMDQ_REG_TYPE;
+	inst.reg_dst = high_addr_reg_idx;
+	inst.value = value;
+
+	return cmdq_pkt_append_command(pkt, inst);
+}
+EXPORT_SYMBOL(cmdq_pkt_write_s_reg_value);
+
 int cmdq_pkt_write_s_mask_value(struct cmdq_pkt *pkt, u8 high_addr_reg_idx,
 				u16 addr_low, u32 value, u32 mask)
 {
@@ -337,7 +358,7 @@ int cmdq_pkt_write_reg_addr(struct cmdq_pkt *pkt, dma_addr_t addr,
 			    u16 src_reg_idx, u32 mask)
 {
 	s32 err;
-	const u16 dst_reg_idx = CMDQ_SPR_FOR_TEMP;
+	const u16 dst_reg_idx = CMDQ_THR_SPR_IDX0;
 
 	err = cmdq_pkt_assign(pkt, dst_reg_idx,
 			      CMDQ_ADDR_HIGH(addr));
@@ -357,7 +378,7 @@ int cmdq_pkt_write_value_addr(struct cmdq_pkt *pkt, dma_addr_t addr,
 			      u32 value, u32 mask)
 {
 	s32 err;
-	const u16 dst_reg_idx = CMDQ_SPR_FOR_TEMP;
+	const u16 dst_reg_idx = CMDQ_THR_SPR_IDX0;
 
 	/* assign high bit to spr temp */
 	err = cmdq_pkt_assign(pkt, dst_reg_idx,
@@ -532,6 +553,30 @@ int cmdq_pkt_poll_addr(struct cmdq_pkt *pkt, u32 value, u32 addr,
 }
 EXPORT_SYMBOL(cmdq_pkt_poll_addr);
 
+int cmdq_pkt_logic_command(struct cmdq_pkt *pkt, enum CMDQ_LOGIC_ENUM s_op,
+			   u16 result_reg_idx,
+			   struct cmdq_operand *left_operand,
+			   struct cmdq_operand *right_operand)
+{
+	struct cmdq_instruction inst = { {0} };
+	u32 left_idx_value;
+	u32 right_idx_value;
+	if (!left_operand || !right_operand)
+		return -EINVAL;
+	left_idx_value = CMDQ_OPERAND_GET_IDX_VALUE(left_operand);
+	right_idx_value = CMDQ_OPERAND_GET_IDX_VALUE(right_operand);
+	inst.op = CMDQ_CODE_LOGIC;
+	inst.arg_a_type = CMDQ_REG_TYPE;
+	inst.arg_b_type = CMDQ_OPERAND_TYPE(left_operand);
+	inst.arg_c_type = CMDQ_OPERAND_TYPE(right_operand);
+	inst.s_op = s_op;
+	inst.reg_dst = result_reg_idx;
+	inst.arg_b = left_idx_value;
+	inst.arg_c = right_idx_value;
+	return cmdq_pkt_append_command(pkt, inst);
+}
+EXPORT_SYMBOL(cmdq_pkt_logic_command);
+
 int cmdq_pkt_assign(struct cmdq_pkt *pkt, u16 reg_idx, u32 value)
 {
 	struct cmdq_instruction inst = {};
@@ -547,11 +592,17 @@ EXPORT_SYMBOL(cmdq_pkt_assign);
 int cmdq_pkt_jump(struct cmdq_pkt *pkt, dma_addr_t addr)
 {
 	struct cmdq_instruction inst = {};
+	u8 shift_pa = 0;
+
+	if(pkt->sec_data)
+		shift_pa = cmdq_sec_get_shift_pa(((struct cmdq_client *)pkt->cl)->chan);
+	else
+		shift_pa = cmdq_get_shift_pa(((struct cmdq_client *)pkt->cl)->chan);
 
 	inst.op = CMDQ_CODE_JUMP;
 	inst.offset = CMDQ_JUMP_RELATIVE;
-	inst.value = addr >>
-		cmdq_get_shift_pa(((struct cmdq_client *)pkt->cl)->chan);
+	inst.value = addr >> shift_pa;
+
 	return cmdq_pkt_append_command(pkt, inst);
 }
 EXPORT_SYMBOL(cmdq_pkt_jump);
@@ -560,6 +611,17 @@ int cmdq_pkt_finalize(struct cmdq_pkt *pkt)
 {
 	struct cmdq_instruction inst = { {0} };
 	int err;
+	u8 shift_pa = 0;
+
+	if (pkt->sec_data) {
+		err = cmdq_sec_insert_backup_cookie(pkt);
+		if (err < 0)
+			return err;
+
+		shift_pa = cmdq_sec_get_shift_pa(((struct cmdq_client *)pkt->cl)->chan);
+	} else {
+		shift_pa = cmdq_get_shift_pa(((struct cmdq_client *)pkt->cl)->chan);
+	}
 
 	/* insert EOC and generate IRQ for each command iteration */
 	inst.op = CMDQ_CODE_EOC;
@@ -570,13 +632,42 @@ int cmdq_pkt_finalize(struct cmdq_pkt *pkt)
 
 	/* JUMP to end */
 	inst.op = CMDQ_CODE_JUMP;
-	inst.value = CMDQ_JUMP_PASS >>
-		cmdq_get_shift_pa(((struct cmdq_client *)pkt->cl)->chan);
+	inst.value = CMDQ_JUMP_PASS >> shift_pa;
 	err = cmdq_pkt_append_command(pkt, inst);
 
 	return err;
 }
 EXPORT_SYMBOL(cmdq_pkt_finalize);
+
+int cmdq_pkt_finalize_loop(struct cmdq_pkt *pkt)
+{
+	struct cmdq_instruction inst = { {0} };
+	int err;
+	u8 shift_pa = 0;
+
+	if (pkt->sec_data)
+		shift_pa = cmdq_sec_get_shift_pa(((struct cmdq_client *)pkt->cl)->chan);
+	else
+		shift_pa = cmdq_get_shift_pa(((struct cmdq_client *)pkt->cl)->chan);
+
+	/* insert EOC and generate IRQ for each command iteration */
+	inst.op = CMDQ_CODE_EOC;
+	inst.value = CMDQ_EOC_IRQ_EN;
+	err = cmdq_pkt_append_command(pkt, inst);
+	if (err < 0)
+		return err;
+
+	/* JUMP to start of pkt */
+	inst.op = CMDQ_CODE_JUMP;
+	inst.offset = CMDQ_JUMP_RELATIVE;
+	inst.value = pkt->pa_base >> shift_pa;
+	err = cmdq_pkt_append_command(pkt, inst);
+
+	pkt->loop = true;
+
+	return err;
+}
+EXPORT_SYMBOL(cmdq_pkt_finalize_loop);
 
 int cmdq_pkt_flush_async(struct cmdq_pkt *pkt)
 {
