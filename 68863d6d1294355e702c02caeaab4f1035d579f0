@@ -70,6 +70,24 @@
       "parentUuid": "17a52883_0a7ce1b1",
       "revId": "68863d6d1294355e702c02caeaab4f1035d579f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f327a2e3_04bec556",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-10-28T16:59:03Z",
+      "side": 1,
+      "message": "Ok, I am reiterating what I said before, you need create a bug tracking the upstream process of this patch and add a new line in commit UPSTREAM-TASK\u003db:XXXX , replace XXXX with the bug number. and then add cros-kernel-upstream-debt-review@google.com to the reviewer list for some one from kernel team to approve.",
+      "parentUuid": "f851d92b_0dae6b98",
+      "revId": "68863d6d1294355e702c02caeaab4f1035d579f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
