@@ -64,13 +64,6 @@
  */
 #define CMDQ_INSTN_TIMEOUT_CYCLES	22
 
-struct cmdq_thread {
-	struct mbox_chan	*chan;
-	void __iomem		*base;
-	struct list_head	task_busy_list;
-	u32			priority;
-};
-
 struct cmdq_task {
 	struct cmdq		*cmdq;
 	struct list_head	list_entry;
@@ -107,6 +100,20 @@ u8 cmdq_get_shift_pa(struct mbox_chan *chan)
 	return cmdq->shift_pa;
 }
 EXPORT_SYMBOL(cmdq_get_shift_pa);
+
+void cmdq_clear_event(struct mbox_chan *chan, u16 event_id)
+{
+	struct cmdq *cmdq = container_of(((struct mbox_chan *)chan)->mbox, typeof(*cmdq), mbox);
+	struct cmdq_thread *thread = (struct cmdq_thread *)chan->con_priv;
+	unsigned long flags;
+
+	spin_lock_irqsave(&thread->chan->lock, flags);
+
+	writel(event_id, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
+
+	spin_unlock_irqrestore(&thread->chan->lock, flags);
+}
+EXPORT_SYMBOL(cmdq_clear_event);
 
 static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
 {
@@ -232,6 +239,16 @@ static void cmdq_task_handle_error(struct cmdq_task *task)
 	cmdq_thread_resume(thread);
 }
 
+static void cmdq_task_callback(struct cmdq_pkt *pkt)
+{
+	struct cmdq_cb_data cmdq_cb_data;
+
+	if (pkt->cb.cb) {
+		cmdq_cb_data.data = pkt->cb.data;
+		pkt->cb.cb(cmdq_cb_data);
+	}
+}
+
 static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 				    struct cmdq_thread *thread)
 {
@@ -259,6 +276,13 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 		return;
 
 	curr_pa = readl(thread->base + CMDQ_THR_CURR_ADDR) << cmdq->shift_pa;
+
+	task = list_first_entry_or_null(&thread->task_busy_list,
+		struct cmdq_task, list_entry);
+	if (task && task->pkt->loop) {
+		cmdq_task_callback(task->pkt);
+		return;
+	}
 
 	list_for_each_entry_safe(task, tmp, &thread->task_busy_list,
 				 list_entry) {
@@ -450,6 +474,12 @@ done:
 	 */
 	spin_unlock_irqrestore(&thread->chan->lock, flags);
 }
+
+void cmdq_mbox_stop(struct mbox_chan *chan)
+{
+	cmdq_mbox_shutdown(chan);
+}
+EXPORT_SYMBOL(cmdq_mbox_stop);
 
 static int cmdq_mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 {
