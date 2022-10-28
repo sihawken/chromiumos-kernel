@@ -11,10 +11,16 @@
 #include <linux/slab.h>
 #include <linux/types.h>
 
+#define CMDQ_TIMEOUT_DEFAULT		1000
+
+#define CMDQ_GCE_CORE_NUM_MAX		2
+#define CMDQ_THR_MAX_COUNT		24
 #define CMDQ_INST_SIZE			8 /* instruction is 64-bit */
 #define CMDQ_SUBSYS_SHIFT		16
 #define CMDQ_OP_CODE_SHIFT		24
 #define CMDQ_JUMP_PASS			CMDQ_INST_SIZE
+#define CMDQ_BUF_ALLOC_SIZE		(PAGE_SIZE)
+
 
 #define CMDQ_WFE_UPDATE			BIT(31)
 #define CMDQ_WFE_UPDATE_VALUE		BIT(16)
@@ -76,8 +82,23 @@ struct cmdq_pkt {
 	size_t			cmd_buf_size; /* command occupied size */
 	size_t			buf_size; /* real buffer size */
 	void			*cl;
+	void			*sec_data;
+	bool			loop;
+	void			*cb_data;
+};
+
+struct cmdq_thread {
+	struct mbox_chan	*chan;
+	void __iomem		*base;
+	struct list_head	task_busy_list;
+	u32			priority;
+	struct timer_list	timeout;
+	struct work_struct	timeout_work;
 };
 
 u8 cmdq_get_shift_pa(struct mbox_chan *chan);
+void cmdq_clear_event(struct mbox_chan *chan, u16 event_id);
+void cmdq_mbox_stop(struct mbox_chan *chan);
+s32 cmdq_sec_insert_backup_cookie(struct cmdq_pkt *pkt);
 
 #endif /* __MTK_CMDQ_MAILBOX_H__ */
