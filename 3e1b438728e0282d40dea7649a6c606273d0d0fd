@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f730b15a_7544d7a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-30T14:14:08Z",
+      "side": 1,
+      "message": "Let\u0027s see if we need Disallow-recycled-builds.",
+      "revId": "3e1b438728e0282d40dea7649a6c606273d0d0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
