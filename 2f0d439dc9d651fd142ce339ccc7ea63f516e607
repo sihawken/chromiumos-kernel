@@ -16,6 +16,24 @@
       "message": "hi Drew and Stéphane, might need your help to review the CL that could address the boot time issue that ODM verified in b/250807253#comment79.\n\nThanks",
       "revId": "2f0d439dc9d651fd142ce339ccc7ea63f516e607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e670620d_d8032829",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-10-31T16:00:39Z",
+      "side": 1,
+      "message": "I don\u0027t see problems with the patch at initial look, but I\u0027m waiting for comment in the upstream review before we bring this into ChromeOS kernel.",
+      "parentUuid": "84c6ba1b_4b948b7b",
+      "revId": "2f0d439dc9d651fd142ce339ccc7ea63f516e607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
