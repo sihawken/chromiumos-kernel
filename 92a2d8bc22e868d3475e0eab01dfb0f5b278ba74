@@ -22,6 +22,30 @@
       },
       "revId": "92a2d8bc22e868d3475e0eab01dfb0f5b278ba74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "371e8d01_f73e19ee",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-10-31T04:22:26Z",
+      "side": 0,
+      "message": "The btintel_bootloader_setup function is called as part of btusb_probe(). It should be completed before bluetoothd can operate. This is also consistent with the logs that I observed in the /var/log/messages.",
+      "parentUuid": "5b69b58d_5a5f7b9c",
+      "range": {
+        "startLine": 2145,
+        "startChar": 0,
+        "endLine": 2152,
+        "endChar": 2
+      },
+      "revId": "92a2d8bc22e868d3475e0eab01dfb0f5b278ba74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
