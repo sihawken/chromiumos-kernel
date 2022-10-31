@@ -46,6 +46,30 @@
       },
       "revId": "92a2d8bc22e868d3475e0eab01dfb0f5b278ba74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47546477_848936d1",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2022-10-31T04:28:35Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "371e8d01_f73e19ee",
+      "range": {
+        "startLine": 2145,
+        "startChar": 0,
+        "endLine": 2152,
+        "endChar": 2
+      },
+      "revId": "92a2d8bc22e868d3475e0eab01dfb0f5b278ba74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
