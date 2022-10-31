@@ -55,6 +55,7 @@
 #define ARM64_WORKAROUND_CAVIUM_TX2_219_TVM	45
 #define ARM64_WORKAROUND_CAVIUM_TX2_219_PRFM	46
 #define ARM64_WORKAROUND_1542419		47
+<<<<<<< HEAD   (7ede32 CHROMIUM: Merge 'v5.4.220' into chromeos-5.4)
 #define ARM64_WORKAROUND_SPECULATIVE_AT_NVHE	48
 #define ARM64_HAS_E0PD				49
 #define ARM64_HAS_RNG				50
@@ -64,7 +65,15 @@
 #define ARM64_HAS_32BIT_EL1			54
 #define ARM64_HW_AF				55
 #define ARM64_SPECTRE_BHB			56
+=======
+#define ARM64_SPECTRE_BHB			48
+#define ARM64_WORKAROUND_1742098		49
+>>>>>>> BRANCH (b70bfe Linux 5.4.221)
 
+<<<<<<< HEAD   (7ede32 CHROMIUM: Merge 'v5.4.220' into chromeos-5.4)
 #define ARM64_NCAPS				57
+=======
+#define ARM64_NCAPS				50
+>>>>>>> BRANCH (b70bfe Linux 5.4.221)
 
 #endif /* __ASM_CPUCAPS_H */
