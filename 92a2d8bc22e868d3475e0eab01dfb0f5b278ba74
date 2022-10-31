@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b69b58d_5a5f7b9c",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2022-10-31T04:04:33Z",
+      "side": 0,
+      "message": "Assuming BQR is disabled by default in the controller, these 3 patches look good overall. \n\nOne minor concern is that if we don\u0027t clear HCI_QUALITY_REPORT here, is there a possibility that this function is called after BQR has been enabled. If so, there\u0027ll be a period of time that this flag is set with BQR disabled until the user space daemon recognizes it. \nI was wondering if there\u0027s a UPSTREAM fix addressing this? or can we make sure user space will get notified for this corner case?",
+      "range": {
+        "startLine": 2145,
+        "startChar": 0,
+        "endLine": 2152,
+        "endChar": 2
+      },
+      "revId": "92a2d8bc22e868d3475e0eab01dfb0f5b278ba74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
