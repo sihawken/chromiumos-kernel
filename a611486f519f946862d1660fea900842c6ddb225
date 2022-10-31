@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db36c808_9a58cae4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-10-31T13:38:44Z",
+      "side": 1,
+      "message": "Hi Stephen and Prashant,\nWould you have time to take a look at this series? I would like to send it out as the v6 of the Type-C switch series.\n\nMain diffs are:\n- Use data-lanes instead of endpoints to describe the hardware connection.\n- Drop the helper function that iterates over Type-C endpoints.\n- Use the existence of `mode-switch` property instead of Type-C endpoints to skip registering panels.\n\nBy the way, Rob mentioned that one should introduce a helper function if two functions are the same/similar. Do you think I should add a helper for this?\nIf so:\n- Are there any recommendations on naming and where to put the code?\n- Can I hard-code the `data-lanes` parsing logic in the helper, even though this might be specific to it6505/anx7625?\n\nPlease also let me know if you won\u0027t have time to review this series.",
+      "revId": "a611486f519f946862d1660fea900842c6ddb225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
