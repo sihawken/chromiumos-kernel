@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "957740b6_6c70623a",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-10-31T11:47:44Z",
+      "side": 1,
+      "message": "Where is this defined?",
+      "range": {
+        "startLine": 97,
+        "startChar": 8,
+        "endLine": 97,
+        "endChar": 30
+      },
+      "revId": "8adeb1cb8964d6c1e60e6cde9702bad61fe40b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74057809_cd989bf0",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-10-31T11:47:44Z",
+      "side": 1,
+      "message": "You might want a helper.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 35
+      },
+      "revId": "8adeb1cb8964d6c1e60e6cde9702bad61fe40b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff0bbb50_fcbe1ec1",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-10-31T11:47:44Z",
+      "side": 1,
+      "message": "WARN if event_id \u003e 0x3ff",
+      "revId": "8adeb1cb8964d6c1e60e6cde9702bad61fe40b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d1bd7d5_27824173",
+        "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-10-31T11:47:44Z",
+      "side": 1,
+      "message": "No need to zero fileds, after \u003d {}\u0027",
+      "revId": "8adeb1cb8964d6c1e60e6cde9702bad61fe40b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ceb775_ca16eb30",
+        "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-10-31T11:47:44Z",
+      "side": 1,
+      "message": "WARN_ON()",
+      "range": {
+        "startLine": 442,
+        "startChar": 2,
+        "endLine": 442,
+        "endChar": 27
+      },
+      "revId": "8adeb1cb8964d6c1e60e6cde9702bad61fe40b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95071858_008598f8",
+        "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-10-31T11:47:44Z",
+      "side": 1,
+      "message": "inst.arg_a \u003d mask !\u003d CMDQ_NO_MASK",
+      "revId": "8adeb1cb8964d6c1e60e6cde9702bad61fe40b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
