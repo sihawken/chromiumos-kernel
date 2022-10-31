@@ -992,9 +992,10 @@
 			interrupts = <GIC_SPI 359 IRQ_TYPE_LEVEL_HIGH 0>;
 			interrupt-names = "wdt";
 			clocks = <&topckgen CLK_TOP_AUDIODSP>,
-				 <&topckgen CLK_TOP_ADSP_BUS>;
-			clock-names = "audiodsp",
-				      "adsp_bus";
+				 <&topckgen CLK_TOP_ADSP_BUS>,
+				 <&topckgen CLK_TOP_MAINPLL_D2_D2>,
+				 <&clk26m>;
+			clock-names = "audiodsp", "adsp_bus", "mainpll_d2_d2", "clk26m";
 			assigned-clocks = <&topckgen CLK_TOP_AUDIODSP>;
 			assigned-clock-parents = <&apmixedsys CLK_APMIXED_ADSPPLL>;
 			power-domains = <&spm MT8186_POWER_DOMAIN_ADSP_TOP>;
