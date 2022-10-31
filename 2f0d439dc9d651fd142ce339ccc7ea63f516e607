@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84c6ba1b_4b948b7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528512
+      },
+      "writtenOn": "2022-10-31T02:31:24Z",
+      "side": 1,
+      "message": "hi Drew and Stéphane, might need your help to review the CL that could address the boot time issue that ODM verified in b/250807253#comment79.\n\nThanks",
+      "revId": "2f0d439dc9d651fd142ce339ccc7ea63f516e607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
