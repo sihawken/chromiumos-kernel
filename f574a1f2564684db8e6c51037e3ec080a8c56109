@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6cbf3c81_c334080a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-11-01T18:45:03Z",
+      "side": 1,
+      "message": "Please explain why this is being reverted.",
+      "revId": "f574a1f2564684db8e6c51037e3ec080a8c56109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fefac8ab_68e42ca0",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
