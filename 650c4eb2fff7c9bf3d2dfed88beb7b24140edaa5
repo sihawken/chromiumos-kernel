@@ -16,6 +16,23 @@
       "message": "I don\u0027t know this code, so will let others review.",
       "revId": "650c4eb2fff7c9bf3d2dfed88beb7b24140edaa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faa26669_c5834167",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518132
+      },
+      "writtenOn": "2022-11-01T20:59:32Z",
+      "side": 1,
+      "message": "Friendly ping.",
+      "revId": "650c4eb2fff7c9bf3d2dfed88beb7b24140edaa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
