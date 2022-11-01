@@ -909,6 +909,19 @@ void vb2ops_vdec_stop_streaming(struct vb2_queue *q)
 
 }
 
+static int vb2_ops_vdec_reqbufs(struct file *file, void *priv,
+				struct v4l2_requestbuffers *rb)
+{
+	if (rb->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE ||
+		rb->type == V4L2_BUF_TYPE_VIDEO_CAPTURE)
+		pr_err("capture buffer, buf_type:0x%x memory type:%d flags: 0x%x\n",
+			rb->type, rb->memory, rb->flags);
+	else
+		pr_err("output buffer, buf_type:0x%x memory type:%d flags:0x%x\n",
+			rb->type, rb->memory, rb->flags);
+
+	return v4l2_m2m_ioctl_reqbufs(file, priv, rb);
+}
 static void m2mops_vdec_device_run(void *priv)
 {
 	struct mtk_vcodec_ctx *ctx = priv;
@@ -952,7 +965,7 @@ const struct v4l2_m2m_ops mtk_vdec_m2m_ops = {
 const struct v4l2_ioctl_ops mtk_vdec_ioctl_ops = {
 	.vidioc_streamon	= v4l2_m2m_ioctl_streamon,
 	.vidioc_streamoff	= v4l2_m2m_ioctl_streamoff,
-	.vidioc_reqbufs		= v4l2_m2m_ioctl_reqbufs,
+	.vidioc_reqbufs		= vb2_ops_vdec_reqbufs,
 	.vidioc_querybuf	= v4l2_m2m_ioctl_querybuf,
 	.vidioc_expbuf		= v4l2_m2m_ioctl_expbuf,
 

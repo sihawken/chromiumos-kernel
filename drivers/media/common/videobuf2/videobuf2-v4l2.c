@@ -356,6 +356,9 @@ static void set_buffer_cache_hints(struct vb2_queue *q,
 				   struct vb2_buffer *vb,
 				   struct v4l2_buffer *b)
 {
+	pr_err("used to debug: flags: buffer type:%d memory type:%d flags:0x%x allow_hints:%d\n",
+		b->type, b->memory, b->flags, q->allow_cache_hints);
+
 	if (!vb2_queue_allows_cache_hints(q)) {
 		/*
 		 * Clear buffer cache flags if queue does not support user
@@ -366,6 +369,8 @@ static void set_buffer_cache_hints(struct vb2_queue *q,
 		b->flags &= ~V4L2_BUF_FLAG_NO_CACHE_CLEAN;
 		return;
 	}
+
+	pr_err("used to debug: not allow cache hints\n");
 
 	if (b->flags & V4L2_BUF_FLAG_NO_CACHE_INVALIDATE)
 		vb->skip_cache_sync_on_finish = 1;
