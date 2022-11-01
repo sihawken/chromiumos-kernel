@@ -722,15 +722,20 @@ static int ath11k_pci_ext_grp_napi_poll(struct napi_struct *napi, int budget)
 						napi);
 	struct ath11k_base *ab = irq_grp->ab;
 	int work_done;
+	printk("NAPI POLL: %lld", ktime_get());
+	printk("PCI BUDGET: %d", budget);
 
 	work_done = ath11k_dp_service_srng(ab, irq_grp, budget);
+	printk("PCI WORK DONE: %d", work_done);
 	if (work_done < budget) {
 		napi_complete_done(napi, work_done);
 		ath11k_pci_ext_grp_enable(irq_grp);
 	}
 
-	if (work_done > budget)
+	if (work_done > budget){
 		work_done = budget;
+		printk("PCI Time Squeeze");
+	}
 
 	return work_done;
 }
@@ -750,6 +755,7 @@ static irqreturn_t ath11k_pci_ext_interrupt_handler(int irq, void *arg)
 
 	ath11k_pci_ext_grp_disable(irq_grp);
 
+	printk("NAPI SCHEDULE CALl: %lld", ktime_get());
 	napi_schedule(&irq_grp->napi);
 
 	return IRQ_HANDLED;
@@ -774,6 +780,8 @@ static int ath11k_pci_ext_irq_config(struct ath11k_base *ab)
 		irq_grp->ab = ab;
 		irq_grp->grp_id = i;
 		init_dummy_netdev(&irq_grp->napi_ndev);
+		printk("NAPI_POLL_WEIGHT %d", NAPI_POLL_WEIGHT);
+		printk("NAPI ADD: %lld", ktime_get());
 		netif_napi_add(&irq_grp->napi_ndev, &irq_grp->napi,
 			       ath11k_pci_ext_grp_napi_poll, NAPI_POLL_WEIGHT);
 
