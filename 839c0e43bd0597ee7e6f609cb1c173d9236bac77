@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b36d9d_9838e0cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-11-01T18:52:51Z",
+      "side": 1,
+      "message": "It seems like the intent was to keep this workaround enabled internally anyway, so it shouldn\u0027t have been pulled in to begin with.\n\nRather than using revert to achieve this, should we have a separate `CHROMIUM` CL to re-introduce the workaround?",
+      "range": {
+        "startLine": 24,
+        "startChar": 68,
+        "endLine": 26,
+        "endChar": 34
+      },
+      "revId": "839c0e43bd0597ee7e6f609cb1c173d9236bac77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
