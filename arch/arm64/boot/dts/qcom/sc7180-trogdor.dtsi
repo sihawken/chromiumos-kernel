@@ -61,6 +61,14 @@
 
 		mpss_mem: memory@86000000 {
 			reg = <0x0 0x86000000 0x0 0x2000000>;
+<<<<<<< HEAD   (1e5216 Merge "CHROMIUM: Merge 'v5.10.151' into chromeos-5.10" into )
+=======
+			no-map;
+		};
+
+		camera_mem: memory@8ec00000 {
+			reg = <0x0 0x8ec00000 0x0 0x500000>;
+>>>>>>> BRANCH (7d51b4 Linux 5.10.152)
 			no-map;
 		};
 

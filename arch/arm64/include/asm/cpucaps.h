@@ -67,8 +67,13 @@
 #define ARM64_MTE				57
 #define ARM64_WORKAROUND_1508412		58
 #define ARM64_SPECTRE_BHB			59
+<<<<<<< HEAD   (1e5216 Merge "CHROMIUM: Merge 'v5.10.151' into chromeos-5.10" into )
 #define ARM64_HW_AF				60
 #define ARM64_WORKAROUND_2457168		61
+=======
+#define ARM64_WORKAROUND_2457168		60
+#define ARM64_WORKAROUND_1742098		61
+>>>>>>> BRANCH (7d51b4 Linux 5.10.152)
 
 #define ARM64_NCAPS				62
 
