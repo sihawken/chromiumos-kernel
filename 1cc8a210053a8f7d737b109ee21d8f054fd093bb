@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8397437f_4bd9ba21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560477
+      },
+      "writtenOn": "2022-11-02T03:56:40Z",
+      "side": 1,
+      "message": "Validation is done on 5 upstream patches. +1 from validation side.",
+      "revId": "1cc8a210053a8f7d737b109ee21d8f054fd093bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
