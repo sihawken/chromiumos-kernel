@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11cf56de_7f6be619",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1470152
+      },
+      "writtenOn": "2022-11-02T06:39:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a63ce68_127c47d9",
+      "range": {
+        "startLine": 12,
+        "startChar": 15,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "5609c69fd02b6aec2467c4ade3196122b7d5aeab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "257cf8d8_eed8a593",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-01T09:42:09Z",
       "side": 1,
       "message": "track in b:213000788 for dts change",
+      "range": {
+        "startLine": 16,
+        "startChar": 16,
+        "endLine": 16,
+        "endChar": 25
+      },
+      "revId": "5609c69fd02b6aec2467c4ade3196122b7d5aeab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cc20f20_e9241bc9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1470152
+      },
+      "writtenOn": "2022-11-02T06:39:24Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi,\nI have no permission to access 213000788. Should I change the id to 213000788?\nThank you.",
+      "parentUuid": "257cf8d8_eed8a593",
       "range": {
         "startLine": 16,
         "startChar": 16,
