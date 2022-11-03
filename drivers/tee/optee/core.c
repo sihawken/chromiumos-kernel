@@ -7,7 +7,9 @@
 
 #include <linux/arm-smccc.h>
 #include <linux/crash_dump.h>
+#include <linux/elf.h>
 #include <linux/errno.h>
+#include <linux/firmware.h>
 #include <linux/io.h>
 #include <linux/module.h>
 #include <linux/of.h>
@@ -627,6 +629,133 @@ static void optee_shutdown(struct platform_device *pdev)
 	optee_disable_shm_cache(platform_get_drvdata(pdev));
 }
 
+#ifdef CONFIG_OPTEE_LOAD_ELF
+
+#define OPTEE_FW_ELF "optee/tee.elf"
+
+static int optee_load_fw(struct platform_device *pdev,
+		optee_invoke_fn *invoke_fn)
+{
+	const struct firmware *fw = NULL;
+	struct optee_image_info *image_info;
+	Elf64_Ehdr *elf_hdr;
+	struct arm_smccc_res res;
+	phys_addr_t data_pa;
+	u8 *data_buf = NULL;
+	u8 *image_buf;
+	const u8 *phdr_start;
+	u64 image_size = 0;
+	u64 data_size;
+	u64 image_offset = 0;
+	u32 image_info_size;
+	u32 data_pa_high, data_pa_low;
+	u32 data_size_high, data_size_low;
+	int rc;
+	int num_segments = 0;
+
+	rc = request_firmware(&fw, OPTEE_FW_ELF, &pdev->dev);
+	if (rc)
+		goto fw_err;
+
+	if (fw->size < sizeof(Elf64_Ehdr)) {
+		rc = -EINVAL;
+		goto fw_err;
+	}
+	if (fw->data[EI_CLASS] != ELFCLASS64) {
+		rc = -EINVAL;
+		goto fw_err;
+	}
+	elf_hdr = (Elf64_Ehdr *)fw->data;
+	if (elf_hdr->e_phentsize < sizeof(Elf64_Phdr)) {
+		rc = -EINVAL;
+		goto fw_err;
+	}
+	if (elf_hdr->e_phoff + (elf_hdr->e_phentsize * elf_hdr->e_phnum) >
+			fw->size) {
+		rc = -EINVAL;
+		goto fw_err;
+	}
+
+	phdr_start = fw->data + elf_hdr->e_phoff;
+	for (int i = 0; i < elf_hdr->e_phnum; ++i) {
+		Elf64_Phdr *prog_hdr = (Elf64_Phdr *)&phdr_start[i * elf_hdr->e_phentsize];
+
+		if (prog_hdr->p_type != PT_LOAD)
+			continue;
+		num_segments++;
+		image_size += prog_hdr->p_filesz;
+	}
+
+	image_info_size = sizeof(struct optee_image_info) +
+		  num_segments * sizeof(struct optee_segment);
+	data_size = image_info_size + image_size;
+	/*
+	 * This uses the GFP_DMA flag to ensure we are allocated memory in the 32-bit
+	 * space since TF-A cannot map memory beyond the 32-bit boundary.
+	 */
+	data_buf = kmalloc(data_size, GFP_KERNEL | GFP_DMA);
+	if (!data_buf) {
+		rc = -ENOMEM;
+		goto fw_err;
+	}
+	image_info = (struct optee_image_info *)data_buf;
+	image_buf = data_buf + image_info_size;
+	image_info->magic = MAGIC_OPTEE_SMC_IMAGE;
+	image_info->version = 0;
+	image_info->arch = 0; /* 64-bit */
+	image_info->image_info_size = image_info_size;
+	image_info->entry_point = elf_hdr->e_entry;
+	for (int i = 0; i < elf_hdr->e_phnum; ++i) {
+		Elf64_Phdr *prog_hdr = (Elf64_Phdr *)&phdr_start[i * elf_hdr->e_phentsize];
+		struct optee_segment *segment;
+
+		if (prog_hdr->p_type != PT_LOAD)
+			continue;
+		segment = &image_info->segments[image_info->num_segments];
+		segment->segment_pa = prog_hdr->p_paddr;
+		segment->segment_data_size = prog_hdr->p_filesz;
+		segment->segment_mem_size = prog_hdr->p_memsz;
+		image_info->num_segments++;
+		if (prog_hdr->p_offset + prog_hdr->p_filesz > fw->size) {
+			rc = -EINVAL;
+			goto fw_err;
+		}
+		memcpy(image_buf + image_offset, fw->data + prog_hdr->p_offset,
+				prog_hdr->p_filesz);
+		image_offset += prog_hdr->p_filesz;
+	}
+
+	data_pa = virt_to_phys(data_buf);
+	reg_pair_from_64(&data_pa_high, &data_pa_low, data_pa);
+	reg_pair_from_64(&data_size_high, &data_size_low, data_size);
+	goto fw_load;
+
+fw_err:
+	pr_warn("elf file parsing failed\n");
+	data_pa_high = data_pa_low = data_size_high = data_size_low = 0;
+
+fw_load:
+	/*
+	 * Always invoke the SMC even if loading the ELF fails to indicate to EL3
+	 * that we have passed the point where it should allow invoking this SMC.
+	 */
+	invoke_fn(OPTEE_SMC_CALL_LOAD_ELF, data_size_high, data_size_low,
+			data_pa_high, data_pa_low, 0, 0, 0, &res);
+	if (!rc)
+		rc = res.a0;
+	if (fw)
+		release_firmware(fw);
+	kfree(data_buf);
+
+	return rc;
+}
+#else
+static inline int optee_load_fw(struct platform_device *__unused,
+		optee_invoke_fn *__unused) {
+	return 0;
+}
+#endif
+
 static int optee_probe(struct platform_device *pdev)
 {
 	optee_invoke_fn *invoke_fn;
@@ -651,6 +780,12 @@ static int optee_probe(struct platform_device *pdev)
 	invoke_fn = get_invoke_func(&pdev->dev);
 	if (IS_ERR(invoke_fn))
 		return PTR_ERR(invoke_fn);
+
+	rc = optee_load_fw(pdev, invoke_fn);
+	if (rc) {
+		pr_warn("elf loading failed\n");
+		return rc;
+	}
 
 	if (!optee_msg_api_uid_is_optee_api(invoke_fn)) {
 		pr_warn("api uid mismatch\n");

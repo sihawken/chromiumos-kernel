@@ -105,6 +105,55 @@ struct optee_smc_call_get_os_revision_result {
 };
 
 /*
+ * Load Trusted OS from optee/tee.elf in the Linux firmware.
+ *
+ * WARNING: Use this cautiously as it could lead to insecure loading of the
+ * Trusted OS.
+ * This SMC instructs EL3 to load a binary and excute it as the Trusted OS.
+ *
+ * Call register usage:
+ * a0 SMC Function ID, OPTEE_SMC_CALL_LOAD_ELF
+ * a1 Upper 32bit of a 64bit size for the payload
+ * a2 Lower 32bit of a 64bit size for the payload
+ * a3 Upper 32bit of the physical address for the payload
+ * a4 Lower 32bit of the physical address for the payload
+ *
+ * The payload consists of a optee_image_info struct that contains
+ * optee_segment structs in a flex array, immediately following that in memory
+ * is the data referenced by the optee_segment structs.
+ * Example:
+ *
+ * struct optee_image_info (with n segments specified)
+ * segment 0 data
+ * segment 1 data
+ * ...
+ * segment n-1 data
+ *
+ * Returns result in a0, 0 on success and an error code otherwise.
+ */
+#define OPTEE_SMC_FUNCID_LOAD_ELF OPTEE_MSG_FUNCID_LOAD_ELF
+#define OPTEE_SMC_CALL_LOAD_ELF \
+	OPTEE_SMC_FAST_CALL_VAL(OPTEE_SMC_FUNCID_LOAD_ELF)
+
+ #define MAGIC_OPTEE_SMC_IMAGE 0x4F505445 /* OPTE */
+
+struct optee_segment {
+	u64 segment_pa;
+	u64 segment_data_size;
+	u64 segment_mem_size;
+};
+
+struct optee_image_info {
+	u32 magic;
+	u8 version;
+	u8 arch;
+	u16 num_segments;
+	u64 image_info_size;
+	u64 entry_point;
+	struct optee_segment segments[];
+};
+
+/*
  * Call with struct optee_msg_arg as argument
  *
  * Call register usage:

@@ -15,3 +15,13 @@ config OPTEE_SHM_NUM_PRIV_PAGES
 	help
 	  This sets the number of private shared memory pages to be
 	  used by OP-TEE TEE driver.
+
+config OPTEE_LOAD_ELF
+	bool "Load Op-Tee ELF image as firmware"
+	default n
+	depends on OPTEE
+	help
+	  This loads the BL32 ELF image for OP-TEE as firmware at boot time.
+	  This relies on the firmware being loadable from the filesystem so the
+	  module should be loaded after filesystem access is present since it
+	  does not return -EPROBE_DEFER if the firmware is inaccessible.
