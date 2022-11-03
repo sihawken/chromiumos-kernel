@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b71faf2c_577eb371",
+        "filename": "drivers/media/v4l2-core/v4l2-mem2mem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-11-03T18:43:56Z",
+      "side": 1,
+      "message": "Upstream calls vb2_prepare_buf() first before calling v4l2_m2m_adjust_mem_offset() (similar to the incoming code from the merge)",
+      "revId": "eb6198b3049cc3d5968e3ee2c0e2af6e6d38b91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
