@@ -131,6 +131,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c0dd37d_ded4b7f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-11-03T16:57:15Z",
+      "side": 1,
+      "message": "YouTube plays videos without crashing on Skyrim with this patch applied, so I think it looks good. Let me know if there\u0027s anything else you\u0027d like me to try.",
+      "parentUuid": "36e0343f_dc4b05e9",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 4
+      },
+      "revId": "f574a1f2564684db8e6c51037e3ec080a8c56109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "375a7a2e_fdd8f679",
