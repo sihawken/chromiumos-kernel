@@ -45,9 +45,15 @@
 #define ARM64_SSBD				25
 #define ARM64_MISMATCHED_CACHE_TYPE		26
 #define ARM64_SSBS				27
+<<<<<<< HEAD   (7cbf2f CHROMIUM: Merge 'v4.14.297' into chromeos-4.14)
 #define ARM64_HW_AF				28
 #define ARM64_WORKAROUND_1188873		29
 #define ARM64_SPECTRE_BHB			30
+=======
+#define ARM64_WORKAROUND_1188873		28
+#define ARM64_SPECTRE_BHB			29
+#define ARM64_WORKAROUND_1742098		30
+>>>>>>> BRANCH (a901bb Linux 4.14.298)
 
 #define ARM64_NCAPS				31
 
