@@ -105,6 +105,24 @@
       "parentUuid": "5db6be49_dece3d98",
       "revId": "839c0e43bd0597ee7e6f609cb1c173d9236bac77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87beaec9_b5b204ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1467080
+      },
+      "writtenOn": "2022-11-03T17:50:27Z",
+      "side": 1,
+      "message": "I\u0027m drafting a tracking bug now, but if I understand correctly, the immediate upstream solution would be to convince upstream to accept CrOS-specific workaround that used to exist but was removed in upstream.  Should that be the path forward or is the correct answer a more involved fix?",
+      "parentUuid": "be8cafc7_c6414c0d",
+      "revId": "839c0e43bd0597ee7e6f609cb1c173d9236bac77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
