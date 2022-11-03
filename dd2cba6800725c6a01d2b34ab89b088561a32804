@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea984ade_e9d35965",
+        "filename": "drivers/spi/spi-mtk-nor.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2022-11-03T06:31:16Z",
+      "side": 1,
+      "message": "Maybe we can use !(sp-\u003ewbuf_en ^ on) ?\n\nor \n\nif (sp-\u003ewbuf_en ^ on) {\n    ....\n}\n\nreturn ret;",
+      "range": {
+        "startLine": 451,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 50
+      },
+      "revId": "dd2cba6800725c6a01d2b34ab89b088561a32804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
