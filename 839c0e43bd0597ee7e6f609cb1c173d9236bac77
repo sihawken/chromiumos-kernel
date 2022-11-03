@@ -123,6 +123,24 @@
       "parentUuid": "be8cafc7_c6414c0d",
       "revId": "839c0e43bd0597ee7e6f609cb1c173d9236bac77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e26505de_73454c87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-11-03T18:56:01Z",
+      "side": 1,
+      "message": "I think the cros-specific workaround was removed and a more generic solution was landed. AMD ChromeOS folks should know (maybe check the history of the bug linked to the CL where this originally landed).\n\nSo the path forward should be to verify AMD\u0027s expectation that this should be fixed upstream. If they expect it to be fixed and there is a bug, then they can work on fixing it. Otherwise, we should work with AMD to figure out an upstream solution.",
+      "parentUuid": "87beaec9_b5b204ef",
+      "revId": "839c0e43bd0597ee7e6f609cb1c173d9236bac77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
