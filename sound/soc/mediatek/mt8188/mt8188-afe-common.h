@@ -125,6 +125,7 @@ struct mt8188_afe_private {
 	struct clk_lookup **lookup;
 	struct regmap *topckgen;
 	int pm_runtime_bypass_reg_ctl;
+	int pm_runtime_bypass_probe_ctl;
 	spinlock_t afe_ctrl_lock; /* Lock for afe control */
 	struct mtk_dai_memif_irq_priv irq_priv[MT8188_AFE_IRQ_NUM];
 	struct mtkaif_param mtkaif_params;

@@ -154,6 +154,7 @@ int mt8188_audsys_clk_register(struct mtk_base_afe *afe)
 
 	for (i = 0; i < ARRAY_SIZE(aud_clks); i++) {
 		const struct afe_gate *gate = &aud_clks[i];
+		dev_info(afe->dev, "%s clk[%d] %s\n",__func__,i,gate->name);
 
 		clk = clk_register_gate(afe->dev, gate->name, gate->parent_name,
 					gate->flags, afe->base_addr + gate->reg,

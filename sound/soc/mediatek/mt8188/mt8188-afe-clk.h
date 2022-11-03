@@ -110,5 +110,8 @@ int mt8188_afe_enable_main_clock(struct mtk_base_afe *afe);
 int mt8188_afe_disable_main_clock(struct mtk_base_afe *afe);
 int mt8188_afe_enable_reg_rw_clk(struct mtk_base_afe *afe);
 int mt8188_afe_disable_reg_rw_clk(struct mtk_base_afe *afe);
+int mt8188_afe_enable_reg_rw_clk_probe(struct mtk_base_afe *afe);
+int mt8188_afe_disable_reg_rw_clk_probe(struct mtk_base_afe *afe);
+
 
 #endif
