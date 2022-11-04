@@ -272,6 +272,7 @@ static int chromiumos_bprm_creds_for_exec(struct linux_binprm *bprm)
 			task_pid_nr(current));
 		kfree(cmdline);
 
+		pr_notice_ratelimited("memfd execution blocked");
 		return -EACCES;
 	}
 	return 0;
@@ -279,6 +280,7 @@ static int chromiumos_bprm_creds_for_exec(struct linux_binprm *bprm)
 
 static int chromiumos_bpf(int cmd, union bpf_attr *attr, unsigned int size)
 {
+	pr_notice_ratelimited("bpf syscall blocked");
 	return -EACCES;
 }
 
