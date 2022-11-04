@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdd7ce67_a717e94f",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-11-04T15:34:59Z",
+      "side": 1,
+      "message": "It looks like `psp_send_i2c_req()` logs most errors, but not everything. Can you log `status` here so we know we attempted to release the semaphore but failed?",
+      "revId": "734f084a97cd9032746138deef22bdcc4e821a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2825394a_fd704f6f",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-11-04T15:34:59Z",
+      "side": 1,
+      "message": "nit: are",
+      "range": {
+        "startLine": 268,
+        "startChar": 13,
+        "endLine": 268,
+        "endChar": 15
+      },
+      "revId": "734f084a97cd9032746138deef22bdcc4e821a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
