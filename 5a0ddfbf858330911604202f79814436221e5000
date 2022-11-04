@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "637909a9_f3aec982",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-11-04T05:29:18Z",
+      "side": 1,
+      "message": "This is a fixup of a CHROMIUM: tagged patch. Upstreaming should be associated and tracked with the patch introducing the problem.",
+      "revId": "5a0ddfbf858330911604202f79814436221e5000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
