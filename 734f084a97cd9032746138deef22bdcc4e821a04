@@ -39,6 +39,23 @@
       },
       "revId": "734f084a97cd9032746138deef22bdcc4e821a04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5877592_25e271b8",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2022-11-04T15:41:14Z",
+      "side": 1,
+      "message": "Nit: Can you add a note here: \"This is done to avoid starving PSP.\"",
+      "revId": "734f084a97cd9032746138deef22bdcc4e821a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
