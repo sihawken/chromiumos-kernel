@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d7dc5c1_902067d9",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4675,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-11-07T09:10:47Z",
+      "side": 1,
+      "message": "No cast needed in C.",
+      "parentUuid": "a88087c9_c05a15c4",
+      "range": {
+        "startLine": 4675,
+        "startChar": 18,
+        "endLine": 4675,
+        "endChar": 27
+      },
+      "revId": "b8b1c944609da03fac6a5289696f84bf685eb7a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67be943f_69181c84",
         "filename": "mm/vmscan.c",
         "patchSetId": 2
