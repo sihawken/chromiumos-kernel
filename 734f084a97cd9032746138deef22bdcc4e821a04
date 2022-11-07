@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be12abf2_c2d506d4",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-11-07T09:13:58Z",
+      "side": 1,
+      "message": "If I analyze correctly, only when kzalloc() fails, we are returning error without a message. Your proposal should be applied, but as this version of the patch is already merged upstream, I will keep your comment for future work.",
+      "parentUuid": "bdd7ce67_a717e94f",
+      "revId": "734f084a97cd9032746138deef22bdcc4e821a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2825394a_fd704f6f",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abd67136_49887aef",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-11-07T09:13:58Z",
+      "side": 1,
+      "message": "ACK, but as above - let\u0027s merge this as is and will fix this in upstream later on.",
+      "parentUuid": "2825394a_fd704f6f",
+      "range": {
+        "startLine": 268,
+        "startChar": 13,
+        "endLine": 268,
+        "endChar": 15
+      },
+      "revId": "734f084a97cd9032746138deef22bdcc4e821a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5877592_25e271b8",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-11-04T15:41:14Z",
       "side": 1,
       "message": "Nit: Can you add a note here: \"This is done to avoid starving PSP.\"",
+      "revId": "734f084a97cd9032746138deef22bdcc4e821a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aef9d2b7_8e3fe8fd",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-11-07T09:13:58Z",
+      "side": 1,
+      "message": "Makes sense, but as above - let\u0027s merge this as is and will fix this in upstream later on.",
+      "parentUuid": "e5877592_25e271b8",
       "revId": "734f084a97cd9032746138deef22bdcc4e821a04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
