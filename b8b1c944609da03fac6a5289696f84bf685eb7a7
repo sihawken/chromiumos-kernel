@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc29069c_b298a082",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4670,
+      "author": {
+        "id": 1516044
+      },
+      "writtenOn": "2022-11-07T08:52:07Z",
+      "side": 1,
+      "message": "should assign path \u003d \"\" by default, and not touch it again unless CONFIG_MEMCG is enabled.  That makes it clearer.",
+      "range": {
+        "startLine": 4670,
+        "startChar": 1,
+        "endLine": 4670,
+        "endChar": 12
+      },
+      "revId": "b8b1c944609da03fac6a5289696f84bf685eb7a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a88087c9_c05a15c4",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4675,
+      "author": {
+        "id": 1516044
+      },
+      "writtenOn": "2022-11-07T08:52:07Z",
+      "side": 1,
+      "message": "have you compiled this with memcg enabled?\nI think you need to cast, or the compiler will fail.\npath_buf \u003d (char *)kvmalloc(....)",
+      "range": {
+        "startLine": 4675,
+        "startChar": 18,
+        "endLine": 4675,
+        "endChar": 27
+      },
+      "revId": "b8b1c944609da03fac6a5289696f84bf685eb7a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67be943f_69181c84",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4679,
+      "author": {
+        "id": 1516044
+      },
+      "writtenOn": "2022-11-07T08:52:07Z",
+      "side": 1,
+      "message": "must set path_buf[0] \u003d 0 ... to solve the original problem.",
+      "range": {
+        "startLine": 4679,
+        "startChar": 1,
+        "endLine": 4679,
+        "endChar": 15
+      },
+      "revId": "b8b1c944609da03fac6a5289696f84bf685eb7a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e66657e6_7507860f",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4694,
+      "author": {
+        "id": 1516044
+      },
+      "writtenOn": "2022-11-07T08:52:07Z",
+      "side": 1,
+      "message": "[COMMENT REF1] better to just do `else path[0] \u003d 0`",
+      "range": {
+        "startLine": 4694,
+        "startChar": 6,
+        "endLine": 4694,
+        "endChar": 37
+      },
+      "revId": "b8b1c944609da03fac6a5289696f84bf685eb7a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba50409_925855fd",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4696,
+      "author": {
+        "id": 1516044
+      },
+      "writtenOn": "2022-11-07T08:52:07Z",
+      "side": 1,
+      "message": "When you address [COMMENT REF1] you don\u0027t need this if anymore.   The reason to do this is:  you cannot re-assign path during the loop, because path  may be re-used in a subsequent iteration. (so if you do something like path \u003d \"\", a subsequent loop iteration will try to write to the location where the \"\" constant is ... and that\u0027s read-only code, guaranteed to crash.",
+      "range": {
+        "startLine": 4696,
+        "startChar": 5,
+        "endLine": 4696,
+        "endChar": 16
+      },
+      "revId": "b8b1c944609da03fac6a5289696f84bf685eb7a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "295bf23a_14333288",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4714,
+      "author": {
+        "id": 1516044
+      },
+      "writtenOn": "2022-11-07T08:52:07Z",
+      "side": 1,
+      "message": "better to kvfree(path_buf), and not path ...  because it is clearer.",
+      "range": {
+        "startLine": 4714,
+        "startChar": 1,
+        "endLine": 4714,
+        "endChar": 13
+      },
+      "revId": "b8b1c944609da03fac6a5289696f84bf685eb7a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
