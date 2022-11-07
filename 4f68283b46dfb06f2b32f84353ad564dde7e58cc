@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "066cd6ce_73ad402e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1251287
+      },
+      "writtenOn": "2022-11-07T03:34:19Z",
+      "side": 1,
+      "message": "Dear Googlers,\n\nCan you help us review this CL and approve it according to b/240888222#comment60?\n\nThank you so much",
+      "revId": "4f68283b46dfb06f2b32f84353ad564dde7e58cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
