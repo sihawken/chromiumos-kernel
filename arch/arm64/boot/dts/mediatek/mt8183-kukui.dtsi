@@ -1095,8 +1095,7 @@
 	pinctrl-0 = <&uart1_pins_default>;
 	pinctrl-1 = <&uart1_pins_sleep>;
 	status = "okay";
-	interrupts-extended = <&sysirq GIC_SPI 92 IRQ_TYPE_LEVEL_LOW>,
-			      <&pio 121 IRQ_TYPE_EDGE_FALLING>;
+	interrupts-extended = <&sysirq GIC_SPI 92 IRQ_TYPE_LEVEL_LOW>;
 
 	bluetooth: bluetooth {
 		pinctrl-names = "default";
@@ -1106,6 +1105,8 @@
 		enable-gpios = <&pio 120 0>;
 		clocks = <&clk32k>;
 		firmware-name = "nvm_00440302_i2s.bin";
+		interrupt-parent = <&pio>;
+		interrupts = <121 IRQ_TYPE_EDGE_FALLING>;
 	};
 };
 
