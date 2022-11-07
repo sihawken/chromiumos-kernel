@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a68c26e1_f47bd6da",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4681,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-11-07T14:30:13Z",
+      "side": 1,
+      "message": "A much less complex fix would have been to unconditionally add\n     path[0] \u003d 0;\nhere. I don\u0027t think the optimization for CONFIG_MEMCG\u003dn is worth the added code complexity; it only makes it much more difficult to understand.",
+      "revId": "98f25238cbba8670f51d5e227e0c66330eaaa5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e42fac2a_99003f2f",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4716,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-11-07T14:30:13Z",
+      "side": 1,
+      "message": "Clearing local variables at the end of the function declaring them is quite pointless. Granted, that code was there before, but it is still pointless.",
+      "revId": "98f25238cbba8670f51d5e227e0c66330eaaa5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
