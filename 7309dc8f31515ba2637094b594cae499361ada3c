@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6667f381_6702a2b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-11-07T18:59:47Z",
+      "side": 1,
+      "message": "Another patch to make the \"correct white-space before {\" pick cleanly. I don\u0027t take all future patches for this board.",
+      "revId": "7309dc8f31515ba2637094b594cae499361ada3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
