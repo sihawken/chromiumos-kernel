@@ -24,6 +24,7 @@
 
 &i2c2 {
 	mediatek,default-timing-adjust;
+	i2c-scl-internal-delay-ns = <22000>;
 
 	trackpad@2c {
 		compatible = "hid-over-i2c";
