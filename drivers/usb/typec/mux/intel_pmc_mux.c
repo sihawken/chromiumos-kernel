@@ -15,6 +15,7 @@
 #include <linux/usb/typec_mux.h>
 #include <linux/usb/typec_dp.h>
 #include <linux/usb/typec_tbt.h>
+#include <linux/delay.h>
 
 #include <asm/intel_scu_ipc.h>
 
@@ -213,8 +214,9 @@ static int pmc_usb_command(struct pmc_usb_port *port, u8 *msg, u32 len)
 	 */
 	while (retry_count--) {
 		ret = pmc_usb_send_command(port->pmc->ipc, msg, len);
-		if (ret != -EBUSY)
+		if ((ret != -EBUSY) && (ret != -EIO) && (ret != -ETIMEDOUT))
 			break;
+		usleep_range(200, 250);
 	}
 
 	return ret;
