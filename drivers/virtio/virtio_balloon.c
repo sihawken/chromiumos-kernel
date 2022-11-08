@@ -280,8 +280,9 @@ static unsigned fill_balloon(struct virtio_balloon *vb, size_t num)
 	/* We can only do one array worth at a time. */
 	num = min(num, ARRAY_SIZE(vb->pfns));
 
+	order = min(__ilog2_u64(num), BALLOON_MAX_ORDER - 1);
 	while (num > 0) {
-		for (order = min(__ilog2_u64(num), BALLOON_MAX_ORDER - 1);
+		for (order = min(__ilog2_u64(num), order);
 			 order >= 0; order--) {
 			page = balloon_pages_alloc(order);
 			if (page)
@@ -398,8 +399,9 @@ static unsigned int leak_balloon_locked(struct virtio_balloon *vb,
 	num = min_t(size_t, num, vb->num_pages);
 
 	vb->num_pfns = 0;
+	order = min(__ilog2_u64(num), BALLOON_MAX_ORDER - 1);
 	while (num > 0) {
-		for (order = min(__ilog2_u64(num), BALLOON_MAX_ORDER - 1);
+		for (order = min(__ilog2_u64(num), order);
 			 order >= 0; order--) {
 			page = balloon_page_dequeue_by_order(vb_dev_info, order);
 			if (page)
