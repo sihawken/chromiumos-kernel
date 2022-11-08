@@ -38,6 +38,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f20b1690_1ea3c03e",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4681,
+      "author": {
+        "id": 1528219
+      },
+      "writtenOn": "2022-11-08T01:23:22Z",
+      "side": 1,
+      "message": "`PATH_MAX` is only 4096, so at worst we\u0027re allocating and then immediately freeing one unnecessary page when `CONFIG_MEMCG\u003dn`. I think I agree with Guenter here that the optimization is not worth complicating the code this much.\n\nAt least for my current planned usage of this code, the poll will only happen on the order of seconds.",
+      "parentUuid": "33ee0100_59ce25f2",
+      "revId": "98f25238cbba8670f51d5e227e0c66330eaaa5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b24d0054_a3cc9acb",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4697,
+      "author": {
+        "id": 1528219
+      },
+      "writtenOn": "2022-11-08T01:23:22Z",
+      "side": 1,
+      "message": "Why is this needed? Shouldn\u0027t path already be zero initialized?",
+      "range": {
+        "startLine": 4697,
+        "startChar": 0,
+        "endLine": 4697,
+        "endChar": 18
+      },
+      "revId": "98f25238cbba8670f51d5e227e0c66330eaaa5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e42fac2a_99003f2f",
         "filename": "mm/vmscan.c",
         "patchSetId": 4
