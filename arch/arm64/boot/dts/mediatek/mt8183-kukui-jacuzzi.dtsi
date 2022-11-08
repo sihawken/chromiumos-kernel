@@ -134,6 +134,7 @@
 	pinctrl-0 = <&i2c2_pins>;
 	status = "okay";
 	clock-frequency = <400000>;
+	clock-stretch-ns = <21500>;
 
 	trackpad@15 {
 		compatible = "elan,ekth3000";
