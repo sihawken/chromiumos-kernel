@@ -79,6 +79,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69efdb3f_8ed04ac2",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4697,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-11-08T01:27:32Z",
+      "side": 1,
+      "message": "No, that was the whole problem. This is the one line of code that is really necessary. Apparently kvmalloc() does not initialize the memory.",
+      "parentUuid": "b24d0054_a3cc9acb",
+      "range": {
+        "startLine": 4697,
+        "startChar": 0,
+        "endLine": 4697,
+        "endChar": 18
+      },
+      "revId": "98f25238cbba8670f51d5e227e0c66330eaaa5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e42fac2a_99003f2f",
         "filename": "mm/vmscan.c",
         "patchSetId": 4
