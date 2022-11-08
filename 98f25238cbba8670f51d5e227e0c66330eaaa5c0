@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f2f56fa_00011f2e",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4681,
+      "author": {
+        "id": 1537647
+      },
+      "writtenOn": "2022-11-08T06:20:03Z",
+      "side": 1,
+      "message": "I\u0027ve modified this CL to make it only include the fix we need for the bug and I\u0027ll create another CL for the optimization related code.",
+      "parentUuid": "f20b1690_1ea3c03e",
+      "revId": "98f25238cbba8670f51d5e227e0c66330eaaa5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b24d0054_a3cc9acb",
@@ -197,6 +215,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "082db132_590d6647",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4697,
+      "author": {
+        "id": 1537647
+      },
+      "writtenOn": "2022-11-08T06:20:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e57051a_b3151f96",
+      "range": {
+        "startLine": 4697,
+        "startChar": 0,
+        "endLine": 4697,
+        "endChar": 18
+      },
+      "revId": "98f25238cbba8670f51d5e227e0c66330eaaa5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e42fac2a_99003f2f",
@@ -210,6 +252,24 @@
       "writtenOn": "2022-11-07T14:30:13Z",
       "side": 1,
       "message": "Clearing local variables at the end of the function declaring them is quite pointless. Granted, that code was there before, but it is still pointless.",
+      "revId": "98f25238cbba8670f51d5e227e0c66330eaaa5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f69c9f_491c60a3",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4716,
+      "author": {
+        "id": 1537647
+      },
+      "writtenOn": "2022-11-08T06:20:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e42fac2a_99003f2f",
       "revId": "98f25238cbba8670f51d5e227e0c66330eaaa5c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
