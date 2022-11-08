@@ -127,6 +127,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fe0737f_9d67bea8",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4697,
+      "author": {
+        "id": 1516044
+      },
+      "writtenOn": "2022-11-08T01:33:02Z",
+      "side": 1,
+      "message": "Bryan and I discussed adding this, for the case where memcg is NULL, in case it may have been non-null in a prior iteration of the loop (which will leave information from the last interation in path).\nThis may or may not happen in reality, but I think the if/else makes the code sturdier/clearear:  a value is assigned for sure, right before use.",
+      "parentUuid": "b24d0054_a3cc9acb",
+      "range": {
+        "startLine": 4697,
+        "startChar": 0,
+        "endLine": 4697,
+        "endChar": 18
+      },
+      "revId": "98f25238cbba8670f51d5e227e0c66330eaaa5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e42fac2a_99003f2f",
         "filename": "mm/vmscan.c",
         "patchSetId": 4
