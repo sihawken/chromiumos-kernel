@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "545b1ea2_a51be249",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-11-09T20:24:46Z",
+      "side": 1,
+      "message": "As on the other patch, please add a comment to the commit message describing changes made for the backport. For example, between the `Signed-off-by`and `BUG\u003d` paragraphs, you could add something like:\n```\nBackport:\n   \u003cdescribe what was done\u003e\n   \u003cetc\u003e\n   \nBUG\u003d....\nTEST\u003d...\n```",
+      "revId": "f1b7a6a0f66c43a91731715bc6c07dbbb221d509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dbc1355_d865ebcf",
+        "filename": "drivers/gpu/drm/i915/gt/intel_ggtt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-11-09T20:24:46Z",
+      "side": 1,
+      "message": "In the FROMLIST patch, this line changed:\n```\n-\tgte +\u003d vma_res-\u003estart / I915_GTT_PAGE_SIZE;\n+\tgte +\u003d (vma_res-\u003estart - vma_res-\u003eguard) / I915_GTT_PAGE_SIZE;\n```",
+      "range": {
+        "startLine": 268,
+        "startChar": 1,
+        "endLine": 268,
+        "endChar": 45
+      },
+      "revId": "f1b7a6a0f66c43a91731715bc6c07dbbb221d509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "758f0671_33389f72",
+        "filename": "drivers/gpu/drm/i915/gt/intel_ggtt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-11-09T20:24:46Z",
+      "side": 1,
+      "message": "Same comment as above",
+      "range": {
+        "startLine": 323,
+        "startChar": 1,
+        "endLine": 323,
+        "endChar": 45
+      },
+      "revId": "f1b7a6a0f66c43a91731715bc6c07dbbb221d509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
