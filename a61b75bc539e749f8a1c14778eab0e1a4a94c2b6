@@ -34,6 +34,24 @@
       "parentUuid": "8d3d2087_1767fdfe",
       "revId": "a61b75bc539e749f8a1c14778eab0e1a4a94c2b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe486c6_1543db8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1328396
+      },
+      "writtenOn": "2022-11-09T19:38:03Z",
+      "side": 1,
+      "message": "Can we run IGT KMS tests?",
+      "parentUuid": "a99121dd_e24bccd7",
+      "revId": "a61b75bc539e749f8a1c14778eab0e1a4a94c2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
