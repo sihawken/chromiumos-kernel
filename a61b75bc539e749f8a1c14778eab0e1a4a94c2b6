@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d3d2087_1767fdfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516803
+      },
+      "writtenOn": "2022-11-09T05:57:24Z",
+      "side": 1,
+      "message": "Does the issue observed on Zork happen on Skyrim also without this patch?\nI think the atomictest might fail with this workaround.",
+      "revId": "a61b75bc539e749f8a1c14778eab0e1a4a94c2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
