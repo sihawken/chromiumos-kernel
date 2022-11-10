@@ -1956,7 +1956,12 @@ ssize_t mei_cl_write(struct mei_cl *cl, struct mei_cl_cb *cb)
 	blocking = cb->blocking;
 	data = buf->data;
 
-	rets = pm_runtime_get(dev->dev);
+/*	rets = pm_runtime_get(dev->dev);
+*/
+	mutex_unlock(&dev->device_lock);
+	rets = pm_runtime_get_sync(dev->dev);
+	mutex_lock(&dev->device_lock);
+	cl_dbg(dev, cl, "pm_runtime_get rets: %zd\n", rets);
 	if (rets < 0 && rets != -EINPROGRESS) {
 		pm_runtime_put_noidle(dev->dev);
 		cl_err(dev, cl, "rpm: get failed %zd\n", rets);
