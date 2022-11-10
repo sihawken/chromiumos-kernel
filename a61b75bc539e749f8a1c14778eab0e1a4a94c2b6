@@ -52,6 +52,24 @@
       "parentUuid": "a99121dd_e24bccd7",
       "revId": "a61b75bc539e749f8a1c14778eab0e1a4a94c2b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85533e13_726ea7ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-11-10T19:32:29Z",
+      "side": 1,
+      "message": "There are directions here for how to do it:\n\nhttps://chromium.googlesource.com/chromiumos/docs/+/HEAD/testing/igt.md#how-to-run-an-igt-tast\n\nHowever, tast says these tests don\u0027t exist:\n\n```\n(cr) ((7bd5943...)) timvp@timvp-p620-9115096 ~/chromiumos/src/scripts $ tast run -var\u003dservo\u003dlocalhost:9998 172.16.243.112 graphics.IGT.kms_*\n2022-11-10T19:26:35.259928Z Command line: tast run -var\u003dservo\u003dlocalhost:9998 172.16.243.112 graphics.IGT.kms_*\n2022-11-10T19:26:35.259979Z Writing results to /tmp/tast/results/20221110-122635\n2022-11-10T19:26:35.260378Z Starting ephemeral devserver at http://127.0.0.1:37523 for remote tests\n2022-11-10T19:26:35.260893Z Connecting to 172.16.243.112\n2022-11-10T19:26:35.355209Z Building remote_test_runner, cros\n2022-11-10T19:26:35.929053Z Built in 574ms\n2022-11-10T19:26:35.937029Z Building local_test_runner, cros\n2022-11-10T19:26:36.854965Z Built in 918ms\n2022-11-10T19:26:36.855027Z Pushing executables to target\n2022-11-10T19:26:37.003007Z Pushed executables in 148ms (sent 0 B)\n2022-11-10T19:26:37.003114Z Sending ListEntities Request to test runner (hops\u003d1)\n2022-11-10T19:26:37.819066Z Got ListEntities Response from local test runner\n2022-11-10T19:26:38.715991Z Connecting to 172.16.243.112\n2022-11-10T19:26:38.982171Z Unknown CPU information: failed to find SOC: unknown AMD model: 160\n2022-11-10T19:26:38.988532Z Unknown /hardware-properties/is-lid-convertible: cros_config failed (stderr: \"\"): exit status 1\n2022-11-10T19:26:39.072178Z Warning: failed to stream /var/log/recover_duts/recover_duts.log from DUT to /tmp/tast/results/20221110-122635/streamed/var/log/recover_duts/recover_duts.log: failed to receive streaming data from file /var/log/recover_duts/recover_duts.log: rpc error: code \u003d Unknown desc \u003d file /var/log/recover_duts/recover_duts.log does not exist on the DUT: stat /var/log/recover_duts/recover_duts.log: no such file or directory: failed to read file at the beginning\n2022-11-10T19:26:39.072242Z Fail /var/log/recover_duts/recover_duts.log does not exist; will not retry streaming\n2022-11-10T19:26:39.304829Z Unknown /detachable-base/usbpath: cros_config failed (stderr: \"\"): exit status 1\n2022-11-10T19:26:39.474173Z Unknown /power/use-modemmanager-for-dynamic-sar: cros_config failed (stderr: \"\"): exit status 1\n2022-11-10T19:26:39.477205Z bluetooth controller not found\n2022-11-10T19:26:39.566601Z Unknown /hps: cros_config failed (stderr: \"\"): exit status 1\n2022-11-10T19:26:39.754569Z Primary DUT version: skyrimR109-15233.0.0 (Test Build - root)\n2022-11-10T19:26:39.992995Z Sending ListEntities Request to test runner (hops\u003d1)\n2022-11-10T19:26:41.891713Z Got ListEntities Response from local test runner\n2022-11-10T19:26:41.893136Z Sending ListEntities Request to test runner (hops\u003d0)\n2022-11-10T19:26:41.976512Z Got ListEntities Response from local test runner\n2022-11-10T19:26:41.978283Z Failed to run tests: failed to run tests: no tests matched by pattern(s) graphics.IGT.kms_*, please try tast list to find tests with similar pattern\n```\n\nI get the same result on a Dewatt device also. I am able to run tests like `video.ChromeStackDecoder.h264_resolution_*` with this command, so it\u0027s just the test name itself that appears wrong.\n\nAny ideas?",
+      "parentUuid": "4fe486c6_1543db8c",
+      "revId": "a61b75bc539e749f8a1c14778eab0e1a4a94c2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
