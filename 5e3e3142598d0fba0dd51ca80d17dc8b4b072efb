@@ -33,6 +33,24 @@
       "message": "We can land the patch first.",
       "revId": "5e3e3142598d0fba0dd51ca80d17dc8b4b072efb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b41e1e0f_6e0582ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-11-11T08:07:20Z",
+      "side": 1,
+      "message": "Yeah, the CQ-Depnd should not be the requisite.",
+      "parentUuid": "feac0b89_9e369d16",
+      "revId": "5e3e3142598d0fba0dd51ca80d17dc8b4b072efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
