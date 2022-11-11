@@ -16,6 +16,23 @@
       "message": "Base on issue 245638157 comment 120\nCompal could verify test item2 Pass.\nitem1 and 3 need Google internal review.\nThanks",
       "revId": "fcbe040f3f66f08ed8d6f0621eb2862ff3715299",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd2e83ad_54f26bce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-11-11T20:18:53Z",
+      "side": 1,
+      "message": "As dicussed with Randy, and Tom Hsu in the internal meeting yeterda, I shall be approving this termporary work around WITH THE UNDERSTANDING THAT:\n\n1) THIS IS A TEMPORARY WORK AROUND and SHALL BE DROPPED by RELEASE M111.\n2) This is to buy time for Intel to investigate and roll out a proper fix in firmware.\n3) If indeed we need a kernel fix - I\u0027d expect Intel to publish a public errata, refer to it, and post a proper UPSTREAM patch, that would fix this problem for all platforms, and that we can cherry-pick.",
+      "revId": "fcbe040f3f66f08ed8d6f0621eb2862ff3715299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
