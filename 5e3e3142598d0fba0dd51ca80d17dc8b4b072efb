@@ -51,6 +51,23 @@
       "parentUuid": "feac0b89_9e369d16",
       "revId": "5e3e3142598d0fba0dd51ca80d17dc8b4b072efb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f0b56e3_bc80ba43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-11-11T14:22:05Z",
+      "side": 1,
+      "message": "The build failure seems to be unrelated, retry.",
+      "revId": "5e3e3142598d0fba0dd51ca80d17dc8b4b072efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
