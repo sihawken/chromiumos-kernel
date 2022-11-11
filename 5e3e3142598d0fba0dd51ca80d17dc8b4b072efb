@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4c27bfd_aa85f91a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-11-11T07:49:48Z",
+      "side": 1,
+      "message": "This UPSTREAM patch removes the unused function sdhci_esdhc_imx_probe_nondt() in drivers/mmc/host/sdhci-esdhc-imx.c. The unused function failed CQ with compilation error.",
+      "revId": "5e3e3142598d0fba0dd51ca80d17dc8b4b072efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
