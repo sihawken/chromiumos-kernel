@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f183d84_68073298",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555688
+      },
+      "writtenOn": "2022-11-11T11:09:51Z",
+      "side": 1,
+      "message": "Base on issue 245638157 comment 120\nCompal could verify test item2 Pass.\nitem1 and 3 need Google internal review.\nThanks",
+      "revId": "fcbe040f3f66f08ed8d6f0621eb2862ff3715299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
