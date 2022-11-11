@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a728a2ae_a77d0206",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2022-11-11T16:31:16Z",
+      "side": 1,
+      "message": "Fixes a bug in CL:4021133",
+      "revId": "8bc4058d79bd7d7a3033144562caba5fd8d62d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
