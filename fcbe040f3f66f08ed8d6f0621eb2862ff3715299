@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e359b63_38fc41b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1364981
+      },
+      "writtenOn": "2022-11-12T10:17:38Z",
+      "side": 1,
+      "message": "FYI, this issue had positive results by testing with the new NPHY b/245638157#comment105, and this WA is the interim fix before landing the new NPHY. Intel has updated the message to clarify this.",
+      "parentUuid": "35ba6381_b2a767c8",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 31
+      },
+      "revId": "fcbe040f3f66f08ed8d6f0621eb2862ff3715299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12b373a7_21ffe2ca",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-11-12T03:06:03Z",
       "side": 1,
       "message": "Would it make sense to explicitly add in the commit message that this is a TEMPORARY WORK-AROUND, until such time as the issue can be fixed in retimer chip firmware? It should help this CL pass the Google review committee for CHROMIUM CLs.",
+      "revId": "fcbe040f3f66f08ed8d6f0621eb2862ff3715299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33775ab1_817f5833",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1364981
+      },
+      "writtenOn": "2022-11-12T10:17:38Z",
+      "side": 1,
+      "message": "Intel has updated the message for this:\n`This patch is considered as temporary WA before the solution is available.\nOnce the FW is validated and reviewed, this patch is expected to be reverted.`",
+      "parentUuid": "12b373a7_21ffe2ca",
       "revId": "fcbe040f3f66f08ed8d6f0621eb2862ff3715299",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
