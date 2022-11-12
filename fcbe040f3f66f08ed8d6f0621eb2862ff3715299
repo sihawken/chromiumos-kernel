@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "35ba6381_b2a767c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2022-11-12T03:06:03Z",
+      "side": 1,
+      "message": "Is this really an unknown compatibility issue? According to b/245638157#comment74/75 the root cause is Parade PS8815 retimer firmware and register tuning.",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 31
+      },
+      "revId": "fcbe040f3f66f08ed8d6f0621eb2862ff3715299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12b373a7_21ffe2ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2022-11-12T03:06:03Z",
+      "side": 1,
+      "message": "Would it make sense to explicitly add in the commit message that this is a TEMPORARY WORK-AROUND, until such time as the issue can be fixed in retimer chip firmware? It should help this CL pass the Google review committee for CHROMIUM CLs.",
+      "revId": "fcbe040f3f66f08ed8d6f0621eb2862ff3715299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4f183d84_68073298",
@@ -48,6 +88,23 @@
       "writtenOn": "2022-11-11T20:21:13Z",
       "side": 1,
       "message": "I\u0027d give USB team (Benson) and power team (Sven) to give a chance to voice out any comments / concerns before I promote this to +2 tomorrow. \n\nThe power impact is in the bug",
+      "revId": "fcbe040f3f66f08ed8d6f0621eb2862ff3715299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4cba5fa_de7885a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2022-11-12T03:06:03Z",
+      "side": 1,
+      "message": "Apart from my commit message review comments, no power concerns from me, because:\n- Suspend stress test: no related SSD issue (comment#95 - comment#97)\n- Suspend (S3/S0ix) and Off(S5) power numbers: Not Applicable for a ChromeBOX - sufficient to pass Energy Star (b/245628458#comment3). Passes Energy Star (comment#102)\n- Power Qual: PASS (comment#100 comment#101) although device does not have battery, so powerqual cannot measure power consumption\n- SoCWatch package cstates unaffected, S0 power unaffected or better (comment#125)",
       "revId": "fcbe040f3f66f08ed8d6f0621eb2862ff3715299",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
