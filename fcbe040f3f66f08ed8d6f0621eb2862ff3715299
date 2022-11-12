@@ -107,6 +107,24 @@
       "message": "Apart from my commit message review comments, no power concerns from me, because:\n- Suspend stress test: no related SSD issue (comment#95 - comment#97)\n- Suspend (S3/S0ix) and Off(S5) power numbers: Not Applicable for a ChromeBOX - sufficient to pass Energy Star (b/245628458#comment3). Passes Energy Star (comment#102)\n- Power Qual: PASS (comment#100 comment#101) although device does not have battery, so powerqual cannot measure power consumption\n- SoCWatch package cstates unaffected, S0 power unaffected or better (comment#125)",
       "revId": "fcbe040f3f66f08ed8d6f0621eb2862ff3715299",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f2584b_4fdd69a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-11-12T03:32:40Z",
+      "side": 1,
+      "message": "Intel, please fix the commit message to take care of Sven\u0027s comments.",
+      "tag": "mailMessageId\u003d\u003cCACK8Z6E5KEENgw_NEOuF1BGgjc-achOEnNROyYH\u003d_bs3a\u003dbE-w@mail.gmail.com\u003e",
+      "revId": "fcbe040f3f66f08ed8d6f0621eb2862ff3715299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
