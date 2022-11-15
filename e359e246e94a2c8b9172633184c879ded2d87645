@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79d231b2_3a90aaae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1467080
+      },
+      "writtenOn": "2022-11-15T21:56:27Z",
+      "side": 1,
+      "message": "CONFIG_SERIAL_8250_DW is not set explicitly but it does show up in the final .config in 5.4.\n\nIt looks like it\u0027s in cros-kernel2.eclass, and the bit that\u0027s actually missing is in the zork overlay:\n\nhttps://chromium.googlesource.com/chromiumos/overlays/board-overlays/+/refs/heads/main/overlay-zork/profiles/base/package.use\n\nThere\u0027s no pcserial entry for the 5.15 kernel.",
+      "parentUuid": "e2075c49_388f2109",
+      "revId": "e359e246e94a2c8b9172633184c879ded2d87645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0e9697c_ec419079",
