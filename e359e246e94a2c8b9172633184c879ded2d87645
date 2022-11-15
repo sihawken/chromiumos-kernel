@@ -54,6 +54,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bcdd1838_763d046f",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1547887
+      },
+      "writtenOn": "2022-11-15T20:46:56Z",
+      "side": 1,
+      "message": "Removed it and tested it, works without it too.",
+      "parentUuid": "a0e9697c_ec419079",
+      "revId": "e359e246e94a2c8b9172633184c879ded2d87645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f1d87d53_9ca36653",
         "filename": "chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config",
         "patchSetId": 2

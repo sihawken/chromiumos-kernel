@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f89eb1b_d516ed1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547887
+      },
+      "writtenOn": "2022-11-15T20:46:56Z",
+      "side": 1,
+      "message": "Removed 8250_CONSOLE. Please review once more",
+      "revId": "6842458e0deb72de6cbf46a35ddc2a38bbf31f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
