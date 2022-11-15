@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2075c49_388f2109",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1441652
+      },
+      "writtenOn": "2022-11-15T18:50:32Z",
+      "side": 1,
+      "message": "For kernel 5.4 these options are not enabled explicitly in the file you are changing, but the driver is present. Do you know what happened between 5.4 and 5.15?",
+      "revId": "e359e246e94a2c8b9172633184c879ded2d87645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0e9697c_ec419079",
