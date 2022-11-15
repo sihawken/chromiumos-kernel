@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f33e798_5c01ad3a",
+        "filename": "include/linux/pid_namespace.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2022-11-15T22:15:00Z",
+      "side": 1,
+      "message": "nit: maybe `SYSCTL_MEMFD_NOEXEC_\u003csomething\u003e` so it\u0027s clear that it is associated with the `memfd_noexec` setting?\n\nPossibly `SYSCTL_MEMFD_NOEXEC_UNRESTRICTED` or something like that.",
+      "revId": "f532c34e39007ba354ae9915945c52fe09ad0e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c260b02_0d2ddf67",
+        "filename": "include/uapi/linux/memfd.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2022-11-15T22:15:00Z",
+      "side": 1,
+      "message": "The existing values don\u0027t have comments, but it might be nice to add some at least for these new #defines to make it clear what they are intended to do and explain the default behavior when neither is set.",
+      "revId": "f532c34e39007ba354ae9915945c52fe09ad0e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39006e0e_902c7d01",
+        "filename": "kernel/pid_namespace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2022-11-15T22:15:00Z",
+      "side": 1,
+      "message": "Should this comment go with the `extra1` block below?",
+      "revId": "f532c34e39007ba354ae9915945c52fe09ad0e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdc27238_506e3739",
+        "filename": "kernel/pid_namespace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2022-11-15T22:15:00Z",
+      "side": 1,
+      "message": "nit: I think the parentheses are redundant here - this should be equivalent:\n\n```\ntable_copy.data \u003d \u0026ns-\u003ememfd_noexec_scope;\n```",
+      "revId": "f532c34e39007ba354ae9915945c52fe09ad0e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef59a975_040b2817",
+        "filename": "kernel/pid_namespace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2022-11-15T22:15:00Z",
+      "side": 1,
+      "message": "Would it be a problem to just always assign `table_copy.extra1 \u003d table_copy.data` without this check?\n\nEven if the current value is `SYSCTL_MEMFD_EXEC` (0), that should still have the desired effect of allowing \u003e\u003d 0 values, if I understand this correctly.",
+      "revId": "f532c34e39007ba354ae9915945c52fe09ad0e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81065690_3e29ea80",
+        "filename": "kernel/pid_namespace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2022-11-15T22:15:00Z",
+      "side": 1,
+      "message": "I guess this is increasing the minimum bound for `proc_dointvec_minmax()` to the current value, but that wasn\u0027t obvious to me on first reading (the `extra1` name is not particularly clear). This probably deserves a more verbose comment.",
+      "revId": "f532c34e39007ba354ae9915945c52fe09ad0e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1af5279_73532143",
+        "filename": "mm/memfd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2022-11-15T22:15:00Z",
+      "side": 1,
+      "message": "Maybe there\u0027s a way to include the responsible pid/process name? (or is this included already somehow?)",
+      "revId": "f532c34e39007ba354ae9915945c52fe09ad0e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3d46960_da8cc535",
+        "filename": "mm/memfd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2022-11-15T22:15:00Z",
+      "side": 1,
+      "message": "nit: this `if` can probably be merged with the `else` above into an `else if`.",
+      "revId": "f532c34e39007ba354ae9915945c52fe09ad0e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb94f4ea_789eaee2",
+        "filename": "mm/memfd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2022-11-15T22:15:00Z",
+      "side": 1,
+      "message": "This ALLOW_SEALING warning seems unrelated to the noexec changes, so maybe it makes sense to introduce it in another patch?",
+      "revId": "f532c34e39007ba354ae9915945c52fe09ad0e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
