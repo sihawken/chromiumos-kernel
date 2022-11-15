@@ -749,6 +749,7 @@ struct mt76_dev {
 
 	char alpha2[3];
 	enum nl80211_dfs_regions region;
+	enum environment_cap country_ie_env;
 
 	u32 debugfs_reg;
 
