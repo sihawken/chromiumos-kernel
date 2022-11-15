@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e9697c_ec419079",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1467080
+      },
+      "writtenOn": "2022-11-15T18:44:14Z",
+      "side": 1,
+      "message": "Is 8250_CONSOLE needed here?  I don\u0027t think we ever need a system console on this port.",
+      "revId": "e359e246e94a2c8b9172633184c879ded2d87645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f1d87d53_9ca36653",
