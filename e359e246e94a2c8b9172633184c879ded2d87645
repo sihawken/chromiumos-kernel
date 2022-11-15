@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "71c13cfd_74a36792",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547887
+      },
+      "writtenOn": "2022-11-15T18:25:45Z",
+      "side": 1,
+      "message": "Adding Patryk as reviewer since Josie is OOO for the entire week and Patryk has worked a little with me on this.",
+      "revId": "e359e246e94a2c8b9172633184c879ded2d87645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f1d87d53_9ca36653",
         "filename": "chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config",
         "patchSetId": 2
