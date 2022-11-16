@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6fef8294_3c905d2e",
+        "filename": "drivers/gpu/drm/i915/gt/intel_ggtt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1561998
+      },
+      "writtenOn": "2022-11-16T21:58:46Z",
+      "side": 1,
+      "message": "Hi Drew,\n\nI\u0027m answering here for all your comments, as they are all about the difference with the upstream patches.\n\nBecause Chromium\u0027s kernel baseline is 5.10 and there is a huge difference with the current 6.1 the series sent here comes from an older baseline (5.15).\n\nFrom the 5.15 kernel the series has been going through several review processes in the mailing list so that there are some differences and I don\u0027t exclude that there will be more changes still.\n\nI\u0027m a bit out from the ChromiumOS way of working, and I wonder how you handle these situation.\n\n - rebase at any review round\n\nor\n\n - take the series once it gets merged upstream\n\nor\n\n - merge the current 5.15 series and eventually replace it later with the final version that goes upstream.\n \nThanks,\nAndi",
+      "parentUuid": "6dbc1355_d865ebcf",
+      "range": {
+        "startLine": 268,
+        "startChar": 1,
+        "endLine": 268,
+        "endChar": 45
+      },
+      "revId": "f1b7a6a0f66c43a91731715bc6c07dbbb221d509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "758f0671_33389f72",
         "filename": "drivers/gpu/drm/i915/gt/intel_ggtt.c",
         "patchSetId": 1
