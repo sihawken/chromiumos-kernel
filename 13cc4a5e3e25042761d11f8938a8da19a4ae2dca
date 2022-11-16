@@ -33,6 +33,24 @@
       "message": "Where is the revert commit?  Or did you do it in-line? It may be helpful to say how you did the revert. And also being a bit more verbose like why you did the revert would be helpful but I understand now after tracing the code.",
       "revId": "13cc4a5e3e25042761d11f8938a8da19a4ae2dca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dc43c09_0f0a6249",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-11-16T18:23:01Z",
+      "side": 1,
+      "message": "I think this was just another way of saying \"pick code from the upstream version of the patch\". The \"why\" is from my advice: If the upstream version of a patch differs from a FROMLIST version, apply the upstream version because it is typically more recent, and to reduce deviation from upstream. Should we document that somewhere ?",
+      "parentUuid": "0be727f4_5d7eaeb1",
+      "revId": "13cc4a5e3e25042761d11f8938a8da19a4ae2dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
