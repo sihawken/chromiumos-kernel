@@ -51,6 +51,24 @@
       "parentUuid": "0be727f4_5d7eaeb1",
       "revId": "13cc4a5e3e25042761d11f8938a8da19a4ae2dca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3eb4576_14110a92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-11-16T18:55:05Z",
+      "side": 1,
+      "message": "correct, I don\u0027t have question about the whys for this instance, or with our policy on doing it that way (which I knew) taking the latest upstream makes sense. I am just saying adding not just \u0027how\u0027 to resolve but the \u0027why\u0027, can be a little more helpful during reviews. But yeah I realize in this case it is fairly understood based on the context. Sorry for the extra noise.",
+      "parentUuid": "9dc43c09_0f0a6249",
+      "revId": "13cc4a5e3e25042761d11f8938a8da19a4ae2dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
