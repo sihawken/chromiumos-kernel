@@ -33,6 +33,23 @@
       "message": "This CL is obsolete. It\u0027s been replaced with https://chromium-review.googlesource.com/c/chromiumos/overlays/board-overlays/+/4029307. This CL seems to be the correct solution",
       "revId": "6842458e0deb72de6cbf46a35ddc2a38bbf31f1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b6c8dcc_3b837d3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547887
+      },
+      "writtenOn": "2022-11-16T17:40:34Z",
+      "side": 1,
+      "message": "The other CL landed. Abandoning this one",
+      "revId": "6842458e0deb72de6cbf46a35ddc2a38bbf31f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
