@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eff5c98_d5f4f87e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-11-16T15:27:09Z",
+      "side": 1,
+      "message": "Purely a guess that might solve b/259368093. I just had a faint memory of it from when herobrine was running on 5.10 and realized we probably want it on the arcvm kernel, which is 5.10?",
+      "revId": "254c6bb89085e571f5023ee04dd4dfab819d6b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
