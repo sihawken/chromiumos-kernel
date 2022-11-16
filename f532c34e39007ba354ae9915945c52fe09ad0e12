@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82271ab0_02b74417",
+        "filename": "include/linux/pid_namespace.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-11-16T08:04:55Z",
+      "side": 1,
+      "message": "change to MEMFD_NOEXEC_SCOPE",
+      "parentUuid": "3f33e798_5c01ad3a",
+      "revId": "f532c34e39007ba354ae9915945c52fe09ad0e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c260b02_0d2ddf67",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-11-15T22:15:00Z",
       "side": 1,
       "message": "The existing values don\u0027t have comments, but it might be nice to add some at least for these new #defines to make it clear what they are intended to do and explain the default behavior when neither is set.",
+      "revId": "f532c34e39007ba354ae9915945c52fe09ad0e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e67420_bb49d9aa",
+        "filename": "include/uapi/linux/memfd.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-11-16T08:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c260b02_0d2ddf67",
       "revId": "f532c34e39007ba354ae9915945c52fe09ad0e12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b53eac2c_f8a2bc6a",
+        "filename": "kernel/pid_namespace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-11-16T08:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39006e0e_902c7d01",
+      "revId": "f532c34e39007ba354ae9915945c52fe09ad0e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdc27238_506e3739",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-11-15T22:15:00Z",
       "side": 1,
       "message": "nit: I think the parentheses are redundant here - this should be equivalent:\n\n```\ntable_copy.data \u003d \u0026ns-\u003ememfd_noexec_scope;\n```",
+      "revId": "f532c34e39007ba354ae9915945c52fe09ad0e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "613579a4_70c213ea",
+        "filename": "kernel/pid_namespace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-11-16T08:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdc27238_506e3739",
       "revId": "f532c34e39007ba354ae9915945c52fe09ad0e12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a58f901e_013bf036",
+        "filename": "kernel/pid_namespace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-11-16T08:04:55Z",
+      "side": 1,
+      "message": "revise the code, so we only update when needed.",
+      "parentUuid": "ef59a975_040b2817",
+      "revId": "f532c34e39007ba354ae9915945c52fe09ad0e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81065690_3e29ea80",
@@ -99,6 +189,24 @@
       "writtenOn": "2022-11-15T22:15:00Z",
       "side": 1,
       "message": "I guess this is increasing the minimum bound for `proc_dointvec_minmax()` to the current value, but that wasn\u0027t obvious to me on first reading (the `extra1` name is not particularly clear). This probably deserves a more verbose comment.",
+      "revId": "f532c34e39007ba354ae9915945c52fe09ad0e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "114c00da_651fe560",
+        "filename": "kernel/pid_namespace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-11-16T08:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81065690_3e29ea80",
       "revId": "f532c34e39007ba354ae9915945c52fe09ad0e12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea9015b_d9a16d7d",
+        "filename": "mm/memfd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-11-16T08:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1af5279_73532143",
+      "revId": "f532c34e39007ba354ae9915945c52fe09ad0e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3d46960_da8cc535",
@@ -137,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0090f6c_2c2a4d0f",
+        "filename": "mm/memfd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-11-16T08:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3d46960_da8cc535",
+      "revId": "f532c34e39007ba354ae9915945c52fe09ad0e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb94f4ea_789eaee2",
@@ -150,6 +294,24 @@
       "writtenOn": "2022-11-15T22:15:00Z",
       "side": 1,
       "message": "This ALLOW_SEALING warning seems unrelated to the noexec changes, so maybe it makes sense to introduce it in another patch?",
+      "revId": "f532c34e39007ba354ae9915945c52fe09ad0e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cde4da9_31c1eb13",
+        "filename": "mm/memfd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-11-16T08:04:55Z",
+      "side": 1,
+      "message": "ok.",
+      "parentUuid": "bb94f4ea_789eaee2",
       "revId": "f532c34e39007ba354ae9915945c52fe09ad0e12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
