@@ -16,6 +16,23 @@
       "message": "Conflicts:\ndrivers/mmc/host/sdhci-of-arasan.c -\nResolved by reverting \"91d493c5d1c67 FROMLIST: mmc: sdhci-of-arasan: Fix SDHCI_RESET_ALL for CQHCI\" and applying \"238fc849a951f mmc: sdhci-of-arasan: Fix SDHCI_RESET_ALL for CQHCI\" on top of it.",
       "revId": "13cc4a5e3e25042761d11f8938a8da19a4ae2dca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be727f4_5d7eaeb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-11-16T17:47:12Z",
+      "side": 1,
+      "message": "Where is the revert commit?  Or did you do it in-line? It may be helpful to say how you did the revert. And also being a bit more verbose like why you did the revert would be helpful but I understand now after tracing the code.",
+      "revId": "13cc4a5e3e25042761d11f8938a8da19a4ae2dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
