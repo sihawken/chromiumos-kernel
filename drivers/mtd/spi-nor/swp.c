@@ -168,7 +168,10 @@ static int spi_nor_sr_lock(struct spi_nor *nor, loff_t ofs, uint64_t len)
 		return ret;
 
 	status_old = nor->bouncebuf[0];
-
+	dev_err(nor->dev, "spi_nor_sr_lock GD test:ofs&len = 0x%x 0x%x \n",ofs,len);
+	dev_err(nor->dev, "spi_nor_sr_lock GD test:status_old = 0x%x \n",status_old);
+	dev_err(nor->dev, "spi_nor_sr_lock GD test:mask = 0x%x \n",mask);
+	dev_err(nor->dev, "spi_nor_sr_lock GD test:tb_mask = 0x%x \n",tb_mask);
 	/* If nothing in our range is unlocked, we don't need to do anything */
 	if (spi_nor_is_locked_sr(nor, ofs, len, status_old))
 		return 0;
@@ -194,11 +197,15 @@ static int spi_nor_sr_lock(struct spi_nor *nor, loff_t ofs, uint64_t len)
 	else
 		lock_len = ofs + len;
 
+	dev_err(nor->dev, "spi_nor_sr_lock GD test:lock_len = 0x%x \n",lock_len);
+
+
 	if (lock_len == mtd->size) {
 		val = mask;
 	} else {
 		min_prot_len = spi_nor_get_min_prot_length_sr(nor);
 		pow = ilog2(lock_len) - ilog2(min_prot_len) + 1;
+		dev_err(nor->dev, "spi_nor_sr_lock GD test:pow = 0x%x \n",pow);
 		val = pow << SR_BP_SHIFT;
 
 		if (nor->flags & SNOR_F_HAS_SR_BP3_BIT6 && val & SR_BP3)
@@ -211,7 +218,7 @@ static int spi_nor_sr_lock(struct spi_nor *nor, loff_t ofs, uint64_t len)
 		if (!(val & mask))
 			return -EINVAL;
 	}
-
+	dev_err(nor->dev, "spi_nor_sr_lock GD test:val = 0x%x \n",val);
 	status_new = (status_old & ~mask & ~tb_mask) | val;
 
 	/* Disallow further writes if WP pin is asserted */
@@ -227,7 +234,7 @@ static int spi_nor_sr_lock(struct spi_nor *nor, loff_t ofs, uint64_t len)
 	/* Only modify protection if it will not unlock other areas */
 	if ((status_new & mask) < (status_old & mask))
 		return -EINVAL;
-
+	dev_err(nor->dev, "spi_nor_sr_lock GD test:status_new = 0x%x \n",status_new);
 	return spi_nor_write_sr_and_check(nor, status_new);
 }
 
@@ -253,6 +260,10 @@ static int spi_nor_sr_unlock(struct spi_nor *nor, loff_t ofs, uint64_t len)
 		return ret;
 
 	status_old = nor->bouncebuf[0];
+	dev_err(nor->dev, "spi_nor_sr_unlock GD test:ofs&len = 0x%x 0x%x \n",ofs,len);
+	dev_err(nor->dev, "spi_nor_sr_unlock GD test:status_old = 0x%x \n",status_old);
+	dev_err(nor->dev, "spi_nor_sr_unlock GD test:mask = 0x%x \n",mask);
+	dev_err(nor->dev, "spi_nor_sr_unlock GD test:tb_mask = 0x%x \n",tb_mask);
 
 	/* If nothing in our range is locked, we don't need to do anything */
 	if (spi_nor_is_unlocked_sr(nor, ofs, len, status_old))
@@ -279,11 +290,15 @@ static int spi_nor_sr_unlock(struct spi_nor *nor, loff_t ofs, uint64_t len)
 	else
 		lock_len = ofs;
 
+	dev_err(nor->dev, "spi_nor_sr_unlock GD test:lock_len = 0x%x \n",lock_len);
+
+
 	if (lock_len == 0) {
 		val = 0; /* fully unlocked */
 	} else {
 		min_prot_len = spi_nor_get_min_prot_length_sr(nor);
 		pow = ilog2(lock_len) - ilog2(min_prot_len) + 1;
+		dev_err(nor->dev, "spi_nor_sr_unlock GD test:pow = 0x%x \n",pow);
 		val = pow << SR_BP_SHIFT;
 
 		if (nor->flags & SNOR_F_HAS_SR_BP3_BIT6 && val & SR_BP3)
@@ -293,6 +308,7 @@ static int spi_nor_sr_unlock(struct spi_nor *nor, loff_t ofs, uint64_t len)
 		if (val & ~mask)
 			return -EINVAL;
 	}
+	dev_err(nor->dev, "spi_nor_sr_unlock GD test:val = 0x%x \n",val);
 
 	status_new = (status_old & ~mask & ~tb_mask) | val;
 
@@ -310,7 +326,7 @@ static int spi_nor_sr_unlock(struct spi_nor *nor, loff_t ofs, uint64_t len)
 	/* Only modify protection if it will not lock other areas */
 	if ((status_new & mask) > (status_old & mask))
 		return -EINVAL;
-
+	dev_err(nor->dev, "spi_nor_sr_unlock GD test:status_new = 0x%x \n",status_new);
 	return spi_nor_write_sr_and_check(nor, status_new);
 }
 
