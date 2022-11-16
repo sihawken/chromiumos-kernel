@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18212e32_72273067",
+        "filename": "drivers/gpu/drm/i915/gt/intel_ggtt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-11-16T22:18:00Z",
+      "side": 1,
+      "message": "Generally we will take the series as they are sent to upstream, rather than an older baseline. If the patch has not yet landed on a maintainer\u0027s tree, we will grab it from the mailing list (FROMLIST). See this documentation for details: https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md#upstream_backport_fromlist_and-you\n\nI recognize that 5.10 is pretty old compared to upstream, so it\u0027s expected that some backporting will need to be done. Ensuring that the correct patch is referenced in the `(am from https://patchwork.freedesktop.org/patch/blah)` section of the commit message helps automated processes (i.e. seanbot) assist with reviewing the backport changes.\n\nAdditionally, comments from the person who did the backporting should be added to the commit message justifying changes made for the backport. Sometimes this is as trivial as \"context conflicts\", but in some cases the changes are more involved, and having this documented in an easily discoverable place (i.e. the commit message) helps both the reviewer, and anyone looking at this code in the future.\n\nNote that we have done a few \"forklifts\" of upstream drm to the chromeos-5.10 kernel, so the contents of drivers/gpu/drm/... should be pretty close to upstream 5.15.\n\nNon-related changes as a part of the backport (for example, whitespace changes) can cause conflicts when backporting other changes in the future, so please avoid making changes beyond backporting the original patch diff upstream, unless necessary.",
+      "parentUuid": "6fef8294_3c905d2e",
+      "range": {
+        "startLine": 268,
+        "startChar": 1,
+        "endLine": 268,
+        "endChar": 45
+      },
+      "revId": "f1b7a6a0f66c43a91731715bc6c07dbbb221d509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "758f0671_33389f72",
         "filename": "drivers/gpu/drm/i915/gt/intel_ggtt.c",
         "patchSetId": 1
