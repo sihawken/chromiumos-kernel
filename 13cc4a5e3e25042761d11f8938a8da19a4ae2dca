@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a899039_810f2dda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-11-16T10:31:56Z",
+      "side": 1,
+      "message": "Conflicts:\ndrivers/mmc/host/sdhci-of-arasan.c -\nResolved by reverting \"91d493c5d1c67 FROMLIST: mmc: sdhci-of-arasan: Fix SDHCI_RESET_ALL for CQHCI\" and applying \"238fc849a951f mmc: sdhci-of-arasan: Fix SDHCI_RESET_ALL for CQHCI\" on top of it.",
+      "revId": "13cc4a5e3e25042761d11f8938a8da19a4ae2dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
