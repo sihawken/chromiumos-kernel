@@ -160,6 +160,7 @@ struct sof_amd_acp_desc {
 	u32 hw_semaphore_offset;
 	u32 acp_clkmux_sel;
 	u32 fusion_dsp_offset;
+	u32 acp_future_reg_aclk0;
 };
 
 /* Common device data struct for ACP devices */

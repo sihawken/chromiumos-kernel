@@ -280,7 +280,8 @@ int configure_and_run_sha_dma(struct acp_dev_data *adata, void *image_addr,
 
 	fw_qualifier = snd_sof_dsp_read(sdev, ACP_DSP_BAR, ACP_SHA_DSP_FW_QUALIFIER);
 	if (!(fw_qualifier & DSP_FW_RUN_ENABLE)) {
-		dev_err(sdev->dev, "PSP validation failed\n");
+		fw_qualifier = snd_sof_dsp_read(sdev, ACP_DSP_BAR, ACP_SHA_PSP_ACK);
+		dev_err(sdev->dev, "PSP validation failed with ACP_SHA_PSP_ACK=%x\n",fw_qualifier);
 		return -EINVAL;
 	}
 

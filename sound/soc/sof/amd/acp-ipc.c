@@ -42,26 +42,38 @@ static void acpbus_trigger_host_to_dsp_swintr(struct acp_dev_data *adata)
 
 static void acp_ipc_host_msg_set(struct snd_sof_dev *sdev)
 {
+	const struct sof_amd_acp_desc *desc = get_chip_info(sdev->pdata);
 	unsigned int host_msg = sdev->debug_box.offset +
 				offsetof(struct scratch_ipc_conf, sof_host_msg_write);
+	u32 val;
 
 	snd_sof_dsp_write(sdev, ACP_DSP_BAR, ACP_SCRATCH_REG_0 + host_msg, 1);
+	val = snd_sof_dsp_read(sdev, ACP_DSP_BAR, desc->acp_future_reg_aclk0);
+	snd_sof_dsp_write(sdev, ACP_DSP_BAR, desc->acp_future_reg_aclk0, val | BIT(2));
 }
 
 static void acp_dsp_ipc_host_done(struct snd_sof_dev *sdev)
 {
+	const struct sof_amd_acp_desc *desc = get_chip_info(sdev->pdata);
 	unsigned int dsp_msg = sdev->debug_box.offset +
 			       offsetof(struct scratch_ipc_conf, sof_dsp_msg_write);
+	u32 val;
 
 	snd_sof_dsp_write(sdev, ACP_DSP_BAR, ACP_SCRATCH_REG_0 + dsp_msg, 0);
+	val = snd_sof_dsp_read(sdev, ACP_DSP_BAR, desc->acp_future_reg_aclk0);
+	snd_sof_dsp_write(sdev, ACP_DSP_BAR, desc->acp_future_reg_aclk0, val & ~ BIT(0));
 }
 
 static void acp_dsp_ipc_dsp_done(struct snd_sof_dev *sdev)
 {
+	const struct sof_amd_acp_desc *desc = get_chip_info(sdev->pdata);
 	unsigned int dsp_ack = sdev->debug_box.offset +
 			       offsetof(struct scratch_ipc_conf, sof_dsp_ack_write);
+	u32 val;
 
 	snd_sof_dsp_write(sdev, ACP_DSP_BAR, ACP_SCRATCH_REG_0 + dsp_ack, 0);
+	val = snd_sof_dsp_read(sdev, ACP_DSP_BAR, desc->acp_future_reg_aclk0);
+	snd_sof_dsp_write(sdev, ACP_DSP_BAR, desc->acp_future_reg_aclk0, val & ~ (1 <<  BIT(0)));
 }
 
 int acp_sof_ipc_send_msg(struct snd_sof_dev *sdev, struct snd_sof_ipc_msg *msg)
