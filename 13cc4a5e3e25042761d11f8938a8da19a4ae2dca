@@ -69,6 +69,24 @@
       "parentUuid": "9dc43c09_0f0a6249",
       "revId": "13cc4a5e3e25042761d11f8938a8da19a4ae2dca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c635e07_1829ae0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-11-17T01:26:52Z",
+      "side": 1,
+      "message": "Yeah, I should have put the \"why\" along with the \"how\" as the comments. Thanks.",
+      "parentUuid": "f3eb4576_14110a92",
+      "revId": "13cc4a5e3e25042761d11f8938a8da19a4ae2dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
