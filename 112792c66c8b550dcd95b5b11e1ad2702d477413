@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3399e024_1f67669d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-11-17T22:11:07Z",
+      "side": 1,
+      "message": "This series needs to be rebased. Please do so, and we can try again.",
+      "revId": "112792c66c8b550dcd95b5b11e1ad2702d477413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
