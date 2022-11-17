@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffa58876_0f29695b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-11-17T22:45:59Z",
+      "side": 1,
+      "message": "Please double check the patches for upstreram acceptance befofre sending them, so that we do not have to do it again during the review. This patch is upstream already: Please send it as UPSTREAM:\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d8e45a9bf7ac1337f65772901d432b6d811bec67a",
+      "revId": "5436abdb41b8ee0c145ce8445a684c240e3670fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
