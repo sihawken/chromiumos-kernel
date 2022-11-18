@@ -1,0 +1,381 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c33eaa8e_a637ffd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-11-18T16:29:45Z",
+      "side": 1,
+      "message": "Looks great, added some nits so you know I read it 😊",
+      "revId": "80d36e896d4e3ab2901c46fad8ff80ee3785e28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7914b79_f6cd62f1",
+        "filename": "drivers/tee/optee/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-11-18T16:29:45Z",
+      "side": 1,
+      "message": "Add a default value? (see L13)",
+      "revId": "80d36e896d4e3ab2901c46fad8ff80ee3785e28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb3aeb33_c58e510b",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-11-18T16:29:45Z",
+      "side": 1,
+      "message": "Kernel style tends not to initialize variables which are immediately assigned. This applies to a few vars below.",
+      "revId": "80d36e896d4e3ab2901c46fad8ff80ee3785e28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca75b2c9_eff469e8",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-11-18T16:29:45Z",
+      "side": 1,
+      "message": "You might get nits about consolidating your u64/u32/int declarations. I usually declare structs and struct pointers first and then consolidate everything else in reverse-pine-tree.",
+      "revId": "80d36e896d4e3ab2901c46fad8ff80ee3785e28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b67e41a_f9931a36",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-11-18T16:29:45Z",
+      "side": 1,
+      "message": "This might benefit from a #define somewhere",
+      "range": {
+        "startLine": 653,
+        "startChar": 28,
+        "endLine": 653,
+        "endChar": 43
+      },
+      "revId": "80d36e896d4e3ab2901c46fad8ff80ee3785e28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c358d7ba_7d4f3fa8",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-11-18T16:29:45Z",
+      "side": 1,
+      "message": "Do any of these failures warrant logging?",
+      "revId": "80d36e896d4e3ab2901c46fad8ff80ee3785e28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46265fad_dd8cf9c9",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-11-18T16:29:45Z",
+      "side": 1,
+      "message": "This is the same check as L657?",
+      "revId": "80d36e896d4e3ab2901c46fad8ff80ee3785e28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ea021e9_c7f12f9e",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-11-18T16:29:45Z",
+      "side": 1,
+      "message": "no space",
+      "range": {
+        "startLine": 669,
+        "startChar": 25,
+        "endLine": 669,
+        "endChar": 26
+      },
+      "revId": "80d36e896d4e3ab2901c46fad8ff80ee3785e28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f0a43be_109d234c",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-11-18T16:29:45Z",
+      "side": 1,
+      "message": "I feel like if you pulled this out into a variable it would make things a bit nicer.\n\n```\nElf64_Phdr *hdr_start \u003d (Elf64_Phdr)(fw-\u003edata + elf_hdr-\u003ee_phoff);\n\n...\n\nfor (int i \u003d 0; ...) {\n  Elf64_Phdr *prog_hdr \u003d \u0026hdr_start[i * elf_hdr-\u003ee_phentsize];\n}\n\n```\n\nCan also be used below",
+      "range": {
+        "startLine": 681,
+        "startChar": 41,
+        "endLine": 681,
+        "endChar": 68
+      },
+      "revId": "80d36e896d4e3ab2901c46fad8ff80ee3785e28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8e090a2_41a1513a",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-11-18T16:29:45Z",
+      "side": 1,
+      "message": "Nit: no space",
+      "range": {
+        "startLine": 697,
+        "startChar": 41,
+        "endLine": 697,
+        "endChar": 42
+      },
+      "revId": "80d36e896d4e3ab2901c46fad8ff80ee3785e28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f459a376_52c7cf3f",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-11-18T16:29:45Z",
+      "side": 1,
+      "message": "nit: /* 64-bit */",
+      "range": {
+        "startLine": 701,
+        "startChar": 23,
+        "endLine": 701,
+        "endChar": 32
+      },
+      "revId": "80d36e896d4e3ab2901c46fad8ff80ee3785e28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97285b94_cd8dc0ee",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-11-18T16:29:45Z",
+      "side": 1,
+      "message": "var in comment on L681 can be used here too",
+      "revId": "80d36e896d4e3ab2901c46fad8ff80ee3785e28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7292690e_edc5784e",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-11-18T16:29:45Z",
+      "side": 1,
+      "message": "Flip this around and save an indent:\n\n```\nif (prog_hdr-\u003ep_type !\u003d PT_LOAD)\n  continue;\n```",
+      "revId": "80d36e896d4e3ab2901c46fad8ff80ee3785e28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32134563_1b274c5f",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-11-18T16:29:45Z",
+      "side": 1,
+      "message": "I\u0027d probably use a var for this to save columns",
+      "range": {
+        "startLine": 708,
+        "startChar": 3,
+        "endLine": 708,
+        "endChar": 49
+      },
+      "revId": "80d36e896d4e3ab2901c46fad8ff80ee3785e28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a21ff2ba_a38f612c",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-11-18T16:29:45Z",
+      "side": 1,
+      "message": "Kernel doesn\u0027t use C++-style comments (//)\n\nhttps://www.kernel.org/doc/html/v4.10/process/coding-style.html#commenting",
+      "range": {
+        "startLine": 732,
+        "startChar": 1,
+        "endLine": 733,
+        "endChar": 4
+      },
+      "revId": "80d36e896d4e3ab2901c46fad8ff80ee3785e28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af89fedb_1780fed8",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-11-18T16:29:45Z",
+      "side": 1,
+      "message": "Should you log something if res.a0 is !-0 ?",
+      "range": {
+        "startLine": 737,
+        "startChar": 2,
+        "endLine": 737,
+        "endChar": 14
+      },
+      "revId": "80d36e896d4e3ab2901c46fad8ff80ee3785e28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78a97f12_628fb607",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-11-18T16:29:45Z",
+      "side": 1,
+      "message": "Instead of scattering the ifdefs in multiple places, I usually just add a static inline stub in an #else clause below the declaration (line 744 here)",
+      "revId": "80d36e896d4e3ab2901c46fad8ff80ee3785e28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba3a0543_ca1622f5",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-11-18T16:29:45Z",
+      "side": 1,
+      "message": "I\u0027d stick a pr_warn here to be consistent with the rest of the function.",
+      "revId": "80d36e896d4e3ab2901c46fad8ff80ee3785e28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9454dc73_e83ef100",
+        "filename": "drivers/tee/optee/optee_smc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-11-18T16:29:45Z",
+      "side": 1,
+      "message": "nit comment",
+      "range": {
+        "startLine": 146,
+        "startChar": 13,
+        "endLine": 146,
+        "endChar": 20
+      },
+      "revId": "80d36e896d4e3ab2901c46fad8ff80ee3785e28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
