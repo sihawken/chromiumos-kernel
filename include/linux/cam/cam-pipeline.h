@@ -16,6 +16,8 @@
 #define CAM_PIPELINE_IO_ACTIVE	(1 << 0)
 #define CAM_PIPELINE_IO_EXITING	(1 << 1)
 
+struct cam_fh;
+
 /**
  * cam_pipeline - CAM execution pipeline
  *
@@ -40,6 +42,8 @@ struct cam_pipeline {
 	unsigned long		io_state;
 	/** @io_relase_lock: Lock to protect IO-thread release */
 	struct mutex		io_release_lock;
+	/** @fh: file handle for this pipeline */
+	struct cam_fh		*fh;
 };
 
 /**
@@ -123,6 +127,13 @@ struct cam_obj_op {
 	 * See comment in cam_pipeline_enqueue().
 	 */
 	struct list_head		notify_pending_chain;
+
+	struct {
+		u64	prepare;
+		u64	enqueue;
+		u64	run_inst;
+		u64	completion;
+	} ts;
 };
 
 struct cam_device;
@@ -130,6 +141,7 @@ struct cam_koutput;
 struct cam_operation_remove;
 struct cam_operation_add;
 struct cam_operation_query;
+struct cam_fh;
 
 int cam_pipeline_dequeue(struct cam_pipeline *pipeline,
 			 struct cam_operation_remove *op);
@@ -153,6 +165,7 @@ int cam_pipeline_io_setup(struct cam_pipeline *pipeline);
 int cam_pipeline_io_release(struct cam_pipeline *pipeline);
 
 void cam_pipeline_destroy(struct cam_pipeline *pipeline);
-int cam_pipeline_init(struct cam_device *cam, struct cam_pipeline *pipeline);
+int cam_pipeline_init(struct cam_device *cam, struct cam_pipeline *pipeline,
+		      struct cam_fh *fh);
 
 #endif /* __LINUX_CAM_PIPELINE_H__ */

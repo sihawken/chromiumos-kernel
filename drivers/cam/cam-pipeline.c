@@ -22,6 +22,7 @@
 #include <linux/sched.h>
 #include <linux/sched/signal.h>
 #include <linux/slab.h>
+#include <linux/debugfs.h>
 
 #include <trace/events/cam.h>
 
@@ -252,6 +253,8 @@ static void cam_op_enqueue(struct cam_obj_op *op)
 {
 	struct cam_pipeline *pipeline;
 	unsigned long flags;
+
+	op->ts.enqueue = ktime_get_ns();
 
 	pipeline = op->pipeline;
 	cam_op_set_state(op, CAM_OPERATION_STATE_QUEUED);
@@ -605,6 +608,12 @@ static void cam_op_completion_event(struct cam_pipeline *pipeline,
 {
 	struct cam_completion completion = {};
 
+	op->ts.completion = ktime_get_ns();
+
+	completion.ts.prepare = op->ts.prepare;
+	completion.ts.enqueue = op->ts.enqueue - op->ts.prepare;
+	completion.ts.run_inst = op->ts.run_inst - op->ts.enqueue;
+	completion.ts.completion = op->ts.completion - op->ts.run_inst;
 	completion.id = cam_obj_id(&op->nsobj);
 
 	/*
@@ -621,12 +630,78 @@ static void cam_op_completion_event(struct cam_pipeline *pipeline,
 	cam_ringbuffer_write(&pipeline->event_buffer, &completion);
 }
 
+static int kcam_fh_show(struct seq_file *s, void *data) {
+	struct cam_fh *fh = s->private;
+	struct cam_pipeline *pipeline = &fh->pipeline;
+	struct cam_ringbuffer *rb = &pipeline->event_buffer;
+	unsigned long flags;
+	bool has_pending_ops;
+	struct task_struct *io_worker;
+
+	spin_lock_irqsave(&pipeline->io_queue_lock, flags);
+	has_pending_ops = !list_empty(&pipeline->io_queue);
+	spin_unlock_irqrestore(&pipeline->io_queue_lock, flags);
+
+	seq_printf(s, "io_queue: %s\n", has_pending_ops ? "QUEUED" : "NONE");
+
+	/*
+	 * we don't take a lock here, because we won't to analyze a fronzen
+	 * state
+	 */
+	io_worker = pipeline->io_thread;
+	if (io_worker) {
+		seq_printf(s, "io worker: %d\n", task_pid_nr(io_worker));
+		seq_printf(s, "io worker state: %c\n",
+			   task_state_to_char(io_worker));
+	}
+
+
+	seq_printf(s, "event buffer: %s\n",
+		   cam_ringbuffer_has_entry(rb) ? "HAS" : "NONE");
+
+	return 0;
+}
+
+DEFINE_SHOW_ATTRIBUTE(kcam_fh);
+
+static void cam_fh_debugfs_register(struct cam_fh *fh)
+{
+	struct dentry *ddir, *dfile;
+	struct task_struct *io_worker = fh->pipeline.io_thread;
+	char name[16];
+
+	snprintf(name, sizeof(name), "%d", task_pid_nr(io_worker));
+
+	ddir = debugfs_lookup("kcam", NULL);
+	dfile = debugfs_create_file(name, 0444, ddir,
+				    fh, &kcam_fh_fops);
+}
+
+static void cam_fh_debugfs_unregister(struct cam_fh *fh)
+{
+	struct dentry *ddir, *dfile;
+	struct task_struct *io_worker = fh->pipeline.io_thread;
+	char name[16];
+
+	ddir = debugfs_lookup("kcam", NULL);
+	if (io_worker) {
+		snprintf(name, sizeof(name), "%d", task_pid_nr(io_worker));
+
+		dfile = debugfs_lookup(name, ddir);
+		if (dfile)
+			debugfs_remove(dfile);
+	}
+}
+
 static void cam_op_run_rw_instructions(struct cam_obj_op *op)
 {
 	struct cam_rw_instruction_list rw_list;
 	struct cam_rw_instruction __user *payload;
 	struct cam_obj_entity *entity;
+	struct cam_fh *fh;
 	int i;
+
+	op->ts.run_inst = ktime_get_ns();
 
 	/* No execution payload, this probably was a SYNC operation */
 	if (op->exec_rw_list_addr == CAM_NO_RD_WR)
@@ -647,6 +722,7 @@ static void cam_op_run_rw_instructions(struct cam_obj_op *op)
 	entity = op->exec_entity;
 	payload = op->exec_rw_list_addr +
 		offsetof(struct cam_rw_instruction_list, instructions);
+	fh = op->pipeline->fh;
 
 	for (i = 0; i < rw_list.num_entries; i++) {
 		struct cam_rw_instruction insn;
@@ -658,11 +734,34 @@ static void cam_op_run_rw_instructions(struct cam_obj_op *op)
 		}
 
 		switch (insn.type) {
+		case CAM_OPEN_INSTRUCTION:
+			// pr_info("open");
+			ret = 0;
+			if (entity->ops->open) {
+				ret = entity->ops->open(entity,
+							&insn.opn,
+							&fh->driver_data);
+			}
+			cam_fh_debugfs_register(fh);
+			break;
+		case CAM_RELEASE_INSTRUCTION:
+			// pr_info("release");
+			ret = 0;
+			cam_fh_debugfs_unregister(fh);
+			if (entity->ops->release) {
+				ret = entity->ops->release(entity,
+							   &insn.rls,
+							   fh->driver_data);
+			}
+			fh->driver_data = NULL;
+			break;
 		case CAM_READ_INSTRUCTION:
-			ret = entity->ops->read(entity, &insn.rd);
+			ret = entity->ops->read(entity, &insn.rd,
+						fh->driver_data);
 			break;
 		case CAM_WRITE_INSTRUCTION:
-			ret = entity->ops->write(entity, &insn.wr);
+			ret = entity->ops->write(entity, &insn.wr,
+						 fh->driver_data);
 			break;
 		default:
 			pr_err("Invalid operation instruction type: %d\n",
@@ -672,7 +771,8 @@ static void cam_op_run_rw_instructions(struct cam_obj_op *op)
 		}
 
 		if (ret) {
-			pr_err("Operation execution error, aborting\n");
+			pr_err("Operation execution error, aborting (%d)\n",
+			       ret);
 			break;
 		}
 
@@ -1129,7 +1229,7 @@ static int cam_op_instruction_add(struct cam_pipeline *pipeline,
 				  struct cam_obj_op *op)
 {
 	op->delay_ns		= req->delay_ns;
-	op->exec_rw_list_addr	= CAM_NO_RD_WR;
+	op->exec_rw_list_addr	= (void *)CAM_NO_RD_WR;
 	op->exec_entity		= NULL;
 	req->fence_out		= CAM_NO_FENCE;
 
@@ -1201,6 +1301,10 @@ int cam_pipeline_enqueue_prepare(struct cam_pipeline *pipeline,
 	op = kzalloc(sizeof(struct cam_obj_op), GFP_KERNEL);
 	if (!op)
 		return -ENOMEM;
+
+	op->ts.prepare = ktime_get_ns();
+
+	// pr_info("enqueuing op id = %d\n", req->id);
 
 	cam_obj_init(&op->nsobj, CAM_OBJ_TYPE_OPERATION,
 		     cam_op_release, &pipeline->ns);
@@ -1554,10 +1658,12 @@ int cam_pipeline_io_release(struct cam_pipeline *pipeline)
  * cam_pipeline_init() - Initialize CAM execution pipeline
  * @cam: pointer to CAM device
  * @pipeline: pointer to CAM pipeline which belongs to the provided CAM device
+ * @fh: pointer to CAM file handle for this pipeline
  *
  * Return: 0 on success or a negative error code otherwise.
  */
-int cam_pipeline_init(struct cam_device *cam, struct cam_pipeline *pipeline)
+int cam_pipeline_init(struct cam_device *cam, struct cam_pipeline *pipeline,
+		      struct cam_fh *fh)
 {
 	int ret;
 
@@ -1578,5 +1684,6 @@ int cam_pipeline_init(struct cam_device *cam, struct cam_pipeline *pipeline)
 	mutex_init(&pipeline->io_release_lock);
 	pipeline->io_thread = NULL;
 	pipeline->cam = cam;
+	pipeline->fh = fh;
 	return ret;
 }

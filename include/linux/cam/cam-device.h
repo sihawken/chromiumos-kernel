@@ -76,6 +76,9 @@ struct cam_fh {
 	struct cam_device *cam;
 	/** @pipeline: Operation execution pipeline */
 	struct cam_pipeline pipeline;
+
+	/** @driver_data: opaque data structure for actual driver */
+	void *driver_data;
 };
 
 struct cam_device *cam_device_get(void);

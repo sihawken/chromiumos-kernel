@@ -117,8 +117,12 @@ struct ipu_psys {
 	void *fwcom;
 
 	int power_gating;
+
+	struct cam_device *kcam;
+	struct cam_obj_entity *kcam_entity;
 };
 
+struct cam_obj_event;
 struct ipu_psys_fh {
 	struct ipu_psys *psys;
 	struct mutex mutex;	/* Protects bufmap & kcmds fields */
@@ -126,6 +130,9 @@ struct ipu_psys_fh {
 	struct list_head bufmap;
 	wait_queue_head_t wait;
 	struct ipu_psys_scheduler sched;
+
+	struct cam_obj_event *kcam_event;
+	int flags;
 };
 
 struct ipu_psys_pg {
@@ -214,4 +221,12 @@ struct ipu_psys_kcmd *ipu_get_completed_kcmd(struct ipu_psys_fh *fh);
 long ipu_ioctl_dqevent(struct ipu_psys_event *event,
 		       struct ipu_psys_fh *fh, unsigned int f_flags);
 
+void ipu_psys_kbuf_unmap(struct ipu_psys_kbuffer *kbuf);
+void ipu_psys_put_userpages(struct ipu_dma_buf_attach *attach);
+long ipu_psys_mapbuf(int fd, struct ipu_psys_fh *fh);
+long ipu_psys_unmapbuf(int fd, struct ipu_psys_fh *fh);
+int ipu_psys_getbuf(struct ipu_psys_buffer *buf, struct ipu_psys_fh *fh);
+int ipu_psys_putbuf(struct ipu_psys_buffer *buf, struct ipu_psys_fh *fh);
+long ipu_get_manifest(struct ipu_psys_manifest *manifest,
+		      struct ipu_psys_fh *fh);
 #endif /* IPU_PSYS_H */

@@ -13,6 +13,7 @@
 #include <uapi/linux/sched/types.h>
 #include <linux/module.h>
 #include <linux/fs.h>
+#include <linux/cam/cam-entity.h>
 
 #include "ipu.h"
 #include "ipu-psys.h"
@@ -475,6 +476,8 @@ void ipu_psys_kcmd_complete(struct ipu_psys_ppg *kppg,
 	}
 
 	kcmd->state = KCMD_STATE_PPG_COMPLETE;
+	WARN_ON(list_empty(&fh->kcam_event->notify_active_chain));
+	cam_event_trigger_signals(psys->kcam_entity, fh->kcam_event);
 	wake_up_interruptible(&fh->wait);
 }
 

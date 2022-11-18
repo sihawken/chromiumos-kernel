@@ -39,7 +39,7 @@ static int cam_open(struct inode *inode, struct file *filp)
 	if (!fh)
 		return -ENOMEM;
 
-	ret = cam_pipeline_init(cam, &fh->pipeline);
+	ret = cam_pipeline_init(cam, &fh->pipeline, fh);
 	if (ret) {
 		kfree(fh);
 		return ret;
@@ -60,6 +60,7 @@ static int cam_release(struct inode *inode, struct file *filp)
 {
 	struct cam_fh *fh = filp->private_data;
 
+	WARN_ON(fh->driver_data);
 	cam_pipeline_io_release(&fh->pipeline);
 	cam_pipeline_destroy(&fh->pipeline);
 	kfree(fh);

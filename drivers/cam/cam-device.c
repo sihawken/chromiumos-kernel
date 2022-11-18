@@ -20,6 +20,7 @@
 #include <linux/slab.h>
 #include <linux/types.h>
 #include <linux/uaccess.h>
+#include <linux/debugfs.h>
 
 #define CAM_NAME			"cam"
 #define CAM_DEVICE_COUNT		1
@@ -213,6 +214,40 @@ void cam_device_uapi_call_exit(struct cam_device *cam)
 	WARN_ON(warn);
 }
 
+static int calls_show(struct seq_file *s, void *data) {
+	struct cam_device *cam = cam_device;
+	int calls;
+
+	spin_lock(&cam->uapi.wait.lock);
+	calls = cam->uapi.calls_in_progress;
+	spin_unlock(&cam->uapi.wait.lock);
+
+	seq_printf(s, "%d\n", calls);
+
+	return 0;
+}
+
+DEFINE_SHOW_ATTRIBUTE(calls);
+
+static void __init cam_debugfs_register(void)
+{
+	struct dentry *ddir, *dfile;
+
+	ddir = debugfs_create_dir("kcam", NULL);
+	if (ddir)
+		dfile = debugfs_create_file("calls_in_progress", 0444, ddir,
+					    NULL, &calls_fops);
+}
+
+static void __exit cam_debugfs_unregister(void)
+{
+	struct dentry *ddir;
+
+	ddir = debugfs_lookup("kcam", NULL);
+	if (ddir)
+		debugfs_remove_recursive(ddir);
+}
+
 static int __init cam_init(void)
 {
 	struct cam_device *cam;
@@ -251,6 +286,8 @@ static int __init cam_init(void)
 
 	cam_device = cam;
 
+	cam_debugfs_register();
+
 	return 0;
 
 err_cam_put:
@@ -267,6 +304,7 @@ err_unregister_chrdev_region:
 
 static void __exit cam_exit(void)
 {
+	cam_debugfs_unregister();
 	cam_device_unregister(cam_device);
 	cam_device_put(cam_device);
 	bus_unregister(&cam_bus);

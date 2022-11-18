@@ -20,17 +20,33 @@ struct cam_obj_entity;
  */
 struct cam_entity_ops {
 	/**
+	* open(): the open callback
+	*
+	* Return: 0 on success, or negative error code on failure
+	*/
+	int (*open)(struct cam_obj_entity *, struct cam_open_instruction *,
+		    void **driver_data);
+	/**
+	* release(): the release callback
+	*
+	* Return: 0 on success, or negative error code on failure
+	*/
+	int (*release)(struct cam_obj_entity *, struct cam_release_instruction *,
+		       void *driver_data);
+	/**
 	 * read(): the register read callback
 	 *
 	 * Return: 0 on success, or negative error code on failure
 	 */
-	int (*read)(struct cam_obj_entity *, struct cam_read_instruction *);
+	int (*read)(struct cam_obj_entity *, struct cam_read_instruction *,
+		    void *driver_data);
 	/**
 	 * write(): the register write callback
 	 *
 	 * Return: 0 on success, or negative error code on failure
 	 */
-	int (*write)(struct cam_obj_entity *, struct cam_write_instruction *);
+	int (*write)(struct cam_obj_entity *, struct cam_write_instruction *,
+		     void *driver_data);
 };
 
 /**

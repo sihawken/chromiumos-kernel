@@ -20,14 +20,16 @@
 #include <trace/events/cam.h>
 
 static int root_entity_read(struct cam_obj_entity *entity,
-			    struct cam_read_instruction *rw)
+			    struct cam_read_instruction *rw,
+			    void *driver_data)
 {
 	WARN_ON(1);
 	return -EINVAL;
 }
 
 static int root_entity_write(struct cam_obj_entity *entity,
-			     struct cam_write_instruction *rw)
+			     struct cam_write_instruction *rw,
+			     void *driver_data)
 {
 	WARN_ON(1);
 	return -EINVAL;
