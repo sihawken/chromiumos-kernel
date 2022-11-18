@@ -19,21 +19,41 @@
 
 #include <trace/events/cam.h>
 
+static int root_entity_open(struct cam_obj_entity *entity,
+			    struct cam_open_instruction *opn,
+			    int pipeline_id)
+{
+	WARN_ON(1);
+	return -EINVAL;
+}
+
+static int root_entity_release(struct cam_obj_entity *entity,
+			       struct cam_release_instruction *rls,
+			       int pipeline_id)
+{
+	WARN_ON(1);
+	return -EINVAL;
+}
+
 static int root_entity_read(struct cam_obj_entity *entity,
-			    struct cam_read_instruction *rw)
+			    struct cam_read_instruction *rw,
+			    int pipeline_id)
 {
 	WARN_ON(1);
 	return -EINVAL;
 }
 
 static int root_entity_write(struct cam_obj_entity *entity,
-			     struct cam_write_instruction *rw)
+			     struct cam_write_instruction *rw,
+			     int pipeline_id)
 {
 	WARN_ON(1);
 	return -EINVAL;
 }
 
 static struct cam_entity_ops root_entity_ops = {
+	.open		= root_entity_open,
+	.release	= root_entity_release,
 	.read		= root_entity_read,
 	.write		= root_entity_write,
 };

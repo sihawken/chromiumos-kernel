@@ -60,6 +60,7 @@ static int cam_release(struct inode *inode, struct file *filp)
 {
 	struct cam_fh *fh = filp->private_data;
 
+	WARN_ON_ONCE(fh->pipeline.id != 0);
 	cam_pipeline_io_release(&fh->pipeline);
 	cam_pipeline_destroy(&fh->pipeline);
 	kfree(fh);

@@ -63,8 +63,23 @@ static void unregister_buffer(struct vcam_device *vcam, struct vcam_buffer *vb)
 	cam_buffer_unregister(vcam->cam, vb->id);
 }
 
+static int entity_open(struct cam_obj_entity *entity,
+		       struct cam_open_instruction *opn,
+		       int pipeline_id)
+{
+	return 0;
+}
+
+static int entity_release(struct cam_obj_entity *entity,
+			  struct cam_release_instruction *rls,
+			  int pipeline_id)
+{
+	return 0;
+}
+
 static int entity_read(struct cam_obj_entity *entity,
-		       struct cam_read_instruction *rw)
+		       struct cam_read_instruction *rw,
+		       int pipeline_id)
 {
 	char dummy_buffer[32] = {};
 	u64 len;
@@ -87,7 +102,8 @@ static int entity_read(struct cam_obj_entity *entity,
 }
 
 static int entity_write(struct cam_obj_entity *entity,
-			struct cam_write_instruction *rw)
+			struct cam_write_instruction *rw,
+			int pipeline_id)
 {
 	char dummy_buffer[32] = {};
 
@@ -108,12 +124,15 @@ static int entity_write(struct cam_obj_entity *entity,
 }
 
 static struct cam_entity_ops entity_ops = {
+	.open		= entity_open,
+	.release	= entity_release,
 	.read		= entity_read,
 	.write		= entity_write,
 };
 
 static int dma_importer_read(struct cam_obj_entity *entity,
-			     struct cam_read_instruction *rw)
+			     struct cam_read_instruction *rw,
+			     int pipeline_id)
 {
 	pr_info("VCAM: DMA importer read\n");
 	return 0;
@@ -178,7 +197,8 @@ out:
 }
 
 static int dma_importer_write(struct cam_obj_entity *entity,
-			      struct cam_write_instruction *rw)
+			      struct cam_write_instruction *rw,
+			      int pipeline_id)
 {
 	struct vcam_dmabuf_instruction insn;
 	struct vcam_device *vcam;

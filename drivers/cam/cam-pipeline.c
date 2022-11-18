@@ -634,6 +634,7 @@ static void cam_op_run_rw_instructions(struct cam_obj_op *op)
 	struct cam_rw_instruction_list rw_list;
 	struct cam_rw_instruction __user *payload;
 	struct cam_obj_entity *entity;
+	struct cam_pipeline *pipeline;
 	int i;
 
 	/* No execution payload, this probably was a SYNC operation */
@@ -655,6 +656,7 @@ static void cam_op_run_rw_instructions(struct cam_obj_op *op)
 	entity = op->exec_entity;
 	payload = op->exec_rw_list_addr +
 		offsetof(struct cam_rw_instruction_list, instructions);
+	pipeline = op->pipeline;
 
 	for (i = 0; i < rw_list.num_entries; i++) {
 		struct cam_rw_instruction insn;
@@ -666,11 +668,28 @@ static void cam_op_run_rw_instructions(struct cam_obj_op *op)
 		}
 
 		switch (insn.type) {
+		case CAM_OPEN_INSTRUCTION:
+			// pr_info("open");
+			ret = entity->ops->open(entity,
+						&insn.opn,
+						pipeline->id);
+			break;
+		case CAM_RELEASE_INSTRUCTION:
+			// pr_info("release");
+			ret = entity->ops->release(entity,
+						   &insn.rls,
+						   pipeline->id);
+			pipeline->id = 0;
+			break;
 		case CAM_READ_INSTRUCTION:
-			ret = entity->ops->read(entity, &insn.rd);
+			ret = entity->ops->read(entity,
+						&insn.rd,
+						pipeline->id);
 			break;
 		case CAM_WRITE_INSTRUCTION:
-			ret = entity->ops->write(entity, &insn.wr);
+			ret = entity->ops->write(entity,
+						 &insn.wr,
+						 pipeline->id);
 			break;
 		default:
 			pr_err("Invalid operation instruction type: %d\n",
@@ -680,7 +699,8 @@ static void cam_op_run_rw_instructions(struct cam_obj_op *op)
 		}
 
 		if (ret) {
-			pr_err("Operation execution error, aborting\n");
+			pr_err("Operation execution error, aborting (%d)\n",
+			       ret);
 			break;
 		}
 
@@ -1140,7 +1160,7 @@ static int cam_op_instruction_add(struct cam_pipeline *pipeline,
 				  struct cam_obj_op *op)
 {
 	op->delay_ns		= req->delay_ns;
-	op->exec_rw_list_addr	= CAM_NO_RD_WR;
+	op->exec_rw_list_addr	= (void *)CAM_NO_RD_WR;
 	op->exec_entity		= NULL;
 	req->fence_out		= CAM_NO_FENCE;
 
@@ -1212,6 +1232,8 @@ int cam_pipeline_enqueue_prepare(struct cam_pipeline *pipeline,
 	op = kzalloc(sizeof(struct cam_obj_op), GFP_KERNEL);
 	if (!op)
 		return -ENOMEM;
+
+	// pr_info("enqueuing op id = %d\n", req->id);
 
 	cam_obj_init(&op->nsobj, CAM_OBJ_TYPE_OPERATION,
 		     cam_op_release, &pipeline->ns);
