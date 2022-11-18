@@ -16,6 +16,24 @@
       "message": "Nit: Should this also be tagged with b/176992632 [venus] - fix v4l2 compliance errors? I.e.\n\n`BUG\u003db:176992632`",
       "revId": "eb1e3bf2891288e3655815d34f11ce9f50cfb145",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e10ec494_87d083cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2022-11-18T22:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5534751_47838e7d",
+      "revId": "eb1e3bf2891288e3655815d34f11ce9f50cfb145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
