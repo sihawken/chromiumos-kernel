@@ -257,6 +257,12 @@
 	};
 };
 
+&anx7625_pins {
+	pins2 {
+		bias-disable = <PINMUX_GPIO9__FUNC_GPIO9>;
+	};
+};
+
 &sound {
 	status = "okay";
 
