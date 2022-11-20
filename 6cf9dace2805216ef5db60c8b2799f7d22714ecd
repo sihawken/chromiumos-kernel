@@ -16,6 +16,24 @@
       "message": "This one looks go to me. I need to take a look",
       "revId": "6cf9dace2805216ef5db60c8b2799f7d22714ecd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd1ab824_693912ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-11-20T22:52:20Z",
+      "side": 1,
+      "message": "No duplicate patches.",
+      "parentUuid": "7614e20e_1dfffce5",
+      "revId": "6cf9dace2805216ef5db60c8b2799f7d22714ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
