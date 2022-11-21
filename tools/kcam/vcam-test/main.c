@@ -2106,6 +2106,12 @@ static void *thread_fn(void *arg)
 		return NULL;
 	}
 
+	ret = test_export_import_operations(cam);
+	if (ret) {
+		pr_err("FATAL: failure test_export_import_operations()\n");
+		return NULL;
+	}
+
 	libkc_close(cam);
 	return NULL;
 }
