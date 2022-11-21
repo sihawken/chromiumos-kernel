@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9812ba02_406ad9bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546847
+      },
+      "writtenOn": "2022-11-21T13:40:12Z",
+      "side": 1,
+      "message": "As I posted in http://b/250828901 before, now the target kernel version of io_uring is only 5.15. So, it doesn\u0027t need any backport and we just enable IO_URING.",
+      "revId": "c14c390f2e8d1b6ba3643690caaa83d86c441a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
