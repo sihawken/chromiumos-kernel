@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bc555ce_ee6f78ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2022-11-22T00:55:47Z",
+      "side": 1,
+      "message": "Merge approval for R108 : https://b.corp.google.com/issues/243487216#comment97",
+      "revId": "adbf4ea79e33ec3270ba1b45e2146923481214a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
