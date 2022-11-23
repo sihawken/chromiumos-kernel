@@ -16,6 +16,24 @@
       "message": "This CL(crrev.com/c/4048382) has the same commit log as crrev.com/c/4048381, is it intended?",
       "revId": "5f00bd82666fbd1333cc8fbf412057f26f7eec9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c289433d_ac58bb85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-11-23T10:57:41Z",
+      "side": 1,
+      "message": "No. Updated with expected commit message.",
+      "parentUuid": "61ceb6c6_c3fb8543",
+      "revId": "5f00bd82666fbd1333cc8fbf412057f26f7eec9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
