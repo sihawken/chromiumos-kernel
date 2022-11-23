@@ -467,9 +467,11 @@ static void mtk_dsi_config_vdo_timing(struct mtk_dsi *dsi)
 	writel(vm->vfront_porch, dsi->regs + DSI_VFP_NL);
 	writel(vm->vactive, dsi->regs + DSI_VACT_NL);
 
-	if (dsi->driver_data->has_size_ctl)
+	if (dsi->driver_data->has_size_ctl) {
+		pr_notice("xinlei : %s dsi size con", __func__);
 		writel(vm->vactive << 16 | vm->hactive,
 		       dsi->regs + DSI_SIZE_CON);
+	}
 
 	horizontal_sync_active_byte = (vm->hsync_len * dsi_tmp_buf_bpp - 10);
 
@@ -615,6 +617,10 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 
 	if (++dsi->refcount != 1)
 		return 0;
+
+	ret = pm_runtime_get_sync(dsi->dev);
+	if (ret < 0)
+		pr_notice("xinlei Failed to enable power domain: %d\n", ret);
 
 	switch (dsi->format) {
 	case MIPI_DSI_FMT_RGB565:
@@ -809,8 +815,8 @@ static void mtk_dsi_bridge_atomic_post_disable(struct drm_bridge *bridge,
 static const struct drm_bridge_funcs mtk_dsi_bridge_funcs = {
 	.attach = mtk_dsi_bridge_attach,
 	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
-	.atomic_disable = mtk_dsi_bridge_atomic_disable,
 	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
+	.atomic_disable = mtk_dsi_bridge_atomic_disable,
 	.atomic_enable = mtk_dsi_bridge_atomic_enable,
 	.atomic_pre_enable = mtk_dsi_bridge_atomic_pre_enable,
 	.atomic_post_disable = mtk_dsi_bridge_atomic_post_disable,
@@ -1111,12 +1117,12 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 
 	dsi->host.ops = &mtk_dsi_ops;
 	dsi->host.dev = dev;
+	dsi->dev = dev;
 	ret = mipi_dsi_host_register(&dsi->host);
 	if (ret < 0) {
 		dev_err(dev, "failed to register DSI host: %d\n", ret);
 		return ret;
 	}
-
 	dsi->driver_data = of_device_get_match_data(dev);
 
 	dsi->engine_clk = devm_clk_get(dev, "engine");
@@ -1174,6 +1180,8 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 
 	init_waitqueue_head(&dsi->irq_wait_queue);
 
+	pm_runtime_enable(dev);
+
 	platform_set_drvdata(pdev, dsi);
 
 	dsi->bridge.funcs = &mtk_dsi_bridge_funcs;
@@ -1213,8 +1221,9 @@ static const struct mtk_dsi_driver_data mt8183_dsi_driver_data = {
 
 static const struct mtk_dsi_driver_data mt8186_dsi_driver_data = {
 	.reg_cmdq_off = 0xd00,
-	.has_shadow_ctl = true,
+	.has_shadow_ctl = false,
 	.has_size_ctl = true,
+
 };
 
 static const struct of_device_id mtk_dsi_of_match[] = {
