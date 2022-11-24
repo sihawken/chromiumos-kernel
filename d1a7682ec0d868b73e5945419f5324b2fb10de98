@@ -87,6 +87,24 @@
       "parentUuid": "67b5de29_fa76aa02",
       "revId": "d1a7682ec0d868b73e5945419f5324b2fb10de98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66dcfb0b_0c115a72",
+        "filename": "drivers/cam/cam-pipeline.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-11-24T07:46:55Z",
+      "side": 1,
+      "message": "So if there is a signal you do not want to finish this worker?",
+      "parentUuid": "30e129b6_b0425a75",
+      "revId": "d1a7682ec0d868b73e5945419f5324b2fb10de98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
