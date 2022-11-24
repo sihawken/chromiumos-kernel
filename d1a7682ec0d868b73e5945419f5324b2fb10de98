@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e38dd64_7e840afe",
+        "filename": "drivers/cam/cam-pipeline.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-11-24T00:47:55Z",
+      "side": 1,
+      "message": "OK.",
+      "parentUuid": "974b6be7_c7e165a0",
+      "revId": "d1a7682ec0d868b73e5945419f5324b2fb10de98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67b5de29_fa76aa02",
         "filename": "drivers/cam/cam-pipeline.c",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2022-11-23T12:03:27Z",
       "side": 1,
       "message": "why not using cam_pipeline_active ? otherwise we will not exit when we get a signal.",
+      "revId": "d1a7682ec0d868b73e5945419f5324b2fb10de98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30e129b6_b0425a75",
+        "filename": "drivers/cam/cam-pipeline.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-11-24T00:47:55Z",
+      "side": 1,
+      "message": "What do you mean? Signals are handled in signal_pending() branch. The different state bit is used for close() path, which needs to wait until io-thread exits so that it can proceed with namespace and pipeline destruction.",
+      "parentUuid": "67b5de29_fa76aa02",
       "revId": "d1a7682ec0d868b73e5945419f5324b2fb10de98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
