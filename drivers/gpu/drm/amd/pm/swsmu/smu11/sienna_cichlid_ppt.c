@@ -345,6 +345,7 @@ sienna_cichlid_get_allowed_feature_mask(struct smu_context *smu,
 }
 
 static void sienna_cichlid_check_bxco_support(struct smu_context *smu)
+<<<<<<< HEAD   (ea2c1c Merge "CHROMIUM: iwl7000: Merge "core74-pv-63" driver update)
 {
 	struct smu_table_context *table_context = &smu->smu_table;
 	struct smu_11_0_7_powerplay_table *powerplay_table =
@@ -362,11 +363,50 @@ static void sienna_cichlid_check_bxco_support(struct smu_context *smu)
 }
 
 static int sienna_cichlid_check_powerplay_table(struct smu_context *smu)
+=======
+>>>>>>> BRANCH (38866e Linux 5.10.156-rc1)
+{
+	struct smu_table_context *table_context = &smu->smu_table;
+	struct smu_11_0_7_powerplay_table *powerplay_table =
+		table_context->power_play_table;
+<<<<<<< HEAD   (ea2c1c Merge "CHROMIUM: iwl7000: Merge "core74-pv-63" driver update)
+=======
+	struct smu_baco_context *smu_baco = &smu->smu_baco;
+	struct amdgpu_device *adev = smu->adev;
+	uint32_t val;
+>>>>>>> BRANCH (38866e Linux 5.10.156-rc1)
+
+<<<<<<< HEAD   (ea2c1c Merge "CHROMIUM: iwl7000: Merge "core74-pv-63" driver update)
+=======
+	if (powerplay_table->platform_caps & SMU_11_0_7_PP_PLATFORM_CAP_BACO ||
+	    powerplay_table->platform_caps & SMU_11_0_7_PP_PLATFORM_CAP_MACO) {
+		val = RREG32_SOC15(NBIO, 0, mmRCC_BIF_STRAP0);
+		smu_baco->platform_support =
+			(val & RCC_BIF_STRAP0__STRAP_PX_CAPABLE_MASK) ? true :
+									false;
+
+		/*
+		 * Disable BACO entry/exit completely on below SKUs to
+		 * avoid hardware intermittent failures.
+		 */
+		if (((adev->pdev->device == 0x73A1) &&
+		    (adev->pdev->revision == 0x00)) ||
+		    ((adev->pdev->device == 0x73BF) &&
+		    (adev->pdev->revision == 0xCF)) ||
+		    ((adev->pdev->device == 0x7422) &&
+		    (adev->pdev->revision == 0x00)))
+			smu_baco->platform_support = false;
+
+	}
+}
+
+static int sienna_cichlid_check_powerplay_table(struct smu_context *smu)
 {
 	struct smu_table_context *table_context = &smu->smu_table;
 	struct smu_11_0_7_powerplay_table *powerplay_table =
 		table_context->power_play_table;
 
+>>>>>>> BRANCH (38866e Linux 5.10.156-rc1)
 	if (powerplay_table->platform_caps & SMU_11_0_7_PP_PLATFORM_CAP_HARDWAREDC)
 		smu->dc_controlled_by_gpio = true;
 
@@ -2195,6 +2235,7 @@ static int sienna_cichlid_baco_enter(struct smu_context *smu)
 		return smu_v11_0_baco_enter(smu);
 }
 
+<<<<<<< HEAD   (ea2c1c Merge "CHROMIUM: iwl7000: Merge "core74-pv-63" driver update)
 static int sienna_cichlid_baco_exit(struct smu_context *smu)
 {
 	struct amdgpu_device *adev = smu->adev;
@@ -2206,6 +2247,9 @@ static int sienna_cichlid_baco_exit(struct smu_context *smu)
 	} else {
 		return smu_v11_0_baco_exit(smu);
 	}
+=======
+	return true;
+>>>>>>> BRANCH (38866e Linux 5.10.156-rc1)
 }
 
 static bool sienna_cichlid_is_mode1_reset_supported(struct smu_context *smu)

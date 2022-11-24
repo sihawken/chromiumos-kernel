@@ -2218,6 +2218,19 @@ static void arcturus_get_unique_id(struct smu_context *smu)
 	sprintf(adev->serial, "%llx", id);
 }
 
+<<<<<<< HEAD   (ea2c1c Merge "CHROMIUM: iwl7000: Merge "core74-pv-63" driver update)
+=======
+static bool arcturus_is_baco_supported(struct smu_context *smu)
+{
+	struct amdgpu_device *adev = smu->adev;
+
+	if (!smu_v11_0_baco_is_support(smu) || amdgpu_sriov_vf(adev))
+		return false;
+
+	return true;
+}
+
+>>>>>>> BRANCH (38866e Linux 5.10.156-rc1)
 static int arcturus_set_df_cstate(struct smu_context *smu,
 				  enum pp_df_cstate state)
 {
