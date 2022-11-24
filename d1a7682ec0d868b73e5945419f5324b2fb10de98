@@ -123,6 +123,24 @@
       "parentUuid": "66dcfb0b_0c115a72",
       "revId": "d1a7682ec0d868b73e5945419f5324b2fb10de98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff810078_252cd1a8",
+        "filename": "drivers/cam/cam-pipeline.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-11-24T08:48:45Z",
+      "side": 1,
+      "message": "It means that I did not see the break. Just the continue.... Ignore me ;)\t\t\n\n```\n        if (signal_pending(current)) {\n\t\t\tstruct ksignal ksig;\n\n\t\t\tif (!get_signal(\u0026ksig))\n\t\t\t\tcontinue;\n\n\t\t\tclear_bit(CAM_PIPELINE_IO_ACTIVE, \u0026pipeline-\u003eio_state);\n\t\t\tbreak;\n\t\t}\n```",
+      "parentUuid": "0d55e139_fd83be96",
+      "revId": "d1a7682ec0d868b73e5945419f5324b2fb10de98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
