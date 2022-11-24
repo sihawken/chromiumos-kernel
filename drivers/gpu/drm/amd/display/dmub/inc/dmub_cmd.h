@@ -1425,9 +1425,21 @@ struct dmub_cmd_psr_copy_settings_data {
 	 */
 	uint8_t panel_inst;
 	/**
+	 * DSC enable status in driver
+	 */
+	uint8_t dsc_enable_status;
+	/*
+	 * Use FSM state for PSR power up/down
+	 */
+       uint8_t use_phy_fsm;
+	/**
+	 * WA for PSR1 on specific TCON, require frame delay for frame re-lock
+	 */
+	uint8_t relock_delay_frame_cnt;
+	/**
 	 * Explicit padding to 4 byte boundary.
 	 */
-	uint8_t pad3[4];
+	uint8_t pad3;
 };
 
 /**
