@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76ec2508_7994c9cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449895
+      },
+      "writtenOn": "2022-11-25T09:50:37Z",
+      "side": 1,
+      "message": "I verify the CL with R109:15236.17.0 and it works well,\n\nplease help to merge the CL, thanks.",
+      "revId": "55c6dc841f486433f2bad322575dbf6f868a1ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
