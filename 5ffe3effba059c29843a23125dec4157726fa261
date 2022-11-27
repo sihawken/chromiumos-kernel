@@ -16,6 +16,23 @@
       "message": "Thanks.",
       "revId": "5ffe3effba059c29843a23125dec4157726fa261",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db06fab9_1b29ed22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1563168
+      },
+      "writtenOn": "2022-11-27T21:08:23Z",
+      "side": 1,
+      "message": "استعادة جميع البرامج الأساسية الإفتراضي مجانا مدى الحياة على جهاز Android تثبيت تلقائي",
+      "revId": "5ffe3effba059c29843a23125dec4157726fa261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
