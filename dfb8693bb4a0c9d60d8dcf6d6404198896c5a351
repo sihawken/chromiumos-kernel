@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eea0f4e_e5f582de",
+        "filename": "arch/x86/kvm/vmx/pkvm/hyp/iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1519157
+      },
+      "writtenOn": "2022-11-27T02:43:26Z",
+      "side": 1,
+      "message": "The translation type of context entry needs to be checked no matter sdata-\u003eshadow_pa is NULL or not[1]. Then, if the translation type is CONTEXT_TT_PASS_THROUGH, we can ensure the protection by using host EPT and CONTEXT_TT_PASS_THROUGH as the patch does here. Thanks.\n\n[1] According to vt-d spec, if the ecap.bit6 (PT) \u003d\u003d 0, then there is a I/O paging table in host VM with static 1:1 mapping.",
+      "revId": "dfb8693bb4a0c9d60d8dcf6d6404198896c5a351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
