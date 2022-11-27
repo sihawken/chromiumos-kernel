@@ -34,6 +34,24 @@
       "parentUuid": "8eea0f4e_e5f582de",
       "revId": "dfb8693bb4a0c9d60d8dcf6d6404198896c5a351",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "debf477c_49f16167",
+        "filename": "arch/x86/kvm/vmx/pkvm/hyp/iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1530042
+      },
+      "writtenOn": "2022-11-27T20:54:03Z",
+      "side": 1,
+      "message": "Yeah, I agree we shouldn\u0027t trust the host and should use TT_MULTI_LEVEL and host EPT whenever the host uses TT_PASS_THROUGH, no matter shadow_pa is 0 or not. Basically that\u0027s what my next patch CL:4057629 is already doing, but I overlooked that we should not just ensure TT_MULTI_LEVEL but also ensure using the host EPT, not whatever address the host puts in the virtual context entry. Thanks for catching this.",
+      "parentUuid": "20c797cd_8d649066",
+      "revId": "dfb8693bb4a0c9d60d8dcf6d6404198896c5a351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
