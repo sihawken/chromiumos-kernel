@@ -16,6 +16,24 @@
       "message": "The translation type of context entry needs to be checked no matter sdata-\u003eshadow_pa is NULL or not[1]. Then, if the translation type is CONTEXT_TT_PASS_THROUGH, we can ensure the protection by using host EPT and CONTEXT_TT_PASS_THROUGH as the patch does here. Thanks.\n\n[1] According to vt-d spec, if the ecap.bit6 (PT) \u003d\u003d 0, then there is a I/O paging table in host VM with static 1:1 mapping.",
       "revId": "dfb8693bb4a0c9d60d8dcf6d6404198896c5a351",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20c797cd_8d649066",
+        "filename": "arch/x86/kvm/vmx/pkvm/hyp/iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1519157
+      },
+      "writtenOn": "2022-11-27T04:18:09Z",
+      "side": 1,
+      "message": "After checking the code and the Spec again, in the case of [1], the virtual context entry type populated by host VM is CONTEXT_TT_MULTI_LEVEL, instead of CONTEXT_TT_PASS_THROUGH. So, as long as the vIOMMU driver in host VM is working properly, we don\u0027t have anything to worry about here.\n\nHowever, we probably cannot count on host so much. That\u0027s why I think we\u0027d better check the context type first without any assumptions. I guess the flow in this sync_shadow_context_entry() could be:\n1) Check which mode is being used, legacy mode or scalable mode.\n2) If the legacy mode is being used, check the contexty entry type to see if it\u0027s TT_PASS_THROUGH. If yes, use MULTI_LEVEL and host ept to ensure the protection. If no, align with 2nd-stage paging table shadowing method (which is not supported yet).\n3) For the scalable mode, we just keep the current logic.\n\nWhat do you think?",
+      "parentUuid": "8eea0f4e_e5f582de",
+      "revId": "dfb8693bb4a0c9d60d8dcf6d6404198896c5a351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
