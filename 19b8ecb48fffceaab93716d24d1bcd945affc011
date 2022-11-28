@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f33eaf3c_ebef8051",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-11-28T17:15:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90416c6f_532596a0",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 5
+      },
+      "revId": "19b8ecb48fffceaab93716d24d1bcd945affc011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab69c461_619294fa",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff9a4b22_003bee75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-11-28T17:15:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab69c461_619294fa",
+      "range": {
+        "startLine": 17,
+        "startChar": 18,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "19b8ecb48fffceaab93716d24d1bcd945affc011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c888b73_09145332",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-12T22:03:22Z",
       "side": 1,
       "message": "nit: reorder BUG over TEST (looks... cleaner)",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "19b8ecb48fffceaab93716d24d1bcd945affc011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3884a0b7_c95bcb0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-11-28T17:15:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c888b73_09145332",
       "range": {
         "startLine": 22,
         "startChar": 0,
