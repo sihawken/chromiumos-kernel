@@ -26,6 +26,7 @@
  * vb2_create_framevec() - map virtual addresses to pfns
  * @start:	Virtual user address where we start mapping
  * @length:	Length of a range to map
+ * @write:	Should we map for writing into the area
  *
  * This function allocates and fills in a vector with pfns corresponding to
  * virtual address range passed in arguments. If pfns have corresponding pages,
@@ -34,7 +35,8 @@
  * failure. Returned vector needs to be freed via vb2_destroy_pfnvec().
  */
 struct frame_vector *vb2_create_framevec(unsigned long start,
-					 unsigned long length)
+					 unsigned long length,
+					 bool write)
 {
 	int ret;
 	unsigned long first, last;
@@ -48,7 +50,11 @@ struct frame_vector *vb2_create_framevec(unsigned long start,
 	vec = frame_vector_create(nr);
 	if (!vec)
 		return ERR_PTR(-ENOMEM);
+<<<<<<< HEAD   (6e6758 FROMGIT: drm/shmem-helper: Remove errant put in error path)
 	ret = get_vaddr_frames(start & PAGE_MASK, nr, flags, vec);
+=======
+	ret = get_vaddr_frames(start & PAGE_MASK, nr, write, vec);
+>>>>>>> CHANGE (43ca73 FROMGIT: media: videobuf2: revert "get_userptr: buffers are )
 	if (ret < 0)
 		goto out_destroy;
 	/* We accept only complete set of PFNs */
