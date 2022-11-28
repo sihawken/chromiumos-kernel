@@ -16,6 +16,23 @@
       "message": "Merge request to 100 has to be requested first.\nIf the SSD is not used on any device, it is not needed.",
       "revId": "a468a00ff171b54edb95190588fdd2ae0e8382b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f205183b_b841a8db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1563337
+      },
+      "writtenOn": "2022-11-28T02:36:03Z",
+      "side": 1,
+      "message": "rmove",
+      "revId": "a468a00ff171b54edb95190588fdd2ae0e8382b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
