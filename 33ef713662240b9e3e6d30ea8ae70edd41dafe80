@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "223245ab_56079df5",
+        "filename": "mm/memfd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2022-11-28T21:28:15Z",
+      "side": 1,
+      "message": "nit: I\u0027m not sure if it\u0027s enforced in this part of the kernel, but some maintainers prefer \"Reverse Christmas Tree\" style for variable declartions (longest first), so this should probably be moved to the top of the list.",
+      "revId": "33ef713662240b9e3e6d30ea8ae70edd41dafe80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
