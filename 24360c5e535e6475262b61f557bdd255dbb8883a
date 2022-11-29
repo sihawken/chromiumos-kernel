@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c012d6_4b9a47ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-11-29T19:04:01Z",
+      "side": 1,
+      "message": "Waiting on Billy to validate core74HF before +2.",
+      "revId": "24360c5e535e6475262b61f557bdd255dbb8883a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
