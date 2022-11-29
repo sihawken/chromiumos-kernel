@@ -646,6 +646,14 @@ int virtio_video_cmd_resource_queue(struct virtio_video *vv, uint32_t stream_id,
 	struct virtio_video_vbuffer *vbuf;
 	size_t resp_size = sizeof(struct virtio_video_resource_queue_resp);
 
+        // Preparing structures to get information about type of device
+        // (encoder or decoder)
+        struct vb2_v4l2_buffer *v4l2_vb = &virtio_vb->v4l2_m2m_vb.vb;
+        struct vb2_buffer *vb = &v4l2_vb->vb2_buf;
+        struct vb2_queue *vb2_queue = vb->vb2_queue;
+        struct virtio_video_stream *stream = vb2_get_drv_priv(vb2_queue);
+        struct virtio_video_device *vvd = to_virtio_vd(stream->video_dev);
+
 	req_p = virtio_video_alloc_req_resp(vv,
 					    &virtio_video_cmd_resource_queue_cb,
 					    &vbuf, sizeof(*req_p), resp_size,
@@ -666,6 +674,11 @@ int virtio_video_cmd_resource_queue(struct virtio_video *vv, uint32_t stream_id,
 	if (queue_type == VIRTIO_VIDEO_QUEUE_TYPE_INPUT)
 		req_p->timestamp = cpu_to_le64(
 			virtio_vb->v4l2_m2m_vb.vb.vb2_buf.timestamp);
+
+        // Converting timestamp to usec for encoder to keep compatibility
+        // with lower layers
+        if(vvd->type==VIRTIO_VIDEO_DEVICE_ENCODER)
+                req_p->timestamp /= 1000;
 
 	for (i = 0; i < num_data_size; ++i)
 		req_p->data_sizes[i] = cpu_to_le32(data_size[i]);
