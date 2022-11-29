@@ -128,6 +128,24 @@
       "parentUuid": "7a4a426b_f2226b1e",
       "revId": "efbbfd663933f84b1b86f4874b33474fcf8f7241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a214217_d0e1fe15",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-voltorb.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-11-29T08:05:57Z",
+      "side": 1,
+      "message": "no, you didn\u0027t inherit from steelix. You inherit from corsola and copy most of the content from steelix.",
+      "parentUuid": "e766b3d2_c647b1b3",
+      "revId": "efbbfd663933f84b1b86f4874b33474fcf8f7241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
