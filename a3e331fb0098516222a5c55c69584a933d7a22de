@@ -118,6 +118,30 @@
       },
       "revId": "a3e331fb0098516222a5c55c69584a933d7a22de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61a25fb6_30ec6085",
+        "filename": "drivers/media/pci/intel/ipu-isys-video.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1277279
+      },
+      "writtenOn": "2022-11-29T07:05:05Z",
+      "side": 1,
+      "message": "We can submit a separate patch to cleanup for we need to run full tests before porting changes into Chromium. is it okay?",
+      "parentUuid": "7262838b_c1b3072f",
+      "range": {
+        "startLine": 597,
+        "startChar": 0,
+        "endLine": 634,
+        "endChar": 36
+      },
+      "revId": "a3e331fb0098516222a5c55c69584a933d7a22de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
