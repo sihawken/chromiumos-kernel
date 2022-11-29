@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08b487d8_9c3f7049",
+        "filename": "drivers/media/pci/intel/ipu-isys-video.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-11-29T02:21:57Z",
+      "side": 1,
+      "message": "So -\u003estream_opened is modified under isys-\u003elock but read locklessly. Can the value change concurrently? E.g.\n\n```\n CPU0                                     CPU1\n if (av-\u003eisys-\u003estream_opened \u003e 1)\n                                          av-\u003eisys-\u003estream_opened--;\n    set_buttress_isys_freq(av, true);\n```\n\nWhat will happen if we wrongly set freq to maximum? Do we need to call set_buttress_isys_freq() under the isys-\u003elock?",
+      "range": {
+        "startLine": 597,
+        "startChar": 0,
+        "endLine": 634,
+        "endChar": 36
+      },
+      "revId": "a3e331fb0098516222a5c55c69584a933d7a22de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
