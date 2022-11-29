@@ -212,6 +212,24 @@
       "parentUuid": "9a214217_d0e1fe15",
       "revId": "efbbfd663933f84b1b86f4874b33474fcf8f7241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c2aea0c_3251d7ac",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-voltorb.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-11-29T09:46:13Z",
+      "side": 1,
+      "message": "so you voltorb.dtsi should inherit from steelix.dtsi, instead of corsola.dtsi and copy almost everything.",
+      "parentUuid": "88ed3edb_7dabc76d",
+      "revId": "efbbfd663933f84b1b86f4874b33474fcf8f7241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
