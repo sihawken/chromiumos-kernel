@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca1fe11f_76aa5456",
+        "filename": "sound/soc/sof/amd/acp-common.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-11-29T05:00:56Z",
+      "side": 1,
+      "message": "change to U32",
+      "revId": "fee04de6704f028fceb35032fb2ad8cd0768ff07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a03a0da_2d13c1bb",
+        "filename": "sound/soc/sof/amd/acp-ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-11-29T05:00:56Z",
+      "side": 1,
+      "message": "refactor code",
+      "revId": "fee04de6704f028fceb35032fb2ad8cd0768ff07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
