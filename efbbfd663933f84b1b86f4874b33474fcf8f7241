@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e97796e7_56b51110",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-voltorb-sku589824.dts",
+        "patchSetId": 24
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1503037
+      },
+      "writtenOn": "2022-11-29T09:43:33Z",
+      "side": 1,
+      "message": "OK， i will create a separate CL later.",
+      "parentUuid": "4a8be215_b6055456",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "efbbfd663933f84b1b86f4874b33474fcf8f7241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a4a426b_f2226b1e",
@@ -168,6 +192,24 @@
       "side": 1,
       "message": "no, you didn\u0027t inherit from steelix. You inherit from corsola and copy most of the content from steelix.",
       "parentUuid": "e766b3d2_c647b1b3",
+      "revId": "efbbfd663933f84b1b86f4874b33474fcf8f7241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ed3edb_7dabc76d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-voltorb.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1503037
+      },
+      "writtenOn": "2022-11-29T09:43:33Z",
+      "side": 1,
+      "message": "OK, i got it.  voltorb is mostly same as steelix, voltorb.dtsi copy from steelix.dtsi and add voltorb\u0027s  touchscreen, remove pen. So there are other points of doubt？",
+      "parentUuid": "9a214217_d0e1fe15",
       "revId": "efbbfd663933f84b1b86f4874b33474fcf8f7241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
