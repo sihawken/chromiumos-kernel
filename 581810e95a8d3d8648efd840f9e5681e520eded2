@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b69bcbb_934f1216",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-voltorb-sku589825.dts",
+        "patchSetId": 25
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2022-11-29T09:16:26Z",
+      "side": 1,
+      "message": "I don\u0027t think we need a \u0027T\u0027 here.\nBoth dts files and all the SKUs are using (T) setting. Not just the unprovisioned SKU.",
+      "range": {
+        "startLine": 11,
+        "startChar": 38,
+        "endLine": 11,
+        "endChar": 41
+      },
+      "revId": "581810e95a8d3d8648efd840f9e5681e520eded2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

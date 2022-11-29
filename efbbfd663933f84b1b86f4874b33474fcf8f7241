@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a8be215_b6055456",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-voltorb-sku589824.dts",
+        "patchSetId": 24
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2022-11-29T09:16:26Z",
+      "side": 1,
+      "message": "We should still move these common settings into dtsi because:\n1. All settings in this CL are for mt8186t.\n2. We plan to use mt8186t for all Voltorb SKUs from the next phase.\n\nAs for the mt8186 (non-t) SKU in proto,\nCan you create another dts file for google,voltorb-rev0-sku589824 in a separate CL?",
+      "parentUuid": "0aa3fea8_64992b8e",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "efbbfd663933f84b1b86f4874b33474fcf8f7241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a4a426b_f2226b1e",
         "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-voltorb.dtsi",
         "patchSetId": 24
