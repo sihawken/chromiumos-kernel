@@ -45,6 +45,23 @@
       },
       "revId": "efbbfd663933f84b1b86f4874b33474fcf8f7241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a4a426b_f2226b1e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-voltorb.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-11-29T05:47:19Z",
+      "side": 1,
+      "message": "The file is mostly the same as steelix.dtsi. Can you inherit from that and add diffs instead of inherit from corsola.dtsi \u0026 copy mostly everything?",
+      "revId": "efbbfd663933f84b1b86f4874b33474fcf8f7241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
