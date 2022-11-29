@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df4138a5_877638fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2022-11-29T04:30:13Z",
+      "side": 1,
+      "message": "Merge approval for R108: https://buganizer.corp.google.com/issues/257208301#comment51",
+      "revId": "18cc1aaea9d682b5aa1fbb17438336598902b162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
