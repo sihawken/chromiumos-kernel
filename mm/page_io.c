@@ -288,6 +288,9 @@ int __swap_writepage(struct page *page, struct writeback_control *wbc,
 		return 0;
 	}
 
+	if (ret == AOP_WRITEPAGE_ACTIVATE || ret == AOP_WRITEPAGE_CLEAN)
+		return ret;
+
 	bio = bio_alloc(GFP_NOIO, 1);
 	bio_set_dev(bio, sis->bdev);
 	bio->bi_iter.bi_sector = swap_page_sector(page);

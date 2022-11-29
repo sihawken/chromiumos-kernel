@@ -1127,6 +1127,11 @@ static pageout_t pageout(struct page *page, struct address_space *mapping)
 			return PAGE_ACTIVATE;
 		}
 
+		if (res == AOP_WRITEPAGE_CLEAN) {
+			ClearPageReclaim(page);
+			return PAGE_CLEAN;
+		}
+
 		if (!PageWriteback(page)) {
 			/* synchronous write or broken a_ops? */
 			ClearPageReclaim(page);
@@ -1734,10 +1739,10 @@ retry:
 					goto keep;
 				if (PageDirty(page) || PageWriteback(page))
 					goto keep_locked;
-				mapping = page_mapping(page);
 				fallthrough;
-			case PAGE_CLEAN:
 				; /* try to free the page below */
+			case PAGE_CLEAN:
+				mapping = page_mapping(page);
 			}
 		}
 

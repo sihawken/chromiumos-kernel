@@ -34,6 +34,7 @@
 #include <linux/debugfs.h>
 #include <linux/cpuhotplug.h>
 #include <linux/part_stat.h>
+#include <linux/fs.h>
 
 #include "zram_drv.h"
 
@@ -1359,6 +1360,15 @@ static int __zram_bvec_write(struct zram *zram, struct bio_vec *bvec,
 	mem = kmap_atomic(page);
 	if (page_same_filled(mem, &element)) {
 		kunmap_atomic(mem);
+
+		/*
+		 * If this page is filled with zeros rather than storing it as a
+		 * same page just bubble up AOP_WRITEPAGE_CLEAN. This will cause
+		 * the page to just be dropped rather than remaining swapped.
+		 */
+		if (!element && !bio)
+			return AOP_WRITEPAGE_CLEAN;
+
 		/* Free memory associated with this sector now. */
 		flags = ZRAM_SAME;
 		atomic64_inc(&zram->stats.same_pages);
@@ -1694,7 +1704,9 @@ out:
 	 * bio->bi_end_io does things to handle the error
 	 * (e.g., SetPageError, set_page_dirty and extra works).
 	 */
-	if (unlikely(ret < 0))
+	if (unlikely(ret < 0) ||
+			ret == AOP_WRITEPAGE_CLEAN ||
+			ret == AOP_WRITEPAGE_ACTIVATE)
 		return ret;
 
 	switch (ret) {
