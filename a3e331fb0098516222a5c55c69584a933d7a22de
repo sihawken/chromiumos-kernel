@@ -22,6 +22,30 @@
       },
       "revId": "a3e331fb0098516222a5c55c69584a933d7a22de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54e4844d_062c1b57",
+        "filename": "drivers/media/pci/intel/ipu-isys-video.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1277279
+      },
+      "writtenOn": "2022-11-29T03:19:47Z",
+      "side": 1,
+      "message": "Thanks for reviewing.\nput_stream_opened and get_stream_opened are protected by stream_mutex. calling flow likes below:\n\tmutex_lock(\u0026av-\u003eisys-\u003estream_mutex);\n        ...\n\tipu_isys_video_set_streaming(); // call put_stream_opened or get_stream_opened\n        ...\n\tmutex_unlock(\u0026av-\u003eisys-\u003estream_mutex);",
+      "parentUuid": "08b487d8_9c3f7049",
+      "range": {
+        "startLine": 597,
+        "startChar": 0,
+        "endLine": 634,
+        "endChar": 36
+      },
+      "revId": "a3e331fb0098516222a5c55c69584a933d7a22de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
