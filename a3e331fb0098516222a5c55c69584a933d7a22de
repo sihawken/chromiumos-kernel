@@ -70,6 +70,30 @@
       },
       "revId": "a3e331fb0098516222a5c55c69584a933d7a22de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f03de667_4b900dd7",
+        "filename": "drivers/media/pci/intel/ipu-isys-video.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2022-11-29T04:58:06Z",
+      "side": 1,
+      "message": "Yes, I think we can remove the spinlock here.",
+      "parentUuid": "2be763bb_a57c994d",
+      "range": {
+        "startLine": 597,
+        "startChar": 0,
+        "endLine": 634,
+        "endChar": 36
+      },
+      "revId": "a3e331fb0098516222a5c55c69584a933d7a22de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
