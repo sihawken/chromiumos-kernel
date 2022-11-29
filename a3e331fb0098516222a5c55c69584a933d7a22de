@@ -94,6 +94,30 @@
       },
       "revId": "a3e331fb0098516222a5c55c69584a933d7a22de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7262838b_c1b3072f",
+        "filename": "drivers/media/pci/intel/ipu-isys-video.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-11-29T07:00:21Z",
+      "side": 1,
+      "message": "OK, will you submit a separate patch or shall we wait for v3?",
+      "parentUuid": "f03de667_4b900dd7",
+      "range": {
+        "startLine": 597,
+        "startChar": 0,
+        "endLine": 634,
+        "endChar": 36
+      },
+      "revId": "a3e331fb0098516222a5c55c69584a933d7a22de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
