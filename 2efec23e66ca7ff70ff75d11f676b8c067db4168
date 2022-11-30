@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7617bda_0da4445c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-voltorb.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1503037
+      },
+      "writtenOn": "2022-11-30T03:59:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb472941_26a4e1a5",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 37
+      },
+      "revId": "2efec23e66ca7ff70ff75d11f676b8c067db4168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44ef7b33_d8bf284f",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-29T11:25:39Z",
       "side": 1,
       "message": "ditto.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "2efec23e66ca7ff70ff75d11f676b8c067db4168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "925f6ad8_4e786374",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-voltorb.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1503037
+      },
+      "writtenOn": "2022-11-30T03:59:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44ef7b33_d8bf284f",
       "range": {
         "startLine": 10,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dacb5f86_eeeed153",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-voltorb.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1503037
+      },
+      "writtenOn": "2022-11-30T03:59:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6b5a712_4a277426",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 3
+      },
+      "revId": "2efec23e66ca7ff70ff75d11f676b8c067db4168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb0276dd_1b4fbdde",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "096eed51_1146ffa8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-voltorb.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1503037
+      },
+      "writtenOn": "2022-11-30T03:59:03Z",
+      "side": 1,
+      "message": "/delete-node/ \u0026touchscreen or disabled?",
+      "parentUuid": "cb0276dd_1b4fbdde",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 12
+      },
+      "revId": "2efec23e66ca7ff70ff75d11f676b8c067db4168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a59e16b_d77ed6b3",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-11-29T11:25:39Z",
       "side": 1,
       "message": "this is same as steelix, no need to copy again.",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "2efec23e66ca7ff70ff75d11f676b8c067db4168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab70430a_11ead782",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-voltorb.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1503037
+      },
+      "writtenOn": "2022-11-30T03:59:03Z",
+      "side": 1,
+      "message": "voltorb keymap is diff from steelix.",
+      "parentUuid": "4a59e16b_d77ed6b3",
       "range": {
         "startLine": 36,
         "startChar": 1,
