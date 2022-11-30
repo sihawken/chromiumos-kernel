@@ -22,6 +22,30 @@
       },
       "revId": "70b1fdd01ff55f69222886ea4f820e1adfaeba1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2158282d_2dedc36e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-voltorb.dtsi",
+        "patchSetId": 31
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1503037
+      },
+      "writtenOn": "2022-11-30T08:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28741fcf_f6fddb5b",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 2
+      },
+      "revId": "70b1fdd01ff55f69222886ea4f820e1adfaeba1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
