@@ -52,6 +52,24 @@
       "parentUuid": "5abd1f42_8e507739",
       "revId": "73501df98147b420d5588cdef9cd057f0e097039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "722e76ca_961d3104",
+        "filename": "drivers/cam/cam-ioctl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-11-30T08:11:07Z",
+      "side": 0,
+      "message": "Well I can add it back. We probably need to have it in once place only - in prepare(), when we access the pages for the first time.",
+      "parentUuid": "70d10223_53c7e647",
+      "revId": "73501df98147b420d5588cdef9cd057f0e097039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
