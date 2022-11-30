@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f4e195d_cb461a77",
+        "filename": "drivers/cam/cam-pipeline.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2022-11-30T07:33:49Z",
+      "side": 1,
+      "message": "s/preapre/prepare ?\n\nwe could change this later if it is a typo",
+      "revId": "0cb20d3470aa58a15651b34d7979b9ded357ae97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7bab72b_98210a80",
+        "filename": "drivers/cam/cam-pipeline.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2022-11-30T07:33:49Z",
+      "side": 1,
+      "message": "s/submit/cancel ?\n\nwe could change this later if it is a typo",
+      "revId": "0cb20d3470aa58a15651b34d7979b9ded357ae97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

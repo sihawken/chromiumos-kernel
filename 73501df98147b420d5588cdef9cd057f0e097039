@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5566de42_eda2678f",
+        "filename": "drivers/cam/cam-ioctl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2022-11-30T07:33:49Z",
+      "side": 0,
+      "message": "why did you delete this line?\n\nI think this information is still useful to figure out where the error was.",
+      "revId": "73501df98147b420d5588cdef9cd057f0e097039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
