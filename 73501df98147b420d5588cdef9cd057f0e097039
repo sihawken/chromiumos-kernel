@@ -34,6 +34,24 @@
       "parentUuid": "5566de42_eda2678f",
       "revId": "73501df98147b420d5588cdef9cd057f0e097039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70d10223_53c7e647",
+        "filename": "drivers/cam/cam-ioctl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2022-11-30T08:08:20Z",
+      "side": 0,
+      "message": "thanks, I understood the policy here. I think it makes sense.\n\nI was merely thinking it might be just useful if the user is not sure about which operation led to EFAULT. As a second thought, this should be rare because operations are in a contiguous array.",
+      "parentUuid": "5abd1f42_8e507739",
+      "revId": "73501df98147b420d5588cdef9cd057f0e097039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
