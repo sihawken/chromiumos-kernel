@@ -63,7 +63,6 @@ static void cam_in_syncfile_release(struct cam_obj *nsobj)
 	if (sf->in.fence)
 		dma_fence_remove_callback(sf->in.fence, &sf->in.cb);
 	dma_fence_put(sf->in.fence);
-	cam_graph_node_unlink(nsobj);
 	kfree(sf);
 }
 
@@ -72,7 +71,7 @@ static void cam_in_syncfile_release_work(struct work_struct *work)
 	struct cam_obj_syncfile *sf;
 
 	sf = container_of(work, struct cam_obj_syncfile, in.release_work);
-	cam_syncfile_unregister(sf);
+	cam_obj_deinit(&sf->nsobj);
 }
 
 static void cam_syncfile_fence_cb(struct dma_fence *f, struct dma_fence_cb *cb)
@@ -205,7 +204,6 @@ static void cam_out_syncfile_release(struct cam_obj *nsobj)
 {
 	struct cam_obj_syncfile *sf = nsobj_to_cam_out_syncfile(nsobj);
 
-	cam_graph_node_unlink(nsobj);
 	kfree(sf);
 }
 
@@ -214,7 +212,7 @@ static void cam_dma_fence_release(struct dma_fence *fence)
 	struct cam_obj_syncfile *sf;
 
 	sf = container_of(fence, struct cam_obj_syncfile, out.fence);
-	cam_syncfile_unregister(sf);
+	cam_obj_deinit(&sf->nsobj);
 }
 
 static const char *cam_dma_fence_driver_name(struct dma_fence *fence)
@@ -321,4 +319,18 @@ int cam_drain_out_syncfile(struct cam_obj_syncfile *sf)
 
 	dma_fence_put(&sf->out.fence);
 	return 0;
+}
+
+/*
+ * Syncfiles are special, they have a lifespan that is controlled by the
+ * dma_fence, which can be imported/exported by many parties. So we need
+ * to orphan syncfile objects as soon as possible to detach them from
+ * namespaces. Otherwise final dma_fence_put() may come in when pipeline
+ * is already destroyed and there is no namespace anymore, but syncfile
+ * ->release still will attempt to remove that object from its namespace.
+ */
+void cam_syncfile_abandon(struct cam_obj_syncfile *sf)
+{
+	cam_graph_node_unlink(&sf->nsobj);
+	cam_obj_remove(&sf->nsobj);
 }

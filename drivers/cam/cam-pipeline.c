@@ -934,6 +934,7 @@ static int cam_fence_in_dependency_add(struct cam_pipeline *pipeline,
 	if (ret)
 		goto error;
 
+	cam_syncfile_abandon(syncfile);
 	return 0;
 
 error:
@@ -963,6 +964,7 @@ static int cam_fence_out_dependency_add(struct cam_pipeline *pipeline,
 	if (!op->out_syncfile)
 		return -EINVAL;
 
+	cam_syncfile_abandon(op->out_syncfile);
 	req->fence_out = cam_out_syncfile_fd(op->out_syncfile);
 	return 0;
 }

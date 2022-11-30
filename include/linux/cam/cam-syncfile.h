@@ -70,6 +70,8 @@ void cam_syncfile_put(struct cam_obj_syncfile *sf);
 
 bool cam_in_syncfile_activate_signal(struct cam_op_signal *sig);
 
+void cam_syncfile_abandon(struct cam_obj_syncfile *sf);
+
 int cam_fire_out_syncfile_signal(struct cam_obj_syncfile *sf);
 int cam_drain_in_syncfiles(struct cam_device *cam);
 int cam_drain_out_syncfile(struct cam_obj_syncfile *sf);
