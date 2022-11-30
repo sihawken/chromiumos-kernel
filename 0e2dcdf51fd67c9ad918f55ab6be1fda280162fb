@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35ed2f49_cf445584",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1413497
+      },
+      "writtenOn": "2022-11-30T02:07:54Z",
+      "side": 1,
+      "message": "Please keep the correct labels format and order:\nBUG\u003db:230794145\nTEST\u003dandroid.media.cts.VideoCodecTest#testBasicAVCCBR\n\nChange-Id: I67222bca7dc5e8eb829f519b0235c4320ce37264",
+      "revId": "0e2dcdf51fd67c9ad918f55ab6be1fda280162fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35340ee5_a5609903",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1413497
+      },
+      "writtenOn": "2022-11-30T02:07:54Z",
+      "side": 1,
+      "message": "This condition check is against the comment above (\"the driver MUST set it to 0\"). At least a comment should be added, how can we end up with `virtio_vb-\u003etimestamp !\u003d 0`",
+      "revId": "0e2dcdf51fd67c9ad918f55ab6be1fda280162fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
