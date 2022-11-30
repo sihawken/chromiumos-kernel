@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04fc6293_824de08a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-voltorb-sku589824.dts",
+        "patchSetId": 28
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-11-30T05:31:06Z",
+      "side": 1,
+      "message": "why not put this in voltorb.dtsi?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 2
+      },
+      "revId": "7183fef7cf1dfcafcc67d542e9ecef54208ab4bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "208f9672_d7c298b8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-voltorb.dtsi",
+        "patchSetId": 28
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-11-30T05:31:06Z",
+      "side": 1,
+      "message": "you should put in \n```\n/ {\n  /delete-node/ \u0026gpio_keys;\n};\n```",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "7183fef7cf1dfcafcc67d542e9ecef54208ab4bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
