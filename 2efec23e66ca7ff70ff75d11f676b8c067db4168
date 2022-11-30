@@ -234,6 +234,30 @@
       },
       "revId": "2efec23e66ca7ff70ff75d11f676b8c067db4168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c04355c0_aef51e5d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-voltorb.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-11-30T05:28:13Z",
+      "side": 1,
+      "message": "function-row-physmap is the same. Please see where the comment is.",
+      "parentUuid": "ab70430a_11ead782",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "2efec23e66ca7ff70ff75d11f676b8c067db4168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
