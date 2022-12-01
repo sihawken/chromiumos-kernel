@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d26e79e1_a2942d9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-12-01T23:25:08Z",
+      "side": 1,
+      "message": "This is not normalized. If I checkout your change and then run this to normalize:\n```\n./chromeos/scripts/kernelconfig olddefconfig\n```\n\nI see:\n\n```\n$ git diff\ndiff --git a/chromeos/config/chromeos/base.config b/chromeos/config/chromeos/base.config\nindex 048a1e661003..f8d62b944a95 100644\n--- a/chromeos/config/chromeos/base.config\n+++ b/chromeos/config/chromeos/base.config\n@@ -358,7 +358,6 @@ CONFIG_RT2800USB_UNKNOWN\u003dy\n CONFIG_RT2X00\u003dm\n CONFIG_RTC_CLASS\u003dy\n # CONFIG_RTC_SYSTOHC is not set\n-# CONFIG_RT_GROUP_SCHED\u003dy\n CONFIG_SCHEDSTATS\u003dy\n CONFIG_SCHED_TRACER\u003dy\n CONFIG_SCSI_SCAN_ASYNC\u003dy\n```",
+      "revId": "b6d5e1148024ea1e230f6e58aff491c61e9097da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
