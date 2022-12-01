@@ -16,6 +16,23 @@
       "message": "Lukasz, please also mark \"Verified +1\" as you\u0027ve done the testing for this change. If everything is ready to submit, at the same time you can mark CQ+2.",
       "revId": "50841caf28fa96a8d8e85a82a955aee12644e38f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6244f4a_d36f55c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-12-01T20:24:53Z",
+      "side": 1,
+      "message": "Does not apply - context patch missing",
+      "revId": "50841caf28fa96a8d8e85a82a955aee12644e38f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
