@@ -52,10 +52,14 @@ struct video_device;
  * @p_hdr10_cll:		Pointer to an HDR10 Content Light Level structure.
  * @p_hdr10_mastering:		Pointer to an HDR10 Mastering Display structure.
  * @p_area:			Pointer to an area.
+<<<<<<< HEAD   (602cd9 CHROMIUM:Revert "media: uvcvideo: add UVC 1.5 ROI control")
  * @p_av1_sequence:		Pointer to an AV1 sequence structure.
  * @p_av1_tile_group_entry:	Pointer to an AV1 tile group entry structure.
  * @p_av1_frame:		Pointer to an AV1 frame structure.
  * @p_av1_film_grain:		Pointer to an AV1 film grain structure.
+=======
+ * @p_rect:			Pointer to a rectangle.
+>>>>>>> CHANGE (efe1a1 FROMLIST:media: v4l2_ctrl: Add V4L2_CTRL_TYPE_RECT)
  * @p:				Pointer to a compound value.
  * @p_const:			Pointer to a constant compound value.
  */
@@ -85,10 +89,14 @@ union v4l2_ctrl_ptr {
 	struct v4l2_ctrl_hdr10_cll_info *p_hdr10_cll;
 	struct v4l2_ctrl_hdr10_mastering_display *p_hdr10_mastering;
 	struct v4l2_area *p_area;
+<<<<<<< HEAD   (602cd9 CHROMIUM:Revert "media: uvcvideo: add UVC 1.5 ROI control")
 	struct v4l2_ctrl_av1_sequence *p_av1_sequence;
 	struct v4l2_ctrl_av1_tile_group_entry *p_av1_tile_group_entry;
 	struct v4l2_ctrl_av1_frame *p_av1_frame;
 	struct v4l2_ctrl_av1_film_grain *p_av1_film_grain;
+=======
+	struct v4l2_rect *p_rect;
+>>>>>>> CHANGE (efe1a1 FROMLIST:media: v4l2_ctrl: Add V4L2_CTRL_TYPE_RECT)
 	void *p;
 	const void *p_const;
 };
