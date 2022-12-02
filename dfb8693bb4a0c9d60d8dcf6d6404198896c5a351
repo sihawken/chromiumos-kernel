@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45b7be2c_71fbf2d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530042
+      },
+      "writtenOn": "2022-12-02T18:08:26Z",
+      "side": 1,
+      "message": "Updated patches submitted as https://github.com/intel-staging/pKVM-IA/pull/8",
+      "revId": "dfb8693bb4a0c9d60d8dcf6d6404198896c5a351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8eea0f4e_e5f582de",
