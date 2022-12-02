@@ -16,6 +16,23 @@
       "message": "Deviates from stable backport, so we should apply it directly.",
       "revId": "2f5b5c3ddee7d4e53b51541f86b53ff77e5b89e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3627ca6_8ca1be2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-12-02T21:50:27Z",
+      "side": 1,
+      "message": "Moving forward. This will result in a conflict against the latest 5.15 merge, which we\u0027ll have to resolve (the code here is the correct one)",
+      "revId": "2f5b5c3ddee7d4e53b51541f86b53ff77e5b89e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
