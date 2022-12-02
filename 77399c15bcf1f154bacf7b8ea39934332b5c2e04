@@ -22,6 +22,30 @@
       },
       "revId": "77399c15bcf1f154bacf7b8ea39934332b5c2e04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cc4b90a_aa096103",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2022-12-02T12:13:03Z",
+      "side": 1,
+      "message": "Can you more elaborate what do you mean that it\u0027s out of date?",
+      "parentUuid": "e1652c1e_fca51c5b",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "77399c15bcf1f154bacf7b8ea39934332b5c2e04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
