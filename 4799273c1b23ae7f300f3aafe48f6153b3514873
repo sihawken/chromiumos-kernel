@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecbabbd2_ee3a1338",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-12-04T00:38:47Z",
+      "side": 1,
+      "message": "Resolved additional conflict after applying the i915 patch from upstream. Resolution: Keep upstream version (as already applied to chromeos-5.15).",
+      "revId": "4799273c1b23ae7f300f3aafe48f6153b3514873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
