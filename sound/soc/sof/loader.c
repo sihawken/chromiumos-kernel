@@ -137,9 +137,12 @@ int snd_sof_run_firmware(struct snd_sof_dev *sdev)
 	}
 
 	dev_dbg(sdev->dev, "booting DSP firmware\n");
+	dev_info(sdev->dev, "Enter snd_sof_dsp_run\n");
 
 	/* boot the firmware on the DSP */
 	ret = snd_sof_dsp_run(sdev);
+	dev_info(sdev->dev, "Exit snd_sof_dsp_run with return value: %d\n", ret);
+
 	if (ret < 0) {
 		snd_sof_dsp_dbg_dump(sdev, "Failed to start DSP",
 				     SOF_DBG_DUMP_MBOX | SOF_DBG_DUMP_PCI);
@@ -152,9 +155,12 @@ int snd_sof_run_firmware(struct snd_sof_dev *sdev)
 	 * 2. FW boots successfully and fw_ready op succeeds.
 	 * 3. FW boots but fw_ready op fails.
 	 */
+	dev_info(sdev->dev, "Enter wait_event_timeout\n");
+
 	ret = wait_event_timeout(sdev->boot_wait,
 				 sdev->fw_state > SOF_FW_BOOT_IN_PROGRESS,
 				 msecs_to_jiffies(sdev->boot_timeout));
+	dev_info(sdev->dev, "Exit  wait_event_timeout with return value: %d\n", ret);
 	if (ret == 0) {
 		snd_sof_dsp_dbg_dump(sdev, "Firmware boot failure due to timeout",
 				     SOF_DBG_DUMP_REGS | SOF_DBG_DUMP_MBOX |
