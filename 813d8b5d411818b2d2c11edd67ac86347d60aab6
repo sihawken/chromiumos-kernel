@@ -16,6 +16,29 @@
       "message": "Preflighting this change before pushing upstream.",
       "revId": "813d8b5d411818b2d2c11edd67ac86347d60aab6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a81b6d4_38d6d279",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-12-05T16:30:31Z",
+      "side": 1,
+      "message": "Add some documentation too: https://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/chromeos-5.15/Documentation/ABI/testing/usb-uevent#7",
+      "range": {
+        "startLine": 333,
+        "startChar": 25,
+        "endLine": 333,
+        "endChar": 36
+      },
+      "revId": "813d8b5d411818b2d2c11edd67ac86347d60aab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
