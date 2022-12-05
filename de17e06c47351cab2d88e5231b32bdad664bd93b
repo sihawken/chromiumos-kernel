@@ -16,6 +16,24 @@
       "message": "AFAICT this is cherry-picking missing patches from the same series? LGTM",
       "revId": "de17e06c47351cab2d88e5231b32bdad664bd93b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4990b49_9108a8ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-12-05T18:56:34Z",
+      "side": 1,
+      "message": "The patches robot picked this patch based on the Fixes: tag, and the other patch was a prerequisite.",
+      "parentUuid": "67383051_29ec8811",
+      "revId": "de17e06c47351cab2d88e5231b32bdad664bd93b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
