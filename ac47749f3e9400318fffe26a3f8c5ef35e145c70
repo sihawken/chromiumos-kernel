@@ -16,6 +16,23 @@
       "message": "Ensure this does not auto-commit",
       "revId": "ac47749f3e9400318fffe26a3f8c5ef35e145c70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4195481f_58a1b522",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-12-05T20:13:33Z",
+      "side": 1,
+      "message": "This CL is a wild shot. Do not commit until it is confirmed that it fixes the (or any) problem. Note that even if it does some good it won\u0027t completely fix b:261382870 because that problem appears to affect all architectures.",
+      "revId": "ac47749f3e9400318fffe26a3f8c5ef35e145c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
