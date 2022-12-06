@@ -1995,14 +1995,15 @@ static int vdec_av1_slice_flush(void *h_vdec, struct mtk_vcodec_mem *bs,
 static void vdec_av1_slice_get_pic_info(struct vdec_av1_slice_instance *instance)
 {
 	struct mtk_vcodec_ctx *ctx = instance->ctx;
-	u32 data[3];
+	u32 data[4];
 
 	mtk_vcodec_debug(instance, "w %u h %u\n", ctx->picinfo.pic_w, ctx->picinfo.pic_h);
 
 	data[0] = ctx->picinfo.pic_w;
 	data[1] = ctx->picinfo.pic_h;
 	data[2] = ctx->capture_fourcc;
-	vpu_dec_get_param(&instance->vpu, data, 3, GET_PARAM_PIC_INFO);
+	data[3] = ctx->is_10bit;
+	vpu_dec_get_param(&instance->vpu, data, 4, GET_PARAM_PIC_INFO);
 
 	ctx->picinfo.buf_w = ALIGN(ctx->picinfo.pic_w, VCODEC_DEC_ALIGNED_64);
 	ctx->picinfo.buf_h = ALIGN(ctx->picinfo.pic_h, VCODEC_DEC_ALIGNED_64);

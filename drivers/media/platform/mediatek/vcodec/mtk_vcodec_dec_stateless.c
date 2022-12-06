@@ -151,7 +151,7 @@ static const struct mtk_stateless_control mtk_stateless_controls[] = {
 
 #define NUM_CTRLS ARRAY_SIZE(mtk_stateless_controls)
 
-static struct mtk_video_fmt mtk_video_formats[6];
+static struct mtk_video_fmt mtk_video_formats[7];
 
 static struct mtk_video_fmt default_out_format;
 static struct mtk_video_fmt default_cap_format;
@@ -333,6 +333,52 @@ static int mtk_vdec_flush_decoder(struct mtk_vcodec_ctx *ctx)
 	return vdec_if_decode(ctx, NULL, NULL, &res_chg);
 }
 
+static int mtk_vdec_s_ctrl(struct v4l2_ctrl *ctrl)
+{
+	struct mtk_vcodec_ctx *ctx = ctrl_to_ctx(ctrl);
+	int ret = 0;
+	struct v4l2_ctrl *hdr_ctrl;
+	struct v4l2_ctrl_vp9_frame *hdr;
+	struct v4l2_ctrl_av1_sequence *seq;
+	struct v4l2_ctrl_h264_sps *sps;
+
+	hdr_ctrl = ctrl;
+	if (!hdr_ctrl || !hdr_ctrl->p_cur.p)
+		return -EINVAL;
+
+	switch (hdr_ctrl->id) {
+	case V4L2_CID_STATELESS_H264_SPS:
+		sps = (struct v4l2_ctrl_h264_sps *)hdr_ctrl->p_cur.p;
+		if (sps->bit_depth_chroma_minus8 == 2 && sps->bit_depth_luma_minus8 == 2) {
+			ctx->is_10bit = true;
+			mtk_v4l2_debug(1, "H264 10bit flag(%d)\n", ctx->is_10bit);
+		}
+		break;
+	case V4L2_CID_STATELESS_VP9_FRAME:
+		hdr = (struct v4l2_ctrl_vp9_frame *)hdr_ctrl->p_cur.p;
+		if (hdr->bit_depth == 10) {
+			ctx->is_10bit = true;
+			mtk_v4l2_debug(1, "VP9 10bit flag(%d)\n", ctx->is_10bit);
+		}
+		break;
+	case V4L2_CID_STATELESS_AV1_SEQUENCE:
+		seq = (struct v4l2_ctrl_av1_sequence *)hdr_ctrl->p_cur.p;
+		if (seq->bit_depth == 10) {
+			ctx->is_10bit = true;
+			mtk_v4l2_debug(1, "AV1 10bit flag(%d)\n", ctx->is_10bit);
+		}
+		break;
+	default:
+		ret = -EINVAL;
+	}
+
+	return ret;
+}
+
+static const struct v4l2_ctrl_ops mtk_vcodec_dec_ctrl_ops = {
+	.s_ctrl = mtk_vdec_s_ctrl,
+};
+
 static int mtk_vcodec_dec_ctrls_setup(struct mtk_vcodec_ctx *ctx)
 {
 	unsigned int i;
@@ -345,7 +391,7 @@ static int mtk_vcodec_dec_ctrls_setup(struct mtk_vcodec_ctx *ctx)
 
 	for (i = 0; i < NUM_CTRLS; i++) {
 		struct v4l2_ctrl_config cfg = mtk_stateless_controls[i].cfg;
-
+		cfg.ops = &mtk_vcodec_dec_ctrl_ops;
 		v4l2_ctrl_new_custom(&ctx->ctrl_hdl, &cfg, NULL);
 		if (ctx->ctrl_hdl.error) {
 			mtk_v4l2_err("Adding control %d failed %d", i, ctx->ctrl_hdl.error);
@@ -410,6 +456,7 @@ static void mtk_vcodec_add_formats(unsigned int fourcc,
 		break;
 	case V4L2_PIX_FMT_MM21:
 	case V4L2_PIX_FMT_MT21C:
+	case V4L2_PIX_FMT_MT2110T:
 		mtk_video_formats[count_formats].fourcc = fourcc;
 		mtk_video_formats[count_formats].type = MTK_FMT_FRAME;
 		mtk_video_formats[count_formats].num_planes = 2;
@@ -437,6 +484,10 @@ static void mtk_vcodec_get_supported_formats(struct mtk_vcodec_ctx *ctx)
 	}
 	if (ctx->dev->dec_capability & MTK_VDEC_FORMAT_MT21C) {
 		mtk_vcodec_add_formats(V4L2_PIX_FMT_MT21C, ctx);
+		cap_format_count++;
+	}
+	if (ctx->is_10bit && (ctx->dev->dec_capability & MTK_VDEC_FORMAT_MT2110T)) {
+		mtk_vcodec_add_formats(V4L2_PIX_FMT_MT2110T, ctx);
 		cap_format_count++;
 	}
 	if (ctx->dev->dec_capability & MTK_VDEC_FORMAT_H264_SLICE) {
