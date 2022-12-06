@@ -1604,6 +1604,7 @@
 				 <&pericfg_ao CLK_PERI_AO_FLASHIF_BUS>;
 			clock-names = "spi", "sf", "axi";
 			assigned-clocks = <&topckgen CLK_TOP_SPINOR>;
+			assigned-clock-parents = <&topckgen CLK_TOP_MAINPLL_D7_D8>;
 			status = "disabled";
 			need_adjust_sf_cnt;
 		};

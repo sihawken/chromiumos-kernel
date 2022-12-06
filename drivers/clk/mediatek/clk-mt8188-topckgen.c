@@ -1226,8 +1226,9 @@ static const struct mtk_mux top_mtk_muxes[] = {
 	 * top_ulposc/top_srck are clock source of always on co-processor,
 	 * should not be closed by Linux.
 	 */
-	MUX_GATE_CLR_SET_UPD(CLK_TOP_SPINOR, "top_spinor",
-			     spinor_parents, 0x0128, 0x012C, 0x0130, 0, 4, 7, 0x0C, 24),
+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_SPINOR, "top_spinor",
+			     spinor_parents, 0x0128, 0x012C, 0x0130, 0, 4, 7, 0x0C, 24,
+			     CLK_OPS_PARENT_ENABLE),
 	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_ULPOSC, "top_ulposc", ulposc_parents,
 				   0x0128, 0x012C, 0x0130, 8, 4, 15, 0x0C, 25, CLK_IS_CRITICAL),
 	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_SRCK, "top_srck", srck_parents,
