@@ -22,6 +22,30 @@
       },
       "revId": "e7e60b3d07cb00fd8cd11250502aeca4e86af8a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc3a6c94_d7ae5ff3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2022-12-06T20:34:10Z",
+      "side": 1,
+      "message": "TBT3/USB4 hotplug and enumeration was verified with this patch series. \nI will update the TEST field to reflect it.",
+      "parentUuid": "17c6e6e0_ef261da6",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 47
+      },
+      "revId": "e7e60b3d07cb00fd8cd11250502aeca4e86af8a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
