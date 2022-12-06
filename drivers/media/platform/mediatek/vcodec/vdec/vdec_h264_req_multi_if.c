@@ -338,12 +338,13 @@ static void vdec_h264_slice_free_mv_buf(struct vdec_h264_slice_inst *inst)
 static void vdec_h264_slice_get_pic_info(struct vdec_h264_slice_inst *inst)
 {
 	struct mtk_vcodec_ctx *ctx = inst->ctx;
-	u32 data[3];
+	u32 data[4];
 
 	data[0] = ctx->picinfo.pic_w;
 	data[1] = ctx->picinfo.pic_h;
 	data[2] = ctx->capture_fourcc;
-	vpu_dec_get_param(&inst->vpu, data, 3, GET_PARAM_PIC_INFO);
+	data[3] = ctx->is_10bit;
+	vpu_dec_get_param(&inst->vpu, data, 4, GET_PARAM_PIC_INFO);
 
 	ctx->picinfo.buf_w = ALIGN(ctx->picinfo.pic_w, VCODEC_DEC_ALIGNED_64);
 	ctx->picinfo.buf_h = ALIGN(ctx->picinfo.pic_h, VCODEC_DEC_ALIGNED_64);

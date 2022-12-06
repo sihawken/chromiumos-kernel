@@ -151,7 +151,7 @@ static const struct mtk_stateless_control mtk_stateless_controls[] = {
 
 #define NUM_CTRLS ARRAY_SIZE(mtk_stateless_controls)
 
-static struct mtk_video_fmt mtk_video_formats[6];
+static struct mtk_video_fmt mtk_video_formats[7];
 
 static struct mtk_video_fmt default_out_format;
 static struct mtk_video_fmt default_cap_format;
@@ -333,6 +333,132 @@ static int mtk_vdec_flush_decoder(struct mtk_vcodec_ctx *ctx)
 	return vdec_if_decode(ctx, NULL, NULL, &res_chg);
 }
 
+static int mtk_vcodec_get_pic_info(struct mtk_vcodec_ctx *ctx)
+{
+	int ret = 0;
+
+	ctx->capture_fourcc = V4L2_PIX_FMT_MT2110T;
+
+	ret = vdec_if_get_param(ctx, GET_PARAM_PIC_INFO, &ctx->picinfo);
+	if (ret) {
+		mtk_v4l2_err("[%d]Error!! Get GET_PARAM_PICTURE_INFO Fail",
+			     ctx->id);
+	}
+
+	ctx->last_decoded_picinfo = ctx->picinfo;
+
+	if (ctx->q_data[MTK_Q_DATA_DST].fmt->num_planes == 1) {
+		ctx->q_data[MTK_Q_DATA_DST].sizeimage[0] =
+			ctx->picinfo.fb_sz[0] +
+			ctx->picinfo.fb_sz[1];
+		ctx->q_data[MTK_Q_DATA_DST].bytesperline[0] =
+			ctx->picinfo.buf_w * 5/4;
+	} else {
+		ctx->q_data[MTK_Q_DATA_DST].sizeimage[0] =
+			ctx->picinfo.fb_sz[0];
+		ctx->q_data[MTK_Q_DATA_DST].bytesperline[0] =
+			ctx->picinfo.buf_w * 5/4;
+		ctx->q_data[MTK_Q_DATA_DST].sizeimage[1] =
+			ctx->picinfo.fb_sz[1];
+		ctx->q_data[MTK_Q_DATA_DST].bytesperline[1] =
+			ctx->picinfo.buf_w * 5/4;
+	}
+
+	ctx->q_data[MTK_Q_DATA_DST].coded_width = ctx->picinfo.buf_w;
+	ctx->q_data[MTK_Q_DATA_DST].coded_height = ctx->picinfo.buf_h;
+	mtk_v4l2_debug(1, "[%d] mtk_vcodec_get_pic_info() wxh=%dx%d pic wxh=%dx%d sz[0]=0x%x sz[1]=0x%x",
+		       ctx->id, ctx->picinfo.buf_w, ctx->picinfo.buf_h,
+		       ctx->picinfo.pic_w, ctx->picinfo.pic_h,
+		       ctx->q_data[MTK_Q_DATA_DST].sizeimage[0],
+		       ctx->q_data[MTK_Q_DATA_DST].sizeimage[1]);
+
+	return ret;
+}
+
+static void mtk_vcodec_adjust_cap_format(struct mtk_q_data *q_data, const struct mtk_vcodec_dec_pdata *dec_pdata)
+{
+	int i = 0;
+	const struct mtk_video_fmt *fmt;
+
+	for (i = 0; i < *dec_pdata->num_formats; i++) {
+		fmt = &dec_pdata->vdec_formats[i];
+		if (fmt->fourcc == V4L2_PIX_FMT_MT2110T) {
+			q_data->fmt = fmt;
+			break;
+		}
+	}
+}
+
+static int mtk_vdec_s_ctrl(struct v4l2_ctrl *ctrl)
+{
+	struct mtk_vcodec_ctx *ctx = ctrl_to_ctx(ctrl);
+	int ret = 0;
+	struct v4l2_ctrl *hdr_ctrl;
+	struct v4l2_ctrl_vp9_frame *hdr;
+	struct v4l2_ctrl_av1_sequence *seq;
+	struct v4l2_ctrl_h264_sps *sps;
+	struct mtk_q_data *q_data;
+	const struct mtk_vcodec_dec_pdata *dec_pdata = ctx->dev->vdec_pdata;
+
+	q_data = &ctx->q_data[MTK_Q_DATA_DST];
+
+	hdr_ctrl = ctrl;
+	if (!hdr_ctrl || !hdr_ctrl->p_cur.p)
+		return -EINVAL;
+
+	if (vb2_is_busy(&ctx->m2m_ctx->cap_q_ctx.q)) {
+		mtk_v4l2_err("cap_q_ctx buffers already requested");
+		ret = -EBUSY;
+	}
+
+	mtk_v4l2_debug(1, "capture format is %x\n", q_data->fmt->fourcc);
+
+	switch (hdr_ctrl->id) {
+	case V4L2_CID_STATELESS_H264_SPS:
+		sps = (struct v4l2_ctrl_h264_sps *)hdr_ctrl->p_new.p;
+		if (sps->bit_depth_chroma_minus8 == 2 && sps->bit_depth_luma_minus8 == 2) {
+			ctx->is_10bit = true;
+			mtk_vcodec_adjust_cap_format(q_data, dec_pdata);
+			mtk_v4l2_debug(1, "H264 10bit flow, capture format %x\n", q_data->fmt->fourcc);
+			mtk_vcodec_get_pic_info(ctx);
+		} else {
+			mtk_v4l2_debug(1, "H264 not 10bit flow, sps->bit_depth_chroma_minus8 is %d, sps->bit_depth_luma_minus8 is %d \n", sps->bit_depth_chroma_minus8,sps->bit_depth_luma_minus8);
+		}
+		break;
+	case V4L2_CID_STATELESS_VP9_FRAME:
+		hdr = (struct v4l2_ctrl_vp9_frame *)hdr_ctrl->p_new.p;
+		if (hdr->bit_depth == 10) {
+			ctx->is_10bit = true;
+			mtk_vcodec_adjust_cap_format(q_data, dec_pdata);
+			mtk_v4l2_debug(1, "VP9 10bit flow, capture format %x\n", q_data->fmt->fourcc);
+			mtk_vcodec_get_pic_info(ctx);
+		} else {
+			mtk_v4l2_debug(1, "VP9 not 10bit flow, hdr->bit_depth is %d \n", hdr->bit_depth);
+		}
+		break;	
+	case V4L2_CID_STATELESS_AV1_SEQUENCE:
+		seq = (struct v4l2_ctrl_av1_sequence *)hdr_ctrl->p_new.p;
+		if (seq->bit_depth == 10) {
+			ctx->is_10bit = true;
+			mtk_vcodec_adjust_cap_format(q_data, dec_pdata);
+			mtk_v4l2_debug(1, "AV1 10bit flow, capture format %x\n", q_data->fmt->fourcc);
+			mtk_vcodec_get_pic_info(ctx);
+		} else {
+			mtk_v4l2_debug(1, "AV1 not 10bit flow, seq->bit_depth is %d \n", seq->bit_depth);
+		}
+		break;
+	default:
+		ret = -EINVAL;
+	}
+
+	return ret;
+}
+
+
+static const struct v4l2_ctrl_ops mtk_vcodec_dec_ctrl_ops = {
+	.s_ctrl = mtk_vdec_s_ctrl,
+};
+
 static int mtk_vcodec_dec_ctrls_setup(struct mtk_vcodec_ctx *ctx)
 {
 	unsigned int i;
@@ -345,7 +471,7 @@ static int mtk_vcodec_dec_ctrls_setup(struct mtk_vcodec_ctx *ctx)
 
 	for (i = 0; i < NUM_CTRLS; i++) {
 		struct v4l2_ctrl_config cfg = mtk_stateless_controls[i].cfg;
-
+		cfg.ops = &mtk_vcodec_dec_ctrl_ops;
 		v4l2_ctrl_new_custom(&ctx->ctrl_hdl, &cfg, NULL);
 		if (ctx->ctrl_hdl.error) {
 			mtk_v4l2_err("Adding control %d failed %d", i, ctx->ctrl_hdl.error);
@@ -410,6 +536,7 @@ static void mtk_vcodec_add_formats(unsigned int fourcc,
 		break;
 	case V4L2_PIX_FMT_MM21:
 	case V4L2_PIX_FMT_MT21C:
+	case V4L2_PIX_FMT_MT2110T:
 		mtk_video_formats[count_formats].fourcc = fourcc;
 		mtk_video_formats[count_formats].type = MTK_FMT_FRAME;
 		mtk_video_formats[count_formats].num_planes = 2;
@@ -437,6 +564,10 @@ static void mtk_vcodec_get_supported_formats(struct mtk_vcodec_ctx *ctx)
 	}
 	if (ctx->dev->dec_capability & MTK_VDEC_FORMAT_MT21C) {
 		mtk_vcodec_add_formats(V4L2_PIX_FMT_MT21C, ctx);
+		cap_format_count++;
+	}
+	if (ctx->dev->dec_capability & MTK_VDEC_FORMAT_MT2110T) {
+		mtk_vcodec_add_formats(V4L2_PIX_FMT_MT2110T, ctx);
 		cap_format_count++;
 	}
 	if (ctx->dev->dec_capability & MTK_VDEC_FORMAT_H264_SLICE) {
