@@ -59,10 +59,16 @@ static bool mtk_vdec_get_cap_fmt(struct mtk_vcodec_ctx *ctx, int format_index)
 	case V4L2_PIX_FMT_VP8_FRAME:
 		if (fmt->fourcc == V4L2_PIX_FMT_MM21)
 			ret = true;
+		else
+			ret = false;
 		break;
 	case V4L2_PIX_FMT_H264_SLICE:
 	case V4L2_PIX_FMT_VP9_FRAME:
-		if (fmt->fourcc == V4L2_PIX_FMT_MM21)
+	case V4L2_PIX_FMT_AV1_FRAME:
+		if ((ctx->is_10bit && fmt->fourcc == V4L2_PIX_FMT_MT2110T)
+			|| (!ctx->is_10bit && fmt->fourcc == V4L2_PIX_FMT_MM21))
+			ret = true;
+		else
 			ret = false;
 		break;
 	default:
