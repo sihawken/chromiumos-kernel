@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d34a3f85_3a2d20f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-12-07T18:42:19Z",
+      "side": 1,
+      "message": "- This is one of the two 7280 device tree patch from the big cleanup series\n- Upstream this landed first and we\u0027re landing it 2nd, but doesn\u0027t really matter.",
+      "revId": "270aebf168bc460d1c43775690f107a4d7587a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
