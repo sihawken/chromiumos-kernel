@@ -70,6 +70,30 @@
       },
       "revId": "77399c15bcf1f154bacf7b8ea39934332b5c2e04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69b02922_56e5ac10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2022-12-07T21:14:24Z",
+      "side": 1,
+      "message": "This still out of date.\n\nPlease compare the entire commit message with that of this link:\n\nhttps://android-review.git.corp.google.com/c/kernel/common/+/2293944",
+      "parentUuid": "00aef9a0_b48468c2",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "77399c15bcf1f154bacf7b8ea39934332b5c2e04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
