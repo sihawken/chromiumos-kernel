@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6a934d8_cc0f62be",
+        "filename": "sound/soc/amd/acp/acp-legacy-mach.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-12-07T14:26:49Z",
+      "side": 1,
+      "message": "please try to use this code below line no.113",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 75
+      },
+      "revId": "d7f2de6df8661ac689bb02a256027148e3dc75ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30e2ac93_aa810971",
+        "filename": "sound/soc/amd/acp/acp-sof-mach.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-12-07T14:26:49Z",
+      "side": 1,
+      "message": "please try to use the above code here, already driver data is getting here",
+      "revId": "d7f2de6df8661ac689bb02a256027148e3dc75ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
