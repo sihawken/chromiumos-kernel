@@ -3265,17 +3265,21 @@ static long fuse_file_fallocate(struct file *file, int mode, loff_t offset,
 		.mode = mode
 	};
 	int err;
+<<<<<<< HEAD   (15c83f CHROMIUM: iwl7000: acpi: add other Google OEMs to the ppag a)
 	bool lock_inode = !(mode & FALLOC_FL_KEEP_SIZE) ||
 			   (mode & FALLOC_FL_PUNCH_HOLE);
 
 	bool block_faults = FUSE_IS_DAX(inode) && lock_inode;
 
+=======
+>>>>>>> BRANCH (b5f84e Linux 5.4.226-rc2)
 	if (mode & ~(FALLOC_FL_KEEP_SIZE | FALLOC_FL_PUNCH_HOLE))
 		return -EOPNOTSUPP;
 
 	if (fc->no_fallocate)
 		return -EOPNOTSUPP;
 
+<<<<<<< HEAD   (15c83f CHROMIUM: iwl7000: acpi: add other Google OEMs to the ppag a)
 	if (lock_inode) {
 		inode_lock(inode);
 		if (block_faults) {
@@ -3287,11 +3291,15 @@ static long fuse_file_fallocate(struct file *file, int mode, loff_t offset,
 
 		if (mode & FALLOC_FL_PUNCH_HOLE) {
 			loff_t endbyte = offset + length - 1;
+=======
+	inode_lock(inode);
+	if (mode & FALLOC_FL_PUNCH_HOLE) {
+		loff_t endbyte = offset + length - 1;
+>>>>>>> BRANCH (b5f84e Linux 5.4.226-rc2)
 
-			err = fuse_writeback_range(inode, offset, endbyte);
-			if (err)
-				goto out;
-		}
+		err = fuse_writeback_range(inode, offset, endbyte);
+		if (err)
+			goto out;
 	}
 
 	if (!(mode & FALLOC_FL_KEEP_SIZE) &&
@@ -3338,11 +3346,15 @@ out:
 	if (!(mode & FALLOC_FL_KEEP_SIZE))
 		clear_bit(FUSE_I_SIZE_UNSTABLE, &fi->state);
 
+<<<<<<< HEAD   (15c83f CHROMIUM: iwl7000: acpi: add other Google OEMs to the ppag a)
 	if (block_faults)
 		up_write(&fi->i_mmap_sem);
 
 	if (lock_inode)
 		inode_unlock(inode);
+=======
+	inode_unlock(inode);
+>>>>>>> BRANCH (b5f84e Linux 5.4.226-rc2)
 
 	return err;
 }
