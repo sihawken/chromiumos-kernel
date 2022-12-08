@@ -16,6 +16,24 @@
       "message": "Can you please explain how this intended to be used? Can we use the LoopBack dongle for this test?\n\nSome instructions would be helpful to aid our factory team add this to their validation flows.\n\nAlso does this mean we don\u0027t need to enable `CONFIG_USB4_DEBUGFS_WRITE\u003dy`\nand  `CONFIG_USB4_DMA_TEST\u003dm` in our factory branch anymore?",
       "revId": "3d9d7b7c4fae4813fcb848a78991c1f4aaa3043a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c4b4c6_05ee245b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2022-12-08T20:00:04Z",
+      "side": 1,
+      "message": "As per Mika \" This can be used to run RX margining on platforms that support it.  You can use the dongle as well to bring the link up. The CONFIG_USB4_DEBUGFS_WRITE\u003dy is needed but CONFIG_USB4_DMA_TEST is not. This is mainly about validating electrical robustness of the port (more details in USB4 spec).\"",
+      "parentUuid": "f8ca1c73_5e86b886",
+      "revId": "3d9d7b7c4fae4813fcb848a78991c1f4aaa3043a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
