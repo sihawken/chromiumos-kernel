@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56769b28_6ad9293c",
+        "filename": "drivers/cam/cam-ringbuffer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2022-12-08T09:24:03Z",
+      "side": 1,
+      "message": "even though it is just for warning, maybe it\u0027s better to add smp_mb() as recommended?\n\nas people just blindly copy-paste code from anywhere they find by grepping the code base",
+      "revId": "23711a94dce09fd3dd1f8e5f70fb21598091db42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
