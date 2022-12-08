@@ -33,6 +33,23 @@
       "message": "Wait, sorry, may be I misunderstood, is this the UPSTREAMABLE kernel CL you are thinking of? I believe there was something else alrerady that maintainer put in, and now we need to fix the firmware with the DSM methods for it.",
       "revId": "045286eaf788a9f22a59e5f60b19cf6bac129ec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "882c6e3f_5d103c41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2022-12-08T17:07:26Z",
+      "side": 1,
+      "message": "I am skeptical that quirks like these would be accepted upstream. My understanding aligns with Rakat\u0027s - the maintainer would upstream a fundamental fix, we\u0027d upgrade the firmware, then drop the temporary CHROMIUM hack.\n\nPlease advise if I/we have misunderstood.",
+      "revId": "045286eaf788a9f22a59e5f60b19cf6bac129ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
