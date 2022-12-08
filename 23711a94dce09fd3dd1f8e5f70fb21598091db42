@@ -34,6 +34,24 @@
       "parentUuid": "56769b28_6ad9293c",
       "revId": "23711a94dce09fd3dd1f8e5f70fb21598091db42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33325865_e0f71949",
+        "filename": "drivers/cam/cam-ringbuffer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-12-08T10:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34ff8736_3c014fcb",
+      "revId": "23711a94dce09fd3dd1f8e5f70fb21598091db42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
