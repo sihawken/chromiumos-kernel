@@ -52,6 +52,24 @@
       "parentUuid": "a9c4b4c6_05ee245b",
       "revId": "3d9d7b7c4fae4813fcb848a78991c1f4aaa3043a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d0e345a_52dfb9ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2022-12-08T20:46:04Z",
+      "side": 1,
+      "message": "I will check with Mika if this is just an extension for IOMT tools or there are specific commands that can be used.",
+      "parentUuid": "ca7a2696_76cc1472",
+      "revId": "3d9d7b7c4fae4813fcb848a78991c1f4aaa3043a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
