@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53052726_c0cd810c",
+        "filename": "drivers/usb/core/quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1528512
+      },
+      "writtenOn": "2022-12-08T04:40:34Z",
+      "side": 1,
+      "message": "It should be Chromebook Zavala, Thanks",
+      "range": {
+        "startLine": 707,
+        "startChar": 13,
+        "endLine": 707,
+        "endChar": 22
+      },
+      "revId": "97c2915ba3a4cca9a9ebec3a8cc95bd9e8969ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
