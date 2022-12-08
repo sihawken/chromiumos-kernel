@@ -22,6 +22,30 @@
       },
       "revId": "97c2915ba3a4cca9a9ebec3a8cc95bd9e8969ab6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fde8a24_4b7bddf3",
+        "filename": "drivers/usb/core/quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1537519
+      },
+      "writtenOn": "2022-12-08T08:46:50Z",
+      "side": 1,
+      "message": "Thanks for reminding, fixed in patchset3,",
+      "parentUuid": "53052726_c0cd810c",
+      "range": {
+        "startLine": 707,
+        "startChar": 13,
+        "endLine": 707,
+        "endChar": 22
+      },
+      "revId": "97c2915ba3a4cca9a9ebec3a8cc95bd9e8969ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
