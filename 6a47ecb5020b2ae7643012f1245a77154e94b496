@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3e78410_1456c9fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-12-08T23:16:09Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it also have a depend on something removing `/etc/init/rt-limits.conf` ? I\u0027d guess that also means maybe changing it so that this is configured in `/etc/sysctl.d/00-sysctl.conf` again? Essentially undo \u003chttps://crrev.com/c/2365278\u003e\n\nAlso: seems like we should move the final limit back to 85% instead of 95%. The only reason we bumped up to 95% was that we were having such a hard time partitioning up 85%. Then we\u0027ll have to update `src/chromiumos/tast/local/bundles/cros/kernel/limits.go`",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "6a47ecb5020b2ae7643012f1245a77154e94b496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
