@@ -118,6 +118,30 @@
       },
       "revId": "77399c15bcf1f154bacf7b8ea39934332b5c2e04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdbd7cc0_9a710185",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2022-12-08T14:21:48Z",
+      "side": 1,
+      "message": "\u003e This still out of date.\n\u003e \n\u003e Please compare the entire commit message with that of this link:\n\u003e \n\u003e https://android-review.git.corp.google.com/c/kernel/common/+/2293944\n\nI re-check this message and the difference is only in white spaces due to auto-format in vim. Are you sure you\u0027re looking at patches 4?\n\n\u003e Also the robot above warned about this:\n\u003e \n\u003e ```\n\u003e \u003e\u003e\u003e\u003e\u003e\u003e Feedback 2\n\u003e \n\u003e This patch differs from the source commit.\n\u003e \n\u003e This is expected, and this message is posted to make reviewing backports easier.\n\u003e ```\n\nYes, the differences are due to conflicts that I had to resolve.",
+      "parentUuid": "bf55bf24_a172e46b",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "77399c15bcf1f154bacf7b8ea39934332b5c2e04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
