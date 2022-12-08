@@ -142,6 +142,30 @@
       },
       "revId": "77399c15bcf1f154bacf7b8ea39934332b5c2e04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99e1b797_b8095574",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2022-12-08T16:55:47Z",
+      "side": 1,
+      "message": "\u003e Yes, the differences are due to conflicts that I had to resolve.\n\nIt\u0027s not due to that part, i.e., not the difference after `cherry picked from`.\n\nThe commit message above `cherry picked from` needs to be exactly same. White spaces also count. This is the rule of cherry picking commits.",
+      "parentUuid": "cdbd7cc0_9a710185",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "77399c15bcf1f154bacf7b8ea39934332b5c2e04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
