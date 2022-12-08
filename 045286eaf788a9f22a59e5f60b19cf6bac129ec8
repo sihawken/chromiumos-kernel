@@ -50,6 +50,23 @@
       "message": "I am skeptical that quirks like these would be accepted upstream. My understanding aligns with Rakat\u0027s - the maintainer would upstream a fundamental fix, we\u0027d upgrade the firmware, then drop the temporary CHROMIUM hack.\n\nPlease advise if I/we have misunderstood.",
       "revId": "045286eaf788a9f22a59e5f60b19cf6bac129ec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b5c1382_3bcf5927",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-12-08T17:14:04Z",
+      "side": 1,
+      "message": "I think what is needed is to cherry-pick the CLs from the maintainers tree, such as these:\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/mnyman/xhci.git/commit/?h\u003dport_check_acpi_dsm\u0026id\u003df66ade017304cc1f7abbc37f90123432ed38a5b5\n\nand others from\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/mnyman/xhci.git/log/?h\u003dport_check_acpi_dsm\n\nand then also fix the firmware.",
+      "revId": "045286eaf788a9f22a59e5f60b19cf6bac129ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
