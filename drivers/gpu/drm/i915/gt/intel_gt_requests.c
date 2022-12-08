@@ -196,10 +196,14 @@ out_active:	spin_lock(&timelines->lock);
 	if (flush_submission(gt, timeout)) /* Wait, there's more! */
 		active_count++;
 
+<<<<<<< HEAD   (fdaa82 UPSTREAM: platform/surface: aggregator: Do not check for rep)
 	if (remaining_timeout)
 		*remaining_timeout = timeout;
 
 	return active_count ? timeout : 0;
+=======
+	return active_count ? timeout ?: -ETIME : 0;
+>>>>>>> BRANCH (592346 Linux 5.10.158)
 }
 
 static void retire_work_handler(struct work_struct *work)
