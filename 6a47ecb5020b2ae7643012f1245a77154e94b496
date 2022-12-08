@@ -22,6 +22,30 @@
       },
       "revId": "6a47ecb5020b2ae7643012f1245a77154e94b496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b57f4a0_fd24018c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2022-12-08T23:47:18Z",
+      "side": 1,
+      "message": "True, these will need to be done / looked into. I just tried to make some progress on debugging CQ while Youssef was out, since those CQ-tast tests were failing. I triggered a dryrun.",
+      "parentUuid": "f3e78410_1456c9fd",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "6a47ecb5020b2ae7643012f1245a77154e94b496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
