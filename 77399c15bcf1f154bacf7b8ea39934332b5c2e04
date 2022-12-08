@@ -166,6 +166,30 @@
       },
       "revId": "77399c15bcf1f154bacf7b8ea39934332b5c2e04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da2207d6_b8d9f3e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2022-12-08T19:44:35Z",
+      "side": 1,
+      "message": "thanks, didn\u0027t know. I hope now will be good.",
+      "parentUuid": "99e1b797_b8095574",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "77399c15bcf1f154bacf7b8ea39934332b5c2e04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
