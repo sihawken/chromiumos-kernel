@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4519cc1e_d85dd92f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1443168
+      },
+      "writtenOn": "2022-12-08T22:57:54Z",
+      "side": 1,
+      "message": "No need to land downstream.\n\nJust posting to gather feedback before submitting upstream.\n\nIt seems to me that we only want to generate drm_events for execbufs that have the RING_IDX flag.",
+      "revId": "a220b31ecd7f5b0fd6e6137a94ea08b58d37bdfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
