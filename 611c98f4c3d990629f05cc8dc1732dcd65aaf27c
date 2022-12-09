@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e652d6f_018cf698",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-12-09T01:40:21Z",
+      "side": 1,
+      "message": "I applied it so you can pick it up as FROMGIT:\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/dtor/input.git/commit/?h\u003dnext\u0026id\u003d04156f8962f3ed933671b20eafad8e3d5264f41c",
+      "revId": "611c98f4c3d990629f05cc8dc1732dcd65aaf27c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
