@@ -43,9 +43,12 @@ struct frame_vector *vb2_create_framevec(unsigned long start,
 	unsigned long nr;
 	struct frame_vector *vec;
 	unsigned int flags = FOLL_FORCE;
+<<<<<<< HEAD   (778dea CHROMIUM: iwl7000: mvm: move max_agg_bufsize to persistent p)
 
 	if (write)
 		flags |= FOLL_WRITE;
+=======
+>>>>>>> CHANGE (5cd5c0 BACKPORT: FROMGIT: media: videobuf2: revert "get_userptr: bu)
 
 	first = start >> PAGE_SHIFT;
 	last = (start + length - 1) >> PAGE_SHIFT;
@@ -53,6 +56,8 @@ struct frame_vector *vb2_create_framevec(unsigned long start,
 	vec = frame_vector_create(nr);
 	if (!vec)
 		return ERR_PTR(-ENOMEM);
+	if (write)
+		flags |= FOLL_WRITE;
 	ret = get_vaddr_frames(start & PAGE_MASK, nr, flags, vec);
 	if (ret < 0)
 		goto out_destroy;
