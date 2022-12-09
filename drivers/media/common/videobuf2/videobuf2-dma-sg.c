@@ -239,7 +239,14 @@ static void *vb2_dma_sg_get_userptr(struct device *dev, unsigned long vaddr,
 	buf->offset = vaddr & ~PAGE_MASK;
 	buf->size = size;
 	buf->dma_sgt = &buf->sg_table;
+<<<<<<< HEAD   (15c83f CHROMIUM: iwl7000: acpi: add other Google OEMs to the ppag a)
 	vec = vb2_create_framevec(vaddr, size);
+=======
+	buf->vb = vb;
+	vec = vb2_create_framevec(vaddr, size,
+				  buf->dma_dir == DMA_FROM_DEVICE ||
+				  buf->dma_dir == DMA_BIDIRECTIONAL);
+>>>>>>> CHANGE (a6dc50 BACKPORT: FROMGIT: media: videobuf2: revert "get_userptr: bu)
 	if (IS_ERR(vec))
 		goto userptr_fail_pfnvec;
 	buf->vec = vec;
