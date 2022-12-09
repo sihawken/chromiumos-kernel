@@ -106,6 +106,24 @@
       "parentUuid": "0d6ce584_45a91109",
       "revId": "3d9d7b7c4fae4813fcb848a78991c1f4aaa3043a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38fab9f5_fc23e445",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2022-12-09T22:49:25Z",
+      "side": 1,
+      "message": "I do not think this will replace it, this is about electrical margining.\nDo we do electrical margining with loopback tests?",
+      "parentUuid": "8e67d165_2ad0bac0",
+      "revId": "3d9d7b7c4fae4813fcb848a78991c1f4aaa3043a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
