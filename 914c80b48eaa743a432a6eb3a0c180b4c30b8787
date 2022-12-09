@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "198465dd_31a86f9b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1497903
+      },
+      "writtenOn": "2022-12-09T05:20:52Z",
+      "side": 1,
+      "message": "Commit message is not clear",
+      "revId": "914c80b48eaa743a432a6eb3a0c180b4c30b8787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
