@@ -70,6 +70,24 @@
       "parentUuid": "ca7a2696_76cc1472",
       "revId": "3d9d7b7c4fae4813fcb848a78991c1f4aaa3043a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d6ce584_45a91109",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2022-12-09T21:26:53Z",
+      "side": 1,
+      "message": "Here are the steps,\n1. Plug in cable/dongle (bring the link up) \n2. echo 1 \u003e /sys/kernel/debug/thunderbolt/ROUTER/PORT/margining/run\n3. Read the results (cat /sys/kernel/debug/thunderbolt/ROUTER/PORT/margining/results)\n\nMika is also developing a tool for this but ETA is unknown.",
+      "parentUuid": "7d0e345a_52dfb9ea",
+      "revId": "3d9d7b7c4fae4813fcb848a78991c1f4aaa3043a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
