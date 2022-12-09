@@ -26,6 +26,29 @@
 	};
 };
 
+<<<<<<< HEAD   (f4d1ba FROMGIT: drm/bridge: ps8640: Add software to support aux def)
+=======
+/*
+ * ADDITIONS TO FIXED REGULATORS DEFINED IN PARENT DEVICE TREE FILES
+ *
+ * Sort order matches the order in the parent files (parents before children).
+ */
+
+&pp3300_dx_edp {
+	off-on-delay-us = <500000>;
+
+	/*
+	 * It's nicer to start with this regulator enabled. The
+	 * bootloader may have left it on and it's nice not to cause an
+	 * extra power cycle of the touchscreen and eDP panel at bootup.
+	 * This should help speed bootup because we have off-on-delay-us.
+	 */
+	regulator-boot-on;
+};
+
+/* ADDITIONS TO NODES DEFINED IN PARENT DEVICE TREE FILES */
+
+>>>>>>> CHANGE (5feb6c FROMLIST: arm64: dts: qcom: sc7180: Start the trogdor eDP/to)
 &dsi0_out {
 	remote-endpoint = <&ps8640_in>;
 };
