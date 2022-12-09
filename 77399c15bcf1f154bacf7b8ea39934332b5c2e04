@@ -262,6 +262,30 @@
       },
       "revId": "77399c15bcf1f154bacf7b8ea39934332b5c2e04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc9cb140_d92749ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2022-12-09T19:04:14Z",
+      "side": 1,
+      "message": "Oh, right. I looked at wrong patchset",
+      "parentUuid": "aefb25e1_45920a82",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "77399c15bcf1f154bacf7b8ea39934332b5c2e04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
