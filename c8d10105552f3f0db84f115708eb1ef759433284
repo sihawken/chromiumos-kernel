@@ -16,6 +16,24 @@
       "message": "These are reviewed upstream, and have been sitting on the list for a while. Is there a reason they haven\u0027t been taken into Intel\u0027s tree yet?",
       "revId": "c8d10105552f3f0db84f115708eb1ef759433284",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddf1cbb2_40a179d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2022-12-10T01:11:14Z",
+      "side": 1,
+      "message": "It already reviewed by Ville. But we are seeing some CI failed with this patch before. That\u0027s why Jani did not merge to upstream. I\u0027ve request Jani to rebase itt and monitor CI test result again.",
+      "parentUuid": "4dbdee1f_41baecc0",
+      "revId": "c8d10105552f3f0db84f115708eb1ef759433284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
