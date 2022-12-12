@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6307fd90_e7b6b7c8",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-12-12T17:57:47Z",
+      "side": 1,
+      "message": "what other drivers? this seems like you\u0027re baking a race condition on purpose.\n\nif you mean other sub-EC drivers: this notifier chain is sequentialized and blocking. So instead, you\u0027re actually relying on ordering, such that you are the last call in the chain. That is also a dangerous assumption.\n\nYou could perhaps use the notifier_block::priority field to ensure this is the highest (or lowest?) priority and goes last.",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 13
+      },
+      "revId": "bde0b8ed2ac13cfac018946049fb0d4a5b3b377a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
