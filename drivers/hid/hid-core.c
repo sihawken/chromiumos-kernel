@@ -1332,7 +1332,19 @@ static s32 snto32(__u32 value, unsigned n)
 	if (!value || !n)
 		return 0;
 
+<<<<<<< HEAD   (7f30cd UPSTREAM: net: wwan: iosm: fix memory leak in ipc_mux_init())
 	return sign_extend32(value, n - 1);
+=======
+	if (n > 32)
+		n = 32;
+
+	switch (n) {
+	case 8:  return ((__s8)value);
+	case 16: return ((__s16)value);
+	case 32: return ((__s32)value);
+	}
+	return value & (1 << (n - 1)) ? value | (~0U << n) : value;
+>>>>>>> BRANCH (b2e274 Linux 5.15.83-rc1)
 }
 
 s32 hid_snto32(__u32 value, unsigned n)
