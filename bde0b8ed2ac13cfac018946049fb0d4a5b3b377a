@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f0e307_5fa24049",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-12-12T18:29:52Z",
+      "side": 1,
+      "message": "How does this relate to already present \"panicinfo\" that we collect from the previous boot? Is it supposed to replace it, ot is it an attempt to get the latest EC log data before shutting down, and the panic data will continue be available through \"panicinfo\" attribute?",
+      "revId": "bde0b8ed2ac13cfac018946049fb0d4a5b3b377a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6307fd90_e7b6b7c8",
@@ -19,6 +36,53 @@
         "startChar": 0,
         "endLine": 185,
         "endChar": 13
+      },
+      "revId": "bde0b8ed2ac13cfac018946049fb0d4a5b3b377a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cd3bb6d_de808c14",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-12-12T18:29:52Z",
+      "side": 1,
+      "message": "I think this belongs to cros_ec_lpc.c, right after processing the notified chain.",
+      "parentUuid": "6307fd90_e7b6b7c8",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 13
+      },
+      "revId": "bde0b8ed2ac13cfac018946049fb0d4a5b3b377a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a78e3da1_51cb516c",
+        "filename": "drivers/platform/chrome/cros_ec_debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-12-12T18:29:52Z",
+      "side": 1,
+      "message": "There is mod_delayed_work() for this. But you also want to flush_delayed_work() so that you do not shutdown while log is being fetched.",
+      "range": {
+        "startLine": 449,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 0
       },
       "revId": "bde0b8ed2ac13cfac018946049fb0d4a5b3b377a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
