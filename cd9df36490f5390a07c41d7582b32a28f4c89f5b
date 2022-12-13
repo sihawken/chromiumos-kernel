@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eb2f0ff_a95124c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543862
+      },
+      "writtenOn": "2022-12-13T04:59:05Z",
+      "side": 1,
+      "message": "Confirmed that it at least passes `arc.Boot.vm`.",
+      "revId": "cd9df36490f5390a07c41d7582b32a28f4c89f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
