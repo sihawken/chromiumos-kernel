@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd601ec_20c54f96",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-12-13T19:26:21Z",
+      "side": 1,
+      "message": "Probably also need chromium:4098164",
+      "revId": "01c643d74d152118a054f14fc78093772400a50f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09eea899_e8188f14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-12-13T19:26:21Z",
+      "side": 1,
+      "message": "LGTM assuming it passes tests and all the dependencies go in together.",
+      "revId": "01c643d74d152118a054f14fc78093772400a50f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
