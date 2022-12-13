@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00165b72_3520fa70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548612
+      },
+      "writtenOn": "2022-12-13T05:55:17Z",
+      "side": 1,
+      "message": "Fixes patches mentioned in the comments are existing in the current patch list\nRefer-https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4028463/6",
+      "revId": "7578afcd34a7705f0c430aad696c14253fa7c30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
