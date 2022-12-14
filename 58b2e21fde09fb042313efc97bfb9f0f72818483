@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf89d5e1_8abe44d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-12-14T12:04:34Z",
+      "side": 1,
+      "message": "v5.10.159\nConflict analysis:\ndrivers/hid/hid-core.c:\n+ [bc03f809da78f HID: core: fix shift-out-of-bounds in hid_report_raw_event]\nConflicts with “ca5129c4ad378 CHROMIUM: hid: Minor cleanup”\nResolution: Keep both changes.\n\n\ndrivers/media/common/videobuf2/videobuf2-core.c:\n+ [abfb8ae69bdc5 media: videobuf2-core: take mmap_lock in vb2_get_unmapped_area()]\nConflicts with \"7b97df0ac03e8 FROMLIST: videobuf2: add queue memory coherency parameter\"\nResolution: They are unrelated, keep both changes.\n\nnet/bluetooth/hci_core.c:\n+ [549b46f8130ef Bluetooth: Fix crash when replugging CSR fake controllers]\nConflicts with “d81c4fd24aa21 FROMGIT: Bluetooth: fix an error code in hci_register_dev()” and “ec3a5008f94dc BACKPORT: FROMGIT: Bluetooth: Unregister suspend with userchannel”\nResolution: Merge by referencing upstream version.",
+      "revId": "58b2e21fde09fb042313efc97bfb9f0f72818483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
