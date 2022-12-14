@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67711a59_74aadc7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-12-14T21:57:45Z",
+      "side": 1,
+      "message": "These 4 cherry-picks were needed to apply the CVE to 102 on the top of this relation chain. Is this OK?",
+      "revId": "44f371d0cb2cfb822465664839059ea881b636db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
