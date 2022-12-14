@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fca765c_fdcf61e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360284
+      },
+      "writtenOn": "2022-12-14T22:03:30Z",
+      "side": 1,
+      "message": "Sorry for the spam. I\u0027ve updated the Change IDs so that Gerrit knows the relationships between these CLs.",
+      "revId": "e2d076a134c3e55fd1fa1951e4fda45984eca6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
