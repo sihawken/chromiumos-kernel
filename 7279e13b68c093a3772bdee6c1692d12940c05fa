@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cbe44f0_5b99f886",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532555
+      },
+      "writtenOn": "2022-12-14T09:09:33Z",
+      "side": 1,
+      "message": "I have verify this change with below scenarios:\n\n1.speaker ONLY\n\u003espeaker works fine\n\n2.speaker + audio jack\n\u003eboth works fine and could be switch under the UI\n\n3.speaker + audio jack + display port(TypeC+HDMI)\n\u003eall of them works fine and could be swtich under the UI",
+      "revId": "7279e13b68c093a3772bdee6c1692d12940c05fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
