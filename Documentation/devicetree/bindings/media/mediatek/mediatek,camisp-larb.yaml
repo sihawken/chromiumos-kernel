@@ -1,0 +1,64 @@
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+# Copyright (c) 2023 MediaTek Inc.
+
+%YAML 1.2
+---
+$id: "http://devicetree.org/schemas/media/mediatek,camisp-larb.yaml#"
+$schema: "http://devicetree.org/meta-schemas/core.yaml#"
+
+title: The camisp-larb unit of Mediatek ISP system
+
+maintainers:
+  - MTK ISD <MTK_ISD_SW2@mediatek.com>
+
+description:
+  MediaTek camisp-larb is the ISP dma_port module in MediaTek SoC.
+
+properties:
+  compatible:
+    const: mediatek,camisp-larb
+
+  ranges: true
+
+  power-domains:
+    maxItems: 1
+
+required:
+  - compatible
+  - mediatek,larb-id
+  - dma-ranges
+  - iommus
+
+additionalProperties: false
+
+examples:
+  - |
+    camisp_l14 {
+      compatible = "mediatek,camisp-larb";
+      mediatek,larb-id = <14>;
+      dma-ranges = <0x2 0x0 0x0 0x40000000 0x1 0x0>;
+      iommus = <&vpp_iommu M4U_PORT_L14_GCAMSV_B_IMGO_1>,
+          <&vpp_iommu M4U_PORT_L14_GCAMSV_B_IMGO_2>,
+          <&vpp_iommu M4U_PORT_L14_SCAMSV_A_IMGO_1>,
+          <&vpp_iommu M4U_PORT_L14_SCAMSV_A_IMGO_2>,
+          <&vpp_iommu M4U_PORT_L14_SCAMSV_B_IMGO_1>,
+          <&vpp_iommu M4U_PORT_L14_SCAMSV_B_IMGO_2>,
+          <&vpp_iommu M4U_PORT_L14_PDAI_B_0>,
+          <&vpp_iommu M4U_PORT_L14_PDAI_B_1>,
+          <&vpp_iommu M4U_PORT_L14_GCAMSV_D_IMGO_1>,
+          <&vpp_iommu M4U_PORT_L14_GCAMSV_D_IMGO_2>,
+          <&vpp_iommu M4U_PORT_L14_GCAMSV_F_IMGO_1>,
+          <&vpp_iommu M4U_PORT_L14_GCAMSV_F_IMGO_2>,
+          <&vpp_iommu M4U_PORT_L14_GCAMSV_H_IMGO_1>,
+          <&vpp_iommu M4U_PORT_L14_GCAMSV_B_UFEO_1>,
+          <&vpp_iommu M4U_PORT_L14_GCAMSV_B_UFEO_2>,
+          <&vpp_iommu M4U_PORT_L14_GCAMSV_D_UFEO_1>,
+          <&vpp_iommu M4U_PORT_L14_GCAMSV_D_UFEO_2>,
+          <&vpp_iommu M4U_PORT_L14_PDAO_B>,
+          <&vpp_iommu M4U_PORT_L14_IPUI>,
+          <&vpp_iommu M4U_PORT_L14_IPUO>,
+          <&vpp_iommu M4U_PORT_L14_IPU3O>,
+          <&vpp_iommu M4U_PORT_L14_FAKE>;
+    };
+
+...
