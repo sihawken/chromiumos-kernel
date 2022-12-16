@@ -46,6 +46,30 @@
       },
       "revId": "81bcff01911f130577cda9f7c54f3920804815b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e69c0288_b1973c94",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2022-12-16T06:15:14Z",
+      "side": 1,
+      "message": "This number corresponds to the setting in MT8195 dts:\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.10/arch/arm64/boot/dts/mediatek/mt8195.dtsi;l\u003d2268\n\nBesides, it will be fixed in the next 8195 mdp3 series.",
+      "parentUuid": "dd858a11_b3572109",
+      "range": {
+        "startLine": 366,
+        "startChar": 20,
+        "endLine": 366,
+        "endChar": 21
+      },
+      "revId": "81bcff01911f130577cda9f7c54f3920804815b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

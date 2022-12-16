@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df92adc9_cf9c97d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2022-12-16T06:15:14Z",
+      "side": 1,
+      "message": "Remove magic number by dynamic allocation",
+      "revId": "e2ead0a9533811d14cd730f5799aa5313443563c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
