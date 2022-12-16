@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c149eca6_fba53e9c",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2022-12-16T03:29:40Z",
+      "side": 1,
+      "message": "Where does the number 7 come from? Is it possible to prevent using a magic number?",
+      "range": {
+        "startLine": 366,
+        "startChar": 20,
+        "endLine": 366,
+        "endChar": 21
+      },
+      "revId": "81bcff01911f130577cda9f7c54f3920804815b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
