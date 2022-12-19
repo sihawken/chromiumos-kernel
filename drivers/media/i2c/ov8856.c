@@ -1689,7 +1689,7 @@ static int ov8856_write_reg_list(struct ov8856 *ov8856,
 	return 0;
 }
 
-static int ov8856_identify_module(struct ov8856 *ov8856)
+static int ov8856_check_chip_id(struct ov8856 *ov8856)
 {
 	struct i2c_client *client = v4l2_get_subdevdata(&ov8856->sd);
 	int ret;
@@ -1709,15 +1709,24 @@ static int ov8856_identify_module(struct ov8856 *ov8856)
 		return -ENXIO;
 	}
 
-	/*
-	 * TODO(b/234095445): Re-enable OTP read when the root
-	 * cause of streaming error is fixed.
-	 */
-#if 0
-	ret = ov8856_write_reg(ov8856, OV8856_REG_MODE_SELECT,
+	return 0;
+}
+
+static int ov8856_identify_module(struct ov8856 *ov8856, bool is_streaming)
+{
+	struct i2c_client *client = v4l2_get_subdevdata(&ov8856->sd);
+	int ret;
+	u32 val;
+
+	if (ov8856->identified)
+		return 0;
+
+	if (!is_streaming) {
+		ret = ov8856_write_reg(ov8856, OV8856_REG_MODE_SELECT,
 			       OV8856_REG_VALUE_08BIT, OV8856_MODE_STREAMING);
-	if (ret)
-		return ret;
+		if (ret)
+			return ret;
+	}
 
 	ret = ov8856_write_reg(ov8856, OV8856_OTP_MODE_CTRL,
 			       OV8856_REG_VALUE_08BIT, OV8856_OTP_MODE_AUTO);
@@ -1747,13 +1756,14 @@ static int ov8856_identify_module(struct ov8856 *ov8856)
 		 val == OV8856_1B_MODULE ? "1B" : "unknown revision",
 		 client->addr);
 
-	ret = ov8856_write_reg(ov8856, OV8856_REG_MODE_SELECT,
-			       OV8856_REG_VALUE_08BIT, OV8856_MODE_STANDBY);
-	if (ret) {
-		dev_err(&client->dev, "failed to exit streaming mode");
-		return ret;
+	if (!is_streaming) {
+		ret = ov8856_write_reg(ov8856, OV8856_REG_MODE_SELECT,
+				OV8856_REG_VALUE_08BIT, OV8856_MODE_STANDBY);
+		if (ret) {
+			dev_err(&client->dev, "failed to exit streaming mode");
+			return ret;
+		}
 	}
-#endif
 
 	ov8856->identified = true;
 
@@ -2032,7 +2042,7 @@ static int ov8856_start_streaming(struct ov8856 *ov8856)
 	const struct ov8856_reg_list *reg_list;
 	int link_freq_index, ret;
 
-	ret = ov8856_identify_module(ov8856);
+	ret = ov8856_check_chip_id(ov8856);
 	if (ret)
 		return ret;
 
@@ -2069,6 +2079,10 @@ static int ov8856_start_streaming(struct ov8856 *ov8856)
 		dev_err(&client->dev, "failed to set stream");
 		return ret;
 	}
+
+	ret = ov8856_identify_module(ov8856, true);
+	if (ret)
+		return ret;
 
 	return 0;
 }
@@ -2489,7 +2503,13 @@ static int ov8856_probe(struct i2c_client *client)
 			return ret;
 		}
 
-		ret = ov8856_identify_module(ov8856);
+		ret = ov8856_check_chip_id(ov8856);
+		if (ret) {
+			dev_err(&client->dev, "failed to find sensor: %d", ret);
+			goto probe_power_off;
+		}
+
+		ret = ov8856_identify_module(ov8856, false);
 		if (ret) {
 			dev_err(&client->dev, "failed to find sensor: %d", ret);
 			goto probe_power_off;
