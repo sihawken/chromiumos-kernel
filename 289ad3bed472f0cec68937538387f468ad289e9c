@@ -22,6 +22,30 @@
       },
       "revId": "289ad3bed472f0cec68937538387f468ad289e9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aadf3dbd_2cf036df",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1958,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2022-12-19T02:57:02Z",
+      "side": 1,
+      "message": "Thanks for the correction",
+      "parentUuid": "ddbc0ace_a3e08afd",
+      "range": {
+        "startLine": 1958,
+        "startChar": 1,
+        "endLine": 1958,
+        "endChar": 11
+      },
+      "revId": "289ad3bed472f0cec68937538387f468ad289e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
