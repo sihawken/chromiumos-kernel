@@ -9,12 +9,14 @@
  * battery charging and regulator control, firmware update.
  */
 
+#include <linux/acpi.h>
 #include <linux/of_platform.h>
 #include <linux/interrupt.h>
 #include <linux/slab.h>
 #include <linux/module.h>
 #include <linux/platform_data/cros_ec_commands.h>
 #include <linux/platform_data/cros_ec_proto.h>
+#include <linux/pm_wakeirq.h>
 #include <linux/suspend.h>
 
 #include "cros_ec.h"
@@ -170,6 +172,34 @@ static int cros_ec_ready_event(struct notifier_block *nb,
 	return NOTIFY_DONE;
 }
 
+static int cros_ec_set_wakeirq(struct cros_ec_device *ec_dev)
+{
+	int err;
+	struct device *dev = ec_dev->dev;
+
+	/*
+	 * Do nothing if the device:
+	 * - Has no irq
+	 * - Is not configured as a wake source
+	 * - Has a wakeirq aready set
+	 */
+	if (ec_dev->irq <= 0 || !ec_dev->irq_wake || dev->power.wakeirq)
+		return 0;
+
+	err = device_init_wakeup(dev, true);
+	if (err) {
+		dev_err(dev, "Failed to init device for wakeup: error %d", err);
+		return err;
+	}
+	err = dev_pm_set_wake_irq(dev, ec_dev->irq);
+	if (err) {
+		dev_err(dev, "Failed to set wake capability for IRQ %d: error %d",
+				ec_dev->irq, err);
+		return err;
+	}
+	return err;
+}
+
 /**
  * cros_ec_register() - Register a new ChromeOS EC, using the provided info.
  * @ec_dev: Device to register.
@@ -219,6 +249,12 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 				ec_dev->irq, err);
 			return err;
 		}
+		err = cros_ec_set_wakeirq(ec_dev);
+		if (err) {
+			dev_err(dev, "Failed to init device for wakeup: error %d", err);
+			return err;
+		}
+
 	}
 
 	/* Register a platform device for the main EC instance */
@@ -325,7 +361,6 @@ EXPORT_SYMBOL(cros_ec_unregister);
  */
 int cros_ec_suspend(struct cros_ec_device *ec_dev)
 {
-	struct device *dev = ec_dev->dev;
 	int ret;
 	u8 sleep_event;
 
@@ -338,11 +373,7 @@ int cros_ec_suspend(struct cros_ec_device *ec_dev)
 		dev_dbg(ec_dev->dev, "Error %d sending suspend event to ec",
 			ret);
 
-	if (device_may_wakeup(dev))
-		ec_dev->wake_enabled = !enable_irq_wake(ec_dev->irq);
-
 	disable_irq(ec_dev->irq);
-	ec_dev->was_wake_device = ec_dev->wake_enabled;
 	ec_dev->suspended = true;
 
 	return 0;
@@ -387,11 +418,6 @@ int cros_ec_resume(struct cros_ec_device *ec_dev)
 	if (ret < 0)
 		dev_dbg(ec_dev->dev, "Error %d sending resume event to ec",
 			ret);
-
-	if (ec_dev->wake_enabled) {
-		disable_irq_wake(ec_dev->irq);
-		ec_dev->wake_enabled = 0;
-	}
 	/*
 	 * Let the mfd devices know about events that occur during
 	 * suspend. This way the clients know what to do with them.

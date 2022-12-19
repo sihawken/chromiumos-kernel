@@ -337,9 +337,10 @@ static void cros_ec_lpc_acpi_notify(acpi_handle device, u32 value, void *data)
 static int cros_ec_lpc_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
-	struct acpi_device *adev;
-	acpi_status status;
+	struct acpi_device *adev = ACPI_COMPANION(dev);
 	struct cros_ec_device *ec_dev;
+	acpi_status status;
+	bool irq_wake;
 	u8 buf[2];
 	int irq, ret;
 
@@ -398,16 +399,19 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 			   sizeof(struct ec_response_get_protocol_info);
 	ec_dev->dout_size = sizeof(struct ec_host_request);
 
-	/*
-	 * Some boards do not have an IRQ allotted for cros_ec_lpc,
-	 * which makes ENXIO an expected (and safe) scenario.
-	 */
-	irq = platform_get_irq_optional(pdev, 0);
-	if (irq > 0)
-		ec_dev->irq = irq;
-	else if (irq != -ENXIO) {
-		dev_err(dev, "couldn't retrieve IRQ number (%d)\n", irq);
-		return irq;
+	if (adev) {
+		/*
+		 * Some boards do not have an IRQ allotted for cros_ec_lpc,
+		 * which makes ENXIO an expected (and safe) scenario.
+		 */
+		irq = acpi_dev_gpio_irq_wake_get(adev, 0, &irq_wake);
+		if (irq > 0) {
+			ec_dev->irq = irq;
+			ec_dev->irq_wake = irq_wake;
+		} else if (irq != -ENXIO) {
+			dev_err(dev, "couldn't retrieve IRQ number (%d)\n", irq);
+			return irq;
+		}
 	}
 
 	ret = cros_ec_register(ec_dev);
@@ -420,7 +424,6 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 	 * Connect a notify handler to process MKBP messages if we have a
 	 * companion ACPI device.
 	 */
-	adev = ACPI_COMPANION(dev);
 	if (adev) {
 		status = acpi_install_notify_handler(adev->handle,
 						     ACPI_ALL_NOTIFY,
