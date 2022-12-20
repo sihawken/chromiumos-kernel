@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a31bf284_b5b9e659",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-12-20T17:18:23Z",
+      "side": 1,
+      "message": "Add a `Cq-Depends: chromium:4109086` to ensure all 3 patches go in together.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 6
+      },
+      "revId": "558b4f8b5d7e5bfd7164c153878b39492719b396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
