@@ -16,6 +16,24 @@
       "message": "Forgot one thing.\n\nWith the recent CHROMIUM policy, could you please submit an issue to track the upstream progress of this CHROMIUM change and add the tag `UPSTREAM-TASK\u003db:xxxxxx`?\n\nYou can also refer to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4082847 as an example.",
       "revId": "cdb2205353f29b2e393d9c4700bd75b710241437",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f8fac1_b43d2903",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2022-12-20T05:42:29Z",
+      "side": 1,
+      "message": "Thanks for the reminder, let us use the issue tracker that already exist for 8195 MDP3 upstreaming as tags here.",
+      "parentUuid": "657b53a8_937af7b1",
+      "revId": "cdb2205353f29b2e393d9c4700bd75b710241437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
