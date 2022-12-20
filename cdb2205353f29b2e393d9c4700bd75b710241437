@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "657b53a8_937af7b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2022-12-20T04:20:00Z",
+      "side": 1,
+      "message": "Forgot one thing.\n\nWith the recent CHROMIUM policy, could you please submit an issue to track the upstream progress of this CHROMIUM change and add the tag `UPSTREAM-TASK\u003db:xxxxxx`?\n\nYou can also refer to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4082847 as an example.",
+      "revId": "cdb2205353f29b2e393d9c4700bd75b710241437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
