@@ -16,6 +16,23 @@
       "message": "Conflict:\nsound/soc/soc-ops.c\n4803892102afd in the CrOS branch is responsible for the conflict.\nResolved by cherry-pick the following patches from upstream:\nf33bcc506050f ASoC: ops: Correct bounds check for second channel on SX controls\n97eea946b9396 ASoC: ops: Check bounds for second channel in snd_soc_put_volsw_sx()",
       "revId": "0fa5be42d587a2740a56da3b2d471e4ec2a4871c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "734ef22b_1da2dc68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-12-20T15:11:28Z",
+      "side": 1,
+      "message": "CQ seems to be stuck (?). Go for it.",
+      "revId": "0fa5be42d587a2740a56da3b2d471e4ec2a4871c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
