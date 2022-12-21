@@ -66,6 +66,13 @@
 #define V4L2_MBUS_DATA_ENABLE_HIGH		BIT(14)
 #define V4L2_MBUS_DATA_ENABLE_LOW		BIT(15)
 
+
+/* Serial flags *//* CSI-2 D-PHY number of data lanes. */
+#define V4L2_MBUS_CSI2_1_LANE			BIT(0)
+#define V4L2_MBUS_CSI2_2_LANE			BIT(1)
+#define V4L2_MBUS_CSI2_3_LANE			BIT(2)
+#define V4L2_MBUS_CSI2_4_LANE			BIT(3)
+
 /* Serial flags */
 /* Clock non-continuous mode support. */
 #define V4L2_MBUS_CSI2_NONCONTINUOUS_CLOCK	BIT(0)
@@ -161,6 +168,7 @@ enum v4l2_mbus_type {
  */
 struct v4l2_mbus_config {
 	enum v4l2_mbus_type type;
+	unsigned int flags;
 	union {
 		struct v4l2_mbus_config_parallel parallel;
 		struct v4l2_mbus_config_mipi_csi1 mipi_csi1;
