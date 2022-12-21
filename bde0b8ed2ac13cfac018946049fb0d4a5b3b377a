@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "196b29fa_19a31fc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2022-12-21T02:26:42Z",
+      "side": 1,
+      "message": "Just the latter for now. The EC does not preserve the log between reboots, but panicinfo is preserved.\n\nStack and coredump will come next.\n\nIt may make sense to fetch panicinfo here too, just in case another panic occurs before the OS fully boots and the original panic info is overwritten.",
+      "parentUuid": "43f0e307_5fa24049",
+      "revId": "bde0b8ed2ac13cfac018946049fb0d4a5b3b377a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6307fd90_e7b6b7c8",
@@ -65,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10c7e5d3_b3988e2c",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2022-12-21T02:26:42Z",
+      "side": 1,
+      "message": "This was to allow the sub-EC driver (cros_ec_debugfs) to run. Moved hw_protection_shutdown to to cros_ec_lpc as Dmitry suggested, so this whole function is no longer needed.",
+      "parentUuid": "6cd3bb6d_de808c14",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 13
+      },
+      "revId": "bde0b8ed2ac13cfac018946049fb0d4a5b3b377a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a78e3da1_51cb516c",
@@ -78,6 +120,30 @@
       "writtenOn": "2022-12-12T18:29:52Z",
       "side": 1,
       "message": "There is mod_delayed_work() for this. But you also want to flush_delayed_work() so that you do not shutdown while log is being fetched.",
+      "range": {
+        "startLine": 449,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 0
+      },
+      "revId": "bde0b8ed2ac13cfac018946049fb0d4a5b3b377a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f3b1b7_c1cd3d57",
+        "filename": "drivers/platform/chrome/cros_ec_debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2022-12-21T02:26:42Z",
+      "side": 1,
+      "message": "Yep, this is a much cleaner solution.",
+      "parentUuid": "a78e3da1_51cb516c",
       "range": {
         "startLine": 449,
         "startChar": 0,

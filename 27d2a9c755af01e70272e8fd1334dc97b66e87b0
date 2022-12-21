@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad288a9_492d6737",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2022-12-21T02:26:42Z",
+      "side": 1,
+      "message": "Sorry for the delay in responding to your feedback. WIP means I did not get an email on comment. Your feedback was spot on. Thank you.",
+      "revId": "27d2a9c755af01e70272e8fd1334dc97b66e87b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
