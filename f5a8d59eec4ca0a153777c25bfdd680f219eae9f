@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46f4d6bd_f721da8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2022-12-21T16:26:55Z",
+      "side": 1,
+      "message": "I think you need to need to run\n\n./chromeos/scripts/kernelconfig olddefconfig \n\nbefore this patch, as the v5.10-manatee repo config isn\u0027t clean. 😞\n\nIt\u0027ll pull in some options related to I2C.\n\nOtherwise, LGTM.",
+      "revId": "f5a8d59eec4ca0a153777c25bfdd680f219eae9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
