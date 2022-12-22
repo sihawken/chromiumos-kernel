@@ -11,7 +11,7 @@
 
 #include "mtk_cam-video.h"
 
-#define CAMSV_PIPELINE_NUM 6
+#define CAMSV_PIPELINE_NUM 8
 
 #define SV_IMG_MAX_WIDTH		8192
 #define SV_IMG_MAX_HEIGHT		6144
@@ -273,10 +273,8 @@ int mtk_cam_sv_tg_config(
 	struct mtk_camsv_device *dev, struct mtkcam_ipi_input_param *cfg_in_param);
 int mtk_cam_sv_top_config(
 	struct mtk_camsv_device *dev, struct mtkcam_ipi_input_param *cfg_in_param);
-int mtk_cam_sv_dmao_config(
-	struct mtk_camsv_device *top_dev, struct mtk_camsv_device *sub_dev,
-	struct mtkcam_ipi_input_param *cfg_in_param,
-	int hw_scen, int raw_imgo_stride);
+int mtk_cam_sv_dmao_config(struct mtk_camsv_device *dev,
+	struct mtkcam_ipi_input_param *cfg_in_param, int hw_scen, int raw_imgo_stride);
 int mtk_cam_sv_fbc_config(
 	struct mtk_camsv_device *dev, struct mtkcam_ipi_input_param *cfg_in_param);
 
