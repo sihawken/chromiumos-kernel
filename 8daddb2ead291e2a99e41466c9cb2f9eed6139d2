@@ -34,6 +34,23 @@
       "parentUuid": "04c44078_e8de8257",
       "revId": "8daddb2ead291e2a99e41466c9cb2f9eed6139d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "088bca7a_351d86cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-12-22T23:00:38Z",
+      "side": 1,
+      "message": "Looks like patch has been applied to git next https://patchwork.kernel.org/project/linux-wireless/patch/20220802075533.1744-2-quic_bqiang@quicinc.com/ can you pull from git ?",
+      "revId": "8daddb2ead291e2a99e41466c9cb2f9eed6139d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
