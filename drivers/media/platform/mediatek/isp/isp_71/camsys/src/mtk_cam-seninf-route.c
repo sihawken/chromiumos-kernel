@@ -622,7 +622,7 @@ int mtk_cam_seninf_is_di_enabled(struct seninf_ctx *ctx, u8 ch, u8 dt)
 			if (ctx->is_test_streamon)
 				return 1;
 #endif
-			if (media_entity_remote_pad(&ctx->pads[vc->out_pad]))
+			if (media_pad_remote_pad_first(&ctx->pads[vc->out_pad]))
 				return 1;
 			return 0;
 		}
