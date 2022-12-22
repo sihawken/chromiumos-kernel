@@ -1809,6 +1809,9 @@ static int runtime_suspend(struct device *dev)
 static int runtime_resume(struct device *dev)
 {
 	int i;
+#ifdef ISP7_1
+	int ret;
+#endif
 	struct seninf_ctx *ctx = dev_get_drvdata(dev);
 	struct seninf_core *core = ctx->core;
 
@@ -1818,8 +1821,14 @@ static int runtime_resume(struct device *dev)
 
 	if (core->refcnt == 1) {
 #ifdef ISP7_1
-		if (ctx->core->dfs.reg)
-			regulator_enable(ctx->core->dfs.reg);
+		if (ctx->core->dfs.reg) {
+			ret = regulator_enable(ctx->core->dfs.reg);
+			if(ret < 0) {
+				dev_err(dev, "set voltage failed\n");
+				mutex_unlock(&core->mutex);
+				return ret;
+			}
+		}
 #endif
 		seninf_core_pm_runtime_get_sync(core);
 		for (i = 0; i < CLK_TOP_SENINF_END; i++) {

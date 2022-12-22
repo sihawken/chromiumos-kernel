@@ -26,7 +26,11 @@
 #include "mtk_cam.h"
 #include "mtk_cam-feature.h"
 #include "mtk_cam-raw.h"
-#include "mtk_cam-regs.h"
+#ifdef ISP7_1
+#include "mtk_cam-regs-mt8188.h"
+#else
+#include "mtk_cam-regs-mt8195.h"
+#endif
 #include "mtk_cam-video.h"
 #include "mtk_cam-seninf-if.h"
 #include "mtk_camera-v4l2-controls.h"
@@ -1744,7 +1748,7 @@ void immediate_stream_off(struct mtk_raw_device *dev)
 	atomic_set(&dev->vf_en, 0);
 
 
-	writel_relaxed(~CQ_THR0_EN, dev->base + REG_CQ_THR0_CTL);
+	writel_relaxed((u32)~CQ_THR0_EN, dev->base + REG_CQ_THR0_CTL);
 	wmb(); /* make sure committed */
 
 	/* Disable Double Buffer */
@@ -1876,7 +1880,7 @@ void stream_on(struct mtk_raw_device *dev, int on)
 		dev_info(dev->dev, "VF off\n");
 		atomic_set(&dev->vf_en, 0);
 
-		writel_relaxed(~CQ_THR0_EN, dev->base + REG_CQ_THR0_CTL);
+		writel_relaxed((u32)~CQ_THR0_EN, dev->base + REG_CQ_THR0_CTL);
 		wmb(); /* TBC */
 
 		cfg_val = readl_relaxed(dev->base + REG_TG_PATH_CFG);

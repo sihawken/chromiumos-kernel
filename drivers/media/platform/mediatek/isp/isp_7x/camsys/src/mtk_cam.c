@@ -24,7 +24,11 @@
 #include "mtk_cam-feature.h"
 #include "mtk_cam_pm.h"
 #include "mtk_cam-pool.h"
-#include "mtk_cam-regs.h"
+#ifdef ISP7_1
+#include "mtk_cam-regs-mt8188.h"
+#else
+#include "mtk_cam-regs-mt8195.h"
+#endif
 #include "mtk_camera-v4l2-controls.h"
 #include "mtk_cam-ufbc-def.h"
 #include "mtk_cam-timesync.h"

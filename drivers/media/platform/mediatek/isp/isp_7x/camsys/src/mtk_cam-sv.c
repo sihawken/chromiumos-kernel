@@ -1039,7 +1039,6 @@ int mtk_cam_sv_top_config(
 	struct mtk_camsv_device *dev,
 	struct mtkcam_ipi_input_param *cfg_in_param)
 {
-
 #ifdef ISP7_1
 	unsigned int int_en = (SV_INT_EN_TG_ERR_INT_EN |
 							SV_INT_EN_TG_GBERR_INT_EN |
@@ -1187,8 +1186,7 @@ int mtk_cam_sv_top_config(
 	CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MODULE_EN,
 		CAMSV_MODULE_EN, UFE_EN, 0);
 
-#ifdef ISP7_1
-#else //MT8195
+#ifndef ISP7_1 //MT8195
 	/* pixel mode */
 	switch (cfg_in_param->pixel_mode) {
 	case 0:
@@ -1217,7 +1215,9 @@ int mtk_cam_sv_top_config(
 	/* dma performance */
 	CAMSV_WRITE_REG(dev->base + REG_CAMSV_SPECIAL_FUN_EN, 0x4000000);
 
+#ifndef ISP7_1
 EXIT:
+#endif
 	return ret;
 }
 
@@ -1229,7 +1229,9 @@ int mtk_cam_sv_dmao_config(
 	int raw_imgo_stride)
 {
 	int ret = 0;
+#ifndef ISP7_1
 	unsigned int stride;
+#endif
 
 	/* imgo dma setting */
 	CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_XSIZE,
@@ -1238,14 +1240,6 @@ int mtk_cam_sv_dmao_config(
 		cfg_in_param->in_crop.s.h - 1);
 	CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_STRIDE,
 		mtk_cam_sv_xsize_cal(cfg_in_param));
-
-	dev_info(sub_dev->dev, "xsize:%d ysize:%d stride:%d\n",
-		CAMSV_READ_REG(sub_dev->base + REG_CAMSV_IMGO_XSIZE),
-		CAMSV_READ_REG(sub_dev->base + REG_CAMSV_IMGO_YSIZE),
-		CAMSV_READ_REG(sub_dev->base + REG_CAMSV_IMGO_STRIDE));
-
-	/* imgo crop */
-	CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CROP, 0);
 
 #ifdef ISP7_1
 	/* check raw's imgo stride */
@@ -1257,7 +1251,16 @@ int mtk_cam_sv_dmao_config(
 				raw_imgo_stride);
 		}
 	}
+#endif
 
+	dev_info(sub_dev->dev, "xsize:%d ysize:%d stride:%d\n",
+		CAMSV_READ_REG(sub_dev->base + REG_CAMSV_IMGO_XSIZE),
+		CAMSV_READ_REG(sub_dev->base + REG_CAMSV_IMGO_YSIZE),
+		CAMSV_READ_REG(sub_dev->base + REG_CAMSV_IMGO_STRIDE));
+	/* imgo crop */
+	CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CROP, 0);
+
+#ifdef ISP7_1
 	/* imgo con */
 	if (sub_dev->id >= 0 && sub_dev->id < 10) {
 		CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CON0, 0x10000300);
@@ -1338,9 +1341,9 @@ int mtk_cam_sv_dmao_config(
 		CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CON4, 0x00600040);
 		break;
 	}
+EXIT:
 #endif //#ifdef ISP7_1
 
-EXIT:
 	return ret;
 }
 

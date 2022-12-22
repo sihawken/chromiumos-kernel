@@ -15,7 +15,11 @@
 
 #include "mtk_cam_ut.h"
 #include "mtk_cam_ut-engines.h"
-#include "mtk_cam_regs.h"
+#ifdef ISP7_1
+#include "mtk_cam_regs_mt8188.h"
+#else
+#include "mtk_cam_regs_mt8195.h"
+#endif
 
 static unsigned int testmdl_hblank = 0x80;
 module_param(testmdl_hblank, int, 0644);

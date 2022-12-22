@@ -16,14 +16,14 @@
 #include "mtk_cam-debug.h"
 #include "mtk_cam-pool.h"
 #include "mtk_cam-raw.h"
-#include "mtk_cam-regs.h"
 #ifdef ISP7_1
+#include "mtk_cam-regs-mt8188.h"
 #include "mtk_cam-sv-regs-mt8188.h"
 #else
+#include "mtk_cam-regs-mt8195.h"
 #include "mtk_cam-sv-regs-mt8195.h"
 #endif
 #include "mtk_camera-v4l2-controls.h"
-#include "imgsys/mtk_imgsys-cmdq-ext.h"
 
 #define SENSOR_SET_DEADLINE_MS  18
 #define SENSOR_SET_RESERVED_MS  7
@@ -3215,9 +3215,6 @@ mtk_camsys_raw_prepare_frame_done(struct mtk_raw_device *raw_dev,
 						s_data->timestamp,
 						state_req->sync_id);
 				}
-
-				// if (state_req->sync_id != -1)
-				//	imgsys_cmdq_setevent(state_req->sync_id);
 			}
 		}
 	}

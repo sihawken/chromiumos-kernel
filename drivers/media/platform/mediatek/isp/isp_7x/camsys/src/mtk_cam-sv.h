@@ -11,7 +11,11 @@
 
 #include "mtk_cam-video.h"
 
+#ifdef ISP7_1
+#define CAMSV_PIPELINE_NUM 8
+#else //mt8195
 #define CAMSV_PIPELINE_NUM 6
+#endif
 
 #define SV_IMG_MAX_WIDTH		8192
 #define SV_IMG_MAX_HEIGHT		6144
