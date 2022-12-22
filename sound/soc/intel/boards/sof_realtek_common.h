@@ -12,6 +12,18 @@
 
 #include <sound/soc.h>
 
+#define RT5682_CODEC_DAI	"rt5682-aif1"
+#define RT5682_DEV0_NAME	"i2c-10EC5682:00"
+
+#define RT5682S_CODEC_DAI	"rt5682s-aif1"
+#define RT5682S_DEV0_NAME	"i2c-RTL5682:00"
+
+#define RT5682_MCLK_EN		BIT(0)
+#define RT5682_MCLK_24MHZ	BIT(1)
+#define RT5682_MCLK_BYTCHT_EN	BIT(2)
+#define RT5682S_HEADPHONE_CODEC_PRESENT	BIT(3)
+int sof_rt5682_dai_link(struct device *dev, struct snd_soc_dai_link *link, unsigned long quirk);
+
 #define RT1011_CODEC_DAI	"rt1011-aif"
 #define RT1011_DEV0_NAME	"i2c-10EC1011:00"
 #define RT1011_DEV1_NAME	"i2c-10EC1011:01"
