@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcd66260_392b7f7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1525737
+      },
+      "writtenOn": "2022-12-23T02:34:58Z",
+      "side": 1,
+      "message": "Not planning to upstream this exact patch as mainline code has diverged. But similar change is planned to be mainlined with proper stb_read fixes which will include DRAM size \u0026 flexible stb dump size.",
+      "parentUuid": "6a3bd61e_3cc6a668",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "7419333ed494af4dce4180855c77b47db1da1795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dc8ca05_8885f68e",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-22T15:57:41Z",
       "side": 1,
       "message": "?",
+      "range": {
+        "startLine": 262,
+        "startChar": 30,
+        "endLine": 262,
+        "endChar": 32
+      },
+      "revId": "7419333ed494af4dce4180855c77b47db1da1795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eff1493c_ea693bee",
+        "filename": "drivers/platform/x86/amd-pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1525737
+      },
+      "writtenOn": "2022-12-23T02:34:58Z",
+      "side": 1,
+      "message": "corrected",
+      "parentUuid": "4dc8ca05_8885f68e",
       "range": {
         "startLine": 262,
         "startChar": 30,
