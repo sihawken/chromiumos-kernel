@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bfb28ed_e6175e24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2022-12-23T06:46:34Z",
+      "side": 1,
+      "message": "Can you elaborate on the need and benefit of merging this patch now, instead of waiting for the planned changes in upstream?",
+      "revId": "e8740d02a0d5de808fc2e7c3078305cd3dca97db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
