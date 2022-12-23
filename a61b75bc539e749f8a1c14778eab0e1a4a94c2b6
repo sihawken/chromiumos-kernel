@@ -124,6 +124,23 @@
       "parentUuid": "16867a30_56574d51",
       "revId": "a61b75bc539e749f8a1c14778eab0e1a4a94c2b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7c6728a_17585020",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-12-23T02:04:31Z",
+      "side": 1,
+      "message": "FWIW this downstream revert was landed on 5.4 since there were regressions on zork that pointed to this. I\u0027d recommend landing it here in 5.15 as well until we have clarity on an upstream fix/workaround for this issue.",
+      "revId": "a61b75bc539e749f8a1c14778eab0e1a4a94c2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
