@@ -26,6 +26,7 @@
 #include <linux/vmpressure.h>
 #include <linux/vmstat.h>
 #include <linux/file.h>
+#include <linux/workqueue.h>
 #include <linux/writeback.h>
 #include <linux/blkdev.h>
 #include <linux/buffer_head.h>	/* for try_to_release_page(),
@@ -179,6 +180,15 @@ struct scan_control {
  * From 0 .. 200.  Higher means more swappy.
  */
 int vm_swappiness = 60;
+
+static struct workqueue_struct *lru_gen_wq;
+static struct work_struct lru_gen_notification_work;
+
+static void lru_gen_notification_work_handler(struct work_struct *work)
+{
+	sysfs_notify(mm_kobj, "lru_gen", "admin");
+}
+
 
 static void set_task_reclaim_state(struct task_struct *task,
 				   struct reclaim_state *rs)
@@ -3854,6 +3864,7 @@ static bool walk_mm_list(struct lruvec *lruvec, unsigned long max_seq,
 	VM_BUG_ON(max_seq != READ_ONCE(lrugen->max_seq));
 
 	inc_max_seq(lruvec, max_seq);
+	queue_work(lru_gen_wq, &lru_gen_notification_work);
 	/* either we see any waiters or they will see updated max_seq */
 	if (wq_has_sleeper(&mm_list->nodes[nid].wait))
 		wake_up_all(&mm_list->nodes[nid].wait);
@@ -5241,6 +5252,9 @@ static int __init init_lru_gen(void)
 
 	if (sysfs_create_group(mm_kobj, &lru_gen_attr_group))
 		pr_err("lru_gen: failed to create sysfs group\n");
+
+	lru_gen_wq = alloc_workqueue("lru_gen_wq", WQ_MEM_RECLAIM, 0);
+	INIT_WORK(&lru_gen_notification_work, lru_gen_notification_work_handler);
 
 	debugfs_create_file("lru_gen", 0644, NULL, NULL, &lru_gen_rw_fops);
 	debugfs_create_file("lru_gen_full", 0444, NULL, NULL, &lru_gen_ro_fops);
