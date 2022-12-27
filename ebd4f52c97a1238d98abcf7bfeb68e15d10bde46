@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0683cac8_c922bdb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158029
+      },
+      "writtenOn": "2022-12-27T18:29:17Z",
+      "side": 1,
+      "message": "I don\u0027t object, but I think the commit message lacks a root cause, and I wonder whether smu_v13_0_baco_is_support() needs a similar change (I asked about this upstream: https://lore.kernel.org/linux-pci/20221227182339.GA452254@bhelgaas/T/#u)",
+      "revId": "ebd4f52c97a1238d98abcf7bfeb68e15d10bde46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
