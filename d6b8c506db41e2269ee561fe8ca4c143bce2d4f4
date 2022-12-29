@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bfccf86_c87e9fc1",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2022-12-29T18:54:45Z",
+      "side": 1,
+      "message": "Is it possible that this returns -EPROBE_DEFER (e.g. if the disk driver isn\u0027t ready yet)? In that case, it would be bad to lock out the SMC already.",
+      "revId": "d6b8c506db41e2269ee561fe8ca4c143bce2d4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "047bdca0_1cc65053",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2022-12-29T18:54:45Z",
+      "side": 1,
+      "message": "nit: I don\u0027t know how serious we want to be about this since it\u0027s already breaking a larger security boundary by design anyway, but technically some of these checks could be made to overflow by a malicious ELF file.",
+      "revId": "d6b8c506db41e2269ee561fe8ca4c143bce2d4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc311796_79dd0280",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2022-12-29T18:54:45Z",
+      "side": 1,
+      "message": "Does this need to be GFP_DMA (I\u0027m not exactly sure what that does tbh, just sounds odd in this case)?",
+      "range": {
+        "startLine": 692,
+        "startChar": 44,
+        "endLine": 692,
+        "endChar": 51
+      },
+      "revId": "d6b8c506db41e2269ee561fe8ca4c143bce2d4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
