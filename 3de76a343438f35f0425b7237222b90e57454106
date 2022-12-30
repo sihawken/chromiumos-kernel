@@ -16,6 +16,24 @@
       "message": "May I please ask for more detailed commit message? What is iwake and what are the improvements/effects of this patch?",
       "revId": "3de76a343438f35f0425b7237222b90e57454106",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81cf9672_e07e7936",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1277279
+      },
+      "writtenOn": "2022-12-30T06:38:25Z",
+      "side": 1,
+      "message": "yes, will update commit message to explain the detail of this changes.\niwake is the name of those registers, and it controls the buffer flow of input system.",
+      "parentUuid": "9cbb7860_ee5c0284",
+      "revId": "3de76a343438f35f0425b7237222b90e57454106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
