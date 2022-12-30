@@ -16,6 +16,24 @@
       "message": "Can you also upload the patch that fixes this one as mentioned by sean bot?\n\nAlso does this need to be backported to any other kernel versions?",
       "revId": "dc91cb67a693a62390dbe5d781cb3638d881c112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5868e59b_1026c75d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2022-12-30T02:59:20Z",
+      "side": 1,
+      "message": "\u003e Can you also upload the patch that fixes this one as mentioned by sean bot?\n\nack\n\n\u003e Also does this need to be backported to any other kernel versions?\n\nBelow v5.10, e.g. v5.4, chromium kernel lacks too many things before landing this.\nAnd, as I knew, the discussion seems to agree supporting this from v5.10.\n\nUpper v5.10, e.g. v5.15, chromium kernel has merged this.",
+      "parentUuid": "6e40ed30_3783e5dd",
+      "revId": "dc91cb67a693a62390dbe5d781cb3638d881c112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
