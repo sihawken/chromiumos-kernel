@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9685f86_87193d88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-12-30T10:29:11Z",
+      "side": 1,
+      "message": "LGTM, thanks!\nI think you can actually say UPSTREAM and seanbot will not be upset.",
+      "revId": "81aad86bd3a8c8b588c095359c2479f83d5309fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
