@@ -3057,3 +3057,13 @@
 		};
 	};
 };
+
+&vdosys0 {
+	mboxes = <&gce0 0 CMDQ_THR_PRIO_4>,
+		 <&gce0_sec 8 CMDQ_THR_PRIO_4>;
+};
+
+&vdosys1 {
+	mboxes = <&gce0 1 CMDQ_THR_PRIO_4>,
+		 <&gce0_sec 9 CMDQ_THR_PRIO_4>;
+};

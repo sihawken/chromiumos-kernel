@@ -8,6 +8,7 @@
 #include <linux/mailbox_controller.h>
 #include <linux/pm_runtime.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
+#include <linux/soc/mediatek/cmdq-sec.h>
 #include <linux/soc/mediatek/mtk-mmsys.h>
 #include <linux/soc/mediatek/mtk-mutex.h>
 
@@ -15,6 +16,8 @@
 
 #include <drm/drm_atomic.h>
 #include <drm/drm_atomic_helper.h>
+#include <drm/drm_framebuffer.h>
+#include <drm/drm_gem_atomic_helper.h>
 #include <drm/drm_probe_helper.h>
 #include <drm/drm_vblank.h>
 
@@ -23,55 +26,6 @@
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_gem.h"
 #include "mtk_drm_plane.h"
-
-/*
- * struct mtk_drm_crtc - MediaTek specific crtc structure.
- * @base: crtc object.
- * @enabled: records whether crtc_enable succeeded
- * @planes: array of 4 drm_plane structures, one for each overlay plane
- * @pending_planes: whether any plane has pending changes to be applied
- * @mmsys_dev: pointer to the mmsys device for configuration registers
- * @mutex: handle to one of the ten disp_mutex streams
- * @ddp_comp_nr: number of components in ddp_comp
- * @ddp_comp: array of pointers the mtk_ddp_comp structures used by this crtc
- *
- * TODO: Needs update: this header is missing a bunch of member descriptions.
- */
-struct mtk_drm_crtc {
-	struct drm_crtc			base;
-	bool				enabled;
-
-	bool				pending_needs_vblank;
-	struct drm_pending_vblank_event	*event;
-
-	struct drm_plane		*planes;
-	unsigned int			layer_nr;
-	bool				pending_planes;
-	bool				pending_async_planes;
-
-#if IS_REACHABLE(CONFIG_MTK_CMDQ)
-	struct cmdq_client		cmdq_client;
-	struct cmdq_pkt			cmdq_handle;
-	u32				cmdq_event;
-	u32				cmdq_vblank_cnt;
-	wait_queue_head_t		cb_blocking_queue;
-#endif
-
-	struct device			*mmsys_dev;
-	struct device			*dma_dev;
-	struct mtk_mutex		*mutex;
-
-	unsigned int			ddp_comp_nr_ori;
-	unsigned int			max_ddp_comp_nr;
-	unsigned int			ddp_comp_nr;
-	struct mtk_ddp_comp		**ddp_comp;
-	unsigned int			conn_route_nr;
-	const struct mtk_drm_route	*conn_routes;
-
-	/* lock for display hardware access */
-	struct mutex			hw_lock;
-	bool				config_updating;
-};
 
 struct mtk_crtc_state {
 	struct drm_crtc_state		base;
@@ -82,7 +36,7 @@ struct mtk_crtc_state {
 	unsigned int			pending_vrefresh;
 };
 
-static inline struct mtk_drm_crtc *to_mtk_crtc(struct drm_crtc *c)
+inline struct mtk_drm_crtc *to_mtk_crtc(struct drm_crtc *c)
 {
 	return container_of(c, struct mtk_drm_crtc, base);
 }
@@ -90,6 +44,154 @@ static inline struct mtk_drm_crtc *to_mtk_crtc(struct drm_crtc *c)
 static inline struct mtk_crtc_state *to_mtk_crtc_state(struct drm_crtc_state *s)
 {
 	return container_of(s, struct mtk_crtc_state, base);
+}
+
+static bool mtk_drm_crtc_fb_secure(struct drm_framebuffer *fb)
+{
+	struct drm_gem_object *gem = NULL;
+	struct mtk_drm_gem_obj *mtk_gem = NULL;
+
+	if (!fb)
+		return false;
+
+	gem = fb->obj[0];
+	if (!gem)
+		return false;
+
+	mtk_gem = to_mtk_gem_obj(gem);
+
+	return mtk_gem->sec;
+}
+
+static void mtk_drm_crtc_initial_cmdq(struct drm_crtc *crtc)
+{
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+
+	if (mtk_crtc->cmdq_client.chan){
+		mbox_flush(mtk_crtc->cmdq_client.chan, 2000);
+		mtk_crtc->cmdq_handle.cmd_buf_size = 0;
+	}
+
+	if (mtk_crtc->sec_cmdq_client.chan){
+		mtk_crtc->sec_cmdq_handle = cmdq_pkt_create(&mtk_crtc->sec_cmdq_client, PAGE_SIZE);
+		if (!mtk_crtc->sec_cmdq_handle)
+			dev_err(mtk_crtc->drm_dev,
+				"mtk_crtc %d failed to create sec cmdq packet\n",
+				drm_crtc_index(crtc));
+	}
+}
+void mtk_crtc_disable_secure_state(struct drm_crtc *crtc)
+{
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	enum CMDQ_SEC_SCENARIO sec_scn = CMDQ_MAX_SEC_COUNT;
+	struct mtk_ddp_comp *ddp_first_comp = mtk_crtc->ddp_comp[0];
+	u64 sec_engine = 0; /* for hw engine write output secure fb */
+	u64 sec_port = 0; /* for larb port read input secure fb */
+	int i;
+
+	pr_debug("%s+ crtc%d\n", __func__, drm_crtc_index(crtc));
+
+	mbox_flush(mtk_crtc->sec_cmdq_client.chan, 2000);
+
+	mtk_drm_crtc_initial_cmdq(crtc);
+
+	/* Secure path only support DL mode, so we just wait
+	 * the first path frame done here
+	 */
+	cmdq_pkt_wfe(mtk_crtc->sec_cmdq_handle, mtk_crtc->cmdq_event, false);
+
+	/* Disable secure path */
+	sec_scn = (drm_crtc_index(crtc) == 1) ?
+		CMDQ_SEC_SUB_DISP_DISABLE : CMDQ_SEC_PRIMARY_DISP_DISABLE;
+
+	for (i = 0; i < mtk_crtc->layer_nr; i++) {
+		struct drm_plane *plane = &mtk_crtc->planes[i];
+
+		sec_port |= mtk_ddp_comp_layer_get_sec_port(ddp_first_comp, i);
+
+		/* make sure secure layer off before switching secure state */
+		if (!mtk_drm_crtc_fb_secure(plane->state->fb)) {
+			struct mtk_plane_state *plane_state = to_mtk_plane_state(plane->state);
+
+			plane_state->pending.enable = false;
+			mtk_ddp_comp_layer_config(ddp_first_comp, i, plane_state,
+						  mtk_crtc->sec_cmdq_handle);
+		}
+	}
+
+	cmdq_sec_pkt_set_data(mtk_crtc->sec_cmdq_handle, sec_engine, sec_engine, sec_scn);
+
+	cmdq_pkt_finalize(mtk_crtc->sec_cmdq_handle);
+	dma_sync_single_for_device(mtk_crtc->sec_cmdq_client.chan->mbox->dev,
+				   mtk_crtc->sec_cmdq_handle->pa_base,
+				   mtk_crtc->sec_cmdq_handle->cmd_buf_size,
+				   DMA_TO_DEVICE);
+	mtk_crtc->sec_cmdq_working = true;
+	mbox_send_message(mtk_crtc->sec_cmdq_client.chan, mtk_crtc->sec_cmdq_handle);
+	mbox_client_txdone(mtk_crtc->sec_cmdq_client.chan, 0);
+
+	// Wait for sec state to be disabled by cmdq
+	wait_event_timeout(mtk_crtc->sec_cb_blocking_queue,
+			   mtk_crtc->sec_cmdq_working == false,
+			   msecs_to_jiffies(500));
+}
+
+static void mtk_crtc_enable_secure_state(struct drm_crtc *crtc)
+{
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	struct cmdq_pkt *cmdq_handle = mtk_crtc->sec_cmdq_handle;
+	struct mtk_ddp_comp *ddp_first_comp = mtk_crtc->ddp_comp[0];
+	enum CMDQ_SEC_SCENARIO sec_scn = CMDQ_MAX_SEC_COUNT;
+	u64 sec_engine = 0; /* for hw engine write output secure fb */
+	u64 sec_port = 0; /* for larb port read input secure fb */
+	int i;
+
+	pr_debug("%s+ crtc%d\n", __func__, drm_crtc_index(crtc));
+
+	sec_scn = (drm_crtc_index(crtc) == 1) ?
+		CMDQ_SEC_SUB_DISP : CMDQ_SEC_PRIMARY_DISP;
+
+	cmdq_pkt_wfe(cmdq_handle, mtk_crtc->cmdq_event, false);
+
+	for (i = 0; i < mtk_crtc->layer_nr; i++)
+		sec_port |= mtk_ddp_comp_layer_get_sec_port(ddp_first_comp, i);
+
+	cmdq_sec_pkt_set_data(cmdq_handle, sec_engine, sec_port, sec_scn);
+}
+
+static void mtk_drm_crtc_plane_check_sec_state(struct drm_crtc *crtc,
+				struct drm_atomic_state *state)
+{
+	int i;
+	struct drm_plane *plane;
+	struct drm_plane_state *old_plane_state;
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	struct drm_crtc_state *crtc_state;
+	bool sec_on[MAX_CRTC] = {0};
+
+	for_each_old_plane_in_state(state, plane, old_plane_state, i) {
+		if (plane->state->crtc) {
+			if (plane->state->fb &&
+				plane->state->fb->format->format != DRM_FORMAT_C8 &&
+				mtk_drm_crtc_fb_secure(plane->state->fb) &&
+				mtk_crtc->sec_cmdq_client.chan)
+				sec_on[drm_crtc_index(crtc)] = true;
+		}
+	}
+
+	for_each_old_crtc_in_state(state, crtc, crtc_state, i) {
+		mtk_crtc = to_mtk_crtc(crtc);
+
+		mutex_lock(&mtk_crtc->hw_lock);
+
+		/* Leave secure sequence */
+		if (mtk_crtc->sec_on && !sec_on[i])
+			mtk_crtc_disable_secure_state(crtc);
+
+		mtk_crtc->sec_on = sec_on[i];
+
+		mutex_unlock(&mtk_crtc->hw_lock);
+	}
 }
 
 static void mtk_drm_crtc_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
@@ -166,6 +268,12 @@ static void mtk_drm_crtc_destroy(struct drm_crtc *crtc)
 	if (mtk_crtc->cmdq_client.chan) {
 		mbox_free_channel(mtk_crtc->cmdq_client.chan);
 		mtk_crtc->cmdq_client.chan = NULL;
+	}
+
+	if (mtk_crtc->sec_cmdq_client.chan) {
+		device_link_remove(mtk_crtc->drm_dev, mtk_crtc->sec_cmdq_client.chan->mbox->dev);
+		mbox_free_channel(mtk_crtc->sec_cmdq_client.chan);
+		mtk_crtc->sec_cmdq_client.chan = NULL;
 	}
 #endif
 
@@ -329,6 +437,57 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 	}
 
 	mtk_crtc->cmdq_vblank_cnt = 0;
+	wake_up(&mtk_crtc->cb_blocking_queue);
+}
+
+static void ddp_sec_cmdq_cb(struct mbox_client *cl, void *mssg)
+{
+	struct cmdq_cb_data *data = mssg;
+	struct cmdq_client *cmdq_cl = container_of(cl, struct cmdq_client, client);
+	struct mtk_drm_crtc *mtk_crtc = container_of(cmdq_cl, struct mtk_drm_crtc,
+						     sec_cmdq_client);
+	struct mtk_crtc_state *state;
+	unsigned int i;
+
+	if (data->sta < 0) {
+		pr_err("[%s %d] pkt:%p, err=%d\n", __func__, __LINE__, data->pkt, data->sta);
+		cmdq_pkt_destroy(data->pkt);
+		return;
+	}
+
+	state = to_mtk_crtc_state(mtk_crtc->base.state);
+
+	state->pending_config = false;
+
+	if (mtk_crtc->pending_planes) {
+		for (i = 0; i < mtk_crtc->layer_nr; i++) {
+			struct drm_plane *plane = &mtk_crtc->planes[i];
+			struct mtk_plane_state *plane_state;
+
+			plane_state = to_mtk_plane_state(plane->state);
+
+			plane_state->pending.config = false;
+		}
+		mtk_crtc->pending_planes = false;
+	}
+
+	if (mtk_crtc->pending_async_planes) {
+		for (i = 0; i < mtk_crtc->layer_nr; i++) {
+			struct drm_plane *plane = &mtk_crtc->planes[i];
+			struct mtk_plane_state *plane_state;
+
+			plane_state = to_mtk_plane_state(plane->state);
+
+			plane_state->pending.async_config = false;
+		}
+		mtk_crtc->pending_async_planes = false;
+	}
+
+	mtk_crtc->cmdq_vblank_cnt = 0;
+	mtk_crtc->sec_cmdq_working = false;
+	cmdq_pkt_destroy(data->pkt);
+
+	wake_up(&mtk_crtc->sec_cb_blocking_queue);
 	wake_up(&mtk_crtc->cb_blocking_queue);
 }
 #endif
@@ -557,7 +716,8 @@ static void mtk_drm_crtc_update_config(struct mtk_drm_crtc *mtk_crtc,
 				       bool needs_vblank)
 {
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
-	struct cmdq_pkt *cmdq_handle = &mtk_crtc->cmdq_handle;
+	struct cmdq_client cmdq_client;
+	struct cmdq_pkt *cmdq_handle;
 #endif
 	struct drm_crtc *crtc = &mtk_crtc->base;
 	struct mtk_drm_private *priv = crtc->dev->dev_private;
@@ -595,14 +755,23 @@ static void mtk_drm_crtc_update_config(struct mtk_drm_crtc *mtk_crtc,
 		mtk_mutex_release(mtk_crtc->mutex);
 	}
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
-	if (mtk_crtc->cmdq_client.chan) {
-		mbox_flush(mtk_crtc->cmdq_client.chan, 2000);
-		cmdq_handle->cmd_buf_size = 0;
+	mtk_drm_crtc_initial_cmdq(crtc);
+
+	if (mtk_crtc->sec_on) {
+		mtk_crtc_enable_secure_state(crtc);
+		cmdq_client = mtk_crtc->sec_cmdq_client;
+		cmdq_handle = mtk_crtc->sec_cmdq_handle;
+	} else {
+		cmdq_client =  mtk_crtc->cmdq_client;
+		cmdq_handle = &mtk_crtc->cmdq_handle;
+	}
+
+	if (cmdq_client.chan) {
 		cmdq_pkt_clear_event(cmdq_handle, mtk_crtc->cmdq_event);
 		cmdq_pkt_wfe(cmdq_handle, mtk_crtc->cmdq_event, false);
 		mtk_crtc_ddp_config(crtc, cmdq_handle);
 		cmdq_pkt_finalize(cmdq_handle);
-		dma_sync_single_for_device(mtk_crtc->cmdq_client.chan->mbox->dev,
+		dma_sync_single_for_device(cmdq_client.chan->mbox->dev,
 					   cmdq_handle->pa_base,
 					   cmdq_handle->cmd_buf_size,
 					   DMA_TO_DEVICE);
@@ -615,8 +784,8 @@ static void mtk_drm_crtc_update_config(struct mtk_drm_crtc *mtk_crtc,
 		 */
 		mtk_crtc->cmdq_vblank_cnt = 3;
 
-		mbox_send_message(mtk_crtc->cmdq_client.chan, cmdq_handle);
-		mbox_client_txdone(mtk_crtc->cmdq_client.chan, 0);
+		mbox_send_message(cmdq_client.chan, cmdq_handle);
+		mbox_client_txdone(cmdq_client.chan, 0);
 	}
 #endif
 	mtk_crtc->config_updating = false;
@@ -842,6 +1011,8 @@ static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
 									  crtc);
 	struct mtk_crtc_state *mtk_crtc_state = to_mtk_crtc_state(crtc_state);
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+
+	mtk_drm_crtc_plane_check_sec_state(crtc, state);
 
 	if (mtk_crtc->event && mtk_crtc_state->base.event)
 		DRM_ERROR("new event while there is still a pending event\n");
@@ -1153,6 +1324,47 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 
 		/* for sending blocking cmd in crtc disable */
 		init_waitqueue_head(&mtk_crtc->cb_blocking_queue);
+	}
+
+	mtk_crtc->sec_cmdq_client.client.dev = mtk_crtc->mmsys_dev;
+	mtk_crtc->sec_cmdq_client.client.tx_block = false;
+	mtk_crtc->sec_cmdq_client.client.knows_txdone = true;
+	mtk_crtc->sec_cmdq_client.client.rx_callback = ddp_sec_cmdq_cb;
+	mtk_crtc->sec_cmdq_client.chan =
+			mbox_request_channel(&mtk_crtc->sec_cmdq_client.client, i + 1);
+	if (IS_ERR(mtk_crtc->sec_cmdq_client.chan)) {
+		dev_err(dev, "mtk_crtc %d failed to create sec mailbox client\n",
+			drm_crtc_index(&mtk_crtc->base));
+		mtk_crtc->sec_cmdq_client.chan = NULL;
+	}
+
+	if (mtk_crtc->sec_cmdq_client.chan) {
+		struct device_link *link;
+
+		/* add devlink to cmdq dev to make sure suspend/resume order is correct */
+		link = device_link_add(priv->dev, mtk_crtc->sec_cmdq_client.chan->mbox->dev,
+				       DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS);
+		if (!link) {
+			dev_err(priv->dev, "Unable to link dev=%s\n",
+				dev_name(mtk_crtc->sec_cmdq_client.chan->mbox->dev));
+			ret = -ENODEV;
+			goto cmdq_err;
+		}
+
+		/* for sending blocking cmd in crtc disable */
+		init_waitqueue_head(&mtk_crtc->sec_cb_blocking_queue);
+	}
+
+cmdq_err:
+	if (ret) {
+		if (mtk_crtc->cmdq_client.chan) {
+			mbox_free_channel(mtk_crtc->cmdq_client.chan);
+			mtk_crtc->cmdq_client.chan = NULL;
+		}
+		if (mtk_crtc->sec_cmdq_client.chan) {
+			mbox_free_channel(mtk_crtc->sec_cmdq_client.chan);
+			mtk_crtc->sec_cmdq_client.chan = NULL;
+		}
 	}
 #endif
 	return 0;

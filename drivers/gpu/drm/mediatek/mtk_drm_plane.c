@@ -27,6 +27,23 @@ static const u64 modifiers[] = {
 	DRM_FORMAT_MOD_INVALID,
 };
 
+static bool mtk_plane_fb_secure(struct drm_framebuffer *fb)
+{
+	struct drm_gem_object *gem = NULL;
+	struct mtk_drm_gem_obj *mtk_gem = NULL;
+
+	if (!fb)
+		return false;
+
+	gem = fb->obj[0];
+	if (!gem)
+		return false;
+
+	mtk_gem = to_mtk_gem_obj(gem);
+
+	return mtk_gem->sec;
+}
+
 static void mtk_plane_reset(struct drm_plane *plane)
 {
 	struct mtk_plane_state *state;
@@ -198,6 +215,7 @@ void mtk_plane_update_new_state(struct drm_plane_state *new_state,
 	mtk_plane_state->pending.height = drm_rect_height(&new_state->dst);
 	mtk_plane_state->pending.rotation = new_state->rotation;
 	mtk_plane_state->pending.color_encoding = new_state->color_encoding;
+	mtk_plane_state->pending.is_sec = mtk_plane_fb_secure(fb);
 }
 
 static void mtk_plane_atomic_async_update(struct drm_plane *plane,
@@ -274,6 +292,22 @@ static void mtk_plane_atomic_disable(struct drm_plane *plane,
 	mtk_plane_state->pending.enable = false;
 	wmb(); /* Make sure the above parameter is set before update */
 	mtk_plane_state->pending.dirty = true;
+
+	if (mtk_plane_state->pending.is_sec) {
+		struct drm_plane_state *old_state = drm_atomic_get_old_plane_state(state, plane);
+		struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(old_state->crtc);
+
+		if (mtk_crtc) {
+			mutex_lock(&mtk_crtc->hw_lock);
+
+			mtk_crtc_disable_secure_state(old_state->crtc);
+			mtk_crtc->sec_on = false;
+			pr_debug("crtc-%d disable secure plane!\n",
+				 drm_crtc_index(old_state->crtc));
+
+			mutex_unlock(&mtk_crtc->hw_lock);
+		}
+	}
 }
 
 static void mtk_plane_atomic_update(struct drm_plane *plane,
