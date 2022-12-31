@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9433da0_d3c9c94c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2022-12-31T02:26:50Z",
+      "side": 1,
+      "message": "@Jiaxin,Need your help to confirm whether the difference between this and the TOT will affect",
+      "revId": "349acce90d7c1a748697ff9577a87a6561c24146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
