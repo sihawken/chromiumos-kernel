@@ -160,7 +160,11 @@ void msm_hdmi_hpd_disable(struct hdmi_bridge *hdmi_bridge)
 	msm_hdmi_set_mode(hdmi, false);
 
 	enable_hpd_clocks(hdmi, false);
+<<<<<<< HEAD   (d5b088 UPSTREAM: clk: mediatek: fix dependency of MT7986 ADC clocks)
 	pm_runtime_put(dev);
+=======
+	pm_runtime_put_autosuspend(dev);
+>>>>>>> BRANCH (90ffbb Linux 5.15.86)
 
 	ret = pinctrl_pm_select_sleep_state(dev);
 	if (ret)

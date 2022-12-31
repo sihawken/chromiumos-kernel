@@ -122,6 +122,7 @@ struct gpr_ibasic_rsp_accepted_t {
 #define APR_SVC_MAJOR_VERSION(v)	((v >> 16) & 0xFF)
 #define APR_SVC_MINOR_VERSION(v)	(v & 0xFF)
 
+<<<<<<< HEAD   (d5b088 UPSTREAM: clk: mediatek: fix dependency of MT7986 ADC clocks)
 typedef int (*gpr_port_cb) (struct gpr_resp_pkt *d, void *priv, int op);
 struct packet_router;
 struct pkt_router_svc {
@@ -134,6 +135,16 @@ struct pkt_router_svc {
 };
 
 typedef struct pkt_router_svc gpr_port_t;
+=======
+struct packet_router;
+struct pkt_router_svc {
+	struct device *dev;
+	struct packet_router *pr;
+	spinlock_t lock;
+	int id;
+	void *priv;
+};
+>>>>>>> BRANCH (90ffbb Linux 5.15.86)
 
 struct apr_device {
 	struct device	dev;

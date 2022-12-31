@@ -175,9 +175,12 @@ role_sw_err:
 	typec_switch_put(port->ori_sw);
 	port->ori_sw = NULL;
 ori_sw_err:
+<<<<<<< HEAD   (d5b088 UPSTREAM: clk: mediatek: fix dependency of MT7986 ADC clocks)
 	typec_retimer_put(port->retimer);
 	port->retimer = NULL;
 retimer_sw_err:
+=======
+>>>>>>> BRANCH (90ffbb Linux 5.15.86)
 	typec_mux_put(port->mux);
 	port->mux = NULL;
 mux_err:

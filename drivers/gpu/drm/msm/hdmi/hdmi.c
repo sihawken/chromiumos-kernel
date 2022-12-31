@@ -252,7 +252,11 @@ static struct hdmi *msm_hdmi_init(struct platform_device *pdev)
 	if (hdmi->hpd_gpiod)
 		gpiod_set_consumer_name(hdmi->hpd_gpiod, "HDMI_HPD");
 
+<<<<<<< HEAD   (d5b088 UPSTREAM: clk: mediatek: fix dependency of MT7986 ADC clocks)
 	pm_runtime_enable(&pdev->dev);
+=======
+	devm_pm_runtime_enable(&pdev->dev);
+>>>>>>> BRANCH (90ffbb Linux 5.15.86)
 
 	hdmi->workq = alloc_ordered_workqueue("msm_hdmi", 0);
 
@@ -409,6 +413,35 @@ static struct hdmi_platform_config hdmi_tx_8974_config = {
 		.hpd_freq      = hpd_clk_freq_8x74,
 };
 
+<<<<<<< HEAD   (d5b088 UPSTREAM: clk: mediatek: fix dependency of MT7986 ADC clocks)
+=======
+static const char *hpd_reg_names_8084[] = {"hpd-gdsc", "hpd-5v", "hpd-5v-en"};
+
+static struct hdmi_platform_config hdmi_tx_8084_config = {
+		HDMI_CFG(pwr_reg, 8x74),
+		HDMI_CFG(hpd_reg, 8084),
+		HDMI_CFG(pwr_clk, 8x74),
+		HDMI_CFG(hpd_clk, 8x74),
+		.hpd_freq      = hpd_clk_freq_8x74,
+};
+
+static struct hdmi_platform_config hdmi_tx_8994_config = {
+		HDMI_CFG(pwr_reg, 8x74),
+		HDMI_CFG(hpd_reg, none),
+		HDMI_CFG(pwr_clk, 8x74),
+		HDMI_CFG(hpd_clk, 8x74),
+		.hpd_freq      = hpd_clk_freq_8x74,
+};
+
+static struct hdmi_platform_config hdmi_tx_8996_config = {
+		HDMI_CFG(pwr_reg, none),
+		HDMI_CFG(hpd_reg, none),
+		HDMI_CFG(pwr_clk, 8x74),
+		HDMI_CFG(hpd_clk, 8x74),
+		.hpd_freq      = hpd_clk_freq_8x74,
+};
+
+>>>>>>> BRANCH (90ffbb Linux 5.15.86)
 /*
  * HDMI audio codec callbacks
  */

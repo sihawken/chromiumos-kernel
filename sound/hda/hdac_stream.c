@@ -143,6 +143,7 @@ void snd_hdac_stream_stop(struct hdac_stream *azx_dev)
 EXPORT_SYMBOL_GPL(snd_hdac_stream_stop);
 
 /**
+<<<<<<< HEAD   (d5b088 UPSTREAM: clk: mediatek: fix dependency of MT7986 ADC clocks)
  * snd_hdac_stop_streams_and_chip - stop all streams and chip if running
  * @bus: HD-audio core bus
  */
@@ -153,6 +154,29 @@ void snd_hdac_stop_streams_and_chip(struct hdac_bus *bus)
 	if (bus->chip_init) {
 		list_for_each_entry(stream, &bus->stream_list, list)
 			snd_hdac_stream_stop(stream);
+=======
+ * snd_hdac_stop_streams - stop all streams
+ * @bus: HD-audio core bus
+ */
+void snd_hdac_stop_streams(struct hdac_bus *bus)
+{
+	struct hdac_stream *stream;
+
+	list_for_each_entry(stream, &bus->stream_list, list)
+		snd_hdac_stream_stop(stream);
+}
+EXPORT_SYMBOL_GPL(snd_hdac_stop_streams);
+
+/**
+ * snd_hdac_stop_streams_and_chip - stop all streams and chip if running
+ * @bus: HD-audio core bus
+ */
+void snd_hdac_stop_streams_and_chip(struct hdac_bus *bus)
+{
+
+	if (bus->chip_init) {
+		snd_hdac_stop_streams(bus);
+>>>>>>> BRANCH (90ffbb Linux 5.15.86)
 		snd_hdac_bus_stop_chip(bus);
 	}
 }

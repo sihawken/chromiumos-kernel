@@ -17,12 +17,16 @@
 
 enum {
 	PR_TYPE_APR = 0,
+<<<<<<< HEAD   (d5b088 UPSTREAM: clk: mediatek: fix dependency of MT7986 ADC clocks)
 	PR_TYPE_GPR,
 };
 
 /* Some random values tbh which does not collide with static modules */
 #define GPR_DYNAMIC_PORT_START	0x10000000
 #define GPR_DYNAMIC_PORT_END	0x20000000
+=======
+};
+>>>>>>> BRANCH (90ffbb Linux 5.15.86)
 
 struct packet_router {
 	struct rpmsg_endpoint *ch;
@@ -255,6 +259,7 @@ static int apr_do_rx_callback(struct packet_router *apr, struct apr_rx_buf *abuf
 		resp.payload = buf + hdr_size;
 
 	adrv->callback(adev, &resp);
+<<<<<<< HEAD   (d5b088 UPSTREAM: clk: mediatek: fix dependency of MT7986 ADC clocks)
 
 	return 0;
 }
@@ -308,6 +313,8 @@ static int gpr_do_rx_callback(struct packet_router *gpr, struct apr_rx_buf *abuf
 
 	if (svc->callback)
 		svc->callback(&resp, svc->priv, 0);
+=======
+>>>>>>> BRANCH (90ffbb Linux 5.15.86)
 
 	return 0;
 }
@@ -324,9 +331,12 @@ static void apr_rxwq(struct work_struct *work)
 			case PR_TYPE_APR:
 				apr_do_rx_callback(apr, abuf);
 				break;
+<<<<<<< HEAD   (d5b088 UPSTREAM: clk: mediatek: fix dependency of MT7986 ADC clocks)
 			case PR_TYPE_GPR:
 				gpr_do_rx_callback(apr, abuf);
 				break;
+=======
+>>>>>>> BRANCH (90ffbb Linux 5.15.86)
 			default:
 				break;
 			}
@@ -442,10 +452,13 @@ static int apr_add_device(struct device *dev, struct device_node *np,
 		dev_set_name(&adev->dev, "aprsvc:%s:%x:%x", adev->name,
 			     domain_id, svc_id);
 		break;
+<<<<<<< HEAD   (d5b088 UPSTREAM: clk: mediatek: fix dependency of MT7986 ADC clocks)
 	case PR_TYPE_GPR:
 		dev_set_name(&adev->dev, "gprsvc:%s:%x:%x", adev->name,
 			     domain_id, svc_id);
 		break;
+=======
+>>>>>>> BRANCH (90ffbb Linux 5.15.86)
 	default:
 		break;
 	}
@@ -457,11 +470,23 @@ static int apr_add_device(struct device *dev, struct device_node *np,
 	adev->dev.driver = NULL;
 
 	spin_lock(&apr->svcs_lock);
+<<<<<<< HEAD   (d5b088 UPSTREAM: clk: mediatek: fix dependency of MT7986 ADC clocks)
 	idr_alloc(&apr->svcs_idr, svc, svc_id, svc_id + 1, GFP_ATOMIC);
+=======
+	ret = idr_alloc(&apr->svcs_idr, svc, svc_id, svc_id + 1, GFP_ATOMIC);
+>>>>>>> BRANCH (90ffbb Linux 5.15.86)
 	spin_unlock(&apr->svcs_lock);
+	if (ret < 0) {
+		dev_err(dev, "idr_alloc failed: %d\n", ret);
+		goto out;
+	}
 
-	of_property_read_string_index(np, "qcom,protection-domain",
-				      1, &adev->service_path);
+	ret = of_property_read_string_index(np, "qcom,protection-domain",
+					    1, &adev->service_path);
+	if (ret < 0) {
+		dev_err(dev, "Failed to read second value of qcom,protection-domain\n");
+		goto out;
+	}
 
 	dev_info(dev, "Adding APR/GPR dev: %s\n", dev_name(&adev->dev));
 
@@ -471,6 +496,7 @@ static int apr_add_device(struct device *dev, struct device_node *np,
 		put_device(&adev->dev);
 	}
 
+out:
 	return ret;
 }
 
@@ -595,6 +621,7 @@ static int apr_probe(struct rpmsg_device *rpdev)
 		return -ENOMEM;
 
 	ret = of_property_read_u32(dev->of_node, "qcom,domain", &apr->dest_domain_id);
+<<<<<<< HEAD   (d5b088 UPSTREAM: clk: mediatek: fix dependency of MT7986 ADC clocks)
 
 	if (of_device_is_compatible(dev->of_node, "qcom,gpr")) {
 		apr->type = PR_TYPE_GPR;
@@ -605,6 +632,12 @@ static int apr_probe(struct rpmsg_device *rpdev)
 		apr->type = PR_TYPE_APR;
 	}
 
+=======
+	if (ret) /* try deprecated apr-domain property */
+		ret = of_property_read_u32(dev->of_node, "qcom,apr-domain",
+					   &apr->dest_domain_id);
+	apr->type = PR_TYPE_APR;
+>>>>>>> BRANCH (90ffbb Linux 5.15.86)
 	if (ret) {
 		dev_err(dev, "Domain ID not specified in DT\n");
 		return ret;

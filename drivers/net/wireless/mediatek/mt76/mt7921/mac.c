@@ -823,6 +823,7 @@ void mt7921_mac_update_mib_stats(struct mt7921_phy *phy)
 	mib->rts_retries_cnt += mt76_get_field(dev, MT_MIB_MB_BSDR1(0),
 					       MT_MIB_RTS_FAIL_COUNT_MASK);
 
+<<<<<<< HEAD   (d5b088 UPSTREAM: clk: mediatek: fix dependency of MT7986 ADC clocks)
 	mib->tx_ampdu_cnt += mt76_rr(dev, MT_MIB_SDR12(0));
 	mib->tx_mpdu_attempts_cnt += mt76_rr(dev, MT_MIB_SDR14(0));
 	mib->tx_mpdu_success_cnt += mt76_rr(dev, MT_MIB_SDR15(0));
@@ -854,6 +855,10 @@ void mt7921_mac_update_mib_stats(struct mt7921_phy *phy)
 
 	for (i = 0, aggr1 = aggr0 + 4; i < 4; i++) {
 		u32 val2;
+=======
+	for (i = 0, aggr1 = aggr0 + 8; i < 4; i++) {
+		u32 val, val2;
+>>>>>>> BRANCH (90ffbb Linux 5.15.86)
 
 		val = mt76_rr(dev, MT_TX_AGG_CNT(0, i));
 		val2 = mt76_rr(dev, MT_TX_AGG_CNT2(0, i));

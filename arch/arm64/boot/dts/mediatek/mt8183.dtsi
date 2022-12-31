@@ -1513,9 +1513,18 @@
 				<GIC_SPI 278 IRQ_TYPE_LEVEL_LOW>;
 			interrupt-names = "job", "mmu", "gpu";
 
+<<<<<<< HEAD   (d5b088 UPSTREAM: clk: mediatek: fix dependency of MT7986 ADC clocks)
 			power-domains = <&spm MT8183_POWER_DOMAIN_MFG_CORE0>,
 					<&spm MT8183_POWER_DOMAIN_MFG_CORE1>,
 					<&spm MT8183_POWER_DOMAIN_MFG_2D>;
+=======
+			clocks = <&mfgcfg CLK_MFG_BG3D>;
+
+			power-domains =
+				<&spm MT8183_POWER_DOMAIN_MFG_CORE0>,
+				<&spm MT8183_POWER_DOMAIN_MFG_CORE1>,
+				<&spm MT8183_POWER_DOMAIN_MFG_2D>;
+>>>>>>> BRANCH (90ffbb Linux 5.15.86)
 			power-domain-names = "core0", "core1", "core2";
 
 			/*
