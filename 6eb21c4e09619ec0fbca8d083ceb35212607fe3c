@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "480f612a_c125c97a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-12-31T14:32:31Z",
+      "side": 1,
+      "message": "kernel/sched/fair.c:6960:6: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mcall to undeclared function \u0027task_fits_capacity\u0027; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]\u001b[0m\n            task_fits_capacity(p, capacity_of(cpu))) {\n            \ntask_fits_capacity(p, ...) -\u003e task_fits_cpu(p, cpu)",
+      "revId": "6eb21c4e09619ec0fbca8d083ceb35212607fe3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
