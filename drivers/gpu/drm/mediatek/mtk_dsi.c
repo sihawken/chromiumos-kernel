@@ -727,12 +727,13 @@ static void mtk_dsi_lane_ready(struct mtk_dsi *dsi)
 		printk("[jitao] %s start\n", __func__);
 		dsi->lanes_ready = true;
 		mtk_dsi_rxtx_control(dsi);
-		usleep_range(30, 100);
+		//usleep_range(30, 100);
 		mtk_dsi_reset_dphy(dsi);
 		mtk_dsi_clk_ulp_mode_leave(dsi);
 		mtk_dsi_lane0_ulp_mode_leave(dsi);
 		mtk_dsi_clk_hs_mode(dsi, 0);
-		msleep(20);
+		//msleep(20);
+		usleep_range(1000, 3000);
 		printk("[jitao] %s done\n", __func__);
 		/* The reaction time after pulling up the mipi signal for dsi_rx */
 	}
