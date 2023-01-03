@@ -16,6 +16,24 @@
       "message": "@Jiaxin,Need your help to confirm whether the difference between this and the TOT will affect",
       "revId": "349acce90d7c1a748697ff9577a87a6561c24146",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0f1fb78_223b4428",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2023-01-03T02:29:31Z",
+      "side": 1,
+      "message": "Hi Wentao,\n\nTwo options:\n1. Pick below changes.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4049472/2\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4049471/2\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4049469/2\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4049470/2\n2. Drop:\n\tSND_SOC_DAPM_HP(\"Headphones\", NULL),\n\tSND_SOC_DAPM_MIC(\"Headset Mic\", NULL),",
+      "parentUuid": "e9433da0_d3c9c94c",
+      "revId": "349acce90d7c1a748697ff9577a87a6561c24146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
