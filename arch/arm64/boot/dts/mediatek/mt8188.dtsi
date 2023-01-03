@@ -34,22 +34,22 @@
 		merge5 = &merge5;
 		mutex0 = &mutex;
 		mutex1 = &mutex1;
-		vdo1_padding0 = &vdo1_padding0;
-		vdo1_padding1 = &vdo1_padding1;
-		vdo1_padding2 = &vdo1_padding2;
-		vdo1_padding3 = &vdo1_padding3;
-		vdo1_padding4 = &vdo1_padding4;
-		vdo1_padding5 = &vdo1_padding5;
-		vdo1_padding6 = &vdo1_padding6;
-		vdo1_padding7 = &vdo1_padding7;
-		vdo1_rdma0 = &vdo1_rdma0;
-		vdo1_rdma1 = &vdo1_rdma1;
-		vdo1_rdma2 = &vdo1_rdma2;
-		vdo1_rdma3 = &vdo1_rdma3;
-		vdo1_rdma4 = &vdo1_rdma4;
-		vdo1_rdma5 = &vdo1_rdma5;
-		vdo1_rdma6 = &vdo1_rdma6;
-		vdo1_rdma7 = &vdo1_rdma7;
+		vdo1-padding0 = &vdo1_padding0;
+		vdo1-padding1 = &vdo1_padding1;
+		vdo1-padding2 = &vdo1_padding2;
+		vdo1-padding3 = &vdo1_padding3;
+		vdo1-padding4 = &vdo1_padding4;
+		vdo1-padding5 = &vdo1_padding5;
+		vdo1-padding6 = &vdo1_padding6;
+		vdo1-padding7 = &vdo1_padding7;
+		vdo1-rdma0 = &vdo1_rdma0;
+		vdo1-rdma1 = &vdo1_rdma1;
+		vdo1-rdma2 = &vdo1_rdma2;
+		vdo1-rdma3 = &vdo1_rdma3;
+		vdo1-rdma4 = &vdo1_rdma4;
+		vdo1-rdma5 = &vdo1_rdma5;
+		vdo1-rdma6 = &vdo1_rdma6;
+		vdo1-rdma7 = &vdo1_rdma7;
 	};
 
 	cpus {
