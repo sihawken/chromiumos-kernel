@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13373532_9475c2da",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1298800
+      },
+      "writtenOn": "2023-01-03T19:43:16Z",
+      "side": 1,
+      "message": "I plan to load the Op-Tee driver in an init script that runs immediately after the kernel is done loading, so at that point in time all the drivers will be ready. I didn\u0027t really like the idea of returning EPROBE_DEFER because it pollutes the kernel startup logs heavily (it defers at least a half dozen times if you build the driver into the kernel) and then also it opens up another exploit path if they can somehow get it keep deferring and then load it after another exploit is done. If you don\u0027t think those matter, let me know.",
+      "parentUuid": "9bfccf86_c87e9fc1",
+      "revId": "d6b8c506db41e2269ee561fe8ca4c143bce2d4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "047bdca0_1cc65053",
         "filename": "drivers/tee/optee/core.c",
         "patchSetId": 3
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66c165d1_bc814f10",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1298800
+      },
+      "writtenOn": "2023-01-03T19:43:16Z",
+      "side": 1,
+      "message": "Yeah, that crossed my mind but if we are at this point in the code...we are totally trusting what\u0027s in the ELF file so didn\u0027t seem worth adding those extra checks in.",
+      "parentUuid": "047bdca0_1cc65053",
+      "revId": "d6b8c506db41e2269ee561fe8ca4c143bce2d4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc311796_79dd0280",
         "filename": "drivers/tee/optee/core.c",
         "patchSetId": 3
@@ -48,6 +84,30 @@
       "writtenOn": "2022-12-29T18:54:45Z",
       "side": 1,
       "message": "Does this need to be GFP_DMA (I\u0027m not exactly sure what that does tbh, just sounds odd in this case)?",
+      "range": {
+        "startLine": 692,
+        "startChar": 44,
+        "endLine": 692,
+        "endChar": 51
+      },
+      "revId": "d6b8c506db41e2269ee561fe8ca4c143bce2d4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "218ef631_7876ab28",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1298800
+      },
+      "writtenOn": "2023-01-03T19:43:16Z",
+      "side": 1,
+      "message": "That is the only GFP flag I could find which then ended up with an allocation in the 32-bit PA space...otherwise I always got allocations beyond the 32-bit boundary (which TF-A will fail to map then).  I expect to get some pushback when I try to upstream this...and then hopefully also some ideas for another way to do it (although this is possibly the right way).",
+      "parentUuid": "bc311796_79dd0280",
       "range": {
         "startLine": 692,
         "startChar": 44,
