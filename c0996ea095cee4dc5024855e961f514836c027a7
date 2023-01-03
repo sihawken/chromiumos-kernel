@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8498e23c_5020305a",
+        "filename": "sound/soc/sof/amd/acp-dsp-offset.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2023-01-03T04:33:49Z",
+      "side": 1,
+      "message": "The value for this define is 0x1414 on the Chromium patch. Why is it different?",
+      "range": {
+        "startLine": 54,
+        "startChar": 27,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "c0996ea095cee4dc5024855e961f514836c027a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
