@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e011c78_8dfe6b36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350966
+      },
+      "writtenOn": "2023-01-03T08:29:45Z",
+      "side": 1,
+      "message": "@phoebewang@chromium.org, in partner\u0027s test, the original change of CL:4129275 and CL:4129276 break the external display test so we revert them on the factory branch.",
+      "revId": "e381e510b6fe8b5e2fc1eefab9c2be465eb796b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
