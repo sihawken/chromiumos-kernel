@@ -69,6 +69,41 @@
       "message": "At first sight it looks good, but I will try to build the code next week to see if it helped.",
       "revId": "dc91cb67a693a62390dbe5d781cb3638d881c112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e11288a6_cc35d016",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1445297
+      },
+      "writtenOn": "2023-01-03T19:50:51Z",
+      "side": 1,
+      "message": "I have not enough access level to grant CR+2, but you may treat it as one. Perhaps @matthewmwang@chromium.org or @jintaolin@chromium.org can CR+2 it formally.",
+      "revId": "dc91cb67a693a62390dbe5d781cb3638d881c112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47125898_aeee852c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1445297
+      },
+      "writtenOn": "2023-01-03T19:50:51Z",
+      "side": 1,
+      "message": "OK, I verified that the fix works. I needed to tweak the test a little bit to work around other issues, but in the end the test succeeded.",
+      "parentUuid": "f2718bcf_626be340",
+      "revId": "dc91cb67a693a62390dbe5d781cb3638d881c112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
