@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01225b53_213844e8",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2023-01-04T17:19:18Z",
+      "side": 1,
+      "message": "I guess that\u0027s fine but I think this decision/limitation should be clearly documented somewhere (maybe in the Kconfig help?).",
+      "parentUuid": "13373532_9475c2da",
+      "revId": "d6b8c506db41e2269ee561fe8ca4c143bce2d4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "047bdca0_1cc65053",
         "filename": "drivers/tee/optee/core.c",
         "patchSetId": 3
@@ -108,6 +126,30 @@
       "side": 1,
       "message": "That is the only GFP flag I could find which then ended up with an allocation in the 32-bit PA space...otherwise I always got allocations beyond the 32-bit boundary (which TF-A will fail to map then).  I expect to get some pushback when I try to upstream this...and then hopefully also some ideas for another way to do it (although this is possibly the right way).",
       "parentUuid": "bc311796_79dd0280",
+      "range": {
+        "startLine": 692,
+        "startChar": 44,
+        "endLine": 692,
+        "endChar": 51
+      },
+      "revId": "d6b8c506db41e2269ee561fe8ca4c143bce2d4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fc49ba5_2e44ba3c",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2023-01-04T17:19:18Z",
+      "side": 1,
+      "message": "Ah okay, that\u0027s a fair reason (although I\u0027m not quite sure why TF-A wouldn\u0027t handle addresses beyond 32-bit, but I\u0027ll take your word for it). Would probably good to explain that in a comment here.\n\nBTW, is there a reason this needs to be kzalloc() instead of kmalloc()?",
+      "parentUuid": "218ef631_7876ab28",
       "range": {
         "startLine": 692,
         "startChar": 44,
