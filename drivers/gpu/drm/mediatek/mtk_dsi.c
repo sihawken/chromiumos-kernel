@@ -751,14 +751,17 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 static void mtk_dsi_lane_ready(struct mtk_dsi *dsi)
 {
 	if (!dsi->lanes_ready) {
+		printk("[jitao] %s start\n", __func__);
 		dsi->lanes_ready = true;
 		mtk_dsi_rxtx_control(dsi);
-		usleep_range(30, 100);
+		//usleep_range(30, 100);
 		mtk_dsi_reset_dphy(dsi);
 		mtk_dsi_clk_ulp_mode_leave(dsi);
 		mtk_dsi_lane0_ulp_mode_leave(dsi);
 		mtk_dsi_clk_hs_mode(dsi, 0);
-		msleep(20);
+		//msleep(20);
+		usleep_range(1000, 3000);
+		printk("[jitao] %s done\n", __func__);
 		/* The reaction time after pulling up the mipi signal for dsi_rx */
 	}
 }
@@ -994,6 +997,8 @@ static ssize_t mtk_dsi_host_transfer(struct mipi_dsi_host *host,
 	u8 irq_flag = CMD_DONE_INT_FLAG;
 	u32 dsi_mode;
 	int ret;
+
+	printk("[jitao] %s mtk_dsi_host_transfer start\n", __func__);
 
 	dsi_mode = readl(dsi->regs + DSI_MODE_CTRL);
 	if (dsi_mode & MODE) {

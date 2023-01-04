@@ -294,14 +294,21 @@ static int inx_panel_prepare(struct drm_panel *panel)
 	if (ret < 0)
 		goto poweroffavdd;
 
-	usleep_range(5000, 10000);
+	mipi_dsi_dcs_nop(inx->dsi);
+	msleep(25);
 
 	gpiod_set_value(inx->enable_gpio, 1);
 	usleep_range(1000, 2000);
 	gpiod_set_value(inx->enable_gpio, 0);
 	usleep_range(1000, 2000);
 	gpiod_set_value(inx->enable_gpio, 1);
+
+	printk("[jitao] %s panel reset done\n", __func__);
+
+
 	usleep_range(6000, 10000);
+
+	printk("[jitao] %s panel start send mipi cmds\n", __func__);
 
 	ret = inx_panel_init_dcs_cmd(inx);
 	if (ret < 0) {
@@ -309,6 +316,7 @@ static int inx_panel_prepare(struct drm_panel *panel)
 		goto poweroff;
 	}
 
+	printk("[jitao] %s panel send mipi cmds done\n", __func__);
 	inx->prepared = true;
 
 	return 0;
