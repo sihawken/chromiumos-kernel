@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6357abf9_51a644a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2023-01-04T09:58:17Z",
+      "side": 1,
+      "message": "Please, run `repo upload .` and fix presubmit check errors.\n```\n[FAILED] chromiumos/third_party/kernel: technical debt\n    Hook script \"chromeos/scripts/tech_debt.py\" failed with code 1:\n      This patch is not fully upstream. Please open a tracking bug here: go/cros-kernel-technical-debt-bug and add a label UPSTREAM-TASK\u003db:XXXX referencing it. A member of the review committee will review the CL. Thank you.\n\n[FAILED] chromiumos/third_party/kernel: commit message\n    Hook script \"chromeos/scripts/check_tags.py\" failed with code 1:\n      The subject of this patch does not include a valid tag\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "9d7efdac42a11e69eb376c2e3e31ac50680e6ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
