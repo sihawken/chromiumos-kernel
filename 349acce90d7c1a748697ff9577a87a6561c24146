@@ -69,6 +69,24 @@
       "message": "I think this part is related with other patch, is it necessary ?",
       "revId": "349acce90d7c1a748697ff9577a87a6561c24146",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ed5584f_351778af",
+        "filename": "sound/soc/mediatek/mt8186/mt8186-mt6366-da7219-max98357.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1436607
+      },
+      "writtenOn": "2023-01-04T12:32:06Z",
+      "side": 1,
+      "message": "it should be related with https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4049469",
+      "parentUuid": "76394f04_e32418d0",
+      "revId": "349acce90d7c1a748697ff9577a87a6561c24146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
