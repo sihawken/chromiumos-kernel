@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45966a46_4e024aa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228204
+      },
+      "writtenOn": "2023-01-04T11:40:55Z",
+      "side": 1,
+      "message": "Verified idle test on Skolas with this CL.",
+      "revId": "e6ef890572cce3b95de5151ca6dc97a89c4ce172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
