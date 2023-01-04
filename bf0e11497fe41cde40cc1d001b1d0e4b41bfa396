@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d8bd1e_c5b47e7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1503037
+      },
+      "writtenOn": "2023-01-04T09:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53568785_30ddb534",
+      "revId": "bf0e11497fe41cde40cc1d001b1d0e4b41bfa396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "524c8f63_bd45428b",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-01-04T07:07:05Z",
       "side": 1,
       "message": "Did you upload this CL with `repo upload .`?\nThis should cause an error in pre-upload check.\n```\n    Changelist description contains the name of a board phase: EVT.\n```",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 3
+      },
+      "revId": "bf0e11497fe41cde40cc1d001b1d0e4b41bfa396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a587f4be_d47b86b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1503037
+      },
+      "writtenOn": "2023-01-04T09:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "524c8f63_bd45428b",
       "range": {
         "startLine": 11,
         "startChar": 0,
