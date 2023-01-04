@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e2acca5_8af55f92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2023-01-04T02:41:35Z",
+      "side": 1,
+      "message": "Hi Curtis,\nMay I know if I need to do anything about automated message failed -1? Thanks.",
+      "revId": "9390e6e189cc60b904727602806fbd955577040c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
