@@ -34,6 +34,24 @@
       "parentUuid": "e9433da0_d3c9c94c",
       "revId": "349acce90d7c1a748697ff9577a87a6561c24146",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f2e2411_de787e2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-01-04T06:30:34Z",
+      "side": 1,
+      "message": "to avoid cherry picking too much CLs back to 109, please use 2.",
+      "parentUuid": "a0f1fb78_223b4428",
+      "revId": "349acce90d7c1a748697ff9577a87a6561c24146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
