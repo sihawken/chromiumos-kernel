@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b877ea1_32309e91",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1298800
+      },
+      "writtenOn": "2023-01-04T17:52:05Z",
+      "side": 1,
+      "message": "OK, I\u0027ll document it in the Kconfig file.",
+      "parentUuid": "01225b53_213844e8",
+      "revId": "d6b8c506db41e2269ee561fe8ca4c143bce2d4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "047bdca0_1cc65053",
         "filename": "drivers/tee/optee/core.c",
         "patchSetId": 3
@@ -150,6 +168,30 @@
       "side": 1,
       "message": "Ah okay, that\u0027s a fair reason (although I\u0027m not quite sure why TF-A wouldn\u0027t handle addresses beyond 32-bit, but I\u0027ll take your word for it). Would probably good to explain that in a comment here.\n\nBTW, is there a reason this needs to be kzalloc() instead of kmalloc()?",
       "parentUuid": "218ef631_7876ab28",
+      "range": {
+        "startLine": 692,
+        "startChar": 44,
+        "endLine": 692,
+        "endChar": 51
+      },
+      "revId": "d6b8c506db41e2269ee561fe8ca4c143bce2d4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6af92f5_34c78966",
+        "filename": "drivers/tee/optee/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1298800
+      },
+      "writtenOn": "2023-01-04T17:52:05Z",
+      "side": 1,
+      "message": "OK, I\u0027ll add a comment on that. And I can change it back to kmalloc...I think at one point in time I relied on something being zeroed out as a base, but now I\u0027m clearly setting every field.",
+      "parentUuid": "0fc49ba5_2e44ba3c",
       "range": {
         "startLine": 692,
         "startChar": 44,
