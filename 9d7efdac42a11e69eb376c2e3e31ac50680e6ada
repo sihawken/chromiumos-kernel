@@ -46,6 +46,30 @@
       },
       "revId": "9d7efdac42a11e69eb376c2e3e31ac50680e6ada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f767e7cc_9fae21d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2023-01-05T02:25:44Z",
+      "side": 1,
+      "message": "It means you should list a bug in commit message for tracking the upstream status.  \nI think you can use b/213000788 (Corsola: Upstream basic DTS and complete DTS for Kernel).",
+      "parentUuid": "ca6d9aa3_662a4bf8",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "9d7efdac42a11e69eb376c2e3e31ac50680e6ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
