@@ -22,6 +22,30 @@
       },
       "revId": "9d7efdac42a11e69eb376c2e3e31ac50680e6ada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca6d9aa3_662a4bf8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1503037
+      },
+      "writtenOn": "2023-01-05T01:43:54Z",
+      "side": 1,
+      "message": "[FAILED] chromiumos/third_party/kernel: technical debt\n    Hook script \"chromeos/scripts/tech_debt.py\" failed with code 1:\n      This patch is not fully upstream. Please open a tracking bug here: go/cros-kernel-technical-debt-bug and add a label UPSTREAM-TASK\u003db:XXXX referencing it. A member of the review committee will review the CL. Thank you\n      \n---\u003eIts means we need upstream the CL?",
+      "parentUuid": "6357abf9_51a644a4",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "9d7efdac42a11e69eb376c2e3e31ac50680e6ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
