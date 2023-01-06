@@ -919,6 +919,7 @@
 			compatible = "mediatek,mt8186-wdt",
 				     "mediatek,mt6589-wdt";
 			mediatek,disable-extrst;
+			mediatek,reset-by-toprqu;
 			reg = <0 0x10007000 0 0x1000>;
 			#reset-cells = <1>;
 		};
