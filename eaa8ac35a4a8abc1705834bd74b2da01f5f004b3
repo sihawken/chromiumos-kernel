@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8590f96b_939a3065",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-06T23:17:44Z",
+      "side": 1,
+      "message": "This is a WIP review so I can hash out any issues before sending to the KML.\n\nThis is a second iteration on:\ncrrev.com/c/4118032\n\nChanges:\n1. Rebase on kernel/upstream from 5.15\n2. Implement irq wake logic in platform and devicetree subsystems.",
+      "revId": "eaa8ac35a4a8abc1705834bd74b2da01f5f004b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
