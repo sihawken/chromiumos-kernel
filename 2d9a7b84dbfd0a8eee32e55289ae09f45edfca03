@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78655a5c_66eaae54",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 2047,
+      "author": {
+        "id": 1454192
+      },
+      "writtenOn": "2023-01-09T01:16:44Z",
+      "side": 1,
+      "message": "this just means select toprgu reset cnt source select. recommended to using “mediatek,wdt-cnt-reset-sel\".",
+      "revId": "2d9a7b84dbfd0a8eee32e55289ae09f45edfca03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12614b86_aa6b9c1d",
+        "filename": "drivers/watchdog/mtk_wdt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1454192
+      },
+      "writtenOn": "2023-01-09T01:16:44Z",
+      "side": 1,
+      "message": "cnt_reset_sel",
+      "revId": "2d9a7b84dbfd0a8eee32e55289ae09f45edfca03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
