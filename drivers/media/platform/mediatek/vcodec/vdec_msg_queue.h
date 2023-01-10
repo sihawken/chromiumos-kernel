@@ -21,6 +21,14 @@ struct mtk_vcodec_ctx;
 struct mtk_vcodec_dev;
 typedef int (*core_decode_cb_t)(struct vdec_lat_buf *lat_buf);
 
+/* context isn't work */
+#define CONTEXT_LIST_EMPTY		(0)
+/* context is already queued to the core work list */
+#define CONTEXT_LIST_QUEUED		(1 << 0)
+/* context is currently running in hardware */
+#define CONTEXT_LIST_RUNNING		(1 << 1)
+#define CONTEXT_LIST_PREP		(1 << 2)
+
 /**
  * struct vdec_msg_queue_ctx - represents a queue for buffers ready to be processed
  * @ready_to_use: ready used queue used to signalize when get a job queue
@@ -66,6 +74,8 @@ struct vdec_lat_buf {
 	core_decode_cb_t core_decode;
 	struct list_head lat_list;
 	struct list_head core_list;
+
+	bool is_last_frame;
 };
 
 /**
@@ -76,13 +86,16 @@ struct vdec_lat_buf {
  * @wdma_wptr_addr: ube write point
  * @core_work: core hardware work
  * @lat_ctx: used to store lat buffer list
+ * @core_ctx: used to store core buffer list
  * @ctx: point to mtk_vcodec_ctx
  *
  * @lat_list_cnt: used to record each instance lat list count
  * @core_list_cnt: used to record each instance core list count
- * @list_cnt_mutex: mutex used to protect list cnt
  * @core_dec_done: core work queue decode done event
- * @int in_core_queue: the count of buffer in core work queue
+ * @status: current context decode status for core hardware
+ *
+ * @ctx_list: current context list
+ * @begin_flush: flush decode
  */
 struct vdec_msg_queue {
 	struct vdec_lat_buf lat_buf[NUM_BUFFER_COUNT];
@@ -93,14 +106,19 @@ struct vdec_msg_queue {
 
 	struct work_struct core_work;
 	struct vdec_msg_queue_ctx lat_ctx;
+	struct vdec_msg_queue_ctx core_ctx;
 	struct mtk_vcodec_ctx *ctx;
 
 	atomic_t lat_list_cnt;
 	atomic_t core_list_cnt;
-	struct mutex list_cnt_mutex;
 	wait_queue_head_t core_dec_done;
+	int status;
 
-	int in_core_queue;
+	struct list_head ctx_list;
+
+	struct vdec_lat_buf empty_lat_buf;
+	int inst_id;
+	bool flush_done;
 };
 
 /**
@@ -170,5 +188,6 @@ bool vdec_msg_queue_wait_lat_buf_full(struct vdec_msg_queue *msg_queue);
  */
 void vdec_msg_queue_deinit(struct vdec_msg_queue *msg_queue,
 			   struct mtk_vcodec_ctx *ctx);
+void vdec_msg_queue_ctx_work(struct work_struct *work);
 
 #endif

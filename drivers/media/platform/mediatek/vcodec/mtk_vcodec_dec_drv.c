@@ -310,7 +310,6 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 	}
 
 	if (IS_VDEC_LAT_ARCH(dev->vdec_pdata->hw_arch)) {
-		vdec_msg_queue_init_ctx(&dev->msg_queue_core_ctx, MTK_VDEC_CORE);
 		dev->core_workqueue =
 			alloc_ordered_workqueue("core-decoder",
 						WQ_MEM_RECLAIM | WQ_FREEZABLE);
@@ -319,6 +318,10 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 			ret = -EINVAL;
 			goto err_res;
 		}
+
+		INIT_WORK(&dev->ctx_work, vdec_msg_queue_ctx_work);
+		spin_lock_init(&dev->ctx_work_lock);
+		INIT_LIST_HEAD(&dev->ready_ctx_queue);
 	}
 
 	if (of_get_property(pdev->dev.of_node, "dma-ranges", NULL)) {
