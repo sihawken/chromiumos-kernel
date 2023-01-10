@@ -456,7 +456,10 @@ struct mtk_vcodec_enc_pdata {
  * @enc_capability: used to identify encode capability
  *
  * @core_workqueue: queue used for core hardware decode
- * @msg_queue_core_ctx: msg queue context used for core workqueue
+ *
+ * @ctx_work: context work used to for each instance
+ * @ready_ctx_queue: context work used to for each instance
+ * @ctx_work_lock: context work lock
  *
  * @subdev_dev: subdev hardware device
  * @subdev_prob_done: check whether all used hw device is prob done
@@ -505,7 +508,11 @@ struct mtk_vcodec_dev {
 	unsigned int enc_capability;
 
 	struct workqueue_struct *core_workqueue;
-	struct vdec_msg_queue_ctx msg_queue_core_ctx;
+
+	struct work_struct ctx_work;
+	struct list_head ready_ctx_queue;
+	/* core context work queue spin lock */
+	spinlock_t ctx_work_lock;
 
 	void *subdev_dev[MTK_VDEC_HW_MAX];
 	int (*subdev_prob_done)(struct mtk_vcodec_dev *vdec_dev);
