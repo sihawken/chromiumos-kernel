@@ -14,10 +14,44 @@
 	};
 
 	soc {
-		video@c0050000 {
-			compatible = "google,fb-chameleonv3";
-			reg = <0xc0050000 0x1010>;
+		video@c0060500 {
+			compatible = "google,chv3-fb";
+			reg = <0xc0060500 0x100>,
+			      <0xc0060f20 0x10>;
 			interrupts = <0 19 IRQ_TYPE_LEVEL_HIGH>;
+		};
+
+		video@c0060600 {
+			compatible = "google,chv3-fb";
+			reg = <0xc0060600 0x100>,
+			      <0xc0060f30 0x10>;
+			interrupts = <0 22 IRQ_TYPE_LEVEL_HIGH>;
+			backend-name = "dp0";
+			backend-index = <0>;
+		};
+
+		video@c0060a00 {
+			compatible = "google,chv3-fb";
+			reg = <0xc0060a00 0x100>,
+			      <0xc0060f70 0x10>;
+			interrupts = <0 26 IRQ_TYPE_LEVEL_HIGH>;
+			backend-name = "hdmi0";
+			backend-index = <0>;
+		};
+
+		hdmi@c0060b00 {
+			compatible = "google,chv3-hdmi";
+			reg = <0xc0060b00 0x100>,
+			      <0xc0060100 0x100>;
+			backend-name = "hdmi0";
+		};
+
+		dp@c0061000 {
+			compatible = "google,chv3-dp";
+			reg = <0xc0061000 0x800>,
+			      <0xc0060f80 0x10>;
+			interrupts = <0 27 IRQ_TYPE_LEVEL_HIGH>;
+			backend-name = "dp0";
 		};
 	};
 };
