@@ -685,7 +685,7 @@ static int rndis_error_status(__le32 rndis_status)
 	return ret;
 }
 
-static int rndis_query_oid(struct usbnet *dev, u32 oid, void *data, int *len)
+static int rndis_query_oid(struct usbnet *dev, u32 oid, void *data, size_t *len)
 {
 	struct rndis_wlan_private *priv = get_rndis_wlan_priv(dev);
 	union {
@@ -694,8 +694,8 @@ static int rndis_query_oid(struct usbnet *dev, u32 oid, void *data, int *len)
 		struct rndis_query	*get;
 		struct rndis_query_c	*get_c;
 	} u;
-	int ret, buflen;
-	int resplen, respoffs, copylen;
+	int ret;
+	size_t buflen, resplen, respoffs, copylen;
 
 	buflen = *len + sizeof(*u.get);
 	if (buflen < CONTROL_BUFFER_SIZE)
@@ -726,26 +726,24 @@ static int rndis_query_oid(struct usbnet *dev, u32 oid, void *data, int *len)
 
 	if (ret == 0) {
 		resplen = le32_to_cpu(u.get_c->len);
-		respoffs = le32_to_cpu(u.get_c->offset) + 8;
+		respoffs = le32_to_cpu(u.get_c->offset);
 
-		if (respoffs > buflen) {
+		if (respoffs > (buflen - 8)) {
 			/* Device returned data offset outside buffer, error. */
-			netdev_dbg(dev->net, "%s(%s): received invalid "
-				"data offset: %d > %d\n", __func__,
-				oid_to_string(oid), respoffs, buflen);
+			netdev_dbg(dev->net,
+				   "%s(%s): received invalid data offset: (%d + 8) > %d\n",
+				   __func__, oid_to_string(oid), respoffs, buflen);
 
 			ret = -EINVAL;
 			goto exit_unlock;
 		}
 
-		if ((resplen + respoffs) > buflen) {
-			/* Device would have returned more data if buffer would
-			 * have been big enough. Copy just the bits that we got.
-			 */
-			copylen = buflen - respoffs;
-		} else {
-			copylen = resplen;
-		}
+		respoffs += 8;
+
+		/* Device would have returned more data if buffer would
+		 * have been big enough. Copy just the bits that we got.
+		 */
+		copylen = min(resplen, buflen - respoffs);
 
 		if (copylen > *len)
 			copylen = *len;
@@ -1012,7 +1010,8 @@ static int clear_bssid(struct usbnet *usbdev)
 
 static int get_bssid(struct usbnet *usbdev, u8 bssid[ETH_ALEN])
 {
-	int ret, len;
+	int ret;
+	size_t len;
 
 	len = ETH_ALEN;
 	ret = rndis_query_oid(usbdev, RNDIS_OID_802_11_BSSID,
@@ -1025,7 +1024,7 @@ static int get_bssid(struct usbnet *usbdev, u8 bssid[ETH_ALEN])
 }
 
 static int get_association_info(struct usbnet *usbdev,
-			struct ndis_80211_assoc_info *info, int len)
+			struct ndis_80211_assoc_info *info, size_t len)
 {
 	return rndis_query_oid(usbdev,
 			RNDIS_OID_802_11_ASSOCIATION_INFORMATION,
@@ -1261,7 +1260,8 @@ static int set_channel(struct usbnet *usbdev, int channel)
 {
 	struct ndis_80211_conf config;
 	unsigned int dsconfig;
-	int len, ret;
+	int ret;
+	size_t len;
 
 	netdev_dbg(usbdev->net, "%s(%d)\n", __func__, channel);
 
@@ -1298,7 +1298,8 @@ static struct ieee80211_channel *get_current_channel(struct usbnet *usbdev,
 	struct rndis_wlan_private *priv = get_rndis_wlan_priv(usbdev);
 	struct ieee80211_channel *channel;
 	struct ndis_80211_conf config;
-	int len, ret;
+	int ret;
+	size_t len;
 
 	/* Get channel and beacon interval */
 	len = sizeof(config);
@@ -1683,7 +1684,8 @@ static struct ndis_80211_pmkid *get_device_pmkids(struct usbnet *usbdev)
 {
 	struct rndis_wlan_private *priv = get_rndis_wlan_priv(usbdev);
 	struct ndis_80211_pmkid *pmkids;
-	int len, ret, max_pmkids;
+	int ret, max_pmkids;
+	size_t len;
 
 	max_pmkids = priv->wdev.wiphy->max_num_pmkids;
 	len = struct_size(pmkids, bssid_info, max_pmkids);
@@ -2010,7 +2012,7 @@ static bool rndis_bss_info_update(struct usbnet *usbdev,
 
 static struct ndis_80211_bssid_ex *next_bssid_list_item(
 					struct ndis_80211_bssid_ex *bssid,
-					int *bssid_len, void *buf, int len)
+					size_t *bssid_len, void *buf, size_t len)
 {
 	void *buf_end, *bssid_end;
 
@@ -2028,7 +2030,7 @@ static struct ndis_80211_bssid_ex *next_bssid_list_item(
 }
 
 static bool check_bssid_list_item(struct ndis_80211_bssid_ex *bssid,
-				  int bssid_len, void *buf, int len)
+				  size_t bssid_len, void *buf, size_t len)
 {
 	void *buf_end, *bssid_end;
 
@@ -2047,7 +2049,8 @@ static int rndis_check_bssid_list(struct usbnet *usbdev, u8 *match_bssid,
 	void *buf = NULL;
 	struct ndis_80211_bssid_list_ex *bssid_list;
 	struct ndis_80211_bssid_ex *bssid;
-	int ret = -EINVAL, len, count, bssid_len, real_count, new_len;
+	int ret = -EINVAL;
+	size_t len, count, bssid_len, real_count, new_len;
 
 	netdev_dbg(usbdev->net, "%s()\n", __func__);
 
@@ -2449,7 +2452,8 @@ static void rndis_fill_station_info(struct usbnet *usbdev,
 						struct station_info *sinfo)
 {
 	__le32 linkspeed, rssi;
-	int ret, len;
+	int ret;
+	size_t len;
 
 	memset(sinfo, 0, sizeof(*sinfo));
 
@@ -2634,7 +2638,8 @@ static void rndis_wlan_craft_connected_bss(struct usbnet *usbdev, u8 *bssid,
 	u32 beacon_period = 0;
 	__le32 rssi;
 	u8 ie_buf[34];
-	int len, ret, ie_len;
+	int ret;
+	size_t len, ie_len;
 
 	/* Get signal quality, in case of error use rssi=0 and ignore error. */
 	len = sizeof(rssi);
@@ -3101,7 +3106,8 @@ static int rndis_wlan_get_caps(struct usbnet *usbdev, struct wiphy *wiphy)
 		__le32	items[8];
 	} networks_supported;
 	struct ndis_80211_capability caps;
-	int len, retval, i, n;
+	int retval, i, n;
+	size_t len;
 	struct rndis_wlan_private *priv = get_rndis_wlan_priv(usbdev);
 
 	/* determine supported modes */
@@ -3182,7 +3188,8 @@ static void rndis_device_poller(struct work_struct *work)
 							dev_poller_work.work);
 	struct usbnet *usbdev = priv->usbdev;
 	__le32 rssi, tmp;
-	int len, ret, j;
+	int ret, j;
+	size_t len;
 	int update_jiffies = DEVICE_POLLER_JIFFIES;
 	void *buf;
 
@@ -3386,7 +3393,8 @@ static int rndis_wlan_bind(struct usbnet *usbdev, struct usb_interface *intf)
 {
 	struct wiphy *wiphy;
 	struct rndis_wlan_private *priv;
-	int retval, len;
+	int retval;
+	size_t len;
 	__le32 tmp;
 
 	/* allocate wiphy and rndis private data
@@ -3760,4 +3768,3 @@ MODULE_AUTHOR("Bjorge Dijkstra");
 MODULE_AUTHOR("Jussi Kivilinna");
 MODULE_DESCRIPTION("Driver for RNDIS based USB Wireless adapters");
 MODULE_LICENSE("GPL");
-
