@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d46d38_19128680",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-01-11T01:40:10Z",
+      "side": 1,
+      "message": "non-dts bits of a 5 part series",
+      "revId": "4788216037d4ed0ba74c8884bb27ba17af45a597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
