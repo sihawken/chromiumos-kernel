@@ -16,6 +16,29 @@
       "message": "This is a WIP review so I can hash out any issues before sending to the KML.\n\nThis is a second iteration on:\ncrrev.com/c/4118032\n\nChanges:\n1. Rebase on kernel/upstream from 5.15\n2. Implement irq wake logic in platform and devicetree subsystems.",
       "revId": "eaa8ac35a4a8abc1705834bd74b2da01f5f004b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c23c543_8e6f8f48",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-01-12T19:14:56Z",
+      "side": 1,
+      "message": "Is this a work around for the i2c subsystem since it sets up the wake?",
+      "range": {
+        "startLine": 182,
+        "startChar": 46,
+        "endLine": 182,
+        "endChar": 64
+      },
+      "revId": "eaa8ac35a4a8abc1705834bd74b2da01f5f004b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
