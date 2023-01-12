@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "121e8af8_2cb91808",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438826
+      },
+      "writtenOn": "2023-01-12T02:20:11Z",
+      "side": 1,
+      "message": "Test the power sequence of LP11 and RST, it meet the spec.  \nTesting with 5 PCs of Kakadu by power off/on, the display is normal.",
+      "revId": "0424c73b9f3fa7e0defcebb5422ccc71f645dcd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
