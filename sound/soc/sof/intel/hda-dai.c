@@ -230,7 +230,11 @@ static int hda_link_dma_hw_params(struct snd_pcm_substream *substream,
 		return -EINVAL;
 
 	/* set the hdac_stream in the codec dai */
+<<<<<<< HEAD   (c0350b CHROMIUM: bluetooth: Fix mgmt response to get_sco_codec_cap)
 	snd_soc_dai_set_stream(codec_dai, hdac_stream(hext_stream), substream->stream);
+=======
+	snd_soc_dai_set_stream(codec_dai, hdac_stream(link_dev), substream->stream);
+>>>>>>> BRANCH (d57287 Linux 5.15.87)
 
 	p_params.s_fmt = snd_pcm_format_width(params_format(params));
 	p_params.ch = params_channels(params);

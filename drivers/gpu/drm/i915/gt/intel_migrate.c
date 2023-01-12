@@ -201,6 +201,7 @@ static struct i915_address_space *migrate_vm(struct intel_gt *gt)
 			goto err_vm;
 
 		/* Now allow the GPU to rewrite the PTE via its own ppGTT */
+<<<<<<< HEAD   (c0350b CHROMIUM: bluetooth: Fix mgmt response to get_sco_codec_cap)
 		if (HAS_64K_PAGES(gt->i915)) {
 			vm->vm.foreach(&vm->vm, base, d.offset - base,
 				       xehpsdv_insert_pte, &d);
@@ -213,6 +214,9 @@ static struct i915_address_space *migrate_vm(struct intel_gt *gt)
 			vm->vm.foreach(&vm->vm, base, d.offset - base,
 				       insert_pte, &d);
 		}
+=======
+		vm->vm.foreach(&vm->vm, base, d.offset - base, insert_pte, &d);
+>>>>>>> BRANCH (d57287 Linux 5.15.87)
 	}
 
 	return &vm->vm;
@@ -363,6 +367,7 @@ static int emit_pte(struct i915_request *rq,
 	dword_length = 0x400;
 
 	/* Compute the page directory offset for the target address range */
+<<<<<<< HEAD   (c0350b CHROMIUM: bluetooth: Fix mgmt response to get_sco_codec_cap)
 	if (has_64K_pages) {
 		GEM_BUG_ON(!IS_ALIGNED(offset, SZ_2M));
 
@@ -380,6 +385,11 @@ static int emit_pte(struct i915_request *rq,
 		offset += 2 * CHUNK_SZ;
 	}
 
+=======
+	offset >>= 12;
+	offset *= sizeof(u64);
+	offset += 2 * CHUNK_SZ;
+>>>>>>> BRANCH (d57287 Linux 5.15.87)
 	offset += (u64)rq->engine->instance << 32;
 
 	cs = intel_ring_begin(rq, 6);

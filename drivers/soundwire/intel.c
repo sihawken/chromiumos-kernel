@@ -1120,6 +1120,19 @@ static const struct snd_soc_dai_ops intel_pcm_dai_ops = {
 	.shutdown = intel_shutdown,
 	.set_stream = intel_pcm_set_sdw_stream,
 	.get_stream = intel_get_sdw_stream,
+<<<<<<< HEAD   (c0350b CHROMIUM: bluetooth: Fix mgmt response to get_sco_codec_cap)
+=======
+};
+
+static const struct snd_soc_dai_ops intel_pdm_dai_ops = {
+	.startup = intel_startup,
+	.hw_params = intel_hw_params,
+	.prepare = intel_prepare,
+	.hw_free = intel_hw_free,
+	.shutdown = intel_shutdown,
+	.set_stream = intel_pdm_set_sdw_stream,
+	.get_stream = intel_get_sdw_stream,
+>>>>>>> BRANCH (d57287 Linux 5.15.87)
 };
 
 static const struct snd_soc_component_driver dai_component = {
