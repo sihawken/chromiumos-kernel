@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a862d1_ff4faeb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438826
+      },
+      "writtenOn": "2023-01-12T02:23:53Z",
+      "side": 1,
+      "message": "Testing with Kakadu (5 PCs) and Katsu (5 PCs) by power off/on, each 50 cycles, the display is normal.",
+      "revId": "122db8653247b64b77ca2d0919fa06bec9c337a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
