@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5cf1ed7_ffd17168",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2023-01-12T00:42:03Z",
+      "side": 1,
+      "message": "Merge approval : https://buganizer.corp.google.com/issues/264003005#comment60",
+      "revId": "681645a5dc5539dc540516712b260a4cd4f5517c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
