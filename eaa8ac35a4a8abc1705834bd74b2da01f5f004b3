@@ -39,6 +39,30 @@
       },
       "revId": "eaa8ac35a4a8abc1705834bd74b2da01f5f004b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a80ce76f_0e269b51",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-13T17:21:48Z",
+      "side": 1,
+      "message": "Yep. Otherwise I believe we will introduce a memory leak. `dev_pm_set_wake_irq` allocates a new `wake_irq` struct on the heap.",
+      "parentUuid": "7c23c543_8e6f8f48",
+      "range": {
+        "startLine": 182,
+        "startChar": 46,
+        "endLine": 182,
+        "endChar": 64
+      },
+      "revId": "eaa8ac35a4a8abc1705834bd74b2da01f5f004b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
