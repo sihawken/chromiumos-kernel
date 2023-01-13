@@ -16,6 +16,24 @@
       "message": "Filed b/265296039 about whether we need this for any other sc7280 boards.",
       "revId": "6c2009fae3f70ebdd8471e651580e1877d9e3cbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb7e3a95_5b986a0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-01-13T19:45:37Z",
+      "side": 1,
+      "message": "I\u0027ll pick this to 6.1 after it lands here.",
+      "parentUuid": "3a995813_3c166490",
+      "revId": "6c2009fae3f70ebdd8471e651580e1877d9e3cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
