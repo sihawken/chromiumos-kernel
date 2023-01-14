@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6940a216_535c4891",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-01-14T01:03:28Z",
+      "side": 1,
+      "message": "I kinda ran out of time to look at everything. As you mentioned in chat, SPI is missing. A few other things I\u0027ve seen so far.",
+      "revId": "7f6298ccba93502e3a8c3f827fe1f4b7646808ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa5c166_8f4fde9a",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-01-14T01:03:28Z",
+      "side": 1,
+      "message": "Do we really want to reach into the power structure here?",
+      "range": {
+        "startLine": 182,
+        "startChar": 46,
+        "endLine": 182,
+        "endChar": 64
+      },
+      "revId": "7f6298ccba93502e3a8c3f827fe1f4b7646808ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "347dc21b_65d42be1",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-01-14T01:03:28Z",
+      "side": 1,
+      "message": "How is it possible for irq to be \u003c\u003d 0? You call this from one place where irq is already checked to be \u003e 0. Remove.",
+      "range": {
+        "startLine": 182,
+        "startChar": 5,
+        "endLine": 182,
+        "endChar": 21
+      },
+      "revId": "7f6298ccba93502e3a8c3f827fe1f4b7646808ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "035df80b_a2557104",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-01-14T01:03:28Z",
+      "side": 1,
+      "message": "return dev_err_probe(...)",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 9
+      },
+      "revId": "7f6298ccba93502e3a8c3f827fe1f4b7646808ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6227eec_f8292ae7",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-01-14T01:03:28Z",
+      "side": 1,
+      "message": "Are you sure we\u0027re ready to switch to such newfangled APIs? It\u0027s only been in the kernel for 8 years! j/k :-P",
+      "range": {
+        "startLine": 191,
+        "startChar": 6,
+        "endLine": 191,
+        "endChar": 45
+      },
+      "revId": "7f6298ccba93502e3a8c3f827fe1f4b7646808ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45ed65bb_64402e4b",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-01-14T01:03:28Z",
+      "side": 1,
+      "message": "Remove. dev_pm_set_wake_irq() already prints errors for anything relevant.",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 2
+      },
+      "revId": "7f6298ccba93502e3a8c3f827fe1f4b7646808ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3441c4c5_6051fbec",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-01-14T01:03:28Z",
+      "side": 1,
+      "message": "The called function already printed errors. Don\u0027t need more.",
+      "range": {
+        "startLine": 252,
+        "startChar": 3,
+        "endLine": 252,
+        "endChar": 67
+      },
+      "revId": "7f6298ccba93502e3a8c3f827fe1f4b7646808ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
