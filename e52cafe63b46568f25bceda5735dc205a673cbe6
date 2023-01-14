@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c56d2697_a74891d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2023-01-14T16:31:58Z",
+      "side": 1,
+      "message": "buld appears to be broken, many other CL\u0027s failing on unit tests too. should wait to restart again till this is fixed.",
+      "revId": "e52cafe63b46568f25bceda5735dc205a673cbe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
