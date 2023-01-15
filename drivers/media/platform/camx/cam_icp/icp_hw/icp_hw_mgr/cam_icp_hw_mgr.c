@@ -4544,6 +4544,12 @@ hw_dump:
 			dump_args->buf_handle, icp_dump_args.buf_len, rc);
 		return rc;
 	}
+	if (icp_dump_args.buf_len <= dump_args->offset) {
+		CAM_WARN(CAM_ICP, "dump buffer overshoot len %zu offset %zu",
+			icp_dump_args.buf_len, dump_args->offset);
+		return -ENOSPC;
+	}
+
 	remain_len = icp_dump_args.buf_len - dump_args->offset;
 	min_len = 2 * (sizeof(struct cam_icp_dump_header) +
 		    CAM_ICP_DUMP_TAG_MAX_LEN);
