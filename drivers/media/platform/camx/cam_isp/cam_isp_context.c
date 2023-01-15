@@ -2350,6 +2350,14 @@ hw_dump:
 				dump_info->buf_handle, buf_len, rc);
 			return rc;
 		}
+
+		if (buf_len <= dump_info->offset) {
+			CAM_WARN(CAM_ISP, "Dump buffer overshoot len %zu offset %zu",
+				buf_len, dump_info->offset);
+			rc = -ENOSPC;
+			goto end;
+		}
+
 		/* we take for isp sw information to be max as 2048*/
 		if ((buf_len - dump_info->offset) <
 			CAM_ISP_CTX_DUMP_MIN_LENGTH) {

@@ -1073,6 +1073,13 @@ static int cam_context_dump_context(struct cam_context *ctx,
 			dump_args->buf_handle, buf_len, rc);
 		return rc;
 	}
+	if (dump_args->offset >= buf_len) {
+		CAM_WARN(CAM_CTXT, "dump buffer overshoot offset %zu len %zu",
+			dump_args->offset, buf_len);
+		rc = -ENOSPC;
+		goto end;
+	}
+
 	remain_len = buf_len - dump_args->offset;
 	min_len =  2 * (sizeof(struct cam_context_dump_header) +
 		    CAM_CONTEXT_DUMP_TAG_MAX_LEN);
