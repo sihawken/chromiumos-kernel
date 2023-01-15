@@ -16,6 +16,23 @@
       "message": "buld appears to be broken, many other CL\u0027s failing on unit tests too. should wait to restart again till this is fixed.",
       "revId": "e52cafe63b46568f25bceda5735dc205a673cbe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc653b66_7238c0ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-01-15T15:47:34Z",
+      "side": 1,
+      "message": "CQ appears to be unbroken now",
+      "revId": "e52cafe63b46568f25bceda5735dc205a673cbe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
