@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d94c4fd7_1ee2020c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-01-16T02:24:11Z",
+      "side": 1,
+      "message": "This CL and CL:4166893, CL:4166894 are CHROMIUM patches for Oak, which should be AUE on v5.15 kernel. Do we want to carry them to 6.1?",
+      "revId": "04494da063d1bdb30f8bace73f65787dc438522c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
