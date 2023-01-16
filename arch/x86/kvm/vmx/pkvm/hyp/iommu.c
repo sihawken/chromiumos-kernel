@@ -1569,6 +1569,7 @@ static int iotlb_lm_invalidate(struct pkvm_iommu *iommu, struct qi_desc *desc)
 	u64 addr = QI_DESC_IOTLB_ADDR(desc->qw1);
 	u64 mask = ((u64)-1) << (VTD_PAGE_SHIFT + QI_DESC_IOTLB_AM(desc->qw1));
 	struct shadow_pgt_sync_data data;
+	struct pkvm_ptdev *p;
 	int ret;
 
 	switch (granu) {
@@ -1579,14 +1580,18 @@ static int iotlb_lm_invalidate(struct pkvm_iommu *iommu, struct qi_desc *desc)
 	case DMA_TLB_DSI_FLUSH:
 		pkvm_dbg("pkvm: %s: iommu%d: domain selective did %u\n",
 			 __func__, iommu->iommu.seq_id, did);
-		ret = sync_shadow_id(iommu, 0, IOMMU_LM_MAX_VADDR, did, NULL);
+		list_for_each_entry(p, &iommu->ptdev_head, iommu_node)
+			if (p->did == did)
+				ret = sync_shadow_id(iommu, p->bdf, p->bdf + 1, did, NULL);
 		break;
 	case DMA_TLB_PSI_FLUSH:
 		data.vaddr = addr & mask;
 		data.vaddr_end = (addr | ~mask) + 1;
 		pkvm_dbg("pkvm: %s: iommu%d: page selective did %u start 0x%lx end 0x%lx\n",
 			 __func__, iommu->iommu.seq_id, did, data.vaddr, data.vaddr_end);
-		ret = sync_shadow_id(iommu, 0, IOMMU_LM_MAX_VADDR, did, &data);
+		list_for_each_entry(p, &iommu->ptdev_head, iommu_node)
+			if (p->did == did)
+				ret = sync_shadow_id(iommu, p->bdf, p->bdf + 1, did, &data);
 		break;
 	default:
 		pkvm_err("pkvm: %s: iommu%d: invalid granularity %lld\n",
