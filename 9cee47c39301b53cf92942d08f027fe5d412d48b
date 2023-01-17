@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44c0d0f4_0f5ebbc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-01-17T16:30:57Z",
+      "side": 1,
+      "message": "tag is missing from subject. Reference to upstream patch (if any) missing from subject. Sign-off missing from subject. \nWe have presubmit checks in place to prevent such uploads. Thanks for confirming that there is a way to bypass those checks. Please let us know how you did that.",
+      "revId": "9cee47c39301b53cf92942d08f027fe5d412d48b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
