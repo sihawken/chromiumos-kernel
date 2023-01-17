@@ -64,6 +64,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca07d4b8_209b9128",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-17T18:27:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "347dc21b_65d42be1",
+      "range": {
+        "startLine": 182,
+        "startChar": 5,
+        "endLine": 182,
+        "endChar": 21
+      },
+      "revId": "7f6298ccba93502e3a8c3f827fe1f4b7646808ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eedca981_f415555b",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-17T18:27:47Z",
+      "side": 1,
+      "message": "Raul asked about this too. The i2c subsystem registers a wakeirq with the PM before cros-ec-i2c\u0027s probe function is called. This prevents us from re-initializing the wakeirq, and possibly causing a memory leak.",
+      "parentUuid": "3aa5c166_8f4fde9a",
+      "range": {
+        "startLine": 182,
+        "startChar": 46,
+        "endLine": 182,
+        "endChar": 64
+      },
+      "revId": "7f6298ccba93502e3a8c3f827fe1f4b7646808ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "035df80b_a2557104",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-01-14T01:03:28Z",
       "side": 1,
       "message": "return dev_err_probe(...)",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 9
+      },
+      "revId": "7f6298ccba93502e3a8c3f827fe1f4b7646808ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c960e592_b43a32fc",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-17T18:27:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "035df80b_a2557104",
       "range": {
         "startLine": 187,
         "startChar": 2,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e367c7c6_0241b4d8",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-17T18:27:47Z",
+      "side": 1,
+      "message": "If it ain\u0027t broke, change it anyway?",
+      "parentUuid": "e6227eec_f8292ae7",
+      "range": {
+        "startLine": 191,
+        "startChar": 6,
+        "endLine": 191,
+        "endChar": 45
+      },
+      "revId": "7f6298ccba93502e3a8c3f827fe1f4b7646808ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45ed65bb_64402e4b",
         "filename": "drivers/platform/chrome/cros_ec.c",
         "patchSetId": 3
@@ -123,6 +219,30 @@
       "writtenOn": "2023-01-14T01:03:28Z",
       "side": 1,
       "message": "Remove. dev_pm_set_wake_irq() already prints errors for anything relevant.",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 2
+      },
+      "revId": "7f6298ccba93502e3a8c3f827fe1f4b7646808ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "877dfe09_3b7040dd",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-17T18:27:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "45ed65bb_64402e4b",
       "range": {
         "startLine": 192,
         "startChar": 0,
@@ -146,6 +266,30 @@
       "writtenOn": "2023-01-14T01:03:28Z",
       "side": 1,
       "message": "The called function already printed errors. Don\u0027t need more.",
+      "range": {
+        "startLine": 252,
+        "startChar": 3,
+        "endLine": 252,
+        "endChar": 67
+      },
+      "revId": "7f6298ccba93502e3a8c3f827fe1f4b7646808ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d061333_29d8f2aa",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-17T18:27:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3441c4c5_6051fbec",
       "range": {
         "startLine": 252,
         "startChar": 3,
