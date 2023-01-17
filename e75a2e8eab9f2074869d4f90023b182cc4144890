@@ -16,6 +16,24 @@
       "message": "I think this is missing a call to `BLOCKING_INIT_NOTIFIER_HEAD()`, which is causing a big warning and lockdep being disabled:\n\n```\nINFO: trying to register non-static key.\nThe code is fine but needs lockdep annotation, or maybe\nyou didn\u0027t initialize this object before use?\nturning off the locking correctness validator.\n\nCPU: 0 PID: 99 Comm: kworker/u16:3 Not tainted\n6.2.0-rc3-next-20230111-04021-g65853aed7123-dirty #472\n8115f54190814e6abf2d53f6a2194c1af0b27040\nHardware name: Google juniper sku16 board (DT)\nWorkqueue: events_unbound async_run_entry_fn\nCall trace:\n dump_backtrace.part.0+0xb4/0xf8\n show_stack+0x20/0x38\n dump_stack_lvl+0x88/0xb4\n dump_stack+0x18/0x34\n register_lock_class+0x16c/0x40c\n __lock_acquire+0xa0/0x1064\n lock_acquire+0x1f0/0x2f0\n down_write+0x5c/0x80\n __blocking_notifier_chain_register+0x64/0x84\n blocking_notifier_chain_register+0x1c/0x28\n cros_ec_debugfs_probe+0x218/0x3ac\n platform_probe+0x70/0xc4\n really_probe+0x158/0x290\n __driver_probe_device+0xc8/0xe0\n driver_probe_device+0x44/0x100\n __device_attach_driver+0x64/0xdc\n bus_for_each_drv+0xa0/0xc8\n __device_attach_async_helper+0x70/0xc4\n async_run_entry_fn+0x3c/0xe4\n process_one_work+0x2d0/0x48c\n worker_thread+0x204/0x274\n kthread+0xe8/0xf8\n ret_from_fork+0x10/0x20\n ```\n \n Please send a fix upstream.",
       "revId": "e75a2e8eab9f2074869d4f90023b182cc4144890",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "229ea784_e96e10e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2023-01-17T21:50:09Z",
+      "side": 1,
+      "message": "Indeed. It\u0027s been fixed upstream. I\u0027ll update the chain.\nhttps://git.kernel.org/pub/scm/linux/kernel/git/chrome-platform/linux.git/commit/?id\u003d9e69b1b27b13",
+      "parentUuid": "4a048705_bf849fe2",
+      "revId": "e75a2e8eab9f2074869d4f90023b182cc4144890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
