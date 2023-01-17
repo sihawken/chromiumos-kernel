@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c4d3109_8f2d95d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2023-01-17T22:26:24Z",
+      "side": 1,
+      "message": "@Paz / @Sven, Pls review this and to enabled in RPL. \nNOTE- This is verified locally.",
+      "revId": "3b60310bc45e64dbf0fec960b2b188c887e5e7d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
