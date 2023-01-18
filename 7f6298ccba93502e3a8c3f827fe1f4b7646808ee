@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b9dce5f_c8395cb6",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-01-18T19:38:26Z",
+      "side": 1,
+      "message": "I think we should have each bus responsible for registering with the PM subsystem. Then we can delete this check. It also allows you to remove the `irq_wake` struct member.",
+      "parentUuid": "eedca981_f415555b",
+      "range": {
+        "startLine": 182,
+        "startChar": 46,
+        "endLine": 182,
+        "endChar": 64
+      },
+      "revId": "7f6298ccba93502e3a8c3f827fe1f4b7646808ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "035df80b_a2557104",
         "filename": "drivers/platform/chrome/cros_ec.c",
         "patchSetId": 3
