@@ -50,6 +50,24 @@
       "message": "Why do we assume this is always `true`, when we\u0027re checking flags everywhere else?",
       "revId": "2caac794b8ef88b556b70b95a8c02d0238608cb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "064cde4d_65e4d205",
+        "filename": "drivers/platform/chrome/cros_ec_spi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-18T22:38:31Z",
+      "side": 1,
+      "message": "```\nspi - Assumes that wakeirq should be set. The spi subsystem needs to\nbe modified to expose the wake capable irq information to the driver or\ncall the PM subsystem, similar to what the i2c core does. Device tree\nsource files also need to be updated to specify the irq wake capability.\n```\nThe existing behavior is to assume the IRQ is wakeable. I decided to draw the line in the sand to keep this patch series from ballooning to large.",
+      "parentUuid": "7da98117_b26024d6",
+      "revId": "2caac794b8ef88b556b70b95a8c02d0238608cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

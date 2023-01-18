@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17f74158_b22ae9a2",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-18T22:38:31Z",
+      "side": 1,
+      "message": "I\u0027ll look into it.",
+      "parentUuid": "4b9dce5f_c8395cb6",
+      "range": {
+        "startLine": 182,
+        "startChar": 46,
+        "endLine": 182,
+        "endChar": 64
+      },
+      "revId": "7f6298ccba93502e3a8c3f827fe1f4b7646808ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "035df80b_a2557104",
         "filename": "drivers/platform/chrome/cros_ec.c",
         "patchSetId": 3
@@ -220,6 +244,30 @@
       "side": 1,
       "message": "If it ain\u0027t broke, change it anyway?",
       "parentUuid": "e6227eec_f8292ae7",
+      "range": {
+        "startLine": 191,
+        "startChar": 6,
+        "endLine": 191,
+        "endChar": 45
+      },
+      "revId": "7f6298ccba93502e3a8c3f827fe1f4b7646808ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9cf990b_b89b36ac",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-18T22:38:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e367c7c6_0241b4d8",
       "range": {
         "startLine": 191,
         "startChar": 6,
