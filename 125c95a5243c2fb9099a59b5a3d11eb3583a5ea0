@@ -22,6 +22,30 @@
       },
       "revId": "125c95a5243c2fb9099a59b5a3d11eb3583a5ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea73b3f8_4ddc8bd1",
+        "filename": "include/linux/platform_data/cros_ec_proto.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2023-01-18T16:03:24Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4175558",
+      "parentUuid": "d59ccdad_68060783",
+      "range": {
+        "startLine": 188,
+        "startChar": 31,
+        "endLine": 188,
+        "endChar": 45
+      },
+      "revId": "125c95a5243c2fb9099a59b5a3d11eb3583a5ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
