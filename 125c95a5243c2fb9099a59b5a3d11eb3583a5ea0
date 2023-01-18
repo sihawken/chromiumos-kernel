@@ -70,6 +70,30 @@
       },
       "revId": "125c95a5243c2fb9099a59b5a3d11eb3583a5ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "706d6194_ab408cf6",
+        "filename": "include/linux/platform_data/cros_ec_proto.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2023-01-18T17:15:00Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "07af712e_997685e9",
+      "range": {
+        "startLine": 188,
+        "startChar": 31,
+        "endLine": 188,
+        "endChar": 45
+      },
+      "revId": "125c95a5243c2fb9099a59b5a3d11eb3583a5ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
