@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38fbf7b_b5cb56aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-18T17:27:20Z",
+      "side": 1,
+      "message": "This iteration modifies platform_get_irq_optional to treat irqs as a resource which unifies that handling between acpi interrupts/acpi gpioints/DT interrupts. It also adds the necessary api in gpiolib as it didn\u0027t exist.\n\nRemoving WIP flag so people can be notified and adding -2 so it\u0027s not merged.",
+      "revId": "2caac794b8ef88b556b70b95a8c02d0238608cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
