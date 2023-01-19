@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bf53f66_19eaca38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-01-19T17:01:52Z",
+      "side": 1,
+      "message": "Chen-Yu, PTAL later after the holiday. Thank you.",
+      "revId": "8932e282e986545692632e6f33b15bcbd7847d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
