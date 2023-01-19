@@ -153,12 +153,14 @@ static int __cam_icp_config_dev_in_ready(struct cam_context *ctx,
 		CAM_ERR(CAM_ICP, "[%s][%d] Can not get packet address",
 			ctx->dev_name, ctx->ctx_id);
 		rc = -EINVAL;
+		rc = cam_mem_put_cpu_buf((int32_t) cmd->packet_handle);
 		return rc;
 	}
 
 	if ((len < sizeof(struct cam_packet)) ||
 		(cmd->offset >= (len - sizeof(struct cam_packet)))) {
 		CAM_ERR(CAM_CTXT, "Not enough buf");
+		rc = cam_mem_put_cpu_buf((int32_t) cmd->packet_handle);
 		return -EINVAL;
 	}
 
@@ -176,6 +178,7 @@ static int __cam_icp_config_dev_in_ready(struct cam_context *ctx,
 	if (rc)
 		CAM_ERR(CAM_ICP, "Failed to prepare device");
 
+	rc = cam_mem_put_cpu_buf((int32_t) cmd->packet_handle);
 	return rc;
 }
 
@@ -304,4 +307,3 @@ int cam_icp_context_deinit(struct cam_icp_context *ctx)
 
 	return 0;
 }
-
