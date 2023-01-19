@@ -11,6 +11,7 @@
 #include <linux/fs.h>
 #include <linux/string.h>
 #include <linux/delay.h>
+#include <linux/init.h>
 
 #include "do_mounts.h"
 
@@ -468,3 +469,11 @@ void __init dm_run_setup(void)
 	DMINFO("attempting early device configuration.");
 	dm_setup_drives();
 }
+
+int __init wrapped_dm_run_setup(void)
+{
+	dm_run_setup();
+	return 0;
+}
+
+late_initcall(wrapped_dm_run_setup);
