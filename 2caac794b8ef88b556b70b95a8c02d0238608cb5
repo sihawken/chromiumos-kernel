@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a33f2d0b_184fa059",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-19T21:33:40Z",
+      "side": 1,
+      "message": "Rebased on 6.2-rc3 as there were merge conflicts upstream.\nhttps://crrev.com/c/4179776",
+      "revId": "2caac794b8ef88b556b70b95a8c02d0238608cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7da98117_b26024d6",
