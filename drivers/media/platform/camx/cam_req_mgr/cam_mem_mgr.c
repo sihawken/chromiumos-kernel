@@ -27,6 +27,9 @@
 
 static struct cam_mem_table tbl;
 
+static int cam_mem_util_unmap(int32_t idx,
+	enum cam_smmu_mapping_client client);
+
 static int cam_mem_util_get_dma_dir(uint32_t flags)
 {
 	int rc = -EINVAL;
@@ -198,6 +201,13 @@ int cam_mem_get_cpu_buf(int32_t buf_handle, uintptr_t *vaddr_ptr, size_t *len)
 		goto end;
 	}
 
+	if (!refcount_inc_not_zero(&tbl.bufq[idx].refcount)) {
+		CAM_ERR(CAM_MEM,
+			"failed to get mem access, buf_handle: %u, rc: %d",
+			buf_handle, rc);
+		goto end;
+	}
+
 	if (!(tbl.bufq[idx].flags & CAM_MEM_FLAG_KMD_ACCESS)) {
 		CAM_ERR(CAM_MEM, "idx: %d Invalid flag 0x%x",
 					idx, tbl.bufq[idx].flags);
@@ -256,6 +266,19 @@ int cam_mem_put_cpu_buf(int32_t buf_handle)
 	rc = dma_buf_end_cpu_access(tbl.bufq[idx].dma_buf, DMA_TO_DEVICE);
 	if (rc)
 		CAM_ERR(CAM_MEM, "dma end access failed rc=%d", rc);
+
+	if (refcount_dec_and_test(&tbl.bufq[idx].refcount)) {
+		if (tbl.bufq[idx].smmu_mapping_client == -1) {
+			CAM_WARN(CAM_MEM,
+				"client info unavailable, cannot unmap");
+			goto end;
+		}
+		CAM_INFO(CAM_MEM,
+			"umnapping buffer now, buf_handle: %u, idx: %d",
+			buf_handle, idx);
+		rc = cam_mem_util_unmap(idx, tbl.bufq[idx].smmu_mapping_client);
+	}
+
 end:
 	mutex_unlock(&tbl.m_lock);
 	return rc;
@@ -492,6 +515,8 @@ int cam_mem_mgr_alloc_and_map(struct cam_mem_mgr_alloc_cmd *cmd)
 	memcpy(tbl.bufq[idx].hdls, cmd->mmu_hdls,
 		sizeof(int32_t) * cmd->num_hdl);
 	tbl.bufq[idx].is_imported = false;
+	refcount_set(&tbl.bufq[idx].refcount, 1);
+	tbl.bufq[idx].smmu_mapping_client = -1;
 	mutex_unlock(&tbl.bufq[idx].q_lock);
 
 	cmd->out.buf_handle = tbl.bufq[idx].buf_handle;
@@ -588,6 +613,8 @@ int cam_mem_mgr_map(struct cam_mem_mgr_map_cmd *cmd)
 	memcpy(tbl.bufq[idx].hdls, cmd->mmu_hdls,
 		sizeof(int32_t) * cmd->num_hdl);
 	tbl.bufq[idx].is_imported = true;
+	refcount_set(&tbl.bufq[idx].refcount, 1);
+	tbl.bufq[idx].smmu_mapping_client = -1;
 	mutex_unlock(&tbl.bufq[idx].q_lock);
 
 	cmd->out.buf_handle = tbl.bufq[idx].buf_handle;
@@ -680,6 +707,12 @@ static int cam_mem_util_unmap(int32_t idx,
 		return 0;
 	}
 
+	if (!refcount_dec_and_test(&tbl.bufq[idx].refcount)) {
+		CAM_WARN(CAM_MEM, "Buffer in use. Skipping unmap, idx: %d",
+			 idx);
+		tbl.bufq[idx].smmu_mapping_client = client;
+		return 0;
+	}
 	if (tbl.bufq[idx].flags & CAM_MEM_FLAG_KMD_ACCESS) {
 		if (tbl.bufq[idx].dma_buf && tbl.bufq[idx].kmdvaddr) {
 			rc = cam_mem_util_unmap_cpu_va(tbl.bufq[idx].dma_buf,
@@ -884,6 +917,8 @@ int cam_mem_mgr_request_mem(struct cam_mem_mgr_request_desc *inp,
 	memcpy(tbl.bufq[idx].hdls, &smmu_hdl,
 		sizeof(int32_t));
 	tbl.bufq[idx].is_imported = false;
+	refcount_set(&tbl.bufq[idx].refcount, 1);
+	tbl.bufq[idx].smmu_mapping_client = -1;
 	mutex_unlock(&tbl.bufq[idx].q_lock);
 
 	out->kva = kvaddr;
@@ -973,6 +1008,7 @@ static int cmm_slot_table_create(struct cam_mem_table *table)
 		table->bufq[i].fd	  = -1;
 		table->bufq[i].buf_handle = -1;
 		mutex_init(&table->bufq[i].q_lock);
+		refcount_set(&tbl.bufq[i].refcount, 0);
 	}
 	mutex_unlock(&table->m_lock);
 
