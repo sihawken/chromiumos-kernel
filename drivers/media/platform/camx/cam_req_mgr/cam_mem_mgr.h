@@ -58,6 +58,7 @@ struct cam_mem_buf_queue {
 	uintptr_t kmdvaddr;
 	bool active;
 	bool is_imported;
+	int32_t refcount;
 };
 
 /**

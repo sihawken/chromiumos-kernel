@@ -43,6 +43,26 @@ static int cam_mem_util_get_dma_dir(uint32_t flags)
 	return rc;
 }
 
+static int cam_mem_putrefcount(bool use_mem, int idx)
+{
+	int rc = 0;
+
+	mutex_lock(&tbl.m_lock);
+
+	if (tbl.bufq[idx].refcount == -1) {
+		mutex_unlock();
+		return -ENOMEM;
+	}
+
+	if (in_use)
+		tbl.bufq[idx].refcount++
+	else
+		tbl.bufq[idx].refcount--;
+
+	mutex_unlock(&tbl.m_lock);
+	return rc;
+}
+
 static int cam_mem_util_map_cpu_va(struct dma_buf *dmabuf,
 	uintptr_t *vaddr,
 	size_t *len)
@@ -198,6 +218,14 @@ int cam_mem_get_cpu_buf(int32_t buf_handle, uintptr_t *vaddr_ptr, size_t *len)
 		goto end;
 	}
 
+	rc = cam_mem_putrefcount(true, idx);
+	if (rc) {
+		CAM_ERR(CAM_MEM,
+			"failed to get mem access, buf_handle: %u, rc: %d",
+			buf_handle, rc);
+		goto end;
+	}
+
 	if (!(tbl.bufq[idx].flags & CAM_MEM_FLAG_KMD_ACCESS)) {
 		CAM_ERR(CAM_MEM, "idx: %d Invalid flag 0x%x",
 					idx, tbl.bufq[idx].flags);
@@ -245,6 +273,14 @@ int cam_mem_put_cpu_buf(int32_t buf_handle)
 		CAM_ERR(CAM_MEM, "idx: %d Invalid buf handle %d",
 				idx, buf_handle);
 		rc = -EINVAL;
+		goto end;
+	}
+
+	rc = cam_mem_putrefcount(false, idx);
+	if (rc) {
+		CAM_ERR(CAM_MEM,
+			"failed to update refcount for buf_handle: %u, rc: %d",
+			buf_handle, rc);
 		goto end;
 	}
 
@@ -756,6 +792,12 @@ static int __cam_mem_mgr_release(struct cam_mem_mgr_release_cmd *cmd)
 			idx);
 		return -EINVAL;
 	}
+
+
+	if (tbl.bufq[idx].refcount > 0) {
+		return -EBUSY;
+	}
+	tbl.bufq[idx].refcount = -1;
 
 	if (!tbl.bufq[idx].active) {
 		CAM_ERR(CAM_MEM, "Released buffer state should be active");
