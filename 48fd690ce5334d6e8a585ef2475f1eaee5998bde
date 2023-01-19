@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eeb55a8_b22f0e0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-01-19T22:49:47Z",
+      "side": 1,
+      "message": "mind stamping this? there was a conflict with an unrelated line, so rubber stamper couldn\u0027t get it",
+      "revId": "48fd690ce5334d6e8a585ef2475f1eaee5998bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
