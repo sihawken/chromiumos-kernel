@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1cfe2ec_1ed6b4c5",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-01-20T06:58:12Z",
+      "side": 1,
+      "message": "Put usually means decreasing refcount, IMHO you should create 2 functions, get and put",
+      "revId": "7ffc4a6cc1a8a8096002ff898c5b48853e2a3ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0eaa327_b49b528a",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-01-20T06:58:12Z",
+      "side": 1,
+      "message": "if refcount is 1 here, then this function fails, where is this called again to do proper cleanup?",
+      "revId": "7ffc4a6cc1a8a8096002ff898c5b48853e2a3ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f99596b_a0c25b96",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-01-20T06:58:12Z",
+      "side": 1,
+      "message": "where are we making it zero again? In init?",
+      "revId": "7ffc4a6cc1a8a8096002ff898c5b48853e2a3ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
