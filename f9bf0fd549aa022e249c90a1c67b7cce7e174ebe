@@ -16,6 +16,23 @@
       "message": "cc\u0027ed Xiaoyong and Daniel.",
       "revId": "f9bf0fd549aa022e249c90a1c67b7cce7e174ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d6333a9_d5e85785",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-01-20T17:58:20Z",
+      "side": 1,
+      "message": "Xiaoyong, build errors here will give you better idea about what is needed from the driver.",
+      "revId": "f9bf0fd549aa022e249c90a1c67b7cce7e174ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
