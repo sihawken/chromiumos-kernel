@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b499cd_4040162a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-01-23T23:58:22Z",
+      "side": 1,
+      "message": "I don\u0027t mind applying this patch directly if needed instead of waiting for a stable release, but it seems that CONFIG_USB_NET_SR9700 is not enabled in ChromeOS. Is there a reason to apply the patch now instead of waiting ?",
+      "revId": "5dd2842b698f8c970fc886b155ebb8c46b59e0e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
