@@ -22,6 +22,30 @@
       },
       "revId": "35a817d345c7ae863569d14ab52983a1cbb01766",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adbd1291_f2a6e888",
+        "filename": "drivers/cam/cam-pipeline.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-01-23T07:16:31Z",
+      "side": 1,
+      "message": "ah, of course!\n\nI had put them in wrong places when porting from another branch.\nThank you for spotting this.",
+      "parentUuid": "c52756de_f0ae9c2f",
+      "range": {
+        "startLine": 814,
+        "startChar": 0,
+        "endLine": 816,
+        "endChar": 40
+      },
+      "revId": "35a817d345c7ae863569d14ab52983a1cbb01766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
