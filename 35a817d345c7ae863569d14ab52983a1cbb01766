@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c52756de_f0ae9c2f",
+        "filename": "drivers/cam/cam-pipeline.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-01-23T06:46:31Z",
+      "side": 1,
+      "message": "Should these wrap wait_event() call instead? That\u0027s where schedule()/wake_up() happen.",
+      "range": {
+        "startLine": 814,
+        "startChar": 0,
+        "endLine": 816,
+        "endChar": 40
+      },
+      "revId": "35a817d345c7ae863569d14ab52983a1cbb01766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
