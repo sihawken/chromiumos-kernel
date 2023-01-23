@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf68f311_c801f838",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-01-23T07:57:38Z",
+      "side": 1,
+      "message": "Please add BUG\u003d and TEST\u003d tags\n\nSend the patches with repo upload, to do basic checking on the patch.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 62
+      },
+      "revId": "053b0798dbc9da24f963f5291164baf5178bf2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40654ff6_7a94b422",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-01-23T07:57:38Z",
+      "side": 1,
+      "message": "Can you send this to the chromeos-5.15 and chromeos-5.4 branch?",
+      "revId": "053b0798dbc9da24f963f5291164baf5178bf2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6d55165_b8febee3",
+        "filename": "drivers/media/platform/camx/cam_isp/cam_isp_context.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2357,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-01-23T07:57:38Z",
+      "side": 1,
+      "message": "Dont you have to call cam_mem_put_cpu_buf?",
+      "range": {
+        "startLine": 2357,
+        "startChar": 2,
+        "endLine": 2357,
+        "endChar": 18
+      },
+      "revId": "053b0798dbc9da24f963f5291164baf5178bf2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
