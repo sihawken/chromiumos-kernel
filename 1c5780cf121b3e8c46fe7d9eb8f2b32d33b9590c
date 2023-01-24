@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e1a58eb_08d1139d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2023-01-24T07:47:56Z",
+      "side": 1,
+      "message": "Hi,\n\nDid you send this upstream and what did upstream say?",
+      "revId": "1c5780cf121b3e8c46fe7d9eb8f2b32d33b9590c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c72e70ab_3703ce7f",
+        "filename": "include/linux/kvm_host.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2023-01-24T07:47:56Z",
+      "side": 1,
+      "message": "I\u0027m guessing this is not going to be where this function would live longer term. Did you send this patch upstream and where would they want it?",
+      "range": {
+        "startLine": 1526,
+        "startChar": 0,
+        "endLine": 1526,
+        "endChar": 53
+      },
+      "revId": "1c5780cf121b3e8c46fe7d9eb8f2b32d33b9590c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
