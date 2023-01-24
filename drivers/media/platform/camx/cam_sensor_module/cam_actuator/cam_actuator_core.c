@@ -633,6 +633,24 @@ static int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 				"Auto move lens parsing failed: %d", rc);
 			goto rel_pkt_buf;
 		}
+		rc = cam_handle_validate(a_ctrl->bridge_intf.session_hdl, a_ctrl->bridge_intf.session_hdl, HDL_TYPE_SESSION);
+		if (rc) {
+			CAM_ERR(CAM_ACTUATOR, "Invalid session handle for context");
+			rc = -EINVAL;
+			goto rel_pkt_buf;
+		}
+		rc = cam_handle_validate(a_ctrl->bridge_intf.session_hdl, a_ctrl->bridge_intf.device_hdl, HDL_TYPE_DEV);
+		if (rc) {
+			CAM_ERR(CAM_ACTUATOR, "Invalid device handle for context");
+			rc = -EINVAL;
+			goto rel_pkt_buf;
+		}
+		rc = cam_handle_validate(a_ctrl->bridge_intf.session_hdl, a_ctrl->bridge_intf.link_hdl, HDL_TYPE_LINK);
+		if (rc) {
+			CAM_ERR(CAM_ACTUATOR, "Invalid link handle for context");
+			rc = -EINVAL;
+			goto rel_pkt_buf;
+		}
 		cam_actuator_update_req_mgr(a_ctrl, csl_packet);
 		break;
 	case CAM_ACTUATOR_PACKET_MANUAL_MOVE_LENS:
@@ -665,6 +683,24 @@ static int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 			goto rel_pkt_buf;
 		}
 
+		rc = cam_handle_validate(a_ctrl->bridge_intf.session_hdl, a_ctrl->bridge_intf.session_hdl, HDL_TYPE_SESSION);
+		if (rc) {
+			CAM_ERR(CAM_ACTUATOR, "Invalid session handle for context");
+			rc = -EINVAL;
+			goto rel_pkt_buf;
+		}
+		rc = cam_handle_validate(a_ctrl->bridge_intf.session_hdl, a_ctrl->bridge_intf.device_hdl, HDL_TYPE_DEV);
+		if (rc) {
+			CAM_ERR(CAM_ACTUATOR, "Invalid device handle for context");
+			rc = -EINVAL;
+			goto rel_pkt_buf;
+		}
+		rc = cam_handle_validate(a_ctrl->bridge_intf.session_hdl, a_ctrl->bridge_intf.link_hdl, HDL_TYPE_LINK);
+		if (rc) {
+			CAM_ERR(CAM_ACTUATOR, "Invalid link handle for context");
+			rc = -EINVAL;
+			goto rel_pkt_buf;
+		}
 		cam_actuator_update_req_mgr(a_ctrl, csl_packet);
 		break;
 	case CAM_PKT_NOP_OPCODE:
@@ -672,6 +708,24 @@ static int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 			CAM_WARN(CAM_ACTUATOR,
 				"Received NOP packets in invalid state: %d",
 				a_ctrl->cam_act_state);
+			goto rel_pkt_buf;
+		}
+		rc = cam_handle_validate(a_ctrl->bridge_intf.session_hdl, a_ctrl->bridge_intf.session_hdl, HDL_TYPE_SESSION);
+		if (rc) {
+			CAM_ERR(CAM_ACTUATOR, "Invalid session handle for context");
+			rc = -EINVAL;
+			goto rel_pkt_buf;
+		}
+		rc = cam_handle_validate(a_ctrl->bridge_intf.session_hdl, a_ctrl->bridge_intf.device_hdl, HDL_TYPE_DEV);
+		if (rc) {
+			CAM_ERR(CAM_ACTUATOR, "Invalid device handle for context");
+			rc = -EINVAL;
+			goto rel_pkt_buf;
+		}
+		rc = cam_handle_validate(a_ctrl->bridge_intf.session_hdl, a_ctrl->bridge_intf.link_hdl, HDL_TYPE_LINK);
+		if (rc) {
+			CAM_ERR(CAM_ACTUATOR, "Invalid link handle for context");
+			rc = -EINVAL;
 			goto rel_pkt_buf;
 		}
 		cam_actuator_update_req_mgr(a_ctrl, csl_packet);
@@ -783,6 +837,13 @@ int32_t cam_actuator_driver_cmd(struct cam_actuator_ctrl_t *a_ctrl,
 			goto release_mutex;
 		}
 
+		rc = cam_handle_validate(actuator_acq_dev.session_handle, actuator_acq_dev.session_handle, HDL_TYPE_SESSION);
+		if (rc) {
+			CAM_ERR(CAM_ACTUATOR, "Invalid session handle for context");
+			rc = -EINVAL;
+			goto release_mutex;
+		}
+
 		bridge_params.session_hdl = actuator_acq_dev.session_handle;
 		bridge_params.ops = &a_ctrl->bridge_intf.ops;
 		bridge_params.v4l2_sub_dev_flag = 0;
@@ -842,6 +903,18 @@ int32_t cam_actuator_driver_cmd(struct cam_actuator_ctrl_t *a_ctrl,
 			goto release_mutex;
 		}
 
+		rc = cam_handle_validate(a_ctrl->bridge_intf.session_hdl, a_ctrl->bridge_intf.session_hdl, HDL_TYPE_SESSION);
+		if (rc) {
+			CAM_ERR(CAM_ACTUATOR, "Invalid session handle for context");
+			rc = -EINVAL;
+			goto release_mutex;
+		}
+		rc = cam_handle_validate(a_ctrl->bridge_intf.session_hdl, a_ctrl->bridge_intf.device_hdl, HDL_TYPE_SESSION);
+		if (rc) {
+			CAM_ERR(CAM_ACTUATOR, "Invalid session handle for context");
+			rc = -EINVAL;
+			goto release_mutex;
+		}
 		rc = cam_destroy_device_hdl(a_ctrl->bridge_intf.device_hdl);
 		if (rc < 0)
 			CAM_ERR(CAM_ACTUATOR, "destroying the device hdl");

@@ -25,7 +25,23 @@ static void cam_sensor_update_req_mgr(
 	struct cam_packet *csl_packet)
 {
 	struct cam_req_mgr_add_request add_req;
+	int rc = 0;
 
+	rc = cam_handle_validate(s_ctrl->bridge_intf.session_hdl, s_ctrl->bridge_intf.session_hdl, HDL_TYPE_SESSION);
+	if (rc) {
+		CAM_ERR(CAM_SENSOR, "Invalid session handle for context");
+		return;
+	}
+	rc = cam_handle_validate(s_ctrl->bridge_intf.session_hdl, s_ctrl->bridge_intf.device_hdl, HDL_TYPE_DEV);
+	if (rc) {
+		CAM_ERR(CAM_SENSOR, "Invalid device handle for context");
+		return;
+	}
+	rc = cam_handle_validate(s_ctrl->bridge_intf.session_hdl, s_ctrl->bridge_intf.link_hdl, HDL_TYPE_LINK);
+	if (rc) {
+		CAM_ERR(CAM_SENSOR, "Invalid link handle for context");
+		return;
+	}
 	add_req.link_hdl = s_ctrl->bridge_intf.link_hdl;
 	add_req.req_id = csl_packet->header.request_id;
 	CAM_DBG(CAM_SENSOR, " Rxed Req Id: %lld",
