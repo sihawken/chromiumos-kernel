@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7b420d7_e64b7b7a",
+        "filename": "drivers/media/pci/intel/ipu6/ipu6-isys-dwc-phy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1546212
+      },
+      "writtenOn": "2023-01-24T18:52:57Z",
+      "side": 1,
+      "message": "I guess the intention was to put this line before the loop.",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 66
+      },
+      "revId": "11ce664b15534cff5945cb9c2cb7627a8170a278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
