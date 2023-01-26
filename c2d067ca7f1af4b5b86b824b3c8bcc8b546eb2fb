@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dced54b_2db34798",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-01-26T20:04:09Z",
+      "side": 1,
+      "message": "Add something along the lines:\n\nVDDIO on the datasheet is not for any host to provide power, it just selects the voltage. Something about that when we want 1.8V for VDDIO we don\u0027t actually provide 1.8V on this pin, we just leave the pin floating.",
+      "revId": "c2d067ca7f1af4b5b86b824b3c8bcc8b546eb2fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a29665a_34e34e76",
+        "filename": "Documentation/devicetree/bindings/input/goodix,gt7375p.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-01-26T20:04:09Z",
+      "side": 1,
+      "message": "mainboard-vddio-supply",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 7
+      },
+      "revId": "c2d067ca7f1af4b5b86b824b3c8bcc8b546eb2fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
