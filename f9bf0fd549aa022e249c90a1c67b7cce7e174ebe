@@ -33,6 +33,23 @@
       "message": "Xiaoyong, build errors here will give you better idea about what is needed from the driver.",
       "revId": "f9bf0fd549aa022e249c90a1c67b7cce7e174ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a204dfe_7ff47517",
+        "filename": "include/media/v4l2-ctrls.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-01-26T01:46:44Z",
+      "side": 1,
+      "message": "This bit doesn\u0027t match the patch, as pointed out by Seanbot.",
+      "revId": "f9bf0fd549aa022e249c90a1c67b7cce7e174ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
