@@ -157,6 +157,11 @@ static inline void context_sm_clear_dte(struct context_entry *ce)
 	entry_set_bits(&ce->lo, 1 << 2, 0);
 }
 
+static inline bool context_lm_is_present(struct context_entry *ce)
+{
+	return READ_ONCE(ce->lo) & 1;
+}
+
 static inline u8 context_lm_get_tt(struct context_entry *ce)
 {
 	return (READ_ONCE(ce->lo) >> 2) & 3;

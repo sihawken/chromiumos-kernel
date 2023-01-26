@@ -416,87 +416,103 @@ static bool sync_shadow_context_entry(struct pgt_sync_data *sdata)
 	u16 bdf;
 	int ret;
 
-	if (sdata->guest_ptep) {
-		if (ecap_smts(sdata->iommu_ecap) && sdata->shadow_pa) {
+	if (ecap_smts(sdata->iommu_ecap)) {
+		if (sdata->guest_ptep && sdata->shadow_pa) {
 			tmp.hi = guest_ce->hi;
 			tmp.lo = sdata->shadow_pa | (guest_ce->lo & 0xfff);
 
 			/* Clear DTE to make sure device TLB is disabled for security */
 			context_sm_clear_dte(&tmp);
-		} else if (!ecap_smts(sdata->iommu_ecap)) {
-			bdf = sdata->vaddr >> LM_DEVFN_SHIFT;
-			ptdev = iommu_find_ptdev(iommu, bdf, 0);
+		}
+	} else {
+		bdf = sdata->vaddr >> LM_DEVFN_SHIFT;
+		ptdev = iommu_find_ptdev(iommu, bdf, 0);
 
+		if (!ptdev) {
+			ptdev = iommu_add_ptdev(iommu, bdf, 0);
 			if (!ptdev) {
-				ptdev = iommu_add_ptdev(iommu, bdf, 0);
-				if (!ptdev) {
-					pkvm_err("pkvm: iommu_add_ptdev(bdf=%04x) failed\n", bdf);
-					return false;	// TODO or goto out?
-				}
+				pkvm_err("pkvm: iommu_add_ptdev(bdf=%04x) failed\n", bdf);
+				return false;	// TODO or goto out?
 			}
+		}
 
-			tt = context_lm_get_tt(guest_ce);
-			switch (tt) {
-			case CONTEXT_TT_MULTI_LEVEL:
-			case CONTEXT_TT_DEV_IOTLB:
-				aw = context_lm_get_aw(guest_ce);
-				if (aw != 1 && aw != 2 && aw != 3) {
-					pkvm_err("pkvm: unsupported address width %u\n", aw);
-					goto out;
-				}
-				cap.level = (aw == 1) ? 3 :
-					    (aw == 2) ? 4 : 5;
-				cap.allowed_pgsz = pkvm_hyp->ept_cap.allowed_pgsz;
-				pkvm_setup_ptdev_vpgt(ptdev, context_lm_get_slptr(guest_ce),
-						      &viommu_mm_ops, &ept_ops, &cap);
+		if (!sdata->guest_ptep) {
+			if (context_lm_is_present(guest_ce)) {
+				pkvm_setup_ptdev_vpgt(ptdev, 0, NULL, NULL, NULL);
+				pkvm_setup_ptdev_did(ptdev, 0);
+				iommu_del_ptdev(iommu, ptdev);
 
-				if (!ptdev_attached_to_vm(ptdev)) {
-					ptdev->pgt = pkvm_ptdev_get_shadow_pgt(ptdev->vpgt.root_pa);
-					if (!ptdev->pgt) {
-						pkvm_err("pkvm: failed to get shadow pgt for bdf=%04x\n", bdf);
-						goto out;
-					}
-
-					if (spgt_data)
-						ret = pkvm_pgtable_sync_map_range(&ptdev->vpgt, ptdev->pgt,
-										  spgt_data->vaddr,
-										  spgt_data->vaddr_end - spgt_data->vaddr,
-										  NULL, shadow_pgt_map_leaf);
-					else
-						ret = pkvm_pgtable_sync_map(&ptdev->vpgt, ptdev->pgt,
-									    NULL, shadow_pgt_map_leaf);
-					if (ret)
-						pkvm_err("pkvm: failed to sync shadow pgt for bdf=%04x\n", bdf);
-				}
-
-				break;
-			case CONTEXT_TT_PASS_THROUGH:
-				break;
-			default:
-				pkvm_err("pkvm: unsupported translation type %u\n", tt);
 				goto out;
 			}
-
-			pkvm_setup_ptdev_did(ptdev, context_lm_get_did(guest_ce));
-
-			if (iommu_audit_did(iommu, ptdev->did, ptdev->shadow_vm_handle))
-				return false;
-
-			if (!is_pgt_ops_ept(ptdev->pgt))
-				return false;
-
-			tmp = *guest_ce;
-
-			/*
-			 * Always set translation type to MULTI_LEVEL to ensure address
-			 * translation and to disable device TLB for security.
-			 */
-			context_lm_set_tt(&tmp, CONTEXT_TT_MULTI_LEVEL);
-			context_lm_set_slptr(&tmp, ptdev->pgt->root_pa);
-			aw = (ptdev->pgt->level == 3) ? 1 :
-			     (ptdev->pgt->level == 4) ? 2 : 3;
-			context_lm_set_aw(&tmp, aw);
+			return false;
 		}
+
+		tt = context_lm_get_tt(guest_ce);
+		switch (tt) {
+		case CONTEXT_TT_MULTI_LEVEL:
+		case CONTEXT_TT_DEV_IOTLB:
+			aw = context_lm_get_aw(guest_ce);
+			if (aw != 1 && aw != 2 && aw != 3) {
+				pkvm_err("pkvm: unsupported address width %u\n", aw);
+
+				pkvm_setup_ptdev_vpgt(ptdev, 0, NULL, NULL, NULL);
+				pkvm_setup_ptdev_did(ptdev, 0);
+				goto out;
+			}
+			cap.level = (aw == 1) ? 3 :
+				    (aw == 2) ? 4 : 5;
+			cap.allowed_pgsz = pkvm_hyp->ept_cap.allowed_pgsz;
+			pkvm_setup_ptdev_vpgt(ptdev, context_lm_get_slptr(guest_ce),
+					      &viommu_mm_ops, &ept_ops, &cap);
+
+			if (!ptdev_attached_to_vm(ptdev)) {
+				ptdev->pgt = pkvm_ptdev_get_shadow_pgt(ptdev->vpgt.root_pa);
+				if (!ptdev->pgt) {
+					pkvm_err("pkvm: failed to get shadow pgt for bdf=%04x\n", bdf);
+					goto out;
+				}
+
+				if (spgt_data)
+					ret = pkvm_pgtable_sync_map_range(&ptdev->vpgt, ptdev->pgt,
+									  spgt_data->vaddr,
+									  spgt_data->vaddr_end - spgt_data->vaddr,
+									  NULL, shadow_pgt_map_leaf);
+				else
+					ret = pkvm_pgtable_sync_map(&ptdev->vpgt, ptdev->pgt,
+								    NULL, shadow_pgt_map_leaf);
+				if (ret)
+					pkvm_err("pkvm: failed to sync shadow pgt for bdf=%04x\n", bdf);
+			}
+			break;
+		case CONTEXT_TT_PASS_THROUGH:
+			break;
+		default:
+			pkvm_err("pkvm: unsupported translation type %u\n", tt);
+
+			pkvm_setup_ptdev_vpgt(ptdev, 0, NULL, NULL, NULL);
+			pkvm_setup_ptdev_did(ptdev, 0);
+			goto out;
+		}
+
+		pkvm_setup_ptdev_did(ptdev, context_lm_get_did(guest_ce));
+
+		if (iommu_audit_did(iommu, ptdev->did, ptdev->shadow_vm_handle))
+			return false;
+
+		if (!is_pgt_ops_ept(ptdev->pgt))
+			return false;
+
+		tmp = *guest_ce;
+
+		/*
+		 * Always set translation type to MULTI_LEVEL to ensure address
+		 * translation and to disable device TLB for security.
+		 */
+		context_lm_set_tt(&tmp, CONTEXT_TT_MULTI_LEVEL);
+		context_lm_set_slptr(&tmp, ptdev->pgt->root_pa);
+		aw = (ptdev->pgt->level == 3) ? 1 :
+		     (ptdev->pgt->level == 4) ? 2 : 3;
+		context_lm_set_aw(&tmp, aw);
 	}
 
 out:
