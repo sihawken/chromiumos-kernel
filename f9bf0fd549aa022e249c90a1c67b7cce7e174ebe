@@ -50,6 +50,24 @@
       "message": "This bit doesn\u0027t match the patch, as pointed out by Seanbot.",
       "revId": "f9bf0fd549aa022e249c90a1c67b7cce7e174ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f043b9_93fa576c",
+        "filename": "include/media/v4l2-ctrls.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-01-27T21:48:54Z",
+      "side": 1,
+      "message": "Thanks Chen-Yu. I see what you meant here. \n\n```\n--- a/include/media/v4l2-ctrls.h\n+++ b/include/media/v4l2-ctrls.h\n- + * @p_av1_frame:        Pointer to an AV1 frame.\n+ + * @p_av1_frame:        Pointer to an AV1 frame header.\n```",
+      "parentUuid": "7a204dfe_7ff47517",
+      "revId": "f9bf0fd549aa022e249c90a1c67b7cce7e174ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
