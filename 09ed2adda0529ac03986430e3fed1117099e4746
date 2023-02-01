@@ -16,6 +16,41 @@
       "message": "Confused with \"Merge Conflict\" here. Chen-Yu, let me know if you have any comment here. \n\n- \"This change is up to date with its parent.\" according to Gerrit\n\n- \"git pull --rebase\" in the branch didn\u0027t complain anything. \n\n- manually checked all the files, but didn\u0027t see any potential conflicts (all the changes are mostly more than 1 month old)",
       "revId": "09ed2adda0529ac03986430e3fed1117099e4746",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54e78334_0a837f70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-02-01T18:59:06Z",
+      "side": 1,
+      "message": "Chen-Yu, any additional comment?\n\nI will need to wait for the driver change to land.\n\n4206416: FROMLIST: media: mediatek: vcodec: support stateless AV1 decoder | https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4206416",
+      "revId": "09ed2adda0529ac03986430e3fed1117099e4746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2614204d_6a0125a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-02-01T18:59:06Z",
+      "side": 1,
+      "message": "I didn\u0027t change anything, but no longer seeing \"merge conflict\" here. \n\nProbably was an issue with Gerrit then.",
+      "parentUuid": "0d9ca5a4_3759c59c",
+      "revId": "09ed2adda0529ac03986430e3fed1117099e4746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
