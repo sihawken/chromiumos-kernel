@@ -511,7 +511,7 @@ static void mt8188_rv_cachedump(struct mtk_apu *apu)
 
 const struct mtk_apu_platdata mt8188_platdata = {
 	.flags		= F_PRELOAD_FIRMWARE | F_AUTO_BOOT
-					| F_SECURE_BOOT | F_SECURE_COREDUMP,
+					| F_SECURE_BOOT | F_SECURE_COREDUMP | F_KERNALLOAD_IMAGE,
 	.ops		= {
 		.init	= mt8188_rproc_init,
 		.exit	= mt8188_rproc_exit,
