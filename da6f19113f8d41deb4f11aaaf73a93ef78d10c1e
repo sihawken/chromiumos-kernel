@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eeab881_6274b413",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1530042
+      },
+      "writtenOn": "2023-02-02T16:02:38Z",
+      "side": 1,
+      "message": "This is actually not true: it does not depend on CL:4194734, since pKVM itself updates the IOMMU setup with the needed page tables via pkvm_iommu_sync() after the host issues PKVM_HC_ADD_PTDEV hypercall.",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 55
+      },
+      "revId": "da6f19113f8d41deb4f11aaaf73a93ef78d10c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
