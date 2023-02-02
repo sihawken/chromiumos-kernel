@@ -47,7 +47,10 @@ struct mtk_apu_hw_ops {
 #define F_SECURE_BOOT		BIT(3)
 #define F_SECURE_COREDUMP	BIT(4)
 #define F_DEBUG_LOG_ON		BIT(5)
-#define F_MT8195_PLAT		BIT(6)
+#define F_KERNALLOAD_IMAGE	BIT(6)
+#define F_MT8195_PLAT		BIT(7)
+
+#define F_MAP_IOVA		BIT(30)
 
 struct mtk_apu_platdata {
 	uint32_t flags;
@@ -177,6 +180,8 @@ struct mtk_apu {
 	struct mtk_apu_platdata	*platdata;
 	struct device *power_dev;
 	struct device *apu_iommu0, *apu_iommu1;
+
+	const struct firmware *fw;
 };
 
 #define TCM_SIZE (128UL * 1024UL)

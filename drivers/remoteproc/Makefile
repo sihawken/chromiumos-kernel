@@ -27,6 +27,7 @@ apusys-objs				+= mediatek_apusys/mtk_apu_mem.o
 apusys-objs				+= mediatek_apusys/mtk_apu_procfs.o
 apusys-objs				+= mediatek_apusys/mtk_apu_regdump.o
 apusys-objs				+= mediatek_apusys/mtk_apu_rproc.o
+apusys-objs				+= mediatek_apusys/mtk_apu_loadimage.o
 apusys-objs				+= mediatek_apusys/mtk_apu_timesync.o
 ifneq ($(wildcard $(srctree)/drivers/remoteproc/mediatek_apusys/plat/mt8188_plat.c),)
 subdir-ccflags-y += -DMT8188_APUSYS_RV_PLAT_DATA
