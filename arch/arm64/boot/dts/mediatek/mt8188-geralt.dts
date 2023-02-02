@@ -90,6 +90,13 @@
 		};
 	};
 
+	pcie_3v3_en: pcie-3v3-en-regulator {
+		compatible = "regulator-fixed";
+		regulator-name = "pcie_3v3_en";
+		gpio = <&pio 12 0>;
+		enable-active-high;
+	};
+
 	pp3300_dx_edp: pp3300-dx-edp-regulator {
 		compatible = "regulator-fixed";
 		regulator-name = "pp3300_dx_edp";
@@ -775,6 +782,9 @@
 &pcie {
 	pinctrl-names = "default";
 	pinctrl-0 = <&pcie_pins_default>;
+	pcie3v3-supply = <&pcie_3v3_en>;
+	pcie1v8-supply = <&mt6359_vcn18_ldo_reg>;
+	dsc-reset-gpios = <&pio 145 1>;
 	status = "okay";
 };
 
