@@ -5,6 +5,7 @@
 /dts-v1/;
 #include "mt8188.dtsi"
 #include "mt6359.dtsi"
+#include <dt-bindings/gpio/gpio.h>
 
 / {
 	model = "MediaTek MT8188 evaluation board";
@@ -37,7 +38,7 @@
 		compatible = "pwm-backlight";
 		pwms = <&disp_pwm0 0 500000>;
 		power-supply = <&bl_pp5000>;
-		enable-gpios = <&pio 8 0>;
+		enable-gpios = <&pio 1 0>;
 		brightness-levels = <0 1023>;
 		num-interpolated-steps = <1023>;
 		default-brightness-level = <576>;
@@ -54,6 +55,27 @@
 		enable-active-high;
 	};
 
+	dx_pp3300: regulator3 {
+		compatible = "regulator-fixed";
+		regulator-name = "dx_pp3300";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-always-on;
+		regulator-boot-on;
+		enable-active-high;
+	};
+
+	pp3300_dx_edp: pp3300-dx-edp-regulator {
+		compatible = "regulator-fixed";
+		regulator-name = "pp3300_dx_edp";
+		pinctrl-names = "default";
+		pinctrl-0 = <&en_pp3300_dxedp>;
+		enable-active-high;
+		regulator-boot-on;
+		gpio = <&pio 27 GPIO_ACTIVE_HIGH>;
+		vin-supply = <&dx_pp3300>;
+	};
+
 	/* chosen */
 	chosen: chosen {
 		stdout-path = "serial0:115200n8";
@@ -66,11 +88,12 @@
 	};
 
 	panel: panel {
-		compatible = "lg,lp120up1";
+		compatible = "samsung,atna33xc20";
 		status = "disabled";
+		enable-gpios = <&pio 30 0>;
 		pinctrl-names = "default";
+		power-supply = <&pp3300_dx_edp>;
 		pinctrl-0 = <&panel_pin_default>;
-		backlight = <&backlight_lcd0>;
 		port {
 			panel_in: endpoint {
 				remote-endpoint = <&edp_out>;
@@ -121,18 +144,16 @@
 	status = "okay";
 
 	panel1@0 {
-		compatible = "boe,tv101wum-nl6";
+		compatible = "boe,tv110c9m-ll3";
 		reg = <0>;
 		enable-gpios = <&pio 25 0>;
-		leden-gpios = <&pio 8 0>;
-		avdd-gpios = <&pio 0 0>;
-		avee-gpios = <&pio 1 0>;
+		avdd-supply = <&reg_lcd_avdd>;
+		avee-supply = <&reg_lcd_avee>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&panel_pins_default>;
-		pp1800-supply = <&mt6359_vcn33_1_bt_ldo_reg>;
+		pp1800-supply = <&mt6359_vm18_ldo_reg>;
 		backlight = <&backlight_lcd1>;
 		status = "okay";
-
 		port {
 			panel1_in: endpoint {
 				remote-endpoint = <&dsi_out>;
@@ -282,6 +303,28 @@
 	pinctrl-0 = <&i2c3_pin>;
 	clock-frequency = <400000>;
 	status = "okay";
+
+regulator@3e {
+         compatible = "tps65132";
+         reg = <0x3e>;
+
+         reg_lcd_avdd: outp {
+            regulator-name = "outp";
+            regulator-min-microvolt = <5700000>;
+            regulator-max-microvolt = <5700000>;
+            enable-gpios = <&pio 3 0>;
+            pinctrl-names = "default";
+            pinctrl-0 = <&avdd_lcd_en>;
+         };
+
+         reg_lcd_avee: outn {
+            regulator-name = "outn";
+            regulator-min-microvolt = <5700000>;
+            regulator-max-microvolt = <5700000>;
+            pinctrl-names = "default";
+            pinctrl-0 = <&avee_lcd_en>;
+         };
+     };
 };
 
 &i2c4 {
@@ -350,11 +393,6 @@
 
 &mt6359_vbbck_ldo_reg {
 	regulator-always-on;
-};
-
-&mt6359_vcn33_1_bt_ldo_reg {
-	regulator-min-microvolt = <3300000>;
-	regulator-max-microvolt = <3300000>;
 };
 
 &mt6359_vcn33_2_bt_ldo_reg {
@@ -433,10 +471,8 @@
 	panel_pins_default: panel_pins_default {
 		pins_cmd_dat {
 			pinmux = <PINMUX_GPIO25__FUNC_B_GPIO25>,
-				 <PINMUX_GPIO8__FUNC_B_GPIO8>,
-				 <PINMUX_GPIO0__FUNC_B_GPIO0>,
 				 <PINMUX_GPIO1__FUNC_B_GPIO1>;
-			output-high;
+			output-low;
 		};
 	};
 
@@ -589,6 +625,26 @@
 		};
 	};
 
+	en_pp3300_dxedp: en-pp3300-dxedp {
+		pins1 {
+			pinmux = <PINMUX_GPIO27__FUNC_B_GPIO27>;
+			output-low;
+		};
+	};
+	avdd_lcd_en: avdd-lcd-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO3__FUNC_B_GPIO3>;
+			output-low;
+		};
+	};
+
+	avee_lcd_en: avee-lcd-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO4__FUNC_B_GPIO4>;
+			output-low;
+		};
+	};
+
 	nor_pins_default: nor-pins {
 		pins0 {
 			pinmux = <PINMUX_GPIO127__FUNC_B0_SPINOR_IO0>,
@@ -607,8 +663,8 @@
 
 	panel_pin_default: panel-default-pins {
 		pins-cmd-dat {
-			pinmux = <PINMUX_GPIO110__FUNC_B_GPIO110>;
-			output-high;
+			pinmux = <PINMUX_GPIO30__FUNC_B_GPIO30>;
+			output-low;
 		};
 	};
 
