@@ -81,6 +81,8 @@ struct t7xx_pci_dev {
 	unsigned int		sleep_disable_count;
 	struct completion	sleep_lock_acquire;
 	struct t7xx_devlink	*dl;
+
+	bool hard_reset;
 };
 
 enum t7xx_pm_id {

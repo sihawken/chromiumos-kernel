@@ -175,7 +175,10 @@ static int t7xx_acpi_reset(struct t7xx_pci_dev *t7xx_dev, char *fn_name)
 
 int t7xx_acpi_fldr_func(struct t7xx_pci_dev *t7xx_dev)
 {
-	return t7xx_acpi_reset(t7xx_dev, "_RST");
+	if (t7xx_dev->hard_reset)
+		return t7xx_acpi_reset(t7xx_dev, "MRST._RST");
+	else
+		return t7xx_acpi_reset(t7xx_dev, "_RST");
 }
 
 static void t7xx_reset_device_via_pmic(struct t7xx_pci_dev *t7xx_dev)

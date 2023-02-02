@@ -60,6 +60,21 @@ enum t7xx_pm_state {
 	MTK_PM_RESUMED,
 };
 
+static ssize_t hard_reset_store(struct device *dev, struct device_attribute *attr,
+				 const char *buf, size_t count)
+{
+	struct pci_dev *pdev = to_pci_dev(dev);
+	struct t7xx_pci_dev *t7xx_dev;
+
+	t7xx_dev = pci_get_drvdata(pdev);
+
+	t7xx_dev->hard_reset = true;
+	t7xx_rescan_queue_work(pdev);
+	return count;
+}
+
+static DEVICE_ATTR_WO(hard_reset);
+
 static void t7xx_dev_set_sleep_capability(struct t7xx_pci_dev *t7xx_dev, bool enable)
 {
 	void __iomem *ctrl_reg = IREG_BASE(t7xx_dev) + T7XX_PCIE_MISC_CTRL;
@@ -669,6 +684,7 @@ static int t7xx_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 
 	pci_set_drvdata(pdev, t7xx_dev);
 	t7xx_dev->pdev = pdev;
+	t7xx_dev->hard_reset = false;
 
 	ret = pcim_enable_device(pdev);
 	if (ret)
@@ -716,8 +732,15 @@ static int t7xx_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 
 	t7xx_pcie_mac_interrupts_dis(t7xx_dev);
 
+	ret = device_create_file(&pdev->dev, &dev_attr_hard_reset);
+	if (ret) {
+		t7xx_md_exit(t7xx_dev);
+		goto err_devlink_unregister;
+	}
+
 	ret = t7xx_interrupt_init(t7xx_dev);
 	if (ret) {
+		device_remove_file(&pdev->dev, &dev_attr_hard_reset);
 		t7xx_md_exit(t7xx_dev);
 		goto err_devlink_unregister;
 	}
@@ -743,6 +766,8 @@ static void t7xx_pci_remove(struct pci_dev *pdev)
 	t7xx_dev = pci_get_drvdata(pdev);
 	t7xx_md_exit(t7xx_dev);
 	t7xx_devlink_unregister(t7xx_dev);
+
+	device_remove_file(&pdev->dev, &dev_attr_hard_reset);
 
 	for (i = 0; i < EXT_INT_NUM; i++) {
 		if (!t7xx_dev->intr_handler[i])
