@@ -442,7 +442,11 @@ static int t7xx_devlink_reload_up(struct devlink *devlink,
 	switch (action) {
 	case DEVLINK_RELOAD_ACTION_DRIVER_REINIT:
 	case DEVLINK_RELOAD_ACTION_FW_ACTIVATE:
+<<<<<<< HEAD   (b1bd3e CHROMIUM: drm/i915/pxp/mtl: handle hw invalidated state)
 		t7xx_rescan_queue_work(dl->t7xx_dev->pdev);
+=======
+		t7xx_rescan_queue_work(dl->mtk_dev->pdev, false);
+>>>>>>> CHANGE (643594 CHROMIUM: net: wwan: t7xx: Add support for cold reboot)
 		return 0;
 	default:
 		/* Unsupported action should not get to this function */

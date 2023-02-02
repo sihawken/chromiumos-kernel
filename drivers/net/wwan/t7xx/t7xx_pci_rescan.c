@@ -7,6 +7,7 @@
 #define pr_fmt(fmt) KBUILD_MODNAME ":t7xx:%s: " fmt, __func__
 #define dev_fmt(fmt) "t7xx: " fmt
 
+#include <linux/acpi.h>
 #include <linux/delay.h>
 #include <linux/pci.h>
 #include <linux/spinlock.h>
@@ -40,14 +41,51 @@ void t7xx_rescan_done(void)
 static void t7xx_remove_rescan(struct work_struct *work)
 {
 	int num_retries = RESCAN_RETRIES;
+<<<<<<< HEAD   (b1bd3e CHROMIUM: drm/i915/pxp/mtl: handle hw invalidated state)
 	struct pci_dev *pdev;
+=======
+	unsigned long flags;
+#ifdef CONFIG_ACPI
+	acpi_status status;
+	acpi_handle handle;
+	bool cold_reboot;
+#endif
+>>>>>>> CHANGE (643594 CHROMIUM: net: wwan: t7xx: Add support for cold reboot)
 
+<<<<<<< HEAD   (b1bd3e CHROMIUM: drm/i915/pxp/mtl: handle hw invalidated state)
 	atomic_set(&t7xx_rescan_ctx.rescan_done, 0);
 	pdev = t7xx_rescan_ctx.dev;
+=======
+	spin_lock_irqsave(&g_mtk_rescan_context.dev_lock, flags);
+	g_mtk_rescan_context.rescan_done = 0;
+#ifdef CONFIG_ACPI
+	cold_reboot = g_mtk_rescan_context.cold_reboot;
+#endif
+	pdev = g_mtk_rescan_context.dev;
+	spin_unlock_irqrestore(&g_mtk_rescan_context.dev_lock, flags);
+>>>>>>> CHANGE (643594 CHROMIUM: net: wwan: t7xx: Add support for cold reboot)
 
 	if (pdev) {
-		pci_stop_and_remove_bus_device_locked(pdev);
+#ifdef CONFIG_ACPI
+		handle = ACPI_HANDLE(&pdev->dev);
+#endif
 		pr_debug("start remove and rescan flow\n");
+		pci_stop_and_remove_bus_device_locked(pdev);
+#ifdef CONFIG_ACPI
+		if (cold_reboot) {
+			pr_info("Performing cold modem reboot\n");
+			status = acpi_execute_simple_method(handle, "FHRF", 1);
+			if (ACPI_FAILURE(status)) {
+				dev_err(&pdev->dev, "Failed to call _FHRF: %d\n",
+					status);
+			}
+			status = acpi_evaluate_object(handle, "SHRF", NULL, NULL);
+			if (ACPI_FAILURE(status)) {
+				dev_err(&pdev->dev, "Failed to call _SHRF: %d\n",
+					status);
+			}
+		}
+#endif
 	}
 
 	do {
@@ -60,15 +98,22 @@ static void t7xx_remove_rescan(struct work_struct *work)
 	} while (num_retries--);
 }
 
-void t7xx_rescan_queue_work(struct pci_dev *pdev)
+void t7xx_rescan_queue_work(struct pci_dev *pdev, bool cold_reboot)
 {
 	if (!atomic_read(&t7xx_rescan_ctx.rescan_done)) {
 		dev_err(&pdev->dev, "Rescan failed\n");
 		return;
 	}
 
+<<<<<<< HEAD   (b1bd3e CHROMIUM: drm/i915/pxp/mtl: handle hw invalidated state)
 	t7xx_rescan_ctx.dev = pdev;
 	queue_work(t7xx_rescan_ctx.pcie_rescan_wq, &t7xx_rescan_ctx.service_task);
+=======
+	g_mtk_rescan_context.dev = pdev;
+	g_mtk_rescan_context.cold_reboot = cold_reboot;
+	spin_unlock_irqrestore(&g_mtk_rescan_context.dev_lock, flags);
+	queue_work(g_mtk_rescan_context.pcie_rescan_wq, &g_mtk_rescan_context.service_task);
+>>>>>>> CHANGE (643594 CHROMIUM: net: wwan: t7xx: Add support for cold reboot)
 }
 
 int t7xx_rescan_init(void)

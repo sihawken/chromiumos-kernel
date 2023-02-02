@@ -195,7 +195,13 @@ static irqreturn_t t7xx_rgu_isr_thread(int irq, void *data)
 
 	msleep(RGU_RESET_DELAY_MS);
 	t7xx_reset_device_via_pmic(t7xx_dev);
+<<<<<<< HEAD   (b1bd3e CHROMIUM: drm/i915/pxp/mtl: handle hw invalidated state)
 	t7xx_rescan_queue_work(t7xx_dev->pdev);
+=======
+
+	if (!t7xx_dev->hp_enable)
+		t7xx_rescan_queue_work(t7xx_dev->pdev, false);
+>>>>>>> CHANGE (643594 CHROMIUM: net: wwan: t7xx: Add support for cold reboot)
 
 	return IRQ_HANDLED;
 }

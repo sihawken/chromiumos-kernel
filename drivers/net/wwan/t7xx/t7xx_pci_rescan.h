@@ -15,12 +15,19 @@
 struct remove_rescan_context {
 	struct work_struct service_task;
 	struct workqueue_struct *pcie_rescan_wq;
+<<<<<<< HEAD   (b1bd3e CHROMIUM: drm/i915/pxp/mtl: handle hw invalidated state)
 	struct pci_dev *dev;
 	atomic_t rescan_done;
+=======
+	spinlock_t		dev_lock; /* protects device */
+	struct pci_dev		*dev;
+	int			rescan_done;
+	bool			cold_reboot;
+>>>>>>> CHANGE (643594 CHROMIUM: net: wwan: t7xx: Add support for cold reboot)
 };
 
 void t7xx_pci_dev_rescan(void);
-void t7xx_rescan_queue_work(struct pci_dev *pdev);
+void t7xx_rescan_queue_work(struct pci_dev *pdev, bool cold_reboot);
 int t7xx_rescan_init(void);
 void t7xx_rescan_deinit(void);
 void t7xx_rescan_done(void);
