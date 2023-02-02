@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65fbd68b_e4a95903",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2023-02-02T05:30:35Z",
+      "side": 1,
+      "message": "Is it difficult to cherry-pick https://lore.kernel.org/all/20220707161142.491034-4-Vsujithkumar.Reddy@amd.com/ first?",
+      "revId": "aff8cff9c6f556d4ec0259fddb6e80882a1a82c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
