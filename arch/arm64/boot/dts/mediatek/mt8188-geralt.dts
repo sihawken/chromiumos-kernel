@@ -294,6 +294,13 @@
 			reg = <0 0x50000000 0 0x2900000>;
 			no-map;
 		};
+
+		apu_reserve_memory: apu_reserve_memory{
+			compatible = "mediatek,apu-reserve-memory";
+			size = <0 0x1400000>; //20 MB
+			alignment = <0 0x10000>;
+			reg = <0 0x55000000 0 0x1400000>;
+		};
 	};
 
 	usb_p1_vbus: regulator-usb-p1-vbus {

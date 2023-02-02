@@ -31,6 +31,7 @@
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_regdump.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_core.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_loadimage.h>
 
 
 struct mtk_apu *g_apu_struct;
@@ -157,7 +158,8 @@ static void apu_dram_boot_remove(struct mtk_apu *apu)
 	u32 boundary = (u32) upper_32_bits(apu->code_da);
 	u64 iova = CODE_BUF_DA | ((u64) boundary << 32);
 
-	if (apu->platdata->flags & F_SECURE_BOOT)
+	if ((apu->platdata->flags & F_SECURE_BOOT)
+			&& !(apu->platdata->flags & F_MAP_IOVA))
 		return;
 
 	if (apu->platdata->flags & F_PRELOAD_FIRMWARE) {
@@ -187,7 +189,8 @@ static int apu_dram_boot_init(struct mtk_apu *apu)
 	u32 boundary;
 	u64 iova;
 
-	if (apu->platdata->flags & F_SECURE_BOOT)
+	if ((apu->platdata->flags & F_SECURE_BOOT)
+			&& !(apu->platdata->flags & F_MAP_IOVA))
 		return 0;
 
 	if ((apu->platdata->flags & F_BYPASS_IOMMU) == 0) {
@@ -213,6 +216,8 @@ static int apu_dram_boot_init(struct mtk_apu *apu)
 			ret = iommu_map(domain, APU_SEC_FW_IOVA,
 					apu->apusys_sec_mem_start,
 					apu->apusys_sec_mem_size, IOMMU_READ|IOMMU_WRITE);
+
+			dma_sync_single_for_device(apu->dev, APU_SEC_FW_IOVA, apu->apusys_sec_mem_size, 0);
 		}
 		if (ret) {
 			dev_info(dev, "%s: iommu_map fail(%d)\n", __func__, ret);
@@ -335,27 +340,40 @@ static int apu_probe(struct platform_device *pdev)
 	apu->dev = dev;
 	apu->platdata = data;
 	platform_set_drvdata(pdev, apu);
+
+	if (apu->platdata->flags & F_KERNALLOAD_IMAGE) {
+		ret = platform_load_apusys_rv(apu, pdev);
+		if (ret) {
+			pr_info("%s: platform_load_apusys_rv fail %d\n",
+				__func__, ret);
+			goto out_free_rproc;
+		}
+	}
+
 	spin_lock_init(&apu->reg_lock);
 
 	if (apu->platdata->flags & F_PRELOAD_FIRMWARE) {
 		/* prevent MPU violation when F_SECURE_BOOT is enabled */
-		if ((apu->platdata->flags & F_SECURE_BOOT) == 0) {
-			apusys_sec_mem_node = of_find_compatible_node(NULL, NULL,
-				"mediatek,apu_apusys-rv_secure");
-			if (!apusys_sec_mem_node) {
-				apu_drv_debug("DT,mediatek,apu_apusys-rv_secure not found\n");
-				ret = -EINVAL;
-				goto out_free_rproc;
+		if (((apu->platdata->flags & F_SECURE_BOOT) == 0)
+				|| (apu->platdata->flags & F_MAP_IOVA)) {
+			if ((apu->platdata->flags & F_KERNALLOAD_IMAGE) == 0) {
+				apusys_sec_mem_node = of_find_compatible_node(NULL, NULL,
+					"mediatek,apu_apusys-rv_secure");
+				if (!apusys_sec_mem_node) {
+					apu_drv_debug("DT,mediatek,apu_apusys-rv_secure not found\n");
+					ret = -EINVAL;
+					goto out_free_rproc;
+				}
+				of_property_read_u64_index(apusys_sec_mem_node, "reg", 0,
+					&(apu->apusys_sec_mem_start));
+				of_property_read_u64_index(apusys_sec_mem_node, "reg", 1,
+					&(apu->apusys_sec_mem_size));
+				apu_drv_debug("%s: start = 0x%llx, size = 0x%llx\n",
+					apusys_sec_mem_node->full_name, apu->apusys_sec_mem_start,
+					apu->apusys_sec_mem_size);
+				apu->apu_sec_mem_base = memremap(apu->apusys_sec_mem_start,
+					apu->apusys_sec_mem_size, MEMREMAP_WC);
 			}
-			of_property_read_u64_index(apusys_sec_mem_node, "reg", 0,
-				&(apu->apusys_sec_mem_start));
-			of_property_read_u64_index(apusys_sec_mem_node, "reg", 1,
-				&(apu->apusys_sec_mem_size));
-			apu_drv_debug("%s: start = 0x%llx, size = 0x%llx\n",
-				apusys_sec_mem_node->full_name, apu->apusys_sec_mem_start,
-				apu->apusys_sec_mem_size);
-			apu->apu_sec_mem_base = memremap(apu->apusys_sec_mem_start,
-				apu->apusys_sec_mem_size, MEMREMAP_WC);
 
 			ret = of_property_read_u32(np, "up-code-buf-sz",
 						   &up_code_buf_sz);
@@ -383,24 +401,26 @@ static int apu_probe(struct platform_device *pdev)
 		}
 
 		// // Comment by Karl
-		// apusys_aee_coredump_mem_node = of_find_compatible_node(NULL, NULL,
-		// 	"mediatek,apu_apusys-rv_aee-coredump");
-		// if (!apusys_aee_coredump_mem_node) {
-		// 	dev_info(dev, "DT,mediatek,apu_apusys-rv_aee-coredump not found\n");
-		// 	ret = -EINVAL;
-		// 	goto out_free_rproc;
-		// }
-		// of_property_read_u64_index(apusys_aee_coredump_mem_node, "reg", 0,
-		// 	&(apu->apusys_aee_coredump_mem_start));
-		// of_property_read_u64_index(apusys_aee_coredump_mem_node, "reg", 1,
-		// 	&(apu->apusys_aee_coredump_mem_size));
-		// apu_drv_debug("%s: start = 0x%llx, size = 0x%llx\n",
-		// 	apusys_aee_coredump_mem_node->full_name,
-		// 	apu->apusys_aee_coredump_mem_start,
-		// 	apu->apusys_aee_coredump_mem_size);
-		// apu->apu_aee_coredump_mem_base =
-		// 	ioremap_cache(apu->apusys_aee_coredump_mem_start,
+		// if ((apu->platdata->flags & F_KERNALLOAD_IMAGE) == 0) {
+		// 	apusys_aee_coredump_mem_node = of_find_compatible_node(NULL, NULL,
+		// 		"mediatek,apu_apusys-rv_aee-coredump");
+		// 	if (!apusys_aee_coredump_mem_node) {
+		// 		dev_info(dev, "DT,mediatek,apu_apusys-rv_aee-coredump not found\n");
+		// 		ret = -EINVAL;
+		// 		goto out_free_rproc;
+		// 	}
+		// 	of_property_read_u64_index(apusys_aee_coredump_mem_node, "reg", 0,
+		// 		&(apu->apusys_aee_coredump_mem_start));
+		// 	of_property_read_u64_index(apusys_aee_coredump_mem_node, "reg", 1,
+		// 		&(apu->apusys_aee_coredump_mem_size));
+		// 	apu_drv_debug("%s: start = 0x%llx, size = 0x%llx\n",
+		// 		apusys_aee_coredump_mem_node->full_name,
+		// 		apu->apusys_aee_coredump_mem_start,
 		// 		apu->apusys_aee_coredump_mem_size);
+		// 	apu->apu_aee_coredump_mem_base =
+		// 		ioremap_cache(apu->apusys_aee_coredump_mem_start,
+		// 			apu->apusys_aee_coredump_mem_size);
+		// }
 
 		// apu->apusys_aee_coredump_info = (struct apusys_aee_coredump_info_t *)
 		// 	apu->apu_aee_coredump_mem_base;

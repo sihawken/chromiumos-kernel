@@ -2487,6 +2487,7 @@
 
 		apusys_rv: apusys_rv@19001000 {
 			compatible = "mediatek,mt8188-apusys_rv";
+			memory-region = <&apu_reserve_memory>;
 
 			reg = <0 0x190e1000 0 0x1000>,
 				<0 0x19001000 0 0x1000>,
