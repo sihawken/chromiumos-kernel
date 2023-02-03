@@ -588,9 +588,16 @@ static const struct of_device_id ch7322_of_match[] = {
 };
 MODULE_DEVICE_TABLE(of, ch7322_of_match);
 
+static const struct acpi_device_id ch7322_acpi_match[] = {
+	{ "PRP0001", 0},
+	{},
+};
+MODULE_DEVICE_TABLE(acpi, ch7322_acpi_match);
+
 static struct i2c_driver ch7322_i2c_driver = {
 	.driver = {
 		.name = "ch7322",
+		.acpi_match_table = ACPI_PTR(ch7322_acpi_match),
 		.of_match_table = of_match_ptr(ch7322_of_match),
 	},
 	.probe_new	= ch7322_probe,
