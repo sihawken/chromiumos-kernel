@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89882c2d_eb141c84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-02-06T17:29:47Z",
+      "side": 1,
+      "message": "Is this change still needed? It\u0027s very old and the associated bug has been closed.",
+      "revId": "3750d21724b9446ecc608e9d33d2009b73040524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
