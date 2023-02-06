@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88c2f4c8_07bf6b69",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1566917
+      },
+      "writtenOn": "2023-02-06T12:10:24Z",
+      "side": 1,
+      "message": "apupw init flow will be done in atf bl31 setup stage (which before entering kernel, ref cl: 4222541).\nThis function is no need anymore and plz help to remove it.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 1
+      },
+      "revId": "319f1ac39bd62ebc9876b1b48e4e6bf132e24114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a85df4_51cd866a",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1566917
+      },
+      "writtenOn": "2023-02-06T12:10:24Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 2
+      },
+      "revId": "319f1ac39bd62ebc9876b1b48e4e6bf132e24114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
