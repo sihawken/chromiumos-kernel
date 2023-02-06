@@ -16,6 +16,23 @@
       "message": "Unfortunately I don\u0027t think I have enough knowledge to review this patch.",
       "revId": "763d58ffa3a85ec629d498abdc682e3b27508753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8296d69b_045bfcdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425418
+      },
+      "writtenOn": "2023-02-06T16:59:00Z",
+      "side": 1,
+      "message": "Not entirely sure why I was appointed as a reviewer here. But LGTM.",
+      "revId": "763d58ffa3a85ec629d498abdc682e3b27508753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
