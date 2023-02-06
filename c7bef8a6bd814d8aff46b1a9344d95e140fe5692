@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82ca31c5_2bc94a7f",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2023-02-06T01:40:13Z",
+      "side": 1,
+      "message": "readx_poll_timeout unable to pass register value to \"store\"",
+      "parentUuid": "791ddc17_b41ba07a",
+      "range": {
+        "startLine": 946,
+        "startChar": 1,
+        "endLine": 946,
+        "endChar": 6
+      },
+      "revId": "c7bef8a6bd814d8aff46b1a9344d95e140fe5692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f917081_25fbf6dd",
         "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-03T18:57:11Z",
       "side": 1,
       "message": "drop the space",
+      "range": {
+        "startLine": 976,
+        "startChar": 5,
+        "endLine": 976,
+        "endChar": 6
+      },
+      "revId": "c7bef8a6bd814d8aff46b1a9344d95e140fe5692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33f1fb87_598880a2",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2023-02-06T01:40:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f917081_25fbf6dd",
       "range": {
         "startLine": 976,
         "startChar": 5,
