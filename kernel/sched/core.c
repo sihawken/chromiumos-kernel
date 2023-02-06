@@ -3269,7 +3269,14 @@ static noinline void __schedule_bug(struct task_struct *prev)
 		print_ip_sym(preempt_disable_ip);
 		pr_cont("\n");
 	}
+<<<<<<< HEAD   (f6645c Reland "CHROMIUM: HACK: iwl7000: mac80211: Shut down tx aggr)
 	BUG();
+=======
+	check_panic_on_warn("scheduling while atomic");
+
+	dump_stack();
+	add_taint(TAINT_WARN, LOCKDEP_STILL_OK);
+>>>>>>> BRANCH (a8ad60 Linux 4.14.305)
 }
 
 /*
