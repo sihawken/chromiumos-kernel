@@ -722,7 +722,7 @@ static int t7xx_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 		goto err_devlink_unregister;
 	}
 
-	t7xx_rescan_done();
+	t7xx_rescan_done(pdev);
 	t7xx_pcie_mac_set_int(t7xx_dev, MHCCIF_INT);
 	t7xx_pcie_mac_interrupts_en(t7xx_dev);
 	if (!t7xx_dev->hp_enable)
@@ -780,7 +780,20 @@ static int __init t7xx_pci_init(void)
 		return ret;
 	}
 
-	return pci_register_driver(&t7xx_pci_driver);
+	ret = pci_register_driver(&t7xx_pci_driver);
+	if (ret) {
+		pr_err("Failed to register t7xx driver\n");
+		return ret;
+	}
+
+	ret = t7xx_rescan_init_sysfs(&t7xx_pci_driver.driver);
+	if (ret) {
+		pr_err("Failed to create driver sysfs\n");
+		pci_unregister_driver(&t7xx_pci_driver);
+		return ret;
+	}
+
+	return ret;
 }
 module_init(t7xx_pci_init);
 
@@ -803,6 +816,7 @@ static void __exit t7xx_pci_cleanup(void)
 		pr_debug("no t7xx PCIe driver found.\n");
 	}
 
+	t7xx_rescan_remove_sysfs(&t7xx_pci_driver.driver);
 	pci_lock_rescan_remove();
 	pci_unregister_driver(&t7xx_pci_driver);
 	pci_unlock_rescan_remove();
