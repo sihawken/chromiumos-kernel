@@ -51,6 +51,24 @@
       "message": "Looks like this is still not landed upstream.",
       "revId": "c8d10105552f3f0db84f115708eb1ef759433284",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f6c7bb4_d86206e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2023-02-07T16:12:59Z",
+      "side": 1,
+      "message": "This series landed on drm-intel branch during chinese lunar new year. I\u0027m working on backport but have to fix some confict. It may need some times to port all of patches.\nhttps://patchwork.freedesktop.org/series/113327/",
+      "parentUuid": "8e7f38bf_015fad86",
+      "revId": "c8d10105552f3f0db84f115708eb1ef759433284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
