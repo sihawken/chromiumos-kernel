@@ -16,6 +16,24 @@
       "message": "this looks OK, I guess\n\nbut still waiting on upstreaming",
       "revId": "a81fa591f921360bdcca8ab36f820f0208e389e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d72f9f62_a7ce1894",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560153
+      },
+      "writtenOn": "2023-02-07T03:45:38Z",
+      "side": 1,
+      "message": "Hi Brian,\n\nWe know the policy and we can upstream that patch.\n\nBut after consulting the developers of RK, their concerns are that patch is for specific hardware(Bob panel ,Bob AUE in August 2023) on chromebook.\n\nCould it be landed with CHROMIUM tag on kernel 5.10? Thanks.",
+      "parentUuid": "094b2329_608e65e2",
+      "revId": "a81fa591f921360bdcca8ab36f820f0208e389e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
