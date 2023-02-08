@@ -68,6 +68,24 @@
       "message": "cc\u0027ed Nicolas",
       "revId": "09ed2adda0529ac03986430e3fed1117099e4746",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "261f0199_992014e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-02-08T04:11:26Z",
+      "side": 1,
+      "message": "Seanbot pointed out some differences compared to the mailing list patch. It does seem a bit off. I did a `fromupstream.py` import locally and it didn\u0027t have as many differences.",
+      "parentUuid": "54e78334_0a837f70",
+      "revId": "09ed2adda0529ac03986430e3fed1117099e4746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

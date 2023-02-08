@@ -16,6 +16,24 @@
       "message": "Let me ignore this error to be consistent with current code.\n\n[FAILED] chromiumos/third_party/kernel: checkpatch_check\n    ./scripts/checkpatch.pl errors/warnings\n    \n    ERROR: trailing statements should be on next line\n    #1746: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1479:\n    +\t\tcase V4L2_PIX_FMT_AV1_FRAME: descr \u003d \"AV1 Frame\"; break;",
       "revId": "5130fd0d89eaaa2e4ac9e773ce5e519ab09c832d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05de527f_ff032e66",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-02-08T04:11:26Z",
+      "side": 1,
+      "message": "Yeah. As you can see this section of code purposefully ignores kernel coding styles to make it denser.",
+      "parentUuid": "8587e926_1cc139ed",
+      "revId": "5130fd0d89eaaa2e4ac9e773ce5e519ab09c832d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
