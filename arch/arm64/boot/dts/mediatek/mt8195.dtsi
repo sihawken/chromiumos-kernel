@@ -788,6 +788,16 @@
 			clocks = <&infracfg_ao CLK_INFRA_AO_GCE2>;
 		};
 
+	       /* scp: scp@10500000 { */
+		   /* compatible = "mediatek,mt8195-scp"; */
+		   /* reg = <0 0x10500000 0 0x100000>, */
+			 /* <0 0x10700000 0 0x8000>, */
+			 /* <0 0x10720000 0 0xe0000>; */
+		   /* reg-names = "sram", "l1tcm", "cfg"; */
+		   /* interrupts = <GIC_SPI 462 IRQ_TYPE_LEVEL_HIGH 0>; */
+		   /* status = "okay"; */
+		/* }; */
+
 		scp_cluster: scp@10500000 {
 			compatible = "mediatek,mt8195-scp-dual";
 			reg = <0 0x10700000 0 0x8000>, <0 0x10720000 0 0xe0000>;
