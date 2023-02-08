@@ -293,11 +293,18 @@ void touch_softlockup_watchdog_sync(void)
 static int is_softlockup(unsigned long touch_ts)
 {
 	unsigned long now = get_timestamp();
+	unsigned long duration = now - touch_ts;
+	static unsigned long duration_max = 0;
 
 	if ((watchdog_enabled & SOFT_WATCHDOG_ENABLED) && watchdog_thresh){
+		if (duration > duration_max) {
+			pr_notice("hikalium: watchdog duration_max = %lu, thresh = %d\n", duration_max, get_softlockup_thresh());
+			duration_max = duration;
+		}
 		/* Warn about unreasonable delays. */
-		if (time_after(now, touch_ts + get_softlockup_thresh()))
-			return now - touch_ts;
+		if (time_after(now, touch_ts + get_softlockup_thresh())) {
+			return duration;
+		}
 	}
 	return 0;
 }
@@ -392,8 +399,10 @@ static enum hrtimer_restart watchdog_timer_fn(struct hrtimer *hrtimer)
 		 * the watchdog like a soft lockup, check to see if the host
 		 * stopped the vm before we issue the warning
 		 */
-		if (kvm_check_and_clear_guest_paused())
+		if (kvm_check_and_clear_guest_paused()) {
+			pr_notice("hikalium: watchdog ignored by KVM bit\n");
 			return HRTIMER_RESTART;
+		}
 
 		/*
 		 * Prevent multiple soft-lockup reports if one cpu is already
