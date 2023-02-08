@@ -34,6 +34,24 @@
       "parentUuid": "094b2329_608e65e2",
       "revId": "a81fa591f921360bdcca8ab36f820f0208e389e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0fa38f9_f5896c19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-02-08T00:57:16Z",
+      "side": 1,
+      "message": "\u003e But after consulting the developers of RK, their concerns are that patch is for specific hardware(Bob panel\n\nIf you need to write some kind of panel-compatibility code for it, feel free. But we\u0027ve been running it for a while on non-Bob panels too with no issue. Is there a problem with doing the debounce for everyone?\n\nIt\u0027s a very simple process to send a patch to the mailing list and upload it FROMLIST. I don\u0027t plan to approve it as CHROMIUM.",
+      "parentUuid": "d72f9f62_a7ce1894",
+      "revId": "a81fa591f921360bdcca8ab36f820f0208e389e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
