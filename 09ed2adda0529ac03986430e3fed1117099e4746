@@ -104,6 +104,24 @@
       "parentUuid": "261f0199_992014e1",
       "revId": "09ed2adda0529ac03986430e3fed1117099e4746",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0726089_59961dec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-02-08T22:43:29Z",
+      "side": 1,
+      "message": "I did see some relevant comments from `seanbot`. These might be updated in v5. \n\nhttps://buganizer.corp.google.com/issues/216281406#comment56\n\n- Should we make it match to v4 even if there is some style issues? Some differences are due to the uapi.\n\n- Or I think it is okay as it is assuming we are going to do FROMLIST eventually with the final version. \n\nWDYT?",
+      "parentUuid": "b8ac3f01_35aea2af",
+      "revId": "09ed2adda0529ac03986430e3fed1117099e4746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
