@@ -16,6 +16,24 @@
       "message": "Should be BACKPORT: FROMLIST:",
       "revId": "56ebf4c8e4e990acfc593c31467a66989e068289",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8458da12_0f295222",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1550677
+      },
+      "writtenOn": "2023-02-09T21:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c59ba4ae_0ca2a751",
+      "revId": "56ebf4c8e4e990acfc593c31467a66989e068289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
