@@ -7266,6 +7266,17 @@ of the result of KVM_CHECK_EXTENSION.  KVM will forward to userspace
 the hypercalls whose corresponding bit is in the argument, and return
 ENOSYS for the others.
 
+8.40 KVM_CAP_GET_CPUFREQ
+------------------------
+
+:Architectures: arm64
+
+This capability indicates that the KVM supports getting the
+frequency of the current CPU that the vCPU thread is running on.
+The information is useful for guests to be able to track utilization
+of tasks that are running on the vCPUs and make better task placement
+decisions.
+
 9. Known KVM API problems
 =========================
 
