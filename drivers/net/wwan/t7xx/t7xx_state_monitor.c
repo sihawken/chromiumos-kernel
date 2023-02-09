@@ -309,7 +309,7 @@ static void fsm_routine_stopping(struct t7xx_fsm_ctl *ctl, struct t7xx_fsm_comma
 	t7xx_fsm_broadcast_state(ctl, MD_STATE_WAITING_TO_STOP);
 	t7xx_cldma_stop(md_ctrl);
 
-	if (!ctl->md->rgu_irq_asserted) {
+	if (!ctl->md->rgu_irq_asserted && !t7xx_dev->md->user_requested_reboot) {
 		if (t7xx_dev->dl->set_fastboot_dl)
 			t7xx_host_event_notify(ctl->md, FASTBOOT_DL_NOTY);
 
@@ -324,8 +324,12 @@ static void fsm_routine_stopping(struct t7xx_fsm_ctl *ctl, struct t7xx_fsm_comma
 			t7xx_mhccif_h2d_swint_trigger(t7xx_dev, H2D_CH_DEVICE_RESET);
 		} else {
 			err = t7xx_acpi_fldr_func(t7xx_dev);
-			if (err)
+			if (err) {
 				t7xx_mhccif_h2d_swint_trigger(t7xx_dev, H2D_CH_DEVICE_RESET);
+				pr_info("mtk_t7xx: ACPI warm reboot failed!\
+					 Triggerd H2D_CH_DEVICE_RESET request during driver removal");
+			} else
+				pr_info("mtk_t7xx: ACPI warm reboot done during driver removal");
 		}
 	}
 
@@ -389,6 +393,7 @@ static int fsm_routine_starting(struct t7xx_fsm_ctl *ctl)
 
 	t7xx_pci_pm_init_late(md->t7xx_dev);
 	fsm_routine_ready(ctl);
+	dev_info(dev, "Modem state change to ready");
 	return 0;
 }
 

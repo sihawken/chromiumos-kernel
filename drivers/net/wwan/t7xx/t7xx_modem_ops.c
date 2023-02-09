@@ -178,15 +178,24 @@ int t7xx_acpi_fldr_func(struct t7xx_pci_dev *t7xx_dev)
 	return t7xx_acpi_reset(t7xx_dev, "_RST");
 }
 
+int t7xx_acpi_pldr_func(struct t7xx_pci_dev *t7xx_dev)
+{
+	return t7xx_acpi_reset(t7xx_dev, "MRST._RST");
+}
+
 static void t7xx_reset_device_via_pmic(struct t7xx_pci_dev *t7xx_dev)
 {
+	struct device *dev = &t7xx_dev->pdev->dev;
 	u32 val;
 
 	val = ioread32(IREG_BASE(t7xx_dev) + T7XX_PCIE_MISC_DEV_STATUS);
-	if (val & MISC_RESET_TYPE_PLDR)
+	if (val & MISC_RESET_TYPE_PLDR) {
+		dev_info(dev, "Received cold reboot request from device.");
 		t7xx_acpi_reset(t7xx_dev, "MRST._RST");
-	else if (val & MISC_RESET_TYPE_FLDR)
+	} else if (val & MISC_RESET_TYPE_FLDR) {
+		dev_info(dev, "Received warm reboot request from device.");
 		t7xx_acpi_fldr_func(t7xx_dev);
+	}
 }
 
 static irqreturn_t t7xx_rgu_isr_thread(int irq, void *data)
