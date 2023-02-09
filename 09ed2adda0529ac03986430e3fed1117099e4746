@@ -158,6 +158,24 @@
       "parentUuid": "9ae7f55c_0f42ed09",
       "revId": "09ed2adda0529ac03986430e3fed1117099e4746",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81f6617_6da50c36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-02-09T18:47:49Z",
+      "side": 1,
+      "message": "\u003e I\u0027d say just keep it as close to v4 even if there are style or doc issues. Those will get fixed in the next version(s). As long as it doesn\u0027t impact functionality.\n\nThanks Chen-Yu. Sounds fair too. I don\u0027t recall intentionally fix these issues with v4 myself. It\u0027s also strange to intentionally make style changes with errors again, but it might be cleaner that way.",
+      "parentUuid": "5d1c36c4_f4b619ff",
+      "revId": "09ed2adda0529ac03986430e3fed1117099e4746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
