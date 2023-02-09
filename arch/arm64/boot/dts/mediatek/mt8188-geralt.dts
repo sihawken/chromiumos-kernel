@@ -5,7 +5,7 @@
 /dts-v1/;
 #include "mt8188.dtsi"
 #include "mt6359.dtsi"
-#include "mt8188_evb_camera_v4l2_ups.dtsi"
+#include "mt8188_geralt_camera_v4l2.dtsi"
 
 / {
 	model = "MediaTek MT8188 evaluation board";
