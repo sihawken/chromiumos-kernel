@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad95626_66276e7e",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1566917
+      },
+      "writtenOn": "2023-02-09T08:59:41Z",
+      "side": 1,
+      "message": "I think this should be remove in the future",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 31
+      },
+      "revId": "f6f0c12faf1cd5e26f6ac8dc2dc8cfbb53f96fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b2483aa_9307da02",
+        "filename": "include/linux/remoteproc/mediatek_apusys/mtk_apu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1566917
+      },
+      "writtenOn": "2023-02-09T08:59:41Z",
+      "side": 1,
+      "message": "I think this should be remove in the future",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 29
+      },
+      "revId": "f6f0c12faf1cd5e26f6ac8dc2dc8cfbb53f96fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
