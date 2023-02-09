@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd1844fa_f2b9fb51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-02-09T22:06:25Z",
+      "side": 1,
+      "message": "Did \"git pull --rebase\" and checked to make sure it doesn\u0027t have \"Merge Conflict\".",
+      "revId": "d98aea6b19d11bce5d974e258b89eda28892c026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
