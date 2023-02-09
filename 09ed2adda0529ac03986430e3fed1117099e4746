@@ -140,6 +140,24 @@
       "parentUuid": "a0726089_59961dec",
       "revId": "09ed2adda0529ac03986430e3fed1117099e4746",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d1c36c4_f4b619ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-02-09T03:41:44Z",
+      "side": 1,
+      "message": "`fromupstream.py` is `chromiumos/src/platform/dev/contrib/fromupstream.py`. IIRC it was primarily written by swboyd@.\n\nFor this CL you\u0027d run it like (under kernel directory) `../../../platform/dev/contrib/fromupstream.py -b b:265063647 -u b:187828854 -t \"Build for Cherry\" msgid://20230103154832.6982-1-\ndaniel.almeida@collabora.com`\n\nIt will fetch the patch and try to apply it.\n\nIf it fails it will give you an error asking you to fix it, which you can do by running `git mergetool`. After fixing things, run `git cherry-pick --continue` or `git am --continue`. The message should say. And then `fg` so the script can finish by adding the BUG and TEST tags.",
+      "parentUuid": "9ae7f55c_0f42ed09",
+      "revId": "09ed2adda0529ac03986430e3fed1117099e4746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
