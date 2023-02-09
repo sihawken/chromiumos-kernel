@@ -38,6 +38,9 @@ void intel_guc_notify(struct intel_guc *guc)
 {
 	struct intel_gt *gt = guc_to_gt(guc);
 
+	/* Ensure all buffer writes complete before poking the hardware to start reading */
+	wmb();
+
 	/*
 	 * On Gen11+, the value written to the register is passes as a payload
 	 * to the FW. However, the FW currently treats all values the same way

@@ -579,6 +579,9 @@ out:
 
 static inline void guc_set_lrc_tail(struct i915_request *rq)
 {
+	/* Ensure all ring writes complete before poking the hardware to start reading */
+	wmb();
+
 	rq->context->lrc_reg_state[CTX_RING_TAIL] =
 		intel_ring_set_tail(rq->ring, rq->tail);
 }
