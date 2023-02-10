@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbabc500_2b26f54b",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1566917
+      },
+      "writtenOn": "2023-02-10T08:57:23Z",
+      "side": 1,
+      "message": "I think that we still need the init func here for some apupw setting such as listed below:\n1. set vapu \u0026 vapu_sram buck to the default voltage.\n2. apu-thermal temperature timer\n3. apu mbox register init\n\nSo let us add init func back in the future.\n```\n\t/* set rpc hw init status */\n\tret \u003d apu_top_init_hw(pd);\n\tif (ret) {\n\t\tdev_err(apusys-\u003edev, \"top init fail ret \u003d %d\\n\", ret);\n\t\tgoto err_put_clocks;\n\t}\n```",
+      "revId": "4082418d884d2de6ede50eaa6aa7d9fb9bfedc18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
