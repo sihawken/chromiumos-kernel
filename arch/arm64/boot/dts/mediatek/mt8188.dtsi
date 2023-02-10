@@ -2531,42 +2531,42 @@
 
 			apu_ctrl {
 				compatible = "mediatek,apu-ctrl-rpmsg";
-				mtk,rpmsg-name = "apu-ctrl-rpmsg";
+				mediatek,rpmsg-name = "apu-ctrl-rpmsg";
 			};
 
 			apu_top_rpmsg {
 				compatible = "mediatek,aputop-rpmsg";
-				mtk,rpmsg-name = "apu_top_3_rpmsg";
+				mediatek,rpmsg-name = "apu_top_3_rpmsg";
 			};
 
 			apu_mdw {
 				compatible = "mediatek,apu-mdw-rpmsg";
-				mtk,rpmsg-name = "apu-mdw-rpmsg";
+				mediatek,rpmsg-name = "apu-mdw-rpmsg";
 			};
 
 			apu_reviser {
 				compatible = "mediatek,apu-reviser-rpmsg";
-				mtk,rpmsg-name = "apu-reviser-rpmsg";
+				mediatek,rpmsg-name = "apu-reviser-rpmsg";
 			};
 
 			apu_edma {
 				compatible = "mediatek,apu-edma-rpmsg";
-				mtk,rpmsg-name = "apu-edma-rpmsg";
+				mediatek,rpmsg-name = "apu-edma-rpmsg";
 			};
 
 			apu_mnoc {
 				compatible = "mediatek,apu-mnoc-rpmsg";
-				mtk,rpmsg-name = "apu-mnoc-rpmsg";
+				mediatek,rpmsg-name = "apu-mnoc-rpmsg";
 			};
 
 			mdla_tx_rpmsg {
 				compatible = "mediatek,mdla-tx-rpmsg";
-				mtk,rpmsg-name = "mdla-tx-rpmsg";
+				mediatek,rpmsg-name = "mdla-tx-rpmsg";
 			};
 
 			mdla_rx_rpmsg {
 				compatible = "mediatek,mdla-rx-rpmsg";
-				mtk,rpmsg-name = "mdla-rx-rpmsg";
+				mediatek,rpmsg-name = "mdla-rx-rpmsg";
 			};
 		};
 
