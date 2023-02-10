@@ -33,6 +33,23 @@
       "message": "Could Google code owner approve this change ?",
       "revId": "2192579e1d8ea5833e035ed7ec3c881a5f34f2db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd842f89_5fa4e01d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2023-02-10T00:28:05Z",
+      "side": 1,
+      "message": "CI complains about\n\n```\nbuild/guybrush/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.167-r2720/work/chromeos-kernel-5_10-5.10.167/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c:834:30: error: no member named \u0027bo_list_mutex\u0027 in \u0027struct amdgpu_bo_list\u0027\n                        mutex_unlock(\u0026p-\u003ebo_list-\u003ebo_list_mutex);\n                                      ~~~~~~~~~~  ^\n/build/guybrush/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.167-r2720/work/chromeos-kernel-5_10-5.10.167/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c:840:30: error: no member named \u0027bo_list_mutex\u0027 in \u0027struct amdgpu_bo_list\u0027\n                        mutex_unlock(\u0026p-\u003ebo_list-\u003ebo_list_mutex);\n                                      ~~~~~~~~~~  ^\n```",
+      "revId": "2192579e1d8ea5833e035ed7ec3c881a5f34f2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
