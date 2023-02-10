@@ -7,6 +7,7 @@
 #define INTEL_RING_H
 
 #include <drm/drm_cache.h>
+#include <linux/delay.h>
 #include "i915_gem.h" /* GEM_BUG_ON */
 #include "i915_request.h"
 #include "intel_ring_types.h"
@@ -115,6 +116,7 @@ intel_ring_set_tail(struct intel_ring *ring, unsigned int tail)
 	drm_clflush_virt_range(ring->vaddr, ring->size);
 	/* Ensure all buffer writes complete before poking the hardware to start reading */
 	wmb();
+	mdelay(1);
 	ring->tail = tail;
 	return tail;
 }
