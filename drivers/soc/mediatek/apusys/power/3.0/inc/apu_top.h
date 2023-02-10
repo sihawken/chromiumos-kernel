@@ -50,8 +50,6 @@ struct apupwr_plat_data {
 	int (*plat_aputop_off)(struct device *dev);
 	int (*plat_aputop_pb)(struct platform_device *pdev);
 	int (*plat_aputop_rm)(struct platform_device *pdev);
-	int (*plat_aputop_suspend)(struct device *dev);
-	int (*plat_aputop_resume)(struct device *dev);
 	int (*plat_aputop_func)(struct platform_device *pdev,
 			enum aputop_func_id func_id,
 			struct aputop_func_param *aputop);
@@ -66,8 +64,6 @@ struct apupwr_plat_data {
 			void *priv, u32 src);
 
 	void (*plat_apu_thermal_timer_func)(struct timer_list *t);
-	int bypass_pwr_on;
-	int bypass_pwr_off;
 };
 
 struct apupwr_dbg {
@@ -77,7 +73,6 @@ struct apupwr_dbg {
 #endif
 };
 
-extern int fpga_type;
 extern const struct apupwr_plat_data mt8188_plat_data;
 
 static inline void apu_writel(const unsigned int val,
@@ -116,40 +111,6 @@ static inline void apu_clearl(const unsigned int val,
 & ~((1U << ((0) ? _bits_)) - 1))
 #define GET_BITS_VAL(_bits_, _val_) (((_val_) & \
 (BITMASK(_bits_))) >> ((0) ? _bits_))
-
-/*
- * Clock Operation
- */
-#define PREPARE_CLK(clk) \
-	{ \
-		clk = devm_clk_get(&pdev->dev, #clk); \
-		if (IS_ERR(clk)) { \
-			ret = -ENOENT; \
-			pr_notice("can not find clk: %s\n", #clk); \
-		} \
-		ret_clk |= ret; \
-	}
-
-#define UNPREPARE_CLK(clk) \
-	{ \
-		if (clk != NULL) \
-			clk = NULL; \
-	}
-
-#define ENABLE_CLK(clk) \
-	{ \
-		ret = clk_prepare_enable(clk); \
-		if (ret) { \
-			pr_notice("fail to prepare & enable clk:%s\n", #clk); \
-			clk_disable_unprepare(clk); \
-		} \
-		ret_clk |= ret; \
-}
-
-#define DISABLE_CLK(clk) \
-	{ \
-		clk_disable_unprepare(clk); \
-}
 
 #if IS_ENABLED(CONFIG_MTK_AEE_FEATURE)
 #define apupw_aee_warn(module, reason) \

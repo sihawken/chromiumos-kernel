@@ -44,26 +44,6 @@ void apu_power_drv_exit(void)
 }
 EXPORT_SYMBOL(apu_power_drv_exit);
 
-/* caller is middleware */
-int apu_power_top_on(void)
-{
-	pr_info("%s ++\n", __func__);
-	if (g_apupw_drv_ver == 3)
-		apu_top_3_on();
-
-	return 0;
-}
-EXPORT_SYMBOL(apu_power_top_on);
-
-/* caller is middleware */
-void apu_power_top_off(void)
-{
-	pr_info("%s ++\n", __func__);
-	if (g_apupw_drv_ver == 3)
-		apu_top_3_off();
-}
-EXPORT_SYMBOL(apu_power_top_off);
-
 module_init(apu_top_entry_init);
 module_exit(apu_top_entry_exit);
 MODULE_LICENSE("GPL");

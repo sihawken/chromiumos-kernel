@@ -9,6 +9,8 @@ struct apusys_core_info {
 };
 
 /* declare init/exit func at other module */
+int apu_power_drv_init(struct apusys_core_info *info);
+void apu_power_drv_exit(void);
 int hw_logger_init(struct apusys_core_info *info);
 void hw_logger_exit(void);
 int apu_rproc_init(struct apusys_core_info *info);
@@ -20,6 +22,7 @@ void apu_rproc_exit(void);
  */
 static int (*apusys_init_func[])(struct apusys_core_info *) = {
 	hw_logger_init,
+	apu_power_drv_init,
 	apu_rproc_init,
 };
 
@@ -29,6 +32,7 @@ static int (*apusys_init_func[])(struct apusys_core_info *) = {
  */
 static void (*apusys_exit_func[])(void) = {
 	apu_rproc_exit,
+	apu_power_drv_exit,
 	hw_logger_exit,
 };
 #endif

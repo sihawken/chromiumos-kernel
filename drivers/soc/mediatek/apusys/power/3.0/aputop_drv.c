@@ -25,42 +25,6 @@ struct platform_device *this_pdev;
 static struct apupwr_dbg aputop_dbg;
 static int aputop_func_sel;
 static DEFINE_MUTEX(aputop_func_mtx);
-#if IS_ENABLED(CONFIG_PM_SLEEP)
-struct wakeup_source *ws;
-#endif
-
-int fpga_type;
-module_param(fpga_type, int, 0444);
-MODULE_PARM_DESC(fpga_type,
-"Different rcx/acx/ncx combination for fpga platform, check platform code for detail");
-
-static void apu_pwr_wake_lock(void)
-{
-#if IS_ENABLED(CONFIG_PM_SLEEP)
-	__pm_stay_awake(ws);
-#endif
-}
-
-static void apu_pwr_wake_unlock(void)
-{
-#if IS_ENABLED(CONFIG_PM_SLEEP)
-	__pm_relax(ws);
-#endif
-}
-
-static void apu_pwr_wake_init(void)
-{
-#if IS_ENABLED(CONFIG_PM_SLEEP)
-	ws = wakeup_source_register(NULL, pwr_data->plat_name);
-#endif
-}
-
-static void apu_pwr_wake_exit(void)
-{
-#if IS_ENABLED(CONFIG_PM_SLEEP)
-	wakeup_source_unregister(ws);
-#endif
-}
 
 static int check_pwr_data(void)
 {
@@ -70,46 +34,6 @@ static int check_pwr_data(void)
 	}
 
 	return 0;
-}
-
-static int aputop_pwr_on_rpm_cb(struct device *dev)
-{
-	int ret = 0;
-
-	if (check_pwr_data())
-		return -ENODEV;
-
-	if (pwr_data->bypass_pwr_on == 1) {
-		dev_info(dev, "%s bypass\n", __func__);
-		return 0;
-	}
-
-	dev_info(dev, "%s %s\n", __func__, pwr_data->plat_name);
-
-	apu_pwr_wake_lock();
-	ret =  pwr_data->plat_aputop_on(dev);
-
-	return ret;
-}
-
-static int aputop_pwr_off_rpm_cb(struct device *dev)
-{
-	int ret = 0;
-
-	if (check_pwr_data())
-		return -ENODEV;
-
-	if (pwr_data->bypass_pwr_off == 1) {
-		dev_info(dev, "%s bypass\n", __func__);
-		return 0;
-	}
-
-	dev_info(dev, "%s %s\n", __func__, pwr_data->plat_name);
-
-	ret = pwr_data->plat_aputop_off(dev);
-	apu_pwr_wake_unlock();
-
-	return ret;
 }
 
 static int apu_top_probe(struct platform_device *pdev)
@@ -122,12 +46,8 @@ static int apu_top_probe(struct platform_device *pdev)
 
 	dev_info(&pdev->dev, "%s %s\n", __func__, pwr_data->plat_name);
 
-	apu_pwr_wake_init();
-
 	this_pdev = pdev;
 	g_apupw_drv_ver = 3;
-
-	pm_runtime_enable(&pdev->dev);
 
 	return pwr_data->plat_aputop_pb(pdev);
 }
@@ -139,39 +59,9 @@ static int apu_top_remove(struct platform_device *pdev)
 
 	dev_info(&pdev->dev, "%s %s\n", __func__, pwr_data->plat_name);
 	pwr_data->plat_aputop_rm(pdev);
-	pm_runtime_disable(&pdev->dev);
-	apu_pwr_wake_exit();
 
 	return 0;
 }
-
-#if IS_ENABLED(CONFIG_PM_SLEEP)
-static int apu_top_suspend(struct device *dev)
-{
-	if (check_pwr_data())
-		return -ENODEV;
-
-	pr_info("%s +\n", __func__);
-
-	if (IS_ERR_OR_NULL(pwr_data->plat_aputop_suspend))
-		return 0;
-
-	return pwr_data->plat_aputop_suspend(dev);
-}
-
-static int apu_top_resume(struct device *dev)
-{
-	if (check_pwr_data())
-		return -ENODEV;
-
-	pr_info("%s +\n", __func__);
-
-	if (IS_ERR_OR_NULL(pwr_data->plat_aputop_resume))
-		return 0;
-
-	return pwr_data->plat_aputop_resume(dev);
-}
-#endif // CONFIG_PM_SLEEP
 
 #ifndef MT8188_PLAT_DATA
 const struct apupwr_plat_data mt8188_plat_data;
@@ -182,17 +72,11 @@ static const struct of_device_id of_match_apu_top[] = {
 	{ /* end of list */},
 };
 
-static const struct dev_pm_ops mtk_aputop_pm_ops = {
-	SET_RUNTIME_PM_OPS(aputop_pwr_off_rpm_cb, aputop_pwr_on_rpm_cb, NULL)
-	SET_SYSTEM_SLEEP_PM_OPS(apu_top_suspend, apu_top_resume)
-};
-
 static struct platform_driver apu_top_drv = {
 	.probe = apu_top_probe,
 	.remove = apu_top_remove,
 	.driver = {
 		.name = "apu_top_3",
-		.pm = &mtk_aputop_pm_ops,
 		.of_match_table = of_match_apu_top,
 	},
 };
@@ -329,40 +213,3 @@ void apu_top_3_exit(void)
 	aputop_unregister_rpmsg();
 	platform_driver_unregister(&apu_top_drv);
 }
-
-int apu_top_3_on(void)
-{
-	if (this_pdev)
-		pm_runtime_get_sync(&this_pdev->dev);
-	else
-		pr_info("[%s][%d] this_pdev is NULL!\n", __func__, __LINE__);
-
-	return 0;
-}
-
-void apu_top_3_off(void)
-{
-	if (this_pdev)
-		pm_runtime_put_sync(&this_pdev->dev);
-	else
-		pr_info("[%s][%d] this_pdev is NULL!\n", __func__, __LINE__);
-}
-
-uint32_t apu_boot_host(void)
-{
-	struct aputop_func_param aputop;
-	int ret = 0;
-
-	if (check_pwr_data())
-		return -ENODEV;
-
-	memset(&aputop, 0, sizeof(struct aputop_func_param));
-
-	aputop.func_id = APUTOP_FUNC_BOOT_HOST;
-	ret = pwr_data->plat_aputop_func(NULL, aputop.func_id, &aputop);
-	if (ret < 0)
-		ret = 0;
-
-	return ret;
-}
-EXPORT_SYMBOL(apu_boot_host);
