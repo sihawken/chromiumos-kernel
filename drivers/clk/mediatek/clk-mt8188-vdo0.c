@@ -80,7 +80,7 @@ static const struct mtk_gate vdo0_clks[] = {
 	GATE_VDO0_2_FLAGS(CLK_VDO0_DP_INTF0_DP_INTF, "vdo0_dp_intf0_dp_intf",
 		"top_edp", 16, CLK_SET_RATE_PARENT),
 };
-/*
+
 static int clk_mt8188_vdo0_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -123,26 +123,17 @@ static int clk_mt8188_vdo0_remove(struct platform_device *pdev)
 
 	return 0;
 }
-*/
+
 static const struct mtk_clk_desc vdo0_desc = {
 	.clks = vdo0_clks,
 	.num_clks = ARRAY_SIZE(vdo0_clks),
 };
 
-static const struct of_device_id of_match_clk_mt8188_vdo0[] = {
-	{
-		.compatible = "mediatek,mt8188-vdosys0",
-		.data = &vdo0_desc,
-	}, {
-		/* sentinel */
-	}
-};
-
 static struct platform_driver clk_mt8188_vdo0_drv = {
-	.probe = mtk_clk_simple_probe,
+	.probe	= clk_mt8188_vdo0_probe,
+	.remove	= clk_mt8188_vdo0_remove,
 	.driver = {
 		.name = "clk-mt8188-vdo0",
-		.of_match_table = of_match_clk_mt8188_vdo0,
 	},
 };
 builtin_platform_driver(clk_mt8188_vdo0_drv);
