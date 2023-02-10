@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9abeefb4_ec42b12f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-02-10T18:02:31Z",
+      "side": 1,
+      "message": "Fix is in the relation chain:\n\ne7c8ccb44eaa UPSTREAM: drm/i915: Fix vma allocator debug (https://chromium-review.googlesource.com/#/c/4238471)",
+      "revId": "0252108acde714a14d1cf4f3020ff0ec75fbc7ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
