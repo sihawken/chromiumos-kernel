@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "966356a1_652a521e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2023-02-10T18:34:56Z",
+      "side": 1,
+      "message": "Hi Jasper, some changes were dropped since Patchset 6 and caused build errors.  Can you check?",
+      "revId": "332559b01c4dc8ef1d6b734d0310845f367e469a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
