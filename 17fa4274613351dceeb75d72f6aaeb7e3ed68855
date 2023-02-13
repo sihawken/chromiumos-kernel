@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f60134e_1bd00bc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2023-02-13T07:12:10Z",
+      "side": 1,
+      "message": "Not familiar with other approach. \nPls share the patch that do the same.",
+      "revId": "17fa4274613351dceeb75d72f6aaeb7e3ed68855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bac63b2_5e0bbf58",
