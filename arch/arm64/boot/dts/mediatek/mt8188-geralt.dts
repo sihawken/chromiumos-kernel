@@ -94,6 +94,12 @@
 		reg = <0 0x40000000 0 0x80000000>;
 	};
 
+	nau8318: nau8318 {
+		#sound-dai-cells = <0>;
+		compatible = "nuvoton,nau8318";
+		enable-gpios = <&pio 111 0>;
+	};
+
 	panel: panel {
 		compatible = "samsung,atna33xc20";
 		status = "disabled";
@@ -371,28 +377,28 @@
 		compatible = "maxim,max98390";
 		reg = <0x38>;
 		reset-gpios = <&pio 118 1>;
-		status = "okay";
+		status = "disabled";
 	};
 
 	max98390_rl: max98390@39 {
 		#sound-dai-cells = <0>;
 		compatible = "maxim,max98390";
 		reg = <0x39>;
-		status = "okay";
+		status = "disabled";
 	};
 
 	max98390_fr: max98390@3A {
 		#sound-dai-cells = <0>;
 		compatible = "maxim,max98390";
 		reg = <0x3A>;
-		status = "okay";
+		status = "disabled";
 	};
 
 	max98390_fl: max98390@3B {
 		#sound-dai-cells = <0>;
 		compatible = "maxim,max98390";
 		reg = <0x3B>;
-		status = "okay";
+		status = "disabled";
 	};
 };
 
@@ -1082,22 +1088,20 @@
 };
 
 &sound {
-	compatible = "mediatek,mt8188-max98390-nau8825";
+	compatible = "mediatek,mt8188-nau8318-nau8825";
 	pinctrl-names = "default";
 	pinctrl-0 = <&aud_pins_default>;
 	audio-routing =
 		"Headphone", "HPOL",
 		"Headphone", "HPOR",
-		"MIC", "Headset Mic";
+		"MIC", "Headset Mic",
+		"Ext Spk", "Speaker";
 	status = "okay";
 
 	dai-link-0 {
 		link-name = "ETDM1_OUT_BE";
 		codec {
-			sound-dai = <&max98390_rr>,
-				    <&max98390_rl>,
-				    <&max98390_fr>,
-				    <&max98390_fl>;
+			sound-dai = <&nau8318>;
 		};
 	};
 

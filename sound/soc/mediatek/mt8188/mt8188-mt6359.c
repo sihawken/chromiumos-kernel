@@ -240,6 +240,7 @@ static const struct snd_soc_dapm_route mt8188_max98390_rear_dapm_routes[] = {
 };
 
 static const struct snd_soc_dapm_widget mt8188_mt6359_widgets[] = {
+	SND_SOC_DAPM_SPK("Ext Spk", NULL),
 	SND_SOC_DAPM_HP("Headphone", NULL),
 	SND_SOC_DAPM_MIC("Headset Mic", NULL),
 	SND_SOC_DAPM_MIXER(SOF_DMA_DL2, SND_SOC_NOPM, 0, 0, NULL, 0),
@@ -249,6 +250,7 @@ static const struct snd_soc_dapm_widget mt8188_mt6359_widgets[] = {
 };
 
 static const struct snd_kcontrol_new mt8188_mt6359_controls[] = {
+	SOC_DAPM_PIN_SWITCH("Ext Spk"),
 	SOC_DAPM_PIN_SWITCH("Headphone"),
 	SOC_DAPM_PIN_SWITCH("Headset Mic"),
 };
@@ -949,7 +951,7 @@ static struct snd_soc_dai_link mt8188_mt6359_dai_links[] = {
 	[DAI_LINK_ETDM1_IN_BE] = {
 		.name = "ETDM1_IN_BE",
 		.no_pcm = 1,
-		.dai_fmt = SND_SOC_DAIFMT_DSP_B |
+		.dai_fmt = SND_SOC_DAIFMT_I2S |
 			SND_SOC_DAIFMT_NB_NF |
 			SND_SOC_DAIFMT_CBC_CFC,
 		.dpcm_capture = 1,
@@ -968,7 +970,7 @@ static struct snd_soc_dai_link mt8188_mt6359_dai_links[] = {
 	[DAI_LINK_ETDM1_OUT_BE] = {
 		.name = "ETDM1_OUT_BE",
 		.no_pcm = 1,
-		.dai_fmt = SND_SOC_DAIFMT_DSP_B |
+		.dai_fmt = SND_SOC_DAIFMT_I2S |
 			SND_SOC_DAIFMT_NB_NF |
 			SND_SOC_DAIFMT_CBC_CFC,
 		.dpcm_playback = 1,
@@ -1154,7 +1156,7 @@ static int mt8188_mt6359_dev_probe(struct platform_device *pdev)
 			if (strcmp(dai_link->codecs->dai_name, "snd-soc-dummy-dai"))
 				dai_link->init = mt8188_hdmi_codec_init;
 		} else if (strcmp(dai_link->name, "ETDM1_OUT_BE") == 0) {
-			if (strcmp(dai_link->codecs->dai_name, "snd-soc-dummy-dai")) {
+			if (strcmp(dai_link->codecs->dai_name, MAX_98390_CODEC_DAI) == 0) {
 				dai_link->init = mt8188_max98390_codec_init;
 				dai_link->ops = &mt8188_max98390_ops;
 				card->codec_conf = max_98390_4spk_codec_conf;
