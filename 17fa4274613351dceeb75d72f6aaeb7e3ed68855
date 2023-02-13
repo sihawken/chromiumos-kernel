@@ -33,6 +33,24 @@
       "message": "These should be kept sorted.\n\n`./chromeos/scripts/kernelconfig olddefconfig` should take care of it.",
       "revId": "17fa4274613351dceeb75d72f6aaeb7e3ed68855",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd4fe26a_0322d5a5",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-02-13T14:18:02Z",
+      "side": 1,
+      "message": "@sukumar.ghorai@intel.com as Sam said, the lines in this file must be kept (alphabetically) sorted. And running the above script will take care of that automatically.\n\nI took the liberty of running the above script on your patch, and you can find the result here: https://pastebin.com/Qb8b9Zq5 Try to upload that patch.",
+      "parentUuid": "6bac63b2_5e0bbf58",
+      "revId": "17fa4274613351dceeb75d72f6aaeb7e3ed68855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
