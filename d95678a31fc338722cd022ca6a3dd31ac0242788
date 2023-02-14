@@ -16,6 +16,24 @@
       "message": "As I said before, the chromeos/ patch needs to be a separate patch.",
       "revId": "d95678a31fc338722cd022ca6a3dd31ac0242788",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb7590b5_3bb9116d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-02-14T20:54:56Z",
+      "side": 1,
+      "message": "Apologies, I though it was to only extract out of the iwl7000 driver patch. I separated all out.",
+      "parentUuid": "af359f7e_8974572f",
+      "revId": "d95678a31fc338722cd022ca6a3dd31ac0242788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
