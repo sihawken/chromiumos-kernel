@@ -3552,6 +3552,55 @@ static int btusb_shutdown_qca(struct hci_dev *hdev)
 	return 0;
 }
 
+static int btusb_send_frame_realtek(struct hci_dev *hdev, struct sk_buff *skb)
+{
+#if IS_ENABLED(CONFIG_BT_MSFTEXT)
+	struct hci_command_hdr *cmd;
+	__u16  opcode;
+	struct hci_cp_le_create_conn *cp;
+	struct hci_cp_le_ext_create_conn *ext_cp;
+
+	if (!btrealtek_test_flag(hdev, REALTEK_LE_ADV_ADDR_MONITOR_ASSIST))
+		goto done;
+
+	if (hci_skb_pkt_type(skb) != HCI_COMMAND_PKT)
+		goto done;
+
+	cmd = (void *)skb->data;
+	opcode = le16_to_cpu(cmd->opcode);
+
+	switch (opcode) {
+	case HCI_OP_LE_CREATE_CONN:
+		cp = (void *)(skb->data + sizeof(*cmd));
+		bt_dev_info(hdev, "RTL: LE create conn to (%pMR), type %u",
+			    &cp->peer_addr, cp->peer_addr_type);
+		if (cp->filter_policy == HCI_LE_USE_ACCEPT_LIST) {
+			bt_dev_warn(hdev, "RTL: Accept list is used");
+			break;
+		}
+		msft_cancel_monitor_adv_by_addr(hdev, cp->peer_addr_type,
+						&cp->peer_addr);
+		break;
+	case HCI_OP_LE_EXT_CREATE_CONN:
+		ext_cp = (void *)(skb->data + sizeof(*cmd));
+		bt_dev_info(hdev, "RTL: LE ext create conn to (%pMR), type %u",
+			    &ext_cp->peer_addr, ext_cp->peer_addr_type);
+		if (ext_cp->filter_policy == HCI_LE_USE_ACCEPT_LIST) {
+			bt_dev_warn(hdev, "RTL: Accept list is used");
+			break;
+		}
+		msft_cancel_monitor_adv_by_addr(hdev, ext_cp->peer_addr_type,
+						&ext_cp->peer_addr);
+		break;
+	default:
+		break;
+	}
+
+done:
+#endif
+	return btusb_send_frame(hdev, skb);
+}
+
 static int btusb_probe(struct usb_interface *intf,
 		       const struct usb_device_id *id)
 {
@@ -3836,6 +3885,7 @@ static int btusb_probe(struct usb_interface *intf,
 		hdev->setup = btrtl_setup_realtek;
 		hdev->shutdown = btrtl_shutdown_realtek;
 		hdev->cmd_timeout = btusb_rtl_cmd_timeout;
+		hdev->send = btusb_send_frame_realtek;
 
 		/* Realtek devices need to set remote wakeup on auto-suspend */
 		set_bit(BTUSB_WAKEUP_AUTOSUSPEND, &data->flags);

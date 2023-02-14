@@ -1920,6 +1920,18 @@ void hci_le_start_enc(struct hci_conn *conn, __le16 ediv, __le64 rand,
 void hci_copy_identity_address(struct hci_dev *hdev, bdaddr_t *bdaddr,
 			       u8 *bdaddr_type);
 
+#if IS_ENABLED(CONFIG_BT_MSFTEXT)
+int msft_cancel_monitor_adv_by_addr(struct hci_dev *hdev, u8 addr_type,
+				    bdaddr_t *bdaddr);
+#else
+static inline int msft_cancel_monitor_adv_by_addr(struct hci_dev *hdev,
+						  u8 addr_type,
+						  bdaddr_t *bdaddr)
+{
+	return -EOPNOTSUPP;
+}
+#endif
+
 #define SCO_AIRMODE_MASK       0x0003
 #define SCO_AIRMODE_CVSD       0x0000
 #define SCO_AIRMODE_TRANSP     0x0003

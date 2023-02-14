@@ -753,6 +753,12 @@ void btrtl_set_quirks(struct hci_dev *hdev, struct btrtl_device_info *btrtl_dev)
 		 */
 		if (btrtl_dev->project_id == CHIP_ID_8852C)
 			btrealtek_set_flag(hdev, REALTEK_ALT6_CONTINUOUS_TX_CHIP);
+		btrealtek_set_flag(hdev, REALTEK_LE_ADV_ADDR_MONITOR_ASSIST);
+
+		/* The following chips supports the Microsoft vendor extension,
+		 * therefore set the corresponding VsMsftOpCode.
+		 */
+		hci_set_msft_opcode(hdev, 0xFCF0);
 
 		hci_set_aosp_capable(hdev);
 		break;
