@@ -467,8 +467,9 @@ int isp71_allocate_working_buffer(struct mtk_hcp *hcp_dev, unsigned int mode)
 	unsigned int block_num;
 	struct sg_table *sgt;
 	struct dma_buf_attachment *attach;
-	//struct dma_heap *pdma_heap;
-	void *buf_ptr;
+	struct dma_heap *pdma_heap;
+	//void *buf_ptr;
+	int ret;
 
 	if (mode)
 		mblock = hcp_dev->data->smblock;
@@ -486,15 +487,15 @@ int isp71_allocate_working_buffer(struct mtk_hcp *hcp_dev, unsigned int mode)
 			case IMG_MEM_G_ID:
 				/* all supported heap name you can find with cmd */
 				/* (ls /dev/dma_heap/) in shell */
-				//pdma_heap = dma_heap_find("mtk_mm");
-				//if (!pdma_heap) {
-				//	pr_info("pdma_heap find fail\n");
-				//	return -1;
-				//}
-				//mblock[id].d_buf = dma_heap_buffer_alloc(
-					//pdma_heap,
-					//mblock[id].size, O_RDWR | O_CLOEXEC,
-					//DMA_HEAP_VALID_HEAP_FLAGS);
+				pdma_heap = dma_heap_find("system");
+				if (!pdma_heap) {
+					pr_info("pdma_heap find fail\n");
+					return -1;
+				}
+				mblock[id].d_buf = dma_heap_buffer_alloc(
+					pdma_heap,
+					mblock[id].size, O_RDWR | O_CLOEXEC,
+					DMA_HEAP_VALID_HEAP_FLAGS);
 				if (IS_ERR(mblock[id].d_buf)) {
 					pr_info("dma_heap_buffer_alloc fail :%ld\n",
 					PTR_ERR(mblock[id].d_buf));
@@ -524,12 +525,14 @@ int isp71_allocate_working_buffer(struct mtk_hcp *hcp_dev, unsigned int mode)
 				mblock[id].start_phys = sg_dma_address(sgt->sgl);
 				mblock[id].start_dma =
 				mblock[id].start_phys;
-				buf_ptr = dma_buf_vmap(mblock[id].d_buf, &(mblock[id].map));
-				if (!buf_ptr) {
+
+				ret = dma_buf_vmap(mblock[id].d_buf, &(mblock[id].map));
+				if (ret) {
 					pr_info("sg_dma_address fail\n");
-					return -1;
+					return -EFAULT;
 				}
-				mblock[id].start_virt = buf_ptr;
+
+				mblock[id].start_virt =  mblock[id].map.vaddr;
 				get_dma_buf(mblock[id].d_buf);
 				mblock[id].fd =
 				dma_buf_fd(mblock[id].d_buf,
@@ -549,15 +552,18 @@ int isp71_allocate_working_buffer(struct mtk_hcp *hcp_dev, unsigned int mode)
 
 				/* all supported heap name you can find with cmd */
 				/* (ls /dev/dma_heap/) in shell */
-				//pdma_heap = dma_heap_find("mtk_mm-uncached");
-				//if (!pdma_heap) {
-				//	pr_info("pdma_heap find fail\n");
-				//	return -1;
-				//}
-				//mblock[id].d_buf = dma_heap_buffer_alloc(
-					//pdma_heap,
-					//mblock[id].size, O_RDWR | O_CLOEXEC,
-					//DMA_HEAP_VALID_HEAP_FLAGS);
+
+				pdma_heap = dma_heap_find("system");
+
+				if (!pdma_heap) {
+					pr_info("pdma_heap find fail\n");
+					return -1;
+				}
+				mblock[id].d_buf = dma_heap_buffer_alloc(
+					pdma_heap,
+					mblock[id].size, O_RDWR | O_CLOEXEC,
+					DMA_HEAP_VALID_HEAP_FLAGS);
+
 				if (IS_ERR(mblock[id].d_buf)) {
 					pr_info("dma_heap_buffer_alloc fail :%ld\n",
 					PTR_ERR(mblock[id].d_buf));
@@ -587,12 +593,12 @@ int isp71_allocate_working_buffer(struct mtk_hcp *hcp_dev, unsigned int mode)
 				mblock[id].start_phys = sg_dma_address(sgt->sgl);
 				mblock[id].start_dma =
 				mblock[id].start_phys;
-				buf_ptr = dma_buf_vmap(mblock[id].d_buf, &(mblock[id].map));
-				if (!buf_ptr) {
+				ret = dma_buf_vmap(mblock[id].d_buf, &(mblock[id].map));
+				if (ret) {
 					pr_info("sg_dma_address fail\n");
-					return -1;
+					return -EFAULT;
 				}
-				mblock[id].start_virt = buf_ptr;
+				mblock[id].start_virt = mblock[id].map.vaddr;
 				get_dma_buf(mblock[id].d_buf);
 				mblock[id].fd =
 				dma_buf_fd(mblock[id].d_buf,
@@ -628,7 +634,8 @@ static void gce_release(struct kref *ref)
 	struct mtk_hcp_reserve_mblock *mblock =
 		container_of(ref, struct mtk_hcp_reserve_mblock, kref);
 
-	dma_buf_vunmap(mblock->d_buf, mblock->start_virt);
+	//dma_buf_vunmap(mblock->d_buf, mblock->start_virt);
+	dma_buf_vunmap(mblock->d_buf, &(mblock->map));
 	/* free iova */
 	dma_buf_unmap_attachment(mblock->attach, mblock->sgt, DMA_BIDIRECTIONAL);
 	dma_buf_detach(mblock->d_buf, mblock->attach);
@@ -642,8 +649,8 @@ static void gce_release(struct kref *ref)
 		mblock->is_dma_buf,
 		isp71_get_reserve_mem_fd(IMG_MEM_G_ID),
 		mblock->d_buf);
-	// close fd in user space driver, you can't close fd in kernel site
-	// dma_heap_buffer_free(mblock[id].d_buf);
+	//close fd in user space driver, you can't close fd in kernel site
+	//dma_heap_buffer_free(mblock[id].d_buf);
 	//dma_buf_put(my_dma_buf);
 	//also can use this api, but not recommended
 	mblock->mem_priv = NULL;
@@ -681,8 +688,8 @@ int isp71_release_working_buffer(struct mtk_hcp *hcp_dev)
 				break;
 			default:
 				/* free va */
-				dma_buf_vunmap(mblock[id].d_buf,
-				mblock[id].start_virt);
+				//dma_buf_vunmap(mblock[id].d_buf, mblock[id].start_virt);
+				dma_buf_vunmap(mblock[id].d_buf, &(mblock[id].map));
 				/* free iova */
 				dma_buf_unmap_attachment(mblock[id].attach,
 				mblock[id].sgt, DMA_TO_DEVICE);
@@ -753,7 +760,7 @@ int isp71_get_init_info(struct img_init_info *info)
 	info->module_info[0].t_wbuf_fd =
 				isp71_get_reserve_mem_fd(WPE_MEM_T_ID);
 
-  // ADL
+	// ADL
 	info->module_info[1].c_wbuf =
 				isp71_get_reserve_mem_phys(ADL_MEM_C_ID);
 	info->module_info[1].c_wbuf_dma =
@@ -789,7 +796,7 @@ int isp71_get_init_info(struct img_init_info *info)
 	info->module_info[2].t_wbuf_fd =
 				isp71_get_reserve_mem_fd(TRAW_MEM_T_ID);
 
-		// DIP
+	// DIP
 	info->module_info[3].c_wbuf =
 				isp71_get_reserve_mem_phys(DIP_MEM_C_ID);
 	info->module_info[3].c_wbuf_dma =
@@ -859,3 +866,4 @@ struct mtk_hcp_data isp71_hcp_data = {
 	.put_gce = isp71_put_gce,
 	.get_hwid_virt = isp71_get_hwid_virt,
 };
+
