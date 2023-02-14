@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af359f7e_8974572f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-02-14T20:40:54Z",
+      "side": 1,
+      "message": "As I said before, the chromeos/ patch needs to be a separate patch.",
+      "revId": "d95678a31fc338722cd022ca6a3dd31ac0242788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
