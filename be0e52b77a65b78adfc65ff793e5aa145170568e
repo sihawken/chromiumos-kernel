@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d736f4d_f230c3ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-02-15T21:58:06Z",
+      "side": 1,
+      "message": "- 13 out of the 15-patch series (skips the dts that we don\u0027t need)",
+      "revId": "be0e52b77a65b78adfc65ff793e5aa145170568e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
