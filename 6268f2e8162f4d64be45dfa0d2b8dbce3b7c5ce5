@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cf45848_5dedacad",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2023-02-15T00:36:59Z",
+      "side": 1,
+      "message": "Should we keep it locked on success?",
+      "revId": "6268f2e8162f4d64be45dfa0d2b8dbce3b7c5ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
