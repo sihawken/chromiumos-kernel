@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5184f89_fe93650e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-02-15T21:50:22Z",
+      "side": 1,
+      "message": "- 1 patch of a 2 patch series; 2nd patch is dts for a board we don\u0027t need.",
+      "revId": "355147725812655f107848556855f9864d66dd5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
