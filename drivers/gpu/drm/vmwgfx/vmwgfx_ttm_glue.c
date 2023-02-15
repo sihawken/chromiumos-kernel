@@ -27,7 +27,7 @@
 
 #include "vmwgfx_drv.h"
 
-static int vmw_bo_vm_lookup(struct ttm_device *bdev,
+int vmw_bo_vm_lookup(struct ttm_device *bdev,
 				   struct drm_file *filp,
 				   unsigned long offset,
 				   unsigned long pages,

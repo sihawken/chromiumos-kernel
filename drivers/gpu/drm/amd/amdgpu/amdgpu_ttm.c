@@ -1994,6 +1994,34 @@ static int amdgpu_ttm_prepare_job(struct amdgpu_device *adev,
 	return 0;
 }
 
+int vmw_mmap(struct file *filp, struct vm_area_struct *vma);
+
+int vmw_bo_vm_lookup(struct ttm_device *bdev,
+				   struct drm_file *filp,
+				   unsigned long offset,
+				   unsigned long pages,
+				   struct ttm_buffer_object **p_bo);
+
+int amdgpu_mmap(struct file *filp, struct vm_area_struct *vma)
+{
+	struct drm_file *file_priv = filp->private_data;
+	struct amdgpu_device *adev = file_priv->minor->dev->dev_private;
+	struct ttm_buffer_object *bo;
+	int ret;
+
+	if (adev == NULL)
+		return -EINVAL;
+
+	if (0 == amdgpu_try_dma_buf_mmap(filp, vma))
+		return 0;
+
+	ret = vmw_bo_vm_lookup(&adev->mman.bdev, file_priv, vma->vm_pgoff, vma_pages(vma), &bo);
+	if (unlikely(ret != 0))
+		return ret;
+
+	return ttm_bo_mmap_obj(vma, bo);
+}
+
 int amdgpu_copy_buffer(struct amdgpu_ring *ring, uint64_t src_offset,
 		       uint64_t dst_offset, uint32_t byte_count,
 		       struct dma_resv *resv,
