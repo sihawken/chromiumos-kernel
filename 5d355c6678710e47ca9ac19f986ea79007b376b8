@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t it be `*vv-\u003edebug`?",
       "revId": "5d355c6678710e47ca9ac19f986ea79007b376b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "361138a6_537fdb56",
+        "filename": "drivers/media/virtio/virtio_video_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1525062
+      },
+      "writtenOn": "2023-02-15T10:45:10Z",
+      "side": 1,
+      "message": "Yes, thank you!",
+      "parentUuid": "94b4fb77_93f3f2a9",
+      "revId": "5d355c6678710e47ca9ac19f986ea79007b376b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
