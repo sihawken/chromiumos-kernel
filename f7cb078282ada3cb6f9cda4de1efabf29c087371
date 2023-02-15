@@ -52,6 +52,23 @@
       "parentUuid": "610eee7b_6a0fbcc9",
       "revId": "f7cb078282ada3cb6f9cda4de1efabf29c087371",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c0fae8e_4bd6f661",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1502653
+      },
+      "writtenOn": "2023-02-15T17:24:24Z",
+      "side": 1,
+      "message": "the other change is at I2b84810a743469a1bcabf3628262cf54311593f4",
+      "revId": "f7cb078282ada3cb6f9cda4de1efabf29c087371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
