@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b72d5c83_b930921e",
+        "filename": "arch/x86/kvm/vmx/pkvm/hyp/iommu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2023-02-15T19:30:36Z",
+      "side": 1,
+      "message": "With the patches https://github.com/intel-staging/pKVM-IA/pull/19 applied on top of this patch, I see lots of these \"not mapped in host ept\" errors during shutdown of a protected VM with attached device. The reason is that the patch https://github.com/intel-staging/pKVM-IA/pull/19/commits/f965059dfcfc1e89c475647529e381cc9e04356f moves pkvm_pgstate_pgt_deinit() after pkvm_detach_ptdev(), as a result pkvm_iommu_sync() during detach fails to sync ptdev-\u003espgt with ptdev-\u003evpgt, because the pages in ptdev-\u003evpgt have not been undonated yet.\n\nThis is probably not a problem for scalable mode, so the patch https://github.com/intel-staging/pKVM-IA/pull/19/commits/f965059dfcfc1e89c475647529e381cc9e04356f itself is fine, but I will probably need to rework it for legacy mode when aligning my patches with https://github.com/intel-staging/pKVM-IA/pull/19.",
+      "revId": "420d23c82b5bc0ed60ada213995978e59641563b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
