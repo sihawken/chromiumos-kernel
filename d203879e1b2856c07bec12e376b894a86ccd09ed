@@ -16,6 +16,23 @@
       "message": "Verified VPU. Working as expected with some minor failures",
       "revId": "d203879e1b2856c07bec12e376b894a86ccd09ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce506942_c8859301",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2023-02-15T03:01:53Z",
+      "side": 1,
+      "message": "Given that we don\u0027t want to enable this driver eveywhere, we should use the eclass kernel config mechanism that we already have. You can see here how that works:\n\nhttps://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/eclass/cros-kernel2.eclass",
+      "revId": "d203879e1b2856c07bec12e376b894a86ccd09ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
