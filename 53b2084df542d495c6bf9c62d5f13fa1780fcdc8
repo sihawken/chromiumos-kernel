@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30ac1172_ceecf05e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-02-15T20:47:18Z",
+      "side": 1,
+      "message": "- Doesn\u0027t hurt and makes us matchy.\n- Ideally take commit c6ae0bce6bf3 (\"dt-bindings: phy: qcom,qusb2: Add missing vdd-supply\") too.",
+      "revId": "53b2084df542d495c6bf9c62d5f13fa1780fcdc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
