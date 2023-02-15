@@ -33,6 +33,24 @@
       "message": "Given that we don\u0027t want to enable this driver eveywhere, we should use the eclass kernel config mechanism that we already have. You can see here how that works:\n\nhttps://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/eclass/cros-kernel2.eclass",
       "revId": "d203879e1b2856c07bec12e376b894a86ccd09ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f006122_c059b7fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1383478
+      },
+      "writtenOn": "2023-02-15T15:37:48Z",
+      "side": 1,
+      "message": "can you please share example driver, for which is done.",
+      "parentUuid": "ce506942_c8859301",
+      "revId": "d203879e1b2856c07bec12e376b894a86ccd09ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
