@@ -52,6 +52,24 @@
       "parentUuid": "65004f32_0ac55fb6",
       "revId": "6268f2e8162f4d64be45dfa0d2b8dbce3b7c5ce5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d33aec1_a2064a26",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1518912
+      },
+      "writtenOn": "2023-02-15T07:00:01Z",
+      "side": 1,
+      "message": "I got your point now. corrected my fault. please check.",
+      "parentUuid": "88b6d9b9_56d3d4a3",
+      "revId": "6268f2e8162f4d64be45dfa0d2b8dbce3b7c5ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
