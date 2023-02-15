@@ -132,6 +132,24 @@ static inline char *portspeed(struct usb_hub *hub, int portstatus)
 		return "12 Mb/s";
 }
 
+static void hub_report_error(struct device *dev, int error)
+{
+#ifdef CONFIG_USB_HUB_ERROR_REPORTING
+	char *envp[3];
+
+	if (!dev)
+		return;
+
+	envp[0] = kasprintf(GFP_KERNEL, "ERROR_REPORT=1");
+	envp[1] = kasprintf(GFP_KERNEL, "ERROR_CODE=%d", error);
+	envp[2] = NULL;
+	kobject_uevent_env(&dev->kobj, KOBJ_CHANGE, envp);
+	kfree(envp[0]);
+	kfree(envp[1]);
+	kfree(envp[2]);
+#endif
+}
+
 /* Note that hdev or one of its children must be locked! */
 struct usb_hub *usb_hub_to_struct_hub(struct usb_device *hdev)
 {
@@ -997,14 +1015,19 @@ int usb_remove_device(struct usb_device *udev)
 	struct usb_interface *intf;
 	int ret;
 
-	if (!udev->parent)	/* Can't remove a root hub */
+	/* Can't remove a root hub */
+	if (!udev->parent) {
+		hub_report_error(&udev->dev, -EINVAL);
 		return -EINVAL;
+	}
 	hub = usb_hub_to_struct_hub(udev->parent);
 	intf = to_usb_interface(hub->intfdev);
 
 	ret = usb_autopm_get_interface(intf);
-	if (ret < 0)
+	if (ret < 0) {
+		hub_report_error(intf->usb_dev, ret);
 		return ret;
+	}
 
 	set_bit(udev->portnum, hub->removed_bits);
 	hub_port_logical_disconnect(hub, udev->portnum);
@@ -1059,9 +1082,11 @@ static void hub_activate(struct usb_hub *hub, enum hub_activation_type type)
 					HUB_SET_DEPTH, USB_RT_HUB,
 					hdev->level - 1, 0, NULL, 0,
 					USB_CTRL_SET_TIMEOUT);
-			if (ret < 0)
+			if (ret < 0) {
 				dev_err(hub->intfdev,
 						"set hub depth failed\n");
+				hub_report_error(&hub->hdev->dev, ret);
+			}
 		}
 
 		/* Speed up system boot by using a delayed_work for the
@@ -1103,6 +1128,7 @@ static void hub_activate(struct usb_hub *hub, enum hub_activation_type type)
 						"Host not accepting hub info update\n");
 					dev_err(hub->intfdev,
 						"LS/FS devices and hubs may not work under this hub\n");
+					hub_report_error(&hub->hdev->dev, ret);
 				}
 			}
 			hub_power_on(hub, true);
@@ -1126,8 +1152,10 @@ static void hub_activate(struct usb_hub *hub, enum hub_activation_type type)
 
 		portstatus = portchange = 0;
 		status = hub_port_status(hub, port1, &portstatus, &portchange);
-		if (status)
+		if (status) {
+			hub_report_error(&hub->hdev->dev, ret);
 			goto abort;
+		}
 
 		if (udev || (portstatus & USB_PORT_STAT_CONNECTION))
 			dev_dbg(&port_dev->dev, "status %04x change %04x\n",
@@ -1273,8 +1301,10 @@ static void hub_activate(struct usb_hub *hub, enum hub_activation_type type)
 	hub->quiescing = 0;
 
 	status = usb_submit_urb(hub->urb, GFP_NOIO);
-	if (status < 0)
+	if (status < 0) {
 		dev_err(hub->intfdev, "activate --> %d\n", status);
+		hub_report_error(&hub->hdev->dev, status);
+	}
 	if (hub->has_indicators && blinkenlights)
 		queue_delayed_work(system_power_efficient_wq,
 				&hub->leds, LED_CYCLE_PERIOD);
@@ -1692,6 +1722,7 @@ static int hub_configure(struct usb_hub *hub,
 fail:
 	dev_err(hub_dev, "config failed, %s (err %d)\n",
 			message, ret);
+	hub_report_error(&hub->hdev->dev, ret);
 	/* hub_disconnect() frees urb and descriptor */
 	return ret;
 }
@@ -1840,18 +1871,21 @@ static int hub_probe(struct usb_interface *intf, const struct usb_device_id *id)
 	if (hdev->level == MAX_TOPO_LEVEL) {
 		dev_err(&intf->dev,
 			"Unsupported bus topology: hub nested too deep\n");
+		hub_report_error(intf->usb_dev, -E2BIG);
 		return -E2BIG;
 	}
 
 #ifdef	CONFIG_USB_OTG_DISABLE_EXTERNAL_HUB
 	if (hdev->parent) {
 		dev_warn(&intf->dev, "ignoring external hub\n");
+		hub_report_error(intf->usb_dev, -ENODEV);
 		return -ENODEV;
 	}
 #endif
 
 	if (!hub_descriptor_is_sane(desc)) {
 		dev_err(&intf->dev, "bad descriptor, ignoring hub\n");
+		hub_report_error(intf->usb_dev, -EIO);
 		return -EIO;
 	}
 
@@ -1859,8 +1893,10 @@ static int hub_probe(struct usb_interface *intf, const struct usb_device_id *id)
 	dev_info(&intf->dev, "USB hub found\n");
 
 	hub = kzalloc(sizeof(*hub), GFP_KERNEL);
-	if (!hub)
+	if (!hub) {
+		hub_report_error(intf->usb_dev, -ENOMEM);
 		return -ENOMEM;
+	}
 
 	kref_init(&hub->kref);
 	hub->intfdev = &intf->dev;
@@ -1891,6 +1927,7 @@ static int hub_probe(struct usb_interface *intf, const struct usb_device_id *id)
 	if (hub_configure(hub, &desc->endpoint[0].desc) >= 0)
 		return 0;
 
+	hub_report_error(intf->usb_dev, -ENODEV);
 	hub_disconnect(intf);
 	return -ENODEV;
 }
@@ -1959,10 +1996,14 @@ int usb_hub_claim_port(struct usb_device *hdev, unsigned port1,
 	struct usb_dev_state **powner;
 
 	rc = find_port_owner(hdev, port1, &powner);
-	if (rc)
+	if (rc) {
+		hub_report_error(&hdev->dev, rc);
 		return rc;
-	if (*powner)
+	}
+	if (*powner) {
+		hub_report_error(&hdev->dev, -EBUSY);
 		return -EBUSY;
+	}
 	*powner = owner;
 	return rc;
 }
@@ -1975,10 +2016,14 @@ int usb_hub_release_port(struct usb_device *hdev, unsigned port1,
 	struct usb_dev_state **powner;
 
 	rc = find_port_owner(hdev, port1, &powner);
-	if (rc)
+	if (rc) {
+		hub_report_error(&hdev->dev, rc);
 		return rc;
-	if (*powner != owner)
+	}
+	if (*powner != owner) {
+		hub_report_error(&hdev->dev, -ENOENT);
 		return -ENOENT;
+	}
 	*powner = NULL;
 	return rc;
 }
@@ -2595,6 +2640,7 @@ int usb_new_device(struct usb_device *udev)
 	return err;
 
 fail:
+	hub_report_error(&udev->dev, err);
 	usb_set_device_state(udev, USB_STATE_NOTATTACHED);
 	pm_runtime_disable(&udev->dev);
 	pm_runtime_set_suspended(&udev->dev);
@@ -3400,6 +3446,9 @@ int usb_port_suspend(struct usb_device *udev, pm_message_t msg)
 			&& test_and_clear_bit(port1, hub->child_usage_bits))
 		pm_runtime_put_sync(&port_dev->dev);
 
+	if (status)
+		hub_report_error(&udev->dev, status);
+
 	usb_mark_last_busy(hub->hdev);
 
 	usb_unlock_port(port_dev);
@@ -3592,6 +3641,7 @@ int usb_port_resume(struct usb_device *udev, pm_message_t msg)
 		if (status < 0) {
 			dev_dbg(&udev->dev, "can't resume usb port, status %d\n",
 					status);
+			hub_report_error(&udev->dev, status);
 			return status;
 		}
 	}
@@ -3664,6 +3714,9 @@ int usb_port_resume(struct usb_device *udev, pm_message_t msg)
 	}
 
 	usb_unlock_port(port_dev);
+
+	if (status)
+		hub_report_error(&udev->dev, status);
 
 	return status;
 }
@@ -3762,8 +3815,10 @@ static int hub_suspend(struct usb_interface *intf, pm_message_t msg)
 		if (udev && udev->can_submit) {
 			dev_warn(&port_dev->dev, "device %s not suspended yet\n",
 					dev_name(&udev->dev));
-			if (PMSG_IS_AUTO(msg))
+			if (PMSG_IS_AUTO(msg)) {
+				hub_report_error(intf->usb_dev, -EBUSY);
 				return -EBUSY;
+			}
 		}
 		if (udev)
 			hub->wakeup_enabled_descendants +=
@@ -3773,8 +3828,10 @@ static int hub_suspend(struct usb_interface *intf, pm_message_t msg)
 	if (hdev->do_remote_wakeup && hub->quirk_check_port_auto_suspend) {
 		/* check if there are changes pending on hub ports */
 		if (check_ports_changed(hub)) {
-			if (PMSG_IS_AUTO(msg))
+			if (PMSG_IS_AUTO(msg)) {
+				hub_report_error(intf->usb_dev, -EBUSY);
 				return -EBUSY;
+			}
 			pm_wakeup_event(&hdev->dev, 2000);
 		}
 	}
@@ -4457,8 +4514,10 @@ static int hub_port_disable(struct usb_hub *hub, int port1, int set_state)
 	}
 	if (port_dev->child && set_state)
 		usb_set_device_state(port_dev->child, USB_STATE_NOTATTACHED);
-	if (ret && ret != -ENODEV)
+	if (ret && ret != -ENODEV) {
+		hub_report_error(&hub->hdev->dev, ret);
 		dev_err(&port_dev->dev, "cannot disable (err = %d)\n", ret);
+	}
 	return ret;
 }
 
@@ -4963,6 +5022,7 @@ hub_port_init(struct usb_hub *hub, struct usb_device *udev, int port1,
 	hub_set_initial_usb2_lpm_policy(udev);
 fail:
 	if (retval) {
+		hub_report_error(&udev->dev, retval);
 		hub_port_disable(hub, port1, 0);
 		update_devnum(udev, devnum);	/* for disconnect processing */
 	}
@@ -5445,6 +5505,7 @@ static void hub_port_connect_change(struct usb_hub *hub, int port1,
 	if (status == 0)
 		return;
 
+	hub_report_error(&hub->hdev->dev, status);
 	usb_unlock_port(port_dev);
 	hub_port_connect(hub, port1, portstatus, portchange);
 	usb_lock_port(port_dev);
@@ -6021,17 +6082,21 @@ int usb_reset_device(struct usb_device *udev)
 	if (udev->state == USB_STATE_NOTATTACHED) {
 		dev_dbg(&udev->dev, "device reset not allowed in state %d\n",
 				udev->state);
+		hub_report_error(&udev->dev, -EINVAL);
 		return -EINVAL;
 	}
 
 	if (!udev->parent) {
 		/* this requires hcd-specific logic; see ohci_restart() */
 		dev_dbg(&udev->dev, "%s for root hub!\n", __func__);
+		hub_report_error(&udev->dev, -EISDIR);
 		return -EISDIR;
 	}
 
-	if (udev->reset_in_progress)
+	if (udev->reset_in_progress) {
+		hub_report_error(&udev->dev, -EINPROGRESS);
 		return -EINPROGRESS;
+	}
 	udev->reset_in_progress = 1;
 
 	port_dev = hub->ports[udev->portnum - 1];
@@ -6095,6 +6160,9 @@ int usb_reset_device(struct usb_device *udev)
 		if (ret == 0)
 			usb_unbind_and_rebind_marked_interfaces(udev);
 	}
+
+	if (ret)
+		hub_report_error(&udev->dev, ret);
 
 	usb_autosuspend_device(udev);
 	memalloc_noio_restore(noio_flag);
