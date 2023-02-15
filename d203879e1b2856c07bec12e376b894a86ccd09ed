@@ -51,6 +51,24 @@
       "parentUuid": "ce506942_c8859301",
       "revId": "d203879e1b2856c07bec12e376b894a86ccd09ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05cb4de0_82519102",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426942
+      },
+      "writtenOn": "2023-02-15T21:00:10Z",
+      "side": 1,
+      "message": "I believe the process is to update the cros-kernel2.eclass file with something like\n\nAdd `vpu_driver` to the `CONFIG_FRAGMENTS` list\n\nLower down in the same file add\n\n```\nvpu_driver_desc\u003d\"Driver for Intel VPU\"\nvpu_driver_config\u003d\"\nCONFIG_DRM_ACCEL\u003dy\nCONFIG_DRM_ACCEL_IVPU\u003dm\n\"\n```\n\nThen in the rex make.defaults (src/overlays/overlay-rex/profiles/base/make.defaults) we can set the USE flag:\n\n```\n# Add kernel driver.\nUSE\u003d\"${USE} vpu_driver\"\n```\n\nI\u0027ve basically copied the example of \u0027builtin_driver_amdgpu\u0027 which exists already.",
+      "parentUuid": "3f006122_c059b7fc",
+      "revId": "d203879e1b2856c07bec12e376b894a86ccd09ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
