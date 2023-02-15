@@ -2855,6 +2855,24 @@
 			#reset-cells = <1>;
 		};
 
+		mtk_apu_mem_code: mtk_apu_mem_code {
+			compatible = "mediatek, apu_mem_code";
+			type = <1>;
+			mask = /bits/ 64 <0x00000003ffffffff>;
+			dma-ranges = <0x0 0x40000000 0x0 0x40000000 0x0 0xc0000000>;
+			iommus = <&iommu_apu0 M4U_PORT_L0_APU_CODE>;
+			status = "disabled";
+		};
+
+		mtk_apu_mem_data: mtk_apu_mem_data {
+			compatible = "mediatek, apu_mem_data";
+			type = <2>;
+			mask = /bits/ 64 <0x00000003ffffffff>;
+			dma-ranges = <0x1 0x0 0x0 0x40000000 0x3 0x0>;
+			iommus = <&iommu_apu0 M4U_PORT_L0_APU_DATA>;
+			status = "disabled";
+		};
+
 		mutex1: disp_mutex0@1c101000 {
 			compatible = "mediatek,mt8188-disp-mutex";
 			reg = <0 0x1c101000 0 0x1000>;

@@ -225,15 +225,19 @@
 	status = "okay";
 };
 
-// &apusys_reviser {
-// 	status = "okay";
-// };
-
 &apusys_rv {
 	status = "okay";
 };
 
 &auxadc {
+	status = "okay";
+};
+
+&mtk_apu_mem_code {
+	status = "okay";
+};
+
+&mtk_apu_mem_data {
 	status = "okay";
 };
 

@@ -33,6 +33,50 @@ ifneq ($(wildcard $(srctree)/drivers/remoteproc/mediatek_apusys/plat/mt8188_plat
 subdir-ccflags-y += -DMT8188_APUSYS_RV_PLAT_DATA
 apusys-objs += mediatek_apusys/plat/mt8188_plat.o
 endif
+
+# assign value
+UTIL_DIR = util
+
+# declare apusys version
+APUSYS_VERSION_MIDWARE = 2.0
+
+# middleware makefile
+ccflags-y += -I$(srctree)/drivers/remoteproc/midware/$(APUSYS_VERSION_MIDWARE)/
+ccflags-y += -I$(srctree)/drivers/remoteproc/midware/$(APUSYS_VERSION_MIDWARE)/rv/
+ccflags-y += -I$(srctree)/drivers/remoteproc/$(UTIL_DIR)/
+
+ccflags-y += -I$(srctree)/include/linux/remoteproc/mediatek_apusys/
+
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem_drv.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem_rsc.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_drv.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_ctx.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_dev.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_ioctl.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem_dma.o
+# john temp mark due to 8195 cros no this path, and this will call reviser api
+# apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem_aram.o
+# apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_import.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem_pool.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_cmd.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_cmn.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_hs.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_sysfs.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_dbg.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_util.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/rv/mdw_rv.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/rv/mdw_rv_cmd.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/rv/mdw_rv_cmd_v3.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/rv/mdw_rv_dev.o
+# john tmp mark due to cros build fail
+# mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/rv/mdw_rv_tag.o
+
+apusys-$(CONFIG_FTRACE) += $(UTIL_DIR)/apusys_trace.o
+apusys-objs += $(UTIL_DIR)/apu_bmap.o
+
+
+
 obj-$(CONFIG_MTK_SCP)			+= mtk_scp.o mtk_scp_ipi.o
 
 obj-$(CONFIG_OMAP_REMOTEPROC)		+= omap_remoteproc.o
