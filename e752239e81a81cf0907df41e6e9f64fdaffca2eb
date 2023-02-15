@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85cd9eb9_615abf1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-02-15T21:08:51Z",
+      "side": 1,
+      "message": "- Singleton warning fix; patch it\u0027s fixing was picked ages ago.",
+      "revId": "e752239e81a81cf0907df41e6e9f64fdaffca2eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
