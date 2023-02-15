@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54621a58_1bd9e58e",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2023-02-15T17:35:29Z",
+      "side": 1,
+      "message": "We need to unlock here as well.",
+      "revId": "59baf262cd2fab4947347fc4af18bea15e00e719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
