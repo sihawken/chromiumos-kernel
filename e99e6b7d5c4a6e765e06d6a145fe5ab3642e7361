@@ -16,6 +16,23 @@
       "message": "Q to hikalium@: As kinaba@-san mentioned in b/269012548#comment6, I wonder if we want to check if there\u0027s other diff between gki_defconfig diff and arcvm_defconfig.",
       "revId": "e99e6b7d5c4a6e765e06d6a145fe5ab3642e7361",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf9cf287_5a921418",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000172
+      },
+      "writtenOn": "2023-02-15T06:17:39Z",
+      "side": 1,
+      "message": "Could you mind adding the same change to arm arcvm defconfig, too?",
+      "revId": "e99e6b7d5c4a6e765e06d6a145fe5ab3642e7361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
