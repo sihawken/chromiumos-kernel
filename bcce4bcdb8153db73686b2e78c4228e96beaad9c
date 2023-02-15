@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e46917a_716550d6",
+        "filename": "arch/x86/include/asm/kvm_pkvm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2023-02-15T16:41:40Z",
+      "side": 1,
+      "message": "Is this enough or maybe we should allocate twice as many pages for vSMM mode like in pkvm_shadow_ept_pgtable_pages()? (I know nothing about vSMM.)",
+      "revId": "bcce4bcdb8153db73686b2e78c4228e96beaad9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17e038a4_1401a180",
+        "filename": "arch/x86/kvm/vmx/pkvm/hyp/iommu_spgt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2023-02-15T16:41:40Z",
+      "side": 1,
+      "message": "Probably can improve it: don\u0027t flush cache if all the ptdevs using this iommu_spgt are behind cache-coherent IOMMUs (somewhat similarly to https://github.com/intel-staging/pKVM-IA/pull/19/commits/f965059dfcfc1e89c475647529e381cc9e04356f).",
+      "revId": "bcce4bcdb8153db73686b2e78c4228e96beaad9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
