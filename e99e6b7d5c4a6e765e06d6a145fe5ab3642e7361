@@ -33,6 +33,24 @@
       "message": "Could you mind adding the same change to arm arcvm defconfig, too?",
       "revId": "e99e6b7d5c4a6e765e06d6a145fe5ab3642e7361",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e7bf6c6_5ff7bb0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534417
+      },
+      "writtenOn": "2023-02-15T06:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf9cf287_5a921418",
+      "revId": "e99e6b7d5c4a6e765e06d6a145fe5ab3642e7361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
