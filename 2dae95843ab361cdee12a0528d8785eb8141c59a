@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "670d2667_f61092a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534417
+      },
+      "writtenOn": "2023-02-16T06:56:55Z",
+      "side": 1,
+      "message": "This might need to wait https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4253007 to be submitted, cros_test_platform build is failing",
+      "revId": "2dae95843ab361cdee12a0528d8785eb8141c59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
