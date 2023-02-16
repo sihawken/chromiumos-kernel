@@ -1677,7 +1677,7 @@ static int mtk_jpeg_probe(struct platform_device *pdev)
 {
 	struct mtk_jpeg_dev *jpeg;
 	int jpeg_irq;
-	int ret;
+	int ret, i;
 
 	jpeg = devm_kzalloc(&pdev->dev, sizeof(*jpeg), GFP_KERNEL);
 	if (!jpeg)
@@ -1727,6 +1727,30 @@ static int mtk_jpeg_probe(struct platform_device *pdev)
 			dev_err(&pdev->dev, "Failed to init clk\n");
 			return ret;
 		}
+	} else {
+		if(of_device_is_compatible(pdev->dev.of_node,
+			"mediatek,mt8195-jpgenc")) {
+			jpeg->is_jpgenc_multihw = true;
+			for (i = 0; i < MTK_JPEGENC_HW_MAX; i++)
+				jpeg->enc_hw_dev[i] = NULL;
+
+			init_waitqueue_head(&jpeg->enc_hw_wq);
+			atomic_set(&jpeg->enchw_rdy, MTK_JPEGENC_HW_MAX);
+		} else if(of_device_is_compatible(pdev->dev.of_node,
+			"mediatek,mt8195-jpgdec")) {
+			jpeg->is_jpgdec_multihw = true;
+			for (i = 0; i < MTK_JPEGDEC_HW_MAX; i++)
+				jpeg->dec_hw_dev[i] = NULL;
+
+			init_waitqueue_head(&jpeg->dec_hw_wq);
+			atomic_set(&jpeg->dechw_rdy, MTK_JPEGDEC_HW_MAX);
+		}
+
+		jpeg->workqueue = alloc_ordered_workqueue(MTK_JPEG_NAME,
+				WQ_MEM_RECLAIM
+				| WQ_FREEZABLE);
+		if (!jpeg->workqueue)
+			return -EPROBE_DEFER;
  	}
 
 	ret = v4l2_device_register(&pdev->dev, &jpeg->v4l2_dev);
