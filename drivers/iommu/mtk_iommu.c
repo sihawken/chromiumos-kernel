@@ -512,6 +512,8 @@ static int mtk_iommu_get_iova_region_id(struct device *dev,
 		return 0;
 
 	dma_end = dma_rgn->dma_start + dma_rgn->size - 1;
+	dev_err(dev, "%s dma-ranges start %pad end %pad\n",
+		__func__, &dma_rgn->dma_start, &dma_end);
 	for (i = 0; i < plat_data->iova_region_nr; i++, rgn++) {
 		/* Best fit. */
 		if (dma_rgn->dma_start == rgn->iova_base &&
@@ -859,8 +861,10 @@ static int mtk_iommu_get_group_id(struct device *dev, const struct mtk_iommu_pla
 	 * Otherwise, each iova region is a iommu group/domain.
 	 */
 	bankid = mtk_iommu_get_bank_id(dev, plat_data);
-	if (bankid)
+	if (bankid) {
+		dev_err(dev, "mtk_iommu_get_bank_id bank %u\n", bankid);
 		return bankid;
+	}
 
 	return mtk_iommu_get_iova_region_id(dev, plat_data);
 }
@@ -890,6 +894,7 @@ static struct iommu_group *mtk_iommu_device_group(struct device *dev)
 		iommu_group_ref_get(group);
 	}
 	mutex_unlock(&data->mutex);
+	dev_err(dev, "groupid %d, group %p\n", groupid, group);
 	return group;
 }
 
