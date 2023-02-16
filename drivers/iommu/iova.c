@@ -217,6 +217,8 @@ retry:
 			goto retry;
 		}
 		iovad->max32_alloc_size = size;
+		pr_info("[iommu_debug] %s fail, size:0x%lx,limit:0x%lx, new:0x%lx, start:0x%lx\n",
+			__func__, size, limit_pfn, new_pfn, iovad->start_pfn);
 		goto iova32_full;
 	}
 
@@ -319,13 +321,17 @@ alloc_iova(struct iova_domain *iovad, unsigned long size,
 	int ret;
 
 	new_iova = alloc_iova_mem();
-	if (!new_iova)
+	if (!new_iova) {
+		pr_info("%s %d: alloc_iova_mem fail\n", __func__, __LINE__);
 		return NULL;
+	}
 
 	ret = __alloc_and_insert_iova_range(iovad, size, limit_pfn + 1,
 			new_iova, size_aligned);
 
 	if (ret) {
+		pr_info("%s %d: __alloc_and_insert_iova_range fail ret %d\n",
+			__func__, __LINE__, ret);
 		free_iova_mem(new_iova);
 		return NULL;
 	}
@@ -460,8 +466,10 @@ retry:
 	if (!new_iova) {
 		unsigned int cpu;
 
-		if (!flush_rcache)
+		if (!flush_rcache) {
+			pr_info("%s %d: alloc_iova fail\n", __func__, __LINE__);
 			return 0;
+		}
 
 		/* Try replenishing IOVAs by flushing rcache. */
 		flush_rcache = false;
