@@ -16,6 +16,24 @@
       "message": "We need to unlock here as well.",
       "revId": "59baf262cd2fab4947347fc4af18bea15e00e719",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "290d5c5b_6e956c1d",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1518912
+      },
+      "writtenOn": "2023-02-16T01:38:40Z",
+      "side": 1,
+      "message": "added unlock.",
+      "parentUuid": "54621a58_1bd9e58e",
+      "revId": "59baf262cd2fab4947347fc4af18bea15e00e719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
