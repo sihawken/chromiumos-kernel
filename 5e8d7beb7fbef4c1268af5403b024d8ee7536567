@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cad83c68_8e5576f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2023-02-18T02:57:54Z",
+      "side": 1,
+      "message": "Fix is in the relation chain:\n\nUPSTREAM: drm/i915: Fix TV encoder clock computation\n(https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4266554)",
+      "revId": "5e8d7beb7fbef4c1268af5403b024d8ee7536567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
