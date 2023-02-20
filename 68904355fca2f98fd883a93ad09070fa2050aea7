@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c0e685_3edae283",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 161
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384774
+      },
+      "writtenOn": "2023-02-20T08:49:36Z",
+      "side": 1,
+      "message": "rebase to SCP TOT#24",
+      "revId": "68904355fca2f98fd883a93ad09070fa2050aea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
