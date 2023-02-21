@@ -6,7 +6,9 @@
  */
 
 #include "sc7280-herobrine.dtsi"
-#include "sc7280-herobrine-audio-rt5682.dtsi"
+//#include "sc7280-herobrine-audio-rt5682.dtsi"
+#include "sc7280-herobrine-audioreach-rt5682.dtsi"
+
 
 /*
  * ADDITIONS TO FIXED REGULATORS DEFINED IN PARENT DEVICE TREE FILES
