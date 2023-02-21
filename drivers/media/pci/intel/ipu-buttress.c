@@ -779,12 +779,15 @@ int ipu_buttress_unmap_fw_image(struct ipu_bus_device *sys,
 }
 EXPORT_SYMBOL_GPL(ipu_buttress_unmap_fw_image);
 
+#define IPU_FW_AUTH_RETRY		2
 int ipu_buttress_authenticate(struct ipu_device *isp)
 {
 	struct ipu_psys_pdata *psys_pdata;
 	struct ipu_buttress *b = &isp->buttress;
+	u32 retry = IPU_FW_AUTH_RETRY;
 	u32 data, mask, done, fail;
 	int rval;
+	int btldr_check;
 
 	if (!isp->secure_mode) {
 		dev_dbg(&isp->pdev->dev,
@@ -811,82 +814,83 @@ int ipu_buttress_authenticate(struct ipu_device *isp)
 	data = upper_32_bits(isp->pkg_dir_dma_addr);
 	writel(data, isp->base + BUTTRESS_REG_FW_SOURCE_BASE_HI);
 
-	/*
-	 * Write boot_load into IU2CSEDATA0
-	 * Write sizeof(boot_load) | 0x2 << CLIENT_ID to
-	 * IU2CSEDB.IU2CSECMD and set IU2CSEDB.IU2CSEBUSY as
-	 */
-	dev_info(&isp->pdev->dev, "Sending BOOT_LOAD to CSE\n");
-	rval = ipu_buttress_ipc_send(isp, IPU_BUTTRESS_IPC_CSE,
-				     BUTTRESS_IU2CSEDATA0_IPC_BOOT_LOAD,
-				     1, 1,
-				     BUTTRESS_CSE2IUDATA0_IPC_BOOT_LOAD_DONE);
-	if (rval) {
-		dev_err(&isp->pdev->dev, "CSE boot_load failed\n");
-		goto iunit_power_off;
-	}
+	while (retry--) {
+		/*
+		 * Write boot_load into IU2CSEDATA0
+		 * Write sizeof(boot_load) | 0x2 << CLIENT_ID to
+		 * IU2CSEDB.IU2CSECMD and set IU2CSEDB.IU2CSEBUSY as
+		 */
+		dev_info(&isp->pdev->dev, "Sending BOOT_LOAD to CSE\n");
+		rval = ipu_buttress_ipc_send(isp, IPU_BUTTRESS_IPC_CSE,
+					     BUTTRESS_IU2CSEDATA0_IPC_BOOT_LOAD,
+					     1, 1,
+					     BUTTRESS_CSE2IUDATA0_IPC_BOOT_LOAD_DONE);
+		if (rval) {
+			dev_err(&isp->pdev->dev, "CSE boot_load failed\n");
+			goto iunit_power_off;
+		}
 
-	mask = BUTTRESS_SECURITY_CTL_FW_SETUP_MASK;
-	done = BUTTRESS_SECURITY_CTL_FW_SETUP_DONE;
-	fail = BUTTRESS_SECURITY_CTL_AUTH_FAILED;
-	rval = readl_poll_timeout(isp->base + BUTTRESS_REG_SECURITY_CTL, data,
-				  ((data & mask) == done ||
-				   (data & mask) == fail), 500,
-				  BUTTRESS_CSE_BOOTLOAD_TIMEOUT);
-	if (rval) {
-		dev_err(&isp->pdev->dev, "CSE boot_load timeout\n");
-		goto iunit_power_off;
-	}
+		mask = BUTTRESS_SECURITY_CTL_FW_SETUP_MASK;
+		done = BUTTRESS_SECURITY_CTL_FW_SETUP_DONE;
+		fail = BUTTRESS_SECURITY_CTL_AUTH_FAILED;
+		rval = readl_poll_timeout(isp->base + BUTTRESS_REG_SECURITY_CTL, data,
+					  ((data & mask) == done ||
+					   (data & mask) == fail), 500,
+					  BUTTRESS_CSE_BOOTLOAD_TIMEOUT);
+		if (rval) {
+			dev_err(&isp->pdev->dev, "CSE boot_load timeout\n");
+			goto iunit_power_off;
+		}
 
-	data = readl(isp->base + BUTTRESS_REG_SECURITY_CTL) & mask;
-	if (data == fail) {
-		dev_err(&isp->pdev->dev, "CSE auth failed\n");
-		rval = -EINVAL;
-		goto iunit_power_off;
-	}
+		data = readl(isp->base + BUTTRESS_REG_SECURITY_CTL) & mask;
+		if (data == fail) {
+			dev_err(&isp->pdev->dev, "CSE auth failed\n");
+			rval = -EINVAL;
+			goto iunit_power_off;
+		}
 
-	rval = readl_poll_timeout(psys_pdata->base + BOOTLOADER_STATUS_OFFSET,
-				  data, data == BOOTLOADER_MAGIC_KEY, 500,
-				  BUTTRESS_CSE_BOOTLOAD_TIMEOUT);
-	if (rval) {
-		dev_err(&isp->pdev->dev, "Expect magic number timeout 0x%x\n",
-			data);
-		goto iunit_power_off;
-	}
+		btldr_check = readl_poll_timeout(psys_pdata->base + BOOTLOADER_STATUS_OFFSET,
+						 data, data == BOOTLOADER_MAGIC_KEY, 500,
+						 BUTTRESS_CSE_BOOTLOAD_TIMEOUT);
+		if (btldr_check)
+			dev_err(&isp->pdev->dev, "Expect magic number timeout 0x%x\n",
+				data);
 
-	/*
-	 * Write authenticate_run into IU2CSEDATA0
-	 * Write sizeof(boot_load) | 0x2 << CLIENT_ID to
-	 * IU2CSEDB.IU2CSECMD and set IU2CSEDB.IU2CSEBUSY as
-	 */
-	dev_info(&isp->pdev->dev, "Sending AUTHENTICATE_RUN to CSE\n");
-	rval = ipu_buttress_ipc_send(isp, IPU_BUTTRESS_IPC_CSE,
-				     BUTTRESS_IU2CSEDATA0_IPC_AUTH_RUN,
-				     1, 1,
-				     BUTTRESS_CSE2IUDATA0_IPC_AUTH_RUN_DONE);
-	if (rval) {
-		dev_err(&isp->pdev->dev, "CSE authenticate_run failed\n");
-		goto iunit_power_off;
-	}
+		/*
+		 * Write authenticate_run into IU2CSEDATA0
+		 * Write sizeof(boot_load) | 0x2 << CLIENT_ID to
+		 * IU2CSEDB.IU2CSECMD and set IU2CSEDB.IU2CSEBUSY as
+		 */
+		dev_info(&isp->pdev->dev, "Sending AUTHENTICATE_RUN to CSE\n");
+		rval = ipu_buttress_ipc_send(isp, IPU_BUTTRESS_IPC_CSE,
+					     BUTTRESS_IU2CSEDATA0_IPC_AUTH_RUN,
+					     1, 1,
+					     BUTTRESS_CSE2IUDATA0_IPC_AUTH_RUN_DONE);
+		if (rval)
+			dev_err(&isp->pdev->dev, "CSE authenticate_run failed\n");
 
-	done = BUTTRESS_SECURITY_CTL_AUTH_DONE;
-	rval = readl_poll_timeout(isp->base + BUTTRESS_REG_SECURITY_CTL, data,
-				  ((data & mask) == done ||
-				   (data & mask) == fail), 500,
-				  BUTTRESS_CSE_AUTHENTICATE_TIMEOUT);
-	if (rval) {
-		dev_err(&isp->pdev->dev, "CSE authenticate timeout\n");
-		goto iunit_power_off;
-	}
+		done = BUTTRESS_SECURITY_CTL_AUTH_DONE;
+		rval = readl_poll_timeout(isp->base + BUTTRESS_REG_SECURITY_CTL, data,
+					  ((data & mask) == done ||
+					   (data & mask) == fail), 500,
+					  BUTTRESS_CSE_AUTHENTICATE_TIMEOUT);
+		if (rval) {
+			dev_err(&isp->pdev->dev, "CSE authenticate timeout\n");
+			goto iunit_power_off;
+		}
 
-	data = readl(isp->base + BUTTRESS_REG_SECURITY_CTL) & mask;
-	if (data == fail) {
-		dev_err(&isp->pdev->dev, "CSE boot_load failed\n");
-		rval = -EINVAL;
-		goto iunit_power_off;
-	}
+		data = readl(isp->base + BUTTRESS_REG_SECURITY_CTL) & mask;
+		if (data == fail) {
+			dev_err(&isp->pdev->dev, "CSE boot_load failed\n");
+			rval = -EINVAL;
+			goto iunit_power_off;
+		}
 
-	dev_info(&isp->pdev->dev, "CSE authenticate_run done\n");
+		if (btldr_check)
+			continue;
+
+		dev_info(&isp->pdev->dev, "CSE authenticate_run done\n");
+	}
 
 iunit_power_off:
 	mutex_unlock(&b->auth_mutex);
