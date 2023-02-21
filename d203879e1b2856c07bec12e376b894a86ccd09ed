@@ -69,6 +69,24 @@
       "parentUuid": "3f006122_c059b7fc",
       "revId": "d203879e1b2856c07bec12e376b894a86ccd09ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c1c43e5_d1c7ec10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1383478
+      },
+      "writtenOn": "2023-02-21T15:17:32Z",
+      "side": 1,
+      "message": "Comments are addressed as repos are different uploaded separate gerrits:\nhttps://chromium-review.googlesource.com/c/chromiumos/overlays/chromiumos-overlay/+/4259391\n\nhttps://chromium-review.googlesource.com/c/chromiumos/overlays/board-overlays/+/4258673\n\nwill do abandon this change.",
+      "parentUuid": "05cb4de0_82519102",
+      "revId": "d203879e1b2856c07bec12e376b894a86ccd09ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
