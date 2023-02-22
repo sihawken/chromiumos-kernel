@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab70ec27_68718986",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547002
+      },
+      "writtenOn": "2023-02-22T17:44:10Z",
+      "side": 1,
+      "message": "Force submitting the CL per: https://buganizer.corp.google.com/issues/269309840#comment18",
+      "revId": "789697dcc877b40b52fedf1c76fe1d3612ae4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
