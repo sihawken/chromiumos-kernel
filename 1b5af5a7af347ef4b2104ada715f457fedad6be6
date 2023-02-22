@@ -16,6 +16,23 @@
       "message": "I plan to abandon my set of ~5 CL\u0027s on 5.15, because R102 did not ship with any. I guess it won\u0027t hurt though, so up to you.",
       "revId": "1b5af5a7af347ef4b2104ada715f457fedad6be6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e66416e6_76d6541c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2023-02-22T02:06:26Z",
+      "side": 1,
+      "message": "Keep code base sync in M102 although there is no board in M102 uses kernel 5.15.",
+      "revId": "1b5af5a7af347ef4b2104ada715f457fedad6be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
