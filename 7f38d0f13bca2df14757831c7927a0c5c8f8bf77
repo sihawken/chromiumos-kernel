@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e04e5af_484988b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185844
+      },
+      "writtenOn": "2023-02-23T09:57:02Z",
+      "side": 1,
+      "message": "HI Ricky, Zhuohao:\n\nWe need to enable CEC function at factory branch for prepare HDMI CEC test item.\nPlease help review. Thanks.",
+      "revId": "7f38d0f13bca2df14757831c7927a0c5c8f8bf77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
