@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f6ebf8f_d632bb13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-02-23T04:57:34Z",
+      "side": 1,
+      "message": "Please also cherry-pick the fix patch mentioned by the bot.",
+      "revId": "be2bd4b18c102460b3eda6f0748ebe478afd25e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
