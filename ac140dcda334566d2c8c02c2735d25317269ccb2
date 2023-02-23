@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a2b10bb_bab42828",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-02-23T05:58:44Z",
+      "side": 1,
+      "message": "For all files keep using CrOS version as its the latest.",
+      "revId": "ac140dcda334566d2c8c02c2735d25317269ccb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
