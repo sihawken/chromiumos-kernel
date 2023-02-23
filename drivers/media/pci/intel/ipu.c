@@ -113,6 +113,15 @@ int ipu_fw_authenticate(void *data, u64 val)
 		return ret;
 	}
 
+	ret = ipu_buttress_ipc_reset(isp, &isp->buttress.cse);
+	if (ret) {
+		dev_warn(&isp->pdev->dev,
+			 "IPC reset protocol failed, retrying\n");
+		return ret;
+	}
+
+	dev_info(&isp->pdev->dev, "IPC reset done\n");
+
 	ret = pm_runtime_get_sync(&isp->psys->dev);
 	if (ret < 0) {
 		dev_err(&isp->pdev->dev, "Runtime PM failed (%d)\n", ret);
@@ -229,6 +238,78 @@ static int cpd_fw_reload(void *data, u64 val)
 		rval = isp->cpd_fw_reload(isp);
 
 	return rval;
+}
+
+static int cpd_firmware_reload(struct ipu_device *isp)
+{
+	int ret;
+
+	if (!isp->secure_mode) {
+		dev_warn(&isp->pdev->dev,
+			 "CPD firmware reload was only supported for secure mode.\n");
+		return -EINVAL;
+	}
+
+	if (isp->cpd_fw) {
+		ipu_cpd_free_pkg_dir(isp->psys, isp->pkg_dir,
+				     isp->pkg_dir_dma_addr,
+				     isp->pkg_dir_size);
+
+		ipu_buttress_unmap_fw_image(isp->psys, &isp->fw_sgt);
+		release_firmware(isp->cpd_fw);
+		isp->cpd_fw = NULL;
+		dev_info(&isp->pdev->dev, "Old firmware removed\n");
+	}
+
+	ret = request_cpd_fw(&isp->cpd_fw, isp->cpd_fw_name,
+			     &isp->pdev->dev);
+	if (ret) {
+		dev_err(&isp->pdev->dev, "Requesting firmware(%s) failed\n",
+			isp->cpd_fw_name);
+		return ret;
+	}
+
+	ret = ipu_cpd_validate_cpd_file(isp, isp->cpd_fw->data,
+					isp->cpd_fw->size);
+	if (ret) {
+		dev_err(&isp->pdev->dev, "Failed to validate cpd file\n");
+		goto out_release_firmware;
+	}
+
+	ret = ipu_buttress_map_fw_image(isp->psys, isp->cpd_fw, &isp->fw_sgt);
+	if (ret)
+		goto out_release_firmware;
+
+	isp->pkg_dir = ipu_cpd_create_pkg_dir(isp->psys,
+					      isp->cpd_fw->data,
+					      sg_dma_address(isp->fw_sgt.sgl),
+					      &isp->pkg_dir_dma_addr,
+					      &isp->pkg_dir_size);
+
+	if (!isp->pkg_dir) {
+		ret = -EINVAL;
+		goto out_unmap_fw_image;
+	}
+
+	if (!isp->secure_mode)
+		return 0;
+
+	ret = ipu_fw_authenticate(isp, 1);
+	if (ret)
+		goto out_free_pkg_dir;
+
+	return 0;
+
+out_free_pkg_dir:
+	ipu_cpd_free_pkg_dir(isp->psys, isp->pkg_dir,
+			     isp->pkg_dir_dma_addr, isp->pkg_dir_size);
+out_unmap_fw_image:
+	ipu_buttress_unmap_fw_image(isp->psys, &isp->fw_sgt);
+out_release_firmware:
+	release_firmware(isp->cpd_fw);
+	isp->cpd_fw = NULL;
+
+	return ret;
 }
 
 DEFINE_SIMPLE_ATTRIBUTE(cpd_fw_fops, NULL, cpd_fw_reload, "%llu\n");
@@ -366,6 +447,7 @@ static int ipu_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	struct ipu_buttress_ctrl *isys_ctrl = NULL, *psys_ctrl = NULL;
 	unsigned int dma_mask = IPU_DMA_MASK;
 	struct fwnode_handle *fwnode = dev_fwnode(&pdev->dev);
+	u32 loop;
 	u32 is_es;
 	int rval;
 	u32 val;
@@ -565,12 +647,43 @@ static int ipu_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	}
 
 	rval = ipu_buttress_authenticate(isp);
-	if (rval) {
-		dev_err(&isp->pdev->dev, "FW authentication failed(%d)\n",
-			rval);
-		goto out_ipu_bus_del_devices;
-	}
+	if (rval)
+		dev_warn(&isp->pdev->dev, "1st FW authentication failed(%d)\n",
+			 rval);
 
+	loop = 5;
+#if 1
+	pm_runtime_put(&isp->psys->dev);
+	cpd_firmware_reload(isp);
+#else
+
+	/* big loop may break the probe() callback */
+	while (loop--) {
+		rval = ipu_buttress_reset_authentication(isp);
+		if (rval) {
+			dev_err(&isp->pdev->dev,
+				"Failed to reset authentication!\n");
+			goto out_ipu_bus_del_devices;
+		}
+
+		ret = pm_runtime_get_sync(&isp->psys->dev);
+		if (ret < 0) {
+			dev_err(&isp->pdev->dev, "runtime pm get failed (%d)\n",
+				ret);
+			return ret;
+		}
+
+		rval = ipu_buttress_ipc_reset(isp, &isp->buttress.cse);
+		if (rval) {
+			dev_err(&isp->pdev->dev, "IPC reset failed!\n");
+			goto out_ipu_bus_del_devices;
+		}
+
+		rval = ipu_buttress_authenticate(isp);
+
+		pm_runtime_put(&isp->psys->dev);
+	}
+#endif
 	ipu_mmu_hw_cleanup(isp->psys->mmu);
 	pm_runtime_put(&isp->psys->dev);
 
