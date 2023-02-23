@@ -16,6 +16,23 @@
       "message": "For all files keep using CrOS version as its the latest.",
       "revId": "ac140dcda334566d2c8c02c2735d25317269ccb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5a16189_c3236d34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-02-23T06:11:36Z",
+      "side": 1,
+      "message": "Can we reuse cl/4225390?",
+      "revId": "ac140dcda334566d2c8c02c2735d25317269ccb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
