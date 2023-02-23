@@ -366,6 +366,7 @@ static int ipu_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	struct ipu_buttress_ctrl *isys_ctrl = NULL, *psys_ctrl = NULL;
 	unsigned int dma_mask = IPU_DMA_MASK;
 	struct fwnode_handle *fwnode = dev_fwnode(&pdev->dev);
+	u32 loop = 5;
 	u32 is_es;
 	int rval;
 	u32 val;
@@ -565,10 +566,36 @@ static int ipu_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	}
 
 	rval = ipu_buttress_authenticate(isp);
-	if (rval) {
-		dev_err(&isp->pdev->dev, "FW authentication failed(%d)\n",
-			rval);
-		goto out_ipu_bus_del_devices;
+	if (rval)
+		dev_warn(&isp->pdev->dev, "1st FW authentication failed(%d)\n",
+			 rval);
+
+	pm_runtime_put(&isp->psys->dev);
+
+	/* big loop may break the probe() callback */
+	while (loop--) {
+		rval = ipu_buttress_reset_authentication(isp);
+		if (rval) {
+			dev_err(&isp->pdev->dev,
+				"Failed to reset authentication!\n");
+			goto out_ipu_bus_del_devices;
+		}
+
+		ret = pm_runtime_get_sync(&isp->psys->dev);
+		if (ret < 0) {
+			dev_err(&isp->pdev->dev, "Runtime PM failed (%d)\n", ret);
+			return ret;
+		}
+
+		rval = ipu_buttress_ipc_reset(isp, &isp->buttress.cse);
+		if (rval) {
+			dev_err(&isp->pdev->dev, "IPC reset failed!\n");
+			goto out_ipu_bus_del_devices;
+		}
+
+		rval = ipu_buttress_authenticate(isp);
+
+		pm_runtime_put(&isp->psys->dev);
 	}
 
 	ipu_mmu_hw_cleanup(isp->psys->mmu);
