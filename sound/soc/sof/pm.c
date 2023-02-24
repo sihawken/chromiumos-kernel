@@ -370,3 +370,31 @@ void snd_sof_complete(struct device *dev)
 	sdev->system_suspend_target = SOF_SUSPEND_NONE;
 }
 EXPORT_SYMBOL(snd_sof_complete);
+
+int snd_sof_send_pm_clk_req_ipc(struct snd_sof_dev *sdev, int clk_id, bool enable)
+{
+	struct sof_ipc_pm_clk_req clk_req;
+	struct sof_ipc_reply reply;
+	int ret;
+
+	memset(&clk_req, 0, sizeof(clk_req));
+
+	/* set IPC DAI clock control */
+	clk_req.hdr.size = sizeof(clk_req);
+	clk_req.hdr.cmd = SOF_IPC_GLB_DAI_MSG | SOF_IPC_PM_CLK_REQ;
+
+	clk_req.clk_id = clk_id;
+	clk_req.clk_en = enable ? 1 : 0;
+
+	/* send IPC to the DSP */
+	ret = sof_ipc_tx_message(sdev->ipc, clk_req.hdr.cmd, &clk_req,
+				 clk_req.hdr.size, &reply, sizeof(reply));
+	if (ret < 0) {
+		dev_err(sdev->dev, "failed to control DAI clock %d\n",
+			clk_req.clk_id);
+		return ret;
+	}
+
+	return 0;
+}
+EXPORT_SYMBOL(snd_sof_send_pm_clk_req_ipc);
