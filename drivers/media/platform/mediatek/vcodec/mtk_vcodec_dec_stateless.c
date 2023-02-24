@@ -335,11 +335,80 @@ static int mtk_vdec_flush_decoder(struct mtk_vcodec_ctx *ctx)
 	return vdec_if_decode(ctx, NULL, NULL, &res_chg);
 }
 
+static int mtk_dma_contig_get_secure_handle(struct device *dev, int fd)
+{
+	int secure_handle = 0;
+	struct dma_buf *buf;
+	struct dma_buf_attachment *dba;
+	struct sg_table *sgt;
+
+	buf = dma_buf_get(fd);
+	if (IS_ERR(buf)) {
+		mtk_v4l2_err("dma_buf_get fail: %s %d => fd:%d",
+			__FUNCTION__, __LINE__, fd);
+		return 0;
+	}
+
+	dba = dma_buf_attach(buf, dev);
+	if (IS_ERR(dba)) {
+		mtk_v4l2_err("dma_buf_attach fail: %s %d => fd:%d",
+			__FUNCTION__, __LINE__, fd);
+		goto err_attach;
+	}
+
+	sgt = dma_buf_map_attachment(dba, DMA_BIDIRECTIONAL);
+	if (IS_ERR(sgt)) {
+		mtk_v4l2_err("dma_buf_map_attachment fail: %s %d => fd:%d",
+			__FUNCTION__, __LINE__, fd);
+		goto err_map;
+	}
+	secure_handle = sg_dma_address(sgt->sgl);
+
+	dma_buf_unmap_attachment(dba, sgt, DMA_BIDIRECTIONAL);
+	dma_buf_detach(buf, dba);
+	dma_buf_put(buf);
+
+	return secure_handle;
+err_map:
+	dma_buf_detach(buf, dba);
+err_attach:
+	dma_buf_put(buf);
+
+	return 0;
+}
+
+static int mtk_vdec_s_ctrl(struct v4l2_ctrl *ctrl)
+{
+	struct mtk_vcodec_ctx *ctx = ctrl_to_ctx(ctrl);
+	int ret = 0, sec_fd;
+
+	switch (ctrl->id) {
+	case V4L2_CID_MPEG_MTK_GET_SECURE_HANDLE:
+		sec_fd = ctrl->val;
+		ctrl->val = mtk_dma_contig_get_secure_handle(&ctx->dev->plat_dev->dev, ctrl->val);
+
+		mtk_v4l2_err("get secure handle: %s %d => fd:%d 0x%x",
+			__FUNCTION__, __LINE__, sec_fd, ctrl->val);
+		break;
+	default:
+		mtk_v4l2_err("unsupport CID value: 0x%x", ctrl->id);
+		ret = -EINVAL;
+	}
+
+	return ret;
+}
+
+static const struct v4l2_ctrl_ops mtk_vcodec_dec_ctrl_ops = {
+	.s_ctrl = mtk_vdec_s_ctrl,
+};
+
+
 static int mtk_vcodec_dec_ctrls_setup(struct mtk_vcodec_ctx *ctx)
 {
 	unsigned int i;
+	struct v4l2_ctrl *ctrl;
 
-	v4l2_ctrl_handler_init(&ctx->ctrl_hdl, NUM_CTRLS);
+	v4l2_ctrl_handler_init(&ctx->ctrl_hdl, NUM_CTRLS + 1);
 	if (ctx->ctrl_hdl.error) {
 		mtk_v4l2_err("v4l2_ctrl_handler_init failed\n");
 		return ctx->ctrl_hdl.error;
@@ -354,6 +423,11 @@ static int mtk_vcodec_dec_ctrls_setup(struct mtk_vcodec_ctx *ctx)
 			return ctx->ctrl_hdl.error;
 		}
 	}
+
+	ctrl = v4l2_ctrl_new_std(&ctx->ctrl_hdl,
+		&mtk_vcodec_dec_ctrl_ops,
+		V4L2_CID_MPEG_MTK_GET_SECURE_HANDLE,
+		0, 65535, 1 , 0);
 
 	v4l2_ctrl_handler_setup(&ctx->ctrl_hdl);
 
