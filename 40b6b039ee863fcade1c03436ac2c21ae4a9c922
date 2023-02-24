@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd6e5921_22e6f840",
+        "filename": "drivers/media/platform/camx/cam_core/cam_context_utils.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-02-24T12:04:00Z",
+      "side": 1,
+      "message": "Dont you want to return an error if put_cpu_buf fails?.\n\nMaybe it it cleaner to add a offset parameter to  cam_mem_get_cpu_buf() and do the check there.\n\nThat will simplify the code and you will be sure that you are not missing any location.",
+      "revId": "40b6b039ee863fcade1c03436ac2c21ae4a9c922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
