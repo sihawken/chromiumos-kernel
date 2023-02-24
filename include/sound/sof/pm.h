@@ -53,4 +53,11 @@ struct sof_ipc_pm_gate {
 	uint32_t reserved[5];
 } __packed;
 
+/* general purpose clock control - SOF_IPC_PM_CLK_REQ */
+struct sof_ipc_pm_clk_req {
+	struct sof_ipc_cmd_hdr hdr;
+	uint32_t clk_id;	/**< clock id to operate */
+	uint32_t clk_en;	/**< zero to disable the clock */
+} __packed;
+
 #endif
