@@ -160,6 +160,10 @@ struct xhci_hcd_mtk {
 	struct regmap *uwk;
 	u32 uwk_reg_base;
 	u32 uwk_vers;
+	int test_mode;
+	void __iomem *ip_base;
+	void __iomem *ippc_base;
+	void __iomem *phy_base;
 };
 
 static inline struct xhci_hcd_mtk *hcd_to_mtk(struct usb_hcd *hcd)
