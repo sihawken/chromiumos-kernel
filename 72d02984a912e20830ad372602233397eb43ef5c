@@ -16,6 +16,24 @@
       "message": "- The two dts patches we care about from the series, though they are really just noops for us.\n- Do we want \u003chttps://lore.kernel.org/all/20221124184333.133911-15-krzysztof.kozlowski@linaro.org/\u003e, too?",
       "revId": "72d02984a912e20830ad372602233397eb43ef5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4562aef_d72ad39e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-02-27T21:01:14Z",
+      "side": 1,
+      "message": "\u003e Do we want \u003chttps://lore.kernel.org/all/20221124184333.133911-15-krzysztof.kozlowski@linaro.org/\u003e\n\nI started with picking -pas patches, but it results in a bit of a churn from previous changes for something we don\u0027t really care about. I still have a tree with probably most of the picks around, if you prefer I can re-animate it.",
+      "parentUuid": "bda21dbc_4a58aaa1",
+      "revId": "72d02984a912e20830ad372602233397eb43ef5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
