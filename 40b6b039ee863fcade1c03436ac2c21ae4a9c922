@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c17e083d_4d2ca61a",
+        "filename": "drivers/media/platform/camx/cam_core/cam_context_utils.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-02-27T03:29:08Z",
+      "side": 1,
+      "message": "Is `rc` always guaranteed to be non-zero here? IOW, when we hit this branch because of `!cpu_addr` or `!buf_len` conditions is `rc` always set to some error value?",
+      "range": {
+        "startLine": 1070,
+        "startChar": 0,
+        "endLine": 1074,
+        "endChar": 12
+      },
+      "revId": "40b6b039ee863fcade1c03436ac2c21ae4a9c922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fd5473d_c691fb3e",
+        "filename": "drivers/media/platform/camx/cam_core/cam_context_utils.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-02-27T03:29:08Z",
+      "side": 1,
+      "message": "Should this set `rc` to error value?",
+      "range": {
+        "startLine": 1086,
+        "startChar": 0,
+        "endLine": 1089,
+        "endChar": 11
+      },
+      "revId": "40b6b039ee863fcade1c03436ac2c21ae4a9c922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd6e5921_22e6f840",
         "filename": "drivers/media/platform/camx/cam_core/cam_context_utils.c",
         "patchSetId": 3
@@ -14,6 +60,29 @@
       "writtenOn": "2023-02-24T12:04:00Z",
       "side": 1,
       "message": "Dont you want to return an error if put_cpu_buf fails?.\n\nMaybe it it cleaner to add a offset parameter to  cam_mem_get_cpu_buf() and do the check there.\n\nThat will simplify the code and you will be sure that you are not missing any location.",
+      "revId": "40b6b039ee863fcade1c03436ac2c21ae4a9c922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5d01646_2bb3468c",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/cam_jpeg_hw_mgr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-02-27T03:29:08Z",
+      "side": 1,
+      "message": "This will double unlock the mutex?",
+      "range": {
+        "startLine": 1119,
+        "startChar": 0,
+        "endLine": 1119,
+        "endChar": 38
+      },
       "revId": "40b6b039ee863fcade1c03436ac2c21ae4a9c922",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
