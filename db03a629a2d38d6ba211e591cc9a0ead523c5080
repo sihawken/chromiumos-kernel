@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f3c8bc_99af8513",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-02-27T20:47:04Z",
+      "side": 1,
+      "message": "- We have the 6 non-dts patches from this 7 patch series, the first is picked early.\n- Seems fine to make future picks cleaner, even if we don\u0027t need them directly.",
+      "revId": "db03a629a2d38d6ba211e591cc9a0ead523c5080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
