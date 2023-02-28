@@ -14,9 +14,14 @@
 #include <linux/string.h>
 #include <linux/types.h>
 #include <linux/slab.h>
-
+#include <linux/timer.h>
+#include <linux/completion.h>
+#include <linux/module.h>
+#include <linux/iopoll.h>
+#include <linux/moduleparam.h>
 #include "cam_common_util.h"
 #include "cam_debug_util.h"
+#include "cam_hw.h"
 
 int cam_common_util_get_string_index(const char **strings,
 	uint32_t num_strings, char *matching_string, uint32_t *index)
@@ -62,3 +67,30 @@ ktime_t cam_common_util_get_curr_timestamp(void)
 	return ktime_get_boottime();
 }
 
+int cam_common_mem_kdup(void **to, void *from, size_t n)
+{
+	if (n >= PAGE_SIZE)
+		*to = vzalloc(n);
+	else {
+		*to = kzalloc(n, GFP_KERNEL);
+		if (!*to)
+			*to = vzalloc(n);
+	}
+
+	if (!*to) {
+		CAM_ERR(CAM_UTIL, "Failed to allocate cmd header memory");
+		return -ENOMEM;
+	}
+
+	CAM_DBG(CAM_UTIL, "Allocate and copy cmd header with size: %d", n);
+	memcpy(*to, from, n);
+
+	return 0;
+}
+EXPORT_SYMBOL(cam_common_mem_kdup);
+
+void cam_common_mem_free(void *memory)
+{
+	kvfree(memory);
+}
+EXPORT_SYMBOL(cam_common_mem_free);

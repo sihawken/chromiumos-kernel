@@ -26,6 +26,7 @@
 #include "cam_sync_api.h"
 #include "cam_trace.h"
 #include "cam_debug_util.h"
+#include "cam_common_util.h"
 
 static uint cam_debug_ctx_req_list;
 module_param(cam_debug_ctx_req_list, uint, 0644);
@@ -166,7 +167,7 @@ static int cam_context_apply_req_to_hw(struct cam_ctx_request *req,
 		list_del_init(&req->list);
 		list_add_tail(&req->list, &ctx->free_req_list);
 		spin_unlock(&ctx->lock);
-
+		cam_common_mem_free(req->pf_data.packet);
 		if (cam_debug_ctx_req_list & ctx->dev_id)
 			CAM_INFO(CAM_CTXT,
 				"[%s][%d] : Moving req[%llu] from active_list to free_list",
@@ -227,7 +228,7 @@ static void cam_context_sync_callback(int32_t sync_obj, int status, void *data)
 			list_del_init(&req->list);
 			list_add_tail(&req->list, &ctx->free_req_list);
 			spin_unlock(&ctx->lock);
-
+			cam_common_mem_free(req->pf_data.packet);
 			if (cam_debug_ctx_req_list & ctx->dev_id)
 				CAM_INFO(CAM_CTXT,
 					"[%s][%d] : Moving req[%llu] from pending_list to free_list",
@@ -276,6 +277,7 @@ int32_t cam_context_config_dev_to_hw(
 	struct cam_hw_stream_setttings cfg;
 	uintptr_t packet_addr;
 	struct cam_packet *packet;
+	struct cam_packet *packet_local = NULL;
 
 	if (!ctx || !cmd) {
 		CAM_ERR(CAM_CTXT, "Invalid input params %pK %pK", ctx, cmd);
@@ -313,9 +315,14 @@ int32_t cam_context_config_dev_to_hw(
 	}
 	packet = (struct cam_packet *) ((uint8_t *)packet_addr +
 		(uint32_t)cmd->offset);
-
+	rc = cam_common_mem_kdup((void **)&packet_local,
+		packet, packet->header.size);
+	if (rc) {
+		CAM_ERR(CAM_CTXT, "Alloc and copy fail");
+		return rc;
+	}
 	memset(&cfg, 0, sizeof(cfg));
-	cfg.packet = packet;
+	cfg.packet = packet_local;
 	cfg.ctxt_to_hw_map = ctx->ctxt_to_hw_map;
 	cfg.priv = NULL;
 
@@ -328,7 +335,7 @@ int32_t cam_context_config_dev_to_hw(
 			ctx->dev_name, ctx->ctx_id);
 		rc = -EFAULT;
 	}
-
+	cam_common_mem_free(packet_local);
 	return rc;
 }
 
@@ -340,6 +347,7 @@ int32_t cam_context_prepare_dev_to_hw(struct cam_context *ctx,
 	struct cam_hw_prepare_update_args cfg;
 	uintptr_t packet_addr;
 	struct cam_packet *packet;
+	struct cam_packet *packet_local = NULL;
 	size_t len = 0;
 	size_t remain_len = 0;
 	int32_t i = 0, j = 0;
@@ -394,25 +402,31 @@ int32_t cam_context_prepare_dev_to_hw(struct cam_context *ctx,
 		rc = -EINVAL;
 		goto free_cpu_buf;
 	}
-
+	memset(&req->pf_data, 0, sizeof(struct cam_hw_mgr_dump_pf_data));
 	remain_len -= (size_t)cmd->offset;
 	packet = (struct cam_packet *) ((uint8_t *)packet_addr +
 		(uint32_t)cmd->offset);
+	rc = cam_common_mem_kdup((void **)&packet_local,
+		packet, packet->header.size);
+	if (rc) {
+		CAM_ERR(CAM_CTXT, "Alloc and copy fail");
+		goto free_req;
+	}
 
-	if (packet->header.request_id <= ctx->last_flush_req) {
+	if (packet_local->header.request_id <= ctx->last_flush_req) {
 		CAM_ERR(CAM_CORE,
 			"request %lld has been flushed, reject packet",
-			packet->header.request_id);
+			packet_local->header.request_id);
 		rc = -EINVAL;
 		goto free_cpu_buf;
 	}
 
-	if (packet->header.request_id > ctx->last_flush_req)
+	if (packet_local->header.request_id > ctx->last_flush_req)
 		ctx->last_flush_req = 0;
 
 	/* preprocess the configuration */
 	memset(&cfg, 0, sizeof(cfg));
-	cfg.packet = packet;
+	cfg.packet = packet_local;
 	cfg.remain_len = remain_len;
 	cfg.ctxt_to_hw_map = ctx->ctxt_to_hw_map;
 	cfg.max_hw_update_entries = CAM_CTX_CFG_MAX;
@@ -437,7 +451,7 @@ int32_t cam_context_prepare_dev_to_hw(struct cam_context *ctx,
 	req->num_out_map_entries = cfg.num_out_map_entries;
 	req->num_in_map_entries = cfg.num_in_map_entries;
 	atomic_set(&req->num_in_acked, 0);
-	req->request_id = packet->header.request_id;
+	req->request_id = packet_local->header.request_id;
 	req->status = 1;
 	req->req_priv = cfg.priv;
 
@@ -522,7 +536,7 @@ free_req:
 	list_add_tail(&req->list, &ctx->free_req_list);
 	req->ctx = NULL;
 	spin_unlock(&ctx->lock);
-
+	cam_common_mem_free(packet_local);
 	return rc;
 }
 
@@ -699,6 +713,7 @@ int32_t cam_context_flush_ctx_to_hw(struct cam_context *ctx)
 			spin_lock(&ctx->lock);
 			list_add_tail(&req->list, &ctx->free_req_list);
 			spin_unlock(&ctx->lock);
+			cam_common_mem_free(req->pf_data.packet);
 		}
 
 		if (cam_debug_ctx_req_list & ctx->dev_id)
@@ -767,6 +782,7 @@ int32_t cam_context_flush_ctx_to_hw(struct cam_context *ctx)
 		spin_lock(&ctx->lock);
 		list_add_tail(&req->list, &ctx->free_req_list);
 		spin_unlock(&ctx->lock);
+		cam_common_mem_free(req->pf_data.packet);
 		req->ctx = NULL;
 
 		if (cam_debug_ctx_req_list & ctx->dev_id)

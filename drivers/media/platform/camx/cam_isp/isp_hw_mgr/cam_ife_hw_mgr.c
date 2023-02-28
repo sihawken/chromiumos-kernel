@@ -2001,8 +2001,7 @@ err:
 	return rc;
 }
 
-static void
-cam_ife_cam_cdm_callback(uint32_t handle, void *userdata,
+static void cam_ife_cam_cdm_callback(uint32_t handle, void *userdata,
 			 enum cam_cdm_cb_status status, uint64_t cookie)
 {
 	struct cam_ife_hw_mgr_ctx *ctx = NULL;
@@ -2547,7 +2546,6 @@ static int cam_ife_mgr_config_hw(void *hw_mgr_priv,
 		cdm_cmd->flag = true;
 		cdm_cmd->userdata = ctx;
 		cdm_cmd->cookie = cfg->request_id;
-
 		for (i = 0 ; i < cfg->num_hw_update_entries; i++) {
 			cmd = (cfg->hw_update_entries + i);
 			CAM_DBG(CAM_ISP, "reapply:%d cmd flags:%d",
@@ -4344,7 +4342,6 @@ static int cam_ife_mgr_prepare_hw_update(void *hw_mgr_priv,
 			goto end;
 		}
 
-
 		/* get command buffers */
 		if (ctx->base[i].split_id != CAM_ISP_HW_SPLIT_MAX) {
 			rc = cam_isp_add_command_buffers(prepare, &kmd_buf,
@@ -4358,7 +4355,6 @@ static int cam_ife_mgr_prepare_hw_update(void *hw_mgr_priv,
 				goto end;
 			}
 		}
-
 		/* get IO buffers */
 		rc = cam_isp_add_io_buffers(hw_mgr->mgr_common.img_iommu_hdl,
 			hw_mgr->mgr_common.img_iommu_hdl_secure,

@@ -18,6 +18,7 @@
 #include "cam_vfe_hw_intf.h"
 #include "cam_isp_packet_parser.h"
 #include "cam_debug_util.h"
+#include "cam_common_util.h"
 
 int cam_isp_add_change_base(
 	struct cam_hw_prepare_update_args      *prepare,
@@ -110,6 +111,7 @@ static int cam_isp_update_dual_config(
 	uint32_t                                    ports_plane_idx;
 	size_t                                      len = 0, remain_len = 0;
 	uint32_t                                   *cpu_addr;
+	uint32_t                                   *cpu_addr_local = NULL;
 	uint32_t                                    i, j;
 
 	CAM_DBG(CAM_UTIL, "cmd des size %d, length: %d",
@@ -128,12 +130,19 @@ static int cam_isp_update_dual_config(
 	}
 	remain_len = len - cmd_desc->offset;
 	cpu_addr += (cmd_desc->offset / 4);
-	dual_config = (struct cam_isp_dual_config *)cpu_addr;
+	rc = cam_common_mem_kdup((void **)&cpu_addr_local,
+		cpu_addr, cmd_desc->length);
+	if (rc) {
+		CAM_ERR(CAM_ISP, "Alloc and copy fail");
+		return rc;
+	}
+	dual_config = (struct cam_isp_dual_config *)cpu_addr_local;
 
 	if ((dual_config->num_ports *
 		sizeof(struct cam_isp_dual_stripe_config)) >
 		(remain_len - offsetof(struct cam_isp_dual_config, stripes))) {
 		CAM_ERR(CAM_UTIL, "not enough buffer for all the dual configs");
+		cam_common_mem_free(cpu_addr_local);
 		return -EINVAL;
 	}
 	for (i = 0; i < dual_config->num_ports; i++) {
@@ -186,7 +195,7 @@ put_buf:
 	if (cam_mem_put_cpu_buf(cmd_desc->mem_handle))
 		CAM_WARN(CAM_UTIL, "Failed to put buf: 0x%x",
 			cmd_desc->mem_handle);
-
+	cam_common_mem_free(cpu_addr_local);
 	return rc;
 }
 
@@ -964,4 +973,3 @@ int cam_isp_add_reg_update(
 
 	return rc;
 }
-

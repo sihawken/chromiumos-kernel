@@ -63,4 +63,27 @@ uint32_t cam_common_util_remove_duplicate_arr(int32_t *array,
  * @return:               void
  */
 ktime_t cam_common_util_get_curr_timestamp(void);
+
+/**
+ * @brief: Memory alloc and copy
+ *
+ * @to   : Address of destination address of memory
+ * @from : Source address of memory
+ * @n    : Length of memory
+ *
+ * @return Status of operation. Negative in case of error. Zero otherwise.
+ */
+
+int cam_common_mem_kdup(void **to, void *from, size_t n);
+
+/**
+ * @brief : Free the memory
+ *
+ * @memory: Address of memory
+ *
+ * @return Void.
+ */
+
+void cam_common_mem_free(void *memory);
+
 #endif /* _CAM_COMMON_UTIL_H_ */

@@ -17,6 +17,7 @@
 #include "cam_mem_mgr.h"
 #include "cam_packet_util.h"
 #include "cam_debug_util.h"
+#include "cam_common_util.h"
 
 int cam_packet_util_get_cmd_mem_addr(int handle, uint32_t **buf_addr,
 	size_t *len)
@@ -304,6 +305,8 @@ int cam_packet_util_process_generic_cmd_buffer(
 	size_t    buf_size;
 	size_t    remain_len = 0;
 	uint32_t *blob_ptr;
+	uint32_t *blob_ptr_local = NULL;
+	uint32_t *blob_ptr_local_head = NULL;
 	uint32_t  blob_type, blob_size, blob_block_size, len_read;
 
 	if (!cmd_buf || !blob_handler_cb) {
@@ -342,18 +345,24 @@ int cam_packet_util_process_generic_cmd_buffer(
 
 	blob_ptr = (uint32_t *)(((uint8_t *)cpu_addr) +
 		cmd_buf->offset);
-
+	rc = cam_common_mem_kdup((void **)&blob_ptr_local,
+		blob_ptr, cmd_buf->length);
+	if (rc) {
+		CAM_ERR(CAM_UTIL, "Alloc and copy fail");
+		return rc;
+	}
+	blob_ptr_local_head = blob_ptr_local;
 	CAM_DBG(CAM_UTIL,
 		"GenericCmdBuffer cpuaddr=%pK, blobptr=%pK, len=%d",
-		(void *)cpu_addr, (void *)blob_ptr, cmd_buf->length);
+		(void *)cpu_addr, (void *)blob_ptr_local, cmd_buf->length);
 
 	len_read = 0;
 	while (len_read < cmd_buf->length) {
 		blob_type =
-			((*blob_ptr) & CAM_GENERIC_BLOB_CMDBUFFER_TYPE_MASK) >>
+			((*blob_ptr_local) & CAM_GENERIC_BLOB_CMDBUFFER_TYPE_MASK) >>
 			CAM_GENERIC_BLOB_CMDBUFFER_TYPE_SHIFT;
 		blob_size =
-			((*blob_ptr) & CAM_GENERIC_BLOB_CMDBUFFER_SIZE_MASK) >>
+			((*blob_ptr_local) & CAM_GENERIC_BLOB_CMDBUFFER_SIZE_MASK) >>
 			CAM_GENERIC_BLOB_CMDBUFFER_SIZE_SHIFT;
 
 		blob_block_size = sizeof(uint32_t) +
@@ -376,21 +385,22 @@ int cam_packet_util_process_generic_cmd_buffer(
 		len_read += blob_block_size;
 
 		rc = blob_handler_cb(user_data, blob_type, blob_size,
-			(uint8_t *)(blob_ptr + 1));
+			(uint8_t *)(blob_ptr_local + 1));
 		if (rc) {
 			CAM_ERR(CAM_UTIL, "Error in handling blob type %d %d",
 				blob_type, blob_size);
 			goto rel_cmd_buf;
 		}
 
-		blob_ptr += (blob_block_size / sizeof(uint32_t));
+		blob_ptr_local += (blob_block_size / sizeof(uint32_t));
 	}
 
 rel_cmd_buf:
 	if (cam_mem_put_cpu_buf(cmd_buf->mem_handle))
 		CAM_WARN(CAM_UTIL, "unable to put dst buf address: 0x%x",
 			cmd_buf->mem_handle);
-
+	blob_ptr_local = NULL;
+	cam_common_mem_free(blob_ptr_local_head);
 	return rc;
 }
 
