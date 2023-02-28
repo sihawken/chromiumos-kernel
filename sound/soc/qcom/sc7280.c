@@ -79,6 +79,7 @@ static int sc7280_headset_init(struct snd_soc_pcm_runtime *rtd)
 	}
 	switch (cpu_dai->id) {
 	case MI2S_PRIMARY:
+	case PRIMARY_MI2S_RX:
 	case LPASS_CDC_DMA_RX0:
 	case LPASS_CDC_DMA_TX3:
 	case TX_CODEC_DMA_TX_3:
@@ -166,6 +167,7 @@ static int sc7280_init(struct snd_soc_pcm_runtime *rtd)
 
 	switch (cpu_dai->id) {
 	case MI2S_PRIMARY:
+	case PRIMARY_MI2S_RX:
 	case LPASS_CDC_DMA_TX3:
 	case TX_CODEC_DMA_TX_3:
 		return sc7280_headset_init(rtd);
@@ -301,6 +303,7 @@ static void sc7280_snd_shutdown(struct snd_pcm_substream *substream)
 
 	switch (cpu_dai->id) {
 	case MI2S_PRIMARY:
+	case PRIMARY_MI2S_RX:
 		if (--data->pri_mi2s_clk_count == 0) {
 			snd_soc_dai_set_sysclk(cpu_dai,
 					       LPASS_MCLK0,
@@ -328,6 +331,7 @@ static int sc7280_snd_startup(struct snd_pcm_substream *substream)
 
 	switch (cpu_dai->id) {
 	case MI2S_PRIMARY:
+	case PRIMARY_MI2S_RX:
 		ret = sc7280_rt5682_init(rtd);
 		break;
 	case SECONDARY_MI2S_RX:
