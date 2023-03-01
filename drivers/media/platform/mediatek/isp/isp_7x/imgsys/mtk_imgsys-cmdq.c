@@ -23,6 +23,8 @@
 #include "cmdq-sec-iwc-common.h"
 #endif
 
+
+
 #define WPE_BWLOG_HW_COMB (IMGSYS_ENG_WPE_TNR | IMGSYS_ENG_DIP)
 #define WPE_BWLOG_HW_COMB_ninA (IMGSYS_ENG_WPE_EIS | IMGSYS_ENG_PQDIP_A)
 #define WPE_BWLOG_HW_COMB_ninB (IMGSYS_ENG_WPE_EIS | IMGSYS_ENG_PQDIP_B)
@@ -55,6 +57,59 @@ static u32 is_sec_task_create;
 #endif
 static struct imgsys_event_history event_hist[IMGSYS_CMDQ_SYNC_POOL_NUM];
 static void imgsys_cmdq_task_cb(struct mbox_client *cl, void *mssg);
+
+
+// cmdq_pkt_destroy
+void imgsys_destroy_pkt(struct cmdq_pkt *pkt)
+{
+	struct cmdq_client *client = (struct cmdq_client *)pkt->cl;
+
+	dma_unmap_single(client->chan->mbox->dev, pkt->pa_base, pkt->buf_size,
+			 DMA_TO_DEVICE);
+	kfree(pkt->va_base);
+}
+
+//cmdq_pkt_create
+static int imgsys_create_pkt(struct cmdq_pkt *pkt, struct cmdq_client *client, u32 size)
+{
+	struct device *dev;
+	dma_addr_t dma_addr;
+
+	pkt->va_base = kzalloc(size, GFP_KERNEL);
+
+	if (!pkt->va_base) {
+		return ERR_PTR(-ENOMEM);
+	}
+
+	pkt->buf_size = size;
+	pkt->cl = (void *)client;
+
+	if( (pkt->cl)== NULL ) {
+		return ERR_PTR(-EINVAL);
+	}
+
+	if( (client->chan)== NULL ) {
+		return ERR_PTR(-EINVAL);
+	}
+
+	if( (client->chan->mbox)== NULL ){
+		return ERR_PTR(-EINVAL);
+	}
+
+	dev = client->chan->mbox->dev;
+	dma_addr = dma_map_single(dev, pkt->va_base, pkt->buf_size,
+				  DMA_TO_DEVICE);
+
+	if (dma_mapping_error(dev, dma_addr)) {
+		dev_err(dev, "dma map failed, size=%u\n", (u32)(u64)size);
+		kfree(pkt->va_base);
+		return ERR_PTR(-ENOMEM);
+	}
+
+	pkt->pa_base = dma_addr;
+
+	return 0;
+}
 
 void imgsys_cmdq_init(struct mtk_imgsys_dev *imgsys_dev, const int nr_imgsys_dev)
 {
@@ -312,10 +367,13 @@ static void imgsys_cmdq_cb_work(struct work_struct *work)
 		cb_param->task_id, cb_param->task_num, cb_param->task_cnt,
 		cb_param->pkt_ofst[0], cb_param->pkt_ofst[1], cb_param->pkt_ofst[2],
 		cb_param->pkt_ofst[3], cb_param->pkt_ofst[4]);
+
 	#if DVFS_QOS_READY
 	mtk_imgsys_power_ctrl(imgsys_dev, false);
 	#endif
+
 #ifdef CMDQ_EXT_TS
+
 	if (imgsys_cmdq_ts_enable()) {
 		for (idx = 0; idx < cb_param->task_cnt; idx++) {
 			/* Calculating task timestamp */
@@ -397,7 +455,8 @@ static void imgsys_cmdq_cb_work(struct work_struct *work)
 	req_no = cb_param->frm_info->request_no;
 	frm_no = cb_param->frm_info->frame_no;
 
-	cb_param->frm_info->cb_frmcnt++;
+
+	(cb_param->frm_info->cb_frmcnt)++;
 	cb_frm_cnt = cb_param->frm_info->cb_frmcnt;
 
 	if (wpebw_en > 0) {
@@ -516,7 +575,7 @@ static void imgsys_cmdq_cb_work(struct work_struct *work)
 #if CMDQ_EXT
 	cmdq_pkt_wait_complete(cb_param->pkt);
 #endif
-	cmdq_pkt_destroy(cb_param->pkt);
+	imgsys_destroy_pkt(&cb_param->pkt);
 	cb_param->cmdqTs.tsReqEnd = ktime_get_boottime_ns()/1000;
 	IMGSYS_SYSTRACE_END();
 
@@ -542,8 +601,10 @@ static void imgsys_cmdq_cb_work(struct work_struct *work)
 
 static void imgsys_cmdq_task_cb(struct mbox_client *cl, void *mssg)
 {
-    struct imgsys_cb_data *data = mssg;
-	struct mtk_imgsys_cb_param *cb_param;
+	struct cmdq_cb_data *data = mssg;
+	struct mtk_imgsys_cb_param *cb_param =
+		container_of(data->pkt, struct mtk_imgsys_cb_param, pkt);
+
 	struct mtk_imgsys_pipe *pipe;
 	size_t err_ofst;
 	u32 idx = 0, err_idx = 0, real_frm_idx = 0;
@@ -555,18 +616,19 @@ static void imgsys_cmdq_task_cb(struct mbox_client *cl, void *mssg)
 
 	pr_debug("%s: +\n", __func__);
 
-	if (!data->data) {
-		pr_info("%s: [ERROR]no callback data\n", __func__);
-		return;
-	}
-
-	cb_param = (struct mtk_imgsys_cb_param *)data->data;
-	cb_param->err = data->cmdq_data.sta; //data.err;
+	cb_param->err = data->sta;
 	cb_param->cmdqTs.tsCmdqCbStart = ktime_get_boottime_ns()/1000;
+
+	if (cb_param->err < 0) {
+		pr_info(
+			"%s: [ERROR] Receive cb(%p) with sta(%d) for frm(%d/%d)\n",
+			__func__, cb_param, data->sta, cb_param->frm_idx, cb_param->frm_num);
+		//return;
+	}
 
 	pr_debug(
 		"%s: Receive cb(%p) with sta(%d) for frm(%d/%d)\n",
-		__func__, cb_param, data->cmdq_data.sta, cb_param->frm_idx, cb_param->frm_num);
+		__func__, cb_param, data->sta, cb_param->frm_idx, cb_param->frm_num);
 
 	if (cb_param->err != 0) {
 		err_ofst = 0;//cb_param->pkt->err_data.offset;
@@ -691,7 +753,7 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 					uint32_t fail_subfidx, bool isHWhang))
 {
 	struct cmdq_client *clt = NULL;
-	struct cmdq_pkt *pkt = NULL;
+	//struct cmdq_pkt *pkt = NULL;
 	struct GCERecoder *cmd_buf = NULL;
 	struct Command *cmd = NULL;
 	struct mtk_imgsys_cb_param *cb_param = NULL;
@@ -848,20 +910,38 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 			frm_info->user_info[frm_idx].hw_comb, frm_info->sync_id, thd_idx, clt);
 
 		cmd_idx = 0;
+
 		for (blk_idx = 0; blk_idx < cmd_buf->frame_block; blk_idx++) {
 			tsReqStart = ktime_get_boottime_ns()/1000;
+
 			if (isPack == 0) {
-				/* create pkt and hook clt as pkt's private data */
-				pkt = cmdq_pkt_create(clt, 0x00004000);
-				if (pkt == NULL) {
+
+				/* Prepare cb param */
+				cb_param = vzalloc(sizeof(struct mtk_imgsys_cb_param));
+				if (cb_param == NULL) {
 					pr_info(
-						"%s: [ERROR] cmdq_pkt_create fail in block(%d)!\n",
-						__func__, blk_idx);
+    						"%s: [ERROR] Prepare cb param fail in block(%d)!\n",
+    						__func__, blk_idx);
 					return -1;
 				}
-				pr_debug(
-					"%s: cmdq_pkt_create success(%p) in block(%d) for frm(%d/%d)\n",
-					__func__, pkt, blk_idx, frm_idx, frm_num);
+
+				dev_dbg(imgsys_dev->dev,
+					"%s: cb_param vzalloc success cb(%p) in block(%d) for frm(%d/%d)!\n",
+					__func__, cb_param, blk_idx, frm_idx, frm_num);
+
+				/* create pkt and hook clt as pkt's private data */
+				if (imgsys_create_pkt(&cb_param->pkt, clt, 0x00004000) < 0) {
+					vfree(cb_param);
+					pr_info(
+    						"%s: [ERROR] imgsys_create_pkt fail in block(%d)!\n",
+    						__func__, blk_idx);
+					return -1;
+				}
+
+				dev_dbg(imgsys_dev->dev,
+					"%s: imgsys_create_pkt success(%p) in block(%d) for frm(%d/%d)\n",
+						__func__, &cb_param->pkt, blk_idx, frm_idx, frm_num);
+
 				/* Reset pkt timestamp num */
 				pkt_ts_num = 0;
 #if CMDQ_EXT
@@ -885,14 +965,20 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 				imgsys_cmdq_sec_cmd(pkt);
 			#endif
 
-			ret = imgsys_cmdq_parser(frm_info, pkt, &cmd[cmd_idx], hw_comb,
+			ret = imgsys_cmdq_parser(frm_info, &cb_param->pkt, &cmd[cmd_idx], hw_comb,
 				(pkt_ts_pa + 4 * pkt_ts_ofst), &pkt_ts_num, thd_idx);
+
 			if (ret < 0) {
 				pr_info(
 					"%s: [ERROR] parsing idx(%d) with cmd(%d) in block(%d) for frm(%d/%d) fail\n",
 					__func__, cmd_idx, cmd[cmd_idx].opcode,
 					blk_idx, frm_idx, frm_num);
-				cmdq_pkt_destroy(pkt);
+				imgsys_destroy_pkt(&cb_param->pkt);
+
+				if( cb_param != NULL ) {
+					vfree(cb_param);
+				}
+
 				goto sendtask_done;
 			}
 			cmd_idx += ret;
@@ -906,7 +992,7 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 			IMGSYS_SYSTRACE_END();
 
 			/* Check for packing gce task */
-			pkt_ofst[task_cnt] = pkt->cmd_buf_size - CMDQ_INST_SIZE;
+			pkt_ofst[task_cnt] = cb_param->pkt.cmd_buf_size - CMDQ_INST_SIZE;
 			task_cnt++;
 			if ((frm_info->user_info[frm_idx].is_time_shared)
 				|| (frm_info->user_info[frm_idx].is_secFrm)
@@ -915,19 +1001,9 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 				#if DVFS_QOS_READY
 				mtk_imgsys_power_ctrl(imgsys_dev, true);
 				#endif
-				/* Prepare cb param */
-				cb_param =
-					vzalloc(sizeof(struct mtk_imgsys_cb_param));
-				if (cb_param == NULL) {
-					cmdq_pkt_destroy(pkt);
-					return -1;
-				}
-				dev_dbg(imgsys_dev->dev,
-				"%s: cb_param kzalloc success cb(%p) in block(%d) for frm(%d/%d)!\n",
-					__func__, cb_param, blk_idx, frm_idx, frm_num);
 
 				task_num++;
-				cb_param->pkt = pkt;
+				//cb_param->pkt = pkt;
 				cb_param->frm_info = frm_info;
 				cb_param->frm_idx = frm_idx;
 				cb_param->frm_num = frm_num;
@@ -999,13 +1075,14 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 					frm_info->frm_owner, cb_param, frm_idx, frm_num,
 					blk_idx, cmd_buf->frame_block);
 
-				cmdq_pkt_finalize(pkt);
-                dma_sync_single_for_device(clt->chan->mbox->dev,
-					   pkt->pa_base,
-					   pkt->cmd_buf_size,
-					   DMA_TO_DEVICE);
-                mbox_send_message(clt->chan, pkt);
-                mbox_client_txdone(clt->chan, 0);
+				cmdq_pkt_finalize(&cb_param->pkt);
+				dma_sync_single_for_device(clt->chan->mbox->dev,
+						cb_param->pkt.pa_base,
+						cb_param->pkt.cmd_buf_size,
+						DMA_TO_DEVICE);
+
+				mbox_send_message(clt->chan, &cb_param->pkt);
+				mbox_client_txdone(clt->chan, 0);
 				IMGSYS_SYSTRACE_END();
 				if (ret_flush < 0)
 					pr_info(
@@ -1018,11 +1095,13 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 				isPack = 0;
 			} else {
 				isPack = 1;
+
 			}
-		}
-	}
+		} // block
+	} // frame
 
 sendtask_done:
+
 	return ret;
 }
 

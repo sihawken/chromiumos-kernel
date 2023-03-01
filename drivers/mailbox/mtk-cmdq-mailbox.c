@@ -853,7 +853,7 @@ static const struct gce_plat gce_plat_v5 = {
 };
 
 static const struct gce_plat gce_plat_v6 = {
-	.thread_nr = 24,
+	.thread_nr = 32,
 	.shift = 3,
 	.control_by_sw = true,
 	.gce_num = 2
