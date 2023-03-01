@@ -17,6 +17,7 @@
 #include "intel_dsi.h"
 #include "intel_qp_tables.h"
 #include "intel_vdsc.h"
+#include "intel_vdsc_regs.h"
 
 bool intel_dsc_source_support(const struct intel_crtc_state *crtc_state)
 {
