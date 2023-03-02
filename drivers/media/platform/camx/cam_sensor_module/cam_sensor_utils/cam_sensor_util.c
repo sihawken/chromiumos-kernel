@@ -13,6 +13,7 @@
 
 #include <linux/kernel.h>
 #include "cam_sensor_util.h"
+#include "cam_common_util.h"
 #include <cam_mem_mgr.h>
 #include "cam_res_mgr_api.h"
 
@@ -301,6 +302,8 @@ int cam_sensor_i2c_command_parser(
 	uint16_t                  cmd_length_in_bytes = 0;
 	size_t                    remain_len = 0;
 	size_t                    tot_size = 0;
+	uint32_t                 *cmd_buf_local = NULL;
+	uint32_t                 *cmd_buf_local_head = NULL;
 
 	for (i = 0; i < num_cmd_buffers; i++) {
 		uint32_t                  *cmd_buf = NULL;
@@ -322,6 +325,7 @@ int cam_sensor_i2c_command_parser(
 
 		rc = cam_mem_get_cpu_buf(cmd_desc[i].mem_handle,
 			&generic_ptr, &len_of_buff);
+
 		if (rc < 0) {
 			CAM_ERR(CAM_SENSOR,
 				"cmd hdl failed:%d, Err: %d, Buffer_len: %zd",
@@ -339,10 +343,19 @@ int cam_sensor_i2c_command_parser(
 		cmd_buf = (uint32_t *)generic_ptr;
 		cmd_buf += cmd_desc[i].offset / sizeof(uint32_t);
 
+		rc = cam_common_mem_kdup((void **)&cmd_buf_local,
+			cmd_buf, cmd_desc[i].length);
+
+		if (rc) {
+			CAM_ERR(CAM_SENSOR, "Alloc and copy fail");
+			return rc;
+		}
+
 		remain_len -= cmd_desc[i].offset;
 		if (remain_len < cmd_desc[i].length) {
 			CAM_ERR(CAM_SENSOR, "buffer provided too small");
-			return -EINVAL;
+			rc = -EINVAL;
+			goto rel_buf;
 		}
 
 		while (byte_cnt < cmd_desc[i].length) {
@@ -352,14 +365,15 @@ int cam_sensor_i2c_command_parser(
 				rc = -EINVAL;
 				goto rel_buf;
 			}
-			cmm_hdr = (struct common_header *)cmd_buf;
+			cmm_hdr = (struct common_header *)cmd_buf_local;
 			generic_op_code = cmm_hdr->third_byte;
+
 			switch (cmm_hdr->cmd_type) {
 			case CAMERA_SENSOR_CMD_TYPE_I2C_RNDM_WR: {
 				uint16_t cmd_length_in_bytes   = 0;
 				struct cam_cmd_i2c_random_wr
 					*cam_cmd_i2c_random_wr =
-					(struct cam_cmd_i2c_random_wr *)cmd_buf;
+					(struct cam_cmd_i2c_random_wr *)cmd_buf_local;
 
 				if ((remain_len - byte_cnt) <
 					sizeof(struct cam_cmd_i2c_random_wr)) {
@@ -390,7 +404,7 @@ int cam_sensor_i2c_command_parser(
 					goto rel_buf;
 				}
 
-				cmd_buf += cmd_length_in_bytes /
+				cmd_buf_local += cmd_length_in_bytes /
 					sizeof(uint32_t);
 				byte_cnt += cmd_length_in_bytes;
 				break;
@@ -400,7 +414,7 @@ int cam_sensor_i2c_command_parser(
 				struct cam_cmd_i2c_continuous_wr
 				*cam_cmd_i2c_continuous_wr =
 				(struct cam_cmd_i2c_continuous_wr *)
-				cmd_buf;
+				cmd_buf_local;
 
 				if ((remain_len - byte_cnt) <
 				sizeof(struct cam_cmd_i2c_continuous_wr)) {
@@ -432,7 +446,7 @@ int cam_sensor_i2c_command_parser(
 					goto rel_buf;
 				}
 
-				cmd_buf += cmd_length_in_bytes /
+				cmd_buf_local += cmd_length_in_bytes /
 					sizeof(uint32_t);
 				byte_cnt += cmd_length_in_bytes;
 				break;
@@ -450,7 +464,7 @@ int cam_sensor_i2c_command_parser(
 					generic_op_code ==
 						CAMERA_SENSOR_WAIT_OP_SW_UCND) {
 					rc = cam_sensor_handle_delay(
-						&cmd_buf, generic_op_code,
+						&cmd_buf_local, generic_op_code,
 						i2c_reg_settings, j, &byte_cnt,
 						list);
 					if (rc < 0) {
@@ -463,7 +477,7 @@ int cam_sensor_i2c_command_parser(
 				} else if (generic_op_code ==
 					CAMERA_SENSOR_WAIT_OP_COND) {
 					rc = cam_sensor_handle_poll(
-						&cmd_buf, i2c_reg_settings,
+						&cmd_buf_local, i2c_reg_settings,
 						&byte_cnt, &j, &list);
 					if (rc < 0) {
 						CAM_ERR(CAM_SENSOR,
@@ -489,7 +503,7 @@ int cam_sensor_i2c_command_parser(
 					goto rel_buf;
 				}
 				rc = cam_sensor_handle_slave_info(
-					io_master, cmd_buf);
+					io_master, cmd_buf_local);
 				if (rc) {
 					CAM_ERR(CAM_SENSOR,
 					"Handle slave info failed with rc: %d",
@@ -498,7 +512,7 @@ int cam_sensor_i2c_command_parser(
 				}
 				cmd_length_in_bytes =
 					sizeof(struct cam_cmd_i2c_info);
-				cmd_buf +=
+				cmd_buf_local +=
 					cmd_length_in_bytes / sizeof(uint32_t);
 				byte_cnt += cmd_length_in_bytes;
 				break;
@@ -511,6 +525,9 @@ int cam_sensor_i2c_command_parser(
 			}
 		}
 		i2c_reg_settings->is_settings_valid = 1;
+		cam_common_mem_free(cmd_buf_local_head);
+		cmd_buf_local_head = NULL;
+		cmd_buf_local = NULL;
 		cam_mem_put_cpu_buf(cmd_desc[i].mem_handle);
 	}
 
@@ -518,6 +535,7 @@ int cam_sensor_i2c_command_parser(
 
 rel_buf:
 	cam_mem_put_cpu_buf(cmd_desc[i].mem_handle);
+	cam_common_mem_free(cmd_buf_local_head);
 	return rc;
 }
 

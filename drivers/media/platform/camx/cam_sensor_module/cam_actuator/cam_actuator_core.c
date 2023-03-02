@@ -419,11 +419,14 @@ static int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 	size_t   remain_len = 0;
 	uint32_t *offset = NULL;
 	uint32_t *cmd_buf = NULL;
+	uint32_t *cmd_buf_local = NULL;
+	uint32_t *cmd_buf_local_head = NULL;
 	uintptr_t generic_ptr;
 	uintptr_t generic_pkt_ptr;
 	struct common_header      *cmm_hdr = NULL;
 	struct cam_control        *ioctl_ctrl = NULL;
 	struct cam_packet         *csl_packet = NULL;
+	struct cam_packet         *csl_packet_local = NULL;
 	struct cam_config_dev_cmd config;
 	struct i2c_data_settings  *i2c_data = NULL;
 	struct i2c_settings_array *i2c_reg_settings = NULL;
@@ -469,37 +472,45 @@ static int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 	csl_packet = (struct cam_packet *)
 			(generic_pkt_ptr + (uint32_t)config.offset);
 
-	if (cam_packet_util_validate_packet(csl_packet,
+	rc = cam_common_mem_kdup((void **)&csl_packet_local,
+		csl_packet, csl_packet->header.size);
+
+	if (rc) {
+		CAM_ERR(CAM_CSIPHY, "Alloc and copy fail");
+		goto end;
+	}
+
+	if (cam_packet_util_validate_packet(csl_packet_local,
 		remain_len)) {
 		CAM_ERR(CAM_ACTUATOR, "Invalid packet params");
 		rc = -EINVAL;
 		goto rel_pkt_buf;
 	}
 
-	CAM_DBG(CAM_ACTUATOR, "Pkt opcode: %d",	csl_packet->header.op_code);
+	CAM_DBG(CAM_ACTUATOR, "Pkt opcode: %d",	csl_packet_local->header.op_code);
 
-	if ((csl_packet->header.op_code & 0xFFFFFF) !=
+	if ((csl_packet_local->header.op_code & 0xFFFFFF) !=
 		CAM_ACTUATOR_PACKET_OPCODE_INIT &&
-		csl_packet->header.request_id <= a_ctrl->last_flush_req
+		csl_packet_local->header.request_id <= a_ctrl->last_flush_req
 		&& a_ctrl->last_flush_req != 0) {
 		CAM_DBG(CAM_ACTUATOR,
 			"reject request %lld, last request to flush %u",
-			csl_packet->header.request_id, a_ctrl->last_flush_req);
+			csl_packet_local->header.request_id, a_ctrl->last_flush_req);
 		rc = -EINVAL;
 		goto rel_pkt_buf;
 	}
 
-	if (csl_packet->header.request_id > a_ctrl->last_flush_req)
+	if (csl_packet_local->header.request_id > a_ctrl->last_flush_req)
 		a_ctrl->last_flush_req = 0;
 
-	switch (csl_packet->header.op_code & 0xFFFFFF) {
+	switch (csl_packet_local->header.op_code & 0xFFFFFF) {
 	case CAM_ACTUATOR_PACKET_OPCODE_INIT:
-		offset = (uint32_t *)&csl_packet->payload;
-		offset += (csl_packet->cmd_buf_offset / sizeof(uint32_t));
+		offset = (uint32_t *)&csl_packet_local->payload;
+		offset += (csl_packet_local->cmd_buf_offset / sizeof(uint32_t));
 		cmd_desc = (struct cam_cmd_buf_desc *)(offset);
 
 		/* Loop through multiple command buffers */
-		for (i = 0; i < csl_packet->num_cmd_buf; i++) {
+		for (i = 0; i < csl_packet_local->num_cmd_buf; i++) {
 			total_cmd_buf_in_bytes = cmd_desc[i].length;
 			if (!total_cmd_buf_in_bytes)
 				continue;
@@ -524,14 +535,20 @@ static int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 			}
 			remain_len = len_of_buff - cmd_desc[i].offset;
 			cmd_buf += cmd_desc[i].offset / sizeof(uint32_t);
-			cmm_hdr = (struct common_header *)cmd_buf;
+			rc = cam_common_mem_kdup((void **)&cmd_buf_local,
+				cmd_buf, total_cmd_buf_in_bytes);
+			if (rc) {
+				CAM_ERR(CAM_ACTUATOR, "Alloc and copy fail");
+				goto end;
+			}
+			cmm_hdr = (struct common_header *)cmd_buf_local;
 
 			switch (cmm_hdr->cmd_type) {
 			case CAMERA_SENSOR_CMD_TYPE_I2C_INFO:
 				CAM_DBG(CAM_ACTUATOR,
 					"Received slave info buffer");
 				rc = cam_actuator_slaveInfo_pkt_parser(
-					a_ctrl, cmd_buf, remain_len);
+					a_ctrl, cmd_buf_local, remain_len);
 				if (rc < 0) {
 					CAM_ERR(CAM_ACTUATOR,
 					"Failed to parse slave info: %d", rc);
@@ -543,7 +560,7 @@ static int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 				CAM_DBG(CAM_ACTUATOR,
 					"Received power settings buffer");
 				rc = cam_sensor_update_power_settings(
-					cmd_buf,
+					cmd_buf_local,
 					total_cmd_buf_in_bytes,
 					power_info, remain_len);
 				if (rc) {
@@ -575,6 +592,7 @@ static int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 				break;
 			}
 			cam_mem_put_cpu_buf(cmd_desc[i].mem_handle);
+			cam_common_mem_free(cmd_buf_local);
 		}
 
 		if (a_ctrl->cam_act_state == CAM_ACTUATOR_ACQUIRE) {
@@ -616,10 +634,10 @@ static int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 		i2c_reg_settings = &i2c_data->init_settings;
 
 		i2c_data->init_settings.request_id =
-			csl_packet->header.request_id;
+			csl_packet_local->header.request_id;
 		i2c_reg_settings->is_settings_valid = 1;
-		offset = (uint32_t *)&csl_packet->payload;
-		offset += csl_packet->cmd_buf_offset / sizeof(uint32_t);
+		offset = (uint32_t *)&csl_packet_local->payload;
+		offset += csl_packet_local->cmd_buf_offset / sizeof(uint32_t);
 		cmd_desc = (struct cam_cmd_buf_desc *)(offset);
 		rc = cam_sensor_i2c_command_parser(
 			&a_ctrl->io_master_info,
@@ -630,7 +648,7 @@ static int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 				"Auto move lens parsing failed: %d", rc);
 			goto rel_pkt_buf;
 		}
-		cam_actuator_update_req_mgr(a_ctrl, csl_packet);
+		cam_actuator_update_req_mgr(a_ctrl, csl_packet_local);
 		break;
 	case CAM_ACTUATOR_PACKET_MANUAL_MOVE_LENS:
 		if (a_ctrl->cam_act_state < CAM_ACTUATOR_CONFIG) {
@@ -644,13 +662,13 @@ static int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 		a_ctrl->setting_apply_state = ACT_APPLY_SETTINGS_LATER;
 		i2c_data = &(a_ctrl->i2c_data);
 		i2c_reg_settings = &i2c_data->per_frame[
-			csl_packet->header.request_id % MAX_PER_FRAME_ARRAY];
+			csl_packet_local->header.request_id % MAX_PER_FRAME_ARRAY];
 
 		 i2c_reg_settings->request_id =
-			csl_packet->header.request_id;
+			csl_packet_local->header.request_id;
 		i2c_reg_settings->is_settings_valid = 1;
-		offset = (uint32_t *)&csl_packet->payload;
-		offset += csl_packet->cmd_buf_offset / sizeof(uint32_t);
+		offset = (uint32_t *)&csl_packet_local->payload;
+		offset += csl_packet_local->cmd_buf_offset / sizeof(uint32_t);
 		cmd_desc = (struct cam_cmd_buf_desc *)(offset);
 		rc = cam_sensor_i2c_command_parser(
 			&a_ctrl->io_master_info,
@@ -662,7 +680,7 @@ static int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 			goto rel_pkt_buf;
 		}
 
-		cam_actuator_update_req_mgr(a_ctrl, csl_packet);
+		cam_actuator_update_req_mgr(a_ctrl, csl_packet_local);
 		break;
 	case CAM_PKT_NOP_OPCODE:
 		if (a_ctrl->cam_act_state < CAM_ACTUATOR_CONFIG) {
@@ -671,23 +689,27 @@ static int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 				a_ctrl->cam_act_state);
 			goto rel_pkt_buf;
 		}
-		cam_actuator_update_req_mgr(a_ctrl, csl_packet);
+		cam_actuator_update_req_mgr(a_ctrl, csl_packet_local);
 		break;
 	default:
 		CAM_ERR(CAM_ACTUATOR, "Wrong Opcode: %d",
-			csl_packet->header.op_code & 0xFFFFFF);
+			csl_packet_local->header.op_code & 0xFFFFFF);
 		rc = -EINVAL;
 		goto rel_pkt_buf;
 	}
 
 	cam_mem_put_cpu_buf(config.packet_handle);
 
+	cam_common_mem_free(csl_packet_local);
 	return rc;
 
 rel_cmd_buf:
 	cam_mem_put_cpu_buf(cmd_desc[i].mem_handle);
 rel_pkt_buf:
 	cam_mem_put_cpu_buf(config.packet_handle);
+end:
+	cam_common_mem_free(cmd_buf_local_head);
+	cam_common_mem_free(csl_packet_local);
 
 	return rc;
 }

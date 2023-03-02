@@ -170,8 +170,10 @@ static int32_t cam_cmd_buf_parser(struct csiphy_device *csiphy_dev,
 	uintptr_t                generic_ptr;
 	uintptr_t                generic_pkt_ptr;
 	struct cam_packet       *csl_packet = NULL;
+	struct cam_packet       *csl_packet_local = NULL;
 	struct cam_cmd_buf_desc *cmd_desc = NULL;
 	uint32_t                *cmd_buf = NULL;
+	uint32_t                *cmd_buf_local = NULL;
 	struct cam_csiphy_info  *cam_cmd_csiphy_info = NULL;
 	size_t                  len;
 	size_t                  remain_len;
@@ -185,7 +187,7 @@ static int32_t cam_cmd_buf_parser(struct csiphy_device *csiphy_dev,
 		&generic_pkt_ptr, &len);
 	if (rc < 0) {
 		CAM_ERR(CAM_CSIPHY, "Failed to get packet Mem address: %d", rc);
-		return rc;
+		goto error;
 	}
 
 	remain_len = len;
@@ -202,7 +204,15 @@ static int32_t cam_cmd_buf_parser(struct csiphy_device *csiphy_dev,
 	csl_packet = (struct cam_packet *)
 		(generic_pkt_ptr + (uint32_t)cfg_dev->offset);
 
-	if (cam_packet_util_validate_packet(csl_packet,
+	rc = cam_common_mem_kdup((void **)&csl_packet_local,
+		csl_packet, csl_packet->header.size);
+
+	if (rc) {
+		CAM_ERR(CAM_CSIPHY, "Alloc and copy fail");
+		return rc;
+	}
+
+	if (cam_packet_util_validate_packet(csl_packet_local,
 		remain_len)) {
 		CAM_ERR(CAM_CSIPHY, "Invalid packet params");
 		rc = -EINVAL;
@@ -210,11 +220,12 @@ static int32_t cam_cmd_buf_parser(struct csiphy_device *csiphy_dev,
 	}
 
 	cmd_desc = (struct cam_cmd_buf_desc *)
-		((uint32_t *)&csl_packet->payload +
-		csl_packet->cmd_buf_offset / 4);
+		((uint32_t *)&csl_packet_local->payload +
+		csl_packet_local->cmd_buf_offset / 4);
 
 	rc = cam_mem_get_cpu_buf(cmd_desc->mem_handle,
 		&generic_ptr, &len);
+
 	if (rc < 0) {
 		CAM_ERR(CAM_CSIPHY,
 			"Failed to get cmd buf Mem address : %d", rc);
@@ -226,12 +237,18 @@ static int32_t cam_cmd_buf_parser(struct csiphy_device *csiphy_dev,
 		CAM_ERR(CAM_CSIPHY,
 			"Not enough buffer provided for cam_cisphy_info");
 		rc = -EINVAL;
-		goto rel_pkt_buf;
+		goto error;
 	}
 
 	cmd_buf = (uint32_t *)generic_ptr;
 	cmd_buf += cmd_desc->offset / 4;
-	cam_cmd_csiphy_info = (struct cam_csiphy_info *)cmd_buf;
+	rc = cam_common_mem_kdup((void **)&cmd_buf_local,
+		cmd_buf, cmd_desc->length);
+	if (rc) {
+		CAM_ERR(CAM_CSIPHY, "Alloc and copy fail");
+		goto error;
+	}
+	cam_cmd_csiphy_info = (struct cam_csiphy_info *)cmd_buf_local;
 
 	csiphy_dev->config_count++;
 	csiphy_dev->csiphy_info.lane_cnt += cam_cmd_csiphy_info->lane_cnt;
@@ -258,8 +275,16 @@ static int32_t cam_cmd_buf_parser(struct csiphy_device *csiphy_dev,
 
 	cam_mem_put_cpu_buf(cmd_desc->mem_handle);
 
+	cam_common_mem_free(csl_packet_local);
+	cam_common_mem_free(cmd_buf_local);
+	return rc;
+error:
+	cam_common_mem_free(cmd_buf_local);
+	return rc;
+
 rel_pkt_buf:
 	cam_mem_put_cpu_buf((int32_t) cfg_dev->packet_handle);
+	cam_common_mem_free(csl_packet_local);
 
 	return rc;
 }
