@@ -33,6 +33,24 @@
       "message": "Hi Mike, friendly ping on this for OWNERS?",
       "revId": "6dd120ee8bd2068d8604b9749a57f722ec1f6271",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d5fe896_cea115b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-03-02T15:25:50Z",
+      "side": 1,
+      "message": "technically i\u0027m an owner, but so are most people.  not sure if the kernel team has someone watching over configs.",
+      "parentUuid": "8e86056d_a758f987",
+      "revId": "6dd120ee8bd2068d8604b9749a57f722ec1f6271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
