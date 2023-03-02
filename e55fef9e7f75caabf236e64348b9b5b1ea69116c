@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6b1eec2_d23c0700",
+        "filename": "drivers/media/virtio/virtio_video_helpers.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2023-03-02T08:14:32Z",
+      "side": 1,
+      "message": "I think you can probably use a macro to expend each case to their corresponding string and avoid potential copy/paste errors.",
+      "revId": "e55fef9e7f75caabf236e64348b9b5b1ea69116c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
