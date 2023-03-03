@@ -16,6 +16,23 @@
       "message": "Upstream patch link would be nice here too.",
       "revId": "dda0ef747a2f9d253a572555a640781de41a1528",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "620fddaa_64ee656c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-03-03T03:35:58Z",
+      "side": 1,
+      "message": "https://lore.kernel.org/linux-media/20220704084930.1625768-1-wenst@chromium.org/",
+      "revId": "dda0ef747a2f9d253a572555a640781de41a1528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
