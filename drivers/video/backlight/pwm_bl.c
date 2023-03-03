@@ -44,9 +44,13 @@ static void pwm_backlight_power_on(struct pwm_bl_data *pb)
 	struct pwm_state state;
 	int err;
 
+	pr_notice("xinlei: %s enter", __func__);
+
 	pwm_get_state(pb->pwm, &state);
-	if (pb->enabled)
+	if (pb->enabled) {
+		pr_notice("xinlei: %s enabled", __func__);
 		return;
+	}
 
 	err = regulator_enable(pb->power_supply);
 	if (err < 0)
@@ -111,10 +115,14 @@ static int pwm_backlight_update_status(struct backlight_device *bl)
 	int brightness = backlight_get_brightness(bl);
 	struct pwm_state state;
 
-	if (pb->notify)
+	pr_notice("xinlei: %s enter", __func__);
+	if (pb->notify){
+		pr_notice("xinlei: %s notify", __func__);
 		brightness = pb->notify(pb->dev, brightness);
+	}
 
 	if (brightness > 0) {
+		pr_notice("xinlei: %s backlight > 0", __func__);
 		pwm_get_state(pb->pwm, &state);
 		state.duty_cycle = compute_duty_cycle(pb, brightness);
 		pwm_apply_state(pb->pwm, &state);
@@ -123,8 +131,10 @@ static int pwm_backlight_update_status(struct backlight_device *bl)
 		pwm_backlight_power_off(pb);
 	}
 
-	if (pb->notify_after)
+	if (pb->notify_after){
+		pr_notice("xinlei: %s notify_after", __func__);
 		pb->notify_after(pb->dev, brightness);
+	}
 
 	return 0;
 }

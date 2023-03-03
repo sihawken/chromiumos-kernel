@@ -15,6 +15,10 @@
 #include <linux/platform_device.h>
 #include <linux/pwm.h>
 #include <linux/slab.h>
+#include <linux/kernel.h>
+#include <linux/printk.h>
+
+
 
 #define DISP_PWM_EN		0x00
 
@@ -74,7 +78,19 @@ static int mtk_disp_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
 	struct mtk_disp_pwm *mdp = to_mtk_disp_pwm(chip);
 	u32 clk_div, period, high_width, value;
 	u64 div, rate;
-	int err;
+	int err,k;
+
+	pr_notice("xinlei: %s enter", __func__);
+
+	if(state->enabled)
+		pr_notice("xinlei: %s state enabled", __func__);
+	else
+		pr_notice("xinlei: %s state dsiabled", __func__);
+
+	if(mdp->enabled)
+		pr_notice("xinlei: %s mdp enabled", __func__);
+	else
+		pr_notice("xinlei: %s mdp dsiabled", __func__);
 
 	if (state->polarity != PWM_POLARITY_NORMAL)
 		return -EINVAL;
@@ -181,6 +197,8 @@ static void mtk_disp_pwm_get_state(struct pwm_chip *chip,
 	u32 clk_div, con0, con1;
 	int err;
 
+	dump_stack();
+
 	err = clk_prepare_enable(mdp->clk_main);
 	if (err < 0) {
 		dev_err(chip->dev, "Can't enable mdp->clk_main: %pe\n", ERR_PTR(err));
@@ -197,7 +215,14 @@ static void mtk_disp_pwm_get_state(struct pwm_chip *chip,
 	rate = clk_get_rate(mdp->clk_main);
 	con0 = readl(mdp->base + mdp->data->con0);
 	con1 = readl(mdp->base + mdp->data->con1);
+	//pwm_en = readl(mdp->base + DISP_PWM_EN);
+	pr_notice("xinlei: %s con0 = %d",con0);
+	//state->enabled = !!(pwm_en & mdp->data->enable_mask);
 	state->enabled = !!(con0 & BIT(0));
+	if(state->enabled)
+		pr_notice("xinlei: %s enabled", __func__);
+	else
+		pr_notice("xinlei: %s dsiabled", __func__);
 	clk_div = FIELD_GET(PWM_CLKDIV_MASK, con0);
 	period = FIELD_GET(PWM_PERIOD_MASK, con1);
 	/*
