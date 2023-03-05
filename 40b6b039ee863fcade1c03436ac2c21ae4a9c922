@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e42eeb_ee36648d",
+        "filename": "drivers/media/platform/camx/cam_core/cam_context_utils.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-03-05T18:13:28Z",
+      "side": 1,
+      "message": "Added changes in patchset 5 to ensure that rc returns non-zero value here.",
+      "parentUuid": "c17e083d_4d2ca61a",
+      "range": {
+        "startLine": 1070,
+        "startChar": 0,
+        "endLine": 1074,
+        "endChar": 12
+      },
+      "revId": "40b6b039ee863fcade1c03436ac2c21ae4a9c922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fd5473d_c691fb3e",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-27T03:29:08Z",
       "side": 1,
       "message": "Should this set `rc` to error value?",
+      "range": {
+        "startLine": 1086,
+        "startChar": 0,
+        "endLine": 1089,
+        "endChar": 11
+      },
+      "revId": "40b6b039ee863fcade1c03436ac2c21ae4a9c922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a31bdeb_fb7921ee",
+        "filename": "drivers/media/platform/camx/cam_core/cam_context_utils.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-03-05T18:13:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6fd5473d_c691fb3e",
       "range": {
         "startLine": 1086,
         "startChar": 0,
@@ -66,6 +114,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1afbe90_51a100ca",
+        "filename": "drivers/media/platform/camx/cam_core/cam_context_utils.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-03-05T18:13:28Z",
+      "side": 1,
+      "message": "We are not returning an error for any of put_cpu_buf calls.\nput_cpu_buf does cache operations and refcount update. Refcount update should be always valid since each put_cpu_buf has a get_cpu_buf call with the valid checks, same as put_cpu_buf.",
+      "parentUuid": "bd6e5921_22e6f840",
+      "revId": "40b6b039ee863fcade1c03436ac2c21ae4a9c922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5d01646_2bb3468c",
         "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/cam_jpeg_hw_mgr.c",
         "patchSetId": 3
@@ -77,6 +143,30 @@
       "writtenOn": "2023-02-27T03:29:08Z",
       "side": 1,
       "message": "This will double unlock the mutex?",
+      "range": {
+        "startLine": 1119,
+        "startChar": 0,
+        "endLine": 1119,
+        "endChar": 38
+      },
+      "revId": "40b6b039ee863fcade1c03436ac2c21ae4a9c922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f43331b_bb0111ea",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/cam_jpeg_hw_mgr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-03-05T18:13:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c5d01646_2bb3468c",
       "range": {
         "startLine": 1119,
         "startChar": 0,
