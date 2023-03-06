@@ -16,6 +16,24 @@
       "message": "It\u0027s probably worth cherry-picking this to other kernel versions too.",
       "revId": "abe3066db050217b4d565c78c2f511123bbbfdff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "493c7f4a_b07b688d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487622
+      },
+      "writtenOn": "2023-03-06T03:32:04Z",
+      "side": 1,
+      "message": "devm_work_autocancel() was only added in 5.12, so I\u0027ve cherry-picked it to 6.1 only.",
+      "parentUuid": "9913c8be_63d1fbbf",
+      "revId": "abe3066db050217b4d565c78c2f511123bbbfdff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
