@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5276e13e_2dddef54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2023-03-07T05:03:40Z",
+      "side": 1,
+      "message": "Hi Louis,\n\nCould you please get the patch as \"UPSTREAM\" instead of \"FROMGIT\" ?\nIt is already merged in upstream linux - https://github.com/torvalds/linux/commit/01a18aa309aec12461fb5e6aecb76f8b33810658\n\nFROMGIT is generally referred for patches that are not landed in Linus tree, and needs to be cherry-picked from maintainer trees.",
+      "revId": "e3e11ec7ce28f9c7afee9becc218de2581426f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
