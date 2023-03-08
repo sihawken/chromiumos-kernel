@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cee9bcb_0e186cf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-03-08T23:42:40Z",
+      "side": 1,
+      "message": "- git log --oneline e1d077003556^..e1d077003556 \u0026\u0026 git show e1d077003556\n- cleanups / reorg",
+      "revId": "32b656f2a421891c2a06185a8f944066ef72fd9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
