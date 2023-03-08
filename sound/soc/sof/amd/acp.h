@@ -220,7 +220,12 @@ int acp_pcm_open(struct snd_sof_dev *sdev, struct snd_pcm_substream *substream);
 int acp_pcm_close(struct snd_sof_dev *sdev, struct snd_pcm_substream *substream);
 int acp_pcm_hw_params(struct snd_sof_dev *sdev, struct snd_pcm_substream *substream,
 		      struct snd_pcm_hw_params *params, struct sof_ipc_stream_params *ipc_params);
+<<<<<<< HEAD   (40c851 UPSTREAM: iommu: Avoid races around device probe)
 snd_pcm_uframes_t acp_pcm_pointer(struct snd_sof_dev *sdev, struct snd_pcm_substream *substream);
+=======
+snd_pcm_uframes_t acp_pcm_pointer(struct snd_sof_dev *sdev,
+				  struct snd_pcm_substream *substream);
+>>>>>>> CHANGE (34e78e BACKPORT: FROMGIT: ASoC: SOF: amd: Add pcm pointer callback )
 
 extern const struct snd_sof_dsp_ops sof_renoir_ops;
 
