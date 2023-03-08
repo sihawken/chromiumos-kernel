@@ -10,6 +10,16 @@ config SECURITY_CHROMIUMOS
 	  and loading modules is limited to only the root filesystem. This
 	  LSM is stacked ahead of any primary "full" LSM.
 
+config SECURITY_CHROMIUMOS_NO_MKNOD_DM
+	bool "Chromium OS Security: block mknod for certain dm devices"
+	depends on SECURITY
+	depends on BLK_DEV_DM
+	default y
+	help
+	  The purpose of this change is to block mknod on specific dm devices.
+	  By blocking mknod we can prevent devices from being recreated after
+	  they are unlinked.
+
 config SECURITY_CHROMIUMOS_NO_SYMLINK_MOUNT
 	bool "Chromium OS Security: prohibit mount to symlinked target"
 	depends on SECURITY_CHROMIUMOS
