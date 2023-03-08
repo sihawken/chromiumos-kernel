@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc1e7a70_ebe8d2cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-03-08T23:39:18Z",
+      "side": 1,
+      "message": "- git log --oneline 93ece9a6de84^..93ece9a6de84 \u0026\u0026 git show 93ece9a6de84\n- cleanups",
+      "revId": "d63b09e3e3e35b792dbd92b5c17629e5136780d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
