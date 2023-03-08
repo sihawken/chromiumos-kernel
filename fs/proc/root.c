@@ -226,7 +226,12 @@ static int proc_reconfigure(struct fs_context *fc)
 
 static int proc_get_tree(struct fs_context *fc)
 {
-	return get_tree_nodev(fc, proc_fill_super);
+	int ret;
+
+	ret = get_tree_nodev(fc, proc_fill_super);
+	proc_apply_options(proc_sb_info(fc->root->d_sb), fc, current_user_ns());
+
+	return ret;
 }
 
 static void proc_fs_context_free(struct fs_context *fc)
