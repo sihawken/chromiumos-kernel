@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "841d44c4_abadb5ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-03-08T23:48:49Z",
+      "side": 1,
+      "message": "- git log --oneline 95ec6bce2a0b^..95ec6bce2a0b \u0026\u0026 git show 95ec6bce2a0b\n- Moar cleanup / prep work",
+      "revId": "055fd7d36dcc66126c06c21e49d76c9b43a1e476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
