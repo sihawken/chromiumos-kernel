@@ -1241,6 +1241,9 @@ static int seninf_s_stream(struct v4l2_subdev *sd, int enable)
 			dev_info(ctx->dev, "sensor stream-on ret %d\n", ret);
 			return  ret;
 		}
+#ifdef SCAN_SETTLE
+		g_seninf_ops->_scan_settle(ctx);
+#endif
 #ifdef SENINF_UT_DUMP
 		g_seninf_ops->_debug(ctx);
 #endif

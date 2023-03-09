@@ -3048,6 +3048,145 @@ static int mtk_cam_seninf_set_reg(struct seninf_ctx *ctx, u32 key, u32 val)
 	return 0;
 }
 
+#ifdef SCAN_SETTLE
+static int set_trail(struct seninf_ctx *ctx, u16 hs_trail)
+{
+	void *base = ctx->reg_ana_dphy_top[ctx->port];
+
+	SENINF_BITS(base, DPHY_RX_DATA_LANE0_HS_PARAMETER,
+			RG_DPHY_RX_LD0_HS_TRAIL_PARAMETER, hs_trail);
+	SENINF_BITS(base, DPHY_RX_DATA_LANE1_HS_PARAMETER,
+			RG_DPHY_RX_LD1_HS_TRAIL_PARAMETER, hs_trail);
+	SENINF_BITS(base, DPHY_RX_DATA_LANE2_HS_PARAMETER,
+			RG_DPHY_RX_LD2_HS_TRAIL_PARAMETER, hs_trail);
+	SENINF_BITS(base, DPHY_RX_DATA_LANE3_HS_PARAMETER,
+			RG_DPHY_RX_LD3_HS_TRAIL_PARAMETER, hs_trail);
+
+	if(hs_trail != 0) {
+		SENINF_BITS(base, DPHY_RX_DATA_LANE0_HS_PARAMETER,
+					RG_DPHY_RX_LD0_HS_TRAIL_EN, 1);
+		SENINF_BITS(base, DPHY_RX_DATA_LANE1_HS_PARAMETER,
+					RG_DPHY_RX_LD1_HS_TRAIL_EN, 1);
+		SENINF_BITS(base, DPHY_RX_DATA_LANE2_HS_PARAMETER,
+					RG_DPHY_RX_LD2_HS_TRAIL_EN, 1);
+		SENINF_BITS(base, DPHY_RX_DATA_LANE3_HS_PARAMETER,
+					RG_DPHY_RX_LD3_HS_TRAIL_EN, 1);
+	}
+	return 0;
+
+}
+
+static int set_settle(struct seninf_ctx *ctx, u16 settle)
+{
+
+	void *base = ctx->reg_ana_dphy_top[ctx->port];
+
+	int settle_delay_dt;
+
+	settle_delay_dt = settle;
+
+	SENINF_BITS(base, DPHY_RX_DATA_LANE0_HS_PARAMETER,
+			RG_CDPHY_RX_LD0_TRIO0_HS_SETTLE_PARAMETER,
+			settle_delay_dt);
+	SENINF_BITS(base, DPHY_RX_DATA_LANE1_HS_PARAMETER,
+			RG_CDPHY_RX_LD1_TRIO1_HS_SETTLE_PARAMETER,
+			settle_delay_dt);
+	SENINF_BITS(base, DPHY_RX_DATA_LANE2_HS_PARAMETER,
+			RG_CDPHY_RX_LD2_TRIO2_HS_SETTLE_PARAMETER,
+			settle_delay_dt);
+	SENINF_BITS(base, DPHY_RX_DATA_LANE3_HS_PARAMETER,
+			RG_CDPHY_RX_LD3_TRIO3_HS_SETTLE_PARAMETER,
+			settle_delay_dt);
+	return 0;
+}
+
+static int mtk_cam_seninf_get_quality(struct seninf_ctx *ctx, u32 *result)
+{
+	void *base_csi, *base_mux;
+	int j;
+	unsigned long debug_ft = 200;//FIXME
+
+	/* Seninf_csi status IRQ */
+	for (j = SENINF_1; j < _seninf_ops->seninf_num; j++) {
+		base_csi = ctx->reg_if_csi2[j];
+		result[0] = SENINF_READ_REG(base_csi, SENINF_CSI2_IRQ_STATUS);
+		if (result[0] & ~(0x324)) {
+			SENINF_WRITE_REG(base_csi, SENINF_CSI2_IRQ_STATUS,
+					 0xffffffff);
+		}
+	}
+	/* Check csi status again */
+	mdelay(debug_ft);
+	for (j = SENINF_1; j < _seninf_ops->seninf_num; j++) {
+		base_csi = ctx->reg_if_csi2[j];
+		result[0] = SENINF_READ_REG(base_csi, SENINF_CSI2_IRQ_STATUS);
+		dev_info(ctx->dev,
+			"SENINF%d_CSI2_IRQ_STATUS(0x%x)\n", j, result[0]);
+
+	}
+	base_csi = ctx->reg_if_csi2[ctx->seninfIdx];
+	result[0] = SENINF_READ_REG(base_csi, SENINF_CSI2_IRQ_STATUS);
+	dev_info(ctx->dev,
+		"SENINF%d_CSI2_IRQ_STATUS(0x%x)\n", ctx->seninfIdx, result[0]);
+
+	/* SENINF_MUX */
+	for (j = SENINF_MUX1; j < _seninf_ops->mux_num; j++) {
+		base_mux = ctx->reg_if_mux[j];
+		SENINF_BITS(base_mux, SENINF_MUX_CTRL_0, SENINF_MUX_EN, 1);
+		dev_info(ctx->dev,
+			"SENINF%d_MUX_CTRL0(0x%x) SENINF%d_MUX_CTRL1(0x%x) SENINF_MUX_IRQ_STATUS(0x%x) SENINF%d_MUX_SIZE(0x%x) SENINF_MUX_ERR_SIZE(0x%x) SENINF_MUX_EXP_SIZE(0x%x)\n",
+			j,
+			SENINF_READ_REG(base_mux, SENINF_MUX_CTRL_0),
+			j,
+			SENINF_READ_REG(base_mux, SENINF_MUX_CTRL_1),
+			SENINF_READ_REG(base_mux, SENINF_MUX_IRQ_STATUS),
+			j,
+			SENINF_READ_REG(base_mux, SENINF_MUX_SIZE),
+			SENINF_READ_REG(base_mux, SENINF_MUX_ERR_SIZE),
+			SENINF_READ_REG(base_mux, SENINF_MUX_IMG_SIZE));
+
+		if(SENINF_READ_REG(base_mux, SENINF_MUX_IRQ_STATUS) != 0)
+			result[1] = SENINF_READ_REG(base_mux, SENINF_MUX_SIZE);
+
+		if (SENINF_READ_REG(base_mux, SENINF_MUX_IRQ_STATUS) & 0x1) {
+			SENINF_WRITE_REG(base_mux, SENINF_MUX_IRQ_STATUS,
+					 0xffffffff);
+			mdelay(debug_ft);
+			dev_info(ctx->dev,
+				"after reset overrun, SENINF_MUX_IRQ_STATUS(0x%x) SENINF%d_MUX_SIZE(0x%x)\n",
+				SENINF_READ_REG(base_mux,
+						SENINF_MUX_IRQ_STATUS),
+				j,
+				SENINF_READ_REG(base_mux, SENINF_MUX_SIZE));
+		}
+	}
+
+	return 0;
+}
+
+
+int mtk_cam_scan_settle(struct seninf_ctx *ctx)
+{
+	u16 settle = 0, trail = 0;
+	u32 scan_result[2] = {0 , 0}; /* 0 for csi_irq, 1 for mux_size */
+
+	for (trail = 0; trail <= 0x50; trail += 8) {
+		set_trail(ctx, trail);
+		msleep(100);
+		for (settle = 0; settle <= 0x50; settle += 8) {
+			set_settle(ctx, settle);
+			msleep(100);
+			mtk_cam_seninf_get_quality(ctx, scan_result);
+			dev_info(ctx->dev,
+					"[%s] settle = 0x%x, trail = 0x%x, irq = 0x%x, mux_size = 0x%x\n",
+					__func__, settle, trail, scan_result[0], scan_result[1]);
+		}
+	}
+
+	return 0;
+}
+#endif
+
 struct mtk_cam_seninf_ops mtk_csi_phy_2_0 = {
 	._init_iomem = mtk_cam_seninf_init_iomem,
 	._init_port = mtk_cam_seninf_init_port,
@@ -3088,6 +3227,9 @@ struct mtk_cam_seninf_ops mtk_csi_phy_2_0 = {
 	._disable_all_cam_mux_vsync_irq = mtk_cam_seninf_disable_all_cam_mux_vsync_irq,
 	._debug = mtk_cam_seninf_debug,
 	._set_reg = mtk_cam_seninf_set_reg,
+#ifdef SCAN_SETTLE
+	._scan_settle = mtk_cam_scan_settle,
+#endif	
 	.mux_num = 8,
 #ifdef ISP7_1
 	.seninf_num = 4,

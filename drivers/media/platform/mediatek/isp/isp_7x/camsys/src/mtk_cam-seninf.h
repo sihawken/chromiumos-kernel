@@ -15,7 +15,7 @@
 
 /* def V4L2_MBUS_CSI2_IS_USER_DEFINED_DATA */
 #define SENINF_VC_ROUTING
-
+#define SCAN_SETTLE
 #define CSI_EFUSE_SET
 //#define SENINF_UT_DUMP
 

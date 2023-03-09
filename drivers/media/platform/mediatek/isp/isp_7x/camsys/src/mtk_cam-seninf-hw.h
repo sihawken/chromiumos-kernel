@@ -105,6 +105,7 @@ struct mtk_cam_seninf_ops {
 	int (*_debug)(struct seninf_ctx *ctx);
 	int (*_set_reg)(struct seninf_ctx *ctx, u32 key, u32 val);
 	ssize_t (*_show_err_status)(struct device *dev, struct device_attribute *attr, char *buf);
+	int (*_scan_settle)(struct seninf_ctx *ctx);
 	unsigned int seninf_num;
 	unsigned int mux_num;
 	unsigned int cam_mux_num;
