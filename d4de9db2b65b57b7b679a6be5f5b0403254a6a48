@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee686d1d_54b13e83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-03-09T12:30:45Z",
+      "side": 1,
+      "message": "arch/arm64/boot/dts/mediatek/mt8186.dtsi\nModified by the following patches\n+ [6818695507254 arm64: dts: mediatek: mt8186: Fix systimer 13 MHz clock description]\n+ [9be71e1f15092 arm64: dts: mt8186: Fix CPU map for single-cluster SoC]\n+ [fe2252332b2c2 arm64: dts: mediatek: mt8186: Fix watchdog compatible]\nResolution:\nThe conflict was introduced by [6818695507254 arm64: dts: mediatek: mt8186: Fix systimer 13 MHz clock description], apply upstream patch [b391efba57ff0 arm64: dts: mediatek: mt8186: Fix systimer 13 MHz clock description] to resolve the conflict.\nAnd apply the following patches on top of the previous patch.\n  -  apply stable patch [9be71e1f15092 arm64: dts: mt8186: Fix CPU map for single-cluster SoC]\n  -  apply stable patch [fe2252332b2c2 arm64: dts: mediatek: mt8186: Fix watchdog compatible]\n\narch/x86/kernel/cpu/bugs.c\nConflicts with “818e7525c10c FROMLIST: sched: Add a coresched command line option”\nResolution: Pick both changes and reorder the sequence.\n\ndrivers/media/usb/uvc/uvc_driver.c\nIncoming f7362c4c5af70 conflicts with “20afd639d8a0 FROMLIST: media: uvcvideo: Implement UVC_QUIRK_PRIVACY_DURING_STREAM”\nIncoming 7efc777740499 conflicts with “ad3d8c389580 BACKPORT: FROMLIST: media: uvcvideo: Limit power line control for Lenovo Integrated Camera”\nResolution:\nFor f7362c4c5af70 - pick both changes as they are unrelated.\nFor 7efc777740499 - apply the incoming change to the CrOS version.\n\nkernel/irq/irqdomain.c\nA series of FROMLIST commits (crrev.com/c/4048381-4048384) on cros branch make it difficult to merge, because some of them (crrev.com/4048384) has yet made to upstream, and some (crrev.com/c/4048383, crrev.com/c/4048382) are already upstream but one of the versions is different. \nResolution:\nRevert the following FROMLIST patches:\nrevert bd1096913a65 “FROMLIST: irqdomain: use per-domain mutex for associations”\nrevert 97445f5ff505 “FROMLIST: irqdomain: Fix domain-association race”\nrevert 2ab649f73143 “FROMLIST: irqdomain: Fix mapping-creation race”\nrevert 022208cb318d “FROMLIST: irqdomain: Look for existing mapping only once”\nApply the following incoming patches from the stable release. \napply 254b4d015c13e irqdomain: Fix association race. (this is the 97445f5ff505 “FROMLIST: irqdomain: Fix domain-association race” patch, but the content and subject were changed)\napply 3d5dea05ecee5 irqdomain: Fix disassociation race.\napply de66f498d1396 irqdomain: Look for existing mapping only once.\napply 3b85f838464c6 irqdomain: Drop bogus fwspec-mapping error handling.\napply 0ed2a3ff77f0a irqdomain: Refactor __irq_domain_alloc_irqs().\napply bdb9f0357ebe2 irqdomain: Fix mapping-creation race.\napply 416406605d847 irqdomain: Fix domain registration race.\nApply back the following patch and resolve the conflict introduced by the patch:\napply back bd1096913a65 “FROMLIST: irqdomain: use per-domain mutex for associations” and resolve the conflict - rename  __irq_domain_associate() to irq_domain_associate_locked() .",
+      "revId": "d4de9db2b65b57b7b679a6be5f5b0403254a6a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
