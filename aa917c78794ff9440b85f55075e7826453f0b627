@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca67583c_3ef98fed",
+        "filename": "security/chromiumos/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-03-10T17:27:14Z",
+      "side": 1,
+      "message": "Linux kernel development is not about \"leaving our options open\". It is about doing what is needed. Unnecessary configuration options just make the code less readable. I really do not see the point of it, and I really really really do not want to see this kind of code pollution proliferate. If you ever want to have to option to disable this feature you can make the necessary code changes at that time.",
+      "parentUuid": "e36fe3f1_8a03256e",
+      "revId": "aa917c78794ff9440b85f55075e7826453f0b627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9ed023b_4474a7db",
