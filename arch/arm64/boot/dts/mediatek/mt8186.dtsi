@@ -54,14 +54,12 @@
 				core5 {
 					cpu = <&cpu5>;
 				};
-			};
 
-			cluster1 {
-				core0 {
+				core6 {
 					cpu = <&cpu6>;
 				};
 
-				core1 {
+				core7 {
 					cpu = <&cpu7>;
 				};
 			};
@@ -266,6 +264,7 @@
 		};
 	};
 
+<<<<<<< HEAD   (1ec8a8 BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 	cluster0_opp: opp-table-0 {
 		compatible = "operating-points-v2";
 		opp-shared;
@@ -603,8 +602,14 @@
 
 	clk13m: oscillator-13m {
 		compatible = "fixed-clock";
+=======
+	clk13m: fixed-factor-clock-13m {
+		compatible = "fixed-factor-clock";
+>>>>>>> BRANCH (8a9239 Linux 6.1.16)
 		#clock-cells = <0>;
-		clock-frequency = <13000000>;
+		clocks = <&clk26m>;
+		clock-div = <2>;
+		clock-mult = <1>;
 		clock-output-names = "clk13m";
 	};
 
@@ -916,8 +921,7 @@
 		};
 
 		watchdog: watchdog@10007000 {
-			compatible = "mediatek,mt8186-wdt",
-				     "mediatek,mt6589-wdt";
+			compatible = "mediatek,mt8186-wdt";
 			mediatek,disable-extrst;
 			reg = <0 0x10007000 0 0x1000>;
 			#reset-cells = <1>;

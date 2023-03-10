@@ -25,6 +25,9 @@ static DEFINE_MUTEX(irq_domain_mutex);
 
 static struct irq_domain *irq_default_domain;
 
+static int irq_domain_alloc_irqs_locked(struct irq_domain *domain, int irq_base,
+					unsigned int nr_irqs, int node, void *arg,
+					bool realloc, const struct irq_affinity_desc *affinity);
 static void irq_domain_check_hierarchy(struct irq_domain *domain);
 
 struct irqchip_fwid {
@@ -123,23 +126,12 @@ void irq_domain_free_fwnode(struct fwnode_handle *fwnode)
 }
 EXPORT_SYMBOL_GPL(irq_domain_free_fwnode);
 
-/**
- * __irq_domain_add() - Allocate a new irq_domain data structure
- * @fwnode: firmware node for the interrupt controller
- * @size: Size of linear map; 0 for radix mapping only
- * @hwirq_max: Maximum number of interrupts supported by controller
- * @direct_max: Maximum value of direct maps; Use ~0 for no limit; 0 for no
- *              direct mapping
- * @ops: domain callbacks
- * @host_data: Controller private data pointer
- *
- * Allocates and initializes an irq_domain structure.
- * Returns pointer to IRQ domain, or NULL on failure.
- */
-struct irq_domain *__irq_domain_add(struct fwnode_handle *fwnode, unsigned int size,
-				    irq_hw_number_t hwirq_max, int direct_max,
-				    const struct irq_domain_ops *ops,
-				    void *host_data)
+static struct irq_domain *__irq_domain_create(struct fwnode_handle *fwnode,
+					      unsigned int size,
+					      irq_hw_number_t hwirq_max,
+					      int direct_max,
+					      const struct irq_domain_ops *ops,
+					      void *host_data)
 {
 	struct irqchip_fwid *fwid;
 	struct irq_domain *domain;
@@ -228,12 +220,44 @@ struct irq_domain *__irq_domain_add(struct fwnode_handle *fwnode, unsigned int s
 
 	irq_domain_check_hierarchy(domain);
 
+	return domain;
+}
+
+static void __irq_domain_publish(struct irq_domain *domain)
+{
 	mutex_lock(&irq_domain_mutex);
 	debugfs_add_domain_dir(domain);
 	list_add(&domain->link, &irq_domain_list);
 	mutex_unlock(&irq_domain_mutex);
 
 	pr_debug("Added domain %s\n", domain->name);
+}
+
+/**
+ * __irq_domain_add() - Allocate a new irq_domain data structure
+ * @fwnode: firmware node for the interrupt controller
+ * @size: Size of linear map; 0 for radix mapping only
+ * @hwirq_max: Maximum number of interrupts supported by controller
+ * @direct_max: Maximum value of direct maps; Use ~0 for no limit; 0 for no
+ *              direct mapping
+ * @ops: domain callbacks
+ * @host_data: Controller private data pointer
+ *
+ * Allocates and initializes an irq_domain structure.
+ * Returns pointer to IRQ domain, or NULL on failure.
+ */
+struct irq_domain *__irq_domain_add(struct fwnode_handle *fwnode, unsigned int size,
+				    irq_hw_number_t hwirq_max, int direct_max,
+				    const struct irq_domain_ops *ops,
+				    void *host_data)
+{
+	struct irq_domain *domain;
+
+	domain = __irq_domain_create(fwnode, size, hwirq_max, direct_max,
+				     ops, host_data);
+	if (domain)
+		__irq_domain_publish(domain);
+
 	return domain;
 }
 EXPORT_SYMBOL_GPL(__irq_domain_add);
@@ -539,6 +563,9 @@ static void irq_domain_disassociate(struct irq_domain *domain, unsigned int irq)
 		return;
 
 	hwirq = irq_data->hwirq;
+
+	mutex_lock(&irq_domain_mutex);
+
 	irq_set_status_flags(irq, IRQ_NOREQUEST);
 
 	/* remove chip and handler */
@@ -558,10 +585,17 @@ static void irq_domain_disassociate(struct irq_domain *domain, unsigned int irq)
 
 	/* Clear reverse map for this hwirq */
 	irq_domain_clear_mapping(domain, hwirq);
+
+	mutex_unlock(&irq_domain_mutex);
 }
 
+<<<<<<< HEAD   (1ec8a8 BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 static int __irq_domain_associate(struct irq_domain *domain, unsigned int virq,
 				  irq_hw_number_t hwirq)
+=======
+static int irq_domain_associate_locked(struct irq_domain *domain, unsigned int virq,
+				       irq_hw_number_t hwirq)
+>>>>>>> BRANCH (8a9239 Linux 6.1.16)
 {
 	struct irq_data *irq_data = irq_get_irq_data(virq);
 	int ret;
@@ -611,9 +645,15 @@ int irq_domain_associate(struct irq_domain *domain, unsigned int virq,
 {
 	int ret;
 
+<<<<<<< HEAD   (1ec8a8 BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 	mutex_lock(&domain->map_mutex);
 	ret = __irq_domain_associate(domain, virq, hwirq);
 	mutex_unlock(&domain->map_mutex);
+=======
+	mutex_lock(&irq_domain_mutex);
+	ret = irq_domain_associate_locked(domain, virq, hwirq);
+	mutex_unlock(&irq_domain_mutex);
+>>>>>>> BRANCH (8a9239 Linux 6.1.16)
 
 	return ret;
 }
@@ -678,6 +718,7 @@ unsigned int irq_create_direct_mapping(struct irq_domain *domain)
 EXPORT_SYMBOL_GPL(irq_create_direct_mapping);
 #endif
 
+<<<<<<< HEAD   (1ec8a8 BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 static unsigned int __irq_create_mapping_affinity(struct irq_domain *domain,
 						  irq_hw_number_t hwirq,
 						  const struct irq_affinity_desc *affinity)
@@ -696,6 +737,26 @@ static unsigned int __irq_create_mapping_affinity(struct irq_domain *domain,
 	}
 
 	if (__irq_domain_associate(domain, virq, hwirq)) {
+=======
+static unsigned int irq_create_mapping_affinity_locked(struct irq_domain *domain,
+						       irq_hw_number_t hwirq,
+						       const struct irq_affinity_desc *affinity)
+{
+	struct device_node *of_node = irq_domain_get_of_node(domain);
+	int virq;
+
+	pr_debug("irq_create_mapping(0x%p, 0x%lx)\n", domain, hwirq);
+
+	/* Allocate a virtual interrupt number */
+	virq = irq_domain_alloc_descs(-1, 1, hwirq, of_node_to_nid(of_node),
+				      affinity);
+	if (virq <= 0) {
+		pr_debug("-> virq allocation failed\n");
+		return 0;
+	}
+
+	if (irq_domain_associate_locked(domain, virq, hwirq)) {
+>>>>>>> BRANCH (8a9239 Linux 6.1.16)
 		irq_free_desc(virq);
 		return 0;
 	}
@@ -731,7 +792,11 @@ unsigned int irq_create_mapping_affinity(struct irq_domain *domain,
 		return 0;
 	}
 
+<<<<<<< HEAD   (1ec8a8 BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 	mutex_lock(&domain->map_mutex);
+=======
+	mutex_lock(&irq_domain_mutex);
+>>>>>>> BRANCH (8a9239 Linux 6.1.16)
 
 	/* Check if mapping already exists */
 	virq = irq_find_mapping(domain, hwirq);
@@ -740,9 +805,15 @@ unsigned int irq_create_mapping_affinity(struct irq_domain *domain,
 		goto out;
 	}
 
+<<<<<<< HEAD   (1ec8a8 BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 	virq = __irq_create_mapping_affinity(domain, hwirq, affinity);
 out:
 	mutex_unlock(&domain->map_mutex);
+=======
+	virq = irq_create_mapping_affinity_locked(domain, hwirq, affinity);
+out:
+	mutex_unlock(&irq_domain_mutex);
+>>>>>>> BRANCH (8a9239 Linux 6.1.16)
 
 	return virq;
 }
@@ -811,7 +882,11 @@ unsigned int irq_create_fwspec_mapping(struct irq_fwspec *fwspec)
 	if (WARN_ON(type & ~IRQ_TYPE_SENSE_MASK))
 		type &= IRQ_TYPE_SENSE_MASK;
 
+<<<<<<< HEAD   (1ec8a8 BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 	mutex_lock(&domain->map_mutex);
+=======
+	mutex_lock(&irq_domain_mutex);
+>>>>>>> BRANCH (8a9239 Linux 6.1.16)
 
 	/*
 	 * If we've already configured this interrupt,
@@ -833,8 +908,15 @@ unsigned int irq_create_fwspec_mapping(struct irq_fwspec *fwspec)
 		 */
 		if (irq_get_trigger_type(virq) == IRQ_TYPE_NONE) {
 			irq_data = irq_get_irq_data(virq);
+<<<<<<< HEAD   (1ec8a8 BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 			if (!irq_data)
 				goto err;
+=======
+			if (!irq_data) {
+				virq = 0;
+				goto out;
+			}
+>>>>>>> BRANCH (8a9239 Linux 6.1.16)
 
 			irqd_set_trigger_type(irq_data, type);
 			goto out;
@@ -842,33 +924,65 @@ unsigned int irq_create_fwspec_mapping(struct irq_fwspec *fwspec)
 
 		pr_warn("type mismatch, failed to map hwirq-%lu for %s!\n",
 			hwirq, of_node_full_name(to_of_node(fwspec->fwnode)));
+<<<<<<< HEAD   (1ec8a8 BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 		goto err;
+=======
+		virq = 0;
+		goto out;
+>>>>>>> BRANCH (8a9239 Linux 6.1.16)
 	}
 
 	if (irq_domain_is_hierarchy(domain)) {
+<<<<<<< HEAD   (1ec8a8 BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 		virq = irq_domain_alloc_irqs(domain, 1, NUMA_NO_NODE, fwspec);
 		if (virq <= 0)
 			goto err;
+=======
+		virq = irq_domain_alloc_irqs_locked(domain, -1, 1, NUMA_NO_NODE,
+						    fwspec, false, NULL);
+		if (virq <= 0) {
+			virq = 0;
+			goto out;
+		}
+>>>>>>> BRANCH (8a9239 Linux 6.1.16)
 	} else {
 		/* Create mapping */
+<<<<<<< HEAD   (1ec8a8 BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 		virq = __irq_create_mapping_affinity(domain, hwirq, NULL);
+=======
+		virq = irq_create_mapping_affinity_locked(domain, hwirq, NULL);
+>>>>>>> BRANCH (8a9239 Linux 6.1.16)
 		if (!virq)
+<<<<<<< HEAD   (1ec8a8 BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 			goto err;
+=======
+			goto out;
+>>>>>>> BRANCH (8a9239 Linux 6.1.16)
 	}
 
 	irq_data = irq_get_irq_data(virq);
+<<<<<<< HEAD   (1ec8a8 BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 	if (!irq_data) {
 		if (irq_domain_is_hierarchy(domain))
 			irq_domain_free_irqs(virq, 1);
 		else
 			irq_dispose_mapping(virq);
 		goto err;
+=======
+	if (WARN_ON(!irq_data)) {
+		virq = 0;
+		goto out;
+>>>>>>> BRANCH (8a9239 Linux 6.1.16)
 	}
 
 	/* Store trigger type */
 	irqd_set_trigger_type(irq_data, type);
 out:
+<<<<<<< HEAD   (1ec8a8 BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 	mutex_unlock(&domain->map_mutex);
+=======
+	mutex_unlock(&irq_domain_mutex);
+>>>>>>> BRANCH (8a9239 Linux 6.1.16)
 
 	return virq;
 err:
@@ -1132,12 +1246,15 @@ struct irq_domain *irq_domain_create_hierarchy(struct irq_domain *parent,
 	struct irq_domain *domain;
 
 	if (size)
-		domain = irq_domain_create_linear(fwnode, size, ops, host_data);
+		domain = __irq_domain_create(fwnode, size, size, 0, ops, host_data);
 	else
-		domain = irq_domain_create_tree(fwnode, ops, host_data);
+		domain = __irq_domain_create(fwnode, 0, ~0, 0, ops, host_data);
+
 	if (domain) {
 		domain->parent = parent;
 		domain->flags |= flags;
+
+		__irq_domain_publish(domain);
 	}
 
 	return domain;
@@ -1456,6 +1573,52 @@ int irq_domain_alloc_irqs_hierarchy(struct irq_domain *domain,
 	return domain->ops->alloc(domain, irq_base, nr_irqs, arg);
 }
 
+static int irq_domain_alloc_irqs_locked(struct irq_domain *domain, int irq_base,
+					unsigned int nr_irqs, int node, void *arg,
+					bool realloc, const struct irq_affinity_desc *affinity)
+{
+	int i, ret, virq;
+
+	if (realloc && irq_base >= 0) {
+		virq = irq_base;
+	} else {
+		virq = irq_domain_alloc_descs(irq_base, nr_irqs, 0, node,
+					      affinity);
+		if (virq < 0) {
+			pr_debug("cannot allocate IRQ(base %d, count %d)\n",
+				 irq_base, nr_irqs);
+			return virq;
+		}
+	}
+
+	if (irq_domain_alloc_irq_data(domain, virq, nr_irqs)) {
+		pr_debug("cannot allocate memory for IRQ%d\n", virq);
+		ret = -ENOMEM;
+		goto out_free_desc;
+	}
+
+	ret = irq_domain_alloc_irqs_hierarchy(domain, virq, nr_irqs, arg);
+	if (ret < 0)
+		goto out_free_irq_data;
+
+	for (i = 0; i < nr_irqs; i++) {
+		ret = irq_domain_trim_hierarchy(virq + i);
+		if (ret)
+			goto out_free_irq_data;
+	}
+
+	for (i = 0; i < nr_irqs; i++)
+		irq_domain_insert_irq(virq + i);
+
+	return virq;
+
+out_free_irq_data:
+	irq_domain_free_irq_data(virq, nr_irqs);
+out_free_desc:
+	irq_free_descs(virq, nr_irqs);
+	return ret;
+}
+
 /**
  * __irq_domain_alloc_irqs - Allocate IRQs from domain
  * @domain:	domain to allocate from
@@ -1482,7 +1645,7 @@ int __irq_domain_alloc_irqs(struct irq_domain *domain, int irq_base,
 			    unsigned int nr_irqs, int node, void *arg,
 			    bool realloc, const struct irq_affinity_desc *affinity)
 {
-	int i, ret, virq;
+	int ret;
 
 	if (domain == NULL) {
 		domain = irq_default_domain;
@@ -1490,49 +1653,11 @@ int __irq_domain_alloc_irqs(struct irq_domain *domain, int irq_base,
 			return -EINVAL;
 	}
 
-	if (realloc && irq_base >= 0) {
-		virq = irq_base;
-	} else {
-		virq = irq_domain_alloc_descs(irq_base, nr_irqs, 0, node,
-					      affinity);
-		if (virq < 0) {
-			pr_debug("cannot allocate IRQ(base %d, count %d)\n",
-				 irq_base, nr_irqs);
-			return virq;
-		}
-	}
-
-	if (irq_domain_alloc_irq_data(domain, virq, nr_irqs)) {
-		pr_debug("cannot allocate memory for IRQ%d\n", virq);
-		ret = -ENOMEM;
-		goto out_free_desc;
-	}
-
 	mutex_lock(&irq_domain_mutex);
-	ret = irq_domain_alloc_irqs_hierarchy(domain, virq, nr_irqs, arg);
-	if (ret < 0) {
-		mutex_unlock(&irq_domain_mutex);
-		goto out_free_irq_data;
-	}
-
-	for (i = 0; i < nr_irqs; i++) {
-		ret = irq_domain_trim_hierarchy(virq + i);
-		if (ret) {
-			mutex_unlock(&irq_domain_mutex);
-			goto out_free_irq_data;
-		}
-	}
-	
-	for (i = 0; i < nr_irqs; i++)
-		irq_domain_insert_irq(virq + i);
+	ret = irq_domain_alloc_irqs_locked(domain, irq_base, nr_irqs, node, arg,
+					   realloc, affinity);
 	mutex_unlock(&irq_domain_mutex);
 
-	return virq;
-
-out_free_irq_data:
-	irq_domain_free_irq_data(virq, nr_irqs);
-out_free_desc:
-	irq_free_descs(virq, nr_irqs);
 	return ret;
 }
 EXPORT_SYMBOL_GPL(__irq_domain_alloc_irqs);
@@ -1893,6 +2018,13 @@ void irq_domain_set_info(struct irq_domain *domain, unsigned int virq,
 	irq_set_chip_and_handler_name(virq, chip, handler, handler_name);
 	irq_set_chip_data(virq, chip_data);
 	irq_set_handler_data(virq, handler_data);
+}
+
+static int irq_domain_alloc_irqs_locked(struct irq_domain *domain, int irq_base,
+					unsigned int nr_irqs, int node, void *arg,
+					bool realloc, const struct irq_affinity_desc *affinity)
+{
+	return -EINVAL;
 }
 
 static void irq_domain_check_hierarchy(struct irq_domain *domain)
