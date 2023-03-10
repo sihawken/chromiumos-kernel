@@ -7,7 +7,11 @@
  */
 
 #include <linux/atomic.h>
+<<<<<<< HEAD   (4cd026 UPSTREAM: ASoC: SOF: topology: Add helper to get/put widget )
 #include <linux/dmi.h>
+=======
+#include <linux/bits.h>
+>>>>>>> BRANCH (bb4e87 Linux 6.1.16-rc2)
 #include <linux/gpio/consumer.h>
 #include <linux/kernel.h>
 #include <linux/list.h>
@@ -2422,6 +2426,7 @@ MODULE_PARM_DESC(timeout, "Streaming control requests timeout");
  * Driver initialization and cleanup
  */
 
+<<<<<<< HEAD   (4cd026 UPSTREAM: ASoC: SOF: topology: Add helper to get/put widget )
 static const struct uvc_menu_info power_line_frequency_controls_uvc11[] = {
 	{ 0, "Disabled" },
 	{ 1, "50 Hz" },
@@ -2463,6 +2468,8 @@ static const struct uvc_control_mapping uvc_ctrl_power_line_mapping_limited = {
 	.menu_count	= ARRAY_SIZE(power_line_frequency_controls_limited),
 };
 
+=======
+>>>>>>> BRANCH (bb4e87 Linux 6.1.16-rc2)
 static const struct uvc_device_info uvc_ctrl_power_line_limited = {
 	.mappings = (const struct uvc_control_mapping *[]) {
 		&uvc_ctrl_power_line_mapping_limited,
