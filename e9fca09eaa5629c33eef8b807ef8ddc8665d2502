@@ -16,6 +16,24 @@
       "message": "This is wrong. The patch introducing map_mutex needs to be reverted first because the problem is solved differently upstream. Actually, all of\n\nbd1096913a65 FROMLIST: irqdomain: use per-domain mutex for associations\n97445f5ff505 FROMLIST: irqdomain: Fix domain-association race\n2ab649f73143 FROMLIST: irqdomain: Fix mapping-creation race\n022208cb318d FROMLIST: irqdomain: Look for existing mapping only once\n\nneed to be reverted before the merge because the same set of patches is picked from upstream in the stable release.",
       "revId": "e9fca09eaa5629c33eef8b807ef8ddc8665d2502",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8a2e1d5_8bbeea6c",
+        "filename": "kernel/irq/irqdomain.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-03-10T19:29:03Z",
+      "side": 0,
+      "message": "After the merge, possibly pick the remaining upstream patches into this file to pick up the upstream version of \"irqdomain: use per-domain mutex for associations\".",
+      "parentUuid": "5aa70be6_d8ce0d61",
+      "revId": "e9fca09eaa5629c33eef8b807ef8ddc8665d2502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
