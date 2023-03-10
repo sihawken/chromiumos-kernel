@@ -16,6 +16,24 @@
       "message": "Still referenced below in line 2475/2452.",
       "revId": "dbbd44d2d874bc93295ebacfa0b4adc569559ba1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2106aa48_89f187d4",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2459,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-03-10T08:18:11Z",
+      "side": 0,
+      "message": "uvc_ctrl_power_line_mapping_limited has been moved to drivers/media/usb/uvc/uvc_ctrl.c in \"7efc77774049 media: uvcvideo: Refactor power_line_frequency_controls_limited\".",
+      "parentUuid": "58f9cb97_3cbd337c",
+      "revId": "dbbd44d2d874bc93295ebacfa0b4adc569559ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

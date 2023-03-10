@@ -33,6 +33,24 @@
       "message": "drivers/media/usb/uvc/uvc_driver.c:2441:3: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mfield designator \u0027menu_count\u0027 does not refer to any field in type \u0027const struct uvc_control_mapping\u0027\u001b[0m\n        .menu_count     \u003d ARRAY_SIZE(power_line_frequency_controls_uvc11),\n\u001b[0;1;32m         ^\n\u001b[0m1 error generated.\nmake[6]: *** [/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-6_1-6.1.16_rc2-r124/work/chromeos-kernel-6_1-6.1.16_rc2/scripts/Makefile.build:250: drivers/media/usb/uvc/uvc_driver.o] Error 1",
       "revId": "d4de9db2b65b57b7b679a6be5f5b0403254a6a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41faa717_45188b67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-03-10T08:18:11Z",
+      "side": 1,
+      "message": "Thanks, this is a side effect of the incoming patch [f7362c4c5af70 media: uvcvideo: Implement mask for V4L2_CTRL_TYPE_MENU]. The menu_count has to be removed, and a new menu_mask field needs to be added.",
+      "parentUuid": "27c8570b_8bf55ef4",
+      "revId": "d4de9db2b65b57b7b679a6be5f5b0403254a6a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
