@@ -921,7 +921,12 @@ static inline int uvc_ctrl_rollback(struct uvc_fh *handle)
 int uvc_ctrl_get(struct uvc_video_chain *chain, struct v4l2_ext_control *xctrl);
 int uvc_ctrl_set(struct uvc_fh *handle, struct v4l2_ext_control *xctrl);
 int uvc_ctrl_is_accessible(struct uvc_video_chain *chain, u32 v4l2_id,
+<<<<<<< HEAD   (b2848b BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 			   bool read);
+=======
+			   const struct v4l2_ext_controls *ctrls,
+			   unsigned long ioctl);
+>>>>>>> BRANCH (abddfc Linux 5.15.99)
 
 int uvc_xu_ctrl_query(struct uvc_video_chain *chain,
 		      struct uvc_xu_control_query *xqry);

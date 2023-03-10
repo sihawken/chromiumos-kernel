@@ -366,7 +366,7 @@
 #define CDC_RX_DSD1_CFG2			(0x0F8C)
 #define RX_MAX_OFFSET				(0x0F8C)
 
-#define MCLK_FREQ		9600000
+#define MCLK_FREQ		19200000
 
 #define RX_MACRO_RATES (SNDRV_PCM_RATE_8000 | SNDRV_PCM_RATE_16000 |\
 			SNDRV_PCM_RATE_32000 | SNDRV_PCM_RATE_48000 |\
@@ -3499,7 +3499,11 @@ static int rx_macro_register_mclk_output(struct rx_macro *rx)
 	struct clk_init_data init;
 	int ret;
 
+<<<<<<< HEAD   (b2848b BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 	parent_clk_name = __clk_get_name(rx->npl);
+=======
+	parent_clk_name = __clk_get_name(rx->mclk);
+>>>>>>> BRANCH (abddfc Linux 5.15.99)
 
 	init.name = clk_name;
 	init.ops = &swclk_gate_ops;
@@ -3556,10 +3560,13 @@ static int rx_macro_probe(struct platform_device *pdev)
 	rx->fsgen = devm_clk_get(dev, "fsgen");
 	if (IS_ERR(rx->fsgen))
 		return PTR_ERR(rx->fsgen);
+<<<<<<< HEAD   (b2848b BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 
 	rx->pds = lpass_macro_pds_init(dev);
 	if (IS_ERR(rx->pds))
 		return PTR_ERR(rx->pds);
+=======
+>>>>>>> BRANCH (abddfc Linux 5.15.99)
 
 	base = devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR(base)) {
@@ -3579,7 +3586,11 @@ static int rx_macro_probe(struct platform_device *pdev)
 
 	/* set MCLK and NPL rates */
 	clk_set_rate(rx->mclk, MCLK_FREQ);
+<<<<<<< HEAD   (b2848b BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 	clk_set_rate(rx->npl, 2 * MCLK_FREQ);
+=======
+	clk_set_rate(rx->npl, MCLK_FREQ);
+>>>>>>> BRANCH (abddfc Linux 5.15.99)
 
 	ret = clk_prepare_enable(rx->macro);
 	if (ret)
@@ -3610,6 +3621,7 @@ static int rx_macro_probe(struct platform_device *pdev)
 					      ARRAY_SIZE(rx_macro_dai));
 	if (ret)
 		goto err_clkout;
+<<<<<<< HEAD   (b2848b BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 
 
 	pm_runtime_set_autosuspend_delay(dev, 3000);
@@ -3632,7 +3644,22 @@ err_dcodec:
 	clk_disable_unprepare(rx->macro);
 err:
 	lpass_macro_pds_exit(rx->pds);
+=======
+>>>>>>> BRANCH (abddfc Linux 5.15.99)
 
+	return 0;
+
+err_clkout:
+	clk_disable_unprepare(rx->fsgen);
+err_fsgen:
+	clk_disable_unprepare(rx->npl);
+err_npl:
+	clk_disable_unprepare(rx->mclk);
+err_mclk:
+	clk_disable_unprepare(rx->dcodec);
+err_dcodec:
+	clk_disable_unprepare(rx->macro);
+err:
 	return ret;
 }
 
@@ -3646,8 +3673,11 @@ static int rx_macro_remove(struct platform_device *pdev)
 	clk_disable_unprepare(rx->macro);
 	clk_disable_unprepare(rx->dcodec);
 
+<<<<<<< HEAD   (b2848b BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 	lpass_macro_pds_exit(rx->pds);
 
+=======
+>>>>>>> BRANCH (abddfc Linux 5.15.99)
 	return 0;
 }
 

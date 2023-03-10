@@ -1412,6 +1412,7 @@ static int va_macro_probe(struct platform_device *pdev)
 
 	va->dev = dev;
 
+<<<<<<< HEAD   (b2848b BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 	va->macro = devm_clk_get_optional(dev, "macro");
 	if (IS_ERR(va->macro))
 		return PTR_ERR(va->macro);
@@ -1427,6 +1428,13 @@ static int va_macro_probe(struct platform_device *pdev)
 	va->pds = lpass_macro_pds_init(dev);
 	if (IS_ERR(va->pds))
 		return PTR_ERR(va->pds);
+=======
+	ret = devm_clk_bulk_get_optional(dev, VA_NUM_CLKS_MAX, va->clks);
+	if (ret) {
+		dev_err(dev, "Error getting VA Clocks (%d)\n", ret);
+		return ret;
+	}
+>>>>>>> BRANCH (abddfc Linux 5.15.99)
 
 	ret = of_property_read_u32(dev->of_node, "qcom,dmic-sample-rate",
 				   &sample_rate);
