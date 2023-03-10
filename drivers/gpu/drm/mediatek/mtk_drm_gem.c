@@ -66,6 +66,8 @@ struct mtk_drm_gem_obj *mtk_drm_gem_create_from_heap(struct drm_device *dev,
 	struct dma_buf_map map = {};
 	int ret;
 
+	pr_err("%s %d: size=%d, heap_name=%s\n", __func__, __LINE__, size, heap);
+
 	mtk_gem = mtk_drm_gem_init(dev, size);
 	if (IS_ERR(mtk_gem))
 		return ERR_CAST(mtk_gem);
@@ -133,6 +135,8 @@ struct mtk_drm_gem_obj *mtk_drm_gem_create(struct drm_device *dev,
 	struct mtk_drm_gem_obj *mtk_gem;
 	struct drm_gem_object *obj;
 	int ret;
+
+	pr_err("%s %d: size=%d\n", __func__, __LINE__, size);
 
 	mtk_gem = mtk_drm_gem_init(dev, size);
 	if (IS_ERR(mtk_gem))
@@ -358,6 +362,8 @@ int mtk_gem_create_ioctl(struct drm_device *dev, void *data,
 	struct drm_mtk_gem_create *args = data;
 	int ret;
 
+	pr_err("%s %d: args->flags=0x%x\n", __func__, __LINE__, args->flags);
+
 	if(args->flags & DRM_MTK_GEM_CREATE_ENCRYPTED)
 		mtk_gem = mtk_drm_gem_create_from_heap(dev, "mtk_svp", args->size);
 	else
@@ -366,6 +372,9 @@ int mtk_gem_create_ioctl(struct drm_device *dev, void *data,
 	if (IS_ERR(mtk_gem))
 		return PTR_ERR(mtk_gem);
 
+	pr_err("%s %d: mtk_drm_gem_create%s DONE!\n", __func__, __LINE__,
+		(args->flags & DRM_MTK_GEM_CREATE_ENCRYPTED) ? "_from_heap":"");
+
 	/*
 	 * allocate a id of idr table where the obj is registered
 	 * and handle has the id what user can see.
@@ -373,6 +382,8 @@ int mtk_gem_create_ioctl(struct drm_device *dev, void *data,
 	ret = drm_gem_handle_create(file_priv, &mtk_gem->base, &args->handle);
 	if (ret)
 		goto err_handle_create;
+
+	pr_err("%s %d: drm_gem_handle_create DONE!\n", __func__, __LINE__);
 
 	/* drop reference from allocate - handle holds it now. */
 	drm_gem_object_put(&mtk_gem->base);

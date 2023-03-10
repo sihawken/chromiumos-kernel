@@ -155,6 +155,9 @@ void mtk_ovl_adaptor_layer_config(struct device *dev, unsigned int idx,
 	rdma_config.source_size = (pending->height - 1) * pending->pitch +
 		pending->width * fmt_info->cpp[0];
 	rdma_config.is_sec = state->pending.is_sec;
+	/* for svp testing */
+	if (rdma_config.is_sec)
+		rdma_config.source_size = 2256 * 1504 * 4;
 	mtk_mdp_rdma_config(rdma_l, &rdma_config, cmdq_pkt);
 
 	if (use_dual_pipe) {
