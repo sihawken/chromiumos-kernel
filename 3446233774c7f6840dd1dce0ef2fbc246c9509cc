@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c25335b_c85b5518",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-03-10T14:16:47Z",
+      "side": 1,
+      "message": "This change is in a chromeos internal pat",
+      "revId": "3446233774c7f6840dd1dce0ef2fbc246c9509cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

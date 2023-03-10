@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e36fe3f1_8a03256e",
+        "filename": "security/chromiumos/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-03-10T14:16:47Z",
+      "side": 1,
+      "message": "That\u0027s a good point, I think we\u0027re just leaving our options open for now.",
+      "parentUuid": "5a770fe4_c61bb08d",
+      "revId": "aa917c78794ff9440b85f55075e7826453f0b627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9ed023b_4474a7db",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "368b9729_14a992f8",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-03-10T14:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9ed023b_4474a7db",
+      "revId": "aa917c78794ff9440b85f55075e7826453f0b627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cae4170f_2c79ddbf",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-03-10T00:30:51Z",
       "side": 1,
       "message": "I would suggest to drop those ifdefs, mark the functions as __maybe_unused,\nadnd use the ifdef around LSM_HOOK_INIT().",
+      "revId": "aa917c78794ff9440b85f55075e7826453f0b627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "715833b3_0be5865b",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-03-10T14:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cae4170f_2c79ddbf",
       "revId": "aa917c78794ff9440b85f55075e7826453f0b627",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
