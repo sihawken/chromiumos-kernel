@@ -132,6 +132,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "322c3ab6_f507417c",
+        "filename": "drivers/media/platform/camx/cam_core/cam_context_utils.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-03-10T15:09:22Z",
+      "side": 1,
+      "message": "I asked because there was a change of behaviour compared to the previous verwsion.\n\nWhat about the offset parameter at  cam_mem_get_cpu_buf()  ? Thanks!",
+      "parentUuid": "f1afbe90_51a100ca",
+      "revId": "40b6b039ee863fcade1c03436ac2c21ae4a9c922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5d01646_2bb3468c",
         "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/cam_jpeg_hw_mgr.c",
         "patchSetId": 3
