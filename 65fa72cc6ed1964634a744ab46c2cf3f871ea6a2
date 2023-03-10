@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d605ecf_b3e169e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-03-10T09:26:00Z",
+      "side": 1,
+      "message": "This is a documentation patch the the chain in b:266649126 is missing. Adding Cq-Depend to block this patch until the chain is landed.",
+      "revId": "65fa72cc6ed1964634a744ab46c2cf3f871ea6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
