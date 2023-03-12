@@ -6916,6 +6916,7 @@ static u8 drm_mode_cea_vic(const struct drm_connector *connector,
  *
  * HDMI 1.4 (CTA-861-D) VIC range: [1..64]
  * HDMI 2.0 (CTA-861-F) VIC range: [1..107]
+<<<<<<< HEAD   (b2848b BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
  *
  * If the sink lists the VIC in CTA VDB, assume it's fine, regardless of HDMI
  * version.
@@ -6924,6 +6925,12 @@ static u8 vic_for_avi_infoframe(const struct drm_connector *connector, u8 vic)
 {
 	if (!is_hdmi2_sink(connector) && vic > 64 &&
 	    !cta_vdb_has_vic(connector, vic))
+=======
+ */
+static u8 vic_for_avi_infoframe(const struct drm_connector *connector, u8 vic)
+{
+	if (!is_hdmi2_sink(connector) && vic > 64)
+>>>>>>> BRANCH (abddfc Linux 5.15.99)
 		return 0;
 
 	return vic;

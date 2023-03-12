@@ -149,9 +149,16 @@ static void vc4_dpi_encoder_enable(struct drm_encoder *encoder)
 	}
 	drm_connector_list_iter_end(&conn_iter);
 
+<<<<<<< HEAD   (b2848b BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 	/* Default to 24bit if no connector or format found. */
 	dpi_c |= VC4_SET_FIELD(DPI_FORMAT_24BIT_888_RGB, DPI_FORMAT);
+=======
+	if (connector) {
+		if (connector->display_info.num_bus_formats) {
+			u32 bus_format = connector->display_info.bus_formats[0];
+>>>>>>> BRANCH (abddfc Linux 5.15.99)
 
+<<<<<<< HEAD   (b2848b BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
 	if (connector) {
 		if (connector->display_info.num_bus_formats) {
 			u32 bus_format = connector->display_info.bus_formats[0];
@@ -179,6 +186,29 @@ static void vc4_dpi_encoder_enable(struct drm_encoder *encoder)
 				break;
 			case MEDIA_BUS_FMT_RGB565_1X16:
 				dpi_c |= VC4_SET_FIELD(DPI_FORMAT_16BIT_565_RGB_3,
+=======
+			switch (bus_format) {
+			case MEDIA_BUS_FMT_RGB888_1X24:
+				dpi_c |= VC4_SET_FIELD(DPI_FORMAT_24BIT_888_RGB,
+						       DPI_FORMAT);
+				break;
+			case MEDIA_BUS_FMT_BGR888_1X24:
+				dpi_c |= VC4_SET_FIELD(DPI_FORMAT_24BIT_888_RGB,
+						       DPI_FORMAT);
+				dpi_c |= VC4_SET_FIELD(DPI_ORDER_BGR,
+						       DPI_ORDER);
+				break;
+			case MEDIA_BUS_FMT_RGB666_1X24_CPADHI:
+				dpi_c |= VC4_SET_FIELD(DPI_FORMAT_18BIT_666_RGB_2,
+						       DPI_FORMAT);
+				break;
+			case MEDIA_BUS_FMT_RGB666_1X18:
+				dpi_c |= VC4_SET_FIELD(DPI_FORMAT_18BIT_666_RGB_1,
+						       DPI_FORMAT);
+				break;
+			case MEDIA_BUS_FMT_RGB565_1X16:
+				dpi_c |= VC4_SET_FIELD(DPI_FORMAT_16BIT_565_RGB_1,
+>>>>>>> BRANCH (abddfc Linux 5.15.99)
 						       DPI_FORMAT);
 				break;
 			default:
@@ -193,6 +223,12 @@ static void vc4_dpi_encoder_enable(struct drm_encoder *encoder)
 
 		if (connector->display_info.bus_flags & DRM_BUS_FLAG_DE_LOW)
 			dpi_c |= DPI_OUTPUT_ENABLE_INVERT;
+<<<<<<< HEAD   (b2848b BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech)
+=======
+	} else {
+		/* Default to 24bit if no connector found. */
+		dpi_c |= VC4_SET_FIELD(DPI_FORMAT_24BIT_888_RGB, DPI_FORMAT);
+>>>>>>> BRANCH (abddfc Linux 5.15.99)
 	}
 
 	if (mode->flags & DRM_MODE_FLAG_CSYNC) {
