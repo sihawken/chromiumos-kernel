@@ -771,6 +771,7 @@ static struct i2c_driver ps8640_driver = {
 	.driver = {
 		.name = "ps8640",
 		.of_match_table = ps8640_match,
+		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
 		.pm = &ps8640_pm_ops,
 	},
 };
