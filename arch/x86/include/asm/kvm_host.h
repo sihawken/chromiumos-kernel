@@ -43,7 +43,8 @@
 /* memory slots that are not exposed to userspace */
 #define KVM_PRIVATE_MEM_SLOTS 3
 
-#define KVM_HALT_POLL_NS_DEFAULT 200000
+#define KVM_HALT_POLL_NS_DEFAULT 180000
+#define KVM_HALT_POLL_NS_SHRINK_DEFAULT 2 /* shrink by half */
 
 #define KVM_IRQCHIP_NUM_PINS  KVM_IOAPIC_NUM_PINS
 

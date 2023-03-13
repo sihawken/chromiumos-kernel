@@ -85,8 +85,12 @@ unsigned int halt_poll_ns_grow_start = 10000; /* 10us */
 module_param(halt_poll_ns_grow_start, uint, 0644);
 EXPORT_SYMBOL_GPL(halt_poll_ns_grow_start);
 
-/* Default resets per-vcpu halt_poll_ns . */
-unsigned int halt_poll_ns_shrink;
+/* Default resets per-vcpu halt_poll_ns. Architectures can override the value*/
+#ifndef KVM_HALT_POLL_NS_SHRINK_DEFAULT
+#define KVM_HALT_POLL_NS_SHRINK_DEFAULT 0
+#endif
+
+unsigned int halt_poll_ns_shrink = KVM_HALT_POLL_NS_SHRINK_DEFAULT;
 module_param(halt_poll_ns_shrink, uint, 0644);
 EXPORT_SYMBOL_GPL(halt_poll_ns_shrink);
 
