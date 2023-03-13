@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c43516_97608217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-03-13T15:00:42Z",
+      "side": 1,
+      "message": "Should this change be applied to the 5.15 and 6.1 kernels as well?",
+      "revId": "8b4b15a81237d38037d3c419f0b9acab4a60930d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
