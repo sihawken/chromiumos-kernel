@@ -16,6 +16,24 @@
       "message": "Should this change be applied to the 5.15 and 6.1 kernels as well?",
       "revId": "8b4b15a81237d38037d3c419f0b9acab4a60930d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bbc16c5_9ba2a787",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2023-03-13T15:11:10Z",
+      "side": 1,
+      "message": "Hi Drew, the change is only effective for chrome box project. Chrome book project did not have similar issue. And Ville cc this patch to stable@vger.kernel.org as well. I think it will be available on stable kernel branch very soon.",
+      "parentUuid": "64c43516_97608217",
+      "revId": "8b4b15a81237d38037d3c419f0b9acab4a60930d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
