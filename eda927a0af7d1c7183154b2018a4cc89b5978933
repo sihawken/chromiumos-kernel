@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1b40d74_c686a0aa",
+        "filename": "drivers/media/usb/uvc/uvcvideo.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-03-13T06:51:21Z",
+      "side": 0,
+      "message": "Keep CrOS change",
+      "revId": "eda927a0af7d1c7183154b2018a4cc89b5978933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01fa3790_2fc3b40a",
+        "filename": "drivers/net/wireless/mediatek/mt76/mt76x02_beacon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-03-13T06:51:21Z",
+      "side": 0,
+      "message": "Keep Cros change.",
+      "revId": "eda927a0af7d1c7183154b2018a4cc89b5978933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
