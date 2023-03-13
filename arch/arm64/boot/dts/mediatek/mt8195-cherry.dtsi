@@ -37,6 +37,13 @@
 		stdout-path = "serial0:115200n8";
 	};
 
+	firmware {
+		optee {
+			compatible = "linaro,optee-tz";
+			method = "smc";
+		};
+	};
+
 	memory@40000000 {
 		device_type = "memory";
 		reg = <0 0x40000000 0 0x80000000>;
@@ -144,6 +151,11 @@
 		snd_dma_mem_reserved: snd_dma_mem_region {
 			compatible = "shared-dma-pool";
 			reg = <0 0x60D80000 0 0x0100000>;
+			no-map;
+		};
+
+		optee_reserved: optee@43200000 {
+			reg = <0 0x43200000 0 0x00c00000>;
 			no-map;
 		};
 	};
