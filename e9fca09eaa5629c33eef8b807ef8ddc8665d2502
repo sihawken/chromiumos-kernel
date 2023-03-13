@@ -34,6 +34,24 @@
       "parentUuid": "5aa70be6_d8ce0d61",
       "revId": "e9fca09eaa5629c33eef8b807ef8ddc8665d2502",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddd406f9_e8f1f9d8",
+        "filename": "kernel/irq/irqdomain.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-03-13T03:50:35Z",
+      "side": 0,
+      "message": "\"irqdomain: use per-domain mutex for associations\" has yet been made upstream, I will open a bug to track. Thanks.",
+      "parentUuid": "d8a2e1d5_8bbeea6c",
+      "revId": "e9fca09eaa5629c33eef8b807ef8ddc8665d2502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
