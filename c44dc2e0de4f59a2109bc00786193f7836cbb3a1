@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4145c455_d8994db3",
+        "filename": "drivers/media/platform/chv3/chv3-dp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-03-13T20:21:08Z",
+      "side": 1,
+      "message": "I see a lot of these comments are register names. I recommend a h file with stuff like\n```\n#define DPCD_ADDR_DPCD_REV 0\n```\n\nFeel free to ignore me if too early.",
+      "range": {
+        "startLine": 105,
+        "startChar": 20,
+        "endLine": 105,
+        "endChar": 38
+      },
+      "revId": "c44dc2e0de4f59a2109bc00786193f7836cbb3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2db22cd3_ce37c46d",
+        "filename": "drivers/media/platform/chv3/chv3-fb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-03-13T20:21:08Z",
+      "side": 1,
+      "message": "Neat, This is going to be fun!",
+      "range": {
+        "startLine": 78,
+        "startChar": 23,
+        "endLine": 78,
+        "endChar": 39
+      },
+      "revId": "c44dc2e0de4f59a2109bc00786193f7836cbb3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
