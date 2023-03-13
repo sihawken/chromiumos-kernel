@@ -18,9 +18,11 @@
  */
 #include <linux/bio.h>
 #include <linux/blkdev.h>
+#include <linux/crc32.h>
 #include <linux/chromeos_platform.h>
 #include <linux/device.h>
 #include <linux/device-mapper.h>
+#include <linux/efi.h>
 #include <linux/err.h>
 #include <linux/genhd.h>
 #include <linux/kernel.h>
@@ -36,6 +38,46 @@
 #define DM_MSG_PREFIX "verity-chromeos"
 #define DMVERROR "DMVERROR"
 
+struct gpt_header {
+	__le64 signature;
+	__le32 revision;
+	__le32 header_size;
+	__le32 header_crc32;
+	__le32 reserved1;
+	__le64 my_lba;
+	__le64 alternate_lba;
+	__le64 first_usable_lba;
+	__le64 last_usable_lba;
+	efi_guid_t disk_guid;
+	__le64 partition_entry_lba;
+	__le32 num_partition_entries;
+	__le32 sizeof_partition_entry;
+	__le32 partition_entry_array_crc32;
+
+	/* The rest of the logical block is reserved by UEFI and must be zero.
+	 * EFI standard handles this by:
+	 *
+	 * uint8_t		reserved2[ BlockSize - 92 ];
+	 */
+} __packed;
+
+struct chromeos_kernel_gpt_attributes {
+	u64 efi_spec:48;
+	u64 priority:4;
+	u64 tries:4;
+	u64 success:1;
+	u64 unused:7;
+} __packed;
+
+struct gpt_entry {
+	efi_guid_t partition_type_guid;
+	efi_guid_t unique_partition_guid;
+	__le64 starting_lba;
+	__le64 ending_lba;
+	struct chromeos_kernel_gpt_attributes attributes;
+	__le16 partition_name[72/sizeof(__le16)];
+} __packed;
+
 static void chromeos_invalidate_kernel_endio(struct bio *bio)
 {
 	if (bio->bi_status) {
@@ -50,6 +92,7 @@ static int chromeos_invalidate_kernel_submit(struct bio *bio,
 					     struct block_device *bdev,
 					     unsigned int op,
 					     unsigned int op_flags,
+					     sector_t sector,
 					     struct page *page)
 {
 	DECLARE_COMPLETION_ONSTACK(wait);
@@ -62,7 +105,7 @@ static int chromeos_invalidate_kernel_submit(struct bio *bio,
 	bio->bi_end_io = chromeos_invalidate_kernel_endio;
 	bio_set_dev(bio, bdev);
 
-	bio->bi_iter.bi_sector = 0;
+	bio->bi_iter.bi_sector = sector;
 	bio->bi_vcnt = 1;
 	bio->bi_iter.bi_idx = 0;
 	bio->bi_iter.bi_size = block_size;
@@ -171,6 +214,7 @@ static int chromeos_invalidate_kernel_bio(struct block_device *root_bdev)
 	if (chromeos_invalidate_kernel_submit(bio, bdev,
 					      REQ_OP_READ,
 					      REQ_SYNC | REQ_PREFLUSH,
+					      0,
 					      page)) {
 		ret = -1;
 		goto failed_to_submit_read;
@@ -211,7 +255,7 @@ static int chromeos_invalidate_kernel_bio(struct block_device *root_bdev)
 	 * committed to non-volatile storage.
 	 */
 	if (chromeos_invalidate_kernel_submit(bio, bdev, REQ_OP_WRITE,
-					      REQ_SYNC | REQ_FUA, page)) {
+					      REQ_SYNC | REQ_FUA, 0, page)) {
 		ret = -1;
 		goto failed_to_submit_write;
 	}
@@ -232,6 +276,201 @@ failed_bio_alloc:
 	if (dev_mode)
 		blkdev_put(bdev, dev_mode);
 failed_to_read:
+	return ret;
+}
+
+static inline __le32
+efi_crc32(const void *buf, unsigned long len)
+{
+	return cpu_to_le32(crc32(~0L, buf, len) ^ ~0L);
+}
+
+static int chromeos_gpt_io_submit(struct bio *bio,
+				  struct block_device *bdev,
+				  unsigned int op,
+				  unsigned int op_flags,
+				  bool primary,
+				  struct page *hdr_page,
+				  struct page *tbl_page)
+{
+	size_t block_size = bdev_logical_block_size(bdev);
+	size_t sectors_per_lba = block_size >> SECTOR_SHIFT;
+	sector_t nr_sectors = part_nr_sects_read(&bdev->bd_disk->part0);
+	sector_t hdr_sector =
+		primary
+		// Physical LBA 1
+		? sectors_per_lba
+		// Or the last LBA of the device
+		: nr_sectors - sectors_per_lba;
+	int tbl_sector =
+		primary
+		// Next physical LBA after header
+		? hdr_sector + sectors_per_lba
+		// 16k before header, per EFI standard
+		: hdr_sector - 16 * 1024 / block_size;
+
+	bio_reset(bio);
+	if (chromeos_invalidate_kernel_submit(bio, bdev,
+					      op, op_flags,
+					      hdr_sector,
+					      hdr_page)) {
+		return  -1;
+	}
+
+	bio_reset(bio);
+	if (chromeos_invalidate_kernel_submit(bio, bdev,
+					      op, op_flags,
+					      tbl_sector,
+					      tbl_page)) {
+		return  -1;
+	}
+
+	return 0;
+}
+
+static int chromeos_update_gpt_counter(struct page *hdr_page,
+				       struct page *tbl_page,
+				       u8 partno)
+{
+	struct gpt_header *header = page_address(hdr_page);
+	struct gpt_entry *entries = page_address(tbl_page);
+	struct gpt_entry *active_entry = &entries[partno];
+
+	if (active_entry->attributes.tries == 0)
+		return -1;
+
+	active_entry->attributes.tries--;
+	header->partition_entry_array_crc32 =
+		efi_crc32((const unsigned char *) (entries),
+		(u64)le32_to_cpu(header->num_partition_entries) *
+		le32_to_cpu(header->sizeof_partition_entry));
+	header->header_crc32 = 0;
+	header->header_crc32 = efi_crc32((const unsigned char *) (header),
+		le32_to_cpu(header->header_size));
+
+	return 0;
+}
+
+static int chromeos_handle_retries(struct bio *bio,
+				   dev_t devt,
+				   u8 partno,
+				   bool primary,
+				   struct page *hdr_page,
+				   struct page *tbl_page)
+{
+	struct block_device *bdev;
+	fmode_t dev_mode = 0;
+	int ret = 0;
+
+	dev_mode = FMODE_READ;
+	bdev = blkdev_get_by_dev(devt, dev_mode,
+				 chromeos_handle_retries);
+	if (IS_ERR(bdev)) {
+		DMERR("update_tries: could not open device for reading: %d",
+		      PTR_ERR(bdev));
+		dev_mode = 0;
+		ret = -1;
+		goto failed;
+	}
+
+	/*
+	 * Request read operation with REQ_PREFLUSH flag to ensure that the
+	 * cache of non-volatile storage device has been flushed before read is
+	 * started.
+	 */
+	if (chromeos_gpt_io_submit(bio, bdev, REQ_OP_READ,
+				   REQ_SYNC | REQ_PREFLUSH, primary,
+				   hdr_page, tbl_page)) {
+		DMERR("update_tries: failed reading %s GPT",
+		      primary ? "primary" : "secondary");
+		ret = -1;
+		goto failed;
+	}
+
+	if (chromeos_update_gpt_counter(hdr_page, tbl_page, partno)) {
+		DMERR("update_tries: retries exceeded");
+		ret = -1;
+		goto failed;
+	}
+
+	/* The block dev was being changed on read. Let's reopen here. */
+	blkdev_put(bdev, dev_mode);
+	dev_mode = FMODE_WRITE;
+	bdev = blkdev_get_by_dev(devt, dev_mode,
+				 chromeos_handle_retries);
+	if (IS_ERR(bdev)) {
+		DMERR("update_tries: could not open device for writing");
+		dev_mode = 0;
+		ret = -1;
+		goto failed;
+	}
+
+	/*
+	 * Request write operation with REQ_FUA flag to ensure that I/O
+	 * completion for the write is signaled only after the data has been
+	 * committed to non-volatile storage.
+	 */
+
+	if (chromeos_gpt_io_submit(bio, bdev, REQ_OP_WRITE,
+				   REQ_SYNC | REQ_FUA, primary,
+				   hdr_page, tbl_page)) {
+		DMERR("update_tries: failed writing %s GPT",
+		      primary ? "primary" : "secondary");
+		ret = -1;
+		goto failed;
+	}
+
+failed:
+	if (dev_mode)
+		blkdev_put(bdev, dev_mode);
+
+	if (!ret)
+		DMERR("update_tries: updated %s GPT",
+		      primary ? "primary" : "secondary");
+
+	return ret;
+}
+
+static int chromeos_update_tries(struct block_device *root_bdev)
+{
+	int ret = 0;
+	struct bio *bio;
+	struct page *hdr_page = NULL;
+	struct page *tbl_page = NULL;
+	dev_t devt = MKDEV(root_bdev->bd_disk->major, 0);
+	u8 kernel_partno = root_bdev->bd_partno - 2;
+
+	bio = bio_alloc(GFP_NOIO, 1);
+	if (!bio) {
+		ret = -1;
+		goto failed_bio_alloc;
+	}
+
+	hdr_page = alloc_page(GFP_NOIO);
+	tbl_page = alloc_page(GFP_NOIO);
+	if (!hdr_page || !tbl_page) {
+		ret = -ENOMEM;
+		goto failed;
+	}
+
+	if (chromeos_handle_retries(bio, devt, kernel_partno, true,
+				    hdr_page, tbl_page) ||
+	    chromeos_handle_retries(bio, devt, kernel_partno, false,
+				    hdr_page, tbl_page)) {
+		DMERR("update_tries: retry failed, will invalidated kernel.");
+		ret = -1;
+		goto failed;
+	}
+
+	DMERR("update_tries: completed.");
+	ret = 0;
+failed:
+	if (hdr_page)
+		__free_page(hdr_page);
+	if (tbl_page)
+		__free_page(tbl_page);
+	bio_put(bio);
+failed_bio_alloc:
 	return ret;
 }
 
@@ -260,15 +499,8 @@ static int error_handler(struct notifier_block *nb, unsigned long transient,
 	err->behavior = DM_VERITY_ERROR_BEHAVIOR_PANIC;
 	if (transient)
 		return 0;
-
-	/* TODO(wad) Implement phase 2:
-	 * - Attempt to read the dev_status_offset from the hash dev.
-	 * - If the status offset is 0, replace the first byte of the sector
-	 *   with 01 and panic().
-	 * - If the status offset is not 0, invalidate the associated kernel
-	 *   partition, then reboot.
-	 * - make user space tools clear the last sector
-	 */
+	if (chromeos_update_tries(err->dev))
+		return 0;
 	if (chromeos_invalidate_kernel(err->dev))
 		chromeos_set_need_recovery();
 	return 0;
