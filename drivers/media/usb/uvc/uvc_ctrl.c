@@ -6,6 +6,7 @@
  *          Laurent Pinchart (laurent.pinchart@ideasonboard.com)
  */
 
+#include <asm/barrier.h>
 #include <linux/kernel.h>
 #include <linux/list.h>
 #include <linux/module.h>
@@ -1457,7 +1458,12 @@ static void uvc_ctrl_status_event_work(struct work_struct *work)
 
 	uvc_ctrl_status_event(w->chain, w->ctrl, w->data);
 
+<<<<<<< HEAD   (678e5e UPSTREAM: wifi: rtw89: fix parsing offset for MCC C2H)
 	if (atomic_read(&dev->flush_status))
+=======
+	/* The barrier is needed to synchronize with uvc_status_stop(). */
+	if (smp_load_acquire(&dev->flush_status))
+>>>>>>> BRANCH (e5f315 Linux 5.10.173)
 		return;
 
 	/* Resubmit the URB. */
