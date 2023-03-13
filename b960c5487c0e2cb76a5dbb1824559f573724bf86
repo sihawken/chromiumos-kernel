@@ -34,6 +34,23 @@
       "parentUuid": "b5e96f6a_61dcedf6",
       "revId": "b960c5487c0e2cb76a5dbb1824559f573724bf86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4e8f01c_a2e0c5f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-03-13T18:28:49Z",
+      "side": 1,
+      "message": "Hi Guenter, any idea why we\u0027d be seeing a linking failure on amd64-generic and arm64-generic?",
+      "revId": "b960c5487c0e2cb76a5dbb1824559f573724bf86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
