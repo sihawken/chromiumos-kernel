@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "484583c4_30d390da",
+        "filename": "security/chromiumos/Kconfig",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-03-14T18:58:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fa81874_78b5c9ce",
+      "revId": "a28a012c386e8a4ca084593d3820c9273c31b241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce70fc31_5b8e070a",
