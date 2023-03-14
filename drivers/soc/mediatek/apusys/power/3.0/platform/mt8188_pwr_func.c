@@ -10,7 +10,7 @@
 #include <linux/uaccess.h>
 
 #include "apu_top.h"
-#include "aputop_rpmsg.h"
+#include "apu-pwr.h"
 #include "mt8188_apupwr.h"
 #include "mt8188_apupwr_prot.h"
 
@@ -113,10 +113,12 @@ void mt8188_aputop_opp_limit(struct aputop_func_param *aputop,
 }
 
 #if IS_ENABLED(CONFIG_DEBUG_FS)
-static int aputop_dbg_set_parameter(int param, int argc, int *args)
+static int aputop_dbg_set_parameter(struct apu_power *apupwr,
+				    int param,
+				    int argc, int *args)
 {
 	int ret = 0, i;
-	struct aputop_rpmsg_data rpmsg_data;
+	struct apupwr_rpmsg_data rpmsg_data;
 
 	for (i = 0 ; i < argc ; i++) {
 		if (args[i] < -1 || args[i] >= INT_MAX) {
@@ -125,16 +127,16 @@ static int aputop_dbg_set_parameter(int param, int argc, int *args)
 		}
 	}
 
-	memset(&rpmsg_data, 0, sizeof(struct aputop_rpmsg_data));
+	memset(&rpmsg_data, 0, sizeof(struct apupwr_rpmsg_data));
 
 	switch (param) {
 	case APUPWR_DBG_DEV_CTL:
 		if (argc == 3) {
-			rpmsg_data.cmd = APUTOP_DEV_CTL;
+			rpmsg_data.cmd = APUPWR_DEV_CTL;
 			rpmsg_data.data0 = args[0]; /* cluster_id */
 			rpmsg_data.data1 = args[1]; /* device_id */
 			rpmsg_data.data2 = args[2]; /* POWER_ON/POWER_OFF */
-			aputop_send_rpmsg(&rpmsg_data, 100);
+			apu_power_tx_send(apupwr, &rpmsg_data, 100);
 		} else {
 			pr_info("%s invalid param num:%d\n", __func__, argc);
 			ret = -EINVAL;
@@ -142,11 +144,11 @@ static int aputop_dbg_set_parameter(int param, int argc, int *args)
 		break;
 	case APUPWR_DBG_DEV_SET_OPP:
 		if (argc == 3) {
-			rpmsg_data.cmd = APUTOP_DEV_SET_OPP;
+			rpmsg_data.cmd = APUPWR_DEV_SET_OPP;
 			rpmsg_data.data0 = args[0]; /* cluster_id */
 			rpmsg_data.data1 = args[1]; /* device_id */
 			rpmsg_data.data2 = args[2]; /* opp */
-			aputop_send_rpmsg(&rpmsg_data, 100);
+			apu_power_tx_send(apupwr, &rpmsg_data, 100);
 		} else {
 			pr_info("%s invalid param num:%d\n", __func__, argc);
 			ret = -EINVAL;
@@ -162,9 +164,9 @@ static int aputop_dbg_set_parameter(int param, int argc, int *args)
 		break;
 	case APUPWR_DBG_DUMP_OPP_TBL:
 		if (argc == 1) {
-			rpmsg_data.cmd = APUTOP_DUMP_OPP_TBL;
+			rpmsg_data.cmd = APUPWR_DUMP_OPP_TBL;
 			rpmsg_data.data0 = args[0]; /* pseudo data */
-			aputop_send_rpmsg(&rpmsg_data, 100);
+			apu_power_tx_send(apupwr, &rpmsg_data, 100);
 		} else {
 			pr_info("%s invalid param num:%d\n", __func__, argc);
 			ret = -EINVAL;
@@ -172,9 +174,9 @@ static int aputop_dbg_set_parameter(int param, int argc, int *args)
 		break;
 	case APUPWR_DBG_CURR_STATUS:
 		if (argc == 1) {
-			rpmsg_data.cmd = APUTOP_CURR_STATUS;
+			rpmsg_data.cmd = APUPWR_CURR_STATUS;
 			rpmsg_data.data0 = args[0]; /* pseudo data */
-			aputop_send_rpmsg(&rpmsg_data, 100);
+			apu_power_tx_send(apupwr, &rpmsg_data, 100);
 		} else {
 			pr_info("%s invalid param num:%d\n", __func__, argc);
 			ret = -EINVAL;
@@ -182,12 +184,12 @@ static int aputop_dbg_set_parameter(int param, int argc, int *args)
 		break;
 	case APUPWR_DBG_PROFILING:
 		if (argc == 2) {
-			rpmsg_data.cmd = APUTOP_PWR_PROFILING;
+			rpmsg_data.cmd = APUPWR_PWR_PROFILING;
 			/* 0:clean, 1:result, 2:allow bit, 3:allow bitmask */
 			rpmsg_data.data0 = args[0];
 			/* value of allow bit/bitmask */
 			rpmsg_data.data1 = args[1]; /* allow bitmask */
-			aputop_send_rpmsg(&rpmsg_data, 100);
+			apu_power_tx_send(apupwr, &rpmsg_data, 100);
 		} else {
 			pr_info("%s invalid param num:%d\n", __func__, argc);
 			ret = -EINVAL;
@@ -195,9 +197,9 @@ static int aputop_dbg_set_parameter(int param, int argc, int *args)
 		break;
 	case APUPWR_DBG_DPIDLE_SKIP:
 		if (argc == 1) {
-			rpmsg_data.cmd = APUTOP_DPIDLE_SKIP;
+			rpmsg_data.cmd = APUPWR_DPIDLE_SKIP;
 			rpmsg_data.data0 = args[0]; /* 0: disable 1: enable */
-			aputop_send_rpmsg(&rpmsg_data, 100);
+			apu_power_tx_send(apupwr, &rpmsg_data, 100);
 			pr_info("%s set apu dpidle_ctl: %d\n",
 				__func__, args[0]);
 		} else {
@@ -355,17 +357,18 @@ static int aputop_show_curr_status(struct seq_file *s, void *unused)
 
 static int apu_top_dbg_show(struct seq_file *s, void *unused)
 {
+	struct apu_power *apupwr = (struct apu_power *)s->private;
 	int ret = 0;
 	int args[1] = {0};
-	enum aputop_rpmsg_cmd cmd = get_curr_rpmsg_cmd();
+	enum apupwr_rpmsg_cmd cmd = get_curr_rpmsg_cmd(apupwr);
 
-	pr_info("%s for aputop_rpmsg_cmd : %d\n", __func__, cmd);
+	pr_info("%s for apupwr_rpmsg_cmd : %d\n", __func__, cmd);
 
-	if (cmd == APUTOP_DUMP_OPP_TBL) {
-		aputop_dbg_set_parameter(APUPWR_DBG_DUMP_OPP_TBL, 1, args);
+	if (cmd == APUPWR_DUMP_OPP_TBL) {
+		aputop_dbg_set_parameter(apupwr, APUPWR_DBG_DUMP_OPP_TBL, 1, args);
 		ret = aputop_show_opp_tbl(s, unused);
-	} else if (cmd == APUTOP_CURR_STATUS) {
-		aputop_dbg_set_parameter(APUPWR_DBG_CURR_STATUS, 1, args);
+	} else if (cmd == APUPWR_CURR_STATUS) {
+		aputop_dbg_set_parameter(apupwr, APUPWR_DBG_CURR_STATUS, 1, args);
 		ret = aputop_show_curr_status(s, unused);
 	} else {
 		pr_info("%s not support this cmd (%d)\n",
@@ -383,10 +386,11 @@ int mt8188_apu_top_dbg_open(struct inode *inode, struct file *file)
 }
 
 #define MAX_ARG 4
-ssize_t mt8188_apu_top_dbg_write(
-		struct file *flip, const char __user *buffer,
-		size_t count, loff_t *f_pos)
+ssize_t mt8188_apu_top_dbg_write(struct file *flip,
+				 const char __user *buffer,
+				 size_t count, loff_t *f_pos)
 {
+	struct apu_power *apupwr = file_inode(flip)->i_private;
 	char *tmp, *token, *cursor;
 	int ret, i, param;
 	unsigned int args[MAX_ARG];
@@ -399,7 +403,7 @@ ssize_t mt8188_apu_top_dbg_write(
 
 	ret = copy_from_user(tmp, buffer, count);
 	if (ret) {
-		pr_info("[%s] copy_from_user failed, ret=%d\n", __func__, ret);
+		dev_err(apupwr->dev, "copy_from_user failed, ret=%d\n", ret);
 		goto out;
 	}
 
@@ -423,7 +427,7 @@ ssize_t mt8188_apu_top_dbg_write(
 		param = APUPWR_DBG_DPIDLE_SKIP;
 	else {
 		ret = -EINVAL;
-		pr_info("no power param[%s]!\n", token);
+		dev_err(apupwr->dev, "no power param[%s]!\n", token);
 		goto out;
 	}
 
@@ -431,12 +435,12 @@ ssize_t mt8188_apu_top_dbg_write(
 	for (i = 0; i < MAX_ARG && (token = strsep(&cursor, " ")); i++) {
 		ret = kstrtoint(token, 10, &args[i]);
 		if (ret) {
-			pr_info("fail to parse args[%d](%s)", i, token);
+			dev_err(apupwr->dev, "fail to parse args[%d]\n", i);
 			goto out;
 		}
 	}
 
-	aputop_dbg_set_parameter(param, i, args);
+	aputop_dbg_set_parameter(apupwr, param, i, args);
 	ret = count;
 out:
 	kfree(tmp);
@@ -452,14 +456,14 @@ int mt8188_apu_top_rpmsg_cb(int cmd, void *data, int len, void *priv,
 	int total_tbl_size = 0;
 	struct tiny_dvfs_opp_tbl *tmp_opp_tbl;
 
-	switch ((enum aputop_rpmsg_cmd)cmd) {
-	case APUTOP_DEV_CTL:
-	case APUTOP_DEV_SET_OPP:
-	case APUTOP_PWR_PROFILING:
-	case APUTOP_DPIDLE_SKIP:
+	switch ((enum apupwr_rpmsg_cmd)cmd) {
+	case APUPWR_DEV_CTL:
+	case APUPWR_DEV_SET_OPP:
+	case APUPWR_PWR_PROFILING:
+	case APUPWR_DPIDLE_SKIP:
 		/* do nothing */
 		break;
-	case APUTOP_DUMP_OPP_TBL:
+	case APUPWR_DUMP_OPP_TBL:
 		tbl_size = ((struct tiny_dvfs_opp_tbl *)data)->tbl_size;
 		total_tbl_size = sizeof(*opp_tbl) +
 				tbl_size * sizeof(struct tiny_dvfs_opp_entry);
@@ -489,7 +493,7 @@ int mt8188_apu_top_rpmsg_cb(int cmd, void *data, int len, void *priv,
 		memcpy(opp_tbl, data, total_tbl_size);
 
 		break;
-	case APUTOP_CURR_STATUS:
+	case APUPWR_CURR_STATUS:
 		if (len == sizeof(curr_info)) {
 			memcpy(&curr_info,
 				(struct apu_pwr_curr_info *)data, len);

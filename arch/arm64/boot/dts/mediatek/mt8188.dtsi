@@ -1945,7 +1945,8 @@
 			};
 
 			apu_top_rpmsg {
-				compatible = "mediatek,aputop-rpmsg";
+				compatible = "mediatek,apupwr-tx-rpmsg";
+				// john todo: modify mediatek,rpmsg-name to apupwr-tx-rpmsg (need to modify fw code)
 				mediatek,rpmsg-name = "apu_top_3_rpmsg";
 			};
 

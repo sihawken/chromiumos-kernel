@@ -96,30 +96,6 @@ enum dvfs_device_id {
 	DVFS_DEV_MAX,
 };
 
-enum apupw_reg {
-	sys_spm,
-	bcrm_fmem_pdn,
-	apu_rcx,
-	apu_vcore,
-	apu_md32_mbox,
-	apu_rpc,
-	apu_pcu,
-	apu_ao_ctl,
-	apu_pll,
-	apu_acc,
-	apu_are0,
-	apu_are1,
-	apu_are2,
-	apu_acx0,
-	apu_acx0_rpc_lite,
-	APUPW_MAX_REGS,
-};
-
-struct apu_power {
-	void __iomem *regs[APUPW_MAX_REGS];
-	unsigned int phy_addr[APUPW_MAX_REGS];
-};
-
 struct rpc_status_dump {
 	uint32_t rpc_reg_status;
 	uint32_t conn_reg_status;
