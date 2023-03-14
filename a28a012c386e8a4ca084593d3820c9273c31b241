@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "558a0247_0f05b14d",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-03-14T18:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce70fc31_5b8e070a",
+      "revId": "a28a012c386e8a4ca084593d3820c9273c31b241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f528ccdc_57c0230e",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4afb37d2_affedcf4",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-03-14T18:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f528ccdc_57c0230e",
+      "revId": "a28a012c386e8a4ca084593d3820c9273c31b241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "430c4c2e_cb0877fa",
@@ -82,6 +118,24 @@
       "writtenOn": "2023-03-14T18:40:53Z",
       "side": 1,
       "message": "extra and unnecessary empty line. I would suggest to run patches through \"checkpatch --strict\" which alerts about coding style issues.",
+      "revId": "a28a012c386e8a4ca084593d3820c9273c31b241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4771589_4993407e",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-03-14T18:57:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "430c4c2e_cb0877fa",
       "revId": "a28a012c386e8a4ca084593d3820c9273c31b241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
