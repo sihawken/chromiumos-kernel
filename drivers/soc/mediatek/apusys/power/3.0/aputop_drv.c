@@ -16,13 +16,12 @@
 #include <linux/uaccess.h>
 
 #include "apu_top.h"
-#include "aputop_rpmsg.h"
+#include "apu-pwr.h"
 #include <apu_top_entry.h>
 
 const struct apupwr_plat_data *pwr_data;
 
 struct platform_device *this_pdev;
-static struct apupwr_dbg aputop_dbg;
 static int aputop_func_sel;
 static DEFINE_MUTEX(aputop_func_mtx);
 
@@ -163,22 +162,47 @@ static const struct file_operations aputop_dbg_fops = {
 	.write = aputop_dbg_write,
 };
 
-int aputop_dbg_init(struct apusys_core_info *info)
+/* john: caller is mdw, move to apu_top_3 itself */
+// int aputop_dbg_init(struct apusys_core_info *info)
+// {
+// 	/* creating power file */
+// 	aputop_dbg.file = debugfs_create_file("power", (0644),
+// 			info->dbg_root, NULL, &aputop_dbg_fops);
+// 	if (IS_ERR_OR_NULL(aputop_dbg.file)) {
+// 		pr_info("failed to create \"power\" debug file.\n");
+// 		return -1;
+// 	}
+
+// 	return 0;
+// }
+
+// void aputop_dbg_exit(void)
+// {
+// 	debugfs_remove(aputop_dbg.file);
+// }
+
+/* john modify for upstream */
+struct dentry *apu_power_debugfs;
+
+void apu_power_debugfs_init(struct apu_power *apupwr)
 {
-	/* creating power file */
-	aputop_dbg.file = debugfs_create_file("power", (0644),
-			info->dbg_root, NULL, &aputop_dbg_fops);
-	if (IS_ERR_OR_NULL(aputop_dbg.file)) {
-		pr_info("failed to create \"power\" debug file.\n");
-		return -1;
+	int ret;
+
+	apu_power_debugfs = debugfs_create_dir("apu_power",
+					       apupwr->dbg_root);
+	ret = IS_ERR_OR_NULL(apu_power_debugfs);
+	if (ret) {
+		dev_err(apupwr->dev, "failed to create debug dir.\n");
+		apu_power_debugfs = NULL;
 	}
 
-	return 0;
+	debugfs_create_file("power", (0644),
+			    apu_power_debugfs, apupwr, &aputop_dbg_fops);
 }
 
-void aputop_dbg_exit(void)
+void apu_power_debugfs_exit(void)
 {
-	debugfs_remove(aputop_dbg.file);
+	debugfs_remove_recursive(apu_power_debugfs);
 }
 #endif
 
@@ -193,23 +217,10 @@ int apu_top_3_init(void)
 		return -1;
 	}
 
-	pr_info("%s register rpmsg driver...\n", __func__);
-	ret = aputop_register_rpmsg();
-	if (ret) {
-		pr_info("failed to register aputop rpmsg driver\n");
-		goto register_rpmsg_fail;
-	}
-
 	return ret;
-
-register_rpmsg_fail:
-	platform_driver_unregister(&apu_top_drv);
-
-	return -1;
 }
 
 void apu_top_3_exit(void)
 {
-	aputop_unregister_rpmsg();
 	platform_driver_unregister(&apu_top_drv);
 }

@@ -23,17 +23,17 @@
 extern const struct apupwr_plat_data *pwr_data;
 
 enum aputop_func_id {
-	APUTOP_FUNC_PWR_OFF = 0,
-	APUTOP_FUNC_PWR_ON,
-	APUTOP_FUNC_OPP_LIMIT_HAL,
-	APUTOP_FUNC_OPP_LIMIT_DBG,
-	APUTOP_FUNC_DUMP_REG,
-	APUTOP_FUNC_DRV_CFG, /* 5 */
-	APUTOP_FUNC_IPI_TEST,	// test for wakeup apu through ipi flow
-	APUTOP_FUNC_ARE_DUMP1, /* 7 */
-	APUTOP_FUNC_ARE_DUMP2,
-	APUTOP_FUNC_BOOT_HOST,	// to support multi-user
-	APUTOP_FUNC_MAX_ID,
+	APUPWR_FUNC_PWR_OFF = 0,
+	APUPWR_FUNC_PWR_ON,
+	APUPWR_FUNC_OPP_LIMIT_HAL,
+	APUPWR_FUNC_OPP_LIMIT_DBG,
+	APUPWR_FUNC_DUMP_REG,
+	APUPWR_FUNC_DRV_CFG, /* 5 */
+	APUPWR_FUNC_IPI_TEST,	// test for wakeup apu through ipi flow
+	APUPWR_FUNC_ARE_DUMP1, /* 7 */
+	APUPWR_FUNC_ARE_DUMP2,
+	APUPWR_FUNC_BOOT_HOST,	// to support multi-user
+	APUPWR_FUNC_MAX_ID,
 };
 
 struct aputop_func_param {

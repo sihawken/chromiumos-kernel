@@ -33,4 +33,3 @@ config MTK_APUSYS_DEBUG
 	  analysis resource issues, such as starvation.
 	  Disable, if you don't need them.
 
-source "drivers/soc/mediatek/apusys/power/Kconfig"
