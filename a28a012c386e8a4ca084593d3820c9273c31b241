@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db0f6d82_6f117541",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-03-14T18:14:46Z",
+      "side": 1,
+      "message": "Hi all, PTAL, I had to redo this with a config option so I could make a dependency on SECURITY_CHROMIUMOS and BLK_DEV_DM otherwise it would fail the amd64 and arm64-generic builds like so: https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8786697056926146081/+/u/install_packages/call_chromite.api.SysrootService_InstallPackages/call_response:_chromeos-kernel-5_10/sys-kernel_chromeos-kernel-5_10_log",
+      "revId": "a28a012c386e8a4ca084593d3820c9273c31b241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
