@@ -16,6 +16,57 @@
       "message": "Hi all, PTAL, I had to redo this with a config option so I could make a dependency on SECURITY_CHROMIUMOS and BLK_DEV_DM otherwise it would fail the amd64 and arm64-generic builds like so: https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8786697056926146081/+/u/install_packages/call_chromite.api.SysrootService_InstallPackages/call_response:_chromeos-kernel-5_10/sys-kernel_chromeos-kernel-5_10_log",
       "revId": "a28a012c386e8a4ca084593d3820c9273c31b241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa81874_78b5c9ce",
+        "filename": "security/chromiumos/Kconfig",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-03-14T18:40:53Z",
+      "side": 1,
+      "message": "Back to square one: Why make it [user] configurable ?\nI can understand that you need a Kconfig option, but that doesn\u0027t mean it has to be user configurable.",
+      "revId": "a28a012c386e8a4ca084593d3820c9273c31b241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce70fc31_5b8e070a",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-03-14T18:40:53Z",
+      "side": 1,
+      "message": "Missing empty line.",
+      "revId": "a28a012c386e8a4ca084593d3820c9273c31b241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430c4c2e_cb0877fa",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-03-14T18:40:53Z",
+      "side": 1,
+      "message": "extra and unnecessary empty line. I would suggest to run patches through \"checkpatch --strict\" which alerts about coding style issues.",
+      "revId": "a28a012c386e8a4ca084593d3820c9273c31b241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
