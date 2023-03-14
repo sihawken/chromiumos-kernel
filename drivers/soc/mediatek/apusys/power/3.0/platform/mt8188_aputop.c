@@ -23,7 +23,7 @@
 #include <linux/jiffies.h>
 
 #include <linux/soc/mediatek/mtk_apu_secure.h>
-#include "aputop_rpmsg.h"
+#include "apu-pwr.h"
 #include "apu_top.h"
 #include "mt8188_apupwr.h"
 #include "mt8188_apupwr_prot.h"
@@ -471,7 +471,18 @@ static int init_reg_base(struct platform_device *pdev)
 
 static int mt8188_apu_top_pb(struct platform_device *pdev)
 {
+	struct device *dev = &pdev->dev;
+	struct apu_power *apupwr;
 	int ret = 0;
+
+	apupwr = devm_kzalloc(dev, sizeof(struct apu_power), GFP_KERNEL);
+	if (!apupwr)
+		return -ENOMEM;
+
+	platform_set_drvdata(pdev, apupwr);
+
+	apupwr->dev = dev;
+	apupwr->plat_data = device_get_match_data(dev);
 
 	init_reg_base(pdev);
 	init_opp_table(pdev);
@@ -480,6 +491,7 @@ static int mt8188_apu_top_pb(struct platform_device *pdev)
 #endif
 	init_plat_pwr_res(pdev);
 
+if (0) { // john
 	/* enable vsram buck */
 	if (vsram_reg_id) {
 		ret = regulator_enable(vsram_reg_id);
@@ -538,17 +550,36 @@ static int mt8188_apu_top_pb(struct platform_device *pdev)
 	}
 
 	mt8188_init_remote_data_sync(apupw.regs[apu_md32_mbox]);
+	// mt8188_init_remote_data_sync(apupwr->regs[apu_md32_mbox]);
 	init_plat_chip_data(pdev);
 
 	aputop_dump_pwr_res();
+}
 
-	platform_set_drvdata(pdev, &apupw);
+	/* debugfs */
+	pr_info("%s apu_power_debugfs_init +\n", __func__);
+	apupwr->dbg_root = NULL;
+	apu_power_debugfs_init(apupwr);
+
+	/* init remote ipi channel */
+	pr_info("%s register rpmsg driver...\n", __func__);
+	ret = apu_power_ipi_init(apupwr);
+	if (ret) {
+		dev_err(dev, "failed to rpmsg channel\n");
+		goto err_exit;
+	}
+	return 0;
+
+err_exit:
+	apu_power_ipi_exit(apupwr);
+	apu_power_debugfs_exit();
 
 	return ret;
 }
 
 static int mt8188_apu_top_rm(struct platform_device *pdev)
 {
+	struct apu_power *apupwr = platform_get_drvdata(pdev);
 	int idx;
 
 	LOG_DBG("%s +\n", __func__);
@@ -563,6 +594,9 @@ static int mt8188_apu_top_rm(struct platform_device *pdev)
 
 	kfree(opp_tbl);
 	opp_tbl = NULL;
+
+	apu_power_ipi_exit(apupwr);
+	apu_power_debugfs_exit();
 
 	LOG_DBG("%s -\n", __func__);
 
@@ -597,25 +631,26 @@ static void aputop_dump_pwr_res(void)
 static int mt8188_apu_top_func(struct platform_device *pdev,
 		enum aputop_func_id func_id, struct aputop_func_param *aputop)
 {
+	struct apu_power *apupwr = platform_get_drvdata(pdev);
 	char buf[32];
 	int ret = 0;
 
 	pr_info("%s func_id : %d\n", __func__, aputop->func_id);
 
 	switch (aputop->func_id) {
-	case APUTOP_FUNC_PWR_OFF:
+	case APUPWR_FUNC_PWR_OFF:
 		pm_runtime_put_sync(&pdev->dev);
 		break;
-	case APUTOP_FUNC_PWR_ON:
+	case APUPWR_FUNC_PWR_ON:
 		pm_runtime_get_sync(&pdev->dev);
 		break;
-	case APUTOP_FUNC_OPP_LIMIT_HAL:
+	case APUPWR_FUNC_OPP_LIMIT_HAL:
 		mt8188_aputop_opp_limit(aputop, OPP_LIMIT_HAL);
 		break;
-	case APUTOP_FUNC_OPP_LIMIT_DBG:
+	case APUPWR_FUNC_OPP_LIMIT_DBG:
 		mt8188_aputop_opp_limit(aputop, OPP_LIMIT_DEBUG);
 		break;
-	case APUTOP_FUNC_DUMP_REG:
+	case APUPWR_FUNC_DUMP_REG:
 		aputop_dump_pwr_res();
 
 		memset(buf, 0, sizeof(buf));
@@ -640,19 +675,19 @@ static int mt8188_apu_top_func(struct platform_device *pdev,
 		aputop_dump_all_reg();
 #endif
 		break;
-	case APUTOP_FUNC_DRV_CFG:
+	case APUPWR_FUNC_DRV_CFG:
 		mt8188_drv_cfg_remote_sync(aputop);
 		break;
-	case APUTOP_FUNC_IPI_TEST:
-		test_ipi_wakeup_apu();
+	case APUPWR_FUNC_IPI_TEST:
+		test_ipi_wakeup_apu(apupwr);
 		break;
-	case APUTOP_FUNC_ARE_DUMP1:
+	case APUPWR_FUNC_ARE_DUMP1:
 #if APUPW_DUMP_FROM_APMCU
 		are_dump_entry(0);
 		are_dump_entry(1);
 #endif
 		break;
-	case APUTOP_FUNC_ARE_DUMP2:
+	case APUPWR_FUNC_ARE_DUMP2:
 #if APUPW_DUMP_FROM_APMCU
 		are_dump_entry(2);
 #endif
