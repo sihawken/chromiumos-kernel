@@ -54,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f528ccdc_57c0230e",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-03-14T18:49:25Z",
+      "side": 1,
+      "message": "nit: AFAIK it\u0027s not common to use these compiler hints in code that isn\u0027t a hot path.",
+      "revId": "a28a012c386e8a4ca084593d3820c9273c31b241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "430c4c2e_cb0877fa",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 9
