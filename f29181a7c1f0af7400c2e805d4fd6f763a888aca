@@ -120,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c7c7a1b_d745b685",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-03-15T15:19:06Z",
+      "side": 1,
+      "message": "If you want me to write it and upload a CL so you can take a look I\u0027m happy to do so, I already wrote large chunks of the async code before I ran into this.",
+      "parentUuid": "72c64b5e_04a2bcdd",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 39
+      },
+      "revId": "f29181a7c1f0af7400c2e805d4fd6f763a888aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae84dd62_44a78827",
         "filename": "kernel/power/user.c",
         "patchSetId": 6
