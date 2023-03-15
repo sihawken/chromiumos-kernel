@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eba51313_a2819a1e",
+        "filename": "include/uapi/linux/suspend_ioctls.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-03-15T15:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb31344c_ca198afe",
+      "revId": "f29181a7c1f0af7400c2e805d4fd6f763a888aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5216d773_c32def67",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-15T07:42:16Z",
       "side": 1,
       "message": "Nit: Unrelated",
+      "revId": "f29181a7c1f0af7400c2e805d4fd6f763a888aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acae5b2e_47d849c8",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-03-15T15:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5216d773_c32def67",
       "revId": "f29181a7c1f0af7400c2e805d4fd6f763a888aca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -60,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72c64b5e_04a2bcdd",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-03-15T15:15:25Z",
+      "side": 1,
+      "message": "My first attempt was actually async but it turned out to be a huge pain, the reason is because the first few hundred pages are so are metadata pages which contain a packed pfn list. The problem with this is that each page is generated into the same buffer which means I can\u0027t just do async io directly, I\u0027d have to copy the contents to another page and then issue the io. But I also only need to do this for the metadata pages, the actual memory contents which come after the metadata are safe to write async without copying. So if I was to make it work it would involve some weird logic here where we copy pages for the first nr_meta_data pages and then no longer need to copy, or it means we write SYNC for the first nr_meta_data pages. Either way the logic just seemed complicated for a code path where the system isn\u0027t even actively being used nor will the user notice the slower disk write.\n\nI think this explanation will make more sense if you take a look at the snapshot_read_next code: http://cs/chromeos_public/src/third_party/kernel/v5.10/kernel/power/snapshot.c?l\u003d2086-2131\n\nAs you can see for handle-\u003ecur \u003c\u003d nr_meta_pages we\u0027re packing the data into the same page `buffer`. After that point then it would be safe to write ASYNC easily because everything we are writing remains in a dedicated page.\n\nThoughts?",
+      "parentUuid": "6abac0e9_31c819e3",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 39
+      },
+      "revId": "f29181a7c1f0af7400c2e805d4fd6f763a888aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae84dd62_44a78827",
         "filename": "kernel/power/user.c",
         "patchSetId": 6
@@ -71,6 +131,24 @@
       "writtenOn": "2023-03-15T07:42:16Z",
       "side": 1,
       "message": "Nit: What\u0027s failing isn\u0027t adding the page to the bio, but submitting the bio.",
+      "revId": "f29181a7c1f0af7400c2e805d4fd6f763a888aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6a783f7_4a9b185e",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-03-15T15:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae84dd62_44a78827",
       "revId": "f29181a7c1f0af7400c2e805d4fd6f763a888aca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +166,24 @@
       "writtenOn": "2023-03-15T07:42:16Z",
       "side": 1,
       "message": "Do we also need to check that the data is frozen?",
+      "revId": "f29181a7c1f0af7400c2e805d4fd6f763a888aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d68c80a_0eff04c6",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-03-15T15:15:25Z",
+      "side": 1,
+      "message": "CREATE_IMAGE requires that the system is frozen:\n\n```\n    case SNAPSHOT_CREATE_IMAGE:\n       if (data-\u003emode !\u003d O_RDONLY || !data-\u003efrozen  || data-\u003eready) {\n          error \u003d -EPERM;\n```\n\nThis means that if data-\u003eready then data-\u003efrozen.",
+      "parentUuid": "fa4df478_5b23f488",
       "revId": "f29181a7c1f0af7400c2e805d4fd6f763a888aca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
