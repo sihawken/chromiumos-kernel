@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb31344c_ca198afe",
+        "filename": "include/uapi/linux/suspend_ioctls.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2023-03-15T07:42:16Z",
+      "side": 1,
+      "message": "If this CL isn\u0027t going to be upstream, I\u0027d recommend using numbers that don\u0027t risk conflicting with future upstream uses.",
+      "revId": "f29181a7c1f0af7400c2e805d4fd6f763a888aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5216d773_c32def67",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2023-03-15T07:42:16Z",
+      "side": 1,
+      "message": "Nit: Unrelated",
+      "revId": "f29181a7c1f0af7400c2e805d4fd6f763a888aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6abac0e9_31c819e3",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2023-03-15T07:42:16Z",
+      "side": 1,
+      "message": "Does this need to be sync and do we need to wait for each page?\nAt least from what I can tell, ideally we\u0027d submit all the pages asynchronously and wait for all of them to finish at the end, to give the I/O scheduler the chance to merge them.\n\nI also wonder if we should have REQ_IDLE (although I\u0027m not sure if it actually does anything).",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 39
+      },
+      "revId": "f29181a7c1f0af7400c2e805d4fd6f763a888aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae84dd62_44a78827",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2023-03-15T07:42:16Z",
+      "side": 1,
+      "message": "Nit: What\u0027s failing isn\u0027t adding the page to the bio, but submitting the bio.",
+      "revId": "f29181a7c1f0af7400c2e805d4fd6f763a888aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa4df478_5b23f488",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2023-03-15T07:42:16Z",
+      "side": 1,
+      "message": "Do we also need to check that the data is frozen?",
+      "revId": "f29181a7c1f0af7400c2e805d4fd6f763a888aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
