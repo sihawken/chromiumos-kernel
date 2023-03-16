@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b850dae7_f8895f1e",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2023-03-16T03:30:13Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to leave it as a potential area for future work if needed, thanks for explaining.",
+      "parentUuid": "5c7c7a1b_d745b685",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 39
+      },
+      "revId": "f29181a7c1f0af7400c2e805d4fd6f763a888aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae84dd62_44a78827",
