@@ -810,9 +810,12 @@ int ipu_buttress_authenticate(struct ipu_device *isp)
 	 */
 	data = lower_32_bits(isp->pkg_dir_dma_addr);
 	writel(data, isp->base + BUTTRESS_REG_FW_SOURCE_BASE_LO);
+	dev_info(&isp->pdev->dev, "IPU Main at low %pad\n", data);
 
 	data = upper_32_bits(isp->pkg_dir_dma_addr);
 	writel(data, isp->base + BUTTRESS_REG_FW_SOURCE_BASE_HI);
+	/* should be 0x0, just for confirm */
+	dev_info(&isp->pdev->dev, "IPU Main at high %pad\n", data);
 
 	while (retry--) {
 		/*

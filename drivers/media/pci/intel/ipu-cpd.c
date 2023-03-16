@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0
 // Copyright (C) 2015 - 2020 Intel Corporation
 
+#include <asm/cacheflush.h>
 #include <linux/dma-mapping.h>
 #include <linux/module.h>
 
@@ -230,6 +231,7 @@ void *ipu_cpd_create_pkg_dir(struct ipu_bus_device *adev,
 	u64 *pkg_dir;
 	unsigned int man_sz, met_sz;
 	void *pkg_dir_pos;
+	u32 size;
 	int ret;
 
 	man_ent = ipu_cpd_get_manifest(src);
@@ -238,7 +240,8 @@ void *ipu_cpd_create_pkg_dir(struct ipu_bus_device *adev,
 	met_ent = ipu_cpd_get_metadata(src);
 	met_sz = met_ent->len;
 
-	*pkg_dir_size = PKG_DIR_SIZE + man_sz + met_sz;
+	*pkg_dir_size = (PKG_DIR_SIZE + man_sz + met_sz) << 1;
+	size = PKG_DIR_SIZE + man_sz + met_sz;
 	pkg_dir = dma_alloc_attrs(&adev->dev, *pkg_dir_size, dma_addr,
 				  GFP_KERNEL,
 				  0);
@@ -279,8 +282,16 @@ void *ipu_cpd_create_pkg_dir(struct ipu_bus_device *adev,
 	pkg_dir_pos += man_sz;
 	memcpy(pkg_dir_pos, src + met_ent->offset, met_sz);
 
+	pkg_dir_pos += met_sz;
+	memcpy(pkg_dir_pos, pkg_dir, size);
+
 	dma_sync_single_range_for_device(&adev->dev, *dma_addr,
 					 0, *pkg_dir_size, DMA_TO_DEVICE);
+
+	dev_info(&isp->pdev->dev, "clflush pkg_dir %px %pad with size %u\n",
+		 pkg_dir, dma_addr, *pkg_dir_size);
+
+	clflush_cache_range(pkg_dir, *pkg_dir_size);
 
 	return pkg_dir;
 }

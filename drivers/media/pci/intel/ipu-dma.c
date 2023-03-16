@@ -139,6 +139,9 @@ static void ipu_dma_sync_single_for_cpu(struct device *dev,
 
 	vaddr = info->vaddr + offset;
 	clflush_cache_range(vaddr, size);
+
+	pr_info("ipu-dma: clflush %px %pad with size %u\n",
+		vaddr, dma_handle, size);
 }
 
 static void ipu_dma_sync_sg_for_cpu(struct device *dev,
