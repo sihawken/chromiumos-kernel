@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dd9d718_9e7cd176",
+        "filename": "include/uapi/linux/suspend_ioctls.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2023-03-16T03:33:29Z",
+      "side": 1,
+      "message": "Do we need to change this to 41?",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 26
+      },
+      "revId": "097189f1c824ad5ee896f2b3e5386e8f9ded4a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "819d4dae_67e5de39",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2023-03-16T03:33:29Z",
+      "side": 1,
+      "message": "Does __user make sense for a non-pointer value?",
+      "revId": "097189f1c824ad5ee896f2b3e5386e8f9ded4a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
