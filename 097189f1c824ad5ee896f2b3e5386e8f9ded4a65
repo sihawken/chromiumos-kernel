@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8d79129_60796cea",
+        "filename": "include/uapi/linux/suspend_ioctls.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-03-16T15:05:28Z",
+      "side": 1,
+      "message": "No we still want the list of \"valid\" ioctls to end at IOC_MAXNR. We\u0027re just allowing two outside of the normal range.",
+      "parentUuid": "7dd9d718_9e7cd176",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 26
+      },
+      "revId": "097189f1c824ad5ee896f2b3e5386e8f9ded4a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "819d4dae_67e5de39",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-03-16T03:33:29Z",
       "side": 1,
       "message": "Does __user make sense for a non-pointer value?",
+      "revId": "097189f1c824ad5ee896f2b3e5386e8f9ded4a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c7839cc_f02af1f0",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-03-16T15:05:28Z",
+      "side": 1,
+      "message": "I does not make sense, removed.",
+      "parentUuid": "819d4dae_67e5de39",
       "revId": "097189f1c824ad5ee896f2b3e5386e8f9ded4a65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
