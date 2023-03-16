@@ -16,6 +16,184 @@
       "message": "Ok, I made a minor change to drop __user on a u32, mind redoing your review suleiman?",
       "revId": "ae98502e48d705c7a470cff9b7c3abb2900b2eba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b1d059_e891270e",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-03-16T22:28:18Z",
+      "side": 1,
+      "message": "nit: assignment is unnecessary",
+      "range": {
+        "startLine": 292,
+        "startChar": 1,
+        "endLine": 292,
+        "endChar": 13
+      },
+      "revId": "ae98502e48d705c7a470cff9b7c3abb2900b2eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "021808c4_0a1e2140",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-03-16T22:28:18Z",
+      "side": 1,
+      "message": "nit: block should have curly braces since the else branch has them",
+      "range": {
+        "startLine": 302,
+        "startChar": 2,
+        "endLine": 303,
+        "endChar": 9
+      },
+      "revId": "ae98502e48d705c7a470cff9b7c3abb2900b2eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdcda4fc_8a9ea5ff",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-03-16T22:28:18Z",
+      "side": 1,
+      "message": "return instead of break?",
+      "range": {
+        "startLine": 307,
+        "startChar": 3,
+        "endLine": 307,
+        "endChar": 9
+      },
+      "revId": "ae98502e48d705c7a470cff9b7c3abb2900b2eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bf590e9_f8b668ef",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-03-16T22:28:18Z",
+      "side": 1,
+      "message": "The struct isn\u0027t really used.\n\nWouldn\u0027t it be clearer to just pass the values directly to bio_add_page() instead of the indirection? For the page it might be warranted to have a local variable.",
+      "range": {
+        "startLine": 310,
+        "startChar": 2,
+        "endLine": 312,
+        "endChar": 21
+      },
+      "revId": "ae98502e48d705c7a470cff9b7c3abb2900b2eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "199e1f76_4eebf547",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-03-16T22:28:18Z",
+      "side": 1,
+      "message": "nit: delete empty line",
+      "revId": "ae98502e48d705c7a470cff9b7c3abb2900b2eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "397ac338_55bb4b4a",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-03-16T22:28:18Z",
+      "side": 1,
+      "message": "why -EFAULT and not the result of submit_bio_wait()?",
+      "range": {
+        "startLine": 326,
+        "startChar": 3,
+        "endLine": 326,
+        "endChar": 17
+      },
+      "revId": "ae98502e48d705c7a470cff9b7c3abb2900b2eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "767379e0_b924bbcb",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-03-16T22:28:18Z",
+      "side": 1,
+      "message": "Why not return directly?\n\nIf the loop is only exited when all data has been transferred the below if conditions isn\u0027t needed.",
+      "range": {
+        "startLine": 327,
+        "startChar": 3,
+        "endLine": 327,
+        "endChar": 9
+      },
+      "revId": "ae98502e48d705c7a470cff9b7c3abb2900b2eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add850cf_fbfa3d59",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-03-16T22:28:18Z",
+      "side": 1,
+      "message": "return snapshot_write_block_device(data);\n\nand get rid of \u0027res\u0027",
+      "range": {
+        "startLine": 366,
+        "startChar": 1,
+        "endLine": 367,
+        "endChar": 12
+      },
+      "revId": "ae98502e48d705c7a470cff9b7c3abb2900b2eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
