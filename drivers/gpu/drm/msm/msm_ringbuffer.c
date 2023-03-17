@@ -107,7 +107,10 @@ struct msm_ringbuffer *msm_ringbuffer_new(struct msm_gpu *gpu, int id,
 	}
 
 	INIT_LIST_HEAD(&ring->submits);
+<<<<<<< HEAD   (aacf48 CHROMIUM: security: DM LSM to check uuid instead of name)
 	spin_lock_init(&ring->submit_lock);
+=======
+>>>>>>> BRANCH (de26e1 Linux 5.10.175)
 	spin_lock_init(&ring->preempt_lock);
 
 	snprintf(name, sizeof(name), "gpu-ring-%d", ring->id);

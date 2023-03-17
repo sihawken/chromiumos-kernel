@@ -65,6 +65,7 @@ static void update_shadow_rptr(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
 	}
 }
 
+<<<<<<< HEAD   (aacf48 CHROMIUM: security: DM LSM to check uuid instead of name)
 static void a6xx_flush(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
 {
 	uint32_t wptr;
@@ -72,6 +73,8 @@ static void a6xx_flush(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
 
 	update_shadow_rptr(gpu, ring);
 
+=======
+>>>>>>> BRANCH (de26e1 Linux 5.10.175)
 	spin_lock_irqsave(&ring->preempt_lock, flags);
 
 	/* Copy the shadow to the actual register */
