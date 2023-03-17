@@ -1712,6 +1712,17 @@ static int iotlb_lm_invalidate(struct pkvm_iommu *iommu, struct qi_desc *desc)
 	return ret;
 }
 
+static void iotlb_lm_convert_descriptor(struct pkvm_iommu *iommu, struct qi_desc *desc)
+{
+	u64 granu = QI_DESC_IOTLB_GRANU(desc->qw0) << DMA_TLB_FLUSH_GRANU_OFFSET;
+
+	if (granu == DMA_TLB_PSI_FLUSH && !cap_pgsel_inv(iommu->iommu.cap)) {
+		/* Convert virtual page-selective descriptor to physical domain-selective. */
+		desc->qw0 &= ~GENMASK_ULL(5, 4);
+		desc->qw0 |= QI_IOTLB_GRAN(DMA_TLB_DSI_FLUSH);
+	}
+}
+
 static int handle_descriptor(struct pkvm_iommu *iommu, struct qi_desc *desc)
 {
 	int type = QI_DESC_TYPE(desc->qw0);
@@ -1737,8 +1748,11 @@ static int handle_descriptor(struct pkvm_iommu *iommu, struct qi_desc *desc)
 		ret = pasid_cache_invalidate(iommu, desc);
 		break;
 	case QI_IOTLB_TYPE:
-		if (!ecap_smts(iommu->iommu.ecap))
+		if (!ecap_smts(iommu->iommu.ecap)) {
 			ret = iotlb_lm_invalidate(iommu, desc);
+			if (likely(!ret))
+				iotlb_lm_convert_descriptor(iommu, desc);
+		}
 		break;
 	default:
 		pkvm_err("pkvm: %s: iommu%d: invalid type %d desc addr 0x%llx val 0x%llx\n",

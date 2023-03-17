@@ -74,13 +74,23 @@ static inline void pkvm_writel(void __iomem *reg, unsigned long reg_phys,
 
 static inline void pkvm_update_iommu_virtual_caps(u64 *cap, u64 *ecap)
 {
-	if (cap)
+	if (cap) {
 		/*
 		 * Set caching mode as linux OS will run in a VM
 		 * controlling a virtual IOMMU device emulated
 		 * by pkvm.
 		 */
 		*cap |= 1 << 7;
+
+		/*
+		 * If a legacy IOMMU has no Page-Selective Invalidation capability,
+		 * emulate this capability for the host, for page-selective (i.e. faster)
+		 * shadow IOMMU page table walk in pKVM.
+		 */
+		/* if (!cap_pgsel_inv(*cap) && (!ecap || !ecap_smts(*ecap))) */
+		if (!((*cap >> 39) & 1) && (!ecap || !((*ecap >> 43) & 1)))
+			*cap |= (1UL << 39) | GENMASK_ULL(53, 48);
+	}
 
 	if (ecap) {
 		u64 tmp;
