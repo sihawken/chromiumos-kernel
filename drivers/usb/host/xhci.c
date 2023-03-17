@@ -1114,7 +1114,7 @@ EXPORT_SYMBOL_GPL(xhci_suspend);
  * This is called when the machine transition from S3/S4 mode.
  *
  */
-int xhci_resume(struct xhci_hcd *xhci, bool hibernated)
+int xhci_resume(struct xhci_hcd *xhci, int event)
 {
 	u32			command, temp = 0;
 	struct usb_hcd		*hcd = xhci_to_hcd(xhci);
@@ -1123,6 +1123,7 @@ int xhci_resume(struct xhci_hcd *xhci, bool hibernated)
 	bool			comp_timer_running = false;
 	bool			pending_portevent = false;
 	bool			reinit_xhc = false;
+	bool			hibernated = (event == PM_EVENT_RESTORE);
 
 	if (!hcd->state)
 		return 0;
@@ -1274,7 +1275,7 @@ int xhci_resume(struct xhci_hcd *xhci, bool hibernated)
 		 * the first wake signalling failed, give it that chance.
 		 */
 		pending_portevent = xhci_pending_portevent(xhci);
-		if (!pending_portevent) {
+		if ((event == PM_EVENT_AUTO_RESUME) && !pending_portevent) {
 			msleep(120);
 			pending_portevent = xhci_pending_portevent(xhci);
 		}
