@@ -150,6 +150,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccd0b91d_6dcc9cdf",
+        "filename": "drivers/media/platform/camx/cam_core/cam_context_utils.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-03-17T08:31:30Z",
+      "side": 1,
+      "message": "Regarding comment:\nI asked because there was a change of behaviour compared to the previous verwsion.\n\nCan you help me understand which change of behavior you are talking about?\n\nRegarding comment:\nWhat about the offset parameter at cam_mem_get_cpu_buf() ? Thanks!\n\nAdding offset parameter for checking directly would be difficult for functions like cam_eeprom_init_pkt_parser.\nThere we are looping through multiple command buffers and adding the check based on the cmd_type. We don\u0027t know the offset beforehand.",
+      "parentUuid": "322c3ab6_f507417c",
+      "revId": "40b6b039ee863fcade1c03436ac2c21ae4a9c922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5d01646_2bb3468c",
         "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/cam_jpeg_hw_mgr.c",
         "patchSetId": 3
