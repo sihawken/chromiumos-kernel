@@ -147,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acc57538_b92cd837",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-03-20T21:56:16Z",
+      "side": 1,
+      "message": "Just to recap the offline discussion: the test/validation of this path is quite cumbersome so the preference right now is to keep this patch set as is and iterate on the structure more once we have a nicer testing path.\n\nDo you mind adding a separate bug for tracking that?",
+      "parentUuid": "859b2b2e_868589ec",
+      "range": {
+        "startLine": 214,
+        "startChar": 39,
+        "endLine": 214,
+        "endChar": 42
+      },
+      "revId": "cc5248433707b6703b7372126c32c4192db7e986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6677a645_6e7ddd82",
