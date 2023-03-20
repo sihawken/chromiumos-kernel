@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e85e2e6c_54b4f3fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-03-20T20:18:00Z",
+      "side": 1,
+      "message": "What is the usual process of landing kernel changes specific to CrOS?\n\nLand it on any kernel version + port to others?",
+      "revId": "f50575803e1094539ea598ff10669f9b9582c0f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e682236c_d5e00d04",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-03-20T20:18:00Z",
+      "side": 1,
+      "message": "nit: closer to `chromeos_decrement_gpt_try_count` or alike?",
+      "range": {
+        "startLine": 331,
+        "startChar": 11,
+        "endLine": 331,
+        "endChar": 38
+      },
+      "revId": "f50575803e1094539ea598ff10669f9b9582c0f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e4c917e_700c3f2e",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-03-20T20:18:00Z",
+      "side": 1,
+      "message": "extra newline",
+      "revId": "f50575803e1094539ea598ff10669f9b9582c0f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a362b1a_b28a6fec",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-03-20T20:18:00Z",
+      "side": 1,
+      "message": "nit: consolidate into a single alloc as an array of pages + pass offset addresses into subsequent functions.\n\n\\+ a single free.",
+      "range": {
+        "startLine": 449,
+        "startChar": 1,
+        "endLine": 450,
+        "endChar": 33
+      },
+      "revId": "f50575803e1094539ea598ff10669f9b9582c0f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e661edd_92516dd3",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-03-20T20:18:00Z",
+      "side": 1,
+      "message": "remove periods for consistency + ditto elsewhere",
+      "range": {
+        "startLine": 465,
+        "startChar": 31,
+        "endLine": 465,
+        "endChar": 32
+      },
+      "revId": "f50575803e1094539ea598ff10669f9b9582c0f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
