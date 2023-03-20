@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9584c404_5f22c8a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-03-20T05:26:07Z",
+      "side": 1,
+      "message": "Conflicts:\ndrivers/gpu/drm/i915/display/icl_dsi.c:\n- [bd61a84b5eee drm/i915: Do panel VBT init early if the VBT declares an explicit panel type] \u003d\u003d [f927338a2741 FROMGIT: drm/i915: Do panel VBT init early if the VBT declares an explicit panel type]\n+ [783c225e910f drm/i915: Populate encoder-\u003edevdata for DSI on icl+]\nResolution:\nThe incoming patch bd61a84b5eee is already in the CrOS branch as f927338a2741, so apply 783c225e910f on top of the current CrOS version.\n\ndrivers/gpu/drm/i915/display/intel_dp.c:\n- [bd61a84b5eee drm/i915: Do panel VBT init early if the VBT declares an explicit panel type] \u003d\u003d [f927338a2741 FROMGIT: drm/i915: Do panel VBT init early if the VBT declares an explicit panel type]\nResolution:\nThe incoming patch bd61a84b5eee is already in the CrOS branch as f927338a2741, keep using the CrOS version.\n\ndrivers/gpu/drm/i915/display/intel_panel.c:\n- [e340197a4539 drm/i915: Introduce intel_panel_init_alloc()] \u003d\u003d [505b5da2bdfa FROMGIT: drm/i915: Introduce intel_panel_init_alloc()]\n- [bd61a84b5eee drm/i915: Do panel VBT init early if the VBT declares an explicit panel type] \u003d\u003d [f927338a2741 FROMGIT: drm/i915: Do panel VBT init early if the VBT declares an explicit panel type]\nResolution:\nThe in\ncoming patch of e340197a4539 is already in CrOS branch as 505b5da2bdfa.\nThe incoming patch of bd61a84b5eee is already in CrOS branch as f927338a2741.\nKeep using the current CrOS version.\n\ndrivers/gpu/drm/msm/adreno/adreno_device.c:\n- [d1a3ca3ad486 adreno: Shutdown the GPU properly] \u003d\u003d [dc088debcf13 UPSTREAM: adreno: Shutdown the GPU properly]\n+ [09fa1a6b0cdd drm/msm/adreno: fix runtime PM imbalance at unbind]\nResolution:\nThe incoming patch d1a3ca3ad486 is already in the CrOS branch as dc088debcf13, so apply 09fa1a6b0cdd on top of the current CrOS version.",
+      "revId": "efba3ed01d52da19497076b9e096b18b4ea96cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
