@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f49ab552_b7d6c9bf",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-20T21:36:18Z",
+      "side": 1,
+      "message": "It doesn\u0027t matter really, at the end it only checks success/failure state.",
+      "parentUuid": "93a73c97_9da8d2c5",
+      "range": {
+        "startLine": 372,
+        "startChar": 8,
+        "endLine": 372,
+        "endChar": 10
+      },
+      "revId": "8ad1750709601016924f21841ae4f83a11381d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87f5684f_d902075d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-20T20:57:57Z",
       "side": 1,
       "message": "Shouldn\u0027t this be -1?",
+      "range": {
+        "startLine": 441,
+        "startChar": 1,
+        "endLine": 441,
+        "endChar": 45
+      },
+      "revId": "8ad1750709601016924f21841ae4f83a11381d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ee56517_db34a1f2",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-20T21:36:18Z",
+      "side": 1,
+      "message": "added comment why -2.",
+      "parentUuid": "87f5684f_d902075d",
       "range": {
         "startLine": 441,
         "startChar": 1,
