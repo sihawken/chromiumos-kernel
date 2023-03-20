@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae679c1d_326e00db",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1575228
+      },
+      "writtenOn": "2023-03-20T07:06:06Z",
+      "side": 1,
+      "message": "new line before rc",
+      "revId": "b3473cb499d09c6cb58bef06de5bf1f6ddff299c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74ae132f_04e789c9",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1575228
+      },
+      "writtenOn": "2023-03-20T07:06:06Z",
+      "side": 1,
+      "message": "newline before if",
+      "revId": "b3473cb499d09c6cb58bef06de5bf1f6ddff299c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
