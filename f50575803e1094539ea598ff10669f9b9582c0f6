@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9383ea43_708cca5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-20T20:26:14Z",
+      "side": 1,
+      "message": "I will port it to other kernels once we review this one to the point of no further comments. Managing five million branches while still under review is cumbersome",
+      "parentUuid": "e85e2e6c_54b4f3fc",
+      "revId": "f50575803e1094539ea598ff10669f9b9582c0f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e682236c_d5e00d04",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-03-20T20:18:00Z",
       "side": 1,
       "message": "nit: closer to `chromeos_decrement_gpt_try_count` or alike?",
+      "range": {
+        "startLine": 331,
+        "startChar": 11,
+        "endLine": 331,
+        "endChar": 38
+      },
+      "revId": "f50575803e1094539ea598ff10669f9b9582c0f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c9090c0_cbf9c352",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-20T20:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e682236c_d5e00d04",
       "range": {
         "startLine": 331,
         "startChar": 11,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b8599e_22b3667a",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-20T20:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e4c917e_700c3f2e",
+      "revId": "f50575803e1094539ea598ff10669f9b9582c0f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a362b1a_b28a6fec",
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f8334d6_af187a5e",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-20T20:26:14Z",
+      "side": 1,
+      "message": "This is not a performance critical section, so I actually prefer keeping it like this for simplicity.",
+      "parentUuid": "3a362b1a_b28a6fec",
+      "range": {
+        "startLine": 449,
+        "startChar": 1,
+        "endLine": 450,
+        "endChar": 33
+      },
+      "revId": "f50575803e1094539ea598ff10669f9b9582c0f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e661edd_92516dd3",
@@ -94,6 +178,30 @@
       "writtenOn": "2023-03-20T20:18:00Z",
       "side": 1,
       "message": "remove periods for consistency + ditto elsewhere",
+      "range": {
+        "startLine": 465,
+        "startChar": 31,
+        "endLine": 465,
+        "endChar": 32
+      },
+      "revId": "f50575803e1094539ea598ff10669f9b9582c0f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28070074_3f96c6cc",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-20T20:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e661edd_92516dd3",
       "range": {
         "startLine": 465,
         "startChar": 31,
