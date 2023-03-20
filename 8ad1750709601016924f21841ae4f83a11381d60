@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93a73c97_9da8d2c5",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-03-20T20:57:57Z",
+      "side": 1,
+      "message": "Here and elsewhere: return the actual error code (for consistency, you can use the errors returned by other similar operations and collate and return error codes up the chain.",
+      "range": {
+        "startLine": 372,
+        "startChar": 8,
+        "endLine": 372,
+        "endChar": 10
+      },
+      "revId": "8ad1750709601016924f21841ae4f83a11381d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87f5684f_d902075d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-03-20T20:57:57Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be -1?",
+      "range": {
+        "startLine": 441,
+        "startChar": 1,
+        "endLine": 441,
+        "endChar": 45
+      },
+      "revId": "8ad1750709601016924f21841ae4f83a11381d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

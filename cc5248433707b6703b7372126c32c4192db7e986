@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "110db0ac_74e35123",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-03-20T20:57:57Z",
+      "side": 1,
+      "message": "Please add a descriptive commit message that describes what this patch does and why.",
+      "revId": "cc5248433707b6703b7372126c32c4192db7e986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe02d703_fd269f29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-03-20T20:57:57Z",
+      "side": 1,
+      "message": "A few comments, but mostly structuring related stuff.",
+      "revId": "cc5248433707b6703b7372126c32c4192db7e986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c761df_a5b0d783",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-03-20T20:57:57Z",
+      "side": 1,
+      "message": "Can\u0027t we include these from block/partitions/efi.h?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 7
+      },
+      "revId": "cc5248433707b6703b7372126c32c4192db7e986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17dd6c90_f14bf3cd",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-03-20T20:57:57Z",
+      "side": 1,
+      "message": "Given that we do a bio_reset() so many times, can we pull |bio| into chromeos_invalidate_kernel_submit() so that the code is cleaner to read? We never use it in the parent functions anyway.",
+      "range": {
+        "startLine": 214,
+        "startChar": 39,
+        "endLine": 214,
+        "endChar": 42
+      },
+      "revId": "cc5248433707b6703b7372126c32c4192db7e986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6677a645_6e7ddd82",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-03-20T20:57:57Z",
+      "side": 1,
+      "message": "Can we use the efi function directly here?",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 9
+      },
+      "revId": "cc5248433707b6703b7372126c32c4192db7e986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24c2b658_2019c0ea",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-03-20T20:57:57Z",
+      "side": 1,
+      "message": "nit: can you pass it header, entries and active_entry instead? Readability wise, its a bit cleaner (but I understand if you want to keep it this way).",
+      "range": {
+        "startLine": 331,
+        "startChar": 44,
+        "endLine": 333,
+        "endChar": 18
+      },
+      "revId": "cc5248433707b6703b7372126c32c4192db7e986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e64afc_9c95156b",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-03-20T20:57:57Z",
+      "side": 1,
+      "message": "Why the mode switch? Would it be possible to open in one mode and do the operation in one fell swoop?",
+      "range": {
+        "startLine": 396,
+        "startChar": 1,
+        "endLine": 396,
+        "endChar": 66
+      },
+      "revId": "cc5248433707b6703b7372126c32c4192db7e986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a03395a7_3bd14130",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-03-20T20:57:57Z",
+      "side": 1,
+      "message": "the bio allocation could actually even go inside chromeos_gpt_io_submit()",
+      "range": {
+        "startLine": 413,
+        "startChar": 28,
+        "endLine": 413,
+        "endChar": 31
+      },
+      "revId": "cc5248433707b6703b7372126c32c4192db7e986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ce48731_eca612fb",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-03-20T20:57:57Z",
+      "side": 1,
+      "message": "You can pull these and bio into chromeos_handle_retries() (fewer function params).\n\nie. ```chromeos_handle_retries(devt, kernel_partno, /*primary*/ true).```\n\nI think primary could also be handled within that function but this is fine too.",
+      "range": {
+        "startLine": 448,
+        "startChar": 1,
+        "endLine": 453,
+        "endChar": 2
+      },
+      "revId": "cc5248433707b6703b7372126c32c4192db7e986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
