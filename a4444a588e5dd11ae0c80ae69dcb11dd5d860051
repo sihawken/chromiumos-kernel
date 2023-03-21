@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba883160_e134aed8",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2023-03-21T22:48:14Z",
+      "side": 1,
+      "message": "You should probably use alternate_lba and partition_entry_lba to find things, not just assume they\u0027re where you expect.",
+      "range": {
+        "startLine": 303,
+        "startChar": 4,
+        "endLine": 303,
+        "endChar": 19
+      },
+      "revId": "a4444a588e5dd11ae0c80ae69dcb11dd5d860051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ed8294c_7173af54",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2023-03-21T22:48:14Z",
+      "side": 1,
+      "message": "It\u0027s a bit hard to follow how all of these size and offset numbers match up, I think it would be better to define all the different versions of the entries table size as a group of constants up top so it\u0027s easy to see they mean the same thing (e.g. for the alloc_pages() below where it\u0027s not immediately clear that it takes a power-of-2 value).",
+      "range": {
+        "startLine": 326,
+        "startChar": 34,
+        "endLine": 326,
+        "endChar": 35
+      },
+      "revId": "a4444a588e5dd11ae0c80ae69dcb11dd5d860051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00858748_6022603d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2023-03-21T22:48:14Z",
+      "side": 1,
+      "message": "You probably want to sanity check these numbers somewhere, otherwise a maliciously crafted header may cause you to read over the end of the buffer.",
+      "revId": "a4444a588e5dd11ae0c80ae69dcb11dd5d860051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a54f4f6c_0de7eef3",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2023-03-21T22:48:14Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be using the same approach as chromeos_invalidate_kernel_bio()? Why not factor that out and reuse?",
+      "revId": "a4444a588e5dd11ae0c80ae69dcb11dd5d860051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
