@@ -1335,6 +1335,8 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 		}
 #endif
 	}
+	dev_info(dev, "probe done\n");
+
 	return ret;
 
 out_bus_set_null:
