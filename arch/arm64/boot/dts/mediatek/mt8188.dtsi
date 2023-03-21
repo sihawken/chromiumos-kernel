@@ -3302,6 +3302,78 @@
 			max-linkrate-mhz = <8100>;
 		};
 
+	       stmmac_axi_setup: stmmac-axi-config {
+		       snps,wr_osr_lmt = <0x7>;
+		       snps,rd_osr_lmt = <0x7>;
+		       snps,blen = <0 0 0 0 16 8 4>;
+	       };
+
+	       mtl_rx_setup: rx-queues-config {
+		      snps,rx-queues-to-use = <1>;
+		      snps,rx-sched-sp;
+		      queue0 {
+			  snps,dcb-algorithm;
+			  snps,map-to-dma-channel = <0x0>;
+			  snps,priority = <0x0>;
+	              };
+	      };
+
+	      mtl_tx_setup: tx-queues-config {
+		     snps,tx-queues-to-use = <3>;
+		     snps,tx-sched-wrr;
+		     queue0 {
+			  snps,weight = <0x10>;
+			  snps,dcb-algorithm;
+			  snps,priority = <0x0>;
+		    };
+		    queue1 {
+			  snps,weight = <0x11>;
+			  snps,dcb-algorithm;
+			  snps,priority = <0x1>;
+		    };
+		    queue2 {
+			  snps,weight = <0x12>;
+			  snps,dcb-algorithm;
+			  snps,priority = <0x2>;
+		   };
+	     };
+
+	eth: ethernet@11021000 {
+		compatible = "mediatek,mt8188-gmac", "dwmac-5.10a";
+		reg = <0 0x11021000 0 0x4000>;
+		interrupts = <GIC_SPI 716 IRQ_TYPE_LEVEL_HIGH 0>;
+		interrupt-names = "macirq";
+		mac-address = [00 55 7b b5 7d f7];
+		clock-names = "axi",
+			      "apb",
+			      "mac_cg",
+			      "mac_main",
+			      "ptp_ref",
+			      "rmii_internal";
+		clocks = <&pericfg_ao CLK_PERI_AO_ETHERNET>,
+			 <&pericfg_ao CLK_PERI_AO_ETHERNET_BUS>,
+			 <&pericfg_ao CLK_PERI_AO_ETHERNET_MAC>,
+			 <&topckgen CLK_TOP_SNPS_ETH_250M>,
+			 //<&topckgen CLK_TOP_SNPS_ETH_64P4M>,
+			 <&topckgen CLK_TOP_SNPS_ETH_50M_RMII>;
+		assigned-clocks = <&topckgen CLK_TOP_SNPS_ETH_250M>;
+	        //	          <&topckgen CLK_TOP_SNPS_ETH_50M>;
+		//		  <&topckgen CLK_TOP_ETHER_50M_RMII_SEL>;
+		//assigned-clock-parents = <&topckgen CLK_TOP_ETHERPLL_125M>,
+		//			 <&topckgen CLK_TOP_APLL1_D3>,
+		//			 <&topckgen CLK_TOP_ETHERPLL_50M>;
+		power-domains = <&spm MT8188_POWER_DOMAIN_ETHER>;
+		//mediatek,pericfg_ao = <&pericfg_ao>;
+		mediatek,pericfg = <&pericfg_ao>;//wuxy
+		snps,axi-config = <&stmmac_axi_setup>;
+		snps,mtl-rx-config = <&mtl_rx_setup>;
+		snps,mtl-tx-config = <&mtl_tx_setup>;
+		snps,txpbl = <1>;
+		snps,rxpbl = <1>;
+		clk_csr = <0>;
+		status = "disabled";
+	};
+		
 		bring-up {
 			compatible = "mediatek,clk-bring-up";
 			clocks = <&infracfg_ao CLK_INFRA_AO_UART0>;

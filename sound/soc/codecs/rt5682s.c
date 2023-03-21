@@ -3041,7 +3041,7 @@ static int rt5682s_i2c_probe(struct i2c_client *i2c)
 	struct rt5682s_priv *rt5682s;
 	int i, ret;
 	unsigned int val;
-
+	//printk("--wuxy-- rt5682s probe!\n");
 	rt5682s = devm_kzalloc(&i2c->dev, sizeof(struct rt5682s_priv), GFP_KERNEL);
 	if (!rt5682s)
 		return -ENOMEM;
@@ -3076,34 +3076,35 @@ static int rt5682s_i2c_probe(struct i2c_client *i2c)
 	if (ret)
 		return ret;
 
-	ret = regulator_enable(rt5682s->supplies[RT5682S_SUPPLY_MICVDD].consumer);
+	/*ret = regulator_enable(rt5682s->supplies[RT5682S_SUPPLY_MICVDD].consumer);
 	if (ret) {
 		dev_err(&i2c->dev, "Failed to enable supply MICVDD: %d\n", ret);
 		return ret;
-	}
+	}*/
 	usleep_range(1000, 1500);
-
+	/*
 	ret = regulator_enable(rt5682s->supplies[RT5682S_SUPPLY_AVDD].consumer);
 	if (ret) {
 		dev_err(&i2c->dev, "Failed to enable supply AVDD: %d\n", ret);
 		return ret;
 	}
-
+*/
+/*
 	if (gpio_is_valid(rt5682s->pdata.ldo1_en)) {
 		if (devm_gpio_request_one(&i2c->dev, rt5682s->pdata.ldo1_en,
 					  GPIOF_OUT_INIT_HIGH, "rt5682s"))
 			dev_err(&i2c->dev, "Fail gpio_request gpio_ldo\n");
 	}
-
+*/
 	/* Sleep for 50 ms minimum */
 	usleep_range(50000, 55000);
-
 	regmap_read(rt5682s->regmap, RT5682S_DEVICE_ID, &val);
 	if (val != DEVICE_ID) {
 		dev_err(&i2c->dev, "Device with ID register %x is not rt5682s\n", val);
 		return -ENODEV;
 	}
 
+	printk("--wuxy-- read rt5682s a device id %x!\n",val);
 	rt5682s_reset(rt5682s);
 	rt5682s_apply_patch_list(rt5682s, &i2c->dev);
 
