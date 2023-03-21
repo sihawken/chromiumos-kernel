@@ -608,6 +608,7 @@
 		#size-cells = <2>;
 		compatible = "simple-bus";
 		ranges;
+		dma-ranges = <0x0 0x0 0x0 0x0 0x4 0x0>;
 
 		performance: performance-controller@11bc10 {
 			compatible = "mediatek,cpufreq-hw";
