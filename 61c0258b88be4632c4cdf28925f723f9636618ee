@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "717d1221_7f946ee5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1567277
+      },
+      "writtenOn": "2023-03-21T23:18:05Z",
+      "side": 1,
+      "message": "Suggest to use tag UPSTREAM since no changes made to the patch.",
+      "revId": "61c0258b88be4632c4cdf28925f723f9636618ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
