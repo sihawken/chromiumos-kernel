@@ -3061,6 +3061,7 @@ static int _regmap_update_bits(struct regmap *map, unsigned int reg,
 {
 	int ret;
 	unsigned int tmp, orig;
+	int pr_result = 0;
 
 	if (change)
 		*change = false;
@@ -3071,16 +3072,30 @@ static int _regmap_update_bits(struct regmap *map, unsigned int reg,
 			*change = true;
 	} else {
 		ret = _regmap_read(map, reg, &orig);
+
 		if (ret != 0)
 			return ret;
 
 		tmp = orig & ~mask;
 		tmp |= val & mask;
 
+		if(reg == 0x05 && mask == 0x02) {
+			unsigned int reg0f;
+			ret = _regmap_read(map, 0x0f, &reg0f);
+			printk("xzq-3080 %s-orig=0x%x, tmp=0x%x, reg0f=0x%x, ret=%d",__func__, orig, tmp, reg0f, ret);
+			pr_result = 1;
+
+		}
 		if (force_write || (tmp != orig)) {
+			int ret2;
 			ret = _regmap_write(map, reg, tmp);
 			if (ret == 0 && change)
 				*change = true;
+
+			if(pr_result) {
+            	ret2 = _regmap_read(map, reg, &tmp);
+            	printk("xzq-3097 %s-reg=0x%x, read_val=0x%x, ret=%d, ret2=%d",__func__, reg, tmp, ret, ret2);
+           }     
 		}
 	}
 
