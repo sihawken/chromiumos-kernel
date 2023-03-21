@@ -873,7 +873,7 @@ int fwnode_get_phy_id(struct fwnode_handle *fwnode, u32 *phy_id)
 	unsigned int upper, lower;
 	const char *cp;
 	int ret;
-
+	printk("--wuxy--%s!\n",__func__);
 	ret = fwnode_property_read_string(fwnode, "compatible", &cp);
 	if (ret)
 		return ret;
@@ -947,6 +947,7 @@ int phy_device_register(struct phy_device *phydev)
 {
 	int err;
 
+	printk("--wuxy--%s!\n",__func__);
 	err = mdiobus_register_device(&phydev->mdio);
 	if (err)
 		return err;
@@ -1541,6 +1542,7 @@ struct phy_device *phy_attach(struct net_device *dev, const char *bus_id,
 	struct device *d;
 	int rc;
 
+	printk("--wuxy--%s!\n",__func__);
 	if (!dev)
 		return ERR_PTR(-EINVAL);
 
@@ -3024,6 +3026,7 @@ static int phy_probe(struct device *dev)
 	struct phy_driver *phydrv = to_phy_driver(drv);
 	int err = 0;
 
+	printk("--wuxy--%s!\n",__func__);
 	phydev->drv = phydrv;
 
 	/* Disable the interrupt if the PHY doesn't support it
@@ -3156,6 +3159,7 @@ int phy_driver_register(struct phy_driver *new_driver, struct module *owner)
 {
 	int retval;
 
+	printk("--wuxy--%s!\n",__func__);
 	/* Either the features are hard coded, or dynamically
 	 * determined. It cannot be both.
 	 */
@@ -3252,6 +3256,7 @@ static int __init phy_init(void)
 {
 	int rc;
 
+	printk("--wuxy--%s!\n",__func__);
 	rc = mdio_bus_init();
 	if (rc)
 		return rc;

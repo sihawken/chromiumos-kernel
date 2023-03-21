@@ -85,17 +85,22 @@ int parse_dai_link_info(struct snd_soc_card *card)
 	const char *dai_link_name;
 	int ret, i;
 
+	printk("%s, card: %s, num_links=%d\n", __func__, card->name, card->num_links);
 	/* Loop over all the dai link sub nodes */
 	for_each_available_child_of_node(dev->of_node, sub_node) {
+		printk("%s, sub_node: %s\n", __func__, "dev_name(sub_node)");
 		if (of_property_read_string(sub_node, "link-name",
 					    &dai_link_name))
 			return -EINVAL;
 
+		printk("%s, dai_link_name: %s\n", __func__, dai_link_name);
 		for_each_card_prelinks(card, i, dai_link) {
+			printk("%s,\tdai_link->name: %s\n", __func__, dai_link->name);
 			if (!strcmp(dai_link_name, dai_link->name))
 				break;
 		}
 
+		printk("%s, i=%d\n", __func__, i);
 		if (i >= card->num_links)
 			return -EINVAL;
 
