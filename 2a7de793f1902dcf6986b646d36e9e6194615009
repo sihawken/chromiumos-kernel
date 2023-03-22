@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6db05813_620d4ad2",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-03-22T19:59:47Z",
+      "side": 1,
+      "message": "Need to call this \"increment error counter\"",
+      "range": {
+        "startLine": 337,
+        "startChar": 11,
+        "endLine": 337,
+        "endChar": 43
+      },
+      "revId": "2a7de793f1902dcf6986b646d36e9e6194615009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59671ebe_512d5505",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-03-22T19:59:47Z",
+      "side": 1,
+      "message": "Since this is a single bit, prefer setting directly to 1 instead of accidentally toggling between `0` and `1`?",
+      "range": {
+        "startLine": 354,
+        "startChar": 1,
+        "endLine": 354,
+        "endChar": 49
+      },
+      "revId": "2a7de793f1902dcf6986b646d36e9e6194615009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
