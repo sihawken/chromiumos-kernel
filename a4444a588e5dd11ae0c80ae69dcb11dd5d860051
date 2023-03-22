@@ -130,6 +130,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a3d329_97c199e7",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2023-03-22T23:05:16Z",
+      "side": 1,
+      "message": "Maybe I\u0027m just very conservative when it comes to security issues but I think buffer overflows should always be a concern, no matter where. Read overflows may still expose secrets or hit MMIO addresses with read-side-effects. Better to just eliminate the possibility everywhere rather than trying to reason why one particular overflow is harmless.",
+      "parentUuid": "ea4983dc_ae489fce",
+      "revId": "a4444a588e5dd11ae0c80ae69dcb11dd5d860051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a54f4f6c_0de7eef3",
@@ -161,6 +179,24 @@
       "side": 1,
       "message": "I am not sure which common parts you are referring to. The only really common lines are three lines for the bio allocation?",
       "parentUuid": "a54f4f6c_0de7eef3",
+      "revId": "a4444a588e5dd11ae0c80ae69dcb11dd5d860051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b198a8b_965c1dca",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2023-03-22T23:05:16Z",
+      "side": 1,
+      "message": "I meant the\n```\n\tdevt \u003d get_boot_dev();\n\tif (!devt) {\n\t\tdevt \u003d get_boot_dev_from_root_dev(root_bdev);\n\t\tif (!devt)\n\t\t\treturn -EINVAL;\n\t}\n```\nI guess it\u0027s not quite that simple since a dev_t is not a partition number. Is there a way to get the partition number back out of there? I think it would better to make sure all parts of verity really agree on which kernel matches which root device, rather than just guessing that our numbering scheme will always stay the same (e.g. we recently had a special case with factory shims where we were considering to use PARTNROFF\u003d-1... we didn\u0027t end up doing it in that instance, but it\u0027s still good to write the code defensively in case of future changes).",
+      "parentUuid": "a89be858_1ca28618",
       "revId": "a4444a588e5dd11ae0c80ae69dcb11dd5d860051",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e21a2729_c4000c03",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2023-03-22T23:05:16Z",
+      "side": 1,
+      "message": "```\n#define GPT_TABLE_PAGE_NUM_ORDER 2\n#define GPT_TABLE_SIZE ((1 \u003c\u003c GPT_TABLE_PAGE_NUM_ORDER) * 4096)\n```",
+      "revId": "2a7de793f1902dcf6986b646d36e9e6194615009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a429d9c_b000f8f6",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2023-03-22T23:05:16Z",
+      "side": 1,
+      "message": "le64_to_cpu()?",
+      "range": {
+        "startLine": 323,
+        "startChar": 14,
+        "endLine": 323,
+        "endChar": 41
+      },
+      "revId": "2a7de793f1902dcf6986b646d36e9e6194615009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6db05813_620d4ad2",
         "filename": "drivers/md/dm-verity-chromeos.c",
         "patchSetId": 12
