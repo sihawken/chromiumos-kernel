@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a57902_90c843af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1276276
+      },
+      "writtenOn": "2023-03-22T22:41:21Z",
+      "side": 1,
+      "message": "VPU is disabled in rex builds, and only enabled via USE flags. Once intel-vpu-umd is enabled Will +1 this change",
+      "revId": "67f92b9ca1e6c1edb8688e2210306d2cb22c62f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
