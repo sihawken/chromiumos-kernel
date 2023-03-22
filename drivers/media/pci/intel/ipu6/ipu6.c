@@ -97,7 +97,8 @@ struct ipu_isys_internal_pdata isys_ipdata = {
 				{
 				   .offset = IPU_ISYS_IOMMU0_OFFSET,
 				   .info_bits =
-				   IPU_INFO_REQUEST_DESTINATION_IOSF,
+				   IPU_INFO_REQUEST_DESTINATION_IOSF |
+				   IPU_INFO_ENABLE_SNOOP,
 				   .nr_l1streams = 16,
 				   .l1_block_sz = {
 						   3, 8, 2, 2, 2, 2, 2, 2, 1, 1,
@@ -135,7 +136,8 @@ struct ipu_isys_internal_pdata isys_ipdata = {
 				},
 				{
 				   .offset = IPU_ISYS_IOMMUI_OFFSET,
-				   .info_bits = IPU_INFO_STREAM_ID_SET(0),
+				   .info_bits = IPU_INFO_STREAM_ID_SET(0) |
+				   IPU_INFO_ENABLE_SNOOP,
 				   .nr_l1streams = 0,
 				   .nr_l2streams = 0,
 				   .insert_read_before_invalidate = false,
@@ -157,7 +159,8 @@ struct ipu_psys_internal_pdata psys_ipdata = {
 				{
 				   .offset = IPU_PSYS_IOMMU0_OFFSET,
 				   .info_bits =
-				   IPU_INFO_REQUEST_DESTINATION_IOSF,
+				   IPU_INFO_REQUEST_DESTINATION_IOSF |
+				   IPU_INFO_ENABLE_SNOOP,
 				   .nr_l1streams = 16,
 				   .l1_block_sz = {
 						   2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
@@ -199,7 +202,8 @@ struct ipu_psys_internal_pdata psys_ipdata = {
 				},
 				{
 				   .offset = IPU_PSYS_IOMMU1R_OFFSET,
-				   .info_bits = IPU_INFO_STREAM_ID_SET(0),
+				   .info_bits = IPU_INFO_STREAM_ID_SET(0) |
+				   IPU_INFO_ENABLE_SNOOP,
 				   .nr_l1streams = 16,
 				   .l1_block_sz = {
 						   1, 4, 4, 4, 4, 16, 8, 4, 32,
@@ -218,7 +222,8 @@ struct ipu_psys_internal_pdata psys_ipdata = {
 				},
 				{
 				   .offset = IPU_PSYS_IOMMUI_OFFSET,
-				   .info_bits = IPU_INFO_STREAM_ID_SET(0),
+				   .info_bits = IPU_INFO_STREAM_ID_SET(0) |
+				   IPU_INFO_ENABLE_SNOOP,
 				   .nr_l1streams = 0,
 				   .nr_l2streams = 0,
 				   .insert_read_before_invalidate = false,
