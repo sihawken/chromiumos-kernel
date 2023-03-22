@@ -34,6 +34,24 @@
       "parentUuid": "0b77de70_7018bbf9",
       "revId": "d209e7ff770670caf2ade8b45e834073e48f625f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be199cc3_6f3aa3b9",
+        "filename": "include/linux/cam/cam-namespace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-03-22T07:02:18Z",
+      "side": 1,
+      "message": "I see. Resolving this one, since this is fixed in a later CL 4357604. Thanks!",
+      "parentUuid": "b0efbdd6_005e1755",
+      "revId": "d209e7ff770670caf2ade8b45e834073e48f625f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
