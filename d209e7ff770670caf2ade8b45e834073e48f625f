@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b77de70_7018bbf9",
+        "filename": "include/linux/cam/cam-namespace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-03-22T04:03:28Z",
+      "side": 1,
+      "message": "I feel I\u0027m missing something here. Let\u0027s say the user has specified an ID larger than UINT_MAX / 2 for an entity instance. Wouldn\u0027t the ID wrap around u32?",
+      "revId": "d209e7ff770670caf2ade8b45e834073e48f625f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
