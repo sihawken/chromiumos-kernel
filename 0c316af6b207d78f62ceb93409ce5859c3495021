@@ -16,6 +16,23 @@
       "message": "changed to UPSTREAM. However, one thing to note is that I had to rewrite the comment part as it was exceeding 80 char.",
       "revId": "0c316af6b207d78f62ceb93409ce5859c3495021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd2ac7c9_c0a21183",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2023-03-22T03:09:41Z",
+      "side": 1,
+      "message": "Verified on Blooguard; with change, BTN_TOOL_RUBBER is emitted with WTC-6110WL when eraser button is held.",
+      "revId": "0c316af6b207d78f62ceb93409ce5859c3495021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
