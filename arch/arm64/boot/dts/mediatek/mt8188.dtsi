@@ -2431,8 +2431,8 @@
 			status = "disabled";
 		};
 
-		apu_top_3: apu_top_3 {
-			compatible = "mt8188,apu_top_3";
+		apusys_power: apusys_power {
+			compatible = "mediatek,mt8188-apu-power";
 			clocks = <&topckgen CLK_TOP_DSP>,
 				<&topckgen CLK_TOP_DSP1>,
 				<&topckgen CLK_TOP_DSP2>,
@@ -2482,6 +2482,7 @@
 				"apu_acx0_rpc_lite";
 			consumer = <&iommu_apu0>, <&iommu_apu1>;
 			apusys,thermal-zones = "apu";
+			power-domains = <&apuspm 0>;
 			status = "disabled";
 		};
 

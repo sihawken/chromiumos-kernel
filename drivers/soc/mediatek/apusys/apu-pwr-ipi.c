@@ -10,7 +10,6 @@
 #include <linux/of_device.h>
 #include <linux/rpmsg.h>
 
-#include "apu_top.h"
 #include "apu-pwr.h"
 
 #define to_rpmsg_driver(__drv) container_of(__drv, struct rpmsg_driver, drv)
@@ -44,9 +43,16 @@ int apu_power_tx_send(struct apu_power *apupwr,
 		      int timeout)
 {
 	struct rpmsg_device *rpdev = apupwr->tx_rpmsg_device;
-	struct apu_power_rpmsg *power_rpmsg = dev_get_drvdata(&rpdev->dev);
+	struct apu_power_rpmsg *power_rpmsg;
 	int ret = 0;
 
+	if (!rpdev) {
+		dev_err(&rpdev->dev, "%s: rpmsg not valid\n", __func__);
+		ret = -EINVAL;
+		return ret;
+	}
+
+	power_rpmsg = dev_get_drvdata(&rpdev->dev);
 	if (!power_rpmsg || !power_rpmsg->initialized) {
 		dev_err(&rpdev->dev, "%s: rpmsg not valid\n", __func__);
 		ret = -EINVAL;
@@ -92,6 +98,10 @@ static int apu_power_tx_callback(struct rpmsg_device *rpdev, void *data,
 	struct apu_power_rpmsg *power_rpmsg = dev_get_drvdata(&rpdev->dev);
 	struct rpmsg_driver *rpdrv = to_rpmsg_driver(rpdev->dev.driver);
 	struct apu_power *apupwr = tx_to_apu_power(rpdrv);
+	int cmd = (int)power_rpmsg->curr_rpmsg_cmd;
+	int tbl_size = 0;
+	int total_tbl_size = 0;
+	struct tiny_dvfs_opp_tbl *tmp_opp_tbl;
 	int ret = 0;
 
 	if (!len) {
@@ -100,18 +110,63 @@ static int apu_power_tx_callback(struct rpmsg_device *rpdev, void *data,
 		return -EINVAL;
 	}
 
-	if (apupwr->plat_data != NULL &&
-	    apupwr->plat_data->plat_rpmsg_callback != NULL) {
-		ret = apupwr->plat_data->plat_rpmsg_callback(
-					rpdev,
-					(int)power_rpmsg->curr_rpmsg_cmd,
-					data, len, priv, src);
+	switch ((enum apupwr_rpmsg_cmd)cmd) {
+	case APUPWR_DEV_CTL:
+	case APUPWR_DEV_SET_OPP:
+	case APUPWR_PWR_PROFILING:
+	case APUPWR_DPIDLE_SKIP:
+		/* do nothing */
+		break;
+	case APUPWR_DUMP_OPP_TBL:
+		tbl_size = ((struct tiny_dvfs_opp_tbl *)data)->tbl_size;
+		total_tbl_size = sizeof(*apupwr->opp_tbl) +
+				tbl_size * sizeof(struct tiny_dvfs_opp_entry);
+		if (len != total_tbl_size) {
+			dev_err(dev, "%s: invalid size: len=%d, total_tbl_size=%d\n",
+				__func__, len, total_tbl_size);
+			ret = -EINVAL;
+			break;
+		}
+
+		if (!apupwr->opp_tbl)
+			apupwr->opp_tbl = kzalloc(sizeof(*apupwr->opp_tbl) + \
+						  total_tbl_size, GFP_KERNEL);
+		else if (apupwr->opp_tbl->tbl_size < tbl_size) {
+			dev_info(dev, "%s: size mismatch, opp_tbl->tbl_size=%d, tbl_size=%d\n",
+				__func__, apupwr->opp_tbl->tbl_size, tbl_size);
+			tmp_opp_tbl = kzalloc(total_tbl_size, GFP_KERNEL);
+			memcpy(tmp_opp_tbl, apupwr->opp_tbl,
+			       sizeof(*apupwr->opp_tbl));
+			kfree(apupwr->opp_tbl);
+			apupwr->opp_tbl = tmp_opp_tbl;
+		}
+
+		if (IS_ERR_OR_NULL(apupwr->opp_tbl))
+			return -EINVAL;
+
+		memcpy(apupwr->opp_tbl, data, total_tbl_size);
+		break;
+	case APUPWR_CURR_STATUS:
+		if (len == sizeof(apupwr->curr_info)) {
+			memcpy(&apupwr->curr_info,
+			       (struct apu_power_curr_info *)data, len);
+		} else {
+			dev_err(dev, "%s: invalid size: %d/%ld\n",
+				__func__, len, sizeof(apupwr->curr_info));
+			ret = -EINVAL;
+		}
+		break;
+	default:
+		dev_err(dev, "%s: invalid cmd: %d\n", __func__, cmd);
+		ret = -EINVAL;
+		break;
 	}
 	complete(&power_rpmsg->comp);
+
 	return ret;
 }
 
-void test_ipi_wakeup_apu(struct apu_power *apupwr)
+void apu_power_test_ipi_wakeup_apu(struct apu_power *apupwr)
 {
 	struct apupwr_rpmsg_data rpmsg_data;
 
@@ -185,13 +240,17 @@ static struct rpmsg_driver pwr_tx_rpmsg_drv = {
 	.remove = apu_power_tx_remove,
 };
 
-int apu_power_ipi_init(struct apu_power *apupwr)
+int apu_power_ipi_init(struct device *dev)
 {
+	struct apu_power *apupwr = dev_get_drvdata(dev);
+
 	apupwr->tx_rpmsg_driver = pwr_tx_rpmsg_drv;
 	return register_rpmsg_driver(&apupwr->tx_rpmsg_driver);
 }
 
-void apu_power_ipi_exit(struct apu_power *apupwr)
+void apu_power_ipi_exit(struct device *dev)
 {
+	struct apu_power *apupwr = dev_get_drvdata(dev);
+
 	unregister_rpmsg_driver(&apupwr->tx_rpmsg_driver);
 }

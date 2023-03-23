@@ -201,7 +201,7 @@
 	status = "okay";
 };
 
-&apu_top_3 {
+&apusys_power {
 	vapu-supply = <&mt6359_vmodem_buck_reg>;
 	vsram-supply = <&mt6359_vsram_md_ldo_reg>;
 
