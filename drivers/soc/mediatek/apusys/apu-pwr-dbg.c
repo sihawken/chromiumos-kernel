@@ -11,10 +11,7 @@
 #include <linux/string.h>
 #include <linux/uaccess.h>
 
-#include "apu_top.h"
 #include "apu-pwr.h"
-
-#include "mt8188_apupwr_prot.h" // tmp
 
 #define DEBUG_MAX_ARGS_NUM (5)
 
@@ -36,84 +33,36 @@ static const char * const cluster_name[] = {
 	"RCX"
 };
 
-// john: above ok
-//------------------------------------------------------------------------------
-
-static inline int over_range_check(int opp)
-{
-	/* treat opp -1 as a special hint regard to unlimit opp */
-	if (opp == -1)
-		return -1;
-	else if (opp < USER_MAX_OPP_VAL)
-		return USER_MAX_OPP_VAL;
-	else if (opp > opp_tbl->tbl_size - 1)
-		return opp_tbl->tbl_size - 1;
-	else
-		return opp;
-}
-
-static void _opp_limiter(struct apu_power *apupwr,
-			 int vpu_max, int vpu_min, int dla_max, int dla_min,
-			 enum apu_opp_limit_type type)
-{
-	int i;
-	unsigned int reg_data;
-	unsigned int reg_offset;
-
-	vpu_max = over_range_check(vpu_max);
-	vpu_min = over_range_check(vpu_min);
-	dla_max = over_range_check(dla_max);
-	dla_min = over_range_check(dla_min);
-
-	for (i = 0 ; i < CLUSTER_NUM ; i++) {
-		apupwr->opp_lmt_tbl[i].dev_opp_lmt.vpu_max = vpu_max & 0x3f;
-		apupwr->opp_lmt_tbl[i].dev_opp_lmt.vpu_min = vpu_min & 0x3f;
-		apupwr->opp_lmt_tbl[i].dev_opp_lmt.dla_max = dla_max & 0x3f;
-		apupwr->opp_lmt_tbl[i].dev_opp_lmt.dla_min = dla_min & 0x3f;
-		apupwr->opp_lmt_tbl[i].dev_opp_lmt.lmt_type = type & 0xff;
-
-		reg_data = 0x0;
-		reg_data = (((vpu_max & 0x3f) << 0) |	/* [5:0] */
-			    ((vpu_min & 0x3f) << 6) |	/* [11:6] */
-			    ((dla_max & 0x3f) << 12) |	/* [17:12] */
-			    ((dla_min & 0x3f) << 18) |	/* [23:18] */
-			    ((type & 0xff) << 24));	/* dedicate 1 byte */
-
-		reg_offset = apupwr->opp_lmt_tbl[i].opp_lmt_reg;
-
-		apu_writel(reg_data, apupwr->regs[apu_md32_mbox] + reg_offset);
-	}
-
-}
-
 static void limit_opp_to_all_devices(struct apu_power *apupwr, int opp)
 {
 	int c_id, d_id;
 
 	for (c_id = 0 ; c_id < CLUSTER_NUM ; c_id++)
 		for (d_id = 0 ; d_id < DEVICE_NUM ; d_id++)
-			_opp_limiter(apupwr,
-				     opp, opp, opp, opp,
-				     OPP_LIMIT_DEBUG);
+			apu_power_limit_opp(apupwr, opp, opp, opp, opp,
+					    OPP_LIMIT_DEBUG);
 }
 
 static void plat_dump_boost_mapping(struct seq_file *s,
 				    enum dvfs_device_id dvfs_dev_id)
 {
+	struct apu_power *apupwr = (struct apu_power *)s->private;
+	struct tiny_dvfs_opp_tbl *opp_tbl = apupwr->opp_tbl;
 	int i, begin, end;
 	enum apu_clksrc_id apu_clksrc_id;
 	int delta = 0;
 	int *step = NULL;
 	int opp_min_idx = 0;
+	static const char * const dev_name[] = {"VPU", "DLA"};
 
-	if ((opp_tbl == NULL) || (opp_tbl->tbl_size == 0))
+	if (!opp_tbl || !opp_tbl->tbl_size)
 		return;
 
 	switch (dvfs_dev_id) {
-	case DVFS_DEV_MVPU:
+	case DVFS_DEV_VPU:
 		apu_clksrc_id = PLL_VPU;
 		break;
-	case DVFS_DEV_MDLA:
+	case DVFS_DEV_DLA:
 		apu_clksrc_id = PLL_DLA;
 		break;
 	default:
@@ -140,7 +89,7 @@ static void plat_dump_boost_mapping(struct seq_file *s,
 	for (i = 0; i <= opp_min_idx; i++)
 		step[i] = (step[i] * 100 / delta);
 
-	seq_printf(s, "devfs dev %d\n", dvfs_dev_id);
+	seq_printf(s, "devfs dev %s\n", dev_name[dvfs_dev_id]);
 	for (i = 0, begin = TURBO_BOOST_VAL; i < opp_min_idx + 1; i++) {
 		end = step[i];
 		if (begin <= end)
@@ -153,12 +102,13 @@ static void plat_dump_boost_mapping(struct seq_file *s,
 	kfree(step);
 }
 
-/* john todo: modify opp_tbl to struct member */
 static int apu_power_show_opp_tbl(struct seq_file *s, void *unused)
 {
+	struct apu_power *apupwr = (struct apu_power *)s->private;
+	struct tiny_dvfs_opp_tbl *opp_tbl = apupwr->opp_tbl;
 	int size, i, j;
 
-	if (opp_tbl == NULL)
+	if (!opp_tbl)
 		return -EINVAL;
 
 	size = opp_tbl->tbl_size;
@@ -178,15 +128,13 @@ static int apu_power_show_opp_tbl(struct seq_file *s, void *unused)
 	}
 
 	seq_puts(s, "\n");
-	for (i = DVFS_DEV_MVPU; i < DVFS_DEV_MAX; i++)
+	for (i = DVFS_DEV_VPU; i < DVFS_DEV_NUM; i++)
 		plat_dump_boost_mapping(s, i);
 	seq_puts(s, "\n");
 
 	return 0;
 }
 
-//------------------------------------------------------------------------------
-// below refine ok
 static int apu_power_show_curr_status(struct seq_file *s, void *unused)
 {
 	struct apu_power *apupwr = (struct apu_power *)s->private;
@@ -215,7 +163,7 @@ static int apu_power_show_curr_status(struct seq_file *s, void *unused)
 
 	/* ACX */
 	for (i = 0 ; i < CLUSTER_NUM ; i++) {
-		mt8188_apu_dump_rpc_status(apupwr, i, &cluster_dump[i]);
+		apu_power_dump_rpc_status(apupwr, i, &cluster_dump[i]);
 		seq_printf(s, "%s: rpc_status 0x%08x , conn_cg 0x%08x\n",
 			   cluster_name[i],
 			   cluster_dump[i].rpc_reg_status,
@@ -223,7 +171,7 @@ static int apu_power_show_curr_status(struct seq_file *s, void *unused)
 	}
 
 	/* RCX */
-	mt8188_apu_dump_rpc_status(apupwr, RCX, &cluster_dump[CLUSTER_NUM]);
+	apu_power_dump_rpc_status(apupwr, RCX, &cluster_dump[CLUSTER_NUM]);
 	seq_printf(s,
 		   "%s: rpc_status 0x%08x , conn_cg 0x%08x vcore_cg 0x%08x\n",
 		   cluster_name[CLUSTER_NUM],
@@ -432,8 +380,11 @@ static const struct file_operations aputop_dbg_fops = {
 	.write = apu_power_dbg_write,
 };
 
-void apu_power_debugfs_init(struct apu_power *apupwr)
+void apu_power_debugfs_init(struct device *dev)
 {
+	struct apu_power *apupwr = dev_get_drvdata(dev);
+
+	apupwr->dbg_root = NULL;
 	apu_power_debugfs = debugfs_create_dir("apu_power",
 					       apupwr->dbg_root);
 	if (IS_ERR_OR_NULL(apu_power_debugfs)) {
