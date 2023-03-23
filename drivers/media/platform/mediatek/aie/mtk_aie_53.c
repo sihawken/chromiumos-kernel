@@ -75,15 +75,6 @@ static const struct v4l2_pix_format_mplane mtk_aie_img_fmts[] = {
 	},
 };
 
-#if MMQOS_EN
-static struct mtk_aie_qos_path aie_qos_path[AIE_QOS_MAX] = {
-	{NULL, "l12_fdvt_rda", 0},
-	{NULL, "l12_fdvt_rdb", 0},
-	{NULL, "l12_fdvt_wra", 0},
-	{NULL, "l12_fdvt_wrb", 0}
-};
-#endif
-
 #define NUM_FORMATS ARRAY_SIZE(mtk_aie_img_fmts)
 
 static void *mtk_aie_get_drv_data(struct device *dev);
@@ -91,195 +82,6 @@ static void *mtk_aie_get_drv_data(struct device *dev);
 static inline struct mtk_aie_ctx *fh_to_ctx(struct v4l2_fh *fh)
 {
 	return container_of(fh, struct mtk_aie_ctx, fh);
-}
-
-static void mtk_aie_mmdvfs_init(struct mtk_aie_dev *fd)
-{
-#if MMDVFS_EN
-	struct mtk_aie_dvfs *dvfs_info = &fd->dvfs_info;
-	u64 freq = 0;
-	int ret = 0, opp_num = 0, opp_idx = 0, idx = 0, volt;
-	struct device_node *np, *child_np = NULL;
-	struct of_phandle_iterator it;
-
-	memset((void *)dvfs_info, 0x0, sizeof(struct mtk_aie_dvfs));
-	dvfs_info->dev = fd->dev;
-	ret = dev_pm_opp_of_add_table(dvfs_info->dev);
-	if (ret < 0) {
-		dev_info(dvfs_info->dev, "fail to init opp table: %d\n", ret);
-		return;
-	}
-	dvfs_info->reg = devm_regulator_get(dvfs_info->dev, "dvfsrc-vcore");
-	if (IS_ERR(dvfs_info->reg)) {
-		dev_info(dvfs_info->dev, "can't get dvfsrc-vcore\n");
-		return;
-	}
-
-	opp_num = regulator_count_voltages(dvfs_info->reg);
-	of_for_each_phandle(
-		&it, ret, dvfs_info->dev->of_node, "operating-points-v2", NULL, 0) {
-		np = of_node_get(it.node);
-		if (!np) {
-			dev_info(dvfs_info->dev, "of_node_get fail\n");
-			return;
-		}
-
-		do {
-			child_np = of_get_next_available_child(np, child_np);
-			if (child_np) {
-				of_property_read_u64(child_np, "opp-hz", &freq);
-				dvfs_info->clklv[opp_idx][idx] = freq;
-				of_property_read_u32(child_np, "opp-microvolt", &volt);
-				dvfs_info->voltlv[opp_idx][idx] = volt;
-				idx++;
-			}
-		} while (child_np);
-		dvfs_info->clklv_num[opp_idx] = idx;
-		dvfs_info->clklv_target[opp_idx] = dvfs_info->clklv[opp_idx][0];
-		dvfs_info->clklv_idx[opp_idx] = 0;
-		idx = 0;
-		opp_idx++;
-		of_node_put(np);
-	}
-
-	opp_num = opp_idx;
-	for (opp_idx = 0; opp_idx < opp_num; opp_idx++) {
-		for (idx = 0; idx < dvfs_info->clklv_num[opp_idx]; idx++) {
-			dev_dbg(dvfs_info->dev, "[%s] opp=%d, idx=%d, clk=%d volt=%d\n",
-				__func__, opp_idx, idx, dvfs_info->clklv[opp_idx][idx],
-				dvfs_info->voltlv[opp_idx][idx]);
-		}
-	}
-	dvfs_info->cur_volt = 0;
-#endif
-}
-
-static void mtk_aie_mmdvfs_uninit(struct mtk_aie_dev *fd)
-{
-#if MMDVFS_EN
-	struct mtk_aie_dvfs *dvfs_info = &fd->dvfs_info;
-	int volt = 0, ret = 0;
-
-	dev_dbg(dvfs_info->dev, "[%s]\n", __func__);
-
-	dvfs_info->cur_volt = volt;
-
-	ret = regulator_set_voltage(dvfs_info->reg, volt, INT_MAX);
-#endif
-}
-
-static void mtk_aie_mmdvfs_set(struct mtk_aie_dev *fd,
-				bool isSet, unsigned int level)
-{
-#if MMDVFS_EN
-	struct mtk_aie_dvfs *dvfs_info = &fd->dvfs_info;
-	int volt = 0, ret = 0, idx = 0, opp_idx = 0;
-
-	if (isSet) {
-		if (level < dvfs_info->clklv_num[opp_idx])
-			idx = level;
-	}
-	volt = dvfs_info->voltlv[opp_idx][idx];
-
-	if (dvfs_info->cur_volt != volt) {
-		dev_dbg(dvfs_info->dev, "[%s] volt change opp=%d, idx=%d, clk=%d volt=%d\n",
-			__func__, opp_idx, idx, dvfs_info->clklv[opp_idx][idx],
-			dvfs_info->voltlv[opp_idx][idx]);
-		ret = regulator_set_voltage(dvfs_info->reg, volt, INT_MAX);
-		dvfs_info->cur_volt = volt;
-	}
-#endif
-}
-
-static void mtk_aie_mmqos_init(struct mtk_aie_dev *fd)
-{
-#if MMQOS_EN
-	struct mtk_aie_qos *qos_info = &fd->qos_info;
-	//struct icc_path *path;
-	int idx = 0;
-
-	memset((void *)qos_info, 0x0, sizeof(struct mtk_aie_qos));
-	qos_info->dev = fd->dev;
-	qos_info->qos_path = aie_qos_path;
-
-	for (idx = 0; idx < AIE_QOS_MAX; idx++) {
-		qos_info->qos_path[idx].path =
-			of_mtk_icc_get(qos_info->dev, qos_info->qos_path[idx].dts_name);
-		qos_info->qos_path[idx].bw = 0;
-		dev_dbg(qos_info->dev, "[%s] idx=%d, path=%p, name=%s, bw=%llu\n",
-			__func__, idx,
-			qos_info->qos_path[idx].path,
-			qos_info->qos_path[idx].dts_name,
-			qos_info->qos_path[idx].bw);
-	}
-#endif
-}
-
-static void mtk_aie_mmqos_uninit(struct mtk_aie_dev *fd)
-{
-#if MMQOS_EN
-	struct mtk_aie_qos *qos_info = &fd->qos_info;
-	int idx = 0;
-
-	for (idx = 0; idx < AIE_QOS_MAX; idx++) {
-		if (qos_info->qos_path[idx].path == NULL) {
-			dev_dbg(qos_info->dev, "[%s] path of idx(%d) is NULL\n", __func__, idx);
-			continue;
-		}
-		dev_dbg(qos_info->dev, "[%s] idx=%d, path=%p, bw=%llu\n",
-			__func__, idx,
-			qos_info->qos_path[idx].path,
-			qos_info->qos_path[idx].bw);
-		qos_info->qos_path[idx].bw = 0;
-		mtk_icc_set_bw(qos_info->qos_path[idx].path, 0, 0);
-	}
-#endif
-}
-
-static void mtk_aie_mmqos_set(struct mtk_aie_dev *fd,
-				bool isSet)
-{
-#if MMQOS_EN
-	struct mtk_aie_qos *qos_info = &fd->qos_info;
-	int r_bw = 0;
-	int w_bw = 0;
-	int idx = 0;
-
-	if (isSet) {
-		r_bw = AIE_READ_AVG_BW;
-		w_bw = AIE_WRITE_AVG_BW;
-	}
-
-	for (idx = 0; idx < AIE_QOS_MAX; idx++) {
-		if (qos_info->qos_path[idx].path == NULL) {
-			dev_dbg(qos_info->dev, "[%s] path of idx(%d) is NULL\n",
-				 __func__, idx);
-			continue;
-		}
-
-		if (idx == AIE_QOS_RA_IDX &&
-		    qos_info->qos_path[idx].bw != r_bw) {
-			dev_dbg(qos_info->dev, "[%s] idx=%d, path=%p, bw=%llu/%d,\n",
-				__func__, idx,
-				qos_info->qos_path[idx].path,
-				qos_info->qos_path[idx].bw, r_bw);
-			qos_info->qos_path[idx].bw = r_bw;
-			mtk_icc_set_bw(qos_info->qos_path[idx].path,
-				       MBps_to_icc(qos_info->qos_path[idx].bw), 0);
-		}
-
-		if (idx == AIE_QOS_WA_IDX &&
-		    qos_info->qos_path[idx].bw != w_bw) {
-			dev_dbg(qos_info->dev, "[%s] idx=%d, path=%p, bw=%llu/%d,\n",
-				__func__, idx,
-				qos_info->qos_path[idx].path,
-				qos_info->qos_path[idx].bw, w_bw);
-			qos_info->qos_path[idx].bw = w_bw;
-			mtk_icc_set_bw(qos_info->qos_path[idx].path,
-				       MBps_to_icc(qos_info->qos_path[idx].bw), 0);
-		}
-	}
-#endif
 }
 
 static void mtk_aie_fill_init_param(struct mtk_aie_dev *fd,
@@ -355,8 +157,6 @@ static int mtk_aie_hw_connect(struct mtk_aie_dev *fd)
 	if (fd->fd_stream_count == 1) {
 		if (mtk_aie_hw_enable(fd))
 			return -EINVAL;
-		mtk_aie_mmdvfs_set(fd, 1, 0);
-		mtk_aie_mmqos_set(fd, 1);
 	}
 	return 0;
 }
@@ -365,8 +165,6 @@ static void mtk_aie_hw_disconnect(struct mtk_aie_dev *fd)
 {
 	fd->fd_stream_count--;
 	if (fd->fd_stream_count == 0) {
-		mtk_aie_mmqos_set(fd, 0);
-		mtk_aie_mmdvfs_set(fd, 0, 0);
 		aie_uninit(fd);
 	}
 }
@@ -1067,9 +865,6 @@ static void mtk_aie_device_run(void *priv)
 
 	ret = aie_prepare(fd, fd->aie_cfg);
 
-	/* mmdvfs */
-	mtk_aie_mmdvfs_set(fd, 1, fd->aie_cfg->freq_level);
-
 	/* Complete request controls if any */
 	v4l2_ctrl_request_complete(src_buf->vb2_buf.req_obj.req, &ctx->hdl);
 
@@ -1133,27 +928,7 @@ err_unreg_video:
 err_free_dev:
 	return ret;
 }
-#if LARB_INIT
-static int mtk_aie_dev_larb_init(struct mtk_aie_dev *fd)
-{
-	struct device_node *node;
-	struct platform_device *pdev;
 
-	node = of_parse_phandle(fd->dev->of_node, "mediatek,larb", 0);
-	if (!node)
-		return -EINVAL;
-	pdev = of_find_device_by_node(node);
-	if (WARN_ON(!pdev)) {
-		of_node_put(node);
-		return -EINVAL;
-	}
-	of_node_put(node);
-
-	fd->larb = &pdev->dev;
-
-	return 0;
-}
-#endif
 static int mtk_aie_dev_v4l2_init(struct mtk_aie_dev *fd)
 {
 	struct media_device *mdev = &fd->mdev;
@@ -1300,13 +1075,6 @@ static int mtk_aie_probe(struct platform_device *pdev)
 		dev_info(dev, "Failed to get fd reg base\n");
 		return PTR_ERR(fd->fd_base);
 	}
-#if LARB_INIT
-	ret = mtk_aie_dev_larb_init(fd);
-	if (ret) {
-		dev_info(dev, "Failed to init larb : %d\n", ret);
-		return ret;
-	}
-#endif
 	fd->img_ipe = devm_clk_get(dev, "IMG_IPE");
 	if (IS_ERR(fd->img_ipe)) {
 		dev_info(dev, "Failed to get img_ipe clock\n");
@@ -1349,8 +1117,6 @@ static int mtk_aie_probe(struct platform_device *pdev)
 	INIT_WORK(&fd->req_work.work, mtk_aie_frame_done_worker);
 	fd->req_work.fd_dev = fd;
 
-	mtk_aie_mmdvfs_init(fd);
-	mtk_aie_mmqos_init(fd);
 	pm_runtime_enable(dev);
 	ret = mtk_aie_dev_v4l2_init(fd);
 	if (ret) {
@@ -1363,8 +1129,6 @@ static int mtk_aie_probe(struct platform_device *pdev)
 
 err_destroy_mutex:
 	pm_runtime_disable(fd->dev);
-	mtk_aie_mmdvfs_uninit(fd);
-	mtk_aie_mmqos_uninit(fd);
 	destroy_workqueue(fd->frame_done_wq);
 	mutex_destroy(&fd->vfd_lock);
 
@@ -1377,8 +1141,6 @@ static int mtk_aie_remove(struct platform_device *pdev)
 
 	mtk_aie_dev_v4l2_release(fd);
 	pm_runtime_disable(&pdev->dev);
-	mtk_aie_mmdvfs_uninit(fd);
-	mtk_aie_mmqos_uninit(fd);
 	destroy_workqueue(fd->frame_done_wq);
 	fd->frame_done_wq = NULL;
 	mutex_destroy(&fd->vfd_lock);

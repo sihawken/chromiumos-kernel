@@ -15,14 +15,6 @@
 #include <media/v4l2-device.h>
 #include <media/videobuf2-v4l2.h>
 
-#define MMDVFS_EN 0
-#define MMQOS_EN 0
-#define LARB_INIT 0
-
-#if MMDVFS_EN
-#include "mtk-interconnect.h"
-#endif
-
 #define V4L2_META_FMT_MTFD_RESULT  v4l2_fourcc('M', 'T', 'f', 'd')
 
 #define MTK_AIE_OPP_SET			1
