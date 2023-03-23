@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60f43780_16341029",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-23T19:55:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e21a2729_c4000c03",
+      "revId": "2a7de793f1902dcf6986b646d36e9e6194615009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a429d9c_b000f8f6",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-03-22T23:05:16Z",
       "side": 1,
       "message": "le64_to_cpu()?",
+      "range": {
+        "startLine": 323,
+        "startChar": 14,
+        "endLine": 323,
+        "endChar": 41
+      },
+      "revId": "2a7de793f1902dcf6986b646d36e9e6194615009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "346ca7a1_5585553a",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-23T19:55:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a429d9c_b000f8f6",
       "range": {
         "startLine": 323,
         "startChar": 14,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b19b8d9_9ad92e9e",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-23T19:55:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6db05813_620d4ad2",
+      "range": {
+        "startLine": 337,
+        "startChar": 11,
+        "endLine": 337,
+        "endChar": 43
+      },
+      "revId": "2a7de793f1902dcf6986b646d36e9e6194615009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59671ebe_512d5505",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-03-22T19:59:47Z",
       "side": 1,
       "message": "Since this is a single bit, prefer setting directly to 1 instead of accidentally toggling between `0` and `1`?",
+      "range": {
+        "startLine": 354,
+        "startChar": 1,
+        "endLine": 354,
+        "endChar": 49
+      },
+      "revId": "2a7de793f1902dcf6986b646d36e9e6194615009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e98ac230_d069fbbb",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-23T19:55:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59671ebe_512d5505",
       "range": {
         "startLine": 354,
         "startChar": 1,

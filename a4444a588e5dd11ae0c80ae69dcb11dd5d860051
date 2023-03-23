@@ -199,6 +199,24 @@
       "parentUuid": "a89be858_1ca28618",
       "revId": "a4444a588e5dd11ae0c80ae69dcb11dd5d860051",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "047b4675_aeaad4ea",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-23T19:55:31Z",
+      "side": 1,
+      "message": "We are dealing with different devices in invalidate kernel and counter - invalidate kernel overides a magic string in the beginning of the kernel partition (/dev/\u003cdevice\u003ep2 or /dev/\u003cdevice\u003ep4), but counter deals with GPT which is located outside the partition structure, and needs to be addressed via /dev/\u003cdevice\u003e . I actually renamed this partno to _gpt_entry_id, for this calculates the position of the kernel entry in gpt, not the partno of the device to open, sorry for the confusion.",
+      "parentUuid": "4b198a8b_965c1dca",
+      "revId": "a4444a588e5dd11ae0c80ae69dcb11dd5d860051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
