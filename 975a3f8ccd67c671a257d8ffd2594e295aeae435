@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdb75339_d20baccc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-03-23T07:17:59Z",
+      "side": 1,
+      "message": "Also apply https://patchwork.kernel.org/project/linux-mediatek/patch/20230113104434.28023-3-nancy.lin@mediatek.com/ for the full forklift.\n\nI\u0027m not sure if MT8188 would reuse any of those reset control bits but just in case (also to pave the groundwork if someone wants to boot MT8195 with v6.1 kernel)",
+      "revId": "975a3f8ccd67c671a257d8ffd2594e295aeae435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
