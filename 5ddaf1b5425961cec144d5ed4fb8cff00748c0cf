@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c82301f7_5927a0d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-03-23T06:50:07Z",
+      "side": 1,
+      "message": "This one was reviewed but not merged:\nhttps://patchwork.kernel.org/project/linux-mediatek/cover/20221206020046.11333-1-nathan.lu@mediatek.com/\n\nMaintainer expected this one to go through the DRM driver tree.",
+      "revId": "5ddaf1b5425961cec144d5ed4fb8cff00748c0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
