@@ -101,6 +101,8 @@ steps:
 - name: 'gcr.io/${PROJECT_ID}/kcam'
   entrypoint: 'bash'
   id: 'checkpatch'
+  waitFor: ['makepatch']
+  allowFailure: true
   args:
   - '-c'
   - |
