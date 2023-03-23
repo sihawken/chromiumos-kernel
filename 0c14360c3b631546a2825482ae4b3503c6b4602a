@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14cfc8b7_98c069b8",
+        "filename": "drivers/media/platform/mediatek/vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2023-03-23T08:06:58Z",
+      "side": 1,
+      "message": "This function set the dma mask. it is not \"is_support_dma_34bit\".\n\nrename to:\nstatic int mtk_vcodec_dec_set_dma_mask(struct device *dev)\n\nor\n\nstatic bool mtk_vcodec_dec_is_support_dma_34bit(struct device *dev)\n{\n    return !(of_device_is_compatible(dev-\u003eof_node, \"mediatek,mt8173-vcodec-dec\") ||of_device_is_compatible(dev-\u003eof_node, \"mediatek,mt8183-vcodec-dec\"));\n}\n\nthen\nif (mtk_vcodec_dec_is_support_dma_34bit(dev)) {\nxxx\n}",
+      "range": {
+        "startLine": 140,
+        "startChar": 12,
+        "endLine": 140,
+        "endChar": 47
+      },
+      "revId": "0c14360c3b631546a2825482ae4b3503c6b4602a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
