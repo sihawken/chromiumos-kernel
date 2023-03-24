@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7c1e19a_486c6eba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-03-24T04:22:48Z",
+      "side": 1,
+      "message": "Add Cq-Depend on the update-engine change.",
+      "revId": "9bcf4c4f214d790446a1094444d858c7c60ddaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77480da_123442fd",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-03-24T04:22:48Z",
+      "side": 1,
+      "message": "Include block/partitions/efi.h to avoid cut and paste, recast _gpt_entry_attributes.",
+      "revId": "9bcf4c4f214d790446a1094444d858c7c60ddaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "804e554b_9027f29e",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-03-24T04:22:48Z",
+      "side": 1,
+      "message": "Add GPT documentation at https://chromium.googlesource.com/chromiumos/docs/+/HEAD/disk_format.md\n\nI assume update_engine resets the flags on update. What about powerwash/clobber?",
+      "revId": "9bcf4c4f214d790446a1094444d858c7c60ddaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97cc20c1_6dfb1d24",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-03-24T04:22:48Z",
+      "side": 1,
+      "message": "Technically not true. Check https://www.kernel.org/doc/Documentation/admin-guide/devices.txt : Only 16 partitions allowed on SCSI disks, 16 SCSI disk devices per major.",
+      "revId": "9bcf4c4f214d790446a1094444d858c7c60ddaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
