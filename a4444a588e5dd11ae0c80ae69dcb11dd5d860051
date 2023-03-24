@@ -217,6 +217,24 @@
       "parentUuid": "4b198a8b_965c1dca",
       "revId": "a4444a588e5dd11ae0c80ae69dcb11dd5d860051",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e8b06e_6f1d63e6",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2023-03-24T00:28:41Z",
+      "side": 1,
+      "message": "Yeah yeah, I get that, but you\u0027re still dealing with the same partition (the kernel partition). Just that in one case you\u0027re looking up the raw partition number to find its GPT entry, and in the other case you\u0027re looking for the partition device to write to it directly. The problem remains that it\u0027s important that the same partition is found in both cases and it\u0027s bad to hardcode numeric assumptions about it in one place but not the other.\n\nCan\u0027t you factor out the existing code to get the partition dev_t, use blkdev_get_no_open() to get the struct block_device from that, and then look at bd_partno?",
+      "parentUuid": "047b4675_aeaad4ea",
+      "revId": "a4444a588e5dd11ae0c80ae69dcb11dd5d860051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
