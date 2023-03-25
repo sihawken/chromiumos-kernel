@@ -142,6 +142,29 @@
       "message": "new lien before if",
       "revId": "b3473cb499d09c6cb58bef06de5bf1f6ddff299c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a3efb6_356c8795",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_common_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-03-25T01:40:46Z",
+      "side": 1,
+      "message": "Let\u0027s just use kvzalloc(GFP_KERNEL).",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 2
+      },
+      "revId": "b3473cb499d09c6cb58bef06de5bf1f6ddff299c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
