@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25fc33d5_f63adeb4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-26T21:53:42Z",
+      "side": 1,
+      "message": "Submitting one without the other won\u0027t really break anything, so they are not strictly dependent",
+      "parentUuid": "a7c1e19a_486c6eba",
+      "revId": "9bcf4c4f214d790446a1094444d858c7c60ddaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e77480da_123442fd",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-24T04:22:48Z",
       "side": 1,
       "message": "Include block/partitions/efi.h to avoid cut and paste, recast _gpt_entry_attributes.",
+      "revId": "9bcf4c4f214d790446a1094444d858c7c60ddaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcc51c6e_762b65e1",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-26T21:53:42Z",
+      "side": 1,
+      "message": "/mnt/host/source/src/third_party/kernel/v5.4/drivers/md/dm-verity-chromeos.c:35:10: fatal error: \u0027block/partitions/efi.h\u0027 file not found\n\n#include \u003cblock/partitions/efi.h\u003e\n^~\n1 error generated.\n\nPlus, verity-chromeos is an out-of-tree file and functionality which is unlikely to ever be upstreamed, in this case duplicating is ok to minimize dependency and thus dramas with rebasing.",
+      "parentUuid": "e77480da_123442fd",
       "revId": "9bcf4c4f214d790446a1094444d858c7c60ddaa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b000a39_bd05c682",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-26T21:53:42Z",
+      "side": 1,
+      "message": "It fill be added yes.",
+      "parentUuid": "804e554b_9027f29e",
+      "revId": "9bcf4c4f214d790446a1094444d858c7c60ddaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97cc20c1_6dfb1d24",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-03-24T04:22:48Z",
       "side": 1,
       "message": "Technically not true. Check https://www.kernel.org/doc/Documentation/admin-guide/devices.txt : Only 16 partitions allowed on SCSI disks, 16 SCSI disk devices per major.",
+      "revId": "9bcf4c4f214d790446a1094444d858c7c60ddaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "413fc90f_6516ce4e",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-26T21:53:42Z",
+      "side": 1,
+      "message": "Sorry, I am not sure what you are referring to, can you clarify?",
+      "parentUuid": "97cc20c1_6dfb1d24",
       "revId": "9bcf4c4f214d790446a1094444d858c7c60ddaa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
