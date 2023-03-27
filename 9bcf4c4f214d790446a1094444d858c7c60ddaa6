@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae430b1e_e1917b13",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-03-27T17:26:23Z",
+      "side": 1,
+      "message": "`cflags-y +\u003d -I$(srctree)/block/partitions` in the Makefile and `#include \"efi.h\"` here will solve it. Ugly, but less ugly than cut and paste.",
+      "parentUuid": "fcc51c6e_762b65e1",
+      "revId": "9bcf4c4f214d790446a1094444d858c7c60ddaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "804e554b_9027f29e",
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "Sorry, I am not sure what you are referring to, can you clarify?",
       "parentUuid": "97cc20c1_6dfb1d24",
+      "revId": "9bcf4c4f214d790446a1094444d858c7c60ddaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5ad180f_378dfda5",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-03-27T17:26:23Z",
+      "side": 1,
+      "message": "```\n8 block\tSCSI disk devices (0-15)\n\t\t  0 \u003d /dev/sda\t\tFirst SCSI disk whole disk\n\t\t 16 \u003d /dev/sdb\t\tSecond SCSI disk whole disk\n\t\t 32 \u003d /dev/sdc\t\tThird SCSI disk whole disk\n\t\t    ...\n\t\t240 \u003d /dev/sdp\t\tSixteenth SCSI disk whole disk\n```\n\nWhen such scsi devices were t o be enumerated, and `sdb` were to be used, `sdb2` would be b(8, 18). `gpt_devt` would point to b(8, 0), aka `sda` instead of `sdb` b(8, 16).",
+      "parentUuid": "413fc90f_6516ce4e",
       "revId": "9bcf4c4f214d790446a1094444d858c7c60ddaa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
