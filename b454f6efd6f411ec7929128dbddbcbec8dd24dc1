@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "888ceecc_8e6ecc40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-03-27T00:41:37Z",
+      "side": 1,
+      "message": "This is missing \"Verified\" confirmation",
+      "revId": "b454f6efd6f411ec7929128dbddbcbec8dd24dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
