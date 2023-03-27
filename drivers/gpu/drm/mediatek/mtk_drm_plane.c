@@ -62,6 +62,8 @@ static struct drm_plane_state *mtk_plane_duplicate_state(struct drm_plane *plane
 
 	WARN_ON(state->base.plane != plane);
 
+	pr_err("[jason][%s %d]old_state->base=%px, plane->state->visible=%d\n", __func__, __LINE__, &old_state->base, plane->state->visible);
+
 	state->pending = old_state->pending;
 
 	return &state->base;
@@ -180,6 +182,8 @@ static void mtk_plane_update_new_state(struct drm_plane_state *new_state,
 		       fb->format->cpp[0] * (x_offset_in_blocks + 1);
 	}
 
+	//pr_err("[jason][%s %d]addr: 0x%x, plane_state->pending.enable = true, new_state->visible=%d\n", __func__, __LINE__, addr, new_state->visible);
+
 	mtk_plane_state->pending.enable = true;
 	mtk_plane_state->pending.pitch = pitch;
 	mtk_plane_state->pending.hdr_pitch = hdr_pitch;
@@ -210,6 +214,8 @@ static void mtk_plane_atomic_async_update(struct drm_plane *plane,
 	plane->state->src_y = new_state->src_y;
 	plane->state->src_h = new_state->src_h;
 	plane->state->src_w = new_state->src_w;
+
+	pr_err("[jason][%s %d]plane_state->base=%px, new_state->visible=%d\n", __func__, __LINE__, &new_plane_state->base, new_state->visible);
 
 	mtk_plane_update_new_state(new_state, new_plane_state);
 	swap(plane->state->fb, new_state->fb);
@@ -260,12 +266,19 @@ static int mtk_plane_atomic_check(struct drm_plane *plane,
 						   true, true);
 }
 
-static void mtk_plane_atomic_disable(struct drm_plane *plane,
-				     struct drm_atomic_state *state)
+void mtk_plane_atomic_disable(struct drm_plane *plane,
+			      struct drm_atomic_state *state)
 {
-	struct drm_plane_state *new_state = drm_atomic_get_new_plane_state(state,
-									   plane);
-	struct mtk_plane_state *mtk_plane_state = to_mtk_plane_state(new_state);
+	struct drm_plane_state *old_state = drm_atomic_get_old_plane_state(state, plane);
+	struct mtk_plane_state *mtk_plane_state = to_mtk_plane_state(plane->state);
+
+	if (!old_state->crtc) {
+		pr_err("[jason][%s %d]old_state->crtc is NULL!\n", __func__, __LINE__);
+		return;
+	}
+
+	pr_err("[jason][%s %d]plane_state->base=%px\n", __func__, __LINE__, &mtk_plane_state->base);
+
 	mtk_plane_state->pending.enable = false;
 	wmb(); /* Make sure the above parameter is set before update */
 	mtk_plane_state->pending.dirty = true;
@@ -280,6 +293,8 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 
 	if (!new_state->crtc || WARN_ON(!new_state->fb))
 		return;
+
+	pr_err("[jason][%s %d]plane_state->base=%px, new_state->visible=%d\n", __func__, __LINE__, &mtk_plane_state->base, new_state->visible);
 
 	if (!new_state->visible) {
 		mtk_plane_atomic_disable(plane, state);

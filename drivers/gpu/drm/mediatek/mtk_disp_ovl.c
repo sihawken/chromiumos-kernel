@@ -584,7 +584,13 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 
 	overlay_pitch.pitch = pitch;
 
-	if (!pending->enable || pending->width == 0 || pending->height == 0) {
+	if (pending->width == 0 || pending->height == 0) {
+		pr_err("[jason][%s %d] idx=%d [(w/h=%d/%d) is invalid] addr=0x%x, plane_state->base=%p\n",
+			__func__, __LINE__, idx, pending->width, pending->height, addr, &state->base);
+	}
+
+	if (!pending->enable) {
+		pr_err("[jason][%s %d] idx=%d  [mtk_ovl_layer_off] addr=0x%x, plane_state->base=%p\n", __func__, __LINE__, idx, addr, &state->base);
 		mtk_ovl_layer_off(dev, idx, cmdq_pkt);
 		return;
 	}
@@ -698,6 +704,7 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 	}
 
 	mtk_ovl_set_bit_depth(dev, idx, fmt, cmdq_pkt);
+	pr_err("[jason][%s %d]idx=%d [mtk_ovl_layer_on] addr=0x%x, plane_state->base=%p\n", __func__, __LINE__, idx, addr, &state->base);
 	mtk_ovl_layer_on(dev, idx, cmdq_pkt);
 }
 

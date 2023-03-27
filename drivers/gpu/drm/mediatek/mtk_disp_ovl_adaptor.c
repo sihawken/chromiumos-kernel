@@ -135,7 +135,6 @@ void mtk_ovl_adaptor_layer_config(struct device *dev, unsigned int idx,
 	struct device *padding_r;
 	struct device *rdma_l;
 	struct device *rdma_r;
-	const struct drm_format_info *fmt_info = drm_format_info(pending->format);
 	bool use_dual_pipe = false;
 	unsigned int align_width;
 	unsigned int l_w = 0;
