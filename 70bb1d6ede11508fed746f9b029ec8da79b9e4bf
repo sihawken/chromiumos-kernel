@@ -16,6 +16,23 @@
       "message": "Not part of that effort, since you don\u0027t plan to upstream it anyway.",
       "revId": "70bb1d6ede11508fed746f9b029ec8da79b9e4bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "896a49f4_9e21d27d",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2023-03-27T21:07:50Z",
+      "side": 1,
+      "message": "Can we factor this part out into a helper function used in both places?",
+      "revId": "70bb1d6ede11508fed746f9b029ec8da79b9e4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

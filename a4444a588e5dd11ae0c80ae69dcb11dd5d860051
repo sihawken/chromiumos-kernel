@@ -253,6 +253,24 @@
       "parentUuid": "77e8b06e_6f1d63e6",
       "revId": "a4444a588e5dd11ae0c80ae69dcb11dd5d860051",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2590b0bc_4373fcf7",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2023-03-27T21:07:50Z",
+      "side": 1,
+      "message": "Seems okay to me but Gwendal would know better if this is legal in all cases.",
+      "parentUuid": "544f146d_2c7fb69a",
+      "revId": "a4444a588e5dd11ae0c80ae69dcb11dd5d860051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
