@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e4f0bd6_7c70dcd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-03-27T18:57:07Z",
+      "side": 1,
+      "message": "I assume this is for internal review until you upload the patch upstream (see https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#How-do-I-backport-an-upstream-patch)\n\nUse prefix WIP in the meantime.",
+      "revId": "8e97f411cb92a154b985a5f75fba1f02986fda1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "76cd226e_f84083eb",
