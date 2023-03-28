@@ -17,6 +17,7 @@ properties:
     items:
       - const: boe,himax8279d8p
       - const: boe,himax8279d10p
+      - const: starry,himax83102-j02
 
   backlight: true
   enable-gpios: true
