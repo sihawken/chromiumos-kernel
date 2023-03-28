@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright 2023 Google LLC
+ *
+ * Panel ID: 0x3 (K&D-Ili9882t)
+ * Unprovisioned SKU: 0x7FFFFFF0UL | 0x03
+ */
+
+/dts-v1/;
+#include "mt8186-corsola-starmie.dtsi"
+
+/ {
+	model = "Google Starmie sku2/unprovisioned board";
+	compatible = "google,starmie-sku2", "google,starmie-sku2147483635",
+		     "google,starmie", "mediatek,mt8186";
+};
+
+&panel {
+	compatible = "k&d,ili9882t";
+};
