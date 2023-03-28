@@ -833,6 +833,30 @@ static const struct panel_desc boe_himax8279d10p_panel_desc = {
 	.on_cmds_num = 283,
 };
 
+static const struct drm_display_mode starry_himax83102_j02_display_mode = {
+	.clock = 158496,
+	.hdisplay = 1200,
+	.hsync_start = 1200 + 40,
+	.hsync_end = 1200 + 40 + 20,
+	.htotal = 1200 + 40 + 20 + 40,
+	.vdisplay = 1920,
+	.vsync_start = 1920 + 90,
+	.vsync_end = 1920 + 92 + 8,
+	.vtotal = 1920 + 92 + 8 + 12,
+};
+
+static const struct panel_desc starry_himax83102_j02_panel_desc = {
+	.display_mode = &starry_himax83102_j02_display_mode,
+	.bpc = 8,
+	.width_mm = 141,
+	.height_mm = 226,
+	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE |
+			MIPI_DSI_CLOCK_NON_CONTINUOUS | MIPI_DSI_MODE_LPM,
+	.format = MIPI_DSI_FMT_RGB888,
+	.lanes = 4,
+	.on_cmds_num = 283,
+};
+
 static const struct of_device_id panel_of_match[] = {
 	{
 		.compatible = "boe,himax8279d8p",
@@ -841,6 +865,10 @@ static const struct of_device_id panel_of_match[] = {
 	{
 		.compatible = "boe,himax8279d10p",
 		.data = &boe_himax8279d10p_panel_desc,
+	},
+	{
+		.compatible = "starry,himax83102-j02",
+		.data = &starry_himax83102_j02_panel_desc,
 	},
 	{
 		/* sentinel */
