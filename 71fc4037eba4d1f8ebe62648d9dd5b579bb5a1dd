@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc5d72d_e5045152",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-03-28T01:42:23Z",
+      "side": 1,
+      "message": "The panels on Oak 5.15 won\u0027t work even with this patch because of b:275291627, but this patch at least prevents a kernel crash. So I think we can land this first and continue to work on b:275291627.",
+      "revId": "71fc4037eba4d1f8ebe62648d9dd5b579bb5a1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
