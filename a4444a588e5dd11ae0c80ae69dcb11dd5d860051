@@ -271,6 +271,24 @@
       "parentUuid": "544f146d_2c7fb69a",
       "revId": "a4444a588e5dd11ae0c80ae69dcb11dd5d860051",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c44601_7a15f481",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-28T09:03:17Z",
+      "side": 1,
+      "message": "Given Gwendal pointed out an issue with relyin on minors, I changed that to actually get the device. At this point I want to call it final - dealing with verity is absolutely not fun at all with 15 minutes per try to rebuild the image..",
+      "parentUuid": "2590b0bc_4373fcf7",
+      "revId": "a4444a588e5dd11ae0c80ae69dcb11dd5d860051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

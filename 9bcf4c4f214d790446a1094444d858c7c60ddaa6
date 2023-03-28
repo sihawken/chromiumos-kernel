@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ce426f3_b7293ea4",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-28T09:03:17Z",
+      "side": 1,
+      "message": "As I mentioned, I think copying the thing in here is fine to lessen the dependency on upstream code of this non-upstreamable patch.",
+      "parentUuid": "ae430b1e_e1917b13",
+      "revId": "9bcf4c4f214d790446a1094444d858c7c60ddaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "804e554b_9027f29e",
@@ -173,6 +191,24 @@
       "side": 1,
       "message": "```\n8 block\tSCSI disk devices (0-15)\n\t\t  0 \u003d /dev/sda\t\tFirst SCSI disk whole disk\n\t\t 16 \u003d /dev/sdb\t\tSecond SCSI disk whole disk\n\t\t 32 \u003d /dev/sdc\t\tThird SCSI disk whole disk\n\t\t    ...\n\t\t240 \u003d /dev/sdp\t\tSixteenth SCSI disk whole disk\n```\n\nWhen such scsi devices were t o be enumerated, and `sdb` were to be used, `sdb2` would be b(8, 18). `gpt_devt` would point to b(8, 0), aka `sda` instead of `sdb` b(8, 16).",
       "parentUuid": "413fc90f_6516ce4e",
+      "revId": "9bcf4c4f214d790446a1094444d858c7c60ddaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "281deb92_6f5d3927",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-28T09:03:17Z",
+      "side": 1,
+      "message": "Got it. I did some change, but that won\u0027t work on 5.15 because the structures have completely changed -_- I would need to prepare a separate patch for that one, but we need it for 5.10 specifically anyway (developing on 5.4 cuz my brya died :( )",
+      "parentUuid": "a5ad180f_378dfda5",
       "revId": "9bcf4c4f214d790446a1094444d858c7c60ddaa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

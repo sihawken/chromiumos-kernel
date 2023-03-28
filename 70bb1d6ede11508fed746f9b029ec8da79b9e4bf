@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beed91a6_8b9516f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-28T09:03:17Z",
+      "side": 1,
+      "message": "Sarthak tells me to add it, you tell me to remove it 😄 I will keep it unless you have a strong opinion, cuz doesn\u0027t seem like it matters anyway.",
+      "parentUuid": "0c1c0917_3b5989cd",
+      "revId": "70bb1d6ede11508fed746f9b029ec8da79b9e4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "896a49f4_9e21d27d",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-27T21:07:50Z",
       "side": 1,
       "message": "Can we factor this part out into a helper function used in both places?",
+      "revId": "70bb1d6ede11508fed746f9b029ec8da79b9e4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4bc4415_846cf01e",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-28T09:03:17Z",
+      "side": 1,
+      "message": "I actually made it into a one liner pretty much, so not sure if it is worth factoring. Don\u0027t want to touch the one in the existing code without need though.",
+      "parentUuid": "896a49f4_9e21d27d",
       "revId": "70bb1d6ede11508fed746f9b029ec8da79b9e4bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
