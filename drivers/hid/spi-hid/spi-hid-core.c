@@ -526,11 +526,10 @@ static int spi_hid_report_descriptor_request(struct spi_hid *shid)
 
 	ret = shid->response_length;
 	if (ret != shid->desc.report_descriptor_length) {
-		ret = min_t(unsigned int, ret,
-			    shid->desc.report_descriptor_length);
 		dev_err(dev, "Received report descriptor length doesn't match device descriptor field, using min of the two: %d.",
 			ret);
-		/* Shouldn't it rather be considered error? */
+		schedule_work(&shid->error_work);
+		ret = -EINVAL;
 	}
 out:
 	return ret;
@@ -763,9 +762,10 @@ static void spi_hid_refresh_device_work(struct work_struct *work)
 	struct spi_hid *shid =
 		container_of(work, struct spi_hid, refresh_device_work);
 	struct device *dev = &shid->spi->dev;
+	bool create_hid = true;
 	struct hid_device *hid;
+	u32 new_crc32 = 0;
 	int ret;
-	u32 new_crc32;
 
 	trace_spi_hid_refresh_device_work(shid);
 
@@ -782,13 +782,14 @@ static void spi_hid_refresh_device_work(struct work_struct *work)
 		dev_err(dev,
 			"Refresh: failed report descriptor request, error %d",
 			ret);
+		create_hid = false;
+	} else {
+		new_crc32 = crc32_le(0, (unsigned char const *)shid->response.content,
+				     (size_t)ret);
 	}
 
-	new_crc32 = crc32_le(0, (unsigned char const *)shid->response.content,
-								(size_t)ret);
-
 	/* Same report descriptor, so no need to create a new hid device. */
-	if (new_crc32 == shid->report_descriptor_crc32) {
+	if (create_hid && new_crc32 == shid->report_descriptor_crc32) {
 		mutex_lock(&shid->hid_lock);
 		shid->ready = true;
 		mutex_unlock(&shid->hid_lock);
@@ -822,10 +823,12 @@ static void spi_hid_refresh_device_work(struct work_struct *work)
 		hid_destroy_device(hid);
 	}
 
-	ret = spi_hid_create_device(shid);
-	if (ret) {
-		dev_err(dev, "%s: Failed to create hid device.", __func__);
-		goto out;
+	if (create_hid) {
+		ret = spi_hid_create_device(shid);
+		if (ret) {
+			dev_err(dev, "%s: Failed to create hid device.", __func__);
+			goto out;
+		}
 	}
 
 	mutex_lock(&shid->hid_lock);
@@ -918,6 +921,7 @@ static irqreturn_t spi_hid_dev_irq(int irq, void *_shid)
 			       sizeof(shid->input.header), false);
 		shid->bus_error_count++;
 		shid->bus_last_error = ret;
+		schedule_work(&shid->error_work);
 		goto out;
 	}
 
