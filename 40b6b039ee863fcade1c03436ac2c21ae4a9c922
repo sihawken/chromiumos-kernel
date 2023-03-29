@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "425920e7_9270b888",
+        "filename": "drivers/media/platform/camx/cam_core/cam_context_utils.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-03-29T07:43:52Z",
+      "side": 1,
+      "message": "\u003e Added changes in patchset 5 to ensure that rc returns non-zero value here.\n\nI don\u0027t see that",
+      "parentUuid": "e2e42eeb_ee36648d",
+      "range": {
+        "startLine": 1070,
+        "startChar": 0,
+        "endLine": 1074,
+        "endChar": 12
+      },
+      "revId": "40b6b039ee863fcade1c03436ac2c21ae4a9c922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6fd5473d_c691fb3e",
         "filename": "drivers/media/platform/camx/cam_core/cam_context_utils.c",
         "patchSetId": 3
