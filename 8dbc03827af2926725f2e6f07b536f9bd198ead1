@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2a48751_ed7cd066",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-03-29T03:38:40Z",
+      "side": 1,
+      "message": "Try again to make sure the failure - hatch-cq.hw.bluetooth_standalone_cq: tast.bluetooth.standalone_cq",
+      "revId": "8dbc03827af2926725f2e6f07b536f9bd198ead1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
