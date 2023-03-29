@@ -518,9 +518,12 @@ static int genl_family_rcv_msg(const struct genl_family *family,
 	if (nlh->nlmsg_len < nlmsg_msg_size(hdrlen))
 		return -EINVAL;
 
+	printk(KERN_ERR "%s: got cmd = %d\n", __func__, hdr->cmd);
 	ops = genl_get_cmd(hdr->cmd, family);
 	if (ops == NULL)
 		return -EOPNOTSUPP;
+
+	printk(KERN_ERR "%s: ops->validate = 0x%x\n", __func__, ops->validate);
 
 	if ((ops->flags & GENL_ADMIN_PERM) &&
 	    !netlink_capable(skb, CAP_NET_ADMIN))
@@ -548,6 +551,8 @@ static int genl_family_rcv_msg(const struct genl_family *family,
 				if (ops->validate &
 				    GENL_DONT_VALIDATE_DUMP_STRICT)
 					validate = NL_VALIDATE_LIBERAL;
+
+				printk(KERN_ERR "%s: at line %d\n", __func__, __LINE__);
 				rc = __nla_validate(nlmsg_attrdata(nlh, hdrlen),
 						    nlmsg_attrlen(nlh, hdrlen),
 						    family->maxattr,
@@ -604,8 +609,10 @@ static int genl_family_rcv_msg(const struct genl_family *family,
 		if (ops->validate & GENL_DONT_VALIDATE_STRICT)
 			validate = NL_VALIDATE_LIBERAL;
 
+		printk(KERN_ERR "%s: call __nlmsg_parse\n", __func__);
 		err = __nlmsg_parse(nlh, hdrlen, attrbuf, family->maxattr,
 				    family->policy, validate, extack);
+		printk(KERN_ERR "%s: call err = 0x%x\n", __func__, err);
 		if (err < 0)
 			goto out;
 	}
@@ -621,11 +628,13 @@ static int genl_family_rcv_msg(const struct genl_family *family,
 	memset(&info.user_ptr, 0, sizeof(info.user_ptr));
 
 	if (family->pre_doit) {
+		printk(KERN_ERR "%s: call pre_doit ops\n", __func__);
 		err = family->pre_doit(ops, skb, &info);
 		if (err)
 			goto out;
 	}
 
+	printk(KERN_ERR "%s: call doit ops\n", __func__);
 	err = ops->doit(skb, &info);
 
 	if (family->post_doit)
@@ -635,6 +644,7 @@ out:
 	if (family->parallel_ops)
 		kfree(attrbuf);
 
+	printk(KERN_ERR "%s: done, err = 0x%x\n", __func__, err);
 	return err;
 }
 

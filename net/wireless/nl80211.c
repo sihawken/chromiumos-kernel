@@ -2851,6 +2851,7 @@ int nl80211_parse_chandef(struct cfg80211_registered_device *rdev,
 	if (!attrs[NL80211_ATTR_WIPHY_FREQ])
 		return -EINVAL;
 
+	printk(KERN_ERR "%s: nla_dbg: start\n", __func__);
 	control_freq = nla_get_u32(attrs[NL80211_ATTR_WIPHY_FREQ]);
 
 	memset(chandef, 0, sizeof(*chandef));
@@ -2925,6 +2926,7 @@ int nl80211_parse_chandef(struct cfg80211_registered_device *rdev,
 		chandef->edmg.channels = 0;
 	}
 
+	printk(KERN_ERR "%s: nla_dbg: here, line %d\n", __func__, __LINE__);
 	if (!cfg80211_chandef_valid(chandef)) {
 		NL_SET_ERR_MSG(extack, "invalid channel definition");
 		return -EINVAL;
@@ -2936,6 +2938,7 @@ int nl80211_parse_chandef(struct cfg80211_registered_device *rdev,
 		return -EINVAL;
 	}
 
+	printk(KERN_ERR "%s: nla_dbg: here, line %d\n", __func__, __LINE__);
 	if ((chandef->width == NL80211_CHAN_WIDTH_5 ||
 	     chandef->width == NL80211_CHAN_WIDTH_10) &&
 	    !(rdev->wiphy.flags & WIPHY_FLAG_SUPPORTS_5_10_MHZ)) {
@@ -2943,6 +2946,7 @@ int nl80211_parse_chandef(struct cfg80211_registered_device *rdev,
 		return -EINVAL;
 	}
 
+	printk(KERN_ERR "%s: nla_dbg: here, line %d\n", __func__, __LINE__);
 	return 0;
 }
 
@@ -2962,6 +2966,7 @@ static int __nl80211_set_channel(struct cfg80211_registered_device *rdev,
 	if (wdev)
 		iftype = wdev->iftype;
 
+	printk(KERN_ERR "%s: here %d\n", __func__, __LINE__);
 	result = nl80211_parse_chandef(rdev, info, &chandef);
 	if (result)
 		return result;
@@ -4503,6 +4508,7 @@ static int nl80211_parse_tx_bitrate_mask(struct genl_info *info,
 	struct ieee80211_supported_band *sband;
 	u16 vht_tx_mcs_map, he_tx_mcs_map;
 
+	printk(KERN_ERR "%s: nla_dbg: start\n", __func__);
 	memset(mask, 0, sizeof(*mask));
 	/* Default to all rates enabled */
 	for (i = 0; i < NUM_NL80211_BANDS; i++) {
@@ -4552,6 +4558,7 @@ static int nl80211_parse_tx_bitrate_mask(struct genl_info *info,
 		sband = rdev->wiphy.bands[band];
 		if (sband == NULL)
 			return -EINVAL;
+		printk(KERN_ERR "%s: nla_dbg: line %d NL80211_TXRATE_MAX\n", __func__, __LINE__);
 		err = nla_parse_nested_deprecated(tb, NL80211_TXRATE_MAX,
 						  tx_rates,
 						  nl80211_txattr_policy,
@@ -4641,6 +4648,7 @@ static int validate_beacon_tx_rate(struct cfg80211_registered_device *rdev,
 	if (hweight32(rate) > 1)
 		return -EINVAL;
 
+	printk(KERN_ERR "%s: nla_dbg: start\n", __func__);
 	count_ht = 0;
 	for (i = 0; i < IEEE80211_HT_MCS_MASK_LEN; i++) {
 		if (hweight8(beacon_rate->control[band].ht_mcs[i]) > 1) {
@@ -4695,6 +4703,7 @@ static int nl80211_parse_beacon(struct cfg80211_registered_device *rdev,
 
 	memset(bcn, 0, sizeof(*bcn));
 
+	printk(KERN_ERR "%s: nla_dbg: start\n", __func__);
 	if (attrs[NL80211_ATTR_BEACON_HEAD]) {
 		bcn->head = nla_data(attrs[NL80211_ATTR_BEACON_HEAD]);
 		bcn->head_len = nla_len(attrs[NL80211_ATTR_BEACON_HEAD]);
@@ -4739,6 +4748,7 @@ static int nl80211_parse_beacon(struct cfg80211_registered_device *rdev,
 	if (attrs[NL80211_ATTR_FTM_RESPONDER]) {
 		struct nlattr *tb[NL80211_FTM_RESP_ATTR_MAX + 1];
 
+		printk(KERN_ERR "%s: nla_dbg: attr NL80211_ATTR_FTM_RESPONDER\n", __func__);
 		err = nla_parse_nested_deprecated(tb,
 						  NL80211_FTM_RESP_ATTR_MAX,
 						  attrs[NL80211_ATTR_FTM_RESPONDER],
@@ -4949,6 +4959,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
 	struct cfg80211_ap_settings params;
 	int err;
 
+	printk(KERN_ERR "%s: nla_dbg: start\n", __func__);
 	if (dev->ieee80211_ptr->iftype != NL80211_IFTYPE_AP &&
 	    dev->ieee80211_ptr->iftype != NL80211_IFTYPE_P2P_GO)
 		return -EOPNOTSUPP;
@@ -5012,6 +5023,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
 	} else
 		params.auth_type = NL80211_AUTHTYPE_AUTOMATIC;
 
+	printk(KERN_ERR "%s: nla_dbg: at line %d\n", __func__, __LINE__);
 	err = nl80211_crypto_settings(rdev, info, &params.crypto,
 				      NL80211_MAX_NR_CIPHER_SUITES);
 	if (err)
@@ -5034,6 +5046,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
 			return -EINVAL;
 	}
 
+	printk(KERN_ERR "%s: nla_dbg: line %d\n", __func__, __LINE__);
 	if (info->attrs[NL80211_ATTR_P2P_OPPPS]) {
 		u8 tmp;
 
@@ -5047,6 +5060,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
 	}
 
 	if (info->attrs[NL80211_ATTR_WIPHY_FREQ]) {
+		printk(KERN_ERR "%s: nla_dbg: at line %d\n", __func__, __LINE__);
 		err = nl80211_parse_chandef(rdev, info, &params.chandef);
 		if (err)
 			return err;
@@ -5055,11 +5069,14 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
 	} else if (!nl80211_get_ap_channel(rdev, &params))
 		return -EINVAL;
 
+	printk(KERN_ERR "%s: nla_dbg: at line %d\n", __func__, __LINE__);
 	if (!cfg80211_reg_can_beacon_relax(&rdev->wiphy, &params.chandef,
 					   wdev->iftype))
 		return -EINVAL;
 
+	printk(KERN_ERR "%s: nla_dbg: at line %d\n", __func__, __LINE__);
 	if (info->attrs[NL80211_ATTR_TX_RATES]) {
+		printk(KERN_ERR "%s: nla_dbg: at line %d\n", __func__, __LINE__);
 		err = nl80211_parse_tx_bitrate_mask(info, info->attrs,
 						    NL80211_ATTR_TX_RATES,
 						    &params.beacon_rate,
@@ -5067,6 +5084,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
 		if (err)
 			return err;
 
+		printk(KERN_ERR "%s: nla_dbg: at line %d\n", __func__, __LINE__);
 		err = validate_beacon_tx_rate(rdev, params.chandef.chan->band,
 					      &params.beacon_rate);
 		if (err)
@@ -5100,16 +5118,19 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
 	if (params.pbss && !rdev->wiphy.bands[NL80211_BAND_60GHZ])
 		return -EOPNOTSUPP;
 
+	printk(KERN_ERR "%s: nla_dbg: line %d\n", __func__, __LINE__);
 	if (info->attrs[NL80211_ATTR_ACL_POLICY]) {
 		params.acl = parse_acl_data(&rdev->wiphy, info);
 		if (IS_ERR(params.acl))
 			return PTR_ERR(params.acl);
 	}
 
+	printk(KERN_ERR "%s: nla_dbg: at line %d\n", __func__, __LINE__);
 	params.twt_responder =
 		    nla_get_flag(info->attrs[NL80211_ATTR_TWT_RESPONDER]);
 
 	if (info->attrs[NL80211_ATTR_HE_OBSS_PD]) {
+		printk(KERN_ERR "%s: nla_dbg: line %d\n", __func__, __LINE__);
 		err = nl80211_parse_he_obss_pd(
 					info->attrs[NL80211_ATTR_HE_OBSS_PD],
 					&params.he_obss_pd);
@@ -5118,6 +5139,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
 	}
 
 	if (info->attrs[NL80211_ATTR_HE_BSS_COLOR]) {
+		printk(KERN_ERR "%s: nla_dbg: line %d\n", __func__, __LINE__);
 		err = nl80211_parse_he_bss_color(
 					info->attrs[NL80211_ATTR_HE_BSS_COLOR],
 					&params.he_bss_color);
@@ -5125,6 +5147,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
 			goto out;
 	}
 
+	printk(KERN_ERR "%s: nla_dbg: at line %d\n", __func__, __LINE__);
 	nl80211_calculate_ap_params(&params);
 
 	if (info->attrs[NL80211_ATTR_EXTERNAL_AUTH_SUPPORT])
@@ -5145,6 +5168,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
 	wdev_unlock(wdev);
 
 out:
+	printk(KERN_ERR "%s: nla_dbg: line %d\n", __func__, __LINE__);
 	kfree(params.acl);
 
 	return err;
@@ -9381,6 +9405,7 @@ static int nl80211_authenticate(struct sk_buff *skb, struct genl_info *info)
 static int validate_pae_over_nl80211(struct cfg80211_registered_device *rdev,
 				     struct genl_info *info)
 {
+	printk(KERN_ERR "%s: nla_dbg: start\n", __func__);
 	if (!info->attrs[NL80211_ATTR_SOCKET_OWNER]) {
 		GENL_SET_ERR_MSG(info, "SOCKET_OWNER not set");
 		return -EINVAL;
