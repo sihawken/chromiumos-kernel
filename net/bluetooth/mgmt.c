@@ -4629,6 +4629,7 @@ static int set_mgmt_mesh_func(struct sock *sk, struct hci_dev *hdev,
 				       MGMT_OP_SET_EXP_FEATURE,
 				       MGMT_STATUS_INVALID_INDEX);
 
+<<<<<<< HEAD   (5eca8f Reland "CHROMIUM:Enable vpuconfig")
 	/* Controller does not support LL privacy */
 	if (!ll_privacy_capable(hdev))
 		return mgmt_cmd_status(sk, hdev->id,
@@ -4641,6 +4642,8 @@ static int set_mgmt_mesh_func(struct sock *sk, struct hci_dev *hdev,
 				       MGMT_OP_SET_EXP_FEATURE,
 				       MGMT_STATUS_REJECTED);
 
+=======
+>>>>>>> BRANCH (e6bbee Linux 6.1.22-rc1)
 	/* Parameters are limited to a single octet */
 	if (data_len != MGMT_SET_EXP_FEATURE_SIZE + 1)
 		return mgmt_cmd_status(sk, hdev->id,
