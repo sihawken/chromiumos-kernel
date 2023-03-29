@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c22fa47_da83b378",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-03-29T22:07:27Z",
+      "side": 1,
+      "message": "Still not convince about recopying the uefi gpt structures, but the patch works as intended.",
+      "revId": "d2398e07a02dfbe212863f9aa57ba7e8e0febfe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67bc6203_3bd45299",
