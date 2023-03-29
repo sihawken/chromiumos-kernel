@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec0773ab_f3028e0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-03-29T09:40:54Z",
+      "side": 1,
+      "message": "No need to abandon the change - ToT is just a reference to list of CLs and the original changes are still necessary.",
+      "revId": "0c34eeab1aea49636b73f54f7e8127fe9e55d03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
