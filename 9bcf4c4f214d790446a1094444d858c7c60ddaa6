@@ -125,6 +125,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b46c814_643650d7",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-29T21:33:31Z",
+      "side": 1,
+      "message": "Yes, we will be applying it everywhere. Having retries is a good idea in general. And the software mechanisms will be present on all platforms, so dihotomy would not be beneficial. Grunt is also 5.10 - I just didn\u0027t have a working 5.10 on my hands, and thus was using 5.4 for dev.",
+      "parentUuid": "59d4edbc_6fe0d49a",
+      "revId": "9bcf4c4f214d790446a1094444d858c7c60ddaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "804e554b_9027f29e",
