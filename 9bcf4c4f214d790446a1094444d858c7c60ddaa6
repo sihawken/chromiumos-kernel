@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59d4edbc_6fe0d49a",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-03-29T21:29:33Z",
+      "side": 1,
+      "message": "Do we plan to even rebase this patch? I understand as it is an attempt to pinpoint an issue on some grunt device, so it may only be used for 5.4 kernels.",
+      "parentUuid": "9ce426f3_b7293ea4",
+      "revId": "9bcf4c4f214d790446a1094444d858c7c60ddaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "804e554b_9027f29e",
         "filename": "drivers/md/dm-verity-chromeos.c",
         "patchSetId": 13

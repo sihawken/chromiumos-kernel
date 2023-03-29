@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67bc6203_3bd45299",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-03-29T21:29:33Z",
+      "side": 1,
+      "message": "Nit: You only need to write |gpt_table_size| here. If you pass along the partition, you only need to read one page.",
+      "revId": "d2398e07a02dfbe212863f9aa57ba7e8e0febfe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
