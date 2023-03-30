@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "33ec4208_040848c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2023-03-30T11:14:18Z",
+      "side": 1,
+      "message": "Sorry, I\u0027ve missed your comment.\nIn theory we should fix the firmware, though it\u0027s quite a popular practice to do a kernel WA instead.\nSince in this particular case there is no side effect that I can see I believe that we should be just fine.\n\nOn a side note I\u0027ve published this change on the mailing lists and it got picked up by the maintainer. I intend to pull it into ChromeOS as FROMGIT.",
+      "parentUuid": "cda97148_c4e85539",
+      "revId": "ff493e177e3cdd0f4ac6c6cb87e4d744bb3a96a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cd065437_7437cec1",
