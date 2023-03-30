@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffae1ef9_7669f78e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-03-30T06:58:24Z",
+      "side": 1,
+      "message": "could you resend this patch using this https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4382064 as your head?\n\nthanks",
+      "revId": "ddd57764e29be15c5b40f8701f91f76e3e4f498a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
