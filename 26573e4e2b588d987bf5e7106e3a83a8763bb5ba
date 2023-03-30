@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35270fec_baea86f2",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_actuator/cam_actuator_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1575228
+      },
+      "writtenOn": "2023-03-30T06:17:13Z",
+      "side": 1,
+      "message": "new line before if",
+      "range": {
+        "startLine": 477,
+        "startChar": 3,
+        "endLine": 477,
+        "endChar": 4
+      },
+      "revId": "26573e4e2b588d987bf5e7106e3a83a8763bb5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9126b243_f01ac217",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_actuator/cam_actuator_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1575228
+      },
+      "writtenOn": "2023-03-30T06:17:13Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 1
+      },
+      "revId": "26573e4e2b588d987bf5e7106e3a83a8763bb5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
