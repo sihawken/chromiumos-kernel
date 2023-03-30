@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd78d9ba_274cbf75",
+        "filename": "security/apparmor/lsm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2023-03-30T18:45:16Z",
+      "side": 1,
+      "message": "Do we need to cherry-pick apparmor change ?",
+      "range": {
+        "startLine": 227,
+        "startChar": 8,
+        "endLine": 227,
+        "endChar": 22
+      },
+      "revId": "6feaee6011f8794f5f4c78d4e21a7d96d6b03901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
