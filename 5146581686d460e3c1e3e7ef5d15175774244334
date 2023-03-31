@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "607b74da_1ae47dc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547927
+      },
+      "writtenOn": "2023-03-31T23:53:31Z",
+      "side": 1,
+      "message": "R112 merge approved at https://buganizer.corp.google.com/issues/270425224#comment44",
+      "revId": "5146581686d460e3c1e3e7ef5d15175774244334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
