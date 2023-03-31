@@ -16,6 +16,23 @@
       "message": "could you resend this patch using this https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4382064 as your head?\n\nthanks",
       "revId": "ddd57764e29be15c5b40f8701f91f76e3e4f498a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3581c053_181f1fe1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1575228
+      },
+      "writtenOn": "2023-03-31T06:21:47Z",
+      "side": 1,
+      "message": "Sensor changes look good, please resolve comments from google engineer",
+      "revId": "ddd57764e29be15c5b40f8701f91f76e3e4f498a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
