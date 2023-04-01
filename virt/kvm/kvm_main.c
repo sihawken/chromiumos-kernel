@@ -914,11 +914,11 @@ static bool kvm_test_clear_young(struct kvm *kvm, unsigned long start,
 			};
 
 			hva_start = max(start, range.slot->userspace_addr);
-			hva_end = min(end - 1, range.slot->userspace_addr +
-					       range.slot->npages * PAGE_SIZE - 1);
+			hva_end = min(end, range.slot->userspace_addr +
+					   range.slot->npages * PAGE_SIZE);
 
 			range.start = hva_to_gfn_memslot(hva_start, range.slot);
-			range.end = hva_to_gfn_memslot(hva_end, range.slot) + 1;
+			range.end = hva_to_gfn_memslot(hva_end + PAGE_SIZE - 1, range.slot);
 
 			if (WARN_ON_ONCE(range.end <= range.start))
 				continue;
