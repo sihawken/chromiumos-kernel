@@ -16,6 +16,24 @@
       "message": "Should we send those to stable@ ?",
       "revId": "064e4ecb71ea020b9ee5ac55ad60b5755231ca9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afc72a34_f9d790d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263546
+      },
+      "writtenOn": "2023-04-03T03:40:20Z",
+      "side": 1,
+      "message": "Sounds good thanks, I\u0027ve send these 2 patches to stable@ for linux-5.4.y.",
+      "parentUuid": "e7ab7010_ede528a5",
+      "revId": "064e4ecb71ea020b9ee5ac55ad60b5755231ca9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
