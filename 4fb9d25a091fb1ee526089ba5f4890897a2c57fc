@@ -16,6 +16,24 @@
       "message": "Is it usual for Linux kernel code to assume that a header is indirectly included?\n\nI prefer to have an explicit `include \u003clinux/workqueue.h\u003e`, but I don\u0027t know the Linux kernel way.",
       "revId": "4fb9d25a091fb1ee526089ba5f4890897a2c57fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0594024_c9253420",
+        "filename": "include/linux/cam/cam-buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-04-04T05:41:13Z",
+      "side": 1,
+      "message": "Thanks for adding the header!",
+      "parentUuid": "4e7618b9_6809a9c3",
+      "revId": "4fb9d25a091fb1ee526089ba5f4890897a2c57fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
