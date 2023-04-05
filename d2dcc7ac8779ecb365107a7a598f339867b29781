@@ -16,6 +16,23 @@
       "message": "We can land this before all the 6.1 cellular patches if we want.",
       "revId": "d2dcc7ac8779ecb365107a7a598f339867b29781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af96f9f_4bc47eaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2023-04-05T23:20:35Z",
+      "side": 1,
+      "message": "Just confirmed I can force-flash from DLC with this patch in place.",
+      "revId": "d2dcc7ac8779ecb365107a7a598f339867b29781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
