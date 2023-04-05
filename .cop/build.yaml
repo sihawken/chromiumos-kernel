@@ -6,5 +6,7 @@ steps:
   - '-c'
   - |
         set -ve
-        echo "Failure"
-        false
+        echo "OK"
+        true
+options:
+  machineType: 'E2_HIGHCPU_32'

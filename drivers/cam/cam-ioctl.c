@@ -35,6 +35,8 @@ static int cam_open(struct inode *inode, struct file *filp)
 	struct cam_fh *fh;
 	int ret;
 
+	printk(KERN_ERR "Hello world of pain!\n");
+
 	fh = kzalloc(sizeof(*fh), GFP_KERNEL);
 	if (!fh)
 		return -ENOMEM;
