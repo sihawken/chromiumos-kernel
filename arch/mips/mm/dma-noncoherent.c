@@ -132,7 +132,11 @@ void arch_sync_dma_for_cpu(phys_addr_t paddr, size_t size,
 		enum dma_data_direction dir)
 {
 	if (cpu_needs_post_dma_flush())
+<<<<<<< HEAD   (e00c1c UPSTREAM: thunderbolt: Add wake on connect/disconnect on USB)
 		dma_sync_phys(paddr, size, dir, false);
+=======
+		dma_sync_phys(paddr, size, dir);
+>>>>>>> BRANCH (32bea3 Linux 5.4.240)
 }
 #endif
 

@@ -64,6 +64,11 @@ phys_addr_t dma_to_phys(struct device *dev, dma_addr_t dma_addr)
 	return dma_addr;
 }
 
+<<<<<<< HEAD   (e00c1c UPSTREAM: thunderbolt: Add wake on connect/disconnect on USB)
+=======
+bool bmips_rac_flush_disable;
+
+>>>>>>> BRANCH (32bea3 Linux 5.4.240)
 void arch_sync_dma_for_cpu_all(void)
 {
 	void __iomem *cbr = BMIPS_GET_CBR();
@@ -72,6 +77,9 @@ void arch_sync_dma_for_cpu_all(void)
 	if (boot_cpu_type() != CPU_BMIPS3300 &&
 	    boot_cpu_type() != CPU_BMIPS4350 &&
 	    boot_cpu_type() != CPU_BMIPS4380)
+		return;
+
+	if (unlikely(bmips_rac_flush_disable))
 		return;
 
 	/* Flush stale data out of the readahead cache */

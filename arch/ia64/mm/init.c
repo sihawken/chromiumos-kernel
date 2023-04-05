@@ -73,7 +73,12 @@ __ia64_sync_icache_dcache (pte_t pte)
  * DMA can be marked as "clean" so that lazy_mmu_prot_update() doesn't have to
  * flush them when they get mapped into an executable vm-area.
  */
+<<<<<<< HEAD   (e00c1c UPSTREAM: thunderbolt: Add wake on connect/disconnect on USB)
 void arch_dma_mark_clean(phys_addr_t paddr, size_t size)
+=======
+void arch_sync_dma_for_cpu(phys_addr_t paddr, size_t size,
+		enum dma_data_direction dir)
+>>>>>>> BRANCH (32bea3 Linux 5.4.240)
 {
 	unsigned long pfn = PHYS_PFN(paddr);
 
