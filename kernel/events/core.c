@@ -11717,6 +11717,9 @@ static int perf_event_set_clock(struct perf_event *event, clockid_t clk_id)
 	if (!nmi_safe && !(event->pmu->capabilities & PERF_PMU_CAP_NO_NMI))
 		return -EINVAL;
 
+	pr_info("[pazz]: %s:%d using rdtsc", __func__, __LINE__);
+	event->clock = &rdtsc;
+
 	return 0;
 }
 

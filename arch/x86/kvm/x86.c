@@ -2146,6 +2146,7 @@ static int kvm_set_tsc_khz(struct kvm_vcpu *vcpu, u32 user_tsc_khz)
 {
 	u32 thresh_lo, thresh_hi;
 	int use_scaling = 0;
+	int return_value = 0;
 
 	/* tsc_khz can be zero if TSC calibration fails */
 	if (user_tsc_khz == 0) {
@@ -2172,7 +2173,19 @@ static int kvm_set_tsc_khz(struct kvm_vcpu *vcpu, u32 user_tsc_khz)
 		pr_debug("kvm: requested TSC rate %u falls outside tolerance [%u,%u]\n", user_tsc_khz, thresh_lo, thresh_hi);
 		use_scaling = 1;
 	}
-	return set_tsc_khz(vcpu, user_tsc_khz, use_scaling);
+	return_value = set_tsc_khz(vcpu, user_tsc_khz, use_scaling);
+
+	/* DEBUG: print tsc_mult and tsc_shift to verify our method */
+	pr_info("[pazz] user_tsc_khz: %llu\n", user_tsc_khz);
+	pr_info("[pazz] vcpu->arch.virtual_tsc_khz: %llu\n", vcpu->arch.virtual_tsc_khz);
+	pr_info("[pazz] vcpu->arch.tsc_scaling_ratio: %llu\n", vcpu->arch.tsc_scaling_ratio);
+	pr_info("[pazz] virtual_tsc_shift: %llu\n", vcpu->arch.virtual_tsc_shift);
+	pr_info("[pazz] virtual_tsc_mult: %llu\n", vcpu->arch.virtual_tsc_mult);
+	pr_info("[pazz] vcpu->arch.tsc_offset: %llu\n", vcpu->arch.tsc_offset);
+	pr_info("[pazz] use_scaling: %d\n", use_scaling);
+	pr_info("[pazz] ret_val: %d\n", return_value);
+
+	return return_value;
 }
 
 static u64 compute_guest_tsc(struct kvm_vcpu *vcpu, s64 kernel_ns)
