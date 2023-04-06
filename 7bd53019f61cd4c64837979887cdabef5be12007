@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dee1f83_3ac0b833",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-04-06T11:18:59Z",
+      "side": 1,
+      "message": "```\nKconfig warnings: (for reference only)\n   WARNING: unmet direct dependencies detected for ACPI_VIDEO\n   Depends on [n]: ACPI [\u003dy] \u0026\u0026 X86 \u0026\u0026 BACKLIGHT_CLASS_DEVICE [\u003dy] \u0026\u0026 INPUT [\u003dy] \u0026\u0026 (ACPI_WMI [\u003dn] || !X86)\n   Selected by [y]:\n   - DRM_RADEON [\u003dy] \u0026\u0026 HAS_IOMEM [\u003dy] \u0026\u0026 DRM [\u003dy] \u0026\u0026 PCI [\u003dy] \u0026\u0026 MMU [\u003dy] \u0026\u0026 (AGP [\u003dn] || !AGP [\u003dn]) \u0026\u0026 ACPI [\u003dy]\n   - DRM_AMDGPU [\u003dy] \u0026\u0026 HAS_IOMEM [\u003dy] \u0026\u0026 DRM [\u003dy] \u0026\u0026 PCI [\u003dy] \u0026\u0026 MMU [\u003dy] \u0026\u0026 ACPI [\u003dy]\n```",
+      "revId": "7bd53019f61cd4c64837979887cdabef5be12007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
