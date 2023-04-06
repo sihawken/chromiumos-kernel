@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10a26c2d_ceabb5dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-04-06T08:21:32Z",
+      "side": 1,
+      "message": "It\u0027s a backport patch but Sean Bot didn\u0027t catch that.\n\nUpstream:\n```\n \tif (!priv-\u003edmic_sel) {\n-\t\tdev_info(card-\u003edev, \"dmic_sel is null\\n\");\n+\t\tdev_dbg(card-\u003edev, \"dmic_sel is null\\n\");\n \t\treturn 0;\n \t}\n```\n\nDownstream:\n```\n \tif (!priv-\u003edmic_sel) {\n-\t\tdev_info(card-\u003edev, \"dmic_sel is null\\n\");\n+\t\tdev_dbg(card-\u003edev, \"dmic_sel is null\\n\");\n \t\treturn ret;\n \t}\n```\n\nAnyway I think we\u0027re good here.",
+      "revId": "fafb6d67143ff46a1163922efd1f9bffaf417e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
