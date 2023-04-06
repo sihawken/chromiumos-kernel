@@ -20,8 +20,7 @@
 
 MODULE_IMPORT_NS(DMA_BUF);
 
-struct mdw_device *mdw_dev;
-struct dentry *g_dbg_root;
+static struct dentry *g_dbg_root;
 static atomic_t g_inited;
 
 static void mdw_drv_priv_delete(struct kref *ref)
@@ -50,16 +49,18 @@ static void mdw_drv_priv_put(struct mdw_fpriv *mpriv)
 
 static int mdw_drv_open(struct inode *inode, struct file *filp)
 {
+	struct mdw_device *mdev;
 	struct mdw_fpriv *mpriv = NULL;
 	int ret = 0;
 
-	if (!mdw_dev) {
-		pr_info("apusys/mdw: apu mdw no dev\n");
+	mdev = container_of(filp->private_data, struct mdw_device, misc_dev);
+	if (!mdev) {
+		pr_warn("apusys/mdw: apu mdw no dev\n");
 		return -ENODEV;
 	}
 
-	if (mdw_dev->inited == false) {
-		mdw_drv_warn("apu mdw dev not init");
+	if (mdev->inited == false) {
+		pr_info("[warn] %s: apu mdw dev not init", __func__);
 		return -EBUSY;
 	}
 
@@ -67,7 +68,7 @@ static int mdw_drv_open(struct inode *inode, struct file *filp)
 	if (!mpriv)
 		return -ENOMEM;
 
-	mpriv->mdev = mdw_dev;
+	mpriv->mdev = mdev;
 	filp->private_data = mpriv;
 	atomic_set(&mpriv->active, 1);
 	mutex_init(&mpriv->mtx);
@@ -78,9 +79,9 @@ static int mdw_drv_open(struct inode *inode, struct file *filp)
 	atomic_set(&mpriv->exec_seqno, 0);
 
 	if (!atomic_read(&g_inited)) {
-		ret = mdw_dev->dev_funcs->sw_init(mdw_dev);
+		ret = mdev->dev_funcs->sw_init(mdev);
 		if (ret) {
-			mdw_drv_err("mdw sw init fail(%d)\n", ret);
+			dev_err(mdev->dev, "[error] mdw sw init fail(%d)\n", ret);
 			goto out;
 		}
 		atomic_inc(&g_inited);
@@ -133,94 +134,6 @@ static struct miscdevice mdw_misc_dev = {
 	.fops = &mdw_fops,
 };
 
-//----------------------------------------
-static int mdw_platform_probe(struct platform_device *pdev)
-{
-	struct mdw_device *mdev = NULL;
-	int ret = 0;
-
-	if (mdw_dev) {
-		pr_info("%s already probe\n", __func__);
-		return -EBUSY;
-	}
-
-	mdev = kzalloc(sizeof(*mdev), GFP_KERNEL);
-	if (!mdev)
-		return -ENOMEM;
-
-	/* get parameter from dts */
-	of_property_read_u32(pdev->dev.of_node, "version", &mdev->mdw_ver);
-	of_property_read_u32(pdev->dev.of_node, "dsp_mask", &mdev->dsp_mask);
-	of_property_read_u32(pdev->dev.of_node, "dla_mask", &mdev->dla_mask);
-	of_property_read_u32(pdev->dev.of_node, "dma_mask", &mdev->dma_mask);
-	mdev->pdev = pdev;
-	mdev->driver_type = MDW_DRIVER_TYPE_PLATFORM;
-	mdev->misc_dev = &mdw_misc_dev;
-	mdw_dev = mdev;
-	platform_set_drvdata(pdev, mdev);
-
-	ret = mdw_mem_init(mdev);
-	if (ret)
-		goto delete_mdw_dev;
-
-	ret = mdw_sysfs_init(mdev);
-	if (ret)
-		goto deinit_mem;
-
-	mdw_dbg_init(g_dbg_root);
-
-	ret = mdw_dev_init(mdev);
-	if (ret)
-		goto deinit_dbg;
-
-	pr_info("%s +\n", __func__);
-
-	goto out;
-
-deinit_dbg:
-	mdw_dbg_deinit();
-	mdw_sysfs_deinit(mdev);
-deinit_mem:
-	mdw_mem_deinit(mdev);
-delete_mdw_dev:
-	kfree(mdev);
-	mdw_dev = NULL;
-out:
-	return ret;
-}
-
-static int mdw_platform_remove(struct platform_device *pdev)
-{
-	struct mdw_device *mdev = platform_get_drvdata(pdev);
-
-	mdev->dev_funcs->sw_deinit(mdev);
-	mdw_dev_deinit(mdev);
-	mdw_dbg_deinit();
-	mdw_sysfs_deinit(mdev);
-	mdw_mem_deinit(mdev);
-	kfree(mdev);
-	mdw_dev = NULL;
-	pr_info("%s +\n", __func__);
-
-	return 0;
-}
-
-static const struct of_device_id mdw_of_match[] = {
-	{ .compatible = "mediatek, apu_mdw", },
-	{},
-};
-
-static struct platform_driver mdw_platform_driver = {
-	.driver = {
-		.name = "apusys",
-		.owner = THIS_MODULE,
-		.of_match_table = mdw_of_match,
-	},
-	.probe = mdw_platform_probe,
-	.remove = mdw_platform_remove,
-};
-
-//----------------------------------------
 static int mdw_rpmsg_probe(struct rpmsg_device *rpdev)
 {
 	struct device *dev = &rpdev->dev;
@@ -229,10 +142,6 @@ static int mdw_rpmsg_probe(struct rpmsg_device *rpdev)
 
 	pr_info("%s +\n", __func__);
 
-	if (mdw_dev) {
-		pr_info("%s already probe\n", __func__);
-		return -EBUSY;
-	}
 	mdev = kzalloc(sizeof(*mdev), GFP_KERNEL);
 	if (!mdev)
 		return -ENOMEM;
@@ -246,7 +155,7 @@ static int mdw_rpmsg_probe(struct rpmsg_device *rpdev)
 	mdev->driver_type = MDW_DRIVER_TYPE_RPMSG;
 	mdev->rpdev = rpdev;
 	mdev->misc_dev = &mdw_misc_dev;
-	mdw_dev = mdev;
+
 	dev_set_drvdata(dev, mdev);
 
 	ret = mdw_mem_init(mdev);
@@ -257,7 +166,15 @@ static int mdw_rpmsg_probe(struct rpmsg_device *rpdev)
 	if (ret)
 		goto deinit_mem;
 
+<<<<<<< HEAD
 	mdw_dbg_init(g_dbg_root);
+=======
+<<<<<<< HEAD
+	mdw_dbg_init(&g_info);
+=======
+	mdw_dbg_init(mdev, g_dbg_root);
+>>>>>>> 3a775d7a5bbff... WIP: mt8188: apusys: Remove unused middleware functions
+>>>>>>> c22dbef45c45c... [DO-NOT-PICK-THIS-PATCH] Refactor apu hw_logger & middleware
 
 	ret = mdw_dev_init(mdev);
 	if (ret)
@@ -274,7 +191,6 @@ deinit_mem:
 	mdw_mem_deinit(mdev);
 delete_mdw_dev:
 	kfree(mdev);
-	mdw_dev = NULL;
 out:
 	return ret;
 }
@@ -289,7 +205,6 @@ static void mdw_rpmsg_remove(struct rpmsg_device *rpdev)
 	mdw_sysfs_deinit(mdev);
 	mdw_mem_deinit(mdev);
 	kfree(mdev);
-	mdw_dev = NULL;
 	pr_info("%s +\n", __func__);
 }
 
@@ -322,7 +237,6 @@ static struct rpmsg_driver mdw_rpmsg_driver = {
 	.remove = mdw_rpmsg_remove,
 };
 
-//----------------------------------------
 static int __init mdw_init(void)
 {
 	int ret = 0;
@@ -343,25 +257,16 @@ static int __init mdw_init(void)
 		goto out;
 	}
 
-	pr_info("%s register platorm...\n", __func__);
-	ret = platform_driver_register(&mdw_platform_driver);
-	if (ret) {
-		pr_info("failed to register apu mdw driver\n");
-		goto unregister_misc_dev;
-	}
-
 	pr_info("%s register rpmsg...\n", __func__);
 	ret = register_rpmsg_driver(&mdw_rpmsg_driver);
 	if (ret) {
 		pr_info("failed to register apu mdw rpmsg driver\n");
-		goto unregister_platform_driver;
+		goto unregister_misc_dev;
 	}
 
 	pr_info("%s init done\n", __func__);
 	goto out;
 
-unregister_platform_driver:
-	platform_driver_unregister(&mdw_platform_driver);
 unregister_misc_dev:
 	misc_deregister(&mdw_misc_dev);
 out:
@@ -371,7 +276,6 @@ out:
 static void __exit mdw_exit(void)
 {
 	unregister_rpmsg_driver(&mdw_rpmsg_driver);
-	platform_driver_unregister(&mdw_platform_driver);
 	misc_deregister(&mdw_misc_dev);
 	apumem_exit();
 	destroy_dbg_root();
