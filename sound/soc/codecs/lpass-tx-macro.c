@@ -1130,10 +1130,13 @@ static int tx_macro_digital_mute(struct snd_soc_dai *dai, int mute, int stream)
 	struct snd_soc_component *component = dai->component;
 	struct tx_macro *tx = snd_soc_component_get_drvdata(component);
 	u8 decimator;
+<<<<<<< HEAD   (6002ff UPSTREAM: ACPI: video: Fix missing native backlight on Chrom)
 
 	/* active decimator not set yet */
 	if (tx->active_decimator[dai->id] == -1)
 		return 0;
+=======
+>>>>>>> BRANCH (d86dfc Linux 5.15.106)
 
 	decimator = tx->active_decimator[dai->id];
 
