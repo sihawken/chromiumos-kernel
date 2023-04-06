@@ -16,6 +16,24 @@
       "message": "removing noinline makes the warning disappear. I wonder why it was added.",
       "revId": "e00c1c7fd2542fe6c6885faa73a7b4ea74afecd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fed09cc_2165aa47",
+        "filename": "drivers/md/dm-verity-target.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-04-06T17:48:20Z",
+      "side": 0,
+      "message": "Yes, this isn\u0027t exactly performance critical code. noinline doesn\u0027t make sense.",
+      "parentUuid": "e5f3caea_57510167",
+      "revId": "e00c1c7fd2542fe6c6885faa73a7b4ea74afecd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
