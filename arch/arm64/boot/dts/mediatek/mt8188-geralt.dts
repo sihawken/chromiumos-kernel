@@ -241,6 +241,16 @@
 	};
 };
 
+&dpi1 {
+	status = "okay";
+
+	port {
+		dpi1_out: endpoint@0 {
+			remote-endpoint = <&hdmi0_in>;
+		};
+	};
+};
+
 &dp_tx {
 	status = "okay";
 
@@ -524,6 +534,21 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&adsp_uart_pin>;
 	status = "okay";
+};
+
+&hdmi0 {
+	status = "okay";
+
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		port@0 {
+			reg = <0>;
+			hdmi0_in: endpoint {
+				remote-endpoint = <&dpi1_out>;
+			};
+		};
+	};
 };
 
 &pio {
@@ -1031,7 +1056,7 @@
 			input-enable;
 		};
 	};
-	
+
 	eth_default: eth_default {
         txd_pins {
                 pinmux = <PINMUX_GPIO131__FUNC_O_GBE_TXD3>,
