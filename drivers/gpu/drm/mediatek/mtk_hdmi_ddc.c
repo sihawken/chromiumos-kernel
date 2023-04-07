@@ -270,10 +270,13 @@ static int mtk_hdmi_ddc_probe(struct platform_device *pdev)
 	struct mtk_hdmi_ddc *ddc;
 	struct resource *mem;
 	int ret;
-
+    dev_err(dev, "Lewis ddc probe start!!\n");
 	ddc = devm_kzalloc(dev, sizeof(struct mtk_hdmi_ddc), GFP_KERNEL);
 	if (!ddc)
+    { 
+        dev_err(dev, "Lewis ddc probe [%d]!!\n",__LINE__);
 		return -ENOMEM;
+    }
 
 	ddc->clk = devm_clk_get(dev, "ddc-i2c");
 	if (IS_ERR(ddc->clk)) {
@@ -281,10 +284,14 @@ static int mtk_hdmi_ddc_probe(struct platform_device *pdev)
 		return PTR_ERR(ddc->clk);
 	}
 
-	mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+    //no need for 8188
+	/*mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	ddc->regs = devm_ioremap_resource(&pdev->dev, mem);
 	if (IS_ERR(ddc->regs))
+    {
+        dev_err(dev, "Lewis ddc probe [%d]!!\n",__LINE__);
 		return PTR_ERR(ddc->regs);
+    }*/
 
 	ret = clk_prepare_enable(ddc->clk);
 	if (ret) {
@@ -300,7 +307,7 @@ static int mtk_hdmi_ddc_probe(struct platform_device *pdev)
 	ddc->adap.dev.of_node = dev->of_node;
 	ddc->adap.algo_data = ddc;
 	ddc->adap.dev.parent = &pdev->dev;
-
+    dev_err(dev, "Lewis ddc probe [%d]!!\n",__LINE__);
 	ret = i2c_add_adapter(&ddc->adap);
 	if (ret < 0) {
 		dev_err(dev, "failed to add bus to i2c core\n");
@@ -314,6 +321,7 @@ static int mtk_hdmi_ddc_probe(struct platform_device *pdev)
 	dev_dbg(dev, "physical adr: %pa, end: %pa\n", &mem->start,
 		&mem->end);
 
+    dev_err(dev, "Lewis ddc probe end!!\n");
 	return 0;
 
 err_clk_disable:
@@ -333,6 +341,12 @@ static int mtk_hdmi_ddc_remove(struct platform_device *pdev)
 
 static const struct of_device_id mtk_hdmi_ddc_match[] = {
 	{ .compatible = "mediatek,mt8173-hdmi-ddc", },
+    {
+        .compatible = "mediatek,mt8195-hdmi-ddc",
+	},
+	{
+		.compatible = "mediatek,mt8188-hdmi-ddc",
+	},    
 	{},
 };
 MODULE_DEVICE_TABLE(of, mtk_hdmi_ddc_match);

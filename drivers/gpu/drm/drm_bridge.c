@@ -584,11 +584,12 @@ void drm_bridge_chain_mode_set(struct drm_bridge *bridge,
 
 	if (!bridge)
 		return;
-
 	encoder = bridge->encoder;
 	list_for_each_entry_from(bridge, &encoder->bridge_chain, chain_node) {
 		if (bridge->funcs->mode_set)
+        {       
 			bridge->funcs->mode_set(bridge, mode, adjusted_mode);
+        }
 	}
 }
 EXPORT_SYMBOL(drm_bridge_chain_mode_set);
@@ -611,12 +612,13 @@ void drm_bridge_chain_pre_enable(struct drm_bridge *bridge)
 
 	if (!bridge)
 		return;
-
+DRM_ERROR("Lewis pre enable test [%d]!\n",__LINE__);
 	encoder = bridge->encoder;
+DRM_ERROR("Lewis pre enable test [%d]!\n",__LINE__);
 	list_for_each_entry_reverse(iter, &encoder->bridge_chain, chain_node) {
 		if (iter->funcs->pre_enable)
 			iter->funcs->pre_enable(iter);
-
+DRM_ERROR("Lewis pre enable test [%d]!\n",__LINE__);
 		if (iter == bridge)
 			break;
 	}
@@ -636,14 +638,16 @@ EXPORT_SYMBOL(drm_bridge_chain_pre_enable);
 void drm_bridge_chain_enable(struct drm_bridge *bridge)
 {
 	struct drm_encoder *encoder;
-
+DRM_ERROR("Lewis pre enable test [%d]!\n",__LINE__);
 	if (!bridge)
 		return;
-
+DRM_ERROR("Lewis pre enable test [%d]!\n",__LINE__);
 	encoder = bridge->encoder;
+DRM_ERROR("Lewis pre enable test [%d]!\n",__LINE__);
 	list_for_each_entry_from(bridge, &encoder->bridge_chain, chain_node) {
 		if (bridge->funcs->enable)
 			bridge->funcs->enable(bridge);
+DRM_ERROR("Lewis pre enable test [%d]!\n",__LINE__);
 	}
 }
 EXPORT_SYMBOL(drm_bridge_chain_enable);
