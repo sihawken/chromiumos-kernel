@@ -136,6 +136,31 @@ enum hdmi_aud_channel_swap_type {
 	HDMI_AUD_SWAP_LR_STATUS,
 };
 
+enum mtk_hdmi_clk_id_mt8195 {
+	MTK_MT8195_HDMI_CLK_UNIVPLL_D6D4,
+	MTK_MT8195_HDMI_CLK_MSDCPLL_D2,
+	MTK_MT8195_HDMI_CLK_HDMI_APB_SEL,
+	MTK_MT8195_HDMI_UNIVPLL_D4D8,
+	MTK_MT8195_HDIM_HDCP_SEL,
+	MTK_MT8195_HDMI_HDCP_24M_SEL,
+	MTK_MT8195_HDMI_VPP_SPLIT_HDMI,
+	MTK_MT8195_HDMI_CLK_COUNT,
+};
+
+enum hdmi_hpd_state {
+	HDMI_PLUG_OUT = 0,
+	HDMI_PLUG_IN_AND_SINK_POWER_ON,
+	HDMI_PLUG_IN_ONLY,
+};
+
+enum mtk_abist_pattern {
+	MTK_ABIST_480P,
+	MTK_ABIST_720P,
+	MTK_ABIST_1080P,
+	MTK_ABIST_2160P,
+	MTK_ABIST_COUNT,
+};
+
 struct hdmi_audio_param {
 	enum hdmi_audio_coding_type aud_codec;
 	enum hdmi_audio_sample_size aud_sampe_size;
@@ -149,7 +174,11 @@ struct hdmi_audio_param {
 struct mtk_hdmi_conf {
 	bool tz_disabled;
 	bool cea_modes_only;
+    bool is_mt8195;
+    bool low_power;
 	unsigned long max_mode_clock;
+    const u32 reg_hdmitx_config_ofs;
+    void (*set_abist)(struct device *dev, enum mtk_abist_pattern mode_num);
 };
 
 struct mtk_hdmi {
@@ -161,7 +190,7 @@ struct mtk_hdmi {
 	struct phy *phy;
 	struct device *cec_dev;
 	struct i2c_adapter *ddc_adpt;
-	struct clk *clk[MTK_HDMI_CLK_COUNT];
+	struct clk *clk[MTK_MT8195_HDMI_CLK_COUNT];
 	struct drm_display_mode mode;
 	bool dvi_mode;
 	u32 min_clock;
@@ -181,6 +210,49 @@ struct mtk_hdmi {
 	hdmi_codec_plugged_cb plugged_cb;
 	struct device *codec_dev;
 	struct mutex update_plugged_status_lock;
+    unsigned int hdmi_irq;
+    enum hdmi_hpd_state hpd;
+    bool hdmi_enabled;
+    bool power_clk_enabled;
+    bool irq_registered;
+};
+
+/* 2 - 720x480@60Hz 4:3 */
+struct drm_display_mode mode_720x480_60hz_4v3 = {
+	DRM_MODE("720x480", DRM_MODE_TYPE_DRIVER, 27000, 720, 736,
+	798, 858, 0, 480, 489, 495, 525, 0,
+	DRM_MODE_FLAG_NHSYNC | DRM_MODE_FLAG_NVSYNC),
+	.picture_aspect_ratio = HDMI_PICTURE_ASPECT_4_3,};
+
+/* 19 - 1280x720@50Hz 16:9 */
+struct drm_display_mode mode_1280x720_50hz_16v9 = {
+	DRM_MODE("1280x720", DRM_MODE_TYPE_DRIVER, 74250, 1280, 1720,
+	1760, 1980, 0, 720, 725, 730, 750, 0,
+	DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC),
+	.picture_aspect_ratio = HDMI_PICTURE_ASPECT_16_9,};
+
+/* 16 - 1920x1080@60Hz 16:9 */
+struct drm_display_mode mode_1920x1080_60hz_16v9 = {
+	DRM_MODE("1920x1080", DRM_MODE_TYPE_DRIVER, 148500, 1920, 2008,
+	2052, 2200, 0, 1080, 1084, 1089, 1125, 0,
+	DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC),
+	.picture_aspect_ratio = HDMI_PICTURE_ASPECT_16_9,};
+
+/* 95 - 3840x2160@30Hz 16:9 */
+struct drm_display_mode mode_3840x2160_30hz_16v9 = {
+	DRM_MODE("3840x2160", DRM_MODE_TYPE_DRIVER, 297000, 3840, 4016,
+	4104, 4400, 0, 2160, 2168, 2178, 2250, 0,
+	DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC),
+	.picture_aspect_ratio = HDMI_PICTURE_ASPECT_16_9,};
+
+const char *const mtk_hdmi_clk_names_mt8195[MTK_MT8195_HDMI_CLK_COUNT] = {
+	[MTK_MT8195_HDMI_CLK_UNIVPLL_D6D4] = "univpll_d6_d4",
+	[MTK_MT8195_HDMI_CLK_MSDCPLL_D2] = "msdcpll_d2",
+	[MTK_MT8195_HDMI_CLK_HDMI_APB_SEL] = "hdmi_apb_sel",
+	[MTK_MT8195_HDMI_UNIVPLL_D4D8] = "univpll_d4_d8",
+	[MTK_MT8195_HDIM_HDCP_SEL] = "hdcp_sel",
+	[MTK_MT8195_HDMI_HDCP_24M_SEL] = "hdcp24_sel",
+	[MTK_MT8195_HDMI_VPP_SPLIT_HDMI] = "split_hdmi",
 };
 
 static inline struct mtk_hdmi *hdmi_ctx_from_bridge(struct drm_bridge *b)
@@ -1687,6 +1759,253 @@ static int mtk_hdmi_register_audio_driver(struct device *dev)
 	return 0;
 }
 
+static inline void mtk_hdmi_disable_all_int(struct mtk_hdmi *hdmi)
+{
+	/*disable all tx irq*/
+	mtk_hdmi_write(hdmi, TOP_INT_MASK00, 0x00000000);
+	mtk_hdmi_write(hdmi, TOP_INT_MASK01, 0x00000000);
+}
+
+void mtk_hdmi_clk_enable_mt8195(struct mtk_hdmi *hdmi)
+{
+	int i;
+
+	DRM_DEV_DEBUG_DRIVER(hdmi->dev, "[%s][%d],enable clock\n", __func__, __LINE__);
+
+	clk_set_parent(hdmi->clk[MTK_MT8195_HDIM_HDCP_SEL],
+		       hdmi->clk[MTK_MT8195_HDMI_UNIVPLL_D4D8]);
+
+	for (i = 0; i < ARRAY_SIZE(mtk_hdmi_clk_names_mt8195); i++) {
+		if (i == MTK_MT8195_HDMI_UNIVPLL_D4D8 ||
+		    i == MTK_MT8195_HDMI_CLK_UNIVPLL_D6D4 ||
+		    i == MTK_MT8195_HDMI_CLK_MSDCPLL_D2 ||
+		    i == MTK_MT8195_HDMI_CLK_HDMI_APB_SEL)
+			continue;
+		else
+			clk_prepare_enable(hdmi->clk[i]);
+	}
+}
+
+void mtk_hdmi_clk_disable_mt8195(struct mtk_hdmi *hdmi)
+{
+	int i;
+
+	DRM_DEV_DEBUG_DRIVER(hdmi->dev, "[%s][%d],disable clock\n", __func__, __LINE__);
+
+	for (i = 0; i < ARRAY_SIZE(mtk_hdmi_clk_names_mt8195); i++) {
+		if (i == MTK_MT8195_HDMI_UNIVPLL_D4D8 ||
+		    i == MTK_MT8195_HDMI_CLK_UNIVPLL_D6D4 ||
+		    i == MTK_MT8195_HDMI_CLK_MSDCPLL_D2 ||
+		    i == MTK_MT8195_HDMI_CLK_HDMI_APB_SEL)
+			continue;
+		else
+			clk_disable_unprepare(hdmi->clk[i]);
+	}
+}
+
+static enum hdmi_hpd_state mtk_hdmi_hpd_pord_status(struct mtk_hdmi *hdmi)
+{
+	unsigned int hpd_status;
+
+	hpd_status = mtk_hdmi_read(hdmi, HPD_DDC_STATUS);
+	DRM_DEV_DEBUG_DRIVER(hdmi->dev, "[%s][%d],hpd status:0x%x\n",
+			    __func__, __LINE__, hpd_status);
+	if ((hpd_status & (HPD_PIN_STA | PORD_PIN_STA)) ==
+	    (HPD_PIN_STA | PORD_PIN_STA))
+		return HDMI_PLUG_IN_AND_SINK_POWER_ON;
+	else if ((hpd_status & (HPD_PIN_STA | PORD_PIN_STA)) == HPD_PIN_STA)
+		return HDMI_PLUG_IN_ONLY;
+	else
+		return HDMI_PLUG_OUT;
+}
+
+static inline void mtk_hdmi_enable_hpd_pord_irq(struct mtk_hdmi *hdmi,
+						bool enable)
+{
+	if (enable)
+		mtk_hdmi_mask(hdmi, TOP_INT_MASK00, 0x0000000f, 0x0000000f);
+	else
+		mtk_hdmi_mask(hdmi, TOP_INT_MASK00, 0x00000000, 0x0000000f);
+}
+
+static inline void mtk_hdmi_set_sw_hpd(struct mtk_hdmi *hdmi, bool high)
+{
+	if (high)
+		mtk_hdmi_mask(hdmi, hdmi->conf->reg_hdmitx_config_ofs, 0x1 << HDMITX_SW_HPD_SHIFT,
+			      HDMITX_SW_HPD);
+	else
+		mtk_hdmi_mask(hdmi, hdmi->conf->reg_hdmitx_config_ofs, 0x0 << HDMITX_SW_HPD_SHIFT,
+			      HDMITX_SW_HPD);
+}
+
+static irqreturn_t mtk_hdmi_hpd_work_handle(int irq, void *arg)
+{
+	struct mtk_hdmi *hdmi = arg;
+	enum hdmi_hpd_state hpd;
+
+	/* 30ms is an empirical value that could debounce known HDMI monitor's HPD status. */
+	msleep(30);
+
+	hpd = mtk_hdmi_hpd_pord_status(hdmi);
+	dev_info(hdmi->dev, "hpd:%d\n", hpd);
+
+	if (hpd != hdmi->hpd) {
+		dev_info(hdmi->dev, "Hot Plug State Change! old:%d, new:%d\n", hdmi->hpd, hpd);
+		hdmi->hpd = hpd;
+		mtk_hdmi_hpd_event(hpd, hdmi->dev);
+	}
+
+	mtk_hdmi_enable_hpd_pord_irq(hdmi, true);
+
+	return IRQ_HANDLED;
+}
+
+static inline void mtk_hdmi_clr_htplg_pord_irq(struct mtk_hdmi *hdmi)
+{
+	mtk_hdmi_mask(hdmi, TOP_INT_CLR00, 0x0000000f, 0x0000000f);
+	mtk_hdmi_mask(hdmi, TOP_INT_CLR00, 0x00000000, 0x0000000f);
+}
+
+static inline void mtk_hdmi_clr_all_int_status(struct mtk_hdmi *hdmi)
+{
+	/*clear all tx irq*/
+	mtk_hdmi_write(hdmi, TOP_INT_CLR00, 0xffffffff);
+	mtk_hdmi_write(hdmi, TOP_INT_CLR00, 0x00000000);
+	mtk_hdmi_write(hdmi, TOP_INT_CLR01, 0xffffffff);
+	mtk_hdmi_write(hdmi, TOP_INT_CLR01, 0x00000000);
+}
+
+static irqreturn_t mtk_hdmi_isr(int irq, void *arg)
+{
+	struct mtk_hdmi *hdmi = arg;
+	unsigned int int_status;
+	int ret = IRQ_HANDLED;
+
+	int_status = mtk_hdmi_read(hdmi, TOP_INT_STA00);
+	DRM_DEV_DEBUG_DRIVER(hdmi->dev, "[%s][%d],int status:0x%X\n",
+			    __func__, __LINE__, int_status);
+
+	/* handle hpd interrupt */
+	if (int_status & (PORD_F_INT_STA | PORD_R_INT_STA | HTPLG_F_INT_STA |
+			  HTPLG_R_INT_STA)) {
+		mtk_hdmi_enable_hpd_pord_irq(hdmi, false);
+		mtk_hdmi_clr_htplg_pord_irq(hdmi);
+		ret = IRQ_WAKE_THREAD;
+	}
+
+	/*clear all tx irq*/
+	mtk_hdmi_clr_all_int_status(hdmi);
+
+	return ret;
+}
+
+static int mtk_hdmi_enable_disable(struct mtk_hdmi *hdmi, bool enable)
+{
+	int ret;
+
+	if (enable && !hdmi->hdmi_enabled) {
+		if (!hdmi->power_clk_enabled) {
+			/* power domain on */
+			ret = pm_runtime_get_sync(hdmi->dev);
+			DRM_DEV_DEBUG_DRIVER(hdmi->dev, "[%s][%d],power domain on %d\n",
+					    __func__, __LINE__, ret);
+
+			/* clk on */
+			mtk_hdmi_clk_enable_mt8195(hdmi);
+			hdmi->power_clk_enabled = true;
+		}
+
+		if (!hdmi->irq_registered) {
+			/* disable all tx interrupts */
+			mtk_hdmi_disable_all_int(hdmi);
+			/* request irq */
+			hdmi->hdmi_irq =
+				//irq_of_parse_and_map(hdmi->dev->of_node, 0);
+			ret = request_threaded_irq(hdmi->hdmi_irq, mtk_hdmi_isr,
+						   mtk_hdmi_hpd_work_handle,
+						   IRQF_TRIGGER_HIGH, "hdmiirq",
+						   hdmi);
+			hdmi->irq_registered = true;
+			/* enable hpd interrupt */
+			mtk_hdmi_set_sw_hpd(hdmi, true);
+			mtk_hdmi_enable_hpd_pord_irq(hdmi, true);
+		}
+
+	} else if (!enable && hdmi->hdmi_enabled) {
+		if (hdmi->irq_registered) {
+			/* free irq */
+			free_irq(hdmi->hdmi_irq, NULL);
+			hdmi->irq_registered = false;
+		}
+
+		if (hdmi->power_clk_enabled) {
+			/* clk disable */
+			mtk_hdmi_clk_disable_mt8195(hdmi);
+			/* power domain off */
+			ret = pm_runtime_put_sync(hdmi->dev);
+			DRM_DEV_DEBUG_DRIVER(hdmi->dev, "[%s][%d],power domain off %d\n",
+					    __func__, __LINE__, ret);
+			hdmi->power_clk_enabled = false;
+		}
+	}
+
+	hdmi->hdmi_enabled = enable;
+
+	return 0;
+}
+
+
+void set_abist_pattern(struct device *dev, enum mtk_abist_pattern mode_num)
+{
+	u32 abist_format;
+	struct drm_display_mode *mode;
+	struct mtk_hdmi *hdmi = dev_get_drvdata(dev);
+
+	dev_err(hdmi->dev, "mode_num:%d\n", mode_num);
+
+	switch (mode_num) {
+	case MTK_ABIST_480P:
+		dev_err(hdmi->dev, "0x2: 720*480P@60\n");
+		mode = &mode_720x480_60hz_4v3;
+		abist_format = ABIST_VIDEO_FORMAT_720x480P;
+		break;
+	case MTK_ABIST_720P:
+		dev_err(hdmi->dev, "0x4: 1280*720P@50\n");
+		mode = &mode_1280x720_50hz_16v9;
+		abist_format = ABIST_VIDEO_FORMAT_720P50;
+		break;
+	case MTK_ABIST_1080P:
+		dev_err(hdmi->dev, "0x5: 1920*1080P@60\n");
+		mode = &mode_1920x1080_60hz_16v9;
+		abist_format = ABIST_VIDEO_FORMAT_1080P60;
+		break;
+	case MTK_ABIST_2160P:
+		dev_err(hdmi->dev, "0x7: 3840*2160P@30\n");
+		mode = &mode_3840x2160_30hz_16v9;
+		abist_format = ABIST_VIDEO_FORMAT_3840x2160P30;
+		break;
+	default:
+		dev_err(hdmi->dev, "Wrong Mode!!\n");
+		mode = &mode_720x480_60hz_4v3;
+		abist_format = 0x2;
+	}
+
+	if (hdmi->enabled == true)
+		drm_bridge_chain_disable(&hdmi->bridge);
+	if (hdmi->powered == true)
+		drm_bridge_chain_post_disable(&hdmi->bridge);
+
+	msleep(50);
+
+	drm_bridge_chain_mode_set(&hdmi->bridge, NULL, mode);
+	drm_bridge_chain_pre_enable(&hdmi->bridge);
+	drm_bridge_chain_enable(&hdmi->bridge);
+
+	mtk_hdmi_mask(hdmi, TOP_CFG00, abist_format, ABIST_VIDEO_FORMAT_MASKBIT);
+	mtk_hdmi_mask(hdmi, TOP_CFG00, (0x1 << 31), ABIST_ENABLE);
+}
+
+
 static int mtk_drm_hdmi_probe(struct platform_device *pdev)
 {
 	struct mtk_hdmi *hdmi;
@@ -1699,11 +2018,11 @@ static int mtk_drm_hdmi_probe(struct platform_device *pdev)
 
 	hdmi->dev = dev;
 	hdmi->conf = of_device_get_match_data(dev);
-
+    dev_err(dev, "Lewis probe test!!\n");
 	ret = mtk_hdmi_dt_parse_pdata(hdmi, pdev);
 	if (ret)
 		return ret;
-
+    
 	hdmi->phy = devm_phy_get(dev, "hdmi");
 	if (IS_ERR(hdmi->phy)) {
 		ret = PTR_ERR(hdmi->phy);
@@ -1734,6 +2053,12 @@ static int mtk_drm_hdmi_probe(struct platform_device *pdev)
 	drm_bridge_add(&hdmi->bridge);
 
 	ret = mtk_hdmi_clk_enable_audio(hdmi);
+
+    pm_runtime_enable(hdmi->dev);
+    mtk_hdmi_enable_disable(hdmi, true);
+
+    set_abist_pattern(hdmi->dev, MTK_ABIST_1080P);
+
 	if (ret) {
 		dev_err(dev, "Failed to enable audio clocks: %d\n", ret);
 		goto err_bridge_remove;
@@ -1791,6 +2116,24 @@ static const struct mtk_hdmi_conf mtk_hdmi_conf_mt8167 = {
 	.cea_modes_only = true,
 };
 
+static const struct mtk_hdmi_conf mtk_hdmi_conf_mt8195 = {
+	.is_mt8195 = true,
+#ifdef CONFIG_DRM_MEDIATEK_HDMI_MT8195_SUSPEND_LOW_POWER
+	.low_power = true,
+#endif
+	.reg_hdmitx_config_ofs = 0x900,
+	.set_abist = set_abist_pattern,
+};
+
+static const struct mtk_hdmi_conf mtk_hdmi_conf_mt8188 = {
+	.is_mt8195 = true,
+#ifdef CONFIG_DRM_MEDIATEK_HDMI_MT8195_SUSPEND_LOW_POWER
+	.low_power = true,
+#endif
+	.reg_hdmitx_config_ofs = 0xEA0,
+	.set_abist = set_abist_pattern,
+};
+
 static const struct of_device_id mtk_drm_hdmi_of_ids[] = {
 	{ .compatible = "mediatek,mt2701-hdmi",
 	  .data = &mtk_hdmi_conf_mt2701,
@@ -1799,6 +2142,12 @@ static const struct of_device_id mtk_drm_hdmi_of_ids[] = {
 	  .data = &mtk_hdmi_conf_mt8167,
 	},
 	{ .compatible = "mediatek,mt8173-hdmi",
+	},
+	{ .compatible = "mediatek,mt8195-hdmi",
+	  .data = &mtk_hdmi_conf_mt8195,
+	},
+	{ .compatible = "mediatek,mt8188-hdmi",
+	  .data = &mtk_hdmi_conf_mt8188,
 	},
 	{}
 };
