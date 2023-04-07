@@ -636,11 +636,10 @@ EXPORT_SYMBOL(drm_bridge_chain_pre_enable);
 void drm_bridge_chain_enable(struct drm_bridge *bridge)
 {
 	struct drm_encoder *encoder;
-
 	if (!bridge)
 		return;
-
 	encoder = bridge->encoder;
+
 	list_for_each_entry_from(bridge, &encoder->bridge_chain, chain_node) {
 		if (bridge->funcs->enable)
 			bridge->funcs->enable(bridge);
