@@ -34,6 +34,24 @@
       "parentUuid": "e5f3caea_57510167",
       "revId": "e00c1c7fd2542fe6c6885faa73a7b4ea74afecd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a92a300c_d93d7823",
+        "filename": "drivers/md/dm-verity-target.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-04-10T09:53:29Z",
+      "side": 0,
+      "message": "The noinline is NOT for performance, but to ensure the call is not optimized out in the crash report.",
+      "parentUuid": "0fed09cc_2165aa47",
+      "revId": "e00c1c7fd2542fe6c6885faa73a7b4ea74afecd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
