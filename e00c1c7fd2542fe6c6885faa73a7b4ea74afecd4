@@ -52,6 +52,24 @@
       "parentUuid": "0fed09cc_2165aa47",
       "revId": "e00c1c7fd2542fe6c6885faa73a7b4ea74afecd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "672f6f11_b5a82888",
+        "filename": "drivers/md/dm-verity-target.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-04-10T16:20:37Z",
+      "side": 0,
+      "message": "Completely wrong argument. That is what stack decode is for. We should not clutter the kernel with code that is only needed for ChromeOS because some stack analysis is deficient.",
+      "parentUuid": "a92a300c_d93d7823",
+      "revId": "e00c1c7fd2542fe6c6885faa73a7b4ea74afecd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
