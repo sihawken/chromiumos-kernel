@@ -62,10 +62,15 @@ static void mtk_disp_pwm_update_bits(struct mtk_disp_pwm *mdp, u32 offset,
 	void __iomem *address = mdp->base + offset;
 	u32 value;
 
+	mb();
 	value = readl(address);
+	mb();
 	value &= ~mask;
+	mb();
 	value |= data;
+	mb();
 	writel(value, address);
+	mb();
 }
 
 static int mtk_disp_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
@@ -92,6 +97,8 @@ static int mtk_disp_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
 		return 0;
 	}
 
+	mb();
+
 	if (!mdp->enabled) {
 		err = clk_prepare_enable(mdp->clk_main);
 		if (err < 0) {
@@ -99,7 +106,7 @@ static int mtk_disp_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
 				ERR_PTR(err));
 			return err;
 		}
-
+		mb();
 		err = clk_prepare_enable(mdp->clk_mm);
 		if (err < 0) {
 			dev_err(chip->dev, "Can't enable mdp->clk_mm: %pe\n",
@@ -108,6 +115,8 @@ static int mtk_disp_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
 			return err;
 		}
 	}
+
+	mb();
 
 	/*
 	 * Find period, high_width and clk_div to suit duty_ns and period_ns.
@@ -130,28 +139,38 @@ static int mtk_disp_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
 		return -EINVAL;
 	}
 
+	mb();
+
 	div = NSEC_PER_SEC * (clk_div + 1);
 	period = mul_u64_u64_div_u64(state->period, rate, div);
 	if (period > 0)
 		period--;
 
+	mb();
+
 	high_width = mul_u64_u64_div_u64(state->duty_cycle, rate, div);
 	value = period | (high_width << PWM_HIGH_WIDTH_SHIFT);
+
+	mb();
 
 	mtk_disp_pwm_update_bits(mdp, mdp->data->con0,
 				 PWM_CLKDIV_MASK,
 				 clk_div << PWM_CLKDIV_SHIFT);
+	mb();
 	mtk_disp_pwm_update_bits(mdp, mdp->data->con1,
 				 PWM_PERIOD_MASK | PWM_HIGH_WIDTH_MASK,
 				 value);
+	mb();
 
 	if (mdp->data->has_commit) {
 		mtk_disp_pwm_update_bits(mdp, mdp->data->commit,
 					 mdp->data->commit_mask,
 					 mdp->data->commit_mask);
+		mb();
 		mtk_disp_pwm_update_bits(mdp, mdp->data->commit,
 					 mdp->data->commit_mask,
 					 0x0);
+		mb();
 	} else {
 		/*
 		 * For MT2701, disable double buffer before writing register
@@ -160,13 +179,16 @@ static int mtk_disp_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
 		mtk_disp_pwm_update_bits(mdp, mdp->data->bls_debug,
 					 mdp->data->bls_debug_mask,
 					 mdp->data->bls_debug_mask);
+		mb();
 		mtk_disp_pwm_update_bits(mdp, mdp->data->con0,
 					 mdp->data->con0_sel,
 					 mdp->data->con0_sel);
+		mb();
 	}
 
 	mtk_disp_pwm_update_bits(mdp, DISP_PWM_EN, mdp->data->enable_mask,
 				 mdp->data->enable_mask);
+	mb();
 	mdp->enabled = true;
 
 	return 0;
@@ -178,7 +200,7 @@ static void mtk_disp_pwm_get_state(struct pwm_chip *chip,
 {
 	struct mtk_disp_pwm *mdp = to_mtk_disp_pwm(chip);
 	u64 rate, period, high_width;
-	u32 clk_div, con0, con1;
+	u32 clk_div, pwm_en, con0, con1;
 	int err;
 
 	err = clk_prepare_enable(mdp->clk_main);
@@ -197,7 +219,8 @@ static void mtk_disp_pwm_get_state(struct pwm_chip *chip,
 	rate = clk_get_rate(mdp->clk_main);
 	con0 = readl(mdp->base + mdp->data->con0);
 	con1 = readl(mdp->base + mdp->data->con1);
-	state->enabled = !!(con0 & BIT(0));
+	pwm_en = readl(mdp->base + DISP_PWM_EN);
+	state->enabled = !!(pwm_en & mdp->data->enable_mask);
 	clk_div = FIELD_GET(PWM_CLKDIV_MASK, con0);
 	period = FIELD_GET(PWM_PERIOD_MASK, con1);
 	/*
