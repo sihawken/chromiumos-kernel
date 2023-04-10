@@ -1576,7 +1576,13 @@ static int ctnetlink_change_timeout(struct nf_conn *ct,
 {
 	u_int32_t timeout = ntohl(nla_get_be32(cda[CTA_TIMEOUT]));
 
+<<<<<<< HEAD   (ee2146 Revert "CHROMIUM: mac80211: add packet filter logic")
 	ct->timeout = nfct_time_stamp + timeout * HZ;
+=======
+	if (timeout > INT_MAX)
+		timeout = INT_MAX;
+	nf_ct_write_timeout(ct, (u32)timeout);
+>>>>>>> CHANGE (73df75 BACKPORT: FROMLIST: netfilter: conntrack: fix wrong ct->time)
 
 	if (test_bit(IPS_DYING_BIT, &ct->status))
 		return -ETIME;

@@ -263,17 +263,45 @@ static inline bool nf_is_loopback_packet(const struct sk_buff *skb)
 
 #define nfct_time_stamp ((u32)(jiffies))
 
+static inline s32 nf_ct_read_timeout(const struct nf_conn *ct)
+{
+	s32 timeout;
+
+	if (nf_ct_is_confirmed(ct))
+		timeout = READ_ONCE(ct->timeout) - nfct_time_stamp;
+	else
+		timeout = READ_ONCE(ct->timeout);
+
+	return timeout;
+}
+
+static inline void nf_ct_write_timeout(struct nf_conn *ct, s32 timeout)
+{
+	if (nf_ct_is_confirmed(ct))
+		WRITE_ONCE(ct->timeout, timeout + nfct_time_stamp);
+	else
+		WRITE_ONCE(ct->timeout, timeout);
+}
+
 /* jiffies until ct expires, 0 if already expired */
 static inline unsigned long nf_ct_expires(const struct nf_conn *ct)
 {
+<<<<<<< HEAD   (ee2146 Revert "CHROMIUM: mac80211: add packet filter logic")
 	s32 timeout = ct->timeout - nfct_time_stamp;
 
+=======
+	s32 timeout = nf_ct_read_timeout(ct);
+>>>>>>> CHANGE (73df75 BACKPORT: FROMLIST: netfilter: conntrack: fix wrong ct->time)
 	return timeout > 0 ? timeout : 0;
 }
 
 static inline bool nf_ct_is_expired(const struct nf_conn *ct)
 {
+<<<<<<< HEAD   (ee2146 Revert "CHROMIUM: mac80211: add packet filter logic")
 	return (__s32)(ct->timeout - nfct_time_stamp) <= 0;
+=======
+	return nf_ct_expires(ct) == 0;
+>>>>>>> CHANGE (73df75 BACKPORT: FROMLIST: netfilter: conntrack: fix wrong ct->time)
 }
 
 /* use after obtaining a reference count */
@@ -283,6 +311,21 @@ static inline bool nf_ct_should_gc(const struct nf_conn *ct)
 	       !nf_ct_is_dying(ct);
 }
 
+<<<<<<< HEAD   (ee2146 Revert "CHROMIUM: mac80211: add packet filter logic")
+=======
+#define	NF_CT_DAY	(86400 * HZ)
+
+/* Set an arbitrary timeout large enough not to ever expire, this save
+ * us a check for the IPS_OFFLOAD_BIT from the packet path via
+ * nf_ct_is_expired().
+ */
+static inline void nf_ct_offload_timeout(struct nf_conn *ct)
+{
+	if (nf_ct_expires(ct) < NF_CT_DAY / 2)
+		nf_ct_write_timeout(ct, NF_CT_DAY);
+}
+
+>>>>>>> CHANGE (73df75 BACKPORT: FROMLIST: netfilter: conntrack: fix wrong ct->time)
 struct kernel_param;
 
 int nf_conntrack_set_hashsize(const char *val, struct kernel_param *kp);
