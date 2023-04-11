@@ -86,7 +86,8 @@ static int evdi_platform_drv_get_free_idx(struct evdi_platform_drv_context *ctx)
 	return -ENOMEM;
 }
 
-static struct platform_device *evdi_platform_drv_get_free_device(struct evdi_platform_drv_context *ctx)
+static
+struct platform_device *evdi_platform_drv_get_free_device(struct evdi_platform_drv_context *ctx)
 {
 	int i;
 	struct platform_device *pdev = NULL;
@@ -100,7 +101,8 @@ static struct platform_device *evdi_platform_drv_get_free_device(struct evdi_pla
 }
 
 
-static struct platform_device *evdi_platform_drv_create_new_device(struct evdi_platform_drv_context *ctx)
+static
+struct platform_device *evdi_platform_drv_create_new_device(struct evdi_platform_drv_context *ctx)
 {
 	struct platform_device *pdev = NULL;
 	struct platform_device_info pdevinfo = {

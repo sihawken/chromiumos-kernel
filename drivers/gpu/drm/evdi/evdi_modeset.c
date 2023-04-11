@@ -18,7 +18,7 @@
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_plane_helper.h>
 #include <drm/drm_atomic_helper.h>
-#include "evdi_drm.h"
+#include <drm/evdi_drm.h>
 #include "evdi_drm_drv.h"
 #include "evdi_cursor.h"
 #include "evdi_params.h"
@@ -60,8 +60,9 @@ static void evdi_crtc_atomic_flush(
 	struct drm_crtc_state *crtc_state = drm_atomic_get_new_crtc_state(state, crtc);
 	struct evdi_device *evdi = crtc->dev->dev_private;
 	bool notify_mode_changed = crtc_state->active &&
-				   (crtc_state->mode_changed || evdi_painter_needs_full_modeset(evdi->painter));
-	bool notify_dpms = crtc_state->active_changed || evdi_painter_needs_full_modeset(evdi->painter);
+		   (crtc_state->mode_changed || evdi_painter_needs_full_modeset(evdi->painter));
+	bool notify_dpms = crtc_state->active_changed ||
+			   evdi_painter_needs_full_modeset(evdi->painter);
 
 	if (notify_mode_changed)
 		evdi_painter_mode_changed_notify(evdi, &crtc_state->adjusted_mode);
