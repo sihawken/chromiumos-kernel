@@ -479,6 +479,8 @@ static int mtk_dpi_power_on(struct mtk_dpi *dpi)
 {
 	int ret;
 
+	pr_notice("xinlei: %s enter", __func__);
+
 	if (++dpi->refcount != 1)
 		return 0;
 
@@ -493,6 +495,8 @@ static int mtk_dpi_power_on(struct mtk_dpi *dpi)
 		dev_err(dpi->dev, "Failed to enable pixel clock: %d\n", ret);
 		goto err_pixel;
 	}
+
+	pr_notice("xinlei: %s exit", __func__);
 
 	return 0;
 
@@ -515,6 +519,8 @@ static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 	struct videomode vm = { 0 };
 	unsigned long pll_rate;
 	unsigned int factor;
+
+	pr_notice("xinlei: %s enter", __func__);
 
 	/* let pll_rate can fix the valid range of tvdpll (1G~2GHz) */
 	factor = dpi->conf->cal_factor(mode->clock);
@@ -617,6 +623,8 @@ static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 	}
 	mtk_dpi_sw_reset(dpi, false);
 
+	pr_notice("xinlei: %s exit", __func__);
+
 	return 0;
 }
 
@@ -706,6 +714,8 @@ static int mtk_dpi_bridge_attach(struct drm_bridge *bridge,
 {
 	struct mtk_dpi *dpi = bridge_to_dpi(bridge);
 
+	pr_notice("xinlei: %s enter", __func__);
+
 	return drm_bridge_attach(bridge->encoder, dpi->next_bridge,
 				 &dpi->bridge, flags);
 }
@@ -733,12 +743,15 @@ static void mtk_dpi_bridge_enable(struct drm_bridge *bridge)
 {
 	struct mtk_dpi *dpi = bridge_to_dpi(bridge);
 
+	pr_notice("xinlei: %s enter", __func__);
+
 	if (dpi->pinctrl && dpi->pins_dpi)
 		pinctrl_select_state(dpi->pinctrl, dpi->pins_dpi);
 
 	mtk_dpi_power_on(dpi);
 	mtk_dpi_set_display_mode(dpi, &dpi->mode);
 	mtk_dpi_enable(dpi);
+	pr_notice("xinlei: %s exit", __func__);
 }
 
 static enum drm_mode_status
@@ -798,6 +811,8 @@ static int mtk_dpi_bind(struct device *dev, struct device *master, void *data)
 	struct mtk_drm_private *priv = drm_dev->dev_private;
 	int ret;
 
+	pr_notice("xinlei: %s enter", __func__);
+
 	dpi->mmsys_dev = priv->mmsys_dev;
 	ret = drm_simple_encoder_init(drm_dev, &dpi->encoder,
 				      DRM_MODE_ENCODER_TMDS);
@@ -820,6 +835,8 @@ static int mtk_dpi_bind(struct device *dev, struct device *master, void *data)
 		goto err_cleanup;
 	}
 	drm_connector_attach_encoder(dpi->connector, &dpi->encoder);
+
+	pr_notice("xinlei: %s exit", __func__);
 
 	return 0;
 
@@ -1001,6 +1018,8 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 	struct resource *mem;
 	int ret;
 
+	pr_notice("xinlei: %s enter", __func__);
+
 	dpi = devm_kzalloc(dev, sizeof(*dpi), GFP_KERNEL);
 	if (!dpi)
 		return -ENOMEM;
@@ -1089,6 +1108,8 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to add component: %d\n", ret);
 		return ret;
 	}
+
+	pr_notice("xinlei: %s exit", __func__);
 
 	return 0;
 }

@@ -167,6 +167,8 @@ static int atana33xc20_enable(struct drm_panel *panel)
 {
 	struct atana33xc20_panel *p = to_atana33xc20(panel);
 
+	pr_notice("xinlei: %s enter", __func__);
+
 	/* Enabling when already enabled is a no-op */
 	if (p->enabled)
 		return 0;
@@ -190,6 +192,8 @@ static int atana33xc20_enable(struct drm_panel *panel)
 
 	gpiod_set_value_cansleep(p->el_on3_gpio, 1);
 	p->enabled = true;
+
+	pr_notice("xinlei: %s exit", __func__);
 
 	return 0;
 }
@@ -224,6 +228,8 @@ static int atana33xc20_prepare(struct drm_panel *panel)
 	struct atana33xc20_panel *p = to_atana33xc20(panel);
 	int ret;
 
+	pr_notice("xinlei: %s enter", __func__);
+
 	/* Preparing when already prepared is a no-op */
 	if (p->prepared)
 		return 0;
@@ -235,6 +241,8 @@ static int atana33xc20_prepare(struct drm_panel *panel)
 	}
 	p->prepared = true;
 
+	pr_notice("xinlei: %s exit", __func__);
+
 	return 0;
 }
 
@@ -245,6 +253,8 @@ static int atana33xc20_get_modes(struct drm_panel *panel,
 	struct dp_aux_ep_device *aux_ep = to_dp_aux_ep_dev(panel->dev);
 	int num = 0;
 
+	pr_notice("xinlei: %s enter", __func__);
+
 	pm_runtime_get_sync(panel->dev);
 
 	if (!p->edid)
@@ -253,6 +263,8 @@ static int atana33xc20_get_modes(struct drm_panel *panel,
 
 	pm_runtime_mark_last_busy(panel->dev);
 	pm_runtime_put_autosuspend(panel->dev);
+
+	pr_notice("xinlei: %s exit", __func__);
 
 	return num;
 }
@@ -280,6 +292,8 @@ static int atana33xc20_probe(struct dp_aux_ep_device *aux_ep)
 	struct atana33xc20_panel *panel;
 	struct device *dev = &aux_ep->dev;
 	int ret;
+
+	pr_notice("xinlei: %s enter", __func__);
 
 	panel = devm_kzalloc(dev, sizeof(*panel), GFP_KERNEL);
 	if (!panel)
@@ -327,6 +341,8 @@ static int atana33xc20_probe(struct dp_aux_ep_device *aux_ep)
 				     "failed to register dp aux backlight\n");
 
 	drm_panel_add(&panel->base);
+
+	pr_notice("xinlei: %s exit", __func__);
 
 	return 0;
 }
