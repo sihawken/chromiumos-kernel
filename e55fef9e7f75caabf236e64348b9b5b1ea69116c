@@ -16,6 +16,24 @@
       "message": "I think you can probably use a macro to expend each case to their corresponding string and avoid potential copy/paste errors.",
       "revId": "e55fef9e7f75caabf236e64348b9b5b1ea69116c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f00de839_05185cff",
+        "filename": "drivers/media/virtio/virtio_video_helpers.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1525062
+      },
+      "writtenOn": "2023-04-12T16:13:44Z",
+      "side": 1,
+      "message": "I just tried and checkpatch doesn\u0027t seem to like this idea 😊\n```\n    ERROR: Macros with complex values should be enclosed in parentheses\n    #148: FILE: drivers/media/virtio/virtio_video_helpers.c:225:\n    +#define enum_name(name)            \\\n    +   case VIRTIO_VIDEO_##name:       \\\n    +           return (#name)\n```\nI tried oneliner and same story. Should I ignore the hook and upload?",
+      "parentUuid": "d6b1eec2_d23c0700",
+      "revId": "e55fef9e7f75caabf236e64348b9b5b1ea69116c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
