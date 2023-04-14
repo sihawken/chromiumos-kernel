@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20dbffa8_bcd9c7fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544637
+      },
+      "writtenOn": "2023-04-14T18:10:37Z",
+      "side": 1,
+      "message": "Does this need an additional change to prevent the diff with the upstream patch?",
+      "revId": "a42a7815ee1b2276d7c5706f1560e3d8b8debaa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
