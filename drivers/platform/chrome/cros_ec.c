@@ -15,6 +15,7 @@
 #include <linux/module.h>
 #include <linux/platform_data/cros_ec_commands.h>
 #include <linux/platform_data/cros_ec_proto.h>
+#include <linux/pm_runtime.h>
 #include <linux/suspend.h>
 
 #include "cros_ec.h"
@@ -188,6 +189,9 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 
 	mutex_init(&ec_dev->lock);
 
+	pm_runtime_disable(dev);
+	pm_runtime_set_active(dev);
+
 	err = cros_ec_query_all(ec_dev);
 	if (err) {
 		dev_err(dev, "Cannot identify the EC: error %d\n", err);
@@ -356,6 +360,9 @@ int cros_ec_resume(struct cros_ec_device *ec_dev)
 {
 	int ret;
 	u8 sleep_event;
+
+	pm_runtime_disable(ec_dev->dev);
+	pm_runtime_set_active(ec_dev->dev);
 
 	ec_dev->suspended = false;
 	enable_irq(ec_dev->irq);
