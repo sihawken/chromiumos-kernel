@@ -16,6 +16,24 @@
       "message": "Hi Asher and Justin,  \nPlease help verify this CL and vote verified +1.\nThank you.",
       "revId": "5283c1037a4aa576330dec234b4daa520267944f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd84ca31_ed20b8f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1470152
+      },
+      "writtenOn": "2023-04-17T11:51:06Z",
+      "side": 1,
+      "message": "Hi Chen-Tsung,\nI got feedback from our factory, test result is passed.\n\nThank you.",
+      "parentUuid": "d633ab13_679d5117",
+      "revId": "5283c1037a4aa576330dec234b4daa520267944f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
