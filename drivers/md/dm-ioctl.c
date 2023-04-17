@@ -1525,6 +1525,11 @@ static int table_status(struct file *filp, struct dm_ioctl *param, size_t param_
 	if (!md)
 		return -ENXIO;
 
+	if (dm_locked_down(md)) {
+		dm_put(md);
+		return -EPERM;
+	}
+
 	__dev_status(md, param);
 
 	table = dm_get_live_or_inactive_table(md, param, &srcu_idx);
