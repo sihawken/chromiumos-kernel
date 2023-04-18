@@ -62,7 +62,7 @@
 		brightness-levels = <0 1023>;
 		num-interpolated-steps = <1023>;
 		default-brightness-level = <576>;
-		status = "okay";
+		status = "disabled";
 	};
 
 	bl_pp5000: regulator2 {
@@ -101,20 +101,22 @@
 		device_type = "memory";
 		reg = <0 0x40000000 0 0x80000000>;
 	};
-
+/*
 	panel: panel {
-		compatible = "lg,lp120up1";
-		status = "disabled";
+		compatible = "samsung,atna33xc20";
+		status = "okay";
+		enable-gpios = <&pio 1 0>;
+		hpd-gpio = <&pio 17 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
+		power-supply = <&pp3300_dx_edp>;
 		pinctrl-0 = <&panel_pin_default>;
-		backlight = <&backlight_lcd0>;
 		port {
 			panel_in: endpoint {
 				remote-endpoint = <&edp_out>;
 			};
 		};
 	};
-
+*/
 	pcie_3v3_en: pcie-3v3-en-regulator {
 		compatible = "regulator-fixed";
 		regulator-name = "pcie_3v3_en";
@@ -131,6 +133,17 @@
 		enable-active-high;
 		regulator-boot-on;
 		gpio = <&pio 27 GPIO_ACTIVE_HIGH>;
+		vin-supply = <&dx_pp3300>;
+	};
+
+	pp3300_touch: pp3300-touch {
+		compatible = "regulator-fixed";
+		regulator-name = "pp3300_touch";
+		pinctrl-names = "default";
+		pinctrl-0 = <&en_pp3300_touch>;
+		enable-active-high;
+		regulator-boot-on;
+		gpio = <&pio 146 GPIO_ACTIVE_HIGH>;
 		vin-supply = <&dx_pp3300>;
 	};
 
@@ -194,7 +207,7 @@
 &disp_dsi0 {
 	#address-cells = <1>;
 	#size-cells = <0>;
-	status = "okay";
+	status = "disabled";
 
 	panel1@0 {
 		compatible = "boe,tv110c9m-ll3";
@@ -207,7 +220,7 @@
 		pp1800-supply = <&mt6359_vm18_ldo_reg>;
 		backlight = <&backlight_lcd1>;
 		rotation = <270>;
-		status = "okay";
+		status = "disabled";
 
 		port {
 			panel1_in: endpoint {
@@ -238,7 +251,7 @@
 };
 
 &dp_intf0 {
-	status = "disabled";
+	status = "okay";
 
 	port {
 		dp_intf0_out: endpoint {
@@ -284,7 +297,7 @@
 };
 
 &edp_tx {
-	status = "disabled";
+	status = "okay";
 
 	pinctrl-names = "default";
 	pinctrl-0 = <&edp_pins_default>;
@@ -305,6 +318,22 @@
 			edp_out: endpoint {
 				remote-endpoint = <&panel_in>;
 				data-lanes = <0 1 2 3>;
+			};
+		};
+	};
+	aux-bus{
+		panel: panel {
+			compatible = "samsung,atna33xc20";
+			status = "okay";
+			enable-gpios = <&pio 1 0>;
+			//hpd-gpio = <&pio 17 GPIO_ACTIVE_HIGH>;
+			pinctrl-names = "default";
+			power-supply = <&pp3300_dx_edp>;
+			pinctrl-0 = <&panel_pin_default>;
+			port {
+				panel_in: endpoint {
+					remote-endpoint = <&edp_out>;
+				};
 			};
 		};
 	};
@@ -417,7 +446,7 @@
 	status = "okay";
 
 	touchscreen@1 {
-		status = "okay";
+		status = "disabled";
 		compatible = "hid-over-i2c";
 		reg = <0x1>;
 		interrupt-parent = <&pio>;
@@ -427,6 +456,18 @@
 		vdd-supply = <&pp3300_s3>;
 		vddl-supply = <&mt6359_vm18_ldo_reg>;
 		hid-descr-addr = <0x0001>;
+	};
+
+	touchscreen@14 {
+		status = "okay";
+		compatible = "goodix,gt7375p";
+		reg = <0x14>;
+		interrupt-parent = <&pio>;
+		interrupts = <143 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&touchscreen_pins>;
+		reset-gpios = <&pio 5 GPIO_ACTIVE_LOW>;
+		vdd-supply = <&pp3300_touch>;
 	};
 };
 
@@ -806,6 +847,7 @@
 	dptx_pin: dptx-default-pins {
 		pins-cmd-dat {
 			pinmux = <PINMUX_GPIO46__FUNC_I0_DP_TX_HPD>;
+			bias-pull-up;
 		};
 	};
 
@@ -819,12 +861,20 @@
 	edp_pins_default: edp-default-pins {
 		pins-cmd-dat {
 			pinmux = <PINMUX_GPIO17__FUNC_I0_EDP_TX_HPD>;
+			bias-pull-up;
 		};
 	};
 
 	en_pp3300_dxedp: en-pp3300-dxedp {
 		pins1 {
 			pinmux = <PINMUX_GPIO27__FUNC_B_GPIO27>;
+			output-low;
+		};
+	};
+
+	en_pp3300_touch: en-pp3300-touch {
+		pins1 {
+			pinmux = <PINMUX_GPIO146__FUNC_B_GPIO146>;
 			output-low;
 		};
 	};
@@ -847,6 +897,7 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO56__FUNC_B1_SDA0>,
 				 <PINMUX_GPIO55__FUNC_B1_SCL0>;
+			bias-pull-up = <MTK_PULL_SET_RSEL_011>;
 		};
 	};
 
@@ -854,6 +905,7 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO58__FUNC_B1_SDA1>,
 				 <PINMUX_GPIO57__FUNC_B1_SCL1>;
+			bias-pull-up = <MTK_PULL_SET_RSEL_011>;
 		};
 	};
 
@@ -861,6 +913,7 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO60__FUNC_B1_SDA2>,
 				 <PINMUX_GPIO59__FUNC_B1_SCL2>;
+			bias-pull-up = <MTK_PULL_SET_RSEL_011>;
 		};
 	};
 
@@ -868,6 +921,7 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO62__FUNC_B1_SDA3>,
 				 <PINMUX_GPIO61__FUNC_B1_SCL3>;
+			bias-pull-up = <MTK_PULL_SET_RSEL_011>;
 		};
 	};
 
@@ -875,6 +929,7 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO64__FUNC_B1_SDA4>,
 				 <PINMUX_GPIO63__FUNC_B1_SCL4>;
+			bias-pull-up = <MTK_PULL_SET_RSEL_011>;
 		};
 	};
 
@@ -882,6 +937,7 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO66__FUNC_B1_SDA5>,
 				 <PINMUX_GPIO65__FUNC_B1_SCL5>;
+			bias-pull-up = <MTK_PULL_SET_RSEL_011>;
 		};
 	};
 
@@ -889,6 +945,7 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO68__FUNC_B1_SDA6>,
 				 <PINMUX_GPIO67__FUNC_B1_SCL6>;
+			bias-pull-up = <MTK_PULL_SET_RSEL_011>;
 		};
 	};
 
@@ -1035,8 +1092,8 @@
 
 	panel_pin_default: panel-default-pins {
 		pins-cmd-dat {
-			pinmux = <PINMUX_GPIO30__FUNC_B_GPIO30>;
-			output-low;
+			pinmux = <PINMUX_GPIO1__FUNC_B_GPIO1>;
+			output-high;
 		};
 	};
 
@@ -1053,6 +1110,7 @@
 			pinmux = <PINMUX_GPIO47__FUNC_I1_WAKEN>,
 				 <PINMUX_GPIO48__FUNC_O_PERSTN>,
 				 <PINMUX_GPIO49__FUNC_B1_CLKREQN>;
+			bias-pull-up;
 		};
 	};
 
