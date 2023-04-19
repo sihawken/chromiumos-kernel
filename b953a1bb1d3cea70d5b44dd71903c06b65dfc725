@@ -16,6 +16,23 @@
       "message": "Gunter we need more time with this. The issue is located in FW.\nWe want to hold this revert and keep our FROMGIT till we find proper solution.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4384713",
       "revId": "b953a1bb1d3cea70d5b44dd71903c06b65dfc725",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29112d0e_decddf45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2023-04-19T21:15:30Z",
+      "side": 1,
+      "message": "Let\u0027s wait couple of days before we merge this revert from stable.\nWe need the fix which this revert is targeting and working on better version.",
+      "revId": "b953a1bb1d3cea70d5b44dd71903c06b65dfc725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
