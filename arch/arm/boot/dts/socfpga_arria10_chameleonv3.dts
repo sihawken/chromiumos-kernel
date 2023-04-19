@@ -65,6 +65,20 @@
 			      <0xc0060200 0x100>;
 		};
 
+		i2s2: i2s@c0060c00 {
+			compatible = "google,chv3-i2s";
+			reg = <0xc0060c00 0x100>,
+			      <0xc0060fd0 0x10>;
+			interrupts = <0 32 IRQ_TYPE_LEVEL_HIGH>;
+		};
+
+		i2s3: i2s@c0061100 {
+			compatible = "google,chv3-i2s";
+			reg = <0xc0061100 0x100>,
+			      <0xc0060f90 0x10>;
+			interrupts = <0 28 IRQ_TYPE_LEVEL_HIGH>;
+		};
+
 		dp@c0062000 {
 			compatible = "google,chv3-dp";
 			reg = <0xc0062000 0x800>,
@@ -79,6 +93,10 @@
 		google,audio-codec0 = <&ssm2603>;
 		google,audio-cpu1 = <&i2s0>;
 		google,audio-codec1 = <&it68051>;
+		google,audio-cpu2 = <&i2s2>;
+		google,audio-codec2 = <&it68051>;
+		google,audio-cpu3 = <&i2s3>;
+		google,audio-codec3 = <&it68051>;
 	};
 
 	it68051: audio-codec {

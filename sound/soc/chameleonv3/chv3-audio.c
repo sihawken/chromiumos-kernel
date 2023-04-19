@@ -28,6 +28,16 @@ SND_SOC_DAILINK_DEFS(it68051,
 	DAILINK_COMP_ARRAY(COMP_CODEC(NULL, "it68051-hifi")),
 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
 
+SND_SOC_DAILINK_DEFS(hdmi,
+	DAILINK_COMP_ARRAY(COMP_CPU("chv3-i2s")),
+	DAILINK_COMP_ARRAY(COMP_CODEC(NULL, "it68051-hifi")),
+	DAILINK_COMP_ARRAY(COMP_EMPTY()));
+
+SND_SOC_DAILINK_DEFS(dp0,
+	DAILINK_COMP_ARRAY(COMP_CPU("chv3-i2s")),
+	DAILINK_COMP_ARRAY(COMP_CODEC(NULL, "it68051-hifi")),
+	DAILINK_COMP_ARRAY(COMP_EMPTY()));
+
 static struct snd_soc_dai_link chv3_audio_dais[] = {
 {
 	.name = "ssm2603",
@@ -42,13 +52,25 @@ static struct snd_soc_dai_link chv3_audio_dais[] = {
 	.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBM_CFM,
 	SND_SOC_DAILINK_REG(it68051),
 },
+{
+	.name = "hdmi",
+	.stream_name = "HDMI PCM",
+	.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBM_CFM,
+	SND_SOC_DAILINK_REG(hdmi),
+},
+{
+	.name = "dp0",
+	.stream_name = "DP #0 PCM",
+	.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBM_CFM,
+	SND_SOC_DAILINK_REG(dp0),
+},
 };
 
 static struct snd_soc_card chv3_audio_card = {
 	.name = "chv3-audio",
 	.owner = THIS_MODULE,
 	.dai_link = chv3_audio_dais,
-	.num_links = 2,
+	.num_links = 4,
 };
 
 static int chv3_audio_probe(struct platform_device *pdev)
@@ -87,6 +109,40 @@ static int chv3_audio_probe(struct platform_device *pdev)
 		return -EINVAL;
 	}
 	chv3_audio_dais[1].codecs->of_node = np;
+
+	np = of_parse_phandle(pdev->dev.of_node,
+			      "google,audio-cpu2", 0);
+	if (!np) {
+		dev_err(&pdev->dev, "no google,audio-cpu2 property\n");
+		return -EINVAL;
+	}
+	chv3_audio_dais[2].cpus->of_node = np;
+	chv3_audio_dais[2].platforms->of_node = np;
+
+	np = of_parse_phandle(pdev->dev.of_node,
+			      "google,audio-codec2", 0);
+	if (!np) {
+		dev_err(&pdev->dev, "no google,audio-codec2 property\n");
+		return -EINVAL;
+	}
+	chv3_audio_dais[2].codecs->of_node = np;
+
+	np = of_parse_phandle(pdev->dev.of_node,
+			      "google,audio-cpu3", 0);
+	if (!np) {
+		dev_err(&pdev->dev, "no google,audio-cpu3 property\n");
+		return -EINVAL;
+	}
+	chv3_audio_dais[3].cpus->of_node = np;
+	chv3_audio_dais[3].platforms->of_node = np;
+
+	np = of_parse_phandle(pdev->dev.of_node,
+			      "google,audio-codec3", 0);
+	if (!np) {
+		dev_err(&pdev->dev, "no google,audio-codec3 property\n");
+		return -EINVAL;
+	}
+	chv3_audio_dais[3].codecs->of_node = np;
 
 	return devm_snd_soc_register_card(card->dev, card);
 }
