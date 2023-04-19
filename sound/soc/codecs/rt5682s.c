@@ -3152,7 +3152,7 @@ static int rt5682s_i2c_probe(struct i2c_client *i2c)
 	ret = devm_add_action_or_reset(&i2c->dev, rt5682s_i2c_disable_regulators, rt5682s);
 	if (ret)
 		return ret;
-
+/*
 	ret = regulator_enable(rt5682s->supplies[RT5682S_SUPPLY_MICVDD].consumer);
 	if (ret) {
 		dev_err(&i2c->dev, "Failed to enable supply MICVDD: %d\n", ret);
@@ -3183,7 +3183,7 @@ static int rt5682s_i2c_probe(struct i2c_client *i2c)
 					  GPIOF_OUT_INIT_HIGH, "rt5682s"))
 			dev_err(&i2c->dev, "Fail gpio_request gpio_ldo\n");
 	}
-
+*/
 	/* Sleep for 50 ms minimum */
 	usleep_range(50000, 55000);
 

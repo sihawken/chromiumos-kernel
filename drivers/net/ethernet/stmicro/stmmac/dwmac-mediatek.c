@@ -692,7 +692,7 @@ static int mediatek_dwmac_remove(struct platform_device *pdev)
 static const struct of_device_id mediatek_dwmac_match[] = {
 	{ .compatible = "mediatek,mt2712-gmac",
 	  .data = &mt2712_gmac_variant },
-	{ .compatible = "mediatek,mt8195-gmac",
+	{ .compatible = "mediatek,mt8188-gmac",
 	  .data = &mt8195_gmac_variant },
 	{ }
 };

@@ -235,6 +235,17 @@ config SND_SOC_MT8188_MT6359
 	  Select Y if you have such device.
 	  If unsure select "N".
 
+config SND_SOC_MT8188_RT5682S
+	tristate "ASoC Audio driver for MT8188 with RT5682S and I2S codecs"
+	depends on SND_SOC_MT8188 && MTK_PMIC_WRAP
+	select SND_SOC_RT5682S
+	select SND_SOC_DMIC
+	help
+	  This adds support for ASoC machine driver for MediaTek MT8188
+	  boards with the RT5682S and other I2S audio codecs.
+	  Select Y if you have such device.
+	  If unsure select "N".
+
 config SND_SOC_MT8192
 	tristate "ASoC support for Mediatek MT8192 chip"
 	depends on ARCH_MEDIATEK
