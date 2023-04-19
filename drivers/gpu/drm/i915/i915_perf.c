@@ -3213,7 +3213,11 @@ static int i915_oa_stream_init(struct i915_perf_stream *stream,
 	 * counter reports and marshal to the appropriate client
 	 * we currently only allow exclusive access
 	 */
+<<<<<<< HEAD   (399e5d FIXUP: CHROMIUM: hardlockup: detect hard lockups without NMI)
 	if (gt->perf.exclusive_stream) {
+=======
+	if (perf->exclusive_stream) {
+>>>>>>> BRANCH (d757a2 Linux 5.15.108-rc3)
 		drm_dbg(&stream->perf->i915->drm,
 			"OA unit already in use\n");
 		return -EBUSY;
@@ -4616,13 +4620,20 @@ int i915_perf_add_config_ioctl(struct drm_device *dev, void *data,
 		err = oa_config->id;
 		goto sysfs_err;
 	}
+	id = oa_config->id;
 
+	drm_dbg(&perf->i915->drm,
+		"Added config %s id=%i\n", oa_config->uuid, oa_config->id);
 	mutex_unlock(&perf->metrics_lock);
 
+<<<<<<< HEAD   (399e5d FIXUP: CHROMIUM: hardlockup: detect hard lockups without NMI)
 	drm_dbg(&perf->i915->drm,
 		"Added config %s id=%i\n", oa_config->uuid, oa_config->id);
 
 	return oa_config->id;
+=======
+	return id;
+>>>>>>> BRANCH (d757a2 Linux 5.15.108-rc3)
 
 sysfs_err:
 	mutex_unlock(&perf->metrics_lock);
