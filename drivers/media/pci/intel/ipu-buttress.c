@@ -23,6 +23,7 @@
 #include "ipu-buttress.h"
 #include "ipu-platform-buttress-regs.h"
 #include "ipu-cpd.h"
+#include "ipu6/ipu-platform-regs.h"
 
 #define BOOTLOADER_STATUS_OFFSET       0x15c
 
@@ -54,6 +55,8 @@
 static const u32 ipu_adev_irq_mask[] = {
 	BUTTRESS_ISR_IS_IRQ, BUTTRESS_ISR_PS_IRQ
 };
+
+int count = 0;
 
 int ipu_buttress_ipc_reset(struct ipu_device *isp, struct ipu_buttress_ipc *ipc)
 {
@@ -784,7 +787,7 @@ int ipu_buttress_authenticate(struct ipu_device *isp)
 	struct ipu_psys_pdata *psys_pdata;
 	struct ipu_buttress *b = &isp->buttress;
 	u32 data, mask, done, fail;
-	int rval;
+	int rval, i;
 
 	if (!isp->secure_mode) {
 		dev_dbg(&isp->pdev->dev,
@@ -801,6 +804,7 @@ int ipu_buttress_authenticate(struct ipu_device *isp)
 		goto iunit_power_off;
 	}
 
+	count++;
 	/*
 	 * Write address of FIT table to FW_SOURCE register
 	 * Let's use fw address. I.e. not using FIT table yet
@@ -811,6 +815,30 @@ int ipu_buttress_authenticate(struct ipu_device *isp)
 	data = upper_32_bits(isp->pkg_dir_dma_addr);
 	writel(data, isp->base + BUTTRESS_REG_FW_SOURCE_BASE_HI);
 
+	data = readl(isp->base + IPU_BUTTRESS_REG_FPGA_SUPPORT_1);
+	dev_info(&isp->pdev->dev, "FPGA_SUPPORT_1 current val = 0x%x\n", data);
+	if (count == 1) {
+		dev_info(&isp->pdev->dev, "Writing 0x5BADBAD6 to FPGA_SUPPORT_1 to trigger 0x120 issue\n");
+		data = 0x5BADBAD6;
+		writel(data, isp->base + IPU_BUTTRESS_REG_FPGA_SUPPORT_1);
+		data = readl(isp->base + IPU_BUTTRESS_REG_FPGA_SUPPORT_1);
+		dev_info(&isp->pdev->dev, "After writing FPGA_SUPPORT_1 current val = 0x%x\n", data);
+	} else {
+		dev_info(&isp->pdev->dev, "Writing default val 0x0 to FPGA_SUPPORT_1 in attempt %d\n", count);
+		writel(0x0, isp->base + IPU_BUTTRESS_REG_FPGA_SUPPORT_1);
+		data = readl(isp->base + IPU_BUTTRESS_REG_FPGA_SUPPORT_1);
+		dev_info(&isp->pdev->dev, "After writing FPGA_SUPPORT_1 current val = 0x%x\n", data);
+	}
+
+	dev_info(&isp->pdev->dev, "before sending BOOT_LOAD to CSE print 16 bytes data\n");
+	for (i = 0 ; i < 16; i++)
+		dev_info(&isp->pdev->dev,"pkg_dir[%d] = 0x%x ", i, *((u8 *)isp->pkg_dir + i));
+
+	dev_info(&isp->pdev->dev, "before sending BOOT_LOAD to CSE print FW source base register\n");
+	data = readl(isp->base + BUTTRESS_REG_FW_SOURCE_BASE_LO);
+	dev_info(&isp->pdev->dev, "BUTTRESS_REG_FW_SOURCE_BASE_LO current val = 0x%x\n", data);
+	data = readl(isp->base + BUTTRESS_REG_FW_SOURCE_BASE_HI);
+	dev_info(&isp->pdev->dev, "BUTTRESS_REG_FW_SOURCE_BASE_HI current val = 0x%x\n", data);
 	/*
 	 * Write boot_load into IU2CSEDATA0
 	 * Write sizeof(boot_load) | 0x2 << CLIENT_ID to
@@ -851,6 +879,28 @@ int ipu_buttress_authenticate(struct ipu_device *isp)
 	if (rval) {
 		dev_err(&isp->pdev->dev, "Expect magic number timeout 0x%x\n",
 			data);
+
+		data = readl(isp->base + IPU_BUTTRESS_REG_FPGA_SUPPORT_5);
+		dev_info(&isp->pdev->dev, "In error IPU_BUTTRESS_REG_FPGA_SUPPORT_5 current val = 0x%x\n", data);
+
+		data = readl(isp->base + BUTTRESS_REG_SECURITY_CTL);
+		dev_info(&isp->pdev->dev, "In error BUTTRESS_REG_SECURITY_CTL current val = 0x%x\n", data);
+
+		data = readl(isp->base + IPU6_PSYS_SPC_OFFSET);
+		dev_info(&isp->pdev->dev, "In error IPU6_PSYS_SPC_OFFSET current val = 0x%x\n", data);
+
+		dev_info(&isp->pdev->dev, "in error print FW source base register\n");
+		data = readl(isp->base + BUTTRESS_REG_FW_SOURCE_BASE_LO);
+		dev_info(&isp->pdev->dev, "BUTTRESS_REG_FW_SOURCE_BASE_LO current val = 0x%x\n", data);
+		data = readl(isp->base + BUTTRESS_REG_FW_SOURCE_BASE_HI);
+		dev_info(&isp->pdev->dev, "BUTTRESS_REG_FW_SOURCE_BASE_HI current val = 0x%x\n", data);
+
+		for (i = 0 ; i < 20; i ++) {
+			msleep(50);
+			data = readl(psys_pdata->base + (BOOTLOADER_STATUS_OFFSET + (0x4 * i)));
+			dev_info(&isp->pdev->dev, "In error offset 0x%x current val = 0x%x\n", (0x4 * i), data);
+		}
+
 		goto iunit_power_off;
 	}
 
