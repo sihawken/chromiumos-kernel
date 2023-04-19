@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b14f31_5bb313f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2023-04-19T07:37:59Z",
+      "side": 1,
+      "message": "Have you tried applying\n\"981b04d96856 drm/sched: improve docs around drm_sched_entity\" if it applies cleanly then bring that patch prior to this one, so that you can avoid BACKPORT tag.",
+      "revId": "53bdb9c40df64731742cf6ed70b58b3e41ca1db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90272dfb_ead5bb0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2023-04-19T07:37:59Z",
+      "side": 1,
+      "message": "You need to bring in below patch that have \"Fixes\" for this patch:\n drm/scheduler: Fix lockup in drm_sched_entity_kill()",
+      "revId": "53bdb9c40df64731742cf6ed70b58b3e41ca1db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
