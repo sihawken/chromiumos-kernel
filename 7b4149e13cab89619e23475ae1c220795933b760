@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35c6dfd9_b9b7e404",
+        "filename": "fs/erofs/zdata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1556172
+      },
+      "writtenOn": "2023-04-19T07:00:40Z",
+      "side": 0,
+      "message": "I removed this blank line according to the pre-upload script.",
+      "revId": "7b4149e13cab89619e23475ae1c220795933b760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
