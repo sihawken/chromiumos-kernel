@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6586199a_76abad4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1556172
+      },
+      "writtenOn": "2023-04-19T06:51:04Z",
+      "side": 1,
+      "message": "I cherry-picked this commit from aosp/android13-5.10 but is it okay to use this tag?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "000cd85c12a6ec42bc12124ae190a2c1513d70b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a49f24c_d7b09f72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1556172
+      },
+      "writtenOn": "2023-04-19T06:51:04Z",
+      "side": 1,
+      "message": "Should I mention which repository I cherry-picked from?",
+      "revId": "000cd85c12a6ec42bc12124ae190a2c1513d70b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
