@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b201a6e1_b617f167",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_actuator/cam_actuator_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-04-20T04:23:34Z",
+      "side": 1,
+      "message": "I don\u0027t see where it\u0027s being used.",
+      "range": {
+        "startLine": 423,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 37
+      },
+      "revId": "339a6a7c2d9b44563a2b41402c35cbbe95ec173d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "054083f3_17ca0d68",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_actuator/cam_actuator_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-04-20T04:23:34Z",
+      "side": 1,
+      "message": "Ditto. I don\u0027t see `cmd_buf_local_head` is being used.",
+      "range": {
+        "startLine": 709,
+        "startChar": 1,
+        "endLine": 709,
+        "endChar": 41
+      },
+      "revId": "339a6a7c2d9b44563a2b41402c35cbbe95ec173d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14cb2109_8ba11220",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_eeprom/cam_eeprom_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-04-20T04:23:34Z",
+      "side": 1,
+      "message": "This probably will trigger double-free on line 953.",
+      "range": {
+        "startLine": 950,
+        "startChar": 1,
+        "endLine": 950,
+        "endChar": 39
+      },
+      "revId": "339a6a7c2d9b44563a2b41402c35cbbe95ec173d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fb3f58a_4afcd8ff",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-04-20T04:23:34Z",
+      "side": 1,
+      "message": "`end` label doesn\u0027t put the buffer. I think this needs to `goto rel_pkt_buf`.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 11
+      },
+      "revId": "339a6a7c2d9b44563a2b41402c35cbbe95ec173d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "757dc8ae_3e67c015",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-04-20T04:23:34Z",
+      "side": 1,
+      "message": "I think `end` is not needed here.",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 4
+      },
+      "revId": "339a6a7c2d9b44563a2b41402c35cbbe95ec173d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca397670_1bdc6233",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-04-20T04:23:34Z",
+      "side": 1,
+      "message": "This label handler doesn\u0027t put any of the buffers we get().",
+      "range": {
+        "startLine": 558,
+        "startChar": 0,
+        "endLine": 560,
+        "endChar": 32
+      },
+      "revId": "339a6a7c2d9b44563a2b41402c35cbbe95ec173d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "641a8b5f_01d7c690",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-04-20T04:23:34Z",
+      "side": 1,
+      "message": "This need to put mem_handle buffer, so instead of `return` it probably can `goto rel_buf`.",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 13
+      },
+      "revId": "339a6a7c2d9b44563a2b41402c35cbbe95ec173d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f917ac_fd735e4a",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-04-20T04:23:34Z",
+      "side": 1,
+      "message": "This `return` needs to be removed.",
+      "range": {
+        "startLine": 353,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 18
+      },
+      "revId": "339a6a7c2d9b44563a2b41402c35cbbe95ec173d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab65725c_542d0fc2",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-04-20T04:23:34Z",
+      "side": 1,
+      "message": "Should this `goto rel_buf` instead?",
+      "range": {
+        "startLine": 354,
+        "startChar": 3,
+        "endLine": 354,
+        "endChar": 12
+      },
+      "revId": "339a6a7c2d9b44563a2b41402c35cbbe95ec173d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "299bf3eb_ca43b508",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-04-20T04:23:34Z",
+      "side": 1,
+      "message": "I suspect that we can have only rel_buf label here, which will put the buffer and free local copy.\n\nOR `end` label handler has to put the buffer.",
+      "range": {
+        "startLine": 533,
+        "startChar": 0,
+        "endLine": 534,
+        "endChar": 4
+      },
+      "revId": "339a6a7c2d9b44563a2b41402c35cbbe95ec173d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
