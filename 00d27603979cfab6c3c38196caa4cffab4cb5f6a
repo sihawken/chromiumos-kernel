@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa38c58_c2a13b68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-04-20T13:59:49Z",
+      "side": 1,
+      "message": "Note that even with this series, `ps8640_bridge_get_edid` function is still not working because we failed to power on the panel with the atomic helpers.\n\nThe first 5 patches of this series is mainly for cleaning up the branch, but this function won\u0027t be used in Oak 5.15 (or other platforms using ps8640) unless we figure out how to fix this function.",
+      "revId": "00d27603979cfab6c3c38196caa4cffab4cb5f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
