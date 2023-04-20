@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57015709_9e35f184",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1556172
+      },
+      "writtenOn": "2023-04-20T06:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6586199a_76abad4c",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "000cd85c12a6ec42bc12124ae190a2c1513d70b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a49f24c_d7b09f72",
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "I think you should use \"FROMGIT\". See https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#upstream_backport_fromlist_and-you .",
       "parentUuid": "5a49f24c_d7b09f72",
+      "revId": "000cd85c12a6ec42bc12124ae190a2c1513d70b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9878e32_2f7c49e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1556172
+      },
+      "writtenOn": "2023-04-20T06:53:32Z",
+      "side": 1,
+      "message": "Thanks! I changed to FROMGIT and add repo information.",
+      "parentUuid": "735131cd_84d9a307",
       "revId": "000cd85c12a6ec42bc12124ae190a2c1513d70b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
