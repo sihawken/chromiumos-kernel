@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e920215_05ded5a0",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_actuator/cam_actuator_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1574073
+      },
+      "writtenOn": "2023-04-20T05:37:53Z",
+      "side": 1,
+      "message": "Removed unused cmd_buf_local_head in new patchset 12",
+      "parentUuid": "b201a6e1_b617f167",
+      "range": {
+        "startLine": 423,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 37
+      },
+      "revId": "339a6a7c2d9b44563a2b41402c35cbbe95ec173d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "054083f3_17ca0d68",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-20T04:23:34Z",
       "side": 1,
       "message": "Ditto. I don\u0027t see `cmd_buf_local_head` is being used.",
+      "range": {
+        "startLine": 709,
+        "startChar": 1,
+        "endLine": 709,
+        "endChar": 41
+      },
+      "revId": "339a6a7c2d9b44563a2b41402c35cbbe95ec173d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b259e66_a905b5ce",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_actuator/cam_actuator_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1574073
+      },
+      "writtenOn": "2023-04-20T05:37:53Z",
+      "side": 1,
+      "message": "Removed unused cmd_buf_local_head in new patchset 12",
+      "parentUuid": "054083f3_17ca0d68",
       "range": {
         "startLine": 709,
         "startChar": 1,
@@ -93,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8447428_33ecc012",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1574073
+      },
+      "writtenOn": "2023-04-20T05:37:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fb3f58a_4afcd8ff",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 11
+      },
+      "revId": "339a6a7c2d9b44563a2b41402c35cbbe95ec173d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "757dc8ae_3e67c015",
@@ -106,6 +178,30 @@
       "writtenOn": "2023-04-20T04:23:34Z",
       "side": 1,
       "message": "I think `end` is not needed here.",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 4
+      },
+      "revId": "339a6a7c2d9b44563a2b41402c35cbbe95ec173d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "075995cd_ab89f74c",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1574073
+      },
+      "writtenOn": "2023-04-20T05:37:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "757dc8ae_3e67c015",
       "range": {
         "startLine": 271,
         "startChar": 0,
@@ -139,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1420233a_0ff50a56",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1574073
+      },
+      "writtenOn": "2023-04-20T05:37:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca397670_1bdc6233",
+      "range": {
+        "startLine": 558,
+        "startChar": 0,
+        "endLine": 560,
+        "endChar": 32
+      },
+      "revId": "339a6a7c2d9b44563a2b41402c35cbbe95ec173d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "641a8b5f_01d7c690",
@@ -152,6 +272,30 @@
       "writtenOn": "2023-04-20T04:23:34Z",
       "side": 1,
       "message": "This need to put mem_handle buffer, so instead of `return` it probably can `goto rel_buf`.",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 13
+      },
+      "revId": "339a6a7c2d9b44563a2b41402c35cbbe95ec173d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e406f44d_894b8ff6",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1574073
+      },
+      "writtenOn": "2023-04-20T05:37:53Z",
+      "side": 1,
+      "message": "Instead of return changed to goto rel_buf in new patchset 12",
+      "parentUuid": "641a8b5f_01d7c690",
       "range": {
         "startLine": 347,
         "startChar": 0,
@@ -185,6 +329,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c797afe_1639564a",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1574073
+      },
+      "writtenOn": "2023-04-20T05:37:53Z",
+      "side": 1,
+      "message": "Done in new pacthse 12",
+      "parentUuid": "e1f917ac_fd735e4a",
+      "range": {
+        "startLine": 353,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 18
+      },
+      "revId": "339a6a7c2d9b44563a2b41402c35cbbe95ec173d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab65725c_542d0fc2",
@@ -208,6 +376,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c752a3_5b758777",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1574073
+      },
+      "writtenOn": "2023-04-20T05:37:53Z",
+      "side": 1,
+      "message": "Done in new pacthse 12",
+      "parentUuid": "ab65725c_542d0fc2",
+      "range": {
+        "startLine": 354,
+        "startChar": 3,
+        "endLine": 354,
+        "endChar": 12
+      },
+      "revId": "339a6a7c2d9b44563a2b41402c35cbbe95ec173d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "299bf3eb_ca43b508",
@@ -221,6 +413,30 @@
       "writtenOn": "2023-04-20T04:23:34Z",
       "side": 1,
       "message": "I suspect that we can have only rel_buf label here, which will put the buffer and free local copy.\n\nOR `end` label handler has to put the buffer.",
+      "range": {
+        "startLine": 533,
+        "startChar": 0,
+        "endLine": 534,
+        "endChar": 4
+      },
+      "revId": "339a6a7c2d9b44563a2b41402c35cbbe95ec173d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58befef7_8589bf2b",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1574073
+      },
+      "writtenOn": "2023-04-20T05:37:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "299bf3eb_ca43b508",
       "range": {
         "startLine": 533,
         "startChar": 0,
