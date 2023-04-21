@@ -310,6 +310,8 @@ void mgmt_pending_free(struct mgmt_pending_cmd *cmd)
 
 void mgmt_pending_remove(struct mgmt_pending_cmd *cmd)
 {
+	if (!cmd)
+		return;
 	list_del(&cmd->list);
 	mgmt_pending_free(cmd);
 }
