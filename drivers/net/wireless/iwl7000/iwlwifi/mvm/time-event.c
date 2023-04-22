@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
 /*
- * Copyright (C) 2012-2014, 2018-2022 Intel Corporation
+ * Copyright (C) 2012-2014, 2018-2023 Intel Corporation
  * Copyright (C) 2013-2015 Intel Mobile Communications GmbH
  * Copyright (C) 2017 Intel Deutschland GmbH
  */
@@ -103,7 +103,7 @@ void iwl_mvm_roc_done_wk(struct work_struct *wk)
 		/* In newer version of this command an aux station is added only
 		 * in cases of dedicated tx queue and need to be removed in end
 		 * of use */
-		if (iwl_fw_lookup_cmd_ver(mvm->fw, ADD_STA, 0) >= 12)
+		if (iwl_mvm_has_new_station_api(mvm->fw))
 			iwl_mvm_rm_aux_sta(mvm);
 	}
 
@@ -223,7 +223,7 @@ iwl_mvm_te_handle_notify_csa(struct iwl_mvm *mvm,
 		}
 		iwl_mvm_csa_client_absent(mvm, te_data->vif);
 		cancel_delayed_work(&mvmvif->csa_work);
-		ieee80211_chswitch_done(te_data->vif, true);
+		ieee80211_chswitch_done(te_data->vif, true, 0);
 		break;
 	default:
 		/* should never happen */
@@ -824,10 +824,6 @@ void iwl_mvm_stop_session_protection(struct iwl_mvm *mvm,
 	iwl_mvm_remove_time_event(mvm, mvmvif, te_data);
 }
 
-#ifdef CPTCFG_IWLWIFI_DEBUG_SESSION_PROT_FAIL
-static int session_prot_fail_dump_num = 3;
-#endif
-
 void iwl_mvm_rx_session_protect_notif(struct iwl_mvm *mvm,
 				      struct iwl_rx_cmd_buffer *rxb)
 {
@@ -876,23 +872,6 @@ void iwl_mvm_rx_session_protect_notif(struct iwl_mvm *mvm,
 			spin_lock_bh(&mvm->time_event_lock);
 			iwl_mvm_te_clear_data(mvm, te_data);
 			spin_unlock_bh(&mvm->time_event_lock);
-#ifdef CPTCFG_IWLWIFI_DEBUG_SESSION_PROT_FAIL
-			/*
-			 * We failed to complete the association, increase the
-			 * debug level so that we'll get more information when
-			 * the userspace will retry to associate.
-			 */
-			iwl_debug_session_prot(true);
-			if (session_prot_fail_dump_num) {
-				session_prot_fail_dump_num--;
-				IWL_ERR(mvm,
-					"Restarting the firmware to collect logs, %d more dumps\n",
-					session_prot_fail_dump_num);
-				iwl_dbg_tlv_time_point(&mvm->fwrt,
-						       IWL_FW_INI_TIME_POINT_USER_TRIGGER,
-						       NULL);
-			}
-#endif
 		}
 
 		goto out_unlock;
