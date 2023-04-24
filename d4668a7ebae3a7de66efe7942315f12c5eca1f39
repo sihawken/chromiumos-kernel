@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "893e5d5f_70c2b9f6",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_eeprom/cam_eeprom_core.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-04-24T06:00:03Z",
+      "side": 1,
+      "message": "Ditto. \n\nPassing `pointer + random offset` to `cam_common_mem_free()` is not going to work.",
+      "range": {
+        "startLine": 708,
+        "startChar": 0,
+        "endLine": 717,
+        "endChar": 36
+      },
+      "revId": "d4668a7ebae3a7de66efe7942315f12c5eca1f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3ff5e08_af46e19c",
         "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c",
         "patchSetId": 13
