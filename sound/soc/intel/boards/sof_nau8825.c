@@ -337,10 +337,17 @@ static struct snd_soc_dai_link_component rt1019p_component[] = {
 	}
 };
 
+<<<<<<< HEAD   (8dad5a Reland "UPSTREAM: drm/i915/dsi: fix MIPI_BKLT_EN_1 native GP)
 static struct snd_soc_dai_link_component dummy_component[] = {
 	{
 		.name = "snd-soc-dummy",
 		.dai_name = "snd-soc-dummy-dai",
+=======
+static struct snd_soc_dai_link_component nau8318_components[] = {
+	{
+		.name = "NVTN2012:00",
+		.dai_name = "nau8315-hifi",
+>>>>>>> CHANGE (e71f23 UPSTREAM: ASoC: intel: sof: use asoc_dummy_dlc)
 	}
 };
 
@@ -514,8 +521,8 @@ static struct snd_soc_dai_link *sof_card_dai_links_create(struct device *dev,
 		links[id].name = devm_kasprintf(dev, GFP_KERNEL, "SSP%d-BT", port);
 		if (!links[id].name)
 			goto devm_err;
-		links[id].codecs = dummy_component;
-		links[id].num_codecs = ARRAY_SIZE(dummy_component);
+		links[id].codecs = &asoc_dummy_dlc;
+		links[id].num_codecs = 1;
 		links[id].platforms = platform_component;
 		links[id].num_platforms = ARRAY_SIZE(platform_component);
 		links[id].dpcm_playback = 1;
