@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b95207c4_8fea08a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-04-25T08:14:35Z",
+      "side": 1,
+      "message": "Hmm I can\u0027t find the documentation for these entries... was thinking about asking MTK to do the same for MT8188",
+      "revId": "c356aeb65c1545e61e7f635799b3744ded9689c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
