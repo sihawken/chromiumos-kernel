@@ -34,6 +34,24 @@
       "parentUuid": "35c6dfd9_b9b7e404",
       "revId": "7b4149e13cab89619e23475ae1c220795933b760",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "047f0343_99f9c5e6",
+        "filename": "fs/erofs/zdata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1556172
+      },
+      "writtenOn": "2023-04-25T07:36:36Z",
+      "side": 0,
+      "message": "Thanks, and I fixed it since I think it\u0027s a trivial change. But this change removed your +2. I\u0027m sorry but please take a look again.",
+      "parentUuid": "1e38161e_23cccae6",
+      "revId": "7b4149e13cab89619e23475ae1c220795933b760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
