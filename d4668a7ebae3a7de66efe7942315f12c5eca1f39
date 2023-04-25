@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdfdceaa_913b060c",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_eeprom/cam_eeprom_core.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1574073
+      },
+      "writtenOn": "2023-04-25T10:09:52Z",
+      "side": 1,
+      "message": "As pointer + random offset is passed to cam_common_mem_free() which is not going to work. So, Pointer is assigned to cmd_buf_local_head and using that pointer the memory allocated gets freed.",
+      "parentUuid": "893e5d5f_70c2b9f6",
+      "range": {
+        "startLine": 708,
+        "startChar": 0,
+        "endLine": 717,
+        "endChar": 36
+      },
+      "revId": "d4668a7ebae3a7de66efe7942315f12c5eca1f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3ff5e08_af46e19c",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-24T05:44:43Z",
       "side": 1,
       "message": "This is not going to work.\nYou allocate `cmd_buf_local` but what is being passed `cam_common_mem_free()` is `cmd_buf_local + OFFSET`. The pointer is moved forward in several cmd_type handlers. E.g. `CAMERA_SENSOR_CMD_TYPE_I2C_INFO`, `CAMERA_SENSOR_CMD_TYPE_I2C_CONT_WR` and so on.\n\n\nI really would like to ask you to:\n\na) compile test patches before upload (there was a number of build breakages, so patches are, clearly, tested)\n\nb) do basic camera functionality tests before upload (there is a number of ways these patches can crash the kernel, so patches are, clearly, not tested)",
+      "range": {
+        "startLine": 524,
+        "startChar": 0,
+        "endLine": 533,
+        "endChar": 36
+      },
+      "revId": "d4668a7ebae3a7de66efe7942315f12c5eca1f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2acd69c2_649629e1",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1574073
+      },
+      "writtenOn": "2023-04-25T10:09:52Z",
+      "side": 1,
+      "message": "As cmd_buf_local + random offset is passed to cam_common_mem_free() which is not going to work. So, Pointer is assigned to cmd_buf_local_head and using that pointer the memory allocated gets freed.",
+      "parentUuid": "d3ff5e08_af46e19c",
       "range": {
         "startLine": 524,
         "startChar": 0,
