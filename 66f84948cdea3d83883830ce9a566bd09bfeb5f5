@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b634e2e_93c21e29",
+        "filename": "drivers/gpu/drm/evdi/evdi_connector.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2023-04-26T16:37:23Z",
+      "side": 1,
+      "message": "shouldnt you use htotal/vtotal here?",
+      "revId": "66f84948cdea3d83883830ce9a566bd09bfeb5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
