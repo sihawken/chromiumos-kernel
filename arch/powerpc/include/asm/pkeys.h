@@ -177,5 +177,12 @@ static inline bool arch_check_pkey_alloc_flags(unsigned long flags)
 	return true;
 }
 
+static inline int arch_check_pkey_for_write(struct mm_struct *mm,
+	unsigned long start, unsigned long end)
+{
+	/* ENFORCE_API is not supported, return 0 means allow */
+	return 0;
+}
+
 extern void pkey_mm_init(struct mm_struct *mm);
 #endif /*_ASM_POWERPC_KEYS_H */

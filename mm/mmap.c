@@ -2833,6 +2833,11 @@ int __do_munmap(struct mm_struct *mm, unsigned long start, size_t len,
 	if (len == 0)
 		return -EINVAL;
 
+	//TODO: we might want to block only syscall, but not directly
+	//from other kernel function
+	if (arch_check_pkey_for_write(mm, start, end) < 0)
+		return -EACCES;
+
 	/*
 	 * arch_unmap() might do unmaps itself.  It must be called
 	 * and finish any rbtree manipulation before this code
