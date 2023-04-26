@@ -2824,6 +2824,7 @@ int __do_munmap(struct mm_struct *mm, unsigned long start, size_t len,
 {
 	unsigned long end;
 	struct vm_area_struct *vma, *prev, *last;
+	bool debug = start >> 24 == 5;
 
 	if ((offset_in_page(start)) || start > TASK_SIZE || len > TASK_SIZE-start)
 		return -EINVAL;
@@ -2832,6 +2833,21 @@ int __do_munmap(struct mm_struct *mm, unsigned long start, size_t len,
 	end = start + len;
 	if (len == 0)
 		return -EINVAL;
+
+	if (debug) {
+		printk(KERN_DEBUG "__do_munmap: munmap start=%lx end=%lx,  pid=%d\n",
+			start, end, task_pid_nr(current));
+	}
+
+	//TODO: we might want to block only syscall, but not directly
+	//from other kernel function
+	if (arch_check_pkey_for_write(mm, start, end) < 0) {
+		if (debug) {
+			printk(KERN_DEBUG "__do_munmap: munmap is denied start=%lx end=%lx pid=%d\n",
+				start, end, task_pid_nr(current));
+		}
+		return -EACCES;
+	}
 
 	/*
 	 * arch_unmap() might do unmaps itself.  It must be called

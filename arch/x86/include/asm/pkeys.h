@@ -169,4 +169,47 @@ static inline bool arch_check_pkey_alloc_flags(unsigned long flags)
 	}
 	return true;
 }
+
+static inline int __arch_check_vma_pkey_for_write(struct vm_area_struct *vma)
+{
+	int pkey = vma_pkey(vma);
+
+	if (mm_pkey_enforce_api(vma->vm_mm, pkey)) {
+		if (!__pkru_allows_write(read_pkru(), pkey))
+			return -EACCES;
+
+		return 0;
+	}
+	return 0;
+}
+
+static inline int arch_check_pkey_for_write(struct mm_struct *mm,
+	unsigned long start, unsigned long end)
+{
+	int error;
+	struct vm_area_struct *vma;
+
+	if (!arch_pkeys_enabled())
+		return 0;
+
+	while (true) {
+		vma = find_vma_intersection(mm, start, end);
+		if (!vma)
+			break;
+
+		error = __arch_check_vma_pkey_for_write(vma);
+		if (error) {
+			return error;
+		}
+
+		if (vma->vm_end >= end) {
+			break;
+		}
+
+		start = vma->vm_end;
+	}
+
+	return 0;
+}
+
 #endif /*_ASM_X86_PKEYS_H */
