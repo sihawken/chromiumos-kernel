@@ -2325,7 +2325,10 @@ mwifiex_cfg80211_connect(struct wiphy *wiphy, struct net_device *dev,
 		return -EINVAL;
 	}
 
-	if (priv->wdev.current_bss) {
+	// The idea here is to allow the connection attempt to proceed if we're
+	// trying to connect to a new BSSID. I have no idea if this statement is
+	// correctly checking that condition.
+	if (priv->wdev.current_bss && priv->cfg_bssid == sme->bssid) {
 		mwifiex_dbg(adapter, ERROR,
 			    "%s: already connected\n", dev->name);
 		return -EALREADY;
