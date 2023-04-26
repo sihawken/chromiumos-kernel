@@ -16,6 +16,24 @@
       "message": "I\u0027m surprised to see that you\u0027re still working on the patchset if though it\u0027s FROMGIT?",
       "revId": "81c3c93fea6901f22cd35a50dcaec2b91cfd8c92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2001a6b0_481b5847",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314790
+      },
+      "writtenOn": "2023-04-26T16:23:33Z",
+      "side": 1,
+      "message": "yes we are verifying with private patches to avoid regressions",
+      "parentUuid": "112702d9_40583bf6",
+      "revId": "81c3c93fea6901f22cd35a50dcaec2b91cfd8c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
