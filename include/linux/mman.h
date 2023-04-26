@@ -160,4 +160,10 @@ calc_vm_flag_bits(unsigned long flags)
 }
 
 unsigned long vm_commit_limit(void);
+
+/*
+ * Flags for pkey_alloc
+ */
+#define PKEY_ENFORCE_API (1<<0)
+
 #endif /* _LINUX_MMAN_H */
