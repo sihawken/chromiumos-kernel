@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e17a68ae_3c8cca22",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_actuator/cam_actuator_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-04-26T03:53:21Z",
+      "side": 1,
+      "message": "`cmd_buf_local` needs to be NULL-ed here. Otherwise we can do double free in case if after `cam_common_mem_free(cmd_buf_local)` on the next iteration we hit `goto rel_cmd_buf` before `cmd_buf_local \u003d cam_common_mem_kdup()`.",
+      "range": {
+        "startLine": 598,
+        "startChar": 0,
+        "endLine": 598,
+        "endChar": 38
+      },
+      "revId": "fa23523d86bc09609ad6797f3306e5fc3af69366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b59449_f797d497",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_actuator/cam_actuator_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-04-26T03:53:21Z",
+      "side": 1,
+      "message": "What happens to `config.packet_handler` buffer?",
+      "range": {
+        "startLine": 709,
+        "startChar": 0,
+        "endLine": 712,
+        "endChar": 39
+      },
+      "revId": "fa23523d86bc09609ad6797f3306e5fc3af69366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa0d541e_d4c4a3f6",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_csiphy/cam_csiphy_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-04-26T03:53:21Z",
+      "side": 1,
+      "message": "What happens to `cfg_dev-\u003epacket_handle` buffer?",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 11
+      },
+      "revId": "fa23523d86bc09609ad6797f3306e5fc3af69366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a30b090b_e0e6e913",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_csiphy/cam_csiphy_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-04-26T03:53:21Z",
+      "side": 1,
+      "message": "What happens to `cmd_desc-\u003emem_handle` buffer?",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 36
+      },
+      "revId": "fa23523d86bc09609ad6797f3306e5fc3af69366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce9a6427_6f96fe19",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_eeprom/cam_eeprom_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-04-26T03:53:21Z",
+      "side": 1,
+      "message": "We don\u0027t free `csl_packet_lockal` here?",
+      "range": {
+        "startLine": 938,
+        "startChar": 0,
+        "endLine": 941,
+        "endChar": 11
+      },
+      "revId": "fa23523d86bc09609ad6797f3306e5fc3af69366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b35c770_4424da02",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-04-26T03:53:21Z",
+      "side": 1,
+      "message": "What happens to `config.packet_handle` buffer here?",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 11
+      },
+      "revId": "fa23523d86bc09609ad6797f3306e5fc3af69366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "649b194c_af9d4ba3",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-04-26T03:53:21Z",
+      "side": 1,
+      "message": "This label doesn\u0027t put `cmd_desc[i].mem_handle` buffer. Should be `goto rel_cmd_buf`.",
+      "range": {
+        "startLine": 519,
+        "startChar": 0,
+        "endLine": 531,
+        "endChar": 3
+      },
+      "revId": "fa23523d86bc09609ad6797f3306e5fc3af69366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca402b05_ce6140bd",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-04-26T03:53:21Z",
+      "side": 1,
+      "message": "This has to put `cmd_desc[i].mem_handle` buffer, so `goto rel_buf`.",
+      "range": {
+        "startLine": 336,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 3
+      },
+      "revId": "fa23523d86bc09609ad6797f3306e5fc3af69366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
