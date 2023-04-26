@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f16095c_2b3b3b54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2023-04-26T08:40:23Z",
+      "side": 1,
+      "message": "To enable this watchdog on Brya, we can do it in two steps:\n1) To add new config:\nhttps://chromium-review.googlesource.com/c/chromiumos/overlays/chromiumos-overlay/+/4479409\n\n2) Use this config in Brya (I have assumed ADL only)\nhttps://chromium-review.googlesource.com/c/chromiumos/overlays/board-overlays/+/4479449\n\nand then we can get rid of change made to common.config",
+      "revId": "b09a0a905905feb6805835157e62a5c4f5e0e700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
