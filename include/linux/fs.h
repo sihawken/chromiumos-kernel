@@ -45,6 +45,9 @@
 #include <uapi/linux/fs.h>
 #include <linux/android_vendor.h>
 
+#define keiichiw(fmt, ...)						\
+  pr_err("(keiichiw)%s:%s(%d): " fmt, __FILE__, __func__, __LINE__, ##__VA_ARGS__)
+
 struct backing_dev_info;
 struct bdi_writeback;
 struct bio;

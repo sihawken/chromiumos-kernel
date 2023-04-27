@@ -18,6 +18,9 @@
 #include <linux/uio.h>
 #include "fuse_i.h"
 
+#define CREATE_TRACE_POINTS
+#include <trace/events/virtio_fs.h>
+
 /* List of virtio-fs device instances and a lock for the list. Also provides
  * mutual exclusion in device removal and mounting path
  */
@@ -1137,6 +1140,7 @@ static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
 	int ret;
 	bool notify;
 	struct fuse_pqueue *fpq;
+	struct virtio_fs *fs;
 
 	/* Does the sglist fit on the stack? */
 	total_sgs = sg_count_fuse_req(req);
@@ -1185,6 +1189,14 @@ static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
 	}
 
 	vq = fsvq->vq;
+	fs = vq->vdev->priv;
+	keiichiw("tag=%s,vq_name=%s,opcode=%u,unique=%#llx,nodeid=%#llx,len=%u\n",
+		 fs->tag,
+		 fsvq->name,
+		 req->in.h.opcode, req->in.h.unique,
+		 req->in.h.nodeid, req->in.h.len);
+	trace_virtio_fs_enqueue_req(fs->tag, fsvq->name, req);
+
 	ret = virtqueue_add_sgs(vq, sgs, out_sgs, in_sgs, req, GFP_ATOMIC);
 	if (ret < 0) {
 		spin_unlock(&fsvq->lock);
