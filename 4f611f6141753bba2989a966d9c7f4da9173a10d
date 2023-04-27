@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b837f7ba_5a73d644",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2023-04-27T00:32:23Z",
+      "side": 1,
+      "message": "Add Tag: [CfM-R103]",
+      "revId": "4f611f6141753bba2989a966d9c7f4da9173a10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f69a2afb_9ba51feb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2023-04-27T00:32:23Z",
+      "side": 1,
+      "message": "Lets get this into our current releases branches CfM-R103* and CfM-R108 to alleviate the issue and re-engage Mimo regarding a proper fix at head as we will continue to have this issue otherwise.",
+      "revId": "4f611f6141753bba2989a966d9c7f4da9173a10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
