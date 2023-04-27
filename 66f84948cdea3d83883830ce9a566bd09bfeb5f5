@@ -16,6 +16,24 @@
       "message": "shouldnt you use htotal/vtotal here?",
       "revId": "66f84948cdea3d83883830ce9a566bd09bfeb5f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b50dd3f_bd74ca2c",
+        "filename": "drivers/gpu/drm/evdi/evdi_connector.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2023-04-27T06:08:34Z",
+      "side": 1,
+      "message": "area_limit is number of let\u0027s say display content size, according to docs https://elixir.bootlin.com/linux/latest/source/include/drm/drm_modes.h#L233 this is Active Region. Which is smaller then htotal*vtotal",
+      "parentUuid": "4b634e2e_93c21e29",
+      "revId": "66f84948cdea3d83883830ce9a566bd09bfeb5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
