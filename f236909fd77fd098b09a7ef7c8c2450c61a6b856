@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90db27e7_4b0b8347",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2023-04-28T13:05:07Z",
+      "side": 1,
+      "message": "Hi Dominik, please give +2 again. \nSomehow there was one missing change in evdi_drm.h and evdi_fb.c started to fail to build. Now this should be ok.",
+      "revId": "f236909fd77fd098b09a7ef7c8c2450c61a6b856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
