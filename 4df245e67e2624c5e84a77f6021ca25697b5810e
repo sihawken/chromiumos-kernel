@@ -69,6 +69,23 @@
       "parentUuid": "d7fabd43_62be1ddc",
       "revId": "4df245e67e2624c5e84a77f6021ca25697b5810e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6660112c_779c1c36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2023-04-28T21:11:46Z",
+      "side": 1,
+      "message": "Can you take a look at the Reattach command in wpa_supplicant and see if this breaks that? We use this to request a re-connection to the same BSS.",
+      "revId": "4df245e67e2624c5e84a77f6021ca25697b5810e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
