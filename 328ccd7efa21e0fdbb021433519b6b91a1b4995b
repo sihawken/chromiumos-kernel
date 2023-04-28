@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bd6a3b8_8a01e352",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_core.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-04-28T10:58:32Z",
+      "side": 1,
+      "message": "This label doesn\u0027t put `cmd_desc[i].mem_handle` buffer. Should be `goto rel_cmd_buf`.",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 20
+      },
+      "revId": "328ccd7efa21e0fdbb021433519b6b91a1b4995b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
