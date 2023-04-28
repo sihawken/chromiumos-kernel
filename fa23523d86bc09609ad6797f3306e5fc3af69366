@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "566fd681_e255744a",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_actuator/cam_actuator_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1574073
+      },
+      "writtenOn": "2023-04-28T10:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17a68ae_3c8cca22",
+      "range": {
+        "startLine": 598,
+        "startChar": 0,
+        "endLine": 598,
+        "endChar": 38
+      },
+      "revId": "fa23523d86bc09609ad6797f3306e5fc3af69366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57b59449_f797d497",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-26T03:53:21Z",
       "side": 1,
       "message": "What happens to `config.packet_handler` buffer?",
+      "range": {
+        "startLine": 709,
+        "startChar": 0,
+        "endLine": 712,
+        "endChar": 39
+      },
+      "revId": "fa23523d86bc09609ad6797f3306e5fc3af69366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1043a483_91cb1b35",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_actuator/cam_actuator_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1574073
+      },
+      "writtenOn": "2023-04-28T10:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57b59449_f797d497",
       "range": {
         "startLine": 709,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aa74f99_183e44d1",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_csiphy/cam_csiphy_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1574073
+      },
+      "writtenOn": "2023-04-28T10:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa0d541e_d4c4a3f6",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 11
+      },
+      "revId": "fa23523d86bc09609ad6797f3306e5fc3af69366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a30b090b_e0e6e913",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-04-26T03:53:21Z",
       "side": 1,
       "message": "What happens to `cmd_desc-\u003emem_handle` buffer?",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 36
+      },
+      "revId": "fa23523d86bc09609ad6797f3306e5fc3af69366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec55793_b858e324",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_csiphy/cam_csiphy_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1574073
+      },
+      "writtenOn": "2023-04-28T10:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a30b090b_e0e6e913",
       "range": {
         "startLine": 285,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41645c04_d549e378",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_eeprom/cam_eeprom_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1574073
+      },
+      "writtenOn": "2023-04-28T10:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce9a6427_6f96fe19",
+      "range": {
+        "startLine": 938,
+        "startChar": 0,
+        "endLine": 941,
+        "endChar": 11
+      },
+      "revId": "fa23523d86bc09609ad6797f3306e5fc3af69366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b35c770_4424da02",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-04-26T03:53:21Z",
       "side": 1,
       "message": "What happens to `config.packet_handle` buffer here?",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 11
+      },
+      "revId": "fa23523d86bc09609ad6797f3306e5fc3af69366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "846c03bb_b05c35bf",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1574073
+      },
+      "writtenOn": "2023-04-28T10:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b35c770_4424da02",
       "range": {
         "startLine": 272,
         "startChar": 0,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a41f196a_96e604af",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1574073
+      },
+      "writtenOn": "2023-04-28T10:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "649b194c_af9d4ba3",
+      "range": {
+        "startLine": 519,
+        "startChar": 0,
+        "endLine": 531,
+        "endChar": 3
+      },
+      "revId": "fa23523d86bc09609ad6797f3306e5fc3af69366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca402b05_ce6140bd",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-04-26T03:53:21Z",
       "side": 1,
       "message": "This has to put `cmd_desc[i].mem_handle` buffer, so `goto rel_buf`.",
+      "range": {
+        "startLine": 336,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 3
+      },
+      "revId": "fa23523d86bc09609ad6797f3306e5fc3af69366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b819b921_fe9ca9c6",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1574073
+      },
+      "writtenOn": "2023-04-28T10:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca402b05_ce6140bd",
       "range": {
         "startLine": 336,
         "startChar": 0,
