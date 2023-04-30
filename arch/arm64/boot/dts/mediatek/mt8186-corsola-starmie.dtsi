@@ -154,7 +154,19 @@
 };
 
 &i2c4 {
-	status = "disabled";
+       status = "okay";
+
+       ap_sar_sensor: proximity@28 {
+               compatible = "semtech,sx9324";
+               reg = <0x28>;
+               #io-channel-cells = <1>;
+               pinctrl-names = "default";
+               pinctrl-0 = <&sar_sensor_pins>;
+               interrupt-parent = <&pio>;
+               interrupts = <5 IRQ_TYPE_LEVEL_LOW>;
+               vdd-supply = <&mt6366_vio18_reg>;
+               svdd-supply = <&mt6366_vio18_reg>;
+       };
 };
 
 &i2c5 {
@@ -442,6 +454,15 @@
 			output-high;
 		};
 	};
+
+       sar_sensor_pins: sar-sensor-pins {
+               pin-irq {
+                       pinmux = <PINMUX_GPIO5__FUNC_GPIO5>;
+                       input-enable;
+                       bias-pull-up;
+               };
+       };
+
 	wifi_pins_pwrseq: wifipwrseq {
 		pins-wifi-enable {
 			pinmux = <PINMUX_GPIO51__FUNC_GPIO51>;
