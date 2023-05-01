@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc6d1d09_e8e20c99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-05-01T06:04:59Z",
+      "side": 1,
+      "message": "Verified reproducer on homestart DUT",
+      "revId": "72518f545ccd6ec752cfbc0ee61d0292a7b90d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
