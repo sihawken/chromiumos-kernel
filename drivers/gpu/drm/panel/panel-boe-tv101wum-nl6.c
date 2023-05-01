@@ -36,6 +36,7 @@ struct panel_desc {
 	const struct panel_init_cmd *init_cmds;
 	unsigned int lanes;
 	bool discharge_on_disable;
+	int enable_gpio_init_value;
 };
 
 struct boe_panel {
@@ -2081,6 +2082,7 @@ static const struct panel_desc starry_himax83102_j02_desc = {
 	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE |
 		      MIPI_DSI_MODE_LPM,
 	.init_cmds = starry_himax83102_j02_init_cmd,
+	.enable_gpio_init_value = 1,
 };
 
 static const struct drm_display_mode starry_ili9882t_default_mode = {
@@ -2108,6 +2110,7 @@ static const struct panel_desc starry_ili9882t_desc = {
 	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE |
 		      MIPI_DSI_MODE_LPM,
 	.init_cmds = starry_ili9882t_init_cmd,
+	.enable_gpio_init_value = 1,
 };
 
 static int boe_panel_get_modes(struct drm_panel *panel,
@@ -2184,7 +2187,7 @@ static int boe_panel_add(struct boe_panel *boe)
 		return PTR_ERR(boe->enable_gpio);
 	}
 
-	gpiod_set_value(boe->enable_gpio, 0);
+	gpiod_set_value(boe->enable_gpio, boe->desc->enable_gpio_init_value);
 
 	drm_panel_init(&boe->base, dev, &boe_panel_funcs,
 		       DRM_MODE_CONNECTOR_DSI);
