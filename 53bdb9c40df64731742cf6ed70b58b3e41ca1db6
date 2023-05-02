@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3055a968_e5a144c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1541924
+      },
+      "writtenOn": "2023-05-02T08:08:39Z",
+      "side": 1,
+      "message": "Hi Shirish\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4418810/1 \nis backport patch which you referred.\n\nand Even I backup 981b04d96856, it\u0027s also have a trivial conflicts which need to backport",
+      "parentUuid": "49b14f31_5bb313f1",
+      "revId": "53bdb9c40df64731742cf6ed70b58b3e41ca1db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "90272dfb_ead5bb0a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
