@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0da9a10_2fc53042",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-05-02T20:49:29Z",
+      "side": 1,
+      "message": "You\u0027ve already had an attempt to send this upstream, why is this not FROMLIST with all the associated metadata so someone can follow the developments.",
+      "revId": "28f0ddd73470232d3af32ba0d8895608badbe8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "022f4962_0fe14cfe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-05-02T20:49:29Z",
+      "side": 1,
+      "message": "BUG\u003d\nTEST\u003d\nUPSTREAM-TASK\u003d",
+      "revId": "28f0ddd73470232d3af32ba0d8895608badbe8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
