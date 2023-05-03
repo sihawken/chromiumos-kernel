@@ -16,6 +16,24 @@
       "message": "This is flagged \"Merge Conflict\" by gerrit.",
       "revId": "d61ade3d764ff427450dfb221fc165153afbc79e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d686c53c_6cd2fb19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2023-05-03T14:15:24Z",
+      "side": 1,
+      "message": "gerrit isn\u0027t too clever about realizing things don\u0027t conflict if applied after their dependencies",
+      "parentUuid": "5c32e725_43af2bcd",
+      "revId": "d61ade3d764ff427450dfb221fc165153afbc79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
