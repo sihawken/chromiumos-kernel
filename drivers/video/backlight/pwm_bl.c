@@ -66,6 +66,7 @@ static void pwm_backlight_power_on(struct pwm_bl_data *pb)
 
 static void pwm_backlight_power_off(struct pwm_bl_data *pb)
 {
+#if 0
 	struct pwm_state state;
 
 	pwm_get_state(pb->pwm, &state);
@@ -84,6 +85,8 @@ static void pwm_backlight_power_off(struct pwm_bl_data *pb)
 
 	regulator_disable(pb->power_supply);
 	pb->enabled = false;
+#endif
+	return;
 }
 
 static int compute_duty_cycle(struct pwm_bl_data *pb, int brightness)

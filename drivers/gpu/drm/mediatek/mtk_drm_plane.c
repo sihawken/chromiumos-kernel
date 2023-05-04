@@ -244,9 +244,10 @@ static int mtk_plane_atomic_check(struct drm_plane *plane,
 
 	ret = mtk_drm_crtc_plane_check(new_plane_state->crtc, plane,
 				       to_mtk_plane_state(new_plane_state));
-	if (ret)
+	if (ret) {
+		pr_err("%s %d: mtk_drm_crtc_plane_check() fail! ret =%d\n", __func__, __LINE__, ret);
 		return ret;
-
+	}
 	crtc_state = drm_atomic_get_crtc_state(state,
 					       new_plane_state->crtc);
 	if (IS_ERR(crtc_state))
@@ -304,6 +305,9 @@ int mtk_plane_init(struct drm_device *dev, struct drm_plane *plane,
 		   size_t num_formats)
 {
 	int err;
+	unsigned int supported_blend_modes = BIT(DRM_MODE_BLEND_PIXEL_NONE) |
+				       BIT(DRM_MODE_BLEND_PREMULTI)   |
+				       BIT(DRM_MODE_BLEND_COVERAGE);
 
 	if (!formats || !num_formats) {
 		DRM_ERROR("no formats for plane\n");
@@ -318,13 +322,21 @@ int mtk_plane_init(struct drm_device *dev, struct drm_plane *plane,
 		return err;
 	}
 
-	if (supported_rotations & ~DRM_MODE_ROTATE_0) {
+	if (supported_rotations) {
 		err = drm_plane_create_rotation_property(plane,
 							 DRM_MODE_ROTATE_0,
 							 supported_rotations);
 		if (err)
 			DRM_INFO("Create rotation property failed\n");
 	}
+
+	err = drm_plane_create_blend_mode_property(plane, supported_blend_modes);
+	if (err)
+		DRM_ERROR("failed to create property: blend_mode\n");
+
+	err = drm_plane_create_alpha_property(plane);
+	if (err)
+		DRM_ERROR("failed to create property: alpha\n");
 
 	drm_plane_helper_add(plane, &mtk_plane_helper_funcs);
 
