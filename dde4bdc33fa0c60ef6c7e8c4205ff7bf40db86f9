@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c25250fd_fa5ac75d",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2085,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-05-04T18:18:26Z",
+      "side": 1,
+      "message": "enable_gpio_init_value",
+      "range": {
+        "startLine": 2085,
+        "startChar": 2,
+        "endLine": 2085,
+        "endChar": 27
+      },
+      "revId": "dde4bdc33fa0c60ef6c7e8c4205ff7bf40db86f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb3648ff_f956514d",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2196,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-05-04T18:18:26Z",
+      "side": 1,
+      "message": "this is equiv. to \n\ngpiod_set_value(boe-\u003eenable_gpio, boe-\u003edesc-\u003edefault_enable_gpio_value);",
+      "range": {
+        "startLine": 2189,
+        "startChar": 1,
+        "endLine": 2196,
+        "endChar": 2
+      },
+      "revId": "dde4bdc33fa0c60ef6c7e8c4205ff7bf40db86f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
