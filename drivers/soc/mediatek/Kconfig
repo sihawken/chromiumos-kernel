@@ -90,6 +90,15 @@ config MTK_SVS
 	  chip process corner, temperatures and other factors. Then DVFS
 	  driver could apply SVS bank voltage to PMIC/Buck.
 
+config MTK_SOCINFO
+	bool "MediaTek SOCINFO"
+	default ARCH_MEDIATEK
+	help
+	  Say y here to enable power domain support.
+	  In order to meet high performance and low power requirements, the System
+	  Control Processor System (SCPSYS) has several power management related
+	  tasks in the system.
+
 source "drivers/soc/mediatek/systracker/Kconfig"
 
 endmenu
