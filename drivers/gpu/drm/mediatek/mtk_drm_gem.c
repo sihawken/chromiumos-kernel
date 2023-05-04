@@ -4,6 +4,7 @@
  */
 
 #include <linux/dma-buf.h>
+#include <linux/iommu.h>
 #include <drm/mediatek_drm.h>
 
 #include <drm/drm.h>
@@ -63,6 +64,8 @@ struct mtk_drm_gem_obj *mtk_drm_gem_create(struct drm_device *dev,
 	struct mtk_drm_gem_obj *mtk_gem;
 	struct drm_gem_object *obj;
 	int ret;
+	struct iommu_domain *domain;
+	dma_addr_t pa;
 
 	mtk_gem = mtk_drm_gem_init(dev, size);
 	if (IS_ERR(mtk_gem))
@@ -74,6 +77,9 @@ struct mtk_drm_gem_obj *mtk_drm_gem_create(struct drm_device *dev,
 
 	if (!alloc_kmap)
 		mtk_gem->dma_attrs |= DMA_ATTR_NO_KERNEL_MAPPING;
+
+	if (size <= 64*64*4)
+		mtk_gem->dma_attrs |= DMA_ATTR_FORCE_CONTIGUOUS;
 
 	mtk_gem->cookie = dma_alloc_attrs(priv->dma_dev, obj->size,
 					  &mtk_gem->dma_addr, GFP_KERNEL,
@@ -87,9 +93,10 @@ struct mtk_drm_gem_obj *mtk_drm_gem_create(struct drm_device *dev,
 	if (alloc_kmap)
 		mtk_gem->kvaddr = mtk_gem->cookie;
 
-	DRM_DEBUG_DRIVER("cookie = %p dma_addr = %pad size = %zu\n",
-			 mtk_gem->cookie, &mtk_gem->dma_addr,
-			 size);
+	domain = iommu_get_domain_for_dev(priv->dma_dev);
+	pa = iommu_iova_to_phys(domain, mtk_gem->dma_addr);
+	dev_err(priv->dma_dev, "%s: cookie = %p, dma_addr = 0x%x(pa=0x%llx), size = %zu\n",
+		__func__, mtk_gem->cookie, mtk_gem->dma_addr, pa, size);
 
 	return mtk_gem;
 
@@ -109,6 +116,9 @@ void mtk_drm_gem_free_object(struct drm_gem_object *obj)
 	else
 		dma_free_attrs(priv->dma_dev, obj->size, mtk_gem->cookie,
 			       mtk_gem->dma_addr, mtk_gem->dma_attrs);
+
+	dev_err(priv->dma_dev, "%s: cookie = %p, dma_addr = 0x%x, size = %zu\n",
+		__func__, mtk_gem->cookie, mtk_gem->dma_addr, obj->size);
 
 	/* release file pointer to gem object. */
 	drm_gem_object_release(obj);

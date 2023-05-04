@@ -47,9 +47,15 @@ mtk_drm_mode_fb_create(struct drm_device *dev,
 		       const struct drm_mode_fb_cmd2 *cmd)
 {
 	const struct drm_format_info *info = drm_get_format_info(dev, cmd);
+	int i;
 
 	if (info->num_planes != 1)
 		return ERR_PTR(-EINVAL);
+
+	for (i = 0; i < info->num_planes; i++) {
+		if (cmd->modifier[i] & DRM_FORMAT_MOD_INVALID)
+			return ERR_PTR(-EINVAL);
+	}
 
 	return drm_gem_fb_create(dev, file, cmd);
 }
@@ -378,16 +384,17 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	if (ret)
 		goto put_mutex_dev;
 
-	drm->mode_config.min_width = 64;
-	drm->mode_config.min_height = 64;
-
+	drm->mode_config.min_width = 1;
+	drm->mode_config.min_height = 1;
 	/*
 	 * set max width and height as default value(4096x4096).
 	 * this value would be used to check framebuffer size limitation
 	 * at drm_mode_addfb().
 	 */
-	drm->mode_config.max_width = 4096;
-	drm->mode_config.max_height = 4096;
+	drm->mode_config.max_width = 8191;
+	drm->mode_config.max_height = 8191;
+	drm->mode_config.cursor_width = drm->mode_config.max_width;
+	drm->mode_config.cursor_height = drm->mode_config.max_height;
 	drm->mode_config.funcs = &mtk_drm_mode_config_funcs;
 	drm->mode_config.helper_private = &mtk_drm_mode_config_helpers;
 
@@ -423,6 +430,7 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 
 				continue;
 			} else if (i == 1 && priv_n->data->ext_len) {
+				continue;
 				ret = mtk_drm_crtc_create(drm, priv_n->data->ext_path,
 							  priv_n->data->ext_len, j);
 				if (ret)

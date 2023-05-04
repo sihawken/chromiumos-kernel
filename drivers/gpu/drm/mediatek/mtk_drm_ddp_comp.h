@@ -74,6 +74,8 @@ struct mtk_ddp_comp_funcs {
 			struct drm_crtc_state *state);
 	const u32 *(*get_formats)(struct device *dev);
 	size_t (*get_num_formats)(struct device *dev);
+	u32 (*crc_cnt)(struct device *dev);
+	void (*crc)(struct device *dev, struct cmdq_pkt *cmdq_pkt);
 };
 
 struct mtk_ddp_comp {

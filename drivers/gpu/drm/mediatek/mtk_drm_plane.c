@@ -209,12 +209,17 @@ static void mtk_plane_atomic_async_update(struct drm_plane *plane,
 	plane->state->src_y = new_state->src_y;
 	plane->state->src_h = new_state->src_h;
 	plane->state->src_w = new_state->src_w;
+	plane->state->dst.x1 = new_state->dst.x1;
+	plane->state->dst.y1 = new_state->dst.y1;
+
+	/*pr_err("[jason]%s %d: plane[%d] x:%d, y:%d \n",__func__, __LINE__,
+		plane->index, new_state->dst.x1, new_state->dst.y1);*/
 
 	mtk_plane_update_new_state(new_state, new_plane_state);
 	swap(plane->state->fb, new_state->fb);
 	wmb(); /* Make sure the above parameters are set before update */
 	new_plane_state->pending.async_dirty = true;
-	mtk_drm_crtc_async_update(new_state->crtc, plane, state);
+	mtk_drm_crtc_async_update(new_state->crtc, plane, new_plane_state);
 }
 
 static const struct drm_plane_funcs mtk_plane_funcs = {
@@ -244,9 +249,10 @@ static int mtk_plane_atomic_check(struct drm_plane *plane,
 
 	ret = mtk_drm_crtc_plane_check(new_plane_state->crtc, plane,
 				       to_mtk_plane_state(new_plane_state));
-	if (ret)
+	if (ret) {
+		pr_err("%s %d: mtk_drm_crtc_plane_check() fail! ret =%d\n", __func__, __LINE__, ret);
 		return ret;
-
+	}
 	crtc_state = drm_atomic_get_crtc_state(state,
 					       new_plane_state->crtc);
 	if (IS_ERR(crtc_state))
@@ -265,9 +271,12 @@ static void mtk_plane_atomic_disable(struct drm_plane *plane,
 	struct drm_plane_state *new_state = drm_atomic_get_new_plane_state(state,
 									   plane);
 	struct mtk_plane_state *mtk_plane_state = to_mtk_plane_state(new_state);
+
+	pr_err("[jason]%s %d ++++++++++++++++++++++++\n",__func__, __LINE__);
 	mtk_plane_state->pending.enable = false;
 	wmb(); /* Make sure the above parameter is set before update */
 	mtk_plane_state->pending.dirty = true;
+	pr_err("[jason]%s %d -----------------------\n",__func__, __LINE__);
 }
 
 static void mtk_plane_atomic_update(struct drm_plane *plane,
@@ -284,6 +293,10 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 		mtk_plane_atomic_disable(plane, state);
 		return;
 	}
+
+	/*if (plane->index == 3)
+		pr_err("[jason]%s %d: plane[%d] x:%d, y=%d \n",__func__, __LINE__,
+			plane->index, new_state->dst.x1, new_state->dst.y1);*/
 
 	mtk_plane_update_new_state(new_state, mtk_plane_state);
 	wmb(); /* Make sure the above parameters are set before update */
@@ -304,6 +317,9 @@ int mtk_plane_init(struct drm_device *dev, struct drm_plane *plane,
 		   size_t num_formats)
 {
 	int err;
+	unsigned int supported_blend_modes = BIT(DRM_MODE_BLEND_PIXEL_NONE) |
+				       BIT(DRM_MODE_BLEND_PREMULTI)   |
+				       BIT(DRM_MODE_BLEND_COVERAGE);
 
 	if (!formats || !num_formats) {
 		DRM_ERROR("no formats for plane\n");
@@ -318,13 +334,21 @@ int mtk_plane_init(struct drm_device *dev, struct drm_plane *plane,
 		return err;
 	}
 
-	if (supported_rotations & ~DRM_MODE_ROTATE_0) {
+	if (supported_rotations) {
 		err = drm_plane_create_rotation_property(plane,
 							 DRM_MODE_ROTATE_0,
 							 supported_rotations);
 		if (err)
 			DRM_INFO("Create rotation property failed\n");
 	}
+
+	err = drm_plane_create_blend_mode_property(plane, supported_blend_modes);
+	if (err)
+		DRM_ERROR("failed to create property: blend_mode\n");
+
+	err = drm_plane_create_alpha_property(plane);
+	if (err)
+		DRM_ERROR("failed to create property: alpha\n");
 
 	drm_plane_helper_add(plane, &mtk_plane_helper_funcs);
 
