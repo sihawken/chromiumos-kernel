@@ -33,6 +33,24 @@
       "message": "Sure, seems OK. I guess if it were me I would have reverted `FROMGIT: drm/bridge: ps8640: Return NULL immediately when EDID read fail` at the beginning of this series and then re-picked it. That would have felt more obvious to me. Then the only thing this backport would have done was deal with the different return value for the `remove()`.",
       "revId": "ff47b135a5f19c43a36713cbeb76121df46aa331",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8034fa03_62319703",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-05-04T03:03:37Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! I think we can send this series as it is, but I\u0027ll do that for the future backports.",
+      "parentUuid": "14b6c1bc_9ead311e",
+      "revId": "ff47b135a5f19c43a36713cbeb76121df46aa331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
