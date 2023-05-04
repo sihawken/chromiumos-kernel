@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-2.0
+steps:
+- name: 'gcr.io/${PROJECT_ID}/kernel'
+  entrypoint: 'bash'
+  id: 'checkpatch'
+  args:
+  - '-c'
+  - |
+        set -v
+        scripts/checkpatch.pl --show-types --strict --ignore GERRIT_CHANGE_ID \
+                --ignore UNKNOWN_COMMIT_ID --ignore COMMIT_LOG_LONG_LINE \
+                --ignore FILE_PATH_CHANGES -g HEAD
+substitutions:
+  _FETCH_DEPTH: "2"
+timeout: "700s"

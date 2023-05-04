@@ -95,6 +95,7 @@ modules.order
 #
 !.clang-format
 !.cocciconfig
+!.cop/
 !.get_maintainer.ignore
 !.gitattributes
 !.gitignore
