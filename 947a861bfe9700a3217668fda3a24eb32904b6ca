@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00964448_81a67494",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-05-04T16:46:33Z",
+      "side": 1,
+      "message": "This patch train was only partially merged (and caused build errors) due to a merge conflict with linux-stable v5.15.110 that occurred at the same time.\n\nThe rest of the CLs were merged here:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4496578",
+      "revId": "947a861bfe9700a3217668fda3a24eb32904b6ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
