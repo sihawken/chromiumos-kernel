@@ -34,6 +34,75 @@
       "parentUuid": "7db7c178_8211bfda",
       "revId": "953e66a7fc9c0840bb05d94736661cbc1a5ac75c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8afed46c_91c2b7a3",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-05-04T09:00:41Z",
+      "side": 1,
+      "message": "int",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "953e66a7fc9c0840bb05d94736661cbc1a5ac75c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef3ee5e_ce9a13ba",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2085,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-05-04T09:00:41Z",
+      "side": 1,
+      "message": "1",
+      "range": {
+        "startLine": 2085,
+        "startChar": 29,
+        "endLine": 2085,
+        "endChar": 33
+      },
+      "revId": "953e66a7fc9c0840bb05d94736661cbc1a5ac75c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a441cd_9ec4d30a",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2196,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-05-04T09:00:41Z",
+      "side": 1,
+      "message": "gpiod_set_value(boe-\u003eenable_gpio, boe-\u003edesc-\u003edefault_enable_gpio_value);",
+      "range": {
+        "startLine": 2189,
+        "startChar": 1,
+        "endLine": 2196,
+        "endChar": 2
+      },
+      "revId": "953e66a7fc9c0840bb05d94736661cbc1a5ac75c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
