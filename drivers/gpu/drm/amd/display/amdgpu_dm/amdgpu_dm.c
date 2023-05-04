@@ -9383,13 +9383,16 @@ static int add_affected_mst_dsc_crtcs(struct drm_atomic_state *state, struct drm
 }
 #endif
 
-static int validate_overlay(struct drm_atomic_state *state)
+static int validate_overlay(struct amdgpu_device *adev, struct drm_atomic_state *state)
 {
 	int i;
 	struct drm_plane *plane;
 	struct drm_plane_state *new_plane_state;
 	struct drm_plane_state *primary_state, *overlay_state = NULL;
 
+	/* Check asic type to skip */
+	if(adev->asic_type != CHIP_RAVEN && adev->asic_type != CHIP_STONEY) 
+		return 0;
 	/* Check if primary plane is contained inside overlay */
 	for_each_new_plane_in_state_reverse(state, plane, new_plane_state, i) {
 		if (plane->type == DRM_PLANE_TYPE_OVERLAY) {
@@ -9641,7 +9644,7 @@ static int amdgpu_dm_atomic_check(struct drm_device *dev,
 		}
 	}
 
-	ret = validate_overlay(state);
+	ret = validate_overlay(adev,state);
 	if (ret)
 		goto fail;
 
