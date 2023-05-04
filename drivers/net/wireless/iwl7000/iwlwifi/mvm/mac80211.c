@@ -445,8 +445,8 @@ int iwl_mvm_mac_setup_register(struct iwl_mvm *mvm)
 		ieee80211_hw_set(hw, HAS_RATE_CONTROL);
 	}
 
-	if (iwl_mvm_has_new_rx_api(mvm))
-		ieee80211_hw_set(hw, SUPPORTS_REORDERING_BUFFER);
+//	if (iwl_mvm_has_new_rx_api(mvm))
+//		ieee80211_hw_set(hw, SUPPORTS_REORDERING_BUFFER);
 
 	if (fw_has_capa(&mvm->fw->ucode_capa,
 			IWL_UCODE_TLV_CAPA_STA_PM_NOTIF)) {

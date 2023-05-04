@@ -946,6 +946,8 @@ static bool iwl_mvm_reorder(struct iwl_mvm *mvm,
 	u16 nssn, sn;
 	u8 baid;
 
+	return false;
+
 	baid = (reorder & IWL_RX_MPDU_REORDER_BAID_MASK) >>
 		IWL_RX_MPDU_REORDER_BAID_SHIFT;
 
@@ -2592,6 +2594,10 @@ void iwl_mvm_rx_mpdu_mq(struct iwl_mvm *mvm, struct napi_struct *napi,
 		kfree_skb(skb);
 		goto out;
 	}
+
+	if ((desc->mac_flags2 & IWL_RX_MPDU_MFLG2_AMSDU) &&
+	    !(desc->amsdu_info & IWL_RX_MPDU_AMSDU_LAST_SUBFRAME))
+		rx_status->flags |= RX_FLAG_AMSDU_MORE;
 
 	if (!iwl_mvm_reorder(mvm, napi, queue, sta, skb, desc) &&
 	    (likely(!iwl_mvm_time_sync_frame(mvm, skb, hdr->addr2))) &&
