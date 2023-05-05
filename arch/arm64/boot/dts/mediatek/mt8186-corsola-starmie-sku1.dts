@@ -13,10 +13,24 @@
 	model = "Google Starmie sku1/unprovisioned board";
 	compatible = "google,starmie-sku1", "google,starmie-sku2147483642",
 		     "google,starmie", "mediatek,mt8186";
+
+	pp1800_lcd_ts_shared: pp1800-lcd-ts-shared {
+		compatible = "regulator-fixed";
+		regulator-name = "pp1800_lcd_ts_shared";
+		pinctrl-names = "default";
+		pinctrl-0 = <&panel_pins_default>;
+		enable-active-high;
+		gpio = <&pio 98 0>;
+		vin-supply = <&mt6366_vio18_reg>;
+	};
 };
 
 &panel {
 	compatible = "starry,himax83102-j02";
+	/delete-property/ enable-gpios;
+	/delete-property/ pinctrl-names;
+	/delete-property/ pinctrl-0;
+	enable-supply = <&panel_pins_default>;
 };
 
 &i2c1 {
@@ -31,6 +45,8 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&touchscreen_pins>;
 		vdd-supply = <&mt6366_vio18_reg>;
+		// Tentatively use vddl. Should rename to other.
+		vddl-supply = <&pp1800_lcd_ts_shared>;
 
 		post-power-on-delay-ms = <450>;
 		hid-descr-addr = <0x0001>;

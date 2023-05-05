@@ -36,7 +36,6 @@ struct panel_desc {
 	const struct panel_init_cmd *init_cmds;
 	unsigned int lanes;
 	bool discharge_on_disable;
-	int enable_gpio_init_value;
 };
 
 struct boe_panel {
@@ -50,7 +49,7 @@ struct boe_panel {
 	struct regulator *pp1800;
 	struct regulator *avee;
 	struct regulator *avdd;
-	struct gpio_desc *enable_gpio;
+	struct regulator *enable;
 
 	bool prepared;
 };
@@ -1754,12 +1753,12 @@ static int boe_panel_unprepare(struct drm_panel *panel)
 		regulator_disable(boe->avee);
 		regulator_disable(boe->avdd);
 		usleep_range(5000, 7000);
-		gpiod_set_value(boe->enable_gpio, 0);
+		regulator_disable(boe->enable);
 		usleep_range(5000, 7000);
 		regulator_disable(boe->pp1800);
 		regulator_disable(boe->pp3300);
 	} else {
-		gpiod_set_value(boe->enable_gpio, 0);
+		regulator_disable(boe->enable);
 		usleep_range(1000, 2000);
 		regulator_disable(boe->avee);
 		regulator_disable(boe->avdd);
@@ -1781,7 +1780,7 @@ static int boe_panel_prepare(struct drm_panel *panel)
 	if (boe->prepared)
 		return 0;
 
-	gpiod_set_value(boe->enable_gpio, 0);
+	regulator_disable(boe->enable);
 	usleep_range(1000, 1500);
 
 	ret = regulator_enable(boe->pp3300);
@@ -1803,11 +1802,15 @@ static int boe_panel_prepare(struct drm_panel *panel)
 
 	usleep_range(10000, 11000);
 
-	gpiod_set_value(boe->enable_gpio, 1);
+	ret = regulator_enable(boe->enable);
+	if (ret < 0)
+		return ret;
 	usleep_range(1000, 2000);
-	gpiod_set_value(boe->enable_gpio, 0);
+	regulator_disable(boe->enable);
 	usleep_range(1000, 2000);
-	gpiod_set_value(boe->enable_gpio, 1);
+	ret = regulator_enable(boe->enable);
+	if (ret < 0)
+		return ret;
 	usleep_range(6000, 10000);
 
 	ret = boe_panel_init_dcs_cmd(boe);
@@ -1827,7 +1830,7 @@ poweroffavdd:
 poweroff1v8:
 	usleep_range(5000, 7000);
 	regulator_disable(boe->pp1800);
-	gpiod_set_value(boe->enable_gpio, 0);
+	regulator_disable(boe->enable);
 
 	return ret;
 }
@@ -2082,7 +2085,6 @@ static const struct panel_desc starry_himax83102_j02_desc = {
 	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE |
 		      MIPI_DSI_MODE_LPM,
 	.init_cmds = starry_himax83102_j02_init_cmd,
-	.enable_gpio_init_value = 1,
 };
 
 static const struct drm_display_mode starry_ili9882t_default_mode = {
@@ -2110,7 +2112,6 @@ static const struct panel_desc starry_ili9882t_desc = {
 	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE |
 		      MIPI_DSI_MODE_LPM,
 	.init_cmds = starry_ili9882t_init_cmd,
-	.enable_gpio_init_value = 1,
 };
 
 static int boe_panel_get_modes(struct drm_panel *panel,
@@ -2180,14 +2181,12 @@ static int boe_panel_add(struct boe_panel *boe)
 	if (IS_ERR(boe->pp1800))
 		return PTR_ERR(boe->pp1800);
 
-	boe->enable_gpio = devm_gpiod_get(dev, "enable", GPIOD_OUT_LOW);
-	if (IS_ERR(boe->enable_gpio)) {
+	boe->enable = devm_regulator_get(dev, "enable");
+	if (IS_ERR(boe->enable)) {
 		dev_err(dev, "cannot get reset-gpios %ld\n",
-			PTR_ERR(boe->enable_gpio));
-		return PTR_ERR(boe->enable_gpio);
+			PTR_ERR(boe->enable));
+		return PTR_ERR(boe->enable);
 	}
-
-	gpiod_set_value(boe->enable_gpio, boe->desc->enable_gpio_init_value);
 
 	drm_panel_init(&boe->base, dev, &boe_panel_funcs,
 		       DRM_MODE_CONNECTOR_DSI);
