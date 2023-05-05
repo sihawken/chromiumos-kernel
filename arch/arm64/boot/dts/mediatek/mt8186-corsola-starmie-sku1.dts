@@ -31,6 +31,7 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&touchscreen_pins>;
 		vdd-supply = <&mt6366_vio18_reg>;
+		system-reset-gpios = <&pio 98 0>;
 
 		post-power-on-delay-ms = <450>;
 		hid-descr-addr = <0x0001>;

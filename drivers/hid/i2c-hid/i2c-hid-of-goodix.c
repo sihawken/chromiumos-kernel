@@ -28,6 +28,7 @@ struct i2c_hid_of_goodix {
 	struct regulator *vdd;
 	struct regulator *vddio;
 	struct gpio_desc *reset_gpio;
+	struct gpio_desc *system_reset_gpio;
 	const struct goodix_i2c_hid_timing_data *timings;
 };
 
@@ -48,6 +49,7 @@ static int goodix_i2c_hid_power_up(struct i2chid_ops *ops)
 	if (ihid_goodix->timings->post_power_delay_ms)
 		msleep(ihid_goodix->timings->post_power_delay_ms);
 
+	gpiod_set_value_cansleep(ihid_goodix->system_reset_gpio, 1);
 	gpiod_set_value_cansleep(ihid_goodix->reset_gpio, 0);
 	if (ihid_goodix->timings->post_gpio_reset_delay_ms)
 		msleep(ihid_goodix->timings->post_gpio_reset_delay_ms);
@@ -60,6 +62,7 @@ static void goodix_i2c_hid_power_down(struct i2chid_ops *ops)
 	struct i2c_hid_of_goodix *ihid_goodix =
 		container_of(ops, struct i2c_hid_of_goodix, ops);
 
+	gpiod_set_value_cansleep(ihid_goodix->system_reset_gpio, 0);
 	gpiod_set_value_cansleep(ihid_goodix->reset_gpio, 1);
 	regulator_disable(ihid_goodix->vddio);
 	regulator_disable(ihid_goodix->vdd);
@@ -82,6 +85,12 @@ static int i2c_hid_of_goodix_probe(struct i2c_client *client)
 		devm_gpiod_get_optional(&client->dev, "reset", GPIOD_OUT_HIGH);
 	if (IS_ERR(ihid_goodix->reset_gpio))
 		return PTR_ERR(ihid_goodix->reset_gpio);
+
+	ihid_goodix->system_reset_gpio =
+                devm_gpiod_get_optional(&client->dev, "system-reset", GPIOD_OUT_LOW |
+					GPIOD_FLAGS_BIT_NONEXCLUSIVE);
+        if (IS_ERR(ihid_goodix->system_reset_gpio))
+                return PTR_ERR(ihid_goodix->system_reset_gpio);
 
 	ihid_goodix->vdd = devm_regulator_get(&client->dev, "vdd");
 	if (IS_ERR(ihid_goodix->vdd))
