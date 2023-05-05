@@ -529,6 +529,14 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 	const bool rier = (current->personality & READ_IMPLIES_EXEC) &&
 				(prot & PROT_READ);
 
+	bool debug = start >> 24 == 5;
+	if (debug) {
+		printk(KERN_DEBUG
+		       "do_mprotect_pkey: addr= %px len=%d prot=%x,X=%d W=%d, pkey=%x pid=%d\n",
+		       start, len, prot, prot & PROT_EXEC, prot & PROT_WRITE,
+		       pkey, task_pid_nr(current));
+	}
+
 	start = untagged_addr(start);
 
 	prot &= ~(PROT_GROWSDOWN|PROT_GROWSUP);
@@ -589,6 +597,12 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 		goto out;
 	}
 
+	if (debug) {
+		printk(KERN_DEBUG
+		       "do_mprotect_pkey:pass input check vma= %px pid=%d\n",
+		       vma, task_pid_nr(current));
+	}
+
 	for (nstart = start ; ; ) {
 		unsigned long mask_off_old_flags;
 		unsigned long newflags;
@@ -620,6 +634,12 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 
 		/* Allow architectures to sanity-check the new flags */
 		if (!arch_validate_flags(newflags)) {
+			if (debug) {
+				printk(KERN_DEBUG
+				       "do_mprotect_pkey:arch_validate_flags failed newflags= %x pid=%d\n",
+				       newflags, task_pid_nr(current));
+			}
+
 			error = -EINVAL;
 			goto out;
 		}
@@ -628,21 +648,52 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 		if (error)
 			goto out;
 
+		if (debug) {
+			printk(KERN_DEBUG
+			       "do_mprotect_pkey:2 vma= %px pid=%d\n",
+			       vma, task_pid_nr(current));
+		}
+
 		tmp = vma->vm_end;
 		if (tmp > end)
 			tmp = end;
 
 		if (vma->vm_ops && vma->vm_ops->mprotect) {
 			error = vma->vm_ops->mprotect(vma, nstart, tmp, newflags);
+
+			if (error && debug) {
+				printk(KERN_DEBUG
+				       "do_mprotect_pkey:mprotect failed vma= %px pid=%d\n",
+				       vma, task_pid_nr(current));
+			}
+
 			if (error)
 				goto out;
 		}
 
+		if (debug) {
+			printk(KERN_DEBUG
+			       "do_mprotect_pkey:mprotect pass vma= %px pid=%d\n",
+			       vma, task_pid_nr(current));
+		}
+
 		error = mprotect_fixup(vma, &prev, nstart, tmp, newflags);
+		if (error && debug) {
+			printk(KERN_DEBUG
+			       "do_mprotect_pkey:mprotect_fixup failed vma= %px pid=%d\n",
+			       vma, task_pid_nr(current));
+		}
+
 		if (error)
 			goto out;
 
 		nstart = tmp;
+
+		if (debug) {
+			printk(KERN_DEBUG
+			       "do_mprotect_pkey:mprotect_fixup pass vma= %px pid=%d\n",
+			       vma, task_pid_nr(current));
+		}
 
 		if (nstart < prev->vm_end)
 			nstart = prev->vm_end;
@@ -658,6 +709,17 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 	}
 out:
 	mmap_write_unlock(current->mm);
+
+	if (debug) {
+		if (error) {
+			printk(KERN_DEBUG "do_mprotect_pkey:failed pid=%d\n",
+			       task_pid_nr(current));
+		} else {
+			printk(KERN_DEBUG "do_mprotect_pkey:pass pid=%d\n",
+			       task_pid_nr(current));
+		}
+	}
+
 	return error;
 }
 
