@@ -37,6 +37,7 @@ struct panel_desc {
 	unsigned int lanes;
 	bool discharge_on_disable;
 	int enable_gpio_init_value;
+	bool shared_enable_gpio;
 };
 
 struct boe_panel {
@@ -2083,6 +2084,7 @@ static const struct panel_desc starry_himax83102_j02_desc = {
 		      MIPI_DSI_MODE_LPM,
 	.init_cmds = starry_himax83102_j02_init_cmd,
 	.enable_gpio_init_value = 1,
+	.shared_enable_gpio = true,
 };
 
 static const struct drm_display_mode starry_ili9882t_default_mode = {
@@ -2111,6 +2113,7 @@ static const struct panel_desc starry_ili9882t_desc = {
 		      MIPI_DSI_MODE_LPM,
 	.init_cmds = starry_ili9882t_init_cmd,
 	.enable_gpio_init_value = 1,
+	.shared_enable_gpio = true,
 };
 
 static int boe_panel_get_modes(struct drm_panel *panel,
@@ -2163,6 +2166,7 @@ static int boe_panel_add(struct boe_panel *boe)
 {
 	struct device *dev = &boe->dsi->dev;
 	int err;
+	enum gpiod_flags flags;
 
 	boe->avdd = devm_regulator_get(dev, "avdd");
 	if (IS_ERR(boe->avdd))
@@ -2180,7 +2184,10 @@ static int boe_panel_add(struct boe_panel *boe)
 	if (IS_ERR(boe->pp1800))
 		return PTR_ERR(boe->pp1800);
 
-	boe->enable_gpio = devm_gpiod_get(dev, "enable", GPIOD_OUT_LOW);
+	flags = GPIOD_OUT_LOW;
+	if (boe->desc->shared_enable_gpio)
+		flags |= GPIOD_FLAGS_BIT_NONEXCLUSIVE;
+	boe->enable_gpio = devm_gpiod_get(dev, "enable", flags);
 	if (IS_ERR(boe->enable_gpio)) {
 		dev_err(dev, "cannot get reset-gpios %ld\n",
 			PTR_ERR(boe->enable_gpio));

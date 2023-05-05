@@ -143,6 +143,7 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&touchscreen_pins>;
 		reset-gpios = <&pio 60 GPIO_ACTIVE_LOW>;
+		system-reset-gpios = <&pio 98 0>;
 		vdd-supply = <&mt6366_vio18_reg>;
 	};
 };
