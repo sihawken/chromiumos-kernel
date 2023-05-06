@@ -17,9 +17,9 @@ config I2C_HID_ACPI
 	  will be called i2c-hid-acpi.  It will also build/depend on the
 	  module i2c-hid.
 
-config I2C_HID_OF
+config I2C_HID_OF_ILITEK
 	tristate "HID over I2C transport layer Open Firmware driver"
-	default n
+	default y
 	depends on I2C && INPUT && OF
 	help
 	  Say Y here if you use a keyboard, a touchpad, a touchscreen, or any

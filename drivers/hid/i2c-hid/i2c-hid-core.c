@@ -39,6 +39,7 @@
 
 #include "../hid-ids.h"
 #include "i2c-hid.h"
+#include "ilitek_v3.h"
 
 /* quirks to control the device */
 #define I2C_HID_QUIRK_SET_PWR_WAKEUP_DEV	BIT(0)
@@ -57,10 +58,6 @@
 #define I2C_HID_PWR_ON		0x00
 #define I2C_HID_PWR_SLEEP	0x01
 
-#define EVE_TP_I2C_ADDR	0x49
-#define EVE_TP_RETRIES	10
-#define EVE_TP_DELAY_MS 1
-
 /* debug option */
 static bool debug;
 module_param(debug, bool, 0444);
@@ -68,7 +65,7 @@ MODULE_PARM_DESC(debug, "print a lot of debug information");
 
 #define i2c_hid_dbg(ihid, fmt, arg...)					  \
 do {									  \
-	if (debug)							  \
+	if (debug || 1)							  \
 		dev_printk(KERN_DEBUG, &(ihid)->client->dev, fmt, ##arg); \
 } while (0)
 
@@ -157,6 +154,7 @@ struct i2c_hid {
 
 	wait_queue_head_t	wait;		/* For waiting the interrupt */
 
+	bool			irq_wake_enabled;
 	struct mutex		reset_lock;
 
 	struct i2chid_ops	*ops;
@@ -175,6 +173,8 @@ static const struct i2c_hid_quirks {
 		I2C_HID_QUIRK_NO_IRQ_AFTER_RESET },
 	{ I2C_VENDOR_ID_RAYDIUM, I2C_PRODUCT_ID_RAYDIUM_3118,
 		I2C_HID_QUIRK_NO_IRQ_AFTER_RESET },
+	{ USB_VENDOR_ID_ELAN, HID_ANY_ID,
+		 I2C_HID_QUIRK_BOGUS_IRQ },
 	{ USB_VENDOR_ID_ALPS_JP, HID_ANY_ID,
 		 I2C_HID_QUIRK_RESET_ON_RESUME },
 	{ I2C_VENDOR_ID_SYNAPTICS, I2C_PRODUCT_ID_SYNAPTICS_SYNA2393,
@@ -185,8 +185,7 @@ static const struct i2c_hid_quirks {
 	 * Sending the wakeup after reset actually break ELAN touchscreen controller
 	 */
 	{ USB_VENDOR_ID_ELAN, HID_ANY_ID,
-		 I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET |
-		 I2C_HID_QUIRK_BOGUS_IRQ },
+		 I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET },
 	{ 0, 0 }
 };
 
@@ -266,8 +265,12 @@ static int __i2c_hid_command(struct i2c_client *client,
 	if (data_len > 0)
 		clear_bit(I2C_HID_READ_PENDING, &ihid->flags);
 
-	if (ret != msg_num)
+	i2c_hid_dbg(ihid, "%s: wait = %d, data_len = %d\n", __func__, wait, data_len);
+
+	if (ret != msg_num) {
+		i2c_hid_dbg(ihid, "%s: length = %d, msg_num = %d, ret = %d\n", __func__, length, msg_num, ret);
 		return ret < 0 ? ret : -EIO;
+	}
 
 	ret = 0;
 
@@ -499,6 +502,13 @@ static void i2c_hid_get_input(struct i2c_hid *ihid)
 
 	ret_size = ihid->inbuf[0] | ihid->inbuf[1] << 8;
 
+	ret = ili_i2c_hid_report_handle(ihid->hid, HID_INPUT_REPORT, ihid->inbuf, ret_size);
+	if ( ret < 0) {
+		ILI_ERR("ILITEK Report Log, ret = %d\n", ret);
+		if (ret == -I2C_HID_REPORT_CHECKSUM_ERROR)
+			return;
+	}
+
 	if (!ret_size) {
 		/* host or device initiated RESET completed */
 		if (test_and_clear_bit(I2C_HID_RESET_PENDING, &ihid->flags))
@@ -526,13 +536,9 @@ static void i2c_hid_get_input(struct i2c_hid *ihid)
 
 	i2c_hid_dbg(ihid, "input: %*ph\n", ret_size, ihid->inbuf);
 
-	if (test_bit(I2C_HID_STARTED, &ihid->flags)) {
-		if (ihid->hid->group != HID_GROUP_RMI)
-			pm_wakeup_event(&ihid->client->dev, 0);
-
+	if (test_bit(I2C_HID_STARTED, &ihid->flags))
 		hid_input_report(ihid->hid, HID_INPUT_REPORT, ihid->inbuf + 2,
 				ret_size - 2, 1);
-	}
 
 	return;
 }
@@ -620,19 +626,10 @@ static int i2c_hid_get_raw_report(struct hid_device *hid,
 	size_t ret_count, ask_count;
 	int ret;
 
+	ILI_INFO("++++ %s ++++\n", __func__);
+
 	if (report_type == HID_OUTPUT_REPORT)
 		return -EINVAL;
-
-	/*
-	 * In case of unnumbered reports the response from the device will
-	 * not have the report ID that the upper layers expect, so we need
-	 * to stash it the buffer ourselves and adjust the data size.
-	 */
-	if (!report_number) {
-		buf[0] = 0;
-		buf++;
-		count--;
-	}
 
 	/* +2 bytes to include the size of the reply in the query buffer */
 	ask_count = min(count + 2, (size_t)ihid->bufsize);
@@ -655,8 +652,7 @@ static int i2c_hid_get_raw_report(struct hid_device *hid,
 	count = min(count, ret_count - 2);
 	memcpy(buf, ihid->rawbuf + 2, count);
 
-	if (!report_number)
-		count++;
+	ILI_INFO("---- %s ----\n", __func__);
 
 	return count;
 }
@@ -669,26 +665,28 @@ static int i2c_hid_output_raw_report(struct hid_device *hid, __u8 *buf,
 	int report_id = buf[0];
 	int ret;
 
+	ILI_INFO("++++ %s ++++\n", __func__);
+
 	if (report_type == HID_INPUT_REPORT)
 		return -EINVAL;
 
 	mutex_lock(&ihid->reset_lock);
 
-	/*
-	 * Note that both numbered and unnumbered reports passed here
-	 * are supposed to have report ID stored in the 1st byte of the
-	 * buffer, so we strip it off unconditionally before passing payload
-	 * to i2c_hid_set_or_send_report which takes care of encoding
-	 * everything properly.
-	 */
+	if (report_id) {
+		buf++;
+		count--;
+	}
+
 	ret = i2c_hid_set_or_send_report(client,
 				report_type == HID_FEATURE_REPORT ? 0x03 : 0x02,
-				report_id, buf + 1, count - 1, use_data);
+				report_id, buf, count, use_data);
 
-	if (ret >= 0)
-		ret++; /* add report_id to the number of transferred bytes */
+	if (report_id && ret >= 0)
+		ret++; /* add report_id to the number of transfered bytes */
 
 	mutex_unlock(&ihid->reset_lock);
+
+	ILI_INFO("---- %s ----\n", __func__);
 
 	return ret;
 }
@@ -696,6 +694,8 @@ static int i2c_hid_output_raw_report(struct hid_device *hid, __u8 *buf,
 static int i2c_hid_output_report(struct hid_device *hid, __u8 *buf,
 		size_t count)
 {
+	ILI_INFO("++++ %s ++++\n", __func__);
+
 	return i2c_hid_output_raw_report(hid, buf, count, HID_OUTPUT_REPORT,
 			false);
 }
@@ -704,6 +704,8 @@ static int i2c_hid_raw_request(struct hid_device *hid, unsigned char reportnum,
 			       __u8 *buf, size_t len, unsigned char rtype,
 			       int reqtype)
 {
+	ILI_INFO("++++ %s ++++\n", __func__);
+
 	switch (reqtype) {
 	case HID_REQ_GET_REPORT:
 		return i2c_hid_get_raw_report(hid, reportnum, buf, len, rtype);
@@ -714,6 +716,8 @@ static int i2c_hid_raw_request(struct hid_device *hid, unsigned char reportnum,
 	default:
 		return -EIO;
 	}
+
+	ILI_INFO("---- %s ----\n", __func__);
 }
 
 static int i2c_hid_parse(struct hid_device *hid)
@@ -727,6 +731,7 @@ static int i2c_hid_parse(struct hid_device *hid)
 	int tries = 3;
 	char *use_override;
 
+	ILI_INFO("++++ %s ++++\n", __func__);
 	i2c_hid_dbg(ihid, "entering %s\n", __func__);
 
 	rsize = le16_to_cpu(hdesc->wReportDescLength);
@@ -779,6 +784,8 @@ static int i2c_hid_parse(struct hid_device *hid)
 		dbg_hid("parsing report descriptor failed\n");
 		return ret;
 	}
+
+	ILI_INFO("---- %s ----\n", __func__);
 
 	return 0;
 }
@@ -885,7 +892,7 @@ static int i2c_hid_fetch_hid_descriptor(struct i2c_hid *ihid)
 				      sizeof(struct i2c_hid_desc));
 		if (ret) {
 			dev_err(&client->dev, "hid_descr_cmd failed\n");
-			return -ENODEV;
+			return -EPROBE_DEFER;
 		}
 	}
 
@@ -938,11 +945,12 @@ static void i2c_hid_core_shutdown_tail(struct i2c_hid *ihid)
 int i2c_hid_core_probe(struct i2c_client *client, struct i2chid_ops *ops,
 		       u16 hid_descriptor_address, u32 quirks)
 {
-	int ret, retries = 0;
+	int ret;
 	struct i2c_hid *ihid;
 	struct hid_device *hid;
 
 	dbg_hid("HID probe called for i2c 0x%02x\n", client->addr);
+	ILI_INFO("HID probe called for i2c 0x%02x\n", client->addr);
 
 	if (!client->irq) {
 		dev_err(&client->dev,
@@ -958,8 +966,9 @@ int i2c_hid_core_probe(struct i2c_client *client, struct i2chid_ops *ops,
 	}
 
 	ihid = devm_kzalloc(&client->dev, sizeof(*ihid), GFP_KERNEL);
-	if (!ihid)
+	if (!ihid) {
 		return -ENOMEM;
+	}
 
 	ihid->ops = ops;
 
@@ -985,22 +994,8 @@ int i2c_hid_core_probe(struct i2c_client *client, struct i2chid_ops *ops,
 
 	device_enable_async_suspend(&client->dev);
 
-	/*
-	 * Eve touchpad does not consistently ACK the slave address.
-	 * Retry the SMBUS sequence as a mitigation until proper fix
-	 * is prepared.
-	 * This is a temporary workaround for b/156232671.
-	 */
-	if (client->addr == EVE_TP_I2C_ADDR)
-		retries = EVE_TP_RETRIES;
-
 	/* Make sure there is something at this address */
 	ret = i2c_smbus_read_byte(client);
-	while ((ret < 0) && (retries--)) {
-		dev_err(&client->dev, "no response, retry left %d", retries);
-		msleep(EVE_TP_DELAY_MS);
-		ret = i2c_smbus_read_byte(client);
-	}
 	if (ret < 0) {
 		dev_dbg(&client->dev, "nothing at this address: %d\n", ret);
 		ret = -ENXIO;
@@ -1050,6 +1045,8 @@ int i2c_hid_core_probe(struct i2c_client *client, struct i2chid_ops *ops,
 			hid_err(client, "can't add hid device: %d\n", ret);
 		goto err_mem_free;
 	}
+
+	ILI_INFO("---- %s ----\n", __func__);
 
 	return 0;
 
@@ -1103,6 +1100,7 @@ static int i2c_hid_core_suspend(struct device *dev)
 	struct i2c_hid *ihid = i2c_get_clientdata(client);
 	struct hid_device *hid = ihid->hid;
 	int ret;
+	int wake_status;
 
 	if (hid->driver && hid->driver->suspend) {
 		ret = hid->driver->suspend(hid, PMSG_SUSPEND);
@@ -1115,8 +1113,16 @@ static int i2c_hid_core_suspend(struct device *dev)
 
 	disable_irq(client->irq);
 
-	if (!device_may_wakeup(&client->dev))
+	if (device_may_wakeup(&client->dev)) {
+		wake_status = enable_irq_wake(client->irq);
+		if (!wake_status)
+			ihid->irq_wake_enabled = true;
+		else
+			hid_warn(hid, "Failed to enable irq wake: %d\n",
+				wake_status);
+	} else {
 		i2c_hid_core_power_down(ihid);
+	}
 
 	return 0;
 }
@@ -1127,9 +1133,18 @@ static int i2c_hid_core_resume(struct device *dev)
 	struct i2c_client *client = to_i2c_client(dev);
 	struct i2c_hid *ihid = i2c_get_clientdata(client);
 	struct hid_device *hid = ihid->hid;
+	int wake_status;
 
-	if (!device_may_wakeup(&client->dev))
+	if (!device_may_wakeup(&client->dev)) {
 		i2c_hid_core_power_up(ihid);
+	} else if (ihid->irq_wake_enabled) {
+		wake_status = disable_irq_wake(client->irq);
+		if (!wake_status)
+			ihid->irq_wake_enabled = false;
+		else
+			hid_warn(hid, "Failed to disable irq wake: %d\n",
+				wake_status);
+	}
 
 	enable_irq(client->irq);
 
