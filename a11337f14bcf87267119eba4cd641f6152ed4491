@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef1e0974_d089c9cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2023-05-08T21:50:27Z",
+      "side": 1,
+      "message": "1) Can you please cherry-pick this to 5.15 and 6.1 kernels also (on ToT)?\n\n2) Given that is already merged to ToT, I\u0027m guessing we are OK to merge this for all platforms. (As opposite to only for intel-pineview config). But for the beta channel cherry-picks though, should we consider cherry-picking to only intel-pineview?",
+      "revId": "a11337f14bcf87267119eba4cd641f6152ed4491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
