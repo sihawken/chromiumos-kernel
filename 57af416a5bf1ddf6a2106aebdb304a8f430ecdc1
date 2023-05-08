@@ -16,6 +16,24 @@
       "message": "already merged here https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4499699",
       "revId": "57af416a5bf1ddf6a2106aebdb304a8f430ecdc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6194d28b_a587e5f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314790
+      },
+      "writtenOn": "2023-05-08T03:19:10Z",
+      "side": 1,
+      "message": "oh sorry it was on 6.1 .. ignore above comment",
+      "parentUuid": "4c23581a_924b6f9b",
+      "revId": "57af416a5bf1ddf6a2106aebdb304a8f430ecdc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
