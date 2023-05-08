@@ -98,6 +98,12 @@
 	};
 };
 
+&cros_ec {
+	cbas {
+		compatible = "google,cros-cbas";
+	};
+};
+
 &dsi0 {
 	status = "okay";
 	#address-cells = <1>;
