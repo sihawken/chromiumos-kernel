@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eba3381_52650e30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-05-08T03:02:07Z",
+      "side": 1,
+      "message": "A fix for this patch is still pending on the mailing list, but I think it\u0027s okay to land this first given that nobody on `chromeos-5.10` is using this driver.",
+      "revId": "dd29800285b959a84b31f672d1a43a506334152a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
