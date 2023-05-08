@@ -112,6 +112,7 @@
 		avee-supply = <&en_pp6000_mipi_disp_150ma>;
 		pp1800-supply = <&mt6366_vio18_reg>;
 		backlight = <&backlight_lcd0>;
+		rotation = <270>;
 		port {
 			panel_in: endpoint {
 				remote-endpoint = <&dsi_out>;
