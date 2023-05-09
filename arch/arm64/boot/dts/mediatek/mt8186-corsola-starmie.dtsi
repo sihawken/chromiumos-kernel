@@ -143,7 +143,7 @@
 	touchscreen: touchscreen@41 {
 		status = "okay";
 
-		compatible = "goodix,gt7375p";
+		compatible = "ilitek,ili9882t";
 		reg = <0x41>;
 		interrupt-parent = <&pio>;
 		interrupts = <12 IRQ_TYPE_LEVEL_LOW>;
