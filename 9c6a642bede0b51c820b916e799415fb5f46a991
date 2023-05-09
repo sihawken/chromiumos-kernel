@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa99351_3588d3c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-05-09T15:58:19Z",
+      "side": 1,
+      "message": "From the next CL, it looks like it is not worth merging in 4.x kernels.",
+      "revId": "9c6a642bede0b51c820b916e799415fb5f46a991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
