@@ -22,6 +22,30 @@
       },
       "revId": "4bf5f0fd97601d33a9df55577e66917efd6f55e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a7fa912_7228340b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-05-09T03:38:56Z",
+      "side": 1,
+      "message": "Update Himax83102 V1.1 Spec.https://partnerissuetracker.corp.google.com/issues/279991144#comment18",
+      "parentUuid": "79c2609f_cf85f925",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "4bf5f0fd97601d33a9df55577e66917efd6f55e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
