@@ -17,6 +17,8 @@
 #ifndef __T7XX_MONITOR_H__
 #define __T7XX_MONITOR_H__
 
+#define BROM_SUPPORT_ENABLE 1
+
 #include <linux/bits.h>
 #include <linux/sched.h>
 #include <linux/spinlock.h>
@@ -85,6 +87,9 @@ struct t7xx_fsm_ctl {
 	struct t7xx_modem	*md;
 	enum md_state		md_state;
 	unsigned int		curr_state;
+#ifdef BROM_SUPPORT_ENABLE
+	struct timer_list	event_check_timer;
+#endif
 	struct list_head	command_queue;
 	struct list_head	event_queue;
 	wait_queue_head_t	command_wq;

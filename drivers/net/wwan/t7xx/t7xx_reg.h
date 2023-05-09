@@ -21,6 +21,7 @@
 
 #include <linux/bits.h>
 
+#define BROM_SUPPORT_ENABLE 1
 /* Device base address offset */
 #define MHCCIF_RC_DEV_BASE			0x10024000
 
@@ -103,6 +104,9 @@ enum t7xx_pm_resume_state {
 
 enum host_event_e {
 	HOST_EVENT_INIT = 0,
+#ifdef BROM_SUPPORT_ENABLE
+	BROM_DLPT_NOTY = 0x2,
+#endif
 	FASTBOOT_DL_NOTIFY = 0x3,
 };
 
@@ -120,6 +124,18 @@ enum lk_event_id {
 	LK_EVENT_CREATE_POST_DL_PORT = 2,
 	LK_EVENT_RESET = 7,
 };
+
+#ifdef BROM_SUPPORT_ENABLE
+#define MISC_BROM_EVENT_MASK			GENMASK(7, 4)
+enum brom_event_id {
+	BROM_EVENT_NORMAL = 0,
+	BROM_EVENT_JUMP_BL = 1,
+	BROM_EVENT_TIME_OUT = 2,
+	BROM_EVENT_JUMP_DA = 3,
+	BROM_EVENT_CREATE_DL_PORT = 4,
+	BROM_EVENT_RESET = 7,
+};
+#endif
 
 #define MISC_STAGE_MASK				GENMASK(2, 0)
 

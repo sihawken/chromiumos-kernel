@@ -31,6 +31,8 @@
 #include "t7xx_cldma.h"
 #include "t7xx_pci.h"
 
+#define BROM_SUPPORT_ENABLE 1
+
 #define CLDMA_JUMBO_BUFF_SZ		(63 * 1024 + sizeof(struct ccci_header))
 #define CLDMA_SHARED_Q_BUFF_SZ		3584
 #define CLDMA_DEDICATED_Q_BUFF_SZ	2048
@@ -113,6 +115,9 @@ struct cldma_ctrl {
 	bool is_late_init;
 };
 
+#ifdef BROM_SUPPORT_ENABLE
+#define CLDMA_Q_IDX_BROM_DL	0
+#endif
 #define CLDMA_Q_IDX_DUMP 1
 #define GPD_FLAGS_HWO		BIT(0)
 #define GPD_FLAGS_IOC		BIT(7)

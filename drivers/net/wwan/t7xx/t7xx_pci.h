@@ -17,6 +17,7 @@
 #ifndef __T7XX_PCI_H__
 #define __T7XX_PCI_H__
 
+#define BROM_SUPPORT_ENABLE 1
 #include <linux/completion.h>
 #include <linux/irqreturn.h>
 #include <linux/mutex.h>
@@ -83,6 +84,9 @@ struct t7xx_pci_dev {
 	struct dentry		*debugfs_dir;
 #endif
 	struct t7xx_devlink     *dl;
+#ifdef BROM_SUPPORT_ENABLE
+	struct t7xx_brom        *brom;
+#endif
 };
 
 enum t7xx_pm_id {
