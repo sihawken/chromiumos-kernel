@@ -1301,16 +1301,55 @@ static int gic_retrigger(struct irq_data *data)
 }
 
 #ifdef CONFIG_CPU_PM
+
+#define GICR_NUM_IPRIORITYR	8
+
+static DEFINE_PER_CPU(u32 [GICR_NUM_IPRIORITYR], saved_priority);
+
+static void gic_save_priority(void)
+{
+	void __iomem *rbase = gic_data_rdist_sgi_base();
+	int i;
+
+	if (!gic_supports_nmi())
+		return;
+
+	for (i = 0; i < (GICR_NUM_IPRIORITYR * 4) && i < gic_data.ppi_nr + 16; i += 4) {
+		u32 pri = readl_relaxed(rbase + GICR_IPRIORITYR0 + i);
+
+		this_cpu_write(saved_priority[i], pri);
+	}
+}
+
+static void gic_restore_priority(void)
+{
+	void __iomem *rbase = gic_data_rdist_sgi_base();
+	int i;
+
+	if (!gic_supports_nmi())
+		return;
+
+	for (i = 0; i < (GICR_NUM_IPRIORITYR * 4) && i < gic_data.ppi_nr + 16; i += 4) {
+		u32 pri = this_cpu_read(saved_priority[i]);
+
+		writel_relaxed(pri, rbase + GICR_IPRIORITYR0 + i);
+	}
+}
+
 static int gic_cpu_pm_notifier(struct notifier_block *self,
 			       unsigned long cmd, void *v)
 {
 	if (cmd == CPU_PM_EXIT) {
+		gic_restore_priority();
 		if (gic_dist_security_disabled())
 			gic_enable_redist(true);
 		gic_cpu_sys_reg_init();
-	} else if (cmd == CPU_PM_ENTER && gic_dist_security_disabled()) {
-		gic_write_grpen1(0);
-		gic_enable_redist(false);
+	} else if (cmd == CPU_PM_ENTER) {
+		if (gic_dist_security_disabled()) {
+			gic_write_grpen1(0);
+			gic_enable_redist(false);
+		}
+		gic_save_priority();
 	}
 	return NOTIFY_OK;
 }
