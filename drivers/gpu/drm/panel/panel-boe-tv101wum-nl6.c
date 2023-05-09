@@ -1805,7 +1805,8 @@ static int boe_panel_probe(struct mipi_dsi_device *dsi)
 	dsi->lanes = desc->lanes;
 	dsi->format = desc->format;
 	dsi->mode_flags = desc->mode_flags;
-	dsi->mode_flags = desc->vdo_per_frame_lp_enable;
+	dsi->vdo_per_frame_lp_enable = desc->vdo_per_frame_lp_enable;
+
 	boe->desc = desc;
 	boe->dsi = dsi;
 	ret = boe_panel_add(boe);
