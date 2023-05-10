@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d65d8b4_c18966ee",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 5598,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-05-10T06:41:30Z",
+      "side": 1,
+      "message": "Can this cause double free?",
+      "range": {
+        "startLine": 5589,
+        "startChar": 0,
+        "endLine": 5598,
+        "endChar": 1
+      },
+      "revId": "c4e2ad09d0667c31758416d8253159587515a8d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
