@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4e7be13_960f6e39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-05-10T03:31:09Z",
+      "side": 1,
+      "message": "Now I realized the first three patches of the series need to be pulled down first. I can do that one.",
+      "revId": "eb92a7f6d0c7aabe8643e471a606c4dd7a1b69b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
