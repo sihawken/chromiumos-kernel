@@ -22,6 +22,30 @@
       },
       "revId": "ada487ba3ad97f16af8bc0eab5f38961eb4b38c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d109712_91d91a05",
+        "filename": "mm/zsmalloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-05-11T01:20:13Z",
+      "side": 0,
+      "message": "If zspage is not empty then we don\u0027t free_zspage() it, we jump over to out label. In upstream we have zsmalloc writeback code there, which I didn\u0027t cherry-pick/backport.\n\nOur code\n```\nif (fullness !\u003d 0)\n    goto out;\nfree_zspage();\n```\n\nUpstream code\n```\nif (fullness \u003d\u003d 0)\n    free_zspage();\n```",
+      "parentUuid": "9f42b6dd_604b4a8a",
+      "range": {
+        "startLine": 1457,
+        "startChar": 1,
+        "endLine": 1457,
+        "endChar": 26
+      },
+      "revId": "ada487ba3ad97f16af8bc0eab5f38961eb4b38c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
