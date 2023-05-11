@@ -52,6 +52,7 @@ struct cros_ec_debugfs {
 	/* EC panicinfo */
 	struct debugfs_blob_wrapper panicinfo_blob;
 	struct notifier_block notifier_panic;
+	struct debugfs_blob_wrapper memdump_blob;
 };
 
 /*
@@ -440,6 +441,121 @@ free:
 	return ret;
 }
 
+static size_t append_to_buffer(uint8_t *buffer, size_t buffer_size,
+			       size_t *offset, uint8_t *data, size_t data_size)
+{
+	if (*offset + data_size > buffer_size) {
+		dev_err(NULL, "Buffer overflow\n");
+		return 0;
+	}
+	memcpy(buffer + *offset, data, data_size);
+	*offset += data_size;
+	return data_size;
+}
+
+static int cros_ec_create_memdump(struct cros_ec_debugfs *debug_info)
+{
+
+	struct cros_ec_dev *ec = debug_info->ec;
+	int ret;
+	int entry_count;
+	uint8_t *dump;
+	size_t dump_offset;
+	size_t dump_size;
+	uint32_t entry_address;
+	uint32_t entry_offset;
+	uint32_t entry_size;
+	struct {
+		uint16_t file_version;
+	} __packed memdump_header = { .file_version = 0 };
+	struct {
+		struct cros_ec_command msg;
+		union {
+			struct ec_response_memory_dump_get_metadata
+				get_metadata_resp;
+			struct ec_params_memory_dump_get_entry_info
+				get_entry_info_params;
+			struct ec_response_memory_dump_get_entry_info
+				get_entry_info_resp;
+			struct ec_params_memory_dump_read_memory
+				read_memory_params;
+			uint8_t read_memory_resp[1024];
+		};
+	} buf;
+
+	buf.msg.command = EC_CMD_MEMORY_DUMP_GET_METADATA;
+	buf.msg.outsize = 0;
+	buf.msg.insize = sizeof(struct ec_response_memory_dump_get_metadata);
+	ret = cros_ec_cmd_xfer_status(ec->ec_dev, &buf.msg);
+	if (ret <= 0) {
+		dev_err(ec->dev, "Get metadata failed\n");
+		return -1;
+	}
+	entry_count = buf.get_metadata_resp.memory_dump_entry_count;
+
+	/* Allocate memory for the dump. */
+	dump_size =
+		sizeof(memdump_header) +
+		sizeof(struct ec_response_memory_dump_get_metadata) +
+		entry_count *
+			sizeof(struct ec_response_memory_dump_get_entry_info) +
+		buf.get_metadata_resp.memory_dump_total_size;
+	dump = devm_kzalloc(ec->dev, dump_size, GFP_KERNEL);
+	if (!dump)
+		return -ENOMEM;
+
+	append_to_buffer(dump, dump_size, &dump_offset,
+			 (uint8_t *)&memdump_header, sizeof(memdump_header));
+
+	append_to_buffer(dump, dump_size, &dump_offset,
+			 (uint8_t *)&buf.get_metadata_resp,
+			 sizeof(buf.get_metadata_resp));
+	for (int entry_index = 0; entry_index < entry_count; entry_index++) {
+		buf.msg.command = EC_CMD_MEMORY_DUMP_GET_ENTRY_INFO;
+		buf.msg.outsize = sizeof(buf.get_entry_info_params);
+		buf.msg.insize = sizeof(buf.get_entry_info_resp);
+		buf.get_entry_info_params.memory_dump_entry_index = entry_index;
+		ret = cros_ec_cmd_xfer_status(ec->ec_dev, &buf.msg);
+		if (ret <= 0) {
+			dev_err(ec->dev, "Get entry info failed\n");
+			goto free;
+		}
+		append_to_buffer(dump, dump_size, &dump_offset,
+				 (uint8_t *)&buf.get_entry_info_resp,
+				 sizeof(buf.get_entry_info_resp));
+		entry_offset = 0;
+		entry_address = buf.get_entry_info_resp.address;
+		entry_size = buf.get_entry_info_resp.size;
+		while (entry_offset < entry_size) {
+			buf.msg.command = EC_CMD_MEMORY_DUMP_READ_MEMORY;
+			buf.msg.outsize = sizeof(buf.read_memory_params);
+			buf.msg.insize = sizeof(buf.read_memory_resp);
+			buf.read_memory_params.memory_dump_entry_index =
+				entry_index;
+			buf.read_memory_params.address =
+				entry_address + entry_offset;
+			buf.read_memory_params.size = entry_size - entry_offset;
+			ret = cros_ec_cmd_xfer_status(ec->ec_dev, &buf.msg);
+			if (ret <= 0) {
+				dev_err(ec->dev, "Read memory failed\n");
+				goto free;
+			}
+			append_to_buffer(dump, dump_size, &dump_offset,
+					 buf.read_memory_resp, ret);
+			entry_offset += ret;
+		}
+	}
+
+	debug_info->memdump_blob.data = dump;
+	debug_info->memdump_blob.size = dump_size;
+	debugfs_create_blob("memdump", S_IFREG | 0444, debug_info->dir,
+			    &debug_info->memdump_blob);
+	return 0;
+free:
+	devm_kfree(ec->dev, dump);
+	return -1;
+}
+
 static int cros_ec_debugfs_panic_event(struct notifier_block *nb,
 				       unsigned long queued_during_suspend, void *_notify)
 {
@@ -452,6 +568,10 @@ static int cros_ec_debugfs_panic_event(struct notifier_block *nb,
 		/* Block until log poll work finishes */
 		flush_delayed_work(&debug_info->log_poll_work);
 	}
+
+	cros_ec_create_panicinfo(debug_info);
+
+	cros_ec_create_memdump(debug_info);
 
 	return NOTIFY_DONE;
 }
