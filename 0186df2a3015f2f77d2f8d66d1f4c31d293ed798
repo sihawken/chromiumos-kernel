@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eeaeda3_9ddf3a5a",
+        "filename": "drivers/media/platform/camx/cam_icp/cam_icp_subdev.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-05-11T11:49:35Z",
+      "side": 1,
+      "message": "First, `rc` is never returned. Second, should all these `goto end` increment back `g_icp_dev-\u003eopen_cnt`? Or simply move `g_icp_dev-\u003eopen_cnt--` down as the last thing this function does before icp_lock unlock? Similarly to what cam_icp_subdev_open() does.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 11
+      },
+      "revId": "0186df2a3015f2f77d2f8d66d1f4c31d293ed798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9449f52b_12b8ac98",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-05-11T11:49:35Z",
+      "side": 1,
+      "message": "Error handling? What if this fails? Put task?",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 23
+      },
+      "revId": "0186df2a3015f2f77d2f8d66d1f4c31d293ed798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07cf5bdc_1836c518",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-05-11T11:49:35Z",
+      "side": 1,
+      "message": "What if this fails? Put task?",
+      "range": {
+        "startLine": 548,
+        "startChar": 0,
+        "endLine": 549,
+        "endChar": 23
+      },
+      "revId": "0186df2a3015f2f77d2f8d66d1f4c31d293ed798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ce8b06d_73696efe",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 3287,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-05-11T11:49:35Z",
+      "side": 1,
+      "message": "Put task if enqueue fails?",
+      "range": {
+        "startLine": 3286,
+        "startChar": 0,
+        "endLine": 3287,
+        "endChar": 23
+      },
+      "revId": "0186df2a3015f2f77d2f8d66d1f4c31d293ed798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c46bf305_8bea706c",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 3331,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-05-11T11:49:35Z",
+      "side": 1,
+      "message": "Put task?",
+      "range": {
+        "startLine": 3330,
+        "startChar": 0,
+        "endLine": 3331,
+        "endChar": 12
+      },
+      "revId": "0186df2a3015f2f77d2f8d66d1f4c31d293ed798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43cc6db9_7d98027c",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 3364,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-05-11T11:49:35Z",
+      "side": 1,
+      "message": "This return is not needed. What we need here is to put `task`?",
+      "range": {
+        "startLine": 3363,
+        "startChar": 0,
+        "endLine": 3364,
+        "endChar": 12
+      },
+      "revId": "0186df2a3015f2f77d2f8d66d1f4c31d293ed798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04329337_87b4cb27",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 4374,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-05-11T11:49:35Z",
+      "side": 1,
+      "message": "What happens to the `task` if this function fails?",
+      "range": {
+        "startLine": 4373,
+        "startChar": 0,
+        "endLine": 4374,
+        "endChar": 23
+      },
+      "revId": "0186df2a3015f2f77d2f8d66d1f4c31d293ed798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be9efa3c_9541e00f",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 4462,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-05-11T11:49:35Z",
+      "side": 1,
+      "message": "No `cam_req_mgr_workq_enqueue_task()` error handling?",
+      "range": {
+        "startLine": 4461,
+        "startChar": 0,
+        "endLine": 4462,
+        "endChar": 23
+      },
+      "revId": "0186df2a3015f2f77d2f8d66d1f4c31d293ed798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d906d98b_e6f241f5",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 4734,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-05-11T11:49:35Z",
+      "side": 1,
+      "message": "This should put task?",
+      "range": {
+        "startLine": 4733,
+        "startChar": 0,
+        "endLine": 4734,
+        "endChar": 12
+      },
+      "revId": "0186df2a3015f2f77d2f8d66d1f4c31d293ed798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926cb9eb_1306193f",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 4781,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-05-11T11:49:35Z",
+      "side": 1,
+      "message": "This should put task?",
+      "range": {
+        "startLine": 4780,
+        "startChar": 0,
+        "endLine": 4781,
+        "endChar": 12
+      },
+      "revId": "0186df2a3015f2f77d2f8d66d1f4c31d293ed798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
