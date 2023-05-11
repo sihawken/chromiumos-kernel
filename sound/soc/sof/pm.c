@@ -78,6 +78,9 @@ static int sof_resume(struct device *dev, bool runtime_resume)
 	u32 old_state = sdev->dsp_power_state.state;
 	int ret;
 
+	dev_err(sdev->dev, "%s: enter, runtime_resume=%d\n", __func__,
+		runtime_resume);
+
 	/* do nothing if dsp resume callbacks are not set */
 	if (!runtime_resume && !sof_ops(sdev)->resume)
 		return 0;
@@ -173,6 +176,8 @@ static int sof_resume(struct device *dev, bool runtime_resume)
 			dev_err(sdev->dev, "ctx_restore IPC error during resume: %d\n", ret);
 	}
 
+	dev_err(sdev->dev, "%s: exit, ret=%d\n", __func__, ret);
+
 	return ret;
 }
 
@@ -184,6 +189,9 @@ static int sof_suspend(struct device *dev, bool runtime_suspend)
 	pm_message_t pm_state;
 	u32 target_state = snd_sof_dsp_power_target(sdev);
 	int ret;
+
+	dev_err(sdev->dev, "%s: enter, runtime_suspend=%d\n", __func__,
+		runtime_suspend);
 
 	/* do nothing if dsp suspend callback is not set */
 	if (!runtime_suspend && !sof_ops(sdev)->suspend)
@@ -270,6 +278,8 @@ suspend:
 	/* reset FW state */
 	sof_set_fw_state(sdev, SOF_FW_BOOT_NOT_STARTED);
 	sdev->enabled_cores_mask = 0;
+
+	dev_err(sdev->dev, "%s: exit, ret=%d\n", __func__, ret);
 
 	return ret;
 }
