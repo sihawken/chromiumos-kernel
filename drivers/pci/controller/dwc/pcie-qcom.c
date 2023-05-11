@@ -1273,6 +1273,7 @@ static int qcom_pcie_init_2_7_0(struct qcom_pcie *pcie)
 	val |= BIT(4);
 	writel(val, pcie->parf + PCIE20_PARF_MHI_CLOCK_RESET_CTRL);
 
+<<<<<<< HEAD   (85427a UPSTREAM: ASoC: cs35l41: Only disable internal boost)
 	/* Enable L1 and L1SS */
 	val = readl(pcie->parf + PCIE20_PARF_PM_CTRL);
 	val &= ~REQ_NOT_ENTR_L1;
@@ -1283,6 +1284,11 @@ static int qcom_pcie_init_2_7_0(struct qcom_pcie *pcie)
 		val |= BIT(31);
 		writel(val, pcie->parf + PCIE20_PARF_AXI_MSTR_WR_ADDR_HALT);
 	}
+=======
+	val = readl(pcie->parf + PCIE20_PARF_AXI_MSTR_WR_ADDR_HALT_V2);
+	val |= BIT(31);
+	writel(val, pcie->parf + PCIE20_PARF_AXI_MSTR_WR_ADDR_HALT_V2);
+>>>>>>> BRANCH (b0ece6 Linux 5.15.111)
 
 	return 0;
 err_disable_clocks:

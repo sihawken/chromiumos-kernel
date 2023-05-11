@@ -437,9 +437,12 @@ struct msm_gpu *adreno_load_gpu(struct drm_device *dev)
 	 * booting the gpu, go ahead and enable runpm:
 	 */
 	pm_runtime_enable(&pdev->dev);
+<<<<<<< HEAD   (85427a UPSTREAM: ASoC: cs35l41: Only disable internal boost)
 
 	/* Make sure pm runtime is active and reset any previous errors */
 	pm_runtime_set_active(&pdev->dev);
+=======
+>>>>>>> BRANCH (b0ece6 Linux 5.15.111)
 
 	ret = pm_runtime_get_sync(&pdev->dev);
 	if (ret < 0) {

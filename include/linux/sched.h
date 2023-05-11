@@ -533,7 +533,7 @@ struct sched_statistics {
 	u64				nr_wakeups_passive;
 	u64				nr_wakeups_idle;
 #endif
-};
+} ____cacheline_aligned;
 
 struct sched_entity {
 	/* For load-balancing: */
@@ -548,8 +548,6 @@ struct sched_entity {
 	u64				prev_sum_exec_runtime;
 
 	u64				nr_migrations;
-
-	struct sched_statistics		statistics;
 
 #ifdef CONFIG_FAIR_GROUP_SCHED
 	int				depth;
@@ -814,9 +812,13 @@ struct task_struct {
 	struct uclamp_se		uclamp[UCLAMP_CNT];
 #endif
 
+<<<<<<< HEAD   (85427a UPSTREAM: ASoC: cs35l41: Only disable internal boost)
 #ifdef CONFIG_PROC_LATSENSE
 	int proc_latency_sensitive;
 #endif
+=======
+	struct sched_statistics         stats;
+>>>>>>> BRANCH (b0ece6 Linux 5.15.111)
 
 #ifdef CONFIG_PREEMPT_NOTIFIERS
 	/* List of struct preempt_notifier: */
