@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c155f241_133783fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-05-11T01:43:17Z",
+      "side": 1,
+      "message": "The `zspage-\u003efullness \u003d ZS_EMPTY` chunk that seanbot complaints about is also from the zsmalloc writeback code that we didn\u0027t cherry-pick.\n\n```\n@@ -2688,7 +2700,7 @@ static int zs_reclaim_page(struct zs_pool *pool, unsigned int retries)\n                         * while the page is removed from the pool. Fix it\n                         * up for the check in __free_zspage().\n                         */\n-                       zspage-\u003efullness \u003d ZS_EMPTY;\n+                       zspage-\u003efullness \u003d ZS_INUSE_RATIO_0;\n \n                        __free_zspage(pool, class, zspage);\n                        spin_unlock(\u0026pool-\u003elock);\n```",
+      "revId": "847b9716f299e218f575863d6f225068fa582650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
