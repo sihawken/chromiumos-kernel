@@ -22,6 +22,30 @@
       },
       "revId": "c4e2ad09d0667c31758416d8253159587515a8d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "045086fe_eb3089bd",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 5598,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-05-11T08:30:14Z",
+      "side": 1,
+      "message": "deinit is called from cam_isp_dev_remove, which is handled by the platform driver, so it shouldn\u0027t be called if the corresponding probe (and hence init) fails. So double free should not happen.",
+      "parentUuid": "3d65d8b4_c18966ee",
+      "range": {
+        "startLine": 5589,
+        "startChar": 0,
+        "endLine": 5598,
+        "endChar": 1
+      },
+      "revId": "c4e2ad09d0667c31758416d8253159587515a8d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
