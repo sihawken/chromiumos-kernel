@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f42b6dd_604b4a8a",
+        "filename": "mm/zsmalloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-05-11T00:49:59Z",
+      "side": 0,
+      "message": "I\u0027m confused by this part, upstream it\u0027s `if (fullness \u003d\u003d ZS_EMPTY)` why in 6.1 is it !\u003d, is there something missing here? Perhaps a `Fixes:` that could be applied to allow this to be a clean UPSTREAM pick?",
+      "range": {
+        "startLine": 1457,
+        "startChar": 1,
+        "endLine": 1457,
+        "endChar": 26
+      },
+      "revId": "ada487ba3ad97f16af8bc0eab5f38961eb4b38c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
