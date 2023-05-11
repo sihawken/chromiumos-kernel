@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d3a233_5026d011",
+        "filename": "drivers/media/platform/camx/cam_jpeg/cam_jpeg_dev.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-05-11T11:53:53Z",
+      "side": 1,
+      "message": "Either rollback -\u003eopen_cnt or move `-\u003eopen_cnt--` down as the last step this function does?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 2
+      },
+      "revId": "b4366b3cacfa0b9d3990bd88b0d242e01f3f4a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
