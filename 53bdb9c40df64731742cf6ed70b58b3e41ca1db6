@@ -68,6 +68,23 @@
       "message": "Fair enough.",
       "revId": "53bdb9c40df64731742cf6ed70b58b3e41ca1db6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b02641_adf36a9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2023-05-12T22:40:46Z",
+      "side": 1,
+      "message": "This seems to include https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d7c022f516fbe2d4b1b4abdd1c4b7687ec81a6ed9 as well.  Can you cherry-pick it separately?\n\nThe order of commits should be, from newer to older,\n\n```\n9f1ecfc5dcb4 drm/scheduler: Fix lockup in drm_sched_entity_kill()\n2fdb8a8f07c2 drm/scheduler: rework entity flush, kill and fini\n7c022f516fbe drm/scheduler: fix fence ref counting\n...\n```",
+      "revId": "53bdb9c40df64731742cf6ed70b58b3e41ca1db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
