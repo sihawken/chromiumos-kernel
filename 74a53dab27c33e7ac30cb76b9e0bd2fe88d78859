@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c833c34_59db9815",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2023-05-12T23:47:59Z",
+      "side": 1,
+      "message": "I\u0027ve rebased to ToT",
+      "parentUuid": "194a9337_b69d8d62",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "74a53dab27c33e7ac30cb76b9e0bd2fe88d78859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68f05992_445a32a8",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-11T21:56:02Z",
       "side": 1,
       "message": "Please describe the tests that you performed. See guidelines at https://chromium.googlesource.com/chromiumos/docs/+/HEAD/contributing.md#describe-testing-performed",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 36
+      },
+      "revId": "74a53dab27c33e7ac30cb76b9e0bd2fe88d78859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f17af1ba_1825abfa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2023-05-12T23:47:59Z",
+      "side": 1,
+      "message": "Given the urgency we\u0027re going to land those CLs to ToT so regression tests can run over the weekend. Please update the testing information on the bug soon so we can cherry-pick to the release branches",
+      "parentUuid": "68f05992_445a32a8",
       "range": {
         "startLine": 20,
         "startChar": 5,
