@@ -2446,7 +2446,6 @@
 					"apu_mbox";
 			interrupts = <GIC_SPI 424 IRQ_TYPE_LEVEL_HIGH 0>;
 			interrupt-names = "apu_logtop";
-			dma-ranges = <0x0 0x40000000 0x0 0x40000000 0x0 0xc0000000>;
 			iommus = <&iommu_apu1 M4U_PORT_L1_APU_CODE>;
 			status = "disabled";
 		};
@@ -2526,8 +2525,7 @@
 			iommu_apu0 = <&iommu_apu0>;
 			iommu_apu1 = <&iommu_apu1>;
 
-			dma-ranges = <0x0 0x40000000 0x0 0x40000000 0x0 0xc0000000>;
-			iommus = <&iommu_apu0 M4U_PORT_L0_APU_CODE>;
+			iommus = <&iommu_apu0 M4U_PORT_L0_APU_SECURE>;
 
 			interrupts = <GIC_SPI 425 IRQ_TYPE_LEVEL_HIGH 0>,
 					<GIC_SPI 412 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -2875,7 +2873,6 @@
 			compatible = "mediatek, apu_mem_code";
 			type = <1>;
 			mask = /bits/ 64 <0x00000003ffffffff>;
-			dma-ranges = <0x0 0x40000000 0x0 0x40000000 0x0 0xc0000000>;
 			iommus = <&iommu_apu0 M4U_PORT_L0_APU_CODE>;
 			status = "disabled";
 		};
@@ -2884,7 +2881,6 @@
 			compatible = "mediatek, apu_mem_data";
 			type = <2>;
 			mask = /bits/ 64 <0x00000003ffffffff>;
-			dma-ranges = <0x1 0x0 0x0 0x40000000 0x3 0x0>;
 			iommus = <&iommu_apu0 M4U_PORT_L0_APU_DATA>;
 			status = "disabled";
 		};

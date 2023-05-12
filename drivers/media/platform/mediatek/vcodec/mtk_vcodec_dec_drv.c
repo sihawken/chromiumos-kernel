@@ -142,7 +142,7 @@ static int mtk_vcodec_dec_set_dma_mask(struct device *dev)
 	int ret = 0;
 
 	if (of_device_is_compatible(dev->of_node, "mediatek,mt8173-vcodec-dec") ||
-	    of_device_is_compatible(dev->of_node, "mediatek,mt8183-vcodec-dec"));
+	    of_device_is_compatible(dev->of_node, "mediatek,mt8183-vcodec-dec"))
 		return ret;
 
 	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(34));
