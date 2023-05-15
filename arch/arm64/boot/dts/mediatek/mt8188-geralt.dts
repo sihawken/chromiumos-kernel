@@ -353,12 +353,13 @@
 		nuvoton,sar-threshold-num = <4>;
 		nuvoton,sar-threshold = <0xc 0x1e 0x38 0x60>;
 		nuvoton,sar-hysteresis = <1>;
-		nuvoton,sar-voltage = <0>;
+		nuvoton,sar-voltage = <6>;
 		nuvoton,sar-compare-time = <0>;
 		nuvoton,sar-sampling-time = <0>;
 		nuvoton,short-key-debounce = <2>;
 		nuvoton,jack-insert-debounce = <7>;
 		nuvoton,jack-eject-debounce = <7>;
+		nuvoton,adc-delay-ms = <300>;
 		status = "okay";
 	};
 
