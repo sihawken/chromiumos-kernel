@@ -16,6 +16,24 @@
       "message": "Are we reverting this because",
       "revId": "3518cec51fd88d762ddcd4e8ae6d3461e88b7e84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3ece79a_577bbb74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-05-15T16:26:46Z",
+      "side": 1,
+      "message": "We\u0027re reverting this because the FROMLIST version we landed differs from the UPSTREAM one that eventually made it through review.\n\nPartially it\u0027s to reduce how the kernel differs from upstream, and also some of the fixes around this patch are related to memory leaks and landing the upstream version is a speculative attempt at addressing some crash reports that we\u0027ve seen.",
+      "parentUuid": "0dfb6cad_fab2a69f",
+      "revId": "3518cec51fd88d762ddcd4e8ae6d3461e88b7e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
