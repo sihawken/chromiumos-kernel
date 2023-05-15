@@ -472,35 +472,9 @@ static void mt8188_rv_cg_ungating(struct mtk_apu *apu)
 	iowrite32(0x1, apu->md32_sysctrl + MD32_CLK_EN);
 }
 
-static void mt8188_rv_cachedump(struct mtk_apu *apu)
-{
-	int offset;
-	unsigned long flags;
-
-	struct apu_coredump *coredump =
-		(struct apu_coredump *) apu->coredump_buf;
-
-	spin_lock_irqsave(&apu->reg_lock, flags);
-	/* set APU_UP_SYS_DBG_EN for cache dump enable through normal APB */
-	iowrite32(ioread32(apu->md32_sysctrl + DBG_BUS_SEL) |
-		APU_UP_SYS_DBG_EN, apu->md32_sysctrl + DBG_BUS_SEL);
-	spin_unlock_irqrestore(&apu->reg_lock, flags);
-
-	for (offset = 0; offset < CACHE_DUMP_SIZE/sizeof(uint32_t); offset++)
-		coredump->cachedump[offset] =
-			ioread32(apu->md32_cache_dump + offset*sizeof(uint32_t));
-
-	spin_lock_irqsave(&apu->reg_lock, flags);
-	/* clear APU_UP_SYS_DBG_EN */
-	iowrite32(ioread32(apu->md32_sysctrl + DBG_BUS_SEL) &
-		~(APU_UP_SYS_DBG_EN), apu->md32_sysctrl + DBG_BUS_SEL);
-	spin_unlock_irqrestore(&apu->reg_lock, flags);
-}
-
 const struct mtk_apu_platdata mt8188_platdata = {
 	.flags		= F_PRELOAD_FIRMWARE | F_AUTO_BOOT
 					| F_KERNALLOAD_IMAGE | F_MAP_IOVA | F_SECURE_BOOT,
-					// F_SECURE_BOOT & F_SECURE_COREDUMP is temporarily removed
 	.ops		= {
 		.init	= mt8188_rproc_init,
 		.exit	= mt8188_rproc_exit,
@@ -510,7 +484,6 @@ const struct mtk_apu_platdata mt8188_platdata = {
 		.apu_memmap_remove = mt8188_apu_memmap_remove,
 		.cg_gating = mt8188_rv_cg_gating,
 		.cg_ungating = mt8188_rv_cg_ungating,
-		.rv_cachedump = mt8188_rv_cachedump,
 		.power_on = mt8188_apu_power_on,
 		.power_off = mt8188_apu_power_off,
 		.irq_affin_init = mt8188_irq_affin_init,

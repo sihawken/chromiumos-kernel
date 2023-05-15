@@ -26,7 +26,6 @@
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_debug.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_regdump.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_loadimage.h>
 #include <linux/soc/mediatek/mtk_apu_secure.h>
 
@@ -106,7 +105,6 @@ static int __apu_run(struct rproc *rproc)
 		 * and use APUSYS_RV_TIMEOUT instead of
 		 * APUSYS_RV_BOOT_TIMEOUT to dump more info *
 		 */
-		apu_regdump();
 		apu->bypass_pwr_off_chk = true;
 		goto stop;
 	}
@@ -470,10 +468,6 @@ static int apu_probe(struct platform_device *pdev)
 	if (ret)
 		goto remove_apu_config_setup;
 
-	ret = apu_coredump_init(apu);
-	if (ret)
-		goto remove_apu_coredump;
-
 	ret = apu_dram_boot_init(apu);
 	if (ret)
 		goto remove_apu_dram_boot;
@@ -555,9 +549,6 @@ remove_apu_ipi:
 remove_apu_dram_boot:
 	apu_dram_boot_remove(apu);
 
-remove_apu_coredump:
-	apu_coredump_remove(apu);
-
 remove_apu_config_setup:
 	apu_config_remove(apu);
 
@@ -599,7 +590,6 @@ static int apu_remove(struct platform_device *pdev)
 	apu_debug_remove(apu);
 	apu_ipi_remove(apu);
 	apu_dram_boot_remove(apu);
-	apu_coredump_remove(apu);
 	apu_config_remove(apu);
 	apu_mem_remove(apu);
 	if (!hw_ops->apu_memmap_remove) {

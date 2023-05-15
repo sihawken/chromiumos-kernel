@@ -12,7 +12,6 @@
 #include <linux/slab.h>
 
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_regdump.h>
 
 #define PT_MAGIC (0x58901690)
 
@@ -92,15 +91,12 @@ int apu_procfs_init(struct platform_device *pdev)
 		goto out;
 	}
 
-	apu_regdump_init(pdev);
-
 out:
 	return ret;
 }
 
 void apu_procfs_remove(struct platform_device *pdev)
 {
-	remove_proc_entry("apusys_regdump", procfs_root);
 	remove_proc_entry("apusys_rv_xfile", procfs_root);
 	remove_proc_entry("apusys_rv_coredump", procfs_root);
 	remove_proc_entry("apusys_rv", NULL);
