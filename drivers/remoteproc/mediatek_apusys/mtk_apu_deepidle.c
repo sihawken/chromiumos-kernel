@@ -18,7 +18,6 @@
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_hw.h>
 #include <linux/soc/mediatek/mtk_apu_hw_logger.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_regdump.h>
 
 /* cmd */
 enum {
@@ -145,7 +144,6 @@ wait_for_warm_boot:
 				dev_info(dev, "%s: retry(%d) over %u seconds!\n",
 					__func__, retry, (wait_ms/1000));
 				dev_info(dev, "APU warm boot timeout!!\n");
-				apu_regdump();
 				/*
 				 * since exception is triggered
 				 * so bypass power off timeout check
@@ -164,7 +162,6 @@ wait_for_warm_boot:
 
 		if (ret == 0) {
 			dev_info(dev, "APU warm boot timeout!!\n");
-			apu_regdump();
 			apu->bypass_pwr_off_chk = true;
 			return -1;
 		}

@@ -13,6 +13,8 @@
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_ipi.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
 
+// Karl Todo: review whether there's dbg or coredump related code need to be removed
+
 struct mtk_apu;
 
 struct mtk_apu_hw_ops {
@@ -25,7 +27,6 @@ struct mtk_apu_hw_ops {
 	void (*apu_memmap_remove)(struct mtk_apu *apu);
 	void (*cg_gating)(struct mtk_apu *apu);
 	void (*cg_ungating)(struct mtk_apu *apu);
-	void (*rv_cachedump)(struct mtk_apu *apu);
 
 	/* power related ops */
 	int (*power_init)(struct mtk_apu *apu);
