@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0c14524_1259099c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 2020,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-05-16T04:58:52Z",
+      "side": 1,
+      "message": "Just to make sure, maybe this is `disp_mutex1`? (and on the other hand `mutex0@1c016000` should be `disp_mutex0`)",
+      "range": {
+        "startLine": 2020,
+        "startChar": 10,
+        "endLine": 2020,
+        "endChar": 21
+      },
+      "revId": "c8691ffce5f131f2056ff1c4bc1a5de390fed971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
