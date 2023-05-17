@@ -139,6 +139,24 @@
       "parentUuid": "5b5593c8_c050afc9",
       "revId": "53bdb9c40df64731742cf6ed70b58b3e41ca1db6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c28f164d_35a1ccdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541924
+      },
+      "writtenOn": "2023-05-17T07:01:00Z",
+      "side": 1,
+      "message": "Hi \nYou means cherry-pick 7c022f516fbe and push again, no need to abandon these six patches , right?",
+      "parentUuid": "79647733_a02c7264",
+      "revId": "53bdb9c40df64731742cf6ed70b58b3e41ca1db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
