@@ -969,8 +969,8 @@ SYSCALL_DEFINE5(mremap, unsigned long, addr, unsigned long, old_len,
 	if (old_len >= new_len) {
 		int retval;
 
-		retval = __do_munmap(mm, addr+new_len, old_len - new_len,
-				  &uf_unmap, true);
+		retval = __do_munmap(mm, addr + new_len, old_len - new_len,
+				     &uf_unmap, true, ON_BEHALF_OF_KERNEL);
 		if (retval < 0 && old_len != new_len) {
 			ret = retval;
 			goto out;
