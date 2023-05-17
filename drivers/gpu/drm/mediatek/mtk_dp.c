@@ -28,6 +28,7 @@
 #include <linux/regmap.h>
 #include <sound/hdmi-codec.h>
 #include <video/videomode.h>
+#include <linux/gpio/consumer.h>
 
 #include "mtk_dp_reg.h"
 
@@ -173,6 +174,7 @@ struct mtk_dp {
 	struct mtk_dp_train_info train_info;
 	enum mtk_dp_train_state train_state;
 	unsigned int input_fmt;
+	struct gpio_desc *test_gpio;
 
 	struct regmap *regs;
 	struct clk *dp_tx_clk;
@@ -803,7 +805,7 @@ static void mtk_dp_aux_set_cmd(struct mtk_dp *mtk_dp, u8 cmd, u32 addr)
 static void mtk_dp_aux_cmd_complete(struct mtk_dp *mtk_dp)
 {
 	mtk_dp_update_bits(mtk_dp, MTK_DP_AUX_P0_3650,
-			   BIT(MCU_ACK_TRAN_COMPLETE_AUX_TX_P0_SHIFT),
+			   BIT(8) | BIT(9),
 			   MCU_ACK_TRAN_COMPLETE_AUX_TX_P0_MASK |
 				   PHY_FIFO_RST_AUX_TX_P0_MASK |
 				   MCU_REQ_DATA_NUM_AUX_TX_P0_MASK);
@@ -826,6 +828,28 @@ static void mtk_dp_aux_read_rx_fifo(struct mtk_dp *mtk_dp, u8 *buf,
 				    size_t length, int read_delay)
 {
 	int read_pos;
+	//int wait_reply = MTK_DP_AUX_WAIT_REPLY_COUNT;
+	//u32 fifo_status;
+
+	dev_info(mtk_dp->dev, "xx[0x0008] = 0x%x\n", mtk_dp_read(mtk_dp, 8));
+	//dev_info(mtk_dp->dev, "wait 3618 fifo_status = 0x%x\n", mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3618));
+
+/*
+	while (--wait_reply) {
+		fifo_status = mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3618);
+		dev_info(mtk_dp->dev, "3618 fifo_status = 0x%x\n", fifo_status);
+
+		if (fifo_status &
+		    (AUX_RX_FIFO_WRITE_POINTER_AUX_TX_P0_MASK |
+		     AUX_RX_FIFO_FULL_AUX_TX_P0_MASK)) {
+			break;
+		}
+
+		usleep_range(100, 500);
+	}
+*/
+	//for (read_pos = 0; read_pos < 8; read_pos++)
+	//	dev_info(mtk_dp->dev, "xx[0x%x] = 0x%x\n", 0x3780 + read_pos * 4, mtk_dp_read(mtk_dp, 0x3780 + read_pos * 4));
 
 	mtk_dp_update_bits(mtk_dp, MTK_DP_AUX_P0_3620, 0,
 			   AUX_RD_MODE_AUX_TX_P0_MASK);
@@ -834,12 +858,15 @@ static void mtk_dp_aux_read_rx_fifo(struct mtk_dp *mtk_dp, u8 *buf,
 		mtk_dp_update_bits(mtk_dp, MTK_DP_AUX_P0_3620,
 				   BIT(AUX_RX_FIFO_R_PULSE_TX_P0_SHIFT),
 				   AUX_RX_FIFO_READ_PULSE_TX_P0_MASK);
-		usleep_range(read_delay, read_delay * 2);
+		//usleep_range(read_delay, read_delay * 2);
 		buf[read_pos] =
 			(u8)(mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3620) &
 			     AUX_RX_FIFO_READ_DATA_AUX_TX_P0_MASK >>
 				     AUX_RX_FIFO_READ_DATA_AUX_TX_P0_SHIFT);
 	}
+	
+	for (read_pos = 0; read_pos < 8; read_pos++)
+		dev_info(mtk_dp->dev, "xxx[0x%x] = 0x%x\n", 0x3780 + read_pos * 4, mtk_dp_read(mtk_dp, 0x3780 + read_pos * 4));
 }
 
 static void mtk_dp_aux_set_length(struct mtk_dp *mtk_dp, size_t length)
@@ -870,8 +897,8 @@ static int mtk_dp_aux_wait_for_completion(struct mtk_dp *mtk_dp, bool is_read)
 		u32 aux_irq_status;
 
 		if (is_read) {
-			u32 fifo_status =
-				mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3618);
+			u32 fifo_status = mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3618);
+			dev_info(mtk_dp->dev, "wait 3618 fifo_status = 0x%x\n", fifo_status);
 
 			if (fifo_status &
 			    (AUX_RX_FIFO_WRITE_POINTER_AUX_TX_P0_MASK |
@@ -881,7 +908,16 @@ static int mtk_dp_aux_wait_for_completion(struct mtk_dp *mtk_dp, bool is_read)
 		}
 
 		aux_irq_status = mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3640);
-		if (aux_irq_status & AUX_RX_RECV_COMPLETE_IRQ_TX_P0_MASK)
+		dev_info(mtk_dp->dev, "3640 aux_irq_status = 0x%x\n", aux_irq_status);
+		if (((aux_irq_status & 0xf0) == 0x70) && (aux_irq_status&BIT(3)) == 0) {
+			if (mtk_dp->test_gpio) {
+				gpiod_set_value(mtk_dp->test_gpio, 0);
+				usleep_range(10, 20);
+				gpiod_set_value(mtk_dp->test_gpio, 1);
+			}
+		}
+
+		if ((aux_irq_status & AUX_RX_RECV_COMPLETE_IRQ_TX_P0_MASK))
 			return 0;
 
 		if (aux_irq_status & AUX_400US_TIMEOUT_IRQ_AUX_TX_P0_MASK)
@@ -906,6 +942,10 @@ static int mtk_dp_aux_do_transfer(struct mtk_dp *mtk_dp, bool is_read, u8 cmd,
 		dev_err(mtk_dp->dev, "AUX err: read lenth > 16 or length = 0\n");
 		return -EINVAL;
 	}
+
+	mtk_dp_update_bits(mtk_dp, 0x0008, 0, BIT(0) | BIT(1));
+
+	//usleep_range(100, 500);
 
 	if (!is_read)
 		mtk_dp_update_bits(mtk_dp, MTK_DP_AUX_P0_3704,
@@ -1121,6 +1161,8 @@ static void mtk_dp_initialize_aux_settings(struct mtk_dp *mtk_dp)
 	mtk_dp_update_bits(mtk_dp, MTK_DP_AUX_P0_37C8,
 			   BIT(MTK_ATOP_EN_AUX_TX_P0_SHIFT),
 			   MTK_ATOP_EN_AUX_TX_P0_MASK);
+	
+	mtk_dp_update_bits(mtk_dp, 0x0008, 0, BIT(0)|BIT(1));
 }
 
 static void mtk_dp_initialize_digital_settings(struct mtk_dp *mtk_dp)
@@ -2330,6 +2372,8 @@ static int mtk_dp_dt_parse_pdata(struct mtk_dp *mtk_dp,
 		mtk_dp->dp_tx_clk = NULL;
 	}
 
+	mtk_dp->test_gpio = devm_gpiod_get_optional(dev, "test", GPIOD_OUT_HIGH);
+
 	return 0;
 }
 
@@ -2453,7 +2497,7 @@ static ssize_t mtk_dp_aux_transfer(struct drm_dp_aux *mtk_aux,
 						     msg->buffer + accessed_bytes, 0);
 			if (ret == 0)
 				break;
-			usleep_range(500, 600);
+			//usleep_range(500, 600);
 		}
 	} else {
 		while (accessed_bytes < msg->size) {
@@ -2467,9 +2511,9 @@ static ssize_t mtk_dp_aux_transfer(struct drm_dp_aux *mtk_aux,
 					msg->address + accessed_bytes,
 					msg->buffer + accessed_bytes,
 					to_access);
+				//usleep_range(500, 600);
 				if (ret == 0)
 					break;
-				usleep_range(500, 600);
 			}
 			if (!retry && ret) {
 				drm_info(mtk_dp->drm_dev,
