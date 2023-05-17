@@ -2791,6 +2791,8 @@ void iwl_mvm_rx_bar_frame_release(struct iwl_mvm *mvm, struct napi_struct *napi,
 
 	IWL_ERR(mvm, "Got a BAR to release frames out of order %d\n", nssn);
 
+	iwl_force_nmi(mvm->trans);
+
 	iwl_mvm_release_frames_from_notif(mvm, napi, baid, nssn, queue, 0);
 out:
 	rcu_read_unlock();
