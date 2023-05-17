@@ -39,6 +39,7 @@
 #define VIRTIO_BALLOON_F_REPORTING	  5 /* Page reporting virtqueue */
 #define VIRTIO_BALLOON_F_RESPONSIVE_HOST  6 /* Host monitors memory pressure */
 #define VIRTIO_BALLOON_F_EVENTS_VQ	  7 /* Event virtqueue */
+#define VIRTIO_BALLOON_F_WS_REPORTING 8 /* Working Set Size reporting */
 
 /* Size of a PFN in the balloon interface. */
 #define VIRTIO_BALLOON_PFN_SHIFT 12
@@ -61,6 +62,8 @@ struct virtio_balloon_config {
 	};
 	/* Stores PAGE_POISON if page poisoning is in use */
 	__le32 poison_val;
+	/* Number of bins for Working Set report if in use. */
+	__le32 ws_num_bins;
 };
 
 #define VIRTIO_BALLOON_S_SWAP_IN  0   /* Amount of memory swapped in */
@@ -134,6 +137,24 @@ struct virtio_balloon_event_pressure {
 /* VIRTIO_BALLOON_EVENT_PUFF_FAILURE */
 struct virtio_balloon_event_puff_failure {
 	struct virtio_balloon_event_header hdr;
+};
+
+enum virtio_balloon_ws_op {
+	VIRTIO_BALLOON_WS_REQUEST = 1,
+	VIRTIO_BALLOON_WS_CONFIG = 2,
+};
+
+struct virtio_balloon_ws {
+#define VIRTIO_BALLOON_WS_RECLAIMABLE 0
+#define VIRTIO_BALLOON_WS_DISCARDABLE 1
+	/* TODO: Provide additional detail on memory, e.g. reclaimable. */
+	__virtio16 tag;
+	/* TODO: Support per-NUMA node reports. */
+	__virtio16 node_id;
+	uint8_t reserved[4];
+	__virtio64 idle_age_ms;
+	/* Track separately for ANON_AND_FILE. */
+	__virtio64 memory_size_bytes[2];
 };
 
 #endif /* _LINUX_VIRTIO_BALLOON_H */
