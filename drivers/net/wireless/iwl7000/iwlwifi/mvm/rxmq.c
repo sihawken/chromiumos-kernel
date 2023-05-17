@@ -2751,6 +2751,8 @@ void iwl_mvm_rx_frame_release(struct iwl_mvm *mvm, struct napi_struct *napi,
 					  queue, 0);
 }
 
+unsigned long last_fw_crash_tstamp;
+
 void iwl_mvm_rx_bar_frame_release(struct iwl_mvm *mvm, struct napi_struct *napi,
 				  struct iwl_rx_cmd_buffer *rxb, int queue)
 {
@@ -2790,6 +2792,15 @@ void iwl_mvm_rx_bar_frame_release(struct iwl_mvm *mvm, struct napi_struct *napi,
 		goto out;
 
 	IWL_ERR(mvm, "Got a BAR to release frames out of order %d\n", nssn);
+
+	/* no more than 1 crash in 5 seconds
+	 * This also avoids to crash on each BAR notification for each one of the
+	 * RX queue.
+	 */
+	if (time_after(jiffies, last_fw_crash_tstamp +  msecs_to_jiffies(5000))) {
+		last_fw_crash_tstamp = jiffies;
+		iwl_force_nmi(mvm->trans);
+	}
 
 	iwl_mvm_release_frames_from_notif(mvm, napi, baid, nssn, queue, 0);
 out:
