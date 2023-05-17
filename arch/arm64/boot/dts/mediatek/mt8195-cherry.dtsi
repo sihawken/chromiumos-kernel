@@ -26,7 +26,6 @@
 		compatible = "pwm-backlight";
 		pwms = <&disp_pwm0 0 500000>;
 		power-supply = <&ppvar_sys>;
-		enable-gpios = <&pio 82 GPIO_ACTIVE_HIGH>;
 		brightness-levels = <0 1023>;
 		num-interpolated-steps = <1023>;
 		default-brightness-level = <576>;
@@ -346,6 +345,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&dptx_pin>;
 	status = "okay";
+	test-gpios = <&pio 82 GPIO_ACTIVE_HIGH>;
 
 	ports {
 		#address-cells = <1>;

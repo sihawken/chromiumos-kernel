@@ -28,6 +28,7 @@
 #include <linux/regmap.h>
 #include <sound/hdmi-codec.h>
 #include <video/videomode.h>
+#include <linux/gpio/consumer.h>
 
 #include "mtk_dp_reg.h"
 
@@ -173,6 +174,7 @@ struct mtk_dp {
 	struct mtk_dp_train_info train_info;
 	enum mtk_dp_train_state train_state;
 	unsigned int input_fmt;
+	struct gpio_desc *test_gpio;
 
 	struct regmap *regs;
 	struct clk *dp_tx_clk;
@@ -803,7 +805,7 @@ static void mtk_dp_aux_set_cmd(struct mtk_dp *mtk_dp, u8 cmd, u32 addr)
 static void mtk_dp_aux_cmd_complete(struct mtk_dp *mtk_dp)
 {
 	mtk_dp_update_bits(mtk_dp, MTK_DP_AUX_P0_3650,
-			   BIT(MCU_ACK_TRAN_COMPLETE_AUX_TX_P0_SHIFT),
+			   BIT(8) | BIT(9),
 			   MCU_ACK_TRAN_COMPLETE_AUX_TX_P0_MASK |
 				   PHY_FIFO_RST_AUX_TX_P0_MASK |
 				   MCU_REQ_DATA_NUM_AUX_TX_P0_MASK);
@@ -826,6 +828,28 @@ static void mtk_dp_aux_read_rx_fifo(struct mtk_dp *mtk_dp, u8 *buf,
 				    size_t length, int read_delay)
 {
 	int read_pos;
+	//int wait_reply = MTK_DP_AUX_WAIT_REPLY_COUNT;
+	//u32 fifo_status;
+
+	dev_info(mtk_dp->dev, "xx[0x0008] = 0x%x\n", mtk_dp_read(mtk_dp, 8));
+	//dev_info(mtk_dp->dev, "wait 3618 fifo_status = 0x%x\n", mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3618));
+
+/*
+	while (--wait_reply) {
+		fifo_status = mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3618);
+		dev_info(mtk_dp->dev, "3618 fifo_status = 0x%x\n", fifo_status);
+
+		if (fifo_status &
+		    (AUX_RX_FIFO_WRITE_POINTER_AUX_TX_P0_MASK |
+		     AUX_RX_FIFO_FULL_AUX_TX_P0_MASK)) {
+			break;
+		}
+
+		usleep_range(100, 500);
+	}
+*/
+	//for (read_pos = 0; read_pos < 8; read_pos++)
+	//	dev_info(mtk_dp->dev, "xx[0x%x] = 0x%x\n", 0x3780 + read_pos * 4, mtk_dp_read(mtk_dp, 0x3780 + read_pos * 4));
 
 	mtk_dp_update_bits(mtk_dp, MTK_DP_AUX_P0_3620, 0,
 			   AUX_RD_MODE_AUX_TX_P0_MASK);
@@ -834,12 +858,15 @@ static void mtk_dp_aux_read_rx_fifo(struct mtk_dp *mtk_dp, u8 *buf,
 		mtk_dp_update_bits(mtk_dp, MTK_DP_AUX_P0_3620,
 				   BIT(AUX_RX_FIFO_R_PULSE_TX_P0_SHIFT),
 				   AUX_RX_FIFO_READ_PULSE_TX_P0_MASK);
-		usleep_range(read_delay, read_delay * 2);
+		//usleep_range(read_delay, read_delay * 2);
 		buf[read_pos] =
 			(u8)(mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3620) &
 			     AUX_RX_FIFO_READ_DATA_AUX_TX_P0_MASK >>
 				     AUX_RX_FIFO_READ_DATA_AUX_TX_P0_SHIFT);
 	}
+	
+	for (read_pos = 0; read_pos < 8; read_pos++)
+		dev_info(mtk_dp->dev, "xxx[0x%x] = 0x%x\n", 0x3780 + read_pos * 4, mtk_dp_read(mtk_dp, 0x3780 + read_pos * 4));
 }
 
 static void mtk_dp_aux_set_length(struct mtk_dp *mtk_dp, size_t length)
@@ -870,8 +897,8 @@ static int mtk_dp_aux_wait_for_completion(struct mtk_dp *mtk_dp, bool is_read)
 		u32 aux_irq_status;
 
 		if (is_read) {
-			u32 fifo_status =
-				mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3618);
+			u32 fifo_status = mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3618);
+			dev_info(mtk_dp->dev, "wait 3618 fifo_status = 0x%x\n", fifo_status);
 
 			if (fifo_status &
 			    (AUX_RX_FIFO_WRITE_POINTER_AUX_TX_P0_MASK |
@@ -881,13 +908,23 @@ static int mtk_dp_aux_wait_for_completion(struct mtk_dp *mtk_dp, bool is_read)
 		}
 
 		aux_irq_status = mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3640);
-		if (aux_irq_status & AUX_RX_RECV_COMPLETE_IRQ_TX_P0_MASK)
+		dev_info(mtk_dp->dev, "3640 aux_irq_status = 0x%x\n", aux_irq_status);
+		if (((aux_irq_status & 0xf0) == 0x70) && ((aux_irq_status&BIT(3)) == 0)) {
+			if (mtk_dp->test_gpio && (is_read)) {
+				gpiod_set_value(mtk_dp->test_gpio, 0);
+				usleep_range(10, 20);
+				gpiod_set_value(mtk_dp->test_gpio, 1);
+				//return -EINVAL;
+			}
+		}
+
+		if ((aux_irq_status & AUX_RX_RECV_COMPLETE_IRQ_TX_P0_MASK))
 			return 0;
 
 		if (aux_irq_status & AUX_400US_TIMEOUT_IRQ_AUX_TX_P0_MASK)
 			return -ETIMEDOUT;
 
-		usleep_range(100, 500);
+		usleep_range(10, 50);
 	}
 
 	return -ETIMEDOUT;
@@ -899,13 +936,16 @@ static int mtk_dp_aux_do_transfer(struct mtk_dp *mtk_dp, bool is_read, u8 cmd,
 	int ret;
 	u32 reply_cmd;
 
-	dev_dbg(mtk_dp->dev, "AUX transfer is_read(%d) cmd(%d) addr(0x%x) length(%zu)\n",
-		is_read, cmd, addr, length);
+	dev_info(mtk_dp->dev, "AUX transfer is_read(%d) cmd(%d) addr(0x%x) length(%zu)\n", is_read, cmd, addr, length);
 	if (is_read && (length > DP_AUX_MAX_PAYLOAD_BYTES ||
 			(cmd == DP_AUX_NATIVE_READ && !length))) {
 		dev_err(mtk_dp->dev, "AUX err: read lenth > 16 or length = 0\n");
 		return -EINVAL;
 	}
+
+	mtk_dp_update_bits(mtk_dp, 0x0008, 0, BIT(0) | BIT(1));
+
+	//usleep_range(100, 500);
 
 	if (!is_read)
 		mtk_dp_update_bits(mtk_dp, MTK_DP_AUX_P0_3704,
@@ -1121,6 +1161,8 @@ static void mtk_dp_initialize_aux_settings(struct mtk_dp *mtk_dp)
 	mtk_dp_update_bits(mtk_dp, MTK_DP_AUX_P0_37C8,
 			   BIT(MTK_ATOP_EN_AUX_TX_P0_SHIFT),
 			   MTK_ATOP_EN_AUX_TX_P0_MASK);
+	
+	mtk_dp_update_bits(mtk_dp, 0x0008, 0, BIT(0)|BIT(1));
 }
 
 static void mtk_dp_initialize_digital_settings(struct mtk_dp *mtk_dp)
@@ -2330,6 +2372,8 @@ static int mtk_dp_dt_parse_pdata(struct mtk_dp *mtk_dp,
 		mtk_dp->dp_tx_clk = NULL;
 	}
 
+	mtk_dp->test_gpio = devm_gpiod_get_optional(dev, "test", GPIOD_OUT_HIGH);
+
 	return 0;
 }
 
@@ -2362,45 +2406,6 @@ static enum drm_connector_status mtk_dp_bdg_detect(struct drm_bridge *bridge)
 
 	mtk_dp_update_plugged_status(mtk_dp);
 	return ret;
-}
-
-static struct edid *mtk_dp_get_edid(struct drm_bridge *bridge,
-				    struct drm_connector *connector)
-{
-	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
-	bool enabled = mtk_dp->enabled;
-	struct edid *new_edid = NULL;
-	struct mtk_dp_audio_cfg *audio_caps = &mtk_dp->info.audio_cur_cfg;
-	struct cea_sad *sads;
-
-	if (!enabled)
-		drm_bridge_chain_pre_enable(bridge);
-
-	drm_dp_dpcd_writeb(&mtk_dp->aux, DP_SET_POWER, DP_SET_POWER_D0);
-	usleep_range(2000, 5000);
-
-	if (mtk_dp_plug_state(mtk_dp))
-		new_edid = drm_get_edid(connector, &mtk_dp->aux.ddc);
-
-	if (new_edid)
-		audio_caps->sad_count = drm_edid_to_sad(new_edid, &sads);
-
-	if (!enabled)
-		drm_bridge_chain_post_disable(bridge);
-
-	mutex_lock(&mtk_dp->edid_lock);
-	kfree(mtk_dp->edid);
-	mtk_dp->edid = NULL;
-
-	if (!new_edid) {
-		mutex_unlock(&mtk_dp->edid_lock);
-		return NULL;
-	}
-
-	mtk_dp->edid = drm_edid_duplicate(new_edid);
-	mutex_unlock(&mtk_dp->edid_lock);
-
-	return new_edid;
 }
 
 static ssize_t mtk_dp_aux_transfer(struct drm_dp_aux *mtk_aux,
@@ -2453,7 +2458,7 @@ static ssize_t mtk_dp_aux_transfer(struct drm_dp_aux *mtk_aux,
 						     msg->buffer + accessed_bytes, 0);
 			if (ret == 0)
 				break;
-			usleep_range(500, 600);
+			//usleep_range(500, 600);
 		}
 	} else {
 		while (accessed_bytes < msg->size) {
@@ -2467,6 +2472,7 @@ static ssize_t mtk_dp_aux_transfer(struct drm_dp_aux *mtk_aux,
 					msg->address + accessed_bytes,
 					msg->buffer + accessed_bytes,
 					to_access);
+				//usleep_range(500, 600);
 				if (ret == 0)
 					break;
 				usleep_range(500, 600);
@@ -2491,6 +2497,62 @@ err:
 
 	msg->reply = DP_AUX_NATIVE_REPLY_ACK | DP_AUX_I2C_REPLY_ACK;
 	return msg->size;
+}
+
+static struct edid *mtk_dp_get_edid(struct drm_bridge *bridge,
+				    struct drm_connector *connector)
+{
+	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
+	bool enabled = mtk_dp->enabled;
+	struct edid *new_edid = NULL;
+	struct mtk_dp_audio_cfg *audio_caps = &mtk_dp->info.audio_cur_cfg;
+	struct cea_sad *sads;
+	//struct drm_dp_aux_msg test_msg;
+	//void *edid;
+	//int i;
+
+	//edid = devm_kzalloc(mtk_dp->dev, 128, GFP_KERNEL);
+
+	if (!enabled)
+		drm_bridge_chain_pre_enable(bridge);
+
+	drm_dp_dpcd_writeb(&mtk_dp->aux, DP_SET_POWER, DP_SET_POWER_D0);
+	usleep_range(2000, 5000);
+
+	if (mtk_dp_plug_state(mtk_dp)) {
+		new_edid = drm_get_edid(connector, &mtk_dp->aux.ddc);
+		/*
+		for (i = 0; i < 128 / 16; i = i + 16) {
+			test_msg.address = 0x50 + i;
+			test_msg.request = DP_AUX_I2C_READ;
+			//test_msg.reply = 0x50;
+			test_msg.buffer = edid;
+			test_msg.size = 0x10;
+			mtk_dp_aux_transfer(&mtk_dp->aux, &test_msg);
+			print_hex_dump(KERN_NOTICE, "edid test", DUMP_PREFIX_NONE, 16, 1, test_msg.buffer, 0x10, false);
+		}
+		*/
+	}
+
+	if (new_edid)
+		audio_caps->sad_count = drm_edid_to_sad(new_edid, &sads);
+
+	if (!enabled)
+		drm_bridge_chain_post_disable(bridge);
+
+	mutex_lock(&mtk_dp->edid_lock);
+	kfree(mtk_dp->edid);
+	mtk_dp->edid = NULL;
+
+	if (!new_edid) {
+		mutex_unlock(&mtk_dp->edid_lock);
+		return NULL;
+	}
+
+	mtk_dp->edid = drm_edid_duplicate(new_edid);
+	mutex_unlock(&mtk_dp->edid_lock);
+
+	return new_edid;
 }
 
 static void mtk_dp_aux_init(struct mtk_dp *mtk_dp)
