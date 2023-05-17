@@ -30,6 +30,7 @@
 #include <video/videomode.h>
 
 #include "mtk_dp_reg.h"
+#include "mtk_dp_common.h"
 
 #define MTK_DP_AUX_WAIT_REPLY_COUNT 20
 #define MTK_DP_CHECK_SINK_CAP_TIMEOUT_COUNT 3
@@ -308,6 +309,46 @@ static void mtk_dp_bulk_16bit_write(struct mtk_dp *mtk_dp, u32 offset, u8 *buf,
 		mtk_dp_write(mtk_dp, offset + i * 4, val);
 	}
 }
+
+static void mtk_dp_mask(struct mtk_dp *mtk_dp, u32 offset, u32 val, u32 mask)
+{
+	mtk_dp_update_bits( mtk_dp, offset, val, mask);
+}
+
+static void mtk_dp_write_byte(struct mtk_dp *mtk_dp,
+	u32 addr, u8 val, u32 mask)
+{
+	if (addr % 2) {
+		mtk_dp_write(mtk_dp, DP_TX_TOP_APB_WSTRB, 0x12);
+		mtk_dp_mask(mtk_dp, addr - 1, (u32)(val << 8), (mask << 8));
+	} else {
+		mtk_dp_write(mtk_dp, DP_TX_TOP_APB_WSTRB, 0x11);
+		mtk_dp_mask(mtk_dp, addr, (u32)val, mask);
+	}
+
+	mtk_dp_write(mtk_dp, DP_TX_TOP_APB_WSTRB, 0x00);
+}
+
+
+#define AUX_CMD_I2C_R_MOT0		0x01
+#define AUX_CMD_I2C_R			0x05
+#define AUX_CMD_NATIVE_R		0x09
+#define AuxWaitReplyLpCntNum		20000
+
+
+#define msReadByte(mtk_dp, u32Reg) mtk_dp_read(mtk_dp, u32Reg)
+#define msRead2Byte(mtk_dp, u32Reg) mtk_dp_read(mtk_dp, u32Reg)
+#define msRead4Byte(mtk_dp, u32Reg) mtk_dp_read(mtk_dp, u32Reg)
+#define msWriteByte(mtk_dp, u32Reg, u8Val) \
+	mtk_dp_write_byte(mtk_dp, u32Reg, u8Val, 0xFF)
+#define msWrite2Byte(mtk_dp, u32Reg, u16Val) \
+	mtk_dp_mask(mtk_dp, u32Reg, u16Val, 0xFFFF)
+#define msWrite4Byte(mtk_dp, u32Reg, u32Val) \
+	mtk_dp_write(mtk_dp, u32Reg, u32Val)
+#define msWriteByteMask(mtk_dp, addr, val, mask) \
+	mtk_dp_write_byte(mtk_dp, addr, val, mask)
+#define msWrite2ByteMask(mtk_dp, addr, val, mask) \
+	mtk_dp_mask(mtk_dp, addr, val, mask)
 
 static unsigned long mtk_dp_sip_atf_call(unsigned int cmd, unsigned int para)
 {
@@ -2351,6 +2392,8 @@ static enum drm_connector_status mtk_dp_bdg_detect(struct drm_bridge *bridge)
 	enum drm_connector_status ret = connector_status_disconnected;
 	u8 sink_count = 0;
 
+	dev_info(mtk_dp->dev, "%s\n", __func__);
+
 	if (mtk_dp_is_edp(mtk_dp))
 		return connector_status_connected;
 
@@ -2364,6 +2407,439 @@ static enum drm_connector_status mtk_dp_bdg_detect(struct drm_bridge *bridge)
 	return ret;
 }
 
+bool mhal_DPTx_AuxWrite_Bytes(struct mtk_dp *mtk_dp,
+	BYTE ubCmd, DWORD  usDPCDADDR, size_t ubLength, BYTE *pData)
+{
+	bool bVaildCmd = false;
+	BYTE ubReplyCmd = 0x0;
+	BYTE i;
+	WORD WaitReplyCount = AuxWaitReplyLpCntNum;
+	BYTE bRegIndex;
+	unsigned long long cStart;
+
+	msWriteByteMask(mtk_dp, REG_3704_AUX_TX_P0,
+		1 << AUX_TX_FIFO_NEW_MODE_EN_AUX_TX_P0_FLDMASK_POS,
+		AUX_TX_FIFO_NEW_MODE_EN_AUX_TX_P0_FLDMASK);
+	msWriteByte(mtk_dp, REG_3650_AUX_TX_P0 + 1, 0x01);
+	msWriteByte(mtk_dp, REG_3640_AUX_TX_P0, 0x7F);
+	udelay(AUX_WRITE_READ_WAIT_TIME);
+
+	msWriteByte(mtk_dp, REG_3650_AUX_TX_P0 + 1, 0x01);
+	msWriteByte(mtk_dp, REG_3644_AUX_TX_P0, ubCmd);
+	msWriteByte(mtk_dp, REG_3648_AUX_TX_P0, usDPCDADDR & 0x00FF);
+	msWriteByte(mtk_dp, REG_3648_AUX_TX_P0 + 1, (usDPCDADDR >> 8) & 0x00FF);
+	msWriteByte(mtk_dp, REG_364C_AUX_TX_P0, (usDPCDADDR >> 16) & 0x000F);
+
+	if (ubLength > 0) {
+		msWriteByte(mtk_dp, REG_362C_AUX_TX_P0, 0x00);
+		for (i = 0x0; i < (ubLength+1)/2; i++)
+			for (bRegIndex = 0; bRegIndex < 2; bRegIndex++)
+				if ((i * 2 + bRegIndex) < ubLength)
+					msWriteByte(mtk_dp,
+					REG_3708_AUX_TX_P0 + i * 4 + bRegIndex,
+					pData[i * 2 + bRegIndex]);
+		msWriteByte(mtk_dp, REG_3650_AUX_TX_P0 + 1,
+			((ubLength - 1) & 0x0F) << 4);
+	} else
+		msWriteByte(mtk_dp, REG_362C_AUX_TX_P0, 0x01);
+
+	cStart = sched_clock();
+	msWriteByteMask(mtk_dp, REG_3704_AUX_TX_P0,
+		AUX_TX_FIFO_WRITE_DATA_NEW_MODE_TOGGLE_AUX_TX_P0_FLDMASK,
+		AUX_TX_FIFO_WRITE_DATA_NEW_MODE_TOGGLE_AUX_TX_P0_FLDMASK);
+	msWriteByte(mtk_dp, REG_3630_AUX_TX_P0, 0x08);
+
+	while (--WaitReplyCount) {
+		BYTE uAuxIrqStatus;
+
+		uAuxIrqStatus = msReadByte(mtk_dp, REG_3640_AUX_TX_P0) & 0xFF;
+		udelay(1);
+		if (uAuxIrqStatus & AUX_RX_RECV_COMPLETE_IRQ_TX_P0_FLDMASK) {
+			bVaildCmd = true;
+			break;
+		}
+
+		if (uAuxIrqStatus & AUX_400US_TIMEOUT_IRQ_AUX_TX_P0_FLDMASK) {
+			dev_info(mtk_dp->dev, "HW TO irq (Write) %lld ns\n",
+				sched_clock() - cStart);
+			break;
+		}
+	}
+
+	ubReplyCmd = msReadByte(mtk_dp, REG_3624_AUX_TX_P0) & 0x0F;
+	if (ubReplyCmd)
+		dev_info(mtk_dp->dev, "ubReplyCmd =%x NACK or Defer\n", ubReplyCmd);
+
+	if ((WaitReplyCount == 0x0) || ubReplyCmd) {
+		BYTE phyStatus = 0x00;
+
+		phyStatus = msReadByte(mtk_dp, REG_3628_AUX_TX_P0);
+		if (phyStatus != 0x01)
+			pr_err("Aux Write: Aux hang, need SW reset!\n");
+
+		msWriteByte(mtk_dp, REG_3650_AUX_TX_P0 + 1, 0x01);
+		msWriteByte(mtk_dp, REG_3640_AUX_TX_P0, 0x7F);
+
+		udelay(AUX_WRITE_READ_WAIT_TIME);
+
+		dev_info(mtk_dp->dev, "ubReplyCmd = 0x%x WaitReplyCount = %d\n",
+			ubReplyCmd, WaitReplyCount);
+		return false;
+	}
+
+	msWriteByte(mtk_dp, REG_3650_AUX_TX_P0 + 1, 0x01);
+
+	if (ubLength == 0)
+		msWriteByte(mtk_dp, REG_362C_AUX_TX_P0, 0x00);
+
+	msWriteByte(mtk_dp, REG_3640_AUX_TX_P0, 0x7F);
+	udelay(AUX_WRITE_READ_WAIT_TIME);
+
+	return bVaildCmd;
+}
+
+
+bool mhal_DPTx_AuxRead_Bytes(struct mtk_dp *mtk_dp, BYTE ubCmd,
+	DWORD  usDPCDADDR, size_t ubLength, BYTE *pRxBuf)
+{
+	bool bVaildCmd = false;
+	BYTE ubReplyCmd = 0xFF;
+	BYTE ubRdCount = 0x0;
+	BYTE uAuxIrqStatus = 0;
+	BYTE uAuxStatus = 0;
+	BYTE testphyStatus = 0;
+	unsigned int WaitReplyCount = AuxWaitReplyLpCntNum;
+
+	msWriteByte(mtk_dp, REG_3640_AUX_TX_P0, 0x7F);
+	udelay(AUX_WRITE_READ_WAIT_TIME);
+
+	if ((ubLength > 16) ||
+		((ubCmd == AUX_CMD_NATIVE_R) && (ubLength == 0x0)))
+		return bVaildCmd;
+
+	msWriteByte(mtk_dp, REG_3650_AUX_TX_P0 + 1, 0x01);
+	msWriteByte(mtk_dp, REG_3644_AUX_TX_P0, ubCmd);
+	msWrite2Byte(mtk_dp, REG_3648_AUX_TX_P0, usDPCDADDR&0x0000FFFF);
+	msWriteByte(mtk_dp, REG_364C_AUX_TX_P0, (usDPCDADDR>>16)&0x0000000F);
+
+	if (ubLength > 0) {
+		msWrite2ByteMask(mtk_dp, REG_3650_AUX_TX_P0,
+			(ubLength-1) << MCU_REQ_DATA_NUM_AUX_TX_P0_FLDMASK_POS,
+			MCU_REQUEST_DATA_NUM_AUX_TX_P0_FLDMASK);
+		msWriteByte(mtk_dp, REG_362C_AUX_TX_P0, 0x00);
+	}
+
+	if ((ubCmd == AUX_CMD_I2C_R) || (ubCmd == AUX_CMD_I2C_R_MOT0))
+		if (ubLength == 0x0)
+			msWrite2ByteMask(mtk_dp, REG_362C_AUX_TX_P0,
+				0x01 << AUX_NO_LENGTH_AUX_TX_P0_FLDMASK_POS,
+				AUX_NO_LENGTH_AUX_TX_P0_FLDMASK);
+
+	msWrite2ByteMask(mtk_dp, REG_3630_AUX_TX_P0,
+		0x01 << AUX_TX_REQUEST_READY_AUX_TX_P0_FLDMASK_POS,
+		AUX_TX_REQUEST_READY_AUX_TX_P0_FLDMASK);
+
+	while (--WaitReplyCount) {
+		uAuxIrqStatus = msReadByte(mtk_dp, REG_3640_AUX_TX_P0) & 0xFF;
+		uAuxStatus = msReadByte(mtk_dp, REG_3618_AUX_TX_P0);
+		//dev_info(mtk_dp->dev, "(AUX Read)uAuxIrqStatus = 0x%x, uAuxStatus = 0x%x\n", uAuxIrqStatus, uAuxStatus);
+		if ((uAuxStatus & AUX_RX_FIFO_WRITE_POINTER_AUX_TX_P0_FLDMASK)) {
+			bVaildCmd = true;
+			break;
+		}
+
+		if ((uAuxStatus & AUX_RX_FIFO_FULL_AUX_TX_P0_FLDMASK)) {
+			bVaildCmd = true;
+			break;
+		}
+
+		if (uAuxIrqStatus & AUX_RX_RECV_COMPLETE_IRQ_TX_P0_FLDMASK) {
+			bVaildCmd = true;
+			break;
+		}
+
+		if (uAuxIrqStatus & AUX_400US_TIMEOUT_IRQ_AUX_TX_P0_FLDMASK) {
+			dev_info(mtk_dp->dev, "(AUX Read)HW Timeout 400us irq");
+			break;
+		}
+	}
+
+	ubReplyCmd = msReadByte(mtk_dp, REG_3624_AUX_TX_P0) & 0x0F;
+	if (ubReplyCmd)
+		dev_info(mtk_dp->dev, "ubReplyCmd =%x NACK or Defer\n", ubReplyCmd);
+
+	testphyStatus = msReadByte(mtk_dp, REG_3628_AUX_TX_P0);
+	//dev_info(mtk_dp->dev, "testphyStatus =%x\n", testphyStatus);
+
+	if ((WaitReplyCount == 0x0) || ubReplyCmd) {
+		BYTE phyStatus = 0x00;
+
+		phyStatus = msReadByte(mtk_dp, REG_3628_AUX_TX_P0);
+		if (phyStatus != 0x01)
+			pr_err("Aux R:Aux hang,need SW reset\n");
+
+		msWrite2ByteMask(mtk_dp, REG_3650_AUX_TX_P0,
+			0x01 << MCU_ACK_TRAN_COMPLETE_AUX_TX_P0_FLDMASK_POS,
+			MCU_ACK_TRANSACTION_COMPLETE_AUX_TX_P0_FLDMASK);
+		msWriteByte(mtk_dp, REG_3640_AUX_TX_P0, 0x7F);
+
+		udelay(AUX_WRITE_READ_WAIT_TIME);
+		dev_info(mtk_dp->dev, "WaitReplyCount =%x TimeOut", WaitReplyCount);
+		return false;
+	}
+
+	if (ubLength == 0) {
+		msWriteByte(mtk_dp, REG_362C_AUX_TX_P0, 0x00);
+	} else {
+		if (bVaildCmd) {
+			mtk_dp_write(mtk_dp, REG_3620_AUX_TX_P0, 0x0 << AUX_RD_MODE_AUX_TX_P0_FLDMASK_POS);
+
+			for (ubRdCount = 0x0; ubRdCount < 8; ubRdCount++) {
+				dev_info(mtk_dp->dev, "pre REG_3780_AUX_TX_P0 =  0x%x\n", msReadByte(mtk_dp, REG_3780_AUX_TX_P0 + ubRdCount * 4));
+			}
+
+/*
+			for (ubRdCount = 0x0; ubRdCount < ubLength; ubRdCount++) {
+				mtk_dp_write(mtk_dp, REG_3620_AUX_TX_P0, 0x01 << AUX_RX_FIFO_R_PULSE_TX_P0_FLDMASK_POS);
+
+				if ((ubLength & 1) == 0) {
+					if ((ubRdCount & 1) == 0) {
+						//dev_info(mtk_dp->dev, "in ubRdCount %d REG_3780_AUX_TX_P0 =  0x%x\n", ubRdCount, msReadByte(mtk_dp, REG_3780_AUX_TX_P0 + (ubRdCount  / 2) * 4));
+						*(pRxBuf + ubRdCount) = msReadByte(mtk_dp, REG_3780_AUX_TX_P0 + (ubRdCount  / 2) * 4) & 0xff;
+						*(pRxBuf + ubRdCount + 1) = (msReadByte(mtk_dp, REG_3780_AUX_TX_P0 + (ubRdCount  / 2) * 4) >> 8) & 0xff;
+					} 
+				} else {
+					if ((ubRdCount & 1)) {
+						//dev_info(mtk_dp->dev, "in ubRdCount %d REG_3780_AUX_TX_P0 =  0x%x\n", ubRdCount, msReadByte(mtk_dp, REG_3780_AUX_TX_P0 + (ubRdCount  / 2) * 4));
+						*(pRxBuf + ubRdCount) = msReadByte(mtk_dp, REG_3780_AUX_TX_P0 + (ubRdCount  / 2) * 4) & 0xff;
+						*(pRxBuf + ubRdCount + 1) = (msReadByte(mtk_dp, REG_3780_AUX_TX_P0 + (ubRdCount  / 2) * 4) >> 8) & 0xff;
+					}  if (ubRdCount == (ubLength - 1)) {
+						//dev_info(mtk_dp->dev, "in ubRdCount %d REG_3780_AUX_TX_P0 =  0x%x\n", ubRdCount, msReadByte(mtk_dp, REG_3780_AUX_TX_P0 + ((ubRdCount + 1)  / 2) * 4));
+						*(pRxBuf + ubRdCount) = msReadByte(mtk_dp, REG_3780_AUX_TX_P0 + ((ubRdCount + 1) / 2) * 4) & 0xff;
+					}
+				}
+			}
+			*/
+
+			for (ubRdCount = 0x0; ubRdCount < ubLength; ubRdCount++) {
+				mtk_dp_write(mtk_dp, REG_3620_AUX_TX_P0, 0x01 << AUX_RX_FIFO_R_PULSE_TX_P0_FLDMASK_POS);
+
+				if ((ubCmd == (DP_AUX_I2C_READ
+						| DP_AUX_I2C_MOT))
+					|| (ubCmd == DP_AUX_I2C_READ))
+					udelay(500);
+				else
+					udelay(100);
+
+				*(pRxBuf + ubRdCount) = msReadByte(mtk_dp, REG_3620_AUX_TX_P0);
+			}
+
+		} else
+			dev_info(mtk_dp->dev, "Read TimeOut 0x%lx\n", usDPCDADDR);
+	}
+
+	msWrite2ByteMask(mtk_dp, REG_3650_AUX_TX_P0,
+		3  << MCU_ACK_TRAN_COMPLETE_AUX_TX_P0_FLDMASK_POS,
+		3  << MCU_ACK_TRAN_COMPLETE_AUX_TX_P0_FLDMASK_POS);
+	msWriteByte(mtk_dp, REG_3640_AUX_TX_P0, 0x7F);
+
+	udelay(AUX_WRITE_READ_WAIT_TIME);
+	return bVaildCmd;
+}
+
+static bool mdrv_DPTx_AuxWrite_Bytes(struct mtk_dp *mtk_dp, u8 ubCmd,
+	u32  usDPCDADDR, size_t ubLength, BYTE *pData)
+{
+	bool bReplyStatus = false;
+	u8 ubRetryLimit = 0x7;
+
+	if (!mtk_dp->train_info.cable_plugged_in) {
+		return false;
+	}
+
+	do {
+		bReplyStatus = mhal_DPTx_AuxWrite_Bytes(mtk_dp, ubCmd,
+			usDPCDADDR, ubLength, pData);
+		ubRetryLimit--;
+		if (!bReplyStatus) {
+			udelay(50);
+		} else
+			return true;
+	} while (ubRetryLimit > 0);
+
+	pr_err("Aux Write Fail: cmd = %d, addr = 0x%x, len = %ld\n",
+		ubCmd, usDPCDADDR, ubLength);
+
+	return false;
+}
+
+static bool mdrv_DPTx_AuxWrite_DPCD(struct mtk_dp *mtk_dp, u8 ubCmd,
+	u32 usDPCDADDR, size_t ubLength, BYTE *pData)
+{
+	bool bRet = true;
+	size_t times = 0;
+	size_t remain = 0;
+	size_t loop = 0;
+
+	dev_info(mtk_dp->dev, "%s ubCmd = 0x%x, usDPCDADDR = 0x%x, ubLength = %d\n", __func__, ubCmd, usDPCDADDR, ubLength);
+
+	if (ubLength > DP_AUX_MAX_PAYLOAD_BYTES) {
+		times = ubLength / DP_AUX_MAX_PAYLOAD_BYTES;
+		remain = ubLength % DP_AUX_MAX_PAYLOAD_BYTES;
+
+		for (loop = 0; loop < times; loop++)
+			bRet &= mdrv_DPTx_AuxWrite_Bytes(mtk_dp,
+				ubCmd,
+				usDPCDADDR + (loop * DP_AUX_MAX_PAYLOAD_BYTES),
+				DP_AUX_MAX_PAYLOAD_BYTES,
+				pData + (loop * DP_AUX_MAX_PAYLOAD_BYTES));
+
+		if (remain > 0)
+			bRet &= mdrv_DPTx_AuxWrite_Bytes(mtk_dp,
+				ubCmd,
+				usDPCDADDR + (times * DP_AUX_MAX_PAYLOAD_BYTES),
+				remain,
+				pData + (times * DP_AUX_MAX_PAYLOAD_BYTES));
+	} else {
+		bRet &= mdrv_DPTx_AuxWrite_Bytes(mtk_dp,
+				ubCmd,
+				usDPCDADDR,
+				ubLength,
+				pData);
+	}
+
+	return bRet;
+}
+
+static bool mdrv_DPTx_AuxRead_Bytes(struct mtk_dp *mtk_dp, u8 ubCmd,
+	u32 usDPCDADDR, size_t ubLength, BYTE *pData)
+{
+	bool bReplyStatus = false;
+	u8 ubRetryLimit = 7;
+
+	if (!mtk_dp->train_info.cable_plugged_in) {
+		return false;
+	}
+
+	do {
+		bReplyStatus = mhal_DPTx_AuxRead_Bytes(mtk_dp, ubCmd,
+					usDPCDADDR, ubLength, pData);
+		
+		if (!bReplyStatus) {
+			udelay(50);
+		} else
+			return true;
+
+		ubRetryLimit--;
+	} while (ubRetryLimit > 0);
+
+	pr_err("Aux Read Fail: cmd = %d, addr = 0x%x, len = %ld\n",
+		ubCmd, usDPCDADDR, ubLength);
+
+	return false;
+}
+
+static bool mdrv_DPTx_AuxRead_DPCD(struct mtk_dp *mtk_dp, u8 ubCmd,
+	u32 usDPCDADDR, size_t ubLength, BYTE *pRxBuf)
+{
+	bool bRet = true;
+	size_t times = 0;
+	size_t remain = 0;
+	size_t loop = 0;
+
+	dev_info(mtk_dp->dev, "%s ubCmd = 0x%x, usDPCDADDR = 0x%x, ubLength = %d\n", __func__, ubCmd, usDPCDADDR, ubLength);
+
+	if (ubLength > DP_AUX_MAX_PAYLOAD_BYTES) {
+		times = ubLength / DP_AUX_MAX_PAYLOAD_BYTES;
+		remain = ubLength % DP_AUX_MAX_PAYLOAD_BYTES;
+
+		for (loop = 0; loop < times; loop++)
+			bRet &= mdrv_DPTx_AuxRead_Bytes(mtk_dp,
+				ubCmd,
+				usDPCDADDR + (loop * DP_AUX_MAX_PAYLOAD_BYTES),
+				DP_AUX_MAX_PAYLOAD_BYTES,
+				pRxBuf + (loop * DP_AUX_MAX_PAYLOAD_BYTES));
+
+		if (remain > 0)
+			bRet &= mdrv_DPTx_AuxRead_Bytes(mtk_dp,
+				ubCmd,
+				usDPCDADDR + (times * DP_AUX_MAX_PAYLOAD_BYTES),
+				remain,
+				pRxBuf + (times * DP_AUX_MAX_PAYLOAD_BYTES));
+	} else
+		bRet &= mdrv_DPTx_AuxRead_Bytes(mtk_dp,
+				ubCmd,
+				usDPCDADDR,
+				ubLength,
+				pRxBuf);
+
+	return bRet;
+}
+
+/*
+#define EDID_SIZE 256
+#define ONE_BLOCK_SIZE 128
+#define EDID_ADDR_EXT_BLOCK_FLAG 127
+u8 bEdidData[EDID_SIZE];
+
+static int mtk_dp_test_get_edid(struct mtk_dp *mtk_dp)
+{
+	u8 tmp;
+	u8 bExtBlockNo;
+	u8 i = 1;
+
+	dev_info(mtk_dp->dev, "%s.\n", __func__);
+
+	memset(bEdidData, 0, EDID_SIZE);
+
+	tmp = 0;
+	mdrv_DPTx_AuxWrite_DPCD(mtk_dp, DP_AUX_I2C_WRITE, 0x50, 0x1, &tmp);
+
+	for (tmp = 0; tmp < ONE_BLOCK_SIZE / DP_AUX_MAX_PAYLOAD_BYTES; tmp++)
+		mdrv_DPTx_AuxRead_DPCD(mtk_dp, DP_AUX_I2C_READ, 0x50 + tmp * 16, DP_AUX_MAX_PAYLOAD_BYTES, bEdidData + tmp * 16);
+
+	bExtBlockNo = bEdidData[EDID_ADDR_EXT_BLOCK_FLAG];
+
+	print_hex_dump(KERN_NOTICE, "edid", DUMP_PREFIX_NONE, 16, 1, bEdidData, EDID_LENGTH, false);
+
+
+	if (bExtBlockNo > 0) {
+		dev_info(mtk_dp->dev, "xx %d.\n", bExtBlockNo);
+		for (tmp = ONE_BLOCK_SIZE / DP_AUX_MAX_PAYLOAD_BYTES; tmp < (ONE_BLOCK_SIZE * (i + 1))  / DP_AUX_MAX_PAYLOAD_BYTES; tmp++)
+			mdrv_DPTx_AuxRead_DPCD(mtk_dp, DP_AUX_I2C_READ, 0x50, DP_AUX_MAX_PAYLOAD_BYTES, bEdidData + tmp * 16);
+
+		print_hex_dump(KERN_NOTICE, "edid", DUMP_PREFIX_NONE, 16, 1, &bEdidData[128], EDID_LENGTH, false);
+	}
+
+	return 0;
+}
+*/
+
+/*
+static int mtk_i2c_set(struct mtk_dp *mtk_dp, u8 page, u8 reg, u8 val)
+{
+	int ret;
+	struct i2c_adapter *adap = mtk_dp->aux.ddc;
+	struct i2c_msg msg[2];
+	u8 data[] = {reg, val};
+
+	msg[0].addr =  0x50;
+	msg[0].flags = 0;
+	msg[0].len = sizeof(data);
+	msg[0].buf = data;
+	
+	msg[1].addr =  0x50;
+	msg[1].flags = 0;
+	msg[1].len = sizeof(data);
+	msg[1].buf = data;
+
+	ret = i2c_transfer(adap, &msg, 1);
+	if (ret != 1)
+		pr_warn("PS8622 I2C write (0x%02x,0x%02x,0x%02x) failed: %d\n",
+			client->addr + page, reg, val, ret);
+	return !(ret == 1);
+}
+*/
 static struct edid *mtk_dp_get_edid(struct drm_bridge *bridge,
 				    struct drm_connector *connector)
 {
@@ -2372,6 +2848,10 @@ static struct edid *mtk_dp_get_edid(struct drm_bridge *bridge,
 	struct edid *new_edid = NULL;
 	struct mtk_dp_audio_cfg *audio_caps = &mtk_dp->info.audio_cur_cfg;
 	struct cea_sad *sads;
+	u8 bEdidData[16];
+	u8 tmp = 0;
+
+	dev_info(mtk_dp->dev, "%s\n", __func__);
 
 	if (!enabled)
 		drm_bridge_chain_pre_enable(bridge);
@@ -2379,8 +2859,88 @@ static struct edid *mtk_dp_get_edid(struct drm_bridge *bridge,
 	drm_dp_dpcd_writeb(&mtk_dp->aux, DP_SET_POWER, DP_SET_POWER_D0);
 	usleep_range(2000, 5000);
 
-	if (mtk_dp_plug_state(mtk_dp))
+	//mtk_dp_test_get_edid(mtk_dp);
+
+	if (mtk_dp_plug_state(mtk_dp)) {
+		tmp = 0;
+		mdrv_DPTx_AuxWrite_DPCD(mtk_dp, DP_AUX_I2C_MOT, 0x50, 0x1, &tmp);
+		usleep_range(200, 500);
+		mdrv_DPTx_AuxRead_DPCD(mtk_dp, DP_AUX_I2C_READ, 0x50, DP_AUX_MAX_PAYLOAD_BYTES, bEdidData);
+		print_hex_dump(KERN_NOTICE, "jitaotest  0", DUMP_PREFIX_NONE, 16, 1, bEdidData, 0x10, false);
+		usleep_range(200, 500);
+
+		tmp = 0x10;
+		mdrv_DPTx_AuxWrite_DPCD(mtk_dp, DP_AUX_I2C_MOT, 0x50, 0x1, &tmp);
+		usleep_range(200, 500);
+		mdrv_DPTx_AuxRead_DPCD(mtk_dp, DP_AUX_I2C_READ, 0x50, DP_AUX_MAX_PAYLOAD_BYTES, bEdidData);
+		usleep_range(200, 500);
+		print_hex_dump(KERN_NOTICE, "jitaotest  1", DUMP_PREFIX_NONE, 16, 1, bEdidData, 0x10, false);
+		tmp = 0x20;
+		mdrv_DPTx_AuxWrite_DPCD(mtk_dp, DP_AUX_I2C_MOT, 0x50, 0x1, &tmp);
+		usleep_range(200, 500);
+		mdrv_DPTx_AuxRead_DPCD(mtk_dp, DP_AUX_I2C_READ, 0x50, DP_AUX_MAX_PAYLOAD_BYTES, bEdidData);
+		usleep_range(200, 500);
+		print_hex_dump(KERN_NOTICE, "jitaotest  2", DUMP_PREFIX_NONE, 16, 1, bEdidData, 0x10, false);
+		tmp = 0x30;
+		mdrv_DPTx_AuxWrite_DPCD(mtk_dp, DP_AUX_I2C_MOT, 0x50, 0x1, &tmp);
+		usleep_range(200, 500);
+		mdrv_DPTx_AuxRead_DPCD(mtk_dp, DP_AUX_I2C_READ, 0x50, DP_AUX_MAX_PAYLOAD_BYTES, bEdidData);
+		usleep_range(200, 500);
+		print_hex_dump(KERN_NOTICE, "jitaotest  3", DUMP_PREFIX_NONE, 16, 1, bEdidData, 0x10, false);
+		tmp = 0x40;
+		mdrv_DPTx_AuxWrite_DPCD(mtk_dp, DP_AUX_I2C_MOT, 0x50, 0x1, &tmp);
+		usleep_range(200, 500);
+		mdrv_DPTx_AuxRead_DPCD(mtk_dp, DP_AUX_I2C_READ, 0x50, DP_AUX_MAX_PAYLOAD_BYTES, bEdidData);
+		usleep_range(200, 500);
+		print_hex_dump(KERN_NOTICE, "jitaotest  4", DUMP_PREFIX_NONE, 16, 1, bEdidData, 0x10, false);
+		tmp = 0x50;
+		mdrv_DPTx_AuxWrite_DPCD(mtk_dp, DP_AUX_I2C_MOT, 0x50, 0x1, &tmp);
+		usleep_range(200, 500);
+		mdrv_DPTx_AuxRead_DPCD(mtk_dp, DP_AUX_I2C_READ, 0x50, DP_AUX_MAX_PAYLOAD_BYTES, bEdidData);
+		usleep_range(200, 500);
+		print_hex_dump(KERN_NOTICE, "jitaotest  5", DUMP_PREFIX_NONE, 16, 1, bEdidData, 0x10, false);
+		tmp = 0x60;
+		mdrv_DPTx_AuxWrite_DPCD(mtk_dp, DP_AUX_I2C_MOT, 0x50, 0x1, &tmp);
+		usleep_range(200, 500);
+		mdrv_DPTx_AuxRead_DPCD(mtk_dp, DP_AUX_I2C_READ, 0x50, DP_AUX_MAX_PAYLOAD_BYTES, bEdidData);
+		usleep_range(200, 500);
+		print_hex_dump(KERN_NOTICE, "jitaotest  6", DUMP_PREFIX_NONE, 16, 1, bEdidData, 0x10, false);
+		tmp = 0x70;
+		mdrv_DPTx_AuxWrite_DPCD(mtk_dp, DP_AUX_I2C_MOT, 0x50, 0x1, &tmp);
+		usleep_range(200, 500);
+		mdrv_DPTx_AuxRead_DPCD(mtk_dp, DP_AUX_I2C_READ, 0x50, DP_AUX_MAX_PAYLOAD_BYTES, bEdidData);
+		usleep_range(200, 500);
+		print_hex_dump(KERN_NOTICE, "jitaotest  7", DUMP_PREFIX_NONE, 16, 1, bEdidData, 0x10, false);
+	
+		tmp = 0x40;
+		mdrv_DPTx_AuxWrite_DPCD(mtk_dp, DP_AUX_I2C_MOT, 0x50, 0x1, &tmp);
+		usleep_range(200, 500);
+		mdrv_DPTx_AuxRead_DPCD(mtk_dp, DP_AUX_I2C_READ, 0x50, DP_AUX_MAX_PAYLOAD_BYTES, bEdidData);
+		usleep_range(200, 500);
+		print_hex_dump(KERN_NOTICE, "jitaotest	4", DUMP_PREFIX_NONE, 16, 1, bEdidData, 0x10, false);
+
+		tmp = 0x30;
+		mdrv_DPTx_AuxWrite_DPCD(mtk_dp, DP_AUX_I2C_MOT, 0x50, 0x1, &tmp);
+		usleep_range(200, 500);
+		mdrv_DPTx_AuxRead_DPCD(mtk_dp, DP_AUX_I2C_READ, 0x50, DP_AUX_MAX_PAYLOAD_BYTES, bEdidData);
+		usleep_range(200, 500);
+		print_hex_dump(KERN_NOTICE, "jitaotest  4", DUMP_PREFIX_NONE, 16, 1, bEdidData, 0x10, false);
+
+		tmp = 0x20;
+		mdrv_DPTx_AuxWrite_DPCD(mtk_dp, DP_AUX_I2C_MOT, 0x50, 0x1, &tmp);
+		usleep_range(200, 500);
+		mdrv_DPTx_AuxRead_DPCD(mtk_dp, DP_AUX_I2C_READ, 0x50, DP_AUX_MAX_PAYLOAD_BYTES, bEdidData);
+		usleep_range(200, 500);
+		print_hex_dump(KERN_NOTICE, "jitaotest  4", DUMP_PREFIX_NONE, 16, 1, bEdidData, 0x10, false);
+
+		tmp = 0x00;
+		mdrv_DPTx_AuxWrite_DPCD(mtk_dp, DP_AUX_I2C_MOT, 0x50, 0x1, &tmp);
+		usleep_range(200, 500);
+		mdrv_DPTx_AuxRead_DPCD(mtk_dp, DP_AUX_I2C_READ, 0x50, DP_AUX_MAX_PAYLOAD_BYTES, bEdidData);
+		usleep_range(200, 500);
+		print_hex_dump(KERN_NOTICE, "jitaotest	4", DUMP_PREFIX_NONE, 16, 1, bEdidData, 0x10, false);
 		new_edid = drm_get_edid(connector, &mtk_dp->aux.ddc);
+	}
 
 	if (new_edid)
 		audio_caps->sad_count = drm_edid_to_sad(new_edid, &sads);
@@ -2404,93 +2964,59 @@ static struct edid *mtk_dp_get_edid(struct drm_bridge *bridge,
 }
 
 static ssize_t mtk_dp_aux_transfer(struct drm_dp_aux *mtk_aux,
-				   struct drm_dp_aux_msg *msg)
+	struct drm_dp_aux_msg *msg)
 {
-	ssize_t err = -EAGAIN;
+	u8 ubCmd;
+	void *pData;
+	size_t ubLength, ret = 0;
+	u32 usADDR;
+	bool ack = false;
 	struct mtk_dp *mtk_dp;
-	bool is_read;
-	u8 request;
-	size_t accessed_bytes = 0;
-	int retry, ret = 0;
 
 	mtk_dp = container_of(mtk_aux, struct mtk_dp, aux);
+	ubCmd = msg->request;
+	usADDR = msg->address;
+	ubLength = msg->size;
+	pData = msg->buffer;
 
-	if (!mtk_dp->train_info.cable_plugged_in ||
-	    mtk_dp->train_info.irq_status & MTK_DP_HPD_DISCONNECT) {
-		mtk_dp->train_state = MTK_DP_TRAIN_STATE_CHECKCAP;
-		dev_err(mtk_dp->dev, "AUX err: DP noconnected\n");
-		err = -EAGAIN;
-		goto err;
-	}
+	dev_info(mtk_dp->dev, "%s ubCmd = 0x%x, usADDR = 0x%x, ubLength = %d\n", __func__, ubCmd, usADDR, ubLength);
 
-	switch (msg->request) {
+	switch (ubCmd) {
 	case DP_AUX_I2C_MOT:
 	case DP_AUX_I2C_WRITE:
 	case DP_AUX_NATIVE_WRITE:
 	case DP_AUX_I2C_WRITE_STATUS_UPDATE:
 	case DP_AUX_I2C_WRITE_STATUS_UPDATE | DP_AUX_I2C_MOT:
-		request = msg->request & ~DP_AUX_I2C_WRITE_STATUS_UPDATE;
-		is_read = false;
+		ubCmd &= ~DP_AUX_I2C_WRITE_STATUS_UPDATE;
+		ack = mdrv_DPTx_AuxWrite_DPCD(mtk_dp, ubCmd,	usADDR, ubLength, pData);
 		break;
+
 	case DP_AUX_I2C_READ:
 	case DP_AUX_NATIVE_READ:
 	case DP_AUX_I2C_READ | DP_AUX_I2C_MOT:
-		request = msg->request;
-		is_read = true;
+		ack = mdrv_DPTx_AuxRead_DPCD(mtk_dp, ubCmd, usADDR, ubLength, pData);
 		break;
+
 	default:
-		drm_err(mtk_aux->drm_dev, "invalid aux cmd = %d\n",
-			msg->request);
-		err = -EINVAL;
-		goto err;
+		pr_err("invalid aux cmd = %d\n", ubCmd);
+		ret = -EINVAL;
+		break;
 	}
 
-	if (msg->size == 0) {
-		retry = 32;
-		while (retry--) {
-			ret = mtk_dp_aux_do_transfer(mtk_dp, is_read, request,
-						     msg->address + accessed_bytes,
-						     msg->buffer + accessed_bytes, 0);
-			if (ret == 0)
-				break;
-			usleep_range(500, 600);
-		}
-	} else {
-		while (accessed_bytes < msg->size) {
-			size_t to_access =
-				min_t(size_t, DP_AUX_MAX_PAYLOAD_BYTES,
-				      msg->size - accessed_bytes);
-			retry = 32;
-			while (retry--) {
-				ret = mtk_dp_aux_do_transfer(
-					mtk_dp, is_read, request,
-					msg->address + accessed_bytes,
-					msg->buffer + accessed_bytes,
-					to_access);
-				if (ret == 0)
-					break;
-				usleep_range(500, 600);
-			}
-			if (!retry && ret) {
-				drm_info(mtk_dp->drm_dev,
-					 "Failed to do AUX transfer: %d\n",
-					 ret);
-				break;
-			}
-			accessed_bytes += to_access;
-		}
-	}
-err:
-	if (!ret) {
+	if (ack) {
 		msg->reply = DP_AUX_NATIVE_REPLY_ACK | DP_AUX_I2C_REPLY_ACK;
-		ret = msg->size;
+		ret = ubLength;
 	} else {
 		msg->reply = DP_AUX_NATIVE_REPLY_NACK | DP_AUX_I2C_REPLY_NACK;
-		return err;
+		ret = -EAGAIN;
 	}
 
-	msg->reply = DP_AUX_NATIVE_REPLY_ACK | DP_AUX_I2C_REPLY_ACK;
-	return msg->size;
+	if (0)
+		mtk_dp_aux_do_transfer(mtk_dp,true,0,0,0,0);
+
+	dev_info(mtk_dp->dev, "%s done ret = %x\n", __func__, ret);
+
+	return ret;
 }
 
 static void mtk_dp_aux_init(struct mtk_dp *mtk_dp)
@@ -2515,6 +3041,8 @@ static void mtk_dp_poweroff(struct mtk_dp *mtk_dp)
 static int mtk_dp_poweron(struct mtk_dp *mtk_dp)
 {
 	int ret = 0;
+
+	dev_info(mtk_dp->dev, "%s\n", __func__);
 
 	mutex_lock(&mtk_dp->dp_lock);
 
@@ -2558,6 +3086,8 @@ static int mtk_dp_bridge_attach(struct drm_bridge *bridge,
 		return -EINVAL;
 	}
 
+	dev_info(mtk_dp->dev, "%s\n", __func__);
+
 	ret = mtk_dp_poweron(mtk_dp);
 	if (ret)
 		return ret;
@@ -2595,6 +3125,8 @@ static void mtk_dp_bridge_atomic_disable(struct drm_bridge *bridge,
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
 
+	dev_info(mtk_dp->dev, "%s\n", __func__);
+
 	if (mtk_dp->train_info.cable_plugged_in) {
 		drm_dp_dpcd_writeb(&mtk_dp->aux, DP_SET_POWER, DP_SET_POWER_D3);
 		usleep_range(2000, 3000);
@@ -2630,6 +3162,8 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 	struct drm_crtc_state *crtc_state;
 	int ret = 0;
 	int i;
+
+	dev_info(mtk_dp->dev, "%s\n", __func__);
 
 	conn = drm_atomic_get_new_connector_for_encoder(old_state->base.state,
 							bridge->encoder);
@@ -2713,6 +3247,8 @@ mtk_dp_bridge_mode_valid(struct drm_bridge *bridge,
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
 	u32 rx_linkrate;
 	u32 bpp;
+
+	dev_info(mtk_dp->dev, "%s\n", __func__);
 
 	bpp = info->color_formats & DRM_COLOR_FORMAT_YCBCR422 ? 16 : 24;
 	rx_linkrate = (u32)mtk_dp->train_info.link_rate * 27000;

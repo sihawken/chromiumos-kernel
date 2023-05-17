@@ -2010,7 +2010,7 @@ bool drm_edid_block_valid(u8 *_block, int block_num, bool print_bad_edid,
 	/* Determine whether we can use this block with this status. */
 	valid = edid_block_status_valid(status, edid_block_tag(block));
 
-	if (!valid && print_bad_edid && status != EDID_BLOCK_ZERO) {
+	if (1) {
 		pr_notice("Raw EDID:\n");
 		edid_block_dump(KERN_NOTICE, block, block_num);
 	}
@@ -2253,6 +2253,33 @@ EXPORT_SYMBOL(drm_add_override_edid_modes);
 
 typedef int read_block_fn(void *context, u8 *buf, unsigned int block, size_t len);
 
+static void edid_check_verify(void *block, void *vtest_edid)
+{
+	int i = 0;
+	int j = 0;
+	u8 *u8block = block;
+	u8 *test_edid = vtest_edid;
+
+	if (edid_block_is_zero(test_edid)) {
+		memcpy(test_edid, block, EDID_LENGTH);
+		return;
+	}
+
+	for (i = 0; i < 8; i++) {
+		for (j = 0; j < 0x10; j++) {
+			if (*(test_edid +i * 0x10 + j) != *(test_edid +i * 0x10))
+				break;
+		}
+		if (j == 0x10) {
+			for (j = 0; j < 0x10; j++)
+				*(test_edid +i * 0x10 + j) = *(u8block + i * 0x10 + j);
+		}
+	}
+
+
+	memcpy(block, test_edid, EDID_LENGTH);
+}
+
 static enum edid_block_status edid_block_read(void *block, unsigned int block_num,
 					      read_block_fn read_block,
 					      void *context)
@@ -2260,11 +2287,19 @@ static enum edid_block_status edid_block_read(void *block, unsigned int block_nu
 	enum edid_block_status status;
 	bool is_base_block = block_num == 0;
 	int try;
+	u8 *test_edid;
 
-	for (try = 0; try < 4; try++) {
-		if (read_block(context, block, block_num, EDID_LENGTH))
+	test_edid = kmalloc(EDID_LENGTH, GFP_KERNEL);
+
+	memset(test_edid, 0, EDID_LENGTH);
+	for (try = 0; try < 8; try++) {
+		if (read_block(context, block, block_num, EDID_LENGTH)) {
+			kfree(test_edid);
 			return EDID_BLOCK_READ_FAIL;
+		}
 
+		edid_check_verify(block, test_edid);
+		
 		status = edid_block_check(block, is_base_block);
 		if (status == EDID_BLOCK_HEADER_REPAIR) {
 			edid_header_fix(block);
@@ -2282,6 +2317,8 @@ static enum edid_block_status edid_block_read(void *block, unsigned int block_nu
 		if (try == 0 && is_base_block && status == EDID_BLOCK_ZERO)
 			break;
 	}
+
+	kfree(test_edid);
 
 	return status;
 }
@@ -2306,6 +2343,10 @@ static struct edid *_drm_do_get_edid(struct drm_connector *connector,
 	status = edid_block_read(edid, 0, read_block, context);
 
 	edid_block_status_print(status, edid, 0);
+	if (1) {
+		pr_notice("xxRaw EDID:\n");
+		edid_block_dump(KERN_NOTICE, edid, 0);
+	}
 
 	if (status == EDID_BLOCK_READ_FAIL)
 		goto fail;
@@ -2340,6 +2381,10 @@ static struct edid *_drm_do_get_edid(struct drm_connector *connector,
 		status = edid_block_read(block, i, read_block, context);
 
 		edid_block_status_print(status, block, i);
+		if (1) {
+			pr_notice("xxxRaw EDID:\n");
+			edid_block_dump(KERN_NOTICE, block, i);
+		}
 
 		if (!edid_block_status_valid(status, edid_block_tag(block))) {
 			if (status == EDID_BLOCK_READ_FAIL)
