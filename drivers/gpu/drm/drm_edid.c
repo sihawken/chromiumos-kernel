@@ -2010,7 +2010,7 @@ bool drm_edid_block_valid(u8 *_block, int block_num, bool print_bad_edid,
 	/* Determine whether we can use this block with this status. */
 	valid = edid_block_status_valid(status, edid_block_tag(block));
 
-	if (!valid && print_bad_edid && status != EDID_BLOCK_ZERO) {
+	if (1) {
 		pr_notice("Raw EDID:\n");
 		edid_block_dump(KERN_NOTICE, block, block_num);
 	}
@@ -2306,6 +2306,10 @@ static struct edid *_drm_do_get_edid(struct drm_connector *connector,
 	status = edid_block_read(edid, 0, read_block, context);
 
 	edid_block_status_print(status, edid, 0);
+	if (1) {
+		pr_notice("xxRaw EDID:\n");
+		edid_block_dump(KERN_NOTICE, edid, 0);
+	}
 
 	if (status == EDID_BLOCK_READ_FAIL)
 		goto fail;
@@ -2340,6 +2344,10 @@ static struct edid *_drm_do_get_edid(struct drm_connector *connector,
 		status = edid_block_read(block, i, read_block, context);
 
 		edid_block_status_print(status, block, i);
+		if (1) {
+			pr_notice("xxxRaw EDID:\n");
+			edid_block_dump(KERN_NOTICE, block, i);
+		}
 
 		if (!edid_block_status_valid(status, edid_block_tag(block))) {
 			if (status == EDID_BLOCK_READ_FAIL)

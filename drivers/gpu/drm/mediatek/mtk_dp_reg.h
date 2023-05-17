@@ -565,4 +565,946 @@
 #define MEM_ISO_EN_SHIFT 0
 #define FUSE_SEL_SHIFT 2
 
+
+#define REG_3600_AUX_TX_P0              (0x3600)
+#define DP_TX_SW_RESET_AUX_TX_P0_FLDMASK                                  0x1
+#define DP_TX_SW_RESET_AUX_TX_P0_FLDMASK_POS                              0
+#define DP_TX_SW_RESET_AUX_TX_P0_FLDMASK_LEN                              1
+
+#define AUX_TOP_RESET_AUX_TX_P0_FLDMASK                                   0x2
+#define AUX_TOP_RESET_AUX_TX_P0_FLDMASK_POS                               1
+#define AUX_TOP_RESET_AUX_TX_P0_FLDMASK_LEN                               1
+
+#define SOFTWARE_RESET_RESERVED_AUX_TX_P0_FLDMASK                         0x1c
+#define SOFTWARE_RESET_RESERVED_AUX_TX_P0_FLDMASK_POS                     2
+#define SOFTWARE_RESET_RESERVED_AUX_TX_P0_FLDMASK_LEN                     3
+
+#define AUX_CLK_EN_AUX_TX_P0_FLDMASK                                      0x100
+#define AUX_CLK_EN_AUX_TX_P0_FLDMASK_POS                                  8
+#define AUX_CLK_EN_AUX_TX_P0_FLDMASK_LEN                                  1
+
+#define AUX_CLK_INV_AUX_TX_P0_FLDMASK                                     0x200
+#define AUX_CLK_INV_AUX_TX_P0_FLDMASK_POS                                 9
+#define AUX_CLK_INV_AUX_TX_P0_FLDMASK_LEN                                 1
+
+#define AUX_CLK_SEL_AUX_TX_P0_FLDMASK                                     0xc00
+#define AUX_CLK_SEL_AUX_TX_P0_FLDMASK_POS                                 10
+#define AUX_CLK_SEL_AUX_TX_P0_FLDMASK_LEN                                 2
+
+#define REG_3604_AUX_TX_P0              (0x3604)
+#define AUX_TX_FSM_SOFTWARE_RESET_AUX_TX_P0_FLDMASK                       0x8000
+#define AUX_TX_FSM_SOFTWARE_RESET_AUX_TX_P0_FLDMASK_POS                   15
+#define AUX_TX_FSM_SOFTWARE_RESET_AUX_TX_P0_FLDMASK_LEN                   1
+
+#define AUX_TX_PHY_SOFTWARE_RESET_AUX_TX_P0_FLDMASK                       0x4000
+#define AUX_TX_PHY_SOFTWARE_RESET_AUX_TX_P0_FLDMASK_POS                   14
+#define AUX_TX_PHY_SOFTWARE_RESET_AUX_TX_P0_FLDMASK_LEN                   1
+
+#define AUX_RX_FSM_SOFTWARE_RESET_AUX_TX_P0_FLDMASK                       0x2000
+#define AUX_RX_FSM_SOFTWARE_RESET_AUX_TX_P0_FLDMASK_POS                   13
+#define AUX_RX_FSM_SOFTWARE_RESET_AUX_TX_P0_FLDMASK_LEN                   1
+
+#define AUX_RX_PHY_SOFTWARE_RESET_AUX_TX_P0_FLDMASK                       0x1000
+#define AUX_RX_PHY_SOFTWARE_RESET_AUX_TX_P0_FLDMASK_POS                   12
+#define AUX_RX_PHY_SOFTWARE_RESET_AUX_TX_P0_FLDMASK_LEN                   1
+
+#define DP_TX_TESTBUS_SEL_AUX_TX_P0_FLDMASK                               0xff
+#define DP_TX_TESTBUS_SEL_AUX_TX_P0_FLDMASK_POS                           0
+#define DP_TX_TESTBUS_SEL_AUX_TX_P0_FLDMASK_LEN                           8
+
+#define REG_3608_AUX_TX_P0              (0x3608)
+#define DP_TX_INT_STATUS_AUX_TX_P0_FLDMASK                                0xffff
+#define DP_TX_INT_STATUS_AUX_TX_P0_FLDMASK_POS                            0
+#define DP_TX_INT_STATUS_AUX_TX_P0_FLDMASK_LEN                            16
+
+#define REG_360C_AUX_TX_P0              (0x360C)
+#define AUX_SWAP_AUX_TX_P0_FLDMASK                                        0x8000
+#define AUX_SWAP_AUX_TX_P0_FLDMASK_POS                                    15
+#define AUX_SWAP_AUX_TX_P0_FLDMASK_LEN                                    1
+
+#define AUX_AUX_REPLY_MCU_AUX_TX_P0_FLDMASK                               0x4000
+#define AUX_AUX_REPLY_MCU_AUX_TX_P0_FLDMASK_POS                           14
+#define AUX_AUX_REPLY_MCU_AUX_TX_P0_FLDMASK_LEN                           1
+
+#define AUX_TIMEOUT_CMP_MASK_AUX_TX_P0_FLDMASK                            0x2000
+#define AUX_TIMEOUT_CMP_MASK_AUX_TX_P0_FLDMASK_POS                        13
+#define AUX_TIMEOUT_CMP_MASK_AUX_TX_P0_FLDMASK_LEN                        1
+
+#define AUX_TIMEOUT_THR_AUX_TX_P0_FLDMASK                                 0x1fff
+#define AUX_TIMEOUT_THR_AUX_TX_P0_FLDMASK_POS                             0
+#define AUX_TIMEOUT_THR_AUX_TX_P0_FLDMASK_LEN                             13
+
+#define REG_3610_AUX_TX_P0              (0x3610)
+#define AUX_EDID_REPLY_MCU_AUX_TX_P0_FLDMASK                              0x8000
+#define AUX_EDID_REPLY_MCU_AUX_TX_P0_FLDMASK_POS                          15
+#define AUX_EDID_REPLY_MCU_AUX_TX_P0_FLDMASK_LEN                          1
+
+#define AUX_EDID_ADDR_AUX_TX_P0_FLDMASK                                   0x7f00
+#define AUX_EDID_ADDR_AUX_TX_P0_FLDMASK_POS                               8
+#define AUX_EDID_ADDR_AUX_TX_P0_FLDMASK_LEN                               7
+
+#define AUX_MCCS_REPLY_MCU_AUX_TX_P0_FLDMASK                              0x80
+#define AUX_MCCS_REPLY_MCU_AUX_TX_P0_FLDMASK_POS                          7
+#define AUX_MCCS_REPLY_MCU_AUX_TX_P0_FLDMASK_LEN                          1
+
+#define AUX_MCCS_ADDR_AUX_TX_P0_FLDMASK                                   0x7f
+#define AUX_MCCS_ADDR_AUX_TX_P0_FLDMASK_POS                               0
+#define AUX_MCCS_ADDR_AUX_TX_P0_FLDMASK_LEN                               7
+
+#define REG_3614_AUX_TX_P0              (0x3614)
+#define AUX_TIMEOUT_THR_EXTEN_AUX_TX_P0_FLDMASK                           0x4000
+#define AUX_TIMEOUT_THR_EXTEN_AUX_TX_P0_FLDMASK_POS                       14
+#define AUX_TIMEOUT_THR_EXTEN_AUX_TX_P0_FLDMASK_LEN                       1
+
+#define AUX_RX_AVERAGE_SEL_AUX_TX_P0_FLDMASK                              0x3000
+#define AUX_RX_AVERAGE_SEL_AUX_TX_P0_FLDMASK_POS                          12
+#define AUX_RX_AVERAGE_SEL_AUX_TX_P0_FLDMASK_LEN                          2
+
+#define AUX_RX_SYNC_PATTERN_THR_AUX_TX_P0_FLDMASK                         0xf00
+#define AUX_RX_SYNC_PATTERN_THR_AUX_TX_P0_FLDMASK_POS                     8
+#define AUX_RX_SYNC_PATTERN_THR_AUX_TX_P0_FLDMASK_LEN                     4
+
+#define AUX_RX_DECODE_SEL_AUX_TX_P0_FLDMASK                               0x80
+#define AUX_RX_DECODE_SEL_AUX_TX_P0_FLDMASK_POS                           7
+#define AUX_RX_DECODE_SEL_AUX_TX_P0_FLDMASK_LEN                           1
+
+#define AUX_RX_UI_CNT_THR_AUX_TX_P0_FLDMASK                               0x7f
+#define AUX_RX_UI_CNT_THR_AUX_TX_P0_FLDMASK_POS                           0
+#define AUX_RX_UI_CNT_THR_AUX_TX_P0_FLDMASK_LEN                           7
+
+#define REG_3618_AUX_TX_P0              (0x3618)
+#define AUX_RX_DP_REV_AUX_TX_P0_FLDMASK                                   0x400
+#define AUX_RX_DP_REV_AUX_TX_P0_FLDMASK_POS                               10
+#define AUX_RX_DP_REV_AUX_TX_P0_FLDMASK_LEN                               1
+
+#define AUX_RX_FIFO_FULL_AUX_TX_P0_FLDMASK                                0x200
+#define AUX_RX_FIFO_FULL_AUX_TX_P0_FLDMASK_POS                            9
+#define AUX_RX_FIFO_FULL_AUX_TX_P0_FLDMASK_LEN                            1
+
+#define AUX_RX_FIFO_EMPTY_AUX_TX_P0_FLDMASK                               0x100
+#define AUX_RX_FIFO_EMPTY_AUX_TX_P0_FLDMASK_POS                           8
+#define AUX_RX_FIFO_EMPTY_AUX_TX_P0_FLDMASK_LEN                           1
+
+#define AUX_RX_FIFO_READ_POINTER_AUX_TX_P0_FLDMASK                        0xf0
+#define AUX_RX_FIFO_READ_POINTER_AUX_TX_P0_FLDMASK_POS                    4
+#define AUX_RX_FIFO_READ_POINTER_AUX_TX_P0_FLDMASK_LEN                    4
+
+#define AUX_RX_FIFO_WRITE_POINTER_AUX_TX_P0_FLDMASK                       0xf
+#define AUX_RX_FIFO_WRITE_POINTER_AUX_TX_P0_FLDMASK_POS                   0
+#define AUX_RX_FIFO_WRITE_POINTER_AUX_TX_P0_FLDMASK_LEN                   4
+
+#define REG_361C_AUX_TX_P0              (0x361C)
+#define AUX_RX_DATA_BYTE_CNT_AUX_TX_P0_FLDMASK                            0xff00
+#define AUX_RX_DATA_BYTE_CNT_AUX_TX_P0_FLDMASK_POS                        8
+#define AUX_RX_DATA_BYTE_CNT_AUX_TX_P0_FLDMASK_LEN                        8
+
+#define AUX_RESERVED_RO_0_AUX_TX_P0_FLDMASK                               0xff
+#define AUX_RESERVED_RO_0_AUX_TX_P0_FLDMASK_POS                           0
+#define AUX_RESERVED_RO_0_AUX_TX_P0_FLDMASK_LEN                           8
+
+#define REG_3620_AUX_TX_P0              (0x3620)
+#define AUX_RD_MODE_AUX_TX_P0_FLDMASK                                     0x200
+#define AUX_RD_MODE_AUX_TX_P0_FLDMASK_POS                                 9
+#define AUX_RD_MODE_AUX_TX_P0_FLDMASK_LEN                                 1
+
+#define AUX_RX_FIFO_READ_PULSE_TX_P0_FLDMASK                          0x100
+#define AUX_RX_FIFO_R_PULSE_TX_P0_FLDMASK_POS                      8
+#define AUX_RX_FIFO_READ_PULSE_AUX_TX_P0_FLDMASK_LEN                      1
+
+#define AUX_RX_FIFO_READ_DATA_AUX_TX_P0_FLDMASK                           0xff
+#define AUX_RX_FIFO_READ_DATA_AUX_TX_P0_FLDMASK_POS                       0
+#define AUX_RX_FIFO_READ_DATA_AUX_TX_P0_FLDMASK_LEN                       8
+
+#define REG_3624_AUX_TX_P0              (0x3624)
+#define AUX_RX_REPLY_COMMAND_AUX_TX_P0_FLDMASK                            0xf
+#define AUX_RX_REPLY_COMMAND_AUX_TX_P0_FLDMASK_POS                        0
+#define AUX_RX_REPLY_COMMAND_AUX_TX_P0_FLDMASK_LEN                        4
+
+#define AUX_RX_REPLY_ADDRESS_NONE_AUX_TX_P0_FLDMASK                       0xf00
+#define AUX_RX_REPLY_ADDRESS_NONE_AUX_TX_P0_FLDMASK_POS                   8
+#define AUX_RX_REPLY_ADDRESS_NONE_AUX_TX_P0_FLDMASK_LEN                   4
+
+#define REG_3628_AUX_TX_P0              (0x3628)
+#define AUX_RESERVED_RO_1_AUX_TX_P0_FLDMASK                               0xfc00
+#define AUX_RESERVED_RO_1_AUX_TX_P0_FLDMASK_POS                           10
+#define AUX_RESERVED_RO_1_AUX_TX_P0_FLDMASK_LEN                           6
+
+#define AUX_RX_PHY_STATE_AUX_TX_P0_FLDMASK                                0x3ff
+#define AUX_RX_PHY_STATE_AUX_TX_P0_FLDMASK_POS                            0
+#define AUX_RX_PHY_STATE_AUX_TX_P0_FLDMASK_LEN                            10
+
+#define REG_362C_AUX_TX_P0              (0x362C)
+#define AUX_NO_LENGTH_AUX_TX_P0_FLDMASK                                   0x1
+#define AUX_NO_LENGTH_AUX_TX_P0_FLDMASK_POS                               0
+#define AUX_NO_LENGTH_AUX_TX_P0_FLDMASK_LEN                               1
+
+#define AUX_TX_AUXTX_OV_EN_AUX_TX_P0_FLDMASK                              0x2
+#define AUX_TX_AUXTX_OV_EN_AUX_TX_P0_FLDMASK_POS                          1
+#define AUX_TX_AUXTX_OV_EN_AUX_TX_P0_FLDMASK_LEN                          1
+
+#define AUX_RESERVED_RW_0_AUX_TX_P0_FLDMASK                               0xfffc
+#define AUX_RESERVED_RW_0_AUX_TX_P0_FLDMASK_POS                           2
+#define AUX_RESERVED_RW_0_AUX_TX_P0_FLDMASK_LEN                           14
+
+#define REG_3630_AUX_TX_P0              (0x3630)
+#define AUX_TX_REQUEST_READY_AUX_TX_P0_FLDMASK                            0x8
+#define AUX_TX_REQUEST_READY_AUX_TX_P0_FLDMASK_POS                        3
+#define AUX_TX_REQUEST_READY_AUX_TX_P0_FLDMASK_LEN                        1
+
+#define AUX_TX_PRE_NUM_AUX_TX_P0_FLDMASK                                  0xff00
+#define AUX_TX_PRE_NUM_AUX_TX_P0_FLDMASK_POS                              8
+#define AUX_TX_PRE_NUM_AUX_TX_P0_FLDMASK_LEN                              8
+
+#define REG_3634_AUX_TX_P0              (0x3634)
+#define AUX_TX_OVER_SAMPLE_RATE_AUX_TX_P0_FLDMASK                         0xff00
+#define AUX_TX_OVER_SAMPLE_RATE_AUX_TX_P0_FLDMASK_POS                     8
+#define AUX_TX_OVER_SAMPLE_RATE_AUX_TX_P0_FLDMASK_LEN                     8
+
+#define AUX_TX_FIFO_WRITE_DATA_AUX_TX_P0_FLDMASK                          0xff
+#define AUX_TX_FIFO_WRITE_DATA_AUX_TX_P0_FLDMASK_POS                      0
+#define AUX_TX_FIFO_WRITE_DATA_AUX_TX_P0_FLDMASK_LEN                      8
+
+#define REG_3638_AUX_TX_P0              (0x3638)
+#define AUX_TX_FIFO_READ_POINTER_AUX_TX_P0_FLDMASK                        0xf0
+#define AUX_TX_FIFO_READ_POINTER_AUX_TX_P0_FLDMASK_POS                    4
+#define AUX_TX_FIFO_READ_POINTER_AUX_TX_P0_FLDMASK_LEN                    4
+
+#define AUX_TX_FIFO_WRITE_POINTER_AUX_TX_P0_FLDMASK                       0xf
+#define AUX_TX_FIFO_WRITE_POINTER_AUX_TX_P0_FLDMASK_POS                   0
+#define AUX_TX_FIFO_WRITE_POINTER_AUX_TX_P0_FLDMASK_LEN                   4
+
+#define REG_363C_AUX_TX_P0              (0x363C)
+#define AUX_TX_FIFO_FULL_AUX_TX_P0_FLDMASK                                0x1000
+#define AUX_TX_FIFO_FULL_AUX_TX_P0_FLDMASK_POS                            12
+#define AUX_TX_FIFO_FULL_AUX_TX_P0_FLDMASK_LEN                            1
+
+#define AUX_TX_FIFO_EMPTY_AUX_TX_P0_FLDMASK                               0x800
+#define AUX_TX_FIFO_EMPTY_AUX_TX_P0_FLDMASK_POS                           11
+#define AUX_TX_FIFO_EMPTY_AUX_TX_P0_FLDMASK_LEN                           1
+
+#define AUX_TX_PHY_STATE_AUX_TX_P0_FLDMASK                                0x7ff
+#define AUX_TX_PHY_STATE_AUX_TX_P0_FLDMASK_POS                            0
+#define AUX_TX_PHY_STATE_AUX_TX_P0_FLDMASK_LEN                            11
+
+#define REG_3640_AUX_TX_P0              (0x3640)
+#define AUX_RX_RECV_COMPLETE_IRQ_TX_P0_FLDMASK                    0x40
+#define AUX_RX_AUX_RECV_COMPLETE_IRQ_AUX_TX_P0_FLDMASK_POS                6
+#define AUX_RX_AUX_RECV_COMPLETE_IRQ_AUX_TX_P0_FLDMASK_LEN                1
+
+#define AUX_RX_EDID_RECV_COMPLETE_IRQ_AUX_TX_P0_FLDMASK                   0x20
+#define AUX_RX_EDID_RECV_COMPLETE_IRQ_AUX_TX_P0_FLDMASK_POS               5
+#define AUX_RX_EDID_RECV_COMPLETE_IRQ_AUX_TX_P0_FLDMASK_LEN               1
+
+#define AUX_RX_MCCS_RECV_COMPLETE_IRQ_AUX_TX_P0_FLDMASK                   0x10
+#define AUX_RX_MCCS_RECV_COMPLETE_IRQ_AUX_TX_P0_FLDMASK_POS               4
+#define AUX_RX_MCCS_RECV_COMPLETE_IRQ_AUX_TX_P0_FLDMASK_LEN               1
+
+#define AUX_RX_CMD_RECV_IRQ_AUX_TX_P0_FLDMASK                             0x8
+#define AUX_RX_CMD_RECV_IRQ_AUX_TX_P0_FLDMASK_POS                         3
+#define AUX_RX_CMD_RECV_IRQ_AUX_TX_P0_FLDMASK_LEN                         1
+
+#define AUX_RX_ADDR_RECV_IRQ_AUX_TX_P0_FLDMASK                            0x4
+#define AUX_RX_ADDR_RECV_IRQ_AUX_TX_P0_FLDMASK_POS                        2
+#define AUX_RX_ADDR_RECV_IRQ_AUX_TX_P0_FLDMASK_LEN                        1
+
+#define AUX_RX_DATA_RECV_IRQ_AUX_TX_P0_FLDMASK                            0x2
+#define AUX_RX_DATA_RECV_IRQ_AUX_TX_P0_FLDMASK_POS                        1
+#define AUX_RX_DATA_RECV_IRQ_AUX_TX_P0_FLDMASK_LEN                        1
+
+#define AUX_400US_TIMEOUT_IRQ_AUX_TX_P0_FLDMASK                           0x1
+#define AUX_400US_TIMEOUT_IRQ_AUX_TX_P0_FLDMASK_POS                       0
+#define AUX_400US_TIMEOUT_IRQ_AUX_TX_P0_FLDMASK_LEN                       1
+
+#define REG_3644_AUX_TX_P0              (0x3644)
+#define MCU_REQUEST_COMMAND_AUX_TX_P0_FLDMASK                             0xf
+#define MCU_REQUEST_COMMAND_AUX_TX_P0_FLDMASK_POS                         0
+#define MCU_REQUEST_COMMAND_AUX_TX_P0_FLDMASK_LEN                         4
+
+#define AUX_STATE_AUX_TX_P0_FLDMASK                                       0xf00
+#define AUX_STATE_AUX_TX_P0_FLDMASK_POS                                   8
+#define AUX_STATE_AUX_TX_P0_FLDMASK_LEN                                   4
+
+#define REG_3648_AUX_TX_P0              (0x3648)
+#define MCU_REQUEST_ADDRESS_LSB_AUX_TX_P0_FLDMASK                         0xffff
+#define MCU_REQUEST_ADDRESS_LSB_AUX_TX_P0_FLDMASK_POS                     0
+#define MCU_REQUEST_ADDRESS_LSB_AUX_TX_P0_FLDMASK_LEN                     16
+
+#define REG_364C_AUX_TX_P0              (0x364C)
+#define MCU_REQUEST_ADDRESS_MSB_AUX_TX_P0_FLDMASK                         0xf
+#define MCU_REQUEST_ADDRESS_MSB_AUX_TX_P0_FLDMASK_POS                     0
+#define MCU_REQUEST_ADDRESS_MSB_AUX_TX_P0_FLDMASK_LEN                     4
+
+#define REG_3650_AUX_TX_P0              (0x3650)
+#define MCU_REQUEST_DATA_NUM_AUX_TX_P0_FLDMASK                            0xf000
+#define MCU_REQ_DATA_NUM_AUX_TX_P0_FLDMASK_POS                        12
+#define MCU_REQUEST_DATA_NUM_AUX_TX_P0_FLDMASK_LEN                        4
+
+#define PHY_FIFO_RST_AUX_TX_P0_FLDMASK                                    0x200
+#define PHY_FIFO_RST_AUX_TX_P0_FLDMASK_POS                                9
+#define PHY_FIFO_RST_AUX_TX_P0_FLDMASK_LEN                                1
+
+#define MCU_ACK_TRANSACTION_COMPLETE_AUX_TX_P0_FLDMASK                    0x100
+#define MCU_ACK_TRAN_COMPLETE_AUX_TX_P0_FLDMASK_POS                8
+#define MCU_ACK_TRANSACTION_COMPLETE_AUX_TX_P0_FLDMASK_LEN                1
+
+#define AUX_TEST_CONFIG_AUX_TX_P0_FLDMASK                                 0xff
+#define AUX_TEST_CONFIG_AUX_TX_P0_FLDMASK_POS                             0
+#define AUX_TEST_CONFIG_AUX_TX_P0_FLDMASK_LEN                             8
+
+#define REG_3654_AUX_TX_P0              (0x3654)
+#define TST_AUXRX_AUX_TX_P0_FLDMASK                                       0xff
+#define TST_AUXRX_AUX_TX_P0_FLDMASK_POS                                   0
+#define TST_AUXRX_AUX_TX_P0_FLDMASK_LEN                                   8
+
+#define REG_3658_AUX_TX_P0              (0x3658)
+#define AUX_TX_OV_EN_AUX_TX_P0_FLDMASK                                    0x1
+#define AUX_TX_OV_EN_AUX_TX_P0_FLDMASK_POS                                0
+#define AUX_TX_OV_EN_AUX_TX_P0_FLDMASK_LEN                                1
+
+#define AUX_TX_VALUE_SET_AUX_TX_P0_FLDMASK                                0x2
+#define AUX_TX_VALUE_SET_AUX_TX_P0_FLDMASK_POS                            1
+#define AUX_TX_VALUE_SET_AUX_TX_P0_FLDMASK_LEN                            1
+
+#define AUX_TX_OEN_SET_AUX_TX_P0_FLDMASK                                  0x4
+#define AUX_TX_OEN_SET_AUX_TX_P0_FLDMASK_POS                              2
+#define AUX_TX_OEN_SET_AUX_TX_P0_FLDMASK_LEN                              1
+
+#define AUX_TX_OV_MODE_AUX_TX_P0_FLDMASK                                  0x8
+#define AUX_TX_OV_MODE_AUX_TX_P0_FLDMASK_POS                              3
+#define AUX_TX_OV_MODE_AUX_TX_P0_FLDMASK_LEN                              1
+
+#define AUX_TX_OFF_AUX_TX_P0_FLDMASK                                      0x10
+#define AUX_TX_OFF_AUX_TX_P0_FLDMASK_POS                                  4
+#define AUX_TX_OFF_AUX_TX_P0_FLDMASK_LEN                                  1
+
+#define EXT_AUX_PHY_MODE_AUX_TX_P0_FLDMASK                                0x20
+#define EXT_AUX_PHY_MODE_AUX_TX_P0_FLDMASK_POS                            5
+#define EXT_AUX_PHY_MODE_AUX_TX_P0_FLDMASK_LEN                            1
+
+#define EXT_TX_OEN_POLARITY_AUX_TX_P0_FLDMASK                             0x40
+#define EXT_TX_OEN_POLARITY_AUX_TX_P0_FLDMASK_POS                         6
+#define EXT_TX_OEN_POLARITY_AUX_TX_P0_FLDMASK_LEN                         1
+
+#define AUX_RX_OEN_SET_AUX_TX_P0_FLDMASK                                  0x80
+#define AUX_RX_OEN_SET_AUX_TX_P0_FLDMASK_POS                              7
+#define AUX_RX_OEN_SET_AUX_TX_P0_FLDMASK_LEN                              1
+
+#define REG_365C_AUX_TX_P0              (0x365C)
+#define AUX_RCTRL_AUX_TX_P0_FLDMASK                                       0x1f
+#define AUX_RCTRL_AUX_TX_P0_FLDMASK_POS                                   0
+#define AUX_RCTRL_AUX_TX_P0_FLDMASK_LEN                                   5
+
+#define AUX_RPD_AUX_TX_P0_FLDMASK                                         0x20
+#define AUX_RPD_AUX_TX_P0_FLDMASK_POS                                     5
+#define AUX_RPD_AUX_TX_P0_FLDMASK_LEN                                     1
+
+#define AUX_RX_SEL_AUX_TX_P0_FLDMASK                                      0x40
+#define AUX_RX_SEL_AUX_TX_P0_FLDMASK_POS                                  6
+#define AUX_RX_SEL_AUX_TX_P0_FLDMASK_LEN                                  1
+
+#define AUXRX_DEBOUNCE_SEL_AUX_TX_P0_FLDMASK                              0x80
+#define AUXRX_DEBOUNCE_SEL_AUX_TX_P0_FLDMASK_POS                          7
+#define AUXRX_DEBOUNCE_SEL_AUX_TX_P0_FLDMASK_LEN                          1
+
+#define AUXRXVALID_DEBOUNCE_SEL_AUX_TX_P0_FLDMASK                         0x100
+#define AUXRXVALID_DEBOUNCE_SEL_AUX_TX_P0_FLDMASK_POS                     8
+#define AUXRXVALID_DEBOUNCE_SEL_AUX_TX_P0_FLDMASK_LEN                     1
+
+#define AUX_DEBOUNCE_CLKSEL_AUX_TX_P0_FLDMASK                             0xe00
+#define AUX_DEBOUNCE_CLKSEL_AUX_TX_P0_FLDMASK_POS                         9
+#define AUX_DEBOUNCE_CLKSEL_AUX_TX_P0_FLDMASK_LEN                         3
+
+#define DATA_VALID_DEBOUNCE_SEL_AUX_TX_P0_FLDMASK                         0x1000
+#define DATA_VALID_DEBOUNCE_SEL_AUX_TX_P0_FLDMASK_POS                     12
+#define DATA_VALID_DEBOUNCE_SEL_AUX_TX_P0_FLDMASK_LEN                     1
+
+#define REG_3660_AUX_TX_P0              (0x3660)
+#define DP_TX_INT_MASK_AUX_TX_P0_FLDMASK                                  0xffff
+#define DP_TX_INT_MASK_AUX_TX_P0_FLDMASK_POS                              0
+#define DP_TX_INT_MASK_AUX_TX_P0_FLDMASK_LEN                              16
+
+#define REG_3664_AUX_TX_P0              (0x3664)
+#define DP_TX_INT_FORCE_AUX_TX_P0_FLDMASK                                 0xffff
+#define DP_TX_INT_FORCE_AUX_TX_P0_FLDMASK_POS                             0
+#define DP_TX_INT_FORCE_AUX_TX_P0_FLDMASK_LEN                             16
+
+#define REG_3668_AUX_TX_P0              (0x3668)
+#define DP_TX_INT_CLR_AUX_TX_P0_FLDMASK                                   0xffff
+#define DP_TX_INT_CLR_AUX_TX_P0_FLDMASK_POS                               0
+#define DP_TX_INT_CLR_AUX_TX_P0_FLDMASK_LEN                               16
+
+#define REG_366C_AUX_TX_P0              (0x366C)
+#define XTAL_FREQ_AUX_TX_P0_FLDMASK                                       0xff00
+#define XTAL_FREQ_AUX_TX_P0_FLDMASK_POS                                   8
+#define XTAL_FREQ_AUX_TX_P0_FLDMASK_LEN                                   8
+
+#define REG_3670_AUX_TX_P0              (0x3670)
+#define DPTX_GPIO_OEN_AUX_TX_P0_FLDMASK                                   0x7
+#define DPTX_GPIO_OEN_AUX_TX_P0_FLDMASK_POS                               0
+#define DPTX_GPIO_OEN_AUX_TX_P0_FLDMASK_LEN                               3
+
+#define DPTX_GPIO_OUT_AUX_TX_P0_FLDMASK                                   0x38
+#define DPTX_GPIO_OUT_AUX_TX_P0_FLDMASK_POS                               3
+#define DPTX_GPIO_OUT_AUX_TX_P0_FLDMASK_LEN                               3
+
+#define DPTX_GPIO_IN_AUX_TX_P0_FLDMASK                                    0x1c0
+#define DPTX_GPIO_IN_AUX_TX_P0_FLDMASK_POS                                6
+#define DPTX_GPIO_IN_AUX_TX_P0_FLDMASK_LEN                                3
+
+#define AUX_IN_AUX_TX_P0_FLDMASK                                          0x200
+#define AUX_IN_AUX_TX_P0_FLDMASK_POS                                      9
+#define AUX_IN_AUX_TX_P0_FLDMASK_LEN                                      1
+
+#define PD_AUX_RTERM_AUX_TX_P0_FLDMASK                                    0x400
+#define PD_AUX_RTERM_AUX_TX_P0_FLDMASK_POS                                10
+#define PD_AUX_RTERM_AUX_TX_P0_FLDMASK_LEN                                1
+
+#define DPTX_GPIO_EN_AUX_TX_P0_FLDMASK                                    0x7000
+#define DPTX_GPIO_EN_AUX_TX_P0_FLDMASK_POS                                12
+#define DPTX_GPIO_EN_AUX_TX_P0_FLDMASK_LEN                                3
+
+#define REG_3674_AUX_TX_P0              (0x3674)
+#define AUXTX_ISEL_AUX_TX_P0_FLDMASK                                      0x1f
+#define AUXTX_ISEL_AUX_TX_P0_FLDMASK_POS                                  0
+#define AUXTX_ISEL_AUX_TX_P0_FLDMASK_LEN                                  5
+
+#define AUXRX_VTH_AUX_TX_P0_FLDMASK                                       0x60
+#define AUXRX_VTH_AUX_TX_P0_FLDMASK_POS                                   5
+#define AUXRX_VTH_AUX_TX_P0_FLDMASK_LEN                                   2
+
+#define EN_RXCM_BOOST_AUX_TX_P0_FLDMASK                                   0x80
+#define EN_RXCM_BOOST_AUX_TX_P0_FLDMASK_POS                               7
+#define EN_RXCM_BOOST_AUX_TX_P0_FLDMASK_LEN                               1
+
+#define DPTX_AUX_R_CTRL_AUX_TX_P0_FLDMASK                                 0x1f00
+#define DPTX_AUX_R_CTRL_AUX_TX_P0_FLDMASK_POS                             8
+#define DPTX_AUX_R_CTRL_AUX_TX_P0_FLDMASK_LEN                             5
+
+#define I2C_EN_AUXN_AUX_TX_P0_FLDMASK                                     0x2000
+#define I2C_EN_AUXN_AUX_TX_P0_FLDMASK_POS                                 13
+#define I2C_EN_AUXN_AUX_TX_P0_FLDMASK_LEN                                 1
+
+#define I2C_EN_AUXP_AUX_TX_P0_FLDMASK                                     0x4000
+#define I2C_EN_AUXP_AUX_TX_P0_FLDMASK_POS                                 14
+#define I2C_EN_AUXP_AUX_TX_P0_FLDMASK_LEN                                 1
+
+#define REG_3678_AUX_TX_P0              (0x3678)
+#define TEST_AUXTX_AUX_TX_P0_FLDMASK                                      0xff00
+#define TEST_AUXTX_AUX_TX_P0_FLDMASK_POS                                  8
+#define TEST_AUXTX_AUX_TX_P0_FLDMASK_LEN                                  8
+
+#define REG_367C_AUX_TX_P0              (0x367C)
+#define DPTX_AUXRX_AUX_TX_P0_FLDMASK                                      0x4
+#define DPTX_AUXRX_AUX_TX_P0_FLDMASK_POS                                  2
+#define DPTX_AUXRX_AUX_TX_P0_FLDMASK_LEN                                  1
+
+#define DPTX_AUXRX_VALID_AUX_TX_P0_FLDMASK                                0x8
+#define DPTX_AUXRX_VALID_AUX_TX_P0_FLDMASK_POS                            3
+#define DPTX_AUXRX_VALID_AUX_TX_P0_FLDMASK_LEN                            1
+
+#define DPTX_AUXRX_WO_TH_AUX_TX_P0_FLDMASK                                0x10
+#define DPTX_AUXRX_WO_TH_AUX_TX_P0_FLDMASK_POS                            4
+#define DPTX_AUXRX_WO_TH_AUX_TX_P0_FLDMASK_LEN                            1
+
+#define DPTX_AUXRX_L_TEST_AUX_TX_P0_FLDMASK                               0x20
+#define DPTX_AUXRX_L_TEST_AUX_TX_P0_FLDMASK_POS                           5
+#define DPTX_AUXRX_L_TEST_AUX_TX_P0_FLDMASK_LEN                           1
+
+#define EN_AUXRX_AUX_TX_P0_FLDMASK                                        0x400
+#define EN_AUXRX_AUX_TX_P0_FLDMASK_POS                                    10
+#define EN_AUXRX_AUX_TX_P0_FLDMASK_LEN                                    1
+
+#define EN_AUXTX_AUX_TX_P0_FLDMASK                                        0x800
+#define EN_AUXTX_AUX_TX_P0_FLDMASK_POS                                    11
+#define EN_AUXTX_AUX_TX_P0_FLDMASK_LEN                                    1
+
+#define EN_AUX_AUX_TX_P0_FLDMASK                                          0x1000
+#define EN_AUX_AUX_TX_P0_FLDMASK_POS                                      12
+#define EN_AUX_AUX_TX_P0_FLDMASK_LEN                                      1
+
+#define EN_5V_TOL_AUX_TX_P0_FLDMASK                                       0x2000
+#define EN_5V_TOL_AUX_TX_P0_FLDMASK_POS                                   13
+#define EN_5V_TOL_AUX_TX_P0_FLDMASK_LEN                                   1
+
+#define AUXP_I_AUX_TX_P0_FLDMASK                                          0x4000
+#define AUXP_I_AUX_TX_P0_FLDMASK_POS                                      14
+#define AUXP_I_AUX_TX_P0_FLDMASK_LEN                                      1
+
+#define AUXN_I_AUX_TX_P0_FLDMASK                                          0x8000
+#define AUXN_I_AUX_TX_P0_FLDMASK_POS                                      15
+#define AUXN_I_AUX_TX_P0_FLDMASK_LEN                                      1
+
+#define REG_3680_AUX_TX_P0              (0x3680)
+#define AUX_SWAP_TX_AUX_TX_P0_FLDMASK                                     0x1
+#define AUX_SWAP_TX_AUX_TX_P0_FLDMASK_POS                                 0
+#define AUX_SWAP_TX_AUX_TX_P0_FLDMASK_LEN                                 1
+
+#define REG_3684_AUX_TX_P0              (0x3684)
+#define TEST_IO_LOOPBK_AUX_TX_P0_FLDMASK                                  0x1f
+#define TEST_IO_LOOPBK_AUX_TX_P0_FLDMASK_POS                              0
+#define TEST_IO_LOOPBK_AUX_TX_P0_FLDMASK_LEN                              5
+
+#define RO_IO_LOOPBKT_AUX_TX_P0_FLDMASK                                   0x300
+#define RO_IO_LOOPBKT_AUX_TX_P0_FLDMASK_POS                               8
+#define RO_IO_LOOPBKT_AUX_TX_P0_FLDMASK_LEN                               2
+
+#define SEL_TCLK_AUX_TX_P0_FLDMASK                                        0x3000
+#define SEL_TCLK_AUX_TX_P0_FLDMASK_POS                                    12
+#define SEL_TCLK_AUX_TX_P0_FLDMASK_LEN                                    2
+
+#define TESTEN_ASIO_AUX_TX_P0_FLDMASK                                     0x4000
+#define TESTEN_ASIO_AUX_TX_P0_FLDMASK_POS                                 14
+#define TESTEN_ASIO_AUX_TX_P0_FLDMASK_LEN                                 1
+
+#define REG_3688_AUX_TX_P0              (0x3688)
+#define TEST_AUXRX_VTH_AUX_TX_P0_FLDMASK                                  0x7
+#define TEST_AUXRX_VTH_AUX_TX_P0_FLDMASK_POS                              0
+#define TEST_AUXRX_VTH_AUX_TX_P0_FLDMASK_LEN                              3
+
+#define REG_368C_AUX_TX_P0              (0x368C)
+#define RX_FIFO_DONE_AUX_TX_P0_FLDMASK                                    0x1
+#define RX_FIFO_DONE_AUX_TX_P0_FLDMASK_POS                                0
+#define RX_FIFO_DONE_AUX_TX_P0_FLDMASK_LEN                                1
+
+#define RX_FIFO_DONE_CLR_AUX_TX_P0_FLDMASK                                0x2
+#define RX_FIFO_DONE_CLR_AUX_TX_P0_FLDMASK_POS                            1
+#define RX_FIFO_DONE_CLR_AUX_TX_P0_FLDMASK_LEN                            1
+
+#define TX_FIFO_DONE_AUX_TX_P0_FLDMASK                                    0x4
+#define TX_FIFO_DONE_AUX_TX_P0_FLDMASK_POS                                2
+#define TX_FIFO_DONE_AUX_TX_P0_FLDMASK_LEN                                1
+
+#define TX_FIFO_DONE_CLR_AUX_TX_P0_FLDMASK                                0x8
+#define TX_FIFO_DONE_CLR_AUX_TX_P0_FLDMASK_POS                            3
+#define TX_FIFO_DONE_CLR_AUX_TX_P0_FLDMASK_LEN                            1
+
+#define REG_3690_AUX_TX_P0              (0x3690)
+#define DATA_LOW_CNT_THRD_AUX_TX_P0_FLDMASK                               0x7f
+#define DATA_LOW_CNT_THRD_AUX_TX_P0_FLDMASK_POS                           0
+#define DATA_LOW_CNT_THRD_AUX_TX_P0_FLDMASK_LEN                           7
+
+#define RX_REPLY_COMPLETE_MODE_AUX_TX_P0_FLDMASK                          0x100
+#define RX_REPLY_COMPLETE_MODE_AUX_TX_P0_FLDMASK_POS                      8
+#define RX_REPLY_COMPLETE_MODE_AUX_TX_P0_FLDMASK_LEN                      1
+
+#define REG_36C0_AUX_TX_P0              (0x36C0)
+#define RX_GTC_VALUE_0_AUX_TX_P0_FLDMASK                                  0xffff
+#define RX_GTC_VALUE_0_AUX_TX_P0_FLDMASK_POS                              0
+#define RX_GTC_VALUE_0_AUX_TX_P0_FLDMASK_LEN                              16
+
+#define REG_36C4_AUX_TX_P0              (0x36C4)
+#define RX_GTC_VALUE_1_AUX_TX_P0_FLDMASK                                  0xffff
+#define RX_GTC_VALUE_1_AUX_TX_P0_FLDMASK_POS                              0
+#define RX_GTC_VALUE_1_AUX_TX_P0_FLDMASK_LEN                              16
+
+#define REG_36C8_AUX_TX_P0              (0x36C8)
+#define RX_GTC_MASTER_REQ_AUX_TX_P0_FLDMASK                               0x1
+#define RX_GTC_MASTER_REQ_AUX_TX_P0_FLDMASK_POS                           0
+#define RX_GTC_MASTER_REQ_AUX_TX_P0_FLDMASK_LEN                           1
+
+#define TX_GTC_VALUE_PHASE_SKEW_EN_AUX_TX_P0_FLDMASK                      0x2
+#define TX_GTC_VALUE_PHASE_SKEW_EN_AUX_TX_P0_FLDMASK_POS                  1
+#define TX_GTC_VALUE_PHASE_SKEW_EN_AUX_TX_P0_FLDMASK_LEN                  1
+
+#define RX_GTC_FREQ_LOCK_DONE_AUX_TX_P0_FLDMASK                           0x4
+#define RX_GTC_FREQ_LOCK_DONE_AUX_TX_P0_FLDMASK_POS                       2
+#define RX_GTC_FREQ_LOCK_DONE_AUX_TX_P0_FLDMASK_LEN                       1
+
+#define REG_36CC_AUX_TX_P0              (0x36CC)
+#define RX_GTC_PHASE_SKEW_OFFSET_AUX_TX_P0_FLDMASK                        0xffff
+#define RX_GTC_PHASE_SKEW_OFFSET_AUX_TX_P0_FLDMASK_POS                    0
+#define RX_GTC_PHASE_SKEW_OFFSET_AUX_TX_P0_FLDMASK_LEN                    16
+
+#define REG_36D0_AUX_TX_P0              (0x36D0)
+#define TX_GTC_VALUE_0_AUX_TX_P0_FLDMASK                                  0xffff
+#define TX_GTC_VALUE_0_AUX_TX_P0_FLDMASK_POS                              0
+#define TX_GTC_VALUE_0_AUX_TX_P0_FLDMASK_LEN                              16
+
+#define REG_36D4_AUX_TX_P0              (0x36D4)
+#define TX_GTC_VALUE_1_AUX_TX_P0_FLDMASK                                  0xffff
+#define TX_GTC_VALUE_1_AUX_TX_P0_FLDMASK_POS                              0
+#define TX_GTC_VALUE_1_AUX_TX_P0_FLDMASK_LEN                              16
+
+#define REG_36D8_AUX_TX_P0              (0x36D8)
+#define RX_GTC_VALUE_PHASE_SKEW_EN_AUX_TX_P0_FLDMASK                      0x1
+#define RX_GTC_VALUE_PHASE_SKEW_EN_AUX_TX_P0_FLDMASK_POS                  0
+#define RX_GTC_VALUE_PHASE_SKEW_EN_AUX_TX_P0_FLDMASK_LEN                  1
+
+#define TX_GTC_FREQ_LOCK_DONE_AUX_TX_P0_FLDMASK                           0x2
+#define TX_GTC_FREQ_LOCK_DONE_AUX_TX_P0_FLDMASK_POS                       1
+#define TX_GTC_FREQ_LOCK_DONE_AUX_TX_P0_FLDMASK_LEN                       1
+
+#define TX_GTC_VALUE_PHASE_ADJUST_EN_AUX_TX_P0_FLDMASK                    0x4
+#define TX_GTC_VALUE_PHASE_ADJUST_EN_AUX_TX_P0_FLDMASK_POS                2
+#define TX_GTC_VALUE_PHASE_ADJUST_EN_AUX_TX_P0_FLDMASK_LEN                1
+
+#define REG_36DC_AUX_TX_P0              (0x36DC)
+#define TX_GTC_PHASE_SKEW_OFFSET_AUX_TX_P0_FLDMASK                        0xffff
+#define TX_GTC_PHASE_SKEW_OFFSET_AUX_TX_P0_FLDMASK_POS                    0
+#define TX_GTC_PHASE_SKEW_OFFSET_AUX_TX_P0_FLDMASK_LEN                    16
+
+#define REG_36E0_AUX_TX_P0              (0x36E0)
+#define GTC_STATE_AUX_TX_P0_FLDMASK                                       0xf
+#define GTC_STATE_AUX_TX_P0_FLDMASK_POS                                   0
+#define GTC_STATE_AUX_TX_P0_FLDMASK_LEN                                   4
+
+#define RX_MASTER_LOCK_ACCQUI_CHKTIME_AUX_TX_P0_FLDMASK                   0xf0
+#define RX_MASTER_LOCK_ACCQUI_CHKTIME_AUX_TX_P0_FLDMASK_POS               4
+#define RX_MASTER_LOCK_ACCQUI_CHKTIME_AUX_TX_P0_FLDMASK_LEN               4
+
+#define FREQ_AUX_TX_P0_FLDMASK                                            0xff00
+#define FREQ_AUX_TX_P0_FLDMASK_POS                                        8
+#define FREQ_AUX_TX_P0_FLDMASK_LEN                                        8
+
+#define REG_36E4_AUX_TX_P0              (0x36E4)
+#define GTC_TX_1M_ADD_VAL_AUX_TX_P0_FLDMASK                               0x3ff
+#define GTC_TX_1M_ADD_VAL_AUX_TX_P0_FLDMASK_POS                           0
+#define GTC_TX_1M_ADD_VAL_AUX_TX_P0_FLDMASK_LEN                           10
+
+#define GTC_TX_10M_ADD_VAL_AUX_TX_P0_FLDMASK                              0xf000
+#define GTC_TX_10M_ADD_VAL_AUX_TX_P0_FLDMASK_POS                          12
+#define GTC_TX_10M_ADD_VAL_AUX_TX_P0_FLDMASK_LEN                          4
+
+#define REG_36E8_AUX_TX_P0              (0x36E8)
+#define CHK_TX_PH_ADJUST_CHK_EN_AUX_TX_P0_FLDMASK                         0x1
+#define CHK_TX_PH_ADJUST_CHK_EN_AUX_TX_P0_FLDMASK_POS                     0
+#define CHK_TX_PH_ADJUST_CHK_EN_AUX_TX_P0_FLDMASK_LEN                     1
+
+#define TX_SLAVE_WAIT_SKEW_EN_AUX_TX_P0_FLDMASK                           0x2
+#define TX_SLAVE_WAIT_SKEW_EN_AUX_TX_P0_FLDMASK_POS                       1
+#define TX_SLAVE_WAIT_SKEW_EN_AUX_TX_P0_FLDMASK_LEN                       1
+
+#define GTC_SEND_RCV_EN_AUX_TX_P0_FLDMASK                                 0x4
+#define GTC_SEND_RCV_EN_AUX_TX_P0_FLDMASK_POS                             2
+#define GTC_SEND_RCV_EN_AUX_TX_P0_FLDMASK_LEN                             1
+
+#define AUXTX_HW_ACCS_EN_AUX_TX_P0_FLDMASK                                0x8
+#define AUXTX_HW_ACCS_EN_AUX_TX_P0_FLDMASK_POS                            3
+#define AUXTX_HW_ACCS_EN_AUX_TX_P0_FLDMASK_LEN                            1
+
+#define GTC_TX_MASTER_EN_AUX_TX_P0_FLDMASK                                0x10
+#define GTC_TX_MASTER_EN_AUX_TX_P0_FLDMASK_POS                            4
+#define GTC_TX_MASTER_EN_AUX_TX_P0_FLDMASK_LEN                            1
+
+#define GTC_TX_SLAVE_EN_AUX_TX_P0_FLDMASK                                 0x20
+#define GTC_TX_SLAVE_EN_AUX_TX_P0_FLDMASK_POS                             5
+#define GTC_TX_SLAVE_EN_AUX_TX_P0_FLDMASK_LEN                             1
+
+#define OFFSET_TRY_NUM_AUX_TX_P0_FLDMASK                                  0xf00
+#define OFFSET_TRY_NUM_AUX_TX_P0_FLDMASK_POS                              8
+#define OFFSET_TRY_NUM_AUX_TX_P0_FLDMASK_LEN                              4
+
+#define HW_SW_ARBIT_AUX_TX_P0_FLDMASK                                     0xc000
+#define HW_SW_ARBIT_AUX_TX_P0_FLDMASK_POS                                 14
+#define HW_SW_ARBIT_AUX_TX_P0_FLDMASK_LEN                                 2
+
+#define REG_36EC_AUX_TX_P0              (0x36EC)
+#define GTC_DB_OPTION_AUX_TX_P0_FLDMASK                                   0x7
+#define GTC_DB_OPTION_AUX_TX_P0_FLDMASK_POS                               0
+#define GTC_DB_OPTION_AUX_TX_P0_FLDMASK_LEN                               3
+
+#define TX_SLAVE_CHK_RX_LCK_EN_AUX_TX_P0_FLDMASK                          0x8
+#define TX_SLAVE_CHK_RX_LCK_EN_AUX_TX_P0_FLDMASK_POS                      3
+#define TX_SLAVE_CHK_RX_LCK_EN_AUX_TX_P0_FLDMASK_LEN                      1
+
+#define GTC_PUL_DELAY_AUX_TX_P0_FLDMASK                                   0xff00
+#define GTC_PUL_DELAY_AUX_TX_P0_FLDMASK_POS                               8
+#define GTC_PUL_DELAY_AUX_TX_P0_FLDMASK_LEN                               8
+
+#define REG_36F0_AUX_TX_P0              (0x36F0)
+#define GTC_TX_LCK_ACQ_SEND_NUM_AUX_TX_P0_FLDMASK                         0x1f
+#define GTC_TX_LCK_ACQ_SEND_NUM_AUX_TX_P0_FLDMASK_POS                     0
+#define GTC_TX_LCK_ACQ_SEND_NUM_AUX_TX_P0_FLDMASK_LEN                     5
+
+#define REG_3700_AUX_TX_P0              (0x3700)
+#define AUX_PHYWAKE_MODE_AUX_TX_P0_FLDMASK                                0x1
+#define AUX_PHYWAKE_MODE_AUX_TX_P0_FLDMASK_POS                            0
+#define AUX_PHYWAKE_MODE_AUX_TX_P0_FLDMASK_LEN                            1
+
+#define AUX_PHYWAKE_ONLY_AUX_TX_P0_FLDMASK                                0x2
+#define AUX_PHYWAKE_ONLY_AUX_TX_P0_FLDMASK_POS                            1
+#define AUX_PHYWAKE_ONLY_AUX_TX_P0_FLDMASK_LEN                            1
+
+#define PHYWAKE_PRE_NUM_AUX_TX_P0_FLDMASK                                 0x70
+#define PHYWAKE_PRE_NUM_AUX_TX_P0_FLDMASK_POS                             4
+#define PHYWAKE_PRE_NUM_AUX_TX_P0_FLDMASK_LEN                             3
+
+#define REG_3704_AUX_TX_P0              (0x3704)
+#define AUX_PHYWAKE_ACK_RECV_COMPLETE_IRQ_AUX_TX_P0_FLDMASK               0x1
+#define AUX_PHYWAKE_ACK_RECV_COMPLETE_IRQ_AUX_TX_P0_FLDMASK_POS           0
+#define AUX_PHYWAKE_ACK_RECV_COMPLETE_IRQ_AUX_TX_P0_FLDMASK_LEN           1
+
+#define AUX_TX_FIFO_WRITE_DATA_NEW_MODE_TOGGLE_AUX_TX_P0_FLDMASK          0x2
+#define AUX_TX_FIFO_WRITE_DATA_NEW_MODE_TOGGLE_AUX_TX_P0_FLDMASK_POS      1
+#define AUX_TX_FIFO_WRITE_DATA_NEW_MODE_TOGGLE_AUX_TX_P0_FLDMASK_LEN      1
+
+#define AUX_TX_FIFO_NEW_MODE_EN_AUX_TX_P0_FLDMASK                         0x4
+#define AUX_TX_FIFO_NEW_MODE_EN_AUX_TX_P0_FLDMASK_POS                     2
+#define AUX_TX_FIFO_NEW_MODE_EN_AUX_TX_P0_FLDMASK_LEN                     1
+
+#define REG_3708_AUX_TX_P0              (0x3708)
+#define AUX_TX_FIFO_WRITE_DATA_BYTE0_AUX_TX_P0_FLDMASK                    0xff
+#define AUX_TX_FIFO_WRITE_DATA_BYTE0_AUX_TX_P0_FLDMASK_POS                0
+#define AUX_TX_FIFO_WRITE_DATA_BYTE0_AUX_TX_P0_FLDMASK_LEN                8
+
+#define AUX_TX_FIFO_WRITE_DATA_BYTE1_AUX_TX_P0_FLDMASK                    0xff00
+#define AUX_TX_FIFO_WRITE_DATA_BYTE1_AUX_TX_P0_FLDMASK_POS                8
+#define AUX_TX_FIFO_WRITE_DATA_BYTE1_AUX_TX_P0_FLDMASK_LEN                8
+
+#define REG_370C_AUX_TX_P0              (0x370C)
+#define AUX_TX_FIFO_WRITE_DATA_BYTE2_AUX_TX_P0_FLDMASK                    0xff
+#define AUX_TX_FIFO_WRITE_DATA_BYTE2_AUX_TX_P0_FLDMASK_POS                0
+#define AUX_TX_FIFO_WRITE_DATA_BYTE2_AUX_TX_P0_FLDMASK_LEN                8
+
+#define AUX_TX_FIFO_WRITE_DATA_BYTE3_AUX_TX_P0_FLDMASK                    0xff00
+#define AUX_TX_FIFO_WRITE_DATA_BYTE3_AUX_TX_P0_FLDMASK_POS                8
+#define AUX_TX_FIFO_WRITE_DATA_BYTE3_AUX_TX_P0_FLDMASK_LEN                8
+
+#define REG_3710_AUX_TX_P0              (0x3710)
+#define AUX_TX_FIFO_WRITE_DATA_BYTE4_AUX_TX_P0_FLDMASK                    0xff
+#define AUX_TX_FIFO_WRITE_DATA_BYTE4_AUX_TX_P0_FLDMASK_POS                0
+#define AUX_TX_FIFO_WRITE_DATA_BYTE4_AUX_TX_P0_FLDMASK_LEN                8
+
+#define AUX_TX_FIFO_WRITE_DATA_BYTE5_AUX_TX_P0_FLDMASK                    0xff00
+#define AUX_TX_FIFO_WRITE_DATA_BYTE5_AUX_TX_P0_FLDMASK_POS                8
+#define AUX_TX_FIFO_WRITE_DATA_BYTE5_AUX_TX_P0_FLDMASK_LEN                8
+
+#define REG_3714_AUX_TX_P0              (0x3714)
+#define AUX_TX_FIFO_WRITE_DATA_BYTE6_AUX_TX_P0_FLDMASK                    0xff
+#define AUX_TX_FIFO_WRITE_DATA_BYTE6_AUX_TX_P0_FLDMASK_POS                0
+#define AUX_TX_FIFO_WRITE_DATA_BYTE6_AUX_TX_P0_FLDMASK_LEN                8
+
+#define AUX_TX_FIFO_WRITE_DATA_BYTE7_AUX_TX_P0_FLDMASK                    0xff00
+#define AUX_TX_FIFO_WRITE_DATA_BYTE7_AUX_TX_P0_FLDMASK_POS                8
+#define AUX_TX_FIFO_WRITE_DATA_BYTE7_AUX_TX_P0_FLDMASK_LEN                8
+
+#define REG_3718_AUX_TX_P0              (0x3718)
+#define AUX_TX_FIFO_WRITE_DATA_BYTE8_AUX_TX_P0_FLDMASK                    0xff
+#define AUX_TX_FIFO_WRITE_DATA_BYTE8_AUX_TX_P0_FLDMASK_POS                0
+#define AUX_TX_FIFO_WRITE_DATA_BYTE8_AUX_TX_P0_FLDMASK_LEN                8
+
+#define AUX_TX_FIFO_WRITE_DATA_BYTE9_AUX_TX_P0_FLDMASK                    0xff00
+#define AUX_TX_FIFO_WRITE_DATA_BYTE9_AUX_TX_P0_FLDMASK_POS                8
+#define AUX_TX_FIFO_WRITE_DATA_BYTE9_AUX_TX_P0_FLDMASK_LEN                8
+
+#define REG_371C_AUX_TX_P0              (0x371C)
+#define AUX_TX_FIFO_WRITE_DATA_BYTE10_AUX_TX_P0_FLDMASK                   0xff
+#define AUX_TX_FIFO_WRITE_DATA_BYTE10_AUX_TX_P0_FLDMASK_POS               0
+#define AUX_TX_FIFO_WRITE_DATA_BYTE10_AUX_TX_P0_FLDMASK_LEN               8
+
+#define AUX_TX_FIFO_WRITE_DATA_BYTE11_AUX_TX_P0_FLDMASK                   0xff00
+#define AUX_TX_FIFO_WRITE_DATA_BYTE11_AUX_TX_P0_FLDMASK_POS               8
+#define AUX_TX_FIFO_WRITE_DATA_BYTE11_AUX_TX_P0_FLDMASK_LEN               8
+
+#define REG_3720_AUX_TX_P0              (0x3720)
+#define AUX_TX_FIFO_WRITE_DATA_BYTE12_AUX_TX_P0_FLDMASK                   0xff
+#define AUX_TX_FIFO_WRITE_DATA_BYTE12_AUX_TX_P0_FLDMASK_POS               0
+#define AUX_TX_FIFO_WRITE_DATA_BYTE12_AUX_TX_P0_FLDMASK_LEN               8
+
+#define AUX_TX_FIFO_WRITE_DATA_BYTE13_AUX_TX_P0_FLDMASK                   0xff00
+#define AUX_TX_FIFO_WRITE_DATA_BYTE13_AUX_TX_P0_FLDMASK_POS               8
+#define AUX_TX_FIFO_WRITE_DATA_BYTE13_AUX_TX_P0_FLDMASK_LEN               8
+
+#define REG_3724_AUX_TX_P0              (0x3724)
+#define AUX_TX_FIFO_WRITE_DATA_BYTE14_AUX_TX_P0_FLDMASK                   0xff
+#define AUX_TX_FIFO_WRITE_DATA_BYTE14_AUX_TX_P0_FLDMASK_POS               0
+#define AUX_TX_FIFO_WRITE_DATA_BYTE14_AUX_TX_P0_FLDMASK_LEN               8
+
+#define AUX_TX_FIFO_WRITE_DATA_BYTE15_AUX_TX_P0_FLDMASK                   0xff00
+#define AUX_TX_FIFO_WRITE_DATA_BYTE15_AUX_TX_P0_FLDMASK_POS               8
+#define AUX_TX_FIFO_WRITE_DATA_BYTE15_AUX_TX_P0_FLDMASK_LEN               8
+
+#define REG_3740_AUX_TX_P0              (0x3740)
+#define HPD_OEN_AUX_TX_P0_FLDMASK                                         0x1
+#define HPD_OEN_AUX_TX_P0_FLDMASK_POS                                     0
+#define HPD_OEN_AUX_TX_P0_FLDMASK_LEN                                     1
+
+#define HPD_I_AUX_TX_P0_FLDMASK                                           0x2
+#define HPD_I_AUX_TX_P0_FLDMASK_POS                                       1
+#define HPD_I_AUX_TX_P0_FLDMASK_LEN                                       1
+
+#define REG_3744_AUX_TX_P0              (0x3744)
+#define TEST_AUXRX_AUX_TX_P0_FLDMASK                                      0xffff
+#define TEST_AUXRX_AUX_TX_P0_FLDMASK_POS                                  0
+#define TEST_AUXRX_AUX_TX_P0_FLDMASK_LEN                                  16
+
+#define REG_3748_AUX_TX_P0              (0x3748)
+#define CK_XTAL_AUX_TX_P0_FLDMASK                                         0x1
+#define CK_XTAL_AUX_TX_P0_FLDMASK_POS                                     0
+#define CK_XTAL_AUX_TX_P0_FLDMASK_LEN                                     1
+
+#define EN_FT_MUX_AUX_TX_P0_FLDMASK                                       0x2
+#define EN_FT_MUX_AUX_TX_P0_FLDMASK_POS                                   1
+#define EN_FT_MUX_AUX_TX_P0_FLDMASK_LEN                                   1
+
+#define EN_GPIO_AUX_TX_P0_FLDMASK                                         0x4
+#define EN_GPIO_AUX_TX_P0_FLDMASK_POS                                     2
+#define EN_GPIO_AUX_TX_P0_FLDMASK_LEN                                     1
+
+#define EN_HBR3_AUX_TX_P0_FLDMASK                                         0x8
+#define EN_HBR3_AUX_TX_P0_FLDMASK_POS                                     3
+#define EN_HBR3_AUX_TX_P0_FLDMASK_LEN                                     1
+
+#define PD_NGATE_OV_AUX_TX_P0_FLDMASK                                     0x10
+#define PD_NGATE_OV_AUX_TX_P0_FLDMASK_POS                                 4
+#define PD_NGATE_OV_AUX_TX_P0_FLDMASK_LEN                                 1
+
+#define PD_NGATE_OVEN_AUX_TX_P0_FLDMASK                                   0x20
+#define PD_NGATE_OVEN_AUX_TX_P0_FLDMASK_POS                               5
+#define PD_NGATE_OVEN_AUX_TX_P0_FLDMASK_LEN                               1
+
+#define PD_VCM_OP_AUX_TX_P0_FLDMASK                                       0x40
+#define PD_VCM_OP_AUX_TX_P0_FLDMASK_POS                                   6
+#define PD_VCM_OP_AUX_TX_P0_FLDMASK_LEN                                   1
+
+#define CK_XTAL_SW_AUX_TX_P0_FLDMASK                                      0x80
+#define CK_XTAL_SW_AUX_TX_P0_FLDMASK_POS                                  7
+#define CK_XTAL_SW_AUX_TX_P0_FLDMASK_LEN                                  1
+
+#define SEL_FTMUX_AUX_TX_P0_FLDMASK                                       0x300
+#define SEL_FTMUX_AUX_TX_P0_FLDMASK_POS                                   8
+#define SEL_FTMUX_AUX_TX_P0_FLDMASK_LEN                                   2
+
+#define GTC_EN_AUX_TX_P0_FLDMASK                                          0x400
+#define GTC_EN_AUX_TX_P0_FLDMASK_POS                                      10
+#define GTC_EN_AUX_TX_P0_FLDMASK_LEN                                      1
+
+#define GTC_DATA_IN_MODE_AUX_TX_P0_FLDMASK                                0x800
+#define GTC_DATA_IN_MODE_AUX_TX_P0_FLDMASK_POS                            11
+#define GTC_DATA_IN_MODE_AUX_TX_P0_FLDMASK_LEN                            1
+
+#define REG_374C_AUX_TX_P0              (0x374C)
+#define AUX_VALID_DB_TH_AUX_TX_P0_FLDMASK                                 0xf
+#define AUX_VALID_DB_TH_AUX_TX_P0_FLDMASK_POS                             0
+#define AUX_VALID_DB_TH_AUX_TX_P0_FLDMASK_LEN                             4
+
+#define CLK_AUX_MUX_VALID_EN_AUX_TX_P0_FLDMASK                            0x100
+#define CLK_AUX_MUX_VALID_EN_AUX_TX_P0_FLDMASK_POS                        8
+#define CLK_AUX_MUX_VALID_EN_AUX_TX_P0_FLDMASK_LEN                        1
+
+#define CLK_AUX_MUX_VALID_INV_AUX_TX_P0_FLDMASK                           0x200
+#define CLK_AUX_MUX_VALID_INV_AUX_TX_P0_FLDMASK_POS                       9
+#define CLK_AUX_MUX_VALID_INV_AUX_TX_P0_FLDMASK_LEN                       1
+
+#define CLK_AUX_MUX_VALID_SEL_AUX_TX_P0_FLDMASK                           0xc00
+#define CLK_AUX_MUX_VALID_SEL_AUX_TX_P0_FLDMASK_POS                       10
+#define CLK_AUX_MUX_VALID_SEL_AUX_TX_P0_FLDMASK_LEN                       2
+
+#define CLK_AUX_MUX_DATA_EN_AUX_TX_P0_FLDMASK                             0x1000
+#define CLK_AUX_MUX_DATA_EN_AUX_TX_P0_FLDMASK_POS                         12
+#define CLK_AUX_MUX_DATA_EN_AUX_TX_P0_FLDMASK_LEN                         1
+
+#define CLK_AUX_MUX_DATA_INV_AUX_TX_P0_FLDMASK                            0x2000
+#define CLK_AUX_MUX_DATA_INV_AUX_TX_P0_FLDMASK_POS                        13
+#define CLK_AUX_MUX_DATA_INV_AUX_TX_P0_FLDMASK_LEN                        1
+
+#define CLK_AUX_MUX_DATA_SEL_AUX_TX_P0_FLDMASK                            0xc000
+#define CLK_AUX_MUX_DATA_SEL_AUX_TX_P0_FLDMASK_POS                        14
+#define CLK_AUX_MUX_DATA_SEL_AUX_TX_P0_FLDMASK_LEN                        2
+
+#define REG_3780_AUX_TX_P0              (0x3780)
+#define AUX_RX_FIFO_DATA0_AUX_TX_P0_FLDMASK                               0xff
+#define AUX_RX_FIFO_DATA0_AUX_TX_P0_FLDMASK_POS                           0
+#define AUX_RX_FIFO_DATA0_AUX_TX_P0_FLDMASK_LEN                           8
+
+#define AUX_RX_FIFO_DATA1_AUX_TX_P0_FLDMASK                               0xff00
+#define AUX_RX_FIFO_DATA1_AUX_TX_P0_FLDMASK_POS                           8
+#define AUX_RX_FIFO_DATA1_AUX_TX_P0_FLDMASK_LEN                           8
+
+#define REG_3784_AUX_TX_P0              (0x3784)
+#define AUX_RX_FIFO_DATA2_AUX_TX_P0_FLDMASK                               0xff
+#define AUX_RX_FIFO_DATA2_AUX_TX_P0_FLDMASK_POS                           0
+#define AUX_RX_FIFO_DATA2_AUX_TX_P0_FLDMASK_LEN                           8
+
+#define AUX_RX_FIFO_DATA3_AUX_TX_P0_FLDMASK                               0xff00
+#define AUX_RX_FIFO_DATA3_AUX_TX_P0_FLDMASK_POS                           8
+#define AUX_RX_FIFO_DATA3_AUX_TX_P0_FLDMASK_LEN                           8
+
+#define REG_3788_AUX_TX_P0              (0x3788)
+#define AUX_RX_FIFO_DATA4_AUX_TX_P0_FLDMASK                               0xff
+#define AUX_RX_FIFO_DATA4_AUX_TX_P0_FLDMASK_POS                           0
+#define AUX_RX_FIFO_DATA4_AUX_TX_P0_FLDMASK_LEN                           8
+
+#define AUX_RX_FIFO_DATA5_AUX_TX_P0_FLDMASK                               0xff00
+#define AUX_RX_FIFO_DATA5_AUX_TX_P0_FLDMASK_POS                           8
+#define AUX_RX_FIFO_DATA5_AUX_TX_P0_FLDMASK_LEN                           8
+
+#define REG_378C_AUX_TX_P0              (0x378C)
+#define AUX_RX_FIFO_DATA6_AUX_TX_P0_FLDMASK                               0xff
+#define AUX_RX_FIFO_DATA6_AUX_TX_P0_FLDMASK_POS                           0
+#define AUX_RX_FIFO_DATA6_AUX_TX_P0_FLDMASK_LEN                           8
+
+#define AUX_RX_FIFO_DATA7_AUX_TX_P0_FLDMASK                               0xff00
+#define AUX_RX_FIFO_DATA7_AUX_TX_P0_FLDMASK_POS                           8
+#define AUX_RX_FIFO_DATA7_AUX_TX_P0_FLDMASK_LEN                           8
+
+#define REG_3790_AUX_TX_P0              (0x3790)
+#define AUX_RX_FIFO_DATA8_AUX_TX_P0_FLDMASK                               0xff
+#define AUX_RX_FIFO_DATA8_AUX_TX_P0_FLDMASK_POS                           0
+#define AUX_RX_FIFO_DATA8_AUX_TX_P0_FLDMASK_LEN                           8
+
+#define AUX_RX_FIFO_DATA9_AUX_TX_P0_FLDMASK                               0xff00
+#define AUX_RX_FIFO_DATA9_AUX_TX_P0_FLDMASK_POS                           8
+#define AUX_RX_FIFO_DATA9_AUX_TX_P0_FLDMASK_LEN                           8
+
+#define REG_3794_AUX_TX_P0              (0x3794)
+#define AUX_RX_FIFO_DATA10_AUX_TX_P0_FLDMASK                              0xff
+#define AUX_RX_FIFO_DATA10_AUX_TX_P0_FLDMASK_POS                          0
+#define AUX_RX_FIFO_DATA10_AUX_TX_P0_FLDMASK_LEN                          8
+
+#define AUX_RX_FIFO_DATA11_AUX_TX_P0_FLDMASK                              0xff00
+#define AUX_RX_FIFO_DATA11_AUX_TX_P0_FLDMASK_POS                          8
+#define AUX_RX_FIFO_DATA11_AUX_TX_P0_FLDMASK_LEN                          8
+
+#define REG_3798_AUX_TX_P0              (0x3798)
+#define AUX_RX_FIFO_DATA12_AUX_TX_P0_FLDMASK                              0xff
+#define AUX_RX_FIFO_DATA12_AUX_TX_P0_FLDMASK_POS                          0
+#define AUX_RX_FIFO_DATA12_AUX_TX_P0_FLDMASK_LEN                          8
+
+#define AUX_RX_FIFO_DATA13_AUX_TX_P0_FLDMASK                              0xff00
+#define AUX_RX_FIFO_DATA13_AUX_TX_P0_FLDMASK_POS                          8
+#define AUX_RX_FIFO_DATA13_AUX_TX_P0_FLDMASK_LEN                          8
+
+#define REG_379C_AUX_TX_P0              (0x379C)
+#define AUX_RX_FIFO_DATA14_AUX_TX_P0_FLDMASK                              0xff
+#define AUX_RX_FIFO_DATA14_AUX_TX_P0_FLDMASK_POS                          0
+#define AUX_RX_FIFO_DATA14_AUX_TX_P0_FLDMASK_LEN                          8
+
+#define AUX_RX_FIFO_DATA15_AUX_TX_P0_FLDMASK                              0xff00
+#define AUX_RX_FIFO_DATA15_AUX_TX_P0_FLDMASK_POS                          8
+#define AUX_RX_FIFO_DATA15_AUX_TX_P0_FLDMASK_LEN                          8
+
+#define REG_37C0_AUX_TX_P0              (0x37C0)
+#define AUX_DRV_EN_TIME_THRD_AUX_TX_P0_FLDMASK                            0x1f
+#define AUX_DRV_EN_TIME_THRD_AUX_TX_P0_FLDMASK_POS                        0
+#define AUX_DRV_EN_TIME_THRD_AUX_TX_P0_FLDMASK_LEN                        5
+
+#define AUX_DRV_DIS_TIME_THRD_AUX_TX_P0_FLDMASK                           0x1f00
+#define AUX_DRV_DIS_TIME_THRD_AUX_TX_P0_FLDMASK_POS                       8
+#define AUX_DRV_DIS_TIME_THRD_AUX_TX_P0_FLDMASK_LEN                       5
+
+#define REG_37C4_AUX_TX_P0              (0x37C4)
+#define AUX_WAIT_TRANSFER_TIME_THRD_AUX_TX_P0_FLDMASK                     0xff
+#define AUX_WAIT_TRANSFER_TIME_THRD_AUX_TX_P0_FLDMASK_POS                 0
+#define AUX_WAIT_TRANSFER_TIME_THRD_AUX_TX_P0_FLDMASK_LEN                 8
+
+#define AUX_WAIT_RECEIVE_TIME_THRD_AUX_TX_P0_FLDMASK                      0xff00
+#define AUX_WAIT_RECEIVE_TIME_THRD_AUX_TX_P0_FLDMASK_POS                  8
+#define AUX_WAIT_RECEIVE_TIME_THRD_AUX_TX_P0_FLDMASK_LEN                  8
+
+#define REG_37C8_AUX_TX_P0              (0x37C8)
+#define MTK_ATOP_EN_AUX_TX_P0_FLDMASK                                     0x1
+#define MTK_ATOP_EN_AUX_TX_P0_FLDMASK_POS                                 0
+#define MTK_ATOP_EN_AUX_TX_P0_FLDMASK_LEN                                 1
+
+#define DP_TX_TOP_APB_WSTRB              (TOP_OFFSET + 0x10)
+#define APB_WSTRB_FLDMASK                                      0xf
+#define APB_WSTRB_FLDMASK_POS                                  0
+#define APB_WSTRB_FLDMASK_LEN                                  4
+
+#define APB_WSTRB_EN_FLDMASK                                   0x10
+#define APB_WSTRB_EN_FLDMASK_POS                               4
+#define APB_WSTRB_EN_FLDMASK_LEN                               1
+
+
 #endif /*_MTK_DP_REG_H_*/
