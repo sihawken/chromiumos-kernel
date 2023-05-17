@@ -16,6 +16,23 @@
       "message": "This upstream patch has been included to avoid merge conflicts of v6.1.29.",
       "revId": "b5b01474593820adb7e651fd94d5c24c93c3cbce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7751012c_4b10be8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-05-17T01:56:58Z",
+      "side": 1,
+      "message": "Not sure why seanbot didn\u0027t check the patch but this patch is indeed in v6.4-rc1.",
+      "revId": "b5b01474593820adb7e651fd94d5c24c93c3cbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
