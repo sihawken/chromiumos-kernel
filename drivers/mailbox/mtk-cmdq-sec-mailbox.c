@@ -333,6 +333,8 @@ static int cmdq_sec_irq_notify_start(struct cmdq_sec *cmdq)
 
 		return ERR_PTR(err);
 	}
+	cmdq_mbox_set_thread_timeout(cmdq->clt->chan, ~0);
+	cmdq->clt->client.rx_callback = cmdq_sec_irq_notify_callback;
 
 	cmdq->clt_pkt.va_base = kzalloc(PAGE_SIZE, GFP_KERNEL);
 	if (!cmdq->clt_pkt.va_base) {
