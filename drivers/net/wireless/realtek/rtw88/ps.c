@@ -281,6 +281,7 @@ void rtw_enter_lps(struct rtw_dev *rtwdev, u8 port_id)
 	if (rtwdev->coex.stat.wl_force_lps_ctrl)
 		return;
 
+	printk("%s caller %pS", __func__, __builtin_return_address(0));
 	__rtw_enter_lps(rtwdev, port_id);
 	__rtw_enter_lps_deep(rtwdev);
 }
@@ -289,6 +290,7 @@ void rtw_leave_lps(struct rtw_dev *rtwdev)
 {
 	lockdep_assert_held(&rtwdev->mutex);
 
+	printk("%s caller %pS", __func__, __builtin_return_address(0));
 	__rtw_leave_lps_deep(rtwdev);
 	__rtw_leave_lps(rtwdev);
 }

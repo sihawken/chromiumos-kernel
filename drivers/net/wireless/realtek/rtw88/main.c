@@ -22,7 +22,7 @@
 bool rtw_disable_lps_deep_mode;
 EXPORT_SYMBOL(rtw_disable_lps_deep_mode);
 bool rtw_bf_support = true;
-unsigned int rtw_debug_mask;
+unsigned int rtw_debug_mask = RTW_DBG_HW_SCAN;
 EXPORT_SYMBOL(rtw_debug_mask);
 /* EDCCA is enabled during normal behavior. For debugging purpose in
  * a noisy environment, it can be disabled via edcca debugfs. Because

@@ -822,6 +822,8 @@ static void rtw_pci_tx_kick_off_queue(struct rtw_dev *rtwdev, u8 queue)
 	if (!rtw_fw_feature_check(&rtwdev->fw, FW_FEATURE_TX_WAKE))
 		rtw_pci_deep_ps_leave(rtwdev);
 	rtw_write16(rtwdev, bd_idx, ring->r.wp & TRX_BD_IDX_MASK);
+	if (queue == 3)
+		printk("[%x]: %08x [0x522]: %02x", bd_idx, rtw_read32(rtwdev, bd_idx), rtw_read8(rtwdev, 0x522));
 	spin_unlock_bh(&rtwpci->irq_lock);
 }
 
@@ -850,6 +852,9 @@ static int rtw_pci_tx_write_data(struct rtw_dev *rtwdev,
 	u32 psb_len;
 	u8 *pkt_desc;
 	struct rtw_pci_tx_buffer_desc *buf_desc;
+	struct ieee80211_hdr *hdr;
+	hdr = (struct ieee80211_hdr *)skb->data;
+
 
 	ring = &rtwpci->tx_rings[queue];
 
@@ -864,6 +869,14 @@ static int rtw_pci_tx_write_data(struct rtw_dev *rtwdev,
 	memset(pkt_desc, 0, tx_pkt_desc_sz);
 	pkt_info->qsel = rtw_pci_get_tx_qsel(skb, queue);
 	rtw_tx_fill_tx_desc(pkt_info, skb);
+
+	if (ieee80211_is_auth(hdr->frame_control))
+		printk("tx auth");
+	if (ieee80211_is_nullfunc(hdr->frame_control))
+		printk("tx nullfunc");
+	if (skb->data[88] == 0x88 && skb->data[89] == 0x8e)
+		printk("tx EAPOL replay counter: %d", skb->data[106]);
+
 	dma = pci_map_single(rtwpci->pdev, skb->data, skb->len,
 			     PCI_DMA_TODEVICE);
 	if (pci_dma_mapping_error(rtwpci->pdev, dma))
@@ -1129,6 +1142,9 @@ static u32 rtw_pci_rx_napi(struct rtw_dev *rtwdev, struct rtw_pci *rtwpci,
 
 			rtw_rx_stats(rtwdev, pkt_stat.vif, new);
 			memcpy(new->cb, &rx_status, sizeof(rx_status));
+
+			if (new->data[40] == 0x88 && new->data[41] == 0x8e)
+				printk("rx EAPOL replay counter %d", new->data[58]);
 			ieee80211_rx_napi(rtwdev->hw, NULL, new, napi);
 			rx_done++;
 		}

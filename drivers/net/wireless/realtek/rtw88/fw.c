@@ -2048,6 +2048,7 @@ void rtw_hw_scan_start(struct rtw_dev *rtwdev, struct ieee80211_vif *vif,
 	rtwvif->scan_ies = &scan_req->ies;
 	rtwvif->scan_req = req;
 
+	printk("ieee80211_stop_queues");
 	ieee80211_stop_queues(rtwdev->hw);
 	rtw_leave_lps_deep(rtwdev);
 	rtw_hci_flush_all_queues(rtwdev, false);
@@ -2087,6 +2088,7 @@ void rtw_hw_scan_complete(struct rtw_dev *rtwdev, struct ieee80211_vif *vif,
 	if (chan)
 		rtw_store_op_chan(rtwdev, false);
 	rtw_phy_set_tx_power_level(rtwdev, hal->current_channel);
+	printk("ieee80211_wake_queues");
 	ieee80211_wake_queues(rtwdev->hw);
 	ieee80211_scan_completed(rtwdev->hw, &info);
 
@@ -2240,6 +2242,7 @@ void rtw_hw_scan_chan_switch(struct rtw_dev *rtwdev, struct sk_buff *skb)
 				   RTW_CHANNEL_WIDTH_20);
 		if (rtw_is_op_chan(rtwdev, chan)) {
 			rtw_store_op_chan(rtwdev, false);
+			printk("ieee80211_wake_queues [x0522]: %02x", rtw_read8(rtwdev, 0x522));
 			ieee80211_wake_queues(rtwdev->hw);
 			rtw_core_enable_beacon(rtwdev, true);
 		}
@@ -2262,6 +2265,7 @@ void rtw_hw_scan_chan_switch(struct rtw_dev *rtwdev, struct sk_buff *skb)
 		if (!rtw_is_op_chan(rtwdev, chan) &&
 		    rtw_is_op_chan(rtwdev, hal->current_channel)) {
 			rtw_core_enable_beacon(rtwdev, false);
+			printk("ieee80211_stop_queues [x0522]: %02x", rtw_read8(rtwdev, 0x522));
 			ieee80211_stop_queues(rtwdev->hw);
 		}
 	}
