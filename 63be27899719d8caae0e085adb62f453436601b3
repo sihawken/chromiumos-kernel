@@ -16,6 +16,23 @@
       "message": "I\u0027m in favor of decreasing the timeout as 20s still is a lot in terms of KPI and reasonable suspend behavior. 60s is giving a user false signal that system is not responding. I mean a sane user will for sure notice in 60s takt LED does not go off and will try to reboot the device. While 20s is more sane time in which the system will try to react by it self.",
       "revId": "63be27899719d8caae0e085adb62f453436601b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2efbc597_a9091e36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-05-22T15:52:20Z",
+      "side": 1,
+      "message": "The entire dpm_suspend and dpm_resume path is within the window where we calculate the suspend/resume time SLA which is 0.5 seconds. So, this change is okay. But 20 seconds may still give the user sufficient time to try to manually recover. After I open a lid normally I wait for a few seconds for the device to come up or try recovery. My question is - can we make this 5 seconds?",
+      "revId": "63be27899719d8caae0e085adb62f453436601b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
