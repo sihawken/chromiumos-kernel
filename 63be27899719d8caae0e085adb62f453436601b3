@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ead9222_2b5e9940",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2023-05-22T15:48:23Z",
+      "side": 1,
+      "message": "I\u0027m in favor of decreasing the timeout as 20s still is a lot in terms of KPI and reasonable suspend behavior. 60s is giving a user false signal that system is not responding. I mean a sane user will for sure notice in 60s takt LED does not go off and will try to reboot the device. While 20s is more sane time in which the system will try to react by it self.",
+      "revId": "63be27899719d8caae0e085adb62f453436601b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
