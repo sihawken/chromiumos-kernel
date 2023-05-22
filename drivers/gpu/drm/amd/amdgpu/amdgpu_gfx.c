@@ -26,8 +26,13 @@
 #include "amdgpu.h"
 #include "amdgpu_gfx.h"
 
+<<<<<<< HEAD   (670d0f UPSTREAM: Input: synaptics-rmi4 - Fix device hierarchy)
 /* delay 0.1 second to enable gfx off feature */
 #define GFX_OFF_DELAY_ENABLE         msecs_to_jiffies(100)
+=======
+/* 0.5 second timeout */
+#define GFX_OFF_DELAY_ENABLE         msecs_to_jiffies(500)
+>>>>>>> BRANCH (3f57fb Linux 4.19.283)
 
 /*
  * GPU GFX IP block helpers function.
