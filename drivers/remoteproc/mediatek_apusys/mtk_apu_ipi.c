@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 #include <linux/dma-mapping.h>
@@ -14,10 +14,6 @@
 #include <linux/pm_runtime.h>
 #include <linux/of_platform.h>
 #include <linux/mailbox_client.h>
-
-#if IS_ENABLED(CONFIG_DEBUG_FS)
-#include <linux/debugfs.h>
-#endif
 
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
@@ -40,43 +36,6 @@ static unsigned int rx_serial_no;
 static struct mutex affin_lock;
 static unsigned int affin_depth;
 static struct mtk_apu *g_apu;
-
-static inline void dump_msg_buf(struct mtk_apu *apu, void *data, uint32_t len)
-{
-	struct device *dev = apu->dev;
-	uint32_t i;
-	int size = 64, num;
-	uint8_t buf[64], *ptr = buf;
-	int ret;
-
-	dev_info(dev, "===== dump message =====\n");
-	for (i = 0; i < len; i++) {
-		num = snprintf(ptr, size, "%02x ", ((uint8_t *)data)[i]);
-		if (num <= 0) {
-			dev_info(dev, "%s: snprintf return error(num = %d)\n",
-				__func__, num);
-			return;
-		}
-		size -= num;
-		ptr += num;
-
-		if ((i + 1) % 4 == 0) {
-			ret = snprintf(ptr++, size--, " ");
-			if (ret <= 0) {
-				dev_info(dev, "%s: snprintf return error(ret = %d)\n",
-					__func__, ret);
-				return;
-			}
-		}
-
-		if ((i + 1) % 16 == 0 || (i + 1) >= len) {
-			dev_info(dev, "%s\n", buf);
-			size = 64;
-			ptr = buf;
-		}
-	}
-	dev_info(dev, "========================\n");
-}
 
 static uint32_t calculate_csum(void *data, uint32_t len)
 {
@@ -126,12 +85,8 @@ int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 
 	ktime_get_ts64(&ts);
 
-	if (!apu ||
-		id <= APU_IPI_INIT ||
-	    id >= APU_IPI_MAX ||
-		id == APU_IPI_NS_SERVICE ||
-	    len > APU_SHARE_BUFFER_SIZE ||
-		!data)
+	if (!apu || id <= APU_IPI_INIT || id >= APU_IPI_MAX ||
+		id == APU_IPI_NS_SERVICE || len > APU_SHARE_BUFFER_SIZE || !data)
 		return -EINVAL;
 
 	dev = apu->dev;
@@ -145,11 +100,6 @@ int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 
 	if (ipi_attrs[id].direction == IPI_HOST_INITIATE &&
 	    apu->ipi_inbound_locked == IPI_LOCKED && !bypass_check(id)) {
-		/* remove to reduce log */
-		/*
-		 * apu_ipi_info_ratelimited(dev, "%s: ipi locked, ipi=%d\n",
-		 *	__func__, id);
-		 */
 		mutex_unlock(&apu->send_lock);
 		return -EAGAIN;
 	}
@@ -186,9 +136,7 @@ int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 	/* poll ack from remote processor if wait_ms specified */
 	if (wait_ms) {
 		timeout = jiffies + msecs_to_jiffies(wait_ms);
-		ret = wait_event_timeout(apu->ack_wq,
-					 &apu->ipi_id_ack[id],
-					 timeout);
+		ret = wait_event_timeout(apu->ack_wq, &apu->ipi_id_ack[id], timeout);
 
 		apu->ipi_id_ack[id] = false;
 
@@ -207,7 +155,7 @@ unlock_mutex:
 	ktime_get_ts64(&te);
 	ts = timespec64_sub(te, ts);
 
-	apu_info_ratelimited(dev,
+	dev_info(dev,
 		 "%s: ipi_id=%d, len=%d, csum=%x, serial_no=%d, elapse=%lld\n",
 		 __func__, id, len, hdr.csum, hdr.serial_no,
 		 timespec64_to_ns(&ts));
@@ -235,8 +183,7 @@ int apu_ipi_lock(struct mtk_apu *apu)
 		ipi = &apu->ipi_desc[i];
 
 		if (ipi_attrs[i].ack == IPI_WITH_ACK &&
-		    ipi->usage_cnt != 0 &&
-		    !bypass_check(i)) {
+		    ipi->usage_cnt != 0 && !bypass_check(i)) {
 			spin_unlock(&apu->usage_cnt_lock);
 			dev_info(apu->dev, "%s: ipi %d is still in use %d\n",
 				 __func__, i, ipi->usage_cnt);
@@ -359,9 +306,6 @@ static void apu_ipi_handle_rx(struct mbox_client *cl, void *mssg)
 	if (calc_csum != hdr->csum) {
 		dev_info(apu->dev, "csum error: recv=0x%08x, calc=0x%08x\n",
 			 hdr->csum, calc_csum);
-#if IS_ENABLED(CONFIG_MTK_APU_DEBUG)
-		dump_msg_buf(apu, temp_buf, hdr->len);
-#endif
 	}
 
 	apu->ipi_desc[id].handler(temp_buf, len, apu->ipi_desc[id].priv);

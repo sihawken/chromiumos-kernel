@@ -1,10 +1,10 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
-#ifndef APU_IPI_H
-#define APU_IPI_H
+#ifndef MTK_APU_IPI_H
+#define MTK_APU_IPI_H
 
 #include <linux/rpmsg/mtk_rpmsg.h>
 
@@ -58,8 +58,6 @@ struct apu_ipi_desc {
 };
 
 struct mtk_share_obj {
-	//u32 id;
-	//u32 len;
 	u8 share_buf[APU_SHARE_BUFFER_SIZE];
 };
 
@@ -75,6 +73,6 @@ void apu_ipi_unlock(struct mtk_apu *apu);
 int apu_ipi_affin_enable(void);
 int apu_ipi_affin_disable(void);
 
-#endif /* APU_IPI_H */
+#endif /* MTK_APU_IPI_H */
 
 

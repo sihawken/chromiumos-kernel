@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
-/*add in kernel*/
 #include <linux/firmware.h>
 #include <linux/of_reserved_mem.h>
 #include <linux/of_address.h>
@@ -14,8 +13,6 @@
 #include <linux/dma-mapping.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_loadimage.h>
 #include <linux/soc/mediatek/mtk_apu_secure.h>
-
-#define IMAGE_VERIFICATION_READY	(0)
 
 static int apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
 			     void *sec_mem_addr_va, struct mtk_apu *apu)
@@ -243,11 +240,7 @@ int platform_load_apusys_rv(struct mtk_apu *apu,
 	int ret = 0;
 	u64 resv_mem_pa, sec_mem_addr_pa;
 	void *resv_mem_va, *sec_mem_addr_va;
-#if IMAGE_VERIFICATION_READY
-	static const char part_name[16] = "apusys.sig.img";
-#else
 	static const char part_name[16] = "apusys.img";
-#endif
 	struct apusys_secure_info_t *sec_info = NULL;
 	unsigned int regdump_buf_sz = 0;
 	off_t sec_mem_size = 0;
@@ -262,8 +255,7 @@ int platform_load_apusys_rv(struct mtk_apu *apu,
 
 	/* allocate sec_info memory */
 	sec_info = (struct apusys_secure_info_t *)
-			kzalloc(sizeof(struct apusys_secure_info_t),
-				GFP_KERNEL);
+				kzalloc(sizeof(struct apusys_secure_info_t), GFP_KERNEL);
 	if (!sec_info)
 		return -ENOMEM;
 

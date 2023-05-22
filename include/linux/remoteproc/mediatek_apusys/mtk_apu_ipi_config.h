@@ -1,10 +1,10 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
-#ifndef APU_IPI_CONFIG_H
-#define APU_IPI_CONFIG_H
+#ifndef MTK_APU_IPI_CONFIG_H
+#define MTK_APU_IPI_CONFIG_H
 
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_ipi.h>
 
@@ -129,6 +129,4 @@ static const struct {
 	},
 };
 
-
-#endif /* APU_IPI_CONFIG_H */
-
+#endif /* MTK_APU_IPI_CONFIG_H */

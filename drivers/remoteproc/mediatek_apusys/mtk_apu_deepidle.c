@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 #include <linux/completion.h>
@@ -15,8 +15,6 @@
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
 #include <linux/rpmsg/mtk_rpmsg.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_hw.h>
 #include <linux/soc/mediatek/mtk_apu_hw_logger.h>
 
 /* cmd */
@@ -38,64 +36,10 @@ struct dpidle_msg {
 	uint32_t ack;
 };
 
-/* #define APU_DEEPIDLE_WQ */
 #define BOOT_WARN_LOG_TIME_US 3000
 
 static struct mtk_apu *g_apu;
-static struct work_struct pwron_dbg_wk;
-#ifdef APU_DEEPIDLE_WQ
-static struct workqueue_struct *apu_deepidle_workq;
-#endif
 static struct dpidle_msg recv_msg;
-
-static void apu_deepidle_pwron_dbg_fn(struct work_struct *work)
-{
-	struct mtk_apu *apu = g_apu;
-	struct device *dev = apu->dev;
-	int i;
-
-	dev_info(dev, "mbox dummy= 0x%08x 0x%08x 0x%08x 0x%08x\n",
-		ioread32(apu->apu_mbox + 0x40),
-		ioread32(apu->apu_mbox + 0x44),
-		ioread32(apu->apu_mbox + 0x48),
-		ioread32(apu->apu_mbox + 0x4c));
-
-	usleep_range(0, 1000);
-	for (i = 0; i < 20; i++) {
-		dev_info(apu->dev, "apu boot: pc=%08x, sp=%08x\n",
-		ioread32(apu->md32_sysctrl + 0x838),
-				ioread32(apu->md32_sysctrl+0x840));
-		usleep_range(0, 1000);
-	}
-
-	dev_info(dev, "%s: UP_NORMAL_DOMAIN_NS = 0x%x\n",
-		__func__,
-		ioread32(apu->apu_sctrl_reviser + UP_NORMAL_DOMAIN_NS));
-	dev_info(dev, "%s: UP_PRI_DOMAIN_NS = 0x%x\n",
-		__func__,
-		ioread32(apu->apu_sctrl_reviser + UP_PRI_DOMAIN_NS));
-
-	dev_info(dev, "%s: USERFW_CTXT = 0x%x\n",
-		__func__,
-		ioread32(apu->apu_sctrl_reviser + USERFW_CTXT));
-	dev_info(dev, "%s: SECUREFW_CTXT = 0x%x\n",
-		__func__,
-		ioread32(apu->apu_sctrl_reviser + SECUREFW_CTXT));
-
-	dev_info(dev, "%s: MD32_SYS_CTRL = 0x%x\n",
-		__func__, ioread32(apu->md32_sysctrl + MD32_SYS_CTRL));
-
-	dev_info(dev, "%s: MD32_CLK_EN = 0x%x\n",
-		__func__, ioread32(apu->md32_sysctrl + MD32_CLK_EN));
-	dev_info(dev, "%s: UP_WAKE_HOST_MASK0 = 0x%x\n",
-		__func__, ioread32(apu->md32_sysctrl + UP_WAKE_HOST_MASK0));
-
-	dev_info(dev, "%s: MD32_BOOT_CTRL = 0x%x\n",
-		__func__, ioread32(apu->apu_ao_ctl + MD32_BOOT_CTRL));
-
-	dev_info(dev, "%s: MD32_PRE_DEFINE = 0x%x\n",
-		__func__, ioread32(apu->apu_ao_ctl + MD32_PRE_DEFINE));
-}
 
 int apu_deepidle_power_on_aputop(struct mtk_apu *apu)
 {
@@ -112,13 +56,6 @@ int apu_deepidle_power_on_aputop(struct mtk_apu *apu)
 		init_waitqueue_head(&apu->run.wq);
 		apu->run.signaled = 0;
 
-		if (!(apu->platdata->flags & F_SECURE_BOOT))
-			dev_info(apu->dev,
-				 "%s: before warm boot pc=%08x, sp=%08x\n",
-				 __func__,
-				 ioread32(apu->md32_sysctrl + 0x838),
-				 ioread32(apu->md32_sysctrl + 0x840));
-
 		apu->conf_buf->time_offset = sched_clock();
 		ret = hw_ops->power_on(apu);
 
@@ -127,9 +64,6 @@ int apu_deepidle_power_on_aputop(struct mtk_apu *apu)
 		} else {
 			return ret;
 		}
-
-		if (!(apu->platdata->flags & F_SECURE_BOOT))
-			schedule_work(&pwron_dbg_wk);
 
 		ktime_get_ts64(&begin);
 wait_for_warm_boot:
@@ -173,8 +107,7 @@ wait_for_warm_boot:
 			dev_info(dev, "%s: warm boot done (%lldns)\n",
 				__func__, t);
 		else
-			apu_info_ratelimited(dev,
-				"%s: warm boot done\n", __func__);
+			dev_info(dev, "%s: warm boot done\n", __func__);
 	}
 
 	return 0;
@@ -243,7 +176,7 @@ static void __apu_deepidle(struct mtk_apu *apu)
 
 		apu_hw_logger_deep_idle_enter_post();
 		apu_ipi_unlock(apu);
-		apu_info_ratelimited(apu->dev, "power off done\n");
+		dev_info(apu->dev, "power off done\n");
 		break;
 
 	default:
@@ -252,45 +185,19 @@ static void __apu_deepidle(struct mtk_apu *apu)
 	}
 }
 
-#ifdef APU_DEEPIDLE_WQ
-static void apu_deepidle_work_func(struct work_struct *work)
-{
-	struct mtk_apu *apu = container_of(work,
-		struct mtk_apu, deepidle_work);
-
-	__apu_deepidle(apu);
-}
-#endif
-
 static void apu_deepidle_ipi_handler(void *data, unsigned int len, void *priv)
 {
 	struct mtk_apu *apu = (struct mtk_apu *)priv;
 
 	memcpy(&recv_msg, data, len);
 
-#ifdef APU_DEEPIDLE_WQ
-	queue_work(apu_deepidle_workq, &apu->deepidle_work);
-#else
 	__apu_deepidle(apu);
-#endif
 }
 
 int apu_deepidle_init(struct mtk_apu *apu)
 {
 	struct device *dev = apu->dev;
 	int ret;
-
-#ifdef APU_DEEPIDLE_WQ
-	apu_deepidle_workq = alloc_workqueue("apu_deepidle",
-					     WQ_UNBOUND | WQ_HIGHPRI, 0);
-	if (!apu_deepidle_workq) {
-		dev_info(apu->dev, "%s: failed to allocate rq for deep idle\n",
-			 __func__);
-		return -ENOMEM;
-	}
-
-	INIT_WORK(&apu->deepidle_work, apu_deepidle_work_func);
-#endif
 
 	ret = apu_ipi_register(apu, APU_IPI_DEEP_IDLE, apu_deepidle_ipi_handler,
 							apu);
@@ -301,21 +208,12 @@ int apu_deepidle_init(struct mtk_apu *apu)
 	}
 
 	g_apu = apu;
-	INIT_WORK(&pwron_dbg_wk, apu_deepidle_pwron_dbg_fn);
 
 	return ret;
 }
 
 void apu_deepidle_exit(struct mtk_apu *apu)
 {
-	/* module can be removed only after APU TOP is shutdown properly */
-	flush_work(&pwron_dbg_wk);
-
 	apu_ipi_unregister(apu, APU_IPI_DEEP_IDLE);
-
-#ifdef APU_DEEPIDLE_WQ
-	if (apu_deepidle_workq)
-		destroy_workqueue(apu_deepidle_workq);
-#endif
 }
 

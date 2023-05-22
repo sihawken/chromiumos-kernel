@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
@@ -17,7 +17,7 @@ int apu_debug_init(struct mtk_apu *apu)
 	ret = apu_ipi_register(apu, APU_IPI_LOG_LEVEL,
 			apu_hw_log_level_ipi_handler, NULL);
 	if (ret)
-		HWLOGR_ERR("Fail in hw_log_level_ipi_init\n");
+		pr_info("%s: Fail in hw_log_level_ipi_init\n", __func__);
 
 	return 0;
 }

@@ -1,10 +1,10 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
-#ifndef APU_CONFIG_H
-#define APU_CONFIG_H
+#ifndef MTK_APU_CONFIG_H
+#define MTK_APU_CONFIG_H
 
 struct mtk_apu;
 
@@ -116,4 +116,4 @@ static inline void *get_apu_config_user_ptr(struct config_v1 *conf,
 
 	return (void *)conf + entry_tbl->user_entry[user_id];
 }
-#endif /* APU_CONFIG_H */
+#endif /* MTK_APU_CONFIG_H */

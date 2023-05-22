@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 #include <linux/kernel.h>
@@ -12,8 +12,6 @@
 #include <linux/slab.h>
 
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
-
-#define PT_MAGIC (0x58901690)
 
 static struct platform_device *g_apu_pdev;
 static struct proc_dir_entry *procfs_root;

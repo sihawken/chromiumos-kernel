@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 #include <linux/remoteproc.h>
@@ -23,7 +23,6 @@
 #include <linux/pm_runtime.h>
 
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_debug.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_loadimage.h>
@@ -32,8 +31,7 @@
 MODULE_IMPORT_NS(MTK_APU_MDW_RV);
 MODULE_IMPORT_NS(MTK_APU_HW_LOGGER);
 
-struct mtk_apu *g_apu_struct;
-uint32_t g_apu_log;
+static struct mtk_apu *g_apu;
 
 static uint32_t apusys_rv_smc_call(struct device *dev, uint32_t smc_id,
 	uint32_t a2)
@@ -100,11 +98,6 @@ static int __apu_run(struct rproc *rproc)
 
 	if (ret == 0) {
 		dev_info(dev, "APU initialization timeout!!\n");
-		/*
-		 * don't return error here ret = -ETIME;
-		 * and use APUSYS_RV_TIMEOUT instead of
-		 * APUSYS_RV_BOOT_TIMEOUT to dump more info *
-		 */
 		apu->bypass_pwr_off_chk = true;
 		goto stop;
 	}
@@ -172,20 +165,20 @@ static void apu_dram_boot_remove(struct mtk_apu *apu)
 	u32 boundary = (u32) upper_32_bits(apu->code_da);
 	u64 iova = CODE_BUF_DA | ((u64) boundary << 32);
 
-	if ((apu->platdata->flags & F_SECURE_BOOT)
-			&& !(apu->platdata->flags & F_MAP_IOVA))
+	if ((apu->platdata->flags & F_SECURE_BOOT) && !(apu->platdata->flags & F_MAP_IOVA))
 		return;
 
-	if (apu->platdata->flags & F_PRELOAD_FIRMWARE) {
-		if (domain != NULL) {
+	if (domain != NULL) {
+		if (apu->platdata->flags & F_PRELOAD_FIRMWARE) {
 			iommu_unmap(domain, APU_SEC_FW_IOVA, apu->apusys_sec_mem_size);
-		}
-	} else if ((apu->platdata->flags & F_BYPASS_IOMMU) == 0)
-		if (domain != NULL)
+		} else if ((apu->platdata->flags & F_BYPASS_IOMMU) == 0) {
 			iommu_unmap(domain, iova, CODE_BUF_SIZE);
+		}
+	}
 
-	if ((apu->platdata->flags & F_PRELOAD_FIRMWARE) == 0)
+	if ((apu->platdata->flags & F_PRELOAD_FIRMWARE) == 0) {
 		dma_free_coherent(apu->dev, CODE_BUF_SIZE, apu->code_buf, apu->code_da);
+	}
 }
 
 static int apu_dram_boot_init(struct mtk_apu *apu)
@@ -199,8 +192,7 @@ static int apu_dram_boot_init(struct mtk_apu *apu)
 	u32 boundary;
 	u64 iova;
 
-	if ((apu->platdata->flags & F_SECURE_BOOT)
-			&& !(apu->platdata->flags & F_MAP_IOVA))
+	if ((apu->platdata->flags & F_SECURE_BOOT) && !(apu->platdata->flags & F_MAP_IOVA))
 		return 0;
 
 	if ((apu->platdata->flags & F_BYPASS_IOMMU) == 0) {
@@ -209,28 +201,27 @@ static int apu_dram_boot_init(struct mtk_apu *apu)
 			dev_info(dev, "%s: iommu_get_domain_for_dev fail\n", __func__);
 			return -ENOMEM;
 		}
-	}
 
-	if (apu->platdata->flags & F_PRELOAD_FIRMWARE &&
-		(apu->platdata->flags & F_BYPASS_IOMMU) == 0) {
-		apu->code_buf = (void *) apu->apu_sec_mem_base +
-			apu->apusys_sec_info->up_code_buf_ofs;
+		if (apu->platdata->flags & F_PRELOAD_FIRMWARE) {
+			apu->code_buf = (void *) apu->apu_sec_mem_base +
+				apu->apusys_sec_info->up_code_buf_ofs;
 
-		apu->code_da = APU_SEC_FW_IOVA;
-		/* Map reserved code buffer to APU_SEC_FW_IOVA */
-		ret = iommu_map(domain, APU_SEC_FW_IOVA,
-				apu->apusys_sec_mem_start,
-				apu->apusys_sec_mem_size, IOMMU_READ|IOMMU_WRITE);
+			apu->code_da = APU_SEC_FW_IOVA;
+			/* Map reserved code buffer to APU_SEC_FW_IOVA */
+			ret = iommu_map(domain, APU_SEC_FW_IOVA,
+					apu->apusys_sec_mem_start,
+					apu->apusys_sec_mem_size, IOMMU_READ|IOMMU_WRITE);
 
-		dma_sync_single_for_device(apu->dev, APU_SEC_FW_IOVA, apu->apusys_sec_mem_size, 0);
+			dma_sync_single_for_device(apu->dev, APU_SEC_FW_IOVA, apu->apusys_sec_mem_size, 0);
 
-		if (ret) {
-			dev_info(dev, "%s: iommu_map fail(%d)\n", __func__, ret);
+			if (ret) {
+				dev_info(dev, "%s: iommu_map fail(%d)\n", __func__, ret);
+				return ret;
+			}
+
+			dev_info(dev, "%s: iommu_map done\n", __func__);
 			return ret;
 		}
-
-		dev_info(dev, "%s: iommu_map done\n", __func__);
-		return ret;
 	}
 
 	/* Allocate code buffer */
@@ -288,11 +279,11 @@ static int apu_power_genpd_notifier(struct notifier_block *nb,
 {
 	switch (event) {
 	case GENPD_NOTIFY_OFF:
-		g_apu_struct->top_genpd = false;
+		g_apu->top_genpd = false;
 		pr_info("%s: apu top off\n", __func__);
 		break;
 	case GENPD_NOTIFY_ON:
-		g_apu_struct->top_genpd = true;
+		g_apu->top_genpd = true;
 		pr_info("%s: apu top on\n", __func__);
 		break;
 	default:
@@ -365,13 +356,8 @@ static int apu_probe(struct platform_device *pdev)
 	else
 		rproc->auto_boot = false;
 
-	if (data->flags & F_DEBUG_LOG_ON)
-		g_apu_log = 1;
-	else
-		g_apu_log = 0;
-
 	apu = (struct mtk_apu *)rproc->priv;
-	g_apu_struct = apu;
+	g_apu = apu;
 	dev_info(dev, "%s: apu=%p\n", __func__, apu);
 	apu->rproc = rproc;
 	apu->pdev = pdev;
@@ -398,7 +384,7 @@ static int apu_probe(struct platform_device *pdev)
 				apusys_sec_mem_node = of_find_compatible_node(NULL, NULL,
 					"mediatek,apu_apusys-rv_secure");
 				if (!apusys_sec_mem_node) {
-					apu_drv_debug("DT,mediatek,apu_apusys-rv_secure not found\n");
+					pr_debug("DT,mediatek,apu_apusys-rv_secure not found\n");
 					ret = -EINVAL;
 					goto out_free_rproc;
 				}
@@ -406,7 +392,7 @@ static int apu_probe(struct platform_device *pdev)
 					&(apu->apusys_sec_mem_start));
 				of_property_read_u64_index(apusys_sec_mem_node, "reg", 1,
 					&(apu->apusys_sec_mem_size));
-				apu_drv_debug("%s: start = 0x%llx, size = 0x%llx\n",
+				pr_debug("%s: start = 0x%llx, size = 0x%llx\n",
 					apusys_sec_mem_node->full_name, apu->apusys_sec_mem_start,
 					apu->apusys_sec_mem_size);
 				apu->apu_sec_mem_base = memremap(apu->apusys_sec_mem_start,
@@ -429,25 +415,19 @@ static int apu_probe(struct platform_device *pdev)
 			apu->apusys_sec_info = (struct apusys_secure_info_t *)
 				(apu->apu_sec_mem_base + up_code_buf_sz);
 
-			apu_drv_debug("up_fw_ofs = 0x%x, up_fw_sz = 0x%x\n",
+			pr_debug("up_fw_ofs = 0x%x, up_fw_sz = 0x%x\n",
 				apu->apusys_sec_info->up_fw_ofs,
 				apu->apusys_sec_info->up_fw_sz);
 
-			apu_drv_debug("up_xfile_ofs = 0x%x, up_xfile_sz = 0x%x\n",
+			pr_debug("up_xfile_ofs = 0x%x, up_xfile_sz = 0x%x\n",
 				apu->apusys_sec_info->up_xfile_ofs,
 				apu->apusys_sec_info->up_xfile_sz);
 		}
 	}
 
-	apu_drv_debug("before pm_runtime_enable\n");
+	pr_debug("before pm_runtime_enable\n");
 	pm_runtime_enable(&pdev->dev);
 
-	/*
-	 * CAUTION !
-	 * this line will cause rpm refcnt of apu_top +2
-	 * apusys_rv -> iommu0 -> apu_top
-	 * apusys_rv -> iommu1 -> apu_top
-	 */
 	pm_runtime_get_sync(&pdev->dev);
 
 	if (!hw_ops->apu_memmap_init) {
@@ -599,7 +579,7 @@ static int apu_remove(struct platform_device *pdev)
 	hw_ops->apu_memmap_remove(apu);
 
 	rproc_free(apu->rproc);
-	g_apu_struct = NULL;
+	g_apu = NULL;
 
 	return 0;
 }
