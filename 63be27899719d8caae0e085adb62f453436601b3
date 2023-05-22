@@ -33,6 +33,24 @@
       "message": "The entire dpm_suspend and dpm_resume path is within the window where we calculate the suspend/resume time SLA which is 0.5 seconds. So, this change is okay. But 20 seconds may still give the user sufficient time to try to manually recover. After I open a lid normally I wait for a few seconds for the device to come up or try recovery. My question is - can we make this 5 seconds?",
       "revId": "63be27899719d8caae0e085adb62f453436601b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8553e03_1d6b6174",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2023-05-22T16:56:45Z",
+      "side": 1,
+      "message": "Yes, as discussed on chat 5s still should be ok but I propose 7s to be on a safe side first, till we make sure we do not hit this to often on some weird configurations like with an enormous amount of USB devices.",
+      "parentUuid": "2efbc597_a9091e36",
+      "revId": "63be27899719d8caae0e085adb62f453436601b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
