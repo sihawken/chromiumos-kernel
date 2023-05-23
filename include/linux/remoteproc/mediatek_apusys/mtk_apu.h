@@ -30,6 +30,9 @@ struct mtk_apu_hw_ops {
 	int (*irq_affin_init)(struct mtk_apu *apu);
 	int (*irq_affin_set)(struct mtk_apu *apu);
 	int (*irq_affin_unset)(struct mtk_apu *apu);
+
+	/* setup secure memory */
+	int (*sec_mem_setup)(struct mtk_apu *apu);
 };
 
 #define F_PRELOAD_FIRMWARE	BIT(0)
@@ -168,6 +171,8 @@ void apu_debug_remove(struct mtk_apu *apu);
 
 int apu_deepidle_init(struct mtk_apu *apu);
 void apu_deepidle_exit(struct mtk_apu *apu);
+
+uint32_t apusys_rv_smc_call(struct device *dev, uint32_t smc_id, uint32_t a2);
 
 extern const struct mtk_apu_platdata mt8188_platdata;
 

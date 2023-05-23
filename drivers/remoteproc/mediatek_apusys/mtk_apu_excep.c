@@ -14,7 +14,7 @@
 #include <linux/soc/mediatek/mtk_apu_secure.h>
 #include <linux/soc/mediatek/mtk_apu_hw_logger.h>
 
-static uint32_t apusys_rv_smc_call(struct device *dev, uint32_t smc_id,
+uint32_t apusys_rv_smc_call(struct device *dev, uint32_t smc_id,
 	uint32_t a2)
 {
 	struct arm_smccc_res res;

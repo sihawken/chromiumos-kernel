@@ -20,21 +20,6 @@
 /* for IPI IRQ affinity tuning*/
 static struct cpumask perf_cpus, normal_cpus;
 
-static uint32_t apusys_rv_smc_call(struct device *dev, uint32_t smc_id,
-	uint32_t a2)
-{
-	struct arm_smccc_res res;
-
-	dev_info(dev, "%s: smc call %d\n", __func__, smc_id);
-
-	arm_smccc_smc(MTK_SIP_APUSYS_CONTROL, smc_id, a2, 0, 0, 0, 0, 0, &res);
-	if (((int) res.a0) < 0)
-		dev_info(dev, "%s: smc call %d return error(%ld)\n",
-			__func__, smc_id, res.a0);
-
-	return res.a0;
-}
-
 static int mt8188_rproc_init(struct mtk_apu *apu)
 {
 	return 0;
@@ -255,6 +240,20 @@ static void mt8188_apu_memmap_remove(struct mtk_apu *apu)
 {
 }
 
+static int mt8188_sec_mem_setup(struct mtk_apu *apu)
+{
+	int32_t ret;
+	struct device *dev = apu->dev;
+
+	if (!(apu->platdata->flags & F_SECURE_BOOT))
+		return 0;
+
+	ret = apusys_rv_smc_call(dev,
+		MTK_APUSYS_KERNEL_OP_APUSYS_RV_SETUP_SEC_MEM, 0);
+
+	return ret;
+}
+
 const struct mtk_apu_platdata mt8188_platdata = {
 	.flags		= F_PRELOAD_FIRMWARE | F_AUTO_BOOT
 				| F_KERNALLOAD_IMAGE | F_MAP_IOVA | F_SECURE_BOOT,
@@ -270,5 +269,6 @@ const struct mtk_apu_platdata mt8188_platdata = {
 		.irq_affin_init = mt8188_irq_affin_init,
 		.irq_affin_set = mt8188_irq_affin_set,
 		.irq_affin_unset = mt8188_irq_affin_unset,
+		.sec_mem_setup = mt8188_sec_mem_setup
 	},
 };

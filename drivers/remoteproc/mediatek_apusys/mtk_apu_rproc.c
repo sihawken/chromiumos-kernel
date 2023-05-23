@@ -33,24 +33,6 @@ MODULE_IMPORT_NS(MTK_APU_HW_LOGGER);
 
 static struct mtk_apu *g_apu;
 
-static uint32_t apusys_rv_smc_call(struct device *dev, uint32_t smc_id,
-	uint32_t a2)
-{
-	struct arm_smccc_res res;
-
-	dev_info(dev, "%s: smc call %d\n",
-			__func__, smc_id);
-
-	arm_smccc_smc(MTK_SIP_APUSYS_CONTROL, smc_id,
-				a2, 0, 0, 0, 0, 0, &res);
-	if (((int) res.a0) < 0)
-		dev_info(dev, "%s: smc call %d return error(%ld)\n",
-			__func__,
-			smc_id, res.a0);
-
-	return res.a0;
-}
-
 static void *apu_da_to_va(struct rproc *rproc, u64 da, size_t len, bool *is_iomem)
 {
 	void *ptr = NULL;
@@ -293,17 +275,18 @@ static int apu_power_genpd_notifier(struct notifier_block *nb,
 	return NOTIFY_OK;
 }
 
-static void apu_setup_sec_mem(struct mtk_apu *apu)
+static int apu_sec_mem_setup(struct mtk_apu *apu)
 {
-	int32_t ret;
-	struct device *dev = apu->dev;
+	struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
+	int ret;
 
-	if (!(apu->platdata->flags & F_SECURE_BOOT))
-		return;
+	if (!hw_ops->sec_mem_setup) {
+		pr_info("%s: platform not support secure memory, skip\n", __func__);
+		return 0;
+	}
 
-	ret = apusys_rv_smc_call(dev,
-		MTK_APUSYS_KERNEL_OP_APUSYS_RV_SETUP_SEC_MEM, 0);
-	dev_info(dev, "%s: %d\n", __func__, ret);
+	ret = hw_ops->sec_mem_setup(apu);
+	return ret;
 }
 
 static struct notifier_block apu_genpd_nb = {
@@ -452,7 +435,9 @@ static int apu_probe(struct platform_device *pdev)
 	if (ret)
 		goto remove_apu_dram_boot;
 
-	apu_setup_sec_mem(apu);
+	ret = apu_sec_mem_setup(apu);
+	if (ret)
+		goto remove_apu_dram_boot;
 
 	ret = apu_ipi_init(pdev, apu);
 	if (ret)
