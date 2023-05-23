@@ -1574,9 +1574,18 @@ static enum cam_smmu_buf_state cam_smmu_check_fd_in_list(int idx,
 	list_for_each_entry(mapping,
 		&iommu_cb_set.cb_info[idx].smmu_buf_list, list) {
 		if (mapping->dma_fd == dma_fd) {
-			*paddr_ptr = mapping->paddr;
-			*len_ptr = mapping->len;
-			return CAM_SMMU_BUFF_EXIST;
+			struct dma_buf *buf = dma_buf_get(dma_fd);
+			bool same_fds = buf == mapping->buf;
+
+			if (!IS_ERR(buf))
+				dma_buf_put(buf);
+
+			if (same_fds || IS_ERR(buf)) {
+				*paddr_ptr = mapping->paddr;
+				*len_ptr = mapping->len;
+				return CAM_SMMU_BUFF_EXIST;
+			}
+			pr_err("ribalda: Reusing fd num... but different dma_buf\n");
 		}
 	}
 
