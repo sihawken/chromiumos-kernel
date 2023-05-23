@@ -86,6 +86,41 @@
       "message": "Lukasz lets verify this change on Bartek Redrix with 32GB RAM.\nHe told me he saw very long suspend times when he is using Crostini VM.",
       "revId": "63be27899719d8caae0e085adb62f453436601b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b74611e_f1c83300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2023-05-23T11:31:09Z",
+      "side": 1,
+      "message": "Forget about my comment. This config defines deadline per device (not total deadline). And userspace halt is not accounted here.",
+      "parentUuid": "731f3b57_189da435",
+      "revId": "63be27899719d8caae0e085adb62f453436601b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c703c262_f12a118f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2023-05-23T11:31:09Z",
+      "side": 1,
+      "message": "Fo",
+      "revId": "63be27899719d8caae0e085adb62f453436601b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
