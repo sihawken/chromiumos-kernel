@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7237b514_10efc23b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-05-23T20:19:52Z",
+      "side": 1,
+      "message": "At the moment, not planning on landing FROMLIST. Picked here for reference. If we need to land FROMLIST, we\u0027ll need to use UPSTREAM-TASK as Tricium points out.",
+      "revId": "3aa086e094ceb8a69921855590d5373421a6a903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
