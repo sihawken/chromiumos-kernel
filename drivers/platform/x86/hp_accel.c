@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (d7fd41 UPSTREAM: ASoC: SOF: topology: Fix logic for copying tuples)
 // SPDX-License-Identifier: GPL-2.0-or-later
 /*
  *  hp_accel.c - Interface between LIS3LV02DL driver and HP ACPI BIOS
@@ -404,3 +405,5 @@ module_platform_driver(lis3lv02d_driver);
 MODULE_DESCRIPTION("Glue between LIS3LV02Dx and HP ACPI BIOS and support for disk protection LED.");
 MODULE_AUTHOR("Yan Burman, Eric Piel, Pavel Machek");
 MODULE_LICENSE("GPL");
+=======
+>>>>>>> BRANCH (547a3e Revert "Linux 5.15.113-rc1")
