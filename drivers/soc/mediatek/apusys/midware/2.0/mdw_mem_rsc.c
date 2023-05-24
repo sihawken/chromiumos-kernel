@@ -1,13 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 #include <linux/mutex.h>
 #include <linux/errno.h>
 
-
-#include "mdw_cmn.h"
 #include "mdw_mem_rsc.h"
 
 #define MDW_MEM_DOMAIN_MAX (2)

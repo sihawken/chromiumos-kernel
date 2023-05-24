@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 #include <linux/dma-mapping.h>
@@ -10,8 +10,8 @@
 #include <linux/of_device.h>
 #include <linux/highmem.h>
 
+#include "mdw.h"
 #include "mdw_mem_rsc.h"
-#include "mdw_cmn.h"
 #include "mdw_mem_dma.h"
 
 struct mdw_mem_dma_attachment {
@@ -41,7 +41,7 @@ struct mdw_mem_dma {
 };
 
 #define mdw_mem_dma_show(d) \
-	mdw_mem_debug("mem(0x%llx/%d/0x%llx/0x%x/0x%llx/0x%x/%d/%ld)(%d)\n", \
+	pr_debug("mem(0x%llx/%d/0x%llx/0x%x/0x%llx/0x%x/%d/%ld)(%d)\n", \
 	(uint64_t) d->mmem, d->mmem->handle, (uint64_t)d->mmem->vaddr, d->mmem->size, \
 	d->dma_addr, d->dma_size, d->mmem->need_handle, \
 	file_count(d->mmem->dbuf->file), task_pid_nr(current))
@@ -86,7 +86,7 @@ static int mdw_mem_dma_allocate_sgt(const char *buf,
 		- ((unsigned long)buf / PAGE_SIZE);
 	pages = kvmalloc(nr_pages * sizeof(struct page *), GFP_KERNEL);
 
-	mdw_mem_debug("mdw buf: 0x%llx, len: 0x%lx, nr_pages: %d\n",
+	pr_debug("mdw buf: 0x%llx, len: 0x%lx, nr_pages: %d\n",
 		(uint64_t)buf, len, nr_pages);
 
 	if (!pages) {
@@ -97,7 +97,7 @@ static int mdw_mem_dma_allocate_sgt(const char *buf,
 
 
 	p = buf - offset_in_page(buf);
-	mdw_mem_debug("start p: 0x%llx buf: 0x%llx\n",
+	pr_debug("start p: 0x%llx buf: 0x%llx\n",
 			(uint64_t) p, (uint64_t) buf);
 
 	for (index = 0; index < nr_pages; index++) {
@@ -128,7 +128,7 @@ static int mdw_mem_dma_allocate_sgt(const char *buf,
 
 	*vaddr = va;
 
-	mdw_mem_debug("buf: 0x%llx, len: 0x%lx, sgt: 0x%llx nr_pages: %d va 0x%llx\n",
+	pr_debug("buf: 0x%llx, len: 0x%lx, sgt: 0x%llx nr_pages: %d va 0x%llx\n",
 		(uint64_t)buf, len, (uint64_t)sgt, nr_pages, (uint64_t)va);
 
 	return 0;
@@ -152,7 +152,7 @@ static int mdw_dmabuf_attach(struct dma_buf *dbuf,
 	int ret = 0;
 	struct sg_table *table;
 
-	mdw_mem_debug("dbuf(0x%llx)\n", (uint64_t)dbuf);
+	pr_debug("dbuf(0x%llx)\n", (uint64_t)dbuf);
 
 	a = kzalloc(sizeof(*a), GFP_KERNEL);
 	if (!a)
@@ -188,7 +188,7 @@ static void mdw_dmabuf_detach(struct dma_buf *dbuf,
 	struct mdw_mem *m = dbuf->priv;
 	struct mdw_mem_dma *mdbuf = m->priv;
 
-	mdw_mem_debug("dbuf(0x%llx)\n", (uint64_t)dbuf);
+	pr_debug("dbuf(0x%llx)\n", (uint64_t)dbuf);
 
 	mutex_lock(&mdbuf->mtx);
 	list_del(&a->node);
@@ -218,7 +218,7 @@ static struct sg_table *mdw_dmabuf_map_dma(struct dma_buf_attachment *attach,
 		table = ERR_PTR(ret);
 
 	a->mapped = true;
-	mdw_mem_debug("\n");
+	pr_debug("\n");
 
 	return table;
 }
@@ -230,7 +230,7 @@ static void mdw_dmabuf_unmap_dma(struct dma_buf_attachment *attach,
 	struct mdw_mem_dma_attachment *a = attach->priv;
 	int attr = 0;
 
-	mdw_mem_debug("\n");
+	pr_debug("\n");
 
 	if (a->uncached)
 		attr |= DMA_ATTR_SKIP_CPU_SYNC;
@@ -243,7 +243,7 @@ static int mdw_dmabuf_vmap(struct dma_buf *dbuf, struct iosys_map *dbuf_map)
 {
 	struct mdw_mem_dma *mdbuf = dbuf->priv;
 
-	mdw_mem_debug("dmabuf vmap: 0x%llx\n", (uint64_t) mdbuf->vaddr);
+	pr_debug("dmabuf vmap: 0x%llx\n", (uint64_t) mdbuf->vaddr);
 	if (dbuf_map->is_iomem)
 		dbuf_map->vaddr_iomem = mdbuf->vaddr;
 	else
@@ -265,7 +265,7 @@ static int mdw_dmabuf_invalidate(struct dma_buf *dbuf,
 	if (!mdbuf->uncached) {
 		dma_sync_sgtable_for_cpu(mdbuf->mem_dev,
 			&mdbuf->sgt, DMA_FROM_DEVICE);
-		mdw_mem_debug("mem invalidate(0x%llx)\n", (uint64_t)m);
+		pr_debug("mem invalidate(0x%llx)\n", (uint64_t)m);
 	}
 
 	mdw_mem_dma_show(mdbuf);
@@ -286,7 +286,7 @@ static int mdw_dmabuf_flush(struct dma_buf *dbuf,
 	if (!mdbuf->uncached) {
 		dma_sync_sgtable_for_device(mdbuf->mem_dev,
 			&mdbuf->sgt, DMA_TO_DEVICE);
-		mdw_mem_debug("mem flush(0x%llx)\n", (uint64_t) m);
+		pr_debug("mem flush(0x%llx)\n", (uint64_t) m);
 	}
 
 	mdw_mem_dma_show(mdbuf);
@@ -318,7 +318,7 @@ static int mdw_dmabuf_mmap(struct dma_buf *dbuf,
 	struct sg_page_iter piter;
 	int ret = 0;
 
-	mdw_mem_debug("%p/%p\n", m, mdbuf);
+	pr_debug("%p/%p\n", m, mdbuf);
 
 	if (mdbuf->uncached)
 		vma->vm_page_prot = pgprot_writecombine(vma->vm_page_prot);
@@ -378,18 +378,18 @@ int mdw_mem_dma_alloc(struct mdw_mem *mem)
 
 	/* alloc buffer by dma */
 	mdbuf->dma_size = PAGE_ALIGN(mem->size);
-	mdw_mem_debug("alloc mem(0x%llx)(%u/%u)\n",
+	pr_debug("alloc mem(0x%llx)(%u/%u)\n",
 		(uint64_t) mem, mem->size, mdbuf->dma_size);
 
 	if (mem->flags & F_MDW_MEM_HIGHADDR) {
 		dev = mdw_mem_rsc_get_dev(APUSYS_MEMORY_DATA);
 		if (dev)
-			mdw_mem_debug("data %llx dev %s\n",
+			pr_debug("data %llx dev %s\n",
 				mem->flags, dev_name(dev));
 	} else {
 		dev = mdw_mem_rsc_get_dev(APUSYS_MEMORY_CODE);
 		if (dev)
-			mdw_mem_debug("code %llx dev %s\n",
+			pr_debug("code %llx dev %s\n",
 				mem->flags, dev_name(dev));
 	}
 	if (mem->flags & F_MDW_MEM_CACHEABLE)

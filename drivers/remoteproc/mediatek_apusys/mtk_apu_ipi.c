@@ -461,8 +461,7 @@ void apu_ipi_remove(struct mtk_apu *apu)
 	apu_ipi_unregister(apu, APU_IPI_INIT);
 }
 
-extern void apu_mdw_register_ipi_affin_en_disable_v2(int (*)(void), int (*)(void));
-extern void apu_mdw_register_ipi_affin_en_disable_v3(int (*)(void), int (*)(void));
+extern void apu_mdw_register_ipi_affin_en_disable(int (*)(void), int (*)(void));
 int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 {
 	struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
@@ -527,8 +526,7 @@ int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 	hw_ops->irq_affin_init(apu);
 
 	apu_hw_register_apu_ipi_send(&apu_ipi_send);
-	apu_mdw_register_ipi_affin_en_disable_v2(apu_ipi_affin_enable, apu_ipi_affin_disable);
-	apu_mdw_register_ipi_affin_en_disable_v3(apu_ipi_affin_enable, apu_ipi_affin_disable);
+	apu_mdw_register_ipi_affin_en_disable(apu_ipi_affin_enable, apu_ipi_affin_disable);
 
 	return 0;
 

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 #include <linux/module.h>
@@ -11,7 +11,6 @@
 #include <linux/dma-direct.h>
 
 #include "mdw_mem_rsc.h"
-#include "mdw_cmn.h"
 #include "mdw_mem_dma.h"
 
 static int apumem_probe(struct platform_device *pdev)
