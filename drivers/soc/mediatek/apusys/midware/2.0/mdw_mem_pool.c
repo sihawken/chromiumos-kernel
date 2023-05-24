@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 #include <linux/genalloc.h>
@@ -8,13 +8,12 @@
 #include <linux/kernel.h>
 #include <uapi/linux/dma-buf.h>
 #include "mdw.h"
-#include "mdw_cmn.h"
 #include "mdw_mem_dma.h"
 #include "mdw_mem_pool.h"
 #include "mdw_mem_rsc.h"
 
 #define mdw_mem_pool_show(m) \
-	mdw_mem_debug("mem_pool(0x%llx/0x%llx/%d/0x%llx/%d/0x%llx/0x%x/0x%llx" \
+	pr_debug("mem_pool(0x%llx/0x%llx/%d/0x%llx/%d/0x%llx/0x%x/0x%llx" \
 	"/0x%x/%u/0x%llx/%d/%p)(%d)\n", \
 	(uint64_t)m->mpriv, (uint64_t)m, m->handle, (uint64_t)m->dbuf, \
 	m->type, (uint64_t)m->vaddr, m->size, \
@@ -53,7 +52,7 @@ static int mdw_mem_pool_chunk_add(struct mdw_mem_pool *pool, uint32_t size)
 		goto err_map;
 	}
 
-	mdw_mem_debug("mpriv: 0x%llx, pool: 0x%llx, new chunk mem: 0x%llx, kva: 0x%llx, iova: 0x%llx, size: %d",
+	pr_debug("mpriv: 0x%llx, pool: 0x%llx, new chunk mem: 0x%llx, kva: 0x%llx, iova: 0x%llx, size: %d",
 		(uint64_t)pool->mpriv, (uint64_t)pool, (uint64_t)m,
 		(uint64_t)m->vaddr, (uint64_t)m->device_va, size);
 
@@ -67,7 +66,7 @@ static int mdw_mem_pool_chunk_add(struct mdw_mem_pool *pool, uint32_t size)
 	}
 	list_add_tail(&m->p_chunk, &pool->m_chunks);
 	m->pool = pool;
-	mdw_mem_debug("add chunk: pool: 0x%llx, mem: 0x%llx, size: %d",
+	pr_debug("add chunk: pool: 0x%llx, mem: 0x%llx, size: %d",
 		(uint64_t)m->pool, (uint64_t)m, size);
 
 	goto out;
@@ -86,7 +85,7 @@ out:
 static void mdw_mem_pool_chunk_del(struct mdw_mem *m)
 {
 	list_del(&m->p_chunk);
-	mdw_mem_debug("free chunk: pool: 0x%llx, mem: 0x%llx",
+	pr_debug("free chunk: pool: 0x%llx, mem: 0x%llx",
 		(uint64_t)m->pool, (uint64_t)m);
 	mdw_mem_unmap(m->mpriv, m);
 	mdw_mem_free(m->mpriv, m);
@@ -129,7 +128,7 @@ int mdw_mem_pool_create(struct mdw_fpriv *mpriv, struct mdw_mem_pool *pool,
 	if (ret)
 		goto err_add;
 
-	mdw_mem_debug("success, mpriv: 0x%llx, pool: 0x%llx",
+	pr_debug("success, mpriv: 0x%llx, pool: 0x%llx",
 		(uint64_t)mpriv, (uint64_t)pool);
 
 	goto out;
@@ -159,7 +158,7 @@ static void mdw_mem_pool_release(struct kref *ref)
 	list_for_each_entry_safe(m, tmp, &pool->m_list, d_node) {
 		/* This should not happen, when m_ref is zero */
 		list_del(&m->d_node);
-		mdw_mem_debug("free mem: pool: 0x%llx, mem: 0x%llx",
+		pr_debug("free mem: pool: 0x%llx, mem: 0x%llx",
 			(uint64_t)pool, (uint64_t)m);
 		gen_pool_free(pool->gp, (unsigned long)m->vaddr, m->size);
 		kfree(m);
@@ -177,7 +176,7 @@ static void mdw_mem_pool_release(struct kref *ref)
 /* destroy memory pool */
 void mdw_mem_pool_destroy(struct mdw_mem_pool *pool)
 {
-	mdw_mem_debug("pool: 0x%llx", (uint64_t)pool);
+	pr_debug("pool: 0x%llx", (uint64_t)pool);
 	mutex_lock(&pool->m_mtx);
 	kref_put(&pool->m_ref, mdw_mem_pool_release);
 	mutex_unlock(&pool->m_mtx);
@@ -278,7 +277,7 @@ err_alloc:
 
 out:
 	if (m) {
-		mdw_mem_debug("pool: 0x%llx, mem: 0x%llx, size: %d, align: %d, kva: 0x%llx, iova: 0x%llx",
+		pr_debug("pool: 0x%llx, mem: 0x%llx, size: %d, align: %d, kva: 0x%llx, iova: 0x%llx",
 			(uint64_t)pool, (uint64_t)m, size, align,
 			(uint64_t)m->vaddr, (uint64_t)m->device_va);
 	}
@@ -303,7 +302,7 @@ void mdw_mem_pool_free(struct mdw_mem *m)
 	size = m->size;
 	align = m->align;
 
-	mdw_mem_debug("pool: 0x%llx, mem: 0x%llx, size: %d, kva: 0x%llx, iova: 0x%llx",
+	pr_debug("pool: 0x%llx, mem: 0x%llx, size: %d, kva: 0x%llx, iova: 0x%llx",
 		(uint64_t)pool, (uint64_t)m, m->size,
 		(uint64_t)m->vaddr, (uint64_t)m->device_va);
 

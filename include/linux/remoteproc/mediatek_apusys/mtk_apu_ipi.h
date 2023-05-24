@@ -74,10 +74,7 @@ void apu_ipi_unlock(struct mtk_apu *apu);
 int apu_ipi_affin_enable(void);
 int apu_ipi_affin_disable(void);
 
-void apu_mdw_register_ipi_affin_en_disable_v2(int (*)(void),
-					      int (*)(void));
-void apu_mdw_register_ipi_affin_en_disable_v3(int (*)(void),
-					      int (*)(void));
+extern void apu_mdw_register_ipi_affin_en_disable(int (*)(void), int (*)(void));
 
 #endif /* MTK_APU_IPI_H */
 

@@ -526,10 +526,7 @@ int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 	hw_ops->irq_affin_init(apu);
 
 	apu_hw_register_apu_ipi_send(&apu_ipi_send);
-	apu_mdw_register_ipi_affin_en_disable_v2(apu_ipi_affin_enable,
-						 apu_ipi_affin_disable);
-	apu_mdw_register_ipi_affin_en_disable_v3(apu_ipi_affin_enable,
-						 apu_ipi_affin_disable);
+	apu_mdw_register_ipi_affin_en_disable(apu_ipi_affin_enable, apu_ipi_affin_disable);
 
 	return 0;
 

@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 #ifndef __MTK_APU_MDW_H__
@@ -22,7 +22,6 @@
 
 #include <linux/soc/mediatek/mtk_apu_device.h>
 #include "mdw_ioctl.h"
-#include "mdw_cmn.h"
 
 #define MDW_NAME "apusys"
 #define MDW_DEV_MAX (APUSYS_DEVICE_MAX)
@@ -43,7 +42,6 @@
 
 
 struct mdw_fpriv;
-struct mdw_device;
 struct mdw_mem;
 
 enum mdw_mem_op {
@@ -143,11 +141,6 @@ struct mdw_dinfo {
 	uint8_t meta[MDW_DEV_META_SIZE];
 };
 
-enum mdw_driver_type {
-	MDW_DRIVER_TYPE_PLATFORM,
-	MDW_DRIVER_TYPE_RPMSG,
-};
-
 enum mdw_info_type {
 	MDW_INFO_KLOG,
 	MDW_INFO_ULOG,
@@ -182,7 +175,6 @@ enum {
 };
 
 struct mdw_device {
-	enum mdw_driver_type driver_type;
 	union {
 		struct platform_device *pdev;
 		struct rpmsg_device *rpdev;
@@ -198,8 +190,6 @@ struct mdw_device {
 	uint32_t dla_mask;
 	uint32_t dma_mask;
 
-	/* mdw version */
-	uint32_t mdw_ver;
 	/* user interface version */
 	uint32_t uapi_ver;
 
@@ -232,9 +222,6 @@ struct mdw_device {
 	uint32_t num_fence_ctx;
 	unsigned long fence_ctx_mask[BITS_TO_LONGS(MDW_FENCE_MAX_RINGS)];
 	struct mutex f_mtx;
-
-	/* mdw dbg log level */
-	uint32_t mdw_klog;
 };
 
 struct mdw_fpriv {
@@ -345,7 +332,6 @@ struct mdw_dev_func {
 void mdw_rv_set_func(struct mdw_device *mdev);
 
 long mdw_ioctl(struct file *filep, unsigned int cmd, unsigned long arg);
-int mdw_hs_ioctl(struct mdw_fpriv *mpriv, void *data);
 int mdw_mem_ioctl(struct mdw_fpriv *mpriv, void *data);
 int mdw_cmd_ioctl(struct mdw_fpriv *mpriv, void *data);
 int mdw_util_ioctl(struct mdw_fpriv *mpriv, void *data);
@@ -372,13 +358,6 @@ void mdw_mem_deinit(struct mdw_device *mdev);
 int mdw_sysfs_init(struct mdw_device *mdev);
 void mdw_sysfs_deinit(struct mdw_device *mdev);
 
-int mdw_dbg_init(struct mdw_device *mdev, struct dentry *dbg_root);
-void mdw_dbg_deinit(void);
-
-int mdw_dev_init(struct mdw_device *mdev);
-void mdw_dev_deinit(struct mdw_device *mdev);
-void mdw_dev_session_create(struct mdw_fpriv *mpriv);
-void mdw_dev_session_delete(struct mdw_fpriv *mpriv);
 int mdw_dev_validation(struct mdw_fpriv *mpriv, uint32_t dtype,
 	struct mdw_cmd *cmd, struct apusys_cmdbuf *cbs, uint32_t num);
 

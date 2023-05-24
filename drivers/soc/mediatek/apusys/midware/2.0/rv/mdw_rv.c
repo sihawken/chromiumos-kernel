@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
-#include "mdw_cmn.h"
 #include "mdw_rv.h"
 
 static int mdw_rv_sw_init(struct mdw_device *mdev)
@@ -27,7 +26,7 @@ static int mdw_rv_sw_init(struct mdw_device *mdev)
 
 		/* meta data */
 		memcpy(d->meta, &mrdev->meta_data[i][0], sizeof(d->meta));
-		mdw_drv_debug("dev(%u) support (%u)core\n", d->type, d->num);
+		pr_debug("dev(%u) support (%u)core\n", d->type, d->num);
 
 		mdev->dinfos[i] = d;
 		bitmap_set(mdev->dev_mask, i, 1);

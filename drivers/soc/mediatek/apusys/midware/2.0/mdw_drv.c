@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 #include <linux/module.h>
@@ -11,7 +11,6 @@
 #include <linux/rpmsg.h>
 #include <linux/debugfs.h>
 
-#include "mdw_cmn.h"
 #include "mdw_mem_dma.h"
 #include "mdw_mem_pool.h"
 #include "mdw_mem_drv.h"
@@ -21,29 +20,115 @@
 MODULE_IMPORT_NS(DMA_BUF);
 
 static struct mdw_device *mdw_dev;
-static struct dentry *g_dbg_root;
 static atomic_t g_inited;
+
+static void mdw_dev_clear_cmd_func(struct work_struct *wk)
+{
+	struct mdw_device *mdev =
+		container_of(wk, struct mdw_device, c_wk);
+	struct mdw_cmd *c = NULL, *tmp = NULL;
+	struct mdw_fpriv *mpriv = NULL;
+
+	mutex_lock(&mdev->c_mtx);
+	list_for_each_entry_safe(c, tmp, &mdev->d_cmds, d_node) {
+		list_del(&c->d_node);
+		mpriv = c->mpriv;
+		mdw_cmd_delete(c);
+	}
+	mutex_unlock(&mdev->c_mtx);
+}
+
+static int mdw_dev_init(struct mdw_device *mdev)
+{
+	int ret = -ENODEV;
+
+	INIT_LIST_HEAD(&mdev->d_cmds);
+	mutex_init(&mdev->c_mtx);
+	INIT_WORK(&mdev->c_wk, &mdw_dev_clear_cmd_func);
+	mdev->base_fence_ctx = dma_fence_context_alloc(MDW_FENCE_MAX_RINGS);
+	mdev->num_fence_ctx = MDW_FENCE_MAX_RINGS;
+	mutex_init(&mdev->f_mtx);
+
+	mdw_rv_set_func(mdev);
+
+	if (mdev->dev_funcs)
+		ret = mdev->dev_funcs->late_init(mdev);
+
+	return ret;
+}
+
+static void mdw_dev_deinit(struct mdw_device *mdev)
+{
+	if (mdev->dev_funcs) {
+		mdev->dev_funcs->late_deinit(mdev);
+		mdev->dev_funcs = NULL;
+	}
+}
+
+static void mdw_dev_session_create(struct mdw_fpriv *mpriv)
+{
+	struct mdw_device *mdev = mpriv->mdev;
+	uint32_t i = 0;
+
+	for (i = 0; i < MDW_DEV_MAX; i++) {
+		if (mdev->adevs[i])
+			mdev->adevs[i]->send_cmd(APUSYS_CMD_SESSION_CREATE, mpriv, mdev->adevs[i]);
+	}
+}
+
+static void mdw_dev_session_delete(struct mdw_fpriv *mpriv)
+{
+	struct mdw_device *mdev = mpriv->mdev;
+	uint32_t i = 0;
+
+	for (i = 0; i < MDW_DEV_MAX; i++) {
+		if (mdev->adevs[i])
+			mdev->adevs[i]->send_cmd(APUSYS_CMD_SESSION_DELETE, mpriv, mdev->adevs[i]);
+	}
+}
+
+int mdw_dev_validation(struct mdw_fpriv *mpriv, uint32_t dtype,
+	struct mdw_cmd *cmd, struct apusys_cmdbuf *cbs, uint32_t num)
+{
+	struct apusys_device *adev = NULL;
+	struct apusys_cmd_valid_handle v_hnd;
+	int ret = 0;
+
+	if (dtype >= MDW_DEV_MAX)
+		return -ENODEV;
+
+	memset(&v_hnd, 0, sizeof(v_hnd));
+	v_hnd.cmdbufs = cbs;
+	v_hnd.num_cmdbufs = num;
+	v_hnd.session = mpriv;
+	v_hnd.cmd = cmd;
+	adev = mpriv->mdev->adevs[dtype];
+	if (adev)
+		ret = adev->send_cmd(APUSYS_CMD_VALIDATE, &v_hnd, adev);
+
+	return ret;
+}
 
 static void mdw_drv_priv_delete(struct kref *ref)
 {
 	struct mdw_fpriv *mpriv =
 			container_of(ref, struct mdw_fpriv, ref);
 
-	mdw_drv_debug("mpriv(0x%llx) free\n", (uint64_t) mpriv);
+	pr_debug("mpriv(0x%llx) free\n", (uint64_t) mpriv);
 	mdw_dev_session_delete(mpriv);
 	kfree(mpriv);
 }
 
 static void mdw_drv_priv_get(struct mdw_fpriv *mpriv)
 {
-	mdw_flw_debug("mpriv(0x%llx) ref(%u)\n",
+	pr_debug("mpriv(0x%llx) ref(%u)\n",
 		(uint64_t) mpriv, kref_read(&mpriv->ref));
 	kref_get(&mpriv->ref);
 }
 
 static void mdw_drv_priv_put(struct mdw_fpriv *mpriv)
 {
-	mdw_flw_debug("mpriv(0x%llx) ref(%u)\n",
+	pr_debug("mpriv(0x%llx) ref(%u)\n",
 		(uint64_t) mpriv, kref_read(&mpriv->ref));
 	kref_put(&mpriv->ref, mdw_drv_priv_delete);
 }
@@ -98,7 +183,7 @@ static int mdw_drv_open(struct inode *inode, struct file *filp)
 		goto out;
 
 	mdw_dev_session_create(mpriv);
-	mdw_flw_debug("mpriv(0x%llx)\n", (uint64_t)mpriv);
+	pr_debug("mpriv(0x%llx)\n", (uint64_t)mpriv);
 
 out:
 	return ret;
@@ -109,7 +194,7 @@ static int mdw_drv_close(struct inode *inode, struct file *filp)
 	struct mdw_fpriv *mpriv = NULL;
 
 	mpriv = filp->private_data;
-	mdw_flw_debug("mpriv(0x%llx)\n", (uint64_t)mpriv);
+	pr_debug("mpriv(0x%llx)\n", (uint64_t)mpriv);
 	mutex_lock(&mpriv->mtx);
 	atomic_set(&mpriv->active, 0);
 	mdw_cmd_mpriv_release(mpriv);
@@ -147,12 +232,10 @@ static int mdw_rpmsg_probe(struct rpmsg_device *rpdev)
 		return -ENOMEM;
 
 	/* get parameter from dts */
-	of_property_read_u32(rpdev->dev.of_node, "version", &mdev->mdw_ver);
 	of_property_read_u32(rpdev->dev.of_node, "dsp_mask", &mdev->dsp_mask);
 	of_property_read_u32(rpdev->dev.of_node, "dla_mask", &mdev->dla_mask);
 	of_property_read_u32(rpdev->dev.of_node, "dma_mask", &mdev->dma_mask);
 
-	mdev->driver_type = MDW_DRIVER_TYPE_RPMSG;
 	mdev->rpdev = rpdev;
 	mdev->dev = dev;
 	mdev->misc_dev = &mdw_misc_dev;
@@ -167,8 +250,6 @@ static int mdw_rpmsg_probe(struct rpmsg_device *rpdev)
 	if (ret)
 		goto deinit_mem;
 
-	mdw_dbg_init(mdev, g_dbg_root);
-
 	ret = mdw_dev_init(mdev);
 	if (ret)
 		goto deinit_dbg;
@@ -178,7 +259,6 @@ static int mdw_rpmsg_probe(struct rpmsg_device *rpdev)
 	goto out;
 
 deinit_dbg:
-	mdw_dbg_deinit();
 	mdw_sysfs_deinit(mdev);
 deinit_mem:
 	mdw_mem_deinit(mdev);
@@ -195,26 +275,11 @@ static void mdw_rpmsg_remove(struct rpmsg_device *rpdev)
 
 	mdev->dev_funcs->sw_deinit(mdev);
 	mdw_dev_deinit(mdev);
-	mdw_dbg_deinit();
 	mdw_sysfs_deinit(mdev);
 	mdw_mem_deinit(mdev);
 	kfree(mdev);
 	mdw_dev = NULL;
 	pr_info("%s +\n", __func__);
-}
-
-static void create_dbg_root(void)
-{
-	g_dbg_root = debugfs_create_dir(APUSYS_DEV_NAME, NULL);
-
-	/* check dbg root create status */
-	if (IS_ERR_OR_NULL(g_dbg_root))
-		pr_info("failed to create debug dir.\n");
-}
-
-static void destroy_dbg_root(void)
-{
-	debugfs_remove_recursive(g_dbg_root);
 }
 
 static const struct of_device_id mdw_rpmsg_of_match[] = {
@@ -235,8 +300,6 @@ static struct rpmsg_driver mdw_rpmsg_driver = {
 static int __init mdw_init(void)
 {
 	int ret = 0;
-
-	create_dbg_root();
 
 	pr_info("%s register mdw_mem...\n", __func__);
 	ret = apumem_init();
@@ -273,7 +336,6 @@ static void __exit mdw_exit(void)
 	unregister_rpmsg_driver(&mdw_rpmsg_driver);
 	misc_deregister(&mdw_misc_dev);
 	apumem_exit();
-	destroy_dbg_root();
 }
 
 module_init(mdw_init);

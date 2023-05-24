@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 #include <linux/kernel.h>
@@ -9,7 +9,7 @@
 #include <linux/device.h>
 #include <linux/uaccess.h>
 
-#include "mdw_cmn.h"
+#include "mdw.h"
 
 static uint32_t g_sched_plcy_show;
 
@@ -206,52 +206,8 @@ static ssize_t ulog_store(struct device *dev,
 }
 static DEVICE_ATTR_RW(ulog);
 
-static ssize_t klog_show(struct device *dev,
-	struct device_attribute *attr, char *buf)
-{
-	struct mdw_device *mdev = dev_get_drvdata(dev);
-	int ret = 0;
-	uint32_t log_lv = 0;
-
-	if (!mdev) {
-		dev_err(dev, "[error] no mdw device\n");
-		ret = -ENODEV;
-		goto out;
-	}
-
-	log_lv = mdev->dev_funcs->get_info(mdev, MDW_INFO_KLOG);
-	ret = sprintf(buf, "%u\n", log_lv);
-	if (ret < 0)
-		dev_info(dev, "[warn] show klog fail(%d)\n", log_lv);
-
-out:
-	return ret;
-}
-
-static ssize_t klog_store(struct device *dev,
-	struct device_attribute *attr, const char *buf,
-	size_t count)
-{
-	struct mdw_device *mdev = dev_get_drvdata(dev);
-	uint32_t val = 0;
-
-	if (!mdev) {
-		dev_err(dev, "[error] no mdw device\n");
-		return -ENODEV;
-	}
-
-	if (!kstrtouint(buf, 0, &val)) {
-		dev_info(dev, "set klog(%u)\n", val);
-		mdev->dev_funcs->set_param(mdev, MDW_INFO_KLOG, val);
-	}
-
-	return count;
-}
-static DEVICE_ATTR_RW(klog);
-
 static struct attribute *mdw_log_attrs[] = {
 	&dev_attr_ulog.attr,
-	&dev_attr_klog.attr,
 	NULL,
 };
 

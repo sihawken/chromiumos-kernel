@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 #include <linux/dma-mapping.h>
@@ -11,13 +11,12 @@
 #include <uapi/linux/dma-buf.h>
 
 #include <linux/soc/mediatek/mtk_apu_device.h>
-#include "mdw_cmn.h"
 #include "mdw_mem_dma.h"
 #include "mdw_mem_rsc.h"
 #include "mdw_mem_pool.h"
 
 #define mdw_mem_show(m) \
-	mdw_mem_debug("mem(0x%llx/0x%llx/%d/0x%llx/%d/0x%llx/0x%x/0x%llx" \
+	pr_debug("mem(0x%llx/0x%llx/%d/0x%llx/%d/0x%llx/0x%x/0x%llx" \
 	"/0x%x/%u/0x%llx/%d/%p)(%d)\n", \
 	(uint64_t)m->mpriv, (uint64_t)m, m->handle, (uint64_t)m->dbuf, \
 	m->type, (uint64_t)m->vaddr, m->size, \
@@ -52,7 +51,7 @@ struct mdw_mem *mdw_mem_get(struct mdw_fpriv *mpriv, int handle)
 	mutex_unlock(&mdev->m_mtx);
 
 	dma_buf_put(dbuf);
-	mdw_mem_debug("handle(%d) not belong to apu\n", handle);
+	pr_debug("handle(%d) not belong to apu\n", handle);
 
 	return NULL;
 }
@@ -72,7 +71,7 @@ static struct mdw_mem *mdw_mem_get_by_dbuf(struct mdw_fpriv *mpriv, struct dma_b
 	}
 	mutex_unlock(&mdev->m_mtx);
 
-	mdw_mem_debug("dmabuf not belong to apu\n");
+	pr_debug("dmabuf not belong to apu\n");
 
 	return NULL;
 }
@@ -82,14 +81,14 @@ void mdw_mem_all_print(struct mdw_fpriv *mpriv)
 	struct list_head *tmp = NULL, *list_ptr = NULL;
 	struct mdw_mem *m = NULL;
 
-	mdw_mem_debug("---list--\n");
+	pr_debug("---list--\n");
 	mutex_lock(&mpriv->mtx);
 	list_for_each_safe(list_ptr, tmp, &mpriv->mems) {
 		m = list_entry(list_ptr, struct mdw_mem, u_item);
 		mdw_mem_show(m);
 	}
 	mutex_unlock(&mpriv->mtx);
-	mdw_mem_debug("---list--\n");
+	pr_debug("---list--\n");
 }
 
 static void mdw_mem_release(struct mdw_mem *m, bool put_mpriv)
@@ -424,7 +423,7 @@ static struct mdw_mem_invoke *mdw_mem_invoke_find(struct mdw_fpriv *mpriv,
 
 	list_for_each_entry(m_invoke, &mpriv->invokes, u_node) {
 		if (m_invoke->m == m) {
-			mdw_flw_debug("s(0x%llx) find invoke(0x%llx) to mem(0x%llx)\n",
+			pr_debug("s(0x%llx) find invoke(0x%llx) to mem(0x%llx)\n",
 				(uint64_t)mpriv, (uint64_t)m_invoke,
 				(uint64_t)m);
 			return m_invoke;
@@ -523,7 +522,7 @@ int mdw_mem_map(struct mdw_fpriv *mpriv, struct mdw_mem *m)
 
 	/* handle invoke */
 	m_invoke = mdw_mem_invoke_find(mpriv, m);
-	mdw_flw_debug("0x%llx\n", (uint64_t)m_invoke);
+	pr_debug("0x%llx\n", (uint64_t)m_invoke);
 	if (m_invoke) {
 		m_invoke->get(m_invoke);
 	} else {
@@ -739,7 +738,7 @@ int mdw_mem_ioctl(struct mdw_fpriv *mpriv, void *data)
 	union mdw_mem_args *args = (union mdw_mem_args *)data;
 	int ret = 0;
 
-	mdw_flw_debug("s(0x%llx) op::%d\n", (uint64_t)mpriv, args->in.op);
+	pr_debug("s(0x%llx) op::%d\n", (uint64_t)mpriv, args->in.op);
 	switch (args->in.op) {
 	case MDW_MEM_IOCTL_ALLOC:
 		ret = mdw_mem_ioctl_alloc(mpriv, args);
