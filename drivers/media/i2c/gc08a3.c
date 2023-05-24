@@ -1680,6 +1680,7 @@ static int gc08a3_set_ctrl(struct v4l2_ctrl *ctrl)
 
 	switch (ctrl->id) {
 	case V4L2_CID_EXPOSURE:
+		//dev_info(gc08a3->dev, "V4L2_CID_EXPOSURE:0x%x\n", ctrl->val);
 		ret = gc08a3_write_reg(gc08a3, GC08A3_EXP_REG,
 		                       GC08A3_REG_VALUE_16BIT, ctrl->val);
 		if (ret < 0)
@@ -1688,6 +1689,7 @@ static int gc08a3_set_ctrl(struct v4l2_ctrl *ctrl)
 		break;
 
 	case V4L2_CID_ANALOGUE_GAIN:
+		//dev_info(gc08a3->dev, "V4L2_CID_ANALOGUE_GAIN:0x%x\n", ctrl->val);
 		ret = gc08a3_write_reg(gc08a3, GC08A3_AGAIN_REG,
 		                       GC08A3_REG_VALUE_16BIT, ctrl->val);
 		if (ret < 0)
@@ -1933,6 +1935,15 @@ static int gc08a3_try_ctrl(struct v4l2_ctrl *ctrl)
 	int ret = 0;
 
 	switch (ctrl->id) {
+	case V4L2_CID_EXPOSURE:
+	case V4L2_CID_ANALOGUE_GAIN:
+	case V4L2_CID_DIGITAL_GAIN:
+	case V4L2_CID_VBLANK:
+	case V4L2_CID_HFLIP:
+	case V4L2_CID_VFLIP:
+	case V4L2_CID_TEST_PATTERN:
+		return 0;
+
 	default:
 		ret = try_ext_ctrl(ctrl);
 		break;
