@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a13d9d9_cd66ce1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-05-24T12:57:18Z",
+      "side": 1,
+      "message": "Sergey, thanks for the patch!\n\nI think it would be simpler to have a dedicated lock for this.\n\nWe will be more shielded if we change the locking on the driver on the future, plus i am not sure that we cannot have a condition with a suspend that can lead to a race condition.\n\ntldr: I do not know where it is wrong :) but other lock is of course right :P",
+      "revId": "4343b5d1fdfc21cddd3945a30ac2877301461a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
