@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c3e4b5_1e135ead",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2023-05-24T16:45:46Z",
+      "side": 1,
+      "message": "Tvrtko, ping me when you post upstream replacement for i915 mem info, and I\u0027ll revert and replace this patch.  But for now, since we don\u0027t have to care about devices with VRAM this should be sufficient for our needs.",
+      "revId": "f9a1fde75a722c3927b8a039482477e5ec362baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
