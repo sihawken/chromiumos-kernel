@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caae4760_fd52a095",
+        "filename": "kernel/time/hrtimer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2023-05-25T03:18:10Z",
+      "side": 1,
+      "message": "For an RFC this is fine, but for upstream, this should have some check of some sort to make sure that this isn\u0027t a bug. We do not want hrtimer interrupts happening when hrtimers is off. I guess you had to do this for a transition period?",
+      "revId": "1b2f990db928c2533a3b7eb8361635da03701273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d282382_d5ff8a28",
+        "filename": "kernel/time/hrtimer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2175,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2023-05-25T03:18:10Z",
+      "side": 1,
+      "message": "Do we really want `trace_printk()` in the finch project? It will still trigger that warning in the dmesg.",
+      "revId": "1b2f990db928c2533a3b7eb8361635da03701273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
