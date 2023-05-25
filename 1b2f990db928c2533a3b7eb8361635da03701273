@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8ad7349_422fae16",
+        "filename": "kernel/time/hrtimer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2023-05-25T15:56:21Z",
+      "side": 1,
+      "message": "Yes that\u0027s right, good point. I will add a patch to make a note about it here before running the experiment.",
+      "parentUuid": "caae4760_fd52a095",
+      "revId": "1b2f990db928c2533a3b7eb8361635da03701273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d282382_d5ff8a28",
         "filename": "kernel/time/hrtimer.c",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-25T03:18:10Z",
       "side": 1,
       "message": "Do we really want `trace_printk()` in the finch project? It will still trigger that warning in the dmesg.",
+      "revId": "1b2f990db928c2533a3b7eb8361635da03701273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7bbdf88_62a04452",
+        "filename": "kernel/time/hrtimer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2175,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2023-05-25T15:56:21Z",
+      "side": 1,
+      "message": "Thanks for the catch, I will remove the trace_printk.",
+      "parentUuid": "2d282382_d5ff8a28",
       "revId": "1b2f990db928c2533a3b7eb8361635da03701273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
