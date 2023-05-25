@@ -37,9 +37,6 @@ struct apusys_chip_data {
 struct logger_init_info {
 	u32 iova;
 	u32 iova_h;
-	u32 aov_iova;
-	u32 aov_iova_h;
-	u32 aov_buf_sz;
 } __packed;
 
 struct reviser_init_info {

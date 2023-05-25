@@ -20,13 +20,12 @@ static int apumem_probe(struct platform_device *pdev)
 	uint64_t mask = 0;
 	struct device *dev = &pdev->dev;
 
-	pr_info("%s start, dev:%s\n", __func__, dev_name(&pdev->dev));
+	dev_info(dev, "%s: apumem probe\n", __func__);
 
 	of_property_read_u64(pdev->dev.of_node, "mask", &mask);
 	of_property_read_u32(pdev->dev.of_node, "type", &type);
 
-
-	pr_info("%s mask 0x%llx type %u\n", __func__, mask, type);
+	pr_debug("%s mask 0x%llx type %u\n", __func__, mask, type);
 
 	ret = dma_set_mask_and_coherent(dev, mask);
 	if (ret) {
@@ -34,7 +33,7 @@ static int apumem_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	pr_info("%s dma_set_mask_and_coherent 0x%llx type %u\n", __func__, mask, type);
+	pr_debug("%s dma_set_mask_and_coherent 0x%llx type %u\n", __func__, mask, type);
 
 	ret = dma_set_mask(dev, mask);
 	if (ret) {
@@ -42,7 +41,7 @@ static int apumem_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	pr_info("%s dma_set_mask 0x%llx type %u\n", __func__, mask, type);
+	pr_debug("%s dma_set_mask 0x%llx type %u\n", __func__, mask, type);
 
 	if (!pdev->dev.dma_parms) {
 		pdev->dev.dma_parms =
@@ -56,9 +55,6 @@ static int apumem_probe(struct platform_device *pdev)
 
 	mdw_mem_rsc_register(&pdev->dev, type);
 
-	pr_info("%s +\n", __func__);
-
-
 	return ret;
 }
 
@@ -69,7 +65,6 @@ static int apumem_remove(struct platform_device *pdev)
 	of_property_read_u32(pdev->dev.of_node, "type", &type);
 	mdw_mem_rsc_unregister(type);
 
-	pr_info("%s +\n", __func__);
 	return 0;
 }
 
@@ -101,8 +96,6 @@ int apumem_init(void)
 		goto out;
 	}
 
-	pr_info("%s:%d\n", __func__, __LINE__);
-
 	goto out;
 
 out:
@@ -111,7 +104,6 @@ out:
 
 void apumem_exit(void)
 {
-	pr_info("%s:%d\n", __func__, __LINE__);
 	platform_driver_unregister(&apumem_driver);
 	mdw_mem_rsc_deinit();
 }

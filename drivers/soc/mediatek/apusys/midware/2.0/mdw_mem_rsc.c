@@ -22,10 +22,7 @@ int mdw_mem_rsc_init(void)
 	memset(&rsc_mem_mgr, 0, sizeof(rsc_mem_mgr));
 	mutex_init(&rsc_mem_mgr.mtx);
 
-	pr_info("%s +\n", __func__);
-
 	return 0;
-
 }
 void mdw_mem_rsc_deinit(void)
 {
@@ -75,7 +72,7 @@ int mdw_mem_rsc_register(struct device *dev, int type)
 	}
 	mutex_unlock(&rsc_mem_mgr.mtx);
 
-	pr_info("Register type[%d] Done\n", type);
+	pr_debug("Register type[%d] Done\n", type);
 
 	return ret;
 }
