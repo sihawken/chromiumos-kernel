@@ -90,6 +90,8 @@ static int apu_power_init_opp_table(struct device *dev)
 	uint64_t freq = 0;
 	char buf[128] = {0};
 
+	pr_debug("start %s\n", __func__);
+
 	of_for_each_phandle(&it, ret, dev->of_node, "operating-points-v2",
 			    NULL, 0) {
 		np = of_node_get(it.node);
@@ -153,7 +155,7 @@ static int apu_power_init_opp_table(struct device *dev)
 		if (ret < 0)
 			dev_dbg(dev, "%s: snprintf fail\n", __func__);
 	}
-	pr_info("%s\n", buf);
+	pr_debug("%s\n", buf);
 
 	for (i = 0; i < opp_tbl->tbl_size; i++) {
 		buf[0] = 0;
@@ -169,7 +171,7 @@ static int apu_power_init_opp_table(struct device *dev)
 				dev_dbg(dev, "%s: snprintf fail\n", __func__);
 		}
 
-		pr_info("%s\n", buf);
+		pr_debug("%s\n", buf);
 	}
 
 	return 0;

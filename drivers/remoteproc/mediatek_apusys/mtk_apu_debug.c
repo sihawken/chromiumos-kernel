@@ -10,10 +10,6 @@ int apu_debug_init(struct mtk_apu *apu)
 {
 	int ret = 0;
 
-	/* do nothing if not probed */
-	if (apu_hw_logger_ipi_init(apu))
-		return -EPROBE_DEFER;
-
 	ret = apu_ipi_register(apu, APU_IPI_LOG_LEVEL,
 			       apu_hw_log_level_ipi_handler, NULL);
 	if (ret)

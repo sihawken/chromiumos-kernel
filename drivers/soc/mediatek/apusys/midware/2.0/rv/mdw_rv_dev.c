@@ -420,7 +420,6 @@ static void mdw_rv_dev_init_func(struct work_struct *wk)
 
 	memcpy(mdev->dev_mask, mrdev->dev_mask, sizeof(mrdev->dev_mask));
 	mdev->inited = true;
-	pr_info("%s: late init done\n", __func__);
 }
 
 int mdw_rv_dev_init(struct mdw_device *mdev)
@@ -453,7 +452,6 @@ int mdw_rv_dev_init(struct mdw_device *mdev)
 	dma_set_coherent_mask(dev, DMA_BIT_MASK(32));
 	mrdev->stat = dma_alloc_coherent(dev, sizeof(struct mdw_stat),
 			&mrdev->stat_iova, GFP_KERNEL);
-	dev_info(mdev->dev, "%llx\n", mrdev->stat_iova);
 
 	if (!mrdev->stat) {
 		ret = -ENOMEM;

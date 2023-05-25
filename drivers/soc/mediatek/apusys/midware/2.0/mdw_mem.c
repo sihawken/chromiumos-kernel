@@ -771,7 +771,6 @@ int mdw_mem_init(struct mdw_device *mdev)
 	mutex_init(&mdev->m_mtx);
 	mutex_init(&mdev->mctl_mtx);
 	INIT_LIST_HEAD(&mdev->m_list);
-	dev_info(mdev->dev, "set mem done\n");
 
 	return ret;
 }

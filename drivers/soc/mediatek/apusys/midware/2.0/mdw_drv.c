@@ -15,8 +15,6 @@
 #include "mdw_mem_pool.h"
 #include "mdw_mem_drv.h"
 
-#define APUSYS_DEV_NAME "apusys"
-
 MODULE_IMPORT_NS(DMA_BUF);
 
 static struct mdw_device *mdw_dev;
@@ -225,7 +223,7 @@ static int mdw_rpmsg_probe(struct rpmsg_device *rpdev)
 	struct mdw_device *mdev = NULL;
 	int ret = 0;
 
-	pr_info("%s +\n", __func__);
+	dev_info(dev, "%s: apu middleware rpmsg probe\n", __func__);
 
 	mdev = kzalloc(sizeof(*mdev), GFP_KERNEL);
 	if (!mdev)
@@ -253,8 +251,6 @@ static int mdw_rpmsg_probe(struct rpmsg_device *rpdev)
 	ret = mdw_dev_init(mdev);
 	if (ret)
 		goto deinit_dbg;
-
-	pr_info("%s -\n", __func__);
 
 	goto out;
 
@@ -301,21 +297,18 @@ static int __init mdw_init(void)
 {
 	int ret = 0;
 
-	pr_info("%s register mdw_mem...\n", __func__);
 	ret = apumem_init();
 	if (ret) {
 		pr_info("failed to register apu mdw mem driver\n");
 		goto out;
 	}
 
-	pr_info("%s register misc...\n", __func__);
 	ret = misc_register(&mdw_misc_dev);
 	if (ret) {
 		pr_info("failed to register apu mdw misc driver\n");
 		goto out;
 	}
 
-	pr_info("%s register rpmsg...\n", __func__);
 	ret = register_rpmsg_driver(&mdw_rpmsg_driver);
 	if (ret) {
 		pr_info("failed to register apu mdw rpmsg driver\n");

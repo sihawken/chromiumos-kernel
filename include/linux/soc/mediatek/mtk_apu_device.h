@@ -1,13 +1,12 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 #ifndef __APUSYS_DEVICE_H__
 #define __APUSYS_DEVICE_H__
 
 #include <linux/dma-buf.h>
-
 
 /* device type */
 enum {
@@ -66,54 +65,54 @@ enum {
 
 /* handle definition for send_cmd */
 struct apusys_power_hnd {
-	uint32_t opp;
+	u32 opp;
 	int boost_val;
 
-	uint32_t timeout;
+	u32 timeout;
 };
 
 struct apusys_cmdbuf {
 	void *kva;
-	uint32_t size;
+	u32 size;
 };
 
 struct apusys_cmd_valid_handle {
 	void *session;
 	void *cmd;
-	uint32_t num_cmdbufs;
+	u32 num_cmdbufs;
 	struct apusys_cmdbuf *cmdbufs;
 };
 
 struct apusys_cmd_handle {
 	struct apusys_cmdbuf *cmdbufs;
-	uint32_t num_cmdbufs;
+	u32 num_cmdbufs;
 
-	uint64_t kid;
-	uint32_t subcmd_idx;
-	uint32_t boost;
-	uint32_t ip_time;
+	u64 kid;
+	u32 subcmd_idx;
+	u32 boost;
+	u32 ip_time;
 
-	uint32_t multicore_total;
+	u32 multicore_total;
 	int cluster_size;
 
 	int (*context_callback)(int a, int b, uint8_t c);
-	uint32_t vlm_ctx;
+	u32 vlm_ctx;
 };
 
 struct apusys_usercmd_hnd {
-	uint64_t kva;
-	uint32_t iova;
-	uint32_t size;
+	u64 kva;
+	u32 iova;
+	u32 size;
 };
 
 /* device definition */
 #define APUSYS_DEVICE_META_SIZE (32)
 
 struct apusys_device {
-	uint32_t dev_type;
+	u32 dev_type;
 	int idx;
 	int preempt_type;
-	uint8_t preempt_level;
+	u8 preempt_level;
 	char meta_data[APUSYS_DEVICE_META_SIZE];
 
 	void *private; // for hw driver to record private structure
@@ -162,7 +161,8 @@ int apusys_register_device(struct apusys_device *dev);
 int apusys_unregister_device(struct apusys_device *dev);
 
 /* only used in cmd validation */
-int apusys_mem_validate_by_cmd(void *session, void *cmd, uint64_t iova, uint32_t size);
+int apusys_mem_validate_by_cmd(void *session, void *cmd, uint64_t iova,
+			       uint32_t size);
 /* query kva from session */
 void *apusys_mem_query_kva_by_sess(void *session, uint64_t iova);
 int apusys_mem_get_by_iova(void *session, uint64_t iova);
