@@ -33,6 +33,24 @@
       "message": "Hi hikalium@, would you mind taking a look? Thanks!",
       "revId": "a3ad4e43a7ff0d469ca5751e62470b4392f9f75d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d62ae7e0_1856f54f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2023-05-25T07:17:24Z",
+      "side": 1,
+      "message": "sorry for the late reply. LGTM, CQ+2ed!",
+      "parentUuid": "4a651261_fec09c7e",
+      "revId": "a3ad4e43a7ff0d469ca5751e62470b4392f9f75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
