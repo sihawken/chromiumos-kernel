@@ -149,8 +149,6 @@ static int fops_vcodec_open(struct file *file)
 	if (!ctx)
 		return -ENOMEM;
 
-	ctx->is_svp_mode = false;
-
 	mutex_lock(&dev->dev_mutex);
 	ctx->id = dev->id_counter++;
 	v4l2_fh_init(&ctx->fh, video_devdata(file));
@@ -215,19 +213,13 @@ static int fops_vcodec_open(struct file *file)
 		mtk_v4l2_debug(0, "decoder capability %x", dev->dec_capability);
 	}
 
-	if (ctx->is_svp_mode) {
-		ret = mtk_vdec_fw_optee_open(dev->optee_private);
-		if (ret)
-			goto err_load_fw;
-	}
-
 	ctx->dev->vdec_pdata->init_vdec_params(ctx);
 
 	list_add(&ctx->list, &dev->ctx_list);
 
 	mutex_unlock(&dev->dev_mutex);
-	mtk_v4l2_err("%s decoder [%d] is_svp_mode:%d", dev_name(&dev->plat_dev->dev),
-			ctx->id, ctx->is_svp_mode);
+	mtk_v4l2_debug(0, "%s decoder [%d]", dev_name(&dev->plat_dev->dev),
+				ctx->id);
 	return ret;
 
 	/* Deinit when failure occurred */
