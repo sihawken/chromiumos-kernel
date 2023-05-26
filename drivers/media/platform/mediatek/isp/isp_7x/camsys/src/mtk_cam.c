@@ -4207,6 +4207,7 @@ static void isp_tx_frame_worker(struct work_struct *work)
 	struct mtk_cam_resource *res_user;
 	struct mtk_cam_req_raw_pipe_data *s_raw_pipe_data;
 	int i;
+	char *ptr1, *ptr2;
 
 	req_stream_data = mtk_cam_req_work_get_s_data(req_work);
 	if (!req_stream_data) {
@@ -4283,8 +4284,9 @@ static void isp_tx_frame_worker(struct work_struct *work)
 
 	/* Prepare MTKCAM_IPI_RAW_META_STATS_1 params */
 	meta1_buf = mtk_cam_s_data_get_vbuf(req_stream_data, MTK_RAW_META_OUT_1);
-	if (req_stream_data->flags & MTK_CAM_REQ_S_DATA_FLAG_META1_INDEPENDENT &&
-	    meta1_buf) {
+	if(0) {
+	//if (req_stream_data->flags & MTK_CAM_REQ_S_DATA_FLAG_META1_INDEPENDENT &&
+	    //meta1_buf) {
 		/* replace the video buffer with ccd buffer*/
 		frame_param = &req_stream_data->frame_params;
 		meta_1_out =
@@ -4297,6 +4299,18 @@ static void isp_tx_frame_worker(struct work_struct *work)
 					    buf_entry->meta_buffer.va,
 					    NULL);
 	}
+
+	ptr1 = (char *)vb2_plane_vaddr(&meta1_buf->vbb.vb2_buf, 0);
+	ptr2 = (char *)req_stream_data->working_buf->meta_buffer.va;
+
+	dev_err(ctx->cam->dev, "vaddr: 0x%p   meta va: 0x%p\n", ptr1, req_stream_data->working_buf->meta_buffer.va);
+
+	dev_err(cam->dev, "%s %x %x %x %x %x %x %x %x\n",
+		__func__, ptr1[0], ptr1[1], ptr1[2], ptr1[3], ptr1[4], ptr1[5], ptr1[6], ptr1[7]);
+
+	dev_err(cam->dev, "%s %x %x %x %x %x %x %x %x\n",
+		__func__, ptr2[0], ptr2[1], ptr2[2], ptr2[3], ptr2[4], ptr2[5], ptr2[6], ptr2[7]);
+
 	/* Prepare rp message */
 	frame_info->cur_msgbuf_offset =
 		buf_entry->msg_buffer.va -
@@ -5501,9 +5515,11 @@ struct mtk_cam_ctx *mtk_cam_start_ctx(struct mtk_cam_device *cam,
 
 		switch (entity->function) {
 		case MEDIA_ENT_F_IO_V4L:
+			dev_info(cam->dev, "MEDIA_ENT_F_IO_V4L!!!\n");
 			ctx->enabled_node_cnt++;
 			break;
 		case MEDIA_ENT_F_PROC_VIDEO_PIXEL_FORMATTER: /* pipeline */
+			dev_info(cam->dev, "MEDIA_ENT_F_PROC_VIDEO_PIXEL_FORMATTER!!!\n");
 			if (i >= MAX_PIPES_PER_STREAM)
 				goto fail_stop_pipeline;
 
@@ -5511,25 +5527,31 @@ struct mtk_cam_ctx *mtk_cam_start_ctx(struct mtk_cam_device *cam,
 			i++;
 			break;
 		case MEDIA_ENT_F_VID_IF_BRIDGE: /* seninf */
+			dev_info(cam->dev, "MEDIA_ENT_F_VID_IF_BRIDGE!!!\n");
 			target_sd = &ctx->seninf;
 			break;
 		case MEDIA_ENT_F_CAM_SENSOR:
+			dev_info(cam->dev, "MEDIA_ENT_F_CAM_SENSOR!!!\n");
 			target_sd = &ctx->sensor;
 			break;
 		default:
 			break;
 		}
 
-		if (!target_sd)
+		if (!target_sd) {
+			dev_info(cam->dev, "continue!!!\n");
 			continue;
+		}
 
 		if (*target_sd) {
 			dev_info(cam->dev, "duplicated subdevs!!!\n");
 			goto fail_stop_pipeline;
 		}
 
-		if (is_media_entity_v4l2_subdev(entity))
+		if (is_media_entity_v4l2_subdev(entity)) {
+			dev_info(cam->dev, "is_media_entity_v4l2_subdev()!!!\n");
 			*target_sd = media_entity_to_v4l2_subdev(entity);
+		}
 	}
 
 	return ctx;
@@ -6814,13 +6836,18 @@ static int mtk_cam_v4l2_subdev_link_validate(struct v4l2_subdev *sd,
 		pass = false;
 	}
 
-	if (pass)
-		return 0;
+	dev_info(sd->entity.graph_obj.mdev->dev,
+		"%s: media bus code (source 0x%8.8x, sink 0x%8.8x)\n",
+		__func__,
+		source_fmt->format.code, sink_fmt->format.code);
 
 	dev_dbg(sd->entity.graph_obj.mdev->dev,
 		"%s: link was \"%s\":%u -> \"%s\":%u\n", __func__,
 		link->source->entity->name, link->source->index,
 		link->sink->entity->name, link->sink->index);
+
+	if (pass)
+		return 0;
 
 	return -EPIPE;
 }

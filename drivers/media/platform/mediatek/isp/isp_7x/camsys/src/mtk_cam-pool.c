@@ -24,6 +24,7 @@ int mtk_cam_working_buf_pool_init(struct mtk_cam_ctx *ctx, struct device *dev)
 	struct mtk_cam_device *cam = ctx->cam;
 	const int working_buf_size = round_up(CQ_BUF_SIZE, PAGE_SIZE);
 	const int msg_buf_size = round_up(IPI_FRAME_BUF_SIZE, PAGE_SIZE);
+	char *ptr1;
 
 	INIT_LIST_HEAD(&ctx->buf_pool.cam_freelist.list);
 	spin_lock_init(&ctx->buf_pool.cam_freelist.lock);
@@ -143,7 +144,14 @@ int mtk_cam_working_buf_pool_init(struct mtk_cam_ctx *ctx, struct device *dev)
 		}
 		buf->meta_buffer.iova = addr;
 
-		dev_dbg(dev,
+		ptr1 = (char *)ptr;
+
+		ptr1[0] = ptr1[3] = 6;
+		ptr1[1] = ptr1[4] = 1;
+		ptr1[2] = ptr1[5] = 3;
+		ptr1[6] = ptr1[7] = 3;
+
+		dev_err(dev,
 			"%s:meta_buf[%d]:va(%pK),iova(%llx),scp_addr(%llx),size(%d)\n",
 			__func__, i, buf->meta_buffer.va, buf->meta_buffer.iova,
 			buf->meta_buffer.scp_addr, buf->meta_buffer.size);

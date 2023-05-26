@@ -569,6 +569,7 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 	struct mtkcam_ipi_meta_input *meta_in;
 	struct mtkcam_ipi_meta_output *meta_out;
 	struct mtk_camsv_frame_params *sv_frame_params;
+	char *ptr;
 
 	dma_port = node->desc.dma_port;
 	pipe_id = node->uid.pipe_id;
@@ -603,6 +604,16 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 		meta_out->uid.id = dma_port;
 		vaddr = vb2_plane_vaddr(vb, 0);
 		mtk_cam_set_meta_stats_info(dma_port, vaddr, pde_cfg);
+		ptr = (char *)vaddr;
+		if(dma_port == MTKCAM_IPI_RAW_META_STATS_1) {
+			dev_err(dev, "vaddr: 0x%p  \n", vaddr);
+			dev_err(dev, "%s %x %x %x %x %x %x %x %x\n",
+				__func__, ptr[0], ptr[1], ptr[2], ptr[3], ptr[4], ptr[5], ptr[6], ptr[7]);
+			ptr[0] = ptr[3] = 6;
+			ptr[1] = ptr[4] = 1;
+			ptr[2] = ptr[5] = 3;
+			ptr[6] = ptr[7] = 2;
+		}
 		break;
 	case MTKCAM_IPI_CAMSV_MAIN_OUT:
 		if (node->desc.id == MTK_RAW_MAIN_STREAM_SV_1_OUT) {

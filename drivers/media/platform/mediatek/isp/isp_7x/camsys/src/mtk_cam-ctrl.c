@@ -3328,6 +3328,7 @@ void mtk_cam_meta1_done_work(struct work_struct *work)
 	struct vb2_buffer *vb;
 	void *vaddr;
 	bool unreliable = false;
+	char *ptr1, *ptr2;
 
 	s_data = mtk_cam_req_work_get_s_data(meta1_done_work);
 	ctx = mtk_cam_s_data_get_ctx(s_data);
@@ -3396,8 +3397,19 @@ void mtk_cam_meta1_done_work(struct work_struct *work)
 		return;
 	}
 
-	memcpy(s_data->working_buf->meta_buffer.va, vaddr,
-		s_data->working_buf->meta_buffer.size);
+	ptr1 = (char *)vaddr;
+	ptr2 = (char *)s_data->working_buf->meta_buffer.va;
+
+	dev_err(ctx->cam->dev, "vaddr: 0x%p   meta va: 0x%p\n", vaddr, s_data->working_buf->meta_buffer.va);
+
+	dev_err(ctx->cam->dev, "%s %x %x %x %x %x %x %x %x\n",
+		__func__, ptr1[0], ptr1[1], ptr1[2], ptr1[3], ptr1[4], ptr1[5], ptr1[6], ptr1[7]);
+
+	dev_err(ctx->cam->dev, "%s %x %x %x %x %x %x %x %x\n",
+		__func__, ptr2[0], ptr2[1], ptr2[2], ptr2[3], ptr2[4], ptr2[5], ptr2[6], ptr2[7]);
+
+	//memcpy(s_data->working_buf->meta_buffer.va, vaddr,
+		//s_data->working_buf->meta_buffer.size);
 
 	/* Update the timestamp for the buffer*/
 	mtk_cam_s_data_update_timestamp(buf, s_data_ctx);

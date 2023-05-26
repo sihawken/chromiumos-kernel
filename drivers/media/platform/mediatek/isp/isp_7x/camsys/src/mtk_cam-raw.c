@@ -5601,6 +5601,7 @@ static int mtk_raw_pipeline_register(unsigned int id, struct device *dev,
 	v4l2_set_subdevdata(sd, pipe);
 	mtk_raw_pipeline_ctrl_setup(pipe);
 	dev_info(dev, "%s: %s\n", __func__, sd->name);
+	dev_info(dev, "%s: %s MEDIA_ENT_F_PROC_VIDEO_PIXEL_FORMATTER+++++\n", __func__, sd->entity.name);
 
 	ret = v4l2_device_register_subdev(v4l2_dev, sd);
 	if (ret < 0) {
@@ -5616,6 +5617,8 @@ static int mtk_raw_pipeline_register(unsigned int id, struct device *dev,
 	}
 
 	media_entity_pads_init(&sd->entity, ARRAY_SIZE(pipe->pads), pipe->pads);
+
+	dev_info(dev, "%s: size: %lu\n", __func__, ARRAY_SIZE(pipe->vdev_nodes));
 
 	/* setup video node */
 	for (i = 0; i < ARRAY_SIZE(pipe->vdev_nodes); i++) {
@@ -5648,6 +5651,8 @@ static int mtk_raw_pipeline_register(unsigned int id, struct device *dev,
 						    video->desc.id,
 						    &video->vdev.entity, 0,
 						    video->desc.link_flags);
+
+		dev_info(dev, "%s: name: %s/%s\n", __func__, video->vdev.entity.name, sd->entity.name);
 
 		if (ret)
 			goto fail_unregister_video;
