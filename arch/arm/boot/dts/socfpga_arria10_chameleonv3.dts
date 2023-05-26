@@ -58,6 +58,20 @@
 			      <0xc0060f70 0x10>;
 			interrupts = <0 26 IRQ_TYPE_LEVEL_HIGH>;
 		};
+
+		dp@c0062000 {
+			compatible = "google,chv3-dp";
+			reg = <0xc0062000 0x800>,
+			      <0xc0060f80 0x10>;
+			interrupts = <0 27 IRQ_TYPE_LEVEL_HIGH>;
+		};
+
+		dp@c0064000 {
+			compatible = "google,chv3-dp";
+			reg = <0xc0064000 0x800>,
+			      <0xc0060fe0 0x10>;
+			interrupts = <0 33 IRQ_TYPE_LEVEL_HIGH>;
+		};
 	};
 };
 
