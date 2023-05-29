@@ -95,7 +95,7 @@ static void apu_temperature_remote_sync(struct apusys *apusys)
 	int temp = 0;
 	int ret;
 
-	if(!apusys->tz_name) {
+	if (!apusys->tz_name) {
 		dev_info(apusys->dev, "%s: no apu thermal zone name\n",
 			 __func__);
 		goto out;
@@ -125,12 +125,14 @@ out:
 static void apu_update_temperature_work(struct work_struct *work)
 {
 	struct apusys *apusys = container_of(work, struct apusys, thermal_work);
+
 	apu_temperature_remote_sync(apusys);
 }
 
 static void apu_thermal_timer_func(struct timer_list *t)
 {
 	struct apusys *apusys = container_of(t, struct apusys, thermal_timer);
+
 	schedule_work(&apusys->thermal_work);
 	mod_timer(t, jiffies + msecs_to_jiffies(TEMP_UPDATE_TIME));
 }
@@ -143,7 +145,7 @@ static void apu_thermal_timer_init(struct device *dev)
 	if (of_property_read_string(node, "apusys,thermal-zones",
 				    &apusys->tz_name)) {
 		dev_info(dev, "%s: apu thermal-zones name no found\n",
-			__func__);
+			 __func__);
 		return;
 	}
 
@@ -215,7 +217,7 @@ err_regulator:
 		tmp = regulator_disable(apusys->vsram_supply);
 		if (tmp)
 			dev_err(apusys->dev, "disable vsram_supply fail: %d\n",
-			tmp);
+				tmp);
 	}
 
 	return ret;
@@ -228,9 +230,8 @@ static int apu_top_power_off(struct generic_pm_domain *genpd)
 	int ret, tmp;
 	struct arm_smccc_res res;
 
-	if (APU_PD_CAPS(pd, APU_PD_THERMAL_TIMER)) {
+	if (APU_PD_CAPS(pd, APU_PD_THERMAL_TIMER))
 		del_timer_sync(&apusys->thermal_timer);
-	}
 
 	arm_smccc_smc(MTK_SIP_APUSYS_CONTROL,
 		      MTK_APUSYS_KERNEL_OP_APUSYS_PWR_TOP_OFF,
@@ -327,7 +328,7 @@ static void apu_remove_one_domain(struct apu_domain *pd)
 	int ret;
 
 	/*
-	 * We're in the error cleanup already, so we only complain,
+	 * We're already in the error cleanup, so we only complain,
 	 * but won't emit another error on top of the original one.
 	 */
 	ret = pm_genpd_remove(&pd->genpd);
@@ -378,9 +379,8 @@ static int apu_pm_probe(struct platform_device *pdev)
 	apusys = devm_kzalloc(dev,
 			      struct_size(apusys, domains, data->num_domains),
 			      GFP_KERNEL);
-	if (!apusys) {
+	if (!apusys)
 		return -ENOMEM;
-	}
 
 	platform_set_drvdata(pdev, apusys);
 	apusys->dev = dev;
@@ -407,8 +407,8 @@ static int apu_pm_probe(struct platform_device *pdev)
 	}
 
 	/* apusys mbox */
-	apusys->mbox = syscon_regmap_lookup_by_phandle_optional(
-						np, "mediatek,apu-mbox");
+	apusys->mbox = syscon_regmap_lookup_by_phandle_optional(np,
+								"mediatek,apu-mbox");
 	if (IS_ERR(apusys->mbox))
 		dev_dbg(dev, "No optional phandle apu-mbox\n");
 
