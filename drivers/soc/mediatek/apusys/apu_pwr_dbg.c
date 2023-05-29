@@ -11,7 +11,7 @@
 #include <linux/string.h>
 #include <linux/uaccess.h>
 
-#include "apu-pwr.h"
+#include "apu_pwr.h"
 
 #define DEBUG_MAX_ARGS_NUM	5
 #define TURBO_BOOST_VAL		100
@@ -24,11 +24,13 @@ static const char * const pll_name[] = {
 	"PLL_VPU",
 	"PLL_MDLA"
 };
+
 static const char * const buck_name[] = {
 	"BUCK_VAPU",
 	"BUCK_VSRAM",
 	"BUCK_VCORE"
 };
+
 static const char * const cluster_name[] = {
 	"ACX0",
 	"RCX"
@@ -70,7 +72,7 @@ static void plat_dump_boost_mapping(struct seq_file *s,
 		return;
 	}
 
-	step = kzalloc(sizeof(int)*opp_tbl->tbl_size, GFP_KERNEL);
+	step = kzalloc(sizeof(int) * opp_tbl->tbl_size, GFP_KERNEL);
 	if (!step)
 		return;
 
@@ -95,8 +97,8 @@ static void plat_dump_boost_mapping(struct seq_file *s,
 		end = step[i];
 		if (begin <= end)
 			begin = end;
-		seq_printf(s, "opp%d : boost %d ~ %d (%d)\n",
-					i, begin, end, step[i]);
+		seq_printf(s, "opp%d : boost %d ~ %d (%d)\n", i, begin, end,
+			   step[i]);
 		begin = step[i] - 1;
 	}
 
@@ -215,7 +217,7 @@ static int apu_power_dbg_set_parameter(struct apu_power *apupwr,
 		break;
 	case APUPWR_DBG_DEV_SET_OPP:
 		ret = (argc == 3) ? 0 : -EINVAL;
-				if (ret)
+		if (ret)
 			goto err_param_num;
 
 		rpmsg_data.cmd = APUPWR_DEV_SET_OPP;
@@ -336,29 +338,29 @@ static ssize_t apu_power_dbg_write(struct file *flip,
 
 	/* parse a command */
 	token = strsep(&cursor, " ");
-	if (!strcmp(token, "device_ctl"))
+	if (!strcmp(token, "device_ctl")) {
 		param = APUPWR_DBG_DEV_CTL;
-	else if (!strcmp(token, "device_set_opp"))
+	} else if (!strcmp(token, "device_set_opp")) {
 		param = APUPWR_DBG_DEV_SET_OPP;
-	else if (!strcmp(token, "dvfs_debug"))
+	} else if (!strcmp(token, "dvfs_debug")) {
 		param = APUPWR_DBG_DVFS_DEBUG;
-	else if (!strcmp(token, "dump_opp_tbl"))
+	} else if (!strcmp(token, "dump_opp_tbl")) {
 		param = APUPWR_DBG_DUMP_OPP_TBL;
-	else if (!strcmp(token, "curr_status"))
+	} else if (!strcmp(token, "curr_status")) {
 		param = APUPWR_DBG_CURR_STATUS;
-	else if (!strcmp(token, "pwr_profiling"))
+	} else if (!strcmp(token, "pwr_profiling")) {
 		param = APUPWR_DBG_PROFILING;
-	else if (!strcmp(token, "dpidle_skip"))
+	} else if (!strcmp(token, "dpidle_skip")) {
 		param = APUPWR_DBG_DPIDLE_SKIP;
-	else {
+	} else {
 		ret = -EINVAL;
 		dev_err(apupwr->dev, "no power param[%s]!\n", token);
 		goto out;
 	}
 
 	/* parse arguments */
-	for (i = 0;
-	     i < DEBUG_MAX_ARGS_NUM && (token = strsep(&cursor, " ")); i++) {
+	for (i = 0; i < DEBUG_MAX_ARGS_NUM && (token = strsep(&cursor, " "));
+	     i++) {
 		ret = kstrtoint(token, 10, &args[i]);
 		if (ret) {
 			dev_err(apupwr->dev, "fail to parse args[%d]\n", i);
@@ -386,15 +388,14 @@ void apu_power_debugfs_init(struct device *dev)
 	struct apu_power *apupwr = dev_get_drvdata(dev);
 
 	apupwr->dbg_root = NULL;
-	apu_power_debugfs = debugfs_create_dir("apu_power",
-					       apupwr->dbg_root);
+	apu_power_debugfs = debugfs_create_dir("apu_power", apupwr->dbg_root);
 	if (IS_ERR_OR_NULL(apu_power_debugfs)) {
 		dev_err(apupwr->dev, "failed to create debug dir.\n");
 		apu_power_debugfs = NULL;
 	}
 
-	debugfs_create_file("power", (0644),
-			    apu_power_debugfs, apupwr, &aputop_dbg_fops);
+	debugfs_create_file("power", (0644), apu_power_debugfs, apupwr,
+			    &aputop_dbg_fops);
 }
 
 void apu_power_debugfs_exit(void)

@@ -13,9 +13,9 @@
 #include <linux/regulator/consumer.h>
 #include <linux/soc/mediatek/mtk_apu_secure.h>
 
-#include "apu-pwr.h"
+#include "apu_pwr.h"
 
-#define USER_MAX_OPP_VAL	0    /* fastest speed user can specify */
+#define USER_MAX_OPP_VAL	0	/* fastest speed user can specify */
 #define VAPU_DEF_VOLT		(opp_tbl->opp[0].vapu)
 #define VSRAM_CON_SAFE_VOLT	750000
 #define VSRAM_CON_SAFE_VOLT_H	800000
@@ -23,10 +23,10 @@
 			 VSRAM_CON_SAFE_VOLT_H : VSRAM_CON_SAFE_VOLT)
 
 struct plat_cfg_data {
-	uint8_t aging_flag: 4,
+	u8 aging_flag: 4,
 		hw_id: 4;
-	uint8_t fix_volt;
-	uint16_t freq[4];
+	u8 fix_volt;
+	u16 freq[4];
 };
 
 /* reg_name need to 1-1 mapping DTS's name */
@@ -36,6 +36,7 @@ static const char * const reg_name[APUPW_MAX_REGS] = {
 	"apu_are0", "apu_are1", "apu_are2",
 	"apu_acx0", "apu_acx0_rpc_lite",
 };
+
 static struct platform_device *this_pdev;
 
 static int check_pwr_data(struct apu_power *apupwr)
@@ -87,7 +88,7 @@ static int apu_power_init_opp_table(struct device *dev)
 	int ret = 0;
 	int opp_num = 0, opp_idx = 0, pll_idx = 0;
 	int volt = 0;
-	uint64_t freq = 0;
+	u64 freq = 0;
 	char buf[128] = {0};
 
 	pr_debug("start %s\n", __func__);
@@ -121,7 +122,7 @@ static int apu_power_init_opp_table(struct device *dev)
 
 			of_property_read_u64(child_np, "opp-hz", &freq);
 			of_property_read_u32(child_np, "opp-microvolt",
-						&volt);
+					     &volt);
 
 			if (opp_tbl->opp[opp_idx].vapu == 0) {
 				opp_tbl->opp[opp_idx].vapu = volt;
@@ -133,7 +134,7 @@ static int apu_power_init_opp_table(struct device *dev)
 			}
 
 			do_div(freq, 1000); /* HZ to KHZ */
-			opp_tbl->opp[opp_idx].pll_freq[pll_idx] = \
+			opp_tbl->opp[opp_idx].pll_freq[pll_idx] =
 				(uint32_t)freq;
 			opp_idx++;
 		} while (child_np);
@@ -160,13 +161,13 @@ static int apu_power_init_opp_table(struct device *dev)
 	for (i = 0; i < opp_tbl->tbl_size; i++) {
 		buf[0] = 0;
 		ret = sprintf(buf + strlen(buf),
-			"| %d |   %d  |", i, opp_tbl->opp[i].vapu);
+			      "| %d |   %d  |", i, opp_tbl->opp[i].vapu);
 		if (ret < 0)
 			dev_dbg(dev, "%s: snprintf fail\n", __func__);
 
 		for (j = 0; j < PLL_NUM; j++) {
 			ret = sprintf(buf + strlen(buf),
-				"  %07d |", opp_tbl->opp[i].pll_freq[j]);
+				      "  %07d |", opp_tbl->opp[i].pll_freq[j]);
 			if (ret < 0)
 				dev_dbg(dev, "%s: snprintf fail\n", __func__);
 		}
@@ -207,8 +208,7 @@ static int apu_power_memmap_init(struct platform_device *pdev)
 			return -ENOMEM;
 		}
 
-		dev_dbg(dev, "%s: ioremap %s (0x%llx) to 0x%p\n",
-			__func__,
+		dev_dbg(dev, "%s: ioremap %s (0x%llx) to 0x%p\n", __func__,
 			reg_name[idx], res->start, apupwr->regs[idx]);
 	}
 	return 0;
@@ -251,7 +251,7 @@ static void apu_power_register_init(struct device *dev)
 	struct apu_power *apupwr = dev_get_drvdata(dev);
 	struct tiny_dvfs_opp_tbl *opp_tbl = apupwr->opp_tbl;
 	struct plat_cfg_data plat_cfg;
-	uint32_t reg_data, reg_offset;
+	u32 reg_data, reg_offset;
 	int i;
 
 	memset(&plat_cfg, 0, sizeof(plat_cfg));
@@ -269,11 +269,11 @@ static void apu_power_register_init(struct device *dev)
 	reg_data = (plat_cfg.aging_flag & 0xf) | ((plat_cfg.hw_id & 0xf) << 4);
 	writel(reg_data, apupwr->regs[apu_md32_mbox] + PLAT_CFG_SYNC_REG);
 
-	reg_data = (plat_cfg.freq[0] & 0xFFFF) | \
+	reg_data = (plat_cfg.freq[0] & 0xFFFF) |
 		   ((plat_cfg.freq[1] & 0xFFFF) << 16);
 	writel(reg_data, apupwr->regs[apu_md32_mbox] + OPP_SYNC_REG0);
 
-	reg_data = (plat_cfg.freq[2] & 0xFFFF) | \
+	reg_data = (plat_cfg.freq[2] & 0xFFFF) |
 		   ((plat_cfg.freq[3] & 0xFFFF) << 16);
 	writel(reg_data, apupwr->regs[apu_md32_mbox] + OPP_SYNC_REG1);
 
@@ -300,7 +300,7 @@ void apu_power_dump_rpc_status(struct apu_power *apupwr,
 			       enum t_acx_id id, struct rpc_status_dump *dump)
 {
 	struct device *dev = apupwr->dev;
-	uint32_t status1, status2, status3;
+	u32 status1, status2, status3;
 
 	if (id == ACX0) {
 		status1 = readl(apupwr->regs[apu_acx0_rpc_lite]
@@ -370,7 +370,6 @@ void apu_power_limit_opp(struct apu_power *apupwr,
 
 		writel(reg_data, apupwr->regs[apu_md32_mbox] + reg_offset);
 	}
-
 }
 
 static int apu_power_probe(struct platform_device *pdev)
@@ -394,7 +393,6 @@ static int apu_power_probe(struct platform_device *pdev)
 		 __func__, apupwr->plat_data->plat_name);
 
 	this_pdev = pdev;
-	mutex_init(&apupwr->apu_power_cb_mtx);
 
 	/* memmap */
 	ret = apu_power_memmap_init(pdev);
@@ -453,7 +451,7 @@ static int apu_power_remove(struct platform_device *pdev)
 }
 
 static const struct apupwr_plat_data mt8188_plat_data = {
-	.plat_name             = "mt8188_apupwr",
+	.plat_name = "mt8188_apupwr",
 };
 
 static const struct of_device_id apu_power_of_match[] = {
