@@ -10,7 +10,7 @@
 #include <linux/of_device.h>
 #include <linux/rpmsg.h>
 
-#include "apu-pwr.h"
+#include "apu_pwr.h"
 
 #define to_rpmsg_driver(__drv) container_of(__drv, struct rpmsg_driver, drv)
 #define tx_to_apu_power(__d) \
@@ -19,7 +19,7 @@
 struct apu_power_rpmsg {
 	struct rpmsg_endpoint *ept;
 	struct rpmsg_device *rpdev;
-	struct mutex lock;
+	struct mutex lock; /* lock when sending message to apu */
 	struct completion comp;
 	enum apupwr_rpmsg_cmd curr_rpmsg_cmd;
 	int initialized;
@@ -63,7 +63,7 @@ int apu_power_tx_send(struct apu_power *apupwr,
 	reinit_completion(&power_rpmsg->comp);
 
 	power_rpmsg->curr_rpmsg_cmd = rpmsg_data->cmd;
-	ret = rpmsg_send(power_rpmsg->ept, (void*)rpmsg_data,
+	ret = rpmsg_send(power_rpmsg->ept, (void *)rpmsg_data,
 			 sizeof(struct apupwr_rpmsg_data));
 
 	if (ret) {
@@ -74,9 +74,8 @@ int apu_power_tx_send(struct apu_power *apupwr,
 	}
 
 	if (timeout > 0) {
-		ret = wait_for_completion_interruptible_timeout(
-				&power_rpmsg->comp,
-				msecs_to_jiffies(timeout));
+		ret = wait_for_completion_interruptible_timeout
+			(&power_rpmsg->comp, msecs_to_jiffies(timeout));
 
 		if (ret <= 0) {
 			dev_err(&rpdev->dev,
@@ -92,7 +91,7 @@ out:
 }
 
 static int apu_power_tx_callback(struct rpmsg_device *rpdev, void *data,
-		int len, void *priv, u32 src)
+				 int len, void *priv, u32 src)
 {
 	struct device *dev = &rpdev->dev;
 	struct apu_power_rpmsg *power_rpmsg = dev_get_drvdata(&rpdev->dev);
@@ -129,11 +128,11 @@ static int apu_power_tx_callback(struct rpmsg_device *rpdev, void *data,
 		}
 
 		if (!apupwr->opp_tbl)
-			apupwr->opp_tbl = kzalloc(sizeof(*apupwr->opp_tbl) + \
+			apupwr->opp_tbl = kzalloc(sizeof(*apupwr->opp_tbl) +
 						  total_tbl_size, GFP_KERNEL);
 		else if (apupwr->opp_tbl->tbl_size < tbl_size) {
 			dev_info(dev, "%s: size mismatch, opp_tbl->tbl_size=%d, tbl_size=%d\n",
-				__func__, apupwr->opp_tbl->tbl_size, tbl_size);
+				 __func__, apupwr->opp_tbl->tbl_size, tbl_size);
 			tmp_opp_tbl = kzalloc(total_tbl_size, GFP_KERNEL);
 			memcpy(tmp_opp_tbl, apupwr->opp_tbl,
 			       sizeof(*apupwr->opp_tbl));
@@ -175,8 +174,8 @@ static int apu_power_tx_probe(struct rpmsg_device *rpdev)
 	struct rpmsg_driver *rpdrv = to_rpmsg_driver(rpdev->dev.driver);
 	struct apu_power *apupwr = tx_to_apu_power(rpdrv);
 
-	dev_info(dev, "%s: name=%s, src=%d\n", __func__,
-			rpdev->id.name, rpdev->src);
+	dev_info(dev, "%s: name=%s, src=%d\n", __func__, rpdev->id.name,
+		 rpdev->src);
 
 	power_rpmsg = devm_kzalloc(dev,
 				   sizeof(struct apu_power_rpmsg), GFP_KERNEL);
@@ -213,7 +212,6 @@ static void apu_power_tx_remove(struct rpmsg_device *rpdev)
 	rpmsg_destroy_ept(power_rpmsg->ept);
 	apupwr->tx_rpmsg_device = NULL;
 }
-
 
 static const struct of_device_id apupwr_tx_rpmsg_of_match[] = {
 	{ .compatible = "mediatek,apupwr-tx-rpmsg", },

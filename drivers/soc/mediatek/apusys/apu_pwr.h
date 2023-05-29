@@ -13,28 +13,16 @@
 #define SPARE_DBG_REG0		0x400	/* mbox4_dummy0 */
 #define SPARE_DBG_REG1		0x404	/* mbox4_dummy1 */
 #define SPARE_DBG_REG4		0x410	/* mbox4_dummy4 */
-#define SPARE_DBG_REG5		0x414	/* mbox4_dummy5 */
 #define SPARE_DBG_REG10		0x428	/* mbox4_dummy10 */
-#define SPARE_DBG_REG11		0x42C	/* mbox4_dummy11 */
-#define SPARE_DBG_REG12		0x430	/* mbox4_dummy12 */
-#define SPARE_DBG_REG13		0x434	/* mbox4_dummy13 */
 #define SPARE_DBG_REG14		0x438	/* mbox4_dummy14 */
 #define SPARE_DBG_REG15		0x43C	/* mbox4_dummy15 */
-#define SPARE_DBG_REG16		0x440	/* mbox4_dummy16 */
-#define SPARE_DBG_REG17		0x444	/* mbox4_dummy17 */
 
 #define OPP_SYNC_REG0		SPARE_DBG_REG0
 #define OPP_SYNC_REG1		SPARE_DBG_REG1
 #define OPP_SYNC_REG2		SPARE_DBG_REG4
-#define THERMAL_SYNC_REG	SPARE_DBG_REG5
 #define ACX0_LIMIT_OPP_REG	SPARE_DBG_REG10
-#define ACX1_LIMIT_OPP_REG	SPARE_DBG_REG11
-#define DEV_OPP_SYNC_REG	SPARE_DBG_REG12
-#define HW_RES_SYNC_REG		SPARE_DBG_REG13
 #define PLAT_CFG_SYNC_REG	SPARE_DBG_REG14
 #define DRV_CFG_SYNC_REG	SPARE_DBG_REG15
-#define PWR_FLOW_SYNC_REG	SPARE_DBG_REG16
-#define THERMAL_SYNC_TEMP_REG	SPARE_DBG_REG17
 
 /* RPC offset define */
 #define APU_RPC_INTF_PWR_RDY	0x0044
@@ -138,7 +126,7 @@ struct device_opp_limit {
 };
 
 struct apu_power_opp_lmt_info {
-	uint32_t opp_lmt_reg;
+	u32 opp_lmt_reg;
 	struct device_opp_limit dev_opp_lmt;
 };
 
@@ -163,9 +151,9 @@ struct apupwr_plat_data {
 };
 
 struct rpc_status_dump {
-	uint32_t rpc_reg_status;
-	uint32_t conn_reg_status;
-	uint32_t vcore_reg_status;	/* rpc_lite bypass this */
+	u32 rpc_reg_status;
+	u32 conn_reg_status;
+	u32 vcore_reg_status;	/* rpc_lite bypass this */
 };
 
 struct apu_power {
@@ -185,7 +173,6 @@ struct apu_power {
 
 	/* debug */
 	struct dentry *dbg_root;
-	struct mutex apu_power_cb_mtx;
 	struct apu_power_curr_info curr_info;
 	struct apu_power_opp_lmt_info opp_lmt_tbl[CLUSTER_NUM];
 };
@@ -213,7 +200,6 @@ struct apupwr_rpmsg_data {
 	int data2;
 	int data3;
 };
-
 
 void apu_power_dump_rpc_status(struct apu_power *apupwr,
 			       enum t_acx_id id, struct rpc_status_dump *dump);
