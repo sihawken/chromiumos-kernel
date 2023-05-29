@@ -249,6 +249,8 @@ int ia32_setup_frame(int sig, struct ksignal *ksig,
 		0x80cd,		/* int $0x80 */
 	};
 
+	printk(KERN_DEBUG "ia32_setup_frame enter pid=%d", task_pid_nr(current));	
+
 	frame = get_sigframe(ksig, regs, sizeof(*frame), &fp);
 
 	if (ksig->ka.sa.sa_flags & SA_RESTORER) {
@@ -291,6 +293,7 @@ int ia32_setup_frame(int sig, struct ksignal *ksig,
 	regs->cs = __USER32_CS;
 	regs->ss = __USER32_DS;
 
+	printk(KERN_DEBUG "ia32_setup_frame return OK pid=%d", task_pid_nr(current));	
 	return 0;
 Efault:
 	user_access_end();

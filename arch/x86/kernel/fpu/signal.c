@@ -133,16 +133,99 @@ static inline int save_xstate_epilog(void __user *buf, int ia32_frame)
 	return err;
 }
 
+/*
+int get_pkru_offset(void) 
+{
+	//TODO: get from runtime
+	return 2432;
+}
+
+int get_pkru_from_sigframe(const void __user *buf, uint32_t * pkru_value)
+{
+	int pkru_offset=get_pkru_offset();
+	const struct rt_sigframe __user *frame= (const struct rt_sigframe __user *) buf;
+	const struct sigcontext __user *sc = &frame->uc.uc_mcontext;
+	const struct _fpstate __user *fp;
+	const uint32_t __user *magic1;
+	const uint32_t __user *extended_size;
+	const uint32_t __user *xstate_size;
+	const uint64_t __user *xstate ;
+	const uint32_t __user *pkru_ptr ;
+
+	printk_ratelimited(KERN_DEBUG "get_pkru_from_sigframe: offset=%d, buf=%px, frame=%px, sc=%px, pid=%d", pkru_offset, buf, frame, sc, task_pid_nr(current));	
+	if (pkru_offset == -1) {
+		return -EINVAL;
+	}
+
+	if (!access_ok(sc->fpstate, sizeof(_fpstate)) {
+		printk_ratelimited(KERN_DEBUG "can't access fpstate pid=%d",task_pid_nr(current));	
+		return -EFAULT;
+	}
+
+	if (get_user(fp, &sc->fpstate)) {
+		return -EFAULT;
+	}
+
+	if (get_user(magic1, &fp->sw_reserved.magic1)) {
+		printk_ratelimited(KERN_DEBUG "get magic1 failed pid=%d", task_pid_nr(current));	
+		return -EFAULT;
+	}
+
+	if (*magic1 != FP_XSTATE_MAGIC1) {
+		printk_ratelimited(KERN_DEBUG "magic1 is not right %x pid=%d", magic1, task_pid_nr(current));	
+		return -EFAULT;
+	}
+
+
+	if (get_user(extended_size, &fp->sw_reserved.extended_size)) {
+		printk_ratelimited(KERN_DEBUG "failed to get extended_size pid=%d", task_pid_nr(current));	
+		return -EFAULT;
+	}
+
+	if (get_user(xstate_size, &fp->sw_reserved.xstate_size)) {
+		printk_ratelimited(KERN_DEBUG "failed to get xstate_size pid=%d", task_pid_nr(current));	
+		return -EFAULT;
+	}
+
+	xstate = (const uint64_t __user* ) fp;
+	pkru_ptr = (const uint32_t __user *) ((const uint8_t __user*) xstate + pkru_offset);
+
+	if (get_user(*pkru_value, pkru_ptr))
+	{
+		return -EFAULT;
+	}
+	return 0;
+}
+*/
+
 static inline int copy_fpregs_to_sigframe(struct xregs_state __user *buf)
 {
 	int err;
+	int pkru = read_pkru();
 
-	if (use_xsave())
+	printk_ratelimited(KERN_DEBUG "xsave_to_user_sigframe buf=%px, pkru=%x pid=%d", buf, pkru, read_pkru(), task_pid_nr(current));	
+	if (use_xsave()) {
+		//TODO: check pkru has write permission to the protected stack
+		if (pkru != 0) {
+			printk_ratelimited(KERN_DEBUG "xsave_to_user_sigframe force pkru=%x => 0xCCCC0000 pid=%d", pkru, task_pid_nr(current));	
+			write_pkru(0xCCCC0000);
+		}
 		err = xsave_to_user_sigframe(buf);
-	else if (use_fxsr())
+		/*
+		if (get_pkru_from_sigframe(buf, &pkru) == 0) {
+			printk_ratelimited(KERN_DEBUG "pkru=%x saved in sigframe  pid=%d", pkru, task_pid_nr(current));	
+		} else {
+			printk_ratelimited(KERN_DEBUG "get_pkru_from_sigframe failed pid=%d", task_pid_nr(current));	
+		}
+		*/
+		
+	}
+	else if (use_fxsr()) {
 		err = fxsave_to_user_sigframe((struct fxregs_state __user *) buf);
-	else
+	}
+	else {
 		err = fnsave_to_user_sigframe((struct fregs_state __user *) buf);
+	}
 
 	if (unlikely(err) && __clear_user(buf, fpu_user_xstate_size))
 		err = -EFAULT;
@@ -205,8 +288,10 @@ retry:
 	fpregs_unlock();
 
 	if (ret) {
-		if (!fault_in_writeable(buf_fx, fpu_user_xstate_size))
+		if (!fault_in_writeable(buf_fx, fpu_user_xstate_size)) {
+			printk_ratelimited(KERN_DEBUG "retry pkru=%x pid=%d", read_pkru(), task_pid_nr(current));	
 			goto retry;
+		}
 		return -EFAULT;
 	}
 

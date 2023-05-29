@@ -1649,6 +1649,7 @@ void force_sig(int sig)
 {
 	struct kernel_siginfo info;
 
+
 	clear_siginfo(&info);
 	info.si_signo = sig;
 	info.si_errno = 0;
@@ -1675,6 +1676,7 @@ void force_fatal_sig(int sig)
 void force_exit_sig(int sig)
 {
 	struct kernel_siginfo info;
+
 
 	clear_siginfo(&info);
 	info.si_signo = sig;
@@ -1704,6 +1706,7 @@ int force_sig_fault_to_task(int sig, int code, void __user *addr
 	, struct task_struct *t)
 {
 	struct kernel_siginfo info;
+
 
 	clear_siginfo(&info);
 	info.si_signo = sig;
@@ -2930,8 +2933,9 @@ static void signal_delivered(struct ksignal *ksig, int stepping)
 
 void signal_setup_done(int failed, struct ksignal *ksig, int stepping)
 {
-	if (failed)
+	if (failed) {
 		force_sigsegv(ksig->sig);
+	}
 	else
 		signal_delivered(ksig, stepping);
 }
@@ -4183,6 +4187,7 @@ do_sigaltstack (const stack_t *ss, stack_t *oss, unsigned long sp,
 		size_t min_ss_size)
 {
 	struct task_struct *t = current;
+	
 
 	if (oss) {
 		memset(oss, 0, sizeof(stack_t));
@@ -4190,6 +4195,7 @@ do_sigaltstack (const stack_t *ss, stack_t *oss, unsigned long sp,
 		oss->ss_size = t->sas_ss_size;
 		oss->ss_flags = sas_ss_flags(sp) |
 			(current->sas_ss_flags & SS_FLAG_BITS);
+
 	}
 
 	if (ss) {
@@ -4197,6 +4203,7 @@ do_sigaltstack (const stack_t *ss, stack_t *oss, unsigned long sp,
 		size_t ss_size = ss->ss_size;
 		unsigned ss_flags = ss->ss_flags;
 		int ss_mode;
+
 
 		if (unlikely(on_sig_stack(sp)))
 			return -EPERM;
@@ -4215,6 +4222,7 @@ do_sigaltstack (const stack_t *ss, stack_t *oss, unsigned long sp,
 		}
 
 		t->sas_ss_sp = (unsigned long) ss_sp;
+
 		t->sas_ss_size = ss_size;
 		t->sas_ss_flags = ss_flags;
 	}
@@ -4227,6 +4235,8 @@ SYSCALL_DEFINE2(sigaltstack,const stack_t __user *,uss, stack_t __user *,uoss)
 	int err;
 	if (uss && copy_from_user(&new, uss, sizeof(stack_t)))
 		return -EFAULT;
+
+	// sigaltstack entry point
 	err = do_sigaltstack(uss ? &new : NULL, uoss ? &old : NULL,
 			      current_user_stack_pointer(),
 			      MINSIGSTKSZ);
@@ -4238,6 +4248,8 @@ SYSCALL_DEFINE2(sigaltstack,const stack_t __user *,uss, stack_t __user *,uoss)
 int restore_altstack(const stack_t __user *uss)
 {
 	stack_t new;
+
+
 	if (copy_from_user(&new, uss, sizeof(stack_t)))
 		return -EFAULT;
 	(void)do_sigaltstack(&new, NULL, current_user_stack_pointer(),

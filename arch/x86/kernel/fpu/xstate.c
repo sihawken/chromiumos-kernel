@@ -1247,6 +1247,7 @@ void xsaves(struct xregs_state *xstate, u64 mask)
 	if (!validate_xsaves_xrstors(mask))
 		return;
 
+	printk_ratelimited(KERN_DEBUG "XSAVE buf:%px pkru=%x pid=%d", xstate, read_pkru(), task_pid_nr(current));	
 	XSTATE_OP(XSAVES, xstate, (u32)mask, (u32)(mask >> 32), err);
 	WARN_ON_ONCE(err);
 }
@@ -1272,6 +1273,7 @@ void xrstors(struct xregs_state *xstate, u64 mask)
 	if (!validate_xsaves_xrstors(mask))
 		return;
 
+	printk_ratelimited(KERN_DEBUG "XRST buf:%px pkru=%x pid=%d", xstate, read_pkru(), task_pid_nr(current));	
 	XSTATE_OP(XRSTORS, xstate, (u32)mask, (u32)(mask >> 32), err);
 	WARN_ON_ONCE(err);
 }
