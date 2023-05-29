@@ -216,6 +216,7 @@ static inline void fpstate_init_fstate(struct fregs_state *fp)
 
 void fpstate_init(union fpregs_state *state)
 {
+
 	if (!static_cpu_has(X86_FEATURE_FPU)) {
 		fpstate_init_soft(&state->soft);
 		return;
@@ -356,6 +357,7 @@ static void fpu_reset_fpstate(void)
  */
 void fpu__clear_user_states(struct fpu *fpu)
 {
+	int pkru;
 	WARN_ON_FPU(fpu != &current->thread.fpu);
 
 	fpregs_lock();
@@ -376,6 +378,11 @@ void fpu__clear_user_states(struct fpu *fpu)
 
 	/* Reset user states in registers. */
 	restore_fpregs_from_init_fpstate(xfeatures_mask_restore_user());
+	// TODO: restore_fpregs_from_init_fpstate will set PKRU to default value, and user thread won't have access
+	// to protected stack, so we need to overwrite, force it now, before we find better solution
+	pkru = read_pkru();
+	write_pkru(0);
+	printk_ratelimited(KERN_DEBUG "fpu__clear_user_stack force pkru=%x => %x pid=%d", pkru, read_pkru(), task_pid_nr(current));	
 
 	/*
 	 * Now all FPU registers have their desired values.  Inform the FPU
