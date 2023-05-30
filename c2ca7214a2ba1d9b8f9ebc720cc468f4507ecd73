@@ -51,6 +51,24 @@
       "parentUuid": "c11acbf0_d1cfddef",
       "revId": "c2ca7214a2ba1d9b8f9ebc720cc468f4507ecd73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99a2e2af_df6a37fb",
+        "filename": "include/linux/cam/cam-namespace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-05-30T04:51:48Z",
+      "side": 1,
+      "message": "Are the followings correct?\n- we take our lock so that the RCU used internally by XArray won\u0027t do anything in effect\n- we define a rw_semaphore, because we want a semaphore rather than a spinlock, again used internally by XArray\n- the final goal of our implementation is to use the \"Advanced API\" (https://docs.kernel.org/core-api/xarray.html#advanced-api) to avoid using RCU lock at all\n\nRegarding the final goal, XArray says we need to `hold either the RCU lock or the xa_lock` for `xas_for_each` for instance. Does that mean we will end up using two locks?\n\nPlease help me understand where we are heading to.",
+      "parentUuid": "7ef7fb29_e34f4092",
+      "revId": "c2ca7214a2ba1d9b8f9ebc720cc468f4507ecd73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
