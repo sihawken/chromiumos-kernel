@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03315dd0_3c08d67e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514013
+      },
+      "writtenOn": "2023-05-30T07:12:08Z",
+      "side": 1,
+      "message": "rebase to latest v5.10 kernel, please check conflict fixing are ok to you or not.",
+      "revId": "f11be32868865cb280d314292c7ecaf180bba84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "536e599d_66186810",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514013
+      },
+      "writtenOn": "2023-05-30T07:12:08Z",
+      "side": 1,
+      "message": "rebase to latest kernel, please check conflict fixing is ok or not.",
+      "revId": "f11be32868865cb280d314292c7ecaf180bba84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
