@@ -1502,6 +1502,9 @@ static void v4l_fill_fmtdesc(struct v4l2_fmtdesc *fmt)
 	case V4L2_PIX_FMT_MTISP_SGRB8F: descr = "8-bit 3 plane GRB Packed"; break;
 	case V4L2_PIX_FMT_MTISP_SGRB10F: descr = "10-bit 3 plane GRB Packed"; break;
 	case V4L2_PIX_FMT_MTISP_SGRB12F: descr = "12-bit 3 plane GRB Packed"; break;
+	case V4L2_PIX_FMT_MTISP_Y8: descr = "8-bit Y plane"; break;
+	case V4L2_PIX_FMT_MTISP_Y16: descr = "16-bit Y plane"; break;
+	case V4L2_PIX_FMT_MTISP_Y32: descr = "32-bit Y plane"; break;
 	case V4L2_SDR_FMT_CU8:		descr = "Complex U8"; break;
 	case V4L2_SDR_FMT_CU16LE:	descr = "Complex U16LE"; break;
 	case V4L2_SDR_FMT_CS8:		descr = "Complex S8"; break;

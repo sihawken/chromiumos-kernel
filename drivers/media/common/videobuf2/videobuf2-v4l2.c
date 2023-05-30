@@ -114,8 +114,9 @@ static int __verify_length(struct vb2_buffer *vb, const struct v4l2_buffer *b)
 				return -EINVAL;
 
 			if (b->m.planes[plane].data_offset > 0 &&
-			    b->m.planes[plane].data_offset >= bytesused)
-				return -EINVAL;
+			    b->m.planes[plane].data_offset >= bytesused) {
+				// return -EINVAL;
+			}
 		}
 	} else {
 		length = (b->memory == VB2_MEMORY_USERPTR)

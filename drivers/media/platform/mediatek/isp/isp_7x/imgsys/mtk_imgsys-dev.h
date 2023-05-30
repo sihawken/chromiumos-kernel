@@ -36,11 +36,11 @@
 #define MTK_IMGSYS_PIPE_ID_TOTAL_NUM			1
 
 #define MTK_DIP_OUTPUT_MIN_WIDTH		2U
-#define MTK_DIP_OUTPUT_MIN_HEIGHT		2U
+#define MTK_DIP_OUTPUT_MIN_HEIGHT		1U
 #define MTK_DIP_OUTPUT_MAX_WIDTH		5376U
 #define MTK_DIP_OUTPUT_MAX_HEIGHT		4032U
 #define MTK_DIP_CAPTURE_MIN_WIDTH		2U
-#define MTK_DIP_CAPTURE_MIN_HEIGHT		2U
+#define MTK_DIP_CAPTURE_MIN_HEIGHT		1U
 #define MTK_DIP_CAPTURE_MAX_WIDTH		5376U
 #define MTK_DIP_CAPTURE_MAX_HEIGHT		4032U
 
@@ -93,26 +93,6 @@ struct mtk_imgsys_dev_format {
 	u8 pass_1_align;
 };
 
-// desc added {
-#define HBITS (32)
-struct mtk_imgsys_dma_buf_iova_list {
-	struct list_head list;
-	struct hlist_head hlists[HBITS];
-	spinlock_t lock;
-};
-
-struct mtk_imgsys_dma_buf_iova_get_info {
-	s32 ionfd;
-	dma_addr_t dma_addr;
-	/* ION case only */
-	struct dma_buf *dma_buf;
-	struct dma_buf_attachment *attach;
-	struct sg_table *sgt;
-	struct list_head list_entry;
-	struct hlist_node hnode;
-};
-// } desc added
-
 struct mtk_imgsys_dev_buffer {
 	struct vb2_v4l2_buffer vbb;
 	struct v4l2_format fmt;
@@ -127,13 +107,13 @@ struct mtk_imgsys_dev_buffer {
 	__u32 rotation;
 	__u32 hflip;
 	__u32 vflip;
+	__u32 resize_ratio;
 	__u32 dataofst;
 	struct list_head list;
 
 // desc added {
 //Keep dmabuf used in latter for put kva
 	struct dma_buf *dma_buf_putkva;
-	struct mtk_imgsys_dma_buf_iova_list iova_map_table;
 // } desc added
 };
 
@@ -178,12 +158,16 @@ struct mtk_imgsys_video_device {
 	struct media_pad vdev_pad;
 	struct v4l2_mbus_framefmt pad_fmt;
 	struct v4l2_ctrl_handler ctrl_handler;
+	struct v4l2_ctrl *resize_ratio_ctrl;
 	u32 flags;
 	const struct mtk_imgsys_video_device_desc *desc;
 	struct list_head buf_list;
 	struct v4l2_rect crop;
 	struct v4l2_rect compose;
 	int rotation;
+	bool vflip;
+	bool hflip;
+	int resize_ratio;
 	/* protect the in-device buffer list */
 	spinlock_t buf_list_lock;
 };
@@ -210,7 +194,6 @@ struct mtk_imgsys_pipe {
 	//spinlock_t job_lock; /* protect the pipe job list */
 	//struct mutex job_lock;
 	const struct mtk_imgsys_pipe_desc *desc;
-	struct mtk_imgsys_dma_buf_iova_list iova_cache;
 	struct init_info init_info;
 };
 
@@ -439,33 +422,7 @@ struct mtk_imgsys_request {
 	atomic_t buf_count;
 	atomic_t swfrm_cnt;
 	struct mtk_imgsys_time_state tstate;
-#ifdef BATCH_MODE_V3
-	// V3 added {
-	/* Batch mode unprocessed_count */
-	int unprocessed_count;
-	struct done_frame_pack *done_pack;
-	struct mtk_imgsys_hw_working_buf_list working_buf_list;
-	struct mtk_imgsys_hw_working_buf_list scp_done_list;
-	struct mtk_imgsys_hw_working_buf_list runner_done_list;
-	struct mtk_imgsys_hw_working_buf_list mdp_done_list;
-	bool is_batch_mode;
-	// } V3 added
-#endif
 };
-
-#ifdef BATCH_MODE_V3
-// V3 added {
-struct mtk_mdpcb_work {
-	struct work_struct		frame_work;
-	struct mtk_imgsys_request		*req;
-};
-
-struct mtk_runner_work {
-	struct work_struct		frame_work;
-	struct mtk_imgsys_request		*req;
-};
-// } V3 added
-#endif
 
 int mtk_imgsys_dev_media_register(struct device *dev,
 			       struct media_device *media_dev);
@@ -492,10 +449,6 @@ void mtk_imgsys_pipe_remove_job(struct mtk_imgsys_request *req);
 
 int mtk_imgsys_pipe_next_job_id(struct mtk_imgsys_pipe *pipe);
 
-#ifdef BATCH_MODE_V3
-int mtk_imgsys_pipe_next_job_id_batch_mode(struct mtk_imgsys_pipe *pipe,
-		unsigned short user_id);
-#endif
 struct fd_kva_list_t *get_fd_kva_list(void);
 struct buf_va_info_t *get_first_sd_buf(void);
 
@@ -523,12 +476,6 @@ void mtk_imgsys_pipe_load_default_fmt(struct mtk_imgsys_pipe *pipe,
 bool is_desc_mode(struct mtk_imgsys_request *req);
 
 int is_singledev_mode(struct mtk_imgsys_request *req);
-
-bool is_desc_fmt(const struct mtk_imgsys_dev_format *dev_fmt);
-
-void mtk_imgsys_desc_ipi_params_config(struct mtk_imgsys_request *req);
-
-void mtk_imgsys_std_ipi_params_config(struct mtk_imgsys_request *req);
 
 void mtk_imgsys_singledevice_ipi_params_config(struct mtk_imgsys_request *req);
 
@@ -649,23 +596,18 @@ mtk_imgsys_wbuf_to_ipi_img_sw_addr(struct img_sw_addr *ipi_addr,
 
 int mtk_imgsys_hw_working_buf_pool_init(struct mtk_imgsys_dev *imgsys_dev);
 void mtk_imgsys_hw_working_buf_pool_release(struct mtk_imgsys_dev *imgsys_dev);
-struct mtk_imgsys_hw_subframe*
-imgsys_working_buf_alloc_helper(struct mtk_imgsys_dev *imgsys_dev);
 
 int mtk_imgsys_can_enqueue(struct mtk_imgsys_dev *imgsys_dev,
 			int unprocessedcnt);
-void mtk_imgsys_desc_map_iova(struct mtk_imgsys_request *req);
 void mtk_imgsys_sd_desc_map_iova(struct mtk_imgsys_request *req);
-
-#ifdef BATCH_MODE_V3
-bool is_batch_mode(struct mtk_imgsys_request *req);
-#endif
 
 void mtk_imgsys_put_dma_buf(struct dma_buf *dma_buf,
 				struct dma_buf_attachment *attach,
 				struct sg_table *sgt);
 void mtk_imgsys_mod_get(struct mtk_imgsys_dev *imgsys_dev);
 void mtk_imgsys_mod_put(struct mtk_imgsys_dev *imgsys_dev);
+
+void mtk_imgsys_kva_cache(struct mtk_imgsys_dev_buffer *dev_buf);
 
 /***************************************************************************/
 void flush_fd_kva_list(struct mtk_imgsys_dev *imgsys_dev);

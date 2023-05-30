@@ -62,8 +62,6 @@ static int mtk_imgsys_vb2_buf_out_validate(struct vb2_buffer *vb);
 
 static int mtk_imgsys_vb2_meta_buf_init(struct vb2_buffer *vb);
 
-static int mtk_imgsys_vb2_video_buf_init(struct vb2_buffer *vb);
-
 static void mtk_imgsys_vb2_queue_meta_buf_cleanup(struct vb2_buffer *vb);
 
 static void mtk_imgsys_vb2_buf_queue(struct vb2_buffer *vb);
@@ -119,10 +117,14 @@ static int mtk_imgsys_video_device_s_ctrl(struct v4l2_ctrl *ctrl);
 static int mtk_imgsys_vidioc_qbuf(struct file *file, void *priv,
 				  struct v4l2_buffer *buf);
 
-#ifdef BATCH_MODE_V3
-long mtk_imgsys_vidioc_default(struct file *file, void *fh,
-			bool valid_prio, unsigned int cmd, void *arg);
-#endif
+
+static int mtk_imgsys_g_selection(struct file *file, void *priv,
+				  struct v4l2_selection *s);
+
+
+static int mtk_imgsys_s_selection(struct file *file, void *priv,
+				  struct v4l2_selection *s);
+
 long mtk_imgsys_subdev_ioctl(struct v4l2_subdev *subdev, unsigned int cmd,
 								void *arg);
 #ifdef CONFIG_COMPAT
@@ -203,7 +205,6 @@ static const struct vb2_ops mtk_imgsys_vb2_meta_ops = {
 static const struct vb2_ops mtk_imgsys_vb2_video_ops = {
 	.buf_queue = mtk_imgsys_vb2_buf_queue,
 	.queue_setup = mtk_imgsys_vb2_video_queue_setup,
-	.buf_init = mtk_imgsys_vb2_video_buf_init,
 	.buf_prepare  = mtk_imgsys_vb2_video_buf_prepare,
 	.buf_out_validate = mtk_imgsys_vb2_buf_out_validate,
 	.start_streaming = mtk_imgsys_vb2_start_streaming,
@@ -250,9 +251,6 @@ static const struct v4l2_ioctl_ops mtk_imgsys_v4l2_video_out_ioctl_ops = {
 
 	.vidioc_subscribe_event = v4l2_ctrl_subscribe_event,
 	.vidioc_unsubscribe_event = v4l2_event_unsubscribe,
-#ifdef BATCH_MODE_V3
-	.vidioc_default = mtk_imgsys_vidioc_default,
-#endif
 };
 
 static const struct v4l2_ioctl_ops mtk_imgsys_v4l2_video_cap_ioctl_ops = {
@@ -263,6 +261,9 @@ static const struct v4l2_ioctl_ops mtk_imgsys_v4l2_video_cap_ioctl_ops = {
 	.vidioc_g_fmt_vid_cap_mplane = mtk_imgsys_videoc_g_fmt,
 	.vidioc_s_fmt_vid_cap_mplane = mtk_imgsys_videoc_s_fmt,
 	.vidioc_try_fmt_vid_cap_mplane = mtk_imgsys_videoc_try_fmt,
+
+	.vidioc_g_selection = mtk_imgsys_g_selection,
+	.vidioc_s_selection = mtk_imgsys_s_selection,
 
 	.vidioc_reqbufs = vb2_ioctl_reqbufs,
 	.vidioc_create_bufs = vb2_ioctl_create_bufs,

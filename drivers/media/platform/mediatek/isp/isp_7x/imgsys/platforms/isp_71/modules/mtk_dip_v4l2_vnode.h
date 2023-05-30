@@ -130,6 +130,22 @@ static const struct mtk_imgsys_dev_format dip_imgi_fmts[] = {
 		.num_planes = 1,
 		.buffer_size = sizeof(struct header_desc_norm),
 	},
+	{
+		.format = V4L2_PIX_FMT_YUV_2P012P,
+		.num_planes = 2,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_NV12_12P,
+		.num_planes = 1,
+	},
+	{
+		.format = V4L2_PIX_FMT_YUV_2P010P,
+		.num_planes = 2,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_NV12_10P,
+		.num_planes = 1,
+	}
 };
 
 static const struct mtk_imgsys_dev_format dip_vipi_fmts[] = {
@@ -232,6 +248,10 @@ static const struct mtk_imgsys_dev_format dip_vipi_fmts[] = {
 		.num_planes = 1,
 		.buffer_size = sizeof(struct header_desc_norm),
 	},
+	{
+		.format = V4L2_PIX_FMT_YUV_2P012P,
+		.num_planes = 2,
+	},
 };
 
 static const struct mtk_imgsys_dev_format dip_rec_dsi_fmts[] = {
@@ -266,6 +286,14 @@ static const struct mtk_imgsys_dev_format dip_rec_dsi_fmts[] = {
 		.num_planes = 1,
 		.buffer_size = sizeof(struct header_desc_norm),
 	},
+	{
+		.format = V4L2_PIX_FMT_YUV_2P012P,
+		.num_planes = 2,
+	},
+	{
+		.format = V4L2_PIX_FMT_GREY,
+		.num_planes = 1,
+	}
 };
 
 static const struct mtk_imgsys_dev_format dip_rec_dpi_fmts[] = {
@@ -328,6 +356,14 @@ static const struct mtk_imgsys_dev_format dip_meta_fmts[] = {
 		.num_planes = 1,
 		.buffer_size = sizeof(struct header_desc_norm),
 	},
+	{
+		.format	= V4L2_PIX_FMT_MTISP_Y32,
+		.num_planes	= 1,
+	},
+	{
+		.format	= V4L2_PIX_FMT_GREY,
+		.num_planes	= 1,
+	},
 };
 
 static const struct mtk_imgsys_dev_format dip_tnrli_fmts[] = {
@@ -343,7 +379,8 @@ static const struct mtk_imgsys_dev_format dip_tnrli_fmts[] = {
 		.format = V4L2_PIX_FMT_NV21,
 		.depth = { 12 },
 		.row_depth = { 8 },
-		.num_planes = 1,
+		.num_planes = 2,
+		// .num_planes = 1, ?????
 		.num_cplanes = 2,
 	},
 	/* Must have for SMVR/Multis-cale for every video_device nodes */
@@ -464,7 +501,8 @@ static const struct mtk_imgsys_dev_format dip_img3o_fmts[] = {
 		.format = V4L2_PIX_FMT_NV21,
 		.depth = { 12 },
 		.row_depth = { 8 },
-		.num_planes = 1,
+		.num_planes = 2,
+		// .num_planes = 1,
 		.num_cplanes = 2,
 	},
 	/* YUV420, 3 plane 8 bit */
@@ -505,6 +543,14 @@ static const struct mtk_imgsys_dev_format dip_img3o_fmts[] = {
 		.format = V4L2_META_FMT_MTISP_DESC_NORM,
 		.num_planes = 1,
 		.buffer_size = sizeof(struct header_desc_norm),
+	},
+	{
+		.format = V4L2_PIX_FMT_YUV_2P012P,
+		.num_planes = 2,
+	},
+	{
+		.format = V4L2_PIX_FMT_YUV_2P010P,
+		.num_planes = 2,
 	},
 };
 
@@ -548,6 +594,14 @@ static const struct mtk_imgsys_dev_format dip_img4o_fmts[] = {
 		.num_planes = 1,
 		.buffer_size = sizeof(struct header_desc_norm),
 	},
+	{
+		.format = V4L2_PIX_FMT_YUV_2P012P,
+		.num_planes = 2,
+	},
+	{
+		.format = V4L2_PIX_FMT_YUV_2P010P,
+		.num_planes = 2,
+	}
 };
 
 static const struct v4l2_frmsizeenum dip_in_frmsizeenum = {
@@ -589,6 +643,7 @@ static const struct mtk_imgsys_video_device_desc dip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Main image source",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_VIPI_OUT,
@@ -607,6 +662,7 @@ static const struct mtk_imgsys_video_device_desc dip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Vipi image source",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_REC_DSI_OUT,
@@ -625,6 +681,7 @@ static const struct mtk_imgsys_video_device_desc dip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Down Source Image",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_REC_DPI_OUT,
@@ -643,6 +700,7 @@ static const struct mtk_imgsys_video_device_desc dip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Down Processed Image",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_CNR_BLURMAPI_OUT,
@@ -661,6 +719,7 @@ static const struct mtk_imgsys_video_device_desc dip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Bokehi data",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_LFEI_OUT,
@@ -679,6 +738,7 @@ static const struct mtk_imgsys_video_device_desc dip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Dmgi_FM data",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_RFEI_OUT,
@@ -697,6 +757,7 @@ static const struct mtk_imgsys_video_device_desc dip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Depi_FM data",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_TNRSI_OUT,
@@ -715,6 +776,7 @@ static const struct mtk_imgsys_video_device_desc dip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Statistics input",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_TNRWI_OUT,
@@ -733,6 +795,7 @@ static const struct mtk_imgsys_video_device_desc dip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Weighting input",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_TNRMI_OUT,
@@ -751,6 +814,7 @@ static const struct mtk_imgsys_video_device_desc dip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Motion Map input",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_TNRCI_OUT,
@@ -769,6 +833,7 @@ static const struct mtk_imgsys_video_device_desc dip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Confidence Map input",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_TNRLI_OUT,
@@ -787,6 +852,7 @@ static const struct mtk_imgsys_video_device_desc dip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Low Frequency Diff input",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_TNRVBI_OUT,
@@ -805,6 +871,7 @@ static const struct mtk_imgsys_video_device_desc dip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Valid Bit Map input",
+		.supports_ctrls = true,
 	},
 	/* Output Video Node */
 	{
@@ -824,6 +891,7 @@ static const struct mtk_imgsys_video_device_desc dip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Resized output",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_IMG3O_CAPTURE,
@@ -842,6 +910,7 @@ static const struct mtk_imgsys_video_device_desc dip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Dip output",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_IMG4O_CAPTURE,
@@ -860,6 +929,7 @@ static const struct mtk_imgsys_video_device_desc dip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Nr3d output",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_FMO_CAPTURE,
@@ -878,6 +948,7 @@ static const struct mtk_imgsys_video_device_desc dip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "FM output",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_TNRSO_CAPTURE,
@@ -896,6 +967,7 @@ static const struct mtk_imgsys_video_device_desc dip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "statistics output",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_TNRWO_CAPTURE,
@@ -914,6 +986,7 @@ static const struct mtk_imgsys_video_device_desc dip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Weighting output",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_TNRMO_CAPTURE,
@@ -932,6 +1005,7 @@ static const struct mtk_imgsys_video_device_desc dip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Motion Map output",
+		.supports_ctrls = true,
 	},
 };
 

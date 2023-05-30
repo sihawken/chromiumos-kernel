@@ -24,6 +24,7 @@
 #include "mtk_imgsys-cmdq.h"
 #include "mtk_imgsys-module.h"
 #include "mtk_imgsys-trace.h"
+#include "mtk_imgsys-vnode_id.h"
 
 #if MTK_CM4_SUPPORT
 #include <linux/remoteproc/mtk_scp.h>
@@ -217,8 +218,8 @@ int mtk_imgsys_hw_working_buf_pool_init(struct mtk_imgsys_dev *imgsys_dev)
 		buf->size = working_buf_size;
 
 		dev_dbg(imgsys_dev->dev,
-			"%s: buf(%d), scp_daddr(%pad), isp_daddr(%pad)\n",
-			__func__, i, &buf->buffer.scp_daddr,
+			"%s: buf(%d), %p, scp_daddr(%pad), isp_daddr(%pad)\n",
+			__func__, i, buf, &buf->buffer.scp_daddr,
 			&buf->buffer.isp_daddr);
 
 		/* Tuning: 16 ~ 48 KB */
@@ -272,23 +273,6 @@ void mtk_imgsys_hw_working_buf_pool_release(struct mtk_imgsys_dev *imgsys_dev)
 		dev_info(imgsys_dev->dev,
 			 "%s: imgsys_usedbufferlist is not empty (%d)\n",
 			__func__, imgsys_dev->imgsys_usedbufferlist.cnt);
-
-#if MTK_CM4_SUPPORT
-	dma_unmap_page_attrs(imgsys_dev->dev,
-			     imgsys_dev->working_buf_mem_isp_daddr,
-			     imgsys_dev->working_buf_mem_size,
-				DMA_BIDIRECTIONAL, DMA_ATTR_SKIP_CPU_SYNC);
-
-	dma_free_coherent(&imgsys_dev->scp_pdev->dev,
-			  imgsys_dev->working_buf_mem_size,
-			  imgsys_dev->working_buf_mem_vaddr,
-			  imgsys_dev->working_buf_mem_scp_daddr);
-#else
-	/* TODO: ontly for header_desc mode */
-#ifdef USE_KERNEL_ION_BUFFER
-	hcp_free_buffer(imgsys_dev->scp_pdev, IMG_MEM_FOR_HW_ID);
-#endif
-#endif
 }
 
 static void mtk_imgsys_hw_working_buf_free(struct mtk_imgsys_dev *imgsys_dev,
@@ -341,137 +325,7 @@ mtk_imgsys_hw_working_buf_alloc(struct mtk_imgsys_dev *imgsys_dev)
 	return working_buf;
 }
 
-static void mtk_imgsys_iova_map_tbl_unmap(struct mtk_imgsys_request *req)
-{
-	struct mtk_imgsys_dev *imgsys_dev = req->imgsys_pipe->imgsys_dev;
-	struct mtk_imgsys_dev_buffer *dev_buf;
-	struct mtk_imgsys_dma_buf_iova_get_info *dmabufiovainfo, *temp;
-	int i = 0;
-
-	for (i = 0; i < req->imgsys_pipe->desc->total_queues; i++) {
-		dev_buf = req->buf_map[i];
-		if (dev_buf) {
-			list_for_each_entry_safe(dmabufiovainfo, temp,
-				&dev_buf->iova_map_table.list, list_entry) {
-				dev_dbg(imgsys_dev->dev,
-					"%s:list put(deleted) ionFd(%d)-dma_addr:%llx\n",
-					__func__,
-					dmabufiovainfo->ionfd,
-					dmabufiovainfo->dma_addr);
-				//put dmabuf(iova)
-				mtk_imgsys_put_dma_buf(dmabufiovainfo->dma_buf,
-						dmabufiovainfo->attach,
-						dmabufiovainfo->sgt);
-				//free dmabuf
-				spin_lock(&dev_buf->iova_map_table.lock);
-				list_del(&dmabufiovainfo->list_entry);
-				vfree(dmabufiovainfo);
-				spin_unlock(&dev_buf->iova_map_table.lock);
-			}
-		}
-	}
-}
-
-static void mtk_imgsys_iova_map_tbl_unmap_sd(struct mtk_imgsys_request *req)
-{
-	struct mtk_imgsys_dev *imgsys_dev = req->imgsys_pipe->imgsys_dev;
-	struct mtk_imgsys_dev_buffer *dev_buf;
-	struct mtk_imgsys_dma_buf_iova_get_info *dmabufiovainfo, *temp;
-	int b;
-
-	b = is_singledev_mode(req);
-	dev_buf = req->buf_map[b];
-	if (dev_buf) {
-		list_for_each_entry_safe(dmabufiovainfo, temp,
-			&dev_buf->iova_map_table.list, list_entry) {
-			dev_dbg(imgsys_dev->dev,
-				"%s:list put(deleted) ionFd(%d)-dma_addr:%llx\n",
-				__func__,
-				dmabufiovainfo->ionfd,
-				dmabufiovainfo->dma_addr);
-			//put dmabuf(iova)
-			mtk_imgsys_put_dma_buf(dmabufiovainfo->dma_buf,
-					dmabufiovainfo->attach,
-					dmabufiovainfo->sgt);
-			//free dmabuf
-			spin_lock(&dev_buf->iova_map_table.lock);
-			list_del(&dmabufiovainfo->list_entry);
-			spin_unlock(&dev_buf->iova_map_table.lock);
-			vfree(dmabufiovainfo);
-		}
-	}
-}
-
 #if MTK_MDP_SUPPORT /*CHRISTBD: open this after integrating flow with gce com */
-#ifdef BATCH_MODE_V3
-// V3 batch mode added {
-static void mtk_imgsys_notify_batch(struct mtk_imgsys_request *req)
-{
-	struct mtk_imgsys_dev *imgsys_dev = req->imgsys_pipe->imgsys_dev;
-	struct mtk_imgsys_hw_subframe *working_buf;
-
-	if (!is_batch_mode(req)) {
-		dev_info(imgsys_dev->dev, "%s:batch mode not batch mode\n",
-			__func__);
-		return;
-	}
-
-	if (list_empty(&req->mdp_done_list.list)) {
-		dev_info(imgsys_dev->dev,
-			"%s:mdp_done_list is empty:%d\n",
-			__func__, req->mdp_done_list.cnt);
-		return;
-	}
-	spin_lock(&req->mdp_done_list.lock);
-	working_buf = list_first_entry(&req->mdp_done_list.list,
-					   struct mtk_imgsys_hw_subframe,
-					   list_entry);
-	if (IS_ERR(working_buf)) {
-		dev_info(imgsys_dev->dev,
-			"%s:fail to find buffer in list\n", __func__);
-		return;
-	}
-
-	/**
-	 * Free the finished frame's working buffer,
-	 * delete it from mdp_done_list in imgsys_request,
-	 * and add it back to imgsys_usedbufferlist.
-	 * free the working buffer then it'll be removed from that list.
-	 */
-	list_del(&working_buf->list_entry);
-	req->mdp_done_list.cnt--;
-	spin_unlock(&req->mdp_done_list.lock);
-
-	spin_lock(&imgsys_dev->imgsys_usedbufferlist.lock);
-	list_add_tail(&working_buf->list_entry,
-			  &imgsys_dev->imgsys_usedbufferlist.list);
-	imgsys_dev->imgsys_usedbufferlist.cnt++;
-	spin_unlock(&imgsys_dev->imgsys_usedbufferlist.lock);
-
-	mtk_imgsys_hw_working_buf_free(imgsys_dev, working_buf, false);
-
-	/* Return if there are unprocessed frames*/
-	if (--req->unprocessed_count != 0)
-		return;
-
-	/** Here means the complete of the request job,
-	 *  so we can suspend the HW.
-	 */
-	pm_runtime_mark_last_busy(imgsys_dev->dev);
-	pm_runtime_put_autosuspend(imgsys_dev->dev);
-
-	/*
-	 * The job may be aleady removed by streamoff, so we need to check
-	 * it by id here.
-	 */
-	if (mtk_imgsys_pipe_get_running_job(req->imgsys_pipe, req->id)) {
-		mtk_imgsys_pipe_remove_job(req);
-		mtk_imgsys_pipe_job_finish(req, VB2_BUF_STATE_DONE);
-		wake_up(&imgsys_dev->flushing_waitq);
-	}
-}
-// } V3 batch mode added
-#endif
 
 static void mtk_imgsys_early_notify(struct mtk_imgsys_request *req,
 						struct imgsys_event_status *ev)
@@ -516,15 +370,6 @@ static void mtk_imgsys_notify(struct mtk_imgsys_request *req, uint64_t frm_owner
 
 	req->tstate.time_notifyStart = ktime_get_boottime_ns()/1000;
 
-	if (!pipe->streaming)
-		goto notify;
-
-	if (is_singledev_mode(req))
-		mtk_imgsys_iova_map_tbl_unmap_sd(req);
-	else if (is_desc_mode(req))
-		mtk_imgsys_iova_map_tbl_unmap(req);
-
-notify:
 	if (iparam->state != FRAME_STATE_HW_TIMEOUT)
 		vbf_state = VB2_BUF_STATE_DONE;
 	else
@@ -693,9 +538,9 @@ static void imgsys_cmdq_timeout_cb_func(struct imgsys_cb_data data,
 	/* DUMP DL CHECKSUM & HW REGISTERS*/
 	if (imgsys_dev->dump && isHWhang) {
 		imgsys_modules = req->imgsys_pipe->imgsys_dev->modules;
-		imgsys_dev->dump(imgsys_dev, imgsys_modules,
-		req->imgsys_pipe->imgsys_dev->num_mods,
-		frm_info_cb->user_info[fail_subfidx].hw_comb);
+		// imgsys_dev->dump(imgsys_dev, imgsys_modules,
+		// req->imgsys_pipe->imgsys_dev->num_mods,
+		// frm_info_cb->user_info[fail_subfidx].hw_comb);
 	}
 
 
@@ -801,82 +646,6 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 		req->tstate.req_fd,
 		req->img_fparam.frameparam.frame_no);
 
-
-#if MTK_CM4_SUPPORT == 0
-	#ifdef BATCH_MODE_V3
-	// V3 batch mode added {
-	if (is_batch_mode(req)) {
-		struct mtk_imgsys_hw_subframe *working_buf;
-		struct img_ipi_frameparam *frame;
-
-		dev_dbg(imgsys_dev->dev, "%s:req(%p)", __func__, req);
-		working_buf = list_first_entry(&req->runner_done_list,
-					       struct mtk_imgsys_hw_subframe,
-					       list_entry);
-
-		spin_lock(&req->runner_done_list.lock);
-		working_buf = list_first_entry(&req->runner_done_list.list,
-					       struct mtk_imgsys_hw_subframe,
-					       list_entry);
-
-		if (IS_ERR(working_buf)) {
-			dev_info(imgsys_dev->dev,
-				"fail to get working buffer:%p\n", working_buf);
-			return;
-		}
-
-		if (list_empty(&req->runner_done_list.list)) {
-			dev_info(imgsys_dev->dev, "%s:list is empty!\n",
-								__func__);
-			return;
-		}
-
-		spin_lock(&req->runner_done_list.lock);
-		working_buf = list_first_entry(&req->runner_done_list.list,
-					       struct mtk_imgsys_hw_subframe,
-					       list_entry);
-
-		if (IS_ERR(working_buf)) {
-			dev_info(imgsys_dev->dev,
-				"fail to get working buffer:%p\n", working_buf);
-			return;
-		}
-
-		list_del(&working_buf->list_entry);
-		req->runner_done_list.cnt--;
-		spin_unlock(&req->runner_done_list.lock);
-
-		spin_lock(&req->mdp_done_list.lock);
-		list_add_tail(&working_buf->list_entry,
-				  &req->mdp_done_list.list);
-		req->mdp_done_list.cnt++;
-		spin_unlock(&req->mdp_done_list.lock);
-
-		frame = (struct img_ipi_frameparam *)
-						working_buf->frameparam.vaddr;
-		dev_dbg(imgsys_dev->dev,
-			 "%s: req(%p), idx(%d), no(%d), n_in(%d), n_out(%d)\n",
-			 __func__,
-			 req,
-			 frame->index,
-			 frame->frame_no,
-			 frame->num_inputs,
-			 frame->num_outputs);
-
-		if (data.sta != CMDQ_CB_NORMAL) {
-			dev_info(imgsys_dev->dev, "%s: frame no(%d) HW timeout\n",
-				__func__, req->img_fparam.frameparam.frame_no);
-			req->img_fparam.frameparam.state =
-							FRAME_STATE_HW_TIMEOUT;
-			mtk_imgsys_notify_batch(req);
-		} else {
-			mtk_imgsys_notify_batch(req);
-		}
-		return;
-	}
-	// } V3 batch mode added
-	#endif
-#endif
 	dev_dbg(imgsys_dev->dev, "%s: req(%p), idx(%d), no(%d), s(%d), n_in(%d), n_out(%d)\n",
 		__func__,
 		req,
@@ -1054,93 +823,12 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 }
 #else
 
-#ifdef BATCH_MODE_V3
-// V3 batch mode added {
-static void dip_fake_mdp_cb_func(struct cmdq_cb_data data)
-{
-	struct mtk_imgsys_request *req;
-	struct mtk_imgsys_dev *imgsys_dev;
-	struct mtk_imgsys_hw_subframe *working_buf;
-	struct img_ipi_frameparam *frame;
-
-	if (!data.data) {
-		pr_info("%s: data->data is NULL\n",
-		       __func__);
-		return;
-	}
-
-	req = data.data;
-	imgsys_dev = req->imgsys_pipe->imgsys_dev;
-	dev_dbg(imgsys_dev->dev, "%s:req(%p)", __func__, req);
-
-	if (list_empty(&req->runner_done_list.list)) {
-		dev_info(imgsys_dev->dev, "%s:list is empty!\n", __func__);
-		return;
-	}
-
-	spin_lock(&req->runner_done_list.lock);
-	working_buf = list_first_entry(&req->runner_done_list.list,
-				       struct mtk_imgsys_hw_subframe,
-				       list_entry);
-
-	if (IS_ERR(working_buf)) {
-		dev_info(imgsys_dev->dev,
-			"fail to get working buffer:%p\n", working_buf);
-		return;
-	}
-
-	list_del(&working_buf->list_entry);
-	req->runner_done_list.cnt--;
-	spin_unlock(&req->runner_done_list.lock);
-
-	spin_lock(&req->mdp_done_list.lock);
-	list_add_tail(&working_buf->list_entry,
-			  &req->mdp_done_list.list);
-	req->mdp_done_list.cnt++;
-	spin_unlock(&req->mdp_done_list.lock);
-
-	frame = (struct img_ipi_frameparam *)working_buf->frameparam.vaddr;
-	dev_dbg(imgsys_dev->dev,
-		 "%s: req(%p), idx(%d), no(%d), s(%d), n_in(%d), n_out(%d)\n",
-		 __func__,
-		 req,
-		 frame->index,
-		 frame->frame_no,
-		 frame->state,
-		 frame->num_inputs,
-		 frame->num_outputs);
-	if (data.sta != CMDQ_CB_NORMAL) {
-		dev_info(imgsys_dev->dev, "%s: frame no(%d) HW timeout\n",
-			__func__, req->img_fparam.frameparam.frame_no);
-		/* Skip some action since this is UT purpose. */
-	} else {
-		mtk_imgsys_notify_batch(req);
-		dev_dbg(imgsys_dev->dev, "%s: -\n", __func__);
-	}
-}
-// } V3 batch mode added
-#endif
-
 /* ToDo: use real mdp3 function */
 static void dip_fake_mdp_cmdq_sendtask(struct mtk_imgsys_request *req)
 {
 	struct mtk_imgsys_dev *imgsys_dev;
 
 	imgsys_dev = req->imgsys_pipe->imgsys_dev;
-
-	#ifdef BATCH_MODE_V3
-	// V3 batch mode added {
-	if (is_batch_mode(req)) {
-		struct cmdq_cb_data data;
-
-		pr_info("fake cmdq sendtask");
-		data.data = req;
-		data.sta = CMDQ_CB_NORMAL;
-		dip_fake_mdp_cb_func(data);
-		return;
-	}
-	// } V3 batch mode added
-	#endif
 
 	dev_dbg(imgsys_dev->dev, "%s: req(%p), idx(%d), no(%d), s(%d), n_in(%d), n_out(%d)\n",
 		__func__,
@@ -1153,62 +841,6 @@ static void dip_fake_mdp_cmdq_sendtask(struct mtk_imgsys_request *req)
 
 	mtk_imgsys_notify(req, 0);
 }
-#endif
-
-#if MTK_CM4_SUPPORT == 0
-#ifdef BATCH_MODE_V3
-static void dip_runner_func_batch(struct work_struct *work)
-{
-	struct mtk_runner_work *runner_work =
-		container_of(work, struct mtk_runner_work, frame_work);
-	struct mtk_imgsys_hw_subframe *working_buf;
-	struct img_ipi_frameparam *frame;
-	struct mtk_imgsys_request *req = runner_work->req;
-	struct mtk_imgsys_dev *imgsys_dev = req->imgsys_pipe->imgsys_dev;
-
-	/*
-	 * Call MDP/GCE API to do HW excecution
-	 * Pass the framejob to MDP driver
-	 */
-	pm_runtime_get_sync(imgsys_dev->dev);
-
-	dev_dbg(imgsys_dev->dev, "%s +", __func__);
-	spin_lock(&req->scp_done_list.lock);
-
-	working_buf = list_first_entry(&req->scp_done_list.list,
-				       struct mtk_imgsys_hw_subframe,
-				       list_entry);
-	if (!working_buf)
-		return;
-
-	dev_dbg(imgsys_dev->dev, "%s ++", __func__);
-
-	list_del(&working_buf->list_entry);
-	req->scp_done_list.cnt--;
-	spin_unlock(&req->scp_done_list.lock);
-
-	spin_lock(&req->runner_done_list.lock);
-	list_add_tail(&working_buf->list_entry,
-			  &req->runner_done_list.list);
-	req->runner_done_list.cnt++;
-	spin_unlock(&req->runner_done_list.lock);
-
-	frame = (struct img_ipi_frameparam *)
-					working_buf->frameparam.vaddr;
-	/* send working buffer address as frame param to mdp */
-	// ToDo: mdp3 porting
-	//mdp_cmdq_sendtask(imgsys_dev->mdp_pdev, config_data,
-	//			(struct img_ipi_frameparam *)
-	//				working_buf->frameparam.vaddr,
-	//			NULL, false,
-	//			imgsys_mdp_cb_func, req);
-	dip_fake_mdp_cmdq_sendtask(req);
-	dev_dbg(imgsys_dev->dev, "%s -", __func__);
-	vfree(work);
-	return;
-
-}
-#endif
 #endif
 
 static int gce_work_pool_init(struct mtk_imgsys_dev *dev)
@@ -1429,79 +1061,6 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 	swfrm_info->req_sbuf_goft = swbuf_data->offset;
 	swfrm_info->req_sbuf_kva = gce_virt + (swbuf_data->offset);
 
-#if MTK_CM4_SUPPORT == 0
-
-	#ifdef BATCH_MODE_V3
-	// V3 batch mode added {
-	if (ipi_param->is_batch_mode) {
-		struct mtk_imgsys_hw_subframe *working_buf, *temp_wbuf;
-		struct mtk_runner_work *runner_work;
-
-		if (ipi_param->req_addr_va) {
-			req =
-			(struct mtk_imgsys_request *)ipi_param->req_addr_va;
-		} else {
-			dev_info(imgsys_dev->dev,
-				"%s: fail to get ipi_param.req_addr_va\n",
-				__func__);
-			return;
-		}
-
-		/* fill the frameparam with the returned one */
-		list_for_each_entry_safe(working_buf, temp_wbuf,
-					 &req->working_buf_list.list,
-					 list_entry) {
-			if (ipi_param->frm_param_offset ==
-				(working_buf->frameparam.scp_daddr -
-				imgsys_dev->working_buf_mem_scp_daddr)) {
-				/**
-				 * make use of the FIFO list, move the hw_buf
-				 * into the scp_done_list, and trigger the
-				 * imgsys_runner_func to handle it.
-				 */
-
-				spin_lock(&req->working_buf_list.lock);
-				list_del(&working_buf->list_entry);
-				req->working_buf_list.cnt--;
-				spin_unlock(&req->working_buf_list.lock);
-
-				spin_lock(&req->scp_done_list.lock);
-				list_add_tail(&working_buf->list_entry,
-					      &req->scp_done_list.list);
-				req->scp_done_list.cnt++;
-				spin_unlock(&req->scp_done_list.lock);
-
-				break;
-			}
-
-			dev_info(imgsys_dev->dev,
-				"%s: Fail to find working buffer, offset: 0x%llx\n",
-				__func__,
-				ipi_param->frm_param_offset);
-			return;
-		}
-
-		frameparam = (struct img_ipi_frameparam *)
-						working_buf->frameparam.vaddr;
-		if (!frameparam->dip_param.next_frame)
-			num = atomic_dec_return(&imgsys_dev->num_composing);
-		up(&imgsys_dev->sem);
-		dev_dbg(imgsys_dev->dev,
-			 "%s: frame_no(%d) back, idx(%d), composing num(%d)\n",
-			 __func__, frameparam->frame_no, frameparam->index,
-			 num);
-		runner_work = vzalloc(sizeof(struct mtk_mdpcb_work));
-		runner_work->req = req;
-		INIT_WORK(&runner_work->frame_work, dip_runner_func_batch);
-		queue_work(imgsys_dev->mdp_wq, &runner_work->frame_work);
-		dev_dbg(imgsys_dev->dev,
-			 "%s return batch_mode(-)\n", __func__);
-		return;
-	}
-	// } V3 batch mode added
-	#endif
-
-#endif
 	time_local_reddonescpStart = ktime_get_boottime_ns()/1000;
 	job_id = swfrm_info->handle;
 	pipe_id = mtk_imgsys_pipe_get_pipe_from_job_id(job_id);
@@ -1654,46 +1213,12 @@ static void imgsys_cleartoken_handler(void *data, unsigned int len, void *priv)
 #endif
 }
 
-static void imgsys_set_smvr(struct mtk_imgsys_request *req,
-					struct img_ipi_param *ipi)
-{
-	struct mtk_imgsys_dev_buffer *devbuf;
-	bool smvr = false;
-	int b;
-
-	if (!req || !ipi)
-		return;
-
-	b = is_singledev_mode(req);
-	if (!b)
-		devbuf = req->buf_map[MTK_IMGSYS_VIDEO_NODE_CTRLMETA_OUT];
-	else
-		devbuf = req->buf_map[b];
-
-	switch (devbuf->dev_fmt->format) {
-	case V4L2_META_FMT_MTISP_DESC_NORM:
-	case V4L2_META_FMT_MTISP_SDNORM:
-		smvr = false;
-		break;
-	case V4L2_META_FMT_MTISP_DESC:
-	case V4L2_META_FMT_MTISP_SD:
-		smvr = true;
-		break;
-	default:
-		pr_info("%s unknown format\n", __func__);
-	}
-
-	ipi->smvr_mode = smvr;
-}
-
 static void imgsys_sd_share_buffer(struct mtk_imgsys_request *req,
 					struct img_ipi_param *ipi_param)
 {
 	struct mtk_imgsys_dev_buffer *buf_in;
-	int b;
 
-	b = is_singledev_mode(req);
-	buf_in = req->buf_map[b];
+	buf_in = req->buf_map[MTK_IMGSYS_VIDEO_NODE_SIGDEV_NORM_OUT];
 	ipi_param->frm_param.fd = buf_in->vbb.vb2_buf.planes[0].m.fd;
 	ipi_param->frm_param.offset = buf_in->dataofst;
 }
@@ -1717,41 +1242,7 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 		req->img_fparam.frameparam.frame_no);
 	media_request_get(&req->req);
 	down(&imgsys_dev->sem);
-#if MTK_CM4_SUPPORT == 0
 
-	#ifdef BATCH_MODE_V3
-	// V3 batch mode added {
-	if (is_batch_mode(req)) {
-		ipi_param.usage = IMG_IPI_FRAME;
-		ipi_param.frm_param.handle = req->id;
-
-		/* daemon use offset to access frameparam*/
-		ipi_param.frm_param_offset =
-					req->img_fparam.frameparam.self_data.pa;
-		ipi_param.req_addr_va = (u64)req;
-		ipi_param.is_batch_mode = 1;
-		ipi_param.num_frames = (u8)req->unprocessed_count;
-
-		mutex_lock(&imgsys_dev->hw_op_lock);
-		atomic_inc(&imgsys_dev->num_composing);
-
-		ret = imgsys_send(imgsys_dev->scp_pdev, HCP_DIP_FRAME_ID,
-			&ipi_param, sizeof(ipi_param),
-			req->tstate.req_fd, 0);
-
-		if (ret)
-			dev_info(imgsys_dev->dev,
-			"%s: frame_no(%d) send SCP_IPI_DIP_FRAME failed %d\n",
-				__func__,
-				req->img_fparam.frameparam.frame_no, ret);
-		mutex_unlock(&imgsys_dev->hw_op_lock);
-		return;
-	}
-	ipi_param.is_batch_mode = 0;
-	// } V3 batch mode added
-	#endif
-
-#endif
 	/* TODO: */
 	buf = req->working_buf;
 
@@ -1776,28 +1267,11 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 	ipi_param.frm_param.handle = req->id;
 	ipi_param.req_addr_va = (u64)req;
 	/* FOR DESC and SIGDEV */
-	imgsys_set_smvr(req, &ipi_param);
+	// imgsys_set_smvr(req, &ipi_param);
+	ipi_param.smvr_mode = false;
 
-#if MTK_CM4_SUPPORT
-	ipi_param.frm_param.scp_addr = (u32)buf->frameparam.scp_daddr;
-#else
-	/* TODO */
-	if (is_singledev_mode(req)) {
-		imgsys_sd_share_buffer(req, &ipi_param);
-#ifdef USE_KERNEL_ION_BUFFER
-		ipi_param.frm_param.offset = (u32)(buf->frameparam.vaddr -
-			mtk_hcp_get_reserve_mem_virt(DIP_MEM_FOR_HW_ID));
-#endif
-	} else
-		ipi_param.frm_param.offset = (u32)(buf->frameparam.vaddr -
-			mtk_hcp_get_hwid_mem_virt(imgsys_dev->scp_pdev));
+	imgsys_sd_share_buffer(req, &ipi_param);
 
-	dev_dbg(imgsys_dev->dev, "req-fd:%d, va:%p,sva:%p, offset:%d, fd:%d\n",
-		req->tstate.req_fd,
-		buf->frameparam.vaddr,
-		mtk_hcp_get_hwid_mem_virt(imgsys_dev->scp_pdev),
-		ipi_param.frm_param.offset, ipi_param.frm_param.fd);
-#endif
 
 	mutex_lock(&imgsys_dev->hw_op_lock);
 	atomic_inc(&imgsys_dev->num_composing);
@@ -1815,10 +1289,6 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 		dev_info(imgsys_dev->dev,
 			"%s: frame_no(%d) send SCP_IPI_DIP_FRAME failed %d\n",
 			__func__, req->img_fparam.frameparam.frame_no, ret);
-		if (is_singledev_mode(req))
-			mtk_imgsys_iova_map_tbl_unmap_sd(req);
-		else if (is_desc_mode(req))
-			mtk_imgsys_iova_map_tbl_unmap(req);
 		mtk_imgsys_pipe_remove_job(req);
 		mtk_imgsys_hw_working_buf_free(imgsys_dev,
 						req->working_buf, true);
@@ -2154,7 +1624,6 @@ int mtk_imgsys_hw_streamon(struct mtk_imgsys_pipe *pipe)
 int mtk_imgsys_hw_streamoff(struct mtk_imgsys_pipe *pipe)
 {
 	struct mtk_imgsys_dev *imgsys_dev = pipe->imgsys_dev;
-	struct mtk_imgsys_dma_buf_iova_get_info *iova_info, *tmp;
 	int ret;
 
 	dev_dbg(imgsys_dev->dev,
@@ -2194,19 +1663,6 @@ int mtk_imgsys_hw_streamoff(struct mtk_imgsys_pipe *pipe)
 			__func__, imgsys_dev->imgsys_stream_cnt);
 
 		flush_fd_kva_list(imgsys_dev);
-
-		list_for_each_entry_safe(iova_info, tmp,
-					&pipe->iova_cache.list, list_entry) {
-			mtk_imgsys_put_dma_buf(iova_info->dma_buf,
-					iova_info->attach,
-					iova_info->sgt);
-			spin_lock(&pipe->iova_cache.lock);
-			list_del(&iova_info->list_entry);
-			hash_del(&iova_info->hnode);
-			spin_unlock(&pipe->iova_cache.lock);
-			vfree(iova_info);
-		}
-
 	}
 	dev_dbg(pipe->imgsys_dev->dev,
 		"%s:%s: stopped stream id(%d), stream cnt(%d)\n",
@@ -2216,6 +1672,104 @@ int mtk_imgsys_hw_streamoff(struct mtk_imgsys_pipe *pipe)
 	mutex_unlock(&imgsys_dev->hw_op_lock);
 
 	return 0;
+}
+
+static void fill_img_buf(struct mtk_imgsys_dev_buffer *dev_buf,
+			 struct header_desc_norm *desc_norm)
+{
+	struct buf_info *buf_info = &desc_norm->fparams[0][0].bufs[0];
+	dma_addr_t *dma_addr;
+	int i;
+
+	desc_norm->fparams_tnum = 1;
+
+	buf_info->buf.num_planes = dev_buf->fmt.fmt.pix_mp.num_planes;
+	buf_info->fmt.fmt.pix_mp.width = dev_buf->fmt.fmt.pix_mp.width;
+	buf_info->fmt.fmt.pix_mp.height = dev_buf->fmt.fmt.pix_mp.height;
+	buf_info->fmt.fmt.pix_mp.pixelformat = dev_buf->fmt.fmt.pix_mp.pixelformat;
+	buf_info->crop = dev_buf->crop;
+	buf_info->rotation = dev_buf->rotation;
+	buf_info->hflip = dev_buf->hflip;
+	buf_info->vflip = dev_buf->vflip;
+	buf_info->resizeratio = dev_buf->resize_ratio;
+
+	for (i = 0; i < buf_info->buf.num_planes; i++) {
+		buf_info->buf.planes[i].m.dma_buf.fd = dev_buf->vbb.planes[i].m.fd;
+		buf_info->buf.planes[i].m.dma_buf.offset = dev_buf->vbb.planes[i].data_offset;
+		dma_addr = vb2_plane_cookie(&dev_buf->vbb.vb2_buf, i);
+		buf_info->buf.planes[i].reserved[0] = *dma_addr;
+		buf_info->buf.planes[i].reserved[1] = dev_buf->vbb.vb2_buf.planes[i].dbuf->size;
+		buf_info->fmt.fmt.pix_mp.plane_fmt[i].sizeimage = dev_buf->fmt.fmt.pix_mp.plane_fmt[i].sizeimage;
+		buf_info->fmt.fmt.pix_mp.plane_fmt[i].bytesperline = dev_buf->fmt.fmt.pix_mp.plane_fmt[i].bytesperline;
+	}
+}
+
+static void fill_meta_buf(struct mtk_imgsys_dev_buffer *dev_buf,
+			  struct header_desc_norm *desc_norm)
+{
+	struct buf_info *buf_info = &desc_norm->fparams[0][0].bufs[0];
+	dma_addr_t *dma_addr;
+
+	memset(&buf_info->buf, 0, sizeof(buf_info->buf));
+
+	desc_norm->fparams_tnum = 1;
+
+	buf_info->buf.num_planes = 1;
+	buf_info->buf.planes[0].m.dma_buf.fd = dev_buf->vbb.planes[0].m.fd;
+
+	buf_info->fmt.fmt.pix_mp.width = dev_buf->fmt.fmt.meta.buffersize;
+	buf_info->fmt.fmt.pix_mp.height = 1;
+	buf_info->fmt.fmt.pix_mp.pixelformat = dev_buf->fmt.fmt.meta.dataformat;
+	buf_info->fmt.fmt.pix_mp.plane_fmt[0].sizeimage = dev_buf->fmt.fmt.meta.buffersize;
+	buf_info->fmt.fmt.pix_mp.plane_fmt[0].bytesperline = dev_buf->fmt.fmt.meta.buffersize;
+	dma_addr = vb2_plane_cookie(&dev_buf->vbb.vb2_buf, 0);
+	buf_info->buf.planes[0].reserved[0] = *dma_addr;
+	buf_info->buf.planes[0].reserved[1] = dev_buf->vbb.vb2_buf.planes[0].dbuf->size;
+}
+
+static void fill_buf_info(int idx, struct mtk_imgsys_dev_buffer *dev_buf,
+			  struct singlenode_desc_norm *sd_norm,
+			  struct mtk_imgsys_request *req)
+{
+	if (dev_buf == NULL)
+		return;
+
+	switch (idx) {
+	case MTK_IMGSYS_VIDEO_NODE_ID_SIGDEV_NORM_OUT:
+	case MTK_IMGSYS_VIDEO_NODE_ID_SIGDEV_OUT:
+		sd_norm->dmas_enable[idx][0] = 1;
+		return;
+	case MTK_IMGSYS_VIDEO_NODE_ID_TUNING_OUT:
+		sd_norm->dmas_enable[idx][0] = 1;
+		fill_meta_buf(dev_buf, &sd_norm->tuning_meta);
+		break;
+	case MTK_IMGSYS_VIDEO_NODE_ID_CTRLMETA_OUT:
+		fill_meta_buf(dev_buf, &sd_norm->ctrl_meta);
+		break;
+	default:
+		sd_norm->dmas_enable[idx][0] = 1;
+		fill_img_buf(dev_buf, &sd_norm->dmas[idx]);
+		break;
+	}
+}
+
+static void fill_singledev_buf(struct mtk_imgsys_request *req)
+{
+	struct mtk_imgsys_dev_buffer *sd_buf = req->buf_map[MTK_IMGSYS_VIDEO_NODE_SIGDEV_NORM_OUT];
+	struct singlenode_desc_norm *sd_norm;
+	int i;
+
+	mtk_imgsys_kva_cache(sd_buf);
+	sd_norm = (struct singlenode_desc_norm *)sd_buf->va_daddr[0];
+
+	if (!req->buf_map[MTK_IMGSYS_VIDEO_NODE_CTRLMETA_OUT])
+		return;
+
+	dma_buf_begin_cpu_access(sd_buf->dma_buf_putkva, DMA_BIDIRECTIONAL);
+	memset(sd_norm, 0, sizeof(*sd_norm));
+	for (i = 0; i < req->imgsys_pipe->desc->total_queues; i++)
+		fill_buf_info(i, req->buf_map[i], sd_norm, req);
+	dma_buf_end_cpu_access(sd_buf->dma_buf_putkva, DMA_BIDIRECTIONAL);
 }
 
 static void iova_worker(struct work_struct *work)
@@ -2231,21 +1785,12 @@ static void iova_worker(struct work_struct *work)
 
 	IMGSYS_SYSTRACE_BEGIN("ReqFd:%d\n", req->tstate.req_fd);
 
-	if (is_singledev_mode(req)) {
-		/* TODO: zero shared buffer */
-		param = req->working_buf->frameparam.vaddr;
-		if (param)
-			memset(param, 0, sizeof(*param));
+	fill_singledev_buf(req);
 
-		mtk_imgsys_sd_desc_map_iova(req);
-	} else if (is_desc_mode(req)) {
-		/* TODO: zero shared buffer */
-		param = req->working_buf->frameparam.vaddr;
-		if (param)
-			memset(param, 0, sizeof(*param));
-
-		mtk_imgsys_desc_map_iova(req);
-	}
+	/* TODO: zero shared buffer */
+	param = req->working_buf->frameparam.vaddr;
+	if (param)
+		memset(param, 0, sizeof(*param));
 
 	imgsys_dev = req->imgsys_pipe->imgsys_dev;
 	// buf = req->working_buf;
@@ -2282,22 +1827,7 @@ void mtk_imgsys_hw_enqueue(struct mtk_imgsys_dev *imgsys_dev,
 	buf->frameparam.vaddr = 0;
 #endif
 
-	if (is_singledev_mode(req))
-		mtk_imgsys_singledevice_ipi_params_config(req);
-	else {
-#ifdef BATCH_MODE_V3
-		if (!is_batch_mode(req))
-			mtk_imgsys_std_ipi_params_config(req);
-#else
-#ifdef DESC_SUPPORT
-		if (is_desc_mode(req))
-			mtk_imgsys_desc_ipi_params_config(req);
-		else
-			mtk_imgsys_std_ipi_params_config(req);
-#endif
-			mtk_imgsys_std_ipi_params_config(req);
-#endif
-	}
+	mtk_imgsys_singledevice_ipi_params_config(req);
 
 	req->tstate.time_composingEnd = ktime_get_boottime_ns()/1000;
 

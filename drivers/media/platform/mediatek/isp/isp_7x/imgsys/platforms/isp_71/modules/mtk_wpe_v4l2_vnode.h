@@ -276,7 +276,22 @@ static const struct mtk_imgsys_dev_format wpe_wpei_fmts[] = {
 		.num_planes = 1,
 		.buffer_size = sizeof(struct header_desc_norm),
 	},
-
+	{
+		.format = V4L2_PIX_FMT_MTISP_NV12_12P,
+		.num_planes = 1,
+	},
+	{
+		.format = V4L2_PIX_FMT_YUV_2P010P,
+		.num_planes = 2,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_NV12_10P,
+		.num_planes = 1,
+	},
+	{
+		.format = V4L2_PIX_FMT_YUV_2P012P,
+		.num_planes = 2,
+	},
 };
 
 static const struct mtk_imgsys_dev_format wpe_veci_fmts[] = {
@@ -285,7 +300,7 @@ static const struct mtk_imgsys_dev_format wpe_veci_fmts[] = {
 		.format = V4L2_PIX_FMT_WARP2P,
 		.depth = { 32 },
 		.row_depth = { 32 },
-		.num_planes = 1,
+		.num_planes = 2,
 		.num_cplanes = 2,
 	},
 	/* Must have for SMVR/Multis-cale for every video_device nodes */
@@ -548,7 +563,22 @@ static const struct mtk_imgsys_dev_format wpe_wpeo_fmts[] = {
 		.num_planes = 1,
 		.buffer_size = sizeof(struct header_desc_norm),
 	},
-
+	{
+		.format = V4L2_PIX_FMT_MTISP_NV12_12P,
+		.num_planes = 1,
+	},
+	{
+		.format = V4L2_PIX_FMT_YUV_2P010P,
+		.num_planes = 2,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_NV12_10P,
+		.num_planes = 1,
+	},
+	{
+		.format = V4L2_PIX_FMT_YUV_2P012P,
+		.num_planes = 2,
+	},
 };
 
 static const struct mtk_imgsys_dev_format wpe_msko_fmts[] = {
@@ -639,6 +669,7 @@ static const struct mtk_imgsys_video_device_desc wpe_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "WPE main image input",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_WVECI_OUT,
@@ -657,6 +688,7 @@ static const struct mtk_imgsys_video_device_desc wpe_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "WarpMap input",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_WPSP_COEFI_OUT,
@@ -675,6 +707,7 @@ static const struct mtk_imgsys_video_device_desc wpe_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "PSP coef. table input",
+		.supports_ctrls = true,
 	},
 	/* WPE_EIS Output Video Node */
 	{
@@ -694,6 +727,7 @@ static const struct mtk_imgsys_video_device_desc wpe_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "WPE image output",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_WMSKO_CAPTURE,
@@ -712,6 +746,7 @@ static const struct mtk_imgsys_video_device_desc wpe_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "WPE valid map output",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_WTWPEI_OUT,
@@ -730,6 +765,7 @@ static const struct mtk_imgsys_video_device_desc wpe_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "WPE main image input",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_WTVECI_OUT,
@@ -748,6 +784,7 @@ static const struct mtk_imgsys_video_device_desc wpe_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "WarpMap input",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_WTPSP_COEFI_OUT,
@@ -766,6 +803,7 @@ static const struct mtk_imgsys_video_device_desc wpe_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "PSP coef. table input",
+		.supports_ctrls = true,
 	},
 	/* WPE_TNR Output Video Node */
 	{
@@ -785,6 +823,7 @@ static const struct mtk_imgsys_video_device_desc wpe_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "WPE image output",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_WTMSKO_CAPTURE,
@@ -803,6 +842,7 @@ static const struct mtk_imgsys_video_device_desc wpe_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "WPE valid map output",
+		.supports_ctrls = true,
 	},
 };
 

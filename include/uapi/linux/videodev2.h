@@ -907,6 +907,10 @@ struct v4l2_pix_format {
 #define V4L2_PIX_FMT_FLAG_PREMUL_ALPHA	0x00000001
 #define V4L2_PIX_FMT_FLAG_SET_CSC	0x00000002
 
+#define V4L2_PIX_FMT_MTISP_Y32  v4l2_fourcc('M', 'T', '3', '2')
+#define V4L2_PIX_FMT_MTISP_Y16   v4l2_fourcc('M', 'T', '1', '6')
+#define V4L2_PIX_FMT_MTISP_Y8   v4l2_fourcc('M', 'T', '0', '8')
+
 /*
  *	F O R M A T   E N U M E R A T I O N
  */
