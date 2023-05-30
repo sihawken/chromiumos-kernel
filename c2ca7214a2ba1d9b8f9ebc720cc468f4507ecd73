@@ -33,6 +33,24 @@
       "message": "Why are we using a lock, whereas the documentation https://docs.kernel.org/core-api/xarray.html#c.xa_destroy says locking is normally not needed?",
       "revId": "c2ca7214a2ba1d9b8f9ebc720cc468f4507ecd73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ef7fb29_e34f4092",
+        "filename": "include/linux/cam/cam-namespace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-05-30T04:13:16Z",
+      "side": 1,
+      "message": "Like I said in the chat - a bunch of functions rely on RCU (IOW don\u0027t take xa lock) and we don\u0027t protect objects with RCU\n\n```\nxa_for_each()\nxa_for_each_start()\nxa_for_each_range()\nxa_find()\n```\n\nSo for the time being (as a first Xarray conversion step) we continue using the lock.",
+      "parentUuid": "c11acbf0_d1cfddef",
+      "revId": "c2ca7214a2ba1d9b8f9ebc720cc468f4507ecd73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
