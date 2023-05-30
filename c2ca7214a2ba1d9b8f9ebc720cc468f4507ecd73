@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef733374_e1e607f4",
+        "filename": "include/linux/cam/cam-namespace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-05-30T01:29:20Z",
+      "side": 1,
+      "message": "s/IDR/XArray ?",
+      "revId": "c2ca7214a2ba1d9b8f9ebc720cc468f4507ecd73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c11acbf0_d1cfddef",
+        "filename": "include/linux/cam/cam-namespace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-05-30T01:29:20Z",
+      "side": 1,
+      "message": "Why are we using a lock, whereas the documentation https://docs.kernel.org/core-api/xarray.html#c.xa_destroy says locking is normally not needed?",
+      "revId": "c2ca7214a2ba1d9b8f9ebc720cc468f4507ecd73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
