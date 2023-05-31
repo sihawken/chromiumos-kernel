@@ -7,6 +7,7 @@
  * Copyright © 2021-2022 Microsoft Corporation
  */
 
+#include <limits.h>
 #include <linux/atomic.h>
 #include <linux/bitops.h>
 #include <linux/bits.h>
@@ -28,7 +29,13 @@
 #include <linux/types.h>
 #include <linux/wait_bit.h>
 #include <linux/workqueue.h>
+// #include <sys/syslimits.h>
 #include <uapi/linux/landlock.h>
+// #include <unistd.h>
+//        #include <stdio.h>
+#include <linux/module.h>
+#include <linux/sched/mm.h>
+#include <linux/security.h>
 
 #include "common.h"
 #include "cred.h"
@@ -1162,11 +1169,143 @@ static inline access_mask_t get_file_access(const struct file *const file)
 	return access;
 }
 
+static int contains_unprintable_x(const char *source, size_t len)
+{
+	const unsigned char *p;
+	for (p = source; p < (const unsigned char *)source + len; p++) {
+		if (*p == '"' || *p < 0x20 || *p > 0x7e)
+			return 1;
+	}
+	return 0;
+}
+
+static char *hex_printable_x(const char *source, size_t len)
+{
+	size_t i;
+	char *dest, *ptr;
+	const char *hex = "0123456789ABCDEF";
+
+	/* Need to double the length of the string, plus a NULL. */
+	if (len > (INT_MAX - 1) / 2)
+		return NULL;
+	dest = kmalloc((len * 2) + 1, GFP_KERNEL);
+	if (!dest)
+		return NULL;
+
+	for (ptr = dest, i = 0; i < len; i++) {
+		*ptr++ = hex[(source[i] & 0xF0) >> 4];
+		*ptr++ = hex[source[i] & 0x0F];
+	}
+	*ptr = '\0';
+
+	return dest;
+}
+
+static char *quoted_printable_x(const char *source, size_t len)
+{
+	char *dest;
+
+	/* Need to add 2 double quotes and a NULL. */
+	if (len > INT_MAX - 3)
+		return NULL;
+	dest = kmalloc(len + 3, GFP_KERNEL);
+	if (!dest)
+		return NULL;
+
+	dest[0] = '"';
+	strncpy(dest + 1, source, len);
+	dest[len + 1] = '"';
+	dest[len + 2] = '\0';
+	return dest;
+}
+
+/* Return a string that has been sanitized and is safe to log. It is either
+ * in double-quotes, or is a series of hex digits.
+ */
+char *printable_x(char *source, size_t max_len)
+{
+	size_t len;
+
+	if (!source)
+		return NULL;
+
+	len = strnlen(source, max_len);
+	if (contains_unprintable_x(source, len))
+		return hex_printable_x(source, len);
+	else
+		return quoted_printable_x(source, len);
+}
+
+char *printable_x_cmdline(struct task_struct *task)
+{
+	char *buffer = NULL, *sanitized;
+	int res, i;
+	unsigned int len;
+	struct mm_struct *mm;
+
+	mm = get_task_mm(task);
+	if (!mm)
+		goto out;
+
+	if (!mm->arg_end)
+		goto out_mm;	/* Shh! No looking before we're done */
+
+	buffer = kmalloc(PAGE_SIZE, GFP_KERNEL);
+	if (!buffer)
+		goto out_mm;
+
+	len = mm->arg_end - mm->arg_start;
+
+	if (len > PAGE_SIZE)
+		len = PAGE_SIZE;
+
+	res = access_process_vm(task, mm->arg_start, buffer, len, 0);
+	/* Space-fill NULLs. */
+	if (res > 1)
+		for (i = 0; i < 2; ++i)
+		// for (i = 0; i < res - 2; ++i)
+			if (buffer[i] == '\0')
+				buffer[i] = ' ';
+
+	/* Make sure the buffer is always NULL-terminated. */
+	buffer[PAGE_SIZE-1] = 0;
+
+	/* Make sure result is printable_x. */
+	sanitized = printable_x(buffer, res);
+	kfree(buffer);
+	buffer = sanitized;
+
+out_mm:
+	mmput(mm);
+out:
+	return buffer;
+}
+
+static void audit_hook(struct file *const file)
+{
+	char* pathname = NULL;
+	char* p = NULL;
+	char* cmd = printable_x_cmdline(current);
+	// /* We will allow 11 spaces for ' (deleted)' to be appended */
+	pathname = kmalloc(PATH_MAX+11,GFP_KERNEL);
+	p = d_path( &file->f_path, pathname, PATH_MAX+11);
+	// if (IS_ERR(p)) { /* Should never happen since we send PATH_MAX */
+	// 	/* FIXME: can we save some information here? */
+	printk("Denied file access based on Landlock policy: %s. Process: %s.\n", p, cmd);
+}
+
+
 static int hook_file_open(struct file *const file)
 {
 	const struct landlock_ruleset *const dom =
 		landlock_get_current_domain();
+	int ret;
 
+	// // /* We will allow 11 spaces for ' (deleted)' to be appended */
+	// pathname = kmalloc(PATH_MAX+11,GFP_KERNEL);
+	// p = d_path( &file->f_path, pathname, PATH_MAX+11);
+	// // if (IS_ERR(p)) { /* Should never happen since we send PATH_MAX */
+	// // 	/* FIXME: can we save some information here? */
 	if (!dom)
 		return 0;
 	/*
@@ -1174,7 +1313,13 @@ static int hook_file_open(struct file *const file)
 	 * return 0.  This case will be handled with a future Landlock
 	 * evolution.
 	 */
-	return check_access_path(dom, &file->f_path, get_file_access(file));
+	ret = check_access_path(dom, &file->f_path, get_file_access(file));
+	if (ret) {
+		audit_hook(file);
+	}
+	
+	
+	return ret;
 }
 
 static struct security_hook_list landlock_hooks[] __lsm_ro_after_init = {
