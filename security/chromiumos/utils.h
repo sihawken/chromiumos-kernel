@@ -27,4 +27,7 @@
 char *printable(char *source, size_t max_len);
 char *printable_cmdline(struct task_struct *task);
 
+// EXPORT_SYMBOL_Z(printable_cmdline);
+// EXPORT_SYMBOL(printable_cmdline);
+
 #endif /* _SECURITY_CHROMIUMOS_UTILS_H */
