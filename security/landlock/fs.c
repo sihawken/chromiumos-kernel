@@ -7,6 +7,7 @@
  * Copyright © 2021-2022 Microsoft Corporation
  */
 
+#include <limits.h>
 #include <linux/atomic.h>
 #include <linux/bitops.h>
 #include <linux/bits.h>
@@ -28,7 +29,10 @@
 #include <linux/types.h>
 #include <linux/wait_bit.h>
 #include <linux/workqueue.h>
+// #include <sys/syslimits.h>
 #include <uapi/linux/landlock.h>
+// #include <unistd.h>
+//        #include <stdio.h>
 
 #include "common.h"
 #include "cred.h"
@@ -1166,9 +1170,19 @@ static int hook_file_open(struct file *const file)
 {
 	const struct landlock_ruleset *const dom =
 		landlock_get_current_domain();
+	char *pathname = NULL;
+	char *p= NULL;
+
+	// /* We will allow 11 spaces for ' (deleted)' to be appended */
+	pathname = kmalloc(PATH_MAX+11,GFP_KERNEL);
+	p = d_path( &file->f_path, pathname, PATH_MAX+11);
+	// if (IS_ERR(p)) { /* Should never happen since we send PATH_MAX */
+	// 	/* FIXME: can we save some information here? */
 
 	if (!dom)
 		return 0;
+	printk("Denied open based on Landlock policy: %s \n", p);
+
 	/*
 	 * Because a file may be opened with O_PATH, get_file_access() may
 	 * return 0.  This case will be handled with a future Landlock
