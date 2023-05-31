@@ -7,6 +7,7 @@
  * Copyright © 2021-2022 Microsoft Corporation
  */
 
+#include <limits.h>
 #include <linux/atomic.h>
 #include <linux/bitops.h>
 #include <linux/bits.h>
@@ -29,7 +30,11 @@
 #include <linux/wait_bit.h>
 #include <linux/workqueue.h>
 #include <uapi/linux/landlock.h>
+#include <linux/module.h>
+#include <linux/sched/mm.h>
+#include <linux/security.h>
 
+#include "audit_util.h"
 #include "common.h"
 #include "cred.h"
 #include "fs.h"
@@ -1039,6 +1044,7 @@ static int hook_sb_mount(const char *const dev_name,
 {
 	if (!landlock_get_current_domain())
 		return 0;
+	// TODO: audit.
 	return -EPERM;
 }
 
@@ -1047,6 +1053,7 @@ static int hook_move_mount(const struct path *const from_path,
 {
 	if (!landlock_get_current_domain())
 		return 0;
+	// TODO: audit.
 	return -EPERM;
 }
 
@@ -1058,6 +1065,7 @@ static int hook_sb_umount(struct vfsmount *const mnt, const int flags)
 {
 	if (!landlock_get_current_domain())
 		return 0;
+	// TODO: audit.
 	return -EPERM;
 }
 
@@ -1090,8 +1098,13 @@ static int hook_path_link(struct dentry *const old_dentry,
 			  const struct path *const new_dir,
 			  struct dentry *const new_dentry)
 {
-	return current_check_refer_path(old_dentry, new_dir, new_dentry, false,
+	int ret = current_check_refer_path(old_dentry, new_dir, new_dentry, false,
 					false);
+
+	// TODO: audit
+
+	
+	return ret;
 }
 
 static int hook_path_rename(const struct path *const old_dir,
@@ -1101,14 +1114,24 @@ static int hook_path_rename(const struct path *const old_dir,
 			    const unsigned int flags)
 {
 	/* old_dir refers to old_dentry->d_parent and new_dir->mnt */
-	return current_check_refer_path(old_dentry, new_dir, new_dentry, true,
+	int ret = current_check_refer_path(old_dentry, new_dir, new_dentry, true,
 					!!(flags & RENAME_EXCHANGE));
+	
+	// TODO: audit.
+
+	
+	return ret;
 }
 
 static int hook_path_mkdir(const struct path *const dir,
 			   struct dentry *const dentry, const umode_t mode)
 {
-	return current_check_access_path(dir, LANDLOCK_ACCESS_FS_MAKE_DIR);
+	int ret = current_check_access_path(dir, LANDLOCK_ACCESS_FS_MAKE_DIR);
+
+	if (ret) 
+		audit_hook_dir(dir, "mkdir");
+	
+	return ret;
 }
 
 static int hook_path_mknod(const struct path *const dir,
@@ -1117,17 +1140,28 @@ static int hook_path_mknod(const struct path *const dir,
 {
 	const struct landlock_ruleset *const dom =
 		landlock_get_current_domain();
+	int ret;
 
 	if (!dom)
 		return 0;
-	return check_access_path(dom, dir, get_mode_access(mode));
+
+	ret = check_access_path(dom, dir, get_mode_access(mode));
+	if (ret)
+		audit_hook_dir(dir, "mknod");
+	return ret;
 }
 
 static int hook_path_symlink(const struct path *const dir,
 			     struct dentry *const dentry,
 			     const char *const old_name)
 {
-	return current_check_access_path(dir, LANDLOCK_ACCESS_FS_MAKE_SYM);
+	int ret = current_check_access_path(dir, LANDLOCK_ACCESS_FS_MAKE_SYM);
+
+	// TODO: audit.
+	if (ret)
+		audit_hook_dir(dir, "symlink");
+
+	return ret;
 }
 
 static int hook_path_unlink(const struct path *const dir,
@@ -1139,7 +1173,12 @@ static int hook_path_unlink(const struct path *const dir,
 static int hook_path_rmdir(const struct path *const dir,
 			   struct dentry *const dentry)
 {
-	return current_check_access_path(dir, LANDLOCK_ACCESS_FS_REMOVE_DIR);
+	int ret = current_check_access_path(dir, LANDLOCK_ACCESS_FS_REMOVE_DIR);
+	
+	if (ret) 
+		audit_hook_dir(dir, "rmdir");
+
+	return ret;
 }
 
 /* File hooks */
@@ -1166,7 +1205,7 @@ static int hook_file_open(struct file *const file)
 {
 	const struct landlock_ruleset *const dom =
 		landlock_get_current_domain();
-
+	int ret;
 	if (!dom)
 		return 0;
 	/*
@@ -1174,7 +1213,12 @@ static int hook_file_open(struct file *const file)
 	 * return 0.  This case will be handled with a future Landlock
 	 * evolution.
 	 */
-	return check_access_path(dom, &file->f_path, get_file_access(file));
+	ret = check_access_path(dom, &file->f_path, get_file_access(file));
+	if (ret) {
+		audit_hook(file, "open");
+	}
+
+	return ret;
 }
 
 static struct security_hook_list landlock_hooks[] __lsm_ro_after_init = {
