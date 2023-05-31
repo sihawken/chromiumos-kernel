@@ -11,7 +11,7 @@ mtk-cam-isp-objs := mtk_cam.o mtk_cam-raw.o mtk_cam-pool.o mtk_cam_pm.o \
 		    mtk_cam-debug.o \
 		    mtk_cam-sv.o \
 		    mtk_cam-raw_debug.o \
-		    mtk_cam-feature.o mtk_cam-timesync.o
+		    mtk_cam-feature.o mtk_cam-timesync.o mtk_cam_vb2-dma-contig.o
 
 mtk-cam-plat-util-objs :=  mtk_cam-plat-util.o
 
