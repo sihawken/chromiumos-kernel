@@ -8,6 +8,7 @@
 
 #include <linux/interrupt.h>
 #include <linux/irq.h>
+#include <linux/kgdb.h>
 #include <linux/nmi.h>
 #include <linux/smp.h>
 
@@ -40,6 +41,7 @@ void arch_trigger_cpumask_backtrace(const cpumask_t *mask, bool exclude_self)
 static irqreturn_t ipi_debug_handler(int irq, void *data)
 {
 	irqreturn_t ret = IRQ_NONE;
+	unsigned int cpu = smp_processor_id();
 
 	/*
 	 * NOTE: Just like in arch_trigger_cpumask_backtrace(), we're calling
@@ -47,6 +49,9 @@ static irqreturn_t ipi_debug_handler(int irq, void *data)
 	 * are using a regulaor IPI.
 	 */
 	if (nmi_cpu_backtrace(get_irq_regs()))
+		ret = IRQ_HANDLED;
+
+	if (!kgdb_nmicallback(cpu, get_irq_regs()))
 		ret = IRQ_HANDLED;
 
 	return ret;
