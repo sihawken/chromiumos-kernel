@@ -69,6 +69,24 @@
       "parentUuid": "7ef7fb29_e34f4092",
       "revId": "c2ca7214a2ba1d9b8f9ebc720cc468f4507ecd73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4be71ef0_cdedbc90",
+        "filename": "include/linux/cam/cam-namespace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-06-01T08:26:01Z",
+      "side": 1,
+      "message": "We ideally want to use what `Xarray` needs. We use rw-semaphore right now because this patch is just a first step convection towards `Xarray` use and I simply didn\u0027t have time to figure out all the details before my vacation started.\n\nWe take our lock at this point so that insert/erase (add/remove object) doesn\u0027t race with `xa_for_each()` (objects enumeration). I assume that what `Xarray` would want from us is to perform `xa_for_each()` under `xa_lock`, which is... not what I\u0027m keen to do, to be honest, because this:\n1) makes us walk namespace (`Xarray`) under disable preemption\n2) it puts a very tight limit on what we can do from `xa_for_each()`, e.g. if we want some operations that can schedule for a particular object during `xa_for_each()` then we cannot call them directly. From this point of view I tend to like our current implementation better - rw-semaphore at least permits schedulable operations from the namespace walk path.\n\nSo alternative here is to `xa_for_each()` under `RCU`, which is not super awesome, because this then forces us to synchronize `RCU` on insert/erase... which we have done before and we know it hurts - `RCU` is not for the cases when one has lots of modifications (insert/erase) `RCU` is for the opposite: lots of reads and a few writes.\n\nSo considering all of these I decided to keep rw-semaphore for the time being, until we figure out how to use `Xarray` properly, or jump to something else. I personally don\u0027t know why `IDR` was deprecated, it sort of works fine for us.",
+      "parentUuid": "99a2e2af_df6a37fb",
+      "revId": "c2ca7214a2ba1d9b8f9ebc720cc468f4507ecd73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
