@@ -46,6 +46,30 @@
       },
       "revId": "0a6e6ed7510a7628e93349650d799b353f3926ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3095d321_d99961d7",
+        "filename": "drivers/gpu/drm/i915/display/intel_display_power_well.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1340962
+      },
+      "writtenOn": "2023-06-01T22:00:47Z",
+      "side": 1,
+      "message": "Correct, and that\u0027s unfortunate, because this ternary form is [a GCC extension](https://gcc.gnu.org/onlinedocs/gcc/Conditionals.html), and not a C++ standard. So I am worried about bringing it as is...",
+      "parentUuid": "774dada6_ee5b1526",
+      "range": {
+        "startLine": 255,
+        "startChar": 48,
+        "endLine": 255,
+        "endChar": 53
+      },
+      "revId": "0a6e6ed7510a7628e93349650d799b353f3926ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
