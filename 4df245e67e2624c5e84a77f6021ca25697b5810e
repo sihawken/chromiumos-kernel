@@ -86,6 +86,24 @@
       "message": "Can you take a look at the Reattach command in wpa_supplicant and see if this breaks that? We use this to request a re-connection to the same BSS.",
       "revId": "4df245e67e2624c5e84a77f6021ca25697b5810e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ea0db0_eb11f779",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360284
+      },
+      "writtenOn": "2023-06-02T21:47:10Z",
+      "side": 1,
+      "message": "Good idea. Looking at the code I think we should be safe since AFAICT Reattach just winds up plugging into the normal connection paths with some modified scan parameters.",
+      "parentUuid": "6660112c_779c1c36",
+      "revId": "4df245e67e2624c5e84a77f6021ca25697b5810e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
