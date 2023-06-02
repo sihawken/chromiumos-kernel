@@ -1652,8 +1652,7 @@ static int mtk_dp_training(struct mtk_dp *mtk_dp)
 	int ret;
 	u8 lane_count, link_rate, train_limit, max_link_rate;
 
-	link_rate = min_t(u8, mtk_dp->max_linkrate,
-			  mtk_dp->rx_cap[DP_MAX_LINK_RATE]);
+	link_rate = 0x14;
 	max_link_rate = link_rate;
 	lane_count = min_t(u8, mtk_dp->max_lanes,
 			   drm_dp_max_lane_count(mtk_dp->rx_cap));
