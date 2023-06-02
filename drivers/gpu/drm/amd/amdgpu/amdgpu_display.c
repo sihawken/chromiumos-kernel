@@ -513,6 +513,7 @@ uint32_t amdgpu_display_supported_domains(struct amdgpu_device *adev,
 	 * APUs. So force the BO placement to VRAM in case this architecture
 	 * will not allow USWC mappings.
 	 * Also, don't allow GTT domain if the BO doesn't have USWC flag set.
+         * Adding an inconsequential comment for testing b/277944693.
 	 */
 	if ((bo_flags & AMDGPU_GEM_CREATE_CPU_GTT_USWC) &&
 	    amdgpu_bo_support_uswc(bo_flags) &&
