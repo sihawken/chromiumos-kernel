@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed6565de_721965a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-05T11:26:14Z",
+      "side": 1,
+      "message": "Add `BUG\u003db:281452358` for tracking purpose, and also `TEST\u003d`",
+      "revId": "732a7bdc946e390e57c0466d4e201fbaa235faee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "367f4c01_bff19cb1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-05T11:26:14Z",
+      "side": 1,
+      "message": "Do not make text based file executable.",
+      "revId": "732a7bdc946e390e57c0466d4e201fbaa235faee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
