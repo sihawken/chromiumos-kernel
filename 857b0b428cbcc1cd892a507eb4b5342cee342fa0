@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe386ed8_d50d103c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-05T06:16:27Z",
+      "side": 1,
+      "message": "A note: we might be able to skip this patch in our 6.1 tree given this should have no functional impact. (it\u0027s just a clean up IIUC)\nOn the other hand we need to make sure maintainer picks up this missing patch in upstream.",
+      "revId": "857b0b428cbcc1cd892a507eb4b5342cee342fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
