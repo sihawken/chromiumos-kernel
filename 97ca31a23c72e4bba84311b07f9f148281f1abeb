@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fd85e12_6940753a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-05T07:38:33Z",
+      "side": 1,
+      "message": "(no need to bother the maintainer, this is our downstream backport)",
+      "revId": "97ca31a23c72e4bba84311b07f9f148281f1abeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
