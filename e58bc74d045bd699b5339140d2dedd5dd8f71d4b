@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d18d06a3_23bb13cc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-06T11:40:39Z",
+      "side": 1,
+      "message": "nit: conventionally node names use `-` instead of `_`. (and below)\nOn the other hand, labels use `_` so they are fine.",
+      "range": {
+        "startLine": 1527,
+        "startChar": 25,
+        "endLine": 1527,
+        "endChar": 26
+      },
+      "revId": "e58bc74d045bd699b5339140d2dedd5dd8f71d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
