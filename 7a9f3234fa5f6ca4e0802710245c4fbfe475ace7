@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fed4db8d_a7ee1e35",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-06-06T20:58:55Z",
+      "side": 1,
+      "message": "Please see my comment on making pagetypeinfo_op being globally accessible.",
+      "parentUuid": "1ed80032_dca7a577",
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb0da6c4_d839a323",
         "filename": "drivers/base/power/main.c",
         "patchSetId": 5
@@ -48,6 +66,24 @@
       "writtenOn": "2023-06-06T20:31:58Z",
       "side": 1,
       "message": "This seems more likely to be accepted if it\u0027s as identical as possible to the code you duplicated it from. Suggestion: duplicate `traverse` from seq_file.c here with as few changes as possible. I suspect you need to make no changes at all! The function must be called in loop, and will allocate and fill a buffer with the text we want to show. Then create a separate function `printk_seq_file` or something which prints off that buffer. Finish with a buffer de-allocation.\n\nWDYT?",
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd1562da_76af1445",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-06-06T20:58:55Z",
+      "side": 1,
+      "message": "The original taverse function takes offset as an additional parameter that doesn\u0027t apply in our case here. I like the idea to separate out the printk_seq_file though and will make the change.",
+      "parentUuid": "cb0da6c4_d839a323",
       "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12fa9c02_4607ee61",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-06-06T20:58:55Z",
+      "side": 1,
+      "message": "Please see my comment on making pagetypeinfo_op being globally accessible.\nThere is no need to surround this with CONFIG_PROC_FS for the way the code is now. I intend to avoid compile time dependencies and the way the code is implemented now, the callback to pagetypeinfo_op functions will happen only if pagetypeinfo_seq_file.op is not null.",
+      "parentUuid": "540ec620_92440efb",
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f6d2691_0149fb0f",
         "filename": "drivers/base/power/main.c",
         "patchSetId": 5
@@ -82,6 +136,24 @@
       "writtenOn": "2023-06-06T20:31:58Z",
       "side": 1,
       "message": "I suspect you can remove this change completely.",
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "363a86b0_3c0c3e08",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-06-06T20:58:55Z",
+      "side": 1,
+      "message": "Please see my comment on making pagetypeinfo_op being globally accessible.",
+      "parentUuid": "3f6d2691_0149fb0f",
       "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +177,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9ca4e1b_a98b4e0c",
+        "filename": "include/linux/pm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-06-06T20:58:55Z",
+      "side": 1,
+      "message": "Please see my comment on making pagetypeinfo_op being globally accessible.",
+      "parentUuid": "31816786_799f8f2d",
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "386da608_8f341df5",
         "filename": "mm/vmstat.c",
         "patchSetId": 5
@@ -122,6 +212,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4abe2994_a471327f",
+        "filename": "mm/vmstat.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-06-06T20:58:55Z",
+      "side": 1,
+      "message": "Why should we make pagetypeinfo_op globally accessible? If we make it globally accessiblle, pagetypeinfo_op may be end up being used in other places in the kernel and we don\u0027t want that. Instead what I have done is to expose pagetypeinfo_op only to dpm driver.",
+      "parentUuid": "386da608_8f341df5",
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ee60782_481c4ea3",
         "filename": "mm/vmstat.c",
         "patchSetId": 5
@@ -133,6 +241,30 @@
       "writtenOn": "2023-06-06T20:31:58Z",
       "side": 1,
       "message": "I think you can remove this change completely.",
+      "range": {
+        "startLine": 2090,
+        "startChar": 1,
+        "endLine": 2092,
+        "endChar": 6
+      },
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e59a6f_7b28365c",
+        "filename": "mm/vmstat.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-06-06T20:58:55Z",
+      "side": 1,
+      "message": "Please see my comment on making pagetypeinfo_op being globally accessible.",
+      "parentUuid": "9ee60782_481c4ea3",
       "range": {
         "startLine": 2090,
         "startChar": 1,
