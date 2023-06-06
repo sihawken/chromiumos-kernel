@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8afb07cd_32fe8021",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-06-06T22:30:20Z",
+      "side": 1,
+      "message": "Generally I prefer to not put structures in stack... scars from spending hours trying to root casue stack overrun issues. And your suggestion depends on pagetypeinfo_op being global but I don\u0027t think it should not be global.",
+      "parentUuid": "ca2afc9b_2394133b",
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f6d2691_0149fb0f",
         "filename": "drivers/base/power/main.c",
         "patchSetId": 5
@@ -260,6 +278,24 @@
       "side": 1,
       "message": "How could a globally accessible`pagetypeinfo_op` be used inadvertently in another part of the kernel? It\u0027s not declared in any header file. So a user would have to manually declare it `extern` by which point they fully realize they\u0027re doing silly stuff. And if it did get accessed, what\u0027s the harm - it\u0027s a const, right?",
       "parentUuid": "4abe2994_a471327f",
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51ca2037_336c97ed",
+        "filename": "mm/vmstat.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-06-06T22:30:20Z",
+      "side": 1,
+      "message": "Not inadvertently. Once something is available global, other parts of kernel may intentionally start using it and reviewers may not spot it as it is already available global. It is a good practice to be restrictive as much as possible. Why make it global while there are other ways to accomplish this being as restrictive as possible.",
+      "parentUuid": "b5a0e373_5b42a32d",
       "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
