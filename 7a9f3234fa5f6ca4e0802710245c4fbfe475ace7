@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca2afc9b_2394133b",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-06-06T21:18:32Z",
+      "side": 1,
+      "message": "Specifically regarding `seq_file` being a global - why does it need to be a global? Global variables introduce thread risk and take up space. Imagine if multiple timers call this function concurrently (with a different `timer_list *t` argument of course). I presume it\u0027s unlikely but why take the risk? What\u0027s preventing us from declaring this on the stack?",
+      "parentUuid": "12fa9c02_4607ee61",
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f6d2691_0149fb0f",
         "filename": "drivers/base/power/main.c",
         "patchSetId": 5
@@ -224,6 +242,24 @@
       "side": 1,
       "message": "Why should we make pagetypeinfo_op globally accessible? If we make it globally accessiblle, pagetypeinfo_op may be end up being used in other places in the kernel and we don\u0027t want that. Instead what I have done is to expose pagetypeinfo_op only to dpm driver.",
       "parentUuid": "386da608_8f341df5",
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a0e373_5b42a32d",
+        "filename": "mm/vmstat.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-06-06T21:18:32Z",
+      "side": 1,
+      "message": "How could a globally accessible`pagetypeinfo_op` be used inadvertently in another part of the kernel? It\u0027s not declared in any header file. So a user would have to manually declare it `extern` by which point they fully realize they\u0027re doing silly stuff. And if it did get accessed, what\u0027s the harm - it\u0027s a const, right?",
+      "parentUuid": "4abe2994_a471327f",
       "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
