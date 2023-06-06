@@ -60,6 +60,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d47854f_abe4d1c3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-06T11:46:19Z",
+      "side": 1,
+      "message": "+1.\n\nAfter updating your local files with `chmod`, use `git update-index --chmod\u003d-x \u003cfile\u003e` to update the file mode in a commit.",
+      "parentUuid": "6b190db9_5f64ca98",
+      "revId": "e58bc74d045bd699b5339140d2dedd5dd8f71d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d18d06a3_23bb13cc",
         "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
         "patchSetId": 4
