@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d6b021_ec04c020",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-06-06T20:31:58Z",
+      "side": 1,
+      "message": "Add that this is a temporary debug patch which is intended to help us recreate a high-impact, low-probability issue locally ? And that there is a 100% guarantee that the patch will be reverted.",
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ed80032_dca7a577",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-06-06T20:31:58Z",
+      "side": 1,
+      "message": "I think you can remove this change completely.",
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb0da6c4_d839a323",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-06-06T20:31:58Z",
+      "side": 1,
+      "message": "This seems more likely to be accepted if it\u0027s as identical as possible to the code you duplicated it from. Suggestion: duplicate `traverse` from seq_file.c here with as few changes as possible. I suspect you need to make no changes at all! The function must be called in loop, and will allocate and fill a buffer with the text we want to show. Then create a separate function `printk_seq_file` or something which prints off that buffer. Finish with a buffer de-allocation.\n\nWDYT?",
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "540ec620_92440efb",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-06-06T20:31:58Z",
+      "side": 1,
+      "message": "Why does the seq_file need to be a global? Why not put it on the stack\n```c\n    extern struct seq_operations pagetypeinfo_op;\n    struct seq_file f \u003d {\n        .op \u003d pagetypeinfo_op,\n    };\n    while ((err \u003d traverse_seq_file(\u0026f)) \u003d\u003d -EAGAIN)\n\t\t\t;\n    printk_seq_file(\u0026f);\n    free_seq_file_buf(\u0026f);\n    panic(\"%s %s: unrecoverable failure\\n\",\n\t\tdev_driver_string(wd-\u003edev), dev_name(wd-\u003edev));\n```\nAlso, make sure to surrround this with `CONFIG_PROC_FS`, right?",
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f6d2691_0149fb0f",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-06-06T20:31:58Z",
+      "side": 1,
+      "message": "I suspect you can remove this change completely.",
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31816786_799f8f2d",
+        "filename": "include/linux/pm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-06-06T20:31:58Z",
+      "side": 1,
+      "message": "I think you can remove this change completely.",
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "386da608_8f341df5",
+        "filename": "mm/vmstat.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-06-06T20:31:58Z",
+      "side": 1,
+      "message": "Try to remove the `static` here, so `pagetypeinfo_op` becomes globally accessible in the kernel.",
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee60782_481c4ea3",
+        "filename": "mm/vmstat.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-06-06T20:31:58Z",
+      "side": 1,
+      "message": "I think you can remove this change completely.",
+      "range": {
+        "startLine": 2090,
+        "startChar": 1,
+        "endLine": 2092,
+        "endChar": 6
+      },
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
