@@ -161,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7947c900_31a856d6",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-06-06T22:40:15Z",
+      "side": 1,
+      "message": "In that case, are you absolutely sure that `dpm_watchdog_handler` will not be called concurrently? Are you absolutely sure its access is always serialized? Because the global `pagetypeinfo_seq_file` is not thread-safe.",
+      "parentUuid": "8afb07cd_32fe8021",
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f6d2691_0149fb0f",
         "filename": "drivers/base/power/main.c",
         "patchSetId": 5
