@@ -3,6 +3,63 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88d687aa_0273f906",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-06T11:43:04Z",
+      "side": 1,
+      "message": "CHROMIUM: \n\nor you will need to upstream this first.",
+      "revId": "e58bc74d045bd699b5339140d2dedd5dd8f71d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93fba168_2dfdd546",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-06T11:43:04Z",
+      "side": 1,
+      "message": "if there\u0027s no 2. please remove 1.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 2
+      },
+      "revId": "e58bc74d045bd699b5339140d2dedd5dd8f71d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b190db9_5f64ca98",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-06T11:43:04Z",
+      "side": 1,
+      "message": "please don\u0027t change the file mode to 755.",
+      "revId": "e58bc74d045bd699b5339140d2dedd5dd8f71d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d18d06a3_23bb13cc",
         "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
         "patchSetId": 4
