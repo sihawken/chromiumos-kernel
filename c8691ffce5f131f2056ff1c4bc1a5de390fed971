@@ -46,6 +46,30 @@
       },
       "revId": "c8691ffce5f131f2056ff1c4bc1a5de390fed971",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0a509b0_89a8e7b8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 2020,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-06T10:52:35Z",
+      "side": 1,
+      "message": "Reopen this to ensure this gets fixed.",
+      "parentUuid": "10c6766a_b9c26542",
+      "range": {
+        "startLine": 2020,
+        "startChar": 10,
+        "endLine": 2020,
+        "endChar": 21
+      },
+      "revId": "c8691ffce5f131f2056ff1c4bc1a5de390fed971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
