@@ -33,6 +33,23 @@
       "message": "I think we need to redo this CL",
       "revId": "f9db74b431f4e5b974cb677f9da02c454a51805a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "500ee73e_d1c12315",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-06-07T02:22:58Z",
+      "side": 1,
+      "message": "Can you please do the following:\n\n1) Add `CONFIG_VIDEO_OV08X40\u003dm` to chromeos-intel-pineview.flavour.config\n2) Run `./chromeos/scripts/kernelconfig olddefconfig`\n3) Run `./chromeos/scripts/kernelconfig checkconfig`\n4) Commit changes and upload CL",
+      "revId": "f9db74b431f4e5b974cb677f9da02c454a51805a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
