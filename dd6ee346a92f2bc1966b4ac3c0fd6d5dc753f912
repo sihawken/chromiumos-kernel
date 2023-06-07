@@ -88,6 +88,24 @@
       "parentUuid": "303ba8ab_be6dbefc",
       "revId": "dd6ee346a92f2bc1966b4ac3c0fd6d5dc753f912",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a8a1e42_392f4cb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-06-07T05:12:23Z",
+      "side": 1,
+      "message": "Thanks.\n\n\u003e Any further improvement deserves a new CL.\n\nAgreed.",
+      "parentUuid": "4eb1b96e_03022a6b",
+      "revId": "dd6ee346a92f2bc1966b4ac3c0fd6d5dc753f912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
