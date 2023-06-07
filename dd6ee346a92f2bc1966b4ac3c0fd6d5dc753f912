@@ -70,6 +70,24 @@
       "parentUuid": "fbbcf2e0_f28c9065",
       "revId": "dd6ee346a92f2bc1966b4ac3c0fd6d5dc753f912",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eb1b96e_03022a6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-06-07T05:08:13Z",
+      "side": 1,
+      "message": "Okay, thanks! I think this CL looks good on its own. Any further improvement deserves a new CL.",
+      "parentUuid": "303ba8ab_be6dbefc",
+      "revId": "dd6ee346a92f2bc1966b4ac3c0fd6d5dc753f912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
