@@ -33,6 +33,24 @@
       "message": "Hi Sergey, can you share the failed reason in the log?\nI don\u0027t have the permission to read it.",
       "revId": "123c0da2dbc126c8b2c723353c98292aaed3e45c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8659e07c_90adf76b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-06-07T07:01:58Z",
+      "side": 1,
+      "message": "I think it\u0027s infra issue this time. I\u0027ll keep an eye on it.",
+      "parentUuid": "144a9d04_091ac336",
+      "revId": "123c0da2dbc126c8b2c723353c98292aaed3e45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
