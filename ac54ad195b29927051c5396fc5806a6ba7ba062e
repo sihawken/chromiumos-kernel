@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10768e80_60d172dd",
+        "filename": "drivers/cam/cam-namespace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-06-07T01:15:19Z",
+      "side": 1,
+      "message": "I\u0027m confused how this locking works. We take ns-\u003elock to modify, but XA_LIMIT isn\u0027t guarded, right?\n\n(there\u0027s another comment related to this)",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 0
+      },
+      "revId": "ac54ad195b29927051c5396fc5806a6ba7ba062e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc7d320b_492b00b2",
+        "filename": "drivers/cam/cam-namespace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-06-07T01:15:19Z",
+      "side": 1,
+      "message": "Not directly related to this change, but somewhat related to my confusion above:\n- do we need to modify next_id for this case?\n- is there a case (or do we expect) that we mix UNIQUE_ID and USER_ID? If so, what does this next_id bring us?\n- what happens if we don\u0027t have next_id?",
+      "revId": "ac54ad195b29927051c5396fc5806a6ba7ba062e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
