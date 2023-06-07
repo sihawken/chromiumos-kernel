@@ -16,6 +16,23 @@
       "message": "Hi Sergey and Tomasz\nCould you please help to review CL? thanks!",
       "revId": "f9db74b431f4e5b974cb677f9da02c454a51805a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a799c5_2efd2157",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-06-07T02:09:56Z",
+      "side": 1,
+      "message": "I think we need to redo this CL",
+      "revId": "f9db74b431f4e5b974cb677f9da02c454a51805a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
