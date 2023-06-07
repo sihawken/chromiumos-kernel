@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5d977e5_e98f802b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-07T07:37:55Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "0aebf4ae_06a958e5",
+      "revId": "e58bc74d045bd699b5339140d2dedd5dd8f71d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93fba168_2dfdd546",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -132,6 +150,24 @@
       "side": 1,
       "message": "Didn\u0027t change the file mode while modifying dts or did any operation regarding file mode. Am I supposed run git update-index --chmod\u003d-x \u003cfile\u003e as recommended?",
       "parentUuid": "6d47854f_abe4d1c3",
+      "revId": "e58bc74d045bd699b5339140d2dedd5dd8f71d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb9a7d8c_8e842e38",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-07T07:37:55Z",
+      "side": 1,
+      "message": "Yes, and `gid show` should tell you if you made any changes to the file mode in the commit.",
+      "parentUuid": "5bacf61d_70700235",
       "revId": "e58bc74d045bd699b5339140d2dedd5dd8f71d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
