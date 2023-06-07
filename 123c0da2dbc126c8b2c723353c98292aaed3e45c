@@ -16,6 +16,23 @@
       "message": "hi sergey ，could you please help to merge again？",
       "revId": "123c0da2dbc126c8b2c723353c98292aaed3e45c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "144a9d04_091ac336",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548814
+      },
+      "writtenOn": "2023-06-07T06:55:11Z",
+      "side": 1,
+      "message": "Hi Sergey, can you share the failed reason in the log?\nI don\u0027t have the permission to read it.",
+      "revId": "123c0da2dbc126c8b2c723353c98292aaed3e45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
