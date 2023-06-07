@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d6b1ffd_5e4057a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-06-07T04:52:38Z",
+      "side": 1,
+      "message": "Just one more question: What was your thoughts for using the xas APIs?\n\nIt looks to me if we use the raw xas APIs, then\n- we can get rid of internal RCU locking altogether\n- the locking becomes more explicit in KCAM code\n\nIt\u0027s just my random idea and the code may become messy with it, but if you have considered it please let me know about your thoughts.",
+      "revId": "dd6ee346a92f2bc1966b4ac3c0fd6d5dc753f912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

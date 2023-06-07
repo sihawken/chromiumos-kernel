@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e816e9_237ad4d1",
+        "filename": "drivers/cam/cam-namespace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-06-07T04:52:38Z",
+      "side": 1,
+      "message": "Thanks for the clarification! Just for confirmation: as for the global namespace, we have drivers doing insert() but they should be serialized by the ns_enum_lock. So that shouldn\u0027t be a problem.",
+      "parentUuid": "ed3c05d2_7f734bf2",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 0
+      },
+      "revId": "ac54ad195b29927051c5396fc5806a6ba7ba062e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc7d320b_492b00b2",
@@ -103,6 +127,24 @@
       "side": 1,
       "message": "\u003e do we need to modify next_id for this case?\n\nNo, not really.\n\n\u003e mix UNIQUE_ID and USER_ID\n\nThat should not be permitted.\n\n\u003e what happens if we don\u0027t have next_id\n\nNothing should happen. If something happens that it\u0027s a bug 😊",
       "parentUuid": "fc7d320b_492b00b2",
+      "revId": "ac54ad195b29927051c5396fc5806a6ba7ba062e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "269e8e38_3663f554",
+        "filename": "drivers/cam/cam-namespace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-06-07T04:52:38Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "6844e602_8e4bd893",
       "revId": "ac54ad195b29927051c5396fc5806a6ba7ba062e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
