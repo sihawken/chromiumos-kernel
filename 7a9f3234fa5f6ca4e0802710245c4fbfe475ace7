@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0749e549_bd52c5cc",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1564607
+      },
+      "writtenOn": "2023-06-07T15:23:09Z",
+      "side": 1,
+      "message": "Another approach would be to fake a `struct kiocb` object and call `seq_read_iter` which is an interface function. Actually look at the [`seq_read`](https://elixir.bootlin.com/linux/v5.15.115/source/fs/seq_file.c#L151) implementation to see how to formulate this struct. The way I see it:\n\n```\n// setup the print buffer\nbuf \u003d kvmalloc(PAGE_SIZE, GFP_KERNEL_ACCOUNT);\nstruct iovec iov \u003d { .iov_base \u003d buf, .iov_len \u003d PAGE_SIZE};\nstruct iov_iter iter;\n\n// setup fake iocb\nstruct seq_file fake_m \u003d {\n  .op \u003d pagetypeinfo_op,\n};\nstruct file fake_file \u003d {\n  .private_data \u003d \u0026fake_m,\n};\nstruct kiocb fake_iocb \u003d {\n  .ki_filp \u003d \u0026fake_m,\n  .ki_pos \u003d 0,\n};\n\ndo {\n  // reset the iterator\n  iov_iter_init(\u0026iter, READ, \u0026iov, 1, PAGE_SIZE);\n  // read from file\n  ssize_t ret \u003d seq_read_iter(\u0026fake_iocb, \u0026iter);\n  // Error handling...\n  // Finishing the string goes here\n  buf[ret] \u003d \u0027\\0\u0027;\n  // print out the current part of seq_file\n  pr_emerg(\"%s\", buf);\n}\n```",
+      "parentUuid": "53d8b03f_ff9f7c81",
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "540ec620_92440efb",
         "filename": "drivers/base/power/main.c",
         "patchSetId": 5
