@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98477597_3ac18e40",
+        "filename": "drivers/cam/cam-namespace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-06-07T04:56:27Z",
+      "side": 1,
+      "message": "Yes, ideally that should be protected by enumeration lock.",
+      "parentUuid": "f1e816e9_237ad4d1",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 0
+      },
+      "revId": "ac54ad195b29927051c5396fc5806a6ba7ba062e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc7d320b_492b00b2",
