@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e145204_af1d2b17",
+        "filename": "drivers/cam/cam-namespace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-06-07T04:57:58Z",
+      "side": 1,
+      "message": "We maybe can add some lockdep assertions to make sure that entity (and events?) registration is called with namespace enum lock held, or something.",
+      "parentUuid": "98477597_3ac18e40",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 0
+      },
+      "revId": "ac54ad195b29927051c5396fc5806a6ba7ba062e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc7d320b_492b00b2",
