@@ -16,6 +16,24 @@
       "message": "Hi Howard, could you please review these two CLs which fix wakeup in geralt.",
       "revId": "e84702cc921e604d4fd5873afb3180e8efa8cbe9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dea1564_cec1c786",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2023-06-07T03:47:43Z",
+      "side": 1,
+      "message": "Thanks for the fix! LGTM per b/281452358#comment11\n\nAdditional question: since this is a Geralt ToT, do we also need this in the general kernel 6.1 branch?",
+      "parentUuid": "a311d4d8_42bafac7",
+      "revId": "e84702cc921e604d4fd5873afb3180e8efa8cbe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
