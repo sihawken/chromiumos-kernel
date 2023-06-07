@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bfa6388_1af89468",
+        "filename": "drivers/cam/cam-namespace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-06-07T02:05:14Z",
+      "side": 1,
+      "message": "Let me look more. The big question I had yesterday was - do we ever expect concurrent namespace inserts? We do expect concurrent removes, e.g. driver removes events, buffers and entity instances (e.g. last cam_obj_put()), etc. simultaneously from different contexts. But inserts() come from file-descriptor owner. So I think, at the end, that we need to only protect list_add/list_del.",
+      "parentUuid": "10768e80_60d172dd",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 0
+      },
+      "revId": "ac54ad195b29927051c5396fc5806a6ba7ba062e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc7d320b_492b00b2",
         "filename": "drivers/cam/cam-namespace.c",
         "patchSetId": 2
@@ -37,6 +61,24 @@
       "writtenOn": "2023-06-07T01:15:19Z",
       "side": 1,
       "message": "Not directly related to this change, but somewhat related to my confusion above:\n- do we need to modify next_id for this case?\n- is there a case (or do we expect) that we mix UNIQUE_ID and USER_ID? If so, what does this next_id bring us?\n- what happens if we don\u0027t have next_id?",
+      "revId": "ac54ad195b29927051c5396fc5806a6ba7ba062e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6844e602_8e4bd893",
+        "filename": "drivers/cam/cam-namespace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-06-07T02:05:14Z",
+      "side": 1,
+      "message": "\u003e do we need to modify next_id for this case?\n\nNo, not really.\n\n\u003e mix UNIQUE_ID and USER_ID\n\nThat should not be permitted.\n\n\u003e what happens if we don\u0027t have next_id\n\nNothing should happen. If something happens that it\u0027s a bug 😊",
+      "parentUuid": "fc7d320b_492b00b2",
       "revId": "ac54ad195b29927051c5396fc5806a6ba7ba062e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
