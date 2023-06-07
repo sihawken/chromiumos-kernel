@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59bc72b3_78e48c02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-06-07T16:04:52Z",
+      "side": 1,
+      "message": "Please pick CL:4355517 instead, which has the UPSTREAM-TASK tag. Also that way the v5.15 CL has the same ChangeId as CL:4355517, which allows gerrit to relate the two.",
+      "revId": "37b62240d4cfde449f294d12210ec47942ee1aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
