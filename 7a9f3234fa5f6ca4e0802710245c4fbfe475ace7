@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e59eeb7_37623b31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-06-07T13:52:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89d6b021_ec04c020",
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ed80032_dca7a577",
         "filename": "drivers/base/power/main.c",
         "patchSetId": 5
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "The original taverse function takes offset as an additional parameter that doesn\u0027t apply in our case here. I like the idea to separate out the printk_seq_file though and will make the change.",
       "parentUuid": "cb0da6c4_d839a323",
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53d8b03f_ff9f7c81",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-06-07T13:52:21Z",
+      "side": 1,
+      "message": "printk_seq_file is now seperated.",
+      "parentUuid": "dd1562da_76af1445",
       "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -191,6 +227,24 @@
       "side": 1,
       "message": "Yes. Good catch. We should add a mutex around that. Let me add it.",
       "parentUuid": "7947c900_31a856d6",
+      "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b46172a8_b04bdfaa",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-06-07T13:52:21Z",
+      "side": 1,
+      "message": "Mutex addition done.",
+      "parentUuid": "1bae0f65_f0405e1d",
       "revId": "7a9f3234fa5f6ca4e0802710245c4fbfe475ace7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
