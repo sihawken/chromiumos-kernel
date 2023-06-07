@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0aebf4ae_06a958e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-07T06:06:54Z",
+      "side": 1,
+      "message": "so the full title should be:\nCHROMIUM: arm64: dts: mt8186: Add node for chip info driver  ?",
+      "parentUuid": "88d687aa_0273f906",
+      "revId": "e58bc74d045bd699b5339140d2dedd5dd8f71d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93fba168_2dfdd546",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2023-06-06T11:43:04Z",
       "side": 1,
       "message": "if there\u0027s no 2. please remove 1.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 2
+      },
+      "revId": "e58bc74d045bd699b5339140d2dedd5dd8f71d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1650221d_10c9e6dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-07T06:06:54Z",
+      "side": 1,
+      "message": "This will be fixed in the next patchset.",
+      "parentUuid": "93fba168_2dfdd546",
       "range": {
         "startLine": 10,
         "startChar": 0,
@@ -78,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5bacf61d_70700235",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-07T06:06:54Z",
+      "side": 1,
+      "message": "Didn\u0027t change the file mode while modifying dts or did any operation regarding file mode. Am I supposed run git update-index --chmod\u003d-x \u003cfile\u003e as recommended?",
+      "parentUuid": "6d47854f_abe4d1c3",
+      "revId": "e58bc74d045bd699b5339140d2dedd5dd8f71d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d18d06a3_23bb13cc",
         "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
         "patchSetId": 4
@@ -89,6 +149,30 @@
       "writtenOn": "2023-06-06T11:40:39Z",
       "side": 1,
       "message": "nit: conventionally node names use `-` instead of `_`. (and below)\nOn the other hand, labels use `_` so they are fine.",
+      "range": {
+        "startLine": 1527,
+        "startChar": 25,
+        "endLine": 1527,
+        "endChar": 26
+      },
+      "revId": "e58bc74d045bd699b5339140d2dedd5dd8f71d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "067a958f_1455472e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-07T06:06:54Z",
+      "side": 1,
+      "message": "This will be fixed in the next patchset.",
+      "parentUuid": "d18d06a3_23bb13cc",
       "range": {
         "startLine": 1527,
         "startChar": 25,
