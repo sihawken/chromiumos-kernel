@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8f658f0_c8ab959f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2023-06-07T02:48:11Z",
+      "side": 1,
+      "message": "hi sergey ，could you please help to merge again？",
+      "revId": "123c0da2dbc126c8b2c723353c98292aaed3e45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
