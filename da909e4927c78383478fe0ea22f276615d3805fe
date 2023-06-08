@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0c7d62e_002af4ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-08T09:52:57Z",
+      "side": 1,
+      "message": "Mention what yaml files you\u0027ve touched: ethdr, rdma, merge etc.",
+      "revId": "da909e4927c78383478fe0ea22f276615d3805fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b745c9d9_67cf0eb0",
+        "filename": "Documentation/devicetree/bindings/display/mediatek/mediatek,padding.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-08T09:52:57Z",
+      "side": 1,
+      "message": "I\u0027d suggest sending this in a separate commit - Adding new compatibles for existing modules is different from introducing a new module.",
+      "revId": "da909e4927c78383478fe0ea22f276615d3805fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87a2c798_72f9b0b2",
+        "filename": "Documentation/devicetree/bindings/display/mediatek/mediatek,padding.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-08T09:52:57Z",
+      "side": 1,
+      "message": "Capitalize GCE, and below",
+      "range": {
+        "startLine": 37,
+        "startChar": 58,
+        "endLine": 37,
+        "endChar": 61
+      },
+      "revId": "da909e4927c78383478fe0ea22f276615d3805fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2641d46c_36c42e9e",
+        "filename": "Documentation/devicetree/bindings/display/mediatek/mediatek,padding.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-08T09:52:57Z",
+      "side": 1,
+      "message": "I\u0027d say:\n\nThis requires 4 arguments: phandle of GCE node, subsys id, offset and register size respectively.",
+      "range": {
+        "startLine": 37,
+        "startChar": 63,
+        "endLine": 38,
+        "endChar": 60
+      },
+      "revId": "da909e4927c78383478fe0ea22f276615d3805fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
