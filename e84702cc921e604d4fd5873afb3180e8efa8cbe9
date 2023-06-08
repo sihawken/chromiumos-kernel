@@ -34,6 +34,24 @@
       "parentUuid": "a311d4d8_42bafac7",
       "revId": "e84702cc921e604d4fd5873afb3180e8efa8cbe9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05bfcb41_9c50bce2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2023-06-08T19:57:23Z",
+      "side": 1,
+      "message": "I think yes. I thought this is the general 6.1 branch? This patch should go to any future uprev as well. Unfortunately we don\u0027t have resources to upstream this, because this requires to find a way to identify devices which has IRK and actually using RPA.",
+      "parentUuid": "5dea1564_cec1c786",
+      "revId": "e84702cc921e604d4fd5873afb3180e8efa8cbe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
