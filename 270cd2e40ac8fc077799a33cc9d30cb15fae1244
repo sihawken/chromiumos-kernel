@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22d202fc_557b5f51",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_merge.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-09T07:27:26Z",
+      "side": 1,
+      "message": "This looks like a separate fix and I don\u0027t know if maintainer will point this out... just for your reference.",
+      "revId": "270cd2e40ac8fc077799a33cc9d30cb15fae1244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cf807cd_7951c5ba",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl_adaptor.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-09T07:27:26Z",
+      "side": 1,
+      "message": "Is it possible to use `OVL_ADAPTOR_TYPE_*` to check? That would make the code easier to maintain if the component count increases someday.",
+      "range": {
+        "startLine": 227,
+        "startChar": 7,
+        "endLine": 227,
+        "endChar": 28
+      },
+      "revId": "270cd2e40ac8fc077799a33cc9d30cb15fae1244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
