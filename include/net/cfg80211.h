@@ -5072,8 +5072,7 @@ struct wiphy {
 	void (*reg_notifier)(struct wiphy *wiphy,
 			     struct regulatory_request *request);
 
-	void (*beacon_hint_notifier)(struct wiphy *wiphy,
-				     struct ieee80211_channel *chan);
+	void (*beacon_hint_notifier)(struct wiphy *wiphy);
 
 	/* fields below are read-only, assigned by cfg80211 */
 

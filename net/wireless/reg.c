@@ -2195,7 +2195,7 @@ static void handle_reg_beacon(struct wiphy *wiphy, unsigned int chan_idx,
 	if (channel_changed) {
 		nl80211_send_beacon_hint_event(wiphy, &chan_before, chan);
 		if (wiphy->beacon_hint_notifier)
-			wiphy->beacon_hint_notifier(wiphy, chan);
+			wiphy->beacon_hint_notifier(wiphy);
 	}
 }
 
