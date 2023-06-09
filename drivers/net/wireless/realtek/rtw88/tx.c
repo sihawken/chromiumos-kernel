@@ -167,6 +167,9 @@ void rtw_tx_report_purge_timer(struct timer_list *t)
 		return;
 
 	rtw_warn(rtwdev, "failed to get tx report from firmware\n");
+	printk("0x3b0: %08x\n", rtw_read32(rtwdev, 0x3b0));
+	printk("0x6c0: %08x\n", rtw_read32(rtwdev, 0x6c0));
+	printk("0x6c4: %08x\n", rtw_read32(rtwdev, 0x6c4));
 
 	spin_lock_irqsave(&tx_report->q_lock, flags);
 	skb_queue_purge(&tx_report->queue);
@@ -526,6 +529,7 @@ void rtw_tx(struct rtw_dev *rtwdev,
 	    struct ieee80211_tx_control *control,
 	    struct sk_buff *skb)
 {
+	struct ieee80211_tx_info *tx_info = IEEE80211_SKB_CB(skb);
 	struct rtw_tx_pkt_info pkt_info = {0};
 	int ret;
 
@@ -537,6 +541,11 @@ void rtw_tx(struct rtw_dev *rtwdev,
 	}
 
 	rtw_hci_tx_kick_off(rtwdev);
+	if (tx_info->flags & IEEE80211_TX_CTL_TX_OFFCHAN) {
+		printk("0x3b0: %08x\n", rtw_read32(rtwdev, 0x3b0));
+		printk("0x6c0: %08x\n", rtw_read32(rtwdev, 0x6c0));
+		printk("0x6c4: %08x\n", rtw_read32(rtwdev, 0x6c4));
+	}
 
 	return;
 
