@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ab32ec_ed97c379",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-09T03:17:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5d977e5_e98f802b",
+      "revId": "e58bc74d045bd699b5339140d2dedd5dd8f71d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93fba168_2dfdd546",
@@ -91,6 +109,30 @@
       "side": 1,
       "message": "This will be fixed in the next patchset.",
       "parentUuid": "93fba168_2dfdd546",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 2
+      },
+      "revId": "e58bc74d045bd699b5339140d2dedd5dd8f71d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82934a9c_84bdef81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-09T03:17:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1650221d_10c9e6dd",
       "range": {
         "startLine": 10,
         "startChar": 0,
@@ -172,6 +214,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7592303_3dd5856f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-09T03:17:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb9a7d8c_8e842e38",
+      "revId": "e58bc74d045bd699b5339140d2dedd5dd8f71d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d18d06a3_23bb13cc",
@@ -209,6 +269,30 @@
       "side": 1,
       "message": "This will be fixed in the next patchset.",
       "parentUuid": "d18d06a3_23bb13cc",
+      "range": {
+        "startLine": 1527,
+        "startChar": 25,
+        "endLine": 1527,
+        "endChar": 26
+      },
+      "revId": "e58bc74d045bd699b5339140d2dedd5dd8f71d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b1a47b1_8f7ec9a3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-09T03:17:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "067a958f_1455472e",
       "range": {
         "startLine": 1527,
         "startChar": 25,
