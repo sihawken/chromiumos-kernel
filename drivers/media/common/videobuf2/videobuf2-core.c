@@ -1305,6 +1305,16 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
 		vb->planes[plane].mem_priv = mem_priv;
 	}
 
+	for (; plane < VB2_MAX_PLANES; ++plane) {
+		if (vb->planes[plane].m.fd == 0)
+			break;
+		__vb2_plane_dmabuf_put(vb, &vb->planes[plane]);
+		vb->planes[plane].bytesused = 0;
+		vb->planes[plane].length = 0;
+		vb->planes[plane].m.fd = 0;
+		vb->planes[plane].data_offset = 0;
+	}
+
 	/*
 	 * This pins the buffer(s) with dma_buf_map_attachment()). It's done
 	 * here instead just before the DMA, while queueing the buffer(s) so
