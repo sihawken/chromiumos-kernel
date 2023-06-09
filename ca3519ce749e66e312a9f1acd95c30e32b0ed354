@@ -16,6 +16,23 @@
       "message": "Gentle ping marcheu@.",
       "revId": "ca3519ce749e66e312a9f1acd95c30e32b0ed354",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a98a8adc_e5f1b196",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-06-09T04:51:23Z",
+      "side": 1,
+      "message": "marcheu@, does the patch make sense to you?",
+      "revId": "ca3519ce749e66e312a9f1acd95c30e32b0ed354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
