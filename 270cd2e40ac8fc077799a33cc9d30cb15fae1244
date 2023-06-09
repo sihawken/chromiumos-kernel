@@ -39,6 +39,30 @@
       },
       "revId": "270cd2e40ac8fc077799a33cc9d30cb15fae1244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33673524_c44ab469",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl_adaptor.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-09T08:35:43Z",
+      "side": 1,
+      "message": "Done. Will update at the next patch.",
+      "parentUuid": "5cf807cd_7951c5ba",
+      "range": {
+        "startLine": 227,
+        "startChar": 7,
+        "endLine": 227,
+        "endChar": 28
+      },
+      "revId": "270cd2e40ac8fc077799a33cc9d30cb15fae1244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
