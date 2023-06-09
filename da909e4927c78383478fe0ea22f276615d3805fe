@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edce530f_298ecd5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-09T07:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0c7d62e_002af4ad",
+      "revId": "da909e4927c78383478fe0ea22f276615d3805fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b745c9d9_67cf0eb0",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-08T09:52:57Z",
       "side": 1,
       "message": "I\u0027d suggest sending this in a separate commit - Adding new compatibles for existing modules is different from introducing a new module.",
+      "revId": "da909e4927c78383478fe0ea22f276615d3805fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af0beca4_71a737d7",
+        "filename": "Documentation/devicetree/bindings/display/mediatek/mediatek,padding.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-09T07:29:24Z",
+      "side": 1,
+      "message": "Done. Created a new commit 4600813.",
+      "parentUuid": "b745c9d9_67cf0eb0",
       "revId": "da909e4927c78383478fe0ea22f276615d3805fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c34c92ab_a8257a61",
+        "filename": "Documentation/devicetree/bindings/display/mediatek/mediatek,padding.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-09T07:29:24Z",
+      "side": 1,
+      "message": "Done. Please refer to the new commit 4600813.",
+      "parentUuid": "87a2c798_72f9b0b2",
+      "range": {
+        "startLine": 37,
+        "startChar": 58,
+        "endLine": 37,
+        "endChar": 61
+      },
+      "revId": "da909e4927c78383478fe0ea22f276615d3805fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2641d46c_36c42e9e",
@@ -71,6 +131,30 @@
       "writtenOn": "2023-06-08T09:52:57Z",
       "side": 1,
       "message": "I\u0027d say:\n\nThis requires 4 arguments: phandle of GCE node, subsys id, offset and register size respectively.",
+      "range": {
+        "startLine": 37,
+        "startChar": 63,
+        "endLine": 38,
+        "endChar": 60
+      },
+      "revId": "da909e4927c78383478fe0ea22f276615d3805fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caf4dc17_0960427a",
+        "filename": "Documentation/devicetree/bindings/display/mediatek/mediatek,padding.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-09T07:29:24Z",
+      "side": 1,
+      "message": "Done. Please refer to the new commit 4600813.",
+      "parentUuid": "2641d46c_36c42e9e",
       "range": {
         "startLine": 37,
         "startChar": 63,
