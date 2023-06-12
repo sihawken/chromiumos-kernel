@@ -25,7 +25,6 @@ mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem_pool.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_drv.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_ioctl.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_cmd.o
-mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_sysfs.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/rv/mdw_rv.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/rv/mdw_rv_cmd.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/rv/mdw_rv_dev.o

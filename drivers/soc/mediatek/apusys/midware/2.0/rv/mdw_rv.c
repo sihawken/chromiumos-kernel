@@ -92,46 +92,12 @@ static int mdw_rv_run_cmd(struct mdw_fpriv *mpriv, struct mdw_cmd *c)
 	return mdw_rv_dev_run_cmd(mpriv, c);
 }
 
-static int mdw_rv_set_power(struct mdw_device *mdev,
-	uint32_t type, uint32_t idx, uint32_t boost)
-{
-	return -EINVAL;
-}
-
-static int mdw_rv_ucmd(struct mdw_device *mdev,
-	uint32_t type, void *vaddr, uint32_t size)
-{
-	return -EINVAL;
-}
-
-static int mdw_rv_set_param(struct mdw_device *mdev,
-	enum mdw_info_type type, uint32_t val)
-{
-	struct mdw_rv_dev *mrdev = (struct mdw_rv_dev *)mdev->dev_specific;
-
-	return mdw_rv_dev_set_param(mrdev, type, val);
-}
-
-static uint32_t mdw_rv_get_info(struct mdw_device *mdev,
-	enum mdw_info_type type)
-{
-	struct mdw_rv_dev *mrdev = (struct mdw_rv_dev *)mdev->dev_specific;
-	int val = 0;
-
-	mdw_rv_dev_get_param(mrdev, type, &val);
-	return val;
-}
-
 static const struct mdw_dev_func mdw_rv_func = {
 	.sw_init = mdw_rv_sw_init,
 	.sw_deinit = mdw_rv_sw_deinit,
 	.late_init = mdw_rv_late_init,
 	.late_deinit = mdw_rv_late_deinit,
 	.run_cmd = mdw_rv_run_cmd,
-	.set_power = mdw_rv_set_power,
-	.ucmd = mdw_rv_ucmd,
-	.set_param = mdw_rv_set_param,
-	.get_info = mdw_rv_get_info,
 };
 
 void mdw_rv_set_func(struct mdw_device *mdev)

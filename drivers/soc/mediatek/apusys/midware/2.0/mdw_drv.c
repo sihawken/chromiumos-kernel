@@ -244,18 +244,12 @@ static int mdw_rpmsg_probe(struct rpmsg_device *rpdev)
 	if (ret)
 		goto delete_mdw_dev;
 
-	ret = mdw_sysfs_init(mdev);
+	ret = mdw_dev_init(mdev);
 	if (ret)
 		goto deinit_mem;
 
-	ret = mdw_dev_init(mdev);
-	if (ret)
-		goto deinit_dbg;
-
 	goto out;
 
-deinit_dbg:
-	mdw_sysfs_deinit(mdev);
 deinit_mem:
 	mdw_mem_deinit(mdev);
 delete_mdw_dev:
@@ -271,7 +265,6 @@ static void mdw_rpmsg_remove(struct rpmsg_device *rpdev)
 
 	mdev->dev_funcs->sw_deinit(mdev);
 	mdw_dev_deinit(mdev);
-	mdw_sysfs_deinit(mdev);
 	mdw_mem_deinit(mdev);
 	kfree(mdev);
 	mdw_dev = NULL;

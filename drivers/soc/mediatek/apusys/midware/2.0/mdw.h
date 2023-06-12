@@ -25,14 +25,10 @@
 
 #define MDW_NAME "apusys"
 #define MDW_DEV_MAX (APUSYS_DEVICE_MAX)
-#define MDW_DEV_TAB_DEV_MAX (16)
-#define MDW_CMD_MAX (32)
 #define MDW_SUBCMD_MAX (64)
 #define MDW_PRIORITY_MAX (32)
-#define MDW_DEFAULT_TIMEOUT_MS (30*1000)
 #define MDW_BOOST_MAX (100)
 #define MDW_DEFAULT_ALIGN (16)
-#define MDW_UTIL_CMD_MAX_SIZE (1*1024*1024)
 
 #define MDW_CMD_IDR_MIN (1)
 #define MDW_CMD_IDR_MAX (64)
@@ -141,21 +137,6 @@ struct mdw_dinfo {
 	uint8_t meta[MDW_DEV_META_SIZE];
 };
 
-enum mdw_info_type {
-	MDW_INFO_KLOG,
-	MDW_INFO_ULOG,
-	MDW_INFO_PREEMPT_POLICY,
-	MDW_INFO_SCHED_POLICY,
-
-	MDW_INFO_NORMAL_TASK_DLA,
-	MDW_INFO_NORMAL_TASK_DSP,
-	MDW_INFO_NORMAL_TASK_DMA,
-
-	MDW_INFO_RESERV_TIME_REMAIN,
-
-	MDW_INFO_MAX,
-};
-
 enum mdw_info_dir {
 	MDW_INFO_SET,
 	MDW_INFO_GET
@@ -166,12 +147,6 @@ enum {
 	MDW_POWERPOLICY_SUSTAINABLE = 1,
 	MDW_POWERPOLICY_PERFORMANCE = 2,
 	MDW_POWERPOLICY_POWERSAVING = 3,
-};
-
-enum {
-	MDW_APPTYPE_DEFAULT = 0,
-	MDW_APPTYPE_ONESHOT = 1,
-	MDW_APPTYPE_STREAMING = 2,
 };
 
 struct mdw_device {
@@ -199,6 +174,7 @@ struct mdw_device {
 	/* device support information */
 	unsigned long dev_mask[BITS_TO_LONGS(MDW_DEV_MAX)];
 	struct mdw_dinfo *dinfos[MDW_DEV_MAX];
+
 	/* memory support information */
 	unsigned long mem_mask[BITS_TO_LONGS(MDW_MEM_TYPE_MAX)];
 	struct mdw_mem minfos[MDW_MEM_TYPE_MAX];
@@ -325,8 +301,6 @@ struct mdw_dev_func {
 	int (*run_cmd)(struct mdw_fpriv *mpriv, struct mdw_cmd *c);
 	int (*set_power)(struct mdw_device *mdev, uint32_t type, uint32_t idx, uint32_t boost);
 	int (*ucmd)(struct mdw_device *mdev, uint32_t type, void *vaddr, uint32_t size);
-	int (*set_param)(struct mdw_device *mdev, enum mdw_info_type type, uint32_t val);
-	uint32_t (*get_info)(struct mdw_device *mdev, enum mdw_info_type type);
 };
 
 void mdw_rv_set_func(struct mdw_device *mdev);
@@ -334,13 +308,10 @@ void mdw_rv_set_func(struct mdw_device *mdev);
 long mdw_ioctl(struct file *filep, unsigned int cmd, unsigned long arg);
 int mdw_mem_ioctl(struct mdw_fpriv *mpriv, void *data);
 int mdw_cmd_ioctl(struct mdw_fpriv *mpriv, void *data);
-int mdw_util_ioctl(struct mdw_fpriv *mpriv, void *data);
 
 void mdw_cmd_delete(struct mdw_cmd *c);
 void mdw_cmd_mpriv_release(struct mdw_fpriv *mpriv);
 void mdw_mem_mpriv_release(struct mdw_fpriv *mpriv);
-
-void mdw_mem_all_print(struct mdw_fpriv *mpriv);
 
 void mdw_mem_put(struct mdw_fpriv *mpriv, struct mdw_mem *m);
 struct mdw_mem *mdw_mem_get(struct mdw_fpriv *mpriv, int handle);
@@ -355,12 +326,7 @@ int mdw_mem_invalidate(struct mdw_fpriv *mpriv, struct mdw_mem *m);
 int mdw_mem_init(struct mdw_device *mdev);
 void mdw_mem_deinit(struct mdw_device *mdev);
 
-int mdw_sysfs_init(struct mdw_device *mdev);
-void mdw_sysfs_deinit(struct mdw_device *mdev);
-
 int mdw_dev_validation(struct mdw_fpriv *mpriv, uint32_t dtype,
 	struct mdw_cmd *cmd, struct apusys_cmdbuf *cbs, uint32_t num);
-
-int mdw_check_log_level(int mask);
 
 #endif
