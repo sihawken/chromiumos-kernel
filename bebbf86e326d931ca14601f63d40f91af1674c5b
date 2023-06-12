@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f7ae0b_a576adfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-06-12T03:00:17Z",
+      "side": 1,
+      "message": "Conflicts:\ndrivers/gpu/drm/amd/amdgpu/gfx_v10_0.c:\n+ [c971ca2b9d8d drm/amdgpu/gfx10: Disable gfxoff before disabling powergating.]\nResolution:\nApply upstream patch 8173cab3368a.\n\ndrivers/gpu/drm/rcar-du/Kconfig:\n- [78a79c625265 drm/rcar: stop using \u0027imply\u0027 for dependencies] \u003d\u003d [b404515181a2 UPSTREAM: drm/rcar: stop using \u0027imply\u0027 for dependencies]\nResolution:\nThe incoming patch 78a79c625265 is already in the CrOS branch as b404515181a2. Keep using the CrOS version.",
+      "revId": "bebbf86e326d931ca14601f63d40f91af1674c5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
