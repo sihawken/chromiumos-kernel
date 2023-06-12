@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f45a40dc_e63c9aaa",
+        "filename": "sound/core/memalloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-06-12T18:13:14Z",
+      "side": 1,
+      "message": "Are you certain that this function is even being called on brya? Did you check by adding a printk?",
+      "revId": "0743658d33ac6f518a52bbf9590fe01b5bfbbbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
