@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "661590a0_40c4cde4",
+        "filename": "sound/core/memalloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-06-12T23:31:32Z",
+      "side": 1,
+      "message": "Independent of whether this gets called in Brya or not.. if we suggest this change in upstream.. we should be able to do a fromlist-backport of this change to 5.10 kernel where we know we need a similar change to not retry harder for coherent pages of size greater than 1",
+      "parentUuid": "ecbeb726_3fae9c7c",
+      "revId": "0743658d33ac6f518a52bbf9590fe01b5bfbbbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f45a40dc_e63c9aaa",
         "filename": "sound/core/memalloc.c",
         "patchSetId": 1
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1945b88f_3446370d",
+        "filename": "sound/core/memalloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-06-12T23:31:32Z",
+      "side": 1,
+      "message": "Independent of whether this gets called in Brya or not.. if we suggest this change in upstream.. we should be able to do a fromlist-backport of this change to 5.10 kernel where we know we need a similar change to not retry harder for coherent pages of size greater than 1.",
+      "parentUuid": "f45a40dc_e63c9aaa",
+      "revId": "0743658d33ac6f518a52bbf9590fe01b5bfbbbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "014ce45b_19df8f73",
         "filename": "sound/core/memalloc.c",
         "patchSetId": 1
@@ -48,6 +84,24 @@
       "writtenOn": "2023-06-12T18:38:25Z",
       "side": 1,
       "message": "I don\u0027t think this code is correct, `do_alloc_pages` can fail (it has _GFP_NORETRY) because this code will backoff. However, if we\u0027re backing off then we probably want to use __GFP_RETRY_MAYFAIL for order 0 allocations too. However, do_alloc_pages() doesn\u0027t take any gfp flags. \n\nWe have two options, pass some optional gfp flags to `do_alloc_pages` or add similar logic in` do_alloc_pages` But I think this will end up being a question for maintainers",
+      "revId": "0743658d33ac6f518a52bbf9590fe01b5bfbbbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8692b838_f4dcbe3e",
+        "filename": "sound/core/memalloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-06-12T23:31:32Z",
+      "side": 1,
+      "message": "My intent was only to change the dma_alloc_coherent() to not try harder for anything above a page size of 1. I dont follow how do_alloc_pages() matters here as nothing has chnaged here while requesting for do_alloc_pages().",
+      "parentUuid": "014ce45b_19df8f73",
       "revId": "0743658d33ac6f518a52bbf9590fe01b5bfbbbef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
