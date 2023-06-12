@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17841dea_d7ddc35d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-12T07:02:09Z",
+      "side": 1,
+      "message": "The rest LGTM",
+      "revId": "fbca85c6fff780e4a012e3c50da7c7316b595b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2707bf67_658dc5be",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-12T07:02:09Z",
+      "side": 1,
+      "message": "`-`",
+      "range": {
+        "startLine": 1536,
+        "startChar": 18,
+        "endLine": 1536,
+        "endChar": 19
+      },
+      "revId": "fbca85c6fff780e4a012e3c50da7c7316b595b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
