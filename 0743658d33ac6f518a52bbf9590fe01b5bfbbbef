@@ -33,6 +33,23 @@
       "message": "Are you certain that this function is even being called on brya? Did you check by adding a printk?",
       "revId": "0743658d33ac6f518a52bbf9590fe01b5bfbbbef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "014ce45b_19df8f73",
+        "filename": "sound/core/memalloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-06-12T18:38:25Z",
+      "side": 1,
+      "message": "I don\u0027t think this code is correct, `do_alloc_pages` can fail (it has _GFP_NORETRY) because this code will backoff. However, if we\u0027re backing off then we probably want to use __GFP_RETRY_MAYFAIL for order 0 allocations too. However, do_alloc_pages() doesn\u0027t take any gfp flags. \n\nWe have two options, pass some optional gfp flags to `do_alloc_pages` or add similar logic in` do_alloc_pages` But I think this will end up being a question for maintainers",
+      "revId": "0743658d33ac6f518a52bbf9590fe01b5bfbbbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
