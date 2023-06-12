@@ -84,10 +84,12 @@ static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
 
 enum {
 	OPT_DAX,
+	OPT_NEGATIVE_DENTRY_TIMEOUT,
 };
 
 static const struct fs_parameter_spec virtio_fs_parameters[] = {
 	fsparam_flag("dax", OPT_DAX),
+	fsparam_u32 ("negative_dentry_timeout", OPT_NEGATIVE_DENTRY_TIMEOUT),
 	{}
 };
 
@@ -105,6 +107,9 @@ static int virtio_fs_parse_param(struct fs_context *fc,
 	switch (opt) {
 	case OPT_DAX:
 		ctx->dax = 1;
+		break;
+	case OPT_NEGATIVE_DENTRY_TIMEOUT:
+		ctx->negative_dentry_timeout = result.uint_32;
 		break;
 	default:
 		return -EINVAL;
@@ -1447,6 +1452,7 @@ static int virtio_fs_get_tree(struct fs_context *fsc)
 	struct super_block *sb;
 	struct fuse_conn *fc;
 	struct fuse_mount *fm;
+	struct fuse_fs_context *ffc;
 	int err;
 
 	/* This gets a reference on virtio_fs object. This ptr gets installed
@@ -1475,6 +1481,8 @@ static int virtio_fs_get_tree(struct fs_context *fsc)
 		kfree(fc);
 		return -ENOMEM;
 	}
+	ffc = fsc->fs_private;
+	fm->negative_dentry_timeout = ffc->negative_dentry_timeout;
 
 	fuse_conn_init(fc, fm, fsc->user_ns, &virtio_fs_fiq_ops, fs);
 	fc->release = fuse_free_conn;

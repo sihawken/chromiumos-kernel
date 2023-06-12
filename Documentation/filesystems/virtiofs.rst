@@ -43,7 +43,14 @@ Mount options
 -------------
 
 virtiofs supports general VFS mount options, for example, remount,
-ro, rw, context, etc. It also supports FUSE mount options.
+ro, rw, context, etc. There are also virtiofs-specific options.
+
+dax
+  Enable direct access for files.
+
+negative_dentry_timeout=N
+  Set the number of seconds that each negative dentry is stored. Same as
+  the FUSE's mount option.
 
 atime behavior
 ^^^^^^^^^^^^^^
