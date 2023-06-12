@@ -76,21 +76,6 @@ static struct mdw_mem *mdw_mem_get_by_dbuf(struct mdw_fpriv *mpriv, struct dma_b
 	return NULL;
 }
 
-void mdw_mem_all_print(struct mdw_fpriv *mpriv)
-{
-	struct list_head *tmp = NULL, *list_ptr = NULL;
-	struct mdw_mem *m = NULL;
-
-	pr_debug("---list--\n");
-	mutex_lock(&mpriv->mtx);
-	list_for_each_safe(list_ptr, tmp, &mpriv->mems) {
-		m = list_entry(list_ptr, struct mdw_mem, u_item);
-		mdw_mem_show(m);
-	}
-	mutex_unlock(&mpriv->mtx);
-	pr_debug("---list--\n");
-}
-
 static void mdw_mem_release(struct mdw_mem *m, bool put_mpriv)
 {
 	struct mdw_device *mdev = m->mpriv->mdev;

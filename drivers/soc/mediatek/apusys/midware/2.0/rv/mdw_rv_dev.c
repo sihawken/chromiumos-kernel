@@ -248,64 +248,6 @@ static int mdw_rv_callback(struct rpmsg_device *rpdev, void *data,
 	return 0;
 }
 
-int mdw_rv_dev_set_param(struct mdw_rv_dev *mrdev, enum mdw_info_type type, uint32_t val)
-{
-	struct mdw_ipi_msg msg;
-	int ret = 0;
-
-	if (type >= MDW_INFO_MAX) {
-		ret = -EINVAL;
-		goto out;
-	}
-	memset(&msg, 0, sizeof(msg));
-	msg.id = MDW_IPI_PARAM;
-	msg.p.type = type;
-	msg.p.dir = MDW_INFO_SET;
-	msg.p.value = val;
-
-	pr_debug("set param(%u/%u/%u)\n", msg.p.type, msg.p.dir, msg.p.value);
-	ret = mdw_rv_dev_send_sync(mrdev, &msg);
-	if (!ret)
-		memcpy(&mrdev->param, &msg.p, sizeof(msg.p));
-
-out:
-	return ret;
-}
-
-int mdw_rv_dev_get_param(struct mdw_rv_dev *mrdev, enum mdw_info_type type, uint32_t *val)
-{
-	int ret = 0;
-	struct mdw_ipi_msg msg;
-
-	switch (type) {
-	case MDW_INFO_NORMAL_TASK_DLA:
-		*val = mrdev->stat->task_num[APUSYS_DEVICE_MDLA][MDW_QUEUE_NORMAL];
-		break;
-	case MDW_INFO_NORMAL_TASK_DSP:
-		*val = mrdev->stat->task_num[APUSYS_DEVICE_VPU][MDW_QUEUE_NORMAL] +
-		mrdev->stat->task_num[APUSYS_DEVICE_MVPU][MDW_QUEUE_NORMAL];
-		break;
-	case MDW_INFO_NORMAL_TASK_DMA:
-		*val = mrdev->stat->task_num[APUSYS_DEVICE_EDMA][MDW_QUEUE_NORMAL];
-		break;
-	case MDW_INFO_RESERV_TIME_REMAIN:
-		memset(&msg, 0, sizeof(msg));
-		msg.id = MDW_IPI_PARAM;
-		msg.p.type = type;
-		msg.p.dir = MDW_INFO_GET;
-
-		pr_debug("get param(%u/%u/%u)\n", msg.p.type, msg.p.dir, msg.p.value);
-		ret = mdw_rv_dev_send_sync(mrdev, &msg);
-		if (!ret)
-			*val = msg.p.value;
-		break;
-	default:
-		ret = -EINVAL;
-	}
-
-	return ret;
-}
-
 static int mdw_rv_dev_handshake(struct mdw_rv_dev *mrdev)
 {
 	struct mdw_ipi_msg msg;

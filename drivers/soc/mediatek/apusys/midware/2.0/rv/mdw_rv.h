@@ -208,8 +208,6 @@ struct mdw_rv_dev {
 int mdw_rv_dev_init(struct mdw_device *mdev);
 void mdw_rv_dev_deinit(struct mdw_device *mdev);
 int mdw_rv_dev_run_cmd(struct mdw_fpriv *mpriv, struct mdw_cmd *c);
-int mdw_rv_dev_set_param(struct mdw_rv_dev *mrdev, uint32_t idx, uint32_t val);
-int mdw_rv_dev_get_param(struct mdw_rv_dev *mrdev, uint32_t idx, uint32_t *val);
 
 /* rv cmd functions */
 extern const struct mdw_rv_cmd_func mdw_rv_cmd_func_v2;
