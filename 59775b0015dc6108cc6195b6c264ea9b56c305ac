@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b288b7d_e424ac16",
+        "filename": "include/linux/soc/mediatek/mtk-mmsys.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2023-06-13T14:06:45Z",
+      "side": 1,
+      "message": "move to line #73 for alphabet order.",
+      "range": {
+        "startLine": 51,
+        "startChar": 25,
+        "endLine": 59,
+        "endChar": 24
+      },
+      "revId": "59775b0015dc6108cc6195b6c264ea9b56c305ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
