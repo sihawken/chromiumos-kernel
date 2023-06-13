@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53ce4355_c31ac373",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-13T05:26:23Z",
+      "side": 1,
+      "message": "Is able to boot to home screen when connected to a DP external display.",
+      "revId": "7f04d58836169a8b45654460ec4eb49bc0d7b9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
