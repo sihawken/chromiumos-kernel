@@ -16,6 +16,41 @@
       "message": "Is this CL still active?",
       "revId": "0b62e996df60829bde570e7a2a1c583106e81c96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9407bf1b_c75c428e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-06-13T19:47:46Z",
+      "side": 1,
+      "message": "This CL is blocked on \n```\n\u001b[1m/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.164-r2684/work/chromeos-kernel-5_10-5.10.164/drivers/gpu/drm/amd/amdgpu/../display/dc/dml/dcn30/display_mode_vba_30.c:3644:6: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mstack frame size (2136) exceeds limit (2048) in \u0027dml30_ModeSupportAndSystemConfigurationFull\u0027 [-Werror,-Wframe-larger-than]\u001b[0m\nvoid dml30_ModeSupportAndSystemConfigurationFull(struct display_mode_lib *mode_lib)\n\u001b[0;1;32m     ^\n\u001b[0m1 error generated.\nmake[5]: *** [/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.164-r2684/work/chromeos-kernel-5_10-5.10.164/scripts/Makefile.build:286: drivers/gpu/drm/amd/amdgpu/../display/dc/dml/dcn30/display_mode_vba_30.o] Error 1\n```",
+      "revId": "0b62e996df60829bde570e7a2a1c583106e81c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "998c1232_67d241a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-06-13T19:47:46Z",
+      "side": 1,
+      "message": "It\u0027s still failing to build, so I\u0027ll move it to WIP.\n\n```\n\u001b[1m/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.183-r3023/work/chromeos-kernel-5_10-5.10.183/drivers/gpu/drm/amd/amdgpu/../display/dc/dml/dcn30/display_mode_vba_30.c:3647:6: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mstack frame size (2104) exceeds limit (2048) in \u0027dml30_ModeSupportAndSystemConfigurationFull\u0027 [-Werror,-Wframe-larger-than]\u001b[0m\nvoid dml30_ModeSupportAndSystemConfigurationFull(struct display_mode_lib *mode_lib)\n\u001b[0;1;32m     ^\n\u001b[0m862/2104 (40.97%) spills, 1242/2104 (59.03%) variables\n1 error generated.\nmake[5]: *** [/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.183-r3023/work/chromeos-kernel-5_10-5.10.183/scripts/Makefile.build:286: drivers/gpu/drm/amd/amdgpu/../display/dc/dml/dcn30/display_mode_vba_30.o] Error 1\n[[[...]]]\n\u001b[1m/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.183-r3023/work/chromeos-kernel-5_10-5.10.183/drivers/gpu/drm/amd/amdgpu/../display/dc/dml/dcn31/display_mode_vba_31.c:3954:6: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mstack frame size (3496) exceeds limit (2048) in \u0027dml31_ModeSupportAndSystemConfigurationFull\u0027 [-Werror,-Wframe-larger-than]\u001b[0m\nvoid dml31_ModeSupportAndSystemConfigurationFull(struct display_mode_lib *mode_lib)\n\u001b[0;1;32m     ^\n\u001b[0m1557/3496 (44.54%) spills, 1939/3496 (55.46%) variables\n1 error generated.\nmake[5]: *** [/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.183-r3023/work/chromeos-kernel-5_10-5.10.183/scripts/Makefile.build:286: drivers/gpu/drm/amd/amdgpu/../display/dc/dml/dcn31/display_mode_vba_31.o] Error 1\n```",
+      "parentUuid": "7bfed21b_e93cd4ae",
+      "revId": "0b62e996df60829bde570e7a2a1c583106e81c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
