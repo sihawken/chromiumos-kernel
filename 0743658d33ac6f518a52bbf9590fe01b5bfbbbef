@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ff7ab9b_b6ca3ac9",
+        "filename": "sound/core/memalloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2023-06-13T12:01:46Z",
+      "side": 1,
+      "message": "I agree that we cannot stick only to Brya, but agree with Sven - I\u0027ve added printk (to all alloc functions) and observed calls to snd_dma_dev_alloc(), but not for the firmware code load  in hda_cl_stream_prepare() - for that one the snd_dma_noncontig_alloc() is called with DEFAULT_GFP.",
+      "parentUuid": "661590a0_40c4cde4",
+      "revId": "0743658d33ac6f518a52bbf9590fe01b5bfbbbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f45a40dc_e63c9aaa",
         "filename": "sound/core/memalloc.c",
         "patchSetId": 1
@@ -73,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aee2ed30_27280c24",
+        "filename": "sound/core/memalloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2023-06-13T12:01:46Z",
+      "side": 1,
+      "message": "Same here - I\u0027ve not observed this function called on Brya (chromeos-kernelupstream-6.4-rc4)",
+      "parentUuid": "1945b88f_3446370d",
+      "revId": "0743658d33ac6f518a52bbf9590fe01b5bfbbbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "014ce45b_19df8f73",
         "filename": "sound/core/memalloc.c",
         "patchSetId": 1
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "My intent was only to change the dma_alloc_coherent() to not try harder for anything above a page size of 1. I dont follow how do_alloc_pages() matters here as nothing has chnaged here while requesting for do_alloc_pages().",
       "parentUuid": "014ce45b_19df8f73",
+      "revId": "0743658d33ac6f518a52bbf9590fe01b5bfbbbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be82e187_cc1bf774",
+        "filename": "sound/core/memalloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2023-06-13T12:01:46Z",
+      "side": 1,
+      "message": "...also dma_alloc_coherent() will be called only for XEN (as this was added as work around https://www.spinics.net/lists/stable-commits/msg284952.html).",
+      "parentUuid": "8692b838_f4dcbe3e",
       "revId": "0743658d33ac6f518a52bbf9590fe01b5bfbbbef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
