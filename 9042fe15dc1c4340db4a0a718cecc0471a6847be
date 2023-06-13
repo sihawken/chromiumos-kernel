@@ -22,6 +22,30 @@
       },
       "revId": "9042fe15dc1c4340db4a0a718cecc0471a6847be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbfe2f4c_b558bc58",
+        "filename": "include/linux/soc/mediatek/mtk-mmsys.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-13T05:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edcde222_d453e468",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 29
+      },
+      "revId": "9042fe15dc1c4340db4a0a718cecc0471a6847be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
