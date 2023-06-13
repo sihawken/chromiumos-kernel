@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d2b9082_8e661eb4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_merge.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2023-06-13T02:16:40Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 107,
+        "startChar": 5,
+        "endLine": 107,
+        "endChar": 14
+      },
+      "revId": "6138509921bdf50d2541c1486da928cf77ff9330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d76af4c2_4a06fa7d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl_adaptor.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2023-06-13T02:16:40Z",
+      "side": 1,
+      "message": "Maybe we can print some error message to let us know something needs porting.\n\n```\ncase OVL_ADAPTOR_TYPE_ETHDR:\n\tret \u003d mtk_ethdr_clk_enable(comp);\n\tbreak;\ndefault:\n\tdev_err(dev, \"unknow comp type\u003d%d!\\n\", comp_matches[i].type);```suggestion\n```",
+      "range": {
+        "startLine": 233,
+        "startChar": 2,
+        "endLine": 234,
+        "endChar": 36
+      },
+      "revId": "6138509921bdf50d2541c1486da928cf77ff9330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8105149c_54eb0880",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl_adaptor.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2023-06-13T02:16:40Z",
+      "side": 1,
+      "message": "As the comment in line #234,\nwe should use OVL_ADAPTOR_TYPE_ETHDR and ignore the default case.",
+      "range": {
+        "startLine": 260,
+        "startChar": 2,
+        "endLine": 261,
+        "endChar": 31
+      },
+      "revId": "6138509921bdf50d2541c1486da928cf77ff9330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0540e6a_0336cc62",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl_adaptor.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2023-06-13T02:16:40Z",
+      "side": 1,
+      "message": "same as the comment in line #234.",
+      "range": {
+        "startLine": 298,
+        "startChar": 2,
+        "endLine": 299,
+        "endChar": 31
+      },
+      "revId": "6138509921bdf50d2541c1486da928cf77ff9330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
