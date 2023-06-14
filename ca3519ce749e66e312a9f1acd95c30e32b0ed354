@@ -33,6 +33,23 @@
       "message": "marcheu@, does the patch make sense to you?",
       "revId": "ca3519ce749e66e312a9f1acd95c30e32b0ed354",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac24541f_60f9e09f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-06-14T22:58:42Z",
+      "side": 1,
+      "message": "Moving forward.",
+      "revId": "ca3519ce749e66e312a9f1acd95c30e32b0ed354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
