@@ -52,6 +52,7 @@ struct snd_dma_device {
 #ifdef CONFIG_SND_DMA_SGBUF
 #define SNDRV_DMA_TYPE_DEV_SG_FALLBACK		10
 #define SNDRV_DMA_TYPE_DEV_WC_SG_FALLBACK	11
+#define SNDRV_DMA_TYPE_DEV_SG_OVERLOAD		12
 #endif
 
 /*
