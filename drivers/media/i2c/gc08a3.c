@@ -43,8 +43,11 @@
 #define GC08A3_MBUS_CODE			MEDIA_BUS_FMT_SRGGB10_1X10
 #define GC08A3_DATA_LANES			4
 
-#define GC08A3_LINK_FREQ_672MHZ		672000000ULL
-#define GC08A3_LINK_FREQ_414MHZ		414000000ULL
+//for 1920*1080
+#define GC08A3_LINK_FREQ_207MHZ		207000000ULL
+//for 3264*2448
+#define GC08A3_LINK_FREQ_336MHZ		336000000ULL
+
 
 #define GC08A3_RGB_DEPTH			10
 
@@ -295,10 +298,14 @@ struct mtk_test_pattern_data {
 };
 //============================================================
 //============================================================
+enum {
+	GC08A3_LINK_FREQ_336MHZ_CFG,
+	GC08A3_LINK_FREQ_207MHZ_CFG,
+};
 
 static const s64 link_freq_menu_items[] = {
-	GC08A3_LINK_FREQ_672MHZ,
-	GC08A3_LINK_FREQ_414MHZ,
+    GC08A3_LINK_FREQ_336MHZ,
+    GC08A3_LINK_FREQ_207MHZ,
 };
 
 static const char *const gc08a3_supply_name[] = {
@@ -343,10 +350,6 @@ struct gc08a3 {
 	const struct gc08a3_mode *cur_mode;
 };
 
-enum {
-	GC08A3_LINK_FREQ_672MBPS,
-	GC08A3_LINK_FREQ_414MBPS,
-};
 
 struct reg_8 {
 	u16 address;
@@ -1029,13 +1032,13 @@ static const struct reg_8 mode_table_common[] = {
 };
 
 static const struct gc08a3_link_freq_config link_freq_configs[] = {
-	[GC08A3_LINK_FREQ_672MBPS] = {
+	[GC08A3_LINK_FREQ_336MHZ_CFG] = {
 		.reg_list = {
 			.num_of_regs = ARRAY_SIZE(mode_table_common),
 			.regs = mode_table_common,
 		}
 	},
-	[GC08A3_LINK_FREQ_414MBPS] = {
+	[GC08A3_LINK_FREQ_207MHZ_CFG] = {
 		.reg_list = {
 			.num_of_regs = ARRAY_SIZE(mode_table_common),
 			.regs = mode_table_common,
@@ -1076,7 +1079,7 @@ static const struct gc08a3_mode {
 			.num_of_regs = ARRAY_SIZE(mode_3264x2448),
 			.regs = mode_3264x2448,
 		},
-		.link_freq_index = GC08A3_LINK_FREQ_672MBPS,
+		.link_freq_index = GC08A3_LINK_FREQ_336MHZ_CFG,
 
 		.hts = GC08A3_HTS_30FPS,
 		.vts_def = GC08A3_VTS_30FPS,
@@ -1092,7 +1095,7 @@ static const struct gc08a3_mode {
 			.num_of_regs = ARRAY_SIZE(mode_1920x1080),
 			.regs = mode_1920x1080,
 		},
-		.link_freq_index = GC08A3_LINK_FREQ_414MBPS,
+		.link_freq_index = GC08A3_LINK_FREQ_207MHZ_CFG,
 
 		.hts = GC08A3_HTS_60FPS,
 		.vts_def = GC08A3_VTS_60FPS,
@@ -1184,18 +1187,18 @@ static int get_static_params(struct gc08a3 *gc08a3, int scenario_id,
 
 	switch (gc08a3->cur_mode->mode_id) {
 	case GC08A3_PREV:
-		info->pixelrate = to_pixel_rate(GC08A3_LINK_FREQ_672MBPS);
-		info->cust_pixelrate = to_pixel_rate(GC08A3_LINK_FREQ_672MBPS);
+		info->pixelrate = to_pixel_rate(GC08A3_LINK_FREQ_336MHZ_CFG);
+		info->cust_pixelrate = to_pixel_rate(GC08A3_LINK_FREQ_336MHZ_CFG);
 		break;
 
 	case GC08A3_HS:
-		info->pixelrate = to_pixel_rate(GC08A3_LINK_FREQ_414MBPS);
-		info->cust_pixelrate = to_pixel_rate(GC08A3_LINK_FREQ_414MBPS);
+		info->pixelrate = to_pixel_rate(GC08A3_LINK_FREQ_207MHZ_CFG);
+		info->cust_pixelrate = to_pixel_rate(GC08A3_LINK_FREQ_207MHZ_CFG);
 		break;
 
 	default:
-		info->pixelrate = to_pixel_rate(GC08A3_LINK_FREQ_672MBPS);
-		info->cust_pixelrate = to_pixel_rate(GC08A3_LINK_FREQ_672MBPS);
+		info->pixelrate = to_pixel_rate(GC08A3_LINK_FREQ_336MHZ_CFG);
+		info->cust_pixelrate = to_pixel_rate(GC08A3_LINK_FREQ_336MHZ_CFG);
 		break;
 	};
 
@@ -1717,7 +1720,6 @@ static int gc08a3_set_ctrl(struct v4l2_ctrl *ctrl)
 		ret = 0;
 		break;
 
-#if 1// debug
 	case V4L2_CID_DIGITAL_GAIN:
 		ret = gc08a3_write_reg(gc08a3, GC08A3_DGAIN_REG,
 		                       GC08A3_REG_VALUE_16BIT, ctrl->val);
@@ -1725,37 +1727,8 @@ static int gc08a3_set_ctrl(struct v4l2_ctrl *ctrl)
 			dev_err(gc08a3->dev, "Error %d\n", ret);
 		ret = 0;
 		break;
-#else
-	case V4L2_CID_DIGITAL_GAIN:
-		vals[1] = ctrl->val;
-		vals[0] = (ctrl->val >> 8) & 0xF;
-		ret = regmap_bulk_write(gc08a3->regmap, GC08A3_DGAIN_GR_REG, vals, 2);
-		if (ret < 0) {
-			dev_err(gc08a3->dev, "Error %d\n", ret);
-			break;
-		}
-		ret = regmap_bulk_write(gc08a3->regmap, GC08A3_DGAIN_R_REG, vals, 2);
-		if (ret < 0) {
-			dev_err(gc08a3->dev, "Error %d\n", ret);
-			break;
-		}
-		ret = regmap_bulk_write(gc08a3->regmap, GC08A3_DGAIN_B_REG, vals, 2);
-		if (ret < 0) {
-			dev_err(gc08a3->dev, "Error %d\n", ret);
-			break;
-		}
-		ret = regmap_bulk_write(gc08a3->regmap, GC08A3_DGAIN_GB_REG, vals, 2);
-		if (ret < 0) {
-			dev_err(gc08a3->dev, "Error %d\n", ret);
-			break;
-		}
-		break;
-#endif
 
 	case V4L2_CID_VBLANK:
-		// TODO: check latter...
-		//#define GC08A3_FL_REG
-		//#define GC08A3_MIN_VB_REG
 		ret = gc08a3_write_reg(gc08a3, GC08A3_FL_REG,
 		                       GC08A3_REG_VALUE_16BIT,
 		                       gc08a3->cur_mode->height + ctrl->val);
@@ -2460,9 +2433,9 @@ static int gc08a3_init_controls(struct gc08a3 *gc08a3)
 	gc08a3->pixel_rate = v4l2_ctrl_new_std
 	                     (ctrl_hdlr, &gc08a3_ctrl_ops,
 	                      V4L2_CID_PIXEL_RATE, 0,
-	                      to_pixel_rate(GC08A3_LINK_FREQ_672MBPS),
+	                      to_pixel_rate(GC08A3_LINK_FREQ_336MHZ_CFG),
 	                      1,
-	                      to_pixel_rate(GC08A3_LINK_FREQ_672MBPS));
+	                      to_pixel_rate(GC08A3_LINK_FREQ_336MHZ_CFG));
 
 	gc08a3->vblank = v4l2_ctrl_new_std(&gc08a3->ctrls, &gc08a3_ctrl_ops,
 	                                   V4L2_CID_VBLANK,
