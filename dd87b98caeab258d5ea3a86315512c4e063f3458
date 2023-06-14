@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4447678f_0e3b5a3f",
+        "filename": "Documentation/devicetree/bindings/display/mediatek/mediatek,ethdr.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-14T07:58:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61ddb429_3bebcf2d",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 42
+      },
+      "revId": "dd87b98caeab258d5ea3a86315512c4e063f3458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fdaceda_0463ea49",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "585e01ef_2e51eb35",
+        "filename": "Documentation/devicetree/bindings/display/mediatek/mediatek,mdp-rdma.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-14T07:58:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fdaceda_0463ea49",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 41
+      },
+      "revId": "dd87b98caeab258d5ea3a86315512c4e063f3458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "367ba32b_e3fc7f06",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-06-13T14:02:41Z",
       "side": 1,
       "message": "```\n      - items:\n          - enum:\n              - mediatek,mt8173-disp-merge\n              - mediatek,mt8195-disp-merge\n      - items:\n          - const: mediatek,mt8188-disp-merge\n          - const: mediatek,mt8195-disp-merge\n```",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 45
+      },
+      "revId": "dd87b98caeab258d5ea3a86315512c4e063f3458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af2f63dd_8993f48f",
+        "filename": "Documentation/devicetree/bindings/display/mediatek/mediatek,merge.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-14T07:58:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "367ba32b_e3fc7f06",
       "range": {
         "startLine": 24,
         "startChar": 6,
