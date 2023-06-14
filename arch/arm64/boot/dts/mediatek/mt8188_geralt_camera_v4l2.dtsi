@@ -12,7 +12,7 @@
 			port {
 				seninf_csi_port_1_in: endpoint {
 					data-lanes = <1 2 3 4>;
-					link-frequencies = /bits/ 64 <672000000 414000000>;
+					link-frequencies = /bits/ 64 <336000000 207000000>;
 					remote-endpoint = <&sensor1_out>;
 				};
 			};
@@ -156,7 +156,7 @@
 		port {
 			sensor1_out: endpoint {
 				data-lanes = <1 2 3 4>;
-				link-frequencies = /bits/ 64 <672000000 414000000>;
+				link-frequencies = /bits/ 64 <336000000 207000000>;
 				remote-endpoint = <&seninf_csi_port_1_in>;
 			};
 		};
