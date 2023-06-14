@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15dc324e_1de41b03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2023-06-14T00:38:37Z",
+      "side": 1,
+      "message": "This looks good to me and should stop emitting the drm_dp_vsc_sdp_log() messages.",
+      "revId": "1baf23a16568e222c436c3ae7751f3ec47a0f0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
