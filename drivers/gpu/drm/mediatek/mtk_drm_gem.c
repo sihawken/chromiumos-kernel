@@ -123,6 +123,8 @@ struct mtk_drm_gem_obj *mtk_drm_gem_create_from_heap(struct drm_device *dev,
 			mtk_gem->kvaddr = map.vaddr;
 	}
 
+	pr_err("[%s][%d] dma_addr=0x%llx, sg=%p, size=%zu\n", __func__, __LINE__, mtk_gem->dma_addr, mtk_gem->sg, size);
+
 	return mtk_gem;
 
 err_gem_free:
@@ -162,9 +164,8 @@ struct mtk_drm_gem_obj *mtk_drm_gem_create(struct drm_device *dev,
 	if (alloc_kmap)
 		mtk_gem->kvaddr = mtk_gem->cookie;
 
-	DRM_DEBUG_DRIVER("cookie = %p dma_addr = %pad size = %zu\n",
-			 mtk_gem->cookie, &mtk_gem->dma_addr,
-			 size);
+	pr_err("[%s][%d] cookie=%p, dma_addr=%pad, sg=%p, size=%zu\n", __func__, __LINE__,
+			 mtk_gem->cookie, &mtk_gem->dma_addr, mtk_gem->sg, size);
 
 	return mtk_gem;
 
@@ -178,6 +179,8 @@ void mtk_drm_gem_free_object(struct drm_gem_object *obj)
 {
 	struct mtk_drm_gem_obj *mtk_gem = to_mtk_gem_obj(obj);
 	struct mtk_drm_private *priv = obj->dev->dev_private;
+
+	pr_err("[%s][%d] dma_addr=0x%llx, sg=%p, size=%zu\n", __func__, __LINE__, mtk_gem->dma_addr, mtk_gem->sg, obj->size);
 
 	if (mtk_gem->sg)
 		drm_prime_gem_destroy(obj, mtk_gem->sg);
@@ -361,6 +364,8 @@ int mtk_gem_create_ioctl(struct drm_device *dev, void *data,
 	struct drm_mtk_gem_create *args = data;
 	int ret;
 
+	pr_err("[%s][%d] args->flags=0x%llx, args->size=%zu\n", __func__, __LINE__, args->flags, args->size);
+
 	if(args->flags & DRM_MTK_GEM_CREATE_ENCRYPTED)
 		mtk_gem = mtk_drm_gem_create_from_heap(dev, "mtk_svp", args->size);
 	else
@@ -369,6 +374,9 @@ int mtk_gem_create_ioctl(struct drm_device *dev, void *data,
 	if (IS_ERR(mtk_gem))
 		return PTR_ERR(mtk_gem);
 
+	pr_err("[%s][%d] mtk_drm_gem_create%s DONE!\n", __func__, __LINE__,
+		(args->flags & DRM_MTK_GEM_CREATE_ENCRYPTED) ? "_from_heap":"");
+
 	/*
 	 * allocate a id of idr table where the obj is registered
 	 * and handle has the id what user can see.
@@ -376,6 +384,8 @@ int mtk_gem_create_ioctl(struct drm_device *dev, void *data,
 	ret = drm_gem_handle_create(file_priv, &mtk_gem->base, &args->handle);
 	if (ret)
 		goto err_handle_create;
+
+	pr_err("[%s][%d] drm_gem_handle_create DONE! args->handle=0x%llx\n", __func__, __LINE__, args->handle);
 
 	/* drop reference from allocate - handle holds it now. */
 	drm_gem_object_put(&mtk_gem->base);
