@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54e01919_273951b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-06-15T08:58:51Z",
+      "side": 1,
+      "message": "Actually, this patch probably can be squashed with crrev/c/4587862",
+      "revId": "e65d2f2e4ba7aab19661fe9f3c58214defd5a7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f918329c_77b21f1f",
         "filename": "drivers/media/pci/intel/ipu.c",
         "patchSetId": 1
