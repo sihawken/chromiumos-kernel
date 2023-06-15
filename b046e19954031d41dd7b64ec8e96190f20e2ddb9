@@ -34,6 +34,24 @@
       "parentUuid": "c994efa3_8b23d038",
       "revId": "b046e19954031d41dd7b64ec8e96190f20e2ddb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "485c23c1_9e9492ef",
+        "filename": "drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/ife_csid_hw/cam_ife_csid_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2444,
+      "author": {
+        "id": 1548766
+      },
+      "writtenOn": "2023-06-15T04:00:10Z",
+      "side": 1,
+      "message": "Oh , I see , thanks for reply",
+      "parentUuid": "e8e7cecc_bf53e498",
+      "revId": "b046e19954031d41dd7b64ec8e96190f20e2ddb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
