@@ -44,6 +44,11 @@ void chv3_dprx_set_hpd(struct chv3_dp *dp, int val)
 	dp_wr(dp, DPRX_AUX_HPD, reg);
 }
 
+int chv3_dprx_get_hpd(struct chv3_dp *dp)
+{
+	return (dp_rd(dp, DPRX_AUX_HPD) >> 11) & 1;
+}
+
 void chv3_dprx_pulse_hpd(struct chv3_dp *dp)
 {
 	u32 reg;

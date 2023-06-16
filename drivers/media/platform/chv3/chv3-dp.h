@@ -106,6 +106,7 @@ void chv3_dpcd_access(struct chv3_dp *dp, struct aux_msg *req,
 
 /* chv3-dprx.c */
 void chv3_dprx_set_hpd(struct chv3_dp *dp, int val);
+int chv3_dprx_get_hpd(struct chv3_dp *dp);
 void chv3_dprx_pulse_hpd(struct chv3_dp *dp);
 void chv3_dprx_set_link_rate(struct chv3_dp *dp, int val);
 void chv3_dprx_set_lane_count(struct chv3_dp *dp, int val);

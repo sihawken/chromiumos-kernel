@@ -15,6 +15,31 @@
 #define CHV3_IRQ_MASK 0x8
 #define CHV3_IRQ_CLR  0xc
 
+static ssize_t hpd_store(struct device *dev, struct device_attribute *attr,
+			 const char *buf, size_t count)
+{
+	struct chv3_dp *dp = dev_get_drvdata(dev);
+	unsigned long val;
+	int res;
+
+	res = kstrtoul(buf, 10, &val);
+	if (res)
+		return res;
+
+	chv3_dprx_set_hpd(dp, val);
+	return count;
+}
+
+static ssize_t hpd_show(struct device *dev, struct device_attribute *attr,
+			char *buf)
+{
+	struct chv3_dp *dp = dev_get_drvdata(dev);
+
+	return sprintf(buf, "%d\n", chv3_dprx_get_hpd(dp));
+}
+
+static struct device_attribute dev_attr_hpd = __ATTR_RW(hpd);
+
 static irqreturn_t chv3_dp_isr(int irq, void *data)
 {
 	struct chv3_dp *dp = data;
@@ -71,6 +96,9 @@ static int chv3_dp_probe(struct platform_device *pdev)
 	if (res)
 		return res;
 	writel(1, dp->iobase_irq + CHV3_IRQ_MASK);
+
+	/* create sysfs files */
+	device_create_file(dp->dev, &dev_attr_hpd);
 
 	dp->has_mst = 1;
 	dp->sink_count = 4;
