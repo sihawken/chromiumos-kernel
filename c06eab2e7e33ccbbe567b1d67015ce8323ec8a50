@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "658b4740_e6c59f40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-06-16T17:18:41Z",
+      "side": 1,
+      "message": "This CL lgtm, but it will affect PLT and power-on-to-login KPIs for affected devices on the v5.4 kernel, namely Chronicler and Lillipup. As they have a substantial user base (lillipup has 160K active devices) I would prefer we wait until PnP verification of: PLT, power-on-to-login on Lillipup and Chronicler, on at least once SKU.",
+      "revId": "c06eab2e7e33ccbbe567b1d67015ce8323ec8a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
