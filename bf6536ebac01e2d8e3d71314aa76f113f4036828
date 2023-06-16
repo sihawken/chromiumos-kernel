@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37658dba_9e2466e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-06-16T02:40:03Z",
+      "side": 1,
+      "message": "If we are picking the chain for crrev/c/4601134/4 we may also need the chain this patch is in.",
+      "revId": "bf6536ebac01e2d8e3d71314aa76f113f4036828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
