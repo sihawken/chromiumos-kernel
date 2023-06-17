@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ac0473_b4a8a698",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2023-06-17T00:36:24Z",
+      "side": 1,
+      "message": "Hi Benson and Prashant,\ncan you take a look at this change? This xhci_report_error call is often being executed when devices enumerate correctly, causing -71 errors to be the large portion of reported kernel errors even though they do not cause the device to fail. This CL just removes the call.",
+      "revId": "2e8d62251ec8c57eb55084b4be9b7c0d62c1dc8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
