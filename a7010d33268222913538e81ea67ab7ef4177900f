@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7cd6114_9f237e40",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl_adaptor.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-19T13:16:52Z",
+      "side": 1,
+      "message": "Remove this and reuse mtk_ovl_adaptor_clk_disable()",
+      "revId": "a7010d33268222913538e81ea67ab7ef4177900f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
