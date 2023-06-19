@@ -18,14 +18,14 @@
 
 /* exposure for m-stream */
 struct mtk_cam_shutter_gain {
-        __u32 shutter;
-        __u32 gain;
+	__u32 shutter;
+	__u32 gain;
 };
 
 /* multiple exposure for m-stream(2 exposures) */
 struct mtk_cam_mstream_exposure {
-        struct mtk_cam_shutter_gain exposure[2];
-        unsigned int valid;
+	struct mtk_cam_shutter_gain exposure[2];
+	unsigned int valid;
 };
 
 #define V4L2_MBUS_FRAMEFMT_PAD_ENABLE  BIT(1)

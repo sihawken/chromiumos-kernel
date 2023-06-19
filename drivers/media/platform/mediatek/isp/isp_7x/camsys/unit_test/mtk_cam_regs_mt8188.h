@@ -3,7 +3,7 @@
  * Copyright (c) 2020 MediaTek Inc.
  * Author: Bibby Hsieh <bibby.hsieh@mediatek.com>
  */
- 
+
 /* normal siganl */
 #define VS_INT_ST								(1L << 0)
 #define TG_INT1_ST								(1L << 1)
@@ -182,7 +182,7 @@
 #define REG_CQ_THR0_BASEADDR					0x0414
 #define REG_CQ_THR0_BASEADDR_MSB				0x0418
 #define REG_CQ_THR0_DESC_SIZE					0x041C
-#define REG_CQ_SUB_CQ_EN			        	0x06B0
+#define REG_CQ_SUB_CQ_EN						0x06B0
 #define REG_CQ_SUB_THR0_CTL						0x06C0
 #define REG_CQ_SUB_THR0_BASEADDR_2				0x06CC
 #define REG_CQ_SUB_THR0_BASEADDR_MSB_2			0x06D0

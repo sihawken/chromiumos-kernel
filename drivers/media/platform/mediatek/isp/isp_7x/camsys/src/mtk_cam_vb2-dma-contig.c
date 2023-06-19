@@ -76,7 +76,7 @@ static void *mtk_cam_vb2_vaddr(struct vb2_buffer *vb, void *buf_priv)
 		dma_buf_vmap(buf->db_attach->dmabuf, &buf->map);
 
 	buf->vaddr = buf->map.vaddr;
-	
+
 	return buf->vaddr;
 }
 
@@ -215,7 +215,7 @@ static void *mtk_cam_vb2_attach_dmabuf(struct vb2_buffer *vb,
 		kfree(buf);
 		return dba;
 	}
-	
+
 	buf->size = size;
 	buf->db_attach = dba;
 

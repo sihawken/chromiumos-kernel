@@ -372,7 +372,7 @@
 #define REG_CQI_R1_BASE						0x4410
 #define REG_CQI_R1_BASE_MSB					0x4414
 #define REG_CQI_R2_BASE						0x4480
-#define REG_CQI_R2_BASE_MSB  				0x4484
+#define REG_CQI_R2_BASE_MSB					0x4484
 #define REG_CQI_R3_BASE						0x44f0
 #define REG_CQI_R3_BASE_MSB					0x44f4
 #define REG_CQI_R4_BASE						0x4560

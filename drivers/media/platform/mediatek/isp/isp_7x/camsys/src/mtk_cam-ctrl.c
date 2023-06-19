@@ -2085,7 +2085,7 @@ static void mtk_camsys_ts_frame_start(struct mtk_cam_ctx *ctx,
 		"TS-SOF[ctx:%d-#%d], SV-ENQ req:%d is update, composed:%d, iova:0x%lx, time:%lld\n",
 		ctx->stream_id, dequeued_frame_seq_no, req_stream_data->frame_seq_no,
 		ctx->composed_frame_seq_no,
-        (unsigned long)req_stream_data->frame_params.img_ins[0].buf[0].iova,
+		(unsigned long)req_stream_data->frame_params.img_ins[0].buf[0].iova,
 		req_stream_data->timestamp);
 	}
 }

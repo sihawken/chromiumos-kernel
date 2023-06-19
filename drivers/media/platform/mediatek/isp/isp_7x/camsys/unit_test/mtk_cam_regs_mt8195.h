@@ -209,7 +209,7 @@
 #define REG_CQ_THR0_CTL							0x0414
 #define REG_CQ_THR0_BASEADDR					0x0418
 #define REG_CQ_THR0_DESC_SIZE					0x041C
-#define REG_CQ_SUB_CQ_EN			        	0x060C
+#define REG_CQ_SUB_CQ_EN						0x060C
 #define REG_CQ_SUB_THR0_CTL						0x061C
 #define REG_CQ_SUB_THR0_BASEADDR_2				0x0624
 #define REG_CQ_SUB_THR0_DESC_SIZE_2				0x062C
@@ -278,5 +278,3 @@
 #define CAM_REG_FBC_AAHO_R1_CTL1(regs)			(regs + 0x2C10)
 #define CAM_REG_FBC_AAO_R1_CTL2(regs)			(regs + 0x2C24)
 #define CAM_REG_FBC_AAHO_R1_CTL2(regs)			(regs + 0x2C14)
-
-

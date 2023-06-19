@@ -71,7 +71,7 @@ MODULE_PARM_DESC(debug_dump_fbc, "debug: dump fbc");
 #define MHz		1000000
 #ifdef ISP7_1
 #define TGO_MAX_PXLMODE				1
-#define MTK_CAMSYS_PROC_DEFAULT_PIXELMODE 	1
+#define MTK_CAMSYS_PROC_DEFAULT_PIXELMODE	1
 #else
 #define TGO_MAX_PXLMODE				8
 #define MTK_CAMSYS_PROC_DEFAULT_PIXELMODE	2
@@ -247,8 +247,8 @@ static int mtk_raw_get_ctrl(struct v4l2_ctrl *ctrl)
 		user_res->raw_res = pipeline->user_res.raw_res;
 		if (user_res->sink_fmt)
 			ret = mtk_cam_res_copy_fmt_to_user(pipeline,
-								user_res,
-								(struct v4l2_mbus_framefmt *)pipeline->user_res.sink_fmt);
+							user_res,
+							(struct v4l2_mbus_framefmt *)pipeline->user_res.sink_fmt);
 	} else if (ctrl->id == V4L2_CID_MTK_CAM_RAW_RESOURCE_UPDATE) {
 		ctrl->val = pipeline->sensor_mode_update;
 		dev_info(dev,
@@ -2146,17 +2146,17 @@ static bool mtk_raw_resource_calc(struct mtk_cam_device *cam,
 
 #ifdef ISP7_1/* only support 1-pixel mode */
 				if (p == 1 &&
-    				lb_chk_res == LB_CHECK_OK) {
-    				if (!res_found) {
-        				res->bin_enable = bin_en;
-        				res->frz_enable = frz_en;
-        				res->raw_num_used = twin_en + 1;
-        				clk_res = clk_cur;
-        				idx_res = idx;
-        				res_found = true;
-        				break;
-        			}
-    			}
+					lb_chk_res == LB_CHECK_OK) {
+					if (!res_found) {
+						res->bin_enable = bin_en;
+						res->frz_enable = frz_en;
+						res->raw_num_used = twin_en + 1;
+						clk_res = clk_cur;
+						idx_res = idx;
+						res_found = true;
+						break;
+					}
+				}
 #endif
 			}
 		}
@@ -3085,13 +3085,11 @@ static int mtk_raw_sd_s_stream(struct v4l2_subdev *sd, int enable)
 	unsigned int i;
 
 	pipe = container_of(sd, struct mtk_raw_pipeline, subdev);
-	if(!pipe)
-	{
+	if(!pipe) {
 		return -1;
 	}
 	raw = pipe->raw;
-	if(!raw)
-	{
+	if(!raw) {
 		return -1;
 	}
 	cam = dev_get_drvdata(raw->cam_dev);

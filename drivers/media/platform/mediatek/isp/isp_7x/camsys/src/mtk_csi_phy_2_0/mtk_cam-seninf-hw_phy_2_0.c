@@ -1491,7 +1491,7 @@ static int csirx_dphy_init(struct seninf_ctx *ctx)
 		if (ctx->customized_pixel_rate != 0) {
 		    data_rate = ctx->customized_pixel_rate * bit_per_pixel;
 		} else {
-		    data_rate = ctx->mipi_pixel_rate * bit_per_pixel;
+			data_rate = ctx->mipi_pixel_rate * bit_per_pixel;
 		}
 		do_div(data_rate, ctx->num_data_lanes);
 		hs_trail_en = data_rate < 1400000000;

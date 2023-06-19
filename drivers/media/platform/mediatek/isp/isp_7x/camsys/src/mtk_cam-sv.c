@@ -1230,7 +1230,7 @@ int mtk_cam_sv_dmao_config(
 {
 	int ret = 0;
 #ifdef ISP7_1
-    union CAMSV_FMT_SEL fmt;
+	union CAMSV_FMT_SEL fmt;
 #else //MT8195
 	unsigned int stride;
 #endif
