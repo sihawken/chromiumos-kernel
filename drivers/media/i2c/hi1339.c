@@ -5127,7 +5127,7 @@ static int hi1339_g_register(struct v4l2_subdev *subdev,
 {
 	struct hi1339 *hi1339 = container_of(subdev, struct hi1339, sd);
 	int ret;
-	u8 val;
+	u32 val;
 
 	ret = hi1339_read_reg(hi1339, reg->reg,
 	                      HI1339_REG_VALUE_08BIT, &val);
