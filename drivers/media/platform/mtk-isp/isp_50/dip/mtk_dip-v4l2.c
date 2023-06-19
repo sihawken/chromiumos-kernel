@@ -395,6 +395,8 @@ static int mtk_dip_vb2_video_queue_setup(struct vb2_queue *vq,
 	/* set num_planes for reqbufs cases */
 	if (!*num_planes)
 		*num_planes = fmt->fmt.pix_mp.num_planes;
+	else if (*num_planes > fmt->fmt.pix_mp.num_planes)
+		return -EINVAL;
 
 	for (i = 0; i < *num_planes; i++) {
 		if (sizes[i] <= 0)
