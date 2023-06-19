@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (b4375d UPSTREAM: ASoC: mediatek: mt8183-da7219: ignore TDM DAI link)
 // SPDX-License-Identifier: GPL-2.0
 /*
  * DECnet       An implementation of the DECnet protocol suite for the LINUX
@@ -1436,3 +1437,5 @@ void __exit dn_dev_cleanup(void)
 
 	dn_dev_devices_off();
 }
+=======
+>>>>>>> BRANCH (3e62ea Linux 4.19.287-rc1)
