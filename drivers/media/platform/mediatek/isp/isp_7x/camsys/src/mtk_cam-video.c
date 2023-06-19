@@ -1729,49 +1729,31 @@ int mtk_cam_vidioc_g_meta_fmt(struct file *file, void *fh,
 	return 0;
 }
 
+int mtk_cam_collect_vsel(struct mtk_raw_pipeline *pipe,
+			 struct mtk_cam_video_device *node,
+				struct v4l2_selection *s)
+{
+	pipe->req_vsel_update |= (1 << node->desc.id); /* debug only*/
+	node->pending_crop = *s;
+
+	dev_dbg(pipe->subdev.v4l2_dev->dev,
+		"%s:%s:%s:pending vidioc_s_selection (%d,%d,%d,%d)\n",
+		__func__, pipe->subdev.name, node->desc.name,
+		s->r.left, s->r.top, s->r.width, s->r.height);
+
+			return 0;
+}
+
 int mtk_cam_vidioc_s_selection(struct file *file, void *fh,
 				struct v4l2_selection *s)
 {
 	struct mtk_cam_device *cam = video_drvdata(file);
 	struct mtk_cam_video_device *node = file_to_mtk_cam_node(file);
-	struct mtk_cam_request_stream_data *stream_data;
-	struct mtk_cam_request *cam_req;
-	struct media_request *req;
-	struct v4l2_selection *vsel;
-	s32 fd;
+	struct mtk_raw_pipeline *raw_pipeline;
 
-	fd = s->request_fd;
-	if (fd < 0)
-		return -EINVAL;
-
-	req = media_request_get_by_fd(&cam->media_dev, fd);
-	if (IS_ERR(req)) {
-		if (!vb2_is_busy(node->vdev.queue)) {
-			dev_info(cam->dev,
-				"%s:pipe(%d):%s: apply setting without fd\n",
-				__func__, node->uid.pipe_id, node->desc.name);
-			node->pending_crop = *s;
-			return 0;
-		}
-
-		dev_info(cam->dev,
-			"%s:pipe(%d):%s:invalid request_fd:%d\n",
-			__func__, node->uid.pipe_id, node->desc.name, fd);
-
-		return -EINVAL;
-	}
-
-	cam_req = to_mtk_cam_req(req);
-	stream_data = mtk_cam_req_get_s_data_no_chk(cam_req, node->uid.pipe_id, 0);
-	stream_data->vdev_selection_update |= (1 << node->desc.id);
-	vsel = mtk_cam_s_data_get_vsel(stream_data, node->desc.id);
-	*vsel = *s;
-	dev_dbg(cam->dev,
-		"%s:%s:pipe(%d):%s:pending vidioc_s_selection (%d,%d,%d,%d)\n",
-		__func__, cam_req->req.debug_str, node->uid.pipe_id, node->desc.name,
-		s->r.left, s->r.top, s->r.width, s->r.height);
-
-	media_request_put(req);
+	raw_pipeline = mtk_cam_dev_get_raw_pipeline(cam, node->uid.pipe_id);
+	if (raw_pipeline)
+		mtk_cam_collect_vsel(raw_pipeline, node, s);
 
 	return 0;
 }

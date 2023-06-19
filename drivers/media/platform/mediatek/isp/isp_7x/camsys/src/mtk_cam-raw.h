@@ -262,6 +262,7 @@ struct mtk_raw_pipeline {
 	/* pde module */
 	struct mtk_raw_pde_config pde_config;
 	s64 hw_mode;
+	unsigned int req_vsel_update;
 };
 
 struct mtk_raw_device {
