@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (c6b7f2 UPSTREAM: drm/i915/query: nospec expects no more than an uns)
 // SPDX-License-Identifier: GPL-2.0
 /*
  * DECnet       An implementation of the DECnet protocol suite for the LINUX
@@ -1449,3 +1450,5 @@ void __exit dn_dev_cleanup(void)
 
 	dn_dev_devices_off();
 }
+=======
+>>>>>>> BRANCH (30c57b Linux 4.14.319-rc1)
