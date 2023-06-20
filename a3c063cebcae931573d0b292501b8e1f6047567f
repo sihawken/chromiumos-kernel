@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ef55f8_ba9af824",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2023-06-20T23:06:01Z",
+      "side": 1,
+      "message": "Add `CHROMIUM:`",
+      "revId": "a3c063cebcae931573d0b292501b8e1f6047567f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e86a79a4_cee9ecb1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2023-06-20T23:06:01Z",
+      "side": 1,
+      "message": "Add `UPSTREAM-TASK\u003db:254533348`",
+      "revId": "a3c063cebcae931573d0b292501b8e1f6047567f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01755987_eac5185e",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2023-06-20T23:06:01Z",
+      "side": 1,
+      "message": "I think these two lines are not necessary. In both cases, the code will run line 1646 to set bt_en to 1.",
+      "range": {
+        "startLine": 1640,
+        "startChar": 1,
+        "endLine": 1641,
+        "endChar": 45
+      },
+      "revId": "a3c063cebcae931573d0b292501b8e1f6047567f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
