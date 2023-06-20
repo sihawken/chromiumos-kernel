@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "788604f6_c91090cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-06-20T20:05:25Z",
+      "side": 1,
+      "message": "Qualcomm devices don\u0027t target 5.4 anymore and pretty sure that the \"hci_qca\" driver is only used on Qualcomm devices. ...but it passed the dry run and looks fine to land, so land it.",
+      "revId": "63566123112bc23134c5798f9f17c853b4cf9471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
