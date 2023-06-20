@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa9396a5_aaba9b49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-06-20T19:51:30Z",
+      "side": 1,
+      "message": "Qualcomm devices don\u0027t target 5.4 anymore, but this already passed the dry run so why not land.",
+      "revId": "bd6506f27ebfaac0de642f1bbf0c7582ed0a3d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
