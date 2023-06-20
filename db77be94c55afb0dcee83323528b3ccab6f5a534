@@ -16,6 +16,23 @@
       "message": "Hi Terry,\nI\u0027m so sorry, my misoperation caused this cl to be reviewed -1, but I didn\u0027t actually change anything, please help to re-review +1. Thank you very much!",
       "revId": "db77be94c55afb0dcee83323528b3ccab6f5a534",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fbb821d_7c4dc4ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2023-06-20T17:53:44Z",
+      "side": 1,
+      "message": "please address sean paul bot comments",
+      "revId": "db77be94c55afb0dcee83323528b3ccab6f5a534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
