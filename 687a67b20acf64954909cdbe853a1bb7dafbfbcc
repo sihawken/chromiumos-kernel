@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c87a7a66_84834a00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2023-06-21T08:27:15Z",
+      "side": 1,
+      "message": "@mac.chiang@intel.com\nHi mac,please verify+1.",
+      "revId": "687a67b20acf64954909cdbe853a1bb7dafbfbcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
