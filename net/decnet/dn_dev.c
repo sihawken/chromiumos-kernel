@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (4ade35 UPSTREAM: rtc: cmos: Remove the `use_acpi_alarm' module para)
 // SPDX-License-Identifier: GPL-2.0
 /*
  * DECnet       An implementation of the DECnet protocol suite for the LINUX
@@ -1449,3 +1450,5 @@ void __exit dn_dev_cleanup(void)
 
 	dn_dev_devices_off();
 }
+=======
+>>>>>>> BRANCH (36d0e9 Linux 4.14.319)
