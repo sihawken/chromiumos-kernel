@@ -638,10 +638,14 @@ static void btusb_intel_cmd_timeout(struct hci_dev *hdev)
 		return;
 	}
 
+	bt_dev_info(hdev, "DEBUG: tx timeout happended: Not doing GPIO toggling....");
+
+#if 0
 	bt_dev_err(hdev, "Initiating HW reset via gpio");
 	gpiod_set_value_cansleep(reset_gpio, 1);
 	msleep(100);
 	gpiod_set_value_cansleep(reset_gpio, 0);
+#endif
 }
 
 static void btusb_rtl_cmd_timeout(struct hci_dev *hdev)
