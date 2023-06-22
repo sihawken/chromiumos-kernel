@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71aef785_217885de",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-06-22T00:08:04Z",
+      "side": 1,
+      "message": "diff from 5.4 patch: page_size function doesn\u0027t exist, so calculate explicitly",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 28
+      },
+      "revId": "11ccd138474fa4b7568dfab42e3f71855247472e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
