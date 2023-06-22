@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50872f5b_a5dbff38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-06-22T03:49:30Z",
+      "side": 1,
+      "message": "It is just sad that we still spend engineering resources to backport features to antique kernels instead of spending the same resources to port the affected platforms to more recent kernels.",
+      "revId": "790810bf10c752b6aab3e2109f974da88efc5440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
