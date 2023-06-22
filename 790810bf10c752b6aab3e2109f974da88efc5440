@@ -16,6 +16,24 @@
       "message": "It is just sad that we still spend engineering resources to backport features to antique kernels instead of spending the same resources to port the affected platforms to more recent kernels.",
       "revId": "790810bf10c752b6aab3e2109f974da88efc5440",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "495de8c8_2a51e7be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2023-06-22T05:48:57Z",
+      "side": 1,
+      "message": "Agreed, its especially bad when it slows down efforts to resolve other escalations.",
+      "parentUuid": "50872f5b_a5dbff38",
+      "revId": "790810bf10c752b6aab3e2109f974da88efc5440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
