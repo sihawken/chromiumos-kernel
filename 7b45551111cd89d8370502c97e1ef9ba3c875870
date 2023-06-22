@@ -16,6 +16,23 @@
       "message": "Build failure.",
       "revId": "7b45551111cd89d8370502c97e1ef9ba3c875870",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "603b5cda_1fd61c22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-06-22T03:59:23Z",
+      "side": 1,
+      "message": "Thois may depend on another pending patch. Renase and try again after that patch has been applied.",
+      "revId": "7b45551111cd89d8370502c97e1ef9ba3c875870",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
