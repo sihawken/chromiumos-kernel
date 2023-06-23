@@ -16,6 +16,23 @@
       "message": "\u003e  NOTE: This patch has been referenced in the Fixes: tag of another commit.\n\n(Not relevant for v5.15)",
       "revId": "17ec652afbf2057a747a13fb26c500a31554b8ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5752f0fc_d471bf8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2023-06-23T07:10:20Z",
+      "side": 1,
+      "message": "Verified that the driver still works on a Taeko.",
+      "revId": "17ec652afbf2057a747a13fb26c500a31554b8ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
