@@ -41,6 +41,7 @@
 #include <linux/compat.h>
 #include <asm/proto.h>
 #include <asm/ia32_unistd.h>
+#include <asm/tlbflush.h>
 #endif /* CONFIG_X86_64 */
 
 #include <asm/syscall.h>
@@ -502,6 +503,8 @@ static int __setup_rt_frame(int sig, struct ksignal *ksig,
 	unsigned long uc_flags;
 	int pkru = read_pkru();
 	bool debug = (current->thread.debug != 0);
+	//unsigned long flags;
+
 	if (debug) printk(KERN_DEBUG "__setup_rt_frame 2 pkru=%x pid=%d", read_pkru(), task_pid_nr(current));	
 
 	/* x86-64 should always use SA_RESTORER. */
@@ -516,9 +519,36 @@ static int __setup_rt_frame(int sig, struct ksignal *ksig,
 		}
 	}
 
+	// try disable CR4 
+#if 0
+	if (debug) {
+		//preempt_disable();
+		//local_irq_save(flags);
+		//cr4_clear_bits_irqsoff(X86_CR4_PKE);
+		cr4_clear_bits(X86_CR4_PKE);
+		printk(KERN_DEBUG "disable CR4.PKE pid=%d", task_pid_nr(current));	
+	}
+#endif
+
 	frame = get_sigframe(&ksig->ka, regs, sizeof(struct rt_sigframe), &fp);
 	uc_flags = frame_uc_flags(regs);
 
+#if 0
+	if (debug) {
+		//cr4_set_bits_irqsoff(X86_CR4_PKE);
+		//local_irq_restore(flags);
+		//preempt_enable();
+		cr4_set_bits(X86_CR4_PKE);
+		printk(KERN_DEBUG "enable CR4.PKE pid=%d", task_pid_nr(current));	
+
+/*
+		if (pkru != 0xCCCC0000) {
+			printk(KERN_DEBUG "force pkru=%x => 0xCCCC0000 pid=%d", pkru,  task_pid_nr(current));	
+			write_pkru(0xCCCC0000);
+		}
+*/
+	}
+#endif
 	if (debug) {
 		int val;
 		int err;

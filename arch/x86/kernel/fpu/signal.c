@@ -15,6 +15,9 @@
 #include <asm/sigframe.h>
 #include <asm/trace/fpu.h>
 
+#include <asm/tlbflush.h>
+
+
 static struct _fpx_sw_bytes fx_sw_reserved __ro_after_init;
 static struct _fpx_sw_bytes fx_sw_reserved_ia32 __ro_after_init;
 
@@ -143,8 +146,33 @@ static inline int copy_fpregs_to_sigframe(struct xregs_state __user *buf)
 {
 	int err;
 
-	if (use_xsave())
+	if (use_xsave()) {
+		bool debug = (current->thread.debug != 0);
+#if 0
+		//unsigned long flags;
+		// try disable CR4 
+		if (debug) {
+			preempt_disable();
+			//local_irq_save(flags);
+
+			cr4_clear_bits_irqsoff(X86_CR4_PKE);
+			printk(KERN_DEBUG "disable CR4.PKE pid=%d", task_pid_nr(current));      
+		}
+#endif
 		err = xsave_to_user_sigframe(buf);
+		if (debug) {
+			printk(KERN_DEBUG "xsave ret %d pid=%d", err, task_pid_nr(current));      
+		}
+#if 0
+		if (debug) {
+			cr4_set_bits_irqsoff(X86_CR4_PKE);
+			printk(KERN_DEBUG "enable CR4.PKE pid=%d", task_pid_nr(current));       
+
+			//local_irq_restore(flags);
+			preempt_enable();
+		}
+#endif
+	}
 	else if (use_fxsr())
 		err = fxsave_to_user_sigframe((struct fxregs_state __user *) buf);
 	else
@@ -181,15 +209,21 @@ int copy_fpstate_to_sigframe(void __user *buf, void __user *buf_fx, int size)
 	struct task_struct *tsk = current;
 	int ia32_fxstate = (buf != buf_fx);
 	int ret;
+	bool debug = (current->thread.debug != 0);
 
 	ia32_fxstate &= (IS_ENABLED(CONFIG_X86_32) ||
 			 IS_ENABLED(CONFIG_IA32_EMULATION));
 
 	if (!static_cpu_has(X86_FEATURE_FPU)) {
 		struct user_i387_ia32_struct fp;
+		int rc;
 		fpregs_soft_get(current, NULL, (struct membuf){.p = &fp,
 						.left = sizeof(fp)});
-		return copy_to_user(buf, &fp, sizeof(fp)) ? -EFAULT : 0;
+
+		rc = copy_to_user(buf, &fp, sizeof(fp)); 
+		if (debug) printk(KERN_DEBUG "copy_fpstate_to_sigframe: fpregs_soft_get rc=%d pid=%d", rc, task_pid_nr(current));
+
+		return rc ? -EFAULT : 0;
 	}
 
 	if (!access_ok(buf, size))
@@ -213,6 +247,8 @@ retry:
 	if (ret) {
 		if (!fault_in_writeable(buf_fx, fpu_user_xstate_size))
 			goto retry;
+
+		if (debug) printk(KERN_DEBUG "copy_fpstate_to_sigframe:retry also fail ret=%d pid=%d", ret, task_pid_nr(current));
 		return -EFAULT;
 	}
 
