@@ -104,6 +104,23 @@
       "parentUuid": "6660112c_779c1c36",
       "revId": "4df245e67e2624c5e84a77f6021ca25697b5810e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dccae9d0_9b4d6261",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360284
+      },
+      "writtenOn": "2023-06-26T22:01:49Z",
+      "side": 1,
+      "message": "Upstream maintainer responded with the following comment:\n\n\u003e I don\u0027t think this is right - we should be able to reassoc back to the\nsame AP in some cases, for example in 11be this comes up when you want\nto change the negotiated links.\n\nGiven that this CL is not necessary for fixing the functional issues in $BUG, I think we should just drop it.",
+      "revId": "4df245e67e2624c5e84a77f6021ca25697b5810e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
