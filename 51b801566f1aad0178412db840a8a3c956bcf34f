@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "affba331_8f0fe1b5",
+        "filename": "kernel/time/hrtimer.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-06-26T16:40:05Z",
+      "side": 1,
+      "message": "I have not been able to reproduce this BUG_ON(). With the latest code, I think hrtimer_interrupt might not happen as we cancel the timer and reset hres_active with interrupts disabled. We should probably add the BUG_ON back after some more testing",
+      "range": {
+        "startLine": 1364,
+        "startChar": 0,
+        "endLine": 1370,
+        "endChar": 9
+      },
+      "revId": "51b801566f1aad0178412db840a8a3c956bcf34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
