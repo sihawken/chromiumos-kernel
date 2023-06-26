@@ -16,6 +16,23 @@
       "message": "We verified UHBR10, UHBR20,test passed. good to go.",
       "revId": "cbdb0276ff331b3671f36d0d64237cd36427cb7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05bbc717_f8da3bcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-06-26T04:56:11Z",
+      "side": 1,
+      "message": "Hi Sean, Can someone from the GFX team please review this series? Thanks!",
+      "revId": "cbdb0276ff331b3671f36d0d64237cd36427cb7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
