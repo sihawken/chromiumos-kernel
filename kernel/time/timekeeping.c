@@ -631,6 +631,17 @@ u64 ktime_get_offs_boot_ns(void)
 EXPORT_SYMBOL_GPL(ktime_get_offs_boot_ns);
 
 /**
+ * ktime_get_cycle_counter: - NMI safe and fast access to cycle counter.
+ * Return: If cycle counter in ticks if arch has a cycle counter.
+ *         Otherwise, 0.
+ */
+u64 notrace ktime_get_cycle_counter(void)
+{
+	return get_cycles();
+}
+EXPORT_SYMBOL_GPL(ktime_get_cycle_counter);
+
+/**
  * halt_fast_timekeeper - Prevent fast timekeeper from accessing clocksource.
  * @tk: Timekeeper to snapshot.
  *

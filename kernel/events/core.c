@@ -11710,6 +11710,11 @@ static int perf_event_set_clock(struct perf_event *event, clockid_t clk_id)
 		event->clock = &ktime_get_clocktai_ns;
 		break;
 
+	case CLOCK_CYCLE_COUNTER:
+		event->clock = &ktime_get_cycle_counter;
+		nmi_safe = true;
+		break;
+
 	default:
 		return -EINVAL;
 	}

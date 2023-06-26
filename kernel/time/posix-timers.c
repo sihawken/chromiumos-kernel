@@ -1407,6 +1407,11 @@ static const struct k_clock clock_boottime = {
 	.timer_arm		= common_hrtimer_arm,
 };
 
+static const struct k_clock clock_cycle_counter = {
+	.clock_getres		= posix_get_hrtimer_res,
+	.clock_get_timespec	= posix_get_monotonic_raw,
+};
+
 static const struct k_clock * const posix_clocks[] = {
 	[CLOCK_REALTIME]		= &clock_realtime,
 	[CLOCK_MONOTONIC]		= &clock_monotonic,
@@ -1419,6 +1424,7 @@ static const struct k_clock * const posix_clocks[] = {
 	[CLOCK_REALTIME_ALARM]		= &alarm_clock,
 	[CLOCK_BOOTTIME_ALARM]		= &alarm_clock,
 	[CLOCK_TAI]			= &clock_tai,
+	[CLOCK_CYCLE_COUNTER]		= &clock_cycle_counter,
 };
 
 static const struct k_clock *clockid_to_kclock(const clockid_t id)
