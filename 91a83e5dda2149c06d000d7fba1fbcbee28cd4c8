@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1532f25a_6a009441",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-06-27T21:05:42Z",
+      "side": 1,
+      "message": "waiting for release of core drop which fixes the build error.",
+      "revId": "91a83e5dda2149c06d000d7fba1fbcbee28cd4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
