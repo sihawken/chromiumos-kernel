@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cdf1013_f8ff6f5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-06-27T21:04:25Z",
+      "side": 1,
+      "message": "This CL can land only when Intel provides the CPFE FW for rex, so you can remove this from CQ dependency.",
+      "revId": "834bc5b0fedf719a85749c04ff63d7d0a596df0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
