@@ -44,6 +44,8 @@
 #define QUIRK_AUTO_CLEAR_INT	BIT(0)
 #define QUIRK_E2E		BIT(1)
 
+struct trace_array *trace_arr;
+
 static int ring_interrupt_index(const struct tb_ring *ring)
 {
 	int bit = ring->hop;
@@ -1453,6 +1455,28 @@ static struct pci_driver nhi_driver = {
 	.shutdown = nhi_remove,
 	.driver.pm = &nhi_pm_ops,
 };
+
+static void tb_trace_cleanup(void)
+{
+        if (trace_arr) {
+                trace_array_put(trace_arr);
+                trace_array_destroy(trace_arr);
+                trace_arr = NULL;
+        }
+}
+
+static void tb_trace_init(void)
+{
+        int ret;
+
+        trace_arr = trace_array_get_by_name("tb");
+        if (!trace_arr)
+                return;
+
+        ret = trace_array_init_printk(trace_arr);
+        if (ret)
+                drm_trace_cleanup();
+}
 
 static int __init nhi_init(void)
 {
