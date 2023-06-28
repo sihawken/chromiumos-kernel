@@ -18,6 +18,7 @@
 #include <linux/module.h>
 #include <linux/delay.h>
 #include <linux/property.h>
+#include <linux/trace.h>
 
 #include "nhi.h"
 #include "nhi_regs.h"
@@ -43,6 +44,23 @@
 /* Host interface quirks */
 #define QUIRK_AUTO_CLEAR_INT	BIT(0)
 #define QUIRK_E2E		BIT(1)
+
+#define DEBUG_PARM_DESC(dst) \
+"Enable debug logs to " dst ". Set to 0x1 to enable debug trace for " \
+"the thunderbolt bus. By default the debug trace is disabled (0x0).\n"
+
+/*
+ * __tb_debug_trace - enable debug logs in thunderbolt tracing instance.
+ */
+unsigned int __tb_debug_trace;
+EXPORT_SYMBOL(__tb_debug_trace);
+
+MODULE_PARM_DESC(trace, DEBUG_PARM_DESC("tracefs"));
+module_param_named(trace, __tb_debug_trace, int, 0600);
+
+#ifdef CONFIG_TRACING
+static struct trace_array *trace_arr;
+#endif
 
 static int ring_interrupt_index(const struct tb_ring *ring)
 {
@@ -1454,6 +1472,107 @@ static struct pci_driver nhi_driver = {
 	.driver.pm = &nhi_pm_ops,
 };
 
+#ifdef CONFIG_TRACING
+
+/**
+ * DOC: THUNDERBOLT Tracing
+ *
+ * *tl;dr* THUNDERBOLT tracing is a lightweight alternative to traditional
+ * THUNDERBOLT debug logging.
+ *
+ * While THUNDERBOLT logging is quite convenient when reproducing a specific
+ * issue, it doesn't help when something goes wrong unexpectedly. There are
+ * a couple reasons why one does not want to enable THUNDERBOLT logging
+ * at all times:
+ *
+ * 1. We don't want to overwhelm syslog with THUNDERBOLT spam, others have
+ *    to use it too
+ * 2. Console logging is slow
+ *
+ * THUNDERBOLT tracing aims to solve both these problems.
+ *
+ * To use THUNDERBOLT tracing, set the thunderbolt.trace module parameter
+ * (via cmdline or sysfs) to 1:
+ * ::
+ *
+ *    eg: echo 0x1 > /sys/module/thunderbolt/parameters/trace
+ *
+ * Once active, all log messages will be written to the THUNDERBOLT trace.
+ * Once at capacity, the trace will overwrite old messages with new ones.
+ * At any point, one can read the trace file to extract the previous N
+ * THUNDERBOLT messages:
+ * ::
+ *
+ *    eg: cat /sys/kernel/tracing/instances/thunderbolt/trace
+ *
+ * Considerations
+ * **************
+ * The trace is subsystem wide, so if you have multiple devices active, they
+ * will be adding logs to the same trace.
+ */
+
+/**
+ * tb_trace_init - initializes the thunderbolt trace array
+ *
+ * This function fetches (or creates) the thunderbolt trace array.
+ * This should be called once on thunderbolt subsystem creation
+ * and matched with tb_trace_cleanup().
+ */
+void tb_trace_init(void)
+{
+        int ret;
+
+        trace_arr = trace_array_get_by_name("thunderbolt");
+        if (!trace_arr)
+                return;
+
+        ret = trace_array_init_printk(trace_arr);
+        if (ret)
+                tb_trace_cleanup();
+}
+
+/**
+ * tb_trace_printf - adds an entry to the drm tracefs instance
+ * @format: printf format of the message to add to the trace
+ *
+ * This function adds a new entry in the thunderbolt tracefs instance
+ */
+void tb_trace_printf(const struct device *dev, const char *format, ...)
+{
+        struct va_format vaf;
+        va_list args;
+
+        va_start(args, format);
+        vaf.fmt = format;
+        vaf.va = &args;
+	if (dev)
+		trace_array_printk(trace_arr, _THIS_IP_, "%s %s: %pV",
+				   dev_driver_string(dev), dev_name(dev),
+				   &vaf);
+	else
+		trace_array_printk(trace_arr, _THIS_IP_,
+				   "(NULL device *): %pV", &vaf);
+        va_end(args);
+}
+
+/**
+ * tb_trace_cleanup - destroys the thunderbolt trace array
+ *
+ * This function destroys the thunderbolt trace array created
+ * with tb_trace_init. This should be called once on thunderbolt
+ * subsystem close and matched with tb_trace_init().
+ */
+void tb_trace_cleanup(void)
+{
+        if (trace_arr) {
+                trace_array_put(trace_arr);
+                trace_array_destroy(trace_arr);
+                trace_arr = NULL;
+        }
+}
+
+#endif
+
 static int __init nhi_init(void)
 {
 	int ret;
@@ -1464,11 +1583,13 @@ static int __init nhi_init(void)
 	ret = pci_register_driver(&nhi_driver);
 	if (ret)
 		tb_domain_exit();
+	tb_trace_init();
 	return ret;
 }
 
 static void __exit nhi_unload(void)
 {
+	tb_trace_cleanup();
 	pci_unregister_driver(&nhi_driver);
 	tb_domain_exit();
 }
