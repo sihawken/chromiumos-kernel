@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6528094b_6c68f688",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2023-06-29T20:52:10Z",
+      "side": 1,
+      "message": "I see non-iwl7000 changes listed in the diff.",
+      "revId": "645efdfe4d1ceddc165a9fab108df27e50d33192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
