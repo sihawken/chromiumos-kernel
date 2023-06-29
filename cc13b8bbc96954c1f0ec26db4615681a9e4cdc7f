@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a1fa20_a480e8f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-06-29T07:22:39Z",
+      "side": 1,
+      "message": "\u003e A patch subject line should describe the change not the tool that found it\n\nDropping CoP -1. Trivial.",
+      "revId": "cc13b8bbc96954c1f0ec26db4615681a9e4cdc7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
