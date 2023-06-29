@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f79db24d_001d3dbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-29T03:47:13Z",
+      "side": 1,
+      "message": "Also backport this to chromeos-5.10 for MT8195 for debugging purpose (just in case)",
+      "revId": "f49df6d41d8d983028ab4206cf337b896b59b7f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
