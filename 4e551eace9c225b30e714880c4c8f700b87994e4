@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53e53dc2_1534f35b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2023-06-29T20:56:06Z",
+      "side": 1,
+      "message": "I see non-iwl7000 changes here. Moving to -1",
+      "revId": "4e551eace9c225b30e714880c4c8f700b87994e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
