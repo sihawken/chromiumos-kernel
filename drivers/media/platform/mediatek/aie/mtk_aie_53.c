@@ -19,6 +19,7 @@
 #include <linux/pm_runtime.h>
 #include <linux/remoteproc.h>
 #include <linux/version.h>
+#include <linux/types.h>
 #ifdef CONFIG_DEBUG_FS
 #include <linux/debugfs.h>
 #endif
@@ -36,7 +37,9 @@
 
 #ifdef CONFIG_DEBUG_FS
 #define AIE_DUMP_BUFFER_SIZE 4*1024*1024
-#define AIE_RESULT_BUFFER_SIZE 4*1024*1024
+#define AIE_DEBUG_RAW_DATA_SIZE 2*640*480
+unsigned char rawdata[AIE_DEBUG_RAW_DATA_SIZE];
+struct debugfs_blob_wrapper ydata;
 #endif
 
 #if LINUX_VERSION_CODE <= KERNEL_VERSION(5,7,0)
@@ -317,11 +320,11 @@ static int mtk_aie_fill_init_param(struct mtk_aie_dev *fd,
 	ctrl = v4l2_ctrl_find(hdl, V4L2_CID_MTK_AIE_INIT);
 	if (ctrl) {
 		memcpy(user_init, ctrl->p_new.p_u32, sizeof(struct user_init));
-		dev_dbg(fd->dev, "init param : max w:%d, max h:%d",
+		dev_info(fd->dev, "init param : max w:%d, max h:%d",
 			user_init->max_img_width, user_init->max_img_height);
-		dev_dbg(fd->dev, "init param : p_w:%d, p_h:%d, f thread:%d",
+		dev_info(fd->dev, "init param : p_w:%d, p_h:%d, f thread:%d",
 			user_init->pyramid_width, user_init->pyramid_height,
-			user_init->feature_thread);
+			user_init->feature_threshold);
 	}
 	else {
 		dev_err(fd->dev, "NO V4L2_CID_MTK_AIE_INIT!\n");
@@ -551,39 +554,50 @@ static void aie_dumpinfo(struct mtk_aie_dev *fd)
 	unsigned int i = 0;
 	u32 *cfg_value = NULL;
 
-	for (i = 0 ; i < 0x13C; i = i + 4)
-		dev_dbg(fd->dev, "Reg: %x, %x", i, readl(fd->fd_base + i));
-
-	for (i = 0x200 ; i < 0x3F8; i = i + 4)
-		dev_dbg(fd->dev, "Dma Reg: %x, %x", i, readl(fd->fd_base + i));
-
+	for (i = 0 ; i < 0x158; i = i + 4){
+		fd->trace_info.offset_of_dump += scnprintf(fd->trace_info.dump_buffer + fd->trace_info.offset_of_dump,
+		fd->trace_info.size_of_dump - fd->trace_info.offset_of_dump,
+		"Reg: %x, %x\n", i, readl(fd->fd_base + i));
+	}
+	for (i = 0x200 ; i < 0x3F8; i = i + 4){
+		fd->trace_info.offset_of_dump += scnprintf(fd->trace_info.dump_buffer + fd->trace_info.offset_of_dump,
+		fd->trace_info.size_of_dump - fd->trace_info.offset_of_dump,
+		"Dma Reg: %x, %x\n", i, readl(fd->fd_base + i));
+	}
 	if (fd->aie_cfg->sel_mode == 0) {
 		cfg_value = (u32 *)fd->base_para->fd_yuv2rgb_cfg_va;
-		for (i = 0; i < fd->fd_yuv2rgb_cfg_size / 4; i++)
-			dev_dbg(fd->dev, "YUV config: %x, %x", i,
-				 cfg_value[i]);
-
+		for (i = 0; i < fd->fd_yuv2rgb_cfg_size / 4; i++){
+			fd->trace_info.offset_of_dump += scnprintf(fd->trace_info.dump_buffer + fd->trace_info.offset_of_dump,
+			fd->trace_info.size_of_dump - fd->trace_info.offset_of_dump,
+			"YUV config: %x, %x\n", i,cfg_value[i]);
+		}
 		cfg_value = (u32 *)fd->base_para->fd_rs_cfg_va;
-		for (i = 0; i < fd->fd_rs_cfg_size / 4; i++)
-			dev_dbg(fd->dev, "RS config: %x, %x", i,
-				 cfg_value[i]);
-
+		for (i = 0; i < fd->fd_rs_cfg_size / 4; i++){
+			fd->trace_info.offset_of_dump += scnprintf(fd->trace_info.dump_buffer + fd->trace_info.offset_of_dump,
+			fd->trace_info.size_of_dump - fd->trace_info.offset_of_dump,
+			"RS config: %x, %x\n", i,cfg_value[i]);
+		}
 		cfg_value = (u32 *)fd->base_para->fd_fd_cfg_va;
-		for (i = 0; i < fd->fd_fd_cfg_size / 4; i++)
-			dev_dbg(fd->dev, "FD config: %x, %x", i,
-				 cfg_value[i]);
+		for (i = 0; i < fd->fd_fd_cfg_size / 4; i++){
+			fd->trace_info.offset_of_dump += scnprintf(fd->trace_info.dump_buffer + fd->trace_info.offset_of_dump,
+			fd->trace_info.size_of_dump - fd->trace_info.offset_of_dump,
+			"FD config: %x, %x\n", i,cfg_value[i]);
+		}
 	}
 
 	if (fd->aie_cfg->sel_mode == 1) {
 		cfg_value = (u32 *)fd->base_para->attr_yuv2rgb_cfg_va;
-		for (i = 0; i < fd->attr_yuv2rgb_cfg_size / 4; i++)
-			dev_dbg(fd->dev, "YUV config: %x, %x", i,
-				 cfg_value[i]);
-
+		for (i = 0; i < fd->fd_yuv2rgb_cfg_size / 4; i++){
+			fd->trace_info.offset_of_dump += scnprintf(fd->trace_info.dump_buffer + fd->trace_info.offset_of_dump,
+			fd->trace_info.size_of_dump - fd->trace_info.offset_of_dump,
+			"YUV config: %x, %x\n", i,cfg_value[i]);
+		}
 		cfg_value = (u32 *)fd->base_para->attr_fd_cfg_va;
-		for (i = 0; i < fd->attr_fd_cfg_size / 4; i++)
-			dev_dbg(fd->dev, "FD config: %x, %x", i,
-				 cfg_value[i]);
+		for (i = 0; i < fd->fd_fd_cfg_size / 4; i++){
+			fd->trace_info.offset_of_dump += scnprintf(fd->trace_info.dump_buffer + fd->trace_info.offset_of_dump,
+			fd->trace_info.size_of_dump - fd->trace_info.offset_of_dump,
+			"FD config: %x, %x\n", i,cfg_value[i]);
+		}
 	}
 }
 
@@ -1255,11 +1269,19 @@ static void mtk_aie_frame_done_worker(struct work_struct *work)
 		break;
 	}
 
-	if (fd->aie_cfg->irq_status & 0x00010000 ||
-	    fd->aie_cfg->irq_status & 0x00100000 ||
-	    fd->aie_cfg->irq_status & 0x01000000)
+#ifdef CONFIG_DEBUG_FS
+	if(fd->trace_info.trigger_dump[0] != '0')
+	{
+		cancel_delayed_work(&fd->job_timeout_work);
+		aie_irqhandle(fd);
+		aie_reset(fd);
+		atomic_dec(&fd->num_composing);
+		mtk_aie_hw_job_finish(fd, VB2_BUF_STATE_ERROR);
+		wake_up(&fd->flushing_waitq);
 		aie_dumpinfo(fd);
-
+		return;
+	}
+#endif
 	if (!cancel_delayed_work(&fd->job_timeout_work))
 		return;
 
@@ -1277,117 +1299,14 @@ static int aie_dbg_dump_open(struct inode *inode, struct file *file)
 static ssize_t aie_dbg_dump_read(struct file *file, char __user *buf,
                               size_t len, loff_t *ppos)
 {
-        struct mtk_aie_dev *fd = file->private_data;
-		struct aie_static_info *pstv;
+	struct mtk_aie_dev *fd = file->private_data;
 
-		ssize_t ret_size = 0;
-		int n = 0;
-		int i = 0;
-		pstv = &fd->st_info;
+	ssize_t ret_size = 0;
+	ret_size =	simple_read_from_buffer(buf, len, ppos,
+							   fd->trace_info.dump_buffer,
+							   fd->trace_info.offset_of_dump);
 
-		n += scnprintf(fd->trace_info.dump_buffer + n, 
-			       fd->trace_info.size_of_dump - n,
-				   "sel_mode:%d, pyramid_base_width:%d, pyramid_base_height:%d, number_of_pyramid:%d\n",
-            fd->aie_cfg->sel_mode,
-			fd->aie_cfg->pyramid_base_width,
-			fd->aie_cfg->pyramid_base_height,
-			fd->aie_cfg->number_of_pyramid);
-		n += scnprintf(fd->trace_info.dump_buffer + n, 
-			       fd->trace_info.size_of_dump - n,
-			       "max_pyramid_width:%d, max_pyramid_height:%d\n",
-			fd->base_para->max_pyramid_width,
-			fd->base_para->max_pyramid_height);
-
-		n += scnprintf(fd->trace_info.dump_buffer + n, 
-			       fd->trace_info.size_of_dump - n,
-			       "rs_output_hw.va:%p, rs_pym_rst_va[0][0]:%p, rs_pym_rst_va[0][1]:%p, rs_pym_rst_va[0][2]:%p\n",
-		fd->rs_output_hw.va,
-		fd->base_para->rs_pym_rst_va[0][0],
-		fd->base_para->rs_pym_rst_va[0][1],
-		fd->base_para->rs_pym_rst_va[0][2]);
-
-		for (i = 0; i < fd_loop_num; i++) {
-
-		n += scnprintf(fd->trace_info.dump_buffer + n, 
-			       fd->trace_info.size_of_dump - n,
-			       "[%d]img_width:%d, img_height:%d, out_width:%d, out_height:%d\n",
-		i,
-		pstv->info_element[i].img_width,
-		pstv->info_element[i].img_height,
-				pstv->info_element[i].out_width,
-				pstv->info_element[i].out_height);
-
-		n += scnprintf(fd->trace_info.dump_buffer + n, 
-			       fd->trace_info.size_of_dump - n,
-			       "[%d]stride2_out_width:%d, stride2_out_height:%d, out_xsize_plus_1:%d, out_stride:%d\n",
-            i,
-			pstv->info_element[i].stride2_out_width,
-			pstv->info_element[i].stride2_out_height,
-				pstv->info_element[i].out_xsize_plus_1,
-				pstv->info_element[i].out_stride);
-
-				n += scnprintf(fd->trace_info.dump_buffer + n, 
-						   fd->trace_info.size_of_dump - n,
-			   "[%d]out_xsize_plus_1_stride2:%d, out_stride_stride2:%d, out_ysize_plus_1_stride2:%d, input_xsize_plus_1:%d\n",
-			    i,
-				pstv->info_element[i].out_xsize_plus_1_stride2,
-			pstv->info_element[i].out_stride_stride2,
-				pstv->info_element[i].out_ysize_plus_1_stride2,
-				pstv->info_element[i].input_xsize_plus_1);
-		 n += scnprintf(fd->trace_info.dump_buffer + n, 
-					fd->trace_info.size_of_dump - n,
-		"fd_out_hw_pa[%d][0]:0x%016llx,va:%p,\nfd_out_hw_pa[%d][1]:0x%016llx,va:%p,\nfd_out_hw_pa[%d][2]:0x%016llx,va:%p,\nfd_out_hw_pa[%d][3]:0x%016llx,va:%p,\n",
-		 i,
-		fd->dma_para->fd_out_hw_pa[i][0],
-			 fd->dma_para->fd_out_hw_va[i][0],
-			 i,
-		 fd->dma_para->fd_out_hw_pa[i][1],
-			 fd->dma_para->fd_out_hw_va[i][1],
-			 i,
-		 fd->dma_para->fd_out_hw_pa[i][2],
-			 fd->dma_para->fd_out_hw_va[i][2],
-			 i,
-		 fd->dma_para->fd_out_hw_pa[i][3],
-			 fd->dma_para->fd_out_hw_va[i][3]);
-		}
-
-        ret_size =  simple_read_from_buffer(buf, len, ppos,
-                                       fd->trace_info.dump_buffer,
-                                       n);
-		return ret_size;
-}
-
-static int aie_dbg_result_open(struct inode *inode, struct file *file)
-{
-    file->private_data = inode->i_private;
-	return 0;
-}
-
-static ssize_t aie_dbg_result_read(struct file *file, char __user *buf,
-                              size_t len, loff_t *ppos)
-{
-        struct mtk_aie_dev *fd = file->private_data;
-
-		ssize_t ret_size = 0;
-		int n = 0;
-		int j=0,k=0;
-        for(j=0;j<MAX_FACE_NUM;j++){
-        	for(k=0;k<RLT_NUM;k++){
-			n += scnprintf(fd->trace_info.result_buffer + n,
-							fd->trace_info.size_of_result - n,
-							"rpn31_rlt[%02d][%02d]=%d,rpn63_rlt[%02d][%02d]=%d,rpn95_rlt[%02d][%02d]=%d\n",
-							j,k,
-							fd->aie_cfg->fd_out.rpn31_rlt[j][k],
-							j,k,
-							fd->aie_cfg->fd_out.rpn63_rlt[j][k],
-							j,k,
-							fd->aie_cfg->fd_out.rpn95_rlt[j][k]);
-        	}
-        }
-        ret_size =  simple_read_from_buffer(buf, len, ppos,
-                                       fd->trace_info.result_buffer,
-                                       n);
-		return ret_size;
+	return ret_size;
 }
 
 static const struct file_operations aie_debug_dump_fops = {
@@ -1396,13 +1315,44 @@ static const struct file_operations aie_debug_dump_fops = {
 	.read = aie_dbg_dump_read,
 };
 
-static const struct file_operations aie_debug_result_fops = {
+static int aie_dbg_trigger_open(struct inode *inode, struct file *file)
+{
+    file->private_data = inode->i_private;
+	return 0;
+}
+
+static ssize_t aie_dbg_trigger_write(struct file *file, const char __user *buf,
+                              size_t len, loff_t *ppos)
+{
+	struct mtk_aie_dev *fd = file->private_data;
+	size_t ret = -EINVAL;
+
+	if (*ppos > sizeof(fd->trace_info.trigger_dump))
+		return -EINVAL;
+
+	ret = simple_write_to_buffer(fd->trace_info.trigger_dump, sizeof(fd->trace_info.trigger_dump), ppos, buf, len);
+
+	return ret;
+}
+
+static ssize_t aie_dbg_trigger_read(struct file *file, char __user *buf,
+                              size_t len, loff_t *ppos)
+{
+	struct mtk_aie_dev *fd = file->private_data;
+
+	return simple_read_from_buffer(buf, len, ppos,
+				fd->trace_info.trigger_dump,
+				sizeof(fd->trace_info.trigger_dump));
+}
+
+static const struct file_operations aie_debug_trigger_fops = {
 	.owner = THIS_MODULE,
-	.open = aie_dbg_result_open,
-	.read = aie_dbg_result_read,
+	.open = aie_dbg_trigger_open,
+	.write = aie_dbg_trigger_write,
+	.read = aie_dbg_trigger_read,
 };
 
-static struct dentry *aie_debugfs_dump,*aie_debugfs_result,*aie_debugfs_root;
+static struct dentry *aie_debugfs_dump,*aie_debugfs_trigger,*aie_debugfs_ydata,*aie_debugfs_root;
 #endif
 
 static int mtk_aie_probe(struct platform_device *pdev)
@@ -1459,14 +1409,25 @@ static int mtk_aie_probe(struct platform_device *pdev)
 	if (!aie_debugfs_root) {
 		return -ENOMEM;
 	}
+
 	aie_debugfs_dump = debugfs_create_file("dumpinfo", S_IRUGO, aie_debugfs_root, fd,
 					  &aie_debug_dump_fops);
 	if (!aie_debugfs_dump) {
 		return -ENOMEM;
 	}
-	aie_debugfs_result = debugfs_create_file("resultinfo", S_IRUGO, aie_debugfs_root, fd,
-					  &aie_debug_result_fops);
-	if (!aie_debugfs_result) {
+
+	aie_debugfs_trigger = debugfs_create_file("trigger_dump", S_IRUGO | S_IWUGO, aie_debugfs_root, fd,
+					  &aie_debug_trigger_fops);
+	if (!aie_debugfs_trigger) {
+		return -ENOMEM;
+	}
+
+	ydata.data = (void*)rawdata;
+	ydata.size = AIE_DEBUG_RAW_DATA_SIZE;
+
+	aie_debugfs_ydata = debugfs_create_blob("ydata.raw", S_IRUGO, aie_debugfs_root,
+						&ydata);
+	if (!aie_debugfs_ydata) {
 		return -ENOMEM;
 	}
 
@@ -1475,11 +1436,9 @@ static int mtk_aie_probe(struct platform_device *pdev)
 	if (!fd->trace_info.dump_buffer)
 		return -ENOMEM;
 
-	fd->trace_info.size_of_result = AIE_RESULT_BUFFER_SIZE;
-	fd->trace_info.result_buffer = kmalloc(fd->trace_info.size_of_result, GFP_KERNEL);
-
-	if (!fd->trace_info.result_buffer)
-		return -ENOMEM;
+	fd->trace_info.trigger_dump[0] = '0';
+	fd->trace_info.trigger_dump[1] = '\n';
+	fd->trace_info.trigger_dump[2] = '\0';
 #endif
 
 	init_completion(&fd->fd_job_finished);
@@ -1551,9 +1510,6 @@ static int mtk_aie_remove(struct platform_device *pdev)
 	if(fd->trace_info.dump_buffer){
 		kfree(fd->trace_info.dump_buffer);
 	}
-	if(fd->trace_info.result_buffer){
-		kfree(fd->trace_info.result_buffer);
-	}
 #endif
 	return 0;
 }
@@ -1567,7 +1523,7 @@ static int mtk_aie_suspend(struct device *dev)
 		return 0;
 
 	num = atomic_read(&fd->num_composing);
-	dev_dbg(dev, "%s: suspend aie job start, num(%d)\n", __func__, num);
+	dev_info(dev, "%s: suspend aie job start, num(%d)\n", __func__, num);
 
 	ret = wait_event_timeout
 		(fd->flushing_waitq,
@@ -1580,7 +1536,7 @@ static int mtk_aie_suspend(struct device *dev)
 		return -EBUSY;
 	}
 
-	dev_dbg(dev, "%s: suspend aie job end, num(%d)\n", __func__, num);
+	dev_info(dev, "%s: suspend aie job end, num(%d)\n", __func__, num);
 
 	ret = pm_runtime_force_suspend(dev);
 	if (ret)
@@ -1593,10 +1549,10 @@ static int mtk_aie_resume(struct device *dev)
 {
 	int ret = -EINVAL;
 
-	dev_dbg(dev, "%s: resume aie job start)\n", __func__);
+	dev_info(dev, "%s: resume aie job start)\n", __func__);
 
 	if (pm_runtime_suspended(dev)) {
-		dev_dbg(dev, "%s: pm_runtime_suspended is true, no action\n",
+		dev_info(dev, "%s: pm_runtime_suspended is true, no action\n",
 			__func__);
 		return 0;
 	}
@@ -1605,7 +1561,7 @@ static int mtk_aie_resume(struct device *dev)
 	if (ret)
 		return ret;
 
-	dev_dbg(dev, "%s: resume aie job end)\n", __func__);
+	dev_info(dev, "%s: resume aie job end)\n", __func__);
 	return 0;
 }
 

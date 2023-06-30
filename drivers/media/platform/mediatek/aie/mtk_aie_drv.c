@@ -363,7 +363,7 @@ static int aie_imem_alloc(struct mtk_aie_dev *fd, u32 size,
 
 	fd->fd_mem_size += size;
 
-	dev_dbg(fd->dev, "%s: vAddr(0x%p), pAddr(0x%pad), size(%d)\n",
+	dev_info(fd->dev, "%s: vAddr(0x%p), pAddr(0x%pad), size(%d)\n",
 		 __func__, va, &dma_handle, size);
 
 	return 0;
@@ -371,7 +371,7 @@ static int aie_imem_alloc(struct mtk_aie_dev *fd, u32 size,
 
 static void aie_imem_free(struct mtk_aie_dev *fd, struct imem_buf_info *bufinfo)
 {
-	dev_dbg(fd->dev, "%s: vAddr(0x%p), pAddr(0x%pad), size(%d)\n",
+	dev_info(fd->dev, "%s: vAddr(0x%p), pAddr(0x%pad), size(%d)\n",
 		 __func__, bufinfo->va, &(bufinfo->pa),
 		 bufinfo->size);
 
@@ -693,6 +693,7 @@ static int aie_alloc_dram_buf(struct mtk_aie_dev *fd)
 
 	/* RS DRAM */
 	alloc_size = fd->fd_rs_cfg_size;
+	dev_info(fd->dev, "RS CFG:");
 	ret = aie_imem_alloc(fd, alloc_size, &fd->rs_cfg_data);
 	if (ret)
 		goto dma_alloc_fail;
@@ -703,6 +704,7 @@ static int aie_alloc_dram_buf(struct mtk_aie_dev *fd)
 	/* FD DRAM */
 	alloc_size =
 		fd->fd_fd_cfg_size + fd->attr_fd_cfg_size * MAX_ENQUE_FRAME_NUM;
+	dev_info(fd->dev, "FD CFG:");
 	ret = aie_imem_alloc(fd, alloc_size, &fd->fd_cfg_data);
 	if (ret)
 		goto dma_alloc_fail;
@@ -727,6 +729,7 @@ static int aie_alloc_dram_buf(struct mtk_aie_dev *fd)
 	/* YUV2RGB DRAM */
 	alloc_size = fd->fd_yuv2rgb_cfg_size +
 		     fd->attr_yuv2rgb_cfg_size * MAX_ENQUE_FRAME_NUM;
+	dev_info(fd->dev, "YUV2RGB CFG:");
 	ret = aie_imem_alloc(fd, alloc_size, &fd->yuv2rgb_cfg_data);
 	if (ret)
 		goto dma_alloc_fail;
@@ -765,7 +768,7 @@ static int aie_alloc_output_buf(struct mtk_aie_dev *fd)
 
 	for (i = 0; i < PYM_NUM; i++)
 		alloc_size += fd->rs_pym_out_size[i] * 3;
-
+	dev_info(fd->dev, "RS OUT:");
 	ret = aie_imem_alloc(fd, alloc_size, &fd->rs_output_hw);
 	if (ret)
 		return ret;
@@ -818,21 +821,24 @@ static int aie_alloc_fddma_buf(struct mtk_aie_dev *fd)
 	u32 alloc_size = 0;
 
 	alloc_size = fd->fd_dma_max_size;
+	dev_info(fd->dev, "FD DMA:");
 	ret = aie_imem_alloc(fd, alloc_size, &fd->fd_dma_hw);
 	if (ret)
 		goto dma_alloc_fail;
-
 	alloc_size = fd->fd_fd_kernel_size + fd->fd_attr_kernel_size;
+	dev_info(fd->dev, "FD KERNEL:");
 	ret = aie_imem_alloc(fd, alloc_size, &fd->fd_kernel_hw);
 	if (ret)
 		goto dma_alloc_fail;
 
 	alloc_size = fd->fd_attr_dma_max_size;
+	dev_info(fd->dev, "ATTR DMA:");
 	ret = aie_imem_alloc(fd, alloc_size, &fd->fd_attr_dma_hw);
 	if (ret)
 		goto dma_alloc_fail;
 
 	alloc_size = fd->fd_dma_rst_max_size + fd->fd_attr_dma_rst_max_size;
+	dev_info(fd->dev, "RESULT DMA:");
 	ret = aie_imem_alloc(fd, alloc_size, &fd->fd_dma_result_hw);
 	if (ret)
 		goto dma_alloc_fail;
@@ -853,11 +859,13 @@ static int aie_alloc_fld_buf(struct mtk_aie_dev *fd)
 	u32 alloc_size = 0;
 
 	alloc_size = fd->fld_step_size;
+	dev_info(fd->dev, "FLD STEP:");
 	ret = aie_imem_alloc(fd, alloc_size, &fd->fd_fld_step_data);
 	if (ret)
 		return ret;
 
 	alloc_size = fd->fld_out_size;
+	dev_info(fd->dev, "FLD OUT:");
 	ret = aie_imem_alloc(fd, alloc_size, &fd->fd_fld_out_hw);
 	if (ret)
 		goto fld_step;
@@ -2570,7 +2578,7 @@ int aie_init(struct mtk_aie_dev *fd, struct user_init *user_init)
 			goto kmalloc_fail;
 	}
 
-	fd->base_para->rpn_anchor_thrd = (signed short)(user_init->feature_thread & 0x0000FFFF);
+	fd->base_para->rpn_anchor_thrd = (signed short)(user_init->feature_threshold & 0x0000FFFF);
 	fd->base_para->pyramid_width = user_init->pyramid_width;
 	fd->base_para->pyramid_height = user_init->pyramid_height;
 	fd->base_para->max_pyramid_width =  user_init->pyramid_width;
@@ -2715,7 +2723,7 @@ int aie_prepare(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 			aie_cfg->number_of_pyramid;
 		if (aie_cfg->pyramid_base_width !=
 			fd->base_para->pyramid_width) {
-			dev_dbg(fd->dev, "pre: %d, cur: %d, num: %d\n",
+			dev_info(fd->dev, "pre: %d, cur: %d, num: %d\n",
 				fd->base_para->pyramid_width,
 				aie_cfg->pyramid_base_width,
 				fd->base_para->number_of_pyramid);
@@ -3131,29 +3139,12 @@ void aie_get_fd_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 
 	aie_cfg->irq_status = readl(fd->fd_base + AIE_INT_EN_REG);
 
-	fd_pym_result[0] = fd->dma_para->fd_out_hw_va[rpn0_loop_num][0];
-	fd_pym_result[1] = fd->dma_para->fd_out_hw_va[rpn1_loop_num][0];
-	fd_pym_result[2] = fd->dma_para->fd_out_hw_va[rpn2_loop_num][0];
-
 	fd_result_hw = fd->reg_cfg.hw_result;
 	fd_result_1_hw = fd->reg_cfg.hw_result1;
 	fd_total_num = fd_result_hw & 0xFFF;
 	fd_pyramid_num[0] = (fd_result_hw & 0xFFF0000) >> 16;
 	fd_pyramid_num[1] = fd_result_1_hw & 0xFFF;
 	fd_pyramid_num[2] = (fd_result_1_hw & 0xFFF0000) >> 16;
-
-	for (i = 0; i < 3; i++) {
-		for (j = 0; j < fd_pyramid_num[i]; j++) {
-			pto12 = (unsigned int*)fd_pym_result[i] + 12 * j;
-			x0 = aie_get_lo16(*(pto12 + 0));
-			y0 = aie_get_hi16(*(pto12 + 0));
-			x1 = aie_get_lo16(*(pto12 + 1));
-			y1 = aie_get_hi16(*(pto12 + 1));
-			if(x1 == 0 || y1 == 0) {
-				dev_info(fd->dev,"HW face i=%d j=%d M:%d %d %d %d\n",i,j,x0,x1,y0,y1);
-			}
-		}
-	}
 
 	aie_cfg->fd_out.fd_total_num = fd_total_num;
 	aie_cfg->fd_out.fd_pyramid0_num = fd_pyramid_num[0];
@@ -3169,6 +3160,38 @@ void aie_get_fd_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 	memcpy(aie_cfg->fd_out.rpn95_rlt,
 	       fd->dma_para->fd_out_hw_va[rpn0_loop_num][0],
 	       sizeof(aie_cfg->fd_out.rpn95_rlt));
+
+	switch (fd->aie_cfg->number_of_pyramid ) {
+	case 1:
+		fd_pym_result[2] = aie_cfg->fd_out.rpn95_rlt;
+		break;
+	case 2:
+		fd_pym_result[1] = aie_cfg->fd_out.rpn95_rlt;
+		fd_pym_result[2] = aie_cfg->fd_out.rpn63_rlt;
+		break;
+	case 3:
+		fd_pym_result[0] = aie_cfg->fd_out.rpn95_rlt;
+		fd_pym_result[1] = aie_cfg->fd_out.rpn63_rlt;
+		fd_pym_result[2] = aie_cfg->fd_out.rpn31_rlt;
+		break;
+	default:
+		dev_info(fd->dev, "Wrong number_of_pyramid\n");
+		break;
+	}
+	for (i = 0; i < 3; i++) {
+		for (j = 0; j < fd_pyramid_num[i]; j++) {
+			pto12 = (unsigned int*)fd_pym_result[i] + 12 * j;
+			x0 = aie_get_lo16(*(pto12 + 0));
+			y0 = aie_get_hi16(*(pto12 + 0));
+			x1 = aie_get_lo16(*(pto12 + 1));
+			y1 = aie_get_hi16(*(pto12 + 1));
+			if(x1 == 0 || y1 == 0) {
+				dev_info(fd->dev,"HW face i=%d j=%d M:%d %d %d %d\n",i,j,x0,x1,y0,y1);
+				break;
+			}
+		}
+	}
+
 }
 
 void aie_get_attr_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)

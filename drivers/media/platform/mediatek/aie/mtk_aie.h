@@ -15,6 +15,10 @@
 #include <media/v4l2-device.h>
 #include <media/videobuf2-v4l2.h>
 
+#ifdef USING_MTK_V4L2_HEADER
+#include <linux/mtk-v4l2-controls.h>
+#endif
+
 // AIE 3.X
 
 #ifdef CONFIG_INTERCONNECT_MTK_EXTENSION
@@ -792,7 +796,7 @@ struct user_init {
 	unsigned int max_img_height;
 	unsigned int pyramid_width;
 	unsigned int pyramid_height;
-	unsigned int feature_thread;
+	signed int feature_threshold;
 } __packed;
 
 struct user_param {
@@ -859,8 +863,12 @@ struct mtk_aie_req_work {
 struct aie_trace_info {
 	char *dump_buffer;
 	unsigned int size_of_dump;
-	char *result_buffer;
-	unsigned int size_of_result;
+	unsigned int offset_of_dump;
+	char trigger_dump[3];
+	char *ydata_buffer;
+	unsigned int size_of_ydata;
+	char *uvdata_buffer;
+	unsigned int size_of_uvdata;
 };
 #endif
 struct mtk_aie_variant {

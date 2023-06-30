@@ -2,17 +2,27 @@
 
 ifneq ($(filter y m,$(CONFIG_INTERCONNECT_MTK_EXTENSION)),)
 ifeq ($(DEVICE_MODULES_PATH), )
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/mtk-interconnect/
+ccflags-$(CONFIG_VIDEO_MTK_AIE) += -I$(srctree)/drivers/misc/mediatek/mtk-interconnect/
 else
-ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/mtk-interconnect/
+ccflags-$(CONFIG_VIDEO_MTK_AIE) += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/mtk-interconnect/
+endif
+endif
+
+ifneq ($(filter y m,$(CONFIG_REGULATOR_MTK_VMM)),)
+ifeq ($(DEVICE_MODULES_PATH), )
+ccflags-$(CONFIG_VIDEO_MTK_AIE) += -I$(srctree)/drivers/media/platform/mtk-isp/mtk-vmm/
+else
+ccflags-$(CONFIG_VIDEO_MTK_AIE) += -I$(DEVICE_MODULES_PATH)/drivers/media/platform/mtk-isp/mtk-vmm/
 endif
 endif
 
 ifneq ($(DEVICE_MODULES_PATH), )
-ccflags-y += -I$(DEVICE_MODULES_PATH)/include/uapi
+ccflags-$(CONFIG_VIDEO_MTK_AIE) += -I$(DEVICE_MODULES_PATH)/include/uapi
+ccflags-$(CONFIG_VIDEO_MTK_AIE) += -I$(DEVICE_MODULES_PATH)/include/uapi/linux
+subdir-ccflags-y += -DUSING_MTK_V4L2_HEADER
 endif
 
-mtk_aie-y += mtk_aie_53.o
-mtk_aie-y += mtk_aie_drv.o
+mtk_aie-$(CONFIG_VIDEO_MTK_AIE) += mtk_aie_53.o
+mtk_aie-$(CONFIG_VIDEO_MTK_AIE) += mtk_aie_drv.o
 
 obj-$(CONFIG_VIDEO_MTK_AIE) += mtk_aie.o
