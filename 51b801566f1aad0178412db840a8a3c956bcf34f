@@ -46,6 +46,30 @@
       },
       "revId": "51b801566f1aad0178412db840a8a3c956bcf34f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c227da8_d72bd66c",
+        "filename": "kernel/time/hrtimer.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2023-06-30T11:52:53Z",
+      "side": 1,
+      "message": "Or hmm, for experimentation I\u0027ll leave it as it is for now. Since it is hard to change the kernel once an experiment is in progress, better to leave it. Then when upstreaming, we can test more and drop it.",
+      "parentUuid": "6d62d797_edbf243d",
+      "range": {
+        "startLine": 1364,
+        "startChar": 0,
+        "endLine": 1370,
+        "endChar": 9
+      },
+      "revId": "51b801566f1aad0178412db840a8a3c956bcf34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
