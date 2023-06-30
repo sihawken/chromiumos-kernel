@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd341162_ea26f747",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2023-06-30T03:39:55Z",
+      "side": 1,
+      "message": "This change has been accepted and merged.\nhttps://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/commit/?id\u003d5ebfb27d09e1d32589a35cc141b6df9129f6609c\nHowever, Robot show on comment that the change hasn\u0027t been merged.",
+      "revId": "7362355ef3fffcc76202d2a2307027295f8e9ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
