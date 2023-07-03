@@ -435,10 +435,17 @@
 		};
 	};
 
+	edp_panel_fixed_pins: edp-panel-fixed-pins {
+		pins1 {
+			pinmux = <PINMUX_GPIO153__FUNC_GPIO153>;
+			output-low;
+		};
+	};
+
 	pp6000_mipi_disp_150ma_fixed_pins: pp6000-mipi-disp-150ma-fixed-pins {
 		pins1 {
 			pinmux = <PINMUX_GPIO154__FUNC_GPIO154>;
-			output-high;
+			output-low;
 		};
 	};
 
@@ -494,4 +501,5 @@
 
 en_pp6000_mipi_disp: &pp3300_disp_x {
 	gpio = <&pio 153 GPIO_ACTIVE_HIGH>;
+	/delete-property/ regulator-boot-on;
 };
