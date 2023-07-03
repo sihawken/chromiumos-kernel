@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/soc/mediatek/mtk-socinfo.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+
+title: MediaTek SOC info
+
+maintainers:
+  - William Lin <william-tw.lin@mediatek.com>
+  - Matthias Brugger <matthias.bgg@gmail.com>
+  - Kevin Hilman <khilman@kernel.org>
+
+description: |
+  The MTK socinfo driver can retrieve several
+  SoC related information based on settings in eFuse.
+  Such information include manufacturer information, SoC name,
+  SoC segment name, and SoC marketing name.
+
+
+properties:
+  compatible:
+    enum:
+      - mediatek,mt8186-socinfo
+      - mediatek,mt8188-socinfo
+      - mediatek,mt8195-socinfo
+      - mediatek,mt8192-socinfo
+      - mediatek,mt8183-socinfo
+      - mediatek,mt8173-socinfo
+
+  nvmem-cells:
+    description:
+      Phandle to the eFuse data for SoC differentiation.
+    items:
+      - description: eFuse data that mtk-socinfo driver uses for SoC differentiation
+
+  nvmem-cell-names:
+    items:
+      - const: socinfo-data1
+
+required:
+  - compatible
+  - nvmem-cells
+  - nvmem-cell-names
+
+additionalProperties: false
+
+examples:
+  - |
+    soc {
+        #address-cells = <2>;
+        #size-cells = <2>;
+
+        mtk_socinfo: mtk-socinfo {
+            compatible = "mediatek,mt8186-socinfo";
+            nvmem-cells = <&socinfo_data1 &socinfo_data2>;
+            nvmem-cell-names = "socinfo-data1", "socinfo-data2";
+        };
+    };
