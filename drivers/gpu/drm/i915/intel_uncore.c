@@ -1546,7 +1546,8 @@ static inline bool __must_check
 unclaimed_reg_debug_header(struct intel_uncore *uncore,
 			   const i915_reg_t reg, const bool read)
 {
-	if (likely(!uncore->i915->params.mmio_debug))
+	if (!IS_ENABLED(CONFIG_DRM_I915_DEBUG_MMIO) ||
+	    likely(!uncore->i915->params.mmio_debug))
 		return false;
 
 	/* interrupts are disabled and re-enabled around uncore->lock usage */
