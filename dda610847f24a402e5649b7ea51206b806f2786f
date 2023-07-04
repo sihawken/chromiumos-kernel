@@ -22,6 +22,30 @@
       },
       "revId": "dda610847f24a402e5649b7ea51206b806f2786f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4db5e22_e528e0bf",
+        "filename": "kernel/time/hrtimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2023-07-04T12:34:34Z",
+      "side": 1,
+      "message": "Sure, but we have this `if (hrtimer_hres_enabled \u003d\u003d hres)` so it may not be an issue? Unless someone already in low res does a back-to-back low to high res and a high to to low res transition in the small window that the SMP call is being issued on all CPUs.\n\nIf its ok with you, I\u0027ll leave it as it is and for upstream we could do that but let me know if you meant something else.",
+      "parentUuid": "e2d29f5f_456c0681",
+      "range": {
+        "startLine": 991,
+        "startChar": 1,
+        "endLine": 992,
+        "endChar": 9
+      },
+      "revId": "dda610847f24a402e5649b7ea51206b806f2786f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
