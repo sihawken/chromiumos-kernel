@@ -16,6 +16,47 @@
       "message": "Abandoned crrev/c/4600518 because that causes build failures and also upstream had some concerns with the approach of the other CL.\nPulling reviewers from crrev/c/4600518",
       "revId": "543cc3f9ae9c26e890a7864d7519eb809a1072b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c833731c_bb901e9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2023-07-05T17:57:59Z",
+      "side": 1,
+      "message": "\u003e Abandoned crrev/c/4600518 because that causes build failures and also upstream had some concerns with the approach of the other CL.\n\nWhat are the concerns from upstream? Any link?\n\n\u003e Pulling reviewers from crrev/c/4600518",
+      "parentUuid": "e948ec64_aef0cdb2",
+      "revId": "543cc3f9ae9c26e890a7864d7519eb809a1072b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c38afdf_6b5289c1",
+        "filename": "include/net/cfg80211.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4429,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2023-07-05T17:57:59Z",
+      "side": 1,
+      "message": "The upstream kernel has a different name for this bit, WIPHY_FLAG_NOTIFY_REGDOM_BY_DRIVER. It looks like different behavior between the CrOS kernel and upstream. Is that expected? That seems to explain in part why there are merge conflicts",
+      "range": {
+        "startLine": 4429,
+        "startChar": 1,
+        "endLine": 4429,
+        "endChar": 37
+      },
+      "revId": "543cc3f9ae9c26e890a7864d7519eb809a1072b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
