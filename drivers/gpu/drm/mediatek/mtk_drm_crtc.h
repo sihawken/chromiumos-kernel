@@ -7,6 +7,7 @@
 #define MTK_DRM_CRTC_H
 
 #include <drm/drm_crtc.h>
+#include <drm/drm_flip_work.h>
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_plane.h"
 
@@ -32,6 +33,7 @@ struct mtk_drm_crtc {
 
 	bool				pending_needs_vblank;
 	struct drm_pending_vblank_event	*event;
+	struct drm_flip_work		fb_put_work;
 
 	struct drm_plane		*planes;
 	unsigned int			layer_nr;
