@@ -209,6 +209,7 @@ static void mtk_plane_update_new_state(struct drm_plane_state *new_state,
 	mtk_plane_state->pending.height = drm_rect_height(&new_state->dst);
 	mtk_plane_state->pending.rotation = new_state->rotation;
 	mtk_plane_state->pending.color_encoding = new_state->color_encoding;
+	mtk_plane_state->pending.fb = fb;
 }
 
 static void mtk_plane_atomic_async_update(struct drm_plane *plane,
@@ -281,9 +282,18 @@ static void mtk_plane_atomic_disable(struct drm_plane *plane,
 {
 	struct drm_plane_state *new_state = drm_atomic_get_new_plane_state(state,
 									   plane);
-	struct mtk_plane_state *mtk_plane_state = to_mtk_plane_state(new_state);
+	struct drm_plane_state *old_state = drm_atomic_get_old_plane_state(state,
+									   plane);
 
-	pr_info("%s %d: plane->index:%d\n", __func__, __LINE__, plane->index);
+	struct mtk_plane_state *mtk_plane_state = to_mtk_plane_state(new_state);
+	struct mtk_plane_state *mtk_old_state = to_mtk_plane_state(old_state);
+
+	/* keep old fb reference until cmdq callback */
+	mtk_plane_state->pending.fb = old_state->fb;
+	mtk_plane_state->pending.addr = mtk_old_state->pending.addr;
+	pr_info("%s %d: plane->index:%d, fb=%p addr(0x%x)!\n",
+		__func__, __LINE__,
+		plane->index, mtk_plane_state->pending.fb, mtk_plane_state->pending.addr);
 	mtk_plane_state->pending.enable = false;
 	wmb(); /* Make sure the above parameter is set before update */
 	mtk_plane_state->pending.dirty = true;
