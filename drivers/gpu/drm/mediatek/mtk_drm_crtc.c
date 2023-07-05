@@ -15,6 +15,7 @@
 
 #include <drm/drm_atomic.h>
 #include <drm/drm_atomic_helper.h>
+#include <drm/drm_flip_work.h>
 #include <drm/drm_plane_helper.h>
 #include <drm/drm_probe_helper.h>
 #include <drm/drm_vblank.h>
@@ -44,6 +45,7 @@ struct mtk_drm_crtc {
 
 	bool				pending_needs_vblank;
 	struct drm_pending_vblank_event	*event;
+	struct drm_flip_work		fb_put_work;
 
 	struct drm_plane		*planes;
 	unsigned int			layer_nr;
@@ -86,6 +88,13 @@ static inline struct mtk_drm_crtc *to_mtk_crtc(struct drm_crtc *c)
 static inline struct mtk_crtc_state *to_mtk_crtc_state(struct drm_crtc_state *s)
 {
 	return container_of(s, struct mtk_crtc_state, base);
+}
+
+static void mtk_crtc_fb_put_worker(struct drm_flip_work *work, void * val)
+{
+	struct drm_framebuffer *fb = val;
+
+	drm_framebuffer_put(fb);
 }
 
 static void mtk_drm_crtc_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
@@ -182,6 +191,7 @@ static void mtk_drm_crtc_destroy(struct drm_crtc *crtc)
 	}
 
 	drm_crtc_cleanup(crtc);
+	drm_flip_work_cleanup(&mtk_crtc->fb_put_work);
 }
 
 static void mtk_drm_crtc_reset(struct drm_crtc *crtc)
@@ -315,6 +325,12 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 
 			plane_state = to_mtk_plane_state(plane->state);
 
+			if (!plane_state->pending.config)
+				continue;
+
+			if (plane_state->pending.fb)
+				drm_flip_work_commit(&mtk_crtc->fb_put_work, system_unbound_wq);
+
 			plane_state->pending.config = false;
 		}
 		mtk_crtc->pending_planes = false;
@@ -326,6 +342,12 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 			struct mtk_plane_state *plane_state;
 
 			plane_state = to_mtk_plane_state(plane->state);
+
+			if (!plane_state->pending.async_config)
+				continue;
+
+			if (plane_state->pending.fb)
+				drm_flip_work_commit(&mtk_crtc->fb_put_work, system_unbound_wq);
 
 			plane_state->pending.async_config = false;
 		}
@@ -513,6 +535,12 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 							  cmdq_handle);
 			if (!cmdq_handle)
 				plane_state->pending.config = false;
+
+			if (plane_state->pending.enable && plane_state->pending.fb) {
+				drm_framebuffer_get(plane_state->pending.fb);
+				drm_flip_work_queue(&mtk_crtc->fb_put_work,
+						    plane_state->pending.fb);
+			}
 		}
 
 		if (!cmdq_handle)
@@ -538,6 +566,13 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 							  cmdq_handle);
 			if (!cmdq_handle)
 				plane_state->pending.async_config = false;
+
+			if (plane_state->pending.enable && plane_state->pending.fb) {
+
+				drm_framebuffer_get(plane_state->pending.fb);
+				drm_flip_work_queue(&mtk_crtc->fb_put_work,
+						    plane_state->pending.fb);
+			}
 		}
 
 		if (!cmdq_handle)
@@ -627,11 +662,20 @@ static void mtk_crtc_ddp_irq(void *data)
 	else if (mtk_crtc->cmdq_vblank_cnt > 0 && --mtk_crtc->cmdq_vblank_cnt == 0)
 		DRM_ERROR("mtk_crtc %d CMDQ execute command timeout!\n",
 			  drm_crtc_index(&mtk_crtc->base));
+
+	mtk_drm_finish_page_flip(mtk_crtc);
+
+	if (!priv->data->shadow_register && !mtk_crtc->cmdq_client.chan)
+		drm_flip_work_commit(&mtk_crtc->fb_put_work, system_unbound_wq);
 #else
 	if (!priv->data->shadow_register)
 		mtk_crtc_ddp_config(crtc, NULL);
-#endif
+
 	mtk_drm_finish_page_flip(mtk_crtc);
+
+	if (!priv->data->shadow_register)
+		drm_flip_work_commit(&mtk_crtc->fb_put_work, system_unbound_wq);
+#endif
 }
 
 static int mtk_drm_crtc_enable_vblank(struct drm_crtc *crtc)
@@ -984,6 +1028,7 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 		drm_mode_crtc_set_gamma_size(&mtk_crtc->base, gamma_lut_size);
 	drm_crtc_enable_color_mgmt(&mtk_crtc->base, 0, has_ctm, gamma_lut_size);
 	mutex_init(&mtk_crtc->hw_lock);
+	drm_flip_work_init(&mtk_crtc->fb_put_work, "mtk_crtc_fb_put_work", mtk_crtc_fb_put_worker);
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	i = (priv->data->mbox_index) ? priv->data->mbox_index[drm_crtc_index(&mtk_crtc->base)] :
