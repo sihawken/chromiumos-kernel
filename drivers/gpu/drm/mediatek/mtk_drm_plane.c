@@ -10,6 +10,7 @@
 #include <drm/drm_fourcc.h>
 #include <drm/drm_gem_atomic_helper.h>
 #include <drm/drm_plane_helper.h>
+#include <linux/dma-buf.h>
 #include <linux/kernel.h>
 
 #include "mtk_drm_crtc.h"
@@ -200,6 +201,15 @@ static void mtk_plane_atomic_async_update(struct drm_plane *plane,
 	struct drm_plane_state *new_state = drm_atomic_get_new_plane_state(state,
 									   plane);
 	struct mtk_plane_state *new_plane_state = to_mtk_plane_state(plane->state);
+
+	if (new_state && new_state->fb) {
+		struct drm_gem_object *gem = new_state->fb->obj[0];
+
+		if (gem && gem->dma_buf) {
+			get_dma_buf(gem->dma_buf);
+			new_plane_state->pending.dma_buf = gem->dma_buf;
+		}
+	}
 
 	plane->state->crtc_x = new_state->crtc_x;
 	plane->state->crtc_y = new_state->crtc_y;
