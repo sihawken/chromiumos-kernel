@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b50478_3e517c28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2023-07-05T23:27:57Z",
+      "side": 1,
+      "message": "https://crrev.com/c/4600518 mentioned b/283857408, that is also relevant I believe?",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "543cc3f9ae9c26e890a7864d7519eb809a1072b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e948ec64_aef0cdb2",
@@ -56,6 +79,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce8ba338_663d7e09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2023-07-05T23:27:57Z",
+      "side": 1,
+      "message": "I see, thanks. Since this approach is different from QC\u0027s original approach, before we land to our tree it would nice to get confirmation from QC that it works for them and/or get approval from upstream.\n\nLooking at b/283857408 and b/286464902#comment8 it\u0027s not clear the priority is so high that we should risk merging something to cfg80211 without upstream approval",
+      "parentUuid": "83ad0938_f9e2436d",
+      "revId": "543cc3f9ae9c26e890a7864d7519eb809a1072b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c38afdf_6b5289c1",
         "filename": "include/net/cfg80211.h",
         "patchSetId": 1
@@ -91,6 +132,30 @@
       "side": 1,
       "message": "I digged deeper into this. The reason for mismatch is because WIPHY_FLAG_HAS_STATIC_WEP was added as part of https://patchwork.kernel.org/project/linux-wireless/patch/20160922201650.16722-1-luca@coelho.fi/ , and then it was synced in all the kernel version, looks like Johannes observed that this feature is not used so this got removed from upstream https://patchwork.kernel.org/project/linux-wireless/patch/20230116152410.74d6e0b30855.I979e28022c78c3602d113a9237522dc16111f213@changeid/ , later at that place, a new flag was created by Qcom(already merged upstream) https://lore.kernel.org/all/20230201065313.27203-1-quic_wgong@quicinc.com/ , \n\nI plan to atleast pick \"remove support for static WEP\" and to not pick Qcom flag changes, as it is not used by anydriver yet.",
       "parentUuid": "6c38afdf_6b5289c1",
+      "range": {
+        "startLine": 4429,
+        "startChar": 1,
+        "endLine": 4429,
+        "endChar": 37
+      },
+      "revId": "543cc3f9ae9c26e890a7864d7519eb809a1072b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29998513_cda2fc28",
+        "filename": "include/net/cfg80211.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4429,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2023-07-05T23:27:57Z",
+      "side": 1,
+      "message": "\u003e I plan to atleast pick \"remove support for static WEP\" and to not pick Qcom flag changes, as it is not used by anydriver yet.\n\nIf https://lore.kernel.org/all/20230201065313.27203-1-quic_wgong@quicinc.com/ landed upstream, why not pull it in? It would avoid conflicts and presumably fix a bug too? It sounds like we should try to track upstream if possible rather than backport to manually fix conflicts that then themselves trigger conflicts if/when we start merging upstream",
+      "parentUuid": "3439721f_2bcdd22e",
       "range": {
         "startLine": 4429,
         "startChar": 1,
