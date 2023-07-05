@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31e49d46_4327fd35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-07-05T18:50:57Z",
+      "side": 1,
+      "message": "Seems to do the thing, but it\u0027s VERY clunky.\n\nI really don\u0027t want to hardcode memory addresses from userspace. There needs to be an easy knob starting from /dev/video* to get to here.",
+      "revId": "1db474db36880481fd78f30f85d468d750622084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
