@@ -57,6 +57,30 @@
       },
       "revId": "543cc3f9ae9c26e890a7864d7519eb809a1072b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3439721f_2bcdd22e",
+        "filename": "include/net/cfg80211.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4429,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-07-05T22:39:11Z",
+      "side": 1,
+      "message": "I digged deeper into this. The reason for mismatch is because WIPHY_FLAG_HAS_STATIC_WEP was added as part of https://patchwork.kernel.org/project/linux-wireless/patch/20160922201650.16722-1-luca@coelho.fi/ , and then it was synced in all the kernel version, looks like Johannes observed that this feature is not used so this got removed from upstream https://patchwork.kernel.org/project/linux-wireless/patch/20230116152410.74d6e0b30855.I979e28022c78c3602d113a9237522dc16111f213@changeid/ , later at that place, a new flag was created by Qcom(already merged upstream) https://lore.kernel.org/all/20230201065313.27203-1-quic_wgong@quicinc.com/ , \n\nI plan to atleast pick \"remove support for static WEP\" and to not pick Qcom flag changes, as it is not used by anydriver yet.",
+      "parentUuid": "6c38afdf_6b5289c1",
+      "range": {
+        "startLine": 4429,
+        "startChar": 1,
+        "endLine": 4429,
+        "endChar": 37
+      },
+      "revId": "543cc3f9ae9c26e890a7864d7519eb809a1072b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
