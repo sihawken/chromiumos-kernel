@@ -22,6 +22,30 @@
       },
       "revId": "7b5af14bcf6f854a019283610f3cef1326fa045b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7b7e050_54e6b0be",
+        "filename": "security/landlock/audit_util.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1544637
+      },
+      "writtenOn": "2023-07-06T19:17:45Z",
+      "side": 1,
+      "message": "I’m open to using another function here, but wouldn’t that require a visibility change to make get_task_cmdline() available?\n\nCurrently, get_task_cmdline() seems to be local to base.c: https://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/chromeos-5.15/fs/proc/base.c#350",
+      "parentUuid": "67d0400b_0c8f0a0e",
+      "range": {
+        "startLine": 12,
+        "startChar": 13,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "7b5af14bcf6f854a019283610f3cef1326fa045b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
