@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d0400b_0c8f0a0e",
+        "filename": "security/landlock/audit_util.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2023-07-06T16:23:51Z",
+      "side": 1,
+      "message": "one  solution is replacing printable_cmdline() to get_task_cmdline()\nwe can open a new bug to track why chromeOS LSM is not included in some builds.",
+      "range": {
+        "startLine": 12,
+        "startChar": 13,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "7b5af14bcf6f854a019283610f3cef1326fa045b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
