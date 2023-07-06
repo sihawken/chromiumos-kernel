@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59447e7a_28b1ffcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544637
+      },
+      "writtenOn": "2023-07-06T00:09:07Z",
+      "side": 1,
+      "message": "Hi Jeff, could you take a look at this before I send out more broadly?\n\nQuick note for the CQ-Depend: because of the KConfig change, this seems to be needed to prevent kernel_checkconfig-v5_15-cq from failing (although I’m not yet completely clear why the .config change is required as of this writing).",
+      "revId": "9f0b611c92fd0918601d3669f9c5d59878e0a0df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
