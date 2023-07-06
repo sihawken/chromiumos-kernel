@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c58bf674_0731e0c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-07-06T16:35:16Z",
+      "side": 1,
+      "message": "This is relevant, will add here as well.",
+      "parentUuid": "f5b50478_3e517c28",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "543cc3f9ae9c26e890a7864d7519eb809a1072b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e948ec64_aef0cdb2",
@@ -91,6 +115,24 @@
       "side": 1,
       "message": "I see, thanks. Since this approach is different from QC\u0027s original approach, before we land to our tree it would nice to get confirmation from QC that it works for them and/or get approval from upstream.\n\nLooking at b/283857408 and b/286464902#comment8 it\u0027s not clear the priority is so high that we should risk merging something to cfg80211 without upstream approval",
       "parentUuid": "83ad0938_f9e2436d",
+      "revId": "543cc3f9ae9c26e890a7864d7519eb809a1072b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "645b4816_ae0e7ea9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-07-06T16:35:16Z",
+      "side": 1,
+      "message": "I will run this through Qcom. I have not received any upstream comment yet, but since this funcitionality is added only if WIPHY flag is defined in driver, it will not be triggered unless explicitly enabled in vendor driver, e.g. the one being done in the child CL in the ath10k driver, so the risk is contained.",
+      "parentUuid": "ce8ba338_663d7e09",
       "revId": "543cc3f9ae9c26e890a7864d7519eb809a1072b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
