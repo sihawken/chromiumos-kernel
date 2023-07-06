@@ -16,6 +16,40 @@
       "message": "Hi Jeff, could you take a look at this before I send out more broadly?\n\nQuick note for the CQ-Depend: because of the KConfig change, this seems to be needed to prevent kernel_checkconfig-v5_15-cq from failing (although I’m not yet completely clear why the .config change is required as of this writing).",
       "revId": "9f0b611c92fd0918601d3669f9c5d59878e0a0df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b33816aa_ed33b764",
+        "filename": "security/chromiumos/utils.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-06T19:47:27Z",
+      "side": 1,
+      "message": "This is a terrible generic symbol name to export.",
+      "revId": "9f0b611c92fd0918601d3669f9c5d59878e0a0df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46d53632_e7eb263c",
+        "filename": "security/landlock/audit_util.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-06T19:47:27Z",
+      "side": 1,
+      "message": "I really dislike the idea of spamming the kernel log file like this.",
+      "revId": "9f0b611c92fd0918601d3669f9c5d59878e0a0df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
