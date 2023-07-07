@@ -16,6 +16,52 @@
       "message": "SKU0 \u0026\u0026 SKU1 can be written in the same dts",
       "revId": "3884310337a7661532b5dc6fd3ceb18cac5ff346",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d69e262_c58d4da9",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2023-07-07T07:34:07Z",
+      "side": 1,
+      "message": "ponyta put in front of rusty",
+      "range": {
+        "startLine": 57,
+        "startChar": 46,
+        "endLine": 57,
+        "endChar": 52
+      },
+      "revId": "3884310337a7661532b5dc6fd3ceb18cac5ff346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "019641db_0779ef9a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-ponyta.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2023-07-07T07:34:07Z",
+      "side": 1,
+      "message": "Whether both will be on, if it is determined that there is only one, you can delete the other",
+      "range": {
+        "startLine": 133,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 9
+      },
+      "revId": "3884310337a7661532b5dc6fd3ceb18cac5ff346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
