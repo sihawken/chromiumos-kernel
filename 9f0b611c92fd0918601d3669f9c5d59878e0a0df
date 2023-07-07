@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e86373_0d771c36",
+        "filename": "security/chromiumos/utils.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1544637
+      },
+      "writtenOn": "2023-07-07T20:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b33816aa_ed33b764",
+      "revId": "9f0b611c92fd0918601d3669f9c5d59878e0a0df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46d53632_e7eb263c",
