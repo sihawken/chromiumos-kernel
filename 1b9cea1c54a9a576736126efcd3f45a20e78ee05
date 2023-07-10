@@ -22,6 +22,30 @@
       },
       "revId": "1b9cea1c54a9a576736126efcd3f45a20e78ee05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8511f3a_07f2cd0f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-tentacruel-sku262144.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1470152
+      },
+      "writtenOn": "2023-07-10T11:59:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d498420_cc4ffb96",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 2
+      },
+      "revId": "1b9cea1c54a9a576736126efcd3f45a20e78ee05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
