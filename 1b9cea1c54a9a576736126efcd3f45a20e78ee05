@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d498420_cc4ffb96",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-tentacruel-sku262144.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2023-07-10T09:26:04Z",
+      "side": 1,
+      "message": "How about creating a tentacruel-dtsi for common settings?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 2
+      },
+      "revId": "1b9cea1c54a9a576736126efcd3f45a20e78ee05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
