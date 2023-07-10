@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fe3e894_1809269c",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2023-07-10T09:11:51Z",
+      "side": 1,
+      "message": "I think we should list all the other sku ids into mt8186-corsola-tentacruel.dts (and maybe rename to mt8186-corsola-tentacruel-sku262144.dts).",
+      "range": {
+        "startLine": 69,
+        "startChar": 31,
+        "endLine": 69,
+        "endChar": 60
+      },
+      "revId": "60b87318ffb3c071cdd95294c39cc5aada0774f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
