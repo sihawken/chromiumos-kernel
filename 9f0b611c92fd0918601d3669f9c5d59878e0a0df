@@ -68,6 +68,24 @@
       "message": "I really dislike the idea of spamming the kernel log file like this.",
       "revId": "9f0b611c92fd0918601d3669f9c5d59878e0a0df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d8e2b3e_170763ca",
+        "filename": "security/landlock/audit_util.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1544637
+      },
+      "writtenOn": "2023-07-10T19:33:50Z",
+      "side": 1,
+      "message": "I agree we don’t want to spam the logs. Based on the way Landlock is used on ChromeOS so far, this wouldn’t normally trigger any violation messages (because it’s typically enforcing boundaries daemons should already be following).\n\nI’ve created a short doc outlining options for auditing: http://go/landlock-auditing-chromeos.\n\nCan you comment on if you’re opposed to any form of auditing, auditing in the same location as other kernel messages, or additional concerns?",
+      "parentUuid": "46d53632_e7eb263c",
+      "revId": "9f0b611c92fd0918601d3669f9c5d59878e0a0df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
