@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "740055d6_5f23fbaa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-ponyta-rev2-sku0.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1559497
+      },
+      "writtenOn": "2023-07-11T01:22:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdf7dbc2_954cd7bb",
+      "revId": "6a71dbc9ec9a629d29f53dd0f1b53dcbb0822281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a614eea_7fddfc2c",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-10T12:05:07Z",
       "side": 1,
       "message": "ditto",
+      "revId": "6a71dbc9ec9a629d29f53dd0f1b53dcbb0822281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86086df2_40a5e24b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-ponyta-rev2-sku0.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1559497
+      },
+      "writtenOn": "2023-07-11T01:22:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a614eea_7fddfc2c",
       "revId": "6a71dbc9ec9a629d29f53dd0f1b53dcbb0822281",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
