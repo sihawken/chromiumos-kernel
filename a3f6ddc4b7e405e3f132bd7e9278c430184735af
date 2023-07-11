@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76924343_acddd228",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-ponyta-rev2-sku0.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1559497
+      },
+      "writtenOn": "2023-07-11T05:52:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b0e56f2_75b60f6d",
+      "revId": "a3f6ddc4b7e405e3f132bd7e9278c430184735af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c254a3d_10d0ce11",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d52b9b_871e53c0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-ponyta-rev2-sku1.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1559497
+      },
+      "writtenOn": "2023-07-11T05:52:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c254a3d_10d0ce11",
+      "revId": "a3f6ddc4b7e405e3f132bd7e9278c430184735af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "595aee73_ffdbcf51",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-07-11T03:56:38Z",
       "side": 1,
       "message": "2023",
+      "revId": "a3f6ddc4b7e405e3f132bd7e9278c430184735af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9262212_bfbca330",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-ponyta.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1559497
+      },
+      "writtenOn": "2023-07-11T05:52:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "595aee73_ffdbcf51",
       "revId": "a3f6ddc4b7e405e3f132bd7e9278c430184735af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
