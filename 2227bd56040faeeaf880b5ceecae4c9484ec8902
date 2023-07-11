@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f7887cd_317919e1",
+        "filename": "drivers/bluetooth/btmtk.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2023-07-11T21:52:43Z",
+      "side": 1,
+      "message": "offset \u003d skb-\u003elen - sizeof(MTK_COREDUMP_END);\n\t\t// it seeemd to be elegant and easy to read when we calculate the offset first\n\t\t\n\t\t/* Mediatek coredump data will be more than MTK_COREDUMP_NUM */\n\t\tif (data-\u003ecd_info.dump_cnt \u003e MTK_COREDUMP_NUM \u0026\u0026 offset \u003e 0)\n\t\t\tif (!memcmp((char *)\u0026skb-\u003edata[offset], MTK_COREDUMP_END, sizeof(MTK_COREDUMP_END) - 1)) {\n\t\t\t\tbt_dev_info(hdev, \"Mediatek coredump end\");\n\t\t\t\thci_devcd_complete(hdev);\n\t\t}",
+      "revId": "2227bd56040faeeaf880b5ceecae4c9484ec8902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
