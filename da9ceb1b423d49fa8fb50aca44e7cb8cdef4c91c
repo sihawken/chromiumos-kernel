@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dbb9a7d_4d96f1e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568967
+      },
+      "writtenOn": "2023-07-11T18:33:39Z",
+      "side": 1,
+      "message": "Looks good - as a side note, this patch is from ADL days + the recent OOB fix included. Be aware that all patches were ordered as \"old ADL series first + new drm/i915/pxp/mtl new patches thereafter for MTL\".",
+      "revId": "da9ceb1b423d49fa8fb50aca44e7cb8cdef4c91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
