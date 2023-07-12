@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "733982bd_23fb4397",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1959,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-07-12T06:17:40Z",
+      "side": 1,
+      "message": "Actually this doesn\u0027t need to be that complicated. If you are sure the number of clocks will never exceed 6 (or whatever number), simply limit `comp-\u003eclk_num` to \u003c\u003d 6, i.e.\n\n```\ncomp-\u003eclk_num \u003d min(comp-\u003eclk_num, MDP_COMP_CLK_MAX);\n```\n\nAnd maybe add a warning to guard against future additions forgetting to enlarge the number.",
+      "revId": "c5d97c72dddd06e6a339b8f7b67e76a57f3f77b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
