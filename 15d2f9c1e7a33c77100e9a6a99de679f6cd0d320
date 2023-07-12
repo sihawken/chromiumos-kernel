@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "668220b1_82520c27",
+        "filename": "security/chromiumos/utils.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-12T21:19:48Z",
+      "side": 1,
+      "message": "Why ?",
+      "revId": "15d2f9c1e7a33c77100e9a6a99de679f6cd0d320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56b313ab_d42d290d",
+        "filename": "security/landlock/audit_util.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-12T21:19:48Z",
+      "side": 1,
+      "message": "I am curious: Where is \u0027cmd\u0027 released ? Same question applies to the function below, and applies to \u0027pathname\u0027 as well.",
+      "revId": "15d2f9c1e7a33c77100e9a6a99de679f6cd0d320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

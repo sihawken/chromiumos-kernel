@@ -86,6 +86,24 @@
       "parentUuid": "46d53632_e7eb263c",
       "revId": "9f0b611c92fd0918601d3669f9c5d59878e0a0df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e76a1c9a_0e3c1e7d",
+        "filename": "security/landlock/audit_util.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-12T21:19:48Z",
+      "side": 1,
+      "message": "What do you expect me to say ? You don\u0027t even use pr_info() or similar, violating even the most basic kernel logging rules. And, yes, I am still very concerned that this will render kernel logs unusable because they are filled with \"landlock: denied messages. We had the same thing happen with auditd earlier, and I am not eager to see the experience repeated.\nNote that I don\u0027t buy the argument that landlock can\u0027t be used without kernel logging. Obviously someone is using it or the code would not be in the upstream kernel. In my opinion, if you think that logging is essential, you should discuss it with upstream and not introduce ChromeOS-specific code (and adding \"DO NOT UPSTREAM\" to the commit description just makes it worse).",
+      "parentUuid": "1d8e2b3e_170763ca",
+      "revId": "9f0b611c92fd0918601d3669f9c5d59878e0a0df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
