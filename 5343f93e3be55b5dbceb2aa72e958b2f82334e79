@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b90cf3c2_4f616445",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2023-07-12T15:33:51Z",
+      "side": 1,
+      "message": "Will land this in 116 and try again in 117 with crrev/c/4676373",
+      "revId": "5343f93e3be55b5dbceb2aa72e958b2f82334e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
