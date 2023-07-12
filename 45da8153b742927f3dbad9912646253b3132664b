@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b72c369_5719bcaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-07-12T14:16:37Z",
+      "side": 1,
+      "message": "Didn\u0027t have time to review this since I\u0027m OOO on 7/10~7/17. But please see the comments.",
+      "revId": "45da8153b742927f3dbad9912646253b3132664b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "349497bb_2e313253",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-ponyta.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-07-12T14:16:37Z",
+      "side": 1,
+      "message": "can\u0027t this include from steelix.dtsi? they have much similarity. However, I\u0027m not very clear that in project level, how much of them are related/re-use",
+      "revId": "45da8153b742927f3dbad9912646253b3132664b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64dbffc7_be15d2d6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-ponyta.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-07-12T14:16:37Z",
+      "side": 1,
+      "message": "remove the _ suffix.",
+      "range": {
+        "startLine": 74,
+        "startChar": 13,
+        "endLine": 74,
+        "endChar": 14
+      },
+      "revId": "45da8153b742927f3dbad9912646253b3132664b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
