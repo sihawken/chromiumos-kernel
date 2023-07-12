@@ -16,6 +16,23 @@
       "message": "Looks good - as a side note, this patch is from ADL days + the recent OOB fix included. Be aware that all patches were ordered as \"old ADL series first + new drm/i915/pxp/mtl new patches thereafter for MTL\".",
       "revId": "da9ceb1b423d49fa8fb50aca44e7cb8cdef4c91c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b0c425_e87c9eab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568967
+      },
+      "writtenOn": "2023-07-12T16:05:52Z",
+      "side": 1,
+      "message": "Important note here: (and we\u0027ve discussed this offline within intel as well as including Juston from Google):\n\nthe PXP_OPS downstream ioctl code has always been (internally within intel) as offset 0x52 ... but we know that for ADL platform, Google has modified earlier chromeOS repos to use 0x5f? That will cause problem as intel continues to roll out as 0x52 since we want to ensure these offsets don\u0027t change and don\u0027t conflict. (and we have other offsets not used by ChromeOS across the 0x50-s).\n\nAs such, we have to be careful that the updated UMD(s) that use the new 0x52 (new for Google, but always the same for Intel) are also integrated into the full OS stack together with this change.",
+      "revId": "da9ceb1b423d49fa8fb50aca44e7cb8cdef4c91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
