@@ -50,6 +50,24 @@
       "message": "Hi Pazz, Joel, rostedt, Please review these fix patches and submit.\nWe have verified them which will fix the bug mentioned in the commit,\nThanks.",
       "revId": "b67aa8faa3ff9335679fa4ac34c227d833972cea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f340b986_df093431",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2023-07-12T23:58:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79adc5bf_481fdef8",
+      "revId": "b67aa8faa3ff9335679fa4ac34c227d833972cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
