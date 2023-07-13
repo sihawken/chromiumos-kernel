@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbbd83b6_40a9573e",
+        "filename": "sound/soc/sof/amd/phoenix.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2023-07-13T11:16:45Z",
+      "side": 1,
+      "message": "Phoenix",
+      "range": {
+        "startLine": 127,
+        "startChar": 3,
+        "endLine": 127,
+        "endChar": 12
+      },
+      "revId": "53510e8dccb1a76ca8188bc9e17574a704ca3ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
