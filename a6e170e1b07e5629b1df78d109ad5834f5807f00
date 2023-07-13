@@ -22,6 +22,52 @@
       },
       "revId": "a6e170e1b07e5629b1df78d109ad5834f5807f00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "881e6c33_67ca93bc",
+        "filename": "sound/soc/amd/acp/acp-phoenix.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2023-07-13T11:32:41Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed, as this amp is not being supported for proto.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 2
+      },
+      "revId": "a6e170e1b07e5629b1df78d109ad5834f5807f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "059ce3b8_68745615",
+        "filename": "sound/soc/amd/acp/acp-phoenix.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2023-07-13T11:32:41Z",
+      "side": 1,
+      "message": "Same here, the amp is not supported",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 25
+      },
+      "revId": "a6e170e1b07e5629b1df78d109ad5834f5807f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
