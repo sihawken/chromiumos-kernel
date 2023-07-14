@@ -1074,7 +1074,15 @@ static inline void __sk_add_backlog(struct sock *sk, struct sk_buff *skb)
 static inline bool sk_rcvqueues_full(const struct sock *sk, unsigned int limit)
 {
 	unsigned int qsize = sk->sk_backlog.len + atomic_read(&sk->sk_rmem_alloc);
+	int x;
 
+	if (qsize > limit) {
+		printk("Socket rcv queue is full\n");
+	}
+	
+	x = ((limit-qsize) * 100) / limit ;
+	if (x <= 10)
+		printk("Socket queue percentage left: %d\n",  x);
 	return qsize > limit;
 }
 
