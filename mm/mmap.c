@@ -252,7 +252,8 @@ SYSCALL_DEFINE1(brk, unsigned long, brk)
 		 * mm->brk will be restored from origbrk.
 		 */
 		mm->brk = brk;
-		ret = __do_munmap(mm, newbrk, oldbrk-newbrk, &uf, true);
+		ret = __do_munmap(mm, newbrk, oldbrk - newbrk, &uf, true,
+				  ON_BEHALF_OF_KERNEL);
 		if (ret < 0) {
 			mm->brk = origbrk;
 			goto out;
@@ -2818,9 +2819,11 @@ unlock_range(struct vm_area_struct *start, unsigned long limit)
  * what needs doing, and the areas themselves, which do the
  * work.  This now handles partial unmappings.
  * Jeremy Fitzhardinge <jeremy@goop.org>
+ *
+ * @called: on behalf of kernel or user space.
  */
 int __do_munmap(struct mm_struct *mm, unsigned long start, size_t len,
-		struct list_head *uf, bool downgrade)
+		struct list_head *uf, bool downgrade, enum caller_origin called)
 {
 	unsigned long end;
 	struct vm_area_struct *vma, *prev, *last;
@@ -2832,6 +2835,12 @@ int __do_munmap(struct mm_struct *mm, unsigned long start, size_t len,
 	end = start + len;
 	if (len == 0)
 		return -EINVAL;
+
+	if (!can_modify_mm(mm, start, end, MM_ACTION_MUNMAP, ON_BEHALF_OF_USERSPACE)) {
+		printk(KERN_DEBUG "can_modify_mm munmap reject pid=%d",
+				task_pid_nr(current));
+		return -EACCES;
+	}
 
 	/*
 	 * arch_unmap() might do unmaps itself.  It must be called
@@ -2918,10 +2927,14 @@ int __do_munmap(struct mm_struct *mm, unsigned long start, size_t len,
 int do_munmap(struct mm_struct *mm, unsigned long start, size_t len,
 	      struct list_head *uf)
 {
-	return __do_munmap(mm, start, len, uf, false);
+	return __do_munmap(mm, start, len, uf, false, ON_BEHALF_OF_KERNEL);
 }
 
-static int __vm_munmap(unsigned long start, size_t len, bool downgrade)
+/*
+ * @called: on behalf of kernel or user space.
+ */
+static int __vm_munmap(unsigned long start, size_t len, bool downgrade,
+		       enum caller_origin called)
 {
 	int ret;
 	struct mm_struct *mm = current->mm;
@@ -2930,7 +2943,7 @@ static int __vm_munmap(unsigned long start, size_t len, bool downgrade)
 	if (mmap_write_lock_killable(mm))
 		return -EINTR;
 
-	ret = __do_munmap(mm, start, len, &uf, downgrade);
+	ret = __do_munmap(mm, start, len, &uf, downgrade, called);
 	/*
 	 * Returning 1 indicates mmap_lock is downgraded.
 	 * But 1 is not legal return value of vm_munmap() and munmap(), reset
@@ -2948,7 +2961,7 @@ static int __vm_munmap(unsigned long start, size_t len, bool downgrade)
 
 int vm_munmap(unsigned long start, size_t len)
 {
-	return __vm_munmap(start, len, false);
+	return __vm_munmap(start, len, false, ON_BEHALF_OF_KERNEL);
 }
 EXPORT_SYMBOL(vm_munmap);
 
@@ -2956,7 +2969,7 @@ SYSCALL_DEFINE2(munmap, unsigned long, addr, size_t, len)
 {
 	addr = untagged_addr(addr);
 	profile_munmap(addr);
-	return __vm_munmap(addr, len, true);
+	return __vm_munmap(addr, len, true, ON_BEHALF_OF_USERSPACE);
 }
 
 
