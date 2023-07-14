@@ -44,6 +44,7 @@ static struct snapshot_data {
 	bool platform_support;
 	bool free_bitmaps;
 	struct snapshot_bdev snapshot_bdev;
+	bool read_failure;
 	dev_t dev;
 } snapshot_state;
 
@@ -361,10 +362,66 @@ static int snapshot_write_block_device(struct snapshot_data *data) {
 	return res;
 }
 
+static int snapshot_read_block_device(struct snapshot_data *data) {
+	int res = -EINVAL;
+	struct snapshot_bdev *sbdev = &data->snapshot_bdev;
+	struct bio bio;
+	int sector = 0;
+	ktime_t start;
+	ktime_t stop;
+
+        start = ktime_get();
+	while (!snapshot_image_loaded(&data->handle)) {
+		struct bio_vec bvec;
+
+		res = snapshot_write_next(&data->handle);
+		if (res <= 0)
+			break;
+
+		if (!data_of(data->handle)) {
+			res = -EINVAL;
+			break;
+		}
+
+		bvec.bv_page = virt_to_page(data_of(data->handle));
+		bvec.bv_len = PAGE_SIZE;
+		bvec.bv_offset = 0;
+
+		bio_init(&bio, &bvec, 1);
+		bio_set_dev(&bio, sbdev->bdev);
+		bio.bi_iter.bi_sector = sector;
+		bio.bi_opf = REQ_OP_READ | REQ_SYNC | REQ_IDLE;
+		bio_add_page(&bio, bvec.bv_page, bvec.bv_len, bvec.bv_offset);
+		res = submit_bio_wait(&bio);
+
+		if (res) {
+			bio_uninit(&bio);
+			pr_err("submitting bio failed at sector: %llu block number: %lu\n",
+			       (unsigned long long)bio.bi_iter.bi_sector,
+			       sbdev->nr_blocks_used);
+			res = -EFAULT;
+			break;
+		}
+
+		sector = bio_end_sector(&bio);
+		bio_uninit(&bio);
+		sbdev->nr_blocks_used++;
+	}
+
+
+	stop = ktime_get();
+	if (res < 0)
+		data->read_failure = true;
+	else {
+		swsusp_show_speed(start, stop, sbdev->nr_blocks_used, "loaded image via ioctl");
+		data->ready = true;
+	}
+
+	return res;
+}
+
 static int snapshot_transfer_block_device(struct snapshot_data *data)
 {
-	int res;
-
 	if (swsusp_swap_in_use())
 		return -EPERM;
 
@@ -374,14 +431,21 @@ static int snapshot_transfer_block_device(struct snapshot_data *data)
 	if (!data->snapshot_bdev.bdev)
 		return -ENODEV;
 
-	if (data->mode != O_RDONLY)
-		return -EINVAL;
+	if (data->read_failure)
+		return -ENODEV; /* a read had previously failed, we need to bail */
 
-	if (!data->ready)
-		return -ENODATA;
+	if (data->mode == O_RDONLY) {
+		if (!data->ready)
+			return -ENODATA;
 
-	res = snapshot_write_block_device(data);
-	return res;
+		return snapshot_write_block_device(data);
+	} else if (data->mode == O_WRONLY) {
+		if (snapshot_image_loaded(&data->handle))
+			return -EBUSY; /* data was already loaded? */
+		return snapshot_read_block_device(data);
+	}
+
+	return -EINVAL;
 }
 
 static long snapshot_ioctl(struct file *filp, unsigned int cmd,
@@ -464,6 +528,7 @@ static long snapshot_ioctl(struct file *filp, unsigned int cmd,
 			error = -EPERM;
 			break;
 		}
+
 		error = hibernation_restore(data->platform_support);
 		break;
 
