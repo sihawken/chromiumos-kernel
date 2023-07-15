@@ -1584,8 +1584,9 @@ unsigned long do_mmap(struct file *file, unsigned long addr,
 			vm_flags |= VM_NORESERVE;
 	}
 
-	if (called == ON_BEHALF_OF_USERSPACE &&
-		arch_check_pkey_enforce_api(current->mm, addr, addr + len) < 0) {
+	if (!can_modify_mm(mm, addr, addr + len, MM_ACTION_MMAP, called)) {
+		printk(KERN_DEBUG "can_modify_mm munmap reject pid=%d",
+				task_pid_nr(current));
 		return -EACCES;
 	}
 
@@ -2841,6 +2842,12 @@ int __do_munmap(struct mm_struct *mm, unsigned long start, size_t len,
 	end = start + len;
 	if (len == 0)
 		return -EINVAL;
+
+	if (!can_modify_mm(mm, start, end, MM_ACTION_MUNMAP, ON_BEHALF_OF_USERSPACE)) {
+		printk(KERN_DEBUG "can_modify_mm munmap reject pid=%d",
+				task_pid_nr(current));
+		return -EACCES;
+	}
 
 	/*
 	 * When called by syscall from userspace, check if the calling

@@ -46,4 +46,11 @@
  */
 #define PKEY_ENFORCE_API (1 << 0)
 
+#define MM_SEAL_MSEAL 0x1
+#define MM_SEAL_MPROTECT 0x2
+#define MM_SEAL_MUNMAP 0x4
+#define MM_SEAL_MMAP 0x8
+#define MM_SEAL_MREMAP 0x10
+#define MM_SEAL_ALL 0x1F
+
 #endif /* _UAPI_LINUX_MMAN_H */

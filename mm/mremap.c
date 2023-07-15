@@ -825,9 +825,13 @@ static unsigned long mremap_to(unsigned long addr, unsigned long old_len,
 	 * mremap_to is called by syscall from userspace, check if the calling
 	 * thread has the PKEY permission to modify the original memory mapping.
 	 */
-	if (arch_check_pkey_enforce_api(mm, addr, addr + old_len) < 0) {
+	if (!can_modify_mm(mm, addr, addr + old_len, MM_ACTION_MREMAP, ON_BEHALF_OF_USERSPACE)) {
 		*accessfailed = true;
 		ret = -EACCES;
+
+		printk(KERN_DEBUG "can_modify_mm mremap reject pid=%d",
+			task_pid_nr(current));
+
 		goto out;
 	}
 
@@ -839,6 +843,13 @@ static unsigned long mremap_to(unsigned long addr, unsigned long old_len,
 		if (arch_check_pkey_enforce_api(mm, new_addr, new_addr + new_len) < 0) {
 			*accessfailed = true;
 			ret = -EACCES;
+		if (!can_modify_mm(mm, new_addr, new_addr + new_len, MM_ACTION_MREMAP, ON_BEHALF_OF_USERSPACE)) {
+			*accessfailed = true;
+			ret = -EACCES;
+
+			printk(KERN_DEBUG "can_modify_mm mremap reject pid=%d",
+					task_pid_nr(current));
+
 			goto out;
 		}
 
@@ -887,9 +898,13 @@ static unsigned long mremap_to(unsigned long addr, unsigned long old_len,
 		 * mremap_to is called by syscall from userspace, check if the calling
 		 * thread has the PKEY permission to the new memory mapping.
 		 */
-		if (arch_check_pkey_enforce_api(mm, new_addr, new_addr + new_len) < 0) {
+		if (!can_modify_mm(mm, new_addr, new_addr + new_len, MM_ACTION_MREMAP, ON_BEHALF_OF_USERSPACE)) {
 			*accessfailed = true;
 			ret = -EACCES;
+
+			printk(KERN_DEBUG "can_modify_mm mremap reject pid=%d",
+					task_pid_nr(current));
+
 			goto out;
 		}
 	}
@@ -999,6 +1014,12 @@ SYSCALL_DEFINE5(mremap, unsigned long, addr, unsigned long, old_len,
 	 */
 	if (arch_check_pkey_enforce_api(mm, addr, addr + old_len) < 0)
 		return -EACCES;
+	if (!can_modify_mm(mm, addr, addr + old_len, MM_ACTION_MREMAP, ON_BEHALF_OF_USERSPACE)) {
+		printk(KERN_DEBUG "can_modify_mm mremap reject pid=%d",
+			task_pid_nr(current));
+
+		return -EACCES;
+	}
 
 	/*
 	 * Always allow a shrinking remap: that just unmaps
@@ -1076,6 +1097,19 @@ SYSCALL_DEFINE5(mremap, unsigned long, addr, unsigned long, old_len,
 		if (arch_check_pkey_enforce_api(mm, new_addr, new_addr + new_len) < 0) {
 			ret = new_addr;
 			accessfailed = true;
+			goto out;
+		}
+
+		/*
+		 * check if the destination memory mapping is sealed.
+		 */
+		if (!can_modify_mm(mm, new_addr, new_addr + new_len, MM_ACTION_MREMAP, ON_BEHALF_OF_USERSPACE)) {
+			ret = new_addr;
+			accessfailed = true;
+
+			printk(KERN_DEBUG "can_modify_mm mremap reject pid=%d",
+					task_pid_nr(current));
+
 			goto out;
 		}
 
