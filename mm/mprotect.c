@@ -633,6 +633,13 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 				goto out;
 		}
 
+		if (!can_modify_vma(vma, MM_ACTION_MPROTECT, ON_BEHALF_OF_USERSPACE)) {
+			printk(KERN_DEBUG "can_modify_vma reject pid=%d",
+			       task_pid_nr(current));
+			error = -EACCES;
+			goto out;
+		}
+
 		error = mprotect_fixup(vma, &prev, nstart, tmp, newflags);
 		if (error)
 			goto out;
