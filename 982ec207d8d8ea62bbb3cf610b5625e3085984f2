@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c72cbc8c_b812322e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526837
+      },
+      "writtenOn": "2023-07-17T23:21:48Z",
+      "side": 1,
+      "message": "Ditto here",
+      "revId": "982ec207d8d8ea62bbb3cf610b5625e3085984f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
