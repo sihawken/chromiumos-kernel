@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b514e65f_a0bc6181",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-07-17T06:11:09Z",
+      "side": 1,
+      "message": "Thanks Hilda.\nSorry, I didn\u0027t realize you have fixed it to FROMGIT.",
+      "revId": "a22e8f862d039f36afb9cf360795b34a2cf87ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
