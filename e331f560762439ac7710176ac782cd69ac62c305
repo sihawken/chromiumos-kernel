@@ -70,6 +70,24 @@
       "parentUuid": "433cb02e_d36ba901",
       "revId": "e331f560762439ac7710176ac782cd69ac62c305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63a03a10_2cce94ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-07-19T23:09:20Z",
+      "side": 1,
+      "message": "Did you give enough timeout for hw_protection_shutdown()? Why would we have simultaneous emergency_sync() happening?",
+      "parentUuid": "f00e76b7_eac48fd7",
+      "revId": "e331f560762439ac7710176ac782cd69ac62c305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
