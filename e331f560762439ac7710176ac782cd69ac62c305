@@ -34,6 +34,24 @@
       "parentUuid": "d148b993_763f5e1f",
       "revId": "e331f560762439ac7710176ac782cd69ac62c305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "433cb02e_d36ba901",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-07-19T20:59:00Z",
+      "side": 1,
+      "message": "In the CL on top you mention that you do not want to use hw_protection_shutdown() but could you explain in more details why? If the shutdown command fails it looks like it will go into the same emergency_sync(). And there is no harm in AP trying to shut down the system - as you said EC will force reset, so the end result is the same.\n\nAnd if our poweroff/reboot command does not reliably syncs filesystem - that is something we need to fix instead of sprincling emergency syncs in the kernel.",
+      "parentUuid": "71bd5152_1e1c932e",
+      "revId": "e331f560762439ac7710176ac782cd69ac62c305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
