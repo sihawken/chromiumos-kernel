@@ -88,6 +88,24 @@
       "parentUuid": "f00e76b7_eac48fd7",
       "revId": "e331f560762439ac7710176ac782cd69ac62c305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8f0a070_f0732689",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2023-07-19T23:41:18Z",
+      "side": 1,
+      "message": "1 second should be plenty of time. \n\nemergency_sync is asynchronous internally. So\n```\nemergency_sync();\nhw_protection_shutdown(\"CrOS EC Panic\", 1000);\n```\nwill result in emergency_sync and hw_proection_shutdown executing in parallel. I am confident hw_protection_shutdown is not syncing reliably on it\u0027s own, but I\u0027m not confident that emergency_sync and hw_protection_shutdown together is less reliable than emergency_sync on its own. So removing hw_protection_shutdown was mostly done to simplify.",
+      "parentUuid": "63a03a10_2cce94ad",
+      "revId": "e331f560762439ac7710176ac782cd69ac62c305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
