@@ -16,6 +16,24 @@
       "message": "Does this make any sense, given that it is likely going to be rejected upstream ?",
       "revId": "e331f560762439ac7710176ac782cd69ac62c305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71bd5152_1e1c932e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2023-07-19T20:38:25Z",
+      "side": 1,
+      "message": "You think so? If I can\u0027t use `emergency_sync` then I\u0027ll probably switch to calling `ksys_sync_helper` twice with a short delay in between. Will that be acceptable?",
+      "parentUuid": "d148b993_763f5e1f",
+      "revId": "e331f560762439ac7710176ac782cd69ac62c305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
