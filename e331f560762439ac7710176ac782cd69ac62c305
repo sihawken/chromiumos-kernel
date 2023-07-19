@@ -52,6 +52,24 @@
       "parentUuid": "71bd5152_1e1c932e",
       "revId": "e331f560762439ac7710176ac782cd69ac62c305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f00e76b7_eac48fd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2023-07-19T22:53:50Z",
+      "side": 1,
+      "message": "`hw_protection_shutdown` is not reliably syncing the filesystem in my testing. I suspect it may even interrupt syncing when used in parallel with `emergency_sync`, but I don\u0027t have enough testing to prove it. So I removed it because it wasn\u0027t helping and may even be obstructing my primary goal: preserving logs. If you have some theories or experiments on how to improve this, please let me know.",
+      "parentUuid": "433cb02e_d36ba901",
+      "revId": "e331f560762439ac7710176ac782cd69ac62c305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
