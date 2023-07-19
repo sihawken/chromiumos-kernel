@@ -11,6 +11,8 @@
 #include <linux/bio.h>
 #include <linux/blktrace_api.h>
 #include <linux/blk-cgroup.h>
+#include <linux/init_syscalls.h>
+#include <uapi/linux/mount.h>
 #include "blk.h"
 #include "blk-cgroup-rwstat.h"
 
@@ -1458,6 +1460,72 @@ static void tg_conf_updated(struct throtl_grp *tg, bool global)
 		tg_update_disptime(tg);
 		throtl_schedule_next_dispatch(sq->parent_sq, true);
 	}
+}
+
+static int __init mount_blkio(void)
+{
+	int ret = 0;
+	struct page *p = NULL;
+	char *data_page = NULL;
+
+	p = alloc_page(GFP_KERNEL);
+	if (!p)
+		return -ENOMEM;
+	data_page = page_address(p);
+
+	ret = init_mount("sysfs", "sys", "sysfs", MS_NOSUID|MS_NODEV|MS_NOEXEC, NULL);
+	if (ret < 0)
+		goto out;
+
+	strncpy(data_page, "mode=755", PAGE_SIZE);
+	ret = init_mount("none", "sys/fs/cgroup", "tmpfs", MS_NOSUID|MS_NODEV|MS_NOEXEC, data_page);
+	if (ret < 0)
+		goto out;
+
+	ret = init_mkdir("sys/fs/cgroup/blkio", 0777);
+	if (ret < 0)
+		goto out;
+
+	strncpy(data_page, "blkio", PAGE_SIZE);
+	ret = init_mount("none", "sys/fs/cgroup/blkio", "cgroup", 0, data_page);
+out:
+	if (p)
+		put_page(p);
+	return ret;
+}
+
+int __init tg_hack_set_limit(dev_t dev, u64 read_iops, u64 write_iops,
+			     u64 read_bps, u64 write_bps)
+{
+	struct cgroup *cg = cgroup_get_from_path("/");
+	struct cgroup_subsys_state *css = cgroup_e_css(cg, &io_cgrp_subsys);
+	struct blkcg *blkcg = css_to_blkcg(css);
+	struct blkg_conf_ctx ctx;
+	struct throtl_grp *tg;
+	char buf[32];
+	int ret;
+
+	ret = mount_blkio();
+	if (ret < 0)
+		return ret;
+
+	ret = sprintf(buf, "%d:%d 0", MAJOR(dev), MINOR(dev));
+	if (ret < 0)
+		return ret;
+
+	ret = blkg_conf_prep(blkcg, &blkcg_policy_throtl, buf, &ctx);
+	if (ret)
+		return ret;
+
+	tg = blkg_to_tg(ctx.blkg);
+	tg->iops[READ][LIMIT_MAX] = (unsigned int)(read_iops ?: U64_MAX);
+	tg->iops[WRITE][LIMIT_MAX] = (unsigned int)(write_iops ?: U64_MAX);
+	tg->bps[READ][LIMIT_MAX] = read_bps ?: U64_MAX;
+	tg->bps[WRITE][LIMIT_MAX] = write_bps ?: U64_MAX;
+	tg_conf_updated(tg, false);
+
+	blkg_conf_finish(&ctx);
+	return 0;
 }
 
 static ssize_t tg_set_conf(struct kernfs_open_file *of,

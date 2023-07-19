@@ -65,6 +65,19 @@ static ssize_t vpd_attrib_read(struct file *filp, struct kobject *kobp,
 				       info->bin_attr.size);
 }
 
+ssize_t get_vpd_attr(const char *key, char *buf, size_t count)
+{
+	struct vpd_attrib_info *info;
+
+	list_for_each_entry(info, &ro_vpd.attribs, list) {
+		if (!strcmp(key, info->key)) {
+			strncpy(buf, info->value, count);
+			return 0;
+		}
+	}
+	return -ENOENT;
+}
+
 /*
  * vpd_section_check_key_name()
  *
