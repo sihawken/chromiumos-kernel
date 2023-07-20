@@ -124,6 +124,24 @@
       "parentUuid": "b8f0a070_f0732689",
       "revId": "e331f560762439ac7710176ac782cd69ac62c305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a5a7d29_9f393ffa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2023-07-20T17:23:14Z",
+      "side": 1,
+      "message": "I\u0027ll will dig into the `hw_protection_shutdown` more. I\u0027ll post results in b/279913674. \n\nI disagree that `ksys_sync_helper` is a hack. The goal is to sync the logs, so `ksys_sync_helper` seems appropriate. Having to call `ksys_sync_helper` twice may be a hack, but this is essentially what `emergency_sync` is doing internally, so a known issue?",
+      "parentUuid": "ac6c468e_9c66bca4",
+      "revId": "e331f560762439ac7710176ac782cd69ac62c305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
