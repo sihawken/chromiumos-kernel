@@ -342,6 +342,20 @@ static int chromeos_gpt_io_submit(struct bio *bio,
 	return 0;
 }
 
+static unsigned long long max_err = 1;
+static int __init max_tries_setup(char *str)
+{
+	int ret;
+
+	if (!str)
+		return -EINVAL;
+
+	ret = kstrtoull(str, 10, &max_err);
+
+	return 1;
+}
+__setup("dm_verity_chromeos.max_error=", max_tries_setup);
+
 static int chromeos_increment_gpt_err_count(struct page *hdr_page,
 					    struct page *tbl_pages,
 					    u8 active_gpt_entry_id)
@@ -356,10 +370,10 @@ static int chromeos_increment_gpt_err_count(struct page *hdr_page,
 	if (gpt_table_size > GPT_TABLE_SIZE)
 		return -1;
 
-	if (active_entry->attributes.verity_error_counter == 1)
+	if (active_entry->attributes.verity_error_counter == max_err)
 		return -1;
 
-	active_entry->attributes.verity_error_counter = 1;
+	active_entry->attributes.verity_error_counter++;
 	header->partition_entry_array_crc32 =
 		efi_crc32((const unsigned char *) (entries),
 		gpt_table_size);
