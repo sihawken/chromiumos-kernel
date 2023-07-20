@@ -142,6 +142,24 @@
       "parentUuid": "ac6c468e_9c66bca4",
       "revId": "e331f560762439ac7710176ac782cd69ac62c305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96b9a86e_510d4192",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-07-20T17:30:55Z",
+      "side": 1,
+      "message": "I am pretty sure if you point Christoph at amdgpu and its use of ksys_sync_helper he will tell you that it is a bad example as well and we should have proper infrastructure to shutdown/restart the device.",
+      "parentUuid": "8a5a7d29_9f393ffa",
+      "revId": "e331f560762439ac7710176ac782cd69ac62c305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
