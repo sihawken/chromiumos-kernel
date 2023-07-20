@@ -487,6 +487,7 @@ struct snd_pcm_substream {
 	/* misc flags */
 	unsigned int hw_opened: 1;
 	unsigned int managed_buffer_alloc:1;
+	unsigned int xrun_counter; /* number of times xrun happens */
 };
 
 #define SUBSTREAM_BUSY(substream) ((substream)->ref_count > 0)
