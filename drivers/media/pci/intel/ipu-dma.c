@@ -29,15 +29,20 @@ struct vm_info {
 
 static struct vm_info *get_vm_info(struct ipu_mmu *mmu, dma_addr_t iova)
 {
-	struct vm_info *info, *save;
+	struct vm_info *info, *found = NULL;
+	unsigned long flags;
 
-	list_for_each_entry_safe(info, save, &mmu->vma_list, list) {
+	spin_lock_irqsave(&mmu->list_lock, flags);
+	list_for_each_entry(info, &mmu->vma_list, list) {
 		if (iova >= info->ipu_iova &&
-		    iova < (info->ipu_iova + info->size))
-			return info;
+		    iova < (info->ipu_iova + info->size)) {
+			found = info;
+			break;
+		}
 	}
+	spin_unlock_irqrestore(&mmu->list_lock, flags);
 
-	return NULL;
+	return found;
 }
 
 /* Begin of things adapted from arch/arm/mm/dma-mapping.c */
@@ -164,6 +169,7 @@ static void *ipu_dma_alloc(struct device *dev, size_t size,
 	int i;
 	int rval;
 	unsigned long count;
+	unsigned long flags;
 	dma_addr_t pci_dma_addr, ipu_iova;
 
 	info = kzalloc(sizeof(*info), GFP_KERNEL);
@@ -217,7 +223,9 @@ static void *ipu_dma_alloc(struct device *dev, size_t size,
 	info->pages = pages;
 	info->ipu_iova = *dma_handle;
 	info->size = size;
+	spin_lock_irqsave(&mmu->list_lock, flags);
 	list_add(&info->list, &mmu->vma_list);
+	spin_unlock_irqrestore(&mmu->list_lock, flags);
 
 	return info->vaddr;
 
@@ -253,6 +261,7 @@ static void ipu_dma_free(struct device *dev, size_t size, void *vaddr,
 	struct iova *iova = find_iova(&mmu->dmap->iovad,
 				      dma_handle >> PAGE_SHIFT);
 	dma_addr_t pci_dma_addr, ipu_iova;
+	unsigned long flags;
 	int i;
 
 	if (WARN_ON(!iova))
@@ -268,7 +277,9 @@ static void ipu_dma_free(struct device *dev, size_t size, void *vaddr,
 	if (WARN_ON(!info->pages))
 		return;
 
+	spin_lock_irqsave(&mmu->list_lock, flags);
 	list_del(&info->list);
+	spin_unlock_irqrestore(&mmu->list_lock, flags);
 
 	size = PAGE_ALIGN(size);
 
