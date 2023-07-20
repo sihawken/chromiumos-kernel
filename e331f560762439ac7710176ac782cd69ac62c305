@@ -106,6 +106,24 @@
       "parentUuid": "63a03a10_2cce94ad",
       "revId": "e331f560762439ac7710176ac782cd69ac62c305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac6c468e_9c66bca4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-07-20T00:01:29Z",
+      "side": 1,
+      "message": "As you have heard from upstream emergency_sync() as it is is unlikely to be made available, ksys_sync_helper() seems like a hack as well.\n\nI would try instrumenting (adding logs) to see what is happening in hw_protection_shutdown() case - maybe see if enabling serial console will help making sense what is happening if logs are not retained otherwise.",
+      "parentUuid": "b8f0a070_f0732689",
+      "revId": "e331f560762439ac7710176ac782cd69ac62c305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
