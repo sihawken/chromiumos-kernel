@@ -506,6 +506,45 @@ failed_bio_alloc:
 	return ret;
 }
 
+<<<<<<< HEAD   (fac0b8 CHROMIUM: drm/bridge: anx7625: Add DSC feature support)
+||||||| BASE
+/*
+ * Invalidate the kernel which corresponds to the root block device.
+ *
+ * This function stamps DMVERROR on the beginning of the kernel partition.
+ *
+ * The kernel partition is attempted to be found by subtracting 1 from
+ *  the root partition.
+ * If that fails, then the kernel_guid commandline parameter is used to
+ *  find the kernel partition number.
+ * The DMVERROR string is stamped over only the CHROMEOS string at the
+ *  beginning of the kernel blob, leaving the rest of it intact.
+ */
+static int chromeos_invalidate_kernel(struct block_device *root_bdev)
+{
+	return chromeos_invalidate_kernel_bio(root_bdev);
+}
+
+=======
+/*
+ * Invalidate the kernel which corresponds to the root block device.
+ *
+ * This function stamps DMVERROR on the beginning of the kernel partition.
+ *
+ * The kernel partition is attempted to be found by subtracting 1 from
+ *  the root partition.
+ * If that fails, then the kernel_guid commandline parameter is used to
+ *  find the kernel partition number.
+ * The DMVERROR string is stamped over only the CHROMEOS string at the
+ *  beginning of the kernel blob, leaving the rest of it intact.
+ */
+static int chromeos_invalidate_kernel(struct block_device *root_bdev)
+{
+	return chromeos_invalidate_kernel_bio(root_bdev);
+}
+
+static bool retries_disabled;
+>>>>>>> CHANGE (007aa3 CHROMIUM: dm-verity: Add an command line option for retries )
 static int error_handler(struct notifier_block *nb, unsigned long transient,
 			 void *opaque_err)
 {
@@ -522,7 +561,7 @@ static int error_handler(struct notifier_block *nb, unsigned long transient,
 		return 0;
 
 	// Do not invalidate kernel if successfully updated try count.
-	if (!chromeos_update_tries(err->dev))
+	if (!retries_disabled && !chromeos_update_tries(err->dev))
 		return 0;
 
 	/* Mark the kernel partition as invalid. */
@@ -564,3 +603,4 @@ MODULE_LICENSE("GPL");
 #undef MODULE_PARAM_PREFIX
 #define MODULE_PARAM_PREFIX	""
 module_param_string(kern_guid, kern_guid, sizeof(kern_guid), 0);
+module_param(retries_disabled, bool, 0);
