@@ -2418,6 +2418,7 @@ struct hci_dev *hci_alloc_dev_priv(int sizeof_priv)
 	hdev->adv_instance_timeout = 0;
 	hdev->ext_directed_advertising = false;
 	hdev->eir_max_name_len = 48;
+	hdev->discon_on_poweroff_timeout = 0;	/* Default to no timeout */
 
 	hdev->advmon_allowlist_duration = 300;
 	hdev->advmon_no_filter_duration = 500;
