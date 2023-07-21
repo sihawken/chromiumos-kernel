@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fc4f86b_73dda585",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-07-21T06:01:00Z",
+      "side": 1,
+      "message": "A copy paste from 5.15 CL\n-------------------------\n\nFor the record:\n\nThis seems to be a dead code. It\u0027s not executed during CTS run, it\u0027s not executed when camera app is running. There isn\u0027t a single place in the kernel that assigns kernel_iova, only a single place that reads kernel_iova.\n\nThis would not result in \"random memory access\", because vaddr and len are set to 0 on each iteration in cam_virtual_cdm_submit_bl(), so even if we ever receive CAM_CDM_BL_CMD_TYPE_KERNEL_IOVA command (which we never do), cam_virtual_cdm_submit_bl() will take the !varrd branch, print \"Sanity check failure\" and error out.\n\nWe are going to look into removal of that dead code entirely (namely handling of CAM_CDM_BL_CMD_TYPE_KERNEL_IOVA commands). It does look quite suspicious.",
+      "revId": "1766d19be0e87bdcd20f3d582d989dcd335cd6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
