@@ -889,6 +889,14 @@ void init_spectral_chicken(struct cpuinfo_x86 *c)
 	 * the XSAVEC instruction (which works fine) is equivalent.
 	 */
 	clear_cpu_cap(c, X86_FEATURE_XSAVES);
+
+	/*
+	 * Apply mitigation for CVE-2023-20593 unconditionally to ensure
+	 * that machines without microcode update are not affected by the
+	 * problem.
+	 */
+	if (c->x86_model >= 0x30)	/* Zen 2 */
+		msr_set_bit(MSR_AMD64_DE_CFG, 9);
 }
 
 static void init_amd_zn(struct cpuinfo_x86 *c)
