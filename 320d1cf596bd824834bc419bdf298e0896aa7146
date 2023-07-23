@@ -16,6 +16,24 @@
       "message": "Em, this still show merge conflict on gerrit ui to me.",
       "revId": "320d1cf596bd824834bc419bdf298e0896aa7146",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e6aaa2a_0ea98a7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-07-23T07:37:23Z",
+      "side": 1,
+      "message": "Oh, you mean the merge conflict showed in the UI. It\u0027s an known existing issue for gerrit for kernel CLs stacked in a chain. eg. https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4676346 the series can actually be applied.",
+      "parentUuid": "bcb1035e_f1ba3ab8",
+      "revId": "320d1cf596bd824834bc419bdf298e0896aa7146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
