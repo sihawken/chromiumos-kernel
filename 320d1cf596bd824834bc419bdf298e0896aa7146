@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcb1035e_f1ba3ab8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1223189
+      },
+      "writtenOn": "2023-07-23T06:03:25Z",
+      "side": 1,
+      "message": "Em, this still show merge conflict on gerrit ui to me.",
+      "revId": "320d1cf596bd824834bc419bdf298e0896aa7146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
