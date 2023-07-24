@@ -16,6 +16,23 @@
       "message": "Conflicts:\ndrivers/gpu/drm/drm_fb_helper.c\n+ [7c880188c710 drm/client: Send hotplug event after registering a client]\nResolution:\nRevert 7c880188c710. There are many missing upstream patches which leads to failure to apply the incmoming patch cleanly.\n\n\ndrivers/md/dm-init.c:\n+ [be19cb671651 dm init: add dm-mod.waitfor to wait for asynchronously probed block devices]\nResolution:\nbe19cb671651 conflicts with 7b1c839ec109a but they are unrelated, keep both changes.\n\ndrivers/md/dm-verity-loadpin.c:\n[0a1dc6377afc dm: verity-loadpin: Add NULL pointer check for \u0027bdev\u0027 parameter] !\u003d [29bb99a76253 FROMGIT: dm: verity-loadpin: Add NULL pointer check for \u0027bdev\u0027 parameter])\nResolution:\nRevert 29bb99a76253 and apply the incoming patch 0a1dc6377afc.",
       "revId": "af5dc3d86ea4d7ef95731fca0ccb7da14640dcf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2648c7f4_063ff08e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-07-24T11:29:52Z",
+      "side": 1,
+      "message": "b/292487336 is created to track the reverted commit [drm/client: Send hotplug event after registering a client].",
+      "revId": "af5dc3d86ea4d7ef95731fca0ccb7da14640dcf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
