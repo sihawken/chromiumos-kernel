@@ -772,8 +772,10 @@ static void spi_hid_refresh_device_work(struct work_struct *work)
 	mutex_lock(&shid->power_lock);
 	if (shid->power_state == SPI_HID_POWER_MODE_OFF) {
 		dev_err(dev, "%s: Powered off, returning", __func__);
-		goto out;
+		mutex_unlock(&shid->power_lock);
+		return;
 	}
+	mutex_unlock(&shid->power_lock);
 
 	mutex_lock(&shid->output_lock);
 	ret = spi_hid_report_descriptor_request(shid);
@@ -799,7 +801,7 @@ static void spi_hid_refresh_device_work(struct work_struct *work)
 		} else {
 			complete(&shid->ready_done);
 		}
-		goto out;
+		return;
 	}
 
 	shid->report_descriptor_crc32 = new_crc32;
@@ -823,19 +825,12 @@ static void spi_hid_refresh_device_work(struct work_struct *work)
 		hid_destroy_device(hid);
 	}
 
-	if (create_hid) {
-		ret = spi_hid_create_device(shid);
-		if (ret) {
-			dev_err(dev, "%s: Failed to create hid device.", __func__);
-			goto out;
-		}
-	}
+	if (create_hid)
+		schedule_work(&shid->create_device_work);
 
 	mutex_lock(&shid->hid_lock);
 	shid->refresh_in_progress = false;
 	mutex_unlock(&shid->hid_lock);
-out:
-	mutex_unlock(&shid->power_lock);
 }
 
 static int spi_hid_get_request(struct spi_hid *shid, u8 content_id)
