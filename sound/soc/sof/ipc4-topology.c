@@ -1297,8 +1297,10 @@ static int snd_sof_get_nhlt_endpoint_data(struct snd_sof_dev *sdev, struct snd_s
 	struct sof_ipc4_fw_data *ipc4_data = sdev->private;
 	struct nhlt_specific_cfg *cfg;
 	int sample_rate, channel_count;
-	int bit_depth, ret;
+	int bit_depth, ret, i, j;
 	u32 nhlt_type;
+	u8 nhlt_devices[] = {NHLT_DEVICE_I2S, NHLT_DEVICE_BT};
+	u8 nhlt_dirs[2];
 
 	/* convert to NHLT type */
 	switch (linktype) {
@@ -1322,10 +1324,28 @@ static int snd_sof_get_nhlt_endpoint_data(struct snd_sof_dev *sdev, struct snd_s
 	dev_dbg(sdev->dev, "dai index %d nhlt type %d direction %d\n",
 		dai_index, nhlt_type, dir);
 
+	if (dir == SNDRV_PCM_STREAM_PLAYBACK) {
+		nhlt_dirs[0] = NHLT_DIRECTION_RENDER;
+		nhlt_dirs[1] = NHLT_DIRECTION_RENDER_WITH_LOOPBACK;
+	} else {
+		nhlt_dirs[0] = NHLT_DIRECTION_CAPTURE;
+		nhlt_dirs[1] = NHLT_DIRECTION_FEEDBACK_FOR_RENDER;
+	}
+
 	/* find NHLT blob with matching params */
-	cfg = intel_nhlt_get_endpoint_blob(sdev->dev, ipc4_data->nhlt, dai_index, nhlt_type,
-					   bit_depth, bit_depth, channel_count, sample_rate,
-					   dir, 0);
+	for (i = 0; i < ARRAY_SIZE(nhlt_dirs); i++) {
+		for (j = 0; j < ARRAY_SIZE(nhlt_devices); j++) {
+			cfg = intel_nhlt_get_endpoint_blob(sdev->dev, ipc4_data->nhlt,
+							   dai_index, nhlt_type,
+							   bit_depth, bit_depth,
+							   channel_count, sample_rate,
+							   nhlt_dirs[i],
+							   nhlt_devices[j]);
+			if (cfg || (linktype == SOF_DAI_INTEL_DMIC))
+				goto cfg_found;
+		}
+	}
+cfg_found:
 
 	if (!cfg) {
 		dev_err(sdev->dev,
