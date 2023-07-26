@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c46c0fe7_8c23d7b0",
+        "filename": "net/vmw_vsock/virtio_transport_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-07-26T02:14:07Z",
+      "side": 1,
+      "message": "I think you need kvfree() here.",
+      "revId": "63348bc0869e813a5cc23013db17d60911b1270f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
