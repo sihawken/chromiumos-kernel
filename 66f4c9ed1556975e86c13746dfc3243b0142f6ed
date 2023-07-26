@@ -16,6 +16,24 @@
       "message": "x86 has `CONFIG_TYPEC\u003dm`. Why are we diverging?",
       "revId": "66f4c9ed1556975e86c13746dfc3243b0142f6ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efc8fadb_e8e8b593",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-07-26T16:37:43Z",
+      "side": 1,
+      "message": "Because of https://crrev.com/c/4717925 ? ...or should we not really worry until we actually get that patch?",
+      "parentUuid": "bbcb3d56_d259d050",
+      "revId": "66f4c9ed1556975e86c13746dfc3243b0142f6ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
