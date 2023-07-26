@@ -22,6 +22,30 @@
       },
       "revId": "f8d80096ad10f0f266e42ecdebe893698bd72b69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0472b3bc_1f4ecd99",
+        "filename": "net/vmw_vsock/virtio_transport_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2023-07-26T20:19:03Z",
+      "side": 1,
+      "message": "hmm I thought this is code running on the host side but I could be wrong.",
+      "parentUuid": "0b4287c0_b7532a69",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "f8d80096ad10f0f266e42ecdebe893698bd72b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
