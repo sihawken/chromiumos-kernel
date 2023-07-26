@@ -46,6 +46,30 @@
       },
       "revId": "f8d80096ad10f0f266e42ecdebe893698bd72b69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac0d8e3_f1a673e6",
+        "filename": "net/vmw_vsock/virtio_transport_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2023-07-26T20:47:57Z",
+      "side": 1,
+      "message": "Oh, right, this is for a host bug. In the host case, it goes through vhost_transport_send_pkt, which should be safe. But this is common code between the guest and host vsock drivers, so if we uprev crostini or another guest to this kernel, then things in that guest will break.",
+      "parentUuid": "0472b3bc_1f4ecd99",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "f8d80096ad10f0f266e42ecdebe893698bd72b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
