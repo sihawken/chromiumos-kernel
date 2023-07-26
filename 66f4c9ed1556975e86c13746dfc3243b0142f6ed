@@ -88,6 +88,24 @@
       "parentUuid": "c4311314_f6cf80d8",
       "revId": "66f4c9ed1556975e86c13746dfc3243b0142f6ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cbcdae2_4e0af10a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-07-26T17:45:31Z",
+      "side": 1,
+      "message": "\u003e I\u0027m concerned that some symbol, like some EC typec symbol, is relying on `CONFIG_TYPEC\u003dm` and by changing this to be \u003dy we\u0027re changing that EC symbol to be \u003dy as well.\n\nAh, I see. Yeah, that was happening but mostly because the old `CONFIG_TYPEC\u003dm` was forcing `CONFIG_CROS_EC_TYPEC` to also be `\u003dm`. Now that `CONFIG_TYPEC\u003dy` we have to be explicit about `CONFIG_CROS_EC_TYPEC`. I\u0027ll update the CL.\n\nGood catch.\n\nI\u0027ve confirmed that no other symbols are similarly affected by diffing the generated config before and after.",
+      "parentUuid": "c9d3ebdc_69fb6e1e",
+      "revId": "66f4c9ed1556975e86c13746dfc3243b0142f6ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
