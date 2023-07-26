@@ -12,7 +12,7 @@
 
 struct bio *blk_next_bio(struct bio *bio, unsigned int nr_pages, gfp_t gfp)
 {
-	struct bio *new = bio_alloc(gfp, nr_pages);
+	struct bio *new = bio_alloc(gfp | __GFP_DIRECT_RECLAIM, nr_pages);
 
 	if (bio) {
 		bio_chain(bio, new);
