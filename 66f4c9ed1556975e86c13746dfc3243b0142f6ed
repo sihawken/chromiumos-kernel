@@ -34,6 +34,24 @@
       "parentUuid": "bbcb3d56_d259d050",
       "revId": "66f4c9ed1556975e86c13746dfc3243b0142f6ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c61d66c7_41290882",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-07-26T16:43:57Z",
+      "side": 1,
+      "message": "Perhaps the typec subsystem should be builtin but whatever is depending on it should be kept modular?",
+      "parentUuid": "efc8fadb_e8e8b593",
+      "revId": "66f4c9ed1556975e86c13746dfc3243b0142f6ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
