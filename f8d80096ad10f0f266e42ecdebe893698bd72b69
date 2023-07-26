@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b4287c0_b7532a69",
+        "filename": "net/vmw_vsock/virtio_transport_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2023-07-26T19:07:31Z",
+      "side": 1,
+      "message": "If I\u0027m reading the code correctly, pkt-\u003ebuf is the buffer that gets put into the virtqueue and sent to the host. In that case, converting kmalloc to kvmalloc isn\u0027t a no-op, because kvmalloc may be backed by disjoint physical pages. I think is necessary to modify virtio_transport_send_pkt_work to handle kvmalloc, like virtio_wl does here:\n\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/1238c4742f0edd19723ae9950a12fbcf7157fe59/drivers/virtio/virtio_wl.c#944",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "f8d80096ad10f0f266e42ecdebe893698bd72b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
