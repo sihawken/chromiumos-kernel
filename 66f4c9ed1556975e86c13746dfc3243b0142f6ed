@@ -52,6 +52,24 @@
       "parentUuid": "efc8fadb_e8e8b593",
       "revId": "66f4c9ed1556975e86c13746dfc3243b0142f6ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4311314_f6cf80d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-07-26T17:02:03Z",
+      "side": 1,
+      "message": "\u003e Perhaps the typec subsystem should be builtin but whatever is depending on it should be kept modular?\n\nI\u0027m confused. The problem is that on Qualcomm the display framework has problems with being modular so we\u0027ve always had all display stuff (including the PHY) set as \"\u003dy\". Now the display subsystem depends on Type C. If the display subsystem needs to be builtin but needs to call into Type C code then the Type C code needs to be builtin.\n\nI guess the options are:\n* Abandon this patch and worry about it during an uprev.\n* Switch everyone to \u003dy for Type-C because of the Qualcomm issue.\n* Fix the display subsystem to work as modular.\n* Take this patch.\n\nIdeally we\u0027d fix the display subsystem to work as modules anyway. Then we\u0027d always be correct. That\u0027s potentially a bunch of work, though? If we did that, I guess we\u0027d also want to see if there is difference in how fast the display comes up at bootup (who knows, maybe it would be faster?)",
+      "parentUuid": "c61d66c7_41290882",
+      "revId": "66f4c9ed1556975e86c13746dfc3243b0142f6ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
