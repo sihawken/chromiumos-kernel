@@ -70,6 +70,24 @@
       "parentUuid": "c61d66c7_41290882",
       "revId": "66f4c9ed1556975e86c13746dfc3243b0142f6ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9d3ebdc_69fb6e1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-07-26T17:09:40Z",
+      "side": 1,
+      "message": "I\u0027m concerned that some symbol, like some EC typec symbol, is relying on `CONFIG_TYPEC\u003dm` and by changing this to be \u003dy we\u0027re changing that EC symbol to be \u003dy as well.",
+      "parentUuid": "c4311314_f6cf80d8",
+      "revId": "66f4c9ed1556975e86c13746dfc3243b0142f6ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
