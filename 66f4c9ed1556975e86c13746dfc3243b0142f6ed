@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbcb3d56_d259d050",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-07-26T16:33:39Z",
+      "side": 1,
+      "message": "x86 has `CONFIG_TYPEC\u003dm`. Why are we diverging?",
+      "revId": "66f4c9ed1556975e86c13746dfc3243b0142f6ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
