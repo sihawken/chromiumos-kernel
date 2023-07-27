@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a8f25db_f31e21d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2023-07-27T15:54:41Z",
+      "side": 1,
+      "message": "The CQ+1 failed due to a tast failure, which seems unrelated. `tast.borealis.CrashReporter` failed, but has known failures due to b/290101748 and b/285247175.",
+      "revId": "5242cd73d23d7bcf7145307f1fc9140fbd69c6c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
