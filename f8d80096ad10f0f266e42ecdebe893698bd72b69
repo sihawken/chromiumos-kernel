@@ -70,6 +70,30 @@
       },
       "revId": "f8d80096ad10f0f266e42ecdebe893698bd72b69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4ee233b_2c4cc2d6",
+        "filename": "net/vmw_vsock/virtio_transport_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-07-27T17:03:41Z",
+      "side": 1,
+      "message": "Indeed. Looks like not too invasive change, even though it will end up being a trowaway work (IIUIC) after upstream commit 71dc9ec9ac7d3eee785cdc986c3daeb821381e20.",
+      "parentUuid": "dac0d8e3_f1a673e6",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "f8d80096ad10f0f266e42ecdebe893698bd72b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
