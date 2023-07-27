@@ -1161,9 +1161,11 @@ static int pci_dev_wait(struct pci_dev *dev, char *reset_type, int timeout)
  */
 int pci_power_up(struct pci_dev *dev)
 {
+	int retries;
 	bool need_restore;
 	pci_power_t state;
 	u16 pmcsr;
+	int ret;
 
 	platform_pci_set_power_state(dev, PCI_D0);
 
@@ -1180,13 +1182,21 @@ int pci_power_up(struct pci_dev *dev)
 		return -EIO;
 	}
 
-	pci_read_config_word(dev, dev->pm_cap + PCI_PM_CTRL, &pmcsr);
-	if (PCI_POSSIBLE_ERROR(pmcsr)) {
-		pci_err(dev, "Unable to change power state from %s to D0, device inaccessible\n",
-			pci_power_name(dev->current_state));
-		dev->current_state = PCI_D3cold;
-		return -EIO;
+	for(retries = 0; retries < 1000; retries++) {
+		ret = pci_read_config_word(dev, dev->pm_cap + PCI_PM_CTRL, &pmcsr);
+		printk("MATT pci_read_config_word returned %d, value=0x%02x\n", ret, pmcsr);
+		if (PCI_POSSIBLE_ERROR(pmcsr)) {
+			pci_err(dev, "MATT Unable to change power state from %s to D0, device inaccessible (retry = %d)\n",
+				pci_power_name(dev->current_state), retries);
+			dev->current_state = PCI_D3cold;
+			msleep(1);
+		} else {
+			dev->current_state = PCI_D0;
+			break;
+		}
 	}
+	if(retries == 1000) 
+		return -EIO;
 
 	state = pmcsr & PCI_PM_CTRL_STATE_MASK;
 
