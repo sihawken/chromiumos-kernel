@@ -127,8 +127,11 @@ struct panel_desc {
 
 	/** @bus_flags: See DRM_BUS_FLAG_... defines. */
 	u32 bus_flags;
+<<<<<<< HEAD   (43dafa UPSTREAM: drm/amdgpu: Fix potential fence use-after-free v2)
 
 	/** @connector_type: LVDS, eDP, DSI, DPI, etc. */
+=======
+>>>>>>> BRANCH (887433 Linux 5.4.251)
 	int connector_type;
 };
 
@@ -556,6 +559,7 @@ static int panel_simple_probe(struct device *dev, const struct panel_desc *desc)
 	if (!of_get_display_timing(dev->of_node, "panel-timing", &dt))
 		panel_simple_parse_panel_timing_node(dev, panel, &dt);
 
+<<<<<<< HEAD   (43dafa UPSTREAM: drm/amdgpu: Fix potential fence use-after-free v2)
 	if (desc->connector_type == DRM_MODE_CONNECTOR_eDP) {
 		dev_warn(dev, "eDP panels moved to panel-edp\n");
 		err = -EINVAL;
@@ -580,6 +584,10 @@ static int panel_simple_probe(struct device *dev, const struct panel_desc *desc)
 	err = drm_panel_of_backlight(&panel->base);
 	if (err)
 		goto disable_pm_runtime;
+=======
+	drm_panel_init(&panel->base, dev, &panel_simple_funcs,
+		       desc->connector_type);
+>>>>>>> BRANCH (887433 Linux 5.4.251)
 
 	err = drm_panel_add(&panel->base);
 	if (err < 0)
@@ -639,8 +647,8 @@ static const struct panel_desc ampire_am_480272h3tmqw_t01h = {
 	.num_modes = 1,
 	.bpc = 8,
 	.size = {
-		.width = 105,
-		.height = 67,
+		.width = 99,
+		.height = 58,
 	},
 	.bus_format = MEDIA_BUS_FMT_RGB888_1X24,
 };
@@ -1544,6 +1552,7 @@ static const struct panel_desc innolux_at043tn24 = {
 		.height = 54,
 	},
 	.bus_format = MEDIA_BUS_FMT_RGB888_1X24,
+	.connector_type = DRM_MODE_CONNECTOR_DPI,
 	.bus_flags = DRM_BUS_FLAG_DE_HIGH | DRM_BUS_FLAG_PIXDATA_DRIVE_POSEDGE,
 };
 

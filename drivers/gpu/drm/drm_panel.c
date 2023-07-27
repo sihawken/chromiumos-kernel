@@ -61,7 +61,10 @@ void drm_panel_init(struct drm_panel *panel, struct device *dev,
 	panel->dev = dev;
 	panel->funcs = funcs;
 	panel->connector_type = connector_type;
+<<<<<<< HEAD   (43dafa UPSTREAM: drm/amdgpu: Fix potential fence use-after-free v2)
 	BLOCKING_INIT_NOTIFIER_HEAD(&panel->nh);
+=======
+>>>>>>> BRANCH (887433 Linux 5.4.251)
 }
 EXPORT_SYMBOL(drm_panel_init);
 
