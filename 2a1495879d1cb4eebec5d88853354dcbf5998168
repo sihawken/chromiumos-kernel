@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "585e75f6_b8ad4b22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550788
+      },
+      "writtenOn": "2023-07-27T17:02:58Z",
+      "side": 1,
+      "message": "CQ is failing due to b/b/293331316. Sheriff gave permission to chump.",
+      "revId": "2a1495879d1cb4eebec5d88853354dcbf5998168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
