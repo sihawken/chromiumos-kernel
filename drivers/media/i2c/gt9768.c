@@ -119,10 +119,12 @@ static const char * const gt9768_supply_names[] = {
 
 /* gt9768 device structure */
 struct gt9768 {
+	struct v4l2_subdev sd;
+
 	struct regulator_bulk_data supplies[ARRAY_SIZE(gt9768_supply_names)];
+
 	struct v4l2_ctrl_handler ctrls;
 	struct v4l2_ctrl *focus;
-	struct v4l2_subdev sd;
 
 	u32 aac_mode;
 	u32 aac_timing;
@@ -404,10 +406,12 @@ static int gt9768_set_ctrl(struct v4l2_ctrl *ctrl)
 {
 	struct gt9768 *gt9768 = container_of(ctrl->handler,
 					     struct gt9768, ctrls);
+//	struct i2c_client *client = v4l2_get_subdevdata(&gt9768->sd);
 
-	if (ctrl->id == V4L2_CID_FOCUS_ABSOLUTE)
+	if (ctrl->id == V4L2_CID_FOCUS_ABSOLUTE) {
+//		dev_info(&client->dev, "V4L2_CID_FOCUS_ABSOLUTE:%d\n", ctrl->val);
 		return gt9768_set_dac(gt9768, ctrl->val);
-
+	}
 	return 0;
 }
 
