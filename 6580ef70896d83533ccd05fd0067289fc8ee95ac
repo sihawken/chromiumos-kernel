@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "906f094b_649e65a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-07-27T09:35:35Z",
+      "side": 1,
+      "message": "Conflicts:\ndrivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c\nResolution: \n[374735cbe2f1 drm/amd/display: use max_dsc_bpp in amdgpu_dm] is already in CrOS branch, apply the following commits sequentially on top of it:\n[c085ffaf67db drm/amd/display: fix some coding style issues]\n[00f68f5c1be1 drm/dp_mst: Clear MSG_RDY flag before sending new message]\n[c14702daf1f5 drm/amd/display: force connector state when bpc changes during compliance]\n[b31143b0fbbd drm/amd/display: Clean up errors \u0026 warnings in amdgpu_dm.c]\n[78ea2ed76ce9 drm/amd/display: fix linux dp link lost handled only one time]\n[2f2ba3c16230 drm/amd/display: Add polling method to handle MST reply packet]\n[1d4607f2a50c Revert \"drm/amd/display: edp do not add non-edid timings\"]\n\nnet/bluetooth/hci_core.c\nResolution:\nThe incoming patch 0d4d6b083da9 conflicts with d01ad92a9b710 in CrOS, choose CrOS version to keep the change of d01ad92a9b710.\n\nnet/bluetooth/mgmt.c\nResolution:\nThe incoming patch 13ad45ad14df is based on [529d4492aed7 Bluetooth: MGMT: Fix Get Device Flags] which has been reverted by 012094c8388bb in CrOS for some reason.\nRevert the incoming patch 13ad45ad14df from the stable release, and create a bug to track.",
+      "revId": "6580ef70896d83533ccd05fd0067289fc8ee95ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
