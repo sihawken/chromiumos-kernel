@@ -16,6 +16,24 @@
       "message": "you probably want a `set -e`\n\nor even `set -ve`",
       "revId": "1f350c33fba303a014ebee1aad12f8466eaeb20a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e4a3aca_2a942032",
+        "filename": ".cop/build.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-07-28T14:56:31Z",
+      "side": 1,
+      "message": "Yeah, that definitely makes it spit something out. I was wondering why it wasn\u0027t spitting anything out before.\n\nOnce I get things working then I\u0027ll have to decide between `set -e` and `set -ve`.",
+      "parentUuid": "5548d679_eb54500b",
+      "revId": "1f350c33fba303a014ebee1aad12f8466eaeb20a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
