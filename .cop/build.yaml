@@ -1,0 +1,40 @@
+steps:
+- name: 'gcr.io/${PROJECT_ID}/kernel-aarch64'
+  entrypoint: 'bash'
+  id: 'compare_config'
+  args:
+  - '-c'
+  - |
+        # Generate the config as of the new CL and then as of the previous CL.
+        # If there are differences then report them.
+        #
+        # The idea here is to catch more subtle config changes and make sure
+        # that the user is aware of them. If a patch changes a default config,
+        # for instance, we should be aware of that and make sure that the
+        # new config is what we want.
+        #
+        # NOTE: these commands might generate a confitg that is slightly
+        # different than ChromeOS runs since we run it outside the chroot (note
+        # the --force argument) and thus have a slightly different compiler.
+        # For the purposes of diffing it should be very close, though.
+
+        ./chromeos/scripts/kernelconfig --force genconfig # 2>/dev/null
+        find CONFIGS -name '*.config.def' -exec rm {} +
+        mv CONFIGS CONFIGS-new
+
+        git checkout -q HEAD~
+        ./chromeos/scripts/kernelconfig --force genconfig # 2>/dev/null
+        find CONFIGS -name '*.config.def' -exec rm {} +
+        mv CONFIGS CONFIGS-old
+
+        result=$(diff -r CONFIGS-old CONFIGS-new)
+        if [[ -n "${result}" ]]; then
+          echo "Your CL appears to change config kernel config. This is often"
+          echo "normal and on purpose, but please confirm nothing unexpected"
+          echo "changed. Diff:"
+          echo "${result}"
+          exit 1
+        fi
+
+substitutions:
+  _FETCH_DEPTH: "2"
