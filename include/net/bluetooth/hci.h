@@ -1152,6 +1152,12 @@ struct hci_cp_host_buffer_size {
 	__le16   sco_max_pkt;
 } __packed;
 
+#define HCI_OP_WRITE_SUPERVISION_TIMEOUT	0x0c37
+struct hci_cp_write_supervision_timeout {
+	__u16	handle;
+	__u16	timeout;
+} __packed;
+
 #define HCI_OP_READ_NUM_SUPPORTED_IAC	0x0c38
 struct hci_rp_read_num_supported_iac {
 	__u8	status;

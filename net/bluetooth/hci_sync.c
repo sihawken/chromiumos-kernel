@@ -4596,6 +4596,70 @@ static int hci_disconnect_phy_link_sync(struct hci_dev *hdev, u16 handle,
 				     sizeof(cp), &cp, HCI_CMD_TIMEOUT);
 }
 
+static int hci_le_update_min_supervision_timeout_sync(struct hci_dev *hdev, struct hci_conn *conn)
+{
+	struct hci_cp_le_conn_update cp;
+	struct hci_conn_params *params;
+	/* FIXME: Default subrate factor. This might be wrong if we have changed it. */
+	const unsigned long subrate_factor = 1;
+	unsigned long max_interval_ms;
+	unsigned long sv_timeout_ms;
+	unsigned long sv_timeout;
+
+	hci_dev_lock(hdev);
+	params = hci_conn_params_lookup(hdev, &conn->dst, conn->dst_type);
+	hci_dev_unlock(hdev);
+
+	/* MaxInterval = MaxIntervalParameter * 1.25 ms. */
+	max_interval_ms = DIV_ROUND_UP(params->conn_max_interval * 5, 4);
+	/* See core spec 5.3 Vol 4, Part E 7.8.18.
+	 * The supervision timeout should be larger than
+	 * (1 + MaxLatency) × SubrateFactor × ConnectionIntervalMax × 2
+	 */
+	sv_timeout_ms = (params->conn_latency + 1) * subrate_factor * max_interval_ms * 2;
+	/* SupervisionTimeout = SupervisionTimeoutParameter * 10 ms.
+	 * Plus 1 to make sure it is larger than the above formula.
+	 */
+	sv_timeout = DIV_ROUND_UP(sv_timeout_ms, 10) + 1;
+
+	memset(&cp, 0, sizeof(cp));
+	cp.handle		= cpu_to_le16(conn->handle);
+	cp.conn_interval_min	= cpu_to_le16(params->conn_min_interval);
+	cp.conn_interval_max	= cpu_to_le16(params->conn_max_interval);
+	cp.conn_latency		= cpu_to_le16(params->conn_latency);
+	cp.supervision_timeout	= cpu_to_le16(sv_timeout);
+	cp.min_ce_len		= cpu_to_le16(0x0000);
+	cp.max_ce_len		= cpu_to_le16(0x0000);
+
+	return __hci_cmd_sync_status_sk(hdev, HCI_OP_LE_CONN_UPDATE, sizeof(cp), &cp,
+					HCI_EV_LE_CONN_UPDATE_COMPLETE,
+					HCI_CMD_TIMEOUT, NULL);
+}
+
+static int hci_bredr_update_min_supervision_timeout_sync(struct hci_dev *hdev,
+							 struct hci_conn *conn)
+{
+	struct hci_cp_write_supervision_timeout cp;
+
+	memset(&cp, 0, sizeof(cp));
+	cp.handle = cpu_to_le16(conn->handle);
+	/* See Core spec 5.3 Vol 4, Part E 7.3.42. Mandatory Range for Controller is
+	 * 0x190 - 0xFFFF. As a reference, we set the supervision timeout to 250 ms.
+	 */
+	cp.timeout = cpu_to_le16(0x190);
+
+	return __hci_cmd_sync_status(hdev, HCI_OP_WRITE_SUPERVISION_TIMEOUT, sizeof(cp), &cp,
+				     HCI_CMD_TIMEOUT);
+}
+
+static int hci_update_min_supervision_timeout_sync(struct hci_dev *hdev, struct hci_conn *conn)
+{
+	if (conn->type == LE_LINK)
+		return hci_le_update_min_supervision_timeout_sync(hdev, conn);
+
+	return hci_bredr_update_min_supervision_timeout_sync(hdev, conn);
+}
+
 static int hci_disconnect_sync(struct hci_dev *hdev, struct hci_conn *conn,
 			       u8 reason)
 {
@@ -4618,6 +4682,13 @@ static int hci_disconnect_sync(struct hci_dev *hdev, struct hci_conn *conn,
 						sizeof(cp), &cp,
 						HCI_EV_DISCONN_COMPLETE,
 						HCI_CMD_TIMEOUT, NULL);
+
+	/* When we are suspending or powering off, we disconnect this link as a best effort, so we
+	 * can't make sure the remote will disconnect the link successfully. As a result, the
+	 * remote could hold the connection until reaching the supervision timeout.
+	 * Try to set as supervision timeout as short as possible to mitigate this issue.
+	 */
+	hci_update_min_supervision_timeout_sync(hdev, conn);
 
 	return __hci_cmd_sync_status(hdev, HCI_OP_DISCONNECT, sizeof(cp), &cp,
 				     HCI_CMD_TIMEOUT);
