@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9e3a193_edb33941",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-07-28T22:43:01Z",
+      "side": 1,
+      "message": "I totally don\u0027t know this code, but just want to check that this is OK to take without all the other patches in this series? The spinlock won\u0027t be inefficient or anything without the prior ones?",
+      "revId": "095f6b7356cd1dc15d262ae78d1e0f91bf22aa60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
