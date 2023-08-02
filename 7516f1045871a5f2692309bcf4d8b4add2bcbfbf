@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b3ce1d_de711060",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-08-02T15:45:55Z",
+      "side": 1,
+      "message": "Sean-bot can be a bit simplistic. In this case git did genuinely report a conflict so I\u0027d rather have the \"BACKPORT\" tag.",
+      "revId": "7516f1045871a5f2692309bcf4d8b4add2bcbfbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
