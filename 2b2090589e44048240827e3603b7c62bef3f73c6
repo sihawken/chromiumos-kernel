@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c32a1e10_77325a57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-08-02T23:10:37Z",
+      "side": 1,
+      "message": "PTAL\n\nhttps://buganizer.corp.google.com/issues/260053722#comment24\n\u003e Approved for M116.",
+      "revId": "2b2090589e44048240827e3603b7c62bef3f73c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
