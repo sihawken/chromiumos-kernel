@@ -19,7 +19,18 @@ static struct i2c_device_id cs42l51_i2c_id[] = {
 };
 MODULE_DEVICE_TABLE(i2c, cs42l51_i2c_id);
 
+<<<<<<< HEAD   (c0650b BACKPORT: wifi: cfg80211: Drop entries with invalid BSSIDs i)
 static int cs42l51_i2c_probe(struct i2c_client *i2c)
+=======
+const struct of_device_id cs42l51_of_match[] = {
+	{ .compatible = "cirrus,cs42l51", },
+	{ }
+};
+MODULE_DEVICE_TABLE(of, cs42l51_of_match);
+
+static int cs42l51_i2c_probe(struct i2c_client *i2c,
+			     const struct i2c_device_id *id)
+>>>>>>> BRANCH (b261bd Linux 5.15.124-rc2)
 {
 	struct regmap_config config;
 
