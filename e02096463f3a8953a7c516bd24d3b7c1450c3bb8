@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1adced3d_fc192341",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-08-02T15:35:15Z",
+      "side": 1,
+      "message": "Don\u0027t need to land this FROMLIST. We can take it FROMGIT later.",
+      "revId": "e02096463f3a8953a7c516bd24d3b7c1450c3bb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
