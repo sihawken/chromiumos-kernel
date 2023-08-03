@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9237d2a_fead2cfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263546
+      },
+      "writtenOn": "2023-08-03T18:08:28Z",
+      "side": 1,
+      "message": "updated CL to fix the build error",
+      "revId": "1f6538de2a249ba6d92cf3e5c4ee8f08068b7400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
