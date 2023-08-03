@@ -94,6 +94,30 @@
       },
       "revId": "f8d80096ad10f0f266e42ecdebe893698bd72b69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9c76b8d_6124338b",
+        "filename": "net/vmw_vsock/virtio_transport_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1556172
+      },
+      "writtenOn": "2023-08-03T08:00:16Z",
+      "side": 1,
+      "message": "I added similar codes on guest driver\u0027s function. Something like this?\n(BTW, how can I format kernel code? I used clang-format but looked like it emit some unnecessary changes.)",
+      "parentUuid": "f4ee233b_2c4cc2d6",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "f8d80096ad10f0f266e42ecdebe893698bd72b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
