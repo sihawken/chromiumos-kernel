@@ -430,6 +430,18 @@ static int chromiumos_security_uring_allowed(void)
 
 	return 0;
 }
+
+static int chromiumos_security_uring_override_creds(const struct cred *new)
+{
+	pr_notice_ratelimited("io_uring override_creds blocked\n");
+	return -EPERM;
+}
+
+static int chromiumos_security_uring_sqpoll(void)
+{
+	pr_notice_ratelimited("io_uring sqpoll blocked\n");
+	return -EPERM;
+}
 #endif /* CONFIG_IO_URING */
 
 static struct security_hook_list chromiumos_security_hooks[] = {
@@ -444,6 +456,9 @@ static struct security_hook_list chromiumos_security_hooks[] = {
 	LSM_HOOK_INIT(inode_mknod, chromiumos_security_inode_mknod),
 #ifdef CONFIG_IO_URING
 	LSM_HOOK_INIT(uring_allowed, chromiumos_security_uring_allowed),
+	LSM_HOOK_INIT(uring_override_creds, chromiumos_security_uring_override_creds),
+	LSM_HOOK_INIT(uring_sqpoll, chromiumos_security_uring_sqpoll),
+	/* TODO: with kernels newer than 5.15, add uring_cmd hook */
 #endif
 };
 
