@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7410de23_46786c9b",
+        "filename": "net/vmw_vsock/virtio_transport.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-08-03T17:26:04Z",
+      "side": 1,
+      "message": "find_vm_area() is not free, it takes a spinlock and traverses an RB-tree. You should check if this is vlalloced memory with is_vmalloc_addr() (which is nearly free) and then handle accordingly.",
+      "revId": "53eef77eee2d2c523f24e06dc1bbccc208540776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d71249b4_a062fe23",
+        "filename": "net/vmw_vsock/virtio_transport.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-08-03T17:26:04Z",
+      "side": 1,
+      "message": "I would try to combine re-injecting the packet on error. Something like:\n\n      ret \u003d sg_alloc_table_from_pages(...);\n      if (ret)\n        goto out_reinject;\n    ...\n    ret \u003d virtqueue_add_sgs(...);\n    if (is_vmalloc_addr(...))\n      sg_free_table(\u0026sgt);\n    if (ret)\n      goto out_reinject;\n    ...\n  }\n  out_reinject:\n    if (ret \u003c 0) {\n      spin_lock_bh(...);\n      ...\n    }\n\n   out:\n    ...\n    \n   \nI wonder if there is also an old error - if we have several packets and we fail to add one, we will not kick the virtqueue...",
+      "revId": "53eef77eee2d2c523f24e06dc1bbccc208540776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
