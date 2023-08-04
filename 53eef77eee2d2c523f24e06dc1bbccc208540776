@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b25e8f73_77973fe4",
+        "filename": "net/vmw_vsock/virtio_transport.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1556172
+      },
+      "writtenOn": "2023-08-04T05:50:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7410de23_46786c9b",
+      "revId": "53eef77eee2d2c523f24e06dc1bbccc208540776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d71249b4_a062fe23",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-03T17:26:04Z",
       "side": 1,
       "message": "I would try to combine re-injecting the packet on error. Something like:\n\n      ret \u003d sg_alloc_table_from_pages(...);\n      if (ret)\n        goto out_reinject;\n    ...\n    ret \u003d virtqueue_add_sgs(...);\n    if (is_vmalloc_addr(...))\n      sg_free_table(\u0026sgt);\n    if (ret)\n      goto out_reinject;\n    ...\n  }\n  out_reinject:\n    if (ret \u003c 0) {\n      spin_lock_bh(...);\n      ...\n    }\n\n   out:\n    ...\n    \n   \nI wonder if there is also an old error - if we have several packets and we fail to add one, we will not kick the virtqueue...",
+      "revId": "53eef77eee2d2c523f24e06dc1bbccc208540776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a26b44_f94f602c",
+        "filename": "net/vmw_vsock/virtio_transport.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1556172
+      },
+      "writtenOn": "2023-08-04T05:50:57Z",
+      "side": 1,
+      "message": "I think current code kicks the virtqueue even if we failed to add one of the packets to the queue because we just break when we fails in the for loop.\n\nBut if we use `goto`, we need to have the `out_reinject` before `virtqueue_kick()` to kick the virtqueue when `added \u003d\u003d true`. It\u0027s a little complicated?",
+      "parentUuid": "d71249b4_a062fe23",
       "revId": "53eef77eee2d2c523f24e06dc1bbccc208540776",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
