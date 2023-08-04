@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22a801c7_56295f7a",
+        "filename": "net/vmw_vsock/virtio_transport.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-08-04T18:02:07Z",
+      "side": 1,
+      "message": "Please clean up unrelated formatting changes.",
+      "revId": "f849cd6a8ca9c3ef89e248f49e7335e37c459faf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

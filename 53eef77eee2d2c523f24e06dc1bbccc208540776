@@ -69,6 +69,24 @@
       "parentUuid": "d71249b4_a062fe23",
       "revId": "53eef77eee2d2c523f24e06dc1bbccc208540776",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac0d21bc_ebbd966f",
+        "filename": "net/vmw_vsock/virtio_transport.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-08-04T18:02:07Z",
+      "side": 1,
+      "message": "Yes, you are right regarding kicking the virtqueue. Whether the flow is more complex or not - I think it is a matter of taste, I will not insist.",
+      "parentUuid": "b1a26b44_f94f602c",
+      "revId": "53eef77eee2d2c523f24e06dc1bbccc208540776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
