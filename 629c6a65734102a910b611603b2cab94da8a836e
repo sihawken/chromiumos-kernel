@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "775853ef_27644c30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2023-08-04T20:27:55Z",
+      "side": 1,
+      "message": "`BPF_UNPRIV_DEFAULT_OFF` defaults to y since kernel commit 8a03e56b253e9691c90bc52ca199323d71b96204 (bpf: Disallow unprivileged bpf by default) in v5.16+, so I think we can drop this one. (`chromeos/scripts/kernelconfig olddefconfig` deletes it since it is inherited from the default.)",
+      "revId": "629c6a65734102a910b611603b2cab94da8a836e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
