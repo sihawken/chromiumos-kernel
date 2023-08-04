@@ -33,6 +33,24 @@
       "message": "net/sched/cls_u32.c:776:11: \u001berror: \u001bunused variable \u0027ifindex\u0027",
       "revId": "1f6538de2a249ba6d92cf3e5c4ee8f08068b7400",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e79a60df_ec9c01da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263546
+      },
+      "writtenOn": "2023-08-04T15:36:59Z",
+      "side": 1,
+      "message": "Done, thanks",
+      "parentUuid": "12ce9066_65748ac7",
+      "revId": "1f6538de2a249ba6d92cf3e5c4ee8f08068b7400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
