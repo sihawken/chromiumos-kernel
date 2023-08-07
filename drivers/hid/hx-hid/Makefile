@@ -8,18 +8,22 @@ endif
 
 ifneq ($(KERNELRELEASE),)
 # kbuild part of makefile
+obj-$(CONFIG_HX_HID) += hx_spi_hid.o
+hx_spi_hid-objs := \
+			hx_plat.o \
+			hx_ic_core.o \
+			hx_core.o \
+			hx_hid.o \
+			hx_inspect.o
+
 ifneq ($(CONFIG_HX_HID_IC_83102J),)
-	hx_spi_hid_hx83102j-objs := hx_ic_83102j.o
-ifneq ($(CONFIG_HX_HID_INSPECT),)
-		hx_spi_hid_hx83102j-objs += hx_inspect.o
+	hx_spi_hid-objs += hx_ic_83102j.o
 endif
+
 ifneq ($(CONFIG_OF),)
-
+	hx_spi_hid-objs += hx_of.o
 else ifneq ($(CONFIG_ACPI),)
-	hx_spi_hid_hx83102j-objs += hx_acpi.o
-endif
-
-	obj-$(CONFIG_HX_HID) += hx_spi_hid_hx83102j.o
+	hx_spi_hid-objs += hx_acpi.o
 endif
 
 else

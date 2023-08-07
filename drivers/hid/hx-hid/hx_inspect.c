@@ -13,7 +13,10 @@
  *  GNU General Public License for more details.
  */
 
-
+#include "hx_core.h"
+#include "hx_hid.h"
+#include "hx_ic_core.h"
+#include "hx_plat.h"
 #include "hx_inspect.h"
 
 #define BS_RAWDATA     8
@@ -56,7 +59,7 @@
 #define PWD_LP_IDLE_END      0x6060
 
 /*Himax Data Ready Password*/
-#define	DATA_PWD       0x5AA5
+#define	Data_PWD       0x5AA5
 
 /*Inspection register*/
 #define addr_normal_noise_thx   0x1000708C
@@ -121,9 +124,9 @@ enum HX_INSPT_SETTING_IDX {
 	NFRAME_MAX,
 };
 
-static s32 g_hx_inspt_setting_val[NFRAME_MAX] = {0};
+static int32_t g_hx_inspt_setting_val[NFRAME_MAX] = {0};
 
-static const u16 g_hx_data_type[HX_DATA_TYPE_MAX] = {
+static const uint16_t g_hx_data_type[HX_DATA_TYPE_MAX] = {
 	DATA_SORTING,
 	DATA_OPEN,
 	DATA_MICRO_OPEN,
@@ -139,7 +142,10 @@ static const u16 g_hx_data_type[HX_DATA_TYPE_MAX] = {
 	DATA_LP_IDLE_NOISE,
 };
 
-static int hx_switch_mode_inspection(struct himax_ts_data *ts, int mode)
+// static uint32_t g_NOISEMAX;
+// static uint32_t g_recal_thx;
+
+static int hx_switch_mode_inspection(int mode)
 {
 	union hx_dword_data_t tmp_addr = {0};
 	union hx_dword_data_t tmp_data = {0};
@@ -148,9 +154,9 @@ static int hx_switch_mode_inspection(struct himax_ts_data *ts, int mode)
 
 	/*Stop Handshaking*/
 	tmp_addr.dword = cpu_to_le32(sram_adr_rawdata_addr);
-	g_core_fp.fp_register_write(ts, tmp_addr.byte, tmp_data.byte, 4);
+	g_core_fp.fp_register_write(tmp_addr.byte, tmp_data.byte, 4);
 
-	/*Switch Mode*/
+	/*Swtich Mode*/
 	switch (mode) {
 	case HX_SORTING:
 		tmp_data.dword = cpu_to_le32(PWD_SORTING_START);
@@ -200,19 +206,20 @@ static int hx_switch_mode_inspection(struct himax_ts_data *ts, int mode)
 		break;
 	}
 
-	if (g_core_fp.fp_assign_sorting_mode)
-		g_core_fp.fp_assign_sorting_mode(ts, tmp_data.byte);
+	if (g_core_fp.fp_assign_sorting_mode != NULL)
+		g_core_fp.fp_assign_sorting_mode(tmp_data.byte);
 	I("End of setting!");
 
 	return 0;
+
 }
 
-void hx_switch_data_type(struct himax_ts_data *ts, u32 type)
+void hx_switch_data_type(uint32_t type)
 {
-	u32 datatype = 0x00;
+	uint32_t datatype = 0x00;
 
 	I("Expected type[%d]=%s",
-	  type, g_himax_inspection_mode[type]);
+		type, g_himax_inspection_mode[type]);
 
 	switch (type) {
 	case HX_SORTING:
@@ -269,18 +276,17 @@ void hx_switch_data_type(struct himax_ts_data *ts, u32 type)
 		E("Wrong type=%d", type);
 		break;
 	}
-	g_core_fp.fp_diag_register_set(ts, datatype);
+	g_core_fp.fp_diag_register_set(datatype, 0x00, false);
 }
 
-static void hx_bank_search_set(struct himax_ts_data *ts, u32 n_frame,
-			       u32 checktype)
+static void hx_bank_search_set(uint32_t Nframe, uint32_t checktype)
 {
 	union hx_dword_data_t tmp_data = {0};
 	union hx_dword_data_t tmp_addr = {0};
 
 	/*skip frame 0x100070F4*/
 	tmp_addr.dword = cpu_to_le32(addr_skip_frame);
-	g_core_fp.fp_register_read(ts, tmp_addr.byte, tmp_data.byte, 4);
+	g_core_fp.fp_register_read(tmp_addr.byte, tmp_data.byte, 4);
 
 	switch (checktype) {
 	case HX_ACT_IDLE_RAWDATA:
@@ -329,55 +335,53 @@ static void hx_bank_search_set(struct himax_ts_data *ts, u32 n_frame,
 	}
 	D("Now BankSearch Value=%d", tmp_data.byte[0]);
 
-	g_core_fp.fp_register_write(ts, tmp_addr.byte, tmp_data.byte, 4);
+	g_core_fp.fp_register_write(tmp_addr.byte, tmp_data.byte, 4);
 }
 
-static void hx_neg_noise_sup(struct himax_ts_data *ts, u8 *data)
+static void hx_neg_noise_sup(uint8_t *data)
 {
 	union hx_dword_data_t tmp_data = {0};
 	union hx_dword_data_t tmp_addr = {0};
 
 	/*0x10007FD8 Check support negative value or not */
 	tmp_addr.dword = cpu_to_le32(addr_neg_noise_sup);
-	g_core_fp.fp_register_read(ts, tmp_addr.byte, tmp_data.byte, 4);
+	g_core_fp.fp_register_read(tmp_addr.byte, tmp_data.byte, 4);
 
 	if ((tmp_data.byte[3] & 0x04) == 0x04) {
 		tmp_data.dword = cpu_to_le32(data_neg_noise);
 		data[2] = tmp_data.byte[2]; data[3] = tmp_data.byte[3];
-	} else {
-		I("Not support negative noise");
-	}
+	} else
+		I("%s Not support negative noise\n", __func__);
 }
 
-static void hx_set_N_frame(struct himax_ts_data *ts, u32 n_frame,
-			   u32 checktype)
+static void hx_set_N_frame(uint32_t Nframe, uint32_t checktype)
 {
 	union hx_dword_data_t tmp_data = {0};
 	union hx_dword_data_t tmp_addr = {0};
 
-	hx_bank_search_set(ts, n_frame, checktype);
+	hx_bank_search_set(Nframe, checktype);
 
 	/*IIR MAX - 0x10007294*/
 	tmp_addr.dword = cpu_to_le32(fw_addr_set_frame_addr);
-	tmp_data.dword = cpu_to_le32(n_frame);
-	g_core_fp.fp_register_write(ts, tmp_addr.byte, tmp_data.byte, 4);
+	tmp_data.dword = cpu_to_le32(Nframe);
+	g_core_fp.fp_register_write(tmp_addr.byte, tmp_data.byte, 4);
 
 	if (checktype == HX_WT_NOISE ||
-	    checktype == HX_ABS_NOISE ||
+		checktype == HX_ABS_NOISE ||
 		checktype == HX_LP_WT_NOISE ||
 		checktype == HX_LP_ABS_NOISE)
-		hx_neg_noise_sup(ts, tmp_data.byte);
+		hx_neg_noise_sup(tmp_data.byte);
 	I("Now N frame Value=0x%X",
-	  le32_to_cpu(tmp_data.dword));
+		le32_to_cpu(tmp_data.dword));
 
-	g_core_fp.fp_register_write(ts, tmp_addr.byte, tmp_data.byte, 4);
+	g_core_fp.fp_register_write(tmp_addr.byte, tmp_data.byte, 4);
 }
 
-static u32 hx_check_mode(struct himax_ts_data *ts, u8 checktype)
+static uint32_t hx_check_mode(uint8_t checktype)
 {
 	int ret = 0;
 	union hx_dword_data_t tmp_data = {0};
-	u16 wait_pwd = {0};
+	uint16_t wait_pwd = {0};
 
 	switch (checktype) {
 	case HX_SORTING:
@@ -427,28 +431,27 @@ static u32 hx_check_mode(struct himax_ts_data *ts, u8 checktype)
 		break;
 	}
 
-	if (g_core_fp.fp_check_sorting_mode) {
-		ret = g_core_fp.fp_check_sorting_mode(ts, tmp_data.byte);
+	if (g_core_fp.fp_check_sorting_mode != NULL) {
+		ret = g_core_fp.fp_check_sorting_mode(tmp_data.byte);
 		if (ret != NO_ERR)
 			return ret;
 	}
 
 	if ((le32_to_cpu(tmp_data.dword) & 0xFFFF) == wait_pwd) {
 		I("It had been changed to [%d]=%s",
-		  checktype, g_himax_inspection_mode[checktype]);
+			checktype, g_himax_inspection_mode[checktype]);
 		return NO_ERR;
 	} else {
 		return 1;
 	}
 }
 
-static u32 hx_wait_sorting_mode(struct himax_ts_data *ts,
-				u8 checktype)
+static uint32_t hx_wait_sorting_mode(uint8_t checktype)
 {
 	int count = 0;
 	union hx_dword_data_t tmp_addr = {0};
 	union hx_dword_data_t tmp_data = {0};
-	u16 wait_pwd = {0};
+	uint16_t wait_pwd = {0};
 
 	D("start!");
 
@@ -498,36 +501,36 @@ static u32 hx_wait_sorting_mode(struct himax_ts_data *ts,
 		break;
 	}
 	I("NowType[%d] = %s, Expected=0x%04X",
-	  checktype, g_himax_inspection_mode[checktype],
+		checktype, g_himax_inspection_mode[checktype],
 		 wait_pwd);
 	do {
 		D("start check_sorting_mode!");
-		if (g_core_fp.fp_check_sorting_mode)
-			g_core_fp.fp_check_sorting_mode(ts, tmp_data.byte);
+		if (g_core_fp.fp_check_sorting_mode != NULL)
+			g_core_fp.fp_check_sorting_mode(tmp_data.byte);
 		D("end check_sorting_mode!");
 		if ((le32_to_cpu(tmp_data.dword) & 0xFFFF) == wait_pwd)
 			return HX_INSP_OK;
+		if (debug_flag) {
+			tmp_addr.dword = cpu_to_le32(fw_addr_chk_fw_status);
+			g_core_fp.fp_register_read(tmp_addr.byte, tmp_data.byte, 4);
+			I("0x%08X : %08X", fw_addr_chk_fw_status,
+				le32_to_cpu(tmp_data.dword));
 
-		tmp_addr.dword = cpu_to_le32(fw_addr_chk_fw_status);
-		g_core_fp.fp_register_read(ts, tmp_addr.byte, tmp_data.byte, 4);
-		D("0x%08X : %08X", fw_addr_chk_fw_status,
-		  le32_to_cpu(tmp_data.dword));
+			tmp_addr.dword = cpu_to_le32(fw_addr_flag_reset_event);
+			g_core_fp.fp_register_read(tmp_addr.byte, tmp_data.byte, 4);
+			I("0x%08X : %08X", fw_addr_flag_reset_event,
+				le32_to_cpu(tmp_data.dword));
 
-		tmp_addr.dword = cpu_to_le32(fw_addr_flag_reset_event);
-		g_core_fp.fp_register_read(ts, tmp_addr.byte, tmp_data.byte, 4);
-		D("0x%08X : %08X", fw_addr_flag_reset_event,
-		  le32_to_cpu(tmp_data.dword));
+			tmp_addr.dword = cpu_to_le32(fw_addr_fw_dbg_msg_addr);
+			g_core_fp.fp_register_read(tmp_addr.byte, tmp_data.byte, 4);
+			I("0x%08X : %08X", fw_addr_fw_dbg_msg_addr,
+				le32_to_cpu(tmp_data.dword));
 
-		tmp_addr.dword = cpu_to_le32(fw_addr_fw_dbg_msg_addr);
-		g_core_fp.fp_register_read(ts, tmp_addr.byte, tmp_data.byte, 4);
-		D("0x%08X : %08X", fw_addr_fw_dbg_msg_addr,
-		  le32_to_cpu(tmp_data.dword));
-
-		D("Now retry %d times!", count);
-
+			I("Now retry %d times!", count);
+		}
 		count++;
-		usleep_range(50000, 50001);
-	} while (count < 10);
+		msleep(50);
+	} while (count < 50);
 
 	D("end");
 	return HX_INSP_ESWITCHMODE;
@@ -535,15 +538,13 @@ static u32 hx_wait_sorting_mode(struct himax_ts_data *ts,
 
 void hx_self_test(struct work_struct *work)
 {
-	struct himax_ts_data *ts = container_of(work, struct himax_ts_data,
-			work_self_test.work);
-	u32 checktype = ts->hid_req_cfg.self_test_type;
-	s32 n_frame = 0;
-	u32 ret_val = NO_ERR;
+	struct himax_ts_data *ts = g_himax_ts;
+	uint32_t checktype = ts->hid_req_cfg.self_test_type;
+	int32_t n_frame = 0;
+	uint32_t ret_val = NO_ERR;
 	int check_sort_sts = NO_ERR;
-	int switch_mode_cnt = 0;
 
-	check_sort_sts = hx_check_mode(ts, checktype);
+	check_sort_sts = hx_check_mode(checktype);
 	if (check_sort_sts < NO_ERR) {
 		ret_val = HX_INSP_ESWITCHMODE;
 		ts->hid_req_cfg.handshake_get = HID_SELF_TEST_ERROR;
@@ -552,17 +553,18 @@ void hx_self_test(struct work_struct *work)
 
 	if (check_sort_sts) {
 		I("Need Change Mode, target=%s",
-		  g_himax_inspection_mode[checktype]);
-SWITCH_MODE:
+			g_himax_inspection_mode[checktype]);
+
 		D("start sense off!");
-		g_core_fp.fp_sense_off(ts, true);
+		g_core_fp.fp_sense_off(true);
 		D("end sense off!");
 
 #if !defined(HX_ZERO_FLASH)
-			if (g_core_fp.fp_reload_disable)
-				g_core_fp.fp_reload_disable(ts, 1);
+		g_core_fp.fp_turn_on_mp_func(1);
+		if (g_core_fp.fp_reload_disable != NULL)
+			g_core_fp.fp_reload_disable(1);
 #endif
-		hx_switch_mode_inspection(ts, checktype);
+		hx_switch_mode_inspection(checktype);
 
 		switch (checktype) {
 		case HX_WT_NOISE:
@@ -613,33 +615,32 @@ SWITCH_MODE:
 		default:
 			n_frame = OTHERSFRAME;
 		}
-		hx_set_N_frame(ts, n_frame, checktype);
-		g_core_fp.fp_sense_on(ts, 1);
+		hx_set_N_frame(n_frame, checktype);
+		D("start sense on!");
+		g_core_fp.fp_sense_on(1);
+		D("end sense on!");
 	}
 
-	ret_val = hx_wait_sorting_mode(ts, checktype);
+	ret_val = hx_wait_sorting_mode(checktype);
 	if (ret_val) {
-		if (ret_val == HX_INSP_ESWITCHMODE && switch_mode_cnt < 3) {
-			switch_mode_cnt++;
-			g_core_fp.fp_ic_reset(ts, false, false);
-			goto SWITCH_MODE;
-		}
 		E("himax_wait_sorting_mode FAIL");
 		ts->hid_req_cfg.handshake_get = HID_SELF_TEST_ERROR;
 		goto END;
 	}
-	hx_switch_data_type(ts, checktype);
+	hx_switch_data_type(checktype);
 
 	ts->hid_req_cfg.handshake_get = HID_SELF_TEST_FINISH;
 END:
 	mutex_unlock(&ts->hid_ioctl_lock);
 }
 
-int hx_get_data(struct himax_ts_data *ts, u8 *data, s32 len)
+int hx_get_data(uint8_t *data, int32_t len)
 {
 	bool get_raw_rlst = false;
 
-	get_raw_rlst = g_core_fp.fp_get_DSRAM_data(ts, data, false);
+	// himax_int_enable(false);
+	get_raw_rlst = g_core_fp.fp_get_DSRAM_data(data, false);
+	// himax_int_enable(true);
 
 	if (get_raw_rlst)
 		return HX_INSP_OK;

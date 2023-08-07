@@ -3,7 +3,8 @@
 #ifndef __HX_INSPECT_H__
 #define __HX_INSPECT_H__
 
-#include "hx_ic_83102j.h"
+#include "hx_core.h"
+#include "hx_hid.h"
 
 enum THP_INSPECTION_ENUM {
 	HX_OPEN,
@@ -94,5 +95,10 @@ enum HX_INSP_TEST_ERR_ENUM {
 	HX_INSP_EGETRAW = 1 << 6,
 };
 
+void hx_self_test(struct work_struct *work);
+
+int hx_get_data(uint8_t *data, int32_t len);
+
+void hx_switch_data_type(uint32_t type);
 
 #endif
