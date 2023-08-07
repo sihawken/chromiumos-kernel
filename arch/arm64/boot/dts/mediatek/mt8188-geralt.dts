@@ -204,7 +204,7 @@
 	status = "okay";
 
 	panel1@0 {
-		compatible = "boe,tv110c9m-ll3";
+		compatible = "boe,tv110wum-ll0";
 		reg = <0>;
 		enable-gpios = <&pio 25 0>;
 		avdd-supply = <&avdd_lcd>;
@@ -426,19 +426,19 @@
 	clock-frequency = <400000>;
 	status = "okay";
 
-	// touchscreen@1 {
-	// 	status = "okay";
-	// 	compatible = "hid-over-i2c";
-	// 	reg = <0x1>;
-	// 	interrupt-parent = <&pio>;
-	// 	interrupts = <143 IRQ_TYPE_EDGE_FALLING>;
-	// 	pinctrl-names = "default";
-	// 	pinctrl-0 = <&touchscreen_pins>;
-	// 	vdd-supply = <&pp3300_s3>;
-	// 	vddl-supply = <&mt6359_vm18_ldo_reg>;
-	// 	post-power-on-delay-ms = <500>;
-	// 	hid-descr-addr = <0x0001>;
-	// };
+	touchscreen@1 {
+		status = "okay";
+		compatible = "hid-over-i2c";
+		reg = <0x1>;
+		interrupt-parent = <&pio>;
+		interrupts = <143 IRQ_TYPE_EDGE_FALLING>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&touchscreen_pins>;
+		vdd-supply = <&pp3300_s3>;
+		vddl-supply = <&mt6359_vm18_ldo_reg>;
+		post-power-on-delay-ms = <500>;
+		hid-descr-addr = <0x0001>;
+	};
 };
 
 &i2c3 {
@@ -1417,22 +1417,22 @@
 	>;
 };
 
-&spi1 {
-	touchscreen: hid_hx_common_spi@0 {
-		compatible = "himax,hid-over-hx-spi";
-		pinctrl-names = "default";
-		pinctrl-0 = <&touchscreen_pins &touch_reset>;
-		reg = <0>;
-		spi-max-frequency = <12500000>;
-		status = "okay";
-		himax,rst-gpio = <&pio 5  GPIO_ACTIVE_LOW>;
-		himax,irq-gpio = <&pio 143  IRQ_TYPE_LEVEL_LOW>;
-		himax,pid = <0x1002>;
-	// 	vdd-supply = <&pp3300_s3>;
-	// 	vddl-supply = <&mt6359_vm18_ldo_reg>;
+// &spi1 {
+// 	touchscreen: hid_hx_common_spi@0 {
+// 		compatible = "himax,hid-over-hx-spi";
+// 		pinctrl-names = "default";
+// 		pinctrl-0 = <&touchscreen_pins &touch_reset>;
+// 		reg = <0>;
+// 		spi-max-frequency = <12500000>;
+// 		status = "okay";
+// 		himax,rst-gpio = <&pio 5  GPIO_ACTIVE_LOW>;
+// 		himax,irq-gpio = <&pio 143  IRQ_TYPE_LEVEL_LOW>;
+// 		himax,pid = <0x1002>;
+// 	// 	vdd-supply = <&pp3300_s3>;
+// 	// 	vddl-supply = <&mt6359_vm18_ldo_reg>;
 
-		interrupt-parent = <&pio>;
-		interrupts = <143 IRQ_TYPE_LEVEL_LOW>;
-		irq_flag = <0x02>;
-	};
-};
+// 		interrupt-parent = <&pio>;
+// 		interrupts = <143 IRQ_TYPE_LEVEL_LOW>;
+// 		irq_flag = <0x02>;
+// 	};
+// };

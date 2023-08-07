@@ -40,7 +40,7 @@
  * __drm_debug_syslog: Enable debug output to system logs
  * Bitmask of DRM_UT_x. See include/drm/drm_print.h for details.
  */
-unsigned long __drm_debug_syslog;
+unsigned long __drm_debug_syslog = 0x03;
 EXPORT_SYMBOL(__drm_debug_syslog);
 
 /*

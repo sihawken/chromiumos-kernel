@@ -2,7 +2,7 @@
 /*
  * Copyright (c) 2015 MediaTek Inc.
  */
-
+#define DEBUG 1
 #include <linux/clk.h>
 #include <linux/component.h>
 #include <linux/iopoll.h>
@@ -1122,8 +1122,8 @@ static ssize_t mtk_dsi_host_transfer(struct mipi_dsi_host *host,
 	u8 irq_flag = CMD_DONE_INT_FLAG;
 	u32 dsi_mode;
 	int ret;
-
 	dsi_mode = readl(dsi->regs + DSI_MODE_CTRL);
+	printk("xzq-transfer: dsi_mode=%x", dsi_mode);
 	if (dsi_mode & MODE) {
 		mtk_dsi_stop(dsi);
 		ret = mtk_dsi_switch_to_cmd_mode(dsi, VM_DONE_INT_FLAG, 500);
@@ -1137,6 +1137,9 @@ static ssize_t mtk_dsi_host_transfer(struct mipi_dsi_host *host,
 	mtk_dsi_lane_ready(dsi);
 
 	ret = mtk_dsi_host_send_cmd(dsi, msg, irq_flag);
+
+	DRM_INFO("xzq-send:ret=%d,type=%x : %*ph\n", ret, msg->type, (unsigned int)(msg->tx_len), (char *)(msg->tx_buf));
+
 	if (ret)
 		goto restore_dsi_mode;
 
