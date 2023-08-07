@@ -459,8 +459,7 @@ config MEMORY_ISOLATION
 # IORESOURCE_EXCLUSIVE cannot be mapped to user space, for example, via
 # /dev/mem.
 config EXCLUSIVE_SYSTEM_RAM
-	def_bool y
-	depends on !DEVMEM || STRICT_DEVMEM
+	def_bool n
 
 #
 # Only be set on architectures that have completely implemented memory hotplug
