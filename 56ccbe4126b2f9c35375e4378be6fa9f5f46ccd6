@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf5731ab_f9d28fea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2023-08-08T13:52:58Z",
+      "side": 1,
+      "message": "This sounds like we only did a build. Please rephrase it to match what was tested.",
+      "revId": "56ccbe4126b2f9c35375e4378be6fa9f5f46ccd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
