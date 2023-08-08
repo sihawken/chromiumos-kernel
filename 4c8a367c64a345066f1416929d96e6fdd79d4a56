@@ -16,6 +16,23 @@
       "message": "Is this being upstreamed?  I know we want this quickly...but this commit does need to be tagged properly (i..e FROMLIST, FROMGIT, UPSTREAM, CHROMIUM, etc.) based on the instructions here: https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#How-do-I-backport-an-upstream-patch",
       "revId": "4c8a367c64a345066f1416929d96e6fdd79d4a56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e058e6d0_a97eac25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2023-08-08T15:32:50Z",
+      "side": 1,
+      "message": "Marking as \"do not merge\" before the upstream process for this patch will be clarified and proper tag assigned to patch topic.",
+      "revId": "4c8a367c64a345066f1416929d96e6fdd79d4a56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
