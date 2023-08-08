@@ -296,6 +296,8 @@ static const struct cec_dmi_match cec_dmi_match_table[] = {
 	{ "Google", "Fizz", "0000:00:02.0", { "Port B" } },
 	/* Google Dibbi */
 	{ "Google", "Dibbi", "0000:00:02.0", { "Port D", "Port B" } },
+	/* Google Boxy */
+	{ "Google", "Boxy", "0000:00:02.0", { "Port D" } },
 };
 
 static struct device *cros_ec_cec_find_hdmi_dev(struct device *dev,
