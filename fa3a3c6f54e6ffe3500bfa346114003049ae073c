@@ -39,6 +39,48 @@
       "message": "Do we know why the change did not carry over into 5.10 into 5.15 and 6.1?\n\nWe should determine what happened so that we don\u0027t have to do this again for the next kernel uprev.",
       "revId": "fa3a3c6f54e6ffe3500bfa346114003049ae073c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48667cd3_2089f0fe",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1567277
+      },
+      "writtenOn": "2023-08-08T18:12:05Z",
+      "side": 0,
+      "message": "5.10 change is here https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3574047. It does not carry over into 5.15 and 6.1. Maybe I should also make the change on 5.4.",
+      "parentUuid": "5ec3a0aa_3344493f",
+      "revId": "fa3a3c6f54e6ffe3500bfa346114003049ae073c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3bd13d7_e4bbd3ab",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1567277
+      },
+      "writtenOn": "2023-08-08T18:12:05Z",
+      "side": 0,
+      "message": "Yes, this module is enabled by default.",
+      "parentUuid": "7a5c8f82_465392d0",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 40
+      },
+      "revId": "fa3a3c6f54e6ffe3500bfa346114003049ae073c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
