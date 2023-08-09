@@ -878,7 +878,6 @@ static int cmdq_sec_probe(struct platform_device *pdev)
 {
 	struct cmdq_sec *cmdq;
 	struct resource *res;
-	struct cmdq_sec_context *context;
 	s32 i, err;
 	int alias_id = 0;
 	struct device_node *phandle = (&pdev->dev)->of_node;
@@ -942,21 +941,6 @@ static int cmdq_sec_probe(struct platform_device *pdev)
 	err = devm_mbox_controller_register(&pdev->dev, &cmdq->mbox);
 	if (err)
 		return err;
-
-	if (!cmdq->context) {
-		context = kzalloc(sizeof(*cmdq->context), GFP_ATOMIC);
-		if (!context)
-			return -CMDQ_ERR_NULL_SEC_CTX_HANDLE;
-
-		cmdq->context = context;
-		cmdq->context->state = IWC_INIT;
-		cmdq->context->tgid = current->tgid;
-		cmdq_sec_setup_tee_context_base(cmdq->context);
-
-		err = cmdq_sec_session_init(cmdq->context);
-		if (err)
-			return -CMDQ_ERR_SEC_CTX_SETUP;
-	}
 
 	cmdq->shared_mem = devm_kzalloc(&pdev->dev, sizeof(*cmdq->shared_mem), GFP_KERNEL);
 	if (!cmdq->shared_mem)
