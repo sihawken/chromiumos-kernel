@@ -123,6 +123,24 @@
       "parentUuid": "48667cd3_2089f0fe",
       "revId": "fa3a3c6f54e6ffe3500bfa346114003049ae073c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9c5e01e_a7f2fe27",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2023-08-09T15:59:59Z",
+      "side": 0,
+      "message": "Looks like [crrev.com/c/3574047](http://crrev.com/c/3574047) was made after the 5.15 branch was created (2022-03-01). \n\n6.1 did not have it since it was based on 5.15 that did not have it. \n\nYes, we should make the changes in all the versions you mentioned except 5.4. We are not expecting kernel downrevs.",
+      "parentUuid": "fba32dd8_3655e94d",
+      "revId": "fa3a3c6f54e6ffe3500bfa346114003049ae073c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
