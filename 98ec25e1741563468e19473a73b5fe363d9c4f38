@@ -51,6 +51,24 @@
       "parentUuid": "571eba14_6c47fe0a",
       "revId": "98ec25e1741563468e19473a73b5fe363d9c4f38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f11542c1_f710ded4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-08-09T20:34:01Z",
+      "side": 1,
+      "message": "That doesn\u0027t sound like a valid argument to me. I don\u0027t see what the referenced bug comment has to do with upstreaming, especially since anyone using that chip in our configuration would be affected.",
+      "parentUuid": "ee13ddba_7df499c2",
+      "revId": "98ec25e1741563468e19473a73b5fe363d9c4f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
