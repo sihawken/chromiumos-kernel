@@ -33,6 +33,24 @@
       "message": "Why would this be a CHROMIUM: patch ?",
       "revId": "98ec25e1741563468e19473a73b5fe363d9c4f38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee13ddba_7df499c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-08-09T08:39:26Z",
+      "side": 1,
+      "message": "This patch is a workaround patch and it\u0027s not recommended to use it to pass on-going AVL, unless it\u0027s fixing for kernel uprev for launched devices. explanation from vendor: b/233020113#comment40",
+      "parentUuid": "571eba14_6c47fe0a",
+      "revId": "98ec25e1741563468e19473a73b5fe363d9c4f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
