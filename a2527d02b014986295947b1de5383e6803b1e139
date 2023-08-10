@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c353fd_e494a1a3",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-08-10T12:29:27Z",
+      "side": 1,
+      "message": "maybe WARN() including the old UVC_CTRL_FLAG_GET_CUR check?",
+      "revId": "a2527d02b014986295947b1de5383e6803b1e139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cafdab3_1d762048",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-08-10T12:29:27Z",
+      "side": 1,
+      "message": "You could do the  check\n```\nif (uvc_ctrl_mapping_is_compound(mapping)) \n```\nhere",
+      "revId": "a2527d02b014986295947b1de5383e6803b1e139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "429fc9fb_19e34f54",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2001,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-08-10T12:29:27Z",
+      "side": 1,
+      "message": "nit: I usually prefer positive ifs:\n\n```\nif (uvc_ctrl_mapping_is_compound(mapping)) {\n}\n```",
+      "revId": "a2527d02b014986295947b1de5383e6803b1e139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
