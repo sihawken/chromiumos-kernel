@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bcbd22b_f15ef4d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2023-08-10T09:51:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ddf0d687_b297f7c1",
+      "revId": "2bf9b31616c5a9266149dfa337abbcb07671e26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edc91334_ab9e55b8",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-08-10T09:46:38Z",
       "side": 1,
       "message": "cherry picked from commit c43...",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 82
+      },
+      "revId": "2bf9b31616c5a9266149dfa337abbcb07671e26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b69e85_87a3913e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2023-08-10T09:51:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edc91334_ab9e55b8",
       "range": {
         "startLine": 12,
         "startChar": 1,
