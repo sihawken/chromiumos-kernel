@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29604f8f_7a8be283",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-08-10T09:25:10Z",
+      "side": 1,
+      "message": "This patch was accepted and merged upstream. Please respin as BACKPORT.",
+      "revId": "2aab2edc835dedb9f045c68dc74b7e0675b8d03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
