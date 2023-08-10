@@ -298,8 +298,10 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 	struct cmdq_cb_data *data = mssg;
 	struct cmdq_client *cmdq_cl = container_of(cl, struct cmdq_client, client);
 	struct mtk_drm_crtc *mtk_crtc = container_of(cmdq_cl, struct mtk_drm_crtc, cmdq_client);
+	struct drm_crtc *crtc = &mtk_crtc->base;
 	struct mtk_crtc_state *state;
 	unsigned int i;
+	unsigned long flags;
 
 	if (data->sta < 0)
 		return;
@@ -334,6 +336,13 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 
 	mtk_crtc->cmdq_vblank_cnt = 0;
 	wake_up(&mtk_crtc->cb_blocking_queue);
+
+	spin_lock_irqsave(&crtc->dev->event_lock, flags);
+	if (!mtk_crtc->config_updating && mtk_crtc->pending_needs_vblank) {
+		mtk_drm_crtc_finish_page_flip(mtk_crtc);
+		mtk_crtc->pending_needs_vblank = false;
+	}
+	spin_unlock_irqrestore(&crtc->dev->event_lock, flags);
 }
 #endif
 
@@ -619,16 +628,20 @@ static void mtk_crtc_ddp_irq(void *data)
 	struct mtk_drm_private *priv = crtc->dev->dev_private;
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
-	if (!priv->data->shadow_register && !mtk_crtc->cmdq_client.chan)
-		mtk_crtc_ddp_config(crtc, NULL);
-	else if (mtk_crtc->cmdq_vblank_cnt > 0 && --mtk_crtc->cmdq_vblank_cnt == 0)
+	if(!mtk_crtc->cmdq_client.chan) {
+#endif
+		if (!priv->data->shadow_register) {
+			mtk_crtc_ddp_config(crtc, NULL);
+			mtk_drm_finish_page_flip(mtk_crtc);
+		}
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
+	} else if (mtk_crtc->cmdq_vblank_cnt > 0 && --mtk_crtc->cmdq_vblank_cnt == 0) {
 		DRM_ERROR("mtk_crtc %d CMDQ execute command timeout!\n",
 			  drm_crtc_index(&mtk_crtc->base));
-#else
-	if (!priv->data->shadow_register)
-		mtk_crtc_ddp_config(crtc, NULL);
+	}
+
+	drm_crtc_handle_vblank(crtc);
 #endif
-	mtk_drm_finish_page_flip(mtk_crtc);
 }
 
 static int mtk_drm_crtc_enable_vblank(struct drm_crtc *crtc)
