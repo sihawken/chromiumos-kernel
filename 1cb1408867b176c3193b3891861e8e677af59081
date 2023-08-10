@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc8b8ef2_0eb64159",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-08-10T09:58:40Z",
+      "side": 1,
+      "message": "For a backport, the code should look like the upstream patch or commit. Only necessary changes should be made.\n\nIf you want to do additional cleanup, please do it in a separate CL, ideally sent upstream and then backported.",
+      "revId": "1cb1408867b176c3193b3891861e8e677af59081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
