@@ -16,6 +16,23 @@
       "message": "This patch was accepted and merged upstream. Please respin as BACKPORT.",
       "revId": "2aab2edc835dedb9f045c68dc74b7e0675b8d03b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "025d3a20_3c7f839c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-08-10T09:28:41Z",
+      "side": 1,
+      "message": "This is the upstream commit: http://git.kernel.org/torvalds/c/c4320f9721fd0afe4a3eb8aa87154e66f0f08dfa",
+      "revId": "2aab2edc835dedb9f045c68dc74b7e0675b8d03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
