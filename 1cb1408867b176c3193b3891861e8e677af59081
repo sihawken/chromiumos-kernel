@@ -34,6 +34,24 @@
       "parentUuid": "cc8b8ef2_0eb64159",
       "revId": "1cb1408867b176c3193b3891861e8e677af59081",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40619db4_87c2cd0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-08-10T10:23:15Z",
+      "side": 1,
+      "message": "Is it possible for you to use the `fromupstream.py` script? (`src/platform/dev/contrib/fromupstream.ph`)",
+      "parentUuid": "60d121cd_bafaa7a6",
+      "revId": "1cb1408867b176c3193b3891861e8e677af59081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
