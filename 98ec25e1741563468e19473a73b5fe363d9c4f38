@@ -87,6 +87,24 @@
       "parentUuid": "f11542c1_f710ded4",
       "revId": "98ec25e1741563468e19473a73b5fe363d9c4f38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a80303cd_d0af4435",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-08-10T04:18:38Z",
+      "side": 1,
+      "message": "You mean you don\u0027t want to go through the effort of, for example, providing a devicetree flag or system discovery to handle the problem in a generic way.",
+      "parentUuid": "e75f711a_159cd277",
+      "revId": "98ec25e1741563468e19473a73b5fe363d9c4f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
