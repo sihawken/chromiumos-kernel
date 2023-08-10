@@ -16,6 +16,24 @@
       "message": "Actually this doesn\u0027t need to be that complicated. If you are sure the number of clocks will never exceed 6 (or whatever number), simply limit `comp-\u003eclk_num` to \u003c\u003d 6, i.e.\n\n```\ncomp-\u003eclk_num \u003d min(comp-\u003eclk_num, MDP_COMP_CLK_MAX);\n```\n\nAnd maybe add a warning to guard against future additions forgetting to enlarge the number.",
       "revId": "c5d97c72dddd06e6a339b8f7b67e76a57f3f77b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35db9ff1_87673688",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1959,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2023-08-10T07:09:27Z",
+      "side": 1,
+      "message": "Thanks for the advice, indeed, the current v5.10 driver on CHROMIUM can be limited to a specific clk number (max 7 in 8183 and 8195).\nDuring that time, we took into account the upstream situation while making corrections, and thus sync the corrections uniformly.\n(https://patchwork.kernel.org/project/linux-mediatek/patch/20230327031335.9663-10-moudy.ho@mediatek.com/)",
+      "parentUuid": "733982bd_23fb4397",
+      "revId": "c5d97c72dddd06e6a339b8f7b67e76a57f3f77b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
