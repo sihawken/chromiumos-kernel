@@ -69,6 +69,24 @@
       "parentUuid": "ee13ddba_7df499c2",
       "revId": "98ec25e1741563468e19473a73b5fe363d9c4f38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e75f711a_159cd277",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-08-10T03:10:51Z",
+      "side": 1,
+      "message": "If we upstream this patch, it would regress others users using this spi with IO pin (while we want to use it with WP pin).",
+      "parentUuid": "f11542c1_f710ded4",
+      "revId": "98ec25e1741563468e19473a73b5fe363d9c4f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
