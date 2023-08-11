@@ -123,6 +123,24 @@
       "parentUuid": "a80303cd_d0af4435",
       "revId": "98ec25e1741563468e19473a73b5fe363d9c4f38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e76e6222_0afbb144",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1408939
+      },
+      "writtenOn": "2023-08-11T00:55:45Z",
+      "side": 1,
+      "message": "My two cents: device tree seems reasonable, in any case QE should require explicit opt-in to be enabled.\n\nIn addition to WP issues, another reason not to enable QE by default is that QE mode converts WP and HOLD pins from high-impedance inputs to I/Os. These pins may be directly connected to PWR/GND, causing shorts. This is specifically called out as a potential issue in the datasheet.",
+      "parentUuid": "1375baf3_3197a852",
+      "revId": "98ec25e1741563468e19473a73b5fe363d9c4f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
