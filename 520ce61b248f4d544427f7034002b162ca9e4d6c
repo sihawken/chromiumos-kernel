@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e874a06d_3cb0dcae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-08-11T03:35:45Z",
+      "side": 1,
+      "message": "Given that the MDP3 driver in v5.10 branch is still either CHROMIUM or FROMLIST, I guess it\u0027s hard to apply anything from upstream cleanly, even without the path changes.\n\nWe may consider reverting everything and forklifting the upstream stuff. Or just drop it after next Kukui uprev.",
+      "revId": "520ce61b248f4d544427f7034002b162ca9e4d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
