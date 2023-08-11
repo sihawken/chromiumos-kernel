@@ -81,6 +81,20 @@
 		kaslr-seed = <0 0>;
 	};
 
+	firmware {
+		optee {
+			compatible = "linaro,optee-tz";
+			method = "smc";
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI 547 IRQ_TYPE_LEVEL_HIGH 0>;
+		};
+
+		mtk_svp_heap {
+			compatible = "mediatek,secure_heap";
+			memory-region = <&secure_cma_reserved>;
+		};
+	};
+
 	dmic-codec {
 		compatible = "dmic-codec";
 		num-channels = <2>;
@@ -177,6 +191,13 @@
 			reg = <0 0x70000000 0 0xd000000>;
 			no-map;
 		};
+
+		secure_cma_reserved: secure_cma_region {
+			compatible = "mediatek,secure_cma_chunkmem";
+			reusable;
+			reg = <0 0x48000000 0 0x01400000>;
+		};
+
 	};
 
 	usb_p1_vbus: regulator-usb-p1-vbus {
