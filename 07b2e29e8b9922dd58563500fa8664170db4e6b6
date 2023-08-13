@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca25adef_1ef094b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2023-08-13T15:18:45Z",
+      "side": 1,
+      "message": "(I am OOO right now, check with Taoyu for the network aspect)",
+      "revId": "07b2e29e8b9922dd58563500fa8664170db4e6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
