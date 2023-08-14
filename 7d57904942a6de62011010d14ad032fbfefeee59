@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf94c15c_b9b9fa27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-08-14T15:53:32Z",
+      "side": 1,
+      "message": "-1\u0027ing while I try to understand the reason for this revert.\n\n1. Is there a bug tracking the issue?\n2. Why do you suspect this CL caused the issue?",
+      "revId": "7d57904942a6de62011010d14ad032fbfefeee59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
