@@ -159,6 +159,24 @@
       "parentUuid": "e76e6222_0afbb144",
       "revId": "98ec25e1741563468e19473a73b5fe363d9c4f38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb524f3c_8d332399",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273086
+      },
+      "writtenOn": "2023-08-14T18:53:54Z",
+      "side": 1,
+      "message": "(Comment Written on AuI need some context on how this affects devices with the approved firmware.  I am not certain why QA was convinced to sign off the firmware qual if it \"needed\" a kernel patch.\n\nI am just the cherry-picker in this scenario.",
+      "parentUuid": "f11542c1_f710ded4",
+      "revId": "98ec25e1741563468e19473a73b5fe363d9c4f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
