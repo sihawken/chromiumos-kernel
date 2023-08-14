@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1013342b_ed671622",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-08-14T08:53:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "47c353fd_e494a1a3",
+      "revId": "a2527d02b014986295947b1de5383e6803b1e139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cafdab3_1d762048",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba8d1ba_f901da9f",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-08-14T08:53:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "87a153d2_d26927c2",
+      "revId": "a2527d02b014986295947b1de5383e6803b1e139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "429fc9fb_19e34f54",
@@ -84,6 +120,24 @@
       "side": 1,
       "message": "SGTM. I will update it in the newer version.",
       "parentUuid": "429fc9fb_19e34f54",
+      "revId": "a2527d02b014986295947b1de5383e6803b1e139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09cd7ab8_29b1f3e4",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2001,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-08-14T08:53:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "78e0d1e2_6fc360f8",
       "revId": "a2527d02b014986295947b1de5383e6803b1e139",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
