@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87a153d2_d26927c2",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-08-14T06:39:12Z",
+      "side": 1,
+      "message": "Yes, we could do it in this patch. But it will need to be moved to __uvc_ctrl_get_std() in the later patch that adds compound control support.\n\nE.g. check for UVC_CTRL_FLAG_SET_CUR.\nCheck for \"if (uvc_ctrl_mapping_is_compound(mapping)) \" in __uvc_ctrl_get_std().\nAnd Check for the reverse in __uvc_ctrl_get_std_compound().\n\nCan we keep it like this here?",
+      "parentUuid": "4cafdab3_1d762048",
+      "revId": "a2527d02b014986295947b1de5383e6803b1e139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "429fc9fb_19e34f54",
         "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
         "patchSetId": 4
