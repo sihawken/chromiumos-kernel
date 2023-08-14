@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "355aecaa_a53e5056",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2023-08-14T08:16:01Z",
+      "side": 1,
+      "message": "dup hci_abort_conn in both net/bluetooth/hci_conn.c and net/bluetooth/hci_request.c",
+      "revId": "5875379fac8417b5ac8ea9e7e8396a230abd0810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
