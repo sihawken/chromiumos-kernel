@@ -444,6 +444,7 @@ struct mtk_vcodec_enc_pdata {
  *
  * @fw_handler: used to communicate with the firmware.
  * @id_counter: used to identify current opened instance
+ * @compatible_number: the IC number of current project according to compatible string
  *
  * @decode_workqueue: decode work queue
  * @encode_workqueue: encode work queue
@@ -493,6 +494,7 @@ struct mtk_vcodec_dev {
 	struct mtk_vcodec_fw *fw_handler;
 
 	unsigned long id_counter;
+	int compatible_number;
 
 	struct workqueue_struct *decode_workqueue;
 	struct workqueue_struct *encode_workqueue;
