@@ -15,6 +15,11 @@
 					link-frequencies = /bits/ 64 <336000000 207000000>;
 					remote-endpoint = <&sensor1_out>;
 				};
+				seninf_csi_port_1_in2: endpoint@2 {
+					data-lanes = <1 4>;
+					link-frequencies = /bits/ 64 <448000000 224000000>;
+					remote-endpoint = <&sensor2_out>;
+				};
 			};
 		};
 		seninf_csi_port_0: seninf_csi_port_0 {
@@ -161,6 +166,39 @@
 			};
 		};
 	};
+
+	sensor2 {
+		status = "okay";
+		compatible =  "GalaxyCore,gc05a2";
+		reg = <0x37>;
+
+		clocks = <&topckgen CLK_TOP_CAMTG2>,
+			 <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
+		clock-names = "xvclk", "freq_mux";
+		clock-frequency = <24000000>;
+
+		assigned-clocks = <&topckgen CLK_TOP_CAMTG2>,
+				  <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
+		assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
+		assigned-clock-rates = <0>, <24000000>;
+
+		enable-gpios = <&pio 21 GPIO_ACTIVE_HIGH>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&camera_pins_cam1>;
+
+		dovdd-supply = <&mt6359_vcamio_ldo_reg>;
+		avdd-supply = <&mt6359_vio28_ldo_reg>;
+
+		port {
+			sensor2_out: endpoint {
+				data-lanes = <1 4>;
+				link-frequencies = /bits/ 64 <448000000 224000000>;
+				remote-endpoint = <&seninf_csi_port_1_in2>;
+			};
+		};
+	};
+
 
 	eeprom@51 {
 		compatible = "atmel,24c64";
