@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b78acf32_a46bbba2",
+        "filename": "kernel/time/alarmtimer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2023-08-15T09:58:44Z",
+      "side": 1,
+      "message": "The condition needs to be reversed:\n```\nrtc-\u003erange_max_offset * MSEC_PER_SEC \u003c ktime_to_ms(min)\n```",
+      "revId": "ff8b7ad506b147446a47d472234f7daad1d99073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
