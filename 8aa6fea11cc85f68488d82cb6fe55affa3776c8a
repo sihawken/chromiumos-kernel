@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c8d229a_a3e080ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532958
+      },
+      "writtenOn": "2023-08-15T22:03:40Z",
+      "side": 1,
+      "message": "Please update commit log with what is changed from upstream,",
+      "revId": "8aa6fea11cc85f68488d82cb6fe55affa3776c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
