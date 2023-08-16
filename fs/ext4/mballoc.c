@@ -4977,8 +4977,13 @@ do_more:
 		 * them with group lock_held
 		 */
 		if (test_opt(sb, DISCARD)) {
+<<<<<<< HEAD   (30d050 UPSTREAM: drm/msm: Fix IS_ERR_OR_NULL() vs NULL check in a5x)
 			err = ext4_issue_discard(sb, block_group, bit, count,
 						 NULL, 0);
+=======
+			err = ext4_issue_discard(sb, block_group, bit,
+						 count_clusters, NULL);
+>>>>>>> BRANCH (4dbbc9 Linux 4.14.322)
 			if (err && err != -EOPNOTSUPP)
 				ext4_msg(sb, KERN_WARNING, "discard request in"
 					 " group:%d block:%d count:%lu failed"
