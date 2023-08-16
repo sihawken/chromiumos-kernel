@@ -16,6 +16,24 @@
       "message": "Please update commit log with what is changed from upstream,",
       "revId": "8aa6fea11cc85f68488d82cb6fe55affa3776c8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7cbbe44_8b846584",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307439
+      },
+      "writtenOn": "2023-08-16T09:46:42Z",
+      "side": 1,
+      "message": "As part of conflicts the changes have been mentioned as\n\nConflicts:\n\tdrivers/usb/host/xhci-dbgtty.c\n(Changes from upstream: the upstream patch is built upon\n9f90a4ddef4e4d3aa4229f6b117d4e57231457b3 tty: drop put_tty_driver, which\nreplaces put_tty_driver with dbc_tty_driver in kernel 5.15. As these\nadditional changes are not needed. hence, put_tty_driver lines are\nintact to use put_tty_driver to allow merging with \u003c5.15 kernels.)",
+      "parentUuid": "1c8d229a_a3e080ad",
+      "revId": "8aa6fea11cc85f68488d82cb6fe55affa3776c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
