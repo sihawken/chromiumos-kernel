@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ada5f9c_32263e5f",
+        "filename": "kernel/time/alarmtimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2023-08-16T00:40:11Z",
+      "side": 1,
+      "message": "My understanding is that this is possible, but only on suspend-to-idle systems. We could utilize the s2idle_loop mechanism, but it would require the RTC driver knowing whether the wake alarm was one of these \"transition alarms\". If a \"transition alarm\" fires, pm_wakeup_event would not be called.\n\nOf course, if the systems that actually use suspend-to-idle don\u0027t actually have this limitation, it\u0027s not worth implementing. Waking up a couple times over a few days isn\u0027t that bad for us, and I\u0027m not sure if any other Linux project sets alarms for more than 1 day in the future.",
+      "revId": "c84ac08278e279eb909b9ef48fc3135401ab4788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
