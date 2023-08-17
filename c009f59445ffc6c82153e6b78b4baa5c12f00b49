@@ -22,6 +22,29 @@
       },
       "revId": "c009f59445ffc6c82153e6b78b4baa5c12f00b49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73df0435_edc18630",
+        "filename": "Documentation/userspace-api/isp.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-08-17T08:07:40Z",
+      "side": 1,
+      "message": "+ fences",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 63
+      },
+      "revId": "c009f59445ffc6c82153e6b78b4baa5c12f00b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
