@@ -190,6 +190,7 @@ struct spi_hid {
 	struct work_struct create_device_work;
 	struct work_struct refresh_device_work;
 	struct work_struct error_work;
+	struct work_struct dev_irq_work;
 
 	struct mutex output_lock;
 	struct mutex power_lock;

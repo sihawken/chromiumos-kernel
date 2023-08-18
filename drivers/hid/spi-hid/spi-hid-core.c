@@ -826,11 +826,7 @@ static void spi_hid_refresh_device_work(struct work_struct *work)
 	}
 
 	if (create_hid) {
-		ret = spi_hid_create_device(shid);
-		if (ret) {
-			dev_err(dev, "%s: Failed to create hid device.", __func__);
-			goto out;
-		}
+		schedule_work(&shid->create_device_work);
 	}
 
 	mutex_lock(&shid->hid_lock);
@@ -875,14 +871,13 @@ static int spi_hid_set_request(struct spi_hid *shid, u8 *arg_buf, u16 arg_len,
 	return spi_hid_sync_request(shid, &report);
 }
 
-static irqreturn_t spi_hid_dev_irq(int irq, void *_shid)
+static void spi_hid_dev_irq_work(struct work_struct *work)
 {
-	struct spi_hid *shid = _shid;
+	struct spi_hid *shid = container_of(work, struct spi_hid, dev_irq_work);
 	struct device *dev = &shid->spi->dev;
 	struct spi_hid_input_header header;
 	int ret = 0;
 
-	trace_spi_hid_dev_irq(shid, irq);
 	trace_spi_hid_header_transfer(shid);
 
 	ret = spi_hid_input_sync(shid, shid->input.header,
@@ -955,6 +950,16 @@ static irqreturn_t spi_hid_dev_irq(int irq, void *_shid)
 	spi_hid_process_input_report(shid, &shid->input);
 
 out:
+	return;
+}
+
+static irqreturn_t spi_hid_dev_irq(int irq, void *_shid)
+{
+	struct spi_hid *shid = _shid;
+
+	trace_spi_hid_dev_irq(shid, irq);
+	schedule_work(&shid->dev_irq_work);
+	
 	return IRQ_HANDLED;
 }
 
@@ -1298,6 +1303,7 @@ int spi_hid_core_probe(struct spi_device *spi, struct spihid_ops *ops,
 	INIT_WORK(&shid->create_device_work, spi_hid_create_device_work);
 	INIT_WORK(&shid->refresh_device_work, spi_hid_refresh_device_work);
 	INIT_WORK(&shid->error_work, spi_hid_error_work);
+	INIT_WORK(&shid->dev_irq_work, spi_hid_dev_irq_work);
 
 	/*
 	 * At the end of probe we initialize the device:
