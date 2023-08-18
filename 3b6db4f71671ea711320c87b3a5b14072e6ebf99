@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc8eedad_e9bc5e58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-08-18T01:52:28Z",
+      "side": 1,
+      "message": "The comments in this CL is being addressed in [CHROMIUM: Documentation/isp: fix uAPI description](https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4792621)",
+      "revId": "3b6db4f71671ea711320c87b3a5b14072e6ebf99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
