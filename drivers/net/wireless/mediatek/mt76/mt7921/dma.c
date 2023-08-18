@@ -238,9 +238,6 @@ int mt7921_wpdma_reset(struct mt7921_dev *dev, bool force)
 	if (err)
 		return err;
 
-	mt76_for_each_q_rx(&dev->mt76, i)
-		mt76_queue_rx_reset(dev, i);
-
 	return 0;
 }
 
