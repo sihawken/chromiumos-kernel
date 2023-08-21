@@ -1,0 +1,227 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2768c63_b3158b22",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-08-21T10:53:47Z",
+      "side": 1,
+      "message": "Please check which ones you actually need, _and_ if any immediate dependencies are missing. Do not depend on transitive dependencies.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e667c6_e1b5181b",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-08-21T10:53:47Z",
+      "side": 1,
+      "message": "Please use bitfields. They are much easier to read.",
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aa84ff5_a8f9278d",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-08-21T10:53:47Z",
+      "side": 1,
+      "message": "I think this should go through the mailbox API. And it should be a proper mailbox with interrupts. If the host system crashes or stalls, the APU firmware would just see a stale value with no timestamp.\n\nAlso maybe this doesn\u0027t belong in the power domain driver.\n\nWith that moved out or changed to mailbox, the mbox syscon is not needed either.",
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b375597_8fc62580",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-08-21T10:53:47Z",
+      "side": 1,
+      "message": "```suggestion\n\tif (!data)\n\t\treturn dev_err_probe(dev, -EINVAL, \"no power domain data\\n\");\n```",
+      "range": {
+        "startLine": 373,
+        "startChar": 2,
+        "endLine": 376,
+        "endChar": 2
+      },
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34961921_d32bd3ea",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-08-21T10:53:47Z",
+      "side": 1,
+      "message": "Put it on the same line. Kernel code style allows up to 100 characters now. Or more if it helps readability.",
+      "range": {
+        "startLine": 378,
+        "startChar": 1,
+        "endLine": 380,
+        "endChar": 21
+      },
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "112f2880_80e0b72e",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-08-21T10:53:47Z",
+      "side": 1,
+      "message": "Drop the braces `{` \u0026 `}`.",
+      "range": {
+        "startLine": 381,
+        "startChar": 1,
+        "endLine": 383,
+        "endChar": 2
+      },
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "304cc817_a2cc0a1a",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-08-21T10:53:47Z",
+      "side": 1,
+      "message": "This deserves a comment on \"why\" a wakeup source is needed.",
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef986234_9ec61127",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-08-21T10:53:47Z",
+      "side": 1,
+      "message": "```suggestion\n\tif (IS_ERR(apusys-\u003evsram_supply)) {\n\t\tif (PTR_ERR(apusys-\u003evsram_supply) !\u003d -ENODEV)\n\t\t\treturn dev_err_probe(dev, PTR_ERR(apusys-\u003evsram_supply), \"vsram_supply fail\\n\");\n\n\t\tapusys-\u003evsram_supply \u003d NULL;\n\t}\n```\n\nAll errors other than `-ENODEV` need to be handled. `-ENODEV` indicates that there\u0027s no regulator supply.",
+      "range": {
+        "startLine": 393,
+        "startChar": 1,
+        "endLine": 400,
+        "endChar": 2
+      },
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55cf5b10_17712775",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-08-21T10:53:47Z",
+      "side": 1,
+      "message": "This is not used anywhere. Please drop.",
+      "range": {
+        "startLine": 402,
+        "startChar": 1,
+        "endLine": 408,
+        "endChar": 1
+      },
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8abc7327_76527d35",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-08-21T10:53:47Z",
+      "side": 1,
+      "message": "Please prefix everything with `mtk_apu_` instead of `apu_`. APU is too generic a term. If any other patches have this, please change them as well.\n\nBayLibre is also working on an APU framework that has everything prefixed with `apu_` and we wouldn\u0027t want them to look alike. That would be very confusing when looking at backtraces.",
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ee51284_be52c639",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-08-21T10:53:47Z",
+      "side": 1,
+      "message": "```suggestion\nMODULE_DESCRIPTION(\"MediaTek APU Power Domain Driver\");\n```",
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
