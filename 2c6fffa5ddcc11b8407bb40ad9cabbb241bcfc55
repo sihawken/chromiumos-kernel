@@ -16,6 +16,24 @@
       "message": "Confused. There is no v4.14.324, and I don\u0027t think there is a release candidate. Why is there a hash tag for it ? What am I missing ?",
       "revId": "2c6fffa5ddcc11b8407bb40ad9cabbb241bcfc55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5e60818_0af8a50a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-08-22T01:55:21Z",
+      "side": 1,
+      "message": "Hi Guenter, could you be more specific? I don\u0027t see anything wrong with this\n release candidate which can be found at stable-rc/linux-4.14.y",
+      "parentUuid": "dd5ca03b_f9c09ed9",
+      "revId": "2c6fffa5ddcc11b8407bb40ad9cabbb241bcfc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
