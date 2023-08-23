@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e6c2645_4d2a0a11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-08-23T21:21:27Z",
+      "side": 1,
+      "message": "Would it make sense to cherry-pick https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3423086 instead?",
+      "revId": "3fcc6d7fe3cd55c21bdb0e3d0a3ac65270f6607b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
