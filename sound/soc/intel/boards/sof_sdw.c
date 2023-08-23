@@ -467,9 +467,13 @@ static const struct dmi_system_id sof_sdw_quirk_table[] = {
 			DMI_MATCH(DMI_SYS_VENDOR, "Google"),
 			DMI_MATCH(DMI_PRODUCT_NAME, "Rex"),
 		},
+<<<<<<< HEAD   (e0cb7b CHROMIUM: msm: camera: jpeg: Replace spin_lock/unlock API wi)
 		.driver_data = (void *)(SOF_SDW_PCH_DMIC |
 					SOF_BT_OFFLOAD_SSP(1) |
 					SOF_SSP_BT_OFFLOAD_PRESENT),
+=======
+		.driver_data = (void *)(SOF_SDW_PCH_DMIC),
+>>>>>>> BRANCH (802aac Linux 6.1.47)
 	},
 	/* LunarLake devices */
 	{
