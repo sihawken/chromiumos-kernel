@@ -16,6 +16,24 @@
       "message": "Would it make sense to cherry-pick https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3423086 instead?",
       "revId": "3fcc6d7fe3cd55c21bdb0e3d0a3ac65270f6607b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb589c52_4f203d03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1496792
+      },
+      "writtenOn": "2023-08-24T02:41:33Z",
+      "side": 1,
+      "message": "\u003e Would it make sense to cherry-pick https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3423086 instead?\n\nIndeed, I totally agree and want to do that.  \nBut the patch already merged before.  \nWe have 2 patches:  \n#1  Mentioned above \"Remove call to chromeos_set_need_recovery\"  \n#2  use GPT try counter\n\nOn v5.10, the sequence is #2 merged at first then #1 is cherry-picked.\nInversely, on v5.15, #2 is the latest commit.  \nOn 5.15, #1 already removed this function. #2 revert this part.\n#2 only revert this part. Other modifications of #1 is kept.  \nOr said, #1 is partially reverted.\n\nAt the same time, same change-ID can\u0027t merged twice.\nSo, I upload this patch and only remove this revert part to make each branch is aligned.",
+      "parentUuid": "1e6c2645_4d2a0a11",
+      "revId": "3fcc6d7fe3cd55c21bdb0e3d0a3ac65270f6607b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
