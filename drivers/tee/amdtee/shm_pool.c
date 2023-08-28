@@ -4,9 +4,53 @@
  */
 
 #include <linux/slab.h>
+<<<<<<< HEAD   (98425d FIXUP: FROMLIST: drm/panel: boe-tv101wum-nl6: Drop macros an)
+=======
+#include <linux/mm.h>
+#include <linux/dma-map-ops.h>
+>>>>>>> CHANGE (98b547 BACKPORT: FROMLIST: tee: amdtee: add support for CMA buffer )
 #include <linux/tee_drv.h>
 #include <linux/psp-sev.h>
 #include "amdtee_private.h"
+
+#if IS_BUILTIN(CONFIG_AMDTEE) && IS_ENABLED(CONFIG_DMA_CMA)
+static void *alloc_from_cma(size_t size)
+{
+
+	int nr_pages = size >> PAGE_SHIFT;
+	struct page *page;
+
+	page = dma_alloc_from_contiguous(NULL, nr_pages, 0, false);
+	if (page)
+		return page_to_virt(page);
+
+	return NULL;
+}
+
+static bool free_from_cma(struct tee_shm *shm)
+{
+
+	int nr_pages;
+	struct page *page;
+
+	if (!dev_get_cma_area(NULL))
+		return false;
+
+	nr_pages = shm->size >> PAGE_SHIFT;
+	page = virt_to_page(shm->kaddr);
+	return dma_release_from_contiguous(NULL, page, nr_pages);
+}
+#else
+static void *alloc_from_cma(size_t size)
+{
+	return NULL;
+}
+
+static bool free_from_cma(struct tee_shm *shm)
+{
+	return false;
+}
+#endif
 
 static int pool_op_alloc(struct tee_shm_pool_mgr *poolm, struct tee_shm *shm,
 			 size_t size)
@@ -15,7 +59,17 @@ static int pool_op_alloc(struct tee_shm_pool_mgr *poolm, struct tee_shm *shm,
 	unsigned long va;
 	int rc;
 
+<<<<<<< HEAD   (98425d FIXUP: FROMLIST: drm/panel: boe-tv101wum-nl6: Drop macros an)
 	va = __get_free_pages(GFP_KERNEL | __GFP_ZERO, order);
+=======
+	size = PAGE_ALIGN(size);
+
+	va = alloc_from_cma(size);
+
+	if (!va)
+		va = alloc_pages_exact(size, GFP_KERNEL | __GFP_ZERO);
+
+>>>>>>> CHANGE (98b547 BACKPORT: FROMLIST: tee: amdtee: add support for CMA buffer )
 	if (!va)
 		return -ENOMEM;
 
@@ -38,7 +92,14 @@ static void pool_op_free(struct tee_shm_pool_mgr *poolm, struct tee_shm *shm)
 {
 	/* Unmap the shared memory from TEE */
 	amdtee_unmap_shmem(shm);
+<<<<<<< HEAD   (98425d FIXUP: FROMLIST: drm/panel: boe-tv101wum-nl6: Drop macros an)
 	free_pages((unsigned long)shm->kaddr, get_order(shm->size));
+=======
+
+	if (!free_from_cma(shm))
+		free_pages_exact(shm->kaddr, shm->size);
+
+>>>>>>> CHANGE (98b547 BACKPORT: FROMLIST: tee: amdtee: add support for CMA buffer )
 	shm->kaddr = NULL;
 }
 
