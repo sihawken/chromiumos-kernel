@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (9f50ec CHROMIUM: config: Disable SRSO mitigations on AMD boards.)
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
  * Copyright (c) 2018-2020, The Linux Foundation. All rights reserved.
@@ -715,3 +716,5 @@ void mhi_unmap_single_use_bb(struct mhi_controller *mhi_cntrl,
 			     struct mhi_buf_info *buf_info);
 
 #endif /* _MHI_INT_H */
+=======
+>>>>>>> BRANCH (1599cb Linux 5.10.192)

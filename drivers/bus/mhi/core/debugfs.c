@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (9f50ec CHROMIUM: config: Disable SRSO mitigations on AMD boards.)
 // SPDX-License-Identifier: GPL-2.0
 /*
  * Copyright (c) 2020, The Linux Foundation. All rights reserved.
@@ -411,3 +412,5 @@ void mhi_debugfs_exit(void)
 {
 	debugfs_remove_recursive(mhi_debugfs_root);
 }
+=======
+>>>>>>> BRANCH (1599cb Linux 5.10.192)
