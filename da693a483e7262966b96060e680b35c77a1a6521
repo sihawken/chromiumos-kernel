@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d0fa9b0_5c25eeb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-08-29T17:23:59Z",
+      "side": 1,
+      "message": "I\u0027d rather reven folks reviewed the change relevant to reven. Maybe split the CL in 2?",
+      "revId": "da693a483e7262966b96060e680b35c77a1a6521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
