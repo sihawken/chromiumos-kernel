@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c45693_6a164ff0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-08-30T03:32:09Z",
+      "side": 1,
+      "message": "Why don\u0027t we just submit https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4792636?",
+      "revId": "e2660d2be32d9e6ff4fec452e80aacd2be59eeca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
