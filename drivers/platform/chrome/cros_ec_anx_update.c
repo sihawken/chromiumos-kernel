@@ -11,15 +11,21 @@
 #include <linux/fs.h>
 #include <linux/init.h>
 #include <linux/miscdevice.h>
+#include <linux/platform_data/cros_ec_anx_update.h>
 #include <linux/platform_data/cros_ec_commands.h>
+#include <linux/platform_data/cros_ec_proto.h>
 #include <linux/platform_device.h>
 
+#define VER_LEN			2
 #define RETIMER_NAME_MAX	64
+#define MAX_BUF_LENGTH		256
+#define ANX7452_FLASH_OCM_VER	0x40
 
 #define DRV_NAME "cros-ec-anx-update"
 
 struct retimer_private {
 	struct cros_ec_dev *ec;
+	struct device *dev;
 	struct cdev cdev;
 	u32 port_num; /* USBC port */
 	u32 slave_addr; /* retimer I2C slave 7bit address */
@@ -36,6 +42,78 @@ struct cros_ec_anx_data {
 	u8 count;
 	struct retimer_private rt[EC_USB_PD_MAX_PORTS];
 };
+
+static long cros_ec_anx_i2c_read(struct retimer_private *rt,
+				 u8 offset,
+				 u8 len,
+				 u8 *data)
+{
+	long size;
+	int ret;
+	struct cros_ec_dev *ec = rt->ec;
+	struct ec_params_i2c_passthru *params;
+	struct ec_response_i2c_passthru *resp;
+	struct ec_params_i2c_passthru_msg *msg;
+	u8 *buf;
+	u8 *pdata;
+
+	buf = kzalloc(MAX_BUF_LENGTH, GFP_KERNEL);
+	if (!buf)
+		return -ENOMEM;
+
+	params = (struct ec_params_i2c_passthru *)buf;
+	resp = (struct ec_response_i2c_passthru *)buf;
+	msg = params->msg;
+
+	params->port = rt->port_num;
+	params->num_msgs = 2;
+	/* Fill msg[0] */
+	msg->addr_flags = rt->slave_addr;
+	msg->len = 1;
+
+	/* Fill msg[1] */
+	msg++;
+	msg->addr_flags = rt->slave_addr | EC_I2C_FLAG_READ;
+	msg->len = len;
+
+	/* header length */
+	size = sizeof(*params) + params->num_msgs * sizeof(*msg);
+	pdata = (u8 *)params + size;
+	/* Fill I2C write data: set I2C offset */
+	*pdata++ = offset;
+
+	ret = cros_ec_cmd(ec->ec_dev, 0, EC_CMD_I2C_PASSTHRU,
+			  params, size + 1, resp, sizeof(*resp) + len);
+	if (ret < 0)
+		goto fail;
+
+	memcpy(data, resp->data, len);
+	ret = 0;
+
+fail:
+	kfree(buf);
+
+	return ret;
+}
+
+static long cros_ec_anx_ioctl_get_ver(struct retimer_private *rt,
+				      void __user *arg)
+{
+	long ret;
+	u8 data[VER_LEN];
+
+	ret = cros_ec_anx_i2c_read(rt, ANX7452_FLASH_OCM_VER, VER_LEN, data);
+	if (ret < 0) {
+		dev_err(rt->dev, "I2C read 2 bytes from 0x%x failed: %ld\n",
+			ANX7452_FLASH_OCM_VER, ret);
+		return ret;
+	}
+
+	if (copy_to_user(arg, data, VER_LEN))
+		return -EFAULT;
+
+	return 0;
+}
 
 static int cros_ec_anx_open(struct inode *inode, struct file *fp)
 {
@@ -65,7 +143,17 @@ static int cros_ec_anx_release(struct inode *inode, struct file *fp)
 static long cros_ec_anx_ioctl(struct file *fp,
 			      unsigned int cmd, unsigned long arg)
 {
-	return 0;
+	struct retimer_private *rt = fp->private_data;
+
+	if (_IOC_TYPE(cmd) != RETIMER_IOC)
+		return -ENOTTY;
+
+	switch (cmd) {
+	case CMD_RETIMER_GET_VER:
+		return cros_ec_anx_ioctl_get_ver(rt, (void __user *)arg);
+	}
+
+	return -ENOTTY;
 }
 
 /*
@@ -135,6 +223,7 @@ int cros_ec_anx_init(struct cros_ec_anx_data *rt_data)
 			return ret;
 		}
 		rt_data->rt[i].ec = rt_data->ec;
+		rt_data->rt[i].dev = rt_data->dev;
 		i++;
 	}
 
