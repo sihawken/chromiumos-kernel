@@ -16,6 +16,24 @@
       "message": "Does this not apply cleanly either?",
       "revId": "5c9266456ea4bf5babe8e7825006994db766a3a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6fcf97b_c5e9974c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393137
+      },
+      "writtenOn": "2023-08-30T17:21:45Z",
+      "side": 1,
+      "message": "this applies fine on 6.1, i just cherrypicked from 5.15, will create a new commit. Will abandon this patch.\n\n@jignesh1.patel@intel.com : can you pls create a new commit for 6.1",
+      "parentUuid": "6ba62363_dea62b54",
+      "revId": "5c9266456ea4bf5babe8e7825006994db766a3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
