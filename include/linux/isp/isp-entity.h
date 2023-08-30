@@ -97,6 +97,8 @@ struct isp_obj_instance {
 	struct isp_obj		nsobj;
 	/** @driver_data: Driver specific data */
 	void			*driver_data;
+	/** @private: ISP pipeline data associated with this instance */
+	void			*private;
 	/** @release_work: Deferred instance release */
 	struct work_struct	release_work;
 };

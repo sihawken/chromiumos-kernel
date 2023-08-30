@@ -915,6 +915,10 @@ int isp_drain_instances(struct isp_pipeline *pipeline)
 		ret = isp_obj_remove_id(&pipeline->objs,
 					ISP_OBJ_TYPE_INSTANCE,
 					isp_obj_id(nsobj));
+		/*
+		 * Note, we ignore instance->private, as operations are
+		 * drained independently.
+		 */
 		if (ret)
 			return ret;
 	}
