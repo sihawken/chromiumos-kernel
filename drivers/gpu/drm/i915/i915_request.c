@@ -1676,10 +1676,42 @@ __i915_request_add_to_timeline(struct i915_request *rq)
 	 * alternatively we use completion fence if gem context has a single
 	 * timeline and this is the first submission of an execbuf IOCTL.
 	 */
+<<<<<<< HEAD   (4e90f9 CHROMIUM: Revert "drm/amdgpu: install stub fence into potent)
 	if (likely(!is_parallel_rq(rq)))
 		prev = __i915_request_ensure_ordering(rq, timeline);
 	else
 		prev = __i915_request_ensure_parallel_ordering(rq, timeline);
+=======
+	prev = to_request(__i915_active_fence_set(&timeline->last_request,
+						  &rq->fence));
+	if (prev && !i915_request_completed(prev)) {
+		/*
+		 * The requests are supposed to be kept in order. However,
+		 * we need to be wary in case the timeline->last_request
+		 * is used as a barrier for external modification to this
+		 * context.
+		 */
+		GEM_BUG_ON(prev->context == rq->context &&
+			   i915_seqno_passed(prev->fence.seqno,
+					     rq->fence.seqno));
+
+		if (is_power_of_2(READ_ONCE(prev->engine)->mask | rq->engine->mask))
+			i915_sw_fence_await_sw_fence(&rq->submit,
+						     &prev->submit,
+						     &rq->submitq);
+		else
+			__i915_sw_fence_await_dma_fence(&rq->submit,
+							&prev->fence,
+							&rq->dmaq);
+		if (rq->engine->schedule)
+			__i915_sched_node_add_dependency(&rq->sched,
+							 &prev->sched,
+							 &rq->dep,
+							 0);
+	}
+	if (prev)
+		i915_request_put(prev);
+>>>>>>> BRANCH (456660 Linux 5.10.193)
 
 	/*
 	 * Make sure that no request gazumped us - if it was allocated after

@@ -1647,6 +1647,7 @@ static inline void vmw_fifo_mem_write(struct vmw_private *vmw, u32 fifo_reg,
 	WRITE_ONCE(*(vmw->fifo_mem + fifo_reg), value);
 }
 
+<<<<<<< HEAD   (4e90f9 CHROMIUM: Revert "drm/amdgpu: install stub fence into potent)
 static inline u32 vmw_fence_read(struct vmw_private *dev_priv)
 {
 	u32 fence;
@@ -1681,6 +1682,18 @@ static inline void vmw_irq_status_write(struct vmw_private *vmw,
 		vmw_write(vmw, SVGA_REG_IRQ_STATUS, status);
 	else
 		outl(status, vmw->io_start + SVGA_IRQSTATUS_PORT);
+=======
+static inline bool vmw_shadertype_is_valid(enum vmw_sm_type shader_model,
+					   u32 shader_type)
+{
+	SVGA3dShaderType max_allowed = SVGA3D_SHADERTYPE_PREDX_MAX;
+
+	if (shader_model >= VMW_SM_5)
+		max_allowed = SVGA3D_SHADERTYPE_MAX;
+	else if (shader_model >= VMW_SM_4)
+		max_allowed = SVGA3D_SHADERTYPE_DX10_MAX;
+	return shader_type >= SVGA3D_SHADERTYPE_MIN && shader_type < max_allowed;
+>>>>>>> BRANCH (456660 Linux 5.10.193)
 }
 
 #endif

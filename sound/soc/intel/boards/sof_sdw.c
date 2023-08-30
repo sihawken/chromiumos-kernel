@@ -62,7 +62,12 @@ static const struct dmi_system_id sof_sdw_quirk_table[] = {
 			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc"),
 			DMI_EXACT_MATCH(DMI_PRODUCT_SKU, "09C6")
 		},
+<<<<<<< HEAD   (4e90f9 CHROMIUM: Revert "drm/amdgpu: install stub fence into potent)
 		.driver_data = (void *)RT711_JD2,
+=======
+		.driver_data = (void *)(RT711_JD2 |
+					SOF_RT715_DAI_ID_FIX),
+>>>>>>> BRANCH (456660 Linux 5.10.193)
 	},
 	{
 		/* early version of SKU 09C6 */
@@ -71,7 +76,12 @@ static const struct dmi_system_id sof_sdw_quirk_table[] = {
 			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc"),
 			DMI_EXACT_MATCH(DMI_PRODUCT_SKU, "0983")
 		},
+<<<<<<< HEAD   (4e90f9 CHROMIUM: Revert "drm/amdgpu: install stub fence into potent)
 		.driver_data = (void *)RT711_JD2,
+=======
+		.driver_data = (void *)(RT711_JD2 |
+					SOF_RT715_DAI_ID_FIX),
+>>>>>>> BRANCH (456660 Linux 5.10.193)
 	},
 	{
 		.callback = sof_sdw_quirk_cb,
@@ -80,6 +90,10 @@ static const struct dmi_system_id sof_sdw_quirk_table[] = {
 			DMI_EXACT_MATCH(DMI_PRODUCT_SKU, "098F"),
 		},
 		.driver_data = (void *)(RT711_JD2 |
+<<<<<<< HEAD   (4e90f9 CHROMIUM: Revert "drm/amdgpu: install stub fence into potent)
+=======
+					SOF_RT715_DAI_ID_FIX |
+>>>>>>> BRANCH (456660 Linux 5.10.193)
 					SOF_SDW_FOUR_SPK),
 	},
 	{
@@ -89,6 +103,10 @@ static const struct dmi_system_id sof_sdw_quirk_table[] = {
 			DMI_EXACT_MATCH(DMI_PRODUCT_SKU, "0990"),
 		},
 		.driver_data = (void *)(RT711_JD2 |
+<<<<<<< HEAD   (4e90f9 CHROMIUM: Revert "drm/amdgpu: install stub fence into potent)
+=======
+					SOF_RT715_DAI_ID_FIX |
+>>>>>>> BRANCH (456660 Linux 5.10.193)
 					SOF_SDW_FOUR_SPK),
 	},
 	/* IceLake devices */
@@ -120,6 +138,7 @@ static const struct dmi_system_id sof_sdw_quirk_table[] = {
 			DMI_EXACT_MATCH(DMI_PRODUCT_SKU, "0A3E")
 		},
 		.driver_data = (void *)(SOF_SDW_TGL_HDMI |
+<<<<<<< HEAD   (4e90f9 CHROMIUM: Revert "drm/amdgpu: install stub fence into potent)
 					RT711_JD2),
 	},
 	{
@@ -142,6 +161,10 @@ static const struct dmi_system_id sof_sdw_quirk_table[] = {
 		.driver_data = (void *)(SOF_SDW_TGL_HDMI |
 					RT711_JD2 |
 					SOF_SDW_FOUR_SPK),
+=======
+					RT711_JD2 |
+					SOF_RT715_DAI_ID_FIX),
+>>>>>>> BRANCH (456660 Linux 5.10.193)
 	},
 	{
 		.callback = sof_sdw_quirk_cb,
@@ -151,6 +174,10 @@ static const struct dmi_system_id sof_sdw_quirk_table[] = {
 		},
 		.driver_data = (void *)(SOF_SDW_TGL_HDMI |
 					RT711_JD2 |
+<<<<<<< HEAD   (4e90f9 CHROMIUM: Revert "drm/amdgpu: install stub fence into potent)
+=======
+					SOF_RT715_DAI_ID_FIX |
+>>>>>>> BRANCH (456660 Linux 5.10.193)
 					SOF_SDW_FOUR_SPK),
 	},
 	{
@@ -189,6 +216,7 @@ static const struct dmi_system_id sof_sdw_quirk_table[] = {
 		},
 		.driver_data = (void *)(SOF_SDW_TGL_HDMI |
 					SOF_SDW_PCH_DMIC |
+<<<<<<< HEAD   (4e90f9 CHROMIUM: Revert "drm/amdgpu: install stub fence into potent)
 					RT711_JD1),
 	},
 	{
@@ -201,6 +229,9 @@ static const struct dmi_system_id sof_sdw_quirk_table[] = {
 		.driver_data = (void *)(SOF_SDW_TGL_HDMI |
 					SOF_SDW_PCH_DMIC |
 					RT711_JD1),
+=======
+					RT711_JD2),
+>>>>>>> BRANCH (456660 Linux 5.10.193)
 	},
 	/* TigerLake-SDCA devices */
 	{
@@ -211,6 +242,10 @@ static const struct dmi_system_id sof_sdw_quirk_table[] = {
 		},
 		.driver_data = (void *)(SOF_SDW_TGL_HDMI |
 					RT711_JD2 |
+<<<<<<< HEAD   (4e90f9 CHROMIUM: Revert "drm/amdgpu: install stub fence into potent)
+=======
+					SOF_RT715_DAI_ID_FIX |
+>>>>>>> BRANCH (456660 Linux 5.10.193)
 					SOF_SDW_FOUR_SPK),
 	},
 	{
@@ -229,7 +264,11 @@ static const struct dmi_system_id sof_sdw_quirk_table[] = {
 			DMI_MATCH(DMI_SYS_VENDOR, "Intel Corporation"),
 			DMI_MATCH(DMI_PRODUCT_NAME, "Alder Lake Client"),
 		},
+<<<<<<< HEAD   (4e90f9 CHROMIUM: Revert "drm/amdgpu: install stub fence into potent)
 		.driver_data = (void *)(RT711_JD2_100K |
+=======
+		.driver_data = (void *)(RT711_JD1 |
+>>>>>>> BRANCH (456660 Linux 5.10.193)
 					SOF_SDW_TGL_HDMI |
 					SOF_SDW_PCH_DMIC |
 					SOF_BT_OFFLOAD_SSP(2) |
