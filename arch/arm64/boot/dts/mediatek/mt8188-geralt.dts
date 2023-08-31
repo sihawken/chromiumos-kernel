@@ -350,28 +350,39 @@
 	clock-frequency = <400000>;
 	status = "okay";
 
-	nau8825: nau8825@1a {
-		#sound-dai-cells = <0>;
-		compatible = "nuvoton,nau8825";
+	// nau8825: nau8825@1a {
+	// 	#sound-dai-cells = <0>;
+	// 	compatible = "nuvoton,nau8825";
+	// 	reg = <0x1a>;
+	// 	interrupt-parent = <&pio>;
+	// 	interrupts = <108 IRQ_TYPE_LEVEL_LOW>;
+	// 	pinctrl-names = "default";
+	// 	pinctrl-0 = <&nau8825_pins_default>;
+
+	// 	nuvoton,jkdet-enable;
+	// 	nuvoton,jkdet-polarity = <1>;
+	// 	nuvoton,vref-impedance = <2>;
+	// 	nuvoton,micbias-voltage = <6>;
+	// 	nuvoton,sar-hysteresis = <1>;
+	// 	nuvoton,sar-voltage = <6>;
+	// 	nuvoton,sar-compare-time = <0>;
+	// 	nuvoton,sar-sampling-time = <0>;
+	// 	nuvoton,short-key-debounce = <2>;
+	// 	nuvoton,jack-insert-debounce = <7>;
+	// 	nuvoton,jack-eject-debounce = <7>;
+	// 	nuvoton,adc-delay-ms = <300>;
+	// 	status = "okay";
+	// };
+
+	rt5682s: rt5682s@1a {
+		compatible = "realtek,rt5682s";
 		reg = <0x1a>;
 		interrupt-parent = <&pio>;
-		interrupts = <108 IRQ_TYPE_LEVEL_LOW>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&nau8825_pins_default>;
-
-		nuvoton,jkdet-enable;
-		nuvoton,jkdet-polarity = <1>;
-		nuvoton,vref-impedance = <2>;
-		nuvoton,micbias-voltage = <6>;
-		nuvoton,sar-hysteresis = <1>;
-		nuvoton,sar-voltage = <6>;
-		nuvoton,sar-compare-time = <0>;
-		nuvoton,sar-sampling-time = <0>;
-		nuvoton,short-key-debounce = <2>;
-		nuvoton,jack-insert-debounce = <7>;
-		nuvoton,jack-eject-debounce = <7>;
-		nuvoton,adc-delay-ms = <300>;
-		status = "okay";
+		interrupts = <108 IRQ_TYPE_EDGE_BOTH>;
+		realtek,jd-src = <1>;
+		// AVDD-supply = <&mt6366_vio18_reg>;
+		// MICVDD-supply = <&pp3300_z2>;
+		#sound-dai-cells = <0>;
 	};
 
 	max98390_rr: max98390@38 {
@@ -809,6 +820,7 @@
 	aud_etdm_hp_on: aud_etdm_hp_on {
 		pins-cmd-dat {
 			pinmux = <PINMUX_GPIO110__FUNC_I0_I2SIN_D0>,
+				 <PINMUX_GPIO114__FUNC_O_I2SO2_MCK>,
 				 <PINMUX_GPIO115__FUNC_B0_I2SO2_BCK>,
 				 <PINMUX_GPIO116__FUNC_B0_I2SO2_WS>,
 				 <PINMUX_GPIO117__FUNC_O_I2SO2_D0>;
@@ -818,6 +830,7 @@
 	aud_etdm_hp_off: aud_etdm_hp_off {
 		pins-cmd-dat {
 			pinmux = <PINMUX_GPIO110__FUNC_B_GPIO110>,
+				 <PINMUX_GPIO114__FUNC_B_GPIO114>,
 				 <PINMUX_GPIO115__FUNC_B_GPIO115>,
 				 <PINMUX_GPIO116__FUNC_B_GPIO116>,
 				 <PINMUX_GPIO117__FUNC_B_GPIO117>;
@@ -1053,12 +1066,12 @@
 		};
 	};
 
-	nau8825_pins_default: nau8825_irq {
-		pins-irq {
-			pinmux = <PINMUX_GPIO108__FUNC_B_GPIO108>;
-			input-enable;
-			};
-	};
+	// nau8825_pins_default: nau8825_irq {
+	// 	pins-irq {
+	// 		pinmux = <PINMUX_GPIO108__FUNC_B_GPIO108>;
+	// 		input-enable;
+	// 		};
+	// };
 
 	mmc1_pins_default: mmc1-pins-default {
 		pins_cmd_dat {
@@ -1236,8 +1249,8 @@
 };
 
 &sound {
-	compatible = "mediatek,mt8188-nau8825";
-	model = "mt8188_m98390_8825";
+	compatible = "mediatek,mt8188-rt5682";
+	model = "mt8188_m98390_5682";
 
 	pinctrl-names = "aud_etdm_hp_on",
 			"aud_etdm_hp_off",
@@ -1260,7 +1273,7 @@
 		"ADDA Capture", "MTKAIF_PIN",
 		"Headphone Jack", "HPOL",
 		"Headphone Jack", "HPOR",
-		"MIC", "Headset Mic",
+		"IN1P", "Headset Mic",
 		"Left Spk", "Front Left BE_OUT",
 		"Right Spk", "Front Right BE_OUT",
 		"Rear Left Spk", "Rear Left BE_OUT",
@@ -1271,7 +1284,7 @@
 		link-name = "ETDM2_OUT_BE";
 		mediatek,clk-provider = "cpu";
 		codec {
-			sound-dai = <&nau8825>;
+			sound-dai = <&rt5682s>;
 		};
 	};
 
@@ -1279,7 +1292,7 @@
 		link-name = "ETDM2_IN_BE";
 		mediatek,clk-provider = "cpu";
 		codec {
-			sound-dai = <&nau8825>;
+			sound-dai = <&rt5682s>;
 		};
 	};
 

@@ -16,7 +16,6 @@
 //   o More testing with other codecs/machines.
 //   o Add more codecs and platforms to ensure good API coverage.
 //   o Support TDM on PCM and I2S
-
 #include <linux/module.h>
 #include <linux/moduleparam.h>
 #include <linux/init.h>
@@ -1253,6 +1252,7 @@ static int soc_init_pcm_runtime(struct snd_soc_card *card,
 
 	/* do machine specific initialization */
 	ret = snd_soc_link_init(rtd);
+	printk("xzq-1256 ret = %d", ret);
 	if (ret < 0)
 		return ret;
 
