@@ -193,6 +193,8 @@ int snd_usb_init_pitch(struct snd_usb_audio *chip,
 {
 	int err;
 
+	dev_err(&chip->dev->dev, "whale pid[%04x] vid[%04x] audioformat: %08x", USB_ID_VENDOR(chip->usb_id), USB_ID_PRODUCT(chip->usb_id), fmt->attributes);
+
 	/* if endpoint doesn't have pitch control, bail out */
 	if (!(fmt->attributes & UAC_EP_CS_ATTR_PITCH_CONTROL))
 		return 0;

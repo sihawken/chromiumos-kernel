@@ -1687,7 +1687,12 @@ void snd_usb_audioformat_attributes_quirk(struct snd_usb_audio *chip,
 		/* mic works only when ep packet size is set to wMaxPacketSize */
 		fp->attributes |= UAC_EP_CS_ATTR_FILL_MAX;
 		break;
-
+	// Shokz Shokz Loop110 Opencomm2 UC Bluetooth dongle
+	case USB_ID(0x3511,0x2b1e):
+		if (stream == SNDRV_PCM_STREAM_CAPTURE) {
+			fp->attributes &= ~UAC_EP_CS_ATTR_PITCH_CONTROL;
+		}
+		break;
 	}
 }
 
