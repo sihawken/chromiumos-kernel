@@ -64,6 +64,7 @@ mei_pxp_receive_message(struct device *dev, void *buffer, size_t size, u8 vtag)
 {
 	struct mei_cl_device *cldev;
 	ssize_t byte;
+	int ret;
 
 	if (!dev || !buffer)
 		return -EINVAL;
@@ -73,9 +74,21 @@ mei_pxp_receive_message(struct device *dev, void *buffer, size_t size, u8 vtag)
 	byte = mei_cldev_recv_vtag(cldev, buffer, size, &vtag);
 	if (byte < 0) {
 		dev_dbg(dev, "mei_cldev_recv failed. %zd\n", byte);
-		return byte;
+		if (byte != -ENOMEM)
+			goto out;
+
+		ret = mei_cldev_disable(cldev);
+		if (ret < 0) {
+			dev_dbg(dev, "mei_cldev_disable failed %d\n", ret);
+			goto out;
+		}
+
+		ret = mei_cldev_enable(cldev);
+		if (ret < 0)
+			dev_dbg(dev, "mei_cldev_enable failed %d\n", ret);
 	}
 
+out:
 	return byte;
 }
 
