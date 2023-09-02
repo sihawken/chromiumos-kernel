@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd6eac83_175cee02",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3266,
+      "author": {
+        "id": 1537632
+      },
+      "writtenOn": "2023-09-02T04:01:45Z",
+      "side": 1,
+      "message": "the panic should be this line. If data is NULL you can\u0027t do the casting due to kernel NULL pointer dereference.",
+      "revId": "19b3216144f612b487ee02f32b0954aee164624b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
