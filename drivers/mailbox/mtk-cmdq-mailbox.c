@@ -345,6 +345,44 @@ static int cmdq_remove(struct platform_device *pdev)
 	clk_bulk_disable_unprepare(cmdq->gce_num, cmdq->clocks);
 	return 0;
 }
+static void cmdq_dump_pkt_buffer(struct cmdq_task *task)
+{
+	int i;
+
+	for (i = 0; i < task->pkt->cmd_buf_size; i += 8) {
+		pr_info("cmd_buf[%03d](pc:0x%08x)=0x%08x %08x",
+			i / 8, task->pkt->pa_base + i,
+			readl(task->pkt->va_base + i + 4),
+			readl(task->pkt->va_base + i));
+	}
+}
+
+void cmdq_mbox_dbg(struct mbox_chan *chan)
+{
+	struct cmdq *cmdq = dev_get_drvdata(chan->mbox->dev);
+	struct cmdq_thread *thread = (struct cmdq_thread *)chan->con_priv;
+	struct cmdq_task *task, *tmp;
+	u32 curr_pa, task_end_pa;
+
+	if ((thread->base - cmdq->base) != 0x100)
+		return;
+
+	curr_pa = readl(thread->base + CMDQ_THR_CURR_ADDR) << cmdq->shift_pa;
+
+	pr_info("EN:0x%x,CURR_PC:0x%x\n",
+		readl(thread->base + CMDQ_THR_ENABLE_TASK), curr_pa);
+
+	list_for_each_entry_safe(task, tmp, &thread->task_busy_list,
+				 list_entry) {
+		task_end_pa = task->pa_base + task->pkt->cmd_buf_size;
+		if (curr_pa >= task->pa_base && curr_pa < task_end_pa) {
+			pr_info("==========START DUMP BUFFER==========\n");
+			cmdq_dump_pkt_buffer(task);
+			pr_info("===========DUMP BUFFER END===========\n");
+			break;
+		}
+	}
+}
 
 static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 {
@@ -385,6 +423,8 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 		writel(thread->priority, thread->base + CMDQ_THR_PRIORITY);
 		writel(CMDQ_THR_IRQ_EN, thread->base + CMDQ_THR_IRQ_ENABLE);
 		writel(CMDQ_THR_ENABLED, thread->base + CMDQ_THR_ENABLE_TASK);
+		if ((thread->base - cmdq->base) == 0x100)
+			pr_info("thread:0 enabled! pa_base:0x%x\n", task->pa_base);
 	} else {
 		WARN_ON(cmdq_thread_suspend(cmdq, thread) < 0);
 		curr_pa = readl(thread->base + CMDQ_THR_CURR_ADDR) <<

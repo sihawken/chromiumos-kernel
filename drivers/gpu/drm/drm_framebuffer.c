@@ -24,6 +24,7 @@
 #include <linux/uaccess.h>
 
 #include <drm/drm_atomic.h>
+#include <drm/drm_atomic_helper.h>
 #include <drm/drm_atomic_uapi.h>
 #include <drm/drm_auth.h>
 #include <drm/drm_debugfs.h>
@@ -1016,8 +1017,11 @@ retry:
 
 		drm_atomic_set_fb_for_plane(plane_state, NULL);
 		ret = drm_atomic_set_crtc_for_plane(plane_state, NULL);
-		if (ret)
+		if (ret) {
+			drm_dbg_kms(dev, "drm_atomic_set_crtc_for_plane([PLANE:%d:%s], NULL crtc) fail!\n",
+					plane_state->crtc->base.id, plane_state->crtc->name);
 			goto unlock;
+		}
 
 		plane_mask |= drm_plane_mask(plane);
 	}
