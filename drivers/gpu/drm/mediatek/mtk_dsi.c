@@ -618,6 +618,8 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	int ret;
 	u32 bit_per_pixel;
 
+	pr_notice("[steelix] %d %s \n", __LINE__, __func__);
+
 	if (++dsi->refcount != 1)
 		return 0;
 
@@ -671,6 +673,7 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	mtk_dsi_set_vm_cmd(dsi);
 	mtk_dsi_config_vdo_timing(dsi);
 	mtk_dsi_set_interrupt_enable(dsi);
+	pr_notice("[steelix] %d %s \n", __LINE__, __func__);
 
 	return 0;
 err_disable_engine_clk:
@@ -736,10 +739,13 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 	if (dsi->enabled)
 		return;
 
+	pr_notice("[steelix] %d %s \n", __LINE__, __func__);
 	mtk_dsi_lane_ready(dsi);
 	mtk_dsi_set_mode(dsi);
 	mtk_dsi_clk_hs_mode(dsi, 1);
+	pr_notice("[steelix] %d %s \n", __LINE__, __func__);
 
+	writel(0x11, dsi->regs + 0x178);
 	mtk_dsi_start(dsi);
 
 	dsi->enabled = true;
