@@ -346,6 +346,18 @@ static int cmdq_remove(struct platform_device *pdev)
 	return 0;
 }
 
+void cmdq_mbox_dbg(struct mbox_chan *chan)
+{
+	struct cmdq *cmdq = dev_get_drvdata(chan->mbox->dev);
+	struct cmdq_thread *thread = (struct cmdq_thread *)chan->con_priv;
+
+	if ((thread->base - cmdq->base) == 0x100)
+		pr_info("thread:0,EN:0x%x,PC:0x%x,END:0x%x\n",
+			readl(thread->base + CMDQ_THR_ENABLED),
+			readl(thread->base + CMDQ_THR_CURR_ADDR) << cmdq->shift_pa,
+			readl(thread->base + CMDQ_THR_END_ADDR) << cmdq->shift_pa);
+}
+
 static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 {
 	struct cmdq_pkt *pkt = (struct cmdq_pkt *)data;
@@ -385,6 +397,8 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 		writel(thread->priority, thread->base + CMDQ_THR_PRIORITY);
 		writel(CMDQ_THR_IRQ_EN, thread->base + CMDQ_THR_IRQ_ENABLE);
 		writel(CMDQ_THR_ENABLED, thread->base + CMDQ_THR_ENABLE_TASK);
+		if ((thread->base - cmdq->base) == 0x100)
+			pr_info("thread:0 enabled! task->pa_base:0x%x\n", task->pa_base);
 	} else {
 		WARN_ON(cmdq_thread_suspend(cmdq, thread) < 0);
 		curr_pa = readl(thread->base + CMDQ_THR_CURR_ADDR) <<

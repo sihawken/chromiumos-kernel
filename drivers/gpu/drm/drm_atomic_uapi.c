@@ -216,7 +216,7 @@ drm_atomic_set_crtc_for_plane(struct drm_plane_state *plane_state,
 			       plane->base.id, plane->name, plane_state,
 			       crtc->base.id, crtc->name);
 	else
-		drm_dbg_atomic(plane->dev,
+		drm_dbg_kms(plane->dev,
 			       "Link [PLANE:%d:%s] state %p to [NOCRTC]\n",
 			       plane->base.id, plane->name, plane_state);
 
@@ -246,7 +246,7 @@ drm_atomic_set_fb_for_plane(struct drm_plane_state *plane_state,
 			       fb->base.id, plane->base.id, plane->name,
 			       plane_state);
 	else
-		drm_dbg_atomic(plane->dev,
+		drm_dbg_kms(plane->dev,
 			       "Set [NOFB] for [PLANE:%d:%s] state %p\n",
 			       plane->base.id, plane->name, plane_state);
 

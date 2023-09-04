@@ -17,4 +17,6 @@ struct mtk_mdp_rdma_cfg {
 	int		color_encoding;
 };
 
+unsigned int mtk_mdp_rdma_get_layer_addr(struct device *dev);
+
 #endif // __MTK_MDP_RDMA_H__
