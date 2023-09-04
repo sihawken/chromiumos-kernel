@@ -93,14 +93,14 @@ struct mtk_drm_gem_obj *mtk_drm_gem_create_from_heap(struct drm_device *dev,
 	attach = dma_buf_attach(dma_buf, priv->dma_dev);
 	if (IS_ERR(attach)) {
 		DRM_ERROR("attach fail, return\n");
-		dma_heap_buffer_free(dma_buf);
+		dma_buf_put(dma_buf);
 		goto err_gem_free;
 	}
 	sgt = dma_buf_map_attachment(attach, DMA_BIDIRECTIONAL);
 	if (IS_ERR(sgt)) {
 		DRM_ERROR("map failed, detach and return\n");
 		dma_buf_detach(dma_buf, attach);
-		dma_heap_buffer_free(dma_buf);
+		dma_buf_put(dma_buf);
 		goto err_gem_free;
 	}
 	obj->import_attach = attach;
@@ -118,7 +118,7 @@ struct mtk_drm_gem_obj *mtk_drm_gem_create_from_heap(struct drm_device *dev,
 			DRM_ERROR("map failed, ret=%d\n", ret);
 			dma_buf_unmap_attachment(attach, sgt, DMA_BIDIRECTIONAL);
 			dma_buf_detach(dma_buf, attach);
-			dma_heap_buffer_free(dma_buf);
+			dma_buf_put(dma_buf);
 			mtk_gem->kvaddr = NULL;
 		} else
 			mtk_gem->kvaddr = map.vaddr;
