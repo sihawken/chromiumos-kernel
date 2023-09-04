@@ -354,6 +354,21 @@ void mtk_ovl_layer_off(struct device *dev, unsigned int idx,
 		      DISP_REG_OVL_RDMA_CTRL(idx));
 }
 
+void mtk_ovl_layer_off_fb(struct device *dev, unsigned int idx,
+			   unsigned int addr)
+{
+	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
+
+	if (readl(DISP_REG_OVL_ADDR(ovl, idx)) == addr) {
+		pr_info("%s %d: fb addr(0x%lx) in layer %d\n",
+			__func__, __LINE__, addr, idx);
+		mtk_ddp_write_mask(NULL, 0, &ovl->cmdq_reg, ovl->regs,
+				   DISP_REG_OVL_SRC_CON, BIT(idx));
+		mtk_ddp_write(NULL, 0, &ovl->cmdq_reg, ovl->regs,
+			      DISP_REG_OVL_RDMA_CTRL(idx));
+	}
+}
+
 static unsigned int ovl_fmt_convert(struct mtk_disp_ovl *ovl, unsigned int fmt)
 {
 	/* The return value in switch "MEM_MODE_INPUT_FORMAT_XXX"

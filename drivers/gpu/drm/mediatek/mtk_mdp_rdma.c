@@ -145,6 +145,13 @@ static void mtk_mdp_rdma_fifo_config(struct device *dev, struct cmdq_pkt *cmdq_p
 			   FLD_EXT_PREULTRA_EN | FLD_COMMAND_DIV);
 }
 
+unsigned int mtk_mdp_rdma_get_layer_addr(struct device *dev)
+{
+	struct mtk_mdp_rdma *priv = dev_get_drvdata(dev);
+
+	return readl(priv->regs + MDP_RDMA_SRC_BASE_0);
+}
+
 void mtk_mdp_rdma_start(struct device *dev, struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_mdp_rdma *priv = dev_get_drvdata(dev);

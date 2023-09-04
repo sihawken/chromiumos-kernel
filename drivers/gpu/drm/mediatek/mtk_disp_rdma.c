@@ -290,6 +290,23 @@ void mtk_rdma_layer_config(struct device *dev, unsigned int idx,
 
 }
 
+void mtk_rdma_layer_off_fb(struct device *dev, unsigned int idx,
+			   unsigned int addr)
+{
+	struct mtk_disp_rdma *rdma = dev_get_drvdata(dev);
+
+	if (readl(rdma->regs + DISP_RDMA_MEM_START_ADDR) == addr) {
+		pr_info("%s %d: fb addr(0x%lx) in layer %d\n",
+			__func__, __LINE__, addr, idx);
+		mtk_ddp_write_mask(NULL, 0, &rdma->cmdq_reg, rdma->regs,
+				   DISP_REG_RDMA_GLOBAL_CON, RDMA_MODE_MEMORY);
+		mtk_ddp_write(NULL, 0, &rdma->cmdq_reg, rdma->regs,
+			      DISP_RDMA_MEM_GMC_SETTING_0);
+		mtk_ddp_write(NULL, 0, &rdma->cmdq_reg, rdma->regs,
+			      DISP_RDMA_MEM_START_ADDR);
+	}
+}
+
 static int mtk_disp_rdma_bind(struct device *dev, struct device *master,
 			      void *data)
 {

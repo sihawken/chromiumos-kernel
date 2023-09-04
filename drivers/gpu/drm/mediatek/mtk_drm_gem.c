@@ -13,6 +13,7 @@
 #include <drm/drm_gem_cma_helper.h>
 #include <drm/drm_prime.h>
 
+#include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_drv.h"
 #include "mtk_drm_gem.h"
 
@@ -87,9 +88,8 @@ struct mtk_drm_gem_obj *mtk_drm_gem_create(struct drm_device *dev,
 	if (alloc_kmap)
 		mtk_gem->kvaddr = mtk_gem->cookie;
 
-	DRM_DEBUG_DRIVER("cookie = %p dma_addr = %pad size = %zu\n",
-			 mtk_gem->cookie, &mtk_gem->dma_addr,
-			 size);
+	pr_info("[%s %d]cookie = %p, dma_addr = 0x%lx, size = %zu\n",
+		__func__, __LINE__, mtk_gem->cookie, &mtk_gem->dma_addr, size);
 
 	return mtk_gem;
 
@@ -101,8 +101,17 @@ err_gem_free:
 
 void mtk_drm_gem_free_object(struct drm_gem_object *obj)
 {
+	int i;
 	struct mtk_drm_gem_obj *mtk_gem = to_mtk_gem_obj(obj);
 	struct mtk_drm_private *priv = obj->dev->dev_private;
+	struct mtk_ddp_comp *comp = &priv->ddp_comp[0];
+
+	if (comp && comp->dev == priv->dma_dev)
+		for (i = 0; i < mtk_ddp_comp_layer_nr(comp); i++)
+			mtk_ddp_comp_layer_off_fb(comp, i, (unsigned int)mtk_gem->dma_addr);
+
+	dev_info(priv->dma_dev, "[%s %d]: cookie = %p, dma_addr = 0x%lx, size = %zu\n",
+			__func__, __LINE__, mtk_gem->cookie, mtk_gem->dma_addr, obj->size);
 
 	if (mtk_gem->sg)
 		drm_prime_gem_destroy(obj, mtk_gem->sg);
