@@ -19,7 +19,7 @@
 #define CS35L41_DEV2_NAME	"i2c-CSC3541:02"
 #define CS35L41_DEV3_NAME	"i2c-CSC3541:03"
 
-void cs35l41_set_dai_link(struct snd_soc_dai_link *link);
+int cs35l41_set_dai_link(struct device *dev, struct snd_soc_dai_link *link);
 void cs35l41_set_codec_conf(struct snd_soc_card *card);
 
 #endif /* __SOF_CIRRUS_COMMON_H */
