@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f251a276_47e08a64",
+        "filename": "fs/proc/latsense.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2023-09-05T22:08:27Z",
+      "side": 1,
+      "message": "Can move put_task_struct before if and remove below put_task_struct.",
+      "revId": "e324a393c390684dc44272b96d12e2ef57983482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
