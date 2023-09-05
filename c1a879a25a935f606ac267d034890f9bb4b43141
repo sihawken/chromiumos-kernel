@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e754035d_ebc40d76",
+        "filename": "drivers/dma-buf/heaps/mtk_secure_heap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1584967
+      },
+      "writtenOn": "2023-09-05T18:34:28Z",
+      "side": 1,
+      "message": "I wonder if you could do this just once instead of for every buffer. The name doesn\u0027t change and neither does the `tee_ctx`. That also would eliminate the name allocation for each buffer. But I\u0027m not familiar enough with the TEE API to know if you could unref it separately (I assume the `TZCMD_MEM_SECURECM_UNREF` is how it\u0027s freed since I don\u0027t see a `kfree` for `name` in the release path).",
+      "revId": "c1a879a25a935f606ac267d034890f9bb4b43141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c14971d6_4a749ef7",
+        "filename": "drivers/dma-buf/heaps/mtk_secure_heap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1584967
+      },
+      "writtenOn": "2023-09-05T18:34:28Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it make sense to do this in `mtk_sec_heap_init`? (Or at least try to do it there first)",
+      "range": {
+        "startLine": 305,
+        "startChar": 1,
+        "endLine": 313,
+        "endChar": 2
+      },
+      "revId": "c1a879a25a935f606ac267d034890f9bb4b43141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
