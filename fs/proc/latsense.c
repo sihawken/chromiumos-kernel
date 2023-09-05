@@ -72,9 +72,35 @@ sched_latsense_write(struct file *file, const char __user *buf,
 	return count;
 }
 
+static int sched_latsense_access(struct task_struct *task) {
+	const struct cred *cred = current_cred();
+	const struct cred *tcred = __task_cred(task);
+
+	if (uid_eq(cred->euid, tcred->suid) ||
+			uid_eq(cred->euid, tcred->uid) ||
+			uid_eq(cred->uid, tcred->suid) ||
+			uid_eq(cred->uid, tcred->uid) ||
+			capable(CAP_SYS_NICE)) {
+		return 0;
+	}
+
+	return -EACCES;
+}
+
 static int sched_latsense_open(struct inode *inode, struct file *filp)
 {
+	struct task_struct *p;
 	int ret;
+
+	if (filp->f_mode & FMODE_WRITE) {
+		p = get_proc_task(inode);
+		ret = sched_latsense_access(p);
+		if (ret < 0) {
+			put_task_struct(p);
+			return ret;
+		}
+		put_task_struct(p);
+	}
 
 	ret = single_open(filp, sched_latsense_show, NULL);
 	if (!ret) {
