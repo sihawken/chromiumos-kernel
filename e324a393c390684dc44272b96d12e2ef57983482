@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad168e99_1115730a",
+        "filename": "fs/proc/latsense.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2023-09-05T22:20:19Z",
+      "side": 1,
+      "message": "Just some things to check out (some may not be an issue)\n\n1. Shouldn\u0027t you call this with rcu_read_lock() ? AFAICS, creds can disappear. See for example __ptrace_may_access() which calls __task_cred() under rcu_read_lock.\n\n2. Also since you made it group-writeable, houldn\u0027t you also do:\n            gid_eq(cred-\u003egid, tcred-\u003eegid) \u0026\u0026\n            gid_eq(cred-\u003egid, tcred-\u003esgid) \u0026\u0026\n            gid_eq(cred-\u003egid, tcred-\u003egid))\n\n3. Also lastly, I am not sure but shouldn\u0027t you do:\n            uid_eq(cred-\u003euid, tcred-\u003eeuid)\n            \nI have seen that done in other code similar to this.",
+      "revId": "e324a393c390684dc44272b96d12e2ef57983482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f251a276_47e08a64",
         "filename": "fs/proc/latsense.c",
         "patchSetId": 2
