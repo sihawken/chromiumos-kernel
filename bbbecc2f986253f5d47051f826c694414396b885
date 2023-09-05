@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c2cd04e_d7753a09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2023-09-05T18:49:26Z",
+      "side": 1,
+      "message": "lalithkraj@ - Looks like you only approved part of this chain. PTAL. \n\nThanks.",
+      "revId": "bbbecc2f986253f5d47051f826c694414396b885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
