@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6537ca9_171e6ee8",
+        "filename": "fs/proc/latsense.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-09-06T17:32:04Z",
+      "side": 1,
+      "message": "Would it be possible to use any existing functions in kernel do validate these? Something like generic_permission() ? that way we need not worry about permission checks changes made outside of this file. I haven\u0027t gone through the code to see if there is any such function that could be reused, but thought of noting it down here",
+      "revId": "e324a393c390684dc44272b96d12e2ef57983482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f251a276_47e08a64",
         "filename": "fs/proc/latsense.c",
         "patchSetId": 2
