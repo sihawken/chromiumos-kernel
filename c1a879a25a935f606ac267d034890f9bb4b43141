@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "039a0075_f579c5e0",
+        "filename": "drivers/dma-buf/heaps/mtk_secure_heap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2023-09-06T00:53:22Z",
+      "side": 1,
+      "message": "Yes. Thanks. This code has been removed at 4838201.\nI will squash them before sending upstream.",
+      "parentUuid": "e754035d_ebc40d76",
+      "revId": "c1a879a25a935f606ac267d034890f9bb4b43141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c14971d6_4a749ef7",
         "filename": "drivers/dma-buf/heaps/mtk_secure_heap.c",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2023-09-05T18:34:28Z",
       "side": 1,
       "message": "Wouldn\u0027t it make sense to do this in `mtk_sec_heap_init`? (Or at least try to do it there first)",
+      "range": {
+        "startLine": 305,
+        "startChar": 1,
+        "endLine": 313,
+        "endChar": 2
+      },
+      "revId": "c1a879a25a935f606ac267d034890f9bb4b43141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7682ac76_842e489a",
+        "filename": "drivers/dma-buf/heaps/mtk_secure_heap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2023-09-06T00:53:22Z",
+      "side": 1,
+      "message": "The TEE probe later than this dmabuf heap, And this file is not a platform driver, the PROBE_DEFER doesn\u0027t work. thus I have to put it here currently.",
+      "parentUuid": "c14971d6_4a749ef7",
       "range": {
         "startLine": 305,
         "startChar": 1,
