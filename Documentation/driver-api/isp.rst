@@ -99,19 +99,25 @@ interrupt handler.
 Openness Policy
 ===============
 
-The ISP framework follows the Linux standard openness policy. It puts
-the following requirement to the kernel and the user-space stack.
+The ISP framework has some requirements before a driver can be included.
 
-* The kernel driver source code must be disclosed.
-* There must be at least one open source implementation of user stack
-  that can be used to provide the minimal functionalities to
-  applications.
+It is expected that all ISP drivers can be used with an Open Source userspace
+stack. That stack might have some binary blobs for the "Auto Algoriths", but
+the input and the output of such blobs should be well documented; and the blobs
+should not access the ISP by itself.
 
-The ISP framework defines the minimal functionalities as follows. The
-quality of the image must be good enough to be used in photo capturing
-applications and/or video applications. What is not part of the
-disclosure requirement is the disclosure of hardware interface
-(registers).
+The Open Source userspace should be ready when the driver is merged and should
+be good enough to use the ISPs for video-conferencing or static imaging.
+Userspaces based on libcamera are greatly preferred than other custom
+implementations.
+
+This Open Source stack is the only way that users have a warranty that their
+hardware will work after the vendors have stopped their support.
+
+Vendors are welcome to also provide proprietary userspaces using the same uAPI
+exposed by KCAM. Vendors can have exclusive features in these userspaces,
+allowing them to compete in consumer distros like Android.
+
 
 Driver API Reference
 ====================
