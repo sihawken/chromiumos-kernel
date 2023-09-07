@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60a2abc5_90c8d588",
+        "filename": "fs/proc/latsense.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2023-09-07T23:12:04Z",
+      "side": 1,
+      "message": "Should it be PTRACE_MODE_ATTACH_REALCREDS ?\n\nPer \"man ptrace\", ATTACH_REALCREDS is for write operations.\n\nAlso, since there is only single user of sched_latesense_access(), it could move moved into the below function.\n\nOther than these points, LGTM.",
+      "revId": "3b061c73067157d500628a32b6caf1317d1cd9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
