@@ -8499,6 +8499,18 @@ static inline void init_sd_lb_stats(struct sd_lb_stats *sds)
 	};
 }
 
+#ifdef CONFIG_HAVE_KVM_CPU_PRESSURE
+extern unsigned long arch_kvm_get_cpu_pressure(int cpu);
+
+/* Return the vCPU pressure normalized by cpu capacity */
+static unsigned long host_cpu_pressure(int cpu, unsigned long capacity)
+{
+	return (arch_kvm_get_cpu_pressure(cpu) * capacity)  >> 10;
+}
+#else
+#define host_cpu_pressure(cpu)  (0)
+#endif
+
 static unsigned long scale_rt_capacity(int cpu)
 {
 	struct rq *rq = cpu_rq(cpu);
@@ -8520,6 +8532,7 @@ static unsigned long scale_rt_capacity(int cpu)
 	used = READ_ONCE(rq->avg_rt.util_avg);
 	used += READ_ONCE(rq->avg_dl.util_avg);
 	used += thermal_load_avg(rq);
+	used += host_cpu_pressure(cpu, max);
 
 	if (unlikely(used >= max))
 		return 1;
