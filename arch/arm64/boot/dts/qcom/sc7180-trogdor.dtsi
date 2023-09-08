@@ -34,6 +34,25 @@
 			};
 		};
 	};
+
+	connector {
+		compatible = "usb-a-connector";
+
+		port {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			usb_a0_hs: endpoint@0 {
+				reg = <0>;
+				remote-endpoint = <&hub_dsp3_hs>;
+			};
+
+			usb_a0_ss: endpoint@1 {
+				reg = <1>;
+				remote-endpoint = <&hub_dsp3_ss>;
+			};
+		};
+	};
 };
 
 /*
@@ -662,6 +681,62 @@ ap_ec_spi: &spi6 {
 			#size-cells = <0>;
 		};
 
+		typec-switch {
+			compatible = "google,cros-ec-typec-switch";
+			mode-switch;
+
+			ports {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				port@0 {
+					reg = <0>;
+					#address-cells = <1>;
+					#size-cells = <0>;
+
+					dp_ml0_ml1: endpoint@0 {
+						reg = <0>;
+						remote-endpoint = <&mdss_dp_out>;
+						data-lanes = <0 1>;
+					};
+				};
+
+				port@1 {
+					reg = <1>;
+					#address-cells = <1>;
+					#size-cells = <0>;
+
+					usb_c0_ss_rxtx: endpoint@0 {
+						reg = <0>;
+						remote-endpoint = <&hub_dsp2_ss>;
+					};
+
+					usb_c1_ss_rxtx: endpoint@1 {
+						reg = <1>;
+						remote-endpoint = <&hub_dsp4_ss>;
+					};
+				};
+
+				port@2 {
+					reg = <2>;
+					#address-cells = <1>;
+					#size-cells = <0>;
+
+					cros_typec_c0_ss: endpoint@0 {
+						reg = <0>;
+						remote-endpoint = <&usb_c0_ss>;
+					};
+
+					cros_typec_c1_ss: endpoint@1 {
+						reg = <1>;
+						remote-endpoint = <&usb_c1_ss>;
+						data-lanes = <2 3 0 1>;
+					};
+				};
+			};
+
+		};
+
 		typec {
 			compatible = "google,cros-ec-typec";
 			#address-cells = <1>;
@@ -674,6 +749,25 @@ ap_ec_spi: &spi6 {
 				power-role = "dual";
 				data-role = "host";
 				try-power-role = "source";
+
+				ports {
+					#address-cells = <1>;
+					#size-cells = <0>;
+
+					port@0 {
+						reg = <0>;
+						usb_c0_hs: endpoint {
+							remote-endpoint = <&hub_dsp2_hs>;
+						};
+					};
+
+					port@1 {
+						reg = <1>;
+						usb_c0_ss: endpoint {
+							remote-endpoint = <&cros_typec_c0_ss>;
+						};
+					};
+				};
 			};
 
 			usb_c1: connector@1 {
@@ -683,6 +777,25 @@ ap_ec_spi: &spi6 {
 				power-role = "dual";
 				data-role = "host";
 				try-power-role = "source";
+
+				ports {
+					#address-cells = <1>;
+					#size-cells = <0>;
+
+					port@0 {
+						reg = <0>;
+						usb_c1_hs: endpoint {
+							remote-endpoint = <&hub_dsp4_hs>;
+						};
+					};
+
+					port@1 {
+						reg = <1>;
+						usb_c1_ss: endpoint {
+							remote-endpoint = <&cros_typec_c1_ss>;
+						};
+					};
+				};
 			};
 		};
 	};
@@ -820,6 +933,7 @@ hp_i2c: &i2c9 {
 &mdss_dp_out {
 	data-lanes = <0 1>;
 	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000>;
+	remote-endpoint = <&dp_ml0_ml1>;
 };
 
 &mdss_dsi0 {
@@ -990,6 +1104,31 @@ ap_spi_fp: &spi10 {
 		reg = <1>;
 		vdd-supply = <&pp3300_hub>;
 		peer-hub = <&usb_hub_3_x>;
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				hub_dsp2_hs: endpoint@1 {
+					reg = <1>;
+					remote-endpoint = <&usb_c0_hs>;
+				};
+
+				hub_dsp3_hs: endpoint@2 {
+					reg = <2>;
+					remote-endpoint = <&usb_a0_hs>;
+				};
+
+				hub_dsp4_hs: endpoint@3 {
+					reg = <3>;
+					remote-endpoint = <&usb_c1_hs>;
+				};
+			};
+		};
 	};
 
 	/* 3.x hub on port 2 */
@@ -998,6 +1137,32 @@ ap_spi_fp: &spi10 {
 		reg = <2>;
 		vdd-supply = <&pp3300_hub>;
 		peer-hub = <&usb_hub_2_x>;
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				hub_dsp2_ss: endpoint@1 {
+					reg = <1>;
+					remote-endpoint = <&usb_c0_ss_rxtx>;
+				};
+
+				hub_dsp3_ss: endpoint@2 {
+					reg = <2>;
+					remote-endpoint = <&usb_a0_ss>;
+				};
+
+				hub_dsp4_ss: endpoint@3 {
+					reg = <3>;
+					remote-endpoint = <&usb_c1_ss_rxtx>;
+				};
+			};
+		};
 	};
 };
 
