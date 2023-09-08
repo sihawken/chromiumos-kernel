@@ -16,6 +16,24 @@
       "message": "Jeremy, I am seeing Rafael has a subsequence fix 65539eb on top of yours, do we need to pick that together.",
       "revId": "38ee4cd90d061909d1364525b2db33027c928f14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89adbfe9_5409dcb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1542640
+      },
+      "writtenOn": "2023-09-08T20:19:11Z",
+      "side": 1,
+      "message": "Good question. Is there any chromeOS system using suspend-to-idle ?",
+      "parentUuid": "b63bfe11_33b79493",
+      "revId": "38ee4cd90d061909d1364525b2db33027c928f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
