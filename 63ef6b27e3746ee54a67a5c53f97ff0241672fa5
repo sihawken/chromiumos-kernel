@@ -16,6 +16,24 @@
       "message": "lgtm. Please file an issue to reland CHROMIUM changes in the future.",
       "revId": "63ef6b27e3746ee54a67a5c53f97ff0241672fa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5733b43e_e8b6e395",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2023-09-08T08:23:53Z",
+      "side": 1,
+      "message": "This one for reland: 290855308",
+      "parentUuid": "c44b1e88_025c3d3c",
+      "revId": "63ef6b27e3746ee54a67a5c53f97ff0241672fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
