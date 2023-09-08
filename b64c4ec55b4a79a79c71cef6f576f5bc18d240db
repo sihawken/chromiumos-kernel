@@ -22,6 +22,30 @@
       },
       "revId": "b64c4ec55b4a79a79c71cef6f576f5bc18d240db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92093641_134540af",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-09-08T21:59:45Z",
+      "side": 1,
+      "message": "Yes, and disabled in the next CL. The reverts are clean.",
+      "parentUuid": "5f11eec6_549ab297",
+      "range": {
+        "startLine": 489,
+        "startChar": 0,
+        "endLine": 489,
+        "endChar": 14
+      },
+      "revId": "b64c4ec55b4a79a79c71cef6f576f5bc18d240db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
