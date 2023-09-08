@@ -15,10 +15,6 @@
 #include <media/v4l2-device.h>
 #include <media/videobuf2-v4l2.h>
 
-#ifdef USING_MTK_V4L2_HEADER
-#include <linux/mtk-v4l2-controls.h>
-#endif
-
 // AIE 3.X
 
 #ifdef CONFIG_INTERCONNECT_MTK_EXTENSION
@@ -561,6 +557,18 @@
 
 #define POSE_LOOP_NUM 3
 
+#define KERNEL_SPACE_RLT 0
+#define FLD_CUR_LANDMARK 11
+
+/*
+ * The base for the mediatek FD driver controls.
+ * We reserve 16 controls for this driver.
+ */
+#ifdef V4L2_CID_USER_MTK_FD_BASE
+#undef V4L2_CID_USER_MTK_FD_BASE
+#endif
+#define V4L2_CID_USER_MTK_FD_BASE		(V4L2_CID_USER_BASE + 0x1fd0)
+
 struct aie_static_info_element {
 	unsigned int fd_wdma_size[output_WDMA_WRA_num];
 	unsigned int out_xsize_plus_1;
@@ -610,6 +618,38 @@ enum aie_input_degree {
 
 
 /* align v4l2 user space interface */
+#if KERNEL_SPACE_RLT
+struct FDRESULT {
+  u16 anchor_x0[MAX_FACE_NUM];
+  u16 anchor_x1[MAX_FACE_NUM];
+  u16 anchor_y0[MAX_FACE_NUM];
+  u16 anchor_y1[MAX_FACE_NUM];
+  signed short rop_landmark_score0[MAX_FACE_NUM];
+  signed short rop_landmark_score1[MAX_FACE_NUM];
+  signed short rop_landmark_score2[MAX_FACE_NUM];
+  signed short anchor_score[MAX_FACE_NUM];
+  signed short rip_landmark_score0[MAX_FACE_NUM];
+  signed short rip_landmark_score1[MAX_FACE_NUM];
+  signed short rip_landmark_score2[MAX_FACE_NUM];
+  signed short rip_landmark_score3[MAX_FACE_NUM];
+  signed short rip_landmark_score4[MAX_FACE_NUM];
+  signed short rip_landmark_score5[MAX_FACE_NUM];
+  signed short rip_landmark_score6[MAX_FACE_NUM];
+  u16 face_result_index[MAX_FACE_NUM];
+  u16 anchor_index[MAX_FACE_NUM];
+  u32 fd_partial_result;
+};
+
+struct fd_result {
+	u16 fd_pyramid0_num;
+	u16 fd_pyramid1_num;
+	u16 fd_pyramid2_num;
+	u16 fd_total_num;
+    struct FDRESULT PYRAMID0_RESULT;
+    struct FDRESULT PYRAMID1_RESULT;
+    struct FDRESULT PYRAMID2_RESULT;
+};
+#else
 struct fd_result {
 	u16 fd_pyramid0_num;
 	u16 fd_pyramid1_num;
@@ -619,15 +659,49 @@ struct fd_result {
 	u8 rpn63_rlt[MAX_FACE_NUM][RLT_NUM];
 	u8 rpn95_rlt[MAX_FACE_NUM][RLT_NUM];
 };
-
+#endif
 /* align v4l2 user space interface */
+#if KERNEL_SPACE_RLT
+struct RACERESULT {
+  signed short RESULT[4][64];  // RESULT[Channel][Feature]
+};
+
+struct GENDERRESULT {
+  signed short RESULT[2][64];  // RESULT[Channel][Feature]
+};
+
+struct MERGED_RACERESULT {
+  signed short RESULT[4];  // RESULT[Feature]
+};
+
+struct MERGED_GENDERRESULT {
+  signed short RESULT[2];  // RESULT[Feature]
+};
+
+struct MERGED_AGERESULT {
+  signed short RESULT[2];  // RESULT[Feature]
+};
+
+struct MERGED_IS_INDIANRESULT {
+  signed short RESULT[2];  // RESULT[Feature]
+};
+
+struct attr_result {
+  struct GENDERRESULT GENDER_RESULT;
+  struct RACERESULT RACE_RESULT;
+  struct MERGED_AGERESULT MERGED_AGE_RESULT;
+  struct MERGED_GENDERRESULT MERGED_GENDER_RESULT;
+  struct MERGED_IS_INDIANRESULT MERGED_IS_INDIAN_RESULT;
+  struct MERGED_RACERESULT MERGED_RACE_RESULT;
+};
+#else
 struct attr_result {
 	u8 rpn17_rlt[GENDER_OUT];
 	u8 rpn20_rlt[GENDER_OUT];
 	u8 rpn22_rlt[GENDER_OUT];
 	u8 rpn25_rlt[GENDER_OUT];
 };
-
+#endif
 struct aie_roi {
 	u32 x1;
 	u32 y1;
@@ -643,9 +717,23 @@ struct aie_padding {
 };
 
 // AIE 3.X
+#if KERNEL_SPACE_RLT
+struct FLD_LANDMARK{
+  u16 x;
+  u16 y;
+};
+struct fld_result {
+  struct FLD_LANDMARK fld_landmark[FLD_CUR_LANDMARK];
+  u16 fld_out_rip;
+  u16 fld_out_rop;
+  u16 confidence;
+  signed short blinkscore;
+};
+#else
 struct fld_result {
 	u8 fld_rlt[fld_max_frame][fld_output_size];
 };
+#endif
 
 // AIE 3.X
 struct fld_crop_rip_rop {
@@ -684,7 +772,11 @@ struct aie_enq_info {
 	struct fd_result fd_out;
 	struct attr_result attr_out;
 // AIE 3.X
+#if KERNEL_SPACE_RLT
+	struct fld_result fld_out[fld_max_frame];
+#else
 	struct fld_result fld_out;
+#endif
 	u32 irq_status;
 };
 

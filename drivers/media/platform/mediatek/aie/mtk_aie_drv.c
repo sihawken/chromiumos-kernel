@@ -3108,6 +3108,7 @@ void aie_irqhandle(struct mtk_aie_dev *fd)
 	readl(fd->fd_base + AIE_INT_REG);
 }
 
+#if KERNEL_SPACE_RLT
 static u16 aie_get_hi16(unsigned int value) {
 	return (value & 0xFFFF0000) >> 16;
 }
@@ -3116,16 +3117,31 @@ static u16 aie_get_lo16(unsigned int value) {
 	return value & 0xFFFF;
 }
 
+static signed short aie_refine_s16_value(signed short value) {
+  int16_t result = 0;
+
+  if ((value & 0x200) >> 9)
+    result = (value | 0xFE00);
+  else
+    result = value;
+
+  return result;
+}
+#endif
+
 /* return aie_cfg to user space */
 void aie_get_fd_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 {
+#if KERNEL_SPACE_RLT
 	void *fd_pym_result[PYM_NUM] = {NULL, NULL, NULL};
+	unsigned int* pto12 = NULL;
+	unsigned int i = 0, j = 0;
+    struct FDRESULT* prst = NULL;
+    signed short landmark = 0;
+#endif
 	u32 fd_result_hw = 0, fd_result_1_hw = 0;
 	u32 fd_total_num = 0;
 	u32 fd_pyramid_num[PYM_NUM] = {0,0,0};
-	unsigned int* pto12 = NULL;
-	unsigned int i = 0, j = 0;
-	unsigned short x0 = 0,x1 = 0,y0 = 0,y1 = 0;
 
 	aie_cfg->sel_mode = fd->base_para->sel_mode;
 	aie_cfg->rotate_degree = fd->base_para->rotate_degree;
@@ -3151,6 +3167,83 @@ void aie_get_fd_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 	aie_cfg->fd_out.fd_pyramid1_num = fd_pyramid_num[1];
 	aie_cfg->fd_out.fd_pyramid2_num = fd_pyramid_num[2];
 
+#if KERNEL_SPACE_RLT
+	switch (fd->aie_cfg->number_of_pyramid ) {
+	case 1:
+		fd_pym_result[2] = fd->dma_para->fd_out_hw_va[rpn0_loop_num][0];
+		break;
+	case 2:
+		fd_pym_result[1] = fd->dma_para->fd_out_hw_va[rpn0_loop_num][0];
+		fd_pym_result[2] = fd->dma_para->fd_out_hw_va[rpn1_loop_num][0];
+		break;
+	case 3:
+		fd_pym_result[0] = fd->dma_para->fd_out_hw_va[rpn0_loop_num][0];
+		fd_pym_result[1] = fd->dma_para->fd_out_hw_va[rpn1_loop_num][0];
+		fd_pym_result[2] = fd->dma_para->fd_out_hw_va[rpn2_loop_num][0];
+		break;
+	default:
+		dev_info(fd->dev, "Wrong number_of_pyramid\n");
+		break;
+	}
+
+	for (i = 0; i < 3; i++) {
+	  for (j = 0; j < fd_pyramid_num[i]; j++) {
+        if (i == 0)
+          prst = &aie_cfg->fd_out.PYRAMID0_RESULT;
+        else if (i == 1)
+          prst = &aie_cfg->fd_out.PYRAMID1_RESULT;
+        else if (i == 2)
+          prst = &aie_cfg->fd_out.PYRAMID2_RESULT;
+
+		pto12 = (unsigned int*)fd_pym_result[i] + 12 * j;
+
+        prst->anchor_x0[j] = aie_get_lo16(*(pto12 + 0));
+        prst->anchor_y0[j] = aie_get_hi16(*(pto12 + 0));
+        prst->anchor_x1[j] = aie_get_lo16(*(pto12 + 1));
+        prst->anchor_y1[j] = aie_get_hi16(*(pto12 + 1));
+
+		if(prst->anchor_x1[j] == 0 || prst->anchor_y1[j] == 0) {
+          dev_err(fd->dev,"wrong coordinate: i=%d j=%d M:%d %d %d %d\n",
+		  i,j,prst->anchor_x0[j],prst->anchor_x1[j],prst->anchor_y0[j],prst->anchor_y1[j]);
+          goto error_out;
+        }
+
+        /* ROP result at 1st run */
+        landmark = (*(pto12 + 2) & 0x3FF);
+        prst->rop_landmark_score0[j] = aie_refine_s16_value(landmark);
+        landmark = ((*(pto12 + 2) & 0xFFC00) >> 10);
+        prst->rop_landmark_score1[j] = aie_refine_s16_value(landmark);
+        landmark = ((*(pto12 + 2) & 0x3FF00000) >> 20);
+        prst->rop_landmark_score2[j] = aie_refine_s16_value(landmark);
+
+        prst->anchor_score[j] = aie_refine_s16_value(*(pto12 + 9) & 0x3FF);
+
+        /* RIP result at 1st run */
+        landmark = ((*(pto12 + 9) & 0xFFC00) >> 10);
+        prst->rip_landmark_score0[j] = aie_refine_s16_value(landmark);
+        landmark = ((*(pto12 + 9) & 0x3FF00000) >> 20);
+        prst->rip_landmark_score1[j] = aie_refine_s16_value(landmark);
+        landmark =
+            ((*(pto12 + 9) & 0xC0000000) >> 30) | ((*(pto12 + 10) & 0xFF) << 2);
+        prst->rip_landmark_score2[j] = aie_refine_s16_value(landmark);
+        landmark = ((*(pto12 + 10) & 0x3FF00) >> 8);
+        prst->rip_landmark_score3[j] = aie_refine_s16_value(landmark);
+        landmark = ((*(pto12 + 10) & 0xFFC0000) >> 18);
+        prst->rip_landmark_score4[j] = aie_refine_s16_value(landmark);
+        landmark = ((*(pto12 + 10) & 0xF0000000) >> 28) |
+                   ((*(pto12 + 11) & 0x3F) << 4);
+        prst->rip_landmark_score5[j] = aie_refine_s16_value(landmark);
+        landmark = ((*(pto12 + 11) & 0xFFC0) >> 6);
+        prst->rip_landmark_score6[j] = aie_refine_s16_value(landmark);
+        prst->face_result_index[j] = ((*(pto12 + 11) & 0xFFF0000) >> 16);
+        prst->anchor_index[j] = ((*(pto12 + 11) & 0x70000000) >> 28);
+
+        prst->fd_partial_result = fd_pyramid_num[i];
+	  }
+	}
+error_out:
+	return;
+#else
 	memcpy(aie_cfg->fd_out.rpn31_rlt,
 	       fd->dma_para->fd_out_hw_va[rpn2_loop_num][0],
 	       sizeof(aie_cfg->fd_out.rpn31_rlt));
@@ -3160,37 +3253,7 @@ void aie_get_fd_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 	memcpy(aie_cfg->fd_out.rpn95_rlt,
 	       fd->dma_para->fd_out_hw_va[rpn0_loop_num][0],
 	       sizeof(aie_cfg->fd_out.rpn95_rlt));
-
-	switch (fd->aie_cfg->number_of_pyramid ) {
-	case 1:
-		fd_pym_result[2] = aie_cfg->fd_out.rpn95_rlt;
-		break;
-	case 2:
-		fd_pym_result[1] = aie_cfg->fd_out.rpn95_rlt;
-		fd_pym_result[2] = aie_cfg->fd_out.rpn63_rlt;
-		break;
-	case 3:
-		fd_pym_result[0] = aie_cfg->fd_out.rpn95_rlt;
-		fd_pym_result[1] = aie_cfg->fd_out.rpn63_rlt;
-		fd_pym_result[2] = aie_cfg->fd_out.rpn31_rlt;
-		break;
-	default:
-		dev_info(fd->dev, "Wrong number_of_pyramid\n");
-		break;
-	}
-	for (i = 0; i < 3; i++) {
-		for (j = 0; j < fd_pyramid_num[i]; j++) {
-			pto12 = (unsigned int*)fd_pym_result[i] + 12 * j;
-			x0 = aie_get_lo16(*(pto12 + 0));
-			y0 = aie_get_hi16(*(pto12 + 0));
-			x1 = aie_get_lo16(*(pto12 + 1));
-			y1 = aie_get_hi16(*(pto12 + 1));
-			if(x1 == 0 || y1 == 0) {
-				dev_info(fd->dev,"HW face i=%d j=%d M:%d %d %d %d\n",i,j,x0,x1,y0,y1);
-				break;
-			}
-		}
-	}
+#endif
 
 }
 
@@ -3224,7 +3287,29 @@ void aie_get_attr_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 		(u32 *)fd->dma_para->isIndian_out_hw_va[fd->attr_para->r_idx];
 	attr_race_result =
 		(u32 *)fd->dma_para->race_out_hw_va[fd->attr_para->r_idx];
+#if KERNEL_SPACE_RLT
+    aie_cfg->attr_out.MERGED_AGE_RESULT.RESULT[0] =
+        aie_get_lo16(*attr_age_result);
+    aie_cfg->attr_out.MERGED_AGE_RESULT.RESULT[1] =
+        aie_get_hi16(*attr_age_result);
 
+    aie_cfg->attr_out.MERGED_GENDER_RESULT.RESULT[0] =
+        aie_get_lo16(*attr_gender_result);
+    aie_cfg->attr_out.MERGED_GENDER_RESULT.RESULT[1] =
+        aie_get_hi16(*attr_gender_result);
+
+    aie_cfg->attr_out.MERGED_IS_INDIAN_RESULT.RESULT[0] =
+        aie_get_lo16(*attr_isIndian_result);
+    aie_cfg->attr_out.MERGED_IS_INDIAN_RESULT.RESULT[1] =
+        aie_get_hi16(*attr_isIndian_result);
+
+    aie_cfg->attr_out.MERGED_RACE_RESULT.RESULT[0] =
+        aie_get_lo16(*attr_race_result);
+    aie_cfg->attr_out.MERGED_RACE_RESULT.RESULT[1] =
+        aie_get_hi16(*attr_race_result);
+    aie_cfg->attr_out.MERGED_RACE_RESULT.RESULT[2] =
+        aie_get_lo16(*(attr_race_result + 1));
+#else
 	memcpy(aie_cfg->attr_out.rpn17_rlt, attr_age_result,
 	       sizeof(aie_cfg->attr_out.rpn17_rlt));
 	memcpy(aie_cfg->attr_out.rpn20_rlt, attr_gender_result,
@@ -3233,16 +3318,50 @@ void aie_get_attr_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 	       sizeof(aie_cfg->attr_out.rpn22_rlt));
 	memcpy(aie_cfg->attr_out.rpn25_rlt, attr_race_result,
 	       sizeof(aie_cfg->attr_out.rpn25_rlt));
-
+#endif
 	fd->attr_para->r_idx = (fd->attr_para->r_idx + 1) % MAX_ENQUE_FRAME_NUM;
 }
 
 void aie_get_fld_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 {
+#if KERNEL_SPACE_RLT
+    int i = 0, j = 0;
+	u16 *out_parsing = NULL;
+    u8 fld_rlt[fld_max_frame][fld_output_size];
+#endif
 	aie_cfg->irq_status = readl(fd->fd_base + AIE_INT_EN_REG);
+#if KERNEL_SPACE_RLT
+	memcpy(fld_rlt,
+	       fd->fld_para->fld_output_va[0],
+	       sizeof(fld_rlt));
 
+    for (j = 0; j < aie_cfg->fld_face_num; j++) {
+
+	  out_parsing = (unsigned short *)&fld_rlt[j][0];
+      for (i = 0; i < FLD_CUR_LANDMARK; i++) {
+        aie_cfg->fld_out[j].fld_landmark[i].x = *out_parsing;
+        aie_cfg->fld_out[j].fld_landmark[i].y = *(out_parsing + 1);
+
+        if (i % 2)
+          out_parsing = out_parsing + 6;
+        else
+          out_parsing = out_parsing + 2;
+      }
+	  out_parsing = (unsigned short *)&fld_rlt[j][0];
+      if (FLD_CUR_LANDMARK % 2)
+        out_parsing = out_parsing + ((FLD_CUR_LANDMARK + 1) / 2) * 8;
+      else
+        out_parsing = out_parsing + (FLD_CUR_LANDMARK / 2) * 8;
+
+      aie_cfg->fld_out[j].fld_out_rop = *out_parsing;
+      aie_cfg->fld_out[j].fld_out_rip = *(out_parsing + 1);
+      aie_cfg->fld_out[j].confidence = *(out_parsing + 2);
+      aie_cfg->fld_out[j].blinkscore = *(out_parsing + 3);
+    }
+#else
 	memcpy(aie_cfg->fld_out.fld_rlt,
 	       fd->fld_para->fld_output_va[0],
 	       sizeof(aie_cfg->fld_out.fld_rlt));
+#endif
 }
 

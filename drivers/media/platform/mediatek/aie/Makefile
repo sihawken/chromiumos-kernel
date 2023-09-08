@@ -16,12 +16,6 @@ ccflags-$(CONFIG_VIDEO_MTK_AIE) += -I$(DEVICE_MODULES_PATH)/drivers/media/platfo
 endif
 endif
 
-ifneq ($(DEVICE_MODULES_PATH), )
-ccflags-$(CONFIG_VIDEO_MTK_AIE) += -I$(DEVICE_MODULES_PATH)/include/uapi
-ccflags-$(CONFIG_VIDEO_MTK_AIE) += -I$(DEVICE_MODULES_PATH)/include/uapi/linux
-subdir-ccflags-y += -DUSING_MTK_V4L2_HEADER
-endif
-
 mtk_aie-$(CONFIG_VIDEO_MTK_AIE) += mtk_aie_53.o
 mtk_aie-$(CONFIG_VIDEO_MTK_AIE) += mtk_aie_drv.o
 
