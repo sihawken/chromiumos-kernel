@@ -1425,29 +1425,17 @@ static int isp_op_instruction_add(struct isp_pipeline *pipeline,
 		return -EINVAL;
 
 	if (req->instruction != ISP_OP_NULL_PTR) {
-		struct isp_rw_instruction insn;
 		uintptr_t __user *addr;
 
 		addr = u64_to_user_ptr(req->instruction);
 		op->exec_instruction_addr = addr;
-		/* Make sure we can access instruction */
-		if (copy_from_user(&insn, addr, sizeof(insn)))
-			goto error;
 	}
 
 	if (req->notifier_list != ISP_OP_NULL_PTR) {
-		struct isp_notifier_list notifiers;
 		uintptr_t __user *addr;
-		size_t size;
 
 		addr = u64_to_user_ptr(req->notifier_list);
 		op->exec_notifier_list_addr = addr;
-		size = sizeof(notifiers);
-		if (copy_from_user(&notifiers, addr, size))
-			goto error;
-
-		if (notifiers.num_entries == 0)
-			goto error;
 	}
 
 	if (req->entity != ISP_OP_NO_ENTITY) {
