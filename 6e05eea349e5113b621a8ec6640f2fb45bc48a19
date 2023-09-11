@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a62a96a_e83dc2af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-09-11T10:13:44Z",
+      "side": 1,
+      "message": "Hi reviewers,\n\nWe need to land the revert in M118.  See b/299249634#comment17 for the details. \n Please help to CR+2 if it makes sense to you.",
+      "revId": "6e05eea349e5113b621a8ec6640f2fb45bc48a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
