@@ -279,7 +279,7 @@
 			opp-hz = /bits/ 64 <774000000>;
 			opp-microvolt = <675000>;
 			opp-level = <14>;
-			required-opps = <&opp2_01>;
+			required-opps = <&opp2_00>;
 		};
 
 		opp0_02: opp-875000000 {
@@ -293,7 +293,7 @@
 			opp-hz = /bits/ 64 <975000000>;
 			opp-microvolt = <725000>;
 			opp-level = <12>;
-			required-opps = <&opp2_03>;
+			required-opps = <&opp2_02>;
 		};
 
 		opp0_04: opp-1075000000 {
@@ -307,7 +307,7 @@
 			opp-hz = /bits/ 64 <1175000000>;
 			opp-microvolt = <775000>;
 			opp-level = <10>;
-			required-opps = <&opp2_05>;
+			required-opps = <&opp2_04>;
 		};
 
 		opp0_06: opp-1275000000 {
@@ -321,7 +321,7 @@
 			opp-hz = /bits/ 64 <1375000000>;
 			opp-microvolt = <825000>;
 			opp-level = <8>;
-			required-opps = <&opp2_07>;
+			required-opps = <&opp2_06>;
 		};
 
 		opp0_08: opp-1500000000 {
@@ -335,7 +335,7 @@
 			opp-hz = /bits/ 64 <1618000000>;
 			opp-microvolt = <875000>;
 			opp-level = <6>;
-			required-opps = <&opp2_09>;
+			required-opps = <&opp2_08>;
 		};
 
 		opp0_10: opp-1666000000 {
@@ -349,7 +349,7 @@
 			opp-hz = /bits/ 64 <1733000000>;
 			opp-microvolt = <925000>;
 			opp-level = <4>;
-			required-opps = <&opp2_11>;
+			required-opps = <&opp2_10>;
 		};
 
 		opp0_12: opp-1800000000 {
@@ -363,7 +363,7 @@
 			opp-hz = /bits/ 64 <1866000000>;
 			opp-microvolt = <981250>;
 			opp-level = <2>;
-			required-opps = <&opp2_13>;
+			required-opps = <&opp2_12>;
 		};
 
 		opp0_14: opp-1933000000 {
@@ -396,7 +396,7 @@
 			opp-hz = /bits/ 64 <835000000>;
 			opp-microvolt = <693750>;
 			opp-level = <14>;
-			required-opps = <&opp2_01>;
+			required-opps = <&opp2_00>;
 		};
 
 		opp1_02: opp-919000000 {
@@ -410,7 +410,7 @@
 			opp-hz = /bits/ 64 <1002000000>;
 			opp-microvolt = <743750>;
 			opp-level = <12>;
-			required-opps = <&opp2_03>;
+			required-opps = <&opp2_02>;
 		};
 
 		opp1_04: opp-1085000000 {
@@ -424,7 +424,7 @@
 			opp-hz = /bits/ 64 <1169000000>;
 			opp-microvolt = <800000>;
 			opp-level = <10>;
-			required-opps = <&opp2_05>;
+			required-opps = <&opp2_04>;
 		};
 
 		opp1_06: opp-1308000000 {
@@ -438,7 +438,7 @@
 			opp-hz = /bits/ 64 <1419000000>;
 			opp-microvolt = <875000>;
 			opp-level = <8>;
-			required-opps = <&opp2_07>;
+			required-opps = <&opp2_06>;
 		};
 
 		opp1_08: opp-1530000000 {
@@ -452,7 +452,7 @@
 			opp-hz = /bits/ 64 <1670000000>;
 			opp-microvolt = <956250>;
 			opp-level = <6>;
-			required-opps = <&opp2_09>;
+			required-opps = <&opp2_08>;
 		};
 
 		opp1_10: opp-1733000000 {
@@ -466,7 +466,7 @@
 			opp-hz = /bits/ 64 <1796000000>;
 			opp-microvolt = <1012500>;
 			opp-level = <4>;
-			required-opps = <&opp2_11>;
+			required-opps = <&opp2_10>;
 		};
 
 		opp1_12: opp-1860000000 {
@@ -480,7 +480,7 @@
 			opp-hz = /bits/ 64 <1923000000>;
 			opp-microvolt = <1062500>;
 			opp-level = <2>;
-			required-opps = <&opp2_13>;
+			required-opps = <&opp2_12>;
 		};
 
 		opp1_14: opp-1986000000 {
@@ -503,92 +503,92 @@
 		opp-shared;
 
 		opp2_00: opp-500000000 {
-			opp-hz = /bits/ 64 <500000000>;
-			opp-microvolt = <600000>;
+			opp-hz = /bits/ 64 <1050000000>;
+			opp-microvolt = <843750>;
 			opp-level = <15>;
 		};
 
 		opp2_01: opp-560000000 {
-			opp-hz = /bits/ 64 <560000000>;
-			opp-microvolt = <675000>;
+			opp-hz = /bits/ 64 <1073000000>;
+			opp-microvolt = <850000>;
 			opp-level = <14>;
 		};
 
 		opp2_02: opp-612000000 {
-			opp-hz = /bits/ 64 <612000000>;
-			opp-microvolt = <693750>;
+			opp-hz = /bits/ 64 <1096000000>;
+			opp-microvolt = <856250>;
 			opp-level = <13>;
 		};
 
 		opp2_03: opp-682000000 {
-			opp-hz = /bits/ 64 <682000000>;
-			opp-microvolt = <718750>;
+			opp-hz = /bits/ 64 <1120000000>;
+			opp-microvolt = <862500>;
 			opp-level = <12>;
 		};
 
 		opp2_04: opp-752000000 {
-			opp-hz = /bits/ 64 <752000000>;
-			opp-microvolt = <743750>;
+			opp-hz = /bits/ 64 <1143000000>;
+			opp-microvolt = <881250>;
 			opp-level = <11>;
 		};
 
 		opp2_05: opp-822000000 {
-			opp-hz = /bits/ 64 <822000000>;
-			opp-microvolt = <768750>;
+			opp-hz = /bits/ 64 <1166000000>;
+			opp-microvolt = <893750>;
 			opp-level = <10>;
 		};
 
 		opp2_06: opp-875000000 {
-			opp-hz = /bits/ 64 <875000000>;
-			opp-microvolt = <781250>;
+			opp-hz = /bits/ 64 <1190000000>;
+			opp-microvolt = <906250>;
 			opp-level = <9>;
 		};
 
 		opp2_07: opp-927000000 {
-			opp-hz = /bits/ 64 <927000000>;
-			opp-microvolt = <800000>;
+			opp-hz = /bits/ 64 <1213000000>;
+			opp-microvolt = <918750>;
 			opp-level = <8>;
 		};
 
 		opp2_08: opp-980000000 {
-			opp-hz = /bits/ 64 <980000000>;
-			opp-microvolt = <818750>;
+			opp-hz = /bits/ 64 <1236000000>;
+			opp-microvolt = <937500>;
 			opp-level = <7>;
 		};
 
 		opp2_09: opp-1050000000 {
-			opp-hz = /bits/ 64 <1050000000>;
-			opp-microvolt = <843750>;
+			opp-hz = /bits/ 64 <1260000000>;
+			opp-microvolt = <950000>;
 			opp-level = <6>;
 		};
 
 		opp2_10: opp-1120000000 {
-			opp-hz = /bits/ 64 <1120000000>;
-			opp-microvolt = <862500>;
+			opp-hz = /bits/ 64 <1283000000>;
+			opp-microvolt = <962500>;
 			opp-level = <5>;
 		};
 
 		opp2_11: opp-1155000000 {
-			opp-hz = /bits/ 64 <1155000000>;
-			opp-microvolt = <887500>;
+			opp-hz = /bits/ 64 <1306000000>;
+			opp-microvolt = <975000>;
 			opp-level = <4>;
 		};
 
 		opp2_12: opp-1190000000 {
-			opp-hz = /bits/ 64 <1190000000>;
-			opp-microvolt = <906250>;
+			opp-hz = /bits/ 64 <1330000000>;
+			opp-microvolt = <993750>;
 			opp-level = <3>;
 		};
 
 		opp2_13: opp-1260000000 {
-			opp-hz = /bits/ 64 <1260000000>;
-			opp-microvolt = <950000>;
+			opp-hz = /bits/ 64 <1353000000>;
+			opp-microvolt = <1006250>;
 			opp-level = <2>;
 		};
 
 		opp2_14: opp-1330000000 {
-			opp-hz = /bits/ 64 <1330000000>;
-			opp-microvolt = <993750>;
+			opp-hz = /bits/ 64 <1376000000>;
+			opp-microvolt = <1018750>;
 			opp-level = <1>;
 		};
 
