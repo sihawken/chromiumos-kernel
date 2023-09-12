@@ -557,7 +557,7 @@
 
 #define POSE_LOOP_NUM 3
 
-#define KERNEL_SPACE_RLT 0
+#define KERNEL_SPACE_RLT 1
 #define FLD_CUR_LANDMARK 11
 
 /*
