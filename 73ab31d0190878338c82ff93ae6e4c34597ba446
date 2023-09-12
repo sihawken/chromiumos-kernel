@@ -16,6 +16,24 @@
       "message": "Committing anything into this branch doesn\u0027t really make much if any sense since no one will ever look into it.",
       "revId": "73ab31d0190878338c82ff93ae6e4c34597ba446",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b51f2b_08d0cbf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-09-12T23:11:03Z",
+      "side": 1,
+      "message": "Abandoned. How do we land that CL in upstream branch?",
+      "parentUuid": "1cc933ff_10929d2e",
+      "revId": "73ab31d0190878338c82ff93ae6e4c34597ba446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
