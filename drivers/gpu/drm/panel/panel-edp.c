@@ -376,6 +376,8 @@ static int panel_edp_suspend(struct device *dev)
 {
 	struct panel_edp *p = dev_get_drvdata(dev);
 
+	dump_stack();
+	dev_err(dev, "xxxiong %s: %u\n", __func__, __LINE__);
 	gpiod_set_value_cansleep(p->enable_gpio, 0);
 	regulator_disable(p->supply);
 	p->unprepared_time = ktime_get_boottime();
@@ -432,6 +434,7 @@ static int panel_edp_prepare_once(struct panel_edp *p)
 		return err;
 	}
 
+	dev_err(dev, "xxxiong %s: %u\n", __func__, __LINE__);
 	gpiod_set_value_cansleep(p->enable_gpio, 1);
 
 	delay = p->desc->delay.hpd_reliable;
@@ -460,6 +463,7 @@ static int panel_edp_prepare_once(struct panel_edp *p)
 			if (err != -ETIMEDOUT)
 				dev_err(dev,
 					"error waiting for hpd GPIO: %d\n", err);
+			dev_err(dev, "xxxiong %s: %u\n", __func__, __LINE__);
 			goto error;
 		}
 	}
@@ -469,6 +473,7 @@ static int panel_edp_prepare_once(struct panel_edp *p)
 	return 0;
 
 error:
+	dev_err(dev, "xxxiong %s: %u\n", __func__, __LINE__);
 	gpiod_set_value_cansleep(p->enable_gpio, 0);
 	regulator_disable(p->supply);
 	p->unprepared_time = ktime_get_boottime();
@@ -488,7 +493,10 @@ static int panel_edp_resume(struct device *dev)
 	int ret;
 	int try;
 
+	dump_stack();
+	dev_err(dev, "xxxiong %s: %u\n", __func__, __LINE__);
 	for (try = 0; try < MAX_PANEL_PREPARE_TRIES; try++) {
+		dev_err(dev, "xxxiong %s: %u\n", __func__, __LINE__);
 		ret = panel_edp_prepare_once(p);
 		if (ret != -ETIMEDOUT)
 			break;
@@ -814,6 +822,7 @@ static int panel_edp_probe(struct device *dev, const struct panel_desc *desc,
 
 	panel->no_hpd = of_property_read_bool(dev->of_node, "no-hpd");
 	if (!panel->no_hpd) {
+		dev_err(dev, "xxxiong %s: %u panel->no_hpd is false\n", __func__, __LINE__);
 		err = panel_edp_get_hpd_gpio(dev, panel);
 		if (err)
 			return err;
@@ -823,11 +832,15 @@ static int panel_edp_probe(struct device *dev, const struct panel_desc *desc,
 	if (IS_ERR(panel->supply))
 		return PTR_ERR(panel->supply);
 
+	dev_err(dev, "xxxiong %s: %u\n", __func__, __LINE__);
 	panel->enable_gpio = devm_gpiod_get_optional(dev, "enable",
 						     GPIOD_OUT_LOW);
-	if (IS_ERR(panel->enable_gpio))
+	dev_err(dev, "xxxiong %s: %u\n", __func__, __LINE__);
+	if (IS_ERR(panel->enable_gpio)) {
+		dev_err(dev, "xxxiong %s: %u\n", __func__, __LINE__);
 		return dev_err_probe(dev, PTR_ERR(panel->enable_gpio),
 				     "failed to request GPIO\n");
+	}
 
 	err = of_drm_get_panel_orientation(dev->of_node, &panel->orientation);
 	if (err) {
@@ -890,6 +903,7 @@ static int panel_edp_probe(struct device *dev, const struct panel_desc *desc,
 	}
 
 	drm_panel_add(&panel->base);
+	dev_err(dev, "xxxiong %s: %u\n", __func__, __LINE__);
 
 	return 0;
 
