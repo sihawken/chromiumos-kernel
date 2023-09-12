@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d9519f_8982740a",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/cam_jpeg_hw_mgr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-09-12T06:08:42Z",
+      "side": 1,
+      "message": "In general user-space should not be able to easily trigger printk()/warn_on()/etc. pr_err() on each loop iteration is a little too chatty.",
+      "range": {
+        "startLine": 780,
+        "startChar": 0,
+        "endLine": 795,
+        "endChar": 4
+      },
+      "revId": "2ba0ef4ab7b331d19fd910e54c02be1545ec4d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e219424_726e3a91",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/cam_jpeg_hw_mgr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-09-12T06:08:42Z",
+      "side": 1,
+      "message": "Is this guaranteed that we always have enough -\u003ehw_update_entries[]? No out-of-bound writes there?",
+      "range": {
+        "startLine": 820,
+        "startChar": 0,
+        "endLine": 829,
+        "endChar": 2
+      },
+      "revId": "2ba0ef4ab7b331d19fd910e54c02be1545ec4d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
