@@ -1620,6 +1620,7 @@ static int mtk_dp_parse_capabilities(struct mtk_dp *mtk_dp)
 	u8 val;
 	ssize_t ret;
 
+<<<<<<< HEAD   (800059 UPSTREAM: drm/nouveau/mc/ga100: make ga100_mc_device static)
 	/*
 	 * If we're eDP and capabilities were already parsed we can skip
 	 * reading again because eDP panels aren't hotpluggable hence the
@@ -1630,6 +1631,8 @@ static int mtk_dp_parse_capabilities(struct mtk_dp *mtk_dp)
 	    mtk_dp->train_info.sink_ssc)
 		return 0;
 
+=======
+>>>>>>> BRANCH (09045d Linux 6.1.53)
 	ret = drm_dp_read_dpcd_caps(&mtk_dp->aux, mtk_dp->rx_cap);
 	if (ret < 0)
 		return ret;
