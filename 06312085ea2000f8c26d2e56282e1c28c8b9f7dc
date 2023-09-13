@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02c4759b_5638417f",
+        "filename": "Documentation/userspace-api/isp/index.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-09-13T06:25:33Z",
+      "side": 1,
+      "message": "Operations (instructions) that setup execution context -- instance creation, DMA fence export, DMA buffer import -- are processed at the pre-submit stage. We should get errors from those immediately - both in instruction and in ioctl() errno. I don\u0027t think we ever reach the completion stage, if we failed to pre-process OP at the pre-submit stage.",
+      "range": {
+        "startLine": 242,
+        "startChar": 10,
+        "endLine": 244,
+        "endChar": 42
+      },
+      "revId": "06312085ea2000f8c26d2e56282e1c28c8b9f7dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
