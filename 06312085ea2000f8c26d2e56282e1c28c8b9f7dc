@@ -22,6 +22,30 @@
       },
       "revId": "06312085ea2000f8c26d2e56282e1c28c8b9f7dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c4e7439_64244f78",
+        "filename": "Documentation/userspace-api/isp/index.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-09-13T06:29:55Z",
+      "side": 1,
+      "message": "We may be can post completions from the submit cancel() path for all OPs that we cancel. But that may be a little tricky. The batch can have N operations and we can fail at OP0, so we never get to the point where we even allocate cam_obj_op for the remaining OPs.",
+      "parentUuid": "02c4759b_5638417f",
+      "range": {
+        "startLine": 242,
+        "startChar": 10,
+        "endLine": 244,
+        "endChar": 42
+      },
+      "revId": "06312085ea2000f8c26d2e56282e1c28c8b9f7dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
