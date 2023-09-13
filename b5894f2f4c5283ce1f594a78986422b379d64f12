@@ -16,6 +16,24 @@
       "message": "Might be helpful to add reason for the reland.\n\nMention the technical debt bug we created and that we moved from ES1 to ES2 (also add that bug in BUG\u003d below)",
       "revId": "b5894f2f4c5283ce1f594a78986422b379d64f12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af191a38_bb816cb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2023-09-13T16:31:09Z",
+      "side": 1,
+      "message": "I see that you added the bug, but please add the explanation for the reland",
+      "parentUuid": "e2f47240_0aeec95b",
+      "revId": "b5894f2f4c5283ce1f594a78986422b379d64f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
