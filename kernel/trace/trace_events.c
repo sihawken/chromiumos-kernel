@@ -560,12 +560,12 @@ event_filter_pid_sched_switch_probe_pre(void *data, bool preempt,
 	 * Sched switch is funny, as we only want to ignore it
 	 * in the notrace case if both prev and next should be ignored.
 	 */
-	ret = trace_ignore_this_task(NULL, no_pid_list, prev) &&
-		trace_ignore_this_task(NULL, no_pid_list, next);
+	ret = trace_ignore_this_task(NULL, no_pid_list, tr->filtered_ns, prev) &&
+		trace_ignore_this_task(NULL, no_pid_list, tr->filtered_ns, next);
 
 	this_cpu_write(tr->array_buffer.data->ignore_pid, ret ||
-		       (trace_ignore_this_task(pid_list, NULL, prev) &&
-			trace_ignore_this_task(pid_list, NULL, next)));
+		       (trace_ignore_this_task(pid_list, NULL, tr->filtered_ns, prev) &&
+			trace_ignore_this_task(pid_list, NULL, tr->filtered_ns, next)));
 }
 
 static void
@@ -580,7 +580,7 @@ event_filter_pid_sched_switch_probe_post(void *data, bool preempt,
 	no_pid_list = rcu_dereference_sched(tr->filtered_no_pids);
 
 	this_cpu_write(tr->array_buffer.data->ignore_pid,
-		       trace_ignore_this_task(pid_list, no_pid_list, next));
+		       trace_ignore_this_task(pid_list, no_pid_list, tr->filtered_ns, next));
 }
 
 static void
@@ -598,7 +598,7 @@ event_filter_pid_sched_wakeup_probe_pre(void *data, struct task_struct *task)
 	no_pid_list = rcu_dereference_sched(tr->filtered_no_pids);
 
 	this_cpu_write(tr->array_buffer.data->ignore_pid,
-		       trace_ignore_this_task(pid_list, no_pid_list, task));
+		       trace_ignore_this_task(pid_list, no_pid_list, tr->filtered_ns, task));
 }
 
 static void
@@ -617,7 +617,7 @@ event_filter_pid_sched_wakeup_probe_post(void *data, struct task_struct *task)
 
 	/* Set tracing if current is enabled */
 	this_cpu_write(tr->array_buffer.data->ignore_pid,
-		       trace_ignore_this_task(pid_list, no_pid_list, current));
+		       trace_ignore_this_task(pid_list, no_pid_list, tr->filtered_ns, current));
 }
 
 static void unregister_pid_events(struct trace_array *tr)
@@ -1674,7 +1674,7 @@ static void ignore_task_cpu(void *data)
 					     mutex_is_locked(&event_mutex));
 
 	this_cpu_write(tr->array_buffer.data->ignore_pid,
-		       trace_ignore_this_task(pid_list, no_pid_list, current));
+		       trace_ignore_this_task(pid_list, no_pid_list, tr->filtered_ns, current));
 }
 
 static void register_pid_events(struct trace_array *tr)
@@ -1704,6 +1704,73 @@ static void register_pid_events(struct trace_array *tr)
 					 tr, INT_MAX);
 	register_trace_prio_sched_waking(event_filter_pid_sched_wakeup_probe_post,
 					 tr, 0);
+}
+
+static ssize_t
+ftrace_event_set_current_ns_write(struct file *filp, const char __user *ubuf,
+		size_t cnt, loff_t *ppos)
+{
+	struct trace_array *tr = filp->private_data;
+	unsigned long val;
+	int ret;
+
+	ret = kstrtoul_from_user(ubuf, cnt, 10, &val);
+	if (ret)
+		return ret;
+
+	ret = tracing_update_buffers();
+	if (ret < 0)
+		return ret;
+
+	switch (val) {
+	case 0:
+	case 1:
+		ret = 0;
+		mutex_lock(&event_mutex);
+
+		if (tr->filtered_ns)
+			put_pid_ns(tr->filtered_ns);
+
+		if (val) {
+			tr->filtered_ns = task_active_pid_ns(current);
+			if (tr->filtered_ns)
+				get_pid_ns(tr->filtered_ns);
+			else
+				ret = -EINVAL;
+		} else
+			tr->filtered_ns = NULL;
+
+		mutex_unlock(&event_mutex);
+		break;
+
+	default:
+		return -EINVAL;
+	}
+
+	*ppos += cnt;
+
+	return ret ? ret : cnt;
+}
+
+static ssize_t
+ftrace_event_set_current_ns_read(struct file *filp, char __user *ubuf, size_t cnt,
+		  loff_t *ppos)
+{
+	struct trace_array *tr = filp->private_data;
+	char buf[16];
+
+	mutex_lock(&event_mutex);
+	if (tr->filtered_ns) {
+		if (tr->filtered_ns == task_active_pid_ns(current))
+			strcpy(buf, "set current");
+		else
+			strcpy(buf, "set other");
+	} else {
+		strcpy(buf, "not set");
+	}
+	mutex_unlock(&event_mutex);
+
+	return simple_read_from_buffer(ubuf, cnt, ppos, buf, strlen(buf));
 }
 
 static ssize_t
@@ -1836,6 +1903,13 @@ static const struct file_operations ftrace_set_event_fops = {
 	.write = ftrace_event_write,
 	.llseek = seq_lseek,
 	.release = ftrace_event_release,
+};
+
+static const struct file_operations ftrace_set_event_current_ns_fops = {
+	.open = tracing_open_generic,
+	.read = ftrace_event_set_current_ns_read,
+	.write = ftrace_event_set_current_ns_write,
+	.llseek		= generic_file_llseek,
 };
 
 static const struct file_operations ftrace_set_event_pid_fops = {
@@ -3250,6 +3324,10 @@ create_event_toplevel_files(struct dentry *parent, struct trace_array *tr)
 	}
 
 	/* There are not as crucial, just warn if they are not created */
+	entry = tracefs_create_file("set_event_current_ns", 0666, parent,
+				    tr, &ftrace_set_event_current_ns_fops);
+	if (!entry)
+		pr_warn("Could not create tracefs 'set_event_current_ns' entry\n");
 
 	entry = tracefs_create_file("set_event_pid", 0644, parent,
 				    tr, &ftrace_set_event_pid_fops);
