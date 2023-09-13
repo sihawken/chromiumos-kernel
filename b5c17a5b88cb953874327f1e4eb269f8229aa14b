@@ -16,6 +16,24 @@
       "message": "Just offset check is not sufficient. \nexample:\nbuffer_sz \u003d 100;\noffset \u003d 96;\nsize of struct ipe_frame_process_data \u003d 10;\nthen we will cast address 96 to ipe_frame_process_data.\nand we will access 96 to 105 bytes, causing oob.",
       "revId": "b5c17a5b88cb953874327f1e4eb269f8229aa14b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe7e1f4e_f18a4ed0",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5324,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-09-13T09:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1edfd7aa_4331d3a9",
+      "revId": "b5c17a5b88cb953874327f1e4eb269f8229aa14b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
