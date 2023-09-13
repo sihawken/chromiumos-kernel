@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2803670f_46511caa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-13T09:00:28Z",
+      "side": 1,
+      "message": "This node shouldn\u0027t need a phandle; besides, it cannot be a subnode of `soc`, because there\u0027s no MMIO.\n\nPlease move it to the root node.",
+      "revId": "5c96264013d1483efe924702ef8aa33021a0e3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
