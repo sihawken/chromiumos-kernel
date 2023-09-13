@@ -984,8 +984,8 @@
 
 	uart0_pin: uart0_pin {
 		uart0_pins {
-			pinmux = <PINMUX_GPIO31__FUNC_O_UTXD0>,
-				 <PINMUX_GPIO32__FUNC_I1_URXD0>;
+			pinmux = <PINMUX_GPIO31__FUNC_O_TP_UTXD1_AO>,
+				 <PINMUX_GPIO32__FUNC_I1_TP_URXD1_AO>;
 			bias-pull-up;
 		};
 	};
