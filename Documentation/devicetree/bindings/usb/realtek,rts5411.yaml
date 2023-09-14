@@ -30,6 +30,31 @@ properties:
     description:
       phandle to the peer hub on the controller.
 
+  ports:
+    $ref: /schemas/graph.yaml#/properties/ports
+
+    properties:
+      port@0:
+        $ref: /schemas/graph.yaml#/properties/port
+        description:
+          Output port for downstream facing USB ports
+        properties:
+          endpoint@0:
+            $ref: /schemas/graph.yaml#/properties/endpoint
+            description: 1st downstream port
+
+          endpoint@1:
+            $ref: /schemas/graph.yaml#/properties/endpoint
+            description: 2nd downstream port
+
+          endpoint@2:
+            $ref: /schemas/graph.yaml#/properties/endpoint
+            description: 3rd downstream port
+
+          endpoint@3:
+            $ref: /schemas/graph.yaml#/properties/endpoint
+            description: 4th downstream port
+
 required:
   - peer-hub
   - compatible
@@ -58,5 +83,17 @@ examples:
             reg = <2>;
             vdd-supply = <&pp3300_hub>;
             peer-hub = <&hub_2_0>;
+
+            ports {
+              #address-cells = <1>;
+              #size-cells = <0>;
+              port@0 {
+                reg = <0>;
+                #address-cells = <1>;
+                #size-cells = <0>;
+                endpoint@3 {
+                  reg = <3>;
+                  remote-endpoint = <&usb_a0_ss>;
+            };
         };
     };
