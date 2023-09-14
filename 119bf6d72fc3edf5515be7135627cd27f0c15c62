@@ -16,6 +16,24 @@
       "message": "Kernel Info leak, due to missing bounds checking for i.",
       "revId": "119bf6d72fc3edf5515be7135627cd27f0c15c62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f5884f4_0ee7956f",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 5387,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-09-14T10:32:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e71d877f_2ee1570f",
+      "revId": "119bf6d72fc3edf5515be7135627cd27f0c15c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
