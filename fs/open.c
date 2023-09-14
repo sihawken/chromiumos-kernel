@@ -1145,15 +1145,31 @@ struct file *file_open_name(struct filename *name, int flags, umode_t mode)
  * have to.  But in generally you should not do this, so please move
  * along, nothing to see here..
  */
+
+static ktime_t file_create_open_time_acc = 0;
+static int file_create_open_count = 0;
+
 struct file *filp_open(const char *filename, int flags, umode_t mode)
 {
+	ktime_t start_time = ktime_get();
+	ktime_t end_time, file_create_open_time;
 	struct filename *name = getname_kernel(filename);
 	struct file *file = ERR_CAST(name);
-	
+
 	if (!IS_ERR(name)) {
 		file = file_open_name(name, flags, mode);
 		putname(name);
 	}
+	end_time = ktime_get();
+	if (flags & O_CREAT) {
+		file_create_open_time = ktime_sub(end_time, start_time);
+		file_create_open_time_acc += file_create_open_time;
+		file_create_open_count++;
+		printk("Average file_open_time:%lld ns\n",
+		       ktime_to_ns(file_create_open_time_acc) /
+			       file_create_open_count);
+	}
+
 	return file;
 }
 EXPORT_SYMBOL(filp_open);
@@ -1173,6 +1189,8 @@ EXPORT_SYMBOL(file_open_root);
 static long do_sys_openat2(int dfd, const char __user *filename,
 			   struct open_how *how)
 {
+	ktime_t start_time = ktime_get();
+	ktime_t end_time, file_create_open_time;
 	struct open_flags op;
 	int fd = build_open_flags(how, &op);
 	struct filename *tmp;
@@ -1197,6 +1215,16 @@ static long do_sys_openat2(int dfd, const char __user *filename,
 		}
 	}
 	putname(tmp);
+	end_time = ktime_get();
+	if (op.open_flag & O_CREAT) {
+		file_create_open_time = ktime_sub(end_time, start_time);
+		file_create_open_time_acc += file_create_open_time;
+		file_create_open_count++;
+		printk("Average do_sys_openat2:%lld ns\n",
+		       ktime_to_ns(file_create_open_time_acc) /
+			       file_create_open_count);
+	}
+
 	return fd;
 }
 

@@ -621,11 +621,22 @@ out_err:
 }
 
 static int fuse_mknod(struct inode *, struct dentry *, umode_t, dev_t);
+
+static ktime_t atomic_open_time_acc = 0;
+static ktime_t fuse_lookup_time_acc = 0;
+static int open_create_count = 0;
+
 static int fuse_atomic_open(struct inode *dir, struct dentry *entry,
-			    struct file *file, unsigned flags,
-			    umode_t mode)
+			    struct file *file, unsigned flags, umode_t mode)
 {
 	int err;
+	ktime_t start_time = ktime_get();
+	ktime_t fuse_lookup_start_time;
+	ktime_t end_time;
+	ktime_t fuse_lookup_end_time;
+	ktime_t atomic_open_time;
+	ktime_t fuse_lookup_time;
+
 	struct fuse_conn *fc = get_fuse_conn(dir);
 	struct dentry *res = NULL;
 
@@ -633,7 +644,10 @@ static int fuse_atomic_open(struct inode *dir, struct dentry *entry,
 		return -EIO;
 
 	if (d_in_lookup(entry)) {
+		fuse_lookup_start_time = ktime_get();
 		res = fuse_lookup(dir, entry, 0);
+		fuse_lookup_end_time = ktime_get();
+
 		if (IS_ERR(res))
 			return PTR_ERR(res);
 
@@ -657,6 +671,23 @@ static int fuse_atomic_open(struct inode *dir, struct dentry *entry,
 	}
 out_dput:
 	dput(res);
+	end_time = ktime_get();
+	atomic_open_time = ktime_sub(end_time, start_time);
+	fuse_lookup_time =
+		ktime_sub(fuse_lookup_end_time, fuse_lookup_start_time);
+	open_create_count++;
+	atomic_open_time_acc += atomic_open_time;
+	fuse_lookup_time_acc += fuse_lookup_time;
+	if (open_create_count == 1000) {
+		printk("Open_create_count: %d\n", open_create_count);
+		printk("Average fuse_lookup_time:%lld ns\n",
+		       ktime_to_ns(fuse_lookup_time_acc) / open_create_count);
+		printk("Average atomic_open_time:%lld ns\n",
+		       ktime_to_ns(atomic_open_time_acc) / open_create_count);
+		printk("Fuse lookup ratio:%lld%%\n",
+		       (100 * ktime_to_ns(fuse_lookup_time_acc)) /
+			       ktime_to_ns(atomic_open_time_acc));
+	}
 	return err;
 
 mknod:
