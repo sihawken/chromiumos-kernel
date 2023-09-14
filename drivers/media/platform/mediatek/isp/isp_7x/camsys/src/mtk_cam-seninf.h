@@ -145,6 +145,7 @@ struct seninf_ctx {
 
 	/* provided by sensor */
 	struct seninf_vcinfo vcinfo;
+	struct mtk_mbus_frame_desc fdesc;
 	int fps_n;
 	int fps_d;
 

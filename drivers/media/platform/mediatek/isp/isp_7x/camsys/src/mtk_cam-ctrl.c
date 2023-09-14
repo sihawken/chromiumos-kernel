@@ -1534,14 +1534,8 @@ static void mtk_cam_sof_timer_setup(struct mtk_cam_ctx *ctx)
 {
 	struct mtk_camsys_sensor_ctrl *sensor_ctrl = &ctx->sensor_ctrl;
 	ktime_t m_kt;
-	struct mtk_seninf_sof_notify_param param;
 	int after_sof_ms = ktime_get_boottime_ns() / 1000000
 			- sensor_ctrl->sof_time;
-
-	/*notify sof to sensor*/
-	param.sd = ctx->seninf;
-	param.sof_cnt = atomic_read(&sensor_ctrl->sensor_request_seq_no);
-	mtk_cam_seninf_sof_notify(&param);
 
 	//sensor_ctrl->sof_time = ktime_get_boottime_ns() / 1000000;
 	sensor_ctrl->sensor_deadline_timer.function =
