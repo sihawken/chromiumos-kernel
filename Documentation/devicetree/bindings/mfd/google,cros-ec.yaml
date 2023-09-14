@@ -96,6 +96,9 @@ properties:
   typec:
     $ref: /schemas/chrome/google,cros-ec-typec.yaml#
 
+  typec-switch:
+    $ref: /schemas/chrome/google,cros-ec-typec-switch.yaml#
+
   ec-pwm:
     $ref: /schemas/pwm/google,cros-ec-pwm.yaml#
     deprecated: true
