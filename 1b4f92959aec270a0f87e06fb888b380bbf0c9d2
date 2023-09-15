@@ -33,6 +33,24 @@
       "message": "you forgot to change the path here, but otherwise looks good.",
       "revId": "1b4f92959aec270a0f87e06fb888b380bbf0c9d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bf79243_bf6ff5d5",
+        "filename": "Documentation/devicetree/bindings/hwinfo/mtk-socinfo.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-09-15T08:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df3b1000_c113a9a2",
+      "revId": "1b4f92959aec270a0f87e06fb888b380bbf0c9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
