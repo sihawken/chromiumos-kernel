@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa0d925_317b11c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-15T08:07:55Z",
+      "side": 1,
+      "message": "Please fix the $id path in the YAML file and then please run `make dt_binding_check` and `make dtbs_check` in a tree that has both this file and the node in a devicetree file.\n\nIf the checks succeed, this is ready for upstream.",
+      "revId": "1b4f92959aec270a0f87e06fb888b380bbf0c9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df3b1000_c113a9a2",
+        "filename": "Documentation/devicetree/bindings/hwinfo/mtk-socinfo.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-15T08:07:55Z",
+      "side": 1,
+      "message": "you forgot to change the path here, but otherwise looks good.",
+      "revId": "1b4f92959aec270a0f87e06fb888b380bbf0c9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
