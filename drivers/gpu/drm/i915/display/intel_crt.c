@@ -694,7 +694,7 @@ intel_crt_load_detect(struct intel_crt *crt, u32 pipe)
 	drm_dbg_kms(&dev_priv->drm, "starting load-detect on CRT\n");
 
 	save_bclrpat = intel_de_read(dev_priv, BCLRPAT(pipe));
-	save_vtotal = intel_de_read(dev_priv, VTOTAL(pipe));
+	save_vtotal = intel_de_read(dev_priv, TRANS_VTOTAL(pipe));
 	vblank = intel_de_read(dev_priv, VBLANK(pipe));
 
 	vtotal = ((save_vtotal >> 16) & 0xfff) + 1;

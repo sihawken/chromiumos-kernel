@@ -1886,7 +1886,15 @@
 #define _HBLANK_A	0x60004
 #define _HSYNC_A	0x60008
 #define _VTOTAL_A	0x6000c
+#define VTOTAL_MASK			REG_GENMASK(31, 16)
+#define VTOTAL(vtotal)			REG_FIELD_PREP(VTOTAL_MASK, (vtotal))
+#define VACTIVE_MASK			REG_GENMASK(15, 0)
+#define VACTIVE(vdisplay)		REG_FIELD_PREP(VACTIVE_MASK, (vdisplay))
 #define _VBLANK_A	0x60010
+#define VBLANK_END_MASK			REG_GENMASK(31, 16)
+#define VBLANK_END(vblank_end)		REG_FIELD_PREP(VBLANK_END_MASK, (vblank_end))
+#define VBLANK_START_MASK		REG_GENMASK(15, 0)
+#define VBLANK_START(vblank_start)	REG_FIELD_PREP(VBLANK_START_MASK, (vblank_start))
 #define _VSYNC_A	0x60014
 #define _EXITLINE_A	0x60018
 #define _PIPEASRC	0x6001c
@@ -1936,7 +1944,7 @@
 #define HTOTAL(trans)		_MMIO_TRANS2(trans, _HTOTAL_A)
 #define HBLANK(trans)		_MMIO_TRANS2(trans, _HBLANK_A)
 #define HSYNC(trans)		_MMIO_TRANS2(trans, _HSYNC_A)
-#define VTOTAL(trans)		_MMIO_TRANS2(trans, _VTOTAL_A)
+#define TRANS_VTOTAL(trans)    	_MMIO_TRANS2(trans, _VTOTAL_A)
 #define VBLANK(trans)		_MMIO_TRANS2(trans, _VBLANK_A)
 #define VSYNC(trans)		_MMIO_TRANS2(trans, _VSYNC_A)
 #define BCLRPAT(trans)		_MMIO_TRANS2(trans, _BCLRPAT_A)
