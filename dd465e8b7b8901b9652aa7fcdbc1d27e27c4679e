@@ -33,6 +33,24 @@
       "message": "The node is supposed to be like that:\n\n```\n\tsocinfo {\n\t\tcompatible \u003d \"mediatek,socinfo\";\n\t\tnvmem-cells \u003d \u003c\u0026socinfo_data1\u003e, \u003c\u0026socinfo_data2\u003e;\n\t\tnvmem-cell-names \u003d \"socinfo-data1\", \"socinfo-data2\";\n\t};\n```",
       "revId": "dd465e8b7b8901b9652aa7fcdbc1d27e27c4679e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68f40ff9_b91d173b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
+        "patchSetId": 9
+      },
+      "lineNbr": 2304,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-09-15T07:12:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d19995d8_225f5c50",
+      "revId": "dd465e8b7b8901b9652aa7fcdbc1d27e27c4679e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
