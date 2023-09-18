@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5f8c7ca_0c941c36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-18T22:10:10Z",
+      "side": 1,
+      "message": "Which dock did you run this with? Can you run more iterations? single runs generally pass, but these IPC errors manifest themselves across 10 or more iterations.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 35
+      },
+      "revId": "558057caa89b7bb8f2fe0251ad3500ed01d37d05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
