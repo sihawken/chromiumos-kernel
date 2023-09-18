@@ -468,7 +468,11 @@ static int tegra_dpaux_probe(struct platform_device *pdev)
 
 	dpaux->irq = platform_get_irq(pdev, 0);
 	if (dpaux->irq < 0)
+<<<<<<< HEAD   (d77922 BACKPORT: drm/i915/panel: move panel fixed EDID to struct in)
 		return -ENXIO;
+=======
+		return dpaux->irq;
+>>>>>>> BRANCH (794568 Linux 5.10.195-rc1)
 
 	if (!pdev->dev.pm_domain) {
 		dpaux->rst = devm_reset_control_get(&pdev->dev, "dpaux");

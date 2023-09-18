@@ -3958,6 +3958,7 @@ void intel_gvt_restore_fence(struct intel_gvt *gvt)
 	}
 }
 
+<<<<<<< HEAD   (d77922 BACKPORT: drm/i915/panel: move panel fixed EDID to struct in)
 static int mmio_pm_restore_handler(struct intel_gvt *gvt, u32 offset, void *data)
 {
 	struct intel_vgpu *vgpu = data;
@@ -3965,6 +3966,16 @@ static int mmio_pm_restore_handler(struct intel_gvt *gvt, u32 offset, void *data
 
 	if (gvt->mmio.mmio_attribute[offset >> 2] & F_PM_SAVE)
 		intel_uncore_write(&dev_priv->uncore, _MMIO(offset), vgpu_vreg(vgpu, offset));
+=======
+static inline int mmio_pm_restore_handler(struct intel_gvt *gvt,
+					  u32 offset, void *data)
+{
+	struct intel_vgpu *vgpu = data;
+	struct drm_i915_private *dev_priv = gvt->gt->i915;
+
+	if (gvt->mmio.mmio_attribute[offset >> 2] & F_PM_SAVE)
+		I915_WRITE(_MMIO(offset), vgpu_vreg(vgpu, offset));
+>>>>>>> BRANCH (794568 Linux 5.10.195-rc1)
 
 	return 0;
 }

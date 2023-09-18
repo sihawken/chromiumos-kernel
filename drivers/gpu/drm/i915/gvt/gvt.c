@@ -296,7 +296,11 @@ intel_gvt_pm_resume(struct intel_gvt *gvt)
 }
 
 int
+<<<<<<< HEAD   (d77922 BACKPORT: drm/i915/panel: move panel fixed EDID to struct in)
 intel_gvt_register_hypervisor(const struct intel_gvt_mpt *m)
+=======
+intel_gvt_register_hypervisor(struct intel_gvt_mpt *m)
+>>>>>>> BRANCH (794568 Linux 5.10.195-rc1)
 {
 	int ret;
 	void *gvt;
