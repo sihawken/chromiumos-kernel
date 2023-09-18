@@ -22,6 +22,30 @@
       },
       "revId": "558057caa89b7bb8f2fe0251ad3500ed01d37d05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d1a6ded_79179827",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-09-18T22:17:14Z",
+      "side": 1,
+      "message": "I am in need of a thunderbolt dock.",
+      "parentUuid": "d5f8c7ca_0c941c36",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 35
+      },
+      "revId": "558057caa89b7bb8f2fe0251ad3500ed01d37d05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
