@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dbcdec0_4aea6801",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-09-18T19:49:25Z",
+      "side": 1,
+      "message": "pick for kukui as it may improve the kukui watchdog crash https://crash.corp.google.com/browse?q\u003dproduct_name%3D%22ChromeOS%22+AND+NOT+EXISTS+%28SELECT+1+FROM+UNNEST%28productdata%29+WHERE+Key%3D%22hwtest_suite_run%22+AND+Value%3D%22true%22%29+AND+EXISTS+%28SELECT+1+FROM+UNNEST%28productdata%29+WHERE+Key%3D%22exec_name%22+AND+Value%3D%22kernel%22%29+AND+EXISTS+%28SELECT+1+FROM+UNNEST%28productdata%29+WHERE+key%3D%27board%27+AND+%28value+like+%27jacuzzi%25%27+OR+value+like+%27kukui%25%27%29%29+AND+os.Version+like+%275.10.%25%27+AND+expanded_custom_data.ChromeCrashProto.magic_signature_1.name%3D%27%5Bwatchdog_lockup%5D+watchdog_check_hardlockup%27",
+      "revId": "2d9f586688231172a140055545e4dae534b9eace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
