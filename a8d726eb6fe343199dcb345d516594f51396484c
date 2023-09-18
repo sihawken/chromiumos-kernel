@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe100ceb_9ef49d56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-09-18T17:21:31Z",
+      "side": 1,
+      "message": "a few nits",
+      "revId": "a8d726eb6fe343199dcb345d516594f51396484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49aafa9f_09f4b11c",
+        "filename": "kernel/power/snapshot.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2205,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-09-18T17:21:31Z",
+      "side": 1,
+      "message": "nit: do this after clear_page(), i.e. first prepare the buffer, then \u0027use\u0027 it.",
+      "range": {
+        "startLine": 2205,
+        "startChar": 2,
+        "endLine": 2205,
+        "endChar": 26
+      },
+      "revId": "a8d726eb6fe343199dcb345d516594f51396484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e33a514d_2ad1c227",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-09-18T17:21:31Z",
+      "side": 1,
+      "message": "```\nif (IS_ERR(bio)\n  return PTR_ERR(bio);\n```",
+      "range": {
+        "startLine": 330,
+        "startChar": 1,
+        "endLine": 334,
+        "endChar": 2
+      },
+      "revId": "a8d726eb6fe343199dcb345d516594f51396484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dea04b1_54e33644",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-09-18T17:21:31Z",
+      "side": 1,
+      "message": "add curly braces as for \u0027else if\u0027 branch",
+      "range": {
+        "startLine": 338,
+        "startChar": 2,
+        "endLine": 340,
+        "endChar": 2
+      },
+      "revId": "a8d726eb6fe343199dcb345d516594f51396484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11ecbd29_07f91905",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-09-18T17:21:31Z",
+      "side": 1,
+      "message": "Add this change to the commit message or do it in a separate CL",
+      "range": {
+        "startLine": 394,
+        "startChar": 16,
+        "endLine": 394,
+        "endChar": 23
+      },
+      "revId": "a8d726eb6fe343199dcb345d516594f51396484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf8d337a_e81c6006",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-09-18T17:21:31Z",
+      "side": 1,
+      "message": "nit: add empty line to separate it from the success path",
+      "range": {
+        "startLine": 403,
+        "startChar": 0,
+        "endLine": 403,
+        "endChar": 8
+      },
+      "revId": "a8d726eb6fe343199dcb345d516594f51396484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
