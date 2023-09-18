@@ -362,96 +362,71 @@ static int snapshot_write_block_device(struct snapshot_data *data) {
 	return res;
 }
 
-static struct bio *new_snapshot_bio(struct snapshot_bdev *sbdev, sector_t sector)
-{
-	struct bio *bio = bio_alloc(GFP_KERNEL, BIO_MAX_VECS);
-	if (!bio)
-		return ERR_PTR(-ENOMEM);
-
-	bio_set_dev(bio, sbdev->bdev);
+/*
+ * reinit_bio is to reinitialize the bio vector state so it may be reused.
+ */
+void reinit_bio(struct bio *bio, struct block_device *bdev, sector_t sector,
+		unsigned long op) {
+	struct bio_vec *io_vec = bio->bi_io_vec;
+	unsigned long max_vecs = bio->bi_max_vecs;
+	bio_uninit(bio);
+	bio_init(bio, io_vec, max_vecs);
+	bio_set_dev(bio, bdev);
+	bio->bi_opf = op | REQ_IDLE;
 	bio->bi_iter.bi_sector = sector;
-	bio->bi_opf = REQ_OP_READ | REQ_IDLE;
-	return bio;
 }
 
 static int snapshot_read_block_device(struct snapshot_data *data) {
 	int res;
 	struct snapshot_bdev *sbdev = &data->snapshot_bdev;
-	struct page *page;
-	struct bio *bio;
-        ktime_t start = ktime_get();
+	bool added;
 	ktime_t stop;
+        ktime_t start = ktime_get();
+	struct bio *bio = bio_alloc(GFP_NOIO | __GFP_HIGH, BIO_MAX_VECS);
+	if (!bio)
+		return -ENOMEM;
 
-	bio = new_snapshot_bio(sbdev, /* sector= */0);
-	if (IS_ERR(bio)) {
-		res = PTR_ERR(bio);
-		bio = NULL;
-		goto out_err;
-	}
+	bio_set_dev(bio, sbdev->bdev);
+	reinit_bio(bio, sbdev->bdev, /*sector=*/0, REQ_OP_READ);
 
 	while (true) {
 		res = snapshot_write_next(&data->handle);
 		if (res == 0)
 			goto transfer_complete_wait;
 		else if (res < 0)
-			goto out_err;
+			goto out_put_bio;
 
-		if (!data_of(data->handle)) {
-			res = -EINVAL;
-			goto out_err;
-		}
-
-		page = virt_to_page(data_of(data->handle));
 add_page:
-		if (bio_add_page(bio, page, PAGE_SIZE, 0) != PAGE_SIZE) {
-			/* The bio is full, submit it and create a new one */
-			struct bio *next_bio = new_snapshot_bio(sbdev, bio_end_sector(bio));
-			if (IS_ERR(next_bio)) {
-				res = PTR_ERR(next_bio);
-				goto out_err;
-			}
+		added = !!bio_add_page(bio, virt_to_page(data_of(data->handle)), PAGE_SIZE, 0);
+		if (!added || data->handle.sync_read) {
+			res = submit_bio_wait(bio);
+			if (res)
+				goto out_put_bio;
 
-			bio_chain(bio, next_bio);
-			submit_bio(bio);
-			bio = next_bio;
-			goto add_page;
+			reinit_bio(bio, sbdev->bdev, bio_end_sector(bio), REQ_OP_READ);
+			if (!added)
+				goto add_page;
 		}
 
 		sbdev->nr_blocks_used++;
-
-		/* We need to do sync reads until we've read all metadata */
-		if (data->handle.sync_read) {
-			struct bio *next_bio = new_snapshot_bio(sbdev, bio_end_sector(bio));
-			if (IS_ERR(next_bio)) {
-				res = PTR_ERR(next_bio);
-				goto out_err;
-			}
-
-			res = submit_bio_wait(bio);
-			if (res) {
-				bio_put(next_bio);
-				goto out_err;
-			}
-
-			bio_put(bio);
-			bio = next_bio;
-		}
 	}
 
 transfer_complete_wait:
 	res = submit_bio_wait(bio);
-	bio_put(bio);
 	if (res) {
 		data->read_failure = true;
-		return res;
+		goto out_put_bio;
+	}
+
+	if (!snapshot_image_loaded(&data->handle)) {
+		res = -ENODATA;
+		goto out_put_bio;
 	}
 
 	stop = ktime_get();
 	swsusp_show_speed(start, stop, sbdev->nr_blocks_used, "loaded image via ioctl");
-	return 0;
-out_err:
-	if (bio)
-		bio_put(bio);
+out_put_bio:
+	bio_put(bio);
 	return res;
 }
 
