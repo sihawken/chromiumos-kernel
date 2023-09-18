@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "267a9d6c_2f3e6e3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2023-09-18T17:42:47Z",
+      "side": 1,
+      "message": "This was part of a larger KVM patch series; I think it should be okay to merge this patch alone, but it would be good to get confirmation from somebody more familiar with KVM on arm64.",
+      "revId": "48cf7f458dfbae1efd2e8cd408966901ab7368af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
