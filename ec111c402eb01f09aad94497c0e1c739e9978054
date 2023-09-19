@@ -105,6 +105,24 @@
       "parentUuid": "10644cd3_eccec016",
       "revId": "ec111c402eb01f09aad94497c0e1c739e9978054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4489bb2_1a5d3d8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-09-19T16:59:30Z",
+      "side": 1,
+      "message": "\u003e (a) the point of having a clean set of FROMGIT or UPSTREAM patches is so that [...] patches we landed downstream aren\u0027t missed on future kernels when we move forward to a new upstream basis\n\nWell, that\u0027s *one* point; we also care that future development on chromeos-x.y can be reconciled with upstream development. But again, because the diff contents are the same, there is no issue. (And again, we are caring less and less about new development on the old kernels like 4.19.)",
+      "parentUuid": "e8cc43bb_7624bef9",
+      "revId": "ec111c402eb01f09aad94497c0e1c739e9978054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
