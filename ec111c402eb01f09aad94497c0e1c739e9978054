@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c6affb5_54b7ecc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-09-19T16:28:07Z",
+      "side": 1,
+      "message": "You can link up this revert and upstream patch together through Cq-depend or pushing in one single chain.",
+      "revId": "ec111c402eb01f09aad94497c0e1c739e9978054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
