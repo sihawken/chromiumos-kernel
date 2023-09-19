@@ -11,10 +11,10 @@
 
 /* This board only has 1 USB Type-C port. */
 /delete-node/ &cros_typec_c1_ss;
-/delete-node/ &hub_dsp4_hs;
-/delete-node/ &hub_dsp4_ss;
+///delete-node/ &hub_dsp4_hs;
+///delete-node/ &hub_dsp4_ss;
 /delete-node/ &usb_c1;
-/delete-node/ &usb_c1_ss_rxtx;
+///delete-node/ &usb_c1_ss_rxtx;
 
 / {
 	ppvar_lcd: ppvar-lcd-regulator {
