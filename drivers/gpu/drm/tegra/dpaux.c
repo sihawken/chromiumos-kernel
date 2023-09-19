@@ -468,7 +468,11 @@ static int tegra_dpaux_probe(struct platform_device *pdev)
 
 	dpaux->irq = platform_get_irq(pdev, 0);
 	if (dpaux->irq < 0)
+<<<<<<< HEAD   (5d06cf UPSTREAM: cpufreq: Fix the race condition while updating the)
 		return -ENXIO;
+=======
+		return dpaux->irq;
+>>>>>>> BRANCH (5452d1 Linux 5.10.195)
 
 	if (!pdev->dev.pm_domain) {
 		dpaux->rst = devm_reset_control_get(&pdev->dev, "dpaux");

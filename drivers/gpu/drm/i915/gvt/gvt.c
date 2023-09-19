@@ -296,7 +296,11 @@ intel_gvt_pm_resume(struct intel_gvt *gvt)
 }
 
 int
+<<<<<<< HEAD   (5d06cf UPSTREAM: cpufreq: Fix the race condition while updating the)
 intel_gvt_register_hypervisor(const struct intel_gvt_mpt *m)
+=======
+intel_gvt_register_hypervisor(struct intel_gvt_mpt *m)
+>>>>>>> BRANCH (5452d1 Linux 5.10.195)
 {
 	int ret;
 	void *gvt;
