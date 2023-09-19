@@ -16,6 +16,24 @@
       "message": "What\u0027s the status of the upstream review? This change landed in the chromeos 5.4 kernel in January 2022 and it doesn\u0027t look like it\u0027s landed upstream.\n\nPlease work to get this reviewed upstream and bring it in FROMGIT.",
       "revId": "56563d026087956693e7c35df42b3534f53da2ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4fb7d68_a372b091",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431657
+      },
+      "writtenOn": "2023-09-19T01:27:03Z",
+      "side": 1,
+      "message": "No update from upstream about the old patch but no argument about the change according to the comment about a new patch combining an additional change for the other timing problem, i.e., TCLK-POST. This is the new patch https://patchwork.freedesktop.org/patch/555319/.\n\nHere is the comment about the new patch saying the old change of removing TRAIL is fine.\n\n\"Anyways, looks like removing TRAIL is not particularly controversial\nsince Windows also never overrides it. So probably you should split that\nup into a separate patch.\", quoted from Ville Syrjälä.",
+      "parentUuid": "d2a5973d_1e49bbe6",
+      "revId": "56563d026087956693e7c35df42b3534f53da2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
