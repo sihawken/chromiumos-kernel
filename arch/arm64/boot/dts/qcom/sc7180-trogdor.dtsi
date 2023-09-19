@@ -685,7 +685,6 @@ ap_ec_spi: &spi6 {
 
 		typec-switch {
 			compatible = "google,cros-ec-typec-switch";
-			mode-switch;
 
 			ports {
 				#address-cells = <1>;
@@ -729,12 +728,14 @@ ap_ec_spi: &spi6 {
 					cros_typec_c0_ss: endpoint@0 {
 						reg = <0>;
 						remote-endpoint = <&usb_c0_ss>;
+						mode-switch;
 					};
 
 					cros_typec_c1_ss: endpoint@1 {
 						reg = <1>;
 						remote-endpoint = <&usb_c1_ss>;
 						data-lanes = <2 3 0 1>;
+						mode-switch;
 					};
 				};
 			};

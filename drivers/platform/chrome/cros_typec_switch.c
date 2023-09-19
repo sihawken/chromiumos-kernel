@@ -175,11 +175,13 @@ static int cros_typec_dp_port_switch_set(struct typec_mux_dev *mode_switch,
 	if (!typec_dp_bridge)
 		return 0;
 
+	bridge = &typec_dp_bridge->bridge;
+
 	if (state->mode == TYPEC_STATE_SAFE || state->mode == TYPEC_STATE_USB) {
 		if (typec_dp_bridge->active_port == port) {
 			typec_dp_bridge->active_port = NULL;
-			//TODO: Call this? drm_bridge_hpd_notify(bridge, connector_status_disconnected);
-			//TODO: Switch to other DP active port?
+			dev_info(port->sdata->dev, "disconnected safe/usb mode\n");
+			//drm_bridge_hpd_notify(bridge, connector_status_disconnected)
 		}
 
 		return 0;
@@ -189,13 +191,15 @@ static int cros_typec_dp_port_switch_set(struct typec_mux_dev *mode_switch,
 		typec_dp_bridge->active_port = port;
 
 		if (typec_dp_bridge->hpd_enabled) {
-			bridge = &typec_dp_bridge->bridge;
 			dp_data = state->data;
 			hpd_high = dp_data->status & DP_STATUS_HPD_STATE;
-			if (hpd_high)
+			if (hpd_high) {
+				dev_info(port->sdata->dev, "hpd high\n");
 				drm_bridge_hpd_notify(bridge, connector_status_connected);
-			else
+			} else {
+				dev_info(port->sdata->dev, "hpd low\n");
 				drm_bridge_hpd_notify(bridge, connector_status_disconnected);
+			}
 		}
 		//TODO: When do we control EC muxes? Before HPD?
 	}
@@ -443,7 +447,7 @@ static int cros_typec_register_dp_bridge(struct cros_typec_port *port, struct fw
 	bridge = &typec_dp_bridge->bridge;
 
 	bridge->funcs = &cros_typec_dp_bridge_funcs;
-	bridge->of_node = to_of_node(fwnode);
+	bridge->of_node = dev->of_node;
 	bridge->ops = DRM_BRIDGE_OP_HPD;
 	bridge->type = DRM_MODE_CONNECTOR_DisplayPort;
 
