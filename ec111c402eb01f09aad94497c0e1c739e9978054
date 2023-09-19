@@ -87,6 +87,24 @@
       "parentUuid": "f4b41bf5_bf927f5a",
       "revId": "ec111c402eb01f09aad94497c0e1c739e9978054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8cc43bb_7624bef9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-09-19T16:57:38Z",
+      "side": 1,
+      "message": "\u003e do you mean kernel script will automatically revert and reapply upstream patches ?\n\nNo, I mean:\n\n(a) the point of having a clean set of FROMGIT or UPSTREAM patches is so that anyone (e.g., kernel health team\u0027s \"rebase to the next upstream kernel\" scripts) can clearly ensure that patches we landed downstream aren\u0027t missed on future kernels when we move forward to a new upstream basis\n(b) those scripts will check things like \"are the patch contents the same\" or \"are the subject lines, etc., substantially similar\", when evaluating whether the current (FROMLIST) patch needs rebased\n\nBecause there is zero difference, the scripts and/or humans from (a) will have no trouble in (b). So there\u0027s no real point to revert/reapply.\n\nAdditionally, this is kernel 4.19, which is nearly abandoned by now. No one really cares about its cleanness, as long as you\u0027re not accruing future non-upstream technical debt.",
+      "parentUuid": "10644cd3_eccec016",
+      "revId": "ec111c402eb01f09aad94497c0e1c739e9978054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
