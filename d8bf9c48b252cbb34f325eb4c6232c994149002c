@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d335d3a9_60d74b46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2023-09-20T01:27:06Z",
+      "side": 1,
+      "message": "test output paths (headphone, speaker, MST DP) on pirrha",
+      "revId": "d8bf9c48b252cbb34f325eb4c6232c994149002c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
