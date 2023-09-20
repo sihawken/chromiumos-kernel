@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d328b1e5_52db1a96",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/cam_jpeg_hw_mgr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-09-20T02:00:17Z",
+      "side": 0,
+      "message": "I saw that 😊",
+      "range": {
+        "startLine": 786,
+        "startChar": 0,
+        "endLine": 786,
+        "endChar": 52
+      },
+      "revId": "0cb534c19498f421362db7eda6ebd556f4fe764e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
