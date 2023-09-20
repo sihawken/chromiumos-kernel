@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c963254c_3906e451",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-09-20T13:56:32Z",
+      "side": 1,
+      "message": "Hi, can I get a refresh on the +2. Thanks",
+      "revId": "0a3b48b71da3b2214a311fe22177388147d2007a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
