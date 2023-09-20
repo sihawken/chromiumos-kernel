@@ -39,6 +39,30 @@
       },
       "revId": "0a3b48b71da3b2214a311fe22177388147d2007a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b79a4dec_106927c9",
+        "filename": "kernel/power/snapshot.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2227,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-09-20T15:12:21Z",
+      "side": 1,
+      "message": "It\u0027s not, I\u0027ll remove before submitting. Good catch.",
+      "parentUuid": "d371cf46_589bd10b",
+      "range": {
+        "startLine": 2227,
+        "startChar": 21,
+        "endLine": 2227,
+        "endChar": 23
+      },
+      "revId": "0a3b48b71da3b2214a311fe22177388147d2007a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
