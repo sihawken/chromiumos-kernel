@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5fb81829_c6f69ee6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-09-20T06:18:33Z",
+      "side": 1,
+      "message": "where is the PD function controlled? In firmware? So due to firmware disable the PD function, the hw state machine needs the additional debounce time? Is the PD function disabled on all anx7625 or just mt8186? If it\u0027s the latter, I think driver needs to check only add the delay if PD is disabled.",
+      "parentUuid": "03ced447_98d8b139",
+      "range": {
+        "startLine": 9,
+        "startChar": 25,
+        "endLine": 10,
+        "endChar": 5
+      },
+      "revId": "a2dcb71123de085594b147e7f4a50699f66fba71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e6c5ab22_5196affe",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
