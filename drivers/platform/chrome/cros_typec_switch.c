@@ -223,6 +223,7 @@ static int cros_typec_mode_switch_set(struct typec_mux_dev *mode_switch,
 	if (ret)
 		return ret;
 
+	return 0;
 	/* Mode switches have index 0. */
 	if (sdata->typec_cmd_supported)
 		return cros_typec_configure_mux(port->sdata, port->port_num, 0, state->mode, state->alt);
@@ -613,6 +614,7 @@ static int cros_typec_switch_probe(struct platform_device *pdev)
 		return -EPROBE_DEFER;
 
 	sdata->typec_cmd_supported = cros_ec_check_features(ec_dev, EC_FEATURE_TYPEC_CMD);
+	dev_info(dev, "typec cmd supported %d\n", sdata->typec_cmd_supported);
 
 	platform_set_drvdata(pdev, sdata);
 
