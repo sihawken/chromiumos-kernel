@@ -1241,12 +1241,15 @@ void r8152_check_reg_access_fail(struct r8152 *tp, const char *direction,
 	if (tp->in_pre_reset)
 		return;
 
-	if (tp->reg_access_fail_count < REGISTER_ACCESS_MAX_RESETS)
+	if (tp->reg_access_fail_count < REGISTER_ACCESS_MAX_RESETS) {
+		netif_err(tp, probe, tp->netdev,
+			  "DOUG: Queuing a reset (%d).\n", tp->reg_access_fail_count);
 		usb_queue_reset_device(tp->intf);
-	else if (tp->reg_access_fail_count == REGISTER_ACCESS_MAX_RESETS)
+	} else if (tp->reg_access_fail_count == REGISTER_ACCESS_MAX_RESETS) {
 		netif_err(tp, probe, tp->netdev,
 			  "Tried to reset %d times; giving up.\n",
 			  REGISTER_ACCESS_MAX_RESETS);
+	}
 	tp->reg_access_fail_count++;
 }
 
@@ -8370,9 +8373,13 @@ static int rtl8152_pre_reset(struct usb_interface *intf)
 	if (!tp)
 		return 0;
 
+	dev_info(&tp->udev->dev, "DOUG: %s start\n", __func__);
+
 	netdev = tp->netdev;
-	if (!netif_running(netdev))
+	if (!netif_running(netdev)) {
+		dev_info(&tp->udev->dev, "DOUG: %s netif not running\n", __func__);
 		return 0;
+	}
 
 	netif_stop_queue(netdev);
 	tasklet_disable(&tp->tx_tl);
@@ -8388,6 +8395,8 @@ static int rtl8152_pre_reset(struct usb_interface *intf)
 		mutex_unlock(&tp->control);
 	}
 
+	dev_info(&tp->udev->dev, "DOUG: %s end\n", __func__);
+
 	return 0;
 }
 
@@ -8399,6 +8408,8 @@ static int rtl8152_post_reset(struct usb_interface *intf)
 
 	if (!tp)
 		return 0;
+
+	dev_info(&tp->udev->dev, "DOUG: %s start\n", __func__);
 
 	mutex_lock(&tp->control);
 	tp->reg_access_fail = false;
@@ -8412,8 +8423,10 @@ static int rtl8152_post_reset(struct usb_interface *intf)
 	}
 
 	netdev = tp->netdev;
-	if (!netif_running(netdev))
+	if (!netif_running(netdev)) {
+		dev_info(&tp->udev->dev, "DOUG: %s netif not running\n", __func__);
 		return 0;
+	}
 
 	set_bit(WORK_ENABLE, &tp->flags);
 	if (netif_carrier_ok(netdev)) {
@@ -8431,6 +8444,8 @@ static int rtl8152_post_reset(struct usb_interface *intf)
 
 	if (!list_empty(&tp->rx_done))
 		napi_schedule(&tp->napi);
+
+	dev_info(&tp->udev->dev, "DOUG: %s end\n", __func__);
 
 	return 0;
 }
