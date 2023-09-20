@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fe3ef04c_73b7c522",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-09-20T06:29:56Z",
+      "side": 1,
+      "message": "Yes, PD function in firmware. ANX7625 is PD + MIPItoDP, as chromium book only needs MIPItoDP function, so the Linux driver always disabled the PD function by calling function \"anx7625_disable_pd_protocol()\"",
+      "parentUuid": "5fb81829_c6f69ee6",
+      "range": {
+        "startLine": 9,
+        "startChar": 25,
+        "endLine": 10,
+        "endChar": 5
+      },
+      "revId": "a2dcb71123de085594b147e7f4a50699f66fba71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e6c5ab22_5196affe",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
