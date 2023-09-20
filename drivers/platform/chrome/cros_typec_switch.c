@@ -172,6 +172,8 @@ static int cros_typec_dp_port_switch_set(struct typec_mux_dev *mode_switch,
 
 	port = typec_mux_get_drvdata(mode_switch);
 	typec_dp_bridge = port->typec_dp_bridge;
+	dev_info(port->sdata->dev, "got called %d\n", port->port_num);
+
 	if (!typec_dp_bridge)
 		return 0;
 
@@ -246,12 +248,13 @@ static void cros_typec_unregister_switches(struct cros_typec_switch_data *sdata)
 }
 
 static int cros_typec_register_mode_switch(struct cros_typec_port *port,
-					   struct fwnode_handle *fwnode)
+					   struct fwnode_handle *fwnode,
+					   const char *name)
 {
 	struct typec_mux_desc mode_switch_desc = {
 		.fwnode = fwnode,
 		.drvdata = port,
-		.name = fwnode_get_name(fwnode),
+		.name = name,
 		.set = cros_typec_mode_switch_set,
 	};
 
@@ -461,11 +464,14 @@ static int cros_typec_register_port(struct cros_typec_switch_data *sdata,
 	struct device *dev = sdata->dev;
 	struct acpi_device *adev;
 	struct device_node *np;
+	struct fwnode_handle *port_node;
 	struct fwnode_handle *dp_fwnode;
 	u32 index;
 	int ret, i;
 	const u32 default_lane_mapping[] = { 0, 1, 2, 3 };
 	const char *prop_name;
+
+	port_node = fwnode;
 
 	port = devm_kzalloc(dev, sizeof(*port), GFP_KERNEL);
 	if (!port)
@@ -502,6 +508,9 @@ static int cros_typec_register_port(struct cros_typec_switch_data *sdata,
 					   ARRAY_SIZE(port->lane_mapping)))
 		memcpy(port->lane_mapping, default_lane_mapping, sizeof(default_lane_mapping));
 
+	if (np)
+		fwnode = fwnode_graph_get_port_parent(fwnode);
+
 	if (fwnode_property_present(fwnode, "retimer-switch")) {
 		ret = cros_typec_register_retimer(port, fwnode);
 		if (ret) {
@@ -515,13 +524,13 @@ static int cros_typec_register_port(struct cros_typec_switch_data *sdata,
 	if (!fwnode_property_present(fwnode, "mode-switch"))
 		return 0;
 
-	ret = cros_typec_register_mode_switch(port, fwnode);
+	ret = cros_typec_register_mode_switch(port, fwnode, fwnode_get_name(port_node));
 	if (ret) {
 		dev_err(dev, "Mode switch register failed\n");
 		return ret;
 	}
 
-	dev_dbg(dev, "Mode switch registered for index %u\n", index);
+	dev_info(dev, "Mode switch registered for index %u\n", index);
 
 	dp_fwnode = fwnode_graph_get_endpoint_by_id(dev_fwnode(dev), 0, index, 0);
 	if (dp_fwnode) {
@@ -535,6 +544,8 @@ static int cros_typec_register_port(struct cros_typec_switch_data *sdata,
 		}
 	}
 	fwnode_handle_put(dp_fwnode);
+	if (port_node != fwnode)
+		fwnode_handle_put(fwnode);
 
 	return ret;
 }

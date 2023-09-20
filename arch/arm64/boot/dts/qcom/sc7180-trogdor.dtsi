@@ -685,6 +685,7 @@ ap_ec_spi: &spi6 {
 
 		typec-switch {
 			compatible = "google,cros-ec-typec-switch";
+			mode-switch;
 
 			ports {
 				#address-cells = <1>;
@@ -697,7 +698,7 @@ ap_ec_spi: &spi6 {
 
 					dp_ml0_ml1: endpoint@0 {
 						reg = <0>;
-						//remote-endpoint = <&mdss_dp_out>;
+						remote-endpoint = <&mdss_dp_out>;
 						data-lanes = <0 1>;
 					};
 				};
@@ -728,14 +729,12 @@ ap_ec_spi: &spi6 {
 					cros_typec_c0_ss: endpoint@0 {
 						reg = <0>;
 						remote-endpoint = <&usb_c0_ss>;
-						mode-switch;
 					};
 
 					cros_typec_c1_ss: endpoint@1 {
 						reg = <1>;
 						remote-endpoint = <&usb_c1_ss>;
 						data-lanes = <2 3 0 1>;
-						mode-switch;
 					};
 				};
 			};
@@ -942,7 +941,7 @@ hp_i2c: &i2c9 {
 &mdss_dp_out {
 	data-lanes = <0 1>;
 	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000>;
-	//remote-endpoint = <&dp_ml0_ml1>;
+	remote-endpoint = <&dp_ml0_ml1>;
 };
 
 &mdss_dsi0 {
