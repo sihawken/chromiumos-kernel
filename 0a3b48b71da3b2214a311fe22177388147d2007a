@@ -16,6 +16,29 @@
       "message": "Hi, can I get a refresh on the +2. Thanks",
       "revId": "0a3b48b71da3b2214a311fe22177388147d2007a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d371cf46_589bd10b",
+        "filename": "kernel/power/snapshot.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2227,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-09-20T15:10:02Z",
+      "side": 1,
+      "message": "Why is this needed? The value is already boolean.",
+      "range": {
+        "startLine": 2227,
+        "startChar": 21,
+        "endLine": 2227,
+        "endChar": 23
+      },
+      "revId": "0a3b48b71da3b2214a311fe22177388147d2007a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
