@@ -1274,6 +1274,8 @@ int r8152_control_msg(struct r8152 *tp, unsigned int pipe, __u8 request,
 		return ret;
 
 	if (tp->reg_access_reset_count < REGISTER_ACCESS_MAX_RESETS) {
+		netif_err(tp, probe, tp->netdev,
+			  "DOUG: Queuing a reset (%d).\n", tp->reg_access_reset_count);
 		usb_queue_reset_device(tp->intf);
 		tp->reg_access_reset_count++;
 	} else if (tp->reg_access_reset_count == REGISTER_ACCESS_MAX_RESETS) {
@@ -8404,6 +8406,8 @@ static int rtl8152_pre_reset(struct usb_interface *intf)
 	if (!tp)
 		return 0;
 
+	dev_info(&tp->udev->dev, "DOUG: %s start\n", __func__);
+
 	/* We can only use the optimized reset if we made it to the end of
 	 * probe without any register access fails, which sets
 	 * `PROBED_WITH_NO_ERRORS` to true. If we didn't have that then return
@@ -8412,14 +8416,17 @@ static int rtl8152_pre_reset(struct usb_interface *intf)
 	 */
 	mutex_lock(&tp->control);
 	if (!test_bit(PROBED_WITH_NO_ERRORS, &tp->flags)) {
+		dev_info(&tp->udev->dev, "DOUG: %s reset w/out good probe\n", __func__);
 		mutex_unlock(&tp->control);
 		return -EIO;
 	}
 	mutex_unlock(&tp->control);
 
 	netdev = tp->netdev;
-	if (!netif_running(netdev))
+	if (!netif_running(netdev)) {
+		dev_info(&tp->udev->dev, "DOUG: %s netif not running\n", __func__);
 		return 0;
+	}
 
 	netif_stop_queue(netdev);
 	tasklet_disable(&tp->tx_tl);
@@ -8435,6 +8442,8 @@ static int rtl8152_pre_reset(struct usb_interface *intf)
 		mutex_unlock(&tp->control);
 	}
 
+	dev_info(&tp->udev->dev, "DOUG: %s end\n", __func__);
+
 	return 0;
 }
 
@@ -8446,6 +8455,8 @@ static int rtl8152_post_reset(struct usb_interface *intf)
 
 	if (!tp)
 		return 0;
+
+	dev_info(&tp->udev->dev, "DOUG: %s start\n", __func__);
 
 	mutex_lock(&tp->control);
 	rtl_set_accessible(tp);
@@ -8459,8 +8470,10 @@ static int rtl8152_post_reset(struct usb_interface *intf)
 	}
 
 	netdev = tp->netdev;
-	if (!netif_running(netdev))
+	if (!netif_running(netdev)) {
+		dev_info(&tp->udev->dev, "DOUG: %s netif not running\n", __func__);
 		return 0;
+	}
 
 	set_bit(WORK_ENABLE, &tp->flags);
 	if (netif_carrier_ok(netdev)) {
@@ -8478,6 +8491,8 @@ static int rtl8152_post_reset(struct usb_interface *intf)
 
 	if (!list_empty(&tp->rx_done))
 		napi_schedule(&tp->napi);
+
+	dev_info(&tp->udev->dev, "DOUG: %s end\n", __func__);
 
 	return 0;
 }
@@ -9926,6 +9941,7 @@ static int rtl8152_probe(struct usb_interface *intf,
 
 	mutex_lock(&tp->control);
 	if (test_bit(RTL8152_INACCESSIBLE, &tp->flags)) {
+		dev_info(&tp->udev->dev, "DOUG: %s inaccessible at end of probe\n", __func__);
 		/* If the device is marked inaccessible before probe even
 		 * finished then one of two things happened. Either we got a
 		 * USB error during probe or the user already unplugged the
