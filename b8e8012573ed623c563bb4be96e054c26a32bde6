@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4058946_a509187b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-09-20T12:26:38Z",
+      "side": 1,
+      "message": "Hopefully we can have https://lore.kernel.org/all/20230717-regmap-cache-check-v1-2-73ef688afae3@kernel.org/",
+      "revId": "b8e8012573ed623c563bb4be96e054c26a32bde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
