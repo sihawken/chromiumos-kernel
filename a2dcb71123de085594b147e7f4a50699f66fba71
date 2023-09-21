@@ -122,6 +122,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c3d50f80_3aeca45b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-09-21T01:30:43Z",
+      "side": 1,
+      "message": "Yes, currently, the upstream driver code always disable PD function.\nIf needs to use PD function, just need remove \"anx7625_disable_pd_protocol()\" calling.",
+      "parentUuid": "621a1e58_62ec41a1",
+      "range": {
+        "startLine": 9,
+        "startChar": 25,
+        "endLine": 10,
+        "endChar": 5
+      },
+      "revId": "a2dcb71123de085594b147e7f4a50699f66fba71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e6c5ab22_5196affe",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
