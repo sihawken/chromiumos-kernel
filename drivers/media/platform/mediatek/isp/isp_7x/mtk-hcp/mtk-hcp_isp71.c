@@ -460,16 +460,34 @@ void *isp71_get_hwid_virt(void)
 EXPORT_SYMBOL(isp71_get_hwid_virt);
 
 
+#define BRUCE_CMA 0
+
+
+#if BRUCE_CMA
+#include <linux/cma.h>
+
+#endif
+
+
 int isp71_allocate_working_buffer(struct mtk_hcp *hcp_dev, unsigned int mode)
 {
 	enum isp71_rsv_mem_id_t id;
 	struct mtk_hcp_reserve_mblock *mblock;
 	unsigned int block_num;
+
+#if BRUCE_CMA
+    void *ptr;
+    dma_addr_t addr;
+#else
 	struct sg_table *sgt;
 	struct dma_buf_attachment *attach;
 	struct dma_heap *pdma_heap;
 	//void *buf_ptr;
 	int ret;
+#endif
+
+
+    pr_info("[Bruce][%s][%d] GGGGXXXX 20230905_v5\n", __FUNCTION__,__LINE__);
 
 	if (mode)
 		mblock = hcp_dev->data->smblock;
@@ -479,15 +497,41 @@ int isp71_allocate_working_buffer(struct mtk_hcp *hcp_dev, unsigned int mode)
 	mb = mblock;
 	block_num = hcp_dev->data->block_num;
 	for (id = 0; id < block_num; id++) {
+        pr_info("[Bruce][%s][%d] id = %d\n", __FUNCTION__,__LINE__,id);
+
+
 		if (mblock[id].is_dma_buf) {
+
 			switch (id) {
 			case IMG_MEM_FOR_HW_ID:
 				/*allocated at probe via dts*/
 				break;
 			case IMG_MEM_G_ID:
+
+        #if BRUCE_CMA
+
+                /* imgsys working buffer */
+                pr_info("[Bruce][%s][%d] CMA id = %d\n", __FUNCTION__,__LINE__,id);
+                ptr = dma_alloc_coherent(hcp_dev->scp_dev, mblock[id].size,
+                             &addr, GFP_KERNEL);
+
+                pr_info("[Bruce][%s][%d] virt = %p\n", __FUNCTION__,__LINE__,ptr);
+                pr_info("[Bruce][%s][%d] phys = 0x%llx\n", __FUNCTION__,__LINE__,addr);
+                if (!ptr){
+                    pr_info("[Bruce][%s][%d] ENOMEM = %d\n", __FUNCTION__,__LINE__,ENOMEM);
+                    return -ENOMEM;
+                }
+                mblock[id].start_virt = ptr;
+                mblock[id].start_phys = addr;
+                mblock[id].start_dma  = mblock[id].start_phys;
+
+        #else
 				/* all supported heap name you can find with cmd */
 				/* (ls /dev/dma_heap/) in shell */
+
+				//pdma_heap = dma_heap_find("dma-buf-heap-cma");
 				pdma_heap = dma_heap_find("system");
+
 				if (!pdma_heap) {
 					pr_info("pdma_heap find fail\n");
 					return -1;
@@ -538,8 +582,9 @@ int isp71_allocate_working_buffer(struct mtk_hcp *hcp_dev, unsigned int mode)
 				dma_buf_fd(mblock[id].d_buf,
 				O_RDWR | O_CLOEXEC);
 				dma_buf_begin_cpu_access(mblock[id].d_buf, DMA_BIDIRECTIONAL);
+        #endif
 				kref_init(&mblock[id].kref);
-				pr_info("%s:[HCP][%s] phys:0x%llx, virt:0x%p, dma:0x%llx, size:0x%llx, is_dma_buf:%d, fd:%d, d_buf:0x%p\n",
+				pr_info("[Bruce0]%s:[HCP][%s] phys:0x%llx, virt:0x%p, dma:0x%llx, size:0x%llx, is_dma_buf:%d, fd:%d, d_buf:0x%p\n",
 					__func__, mblock[id].name, isp71_get_reserve_mem_phys(id),
 					isp71_get_reserve_mem_virt(id),
 					isp71_get_reserve_mem_dma(id),
@@ -549,6 +594,27 @@ int isp71_allocate_working_buffer(struct mtk_hcp *hcp_dev, unsigned int mode)
 					mblock[id].d_buf);
 				break;
 			default:
+
+        #if BRUCE_CMA
+
+                pr_info("[Bruce][%s][%d] CMA id = %d\n", __FUNCTION__,__LINE__,id);
+
+                /* imgsys working buffer */
+                ptr = dma_alloc_coherent(hcp_dev->scp_dev, mblock[id].size,
+                             &addr, GFP_KERNEL);
+
+                pr_info("[Bruce][%s][%d] virt = %p\n", __FUNCTION__,__LINE__,ptr);
+                pr_info("[Bruce][%s][%d] phys = 0x%llx\n", __FUNCTION__,__LINE__,addr);
+                if (!ptr){
+                    pr_info("[Bruce][%s][%d] ENOMEM = %d\n", __FUNCTION__,__LINE__,ENOMEM);
+                    return -ENOMEM;
+                }
+
+                mblock[id].start_virt = ptr;
+                mblock[id].start_phys = addr;
+                mblock[id].start_dma  = mblock[id].start_phys;
+
+        #else
 
 				/* all supported heap name you can find with cmd */
 				/* (ls /dev/dma_heap/) in shell */
@@ -603,10 +669,11 @@ int isp71_allocate_working_buffer(struct mtk_hcp *hcp_dev, unsigned int mode)
 				mblock[id].fd =
 				dma_buf_fd(mblock[id].d_buf,
 				O_RDWR | O_CLOEXEC);
+        #endif
 				break;
 			}
 		} else {
-			mblock[id].start_virt =
+    		mblock[id].start_virt =
 				kzalloc(mblock[id].size,
 					GFP_KERNEL);
 			mblock[id].start_phys =
@@ -614,8 +681,8 @@ int isp71_allocate_working_buffer(struct mtk_hcp *hcp_dev, unsigned int mode)
 					mblock[id].start_virt);
 			mblock[id].start_dma = 0;
 		}
-		pr_debug(
-			"%s: [HCP][mem_reserve-%d] phys:0x%llx, virt:0x%p, dma:0x%llx, size:0x%llx, is_dma_buf:%d, fd:%d, d_buf:0x%p\n",
+		pr_info(
+			"[Bruce1]%s: [HCP][mem_reserve-%d] phys:0x%llx, virt:0x%p, dma:0x%llx, size:0x%llx, is_dma_buf:%d, fd:%d, d_buf:0x%p\n",
 			__func__, id, isp71_get_reserve_mem_phys(id),
 			isp71_get_reserve_mem_virt(id),
 			isp71_get_reserve_mem_dma(id),

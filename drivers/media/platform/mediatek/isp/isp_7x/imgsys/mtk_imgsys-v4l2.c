@@ -1521,6 +1521,15 @@ static int mtkdip_ioc_add_kva(struct v4l2_subdev *subdev, void *arg)
 	struct iosys_map map;
 	int i;
 
+#if 1 // Bruce MTK_SCP_SUPPORT
+	dma_addr_t scp_addr;
+	unsigned char *BruceTest = NULL;
+	int k = 0;
+
+	pr_info("[Bruce][%s] sizeof(struct fd_info) = %lu\n\n", __func__, sizeof(struct fd_info));
+	pr_info("[Bruce][%s] sizeof(dma_addr_t)     = %lu\n\n", __func__, sizeof(dma_addr_t));
+#endif
+
 	kva_list = get_fd_kva_list();
 	for (i = 0; i < fd_info->fd_num; i++) {
 		buf_va_info = (struct buf_va_info_t *)
@@ -1583,13 +1592,42 @@ static int mtkdip_ioc_add_kva(struct v4l2_subdev *subdev, void *arg)
 		buf_va_info->sgt = sgt;
 		buf_va_info->dma_addr = dma_addr;
 
+		pr_info("[Bruce]%s: fd(%d) size(0x%x)  dma_addr(0x%llx)cached\n", __func__,
+					fd_info->fds[i], fd_info->fds_size[i], dma_addr);
+
+
+		//domain = iommu_get_domain_for_dev(dev);
+		scp_addr = iommu_iova_to_phys(iommu_get_domain_for_dev(imgsys_pipe->imgsys_dev->dev), dma_addr);
+
+		pr_info("[Bruce]%s: kva     addr : 0x%lx\n", __func__,buf_va_info->kva);
+		pr_info("[Bruce]%s: scp     addr : 0x%llx\n", __func__,scp_addr);
+
+
+		pr_info("[Bruce]%s: fd(%d) size(0x%x)  dma_addr(0x%llx)cached\n", __func__,
+					fd_info->fds[i], fd_info->fds_size[i], dma_addr);
+#if 1
+		fd_info->fds_addr[i] = scp_addr;
+		BruceTest = (unsigned char *)(buf_va_info->kva);
+		for( k =0; k < 4; k++ ) {
+			*(BruceTest+k) = k ;
+	    	pr_info("[Bruce][%s] @@ %2u   \n", __func__, *(BruceTest+k) );
+		}
+#endif
+		pr_info("[Bruce]%s: fd(%d) size(0x%x)  dma_addr(0x%llx)cached\n", __func__,
+					fd_info->fds[i], fd_info->fds_size[i], dma_addr);
+
 		mutex_lock(&(kva_list->mymutex));
 		list_add_tail(vlist_link(buf_va_info, struct buf_va_info_t),
 		   &kva_list->mylist);
 		mutex_unlock(&(kva_list->mymutex));
-		pr_debug("%s: fd(%d) size(0x%x) cached\n", __func__,
+
+		pr_info("[Bruce]%s: fd(%d) size(0x%x)  dma_addr(0x%llx)cached\n", __func__,
+					fd_info->fds[i], fd_info->fds_size[i], dma_addr);
+		pr_info("[Bruce]%s: fd(%d) size(0x%x) cached\n", __func__,
 					fd_info->fds[i], fd_info->fds_size[i]);
 	}
+
+	pr_info("[Bruce]%s: sizeof(struct fd_info) = %lu\n", __func__,sizeof(struct fd_info));
 
 	mtk_hcp_send_async(imgsys_pipe->imgsys_dev->scp_pdev,
 				HCP_IMGSYS_UVA_FDS_ADD_ID, fd_info,
@@ -1669,6 +1707,10 @@ static int mtkdip_ioc_add_iova(struct v4l2_subdev *subdev, void *arg)
 	unsigned int *kfd;
 	size_t size;
 	int i, ret;
+#if 1 // Bruce MTK_SCP_SUPPORT
+	dma_addr_t scp_addr;
+
+#endif
 
 	if (!fd_tbl->fds) {
 		dev_info(pipe->imgsys_dev->dev, "%s:NULL usrptr\n", __func__);
@@ -1685,15 +1727,29 @@ static int mtkdip_ioc_add_iova(struct v4l2_subdev *subdev, void *arg)
 			pipe->desc->name, ret, size, fd_tbl->fd_num);
 
 		return -EINVAL;
+	} else {
+
+		dev_info(pipe->imgsys_dev->dev,
+			"[Bruce][%s]%s:copy_from_user success %d!!! size(%lx), num(%d)\n",
+			__func__,
+			pipe->desc->name, ret, size, fd_tbl->fd_num);
 	}
+
 
 	fd_info.fd_num = fd_tbl->fd_num;
 
 	for (i = 0; i < fd_tbl->fd_num; i++) {
 
+		dev_info(pipe->imgsys_dev->dev,
+			"[Bruce][%s]%s: i =%d  fd = %u\n",
+			__func__,pipe->desc->name, i, kfd[i]);
+
 		if (!kfd[i]) {
 			fd_info.fds[i] = 0;
 			fd_info.fds_size[i] = 0;
+			dev_info(pipe->imgsys_dev->dev,
+			"[Bruce][%s]%s: i =%d  fd = %u\n",
+			__func__,pipe->desc->name, i, kfd[i]);
 			continue;
 		}
 
@@ -1731,9 +1787,15 @@ static int mtkdip_ioc_add_iova(struct v4l2_subdev *subdev, void *arg)
 		fd_iova->dma_buf = dmabuf;
 		fd_iova->attach = attach;
 		fd_iova->sgt = sgt;
-		dev_dbg(pipe->imgsys_dev->dev,
-				"%s:dma_buf:%p,attach:%p,sgt:%p\n", __func__,
-			fd_iova->dma_buf, fd_iova->attach, fd_iova->sgt);
+		dev_info(pipe->imgsys_dev->dev,
+				"[Bruce]%s:dma_buf:%p,attach:%p,sgt:%p dma_addr:0x%llx\n", __func__,
+			fd_iova->dma_buf, fd_iova->attach, fd_iova->sgt, fd_iova->dma_addr);
+
+
+		//domain = iommu_get_domain_for_dev(dev);
+		scp_addr = iommu_iova_to_phys(iommu_get_domain_for_dev(pipe->imgsys_dev->dev), dma_addr);
+
+		pr_info("[Bruce]%s: scp addr : 0x%llx\n", __func__,scp_addr);
 
 		spin_lock(&pipe->iova_cache.lock);
 		list_add_tail(&fd_iova->list_entry, &pipe->iova_cache.list);
@@ -1741,7 +1803,7 @@ static int mtkdip_ioc_add_iova(struct v4l2_subdev *subdev, void *arg)
 		spin_unlock(&pipe->iova_cache.lock);
 		fd_info.fds_size[i] = dmabuf->size;
 		fd_info.fds[i] = kfd[i];
-		pr_debug("%s: fd(%d) size (0x%x) cache added\n", __func__,
+		pr_info("[Bruce]%s: fd(%d) size (0x%x) cache added\n", __func__,
 					fd_info.fds[i], fd_info.fds_size[i]);
 
 	}

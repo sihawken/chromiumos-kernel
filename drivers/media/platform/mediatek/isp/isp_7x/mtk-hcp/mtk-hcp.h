@@ -17,48 +17,19 @@
 #include "mtk-img-ipi.h"
 
 
-#define  BRUCE_SCP 1
+#define  MTK_SCP_SUPPORT 1
 
-#if BRUCE_SCP
+#if MTK_SCP_SUPPORT
 #include <linux/remoteproc.h>
 #include <linux/remoteproc/mtk_scp.h>
 //#include "../camsys/src/mtk_cam-ipi.h"
 //#include "../../camsys/commom/mtk_cam-fmt.h"
 
 #define IMGSYS_SCP_IPI_ISP_CMD    10
-#define IMGSYS_SCP_IPI_ISP_FRAME  11
-
-
-struct mtkhcp_ipi_frame_info {
-	__u32	cur_msgbuf_offset;
-	__u32	cur_msgbuf_size;
-} __attribute__ ((__packed__));
-
-
-struct mtkhcp_ipi_session_cookie {
-	__u8 session_id;
-	__u32 frame_no;
-} __attribute__ ((__packed__));
-
-
-
-struct mtkhcp_ipi_event  {
-	struct mtkhcp_ipi_session_cookie cookie;
-	__u8 cmd_id;
-	union {
-		//struct mtkcam_ipi_session_param	session_data;
-		//struct mtkcam_ipi_config_param	config_data;
-		struct mtkhcp_ipi_frame_info	frame_data;
-		//struct mtkcam_ipi_ack_info	ack_data;
-
-	};
-} __attribute__ ((__packed__));
-
 
 #endif
 
 
-//#include "scp_ipi.h"
 
 /**
  * HCP (Hetero Control Processor ) is a tiny processor controlling
@@ -78,23 +49,23 @@ typedef void (*hcp_handler_t) (void *data,
  * hcp ID definition
  */
 enum hcp_id {
-	HCP_INIT_ID = 0,
-	HCP_ISP_CMD_ID,
-	HCP_ISP_FRAME_ID,
-	HCP_DIP_INIT_ID, //CHRISTBD
-	HCP_IMGSYS_INIT_ID = HCP_DIP_INIT_ID,
-	HCP_DIP_FRAME_ID,
-	HCP_IMGSYS_FRAME_ID = HCP_DIP_FRAME_ID,
-	HCP_DIP_HW_TIMEOUT_ID,
-	HCP_IMGSYS_HW_TIMEOUT_ID = HCP_DIP_HW_TIMEOUT_ID,
-	HCP_IMGSYS_SW_TIMEOUT_ID,
-	HCP_DIP_DEQUE_DUMP_ID,
-	HCP_IMGSYS_DEQUE_DONE_ID,
-	HCP_IMGSYS_DEINIT_ID,
-	HCP_IMGSYS_IOVA_FDS_ADD_ID,
-	HCP_IMGSYS_IOVA_FDS_DEL_ID,
-	HCP_IMGSYS_UVA_FDS_ADD_ID,
-	HCP_IMGSYS_UVA_FDS_DEL_ID,
+	HCP_INIT_ID = 0,										//0
+	HCP_ISP_CMD_ID,											//1
+	HCP_ISP_FRAME_ID,										//2
+	HCP_DIP_INIT_ID, //CHRISTBD								//3
+	HCP_IMGSYS_INIT_ID = HCP_DIP_INIT_ID,					//3
+	HCP_DIP_FRAME_ID,										//4
+	HCP_IMGSYS_FRAME_ID = HCP_DIP_FRAME_ID,					//4
+	HCP_DIP_HW_TIMEOUT_ID,									//5
+	HCP_IMGSYS_HW_TIMEOUT_ID = HCP_DIP_HW_TIMEOUT_ID,		//5
+	HCP_IMGSYS_SW_TIMEOUT_ID,								//6
+	HCP_DIP_DEQUE_DUMP_ID,									//7
+	HCP_IMGSYS_DEQUE_DONE_ID,								//8
+	HCP_IMGSYS_DEINIT_ID,									//9
+	HCP_IMGSYS_IOVA_FDS_ADD_ID,								//10
+	HCP_IMGSYS_IOVA_FDS_DEL_ID,								//11
+	HCP_IMGSYS_UVA_FDS_ADD_ID,								//12
+	HCP_IMGSYS_UVA_FDS_DEL_ID,								//13
 	HCP_IMGSYS_SET_CONTROL_ID,
 	HCP_IMGSYS_GET_CONTROL_ID,
 	HCP_IMGSYS_CLEAR_HWTOKEN_ID,
@@ -283,7 +254,11 @@ struct object_id {
 	};
 } __packed;
 
+#if MTK_SCP_SUPPORT
+#define HCP_SHARE_BUF_SIZE      576
+#else
 #define HCP_SHARE_BUF_SIZE      388
+#endif
 /**
  * struct share_buf - DTCM (Data Tightly-Coupled Memory) buffer shared with
  *                    RED and HCP
@@ -297,8 +272,11 @@ struct share_buf {
 	uint32_t len;
 	uint8_t share_data[HCP_SHARE_BUF_SIZE];
 	struct object_id info;
+#if MTK_SCP_SUPPORT
+}__packed;
+#else
 };
-
+#endif
 
 /**
  * struct mtk_hcp - hcp driver data
@@ -358,9 +336,9 @@ struct mtk_hcp {
 	bool cm4_support_list[MODULE_MAX_ID];
 	struct task_struct *current_task;
 	struct workqueue_struct *daemon_notify_wq[MODULE_MAX_ID];
-#if BRUCE_SCP
+#if MTK_SCP_SUPPORT
     struct mtk_scp *scp;
-	struct device *smem_dev;
+	struct device *scp_dev;
 	phandle rproc_phandle;
 	struct rproc *rproc_handle;
 #endif

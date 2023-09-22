@@ -161,12 +161,15 @@ int scp_ipi_send(struct mtk_scp *scp, u32 id, void *buf, unsigned int len,
 
 	if (WARN_ON(id <= SCP_IPI_INIT) || WARN_ON(id >= SCP_IPI_MAX) ||
 	    WARN_ON(id == SCP_IPI_NS_SERVICE) ||
-	    WARN_ON(len > sizeof(send_obj->share_buf)) || WARN_ON(!buf))
-		return -EINVAL;
-
+	    WARN_ON(len > sizeof(send_obj->share_buf)) || WARN_ON(!buf)) {
+        pr_info("[Bruce][%s][%d] len = %u  sizeof(send_obj->share_buf) = %lu\n", __FUNCTION__,__LINE__,
+                 len, sizeof(send_obj->share_buf));
+        return -EINVAL;
+    }
 	ret = clk_prepare_enable(scp->clk);
 	if (ret) {
 		dev_err(scp->dev, "failed to enable clock\n");
+        pr_info("[Bruce][%s][%d] \n", __FUNCTION__,__LINE__);
 		return ret;
 	}
 
@@ -178,6 +181,7 @@ int scp_ipi_send(struct mtk_scp *scp, u32 id, void *buf, unsigned int len,
 		if (time_after(jiffies, timeout)) {
 			dev_err(scp->dev, "%s: IPI timeout!\n", __func__);
 			ret = -ETIMEDOUT;
+            pr_info("[Bruce][%s][%d] \n", __FUNCTION__,__LINE__);
 			goto unlock_mutex;
 		}
 	} while (readl(scp->reg_base + scp->data->host_to_scp_reg));
@@ -199,10 +203,13 @@ int scp_ipi_send(struct mtk_scp *scp, u32 id, void *buf, unsigned int len,
 					 scp->ipi_id_ack[id],
 					 timeout);
 		scp->ipi_id_ack[id] = false;
-		if (WARN(!ret, "scp ipi %d ack time out !", id))
+		if (WARN(!ret, "scp ipi %d ack time out !", id)) {
 			ret = -EIO;
-		else
+            pr_info("[Bruce][%s][%d] \n", __FUNCTION__,__LINE__);
+        }
+		else {
 			ret = 0;
+        }
 	}
 
 unlock_mutex:

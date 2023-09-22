@@ -340,7 +340,7 @@ static void cm4_support_table_init(struct mtk_hcp *hcp)
 }
 
 
-#if BRUCE_SCP
+#if MTK_SCP_SUPPORT
 static int mtk_hcp_of_rproc(struct mtk_hcp *hcp,
 			    struct platform_device *pdev)
 {
@@ -348,21 +348,65 @@ static int mtk_hcp_of_rproc(struct mtk_hcp *hcp,
 
 	hcp->scp = scp_get(pdev);
 	if (!hcp->scp) {
-		dev_err(dev, "failed to get scp device\n");
+		dev_err(dev, "%s failed to get scp reference\n", __func__);
 		return -ENODEV;
 	}
 
 	hcp->rproc_handle = scp_get_rproc(hcp->scp);
-	dev_info(dev, "[Bruce]imgsys rproc_phandle: 0x%pK\n", hcp->rproc_handle);
-	hcp->smem_dev = scp_get_device(hcp->scp);
+	dev_info(dev, "%s hcp rproc_phandle: 0x%pK\n", __func__, hcp->rproc_handle);
+	hcp->scp_dev = scp_get_device(hcp->scp);
 
 	return 0;
 }
 
+#if 0
 
-static void isp_composer_handler(void *data, unsigned int len, void *priv)
+static void scp_ipi_handler(int id, void *priv, void *data, unsigned int len)
 {
-    pr_info("[Bruce][%s] IPI ACK !\n", __func__);
+	struct share_buf *scp_msg = (struct share_buf *)data;
+	struct mtk_hcp *hcp_dev = (struct mtk_hcp *)priv;
+
+	if (hcp_mtkdev->hcp_desc_table[scp_msg->id].handler) {
+		hcp_mtkdev->hcp_desc_table[scp_msg->id].handler(
+			scp_msg->share_data, scp_msg->len,
+			hcp_dev->hcp_desc_table[scp_msg->id].priv);
+	}
+}
+
+
+static void ccu_ipc_handler(uint32_t data, uint32_t len, void *priv)
+{
+	struct mtk_hcp *hcp_dev = (struct mtk_hcp *)priv;
+	struct share_buf *scp_msg =
+		(struct share_buf *)(mtk_ccu_da_to_va(hcp_dev->ccu_dev->rproc, data, len, 0));
+
+	if (hcp_mtkdev->hcp_desc_table[scp_msg->id].handler) {
+		hcp_mtkdev->hcp_desc_table[scp_msg->id].handler(
+			scp_msg->share_data, scp_msg->len,
+			hcp_dev->hcp_desc_table[scp_msg->id].priv);
+	}
+
+}
+
+#endif
+
+static void hcp_ipi_handler(void *data, unsigned int len, void *priv)
+{
+	struct mtk_hcp *hcp_dev = (struct mtk_hcp *)priv;
+	struct share_buf *scp_msg = (struct share_buf *)data;
+
+
+    pr_info("[Bruce][%s] id = %u  len = %u  !\n", __func__, scp_msg->id, scp_msg->len);
+
+	if (scp_msg->id >= HCP_INIT_ID && scp_msg->id < HCP_MAX_ID &&
+		hcp_dev->hcp_desc_table[scp_msg->id].handler != NULL) {
+
+		hcp_dev->hcp_desc_table[scp_msg->id].handler(
+			scp_msg->share_data, scp_msg->len,
+			hcp_dev->hcp_desc_table[scp_msg->id].priv);
+	}
+
+	pr_info("[Bruce][%s] IPI ACK !\n", __func__);
 #if 0
 	struct mtk_cam_device *cam = (struct mtk_cam_device *)priv;
 	struct device *dev = cam->dev;
@@ -395,10 +439,10 @@ static void isp_composer_handler(void *data, unsigned int len, void *priv)
 }
 
 
-static int isp_composer_init(struct mtk_hcp *hcp)
+static int hcp_ipi_init(struct mtk_hcp *hcp)
 {
 	struct device *dev = hcp->dev;
-	int ret;
+	int ret = 0;
 
 	ret = rproc_boot(hcp->rproc_handle);
 	if (ret) {
@@ -406,31 +450,32 @@ static int isp_composer_init(struct mtk_hcp *hcp)
 		return ret;
 	}
 
-    dev_info(dev, "[Bruce]success to rproc_boot\n");
+	dev_info(dev, "[Bruce]success to rproc_boot\n");
 
 	ret = scp_ipi_register(hcp->scp, IMGSYS_SCP_IPI_ISP_CMD,
-			       isp_composer_handler, hcp);
+			       hcp_ipi_handler, hcp);
 	if (ret) {
 		dev_err(dev, "failed to register IPI cmd\n");
 		return ret;
 	}
 
-    dev_info(dev, "success to register IPI cmd of IMGSYS_SCP_IPI_ISP_CMD\n");
+	dev_info(dev, "success to register IPI cmd of IMGSYS_SCP_IPI_ISP_CMD\n");
 
+#if 0
 	ret = scp_ipi_register(hcp->scp, IMGSYS_SCP_IPI_ISP_FRAME,
-			       isp_composer_handler, hcp);
+			       hcp_ipi_handler, hcp);
 	if (ret) {
 		dev_err(dev, "failed to register IPI frame\n");
 		goto unreg_ipi_cmd;
 	}
 
-    dev_info(dev, "success to register IPI cmd of IMGSYS_SCP_IPI_ISP_FRAME\n");
+	dev_info(dev, "success to register IPI cmd of IMGSYS_SCP_IPI_ISP_FRAME\n");
 
 	return 0;
 
 unreg_ipi_cmd:
 	scp_ipi_unregister(hcp->scp, SCP_IPI_ISP_CMD);
-
+#endif
 	return ret;
 }
 
@@ -523,19 +568,35 @@ int mtk_hcp_unregister(struct platform_device *pdev, enum hcp_id id)
 }
 EXPORT_SYMBOL(mtk_hcp_unregister);
 
+
+
 static int hcp_send_internal(struct platform_device *pdev,
 		 enum hcp_id id, void *buf,
 		 unsigned int len, int req_fd,
 		 unsigned int wait)
 {
 	struct mtk_hcp *hcp_dev = platform_get_drvdata(pdev);
-	struct share_buf send_obj;
+	struct share_buf send_obj = { 0 };
 	unsigned long timeout, flag;
 	struct msg *msg;
 	int ret = 0;
 	unsigned int no;
-#if BRUCE_SCP
-    struct mtkhcp_ipi_event event;
+	int module_id = -EINVAL;
+#if MTK_SCP_SUPPORT
+	int index = 0;
+	struct img_init_info *pImgInitInfo = (struct img_init_info *)buf;
+
+	dev_info(&pdev->dev, "[Bruce][%s] id:%d len %d\n",
+				__func__, id, len);
+
+	if ( id == HCP_IMGSYS_INIT_ID ){
+		for( index = 0; index < IMG_MODULE_SET; index++ ) {
+
+			pr_info("[BruceTest20230920_v0][%s][%d] c_wbuf_dma = 0x%llx  t_wbuf_dma = 0x%llx", __func__,index,
+				pImgInitInfo->module_info[index].c_wbuf_dma,
+				pImgInitInfo->module_info[index].t_wbuf_dma);
+	    }
+	}
 #endif
 
 	dev_dbg(&pdev->dev, "%s id:%d len %d\n",
@@ -555,39 +616,27 @@ static int hcp_send_internal(struct platform_device *pdev,
 		return -EPERM;
 	}
 
-#if BRUCE_SCP
-    if ( id == HCP_IMGSYS_INIT_ID ) {
-           ret = isp_composer_init(hcp_dev);
+#if MTK_SCP_SUPPORT
+	if ( id == HCP_IMGSYS_INIT_ID ) {
+		ret = hcp_ipi_init(hcp_dev);
 
-           pr_info("[Bruce][%s][%d] \n", __FUNCTION__,__LINE__);
+		if (ret) {
+			dev_err(&pdev->dev, "%s failed to register IPI cmd\n", __func__);
+			return ret;
+		}
+	}
 
-           //struct mtkhcp_ipi_session_cookie *session = &event.cookie;
+    #if 0
+	ret = scp_ipi_send(hcp_dev->scp, SCP_IPI_ISP_CMD, buf, len, 1000/*MTK_CAM_IPI_SEND_TIMEOUT*/);
 
-    #if 1
-           scp_ipi_send(hcp_dev->scp, SCP_IPI_ISP_CMD, buf,
-                    len, 1000/*MTK_CAM_IPI_SEND_TIMEOUT*/);
-    #else
-           memset(&event, 0, sizeof(event));
-           event.cmd_id = 5  /*CAM_CMD_RESERVED*/;
+	if (ret == 0) {
+		pr_info("[Bruce][%s][%d] scp_ipi_send success \n", __FUNCTION__,__LINE__);
+	} else {
+		pr_info("[Bruce][%s][%d] scp_ipi_send fail ret = %d \n", __FUNCTION__,__LINE__, ret);
+	}
+	#endif
 
-           pr_info("[Bruce][%s][%d] \n", __FUNCTION__,__LINE__);
-
-
-           scp_ipi_send(hcp_dev->scp, SCP_IPI_ISP_CMD, &event,
-                    sizeof(event), 1000/*MTK_CAM_IPI_SEND_TIMEOUT*/);
-
-           scp_ipi_send(hcp_dev->scp, SCP_IPI_ISP_CMD, buf,
-                    len, 1000/*MTK_CAM_IPI_SEND_TIMEOUT*/);
-
-           pr_info("[Bruce][%s][%d] \n", __FUNCTION__,__LINE__);
-           dev_info(&pdev->dev, "IPI send id: %d\n", event.cmd_id);
-
-    #endif
-
-    }
 #endif
-
-
 
 	if (mtk_hcp_cm4_support(hcp_dev, id) == true) {
 #if MTK_CM4_SUPPORT
@@ -597,7 +646,40 @@ static int hcp_send_internal(struct platform_device *pdev,
 		return scp_ipi_send(ipi_id, buf, len, 0, SCP_A_ID);
 #endif
 	} else {
-		int module_id = hcp_id_to_module_id(hcp_dev, id);
+
+#if MTK_SCP_SUPPORT
+
+    pr_info("[Bruce][%s][%d][KKKKKK]  id = %u  len = %u  \n", __FUNCTION__,__LINE__, id , len);
+	if ( id == HCP_IMGSYS_INIT_ID  || id == HCP_IMGSYS_UVA_FDS_ADD_ID  ) {
+        send_obj.len = len;
+	    send_obj.id = id;
+		memcpy((void *)send_obj.share_data, buf, len);
+
+		pr_info("[Bruce][%s][%d][QQQQQ]  id = %u  len = %u  \n", __FUNCTION__,__LINE__, send_obj.id , send_obj.len);
+
+
+		if ( id == HCP_IMGSYS_INIT_ID   ) {
+			pImgInitInfo = (struct img_init_info *)send_obj.share_data;
+
+			for( index = 0; index < IMG_MODULE_SET; index++ ) {
+
+				pr_info("[BruceTest20230917_v5_QQ][%s][%d] c_wbuf_dma = 0x%llx  t_wbuf_dma = 0x%llx", __func__,index,
+					pImgInitInfo->module_info[index].c_wbuf_dma,
+					pImgInitInfo->module_info[index].t_wbuf_dma);
+	    	}
+		}
+
+		ret = scp_ipi_send(hcp_dev->scp, SCP_IPI_ISP_CMD, (void *) &send_obj,
+			sizeof(send_obj), msecs_to_jiffies(HCP_TIMEOUT_MS));
+		if (ret) {
+			dev_err(&pdev->dev, "%s: send SCP(%d) failed %d\n",
+			__func__, id, ret);
+		}
+	}
+
+    //return 0;  BruceTest
+#endif
+		module_id = hcp_id_to_module_id(hcp_dev, id);
 		if (module_id < MODULE_ISP || module_id >= MODULE_MAX_ID) {
 			dev_info(&pdev->dev, "%s invalid module id %d", __func__, module_id);
 			return -EINVAL;
@@ -671,6 +753,7 @@ static int hcp_send_internal(struct platform_device *pdev,
 			return 0;
 		}
 	}
+
 	return 0;
 }
 
@@ -2071,15 +2154,14 @@ static int mtk_hcp_probe(struct platform_device *pdev)
 		goto err_device;
 	}
 
-#if BRUCE_SCP
-    ret = mtk_hcp_of_rproc(hcp_dev, pdev);
-    if (ret < 0) {
-        dev_info(&pdev->dev, "mtk_hcp_of_rproc fail  err= %d", ret);
-        goto err_device;
-    }
+#if MTK_SCP_SUPPORT
+	ret = mtk_hcp_of_rproc(hcp_dev, pdev);
+	if (ret < 0) {
+		dev_info(&pdev->dev, "mtk_hcp_of_rproc fail  err= %d", ret);
+		goto err_device;
+	}
 
-    pr_info("[Bruce][%s][%d] mtk_hcp_of_rproc success\n", __FUNCTION__,__LINE__);
-
+	pr_info("[Bruce][%s][%d] mtk_hcp_of_rproc success\n", __FUNCTION__,__LINE__);
 
 #endif
 
@@ -2088,7 +2170,7 @@ static int mtk_hcp_probe(struct platform_device *pdev)
 #if HCP_RESERVED_MEM
 	/* allocate reserved memory */
 	/* allocate shared memory about ipi_param at probe, allocate others at streamon */
-		/* update size to be the same with dts */
+	/* update size to be the same with dts */
 	/* mtk_hcp_reserve_mblock[IMG_MEM_FOR_HW_ID].start_virt = */
 	/* ioremap_wc(rmem_base_phys, rmem_size); */
 	/* mtk_hcp_reserve_mblock[IMG_MEM_FOR_HW_ID].start_phys = */
