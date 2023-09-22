@@ -447,6 +447,7 @@ static int cros_typec_register_dp_bridge(struct cros_typec_port *port, struct fw
 	struct cros_typec_switch_data *sdata;
 	struct cros_typec_dp_bridge *typec_dp_bridge;
 	struct drm_bridge *bridge;
+	int num_lanes;
 
 	sdata = port->sdata;
 	dev = sdata->dev;
@@ -454,6 +455,11 @@ static int cros_typec_register_dp_bridge(struct cros_typec_port *port, struct fw
 	typec_dp_bridge = devm_kzalloc(dev, sizeof(*typec_dp_bridge), GFP_KERNEL);
 	if (!typec_dp_bridge)
 		return -ENOMEM;
+
+	num_lanes = fwnode_property_count_u32(fwnode, "data-lanes");
+	if (num_lanes < 0)
+		num_lanes = 4;
+	typec_dp_bridge->num_lanes = num_lanes;
 
 	port->typec_dp_bridge = typec_dp_bridge;
 	bridge = &typec_dp_bridge->bridge;
