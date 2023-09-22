@@ -183,6 +183,7 @@ static int cros_typec_dp_port_switch_set(struct typec_mux_dev *mode_switch,
 		if (typec_dp_bridge->active_port == port) {
 			typec_dp_bridge->active_port = NULL;
 			dev_info(port->sdata->dev, "disconnected safe/usb mode\n");
+			//if (typec_dp_bridge->hpd_enabled)
 			//drm_bridge_hpd_notify(bridge, connector_status_disconnected)
 		}
 
@@ -195,6 +196,7 @@ static int cros_typec_dp_port_switch_set(struct typec_mux_dev *mode_switch,
 	if (state->alt && state->alt->svid == USB_TYPEC_DP_SID) {
 		typec_dp_bridge->active_port = port;
 
+		dev_info(port->sdata->dev, "set port %d\n", typec_dp_bridge->hpd_enabled);
 		if (typec_dp_bridge->hpd_enabled) {
 			dp_data = state->data;
 			hpd_high = dp_data->status & DP_STATUS_HPD_STATE;
@@ -326,6 +328,8 @@ static int cros_typec_dp_bridge_atomic_check(struct drm_bridge *bridge,
 	struct cros_typec_port *port;
 	int i, typec_lane;
 
+	pr_info("atomic check\n");
+
 	typec_dp_bridge = bridge_to_cros_typec_dp_bridge(bridge);
 	if (!typec_dp_bridge->active_port)
 		return -ENODEV;
@@ -348,6 +352,7 @@ static int cros_typec_dp_bridge_atomic_check(struct drm_bridge *bridge,
 		}
 
 		in_lanes[i].physical = port->lane_mapping[typec_lane];
+		pr_info("lane %d -> %d\n", i, in_lanes[i].physical);
 	}
 
 	return 0;
@@ -455,7 +460,7 @@ static int cros_typec_register_dp_bridge(struct cros_typec_port *port, struct fw
 
 	bridge->funcs = &cros_typec_dp_bridge_funcs;
 	bridge->of_node = dev->of_node;
-	bridge->ops = DRM_BRIDGE_OP_HPD;
+	//bridge->ops = DRM_BRIDGE_OP_HPD;
 	bridge->type = DRM_MODE_CONNECTOR_DisplayPort;
 
 	return devm_drm_bridge_add(dev, bridge);
