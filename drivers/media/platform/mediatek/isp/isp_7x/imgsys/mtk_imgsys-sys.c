@@ -1392,6 +1392,9 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 	void *gce_virt = NULL;
 	struct reqfd_cbinfo_t *cb_info = NULL;
 	int total_framenum = 0;
+	uint64_t *p;
+
+	pr_err("%s: +\n", __func__);
 
 	if (!data) {
 		WARN_ONCE(!data, "%s: failed due to NULL data\n", __func__);
@@ -1428,6 +1431,19 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 
 	swfrm_info->req_sbuf_goft = swbuf_data->offset;
 	swfrm_info->req_sbuf_kva = gce_virt + (swbuf_data->offset);
+
+	p = (uint64_t *)gce_virt;
+	for (int i = 0; i < 144; i++) {
+		if (p[i*32   ]||p[i*32+1 ]||p[i*32+2 ]||p[i*32+3 ]||p[i*32+4 ]||p[i*32+5 ]||p[i*32+6 ]||p[i*32+7 ]||
+			p[i*32+8 ]||p[i*32+9 ]||p[i*32+10]||p[i*32+11]||p[i*32+12]||p[i*32+13]||p[i*32+14]||p[i*32+15]||
+			p[i*32+16]||p[i*32+17]||p[i*32+18]||p[i*32+19]||p[i*32+20]||p[i*32+21]||p[i*32+22]||p[i*32+23]||
+			p[i*32+24]||p[i*32+25]||p[i*32+26]||p[i*32+27]||p[i*32+28]||p[i*32+29]||p[i*32+30]||p[i*32+31])
+		pr_err("(%d) 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx\n", i,
+			p[i*32   ], p[i*32+1 ], p[i*32+2 ], p[i*32+3 ], p[i*32+4 ], p[i*32+5 ], p[i*32+6 ], p[i*32+7 ],
+			p[i*32+8 ], p[i*32+9 ], p[i*32+10], p[i*32+11], p[i*32+12], p[i*32+13], p[i*32+14], p[i*32+15],
+			p[i*32+16], p[i*32+17], p[i*32+18], p[i*32+19], p[i*32+20], p[i*32+21], p[i*32+22], p[i*32+23],
+			p[i*32+24], p[i*32+25], p[i*32+26], p[i*32+27], p[i*32+28], p[i*32+29], p[i*32+30], p[i*32+31]);
+	}
 
 #if MTK_CM4_SUPPORT == 0
 
@@ -2021,6 +2037,10 @@ static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 		info.sec_tag = imgsys_dev->imgsys_pipe[0].init_info.sec_tag;
 		info.full_wd = imgsys_dev->imgsys_pipe[0].init_info.sensor.full_wd;
 		info.full_ht = imgsys_dev->imgsys_pipe[0].init_info.sensor.full_ht;
+	#if defined(IMGSYS_SCP_SUPPORT)
+		mtk_hcp_register(imgsys_dev->scp_pdev, HCP_IMGSYS_INIT_ID,
+			imgsys_init_handler, "imgsys_init_handler", imgsys_dev);
+	#endif
 		info.smvr_mode = imgsys_dev->imgsys_pipe[0].init_info.is_smvr;
 		ret = imgsys_send(imgsys_dev->scp_pdev, HCP_IMGSYS_INIT_ID,
 			(void *)&info, sizeof(info), 0, 1);
@@ -2046,8 +2066,10 @@ static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 	imgsys_queue_init(&imgsys_dev->runnerque, imgsys_dev->dev, "imgsys-cmdq");
 	imgsys_queue_enable(&imgsys_dev->runnerque);
 
+#ifndef IMGSYS_SCP_SUPPORT
 	mtk_hcp_register(imgsys_dev->scp_pdev, HCP_IMGSYS_INIT_ID,
 		imgsys_init_handler, "imgsys_init_handler", imgsys_dev);
+#endif
 	mtk_hcp_register(imgsys_dev->scp_pdev, HCP_IMGSYS_FRAME_ID,
 		imgsys_scp_handler, "imgsys_scp_handler", imgsys_dev);
 	mtk_hcp_register(imgsys_dev->scp_pdev, HCP_IMGSYS_CLEAR_HWTOKEN_ID,

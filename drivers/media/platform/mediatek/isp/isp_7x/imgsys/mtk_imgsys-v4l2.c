@@ -1596,7 +1596,10 @@ static int mtkdip_ioc_add_kva(struct v4l2_subdev *subdev, void *arg)
 			continue;
 		}
 		dma_addr = sg_dma_address(sgt->sgl);
-
+#if defined(IMGSYS_SCP_SUPPORT)
+		fd_info->fds_phys_addr[i] =
+			iommu_iova_to_phys(iommu_get_domain_for_dev(imgsys_pipe->imgsys_dev->dev), dma_addr);
+#endif
 		buf_va_info->attach = attach;
 		buf_va_info->sgt = sgt;
 		buf_va_info->dma_addr = dma_addr;
@@ -1662,6 +1665,9 @@ static int mtkdip_ioc_del_kva(struct v4l2_subdev *subdev, void *arg)
 			DMA_BIDIRECTIONAL);
 		dma_buf_detach(dmabuf, buf_va_info->attach);
 		fd_info->fds_size[i] = dmabuf->size;
+#if defined(IMGSYS_SCP_SUPPORT)
+		fd_info->fds_phys_addr[i] = 0;
+#endif
 		dma_buf_put(dmabuf);
 		vfree(buf_va_info);
 		buf_va_info = NULL;
@@ -1718,6 +1724,9 @@ static int mtkdip_ioc_add_iova(struct v4l2_subdev *subdev, void *arg)
 		if (!kfd[i]) {
 			fd_info.fds[i] = 0;
 			fd_info.fds_size[i] = 0;
+#if defined(IMGSYS_SCP_SUPPORT)
+			fd_info.fds_phys_addr[i] = 0;
+#endif
 			continue;
 		}
 
@@ -1748,6 +1757,10 @@ static int mtkdip_ioc_add_iova(struct v4l2_subdev *subdev, void *arg)
 		}
 
 		dma_addr = sg_dma_address(sgt->sgl);
+#if defined(IMGSYS_SCP_SUPPORT)
+		fd_info.fds_phys_addr[i] =
+			iommu_iova_to_phys(iommu_get_domain_for_dev(pipe->imgsys_dev->dev), dma_addr);
+#endif
 
 		fd_iova = vzalloc(sizeof(*fd_iova));
 		fd_iova->ionfd = kfd[i];
@@ -1815,6 +1828,9 @@ static int mtkdip_ioc_del_iova(struct v4l2_subdev *subdev, void *arg)
 		if (!fd) {
 			fd_info.fds[i] = 0;
 			fd_info.fds_size[i] = 0;
+#if defined(IMGSYS_SCP_SUPPORT)
+			fd_info.fds_phys_addr[i] = 0;
+#endif
 			continue;
 		}
 		dmabuf = dma_buf_get(fd);
@@ -1839,6 +1855,9 @@ static int mtkdip_ioc_del_iova(struct v4l2_subdev *subdev, void *arg)
 			vfree(iova_info);
 		}
 		fd_info.fds_size[i] = dmabuf->size;
+#if defined(IMGSYS_SCP_SUPPORT)
+		fd_info.fds_phys_addr[i] = 0;
+#endif
 		dma_buf_put(dmabuf);
 
 		fd_info.fds[i] = kfd[i];

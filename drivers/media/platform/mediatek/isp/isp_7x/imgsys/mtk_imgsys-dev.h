@@ -744,7 +744,7 @@ struct swfrm_info_t {
 	struct timeval eqtime;
 	int chan_id;
 	char *hw_ts_log;
-};
+} __attribute__ ((__packed__));
 #define HWTOKEN_MAX 100
 struct cleartoken_info_t {
 	int clearnum;
