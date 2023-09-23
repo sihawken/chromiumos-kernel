@@ -2115,73 +2115,29 @@ static int __udp_queue_rcv_skb(struct sock *sk, struct sk_buff *skb)
 	return 0;
 }
 
-
-bool init_flag = false;
-const int rtp_header_len = 32;
-const int rtp_header_repr_len = 96;
-// 000000\t
-const int pre_len = 7;
-// #UDPDUMP\n
-const int post_len= 9;
-const int rtp_header_size = 7;
-const int packet_size = pre_len+rtp_header_repr_len+post_len;
-volatile int packet_num = 0;
-
-// (96+7+9)*7 +1
-char rtp_lst[785];
-char buf[10];
-char tmp[32];
-void init_pkt_hex_dump(void)
-{
-	volatile int i = 0;
-	// Start of text2pcap packet.
-	char pre[] = "000000\t";
-	// Terminal identifier for text2pcap packet.
-	char post[] = "#UDPDUMP\n";
-	memset(&rtp_lst,0, 785);
-	// Insert preamble and postamble given that we are only ever dumping the RTP header and that's a fixed length (32 bytes).
-	for (i = 0; i < rtp_header_size*packet_size; i += packet_size) {
-		memcpy(((char *) (&rtp_lst)) + i,&pre,7);
-		memcpy(((char *) (&rtp_lst)) + i+pre_len+rtp_header_repr_len,&post,9);
-	}
-	// Null terminator for the string
-	rtp_lst[784] = "\0";
-}
-
-// Efficiently aggregate 7 RTP headers to be processed in text2pcap so they can be printed
-// at once.
-// We push 7 packets at once because any more would be truncated in the printk for some reason.
+uint16_t oldseq;
 void pkt_hex_dump(struct sk_buff *skb)
 {
-    uint8_t *data;
-    int i;
-	// Initialize all 7 text2pcap preamble and postambles.
-	if (!init_flag) {
-		init_pkt_hex_dump();
-		init_flag = true;
-	}
+	uint32_t tmp;
+	uint16_t seq;
+	const uint32_t rtp_mask = 0x00007f93; // 90 63 or 90 e3 accepted
+
 	// GFN RTP payloads start with 0x90 and either follow with 0x63 or 0xe3.
 	// offset is derived from UDP header overhead.
 	if (skb_is_nonlinear(skb)) {
-		skb_copy_bits(skb,8,(char *) &tmp, 32);
-		data = (char *)&tmp;
+		skb_copy_bits(skb,8,(char *)&tmp, 4);
 	} else {
-		data = ((uint8_t *) skb->data) + 8;
+		memcpy((uint8_t *)&tmp,(uint8_t *)(skb->data) + 8,4);
 	}
-	if (data[0] != 0x90 || (data[1] & 0x7f) != 0x63) {
+	if((tmp  & rtp_mask) != 0x00006390) {
 		return;
 	}
-	// We dump the header in a human readable hex format.
-	for(i = 0; i < 32; i++) {
-		sprintf((char *)&buf, "%02X ", data[i]);
-		memcpy(((char *) (&rtp_lst))+packet_num*packet_size+pre_len+3*i, (char *)&buf,3);
+	// Swap endianness of seq number;
+	seq = ((tmp >> 24) & 0xff )| ((tmp >> 8) & 0xff00);
+	if ((uint16_t) (seq-oldseq) != 1) {
+		trace_udp_queue_rcv_one_skb_lost_packets(oldseq,seq,seq-oldseq-1);
 	}
-	packet_num++;
-	if(packet_num >= rtp_header_size) {
-		// Dump all 7 packets as a string.
-		printk("PACKETDUMP\n%s", rtp_lst);
-		packet_num = 0;
-	}
+	oldseq = seq;
 }
 
 
@@ -2239,7 +2195,6 @@ static int udp_queue_rcv_one_skb(struct sock *sk, struct sk_buff *skb)
 
 		/* FALLTHROUGH -- it's a UDP Packet */
 	}
-
 	pkt_hex_dump(skb);
 	/*
 	 * 	UDP-Lite specific tests, ignored on UDP sockets

@@ -27,6 +27,26 @@ TRACE_EVENT(udp_fail_queue_rcv_skb,
 	TP_printk("rc=%d port=%hu", __entry->rc, __entry->lport)
 );
 
+TRACE_EVENT(udp_queue_rcv_one_skb_lost_packets,
+
+	TP_PROTO(uint16_t oldseq, uint16_t seq, uint16_t packets_lost),
+
+	TP_ARGS(oldseq, seq, packets_lost),
+
+	TP_STRUCT__entry(
+		__field(uint16_t, oldseq)
+		__field(uint16_t, seq)
+		__field(uint16_t, packets_lost)
+	),
+
+	TP_fast_assign(
+		__entry->oldseq=oldseq;
+		__entry->seq=seq;
+		__entry->packets_lost=packets_lost;
+	),
+	TP_printk("LOST PACKETS oldseq=%d seq=%d packets_lost=%d", __entry->oldseq, __entry->seq, __entry->packets_lost)
+);
+
 #endif /* _TRACE_UDP_H */
 
 /* This part must be outside protection */
