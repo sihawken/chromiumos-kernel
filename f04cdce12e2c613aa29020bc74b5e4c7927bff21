@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e2b05c5_ff1d1b11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-09-25T15:47:40Z",
+      "side": 1,
+      "message": "With this we covered all branches which will still have 0-day test coverage.",
+      "revId": "f04cdce12e2c613aa29020bc74b5e4c7927bff21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
