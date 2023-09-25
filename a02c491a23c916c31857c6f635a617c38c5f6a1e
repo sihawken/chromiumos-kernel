@@ -16,6 +16,24 @@
       "message": "greater then, not greater or equal.\n\nWe may want to print additional log to indicate this issue.\n\nclamping to MAX_HFR_GROUP-1 does not seem right.",
       "revId": "a02c491a23c916c31857c6f635a617c38c5f6a1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bfe85d0_4a882506",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 5387,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-09-25T03:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adf5d2c8_f22bd414",
+      "revId": "a02c491a23c916c31857c6f635a617c38c5f6a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
