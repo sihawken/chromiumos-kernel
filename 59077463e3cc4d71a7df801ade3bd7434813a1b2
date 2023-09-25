@@ -16,6 +16,24 @@
       "message": "Can you add a Fixes: tag?",
       "revId": "59077463e3cc4d71a7df801ade3bd7434813a1b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1175ac47_8cc26f03",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2023-09-25T13:08:10Z",
+      "side": 1,
+      "message": "That will make cherry-picking a bit difficult since each kernel has a different SHA for the original patch. For 4.14 and 5.10 I did a straight forward cherry-pick from 5.15 with no changes.\n\nDoes the \"Fixes:\" tag do anything for downstream/Chromium patches? I thought that\u0027s what \"FIXUP: \u003ctitle\u003e\" in the patch title was for.\n\nHappy to do it though if you insist.",
+      "parentUuid": "501cc4f8_4caf3825",
+      "revId": "59077463e3cc4d71a7df801ade3bd7434813a1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
