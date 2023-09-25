@@ -52,6 +52,24 @@
       "parentUuid": "1175ac47_8cc26f03",
       "revId": "59077463e3cc4d71a7df801ade3bd7434813a1b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb66cb5_5fa66370",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2023-09-25T16:16:53Z",
+      "side": 1,
+      "message": "It appears FIXUP is used a lot. First I came across it was when someone fixed a CrOS patch I wrote that broke the kernel robots (which also test CrOS kernel trees). And these did not have any \"Fixes\" tag. The Fixes tag mainly is used AFAIK for pointing to upstream kernel SHAs and is used by the stable kernel maintainers to automatically cherry-pick commits into stable trees if stable is CC\u0027d.\n\nExample of FIXUP without Fixes tag:\n\n-----------\ncommit 1b0a8b16661dd020a70e3d29c8da0b1d945a0fc5\nAuthor: Aashish Sharma \u003cshraash@google.com\u003e\nDate:   Sun Jun 25 20:21:10 2023 +0530\n\n    FIXUP: BACKPORT: FROMLIST: drm/i915: Switch to fdinfo helper\n----------- \nIt sounds like you are Ok with this so I\u0027ll leave it as-is, but let me know if you still object, thank you!",
+      "parentUuid": "539f51bd_c6e6e664",
+      "revId": "59077463e3cc4d71a7df801ade3bd7434813a1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
