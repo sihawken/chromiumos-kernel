@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a6b8f88_0339ae8d",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-09-25T22:19:32Z",
+      "side": 1,
+      "message": "please help correct this id and fill in all the edp panel used in corsola projects.",
+      "range": {
+        "startLine": 1876,
+        "startChar": 32,
+        "endLine": 1876,
+        "endChar": 38
+      },
+      "revId": "ea6e60144a96e7c2d9b4cbc19f97d01c4c760d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
