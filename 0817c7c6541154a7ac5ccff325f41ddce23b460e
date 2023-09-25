@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc9df48e_08deb85f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2023-09-25T16:00:24Z",
+      "side": 1,
+      "message": "You\u0027re commit message is missing important fields (see Sean\u0027s bot comment).\n\nPlease either fix manually or use `get_upstream_patch.py` (or some other scripts, you can ask the kernel guys at Intel what they\u0027re using)",
+      "revId": "0817c7c6541154a7ac5ccff325f41ddce23b460e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
