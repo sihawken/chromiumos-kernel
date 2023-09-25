@@ -34,6 +34,24 @@
       "parentUuid": "501cc4f8_4caf3825",
       "revId": "59077463e3cc4d71a7df801ade3bd7434813a1b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "539f51bd_c6e6e664",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2023-09-25T13:42:15Z",
+      "side": 1,
+      "message": "I\u0027ve never heard of FIXUP.\nCan\u0027t you just edit the commit message of each one with the correct SHA-1?\nI don\u0027t think it really matters but kernel patches normally use \"Fixes:\" and I don\u0027t see why we\u0027d need to do it differently.\nUp to you though.",
+      "parentUuid": "1175ac47_8cc26f03",
+      "revId": "59077463e3cc4d71a7df801ade3bd7434813a1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
