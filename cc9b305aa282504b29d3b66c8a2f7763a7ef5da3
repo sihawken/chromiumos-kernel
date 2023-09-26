@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ca9bbb_7ac9fdd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-09-26T00:40:31Z",
+      "side": 1,
+      "message": "See discussion in chromeos-6.1 pick.",
+      "revId": "cc9b305aa282504b29d3b66c8a2f7763a7ef5da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
