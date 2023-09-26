@@ -3,12 +3,18 @@
  * Copyright 2022 Google LLC
  */
 
+ /*
 &typec_port0 {
 	remote-endpoint = <&ite_typec0>;
 };
 
 &typec_port1 {
 	remote-endpoint = <&ite_typec1>;
+};
+*/
+
+&cros_ec_dp_in {
+	remote-endpoint = <&it6505_out>;
 };
 
 &dpi_out {
@@ -74,10 +80,12 @@
 				reg = <1>;
 				it6505_out: endpoint {
 					data-lanes = <0 1>;
+					remote-endpoint = <&cros_ec_dp_in>;
 				};
 			};
 		};
 
+		/*
 		switches {
 			#address-cells = <1>;
 			#size-cells = <0>;
@@ -114,6 +122,6 @@
 					};
 				};
 			};
-		};
+		};*/
 	};
 };

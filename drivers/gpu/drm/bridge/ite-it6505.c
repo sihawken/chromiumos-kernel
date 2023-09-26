@@ -1,3 +1,4 @@
+#define DEBUG
 // SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 /*
  * Copyright (c) 2020, The Linux Foundation. All rights reserved.
@@ -30,6 +31,7 @@
 #include <drm/drm_crtc.h>
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_edid.h>
+#include <drm/drm_of.h>
 #include <drm/drm_print.h>
 #include <drm/drm_probe_helper.h>
 
@@ -470,6 +472,8 @@ struct it6505 {
 	bool enable_drv_hold;
 
 	struct edid *cached_edid;
+
+	struct drm_bridge *next_bridge;
 };
 
 struct it6505_step_train_para {
@@ -2337,15 +2341,16 @@ static int it6505_process_hpd_irq(struct it6505 *it6505)
 static void it6505_irq_hpd(struct it6505 *it6505)
 {
 	struct device *dev = &it6505->client->dev;
-	int dp_sink_count;
 
 	it6505->hpd_state = it6505_get_sink_hpd_status(it6505);
 	DRM_DEV_DEBUG_DRIVER(dev, "hpd change interrupt, change to %s",
 			     it6505->hpd_state ? "high" : "low");
 
 	if (it6505->hpd_state) {
+		/*
 		wait_for_completion_timeout(&it6505->extcon_completion,
 					    msecs_to_jiffies(1000));
+		*/
 		it6505_aux_on(it6505);
 		if (it6505->dpcd[0] == 0) {
 			it6505_get_dpcd(it6505, DP_DPCD_REV, it6505->dpcd,
@@ -2353,31 +2358,6 @@ static void it6505_irq_hpd(struct it6505 *it6505)
 			it6505_variable_config(it6505);
 			it6505_parse_link_capabilities(it6505);
 		}
-		it6505->auto_train_retry = AUTO_TRAIN_RETRY;
-
-		it6505_drm_dp_link_set_power(&it6505->aux, &it6505->link,
-					     DP_SET_POWER_D0);
-		dp_sink_count = it6505_dpcd_read(it6505, DP_SINK_COUNT);
-		it6505->sink_count = DP_GET_SINK_COUNT(dp_sink_count);
-
-		DRM_DEV_DEBUG_DRIVER(dev, "it6505->sink_count: %d",
-				     it6505->sink_count);
-
-		it6505_lane_termination_on(it6505);
-		it6505_lane_power_on(it6505);
-
-		/*
-		 * for some dongle which issue HPD_irq
-		 * when sink count change from  0->1
-		 * it6505 not able to receive HPD_IRQ
-		 * if HW never go into trainig done
-		 */
-
-		if (it6505->branch_device && it6505->sink_count == 0)
-			schedule_work(&it6505->link_works);
-
-		if (!it6505_get_video_status(it6505))
-			it6505_video_reset(it6505);
 	} else {
 		memset(it6505->dpcd, 0, sizeof(it6505->dpcd));
 		it6505_remove_edid(it6505);
@@ -2392,8 +2372,13 @@ static void it6505_irq_hpd(struct it6505 *it6505)
 		it6505_link_reset_step_train(it6505);
 	}
 
+	/*
 	if (it6505->bridge.dev)
 		drm_helper_hpd_irq_event(it6505->bridge.dev);
+	*/
+
+	drm_bridge_hpd_notify(&it6505->bridge, drm_bridge_detect(&it6505->bridge));
+	DRM_DEV_DEBUG_DRIVER(dev, "hpd change interrupt completed");
 }
 
 static void it6505_irq_hpd_irq(struct it6505 *it6505)
@@ -2976,6 +2961,15 @@ static int it6505_bridge_attach(struct drm_bridge *bridge,
 		}
 	}
 
+	if (it6505->next_bridge) {
+		ret = drm_bridge_attach(bridge->encoder, it6505->next_bridge,
+					bridge, DRM_BRIDGE_ATTACH_NO_CONNECTOR);
+		if (ret) {
+			dev_err(dev, "failed to attach next it6505 bridge: %d\n", ret);
+			return ret;
+		}
+	}
+
 	return 0;
 }
 
@@ -3005,17 +2999,45 @@ it6505_bridge_mode_valid(struct drm_bridge *bridge,
 	return MODE_OK;
 }
 
+static int it6505_bridge_atomic_check(struct drm_bridge *bridge,
+				      struct drm_bridge_state *bridge_state,
+				      struct drm_crtc_state *crtc_state,
+				      struct drm_connector_state *conn_state)
+{
+	struct it6505 *it6505 = bridge_to_it6505(bridge);
+	struct device *dev = &it6505->client->dev;
+	const struct drm_lane_cfg *out_lanes;
+	u8 num_lanes;
+	int i;
+
+	dev_dbg(dev, "drm bridge atomic check\n");
+
+	out_lanes = drm_bridge_next_bridge_lane_cfg(bridge, crtc_state->state, &num_lanes);
+	dev_dbg(dev, "num_lanes=%d\n", num_lanes);
+
+	bridge_state->output_bus_cfg.num_lanes = num_lanes;
+	bridge_state->output_bus_cfg.lanes = kcalloc(num_lanes, sizeof(*out_lanes), GFP_KERNEL);
+	for (i = 0; i < num_lanes; i++) {
+		dev_dbg(dev, "lanes[%d] = %d\n", i, out_lanes[i].physical);
+		bridge_state->output_bus_cfg.lanes[i].physical = out_lanes[i].physical;
+	}
+
+	return 0;
+}
+
 static void it6505_bridge_atomic_enable(struct drm_bridge *bridge,
 					struct drm_bridge_state *old_state)
 {
 	struct it6505 *it6505 = bridge_to_it6505(bridge);
 	struct device *dev = &it6505->client->dev;
 	struct drm_atomic_state *state = old_state->base.state;
+	const struct drm_bridge_state *bridge_state;
 	struct hdmi_avi_infoframe frame;
 	struct drm_crtc_state *crtc_state;
 	struct drm_connector_state *conn_state;
 	struct drm_display_mode *mode;
 	struct drm_connector *connector;
+	int dp_sink_count;
 	int ret;
 
 	DRM_DEV_DEBUG_DRIVER(dev, "start");
@@ -3040,6 +3062,38 @@ static void it6505_bridge_atomic_enable(struct drm_bridge *bridge,
 
 	if (WARN_ON(!mode))
 		return;
+
+	bridge_state = drm_atomic_get_new_bridge_state(state, bridge);
+
+	it6505->lane_swap = bridge_state->output_bus_cfg.num_lanes > 0 &&
+			    bridge_state->output_bus_cfg.lanes[0].physical == 0;
+
+	/* link training */
+	it6505->auto_train_retry = AUTO_TRAIN_RETRY;
+
+	it6505_drm_dp_link_set_power(&it6505->aux, &it6505->link,
+				     DP_SET_POWER_D0);
+	dp_sink_count = it6505_dpcd_read(it6505, DP_SINK_COUNT);
+	it6505->sink_count = DP_GET_SINK_COUNT(dp_sink_count);
+
+	DRM_DEV_DEBUG_DRIVER(dev, "it6505->sink_count: %d",
+			     it6505->sink_count);
+
+	it6505_lane_termination_on(it6505);
+	it6505_lane_power_on(it6505);
+
+	/*
+	 * for some dongle which issue HPD_irq
+	 * when sink count change from  0->1
+	 * it6505 not able to receive HPD_IRQ
+	 * if HW never go into trainig done
+	 */
+
+	if (it6505->branch_device && it6505->sink_count == 0)
+		schedule_work(&it6505->link_works);
+
+	if (!it6505_get_video_status(it6505))
+		it6505_video_reset(it6505);
 
 	ret = drm_hdmi_avi_infoframe_from_display_mode(&frame,
 						       connector,
@@ -3125,6 +3179,19 @@ static struct edid *it6505_bridge_get_edid(struct drm_bridge *bridge,
 	return drm_edid_duplicate(it6505->cached_edid);
 }
 
+static void it6505_bridge_hpd_notify(struct drm_bridge *bridge,
+				      enum drm_connector_status status)
+{
+	struct it6505 *it6505 = bridge_to_it6505(bridge);
+	struct device *dev = &it6505->client->dev;
+
+	dev_dbg(dev, "drm bridge hpd notify\n");
+	if (status == connector_status_connected)
+		pm_runtime_get_sync(dev);
+	else
+		pm_runtime_put_sync(dev);
+}
+
 static const struct drm_bridge_funcs it6505_bridge_funcs = {
 	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
 	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
@@ -3132,10 +3199,12 @@ static const struct drm_bridge_funcs it6505_bridge_funcs = {
 	.attach = it6505_bridge_attach,
 	.detach = it6505_bridge_detach,
 	.mode_valid = it6505_bridge_mode_valid,
+	.atomic_check = it6505_bridge_atomic_check,
 	.atomic_enable = it6505_bridge_atomic_enable,
 	.atomic_disable = it6505_bridge_atomic_disable,
 	.atomic_pre_enable = it6505_bridge_atomic_pre_enable,
 	.atomic_post_disable = it6505_bridge_atomic_post_disable,
+	.hpd_notify = it6505_bridge_hpd_notify,
 	.detect = it6505_bridge_detect,
 	.get_edid = it6505_bridge_get_edid,
 };
@@ -3249,6 +3318,7 @@ static void it6505_parse_dt(struct it6505 *it6505)
 
 	ep = of_graph_get_endpoint_by_regs(np, 0, 0);
 	of_node_put(ep);
+
 
 	if (ep) {
 		len = of_property_read_variable_u64_array(ep,
@@ -3621,13 +3691,19 @@ static int it6505_i2c_probe(struct i2c_client *client,
 		it6505->extcon = extcon;
 	}
 
+	ret = drm_of_find_panel_or_bridge(it6505->bridge.of_node, 1, 0, NULL, &it6505->next_bridge);
+	if (ret && ret != -ENODEV) {
+		dev_err(dev, "Failed to find next bridge: %d.", ret);
+		return ret;
+	}
+
 	ret = it6505_register_typec_switches(dev, it6505);
 	if (ret) {
 		if (ret != -ENODEV)
 			dev_warn(dev, "Didn't register Type C switches, err: %d", ret);
 		if (!it6505->extcon) {
 			dev_err(dev, "Both extcon and typec-switch are not registered.");
-			return -EINVAL;
+			//return -EINVAL;
 		}
 	}
 

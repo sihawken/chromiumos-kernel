@@ -180,8 +180,8 @@ static int cros_typec_dp_port_switch_set(struct typec_mux_dev *mode_switch,
 		if (typec_dp_bridge->active_port == port) {
 			typec_dp_bridge->active_port = NULL;
 			dev_info(port->sdata->dev, "disconnected safe/usb mode\n");
-			//if (typec_dp_bridge->hpd_enabled)
-			//drm_bridge_hpd_notify(bridge, connector_status_disconnected)
+			if (typec_dp_bridge->hpd_enabled)
+			drm_bridge_hpd_notify(bridge, connector_status_disconnected);
 		}
 
 		return 0;
@@ -196,7 +196,8 @@ static int cros_typec_dp_port_switch_set(struct typec_mux_dev *mode_switch,
 		dev_info(port->sdata->dev, "set port %d\n", typec_dp_bridge->hpd_enabled);
 		if (typec_dp_bridge->hpd_enabled) {
 			dp_data = state->data;
-			hpd_high = dp_data->status & DP_STATUS_HPD_STATE;
+			// hpd_high = dp_data->status & DP_STATUS_HPD_STATE;
+			hpd_high = state->alt->mode == USB_TYPEC_DP_MODE;
 			if (hpd_high) {
 				dev_info(port->sdata->dev, "hpd high\n");
 				drm_bridge_hpd_notify(bridge, connector_status_connected);
@@ -463,7 +464,7 @@ static int cros_typec_register_dp_bridge(struct cros_typec_port *port, struct fw
 
 	bridge->funcs = &cros_typec_dp_bridge_funcs;
 	bridge->of_node = dev->of_node;
-	//bridge->ops = DRM_BRIDGE_OP_HPD;
+	bridge->ops = DRM_BRIDGE_OP_HPD;
 	bridge->type = DRM_MODE_CONNECTOR_DisplayPort;
 
 	return devm_drm_bridge_add(dev, bridge);
