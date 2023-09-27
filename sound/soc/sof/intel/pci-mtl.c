@@ -48,6 +48,8 @@ static const struct sof_dev_desc mtl_desc = {
 	.ops = &sof_mtl_ops,
 	.ops_init = sof_mtl_ops_init,
 	.ops_free = hda_ops_free,
+	/* HACK: increase timeout to 6 sec to workaround irq thread delay */
+	.ipc_timeout = 6000,
 };
 
 /* PCI IDs */
