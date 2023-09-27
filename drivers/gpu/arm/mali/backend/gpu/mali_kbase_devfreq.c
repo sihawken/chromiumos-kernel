@@ -811,7 +811,11 @@ int kbase_devfreq_init(struct kbase_device *kbdev)
 	}
 
 	/* CHROMIUM: Can't do devfreq without this table */
-	if (!kbdev->opp_table) {
+#if (KERNEL_VERSION(6, 0, 0) <= LINUX_VERSION_CODE)
+	if (kbdev->token < 0) {
+#elif (KERNEL_VERSION(4, 10, 0) <= LINUX_VERSION_CODE)
+	if (IS_ERR_OR_NULL(kbdev->opp_table)) {
+#endif /* (KERNEL_VERSION(6, 0, 0) <= LINUX_VERSION_CODE) */
 		dev_err(kbdev->dev, "Uninitialized devfreq opp table\n");
 		return -ENODEV;
 	}
