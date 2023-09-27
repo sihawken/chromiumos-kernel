@@ -88,6 +88,23 @@
       "parentUuid": "edcc910a_ad7a8198",
       "revId": "3fcc6d7fe3cd55c21bdb0e3d0a3ac65270f6607b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d6fdc61_7603bf43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-09-27T01:00:03Z",
+      "side": 1,
+      "message": "The drama is that ordering of the patches differs, and my later patch on 5.15 re-intro by accident something that gwendal removed.\nCan you check how hard would it be to order patches?\nNot sure what would be a cleaner way to deal with it TBH",
+      "revId": "3fcc6d7fe3cd55c21bdb0e3d0a3ac65270f6607b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
