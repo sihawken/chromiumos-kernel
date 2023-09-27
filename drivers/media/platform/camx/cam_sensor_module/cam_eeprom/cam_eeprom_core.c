@@ -630,6 +630,12 @@ static int32_t cam_eeprom_init_pkt_parser(struct cam_eeprom_ctrl_t *e_ctrl,
 		remain_len = pkt_len - cmd_desc[i].offset;
 		cmd_buf += cmd_desc[i].offset / sizeof(uint32_t);
 
+		if (total_cmd_buf_in_bytes < sizeof(struct common_header)) {
+			CAM_ERR(CAM_EEPROM, "common_header size exceeds alloc len (%zu)",
+				total_cmd_buf_in_bytes);
+			return -EINVAL;
+		}
+
 		cmd_buf_local = (uint32_t *)cam_common_mem_kdup(cmd_buf, total_cmd_buf_in_bytes);
 
 		if (!cmd_buf_local) {
@@ -854,6 +860,11 @@ static int32_t cam_eeprom_pkt_parse(struct cam_eeprom_ctrl_t *e_ctrl, void *arg)
 	csl_packet = (struct cam_packet *)
 		(generic_pkt_addr + (uint32_t)dev_config.offset);
 	header_size = csl_packet->header.size;
+
+	if (header_size < sizeof(struct cam_packet)) {
+		CAM_ERR(CAM_EEPROM, "cam_packet size exceeds header_size (%zu)", header_size);
+		return -EINVAL;
+	}
 
 	csl_packet_local = (struct cam_packet *)cam_common_mem_kdup(csl_packet, header_size);
 
