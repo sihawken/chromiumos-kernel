@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e61415a_ea1a0ec7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-09-28T22:37:51Z",
+      "side": 1,
+      "message": "note that we need panels for all steelix, rusty, magneton, tentacruel/tentacool, ponyta...",
+      "revId": "fa520f637bbcbc44bdac16d314b2379002a59a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e147177f_6327d145",
