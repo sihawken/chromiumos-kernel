@@ -16,6 +16,52 @@
       "message": "Upload the panels\u0027 power sequence first, wait for pre-test.",
       "revId": "fa520f637bbcbc44bdac16d314b2379002a59a54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e147177f_6327d145",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-09-28T03:58:25Z",
+      "side": 1,
+      "message": "please make sure this panel\u0027s value.",
+      "range": {
+        "startLine": 1896,
+        "startChar": 32,
+        "endLine": 1896,
+        "endChar": 38
+      },
+      "revId": "fa520f637bbcbc44bdac16d314b2379002a59a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08b77a99_ed10aff3",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1899,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-09-28T03:58:25Z",
+      "side": 1,
+      "message": "D -\u003e d. same for others. please use lower case.",
+      "range": {
+        "startLine": 1899,
+        "startChar": 32,
+        "endLine": 1899,
+        "endChar": 38
+      },
+      "revId": "fa520f637bbcbc44bdac16d314b2379002a59a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
