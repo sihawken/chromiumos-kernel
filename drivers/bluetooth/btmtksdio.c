@@ -37,6 +37,8 @@
 
 static bool enable_autosuspend = true;
 
+static bool expect_bt_wake;
+
 struct btmtksdio_data {
 	const char *fwname;
 	u16 chipid;
@@ -619,6 +621,13 @@ static void btmtksdio_txrx_work(struct work_struct *work)
 static void btmtksdio_interrupt(struct sdio_func *func)
 {
 	struct btmtksdio_dev *bdev = sdio_get_drvdata(func);
+
+	if (expect_bt_wake && bdev->hdev->suspended) {
+		bt_dev_dbg(bdev->hdev, "wakeup by BT");
+		pm_wakeup_event(bdev->dev, 0);
+	}
+	if (expect_bt_wake)
+		expect_bt_wake = false;
 
 	/* Disable interrupt */
 	sdio_writel(bdev->func, C_INT_EN_CLR, MTK_REG_CHLPCR, 0);
@@ -1452,6 +1461,9 @@ static int btmtksdio_runtime_suspend(struct device *dev)
 
 	if (!test_bit(BTMTKSDIO_FUNC_ENABLED, &bdev->tx_state))
 		return 0;
+
+	// If hdev->suspended is true, wakeup by bluetooth is expected.
+	expect_bt_wake = bdev->hdev->suspended;
 
 	sdio_set_host_pm_flags(func, MMC_PM_KEEP_POWER);
 
