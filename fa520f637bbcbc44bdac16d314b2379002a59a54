@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c8ea327_c09f17d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438826
+      },
+      "writtenOn": "2023-09-28T01:30:18Z",
+      "side": 1,
+      "message": "Upload the panels\u0027 power sequence first, wait for pre-test.",
+      "revId": "fa520f637bbcbc44bdac16d314b2379002a59a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
