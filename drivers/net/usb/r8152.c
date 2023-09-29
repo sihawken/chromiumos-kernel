@@ -27,6 +27,9 @@
 #include <linux/firmware.h>
 #include <crypto/hash.h>
 #include <linux/usb/r8152.h>
+#include <linux/prandom.h>
+
+static int doug_test = -1;
 
 /* Information for net-next */
 #define NETNEXT_VERSION		"12"
@@ -1224,14 +1227,24 @@ int r8152_control_msg(struct r8152 *tp, unsigned int pipe, __u8 request,
 		      __u16 size, const char *msg_tag)
 {
 	struct usb_device *udev = tp->udev;
-	int ret;
+	int ret = 0;
 
 	if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
 		return -ENODEV;
 
-	ret = usb_control_msg(udev, pipe, request, requesttype,
-			      value, index, data, size,
-			      USB_CTRL_GET_TIMEOUT);
+	if (doug_test > 0) {
+		doug_test--;
+		if (doug_test == 0) {
+			dev_info(&udev->dev, "DOUG: %s Faking a failure!\n", __func__);
+			ret = -EIO;
+		}
+	}
+
+	if (!ret) {
+		ret = usb_control_msg(udev, pipe, request, requesttype,
+				      value, index, data, size,
+				      USB_CTRL_GET_TIMEOUT);
+	}
 
 	/* No need to issue a reset report an error if the USB device got
 	 * unplugged; just return immediately.
@@ -9756,10 +9769,16 @@ static int rtl8152_probe(struct usb_interface *intf,
 			 const struct usb_device_id *id)
 {
 	struct usb_device *udev = interface_to_usbdev(intf);
-	u8 version = rtl8152_get_version(intf);
+	u8 version;
 	struct r8152 *tp;
 	struct net_device *netdev;
 	int ret;
+
+	if (doug_test == -1) {
+		doug_test = prandom_u32_max(140);
+		pr_info("DOUG: Will fake a failure after %d accesses\n", doug_test);
+	}
+	version = rtl8152_get_version(intf);
 
 	if (version == RTL_VER_UNKNOWN)
 		return -ENODEV;
@@ -9940,6 +9959,11 @@ static int rtl8152_probe(struct usb_interface *intf,
 		device_set_wakeup_enable(&udev->dev, false);
 
 	mutex_lock(&tp->control);
+	if (doug_test) {
+		pr_info("Didn't fake failures; %d left\n", doug_test);
+		doug_test = 0;
+	}
+
 	if (test_bit(RTL8152_INACCESSIBLE, &tp->flags)) {
 		dev_info(&tp->udev->dev, "DOUG: %s inaccessible at end of probe\n", __func__);
 		/* If the device is marked inaccessible before probe even
