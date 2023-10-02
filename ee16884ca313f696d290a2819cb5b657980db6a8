@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbedfd0f_f9124650",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2023-10-02T23:21:42Z",
+      "side": 1,
+      "message": "This says what the patch does, but nowhere do I see \"why\" this is made. What\u0027s the rationale for this change?",
+      "revId": "ee16884ca313f696d290a2819cb5b657980db6a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
