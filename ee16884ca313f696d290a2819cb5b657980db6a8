@@ -52,6 +52,24 @@
       "parentUuid": "225c7276_a747dcf0",
       "revId": "ee16884ca313f696d290a2819cb5b657980db6a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e6a88e_051108c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2023-10-03T17:39:40Z",
+      "side": 1,
+      "message": "Much better. Thanks, now the change makes sense.",
+      "parentUuid": "6fd52c66_c2f4a38b",
+      "revId": "ee16884ca313f696d290a2819cb5b657980db6a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
