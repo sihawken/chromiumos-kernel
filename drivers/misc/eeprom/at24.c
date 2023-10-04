@@ -600,7 +600,6 @@ static int at24_probe(struct i2c_client *client)
 	i2c_fn_i2c = i2c_check_functionality(client->adapter, I2C_FUNC_I2C);
 	i2c_fn_block = i2c_check_functionality(client->adapter,
 					       I2C_FUNC_SMBUS_WRITE_I2C_BLOCK);
-	dev_info(dev, "at24_probe +++\n");
 
 	cdata = at24_get_chip_data(dev);
 	if (IS_ERR(cdata))
@@ -720,13 +719,6 @@ static int at24_probe(struct i2c_client *client)
 	 */
 	nvmem_config.id = NVMEM_DEVID_AUTO;
 
-	if (device_property_present(dev, "device-id")) {
-		u32 device_id = 0;
-		err = device_property_read_u32(dev, "device-id", &device_id);
-		if (!err)
-			nvmem_config.id = device_id;
-	}
-
 	if (device_property_present(dev, "label")) {
 		err = device_property_read_string(dev, "label",
 						  &nvmem_config.name);
@@ -796,7 +788,6 @@ static int at24_probe(struct i2c_client *client)
 		dev_info(dev, "%u byte %s EEPROM, read-only\n",
 			 byte_len, client->name);
 
-	dev_info(dev, "at24_probe ---\n");
 	return 0;
 }
 
