@@ -34,6 +34,24 @@
       "parentUuid": "6548b41c_97618c36",
       "revId": "15defb3c7db5e6d90c6f4af5055234e791a6676c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc4e3792_1989941e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-10-05T19:43:59Z",
+      "side": 1,
+      "message": "This is a leftover from crrev/c/3224230 which was then rebased to chromeos-5.15. Is this from a canceled project ? If so, yes, we might be able to abandon it. But then the question is why we build the driver as well as various other 7280 drivers into chromiumos-{arm64,qualcomm}.flavour.config. Any idea ?",
+      "parentUuid": "d9a9030d_099f2660",
+      "revId": "15defb3c7db5e6d90c6f4af5055234e791a6676c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
