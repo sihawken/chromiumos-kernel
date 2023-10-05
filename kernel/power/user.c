@@ -389,6 +389,8 @@ out_err:
 
 static void reinit_bio(struct bio* bio, struct bio_vec* bio_vec, unsigned short max_vecs,
 		unsigned long sector, struct block_device* bdev, unsigned long op) {
+	memset(bio, 0, sizeof(struct bio));
+	memset(bio_vec, 0, sizeof(struct bio_vec) * max_vecs);
 	bio_init(bio, bio_vec, max_vecs);
 	bio_set_dev(bio, bdev);
 	bio->bi_iter.bi_sector = sector;
