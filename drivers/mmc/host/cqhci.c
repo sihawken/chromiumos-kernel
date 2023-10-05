@@ -708,17 +708,16 @@ static void cqhci_error_irq(struct mmc_host *mmc, u32 status, int cmd_error,
 
 	if (!cq_host->recovery_halt) {
 		/*
-		 * The only way to guarantee forward progress is to mark at
-		 * least one task in error, so if none is indicated, pick one.
+		 * Taint all tasks with the error, since we don't know which
+		 * one is affected.
 		 */
 		for (tag = 0; tag < NUM_SLOTS; tag++) {
 			slot = &cq_host->slot[tag];
 			if (!slot->mrq)
 				continue;
 			slot->flags = cqhci_error_flags(data_error, cmd_error);
-			cqhci_recovery_needed(mmc, slot->mrq, true);
-			break;
 		}
+		cqhci_recovery_needed(mmc, slot->mrq, true);
 	}
 
 out_unlock:
