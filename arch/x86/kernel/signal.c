@@ -786,6 +786,7 @@ handle_signal(struct ksignal *ksig, struct pt_regs *regs)
 {
 	bool stepping, failed;
 	struct fpu *fpu = &current->thread.fpu;
+	u32 pkru = read_pkru();
 
 	if (v8086_mode(regs))
 		save_v86_state((struct kernel_vm86_regs *) regs, VM86_SIGNAL);
@@ -838,6 +839,10 @@ handle_signal(struct ksignal *ksig, struct pt_regs *regs)
 		 * Ensure the signal handler starts with the new fpu state.
 		 */
 		fpu__clear_user_states(fpu);
+		if (read_pkru() != pkru) {
+			printk(KERN_DEBUG "%s: restore PKRU %x => %x,  pid=%d", __func__, read_pkru(), pkru, task_pid_nr(current));
+			write_pkru(pkru);
+		}
 	}
 	signal_setup_done(failed, ksig, stepping);
 }
