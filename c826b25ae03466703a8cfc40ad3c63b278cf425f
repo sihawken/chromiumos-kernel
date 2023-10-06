@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c817c1_bcbd4131",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-10-06T00:09:32Z",
+      "side": 1,
+      "message": "cq failure is for dedede, which runs chromeos-5.4. This CL is into chromeos-5.15.",
+      "revId": "c826b25ae03466703a8cfc40ad3c63b278cf425f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
