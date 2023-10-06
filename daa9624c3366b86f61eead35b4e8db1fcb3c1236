@@ -16,6 +16,24 @@
       "message": "Are these mostly kernel-doc warnings? If I have a full list of those I probably can address it.",
       "revId": "daa9624c3366b86f61eead35b4e8db1fcb3c1236",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d6ac671_4a795401",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-10-06T16:25:13Z",
+      "side": 1,
+      "message": "The list in the patch description is the list reported by 0-day. NP if you want to fix it, but our approach is to mark non-upstream drivers as non-testable in situations like this. We just can not keep up with the lack of quality in those drivers. If you want to fix the code, I\u0027ll be happy to file a bug, but until then the driver should be marked as non-testable to reduce 0-day noise and to stop hiding more severe problems in that noise.",
+      "parentUuid": "ae98a7dc_42a7c8c2",
+      "revId": "daa9624c3366b86f61eead35b4e8db1fcb3c1236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
