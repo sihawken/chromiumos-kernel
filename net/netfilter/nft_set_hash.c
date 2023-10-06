@@ -326,6 +326,12 @@ static void nft_rhash_gc(struct work_struct *work)
 	nft_net = nft_pernet(net);
 	gc_seq = READ_ONCE(nft_net->gc_seq);
 
+<<<<<<< HEAD   (d4a6ff CHROMIUM: msm: camera: core: Add check to avoid type confusi)
+=======
+	if (nft_set_gc_is_pending(set))
+		goto done;
+
+>>>>>>> BRANCH (ecda77 Linux 6.1.56)
 	gc = nft_trans_gc_alloc(set, gc_seq, GFP_KERNEL);
 	if (!gc)
 		goto done;
@@ -335,12 +341,18 @@ static void nft_rhash_gc(struct work_struct *work)
 
 	while ((he = rhashtable_walk_next(&hti))) {
 		if (IS_ERR(he)) {
+<<<<<<< HEAD   (d4a6ff CHROMIUM: msm: camera: core: Add check to avoid type confusi)
 			if (PTR_ERR(he) != -EAGAIN) {
 				nft_trans_gc_destroy(gc);
 				gc = NULL;
 				goto try_later;
 			}
 			continue;
+=======
+			nft_trans_gc_destroy(gc);
+			gc = NULL;
+			goto try_later;
+>>>>>>> BRANCH (ecda77 Linux 6.1.56)
 		}
 
 		/* Ruleset has been updated, try later. */
@@ -369,7 +381,11 @@ dead_elem:
 		nft_trans_gc_elem_add(gc, he);
 	}
 
+<<<<<<< HEAD   (d4a6ff CHROMIUM: msm: camera: core: Add check to avoid type confusi)
 	gc = nft_trans_gc_catchall(gc, gc_seq);
+=======
+	gc = nft_trans_gc_catchall_async(gc, gc_seq);
+>>>>>>> BRANCH (ecda77 Linux 6.1.56)
 
 try_later:
 	/* catchall list iteration requires rcu read side lock. */

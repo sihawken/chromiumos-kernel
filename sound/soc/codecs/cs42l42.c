@@ -2330,6 +2330,7 @@ int cs42l42_common_probe(struct cs42l42_private *cs42l42,
 		/* Ensure minimum reset pulse width */
 		usleep_range(10, 500);
 
+<<<<<<< HEAD   (d4a6ff CHROMIUM: msm: camera: core: Add check to avoid type confusi)
 		/*
 		 * On SoundWire keep the chip in reset until we get an UNATTACH
 		 * notification from the SoundWire core. This acts as a
@@ -2340,6 +2341,9 @@ int cs42l42_common_probe(struct cs42l42_private *cs42l42,
 			cs42l42->sdw_waiting_first_unattach = true;
 		else
 			gpiod_set_value_cansleep(cs42l42->reset_gpio, 1);
+=======
+		gpiod_set_value_cansleep(cs42l42->reset_gpio, 1);
+>>>>>>> BRANCH (ecda77 Linux 6.1.56)
 	}
 	usleep_range(CS42L42_BOOT_TIME_US, CS42L42_BOOT_TIME_US * 2);
 

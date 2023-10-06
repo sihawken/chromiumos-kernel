@@ -294,10 +294,12 @@ struct proc_maps_private {
 	struct inode *inode;
 	struct task_struct *task;
 	struct mm_struct *mm;
-#ifdef CONFIG_MMU
 	struct vma_iterator iter;
+<<<<<<< HEAD   (d4a6ff CHROMIUM: msm: camera: core: Add check to avoid type confusi)
 	struct mem_size_stats *mss;
 #endif
+=======
+>>>>>>> BRANCH (ecda77 Linux 6.1.56)
 #ifdef CONFIG_NUMA
 	struct mempolicy *task_mempolicy;
 #endif

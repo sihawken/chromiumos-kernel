@@ -566,6 +566,11 @@ next_match:
 			goto out;
 
 		if (last) {
+<<<<<<< HEAD   (d4a6ff CHROMIUM: msm: camera: core: Add check to avoid type confusi)
+=======
+			if (nft_set_elem_expired(&f->mt[b].e->ext))
+				goto next_match;
+>>>>>>> BRANCH (ecda77 Linux 6.1.56)
 			if ((genmask &&
 			     !nft_set_elem_active(&f->mt[b].e->ext, genmask)))
 				goto next_match;
@@ -600,6 +605,7 @@ out:
 static void *nft_pipapo_get(const struct net *net, const struct nft_set *set,
 			    const struct nft_set_elem *elem, unsigned int flags)
 {
+<<<<<<< HEAD   (d4a6ff CHROMIUM: msm: camera: core: Add check to avoid type confusi)
 	struct nft_pipapo_elem *ret;
 
 	ret = pipapo_get(net, set, (const u8 *)elem->key.val.data,
@@ -611,6 +617,10 @@ static void *nft_pipapo_get(const struct net *net, const struct nft_set *set,
 		return ERR_PTR(-ENOENT);
 
 	return ret;
+=======
+	return pipapo_get(net, set, (const u8 *)elem->key.val.data,
+			 nft_genmask_cur(net));
+>>>>>>> BRANCH (ecda77 Linux 6.1.56)
 }
 
 /**
@@ -1604,7 +1614,11 @@ static void pipapo_gc(const struct nft_set *_set, struct nft_pipapo_match *m)
 
 			gc = nft_trans_gc_queue_sync(gc, GFP_ATOMIC);
 			if (!gc)
+<<<<<<< HEAD   (d4a6ff CHROMIUM: msm: camera: core: Add check to avoid type confusi)
 				break;
+=======
+				return;
+>>>>>>> BRANCH (ecda77 Linux 6.1.56)
 
 			nft_pipapo_gc_deactivate(net, set, e);
 			pipapo_drop(m, rulemap);
@@ -1618,7 +1632,11 @@ static void pipapo_gc(const struct nft_set *_set, struct nft_pipapo_match *m)
 		}
 	}
 
+<<<<<<< HEAD   (d4a6ff CHROMIUM: msm: camera: core: Add check to avoid type confusi)
 	gc = nft_trans_gc_catchall(gc, 0);
+=======
+	gc = nft_trans_gc_catchall_sync(gc);
+>>>>>>> BRANCH (ecda77 Linux 6.1.56)
 	if (gc) {
 		nft_trans_gc_queue_sync_done(gc);
 		priv->last_gc = jiffies;
@@ -1751,11 +1769,7 @@ static void nft_pipapo_activate(const struct net *net,
 				const struct nft_set *set,
 				const struct nft_set_elem *elem)
 {
-	struct nft_pipapo_elem *e;
-
-	e = pipapo_get(net, set, (const u8 *)elem->key.val.data, 0);
-	if (IS_ERR(e))
-		return;
+	struct nft_pipapo_elem *e = elem->priv;
 
 	nft_set_elem_change_active(net, set, &e->ext);
 }
@@ -1968,10 +1982,6 @@ static void nft_pipapo_remove(const struct net *net, const struct nft_set *set,
 	const u8 *data;
 
 	data = (const u8 *)nft_set_ext_key(&e->ext);
-
-	e = pipapo_get(net, set, data, 0);
-	if (IS_ERR(e))
-		return;
 
 	while ((rules_f0 = pipapo_rules_same_key(m->f, first_rule))) {
 		union nft_pipapo_map_bucket rulemap[NFT_PIPAPO_MAX_FIELDS];
