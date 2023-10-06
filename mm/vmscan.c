@@ -191,7 +191,7 @@ struct scan_control {
  */
 int vm_swappiness = 60;
 
-struct kernfs_node *lru_gen_admin_node;
+static struct kernfs_node *lru_gen_admin_node;
 
 static void set_task_reclaim_state(struct task_struct *task,
 				   struct reclaim_state *rs)
