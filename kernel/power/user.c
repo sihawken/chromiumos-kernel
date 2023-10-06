@@ -397,6 +397,18 @@ static void reinit_bio(struct bio* bio, struct bio_vec* bio_vec, unsigned short 
 	bio->bi_opf = op | REQ_IDLE;
 }
 
+static void flush_icache_for_bio(struct bio *bio) {
+	struct bio_vec *bv;
+	struct bvec_iter_all iter_all;
+
+	if (!bio_has_data(bio))
+		return;
+
+	bio_for_each_segment_all(bv, bio, iter_all)
+		flush_icache_range((unsigned long)page_address(bv->bv_page),
+			(unsigned long)page_address(bv->bv_page) + bv->bv_len);
+}
+
 /*
  * We are limited to the number of iovecs we can do on the stack without causing
  * too deep of a stack which will break compilation. We can do more but it will
@@ -437,6 +449,7 @@ add_page:
 			res = submit_bio_wait(&bio);
 			if (res)
 				goto out_err;
+			flush_icache_for_bio(&bio);
 
 			sector = bio_end_sector(&bio);
 			bio_uninit(&bio);
@@ -451,11 +464,12 @@ add_page:
 
 transfer_complete_wait:
 	res = submit_bio_wait(&bio);
-	bio_uninit(&bio);
 	if (res) {
 		data->read_failure = true;
 		return res;
 	}
+	flush_icache_for_bio(&bio);
+	bio_uninit(&bio);
 
 	stop = ktime_get();
 	if (!snapshot_image_loaded(&data->handle))
