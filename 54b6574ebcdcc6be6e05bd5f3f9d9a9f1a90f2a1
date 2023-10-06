@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75f99858_0041adca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-10-06T22:18:09Z",
+      "side": 1,
+      "message": "Do we need to remove the configs from the arm64 one as well?",
+      "revId": "54b6574ebcdcc6be6e05bd5f3f9d9a9f1a90f2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
