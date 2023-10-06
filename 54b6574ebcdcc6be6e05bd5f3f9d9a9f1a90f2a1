@@ -16,6 +16,24 @@
       "message": "Do we need to remove the configs from the arm64 one as well?",
       "revId": "54b6574ebcdcc6be6e05bd5f3f9d9a9f1a90f2a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d89eac2d_1ec32031",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-10-06T22:29:51Z",
+      "side": 1,
+      "message": "\u003e Do we need to remove the configs from the arm64 one as well?\n\nI don\u0027t think so. I\u0027m still not 100% sure of the value of that config, but the idea has always been for it to be sorta of a \"generic\" config so having the 7280 stuff in there seems fine to me.",
+      "parentUuid": "75f99858_0041adca",
+      "revId": "54b6574ebcdcc6be6e05bd5f3f9d9a9f1a90f2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
