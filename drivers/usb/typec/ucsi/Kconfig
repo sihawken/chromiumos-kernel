@@ -68,5 +68,13 @@ config UCSI_PMIC_GLINK
 
 	  To compile the driver as a module, choose M here: the module will be
 	  called ucsi_glink.
+config UCSI_UM_TEST
+	tristate "UCSI Usermode Interface Driver for Testing"
+	help
+		This driver enables UCSI support with a usermode UCSI interface. The
+		key use-case is for testing the UCSI driver implementation.
+
+		To compile the driver as a module, choose M here: the module will be
+		called ucsi_um_test.
 
 endif
