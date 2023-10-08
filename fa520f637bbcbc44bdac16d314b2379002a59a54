@@ -79,6 +79,29 @@
       },
       "revId": "fa520f637bbcbc44bdac16d314b2379002a59a54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48c58dc9_ef9c4fda",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1930,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-10-08T00:45:48Z",
+      "side": 1,
+      "message": "there\u0027s another one:\nEDP_PANEL_ENTRY(\u0027C\u0027, \u0027M\u0027, \u0027N\u0027, 0x14e5, \u0026delay_200_500_e80_d50, \"N140HGA-EA1\"),\nhttps://chromeos.google.com/partner/dlm/avl/component/5084/datasheets",
+      "range": {
+        "startLine": 1930,
+        "startChar": 1,
+        "endLine": 1930,
+        "endChar": 79
+      },
+      "revId": "fa520f637bbcbc44bdac16d314b2379002a59a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
