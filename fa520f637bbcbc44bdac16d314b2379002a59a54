@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3bf23fc_5b55c1d8",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1438826
+      },
+      "writtenOn": "2023-10-08T01:20:09Z",
+      "side": 1,
+      "message": "We didn\u0027t use this panel, and don\u0027t have it\u0027s datasheet, can\u0027t find the datasheet in the AVL website.",
+      "parentUuid": "e147177f_6327d145",
+      "range": {
+        "startLine": 1896,
+        "startChar": 32,
+        "endLine": 1896,
+        "endChar": 38
+      },
+      "revId": "fa520f637bbcbc44bdac16d314b2379002a59a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08b77a99_ed10aff3",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95546de8_cb8874c7",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1899,
+      "author": {
+        "id": 1438826
+      },
+      "writtenOn": "2023-10-08T01:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08b77a99_ed10aff3",
+      "range": {
+        "startLine": 1899,
+        "startChar": 32,
+        "endLine": 1899,
+        "endChar": 38
+      },
+      "revId": "fa520f637bbcbc44bdac16d314b2379002a59a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48c58dc9_ef9c4fda",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-10-08T00:45:48Z",
       "side": 1,
       "message": "there\u0027s another one:\nEDP_PANEL_ENTRY(\u0027C\u0027, \u0027M\u0027, \u0027N\u0027, 0x14e5, \u0026delay_200_500_e80_d50, \"N140HGA-EA1\"),\nhttps://chromeos.google.com/partner/dlm/avl/component/5084/datasheets",
+      "range": {
+        "startLine": 1930,
+        "startChar": 1,
+        "endLine": 1930,
+        "endChar": 79
+      },
+      "revId": "fa520f637bbcbc44bdac16d314b2379002a59a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44f6ed96_f8e686de",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1930,
+      "author": {
+        "id": 1438826
+      },
+      "writtenOn": "2023-10-08T01:20:09Z",
+      "side": 1,
+      "message": "No datasheet in this link.",
+      "parentUuid": "48c58dc9_ef9c4fda",
       "range": {
         "startLine": 1930,
         "startChar": 1,
