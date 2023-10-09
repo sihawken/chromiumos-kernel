@@ -16,6 +16,24 @@
       "message": "call to undeclared function \u0027kgdb_nmicallback\u0027",
       "revId": "34cd23f438dfc3586e2115824646de10259f23dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c74447f_fa37a478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-10-09T15:01:18Z",
+      "side": 1,
+      "message": "\u003e call to undeclared function \u0027kgdb_nmicallback\u0027\n\nYeah, I realized that when I clicked through to the failure and then realized that I forgot the patch that had landed earlier. :-P I placed it at the beginning of the series now. When I tested locally I didn\u0027t see the problem because I was building with kgdb. Good thing we have builders to check this stuff. Thanks for the reviews!",
+      "parentUuid": "f4916f85_877f5b38",
+      "revId": "34cd23f438dfc3586e2115824646de10259f23dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
