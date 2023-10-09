@@ -51,6 +51,24 @@
       "message": "This seems to result in:\n```\n# CONFIG_DEVFREQ_GOV_SIMPLE_ONDEMAND is not set\n```\n\n...and I think that\u0027s the devfreq driver we use for the GPU. I assume something previously was selecting it and so it wasn\u0027t in the defconfig. Now we have to select it manually...",
       "revId": "5451b58b6e9b65bb5b02738588a52b0e59a101d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c8c387_3f22aff4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-10-09T20:49:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "331de0db_933a1913",
+      "revId": "5451b58b6e9b65bb5b02738588a52b0e59a101d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
