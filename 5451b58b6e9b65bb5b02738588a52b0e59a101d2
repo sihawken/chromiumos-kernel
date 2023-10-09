@@ -16,6 +16,41 @@
       "message": "Forgot to run olddefconfig",
       "revId": "5451b58b6e9b65bb5b02738588a52b0e59a101d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11903553_5f58f9f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-10-09T19:39:37Z",
+      "side": 1,
+      "message": "Yeah, I did wonder a bit about the removal of SCSI but I figured you\u0027d tried that and confirmed it didn\u0027t affect USB sticks. :-P\n\nOK, I\u0027ve done a closer review this time.\n\nI guess this moves some sound stuff back to modules. Previously we had the weird setup where 7180 was a module and 7280 wasn\u0027t which forced a bunch of dependencies out of modules. I remember on 7180 modules was broken for audio for a while but pretty sure it all got fixed. Hopefully this doesn\u0027t cause any regressions...",
+      "parentUuid": "0b97acda_1253ce00",
+      "revId": "5451b58b6e9b65bb5b02738588a52b0e59a101d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "331de0db_933a1913",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-10-09T19:39:37Z",
+      "side": 1,
+      "message": "This seems to result in:\n```\n# CONFIG_DEVFREQ_GOV_SIMPLE_ONDEMAND is not set\n```\n\n...and I think that\u0027s the devfreq driver we use for the GPU. I assume something previously was selecting it and so it wasn\u0027t in the defconfig. Now we have to select it manually...",
+      "revId": "5451b58b6e9b65bb5b02738588a52b0e59a101d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
