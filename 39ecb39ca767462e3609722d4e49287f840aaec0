@@ -46,6 +46,30 @@
       },
       "revId": "39ecb39ca767462e3609722d4e49287f840aaec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff6beb78_e99b5c30",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-10-10T00:25:58Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "099ea129_d7f47b9c",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 42
+      },
+      "revId": "39ecb39ca767462e3609722d4e49287f840aaec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
