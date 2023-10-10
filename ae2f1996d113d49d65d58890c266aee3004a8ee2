@@ -34,6 +34,24 @@
       "parentUuid": "8b36a8b6_54a788e0",
       "revId": "ae2f1996d113d49d65d58890c266aee3004a8ee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4f6f7c8_4a64cfc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-10-10T18:11:43Z",
+      "side": 1,
+      "message": "That\u0027d be my vote. I guess some 3rd party board (rk3399-pinebook-pro) uses it but this kernel config is just for our own boards.",
+      "parentUuid": "d4ca6af6_16f9fa0b",
+      "revId": "ae2f1996d113d49d65d58890c266aee3004a8ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
