@@ -192,9 +192,6 @@ int mt7921_wpdma_reset(struct mt7921_dev *dev, bool force)
 	for (i = 0; i < ARRAY_SIZE(dev->mt76.q_mcu); i++)
 		mt76_queue_tx_cleanup(dev, dev->mt76.q_mcu[i], true);
 
-	mt76_for_each_q_rx(&dev->mt76, i)
-		mt76_queue_rx_cleanup(dev, &dev->mt76.q_rx[i]);
-
 	if (force) {
 		err = mt7921_wfsys_reset(dev);
 		if (err)
