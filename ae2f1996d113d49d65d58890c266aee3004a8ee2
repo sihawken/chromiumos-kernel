@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b36a8b6_54a788e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-10-10T16:47:34Z",
+      "side": 1,
+      "message": "We don\u0027t even seem to use it on arm64 Rockchip, just arm32 Rockchip.",
+      "revId": "ae2f1996d113d49d65d58890c266aee3004a8ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
