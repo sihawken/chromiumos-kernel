@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f1bcaa5_1dd26a02",
+        "filename": "drivers/gpu/drm/img-rogue/1.17/server_cmm_bridge.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-10-10T19:56:58Z",
+      "side": 1,
+      "message": "As far as I can tell, the parts of the patch that look like this are noops. I don\u0027t object to them, but they don\u0027t seem like they change any behavior.",
+      "revId": "78605d8c2d64492a5d01f939379fcf2405645cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0bf55b3_2dc27f0d",
+        "filename": "drivers/gpu/drm/img-rogue/1.17/server_rgxta3d_bridge.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-10-10T19:56:58Z",
+      "side": 1,
+      "message": "FWIW, I think there\u0027s an off-by-one error here. 😞\n\nSpecifically, I guess we\u0027re trying to clear all entries in the array starting at `i + 1`. Is that correct? Let\u0027s imagine that `RGXMKIF_NUM_RTDATAS` is 4 and `i` is 0. That means we want to zero out 3 elements (1, 2, and 3). ...but the memset is being told to clear out `RGXMKIF_NUM_RTDATAS - i` (4) elements of data.\n\nUnless I misunderstand, this is a bug that needs to be fixed since it\u0027s going to be setting elements past the end of the array.\n\nI believe the correct fix is to start clearing at `i`, not `i + 1`. If `PVRSRVAllocHandleUnlocked()` returned an error than element `i` wasn\u0027t filled in and thus needs to be 0.",
+      "range": {
+        "startLine": 412,
+        "startChar": 15,
+        "endLine": 412,
+        "endChar": 16
+      },
+      "revId": "78605d8c2d64492a5d01f939379fcf2405645cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
