@@ -1031,7 +1031,11 @@ int acpi_dev_resume(struct device *dev);
 int acpi_subsys_runtime_suspend(struct device *dev);
 int acpi_subsys_runtime_resume(struct device *dev);
 int acpi_dev_pm_attach(struct device *dev, bool power_on);
+<<<<<<< HEAD   (d6d7ca BACKPORT: ALSA: usb-audio: Fix microphone sound on Opencomm2)
 bool acpi_dev_state_d0(struct device *dev);
+=======
+bool acpi_storage_d3(struct device *dev);
+>>>>>>> BRANCH (a8d812 Linux 5.10.198)
 #else
 static inline int acpi_subsys_runtime_suspend(struct device *dev) { return 0; }
 static inline int acpi_subsys_runtime_resume(struct device *dev) { return 0; }
@@ -1039,9 +1043,15 @@ static inline int acpi_dev_pm_attach(struct device *dev, bool power_on)
 {
 	return 0;
 }
+<<<<<<< HEAD   (d6d7ca BACKPORT: ALSA: usb-audio: Fix microphone sound on Opencomm2)
 static inline bool acpi_dev_state_d0(struct device *dev)
 {
 	return true;
+=======
+static inline bool acpi_storage_d3(struct device *dev)
+{
+	return false;
+>>>>>>> BRANCH (a8d812 Linux 5.10.198)
 }
 #endif
 

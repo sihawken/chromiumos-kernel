@@ -24,6 +24,7 @@
 #include "firmware.h"
 #include "pm_helpers.h"
 #include "hfi_venus_io.h"
+<<<<<<< HEAD   (d6d7ca BACKPORT: ALSA: usb-audio: Fix microphone sound on Opencomm2)
 
 static void venus_coredump(struct venus_core *core)
 {
@@ -51,6 +52,8 @@ static void venus_coredump(struct venus_core *core)
 	memunmap(mem_va);
 	dev_coredumpv(dev, data, mem_size, GFP_KERNEL);
 }
+=======
+>>>>>>> BRANCH (a8d812 Linux 5.10.198)
 
 static void venus_event_notify(struct venus_core *core, u32 event)
 {
@@ -248,6 +251,7 @@ err:
 
 static void venus_assign_register_offsets(struct venus_core *core)
 {
+<<<<<<< HEAD   (d6d7ca BACKPORT: ALSA: usb-audio: Fix microphone sound on Opencomm2)
 	if (IS_V6(core)) {
 		core->vbif_base = core->base + VBIF_BASE;
 		core->cpu_base = core->base + CPU_BASE_V6;
@@ -265,6 +269,13 @@ static void venus_assign_register_offsets(struct venus_core *core)
 		core->wrapper_tz_base = NULL;
 		core->aon_base = NULL;
 	}
+=======
+	core->vbif_base = core->base + VBIF_BASE;
+	core->cpu_base = core->base + CPU_BASE;
+	core->cpu_cs_base = core->base + CPU_CS_BASE;
+	core->cpu_ic_base = core->base + CPU_IC_BASE;
+	core->wrapper_base = core->base + WRAPPER_BASE;
+>>>>>>> BRANCH (a8d812 Linux 5.10.198)
 }
 
 static int venus_probe(struct platform_device *pdev)

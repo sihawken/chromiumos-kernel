@@ -359,6 +359,7 @@ static void venus_set_registers(struct venus_hfi_device *hdev)
 static void venus_soft_int(struct venus_hfi_device *hdev)
 {
 	void __iomem *cpu_ic_base = hdev->core->cpu_ic_base;
+<<<<<<< HEAD   (d6d7ca BACKPORT: ALSA: usb-audio: Fix microphone sound on Opencomm2)
 	u32 clear_bit;
 
 	if (IS_V6(hdev->core))
@@ -367,6 +368,10 @@ static void venus_soft_int(struct venus_hfi_device *hdev)
 		clear_bit = BIT(CPU_IC_SOFTINT_H2A_SHIFT);
 
 	writel(clear_bit, cpu_ic_base + CPU_IC_SOFTINT);
+=======
+
+	writel(BIT(CPU_IC_SOFTINT_H2A_SHIFT), cpu_ic_base + CPU_IC_SOFTINT);
+>>>>>>> BRANCH (a8d812 Linux 5.10.198)
 }
 
 static int venus_iface_cmdq_write_nolock(struct venus_hfi_device *hdev,
@@ -454,7 +459,10 @@ static int venus_boot_core(struct venus_hfi_device *hdev)
 	void __iomem *wrapper_base = hdev->core->wrapper_base;
 	int ret = 0;
 
+<<<<<<< HEAD   (d6d7ca BACKPORT: ALSA: usb-audio: Fix microphone sound on Opencomm2)
 	writel(BIT(VIDC_CTRL_INIT_CTRL_SHIFT), cpu_cs_base + VIDC_CTRL_INIT);
+=======
+>>>>>>> BRANCH (a8d812 Linux 5.10.198)
 	if (IS_V6(hdev->core)) {
 		mask_val = readl(wrapper_base + WRAPPER_INTR_MASK);
 		mask_val &= ~(WRAPPER_INTR_MASK_A2HWD_BASK_V6 |
@@ -465,6 +473,7 @@ static int venus_boot_core(struct venus_hfi_device *hdev)
 	writel(mask_val, wrapper_base + WRAPPER_INTR_MASK);
 	writel(1, cpu_cs_base + CPU_CS_SCIACMDARG3);
 
+	writel(BIT(VIDC_CTRL_INIT_CTRL_SHIFT), cpu_cs_base + VIDC_CTRL_INIT);
 	while (!ctrl_status && count < max_tries) {
 		ctrl_status = readl(cpu_cs_base + CPU_CS_SCIACMDARG0);
 		if ((ctrl_status & CPU_CS_SCIACMDARG0_ERROR_STATUS_MASK) == 4) {
@@ -480,10 +489,15 @@ static int venus_boot_core(struct venus_hfi_device *hdev)
 	if (count >= max_tries)
 		ret = -ETIMEDOUT;
 
+<<<<<<< HEAD   (d6d7ca BACKPORT: ALSA: usb-audio: Fix microphone sound on Opencomm2)
 	if (IS_V6(hdev->core)) {
 		writel(0x1, cpu_cs_base + CPU_CS_H2XSOFTINTEN_V6);
 		writel(0x0, cpu_cs_base + CPU_CS_X2RPMH_V6);
 	}
+=======
+	if (IS_V6(hdev->core))
+		writel(0x0, cpu_cs_base + CPU_CS_X2RPMH_V6);
+>>>>>>> BRANCH (a8d812 Linux 5.10.198)
 
 	return ret;
 }
@@ -541,16 +555,27 @@ static int venus_halt_axi(struct venus_hfi_device *hdev)
 {
 	void __iomem *wrapper_base = hdev->core->wrapper_base;
 	void __iomem *vbif_base = hdev->core->vbif_base;
+<<<<<<< HEAD   (d6d7ca BACKPORT: ALSA: usb-audio: Fix microphone sound on Opencomm2)
 	void __iomem *cpu_cs_base = hdev->core->cpu_cs_base;
 	void __iomem *aon_base = hdev->core->aon_base;
+=======
+>>>>>>> BRANCH (a8d812 Linux 5.10.198)
 	struct device *dev = hdev->core->dev;
 	u32 val;
 	u32 mask_val;
 	int ret;
 
+<<<<<<< HEAD   (d6d7ca BACKPORT: ALSA: usb-audio: Fix microphone sound on Opencomm2)
 	if (IS_V6(hdev->core)) {
 		writel(0x3, cpu_cs_base + CPU_CS_X2RPMH_V6);
+=======
+	if (IS_V4(hdev->core)) {
+		val = readl(wrapper_base + WRAPPER_CPU_AXI_HALT);
+		val |= WRAPPER_CPU_AXI_HALT_HALT;
+		writel(val, wrapper_base + WRAPPER_CPU_AXI_HALT);
+>>>>>>> BRANCH (a8d812 Linux 5.10.198)
 
+<<<<<<< HEAD   (d6d7ca BACKPORT: ALSA: usb-audio: Fix microphone sound on Opencomm2)
 		if (hdev->core->res->num_vpp_pipes == 1)
 			goto skip_aon_mvp_noc;
 
@@ -586,6 +611,8 @@ skip_aon_mvp_noc:
 		val |= WRAPPER_CPU_AXI_HALT_HALT;
 		writel(val, wrapper_base + WRAPPER_CPU_AXI_HALT);
 
+=======
+>>>>>>> BRANCH (a8d812 Linux 5.10.198)
 		ret = readl_poll_timeout(wrapper_base + WRAPPER_CPU_AXI_HALT_STATUS,
 					 val,
 					 val & WRAPPER_CPU_AXI_HALT_STATUS_IDLE,
@@ -1098,15 +1125,25 @@ static irqreturn_t venus_isr(struct venus_core *core)
 {
 	struct venus_hfi_device *hdev = to_hfi_priv(core);
 	u32 status;
+<<<<<<< HEAD   (d6d7ca BACKPORT: ALSA: usb-audio: Fix microphone sound on Opencomm2)
 	void __iomem *cpu_cs_base;
 	void __iomem *wrapper_base;
+=======
+	void __iomem *cpu_cs_base = hdev->core->cpu_cs_base;
+	void __iomem *wrapper_base = hdev->core->wrapper_base;
+>>>>>>> BRANCH (a8d812 Linux 5.10.198)
 
 	if (!hdev)
 		return IRQ_NONE;
 
+<<<<<<< HEAD   (d6d7ca BACKPORT: ALSA: usb-audio: Fix microphone sound on Opencomm2)
 	cpu_cs_base = hdev->core->cpu_cs_base;
 	wrapper_base = hdev->core->wrapper_base;
+=======
+	status = readl(wrapper_base + WRAPPER_INTR_STATUS);
+>>>>>>> BRANCH (a8d812 Linux 5.10.198)
 
+<<<<<<< HEAD   (d6d7ca BACKPORT: ALSA: usb-audio: Fix microphone sound on Opencomm2)
 	status = readl(wrapper_base + WRAPPER_INTR_STATUS);
 	if (IS_V6(core)) {
 		if (status & WRAPPER_INTR_STATUS_A2H_MASK ||
@@ -1122,6 +1159,15 @@ static irqreturn_t venus_isr(struct venus_core *core)
 	writel(1, cpu_cs_base + CPU_CS_A2HSOFTINTCLR);
 	if (!IS_V6(core))
 		writel(status, wrapper_base + WRAPPER_INTR_CLEAR);
+=======
+	if (status & WRAPPER_INTR_STATUS_A2H_MASK ||
+	    status & WRAPPER_INTR_STATUS_A2HWD_MASK ||
+	    status & CPU_CS_SCIACMDARG0_INIT_IDLE_MSG_MASK)
+		hdev->irq_status = status;
+
+	writel(1, cpu_cs_base + CPU_CS_A2HSOFTINTCLR);
+	writel(status, wrapper_base + WRAPPER_INTR_CLEAR);
+>>>>>>> BRANCH (a8d812 Linux 5.10.198)
 
 	return IRQ_WAKE_THREAD;
 }
@@ -1511,14 +1557,21 @@ static int venus_suspend_1xx(struct venus_core *core)
 static bool venus_cpu_and_video_core_idle(struct venus_hfi_device *hdev)
 {
 	void __iomem *wrapper_base = hdev->core->wrapper_base;
+<<<<<<< HEAD   (d6d7ca BACKPORT: ALSA: usb-audio: Fix microphone sound on Opencomm2)
 	void __iomem *wrapper_tz_base = hdev->core->wrapper_tz_base;
+=======
+>>>>>>> BRANCH (a8d812 Linux 5.10.198)
 	void __iomem *cpu_cs_base = hdev->core->cpu_cs_base;
 	u32 ctrl_status, cpu_status;
 
+<<<<<<< HEAD   (d6d7ca BACKPORT: ALSA: usb-audio: Fix microphone sound on Opencomm2)
 	if (IS_V6(hdev->core))
 		cpu_status = readl(wrapper_tz_base + WRAPPER_TZ_CPU_STATUS_V6);
 	else
 		cpu_status = readl(wrapper_base + WRAPPER_CPU_STATUS);
+=======
+	cpu_status = readl(wrapper_base + WRAPPER_CPU_STATUS);
+>>>>>>> BRANCH (a8d812 Linux 5.10.198)
 	ctrl_status = readl(cpu_cs_base + CPU_CS_SCIACMDARG0);
 
 	if (cpu_status & WRAPPER_CPU_STATUS_WFI &&
@@ -1531,14 +1584,21 @@ static bool venus_cpu_and_video_core_idle(struct venus_hfi_device *hdev)
 static bool venus_cpu_idle_and_pc_ready(struct venus_hfi_device *hdev)
 {
 	void __iomem *wrapper_base = hdev->core->wrapper_base;
+<<<<<<< HEAD   (d6d7ca BACKPORT: ALSA: usb-audio: Fix microphone sound on Opencomm2)
 	void __iomem *wrapper_tz_base = hdev->core->wrapper_tz_base;
+=======
+>>>>>>> BRANCH (a8d812 Linux 5.10.198)
 	void __iomem *cpu_cs_base = hdev->core->cpu_cs_base;
 	u32 ctrl_status, cpu_status;
 
+<<<<<<< HEAD   (d6d7ca BACKPORT: ALSA: usb-audio: Fix microphone sound on Opencomm2)
 	if (IS_V6(hdev->core))
 		cpu_status = readl(wrapper_tz_base + WRAPPER_TZ_CPU_STATUS_V6);
 	else
 		cpu_status = readl(wrapper_base + WRAPPER_CPU_STATUS);
+=======
+	cpu_status = readl(wrapper_base + WRAPPER_CPU_STATUS);
+>>>>>>> BRANCH (a8d812 Linux 5.10.198)
 	ctrl_status = readl(cpu_cs_base + CPU_CS_SCIACMDARG0);
 
 	if (cpu_status & WRAPPER_CPU_STATUS_WFI &&

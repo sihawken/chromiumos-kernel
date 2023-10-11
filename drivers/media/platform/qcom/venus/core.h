@@ -92,6 +92,7 @@ struct venus_format {
  * struct venus_core - holds core parameters valid for all instances
  *
  * @base:	IO memory base address
+<<<<<<< HEAD   (d6d7ca BACKPORT: ALSA: usb-audio: Fix microphone sound on Opencomm2)
  * @vbif_base:	IO memory vbif base address
  * @cpu_base:	IO memory cpu base address
  * @cpu_cs_base:	IO memory cpu_cs base address
@@ -99,6 +100,13 @@ struct venus_format {
  * @wrapper_base:	IO memory wrapper base address
  * @wrapper_tz_base:	IO memory wrapper TZ base address
  * @aon_base:	AON base address
+=======
+ * @vbif_base	IO memory vbif base address
+ * @cpu_base	IO memory cpu base address
+ * @cpu_cs_base	IO memory cpu_cs base address
+ * @cpu_ic_base	IO memory cpu_ic base address
+ * @wrapper_base	IO memory wrapper base address
+>>>>>>> BRANCH (a8d812 Linux 5.10.198)
  * @irq:		Venus irq
  * @clks:	an array of struct clk pointers
  * @vcodec0_clks: an array of vcodec0 struct clk pointers
@@ -149,8 +157,11 @@ struct venus_core {
 	void __iomem *cpu_cs_base;
 	void __iomem *cpu_ic_base;
 	void __iomem *wrapper_base;
+<<<<<<< HEAD   (d6d7ca BACKPORT: ALSA: usb-audio: Fix microphone sound on Opencomm2)
 	void __iomem *wrapper_tz_base;
 	void __iomem *aon_base;
+=======
+>>>>>>> BRANCH (a8d812 Linux 5.10.198)
 	int irq;
 	struct clk *clks[VIDC_CLKS_NUM_MAX];
 	struct clk *vcodec0_clks[VIDC_VCODEC_CLKS_NUM_MAX];

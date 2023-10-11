@@ -413,10 +413,14 @@ static int vcodec_control_v4(struct venus_core *core, u32 coreid, bool enable)
 	u32 val;
 	int ret;
 
+<<<<<<< HEAD   (d6d7ca BACKPORT: ALSA: usb-audio: Fix microphone sound on Opencomm2)
 	if (IS_V6(core)) {
 		ctrl = core->wrapper_base + WRAPPER_CORE_POWER_CONTROL_V6;
 		stat = core->wrapper_base + WRAPPER_CORE_POWER_STATUS_V6;
 	} else if (coreid == VIDC_CORE_ID_1) {
+=======
+	if (coreid == VIDC_CORE_ID_1) {
+>>>>>>> BRANCH (a8d812 Linux 5.10.198)
 		ctrl = core->wrapper_base + WRAPPER_VCODEC0_MMCC_POWER_CONTROL;
 		stat = core->wrapper_base + WRAPPER_VCODEC0_MMCC_POWER_STATUS;
 	} else {
