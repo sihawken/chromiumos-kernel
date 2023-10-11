@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5efce840_419263c8",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-10-11T15:45:09Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem very helpful. I suggest removing it. Alternatively, it should be expanded it to clarify why a developer would choose to call either `cros_ec_supsend()` or `cros_ec_suspend_prepare()` + `cros_ec_suspend_late()`.\n\nThis applies to these statements in each of these functions.\n\n----\n\nI have a question below about if anyone is calling `cros_ec_suspend()`/`cros_ec_resume()` too. I think those can be removed entirely, so these comments can also be removed with them.",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 52
+      },
+      "revId": "ebbaa83ed2743e762bc75be534bf352adc91b959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f3acfe_107d5ab7",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-10-11T15:45:09Z",
+      "side": 1,
+      "message": "Is this called anywhere?\n\nCan it be removed?",
+      "revId": "ebbaa83ed2743e762bc75be534bf352adc91b959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1be785ff_1af6d751",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-10-11T15:45:09Z",
+      "side": 1,
+      "message": "This should return `void`, to match the prototype for PM\u0027s `complete()`:\n\n`src/third_party/kernel/v6.1/include/linux/pm.h`\n```\nstruct dev_pm_ops {\n\tint (*prepare)(struct device *dev);\n\tvoid (*complete)(struct device *dev);\n```",
+      "range": {
+        "startLine": 412,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 3
+      },
+      "revId": "ebbaa83ed2743e762bc75be534bf352adc91b959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d39aaee6_82ddf465",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-10-11T15:45:09Z",
+      "side": 1,
+      "message": "whitespace: Need a newline between these functions.",
+      "revId": "ebbaa83ed2743e762bc75be534bf352adc91b959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
