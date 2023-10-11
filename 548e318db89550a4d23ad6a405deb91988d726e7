@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd7270db_be129ca0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-10-11T00:05:54Z",
+      "side": 1,
+      "message": "I have __no idea__ if this is needed, but I noticed it in a manual diff of chromeos-5.15 config and chromeos-6.1 config. If we will need these configs going forward then we should land them in chromeos-6.1",
+      "revId": "548e318db89550a4d23ad6a405deb91988d726e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
