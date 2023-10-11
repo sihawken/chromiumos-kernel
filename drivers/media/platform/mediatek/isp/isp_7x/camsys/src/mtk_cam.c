@@ -4280,7 +4280,6 @@ static void isp_tx_frame_worker(struct work_struct *work)
 	struct mtk_cam_ctx *ctx;
 	struct mtk_cam_device *cam;
 	struct mtk_cam_working_buf_entry *buf_entry;
-	struct mtk_cam_buffer *meta1_buf;
 	struct mtk_cam_resource *res_user;
 	struct mtk_cam_req_raw_pipe_data *s_raw_pipe_data;
 	int i;
@@ -4357,9 +4356,6 @@ static void isp_tx_frame_worker(struct work_struct *work)
 	list_add_tail(&buf_entry->list_entry, &ctx->using_buffer_list.list);
 	ctx->using_buffer_list.cnt++;
 	spin_unlock(&ctx->using_buffer_list.lock);
-
-	/* Prepare MTKCAM_IPI_RAW_META_STATS_1 params */
-	meta1_buf = mtk_cam_s_data_get_vbuf(req_stream_data, MTK_RAW_META_OUT_1);
 
 	/* Prepare rp message */
 	frame_info->cur_msgbuf_offset =

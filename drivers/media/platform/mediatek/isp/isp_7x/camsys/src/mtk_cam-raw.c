@@ -1176,7 +1176,7 @@ void apply_cq(struct mtk_raw_device *dev,
 
 #ifdef ISP7_1
 /* sw check again for rawi dcif case */
-bool is_dma_idle(struct mtk_raw_device *dev)
+static bool is_dma_idle(struct mtk_raw_device *dev)
 {
 	bool ret = false;
 	int chasing_stat;
@@ -1442,7 +1442,7 @@ static int push_msgfifo(struct mtk_raw_device *dev,
 	(((FIFO_SIZE * HEIGHT_RATIO) & 0xFFF) << 16 | \
 	((FIFO_SIZE * LOW_RATIO) & 0xFFF))
 
-void set_fifo_size(void __iomem *dma_base, int fifo_size)
+static void set_fifo_size(void __iomem *dma_base, int fifo_size)
 {
 	writel_relaxed((0x1 << 28) | (fifo_size & 0xFFF),
 			dma_base + DMA_OFFSET_CON0);
@@ -2903,7 +2903,7 @@ static int raw_stagger_select(struct mtk_cam_ctx *ctx,
 	return selected;
 }
 
-int mtk_cam_raw_stagger_select(struct mtk_cam_ctx *ctx,
+static int mtk_cam_raw_stagger_select(struct mtk_cam_ctx *ctx,
 				      struct mtk_raw_pipeline *pipe,
 				      int raw_status)
 {
@@ -2920,7 +2920,7 @@ int mtk_cam_raw_stagger_select(struct mtk_cam_ctx *ctx,
 	return selected;
 }
 
-int mtk_cam_s_data_raw_stagger_select(struct mtk_cam_request_stream_data *s_data,
+static int mtk_cam_s_data_raw_stagger_select(struct mtk_cam_request_stream_data *s_data,
 			    int raw_status)
 {
 	struct mtk_cam_ctx *ctx;
@@ -3327,7 +3327,7 @@ mtk_raw_get_sink_pad_framefmt(struct v4l2_subdev *sd,
 	return sink_fmt;
 }
 
-int mtk_cam_collect_psel(struct mtk_raw_pipeline *pipe,
+static int mtk_cam_collect_psel(struct mtk_raw_pipeline *pipe,
 			 struct v4l2_subdev_selection *sel)
 {
 	pipe->req_psel_update |= 1 << sel->pad;
