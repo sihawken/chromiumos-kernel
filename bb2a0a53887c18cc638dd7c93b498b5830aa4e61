@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eae0f55_be14bb91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2023-10-12T21:25:33Z",
+      "side": 1,
+      "message": "This is the draft patch you suggested at https://lore.kernel.org/all/ZR1yUFJ8a9Zt606N@penguin/ which I tested on the t440p test machine of mine and it worked.\n\nI suspect that there was more to do with this draft patch",
+      "revId": "bb2a0a53887c18cc638dd7c93b498b5830aa4e61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
