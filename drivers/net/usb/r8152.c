@@ -878,16 +878,16 @@ struct r8152 {
 	struct tasklet_struct tx_tl;
 
 	struct rtl_ops {
-		void (*init)(struct r8152 *tp);
+		int (*init)(struct r8152 *tp);
 		int (*enable)(struct r8152 *tp);
 		void (*disable)(struct r8152 *tp);
-		void (*up)(struct r8152 *tp);
-		void (*down)(struct r8152 *tp);
+		int (*up)(struct r8152 *tp);
+		int (*down)(struct r8152 *tp);
 		void (*unload)(struct r8152 *tp);
 		int (*eee_get)(struct r8152 *tp, struct ethtool_eee *eee);
 		int (*eee_set)(struct r8152 *tp, struct ethtool_eee *eee);
 		bool (*in_nway)(struct r8152 *tp);
-		void (*hw_phy_cfg)(struct r8152 *tp);
+		int (*hw_phy_cfg)(struct r8152 *tp);
 		void (*autosuspend_en)(struct r8152 *tp, bool enable);
 		void (*change_mtu)(struct r8152 *tp);
 	} rtl_ops;
@@ -1216,6 +1216,11 @@ int get_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
 
 	kfree(tmp);
 
+	if (ret < 0 && tp->udev->state != USB_STATE_NOTATTACHED)
+		netif_warn(tp, probe, tp->netdev,
+			   "Failed to read %d bytes at %#06x (%d)\n",
+			   size, index, ret);
+
 	return ret;
 }
 
@@ -1234,6 +1239,11 @@ int set_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
 			      value, index, tmp, size, 500);
 
 	kfree(tmp);
+
+	if (ret < 0 && tp->udev->state != USB_STATE_NOTATTACHED)
+		netif_warn(tp, probe, tp->netdev,
+			   "Failed to write %d bytes at %#06x (%d)\n",
+			   size, index, ret);
 
 	return ret;
 }
@@ -1377,13 +1387,17 @@ int usb_ocp_write(struct r8152 *tp, u16 index, u16 byteen, u16 size, void *data)
 	return generic_ocp_write(tp, index, byteen, size, data, MCU_TYPE_USB);
 }
 
-static u32 ocp_read_dword(struct r8152 *tp, u16 type, u16 index)
+static int ocp_read_dword(struct r8152 *tp, u16 type, u16 index, u32 *val)
 {
 	__le32 data;
+	int ret;
 
-	generic_ocp_read(tp, index, sizeof(data), &data, type);
+	ret = generic_ocp_read(tp, index, sizeof(data), &data, type);
+	if (ret)
+		return ret;
+	*val = __le32_to_cpu(data);
 
-	return __le32_to_cpu(data);
+	return 0;
 }
 
 static void ocp_write_dword(struct r8152 *tp, u16 type, u16 index, u32 data)
@@ -1393,23 +1407,23 @@ static void ocp_write_dword(struct r8152 *tp, u16 type, u16 index, u32 data)
 	generic_ocp_write(tp, index, BYTE_EN_DWORD, sizeof(tmp), &tmp, type);
 }
 
-static u16 ocp_read_word(struct r8152 *tp, u16 type, u16 index)
+static int ocp_read_word(struct r8152 *tp, u16 type, u16 index, u16 *val)
 {
-	u32 data;
 	__le32 tmp;
 	u16 byen = BYTE_EN_WORD;
 	u8 shift = index & 2;
+	int ret;
 
 	index &= ~3;
 	byen <<= shift;
 
-	generic_ocp_read(tp, index, sizeof(tmp), &tmp, type | byen);
+	ret = generic_ocp_read(tp, index, sizeof(tmp), &tmp, type | byen);
+	if (ret)
+		return ret;
 
-	data = __le32_to_cpu(tmp);
-	data >>= (shift * 8);
-	data &= 0xffff;
+	*val = __le32_to_cpu(tmp) >> (shift * 8);
 
-	return (u16)data;
+	return 0;
 }
 
 static void ocp_write_word(struct r8152 *tp, u16 type, u16 index, u32 data)
@@ -1433,21 +1447,21 @@ static void ocp_write_word(struct r8152 *tp, u16 type, u16 index, u32 data)
 	generic_ocp_write(tp, index, byen, sizeof(tmp), &tmp, type);
 }
 
-static u8 ocp_read_byte(struct r8152 *tp, u16 type, u16 index)
+static int ocp_read_byte(struct r8152 *tp, u16 type, u16 index, u8 *val)
 {
-	u32 data;
 	__le32 tmp;
 	u8 shift = index & 3;
+	int ret;
 
 	index &= ~3;
 
-	generic_ocp_read(tp, index, sizeof(tmp), &tmp, type);
+	ret = generic_ocp_read(tp, index, sizeof(tmp), &tmp, type);
+	if (ret)
+		return ret;
 
-	data = __le32_to_cpu(tmp);
-	data >>= (shift * 8);
-	data &= 0xff;
+	*val = __le32_to_cpu(tmp) >> (shift * 8);
 
-	return (u8)data;
+	return 0;
 }
 
 static void ocp_write_byte(struct r8152 *tp, u16 type, u16 index, u32 data)
@@ -1471,7 +1485,7 @@ static void ocp_write_byte(struct r8152 *tp, u16 type, u16 index, u32 data)
 	generic_ocp_write(tp, index, byen, sizeof(tmp), &tmp, type);
 }
 
-static u16 ocp_reg_read(struct r8152 *tp, u16 addr)
+static int ocp_reg_read(struct r8152 *tp, u16 addr, u16 *val)
 {
 	u16 ocp_base, ocp_index;
 
@@ -1482,7 +1496,7 @@ static u16 ocp_reg_read(struct r8152 *tp, u16 addr)
 	}
 
 	ocp_index = (addr & 0x0fff) | 0xb000;
-	return ocp_read_word(tp, MCU_TYPE_PLA, ocp_index);
+	return ocp_read_word(tp, MCU_TYPE_PLA, ocp_index, val);
 }
 
 static void ocp_reg_write(struct r8152 *tp, u16 addr, u16 data)
@@ -1504,9 +1518,9 @@ static inline void r8152_mdio_write(struct r8152 *tp, u32 reg_addr, u32 value)
 	ocp_reg_write(tp, OCP_BASE_MII + reg_addr * 2, value);
 }
 
-static inline int r8152_mdio_read(struct r8152 *tp, u32 reg_addr)
+static inline int r8152_mdio_read(struct r8152 *tp, u32 reg_addr, u16 *val)
 {
-	return ocp_reg_read(tp, OCP_BASE_MII + reg_addr * 2);
+	return ocp_reg_read(tp, OCP_BASE_MII + reg_addr * 2, val);
 }
 
 static void sram_write(struct r8152 *tp, u16 addr, u16 data)
@@ -1515,15 +1529,16 @@ static void sram_write(struct r8152 *tp, u16 addr, u16 data)
 	ocp_reg_write(tp, OCP_SRAM_DATA, data);
 }
 
-static u16 sram_read(struct r8152 *tp, u16 addr)
+static int sram_read(struct r8152 *tp, u16 addr, u16 *val)
 {
 	ocp_reg_write(tp, OCP_SRAM_ADDR, addr);
-	return ocp_reg_read(tp, OCP_SRAM_DATA);
+	return ocp_reg_read(tp, OCP_SRAM_DATA, val);
 }
 
 static int read_mii_word(struct net_device *netdev, int phy_id, int reg)
 {
 	struct r8152 *tp = netdev_priv(netdev);
+	u16 val;
 	int ret;
 
 	if (test_bit(RTL8152_UNPLUG, &tp->flags))
@@ -1532,9 +1547,11 @@ static int read_mii_word(struct net_device *netdev, int phy_id, int reg)
 	if (phy_id != R8152_PHY_ID)
 		return -EINVAL;
 
-	ret = r8152_mdio_read(tp, reg);
+	ret = r8152_mdio_read(tp, reg, &val);
+	if (ret)
+		return ret;
 
-	return ret;
+	return val;
 }
 
 static
@@ -1605,7 +1622,9 @@ static int vendor_mac_passthru_addr_read(struct r8152 *tp, struct sockaddr *sa)
 	struct acpi_buffer buffer = { ACPI_ALLOCATE_BUFFER, NULL };
 	union acpi_object *obj;
 	int ret = -EINVAL;
-	u32 ocp_data;
+	u16 misc0;
+	u8 efuse;
+	u8 misc1;
 	unsigned char buf[6];
 	char *mac_obj_name;
 	acpi_object_type mac_obj_type;
@@ -1617,19 +1636,28 @@ static int vendor_mac_passthru_addr_read(struct r8152 *tp, struct sockaddr *sa)
 		mac_strlen = 0x16;
 	} else {
 		/* test for -AD variant of RTL8153 */
-		ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0);
-		if ((ocp_data & AD_MASK) == 0x1000) {
+		ret = ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0, &misc0);
+		if (ret)
+			return ret;
+
+		if ((misc0 & AD_MASK) == 0x1000) {
 			/* test for MAC address pass-through bit */
-			ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, EFUSE);
-			if ((ocp_data & PASS_THRU_MASK) != 1) {
+			ret = ocp_read_byte(tp, MCU_TYPE_USB, EFUSE, &efuse);
+			if (ret)
+				return ret;
+
+			if ((efuse & PASS_THRU_MASK) != 1) {
 				netif_dbg(tp, probe, tp->netdev,
 						"No efuse for RTL8153-AD MAC pass through\n");
 				return -ENODEV;
 			}
 		} else {
 			/* test for RTL8153-BND and RTL8153-BD */
-			ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_MISC_1);
-			if ((ocp_data & BND_MASK) == 0 && (ocp_data & BD_MASK) == 0) {
+			ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_MISC_1, &misc1);
+			if (ret)
+				return ret;
+
+			if ((misc1 & BND_MASK) == 0 && (misc1 & BD_MASK) == 0) {
 				netif_dbg(tp, probe, tp->netdev,
 						"Invalid variant for MAC pass through\n");
 				return -ENODEV;
@@ -2716,15 +2744,19 @@ static void rtl8152_set_rx_mode(struct net_device *netdev)
 	}
 }
 
-static void _rtl8152_set_rx_mode(struct net_device *netdev)
+static int _rtl8152_set_rx_mode(struct net_device *netdev)
 {
 	struct r8152 *tp = netdev_priv(netdev);
 	u32 mc_filter[2];	/* Multicast hash filter */
 	__le32 tmp[2];
 	u32 ocp_data;
+	int ret;
 
 	netif_stop_queue(netdev);
-	ocp_data = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_RCR);
+	ret = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_RCR, &ocp_data);
+	if (ret)
+		return ret;
+
 	ocp_data &= ~RCR_ACPT_ALL;
 	ocp_data |= RCR_AB | RCR_APM;
 
@@ -2763,6 +2795,8 @@ static void _rtl8152_set_rx_mode(struct net_device *netdev)
 	pla_ocp_write(tp, PLA_MAR, BYTE_EN_DWORD, sizeof(tmp), tmp);
 	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RCR, ocp_data);
 	netif_wake_queue(netdev);
+
+	return 0;
 }
 
 static netdev_features_t
@@ -2805,61 +2839,86 @@ static netdev_tx_t rtl8152_start_xmit(struct sk_buff *skb,
 	return NETDEV_TX_OK;
 }
 
-static void r8152b_reset_packet_filter(struct r8152 *tp)
+static int r8152b_reset_packet_filter(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_FMC);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_FMC, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data &= ~FMC_FCR_MCU_EN;
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_FMC, ocp_data);
 	ocp_data |= FMC_FCR_MCU_EN;
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_FMC, ocp_data);
+
+	return 0;
 }
 
-static void rtl8152_nic_reset(struct r8152 *tp)
+static int rtl8152_nic_reset(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u16 ocp_word;
+	u8 ocp_byte;
+	int ret;
 	int i;
 
 	switch (tp->version) {
 	case RTL_TEST_01:
 	case RTL_VER_10:
 	case RTL_VER_11:
-		ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_CR);
-		ocp_data &= ~CR_TE;
-		ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CR, ocp_data);
+		ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_CR, &ocp_byte);
+		if (ret)
+			return ret;
+		ocp_byte &= ~CR_TE;
+		ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CR, ocp_byte);
 
-		ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_BMU_RESET);
-		ocp_data &= ~BMU_RESET_EP_IN;
-		ocp_write_word(tp, MCU_TYPE_USB, USB_BMU_RESET, ocp_data);
+		ret = ocp_read_word(tp, MCU_TYPE_USB, USB_BMU_RESET, &ocp_word);
+		if (ret)
+			return ret;
+		ocp_word &= ~BMU_RESET_EP_IN;
+		ocp_write_word(tp, MCU_TYPE_USB, USB_BMU_RESET, ocp_word);
 
-		ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_USB_CTRL);
-		ocp_data |= CDC_ECM_EN;
-		ocp_write_word(tp, MCU_TYPE_USB, USB_USB_CTRL, ocp_data);
+		ret = ocp_read_word(tp, MCU_TYPE_USB, USB_USB_CTRL, &ocp_word);
+		if (ret)
+			return ret;
+		ocp_word |= CDC_ECM_EN;
+		ocp_write_word(tp, MCU_TYPE_USB, USB_USB_CTRL, ocp_word);
 
-		ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_CR);
-		ocp_data &= ~CR_RE;
-		ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CR, ocp_data);
+		ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_CR, &ocp_byte);
+		if (ret)
+			return ret;
+		ocp_byte &= ~CR_RE;
+		ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CR, ocp_byte);
 
-		ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_BMU_RESET);
-		ocp_data |= BMU_RESET_EP_IN;
-		ocp_write_word(tp, MCU_TYPE_USB, USB_BMU_RESET, ocp_data);
+		ret = ocp_read_word(tp, MCU_TYPE_USB, USB_BMU_RESET, &ocp_word);
+		if (ret)
+			return ret;
+		ocp_word |= BMU_RESET_EP_IN;
+		ocp_write_word(tp, MCU_TYPE_USB, USB_BMU_RESET, ocp_word);
 
-		ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_USB_CTRL);
-		ocp_data &= ~CDC_ECM_EN;
-		ocp_write_word(tp, MCU_TYPE_USB, USB_USB_CTRL, ocp_data);
+		ret = ocp_read_word(tp, MCU_TYPE_USB, USB_USB_CTRL, &ocp_word);
+		if (ret)
+			return ret;
+		ocp_word &= ~CDC_ECM_EN;
+		ocp_write_word(tp, MCU_TYPE_USB, USB_USB_CTRL, ocp_word);
 		break;
 
 	default:
 		ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CR, CR_RST);
 
 		for (i = 0; i < 1000; i++) {
-			if (!(ocp_read_byte(tp, MCU_TYPE_PLA, PLA_CR) & CR_RST))
+			ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_CR, &ocp_byte);
+			if (!ret)
+				return ret;
+
+			if (!(ocp_byte & CR_RST))
 				break;
 			usleep_range(100, 400);
 		}
 		break;
 	}
+
+	return 0;
 }
 
 static void set_tx_qlen(struct r8152 *tp)
@@ -2869,39 +2928,61 @@ static void set_tx_qlen(struct r8152 *tp)
 
 static inline u16 rtl8152_get_speed(struct r8152 *tp)
 {
-	return ocp_read_word(tp, MCU_TYPE_PLA, PLA_PHYSTATUS);
+	u16 phystatus;
+	int ret;
+
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_PHYSTATUS, &phystatus);
+
+	/* Read failure will have no bits set */
+	if (ret)
+		return 0;
+
+	/* NOTE: bits match up with enum rtl_register_content */
+	return phystatus;
 }
 
-static void rtl_eee_plus_en(struct r8152 *tp, bool enable)
+static int rtl_eee_plus_en(struct r8152 *tp, bool enable)
 {
-	u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_EEEP_CR);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_EEEP_CR, &ocp_data);
+	if (ret)
+		return ret;
+
 	if (enable)
 		ocp_data |= EEEP_CR_EEEP_TX;
 	else
 		ocp_data &= ~EEEP_CR_EEEP_TX;
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_EEEP_CR, ocp_data);
+
+	return 0;
 }
 
-static void rtl_set_eee_plus(struct r8152 *tp)
+static int rtl_set_eee_plus(struct r8152 *tp)
 {
 	if (rtl8152_get_speed(tp) & _10bps)
-		rtl_eee_plus_en(tp, true);
+		return rtl_eee_plus_en(tp, true);
 	else
-		rtl_eee_plus_en(tp, false);
+		return rtl_eee_plus_en(tp, false);
 }
 
-static void rxdy_gated_en(struct r8152 *tp, bool enable)
+static int rxdy_gated_en(struct r8152 *tp, bool enable)
 {
-	u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MISC_1);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MISC_1, &ocp_data);
+	if (ret)
+		return ret;
+
 	if (enable)
 		ocp_data |= RXDY_GATED_EN;
 	else
 		ocp_data &= ~RXDY_GATED_EN;
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_MISC_1, ocp_data);
+
+	return 0;
 }
 
 static int rtl_start_rx(struct r8152 *tp)
@@ -2987,27 +3068,37 @@ static int rtl_stop_rx(struct r8152 *tp)
 	return 0;
 }
 
-static void rtl_set_ifg(struct r8152 *tp, u16 speed)
+static int rtl_set_ifg(struct r8152 *tp, u16 speed)
 {
-	u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_TCR1);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_TCR1, &ocp_data);
+	if (ret)
+		return ret;
+
 	ocp_data &= ~IFG_MASK;
 	if ((speed & (_10bps | _100bps)) && !(speed & FULL_DUP)) {
 		ocp_data |= IFG_144NS;
 		ocp_write_word(tp, MCU_TYPE_PLA, PLA_TCR1, ocp_data);
 
-		ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL4);
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL4, &ocp_data);
+		if (ret)
+			return ret;
 		ocp_data &= ~TX10MIDLE_EN;
 		ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL4, ocp_data);
 	} else {
 		ocp_data |= IFG_96NS;
 		ocp_write_word(tp, MCU_TYPE_PLA, PLA_TCR1, ocp_data);
 
-		ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL4);
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL4, &ocp_data);
+		if (ret)
+			return ret;
 		ocp_data |= TX10MIDLE_EN;
 		ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL4, ocp_data);
 	}
+
+	return 0;
 }
 
 static inline void r8153b_rx_agg_chg_indicate(struct r8152 *tp)
@@ -3018,11 +3109,14 @@ static inline void r8153b_rx_agg_chg_indicate(struct r8152 *tp)
 
 static int rtl_enable(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u8 ocp_data;
+	int ret;
 
 	r8152b_reset_packet_filter(tp);
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_CR);
+	ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_CR, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data |= CR_RE | CR_TE;
 	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CR, ocp_data);
 
@@ -3132,7 +3226,8 @@ static void r8153_set_rx_early_size(struct r8152 *tp)
 
 static int rtl8153_enable(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
 	if (test_bit(RTL8152_UNPLUG, &tp->flags))
 		return -ENODEV;
@@ -3147,7 +3242,9 @@ static int rtl8153_enable(struct r8152 *tp)
 	switch (tp->version) {
 	case RTL_VER_09:
 	case RTL_VER_14:
-		ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_TASK);
+		ret = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_TASK, &ocp_data);
+		if (ret)
+			return ret;
 		ocp_data &= ~FC_PATCH_TASK;
 		ocp_write_word(tp, MCU_TYPE_USB, USB_FW_TASK, ocp_data);
 		usleep_range(1000, 2000);
@@ -3161,19 +3258,24 @@ static int rtl8153_enable(struct r8152 *tp)
 	return rtl_enable(tp);
 }
 
-static void rtl_disable(struct r8152 *tp)
+static int rtl_disable(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u32 pla_rcr;
+	u16 pla_tcr0;
+	u8 pla_oob_ctrl;
+	int ret;
 	int i;
 
 	if (test_bit(RTL8152_UNPLUG, &tp->flags)) {
 		rtl_drop_queued_tx(tp);
-		return;
+		return -ENODEV;
 	}
 
-	ocp_data = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_RCR);
-	ocp_data &= ~RCR_ACPT_ALL;
-	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RCR, ocp_data);
+	ret = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_RCR, &pla_rcr);
+	if (ret)
+		return ret;
+	pla_rcr &= ~RCR_ACPT_ALL;
+	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RCR, pla_rcr);
 
 	rtl_drop_queued_tx(tp);
 
@@ -3183,14 +3285,19 @@ static void rtl_disable(struct r8152 *tp)
 	rxdy_gated_en(tp, true);
 
 	for (i = 0; i < 1000; i++) {
-		ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL);
-		if ((ocp_data & FIFO_EMPTY) == FIFO_EMPTY)
+		ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, &pla_oob_ctrl);
+		if (ret)
+			return ret;
+		if ((pla_oob_ctrl & FIFO_EMPTY) == FIFO_EMPTY)
 			break;
 		usleep_range(1000, 2000);
 	}
 
 	for (i = 0; i < 1000; i++) {
-		if (ocp_read_word(tp, MCU_TYPE_PLA, PLA_TCR0) & TCR0_TX_EMPTY)
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_TCR0, &pla_tcr0);
+		if (ret)
+			return ret;
+		if (pla_tcr0 & TCR0_TX_EMPTY)
 			break;
 		usleep_range(1000, 2000);
 	}
@@ -3198,27 +3305,37 @@ static void rtl_disable(struct r8152 *tp)
 	rtl_stop_rx(tp);
 
 	rtl8152_nic_reset(tp);
+
+	return 0;
 }
 
-static void r8152_power_cut_en(struct r8152 *tp, bool enable)
+static int r8152_power_cut_en(struct r8152 *tp, bool enable)
 {
-	u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_UPS_CTRL);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_UPS_CTRL, &ocp_data);
+	if (ret)
+		return ret;
 	if (enable)
 		ocp_data |= POWER_CUT;
 	else
 		ocp_data &= ~POWER_CUT;
 	ocp_write_word(tp, MCU_TYPE_USB, USB_UPS_CTRL, ocp_data);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_PM_CTRL_STATUS);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_PM_CTRL_STATUS, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data &= ~RESUME_INDICATE;
 	ocp_write_word(tp, MCU_TYPE_USB, USB_PM_CTRL_STATUS, ocp_data);
+
+	return 0;
 }
 
-static void rtl_rx_vlan_en(struct r8152 *tp, bool enable)
+static int rtl_rx_vlan_en(struct r8152 *tp, bool enable)
 {
-	u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
 	switch (tp->version) {
 	case RTL_VER_01:
@@ -3231,7 +3348,9 @@ static void rtl_rx_vlan_en(struct r8152 *tp, bool enable)
 	case RTL_VER_08:
 	case RTL_VER_09:
 	case RTL_VER_14:
-		ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CPCR);
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CPCR, &ocp_data);
+		if (ret)
+			return ret;
 		if (enable)
 			ocp_data |= CPCR_RX_VLAN;
 		else
@@ -3246,7 +3365,9 @@ static void rtl_rx_vlan_en(struct r8152 *tp, bool enable)
 	case RTL_VER_13:
 	case RTL_VER_15:
 	default:
-		ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_RCR1);
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_RCR1, &ocp_data);
+		if (ret)
+			return ret;
 		if (enable)
 			ocp_data |= OUTER_VLAN | INNER_VLAN;
 		else
@@ -3254,6 +3375,8 @@ static void rtl_rx_vlan_en(struct r8152 *tp, bool enable)
 		ocp_write_word(tp, MCU_TYPE_PLA, PLA_RCR1, ocp_data);
 		break;
 	}
+
+	return 0;
 }
 
 static int rtl8152_set_features(struct net_device *dev,
@@ -3286,43 +3409,56 @@ out:
 
 #define WAKE_ANY (WAKE_PHY | WAKE_MAGIC | WAKE_UCAST | WAKE_BCAST | WAKE_MCAST)
 
-static u32 __rtl_get_wol(struct r8152 *tp)
+static int __rtl_get_wol(struct r8152 *tp, u32 *wolopts)
 {
-	u32 ocp_data;
-	u32 wolopts = 0;
+	u16 ocp_data;
+	int ret;
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CONFIG34);
+	*wolopts = 0;
+
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CONFIG34, &ocp_data);
+	if (ret)
+		return ret;
 	if (ocp_data & LINK_ON_WAKE_EN)
-		wolopts |= WAKE_PHY;
+		*wolopts |= WAKE_PHY;
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CONFIG5);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CONFIG5, &ocp_data);
+	if (ret)
+		return ret;
 	if (ocp_data & UWF_EN)
-		wolopts |= WAKE_UCAST;
+		*wolopts |= WAKE_UCAST;
 	if (ocp_data & BWF_EN)
-		wolopts |= WAKE_BCAST;
+		*wolopts |= WAKE_BCAST;
 	if (ocp_data & MWF_EN)
-		wolopts |= WAKE_MCAST;
+		*wolopts |= WAKE_MCAST;
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CFG_WOL);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CFG_WOL, &ocp_data);
+	if (ret)
+		return ret;
 	if (ocp_data & MAGIC_EN)
-		wolopts |= WAKE_MAGIC;
+		*wolopts |= WAKE_MAGIC;
 
-	return wolopts;
+	return 0;
 }
 
-static void __rtl_set_wol(struct r8152 *tp, u32 wolopts)
+static int __rtl_set_wol(struct r8152 *tp, u32 wolopts)
 {
-	u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
 	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CRWECR, CRWECR_CONFIG);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CONFIG34);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CONFIG34, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data &= ~LINK_ON_WAKE_EN;
 	if (wolopts & WAKE_PHY)
 		ocp_data |= LINK_ON_WAKE_EN;
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_CONFIG34, ocp_data);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CONFIG5);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CONFIG5, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data &= ~(UWF_EN | BWF_EN | MWF_EN);
 	if (wolopts & WAKE_UCAST)
 		ocp_data |= UWF_EN;
@@ -3334,7 +3470,9 @@ static void __rtl_set_wol(struct r8152 *tp, u32 wolopts)
 
 	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CRWECR, CRWECR_NORAML);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CFG_WOL);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CFG_WOL, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data &= ~MAGIC_EN;
 	if (wolopts & WAKE_MAGIC)
 		ocp_data |= MAGIC_EN;
@@ -3344,11 +3482,18 @@ static void __rtl_set_wol(struct r8152 *tp, u32 wolopts)
 		device_set_wakeup_enable(&tp->udev->dev, true);
 	else
 		device_set_wakeup_enable(&tp->udev->dev, false);
+
+	return 0;
 }
 
-static void r8153_mac_clk_speed_down(struct r8152 *tp, bool enable)
+static int r8153_mac_clk_speed_down(struct r8152 *tp, bool enable)
 {
-	u32 ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL2);
+	u16 ocp_data;
+	int ret;
+
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL2, &ocp_data);
+	if (ret)
+		return ret;
 
 	/* MAC clock speed down */
 	if (enable)
@@ -3357,11 +3502,14 @@ static void r8153_mac_clk_speed_down(struct r8152 *tp, bool enable)
 		ocp_data &= ~MAC_CLK_SPDWN_EN;
 
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL2, ocp_data);
+
+	return 0;
 }
 
-static void r8156_mac_clk_spd(struct r8152 *tp, bool enable)
+static int r8156_mac_clk_spd(struct r8152 *tp, bool enable)
 {
-	u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
 	/* MAC clock speed down */
 	if (enable) {
@@ -3369,15 +3517,21 @@ static void r8156_mac_clk_spd(struct r8152 *tp, bool enable)
 		ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL,
 			       0x0403);
 
-		ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL2);
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL2, &ocp_data);
+		if (ret)
+			return ret;
 		ocp_data &= ~EEE_SPDWN_RATIO_MASK;
 		ocp_data |= MAC_CLK_SPDWN_EN | 0x03; /* eee_spdwn_ratio */
 		ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL2, ocp_data);
 	} else {
-		ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL2);
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL2, &ocp_data);
+		if (ret)
+			return ret;
 		ocp_data &= ~MAC_CLK_SPDWN_EN;
 		ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL2, ocp_data);
 	}
+
+	return 0;
 }
 
 static void r8153_u1u2en(struct r8152 *tp, bool enable)
@@ -3392,29 +3546,39 @@ static void r8153_u1u2en(struct r8152 *tp, bool enable)
 	usb_ocp_write(tp, USB_TOLERANCE, BYTE_EN_SIX_BYTES, sizeof(u1u2), u1u2);
 }
 
-static void r8153b_u1u2en(struct r8152 *tp, bool enable)
+static int r8153b_u1u2en(struct r8152 *tp, bool enable)
 {
-	u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_LPM_CONFIG);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_LPM_CONFIG, &ocp_data);
+	if (ret)
+		return ret;
 	if (enable)
 		ocp_data |= LPM_U1U2_EN;
 	else
 		ocp_data &= ~LPM_U1U2_EN;
 
 	ocp_write_word(tp, MCU_TYPE_USB, USB_LPM_CONFIG, ocp_data);
+
+	return 0;
 }
 
-static void r8153_u2p3en(struct r8152 *tp, bool enable)
+static int r8153_u2p3en(struct r8152 *tp, bool enable)
 {
-	u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_U2P3_CTRL);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_U2P3_CTRL, &ocp_data);
+	if (ret)
+		return ret;
 	if (enable)
 		ocp_data |= U2P3_ENABLE;
 	else
 		ocp_data &= ~U2P3_ENABLE;
 	ocp_write_word(tp, MCU_TYPE_USB, USB_U2P3_CTRL, ocp_data);
+
+	return 0;
 }
 
 static void r8153b_ups_flags(struct r8152 *tp)
@@ -3574,11 +3738,14 @@ static void r8156_ups_flags(struct r8152 *tp)
 	ocp_write_dword(tp, MCU_TYPE_USB, USB_UPS_FLAGS, ups_flags);
 }
 
-static void rtl_green_en(struct r8152 *tp, bool enable)
+static int rtl_green_en(struct r8152 *tp, bool enable)
 {
 	u16 data;
+	int ret;
 
-	data = sram_read(tp, SRAM_GREEN_CFG);
+	ret = sram_read(tp, SRAM_GREEN_CFG, &data);
+	if (ret)
+		return ret;
 	if (enable)
 		data |= GREEN_ETH_EN;
 	else
@@ -3586,6 +3753,8 @@ static void rtl_green_en(struct r8152 *tp, bool enable)
 	sram_write(tp, SRAM_GREEN_CFG, data);
 
 	tp->ups_info.green = enable;
+
+	return 0;
 }
 
 static void r8153b_green_en(struct r8152 *tp, bool enable)
@@ -3603,13 +3772,16 @@ static void r8153b_green_en(struct r8152 *tp, bool enable)
 	rtl_green_en(tp, true);
 }
 
-static u16 r8153_phy_status(struct r8152 *tp, u16 desired)
+static int r8153_phy_status(struct r8152 *tp, u16 desired, u16 *val)
 {
 	u16 data;
+	int ret;
 	int i;
 
 	for (i = 0; i < 500; i++) {
-		data = ocp_reg_read(tp, OCP_PHY_STATUS);
+		ret = ocp_reg_read(tp, OCP_PHY_STATUS, &data);
+		if (ret)
+			return ret;
 		data &= PHY_STAT_MASK;
 		if (desired) {
 			if (data == desired)
@@ -3624,36 +3796,56 @@ static u16 r8153_phy_status(struct r8152 *tp, u16 desired)
 			break;
 	}
 
-	return data;
+	*val = data;
+
+	return 0;
 }
 
-static void r8153b_ups_en(struct r8152 *tp, bool enable)
+static int r8153b_ups_en(struct r8152 *tp, bool enable)
 {
-	u32 ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_POWER_CUT);
+	u8 usb_power_cut;
+	u8 usb_misc_2;
+	u16 usb_misc_0;
+	u16 pla_boot_ctrl;
+	int ret;
+
+	ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_POWER_CUT, &usb_power_cut);
+	if (ret)
+		return ret;
 
 	if (enable) {
 		r8153b_ups_flags(tp);
 
-		ocp_data |= UPS_EN | USP_PREWAKE | PHASE2_EN;
-		ocp_write_byte(tp, MCU_TYPE_USB, USB_POWER_CUT, ocp_data);
+		usb_power_cut |= UPS_EN | USP_PREWAKE | PHASE2_EN;
+		ocp_write_byte(tp, MCU_TYPE_USB, USB_POWER_CUT, usb_power_cut);
 
-		ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_MISC_2);
-		ocp_data |= UPS_FORCE_PWR_DOWN;
-		ocp_write_byte(tp, MCU_TYPE_USB, USB_MISC_2, ocp_data);
+		ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_MISC_2, &usb_misc_2);
+		if (ret)
+			return ret;
+		usb_misc_2 |= UPS_FORCE_PWR_DOWN;
+		ocp_write_byte(tp, MCU_TYPE_USB, USB_MISC_2, usb_misc_2);
 	} else {
-		ocp_data &= ~(UPS_EN | USP_PREWAKE);
-		ocp_write_byte(tp, MCU_TYPE_USB, USB_POWER_CUT, ocp_data);
+		usb_power_cut &= ~(UPS_EN | USP_PREWAKE);
+		ocp_write_byte(tp, MCU_TYPE_USB, USB_POWER_CUT, usb_power_cut);
 
-		ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_MISC_2);
-		ocp_data &= ~UPS_FORCE_PWR_DOWN;
-		ocp_write_byte(tp, MCU_TYPE_USB, USB_MISC_2, ocp_data);
+		ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_MISC_2, &usb_misc_2);
+		if (ret)
+			return ret;
+		usb_misc_2 &= ~UPS_FORCE_PWR_DOWN;
+		ocp_write_byte(tp, MCU_TYPE_USB, USB_MISC_2, usb_misc_2);
 
-		if (ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0) & PCUT_STATUS) {
+		ret = ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0, &usb_misc_0);
+		if (ret)
+			return ret;
+		if (usb_misc_0 & PCUT_STATUS) {
 			int i;
 
 			for (i = 0; i < 500; i++) {
-				if (ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL) &
-				    AUTOLOAD_DONE)
+				ret = ocp_read_word(tp, MCU_TYPE_PLA,
+						    PLA_BOOT_CTRL, &pla_boot_ctrl);
+				if (ret)
+					return ret;
+				if (pla_boot_ctrl & AUTOLOAD_DONE)
 					break;
 				msleep(20);
 			}
@@ -3664,36 +3856,57 @@ static void r8153b_ups_en(struct r8152 *tp, bool enable)
 					  tp->duplex, tp->advertising);
 		}
 	}
+
+	return 0;
 }
 
-static void r8153c_ups_en(struct r8152 *tp, bool enable)
+static int r8153c_ups_en(struct r8152 *tp, bool enable)
 {
-	u32 ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_POWER_CUT);
+	u8 usb_power_cut;
+	u8 usb_misc_2;
+	u16 usb_misc_0;
+	u16 pla_boot_ctrl;
+	u16 pla_config34;
+	int ret;
+
+	ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_POWER_CUT, &usb_power_cut);
+	if (ret)
+		return ret;
 
 	if (enable) {
 		r8153b_ups_flags(tp);
 
-		ocp_data |= UPS_EN | USP_PREWAKE | PHASE2_EN;
-		ocp_write_byte(tp, MCU_TYPE_USB, USB_POWER_CUT, ocp_data);
+		usb_power_cut |= UPS_EN | USP_PREWAKE | PHASE2_EN;
+		ocp_write_byte(tp, MCU_TYPE_USB, USB_POWER_CUT, usb_power_cut);
 
-		ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_MISC_2);
-		ocp_data |= UPS_FORCE_PWR_DOWN;
-		ocp_data &= ~BIT(7);
-		ocp_write_byte(tp, MCU_TYPE_USB, USB_MISC_2, ocp_data);
+		ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_MISC_2, &usb_misc_2);
+		if (ret)
+			return ret;
+		usb_misc_2 |= UPS_FORCE_PWR_DOWN;
+		usb_misc_2 &= ~BIT(7);
+		ocp_write_byte(tp, MCU_TYPE_USB, USB_MISC_2, usb_misc_2);
 	} else {
-		ocp_data &= ~(UPS_EN | USP_PREWAKE);
-		ocp_write_byte(tp, MCU_TYPE_USB, USB_POWER_CUT, ocp_data);
+		usb_power_cut &= ~(UPS_EN | USP_PREWAKE);
+		ocp_write_byte(tp, MCU_TYPE_USB, USB_POWER_CUT, usb_power_cut);
 
-		ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_MISC_2);
-		ocp_data &= ~UPS_FORCE_PWR_DOWN;
-		ocp_write_byte(tp, MCU_TYPE_USB, USB_MISC_2, ocp_data);
+		ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_MISC_2, &usb_misc_2);
+		if (ret)
+			return ret;
+		usb_misc_2 &= ~UPS_FORCE_PWR_DOWN;
+		ocp_write_byte(tp, MCU_TYPE_USB, USB_MISC_2, usb_misc_2);
 
-		if (ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0) & PCUT_STATUS) {
+		ret = ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0, &usb_misc_0);
+		if (ret)
+			return ret;
+		if (usb_misc_0 & PCUT_STATUS) {
 			int i;
 
 			for (i = 0; i < 500; i++) {
-				if (ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL) &
-				    AUTOLOAD_DONE)
+				ret = ocp_read_word(tp, MCU_TYPE_PLA,
+						    PLA_BOOT_CTRL, &pla_boot_ctrl);
+				if (ret)
+					return ret;
+				if (pla_boot_ctrl & AUTOLOAD_DONE)
 					break;
 				msleep(20);
 			}
@@ -3706,105 +3919,153 @@ static void r8153c_ups_en(struct r8152 *tp, bool enable)
 
 		ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CRWECR, CRWECR_CONFIG);
 
-		ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CONFIG34);
-		ocp_data |= BIT(8);
-		ocp_write_word(tp, MCU_TYPE_PLA, PLA_CONFIG34, ocp_data);
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CONFIG34, &pla_config34);
+		if (ret)
+			return ret;
+		pla_config34 |= BIT(8);
+		ocp_write_word(tp, MCU_TYPE_PLA, PLA_CONFIG34, pla_config34);
 
 		ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CRWECR, CRWECR_NORAML);
 	}
+
+	return 0;
 }
 
-static void r8156_ups_en(struct r8152 *tp, bool enable)
+static int r8156_ups_en(struct r8152 *tp, bool enable)
 {
-	u32 ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_POWER_CUT);
+	u8 usb_power_cut;
+	u8 usb_misc_2;
+	u16 usb_misc_0;
+	u16 usb_uphy_xtal;
+	int ret;
+
+	ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_POWER_CUT, &usb_power_cut);
+	if (ret)
+ 		return ret;
 
 	if (enable) {
 		r8156_ups_flags(tp);
 
-		ocp_data |= UPS_EN | USP_PREWAKE | PHASE2_EN;
-		ocp_write_byte(tp, MCU_TYPE_USB, USB_POWER_CUT, ocp_data);
+		usb_power_cut |= UPS_EN | USP_PREWAKE | PHASE2_EN;
+		ocp_write_byte(tp, MCU_TYPE_USB, USB_POWER_CUT, usb_power_cut);
 
-		ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_MISC_2);
-		ocp_data |= UPS_FORCE_PWR_DOWN;
-		ocp_write_byte(tp, MCU_TYPE_USB, USB_MISC_2, ocp_data);
+		ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_MISC_2, &usb_misc_2);
+		if (ret)
+			return ret;
+		usb_misc_2 |= UPS_FORCE_PWR_DOWN;
+		ocp_write_byte(tp, MCU_TYPE_USB, USB_MISC_2, usb_misc_2);
 
 		switch (tp->version) {
 		case RTL_VER_13:
 		case RTL_VER_15:
-			ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_UPHY_XTAL);
-			ocp_data &= ~OOBS_POLLING;
-			ocp_write_byte(tp, MCU_TYPE_USB, USB_UPHY_XTAL, ocp_data);
+			ret = ocp_read_word(tp, MCU_TYPE_USB, USB_UPHY_XTAL, &usb_uphy_xtal);
+			if (ret)
+				return ret;
+			usb_uphy_xtal &= ~OOBS_POLLING;
+			ocp_write_byte(tp, MCU_TYPE_USB, USB_UPHY_XTAL, usb_uphy_xtal);
 			break;
 		default:
 			break;
 		}
 	} else {
-		ocp_data &= ~(UPS_EN | USP_PREWAKE);
-		ocp_write_byte(tp, MCU_TYPE_USB, USB_POWER_CUT, ocp_data);
+		usb_power_cut &= ~(UPS_EN | USP_PREWAKE);
+		ocp_write_byte(tp, MCU_TYPE_USB, USB_POWER_CUT, usb_power_cut);
 
-		ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_MISC_2);
-		ocp_data &= ~UPS_FORCE_PWR_DOWN;
-		ocp_write_byte(tp, MCU_TYPE_USB, USB_MISC_2, ocp_data);
+		ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_MISC_2, &usb_misc_2);
+		if (ret)
+			return ret;
+		usb_misc_2 &= ~UPS_FORCE_PWR_DOWN;
+		ocp_write_byte(tp, MCU_TYPE_USB, USB_MISC_2, usb_misc_2);
 
-		if (ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0) & PCUT_STATUS) {
+		ret = ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0, &usb_misc_0);
+		if (ret)
+			return ret;
+		if (usb_misc_0 & PCUT_STATUS) {
 			tp->rtl_ops.hw_phy_cfg(tp);
 
 			rtl8152_set_speed(tp, tp->autoneg, tp->speed,
 					  tp->duplex, tp->advertising);
 		}
 	}
+
+	return 0;
 }
 
-static void r8153_power_cut_en(struct r8152 *tp, bool enable)
+static int r8153_power_cut_en(struct r8152 *tp, bool enable)
 {
-	u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_POWER_CUT);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_POWER_CUT, &ocp_data);
+	if (ret)
+		return ret;
 	if (enable)
 		ocp_data |= PWR_EN | PHASE2_EN;
 	else
 		ocp_data &= ~(PWR_EN | PHASE2_EN);
 	ocp_write_word(tp, MCU_TYPE_USB, USB_POWER_CUT, ocp_data);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data &= ~PCUT_STATUS;
 	ocp_write_word(tp, MCU_TYPE_USB, USB_MISC_0, ocp_data);
+
+	return 0;
 }
 
-static void r8153b_power_cut_en(struct r8152 *tp, bool enable)
+static int r8153b_power_cut_en(struct r8152 *tp, bool enable)
 {
-	u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_POWER_CUT);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_POWER_CUT, &ocp_data);
+	if (ret)
+		return ret;
 	if (enable)
 		ocp_data |= PWR_EN | PHASE2_EN;
 	else
 		ocp_data &= ~PWR_EN;
 	ocp_write_word(tp, MCU_TYPE_USB, USB_POWER_CUT, ocp_data);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data &= ~PCUT_STATUS;
 	ocp_write_word(tp, MCU_TYPE_USB, USB_MISC_0, ocp_data);
+
+	return 0;
 }
 
-static void r8153_queue_wake(struct r8152 *tp, bool enable)
+static int r8153_queue_wake(struct r8152 *tp, bool enable)
 {
-	u32 ocp_data;
+	u8 pla_indicate_flag;
+	u8 pla_suspend_flag;
+	u16 pla_extra_status;
+	int ret;
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_INDICATE_FALG);
+	ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_INDICATE_FALG, &pla_indicate_flag);
+	if (ret)
+		return ret;
 	if (enable)
-		ocp_data |= UPCOMING_RUNTIME_D3;
+		pla_indicate_flag |= UPCOMING_RUNTIME_D3;
 	else
-		ocp_data &= ~UPCOMING_RUNTIME_D3;
-	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_INDICATE_FALG, ocp_data);
+		pla_indicate_flag &= ~UPCOMING_RUNTIME_D3;
+	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_INDICATE_FALG, pla_indicate_flag);
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_SUSPEND_FLAG);
-	ocp_data &= ~LINK_CHG_EVENT;
-	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_SUSPEND_FLAG, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_SUSPEND_FLAG, &pla_suspend_flag);
+	if (ret)
+		return ret;
+	pla_suspend_flag &= ~LINK_CHG_EVENT;
+	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_SUSPEND_FLAG, pla_suspend_flag);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS);
-	ocp_data &= ~LINK_CHANGE_FLAG;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS, &pla_extra_status);
+	if (ret)
+		return ret;
+	pla_extra_status &= ~LINK_CHANGE_FLAG;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS, pla_extra_status);
+
+	return 0;
 }
 
 static bool rtl_can_wakeup(struct r8152 *tp)
@@ -3816,26 +4077,29 @@ static bool rtl_can_wakeup(struct r8152 *tp)
 
 static void rtl_runtime_suspend_enable(struct r8152 *tp, bool enable)
 {
-	if (enable) {
-		u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
+	if (enable) {
 		__rtl_set_wol(tp, WAKE_ANY);
 
 		ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CRWECR, CRWECR_CONFIG);
 
-		ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CONFIG34);
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CONFIG34, &ocp_data);
+		if (ret)
+			return;
 		ocp_data |= LINK_OFF_WAKE_EN;
 		ocp_write_word(tp, MCU_TYPE_PLA, PLA_CONFIG34, ocp_data);
 
 		ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CRWECR, CRWECR_NORAML);
 	} else {
-		u32 ocp_data;
-
 		__rtl_set_wol(tp, tp->saved_wolopts);
 
 		ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CRWECR, CRWECR_CONFIG);
 
-		ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CONFIG34);
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CONFIG34, &ocp_data);
+		if (ret)
+			return;
 		ocp_data &= ~LINK_OFF_WAKE_EN;
 		ocp_write_word(tp, MCU_TYPE_PLA, PLA_CONFIG34, ocp_data);
 
@@ -3916,9 +4180,10 @@ static void rtl8156_runtime_enable(struct r8152 *tp, bool enable)
 	}
 }
 
-static void r8153_teredo_off(struct r8152 *tp)
+static int r8153_teredo_off(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
 	switch (tp->version) {
 	case RTL_VER_01:
@@ -3928,7 +4193,9 @@ static void r8153_teredo_off(struct r8152 *tp)
 	case RTL_VER_05:
 	case RTL_VER_06:
 	case RTL_VER_07:
-		ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_TEREDO_CFG);
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_TEREDO_CFG, &ocp_data);
+		if (ret)
+			return ret;
 		ocp_data &= ~(TEREDO_SEL | TEREDO_RS_EVENT_MASK |
 			      OOB_TEREDO_EN);
 		ocp_write_word(tp, MCU_TYPE_PLA, PLA_TEREDO_CFG, ocp_data);
@@ -3954,17 +4221,24 @@ static void r8153_teredo_off(struct r8152 *tp)
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_WDT6_CTRL, WDT6_SET_MODE);
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_REALWOW_TIMER, 0);
 	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_TEREDO_TIMER, 0);
+
+	return 0;
 }
 
-static void rtl_reset_bmu(struct r8152 *tp)
+static int rtl_reset_bmu(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u8 ocp_data;
+	int ret;
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_BMU_RESET);
+	ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_BMU_RESET, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data &= ~(BMU_RESET_EP_IN | BMU_RESET_EP_OUT);
 	ocp_write_byte(tp, MCU_TYPE_USB, USB_BMU_RESET, ocp_data);
 	ocp_data |= BMU_RESET_EP_IN | BMU_RESET_EP_OUT;
 	ocp_write_byte(tp, MCU_TYPE_USB, USB_BMU_RESET, ocp_data);
+
+	return 0;
 }
 
 /* Clear the bp to stop the firmware before loading a new one */
@@ -4040,9 +4314,13 @@ static inline void rtl_reset_ocp_base(struct r8152 *tp)
 static int rtl_phy_patch_request(struct r8152 *tp, bool request, bool wait)
 {
 	u16 data, check;
+	u16 ocp_phy_patch_stat;
+	int ret;
 	int i;
 
-	data = ocp_reg_read(tp, OCP_PHY_PATCH_CMD);
+	ret = ocp_reg_read(tp, OCP_PHY_PATCH_CMD, &data);
+	if (ret)
+		return ret;
 	if (request) {
 		data |= PATCH_REQUEST;
 		check = 0;
@@ -4053,26 +4331,34 @@ static int rtl_phy_patch_request(struct r8152 *tp, bool request, bool wait)
 	ocp_reg_write(tp, OCP_PHY_PATCH_CMD, data);
 
 	for (i = 0; wait && i < 5000; i++) {
-		u32 ocp_data;
 
 		usleep_range(1000, 2000);
-		ocp_data = ocp_reg_read(tp, OCP_PHY_PATCH_STAT);
-		if ((ocp_data & PATCH_READY) ^ check)
+		ret = ocp_reg_read(tp, OCP_PHY_PATCH_STAT, &ocp_phy_patch_stat);
+		if (ret)
+			return ret;
+		if ((ocp_phy_patch_stat & PATCH_READY) ^ check)
 			break;
 	}
 
-	if (request && wait &&
-	    !(ocp_reg_read(tp, OCP_PHY_PATCH_STAT) & PATCH_READY)) {
-		dev_err(&tp->intf->dev, "PHY patch request fail\n");
-		rtl_phy_patch_request(tp, false, false);
-		return -ETIME;
-	} else {
-		return 0;
+	if (request && wait) {
+		ret = ocp_reg_read(tp, OCP_PHY_PATCH_STAT, &ocp_phy_patch_stat);
+		if (ret)
+			return ret;
+
+		if (!(ocp_phy_patch_stat & PATCH_READY)) {
+			dev_err(&tp->intf->dev, "PHY patch request fail\n");
+			rtl_phy_patch_request(tp, false, false);
+			return -ETIME;
+		}
 	}
+
+	return 0;
 }
 
-static void rtl_patch_key_set(struct r8152 *tp, u16 key_addr, u16 patch_key)
+static int rtl_patch_key_set(struct r8152 *tp, u16 key_addr, u16 patch_key)
 {
+	int ret;
+
 	if (patch_key && key_addr) {
 		sram_write(tp, key_addr, patch_key);
 		sram_write(tp, SRAM_PHY_LOCK, PHY_PATCH_LOCK);
@@ -4081,7 +4367,9 @@ static void rtl_patch_key_set(struct r8152 *tp, u16 key_addr, u16 patch_key)
 
 		sram_write(tp, 0x0000, 0x0000);
 
-		data = ocp_reg_read(tp, OCP_PHY_LOCK);
+		ret = ocp_reg_read(tp, OCP_PHY_LOCK, &data);
+		if (ret)
+			return ret;
 		data &= ~PATCH_LOCK;
 		ocp_reg_write(tp, OCP_PHY_LOCK, data);
 
@@ -4089,6 +4377,8 @@ static void rtl_patch_key_set(struct r8152 *tp, u16 key_addr, u16 patch_key)
 	} else {
 		WARN_ON_ONCE(1);
 	}
+
+	return 0;
 }
 
 static int
@@ -4814,27 +5104,34 @@ fail:
 	return ret;
 }
 
-static void rtl_ram_code_speed_up(struct r8152 *tp, struct fw_phy_speed_up *phy, bool wait)
+static int rtl_ram_code_speed_up(struct r8152 *tp, struct fw_phy_speed_up *phy, bool wait)
 {
+	u16 sram_gphy_fw_ver;
 	u32 len;
 	u8 *data;
+	int ret;
 
 	rtl_reset_ocp_base(tp);
 
-	if (sram_read(tp, SRAM_GPHY_FW_VER) >= __le16_to_cpu(phy->version)) {
+	ret = sram_read(tp, SRAM_GPHY_FW_VER, &sram_gphy_fw_ver);
+	if (ret)
+		return ret;
+	if (sram_gphy_fw_ver >= __le16_to_cpu(phy->version)) {
 		dev_dbg(&tp->intf->dev, "PHY firmware has been the newest\n");
-		return;
+		return 0;
 	}
 
 	len = __le32_to_cpu(phy->blk_hdr.length);
 	len -= __le16_to_cpu(phy->fw_offset);
 	data = (u8 *)phy + __le16_to_cpu(phy->fw_offset);
 
-	if (rtl_phy_patch_request(tp, true, wait))
-		return;
+	ret = rtl_phy_patch_request(tp, true, wait);
+	if (ret)
+		return ret;
 
 	while (len) {
-		u32 ocp_data, size;
+		u16 ocp_data;
+		u32 size;
 		int i;
 
 		if (len < 2048)
@@ -4842,7 +5139,9 @@ static void rtl_ram_code_speed_up(struct r8152 *tp, struct fw_phy_speed_up *phy,
 		else
 			size = 2048;
 
-		ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_GPHY_CTRL);
+		ret = ocp_read_word(tp, MCU_TYPE_USB, USB_GPHY_CTRL, &ocp_data);
+		if (ret)
+			return ret;
 		ocp_data |= GPHY_PATCH_DONE | BACKUP_RESTRORE;
 		ocp_write_word(tp, MCU_TYPE_USB, USB_GPHY_CTRL, ocp_data);
 
@@ -4851,12 +5150,17 @@ static void rtl_ram_code_speed_up(struct r8152 *tp, struct fw_phy_speed_up *phy,
 		data += size;
 		len -= size;
 
-		ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_POL_GPIO_CTRL);
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_POL_GPIO_CTRL, &ocp_data);
+		if (ret)
+			return ret;
 		ocp_data |= POL_GPHY_PATCH;
 		ocp_write_word(tp, MCU_TYPE_PLA, PLA_POL_GPIO_CTRL, ocp_data);
 
 		for (i = 0; i < 1000; i++) {
-			if (!(ocp_read_word(tp, MCU_TYPE_PLA, PLA_POL_GPIO_CTRL) & POL_GPHY_PATCH))
+			ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_POL_GPIO_CTRL, &ocp_data);
+			if (ret)
+				return ret;
+			if (!(ocp_data & POL_GPHY_PATCH))
 				break;
 		}
 
@@ -4870,22 +5174,33 @@ static void rtl_ram_code_speed_up(struct r8152 *tp, struct fw_phy_speed_up *phy,
 
 	rtl_phy_patch_request(tp, false, wait);
 
-	if (sram_read(tp, SRAM_GPHY_FW_VER) == __le16_to_cpu(phy->version))
+	ret = sram_read(tp, SRAM_GPHY_FW_VER, &sram_gphy_fw_ver);
+	if (ret)
+		return ret;
+	if (sram_gphy_fw_ver == __le16_to_cpu(phy->version)) {
 		dev_dbg(&tp->intf->dev, "successfully applied %s\n", phy->info);
-	else
+	} else {
 		dev_err(&tp->intf->dev, "ram code speedup mode fail\n");
+		return -EINVAL;
+	}
+
+	return 0;
 }
 
 static int rtl8152_fw_phy_ver(struct r8152 *tp, struct fw_phy_ver *phy_ver)
 {
-	u16 ver_addr, ver;
+	u16 ver_addr, ver, read_ver;
+	int ret;
 
 	ver_addr = __le16_to_cpu(phy_ver->ver.addr);
 	ver = __le16_to_cpu(phy_ver->ver.data);
 
 	rtl_reset_ocp_base(tp);
 
-	if (sram_read(tp, ver_addr) >= ver) {
+	ret = sram_read(tp, ver_addr, &read_ver);
+	if (ret)
+		return ret;
+	if (read_ver >= ver) {
 		dev_dbg(&tp->intf->dev, "PHY firmware has been the newest\n");
 		return 0;
 	}
@@ -4897,14 +5212,17 @@ static int rtl8152_fw_phy_ver(struct r8152 *tp, struct fw_phy_ver *phy_ver)
 	return ver;
 }
 
-static void rtl8152_fw_phy_fixup(struct r8152 *tp, struct fw_phy_fixup *fix)
+static int rtl8152_fw_phy_fixup(struct r8152 *tp, struct fw_phy_fixup *fix)
 {
 	u16 addr, data;
+	int ret;
 
 	rtl_reset_ocp_base(tp);
 
 	addr = __le16_to_cpu(fix->setting.addr);
-	data = ocp_reg_read(tp, addr);
+	ret = ocp_reg_read(tp, addr, &data);
+	if (ret)
+		return ret;
 
 	switch (__le16_to_cpu(fix->bit_cmd)) {
 	case FW_FIXUP_AND:
@@ -4920,12 +5238,13 @@ static void rtl8152_fw_phy_fixup(struct r8152 *tp, struct fw_phy_fixup *fix)
 		data ^= __le16_to_cpu(fix->setting.data);
 		break;
 	default:
-		return;
+		return 0;
 	}
 
 	ocp_reg_write(tp, addr, data);
 
 	dev_dbg(&tp->intf->dev, "applied ocp %x %x\n", addr, data);
+	return 0;
 }
 
 static void rtl8152_fw_phy_union_apply(struct r8152 *tp, struct fw_phy_union *phy)
@@ -4997,11 +5316,14 @@ static void rtl8152_fw_phy_nc_apply(struct r8152 *tp, struct fw_phy_nc *phy)
 	dev_dbg(&tp->intf->dev, "successfully applied %s\n", phy->info);
 }
 
-static void rtl8152_fw_mac_apply(struct r8152 *tp, struct fw_mac *mac)
+static int rtl8152_fw_mac_apply(struct r8152 *tp, struct fw_mac *mac)
 {
 	u16 bp_en_addr, bp_index, type, bp_num, fw_ver_reg;
+	u16 pla_macdbg_post;
+	u8 fw_ver_reg_val;
 	u32 length;
 	u8 *data;
+	int ret;
 	int i;
 
 	switch (__le32_to_cpu(mac->blk_hdr.type)) {
@@ -5012,13 +5334,20 @@ static void rtl8152_fw_mac_apply(struct r8152 *tp, struct fw_mac *mac)
 		type = MCU_TYPE_USB;
 		break;
 	default:
-		return;
+		return 0;
 	}
 
 	fw_ver_reg = __le16_to_cpu(mac->fw_ver_reg);
-	if (fw_ver_reg && ocp_read_byte(tp, MCU_TYPE_USB, fw_ver_reg) >= mac->fw_ver_data) {
-		dev_dbg(&tp->intf->dev, "%s firmware has been the newest\n", type ? "PLA" : "USB");
-		return;
+	if (fw_ver_reg) {
+		ret = ocp_read_byte(tp, MCU_TYPE_USB, fw_ver_reg, &fw_ver_reg_val);
+		if (ret)
+			return ret;
+
+		if (fw_ver_reg_val >= mac->fw_ver_data) {
+			dev_dbg(&tp->intf->dev,
+				"%s firmware has been the newest\n", type ? "PLA" : "USB");
+		}
+		return 0;
 	}
 
 	rtl_clear_bp(tp, type);
@@ -5026,10 +5355,14 @@ static void rtl8152_fw_mac_apply(struct r8152 *tp, struct fw_mac *mac)
 	/* Enable backup/restore of MACDBG. This is required after clearing PLA
 	 * break points and before applying the PLA firmware.
 	 */
-	if (tp->version == RTL_VER_04 && type == MCU_TYPE_PLA &&
-	    !(ocp_read_word(tp, MCU_TYPE_PLA, PLA_MACDBG_POST) & DEBUG_OE)) {
-		ocp_write_word(tp, MCU_TYPE_PLA, PLA_MACDBG_PRE, DEBUG_LTSSM);
-		ocp_write_word(tp, MCU_TYPE_PLA, PLA_MACDBG_POST, DEBUG_LTSSM);
+	if (tp->version == RTL_VER_04 && type == MCU_TYPE_PLA) {
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MACDBG_POST, &pla_macdbg_post);
+		if (ret)
+			return ret;
+	    	if (!(pla_macdbg_post & DEBUG_OE)) {
+			ocp_write_word(tp, MCU_TYPE_PLA, PLA_MACDBG_PRE, DEBUG_LTSSM);
+			ocp_write_word(tp, MCU_TYPE_PLA, PLA_MACDBG_POST, DEBUG_LTSSM);
+		}
 	}
 
 	length = __le32_to_cpu(mac->blk_hdr.length);
@@ -5061,6 +5394,8 @@ static void rtl8152_fw_mac_apply(struct r8152 *tp, struct fw_mac *mac)
 			       mac->fw_ver_data);
 
 	dev_dbg(&tp->intf->dev, "successfully applied %s\n", mac->info);
+
+	return 0;
 }
 
 static void rtl8152_apply_firmware(struct r8152 *tp, bool power_cut)
@@ -5202,15 +5537,17 @@ static inline void r8152_mmd_indirect(struct r8152 *tp, u16 dev, u16 reg)
 	ocp_reg_write(tp, OCP_EEE_AR, FUN_DATA | dev);
 }
 
-static u16 r8152_mmd_read(struct r8152 *tp, u16 dev, u16 reg)
+static int r8152_mmd_read(struct r8152 *tp, u16 dev, u16 reg, u16 *data)
 {
-	u16 data;
+	int ret;
 
 	r8152_mmd_indirect(tp, dev, reg);
-	data = ocp_reg_read(tp, OCP_EEE_DATA);
+	ret = ocp_reg_read(tp, OCP_EEE_DATA, data);
+	if (ret)
+		return ret;
 	ocp_reg_write(tp, OCP_EEE_AR, 0x0000);
 
-	return data;
+	return 0;
 }
 
 static void r8152_mmd_write(struct r8152 *tp, u16 dev, u16 reg, u16 data)
@@ -5220,15 +5557,26 @@ static void r8152_mmd_write(struct r8152 *tp, u16 dev, u16 reg, u16 data)
 	ocp_reg_write(tp, OCP_EEE_AR, 0x0000);
 }
 
-static void r8152_eee_en(struct r8152 *tp, bool enable)
+static int r8152_eee_en(struct r8152 *tp, bool enable)
 {
 	u16 config1, config2, config3;
-	u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_EEE_CR);
-	config1 = ocp_reg_read(tp, OCP_EEE_CONFIG1) & ~sd_rise_time_mask;
-	config2 = ocp_reg_read(tp, OCP_EEE_CONFIG2);
-	config3 = ocp_reg_read(tp, OCP_EEE_CONFIG3) & ~fast_snr_mask;
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_EEE_CR, &ocp_data);
+	if (ret)
+		return ret;
+	ret = ocp_reg_read(tp, OCP_EEE_CONFIG1, &config1);
+	if (ret)
+		return ret;
+	config1 &= ~sd_rise_time_mask;
+	ret = ocp_reg_read(tp, OCP_EEE_CONFIG2, &config2);
+	if (ret)
+		return ret;
+	ret = ocp_reg_read(tp, OCP_EEE_CONFIG3, &config3);
+	if (ret)
+		return ret;
+	config3 &= ~fast_snr_mask;
 
 	if (enable) {
 		ocp_data |= EEE_RX_EN | EEE_TX_EN;
@@ -5249,15 +5597,22 @@ static void r8152_eee_en(struct r8152 *tp, bool enable)
 	ocp_reg_write(tp, OCP_EEE_CONFIG1, config1);
 	ocp_reg_write(tp, OCP_EEE_CONFIG2, config2);
 	ocp_reg_write(tp, OCP_EEE_CONFIG3, config3);
+
+	return 0;
 }
 
-static void r8153_eee_en(struct r8152 *tp, bool enable)
+static int r8153_eee_en(struct r8152 *tp, bool enable)
 {
-	u32 ocp_data;
+	u16 ocp_data;
 	u16 config;
+	int ret;
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_EEE_CR);
-	config = ocp_reg_read(tp, OCP_EEE_CFG);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_EEE_CR, &ocp_data);
+	if (ret)
+		return ret;
+	ret = ocp_reg_read(tp, OCP_EEE_CFG, &config);
+	if (ret)
+		return ret;
 
 	if (enable) {
 		ocp_data |= EEE_RX_EN | EEE_TX_EN;
@@ -5271,15 +5626,20 @@ static void r8153_eee_en(struct r8152 *tp, bool enable)
 	ocp_reg_write(tp, OCP_EEE_CFG, config);
 
 	tp->ups_info.eee = enable;
+
+	return 0;
 }
 
-static void r8156_eee_en(struct r8152 *tp, bool enable)
+static int r8156_eee_en(struct r8152 *tp, bool enable)
 {
 	u16 config;
+	int ret;
 
 	r8153_eee_en(tp, enable);
 
-	config = ocp_reg_read(tp, OCP_EEE_ADV2);
+	ret = ocp_reg_read(tp, OCP_EEE_ADV2, &config);
+	if (ret)
+		return ret;
 
 	if (enable)
 		config |= MDIO_EEE_2_5GT;
@@ -5287,6 +5647,8 @@ static void r8156_eee_en(struct r8152 *tp, bool enable)
 		config &= ~MDIO_EEE_2_5GT;
 
 	ocp_reg_write(tp, OCP_EEE_ADV2, config);
+
+	return 0;
 }
 
 static void rtl_eee_enable(struct r8152 *tp, bool enable)
@@ -5337,15 +5699,20 @@ static void rtl_eee_enable(struct r8152 *tp, bool enable)
 	}
 }
 
-static void r8152b_enable_fc(struct r8152 *tp)
+static int r8152b_enable_fc(struct r8152 *tp)
 {
 	u16 anar;
+	int ret;
 
-	anar = r8152_mdio_read(tp, MII_ADVERTISE);
+	ret = r8152_mdio_read(tp, MII_ADVERTISE, &anar);
+	if (ret)
+		return ret;
 	anar |= ADVERTISE_PAUSE_CAP | ADVERTISE_PAUSE_ASYM;
 	r8152_mdio_write(tp, MII_ADVERTISE, anar);
 
 	tp->ups_info.flow_control = true;
+
+	return 0;
 }
 
 static void rtl8152_disable(struct r8152 *tp)
@@ -5355,67 +5722,105 @@ static void rtl8152_disable(struct r8152 *tp)
 	r8152_aldps_en(tp, true);
 }
 
-static void r8152b_hw_phy_cfg(struct r8152 *tp)
+static int r8152b_hw_phy_cfg(struct r8152 *tp)
 {
+	int ret;
+
 	rtl8152_apply_firmware(tp, false);
 	rtl_eee_enable(tp, tp->eee_en);
 	r8152_aldps_en(tp, true);
-	r8152b_enable_fc(tp);
+	ret = r8152b_enable_fc(tp);
+	if (ret)
+		return ret;
 
 	set_bit(PHY_RESET, &tp->flags);
+
+	return 0;
 }
 
-static void wait_oob_link_list_ready(struct r8152 *tp)
+static int wait_oob_link_list_ready(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u8 ocp_data;
+	int ret;
 	int i;
 
 	for (i = 0; i < 1000; i++) {
-		ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL);
+		ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, &ocp_data);
+		if (ret)
+			return ret;
 		if (ocp_data & LINK_LIST_READY)
 			break;
 		usleep_range(1000, 2000);
 	}
+
+	return 0;
 }
 
-static void r8156b_wait_loading_flash(struct r8152 *tp)
+static int r8156b_wait_loading_flash(struct r8152 *tp)
 {
-	if ((ocp_read_word(tp, MCU_TYPE_PLA, PLA_GPHY_CTRL) & GPHY_FLASH) &&
-	    !(ocp_read_word(tp, MCU_TYPE_USB, USB_GPHY_CTRL) & BYPASS_FLASH)) {
-		int i;
+	u16 ocp_data;
+	int ret;
+	int i;
 
-		for (i = 0; i < 100; i++) {
-			if (ocp_read_word(tp, MCU_TYPE_USB, USB_GPHY_CTRL) & GPHY_PATCH_DONE)
-				break;
-			usleep_range(1000, 2000);
-		}
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_GPHY_CTRL, &ocp_data);
+	if (ret)
+		return ret;
+	if (!(ocp_data & GPHY_FLASH))
+		return 0;
+
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_GPHY_CTRL, &ocp_data);
+	if (ret)
+		return ret;
+	if (ocp_data & BYPASS_FLASH)
+		return 0;
+
+	for (i = 0; i < 100; i++) {
+		ret = ocp_read_word(tp, MCU_TYPE_USB, USB_GPHY_CTRL, &ocp_data);
+		if (ret)
+			return ret;
+		if (ocp_data & GPHY_PATCH_DONE)
+			break;
+		usleep_range(1000, 2000);
 	}
+
+	return 0;
 }
 
-static void r8152b_exit_oob(struct r8152 *tp)
+static int r8152b_exit_oob(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u32 pla_rcr;
+	u8 pla_oob_ctrl;
+	u16 ocp_data;
+	int ret;
 
-	ocp_data = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_RCR);
-	ocp_data &= ~RCR_ACPT_ALL;
-	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RCR, ocp_data);
+	ret = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_RCR, &pla_rcr);
+	if (ret)
+		return ret;
+	pla_rcr &= ~RCR_ACPT_ALL;
+	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RCR, pla_rcr);
 
 	rxdy_gated_en(tp, true);
 	r8153_teredo_off(tp);
 	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CRWECR, CRWECR_NORAML);
 	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CR, 0x00);
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL);
-	ocp_data &= ~NOW_IS_OOB;
-	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, &pla_oob_ctrl);
+	if (ret)
+		return ret;
+	pla_oob_ctrl &= ~NOW_IS_OOB;
+	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, pla_oob_ctrl);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data &= ~MCU_BORW_EN;
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, ocp_data);
 
 	wait_oob_link_list_ready(tp);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data |= RE_INIT_LL;
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, ocp_data);
 
@@ -5453,18 +5858,28 @@ static void r8152b_exit_oob(struct r8152 *tp)
 
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_RMS, RTL8152_RMS);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_TCR0);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_TCR0, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data |= TCR0_AUTO_FIFO;
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_TCR0, ocp_data);
+
+	return 0;
 }
 
-static void r8152b_enter_oob(struct r8152 *tp)
+static int r8152b_enter_oob(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u8 pla_oob_ctrl;
+	u16 pla_sff_sts_7;
+	u16 pla_bdc_cr;
+	u32 pla_rcr;
+	int ret;
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL);
-	ocp_data &= ~NOW_IS_OOB;
-	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, &pla_oob_ctrl);
+	if (ret)
+		return ret;
+	pla_oob_ctrl &= ~NOW_IS_OOB;
+	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, pla_oob_ctrl);
 
 	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RXFIFO_CTRL0, RXFIFO_THR1_OOB);
 	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RXFIFO_CTRL1, RXFIFO_THR2_OOB);
@@ -5474,9 +5889,11 @@ static void r8152b_enter_oob(struct r8152 *tp)
 
 	wait_oob_link_list_ready(tp);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7);
-	ocp_data |= RE_INIT_LL;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, &pla_sff_sts_7);
+	if (ret)
+		return ret;
+	pla_sff_sts_7 |= RE_INIT_LL;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, pla_sff_sts_7);
 
 	wait_oob_link_list_ready(tp);
 
@@ -5484,30 +5901,41 @@ static void r8152b_enter_oob(struct r8152 *tp)
 
 	rtl_rx_vlan_en(tp, true);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_BDC_CR);
-	ocp_data |= ALDPS_PROXY_MODE;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_BDC_CR, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_BDC_CR, &pla_bdc_cr);
+	if (ret)
+		return ret;
+	pla_bdc_cr |= ALDPS_PROXY_MODE;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_BDC_CR, pla_bdc_cr);
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL);
-	ocp_data |= NOW_IS_OOB | DIS_MCU_CLROOB;
-	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, &pla_oob_ctrl);
+	if (ret)
+		return ret;
+	pla_oob_ctrl |= NOW_IS_OOB | DIS_MCU_CLROOB;
+	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, pla_oob_ctrl);
 
 	rxdy_gated_en(tp, false);
 
-	ocp_data = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_RCR);
-	ocp_data |= RCR_APM | RCR_AM | RCR_AB;
-	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RCR, ocp_data);
+	ret = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_RCR, &pla_rcr);
+	if (ret)
+		return ret;
+	pla_rcr |= RCR_APM | RCR_AM | RCR_AB;
+	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RCR, pla_rcr);
+
+	return 0;
 }
 
 static int r8153_pre_firmware_1(struct r8152 *tp)
 {
+	u8 usb_wdt1_ctrl;
+	int ret;
 	int i;
 
 	/* Wait till the WTD timer is ready. It would take at most 104 ms. */
 	for (i = 0; i < 104; i++) {
-		u32 ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_WDT1_CTRL);
-
-		if (!(ocp_data & WTD1_EN))
+		ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_WDT1_CTRL, &usb_wdt1_ctrl);
+		if (ret)
+ 			return ret;
+		if (!(usb_wdt1_ctrl & WTD1_EN))
 			break;
 		usleep_range(1000, 2000);
 	}
@@ -5517,8 +5945,15 @@ static int r8153_pre_firmware_1(struct r8152 *tp)
 
 static int r8153_post_firmware_1(struct r8152 *tp)
 {
+	u8 usb_cstmr;
+	int ret;
+
 	/* set USB_BP_4 to support USB_SPEED_SUPER only */
-	if (ocp_read_byte(tp, MCU_TYPE_USB, USB_CSTMR) & FORCE_SUPER)
+	ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_CSTMR, &usb_cstmr);
+	if (ret)
+		return ret;
+
+	if (usb_cstmr & FORCE_SUPER)
 		ocp_write_word(tp, MCU_TYPE_USB, USB_BP_4, BP4_SUPER_ONLY);
 
 	/* reset UPHY timer to 36 ms */
@@ -5529,11 +5964,14 @@ static int r8153_post_firmware_1(struct r8152 *tp)
 
 static int r8153_pre_firmware_2(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
 	r8153_pre_firmware_1(tp);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_FIX_EN0);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_FIX_EN0, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data &= ~FW_FIX_SUSPEND;
 	ocp_write_word(tp, MCU_TYPE_USB, USB_FW_FIX_EN0, ocp_data);
 
@@ -5542,13 +5980,22 @@ static int r8153_pre_firmware_2(struct r8152 *tp)
 
 static int r8153_post_firmware_2(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u8 usb_cstmr;
+	u16 pla_bp_en;
+	u16 usb_fw_fix_en0;
+	u8 usb_usb2phy;
+	int ret;
 
 	/* enable bp0 if support USB_SPEED_SUPER only */
-	if (ocp_read_byte(tp, MCU_TYPE_USB, USB_CSTMR) & FORCE_SUPER) {
-		ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_BP_EN);
-		ocp_data |= BIT(0);
-		ocp_write_word(tp, MCU_TYPE_PLA, PLA_BP_EN, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_CSTMR, &usb_cstmr);
+	if (ret)
+		return ret;
+	if (usb_cstmr & FORCE_SUPER) {
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_BP_EN, &pla_bp_en);
+		if (ret)
+			return ret;
+		pla_bp_en |= BIT(0);
+		ocp_write_word(tp, MCU_TYPE_PLA, PLA_BP_EN, pla_bp_en);
 	}
 
 	/* reset UPHY timer to 36 ms */
@@ -5557,28 +6004,38 @@ static int r8153_post_firmware_2(struct r8152 *tp)
 	/* enable U3P3 check, set the counter to 4 */
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS, U3P3_CHECK_EN | 4);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_FIX_EN0);
-	ocp_data |= FW_FIX_SUSPEND;
-	ocp_write_word(tp, MCU_TYPE_USB, USB_FW_FIX_EN0, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_FIX_EN0, &usb_fw_fix_en0);
+	if (ret)
+		return ret;
+	usb_fw_fix_en0 |= FW_FIX_SUSPEND;
+	ocp_write_word(tp, MCU_TYPE_USB, USB_FW_FIX_EN0, usb_fw_fix_en0);
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_USB2PHY);
-	ocp_data |= USB2PHY_L1 | USB2PHY_SUSPEND;
-	ocp_write_byte(tp, MCU_TYPE_USB, USB_USB2PHY, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_USB2PHY, &usb_usb2phy);
+	if (ret)
+		return ret;
+	usb_usb2phy |= USB2PHY_L1 | USB2PHY_SUSPEND;
+	ocp_write_byte(tp, MCU_TYPE_USB, USB_USB2PHY, usb_usb2phy);
 
 	return 0;
 }
 
 static int r8153_post_firmware_3(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u8 usb_usb2phy;
+	u16 usb_fw_fix_en1;
+	int ret;
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_USB2PHY);
-	ocp_data |= USB2PHY_L1 | USB2PHY_SUSPEND;
-	ocp_write_byte(tp, MCU_TYPE_USB, USB_USB2PHY, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_USB2PHY, &usb_usb2phy);
+	if (ret)
+		return ret;
+	usb_usb2phy |= USB2PHY_L1 | USB2PHY_SUSPEND;
+	ocp_write_byte(tp, MCU_TYPE_USB, USB_USB2PHY, usb_usb2phy);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_FIX_EN1);
-	ocp_data |= FW_IP_RESET_EN;
-	ocp_write_word(tp, MCU_TYPE_USB, USB_FW_FIX_EN1, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_FIX_EN1, &usb_fw_fix_en1);
+	if (ret)
+		return ret;
+	usb_fw_fix_en1 |= FW_IP_RESET_EN;
+	ocp_write_word(tp, MCU_TYPE_USB, USB_FW_FIX_EN1, usb_fw_fix_en1);
 
 	return 0;
 }
@@ -5594,25 +6051,37 @@ static int r8153b_pre_firmware_1(struct r8152 *tp)
 
 static int r8153b_post_firmware_1(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u8 usb_misc_1;
+	u16 ocp_data;
+	int ret;
 
 	/* enable bp0 for RTL8153-BND */
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_MISC_1);
-	if (ocp_data & BND_MASK) {
-		ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_BP_EN);
+	ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_MISC_1, &usb_misc_1);
+	if (ret)
+		return ret;
+	if (usb_misc_1 & BND_MASK) {
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_BP_EN, &ocp_data);
+		if (ret)
+			return ret;
 		ocp_data |= BIT(0);
 		ocp_write_word(tp, MCU_TYPE_PLA, PLA_BP_EN, ocp_data);
 	}
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_CTRL);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_CTRL, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data |= FLOW_CTRL_PATCH_OPT;
 	ocp_write_word(tp, MCU_TYPE_USB, USB_FW_CTRL, ocp_data);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_TASK);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_TASK, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data |= FC_PATCH_TASK;
 	ocp_write_word(tp, MCU_TYPE_USB, USB_FW_TASK, ocp_data);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_FIX_EN1);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_FIX_EN1, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data |= FW_IP_RESET_EN;
 	ocp_write_word(tp, MCU_TYPE_USB, USB_FW_FIX_EN1, ocp_data);
 
@@ -5621,13 +6090,18 @@ static int r8153b_post_firmware_1(struct r8152 *tp)
 
 static int r8153c_post_firmware_1(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_CTRL);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_CTRL, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data |= FLOW_CTRL_PATCH_2;
 	ocp_write_word(tp, MCU_TYPE_USB, USB_FW_CTRL, ocp_data);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_TASK);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_TASK, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data |= FC_PATCH_TASK;
 	ocp_write_word(tp, MCU_TYPE_USB, USB_FW_TASK, ocp_data);
 
@@ -5636,9 +6110,12 @@ static int r8153c_post_firmware_1(struct r8152 *tp)
 
 static int r8156a_post_firmware_1(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_FIX_EN1);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_FIX_EN1, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data |= FW_IP_RESET_EN;
 	ocp_write_word(tp, MCU_TYPE_USB, USB_FW_FIX_EN1, ocp_data);
 
@@ -5649,11 +6126,15 @@ static int r8156a_post_firmware_1(struct r8152 *tp)
 	return 0;
 }
 
-static void r8153_aldps_en(struct r8152 *tp, bool enable)
+static int r8153_aldps_en(struct r8152 *tp, bool enable)
 {
 	u16 data;
+	u16 mcu_type_pla;
+	int ret;
 
-	data = ocp_reg_read(tp, OCP_POWER_CFG);
+	ret = ocp_reg_read(tp, OCP_POWER_CFG, &data);
+	if (ret)
+		return ret;
 	if (enable) {
 		data |= EN_ALDPS;
 		ocp_reg_write(tp, OCP_POWER_CFG, data);
@@ -5664,18 +6145,24 @@ static void r8153_aldps_en(struct r8152 *tp, bool enable)
 		ocp_reg_write(tp, OCP_POWER_CFG, data);
 		for (i = 0; i < 20; i++) {
 			usleep_range(1000, 2000);
-			if (ocp_read_word(tp, MCU_TYPE_PLA, 0xe000) & 0x0100)
+			ret = ocp_read_word(tp, MCU_TYPE_PLA, 0xe000, &mcu_type_pla);
+			if (ret)
+				return ret;
+			if (mcu_type_pla & 0x0100)
 				break;
 		}
 	}
 
 	tp->ups_info.aldps = enable;
+
+	return 0;
 }
 
-static void r8153_hw_phy_cfg(struct r8152 *tp)
+static int r8153_hw_phy_cfg(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u16 ocp_data;
 	u16 data;
+	int ret;
 
 	/* disable ALDPS before updating the PHY parameters */
 	r8153_aldps_en(tp, false);
@@ -5686,24 +6173,34 @@ static void r8153_hw_phy_cfg(struct r8152 *tp)
 	rtl8152_apply_firmware(tp, false);
 
 	if (tp->version == RTL_VER_03) {
-		data = ocp_reg_read(tp, OCP_EEE_CFG);
+		ret = ocp_reg_read(tp, OCP_EEE_CFG, &data);
+		if (ret)
+			return ret;
 		data &= ~CTAP_SHORT_EN;
 		ocp_reg_write(tp, OCP_EEE_CFG, data);
 	}
 
-	data = ocp_reg_read(tp, OCP_POWER_CFG);
+	ret = ocp_reg_read(tp, OCP_POWER_CFG, &data);
+	if (ret)
+		return ret;
 	data |= EEE_CLKDIV_EN;
 	ocp_reg_write(tp, OCP_POWER_CFG, data);
 
-	data = ocp_reg_read(tp, OCP_DOWN_SPEED);
+	ret = ocp_reg_read(tp, OCP_DOWN_SPEED, &data);
+	if (ret)
+		return ret;
 	data |= EN_10M_BGOFF;
 	ocp_reg_write(tp, OCP_DOWN_SPEED, data);
-	data = ocp_reg_read(tp, OCP_POWER_CFG);
+	ret = ocp_reg_read(tp, OCP_POWER_CFG, &data);
+	if (ret)
+		return ret;
 	data |= EN_10M_PLLOFF;
 	ocp_reg_write(tp, OCP_POWER_CFG, data);
 	sram_write(tp, SRAM_IMPEDANCE, 0x0b13);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_PHY_PWR);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_PHY_PWR, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data |= PFM_PWM_SWITCH;
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_PHY_PWR, ocp_data);
 
@@ -5732,26 +6229,38 @@ static void r8153_hw_phy_cfg(struct r8152 *tp)
 	}
 
 	set_bit(PHY_RESET, &tp->flags);
+
+	return 0;
 }
 
-static u32 r8152_efuse_read(struct r8152 *tp, u8 addr)
+static int r8152_efuse_read(struct r8152 *tp, u8 addr, u32 *val)
 {
-	u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_EFUSE_CMD, EFUSE_READ_CMD | addr);
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_EFUSE_CMD);
-	ocp_data = (ocp_data & EFUSE_DATA_BIT16) << 9;	/* data of bit16 */
-	ocp_data |= ocp_read_word(tp, MCU_TYPE_PLA, PLA_EFUSE_DATA);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_EFUSE_CMD, &ocp_data);
+	if (ret)
+		return ret;
+	*val = (u32)(ocp_data & EFUSE_DATA_BIT16) << 9;	/* data of bit16 */
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_EFUSE_DATA, &ocp_data);
+	if (ret)
+		return ret;
+	*val |= ocp_data;
 
-	return ocp_data;
+	return 0;
 }
 
-static void r8153b_hw_phy_cfg(struct r8152 *tp)
+static int r8153b_hw_phy_cfg(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u16 ocp_data;
+	u32 efuse_data;
 	u16 data;
+	int ret;
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0, &ocp_data);
+	if (ret)
+		return ret;
 	if (ocp_data & PCUT_STATUS) {
 		ocp_data &= ~PCUT_STATUS;
 		ocp_write_word(tp, MCU_TYPE_USB, USB_MISC_0, ocp_data);
@@ -5766,14 +6275,18 @@ static void r8153b_hw_phy_cfg(struct r8152 *tp)
 	/* U1/U2/L1 idle timer. 500 us */
 	ocp_write_word(tp, MCU_TYPE_USB, USB_U1U2_TIMER, 500);
 
-	data = r8153_phy_status(tp, 0);
+	ret = r8153_phy_status(tp, 0, &data);
+	if (ret)
+		return ret;
 
 	switch (data) {
 	case PHY_STAT_PWRDN:
 	case PHY_STAT_EXT_INIT:
 		rtl8152_apply_firmware(tp, true);
 
-		data = r8152_mdio_read(tp, MII_BMCR);
+		ret = r8152_mdio_read(tp, MII_BMCR, &data);
+		if (ret)
+			return ret;
 		data &= ~BMCR_PDOWN;
 		r8152_mdio_write(tp, MII_BMCR, data);
 		break;
@@ -5785,10 +6298,14 @@ static void r8153b_hw_phy_cfg(struct r8152 *tp)
 
 	r8153b_green_en(tp, test_bit(GREEN_ETHERNET, &tp->flags));
 
-	data = sram_read(tp, SRAM_GREEN_CFG);
+	ret = sram_read(tp, SRAM_GREEN_CFG, &data);
+	if (ret)
+		return ret;
 	data |= R_TUNE_EN;
 	sram_write(tp, SRAM_GREEN_CFG, data);
-	data = ocp_reg_read(tp, OCP_NCTL_CFG);
+	ret = ocp_reg_read(tp, OCP_NCTL_CFG, &data);
+	if (ret)
+		return ret;
 	data |= PGA_RETURN_EN;
 	ocp_reg_write(tp, OCP_NCTL_CFG, data);
 
@@ -5797,8 +6314,10 @@ static void r8153b_hw_phy_cfg(struct r8152 *tp)
 	 * bit (bit3) to rebuild the real 16-bit data. Write the data to the
 	 * ADC ioffset.
 	 */
-	ocp_data = r8152_efuse_read(tp, 0x7d);
-	data = (u16)(((ocp_data & 0x1fff0) >> 1) | (ocp_data & 0x7));
+	ret = r8152_efuse_read(tp, 0x7d, &efuse_data);
+	if (ret)
+		return ret;
+	data = (u16)(((efuse_data & 0x1fff0) >> 1) | (efuse_data & 0x7));
 	if (data != 0xffff)
 		ocp_reg_write(tp, OCP_ADC_IOFFSET, data);
 
@@ -5806,29 +6325,39 @@ static void r8153b_hw_phy_cfg(struct r8152 *tp)
 	 * rg_saw_cnt = OCP reg 0xC426 Bit[13:0]
 	 * swr_cnt_1ms_ini = 16000000 / rg_saw_cnt
 	 */
-	ocp_data = ocp_reg_read(tp, 0xc426);
+	ret = ocp_reg_read(tp, 0xc426, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data &= 0x3fff;
 	if (ocp_data) {
 		u32 swr_cnt_1ms_ini;
 
 		swr_cnt_1ms_ini = (16000000 / ocp_data) & SAW_CNT_1MS_MASK;
-		ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_UPS_CFG);
+		ret = ocp_read_word(tp, MCU_TYPE_USB, USB_UPS_CFG, &ocp_data);
+		if (ret)
+			return ret;
 		ocp_data = (ocp_data & ~SAW_CNT_1MS_MASK) | swr_cnt_1ms_ini;
 		ocp_write_word(tp, MCU_TYPE_USB, USB_UPS_CFG, ocp_data);
 	}
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_PHY_PWR);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_PHY_PWR, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data |= PFM_PWM_SWITCH;
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_PHY_PWR, ocp_data);
 
 	/* Advnace EEE */
 	if (!rtl_phy_patch_request(tp, true, true)) {
-		data = ocp_reg_read(tp, OCP_POWER_CFG);
+		ret = ocp_reg_read(tp, OCP_POWER_CFG, &data);
+		if (ret)
+			return ret;
 		data |= EEE_CLKDIV_EN;
 		ocp_reg_write(tp, OCP_POWER_CFG, data);
 		tp->ups_info.eee_ckdiv = true;
 
-		data = ocp_reg_read(tp, OCP_DOWN_SPEED);
+		ret = ocp_reg_read(tp, OCP_DOWN_SPEED, &data);
+		if (ret)
+			return ret;
 		data |= EN_EEE_CMODE | EN_EEE_1000 | EN_10M_CLKDIV;
 		ocp_reg_write(tp, OCP_DOWN_SPEED, data);
 		tp->ups_info.eee_cmod_lv = true;
@@ -5849,13 +6378,21 @@ static void r8153b_hw_phy_cfg(struct r8152 *tp)
 	r8152b_enable_fc(tp);
 
 	set_bit(PHY_RESET, &tp->flags);
+
+	return 0;
 }
 
-static void r8153c_hw_phy_cfg(struct r8152 *tp)
+static int r8153c_hw_phy_cfg(struct r8152 *tp)
 {
-	r8153b_hw_phy_cfg(tp);
+	int ret;
+
+	ret = r8153b_hw_phy_cfg(tp);
+	if (ret)
+		return ret;
 
 	tp->ups_info.r_tune = true;
+
+	return 0;
 }
 
 static void rtl8153_change_mtu(struct r8152 *tp)
@@ -5864,33 +6401,45 @@ static void rtl8153_change_mtu(struct r8152 *tp)
 	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_MTPS, MTPS_JUMBO);
 }
 
-static void r8153_first_init(struct r8152 *tp)
+static int r8153_first_init(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u32 pla_rcr;
+	u8 pla_oob_ctrl;
+	u16 pla_sff_sts_7;
+	u16 pla_tcr0;
+	int ret;
 
 	rxdy_gated_en(tp, true);
 	r8153_teredo_off(tp);
 
-	ocp_data = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_RCR);
-	ocp_data &= ~RCR_ACPT_ALL;
-	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RCR, ocp_data);
+	ret = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_RCR, &pla_rcr);
+	if (ret)
+		return ret;
+	pla_rcr &= ~RCR_ACPT_ALL;
+	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RCR, pla_rcr);
 
 	rtl8152_nic_reset(tp);
 	rtl_reset_bmu(tp);
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL);
-	ocp_data &= ~NOW_IS_OOB;
-	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, &pla_oob_ctrl);
+	if (ret)
+		return ret;
+	pla_oob_ctrl &= ~NOW_IS_OOB;
+	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, pla_oob_ctrl);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7);
-	ocp_data &= ~MCU_BORW_EN;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, &pla_sff_sts_7);
+	if (ret)
+		return ret;
+	pla_sff_sts_7 &= ~MCU_BORW_EN;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, pla_sff_sts_7);
 
 	wait_oob_link_list_ready(tp);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7);
-	ocp_data |= RE_INIT_LL;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, &pla_sff_sts_7);
+	if (ret)
+		return ret;
+	pla_sff_sts_7 |= RE_INIT_LL;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, pla_sff_sts_7);
 
 	wait_oob_link_list_ready(tp);
 
@@ -5898,9 +6447,11 @@ static void r8153_first_init(struct r8152 *tp)
 
 	rtl8153_change_mtu(tp);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_TCR0);
-	ocp_data |= TCR0_AUTO_FIFO;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_TCR0, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_TCR0, &pla_tcr0);
+	if (ret)
+		return ret;
+	pla_tcr0 |= TCR0_AUTO_FIFO;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_TCR0, pla_tcr0);
 
 	rtl8152_nic_reset(tp);
 
@@ -5910,15 +6461,24 @@ static void r8153_first_init(struct r8152 *tp)
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_RXFIFO_CTRL2, RXFIFO_THR3_NORMAL);
 	/* TX share fifo free credit full threshold */
 	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_TXFIFO_CTRL, TXFIFO_THR_NORMAL2);
+
+	return 0;
 }
 
-static void r8153_enter_oob(struct r8152 *tp)
+static int r8153_enter_oob(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u8 pla_oob_ctrl;
+	u16 pla_sff_sts_7;
+	u16 pla_teredo_cfg;
+	u16 pla_bdc_cr;
+	u32 pla_rcr;
+	int ret;
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL);
-	ocp_data &= ~NOW_IS_OOB;
-	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, &pla_oob_ctrl);
+	if (ret)
+		return ret;
+	pla_oob_ctrl &= ~NOW_IS_OOB;
+	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, pla_oob_ctrl);
 
 	/* RX FIFO settings for OOB */
 	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RXFIFO_CTRL0, RXFIFO_THR1_OOB);
@@ -5930,9 +6490,11 @@ static void r8153_enter_oob(struct r8152 *tp)
 
 	wait_oob_link_list_ready(tp);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7);
-	ocp_data |= RE_INIT_LL;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, &pla_sff_sts_7);
+	if (ret)
+		return ret;
+	pla_sff_sts_7 |= RE_INIT_LL;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, pla_sff_sts_7);
 
 	wait_oob_link_list_ready(tp);
 
@@ -5944,9 +6506,11 @@ static void r8153_enter_oob(struct r8152 *tp)
 	case RTL_VER_04:
 	case RTL_VER_05:
 	case RTL_VER_06:
-		ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_TEREDO_CFG);
-		ocp_data &= ~TEREDO_WAKE_MASK;
-		ocp_write_word(tp, MCU_TYPE_PLA, PLA_TEREDO_CFG, ocp_data);
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_TEREDO_CFG, &pla_teredo_cfg);
+		if (ret)
+			return ret;
+		pla_teredo_cfg &= ~TEREDO_WAKE_MASK;
+		ocp_write_word(tp, MCU_TYPE_PLA, PLA_TEREDO_CFG, pla_teredo_cfg);
 		break;
 
 	case RTL_VER_08:
@@ -5965,23 +6529,33 @@ static void r8153_enter_oob(struct r8152 *tp)
 
 	rtl_rx_vlan_en(tp, true);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_BDC_CR);
-	ocp_data |= ALDPS_PROXY_MODE;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_BDC_CR, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_BDC_CR, &pla_bdc_cr);
+	if (ret)
+		return ret;
+	pla_bdc_cr |= ALDPS_PROXY_MODE;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_BDC_CR, pla_bdc_cr);
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL);
-	ocp_data |= NOW_IS_OOB | DIS_MCU_CLROOB;
-	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, &pla_oob_ctrl);
+	if (ret)
+		return ret;
+	pla_oob_ctrl |= NOW_IS_OOB | DIS_MCU_CLROOB;
+	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, pla_oob_ctrl);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7);
-	ocp_data |= MCU_BORW_EN;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, &pla_sff_sts_7);
+	if (ret)
+		return ret;
+	pla_sff_sts_7 |= MCU_BORW_EN;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, pla_sff_sts_7);
 
 	rxdy_gated_en(tp, false);
 
-	ocp_data = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_RCR);
-	ocp_data |= RCR_APM | RCR_AM | RCR_AB;
-	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RCR, ocp_data);
+	ret = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_RCR, &pla_rcr);
+	if (ret)
+		return ret;
+	pla_rcr |= RCR_APM | RCR_AM | RCR_AB;
+	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RCR, pla_rcr);
+
+	return 0;
 }
 
 static void rtl8153_disable(struct r8152 *tp)
@@ -6013,8 +6587,9 @@ static void r8156_fc_parameter(struct r8152 *tp)
 
 static int rtl8156_enable(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u16 ocp_data;
 	u16 speed;
+	int ret;
 
 	if (test_bit(RTL8152_UNPLUG, &tp->flags))
 		return -ENODEV;
@@ -6028,7 +6603,9 @@ static int rtl8156_enable(struct r8152 *tp)
 	speed = rtl8152_get_speed(tp);
 	rtl_set_ifg(tp, speed);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL4);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL4, &ocp_data);
+	if (ret)
+		return ret;
 	if (speed & _2500bps)
 		ocp_data &= ~IDLE_SPDWN_EN;
 	else
@@ -6042,7 +6619,9 @@ static int rtl8156_enable(struct r8152 *tp)
 
 	if (tp->udev->speed == USB_SPEED_HIGH) {
 		/* USB 0xb45e[3:0] l1_nyet_hird */
-		ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_L1_CTRL);
+		ret = ocp_read_word(tp, MCU_TYPE_USB, USB_L1_CTRL, &ocp_data);
+		if (ret)
+			return ret;
 		ocp_data &= ~0xf;
 		if (is_flow_control(speed))
 			ocp_data |= 0xf;
@@ -6051,7 +6630,9 @@ static int rtl8156_enable(struct r8152 *tp)
 		ocp_write_word(tp, MCU_TYPE_USB, USB_L1_CTRL, ocp_data);
 	}
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_TASK);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_TASK, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data &= ~FC_PATCH_TASK;
 	ocp_write_word(tp, MCU_TYPE_USB, USB_FW_TASK, ocp_data);
 	usleep_range(1000, 2000);
@@ -6071,8 +6652,9 @@ static void rtl8156_disable(struct r8152 *tp)
 
 static int rtl8156b_enable(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u16 ocp_data;
 	u16 speed;
+	int ret;
 
 	if (test_bit(RTL8152_UNPLUG, &tp->flags))
 		return -ENODEV;
@@ -6080,7 +6662,9 @@ static int rtl8156b_enable(struct r8152 *tp)
 	set_tx_qlen(tp);
 	rtl_set_eee_plus(tp);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_RX_AGGR_NUM);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_RX_AGGR_NUM, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data &= ~RX_AGGR_NUM_MASK;
 	ocp_write_word(tp, MCU_TYPE_USB, USB_RX_AGGR_NUM, ocp_data);
 
@@ -6090,7 +6674,9 @@ static int rtl8156b_enable(struct r8152 *tp)
 	speed = rtl8152_get_speed(tp);
 	rtl_set_ifg(tp, speed);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL4);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL4, &ocp_data);
+	if (ret)
+		return ret;
 	if (speed & _2500bps)
 		ocp_data &= ~IDLE_SPDWN_EN;
 	else
@@ -6098,7 +6684,9 @@ static int rtl8156b_enable(struct r8152 *tp)
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL4, ocp_data);
 
 	if (tp->udev->speed == USB_SPEED_HIGH) {
-		ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_L1_CTRL);
+		ret = ocp_read_word(tp, MCU_TYPE_USB, USB_L1_CTRL, &ocp_data);
+		if (ret)
+			return ret;
 		ocp_data &= ~0xf;
 		if (is_flow_control(speed))
 			ocp_data |= 0xf;
@@ -6107,7 +6695,9 @@ static int rtl8156b_enable(struct r8152 *tp)
 		ocp_write_word(tp, MCU_TYPE_USB, USB_L1_CTRL, ocp_data);
 	}
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_TASK);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_TASK, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data &= ~FC_PATCH_TASK;
 	ocp_write_word(tp, MCU_TYPE_USB, USB_FW_TASK, ocp_data);
 	usleep_range(1000, 2000);
@@ -6181,7 +6771,10 @@ static int rtl8152_set_speed(struct r8152 *tp, u8 autoneg, u32 speed, u8 duplex,
 		if (!(advertising & support))
 			return -EINVAL;
 
-		orig = r8152_mdio_read(tp, MII_ADVERTISE);
+		ret = r8152_mdio_read(tp, MII_ADVERTISE, &orig);
+		if (ret)
+			return ret;
+
 		new1 = orig & ~(ADVERTISE_10HALF | ADVERTISE_10FULL |
 				ADVERTISE_100HALF | ADVERTISE_100FULL);
 		if (advertising & RTL_ADVERTISED_10_HALF) {
@@ -6208,7 +6801,10 @@ static int rtl8152_set_speed(struct r8152 *tp, u8 autoneg, u32 speed, u8 duplex,
 		}
 
 		if (tp->mii.supports_gmii) {
-			orig = r8152_mdio_read(tp, MII_CTRL1000);
+			ret = r8152_mdio_read(tp, MII_CTRL1000, &orig);
+			if (ret)
+				return ret;
+
 			new1 = orig & ~(ADVERTISE_1000FULL |
 					ADVERTISE_1000HALF);
 
@@ -6222,7 +6818,9 @@ static int rtl8152_set_speed(struct r8152 *tp, u8 autoneg, u32 speed, u8 duplex,
 		}
 
 		if (tp->support_2500full) {
-			orig = ocp_reg_read(tp, OCP_10GBT_CTRL);
+			ret = ocp_reg_read(tp, OCP_10GBT_CTRL, &orig);
+			if (ret)
+				return ret;
 			new1 = orig & ~MDIO_AN_10GBT_CTRL_ADV2_5G;
 
 			if (advertising & RTL_ADVERTISED_2500_FULL) {
@@ -6249,7 +6847,12 @@ static int rtl8152_set_speed(struct r8152 *tp, u8 autoneg, u32 speed, u8 duplex,
 
 		for (i = 0; i < 50; i++) {
 			msleep(20);
-			if ((r8152_mdio_read(tp, MII_BMCR) & BMCR_RESET) == 0)
+
+			ret = r8152_mdio_read(tp, MII_BMCR, &bmcr);
+			if (ret)
+				return ret;
+
+			if ((bmcr & BMCR_RESET) == 0)
 				break;
 		}
 	}
@@ -6258,21 +6861,21 @@ out:
 	return ret;
 }
 
-static void rtl8152_up(struct r8152 *tp)
+static int rtl8152_up(struct r8152 *tp)
 {
 	if (test_bit(RTL8152_UNPLUG, &tp->flags))
-		return;
+		return -ENODEV;
 
 	r8152_aldps_en(tp, false);
 	r8152b_exit_oob(tp);
 	r8152_aldps_en(tp, true);
 }
 
-static void rtl8152_down(struct r8152 *tp)
+static int rtl8152_down(struct r8152 *tp)
 {
 	if (test_bit(RTL8152_UNPLUG, &tp->flags)) {
 		rtl_drop_queued_tx(tp);
-		return;
+		return -ENODEV;
 	}
 
 	r8152_power_cut_en(tp, false);
@@ -6281,29 +6884,38 @@ static void rtl8152_down(struct r8152 *tp)
 	r8152_aldps_en(tp, true);
 }
 
-static void rtl8153_up(struct r8152 *tp)
+static int rtl8153_up(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u8 pla_config6;
+	u8 pla_lwake_ctrl_reg;
+	u16 usb_ssphylink1;
+	int ret;
 
 	if (test_bit(RTL8152_UNPLUG, &tp->flags))
-		return;
+		return -ENODEV;
 
 	r8153_u1u2en(tp, false);
 	r8153_u2p3en(tp, false);
 	r8153_aldps_en(tp, false);
 	r8153_first_init(tp);
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_CONFIG6);
-	ocp_data |= LANWAKE_CLR_EN;
-	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CONFIG6, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_CONFIG6, &pla_config6);
+	if (ret)
+		return ret;
+	pla_config6 |= LANWAKE_CLR_EN;
+	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CONFIG6, pla_config6);
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_LWAKE_CTRL_REG);
-	ocp_data &= ~LANWAKE_PIN;
-	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_LWAKE_CTRL_REG, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_LWAKE_CTRL_REG, &pla_lwake_ctrl_reg);
+	if (ret)
+		return ret;
+	pla_lwake_ctrl_reg &= ~LANWAKE_PIN;
+	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_LWAKE_CTRL_REG, pla_lwake_ctrl_reg);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_SSPHYLINK1);
-	ocp_data &= ~DELAY_PHY_PWR_CHG;
-	ocp_write_word(tp, MCU_TYPE_USB, USB_SSPHYLINK1, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_SSPHYLINK1, &usb_ssphylink1);
+	if (ret)
+		return ret;
+	usb_ssphylink1 &= ~DELAY_PHY_PWR_CHG;
+	ocp_write_word(tp, MCU_TYPE_USB, USB_SSPHYLINK1, usb_ssphylink1);
 
 	r8153_aldps_en(tp, true);
 
@@ -6319,18 +6931,23 @@ static void rtl8153_up(struct r8152 *tp)
 	}
 
 	r8153_u1u2en(tp, true);
+
+	return 0;
 }
 
-static void rtl8153_down(struct r8152 *tp)
+static int rtl8153_down(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u8 ocp_data;
+	int ret;
 
 	if (test_bit(RTL8152_UNPLUG, &tp->flags)) {
 		rtl_drop_queued_tx(tp);
-		return;
+		return -ENODEV;
 	}
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_CONFIG6);
+	ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_CONFIG6, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data &= ~LANWAKE_CLR_EN;
 	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CONFIG6, ocp_data);
 
@@ -6340,14 +6957,17 @@ static void rtl8153_down(struct r8152 *tp)
 	r8153_aldps_en(tp, false);
 	r8153_enter_oob(tp);
 	r8153_aldps_en(tp, true);
+
+	return 0;
 }
 
-static void rtl8153b_up(struct r8152 *tp)
+static int rtl8153b_up(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
 	if (test_bit(RTL8152_UNPLUG, &tp->flags))
-		return;
+		return -ENODEV;
 
 	r8153b_u1u2en(tp, false);
 	r8153_u2p3en(tp, false);
@@ -6356,7 +6976,9 @@ static void rtl8153b_up(struct r8152 *tp)
 	r8153_first_init(tp);
 	ocp_write_dword(tp, MCU_TYPE_USB, USB_RX_BUF_TH, RX_THR_B);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data &= ~PLA_MCU_SPDWN_EN;
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, ocp_data);
 
@@ -6364,18 +6986,23 @@ static void rtl8153b_up(struct r8152 *tp)
 
 	if (tp->udev->speed >= USB_SPEED_SUPER)
 		r8153b_u1u2en(tp, true);
+
+	return 0;
 }
 
-static void rtl8153b_down(struct r8152 *tp)
+static int rtl8153b_down(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
 	if (test_bit(RTL8152_UNPLUG, &tp->flags)) {
 		rtl_drop_queued_tx(tp);
-		return;
+		return -ENODEV;
 	}
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, &ocp_data);
+	if (ret)
+		return ret;
 	ocp_data |= PLA_MCU_SPDWN_EN;
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, ocp_data);
 
@@ -6385,6 +7012,8 @@ static void rtl8153b_down(struct r8152 *tp)
 	r8153_aldps_en(tp, false);
 	r8153_enter_oob(tp);
 	r8153_aldps_en(tp, true);
+
+	return 0;
 }
 
 static void rtl8153c_change_mtu(struct r8152 *tp)
@@ -6403,12 +7032,17 @@ static void rtl8153c_change_mtu(struct r8152 *tp)
 		ocp_write_word(tp, MCU_TYPE_PLA, PLA_TXFIFO_FULL, 900 / 8);
 }
 
-static void rtl8153c_up(struct r8152 *tp)
+static int rtl8153c_up(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u32 pla_rcr;
+	u8 pla_oob_ctrl;
+	u16 pla_sff_sts_7;
+	u16 pla_config34;
+	u16 pla_mac_pwr_ctrl3;
+	int ret;
 
 	if (test_bit(RTL8152_UNPLUG, &tp->flags))
-		return;
+		return -ENODEV;
 
 	r8153b_u1u2en(tp, false);
 	r8153_u2p3en(tp, false);
@@ -6417,26 +7051,34 @@ static void rtl8153c_up(struct r8152 *tp)
 	rxdy_gated_en(tp, true);
 	r8153_teredo_off(tp);
 
-	ocp_data = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_RCR);
-	ocp_data &= ~RCR_ACPT_ALL;
-	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RCR, ocp_data);
+	ret = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_RCR, &pla_rcr);
+	if (ret)
+		return ret;
+	pla_rcr &= ~RCR_ACPT_ALL;
+	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RCR, pla_rcr);
 
 	rtl8152_nic_reset(tp);
 	rtl_reset_bmu(tp);
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL);
-	ocp_data &= ~NOW_IS_OOB;
-	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, &pla_oob_ctrl);
+	if (ret)
+		return ret;
+	pla_oob_ctrl &= ~NOW_IS_OOB;
+	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, pla_oob_ctrl);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7);
-	ocp_data &= ~MCU_BORW_EN;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, &pla_sff_sts_7);
+	if (ret)
+		return ret;
+	pla_sff_sts_7 &= ~MCU_BORW_EN;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, pla_sff_sts_7);
 
 	wait_oob_link_list_ready(tp);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7);
-	ocp_data |= RE_INIT_LL;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, &pla_sff_sts_7);
+	if (ret)
+		return ret;
+	pla_sff_sts_7 |= RE_INIT_LL;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, pla_sff_sts_7);
 
 	wait_oob_link_list_ready(tp);
 
@@ -6456,18 +7098,24 @@ static void rtl8153c_up(struct r8152 *tp)
 
 	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CRWECR, CRWECR_CONFIG);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CONFIG34);
-	ocp_data |= BIT(8);
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_CONFIG34, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CONFIG34, &pla_config34);
+	if (ret)
+		return ret;
+	pla_config34 |= BIT(8);
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_CONFIG34, pla_config34);
 
 	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CRWECR, CRWECR_NORAML);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3);
-	ocp_data &= ~PLA_MCU_SPDWN_EN;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, &pla_mac_pwr_ctrl3);
+	if (ret)
+		return ret;
+	pla_mac_pwr_ctrl3 &= ~PLA_MCU_SPDWN_EN;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, pla_mac_pwr_ctrl3);
 
 	r8153_aldps_en(tp, true);
 	r8153b_u1u2en(tp, true);
+
+	return 0;
 }
 
 static void rtl8156_change_mtu(struct r8152 *tp)
@@ -6484,12 +7132,20 @@ static void rtl8156_change_mtu(struct r8152 *tp)
 		       ALIGN(rx_max_size + sizeof(struct tx_desc), 1024) / 16);
 }
 
-static void rtl8156_up(struct r8152 *tp)
+static int rtl8156_up(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u32 pla_rcr;
+	u8 pla_oob_ctrl;
+	u16 pla_sff_sts_7;
+	u16 usb_bmu_config;
+	u16 pla_rxfifo_full;
+	u16 pla_mac_pwr_ctrl3;
+	u16 usb_speed_option;
+	u32 wol_opts;
+	int ret;
 
 	if (test_bit(RTL8152_UNPLUG, &tp->flags))
-		return;
+		return -ENODEV;
 
 	r8153b_u1u2en(tp, false);
 	r8153_u2p3en(tp, false);
@@ -6498,20 +7154,26 @@ static void rtl8156_up(struct r8152 *tp)
 	rxdy_gated_en(tp, true);
 	r8153_teredo_off(tp);
 
-	ocp_data = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_RCR);
-	ocp_data &= ~RCR_ACPT_ALL;
-	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RCR, ocp_data);
+	ret = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_RCR, &pla_rcr);
+	if (ret)
+		return ret;
+	pla_rcr &= ~RCR_ACPT_ALL;
+	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RCR, pla_rcr);
 
 	rtl8152_nic_reset(tp);
 	rtl_reset_bmu(tp);
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL);
-	ocp_data &= ~NOW_IS_OOB;
-	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, &pla_oob_ctrl);
+	if (ret)
+		return ret;
+	pla_oob_ctrl &= ~NOW_IS_OOB;
+	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, pla_oob_ctrl);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7);
-	ocp_data &= ~MCU_BORW_EN;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, &pla_sff_sts_7);
+	if (ret)
+		return ret;
+	pla_sff_sts_7 &= ~MCU_BORW_EN;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, pla_sff_sts_7);
 
 	rtl_rx_vlan_en(tp, tp->netdev->features & NETIF_F_HW_VLAN_CTAG_RX);
 
@@ -6521,31 +7183,42 @@ static void rtl8156_up(struct r8152 *tp)
 	case RTL_TEST_01:
 	case RTL_VER_10:
 	case RTL_VER_11:
-		ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_BMU_CONFIG);
-		ocp_data |= ACT_ODMA;
-		ocp_write_word(tp, MCU_TYPE_USB, USB_BMU_CONFIG, ocp_data);
+		ret = ocp_read_word(tp, MCU_TYPE_USB, USB_BMU_CONFIG, &usb_bmu_config);
+		if (ret)
+			return ret;
+		usb_bmu_config |= ACT_ODMA;
+		ocp_write_word(tp, MCU_TYPE_USB, USB_BMU_CONFIG, usb_bmu_config);
 		break;
 	default:
 		break;
 	}
 
 	/* share FIFO settings */
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_RXFIFO_FULL);
-	ocp_data &= ~RXFIFO_FULL_MASK;
-	ocp_data |= 0x08;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_RXFIFO_FULL, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_RXFIFO_FULL, &pla_rxfifo_full);
+	if (ret)
+		return ret;
+	pla_rxfifo_full &= ~RXFIFO_FULL_MASK;
+	pla_rxfifo_full |= 0x08;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_RXFIFO_FULL, pla_rxfifo_full);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3);
-	ocp_data &= ~PLA_MCU_SPDWN_EN;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, &pla_mac_pwr_ctrl3);
+	if (ret)
+		return ret;
+	pla_mac_pwr_ctrl3 &= ~PLA_MCU_SPDWN_EN;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, pla_mac_pwr_ctrl3);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_SPEED_OPTION);
-	ocp_data &= ~(RG_PWRDN_EN | ALL_SPEED_OFF);
-	ocp_write_word(tp, MCU_TYPE_USB, USB_SPEED_OPTION, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_SPEED_OPTION, &usb_speed_option);
+	if (ret)
+		return ret;
+	usb_speed_option &= ~(RG_PWRDN_EN | ALL_SPEED_OFF);
+	ocp_write_word(tp, MCU_TYPE_USB, USB_SPEED_OPTION, usb_speed_option);
 
 	ocp_write_dword(tp, MCU_TYPE_USB, USB_RX_BUF_TH, 0x00600400);
 
-	if (tp->saved_wolopts != __rtl_get_wol(tp)) {
+	ret = __rtl_get_wol(tp, &wol_opts);
+	if (ret)
+		return ret;
+	if (tp->saved_wolopts != wol_opts) {
 		netif_warn(tp, ifup, tp->netdev, "wol setting is changed\n");
 		__rtl_set_wol(tp, tp->saved_wolopts);
 	}
@@ -6555,29 +7228,39 @@ static void rtl8156_up(struct r8152 *tp)
 
 	if (tp->udev->speed >= USB_SPEED_SUPER)
 		r8153b_u1u2en(tp, true);
+
+	return 0;
 }
 
-static void rtl8156_down(struct r8152 *tp)
+static int rtl8156_down(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u16 pla_mac_pwr_ctrl3;
+	u8 pla_oob_ctrl;
+	u16 pla_sff_sts_7;
+	u32 pla_rcr;
+	int ret;
 
 	if (test_bit(RTL8152_UNPLUG, &tp->flags)) {
 		rtl_drop_queued_tx(tp);
-		return;
+		return -ENODEV;
 	}
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3);
-	ocp_data |= PLA_MCU_SPDWN_EN;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, &pla_mac_pwr_ctrl3);
+	if (ret)
+		return ret;
+	pla_mac_pwr_ctrl3 |= PLA_MCU_SPDWN_EN;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, pla_mac_pwr_ctrl3);
 
 	r8153b_u1u2en(tp, false);
 	r8153_u2p3en(tp, false);
 	r8153b_power_cut_en(tp, false);
 	r8153_aldps_en(tp, false);
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL);
-	ocp_data &= ~NOW_IS_OOB;
-	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, &pla_oob_ctrl);
+	if (ret)
+		return ret;
+	pla_oob_ctrl &= ~NOW_IS_OOB;
+	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, pla_oob_ctrl);
 
 	/* RX FIFO settings for OOB */
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_RXFIFO_FULL, 64 / 16);
@@ -6596,32 +7279,43 @@ static void rtl8156_down(struct r8152 *tp)
 	 */
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_TEREDO_WAKE_BASE, 0x00ff);
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL);
-	ocp_data |= NOW_IS_OOB;
-	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, &pla_oob_ctrl);
+	if (ret)
+		return ret;
+	pla_oob_ctrl |= NOW_IS_OOB;
+	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, pla_oob_ctrl);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7);
-	ocp_data |= MCU_BORW_EN;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, &pla_sff_sts_7);
+	if (ret)
+		return ret;
+	pla_sff_sts_7 |= MCU_BORW_EN;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, pla_sff_sts_7);
 
 	rtl_rx_vlan_en(tp, true);
 	rxdy_gated_en(tp, false);
 
-	ocp_data = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_RCR);
-	ocp_data |= RCR_APM | RCR_AM | RCR_AB;
-	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RCR, ocp_data);
+	ret = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_RCR, &pla_rcr);
+	if (ret)
+		return ret;
+	pla_rcr |= RCR_APM | RCR_AM | RCR_AB;
+	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RCR, pla_rcr);
 
 	r8153_aldps_en(tp, true);
+
+	return ret;
 }
 
 static bool rtl8152_in_nway(struct r8152 *tp)
 {
 	u16 nway_state;
+	int ret;
 
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_OCP_GPHY_BASE, 0x2000);
 	tp->ocp_base = 0x2000;
 	ocp_write_byte(tp, MCU_TYPE_PLA, 0xb014, 0x4c);		/* phy state */
-	nway_state = ocp_read_word(tp, MCU_TYPE_PLA, 0xb01a);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, 0xb01a, &nway_state);
+	if (ret)
+		return false;	/* Treat read error as false */
 
 	/* bit 15: TXDIS_STATE, bit 14: ABD_STATE */
 	if (nway_state & 0xc000)
@@ -6632,27 +7326,39 @@ static bool rtl8152_in_nway(struct r8152 *tp)
 
 static bool rtl8153_in_nway(struct r8152 *tp)
 {
-	u16 phy_state = ocp_reg_read(tp, OCP_PHY_STATE) & 0xff;
+	u16 phy_state;
+	int ret;
 
+	ret = ocp_reg_read(tp, OCP_PHY_STATE, &phy_state);
+	if (ret)
+		return false;	/* Treat read error as false */
+
+	phy_state &= 0xff;
 	if (phy_state == TXDIS_STATE || phy_state == ABD_STATE)
 		return false;
 	else
 		return true;
 }
 
-static void r8156_mdio_force_mode(struct r8152 *tp)
+static int r8156_mdio_force_mode(struct r8152 *tp)
 {
 	u16 data;
+	int ret;
 
 	/* Select force mode through 0xa5b4 bit 15
 	 * 0: MDIO force mode
 	 * 1: MMD force mode
 	 */
-	data = ocp_reg_read(tp, 0xa5b4);
+	ret = ocp_reg_read(tp, 0xa5b4, &data);
+	if (ret)
+		return ret;
+
 	if (data & BIT(15)) {
 		data &= ~BIT(15);
 		ocp_reg_write(tp, 0xa5b4, data);
 	}
+
+	return 0;
 }
 
 static void set_carrier(struct r8152 *tp)
@@ -6884,72 +7590,113 @@ static int rtl8152_close(struct net_device *netdev)
 	return res;
 }
 
-static void rtl_tally_reset(struct r8152 *tp)
+static int rtl_tally_reset(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u16 ocp_data;
+	int ret;
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_RSTTALLY);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_RSTTALLY, &ocp_data);
+	if (ret)
+		return ret;
+
 	ocp_data |= TALLY_RESET;
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_RSTTALLY, ocp_data);
+
+	return 0;
 }
 
-static void r8152b_init(struct r8152 *tp)
+static int r8152b_init(struct r8152 *tp)
 {
-	u32 ocp_data;
-	u16 data;
+	u16 bmcr;
+	u16 pla_led_feature;
+	u16 pla_phy_pwr;
+	u32 pla_mac_pwr_ctrl;
+	u16 pla_gphy_intr_imr;
+	u16 usb_usb_ctrl;
+	int ret;
 
 	if (test_bit(RTL8152_UNPLUG, &tp->flags))
-		return;
+		return -ENODEV;
 
-	data = r8152_mdio_read(tp, MII_BMCR);
-	if (data & BMCR_PDOWN) {
-		data &= ~BMCR_PDOWN;
-		r8152_mdio_write(tp, MII_BMCR, data);
+	ret = r8152_mdio_read(tp, MII_BMCR, &bmcr);
+	if (ret)
+		return ret;
+	if (bmcr & BMCR_PDOWN) {
+		bmcr &= ~BMCR_PDOWN;
+		r8152_mdio_write(tp, MII_BMCR, bmcr);
 	}
 
 	r8152_aldps_en(tp, false);
 
 	if (tp->version == RTL_VER_01) {
-		ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_LED_FEATURE);
-		ocp_data &= ~LED_MODE_MASK;
-		ocp_write_word(tp, MCU_TYPE_PLA, PLA_LED_FEATURE, ocp_data);
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_LED_FEATURE, &pla_led_feature);
+		if (ret)
+			return ret;
+		pla_led_feature &= ~LED_MODE_MASK;
+		ocp_write_word(tp, MCU_TYPE_PLA, PLA_LED_FEATURE, pla_led_feature);
 	}
 
 	r8152_power_cut_en(tp, false);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_PHY_PWR);
-	ocp_data |= TX_10M_IDLE_EN | PFM_PWM_SWITCH;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_PHY_PWR, ocp_data);
-	ocp_data = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL);
-	ocp_data &= ~MCU_CLK_RATIO_MASK;
-	ocp_data |= MCU_CLK_RATIO | D3_CLK_GATED_EN;
-	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL, ocp_data);
-	ocp_data = GPHY_STS_MSK | SPEED_DOWN_MSK |
-		   SPDWN_RXDV_MSK | SPDWN_LINKCHG_MSK;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_GPHY_INTR_IMR, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_PHY_PWR, &pla_phy_pwr);
+	if (ret)
+		return ret;
+	pla_phy_pwr |= TX_10M_IDLE_EN | PFM_PWM_SWITCH;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_PHY_PWR, pla_phy_pwr);
+	ret = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL, &pla_mac_pwr_ctrl);
+	if (ret)
+		return ret;
+	pla_mac_pwr_ctrl &= ~MCU_CLK_RATIO_MASK;
+	pla_mac_pwr_ctrl |= MCU_CLK_RATIO | D3_CLK_GATED_EN;
+	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL, pla_mac_pwr_ctrl);
+	pla_gphy_intr_imr = GPHY_STS_MSK | SPEED_DOWN_MSK |
+			    SPDWN_RXDV_MSK | SPDWN_LINKCHG_MSK;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_GPHY_INTR_IMR, pla_gphy_intr_imr);
 
 	rtl_tally_reset(tp);
 
 	/* enable rx aggregation */
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_USB_CTRL);
-	ocp_data &= ~(RX_AGG_DISABLE | RX_ZERO_EN);
-	ocp_write_word(tp, MCU_TYPE_USB, USB_USB_CTRL, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_USB_CTRL, &usb_usb_ctrl);
+	if (ret)
+		return ret;
+	usb_usb_ctrl &= ~(RX_AGG_DISABLE | RX_ZERO_EN);
+	ocp_write_word(tp, MCU_TYPE_USB, USB_USB_CTRL, usb_usb_ctrl);
+
+	return 0;
 }
 
-static void r8153_init(struct r8152 *tp)
+static int r8153_init(struct r8152 *tp)
 {
-	u32 ocp_data;
-	u16 data;
+	u16 pla_boot_ctrl;
+	u16 phy_status;
+	u16 bmcr;
+	u16 usb_ssphylink2;
+	u8 usb_usb2phy;
+	u8 pla_dmy_reg0;
+	u8 usb_csr_dummy1;
+	u8 usb_csr_dummy2;
+	u16 usb_burst_size;
+	u16 pla_extra_status;
+	u16 usb_wdt11_ctrl;
+	u16 pla_led_feature;
+	u8 usb_lpm_ctrl;
+	u16 usb_afe_ctrl2;
+	u8 pla_config6;
+	u8 pla_lwake_ctrl_reg;
+	u16 usb_usb_ctrl;
+	int ret;
 	int i;
 
 	if (test_bit(RTL8152_UNPLUG, &tp->flags))
-		return;
+		return -ENODEV;
 
 	r8153_u1u2en(tp, false);
 
 	for (i = 0; i < 500; i++) {
-		if (ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL) &
-		    AUTOLOAD_DONE)
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL, &pla_boot_ctrl);
+		if (ret)
+			return ret;
+		if (pla_boot_ctrl & AUTOLOAD_DONE)
 			break;
 
 		msleep(20);
@@ -6957,84 +7704,116 @@ static void r8153_init(struct r8152 *tp)
 			break;
 	}
 
-	data = r8153_phy_status(tp, 0);
+	ret = r8153_phy_status(tp, 0, &phy_status);
+	if (ret)
+		return ret;
 
 	if (tp->version == RTL_VER_03 || tp->version == RTL_VER_04 ||
 	    tp->version == RTL_VER_05)
 		ocp_reg_write(tp, OCP_ADC_CFG, CKADSEL_L | ADC_EN | EN_EMI_L);
 
-	data = r8152_mdio_read(tp, MII_BMCR);
-	if (data & BMCR_PDOWN) {
-		data &= ~BMCR_PDOWN;
-		r8152_mdio_write(tp, MII_BMCR, data);
+	ret = r8152_mdio_read(tp, MII_BMCR, &bmcr);
+	if (ret)
+		return ret;
+	if (bmcr & BMCR_PDOWN) {
+		bmcr &= ~BMCR_PDOWN;
+		r8152_mdio_write(tp, MII_BMCR, bmcr);
 	}
 
-	data = r8153_phy_status(tp, PHY_STAT_LAN_ON);
+	ret = r8153_phy_status(tp, PHY_STAT_LAN_ON, &phy_status);
+	if (ret)
+		return ret;
 
 	r8153_u2p3en(tp, false);
 
 	if (tp->version == RTL_VER_04) {
-		ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_SSPHYLINK2);
-		ocp_data &= ~pwd_dn_scale_mask;
-		ocp_data |= pwd_dn_scale(96);
-		ocp_write_word(tp, MCU_TYPE_USB, USB_SSPHYLINK2, ocp_data);
+		ret = ocp_read_word(tp, MCU_TYPE_USB, USB_SSPHYLINK2, &usb_ssphylink2);
+		if (ret)
+			return ret;
+		usb_ssphylink2 &= ~pwd_dn_scale_mask;
+		usb_ssphylink2 |= pwd_dn_scale(96);
+		ocp_write_word(tp, MCU_TYPE_USB, USB_SSPHYLINK2, usb_ssphylink2);
 
-		ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_USB2PHY);
-		ocp_data |= USB2PHY_L1 | USB2PHY_SUSPEND;
-		ocp_write_byte(tp, MCU_TYPE_USB, USB_USB2PHY, ocp_data);
+		ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_USB2PHY, &usb_usb2phy);
+		if (ret)
+			return ret;
+		usb_usb2phy |= USB2PHY_L1 | USB2PHY_SUSPEND;
+		ocp_write_byte(tp, MCU_TYPE_USB, USB_USB2PHY, usb_usb2phy);
 	} else if (tp->version == RTL_VER_05) {
-		ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_DMY_REG0);
-		ocp_data &= ~ECM_ALDPS;
-		ocp_write_byte(tp, MCU_TYPE_PLA, PLA_DMY_REG0, ocp_data);
+		ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_DMY_REG0, &pla_dmy_reg0);
+		if (ret)
+			return ret;
+		pla_dmy_reg0 &= ~ECM_ALDPS;
+		ocp_write_byte(tp, MCU_TYPE_PLA, PLA_DMY_REG0, pla_dmy_reg0);
 
-		ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_CSR_DUMMY1);
-		if (ocp_read_word(tp, MCU_TYPE_USB, USB_BURST_SIZE) == 0)
-			ocp_data &= ~DYNAMIC_BURST;
+		ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_CSR_DUMMY1, &usb_csr_dummy1);
+		if (ret)
+			return ret;
+		ret = ocp_read_word(tp, MCU_TYPE_USB, USB_BURST_SIZE, &usb_burst_size);
+		if (ret)
+			return ret;
+		if (usb_burst_size == 0)
+			usb_csr_dummy1 &= ~DYNAMIC_BURST;
 		else
-			ocp_data |= DYNAMIC_BURST;
-		ocp_write_byte(tp, MCU_TYPE_USB, USB_CSR_DUMMY1, ocp_data);
+			usb_csr_dummy1 |= DYNAMIC_BURST;
+		ocp_write_byte(tp, MCU_TYPE_USB, USB_CSR_DUMMY1, usb_csr_dummy1);
 	} else if (tp->version == RTL_VER_06) {
-		ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_CSR_DUMMY1);
-		if (ocp_read_word(tp, MCU_TYPE_USB, USB_BURST_SIZE) == 0)
-			ocp_data &= ~DYNAMIC_BURST;
+		ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_CSR_DUMMY1, &usb_csr_dummy1);
+		if (ret)
+			return ret;
+		ret = ocp_read_word(tp, MCU_TYPE_USB, USB_BURST_SIZE, &usb_burst_size);
+		if (ret)
+			return ret;
+		if (usb_burst_size == 0)
+			usb_csr_dummy1 &= ~DYNAMIC_BURST;
 		else
-			ocp_data |= DYNAMIC_BURST;
-		ocp_write_byte(tp, MCU_TYPE_USB, USB_CSR_DUMMY1, ocp_data);
+			usb_csr_dummy1 |= DYNAMIC_BURST;
+		ocp_write_byte(tp, MCU_TYPE_USB, USB_CSR_DUMMY1, usb_csr_dummy1);
 
 		r8153_queue_wake(tp, false);
 
-		ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS);
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS, &pla_extra_status);
+		if (ret)
+			return ret;
 		if (rtl8152_get_speed(tp) & LINK_STATUS)
-			ocp_data |= CUR_LINK_OK;
+			pla_extra_status |= CUR_LINK_OK;
 		else
-			ocp_data &= ~CUR_LINK_OK;
-		ocp_data |= POLL_LINK_CHG;
-		ocp_write_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS, ocp_data);
+			pla_extra_status &= ~CUR_LINK_OK;
+		pla_extra_status |= POLL_LINK_CHG;
+		ocp_write_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS, pla_extra_status);
 	}
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_CSR_DUMMY2);
-	ocp_data |= EP4_FULL_FC;
-	ocp_write_byte(tp, MCU_TYPE_USB, USB_CSR_DUMMY2, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_CSR_DUMMY2, &usb_csr_dummy2);
+	if (ret)
+		return ret;
+	usb_csr_dummy2 |= EP4_FULL_FC;
+	ocp_write_byte(tp, MCU_TYPE_USB, USB_CSR_DUMMY2, usb_csr_dummy2);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_WDT11_CTRL);
-	ocp_data &= ~TIMER11_EN;
-	ocp_write_word(tp, MCU_TYPE_USB, USB_WDT11_CTRL, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_WDT11_CTRL, &usb_wdt11_ctrl);
+	if (ret)
+		return ret;
+	usb_wdt11_ctrl &= ~TIMER11_EN;
+	ocp_write_word(tp, MCU_TYPE_USB, USB_WDT11_CTRL, usb_wdt11_ctrl);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_LED_FEATURE);
-	ocp_data &= ~LED_MODE_MASK;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_LED_FEATURE, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_LED_FEATURE, &pla_led_feature);
+	if (ret)
+		return ret;
+	pla_led_feature &= ~LED_MODE_MASK;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_LED_FEATURE, pla_led_feature);
 
-	ocp_data = FIFO_EMPTY_1FB | ROK_EXIT_LPM;
+	usb_lpm_ctrl = FIFO_EMPTY_1FB | ROK_EXIT_LPM;
 	if (tp->version == RTL_VER_04 && tp->udev->speed < USB_SPEED_SUPER)
-		ocp_data |= LPM_TIMER_500MS;
+		usb_lpm_ctrl |= LPM_TIMER_500MS;
 	else
-		ocp_data |= LPM_TIMER_500US;
-	ocp_write_byte(tp, MCU_TYPE_USB, USB_LPM_CTRL, ocp_data);
+		usb_lpm_ctrl |= LPM_TIMER_500US;
+	ocp_write_byte(tp, MCU_TYPE_USB, USB_LPM_CTRL, usb_lpm_ctrl);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_AFE_CTRL2);
-	ocp_data &= ~SEN_VAL_MASK;
-	ocp_data |= SEN_VAL_NORMAL | SEL_RXIDLE;
-	ocp_write_word(tp, MCU_TYPE_USB, USB_AFE_CTRL2, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_AFE_CTRL2, &usb_afe_ctrl2);
+	if (ret)
+		return ret;
+	usb_afe_ctrl2 &= ~SEN_VAL_MASK;
+	usb_afe_ctrl2 |= SEN_VAL_NORMAL | SEL_RXIDLE;
+	ocp_write_word(tp, MCU_TYPE_USB, USB_AFE_CTRL2, usb_afe_ctrl2);
 
 	ocp_write_word(tp, MCU_TYPE_USB, USB_CONNECT_TIMER, 0x0001);
 
@@ -7044,21 +7823,27 @@ static void r8153_init(struct r8152 *tp)
 	r8153_u1u2en(tp, true);
 	usb_enable_lpm(tp->udev);
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_CONFIG6);
-	ocp_data |= LANWAKE_CLR_EN;
-	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CONFIG6, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_CONFIG6, &pla_config6);
+	if (ret)
+		return ret;
+	pla_config6 |= LANWAKE_CLR_EN;
+	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CONFIG6, pla_config6);
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_LWAKE_CTRL_REG);
-	ocp_data &= ~LANWAKE_PIN;
-	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_LWAKE_CTRL_REG, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_LWAKE_CTRL_REG, &pla_lwake_ctrl_reg);
+	if (ret)
+		return ret;
+	pla_lwake_ctrl_reg &= ~LANWAKE_PIN;
+	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_LWAKE_CTRL_REG, pla_lwake_ctrl_reg);
 
 	/* rx aggregation */
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_USB_CTRL);
-	ocp_data &= ~(RX_AGG_DISABLE | RX_ZERO_EN);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_USB_CTRL, &usb_usb_ctrl);
+	if (ret)
+		return ret;
+	usb_usb_ctrl &= ~(RX_AGG_DISABLE | RX_ZERO_EN);
 	if (tp->dell_tb_rx_agg_bug)
-		ocp_data |= RX_AGG_DISABLE;
+		usb_usb_ctrl |= RX_AGG_DISABLE;
 
-	ocp_write_word(tp, MCU_TYPE_USB, USB_USB_CTRL, ocp_data);
+	ocp_write_word(tp, MCU_TYPE_USB, USB_USB_CTRL, usb_usb_ctrl);
 
 	rtl_tally_reset(tp);
 
@@ -7074,38 +7859,55 @@ static void r8153_init(struct r8152 *tp)
 		tp->coalesce = COALESCE_SLOW;
 		break;
 	}
+
+	return 0;
 }
 
-static void r8153b_init(struct r8152 *tp)
+static int r8153b_init(struct r8152 *tp)
 {
-	u32 ocp_data;
-	u16 data;
+	u16 pla_boot_ctrl;
+	u16 phy_status;
+	u16 bmcr;
+	u16 pla_extra_status;
+	u16 pla_mac_pwr_ctrl3;
+	u8 ocp_byte;
+	u16 pla_phy_pwr;
+	u16 usb_usb_ctrl;
+	int ret;
 	int i;
 
 	if (test_bit(RTL8152_UNPLUG, &tp->flags))
-		return;
+		return -ENODEV;
 
 	r8153b_u1u2en(tp, false);
 
 	for (i = 0; i < 500; i++) {
-		if (ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL) &
-		    AUTOLOAD_DONE)
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL, &pla_boot_ctrl);
+		if (ret)
+			return ret;
+		if (pla_boot_ctrl & AUTOLOAD_DONE)
 			break;
 
 		msleep(20);
 		if (test_bit(RTL8152_UNPLUG, &tp->flags))
-			break;
+			return -ENODEV;
 	}
 
-	data = r8153_phy_status(tp, 0);
+	ret = r8153_phy_status(tp, 0, &phy_status);
+	if (ret)
+		return ret;
 
-	data = r8152_mdio_read(tp, MII_BMCR);
-	if (data & BMCR_PDOWN) {
-		data &= ~BMCR_PDOWN;
-		r8152_mdio_write(tp, MII_BMCR, data);
+	ret = r8152_mdio_read(tp, MII_BMCR, &bmcr);
+	if (ret)
+		return ret;
+	if (bmcr & BMCR_PDOWN) {
+		bmcr &= ~BMCR_PDOWN;
+		r8152_mdio_write(tp, MII_BMCR, bmcr);
 	}
 
-	data = r8153_phy_status(tp, PHY_STAT_LAN_ON);
+	ret = r8153_phy_status(tp, PHY_STAT_LAN_ON, &phy_status);
+	if (ret)
+		return ret;
 
 	r8153_u2p3en(tp, false);
 
@@ -7117,13 +7919,15 @@ static void r8153b_init(struct r8152 *tp)
 	r8153_queue_wake(tp, false);
 	rtl_runtime_suspend_enable(tp, false);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS, &pla_extra_status);
+	if (ret)
+		return ret;
 	if (rtl8152_get_speed(tp) & LINK_STATUS)
-		ocp_data |= CUR_LINK_OK;
+		pla_extra_status |= CUR_LINK_OK;
 	else
-		ocp_data &= ~CUR_LINK_OK;
-	ocp_data |= POLL_LINK_CHG;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS, ocp_data);
+		pla_extra_status &= ~CUR_LINK_OK;
+	pla_extra_status |= POLL_LINK_CHG;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS, pla_extra_status);
 
 	if (tp->udev->speed >= USB_SPEED_SUPER)
 		r8153b_u1u2en(tp, true);
@@ -7133,70 +7937,98 @@ static void r8153b_init(struct r8152 *tp)
 	/* MAC clock speed down */
 	r8153_mac_clk_speed_down(tp, true);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3);
-	ocp_data &= ~PLA_MCU_SPDWN_EN;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, &pla_mac_pwr_ctrl3);
+	if (ret)
+		return ret;
+	pla_mac_pwr_ctrl3 &= ~PLA_MCU_SPDWN_EN;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, pla_mac_pwr_ctrl3);
 
 	if (tp->version == RTL_VER_09) {
 		/* Disable Test IO for 32QFN */
-		if (ocp_read_byte(tp, MCU_TYPE_PLA, 0xdc00) & BIT(5)) {
-			ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_PHY_PWR);
-			ocp_data |= TEST_IO_OFF;
-			ocp_write_word(tp, MCU_TYPE_PLA, PLA_PHY_PWR, ocp_data);
+		ret = ocp_read_byte(tp, MCU_TYPE_PLA, 0xdc00, &ocp_byte);
+		if (ret)
+			return ret;
+		if (ocp_byte & BIT(5)) {
+			ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_PHY_PWR, &pla_phy_pwr);
+			if (ret)
+				return ret;
+			pla_phy_pwr |= TEST_IO_OFF;
+			ocp_write_word(tp, MCU_TYPE_PLA, PLA_PHY_PWR, pla_phy_pwr);
 		}
 	}
 
 	set_bit(GREEN_ETHERNET, &tp->flags);
 
 	/* rx aggregation */
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_USB_CTRL);
-	ocp_data &= ~(RX_AGG_DISABLE | RX_ZERO_EN);
-	ocp_write_word(tp, MCU_TYPE_USB, USB_USB_CTRL, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_USB_CTRL, &usb_usb_ctrl);
+	if (ret)
+		return ret;
+	usb_usb_ctrl &= ~(RX_AGG_DISABLE | RX_ZERO_EN);
+	ocp_write_word(tp, MCU_TYPE_USB, USB_USB_CTRL, usb_usb_ctrl);
 
 	rtl_tally_reset(tp);
 
 	tp->coalesce = 15000;	/* 15 us */
+
+	return 0;
 }
 
-static void r8153c_init(struct r8152 *tp)
+static int r8153c_init(struct r8152 *tp)
 {
-	u32 ocp_data;
-	u16 data;
+	u16 pla_config5;
+	u16 ocp_word;
+	u16 pla_boot_ctrl;
+	u16 phy_status;
+	u16 bmcr;
+	u16 pla_extra_status;
+	u8 usb_misc_2;
+	u16 usb_usb_ctrl;
+	int ret;
 	int i;
 
 	if (test_bit(RTL8152_UNPLUG, &tp->flags))
-		return;
+		return -ENODEV;
 
 	r8153b_u1u2en(tp, false);
 
 	/* Disable spi_en */
 	ocp_write_byte(tp, MCU_TYPE_PLA, PLA_CRWECR, CRWECR_CONFIG);
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CONFIG5);
-	ocp_data &= ~BIT(3);
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_CONFIG5, ocp_data);
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, 0xcbf0);
-	ocp_data |= BIT(1);
-	ocp_write_word(tp, MCU_TYPE_USB, 0xcbf0, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CONFIG5, &pla_config5);
+	if (ret)
+		return ret;
+	pla_config5 &= ~BIT(3);
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_CONFIG5, pla_config5);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, 0xcbf0, &ocp_word);
+	if (ret)
+		return ret;
+	ocp_word |= BIT(1);
+	ocp_write_word(tp, MCU_TYPE_USB, 0xcbf0, ocp_word);
 
 	for (i = 0; i < 500; i++) {
-		if (ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL) &
-		    AUTOLOAD_DONE)
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL, &pla_boot_ctrl);
+		if (ret)
+			return ret;
+		if (pla_boot_ctrl & AUTOLOAD_DONE)
 			break;
 
 		msleep(20);
 		if (test_bit(RTL8152_UNPLUG, &tp->flags))
-			return;
+			return -ENODEV;
 	}
 
-	data = r8153_phy_status(tp, 0);
+	ret = r8153_phy_status(tp, 0, &phy_status);
+	if (ret)
+		return ret;
 
-	data = r8152_mdio_read(tp, MII_BMCR);
-	if (data & BMCR_PDOWN) {
-		data &= ~BMCR_PDOWN;
-		r8152_mdio_write(tp, MII_BMCR, data);
+	ret = r8152_mdio_read(tp, MII_BMCR, &bmcr);
+	if (bmcr & BMCR_PDOWN) {
+		bmcr &= ~BMCR_PDOWN;
+		r8152_mdio_write(tp, MII_BMCR, bmcr);
 	}
 
-	data = r8153_phy_status(tp, PHY_STAT_LAN_ON);
+	ret = r8153_phy_status(tp, PHY_STAT_LAN_ON, &phy_status);
+	if (ret)
+		return ret;
 
 	r8153_u2p3en(tp, false);
 
@@ -7208,14 +8040,16 @@ static void r8153c_init(struct r8152 *tp)
 	r8153_queue_wake(tp, false);
 	rtl_runtime_suspend_enable(tp, false);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS, &pla_extra_status);
+	if (ret)
+		return ret;
 	if (rtl8152_get_speed(tp) & LINK_STATUS)
-		ocp_data |= CUR_LINK_OK;
+		pla_extra_status |= CUR_LINK_OK;
 	else
-		ocp_data &= ~CUR_LINK_OK;
+		pla_extra_status &= ~CUR_LINK_OK;
 
-	ocp_data |= POLL_LINK_CHG;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS, ocp_data);
+	pla_extra_status |= POLL_LINK_CHG;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS, pla_extra_status);
 
 	r8153b_u1u2en(tp, true);
 
@@ -7224,39 +8058,57 @@ static void r8153c_init(struct r8152 *tp)
 	/* MAC clock speed down */
 	r8153_mac_clk_speed_down(tp, true);
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_MISC_2);
-	ocp_data &= ~BIT(7);
-	ocp_write_byte(tp, MCU_TYPE_USB, USB_MISC_2, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_MISC_2, &usb_misc_2);
+	if (ret)
+		return ret;
+	usb_misc_2 &= ~BIT(7);
+	ocp_write_byte(tp, MCU_TYPE_USB, USB_MISC_2, usb_misc_2);
 
 	set_bit(GREEN_ETHERNET, &tp->flags);
 
 	/* rx aggregation */
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_USB_CTRL);
-	ocp_data &= ~(RX_AGG_DISABLE | RX_ZERO_EN);
-	ocp_write_word(tp, MCU_TYPE_USB, USB_USB_CTRL, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_USB_CTRL, &usb_usb_ctrl);
+	if (ret)
+		return ret;
+	usb_usb_ctrl &= ~(RX_AGG_DISABLE | RX_ZERO_EN);
+	ocp_write_word(tp, MCU_TYPE_USB, USB_USB_CTRL, usb_usb_ctrl);
 
 	rtl_tally_reset(tp);
 
 	tp->coalesce = 15000;	/* 15 us */
+
+	return 0;
 }
 
-static void r8156_hw_phy_cfg(struct r8152 *tp)
+static int r8156_hw_phy_cfg(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u16 usb_misc_0;
+	u16 phy_status;
+	u16 pla_phy_pwr;
+	u16 pla_usgb_cfg;
+	u16 pla_mac_pwr_ctrl4;
+	u16 usb_ups_cfg;
 	u16 data;
+	int ret;
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0);
-	if (ocp_data & PCUT_STATUS) {
-		ocp_data &= ~PCUT_STATUS;
-		ocp_write_word(tp, MCU_TYPE_USB, USB_MISC_0, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0, &usb_misc_0);
+	if (ret)
+		return ret;
+	if (usb_misc_0 & PCUT_STATUS) {
+		usb_misc_0 &= ~PCUT_STATUS;
+		ocp_write_word(tp, MCU_TYPE_USB, USB_MISC_0, usb_misc_0);
 	}
 
-	data = r8153_phy_status(tp, 0);
-	switch (data) {
+	ret = r8153_phy_status(tp, 0, &phy_status);
+	if (ret)
+		return ret;
+	switch (phy_status) {
 	case PHY_STAT_EXT_INIT:
 		rtl8152_apply_firmware(tp, true);
 
-		data = ocp_reg_read(tp, 0xa468);
+		ret = ocp_reg_read(tp, 0xa468, &data);
+		if (ret)
+			return ret;
 		data &= ~(BIT(3) | BIT(1));
 		ocp_reg_write(tp, 0xa468, data);
 		break;
@@ -7273,101 +8125,151 @@ static void r8156_hw_phy_cfg(struct r8152 *tp)
 	/* disable EEE before updating the PHY parameters */
 	rtl_eee_enable(tp, false);
 
-	data = r8153_phy_status(tp, PHY_STAT_LAN_ON);
-	WARN_ON_ONCE(data != PHY_STAT_LAN_ON);
+	ret = r8153_phy_status(tp, PHY_STAT_LAN_ON, &phy_status);
+	if (ret)
+		return ret;
+	WARN_ON_ONCE(phy_status != PHY_STAT_LAN_ON);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_PHY_PWR);
-	ocp_data |= PFM_PWM_SWITCH;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_PHY_PWR, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_PHY_PWR, &pla_phy_pwr);
+	if (ret)
+		return ret;
+	pla_phy_pwr |= PFM_PWM_SWITCH;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_PHY_PWR, pla_phy_pwr);
 
 	switch (tp->version) {
 	case RTL_VER_10:
-		data = ocp_reg_read(tp, 0xad40);
+		ret = ocp_reg_read(tp, 0xad40, &data);
+		if (ret)
+			return ret;
 		data &= ~0x3ff;
 		data |= BIT(7) | BIT(2);
 		ocp_reg_write(tp, 0xad40, data);
 
-		data = ocp_reg_read(tp, 0xad4e);
+		ret = ocp_reg_read(tp, 0xad4e, &data);
+		if (ret)
+			return ret;
 		data |= BIT(4);
 		ocp_reg_write(tp, 0xad4e, data);
-		data = ocp_reg_read(tp, 0xad16);
+		ret = ocp_reg_read(tp, 0xad16, &data);
+		if (ret)
+			return ret;
 		data &= ~0x3ff;
 		data |= 0x6;
 		ocp_reg_write(tp, 0xad16, data);
-		data = ocp_reg_read(tp, 0xad32);
+		ret = ocp_reg_read(tp, 0xad32, &data);
+		if (ret)
+			return ret;
 		data &= ~0x3f;
 		data |= 6;
 		ocp_reg_write(tp, 0xad32, data);
-		data = ocp_reg_read(tp, 0xac08);
+		ret = ocp_reg_read(tp, 0xac08, &data);
+		if (ret)
+			return ret;
 		data &= ~(BIT(12) | BIT(8));
 		ocp_reg_write(tp, 0xac08, data);
-		data = ocp_reg_read(tp, 0xac8a);
+		ret = ocp_reg_read(tp, 0xac8a, &data);
+		if (ret)
+			return ret;
 		data |= BIT(12) | BIT(13) | BIT(14);
 		data &= ~BIT(15);
 		ocp_reg_write(tp, 0xac8a, data);
-		data = ocp_reg_read(tp, 0xad18);
+		ret = ocp_reg_read(tp, 0xad18, &data);
+		if (ret)
+			return ret;
 		data |= BIT(10);
 		ocp_reg_write(tp, 0xad18, data);
-		data = ocp_reg_read(tp, 0xad1a);
+		ret = ocp_reg_read(tp, 0xad1a, &data);
+		if (ret)
+			return ret;
 		data |= 0x3ff;
 		ocp_reg_write(tp, 0xad1a, data);
-		data = ocp_reg_read(tp, 0xad1c);
+		ret = ocp_reg_read(tp, 0xad1c, &data);
+		if (ret)
+			return ret;
 		data |= 0x3ff;
 		ocp_reg_write(tp, 0xad1c, data);
 
-		data = sram_read(tp, 0x80ea);
+		ret = sram_read(tp, 0x80ea, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0xc400;
 		sram_write(tp, 0x80ea, data);
-		data = sram_read(tp, 0x80eb);
+		ret = sram_read(tp, 0x80eb, &data);
+		if (ret)
+			return ret;
 		data &= ~0x0700;
 		data |= 0x0300;
 		sram_write(tp, 0x80eb, data);
-		data = sram_read(tp, 0x80f8);
+		ret = sram_read(tp, 0x80f8, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0x1c00;
 		sram_write(tp, 0x80f8, data);
-		data = sram_read(tp, 0x80f1);
+		ret = sram_read(tp, 0x80f1, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0x3000;
 		sram_write(tp, 0x80f1, data);
 
-		data = sram_read(tp, 0x80fe);
+		ret = sram_read(tp, 0x80fe, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0xa500;
 		sram_write(tp, 0x80fe, data);
-		data = sram_read(tp, 0x8102);
+		ret = sram_read(tp, 0x8102, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0x5000;
 		sram_write(tp, 0x8102, data);
-		data = sram_read(tp, 0x8015);
+		ret = sram_read(tp, 0x8015, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0x3300;
 		sram_write(tp, 0x8015, data);
-		data = sram_read(tp, 0x8100);
+		ret = sram_read(tp, 0x8100, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0x7000;
 		sram_write(tp, 0x8100, data);
-		data = sram_read(tp, 0x8014);
+		ret = sram_read(tp, 0x8014, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0xf000;
 		sram_write(tp, 0x8014, data);
-		data = sram_read(tp, 0x8016);
+		ret = sram_read(tp, 0x8016, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0x6500;
 		sram_write(tp, 0x8016, data);
-		data = sram_read(tp, 0x80dc);
+		ret = sram_read(tp, 0x80dc, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0xed00;
 		sram_write(tp, 0x80dc, data);
-		data = sram_read(tp, 0x80df);
+		ret = sram_read(tp, 0x80df, &data);
+		if (ret)
+			return ret;
 		data |= BIT(8);
 		sram_write(tp, 0x80df, data);
-		data = sram_read(tp, 0x80e1);
+		ret = sram_read(tp, 0x80e1, &data);
+		if (ret)
+			return ret;
 		data &= ~BIT(8);
 		sram_write(tp, 0x80e1, data);
 
-		data = ocp_reg_read(tp, 0xbf06);
+		ret = ocp_reg_read(tp, 0xbf06, &data);
+		if (ret)
+			return ret;
 		data &= ~0x003f;
 		data |= 0x0038;
 		ocp_reg_write(tp, 0xbf06, data);
@@ -7375,57 +8277,83 @@ static void r8156_hw_phy_cfg(struct r8152 *tp)
 		sram_write(tp, 0x819f, 0xddb6);
 
 		ocp_reg_write(tp, 0xbc34, 0x5555);
-		data = ocp_reg_read(tp, 0xbf0a);
+		ret = ocp_reg_read(tp, 0xbf0a, &data);
+		if (ret)
+			return ret;
 		data &= ~0x0e00;
 		data |= 0x0a00;
 		ocp_reg_write(tp, 0xbf0a, data);
 
-		data = ocp_reg_read(tp, 0xbd2c);
+		ret = ocp_reg_read(tp, 0xbd2c, &data);
+		if (ret)
+			return ret;
 		data &= ~BIT(13);
 		ocp_reg_write(tp, 0xbd2c, data);
 		break;
 	case RTL_VER_11:
-		data = ocp_reg_read(tp, 0xad16);
+		ret = ocp_reg_read(tp, 0xad16, &data);
+		if (ret)
+			return ret;
 		data |= 0x3ff;
 		ocp_reg_write(tp, 0xad16, data);
-		data = ocp_reg_read(tp, 0xad32);
+		ret = ocp_reg_read(tp, 0xad32, &data);
+		if (ret)
+			return ret;
 		data &= ~0x3f;
 		data |= 6;
 		ocp_reg_write(tp, 0xad32, data);
-		data = ocp_reg_read(tp, 0xac08);
+		ret = ocp_reg_read(tp, 0xac08, &data);
+		if (ret)
+			return ret;
 		data &= ~(BIT(12) | BIT(8));
 		ocp_reg_write(tp, 0xac08, data);
-		data = ocp_reg_read(tp, 0xacc0);
+		ret = ocp_reg_read(tp, 0xacc0, &data);
+		if (ret)
+			return ret;
 		data &= ~0x3;
 		data |= BIT(1);
 		ocp_reg_write(tp, 0xacc0, data);
-		data = ocp_reg_read(tp, 0xad40);
+		ret = ocp_reg_read(tp, 0xad40, &data);
+		if (ret)
+			return ret;
 		data &= ~0xe7;
 		data |= BIT(6) | BIT(2);
 		ocp_reg_write(tp, 0xad40, data);
-		data = ocp_reg_read(tp, 0xac14);
+		ret = ocp_reg_read(tp, 0xac14, &data);
+		if (ret)
+			return ret;
 		data &= ~BIT(7);
 		ocp_reg_write(tp, 0xac14, data);
-		data = ocp_reg_read(tp, 0xac80);
+		ret = ocp_reg_read(tp, 0xac80, &data);
+		if (ret)
+			return ret;
 		data &= ~(BIT(8) | BIT(9));
 		ocp_reg_write(tp, 0xac80, data);
-		data = ocp_reg_read(tp, 0xac5e);
+		ret = ocp_reg_read(tp, 0xac5e, &data);
+		if (ret)
+			return ret;
 		data &= ~0x7;
 		data |= BIT(1);
 		ocp_reg_write(tp, 0xac5e, data);
 		ocp_reg_write(tp, 0xad4c, 0x00a8);
 		ocp_reg_write(tp, 0xac5c, 0x01ff);
-		data = ocp_reg_read(tp, 0xac8a);
+		ret = ocp_reg_read(tp, 0xac8a, &data);
+		if (ret)
+			return ret;
 		data &= ~0xf0;
 		data |= BIT(4) | BIT(5);
 		ocp_reg_write(tp, 0xac8a, data);
 		ocp_reg_write(tp, 0xb87c, 0x8157);
-		data = ocp_reg_read(tp, 0xb87e);
+		ret = ocp_reg_read(tp, 0xb87e, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0x0500;
 		ocp_reg_write(tp, 0xb87e, data);
 		ocp_reg_write(tp, 0xb87c, 0x8159);
-		data = ocp_reg_read(tp, 0xb87e);
+		ret = ocp_reg_read(tp, 0xb87e, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0x0700;
 		ocp_reg_write(tp, 0xb87e, data);
@@ -7439,22 +8367,29 @@ static void r8156_hw_phy_cfg(struct r8152 *tp)
 		/* EEE parameter */
 		ocp_write_word(tp, MCU_TYPE_PLA, PLA_EEE_TXTWSYS_2P5G, 0x0056);
 
-		ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_USB_CFG);
-		ocp_data |= EN_XG_LIP | EN_G_LIP;
-		ocp_write_word(tp, MCU_TYPE_PLA, PLA_USB_CFG, ocp_data);
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_USB_CFG, &pla_usgb_cfg);
+		if (ret)
+			return ret;
+		pla_usgb_cfg |= EN_XG_LIP | EN_G_LIP;
+		ocp_write_word(tp, MCU_TYPE_PLA, PLA_USB_CFG, pla_usgb_cfg);
 
 		sram_write(tp, 0x8257, 0x020f); /*  XG PLL */
 		sram_write(tp, 0x80ea, 0x7843); /* GIGA Master */
 
-		if (rtl_phy_patch_request(tp, true, true))
-			return;
+		ret = rtl_phy_patch_request(tp, true, true);
+		if (ret)
+		 	return ret;
 
 		/* Advance EEE */
-		ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL4);
-		ocp_data |= EEE_SPDWN_EN;
-		ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL4, ocp_data);
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL4, &pla_mac_pwr_ctrl4);
+		if (ret)
+			return ret;
+		pla_mac_pwr_ctrl4 |= EEE_SPDWN_EN;
+		ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL4, pla_mac_pwr_ctrl4);
 
-		data = ocp_reg_read(tp, OCP_DOWN_SPEED);
+		ret = ocp_reg_read(tp, OCP_DOWN_SPEED, &data);
+		if (ret)
+			return ret;
 		data &= ~(EN_EEE_100 | EN_EEE_1000);
 		data |= EN_10M_CLKDIV;
 		ocp_reg_write(tp, OCP_DOWN_SPEED, data);
@@ -7462,7 +8397,9 @@ static void r8156_hw_phy_cfg(struct r8152 *tp)
 		tp->ups_info.eee_plloff_100 = false;
 		tp->ups_info.eee_plloff_giga = false;
 
-		data = ocp_reg_read(tp, OCP_POWER_CFG);
+		ret = ocp_reg_read(tp, OCP_POWER_CFG, &data);
+		if (ret)
+			return ret;
 		data &= ~EEE_CLKDIV_EN;
 		ocp_reg_write(tp, OCP_POWER_CFG, data);
 		tp->ups_info.eee_ckdiv = false;
@@ -7474,49 +8411,77 @@ static void r8156_hw_phy_cfg(struct r8152 *tp)
 		rtl_phy_patch_request(tp, false, true);
 
 		/* enable ADC Ibias Cal */
-		data = ocp_reg_read(tp, 0xd068);
+		ret = ocp_reg_read(tp, 0xd068, &data);
+		if (ret)
+			return ret;
 		data |= BIT(13);
 		ocp_reg_write(tp, 0xd068, data);
 
 		/* enable Thermal Sensor */
-		data = sram_read(tp, 0x81a2);
+		ret = sram_read(tp, 0x81a2, &data);
+		if (ret)
+			return ret;
 		data &= ~BIT(8);
 		sram_write(tp, 0x81a2, data);
-		data = ocp_reg_read(tp, 0xb54c);
+		ret = ocp_reg_read(tp, 0xb54c, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0xdb00;
 		ocp_reg_write(tp, 0xb54c, data);
 
 		/* Nway 2.5G Lite */
-		data = ocp_reg_read(tp, 0xa454);
+		ret = ocp_reg_read(tp, 0xa454, &data);
+		if (ret)
+			return ret;
 		data &= ~BIT(0);
 		ocp_reg_write(tp, 0xa454, data);
 
 		/* CS DSP solution */
-		data = ocp_reg_read(tp, OCP_10GBT_CTRL);
+		ret = ocp_reg_read(tp, OCP_10GBT_CTRL, &data);
+		if (ret)
+			return ret;
 		data |= RTL_ADV2_5G_F_R;
 		ocp_reg_write(tp, OCP_10GBT_CTRL, data);
-		data = ocp_reg_read(tp, 0xad4e);
+		ret = ocp_reg_read(tp, 0xad4e, &data);
+		if (ret)
+			return ret;
 		data &= ~BIT(4);
 		ocp_reg_write(tp, 0xad4e, data);
-		data = ocp_reg_read(tp, 0xa86a);
+		ret = ocp_reg_read(tp, 0xa86a, &data);
+		if (ret)
+			return ret;
 		data &= ~BIT(0);
 		ocp_reg_write(tp, 0xa86a, data);
 
 		/* MDI SWAP */
-		if ((ocp_read_word(tp, MCU_TYPE_USB, USB_UPS_CFG) & MID_REVERSE) &&
-		    (ocp_reg_read(tp, 0xd068) & BIT(1))) {
+		ret = ocp_read_word(tp, MCU_TYPE_USB, USB_UPS_CFG, &usb_ups_cfg);
+		if (ret)
+			return ret;
+
+		ret = ocp_reg_read(tp, 0xd068, &data);
+		if (ret)
+			return ret;
+
+
+		if ((usb_ups_cfg & MID_REVERSE) && (data & BIT(1))) {
 			u16 swap_a, swap_b;
 
-			data = ocp_reg_read(tp, 0xd068);
+			ret = ocp_reg_read(tp, 0xd068, &data);
+			if (ret)
+				return ret;
 			data &= ~0x1f;
 			data |= 0x1; /* p0 */
 			ocp_reg_write(tp, 0xd068, data);
-			swap_a = ocp_reg_read(tp, 0xd06a);
+			ret = ocp_reg_read(tp, 0xd06a, &swap_a);
+			if (ret)
+				return ret;
 			data &= ~0x18;
 			data |= 0x18; /* p3 */
 			ocp_reg_write(tp, 0xd068, data);
-			swap_b = ocp_reg_read(tp, 0xd06a);
+			ret = ocp_reg_read(tp, 0xd06a, &swap_b);
+			if (ret)
+				return ret;
 			data &= ~0x18; /* p0 */
 			ocp_reg_write(tp, 0xd068, data);
 			ocp_reg_write(tp, 0xd06a,
@@ -7528,11 +8493,15 @@ static void r8156_hw_phy_cfg(struct r8152 *tp)
 			data &= ~0x18;
 			data |= 0x08; /* p1 */
 			ocp_reg_write(tp, 0xd068, data);
-			swap_a = ocp_reg_read(tp, 0xd06a);
+			ret = ocp_reg_read(tp, 0xd06a, &swap_a);
+			if (ret)
+				return ret;
 			data &= ~0x18;
 			data |= 0x10; /* p2 */
 			ocp_reg_write(tp, 0xd068, data);
-			swap_b = ocp_reg_read(tp, 0xd06a);
+			ret = ocp_reg_read(tp, 0xd06a, &swap_b);
+			if (ret)
+				return ret;
 			data &= ~0x18;
 			data |= 0x08; /* p1 */
 			ocp_reg_write(tp, 0xd068, data);
@@ -7543,16 +8512,24 @@ static void r8156_hw_phy_cfg(struct r8152 *tp)
 			ocp_reg_write(tp, 0xd068, data);
 			ocp_reg_write(tp, 0xd06a,
 				      (swap_b & ~0x7ff) | (swap_a & 0x7ff));
-			swap_a = ocp_reg_read(tp, 0xbd5a);
-			swap_b = ocp_reg_read(tp, 0xbd5c);
+			ret = ocp_reg_read(tp, 0xbd5a, &swap_a);
+			if (ret)
+				return ret;
+			ret = ocp_reg_read(tp, 0xbd5c, &swap_b);
+			if (ret)
+				return ret;
 			ocp_reg_write(tp, 0xbd5a, (swap_a & ~0x1f1f) |
 				      ((swap_b & 0x1f) << 8) |
 				      ((swap_b >> 8) & 0x1f));
 			ocp_reg_write(tp, 0xbd5c, (swap_b & ~0x1f1f) |
 				      ((swap_a & 0x1f) << 8) |
 				      ((swap_a >> 8) & 0x1f));
-			swap_a = ocp_reg_read(tp, 0xbc18);
-			swap_b = ocp_reg_read(tp, 0xbc1a);
+			ret = ocp_reg_read(tp, 0xbc18, &swap_a);
+			if (ret)
+				return ret;
+			ret = ocp_reg_read(tp, 0xbc1a, &swap_b);
+			if (ret)
+				return ret;
 			ocp_reg_write(tp, 0xbc18, (swap_a & ~0x1f1f) |
 				      ((swap_b & 0x1f) << 8) |
 				      ((swap_b >> 8) & 0x1f));
@@ -7562,7 +8539,9 @@ static void r8156_hw_phy_cfg(struct r8152 *tp)
 		}
 
 		/* Notify the MAC when the speed is changed to force mode. */
-		data = ocp_reg_read(tp, OCP_INTR_EN);
+		ret = ocp_reg_read(tp, OCP_INTR_EN, &data);
+		if (ret)
+			return ret;
 		data |= INTR_SPEED_FORCE;
 		ocp_reg_write(tp, OCP_INTR_EN, data);
 		break;
@@ -7572,10 +8551,14 @@ static void r8156_hw_phy_cfg(struct r8152 *tp)
 
 	rtl_green_en(tp, test_bit(GREEN_ETHERNET, &tp->flags));
 
-	data = ocp_reg_read(tp, 0xa428);
+	ret = ocp_reg_read(tp, 0xa428, &data);
+	if (ret)
+		return ret;
 	data &= ~BIT(9);
 	ocp_reg_write(tp, 0xa428, data);
-	data = ocp_reg_read(tp, 0xa5ea);
+	ret = ocp_reg_read(tp, 0xa5ea, &data);
+	if (ret)
+		return ret;
 	data &= ~BIT(0);
 	ocp_reg_write(tp, 0xa5ea, data);
 	tp->ups_info.lite_mode = 0;
@@ -7588,28 +8571,42 @@ static void r8156_hw_phy_cfg(struct r8152 *tp)
 	r8153_u2p3en(tp, true);
 
 	set_bit(PHY_RESET, &tp->flags);
+
+	return 0;
 }
 
-static void r8156b_hw_phy_cfg(struct r8152 *tp)
+static int r8156b_hw_phy_cfg(struct r8152 *tp)
 {
-	u32 ocp_data;
+	u16 pla_mac_pwr_ctrl4;
+	u16 pla_phy_pwr;
+	u16 usb_misc_0;
+	u16 phy_status;
+	u8 pla_usb_cfg;
+	u16 bmcr;
 	u16 data;
+	int ret;
 
 	switch (tp->version) {
 	case RTL_VER_12:
 		ocp_reg_write(tp, 0xbf86, 0x9000);
-		data = ocp_reg_read(tp, 0xc402);
+		ret = ocp_reg_read(tp, 0xc402, &data);
+		if (ret)
+			return ret;
 		data |= BIT(10);
 		ocp_reg_write(tp, 0xc402, data);
 		data &= ~BIT(10);
 		ocp_reg_write(tp, 0xc402, data);
 		ocp_reg_write(tp, 0xbd86, 0x1010);
 		ocp_reg_write(tp, 0xbd88, 0x1010);
-		data = ocp_reg_read(tp, 0xbd4e);
+		ret = ocp_reg_read(tp, 0xbd4e, &data);
+		if (ret)
+			return ret;
 		data &= ~(BIT(10) | BIT(11));
 		data |= BIT(11);
 		ocp_reg_write(tp, 0xbd4e, data);
-		data = ocp_reg_read(tp, 0xbf46);
+		ret = ocp_reg_read(tp, 0xbf46, &data);
+		if (ret)
+			return ret;
 		data &= ~0xf00;
 		data |= 0x700;
 		ocp_reg_write(tp, 0xbf46, data);
@@ -7622,22 +8619,30 @@ static void r8156b_hw_phy_cfg(struct r8152 *tp)
 		break;
 	}
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0);
-	if (ocp_data & PCUT_STATUS) {
-		ocp_data &= ~PCUT_STATUS;
-		ocp_write_word(tp, MCU_TYPE_USB, USB_MISC_0, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0, &usb_misc_0);
+	if (ret)
+		return ret;
+	if (usb_misc_0 & PCUT_STATUS) {
+		usb_misc_0 &= ~PCUT_STATUS;
+		ocp_write_word(tp, MCU_TYPE_USB, USB_MISC_0, usb_misc_0);
 	}
 
-	data = r8153_phy_status(tp, 0);
-	switch (data) {
+	ret = r8153_phy_status(tp, 0, &phy_status);
+	if (ret)
+		return ret;
+	switch (phy_status) {
 	case PHY_STAT_EXT_INIT:
 		rtl8152_apply_firmware(tp, true);
 
-		data = ocp_reg_read(tp, 0xa466);
+		ret = ocp_reg_read(tp, 0xa466, &data);
+		if (ret)
+			return ret;
 		data &= ~BIT(0);
 		ocp_reg_write(tp, 0xa466, data);
 
-		data = ocp_reg_read(tp, 0xa468);
+		ret = ocp_reg_read(tp, 0xa468, &data);
+		if (ret)
+			return ret;
 		data &= ~(BIT(3) | BIT(1));
 		ocp_reg_write(tp, 0xa468, data);
 		break;
@@ -7648,10 +8653,12 @@ static void r8156b_hw_phy_cfg(struct r8152 *tp)
 		break;
 	}
 
-	data = r8152_mdio_read(tp, MII_BMCR);
-	if (data & BMCR_PDOWN) {
-		data &= ~BMCR_PDOWN;
-		r8152_mdio_write(tp, MII_BMCR, data);
+	ret = r8152_mdio_read(tp, MII_BMCR, &bmcr);
+	if (ret)
+		return ret;
+	if (bmcr & BMCR_PDOWN) {
+		bmcr &= ~BMCR_PDOWN;
+		r8152_mdio_write(tp, MII_BMCR, bmcr);
 	}
 
 	/* disable ALDPS before updating the PHY parameters */
@@ -7660,28 +8667,38 @@ static void r8156b_hw_phy_cfg(struct r8152 *tp)
 	/* disable EEE before updating the PHY parameters */
 	rtl_eee_enable(tp, false);
 
-	data = r8153_phy_status(tp, PHY_STAT_LAN_ON);
-	WARN_ON_ONCE(data != PHY_STAT_LAN_ON);
+	ret = r8153_phy_status(tp, PHY_STAT_LAN_ON, &phy_status);
+	WARN_ON_ONCE(phy_status != PHY_STAT_LAN_ON);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_PHY_PWR);
-	ocp_data |= PFM_PWM_SWITCH;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_PHY_PWR, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_PHY_PWR, &pla_phy_pwr);
+	if (ret)
+		return ret;
+	pla_phy_pwr |= PFM_PWM_SWITCH;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_PHY_PWR, pla_phy_pwr);
 
 	switch (tp->version) {
 	case RTL_VER_12:
-		data = ocp_reg_read(tp, 0xbc08);
+		ret = ocp_reg_read(tp, 0xbc08, &data);
+		if (ret)
+			return ret;
 		data |= BIT(3) | BIT(2);
 		ocp_reg_write(tp, 0xbc08, data);
 
-		data = sram_read(tp, 0x8fff);
+		ret = sram_read(tp, 0x8fff, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0x0400;
 		sram_write(tp, 0x8fff, data);
 
-		data = ocp_reg_read(tp, 0xacda);
+		ret = ocp_reg_read(tp, 0xacda, &data);
+		if (ret)
+			return ret;
 		data |= 0xff00;
 		ocp_reg_write(tp, 0xacda, data);
-		data = ocp_reg_read(tp, 0xacde);
+		ret = ocp_reg_read(tp, 0xacde, &data);
+		if (ret)
+			return ret;
 		data |= 0xf000;
 		ocp_reg_write(tp, 0xacde, data);
 		ocp_reg_write(tp, 0xac8c, 0x0ffc);
@@ -7752,19 +8769,25 @@ static void r8156b_hw_phy_cfg(struct r8152 *tp)
 		ocp_reg_write(tp, 0xb87c, 0x8fd8);
 		ocp_reg_write(tp, 0xb87e, 0xf600);
 
-		ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_USB_CFG);
-		ocp_data |= EN_XG_LIP | EN_G_LIP;
-		ocp_write_byte(tp, MCU_TYPE_PLA, PLA_USB_CFG, ocp_data);
+		ret = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_USB_CFG, &pla_usb_cfg);
+		if (ret)
+			return ret;
+		pla_usb_cfg |= EN_XG_LIP | EN_G_LIP;
+		ocp_write_byte(tp, MCU_TYPE_PLA, PLA_USB_CFG, pla_usb_cfg);
 		ocp_reg_write(tp, 0xb87c, 0x813d);
 		ocp_reg_write(tp, 0xb87e, 0x390e);
 		ocp_reg_write(tp, 0xb87c, 0x814f);
 		ocp_reg_write(tp, 0xb87e, 0x790e);
 		ocp_reg_write(tp, 0xb87c, 0x80b0);
 		ocp_reg_write(tp, 0xb87e, 0x0f31);
-		data = ocp_reg_read(tp, 0xbf4c);
+		ret = ocp_reg_read(tp, 0xbf4c, &data);
+		if (ret)
+			return ret;
 		data |= BIT(1);
 		ocp_reg_write(tp, 0xbf4c, data);
-		data = ocp_reg_read(tp, 0xbcca);
+		ret = ocp_reg_read(tp, 0xbcca, &data);
+		if (ret)
+			return ret;
 		data |= BIT(9) | BIT(8);
 		ocp_reg_write(tp, 0xbcca, data);
 		ocp_reg_write(tp, 0xb87c, 0x8141);
@@ -7773,7 +8796,9 @@ static void r8156b_hw_phy_cfg(struct r8152 *tp)
 		ocp_reg_write(tp, 0xb87e, 0x720e);
 		ocp_reg_write(tp, 0xb87c, 0x8529);
 		ocp_reg_write(tp, 0xb87e, 0x050e);
-		data = ocp_reg_read(tp, OCP_EEE_CFG);
+		ret = ocp_reg_read(tp, OCP_EEE_CFG, &data);
+		if (ret)
+			return ret;
 		data &= ~CTAP_SHORT_EN;
 		ocp_reg_write(tp, OCP_EEE_CFG, data);
 
@@ -7808,43 +8833,59 @@ static void r8156b_hw_phy_cfg(struct r8152 *tp)
 		ocp_reg_write(tp, 0xb87c, 0x817b);
 		ocp_reg_write(tp, 0xb87e, 0x1d0a);
 
-		data = sram_read(tp, 0x8217);
+		ret = sram_read(tp, 0x8217, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0x5000;
 		sram_write(tp, 0x8217, data);
-		data = sram_read(tp, 0x821a);
+		ret = sram_read(tp, 0x821a, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0x5000;
 		sram_write(tp, 0x821a, data);
 		sram_write(tp, 0x80da, 0x0403);
-		data = sram_read(tp, 0x80dc);
+		ret = sram_read(tp, 0x80dc, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0x1000;
 		sram_write(tp, 0x80dc, data);
 		sram_write(tp, 0x80b3, 0x0384);
 		sram_write(tp, 0x80b7, 0x2007);
-		data = sram_read(tp, 0x80ba);
+		ret = sram_read(tp, 0x80ba, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0x6c00;
 		sram_write(tp, 0x80ba, data);
 		sram_write(tp, 0x80b5, 0xf009);
-		data = sram_read(tp, 0x80bd);
+		ret = sram_read(tp, 0x80bd, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0x9f00;
 		sram_write(tp, 0x80bd, data);
 		sram_write(tp, 0x80c7, 0xf083);
 		sram_write(tp, 0x80dd, 0x03f0);
-		data = sram_read(tp, 0x80df);
+		ret = sram_read(tp, 0x80df, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0x1000;
 		sram_write(tp, 0x80df, data);
 		sram_write(tp, 0x80cb, 0x2007);
-		data = sram_read(tp, 0x80ce);
+		ret = sram_read(tp, 0x80ce, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0x6c00;
 		sram_write(tp, 0x80ce, data);
 		sram_write(tp, 0x80c9, 0x8009);
-		data = sram_read(tp, 0x80d1);
+		ret = sram_read(tp, 0x80d1, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0x8000;
 		sram_write(tp, 0x80d1, data);
@@ -7852,18 +8893,25 @@ static void r8156b_hw_phy_cfg(struct r8152 *tp)
 		sram_write(tp, 0x80a5, 0xf0ad);
 		sram_write(tp, 0x809f, 0x6073);
 		sram_write(tp, 0x80a1, 0x000b);
-		data = sram_read(tp, 0x80a9);
+		ret = sram_read(tp, 0x80a9, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0xc000;
 		sram_write(tp, 0x80a9, data);
 
-		if (rtl_phy_patch_request(tp, true, true))
-			return;
+		ret = rtl_phy_patch_request(tp, true, true);
+		if (ret)
+			return ret;
 
-		data = ocp_reg_read(tp, 0xb896);
+		ret = ocp_reg_read(tp, 0xb896, &data);
+		if (ret)
+			return ret;
 		data &= ~BIT(0);
 		ocp_reg_write(tp, 0xb896, data);
-		data = ocp_reg_read(tp, 0xb892);
+		ret = ocp_reg_read(tp, 0xb892, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		ocp_reg_write(tp, 0xb892, data);
 		ocp_reg_write(tp, 0xb88e, 0xc23e);
@@ -7880,16 +8928,22 @@ static void r8156b_hw_phy_cfg(struct r8152 *tp)
 		ocp_reg_write(tp, 0xb890, 0x1012);
 		ocp_reg_write(tp, 0xb88e, 0xc24a);
 		ocp_reg_write(tp, 0xb890, 0x1416);
-		data = ocp_reg_read(tp, 0xb896);
+		ret = ocp_reg_read(tp, 0xb896, &data);
+		if (ret)
+			return ret;
 		data |= BIT(0);
 		ocp_reg_write(tp, 0xb896, data);
 
 		rtl_phy_patch_request(tp, false, true);
 
-		data = ocp_reg_read(tp, 0xa86a);
+		ret = ocp_reg_read(tp, 0xa86a, &data);
+		if (ret)
+			return ret;
 		data |= BIT(0);
 		ocp_reg_write(tp, 0xa86a, data);
-		data = ocp_reg_read(tp, 0xa6f0);
+		ret = ocp_reg_read(tp, 0xa6f0, &data);
+		if (ret)
+			return ret;
 		data |= BIT(0);
 		ocp_reg_write(tp, 0xa6f0, data);
 
@@ -7898,20 +8952,28 @@ static void r8156b_hw_phy_cfg(struct r8152 *tp)
 		ocp_reg_write(tp, 0xbfa4, 0xe868);
 		ocp_reg_write(tp, 0xbfa6, 0xdc59);
 		ocp_reg_write(tp, 0xb54c, 0x3c18);
-		data = ocp_reg_read(tp, 0xbfa4);
+		ret = ocp_reg_read(tp, 0xbfa4, &data);
+		if (ret)
+			return ret;
 		data &= ~BIT(5);
 		ocp_reg_write(tp, 0xbfa4, data);
-		data = sram_read(tp, 0x817d);
+		ret = sram_read(tp, 0x817d, &data);
+		if (ret)
+			return ret;
 		data |= BIT(12);
 		sram_write(tp, 0x817d, data);
 		break;
 	case RTL_VER_13:
 		/* 2.5G INRX */
-		data = ocp_reg_read(tp, 0xac46);
+		ret = ocp_reg_read(tp, 0xac46, &data);
+		if (ret)
+			return ret;
 		data &= ~0x00f0;
 		data |= 0x0090;
 		ocp_reg_write(tp, 0xac46, data);
-		data = ocp_reg_read(tp, 0xad30);
+		ret = ocp_reg_read(tp, 0xad30, &data);
+		if (ret)
+			return ret;
 		data &= ~0x0003;
 		data |= 0x0001;
 		ocp_reg_write(tp, 0xad30, data);
@@ -7923,17 +8985,23 @@ static void r8156b_hw_phy_cfg(struct r8152 *tp)
 		ocp_reg_write(tp, 0xb87c, 0x8107);
 		ocp_reg_write(tp, 0xb87e, 0x360e);
 		ocp_reg_write(tp, 0xb87c, 0x8551);
-		data = ocp_reg_read(tp, 0xb87e);
+		ret = ocp_reg_read(tp, 0xb87e, &data);
+		if (ret)
+			return ret;
 		data &= ~0xff00;
 		data |= 0x0800;
 		ocp_reg_write(tp, 0xb87e, data);
 
 		/* ADC_PGA parameter */
-		data = ocp_reg_read(tp, 0xbf00);
+		ret = ocp_reg_read(tp, 0xbf00, &data);
+		if (ret)
+			return ret;
 		data &= ~0xe000;
 		data |= 0xa000;
 		ocp_reg_write(tp, 0xbf00, data);
-		data = ocp_reg_read(tp, 0xbf46);
+		ret = ocp_reg_read(tp, 0xbf46, &data);
+		if (ret)
+			return ret;
 		data &= ~0x0f00;
 		data |= 0x0300;
 		ocp_reg_write(tp, 0xbf46, data);
@@ -7951,7 +9019,9 @@ static void r8156b_hw_phy_cfg(struct r8152 *tp)
 		sram_write(tp, 0x807a, 0x2417);
 
 		/* XG PLL */
-		data = ocp_reg_read(tp, 0xbf84);
+		ret = ocp_reg_read(tp, 0xbf84, &data);
+		if (ret)
+			return ret;
 		data &= ~0xe000;
 		data |= 0xa000;
 		ocp_reg_write(tp, 0xbf84, data);
@@ -7961,18 +9031,25 @@ static void r8156b_hw_phy_cfg(struct r8152 *tp)
 	}
 
 	/* Notify the MAC when the speed is changed to force mode. */
-	data = ocp_reg_read(tp, OCP_INTR_EN);
+	ret = ocp_reg_read(tp, OCP_INTR_EN, &data);
+	if (ret)
+		return ret;
 	data |= INTR_SPEED_FORCE;
 	ocp_reg_write(tp, OCP_INTR_EN, data);
 
-	if (rtl_phy_patch_request(tp, true, true))
-		return;
+	ret = rtl_phy_patch_request(tp, true, true);
+	if (ret)
+		return ret;
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL4);
-	ocp_data |= EEE_SPDWN_EN;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL4, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL4, &pla_mac_pwr_ctrl4);
+	if (ret)
+		return ret;
+	pla_mac_pwr_ctrl4 |= EEE_SPDWN_EN;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL4, pla_mac_pwr_ctrl4);
 
-	data = ocp_reg_read(tp, OCP_DOWN_SPEED);
+	ret = ocp_reg_read(tp, OCP_DOWN_SPEED, &data);
+	if (ret)
+		return ret;
 	data &= ~(EN_EEE_100 | EN_EEE_1000);
 	data |= EN_10M_CLKDIV;
 	ocp_reg_write(tp, OCP_DOWN_SPEED, data);
@@ -7980,7 +9057,9 @@ static void r8156b_hw_phy_cfg(struct r8152 *tp)
 	tp->ups_info.eee_plloff_100 = false;
 	tp->ups_info.eee_plloff_giga = false;
 
-	data = ocp_reg_read(tp, OCP_POWER_CFG);
+	ret = ocp_reg_read(tp, OCP_POWER_CFG, &data);
+	if (ret)
+		return ret;
 	data &= ~EEE_CLKDIV_EN;
 	ocp_reg_write(tp, OCP_POWER_CFG, data);
 	tp->ups_info.eee_ckdiv = false;
@@ -7989,10 +9068,14 @@ static void r8156b_hw_phy_cfg(struct r8152 *tp)
 
 	rtl_green_en(tp, test_bit(GREEN_ETHERNET, &tp->flags));
 
-	data = ocp_reg_read(tp, 0xa428);
+	ret = ocp_reg_read(tp, 0xa428, &data);
+	if (ret)
+		return ret;
 	data &= ~BIT(9);
 	ocp_reg_write(tp, 0xa428, data);
-	data = ocp_reg_read(tp, 0xa5ea);
+	ret = ocp_reg_read(tp, 0xa5ea, &data);
+	if (ret)
+		return ret;
 	data &= ~BIT(0);
 	ocp_reg_write(tp, 0xa5ea, data);
 	tp->ups_info.lite_mode = 0;
@@ -8005,54 +9088,79 @@ static void r8156b_hw_phy_cfg(struct r8152 *tp)
 	r8153_u2p3en(tp, true);
 
 	set_bit(PHY_RESET, &tp->flags);
+
+	return 0;
 }
 
-static void r8156_init(struct r8152 *tp)
+static int r8156_init(struct r8152 *tp)
 {
-	u32 ocp_data;
-	u16 data;
+	u16 pla_mac_pwr_ctrl3;
+	u16 pla_extra_status;
+	u16 usb_ecm_option;
+	u8 usb_bmu_config;
+	u16 pla_boot_ctrl;
+	u16 usb_usb_ctrl;
+	u16 phy_status;
+	u16 data_a468;
+	u8 usb_ecm_op;
+	u16 bmcr;
+	int ret;
 	int i;
 
 	if (test_bit(RTL8152_UNPLUG, &tp->flags))
-		return;
+		return -ENODEV;
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_ECM_OP);
-	ocp_data &= ~EN_ALL_SPEED;
-	ocp_write_byte(tp, MCU_TYPE_USB, USB_ECM_OP, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_ECM_OP, &usb_ecm_op);
+	if (ret)
+		return ret;
+	usb_ecm_op &= ~EN_ALL_SPEED;
+	ocp_write_byte(tp, MCU_TYPE_USB, USB_ECM_OP, usb_ecm_op);
 
 	ocp_write_word(tp, MCU_TYPE_USB, USB_SPEED_OPTION, 0);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_ECM_OPTION);
-	ocp_data |= BYPASS_MAC_RESET;
-	ocp_write_word(tp, MCU_TYPE_USB, USB_ECM_OPTION, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_ECM_OPTION, &usb_ecm_option);
+	if (ret)
+		return ret;
+	usb_ecm_option |= BYPASS_MAC_RESET;
+	ocp_write_word(tp, MCU_TYPE_USB, USB_ECM_OPTION, usb_ecm_option);
 
 	r8153b_u1u2en(tp, false);
 
 	for (i = 0; i < 500; i++) {
-		if (ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL) &
-		    AUTOLOAD_DONE)
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL, &pla_boot_ctrl);
+		if (ret)
+			return ret;
+		if (pla_boot_ctrl & AUTOLOAD_DONE)
 			break;
 
 		msleep(20);
 		if (test_bit(RTL8152_UNPLUG, &tp->flags))
-			return;
+			return -ENODEV;
 	}
 
-	data = r8153_phy_status(tp, 0);
-	if (data == PHY_STAT_EXT_INIT) {
-		data = ocp_reg_read(tp, 0xa468);
-		data &= ~(BIT(3) | BIT(1));
-		ocp_reg_write(tp, 0xa468, data);
+	ret = r8153_phy_status(tp, 0, &phy_status);
+	if (ret)
+		return ret;
+	if (phy_status == PHY_STAT_EXT_INIT) {
+		ret = ocp_reg_read(tp, 0xa468, &data_a468);
+		if (ret)
+			return ret;
+		data_a468 &= ~(BIT(3) | BIT(1));
+		ocp_reg_write(tp, 0xa468, data_a468);
 	}
 
-	data = r8152_mdio_read(tp, MII_BMCR);
-	if (data & BMCR_PDOWN) {
-		data &= ~BMCR_PDOWN;
-		r8152_mdio_write(tp, MII_BMCR, data);
+	ret = r8152_mdio_read(tp, MII_BMCR, &bmcr);
+	if (ret)
+		return ret;
+	if (bmcr & BMCR_PDOWN) {
+		bmcr &= ~BMCR_PDOWN;
+		r8152_mdio_write(tp, MII_BMCR, bmcr);
 	}
 
-	data = r8153_phy_status(tp, PHY_STAT_LAN_ON);
-	WARN_ON_ONCE(data != PHY_STAT_LAN_ON);
+	ret = r8153_phy_status(tp, PHY_STAT_LAN_ON, &phy_status);
+	if (ret)
+		return ret;
+	WARN_ON_ONCE(phy_status != PHY_STAT_LAN_ON);
 
 	r8153_u2p3en(tp, false);
 
@@ -8074,57 +9182,88 @@ static void r8156_init(struct r8152 *tp)
 
 	r8156_mac_clk_spd(tp, true);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3);
-	ocp_data &= ~PLA_MCU_SPDWN_EN;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, &pla_mac_pwr_ctrl3);
+	if (ret)
+		return ret;
+	pla_mac_pwr_ctrl3 &= ~PLA_MCU_SPDWN_EN;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, pla_mac_pwr_ctrl3);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS, &pla_extra_status);
+	if (ret)
+		return ret;
 	if (rtl8152_get_speed(tp) & LINK_STATUS)
-		ocp_data |= CUR_LINK_OK;
+		pla_extra_status |= CUR_LINK_OK;
 	else
-		ocp_data &= ~CUR_LINK_OK;
-	ocp_data |= POLL_LINK_CHG;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS, ocp_data);
+		pla_extra_status &= ~CUR_LINK_OK;
+	pla_extra_status |= POLL_LINK_CHG;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS, pla_extra_status);
 
 	set_bit(GREEN_ETHERNET, &tp->flags);
 
 	/* rx aggregation */
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_USB_CTRL);
-	ocp_data &= ~(RX_AGG_DISABLE | RX_ZERO_EN);
-	ocp_write_word(tp, MCU_TYPE_USB, USB_USB_CTRL, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_USB_CTRL, &usb_usb_ctrl);
+	if (ret)
+		return ret;
+	usb_usb_ctrl &= ~(RX_AGG_DISABLE | RX_ZERO_EN);
+	ocp_write_word(tp, MCU_TYPE_USB, USB_USB_CTRL, usb_usb_ctrl);
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_BMU_CONFIG);
-	ocp_data |= ACT_ODMA;
-	ocp_write_byte(tp, MCU_TYPE_USB, USB_BMU_CONFIG, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_BMU_CONFIG, &usb_bmu_config);
+	if (ret)
+		return ret;
+	usb_bmu_config |= ACT_ODMA;
+	ocp_write_byte(tp, MCU_TYPE_USB, USB_BMU_CONFIG, usb_bmu_config);
 
 	r8156_mdio_force_mode(tp);
 	rtl_tally_reset(tp);
 
 	tp->coalesce = 15000;	/* 15 us */
+
+	return 0;
 }
 
-static void r8156b_init(struct r8152 *tp)
+static int r8156b_init(struct r8152 *tp)
 {
-	u32 ocp_data;
-	u16 data;
+	u16 pla_mac_pwr_ctrl3;
+	u16 pla_pol_gpio_ctrl;
+	u16 pla_extra_status;
+	u16 usb_ecm_option;
+	u16 usb_u2p3_ctrl;
+	u16 pla_boot_ctrl;
+	u16 usb_usb_ctrl;
+	u16 usb_fw_ctrl;
+	u16 usb_fw_task;
+	u16 phy_status;
+	u16 data_a468;
+	u16 data_a466;
+	u8 usb_ecm_op;
+	u16 pla_rcr;
+	u16 pla_cpcr;
+	u16 bmcr;
+	int ret;
 	int i;
 
 	if (test_bit(RTL8152_UNPLUG, &tp->flags))
-		return;
+		return -ENODEV;
 
-	ocp_data = ocp_read_byte(tp, MCU_TYPE_USB, USB_ECM_OP);
-	ocp_data &= ~EN_ALL_SPEED;
-	ocp_write_byte(tp, MCU_TYPE_USB, USB_ECM_OP, ocp_data);
+	ret = ocp_read_byte(tp, MCU_TYPE_USB, USB_ECM_OP, &usb_ecm_op);
+	if (ret)
+		return ret;
+	usb_ecm_op &= ~EN_ALL_SPEED;
+	ocp_write_byte(tp, MCU_TYPE_USB, USB_ECM_OP, usb_ecm_op);
 
 	ocp_write_word(tp, MCU_TYPE_USB, USB_SPEED_OPTION, 0);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_ECM_OPTION);
-	ocp_data |= BYPASS_MAC_RESET;
-	ocp_write_word(tp, MCU_TYPE_USB, USB_ECM_OPTION, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_ECM_OPTION, &usb_ecm_option);
+	if (ret)
+		return ret;
+	usb_ecm_option |= BYPASS_MAC_RESET;
+	ocp_write_word(tp, MCU_TYPE_USB, USB_ECM_OPTION, usb_ecm_option);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_U2P3_CTRL);
-	ocp_data |= RX_DETECT8;
-	ocp_write_word(tp, MCU_TYPE_USB, USB_U2P3_CTRL, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_U2P3_CTRL, &usb_u2p3_ctrl);
+	if (ret)
+		return ret;
+	usb_u2p3_ctrl |= RX_DETECT8;
+	ocp_write_word(tp, MCU_TYPE_USB, USB_U2P3_CTRL, usb_u2p3_ctrl);
 
 	r8153b_u1u2en(tp, false);
 
@@ -8138,33 +9277,45 @@ static void r8156b_init(struct r8152 *tp)
 	}
 
 	for (i = 0; i < 500; i++) {
-		if (ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL) &
-		    AUTOLOAD_DONE)
+		ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL, &pla_boot_ctrl);
+		if (ret)
+			return ret;
+		if (pla_boot_ctrl & AUTOLOAD_DONE)
 			break;
 
 		msleep(20);
 		if (test_bit(RTL8152_UNPLUG, &tp->flags))
-			return;
+			return -ENODEV;
 	}
 
-	data = r8153_phy_status(tp, 0);
-	if (data == PHY_STAT_EXT_INIT) {
-		data = ocp_reg_read(tp, 0xa468);
-		data &= ~(BIT(3) | BIT(1));
-		ocp_reg_write(tp, 0xa468, data);
+	ret = r8153_phy_status(tp, 0, &phy_status);
+	if (ret)
+		return ret;
+	if (phy_status == PHY_STAT_EXT_INIT) {
+		ret = ocp_reg_read(tp, 0xa468, &data_a468);
+		if (ret)
+			return ret;
+		data_a468 &= ~(BIT(3) | BIT(1));
+		ocp_reg_write(tp, 0xa468, data_a468);
 
-		data = ocp_reg_read(tp, 0xa466);
-		data &= ~BIT(0);
-		ocp_reg_write(tp, 0xa466, data);
+		ret = ocp_reg_read(tp, 0xa466, &data_a466);
+		if (ret)
+			return ret;
+		data_a466 &= ~BIT(0);
+		ocp_reg_write(tp, 0xa466, data_a466);
 	}
 
-	data = r8152_mdio_read(tp, MII_BMCR);
-	if (data & BMCR_PDOWN) {
-		data &= ~BMCR_PDOWN;
-		r8152_mdio_write(tp, MII_BMCR, data);
+	ret = r8152_mdio_read(tp, MII_BMCR, &bmcr);
+	if (ret)
+		return ret;
+	if (bmcr & BMCR_PDOWN) {
+		bmcr &= ~BMCR_PDOWN;
+		r8152_mdio_write(tp, MII_BMCR, bmcr);
 	}
 
-	data = r8153_phy_status(tp, PHY_STAT_LAN_ON);
+	ret = r8153_phy_status(tp, PHY_STAT_LAN_ON, &phy_status);
+	if (ret)
+		return ret;
 
 	r8153_u2p3en(tp, false);
 
@@ -8184,53 +9335,72 @@ static void r8156b_init(struct r8152 *tp)
 
 	usb_enable_lpm(tp->udev);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_RCR);
-	ocp_data &= ~SLOT_EN;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_RCR, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_RCR, &pla_rcr);
+	if (ret)
+		return ret;
+	pla_rcr &= ~SLOT_EN;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_RCR, pla_rcr);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CPCR);
-	ocp_data |= FLOW_CTRL_EN;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_CPCR, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_CPCR, &pla_cpcr);
+	if (ret)
+		return ret;
+	pla_cpcr |= FLOW_CTRL_EN;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_CPCR, pla_cpcr);
 
 	/* enable fc timer and set timer to 600 ms. */
 	ocp_write_word(tp, MCU_TYPE_USB, USB_FC_TIMER,
 		       CTRL_TIMER_EN | (600 / 8));
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_CTRL);
-	if (!(ocp_read_word(tp, MCU_TYPE_PLA, PLA_POL_GPIO_CTRL) & DACK_DET_EN))
-		ocp_data |= FLOW_CTRL_PATCH_2;
-	ocp_data &= ~AUTO_SPEEDUP;
-	ocp_write_word(tp, MCU_TYPE_USB, USB_FW_CTRL, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_CTRL, &usb_fw_ctrl);
+	if (ret)
+		return ret;
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_POL_GPIO_CTRL, &pla_pol_gpio_ctrl);
+	if (ret)
+		return ret;
+	if (!(pla_pol_gpio_ctrl & DACK_DET_EN))
+		usb_fw_ctrl |= FLOW_CTRL_PATCH_2;
+	usb_fw_ctrl &= ~AUTO_SPEEDUP;
+	ocp_write_word(tp, MCU_TYPE_USB, USB_FW_CTRL, usb_fw_ctrl);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_TASK);
-	ocp_data |= FC_PATCH_TASK;
-	ocp_write_word(tp, MCU_TYPE_USB, USB_FW_TASK, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_FW_TASK, &usb_fw_task);
+	if (ret)
+		return ret;
+	usb_fw_task |= FC_PATCH_TASK;
+	ocp_write_word(tp, MCU_TYPE_USB, USB_FW_TASK, usb_fw_task);
 
 	r8156_mac_clk_spd(tp, true);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3);
-	ocp_data &= ~PLA_MCU_SPDWN_EN;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, &pla_mac_pwr_ctrl3);
+	if (ret)
+		return ret;
+	pla_mac_pwr_ctrl3 &= ~PLA_MCU_SPDWN_EN;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, pla_mac_pwr_ctrl3);
 
-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS);
+	ret = ocp_read_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS, &pla_extra_status);
+	if (ret)
+		return ret;
 	if (rtl8152_get_speed(tp) & LINK_STATUS)
-		ocp_data |= CUR_LINK_OK;
+		pla_extra_status |= CUR_LINK_OK;
 	else
-		ocp_data &= ~CUR_LINK_OK;
-	ocp_data |= POLL_LINK_CHG;
-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS, ocp_data);
+		pla_extra_status &= ~CUR_LINK_OK;
+	pla_extra_status |= POLL_LINK_CHG;
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS, pla_extra_status);
 
 	set_bit(GREEN_ETHERNET, &tp->flags);
 
 	/* rx aggregation */
-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_USB_CTRL);
-	ocp_data &= ~(RX_AGG_DISABLE | RX_ZERO_EN);
-	ocp_write_word(tp, MCU_TYPE_USB, USB_USB_CTRL, ocp_data);
+	ret = ocp_read_word(tp, MCU_TYPE_USB, USB_USB_CTRL, &usb_usb_ctrl);
+	if (ret)
+		return ret;
+	usb_usb_ctrl &= ~(RX_AGG_DISABLE | RX_ZERO_EN);
+	ocp_write_word(tp, MCU_TYPE_USB, USB_USB_CTRL, usb_usb_ctrl);
 
 	r8156_mdio_force_mode(tp);
 	rtl_tally_reset(tp);
 
 	tp->coalesce = 15000;	/* 15 us */
+
+	return 0;
 }
 
 static bool rtl_check_vendor_ok(struct usb_interface *intf)
@@ -8461,15 +9631,18 @@ static int rtl8152_runtime_suspend(struct r8152 *tp)
 		u32 rcr = 0;
 
 		if (netif_carrier_ok(netdev)) {
-			u32 ocp_data;
+			u8 pla_oob_ctrl;
 
-			rcr = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_RCR);
-			ocp_data = rcr & ~RCR_ACPT_ALL;
-			ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RCR, ocp_data);
+			ret = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_RCR, &rcr);
+			if (ret)
+				return -EBUSY;
+			ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RCR, rcr & ~RCR_ACPT_ALL);
 			rxdy_gated_en(tp, true);
-			ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA,
-						 PLA_OOB_CTRL);
-			if (!(ocp_data & RXFIFO_EMPTY)) {
+			ret = ocp_read_byte(tp, MCU_TYPE_PLA,
+					    PLA_OOB_CTRL, &pla_oob_ctrl);
+			if (ret)
+				return ret;
+			if (!(pla_oob_ctrl & RXFIFO_EMPTY)) {
 				rxdy_gated_en(tp, false);
 				ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RCR, rcr);
 				clear_bit(SELECTIVE_SUSPEND, &tp->flags);
@@ -8577,6 +9750,7 @@ static int rtl8152_reset_resume(struct usb_interface *intf)
 static void rtl8152_get_wol(struct net_device *dev, struct ethtool_wolinfo *wol)
 {
 	struct r8152 *tp = netdev_priv(dev);
+	int ret;
 
 	if (usb_autopm_get_interface(tp->intf) < 0)
 		return;
@@ -8586,8 +9760,13 @@ static void rtl8152_get_wol(struct net_device *dev, struct ethtool_wolinfo *wol)
 		wol->wolopts = 0;
 	} else {
 		mutex_lock(&tp->control);
-		wol->supported = WAKE_ANY;
-		wol->wolopts = __rtl_get_wol(tp);
+		ret = __rtl_get_wol(tp, &wol->wolopts);
+		if (ret) {
+			wol->supported = 0;
+			wol->wolopts = 0;
+		} else {
+			wol->supported = WAKE_ANY;
+		}
 		mutex_unlock(&tp->control);
 	}
 
@@ -8654,6 +9833,8 @@ int rtl8152_get_link_ksettings(struct net_device *netdev,
 			       struct ethtool_link_ksettings *cmd)
 {
 	struct r8152 *tp = netdev_priv(netdev);
+	u16 ocp_10gbt_ctrl;
+	u16 ocp_10gbt_stat;
 	int ret;
 
 	if (!tp->mii.mdio_read)
@@ -8671,13 +9852,19 @@ int rtl8152_get_link_ksettings(struct net_device *netdev,
 			 cmd->link_modes.supported, tp->support_2500full);
 
 	if (tp->support_2500full) {
+		ret = ocp_reg_read(tp, OCP_10GBT_CTRL, &ocp_10gbt_ctrl);
+		if (ret)
+			return ret;
 		linkmode_mod_bit(ETHTOOL_LINK_MODE_2500baseT_Full_BIT,
 				 cmd->link_modes.advertising,
-				 ocp_reg_read(tp, OCP_10GBT_CTRL) & MDIO_AN_10GBT_CTRL_ADV2_5G);
+				 ocp_10gbt_ctrl & MDIO_AN_10GBT_CTRL_ADV2_5G);
 
+		ret = ocp_reg_read(tp, OCP_10GBT_STAT, &ocp_10gbt_stat);
+		if (ret)
+			return ret;
 		linkmode_mod_bit(ETHTOOL_LINK_MODE_2500baseT_Full_BIT,
 				 cmd->link_modes.lp_advertising,
-				 ocp_reg_read(tp, OCP_10GBT_STAT) & MDIO_AN_10GBT_STAT_LP2_5G);
+				 ocp_10gbt_stat & MDIO_AN_10GBT_STAT_LP2_5G);
 
 		if (is_speed_2500(rtl8152_get_speed(tp)))
 			cmd->base.speed = SPEED_2500;
@@ -8816,14 +10003,21 @@ static int r8152_get_eee(struct r8152 *tp, struct ethtool_eee *eee)
 {
 	u32 lp, adv, supported = 0;
 	u16 val;
+	int ret;
 
-	val = r8152_mmd_read(tp, MDIO_MMD_PCS, MDIO_PCS_EEE_ABLE);
+	ret = r8152_mmd_read(tp, MDIO_MMD_PCS, MDIO_PCS_EEE_ABLE, &val);
+	if (ret)
+		return ret;
 	supported = mmd_eee_cap_to_ethtool_sup_t(val);
 
-	val = r8152_mmd_read(tp, MDIO_MMD_AN, MDIO_AN_EEE_ADV);
+	ret = r8152_mmd_read(tp, MDIO_MMD_AN, MDIO_AN_EEE_ADV, &val);
+	if (ret)
+		return ret;
 	adv = mmd_eee_adv_to_ethtool_adv_t(val);
 
-	val = r8152_mmd_read(tp, MDIO_MMD_AN, MDIO_AN_EEE_LPABLE);
+	ret = r8152_mmd_read(tp, MDIO_MMD_AN, MDIO_AN_EEE_LPABLE, &val);
+	if (ret)
+		return ret;
 	lp = mmd_eee_adv_to_ethtool_adv_t(val);
 
 	eee->eee_enabled = tp->eee_en;
@@ -8851,14 +10045,21 @@ static int r8153_get_eee(struct r8152 *tp, struct ethtool_eee *eee)
 {
 	u32 lp, adv, supported = 0;
 	u16 val;
+	int ret;
 
-	val = ocp_reg_read(tp, OCP_EEE_ABLE);
+	ret = ocp_reg_read(tp, OCP_EEE_ABLE, &val);
+	if (ret)
+		return ret;
 	supported = mmd_eee_cap_to_ethtool_sup_t(val);
 
-	val = ocp_reg_read(tp, OCP_EEE_ADV);
+	ret = ocp_reg_read(tp, OCP_EEE_ADV, &val);
+	if (ret)
+		return ret;
 	adv = mmd_eee_adv_to_ethtool_adv_t(val);
 
-	val = ocp_reg_read(tp, OCP_EEE_LPABLE);
+	ret = ocp_reg_read(tp, OCP_EEE_LPABLE, &val);
+	if (ret)
+		return ret;
 	lp = mmd_eee_adv_to_ethtool_adv_t(val);
 
 	eee->eee_enabled = tp->eee_en;
@@ -9104,6 +10305,7 @@ static void rtl8152_get_pauseparam(struct net_device *netdev, struct ethtool_pau
 {
 	struct r8152 *tp = netdev_priv(netdev);
 	u16 bmcr, lcladv, rmtadv;
+	int ret;
 	u8 cap;
 
 	if (usb_autopm_get_interface(tp->intf) < 0)
@@ -9111,15 +10313,17 @@ static void rtl8152_get_pauseparam(struct net_device *netdev, struct ethtool_pau
 
 	mutex_lock(&tp->control);
 
-	bmcr = r8152_mdio_read(tp, MII_BMCR);
-	lcladv = r8152_mdio_read(tp, MII_ADVERTISE);
-	rmtadv = r8152_mdio_read(tp, MII_LPA);
+	ret = r8152_mdio_read(tp, MII_BMCR, &bmcr);
+	if (!ret)
+		ret = r8152_mdio_read(tp, MII_ADVERTISE, &lcladv);
+	if (!ret)
+		ret = r8152_mdio_read(tp, MII_LPA, &rmtadv);
 
 	mutex_unlock(&tp->control);
 
 	usb_autopm_put_interface(tp->intf);
 
-	if (!(bmcr & BMCR_ANENABLE)) {
+	if (ret || !(bmcr & BMCR_ANENABLE)) {
 		pause->autoneg = 0;
 		pause->rx_pause = 0;
 		pause->tx_pause = 0;
@@ -9142,6 +10346,7 @@ static int rtl8152_set_pauseparam(struct net_device *netdev, struct ethtool_paus
 	struct r8152 *tp = netdev_priv(netdev);
 	u16 old, new1;
 	u8 cap = 0;
+	u16 bmcr;
 	int ret;
 
 	ret = usb_autopm_get_interface(tp->intf);
@@ -9150,7 +10355,10 @@ static int rtl8152_set_pauseparam(struct net_device *netdev, struct ethtool_paus
 
 	mutex_lock(&tp->control);
 
-	if (pause->autoneg && !(r8152_mdio_read(tp, MII_BMCR) & BMCR_ANENABLE)) {
+	ret = r8152_mdio_read(tp, MII_BMCR, &bmcr);
+	if (ret)
+		goto out;
+	if (pause->autoneg && !(bmcr & BMCR_ANENABLE)) {
 		ret = -EINVAL;
 		goto out;
 	}
@@ -9161,7 +10369,9 @@ static int rtl8152_set_pauseparam(struct net_device *netdev, struct ethtool_paus
 	if (pause->tx_pause)
 		cap |= FLOW_CTRL_TX;
 
-	old = r8152_mdio_read(tp, MII_ADVERTISE);
+	ret = r8152_mdio_read(tp, MII_ADVERTISE, &old);
+	if (ret)
+		goto out;
 	new1 = (old & ~(ADVERTISE_PAUSE_CAP | ADVERTISE_PAUSE_ASYM)) | mii_advertise_flowctrl(cap);
 	if (old != new1)
 		r8152_mdio_write(tp, MII_ADVERTISE, new1);
@@ -9219,7 +10429,7 @@ static int rtl8152_ioctl(struct net_device *netdev, struct ifreq *rq, int cmd)
 
 	case SIOCGMIIREG:
 		mutex_lock(&tp->control);
-		data->val_out = r8152_mdio_read(tp, data->reg_num);
+		res = r8152_mdio_read(tp, data->reg_num, &data->val_out);
 		mutex_unlock(&tp->control);
 		break;
 
@@ -9766,9 +10976,11 @@ static int rtl8152_probe(struct usb_interface *intf,
 	intf->needs_remote_wakeup = 1;
 
 	if (!rtl_can_wakeup(tp))
-		__rtl_set_wol(tp, 0);
+		ret = __rtl_set_wol(tp, 0);
 	else
-		tp->saved_wolopts = __rtl_get_wol(tp);
+		ret = __rtl_get_wol(tp, &tp->saved_wolopts);
+	if (ret)
+		goto out;
 
 	tp->rtl_ops.init(tp);
 #if IS_BUILTIN(CONFIG_USB_RTL8152)
