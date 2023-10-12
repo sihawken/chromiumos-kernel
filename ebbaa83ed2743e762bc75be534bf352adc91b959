@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8130a45b_bb9a7124",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-10-12T05:21:39Z",
+      "side": 1,
+      "message": "Done. I have refactored the function names a bit to make it more clear on which function should be called in which stage.",
+      "parentUuid": "5efce840_419263c8",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 52
+      },
+      "revId": "ebbaa83ed2743e762bc75be534bf352adc91b959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0f3acfe_107d5ab7",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-10-11T15:45:09Z",
       "side": 1,
       "message": "Is this called anywhere?\n\nCan it be removed?",
+      "revId": "ebbaa83ed2743e762bc75be534bf352adc91b959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ca7285_c86b238f",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-10-12T05:21:39Z",
+      "side": 1,
+      "message": "Yes. It is called from many cros_ec_*.c drivers.",
+      "parentUuid": "d0f3acfe_107d5ab7",
       "revId": "ebbaa83ed2743e762bc75be534bf352adc91b959",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caff95a0_138ebed1",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-10-12T05:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1be785ff_1af6d751",
+      "range": {
+        "startLine": 412,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 3
+      },
+      "revId": "ebbaa83ed2743e762bc75be534bf352adc91b959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d39aaee6_82ddf465",
@@ -77,6 +143,24 @@
       "writtenOn": "2023-10-11T15:45:09Z",
       "side": 1,
       "message": "whitespace: Need a newline between these functions.",
+      "revId": "ebbaa83ed2743e762bc75be534bf352adc91b959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "911cc6c6_778eb5a3",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-10-12T05:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d39aaee6_82ddf465",
       "revId": "ebbaa83ed2743e762bc75be534bf352adc91b959",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
