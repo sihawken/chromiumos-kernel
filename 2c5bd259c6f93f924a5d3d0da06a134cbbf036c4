@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d674b5aa_06986bb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2023-10-13T18:58:32Z",
+      "side": 1,
+      "message": "You should add the following line in commit message to depend on another CL:\nCq-Depend: 4937818",
+      "revId": "2c5bd259c6f93f924a5d3d0da06a134cbbf036c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
