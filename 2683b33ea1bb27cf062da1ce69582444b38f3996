@@ -52,6 +52,24 @@
       "parentUuid": "10cd7dab_2bc02e48",
       "revId": "2683b33ea1bb27cf062da1ce69582444b38f3996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2df4d6f1_b40a3e7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487622
+      },
+      "writtenOn": "2023-10-16T21:42:02Z",
+      "side": 1,
+      "message": "Please use the fromupstream.py script instead of cherry-picking directly. This will automatically add the right tags, etc. For FROMGIT you can use the `git://remote/branch/HASH` format. See `fromupstream.py --help` for more details.",
+      "parentUuid": "e9e9c1a8_54ace034",
+      "revId": "2683b33ea1bb27cf062da1ce69582444b38f3996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
