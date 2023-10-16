@@ -34,6 +34,24 @@
       "parentUuid": "617bc467_c5475e1e",
       "revId": "2683b33ea1bb27cf062da1ce69582444b38f3996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9e9c1a8_54ace034",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524952
+      },
+      "writtenOn": "2023-10-16T08:55:27Z",
+      "side": 1,
+      "message": "Hi Ken, refer to the bot\u0027s suggestion, could you follow the step in https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#upstream_backport_fromlist_and-you to pick the cl? I think you should use \nrepo sync .\nrepo start my_upstream_commit .\ngit cherry-pick -x -s \u003cupstream_commit_hash\u003e\n\nAnd you could refer to crrev/c/4857669",
+      "parentUuid": "10cd7dab_2bc02e48",
+      "revId": "2683b33ea1bb27cf062da1ce69582444b38f3996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
