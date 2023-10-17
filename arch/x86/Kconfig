@@ -811,6 +811,7 @@ config KVM_GUEST
 config PARAVIRT_SCHED
 	bool "Enable paravirt scheduling capability for guests"
 	depends on KVM_GUEST
+	select TRACE_PREEMPT_TOGGLE
 	help
 	  Paravirtualized scheduling facilitates the exchange of scheduling
 	  related information between the host and guest through shared memory,
