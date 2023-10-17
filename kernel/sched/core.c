@@ -102,13 +102,13 @@ EXPORT_SYMBOL(pv_sched_vcpu_boosted);
 
 void pv_sched_boost_vcpu_lazy(void)
 {
-	this_cpu_write(pv_sched.boost_request, VCPU_REQ_BOOST);
+	this_cpu_write(pv_sched.schedinfo.boost_req, VCPU_REQ_BOOST);
 }
 EXPORT_SYMBOL(pv_sched_boost_vcpu_lazy);
 
 void pv_sched_unboost_vcpu_lazy(void)
 {
-	this_cpu_write(pv_sched.boost_request, VCPU_REQ_UNBOOST);
+	this_cpu_write(pv_sched.schedinfo.boost_req, VCPU_REQ_UNBOOST);
 }
 EXPORT_SYMBOL(pv_sched_unboost_vcpu_lazy);
 
@@ -135,6 +135,19 @@ void pv_sched_unboost_vcpu(void)
 		WARN_ON(kvm_hypercall1(KVM_HC_PV_SCHED, KVM_PV_SCHED_VCPU_UNBOOST));
 }
 EXPORT_SYMBOL(pv_sched_unboost_vcpu);
+
+/*
+ * Lazy boosting when preemption is disabled and unboosting when preemption
+ * is enabled.
+ * XXX: Lazy unboosting may allow cfs tasks to run on RT vcpu till next VMEXIT.
+ */
+static inline void pv_sched_update_preempt_status(bool preempt_disabled)
+{
+	if (pv_sched_enabled())
+		this_cpu_write(pv_sched.schedinfo.preempt_disabled, preempt_disabled);
+}
+#else
+static inline void pv_sched_update_preempt_status(bool preempt_disabled) {}
 #endif
 
 #ifdef CONFIG_SCHED_CORE
@@ -4507,6 +4520,8 @@ static inline void preempt_latency_start(int val)
 #ifdef CONFIG_DEBUG_PREEMPT
 		current->preempt_disable_ip = ip;
 #endif
+		pv_sched_update_preempt_status(true);
+
 		trace_preempt_off(CALLER_ADDR0, ip);
 	}
 }
@@ -4539,8 +4554,10 @@ NOKPROBE_SYMBOL(preempt_count_add);
  */
 static inline void preempt_latency_stop(int val)
 {
-	if (preempt_count() == val)
+	if (preempt_count() == val) {
+		pv_sched_update_preempt_status(false);
 		trace_preempt_on(CALLER_ADDR0, get_lock_parent_ip());
+	}
 }
 
 void preempt_count_sub(int val)
