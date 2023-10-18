@@ -84,7 +84,7 @@
  * use page flips.
  */
 
-static bool psr_global_enabled(struct intel_dp *intel_dp)
+bool psr_global_enabled(struct intel_dp *intel_dp)
 {
 	struct intel_connector *connector = intel_dp->attached_connector;
 	struct drm_i915_private *i915 = dp_to_i915(intel_dp);
