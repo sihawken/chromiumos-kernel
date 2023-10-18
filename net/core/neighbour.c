@@ -223,11 +223,14 @@ bool neigh_remove_one(struct neighbour *ndel, struct neigh_table *tbl)
 
 static int neigh_forced_gc(struct neigh_table *tbl)
 {
-	int max_clean = atomic_read(&tbl->gc_entries) -
-			READ_ONCE(tbl->gc_thresh2);
+	int max_clean = atomic_read(&tbl->gc_entries) - tbl->gc_thresh2;
 	unsigned long tref = jiffies - 5 * HZ;
 	struct neighbour *n, *tmp;
 	int shrunk = 0;
+	unsigned long timeout = jiffies + HZ/1000;        /* timeout in 1ms */
+	bool finish = true;
+
+
 
 	NEIGH_CACHE_STAT_INC(tbl, forced_gc_runs);
 
@@ -250,11 +253,15 @@ static int neigh_forced_gc(struct neigh_table *tbl)
 				shrunk++;
 			if (shrunk >= max_clean)
 				break;
+			if (time_after(jiffies, timeout)) {
+				finish = false;
+				break;
+			}
 		}
 	}
-
-	WRITE_ONCE(tbl->last_flush, jiffies);
-
+	if (finish) {
+		tbl->last_flush = jiffies;
+	}
 	write_unlock_bh(&tbl->lock);
 
 	return shrunk;
@@ -315,11 +322,12 @@ static void pneigh_queue_purge(struct sk_buff_head *list, struct net *net)
 	}
 }
 
-static void neigh_flush_dev(struct neigh_table *tbl, struct net_device *dev,
+static bool neigh_flush_dev(struct neigh_table *tbl, struct net_device *dev,
 			    bool skip_perm)
 {
 	int i;
 	struct neigh_hash_table *nht;
+	unsigned long start_jiffies = jiffies;
 
 	nht = rcu_dereference_protected(tbl->nht,
 					lockdep_is_held(&tbl->lock));
@@ -365,23 +373,47 @@ static void neigh_flush_dev(struct neigh_table *tbl, struct net_device *dev,
 			}
 			write_unlock(&n->lock);
 			neigh_cleanup_and_release(n);
+
+			/* Like in neigh_periodic_work() we bail if we took
+			 * too long so our caller can enable preemption and
+			 * try again.
+			 */
+			if (jiffies != start_jiffies)
+				return false;
 		}
 	}
+
+	return true;
 }
 
 void neigh_changeaddr(struct neigh_table *tbl, struct net_device *dev)
 {
-	write_lock_bh(&tbl->lock);
-	neigh_flush_dev(tbl, dev, false);
-	write_unlock_bh(&tbl->lock);
+	bool success;
+
+	do {
+		write_lock_bh(&tbl->lock);
+		success = neigh_flush_dev(tbl, dev, false);
+		write_unlock_bh(&tbl->lock);
+		if (!success)
+			cond_resched();
+	} while (!success);
 }
 EXPORT_SYMBOL(neigh_changeaddr);
 
 static int __neigh_ifdown(struct neigh_table *tbl, struct net_device *dev,
 			  bool skip_perm)
 {
-	write_lock_bh(&tbl->lock);
-	neigh_flush_dev(tbl, dev, skip_perm);
+	bool success;
+
+	do {
+		write_lock_bh(&tbl->lock);
+		success = neigh_flush_dev(tbl, dev, skip_perm);
+		if (!success) {
+			write_unlock_bh(&tbl->lock);
+			cond_resched();
+		}
+	} while (!success);
+
 	pneigh_ifdown_and_unlock(tbl, dev);
 	pneigh_queue_purge(&tbl->proxy_queue, dev ? dev_net(dev) : NULL);
 	if (skb_queue_empty_lockless(&tbl->proxy_queue))
@@ -409,17 +441,17 @@ static struct neighbour *neigh_alloc(struct neigh_table *tbl,
 {
 	struct neighbour *n = NULL;
 	unsigned long now = jiffies;
-	int entries, gc_thresh3;
+	int entries;
 
 	if (exempt_from_gc)
 		goto do_alloc;
 
 	entries = atomic_inc_return(&tbl->gc_entries) - 1;
-	gc_thresh3 = READ_ONCE(tbl->gc_thresh3);
-	if (entries >= gc_thresh3 ||
-	    (entries >= READ_ONCE(tbl->gc_thresh2) &&
-	     time_after(now, READ_ONCE(tbl->last_flush) + 5 * HZ))) {
-		if (!neigh_forced_gc(tbl) && entries >= gc_thresh3) {
+	if (entries >= tbl->gc_thresh3 ||
+	    (entries >= tbl->gc_thresh2 &&
+	     time_after(now, tbl->last_flush + 5 * HZ))) {
+		if (!neigh_forced_gc(tbl) &&
+		    entries >= tbl->gc_thresh3) {
 			net_info_ratelimited("%s: neighbor table overflow!\n",
 					     tbl->id);
 			NEIGH_CACHE_STAT_INC(tbl, table_fulls);
@@ -898,17 +930,18 @@ static void neigh_periodic_work(struct work_struct *work)
 
 	if (time_after(jiffies, tbl->last_rand + 300 * HZ)) {
 		struct neigh_parms *p;
-
-		WRITE_ONCE(tbl->last_rand, jiffies);
+		tbl->last_rand = jiffies;
 		list_for_each_entry(p, &tbl->parms_list, list)
 			p->reachable_time =
 				neigh_rand_reach_time(NEIGH_VAR(p, BASE_REACHABLE_TIME));
 	}
 
-	if (atomic_read(&tbl->entries) < READ_ONCE(tbl->gc_thresh1))
+	if (atomic_read(&tbl->entries) < tbl->gc_thresh1)
 		goto out;
 
 	for (i = 0 ; i < (1 << nht->hash_shift); i++) {
+		unsigned long start_jiffies = jiffies;
+
 		np = &nht->hash_buckets[i];
 
 		while ((n = rcu_dereference_protected(*np,
@@ -943,6 +976,20 @@ static void neigh_periodic_work(struct work_struct *work)
 			write_unlock(&n->lock);
 
 next_elt:
+			/* If jiffies ticked then we'll break out of the loop
+			 * and then retry this hash bucket. This keeps us from
+			 * disabling preemption for long periods of time.
+			 *
+			 * NOTE: we directly compare jiffies here instead of
+			 * looking at a time based on "ms" because jiffies
+			 * increments exactly when we should consider letting
+			 * another task be scheduled.
+			 */
+			if (jiffies != start_jiffies) {
+				i--;
+				break;
+			}
+
 			np = &n->next;
 		}
 		/*
@@ -2049,16 +2096,15 @@ static int neightbl_fill_info(struct sk_buff *skb, struct neigh_table *tbl,
 	ndtmsg->ndtm_pad2   = 0;
 
 	if (nla_put_string(skb, NDTA_NAME, tbl->id) ||
-	    nla_put_msecs(skb, NDTA_GC_INTERVAL, READ_ONCE(tbl->gc_interval),
-			  NDTA_PAD) ||
-	    nla_put_u32(skb, NDTA_THRESH1, READ_ONCE(tbl->gc_thresh1)) ||
-	    nla_put_u32(skb, NDTA_THRESH2, READ_ONCE(tbl->gc_thresh2)) ||
-	    nla_put_u32(skb, NDTA_THRESH3, READ_ONCE(tbl->gc_thresh3)))
+	    nla_put_msecs(skb, NDTA_GC_INTERVAL, tbl->gc_interval, NDTA_PAD) ||
+	    nla_put_u32(skb, NDTA_THRESH1, tbl->gc_thresh1) ||
+	    nla_put_u32(skb, NDTA_THRESH2, tbl->gc_thresh2) ||
+	    nla_put_u32(skb, NDTA_THRESH3, tbl->gc_thresh3))
 		goto nla_put_failure;
 	{
 		unsigned long now = jiffies;
-		long flush_delta = now - READ_ONCE(tbl->last_flush);
-		long rand_delta = now - READ_ONCE(tbl->last_rand);
+		long flush_delta = now - tbl->last_flush;
+		long rand_delta = now - tbl->last_rand;
 		struct neigh_hash_table *nht;
 		struct ndt_config ndc = {
 			.ndtc_key_len		= tbl->key_len,
@@ -2066,7 +2112,7 @@ static int neightbl_fill_info(struct sk_buff *skb, struct neigh_table *tbl,
 			.ndtc_entries		= atomic_read(&tbl->entries),
 			.ndtc_last_flush	= jiffies_to_msecs(flush_delta),
 			.ndtc_last_rand		= jiffies_to_msecs(rand_delta),
-			.ndtc_proxy_qlen	= READ_ONCE(tbl->proxy_queue.qlen),
+			.ndtc_proxy_qlen	= tbl->proxy_queue.qlen,
 		};
 
 		rcu_read_lock_bh();
@@ -2089,17 +2135,17 @@ static int neightbl_fill_info(struct sk_buff *skb, struct neigh_table *tbl,
 			struct neigh_statistics	*st;
 
 			st = per_cpu_ptr(tbl->stats, cpu);
-			ndst.ndts_allocs		+= READ_ONCE(st->allocs);
-			ndst.ndts_destroys		+= READ_ONCE(st->destroys);
-			ndst.ndts_hash_grows		+= READ_ONCE(st->hash_grows);
-			ndst.ndts_res_failed		+= READ_ONCE(st->res_failed);
-			ndst.ndts_lookups		+= READ_ONCE(st->lookups);
-			ndst.ndts_hits			+= READ_ONCE(st->hits);
-			ndst.ndts_rcv_probes_mcast	+= READ_ONCE(st->rcv_probes_mcast);
-			ndst.ndts_rcv_probes_ucast	+= READ_ONCE(st->rcv_probes_ucast);
-			ndst.ndts_periodic_gc_runs	+= READ_ONCE(st->periodic_gc_runs);
-			ndst.ndts_forced_gc_runs	+= READ_ONCE(st->forced_gc_runs);
-			ndst.ndts_table_fulls		+= READ_ONCE(st->table_fulls);
+			ndst.ndts_allocs		+= st->allocs;
+			ndst.ndts_destroys		+= st->destroys;
+			ndst.ndts_hash_grows		+= st->hash_grows;
+			ndst.ndts_res_failed		+= st->res_failed;
+			ndst.ndts_lookups		+= st->lookups;
+			ndst.ndts_hits			+= st->hits;
+			ndst.ndts_rcv_probes_mcast	+= st->rcv_probes_mcast;
+			ndst.ndts_rcv_probes_ucast	+= st->rcv_probes_ucast;
+			ndst.ndts_periodic_gc_runs	+= st->periodic_gc_runs;
+			ndst.ndts_forced_gc_runs	+= st->forced_gc_runs;
+			ndst.ndts_table_fulls		+= st->table_fulls;
 		}
 
 		if (nla_put_64bit(skb, NDTA_STATS, sizeof(ndst), &ndst,
@@ -2323,16 +2369,16 @@ static int neightbl_set(struct sk_buff *skb, struct nlmsghdr *nlh,
 		goto errout_tbl_lock;
 
 	if (tb[NDTA_THRESH1])
-		WRITE_ONCE(tbl->gc_thresh1, nla_get_u32(tb[NDTA_THRESH1]));
+		tbl->gc_thresh1 = nla_get_u32(tb[NDTA_THRESH1]);
 
 	if (tb[NDTA_THRESH2])
-		WRITE_ONCE(tbl->gc_thresh2, nla_get_u32(tb[NDTA_THRESH2]));
+		tbl->gc_thresh2 = nla_get_u32(tb[NDTA_THRESH2]);
 
 	if (tb[NDTA_THRESH3])
-		WRITE_ONCE(tbl->gc_thresh3, nla_get_u32(tb[NDTA_THRESH3]));
+		tbl->gc_thresh3 = nla_get_u32(tb[NDTA_THRESH3]);
 
 	if (tb[NDTA_GC_INTERVAL])
-		WRITE_ONCE(tbl->gc_interval, nla_get_msecs(tb[NDTA_GC_INTERVAL]));
+		tbl->gc_interval = nla_get_msecs(tb[NDTA_GC_INTERVAL]);
 
 	err = 0;
 
