@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e48ead35_a578383f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2023-10-18T18:34:01Z",
+      "side": 1,
+      "message": "LGTM. We have reverted the patchset that melded iwl7000 changes into this upstream patch.\n\n\nRe Sean Paul bot:\n```\n4048a6a7380c8 wifi: cfg80211: remove gfp parameter from cfg80211_obss_color_collision_notify description\n```\n\nWe have a patchset to add this in crrev.com/c/4933024",
+      "revId": "a0c2975c1e0d151fd2366f398897138da59253f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
