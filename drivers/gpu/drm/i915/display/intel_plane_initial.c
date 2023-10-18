@@ -58,6 +58,7 @@ initial_plane_vma(struct drm_i915_private *i915,
 		return NULL;
 
 	base = round_down(plane_config->base, I915_GTT_MIN_ALIGNMENT);
+
 	if (IS_DGFX(i915)) {
 		gen8_pte_t __iomem *gte = to_gt(i915)->ggtt->gsm;
 		gen8_pte_t pte;
@@ -93,6 +94,7 @@ initial_plane_vma(struct drm_i915_private *i915,
 		mem = i915->mm.stolen_region;
 	}
 
+	phys_base = NULL;
 	if (!mem)
 		return NULL;
 
