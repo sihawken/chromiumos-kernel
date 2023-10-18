@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d45007b1_5324ac68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2023-10-18T18:04:59Z",
+      "side": 1,
+      "message": "LGTM\n```\n b27f07c50a73e wifi: nl80211: fix puncturing bitmap policy\n```\nIs added in crrev.com/c/4933028",
+      "revId": "63a4a8a0488a5fa5b16f4c01ed032834f34b5229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
