@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67bfb8be_4c3e8ceb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528220
+      },
+      "writtenOn": "2023-10-18T16:48:55Z",
+      "side": 1,
+      "message": "The patch series caused per-process reclaim regression on 6.1. CR-1 before we fix that problem.\n\nhttps://b.corp.google.com/issues/306100270",
+      "revId": "df619dc7fd4f0128dfaa28e70c3cd1f81e2c2b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
