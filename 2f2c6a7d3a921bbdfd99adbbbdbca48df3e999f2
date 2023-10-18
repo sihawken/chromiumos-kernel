@@ -16,6 +16,24 @@
       "message": "Can you please cherry-pick commit 678e8d804149038 \"media: platform: cros-ec: Rename conns array for the match table\" too, so that we can follow upstream more closely?",
       "revId": "2f2c6a7d3a921bbdfd99adbbbdbca48df3e999f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62fec308_cb7e1a45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524442
+      },
+      "writtenOn": "2023-10-18T01:31:10Z",
+      "side": 1,
+      "message": "Done. submit CL:4951670",
+      "parentUuid": "72047cd2_b0811ab4",
+      "revId": "2f2c6a7d3a921bbdfd99adbbbdbca48df3e999f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
