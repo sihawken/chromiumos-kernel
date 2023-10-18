@@ -22,6 +22,30 @@
       },
       "revId": "3534690896afa79429994835fc5ddb13dd44509c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c154261_3406361b",
+        "filename": "drivers/gpu/drm/img-rogue/1.17/server_rgxta3d_bridge.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1188659
+      },
+      "writtenOn": "2023-10-18T08:42:47Z",
+      "side": 1,
+      "message": "Perhaps uncommon design, however `PVRSRVAllocHandleUnlocked` _always_ sets the handle, `hKmHwRTDataSetInt2[i]`, to NULL. `i + 1` is only trying to save writing 0 twice.\n\n---\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/chromeos-5.15/drivers/gpu/drm/img-rogue/1.17/handle.c#1044",
+      "parentUuid": "48d9ec22_432f7368",
+      "range": {
+        "startLine": 414,
+        "startChar": 13,
+        "endLine": 414,
+        "endChar": 18
+      },
+      "revId": "3534690896afa79429994835fc5ddb13dd44509c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
