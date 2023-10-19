@@ -46,6 +46,30 @@
       },
       "revId": "3534690896afa79429994835fc5ddb13dd44509c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "278eb480_ec26c31e",
+        "filename": "drivers/gpu/drm/img-rogue/1.17/server_rgxta3d_bridge.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-10-19T16:14:35Z",
+      "side": 1,
+      "message": "Wow, I looked at that code path twice and still somehow missed it! Sorry! 😞 I think I just followed through to `AllocHandle()` and saw that it didn\u0027t set it to NULL.\n\nThanks for pointing out the code.",
+      "parentUuid": "7c154261_3406361b",
+      "range": {
+        "startLine": 414,
+        "startChar": 13,
+        "endLine": 414,
+        "endChar": 18
+      },
+      "revId": "3534690896afa79429994835fc5ddb13dd44509c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
