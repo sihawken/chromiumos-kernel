@@ -16,6 +16,23 @@
       "message": "missing (cherry picked from..)",
       "revId": "9b19f04d1cbfbedc23152fd5463f155ba497b7ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "417d61d8_73170b24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-10-20T22:16:50Z",
+      "side": 1,
+      "message": "Just drop this. It\u0027s a really nice thing to do for upstream, but we don\u0027t really care about it in ChromeOS.",
+      "revId": "9b19f04d1cbfbedc23152fd5463f155ba497b7ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
