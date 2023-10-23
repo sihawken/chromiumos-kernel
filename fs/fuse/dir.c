@@ -608,9 +608,15 @@ static int fuse_init_security(struct fuse_conn *fc, struct inode *inode,
  * If the filesystem doesn't support this, then fall back to separate
  * 'mknod' + 'open' requests.
  */
+<<<<<<< HEAD   (00b604 BACKPORT: fuse: introduce the notion of FUSE_HANDLE_KILLPRIV)
 static int fuse_create_open(struct inode *dir, struct dentry *entry,
 			    struct file *file, unsigned flags,
 			    umode_t mode)
+=======
+static int _fuse_create_open(struct inode *dir, struct dentry *entry,
+			    struct file *file, unsigned int flags,
+			    umode_t mode, u32 opcode)
+>>>>>>> CHANGE (cd8dfd FROMLIST: fuse: rename fuse_create_open)
 {
 	int err;
 	struct inode *inode;
@@ -745,7 +751,11 @@ static int fuse_atomic_open(struct inode *dir, struct dentry *entry,
 	if (fc->no_create)
 		goto mknod;
 
+<<<<<<< HEAD   (00b604 BACKPORT: fuse: introduce the notion of FUSE_HANDLE_KILLPRIV)
 	err = fuse_create_open(dir, entry, file, flags, mode);
+=======
+	err = _fuse_create_open(dir, entry, file, flags, mode, FUSE_CREATE);
+>>>>>>> CHANGE (cd8dfd FROMLIST: fuse: rename fuse_create_open)
 	if (err == -ENOSYS) {
 		fc->no_create = 1;
 		goto mknod;
@@ -878,7 +888,29 @@ static int fuse_create(struct inode *dir, struct dentry *entry, umode_t mode,
 	return fuse_mknod(dir, entry, mode, 0);
 }
 
+<<<<<<< HEAD   (00b604 BACKPORT: fuse: introduce the notion of FUSE_HANDLE_KILLPRIV)
 static int fuse_mkdir(struct inode *dir, struct dentry *entry, umode_t mode)
+=======
+static int fuse_tmpfile(struct user_namespace *mnt_userns, struct inode *dir,
+			struct file *file, umode_t mode)
+{
+	struct fuse_conn *fc = get_fuse_conn(dir);
+	int err;
+
+	if (fc->no_tmpfile)
+		return -EOPNOTSUPP;
+
+	err = _fuse_create_open(dir, file->f_path.dentry, file, file->f_flags, mode, FUSE_TMPFILE);
+	if (err == -ENOSYS) {
+		fc->no_tmpfile = 1;
+		err = -EOPNOTSUPP;
+	}
+	return err;
+}
+
+static int fuse_mkdir(struct user_namespace *mnt_userns, struct inode *dir,
+		      struct dentry *entry, umode_t mode)
+>>>>>>> CHANGE (cd8dfd FROMLIST: fuse: rename fuse_create_open)
 {
 	struct fuse_mkdir_in inarg;
 	struct fuse_mount *fm = get_fuse_mount(dir);
