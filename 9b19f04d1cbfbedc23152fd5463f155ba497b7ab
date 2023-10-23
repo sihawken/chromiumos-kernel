@@ -33,6 +33,24 @@
       "message": "Just drop this. It\u0027s a really nice thing to do for upstream, but we don\u0027t really care about it in ChromeOS.",
       "revId": "9b19f04d1cbfbedc23152fd5463f155ba497b7ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dfbe3b1_d38267b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-10-23T01:15:37Z",
+      "side": 1,
+      "message": "Okay，thanks.",
+      "parentUuid": "417d61d8_73170b24",
+      "revId": "9b19f04d1cbfbedc23152fd5463f155ba497b7ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

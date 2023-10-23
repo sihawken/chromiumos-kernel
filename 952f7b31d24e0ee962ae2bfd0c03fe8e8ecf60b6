@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "520958ab_7e472473",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-10-23T01:15:37Z",
+      "side": 1,
+      "message": "ChromeOS don\u0027t care this.",
+      "revId": "952f7b31d24e0ee962ae2bfd0c03fe8e8ecf60b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
