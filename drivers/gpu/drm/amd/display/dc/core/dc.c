@@ -1025,6 +1025,12 @@ static void disable_vbios_mode_if_required(
 		if (stream == NULL)
 			continue;
 
+<<<<<<< HEAD   (45c0b2 UPSTREAM: usb: dwc3: Soft reset phy on probe for host)
+=======
+		if (stream->apply_seamless_boot_optimization)
+			continue;
+
+>>>>>>> BRANCH (e31b65 Linux 5.10.199-rc2)
 		// only looking for first odm pipe
 		if (pipe->prev_odm_pipe)
 			continue;

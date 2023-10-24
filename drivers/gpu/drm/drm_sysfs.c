@@ -11,7 +11,10 @@
  */
 
 #include <linux/acpi.h>
+<<<<<<< HEAD   (45c0b2 UPSTREAM: usb: dwc3: Soft reset phy on probe for host)
 #include <linux/component.h>
+=======
+>>>>>>> BRANCH (e31b65 Linux 5.10.199-rc2)
 #include <linux/device.h>
 #include <linux/err.h>
 #include <linux/export.h>
@@ -389,6 +392,7 @@ int drm_sysfs_connector_add(struct drm_connector *connector)
 	if (r) {
 		drm_err(dev, "failed to register connector device: %d\n", r);
 		goto err_free;
+<<<<<<< HEAD   (45c0b2 UPSTREAM: usb: dwc3: Soft reset phy on probe for host)
 	}
 
 	connector->kdev = kdev;
@@ -397,7 +401,11 @@ int drm_sysfs_connector_add(struct drm_connector *connector)
 		r = component_add(kdev, &typec_connector_ops);
 		if (r)
 			drm_err(dev, "failed to add component to create link to typec connector\n");
+=======
+>>>>>>> BRANCH (e31b65 Linux 5.10.199-rc2)
 	}
+
+	connector->kdev = kdev;
 
 	if (connector->ddc)
 		return sysfs_create_link(&connector->kdev->kobj,
