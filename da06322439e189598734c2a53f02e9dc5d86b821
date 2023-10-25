@@ -34,6 +34,24 @@
       "parentUuid": "6e621cf4_e7aa8d2c",
       "revId": "da06322439e189598734c2a53f02e9dc5d86b821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5fbde42_90dad449",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2023-10-25T22:59:22Z",
+      "side": 1,
+      "message": "Oh nvm I see.",
+      "parentUuid": "20468449_6900ea67",
+      "revId": "da06322439e189598734c2a53f02e9dc5d86b821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
