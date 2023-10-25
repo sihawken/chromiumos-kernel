@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e621cf4_e7aa8d2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2023-10-25T22:28:03Z",
+      "side": 1,
+      "message": "+Matthew, based on b/307414299, it looks like we broke hwsim mac80211 with our backport effort. We should backport these changes for other drivers that aren\u0027t supported yet on 6.1",
+      "revId": "da06322439e189598734c2a53f02e9dc5d86b821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
