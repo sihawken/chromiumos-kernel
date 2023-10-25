@@ -392,6 +392,7 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 
 		mtk_ddp_comp_config(comp, width, height, vrefresh, bpc, NULL);
 		mtk_ddp_comp_start(comp);
+		mtk_ddp_comp_hdcp_enable(mtk_crtc->ddp_comp[i], crtc->state);
 	}
 
 	/* Initially configure all planes */
@@ -424,6 +425,7 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_drm_crtc *mtk_crtc)
 	int i;
 
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
+		mtk_ddp_comp_hdcp_disable(mtk_crtc->ddp_comp[i]);
 		mtk_ddp_comp_stop(mtk_crtc->ddp_comp[i]);
 		if (i == 1)
 			mtk_ddp_comp_bgclr_in_off(mtk_crtc->ddp_comp[i]);
@@ -795,6 +797,7 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 		for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
 			mtk_ddp_gamma_set(mtk_crtc->ddp_comp[i], crtc->state);
 			mtk_ddp_ctm_set(mtk_crtc->ddp_comp[i], crtc->state);
+			mtk_ddp_comp_hdcp_update(mtk_crtc->ddp_comp[i], crtc->state);
 		}
 	mtk_drm_crtc_update_config(mtk_crtc, !!mtk_crtc->event);
 }

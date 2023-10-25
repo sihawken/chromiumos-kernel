@@ -84,6 +84,9 @@ struct mtk_ddp_comp_funcs {
 	void (*add)(struct device *dev, struct mtk_mutex *mutex);
 	void (*remove)(struct device *dev, struct mtk_mutex *mutex);
 	unsigned int (*encoder_index)(struct device *dev);
+	void (*hdcp_disable)(struct device *dev);
+	void (*hdcp_enable)(struct device *dev, struct drm_crtc_state *crtc_state);
+	void (*hdcp_update)(struct device *dev, struct drm_crtc_state *crtc_state);
 };
 
 struct mtk_ddp_comp {
@@ -301,6 +304,26 @@ static inline void mtk_ddp_comp_encoder_index_set(struct mtk_ddp_comp *comp)
 {
 	if (comp->funcs && comp->funcs->encoder_index)
 		comp->encoder_index = (int)comp->funcs->encoder_index(comp->dev);
+}
+
+static inline void mtk_ddp_comp_hdcp_disable(struct mtk_ddp_comp *comp)
+{
+	if (comp->funcs && comp->funcs->hdcp_disable)
+		comp->funcs->hdcp_disable(comp->dev);
+}
+
+static inline void mtk_ddp_comp_hdcp_enable(struct mtk_ddp_comp *comp,
+					    struct drm_crtc_state *crtc_state)
+{
+	if (comp->funcs && comp->funcs->hdcp_enable)
+		comp->funcs->hdcp_enable(comp->dev, crtc_state);
+}
+
+static inline void mtk_ddp_comp_hdcp_update(struct mtk_ddp_comp *comp,
+					    struct drm_crtc_state *crtc_state)
+{
+	if (comp->funcs && comp->funcs->hdcp_update)
+		comp->funcs->hdcp_update(comp->dev, crtc_state);
 }
 
 int mtk_ddp_comp_get_id(struct device_node *node,

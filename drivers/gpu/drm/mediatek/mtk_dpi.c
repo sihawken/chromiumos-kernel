@@ -791,6 +791,43 @@ unsigned int mtk_dpi_encoder_index(struct device *dev)
 	return encoder_index;
 }
 
+void mtk_dpi_hdcp_disable(struct device *dev)
+{
+#if 0
+	mtk_hdcp_disable(mtk_dp->conn);
+#endif
+}
+
+void mtk_dpi_hdcp_enable(struct device *dev, struct drm_crtc_state *crtc_state)
+{
+#if 0
+	struct mtk_dpi *dpi = dev_get_drvdata(dev);
+
+	if (dpi->conn->state->content_protection == DRM_MODE_CONTENT_PROTECTION_DESIRED)
+		mtk_hdcp_enable(mtk_dp->conn, crtc_state, (u8)crtc_state->hdcp_content_type);
+#endif
+}
+
+void mtk_dpi_hdcp_update(struct device *dev, struct drm_crtc_state *crtc_state)
+{
+	/*
+	 * reserved for mtk_hdcp_update(struct drm_atomic_state *state,
+	 *				struct drm_encoder *encoder,
+	 *				struct drm_crtc_state *crtc_state,
+	 *				struct drm_connector_state *connector_state);
+	 */
+#if 0
+	struct mtk_dpi *dpi = dev_get_drvdata(dev);
+	struct drm_atomic_state *state = crtc_state->state;
+	struct drm_encoder *encoder = &dpi->encoder;
+
+	mtk_hdcp_update(state,
+			encoder,
+			crtc_state,
+			drm_atomic_get_connector_state(state, dpi->connector));
+#endif
+}
+
 static int mtk_dpi_bind(struct device *dev, struct device *master, void *data)
 {
 	struct mtk_dpi *dpi = dev_get_drvdata(dev);

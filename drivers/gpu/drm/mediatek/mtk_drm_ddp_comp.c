@@ -305,6 +305,9 @@ static const struct mtk_ddp_comp_funcs ddp_dpi = {
 	.start = mtk_dpi_start,
 	.stop = mtk_dpi_stop,
 	.encoder_index = mtk_dpi_encoder_index,
+	.hdcp_disable = mtk_dpi_hdcp_disable,
+	.hdcp_enable = mtk_dpi_hdcp_enable,
+	.hdcp_update = mtk_dpi_hdcp_update,
 };
 
 static const struct mtk_ddp_comp_funcs ddp_dsc = {
