@@ -56,8 +56,8 @@ static const struct mtk_imgsys_dev_format pqdip_pimgi_fmts[] = {
 	{
 		.format = V4L2_PIX_FMT_NV12,
 		.depth = { 12 },
-		.row_depth = { 8 },
-		.num_planes = 1,
+		.row_depth = { 8, 16 },
+		.num_planes = 2,
 		.num_cplanes = 2,
 	},
 	{
@@ -145,8 +145,8 @@ static const struct mtk_imgsys_dev_format pqdip_wroto_fmts[] = {
 	{
 		.format = V4L2_PIX_FMT_NV12,
 		.depth = { 12 },
-		.row_depth = { 8 },
-		.num_planes = 1,
+		.row_depth = { 8, 16 },
+		.num_planes = 2,
 		.num_cplanes = 2,
 		.pass_1_align = 4,
 	},

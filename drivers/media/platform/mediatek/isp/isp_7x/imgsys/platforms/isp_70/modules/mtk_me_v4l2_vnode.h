@@ -32,6 +32,22 @@
 
 static const struct mtk_imgsys_dev_format in_fmts[] = {
 	{
+		.format	= V4L2_PIX_FMT_MTISP_Y32,
+		.num_planes	= 1,
+	},
+	{
+		.format	= V4L2_PIX_FMT_MTISP_Y16,
+		.num_planes	= 1,
+	},
+	{
+		.format	= V4L2_PIX_FMT_MTISP_Y8,
+		.num_planes	= 1,
+	},
+	{
+		.format	= V4L2_PIX_FMT_GREY,
+		.num_planes	= 1,
+	},
+	{
 		.format = V4L2_META_FMT_MTISP_DESC,
 		.num_planes = 1,
 #if defaultdesc
@@ -50,6 +66,22 @@ static const struct mtk_imgsys_dev_format in_fmts[] = {
 
 static const struct mtk_imgsys_dev_format out_fmts[] = {
 	{
+		.format	= V4L2_PIX_FMT_MTISP_Y32,
+		.num_planes	= 1,
+	},
+	{
+		.format	= V4L2_PIX_FMT_MTISP_Y16,
+		.num_planes	= 1,
+	},
+	{
+		.format	= V4L2_PIX_FMT_MTISP_Y8,
+		.num_planes	= 1,
+	},
+	{
+		.format	= V4L2_PIX_FMT_GREY,
+		.num_planes	= 1,
+	},
+	{
 		.format = V4L2_META_FMT_MTISP_DESC,
 		.num_planes = 1,
 #if defaultdesc
@@ -65,6 +97,31 @@ static const struct mtk_imgsys_dev_format out_fmts[] = {
 		.buffer_size = sizeof(struct header_desc_norm),
 	},
 
+};
+
+static const struct mtk_imgsys_dev_format mewmap_fmts[] = {
+	{
+		.format = V4L2_PIX_FMT_WARP2P,
+		.depth = { 32 },
+		.row_depth = { 32 },
+		.num_planes = 2,
+		.num_cplanes = 2,
+	},
+	{
+		.format = V4L2_META_FMT_MTISP_DESC,
+		.num_planes = 1,
+#if defaultdesc
+		.depth = { 8 },
+		.row_depth = { 8 },
+		.num_cplanes = 1,
+#endif
+		.buffer_size = sizeof(struct header_desc),
+	},
+	{
+		.format = V4L2_META_FMT_MTISP_DESC_NORM,
+		.num_planes = 1,
+		.buffer_size = sizeof(struct header_desc_norm),
+	},
 };
 
 static const struct v4l2_frmsizeenum in_frmsizeenum = {
@@ -362,8 +419,8 @@ static const struct mtk_imgsys_video_device_desc me_setting[] = {
 		.smem_alloc = 0,
 		.supports_ctrls = true,
 		.flags = MEDIA_LNK_FL_DYNAMIC,
-		.fmts = out_fmts,
-		.num_fmts = ARRAY_SIZE(out_fmts),
+		.fmts = mewmap_fmts,
+		.num_fmts = ARRAY_SIZE(mewmap_fmts),
 		.default_fmt_idx = 0,
 		.default_width = MTK_DIP_OUTPUT_MAX_WIDTH,
 		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,

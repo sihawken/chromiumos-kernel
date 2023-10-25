@@ -65,49 +65,26 @@ static const struct mtk_imgsys_mod_pipe_desc module_pipe_isp7[] = {
 
 #define MTK_IMGSYS_MODULE_VNUM ARRAY_SIZE(module_pipe_isp7)
 
-
-
-static const struct mtk_imgsys_dev_format fw_param_fmts[] = {
-	{
-		.format = V4L2_META_FMT_MTISP_PARAMS,
-		.buffer_size = DIP_TUNING_SZ,
-	},
-	{
-		.format = V4L2_META_FMT_MTISP_PARAMS,
-		.buffer_size = sizeof(struct dip_param),
-	},
-	{	// Must have for SMVR/Multis-cale for every video_device nodes
-		.format = V4L2_META_FMT_MTISP_DESC,
-		.num_planes = 1,
-#if defaultdesc
-		.depth = { 8 },
-		.row_depth = { 8 },
-		.num_cplanes = 1,
-#endif
-		.buffer_size = sizeof(struct header_desc),
-	},
-	{
-		.format = V4L2_META_FMT_MTISP_DESC_NORM,
-		.num_planes = 1,
-		.buffer_size = sizeof(struct header_desc_norm),
-	},
-};
-
 static const struct mtk_imgsys_dev_format sd_fmts[] = {
-	{
-		.format = V4L2_META_FMT_MTISP_SD,
-		.num_planes = 1,
-#if defaultdesc
-		.depth = { 8 },
-		.row_depth = { 8 },
-		.num_cplanes = 1,
-#endif
-		.buffer_size = sizeof(struct singlenode_desc),
-	},
 	{
 		.format = V4L2_META_FMT_MTISP_SDNORM,
 		.num_planes = 1,
 		.buffer_size = sizeof(struct singlenode_desc_norm),
+	},
+};
+
+static const struct mtk_imgsys_dev_format tuning_fmts[] = {
+	{
+		.format = V4L2_META_FMT_MTISP_DESC,
+		.num_planes = 1,
+		.buffer_size = sizeof(struct header_desc),
+	},
+};
+
+static const struct mtk_imgsys_dev_format ctrlmeta_fmts[] = {
+	{
+		.format = V4L2_META_FMT_MTISP_PARAMS,
+		.buffer_size = 24704,
 	},
 };
 
@@ -120,9 +97,9 @@ queues_setting[MTK_IMGSYS_VIDEO_NODE_ID_TOTAL_NUM] = {
 		.buf_type = V4L2_BUF_TYPE_META_OUTPUT,
 		.smem_alloc = 0, //meta:1
 		.flags = 0,
-		.fmts = fw_param_fmts,
-		.num_fmts = ARRAY_SIZE(fw_param_fmts),
-		.default_fmt_idx = 2, //0,
+		.fmts = tuning_fmts,
+		.num_fmts = ARRAY_SIZE(tuning_fmts),
+		.default_fmt_idx = 0,
 		.dma_port = 0,
 		.frmsizeenum = &dip_in_frmsizeenum,
 		.ops = &mtk_imgsys_v4l2_meta_out_ioctl_ops,
@@ -136,9 +113,9 @@ queues_setting[MTK_IMGSYS_VIDEO_NODE_ID_TOTAL_NUM] = {
 		.buf_type = V4L2_BUF_TYPE_META_OUTPUT,
 		.smem_alloc = 0, //meta:1
 		.flags = 0,
-		.fmts = fw_param_fmts,
-		.num_fmts = ARRAY_SIZE(fw_param_fmts),
-		.default_fmt_idx = 2, //1,
+		.fmts = ctrlmeta_fmts,
+		.num_fmts = ARRAY_SIZE(ctrlmeta_fmts),
+		.default_fmt_idx = 0,
 		.dma_port = 0,
 		.frmsizeenum = &dip_in_frmsizeenum,
 		.ops = &mtk_imgsys_v4l2_meta_out_ioctl_ops,

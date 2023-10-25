@@ -82,8 +82,8 @@ static const struct mtk_imgsys_dev_format wpe_wpei_fmts[] = {
 	{
 		.format = V4L2_PIX_FMT_NV12,
 		.depth = { 12 },
-		.row_depth = { 8 },
-		.num_planes = 1,
+		.row_depth = { 8, 16 },
+		.num_planes = 2,
 		.num_cplanes = 2,
 	},
 	{
@@ -97,7 +97,7 @@ static const struct mtk_imgsys_dev_format wpe_wpei_fmts[] = {
 		.format = V4L2_PIX_FMT_NV21,
 		.depth = { 12 },
 		.row_depth = { 8 },
-		.num_planes = 1,
+		.num_planes = 2,
 		.num_cplanes = 2,
 	},
 	{
@@ -260,6 +260,28 @@ static const struct mtk_imgsys_dev_format wpe_wpei_fmts[] = {
 		.num_cplanes = 1,
 		.pass_1_align = 128,//wpei, 64-pix align
 	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_NV12_12P,
+		.num_planes = 1,
+	},
+	{
+		.format = V4L2_PIX_FMT_YUV_2P010P,
+		.depth		= { 15 },
+		.row_depth	= { 10, 20 },
+		.num_planes	= 2,
+		.num_cplanes = 1,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_NV12_10P,
+		.num_planes = 1,
+	},
+	{
+		.format = V4L2_PIX_FMT_YUV_2P012P,
+		.depth		= { 18 },
+		.row_depth	= { 12, 24 },
+		.num_planes	= 2,
+		.num_cplanes = 1,
+	},
 	/* Must have for SMVR/Multis-cale for every video_device nodes */
 	{
 		.format = V4L2_META_FMT_MTISP_DESC,
@@ -283,9 +305,9 @@ static const struct mtk_imgsys_dev_format wpe_veci_fmts[] = {
 	/* WarpMap, 2 plane, packed in 4-byte */
 	{
 		.format = V4L2_PIX_FMT_WARP2P,
-		.depth = { 32 },
-		.row_depth = { 32 },
-		.num_planes = 1,
+		.depth = { 64 },
+		.row_depth = { 32, 32 },
+		.num_planes = 2,
 		.num_cplanes = 2,
 	},
 	/* Must have for SMVR/Multis-cale for every video_device nodes */
@@ -369,8 +391,8 @@ static const struct mtk_imgsys_dev_format wpe_wpeo_fmts[] = {
 	{
 		.format = V4L2_PIX_FMT_NV12,
 		.depth = { 12 },
-		.row_depth = { 8 },
-		.num_planes = 1,
+		.row_depth = { 8, 16 },
+		.num_planes = 2,
 		.num_cplanes = 2,
 	},
 	{
@@ -384,7 +406,7 @@ static const struct mtk_imgsys_dev_format wpe_wpeo_fmts[] = {
 		.format = V4L2_PIX_FMT_NV21,
 		.depth = { 12 },
 		.row_depth = { 8 },
-		.num_planes = 1,
+		.num_planes = 2,
 		.num_cplanes = 2,
 	},
 	{
@@ -531,6 +553,28 @@ static const struct mtk_imgsys_dev_format wpe_wpeo_fmts[] = {
 		.num_planes = 1,
 		.num_cplanes = 1,
 		.pass_1_align = 128,//wpei, 64-pix align
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_NV12_12P,
+		.num_planes = 1,
+	},
+	{
+		.format = V4L2_PIX_FMT_YUV_2P010P,
+		.depth		= { 15 },
+		.row_depth	= { 10, 20 },
+		.num_planes	= 2,
+		.num_cplanes = 1,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_NV12_10P,
+		.num_planes = 1,
+	},
+	{
+		.format = V4L2_PIX_FMT_YUV_2P012P,
+		.depth		= { 18 },
+		.row_depth	= { 12, 24 },
+		.num_planes	= 2,
+		.num_cplanes = 1,
 	},
 	/* Must have for SMVR/Multis-cale for every video_device nodes */
 	{

@@ -9,6 +9,7 @@
 #ifndef _MTK_TRAW_V4L2_VNODE_H_
 #define _MTK_TRAW_V4L2_VNODE_H_
 
+#include "mtk_imgsys-vnode_id.h"
 #include <linux/videodev2.h>
 #include <media/videobuf2-dma-contig.h>
 #include <media/v4l2-ioctl.h>
@@ -307,6 +308,31 @@ static const struct mtk_imgsys_dev_format traw_imgi_fmts[] = {
 		.num_planes	= 2,
 		.num_cplanes = 1,
 	},
+	{
+		.format	= V4L2_PIX_FMT_GREY,
+		.depth		= { 8 },
+		.row_depth	= { 8 },
+		.num_planes	= 1,
+		.num_cplanes = 1,
+	},
+	{
+		.format = V4L2_PIX_FMT_YUV_2P012P,
+		.depth		= { 18 },
+		.row_depth	= { 12, 24 },
+		.num_planes	= 2,
+		.num_cplanes = 1,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_NV12_12P,
+		.num_planes = 1,
+	},
+	{
+		.format = V4L2_PIX_FMT_WARP2P,
+		.depth = { 64 },
+		.row_depth = { 32, 32 },
+		.num_planes = 2,
+		.num_cplanes = 2,
+	},
 	{	// Must have for SMVR/Multis-cale for every video_device nodes
 		.format = V4L2_META_FMT_MTISP_DESC,
 		.num_planes = 1,
@@ -345,6 +371,24 @@ static const struct mtk_imgsys_dev_format traw_metai_fmts[] = {
 		.num_cplanes = 1,
 	},
 #endif
+	{
+		.format	= V4L2_PIX_FMT_GREY,
+		.depth		= { 8 },
+		.row_depth	= { 8 },
+		.num_planes	= 1,
+		.num_cplanes = 1,
+	},
+	{
+		.format = V4L2_PIX_FMT_YUV_2P012P,
+		.depth		= { 18 },
+		.row_depth	= { 12, 24 },
+		.num_planes	= 2,
+		.num_cplanes = 1,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_NV12_12P,
+		.num_planes = 1,
+	},
 	{	// Must have for SMVR/Multis-cale for every video_device nodes
 		.format = V4L2_META_FMT_MTISP_DESC,
 		.num_planes = 1,
@@ -403,6 +447,38 @@ static const struct mtk_imgsys_dev_format traw_yuvo_fmts[] = {
 		.num_planes = 1,
 		.num_cplanes = 2,
 		.pass_1_align = 4,
+	},
+	{
+		.format	= V4L2_PIX_FMT_GREY,
+		.depth		= { 8 },
+		.row_depth	= { 8 },
+		.num_planes	= 1,
+		.num_cplanes = 1,
+	},
+	{
+		.format = V4L2_PIX_FMT_YUV_2P012P,
+		.depth		= { 18 },
+		.row_depth	= { 12, 24 },
+		.num_planes	= 2,
+		.num_cplanes = 1,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_NV12_12P,
+		.num_planes = 1,
+	},
+	{
+		.format = V4L2_PIX_FMT_YUV_2P010P,
+		.depth		= { 15 },
+		.row_depth	= { 10, 20 },
+		.num_planes	= 2,
+		.num_cplanes = 1,
+	},
+	{
+		.format = V4L2_PIX_FMT_WARP2P,
+		.depth = { 64 },
+		.row_depth = { 32, 32 },
+		.num_planes = 2,
+		.num_cplanes = 2,
 	},
 	{	// Must have for SMVR/Multis-cale for every video_device nodes
 		.format = V4L2_META_FMT_MTISP_DESC,
