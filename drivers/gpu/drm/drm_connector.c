@@ -554,10 +554,13 @@ int drm_connector_register(struct drm_connector *connector)
 	/* Let userspace know we have a new connector */
 	drm_sysfs_hotplug_event(connector->dev);
 
+<<<<<<< HEAD   (d9c718 FROMGIT: spmi: mediatek: add device id check)
 	if (connector->privacy_screen)
 		drm_privacy_screen_register_notifier(connector->privacy_screen,
 					   &connector->privacy_screen_notifier);
 
+=======
+>>>>>>> BRANCH (cb49f0 Linux 5.10.199)
 	mutex_lock(&connector_list_lock);
 	list_add_tail(&connector->global_connector_list_entry, &connector_list);
 	mutex_unlock(&connector_list_lock);
@@ -593,11 +596,14 @@ void drm_connector_unregister(struct drm_connector *connector)
 	list_del_init(&connector->global_connector_list_entry);
 	mutex_unlock(&connector_list_lock);
 
+<<<<<<< HEAD   (d9c718 FROMGIT: spmi: mediatek: add device id check)
 	if (connector->privacy_screen)
 		drm_privacy_screen_unregister_notifier(
 					connector->privacy_screen,
 					&connector->privacy_screen_notifier);
 
+=======
+>>>>>>> BRANCH (cb49f0 Linux 5.10.199)
 	if (connector->funcs->early_unregister)
 		connector->funcs->early_unregister(connector);
 
@@ -2782,7 +2788,11 @@ struct drm_connector *drm_connector_find_by_fwnode(struct fwnode_handle *fwnode)
 
 /**
  * drm_connector_oob_hotplug_event - Report out-of-band hotplug event to connector
+<<<<<<< HEAD   (d9c718 FROMGIT: spmi: mediatek: add device id check)
  * @connector_fwnode: fwnode_handle to report the event on
+=======
+ * @connector: connector to report the event on
+>>>>>>> BRANCH (cb49f0 Linux 5.10.199)
  *
  * On some hardware a hotplug event notification may come from outside the display
  * driver / device. An example of this is some USB Type-C setups where the hardware

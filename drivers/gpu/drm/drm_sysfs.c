@@ -11,7 +11,10 @@
  */
 
 #include <linux/acpi.h>
+<<<<<<< HEAD   (d9c718 FROMGIT: spmi: mediatek: add device id check)
 #include <linux/component.h>
+=======
+>>>>>>> BRANCH (cb49f0 Linux 5.10.199)
 #include <linux/device.h>
 #include <linux/err.h>
 #include <linux/export.h>
@@ -389,6 +392,7 @@ int drm_sysfs_connector_add(struct drm_connector *connector)
 	if (r) {
 		drm_err(dev, "failed to register connector device: %d\n", r);
 		goto err_free;
+<<<<<<< HEAD   (d9c718 FROMGIT: spmi: mediatek: add device id check)
 	}
 
 	connector->kdev = kdev;
@@ -397,7 +401,11 @@ int drm_sysfs_connector_add(struct drm_connector *connector)
 		r = component_add(kdev, &typec_connector_ops);
 		if (r)
 			drm_err(dev, "failed to add component to create link to typec connector\n");
+=======
+>>>>>>> BRANCH (cb49f0 Linux 5.10.199)
 	}
+
+	connector->kdev = kdev;
 
 	if (connector->ddc)
 		return sysfs_create_link(&connector->kdev->kobj,

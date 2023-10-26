@@ -1025,6 +1025,12 @@ static void disable_vbios_mode_if_required(
 		if (stream == NULL)
 			continue;
 
+<<<<<<< HEAD   (d9c718 FROMGIT: spmi: mediatek: add device id check)
+=======
+		if (stream->apply_seamless_boot_optimization)
+			continue;
+
+>>>>>>> BRANCH (cb49f0 Linux 5.10.199)
 		// only looking for first odm pipe
 		if (pipe->prev_odm_pipe)
 			continue;
