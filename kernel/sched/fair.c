@@ -23,6 +23,22 @@
 #include "sched.h"
 
 /*
+ * Targeted preemption latency for CPU-bound tasks:
+ *
+ * NOTE: this latency value is not the same as the concept of
+ * 'timeslice length' - timeslices in CFS are of variable length
+ * and have no persistent notion like in traditional, time-slice
+ * based scheduling concepts.
+ *
+ * (to see the precise effective timeslice length of your workload,
+ *  run vmstat and monitor the context-switches (cs) field)
+ *
+ * (default: 6ms * (1 + ilog(ncpus)), units: nanoseconds)
+ */
+unsigned int sysctl_sched_latency			= 6000000ULL;
+static unsigned int normalized_sysctl_sched_latency	= 6000000ULL;
+
+/*
  * The initial- and re-scaling of tunables is configurable
  *
  * Options are:
@@ -40,6 +56,19 @@ unsigned int sysctl_sched_tunable_scaling = SCHED_TUNABLESCALING_LOG;
  *
  * (default: 0.75 msec * (1 + ilog(ncpus)), units: nanoseconds)
  */
+unsigned int sysctl_sched_min_granularity			= 750000ULL;
+static unsigned int normalized_sysctl_sched_min_granularity	= 750000ULL;
+
+/*
+ * This value is kept at sysctl_sched_latency/sysctl_sched_min_granularity
+ */
+static unsigned int sched_nr_latency = 8;
+
+/*
+ * Minimal preemption granularity for CPU-bound tasks:
+ *
+ * (default: 0.75 msec * (1 + ilog(ncpus)), units: nanoseconds)
+ */
 unsigned int sysctl_sched_base_slice			= 3000000ULL;
 static unsigned int normalized_sysctl_sched_base_slice	= 3000000ULL;
 
@@ -48,6 +77,18 @@ static unsigned int normalized_sysctl_sched_base_slice	= 3000000ULL;
  * parent will (try to) run first.
  */
 unsigned int sysctl_sched_child_runs_first __read_mostly;
+
+/*
+ * SCHED_OTHER wake-up granularity.
+ *
+ * This option delays the preemption effects of decoupled workloads
+ * and reduces their over-scheduling. Synchronous workloads will still
+ * have immediate wakeup/sleep latencies.
+ *
+ * (default: 1 msec * (1 + ilog(ncpus)), units: nanoseconds)
+ */
+unsigned int sysctl_sched_wakeup_granularity			= 1000000UL;
+static unsigned int normalized_sysctl_sched_wakeup_granularity	= 1000000UL;
 
 const_debug unsigned int sysctl_sched_migration_cost	= 500000UL;
 
@@ -168,6 +209,9 @@ static void update_sysctl(void)
 #define SET_SYSCTL(name) \
 	(sysctl_##name = (factor) * normalized_sysctl_##name)
 	SET_SYSCTL(sched_base_slice);
+	SET_SYSCTL(sched_min_granularity);
+	SET_SYSCTL(sched_latency);
+	SET_SYSCTL(sched_wakeup_granularity);
 #undef SET_SYSCTL
 }
 
@@ -800,6 +844,16 @@ struct sched_entity *__pick_first_entity(struct cfs_rq *cfs_rq)
 	return __node_2_se(left);
 }
 
+static struct sched_entity *__pick_next_entity(struct sched_entity *se)
+{
+	struct rb_node *next = rb_next(&se->run_node);
+
+	if (!next)
+		return NULL;
+
+	return __node_2_se(next);
+}
+
 /*
  * Earliest Eligible Virtual Deadline First
  *
@@ -947,14 +1001,84 @@ int sched_update_scaling(void)
 {
 	unsigned int factor = get_update_sysctl_factor();
 
+	sched_nr_latency = DIV_ROUND_UP(sysctl_sched_latency,
+					sysctl_sched_min_granularity);
+
 #define WRT_SYSCTL(name) \
 	(normalized_sysctl_##name = sysctl_##name / (factor))
 	WRT_SYSCTL(sched_base_slice);
+	WRT_SYSCTL(sched_min_granularity);
+	WRT_SYSCTL(sched_latency);
+	WRT_SYSCTL(sched_wakeup_granularity);
 #undef WRT_SYSCTL
 
 	return 0;
 }
 #endif
+
+/*
+ * The idea is to set a period in which each task runs once.
+ *
+ * When there are too many tasks (sched_nr_latency) we have to stretch
+ * this period because otherwise the slices get too small.
+ *
+ * p = (nr <= nl) ? l : l*nr/nl
+ */
+static u64 __sched_period(unsigned long nr_running)
+{
+	if (unlikely(nr_running > sched_nr_latency))
+		return nr_running * sysctl_sched_min_granularity;
+	else
+		return sysctl_sched_latency;
+}
+
+/*
+ * We calculate the wall-time slice from the period by taking a part
+ * proportional to the weight.
+ *
+ * s = p*P[w/rw]
+ */
+static u64 sched_slice(struct cfs_rq *cfs_rq, struct sched_entity *se)
+{
+	unsigned int nr_running = cfs_rq->nr_running;
+	u64 slice;
+
+	if (sched_feat(ALT_PERIOD))
+		nr_running = rq_of(cfs_rq)->cfs.h_nr_running;
+
+	slice = __sched_period(nr_running + !se->on_rq);
+
+	for_each_sched_entity(se) {
+		struct load_weight *load;
+		struct load_weight lw;
+
+		cfs_rq = cfs_rq_of(se);
+		load = &cfs_rq->load;
+
+		if (unlikely(!se->on_rq)) {
+			lw = cfs_rq->load;
+
+			update_load_add(&lw, se->load.weight);
+			load = &lw;
+		}
+		slice = __calc_delta(slice, se->load.weight, load);
+	}
+
+	if (sched_feat(BASE_SLICE))
+		slice = max(slice, (u64)sysctl_sched_min_granularity);
+
+	return slice;
+}
+
+/*
+ * We calculate the vruntime slice of a to-be-inserted task.
+ *
+ * vs = s/w
+ */
+static u64 sched_vslice(struct cfs_rq *cfs_rq, struct sched_entity *se)
+{
+	return calc_delta_fair(sched_slice(cfs_rq, se), se);
+}
 
 static void clear_buddies(struct cfs_rq *cfs_rq, struct sched_entity *se);
 
@@ -982,7 +1106,7 @@ static void update_deadline(struct cfs_rq *cfs_rq, struct sched_entity *se)
 	/*
 	 * The task has consumed its request, reschedule.
 	 */
-	if (cfs_rq->nr_running > 1) {
+	if (sched_feat(EEVDF) && cfs_rq->nr_running > 1) {
 		resched_curr(rq_of(cfs_rq));
 		clear_buddies(cfs_rq, se);
 	}
@@ -4635,90 +4759,180 @@ static inline void update_misfit_status(struct task_struct *p, struct rq *rq) {}
 
 #endif /* CONFIG_SMP */
 
+
+static void check_spread(struct cfs_rq *cfs_rq, struct sched_entity *se)
+{
+#ifdef CONFIG_SCHED_DEBUG
+	s64 d = se->vruntime - cfs_rq->min_vruntime;
+
+	if (d < 0)
+		d = -d;
+
+	if (d > 3*sysctl_sched_latency)
+		schedstat_inc(cfs_rq->nr_spread_over);
+#endif
+}
+
+static inline bool entity_is_long_sleeper(struct sched_entity *se)
+{
+	struct cfs_rq *cfs_rq;
+	u64 sleep_time;
+
+	if (se->exec_start == 0)
+		return false;
+
+	cfs_rq = cfs_rq_of(se);
+
+	sleep_time = rq_clock_task(rq_of(cfs_rq));
+
+	/* Happen while migrating because of clock task divergence */
+	if (sleep_time <= se->exec_start)
+		return false;
+
+	sleep_time -= se->exec_start;
+	if (sleep_time > ((1ULL << 63) / scale_load_down(NICE_0_LOAD)))
+		return true;
+
+	return false;
+}
+
 static void
 place_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
 {
 	u64 vslice = calc_delta_fair(se->slice, se);
-	u64 vruntime = avg_vruntime(cfs_rq);
+	u64 vruntime = cfs_rq->min_vruntime;
 	s64 lag = 0;
 
-	/*
-	 * Due to how V is constructed as the weighted average of entities,
-	 * adding tasks with positive lag, or removing tasks with negative lag
-	 * will move 'time' backwards, this can screw around with the lag of
-	 * other tasks.
-	 *
-	 * EEVDF: placement strategy #1 / #2
-	 */
-	if (sched_feat(PLACE_LAG) && cfs_rq->nr_running) {
-		struct sched_entity *curr = cfs_rq->curr;
-		unsigned long load;
-
-		lag = se->vlag;
+	if (sched_feat(EEVDF)) {
+		vruntime = avg_vruntime(cfs_rq);
 
 		/*
-		 * If we want to place a task and preserve lag, we have to
-		 * consider the effect of the new entity on the weighted
-		 * average and compensate for this, otherwise lag can quickly
-		 * evaporate.
-		 *
-		 * Lag is defined as:
-		 *
-		 *   lag_i = S - s_i = w_i * (V - v_i)
-		 *
-		 * To avoid the 'w_i' term all over the place, we only track
-		 * the virtual lag:
-		 *
-		 *   vl_i = V - v_i <=> v_i = V - vl_i
-		 *
-		 * And we take V to be the weighted average of all v:
-		 *
-		 *   V = (\Sum w_j*v_j) / W
-		 *
-		 * Where W is: \Sum w_j
-		 *
-		 * Then, the weighted average after adding an entity with lag
-		 * vl_i is given by:
-		 *
-		 *   V' = (\Sum w_j*v_j + w_i*v_i) / (W + w_i)
-		 *      = (W*V + w_i*(V - vl_i)) / (W + w_i)
-		 *      = (W*V + w_i*V - w_i*vl_i) / (W + w_i)
-		 *      = (V*(W + w_i) - w_i*l) / (W + w_i)
-		 *      = V - w_i*vl_i / (W + w_i)
-		 *
-		 * And the actual lag after adding an entity with vl_i is:
-		 *
-		 *   vl'_i = V' - v_i
-		 *         = V - w_i*vl_i / (W + w_i) - (V - vl_i)
-		 *         = vl_i - w_i*vl_i / (W + w_i)
-		 *
-		 * Which is strictly less than vl_i. So in order to preserve lag
-		 * we should inflate the lag before placement such that the
-		 * effective lag after placement comes out right.
-		 *
-		 * As such, invert the above relation for vl'_i to get the vl_i
-		 * we need to use such that the lag after placement is the lag
-		 * we computed before dequeue.
-		 *
-		 *   vl'_i = vl_i - w_i*vl_i / (W + w_i)
-		 *         = ((W + w_i)*vl_i - w_i*vl_i) / (W + w_i)
-		 *
-		 *   (W + w_i)*vl'_i = (W + w_i)*vl_i - w_i*vl_i
-		 *                   = W*vl_i
-		 *
-		 *   vl_i = (W + w_i)*vl'_i / W
-		 */
-		load = cfs_rq->avg_load;
-		if (curr && curr->on_rq)
-			load += scale_load_down(curr->load.weight);
+		* Due to how V is constructed as the weighted average of entities,
+		* adding tasks with positive lag, or removing tasks with negative lag
+		* will move 'time' backwards, this can screw around with the lag of
+		* other tasks.
+		*
+		* EEVDF: placement strategy #1 / #2
+		*/
+		if (sched_feat(PLACE_LAG) && cfs_rq->nr_running) {
+			struct sched_entity *curr = cfs_rq->curr;
+			unsigned long load;
 
-		lag *= load + scale_load_down(se->load.weight);
-		if (WARN_ON_ONCE(!load))
-			load = 1;
-		lag = div_s64(lag, load);
+			lag = se->vlag;
+
+			/*
+			* If we want to place a task and preserve lag, we have to
+			* consider the effect of the new entity on the weighted
+			* average and compensate for this, otherwise lag can quickly
+			* evaporate.
+			*
+			* Lag is defined as:
+			*
+			*   lag_i = S - s_i = w_i * (V - v_i)
+			*
+			* To avoid the 'w_i' term all over the place, we only track
+			* the virtual lag:
+			*
+			*   vl_i = V - v_i <=> v_i = V - vl_i
+			*
+			* And we take V to be the weighted average of all v:
+			*
+			*   V = (\Sum w_j*v_j) / W
+			*
+			* Where W is: \Sum w_j
+			*
+			* Then, the weighted average after adding an entity with lag
+			* vl_i is given by:
+			*
+			*   V' = (\Sum w_j*v_j + w_i*v_i) / (W + w_i)
+			*      = (W*V + w_i*(V - vl_i)) / (W + w_i)
+			*      = (W*V + w_i*V - w_i*vl_i) / (W + w_i)
+			*      = (V*(W + w_i) - w_i*l) / (W + w_i)
+			*      = V - w_i*vl_i / (W + w_i)
+			*
+			* And the actual lag after adding an entity with vl_i is:
+			*
+			*   vl'_i = V' - v_i
+			*         = V - w_i*vl_i / (W + w_i) - (V - vl_i)
+			*         = vl_i - w_i*vl_i / (W + w_i)
+			*
+			* Which is strictly less than vl_i. So in order to preserve lag
+			* we should inflate the lag before placement such that the
+			* effective lag after placement comes out right.
+			*
+			* As such, invert the above relation for vl'_i to get the vl_i
+			* we need to use such that the lag after placement is the lag
+			* we computed before dequeue.
+			*
+			*   vl'_i = vl_i - w_i*vl_i / (W + w_i)
+			*         = ((W + w_i)*vl_i - w_i*vl_i) / (W + w_i)
+			*
+			*   (W + w_i)*vl'_i = (W + w_i)*vl_i - w_i*vl_i
+			*                   = W*vl_i
+			*
+			*   vl_i = (W + w_i)*vl'_i / W
+			*/
+			load = cfs_rq->avg_load;
+			if (curr && curr->on_rq)
+				load += scale_load_down(curr->load.weight);
+
+			lag *= load + scale_load_down(se->load.weight);
+			if (WARN_ON_ONCE(!load))
+				load = 1;
+			lag = div_s64(lag, load);
+		}
+
+		se->vruntime = vruntime - lag;
+	} else {
+		int initial = flags & ENQUEUE_INITIAL;
+
+		/*
+		* The 'current' period is already promised to the current tasks,
+		* however the extra weight of the new task will slow them down a
+		* little, place the new task so that it fits in the slot that
+		* stays open at the end.
+		*/
+		if (initial && sched_feat(START_DEBIT))
+			vruntime += sched_vslice(cfs_rq, se);
+
+		/* sleeps up to a single latency don't count. */
+		if (!initial) {
+			unsigned long thresh = sysctl_sched_latency;
+
+			/*
+			* Halve their sleep time's effect, to allow
+			* for a gentler effect of sleepers:
+			*/
+			if (sched_feat(GENTLE_FAIR_SLEEPERS))
+				thresh >>= 1;
+
+			vruntime -= thresh;
+		}
+
+		/*
+		* Pull vruntime of the entity being placed to the base level of
+		* cfs_rq, to prevent boosting it if placed backwards.
+		* However, min_vruntime can advance much faster than real time, with
+		* the extreme being when an entity with the minimal weight always runs
+		* on the cfs_rq. If the waking entity slept for a long time, its
+		* vruntime difference from min_vruntime may overflow s64 and their
+		* comparison may get inversed, so ignore the entity's original
+		* vruntime in that case.
+		* The maximal vruntime speedup is given by the ratio of normal to
+		* minimal weight: scale_load_down(NICE_0_LOAD) / MIN_SHARES.
+		* When placing a migrated waking entity, its exec_start has been set
+		* from a different rq. In order to take into account a possible
+		* divergence between new and prev rq's clocks task because of irq and
+		* stolen time, we take an additional margin.
+		* So, cutting off on the sleep time of
+		*     2^63 / scale_load_down(NICE_0_LOAD) ~ 104 days
+		* should be safe.
+		*/
+		if (entity_is_long_sleeper(se))
+			se->vruntime = vruntime;
+		else
+			se->vruntime = max_vruntime(se->vruntime, vruntime);
 	}
-
-	se->vruntime = vruntime - lag;
 
 	/*
 	 * When joining the competition; the exisiting tasks will be,
@@ -4759,16 +4973,28 @@ static inline void check_schedstat_required(void)
 static void
 enqueue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
 {
+	bool renorm = !(flags & ENQUEUE_WAKEUP) || (flags & ENQUEUE_MIGRATED);
 	bool curr = cfs_rq->curr == se;
 
 	/*
 	 * If we're the current task, we must renormalise before calling
 	 * update_curr().
 	 */
-	if (curr)
+	if (sched_feat(EEVDF) && curr)
 		place_entity(cfs_rq, se, flags);
+	else if (!sched_feat(EEVDF) && renorm && curr) 
+		se->vruntime += cfs_rq->min_vruntime;
 
 	update_curr(cfs_rq);
+
+	/*
+	 * Otherwise, renormalise after, such that we're placed at the current
+	 * moment in time, instead of some random moment in the past. Being
+	 * placed in the past could significantly boost this task to the
+	 * fairness detriment of existing tasks.
+	 */
+	if (!sched_feat(EEVDF) && renorm && !curr)
+		se->vruntime += cfs_rq->min_vruntime;
 
 	/*
 	 * When enqueuing a sched_entity, we must:
@@ -4791,10 +5017,13 @@ enqueue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
 	 * XXX now that the entity has been re-weighted, and it's lag adjusted,
 	 * we can place the entity.
 	 */
-	if (!curr)
+	if (sched_feat(EEVDF) && !curr)
 		place_entity(cfs_rq, se, flags);
 
 	account_entity_enqueue(cfs_rq, se);
+
+	if (!sched_feat(EEVDF) && flags & ENQUEUE_WAKEUP)
+		place_entity(cfs_rq, se, flags);
 
 	/* Entity has migrated, no longer consider this task hot */
 	if (flags & ENQUEUE_MIGRATED)
@@ -4802,14 +5031,31 @@ enqueue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
 
 	check_schedstat_required();
 	update_stats_enqueue(cfs_rq, se, flags);
+	if (!sched_feat(EEVDF))
+		check_spread(cfs_rq, se);
+
 	if (!curr)
 		__enqueue_entity(cfs_rq, se);
 	se->on_rq = 1;
 
+	if (!sched_feat(EEVDF) && (cfs_rq->nr_running == 1 || cfs_bandwidth_used()))
+		list_add_leaf_cfs_rq(cfs_rq);
+
 	if (cfs_rq->nr_running == 1) {
 		check_enqueue_throttle(cfs_rq);
-		if (!throttled_hierarchy(cfs_rq))
+		if (sched_feat(EEVDF) && !throttled_hierarchy(cfs_rq))
 			list_add_leaf_cfs_rq(cfs_rq);
+	}
+}
+
+static void __clear_buddies_last(struct sched_entity *se)
+{
+	for_each_sched_entity(se) {
+		struct cfs_rq *cfs_rq = cfs_rq_of(se);
+		if (cfs_rq->last != se)
+			break;
+
+		cfs_rq->last = NULL;
 	}
 }
 
@@ -4824,10 +5070,27 @@ static void __clear_buddies_next(struct sched_entity *se)
 	}
 }
 
+static void __clear_buddies_skip(struct sched_entity *se)
+{
+	for_each_sched_entity(se) {
+		struct cfs_rq *cfs_rq = cfs_rq_of(se);
+		if (cfs_rq->skip != se)
+			break;
+
+		cfs_rq->skip = NULL;
+	}
+}
+
 static void clear_buddies(struct cfs_rq *cfs_rq, struct sched_entity *se)
 {
+	if (!sched_feat(EEVDF) && cfs_rq->last == se)
+		__clear_buddies_last(se);
+
 	if (cfs_rq->next == se)
 		__clear_buddies_next(se);
+	
+	if (!sched_feat(EEVDF) && cfs_rq->skip == se)
+		__clear_buddies_skip(se);
 }
 
 static __always_inline void return_cfs_rq_runtime(struct cfs_rq *cfs_rq);
