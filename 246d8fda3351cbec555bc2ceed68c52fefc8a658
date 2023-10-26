@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35684a5c_fe3cf915",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-chinchou.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2023-10-26T02:20:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "969136ce_e64f65be",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 17
+      },
+      "revId": "246d8fda3351cbec555bc2ceed68c52fefc8a658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b3665e2_5836ac32",
@@ -61,6 +85,30 @@
       "writtenOn": "2023-10-25T19:23:06Z",
       "side": 1,
       "message": "GPIO_ACTIVE_LOW",
+      "range": {
+        "startLine": 213,
+        "startChar": 24,
+        "endLine": 213,
+        "endChar": 25
+      },
+      "revId": "246d8fda3351cbec555bc2ceed68c52fefc8a658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89fdf9ca_87956787",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-chinchou.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2023-10-26T02:20:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b3665e2_5836ac32",
       "range": {
         "startLine": 213,
         "startChar": 24,
