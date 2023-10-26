@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2acba2b3_ee33a66d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-chinchou-sku0.dts",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-10-26T03:12:00Z",
+      "side": 1,
+      "message": "instead of disable it here, please remove touchscreen in chinchou.dtsi, and only add touchscreen to chinchou-sku16.dts",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 12
+      },
+      "revId": "291cea0de8049ed27b8e1025de1969b61c787a87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f1ee958_02e6802c",
         "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-chinchou.dtsi",
         "patchSetId": 9
