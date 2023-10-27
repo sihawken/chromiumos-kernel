@@ -34,6 +34,23 @@
       "parentUuid": "e24a61f2_0d4671f2",
       "revId": "fcbcd83f79a965662ab80782448d8d0cf8baa290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f2a0ca6_e3d1f17d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-10-27T21:32:37Z",
+      "side": 1,
+      "message": "Did cq abort the most recent run ? Almost looks like it.",
+      "revId": "fcbcd83f79a965662ab80782448d8d0cf8baa290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
