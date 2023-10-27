@@ -16,6 +16,23 @@
       "message": "Not that it matters in this old branch, but we really should not make changes to chromeos/ directories as part of a merge. In chromeos-6.1, it would mess up the upcoming rebase significantly. Please keep that in mind when making such changes as part of a merge.",
       "revId": "1b9411039d4f4bbb838f82a5b131c24d43d0e228",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "549da655_1344b4e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-10-27T16:45:30Z",
+      "side": 1,
+      "message": "On top of my previous comment, are all those configuration changes really warranted ? They seem to be excessive to me.",
+      "revId": "1b9411039d4f4bbb838f82a5b131c24d43d0e228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
