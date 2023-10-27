@@ -16,6 +16,23 @@
       "message": "Essentially a cherrypick of: https://crrev.com/c/4812817",
       "revId": "474381d07ab23e33f182e3a43e55577e9210ae3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ab2ffc_69c76dd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-10-27T18:43:04Z",
+      "side": 1,
+      "message": "Mind linking UPSTREAM-TASK to b/308177821 for the commits in this series?",
+      "revId": "474381d07ab23e33f182e3a43e55577e9210ae3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
