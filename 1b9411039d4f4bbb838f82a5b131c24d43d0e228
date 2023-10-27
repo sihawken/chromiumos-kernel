@@ -84,6 +84,23 @@
       "message": "ha, you are not the only one that got confused by that. I had to look in the git history and see that another CL was landed on this otherwise quiet branch.",
       "revId": "1b9411039d4f4bbb838f82a5b131c24d43d0e228",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33b37d41_6884b02a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2023-10-27T17:46:42Z",
+      "side": 1,
+      "message": "seems like a bug/limitation, that the difference between patch 1 \u0026 patch 2 is showing this.",
+      "revId": "1b9411039d4f4bbb838f82a5b131c24d43d0e228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
