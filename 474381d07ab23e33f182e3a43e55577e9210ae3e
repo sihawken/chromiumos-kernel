@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c348721_2640aa55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-10-27T17:45:17Z",
+      "side": 1,
+      "message": "Essentially a cherrypick of: https://crrev.com/c/4812817",
+      "revId": "474381d07ab23e33f182e3a43e55577e9210ae3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
