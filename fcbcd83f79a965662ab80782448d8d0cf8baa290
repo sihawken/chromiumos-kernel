@@ -16,6 +16,24 @@
       "message": "Still no idea why/how the BT patch could cause a problem. But I guess it is what it is.",
       "revId": "fcbcd83f79a965662ab80782448d8d0cf8baa290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6676eb53_88feba9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-10-27T18:26:42Z",
+      "side": 1,
+      "message": "The same BT patch made it into chromeos-4.14, so I suspect that branch is now broken.",
+      "parentUuid": "e24a61f2_0d4671f2",
+      "revId": "fcbcd83f79a965662ab80782448d8d0cf8baa290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
