@@ -67,6 +67,23 @@
       "message": "Hmpf. Never mind. I compared patchset 1 against patchset 2. Please ignore all my comments.",
       "revId": "1b9411039d4f4bbb838f82a5b131c24d43d0e228",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8ea5018_ebc9c24e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2023-10-27T17:45:43Z",
+      "side": 1,
+      "message": "ha, you are not the only one that got confused by that. I had to look in the git history and see that another CL was landed on this otherwise quiet branch.",
+      "revId": "1b9411039d4f4bbb838f82a5b131c24d43d0e228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
