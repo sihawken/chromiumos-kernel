@@ -34,6 +34,24 @@
       "parentUuid": "331147fe_e116cae5",
       "revId": "6239768fae8d214b912b283d43f25bce9f56344a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f9194f_a47f512f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-10-27T18:20:16Z",
+      "side": 1,
+      "message": "Thanks. But there are still conflict markers in amdgpu_dma_buf.c",
+      "parentUuid": "e928b3c0_151ed002",
+      "revId": "6239768fae8d214b912b283d43f25bce9f56344a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
