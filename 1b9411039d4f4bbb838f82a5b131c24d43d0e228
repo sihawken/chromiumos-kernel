@@ -50,6 +50,23 @@
       "message": "more questions ... why would out-of-tree code (drivers/gpu/drm/img-rogue/1.17/) change that much in a merge ?",
       "revId": "1b9411039d4f4bbb838f82a5b131c24d43d0e228",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77812a87_9737e092",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-10-27T16:47:43Z",
+      "side": 1,
+      "message": "Hmpf. Never mind. I compared patchset 1 against patchset 2. Please ignore all my comments.",
+      "revId": "1b9411039d4f4bbb838f82a5b131c24d43d0e228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
