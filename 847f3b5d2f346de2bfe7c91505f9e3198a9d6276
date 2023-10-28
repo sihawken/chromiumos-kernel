@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "578c71e1_1809e593",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-10-28T14:12:49Z",
+      "side": 1,
+      "message": "Looks like CQ is building rust from scratch to run this test, and that takes too long and is aborted. Typical CQ snafu.",
+      "revId": "847f3b5d2f346de2bfe7c91505f9e3198a9d6276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
