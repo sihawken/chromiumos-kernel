@@ -111,6 +111,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81363f12_8a1e5d8d",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 7315,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-30T02:38:58Z",
+      "side": 1,
+      "message": "Could we create a function to pair with `register_sub_drivers`?\n\nBtw, don\u0027t we also need to unregister the yuv driver?",
+      "range": {
+        "startLine": 7311,
+        "startChar": 0,
+        "endLine": 7315,
+        "endChar": 42
+      },
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9aaf2115_b353fc99",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
         "patchSetId": 7
