@@ -90,6 +90,29 @@
       "message": "Do we need this line? I see it\u0027s not used in this file.",
       "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "873628fa_9cc3c801",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam_vb2-dma-contig.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-10-30T01:52:57Z",
+      "side": 1,
+      "message": "I think we need to implement these commented out functions so that the driver can support MMAP and USER_PTR buffer types. I think it is required for upstreaming even if we don\u0027t use it in our HAL.\n\nWhat about use vb2_dma_contig_memops instead of duplicating all the code? And use DMA_BUF_IOCTL_SYNC in the userspace whenever necessary.",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 21
+      },
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
