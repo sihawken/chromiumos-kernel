@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "504eaaf7_9008b9a8",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 5558,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-30T01:18:32Z",
+      "side": 1,
+      "message": "Will this function be populated in a later CL?\n\nDo we really need these runtime callbacks in this CL? If we need to keep them, I think you might want to mark it as `__maybe_unused`?",
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cce27f9_231c5014",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 7205,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-30T01:18:32Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we return with an ERROR if this fails?",
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a920ad5_77899adb",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 7218,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-30T01:18:32Z",
+      "side": 1,
+      "message": "How about this one? Can this driver operate properly even if the call to `dma_set_max_seg_size` fails?",
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
