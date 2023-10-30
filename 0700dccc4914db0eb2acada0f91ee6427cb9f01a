@@ -77,6 +77,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3d26e85_939b8f19",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 7125,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-30T05:58:12Z",
+      "side": 1,
+      "message": "Is this driver something special? I\u0027m just wondering why does this driver not handled in `mtk_cam_match_add`?",
+      "range": {
+        "startLine": 7125,
+        "startChar": 33,
+        "endLine": 7125,
+        "endChar": 44
+      },
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5cce27f9_231c5014",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
         "patchSetId": 7
@@ -105,6 +128,29 @@
       "writtenOn": "2023-10-30T01:18:32Z",
       "side": 1,
       "message": "How about this one? Can this driver operate properly even if the call to `dma_set_max_seg_size` fails?",
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7f0ff3c_e0f3cd3a",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 7289,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-30T05:58:12Z",
+      "side": 1,
+      "message": "This feels a bit strange to me. The match is internally added in `register_sub_drivers`, but the clean up here is doing the `remove` explicitly. Would it be possible to stick with just one way?\n\nAnother question is: don\u0027t we need to also call `component_master_del()` in this case?",
+      "range": {
+        "startLine": 7288,
+        "startChar": 0,
+        "endLine": 7289,
+        "endChar": 27
+      },
       "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -168,6 +214,29 @@
       "writtenOn": "2023-10-30T01:37:17Z",
       "side": 1,
       "message": "Do we need this line? I see it\u0027s not used in this file.",
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6dd89f8_c390372e",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-30T05:58:12Z",
+      "side": 1,
+      "message": "I would split this into two functions: `mtk_cam_pad_fmt_enable` anrd `mtk_cam_pad_fmt_disable` since the current caller seems to just pass a constant (`true` or `false`) to `enable`.",
+      "range": {
+        "startLine": 723,
+        "startChar": 0,
+        "endLine": 724,
+        "endChar": 17
+      },
       "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
