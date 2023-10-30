@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97250ed3_d44a0fd0",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/imgsensor-user.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-30T01:37:17Z",
+      "side": 1,
+      "message": "please clean up any unused code if there is no good reason to keep it.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 14
+      },
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "504eaaf7_9008b9a8",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
         "patchSetId": 7
@@ -48,6 +71,23 @@
       "writtenOn": "2023-10-30T01:18:32Z",
       "side": 1,
       "message": "How about this one? Can this driver operate properly even if the call to `dma_set_max_seg_size` fails?",
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8d3b5a7_905a17ae",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-30T01:37:17Z",
+      "side": 1,
+      "message": "Do we need this line? I see it\u0027s not used in this file.",
       "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
