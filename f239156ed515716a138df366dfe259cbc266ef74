@@ -52,6 +52,24 @@
       "parentUuid": "b047fc65_b0b33119",
       "revId": "f239156ed515716a138df366dfe259cbc266ef74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f8c5c0e_02abd08a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-10-31T02:22:34Z",
+      "side": 1,
+      "message": "I think there\u0027s no CrOS users. I only find android\u0027s lib fuse was using the feature bit, but there are using the 31th bit or 63th bit depending on kernel version. Probably, we do not need to update anything.",
+      "parentUuid": "8d9e4e2a_869b8a19",
+      "revId": "f239156ed515716a138df366dfe259cbc266ef74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
