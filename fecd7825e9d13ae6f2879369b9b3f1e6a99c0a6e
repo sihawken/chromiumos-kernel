@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70bc9aa7_5567200d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2023-10-31T13:21:19Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8765731949896187809) is being automatically retried for the following reasons:\n- Some child builders are now retryable:reven-vmtest-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "fecd7825e9d13ae6f2879369b9b3f1e6a99c0a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
