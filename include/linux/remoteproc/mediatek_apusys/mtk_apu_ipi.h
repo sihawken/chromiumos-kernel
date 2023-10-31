@@ -63,6 +63,14 @@ struct mtk_share_obj {
 	u8 share_buf[APU_SHARE_BUFFER_SIZE];
 };
 
+struct apu_ipi_work {
+	struct work_struct work;
+	struct mtk_apu *apu;
+	unsigned int ipi_id;
+	unsigned int ipi_msg_len;
+	u8 *buffer;
+};
+
 void apu_ipi_remove(struct mtk_apu *apu);
 int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu);
 int apu_ipi_register(struct mtk_apu *apu, u32 id, ipi_handler_t handler,
