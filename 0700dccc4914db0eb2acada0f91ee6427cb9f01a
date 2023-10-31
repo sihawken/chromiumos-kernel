@@ -26,6 +26,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "631bde79_9fbfb8c2",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-plat-util.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-31T09:31:09Z",
+      "side": 1,
+      "message": "Does this have to be a module? And why do we need this wrapping layer when only one of MT8188/MT8195 specific files seems to be compiled in?",
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1981ba47_fa28d0f4",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-sv.c",
         "patchSetId": 7
@@ -37,6 +54,23 @@
       "writtenOn": "2023-10-30T02:13:05Z",
       "side": 1,
       "message": "As per https://docs.kernel.org/power/runtime_pm.html, doesn\u0027t this require `pm_runtime_dont_use_autosuspend` in `remove`?",
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e3ff027_9b55e1d6",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-31T09:31:09Z",
+      "side": 1,
+      "message": "Why do we need this?",
       "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
