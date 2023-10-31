@@ -87,6 +87,24 @@
       "message": "I see, I think this is Android upstream patch \n\nhttps://android.googlesource.com/kernel/common-patches/+/refs/heads/main/android-mainline/ANDROID-fs-fuse-Use-extended-init-flags-for-FUSE_PASSTHROUGH.patch",
       "revId": "f239156ed515716a138df366dfe259cbc266ef74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41657734_491e4fa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-10-31T07:22:30Z",
+      "side": 1,
+      "message": "For v6.1 the FUSE_KERNEL_VERSION is 7 and FUSE_KERNEL_MINOR_VERSION 37, so set the bit in 63th position is correct.",
+      "parentUuid": "927e617b_d159485c",
+      "revId": "f239156ed515716a138df366dfe259cbc266ef74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
