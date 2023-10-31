@@ -34,6 +34,24 @@
       "parentUuid": "bc24d807_91ce75a3",
       "revId": "f239156ed515716a138df366dfe259cbc266ef74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d9e4e2a_869b8a19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2023-10-31T02:05:03Z",
+      "side": 1,
+      "message": "ah ok, I was confused. So this needs to agree with the userland changes. what CrOS users are there? we probably need to update them.",
+      "parentUuid": "b047fc65_b0b33119",
+      "revId": "f239156ed515716a138df366dfe259cbc266ef74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
