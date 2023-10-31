@@ -16,6 +16,24 @@
       "message": "Do we use this feature on termina kernels ? If we do we need to think about transition. Is this used inside the kernel? If so we might want to keep a compatibility layer (support both) until the roll completes.",
       "revId": "f239156ed515716a138df366dfe259cbc266ef74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b047fc65_b0b33119",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-10-31T01:59:33Z",
+      "side": 1,
+      "message": "This feature is not used in guest kernel, so not related to crosvm. Could you explain about the compatibility layer, I\u0027m not sure what it is.",
+      "parentUuid": "bc24d807_91ce75a3",
+      "revId": "f239156ed515716a138df366dfe259cbc266ef74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
