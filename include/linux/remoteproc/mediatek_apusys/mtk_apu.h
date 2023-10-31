@@ -8,6 +8,7 @@
 #include <linux/platform_device.h>
 #include <linux/spinlock.h>
 #include <linux/mailbox_client.h>
+#include <linux/workqueue.h>
 
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_debug.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_ipi.h>
@@ -136,6 +137,7 @@ struct mtk_apu {
 	bool ipi_id_ack[APU_IPI_MAX]; /* per-ipi ack */
 	bool ipi_inbound_locked;
 	bool bypass_pwr_off_chk;
+	struct workqueue_struct *mbox_rx_wq;
 	wait_queue_head_t ack_wq; /* for waiting for ipi ack */
 
 	/* ipi share buffer */

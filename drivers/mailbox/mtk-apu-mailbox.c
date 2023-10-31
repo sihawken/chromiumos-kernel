@@ -14,6 +14,7 @@
 #define OUTBOX_IRQ	(0xc4)
 #define INBOX_IRQ_MASK	(0xd0)
 
+/* APU mailbox only use 4 slots to send and receive data*/
 #define MSG_MBOX_SLOTS	(4)
 
 struct mtk_apu_mailbox {
@@ -46,6 +47,7 @@ static int mtk_apu_mailbox_send_data(struct mbox_chan *chan, void *data)
 	int i;
 
 	/*
+	 *	The first zero bit indicate the tail of the data slots.
 	 *	Set lowest MSG_MBOX_SLOTS-1 bits to 1, trigger the mtk_apu_mailbox
 	 *	to send data after write MSG_MBOX_SLOT message.
 	 */
@@ -111,7 +113,7 @@ static int mtk_apu_mailbox_probe(struct platform_device *pdev)
 		return irq;
 	}
 
-	ret = devm_request_threaded_irq(dev, irq, NULL, mtk_apu_mailbox_threaded_irq, IRQF_ONESHOT,
+	ret = devm_request_irq(dev, irq, mtk_apu_mailbox_threaded_irq, IRQF_ONESHOT,
 					dev_name(dev), mbox);
 	if (ret) {
 		dev_err(dev, "Failed to register mtk apu mailbox IRQ: %d\n", ret);

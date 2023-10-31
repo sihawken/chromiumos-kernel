@@ -319,13 +319,47 @@ static void apu_init_ipi_handler(void *data, unsigned int len, void *priv)
 	wake_up_interruptible(&apu->run.wq);
 }
 
+static void apu_ipi_handle_bottom(struct work_struct *work)
+{
+	struct apu_ipi_wq_work *wq_work = container_of(work, struct apu_ipi_wq_work, work);
+	struct mtk_apu *apu = wq_work->apu;
+	unsigned int ipi_id = wq_work->ipi_id;
+	unsigned int ipi_msg_len = wq_work->ipi_msg_len;
+
+	mutex_lock(&apu->ipi_desc[ipi_id].lock);
+	if (!apu->ipi_desc[ipi_id].handler) {
+		dev_info(apu->dev, "IPI id=%d is not registered", ipi_id);
+		mutex_unlock(&apu->ipi_desc[ipi_id].lock);
+		return;
+	}
+
+	apu->ipi_desc[ipi_id].handler(wq_work->buffer, ipi_msg_len, apu->ipi_desc[ipi_id].priv);
+	ipi_usage_cnt_update(apu, ipi_id, -1);
+	mutex_unlock(&apu->ipi_desc[ipi_id].lock);
+
+	apu->ipi_id_ack[ipi_id] = true;
+	wake_up(&apu->ack_wq);
+}
+
 static void apu_ipi_handle_rx(struct mbox_client *cl, void *mssg)
 {
 	struct mtk_apu *apu = container_of(cl, struct mtk_apu, cl);
 	struct mtk_share_obj *recv_obj = apu->recv_buf;
 	struct apu_mbox_hdr *hdr = mssg;
-	u8 temp_buf[sizeof(struct mtk_share_obj)];
-	u32 id, len, calc_csum;
+	struct apu_ipi_wq_work *wq_work;
+	u8 *temp_buf;
+	u32 calc_csum;
+
+	if (hdr->id >= APU_IPI_MAX) {
+		dev_info(apu->dev, "no such IPI id = %d", hdr->id);
+		return;
+	}
+
+	if (hdr->len > APU_SHARE_BUFFER_SIZE) {
+		dev_info(apu->dev, "IPI message too long(len %d, max %d)",
+			 hdr->len, APU_SHARE_BUFFER_SIZE);
+		return;
+	}
 
 	if (hdr->serial_no != rx_serial_no) {
 		dev_info(apu->dev, "unmatched serial_no: curr=%u, recv=%u\n",
@@ -333,29 +367,9 @@ static void apu_ipi_handle_rx(struct mbox_client *cl, void *mssg)
 	}
 	rx_serial_no++;
 
-	id = hdr->id;
-	len = hdr->len;
-
-	if (hdr->len > APU_SHARE_BUFFER_SIZE) {
-		dev_info(apu->dev, "IPI message too long(len %d, max %d)",
-			 len, APU_SHARE_BUFFER_SIZE);
-		return;
-	}
-
-	if (id >= APU_IPI_MAX) {
-		dev_info(apu->dev, "no such IPI id = %d", id);
-		return;
-	}
-
-	mutex_lock(&apu->ipi_desc[id].lock);
-	if (!apu->ipi_desc[id].handler) {
-		dev_info(apu->dev, "IPI id=%d is not registered", id);
-		mutex_unlock(&apu->ipi_desc[id].lock);
-		return;
-	}
-
-	memcpy_fromio(temp_buf, &recv_obj->share_buf, len);
-	calc_csum = calculate_csum(temp_buf, len);
+	temp_buf = kzalloc(sizeof(struct mtk_share_obj), GFP_ATOMIC);
+	memcpy_fromio(temp_buf, &recv_obj->share_buf, hdr->len);
+	calc_csum = calculate_csum(temp_buf, hdr->len);
 	if (calc_csum != hdr->csum) {
 		dev_info(apu->dev, "csum error: recv=0x%08x, calc=0x%08x\n",
 			 hdr->csum, calc_csum);
@@ -364,12 +378,13 @@ static void apu_ipi_handle_rx(struct mbox_client *cl, void *mssg)
 #endif
 	}
 
-	apu->ipi_desc[id].handler(temp_buf, len, apu->ipi_desc[id].priv);
-	ipi_usage_cnt_update(apu, id, -1);
-	mutex_unlock(&apu->ipi_desc[id].lock);
-
-	apu->ipi_id_ack[id] = true;
-	wake_up(&apu->ack_wq);
+	wq_work = kzalloc(sizeof(struct apu_ipi_wq_work), GFP_ATOMIC);
+	wq_work->apu = apu;
+	wq_work->ipi_id = hdr->id;
+	wq_work->ipi_msg_len = hdr->len;
+	wq_work->buffer = temp_buf;
+	INIT_WORK(&wq_work->work, apu_ipi_handle_bottom);
+	queue_work(apu->mbox_rx_wq, &wq_work->work);
 }
 
 static int apu_send_ipi(struct platform_device *pdev, u32 id, void *buf,
@@ -545,6 +560,14 @@ int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 
 	init_waitqueue_head(&apu->run.wq);
 	init_waitqueue_head(&apu->ack_wq);
+
+	/* Init APU mbox callback bottom half workqueue */
+	apu->mbox_rx_wq = create_workqueue("mtk_apu_mbox_rx_wq");
+	if (!apu->mbox_rx_wq) {
+		dev_err(dev, "cannot create MTK APU mailbox workqueue\n");
+		ret = -ENOMEM;
+		return ret;
+	}
 
 	/* APU initialization IPI register */
 	ret = apu_ipi_register(apu, APU_IPI_INIT, apu_init_ipi_handler, apu);
