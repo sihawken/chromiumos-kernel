@@ -16,6 +16,24 @@
       "message": "Assuming this CL is also needed for 10bit.\n\nIf not, we can bring in these FROMGIT CLs later as UPSTREAM patches.",
       "revId": "919f030d2d05df55c92b3b95030bd600c8fd916e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dbb0f60_c1b2d63a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2023-10-31T01:31:57Z",
+      "side": 1,
+      "message": "This patch is needed, or will leading to encoder test fail.",
+      "parentUuid": "c5e97382_9ee52af9",
+      "revId": "919f030d2d05df55c92b3b95030bd600c8fd916e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
