@@ -122,6 +122,24 @@
       "message": "I think ARC container R would use it but I am not positive why this is working as is.",
       "revId": "f239156ed515716a138df366dfe259cbc266ef74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c6ba6e2_2359695c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2023-10-31T09:58:58Z",
+      "side": 1,
+      "message": "According to @youkichihosoi@chromium.org, we don\u0027t enable FUSE passthrough on container-R because the host kernel is old.",
+      "parentUuid": "0c735b62_555a2ccc",
+      "revId": "f239156ed515716a138df366dfe259cbc266ef74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
