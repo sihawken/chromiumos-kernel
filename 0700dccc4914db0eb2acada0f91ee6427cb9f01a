@@ -346,6 +346,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5a3c10a_20fd488f",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-01T07:54:16Z",
+      "side": 1,
+      "message": "Why does this driver enable runtime PM? I see no PM ops defined in this file.",
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "873628fa_9cc3c801",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam_vb2-dma-contig.c",
         "patchSetId": 7

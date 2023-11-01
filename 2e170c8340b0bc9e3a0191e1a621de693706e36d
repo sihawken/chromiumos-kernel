@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4313ac3_ad4ed473",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 7097,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-01T07:54:16Z",
+      "side": 1,
+      "message": "Don\u0027t we need some clean-ups? For example, when debug_wq was non-NULL here?",
+      "range": {
+        "startLine": 7096,
+        "startChar": 0,
+        "endLine": 7097,
+        "endChar": 17
+      },
+      "revId": "2e170c8340b0bc9e3a0191e1a621de693706e36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
