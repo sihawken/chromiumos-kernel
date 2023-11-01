@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c05bfa09_7294b8db",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-chinchou-sku1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-11-01T19:56:16Z",
+      "side": 1,
+      "message": "interrupts-extended \u003d \u003c\u0026pio 12 IRQ_TYPE_LEVEL_LOW\u003e;",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 39
+      },
+      "revId": "abedd6fe0a72c0514e802f2d8b9609988c78873f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
