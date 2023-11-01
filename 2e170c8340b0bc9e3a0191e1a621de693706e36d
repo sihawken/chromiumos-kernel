@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72d6987e_a042bd4d",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-11-01T08:16:39Z",
+      "side": 1,
+      "message": "Why do we need this control? I think s_stream will be called in mtk_cam_ctx_stream_on/off anyway.",
+      "range": {
+        "startLine": 1421,
+        "startChar": 0,
+        "endLine": 1425,
+        "endChar": 8
+      },
+      "revId": "2e170c8340b0bc9e3a0191e1a621de693706e36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4313ac3_ad4ed473",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
         "patchSetId": 8
