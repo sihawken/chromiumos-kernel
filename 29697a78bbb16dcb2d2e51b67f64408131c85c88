@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36dde0b3_4097e820",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-11-01T15:56:03Z",
+      "side": 1,
+      "message": "Is this difference intended?\n\n--- a/drivers/media/platform/mediatek/vcodec/mtk_vcodec_enc.c\n+++ b/drivers/media/platform/mediatek/vcodec/mtk_vcodec_enc.c\n+ +    if (ctx-\u003estate \u003d\u003d MTK_STATE_ABORT) {\n- -        mtk_v4l2_err(\"[%d] Call to CMD after unrecoverable error\",\n- -                 ctx-\u003eid);\n+ +        return -EIO;\n+ +    }\n+ +",
+      "revId": "29697a78bbb16dcb2d2e51b67f64408131c85c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
