@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb446ae_c42add2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2023-11-01T15:43:51Z",
+      "side": 1,
+      "message": "Hey there! I\u0027m curious about this change. Why did it fail the Bluetooth test so many times before succeeding with an identical patch set? Any ideas?",
+      "revId": "754055eefb4b7abfdc8b218d4c3a61494d90c2d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
