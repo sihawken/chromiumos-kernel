@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbbefb05_41b8de3e",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-ipi.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-11-01T02:05:44Z",
+      "side": 1,
+      "message": "What is CCD? How does SCP use this FD?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 21
+      },
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "631bde79_9fbfb8c2",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-plat-util.c",
         "patchSetId": 7
