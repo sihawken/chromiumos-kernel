@@ -33,6 +33,24 @@
       "message": "Can you add one-line comment between FUSE_HAS_INODE_DAX and FUSE_PASSTHROUGH? So, we can explain the context for someone who wants to add a new non-upstreamed FUSE flag in the future.",
       "revId": "73c971e8016d8fa8a481e03527d37f029dbb4f84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdb6ed20_b63b48c4",
+        "filename": "include/uapi/linux/fuse.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-11-01T03:05:38Z",
+      "side": 1,
+      "message": "Added one line comment.",
+      "parentUuid": "73aa1b08_661fcbc1",
+      "revId": "73c971e8016d8fa8a481e03527d37f029dbb4f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
