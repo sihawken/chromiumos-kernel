@@ -16,6 +16,24 @@
       "message": "Hey there! I\u0027m curious about this change. Why did it fail the Bluetooth test so many times before succeeding with an identical patch set? Any ideas?",
       "revId": "754055eefb4b7abfdc8b218d4c3a61494d90c2d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c753fc1_6e14ef57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2023-11-01T15:56:24Z",
+      "side": 1,
+      "message": "As far as I know it is an infra bug. Any patch will trigger the test on all kernel versions. You can check b/304410436. The error is not in any way related to the patch.",
+      "parentUuid": "cdb446ae_c42add2a",
+      "revId": "754055eefb4b7abfdc8b218d4c3a61494d90c2d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
