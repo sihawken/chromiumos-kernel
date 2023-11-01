@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57c6b06e_c57cbe6c",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-ctrl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-11-01T07:56:30Z",
+      "side": 1,
+      "message": "I don\u0027t see the sensor drivers support V4L2_CID_FRAME_SYNC. Do we still need these code?\n\nDo we need this \"multi sensor use case\" at all?",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 0
+      },
+      "revId": "2e170c8340b0bc9e3a0191e1a621de693706e36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4313ac3_ad4ed473",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
         "patchSetId": 8
