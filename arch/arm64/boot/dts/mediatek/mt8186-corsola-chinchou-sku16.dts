@@ -18,8 +18,7 @@
 	touchscreen: touchscreen@41 {
 		compatible = "hid-over-i2c";
 		reg = <0x41>;
-		interrupt-parent = <&pio>;
-		interrupts = <12 IRQ_TYPE_LEVEL_LOW>;
+		interrupts-extended = <&pio 12 IRQ_TYPE_LEVEL_LOW>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&touchscreen_pins>;
 		post-power-on-delay-ms = <10>;
