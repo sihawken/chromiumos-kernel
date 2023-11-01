@@ -60,6 +60,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "096392eb_7c7a1ca6",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-11-01T01:38:31Z",
+      "side": 1,
+      "message": "These fmts are not listed in \"is_mtk_format\", is it intended?",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 33
+      },
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c935b11a_962d8653",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-11-01T01:38:31Z",
+      "side": 1,
+      "message": "The description for some formats are missing:\nV4L2_META_FMT_MTISP_PARAMS, V4L2_META_FMT_MTISP_3A etc.",
+      "range": {
+        "startLine": 1470,
+        "startChar": 1,
+        "endLine": 1470,
+        "endChar": 60
+      },
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e3ff027_9b55e1d6",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.h",
         "patchSetId": 7
