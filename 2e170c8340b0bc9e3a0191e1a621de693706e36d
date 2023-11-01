@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b87162b_37b116dd",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-11-01T08:25:03Z",
+      "side": 1,
+      "message": "What is this control used for? I don\u0027t see it used in mtkcam_tinymw or libcamera.",
+      "range": {
+        "startLine": 1426,
+        "startChar": 1,
+        "endLine": 1426,
+        "endChar": 39
+      },
+      "revId": "2e170c8340b0bc9e3a0191e1a621de693706e36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4313ac3_ad4ed473",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
         "patchSetId": 8
