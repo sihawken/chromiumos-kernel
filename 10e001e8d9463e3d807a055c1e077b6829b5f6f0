@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2dc7f9d_c3688164",
+        "filename": "kernel/bpf/btf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6476,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-11-02T20:20:43Z",
+      "side": 1,
+      "message": "I would suggest something like\n```\n        bool arg_dynptr \u003d IS_ENABLED(CONFIG_BPF_DYNPTR) \u0026\u0026 ...\n```\nto reduce the number of changes.",
+      "revId": "10e001e8d9463e3d807a055c1e077b6829b5f6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50942fac_afdea20f",
+        "filename": "kernel/bpf/verifier.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6192,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-11-02T20:20:43Z",
+      "side": 1,
+      "message": "How about\n```\n     if (!IS_ENABLED(CONFIG_BPF_DYNPTR) \u0026\u0026 arg_type_is_dynptr(arg_type))\n             return -EINVAL;\n```\nhere and leave the rest of the code alone ? Then all the #ifdefs would not be needed.",
+      "revId": "10e001e8d9463e3d807a055c1e077b6829b5f6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb4767d0_de14c193",
+        "filename": "kernel/bpf/verifier.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6524,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-11-02T20:20:43Z",
+      "side": 1,
+      "message": "#ifdef here",
+      "revId": "10e001e8d9463e3d807a055c1e077b6829b5f6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a7fe6e_1a0305bf",
+        "filename": "kernel/bpf/verifier.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6526,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-11-02T20:20:43Z",
+      "side": 1,
+      "message": "#endif here ?\n\nThough I am not sure if func_id could be checked directly in check_helper_call() after it is assigned, again using something like\n```\n    if (!IS_ENABLED(CONFIG_BPF_DYNPTR) \u0026\u0026\n        (func_id \u003d\u003d BPF_FUNC_ringbuf_reserve_dynptr ||\n         func_id \u003d\u003d BPF_FUNC_ringbuf_submit_dynptr ||\n         func_id \u003d\u003d BPF_FUNC_ringbuf_discard_dynptr))\n             return -EINVAL;\n```",
+      "revId": "10e001e8d9463e3d807a055c1e077b6829b5f6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
