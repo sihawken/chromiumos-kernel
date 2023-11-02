@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a43deb4_22e542c8",
+        "filename": "arch/x86/include/uapi/asm/kvm_para.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-11-02T07:33:29Z",
+      "side": 1,
+      "message": "Make sure to set correct ID (18) when it is sent to upstream.",
+      "revId": "c729db11e5b24b04e726427d5f7737eb29070b6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
