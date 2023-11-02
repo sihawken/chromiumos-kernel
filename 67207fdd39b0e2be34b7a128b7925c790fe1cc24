@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38459791_c7b6e6b2",
+        "filename": "arch/x86/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-11-02T07:38:51Z",
+      "side": 1,
+      "message": "In the guest side, we may not need config because anyway we need to check the feature is supported on the host via feature flag.\n\nOf course you can keep this config but even with this, you anyway need a online check of the feature bits.",
+      "revId": "67207fdd39b0e2be34b7a128b7925c790fe1cc24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85850502_eba071b4",
+        "filename": "arch/x86/kvm/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-11-02T07:38:51Z",
+      "side": 1,
+      "message": "Do we need to be configurable this feature? Is there any degradation with this? It maybe better to enable this alway if there is no degradation.",
+      "revId": "67207fdd39b0e2be34b7a128b7925c790fe1cc24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
