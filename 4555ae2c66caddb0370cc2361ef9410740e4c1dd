@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8c1df3b_081a4357",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468912
+      },
+      "writtenOn": "2023-11-02T05:15:41Z",
+      "side": 1,
+      "message": "This is fixing HDCP Dock Mode Issue (247941792) on MTL (Rex) v6.1 Kernel. Verified with Shaka Player on HDCP2.2 Display for both HDCP2.2 Type0 \u0026 HDCP2.2 Type1 Content Protection.",
+      "revId": "4555ae2c66caddb0370cc2361ef9410740e4c1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
