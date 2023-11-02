@@ -18,6 +18,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14531f84_fb6e1ea8",
+        "filename": "kernel/bpf/btf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6476,
+      "author": {
+        "id": 1263546
+      },
+      "writtenOn": "2023-11-02T22:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2dc7f9d_c3688164",
+      "revId": "10e001e8d9463e3d807a055c1e077b6829b5f6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98aa77fa_b74a4d70",
+        "filename": "kernel/bpf/btf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6476,
+      "author": {
+        "id": 1263546
+      },
+      "writtenOn": "2023-11-02T22:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2dc7f9d_c3688164",
+      "revId": "10e001e8d9463e3d807a055c1e077b6829b5f6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50942fac_afdea20f",
@@ -31,6 +67,24 @@
       "writtenOn": "2023-11-02T20:20:43Z",
       "side": 1,
       "message": "How about\n```\n     if (!IS_ENABLED(CONFIG_BPF_DYNPTR) \u0026\u0026 arg_type_is_dynptr(arg_type))\n             return -EINVAL;\n```\nhere and leave the rest of the code alone ? Then all the #ifdefs would not be needed.",
+      "revId": "10e001e8d9463e3d807a055c1e077b6829b5f6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ec104f_ea9a3d8b",
+        "filename": "kernel/bpf/verifier.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6192,
+      "author": {
+        "id": 1263546
+      },
+      "writtenOn": "2023-11-02T22:20:55Z",
+      "side": 1,
+      "message": "Done, thank you!",
+      "parentUuid": "50942fac_afdea20f",
       "revId": "10e001e8d9463e3d807a055c1e077b6829b5f6f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d31dacf_d1b4361a",
+        "filename": "kernel/bpf/verifier.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6524,
+      "author": {
+        "id": 1263546
+      },
+      "writtenOn": "2023-11-02T22:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb4767d0_de14c193",
+      "revId": "10e001e8d9463e3d807a055c1e077b6829b5f6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5a7fe6e_1a0305bf",
@@ -65,6 +137,24 @@
       "writtenOn": "2023-11-02T20:20:43Z",
       "side": 1,
       "message": "#endif here ?\n\nThough I am not sure if func_id could be checked directly in check_helper_call() after it is assigned, again using something like\n```\n    if (!IS_ENABLED(CONFIG_BPF_DYNPTR) \u0026\u0026\n        (func_id \u003d\u003d BPF_FUNC_ringbuf_reserve_dynptr ||\n         func_id \u003d\u003d BPF_FUNC_ringbuf_submit_dynptr ||\n         func_id \u003d\u003d BPF_FUNC_ringbuf_discard_dynptr))\n             return -EINVAL;\n```",
+      "revId": "10e001e8d9463e3d807a055c1e077b6829b5f6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "393665c7_33af9611",
+        "filename": "kernel/bpf/verifier.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6526,
+      "author": {
+        "id": 1263546
+      },
+      "writtenOn": "2023-11-02T22:20:55Z",
+      "side": 1,
+      "message": "I see, thanks-- yes the only caller seems to be check_helper_call(); I\u0027ve moved this check there.",
+      "parentUuid": "f5a7fe6e_1a0305bf",
       "revId": "10e001e8d9463e3d807a055c1e077b6829b5f6f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
