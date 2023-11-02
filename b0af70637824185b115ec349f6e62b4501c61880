@@ -33,6 +33,24 @@
       "message": "Pending fixing on the original CL",
       "revId": "b0af70637824185b115ec349f6e62b4501c61880",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a47cdaae_022293a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431657
+      },
+      "writtenOn": "2023-11-02T08:15:11Z",
+      "side": 1,
+      "message": "This is regarding the IF condition, GT generation check, below. \n\n    if (INTEL_GEN(i915) \u003d\u003d 11) \n\nIn addition to platform check, the IF condition generation check is also required for general GT platforms.  Removing the generation check may cause other generation platforms, like INTEL_ROCKETLAKE, fall into the platform check only condition.",
+      "parentUuid": "a53877e6_82a6bf87",
+      "revId": "b0af70637824185b115ec349f6e62b4501c61880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
