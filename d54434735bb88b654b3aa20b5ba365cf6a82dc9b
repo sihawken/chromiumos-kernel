@@ -16,6 +16,24 @@
       "message": "Patrick,\nyou need to ask upstream (and realtek): which HW actually implements multicast filtering?\n\nI\u0027m thinking some additional (or all?) HW later than RTL_GIGA_MAC_VER_35 do not implement multicast filtering (in hardware).\n\ncommit 0481776b7a70f09acf7d9d97c288c3a8403fbfe4\nAuthor: Nathan Walp \u003cfaceprint@faceprint.com\u003e\nDate:   Thu Nov 1 12:08:47 2012 +0000\n\n    r8169: allow multicast packets on sub-8168f chipset.    \n\n    RTL_GIGA_MAC_VER_35 includes no multicast hardware filter.",
       "revId": "d54434735bb88b654b3aa20b5ba365cf6a82dc9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dfc8225_41cdf1f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548047
+      },
+      "writtenOn": "2023-11-03T14:31:54Z",
+      "side": 1,
+      "message": "Hi Grant,\n\nMost of the discussion happened on this V2 patch: https://patchwork.kernel.org/project/netdevbpf/patch/20231027213059.3550747-1-ptf@google.com/\n\nOne extra MAC_VER was added to the patch and we\u0027ll keep an eye out for other devices with similar behavior going forward.",
+      "parentUuid": "cc322265_278d2a06",
+      "revId": "d54434735bb88b654b3aa20b5ba365cf6a82dc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
