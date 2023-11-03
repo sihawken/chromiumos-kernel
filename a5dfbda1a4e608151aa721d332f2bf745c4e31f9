@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3d2144d_66d84b10",
+        "filename": "kernel/bpf/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-11-03T17:42:19Z",
+      "side": 1,
+      "message": "\u0027default n\u0027 doesn\u0027t hurt, but is not needed",
+      "revId": "a5dfbda1a4e608151aa721d332f2bf745c4e31f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
