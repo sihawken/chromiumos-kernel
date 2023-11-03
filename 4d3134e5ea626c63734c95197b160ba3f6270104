@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9adc2f0b_03a52059",
+        "filename": "kernel/bpf/btf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6472,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-11-03T00:22:26Z",
+      "side": 1,
+      "message": "Unfortunately this doesn\u0027t do what I had in mind; it effectively disables some checks. The assignment needs to be the original code and we\u0027ll need something like\n```\nif (!IS_ENABLED(CONFIG_BPF_DYNPTR) \u0026\u0026 arg_dynptr)\n    return -EINVAL;\n```\nafter the assignment. Sorry for the mess-up.",
+      "revId": "4d3134e5ea626c63734c95197b160ba3f6270104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
