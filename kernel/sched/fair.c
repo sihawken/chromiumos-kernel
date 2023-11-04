@@ -9318,7 +9318,7 @@ static inline long sibling_imbalance(struct lb_env *env,
 	if (env->idle == CPU_NOT_IDLE || !busiest->sum_nr_running)
 		return 0;
 
-	if (busiest->group_type == group_has_spare &&
+	if (busiest->group_type == group_has_spare && (sds->busiest->flags & SD_SHARE_CPUCAPACITY) &&
 	    sched_asym_prefer(sds->busiest->asym_prefer_cpu, env->dst_cpu))
 		return 0;
 
