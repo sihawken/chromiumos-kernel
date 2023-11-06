@@ -881,8 +881,8 @@ config VIDEO_GT97XX
 	  This is a driver for the GT97xx camera lens voice coil.
 	  GT97xx is a 10 bit DAC with 100mA output current sink
 	  capability. It is designed for linear control of
-	  voice coil motors, controlled via I2C serial interface.	  
-	  
+	  voice coil motors, controlled via I2C serial interface.
+
 endmenu
 
 menu "Flash devices"
@@ -1643,8 +1643,8 @@ config VIDEO_GC05A2
 	  camera.
 
 	  To compile this driver as a module, choose M here: the
-	  module will be called gc05a2.	  	  
-	  
+	  module will be called gc05a2.
+
 config VIDEO_GC08A3
 	tristate "GalaxyCore gc08a3 sensor support"
 	depends on GPIOLIB && I2C && VIDEO_DEV
@@ -1657,7 +1657,7 @@ config VIDEO_GC08A3
 	  camera.
 
 	  To compile this driver as a module, choose M here: the
-	  module will be called gc08a3.	  
+	  module will be called gc08a3.
 
 endmenu
 

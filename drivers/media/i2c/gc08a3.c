@@ -162,7 +162,6 @@ enum {
 
 /*From gc08a3_mode_tbls.h*/
 static const struct reg_8 mode_3264x2448[] = {
-
 	/*system*/
 	{ 0x031c, 0x60 },
 	{ 0x0337, 0x04 },
@@ -352,7 +351,6 @@ static const struct reg_8 mode_3264x2448[] = {
 };
 
 static const struct reg_8 mode_1920x1080[] = {
-
 	/*system*/
 	{ 0x031c, 0x60 },
 	{ 0x0337, 0x04 },
@@ -542,7 +540,6 @@ static const struct reg_8 mode_1920x1080[] = {
 };
 
 static const struct reg_8 mode_table_common[] = {
-
 	{ GC08A3_STRAEMING_REG, 0x00 },
 	/*system*/
 	{ 0x031c, 0x60 },
@@ -974,10 +971,9 @@ static int gc08a3_write_reg_list(struct gc08a3 *gc08a3,
 				       GC08A3_REG_VALUE_08BIT,
 				       r_list->regs[i].val);
 		if (ret) {
-			dev_err_ratelimited(
-				&client->dev,
-				"failed to write reg 0x%4.4x. error = %d",
-				r_list->regs[i].address, ret);
+			dev_err_ratelimited(&client->dev,
+					    "failed to write reg 0x%4.4x. error = %d",
+					    r_list->regs[i].address, ret);
 			return ret;
 		}
 	}
@@ -1087,8 +1083,10 @@ static int gc08a3_enum_frame_size(struct v4l2_subdev *subdev,
 	if (fse->index >= ARRAY_SIZE(gc08a3_modes))
 		return -EINVAL;
 
-	fse->min_width = fse->max_width = gc08a3_modes[fse->index].width;
-	fse->min_height = fse->max_height = gc08a3_modes[fse->index].height;
+	fse->min_width = gc08a3_modes[fse->index].width;
+	fse->max_width = gc08a3_modes[fse->index].width;
+	fse->min_height = gc08a3_modes[fse->index].height;
+	fse->max_height = gc08a3_modes[fse->index].height;
 
 	return 0;
 }
@@ -1177,11 +1175,10 @@ static int gc08a3_update_cur_mode_controls(struct gc08a3 *gc08a3)
 	s64 exposure_max, h_blank;
 	int ret = 0;
 
-	ret = __v4l2_ctrl_modify_range(
-		gc08a3->vblank,
-		gc08a3->cur_mode->vts_min - gc08a3->cur_mode->height,
-		GC08A3_VTS_MAX - gc08a3->cur_mode->height, 1,
-		gc08a3->cur_mode->vts_def - gc08a3->cur_mode->height);
+	ret = __v4l2_ctrl_modify_range(gc08a3->vblank,
+				       gc08a3->cur_mode->vts_min - gc08a3->cur_mode->height,
+				       GC08A3_VTS_MAX - gc08a3->cur_mode->height, 1,
+				       gc08a3->cur_mode->vts_def - gc08a3->cur_mode->height);
 	if (ret)
 		dev_err(gc08a3->dev, "VB ctrl range update failed\n");
 
@@ -1238,8 +1235,10 @@ static int gc08a3_set_format(struct v4l2_subdev *sd,
 	__format->field = V4L2_FIELD_NONE;
 	__format->colorspace = V4L2_COLORSPACE_SRGB;
 	__format->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(__format->colorspace);
-	__format->quantization = V4L2_MAP_QUANTIZATION_DEFAULT(
-		true, __format->colorspace, __format->ycbcr_enc);
+	__format->quantization =
+		V4L2_MAP_QUANTIZATION_DEFAULT(true,
+					      __format->colorspace,
+					      __format->ycbcr_enc);
 	__format->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(__format->colorspace);
 
 	format->format = *__format;
@@ -1539,6 +1538,7 @@ static int gc08a3_init_ext_controls(struct v4l2_ctrl_handler *ctrl_hdlr)
 {
 	return 0;
 }
+
 //============================================================
 
 static int gc08a3_start_streaming(struct gc08a3 *gc08a3)
@@ -1820,22 +1820,28 @@ static int gc08a3_init_controls(struct gc08a3 *gc08a3)
 
 	ctrl_hdlr->lock = &gc08a3->mutex;
 
-	gc08a3->link_freq = v4l2_ctrl_new_int_menu(
-		ctrl_hdlr, &gc08a3_ctrl_ops, V4L2_CID_LINK_FREQ,
-		ARRAY_SIZE(link_freq_menu_items) - 1, 0, link_freq_menu_items);
+	gc08a3->link_freq =
+		v4l2_ctrl_new_int_menu(ctrl_hdlr,
+				       &gc08a3_ctrl_ops,
+				       V4L2_CID_LINK_FREQ,
+				       ARRAY_SIZE(link_freq_menu_items) - 1,
+				       0, link_freq_menu_items);
 	if (gc08a3->link_freq)
 		gc08a3->link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
 
-	gc08a3->pixel_rate = v4l2_ctrl_new_std(
-		ctrl_hdlr, &gc08a3_ctrl_ops, V4L2_CID_PIXEL_RATE, 0,
-		to_pixel_rate(GC08A3_LINK_FREQ_336MHZ_CFG), 1,
-		to_pixel_rate(GC08A3_LINK_FREQ_336MHZ_CFG));
+	gc08a3->pixel_rate =
+		v4l2_ctrl_new_std(ctrl_hdlr,
+				  &gc08a3_ctrl_ops,
+				  V4L2_CID_PIXEL_RATE, 0,
+				  to_pixel_rate(GC08A3_LINK_FREQ_336MHZ_CFG), 1,
+				  to_pixel_rate(GC08A3_LINK_FREQ_336MHZ_CFG));
 
-	gc08a3->vblank = v4l2_ctrl_new_std(
-		&gc08a3->ctrls, &gc08a3_ctrl_ops, V4L2_CID_VBLANK,
-		gc08a3->cur_mode->vts_min - gc08a3->cur_mode->height,
-		GC08A3_VTS_MAX - gc08a3->cur_mode->height, 1,
-		gc08a3->cur_mode->vts_def - gc08a3->cur_mode->height);
+	gc08a3->vblank =
+		v4l2_ctrl_new_std(&gc08a3->ctrls,
+				  &gc08a3_ctrl_ops, V4L2_CID_VBLANK,
+				  gc08a3->cur_mode->vts_min - gc08a3->cur_mode->height,
+				  GC08A3_VTS_MAX - gc08a3->cur_mode->height, 1,
+				  gc08a3->cur_mode->vts_def - gc08a3->cur_mode->height);
 
 	h_blank = gc08a3->cur_mode->hts - gc08a3->cur_mode->width;
 	gc08a3->hblank = v4l2_ctrl_new_std(&gc08a3->ctrls, &gc08a3_ctrl_ops,
