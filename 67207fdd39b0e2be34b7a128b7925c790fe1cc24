@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b82b5029_ff683450",
+        "filename": "arch/x86/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-11-06T06:30:00Z",
+      "side": 1,
+      "message": "OK, then as far as someone points on upstream, we\u0027ll keep this. BTW, all enums and IDs, those should not define with #ifdef, because it needs to reserve that space(IDs) even if the feature is not enabled.",
+      "parentUuid": "426e71d4_72463c2f",
+      "revId": "67207fdd39b0e2be34b7a128b7925c790fe1cc24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85850502_eba071b4",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Internally we could enable this by default. But for sending it upstream, its always better to have it as a CONFIG I guess. There is a small performance hit(very minor probably) due to the checks we make. I have not profiled it to see how much of impact is there",
       "parentUuid": "85850502_eba071b4",
+      "revId": "67207fdd39b0e2be34b7a128b7925c790fe1cc24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89ab11ee_c4fad4cc",
+        "filename": "arch/x86/kvm/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-11-06T06:30:00Z",
+      "side": 1,
+      "message": "Ah, OK. This may still need because we are not sure it is working with EAS or not, not only the performance issue.",
+      "parentUuid": "69651298_ad309f03",
       "revId": "67207fdd39b0e2be34b7a128b7925c790fe1cc24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
