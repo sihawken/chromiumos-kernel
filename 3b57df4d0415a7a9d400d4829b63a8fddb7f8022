@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5865d8f9_bdd065e4",
+        "filename": "include/trace/events/kvm.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-11-06T06:36:46Z",
+      "side": 1,
+      "message": "Can we expect this is boolean?",
+      "revId": "3b57df4d0415a7a9d400d4829b63a8fddb7f8022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8b115b2_13b600a8",
+        "filename": "include/trace/events/kvm.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-11-06T06:36:46Z",
+      "side": 1,
+      "message": "Is there any reason why the order of parameters in printk and traceevent are different?",
+      "revId": "3b57df4d0415a7a9d400d4829b63a8fddb7f8022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
