@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "146051cf_f89d3a8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-11-06T05:27:01Z",
+      "side": 1,
+      "message": "drallion is on chromeos-4.19. A commit into chromeos-5.10 won\u0027t affect it.\nSeanbot is obviously wrong. I have no idea what it is complaining about.",
+      "revId": "ca9fac7a9d4a824568fa445dddf48af60176a1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
