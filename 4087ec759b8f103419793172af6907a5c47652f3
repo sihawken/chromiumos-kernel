@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a00d69a5_faa988d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2023-11-07T17:51:45Z",
+      "side": 1,
+      "message": "Hi Patrick,\n\nIt looks like your change was accepted and applied here: https://git.kernel.org/netdev/net/c/efa5f1311c49\n\nCould you refresh your gerrit commit with \"FROMGIT\" and the final version merged?",
+      "revId": "4087ec759b8f103419793172af6907a5c47652f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
