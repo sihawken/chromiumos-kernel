@@ -1437,6 +1437,11 @@ static void qcom_glink_rpdev_release(struct device *dev)
 {
 	struct rpmsg_device *rpdev = to_rpmsg_device(dev);
 
+<<<<<<< HEAD   (9c9acd FIXUP: CHROMIUM: hardlockup: detect hard lockups without NMI)
+=======
+	channel->rpdev = NULL;
+	kfree(rpdev->driver_override);
+>>>>>>> BRANCH (fed644 Linux 5.10.200-rc1)
 	kfree(rpdev);
 }
 
@@ -1680,6 +1685,7 @@ static void qcom_glink_device_release(struct device *dev)
 
 	/* Release qcom_glink_alloc_channel() reference */
 	kref_put(&channel->refcount, qcom_glink_channel_release);
+	kfree(rpdev->driver_override);
 	kfree(rpdev);
 }
 

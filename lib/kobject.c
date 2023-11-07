@@ -144,7 +144,11 @@ static int get_kobj_path_length(const struct kobject *kobj)
 	return length;
 }
 
+<<<<<<< HEAD   (9c9acd FIXUP: CHROMIUM: hardlockup: detect hard lockups without NMI)
 static int fill_kobj_path(const struct kobject *kobj, char *path, int length)
+=======
+static int fill_kobj_path(struct kobject *kobj, char *path, int length)
+>>>>>>> BRANCH (fed644 Linux 5.10.200-rc1)
 {
 	const struct kobject *parent;
 

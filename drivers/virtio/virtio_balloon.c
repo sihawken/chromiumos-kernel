@@ -509,6 +509,26 @@ static void stats_handle_request(struct virtio_balloon *vb)
 	virtqueue_kick(vq);
 }
 
+<<<<<<< HEAD   (9c9acd FIXUP: CHROMIUM: hardlockup: detect hard lockups without NMI)
+=======
+static inline s64 towards_target(struct virtio_balloon *vb)
+{
+	s64 target;
+	u32 num_pages;
+
+	/* Legacy balloon config space is LE, unlike all other devices. */
+	virtio_cread_le(vb->vdev, struct virtio_balloon_config, num_pages,
+			&num_pages);
+
+	/*
+	 * Aligned up to guest page size to avoid inflating and deflating
+	 * balloon endlessly.
+	 */
+	target = ALIGN(num_pages, VIRTIO_BALLOON_PAGES_PER_PAGE);
+	return target - vb->num_pages;
+}
+
+>>>>>>> BRANCH (fed644 Linux 5.10.200-rc1)
 /* Gives back @num_to_return blocks of free pages to mm. */
 static unsigned long return_free_pages_to_mm(struct virtio_balloon *vb,
 					     unsigned long num_to_return)
