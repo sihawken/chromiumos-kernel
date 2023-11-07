@@ -1635,7 +1635,7 @@ config AS_HAS_KEYLOCKER
 	  Supported by binutils >= 2.36 and LLVM integrated assembler >= V12
 
 config CRYPTO_AES_KL
-	tristate "AES cipher algorithms (AES-KL)"
+	bool "AES cipher algorithms (AES-KL)"
 	depends on AS_HAS_KEYLOCKER
 	depends on CRYPTO_AES_NI_INTEL
 	select X86_KEYLOCKER

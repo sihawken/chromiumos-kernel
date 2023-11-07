@@ -6,6 +6,7 @@
  * Most code is based on AES-NI glue code, aesni-intel_glue.c
  */
 
+#include <linux/atomic.h>
 #include <linux/types.h>
 #include <linux/module.h>
 #include <linux/err.h>
@@ -21,6 +22,13 @@
 
 #include "aes-intel_glue.h"
 #include "aesni-intel_glue.h"
+
+static atomic_t aeskl_key_set;
+
+bool aeskl_active(void)
+{
+	return !!atomic_read(&aeskl_key_set);
+}
 
 asmlinkage int aeskl_setkey(struct crypto_aes_ctx *ctx, const u8 *in_key, unsigned int key_len);
 
@@ -52,10 +60,12 @@ static int aeskl_setkey_common(struct crypto_tfm *tfm, void *raw_ctx, const u8 *
 		pr_warn_once("AES-KL does not support 192-bit key. Use AES-NI.\n");
 		err = aesni_set_key(ctx, in_key, key_len);
 	} else {
-		if (!valid_keylocker())
+		if (!valid_keylocker()) {
 			err = -ENODEV;
-		else
+		} else {
 			err = aeskl_setkey(ctx, in_key, key_len);
+			atomic_set(&aeskl_key_set, 1);
+		}
 	}
 	kernel_fpu_end();
 

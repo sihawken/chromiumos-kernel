@@ -82,9 +82,16 @@ void hibernate_release(void)
 
 bool hibernation_available(void)
 {
-	return nohibernate == 0 &&
+	bool can_hibernate = nohibernate == 0 &&
 		!security_locked_down(LOCKDOWN_HIBERNATION) &&
 		!secretmem_active();
+
+	if (can_hibernate && aeskl_active()) {
+		can_hibernate = false;
+		pr_info("Cannot hibernate due to aeskl\n");
+	}
+
+	return can_hibernate;
 }
 
 /**

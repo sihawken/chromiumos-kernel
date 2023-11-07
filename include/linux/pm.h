@@ -35,6 +35,15 @@ static inline void pm_vt_switch_unregister(struct device *dev)
 }
 #endif /* CONFIG_VT_CONSOLE_SLEEP */
 
+#ifdef CONFIG_CRYPTO_AES_KL
+bool aeskl_active(void);
+#else
+static inline bool aeskl_active(void)
+{
+	return false;
+}
+#endif /* CONFIG_CRYPTO_AES_KL */
+
 /*
  * Device power management
  */
