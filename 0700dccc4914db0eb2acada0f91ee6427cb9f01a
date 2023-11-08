@@ -66,6 +66,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e4dc2ef_de7dc994",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-plat-util.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-11-08T04:15:10Z",
+      "side": 1,
+      "message": "As discussed in chat, please remove all the MT8195 specific code and this wrapping layer.",
+      "parentUuid": "631bde79_9fbfb8c2",
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1981ba47_fa28d0f4",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-sv.c",
         "patchSetId": 7
