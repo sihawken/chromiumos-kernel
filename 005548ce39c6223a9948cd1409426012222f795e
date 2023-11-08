@@ -16,6 +16,24 @@
       "message": "Could you cherry-pick crrev/c/5012274 instead? Thanks.",
       "revId": "005548ce39c6223a9948cd1409426012222f795e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b283b328_039d3e16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555778
+      },
+      "writtenOn": "2023-11-08T08:25:16Z",
+      "side": 1,
+      "message": "Hi Terry, after check our factory branch is use kernel v5.10, so i will abandon this CL; but also need your help how to setup rpl_mx98360a_8825 on kernel v5.10.",
+      "parentUuid": "16ff90ad_3ff2af99",
+      "revId": "005548ce39c6223a9948cd1409426012222f795e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
