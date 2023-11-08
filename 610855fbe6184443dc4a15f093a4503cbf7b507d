@@ -34,6 +34,24 @@
       "parentUuid": "e3dc9f6f_c1f2160f",
       "revId": "610855fbe6184443dc4a15f093a4503cbf7b507d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "679d8520_aa614a6a",
+        "filename": "drivers/isp/isp-fence.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-08T04:56:08Z",
+      "side": 1,
+      "message": "I don\u0027t mind either way.",
+      "parentUuid": "2355c235_adc834ee",
+      "revId": "610855fbe6184443dc4a15f093a4503cbf7b507d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
