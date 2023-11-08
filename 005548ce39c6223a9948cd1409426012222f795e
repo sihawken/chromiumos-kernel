@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16ff90ad_3ff2af99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-11-08T08:01:37Z",
+      "side": 1,
+      "message": "Could you cherry-pick crrev/c/5012274 instead? Thanks.",
+      "revId": "005548ce39c6223a9948cd1409426012222f795e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
