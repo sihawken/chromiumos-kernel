@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12cbde49_39bfe1bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-11-09T08:03:56Z",
+      "side": 1,
+      "message": "\"put OUT-fence ref-count after creation\"\n\nThat missing put() actually was a bug, but it was a \"good\" bug because it fixed another problem.",
+      "revId": "f88c11d2c798ba9b199ef4d8f5f9288133890285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
