@@ -16,6 +16,24 @@
       "message": "\"put OUT-fence ref-count after creation\"\n\nThat missing put() actually was a bug, but it was a \"good\" bug because it fixed another problem.",
       "revId": "f88c11d2c798ba9b199ef4d8f5f9288133890285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a6dbbbf_e34e618c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-09T12:20:03Z",
+      "side": 1,
+      "message": "Thanks for the note! I finally got it.",
+      "parentUuid": "12cbde49_39bfe1bc",
+      "revId": "f88c11d2c798ba9b199ef4d8f5f9288133890285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
