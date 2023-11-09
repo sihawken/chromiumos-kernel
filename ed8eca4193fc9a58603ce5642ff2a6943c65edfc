@@ -46,6 +46,47 @@
       },
       "revId": "ed8eca4193fc9a58603ce5642ff2a6943c65edfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06bb561a_e27e8190",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-11-09T19:53:29Z",
+      "side": 1,
+      "message": "Thanks for sharing the results.\n\nI have comments on some of the individual patches; for instance a couple of patches which are already in the mainline have been reverted, only to be applied again.\n\nOnce the comments on the individual patches are addressed, we can merge these.",
+      "parentUuid": "b3a9d746_21d9ac85",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "revId": "ed8eca4193fc9a58603ce5642ff2a6943c65edfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "685ce555_a4a7a0ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-11-09T19:53:29Z",
+      "side": 1,
+      "message": "Thanks for sharing the re",
+      "revId": "ed8eca4193fc9a58603ce5642ff2a6943c65edfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
