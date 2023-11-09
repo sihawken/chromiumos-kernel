@@ -4221,6 +4221,7 @@
 				"apu_acx0",
 				"apu_acx0_rpc_lite";
 			power-domains = <&apuspm 0>;
+			apusys,thermal-zones = "apu";
 			status = "disabled";
 		};
 
@@ -4277,6 +4278,11 @@
 				mediatek,rpmsg-name = "apupwr-tx-rpmsg";
 			};
 
+			apu_pwr_rx {
+				compatible = "mediatek,apupwr-rx-rpmsg";
+				mediatek,rpmsg-name = "apupwr-rx-rpmsg";
+			};
+
 			apu_mdw {
 				compatible = "mediatek,apu-mdw-rpmsg";
 				mediatek,rpmsg-name = "apu-mdw-rpmsg";
@@ -4311,11 +4317,9 @@
 		apuspm: power-domain@190f0000 {
 			compatible = "mediatek,mt8188-apu-pm", "syscon";
 			reg = <0 0x190f0000 0 0x1000>;
-			apusys,thermal-zones = "apu";
 			#address-cells = <1>;
 			#size-cells = <0>;
 			#power-domain-cells = <1>;
-			mediatek,apu-mbox = <&apu_mailbox>;
 			apu_top: power-domain@0 {
 				reg = <0>;
 				#power-domain-cells = <0>;
