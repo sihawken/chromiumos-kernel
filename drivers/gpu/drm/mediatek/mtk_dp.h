@@ -8,6 +8,8 @@
 
 #include "mtk_dp_hdcp.h"
 
+void mtk_dp_update_protection_status(struct mtk_hdcp_info *hdcp_info, bool protect);
+
 void mtk_dp_re_authentication(struct mtk_hdcp_info *hdcp_info);
 
 #endif /* _MTK_DP_H_ */

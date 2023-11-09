@@ -45,6 +45,8 @@ struct HDCP2_INFO {
 
 struct mtk_hdcp_info {
 	u8 auth_status;
+	unsigned int hdcp_content_type;
+	unsigned int content_protection;
 	struct drm_dp_aux *aux;
 	struct regmap *regs;
 	struct HDCP1X_INFO hdcp1x_info;

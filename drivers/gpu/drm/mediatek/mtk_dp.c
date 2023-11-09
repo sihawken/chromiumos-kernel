@@ -15,6 +15,7 @@
 #include <drm/drm_panel.h>
 #include <drm/drm_print.h>
 #include <drm/drm_probe_helper.h>
+#include <drm/display/drm_hdcp_helper.h>
 #include <linux/arm-smccc.h>
 #include <linux/clk.h>
 #include <linux/delay.h>
@@ -2441,6 +2442,7 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 					struct drm_bridge_state *old_state)
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
+	struct drm_connector_state *connector_state;
 	int ret;
 
 	mtk_dp->conn = drm_atomic_get_new_connector_for_encoder(old_state->base.state,
@@ -2450,6 +2452,8 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 			"Can't enable bridge as connector is missing\n");
 		return;
 	}
+
+	connector_state = drm_atomic_get_connector_state(old_state->base.state, mtk_dp->conn);
 
 	mtk_dp_aux_panel_poweron(mtk_dp, true);
 
@@ -2479,7 +2483,13 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 
 	mtk_dp->enabled = true;
 	mtk_dp_update_plugged_status(mtk_dp);
-	mtk_dp_re_authentication(&mtk_dp->hdcp_info);
+
+	/* Enable hdcp if it's desired */
+	if (connector_state->content_protection == DRM_MODE_CONTENT_PROTECTION_DESIRED) {
+		mtk_dp->hdcp_info.hdcp_content_type = connector_state->hdcp_content_type;
+		mtk_dp_re_authentication(&mtk_dp->hdcp_info);
+	}
+
 	return;
 power_off_aux:
 	mtk_dp_update_bits(mtk_dp, MTK_DP_TOP_PWR_STATE,
@@ -2496,6 +2506,8 @@ static void mtk_dp_bridge_atomic_disable(struct drm_bridge *bridge,
 		mdrv_DP_TX_HDCP2_set_start_auth(&mtk_dp->hdcp_info, false);
 	else if (mtk_dp->hdcp_info.hdcp1x_info.enable)
 		mdrv_DP_TX_HDCP1X_set_start_auth(&mtk_dp->hdcp_info, false);
+
+	mtk_dp_update_protection_status(&mtk_dp->hdcp_info, false);
 
 	mtk_dp->enabled = false;
 	mtk_dp_update_plugged_status(mtk_dp);
@@ -2605,6 +2617,43 @@ static u32 *mtk_dp_bridge_atomic_get_input_bus_fmts(struct drm_bridge *bridge,
 	return input_fmts;
 }
 
+static void mtk_dp_hdcp_update_pipe(struct mtk_dp *mtk_dp, struct drm_connector_state *state)
+{
+	unsigned int hdcp_content_type = state->hdcp_content_type;
+	unsigned int content_protection = state->content_protection;
+
+	dev_dbg(mtk_dp->dev, "CP type and protection, atomic: %d, %d, driver:%d, %d\n",
+		state->hdcp_content_type, state->content_protection,
+		mtk_dp->hdcp_info.hdcp_content_type, mtk_dp->hdcp_info.content_protection);
+
+	if ((content_protection == DRM_MODE_CONTENT_PROTECTION_UNDESIRED &&
+	     mtk_dp->hdcp_info.content_protection == DRM_MODE_CONTENT_PROTECTION_ENABLED) ||
+		(hdcp_content_type != mtk_dp->hdcp_info.hdcp_content_type &&
+		 content_protection != DRM_MODE_CONTENT_PROTECTION_UNDESIRED)) {
+		dev_dbg(mtk_dp->dev, "disable HDCP\n");
+		if (mtk_dp->hdcp_info.hdcp2_info.enable)
+			mdrv_DP_TX_HDCP2_set_start_auth(&mtk_dp->hdcp_info, false);
+		else if (mtk_dp->hdcp_info.hdcp1x_info.enable)
+			mdrv_DP_TX_HDCP1X_set_start_auth(&mtk_dp->hdcp_info, false);
+
+		mtk_dp->hdcp_info.content_protection = content_protection;
+		mtk_dp->hdcp_info.hdcp_content_type = hdcp_content_type;
+		mtk_dp->hdcp_info.hdcp2_info.stream_ID_type = hdcp_content_type;
+
+		mtk_dp_update_protection_status(&mtk_dp->hdcp_info, false);
+	}
+
+	if (content_protection == DRM_MODE_CONTENT_PROTECTION_DESIRED ||
+	    (hdcp_content_type != mtk_dp->hdcp_info.hdcp_content_type &&
+		 content_protection != DRM_MODE_CONTENT_PROTECTION_UNDESIRED)) {
+		if (mtk_dp->hdcp_info.auth_status == AUTH_FAIL ||
+		    mtk_dp->hdcp_info.auth_status == AUTH_ZERO) {
+			dev_dbg(mtk_dp->dev, "enable HDCP\n");
+			mtk_dp_re_authentication(&mtk_dp->hdcp_info);
+		}
+	}
+}
+
 static int mtk_dp_bridge_atomic_check(struct drm_bridge *bridge,
 				      struct drm_bridge_state *bridge_state,
 				      struct drm_crtc_state *crtc_state,
@@ -2632,6 +2681,8 @@ static int mtk_dp_bridge_atomic_check(struct drm_bridge *bridge,
 	}
 
 	drm_display_mode_to_videomode(&crtc_state->adjusted_mode, &mtk_dp->info.vm);
+
+	mtk_dp_hdcp_update_pipe(mtk_dp, conn_state);
 
 	return 0;
 }
@@ -2804,6 +2855,23 @@ static int mtk_dp_edp_link_panel(struct drm_dp_aux *mtk_aux)
 	return 0;
 }
 
+void mtk_dp_update_protection_status(struct mtk_hdcp_info *hdcp_info, bool protect)
+{
+	struct mtk_dp *mtk_dp = container_of(hdcp_info, struct mtk_dp, hdcp_info);
+
+	if (mtk_dp->hdcp_info.content_protection != DRM_MODE_CONTENT_PROTECTION_UNDESIRED)
+		mtk_dp->hdcp_info.content_protection =
+		protect ? DRM_MODE_CONTENT_PROTECTION_ENABLED : DRM_MODE_CONTENT_PROTECTION_DESIRED;
+	else
+		mtk_dp->hdcp_info.content_protection =
+		protect ? DRM_MODE_CONTENT_PROTECTION_ENABLED :
+		DRM_MODE_CONTENT_PROTECTION_UNDESIRED;
+
+	drm_hdcp_update_content_protection(mtk_dp->conn, mtk_dp->hdcp_info.content_protection);
+	dev_dbg(mtk_dp->dev, "update content protection: %d\n",
+		mtk_dp->hdcp_info.content_protection);
+}
+
 void mtk_dp_re_authentication(struct mtk_hdcp_info *hdcp_info)
 {
 	struct mtk_dp *mtk_dp = container_of(hdcp_info, struct mtk_dp, hdcp_info);
@@ -2812,6 +2880,8 @@ void mtk_dp_re_authentication(struct mtk_hdcp_info *hdcp_info)
 		return;
 
 	hdcp_info->auth_status = AUTH_ZERO;
+
+	mtk_dp_update_protection_status(hdcp_info, false);
 
 	queue_work(mtk_dp->hdcp_workqueue, &mtk_dp->hdcp_work);
 }
@@ -2839,7 +2909,8 @@ static void mtk_dp_hdcp_handle(struct work_struct *data)
 		mtk_dp_check_HDCP_version(mtk_dp, false);
 		if (mtk_dp->hdcp_info.hdcp2_info.enable)
 			mdrv_DP_TX_HDCP2_set_start_auth(&mtk_dp->hdcp_info, true);
-		else if (mtk_dp->hdcp_info.hdcp1x_info.enable)
+		else if (mtk_dp->hdcp_info.hdcp1x_info.enable &&
+			 mtk_dp->hdcp_info.hdcp_content_type != DRM_MODE_HDCP_CONTENT_TYPE1)
 			mdrv_DP_TX_HDCP1X_set_start_auth(&mtk_dp->hdcp_info, true);
 	}
 
@@ -2848,14 +2919,16 @@ static void mtk_dp_hdcp_handle(struct work_struct *data)
 		if (mtk_dp->hdcp_info.auth_status == AUTH_FAIL) {
 			tee_remove_device();
 			mtk_dp_check_HDCP_version(mtk_dp, true);
-			if (mtk_dp->hdcp_info.hdcp1x_info.enable) {
+			if (mtk_dp->hdcp_info.hdcp1x_info.enable &&
+			    mtk_dp->hdcp_info.hdcp_content_type != DRM_MODE_HDCP_CONTENT_TYPE1) {
 				mtk_dp->hdcp_info.hdcp2_info.enable = false;
 				mdrv_DP_TX_HDCP1X_set_start_auth(&mtk_dp->hdcp_info, true);
 			}
 		}
 	}
 
-	if (mtk_dp->hdcp_info.hdcp1x_info.enable)
+	if (mtk_dp->hdcp_info.hdcp1x_info.enable &&
+	    mtk_dp->hdcp_info.hdcp_content_type != DRM_MODE_HDCP_CONTENT_TYPE1)
 		mdrv_DP_TX_HDCP1X_FSM(&mtk_dp->hdcp_info);
 
 	if ((mtk_dp->hdcp_info.hdcp1x_info.enable ||
