@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02eb3731_df38a064",
+        "filename": "drivers/isp/isp-fence.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-11-09T05:34:43Z",
+      "side": 1,
+      "message": "Addressed in a followup as:\n\nReported-by: Hidenori Kobayashi\n\n\n😊",
+      "range": {
+        "startLine": 404,
+        "startChar": 51,
+        "endLine": 404,
+        "endChar": 61
+      },
+      "revId": "75683cdb6c56d3b2925a40ab992dd2bad590f62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
