@@ -50,6 +50,23 @@
       "message": "Yeah, I kinda need this or else the kernel will not work with the new chameleond code, please standardize on one CL chain, seems we have at least 3 that are abandoned now and we\u0027re loosing track of CLs.",
       "revId": "1db474db36880481fd78f30f85d468d750622084",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71dcdaa9_3324d93e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-11-09T02:12:06Z",
+      "side": 1,
+      "message": "And of course there\u0027s something totally different that conflicts with it.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4672616/1/drivers/media/platform/google/chameleonv3/chv3-core.c#182",
+      "revId": "1db474db36880481fd78f30f85d468d750622084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
