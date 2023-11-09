@@ -22,6 +22,30 @@
       },
       "revId": "ed8eca4193fc9a58603ce5642ff2a6943c65edfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3a9d746_21d9ac85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1341715
+      },
+      "writtenOn": "2023-11-09T18:59:55Z",
+      "side": 1,
+      "message": "@prashant Arun provided the test results in the issue report , assuming we can start merging now",
+      "parentUuid": "0f10e46d_c017532b",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "revId": "ed8eca4193fc9a58603ce5642ff2a6943c65edfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
