@@ -14,4 +14,6 @@ int mtk_dp_reg_update_bits(struct regmap *regs, u32 offset, u32 val, u32 mask);
 
 void mtk_dp_re_authentication(struct mtk_hdcp_info *hdcp_info);
 
+void mtk_dp_update_protection_status(struct mtk_hdcp_info *hdcp_info, bool protect);
+
 #endif /* _MTK_DP_H_ */

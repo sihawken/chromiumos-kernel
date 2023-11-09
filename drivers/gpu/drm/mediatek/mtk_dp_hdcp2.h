@@ -54,8 +54,9 @@ enum ENUM_HDCP2_MSG_LIST {
 	HDCP2_MSG_REPAUTH_SEND_ACK                = 12,
 	HDCP2_MSG_REPAUTH_STREAM_MANAGE           = 13,
 	HDCP2_MSG_REPAUTH_STREAM_READY            = 14,
-	HDCP2_MSG_AUTH_FAIL	                  = 15,
-	HDCP2_MSG_AUTH_DONE	                  = 16,
+	HDCP2_MSG_AUTH_FAIL	                      = 15,
+	HDCP2_MSG_AUTH_DONE	                      = 16,
+	HDCP2_MSG_STREAM_TYPE                     = 17,
 };
 
 enum ENUM_HDCP_ERR_CODE {

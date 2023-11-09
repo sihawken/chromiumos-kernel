@@ -562,6 +562,7 @@ void mdrv_dp_tx_hdcp1x_fsm(struct mtk_hdcp_info *hdcp_info)
 						HDCP1X_main_state_A4;
 			hdcp_info->hdcp1x_info.sub_states =
 						HDCP1X_sub_FSM_IDLE;
+			mtk_dp_update_protection_status(hdcp_info, true);
 
 			/* unmute */
 			break;

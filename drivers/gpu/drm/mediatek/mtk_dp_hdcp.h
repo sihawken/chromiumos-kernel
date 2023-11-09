@@ -46,6 +46,7 @@
 #define HDCP2_MAX_DEVICE_COUNT           31
 #define HDCP2_MAX_DEPTH_LEVEL            4
 #define HDCP2_KPUB_SIZE                  384
+#define HDCP2_STREAM_TYPE_SIZE           1
 
 struct hdcp2_info_tx {
 	u8 rtx[HDCP2_RTX_SIZE];
@@ -137,6 +138,8 @@ struct mtk_hdcp_info {
 	u8 auth_status;
 	bool g_init;
 	struct dp_tee_private *g_dp_tee_priv;
+	unsigned int hdcp_content_type;
+	unsigned int content_protection;
 	struct drm_dp_aux *aux;
 	struct regmap *regs;
 	struct hdcp1x_info hdcp1x_info;
