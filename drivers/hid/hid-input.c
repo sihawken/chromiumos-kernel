@@ -1040,7 +1040,6 @@ static void hidinput_configure_usage(struct hid_input *hidinput, struct hid_fiel
 	case HID_UP_TELEPHONY:
 		switch (usage->hid & HID_USAGE) {
 		case 0x2f: {
-			map_key_clear(KEY_MICMUTE);		
 			break;
 		}
 		case 0xb0: map_key_clear(KEY_NUMERIC_0);	break;
