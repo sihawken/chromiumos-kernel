@@ -181,7 +181,12 @@ struct apu_power {
 
 	/* ipi */
 	struct rpmsg_driver tx_rpmsg_driver;
+	struct rpmsg_driver rx_rpmsg_driver;
 	struct rpmsg_device *tx_rpmsg_device;
+	struct rpmsg_device *rx_rpmsg_device;
+
+	/* thermal */
+	const char *tz_name;
 
 	/* debug */
 	struct dentry *dbg_root;
@@ -202,6 +207,7 @@ enum apupwr_rpmsg_cmd {
 	APUPWR_BUK_SET_VOLT,
 	APUPWR_ARE_DBG,
 	APUPWR_DPIDLE_SKIP,
+	APUPWR_THERMAL_GET_TEMP,
 	APUPWR_RPMSG_CMD_MAX,
 };
 

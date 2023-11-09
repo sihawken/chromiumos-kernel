@@ -9,23 +9,10 @@
 #include <linux/regmap.h>
 #include <linux/regulator/consumer.h>
 #include <linux/soc/mediatek/mtk_apu_secure.h>
-#include <linux/thermal.h>
-
-#define MTK_APU_PD_THERMAL_TIMER	BIT(0)
-#define MTK_APU_PD_CAPS(_pd, _x)	((_pd)->data->caps & (_x))
 
 #define MTK_APU_TOP_DOMAIN_ID	(0)
-#define TEMP_UPDATE_TIME	3000 /* update mtk apu temperature time (ms) */
 
 #define to_mtk_apu_domain(gpd) container_of(gpd, struct mtk_apu_domain, genpd)
-
-struct mtk_apu_top_domain {
-	u32 mbox_thermal_sync_temp;
-};
-
-static struct mtk_apu_top_domain mt8188_top_reg = {
-	.mbox_thermal_sync_temp = 0x444,
-};
 
 struct apusys {
 	struct device *dev;
@@ -33,8 +20,6 @@ struct apusys {
 	struct regulator *vsram_supply;
 	struct wakeup_source *ws;
 	const char *tz_name;
-	struct work_struct thermal_work;
-	struct timer_list thermal_timer;
 	const struct mtk_apu_pm_data *data;
 	struct genpd_onecell_data pd_data;
 	struct generic_pm_domain *domains[];
@@ -63,8 +48,6 @@ static const struct mtk_apu_domain_data mtk_apu_domain_data_mt8188[] = {
 	{
 		.domain_idx = MTK_APU_TOP_DOMAIN_ID,
 		.name       = "mtk-apu-top",
-		.caps       = MTK_APU_PD_THERMAL_TIMER,
-		.topd       = &mt8188_top_reg,
 	}
 };
 
@@ -72,79 +55,6 @@ static const struct mtk_apu_pm_data mt8188_apu_pm_data = {
 	.domains_data = mtk_apu_domain_data_mt8188,
 	.num_domains  = ARRAY_SIZE(mtk_apu_domain_data_mt8188),
 };
-
-static void apu_temperature_remote_sync(struct apusys *apusys)
-{
-	struct generic_pm_domain *genpd = apusys->domains[MTK_APU_TOP_DOMAIN_ID];
-	struct device *dev = apusys->dev;
-	struct mtk_apu_domain *pd = to_mtk_apu_domain(genpd);
-	struct thermal_zone_device *apu_tz;
-	int temp = 0;
-	int ret;
-
-	if(!apusys->tz_name) {
-		dev_info(apusys->dev, "%s: no mtk apu thermal zone name\n",
-			 __func__);
-		goto out;
-	}
-
-	apu_tz = thermal_zone_get_zone_by_name(apusys->tz_name);
-	if (IS_ERR(apu_tz))
-		goto out;
-
-	ret = thermal_zone_get_temp(apu_tz, &temp);
-	if (ret)
-		goto out;
-
-	if (regmap_write(apusys->mbox,
-			 pd->data->topd->mbox_thermal_sync_temp, temp))
-		dev_info(dev, "%s: update mtk apu temperature failed\n", __func__);
-
-	return;
-out:
-	temp = THERMAL_TEMP_INVALID;
-
-	if (regmap_write(apusys->mbox,
-			 pd->data->topd->mbox_thermal_sync_temp, temp))
-		dev_info(dev, "%s: update mtk apu temperature failed\n", __func__);
-}
-
-static void mtk_apu_update_temperature_work(struct work_struct *work)
-{
-	struct apusys *apusys = container_of(work, struct apusys, thermal_work);
-	apu_temperature_remote_sync(apusys);
-}
-
-static void mtk_apu_thermal_timer_func(struct timer_list *t)
-{
-	struct apusys *apusys = container_of(t, struct apusys, thermal_timer);
-	schedule_work(&apusys->thermal_work);
-	mod_timer(t, jiffies + msecs_to_jiffies(TEMP_UPDATE_TIME));
-}
-
-static void mtk_apu_thermal_timer_init(struct device *dev)
-{
-	struct apusys *apusys = dev_get_drvdata(dev);
-	struct device_node *node = dev->of_node;
-
-	if (of_property_read_string(node, "apusys,thermal-zones",
-				    &apusys->tz_name)) {
-		dev_info(dev, "%s: mtk apu thermal-zones name no found\n",
-			__func__);
-		return;
-	}
-
-	INIT_WORK(&apusys->thermal_work, &mtk_apu_update_temperature_work);
-	timer_setup(&apusys->thermal_timer, mtk_apu_thermal_timer_func, 0);
-}
-
-static void mtk_apu_thermal_timer_remove(struct device *dev)
-{
-	struct apusys *apusys = dev_get_drvdata(dev);
-
-	del_timer_sync(&apusys->thermal_timer);
-	cancel_work_sync(&apusys->thermal_work);
-}
 
 static int mtk_apu_top_power_on(struct generic_pm_domain *genpd)
 {
@@ -176,17 +86,6 @@ static int mtk_apu_top_power_on(struct generic_pm_domain *genpd)
 		goto err_top_on;
 	}
 
-	if (MTK_APU_PD_CAPS(pd, MTK_APU_PD_THERMAL_TIMER)) {
-		/* always update apu temp once aputop pwr on */
-		apu_temperature_remote_sync(apusys);
-
-		/* get apu temperature periodically */
-		timer_setup(&apusys->thermal_timer, mtk_apu_thermal_timer_func, 0);
-		apusys->thermal_timer.expires =
-			jiffies + msecs_to_jiffies(TEMP_UPDATE_TIME);
-		add_timer(&apusys->thermal_timer);
-	}
-
 	return 0;
 
 err_top_on:
@@ -214,10 +113,6 @@ static int mtk_apu_top_power_off(struct generic_pm_domain *genpd)
 	struct apusys *apusys = pd->apusys;
 	int ret, tmp;
 	struct arm_smccc_res res;
-
-	if (MTK_APU_PD_CAPS(pd, MTK_APU_PD_THERMAL_TIMER)) {
-		del_timer_sync(&apusys->thermal_timer);
-	}
 
 	arm_smccc_smc(MTK_SIP_APUSYS_CONTROL,
 		      MTK_APUSYS_KERNEL_OP_APUSYS_PWR_TOP_OFF,
@@ -381,15 +276,6 @@ static int mtk_apu_pm_probe(struct platform_device *pdev)
 		apusys->vsram_supply = NULL;
 	}
 
-	/* apusys mbox */
-	apusys->mbox = syscon_regmap_lookup_by_phandle_optional(
-						np, "mediatek,apu-mbox");
-	if (IS_ERR(apusys->mbox))
-		dev_dbg(dev, "No optional phandle mediatek apu-mbox\n");
-
-	/* thermal timer */
-	mtk_apu_thermal_timer_init(dev);
-
 	for_each_available_child_of_node(np, node) {
 		struct generic_pm_domain *domain;
 
@@ -411,7 +297,6 @@ static int mtk_apu_pm_probe(struct platform_device *pdev)
 
 err_cleanup_domains:
 	mtk_apu_domain_cleanup(apusys);
-	mtk_apu_thermal_timer_remove(dev);
 	wakeup_source_unregister(apusys->ws);
 	return ret;
 }
@@ -423,7 +308,6 @@ static int mtk_apu_pm_remove(struct platform_device *pdev)
 
 	of_genpd_del_provider(dev->of_node);
 	mtk_apu_domain_cleanup(apusys);
-	mtk_apu_thermal_timer_remove(dev);
 	wakeup_source_unregister(apusys->ws);
 
 	return 0;
