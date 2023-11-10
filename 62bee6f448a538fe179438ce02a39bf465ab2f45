@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dfc861f_e6f7035f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-11-10T17:47:34Z",
+      "side": 1,
+      "message": "Rubber stamp since gerrit UI confirms this is picked from CL:3970945.",
+      "revId": "62bee6f448a538fe179438ce02a39bf465ab2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
