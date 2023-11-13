@@ -1,24 +1,15 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 /*add in kernel*/
-#include <linux/firmware.h>
-#include <linux/of_reserved_mem.h>
-#include <linux/of_address.h>
-#include <linux/libfdt_env.h>
-#include <linux/libfdt.h>
-#include <linux/slab.h>
-#include <asm/cacheflush.h>
-#include <linux/dma-mapping.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_loadimage.h>
-#include <linux/soc/mediatek/mtk_apu_secure.h>
 
 #define IMAGE_VERIFICATION_READY	(0)
 
-static int apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
-			     void *sec_mem_addr_va, struct mtk_apu *apu)
+static int mtk_apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
+				 void *sec_mem_addr_va, struct mtk_apu *apu)
 {
 	unsigned int apusys_pmsize, apusys_xsize;
 	void *apusys_pmimg, *apusys_ximg;
@@ -30,8 +21,7 @@ static int apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
 	pr_info("%s: start %s\n", __func__, __func__);
 	/* initialize apusys sec_info */
 	tmp_addr = sec_info->up_code_buf_ofs + sec_info->up_code_buf_sz +
-			(void *)sec_mem_addr_va +
-			ROUNDUP(sizeof(*sec_info), APUSYS_FW_ALIGN);
+		   (void *)sec_mem_addr_va + ROUNDUP(sizeof(*sec_info), APUSYS_FW_ALIGN);
 
 	/* separate ptimg */
 	apusys_pmimg = apusys_ximg = NULL;
@@ -55,7 +45,7 @@ static int apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
 			pr_debug("PT_ID_APUSYS_FW\n");
 			apusys_pmimg = img;
 			apusys_pmsize = hdr->img_size;
-			sec_info->up_fw_ofs = ((u64)img - (u64)sec_mem_addr_va);
+			sec_info->up_fw_ofs = (u64)img - (u64)sec_mem_addr_va;
 			sec_info->up_fw_sz = apusys_pmsize;
 			pr_debug("up_fw_ofs = 0x%x, up_fw_sz = 0x%x\n",
 				sec_info->up_fw_ofs, sec_info->up_fw_sz);
@@ -64,16 +54,14 @@ static int apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
 			pr_debug("PT_ID_APUSYS_XFILE\n");
 			apusys_ximg = img;
 			apusys_xsize = hdr->img_size;
-			sec_info->up_xfile_ofs = (u64)hdr -
-							(u64)sec_mem_addr_va;
+			sec_info->up_xfile_ofs = (u64)hdr - (u64)sec_mem_addr_va;
 			sec_info->up_xfile_sz = hdr->hdr_size + apusys_xsize;
 			pr_debug("up_xfile_ofs = 0x%x, up_xfile_sz = 0x%x\n",
 				sec_info->up_xfile_ofs, sec_info->up_xfile_sz);
 			break;
 		case PT_ID_MDLA_FW_BOOT:
 			pr_debug("PT_ID_MDLA_FW_BOOT\n");
-			sec_info->mdla_fw_boot_ofs = (u64)img -
-							(u64)sec_mem_addr_va;
+			sec_info->mdla_fw_boot_ofs = (u64)img - (u64)sec_mem_addr_va;
 			sec_info->mdla_fw_boot_sz = hdr->img_size;
 			pr_debug("mdla_fw_boot_ofs = 0x%x, mdla_fw_boot_sz = 0x%x\n",
 				sec_info->mdla_fw_boot_ofs,
@@ -81,8 +69,7 @@ static int apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
 			break;
 		case PT_ID_MDLA_FW_MAIN:
 			pr_debug("PT_ID_MDLA_FW_MAIN\n");
-			sec_info->mdla_fw_main_ofs = (u64)img -
-							(u64)sec_mem_addr_va;
+			sec_info->mdla_fw_main_ofs = (u64)img - (u64)sec_mem_addr_va;
 			sec_info->mdla_fw_main_sz = hdr->img_size;
 			pr_debug("mdla_fw_main_ofs = 0x%x, mdla_fw_main_sz = 0x%x\n",
 				sec_info->mdla_fw_main_ofs,
@@ -90,8 +77,7 @@ static int apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
 			break;
 		case PT_ID_MDLA_XFILE:
 			pr_debug("PT_ID_MDLA_XFILE\n");
-			sec_info->mdla_xfile_ofs = (u64)hdr -
-							(u64)sec_mem_addr_va;
+			sec_info->mdla_xfile_ofs = (u64)hdr - (u64)sec_mem_addr_va;
 			sec_info->mdla_xfile_sz = hdr->hdr_size + hdr->img_size;
 			pr_debug("mdla_xfile_ofs = 0x%x, mdla_xfile_sz = 0x%x\n",
 				sec_info->mdla_xfile_ofs,
@@ -106,8 +92,7 @@ static int apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
 			break;
 		case PT_ID_MVPU_XFILE:
 			pr_debug("PT_ID_MVPU_XFILE\n");
-			sec_info->mvpu_xfile_ofs = (u64)hdr -
-							(u64)sec_mem_addr_va;
+			sec_info->mvpu_xfile_ofs = (u64)hdr - (u64)sec_mem_addr_va;
 			sec_info->mvpu_xfile_sz = hdr->hdr_size + hdr->img_size;
 			pr_debug("mvpu_xfile_ofs = 0x%x, mvpu_xfile_sz = 0x%x\n",
 				sec_info->mvpu_xfile_ofs,
@@ -115,8 +100,7 @@ static int apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
 			break;
 		case PT_ID_MVPU_SEC_FW:
 			pr_debug("PT_ID_MVPU_SEC_FW\n");
-			sec_info->mvpu_sec_fw_ofs = (u64)img -
-							(u64)sec_mem_addr_va;
+			sec_info->mvpu_sec_fw_ofs = (u64)img - (u64)sec_mem_addr_va;
 			sec_info->mvpu_sec_fw_sz = hdr->img_size;
 			pr_debug("mvpu_sec_fw_ofs = 0x%x, mvpu_sec_fw_sz = 0x%x\n",
 				sec_info->mvpu_sec_fw_ofs,
@@ -124,17 +108,14 @@ static int apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
 			break;
 		case PT_ID_MVPU_SEC_XFILE:
 			pr_debug("PT_ID_MVPU_SEC_XFILE\n");
-			sec_info->mvpu_sec_xfile_ofs = (u64)hdr -
-							(u64)sec_mem_addr_va;
-			sec_info->mvpu_sec_xfile_sz = hdr->hdr_size +
-							hdr->img_size;
+			sec_info->mvpu_sec_xfile_ofs = (u64)hdr - (u64)sec_mem_addr_va;
+			sec_info->mvpu_sec_xfile_sz = hdr->hdr_size + hdr->img_size;
 			pr_debug("mvpu_sec_xfile_ofs = 0x%x, mvpu_sec_xfile_sz = 0x%x\n",
 				sec_info->mvpu_sec_xfile_ofs,
 				sec_info->mvpu_sec_xfile_sz);
 			break;
 		default:
-			pr_err("Warning: Ignore unknown APUSYS image_%d\n",
-				hdr->id);
+			pr_err("Warning: Ignore unknown APUSYS image_%d\n", hdr->id);
 			break;
 		}
 
@@ -157,7 +138,7 @@ static int apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
 	return 0;
 }
 
-static int apusys_load_image(const char *part_name, struct mtk_apu *apu)
+static int mtk_apusys_load_image(const char *part_name, struct mtk_apu *apu)
 {
 	int ret = 0;
 
@@ -166,15 +147,13 @@ static int apusys_load_image(const char *part_name, struct mtk_apu *apu)
 		pr_info("%s: apu_fw fail: %d\n", __func__, ret);
 		return -ENOENT;
 	}
-	pr_info("%s: apu_fw request_firmware %s success\n",
-		__func__, part_name);
+	pr_info("%s: apu_fw request_firmware %s success\n", __func__, part_name);
 
 	return ret;
 }
 
-static int apusys_rv_fill_sec_info(struct device *dev,
-					uint64_t apusys_part_size,
-					struct apusys_secure_info_t *sec_info)
+static int mtk_apusys_rv_fill_sec_info(struct device *dev, uint64_t apusys_part_size,
+				       struct apusys_secure_info_t *sec_info)
 {
 	struct device_node *np = dev->of_node;
 	size_t tmp_ofs = 0;
@@ -186,8 +165,7 @@ static int apusys_rv_fill_sec_info(struct device *dev,
 		goto out;
 	sec_info->up_code_buf_sz = out_value;
 	tmp_ofs = sec_info->up_code_buf_ofs + sec_info->up_code_buf_sz;
-	pr_info("%s: up_code_buf_sz is 0x%x\n",
-		__func__, sec_info->up_code_buf_sz);
+	pr_info("%s: up_code_buf_sz is 0x%x\n", __func__, sec_info->up_code_buf_sz);
 
 	sec_info->up_coredump_ofs = apusys_part_size - (0x200) + tmp_ofs;
 	if (of_property_read_u32(np, "up_coredump_buf_sz", &out_value) < 0)
@@ -205,7 +183,6 @@ static int apusys_rv_fill_sec_info(struct device *dev,
 	pr_info("%s: mdla_coredump_ofs is 0x%x, mdla_coredump_sz is 0x%x\n",
 		__func__, sec_info->mdla_coredump_ofs, out_value);
 
-
 	sec_info->mvpu_coredump_ofs = tmp_ofs;
 	if (of_property_read_u32(np, "mvpu_coredump_buf_sz", &out_value) < 0)
 		goto out;
@@ -221,14 +198,12 @@ static int apusys_rv_fill_sec_info(struct device *dev,
 	pr_info("%s: mvpu_sec_coredump_ofs is 0x%x, mvpu_sec_coredump_sz is 0x%x\n",
 		__func__, sec_info->mvpu_sec_coredump_ofs, out_value);
 
-	coredump_buf_sz = sec_info->up_coredump_sz +
-				sec_info->mdla_coredump_sz +
-				sec_info->mvpu_coredump_sz +
-				sec_info->mvpu_sec_coredump_sz;
+	coredump_buf_sz = sec_info->up_coredump_sz + sec_info->mdla_coredump_sz +
+			  sec_info->mvpu_coredump_sz + sec_info->mvpu_sec_coredump_sz;
 
 	sec_mem_sz = ROUNDUP(apusys_part_size - (0x200) +
-				sec_info->up_code_buf_sz + coredump_buf_sz,
-				APUSYS_MEM_IOVA_ALIGN);
+			     sec_info->up_code_buf_sz + coredump_buf_sz,
+			     APUSYS_MEM_IOVA_ALIGN);
 
 	sec_info->total_sz = sec_mem_sz;
 
@@ -237,8 +212,7 @@ out:
 	return -EINVAL;
 }
 
-int platform_load_apusys_rv(struct mtk_apu *apu,
-				 struct platform_device *pdev)
+int platform_load_apusys_rv(struct mtk_apu *apu, struct platform_device *pdev)
 {
 	int ret = 0;
 	u64 resv_mem_pa, sec_mem_addr_pa;
@@ -261,9 +235,8 @@ int platform_load_apusys_rv(struct mtk_apu *apu,
 	pr_info("%s: enter\n", __func__);
 
 	/* allocate sec_info memory */
-	sec_info = (struct apusys_secure_info_t *)
-			kzalloc(sizeof(struct apusys_secure_info_t),
-				GFP_KERNEL);
+	sec_info = (struct apusys_secure_info_t *) kzalloc(sizeof(struct apusys_secure_info_t),
+							   GFP_KERNEL);
 	if (!sec_info)
 		return -ENOMEM;
 
@@ -291,7 +264,7 @@ int platform_load_apusys_rv(struct mtk_apu *apu,
 	memset(resv_mem_va, 0, resource_size(&r));
 
 	/* load image */
-	ret = apusys_load_image(part_name, apu);
+	ret = mtk_apusys_load_image(part_name, apu);
 	if (ret != 0) {
 		pr_err("%s: request_firmware fail(%d)\n", __func__, ret);
 		goto err_load_partition;
@@ -306,31 +279,28 @@ int platform_load_apusys_rv(struct mtk_apu *apu,
 	sec_mem_addr_va = resv_mem_va;
 
 	/* fill in dts property sec_info */
-	ret = apusys_rv_fill_sec_info(&pdev->dev, apu->fw->size,
-					sec_info);
+	ret = mtk_apusys_rv_fill_sec_info(&pdev->dev, apu->fw->size, sec_info);
 	if (ret) {
-		pr_info("%s: apusys_rv_fill_sec_info failed(%d)\n",
-			__func__, ret);
+		pr_info("%s: mtk_apusys_rv_fill_sec_info failed(%d)\n", __func__, ret);
 		goto err_apusys_fill_sec_info;
 	}
 
 	/* load apusys FWs to rv_secure mem */
-	ret = apusys_rv_load_fw(sec_info, sec_mem_addr_va, apu);
+	ret = mtk_apusys_rv_load_fw(sec_info, sec_mem_addr_va, apu);
 	if (ret) {
-		pr_err("%s: apusys_rv_load_fw fail(%d)\n",
-			__func__, ret);
+		pr_err("%s: mtk_apusys_rv_load_fw fail(%d)\n", __func__, ret);
 		goto err_load_partition;
 	}
 
 	/* copy uP firmware to code buffer */
 	memcpy((void *)(sec_mem_addr_va + sec_info->up_code_buf_ofs),
-			(void *)(sec_mem_addr_va + sec_info->up_fw_ofs),
-			sec_info->up_fw_sz);
+	       (void *)(sec_mem_addr_va + sec_info->up_fw_ofs),
+	       sec_info->up_fw_sz);
 
 	/* initialize apusys sec_info */
-	memcpy((void *)(sec_info->up_code_buf_ofs +
-			sec_info->up_code_buf_sz + sec_mem_addr_va),
-			(void *)sec_info, sizeof(*sec_info));
+	memcpy((void *)(sec_info->up_code_buf_ofs + sec_info->up_code_buf_sz + sec_mem_addr_va),
+	       (void *)sec_info,
+	       sizeof(*sec_info));
 
 	/* calc apu aee coredump mem info */
 	sec_mem_size = sec_info->total_sz;

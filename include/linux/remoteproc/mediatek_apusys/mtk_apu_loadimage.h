@@ -3,8 +3,8 @@
  * Copyright (c) 2020 MediaTek Inc.
  */
 
-#ifndef APU_LOADIMAGE_H
-#define APU_LOADIMAGE_H
+#ifndef MTK_APU_LOADIMAGE_H
+#define MTK_APU_LOADIMAGE_H
 #pragma once
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
 
@@ -16,16 +16,12 @@
 
 #define ROUNDUP(a, b) (((a) + ((b)-1)) & ~((b)-1))
 
-/* platform dependent address */
-
-/* #define APUSYS_IMG_SIZE 0x300000 */ /* 3M */
-/* #define APUSYS_SEC_MEM_SIZE 0x600000 */ /* 6M */
-#define APUSYS_COREDUMP_SHADOW_MEM_SIZE 0x200000  /* 2M */
-#define APUSYS_MEM_ALIGN 0x10000  /* 64K (minimal size for EMI MPU) */
-#define APUSYS_MEM_IOVA_ALIGN 0x100000  /* 1M (for secure iova mapping) */
-#define APUSYS_MEM_LIMIT 0x90000000  /* max address can APUSYS remap */
-#define APUSYS_FW_ALIGN 16 /* for mdla dma alignment limitation */
-#define APUSYS_IOVA_PAGE 0x4000 /* secure iova page table size*/
+#define APUSYS_COREDUMP_SHADOW_MEM_SIZE 0x200000	/* 2M */
+#define APUSYS_MEM_ALIGN 0x10000		 	/* 64K (minimal size for EMI MPU) */
+#define APUSYS_MEM_IOVA_ALIGN 0x100000			/* 1M (for secure iova mapping) */
+#define APUSYS_MEM_LIMIT 0x90000000			/* max address can APUSYS remap */
+#define APUSYS_FW_ALIGN 16				/* for mdla dma alignment limitation */
+#define APUSYS_IOVA_PAGE 0x4000				/* secure iova page table size*/
 
 #define APUSYS_UP_ROM_EMI_REGION 23
 #define ENABLE_APUSYS_EMI_PROTECTION 1
@@ -64,8 +60,6 @@ struct ptimg_hdr_t {
 	u32 addr;      /* memory addr */
 };
 
-int apu_load_apusys_rv(void *fdt);
-/* apusys_rv loader function implemented by platform */
 int platform_load_apusys_rv(struct mtk_apu *apu, struct platform_device *pdev);
 
-#endif /* APU_LOADIMAGE_H */
+#endif /* MTK_APU_LOADIMAGE_H */
