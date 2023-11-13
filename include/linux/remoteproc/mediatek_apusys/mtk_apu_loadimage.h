@@ -3,8 +3,8 @@
  * Copyright (c) 2020 MediaTek Inc.
  */
 
-#ifndef APU_LOADIMAGE_H
-#define APU_LOADIMAGE_H
+#ifndef MTK_APU_LOADIMAGE_H
+#define MTK_APU_LOADIMAGE_H
 #pragma once
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
 
@@ -64,8 +64,7 @@ struct ptimg_hdr_t {
 	u32 addr;      /* memory addr */
 };
 
-int apu_load_apusys_rv(void *fdt);
 /* apusys_rv loader function implemented by platform */
 int platform_load_apusys_rv(struct mtk_apu *apu, struct platform_device *pdev);
 
-#endif /* APU_LOADIMAGE_H */
+#endif /* MTK_APU_LOADIMAGE_H */

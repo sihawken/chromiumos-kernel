@@ -1,40 +1,28 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 #include <linux/dma-mapping.h>
-#include <linux/interrupt.h>
-#include <linux/irq.h>
-#include <linux/wait.h>
-#include <linux/lockdep.h>
-#include <linux/time64.h>
-#include <linux/kernel.h>
-#include <linux/ratelimit.h>
 #include <linux/pm_runtime.h>
-#include <linux/of_platform.h>
-#include <linux/mailbox_client.h>
 
 #if IS_ENABLED(CONFIG_DEBUG_FS)
 #include <linux/debugfs.h>
 #endif
 
-#include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_ipi_config.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
 #include <linux/soc/mediatek/mtk_apu_hw_logger.h>
 
 MODULE_IMPORT_NS(MTK_APU_MBOX);
 void register_mtk_mbox_bottom_half_handler(void (*handler)(void));
 
-struct apu_mbox_hdr {
+struct mtk_apu_mbox_hdr {
 	unsigned int id;
 	unsigned int len;
 	unsigned int serial_no;
 	unsigned int csum;
 };
-static struct lock_class_key ipi_lock_key[APU_IPI_MAX];
+static struct lock_class_key ipi_lock_key[MTK_APU_IPI_MAX];
 
 static unsigned int tx_serial_no;
 static unsigned int rx_serial_no;
@@ -44,7 +32,7 @@ static struct mutex affin_lock;
 static unsigned int affin_depth;
 static struct mtk_apu *g_apu;
 
-u8 temp_buf[sizeof(struct mtk_share_obj)];
+static u8 temp_buf[sizeof(struct mtk_share_obj)];
 
 static inline void dump_msg_buf(struct mtk_apu *apu, void *data, uint32_t len)
 {
@@ -103,12 +91,12 @@ static uint32_t calculate_csum(void *data, uint32_t len)
 static inline bool bypass_check(u32 id)
 {
 	/* whitelist IPI used in power off flow */
-	return id == APU_IPI_DEEP_IDLE;
+	return id == MTK_APU_IPI_DEEP_IDLE;
 }
 
 static void ipi_usage_cnt_update(struct mtk_apu *apu, u32 id, int diff)
 {
-	struct apu_ipi_desc *ipi = &apu->ipi_desc[id];
+	struct mtk_apu_ipi_desc *ipi = &apu->ipi_desc[id];
 
 	if (ipi_attrs[id].ack != IPI_WITH_ACK)
 		return;
@@ -118,24 +106,24 @@ static void ipi_usage_cnt_update(struct mtk_apu *apu, u32 id, int diff)
 	spin_unlock(&apu->usage_cnt_lock);
 }
 
-extern int apu_deepidle_power_on_aputop(struct mtk_apu *apu);
+extern int mtk_apu_deepidle_power_on_aputop(struct mtk_apu *apu);
 
-int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
+int mtk_apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 		 u32 wait_ms)
 {
 	struct timespec64 ts, te;
 	struct device *dev;
-	struct apu_mbox_hdr hdr;
+	struct mtk_apu_mbox_hdr hdr;
 	unsigned long timeout;
 	int ret = 0;
 
 	ktime_get_ts64(&ts);
 
 	if (!apu ||
-		id <= APU_IPI_INIT ||
-	    id >= APU_IPI_MAX ||
-		id == APU_IPI_NS_SERVICE ||
-	    len > APU_SHARE_BUFFER_SIZE ||
+		id <= MTK_APU_IPI_INIT ||
+	    id >= MTK_APU_IPI_MAX ||
+		id == MTK_APU_IPI_NS_SERVICE ||
+	    len > MTK_APU_SHARE_BUFFER_SIZE ||
 		!data)
 		return -EINVAL;
 
@@ -150,18 +138,13 @@ int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 
 	if (ipi_attrs[id].direction == IPI_HOST_INITIATE &&
 	    apu->ipi_inbound_locked == IPI_LOCKED && !bypass_check(id)) {
-		/* remove to reduce log */
-		/*
-		 * apu_ipi_info_ratelimited(dev, "%s: ipi locked, ipi=%d\n",
-		 *	__func__, id);
-		 */
 		mutex_unlock(&apu->send_lock);
 		return -EAGAIN;
 	}
 
-	ret = apu_deepidle_power_on_aputop(apu);
+	ret = mtk_apu_deepidle_power_on_aputop(apu);
 	if (ret) {
-		dev_info(dev, "apu_deepidle_power_on_aputop failed\n");
+		dev_info(dev, "mtk_apu_deepidle_power_on_aputop failed\n");
 		mutex_unlock(&apu->send_lock);
 		return -ESHUTDOWN;
 	}
@@ -220,9 +203,9 @@ unlock_mutex:
 	return ret;
 }
 
-int apu_ipi_lock(struct mtk_apu *apu)
+int mtk_apu_ipi_lock(struct mtk_apu *apu)
 {
-	struct apu_ipi_desc *ipi;
+	struct mtk_apu_ipi_desc *ipi;
 	int i;
 	bool ready_to_lock = true;
 
@@ -236,7 +219,7 @@ int apu_ipi_lock(struct mtk_apu *apu)
 	}
 
 	spin_lock(&apu->usage_cnt_lock);
-	for (i = 0; i < APU_IPI_MAX; i++) {
+	for (i = 0; i < MTK_APU_IPI_MAX; i++) {
 		ipi = &apu->ipi_desc[i];
 
 		if (ipi_attrs[i].ack == IPI_WITH_ACK &&
@@ -264,7 +247,7 @@ int apu_ipi_lock(struct mtk_apu *apu)
 	return 0;
 }
 
-void apu_ipi_unlock(struct mtk_apu *apu)
+void mtk_apu_ipi_unlock(struct mtk_apu *apu)
 {
 	mutex_lock(&apu->send_lock);
 
@@ -278,10 +261,10 @@ void apu_ipi_unlock(struct mtk_apu *apu)
 	mutex_unlock(&apu->send_lock);
 }
 
-int apu_ipi_register(struct mtk_apu *apu, u32 id,
+int mtk_apu_ipi_register(struct mtk_apu *apu, u32 id,
 			 ipi_handler_t handler, void *priv)
 {
-	if (!apu || id >= APU_IPI_MAX || WARN_ON(!handler)) {
+	if (!apu || id >= MTK_APU_IPI_MAX || WARN_ON(!handler)) {
 		if (apu)
 			dev_info(apu->dev,
 				"%s failed. apu=%p, id=%d, handler=%p, priv=%p\n",
@@ -300,9 +283,9 @@ int apu_ipi_register(struct mtk_apu *apu, u32 id,
 	return 0;
 }
 
-void apu_ipi_unregister(struct mtk_apu *apu, u32 id)
+void mtk_apu_ipi_unregister(struct mtk_apu *apu, u32 id)
 {
-	if (!apu || id >= APU_IPI_MAX) {
+	if (!apu || id >= MTK_APU_IPI_MAX) {
 		if (apu != NULL)
 			dev_info(apu->dev, "%s: invalid id=%d\n", __func__, id);
 		return;
@@ -314,17 +297,17 @@ void apu_ipi_unregister(struct mtk_apu *apu, u32 id)
 	mutex_unlock(&apu->ipi_desc[id].lock);
 }
 
-static void apu_init_ipi_handler(void *data, unsigned int len, void *priv)
+static void mtk_apu_init_ipi_handler(void *data, unsigned int len, void *priv)
 {
 	struct mtk_apu *apu = priv;
 
-	strscpy(apu->run.fw_ver, data, APU_FW_VER_LEN);
+	strscpy(apu->run.fw_ver, data, MTK_APU_FW_VER_LEN);
 
 	apu->run.signaled = 1;
 	wake_up_interruptible(&apu->run.wq);
 }
 
-static void apu_ipi_bottom_handle(void)
+static void mtk_apu_ipi_bottom_handle(void)
 {
 	struct mtk_apu *apu = g_apu;
 	u32 id, len;
@@ -349,21 +332,21 @@ static void apu_ipi_bottom_handle(void)
 	wake_up(&apu->ack_wq);
 }
 
-static void apu_ipi_handle_rx(struct mbox_client *cl, void *mssg)
+static void mtk_apu_ipi_handle_rx(struct mbox_client *cl, void *mssg)
 {
 	struct mtk_apu *apu = container_of(cl, struct mtk_apu, cl);
 	struct mtk_share_obj *recv_obj = apu->recv_buf;
-	struct apu_mbox_hdr *hdr = mssg;
+	struct mtk_apu_mbox_hdr *hdr = mssg;
 	u32 calc_csum;
 
-	if (hdr->len > APU_SHARE_BUFFER_SIZE) {
+	if (hdr->len > MTK_APU_SHARE_BUFFER_SIZE) {
 		dev_info(apu->dev, "IPI message too long(len %d, max %d)",
-			 hdr->len, APU_SHARE_BUFFER_SIZE);
+			 hdr->len, MTK_APU_SHARE_BUFFER_SIZE);
 		apu->ipi_task.id = -1;
 		return;
 	}
 
-	if (hdr->id >= APU_IPI_MAX) {
+	if (hdr->id >= MTK_APU_IPI_MAX) {
 		dev_info(apu->dev, "no such IPI id = %d", hdr->id);
 		apu->ipi_task.id = -1;
 		return;
@@ -389,37 +372,37 @@ static void apu_ipi_handle_rx(struct mbox_client *cl, void *mssg)
 	apu->ipi_task.len = hdr->len;
 }
 
-static int apu_send_ipi(struct platform_device *pdev, u32 id, void *buf,
+static int mtk_apu_send_ipi(struct platform_device *pdev, u32 id, void *buf,
 			unsigned int len, unsigned int wait)
 {
 	struct mtk_apu *apu = platform_get_drvdata(pdev);
 
-	return apu_ipi_send(apu, id, buf, len, wait);
+	return mtk_apu_ipi_send(apu, id, buf, len, wait);
 }
 
-static int apu_register_ipi(struct platform_device *pdev, u32 id,
+static int mtk_apu_register_ipi(struct platform_device *pdev, u32 id,
 			    ipi_handler_t handler, void *priv)
 {
 	struct mtk_apu *apu = platform_get_drvdata(pdev);
 
-	return apu_ipi_register(apu, id, handler, priv);
+	return mtk_apu_ipi_register(apu, id, handler, priv);
 }
 
-static void apu_unregister_ipi(struct platform_device *pdev, u32 id)
+static void mtk_apu_unregister_ipi(struct platform_device *pdev, u32 id)
 {
 	struct mtk_apu *apu = platform_get_drvdata(pdev);
 
-	apu_ipi_unregister(apu, id);
+	mtk_apu_ipi_unregister(apu, id);
 }
 
 static struct mtk_rpmsg_info mtk_rpmsg_info = {
-	.send_ipi = apu_send_ipi,
-	.register_ipi = apu_register_ipi,
-	.unregister_ipi = apu_unregister_ipi,
-	.ns_ipi_id = APU_IPI_NS_SERVICE,
+	.send_ipi = mtk_apu_send_ipi,
+	.register_ipi = mtk_apu_register_ipi,
+	.unregister_ipi = mtk_apu_unregister_ipi,
+	.ns_ipi_id = MTK_APU_IPI_NS_SERVICE,
 };
 
-static void apu_add_rpmsg_subdev(struct mtk_apu *apu)
+static void mtk_apu_add_rpmsg_subdev(struct mtk_apu *apu)
 {
 	apu->rpmsg_subdev =
 		mtk_rpmsg_create_rproc_subdev(to_platform_device(apu->dev),
@@ -429,7 +412,7 @@ static void apu_add_rpmsg_subdev(struct mtk_apu *apu)
 		rproc_add_subdev(apu->rproc, apu->rpmsg_subdev);
 }
 
-static void apu_remove_rpmsg_subdev(struct mtk_apu *apu)
+static void mtk_apu_remove_rpmsg_subdev(struct mtk_apu *apu)
 {
 	if (apu->rpmsg_subdev) {
 		rproc_remove_subdev(apu->rproc, apu->rpmsg_subdev);
@@ -438,7 +421,7 @@ static void apu_remove_rpmsg_subdev(struct mtk_apu *apu)
 	}
 }
 
-static void apu_ipi_tx_done(struct mbox_client *cl, void *msg, int ret)
+static void mtk_apu_ipi_tx_done(struct mbox_client *cl, void *msg, int ret)
 {
 	struct mtk_apu *apu = container_of(cl, struct mtk_apu, cl);
 
@@ -450,24 +433,24 @@ static void apu_ipi_tx_done(struct mbox_client *cl, void *msg, int ret)
 			(u64)msg, ret);
 }
 
-void apu_ipi_config_remove(struct mtk_apu *apu)
+void mtk_apu_ipi_config_remove(struct mtk_apu *apu)
 {
-	dma_free_coherent(apu->dev, APU_SHARE_BUF_SIZE,
+	dma_free_coherent(apu->dev, MTK_APU_SHARE_BUF_SIZE,
 			  apu->recv_buf, apu->recv_buf_da);
 }
 
-int apu_ipi_config_init(struct mtk_apu *apu)
+int mtk_apu_ipi_config_init(struct mtk_apu *apu)
 {
 	struct device *dev = apu->dev;
-	struct apu_ipi_config *ipi_config;
+	struct mtk_apu_ipi_config *ipi_config;
 	void *ipi_buf = NULL;
 	dma_addr_t ipi_buf_da = 0;
 
-	ipi_config = (struct apu_ipi_config *)
-		get_apu_config_user_ptr(apu->conf_buf, eAPU_IPI_CONFIG);
+	ipi_config = (struct mtk_apu_ipi_config *)
+		get_mtk_apu_config_user_ptr(apu->conf_buf, eMTK_APU_IPI_CONFIG);
 
 	/* initialize shared buffer */
-	ipi_buf = dma_alloc_coherent(dev, APU_SHARE_BUF_SIZE,
+	ipi_buf = dma_alloc_coherent(dev, MTK_APU_SHARE_BUF_SIZE,
 				     &ipi_buf_da, GFP_KERNEL);
 	if (!ipi_buf || !ipi_buf_da) {
 		dev_info(dev, "failed to allocate ipi share memory\n");
@@ -490,7 +473,7 @@ int apu_ipi_config_init(struct mtk_apu *apu)
 	return 0;
 }
 
-int apu_ipi_affin_enable(void)
+int mtk_apu_ipi_affin_enable(void)
 {
 	struct mtk_apu *apu = g_apu;
 	struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
@@ -508,7 +491,7 @@ int apu_ipi_affin_enable(void)
 	return ret;
 }
 
-int apu_ipi_affin_disable(void)
+int mtk_apu_ipi_affin_disable(void)
 {
 	struct mtk_apu *apu = g_apu;
 	struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
@@ -526,17 +509,17 @@ int apu_ipi_affin_disable(void)
 	return ret;
 }
 
-void apu_ipi_remove(struct mtk_apu *apu)
+void mtk_apu_ipi_remove(struct mtk_apu *apu)
 {
 	if (!IS_ERR(apu->ch))
 		mbox_free_channel(apu->ch);
-	apu_remove_rpmsg_subdev(apu);
-	apu_ipi_unregister(apu, APU_IPI_INIT);
+	mtk_apu_remove_rpmsg_subdev(apu);
+	mtk_apu_ipi_unregister(apu, MTK_APU_IPI_INIT);
 }
 
-extern void apu_mdw_register_ipi_affin_en_disable_v2(int (*)(void), int (*)(void));
-extern void apu_mdw_register_ipi_affin_en_disable_v3(int (*)(void), int (*)(void));
-int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
+extern void mtk_apu_mdw_register_ipi_affin_en_disable_v2(int (*)(void), int (*)(void));
+extern void mtk_apu_mdw_register_ipi_affin_en_disable_v3(int (*)(void), int (*)(void));
+int mtk_apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 {
 	struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
 	struct device *dev = apu->dev;
@@ -553,7 +536,7 @@ int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 	affin_depth = 0;
 	g_apu = apu;
 
-	for (i = 0; i < APU_IPI_MAX; i++) {
+	for (i = 0; i < MTK_APU_IPI_MAX; i++) {
 		mutex_init(&apu->ipi_desc[i].lock);
 		lockdep_set_class_and_name(&apu->ipi_desc[i].lock,
 					   &ipi_lock_key[i],
@@ -564,25 +547,25 @@ int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 	init_waitqueue_head(&apu->ack_wq);
 
 	/* APU initialization IPI register */
-	ret = apu_ipi_register(apu, APU_IPI_INIT, apu_init_ipi_handler, apu);
+	ret = mtk_apu_ipi_register(apu, MTK_APU_IPI_INIT, mtk_apu_init_ipi_handler, apu);
 	if (ret) {
 		dev_info(dev, "failed to register ipi for init, ret=%d\n",
 			ret);
 		return ret;
 	}
 
-	register_mtk_mbox_bottom_half_handler(apu_ipi_bottom_handle);
+	register_mtk_mbox_bottom_half_handler(mtk_apu_ipi_bottom_handle);
 
 	/* add rpmsg subdev */
-	apu_add_rpmsg_subdev(apu);
+	mtk_apu_add_rpmsg_subdev(apu);
 
 	cl = &apu->cl;
 	cl->dev = dev;
 	cl->tx_block = true;
 	cl->tx_tout = 1000; /* timeout 1000ms */
 	cl->knows_txdone = false;
-	cl->rx_callback = apu_ipi_handle_rx;
-	cl->tx_done = apu_ipi_tx_done;
+	cl->rx_callback = mtk_apu_ipi_handle_rx;
+	cl->tx_done = mtk_apu_ipi_tx_done;
 
 	apu->ch = mbox_request_channel(cl, 0);
 
@@ -601,17 +584,17 @@ int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 
 	hw_ops->irq_affin_init(apu);
 
-	apu_hw_register_apu_ipi_send(&apu_ipi_send);
-	apu_mdw_register_ipi_affin_en_disable_v2(apu_ipi_affin_enable, apu_ipi_affin_disable);
-	apu_mdw_register_ipi_affin_en_disable_v3(apu_ipi_affin_enable, apu_ipi_affin_disable);
+	mtk_apu_hw_register_apu_ipi_send(&mtk_apu_ipi_send);
+	mtk_apu_mdw_register_ipi_affin_en_disable_v2(mtk_apu_ipi_affin_enable, mtk_apu_ipi_affin_disable);
+	mtk_apu_mdw_register_ipi_affin_en_disable_v3(mtk_apu_ipi_affin_enable, mtk_apu_ipi_affin_disable);
 
 	return 0;
 
 remove_rpmsg_subdev:
 	if (!IS_ERR(apu->ch))
 		mbox_free_channel(apu->ch);
-	apu_remove_rpmsg_subdev(apu);
-	apu_ipi_unregister(apu, APU_IPI_INIT);
+	mtk_apu_remove_rpmsg_subdev(apu);
+	mtk_apu_ipi_unregister(apu, MTK_APU_IPI_INIT);
 
 	return ret;
 }

@@ -3,12 +3,12 @@
  * Copyright (c) 2020 MediaTek Inc.
  */
 
-#ifndef APU_CONFIG_H
-#define APU_CONFIG_H
+#ifndef MTK_APU_CONFIG_H
+#define MTK_APU_CONFIG_H
 
 struct mtk_apu;
 
-struct apu_ipi_config {
+struct mtk_apu_ipi_config {
 	u64 in_buf_da;
 	u64 out_buf_da;
 } __packed;
@@ -55,7 +55,7 @@ struct mvpu_preempt_data {
 } __packed;
 
 enum user_config {
-	eAPU_IPI_CONFIG = 0x0,
+	eMTK_APU_IPI_CONFIG = 0x0,
 	eVPU_INIT_INFO,
 	eAPUSYS_CHIP_DATA,
 	eLOGGER_INIT_INFO,
@@ -88,7 +88,7 @@ struct config_v1 {
 	u8 entry_tbl[sizeof(struct config_v1_entry_table)];
 
 	/* user data payload begin */
-	u8 user0_data[sizeof(struct apu_ipi_config)];
+	u8 user0_data[sizeof(struct mtk_apu_ipi_config)];
 	u8 user1_data[sizeof(struct vpu_init_info)];
 	u8 user2_data[sizeof(struct apusys_chip_data)];
 	u8 user3_data[sizeof(struct logger_init_info)];
@@ -97,10 +97,10 @@ struct config_v1 {
 	/* user data payload end */
 } __packed;
 
-void apu_ipi_config_remove(struct mtk_apu *apu);
-int apu_ipi_config_init(struct mtk_apu *apu);
+void mtk_apu_ipi_config_remove(struct mtk_apu *apu);
+int mtk_apu_ipi_config_init(struct mtk_apu *apu);
 
-static inline void *get_apu_config_user_ptr(struct config_v1 *conf,
+static inline void *get_mtk_apu_config_user_ptr(struct config_v1 *conf,
 	enum user_config user_id)
 {
 	struct config_v1_entry_table *entry_tbl;
@@ -116,4 +116,4 @@ static inline void *get_apu_config_user_ptr(struct config_v1 *conf,
 
 	return (void *)conf + entry_tbl->user_entry[user_id];
 }
-#endif /* APU_CONFIG_H */
+#endif /* MTK_APU_CONFIG_H */

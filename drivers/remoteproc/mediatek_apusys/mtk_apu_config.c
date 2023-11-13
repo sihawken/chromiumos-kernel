@@ -1,22 +1,15 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
-#include <linux/of_device.h>
 #include <linux/dma-mapping.h>
-#include <linux/kernel.h>
-#include <linux/module.h>
-#include <linux/io.h>
-#include <linux/delay.h>
 #include <linux/sched/clock.h>
 
-#include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_hw.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
 #include <linux/soc/mediatek/mtk_apu_hw_logger.h>
 
-void apu_config_user_ptr_init(const struct mtk_apu *apu)
+static void mtk_apu_config_user_ptr_init(const struct mtk_apu *apu)
 {
 	struct device *dev;
 	struct config_v1 *config;
@@ -46,7 +39,7 @@ void apu_config_user_ptr_init(const struct mtk_apu *apu)
 	entry_table->user_entry[5] = offsetof(struct config_v1, user5_data);
 }
 
-int apu_config_setup(struct mtk_apu *apu)
+int mtk_apu_config_setup(struct mtk_apu *apu)
 {
 	struct device *dev = apu->dev;
 	unsigned long flags;
@@ -65,7 +58,7 @@ int apu_config_setup(struct mtk_apu *apu)
 
 	memset(apu->conf_buf, 0, CONFIG_SIZE);
 
-	apu_config_user_ptr_init(apu);
+	mtk_apu_config_user_ptr_init(apu);
 
 	spin_lock_irqsave(&apu->reg_lock, flags);
 	/* Set config addr in mbox */
@@ -75,13 +68,13 @@ int apu_config_setup(struct mtk_apu *apu)
 
 	apu->conf_buf->time_offset = sched_clock();
 
-	ret = apu_ipi_config_init(apu);
+	ret = mtk_apu_ipi_config_init(apu);
 	if (ret) {
 		dev_info(dev, "apu ipi config init failed\n");
 		goto out;
 	}
 
-	ret = apu_hw_logger_config_init(apu);
+	ret = mtk_apu_hw_logger_config_init(apu);
 	if (ret) {
 		dev_info(apu->dev, "hw logger config init failed\n");
 		goto out;
@@ -93,9 +86,9 @@ out:
 	return ret;
 }
 
-void apu_config_remove(struct mtk_apu *apu)
+void mtk_apu_config_remove(struct mtk_apu *apu)
 {
-	apu_ipi_config_remove(apu);
+	mtk_apu_ipi_config_remove(apu);
 
 	dma_free_coherent(apu->dev, CONFIG_SIZE,
 		apu->conf_buf, apu->conf_da);
