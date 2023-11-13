@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aa5ee49_76d6a263",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1534804
+      },
+      "writtenOn": "2023-11-13T06:01:12Z",
+      "side": 1,
+      "message": "@pmalani@chromium.org\n\nThanks for your comments, I have addressed all the comments for this patch series. Please let me know if anything i missed.",
+      "parentUuid": "06bb561a_e27e8190",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "revId": "ed8eca4193fc9a58603ce5642ff2a6943c65edfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "685ce555_a4a7a0ca",
