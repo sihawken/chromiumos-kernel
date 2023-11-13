@@ -1,19 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
-#include <linux/kernel.h>
-#include <linux/module.h>
-#include <linux/platform_device.h>
-#include <linux/io.h>
 #include <linux/proc_fs.h>
 #include <linux/seq_file.h>
-#include <linux/slab.h>
 
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
-
-#define PT_MAGIC (0x58901690)
 
 static struct platform_device *g_apu_pdev;
 static struct proc_dir_entry *procfs_root;
@@ -58,7 +51,7 @@ static const struct proc_ops xfile_file_ops = {
 	.proc_release	= single_release
 };
 
-int apu_procfs_init(struct platform_device *pdev)
+int mtk_apu_procfs_init(struct platform_device *pdev)
 {
 	int ret;
 	struct proc_dir_entry *coredump_seqlog;
@@ -95,7 +88,7 @@ out:
 	return ret;
 }
 
-void apu_procfs_remove(struct platform_device *pdev)
+void mtk_apu_procfs_remove(struct platform_device *pdev)
 {
 	remove_proc_entry("apusys_rv_xfile", procfs_root);
 	remove_proc_entry("apusys_rv_coredump", procfs_root);

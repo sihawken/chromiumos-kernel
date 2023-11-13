@@ -3,8 +3,8 @@
  * Copyright (c) 2020 MediaTek Inc.
  */
 
-#ifndef APU_HW_H_
-#define APU_HW_H_
+#ifndef MTK_APU_HW_H_
+#define MTK_APU_HW_H_
 
 /* reviser register definition */
 #define UP_NORMAL_DOMAIN_NS (0x0)
@@ -32,4 +32,4 @@
 /* apu_mbox register definition */
 #define MBOX_HOST_CONFIG_ADDR (0x48)
 
-#endif /* APU_HW_H_ */
+#endif /* MTK_APU_HW_H_ */

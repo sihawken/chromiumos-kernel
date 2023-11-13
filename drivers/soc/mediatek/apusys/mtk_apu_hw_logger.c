@@ -284,15 +284,15 @@ static void set_r_ptr(unsigned long long r_ptr)
 #endif
 }
 
-void apu_hw_log_level_ipi_handler(void *data, unsigned int len, void *priv)
+void mtk_apu_hw_log_level_ipi_handler(void *data, unsigned int len, void *priv)
 {
 	unsigned int log_level = *(unsigned int *)data;
 
 	HWLOGR_INFO("log_level = 0x%x (%d)\n", log_level, len);
 }
-EXPORT_SYMBOL_NS(apu_hw_log_level_ipi_handler, MTK_APU_HW_LOGGER);
+EXPORT_SYMBOL_NS(mtk_apu_hw_log_level_ipi_handler, MTK_APU_HW_LOGGER);
 
-int apu_hw_logger_config_init(struct mtk_apu *apu)
+int mtk_apu_hw_logger_config_init(struct mtk_apu *apu)
 {
 	unsigned long flags;
 	struct logger_init_info *st_logger_init_info;
@@ -306,7 +306,7 @@ int apu_hw_logger_config_init(struct mtk_apu *apu)
 		return 0;
 
 	st_logger_init_info = (struct logger_init_info *)
-		get_apu_config_user_ptr(apu->conf_buf, eLOGGER_INIT_INFO);
+		get_mtk_apu_config_user_ptr(apu->conf_buf, eLOGGER_INIT_INFO);
 
 	spin_lock_irqsave(&hw_logger_spinlock, flags);
 	g_log.w_ptr = 0;
@@ -354,9 +354,9 @@ int apu_hw_logger_config_init(struct mtk_apu *apu)
 
 	return 0;
 }
-EXPORT_SYMBOL_NS(apu_hw_logger_config_init, MTK_APU_HW_LOGGER);
+EXPORT_SYMBOL_NS(mtk_apu_hw_logger_config_init, MTK_APU_HW_LOGGER);
 
-int apu_hw_logger_ipi_init(struct mtk_apu *apu)
+int mtk_apu_hw_logger_ipi_init(struct mtk_apu *apu)
 {
 	/* return 1 if not probed */
 	if (!apu_logtop)
@@ -365,7 +365,7 @@ int apu_hw_logger_ipi_init(struct mtk_apu *apu)
 	g_apu = apu;
 	return 0;
 }
-EXPORT_SYMBOL_NS(apu_hw_logger_ipi_init, MTK_APU_HW_LOGGER);
+EXPORT_SYMBOL_NS(mtk_apu_hw_logger_ipi_init, MTK_APU_HW_LOGGER);
 
 static int __apu_logtop_copy_buf(unsigned int w_ofs,
 	unsigned int r_ofs, unsigned int t_size, unsigned int st_addr)
@@ -594,7 +594,7 @@ out:
 	return ret;
 }
 
-int apu_hw_logger_deep_idle_enter_pre(void)
+int mtk_apu_hw_logger_deep_idle_enter_pre(void)
 {
 	HWLOGR_DBG("in\n");
 
@@ -607,9 +607,9 @@ int apu_hw_logger_deep_idle_enter_pre(void)
 
 	return 0;
 }
-EXPORT_SYMBOL_NS(apu_hw_logger_deep_idle_enter_pre, MTK_APU_HW_LOGGER);
+EXPORT_SYMBOL_NS(mtk_apu_hw_logger_deep_idle_enter_pre, MTK_APU_HW_LOGGER);
 
-int apu_hw_logger_deep_idle_enter_post(void)
+int mtk_apu_hw_logger_deep_idle_enter_post(void)
 {
 	HWLOGR_DBG("in\n");
 
@@ -620,9 +620,9 @@ int apu_hw_logger_deep_idle_enter_post(void)
 
 	return 0;
 }
-EXPORT_SYMBOL_NS(apu_hw_logger_deep_idle_enter_post, MTK_APU_HW_LOGGER);
+EXPORT_SYMBOL_NS(mtk_apu_hw_logger_deep_idle_enter_post, MTK_APU_HW_LOGGER);
 
-int apu_hw_logger_deep_idle_leave(void)
+int mtk_apu_hw_logger_deep_idle_leave(void)
 {
 	HWLOGR_DBG("in\n");
 
@@ -636,7 +636,7 @@ int apu_hw_logger_deep_idle_leave(void)
 
 	return 0;
 }
-EXPORT_SYMBOL_NS(apu_hw_logger_deep_idle_leave, MTK_APU_HW_LOGGER);
+EXPORT_SYMBOL_NS(mtk_apu_hw_logger_deep_idle_leave, MTK_APU_HW_LOGGER);
 
 #ifdef HW_LOG_ISR
 /* copy data from ping-pong buffer to local log buffer */
@@ -703,11 +703,11 @@ static ssize_t show_debuglv(struct file *filp, char __user *buffer,
 	return simple_read_from_buffer(buffer, count, ppos, buf, len);
 }
 
-void apu_hw_register_apu_ipi_send(int (*func)(struct mtk_apu*, u32, void*, u32, u32))
+void mtk_apu_hw_register_apu_ipi_send(int (*func)(struct mtk_apu*, u32, void*, u32, u32))
 {
 	apu_ipi_send_ptr = func;
 }
-EXPORT_SYMBOL_NS(apu_hw_register_apu_ipi_send, MTK_APU_HW_LOGGER);
+EXPORT_SYMBOL_NS(mtk_apu_hw_register_apu_ipi_send, MTK_APU_HW_LOGGER);
 
 static ssize_t set_debuglv(struct file *flip,
 			   const char __user *buffer,
@@ -742,7 +742,7 @@ static ssize_t set_debuglv(struct file *flip,
 
 	hw_ipi_loglv_data.level = input;
 
-	ret = apu_ipi_send_ptr(g_apu, APU_IPI_LOG_LEVEL,
+	ret = apu_ipi_send_ptr(g_apu, MTK_APU_IPI_LOG_LEVEL,
 			&hw_ipi_loglv_data, sizeof(hw_ipi_loglv_data), 1000);
 	if (ret)
 		HWLOGR_ERR("Failed for hw_logger log level send.\n");

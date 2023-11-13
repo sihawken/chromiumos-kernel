@@ -1,23 +1,14 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 /*add in kernel*/
-#include <linux/firmware.h>
-#include <linux/of_reserved_mem.h>
-#include <linux/of_address.h>
-#include <linux/libfdt_env.h>
-#include <linux/libfdt.h>
-#include <linux/slab.h>
-#include <asm/cacheflush.h>
-#include <linux/dma-mapping.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_loadimage.h>
-#include <linux/soc/mediatek/mtk_apu_secure.h>
 
 #define IMAGE_VERIFICATION_READY	(0)
 
-static int apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
+static int mtk_apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
 			     void *sec_mem_addr_va, struct mtk_apu *apu)
 {
 	unsigned int apusys_pmsize, apusys_xsize;
@@ -157,7 +148,7 @@ static int apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
 	return 0;
 }
 
-static int apusys_load_image(const char *part_name, struct mtk_apu *apu)
+static int mtk_apusys_load_image(const char *part_name, struct mtk_apu *apu)
 {
 	int ret = 0;
 
@@ -172,7 +163,7 @@ static int apusys_load_image(const char *part_name, struct mtk_apu *apu)
 	return ret;
 }
 
-static int apusys_rv_fill_sec_info(struct device *dev,
+static int mtk_apusys_rv_fill_sec_info(struct device *dev,
 					uint64_t apusys_part_size,
 					struct apusys_secure_info_t *sec_info)
 {
@@ -291,7 +282,7 @@ int platform_load_apusys_rv(struct mtk_apu *apu,
 	memset(resv_mem_va, 0, resource_size(&r));
 
 	/* load image */
-	ret = apusys_load_image(part_name, apu);
+	ret = mtk_apusys_load_image(part_name, apu);
 	if (ret != 0) {
 		pr_err("%s: request_firmware fail(%d)\n", __func__, ret);
 		goto err_load_partition;
@@ -306,18 +297,18 @@ int platform_load_apusys_rv(struct mtk_apu *apu,
 	sec_mem_addr_va = resv_mem_va;
 
 	/* fill in dts property sec_info */
-	ret = apusys_rv_fill_sec_info(&pdev->dev, apu->fw->size,
+	ret = mtk_apusys_rv_fill_sec_info(&pdev->dev, apu->fw->size,
 					sec_info);
 	if (ret) {
-		pr_info("%s: apusys_rv_fill_sec_info failed(%d)\n",
+		pr_info("%s: mtk_apusys_rv_fill_sec_info failed(%d)\n",
 			__func__, ret);
 		goto err_apusys_fill_sec_info;
 	}
 
 	/* load apusys FWs to rv_secure mem */
-	ret = apusys_rv_load_fw(sec_info, sec_mem_addr_va, apu);
+	ret = mtk_apusys_rv_load_fw(sec_info, sec_mem_addr_va, apu);
 	if (ret) {
-		pr_err("%s: apusys_rv_load_fw fail(%d)\n",
+		pr_err("%s: mtk_apusys_rv_load_fw fail(%d)\n",
 			__func__, ret);
 		goto err_load_partition;
 	}

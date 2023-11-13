@@ -4230,20 +4230,10 @@
 			memory-region = <&apu_reserve_memory>;
 
 			reg = <0 0x190e1000 0 0x1000>,
-				<0 0x19001000 0 0x1000>,
-				<0 0x19002000 0 0x10>,
-				<0 0x1903c000 0 0x8000>,
-				<0 0x19050000 0 0x10000>,
-				<0 0x190f2000 0 0x1000>,
-				<0 0x0d298000 0 0x10000>;
+				<0 0x19002000 0 0x10>;
 
 			reg-names = "apu_mbox",
-					"md32_sysctrl",
-					"apu_wdt",
-					"apu_sctrl_reviser",
-					"md32_cache_dump",
-					"apu_ao_ctl",
-					"md32_debug_apb";
+					"apu_wdt";
 
 			power-domains = <&apuspm 0>;
 			iommu_apu0 = <&iommu_apu0>;
