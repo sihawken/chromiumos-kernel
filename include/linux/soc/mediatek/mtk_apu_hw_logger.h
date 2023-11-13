@@ -156,6 +156,6 @@ int apu_hw_logger_deep_idle_enter_pre(void);
 int apu_hw_logger_deep_idle_enter_post(void);
 int apu_hw_logger_deep_idle_leave(void);
 void apu_hw_log_level_ipi_handler(void *data, unsigned int len, void *priv);
-void apu_hw_register_apu_ipi_send(int (*func)(struct mtk_apu*, u32, void*, u32, u32));
+void mtk_apu_hw_register_apu_ipi_send(int (*func)(struct mtk_apu*, u32, void*, u32, u32));
 
 #endif /* __HW_LOGGER_H__ */

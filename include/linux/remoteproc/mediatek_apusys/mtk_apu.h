@@ -21,8 +21,8 @@ struct mtk_apu_hw_ops {
 	int (*start)(struct mtk_apu *apu);
 	int (*stop)(struct mtk_apu *apu);
 	int (*resume)(struct mtk_apu *apu);
-	int (*apu_memmap_init)(struct mtk_apu *apu);
-	void (*apu_memmap_remove)(struct mtk_apu *apu);
+	int (*mtk_apu_memmap_init)(struct mtk_apu *apu);
+	void (*mtk_apu_memmap_remove)(struct mtk_apu *apu);
 	void (*cg_gating)(struct mtk_apu *apu);
 	void (*cg_ungating)(struct mtk_apu *apu);
 	void (*rv_cachedump)(struct mtk_apu *apu);
@@ -126,14 +126,14 @@ struct mtk_apu {
 	dma_addr_t conf_da;
 
 	/* to synchronize boot status of remote processor */
-	struct apu_run run;
+	struct mtk_apu_run run;
 
 	/* to prevent multiple ipi_send run concurrently */
 	struct mutex send_lock;
 	spinlock_t usage_cnt_lock;
-	struct apu_ipi_desc ipi_desc[APU_IPI_MAX];
+	struct mtk_apu_ipi_desc ipi_desc[MTK_APU_IPI_MAX];
 	u32 ipi_id;
-	bool ipi_id_ack[APU_IPI_MAX]; /* per-ipi ack */
+	bool ipi_id_ack[MTK_APU_IPI_MAX]; /* per-ipi ack */
 	bool ipi_inbound_locked;
 	bool bypass_pwr_off_chk;
 	wait_queue_head_t ack_wq; /* for waiting for ipi ack */
@@ -189,15 +189,15 @@ struct apu_coredump {
 int apu_mem_init(struct mtk_apu *apu);
 void apu_mem_remove(struct mtk_apu *apu);
 
-int apu_config_setup(struct mtk_apu *apu);
-void apu_config_remove(struct mtk_apu *apu);
+int mtk_apu_config_setup(struct mtk_apu *apu);
+void mtk_apu_config_remove(struct mtk_apu *apu);
 
 void apu_ipi_remove(struct mtk_apu *apu);
-int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu);
+int mtk_apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu);
 int apu_ipi_register(struct mtk_apu *apu, u32 id, ipi_handler_t handler,
 					void *priv);
 void apu_ipi_unregister(struct mtk_apu *apu, u32 id);
-int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
+int mtk_apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 		 u32 wait_ms);
 
 int apu_procfs_init(struct platform_device *pdev);
@@ -207,8 +207,8 @@ void apu_coredump_remove(struct mtk_apu *apu);
 void apu_setup_dump(struct mtk_apu *apu, dma_addr_t da);
 int apu_timesync_init(struct mtk_apu *apu);
 void apu_timesync_remove(struct mtk_apu *apu);
-int apu_debug_init(struct mtk_apu *apu);
-void apu_debug_remove(struct mtk_apu *apu);
+int mtk_apu_debug_init(struct mtk_apu *apu);
+void mtk_apu_debug_remove(struct mtk_apu *apu);
 
 extern const struct mtk_apu_platdata mt8188_platdata;
 
@@ -216,8 +216,8 @@ extern int reviser_set_init_info(struct mtk_apu *apu);
 extern int power_set_chip_info(struct mtk_apu *apu);
 
 extern int apu_get_power_dev(struct mtk_apu *apu);
-extern int apu_deepidle_init(struct mtk_apu *apu);
-extern void apu_deepidle_exit(struct mtk_apu *apu);
+extern int mtk_apu_deepidle_init(struct mtk_apu *apu);
+extern void mtk_apu_deepidle_exit(struct mtk_apu *apu);
 
 #define apu_info_ratelimited(dev, fmt, ...)  \
 {                                                \

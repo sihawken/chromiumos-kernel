@@ -215,6 +215,8 @@ static int apu_power_rx_callback(struct rpmsg_device *rpdev, void *data,
 	struct apupwr_rpmsg_data rpmsg_data;
 	struct thermal_zone_device *apu_tz;
 
+	pr_info("[Karl] enter %s\n", __func__);
+
 	if (!len) {
 		dev_err(dev, "apu power rpmsg received empty rply\n");
 		complete(&power_rpmsg->comp);
@@ -223,6 +225,7 @@ static int apu_power_rx_callback(struct rpmsg_device *rpdev, void *data,
 
 	switch ((enum apupwr_rpmsg_cmd)cmd) {
 	case APUPWR_THERMAL_GET_TEMP:
+		pr_info("[Karl] getting apu thermal temperature\n");
 		apu_tz = thermal_zone_get_zone_by_name(apupwr->tz_name);
 		if (IS_ERR(apu_tz)) {
 			dev_err(dev, "%s: thermal zone %s not found\n", __func__, apupwr->tz_name);
@@ -234,6 +237,8 @@ static int apu_power_rx_callback(struct rpmsg_device *rpdev, void *data,
 				temp = THERMAL_TEMP_INVALID;
 			}
 		}
+
+		pr_info("[Karl] %s: temperature = %d\n", __func__, temp);
 
 		rpmsg_data.cmd = APUPWR_THERMAL_GET_TEMP;
 		rpmsg_data.data0 = temp;	/* thermal temperature */

@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
-#include <linux/of_device.h>
 #include <linux/dma-mapping.h>
 
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>

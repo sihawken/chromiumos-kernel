@@ -38,7 +38,7 @@
 #define DBG_ATTACH_INSTR (0x900)
 #define DBG_DEATTACH_INSTR (0x901)
 
-int apu_excep_init(struct platform_device *pdev, struct mtk_apu *apu);
-void apu_excep_remove(struct platform_device *pdev, struct mtk_apu *apu);
+int mtk_apu_excep_init(struct platform_device *pdev, struct mtk_apu *apu);
+void mtk_apu_excep_remove(struct platform_device *pdev, struct mtk_apu *apu);
 
 #endif /* APU_EXCEP_H */

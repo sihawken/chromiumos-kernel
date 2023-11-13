@@ -1,19 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 /*add in kernel*/
-#include <linux/firmware.h>
-#include <linux/of_reserved_mem.h>
-#include <linux/of_address.h>
-#include <linux/libfdt_env.h>
-#include <linux/libfdt.h>
-#include <linux/slab.h>
-#include <asm/cacheflush.h>
-#include <linux/dma-mapping.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_loadimage.h>
-#include <linux/soc/mediatek/mtk_apu_secure.h>
 
 #define IMAGE_VERIFICATION_READY	(0)
 

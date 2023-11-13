@@ -703,11 +703,11 @@ static ssize_t show_debuglv(struct file *filp, char __user *buffer,
 	return simple_read_from_buffer(buffer, count, ppos, buf, len);
 }
 
-void apu_hw_register_apu_ipi_send(int (*func)(struct mtk_apu*, u32, void*, u32, u32))
+void mtk_apu_hw_register_apu_ipi_send(int (*func)(struct mtk_apu*, u32, void*, u32, u32))
 {
 	apu_ipi_send_ptr = func;
 }
-EXPORT_SYMBOL_NS(apu_hw_register_apu_ipi_send, MTK_APU_HW_LOGGER);
+EXPORT_SYMBOL_NS(mtk_apu_hw_register_apu_ipi_send, MTK_APU_HW_LOGGER);
 
 static ssize_t set_debuglv(struct file *flip,
 			   const char __user *buffer,
@@ -742,7 +742,7 @@ static ssize_t set_debuglv(struct file *flip,
 
 	hw_ipi_loglv_data.level = input;
 
-	ret = apu_ipi_send_ptr(g_apu, APU_IPI_LOG_LEVEL,
+	ret = apu_ipi_send_ptr(g_apu, MTK_APU_IPI_LOG_LEVEL,
 			&hw_ipi_loglv_data, sizeof(hw_ipi_loglv_data), 1000);
 	if (ret)
 		HWLOGR_ERR("Failed for hw_logger log level send.\n");

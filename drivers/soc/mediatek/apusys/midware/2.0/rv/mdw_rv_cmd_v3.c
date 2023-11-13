@@ -11,8 +11,8 @@
 
 #define MDW_IS_HIGHADDR(addr) ((addr & 0xffffffff00000000) ? true : false)
 
-static int (*apu_ipi_affin_enable_ptr)(void);
-static int (*apu_ipi_affin_disable_ptr)(void);
+static int (*mtk_apu_ipi_affin_enable_ptr)(void);
+static int (*mtk_apu_ipi_affin_disable_ptr)(void);
 
 struct mdw_rv_msg_cmd {
 	/* ids */
@@ -97,12 +97,12 @@ static void mdw_rv_cmd_print(struct mdw_rv_msg_cmd *rc)
 	mdw_cmd_debug("-------------------------\n");
 }
 
-void apu_mdw_register_ipi_affin_en_disable_v3(int (*affin_enable)(void), int (*affin_disable)(void))
+void mtk_apu_mdw_register_ipi_affin_en_disable_v3(int (*affin_enable)(void), int (*affin_disable)(void))
 {
-	apu_ipi_affin_enable_ptr = affin_enable;
-	apu_ipi_affin_disable_ptr = affin_disable;
+	mtk_apu_ipi_affin_enable_ptr = affin_enable;
+	mtk_apu_ipi_affin_disable_ptr = affin_disable;
 }
-EXPORT_SYMBOL_NS(apu_mdw_register_ipi_affin_en_disable_v3, MTK_APU_MDW_RV);
+EXPORT_SYMBOL_NS(mtk_apu_mdw_register_ipi_affin_en_disable_v3, MTK_APU_MDW_RV);
 
 static void mdw_rv_cmd_set_affinity(struct mdw_cmd *c, bool enable)
 {
@@ -110,19 +110,19 @@ static void mdw_rv_cmd_set_affinity(struct mdw_cmd *c, bool enable)
 		return;
 
 	if (enable) {
-		if (apu_ipi_affin_enable_ptr) {
+		if (mtk_apu_ipi_affin_enable_ptr) {
 			mdw_flw_debug("enable affinity\n");
-			apu_ipi_affin_enable_ptr();
+			mtk_apu_ipi_affin_enable_ptr();
 		} else {
-			pr_err("%s: apu_ipi_affin_enable is not registered\n",
+			pr_err("%s: mtk_apu_ipi_affin_enable is not registered\n",
 				__func__);
 		}
 	} else {
-		if (apu_ipi_affin_disable_ptr) {
+		if (mtk_apu_ipi_affin_disable_ptr) {
 			mdw_flw_debug("disable affinity\n");
-			apu_ipi_affin_disable_ptr();
+			mtk_apu_ipi_affin_disable_ptr();
 		} else {
-			pr_err("%s: apu_ipi_affin_disable is not registered\n",
+			pr_err("%s: mtk_apu_ipi_affin_disable is not registered\n",
 				__func__);
 		}
 	}

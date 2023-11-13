@@ -1,15 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
-#include <linux/kernel.h>
-#include <linux/types.h>
 #include <linux/sched/clock.h>
-#include <linux/workqueue.h>
 
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_ipi.h>
 
 static struct workqueue_struct *apu_ts_workq;
 static u64 timesync_stamp;
@@ -20,7 +16,7 @@ static void apu_timesync_work_func(struct work_struct *work)
 	int ret;
 
 	timesync_stamp = sched_clock();
-	ret = apu_ipi_send(apu, APU_IPI_TIMESYNC, &timesync_stamp, sizeof(u64),
+	ret = mtk_apu_ipi_send(apu, MTK_APU_IPI_TIMESYNC, &timesync_stamp, sizeof(u64),
 			   0);
 	pr_info("%s %d\n", __func__, __LINE__);
 }
@@ -47,7 +43,7 @@ int apu_timesync_init(struct mtk_apu *apu)
 
 	INIT_WORK(&apu->timesync_work, apu_timesync_work_func);
 
-	ret = apu_ipi_register(apu, APU_IPI_TIMESYNC, apu_timesync_handler,
+	ret = mtk_apu_ipi_register(apu, MTK_APU_IPI_TIMESYNC, apu_timesync_handler,
 			       apu);
 	if (ret) {
 		dev_info(apu->dev, "%s: failed to register IPI\n", __func__);
@@ -62,7 +58,7 @@ int apu_timesync_init(struct mtk_apu *apu)
 
 void apu_timesync_remove(struct mtk_apu *apu)
 {
-	apu_ipi_unregister(apu, APU_IPI_TIMESYNC);
+	mtk_apu_ipi_unregister(apu, MTK_APU_IPI_TIMESYNC);
 
 	if (apu_ts_workq)
 		destroy_workqueue(apu_ts_workq);

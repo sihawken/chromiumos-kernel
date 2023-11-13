@@ -1,31 +1,16 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
-#include <linux/remoteproc.h>
-#include <linux/kernel.h>
-#include <linux/module.h>
-#include <linux/firmware.h>
-#include <linux/delay.h>
-#include <linux/pagemap.h>
 #include <linux/dma-mapping.h>
-#include <linux/memremap.h>
-#include <linux/of_address.h>
-#include <linux/io.h>
 #include <linux/iommu.h>
-#include <linux/time64.h>
-#include <linux/interrupt.h>
-#include <linux/device.h>
-#include <linux/sched/clock.h>
 #include <linux/of_device.h>
 #include <linux/pm_domain.h>
 #include <linux/pm_runtime.h>
 
-#include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_debug.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_loadimage.h>
 #include <linux/soc/mediatek/mtk_apu_secure.h>
 
@@ -71,12 +56,12 @@ static void *apu_da_to_va(struct rproc *rproc, u64 da, size_t len, bool *is_iome
 	return ptr;
 }
 
-static int __apu_run(struct rproc *rproc)
+static int __mtk_apu_run(struct rproc *rproc)
 {
 	struct mtk_apu *apu = (struct mtk_apu *)rproc->priv;
 	struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
 	struct device *dev = apu->dev;
-	struct apu_run *run = &apu->run;
+	struct mtk_apu_run *run = &apu->run;
 	struct timespec64 begin, end, delta;
 	int ret;
 
@@ -134,7 +119,7 @@ static int apu_start(struct rproc *rproc)
 	struct mtk_apu *apu = (struct mtk_apu *)rproc->priv;
 
 	dev_info(apu->dev, "%s: try to boot uP\n", __func__);
-	return __apu_run(rproc);
+	return __mtk_apu_run(rproc);
 }
 
 static int apu_attach(struct rproc *rproc)
@@ -142,7 +127,7 @@ static int apu_attach(struct rproc *rproc)
 	struct mtk_apu *apu = (struct mtk_apu *)rproc->priv;
 
 	dev_info(apu->dev, "%s: try to boot uP\n", __func__);
-	return __apu_run(rproc);
+	return __mtk_apu_run(rproc);
 }
 
 static int apu_stop(struct rproc *rproc)
@@ -450,13 +435,13 @@ static int apu_probe(struct platform_device *pdev)
 	 */
 	pm_runtime_get_sync(&pdev->dev);
 
-	if (!hw_ops->apu_memmap_init) {
+	if (!hw_ops->mtk_apu_memmap_init) {
 		pm_runtime_put_sync(&pdev->dev);
 		WARN_ON(1);
 		goto out_free_rproc;
 	}
 
-	ret = hw_ops->apu_memmap_init(apu);
+	ret = hw_ops->mtk_apu_memmap_init(apu);
 	if (ret)
 		goto remove_apu_memmap;
 
@@ -464,7 +449,7 @@ static int apu_probe(struct platform_device *pdev)
 	if (ret)
 		goto remove_apu_mem;
 
-	ret = apu_config_setup(apu);
+	ret = mtk_apu_config_setup(apu);
 	if (ret)
 		goto remove_apu_config_setup;
 
@@ -474,17 +459,17 @@ static int apu_probe(struct platform_device *pdev)
 
 	apu_setup_sec_mem(apu);
 
-	ret = apu_ipi_init(pdev, apu);
+	ret = mtk_apu_ipi_init(pdev, apu);
 	if (ret)
 		goto remove_apu_ipi;
 
 	if (data->flags & F_AUTO_BOOT) {
-		ret = apu_deepidle_init(apu);
+		ret = mtk_apu_deepidle_init(apu);
 		if (ret < 0)
 			goto remove_apu_deepidle;
 	}
 
-	ret = apu_debug_init(apu);
+	ret = mtk_apu_debug_init(apu);
 	if (ret)
 		goto remove_apu_debug;
 
@@ -496,7 +481,7 @@ static int apu_probe(struct platform_device *pdev)
 	if (ret)
 		goto remove_apu_procfs;
 
-	ret = apu_excep_init(pdev, apu);
+	ret = mtk_apu_excep_init(pdev, apu);
 	if (ret < 0)
 		goto remove_apu_excep;
 
@@ -529,7 +514,7 @@ del_rproc:
 
 
 remove_apu_excep:
-	apu_excep_remove(pdev, apu);
+	mtk_apu_excep_remove(pdev, apu);
 
 remove_apu_procfs:
 	apu_procfs_remove(pdev);
@@ -538,30 +523,25 @@ remove_apu_timesync:
 	apu_timesync_remove(apu);
 
 remove_apu_debug:
-	apu_debug_remove(apu);
+	mtk_apu_debug_remove(apu);
 
 remove_apu_deepidle:
-	apu_deepidle_exit(apu);
+	mtk_apu_deepidle_exit(apu);
 
 remove_apu_ipi:
-	apu_ipi_remove(apu);
+	mtk_apu_ipi_remove(apu);
 
 remove_apu_dram_boot:
 	apu_dram_boot_remove(apu);
 
 remove_apu_config_setup:
-	apu_config_remove(apu);
+	mtk_apu_config_remove(apu);
 
 remove_apu_mem:
 	apu_mem_remove(apu);
 
 remove_apu_memmap:
 	pm_runtime_put_sync(&pdev->dev);
-	if (!hw_ops->apu_memmap_remove) {
-		WARN_ON(1);
-		return -EINVAL;
-	}
-	hw_ops->apu_memmap_remove(apu);
 
 out_free_rproc:
 	rproc_free(rproc);
@@ -582,21 +562,16 @@ static int apu_remove(struct platform_device *pdev)
 
 	rproc_del(apu->rproc);
 
-	apu_deepidle_exit(apu);
+	mtk_apu_deepidle_exit(apu);
 
-	apu_excep_remove(pdev, apu);
+	mtk_apu_excep_remove(pdev, apu);
 	apu_procfs_remove(pdev);
 	apu_timesync_remove(apu);
-	apu_debug_remove(apu);
-	apu_ipi_remove(apu);
+	mtk_apu_debug_remove(apu);
+	mtk_apu_ipi_remove(apu);
 	apu_dram_boot_remove(apu);
-	apu_config_remove(apu);
+	mtk_apu_config_remove(apu);
 	apu_mem_remove(apu);
-	if (!hw_ops->apu_memmap_remove) {
-		WARN_ON(1);
-		return -EINVAL;
-	}
-	hw_ops->apu_memmap_remove(apu);
 
 	rproc_free(apu->rproc);
 	g_apu_struct = NULL;
