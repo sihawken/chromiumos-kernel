@@ -34,6 +34,24 @@
       "parentUuid": "36dde0b3_4097e820",
       "revId": "29697a78bbb16dcb2d2e51b67f64408131c85c88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c55086bb_05994879",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-11-14T19:42:42Z",
+      "side": 1,
+      "message": "\u003e If I don\u0027t use backport, I still need to upstream a CL.\n\u003e On the contrary, it will be more convenient.\n\nDidn\u0027t understand.\n\nI thought removing below lines would make it to consistent with the upstream. \n\n```\nmtk_v4l2_err(\"[%d] Call to CMD after unrecoverable error\",\n                 ctx-\u003eid);\n```\n\nIf not, this is minor difference, and just try to make 5.10 kernel consistent with the upstream as much as possible.",
+      "parentUuid": "a4337062_8a98554d",
+      "revId": "29697a78bbb16dcb2d2e51b67f64408131c85c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
