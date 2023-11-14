@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62bcbfb1_9db1cfaf",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-raw.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-14T07:21:42Z",
+      "side": 1,
+      "message": "Does this have to be in the header file? I only see its use in mtk_cam-raw.c.",
+      "revId": "5572e5c84d5c58bac888479e38411af44e1514bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

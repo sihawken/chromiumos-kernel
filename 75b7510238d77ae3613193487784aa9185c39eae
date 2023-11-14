@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ddd4ae_5c201107",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-raw.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 5961,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-14T07:21:42Z",
+      "side": 1,
+      "message": "This should probably be defined somewhere. Then there is no need for the comment. You might also want to consider adding an (inline) function for this.",
+      "range": {
+        "startLine": 5961,
+        "startChar": 27,
+        "endLine": 5961,
+        "endChar": 48
+      },
+      "revId": "75b7510238d77ae3613193487784aa9185c39eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
