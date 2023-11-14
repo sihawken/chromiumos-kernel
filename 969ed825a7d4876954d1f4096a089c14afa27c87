@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a469e8d_0a50ee1f",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-14T07:00:45Z",
+      "side": 1,
+      "message": "What I meant was having one capability as one bitfield.\n\nHowever since the thermal work was removed, this can be removed as well?",
+      "parentUuid": "768c2f77_a4fd0ac6",
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1aa84ff5_a8f9278d",
         "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
         "patchSetId": 12
@@ -114,6 +132,24 @@
       "side": 1,
       "message": "We\u0027ve moved thermal syncing to apu-pwr module and used rpmsg to sync the temperature.",
       "parentUuid": "1aa84ff5_a8f9278d",
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67415424_3c42b1cd",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-14T07:00:45Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "966bdbd5_d80a0110",
       "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
