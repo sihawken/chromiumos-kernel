@@ -34,6 +34,24 @@
       "parentUuid": "52a389c0_e86be749",
       "revId": "5a9b25480a45c43763430ae3fc3232c910f2f07a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82004e2b_7bdaf33b",
+        "filename": "drivers/media/v4l2-core/v4l2-common.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-11-14T19:33:25Z",
+      "side": 1,
+      "message": "reason \u003d consistent how other formats are used on 5.10 kernel.",
+      "parentUuid": "031d637a_6c50b3b4",
+      "revId": "5a9b25480a45c43763430ae3fc3232c910f2f07a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
