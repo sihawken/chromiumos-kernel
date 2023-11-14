@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "697c856a_2bc3b3e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523417
+      },
+      "writtenOn": "2023-11-14T03:33:06Z",
+      "side": 1,
+      "message": "OK, we could check them as well.\nHowever, we\u0027ve verified this change on factory-brya-15231 with Calus and it worked well.\nJust by chance?",
+      "parentUuid": "089797ec_6890e043",
+      "revId": "b48dabe696413a2ac92c88eb516ad9c423fb9b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a440696_af21e788",
         "filename": "sound/soc/intel/boards/sof_nau8825.c",
         "patchSetId": 4
