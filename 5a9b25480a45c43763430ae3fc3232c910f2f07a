@@ -16,6 +16,24 @@
       "message": "same question here as well similar to raster mode CL.",
       "revId": "5a9b25480a45c43763430ae3fc3232c910f2f07a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "031d637a_6c50b3b4",
+        "filename": "drivers/media/v4l2-core/v4l2-common.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1526152
+      },
+      "writtenOn": "2023-11-14T06:09:17Z",
+      "side": 1,
+      "message": "The same reason as raster mode CL",
+      "parentUuid": "52a389c0_e86be749",
+      "revId": "5a9b25480a45c43763430ae3fc3232c910f2f07a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
