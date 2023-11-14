@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f264e0b_b1e43f52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-11-14T06:49:57Z",
+      "side": 1,
+      "message": "I would say that suggest we actually don\u0027t even need the CL at all. As long as ADL/RPL split series is not merged, it should use the entry for ADLs and we do have `adl_mx98360a_nau8825` in the table.",
+      "parentUuid": "697c856a_2bc3b3e8",
+      "revId": "b48dabe696413a2ac92c88eb516ad9c423fb9b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a440696_af21e788",
         "filename": "sound/soc/intel/boards/sof_nau8825.c",
         "patchSetId": 4
