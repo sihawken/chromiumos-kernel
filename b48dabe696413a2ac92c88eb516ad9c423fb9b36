@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "089797ec_6890e043",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-11-14T02:54:47Z",
+      "side": 1,
+      "message": "Without this [series](https://lore.kernel.org/all/20220816130510.190427-2-kai.vehmanen@linux.intel.com/) in chromeos-5.10 I don\u0027t think adding RPL machine table would help.",
+      "revId": "b48dabe696413a2ac92c88eb516ad9c423fb9b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a440696_af21e788",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-11-14T02:54:47Z",
+      "side": 1,
+      "message": "`SOF_MAX98360A_SPEAKER_AMP_PRESENT` is not removed in this state of kernel. \n\nWe need to handle that as well.",
+      "revId": "b48dabe696413a2ac92c88eb516ad9c423fb9b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
