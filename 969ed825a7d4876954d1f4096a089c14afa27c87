@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8e7d58e_f7eeae1b",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-14T06:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2768c63_b3158b22",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1e667c6_e1b5181b",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-08-21T10:53:47Z",
       "side": 1,
       "message": "Please use bitfields. They are much easier to read.",
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "768c2f77_a4fd0ac6",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-14T06:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1e667c6_e1b5181b",
       "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -60,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "966bdbd5_d80a0110",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-14T06:48:28Z",
+      "side": 1,
+      "message": "We\u0027ve moved thermal syncing to apu-pwr module and used rpmsg to sync the temperature.",
+      "parentUuid": "1aa84ff5_a8f9278d",
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b375597_8fc62580",
         "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
         "patchSetId": 12
@@ -71,6 +131,30 @@
       "writtenOn": "2023-08-21T10:53:47Z",
       "side": 1,
       "message": "```suggestion\n\tif (!data)\n\t\treturn dev_err_probe(dev, -EINVAL, \"no power domain data\\n\");\n```",
+      "range": {
+        "startLine": 373,
+        "startChar": 2,
+        "endLine": 376,
+        "endChar": 2
+      },
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d4cb65a_ff7cb9bc",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-14T06:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b375597_8fc62580",
       "range": {
         "startLine": 373,
         "startChar": 2,
@@ -104,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb4f9e5b_3a0c663d",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-14T06:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34961921_d32bd3ea",
+      "range": {
+        "startLine": 378,
+        "startChar": 1,
+        "endLine": 380,
+        "endChar": 21
+      },
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "112f2880_80e0b72e",
@@ -117,6 +225,30 @@
       "writtenOn": "2023-08-21T10:53:47Z",
       "side": 1,
       "message": "Drop the braces `{` \u0026 `}`.",
+      "range": {
+        "startLine": 381,
+        "startChar": 1,
+        "endLine": 383,
+        "endChar": 2
+      },
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b8d1f4f_00bad1b2",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-14T06:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "112f2880_80e0b72e",
       "range": {
         "startLine": 381,
         "startChar": 1,
@@ -144,6 +276,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c25bf8_402a2941",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-14T06:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "304cc817_a2cc0a1a",
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef986234_9ec61127",
@@ -157,6 +307,30 @@
       "writtenOn": "2023-08-21T10:53:47Z",
       "side": 1,
       "message": "```suggestion\n\tif (IS_ERR(apusys-\u003evsram_supply)) {\n\t\tif (PTR_ERR(apusys-\u003evsram_supply) !\u003d -ENODEV)\n\t\t\treturn dev_err_probe(dev, PTR_ERR(apusys-\u003evsram_supply), \"vsram_supply fail\\n\");\n\n\t\tapusys-\u003evsram_supply \u003d NULL;\n\t}\n```\n\nAll errors other than `-ENODEV` need to be handled. `-ENODEV` indicates that there\u0027s no regulator supply.",
+      "range": {
+        "startLine": 393,
+        "startChar": 1,
+        "endLine": 400,
+        "endChar": 2
+      },
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20fefc6f_27d5b21a",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-14T06:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef986234_9ec61127",
       "range": {
         "startLine": 393,
         "startChar": 1,
@@ -190,6 +364,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dce49e0_c9c5c06c",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-14T06:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55cf5b10_17712775",
+      "range": {
+        "startLine": 402,
+        "startChar": 1,
+        "endLine": 408,
+        "endChar": 1
+      },
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8abc7327_76527d35",
@@ -207,6 +405,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60d3054a_922c7aa9",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-14T06:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8abc7327_76527d35",
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ee51284_be52c639",
@@ -220,6 +436,24 @@
       "writtenOn": "2023-08-21T10:53:47Z",
       "side": 1,
       "message": "```suggestion\nMODULE_DESCRIPTION(\"MediaTek APU Power Domain Driver\");\n```",
+      "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd5ae0e_1fe228d3",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-14T06:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ee51284_be52c639",
       "revId": "969ed825a7d4876954d1f4096a089c14afa27c87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
