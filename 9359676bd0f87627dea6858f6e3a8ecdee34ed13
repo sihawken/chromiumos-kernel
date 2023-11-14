@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4c53220_5f942ea8",
+        "filename": "kernel/cgroup/legacy_freezer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-11-14T23:39:03Z",
+      "side": 1,
+      "message": "What about clearing the FREEZING bit after a task is frozen? Is there a reason to have them both set?",
+      "revId": "9359676bd0f87627dea6858f6e3a8ecdee34ed13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
