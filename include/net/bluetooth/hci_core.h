@@ -730,6 +730,11 @@ struct hci_conn {
 	struct amp_mgr	*amp_mgr;
 
 	struct hci_conn	*link;
+<<<<<<< HEAD   (a3d6d6 FROMGIT: wifi: rtw88: fix RX filter in FIF_ALLMULTI flag)
+=======
+	struct bt_codec codec;
+	__u8		force_retrans_effort;
+>>>>>>> CHANGE (945788 CHROMIUM: Add MGMT Command to force set retrans effort)
 
 	void (*connect_cfm_cb)	(struct hci_conn *conn, u8 status);
 	void (*security_cfm_cb)	(struct hci_conn *conn, u8 status);
@@ -1963,4 +1968,13 @@ void hci_copy_identity_address(struct hci_dev *hdev, bdaddr_t *bdaddr,
 #define SCO_AIRMODE_CVSD       0x0000
 #define SCO_AIRMODE_TRANSP     0x0003
 
+<<<<<<< HEAD   (a3d6d6 FROMGIT: wifi: rtw88: fix RX filter in FIF_ALLMULTI flag)
+=======
+#define LOCAL_CODEC_ACL_MASK	BIT(0)
+#define LOCAL_CODEC_SCO_MASK	BIT(1)
+
+#define TRANSPORT_TYPE_MAX	0x04
+
+#define SCO_NO_FORCE_RETRANS_EFFORT	0x3F
+>>>>>>> CHANGE (945788 CHROMIUM: Add MGMT Command to force set retrans effort)
 #endif /* __HCI_CORE_H */
