@@ -279,6 +279,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03c6c758_7fb8bd4e",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-11-15T03:58:25Z",
+      "side": 1,
+      "message": "I think we still need the description in v4l_fill_fmtdesc() so that enum_fmt works properly.\n\nI should probably commented in mtk_cam_vidioc_meta_enum_fmt().",
+      "parentUuid": "fbc48f44_f02113af",
+      "range": {
+        "startLine": 1470,
+        "startChar": 1,
+        "endLine": 1470,
+        "endChar": 60
+      },
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e3ff027_9b55e1d6",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.h",
         "patchSetId": 7
