@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba7dae2b_1a9bb457",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-11-15T08:44:04Z",
+      "side": 1,
+      "message": "+Whale for a second look. I\u0027m not audio expert and I\u0027m bit confused why this supports RT5682S but b/295114904 only mentioned ALC5682i.\n\nPlease add `BUG\u003db:295114904 TEST\u003demerge-geralt sys-kernel/chromeos-kernel-6_1` to other CLs in the chain so people can track to the associated issues when needed.\n\nI believe CLs before this one are to prevent conflicts of this one, which is fine. \nBut for CLs after this one... those seem to be refactor and I don\u0027t see the need of enabling audio functions on Ciri. Whale WDYT?",
+      "revId": "a0e12d9afc8d56d74ca1b65e4e9201fef28413b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
