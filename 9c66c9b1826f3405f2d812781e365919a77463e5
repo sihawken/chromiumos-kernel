@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fecf2b8_ddc4fdf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2023-11-15T04:39:39Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8764402501217123921) is being automatically retried for the following reasons:\n- Some tests are now retryable:hatch-cq.hw.cq-medium\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "9c66c9b1826f3405f2d812781e365919a77463e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
