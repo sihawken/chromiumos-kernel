@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee03be42_33d4a44e",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 6930,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-15T02:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c031c70_79f0c58e",
+      "revId": "2e170c8340b0bc9e3a0191e1a621de693706e36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17f2fbe6_b3e5b1bd",
@@ -104,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c897cab_8af7c939",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 6944,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-15T02:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17f2fbe6_b3e5b1bd",
+      "revId": "2e170c8340b0bc9e3a0191e1a621de693706e36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4313ac3_ad4ed473",
@@ -117,6 +153,30 @@
       "writtenOn": "2023-11-01T07:54:16Z",
       "side": 1,
       "message": "Don\u0027t we need some clean-ups? For example, when debug_wq was non-NULL here?",
+      "range": {
+        "startLine": 7096,
+        "startChar": 0,
+        "endLine": 7097,
+        "endChar": 17
+      },
+      "revId": "2e170c8340b0bc9e3a0191e1a621de693706e36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9ba393a_015ab680",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 7097,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-15T02:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4313ac3_ad4ed473",
       "range": {
         "startLine": 7096,
         "startChar": 0,
