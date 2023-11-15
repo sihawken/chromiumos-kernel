@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce416b36_8cb17646",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-ctrl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-11-15T03:25:52Z",
+      "side": 1,
+      "message": "Done. Removed V4L2_CID_FRAME_SYNC feature. We don\u0027t support hardware sync multi-sensor here.",
+      "parentUuid": "57c6b06e_c57cbe6c",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 0
+      },
+      "revId": "2e170c8340b0bc9e3a0191e1a621de693706e36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72d6987e_a042bd4d",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-drv.c",
         "patchSetId": 8
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9cf09b67_a4c7ad88",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-11-15T03:25:52Z",
+      "side": 1,
+      "message": "Done. Remove V4L2_CID_MTK_SENINF_S_STREAM is OK. Some special sensors need to be streamed on in advance to improve image quality.",
+      "parentUuid": "72d6987e_a042bd4d",
+      "range": {
+        "startLine": 1421,
+        "startChar": 0,
+        "endLine": 1425,
+        "endChar": 8
+      },
+      "revId": "2e170c8340b0bc9e3a0191e1a621de693706e36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b87162b_37b116dd",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-drv.c",
         "patchSetId": 8
@@ -60,6 +108,30 @@
       "writtenOn": "2023-11-01T08:25:03Z",
       "side": 1,
       "message": "What is this control used for? I don\u0027t see it used in mtkcam_tinymw or libcamera.",
+      "range": {
+        "startLine": 1426,
+        "startChar": 1,
+        "endLine": 1426,
+        "endChar": 39
+      },
+      "revId": "2e170c8340b0bc9e3a0191e1a621de693706e36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bde0f8b7_50daaab6",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-11-15T03:25:52Z",
+      "side": 1,
+      "message": "mtkcam_tinymw may use this control to provide CSI protocol information for SENINF configurations. The content of mtk_mbus_frame_desc is determined by different types of sensors.",
+      "parentUuid": "5b87162b_37b116dd",
       "range": {
         "startLine": 1426,
         "startChar": 1,
@@ -105,6 +177,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2676308b_123ef000",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 6930,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-11-15T03:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c031c70_79f0c58e",
+      "revId": "2e170c8340b0bc9e3a0191e1a621de693706e36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17f2fbe6_b3e5b1bd",
@@ -133,6 +223,24 @@
         "id": 1547413
       },
       "writtenOn": "2023-11-15T02:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17f2fbe6_b3e5b1bd",
+      "revId": "2e170c8340b0bc9e3a0191e1a621de693706e36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9896e9d7_2bc3b42e",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 6944,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-11-15T03:25:52Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "17f2fbe6_b3e5b1bd",
@@ -176,6 +284,30 @@
       "writtenOn": "2023-11-15T02:33:37Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "c4313ac3_ad4ed473",
+      "range": {
+        "startLine": 7096,
+        "startChar": 0,
+        "endLine": 7097,
+        "endChar": 17
+      },
+      "revId": "2e170c8340b0bc9e3a0191e1a621de693706e36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7067f8ca_7a27ed7c",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 7097,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-11-15T03:25:52Z",
+      "side": 1,
+      "message": "Done. Add destroy_workqueue.",
       "parentUuid": "c4313ac3_ad4ed473",
       "range": {
         "startLine": 7096,

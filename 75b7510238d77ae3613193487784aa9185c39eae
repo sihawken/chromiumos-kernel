@@ -46,6 +46,30 @@
       },
       "revId": "75b7510238d77ae3613193487784aa9185c39eae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f710dca_c5b2bf95",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-raw.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 5961,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-11-15T03:25:52Z",
+      "side": 1,
+      "message": "Done. Add YUV_DMA_ERR_ST and inline function for CAM_YUV. Also, we add function for CAM_RAW.",
+      "parentUuid": "54ddd4ae_5c201107",
+      "range": {
+        "startLine": 5961,
+        "startChar": 27,
+        "endLine": 5961,
+        "endChar": 48
+      },
+      "revId": "75b7510238d77ae3613193487784aa9185c39eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
