@@ -34,6 +34,24 @@
       "parentUuid": "62bcbfb1_9db1cfaf",
       "revId": "5572e5c84d5c58bac888479e38411af44e1514bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b07232c_e552dd52",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-raw.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-15T03:29:48Z",
+      "side": 1,
+      "message": "I see. Maybe that\u0027s fine then. This header is used only in this driver after all.\n\nYou might still want to add a comment describing your intention, when you submit this driver to the upstream.",
+      "parentUuid": "7e64b147_6465c496",
+      "revId": "5572e5c84d5c58bac888479e38411af44e1514bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
