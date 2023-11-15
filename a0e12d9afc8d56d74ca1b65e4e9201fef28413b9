@@ -34,6 +34,24 @@
       "parentUuid": "ba7dae2b_1a9bb457",
       "revId": "a0e12d9afc8d56d74ca1b65e4e9201fef28413b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecb41395_0fd9869f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544051
+      },
+      "writtenOn": "2023-11-15T08:55:09Z",
+      "side": 1,
+      "message": "Intel also use both terminology together https://patchwork.kernel.org/project/alsa-devel/patch/20210914101847.778688-2-brent.lu@intel.com/",
+      "parentUuid": "57566a08_f7a898cb",
+      "revId": "a0e12d9afc8d56d74ca1b65e4e9201fef28413b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
