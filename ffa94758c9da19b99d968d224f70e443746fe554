@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8613fc82_e2ff0167",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-11-15T04:11:06Z",
+      "side": 1,
+      "message": "There seems to be a lot of code to support link and format changes during stream. I don\u0027t think we use them for the Geralt project.\n\nThe way they are implemented makes the driver much more complicated. I\u0027m not sure what\u0027s the best way to implement them and probably need inputs from upstream reviewers.\n\nCan we separate them into a different patch and keep this patch as clean as possible? Or drop the support completely at the current stage.",
+      "range": {
+        "startLine": 600,
+        "startChar": 0,
+        "endLine": 603,
+        "endChar": 25
+      },
+      "revId": "ffa94758c9da19b99d968d224f70e443746fe554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
