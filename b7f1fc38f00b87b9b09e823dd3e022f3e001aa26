@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e647fc1b_1bd7eed8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-11-16T06:20:25Z",
+      "side": 1,
+      "message": "+Jason FYI for Geralt ToT rebase",
+      "revId": "b7f1fc38f00b87b9b09e823dd3e022f3e001aa26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
