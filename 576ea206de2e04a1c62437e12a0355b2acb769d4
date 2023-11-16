@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2199e9e5_43e3d0cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1546847
+      },
+      "writtenOn": "2023-11-16T03:34:14Z",
+      "side": 1,
+      "message": "Can you add a link to the patch? Either an http link or a commit hash in this tree would work.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 41
+      },
+      "revId": "576ea206de2e04a1c62437e12a0355b2acb769d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0167fd14_3bdcf0cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1546847
+      },
+      "writtenOn": "2023-11-16T03:34:14Z",
+      "side": 1,
+      "message": "I\u0027m a bit worried about having a behavior divergence from the upstream patch since it might confuse future ChromiumOS developers who don\u0027t know the context. It is unlikely for the authors to accept this patch? I\u0027m wondering why if this patch has no disadvantage.",
+      "revId": "576ea206de2e04a1c62437e12a0355b2acb769d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
