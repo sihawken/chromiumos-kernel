@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "824c64fe_56692435",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2023-11-16T07:10:36Z",
+      "side": 1,
+      "message": "+1. Also, it\u0027s good to have a link to the maintainer\u0027s comment.",
+      "parentUuid": "2199e9e5_43e3d0cc",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 41
+      },
+      "revId": "576ea206de2e04a1c62437e12a0355b2acb769d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0167fd14_3bdcf0cb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
@@ -37,6 +61,24 @@
       "writtenOn": "2023-11-16T03:34:14Z",
       "side": 1,
       "message": "I\u0027m a bit worried about having a behavior divergence from the upstream patch since it might confuse future ChromiumOS developers who don\u0027t know the context. It is unlikely for the authors to accept this patch? I\u0027m wondering why if this patch has no disadvantage.",
+      "revId": "576ea206de2e04a1c62437e12a0355b2acb769d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d26b78d9_5383c97e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2023-11-16T07:10:36Z",
+      "side": 1,
+      "message": "Yeah, since we think this patch is useful, shouldn\u0027t we share the thought with the upstream folks and try to make an effort for upstreaming?",
+      "parentUuid": "0167fd14_3bdcf0cb",
       "revId": "576ea206de2e04a1c62437e12a0355b2acb769d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
