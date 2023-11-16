@@ -1,0 +1,437 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b898d28_ea1cf15a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "This is the first round of reviews.",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71b8e210_098b6e77",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "Node names should not have underscores. Use hyphens instead. Also add space between node name and `{`.",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88028c6b_a1f1f722",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "What is this region used for? DRAM for the MCU?\n\nIf so, please follow the examples for SCP. They should be shared-dma-pool, and have no-map (you don\u0027t want the OS accessing it).",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb7af61b_2ee35411",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "Drop these, since you are specifying a static address range to reserve.\n\nFrom the reserved-memory binding:\n```\nEach child of the reserved-memory node specifies one or more regions\nof reserved memory. Each child node may either use a \u0027reg\u0027 property to\nspecify a specific range of reserved memory, or a \u0027size\u0027 property with\noptional constraints to request a dynamically allocated block of\nmemory.\n```",
+      "range": {
+        "startLine": 304,
+        "startChar": 5,
+        "endLine": 305,
+        "endChar": 7
+      },
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4990c95d_d1ba508d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "This should be a separate node reference at the top level. Do not redefine nodes.",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6b7e979_1be0754f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "Regulators should not be always on. Power management should handle turning them on. Looking at the MediaTek power domain driver and DT, this should be bound to the APU power domain.",
+      "range": {
+        "startLine": 373,
+        "startChar": 9,
+        "endLine": 379,
+        "endChar": 2
+      },
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c6c4983_6f207580",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4157,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tapu_mailbox: mailbox@190e1000 {\n```\n\nAlso, please order the nodes based on the address in the node.",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ff0e560_4e9e3a95",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4158,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "Why is this a syscon? It should not be unless for very good reason.",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fad40250_90ff14f5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4160,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be in the APU power domain as well?",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8604c35d_0773bf4a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4164,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "No underscore in the node name. Also the node should have an address.",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18b84170_b2d9fe0d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4165,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "Please avoid underscores in compatible strings.",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18b77157_0ce9b1ba",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4169,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "Why is there a reference to the mailbox? Individual hardware blocks should not be referencing other blocks\u0027 address ranges.",
+      "range": {
+        "startLine": 4166,
+        "startChar": 1,
+        "endLine": 4169,
+        "endChar": 16
+      },
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6793b6af_757fc057",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4171,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "No need for *-names if there is only one entry.",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a607c4c7_51325ea1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4172,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be in the APU power domain as well?",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5eb5f7f_9795c5df",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4176,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "No underscore in the node name. Also the node should have an address.",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb43ee4_41f50145",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4193,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "Can you come up with better names? I assume each clock drives a different core.",
+      "range": {
+        "startLine": 4186,
+        "startChar": 15,
+        "endLine": 4193,
+        "endChar": 18
+      },
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6772b25_063054ca",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4197,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "Why is there a reference to the mailbox? Individual hardware blocks should not be referencing other blocks\u0027 address ranges.",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf7a5711_5aee6c75",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4228,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tapusys_rv: remoteproc@19001000 {\n```",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa9d62e_f6525027",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4232,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "Again, should not have direct access to mailbox.\n\nAlso, where is the base address of the actual controls for the MCU? The first address must be the same as the node\u0027s address, or there will be a warning.",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0cc3146_5afbed70",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4240,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "What are these for? They are not referenced in the driver.",
+      "range": {
+        "startLine": 4239,
+        "startChar": 17,
+        "endLine": 4240,
+        "endChar": 27
+      },
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c62744_c9ffd37c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4258,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "Do not use underscores in property names. Also, why are these in the DT?",
+      "range": {
+        "startLine": 4252,
+        "startChar": 0,
+        "endLine": 4258,
+        "endChar": 0
+      },
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "288e3791_1de55ac6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4313,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "Please add an extra line before the child node.",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c2b8f78_061ac0f8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4603,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T09:30:16Z",
+      "side": 1,
+      "message": "These aren\u0027t actual devices. What are they for? Maybe we could find a better representation.",
+      "range": {
+        "startLine": 4589,
+        "startChar": 10,
+        "endLine": 4603,
+        "endChar": 4
+      },
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
