@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14329040_ede7c026",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-11-17T23:51:23Z",
+      "side": 1,
+      "message": "It\u0027s merged upstream, so looks good to me (in addition,basic TBT smoke tests don\u0027t return an error, which is encouraging)",
+      "revId": "57308a9f3726341cad15944f376c812df4533761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
