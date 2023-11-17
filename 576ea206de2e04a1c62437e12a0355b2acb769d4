@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee14418_e0a6aa2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-11-17T02:46:03Z",
+      "side": 1,
+      "message": "Added the link to the patch.",
+      "parentUuid": "824c64fe_56692435",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 41
+      },
+      "revId": "576ea206de2e04a1c62437e12a0355b2acb769d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0167fd14_3bdcf0cb",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "Yeah, since we think this patch is useful, shouldn\u0027t we share the thought with the upstream folks and try to make an effort for upstreaming?",
       "parentUuid": "0167fd14_3bdcf0cb",
+      "revId": "576ea206de2e04a1c62437e12a0355b2acb769d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dec93b86_71af2f21",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-11-17T02:46:03Z",
+      "side": 1,
+      "message": "Actually, I had sent the mails tp upstream folks with the code change suggestion https://lore.kernel.org/linux-fsdevel/CAOJyEHaoRF7uVdJs25EaeBMbezT0DHV-Qx_6Zu+Kbdxs84BpkA@mail.gmail.com/ in this mailing thread. However, not got reply after entering Nov. The author seems not working on this patch list recently. It is hard to say when the discussion will be proceeded.",
+      "parentUuid": "d26b78d9_5383c97e",
       "revId": "576ea206de2e04a1c62437e12a0355b2acb769d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
