@@ -16,6 +16,24 @@
       "message": "The patch has only been up for 2 days. I\u0027m ok waiting a little longer for feedback as I don\u0027t think it\u0027s blocking anything urgent?",
       "revId": "4d3dd09959cfb7549aa8c010a88ff581a23531ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eec249fa_5b371e7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-11-17T17:08:19Z",
+      "side": 1,
+      "message": "I\u0027m fine with waiting a few more days. It sounds like it\u0027s affecting dedede, skyrim, and rex though, which is why I figured I\u0027d at least get this up for now.",
+      "parentUuid": "369983bf_a77f8fae",
+      "revId": "4d3dd09959cfb7549aa8c010a88ff581a23531ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
