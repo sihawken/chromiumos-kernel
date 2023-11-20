@@ -141,6 +141,24 @@
       "parentUuid": "dec93b86_71af2f21",
       "revId": "576ea206de2e04a1c62437e12a0355b2acb769d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea69e3f5_ea3aec9e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-11-20T09:21:04Z",
+      "side": 1,
+      "message": "Added the number got from the A/B tests in the end of commit message.",
+      "parentUuid": "fa6b0777_da3fcfe1",
+      "revId": "576ea206de2e04a1c62437e12a0355b2acb769d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
