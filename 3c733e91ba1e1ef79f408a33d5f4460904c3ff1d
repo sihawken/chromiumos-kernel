@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "893af96f_81043fce",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-ipi.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-20T05:07:27Z",
+      "side": 1,
+      "message": "nit: probably meant \"numerator part\"",
+      "revId": "3c733e91ba1e1ef79f408a33d5f4460904c3ff1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69ab269f_fc8b94b3",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-ipi.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-20T05:07:27Z",
+      "side": 1,
+      "message": "Is this supposed to be a UAPI header?",
+      "revId": "3c733e91ba1e1ef79f408a33d5f4460904c3ff1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9feedef4_194c94a2",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-ipi.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-20T05:07:27Z",
+      "side": 1,
+      "message": "How soon do you plan to implement this?\n\nMy suggestion would be if you don\u0027t implement this before posting to the kernel mailing list, it\u0027s better be deleted for now. I would say, all the TODOs or FIXMEs should have a good reason to be left in the code. If it is just used for project management, then it should be done somewhere else.",
+      "revId": "3c733e91ba1e1ef79f408a33d5f4460904c3ff1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f22585_e0b4e291",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-20T05:07:27Z",
+      "side": 1,
+      "message": "Why are these functions that tells the size have the return type of int?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 3
+      },
+      "revId": "3c733e91ba1e1ef79f408a33d5f4460904c3ff1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f831584_93ab1cc4",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-20T05:07:27Z",
+      "side": 1,
+      "message": "nit: `vbb`? Also there is no `queue`.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 34
+      },
+      "revId": "3c733e91ba1e1ef79f408a33d5f4460904c3ff1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f6dc275_9582c167",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 5619,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-20T05:07:27Z",
+      "side": 1,
+      "message": "What cases does this watchdog timer cover in practice?\nCould the implementation be made more efficient and simple?\n\nAs far as I can see, the timer is set periodically and the actual timeout is determined by atomic counters. However, Linux kernel timers allow re-arming which I guess allows you to get rid of most of the atomic counters. There is also delayed work mechanism that allows one to avoid using the timer explicitly.",
+      "revId": "3c733e91ba1e1ef79f408a33d5f4460904c3ff1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
