@@ -32,6 +32,42 @@ static struct mtk_apu *g_apu;
 
 static u8 temp_buf[sizeof(struct mtk_share_obj)];
 
+static inline void dump_msg_buf(struct mtk_apu *apu, void *data, uint32_t len)
+{
+	struct device *dev = apu->dev;
+	uint32_t i;
+	int size = 64, num;
+	uint8_t buf[64], *ptr = buf;
+	int ret;
+
+	dev_info(dev, "===== dump message =====\n");
+	for (i = 0; i < len; i++) {
+		num = snprintf(ptr, size, "%02x ", ((uint8_t *)data)[i]);
+		if (num <= 0) {
+			dev_info(dev, "%s: snprintf return error(num = %d)\n", __func__, num);
+			return;
+		}
+		size -= num;
+		ptr += num;
+
+		if ((i + 1) % 4 == 0) {
+			ret = snprintf(ptr++, size--, " ");
+			if (ret <= 0) {
+				dev_info(dev, "%s: snprintf return error(ret = %d)\n",
+					__func__, ret);
+				return;
+			}
+		}
+
+		if ((i + 1) % 16 == 0 || (i + 1) >= len) {
+			dev_info(dev, "%s\n", buf);
+			size = 64;
+			ptr = buf;
+		}
+	}
+	dev_info(dev, "========================\n");
+}
+
 static uint32_t calculate_csum(void *data, uint32_t len)
 {
 	uint32_t csum = 0, res = 0, i;
@@ -306,8 +342,10 @@ static void mtk_apu_ipi_handle_rx(struct mbox_client *cl, void *mssg)
 
 	memcpy(temp_buf, &recv_obj->share_buf, hdr->len);
 	calc_csum = calculate_csum(temp_buf, hdr->len);
-	if (calc_csum != hdr->csum)
+	if (calc_csum != hdr->csum) {
 		dev_warn(apu->dev, "csum error: recv=0x%08x, calc=0x%08x\n", hdr->csum, calc_csum);
+		dump_msg_buf(apu, temp_buf, hdr->len);
+	}
 
 	apu->ipi_task.id = hdr->id;
 	apu->ipi_task.len = hdr->len;

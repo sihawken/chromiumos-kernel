@@ -13,18 +13,6 @@
 
 #include "apu-pwr.h"
 
-struct apu_power_rpmsg {
-	struct rpmsg_endpoint *ept;
-	struct rpmsg_device *rpdev;
-	struct mutex lock;
-	struct completion comp;
-	enum apupwr_rpmsg_cmd curr_rpmsg_cmd;
-	int initialized;
-
-	/* thermal */
-	struct thermal_zone_device *apu_tz;
-};
-
 static int apu_power_rx_send(struct apu_power_rpmsg *power_rpmsg,
 				struct apupwr_rpmsg_data *rpmsg_data)
 {
