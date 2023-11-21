@@ -69,6 +69,24 @@
       "parentUuid": "7c9c77fe_3ca428c5",
       "revId": "57798e22aa6babd64a2c6e03fb3684af77f951eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "835e6ef3_fa052a4a",
+        "filename": "fs/fuse/dir.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2023-11-21T06:04:08Z",
+      "side": 1,
+      "message": "You should keep the original, otherwise we would get conflicts when applying other patches that touch this code.",
+      "parentUuid": "21846e36_7af48bba",
+      "revId": "57798e22aa6babd64a2c6e03fb3684af77f951eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
