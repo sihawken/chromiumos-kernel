@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "720f9339_c6f074ad",
+        "filename": "fs/fuse/dir.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-11-21T05:57:55Z",
+      "side": 1,
+      "message": "Fixed the comments and added a bug for tracing it.",
+      "parentUuid": "c12a0081_e446b884",
+      "revId": "57798e22aa6babd64a2c6e03fb3684af77f951eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c9c77fe_3ca428c5",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-11-20T09:39:43Z",
       "side": 1,
       "message": "Why are you changing this from the original?",
+      "revId": "57798e22aa6babd64a2c6e03fb3684af77f951eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21846e36_7af48bba",
+        "filename": "fs/fuse/dir.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-11-21T05:57:55Z",
+      "side": 1,
+      "message": "Since the original patch has `quoted string across lines in pr_debug()` warning when I run presubmit hook, I\u0027m not sure should we ignore the warning to keep same with original?",
+      "parentUuid": "7c9c77fe_3ca428c5",
       "revId": "57798e22aa6babd64a2c6e03fb3684af77f951eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
