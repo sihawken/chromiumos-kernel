@@ -306,8 +306,10 @@ static void mtk_apu_ipi_handle_rx(struct mbox_client *cl, void *mssg)
 
 	memcpy(temp_buf, &recv_obj->share_buf, hdr->len);
 	calc_csum = calculate_csum(temp_buf, hdr->len);
-	if (calc_csum != hdr->csum)
+	if (calc_csum != hdr->csum) {
 		dev_warn(apu->dev, "csum error: recv=0x%08x, calc=0x%08x\n", hdr->csum, calc_csum);
+		dump_msg_buf(apu, temp_buf, hdr->len);
+	}
 
 	apu->ipi_task.id = hdr->id;
 	apu->ipi_task.len = hdr->len;
