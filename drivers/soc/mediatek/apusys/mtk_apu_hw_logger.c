@@ -355,6 +355,14 @@ static int __apu_logtop_copy_buf(unsigned int w_ofs, unsigned int r_ofs, unsigne
 	hw_logger_buf_invalidate(hw_logger_data);
 
 	while (r_size > 0) {
+#ifdef HW_LOG_DEBUG
+		dev_dbg(hw_logger_data->dev, "(%x)(%03x):(%d) %s",
+			r_ofs, r_size, (int)strlen(hw_logger_data->hw_log_buf.hw_log_buf + r_ofs),
+			hw_logger_data->hw_log_buf.hw_log_buf + r_ofs);
+		print_hex_dump(KERN_ERR, " ", DUMP_PREFIX_OFFSET, 16, 1,
+			       hw_logger_data->hw_log_buf.hw_log_buf + r_ofs,
+			       HWLOG_LINE_MAX_LENS, false);
+#endif
 		/* copy hw logger buffer to local buffer */
 		memcpy(hw_logger_data->local_log_buf + log_w_ofs,
 			hw_logger_data->hw_log_buf.hw_log_buf + r_ofs, HWLOG_LINE_MAX_LENS);

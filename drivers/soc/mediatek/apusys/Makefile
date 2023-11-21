@@ -31,3 +31,7 @@ mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/rv/mdw_rv_cmd_v3.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/rv/mdw_rv_dev.o
 
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += mtk_apu_pwr_ipi_rx.o
+obj-$(CONFIG_MTK_APUSYS_DEBUG) += mtk_apu_pwr_dbg.o
+mtk_apu_pwr_dbg-objs += apu-pwr.o
+mtk_apu_pwr_dbg-objs += apu-pwr-ipi-tx.o
+mtk_apu_pwr_dbg-objs += apu-pwr-dbg.o
