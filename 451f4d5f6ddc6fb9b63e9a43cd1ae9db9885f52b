@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad6674b_336ab2bc",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 6689,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-22T08:53:15Z",
+      "side": 1,
+      "message": "Should this be the same as `cam-\u003enum_camsv_devices` in practice?\n\nSince for the raw case above the dynamically obtained number is used, I\u0027m just wondering why this uses the static one.",
+      "range": {
+        "startLine": 6689,
+        "startChar": 51,
+        "endLine": 6689,
+        "endChar": 74
+      },
+      "revId": "451f4d5f6ddc6fb9b63e9a43cd1ae9db9885f52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
