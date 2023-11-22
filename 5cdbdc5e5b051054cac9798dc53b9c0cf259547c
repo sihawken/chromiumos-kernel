@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b198596_2032ade6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-22T05:08:50Z",
+      "side": 1,
+      "message": "MDP3 is used by the DIP (Digital Image Processor) component.",
+      "revId": "5cdbdc5e5b051054cac9798dc53b9c0cf259547c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
