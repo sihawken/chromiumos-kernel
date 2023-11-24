@@ -2,7 +2,7 @@
 /*
  * gc05a2.c - gc05a2 sensor driver
  *
- * Copyright 2023 Mediatek
+ * Copyright 2023 MediaTek
  *
  * Zhi Mao <zhi.mao@mediatek.com>
  */
@@ -45,23 +45,23 @@
 
 #define GC05A2_DATA_LANES 2
 
-//for 1280*720@60fps
+/*for 1280*720@60fps*/
 #define GC05A2_LINK_FREQ_224MHZ 224000000ULL
-//for 2592*1944@30fps
+/*for 2592*1944@30fps*/
 #define GC05A2_LINK_FREQ_448MHZ 448000000ULL
 
 #define GC05A2_RGB_DEPTH 10
 
-//frame length
-#define GC05A2_FL_REG 0x0340
+/*frame length*/
+#define GC05A2_FRAME_LENGTH_REG 0x0340
 #define GC05A2_VTS_30FPS 2032
 #define GC05A2_VTS_30FPS_MIN 2032
 #define GC05A2_VTS_60FPS 1032
 #define GC05A2_VTS_60FPS_MIN 1032
 #define GC05A2_VTS_MAX 0xffff
 
-// line length
-#define GC05A2_LL_REG 0x0342
+/*line length*/
+#define GC05A2_LINE_LENGTH_REG 0x0342
 #define GC05A2_HTS_30FPS 3664
 #define GC05A2_HTS_60FPS 3616
 
@@ -677,11 +677,7 @@ enum {
 	GC05A2_HS,
 };
 
-/*
- * Declare modes in order, from biggest
- * to smallest height.
- */
-static const struct gc05a2_mode {
+struct gc05a2_mode {
 	u8 mode_id;
 	u32 width;
 	u32 height;
@@ -693,7 +689,13 @@ static const struct gc05a2_mode {
 	u32 link_freq_index; /* Link frequency needed for this resolution */
 	u32 max_framerate;
 
-} gc05a2_modes[] = {
+};
+
+/*
+ * Declare modes in order, from biggest
+ * to smallest height.
+ */
+static const struct gc05a2_mode gc05a2_modes[] = {
 	{
 		.mode_id = GC05A2_PREV,
 		.width = 2592,
@@ -733,15 +735,6 @@ static u64 to_pixel_rate(u32 f_index)
 	do_div(pixel_rate, GC05A2_RGB_DEPTH);
 
 	return pixel_rate;
-}
-
-static u64 __maybe_unused to_pixels_per_line(u32 hts, u32 f_index)
-{
-	u64 ppl = hts * to_pixel_rate(f_index);
-
-	do_div(ppl, GC05A2_SCLK);
-
-	return ppl;
 }
 
 static int gc05a2_read_reg(struct gc05a2 *gc05a2, u16 reg, u16 len, u32 *val)
@@ -851,14 +844,12 @@ static inline struct gc05a2 *to_gc05a2(struct v4l2_subdev *sd)
 	return container_of(sd, struct gc05a2, sd);
 }
 
-static int __maybe_unused gc05a2_power_on(struct device *dev)
+static int gc05a2_power_on(struct device *dev)
 {
 	struct i2c_client *client = to_i2c_client(dev);
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
 	struct gc05a2 *gc05a2 = to_gc05a2(sd);
 	int ret;
-
-	dev_info(dev, "--- %s +", __func__);
 
 	gpiod_set_value_cansleep(gc05a2->enable_gpio, 0);
 	usleep_range(2000, 3000);
@@ -881,18 +872,14 @@ static int __maybe_unused gc05a2_power_on(struct device *dev)
 	gpiod_set_value_cansleep(gc05a2->enable_gpio, 1);
 	usleep_range(12000, 15000);
 
-	dev_info(dev, "--- %s -", __func__);
-
 	return 0;
 }
 
-static int __maybe_unused gc05a2_power_off(struct device *dev)
+static int gc05a2_power_off(struct device *dev)
 {
 	struct i2c_client *client = to_i2c_client(dev);
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
 	struct gc05a2 *gc05a2 = to_gc05a2(sd);
-
-	dev_info(dev, "--- %s +", __func__);
 
 	gpiod_set_value_cansleep(gc05a2->enable_gpio, 0);
 
@@ -900,8 +887,6 @@ static int __maybe_unused gc05a2_power_off(struct device *dev)
 
 	regulator_bulk_disable(GC05A2_NUM_SUPPLIES, gc05a2->supplies);
 	usleep_range(10, 20);
-
-	dev_info(dev, "--- %s -", __func__);
 
 	return 0;
 }
@@ -1048,43 +1033,35 @@ static int gc05a2_set_format(struct v4l2_subdev *sd,
 			     struct v4l2_subdev_format *format)
 {
 	struct gc05a2 *gc05a2 = to_gc05a2(sd);
-	struct i2c_client *client = v4l2_get_subdevdata(&gc05a2->sd);
-	struct device *dev = &client->dev;
-	struct v4l2_mbus_framefmt *__format;
-	struct v4l2_rect *__crop;
+	struct v4l2_mbus_framefmt *fmt;
+	struct v4l2_rect *crop;
 	const struct gc05a2_mode *mode;
 
 	mutex_lock(&gc05a2->mutex);
 
-	dev_dbg(dev, "---- %s, format(W x H:%d x %d)  +", __func__,
-		format->format.width, format->format.height);
-
-	__crop = __gc05a2_get_pad_crop(gc05a2, sd_state, format->pad,
-				       format->which);
+	crop = __gc05a2_get_pad_crop(gc05a2, sd_state, format->pad,
+				     format->which);
 
 	mode = v4l2_find_nearest_size(gc05a2_modes, ARRAY_SIZE(gc05a2_modes),
 				      width, height, format->format.width,
 				      format->format.height);
 
-	dev_dbg(dev, "----nearest mode(W x H:%d x %d)", mode->width,
-		mode->height);
+	crop->width = mode->width;
+	crop->height = mode->height;
 
-	__crop->width = mode->width;
-	__crop->height = mode->height;
+	fmt = __gc05a2_get_pad_format(gc05a2, sd_state, format->pad,
+				      format->which);
+	fmt->width = crop->width;
+	fmt->height = crop->height;
+	fmt->code = GC05A2_MBUS_CODE;
+	fmt->field = V4L2_FIELD_NONE;
+	fmt->colorspace = V4L2_COLORSPACE_SRGB;
+	fmt->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(fmt->colorspace);
+	fmt->quantization =
+		V4L2_MAP_QUANTIZATION_DEFAULT(true, fmt->colorspace, fmt->ycbcr_enc);
+	fmt->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(fmt->colorspace);
 
-	__format = __gc05a2_get_pad_format(gc05a2, sd_state, format->pad,
-					   format->which);
-	__format->width = __crop->width;
-	__format->height = __crop->height;
-	__format->code = GC05A2_MBUS_CODE;
-	__format->field = V4L2_FIELD_NONE;
-	__format->colorspace = V4L2_COLORSPACE_SRGB;
-	__format->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(__format->colorspace);
-	__format->quantization =
-		V4L2_MAP_QUANTIZATION_DEFAULT(true, __format->colorspace, __format->ycbcr_enc);
-	__format->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(__format->colorspace);
-
-	format->format = *__format;
+	format->format = *fmt;
 
 	gc05a2->cur_mode = mode;
 	gc05a2_update_cur_mode_controls(gc05a2);
@@ -1159,7 +1136,7 @@ static int gc05a2_set_ctrl_hflip(struct gc05a2 *gc05a2, u32 ctrl_val)
 		return ret;
 	}
 
-	val = (ctrl_val) ? (val | GC05A2_FLIP_H_MASK) :
+	val = ctrl_val ? (val | GC05A2_FLIP_H_MASK) :
 			   (val & ~GC05A2_FLIP_H_MASK);
 	ret = gc05a2_write_reg(gc05a2, GC05A2_FLIP_REG, GC05A2_REG_VALUE_08BIT,
 			       val);
@@ -1181,7 +1158,7 @@ static int gc05a2_set_ctrl_vflip(struct gc05a2 *gc05a2, u32 ctrl_val)
 		return ret;
 	}
 
-	val = (ctrl_val) ? (val | GC05A2_FLIP_V_MASK) :
+	val = ctrl_val ? (val | GC05A2_FLIP_V_MASK) :
 			   (val & ~GC05A2_FLIP_V_MASK);
 	ret = gc05a2_write_reg(gc05a2, GC05A2_FLIP_REG, GC05A2_REG_VALUE_08BIT,
 			       val);
@@ -1197,7 +1174,6 @@ static int gc05a2_test_pattern(struct gc05a2 *gc05a2, u32 pattern_menu)
 	u32 pattern = 0;
 
 	if (pattern_menu) {
-		// write bit16:0x0110 -> color bar
 		switch (pattern_menu) {
 		case 1:
 		case 2:
@@ -1274,7 +1250,7 @@ static int gc05a2_set_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_VBLANK:
 		dev_info(gc05a2->dev, "V4L2_CID_VBLANK:height:%d, V_BLNK:%d\n",
 			 gc05a2->cur_mode->height, ctrl->val);
-		ret = gc05a2_write_reg(gc05a2, GC05A2_FL_REG,
+		ret = gc05a2_write_reg(gc05a2, GC05A2_FRAME_LENGTH_REG,
 				       GC05A2_REG_VALUE_16BIT,
 				       gc05a2->cur_mode->height + ctrl->val);
 		break;
@@ -1300,55 +1276,6 @@ static int gc05a2_set_ctrl(struct v4l2_ctrl *ctrl)
 	return ret;
 }
 
-static int get_volatile_ext_ctrl(struct v4l2_ctrl *ctrl)
-{
-	int ret = 0;
-	struct gc05a2 *gc05a2 =
-		container_of(ctrl->handler, struct gc05a2, ctrls);
-	struct i2c_client *client = v4l2_get_subdevdata(&gc05a2->sd);
-
-	dev_dbg(&client->dev, "---- %s, CMD:0x%x\n", __func__, ctrl->id);
-	switch (ctrl->id) {
-	default:
-		dev_info(&client->dev, "[gc05a2] %s, un-support CMD: 0x%x\n",
-			 __func__, ctrl->id);
-		break;
-	}
-
-	return ret;
-}
-
-static int gc05a2_g_volatile_ctrl(struct v4l2_ctrl *ctrl)
-{
-	int ret = 0;
-
-	switch (ctrl->id) {
-	default:
-		ret = get_volatile_ext_ctrl(ctrl);
-		break;
-	}
-
-	return ret;
-}
-
-static int try_ext_ctrl(struct v4l2_ctrl *ctrl)
-{
-	int ret = 0;
-	struct gc05a2 *gc05a2 =
-		container_of(ctrl->handler, struct gc05a2, ctrls);
-	struct i2c_client *client = v4l2_get_subdevdata(&gc05a2->sd);
-
-	switch (ctrl->id) {
-	default:
-		dev_dbg(&client->dev,
-			"[gc05a2] un-handle CMD: 0x%x (%s : %d)\n", ctrl->id,
-			__func__, __LINE__);
-		break;
-	}
-
-	return ret;
-}
-
 static int gc05a2_try_ctrl(struct v4l2_ctrl *ctrl)
 {
 	int ret = 0;
@@ -1360,18 +1287,14 @@ static int gc05a2_try_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_HFLIP:
 	case V4L2_CID_VFLIP:
 	case V4L2_CID_TEST_PATTERN:
-		return 0;
-
 	default:
-		ret = try_ext_ctrl(ctrl);
-		break;
+		return 0;
 	}
 
 	return ret;
 }
 
 static const struct v4l2_ctrl_ops gc05a2_ctrl_ops = {
-	.g_volatile_ctrl = gc05a2_g_volatile_ctrl,
 	.try_ctrl = gc05a2_try_ctrl,
 	.s_ctrl = gc05a2_set_ctrl,
 };
@@ -1383,12 +1306,9 @@ static int gc05a2_start_streaming(struct gc05a2 *gc05a2)
 	int link_freq_index;
 	int ret;
 
-	dev_info(gc05a2->dev, "%s ++\n", __func__);
-
 	mutex_lock(&gc05a2->mutex);
 
 	link_freq_index = gc05a2->cur_mode->link_freq_index;
-	dev_info(gc05a2->dev, "----link_freq_index = %d ", link_freq_index);
 
 	reg_list = &link_freq_configs[link_freq_index].reg_list;
 	ret = gc05a2_write_reg_list(gc05a2, reg_list);
@@ -1422,8 +1342,6 @@ static int gc05a2_start_streaming(struct gc05a2 *gc05a2)
 
 	mutex_unlock(&gc05a2->mutex);
 
-	dev_info(gc05a2->dev, "%s --\n", __func__);
-
 	return 0;
 
 error:
@@ -1435,14 +1353,10 @@ static int gc05a2_stop_streaming(struct gc05a2 *gc05a2)
 {
 	int ret;
 
-	dev_info(gc05a2->dev, "%s ++\n", __func__);
-
 	ret = gc05a2_write_reg(gc05a2, GC05A2_STRAEMING_REG,
 			       GC05A2_REG_VALUE_08BIT, 0);
 	if (ret < 0)
 		dev_err(gc05a2->dev, "could not sent stop streaming %d\n", ret);
-
-	dev_info(gc05a2->dev, "%s --\n", __func__);
 
 	return ret;
 }
@@ -1735,8 +1649,6 @@ static int gc05a2_probe(struct i2c_client *client)
 	struct gc05a2 *gc05a2;
 	int ret;
 
-	dev_info(dev, "--- %s +", __func__);
-
 	ret = gc05a2_parse_fwnode(dev);
 	if (ret)
 		return ret;
@@ -1748,47 +1660,43 @@ static int gc05a2_probe(struct i2c_client *client)
 	gc05a2->dev = dev;
 
 	gc05a2->xclk = devm_clk_get(dev, NULL);
-	if (IS_ERR(gc05a2->xclk)) {
-		dev_err(dev, "could not get xclk\n");
-		return PTR_ERR(gc05a2->xclk);
-	}
+	if (IS_ERR(gc05a2->xclk))
+		return dev_err_probe(dev, PTR_ERR(gc05a2->xclk),
+					 "failed to get xclk\n");
 
 	ret = clk_set_rate(gc05a2->xclk, GC05A2_DEFAULT_CLK_FREQ);
-	if (ret) {
-		dev_err(dev, "could not set xclk frequency\n");
-		return ret;
-	}
+	if (ret)
+		return dev_err_probe(dev, ret,
+					 "failed to set xclk frequency\n");
 
 	ret = gc05a2_get_regulators(dev, gc05a2);
-	if (ret < 0) {
-		dev_err(dev, "cannot get regulators\n");
-		return ret;
-	}
+	if (ret < 0)
+		return dev_err_probe(dev, ret,
+					 "failed to get regulators\n");
 
 	gc05a2->enable_gpio = devm_gpiod_get(dev, "enable", GPIOD_OUT_LOW);
-	if (IS_ERR(gc05a2->enable_gpio)) {
-		dev_err(dev, "cannot get enable gpio\n");
-		return PTR_ERR(gc05a2->enable_gpio);
-	}
+	if (IS_ERR(gc05a2->enable_gpio))
+		return dev_err_probe(dev, PTR_ERR(gc05a2->enable_gpio),
+					 "failed to get gpio\n");
 
 	v4l2_i2c_subdev_init(&gc05a2->sd, client, &gc05a2_subdev_ops);
 
-	gc05a2_power_on(gc05a2->dev);
+	mutex_init(&gc05a2->mutex);
+	gc05a2->cur_mode = &gc05a2_modes[0];
+	ret = gc05a2_power_on(gc05a2->dev);
+	if (ret)
+		goto err_mutex;
 
 	ret = gc05a2_identify_module(gc05a2);
 	if (ret) {
 		dev_err(&client->dev, "failed to find sensor: %d\n", ret);
-		gc05a2_power_off(gc05a2->dev);
-		return ret;
+		goto err_power_off;
 	}
-
-	mutex_init(&gc05a2->mutex);
-	gc05a2->cur_mode = &gc05a2_modes[0];
 
 	ret = gc05a2_init_controls(gc05a2);
 	if (ret) {
 		dev_err(&client->dev, "failed to init controls: %d", ret);
-		goto free_ctrl;
+		goto err_power_off;
 	}
 
 	gc05a2->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
@@ -1796,45 +1704,42 @@ static int gc05a2_probe(struct i2c_client *client)
 	gc05a2->sd.dev = &client->dev;
 	gc05a2->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
 
-	dev_dbg(&client->dev, "gc05a2->sd.name: %s, dev->of_node->name: %s\n",
-		gc05a2->sd.name, dev->of_node->name);
 	if (V4L2_SUBDEV_NAME_SIZE - strlen(gc05a2->sd.name) - 2 <
 	    strlen(dev->of_node->name)) {
 		dev_err(&client->dev,
 			"the string length of (sd.name + of_node->name) is too long.\n");
-		return -EINVAL;
+		goto err_v4l2_ctrl_handler_free;
 	}
 	strncat(gc05a2->sd.name, " ", 1);
 	strncat(gc05a2->sd.name, dev->of_node->name,
 		V4L2_SUBDEV_NAME_SIZE - strlen(gc05a2->sd.name) - 2);
-	dev_dbg(&client->dev, "after: gc05a2->sd.name: %s\n", gc05a2->sd.name);
 
 	ret = media_entity_pads_init(&gc05a2->sd.entity, 1, &gc05a2->pad);
 	if (ret < 0) {
 		dev_err(dev, "could not register media entity\n");
-		goto free_ctrl;
+		goto err_v4l2_ctrl_handler_free;
 	}
 
 	ret = v4l2_async_register_subdev_sensor(&gc05a2->sd);
 	if (ret < 0) {
 		dev_err(dev, "could not register v4l2 device\n");
-		goto free_entity;
+		goto err_media_entity_cleanup;
 	}
 
 	pm_runtime_set_active(gc05a2->dev);
 	pm_runtime_enable(gc05a2->dev);
 	pm_runtime_idle(gc05a2->dev);
 
-	dev_info(dev, "--- %s -", __func__);
-
 	return 0;
 
-free_entity:
+err_media_entity_cleanup:
 	media_entity_cleanup(&gc05a2->sd.entity);
-free_ctrl:
-	mutex_destroy(&gc05a2->mutex);
+err_v4l2_ctrl_handler_free:
 	v4l2_ctrl_handler_free(&gc05a2->ctrls);
-	pm_runtime_disable(gc05a2->dev);
+err_power_off:
+	gc05a2_power_off(gc05a2->dev);
+err_mutex:
+	mutex_destroy(&gc05a2->mutex);
 
 	return ret;
 }
@@ -1855,14 +1760,14 @@ static void gc05a2_remove(struct i2c_client *client)
 }
 
 static const struct of_device_id gc05a2_of_match[] = {
-	{ .compatible = "GalaxyCore,gc05a2" },
+	{ .compatible = "galaxycore,gc05a2" },
 	{}
 };
 MODULE_DEVICE_TABLE(of, gc05a2_of_match);
 
 static const struct dev_pm_ops gc05a2_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS(gc05a2_suspend, gc05a2_resume)
-		SET_RUNTIME_PM_OPS(gc05a2_power_off, gc05a2_power_on, NULL)
+	SET_RUNTIME_PM_OPS(gc05a2_power_off, gc05a2_power_on, NULL)
 };
 
 static struct i2c_driver gc05a2_i2c_driver = {
