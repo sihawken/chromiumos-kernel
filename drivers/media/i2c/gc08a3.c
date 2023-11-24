@@ -88,8 +88,8 @@
 
 //============================================================
 static const char *const gc08a3_test_pattern_menu[] = {
-	"No Pattern",  "Solid Black", "Solid White",  "Solid Red",
-	"Solid Green", "Solid Blue",  "Solid Yellow", "Colour Bar",
+	"No Pattern",  "Solid Black", "Colour Bar", "Solid White",  
+	"Solid Red",   "Solid Green", "Solid Blue",  "Solid Yellow", 
 };
 
 enum {
@@ -1360,14 +1360,14 @@ static int gc08a3_test_pattern(struct gc08a3 *gc08a3, u32 pattern_menu)
 			pattern = 0x00;
 			break;
 		case 2:
+			pattern = 0x10;
+			break;		
 		case 3:
 		case 4:
 		case 5:
 		case 6:
-			pattern = pattern_menu + 2;
-			break;
 		case 7:
-			pattern = 0x10;
+			pattern = pattern_menu + 1;
 			break;
 
 		default:
@@ -2019,7 +2019,7 @@ static void gc08a3_remove(struct i2c_client *client)
 }
 
 static const struct of_device_id gc08a3_of_match[] = {
-	{ .compatible = "GalaxyCore,gc08a3" },
+	{ .compatible = "galaxycore,gc08a3" },
 	{}
 };
 MODULE_DEVICE_TABLE(of, gc08a3_of_match);
