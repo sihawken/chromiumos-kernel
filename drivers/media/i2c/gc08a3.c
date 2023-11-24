@@ -45,24 +45,24 @@
 #define GC08A3_MBUS_CODE MEDIA_BUS_FMT_SRGGB10_1X10
 #define GC08A3_DATA_LANES 4
 
-//for 1920*1080
+/* for 1920*1080 */
 #define GC08A3_LINK_FREQ_207MHZ 207000000ULL
-//for 3264*2448
+/* for 3264*2448 */
 #define GC08A3_LINK_FREQ_336MHZ 336000000ULL
 
 #define GC08A3_RGB_DEPTH 10
 
-//frame length
-#define GC08A3_FL_REG 0x0340
+/* frame length */
+#define GC08A3_FRAME_LENGTH_REG 0x0340
 #define GC08A3_VTS_30FPS 2548
 #define GC08A3_VTS_30FPS_MIN 2548
 #define GC08A3_VTS_60FPS 1276
 #define GC08A3_VTS_60FPS_MIN 1276
 #define GC08A3_VTS_MAX 0xfff0
-#define GC08A3_FL_MARGIN 48
+#define GC08A3_FRAME_LENGTH_MARGIN 48
 
-// line length
-#define GC08A3_LL_REG 0x0342
+/* line length */
+#define GC08A3_LINE_LENGTH_REG 0x0342
 #define GC08A3_HTS_30FPS 3640
 #define GC08A3_HTS_60FPS 3640
 
@@ -88,8 +88,8 @@
 
 //============================================================
 static const char *const gc08a3_test_pattern_menu[] = {
-	"No Pattern",  "Solid Black", "Solid White",  "Solid Red",
-	"Solid Green", "Solid Blue",  "Solid Yellow", "Colour Bar",
+	"No Pattern", "Solid Black", "Colour Bar", "Solid White",
+	"Solid Red", "Solid Green", "Solid Blue", "Solid Yellow",
 };
 
 enum {
@@ -163,7 +163,6 @@ enum {
 	GC08A3_TABLE_END,
 };
 
-/*From gc08a3_mode_tbls.h*/
 static const struct reg_8 mode_3264x2448[] = {
 	/*system*/
 	{ 0x031c, 0x60 },
@@ -188,15 +187,15 @@ static const struct reg_8 mode_3264x2448[] = {
 	{ 0x0346, 0x00 },
 	{ 0x0347, 0x04 },
 	{ 0x0348, 0x0c },
-	{ 0x0349, 0xd0 }, //3280
+	{ 0x0349, 0xd0 },
 	{ 0x034a, 0x09 },
-	{ 0x034b, 0x9c }, //2460
+	{ 0x034b, 0x9c },
 	{ 0x0202, 0x09 },
-	{ 0x0203, 0x04 }, //Exp
+	{ 0x0203, 0x04 },
 	{ 0x0340, 0x09 },
-	{ 0x0341, 0xf4 }, //FL
+	{ 0x0341, 0xf4 },
 	{ 0x0342, 0x07 },
-	{ 0x0343, 0x1c }, //LineLength
+	{ 0x0343, 0x1c },
 
 	{ 0x0226, 0x00 }, //min vb[15:8]
 	{ 0x0227, 0x28 }, //min vb[7:0]
@@ -377,15 +376,15 @@ static const struct reg_8 mode_1920x1080[] = {
 	{ 0x0346, 0x02 },
 	{ 0x0347, 0xb0 },
 	{ 0x0348, 0x07 },
-	{ 0x0349, 0x90 }, //1936
+	{ 0x0349, 0x90 },
 	{ 0x034a, 0x04 },
-	{ 0x034b, 0x44 }, //1092
+	{ 0x034b, 0x44 },
 	{ 0x0202, 0x03 },
-	{ 0x0203, 0x00 }, //Exp
+	{ 0x0203, 0x00 },
 	{ 0x0340, 0x04 },
-	{ 0x0341, 0xfc }, //FL
+	{ 0x0341, 0xfc },
 	{ 0x0342, 0x07 },
-	{ 0x0343, 0x1c }, //LineLength
+	{ 0x0343, 0x1c },
 
 	{ 0x0226, 0x00 }, //min vb[15:8]
 	{ 0x0227, 0x88 }, //min vb[7:0]
@@ -580,11 +579,11 @@ static const struct reg_8 mode_table_common[] = {
 	{ 0x0346, 0x00 },
 	{ 0x0347, 0x04 },
 	{ 0x0348, 0x0c },
-	{ 0x0349, 0xd0 }, //3280
+	{ 0x0349, 0xd0 },
 	{ 0x034a, 0x09 },
-	{ 0x034b, 0x9c }, //2460
+	{ 0x034b, 0x9c },
 	{ 0x0202, 0x09 },
-	{ 0x0203, 0x04 }, //Exp
+	{ 0x0203, 0x04 },
 
 	{ 0x0219, 0x05 }, //[4]FL_depend_exp
 	{ 0x0226, 0x00 }, //min vb[15:8]
@@ -839,11 +838,7 @@ enum {
 	GC08A3_HS,
 };
 
-/*
- * Declare modes in order, from biggest
- * to smallest height.
- */
-static const struct gc08a3_mode {
+struct gc08a3_mode {
 	u8 mode_id;
 	u32 width;
 	u32 height;
@@ -855,7 +850,13 @@ static const struct gc08a3_mode {
 	u32 link_freq_index; /* Link frequency needed for this resolution */
 	u32 max_framerate;
 
-} gc08a3_modes[] = {
+};
+
+/*
+ * Declare modes in order, from biggest
+ * to smallest height.
+ */
+static const struct gc08a3_mode gc08a3_modes[] = {
 	{
 		.mode_id = GC08A3_PREV,
 		.width = 3264,
@@ -1205,8 +1206,8 @@ static int gc08a3_set_format(struct v4l2_subdev *sd,
 	struct gc08a3 *gc08a3 = to_gc08a3(sd);
 	struct i2c_client *client = v4l2_get_subdevdata(&gc08a3->sd);
 	struct device *dev = &client->dev;
-	struct v4l2_mbus_framefmt *__format;
-	struct v4l2_rect *__crop;
+	struct v4l2_mbus_framefmt *fmt;
+	struct v4l2_rect *crop;
 	const struct gc08a3_mode *mode;
 
 	mutex_lock(&gc08a3->mutex);
@@ -1214,8 +1215,8 @@ static int gc08a3_set_format(struct v4l2_subdev *sd,
 	dev_dbg(dev, "---- %s, format(W x H:%d x %d)  +", __func__,
 		format->format.width, format->format.height);
 
-	__crop = __gc08a3_get_pad_crop(gc08a3, sd_state, format->pad,
-				       format->which);
+	crop = __gc08a3_get_pad_crop(gc08a3, sd_state, format->pad,
+				     format->which);
 
 	mode = v4l2_find_nearest_size(gc08a3_modes, ARRAY_SIZE(gc08a3_modes),
 				      width, height, format->format.width,
@@ -1224,24 +1225,24 @@ static int gc08a3_set_format(struct v4l2_subdev *sd,
 	dev_dbg(dev, "----nearest mode(W x H:%d x %d)", mode->width,
 		mode->height);
 
-	__crop->width = mode->width;
-	__crop->height = mode->height;
+	crop->width = mode->width;
+	crop->height = mode->height;
 
-	__format = __gc08a3_get_pad_format(gc08a3, sd_state, format->pad,
-					   format->which);
-	__format->width = __crop->width;
-	__format->height = __crop->height;
-	__format->code = GC08A3_MBUS_CODE;
-	__format->field = V4L2_FIELD_NONE;
-	__format->colorspace = V4L2_COLORSPACE_SRGB;
-	__format->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(__format->colorspace);
-	__format->quantization =
+	fmt = __gc08a3_get_pad_format(gc08a3, sd_state, format->pad,
+				      format->which);
+	fmt->width = crop->width;
+	fmt->height = crop->height;
+	fmt->code = GC08A3_MBUS_CODE;
+	fmt->field = V4L2_FIELD_NONE;
+	fmt->colorspace = V4L2_COLORSPACE_SRGB;
+	fmt->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(fmt->colorspace);
+	fmt->quantization =
 		V4L2_MAP_QUANTIZATION_DEFAULT(true,
-					      __format->colorspace,
-					      __format->ycbcr_enc);
-	__format->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(__format->colorspace);
+					      fmt->colorspace,
+					      fmt->ycbcr_enc);
+	fmt->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(fmt->colorspace);
 
-	format->format = *__format;
+	format->format = *fmt;
 
 	gc08a3->cur_mode = mode;
 	gc08a3_update_cur_mode_controls(gc08a3);
@@ -1354,20 +1355,19 @@ static int gc08a3_test_pattern(struct gc08a3 *gc08a3, u32 pattern_menu)
 	u32 pattern = 0;
 
 	if (pattern_menu) {
-		// write bit16:0x0110 -> color bar
 		switch (pattern_menu) {
 		case 1:
 			pattern = 0x00;
 			break;
 		case 2:
+			pattern = 0x10;
+			break;
 		case 3:
 		case 4:
 		case 5:
 		case 6:
-			pattern = pattern_menu + 2;
-			break;
 		case 7:
-			pattern = 0x10;
+			pattern = pattern_menu + 1;
 			break;
 
 		default:
@@ -1427,7 +1427,7 @@ static int gc08a3_set_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_VBLANK:
 		dev_info(gc08a3->dev, "V4L2_CID_VBLANK:height:%d, V_BLNK:%d\n",
 			 gc08a3->cur_mode->height, ctrl->val);
-		ret = gc08a3_write_reg(gc08a3, GC08A3_FL_REG,
+		ret = gc08a3_write_reg(gc08a3, GC08A3_FRAME_LENGTH_REG,
 				       GC08A3_REG_VALUE_16BIT,
 				       gc08a3->cur_mode->height + ctrl->val);
 		break;
@@ -1453,55 +1453,6 @@ static int gc08a3_set_ctrl(struct v4l2_ctrl *ctrl)
 	return ret;
 }
 
-static int get_volatile_ext_ctrl(struct v4l2_ctrl *ctrl)
-{
-	int ret = 0;
-	struct gc08a3 *gc08a3 =
-		container_of(ctrl->handler, struct gc08a3, ctrls);
-	struct i2c_client *client = v4l2_get_subdevdata(&gc08a3->sd);
-
-	dev_dbg(&client->dev, "---- %s, CMD:0x%x\n", __func__, ctrl->id);
-	switch (ctrl->id) {
-	default:
-		dev_info(&client->dev, "[gc08a3] %s, un-support CMD: 0x%x\n",
-			 __func__, ctrl->id);
-		break;
-	}
-
-	return ret;
-}
-
-static int gc08a3_g_volatile_ctrl(struct v4l2_ctrl *ctrl)
-{
-	int ret = 0;
-
-	switch (ctrl->id) {
-	default:
-		ret = get_volatile_ext_ctrl(ctrl);
-		break;
-	}
-
-	return ret;
-}
-
-static int try_ext_ctrl(struct v4l2_ctrl *ctrl)
-{
-	int ret = 0;
-	struct gc08a3 *gc08a3 =
-		container_of(ctrl->handler, struct gc08a3, ctrls);
-	struct i2c_client *client = v4l2_get_subdevdata(&gc08a3->sd);
-
-	switch (ctrl->id) {
-	default:
-		dev_dbg(&client->dev,
-			"[gc08a3] un-handle CMD: 0x%x (%s : %d)\n", ctrl->id,
-			__func__, __LINE__);
-		break;
-	}
-
-	return ret;
-}
-
 static int gc08a3_try_ctrl(struct v4l2_ctrl *ctrl)
 {
 	int ret = 0;
@@ -1513,18 +1464,14 @@ static int gc08a3_try_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_HFLIP:
 	case V4L2_CID_VFLIP:
 	case V4L2_CID_TEST_PATTERN:
-		return 0;
-
 	default:
-		ret = try_ext_ctrl(ctrl);
-		break;
+		return 0;
 	}
 
 	return ret;
 }
 
 static const struct v4l2_ctrl_ops gc08a3_ctrl_ops = {
-	.g_volatile_ctrl = gc08a3_g_volatile_ctrl,
 	.try_ctrl = gc08a3_try_ctrl,
 	.s_ctrl = gc08a3_set_ctrl,
 };
@@ -2019,7 +1966,7 @@ static void gc08a3_remove(struct i2c_client *client)
 }
 
 static const struct of_device_id gc08a3_of_match[] = {
-	{ .compatible = "GalaxyCore,gc08a3" },
+	{ .compatible = "galaxycore,gc08a3" },
 	{}
 };
 MODULE_DEVICE_TABLE(of, gc08a3_of_match);

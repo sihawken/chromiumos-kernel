@@ -1855,7 +1855,7 @@ static void gc05a2_remove(struct i2c_client *client)
 }
 
 static const struct of_device_id gc05a2_of_match[] = {
-	{ .compatible = "GalaxyCore,gc05a2" },
+	{ .compatible = "galaxycore,gc05a2" },
 	{}
 };
 MODULE_DEVICE_TABLE(of, gc05a2_of_match);
