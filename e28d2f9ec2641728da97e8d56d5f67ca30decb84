@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9126176d_093b96d3",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-sv.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-24T02:30:47Z",
+      "side": 1,
+      "message": "This portion looks suspicious. I guess the intention is to handle the case when `pm_runtime_get_sync()` failed, but the variable `ret` is not set in the loop above. Maybe it could be simplified if you use `pm_runtime_resume_and_get()`?",
+      "range": {
+        "startLine": 791,
+        "startChar": 0,
+        "endLine": 793,
+        "endChar": 15
+      },
+      "revId": "e28d2f9ec2641728da97e8d56d5f67ca30decb84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2de74b61_addaa624",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-sv.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 2014,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-24T02:30:47Z",
+      "side": 1,
+      "message": "This function could fail in general. I suppose we need to check the return value and also put the counter on failure. Also please consider using `pm_runtime_resume_and_get()` here and elsewhere.",
+      "revId": "e28d2f9ec2641728da97e8d56d5f67ca30decb84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
