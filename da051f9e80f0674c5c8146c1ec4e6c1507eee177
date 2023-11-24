@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bdd3e3a_da3e938d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-24T07:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71b8e210_098b6e77",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88028c6b_a1f1f722",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-11-16T09:30:16Z",
       "side": 1,
       "message": "What is this region used for? DRAM for the MCU?\n\nIf so, please follow the examples for SCP. They should be shared-dma-pool, and have no-map (you don\u0027t want the OS accessing it).",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "736018c6_902e445c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-24T07:16:34Z",
+      "side": 1,
+      "message": "APU rproc use this reserved memory to place apu firmware, and we need to map va for this address.\n(ref: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4529166/25/drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c#247)",
+      "parentUuid": "88028c6b_a1f1f722",
       "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be1adcd0_7962fa28",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-24T07:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb7af61b_2ee35411",
+      "range": {
+        "startLine": 304,
+        "startChar": 5,
+        "endLine": 305,
+        "endChar": 7
+      },
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4990c95d_d1ba508d",
@@ -88,6 +148,24 @@
       "writtenOn": "2023-11-16T09:30:16Z",
       "side": 1,
       "message": "This should be a separate node reference at the top level. Do not redefine nodes.",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "019ad35e_7f3a3d1e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-24T07:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4990c95d_d1ba508d",
       "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d49b603b_b545c78e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-24T07:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6b7e979_1be0754f",
+      "range": {
+        "startLine": 373,
+        "startChar": 9,
+        "endLine": 379,
+        "endChar": 2
+      },
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c6c4983_6f207580",
@@ -132,6 +234,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b4d0ac_ff18dde8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4157,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-24T07:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c6c4983_6f207580",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ff0e560_4e9e3a95",
@@ -145,6 +265,24 @@
       "writtenOn": "2023-11-16T09:30:16Z",
       "side": 1,
       "message": "Why is this a syscon? It should not be unless for very good reason.",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c7f8ba3_fed81cf4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4158,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-24T07:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ff0e560_4e9e3a95",
       "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -168,6 +306,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d60bc2a6_ecbf3454",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4160,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-24T07:16:34Z",
+      "side": 1,
+      "message": "apu_mailbox needed it to register interrupt to receive data from the remote side.",
+      "parentUuid": "fad40250_90ff14f5",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8604c35d_0773bf4a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
         "patchSetId": 12
@@ -179,6 +335,24 @@
       "writtenOn": "2023-11-16T09:30:16Z",
       "side": 1,
       "message": "No underscore in the node name. Also the node should have an address.",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7929ce06_9128dc06",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4164,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-24T07:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8604c35d_0773bf4a",
       "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -196,6 +370,24 @@
       "writtenOn": "2023-11-16T09:30:16Z",
       "side": 1,
       "message": "Please avoid underscores in compatible strings.",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8294662_572e1b1a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4165,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-24T07:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18b84170_b2d9fe0d",
       "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -223,6 +415,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6cd94d1_78c2690a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4169,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-24T07:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18b77157_0ce9b1ba",
+      "range": {
+        "startLine": 4166,
+        "startChar": 1,
+        "endLine": 4169,
+        "endChar": 16
+      },
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6793b6af_757fc057",
@@ -236,6 +452,24 @@
       "writtenOn": "2023-11-16T09:30:16Z",
       "side": 1,
       "message": "No need for *-names if there is only one entry.",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62829d28_2cadda85",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4171,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-24T07:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6793b6af_757fc057",
       "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -259,6 +493,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "829573e9_42f7722b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4172,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-24T07:16:34Z",
+      "side": 1,
+      "message": "hw_logger needed it",
+      "parentUuid": "a607c4c7_51325ea1",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5eb5f7f_9795c5df",
         "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
         "patchSetId": 12
@@ -270,6 +522,24 @@
       "writtenOn": "2023-11-16T09:30:16Z",
       "side": 1,
       "message": "No underscore in the node name. Also the node should have an address.",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "394b32f4_39e8672e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4176,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-24T07:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5eb5f7f_9795c5df",
       "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -297,6 +567,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf731074_d2332718",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4193,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-24T07:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cb43ee4_41f50145",
+      "range": {
+        "startLine": 4186,
+        "startChar": 15,
+        "endLine": 4193,
+        "endChar": 18
+      },
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6772b25_063054ca",
@@ -310,6 +604,24 @@
       "writtenOn": "2023-11-16T09:30:16Z",
       "side": 1,
       "message": "Why is there a reference to the mailbox? Individual hardware blocks should not be referencing other blocks\u0027 address ranges.",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7eb1311_3b002392",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4197,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-24T07:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6772b25_063054ca",
       "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -331,6 +643,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a638f5c5_24cbd929",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4228,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-24T07:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf7a5711_5aee6c75",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3aa9d62e_f6525027",
@@ -348,6 +678,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec3896d_b2390674",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4232,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-24T07:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3aa9d62e_f6525027",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0cc3146_5afbed70",
@@ -361,6 +709,30 @@
       "writtenOn": "2023-11-16T09:30:16Z",
       "side": 1,
       "message": "What are these for? They are not referenced in the driver.",
+      "range": {
+        "startLine": 4239,
+        "startChar": 17,
+        "endLine": 4240,
+        "endChar": 27
+      },
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b990e8a7_c2104e87",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4240,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-24T07:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0cc3146_5afbed70",
       "range": {
         "startLine": 4239,
         "startChar": 17,
@@ -396,6 +768,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2bdf5478_9a4186dc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4258,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-24T07:16:34Z",
+      "side": 1,
+      "message": "APU rproc uses this information to calculate firmware base address and coredump buffer size. (ref: 4529166 mtk_apu_loadimage.c)",
+      "parentUuid": "18c62744_c9ffd37c",
+      "range": {
+        "startLine": 4252,
+        "startChar": 0,
+        "endLine": 4258,
+        "endChar": 0
+      },
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "288e3791_1de55ac6",
         "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
         "patchSetId": 12
@@ -407,6 +803,24 @@
       "writtenOn": "2023-11-16T09:30:16Z",
       "side": 1,
       "message": "Please add an extra line before the child node.",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b966d197_3ddd4160",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4313,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-24T07:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "288e3791_1de55ac6",
       "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -424,6 +838,30 @@
       "writtenOn": "2023-11-16T09:30:16Z",
       "side": 1,
       "message": "These aren\u0027t actual devices. What are they for? Maybe we could find a better representation.",
+      "range": {
+        "startLine": 4589,
+        "startChar": 10,
+        "endLine": 4603,
+        "endChar": 4
+      },
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b23f3f53_890ef415",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4603,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-11-24T07:16:34Z",
+      "side": 1,
+      "message": "APU middleware uses this to do dma_buf_attach\n(ref: 4529168, mdw_mem_rsc.c mdw_mem_rsc_register \u0026 mdw_mem_rsc_get_dev, mdw_mem.c, mdw_mem_dma.c)",
+      "parentUuid": "6c2b8f78_061ac0f8",
       "range": {
         "startLine": 4589,
         "startChar": 10,
