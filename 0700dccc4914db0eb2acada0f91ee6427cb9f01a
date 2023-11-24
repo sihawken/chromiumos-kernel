@@ -327,6 +327,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "088c9a73_3448ceab",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-11-24T06:22:40Z",
+      "side": 1,
+      "message": "We add V4L2_META_FMT_* to `mtk_cam_fill_ext_fmtdesc`. Should we add meta fmt to `v4l_fill_fmtdesc` for sharing with other modules?",
+      "parentUuid": "03c6c758_7fb8bd4e",
+      "range": {
+        "startLine": 1470,
+        "startChar": 1,
+        "endLine": 1470,
+        "endChar": 60
+      },
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e3ff027_9b55e1d6",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.h",
         "patchSetId": 7

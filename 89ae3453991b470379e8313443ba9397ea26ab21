@@ -16,6 +16,24 @@
       "message": "Why did you have to use component helpers? The documentation says the component helpers should be used `where further standardization into a subsystem would not be practical`.",
       "revId": "89ae3453991b470379e8313443ba9397ea26ab21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07afa6e9_0d74a43c",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-11-24T06:22:40Z",
+      "side": 1,
+      "message": "We need to ensure that ISP submodules and SENINF are ready for the camera and are verified during the probe stage. We think the DRM example mentioned in the documentation is similar to this case.",
+      "parentUuid": "efbd67de_f986f5ec",
+      "revId": "89ae3453991b470379e8313443ba9397ea26ab21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
