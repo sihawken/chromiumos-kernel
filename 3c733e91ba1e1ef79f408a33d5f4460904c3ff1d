@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "775a312b_f6ab1930",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-ipi.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-24T05:54:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "893af96f_81043fce",
+      "revId": "3c733e91ba1e1ef79f408a33d5f4460904c3ff1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69ab269f_fc8b94b3",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "610b811e_2b3a4403",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-ipi.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-24T05:54:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9feedef4_194c94a2",
+      "revId": "3c733e91ba1e1ef79f408a33d5f4460904c3ff1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9f22585_e0b4e291",
@@ -65,6 +101,30 @@
       "writtenOn": "2023-11-20T05:07:27Z",
       "side": 1,
       "message": "Why are these functions that tells the size have the return type of int?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 3
+      },
+      "revId": "3c733e91ba1e1ef79f408a33d5f4460904c3ff1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb1a0325_529f9edf",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-24T05:54:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9f22585_e0b4e291",
       "range": {
         "startLine": 32,
         "startChar": 0,
