@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b5bd954_8b8a0950",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3072438
+      },
+      "writtenOn": "2023-11-25T06:54:18Z",
+      "side": 1,
+      "message": "5058688: imgsensor: geralt: fix driver coding style",
+      "revId": "ce7f262df42e9a49018f7a60cc873e92ce336a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
