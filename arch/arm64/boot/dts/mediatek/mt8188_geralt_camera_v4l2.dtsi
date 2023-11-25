@@ -148,7 +148,7 @@
 
 	sensor0@2 {
 		status = "okay";
-		compatible = "GalaxyCore,gc08a3";
+		compatible = "galaxycore,gc08a3";
 		reg = <0x31>;
 
 		clocks = <&topckgen CLK_TOP_CAMTG>,
@@ -198,7 +198,7 @@
     //================================================
 	sensor1@1 {
 		status = "okay";
-		compatible = "GalaxyCore,gc08a3";
+		compatible = "galaxycore,gc08a3";
 		reg = <0x31>;
 
 		clocks = <&topckgen CLK_TOP_CAMTG2>,
@@ -232,7 +232,7 @@
     //================================================
 	sensor1@2 {
 		status = "okay";
-		compatible =  "GalaxyCore,gc05a2";
+		compatible =  "galaxycore,gc05a2";
 		reg = <0x37>;
 
 		clocks = <&topckgen CLK_TOP_CAMTG2>,
