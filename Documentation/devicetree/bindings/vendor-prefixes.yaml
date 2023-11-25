@@ -474,7 +474,7 @@ patternProperties:
     description: Fujitsu Ltd.
   "^fxtec,.*":
     description: FX Technology Ltd.
-  "^GalaxyCore,.*":
+  "^galaxycore,.*":
     description: GalaxyCore Inc.
   "^gardena,.*":
     description: GARDENA GmbH

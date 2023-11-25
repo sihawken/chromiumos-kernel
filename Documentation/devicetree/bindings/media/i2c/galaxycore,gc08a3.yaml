@@ -1,4 +1,5 @@
-# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+# Copyright (c) 2020 MediaTek Inc.
 %YAML 1.2
 ---
 $id: http://devicetree.org/schemas/media/i2c/galaxycore,gc08a3.yaml#
@@ -9,44 +10,53 @@ title: GalaxyCore gc08a3 1/4" 8M Pixel MIPI CSI-2 sensor
 maintainers:
   - Zhi Mao <zhi.mao@mediatek.com>
 
-description: |-
+description:
   The gc08a3 is a raw image sensor with an MIPI CSI-2 image data
   interface and CCI (I2C compatible) control bus. The output format
   is raw Bayer.
 
 properties:
   compatible:
-    const: GalaxyCore,gc08a3
+    const: galaxycore,gc08a3
 
   reg:
     maxItems: 1
 
   clocks:
-    items:
-      - description: Reference to the mclk clock.
-
-  assigned-clocks:
     maxItems: 1
 
-  assigned-clock-rates:
+  clock-names:
+    description:
+      External clock for the sensor.
     maxItems: 1
+
+
+  clock-frequency:
+    description:
+      Frequency of the clock in Hz.
+
+  dovdd-supply:
+    description:
+      Definition of the regulator used as Digital I/O voltage supply.
+
+  avdd-supply:
+    description:
+      Definition of the regulator used as Analog voltage supply.
+
+  dvdd-supply:
+    description:
+      Definition of the regulator used as Digital core voltage supply.
 
   enable-gpios:
     description: Reference to the GPIO connected to the RESETB pin. Active low.
     maxItems: 1
 
-  vddio-supply:
-    description: Definition of the regulator used for the VDDIO power supply.
-
-  vdda-supply:
-    description: Definition of the regulator used for the VDDA power supply.
-
-  vddd-supply:
-    description: Definition of the regulator used for the VDDD power supply.
 
   port:
     $ref: /schemas/graph.yaml#/$defs/port-base
-    unevaluatedProperties: false
+    additionalProperties: false
+    description:
+      Output port node, single endpoint describing the CSI-2 transmitter.
 
     properties:
       endpoint:
@@ -71,15 +81,17 @@ properties:
           - data-lanes
           - link-frequencies
 
+    required:
+      - endpoint
+
 required:
   - compatible
   - reg
   - clocks
-  - assigned-clocks
-  - assigned-clock-rates
-  - vddio-supply
-  - vdda-supply
-  - vddd-supply
+  - clock-names
+  - clock-frequency
+  - avdd-supply
+  - enable-gpios
   - port
 
 additionalProperties: false
@@ -92,27 +104,21 @@ examples:
         #address-cells = <1>;
         #size-cells = <0>;
 
-        sensor0@2 {
+        sensor0@31 {
             status = "okay";
-            compatible = "GalaxyCore,gc08a3";
+            compatible = "galaxycore,gc08a3";
             reg = <0x31>;
 
-            clocks = <&topckgen CLK_TOP_CAMTG>,
-                <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
-            clock-names = "xvclk", "freq_mux";
+            clocks = <&gc08a3_clk>;
+            clock-names = "xvclk";
             clock-frequency = <24000000>;
-
-            assigned-clocks = <&topckgen CLK_TOP_CAMTG>,
-                    <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
-            assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
-            assigned-clock-rates = <0>, <24000000>;
 
             enable-gpios = <&pio 19 GPIO_ACTIVE_HIGH>;
 
             pinctrl-names = "default";
             pinctrl-0 = <&camera_pins_cam0>;
 
-            avdd-supply = <&mt6359_vfe28_ldo_reg>;
+            avdd-supply = <&gc08a3_avdd>;
 
             port {
                 sensor0_out_2: endpoint {
