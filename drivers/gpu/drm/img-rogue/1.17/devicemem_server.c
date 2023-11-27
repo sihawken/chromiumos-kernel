@@ -1195,7 +1195,7 @@ DevmemIntChangeSparse(DEVMEMINT_HEAP *psDevmemHeap,
 	 *
 	 * The above steps can be selectively controlled using flags.
 	 */
-	if (uiSparseFlags & (SPARSE_REMAP_MEM | SPARSE_RESIZE_BOTH))
+	if (uiSparseFlags & SPARSE_RESIZE_BOTH)
 	{
 		/* Do the PMR specific changes first */
 		eError = PMR_ChangeSparseMem(psPMR,
@@ -1221,17 +1221,14 @@ DevmemIntChangeSparse(DEVMEMINT_HEAP *psDevmemHeap,
 			/*Get the flags*/
 			uiPMRFlags = PMR_Flags(psPMR);
 
-			if (SPARSE_REMAP_MEM != (uiSparseFlags & SPARSE_REMAP_MEM))
-			{
-				/* Unmap the pages and mark them invalid in the MMU PTE */
-				MMU_UnmapPages (psDevmemHeap->psDevmemCtx->psMMUContext,
-				                uiFlags,
-				                sDevVAddrBase,
-				                uiUnmapPageCount,
-				                pai32UnmapIndices,
-				                uiLog2HeapContiguity,
-				                uiPMRFlags);
-			}
+			/* Unmap the pages and mark them invalid in the MMU PTE */
+			MMU_UnmapPages (psDevmemHeap->psDevmemCtx->psMMUContext,
+			                uiFlags,
+			                sDevVAddrBase,
+			                uiUnmapPageCount,
+			                pai32UnmapIndices,
+			                uiLog2HeapContiguity,
+			                uiPMRFlags);
 		}
 
 		/* Wire the pages tables that got allocated */
@@ -1250,26 +1247,6 @@ DevmemIntChangeSparse(DEVMEMINT_HEAP *psDevmemHeap,
 			{
 				PVR_DPF((PVR_DBG_MESSAGE,
 						"%s: Failed to map alloc indices.",
-						__func__));
-				goto e1;
-			}
-		}
-
-		/* Currently only used for debug */
-		if (SPARSE_REMAP_MEM == (uiSparseFlags & SPARSE_REMAP_MEM))
-		{
-			eError = MMU_MapPages(psDevmemHeap->psDevmemCtx->psMMUContext,
-			                      uiFlags,
-			                      sDevVAddrBase,
-			                      psPMR,
-			                      0,
-			                      uiMapPageCount,
-			                      pai32UnmapIndices,
-			                      uiLog2HeapContiguity);
-			if (PVRSRV_OK != eError)
-			{
-				PVR_DPF((PVR_DBG_MESSAGE,
-						"%s: Failed to map Free indices.",
 						__func__));
 				goto e1;
 			}
