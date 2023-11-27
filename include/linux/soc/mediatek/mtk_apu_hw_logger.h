@@ -46,8 +46,6 @@
 #define APU_LOG_WB_FIFO_ST6  (APU_LOGTOP_BASE + 0xD8)
 #define APU_LOG_WB_FIFO_ST7  (APU_LOGTOP_BASE + 0xDC)
 
-
-
 #define APU_LOGTOP_CON_FLAG_ADDR             (APU_LOGTOP_CON)
 #define APU_LOGTOP_CON_FLAG_SHIFT            (8)
 #define APU_LOGTOP_CON_FLAG_MASK             (0xF << \
@@ -106,48 +104,66 @@
 
 #define HWLOG_LINE_MAX_LENS 128
 
+#define LOG_W_OFS    (0x40)
+#define LOG_ST_ADDR  (0x44)
+#define LOG_T_SIZE   (0x4c)
+
 enum {
 	DBG_LOG_WARN,
 	DBG_LOG_INFO,
 	DBG_LOG_DEBUG,
 };
 
-#define HWLOGR_ERR(x, args...) \
-	pr_info(HWLOGR_PREFIX "[error] %s " x, __func__, ##args)
-#define HWLOGR_WARN(x, args...) \
-	pr_info(HWLOGR_PREFIX "[warn] %s " x, __func__, ##args)
-#define HWLOGR_INFO(x, args...) \
-	{ \
-		if (g_hw_logger_log_lv >= DBG_LOG_INFO) \
-			pr_info(HWLOGR_PREFIX "%s " \
-			x, __func__, ##args); \
-	}
-#define HWLOGR_DBG(x, args...) \
-	{ \
-		if (g_hw_logger_log_lv >= DBG_LOG_DEBUG) \
-			pr_info(HWLOGR_PREFIX "[debug] %s/%d " \
-			x, __func__, __LINE__, ##args); \
-	}
+struct hw_logger_seq_data {
+	unsigned int w_ptr;
+	unsigned int r_ptr;
+	unsigned int ov_flg;
+	unsigned int not_rd_sz;
+	bool nonblock;
+};
 
-/* print to console via seq file */
-#define DBG_HWLOG_CON(s, x, args...) \
-	{\
-		if (s) \
-			seq_printf(s, x, ##args); \
-		else \
-			HWLOGR_INFO(x, ##args); \
-	}
+struct hw_log_level_data {
+	unsigned int level;
+};
 
-#define DBG_ON() (g_hw_logger_log_lv >= DBG_LOG_DEBUG)
+struct global_log_data {
+	struct hw_logger_seq_data norm_log;		/* for procfs normal dump */
+	struct hw_logger_seq_data lock_log;		/* for procfs lock dump */
+	struct hw_logger_seq_data mobile_lock_log;	/* for procfs mobile logger lock dump */
+};
+
+struct hw_log_buffer {
+	char *hw_log_buf;
+	char *aov_hw_log_buf;
+	dma_addr_t hw_log_buf_addr;
+	dma_addr_t aov_hw_log_buf_addr;
+};
+
+struct buf_tracking {
+	unsigned int __loc_log_w_ofs;
+	unsigned int __loc_log_ov_flg;
+	unsigned int __loc_log_sz;
+	unsigned int __hw_log_r_ofs;
+};
+
+struct hw_log_wq {
+	struct workqueue_struct *apusys_hwlog_wq;
+	struct work_struct apusys_hwlog_task;
+	wait_queue_head_t apusys_hwlog_wait;
+	unsigned int w_ofs;
+	unsigned int r_ofs;
+	unsigned int t_size;
+};
 
 #define hwlogr_hex_dump(prefix_str, buf, len) \
 	print_hex_dump(KERN_ERR, prefix_str, DUMP_PREFIX_OFFSET, 16, 1, buf, len, false)
 
-#define APUSYS_HWLOGR_DIR      "apusys_logger"
-#define HWLOGR_LOG_SIZE        (1024 * 1024)
-#define LOCAL_LOG_SIZE         (1024 * 1024)
-
-#define IPI_DEBUG_LEVEL 4
+#define APUSYS_HWLOGR_DIR	"apusys_logger"
+#define CLEAR_LOG_CMD		"clear"
+#define HWLOGR_LOG_SIZE		(1024 * 1024)
+#define IPI_DEBUG_LEVEL		4
+#define PROC_WRITE_BUFSIZE	16
+#define LOCAL_LOG_SIZE		(1024 * 1024)
 
 /* #define hw_logger_DEBUG */
 int mtk_apu_hw_logger_config_init(struct mtk_apu *apu);
