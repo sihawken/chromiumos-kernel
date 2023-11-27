@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d3e6d0e_1a1f4b84",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-ipi.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-27T01:41:09Z",
+      "side": 1,
+      "message": "Thanks! Another thing that made me wonder if this is a user facing header was the use of types like __u8. Was there any reason to use that type instead of u8?",
+      "parentUuid": "cadd4594_5a0e657d",
+      "revId": "3c733e91ba1e1ef79f408a33d5f4460904c3ff1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9feedef4_194c94a2",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-ipi.h",
         "patchSetId": 43
@@ -242,6 +260,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c3ff69_8b59eb64",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-27T01:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a796ea0_c7f06b63",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 34
+      },
+      "revId": "3c733e91ba1e1ef79f408a33d5f4460904c3ff1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "beefb320_9eda29e6",
@@ -273,6 +315,24 @@
       "side": 1,
       "message": "Removed unused iommu debugging code. mtk_cam doesn\u0027t require this define now.",
       "parentUuid": "beefb320_9eda29e6",
+      "revId": "3c733e91ba1e1ef79f408a33d5f4460904c3ff1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "422cd5ff_d843bad6",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-27T01:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a4516d0_0218795e",
       "revId": "3c733e91ba1e1ef79f408a33d5f4460904c3ff1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
