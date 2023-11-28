@@ -1563,6 +1563,105 @@ int mt76_connac_mcu_uni_add_bss(struct mt76_phy *phy,
 EXPORT_SYMBOL_GPL(mt76_connac_mcu_uni_add_bss);
 
 #define MT76_CONNAC_SCAN_CHANNEL_TIME		60
+int mt76_connac_mcu_hw_scan_coloc(struct mt76_phy *phy)
+{
+	struct mt76_connac_mcu_scan_channel *chan;
+	struct mt76_connac_hw_scan_req *req;
+	struct mt76_dev *mdev = phy->dev;
+	struct sk_buff *skb;
+	int n_ssids = 0, err = 0, index_bssid, i, j;
+	if (test_bit(MT76_HW_SCAN_COLOC, &phy->state))
+		return -1;
+	test_and_clear_bit(MT76_HW_SCANNING, &phy->state);
+	index_bssid = mdev->s_param.scan_6ghz_bssid_num;
+	if (index_bssid > 0) {
+		skb = mt76_mcu_msg_alloc(mdev, NULL, sizeof(*req));
+		if (!skb)
+			return -ENOMEM;
+		set_bit(MT76_HW_SCAN_COLOC, &phy->state);
+		req = (struct mt76_connac_hw_scan_req *)skb_put(skb, sizeof(*req));
+		req->seq_num = mdev->s_param.scan_seq_num;
+		req->bss_idx = 0;
+		req->version = 1;
+		req->scan_type = 1;
+		req->channel_type = 4;
+		req->probe_req_num = 0;
+		req->ssid_type = BIT(3);
+		req->ext_channels_num = 0;
+		req->scan_func |= SCAN_FUNC_COLOC_SCAN;
+		for (i = index_bssid; i > 0; i--) {
+			if (n_ssids >= MT76_SCAN_SSID_NUM_MAX)
+				break;
+			req->bssid_match_ch[n_ssids] = mdev->s_param.channel[i - 1];
+			memcpy(req->ext_bssid[n_ssids], mdev->s_param.bssid[i - 1],
+			       ETH_ALEN);
+			memset(&mdev->s_param.bssid[i - 1], 0, ETH_ALEN);
+			mdev->s_param.scan_6ghz_bssid_num--;
+			n_ssids++;
+			if (n_ssids == 1) {
+				chan = &req->channels[0];
+				chan->band = 3;
+				req->channels_num++;
+				chan->channel_num = req->bssid_match_ch[0];
+			}
+			/* Check the channel duplicated case */
+			for (j = 0; j < (n_ssids - 1); j++) {
+				if (req->bssid_match_ch[j] == mdev->s_param.channel[i - 1])
+					break;
+				if (j == (n_ssids - 2)) {
+					chan = &req->channels[req->channels_num];
+					chan->band = 3;
+					req->channels_num++;
+					chan->channel_num = req->bssid_match_ch[req->channels_num];
+				}
+			}
+		}
+		if (mdev->s_param.sreq_flag & NL80211_SCAN_FLAG_RANDOM_ADDR) {
+			memcpy(req->random_mac, mdev->s_param.random_mac, ETH_ALEN);
+			req->scan_func |= SCAN_FUNC_RANDOM_MAC;
+		}
+		err = mt76_mcu_skb_send_msg(mdev, skb, MCU_CE_CMD(START_HW_SCAN),
+					    false);
+		if (err < 0) {
+			clear_bit(MT76_HW_SCAN_COLOC, &phy->state);
+			return MT_SCAN_COLOC_ERR;
+		}
+		return MT_SCAN_COLOC_CONT;
+	}
+	return MT_SCAN_COLOC_DONE;
+}
+EXPORT_SYMBOL_GPL(mt76_connac_mcu_hw_scan_coloc);
+
+static void
+mt76_connac_build_6g_scan_param(struct mt76_dev *mdev,
+				struct cfg80211_scan_request *sreq)
+{
+	struct ieee80211_channel **scan_list = sreq->channels;
+	int i, index_bssid = 0;
+	/* clear 6G active Scan BSSID table */
+	memset(&mdev->s_param, 0, sizeof(mdev->s_param));
+	for (i = 0; i < sreq->n_6ghz_params && sreq->n_6ghz_params > 0; i++) {
+		u8 ch_idx = sreq->scan_6ghz_params[i].channel_idx;
+		int k = 0;
+		/* Remove the duplicated BSSID */
+		for (k = 0; k < index_bssid; k++) {
+			if (!memcmp(&mdev->s_param.bssid[k],
+				sreq->scan_6ghz_params[i].bssid, ETH_ALEN))
+				break;
+		}
+		if (k == index_bssid && index_bssid < MT76_SCAN_BSSID_MAX_SIZE) {
+			memcpy(&mdev->s_param.bssid[index_bssid++],
+			       sreq->scan_6ghz_params[i].bssid, ETH_ALEN);
+			mdev->s_param.channel[k] = scan_list[ch_idx]->hw_value;
+		}
+	}
+	mdev->s_param.scan_6ghz_bssid_num = index_bssid;
+	if (sreq->flags & NL80211_SCAN_FLAG_RANDOM_ADDR) {
+		memcpy(mdev->s_param.random_mac, sreq->mac_addr, ETH_ALEN);
+		mdev->s_param.sreq_flag = sreq->flags;
+	}
+}
+
 int mt76_connac_mcu_hw_scan(struct mt76_phy *phy, struct ieee80211_vif *vif,
 			    struct ieee80211_scan_request *scan_req)
 {
@@ -1575,8 +1674,10 @@ int mt76_connac_mcu_hw_scan(struct mt76_phy *phy, struct ieee80211_vif *vif,
 	struct mt76_connac_mcu_scan_channel *chan;
 	struct mt76_connac_hw_scan_req *req;
 	struct sk_buff *skb;
+	u32 short_ssid[MT76_SCAN_SSID_NUM_MAX] = {0};
 
-	if (test_bit(MT76_HW_SCANNING, &phy->state))
+	if (test_bit(MT76_HW_SCANNING, &phy->state) ||
+	    test_bit(MT76_HW_SCAN_COLOC, &phy->state))
 		return -EBUSY;
 
 	skb = mt76_mcu_msg_alloc(mdev, NULL, sizeof(*req));
@@ -1598,14 +1699,49 @@ int mt76_connac_mcu_hw_scan(struct mt76_phy *phy, struct ieee80211_vif *vif,
 		if (!sreq->ssids[i].ssid_len)
 			continue;
 
+		if (i > MT76_SCAN_SSID_NUM_MAX)
+			break;
+		short_ssid[i] = ~crc32_le(~0, sreq->ssids[i].ssid,
+				sreq->ssids[i].ssid_len);
+
 		req->ssids[i].ssid_len = cpu_to_le32(sreq->ssids[i].ssid_len);
 		memcpy(req->ssids[i].ssid, sreq->ssids[i].ssid,
 		       sreq->ssids[i].ssid_len);
 		n_ssids++;
 	}
-	req->ssid_type = n_ssids ? BIT(2) : BIT(0);
-	req->ssid_type_ext = n_ssids ? BIT(0) : 0;
+
+	if (sreq->n_6ghz_params) {
+		/* Active Scan with SSID and BSSID */
+		for (i = 0; i < n_ssids; i++) {
+			u8 j;
+			for (j = 0; j < sreq->n_6ghz_params; j++) {
+				if (short_ssid[i] == sreq->scan_6ghz_params[j].short_ssid) {
+					u8 ch_idx = sreq->scan_6ghz_params[j].channel_idx;
+					req->bssid_match_ssid_idx[i] = i;
+					req->bssid_match_ch[i] = scan_list[ch_idx]->hw_value;
+					memcpy(req->ext_bssid[i], sreq->scan_6ghz_params[j].bssid,
+					       ETH_ALEN);
+				}
+			}
+			req->scan_func |= SCAN_FUNC_COLOC_SCAN;
+		}
+		/* Active Scan with BSSID */
+		if (!n_ssids) {
+			clear_bit(MT76_HW_SCANNING, &phy->state);
+			dev_kfree_skb(skb);
+			mt76_connac_build_6g_scan_param(mdev, sreq);
+			mt76_connac_mcu_hw_scan_coloc(phy);
+			/* abort current scan by return 0*/
+			return 0;
+		}
+	}
+
 	req->ssids_num = n_ssids;
+
+	if (sreq->scan_6ghz)
+		req->ssid_type = BIT(3);
+	else
+		req->ssid_type = n_ssids ? BIT(2) : BIT(0);
 
 	duration = is_mt7921(phy->dev) ? 0 : MT76_CONNAC_SCAN_CHANNEL_TIME;
 	/* increase channel time for passive scan */
@@ -1653,7 +1789,6 @@ int mt76_connac_mcu_hw_scan(struct mt76_phy *phy, struct ieee80211_vif *vif,
 	if (is_mt7921(phy->dev))
 		req->scan_func |= SCAN_FUNC_SPLIT_SCAN;
 
-	memcpy(req->bssid, sreq->bssid, ETH_ALEN);
 	if (sreq->flags & NL80211_SCAN_FLAG_RANDOM_ADDR) {
 		get_random_mask_addr(req->random_mac, sreq->mac_addr,
 				     sreq->mac_addr_mask);

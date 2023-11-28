@@ -827,7 +827,14 @@ enum {
 #define NETWORK_IBSS			BIT(18)
 #define NETWORK_WDS			BIT(21)
 
+enum {
+	MT_SCAN_COLOC_ERR = 0,
+	MT_SCAN_COLOC_CONT = 1,
+	MT_SCAN_COLOC_DONE = 2,
+};
+
 #define SCAN_FUNC_RANDOM_MAC		BIT(0)
+#define SCAN_FUNC_COLOC_SCAN		BIT(3)
 #define SCAN_FUNC_SPLIT_SCAN		BIT(5)
 
 #define CONNECTION_INFRA_STA		(STA_TYPE_STA | NETWORK_INFRA)
@@ -1349,6 +1356,7 @@ struct mt76_connac_mcu_scan_match {
 	u8 rsv[3];
 } __packed;
 
+#define MT76_SCAN_SSID_NUM_MAX	4
 struct mt76_connac_hw_scan_req {
 	u8 seq_num;
 	u8 bss_idx;
@@ -1358,7 +1366,7 @@ struct mt76_connac_hw_scan_req {
 	u8 ssid_type; /* BIT(0) wildcard SSID
 		       * BIT(1) P2P wildcard SSID
 		       * BIT(2) specified SSID + wildcard SSID
-		       * BIT(2) + ssid_type_ext BIT(0) specified SSID only
+		       * BIT(3) + ssid_type_ext BIT(0) specified SSID only
 		       */
 	u8 ssids_num;
 	u8 probe_req_num; /* Number of probe request for each SSID */
@@ -1369,7 +1377,7 @@ struct mt76_connac_hw_scan_req {
 	u8 version; /* 0: Not support fields after ies.
 		     * 1: Support fields after ies.
 		     */
-	struct mt76_connac_mcu_scan_ssid ssids[4];
+	struct mt76_connac_mcu_scan_ssid ssids[MT76_SCAN_SSID_NUM_MAX];
 	__le16 probe_delay_time;
 	__le16 channel_dwell_time; /* channel Dwell interval */
 	__le16 timeout_value;
@@ -1393,8 +1401,13 @@ struct mt76_connac_hw_scan_req {
 	struct mt76_connac_mcu_scan_ssid ext_ssids[6];
 	u8 bssid[ETH_ALEN];
 	u8 random_mac[ETH_ALEN]; /* valid when BIT(1) in scan_func is set. */
-	u8 pad[63];
-	u8 ssid_type_ext;
+	u8 ext_bssid[MT76_SCAN_SSID_NUM_MAX][ETH_ALEN];
+	u8 short_ssid_num;
+	u8 bssid_match_ch[MT76_SCAN_SSID_NUM_MAX];
+	u8 bssid_match_ssid_idx[MT76_SCAN_SSID_NUM_MAX];
+	u8 pad0[3];
+	u32 ext_scan_func;
+	u8 pad1[24];
 } __packed;
 
 #define MT76_CONNAC_SCAN_DONE_EVENT_MAX_CHANNEL_NUM		64
@@ -1775,6 +1788,7 @@ int mt76_connac_mcu_patch_sem_ctrl(struct mt76_dev *dev, bool get);
 int mt76_connac_mcu_start_firmware(struct mt76_dev *dev, u32 addr, u32 option);
 int mt76_connac_mcu_get_nic_capability(struct mt76_phy *phy);
 
+int mt76_connac_mcu_hw_scan_coloc(struct mt76_phy *phy);
 int mt76_connac_mcu_hw_scan(struct mt76_phy *phy, struct ieee80211_vif *vif,
 			    struct ieee80211_scan_request *scan_req);
 int mt76_connac_mcu_cancel_hw_scan(struct mt76_phy *phy,

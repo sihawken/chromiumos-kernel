@@ -348,6 +348,7 @@ enum {
 	MT76_STATE_SUSPEND,
 	MT76_STATE_ROC,
 	MT76_STATE_PM,
+	MT76_HW_SCAN_COLOC,
 };
 
 struct mt76_hw_cap {
@@ -678,6 +679,16 @@ struct mt76_phy {
 	struct mt76_freq_range_power *frp;
 };
 
+#define MT76_SCAN_BSSID_MAX_SIZE	16
+struct mt76_scan_6ghz_param {
+	u8 bssid[MT76_SCAN_BSSID_MAX_SIZE][ETH_ALEN];
+	u8 channel[MT76_SCAN_BSSID_MAX_SIZE];
+	u8 random_mac[ETH_ALEN]; /* valid when BIT(1) in scan_func is set. */
+	u8 scan_seq_num;
+	u8 scan_6ghz_bssid_num;
+	u32 sreq_flag;
+};
+
 struct mt76_dev {
 	struct mt76_phy phy; /* must be first */
 
@@ -752,6 +763,8 @@ struct mt76_dev {
 
 	char alpha2[3];
 	enum nl80211_dfs_regions region;
+
+	struct mt76_scan_6ghz_param s_param;
 
 	u32 debugfs_reg;
 
