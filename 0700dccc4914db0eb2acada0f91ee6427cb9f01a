@@ -351,6 +351,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4adb7c56_b330b08b",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-11-28T06:59:28Z",
+      "side": 1,
+      "message": "If a format is shared with other modules, I think it\u0027s easier to add it to v4l_fill_fmtdesc instead of here. It seems to me at least V4L2_META_FMT_MTISP_PARAMS is used also by IMGSYS.",
+      "parentUuid": "088c9a73_3448ceab",
+      "range": {
+        "startLine": 1470,
+        "startChar": 1,
+        "endLine": 1470,
+        "endChar": 60
+      },
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e3ff027_9b55e1d6",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.h",
         "patchSetId": 7
