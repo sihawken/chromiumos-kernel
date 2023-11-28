@@ -159,6 +159,24 @@
       "parentUuid": "fa6b0777_da3fcfe1",
       "revId": "576ea206de2e04a1c62437e12a0355b2acb769d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0db25f2_e48e7a55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2023-11-28T08:58:13Z",
+      "side": 1,
+      "message": "We had an offline discussion with Masami and decided to send a patch to the mailing list first and change this CL to FROMLIST.",
+      "parentUuid": "ea69e3f5_ea3aec9e",
+      "revId": "576ea206de2e04a1c62437e12a0355b2acb769d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
