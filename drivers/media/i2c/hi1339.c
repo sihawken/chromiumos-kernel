@@ -23,8 +23,8 @@
 #define HI1339_REG_VALUE_08BIT 1
 #define HI1339_REG_VALUE_16BIT 2
 
-#define HI1339_NATIVE_WIDTH		4208
-#define HI1339_NATIVE_HEIGHT	3120
+#define HI1339_NATIVE_WIDTH	4208
+#define HI1339_NATIVE_HEIGHT 3120
 
 #define HI1339_FPS 30
 #define HI1339_MBUS_CODE MEDIA_BUS_FMT_SGBRG10_1X10
@@ -38,7 +38,8 @@
 
 #define HI1339_RGB_DEPTH 10
 
-#define HI1339_REG_CHIP_ID 0x0716 //0x20@7bit, 0x40@8bit
+ /* i2c slave addr: 0x20@7bit, 0x40@8bit */
+#define HI1339_REG_CHIP_ID 0x0716
 #define HI1339_CHIP_ID 0x1339
 
 /* horizontal-timings from sensor */
@@ -55,7 +56,8 @@
 #define HI1339_FLL_MAX 0x7fff
 
 /* streaming controls from sensor */
-#define HI1339_STRAEMING_REG 0x0B00 //[8] 1: streaming, 0:standby
+/* [8] 1: streaming, 0:standby */
+#define HI1339_STRAEMING_REG 0x0B00
 #define HI1339_MODE_STANDBY 0x0000
 #define HI1339_MODE_STREAMING 0x0100
 
@@ -151,8 +153,8 @@ struct hi1339 {
 };
 
 enum {
-	HI1339_LINK_FREQ_1440MBPS,
-	HI1339_LINK_FREQ_624MBPS,
+	HI1339_LINK_FREQ_1440MBPS_INDEX,
+	HI1339_LINK_FREQ_624MBPS_INDEX,
 };
 
 struct hi1339_reg {
@@ -167,11 +169,6 @@ struct hi1339_reg_list {
 
 struct hi1339_link_freq_config {
 	const struct hi1339_reg_list reg_list;
-};
-
-enum {
-	HI1339_TABLE_WAIT_MS = 0,
-	HI1339_TABLE_END,
 };
 
 static const struct hi1339_reg mode_4208x3120[] = {
@@ -290,7 +287,6 @@ static const struct hi1339_reg mode_4208x3120[] = {
 	{ 0x160E, 0x0C00 },
 	{ 0x1A00, 0x0140 },
 
-	{ HI1339_TABLE_END, 0x0000 }
 };
 
 static const struct hi1339_reg mode_1920x1080[] = {
@@ -400,7 +396,6 @@ static const struct hi1339_reg mode_1920x1080[] = {
 	{ 0x1A02, 0x2244 },
 	{ 0x1A04, 0x2204 },
 
-	{ HI1339_TABLE_END, 0x0000 }
 };
 
 static const struct hi1339_reg mipi_data_rate_624mbps[] = {
@@ -2386,8 +2381,6 @@ static const struct hi1339_reg mipi_data_rate_624mbps[] = {
 	{ 0x1036, 0x0208 },
 	{ 0x105A, 0x0001 },
 	{ 0x027E, 0x0100 },
-
-	{ HI1339_TABLE_END, 0x00 }
 
 };
 
@@ -4375,17 +4368,16 @@ static const struct hi1339_reg mipi_data_rate_1440mbps[] = {
 	{ 0x105A, 0x0001 },
 	{ 0x027E, 0x0100 },
 
-	{ HI1339_TABLE_END, 0x00 }
 };
 
 static const struct hi1339_link_freq_config link_freq_configs[] = {
-	[HI1339_LINK_FREQ_1440MBPS] = {
+	[HI1339_LINK_FREQ_1440MBPS_INDEX] = {
 		.reg_list = {
 			.num_of_regs = ARRAY_SIZE(mipi_data_rate_1440mbps),
 			.regs = mipi_data_rate_1440mbps,
 		}
 	},
-	[HI1339_LINK_FREQ_624MBPS] = {
+	[HI1339_LINK_FREQ_624MBPS_INDEX] = {
 		.reg_list = {
 			.num_of_regs = ARRAY_SIZE(mipi_data_rate_624mbps),
 			.regs = mipi_data_rate_624mbps,
@@ -4394,13 +4386,7 @@ static const struct hi1339_link_freq_config link_freq_configs[] = {
 
 };
 
-enum {
-	HI1339_PREV,
-	HI1339_HS,
-};
-
 struct hi1339_mode {
-	u8 mode_id;
 	u32 width;
 	u32 height;
 	const struct hi1339_reg_list reg_list;
@@ -4418,14 +4404,13 @@ struct hi1339_mode {
  */
 static const struct hi1339_mode hi1339_modes[] = {
 	{
-		.mode_id = HI1339_PREV,
-		.width = 4208,
-		.height = 3120,
+		.width = HI1339_NATIVE_WIDTH,
+		.height = HI1339_NATIVE_HEIGHT,
 		.reg_list = {
 			.num_of_regs = ARRAY_SIZE(mode_4208x3120),
 			.regs = mode_4208x3120,
 		},
-		.link_freq_index = HI1339_LINK_FREQ_1440MBPS,
+		.link_freq_index = HI1339_LINK_FREQ_1440MBPS_INDEX,
 
 		.hts = HI1339_HTS_30FPS,
 		.vts_def = HI1339_FLL_30FPS,
@@ -4433,14 +4418,13 @@ static const struct hi1339_mode hi1339_modes[] = {
 		.max_framerate = 300,
 	},
 	{
-		.mode_id = HI1339_HS,
 		.width = 1920,
 		.height = 1080,
 		.reg_list = {
 			.num_of_regs = ARRAY_SIZE(mode_1920x1080),
 			.regs = mode_1920x1080,
 		},
-		.link_freq_index = HI1339_LINK_FREQ_624MBPS,
+		.link_freq_index = HI1339_LINK_FREQ_624MBPS_INDEX,
 
 		.hts = HI1339_HTS_60FPS,
 		.vts_def = HI1339_FLL_60FPS,
@@ -4512,15 +4496,6 @@ static int hi1339_write_reg_list(struct hi1339 *hi1339,
 	int ret;
 
 	for (i = 0; i < r_list->num_of_regs; i++) {
-		if (r_list->regs[i].address == HI1339_TABLE_WAIT_MS) {
-			usleep_range(r_list->regs[i].val * 1000,
-				     r_list->regs[i].val * 1000 + 500);
-			continue;
-		}
-
-		if (r_list->regs[i].address == HI1339_TABLE_END)
-			break;
-
 		ret = hi1339_write_reg(hi1339, r_list->regs[i].address,
 				       HI1339_REG_VALUE_16BIT,
 				       r_list->regs[i].val);
@@ -4717,7 +4692,6 @@ static int hi1339_identify_module(struct hi1339 *hi1339)
 		return -ENXIO;
 	}
 
-	dev_info(&client->dev, "sensor_id: 0x%04x\n", val);
 	return 0;
 }
 
@@ -4912,8 +4886,6 @@ static int hi1339_set_format(struct v4l2_subdev *sd,
 			     struct v4l2_subdev_format *format)
 {
 	struct hi1339 *hi1339 = to_hi1339(sd);
-	struct i2c_client *client = v4l2_get_subdevdata(&hi1339->sd);
-	struct device *dev = &client->dev;
 	struct v4l2_mbus_framefmt *fmt;
 	struct v4l2_rect *crop;
 	const struct hi1339_mode *mode;
@@ -4945,9 +4917,6 @@ static int hi1339_set_format(struct v4l2_subdev *sd,
 	format->format = *fmt;
 
 	hi1339->cur_mode = mode;
-	dev_dbg(dev, "----func:%s, cur mode(id:%d, WxH:%dx%d)", __func__,
-		hi1339->cur_mode->mode_id, hi1339->cur_mode->width,
-		hi1339->cur_mode->height);
 
 	hi1339_update_cur_mode_controls(hi1339);
 
@@ -5378,8 +5347,8 @@ static int hi1339_init_controls(struct hi1339 *hi1339)
 	hi1339->pixel_rate = v4l2_ctrl_new_std(ctrl_hdlr,
 					       &hi1339_ctrl_ops,
 					       V4L2_CID_PIXEL_RATE, 0,
-					       to_pixel_rate(HI1339_LINK_FREQ_1440MBPS), 1,
-					       to_pixel_rate(HI1339_LINK_FREQ_1440MBPS));
+					       to_pixel_rate(HI1339_LINK_FREQ_1440MBPS_INDEX), 1,
+					       to_pixel_rate(HI1339_LINK_FREQ_1440MBPS_INDEX));
 
 	hi1339->vblank = v4l2_ctrl_new_std(ctrl_hdlr,
 					   &hi1339_ctrl_ops,

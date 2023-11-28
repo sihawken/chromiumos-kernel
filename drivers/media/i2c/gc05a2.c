@@ -26,8 +26,8 @@
 #define GC05A2_REG_CHIP_ID 0x03f0
 #define GC05A2_CHIP_ID 0x05a2
 
-#define GC05A2_NATIVE_WIDTH		2592
-#define GC05A2_NATIVE_HEIGHT	1944
+#define GC05A2_NATIVE_WIDTH 2592
+#define GC05A2_NATIVE_HEIGHT 1944
 
 #define GC05A2_REG_TEST_PATTERN_EN 0x008c
 #define GC05A2_REG_TEST_PATTERN_IDX 0x008d
@@ -88,8 +88,8 @@ static const char *const gc05a2_test_pattern_menu[] = {
 };
 
 enum {
-	GC05A2_LINK_FREQ_448MHZ_CFG,
-	GC05A2_LINK_FREQ_224MHZ_CFG,
+	GC05A2_LINK_FREQ_448MHZ_INDEX,
+	GC05A2_LINK_FREQ_224MHZ_INDEX,
 };
 
 static const s64 link_freq_menu_items[] = {
@@ -137,21 +137,21 @@ struct gc05a2 {
 	const struct gc05a2_mode *cur_mode;
 };
 
-struct reg_8 {
+struct gc05a2_reg {
 	u16 address;
 	u8 val;
 };
 
 struct gc05a2_reg_list {
 	u32 num_of_regs;
-	const struct reg_8 *regs;
+	const struct gc05a2_reg *regs;
 };
 
 struct gc05a2_link_freq_config {
 	const struct gc05a2_reg_list reg_list;
 };
 
-static const struct reg_8 mode_2592x1944[] = {
+static const struct gc05a2_reg mode_2592x1944[] = {
 	/* system */
 	{ 0x0135, 0x01 },
 
@@ -245,7 +245,7 @@ static const struct reg_8 mode_2592x1944[] = {
 	{ 0x0110, 0x01 },
 };
 
-static const struct reg_8 mode_1280x720[] = {
+static const struct gc05a2_reg mode_1280x720[] = {
 	/* system */
 	{ 0x0135, 0x05 },
 
@@ -339,7 +339,7 @@ static const struct reg_8 mode_1280x720[] = {
 	{ 0x0110, 0x01 },
 };
 
-static const struct reg_8 mode_table_common[] = {
+static const struct gc05a2_reg mode_table_common[] = {
 	{ GC05A2_STRAEMING_REG, 0x00 },
 	/* system */
 	{ 0x0315, 0xd4 },
@@ -645,28 +645,22 @@ static const struct reg_8 mode_table_common[] = {
 };
 
 static const struct gc05a2_link_freq_config link_freq_configs[] = {
-	[GC05A2_LINK_FREQ_448MHZ_CFG] = {
+	[GC05A2_LINK_FREQ_448MHZ_INDEX] = {
 		.reg_list = {
 			.num_of_regs = ARRAY_SIZE(mode_table_common),
 			.regs = mode_table_common,
 		}
 	},
-	[GC05A2_LINK_FREQ_224MHZ_CFG] = {
+	[GC05A2_LINK_FREQ_224MHZ_INDEX] = {
 		.reg_list = {
 			.num_of_regs = ARRAY_SIZE(mode_table_common),
 			.regs = mode_table_common,
 		}
 	},
 
-};
-
-enum {
-	GC05A2_PREV,
-	GC05A2_HS,
 };
 
 struct gc05a2_mode {
-	u8 mode_id;
 	u32 width;
 	u32 height;
 	const struct gc05a2_reg_list reg_list;
@@ -685,14 +679,13 @@ struct gc05a2_mode {
  */
 static const struct gc05a2_mode gc05a2_modes[] = {
 	{
-		.mode_id = GC05A2_PREV,
-		.width = 2592,
-		.height = 1944,
+		.width = GC05A2_NATIVE_WIDTH,
+		.height = GC05A2_NATIVE_HEIGHT,
 		.reg_list = {
 			.num_of_regs = ARRAY_SIZE(mode_2592x1944),
 			.regs = mode_2592x1944,
 		},
-		.link_freq_index = GC05A2_LINK_FREQ_448MHZ_CFG,
+		.link_freq_index = GC05A2_LINK_FREQ_448MHZ_INDEX,
 
 		.hts = GC05A2_HTS_30FPS,
 		.vts_def = GC05A2_VTS_30FPS,
@@ -700,14 +693,13 @@ static const struct gc05a2_mode gc05a2_modes[] = {
 		.max_framerate = 300,
 	},
 	{
-		.mode_id = GC05A2_HS,
 		.width = 1280,
 		.height = 720,
 		.reg_list = {
 			.num_of_regs = ARRAY_SIZE(mode_1280x720),
 			.regs = mode_1280x720,
 		},
-		.link_freq_index = GC05A2_LINK_FREQ_224MHZ_CFG,
+		.link_freq_index = GC05A2_LINK_FREQ_224MHZ_INDEX,
 
 		.hts = GC05A2_HTS_60FPS,
 		.vts_def = GC05A2_VTS_60FPS,
@@ -803,10 +795,8 @@ static int gc05a2_identify_module(struct gc05a2 *gc05a2)
 		gc05a2_read_reg(gc05a2, GC05A2_REG_CHIP_ID,
 				GC05A2_REG_VALUE_16BIT, &val);
 
-		if (val == GC05A2_CHIP_ID) {
-			dev_info(&client->dev, "sensor_id: 0x%04x\n", val);
+		if (val == GC05A2_CHIP_ID)
 			return 0;
-		}
 
 		dev_err(&client->dev, "chip id mismatch: 0x%x!=0x%x",
 			GC05A2_CHIP_ID, val);
@@ -1295,8 +1285,6 @@ static int gc05a2_start_streaming(struct gc05a2 *gc05a2)
 	}
 
 	mode = gc05a2->cur_mode;
-	dev_dbg(gc05a2->dev, "mode(id:%d, WxH:%dx%d)",
-		mode->mode_id, mode->width, mode->height);
 	reg_list = &mode->reg_list;
 
 	ret = gc05a2_write_reg_list(gc05a2, reg_list);
@@ -1556,8 +1544,8 @@ static int gc05a2_init_controls(struct gc05a2 *gc05a2)
 		v4l2_ctrl_new_std(ctrl_hdlr,
 				  &gc05a2_ctrl_ops,
 				  V4L2_CID_PIXEL_RATE, 0,
-				  to_pixel_rate(GC05A2_LINK_FREQ_448MHZ_CFG), 1,
-				  to_pixel_rate(GC05A2_LINK_FREQ_448MHZ_CFG));
+				  to_pixel_rate(GC05A2_LINK_FREQ_448MHZ_INDEX), 1,
+				  to_pixel_rate(GC05A2_LINK_FREQ_448MHZ_INDEX));
 
 	gc05a2->vblank =
 		v4l2_ctrl_new_std(ctrl_hdlr,
