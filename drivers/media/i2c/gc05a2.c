@@ -43,14 +43,14 @@
 
 #define GC05A2_DATA_LANES 2
 
-/*for 1280*720@60fps*/
+/* for 1280*720@60fps */
 #define GC05A2_LINK_FREQ_224MHZ 224000000ULL
-/*for 2592*1944@30fps*/
+/* for 2592*1944@30fps */
 #define GC05A2_LINK_FREQ_448MHZ 448000000ULL
 
 #define GC05A2_RGB_DEPTH 10
 
-/*frame length*/
+/* frame length */
 #define GC05A2_FRAME_LENGTH_REG 0x0340
 #define GC05A2_VTS_30FPS 2032
 #define GC05A2_VTS_30FPS_MIN 2032
@@ -58,7 +58,7 @@
 #define GC05A2_VTS_60FPS_MIN 1032
 #define GC05A2_VTS_MAX 0xffff
 
-/*line length*/
+/* line length */
 #define GC05A2_LINE_LENGTH_REG 0x0342
 #define GC05A2_HTS_30FPS 3664
 #define GC05A2_HTS_60FPS 3616
@@ -76,6 +76,9 @@
 #define GC05A2_AGAIN_MIN 1024
 #define GC05A2_AGAIN_MAX (1024 * 16)
 #define GC05A2_AGAIN_STEP 1
+
+#define GC05A2_MIN_SLEEP_US  2000
+#define GC05A2_MAX_SLEEP_US  3000
 
 static const char *const gc05a2_test_pattern_menu[] = {
 	"No Pattern",  "Color Bar",	      "Fade_to_gray_Color Bar",
@@ -148,16 +151,11 @@ struct gc05a2_link_freq_config {
 	const struct gc05a2_reg_list reg_list;
 };
 
-enum {
-	GC05A2_TABLE_WAIT_MS = 0,
-	GC05A2_TABLE_END,
-};
-
 static const struct reg_8 mode_2592x1944[] = {
-	/*system*/
+	/* system */
 	{ 0x0135, 0x01 },
 
-	/*pre_setting*/
+	/* pre_setting */
 	{ 0x0084, 0x21 },
 	{ 0x0d05, 0xcc },
 	{ 0x0218, 0x00 },
@@ -166,7 +164,7 @@ static const struct reg_8 mode_2592x1944[] = {
 	{ 0x0007, 0x16 },
 	{ 0x0101, 0x00 },
 
-	/*analog*/
+	/* analog */
 	{ 0x0342, 0x07 },
 	{ 0x0343, 0x28 },
 	{ 0x0220, 0x07 },
@@ -212,10 +210,10 @@ static const struct reg_8 mode_2592x1944[] = {
 	{ 0x03f5, 0xbc },
 	{ 0x0d02, 0x73 },
 
-	/*auto load  start*/
+	/* auto load  start */
 	{ 0x00cb, 0x00 },
 
-	/*OUT 2592*1944*/
+	/* OUT 2592*1944 */
 	{ 0x0350, 0x01 },
 	{ 0x0353, 0x00 },
 	{ 0x0354, 0x08 },
@@ -223,7 +221,7 @@ static const struct reg_8 mode_2592x1944[] = {
 	{ 0x034d, 0x20 },
 	{ 0x021f, 0x14 },
 
-	/*MIPI*/
+	/* MIPI */
 	{ 0x0107, 0x05 },
 	{ 0x0117, 0x01 },
 	{ 0x0d81, 0x00 },
@@ -243,14 +241,12 @@ static const struct reg_8 mode_2592x1944[] = {
 	{ 0x0d99, 0x0b },
 	{ 0x0084, 0x01 },
 
-	/*OUT*/
+	/* OUT */
 	{ 0x0110, 0x01 },
-
-	{ GC05A2_TABLE_END, 0x00 }
 };
 
 static const struct reg_8 mode_1280x720[] = {
-	/*system*/
+	/* system */
 	{ 0x0135, 0x05 },
 
 	/*pre_setting*/
@@ -262,7 +258,7 @@ static const struct reg_8 mode_1280x720[] = {
 	{ 0x0007, 0x16 },
 	{ 0x0101, 0x00 },
 
-	/*analog*/
+	/* analog */
 	{ 0x0342, 0x07 },
 	{ 0x0343, 0x10 },
 	{ 0x0220, 0x07 },
@@ -308,10 +304,10 @@ static const struct reg_8 mode_1280x720[] = {
 	{ 0x03f5, 0xbc },
 	{ 0x0d02, 0x73 },
 
-	/*auto load start*/
+	/* auto load start */
 	{ 0x00cb, 0xfc },
 
-	/*OUT 1280x720*/
+	/* OUT 1280x720 */
 	{ 0x0350, 0x01 },
 	{ 0x0353, 0x00 },
 	{ 0x0354, 0x0c },
@@ -319,7 +315,7 @@ static const struct reg_8 mode_1280x720[] = {
 	{ 0x034d, 0x00 },
 	{ 0x021f, 0x14 },
 
-	/*MIPI*/
+	/* MIPI */
 	{ 0x0107, 0x05 },
 	{ 0x0117, 0x01 },
 	{ 0x0d81, 0x00 },
@@ -339,15 +335,13 @@ static const struct reg_8 mode_1280x720[] = {
 	{ 0x0d99, 0x06 },
 	{ 0x0084, 0x01 },
 
-	/*OUT*/
+	/* OUT */
 	{ 0x0110, 0x01 },
-
-	{ GC05A2_TABLE_END, 0x00 }
 };
 
 static const struct reg_8 mode_table_common[] = {
 	{ GC05A2_STRAEMING_REG, 0x00 },
-	/*system*/
+	/* system */
 	{ 0x0315, 0xd4 },
 	{ 0x0d06, 0x01 },
 	{ 0x0a70, 0x80 },
@@ -363,12 +357,12 @@ static const struct reg_8 mode_table_common[] = {
 	{ 0x0d82, 0x14 },
 	{ 0x0dd1, 0x56 },
 
-	/*gate_mode*/
+	/* gate_mode */
 	{ 0x0af4, 0x01 },
 	{ 0x0002, 0x10 },
 	{ 0x00c3, 0x34 },
 
-	/*auto load start*/
+	/* auto load start */
 	{ 0x00c4, 0x00 },
 	{ 0x00c5, 0x01 },
 	{ 0x0af6, 0x00 },
@@ -417,7 +411,7 @@ static const struct reg_8 mode_table_common[] = {
 	{ 0x0a91, 0x0e },
 	{ 0x0a94, 0x80 },
 
-	/*standby*/
+	/* standby */
 	{ 0x0af6, 0x20 },
 	{ 0x0b00, 0x91 },
 	{ 0x0b01, 0x17 },
@@ -432,7 +426,7 @@ static const struct reg_8 mode_table_common[] = {
 	{ 0x0ae8, 0x53 },
 	{ 0x0ae8, 0x43 },
 
-	/*gain_partition*/
+	/* gain_partition */
 	{ 0x0af6, 0x30 },
 	{ 0x0b00, 0x08 },
 	{ 0x0b01, 0x0f },
@@ -565,7 +559,7 @@ static const struct reg_8 mode_table_common[] = {
 	{ 0x02c2, 0x10 },
 	{ 0x02c5, 0x09 },
 
-	/*auto load CH_GAIN*/
+	/* auto load CH_GAIN */
 	{ 0x0aa1, 0x15 },
 	{ 0x0aa2, 0x50 },
 	{ 0x0aa3, 0x00 },
@@ -574,7 +568,7 @@ static const struct reg_8 mode_table_common[] = {
 	{ 0x0a91, 0x0e },
 	{ 0x0a94, 0x80 },
 
-	/*ISP*/
+	/* ISP */
 	{ 0x0050, 0x00 },
 	{ 0x0089, 0x83 },
 	{ 0x005a, 0x40 },
@@ -594,7 +588,7 @@ static const struct reg_8 mode_table_common[] = {
 	{ 0x009d, 0x08 },
 	{ 0x0236, 0x40 },
 
-	/*gain*/
+	/* gain */
 	{ 0x0204, 0x04 },
 	{ 0x0205, 0x00 },
 	{ 0x02b3, 0x00 },
@@ -602,7 +596,7 @@ static const struct reg_8 mode_table_common[] = {
 	{ 0x009e, 0x01 },
 	{ 0x009f, 0x94 },
 
-	/*auto load REG*/
+	/* auto load REG */
 	{ 0x0aa1, 0x10 },
 	{ 0x0aa2, 0xf8 },
 	{ 0x0aa3, 0x00 },
@@ -627,11 +621,11 @@ static const struct reg_8 mode_table_common[] = {
 	{ 0x0a67, 0x00 },
 	{ 0x0af4, 0x29 },
 
-	/*DPHY*/
+	/* DPHY */
 	{ 0x0d80, 0x07 },
 	{ 0x0dd3, 0x18 },
 
-	/*CISCTL_Reset*/
+	/* CISCTL_Reset */
 	{ 0x031c, 0x80 },
 	{ 0x03fe, 0x30 },
 	{ 0x0d17, 0x06 },
@@ -648,8 +642,6 @@ static const struct reg_8 mode_table_common[] = {
 	{ 0x03fe, 0x00 },
 	{ 0x0d17, 0x00 },
 	{ 0x031c, 0x93 },
-
-	{ GC05A2_TABLE_END, 0x00 }
 };
 
 static const struct gc05a2_link_freq_config link_freq_configs[] = {
@@ -787,15 +779,6 @@ static int gc05a2_write_reg_list(struct gc05a2 *gc05a2,
 	int ret;
 
 	for (i = 0; i < r_list->num_of_regs; i++) {
-		if (r_list->regs[i].address == GC05A2_TABLE_WAIT_MS) {
-			usleep_range(r_list->regs[i].val * 1000,
-				     r_list->regs[i].val * 1000 + 500);
-			continue;
-		}
-
-		if (r_list->regs[i].address == GC05A2_TABLE_END)
-			break;
-
 		ret = gc05a2_write_reg(gc05a2, r_list->regs[i].address,
 				       GC05A2_REG_VALUE_08BIT,
 				       r_list->regs[i].val);
@@ -848,7 +831,7 @@ static int gc05a2_power_on(struct device *dev)
 	int ret;
 
 	gpiod_set_value_cansleep(gc05a2->enable_gpio, 0);
-	usleep_range(2000, 3000);
+	usleep_range(GC05A2_MIN_SLEEP_US, GC05A2_MAX_SLEEP_US);
 
 	ret = regulator_bulk_enable(GC05A2_NUM_SUPPLIES, gc05a2->supplies);
 	if (ret < 0) {
@@ -863,10 +846,10 @@ static int gc05a2_power_on(struct device *dev)
 		return ret;
 	}
 
-	usleep_range(2000, 3000);
+	usleep_range(GC05A2_MIN_SLEEP_US, GC05A2_MAX_SLEEP_US);
 
 	gpiod_set_value_cansleep(gc05a2->enable_gpio, 1);
-	usleep_range(12000, 15000);
+	usleep_range(GC05A2_MIN_SLEEP_US, GC05A2_MAX_SLEEP_US);
 
 	return 0;
 }
@@ -882,7 +865,7 @@ static int gc05a2_power_off(struct device *dev)
 	clk_disable_unprepare(gc05a2->xclk);
 
 	regulator_bulk_disable(GC05A2_NUM_SUPPLIES, gc05a2->supplies);
-	usleep_range(10, 20);
+	usleep_range(GC05A2_MIN_SLEEP_US, GC05A2_MAX_SLEEP_US);
 
 	return 0;
 }
@@ -1244,8 +1227,6 @@ static int gc05a2_set_ctrl(struct v4l2_ctrl *ctrl)
 		break;
 
 	case V4L2_CID_VBLANK:
-		dev_info(gc05a2->dev, "V4L2_CID_VBLANK:height:%d, V_BLNK:%d\n",
-			 gc05a2->cur_mode->height, ctrl->val);
 		ret = gc05a2_write_reg(gc05a2, GC05A2_FRAME_LENGTH_REG,
 				       GC05A2_REG_VALUE_16BIT,
 				       gc05a2->cur_mode->height + ctrl->val);
@@ -1314,8 +1295,8 @@ static int gc05a2_start_streaming(struct gc05a2 *gc05a2)
 	}
 
 	mode = gc05a2->cur_mode;
-	dev_info(gc05a2->dev, "----write regtbl: mode(id:%d, WxH:%dx%d)",
-		 mode->mode_id, mode->width, mode->height);
+	dev_dbg(gc05a2->dev, "mode(id:%d, WxH:%dx%d)",
+		mode->mode_id, mode->width, mode->height);
 	reg_list = &mode->reg_list;
 
 	ret = gc05a2_write_reg_list(gc05a2, reg_list);
