@@ -19,7 +19,11 @@ static void init_codecs(struct venus_core *core)
 	struct hfi_plat_caps *caps = core->caps, *cap;
 	unsigned long bit;
 
+<<<<<<< HEAD   (e8e68c FROMGIT: ASoC: rt5650: add mutex to avoid the jack detection)
 	if ((hweight_long(core->dec_codecs) + hweight_long(core->enc_codecs)) > MAX_CODEC_NUM)
+=======
+	if (hweight_long(core->dec_codecs) + hweight_long(core->enc_codecs) > MAX_CODEC_NUM)
+>>>>>>> BRANCH (a78d27 Linux 5.15.140)
 		return;
 
 	for_each_set_bit(bit, &core->dec_codecs, MAX_CODEC_NUM) {
@@ -89,7 +93,11 @@ static void fill_profile_level(struct hfi_plat_caps *cap, const void *data,
 {
 	const struct hfi_profile_level *pl = data;
 
+<<<<<<< HEAD   (e8e68c FROMGIT: ASoC: rt5650: add mutex to avoid the jack detection)
 	if (cap->num_pl + num > HFI_MAX_PROFILE_COUNT)
+=======
+	if (cap->num_pl + num >= HFI_MAX_PROFILE_COUNT)
+>>>>>>> BRANCH (a78d27 Linux 5.15.140)
 		return;
 
 	memcpy(&cap->pl[cap->num_pl], pl, num * sizeof(*pl));
@@ -117,7 +125,11 @@ fill_caps(struct hfi_plat_caps *cap, const void *data, unsigned int num)
 {
 	const struct hfi_capability *caps = data;
 
+<<<<<<< HEAD   (e8e68c FROMGIT: ASoC: rt5650: add mutex to avoid the jack detection)
 	if (cap->num_caps + num > MAX_CAP_ENTRIES)
+=======
+	if (cap->num_caps + num >= MAX_CAP_ENTRIES)
+>>>>>>> BRANCH (a78d27 Linux 5.15.140)
 		return;
 
 	memcpy(&cap->caps[cap->num_caps], caps, num * sizeof(*caps));
@@ -146,7 +158,11 @@ static void fill_raw_fmts(struct hfi_plat_caps *cap, const void *fmts,
 {
 	const struct raw_formats *formats = fmts;
 
+<<<<<<< HEAD   (e8e68c FROMGIT: ASoC: rt5650: add mutex to avoid the jack detection)
 	if (cap->num_fmts + num_fmts > MAX_FMT_ENTRIES)
+=======
+	if (cap->num_fmts + num_fmts >= MAX_FMT_ENTRIES)
+>>>>>>> BRANCH (a78d27 Linux 5.15.140)
 		return;
 
 	memcpy(&cap->fmts[cap->num_fmts], formats, num_fmts * sizeof(*formats));

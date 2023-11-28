@@ -206,7 +206,12 @@ static int venus_write_queue(struct venus_hfi_device *hdev,
 	new_wr_idx = wr_idx + dwords;
 	wr_ptr = (u32 *)(queue->qmem.kva + (wr_idx << 2));
 
+<<<<<<< HEAD   (e8e68c FROMGIT: ASoC: rt5650: add mutex to avoid the jack detection)
 	if (wr_ptr < (u32 *)queue->qmem.kva || wr_ptr > (u32 *)(queue->qmem.kva + queue->qmem.size))
+=======
+	if (wr_ptr < (u32 *)queue->qmem.kva ||
+	    wr_ptr > (u32 *)(queue->qmem.kva + queue->qmem.size - sizeof(*wr_ptr)))
+>>>>>>> BRANCH (a78d27 Linux 5.15.140)
 		return -EINVAL;
 
 	if (new_wr_idx < qsize) {
@@ -277,7 +282,12 @@ static int venus_read_queue(struct venus_hfi_device *hdev,
 
 	rd_ptr = (u32 *)(queue->qmem.kva + (rd_idx << 2));
 
+<<<<<<< HEAD   (e8e68c FROMGIT: ASoC: rt5650: add mutex to avoid the jack detection)
 	if (rd_ptr < (u32 *)queue->qmem.kva || rd_ptr > (u32 *)(queue->qmem.kva + queue->qmem.size))
+=======
+	if (rd_ptr < (u32 *)queue->qmem.kva ||
+	    rd_ptr > (u32 *)(queue->qmem.kva + queue->qmem.size - sizeof(*rd_ptr)))
+>>>>>>> BRANCH (a78d27 Linux 5.15.140)
 		return -EINVAL;
 
 	dwords = *rd_ptr >> 2;
