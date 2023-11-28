@@ -764,7 +764,8 @@ void mt7921_mac_reset_work(struct work_struct *work)
 	if (i == 10)
 		dev_err(dev->mt76.dev, "chip reset failed\n");
 
-	if (test_and_clear_bit(MT76_HW_SCANNING, &dev->mphy.state)) {
+	if (test_and_clear_bit(MT76_HW_SCANNING, &dev->mphy.state) ||
+	    test_and_clear_bit(MT76_HW_SCAN_COLOC, &dev->mphy.state)) {
 		struct cfg80211_scan_info info = {
 			.aborted = true,
 		};

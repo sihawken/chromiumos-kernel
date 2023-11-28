@@ -1258,6 +1258,24 @@ void mt7921_scan_work(struct work_struct *work)
 		rxd = (struct mt76_connac2_mcu_rxd *)skb->data;
 		if (rxd->eid == MCU_EVENT_SCHED_SCAN_DONE) {
 			ieee80211_sched_scan_results(phy->mt76->hw);
+		} else if (test_and_clear_bit(MT76_HW_SCAN_COLOC,
+					      &phy->mt76->state)) {
+			struct cfg80211_scan_info info = {
+				.aborted = false,
+			};
+			int err;
+			mt7921_mutex_acquire(phy->dev);
+			err = mt76_connac_mcu_hw_scan_coloc(phy->mt76);
+			mt7921_mutex_release(phy->dev);
+			switch (err) {
+			case MT_SCAN_COLOC_DONE:
+				ieee80211_scan_completed(phy->mt76->hw, &info);
+				break;
+			case MT_SCAN_COLOC_ERR:
+				dev_err(phy->dev->mt76.dev, "scan coloc fail\n");
+				dev_kfree_skb(skb);
+				return;
+			}
 		} else if (test_and_clear_bit(MT76_HW_SCANNING,
 					      &phy->mt76->state)) {
 			struct cfg80211_scan_info info = {
