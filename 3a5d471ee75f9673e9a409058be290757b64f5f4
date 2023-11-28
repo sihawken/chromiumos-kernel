@@ -22,6 +22,30 @@
       },
       "revId": "3a5d471ee75f9673e9a409058be290757b64f5f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af10cdb_a3232ff8",
+        "filename": "drivers/nvmem/mtk-efuse.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-11-28T10:28:07Z",
+      "side": 1,
+      "message": "I just noticed that this should be \"mtk-efuse\" instead of \"mtk_efuse\" (no underscores please)...\n\n..besides, which dependency loop? socinfo\u003c-\u003eefuse?\n\nI don\u0027t think that it\u0027s worth it, in this case... because you anyway need to call platform_device_register_data() in mtk-efuse for socinfo, so the latter will always be dependant on a mtk-efuse change... but I don\u0027t see the issue with that anyway.",
+      "parentUuid": "fb0be3e4_90fbe57d",
+      "range": {
+        "startLine": 56,
+        "startChar": 17,
+        "endLine": 56,
+        "endChar": 26
+      },
+      "revId": "3a5d471ee75f9673e9a409058be290757b64f5f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
