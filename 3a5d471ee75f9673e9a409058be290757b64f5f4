@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb0be3e4_90fbe57d",
+        "filename": "drivers/nvmem/mtk-efuse.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2023-11-28T08:59:14Z",
+      "side": 1,
+      "message": "What do you think if we have another patch to modify the efuse device name before the other changes in this series, which breaks the dependency loop? That also provides better tracibility.",
+      "range": {
+        "startLine": 56,
+        "startChar": 17,
+        "endLine": 56,
+        "endChar": 26
+      },
+      "revId": "3a5d471ee75f9673e9a409058be290757b64f5f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
