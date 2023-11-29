@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "729b0572_62a322b1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-evb.dts",
+        "patchSetId": 16
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-29T07:40:56Z",
+      "side": 1,
+      "message": "Style fix: space between node name and left curly bracket.",
+      "revId": "e8d3747d7d9c1a0a3ecd5c4a0242ba7cdec75af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

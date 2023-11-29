@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4608127a_fd455a9a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-29T07:40:56Z",
+      "side": 1,
+      "message": "I see. Can you drop the compatible string? It is not needed. Same for the one in the EVB DT.",
+      "parentUuid": "736018c6_902e445c",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb7af61b_2ee35411",
         "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dts",
         "patchSetId": 12
@@ -324,6 +342,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e42e9a5f_b859407a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4160,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-29T07:40:56Z",
+      "side": 1,
+      "message": "I meant: shouldn\u0027t this block also have `power-domains \u003d \u003c\u0026apuspm 0\u003e`?",
+      "parentUuid": "d60bc2a6_ecbf3454",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8604c35d_0773bf4a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
         "patchSetId": 12
@@ -505,6 +541,24 @@
       "side": 1,
       "message": "hw_logger needed it",
       "parentUuid": "a607c4c7_51325ea1",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6e1ea0_7a73a5d7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4172,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-29T07:40:56Z",
+      "side": 1,
+      "message": "I meant: shouldn\u0027t this block also have `power-domains \u003d \u003c\u0026apuspm 0\u003e`?",
+      "parentUuid": "829573e9_42f7722b",
       "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -792,6 +846,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c11b322f_8efc6710",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4258,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-29T07:40:56Z",
+      "side": 1,
+      "message": "Could there be a better way to handle this? Such as defining a header to store these in the firmware image?\n\nUpstream pretty much rejects anything in the DT that isn\u0027t hardware, which would include these  that look like configuration.",
+      "parentUuid": "2bdf5478_9a4186dc",
+      "range": {
+        "startLine": 4252,
+        "startChar": 0,
+        "endLine": 4258,
+        "endChar": 0
+      },
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "288e3791_1de55ac6",
         "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
         "patchSetId": 12
@@ -862,6 +940,30 @@
       "side": 1,
       "message": "APU middleware uses this to do dma_buf_attach\n(ref: 4529168, mdw_mem_rsc.c mdw_mem_rsc_register \u0026 mdw_mem_rsc_get_dev, mdw_mem.c, mdw_mem_dma.c)",
       "parentUuid": "6c2b8f78_061ac0f8",
+      "range": {
+        "startLine": 4589,
+        "startChar": 10,
+        "endLine": 4603,
+        "endChar": 4
+      },
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d38f3fe2_8d503e76",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4603,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-29T07:40:56Z",
+      "side": 1,
+      "message": "So they aren\u0027t actual devices. This won\u0027t be upstreamable. Could you ask core team why the design needs to extra devices?",
+      "parentUuid": "b23f3f53_890ef415",
       "range": {
         "startLine": 4589,
         "startChar": 10,
