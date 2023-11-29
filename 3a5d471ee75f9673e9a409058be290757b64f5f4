@@ -46,6 +46,30 @@
       },
       "revId": "3a5d471ee75f9673e9a409058be290757b64f5f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b527b5d_8e71ecdc",
+        "filename": "drivers/nvmem/mtk-efuse.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2023-11-29T11:07:54Z",
+      "side": 1,
+      "message": "Ah...I didn\u0027t notice that either\n\nYou\u0027re right. Both drivers are under MTK. I think that is fine.",
+      "parentUuid": "2af10cdb_a3232ff8",
+      "range": {
+        "startLine": 56,
+        "startChar": 17,
+        "endLine": 56,
+        "endChar": 26
+      },
+      "revId": "3a5d471ee75f9673e9a409058be290757b64f5f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
