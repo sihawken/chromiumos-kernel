@@ -22,6 +22,7 @@
 #include <linux/mount.h>
 #include <linux/namei.h>
 #include <linux/path.h>
+#include <linux/printk.h>
 #include <linux/rcupdate.h>
 #include <linux/spinlock.h>
 #include <linux/stat.h>
@@ -409,16 +410,16 @@ scope_to_request(const access_mask_t access_request,
 
 /*
  * Returns true if there is at least one access right different than
- * LANDLOCK_ACCESS_FS_REFER.
+ * the specified access right.
  */
 static inline bool
 is_eacces(const layer_mask_t (*const layer_masks)[LANDLOCK_NUM_ACCESS_FS],
-	  const access_mask_t access_request)
+	  const access_mask_t access_request, __u64 access_right)
 {
 	unsigned long access_bit;
 	/* LANDLOCK_ACCESS_FS_REFER alone must return -EXDEV. */
 	const unsigned long access_check = access_request &
-					   ~LANDLOCK_ACCESS_FS_REFER;
+					   ~access_right;
 
 	if (!layer_masks)
 		return false;
@@ -800,6 +801,7 @@ static bool collect_domain_accesses(
 static int current_check_refer_path(struct dentry *const old_dentry,
 				    const struct path *const new_dir,
 				    struct dentry *const new_dentry,
+				    __u64 access_right,
 				    const bool removable, const bool exchange)
 {
 	const struct landlock_ruleset *const dom =
@@ -832,7 +834,7 @@ static int current_check_refer_path(struct dentry *const old_dentry,
 	}
 
 	/* The mount points are the same for old and new paths, cf. EXDEV. */
-	if (old_dentry->d_parent == new_dir->dentry) {
+	if (old_dentry->d_parent == new_dentry->d_parent) {
 		/*
 		 * The LANDLOCK_ACCESS_FS_REFER access right is not required
 		 * for same-directory referer (i.e. no reparenting).
@@ -847,8 +849,8 @@ static int current_check_refer_path(struct dentry *const old_dentry,
 		return -EACCES;
 	}
 
-	access_request_parent1 |= LANDLOCK_ACCESS_FS_REFER;
-	access_request_parent2 |= LANDLOCK_ACCESS_FS_REFER;
+	access_request_parent1 |= access_right;
+	access_request_parent2 |= access_right;
 
 	/* Saves the common mount point. */
 	mnt_dir.mnt = new_dir->mnt;
@@ -876,13 +878,20 @@ static int current_check_refer_path(struct dentry *const old_dentry,
 		    exchange ? new_dentry : NULL))
 		return 0;
 
+
 	/*
 	 * This prioritizes EACCES over EXDEV for all actions, including
 	 * renames with RENAME_EXCHANGE.
 	 */
-	if (likely(is_eacces(&layer_masks_parent1, access_request_parent1) ||
-		   is_eacces(&layer_masks_parent2, access_request_parent2)))
+	if (likely(
+		is_eacces(&layer_masks_parent1,
+			  access_request_parent1,
+			  access_right) ||
+		is_eacces(&layer_masks_parent2,
+			  access_request_parent2,
+			  access_right)))
 		return -EACCES;
+
 
 	/*
 	 * Gracefully forbids reparenting if the destination directory
@@ -1034,12 +1043,43 @@ static void hook_sb_delete(struct super_block *const sb)
  * a dedicated user space option would be required (e.g. as a ruleset flag).
  */
 static int hook_sb_mount(const char *const dev_name,
-			 const struct path *const path, const char *const type,
+			 const struct path *const mount_point,
+			 const char *const type,
 			 const unsigned long flags, void *const data)
 {
-	if (!landlock_get_current_domain())
+	int ret = 0;
+	struct path src;
+
+	printk("landlock: "
+	       "hook_sb_mount(dev_name=%s, mount_point=%s, type=%s, flags=%x), "
+	       "pid=%d\n", dev_name, mount_point->dentry->d_name.name, type,
+	       flags, task_pid_nr(current));
+
+	if (!landlock_get_current_domain()) {
+		printk("No domain, allow mount.\n");
 		return 0;
-	return -EPERM;
+	}
+
+	// If a domain is present, only allow bind-mounts to proceed.
+	if (!(MNT_SHARED & flags)) {
+		printk("Not bind-mount, deny.\n");
+		return -EPERM;
+	}
+
+	ret = kern_path(dev_name, 0, &src);
+	if (ret) {
+            printk("Failed to lookup source path err %d\n", ret);
+	    return -EPERM;
+	}
+	printk("landlock: "
+	       "hook_sb_mount arg dev_name=%s\n", src.dentry->d_name.name);
+
+	return current_check_refer_path(src.dentry,
+					mount_point,
+					mount_point->dentry,
+					LANDLOCK_ACCESS_FS_MOUNT,
+					false, false);
+
 }
 
 static int hook_move_mount(const struct path *const from_path,
@@ -1056,9 +1096,9 @@ static int hook_move_mount(const struct path *const from_path,
  */
 static int hook_sb_umount(struct vfsmount *const mnt, const int flags)
 {
-	if (!landlock_get_current_domain())
-		return 0;
-	return -EPERM;
+	printk("landlock: hook_sb_umount(flags=%s), pid=%d\n",
+	       flags, task_pid_nr(current));
+	return 0;
 }
 
 static int hook_sb_remount(struct super_block *const sb, void *const mnt_opts)
@@ -1090,8 +1130,14 @@ static int hook_path_link(struct dentry *const old_dentry,
 			  const struct path *const new_dir,
 			  struct dentry *const new_dentry)
 {
-	return current_check_refer_path(old_dentry, new_dir, new_dentry, false,
-					false);
+	printk("landlock: "
+	       "hook_path_link(old_dentry=%s, new_dir=%s, new_dentry=%s)\n",
+	        old_dentry->d_name.name, new_dir->dentry->d_name.name,
+		new_dentry->d_name.name);
+
+	return current_check_refer_path(old_dentry, new_dir, new_dentry,
+					LANDLOCK_ACCESS_FS_REFER,
+					false, false);
 }
 
 static int hook_path_rename(const struct path *const old_dir,
@@ -1100,8 +1146,14 @@ static int hook_path_rename(const struct path *const old_dir,
 			    struct dentry *const new_dentry,
 			    const unsigned int flags)
 {
+	printk("landlock: "
+	       "hook_path_rename(old_dir=%s, old_dentry=%s, new_dir=%s, "
+	       "new_dentry=%s)\n", old_dir->dentry->d_name.name,
+	       old_dentry->d_name.name, new_dir->dentry->d_name.name,
+	       new_dentry->d_name.name);
 	/* old_dir refers to old_dentry->d_parent and new_dir->mnt */
-	return current_check_refer_path(old_dentry, new_dir, new_dentry, true,
+	return current_check_refer_path(old_dentry, new_dir, new_dentry,
+					LANDLOCK_ACCESS_FS_REFER, true,
 					!!(flags & RENAME_EXCHANGE));
 }
 
