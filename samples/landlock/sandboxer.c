@@ -53,6 +53,9 @@ static inline int landlock_restrict_self(const int ruleset_fd,
 
 #define ENV_FS_RO_NAME "LL_FS_RO"
 #define ENV_FS_RW_NAME "LL_FS_RW"
+#define ENV_FS_EX_NAME "LL_FS_EX"
+#define ENV_FS_RF_NAME "LL_FS_RF"
+#define ENV_FS_MT_NAME "LL_FS_MT"
 #define ENV_TCP_BIND_NAME "LL_TCP_BIND"
 #define ENV_TCP_CONNECT_NAME "LL_TCP_CONNECT"
 #define ENV_DELIMITER ":"
@@ -183,7 +186,6 @@ out_free_name:
 /* clang-format off */
 
 #define ACCESS_FS_ROUGHLY_READ ( \
-	LANDLOCK_ACCESS_FS_EXECUTE | \
 	LANDLOCK_ACCESS_FS_READ_FILE | \
 	LANDLOCK_ACCESS_FS_READ_DIR)
 
@@ -196,10 +198,14 @@ out_free_name:
 	LANDLOCK_ACCESS_FS_MAKE_REG | \
 	LANDLOCK_ACCESS_FS_MAKE_SOCK | \
 	LANDLOCK_ACCESS_FS_MAKE_FIFO | \
-	LANDLOCK_ACCESS_FS_MAKE_BLOCK | \
-	LANDLOCK_ACCESS_FS_MAKE_SYM | \
-	LANDLOCK_ACCESS_FS_REFER | \
-	LANDLOCK_ACCESS_FS_TRUNCATE)
+	LANDLOCK_ACCESS_FS_TRUNCATE | \
+	LANDLOCK_ACCESS_FS_MAKE_BLOCK)
+
+#define ACCESS_FS_EXECUTE LANDLOCK_ACCESS_FS_EXECUTE
+
+#define ACCESS_FS_REFER LANDLOCK_ACCESS_FS_REFER
+
+#define ACCESS_FS_MOUNT LANDLOCK_ACCESS_FS_MOUNT
 
 /* clang-format on */
 
@@ -215,17 +221,27 @@ int main(const int argc, char *const argv[], char *const *const envp)
 	      access_fs_rw = ACCESS_FS_ROUGHLY_READ | ACCESS_FS_ROUGHLY_WRITE;
 
 	struct landlock_ruleset_attr ruleset_attr = {
-		.handled_access_fs = access_fs_rw,
+		.handled_access_fs = ACCESS_FS_ROUGHLY_READ |
+				     ACCESS_FS_ROUGHLY_WRITE |
+				     ACCESS_FS_EXECUTE |
+				     ACCESS_FS_REFER |
+				     ACCESS_FS_MOUNT,
 		.handled_access_net = LANDLOCK_ACCESS_NET_BIND_TCP |
 				      LANDLOCK_ACCESS_NET_CONNECT_TCP,
 	};
 
 	if (argc < 2) {
 		fprintf(stderr,
-			"usage: %s=\"...\" %s=\"...\" %s=\"...\" %s=\"...\"%s "
-			"<cmd> [args]...\n\n",
-			ENV_FS_RO_NAME, ENV_FS_RW_NAME, ENV_TCP_BIND_NAME,
-			ENV_TCP_CONNECT_NAME, argv[0]);
+			"usage: %s=\"...\" %s=\"...\" %s=\"...\" %s=\"...\" %s=\"...\" "
+			"%s=\"...\" %s=\"...\" %s <cmd> [args]...\n\n",
+			ENV_FS_RO_NAME,
+			ENV_FS_RW_NAME,
+			ENV_FS_EX_NAME,
+			ENV_FS_RF_NAME,
+			ENV_FS_MT_NAME,
+			ENV_TCP_BIND_NAME,
+			ENV_TCP_CONNECT_NAME,
+			argv[0]);
 		fprintf(stderr,
 			"Launch a command in a restricted environment.\n\n");
 		fprintf(stderr,
@@ -237,6 +253,15 @@ int main(const int argc, char *const argv[], char *const *const envp)
 		fprintf(stderr,
 			"* %s: list of paths allowed to be used in a read-write way.\n\n",
 			ENV_FS_RW_NAME);
+		fprintf(stderr,
+			"* %s: list of files allowed to execute.\n",
+			ENV_FS_EX_NAME);
+		fprintf(stderr,
+			"* %s: list of paths allowed for symlinks.\n",
+			ENV_FS_RF_NAME);
+		fprintf(stderr,
+			"* %s: list of paths allowed to be a mount point.\n",
+			ENV_FS_MT_NAME);
 		fprintf(stderr,
 			"Environment variables containing ports are optional "
 			"and could be skipped.\n");
@@ -250,11 +275,20 @@ int main(const int argc, char *const argv[], char *const *const envp)
 			"\nexample:\n"
 			"%s=\"/bin:/lib:/usr:/proc:/etc:/dev/urandom\" "
 			"%s=\"/dev/null:/dev/full:/dev/zero:/dev/pts:/tmp\" "
+			"%s=\"/bin/script.sh\" "
+			"%s=\"/dev/\" "
+			"%s=\"/dev/\" "
 			"%s=\"9418\" "
 			"%s=\"80:443\" "
 			"%s bash -i\n\n",
-			ENV_FS_RO_NAME, ENV_FS_RW_NAME, ENV_TCP_BIND_NAME,
-			ENV_TCP_CONNECT_NAME, argv[0]);
+			ENV_FS_RO_NAME,
+			ENV_FS_RW_NAME,
+			ENV_FS_EX_NAME,
+			ENV_FS_RF_NAME,
+			ENV_FS_MT_NAME,
+			ENV_TCP_BIND_NAME,
+			ENV_TCP_CONNECT_NAME,
+			argv[0]);
 		fprintf(stderr,
 			"This sandboxer can use Landlock features "
 			"up to ABI version %d.\n",
@@ -359,6 +393,19 @@ int main(const int argc, char *const argv[], char *const *const envp)
 		goto err_close_ruleset;
 	}
 	if (populate_ruleset_fs(ENV_FS_RW_NAME, ruleset_fd, access_fs_rw)) {
+		goto err_close_ruleset;
+	}
+	if (populate_ruleset_fs(ENV_FS_EX_NAME, ruleset_fd,
+			     ACCESS_FS_ROUGHLY_READ |
+			     ACCESS_FS_EXECUTE)) {
+		goto err_close_ruleset;
+	}
+	if (populate_ruleset_fs(ENV_FS_RF_NAME, ruleset_fd,
+			     ACCESS_FS_REFER)) {
+		goto err_close_ruleset;
+	}
+	if (populate_ruleset_fs(ENV_FS_MT_NAME, ruleset_fd,
+			     ACCESS_FS_MOUNT)) {
 		goto err_close_ruleset;
 	}
 
