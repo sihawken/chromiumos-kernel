@@ -16,6 +16,23 @@
       "message": "This release (at least up to -rc3) includes a number of (really unnecessary) cleanup patches in gpio code, and the patch set was updated further after -rc3. I don\u0027t know and didn\u0027t check if that added even more unnecessary patches or removed some. Need to wait for and evaluate test results before CR+2.",
       "revId": "feec2986d64c7d0732471dd53cd4514cdb7f9411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c2a3b0_7afdd262",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-11-29T18:31:06Z",
+      "side": 1,
+      "message": "Failure due to toolchain update. Keep trying.",
+      "revId": "feec2986d64c7d0732471dd53cd4514cdb7f9411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
