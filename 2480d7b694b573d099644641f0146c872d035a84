@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c5bd28_f46834ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-11-30T05:18:58Z",
+      "side": 1,
+      "message": "Please wait a bit, 6.6 is not ready to submit patches yet.",
+      "revId": "2480d7b694b573d099644641f0146c872d035a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
