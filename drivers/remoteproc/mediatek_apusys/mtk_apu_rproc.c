@@ -288,7 +288,6 @@ static int mtk_apu_probe(struct platform_device *pdev)
 	struct mtk_apu_hw_ops *hw_ops;
 	char *fw_name = "mrv.elf";
 	int ret = 0;
-	uint32_t up_code_buf_sz;
 
 	dev_info(dev, "%s +\n", __func__);
 	data = (struct mtk_apu_platdata *)of_device_get_match_data(dev);
@@ -347,19 +346,9 @@ static int mtk_apu_probe(struct platform_device *pdev)
 				goto out_free_rproc;
 			}
 
-			ret = of_property_read_u32(np, "up-code-buf-sz", &up_code_buf_sz);
-			if (ret) {
-				/* fall back */
-				ret = of_property_read_u32(np, "up_code_buf_sz", &up_code_buf_sz);
-				if (ret) {
-					dev_info(dev, "parsing up_code_buf_sz error: %d\n", ret);
-					ret = -EINVAL;
-					goto out_free_rproc;
-				}
-			}
-
 			apu->apusys_sec_info = (struct apusys_secure_info_t *)
-					       (apu->apu_sec_mem_base + up_code_buf_sz);
+					       (apu->apu_sec_mem_base +
+					        apu->platdata->config.up_code_buf_sz);
 
 			pr_debug("up_fw_ofs = 0x%x, up_fw_sz = 0x%x\n",
 				apu->apusys_sec_info->up_fw_ofs,

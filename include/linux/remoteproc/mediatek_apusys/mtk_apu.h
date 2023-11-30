@@ -40,8 +40,18 @@ struct mtk_apu_hw_ops {
 
 #define F_MAP_IOVA		BIT(30)
 
+struct mtk_apu_plat_config {
+	uint64_t up_code_buf_sz;
+	uint64_t up_coredump_buf_sz;
+	uint64_t regdump_buf_sz;
+	uint64_t mdla_coredump_buf_sz;
+	uint64_t mvpu_coredump_buf_sz;
+	uint64_t mvpu_sec_coredump_buf_sz;
+};
+
 struct mtk_apu_platdata {
 	uint32_t flags;
+	struct mtk_apu_plat_config config;
 	struct mtk_apu_hw_ops ops;
 };
 

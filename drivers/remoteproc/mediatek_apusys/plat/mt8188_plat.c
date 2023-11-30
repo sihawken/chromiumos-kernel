@@ -213,6 +213,14 @@ static int mt8188_apu_memmap_init(struct mtk_apu *apu)
 const struct mtk_apu_platdata mt8188_platdata = {
 	.flags	= F_PRELOAD_FIRMWARE | F_AUTO_BOOT | F_KERNALLOAD_IMAGE |
 			  F_MAP_IOVA | F_SECURE_BOOT,
+	.config = {
+		.up_code_buf_sz = 0x100000,
+		.up_coredump_buf_sz = 0x180000,
+		.regdump_buf_sz	= 0x10000,
+		.mdla_coredump_buf_sz = 0x0,
+		.mvpu_coredump_buf_sz = 0x0,
+		.mvpu_sec_coredump_buf_sz = 0x0,
+	},
 	.ops	= {
 		.start	= mt8188_rproc_start,
 		.stop	= mt8188_rproc_stop,
