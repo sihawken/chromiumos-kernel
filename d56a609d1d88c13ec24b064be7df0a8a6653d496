@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6d118f7_2226475e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_geralt_camera_v4l2.dtsi",
+        "patchSetId": 75
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2023-11-30T01:01:45Z",
+      "side": 1,
+      "message": "Node names should be generic and the reg property should be used to index the instance of the device. So for this case it should look like\n\n    seninf_csi_port_1: csi-receiver@1 {\n        reg \u003d \u003c1\u003e;\n        // no csi-port property - reg should be used instead\n        // [...]\n    }",
+      "range": {
+        "startLine": 11,
+        "startChar": 21,
+        "endLine": 11,
+        "endChar": 38
+      },
+      "revId": "d56a609d1d88c13ec24b064be7df0a8a6653d496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17176e0d_7069fbbd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_geralt_camera_v4l2.dtsi",
+        "patchSetId": 75
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2023-11-30T01:01:45Z",
+      "side": 1,
+      "message": "How is it possible for two different endpoints to be connected with different frequencies to the same CSI port?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 6
+      },
+      "revId": "d56a609d1d88c13ec24b064be7df0a8a6653d496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63b079b5_e5cd3be8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_geralt_camera_v4l2.dtsi",
+        "patchSetId": 75
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2023-11-30T01:01:45Z",
+      "side": 1,
+      "message": "Why do we want to have the regulator always on? Is it just a temporary hack?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 21
+      },
+      "revId": "d56a609d1d88c13ec24b064be7df0a8a6653d496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43c2df5f_ba4fc1e6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_geralt_camera_v4l2.dtsi",
+        "patchSetId": 75
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2023-11-30T01:01:45Z",
+      "side": 1,
+      "message": "This should match the value of the reg property.",
+      "range": {
+        "startLine": 94,
+        "startChar": 34,
+        "endLine": 94,
+        "endChar": 35
+      },
+      "revId": "d56a609d1d88c13ec24b064be7df0a8a6653d496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f187b513_ea6ed824",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_geralt_camera_v4l2.dtsi",
+        "patchSetId": 75
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2023-11-30T01:01:45Z",
+      "side": 1,
+      "message": "A similar comment here - the \"@20\" is already the ID of the node, so its name should be just \"sensor\", or actually \"camera-sensor\" to make it more clear.\n\nIf one wants to make it clear which sensor it is, it\u0027s possible to add a label, but I\u0027d encourage you to use a more meaningful name, e.g. \"wfc\" and \"ufc\" rather than ambiguous 0 and 1. For example:\n\n    camera_ufc_sensor: camera-sensor@20 {\n        // ...\n    }\n    \n    camera_ufc_lens: vcm@0c {\n        // ...\n    }\n    \netc.",
+      "range": {
+        "startLine": 102,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 8
+      },
+      "revId": "d56a609d1d88c13ec24b064be7df0a8a6653d496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
