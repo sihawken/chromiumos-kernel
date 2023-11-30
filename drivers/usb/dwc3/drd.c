@@ -551,6 +551,7 @@ static int dwc3_setup_role_switch(struct dwc3 *dwc)
 		dwc->role_switch_default_mode = USB_DR_MODE_PERIPHERAL;
 		mode = DWC3_GCTL_PRTCAP_DEVICE;
 	}
+	dwc3_set_mode(dwc, mode);
 
 	dwc3_role_switch.fwnode = dev_fwnode(dwc->dev);
 	dwc3_role_switch.set = dwc3_usb_role_switch_set;
@@ -560,6 +561,7 @@ static int dwc3_setup_role_switch(struct dwc3 *dwc)
 	if (IS_ERR(dwc->role_sw))
 		return PTR_ERR(dwc->role_sw);
 
+<<<<<<< HEAD   (fab29a CHROMIUM: arm64: dts: mt8186: Enable wakeup founction for to)
 	if (dwc->dev->of_node) {
 		/* populate connector entry */
 		int ret = devm_of_platform_populate(dwc->dev);
@@ -573,6 +575,8 @@ static int dwc3_setup_role_switch(struct dwc3 *dwc)
 	}
 
 	dwc3_set_mode(dwc, mode);
+=======
+>>>>>>> BRANCH (66b7d5 Linux 5.15.141-rc1)
 	return 0;
 }
 #else

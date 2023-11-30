@@ -1710,6 +1710,7 @@ static const struct panel_desc auo_b101uan08_3_desc = {
 	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE |
 		      MIPI_DSI_MODE_LPM,
 	.init_cmds = auo_b101uan08_3_init_cmd,
+	.lp11_before_reset = true,
 };
 
 static const struct drm_display_mode boe_tv105wum_nw0_default_mode = {
@@ -1738,6 +1739,7 @@ static const struct panel_desc boe_tv105wum_nw0_desc = {
 		      MIPI_DSI_MODE_LPM,
 	.init_cmds = boe_init_cmd,
 	.lp11_before_reset = true,
+<<<<<<< HEAD   (fab29a CHROMIUM: arm64: dts: mt8186: Enable wakeup founction for to)
 };
 
 static const struct drm_display_mode starry_qfh032011_53g_default_mode = {
@@ -1792,6 +1794,8 @@ static const struct panel_desc starry_himax83102_j02_desc = {
 		      MIPI_DSI_MODE_LPM,
 	.init_cmds = starry_himax83102_j02_init_cmd,
 	.lp11_before_reset = true,
+=======
+>>>>>>> BRANCH (66b7d5 Linux 5.15.141-rc1)
 };
 
 static int boe_panel_get_modes(struct drm_panel *panel,
