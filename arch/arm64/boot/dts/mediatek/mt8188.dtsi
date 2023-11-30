@@ -2497,13 +2497,6 @@
 
 			mboxes = <&apu_mailbox 0>;
 
-			up-code-buf-sz = <0x100000>;
-			up-coredump-buf-sz = <0x180000>;
-			regdump-buf-sz = <0x10000>;
-			mdla-coredump-buf-sz = <0x0>;
-			mvpu-coredump-buf-sz = <0x0>;
-			mvpu-sec-coredump-buf-sz = <0x0>;
-
 			status = "disabled";
 
 			apu_ctrl {
