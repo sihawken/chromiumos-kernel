@@ -1041,7 +1041,12 @@ static int hook_sb_mount(const char *const dev_name,
 	printk("landlock: "
 	       "hook_sb_mount(dev_name=%s, type=%s, flags=%x), "
 	       "pid=%d", dev_name, type, flags, task_pid_nr(current));
-	return 0;
+
+	// Only allow bind-mounts to proceed.
+	if (!MNT_SHARED && flags)
+		return -EPERM;
+
+	return current_check_access_path(path, LANDLOCK_ACCESS_FS_MOUNT);
 }
 
 static int hook_move_mount(const struct path *const from_path,
