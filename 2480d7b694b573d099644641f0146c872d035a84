@@ -16,6 +16,24 @@
       "message": "Please wait a bit, 6.6 is not ready to submit patches yet.",
       "revId": "2480d7b694b573d099644641f0146c872d035a84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c25f7cd_24c02588",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-11-30T06:10:49Z",
+      "side": 1,
+      "message": "Oh, sorry, didn\u0027t know that.",
+      "parentUuid": "d5c5bd28_f46834ad",
+      "revId": "2480d7b694b573d099644641f0146c872d035a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
