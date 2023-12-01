@@ -1144,6 +1144,30 @@
       },
       "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c661a773_96714126",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam_vb2-dma-contig.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-12-01T03:29:42Z",
+      "side": 1,
+      "message": "Unused memops have been removed. Currently we use `vb2_dma_contig_memops`.",
+      "parentUuid": "873628fa_9cc3c801",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 21
+      },
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
