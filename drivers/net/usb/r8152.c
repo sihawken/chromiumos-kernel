@@ -10034,7 +10034,7 @@ static int rtl8152_cfgselector_probe(struct usb_device *udev)
 	 * driver supports it.
 	 */
 	if (__rtl_get_hw_ver(udev) == RTL_VER_UNKNOWN)
-		return 0;
+		return -ENODEV;
 
 	/* The vendor mode is not always config #1, so to find it out. */
 	c = udev->config;
@@ -10052,13 +10052,11 @@ static int rtl8152_cfgselector_probe(struct usb_device *udev)
 	if (i == num_configs)
 		return -ENODEV;
 
-	if (usb_set_configuration(udev, c->desc.bConfigurationValue)) {
+	if (usb_set_configuration(udev, c->desc.bConfigurationValue))
 		dev_err(&udev->dev, "Failed to set configuration %d\n",
 			c->desc.bConfigurationValue);
-		return -ENODEV;
-	}
 
-	return 0;
+	return -ENODEV;
 }
 
 static struct usb_device_driver rtl8152_cfgselector_driver = {
