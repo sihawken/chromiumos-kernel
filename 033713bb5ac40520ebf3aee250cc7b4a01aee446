@@ -69,6 +69,24 @@
       "message": "@Drew, FYI: there is an alternative to this patch that fixes the same partnerbug and it is reverting the below patch:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3910551 \n\nBut it carries the same concerns Juston highlighted above and we weren\u0027t sure if the revert would introduce unforeseen regressions. That\u0027s why we this patch which is essentially a simpler version of the refactor Juston mentioned above.",
       "revId": "033713bb5ac40520ebf3aee250cc7b4a01aee446",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c415ced_b7460089",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3163966
+      },
+      "writtenOn": "2023-12-01T23:40:09Z",
+      "side": 1,
+      "message": "Yeah - we did discuss this briefly and i gave him the above patch as a test-patch not realizing he was looking for a proper patch for merging- my apologies here.\n\nSo before we talk about where the pxp-suspend-prepare should go in 5.15, some history --\u003e upstream code had gone thru both pxp and display refactoring on suspend-resume flows between 5.15 and today. One of the changes in pxp is that we now do full teardown (includes requests to the VDBOX engine) before going into suspend (previously we do that during resume but was moved to fix a bug when running chromebook-netflix with suspend-resume). Late during MTL, pxp also got promoted from \"a subset of gt subsystem\" to \"a global subsystem\".\n\nSo taking both these PXP changes into consideration, we really cant deny a bit of a divergence from upstream because in 5.15, pxp is still a subset of GT. And to fix this bug, we need to ensure pxp-suspend-prepare is called before we fully suspend gt and before we declare that gt is idle with no work left (wait_for_suspend(gt). \n\nGeorge, perhaps its better (for the context of 5.15 where PXP is still a subset of gt) to move the intel_pxp_suspend_prepare from its original location to below instead - however, logically there is no difference with the above patch as it stands- but below would accurately reflect where pxp resides (let\u0027s connect offline):\n\n309 void intel_gt_suspend_prepare(struct intel_gt *gt)\n310 {\n311         user_forcewake(gt, true);\n            /* new-location: */\n            intel_pxp_suspend_prepare(\u0026gt-\u003epxp);\n312         wait_for_suspend(gt);\n313\n314         /*intel_pxp_suspend_prepare(\u0026gt-\u003epxp);\n              old location..move to before wait_for_suspend */\n315 }",
+      "parentUuid": "d68d7e51_67cb4c33",
+      "revId": "033713bb5ac40520ebf3aee250cc7b4a01aee446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
