@@ -33,6 +33,23 @@
       "message": "guess we\u0027ll have to do the usual CQ+2 ... rinse ... repeat game to make sure the infra failures are captured in statistics.",
       "revId": "dcc509b490488aa25333bc72daa7d067bb03fb0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dac645a5_3a00f465",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-12-01T19:32:06Z",
+      "side": 1,
+      "message": ".... rinse ... repeat",
+      "revId": "dcc509b490488aa25333bc72daa7d067bb03fb0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
