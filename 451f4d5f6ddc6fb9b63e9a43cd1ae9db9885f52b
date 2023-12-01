@@ -22,6 +22,30 @@
       },
       "revId": "451f4d5f6ddc6fb9b63e9a43cd1ae9db9885f52b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbb3e9ed_fd32b930",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 6689,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-12-01T03:15:12Z",
+      "side": 1,
+      "message": "`MTKCAM_SUBDEV_CAMSV_END` is the same as `MTKCAM_SUBDEV_CAMSV_START + cam-\u003enum_camsv_devices`.\n`cam-\u003enum_camsv_devices` will be obtained from DTS configuration.",
+      "parentUuid": "aad6674b_336ab2bc",
+      "range": {
+        "startLine": 6689,
+        "startChar": 51,
+        "endLine": 6689,
+        "endChar": 74
+      },
+      "revId": "451f4d5f6ddc6fb9b63e9a43cd1ae9db9885f52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

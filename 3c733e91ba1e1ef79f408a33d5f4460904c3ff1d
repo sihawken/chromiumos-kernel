@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "290d823d_b72d28eb",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-ipi.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-12-01T03:15:12Z",
+      "side": 1,
+      "message": "These types come from the old codebase. I think changing them to u8 would make the code more consistent in camsys.",
+      "parentUuid": "0d3e6d0e_1a1f4b84",
+      "revId": "3c733e91ba1e1ef79f408a33d5f4460904c3ff1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9feedef4_194c94a2",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-ipi.h",
         "patchSetId": 43
