@@ -52,6 +52,23 @@
       "parentUuid": "d68d7e51_67cb4c33",
       "revId": "033713bb5ac40520ebf3aee250cc7b4a01aee446",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6333b088_2565b53a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352590
+      },
+      "writtenOn": "2023-12-01T23:09:06Z",
+      "side": 1,
+      "message": "@Drew, FYI: there is an alternative to this patch that fixes the same partnerbug and it is reverting the below patch:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3910551 \n\nBut it carries the same concerns Juston highlighted above and we weren\u0027t sure if the revert would introduce unforeseen regressions. That\u0027s why we this patch which is essentially a simpler version of the refactor Juston mentioned above.",
+      "revId": "033713bb5ac40520ebf3aee250cc7b4a01aee446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
