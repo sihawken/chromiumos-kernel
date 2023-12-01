@@ -22,6 +22,30 @@
       },
       "revId": "51d6bb50dade008ec592e59fc61a03668a3da192",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56036f89_057792a3",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-ipi.h",
+        "patchSetId": 60
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-12-01T03:19:47Z",
+      "side": 1,
+      "message": "We have removed the fd field. Please use the new scp-dual.img (5075716).",
+      "parentUuid": "c0447fa6_8f7d7035",
+      "range": {
+        "startLine": 57,
+        "startChar": 22,
+        "endLine": 57,
+        "endChar": 42
+      },
+      "revId": "51d6bb50dade008ec592e59fc61a03668a3da192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
