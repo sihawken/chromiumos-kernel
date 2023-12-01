@@ -16,6 +16,24 @@
       "message": "Juston, does this look right to you?",
       "revId": "033713bb5ac40520ebf3aee250cc7b4a01aee446",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d68d7e51_67cb4c33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550788
+      },
+      "writtenOn": "2023-12-01T21:26:23Z",
+      "side": 1,
+      "message": "Looks like the right idea if the underlying issue is pxp needs to suspend before gem but I don\u0027t think putting it in the gem suspend function is the right place.\n\nLooks like this all got refactored upstream and they moved intel_pxp_suspend_prepare() to before i915_gem_backup_suspend(). See https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/gpu/drm/i915/i915_driver.c?h\u003dv6.7-rc3#n1063\n\nI\u0027m a bit worried about side affects to moving it here in v5.15 where there is no refactor.\n\n@George Could you pull in Alan from the kernel team to take a look? Any CHROMIUM pxp should have his signoff anyways.",
+      "parentUuid": "5cedf14e_e7f36c8b",
+      "revId": "033713bb5ac40520ebf3aee250cc7b4a01aee446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
