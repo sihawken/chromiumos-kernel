@@ -34,6 +34,24 @@
       "parentUuid": "5cedf14e_e7f36c8b",
       "revId": "033713bb5ac40520ebf3aee250cc7b4a01aee446",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01cb7c7c_a3b00acf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352590
+      },
+      "writtenOn": "2023-12-01T23:04:40Z",
+      "side": 1,
+      "message": "You are right Justin. This refactor is missing in 5.15. We tried to pull it in and its very messy, could end-up requiring over 50 dependency patches. At which point the ROI on pulling that many patches to resolve a warning may not be justifiable.\n\nThis patch was made with Alan\u0027s blessing but of course he wanted us to do some due diligence and ensure that there is no regressions.\n\nHe is cced in the patch and I will follow-up with him after regression testing by our team.",
+      "parentUuid": "d68d7e51_67cb4c33",
+      "revId": "033713bb5ac40520ebf3aee250cc7b4a01aee446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
