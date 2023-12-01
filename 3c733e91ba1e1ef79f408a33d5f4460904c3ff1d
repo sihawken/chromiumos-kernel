@@ -125,6 +125,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f4af8c4_93b779d1",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-ipi.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-12-01T04:20:37Z",
+      "side": 1,
+      "message": "I see. Thanks for changing the types. (Just for clarification, whenever I see types like `__u8` or use of `ifdef __KERNEL__`, I tend to wonder if the file is meant to be included in the user-space)",
+      "parentUuid": "290d823d_b72d28eb",
+      "revId": "3c733e91ba1e1ef79f408a33d5f4460904c3ff1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9feedef4_194c94a2",

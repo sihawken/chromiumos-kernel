@@ -46,6 +46,30 @@
       },
       "revId": "451f4d5f6ddc6fb9b63e9a43cd1ae9db9885f52b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddad74ec_d2a7290e",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 6689,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-12-01T04:20:37Z",
+      "side": 1,
+      "message": "Thanks! I\u0027m resolving this. One thing to consider is not to make the driver hold the same information that you can obtain from DTS. Otherwise, you need to maintain two places for one piece of information. Also, I think one of the advantages the DTS gives you is that your driver has a higher chance of working on more broader platforms without changing the driver code itself.",
+      "parentUuid": "fbb3e9ed_fd32b930",
+      "range": {
+        "startLine": 6689,
+        "startChar": 51,
+        "endLine": 6689,
+        "endChar": 74
+      },
+      "revId": "451f4d5f6ddc6fb9b63e9a43cd1ae9db9885f52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
