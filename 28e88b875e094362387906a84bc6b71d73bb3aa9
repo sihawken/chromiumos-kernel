@@ -34,6 +34,24 @@
       "parentUuid": "63317ea4_54072d55",
       "revId": "28e88b875e094362387906a84bc6b71d73bb3aa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "794ee918_9cf4484c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2023-12-04T20:10:21Z",
+      "side": 1,
+      "message": "Previous call stack is not seen with updated patch, but we still see the DRM error msg in log.\n[ 16.990521] kvm: exiting hardware virtualization\n[ 16.993001] gsmi: Log Shutdown Reason 0x00\n[ 18.323510] i915 0000:00:02.0: [drm] ERROR Failed to submit session termination\n[ 18.715747] reboot: Restarting system\n[ 18.715764] reboot: machine restart",
+      "parentUuid": "67d6856f_4a101f72",
+      "revId": "28e88b875e094362387906a84bc6b71d73bb3aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
