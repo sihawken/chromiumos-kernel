@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d5aeb21_a3324381",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-12-04T20:38:45Z",
+      "side": 1,
+      "message": "Can we wait and pull these FROMGIT from Andrew\u0027s tree once he accepts it? He\u0027s already responding so it should only be a matter of (days?)",
+      "revId": "b282539cb78e2f581d0866625eaf11cd0a0392b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
