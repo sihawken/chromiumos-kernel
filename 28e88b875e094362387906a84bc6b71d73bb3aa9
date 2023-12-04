@@ -16,6 +16,24 @@
       "message": "@fnu.vishwanatha@intel.com, @george.d.sworo@intel.com, was this change verified against the reported issue?",
       "revId": "28e88b875e094362387906a84bc6b71d73bb3aa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67d6856f_4a101f72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2023-12-04T20:03:12Z",
+      "side": 1,
+      "message": "Yes Alan! It also fixes the issue. We are now doing regression testing.\nThanks",
+      "parentUuid": "63317ea4_54072d55",
+      "revId": "28e88b875e094362387906a84bc6b71d73bb3aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
