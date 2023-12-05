@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0fa2908_75e8150a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-12-05T23:50:40Z",
+      "side": 1,
+      "message": "Thanks for looping Junichi\n\nThere haven\u0027t been any benchmarks done directly for heavy squashfs users (e.g. like DLCs)\n\nBut we could run fio tests against some squashfs mounts to get the number as needed.",
+      "parentUuid": "12700dad_f4e64ca9",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 45
+      },
+      "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2363dac_51af75f8",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
