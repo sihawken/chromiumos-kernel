@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "627f6af6_24a3dda0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-12-05T17:45:36Z",
+      "side": 1,
+      "message": "Verified `hardware_SAT.quick` passed on dedede-kernelnext.",
+      "revId": "2b8a20d1909204c4f7250a4548be0961007c5782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
