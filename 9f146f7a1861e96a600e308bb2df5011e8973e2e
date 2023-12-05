@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2363dac_51af75f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2023-12-05T21:53:59Z",
+      "side": 1,
+      "message": "We might want to make it enabled only on boards which run container  or based on USE flag. Depends on if this affects performance. Can you check performance regressions on the container boards?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 68
+      },
+      "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4a934ca_fc42cbf0",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
