@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42c50d24_d6a6ce84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2023-12-05T08:39:01Z",
+      "side": 1,
+      "message": "Could you please submit the changes to upstream?",
+      "revId": "8c3e2b198809b00a1dbe855f4796b1bb08a1f8fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
