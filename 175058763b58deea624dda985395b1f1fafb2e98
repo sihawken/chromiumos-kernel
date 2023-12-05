@@ -16,6 +16,23 @@
       "message": "Regarding the \"this is not upstream\" message: I won\u0027t file a tracking bug. The only reason to revert the offending patch directly instead of waiting for a stable release is that the revert is needed in R121. Also,\n\n1) This is not an upstream problem, meaning an upstream tracking bug would be inappropriate to start with\n2) The stable release maintainer has been informed, and the offending patch will be reverted in v6.1.66.",
       "revId": "175058763b58deea624dda985395b1f1fafb2e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ac65d08_2ed4cb5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-12-05T18:43:57Z",
+      "side": 1,
+      "message": "Verified on Skyrim running v6.1.",
+      "revId": "175058763b58deea624dda985395b1f1fafb2e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
