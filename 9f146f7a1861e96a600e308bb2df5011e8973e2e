@@ -247,6 +247,41 @@
       "message": "Cc-ing performance folks for visibility",
       "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88fc597a_b5fa8222",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522772
+      },
+      "writtenOn": "2023-12-06T04:57:12Z",
+      "side": 1,
+      "message": "5.15 is where all the container R devices (Stoney Ridge, MT8173) are going to be benched at before they hit AUE, so doing this on the 5.15 branch is likely not a good idea.",
+      "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8878742_d9d670df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522772
+      },
+      "writtenOn": "2023-12-06T04:57:12Z",
+      "side": 1,
+      "message": "5.15 has",
+      "parentUuid": "069060a7_5cbed5b8",
+      "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
