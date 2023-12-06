@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f57bd80_c08d4cae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 3172447
+      },
+      "writtenOn": "2023-12-06T13:13:15Z",
+      "side": 1,
+      "message": "Octopus is running ARCVM.\n\nBTW how can I easily check e.g. in chromiumos/src/overlays is the given board is using ARCVM or ARC++?",
+      "parentUuid": "544ac227_c4c96c95",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 68
+      },
+      "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4a934ca_fc42cbf0",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
