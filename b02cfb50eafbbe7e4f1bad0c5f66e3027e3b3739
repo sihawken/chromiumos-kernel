@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80599221_079a31a0",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-drv.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-12-06T04:27:53Z",
+      "side": 1,
+      "message": "What is SENSOR_SECURE_MTEE_SUPPORT? Is this relevant to MT8188?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "b02cfb50eafbbe7e4f1bad0c5f66e3027e3b3739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96f825f6_ce7678e0",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam_vb2-dma-contig.c",
         "patchSetId": 83
