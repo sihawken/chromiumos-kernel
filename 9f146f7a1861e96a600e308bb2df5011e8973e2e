@@ -232,6 +232,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2411e7c_4d6a6276",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3172447
+      },
+      "writtenOn": "2023-12-06T13:09:53Z",
+      "side": 1,
+      "message": "As I understand from Junichi, this change does not affect ARCVM devices, it only affects ARC++. Correct?",
+      "parentUuid": "e5a11817_089d5dcf",
+      "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "069060a7_5cbed5b8",
