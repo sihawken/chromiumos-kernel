@@ -318,6 +318,24 @@
       "parentUuid": "32cf1da3_1c7a4d19",
       "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8434df3_2dc8188e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522772
+      },
+      "writtenOn": "2023-12-06T05:39:28Z",
+      "side": 1,
+      "message": "As in, if someone plans to disable it.",
+      "parentUuid": "93ac4cbd_55aa7022",
+      "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
