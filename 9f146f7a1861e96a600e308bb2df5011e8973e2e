@@ -443,6 +443,24 @@
       "message": "So I guess it\u0027s better to stay on the safe side and keep SQUASHFS_DECOMP_MULTI_PERCPU enabled on ARC++ devices, disable it only on ARCVM devices (where such micro-optimizations of memory usage are more important, precisely because of ARCVM and its memory cost).\n\nI\u0027ve noticed that since v6.2 we can choose squashfs decompression mode at mount time: https://lore.kernel.org/all/20221019030930.130456-2-nixiaoming@huawei.com. So it seems the cleanest solution is to backport that, enable SQUASHFS_CHOICE_DECOMP_BY_MOUNT and modify ARC++ userspace to mount its squashfs with `threads\u003dpercpu` option.\n\nThat being said, I\u0027m not entirely sure myself if a 7MB saving is worth this trouble.",
       "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca73e9c8_c9644b16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3172447
+      },
+      "writtenOn": "2023-12-06T20:26:39Z",
+      "side": 1,
+      "message": "Also a heads-up: I see that in chromeos-6.6 kernel we don\u0027t enable SQUASHFS_DECOMP_MULTI_PERCPU (so the default SQUASHFS_DECOMP_SINGLE is used). I suppose it was removed from our config not intentionally but as a result of reshuffling config options in https://lore.kernel.org/all/20221019030930.130456-2-nixiaoming@huawei.com.\n\nWill any ARC++ devices use 6.6 or newer?",
+      "parentUuid": "52b0a663_7077fb0a",
+      "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
