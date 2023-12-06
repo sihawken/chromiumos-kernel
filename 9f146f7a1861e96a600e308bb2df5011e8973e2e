@@ -193,6 +193,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a89b0bf_8a9a51fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 3172447
+      },
+      "writtenOn": "2023-12-06T14:00:20Z",
+      "side": 1,
+      "message": "Thx.",
+      "parentUuid": "f366879b_7bf82d5f",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 68
+      },
+      "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4a934ca_fc42cbf0",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
