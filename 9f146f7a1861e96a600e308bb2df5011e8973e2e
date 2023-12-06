@@ -110,6 +110,24 @@
       "message": "Can you also test with ARCVM boot time on slow devices such as corsola? to ensure there\u0027s no regression",
       "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f15253e_316f9449",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1136699
+      },
+      "writtenOn": "2023-12-06T00:38:38Z",
+      "side": 1,
+      "message": "corsola is T and it is erofs\nMoreover corsola is not slow.\nI would recommend kukui board and low-end octopus 4GB, Celeron 4000",
+      "parentUuid": "e4a934ca_fc42cbf0",
+      "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
