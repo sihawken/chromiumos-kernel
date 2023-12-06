@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96f825f6_ce7678e0",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam_vb2-dma-contig.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-12-06T04:20:07Z",
+      "side": 1,
+      "message": "Do we still need these?\n\nCorrect me if I\u0027m wrong, if we allocate buffers using V4L2 MMAP buffers, v4l2 core will call dma_sync_*() when necessary, so these will be redundant. If we allocate buffer using DMA Heap, userspace can call DMA_BUF_IOCTL_SYNC() instead.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 1
+      },
+      "revId": "b02cfb50eafbbe7e4f1bad0c5f66e3027e3b3739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
