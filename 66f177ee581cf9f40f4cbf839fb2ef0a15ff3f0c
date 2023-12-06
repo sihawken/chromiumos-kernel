@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0a69b07_c1f9acac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 88
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519305
+      },
+      "writtenOn": "2023-12-06T11:06:15Z",
+      "side": 1,
+      "message": "Hi Tomasz,\n\nI fixed these issues. \nplease review it.\n\nThanks",
+      "revId": "66f177ee581cf9f40f4cbf839fb2ef0a15ff3f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
