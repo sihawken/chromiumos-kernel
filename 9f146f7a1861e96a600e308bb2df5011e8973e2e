@@ -170,6 +170,24 @@
       "parentUuid": "3f15253e_316f9449",
       "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce68c6be_7cfe8229",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-12-06T03:13:52Z",
+      "side": 1,
+      "message": "kukui is on 5.10, is this change going to apply to 5.10 as well?",
+      "parentUuid": "0d7993c2_0e358681",
+      "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
