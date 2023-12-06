@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4c2ddc_69d7377a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3210600
+      },
+      "writtenOn": "2023-12-06T20:16:29Z",
+      "side": 1,
+      "message": "import { CardField, useStripe } from \u0027@stripe/stripe-react-native\u0027;\n\nfunction PaymentScreen() {\n  // ...\n  return (\n    \u003cView\u003e\n      \u003cCardField\n        postalCodeEnabled\u003d{true}\n        placeholders\u003d{{\n          number: \u00274242 4242 4242 4242\u0027,\n        }}\n        cardStyle\u003d{{\n          backgroundColor: \u0027#FFFFFF\u0027,\n          textColor: \u0027#000000\u0027,\n        }}\n        style\u003d{{\n          width: \u0027100%\u0027,\n          height: 50,\n          marginVertical: 30,\n        }}\n        onCardChange\u003d{(cardDetails) \u003d\u003e {\n          console.log(\u0027cardDetails\u0027, cardDetails);\n        }}\n        onFocus\u003d{(focusedField) \u003d\u003e {\n          console.log(\u0027focusField\u0027, focusedField);\n        }}\n      /\u003e\n    \u003c/View\u003e\n  );\n}",
+      "revId": "d8010c00a1578328a4bd96010b7d3ab422867c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
