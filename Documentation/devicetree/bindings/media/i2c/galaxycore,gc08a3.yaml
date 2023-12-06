@@ -34,17 +34,11 @@ properties:
     description:
       Frequency of the clock in Hz.
 
-  dovdd-supply:
-    description:
-      Definition of the regulator used as Digital I/O voltage supply.
+  dovdd-supply: true
 
-  avdd-supply:
-    description:
-      Definition of the regulator used as Analog voltage supply.
+  avdd-supply: true
 
-  dvdd-supply:
-    description:
-      Definition of the regulator used as Digital core voltage supply.
+  dvdd-supply: true
 
   enable-gpios:
     description: Reference to the GPIO connected to the RESETB pin. Active low.
@@ -88,7 +82,9 @@ required:
   - clocks
   - clock-names
   - clock-frequency
+  - dovdd-supply
   - avdd-supply
+  - dvdd-supply
   - enable-gpios
   - port
 
@@ -113,10 +109,9 @@ examples:
 
             enable-gpios = <&pio 19 GPIO_ACTIVE_HIGH>;
 
-            pinctrl-names = "default";
-            pinctrl-0 = <&camera_pins_cam0>;
-
             avdd-supply = <&gc08a3_avdd>;
+            dovdd-supply = <&ogc08a3_dovdd>;
+            dvdd-supply = <&gc08a3_dvdd>;
 
             port {
                 sensor0_out_2: endpoint {
