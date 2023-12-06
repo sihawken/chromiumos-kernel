@@ -214,6 +214,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a11817_089d5dcf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2023-12-06T04:22:48Z",
+      "side": 1,
+      "message": "As we no longer need this on ARC++ side (the original motivation for having this change), making them consistent across kernel branches would be good.\n\nOtherwise we will just push down the evaluation to kernel uprev time.",
+      "parentUuid": "ce68c6be_7cfe8229",
+      "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "069060a7_5cbed5b8",
