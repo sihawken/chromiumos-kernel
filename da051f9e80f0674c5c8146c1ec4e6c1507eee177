@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14374e95_30f5d9dd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-12-06T02:11:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4608127a_fd455a9a",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb7af61b_2ee35411",
@@ -358,6 +376,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f24288_fd9295d8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4160,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-12-06T02:11:09Z",
+      "side": 1,
+      "message": "Nope, apu_mailbox doesn\u0027t need this property because it lives in the power-always-on domain.",
+      "parentUuid": "e42e9a5f_b859407a",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8604c35d_0773bf4a",
@@ -559,6 +595,24 @@
       "side": 1,
       "message": "I meant: shouldn\u0027t this block also have `power-domains \u003d \u003c\u0026apuspm 0\u003e`?",
       "parentUuid": "829573e9_42f7722b",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4a1c9a9_5300789a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4172,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-12-06T02:11:09Z",
+      "side": 1,
+      "message": "Nope, hw_logger doesn\u0027t need this property. If apu is in the power-off stage, hw_logger will not copy the log buffer from apu.",
+      "parentUuid": "6e6e1ea0_7a73a5d7",
       "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -858,6 +912,30 @@
       "side": 1,
       "message": "Could there be a better way to handle this? Such as defining a header to store these in the firmware image?\n\nUpstream pretty much rejects anything in the DT that isn\u0027t hardware, which would include these  that look like configuration.",
       "parentUuid": "2bdf5478_9a4186dc",
+      "range": {
+        "startLine": 4252,
+        "startChar": 0,
+        "endLine": 4258,
+        "endChar": 0
+      },
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d48ab785_143c1349",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4258,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-12-06T02:11:09Z",
+      "side": 1,
+      "message": "We\u0027ve moved this setting to rproc platform data.",
+      "parentUuid": "c11b322f_8efc6710",
       "range": {
         "startLine": 4252,
         "startChar": 0,
