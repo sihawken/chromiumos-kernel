@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c747fb_851b5a16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-12-06T03:43:03Z",
+      "side": 1,
+      "message": "Agreed, the future plan even for DLCs is not to use squashfs gradually.\nSo intermittent drop in performance, should be tolerable (unless there are other benchmarks that significantly show this is degrading performance - e.g. termina/borealis/etc - I don\u0027t think it should though)",
+      "parentUuid": "4d0255f3_20600355",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 45
+      },
+      "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2363dac_51af75f8",
