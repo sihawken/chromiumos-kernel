@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d0255f3_20600355",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2023-12-06T02:36:26Z",
+      "side": 1,
+      "message": "I think fio tests would regress, and that\u0027s a tradeoff. But I would like to know if we need this performance improvement in our use cases in DLC. We\u0027re trading memory with latency here.",
+      "parentUuid": "a0fa2908_75e8150a",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 45
+      },
+      "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2363dac_51af75f8",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -126,6 +150,24 @@
       "side": 1,
       "message": "corsola is T and it is erofs\nMoreover corsola is not slow.\nI would recommend kukui board and low-end octopus 4GB, Celeron 4000",
       "parentUuid": "e4a934ca_fc42cbf0",
+      "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d7993c2_0e358681",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2023-12-06T02:36:26Z",
+      "side": 1,
+      "message": "so:\n\nelm: measure if it\u0027s an acceptable regression, if not, make this flag optional.\n\nkukui, octopus: make sure it\u0027s a no-op.",
+      "parentUuid": "3f15253e_316f9449",
       "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
