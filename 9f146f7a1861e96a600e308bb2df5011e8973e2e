@@ -340,6 +340,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "642f17a1_fcce8d4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-12-07T05:31:13Z",
+      "side": 1,
+      "message": "If desired + helpful in making a decision, I can capture the quantifiable numbers for how much DLCs get affected on various target boards.",
+      "parentUuid": "a50280b0_f88b25e5",
+      "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "069060a7_5cbed5b8",
