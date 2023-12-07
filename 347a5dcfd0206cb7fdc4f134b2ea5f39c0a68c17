@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74cf12da_4ab84c9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-12-07T01:26:02Z",
+      "side": 1,
+      "message": "this is going to break VMs\n\nI think you have the wrong culprit",
+      "revId": "347a5dcfd0206cb7fdc4f134b2ea5f39c0a68c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
