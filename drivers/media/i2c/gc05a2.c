@@ -110,7 +110,7 @@ struct gc05a2 {
 
 	struct clk *xclk;
 	struct regulator_bulk_data supplies[GC05A2_NUM_SUPPLIES];
-	struct gpio_desc *enable_gpio;
+	struct gpio_desc *reset_gpio;
 
 	struct v4l2_ctrl_handler ctrls;
 	struct v4l2_ctrl *pixel_rate;
@@ -808,7 +808,7 @@ static int gc05a2_power_on(struct device *dev)
 	struct gc05a2 *gc05a2 = to_gc05a2(sd);
 	int ret;
 
-	gpiod_set_value_cansleep(gc05a2->enable_gpio, 0);
+	gpiod_set_value_cansleep(gc05a2->reset_gpio, 0);
 	usleep_range(GC05A2_MIN_SLEEP_US, GC05A2_MAX_SLEEP_US);
 
 	ret = regulator_bulk_enable(GC05A2_NUM_SUPPLIES, gc05a2->supplies);
@@ -826,7 +826,7 @@ static int gc05a2_power_on(struct device *dev)
 
 	usleep_range(GC05A2_MIN_SLEEP_US, GC05A2_MAX_SLEEP_US);
 
-	gpiod_set_value_cansleep(gc05a2->enable_gpio, 1);
+	gpiod_set_value_cansleep(gc05a2->reset_gpio, 1);
 	usleep_range(GC05A2_MIN_SLEEP_US, GC05A2_MAX_SLEEP_US);
 
 	return 0;
@@ -838,7 +838,7 @@ static int gc05a2_power_off(struct device *dev)
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
 	struct gc05a2 *gc05a2 = to_gc05a2(sd);
 
-	gpiod_set_value_cansleep(gc05a2->enable_gpio, 0);
+	gpiod_set_value_cansleep(gc05a2->reset_gpio, 0);
 
 	clk_disable_unprepare(gc05a2->xclk);
 
@@ -1632,9 +1632,9 @@ static int gc05a2_probe(struct i2c_client *client)
 		return dev_err_probe(dev, ret,
 					 "failed to get regulators\n");
 
-	gc05a2->enable_gpio = devm_gpiod_get(dev, "enable", GPIOD_OUT_LOW);
-	if (IS_ERR(gc05a2->enable_gpio))
-		return dev_err_probe(dev, PTR_ERR(gc05a2->enable_gpio),
+	gc05a2->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
+	if (IS_ERR(gc05a2->reset_gpio))
+		return dev_err_probe(dev, PTR_ERR(gc05a2->reset_gpio),
 					 "failed to get gpio\n");
 
 	v4l2_i2c_subdev_init(&gc05a2->sd, client, &gc05a2_subdev_ops);
@@ -1657,7 +1657,7 @@ static int gc05a2_probe(struct i2c_client *client)
 		goto err_power_off;
 	}
 
-	gc05a2->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
+	gc05a2->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE | V4L2_SUBDEV_FL_HAS_EVENTS;
 	gc05a2->pad.flags = MEDIA_PAD_FL_SOURCE;
 	gc05a2->sd.dev = &client->dev;
 	gc05a2->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;

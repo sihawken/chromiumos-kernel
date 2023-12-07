@@ -107,7 +107,7 @@ struct gc08a3 {
 
 	struct clk *xclk;
 	struct regulator_bulk_data supplies[GC08A3_NUM_SUPPLIES];
-	struct gpio_desc *enable_gpio;
+	struct gpio_desc *reset_gpio;
 
 	struct v4l2_ctrl_handler ctrls;
 	struct v4l2_ctrl *pixel_rate;
@@ -803,7 +803,6 @@ static const struct gc08a3_link_freq_config link_freq_configs[] = {
 			.regs = mode_table_common,
 		}
 	},
-
 };
 
 struct gc08a3_mode {
@@ -816,7 +815,6 @@ struct gc08a3_mode {
 	u32 vts_min; /* Min vertical timining size */
 	u32 link_freq_index; /* Link frequency needed for this resolution */
 	u32 max_framerate;
-
 };
 
 /*
@@ -960,9 +958,6 @@ static int gc08a3_power_on(struct device *dev)
 	struct gc08a3 *gc08a3 = to_gc08a3(sd);
 	int ret;
 
-	gpiod_set_value_cansleep(gc08a3->enable_gpio, 0);
-	usleep_range(GC08A3_MIN_SLEEP_US, GC08A3_MAX_SLEEP_US);
-
 	ret = regulator_bulk_enable(GC08A3_NUM_SUPPLIES, gc08a3->supplies);
 	if (ret < 0) {
 		dev_err(gc08a3->dev, "failed to enable regulators: %d\n", ret);
@@ -978,7 +973,7 @@ static int gc08a3_power_on(struct device *dev)
 
 	usleep_range(GC08A3_MIN_SLEEP_US, GC08A3_MAX_SLEEP_US);
 
-	gpiod_set_value_cansleep(gc08a3->enable_gpio, 1);
+	gpiod_set_value_cansleep(gc08a3->reset_gpio, 1);
 	usleep_range(GC08A3_MIN_SLEEP_US, GC08A3_MAX_SLEEP_US);
 
 	return 0;
@@ -989,8 +984,6 @@ static int gc08a3_power_off(struct device *dev)
 	struct i2c_client *client = to_i2c_client(dev);
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
 	struct gc08a3 *gc08a3 = to_gc08a3(sd);
-
-	gpiod_set_value_cansleep(gc08a3->enable_gpio, 0);
 
 	clk_disable_unprepare(gc08a3->xclk);
 
@@ -1029,42 +1022,6 @@ static int gc08a3_enum_frame_size(struct v4l2_subdev *subdev,
 
 	return 0;
 }
-
-#ifdef CONFIG_VIDEO_ADV_DEBUG
-static int gc08a3_g_register(struct v4l2_subdev *subdev,
-			     struct v4l2_dbg_register *reg)
-{
-	int ret;
-	u32 val;
-	struct gc08a3 *gc08a3 = container_of(subdev, struct gc08a3, sd);
-
-	ret = gc08a3_read_reg(gc08a3, reg->reg, GC08A3_REG_VALUE_08BIT, &val);
-	if (ret < 0)
-		return ret;
-
-	reg->val = val;
-	reg->size = 1;
-
-	return 0;
-}
-
-static int gc08a3_s_register(struct v4l2_subdev *subdev,
-			     const struct v4l2_dbg_register *reg)
-{
-	struct gc08a3 *gc08a3 = container_of(subdev, struct gc08a3, sd);
-
-	return gc08a3_write_reg(gc08a3, reg->reg, GC08A3_REG_VALUE_08BIT,
-				reg->val & 0xff);
-}
-
-#endif
-
-static const struct v4l2_subdev_core_ops gc08a3_core_ops = {
-#ifdef CONFIG_VIDEO_ADV_DEBUG
-	.g_register = gc08a3_g_register,
-	.s_register = gc08a3_s_register,
-#endif
-};
 
 static struct v4l2_mbus_framefmt *
 __gc08a3_get_pad_format(struct gc08a3 *gc08a3,
@@ -1386,26 +1343,7 @@ static int gc08a3_set_ctrl(struct v4l2_ctrl *ctrl)
 	return ret;
 }
 
-static int gc08a3_try_ctrl(struct v4l2_ctrl *ctrl)
-{
-	int ret = 0;
-
-	switch (ctrl->id) {
-	case V4L2_CID_EXPOSURE:
-	case V4L2_CID_ANALOGUE_GAIN:
-	case V4L2_CID_VBLANK:
-	case V4L2_CID_HFLIP:
-	case V4L2_CID_VFLIP:
-	case V4L2_CID_TEST_PATTERN:
-	default:
-		return 0;
-	}
-
-	return ret;
-}
-
 static const struct v4l2_ctrl_ops gc08a3_ctrl_ops = {
-	.try_ctrl = gc08a3_try_ctrl,
 	.s_ctrl = gc08a3_set_ctrl,
 };
 
@@ -1474,9 +1412,6 @@ static int gc08a3_s_stream(struct v4l2_subdev *subdev, int enable)
 	struct gc08a3 *gc08a3 = to_gc08a3(subdev);
 	int ret;
 
-	if (gc08a3->streaming == enable)
-		return 0;
-
 	if (enable) {
 		ret = pm_runtime_resume_and_get(gc08a3->dev);
 		if (ret < 0)
@@ -1525,27 +1460,27 @@ gc08a3_enum_frame_interval(struct v4l2_subdev *subdev,
 			   struct v4l2_subdev_state *sd_state,
 			   struct v4l2_subdev_frame_interval_enum *fie)
 {
-	const struct gc08a3_mode *mode;
+	unsigned int index = fie->index;
+	unsigned int i;
 
-	if (fie->index != 0)
-		return -EINVAL;
+	for (i = 0; i < ARRAY_SIZE(gc08a3_modes); i++) {
+		if (fie->width != gc08a3_modes[i].width ||
+		    fie->height != gc08a3_modes[i].height)
+			continue;
 
-	mode = v4l2_find_nearest_size(gc08a3_modes, ARRAY_SIZE(gc08a3_modes),
-				      width, height, fie->width, fie->height);
+		if (index-- == 0) {
+			fie->interval.numerator = 1;
+			fie->interval.denominator = gc08a3_modes[i].max_framerate / 10;
+			return 0;
+		}
+	}
 
-	fie->code = GC08A3_MBUS_CODE;
-	fie->width = mode->width;
-	fie->height = mode->height;
-	fie->interval.numerator = 1;
-	fie->interval.denominator = mode->max_framerate / 10;
-
-	return 0;
+	return -EINVAL;
 }
 
 static const struct v4l2_subdev_video_ops gc08a3_video_ops = {
 	.s_stream = gc08a3_s_stream,
 	.g_frame_interval = gc08a3_g_frame_interval,
-	.s_frame_interval = gc08a3_g_frame_interval,
 };
 
 static const struct v4l2_subdev_pad_ops gc08a3_subdev_pad_ops = {
@@ -1560,7 +1495,6 @@ static const struct v4l2_subdev_pad_ops gc08a3_subdev_pad_ops = {
 };
 
 static const struct v4l2_subdev_ops gc08a3_subdev_ops = {
-	.core = &gc08a3_core_ops,
 	.video = &gc08a3_video_ops,
 	.pad = &gc08a3_subdev_pad_ops,
 };
@@ -1622,39 +1556,6 @@ static int gc08a3_parse_fwnode(struct device *dev)
 done:
 	v4l2_fwnode_endpoint_free(&bus_cfg);
 	fwnode_handle_put(endpoint);
-	return ret;
-}
-
-static int __maybe_unused gc08a3_suspend(struct device *dev)
-{
-	struct i2c_client *client = to_i2c_client(dev);
-	struct v4l2_subdev *sd = i2c_get_clientdata(client);
-	struct gc08a3 *gc08a3 = to_gc08a3(sd);
-
-	if (gc08a3->streaming)
-		gc08a3_stop_streaming(gc08a3);
-
-	return 0;
-}
-
-static int __maybe_unused gc08a3_resume(struct device *dev)
-{
-	struct i2c_client *client = to_i2c_client(dev);
-	struct v4l2_subdev *sd = i2c_get_clientdata(client);
-	struct gc08a3 *gc08a3 = to_gc08a3(sd);
-	int ret;
-
-	if (gc08a3->streaming) {
-		ret = gc08a3_start_streaming(gc08a3);
-		if (ret)
-			goto error;
-	}
-
-	return 0;
-
-error:
-	gc08a3_stop_streaming(gc08a3);
-	gc08a3->streaming = 0;
 	return ret;
 }
 
@@ -1769,22 +1670,22 @@ static int gc08a3_probe(struct i2c_client *client)
 	gc08a3->xclk = devm_clk_get(dev, NULL);
 	if (IS_ERR(gc08a3->xclk))
 		return dev_err_probe(dev, PTR_ERR(gc08a3->xclk),
-					 "failed to get xclk\n");
+				     "failed to get xclk\n");
 
 	ret = clk_set_rate(gc08a3->xclk, GC08A3_DEFAULT_CLK_FREQ);
 	if (ret)
 		return dev_err_probe(dev, ret,
-					 "failed to set xclk frequency\n");
+				     "failed to set xclk frequency\n");
 
 	ret = gc08a3_get_regulators(dev, gc08a3);
 	if (ret < 0)
 		return dev_err_probe(dev, ret,
-					 "failed to get regulators\n");
+				     "failed to get regulators\n");
 
-	gc08a3->enable_gpio = devm_gpiod_get(dev, "enable", GPIOD_OUT_LOW);
-	if (IS_ERR(gc08a3->enable_gpio))
-		return dev_err_probe(dev, PTR_ERR(gc08a3->enable_gpio),
-					 "failed to get gpio\n");
+	gc08a3->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
+	if (IS_ERR(gc08a3->reset_gpio))
+		return dev_err_probe(dev, PTR_ERR(gc08a3->reset_gpio),
+				     "failed to get gpio\n");
 
 	v4l2_i2c_subdev_init(&gc08a3->sd, client, &gc08a3_subdev_ops);
 
@@ -1807,7 +1708,7 @@ static int gc08a3_probe(struct i2c_client *client)
 		goto err_power_off;
 	}
 
-	gc08a3->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
+	gc08a3->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE | V4L2_SUBDEV_FL_HAS_EVENTS;
 	gc08a3->pad.flags = MEDIA_PAD_FL_SOURCE;
 	gc08a3->sd.dev = &client->dev;
 	gc08a3->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
@@ -1867,7 +1768,6 @@ static const struct of_device_id gc08a3_of_match[] = {
 MODULE_DEVICE_TABLE(of, gc08a3_of_match);
 
 static const struct dev_pm_ops gc08a3_pm_ops = {
-	SET_SYSTEM_SLEEP_PM_OPS(gc08a3_suspend, gc08a3_resume)
 	SET_RUNTIME_PM_OPS(gc08a3_power_off, gc08a3_power_on, NULL)
 };
 
