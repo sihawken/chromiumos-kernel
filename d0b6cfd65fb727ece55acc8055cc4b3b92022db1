@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d20e4195_fdf60258",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1235253
+      },
+      "writtenOn": "2023-12-07T12:00:38Z",
+      "side": 1,
+      "message": "Hi Johny,\n\nAfter reverting these two patches, the headset function will break with md5sum b4b5b22e13f36196f4d58803fb8abd54 of sof-adl-max98360a-rt5682.tplg on Uldren.",
+      "revId": "d0b6cfd65fb727ece55acc8055cc4b3b92022db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
