@@ -95,10 +95,7 @@ config VIDEO_HI847
 
 config VIDEO_HI1339
 	tristate "Hynix Hi-1339 sensor support"
-	depends on I2C && VIDEO_DEV
-	select MEDIA_CONTROLLER
-	select VIDEO_V4L2_SUBDEV_API
-	select V4L2_FWNODE
+	depends on GPIOLIB
 	help
 	  This is a Video4Linux2 sensor driver for the Hynix
 	  Hi-1339 camera.
@@ -1640,11 +1637,7 @@ config VIDEO_THS7303
 
 config VIDEO_GC05A2
 	tristate "GalaxyCore gc05a2 sensor support"
-	depends on GPIOLIB && I2C && VIDEO_DEV
-	select V4L2_FWNODE
-	select MEDIA_CONTROLLER
-	select VIDEO_V4L2_SUBDEV_API
-	select REGMAP_I2C
+	depends on GPIOLIB
 	help
 	  This is a Video4Linux2 sensor driver for the GalaxyCore gc05a2
 	  camera.
@@ -1654,11 +1647,7 @@ config VIDEO_GC05A2
 
 config VIDEO_GC08A3
 	tristate "GalaxyCore gc08a3 sensor support"
-	depends on GPIOLIB && I2C && VIDEO_DEV
-	select V4L2_FWNODE
-	select MEDIA_CONTROLLER
-	select VIDEO_V4L2_SUBDEV_API
-	select REGMAP_I2C
+	depends on GPIOLIB
 	help
 	  This is a Video4Linux2 sensor driver for the GalaxyCore gc08a3
 	  camera.
