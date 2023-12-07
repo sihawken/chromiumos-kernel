@@ -322,6 +322,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a50280b0_f88b25e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2023-12-07T05:07:49Z",
+      "side": 1,
+      "message": "This does affect ARCVM device in that DLC (which uses squashfs) performance gets affected in general.\n\nIf you want to go the route of only enabling on cheets boards, \nI think you\u0027ll want to edit third_party/chromiumos-overlay/eclass/cros-kernel.eclass to add some kind of cheets USE flags and that is kernel version agnostic.",
+      "parentUuid": "b2411e7c_4d6a6276",
+      "revId": "9f146f7a1861e96a600e308bb2df5011e8973e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "069060a7_5cbed5b8",
