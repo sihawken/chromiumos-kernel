@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b117b16d_440c5140",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-12-07T20:22:16Z",
+      "side": 1,
+      "message": "Did we check with the DEAC support, as mentioned by the maintainer at https://lore.kernel.org/all/20231128125718.GB7613@lst.de/?",
+      "revId": "46b3fc449f94ac711f017d946af6283cb3438dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
