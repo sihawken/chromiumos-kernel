@@ -16,6 +16,24 @@
       "message": "Did we check with the DEAC support, as mentioned by the maintainer at https://lore.kernel.org/all/20231128125718.GB7613@lst.de/?",
       "revId": "46b3fc449f94ac711f017d946af6283cb3438dbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1196f99b_30cb9ae5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557378
+      },
+      "writtenOn": "2023-12-08T10:02:07Z",
+      "side": 1,
+      "message": "We had try merge and local build with DEAC patch on v5.15 kernel from \"[PATCH] nvme: implement the DEAC bit for the Write Zeroes command\"\nAnd upload garrit :https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5102150\n\nLocal build kernel can boot to OS normally\nAnd we will ask for tryjob build recovery image for verify in issue tracker",
+      "parentUuid": "b117b16d_440c5140",
+      "revId": "46b3fc449f94ac711f017d946af6283cb3438dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
