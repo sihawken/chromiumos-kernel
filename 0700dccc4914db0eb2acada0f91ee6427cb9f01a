@@ -180,6 +180,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b682ea3e_903d6459",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-plat-util.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-12-08T06:47:36Z",
+      "side": 1,
+      "message": "We have removed the MT8195 specific code and this wrapping layer.",
+      "parentUuid": "6e4dc2ef_de7dc994",
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1981ba47_fa28d0f4",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-sv.c",
         "patchSetId": 7
@@ -411,6 +429,30 @@
       "side": 1,
       "message": "If a format is shared with other modules, I think it\u0027s easier to add it to v4l_fill_fmtdesc instead of here. It seems to me at least V4L2_META_FMT_MTISP_PARAMS is used also by IMGSYS.",
       "parentUuid": "088c9a73_3448ceab",
+      "range": {
+        "startLine": 1470,
+        "startChar": 1,
+        "endLine": 1470,
+        "endChar": 60
+      },
+      "revId": "0700dccc4914db0eb2acada0f91ee6427cb9f01a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8498ffd_3753c163",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-12-08T06:47:36Z",
+      "side": 1,
+      "message": "We have added these formats to `v4l2-ioctl.c`. (patch 4505853)",
+      "parentUuid": "4adb7c56_b330b08b",
       "range": {
         "startLine": 1470,
         "startChar": 1,

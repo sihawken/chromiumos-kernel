@@ -16,6 +16,24 @@
       "message": "Hmm, is it possible to use clk_bulk APIs to simplify clk management in this file?",
       "revId": "c615e22cdafdd4f39cae1cf013a68e9ebc72b0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7007507_23687f32",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-raw.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 5882,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-12-08T06:47:36Z",
+      "side": 1,
+      "message": "Refactored cam-raw/yuv and cam-sv to use clk_bulk APIs.",
+      "parentUuid": "cb8fe0c2_7476d05b",
+      "revId": "c615e22cdafdd4f39cae1cf013a68e9ebc72b0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

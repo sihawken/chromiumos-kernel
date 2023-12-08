@@ -16,6 +16,24 @@
       "message": "Hmm, isn\u0027t there a compiler warning here?\n\n`i` is declared as `unsigned int` above. I guess that means it can never be negative.",
       "revId": "35a3f4767b8eddb991894f433db9093a5136b2ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f04dd232_8851ded0",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-sv.c",
+        "patchSetId": 77
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-12-08T06:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2be5648b_c8a07251",
+      "revId": "35a3f4767b8eddb991894f433db9093a5136b2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
