@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0fa498e_87054b01",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-feature.h",
+        "patchSetId": 89
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-12-08T05:45:48Z",
+      "side": 1,
+      "message": "Is it possible to document what are these features and how to configure the CAMSYS driver (which video nodes to use, which links should be enabled etc.) for each scenario?",
+      "revId": "ab3d09ab1eec288387ae3ac7ee7e1d667f3d035d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
