@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd8cc24e_9bce8052",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1179094
+      },
+      "writtenOn": "2023-12-11T19:46:16Z",
+      "side": 1,
+      "message": "updated commit message with bug ID",
+      "revId": "6ed6ea34d34d093ac5d2784405a342055bfb83d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
