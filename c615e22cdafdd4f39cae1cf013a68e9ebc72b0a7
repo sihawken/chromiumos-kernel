@@ -34,6 +34,24 @@
       "parentUuid": "cb8fe0c2_7476d05b",
       "revId": "c615e22cdafdd4f39cae1cf013a68e9ebc72b0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c56c750c_cc0c171d",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-raw.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 5882,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-12-11T02:07:12Z",
+      "side": 1,
+      "message": "Thanks! I have a follow-up question on this. I\u0027ll comment on the new version.",
+      "parentUuid": "f7007507_23687f32",
+      "revId": "c615e22cdafdd4f39cae1cf013a68e9ebc72b0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
