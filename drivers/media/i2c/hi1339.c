@@ -91,6 +91,11 @@ static const char *const hi1339_test_pattern_menu[] = {
 	"Slant Pattern",
 };
 
+enum {
+	HI1339_LINK_FREQ_1440MBPS_INDEX,
+	HI1339_LINK_FREQ_624MBPS_INDEX,
+};
+
 static const s64 link_freq_menu_items[] = {
 	HI1339_LINK_FREQ_1440MHZ,
 	HI1339_LINK_FREQ_624MHZ,
@@ -112,9 +117,9 @@ struct hi1339 {
 	struct v4l2_mbus_framefmt fmt;
 	struct v4l2_rect crop;
 
+	struct clk *xclk;
 	struct regulator_bulk_data supplies[HI1339_NUM_SUPPLIES];
 	struct gpio_desc *reset_gpio;
-	struct clk *xclk;
 
 	struct v4l2_ctrl_handler ctrl_handler;
 	struct v4l2_ctrl *pixel_rate;
@@ -125,21 +130,10 @@ struct hi1339 {
 	struct v4l2_ctrl *vblank;
 	struct v4l2_ctrl *hblank;
 
-	/*
-	 * Serialize control access, get/set format, get selection
-	 * and start streaming.
-	 */
-	struct mutex mutex;
-
 	bool streaming;
 
 	/* Current mode */
 	const struct hi1339_mode *cur_mode;
-};
-
-enum {
-	HI1339_LINK_FREQ_1440MBPS_INDEX,
-	HI1339_LINK_FREQ_624MBPS_INDEX,
 };
 
 struct hi1339_reg {
@@ -4729,41 +4723,6 @@ static int hi1339_enum_frame_size(struct v4l2_subdev *subdev,
 	return 0;
 }
 
-#ifdef CONFIG_VIDEO_ADV_DEBUG
-static int hi1339_g_register(struct v4l2_subdev *subdev,
-			     struct v4l2_dbg_register *reg)
-{
-	struct hi1339 *hi1339 = container_of(subdev, struct hi1339, sd);
-	int ret;
-	u32 val;
-
-	ret = hi1339_read_reg(hi1339, reg->reg, HI1339_REG_VALUE_08BIT, &val);
-	if (ret < 0)
-		return ret;
-
-	reg->val = val;
-	reg->size = 1;
-
-	return 0;
-}
-
-static int hi1339_s_register(struct v4l2_subdev *subdev,
-			     const struct v4l2_dbg_register *reg)
-{
-	struct hi1339 *hi1339 = container_of(subdev, struct hi1339, sd);
-
-	return hi1339_write_reg(hi1339, reg->reg, HI1339_REG_VALUE_08BIT,
-				reg->val & 0xff);
-}
-#endif
-
-static const struct v4l2_subdev_core_ops hi1339_core_ops = {
-#ifdef CONFIG_VIDEO_ADV_DEBUG
-	.g_register = hi1339_g_register,
-	.s_register = hi1339_s_register,
-#endif
-};
-
 static struct v4l2_mbus_framefmt *
 __hi1339_get_pad_format(struct hi1339 *hi1339,
 			struct v4l2_subdev_state *sd_state, unsigned int pad,
@@ -4785,10 +4744,8 @@ static int hi1339_get_format(struct v4l2_subdev *sd,
 {
 	struct hi1339 *hi1339 = to_hi1339(sd);
 
-	mutex_lock(&hi1339->mutex);
 	format->format = *__hi1339_get_pad_format(hi1339, sd_state, format->pad,
 						  format->which);
-	mutex_unlock(&hi1339->mutex);
 
 	return 0;
 }
@@ -4835,31 +4792,12 @@ static int hi1339_update_cur_mode_controls(struct hi1339 *hi1339)
 	return ret;
 }
 
-static int hi1339_set_format(struct v4l2_subdev *sd,
-			     struct v4l2_subdev_state *sd_state,
-			     struct v4l2_subdev_format *format)
+static void hi1339_update_pad_format(struct hi1339 *hi1339,
+				     const struct hi1339_mode *mode,
+				     struct v4l2_mbus_framefmt *fmt)
 {
-	struct hi1339 *hi1339 = to_hi1339(sd);
-	struct v4l2_mbus_framefmt *fmt;
-	struct v4l2_rect *crop;
-	const struct hi1339_mode *mode;
-
-	mutex_lock(&hi1339->mutex);
-
-	crop = __hi1339_get_pad_crop(hi1339, sd_state, format->pad,
-				     format->which);
-
-	mode = v4l2_find_nearest_size(hi1339_modes, ARRAY_SIZE(hi1339_modes),
-				      width, height, format->format.width,
-				      format->format.height);
-
-	crop->width = mode->width;
-	crop->height = mode->height;
-
-	fmt = __hi1339_get_pad_format(hi1339, sd_state, format->pad,
-				      format->which);
-	fmt->width = crop->width;
-	fmt->height = crop->height;
+	fmt->width = mode->width;
+	fmt->height = mode->height;
 	fmt->code = HI1339_MBUS_CODE;
 	fmt->field = V4L2_FIELD_NONE;
 	fmt->colorspace = V4L2_COLORSPACE_SRGB;
@@ -4867,14 +4805,28 @@ static int hi1339_set_format(struct v4l2_subdev *sd,
 	fmt->quantization =
 		V4L2_MAP_QUANTIZATION_DEFAULT(true, fmt->colorspace, fmt->ycbcr_enc);
 	fmt->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(fmt->colorspace);
+}
 
+static int hi1339_set_format(struct v4l2_subdev *sd,
+			     struct v4l2_subdev_state *sd_state,
+			     struct v4l2_subdev_format *format)
+{
+	struct hi1339 *hi1339 = to_hi1339(sd);
+	struct v4l2_mbus_framefmt *fmt;
+	const struct hi1339_mode *mode;
+
+	mode = v4l2_find_nearest_size(hi1339_modes, ARRAY_SIZE(hi1339_modes),
+				      width, height, format->format.width,
+				      format->format.height);
+
+	fmt = __hi1339_get_pad_format(hi1339, sd_state, format->pad,
+				      format->which);
+	hi1339_update_pad_format(hi1339, mode, fmt);
 	format->format = *fmt;
 
 	hi1339->cur_mode = mode;
 
 	hi1339_update_cur_mode_controls(hi1339);
-
-	mutex_unlock(&hi1339->mutex);
 
 	return 0;
 }
@@ -4887,9 +4839,7 @@ static int hi1339_get_selection(struct v4l2_subdev *sd,
 
 	switch (sel->target) {
 	case V4L2_SEL_TGT_CROP:
-		mutex_lock(&hi1339->mutex);
 		sel->r = *__hi1339_get_pad_crop(hi1339, sd_state, sel->pad, sel->which);
-		mutex_unlock(&hi1339->mutex);
 		break;
 	case V4L2_SEL_TGT_CROP_BOUNDS:
 		sel->r.top = 0;
@@ -4967,7 +4917,6 @@ static int hi1339_set_ctrl(struct v4l2_ctrl *ctrl)
 		break;
 
 	case V4L2_CID_VBLANK:
-		/* Update FLL that meets expected vertical blanking */
 		ret = hi1339_write_reg(hi1339, HI1339_REG_FRAME_LENGTH,
 				       HI1339_REG_VALUE_16BIT,
 				       hi1339->cur_mode->height + ctrl->val);
@@ -4994,26 +4943,7 @@ static int hi1339_set_ctrl(struct v4l2_ctrl *ctrl)
 	return ret;
 }
 
-static int hi1339_try_ctrl(struct v4l2_ctrl *ctrl)
-{
-	int ret = 0;
-
-	switch (ctrl->id) {
-	case V4L2_CID_EXPOSURE:
-	case V4L2_CID_ANALOGUE_GAIN:
-	case V4L2_CID_VBLANK:
-	case V4L2_CID_HFLIP:
-	case V4L2_CID_VFLIP:
-	case V4L2_CID_TEST_PATTERN:
-	default:
-		return 0;
-	}
-
-	return ret;
-}
-
 static const struct v4l2_ctrl_ops hi1339_ctrl_ops = {
-	.try_ctrl = hi1339_try_ctrl,
 	.s_ctrl = hi1339_set_ctrl,
 };
 
@@ -5024,7 +4954,9 @@ static int hi1339_start_streaming(struct hi1339 *hi1339)
 	int link_freq_index;
 	int ret;
 
-	mutex_lock(&hi1339->mutex);
+	ret = pm_runtime_resume_and_get(hi1339->dev);
+	if (ret < 0)
+		return ret;
 
 	link_freq_index = hi1339->cur_mode->link_freq_index;
 
@@ -5032,22 +4964,21 @@ static int hi1339_start_streaming(struct hi1339 *hi1339)
 	ret = hi1339_write_reg_list(hi1339, reg_list);
 	if (ret) {
 		dev_err(hi1339->dev, "failed to set mode");
-		goto error;
+		goto err_rpm_put;
 	}
 
 	mode = hi1339->cur_mode;
-
 	reg_list = &mode->reg_list;
 	ret = hi1339_write_reg_list(hi1339, reg_list);
 	if (ret < 0) {
 		dev_err(hi1339->dev, "could not sent mode table %d\n", ret);
-		goto error;
+		goto err_rpm_put;
 	}
 
 	ret = __v4l2_ctrl_handler_setup(hi1339->sd.ctrl_handler);
 	if (ret < 0) {
 		dev_err(hi1339->dev, "could not sync v4l2 controls\n");
-		goto error;
+		goto err_rpm_put;
 	}
 
 	ret = hi1339_write_reg(hi1339, HI1339_STRAEMING_REG,
@@ -5055,15 +4986,13 @@ static int hi1339_start_streaming(struct hi1339 *hi1339)
 
 	if (ret) {
 		dev_err(hi1339->dev, "failed to set stream on");
-		return ret;
+		goto err_rpm_put;
 	}
-
-	mutex_unlock(&hi1339->mutex);
 
 	return 0;
 
-error:
-	mutex_unlock(&hi1339->mutex);
+err_rpm_put:
+	pm_runtime_put(hi1339->dev);
 	return ret;
 }
 
@@ -5073,42 +5002,29 @@ static int hi1339_stop_streaming(struct hi1339 *hi1339)
 
 	ret = hi1339_write_reg(hi1339, HI1339_STRAEMING_REG,
 			       HI1339_REG_VALUE_16BIT, HI1339_MODE_STANDBY);
-	if (ret) {
+	if (ret)
 		dev_err(hi1339->dev, "failed to set stream off");
-		return ret;
-	}
 
+	pm_runtime_put(hi1339->dev);
 	return ret;
 }
 
 static int hi1339_s_stream(struct v4l2_subdev *subdev, int enable)
 {
 	struct hi1339 *hi1339 = to_hi1339(subdev);
+	struct v4l2_subdev_state *state;
 	int ret;
 
-	if (hi1339->streaming == enable)
-		return 0;
+	state = v4l2_subdev_lock_and_get_active_state(subdev);
 
-	if (enable) {
-		ret = pm_runtime_resume_and_get(hi1339->dev);
-		if (ret < 0)
-			return ret;
-
+	if (enable)
 		ret = hi1339_start_streaming(hi1339);
-		if (ret < 0)
-			goto err_rpm_put;
-	} else {
+	else
 		ret = hi1339_stop_streaming(hi1339);
-		if (ret < 0)
-			goto err_rpm_put;
-		pm_runtime_put(hi1339->dev);
-	}
 
 	hi1339->streaming = enable;
-	return 0;
+	v4l2_subdev_unlock_state(state);
 
-err_rpm_put:
-	pm_runtime_put(hi1339->dev);
 	return ret;
 }
 
@@ -5137,27 +5053,27 @@ hi1339_enum_frame_interval(struct v4l2_subdev *subdev,
 			   struct v4l2_subdev_state *sd_state,
 			   struct v4l2_subdev_frame_interval_enum *fie)
 {
-	const struct hi1339_mode *mode;
+	unsigned int index = fie->index;
+	unsigned int i;
 
-	if (fie->index != 0)
-		return -EINVAL;
+	for (i = 0; i < ARRAY_SIZE(hi1339_modes); i++) {
+		if (fie->width != hi1339_modes[i].width ||
+		    fie->height != hi1339_modes[i].height)
+			continue;
 
-	mode = v4l2_find_nearest_size(hi1339_modes, ARRAY_SIZE(hi1339_modes),
-				      width, height, fie->width, fie->height);
+		if (index-- == 0) {
+			fie->interval.numerator = 1;
+			fie->interval.denominator = hi1339_modes[i].max_framerate / 10;
+			return 0;
+		}
+	}
 
-	fie->code = HI1339_MBUS_CODE;
-	fie->width = mode->width;
-	fie->height = mode->height;
-	fie->interval.numerator = 1;
-	fie->interval.denominator = mode->max_framerate / 10;
-
-	return 0;
+	return -EINVAL;
 }
 
 static const struct v4l2_subdev_video_ops hi1339_video_ops = {
 	.s_stream = hi1339_s_stream,
 	.g_frame_interval = hi1339_g_frame_interval,
-	.s_frame_interval = hi1339_g_frame_interval,
 };
 
 static const struct v4l2_subdev_pad_ops hi1339_subdev_pad_ops = {
@@ -5172,7 +5088,6 @@ static const struct v4l2_subdev_pad_ops hi1339_subdev_pad_ops = {
 };
 
 static const struct v4l2_subdev_ops hi1339_subdev_ops = {
-	.core = &hi1339_core_ops,
 	.video = &hi1339_video_ops,
 	.pad = &hi1339_subdev_pad_ops,
 };
@@ -5237,39 +5152,6 @@ done:
 	return ret;
 }
 
-static int __maybe_unused hi1339_suspend(struct device *dev)
-{
-	struct i2c_client *client = to_i2c_client(dev);
-	struct v4l2_subdev *sd = i2c_get_clientdata(client);
-	struct hi1339 *hi1339 = to_hi1339(sd);
-
-	if (hi1339->streaming)
-		hi1339_stop_streaming(hi1339);
-
-	return 0;
-}
-
-static int __maybe_unused hi1339_resume(struct device *dev)
-{
-	struct i2c_client *client = to_i2c_client(dev);
-	struct v4l2_subdev *sd = i2c_get_clientdata(client);
-	struct hi1339 *hi1339 = to_hi1339(sd);
-	int ret;
-
-	if (hi1339->streaming) {
-		ret = hi1339_start_streaming(hi1339);
-		if (ret)
-			goto error;
-	}
-
-	return 0;
-
-error:
-	hi1339_stop_streaming(hi1339);
-	hi1339->streaming = 0;
-	return ret;
-}
-
 static int hi1339_init_controls(struct hi1339 *hi1339)
 {
 	struct i2c_client *client = v4l2_get_subdevdata(&hi1339->sd);
@@ -5284,7 +5166,6 @@ static int hi1339_init_controls(struct hi1339 *hi1339)
 	if (ret)
 		return ret;
 
-	ctrl_hdlr->lock = &hi1339->mutex;
 	hi1339->link_freq = v4l2_ctrl_new_int_menu(ctrl_hdlr,
 						   &hi1339_ctrl_ops,
 						   V4L2_CID_LINK_FREQ,
@@ -5395,16 +5276,12 @@ static int hi1339_probe(struct i2c_client *client)
 
 	v4l2_i2c_subdev_init(&hi1339->sd, client, &hi1339_subdev_ops);
 
-	mutex_init(&hi1339->mutex);
 	hi1339->cur_mode = &hi1339_modes[0];
 
-	/*
-	 * Enable power initially, to avoid warnings
-	 * from clk_disable on power_off
-	 */
 	ret = hi1339_power_on(hi1339->dev);
 	if (ret)
-		goto err_mutex;
+		return dev_err_probe(dev, ret,
+				     "failed to sensor power on\n");
 
 	ret = hi1339_identify_module(hi1339);
 	if (ret) {
@@ -5429,10 +5306,17 @@ static int hi1339_probe(struct i2c_client *client)
 		goto err_v4l2_ctrl_handler_free;
 	}
 
+	hi1339->sd.state_lock = hi1339->ctrl_handler.lock;
+	ret = v4l2_subdev_init_finalize(&hi1339->sd);
+	if (ret < 0) {
+		dev_err(dev, "v4l2 subdev init error: %d\n", ret);
+		goto err_media_entity_cleanup;
+	}
+
 	ret = v4l2_async_register_subdev_sensor(&hi1339->sd);
 	if (ret < 0) {
 		dev_err(dev, "could not register v4l2 device\n");
-		goto err_media_entity_cleanup;
+		goto err_subdev_cleanup;
 	}
 
 	pm_runtime_set_active(hi1339->dev);
@@ -5441,14 +5325,14 @@ static int hi1339_probe(struct i2c_client *client)
 
 	return 0;
 
+err_subdev_cleanup:
+	v4l2_subdev_cleanup(&hi1339->sd);
 err_media_entity_cleanup:
 	media_entity_cleanup(&hi1339->sd.entity);
 err_v4l2_ctrl_handler_free:
 	v4l2_ctrl_handler_free(hi1339->sd.ctrl_handler);
 err_power_off:
 	hi1339_power_off(hi1339->dev);
-err_mutex:
-	mutex_destroy(&hi1339->mutex);
 
 	return ret;
 }
@@ -5459,13 +5343,14 @@ static void hi1339_remove(struct i2c_client *client)
 	struct hi1339 *hi1339 = to_hi1339(sd);
 
 	v4l2_async_unregister_subdev(sd);
+	v4l2_subdev_cleanup(sd);
 	media_entity_cleanup(&sd->entity);
 	v4l2_ctrl_handler_free(sd->ctrl_handler);
 
 	pm_runtime_disable(&client->dev);
+	if (!pm_runtime_status_suspended(&client->dev))
+		hi1339_power_off(hi1339->dev);
 	pm_runtime_set_suspended(&client->dev);
-
-	mutex_destroy(&hi1339->mutex);
 }
 
 static const struct of_device_id hi1339_of_match[] = {
@@ -5475,7 +5360,6 @@ static const struct of_device_id hi1339_of_match[] = {
 MODULE_DEVICE_TABLE(of, hi1339_of_match);
 
 static const struct dev_pm_ops hi1339_pm_ops = {
-	SET_SYSTEM_SLEEP_PM_OPS(hi1339_suspend, hi1339_resume)
 	SET_RUNTIME_PM_OPS(hi1339_power_off, hi1339_power_on, NULL)
 };
 

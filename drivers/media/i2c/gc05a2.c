@@ -119,12 +119,6 @@ struct gc05a2 {
 	struct v4l2_ctrl *vblank;
 	struct v4l2_ctrl *hblank;
 
-	/*
-	 * Serialize control access, get/set format, get selection
-	 * and start streaming.
-	 */
-	struct mutex mutex;
-
 	bool streaming;
 
 	/* Current mode */
@@ -808,8 +802,8 @@ static int gc05a2_power_on(struct device *dev)
 	struct gc05a2 *gc05a2 = to_gc05a2(sd);
 	int ret;
 
-	gpiod_set_value_cansleep(gc05a2->reset_gpio, 0);
-	usleep_range(GC05A2_MIN_SLEEP_US, GC05A2_MAX_SLEEP_US);
+//	gpiod_set_value_cansleep(gc05a2->reset_gpio, 0);
+//	usleep_range(GC05A2_MIN_SLEEP_US, GC05A2_MAX_SLEEP_US);
 
 	ret = regulator_bulk_enable(GC05A2_NUM_SUPPLIES, gc05a2->supplies);
 	if (ret < 0) {
@@ -838,7 +832,7 @@ static int gc05a2_power_off(struct device *dev)
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
 	struct gc05a2 *gc05a2 = to_gc05a2(sd);
 
-	gpiod_set_value_cansleep(gc05a2->reset_gpio, 0);
+//	gpiod_set_value_cansleep(gc05a2->reset_gpio, 0);
 
 	clk_disable_unprepare(gc05a2->xclk);
 
@@ -878,42 +872,6 @@ static int gc05a2_enum_frame_size(struct v4l2_subdev *subdev,
 	return 0;
 }
 
-#ifdef CONFIG_VIDEO_ADV_DEBUG
-static int gc05a2_g_register(struct v4l2_subdev *subdev,
-			     struct v4l2_dbg_register *reg)
-{
-	int ret;
-	u32 val;
-	struct gc05a2 *gc05a2 = container_of(subdev, struct gc05a2, sd);
-
-	ret = gc05a2_read_reg(gc05a2, reg->reg, GC05A2_REG_VALUE_08BIT, &val);
-	if (ret < 0)
-		return ret;
-
-	reg->val = val;
-	reg->size = 1;
-
-	return 0;
-}
-
-static int gc05a2_s_register(struct v4l2_subdev *subdev,
-			     const struct v4l2_dbg_register *reg)
-{
-	struct gc05a2 *gc05a2 = container_of(subdev, struct gc05a2, sd);
-
-	return gc05a2_write_reg(gc05a2, reg->reg, GC05A2_REG_VALUE_08BIT,
-				reg->val & 0xff);
-}
-
-#endif
-
-static const struct v4l2_subdev_core_ops gc05a2_core_ops = {
-#ifdef CONFIG_VIDEO_ADV_DEBUG
-	.g_register = gc05a2_g_register,
-	.s_register = gc05a2_s_register,
-#endif
-};
-
 static struct v4l2_mbus_framefmt *
 __gc05a2_get_pad_format(struct gc05a2 *gc05a2,
 			struct v4l2_subdev_state *sd_state, unsigned int pad,
@@ -935,10 +893,8 @@ static int gc05a2_get_format(struct v4l2_subdev *sd,
 {
 	struct gc05a2 *gc05a2 = to_gc05a2(sd);
 
-	mutex_lock(&gc05a2->mutex);
 	format->format = *__gc05a2_get_pad_format(gc05a2, sd_state, format->pad,
 						  format->which);
-	mutex_unlock(&gc05a2->mutex);
 
 	return 0;
 }
@@ -985,31 +941,12 @@ static int gc05a2_update_cur_mode_controls(struct gc05a2 *gc05a2)
 	return ret;
 }
 
-static int gc05a2_set_format(struct v4l2_subdev *sd,
-			     struct v4l2_subdev_state *sd_state,
-			     struct v4l2_subdev_format *format)
+static void gc05a2_update_pad_format(struct gc05a2 *gc08a3,
+				     const struct gc05a2_mode *mode,
+				     struct v4l2_mbus_framefmt *fmt)
 {
-	struct gc05a2 *gc05a2 = to_gc05a2(sd);
-	struct v4l2_mbus_framefmt *fmt;
-	struct v4l2_rect *crop;
-	const struct gc05a2_mode *mode;
-
-	mutex_lock(&gc05a2->mutex);
-
-	crop = __gc05a2_get_pad_crop(gc05a2, sd_state, format->pad,
-				     format->which);
-
-	mode = v4l2_find_nearest_size(gc05a2_modes, ARRAY_SIZE(gc05a2_modes),
-				      width, height, format->format.width,
-				      format->format.height);
-
-	crop->width = mode->width;
-	crop->height = mode->height;
-
-	fmt = __gc05a2_get_pad_format(gc05a2, sd_state, format->pad,
-				      format->which);
-	fmt->width = crop->width;
-	fmt->height = crop->height;
+	fmt->width = mode->width;
+	fmt->height = mode->height;
 	fmt->code = GC05A2_MBUS_CODE;
 	fmt->field = V4L2_FIELD_NONE;
 	fmt->colorspace = V4L2_COLORSPACE_SRGB;
@@ -1017,13 +954,28 @@ static int gc05a2_set_format(struct v4l2_subdev *sd,
 	fmt->quantization =
 		V4L2_MAP_QUANTIZATION_DEFAULT(true, fmt->colorspace, fmt->ycbcr_enc);
 	fmt->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(fmt->colorspace);
+}
+
+static int gc05a2_set_format(struct v4l2_subdev *sd,
+			     struct v4l2_subdev_state *sd_state,
+			     struct v4l2_subdev_format *format)
+{
+	struct gc05a2 *gc05a2 = to_gc05a2(sd);
+	struct v4l2_mbus_framefmt *fmt;
+	const struct gc05a2_mode *mode;
+
+	mode = v4l2_find_nearest_size(gc05a2_modes, ARRAY_SIZE(gc05a2_modes),
+				      width, height, format->format.width,
+				      format->format.height);
+
+	fmt = __gc05a2_get_pad_format(gc05a2, sd_state, format->pad,
+				      format->which);
+	gc05a2_update_pad_format(gc05a2, mode, fmt);
 
 	format->format = *fmt;
 
 	gc05a2->cur_mode = mode;
 	gc05a2_update_cur_mode_controls(gc05a2);
-
-	mutex_unlock(&gc05a2->mutex);
 
 	return 0;
 }
@@ -1036,9 +988,7 @@ static int gc05a2_get_selection(struct v4l2_subdev *sd,
 
 	switch (sel->target) {
 	case V4L2_SEL_TGT_CROP:
-		mutex_lock(&gc05a2->mutex);
 		sel->r = *__gc05a2_get_pad_crop(gc05a2, sd_state, sel->pad, sel->which);
-		mutex_unlock(&gc05a2->mutex);
 		break;
 	case V4L2_SEL_TGT_CROP_BOUNDS:
 		sel->r.top = 0;
@@ -1236,26 +1186,7 @@ static int gc05a2_set_ctrl(struct v4l2_ctrl *ctrl)
 	return ret;
 }
 
-static int gc05a2_try_ctrl(struct v4l2_ctrl *ctrl)
-{
-	int ret = 0;
-
-	switch (ctrl->id) {
-	case V4L2_CID_EXPOSURE:
-	case V4L2_CID_ANALOGUE_GAIN:
-	case V4L2_CID_VBLANK:
-	case V4L2_CID_HFLIP:
-	case V4L2_CID_VFLIP:
-	case V4L2_CID_TEST_PATTERN:
-	default:
-		return 0;
-	}
-
-	return ret;
-}
-
 static const struct v4l2_ctrl_ops gc05a2_ctrl_ops = {
-	.try_ctrl = gc05a2_try_ctrl,
 	.s_ctrl = gc05a2_set_ctrl,
 };
 
@@ -1266,7 +1197,9 @@ static int gc05a2_start_streaming(struct gc05a2 *gc05a2)
 	int link_freq_index;
 	int ret;
 
-	mutex_lock(&gc05a2->mutex);
+	ret = pm_runtime_resume_and_get(gc05a2->dev);
+	if (ret < 0)
+		return ret;
 
 	link_freq_index = gc05a2->cur_mode->link_freq_index;
 
@@ -1274,7 +1207,7 @@ static int gc05a2_start_streaming(struct gc05a2 *gc05a2)
 	ret = gc05a2_write_reg_list(gc05a2, reg_list);
 	if (ret) {
 		dev_err(gc05a2->dev, "could not sent common table %d\n", ret);
-		goto error;
+		goto err_rpm_put;
 	}
 
 	mode = gc05a2->cur_mode;
@@ -1283,27 +1216,25 @@ static int gc05a2_start_streaming(struct gc05a2 *gc05a2)
 	ret = gc05a2_write_reg_list(gc05a2, reg_list);
 	if (ret < 0) {
 		dev_err(gc05a2->dev, "could not sent mode table %d\n", ret);
-		goto error;
+		goto err_rpm_put;
 	}
 	ret = __v4l2_ctrl_handler_setup(&gc05a2->ctrls);
 	if (ret < 0) {
 		dev_err(gc05a2->dev, "could not sync v4l2 controls\n");
-		goto error;
+		goto err_rpm_put;
 	}
 
 	ret = gc05a2_write_reg(gc05a2, GC05A2_STRAEMING_REG,
 			       GC05A2_REG_VALUE_08BIT, 1);
 	if (ret < 0) {
 		dev_err(gc05a2->dev, "write STRAEMING_REG failed: %d\n", ret);
-		goto error;
+		goto err_rpm_put;
 	}
-
-	mutex_unlock(&gc05a2->mutex);
 
 	return 0;
 
-error:
-	mutex_unlock(&gc05a2->mutex);
+err_rpm_put:
+	pm_runtime_put(gc05a2->dev);
 	return ret;
 }
 
@@ -1316,37 +1247,26 @@ static int gc05a2_stop_streaming(struct gc05a2 *gc05a2)
 	if (ret < 0)
 		dev_err(gc05a2->dev, "could not sent stop streaming %d\n", ret);
 
+	pm_runtime_put(gc05a2->dev);
 	return ret;
 }
 
 static int gc05a2_s_stream(struct v4l2_subdev *subdev, int enable)
 {
 	struct gc05a2 *gc05a2 = to_gc05a2(subdev);
+	struct v4l2_subdev_state *state;
 	int ret;
 
-	if (gc05a2->streaming == enable)
-		return 0;
+	state = v4l2_subdev_lock_and_get_active_state(subdev);
 
-	if (enable) {
-		ret = pm_runtime_resume_and_get(gc05a2->dev);
-		if (ret < 0)
-			return ret;
-
+	if (enable)
 		ret = gc05a2_start_streaming(gc05a2);
-		if (ret < 0)
-			goto err_rpm_put;
-	} else {
+	else
 		ret = gc05a2_stop_streaming(gc05a2);
-		if (ret < 0)
-			goto err_rpm_put;
-		pm_runtime_put(gc05a2->dev);
-	}
 
 	gc05a2->streaming = enable;
-	return 0;
+	v4l2_subdev_unlock_state(state);
 
-err_rpm_put:
-	pm_runtime_put(gc05a2->dev);
 	return ret;
 }
 
@@ -1375,27 +1295,27 @@ gc05a2_enum_frame_interval(struct v4l2_subdev *subdev,
 			   struct v4l2_subdev_state *sd_state,
 			   struct v4l2_subdev_frame_interval_enum *fie)
 {
-	const struct gc05a2_mode *mode;
+	unsigned int index = fie->index;
+	unsigned int i;
 
-	if (fie->index != 0)
-		return -EINVAL;
+	for (i = 0; i < ARRAY_SIZE(gc05a2_modes); i++) {
+		if (fie->width != gc05a2_modes[i].width ||
+		    fie->height != gc05a2_modes[i].height)
+			continue;
 
-	mode = v4l2_find_nearest_size(gc05a2_modes, ARRAY_SIZE(gc05a2_modes),
-				      width, height, fie->width, fie->height);
+		if (index-- == 0) {
+			fie->interval.numerator = 1;
+			fie->interval.denominator = gc05a2_modes[i].max_framerate / 10;
+			return 0;
+		}
+	}
 
-	fie->code = GC05A2_MBUS_CODE;
-	fie->width = mode->width;
-	fie->height = mode->height;
-	fie->interval.numerator = 1;
-	fie->interval.denominator = mode->max_framerate / 10;
-
-	return 0;
+	return -EINVAL;
 }
 
 static const struct v4l2_subdev_video_ops gc05a2_video_ops = {
 	.s_stream = gc05a2_s_stream,
 	.g_frame_interval = gc05a2_g_frame_interval,
-	.s_frame_interval = gc05a2_g_frame_interval,
 };
 
 static const struct v4l2_subdev_pad_ops gc05a2_subdev_pad_ops = {
@@ -1410,7 +1330,6 @@ static const struct v4l2_subdev_pad_ops gc05a2_subdev_pad_ops = {
 };
 
 static const struct v4l2_subdev_ops gc05a2_subdev_ops = {
-	.core = &gc05a2_core_ops,
 	.video = &gc05a2_video_ops,
 	.pad = &gc05a2_subdev_pad_ops,
 };
@@ -1475,39 +1394,6 @@ done:
 	return ret;
 }
 
-static int __maybe_unused gc05a2_suspend(struct device *dev)
-{
-	struct i2c_client *client = to_i2c_client(dev);
-	struct v4l2_subdev *sd = i2c_get_clientdata(client);
-	struct gc05a2 *gc05a2 = to_gc05a2(sd);
-
-	if (gc05a2->streaming)
-		gc05a2_stop_streaming(gc05a2);
-
-	return 0;
-}
-
-static int __maybe_unused gc05a2_resume(struct device *dev)
-{
-	struct i2c_client *client = to_i2c_client(dev);
-	struct v4l2_subdev *sd = i2c_get_clientdata(client);
-	struct gc05a2 *gc05a2 = to_gc05a2(sd);
-	int ret;
-
-	if (gc05a2->streaming) {
-		ret = gc05a2_start_streaming(gc05a2);
-		if (ret)
-			goto error;
-	}
-
-	return 0;
-
-error:
-	gc05a2_stop_streaming(gc05a2);
-	gc05a2->streaming = 0;
-	return ret;
-}
-
 static int gc05a2_init_controls(struct gc05a2 *gc05a2)
 {
 	struct i2c_client *client = v4l2_get_subdevdata(&gc05a2->sd);
@@ -1521,8 +1407,6 @@ static int gc05a2_init_controls(struct gc05a2 *gc05a2)
 	ret = v4l2_ctrl_handler_init(ctrl_hdlr, 10);
 	if (ret)
 		return ret;
-
-	ctrl_hdlr->lock = &gc05a2->mutex;
 
 	gc05a2->link_freq =
 		v4l2_ctrl_new_int_menu(ctrl_hdlr,
@@ -1639,11 +1523,11 @@ static int gc05a2_probe(struct i2c_client *client)
 
 	v4l2_i2c_subdev_init(&gc05a2->sd, client, &gc05a2_subdev_ops);
 
-	mutex_init(&gc05a2->mutex);
 	gc05a2->cur_mode = &gc05a2_modes[0];
 	ret = gc05a2_power_on(gc05a2->dev);
 	if (ret)
-		goto err_mutex;
+		return dev_err_probe(dev, ret,
+				     "failed to sensor power on\n");
 
 	ret = gc05a2_identify_module(gc05a2);
 	if (ret) {
@@ -1668,10 +1552,16 @@ static int gc05a2_probe(struct i2c_client *client)
 		goto err_v4l2_ctrl_handler_free;
 	}
 
+	gc05a2->sd.state_lock = gc05a2->ctrls.lock;
+	ret = v4l2_subdev_init_finalize(&gc05a2->sd);
+	if (ret < 0) {
+		dev_err(dev, "v4l2 subdev init error: %d\n", ret);
+		goto err_media_entity_cleanup;
+	}
 	ret = v4l2_async_register_subdev_sensor(&gc05a2->sd);
 	if (ret < 0) {
 		dev_err(dev, "could not register v4l2 device\n");
-		goto err_media_entity_cleanup;
+		goto err_subdev_cleanup;
 	}
 
 	pm_runtime_set_active(gc05a2->dev);
@@ -1680,14 +1570,15 @@ static int gc05a2_probe(struct i2c_client *client)
 
 	return 0;
 
+err_subdev_cleanup:
+	v4l2_subdev_cleanup(&gc05a2->sd);
+
 err_media_entity_cleanup:
 	media_entity_cleanup(&gc05a2->sd.entity);
 err_v4l2_ctrl_handler_free:
 	v4l2_ctrl_handler_free(&gc05a2->ctrls);
 err_power_off:
 	gc05a2_power_off(gc05a2->dev);
-err_mutex:
-	mutex_destroy(&gc05a2->mutex);
 
 	return ret;
 }
@@ -1698,13 +1589,14 @@ static void gc05a2_remove(struct i2c_client *client)
 	struct gc05a2 *gc05a2 = to_gc05a2(sd);
 
 	v4l2_async_unregister_subdev(&gc05a2->sd);
+	v4l2_subdev_cleanup(sd);
 	media_entity_cleanup(&gc05a2->sd.entity);
 	v4l2_ctrl_handler_free(&gc05a2->ctrls);
 
 	pm_runtime_disable(&client->dev);
+	if (!pm_runtime_status_suspended(&client->dev))
+		gc05a2_power_off(gc05a2->dev);
 	pm_runtime_set_suspended(&client->dev);
-
-	mutex_destroy(&gc05a2->mutex);
 }
 
 static const struct of_device_id gc05a2_of_match[] = {
@@ -1714,7 +1606,6 @@ static const struct of_device_id gc05a2_of_match[] = {
 MODULE_DEVICE_TABLE(of, gc05a2_of_match);
 
 static const struct dev_pm_ops gc05a2_pm_ops = {
-	SET_SYSTEM_SLEEP_PM_OPS(gc05a2_suspend, gc05a2_resume)
 	SET_RUNTIME_PM_OPS(gc05a2_power_off, gc05a2_power_on, NULL)
 };
 
