@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0a6bfff_82cc342b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2023-12-12T02:09:18Z",
+      "side": 1,
+      "message": "The initial gerrit change was only committed to 5.10 but got picked up in the core dro on other branches. To maintain tracking for the revert, i cherrypicked the revert to other branches instead.",
+      "revId": "9a3873dfda3f72f592512ee6c02786dd6de5d31a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
