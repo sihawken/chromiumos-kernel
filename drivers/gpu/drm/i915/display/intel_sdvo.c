@@ -118,6 +118,11 @@ struct intel_sdvo {
 
 	enum port port;
 
+<<<<<<< HEAD   (f7b1f8 UPSTREAM: ext4: prevent the normalized size from exceeding E)
+=======
+	bool has_hdmi_audio;
+
+>>>>>>> BRANCH (ba6f5f Linux 6.1.68)
 	/* DDC bus used by this SDVO encoder */
 	u8 ddc_bus;
 
@@ -1911,12 +1916,23 @@ static enum drm_mode_status
 intel_sdvo_mode_valid(struct drm_connector *connector,
 		      struct drm_display_mode *mode)
 {
+	struct drm_i915_private *i915 = to_i915(connector->dev);
 	struct intel_sdvo *intel_sdvo = intel_attached_sdvo(to_intel_connector(connector));
 	struct intel_sdvo_connector *intel_sdvo_connector =
 		to_intel_sdvo_connector(connector);
+<<<<<<< HEAD   (f7b1f8 UPSTREAM: ext4: prevent the normalized size from exceeding E)
 	int max_dotclk = to_i915(connector->dev)->max_dotclk_freq;
 	bool has_hdmi_sink = intel_has_hdmi_sink(intel_sdvo_connector, connector->state);
+=======
+	bool has_hdmi_sink = intel_has_hdmi_sink(intel_sdvo_connector, connector->state);
+	int max_dotclk = i915->max_dotclk_freq;
+	enum drm_mode_status status;
+>>>>>>> BRANCH (ba6f5f Linux 6.1.68)
 	int clock = mode->clock;
+
+	status = intel_cpu_transcoder_mode_valid(i915, mode);
+	if (status != MODE_OK)
+		return status;
 
 	if (mode->flags & DRM_MODE_FLAG_DBLSCAN)
 		return MODE_NO_DBLESCAN;
@@ -2104,7 +2120,14 @@ intel_sdvo_tmds_sink_detect(struct drm_connector *connector)
 		/* DDC bus is shared, match EDID to connector type */
 		if (edid->input & DRM_EDID_INPUT_DIGITAL)
 			status = connector_status_connected;
+<<<<<<< HEAD   (f7b1f8 UPSTREAM: ext4: prevent the normalized size from exceeding E)
 		else
+=======
+			if (intel_sdvo_connector->is_hdmi) {
+				intel_sdvo->has_hdmi_audio = drm_detect_monitor_audio(edid);
+			}
+		} else
+>>>>>>> BRANCH (ba6f5f Linux 6.1.68)
 			status = connector_status_disconnected;
 		drm_edid_free(drm_edid);
 	}
@@ -2154,6 +2177,11 @@ intel_sdvo_detect(struct drm_connector *connector, bool force)
 
 	intel_sdvo->attached_output = response;
 
+<<<<<<< HEAD   (f7b1f8 UPSTREAM: ext4: prevent the normalized size from exceeding E)
+=======
+	intel_sdvo->has_hdmi_audio = false;
+
+>>>>>>> BRANCH (ba6f5f Linux 6.1.68)
 	if ((intel_sdvo_connector->output_flag & response) == 0)
 		ret = connector_status_disconnected;
 	else if (IS_TMDS(intel_sdvo_connector))

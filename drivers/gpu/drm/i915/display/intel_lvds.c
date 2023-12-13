@@ -94,7 +94,11 @@ bool intel_lvds_port_enabled(struct drm_i915_private *i915,
 	val = intel_de_read(i915, lvds_reg);
 
 	/* asserts want to know the pipe even if the port is disabled */
+<<<<<<< HEAD   (f7b1f8 UPSTREAM: ext4: prevent the normalized size from exceeding E)
 	if (HAS_PCH_CPT(i915))
+=======
+	if (HAS_PCH_CPT(dev_priv))
+>>>>>>> BRANCH (ba6f5f Linux 6.1.68)
 		*pipe = REG_FIELD_GET(LVDS_PIPE_SEL_MASK_CPT, val);
 	else
 		*pipe = REG_FIELD_GET(LVDS_PIPE_SEL_MASK, val);
@@ -388,11 +392,20 @@ static enum drm_mode_status
 intel_lvds_mode_valid(struct drm_connector *_connector,
 		      struct drm_display_mode *mode)
 {
+<<<<<<< HEAD   (f7b1f8 UPSTREAM: ext4: prevent the normalized size from exceeding E)
 	struct intel_connector *connector = to_intel_connector(_connector);
+=======
+	struct intel_connector *intel_connector = to_intel_connector(connector);
+	struct drm_i915_private *i915 = to_i915(intel_connector->base.dev);
+>>>>>>> BRANCH (ba6f5f Linux 6.1.68)
 	const struct drm_display_mode *fixed_mode =
 		intel_panel_fixed_mode(connector, mode);
 	int max_pixclk = to_i915(connector->base.dev)->max_dotclk_freq;
 	enum drm_mode_status status;
+
+	status = intel_cpu_transcoder_mode_valid(i915, mode);
+	if (status != MODE_OK)
+		return status;
 
 	if (mode->flags & DRM_MODE_FLAG_DBLSCAN)
 		return MODE_NO_DBLESCAN;

@@ -1217,6 +1217,13 @@ intel_dp_mode_valid(struct drm_connector *_connector,
 	enum drm_mode_status status;
 	bool dsc = false, bigjoiner = false;
 
+<<<<<<< HEAD   (f7b1f8 UPSTREAM: ext4: prevent the normalized size from exceeding E)
+=======
+	status = intel_cpu_transcoder_mode_valid(dev_priv, mode);
+	if (status != MODE_OK)
+		return status;
+
+>>>>>>> BRANCH (ba6f5f Linux 6.1.68)
 	if (mode->flags & DRM_MODE_FLAG_DBLCLK)
 		return MODE_H_ILLEGAL;
 
