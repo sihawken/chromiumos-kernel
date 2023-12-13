@@ -149,6 +149,7 @@ void mtk_ovl_register_vblank_cb(struct device *dev,
 
 	ovl->vblank_cb = vblank_cb;
 	ovl->vblank_cb_data = vblank_cb_data;
+	ovl->crtc = (struct drm_crtc *)vblank_cb_data;
 }
 
 void mtk_ovl_unregister_vblank_cb(struct device *dev)
@@ -318,6 +319,8 @@ int mtk_ovl_layer_check(struct device *dev, unsigned int idx,
 	return 0;
 }
 
+static bool layer_on[4] = {0};
+
 void mtk_ovl_layer_on(struct device *dev, unsigned int idx,
 		      struct cmdq_pkt *cmdq_pkt)
 {
@@ -341,6 +344,12 @@ void mtk_ovl_layer_on(struct device *dev, unsigned int idx,
 		      &ovl->cmdq_reg, ovl->regs, DISP_REG_OVL_RDMA_GMC(idx));
 	mtk_ddp_write_mask(cmdq_pkt, BIT(idx), &ovl->cmdq_reg, ovl->regs,
 			   DISP_REG_OVL_SRC_CON, BIT(idx));
+	layer_on[idx] = true;
+
+	pr_debug("%s %d: cur_addr(0x%x) in layer %d, size=0x%x, offset=0x%x\n",
+		__func__, __LINE__, readl(ovl->regs + DISP_REG_OVL_ADDR(ovl, idx)), idx,
+		readl(ovl->regs + DISP_REG_OVL_SRC_SIZE(idx)),
+		readl(ovl->regs + DISP_REG_OVL_OFFSET(idx)));
 }
 
 void mtk_ovl_layer_off(struct device *dev, unsigned int idx,
@@ -348,10 +357,47 @@ void mtk_ovl_layer_off(struct device *dev, unsigned int idx,
 {
 	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
 
+	if (readl(ovl->regs + DISP_REG_OVL_SRC_CON) & BIT(idx)) {
+		pr_debug("%s %d: cur_addr(0x%x) in layer %d\n",
+			__func__, __LINE__,
+			readl(ovl->regs + DISP_REG_OVL_ADDR(ovl, idx)), idx);
+	} else {
+		pr_debug("%s %d: cur_addr(0x%x) in layer %d already disabled\n",
+			__func__, __LINE__,
+			readl(ovl->regs + DISP_REG_OVL_ADDR(ovl, idx)), idx);
+	}
 	mtk_ddp_write_mask(cmdq_pkt, 0, &ovl->cmdq_reg, ovl->regs,
 			   DISP_REG_OVL_SRC_CON, BIT(idx));
 	mtk_ddp_write(cmdq_pkt, 0, &ovl->cmdq_reg, ovl->regs,
 		      DISP_REG_OVL_RDMA_CTRL(idx));
+	layer_on[idx] = false;
+}
+
+void mtk_ovl_layer_off_fb(struct device *dev, unsigned int idx,
+			   unsigned int addr)
+{
+	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(ovl->crtc);
+
+	if (!addr)
+		return;
+
+	pr_debug("%s %d: cur_addr(0x%x), addr(0x%x) in layer %d\n",
+		__func__, __LINE__, readl(ovl->regs + DISP_REG_OVL_ADDR(ovl, idx)), addr, idx);
+
+	if (readl(ovl->regs + DISP_REG_OVL_SRC_CON) & BIT(idx) &&
+		readl(ovl->regs + DISP_REG_OVL_ADDR(ovl, idx)) == addr) {
+
+		pr_info("%s %d: force disable fb addr(0x%lx) in layer %d !!!\n",
+			__func__, __LINE__, addr, idx);
+
+		cmdq_mbox_dbg(mtk_crtc->cmdq_client.chan);
+
+		mtk_ddp_write_mask(NULL, 0, &ovl->cmdq_reg, ovl->regs,
+				   DISP_REG_OVL_SRC_CON, BIT(idx));
+		mtk_ddp_write(NULL, 0, &ovl->cmdq_reg, ovl->regs,
+			      DISP_REG_OVL_RDMA_CTRL(idx));
+	}
 }
 
 static unsigned int ovl_fmt_convert(struct mtk_disp_ovl *ovl, unsigned int fmt)
@@ -418,9 +464,15 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 	overlay_pitch.pitch = pitch;
 
 	if (!pending->enable) {
+		if (layer_on[idx])
+			pr_info("%s %d: layer:%d, addr:0x%x, src_size:0x%x trun off\n", __func__, __LINE__, idx, addr, src_size);
+
 		mtk_ovl_layer_off(dev, idx, cmdq_pkt);
 		return;
 	}
+
+	if (!layer_on[idx])
+		pr_info("%s %d: layer:%d, addr:0x%x, src_size:0x%x trun on\n", __func__, __LINE__, idx, addr, src_size);
 
 	con = ovl_fmt_convert(ovl, fmt);
 	if (state->base.fb && state->base.fb->format->has_alpha)
