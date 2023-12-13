@@ -346,6 +346,45 @@ static int cmdq_remove(struct platform_device *pdev)
 	return 0;
 }
 
+static void cmdq_dump_pkt_buffer(struct cmdq_task *task)
+{
+	int i;
+
+	for (i = 0; i < task->pkt->cmd_buf_size; i += 8) {
+		pr_info("cmd_buf[%03d](pc:0x%08x)=0x%08x %08x",
+			i / 8, task->pkt->pa_base + i,
+			readl(task->pkt->va_base + i + 4),
+			readl(task->pkt->va_base + i));
+	}
+}
+
+void cmdq_mbox_dbg(struct mbox_chan *chan)
+{
+	struct cmdq *cmdq = dev_get_drvdata(chan->mbox->dev);
+	struct cmdq_thread *thread = (struct cmdq_thread *)chan->con_priv;
+	struct cmdq_task *task, *tmp;
+	u32 curr_pa, task_end_pa;
+
+	if ((thread->base - cmdq->base) != 0x100)
+		return;
+
+	curr_pa = readl(thread->base + CMDQ_THR_CURR_ADDR) << cmdq->shift_pa;
+
+	pr_info("EN:0x%x,CURR_PC:0x%x\n",
+		readl(thread->base + CMDQ_THR_ENABLE_TASK), curr_pa);
+
+	list_for_each_entry_safe(task, tmp, &thread->task_busy_list,
+				 list_entry) {
+		task_end_pa = task->pa_base + task->pkt->cmd_buf_size;
+		if (curr_pa >= task->pa_base && curr_pa < task_end_pa) {
+			pr_info("==========START DUMP BUFFER==========\n");
+			cmdq_dump_pkt_buffer(task);
+			pr_info("===========DUMP BUFFER END===========\n");
+			break;
+		}
+	}
+}
+
 static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 {
 	struct cmdq_pkt *pkt = (struct cmdq_pkt *)data;

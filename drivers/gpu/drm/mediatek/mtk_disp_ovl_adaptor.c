@@ -173,6 +173,31 @@ void mtk_ovl_adaptor_layer_config(struct device *dev, unsigned int idx,
 	mtk_ethdr_layer_config(ethdr, idx, state, cmdq_pkt);
 }
 
+void mtk_ovl_adaptor_layer_off_fb(struct device *dev, unsigned int idx,
+				  unsigned int addr)
+{
+	struct mtk_disp_ovl_adaptor *ovl_adaptor = dev_get_drvdata(dev);
+	struct mtk_plane_state plane_state = {0};
+	struct device *rdma_l = ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_MDP_RDMA0 + 2 * idx];
+	struct device *rdma_r = ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_MDP_RDMA0 + 2 * idx + 1];
+	struct device *merge = ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_MERGE0 + idx];
+	struct device *ethdr = ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_ETHDR0];
+
+	if (!addr)
+		return;
+
+	if (mtk_mdp_rdma_get_layer_addr(rdma_l) == addr) {
+
+		pr_info("%s %d: force disable fb addr(0x%lx) in layer %d !!!\n",
+			__func__, __LINE__, addr, idx);
+
+		mtk_merge_stop_cmdq(merge, NULL);
+		mtk_mdp_rdma_stop(rdma_l, NULL);
+		mtk_mdp_rdma_stop(rdma_r, NULL);
+		mtk_ethdr_layer_config(ethdr, idx, &plane_state, NULL);
+	}
+}
+
 void mtk_ovl_adaptor_config(struct device *dev, unsigned int w,
 			    unsigned int h, unsigned int vrefresh,
 			    unsigned int bpc, struct cmdq_pkt *cmdq_pkt)

@@ -533,12 +533,18 @@ drm_atomic_get_plane_state(struct drm_atomic_state *state,
 		return plane_state;
 
 	ret = drm_modeset_lock(&plane->mutex, state->acquire_ctx);
-	if (ret)
+	if (ret) {
+		drm_dbg_kms(plane->dev, "[PLANE:%d:%s] drm_modeset_lock fail, ret:%d\n",
+			    plane->base.id, plane->name, ret);
 		return ERR_PTR(ret);
+	}
 
 	plane_state = plane->funcs->atomic_duplicate_state(plane);
-	if (!plane_state)
+	if (!plane_state) {
+		drm_dbg_kms(plane->dev, "[PLANE:%d:%s] atomic_duplicate_state:%p fail\n",
+			    plane->base.id, plane->name, plane_state);
 		return ERR_PTR(-ENOMEM);
+	}
 
 	state->planes[index].state = plane_state;
 	state->planes[index].ptr = plane;
@@ -554,8 +560,11 @@ drm_atomic_get_plane_state(struct drm_atomic_state *state,
 
 		crtc_state = drm_atomic_get_crtc_state(state,
 						       plane_state->crtc);
-		if (IS_ERR(crtc_state))
+		if (IS_ERR(crtc_state)) {
+			drm_dbg_kms(plane->dev, "[PLANE:%d:%s] get crtc_state:%p fail\n",
+				    plane->base.id, plane->name, crtc_state);
 			return ERR_CAST(crtc_state);
+		}
 	}
 
 	return plane_state;
