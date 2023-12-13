@@ -1502,13 +1502,6 @@ drm_atomic_helper_wait_for_vblanks(struct drm_device *dev,
 	int i, ret;
 	unsigned int crtc_mask = 0;
 
-	 /*
-	  * Legacy cursor ioctls are completely unsynced, and userspace
-	  * relies on that (by doing tons of cursor updates).
-	  */
-	if (old_state->legacy_cursor_update)
-		return;
-
 	for_each_oldnew_crtc_in_state(old_state, crtc, old_crtc_state, new_crtc_state, i) {
 		if (!new_crtc_state->active)
 			continue;
@@ -1625,6 +1618,9 @@ EXPORT_SYMBOL(drm_atomic_helper_commit_tail);
 void drm_atomic_helper_commit_tail_rpm(struct drm_atomic_state *old_state)
 {
 	struct drm_device *dev = old_state->dev;
+	struct drm_crtc *crtc = old_state->crtcs[0].ptr;
+	struct drm_crtc_state *old_crtc_state, *new_crtc_state;
+	u64 ts = 0, cnt = 0;
 
 	drm_atomic_helper_commit_modeset_disables(dev, old_state);
 
@@ -1637,7 +1633,25 @@ void drm_atomic_helper_commit_tail_rpm(struct drm_atomic_state *old_state)
 
 	drm_atomic_helper_commit_hw_done(old_state);
 
+	if (crtc)
+		cnt = drm_crtc_vblank_count(crtc);
+
+	ts = sched_clock();
+
 	drm_atomic_helper_wait_for_vblanks(dev, old_state);
+
+	ts = div_u64(sched_clock() - ts, 1000000);
+
+	if (crtc) {
+		old_crtc_state = old_state->crtcs[0].old_state;
+		new_crtc_state = old_state->crtcs[0].new_state;
+
+		drm_dbg_kms(dev, "crtc-%d, vblank-diff:%d, ts-diff:%llu, active %d %d\n",
+			drm_crtc_index(crtc),
+			drm_crtc_vblank_count(crtc) - cnt, ts,
+			old_crtc_state ? old_crtc_state->active : 0,
+			new_crtc_state ? new_crtc_state->active : 0);
+	}
 
 	drm_atomic_helper_cleanup_planes(dev, old_state);
 }
@@ -2133,12 +2147,6 @@ int drm_atomic_helper_setup_commit(struct drm_atomic_state *state,
 		 * stays off.
 		 */
 		if (!old_crtc_state->active && !new_crtc_state->active) {
-			complete_all(&commit->flip_done);
-			continue;
-		}
-
-		/* Legacy cursor updates are fully unsynced. */
-		if (state->legacy_cursor_update) {
 			complete_all(&commit->flip_done);
 			continue;
 		}

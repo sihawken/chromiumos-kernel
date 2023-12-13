@@ -164,16 +164,19 @@ static void mtk_dpi_mask(struct mtk_dpi *dpi, u32 offset, u32 val, u32 mask)
 
 static void mtk_dpi_sw_reset(struct mtk_dpi *dpi, bool reset)
 {
+	dev_err(dpi->dev, "%s\n", __func__);
 	mtk_dpi_mask(dpi, DPI_RET, reset ? RST : 0, RST);
 }
 
 static void mtk_dpi_enable(struct mtk_dpi *dpi)
 {
+	dev_err(dpi->dev, "%s\n", __func__);
 	mtk_dpi_mask(dpi, DPI_EN, EN, EN);
 }
 
 static void mtk_dpi_disable(struct mtk_dpi *dpi)
 {
+	dev_err(dpi->dev, "%s\n", __func__);
 	mtk_dpi_mask(dpi, DPI_EN, 0, EN);
 }
 

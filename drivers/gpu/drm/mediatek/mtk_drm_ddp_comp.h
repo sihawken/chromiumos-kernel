@@ -67,6 +67,8 @@ struct mtk_ddp_comp_funcs {
 			     struct mtk_plane_state *state,
 			     struct cmdq_pkt *cmdq_pkt);
 	unsigned int (*gamma_get_lut_size)(struct device *dev);
+	void (*layer_off_fb)(struct device *dev, unsigned int idx,
+			     unsigned int addr);
 	void (*gamma_set)(struct device *dev,
 			  struct drm_crtc_state *state);
 	void (*bgclr_in_on)(struct device *dev);
@@ -187,6 +189,14 @@ static inline unsigned int mtk_ddp_gamma_get_lut_size(struct mtk_ddp_comp *comp)
 		return comp->funcs->gamma_get_lut_size(comp->dev);
 
 	return 0;
+}
+
+static inline void mtk_ddp_comp_layer_off_fb(struct mtk_ddp_comp *comp,
+					     unsigned int idx,
+					     unsigned int addr)
+{
+     if (comp->funcs && comp->funcs->layer_off_fb)
+	     comp->funcs->layer_off_fb(comp->dev, idx, addr);
 }
 
 static inline void mtk_ddp_gamma_set(struct mtk_ddp_comp *comp,

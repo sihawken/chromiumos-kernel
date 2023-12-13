@@ -455,8 +455,11 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 		goto err_component_unbind;
 	}
 
-	for (i = 0; i < private->data->mmsys_dev_num; i++)
+	for (i = 0; i < private->data->mmsys_dev_num; i++) {
 		private->all_drm_private[i]->dma_dev = dma_dev;
+		dev_dbg(drm->dev, "[%s %d] mmsys_id=%d, dma_dev=%s\n",
+			__func__, __LINE__, i, dev_name(dma_dev));
+	}
 
 	/*
 	 * Configure the DMA segment size to make sure we get contiguous IOVA

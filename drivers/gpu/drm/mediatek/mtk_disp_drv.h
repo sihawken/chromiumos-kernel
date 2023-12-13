@@ -88,6 +88,8 @@ void mtk_ovl_layer_on(struct device *dev, unsigned int idx,
 		      struct cmdq_pkt *cmdq_pkt);
 void mtk_ovl_layer_off(struct device *dev, unsigned int idx,
 		       struct cmdq_pkt *cmdq_pkt);
+void mtk_ovl_layer_off_fb(struct device *dev, unsigned int idx,
+			   unsigned int addr);
 void mtk_ovl_start(struct device *dev);
 void mtk_ovl_stop(struct device *dev);
 unsigned int mtk_ovl_supported_rotations(struct device *dev);
@@ -129,6 +131,8 @@ void mtk_ovl_adaptor_config(struct device *dev, unsigned int w,
 void mtk_ovl_adaptor_layer_config(struct device *dev, unsigned int idx,
 				  struct mtk_plane_state *state,
 				  struct cmdq_pkt *cmdq_pkt);
+void mtk_ovl_adaptor_layer_off_fb(struct device *dev, unsigned int idx,
+				  unsigned int addr);
 void mtk_ovl_adaptor_register_vblank_cb(struct device *dev, void (*vblank_cb)(void *),
 					void *vblank_cb_data);
 void mtk_ovl_adaptor_unregister_vblank_cb(struct device *dev);
