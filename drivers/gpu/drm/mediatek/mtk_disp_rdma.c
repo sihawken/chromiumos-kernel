@@ -89,14 +89,27 @@ struct mtk_disp_rdma {
 static irqreturn_t mtk_disp_rdma_irq_handler(int irq, void *dev_id)
 {
 	struct mtk_disp_rdma *priv = dev_id;
+	u32 val = 0;
+
+	val = readl(priv->regs + DISP_REG_RDMA_INT_STATUS);
+	if (!val)
+		return IRQ_NONE;;
+
+	rdma_irq_cnt++;
 
 	/* Clear frame completion interrupt */
 	writel(0x0, priv->regs + DISP_REG_RDMA_INT_STATUS);
 
-	if (!priv->vblank_cb)
-		return IRQ_NONE;
+	if (val & RDMA_EOF_ABNORMAL_INT)
+		pr_err("RDMA abnormal! ovl_cnt:%d, rdma_cnt:%d\n", ovl_irq_cnt, rdma_irq_cnt);
 
-	priv->vblank_cb(priv->vblank_cb_data);
+	if (val & RDMA_FIFO_UNDERFLOW_INT)
+		pr_err("RDMA underflow! ovl_cnt:%d, rdma_cnt:%d\n", ovl_irq_cnt, rdma_irq_cnt);
+
+	/*if (!priv->vblank_cb)
+		return IRQ_NONE;*/
+
+	//priv->vblank_cb(priv->vblank_cb_data);
 
 	return IRQ_HANDLED;
 }
@@ -117,7 +130,7 @@ void mtk_rdma_register_vblank_cb(struct device *dev,
 {
 	struct mtk_disp_rdma *rdma = dev_get_drvdata(dev);
 
-	rdma->vblank_cb = vblank_cb;
+	//rdma->vblank_cb = vblank_cb;
 	rdma->vblank_cb_data = vblank_cb_data;
 }
 
@@ -131,13 +144,17 @@ void mtk_rdma_unregister_vblank_cb(struct device *dev)
 
 void mtk_rdma_enable_vblank(struct device *dev)
 {
-	rdma_update_bits(dev, DISP_REG_RDMA_INT_ENABLE, RDMA_FRAME_END_INT,
-			 RDMA_FRAME_END_INT);
+	u32 inten = RDMA_FRAME_END_INT | RDMA_EOF_ABNORMAL_INT | RDMA_FIFO_UNDERFLOW_INT;
+
+	rdma_update_bits(dev, DISP_REG_RDMA_INT_ENABLE, inten,
+			 inten);
 }
 
 void mtk_rdma_disable_vblank(struct device *dev)
 {
-	rdma_update_bits(dev, DISP_REG_RDMA_INT_ENABLE, RDMA_FRAME_END_INT, 0);
+	u32 inten = RDMA_FRAME_END_INT | RDMA_EOF_ABNORMAL_INT | RDMA_FIFO_UNDERFLOW_INT;
+
+	rdma_update_bits(dev, DISP_REG_RDMA_INT_ENABLE, inten, 0);
 }
 
 const u32 *mtk_rdma_get_formats(struct device *dev)
