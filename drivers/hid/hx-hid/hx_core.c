@@ -587,28 +587,28 @@ static void heatmap_decompress_12BITS(uint8_t *in_buf, uint8_t *target)
 	// char *debug_buf = NULL;
 
 	target[0] = in_buf[0];
-	memcpy(&target[1], &in_buf[1], HEAT_MAP_INFO_SZ);
-	for (i = 0, in_offset = HEAT_MAP_INFO_SZ + 1;
+	memcpy(&target[1], &in_buf[1], HEAT_MAP_INFO_SZ + HEAT_MAP_DATA_HDR_SZ);
+	for (i = 0, in_offset = HEAT_MAP_INFO_SZ + HEAT_MAP_DATA_HDR_SZ + 1;
 		i < g_hx_ic_data->HX_RX_NUM * g_hx_ic_data->HX_TX_NUM; i += 2) {
 		in_ptr = &in_buf[in_offset + i * 3 / 2];
-		target_ptr = (uint16_t *)&target[HEAT_MAP_INFO_SZ + 1 + i * 2];
+		target_ptr = (uint16_t *)&target[HEAT_MAP_INFO_SZ + HEAT_MAP_DATA_HDR_SZ + 1 + i * 2];
 		*target_ptr = (uint16_t)in_ptr[0] | ((uint16_t)(in_ptr[2] & 0xF0) << 4);
 		*(target_ptr + 1) = (uint16_t)(in_ptr[2] & 0x0F) << 8 | (uint16_t)in_ptr[1];
 	}
 
-	/* debug_buf = kzalloc((HEAT_MAP_INFO_SZ + 1 + g_hx_ic_data->HX_RX_NUM * g_hx_ic_data->HX_TX_NUM * 2) * 5, GFP_KERNEL);
-	 * for (i = 0, in_offset = 0; i < (HEAT_MAP_INFO_SZ + 1 + g_hx_ic_data->HX_RX_NUM * g_hx_ic_data->HX_TX_NUM * 2); i++) {
-	 *	if (i < HEAT_MAP_INFO_SZ + 1) {
+	/* debug_buf = kzalloc((HEAT_MAP_INFO_SZ + HEAT_MAP_DATA_HDR_SZ + 1 + g_hx_ic_data->HX_RX_NUM * g_hx_ic_data->HX_TX_NUM * 2) * 5, GFP_KERNEL);
+	 * for (i = 0, in_offset = 0; i < (HEAT_MAP_INFO_SZ + HEAT_MAP_DATA_HDR_SZ + 1 + g_hx_ic_data->HX_RX_NUM * g_hx_ic_data->HX_TX_NUM * 2); i++) {
+	 *	if (i < HEAT_MAP_INFO_SZ + HEAT_MAP_DATA_HDR_SZ + 1) {
 	 *		if (i == 0)
-	 *			in_offset += sprintf(debug_buf + in_offset, "Size:%d\n", (HEAT_MAP_INFO_SZ + 1 + g_hx_ic_data->HX_RX_NUM * g_hx_ic_data->HX_TX_NUM * 2));
+	 *			in_offset += sprintf(debug_buf + in_offset, "Size:%d\n", (HEAT_MAP_INFO_SZ + HEAT_MAP_DATA_HDR_SZ + 1 + g_hx_ic_data->HX_RX_NUM * g_hx_ic_data->HX_TX_NUM * 2));
 	 *		in_offset += sprintf(debug_buf + in_offset, "%02X, ", target[i]);
-	 *	} else if (i == HEAT_MAP_INFO_SZ + 1)
+	 *	} else if (i == HEAT_MAP_INFO_SZ + HEAT_MAP_DATA_HDR_SZ + 1)
 	 *		in_offset += sprintf(debug_buf + in_offset, "\n");
 	 *	else {
-	 *		if ((i - HEAT_MAP_INFO_SZ - 1) % 2 == 1)
+	 *		if ((i - HEAT_MAP_INFO_SZ - HEAT_MAP_DATA_HDR_SZ - 1) % 2 == 1)
 	 *			in_offset += sprintf(debug_buf + in_offset, "%04X, ", (uint16_t)target[i - 1] | ((uint16_t)target[i] << 8));
 	 *
-	 *		if (((i - HEAT_MAP_INFO_SZ - 1) % 16 == 0) && (i - HEAT_MAP_INFO_SZ - 1) > 0)
+	 *		if (((i - HEAT_MAP_INFO_SZ - HEAT_MAP_DATA_HDR_SZ - 1) % 16 == 0) && (i - HEAT_MAP_INFO_SZ - HEAT_MAP_DATA_HDR_SZ - 1) > 0)
 	 *			in_offset += sprintf(debug_buf + in_offset, "\n");
 	 *	}
 	 * }
@@ -658,7 +658,7 @@ static int himax_ts_operation(struct himax_ts_data *ts,
 		ret += hx_hid_report(ts,
 			g_hx_touch_data->hx_heatmap_buf,
 			(g_hx_ic_data->HX_RX_NUM * g_hx_ic_data->HX_TX_NUM) * 2 +
-			HEAT_MAP_INFO_SZ + 1);
+			HEAT_MAP_INFO_SZ + HEAT_MAP_DATA_HDR_SZ + 1);
 		#endif
 		#endif
 	}
@@ -964,6 +964,7 @@ static int hx_hid_report_data_init(void)
 	#if defined(HX_HEATMAP_ENC_12BITS)
 	g_hx_touch_data->touch_info_size += HEAT_MAP_HEADER_SZ;
 	g_hx_touch_data->touch_info_size += HEAT_MAP_INFO_SZ;
+	g_hx_touch_data->touch_info_size += HEAT_MAP_DATA_HDR_SZ;
 	g_hx_touch_data->heatmap_data_size = (g_hx_ic_data->HX_RX_NUM * g_hx_ic_data->HX_TX_NUM * 3) / 2;
 	g_hx_touch_data->touch_info_size += g_hx_touch_data->heatmap_data_size;
 	I("include heatmap touch_info_size = %d", g_hx_touch_data->touch_info_size);
@@ -1390,7 +1391,7 @@ int himax_report_data_init(void)
 
 	g_hx_touch_data->hx_heatmap_buf = kzalloc(
 		(g_hx_ic_data->HX_RX_NUM * g_hx_ic_data->HX_TX_NUM) * 2 +
-		HEAT_MAP_INFO_SZ + 1, GFP_KERNEL);
+		HEAT_MAP_INFO_SZ + HEAT_MAP_DATA_HDR_SZ + 1, GFP_KERNEL);
 	if (g_hx_touch_data->hx_heatmap_buf == NULL) {
 		E("g_hx_touch_data->hx_heatmap_buf kzalloc failed!");
 		ret = -ENOMEM;
