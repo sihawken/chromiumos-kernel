@@ -42,7 +42,7 @@
 // #undef CONFIG_OF
 // #endif
 
-#define HIMAX_DRIVER_VER "0.0.8"
+#define HIMAX_DRIVER_VER "0.0.10"
 
 #define HIMAX_SPI_FIFO_POLLING
 #define HIMAX_BUS_RETRY_TIMES 3
@@ -625,7 +625,7 @@ extern const struct firmware *hxfw;
 #define HID_REPORT_HDR_SZ (2)
 #if defined(HX_HEATMAP_EN)
 #define HEAT_MAP_HEADER_SZ (3)
-#define HEAT_MAP_INFO_SZ (9)
+#define HEAT_MAP_INFO_SZ (12)
 #endif
 
 #if defined(CONFIG_OF)
