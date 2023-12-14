@@ -21,7 +21,13 @@ static const char default_fw_name[] = BOOT_UPGRADE_FWNAME;
 int himax_parse_dt(struct device_node *dt, struct himax_platform_data *pdata)
 {
 	static char pid_fw_name[ARRAY_SIZE(default_fw_name) + 5 + 4 + 1] = {0};
+	const int pid_prop_args = 2;
 	uint32_t data = 0;
+	int id_gpios[8] = {0};
+	int counter = 0;
+	int i = 0;
+	int tmp = 0;
+	s16 id_value = -1;
 
 	UNUSED(default_fw_name);
 	if (!dt || !pdata) {
@@ -45,16 +51,88 @@ int himax_parse_dt(struct device_node *dt, struct himax_platform_data *pdata)
 			pdata->gpio_reset,
 			pdata->gpio_3v3_en);
 
-	if (of_property_read_u32(dt, "himax,pid", &data)) {
-		pdata->pid = 0;
-		D(" DT:himax,pid not found");
+	counter = of_gpio_named_count(dt, "himax,id-gpios");
+	if (counter > 0) {
+		for (i = 0 ; i < counter ; i++) {
+			id_gpios[i] = of_get_named_gpio(dt, "himax,id-gpios", i);
+			if (!gpio_is_valid(id_gpios[i])) {
+				I(" DT:gpio-id value is not valid");
+				return -EIO;
+			}
+			I(" DT:gpio-id[%d]=%d", i, id_gpios[i]);
+		}
+		id_value = 0;
+		for (i = 0 ; i < counter ; i++) {
+			gpio_direction_input(id_gpios[i]);
+			id_value |= gpio_get_value(id_gpios[i]) << i;
+		}
+		I(" DT:gpio-id value=%04X", id_value);
+		pdata->panel_id = id_value;
 	} else {
-		g_fw_boot_upgrade_name = pid_fw_name;
-		pdata->pid = data;
-		snprintf(pid_fw_name, sizeof(pid_fw_name), "%s_%04X%s",
-			BOOT_UPGRADE_FWNAME, pdata->pid, ".bin");
-		I(" DT:himax,pid=%04X, fw_name=%s",
-			pdata->pid, pid_fw_name);
+		pdata->panel_id = -1;
+		D(" DT:gpio-id not found");
+	}
+
+	if (of_get_property(dt, "himax,pid", &data)) {
+		counter = data / (sizeof(u32) * pid_prop_args);
+		
+		if (!counter) {
+			// default case, no id->pid mappings
+			if (of_property_read_u32(dt, "himax,pid", &data)) {
+				pdata->pid = 0;
+				D(" DT:himax,pid not found");
+				goto GET_PID_END;
+			} else {
+				goto GET_PID_VALUE;
+			}
+		
+			if (id_value < 0) {
+				E(" DT:himax,pid has no matched for id_value=%04X", id_value);
+				pdata->pid = 0;
+				goto GET_PID_END;
+			}
+
+			for (i = 0; i < counter; i++) {
+				if (of_property_read_u32_index(dt, "himax,pid",
+								i * pid_prop_args, &tmp)) {
+					D(" DT:himax,pid parsing error!");
+					pdata->pid = 0;
+					goto GET_PID_END;
+				}
+
+				if (of_property_read_u32_index(dt, "himax,pid",
+								i * pid_prop_args + 1, &data)) {
+					D(" DT:himax,pid parsing error!");
+					pdata->pid = 0;
+					goto GET_PID_END;
+				}
+
+				if (tmp == id_value) {
+					I(" DT:himax,pid mapping: id=%04X => pid=%04X, matched!",
+					tmp, data);
+					i = counter;
+				} else {
+					I(" DT:himax,pid mapping: id=%04X => pid=%04X", tmp, data);
+				}
+			}
+
+			if (counter == i) {
+				E(" DT:himax,pid has no matched for id_value=%04X", id_value);
+				pdata->pid = 0;
+				goto GET_PID_END;
+			}
+
+GET_PID_VALUE:
+			g_fw_boot_upgrade_name = pid_fw_name;
+			pdata->pid = data;
+			snprintf(pid_fw_name, sizeof(pid_fw_name), "%s_%04X%s",
+				BOOT_UPGRADE_FWNAME, pdata->pid, ".bin");
+			I(" DT:himax,pid=%04X, fw_name=%s",
+				pdata->pid, pid_fw_name);
+		} else {
+			pdata->pid = 0;
+			D(" DT:himax,pid not found");
+		}
 	}
 
 	if (of_property_read_u32(dt, "himax,fw_size", &data)) {
@@ -73,6 +151,7 @@ int himax_parse_dt(struct device_node *dt, struct himax_platform_data *pdata)
 		pdata->ic_det_delay = data;
 		I(" DT:himax,ic_det_delay=%d", pdata->ic_det_delay);
 	}
+GET_PID_END:
 
 	//himax,ic_resume_delay unit is millisecond
 	if (of_property_read_u32(dt, "himax,ic_resume_delay", &data)) {
