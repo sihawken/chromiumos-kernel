@@ -42,7 +42,7 @@
 // #undef CONFIG_OF
 // #endif
 
-#define HIMAX_DRIVER_VER "0.0.12"
+#define HIMAX_DRIVER_VER "0.0.13"
 
 #define HIMAX_SPI_FIFO_POLLING
 #define HIMAX_BUS_RETRY_TIMES 3
@@ -299,6 +299,7 @@ struct himax_platform_data {
 	int lcm_rst;
 	int ic_det_delay;
 	int ic_resume_delay;
+	int panel_id;
 	int (*power)(int on);
 	void (*reset)(void);
 };
@@ -571,6 +572,7 @@ union host_ext_rd_t {
 #if defined(HX_HID_DEBUG)
 		struct rd_feature_unit_t input_rd_en;// ID_INPUT_RD_DE
 #endif
+		struct rd_feature_unit_t windows_blob;// ID_WINDOWS_BLOB_VALID
 		uint8_t end_collection;
 	} rd_struct;
 	uint8_t host_report_descriptor[sizeof(struct rd_struct_t)];
