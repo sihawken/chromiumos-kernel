@@ -388,6 +388,24 @@
       "message": "What cases does this watchdog timer cover in practice?\nCould the implementation be made more efficient and simple?\n\nAs far as I can see, the timer is set periodically and the actual timeout is determined by atomic counters. However, Linux kernel timers allow re-arming which I guess allows you to get rid of most of the atomic counters. There is also delayed work mechanism that allows one to avoid using the timer explicitly.",
       "revId": "3c733e91ba1e1ef79f408a33d5f4460904c3ff1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "008c9c26_def29294",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 5619,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-12-15T10:12:47Z",
+      "side": 1,
+      "message": "During camera streaming, mtk_ctx_watchdog would periodically check for sensor VSYNC events.\n\nThe timeout counter resets upon ISP VSYNC interrupt; if timeout occurs, it triggers the workqueue to dump relevant information.",
+      "parentUuid": "1f6dc275_9582c167",
+      "revId": "3c733e91ba1e1ef79f408a33d5f4460904c3ff1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
