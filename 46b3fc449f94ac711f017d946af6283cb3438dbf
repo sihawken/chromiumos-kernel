@@ -34,6 +34,24 @@
       "parentUuid": "b117b16d_440c5140",
       "revId": "46b3fc449f94ac711f017d946af6283cb3438dbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ed147f_4585e5bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557378
+      },
+      "writtenOn": "2023-12-15T06:42:35Z",
+      "side": 1,
+      "message": "We had verify tryjob build recovery image with DEAC path\nThen transition time still over 20mins (ps. Almost 27~29min)",
+      "parentUuid": "1196f99b_30cb9ae5",
+      "revId": "46b3fc449f94ac711f017d946af6283cb3438dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
