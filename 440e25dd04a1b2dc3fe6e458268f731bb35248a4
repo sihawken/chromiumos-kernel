@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ebb371_673659d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-12-15T11:28:54Z",
+      "side": 1,
+      "message": "`BACKPORT: UPSTREAM:`",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "440e25dd04a1b2dc3fe6e458268f731bb35248a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81cea81a_5779a30a",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-12-15T11:28:54Z",
+      "side": 1,
+      "message": "Let\u0027s drop these lines. These are the artifacts from the previous FROMLIST, and L154 - L160 does the same thing.\n\nBy removing these lines cmdq_init() is aligned with upstream.",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 67
+      },
+      "revId": "440e25dd04a1b2dc3fe6e458268f731bb35248a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
