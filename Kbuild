@@ -7,6 +7,7 @@
 
 # Generate bounds.h
 
+
 bounds-file := include/generated/bounds.h
 
 targets := kernel/bounds.s
