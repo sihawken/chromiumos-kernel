@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "478b541a_1e336dc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2023-12-18T19:04:54Z",
+      "side": 1,
+      "message": "@Marcin Need your attention to merge this patch to topic brach.",
+      "revId": "f0489e87f5770b7b55c4a71e05e3a0799ac087d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
