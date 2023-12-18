@@ -492,9 +492,14 @@ static int mmc_busy_cb(void *cb_data, bool *busy)
 	return 0;
 }
 
+<<<<<<< HEAD   (7ce8e2 UPSTREAM: perf: Fix perf_event_validate_size() lockdep splat)
 int __mmc_poll_for_busy(struct mmc_card *card, unsigned int timeout_ms,
 			int (*busy_cb)(void *cb_data, bool *busy),
 			void *cb_data)
+=======
+int mmc_poll_for_busy(struct mmc_card *card, unsigned int timeout_ms,
+		      bool send_status, bool retry_crc_err)
+>>>>>>> BRANCH (167ede Linux 5.4.265-rc1)
 {
 	struct mmc_host *host = card->host;
 	int err;
@@ -532,6 +537,7 @@ int __mmc_poll_for_busy(struct mmc_card *card, unsigned int timeout_ms,
 
 	return 0;
 }
+EXPORT_SYMBOL_GPL(mmc_poll_for_busy);
 
 int mmc_poll_for_busy(struct mmc_card *card, unsigned int timeout_ms,
 		      bool retry_crc_err, enum mmc_busy_cmd busy_cmd)
