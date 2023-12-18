@@ -93,6 +93,30 @@
       },
       "revId": "b02cfb50eafbbe7e4f1bad0c5f66e3027e3b3739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4a2ef59_ad694cb1",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam_vb2-dma-contig.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-12-18T06:47:27Z",
+      "side": 1,
+      "message": "The use of these two functions is based on the `need_cache_sync_on_prepare/finish` flags. Since tuning data changes in the sandbox can\u0027t sync the cache, we sync the meta buffer here.",
+      "parentUuid": "96f825f6_ce7678e0",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 1
+      },
+      "revId": "b02cfb50eafbbe7e4f1bad0c5f66e3027e3b3739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
