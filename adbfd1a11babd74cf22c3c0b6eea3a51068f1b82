@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd1060d2_7b4f4485",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-12-19T00:34:25Z",
+      "side": 1,
+      "message": "druth@chromium.org - This CL is present in 5.15 and not 6.6 kernel. Please check if this is needed in v6.6 and +2 if needed.",
+      "revId": "adbfd1a11babd74cf22c3c0b6eea3a51068f1b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
