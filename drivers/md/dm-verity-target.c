@@ -838,9 +838,6 @@ static int verity_map(struct dm_target *ti, struct bio *bio)
 		return DM_MAPIO_KILL;
 	}
 
-	if (bio_data_dir(bio) == WRITE)
-		return DM_MAPIO_KILL;
-
 	io = dm_per_bio_data(bio, ti->per_io_data_size);
 	io->v = v;
 	io->orig_bi_end_io = bio->bi_end_io;
@@ -1174,7 +1171,7 @@ static char *chromeos_args(unsigned *pargc, char ***pargv)
 	char **argv = *pargv;
 	int argc = *pargc;
 	char *key, *val;
-	int nargc = 13;
+	int nargc = 14;
 	char **nargv;
 	char *errstr;
 	int i;
@@ -1187,9 +1184,10 @@ static char *chromeos_args(unsigned *pargc, char ***pargv)
 	nargv[3] = "4096";	/* hash block size */
 	nargv[4] = "4096";	/* data block size */
 	nargv[9] = "-";		/* salt (optional) */
-	nargv[10] = "2";
+	nargv[10] = "3";
 	nargv[11] = DM_VERITY_OPT_ERROR_BEHAVIOR;
 	nargv[12] = verity_parse_error_behavior(error_behavior);
+	nargv[13] = DM_VERITY_OPT_LOGGING;
 
 	for (i = 0; i < argc; ++i) {
 		DMDEBUG("Argument %d: '%s'", i, argv[i]);
@@ -1314,12 +1312,6 @@ static int verity_ctr(struct dm_target *ti, unsigned argc, char **argv)
 	r = verity_fec_ctr_alloc(v);
 	if (r)
 		goto bad;
-
-	if ((dm_table_get_mode(ti->table) & ~FMODE_READ)) {
-		ti->error = "Device must be readonly";
-		r = -EINVAL;
-		goto bad;
-	}
 
 	if (argc < 10) {
 		ti->error = "Not enough arguments";
