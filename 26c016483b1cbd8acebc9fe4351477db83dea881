@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57a05143_58cf3651",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-12-19T18:00:58Z",
+      "side": 1,
+      "message": "The problem was that CL:5130747 landed and that should have been a BACKPORT or just atop these changes.\n\nResolved with a squash of these 3 things\n```\ngit checkout m/main\ngit revert --no-edit 67e4bc328cd1 # FROMGIT: drm/panel-edp: Add several generic edp panels\ngit cherry-pick 26c016483b1c # FROMGIT: drm/panel-edp: Add some panels with conservative timings\ngit cherry-pick 0547692ac146 # drm/panel-edp: Add several generic edp panels\n```",
+      "revId": "26c016483b1cbd8acebc9fe4351477db83dea881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
