@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7d06750_af840f90",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3663,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2023-12-19T13:50:17Z",
+      "side": 1,
+      "message": "The upstream code conditionally calls check_preempt_curr() here.\nI missed a dependency to this change: efe0938586 (\"sched/core: Micro-optimize ttwu_runnable()\").",
+      "revId": "edfac58ac9bee6a177ff12c496d146da6bb0c451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
