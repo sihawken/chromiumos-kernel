@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50280ba8_859312bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-12-19T17:57:53Z",
+      "side": 1,
+      "message": "NOTE: this should have been `BACKPORT: FROMGIT` probably since it had conflicts. Sean-bot isn\u0027t always perfect at detecting this, though. ...or, even better, we should have just picked the extra patches.",
+      "revId": "67e4bc328cd1754c7e602e92017ca5152f35384c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
