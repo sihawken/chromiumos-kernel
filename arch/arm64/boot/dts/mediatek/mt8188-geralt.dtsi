@@ -1243,6 +1243,11 @@
 	status = "okay";
 
 	mediatek,scp-core = <&scp_dual 0>;
+
+	cros_ec {
+		compatible = "google,cros-ec-rpmsg";
+		mediatek,rpmsg-name = "cros-ec-rpmsg";
+	};
 };
 
 &scp_dual {
