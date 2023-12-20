@@ -52,6 +52,23 @@
       "parentUuid": "1196f99b_30cb9ae5",
       "revId": "46b3fc449f94ac711f017d946af6283cb3438dbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a94aa681_dc1eb409",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557378
+      },
+      "writtenOn": "2023-12-20T06:17:10Z",
+      "side": 1,
+      "message": "@gwendal@chromium.org\n\nHi Gwendal,\n\nBased on previous comment, We had try merge DEAC patch on v5.15 kernel\nAnd transform time still over 20 min (Almost 27-29 min)\n\nSo we still need disable write zero on Hynix BC901 SSD on our project for fix this problem \n\nPlease help confirm it \n\nThanks",
+      "revId": "46b3fc449f94ac711f017d946af6283cb3438dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
