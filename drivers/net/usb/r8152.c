@@ -9747,6 +9747,18 @@ static int rtl8152_probe_once(struct usb_interface *intf,
 	struct net_device *netdev;
 	int ret;
 
+<<<<<<< HEAD   (ab1f6b CHROMIUM: ttwu_runnable() should call check_preempt_curr().)
+=======
+	if (version == RTL_VER_UNKNOWN)
+		return -ENODEV;
+
+	if (intf->cur_altsetting->desc.bInterfaceClass != USB_CLASS_VENDOR_SPEC)
+		return -ENODEV;
+
+	if (!rtl_check_vendor_ok(intf))
+		return -ENODEV;
+
+>>>>>>> BRANCH (e7911f Linux 5.15.145-rc1)
 	usb_reset_device(udev);
 	netdev = alloc_etherdev(sizeof(struct r8152));
 	if (!netdev) {
@@ -10021,6 +10033,11 @@ static const struct usb_device_id rtl8152_table[] = {
 	{ USB_DEVICE(VENDOR_ID_LINKSYS, 0x0041) },
 	{ USB_DEVICE(VENDOR_ID_NVIDIA,  0x09ff) },
 	{ USB_DEVICE(VENDOR_ID_TPLINK,  0x0601) },
+<<<<<<< HEAD   (ab1f6b CHROMIUM: ttwu_runnable() should call check_preempt_curr().)
+=======
+	{ USB_DEVICE(VENDOR_ID_DLINK,   0xb301) },
+	{ USB_DEVICE(VENDOR_ID_ASUS,    0x1976) },
+>>>>>>> BRANCH (e7911f Linux 5.15.145-rc1)
 	{}
 };
 
@@ -10040,6 +10057,7 @@ static struct usb_driver rtl8152_driver = {
 	.disable_hub_initiated_lpm = 1,
 };
 
+<<<<<<< HEAD   (ab1f6b CHROMIUM: ttwu_runnable() should call check_preempt_curr().)
 static int rtl8152_cfgselector_choose_configuration(struct usb_device *udev)
 {
 	struct usb_host_config *c;
@@ -10074,6 +10092,48 @@ static struct usb_device_driver rtl8152_cfgselector_driver = {
 	.name =	MODULENAME "-cfgselector",
 	.choose_configuration = rtl8152_cfgselector_choose_configuration,
 	.id_table = rtl8152_table,
+=======
+static int rtl8152_cfgselector_probe(struct usb_device *udev)
+{
+	struct usb_host_config *c;
+	int i, num_configs;
+
+	/* Switch the device to vendor mode, if and only if the vendor mode
+	 * driver supports it.
+	 */
+	if (__rtl_get_hw_ver(udev) == RTL_VER_UNKNOWN)
+		return 0;
+
+	/* The vendor mode is not always config #1, so to find it out. */
+	c = udev->config;
+	num_configs = udev->descriptor.bNumConfigurations;
+	for (i = 0; i < num_configs; (i++, c++)) {
+		struct usb_interface_descriptor	*desc = NULL;
+
+		if (!c->desc.bNumInterfaces)
+			continue;
+		desc = &c->intf_cache[0]->altsetting->desc;
+		if (desc->bInterfaceClass == USB_CLASS_VENDOR_SPEC)
+			break;
+	}
+
+	if (i == num_configs)
+		return -ENODEV;
+
+	if (usb_set_configuration(udev, c->desc.bConfigurationValue)) {
+		dev_err(&udev->dev, "Failed to set configuration %d\n",
+			c->desc.bConfigurationValue);
+		return -ENODEV;
+	}
+
+	return 0;
+}
+
+static struct usb_device_driver rtl8152_cfgselector_driver = {
+	.name =		MODULENAME "-cfgselector",
+	.probe =	rtl8152_cfgselector_probe,
+	.id_table =	rtl8152_table,
+>>>>>>> BRANCH (e7911f Linux 5.15.145-rc1)
 	.generic_subclass = 1,
 	.supports_autosuspend = 1,
 };
