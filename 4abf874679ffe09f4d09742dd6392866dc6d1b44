@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2897741e_ae296b21",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
+        "patchSetId": 110
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-12-21T12:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cc24d4c_1b608912",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "4abf874679ffe09f4d09742dd6392866dc6d1b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0dddf42_767f44fd",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
         "patchSetId": 110
@@ -60,6 +84,30 @@
       "writtenOn": "2023-12-21T09:13:30Z",
       "side": 1,
       "message": "remove",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "4abf874679ffe09f4d09742dd6392866dc6d1b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ce9170e_6c59a3f6",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
+        "patchSetId": 110
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-12-21T12:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0dddf42_767f44fd",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -95,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8be0d69a_a7ef51a3",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
+        "patchSetId": 110
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-12-21T12:50:05Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "5c3f3614_23b5dbd3",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 2
+      },
+      "revId": "4abf874679ffe09f4d09742dd6392866dc6d1b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04c52047_084d4363",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
         "patchSetId": 110
@@ -118,6 +190,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96985718_576c5523",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
+        "patchSetId": 110
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-12-21T12:50:05Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "04c52047_084d4363",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 41
+      },
+      "revId": "4abf874679ffe09f4d09742dd6392866dc6d1b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78db325f_bda7c6d5",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
         "patchSetId": 110
@@ -129,6 +225,30 @@
       "writtenOn": "2023-12-21T09:09:46Z",
       "side": 1,
       "message": "Why do we need pid?",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 17
+      },
+      "revId": "4abf874679ffe09f4d09742dd6392866dc6d1b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b813f2bc_80227687",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
+        "patchSetId": 110
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2023-12-21T12:50:05Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "78db325f_bda7c6d5",
       "range": {
         "startLine": 98,
         "startChar": 0,
