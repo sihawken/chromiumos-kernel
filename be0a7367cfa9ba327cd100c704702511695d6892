@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66dec411_4a9d5d1b",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 108
+      },
+      "lineNbr": 6459,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-12-21T03:12:34Z",
+      "side": 1,
+      "message": "I see only PAD_SRC_RAW0, PAD_SRC_PDAF0 - 5, are used. Does this mean the other pads never have any link?",
+      "range": {
+        "startLine": 6459,
+        "startChar": 11,
+        "endLine": 6459,
+        "endChar": 34
+      },
+      "revId": "be0a7367cfa9ba327cd100c704702511695d6892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
