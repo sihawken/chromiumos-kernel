@@ -22,6 +22,98 @@
       },
       "revId": "4abf874679ffe09f4d09742dd6392866dc6d1b44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c3f3614_23b5dbd3",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
+        "patchSetId": 110
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-12-21T09:09:46Z",
+      "side": 1,
+      "message": "Are we using this?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 2
+      },
+      "revId": "4abf874679ffe09f4d09742dd6392866dc6d1b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04c52047_084d4363",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
+        "patchSetId": 110
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-12-21T09:09:46Z",
+      "side": 1,
+      "message": "Are we using these?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 41
+      },
+      "revId": "4abf874679ffe09f4d09742dd6392866dc6d1b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78db325f_bda7c6d5",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
+        "patchSetId": 110
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-12-21T09:09:46Z",
+      "side": 1,
+      "message": "Why do we need pid?",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 17
+      },
+      "revId": "4abf874679ffe09f4d09742dd6392866dc6d1b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bc01884_7b583f3e",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
+        "patchSetId": 110
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-12-21T09:09:46Z",
+      "side": 1,
+      "message": "Are these only used for unit test or debug?",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 32
+      },
+      "revId": "4abf874679ffe09f4d09742dd6392866dc6d1b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
