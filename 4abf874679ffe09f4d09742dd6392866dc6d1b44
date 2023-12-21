@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5324e7c0_2a61f782",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-hw.h",
+        "patchSetId": 110
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-12-21T06:31:05Z",
+      "side": 1,
+      "message": "We have only one implementation for this. Is it necessary to have this layer of indirection?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 27
+      },
+      "revId": "4abf874679ffe09f4d09742dd6392866dc6d1b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
