@@ -192,6 +192,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d34ccb0_8f62ebfe",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-12-21T08:56:49Z",
+      "side": 1,
+      "message": "What information do you actually need from this?\n\nCan you get bus_type from v4l2_async_nf_parse_fwnode_endpoints() like isp_50[1]?\n\nFrom tinymw code[2], hsize and vsize look just like sensor resolution? data_type can probably be inferred from format code?\n\n[1] https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.10/drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c;l\u003d847\n[2] https://chromium-review.googlesource.com/c/chromiumos/platform/camera/+/4565134/13/hal/mediatek/mtkcam_tinymw/mtkcam-chrom/custom/mt8188/hal/imgsensor_src/imgsensor_info_custom.h#139",
+      "parentUuid": "bde0f8b7_50daaab6",
+      "range": {
+        "startLine": 1426,
+        "startChar": 1,
+        "endLine": 1426,
+        "endChar": 39
+      },
+      "revId": "2e170c8340b0bc9e3a0191e1a621de693706e36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c031c70_79f0c58e",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
         "patchSetId": 8
