@@ -1103,10 +1103,19 @@ whole_folios:
 					truncate_inode_folio(mapping, folio);
 				} else if (truncate_inode_partial_folio(folio, lstart, lend)) {
 					/*
+<<<<<<< HEAD   (4a798d FROMGIT: drm/panel-edp: Add some panels with conservative ti)
 					 * If we split a page, reset the loop so that we
 					 * pick up the new sub pages. Otherwise the THP
 					 * was entirely dropped or the target range was
 					 * zeroed, so just continue the loop as is.
+=======
+					 * If we split a page, reset the loop so
+					 * that we pick up the new sub pages.
+					 * Otherwise the THP was entirely
+					 * dropped or the target range was
+					 * zeroed, so just continue the loop as
+					 * is.
+>>>>>>> BRANCH (4c9646 Linux 6.6.8)
 					 */
 					if (!folio_test_large(folio)) {
 						folio_unlock(folio);
