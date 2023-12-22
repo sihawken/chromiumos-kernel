@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e9cc30_b4411c46",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
+        "patchSetId": 110
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-12-22T05:54:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2897741e_ae296b21",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "4abf874679ffe09f4d09742dd6392866dc6d1b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0dddf42_767f44fd",
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "f0dddf42_767f44fd",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "4abf874679ffe09f4d09742dd6392866dc6d1b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a66cee0a_88f6544d",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
+        "patchSetId": 110
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-12-22T05:54:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ce9170e_6c59a3f6",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -165,6 +213,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dd477e6_ee5d6e4b",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
+        "patchSetId": 110
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-12-22T05:54:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8be0d69a_a7ef51a3",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 2
+      },
+      "revId": "4abf874679ffe09f4d09742dd6392866dc6d1b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04c52047_084d4363",
@@ -212,6 +284,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca59b31_b0bc798e",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
+        "patchSetId": 110
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-12-22T05:54:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96985718_576c5523",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 41
+      },
+      "revId": "4abf874679ffe09f4d09742dd6392866dc6d1b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78db325f_bda7c6d5",
@@ -249,6 +345,30 @@
       "side": 1,
       "message": "Removed",
       "parentUuid": "78db325f_bda7c6d5",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 17
+      },
+      "revId": "4abf874679ffe09f4d09742dd6392866dc6d1b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e323f83b_51452b65",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
+        "patchSetId": 110
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-12-22T05:54:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b813f2bc_80227687",
       "range": {
         "startLine": 98,
         "startChar": 0,
