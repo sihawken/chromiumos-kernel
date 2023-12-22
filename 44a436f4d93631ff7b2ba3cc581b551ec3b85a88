@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce321d64_ee512347",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2023-12-22T11:59:27Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8761030364725700865) is being automatically retried for the following reasons:\n- Some tests are now retryable:zork-cq.morphius.hw.bluetooth_standalone_cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "44a436f4d93631ff7b2ba3cc581b551ec3b85a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
