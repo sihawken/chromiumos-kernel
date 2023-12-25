@@ -4324,8 +4324,8 @@ static void himax_resume_work_func(struct work_struct *work)
 {
 	struct himax_ts_data *ts = NULL;
 	int lcm_rst_val = 0;
-	int count = 0;
-	const int max_count = 10;
+	// int count = 0;
+	// const int max_count = 10;
 	const int delay_ms = 50;
 
 	ts = container_of(work, struct himax_ts_data,
@@ -4335,11 +4335,11 @@ static void himax_resume_work_func(struct work_struct *work)
 		return;
 	}
 	if (ts->lcm_rst_gpio) {
-		while (count < max_count) {
+		lcm_rst_val = gpio_get_value(ts->lcm_rst_gpio);
+		while (!lcm_rst_val) {
 			lcm_rst_val = gpio_get_value(ts->lcm_rst_gpio);
 			if (lcm_rst_val == 0) {
 				I("lcm_rst_gpio is low, delay and retry");
-				count++;
 				msleep(delay_ms);
 			} else {
 				I("lcm_rst_gpio is high, resume");
