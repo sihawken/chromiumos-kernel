@@ -614,8 +614,7 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 		meta_out->buf.iova = buf->daddr;
 		meta_out->buf.scp_addr = buf->scp_addr;
 		meta_out->uid.id = dma_port;
-		vaddr = vb2_plane_vaddr(vb, 0);
-		camsys_set_meta_stats_info(dma_port, vaddr, pde_cfg);
+		camsys_set_meta_stats_info(dma_port, vb, pde_cfg);
 		break;
 	case MTKCAM_IPI_CAMSV_MAIN_OUT:
 		if (node->desc.id == MTK_RAW_MAIN_STREAM_SV_1_OUT) {

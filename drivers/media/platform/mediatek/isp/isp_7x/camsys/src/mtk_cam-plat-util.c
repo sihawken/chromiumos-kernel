@@ -4,6 +4,12 @@
 
 #include <linux/module.h>
 #include <linux/init.h>
+#include <linux/scatterlist.h>
+#include <linux/dma-buf.h>
+#include <linux/dma-mapping.h>
+
+#include <media/videobuf2-v4l2.h>
+#include <media/videobuf2-memops.h>
 
 #include "mtk_cam.h"
 #include "mtk_cam-raw.h"
@@ -63,12 +69,44 @@ static const struct mtk_cam_format_desc meta_fmts[] = {
 	},
 };
 
+struct mtk_cam_vb2_buf {
+	struct device			*dev;
+	void				*vaddr;
+	unsigned long			size;
+	void				*cookie;
+	dma_addr_t			dma_addr;
+	unsigned long			attrs;
+	enum dma_data_direction		dma_dir;
+	struct sg_table			*dma_sgt;
+	struct frame_vector		*vec;
+
+	/* MMAP related */
+	struct vb2_vmarea_handler	handler;
+	refcount_t			refcount;
+	struct sg_table			*sgt_base;
+
+	/* DMABUF related */
+	struct dma_buf_attachment	*db_attach;
+	struct iosys_map map;
+};
+
 static void set_payload(struct mtk_cam_uapi_meta_hw_buf *buf,
 			unsigned int size, unsigned long *offset)
 {
 	buf->offset = *offset;
 	buf->size = size;
 	*offset += size;
+}
+
+static void vb2_sync_for_device(void *buf_priv)
+{
+	struct mtk_cam_vb2_buf *buf = buf_priv;
+	struct sg_table *sgt = buf->dma_sgt;
+
+	if (!sgt)
+		return;
+
+	dma_sync_sgtable_for_device(buf->dev, sgt, buf->dma_dir);
 }
 
 uint64_t *camsys_get_timestamp_addr(void *vaddr)
@@ -80,12 +118,14 @@ uint64_t *camsys_get_timestamp_addr(void *vaddr)
 }
 EXPORT_SYMBOL(camsys_get_timestamp_addr);
 
-void camsys_set_meta_stats_info(u32 dma_port, void *vaddr,
+void camsys_set_meta_stats_info(u32 dma_port, struct vb2_buffer *vb,
 				 struct mtk_raw_pde_config *pde_cfg)
 {
 	struct mtk_cam_uapi_meta_raw_stats_0 *stats0;
 	struct mtk_cam_uapi_meta_raw_stats_1 *stats1;
 	unsigned long offset;
+	unsigned int plane;
+	void *vaddr = vb2_plane_vaddr(vb, 0);
 
 	switch (dma_port) {
 	case MTKCAM_IPI_RAW_META_STATS_0:
@@ -106,11 +146,17 @@ void camsys_set_meta_stats_info(u32 dma_port, void *vaddr,
 					    &offset);
 			}
 		}
+        /* Use scp reserved cache buffer, do buffer cache sync after fill in meta payload */
+		for (plane = 0; plane < vb->num_planes; ++plane)
+			vb2_sync_for_device(vb->planes[plane].mem_priv);
 		break;
 	case MTKCAM_IPI_RAW_META_STATS_1:
 		stats1 = (struct mtk_cam_uapi_meta_raw_stats_1 *)vaddr;
 		offset = sizeof(*stats1);
 		set_payload(&stats1->af_stats.afo_buf, MTK_CAM_UAPI_AFO_MAX_BUF_SIZE, &offset);
+        /* Use scp reserved cache buffer, do buffer cache sync after fill in meta payload */
+		for (plane = 0; plane < vb->num_planes; ++plane)
+			vb2_sync_for_device(vb->planes[plane].mem_priv);
 		break;
 	case MTKCAM_IPI_RAW_META_STATS_2:
 		pr_info("stats 2 not support");
