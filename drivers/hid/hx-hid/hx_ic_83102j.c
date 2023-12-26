@@ -4287,6 +4287,46 @@ int himax_suspend(struct device *dev)
 	return 0;
 }
 
+void himax_shutdown(struct spi_device *spi)
+{
+	struct himax_ts_data *ts = spi_get_drvdata(spi);
+	int ret = 0;
+
+	I("enter");
+	if (!ts->initialized) {
+		E("init not ready, skip!");
+		return;
+	}
+	if (ts->suspended) {
+		I("Already suspended, skip...");
+		return;
+	}
+
+	himax_int_enable(ts, false);
+
+	if (!ts->use_irq) {
+		s32 cancel_state;
+
+		cancel_state = cancel_work_sync(&ts->work);
+		if (cancel_state)
+			himax_int_enable(ts, true);
+	}
+
+	atomic_set(&ts->suspend_mode, 1);
+
+	if (ts->pdata) {
+		if (ts->pdata->gpio_reset)
+			gpio_direction_output(ts->pdata->gpio_reset, 0);
+		if (ts->pdata->power_off_3v3) {
+			if (ts->pdata->vcca_supply)
+				ret = regulator_disable(ts->pdata->vcca_supply);
+		}
+	}
+
+	hx_hid_remove(ts);
+	I("END");
+}
+
 int himax_resume(struct device *dev)
 {
 	int ret = 0;
@@ -5118,6 +5158,7 @@ static struct spi_driver himax_hid_over_spi_driver = {
 	},
 	.probe =	himax_spi_drv_probe,
 	.remove =	himax_spi_drv_remove,
+	.shutdown =	himax_shutdown,
 };
 void himax_spi_drv_exit(void)
 {
