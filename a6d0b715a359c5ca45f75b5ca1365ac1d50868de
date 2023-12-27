@@ -22,6 +22,30 @@
       },
       "revId": "a6d0b715a359c5ca45f75b5ca1365ac1d50868de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab918d6_b1a65d03",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-12-27T00:12:36Z",
+      "side": 1,
+      "message": "Is that `1101:jumping to kernel` or another entry somewhere else?\n\n(Note that this is `cbmem` output from my DUT running a different build, not with this CL included.)\n```\n1040:finished storage device initialization            5,186,513 (2,017,569)\n1050:finished reading kernel from disk                 5,237,070 (50,557)\n1100:finished vboot kernel verification                5,247,555 (10,485)\n1101:jumping to kernel                                 5,265,353 (17,798)\n\nTotal Time: 5,265,848\n```\n\nAll the other `decompress` entries say \"ignore for x86\" (but maybe that\u0027s a lie?).\n\n```\ndewatt-rev4 ~ # cbmem | grep decompress\n  15:starting LZMA decompress (ignore for x86)         649,745 (5)\n  16:finished LZMA decompress (ignore for x86)         699,024 (49,279)\n  15:starting LZMA decompress (ignore for x86)         910,821 (3)\n  16:finished LZMA decompress (ignore for x86)         937,232 (26,411)\n  17:starting LZ4 decompress (ignore for x86)          942,749 (5)\n  18:finished LZ4 decompress (ignore for x86)          951,600 (8,851)\n  15:starting LZMA decompress (ignore for x86)         1,204,855 (14)\n  16:finished LZMA decompress (ignore for x86)         1,224,627 (19,772)\n```",
+      "parentUuid": "b7c777c5_0c44bbb7",
+      "range": {
+        "startLine": 26,
+        "startChar": 55,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "a6d0b715a359c5ca45f75b5ca1365ac1d50868de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
