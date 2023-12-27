@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82ae79a4_e400aca0",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/Makefile",
+        "patchSetId": 128
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-12-27T02:36:19Z",
+      "side": 1,
+      "message": "Should we remove this, too?",
+      "range": {
+        "startLine": 14,
+        "startChar": 43,
+        "endLine": 14,
+        "endChar": 67
+      },
+      "revId": "aec5ada9c96af4d87cb528640cad80e988a55c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
