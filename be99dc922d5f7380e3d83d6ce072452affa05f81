@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "287585b8_ef10cbb0",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 129
+      },
+      "lineNbr": 4801,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-12-27T08:22:30Z",
+      "side": 1,
+      "message": "Does the driver access these buffers? Are they only used by the SCP?",
+      "range": {
+        "startLine": 4794,
+        "startChar": 0,
+        "endLine": 4801,
+        "endChar": 65
+      },
+      "revId": "be99dc922d5f7380e3d83d6ce072452affa05f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
