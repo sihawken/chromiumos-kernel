@@ -1050,6 +1050,30 @@
       },
       "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ee0e00b_8586550d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4603,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2023-12-28T05:17:55Z",
+      "side": 1,
+      "message": "The purpose of these two memory devices is to distinguish between 32/34-bit iova. The iommu owner suggested this implementation. Generally, 32-bit iova is used, while 34-bit iova is only used in a few cases.",
+      "parentUuid": "d38f3fe2_8d503e76",
+      "range": {
+        "startLine": 4589,
+        "startChar": 10,
+        "endLine": 4603,
+        "endChar": 4
+      },
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
