@@ -579,7 +579,9 @@ static int gt97xx_probe(struct i2c_client *client)
 		goto err_clean_entity;
 	}
 
+	pm_runtime_set_active(dev);
 	pm_runtime_enable(dev);
+	pm_runtime_idle(dev);
 
 	ret = v4l2_async_register_subdev(&gt97xx->sd);
 	if (ret < 0) {
