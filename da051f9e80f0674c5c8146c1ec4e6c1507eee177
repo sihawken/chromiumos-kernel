@@ -1074,6 +1074,30 @@
       },
       "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff510f3_02f9e014",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4603,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-12-29T05:06:13Z",
+      "side": 1,
+      "message": "I see that both are 34-bit iova. However looking at the IOMMU driver, CODE is always under 4GB?\n\nAlso, memory regions / pools should be described with memory-region, which are then referenced by actual devices (such as the accelerator cores or remoteproc device). Is it possible to describe it in more detail and matching the hardware closer?\n\nWe can discuss on the issue tracker if you think this should be kept private for now.",
+      "parentUuid": "0ee0e00b_8586550d",
+      "range": {
+        "startLine": 4589,
+        "startChar": 10,
+        "endLine": 4603,
+        "endChar": 4
+      },
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
