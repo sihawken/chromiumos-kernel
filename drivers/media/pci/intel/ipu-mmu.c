@@ -349,18 +349,21 @@ static size_t l2_unmap(struct ipu_mmu_info *mmu_info, unsigned long iova,
 		return 0;
 	}
 
+	l2_pt = mmu_info->l2_pts[l1_idx];
 	for (l2_idx = (iova_start & ISP_L2PT_MASK) >> ISP_L2PT_SHIFT;
 	     (iova_start & ISP_L1PT_MASK) + (l2_idx << ISP_PAGE_SHIFT)
 	     < iova_start + size && l2_idx < ISP_L2PT_PTES; l2_idx++) {
-		l2_pt = mmu_info->l2_pts[l1_idx];
 		dev_dbg(mmu_info->dev,
 			"unmap l2 index %u with pteval 0x%10.10llx\n",
 			l2_idx, TBL_PHYS_ADDR(l2_pt[l2_idx]));
 		l2_pt[l2_idx] = mmu_info->dummy_page_pteval;
 
-		clflush_cache_range(&l2_pt[l2_idx], sizeof(l2_pt[l2_idx]));
 		unmapped++;
 	}
+
+	if (unmapped)
+		clflush_cache_range(&l2_pt[l2_idx - unmapped], sizeof(l2_pt[0]) * unmapped);
+
 	spin_unlock_irqrestore(&mmu_info->lock, flags);
 
 	return unmapped << ISP_PAGE_SHIFT;
@@ -677,10 +680,12 @@ size_t ipu_mmu_unmap(struct ipu_mmu_info *mmu_info, unsigned long iova,
 	 * or we hit an area that isn't mapped.
 	 */
 	while (unmapped < size) {
+		size_t remaining_size = size - unmapped;
 		size_t pgsize = ipu_mmu_pgsize(mmu_info->pgsize_bitmap,
-						iova, size - unmapped);
+						iova, remaining_size);
+		size_t pages = remaining_size / pgsize;
 
-		unmapped_page = __ipu_mmu_unmap(mmu_info, iova, pgsize);
+		unmapped_page = __ipu_mmu_unmap(mmu_info, iova, pgsize * pages);
 		if (!unmapped_page)
 			break;
 
@@ -727,18 +732,20 @@ int ipu_mmu_map(struct ipu_mmu_info *mmu_info, unsigned long iova,
 	while (size) {
 		size_t pgsize = ipu_mmu_pgsize(mmu_info->pgsize_bitmap,
 					       iova | paddr, size);
+		//size_t pages = size / pgsize;
+		size_t pages = 1;
 
 		dev_dbg(mmu_info->dev,
 			"mapping: iova 0x%lx pa %pa pgsize 0x%zx\n",
 			iova, &paddr, pgsize);
 
-		ret = __ipu_mmu_map(mmu_info, iova, paddr, pgsize);
+		ret = __ipu_mmu_map(mmu_info, iova, paddr, pgsize * pages);
 		if (ret)
 			break;
 
-		iova += pgsize;
-		paddr += pgsize;
-		size -= pgsize;
+		iova += pgsize * pages;
+		paddr += pgsize * pages;
+		size -= pgsize * pages;
 	}
 
 	/* unroll mapping in case something went wrong */
