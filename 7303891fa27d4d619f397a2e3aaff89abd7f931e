@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7092643_7583dea4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-01-02T12:05:13Z",
+      "side": 1,
+      "message": "Pending kalin@\u0027s review on the merge request.",
+      "revId": "7303891fa27d4d619f397a2e3aaff89abd7f931e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
