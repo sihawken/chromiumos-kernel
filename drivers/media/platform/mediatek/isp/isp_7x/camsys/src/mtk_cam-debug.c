@@ -356,34 +356,34 @@ static int mtk_cam_debug_dump_ctrl_set(struct mtk_cam_dump_buf_ctrl *ctrl,
 	struct mtk_cam_dump_ctrl_block *ctrl_block;
 	int ctrl_block_idx;
 
-	dev_info(ctrl->debug_fs->cam->dev,
-		 "%s:pipe_id(%d):to read req(%ld), start/end(%d)\n", __func__,
-		 ctrl->pipe_id, seq, start);
+//	dev_info(ctrl->debug_fs->cam->dev,
+//		 "%s:pipe_id(%d):to read req(%ld), start/end(%d)\n", __func__,
+//		 ctrl->pipe_id, seq, start);
 	mutex_lock(&ctrl->ctrl_lock);
 	ctrl_block_idx = mtk_cam_debug_find_dump_ctrl(ctrl, seq);
 	if (ctrl_block_idx < 0) {
-		dev_info(ctrl->debug_fs->cam->dev,
-			 "%s:pipe_id(%d): to read req(%ld) dump, start/end(%d), not found\n",
-			 __func__, ctrl->pipe_id, seq, start);
+//		dev_info(ctrl->debug_fs->cam->dev,
+//			 "%s:pipe_id(%d): to read req(%ld) dump, start/end(%d), not found\n",
+//			 __func__, ctrl->pipe_id, seq, start);
 		goto FAIL_RELEASE_LOCK;
 	}
 	ctrl_block = &ctrl->blocks[ctrl_block_idx];
 	if (start) {
 		if (atomic_read(&ctrl_block->state) != CTRL_BLOCK_STATE_READY) {
-			dev_info(ctrl->debug_fs->cam->dev,
-				 "%s:pipe_id(%d):to get req(%ld) dump failed, state(%d)\n",
-				__func__, ctrl->pipe_id, seq,
-				atomic_read(&ctrl_block->state));
+//			dev_info(ctrl->debug_fs->cam->dev,
+//				 "%s:pipe_id(%d):to get req(%ld) dump failed, state(%d)\n",
+//				__func__, ctrl->pipe_id, seq,
+//				atomic_read(&ctrl_block->state));
 			goto FAIL_RELEASE_LOCK;
 		}
 		atomic_set(&ctrl_block->state, CTRL_BLOCK_STATE_READ);
 		ctrl->cur_read = ctrl_block_idx;
 	} else {
 		if (atomic_read(&ctrl_block->state) != CTRL_BLOCK_STATE_READ) {
-			dev_info(ctrl->debug_fs->cam->dev,
-				 "%s:pipe_id(%d):to release req(%ld) dump failed, state(%d)\n",
-				 __func__, ctrl->pipe_id, seq,
-				 atomic_read(&ctrl_block->state));
+//			dev_info(ctrl->debug_fs->cam->dev,
+//				 "%s:pipe_id(%d):to release req(%ld) dump failed, state(%d)\n",
+//				 __func__, ctrl->pipe_id, seq,
+//				 atomic_read(&ctrl_block->state));
 			goto FAIL_RELEASE_LOCK;
 		}
 		ctrl->cur_read = -1;

@@ -969,6 +969,7 @@ static int gc08a3_set_ctrl(struct v4l2_ctrl *ctrl)
 		container_of(ctrl->handler, struct gc08a3, ctrls);
 	int ret = 0;
 	s64 exposure_max;
+	u64 val = 0;
 
 	if (ctrl->id == V4L2_CID_VBLANK) {
 		/* Update max exposure while meeting expected vblanking */
@@ -989,14 +990,19 @@ static int gc08a3_set_ctrl(struct v4l2_ctrl *ctrl)
 
 	switch (ctrl->id) {
 	case V4L2_CID_EXPOSURE:
+		ret = cci_read(gc08a3->regmap, GC08A3_FRAME_LENGTH_REG, &val, NULL);
+		dev_err(gc08a3->dev, "----exp:%d, framelength:%lld\n",ctrl->val, val);
+
 		ret = cci_write(gc08a3->regmap, GC08A3_EXP_REG, ctrl->val, NULL);
 		break;
 
 	case V4L2_CID_ANALOGUE_GAIN:
+			dev_err(gc08a3->dev, "----a_gain:%d\n",ctrl->val);
 		ret = cci_write(gc08a3->regmap, GC08A3_AGAIN_REG, ctrl->val, NULL);
 		break;
 
 	case V4L2_CID_VBLANK:
+				dev_err(gc08a3->dev, "----vb:%d, FL=%d\n",ctrl->val, gc08a3->cur_mode->height + ctrl->val);
 		ret = cci_write(gc08a3->regmap, GC08A3_FRAME_LENGTH_REG,
 				gc08a3->cur_mode->height + ctrl->val, NULL);
 		break;
