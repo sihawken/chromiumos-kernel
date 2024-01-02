@@ -46,6 +46,30 @@
       },
       "revId": "a6d0b715a359c5ca45f75b5ca1365ac1d50868de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5803f14b_0da05dfd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2024-01-02T16:29:36Z",
+      "side": 1,
+      "message": "The decompression happens in the kernel, so you would need to look at the kernel timestamps. I\u0027m not exactly sure where to look though. Maybe ask in chatty?",
+      "parentUuid": "bab918d6_b1a65d03",
+      "range": {
+        "startLine": 26,
+        "startChar": 55,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "a6d0b715a359c5ca45f75b5ca1365ac1d50868de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
