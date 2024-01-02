@@ -70,6 +70,30 @@
       },
       "revId": "a6d0b715a359c5ca45f75b5ca1365ac1d50868de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a81379a5_bbc57ff8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2024-01-02T17:54:00Z",
+      "side": 1,
+      "message": "Kernel decompression happens here:\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/229b20fab199756918860dc0e325087191423098:src/third_party/kernel/upstream/arch/x86/boot/compressed/misc.c;l\u003d377\n\nLooks like there are some debug statements to key off of. You could also probably just measure boot to login time?",
+      "parentUuid": "5803f14b_0da05dfd",
+      "range": {
+        "startLine": 26,
+        "startChar": 55,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "a6d0b715a359c5ca45f75b5ca1365ac1d50868de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
