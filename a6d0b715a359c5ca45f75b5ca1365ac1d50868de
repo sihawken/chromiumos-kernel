@@ -142,6 +142,30 @@
       },
       "revId": "a6d0b715a359c5ca45f75b5ca1365ac1d50868de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c4b014c_d6b0c9fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-01-02T21:28:05Z",
+      "side": 1,
+      "message": "`bootperf` performs a boot 20 times (10 iterations * 2) and then averages up the results.\n\nhttps://www.chromium.org/chromium-os/how-tos-and-troubleshooting/measuring-boot-time-performance/#running-the-test",
+      "parentUuid": "6dfcd9ed_28424303",
+      "range": {
+        "startLine": 26,
+        "startChar": 55,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "a6d0b715a359c5ca45f75b5ca1365ac1d50868de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
