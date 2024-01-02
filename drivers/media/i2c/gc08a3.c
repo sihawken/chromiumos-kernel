@@ -989,10 +989,12 @@ static int gc08a3_set_ctrl(struct v4l2_ctrl *ctrl)
 
 	switch (ctrl->id) {
 	case V4L2_CID_EXPOSURE:
+			dev_err(gc08a3->dev, "----exp:%d\n",ctrl->val);
 		ret = cci_write(gc08a3->regmap, GC08A3_EXP_REG, ctrl->val, NULL);
 		break;
 
 	case V4L2_CID_ANALOGUE_GAIN:
+			dev_err(gc08a3->dev, "----a_gain:%d\n",ctrl->val);
 		ret = cci_write(gc08a3->regmap, GC08A3_AGAIN_REG, ctrl->val, NULL);
 		break;
 
