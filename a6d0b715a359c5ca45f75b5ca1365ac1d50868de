@@ -94,6 +94,30 @@
       },
       "revId": "a6d0b715a359c5ca45f75b5ca1365ac1d50868de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f28caa7_5894b0ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-01-02T21:20:13Z",
+      "side": 1,
+      "message": "Here is the output of `bootperf` comparing `CONFIG_KERNEL_GZIP\u003dy` to `CONFIG_KERNEL_LZMA\u003dy`:\n\n## Base (`CONFIG_KERNEL_GZIP\u003dy`)\n```\n time  s%     dt  s%  event\n 2058  1%  +2058  1%  startup\n 2350  1%   +292  5%  splash_screen_visible\n 3289  2%   +939  4%  startup_done\n 4657  4%  +1368 13%  chrome_exec\n 4955  5%   +298 40%  wifi_registered\n 5208  6%   +253 25%  chrome_main\n 5701  5%   +493  5%  login\n 8999  3%  +3298  3%  network\n```\n\n## CONFIG_KERNEL_LZMA\u003dy\n```\n time  s%     dt  s%  event\n 2051  1%  +2051  1%  startup\n 2339  1%   +288  5%  splash_screen_visible\n 3272  2%   +933  4%  startup_done\n 4520  4%  +1248 12%  chrome_exec\n 4770  6%   +250 58%  wifi_registered\n 5004  6%   +234 24%  chrome_main\n 5502  6%   +498  4%  login\n 8817  3%  +3315  2%  network\n```\n\nLooks like boot to login is ~200msec quicker.",
+      "parentUuid": "a81379a5_bbc57ff8",
+      "range": {
+        "startLine": 26,
+        "startChar": 55,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "a6d0b715a359c5ca45f75b5ca1365ac1d50868de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
