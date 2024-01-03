@@ -75,6 +75,30 @@
       },
       "revId": "7757e0b5dda941d54a0b029a555e152f458beeaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edf265c6_d1e08c26",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-01-03T12:12:37Z",
+      "side": 1,
+      "message": "Done. You\u0027re correct. META related buffers are allocated from reserved memory.",
+      "parentUuid": "9715928c_c061ff74",
+      "range": {
+        "startLine": 1292,
+        "startChar": 0,
+        "endLine": 1293,
+        "endChar": 23
+      },
+      "revId": "7757e0b5dda941d54a0b029a555e152f458beeaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

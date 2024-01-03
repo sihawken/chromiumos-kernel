@@ -46,6 +46,30 @@
       },
       "revId": "ffa94758c9da19b99d968d224f70e443746fe554",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d8895c3_238c4d07",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-01-03T12:12:37Z",
+      "side": 1,
+      "message": "Removed link and format dynamic switch.",
+      "parentUuid": "06fb2a37_9ec26b51",
+      "range": {
+        "startLine": 600,
+        "startChar": 0,
+        "endLine": 603,
+        "endChar": 25
+      },
+      "revId": "ffa94758c9da19b99d968d224f70e443746fe554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
