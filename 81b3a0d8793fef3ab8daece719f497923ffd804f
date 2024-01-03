@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eab284e_e701eab6",
+        "filename": "drivers/soc/mediatek/apusys/Kconfig",
+        "patchSetId": 34
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-03T06:55:57Z",
+      "side": 1,
+      "message": "Not used anymore. Please drop.",
+      "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff2d479_041b7ab2",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-03T06:55:57Z",
+      "side": 1,
+      "message": "Please explicitly include `linux/arm-smccc.h` for `arm_smccc_smc()`.",
+      "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0843417d_4b04df69",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-03T06:55:57Z",
+      "side": 1,
+      "message": "Not used anymore. Please drop.",
+      "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19251720_21e5f715",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-03T06:55:57Z",
+      "side": 1,
+      "message": "Not used anymore. Please drop.",
+      "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdbdf63f_86006f26",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-03T06:55:57Z",
+      "side": 1,
+      "message": "I think this should be reversed? When the domain is powered up, the VSRAM supply is enabled, then the domain supply.",
+      "range": {
+        "startLine": 121,
+        "startChar": 10,
+        "endLine": 131,
+        "endChar": 2
+      },
+      "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
