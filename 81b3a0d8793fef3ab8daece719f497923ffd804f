@@ -37,6 +37,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49563fb5_79d3b093",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 34
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-03T09:30:18Z",
+      "side": 1,
+      "message": "Please drop the extra option. Just have the drivers have individual Kconfig options. This also makes it slightly easier to split up the drivers.\n\nFor example, in upstream, all the power domain drivers have been moved under `drivers/pmdomain`. And the middleware, after refactoring, will be moved under `drivers/accel`. `hw_logger` might follow middleware into `drivers/accel`.",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8f381b3_1a4d3947",
+        "filename": "drivers/soc/mediatek/apusys/Kconfig",
+        "patchSetId": 34
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-03T09:30:18Z",
+      "side": 1,
+      "message": "Drop the extra Kconfig option, as mentioned below.",
+      "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7eab284e_e701eab6",
         "filename": "drivers/soc/mediatek/apusys/Kconfig",
         "patchSetId": 34
@@ -48,6 +88,29 @@
       "writtenOn": "2024-01-03T06:55:57Z",
       "side": 1,
       "message": "Not used anymore. Please drop.",
+      "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fac2db8f_97ff728f",
+        "filename": "drivers/soc/mediatek/apusys/Kconfig",
+        "patchSetId": 34
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-03T09:30:18Z",
+      "side": 1,
+      "message": "This driver doesn\u0027t work if PM is not enabled. It needs to be able to expose power domains for the consumers.\n\n```suggestion\n\tdepends on PM\n\tselect PM_GENERIC_DOMAINS\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 32
+      },
       "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
