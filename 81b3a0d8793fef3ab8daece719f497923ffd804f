@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85938ba6_4a155a76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 34
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-03T07:12:51Z",
+      "side": 1,
+      "message": "Please add the following tags:\n\n```\nBUG\u003db:317165464\nTEST\u003d\u003chowever you tested the CLs\u003e\nUPSTREAM-TASK\u003db:317165464\n```",
+      "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73bcece5_5c576683",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 34
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-03T07:12:51Z",
+      "side": 1,
+      "message": "Please add your \"Signed-off-by\".",
+      "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7eab284e_e701eab6",
         "filename": "drivers/soc/mediatek/apusys/Kconfig",
         "patchSetId": 34
