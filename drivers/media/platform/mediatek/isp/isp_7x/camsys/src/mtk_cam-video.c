@@ -136,9 +136,10 @@ static int mtk_cam_vb2_queue_setup(struct vb2_queue *vq,
 static int mtk_cam_vb2_buf_init(struct vb2_buffer *vb)
 {
 	struct mtk_cam_video_device *node = mtk_cam_vbq_to_vdev(vb->vb2_queue);
-	struct device *dev = vb->vb2_queue->dev;
 	struct mtk_cam_buffer *buf;
-	struct iommu_domain *domain;
+	struct mtk_cam_device *cam = vb2_get_drv_priv(vb->vb2_queue);
+	struct device *dev = cam->raw.devs[0];
+	dma_addr_t addr;
 
 	buf = mtk_cam_vb2_buf_to_dev_buf(vb);
 	buf->daddr = vb2_dma_contig_plane_dma_addr(vb, 0);
@@ -148,8 +149,15 @@ static int mtk_cam_vb2_buf_init(struct vb2_buffer *vb)
 	if (!node->desc.smem_alloc)
 		return 0;
 
-	domain = iommu_get_domain_for_dev(dev);
-	buf->scp_addr = iommu_iova_to_phys(domain, buf->daddr);
+	/* Use coherent address to get iova address */
+	addr = dma_map_resource(dev, buf->daddr, vb->planes[0].length,
+				DMA_BIDIRECTIONAL, DMA_ATTR_SKIP_CPU_SYNC);
+	if (dma_mapping_error(dev, addr)) {
+		dev_err(dev, "failed to map addr:%pad\n", &buf->daddr);
+		return -EFAULT;
+	}
+	buf->scp_addr = buf->daddr;
+	buf->daddr = addr;
 
 	return 0;
 }
@@ -1295,25 +1303,13 @@ int mtk_cam_video_register(struct mtk_cam_video_device *video,
 			break;
 		}
 	} else {
-		switch (video->desc.id) {
-		case MTK_RAW_YUVO_1_OUT:
-		case MTK_RAW_YUVO_2_OUT:
-		case MTK_RAW_YUVO_3_OUT:
-		case MTK_RAW_YUVO_4_OUT:
-		case MTK_RAW_YUVO_5_OUT:
-		case MTK_RAW_DRZS4NO_1_OUT:
-		case MTK_RAW_DRZS4NO_2_OUT:
-		case MTK_RAW_DRZS4NO_3_OUT:
-		case MTK_RAW_RZH1N2TO_1_OUT:
-		case MTK_RAW_RZH1N2TO_2_OUT:
-		case MTK_RAW_RZH1N2TO_3_OUT:
-			/* should have a better implementation here */
+		if (video->desc.smem_alloc)
+			/* reserved memory */
+			q->dev = cam->dev;
+		else if (is_yuv_node(video->desc.id))
 			q->dev = cam->raw.yuvs[0];
-			break;
-		default:
+		else
 			q->dev = cam->raw.devs[0];
-			break;
-		}
 	}
 
 	q->supports_requests = true;

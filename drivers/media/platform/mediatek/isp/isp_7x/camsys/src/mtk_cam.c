@@ -4652,26 +4652,13 @@ struct mtk_cam_ctx *mtk_cam_start_ctx(struct mtk_cam_device *cam,
 			break;
 		}
 	} else {
-		switch (node->desc.id) {
-		case MTK_RAW_YUVO_1_OUT:
-		case MTK_RAW_YUVO_2_OUT:
-		case MTK_RAW_YUVO_3_OUT:
-		case MTK_RAW_YUVO_4_OUT:
-		case MTK_RAW_YUVO_5_OUT:
-		case MTK_RAW_DRZS4NO_1_OUT:
-		case MTK_RAW_DRZS4NO_2_OUT:
-		case MTK_RAW_DRZS4NO_3_OUT:
-		case MTK_RAW_RZH1N2TO_1_OUT:
-		case MTK_RAW_RZH1N2TO_2_OUT:
-		case MTK_RAW_RZH1N2TO_3_OUT:
-			/* should have a better implementation here */
+		if (is_yuv_node(node->desc.id)) {
 			dev = cam->raw.yuvs[0];
-			break;
-		default:
+		} else {
 			dev = cam->raw.devs[0];
-			break;
 		}
 	}
+
 	ret = mtk_cam_working_buf_pool_init(ctx, dev);
 	if (ret) {
 		dev_info(cam->dev, "failed to reserve DMA memory:%d\n", ret);
@@ -4739,8 +4726,6 @@ struct mtk_cam_ctx *mtk_cam_start_ctx(struct mtk_cam_device *cam,
 		case MEDIA_ENT_F_PROC_VIDEO_PIXEL_FORMATTER: /* pipeline */
 			if (i >= MAX_PIPES_PER_STREAM)
 				continue;
-				//goto fail_stop_pipeline;
-
 			target_sd = ctx->pipe_subdevs + i;
 			i++;
 			break;
@@ -4815,24 +4800,10 @@ void mtk_cam_stop_ctx(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *node
 			break;
 		}
 	} else {
-		switch (node->desc.id) {
-		case MTK_RAW_YUVO_1_OUT:
-		case MTK_RAW_YUVO_2_OUT:
-		case MTK_RAW_YUVO_3_OUT:
-		case MTK_RAW_YUVO_4_OUT:
-		case MTK_RAW_YUVO_5_OUT:
-		case MTK_RAW_DRZS4NO_1_OUT:
-		case MTK_RAW_DRZS4NO_2_OUT:
-		case MTK_RAW_DRZS4NO_3_OUT:
-		case MTK_RAW_RZH1N2TO_1_OUT:
-		case MTK_RAW_RZH1N2TO_2_OUT:
-		case MTK_RAW_RZH1N2TO_3_OUT:
-			/* should have a better implementation here */
+		if (is_yuv_node(node->desc.id)) {
 			dev = cam->raw.yuvs[0];
-			break;
-		default:
+		} else {
 			dev = cam->raw.devs[0];
-			break;
 		}
 	}
 
@@ -5032,24 +5003,10 @@ int mtk_cam_ctx_stream_on(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *
 				break;
 			}
 		} else {
-			switch (node->desc.id) {
-			case MTK_RAW_YUVO_1_OUT:
-			case MTK_RAW_YUVO_2_OUT:
-			case MTK_RAW_YUVO_3_OUT:
-			case MTK_RAW_YUVO_4_OUT:
-			case MTK_RAW_YUVO_5_OUT:
-			case MTK_RAW_DRZS4NO_1_OUT:
-			case MTK_RAW_DRZS4NO_2_OUT:
-			case MTK_RAW_DRZS4NO_3_OUT:
-			case MTK_RAW_RZH1N2TO_1_OUT:
-			case MTK_RAW_RZH1N2TO_2_OUT:
-			case MTK_RAW_RZH1N2TO_3_OUT:
-				/* should have a better implementation here */
+			if (is_yuv_node(node->desc.id)) {
 				mem_dev = cam->raw.yuvs[0];
-				break;
-			default:
+			} else {
 				mem_dev = cam->raw.devs[0];
-				break;
 			}
 		}
 
@@ -5373,24 +5330,10 @@ int mtk_cam_ctx_stream_off(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device 
 				break;
 			}
 		} else {
-			switch (node->desc.id) {
-			case MTK_RAW_YUVO_1_OUT:
-			case MTK_RAW_YUVO_2_OUT:
-			case MTK_RAW_YUVO_3_OUT:
-			case MTK_RAW_YUVO_4_OUT:
-			case MTK_RAW_YUVO_5_OUT:
-			case MTK_RAW_DRZS4NO_1_OUT:
-			case MTK_RAW_DRZS4NO_2_OUT:
-			case MTK_RAW_DRZS4NO_3_OUT:
-			case MTK_RAW_RZH1N2TO_1_OUT:
-			case MTK_RAW_RZH1N2TO_2_OUT:
-			case MTK_RAW_RZH1N2TO_3_OUT:
-				/* should have a better implementation here */
+			if (is_yuv_node(node->desc.id)) {
 				dev = cam->raw.yuvs[0];
-				break;
-			default:
+			} else {
 				dev = cam->raw.devs[0];
-				break;
 			}
 		}
 		mtk_cam_img_working_buf_pool_release(ctx, dev);
