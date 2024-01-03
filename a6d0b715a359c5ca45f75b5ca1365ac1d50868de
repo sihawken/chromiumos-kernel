@@ -166,6 +166,30 @@
       },
       "revId": "a6d0b715a359c5ca45f75b5ca1365ac1d50868de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e60139c7_48f605ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2024-01-03T16:44:40Z",
+      "side": 1,
+      "message": "Hmm. I\u0027m not sold on the results. I don\u0027t understand why the `dt` numbers are marginally better across the board. Can you profile the time it takes to just decompress the kernel? Kernel decompression should occur before the `startup` event. By those numbers, kernel decompression is 7ms faster for LZMA.",
+      "parentUuid": "2c4b014c_d6b0c9fd",
+      "range": {
+        "startLine": 26,
+        "startChar": 55,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "a6d0b715a359c5ca45f75b5ca1365ac1d50868de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
