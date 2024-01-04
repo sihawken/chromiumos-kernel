@@ -214,6 +214,30 @@
       },
       "revId": "a6d0b715a359c5ca45f75b5ca1365ac1d50868de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ca3184_0c1aaee3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2024-01-04T17:34:45Z",
+      "side": 1,
+      "message": "\u003e Enabling debug messages like you suggested before is not viable, since they are only output to serial which drastically increases the overhead drowning out any changes.\n\nOne could call `ktime_get_ns()` before and after the decompression and then print the difference once w/o enabling the other debug statements.\n\n\u003e Also, we aren\u0027t expecting a huge change in either direction here, we just want to make sure things aren\u0027t obviously broken.\n\nFair enough. I just wanted to have more confidence as the `bootperf` results don\u0027t make sense to me.\n\n\u003e since we still gain the FW and file size improvements.\n\nWhat\u0027s the priority? FW size reduction or boot time improvements? The design doc points to the latter. If so, LZ4 is supposed to be larger, but quicker to decompress. It may be worth exploring as the original number didn\u0027t take into kernel decompression time.\n\n\u003e It\u0027s a simple change; can you pull it in and give it a shot yourself? \n\nSure. I can profile decompression time using the method mentioned above. There are a few other items I need to take care of first though.",
+      "parentUuid": "6588c1e5_409a65a1",
+      "range": {
+        "startLine": 26,
+        "startChar": 55,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "a6d0b715a359c5ca45f75b5ca1365ac1d50868de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
