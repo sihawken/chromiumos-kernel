@@ -190,6 +190,30 @@
       },
       "revId": "a6d0b715a359c5ca45f75b5ca1365ac1d50868de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6588c1e5_409a65a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-01-04T16:58:11Z",
+      "side": 1,
+      "message": "\u003e  Can you profile the time it takes to just decompress the kernel?\n\nCan you provide tools for that?\n\nEnabling debug messages like you suggested before is not viable, since they are only output to serial which drastically increases the overhead drowning out any changes.\n\nAlso, we aren\u0027t expecting a huge change in either direction here, we just want to make sure things aren\u0027t obviously broken. Even no change at all to these values should justify taking the CL (in my opinion), since we still gain the FW and file size improvements.\n\nIt\u0027s a simple change; can you pull it in and give it a shot yourself? These were my steps:\n\n1. `cros_sdk cros flash ssh://172.16.243.76 xbuddy://remote/guybrush/latest/test`\n1. `cros_sdk cros build-packages --board\u003dguybrush chromeos-kernel-5_10 \u0026\u0026 cros_sdk ./update_kernel.sh --board\u003dguybrush --remote\u003d172.16.243.76`\n1. `mkdir -p ~/bootdata/bootperf.sample/`\n1. `bootperf -o ~/bootdata/bootperf.sample 172.16.243.76 2`\n1. `showbootdata ~/bootdata/bootperf.sample`\n1. `cros_sdk cros-workon --board\u003dguybrush start sys-kernel/chromeos-kernel-5_10`\n1. `git fetch https://chromium.googlesource.com/chromiumos/third_party/kernel refs/changes/84/5152584/1 \u0026\u0026 git cherry-pick FETCH_HEAD`\n  - Run this in `src/third_party/kernel/v5.10` to CP the patch.\n1. `cros_sdk cros build-packages --board\u003dguybrush chromeos-kernel-5_10 \u0026\u0026 cros_sdk ./update_kernel.sh --board\u003dguybrush --remote\u003d172.16.243.76`\n1. `mkdir -p ~/bootdata/bootperf.sample/`\n1. `bootperf -o ~/bootdata/bootperf.sample 172.16.243.76 2`\n1. `showbootdata ~/bootdata/bootperf.sample`",
+      "parentUuid": "e60139c7_48f605ef",
+      "range": {
+        "startLine": 26,
+        "startChar": 55,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "a6d0b715a359c5ca45f75b5ca1365ac1d50868de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
