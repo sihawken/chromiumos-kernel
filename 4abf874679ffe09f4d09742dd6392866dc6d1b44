@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bba11b4_ab8f4742",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-drv.c",
+        "patchSetId": 110
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-01-05T09:22:49Z",
+      "side": 1,
+      "message": "I think the memory allocated by devm_kcalloc will be released while encounter an error or the device is removed.",
+      "parentUuid": "34911957_53726ed9",
+      "revId": "4abf874679ffe09f4d09742dd6392866dc6d1b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5324e7c0_2a61f782",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-hw.h",
         "patchSetId": 110
