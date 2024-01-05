@@ -372,6 +372,7 @@ struct icc_node_data *of_icc_get_from_provider(struct of_phandle_args *spec)
 	}
 	mutex_unlock(&icc_lock);
 
+<<<<<<< HEAD   (d90efe BACKPORT: wifi: mt76: mt7921: introduce remain_on_channel su)
 	if (IS_ERR(node))
 		return ERR_CAST(node);
 
@@ -383,6 +384,12 @@ struct icc_node_data *of_icc_get_from_provider(struct of_phandle_args *spec)
 	}
 
 	return data;
+=======
+	if (!node)
+		return ERR_PTR(-EINVAL);
+
+	return node;
+>>>>>>> BRANCH (4fa400 Linux 5.4.266-rc1)
 }
 EXPORT_SYMBOL_GPL(of_icc_get_from_provider);
 
