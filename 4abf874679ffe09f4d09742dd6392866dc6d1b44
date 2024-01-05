@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36049f25_c9fde215",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-drv.c",
+        "patchSetId": 110
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-01-05T06:26:59Z",
+      "side": 1,
+      "message": "Remove treating NULL as a failure.\n\nI added a detach_pm process when error happens, it would detech the pm_domains that have been attached.\nWhen pm_attach return -EPROBE_DEFER, probe process should be defer and retry by kernel, am I right? or do we need other process to handle -EPROBE_DEFER?",
+      "parentUuid": "2f228140_a78f9062",
+      "revId": "4abf874679ffe09f4d09742dd6392866dc6d1b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5324e7c0_2a61f782",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-hw.h",
         "patchSetId": 110
