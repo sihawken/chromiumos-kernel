@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e254c75b_18c3b3be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-01-08T15:59:12Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8759467034786752017) is being automatically retried for the following reasons:\n- Some tests are now retryable:nissa-cq.hw.bvt-tast-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "75b88f110a9b3de0c9a63ce6bc16a4f393efaad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
