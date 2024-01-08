@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6536cb78_5785586d",
+        "filename": "include/media/v4l2-subdev.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-01-08T15:19:36Z",
+      "side": 1,
+      "message": "I agree. Should I still mention the other query_dv_timings in the description? (comment above)",
+      "parentUuid": "6600e321_587f0c6a",
+      "revId": "5cc8b0904a18da49f89f5d1a9e9610a945ff064b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c8df0fa_0ab76e32",
         "filename": "include/media/v4l2-subdev.h",
         "patchSetId": 1
