@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6600e321_587f0c6a",
+        "filename": "include/media/v4l2-subdev.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2024-01-08T13:14:03Z",
+      "side": 1,
+      "message": "I think this can be just query_dv_timings, since the other \"query_dv_timings\" is in a different struct.",
+      "revId": "5cc8b0904a18da49f89f5d1a9e9610a945ff064b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c8df0fa_0ab76e32",
         "filename": "include/media/v4l2-subdev.h",
         "patchSetId": 1
