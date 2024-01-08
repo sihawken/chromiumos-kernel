@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e21cec9_93a1f312",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-01-08T19:44:04Z",
+      "side": 1,
+      "message": "Moving forward. No obvious reason to hold this CL, and it does appear to fix a real bug.",
+      "revId": "9a4b0b7343c8dd82a68e98e6bc489ff74a17b292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
