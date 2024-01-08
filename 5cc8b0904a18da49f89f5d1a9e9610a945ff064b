@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65d12ec1_58795941",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-01-08T16:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7c008dc_325d09e7",
+      "revId": "5cc8b0904a18da49f89f5d1a9e9610a945ff064b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa162fbc_0f3a238c",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-01-08T12:31:49Z",
       "side": 1,
       "message": "Please mention query_dv_timings here.",
+      "revId": "5cc8b0904a18da49f89f5d1a9e9610a945ff064b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caaae971_d92bf476",
+        "filename": "include/media/v4l2-subdev.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-01-08T16:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa162fbc_0f3a238c",
       "revId": "5cc8b0904a18da49f89f5d1a9e9610a945ff064b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c55a8752_e7e5c9b6",
+        "filename": "include/media/v4l2-subdev.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-01-08T16:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26b8b0d9_1b9d9ff3",
+      "revId": "5cc8b0904a18da49f89f5d1a9e9610a945ff064b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c8df0fa_0ab76e32",
@@ -101,6 +155,24 @@
       "writtenOn": "2024-01-08T12:31:49Z",
       "side": 1,
       "message": "Suggestion:\n\nPass pad as a separate argument here.\nThis way you won\u0027t have to declare a dedicated structure for this.",
+      "revId": "5cc8b0904a18da49f89f5d1a9e9610a945ff064b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ac1639_090cf852",
+        "filename": "include/media/v4l2-subdev.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-01-08T16:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c8df0fa_0ab76e32",
       "revId": "5cc8b0904a18da49f89f5d1a9e9610a945ff064b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
