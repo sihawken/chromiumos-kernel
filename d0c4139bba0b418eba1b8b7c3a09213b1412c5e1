@@ -22,6 +22,30 @@
       },
       "revId": "d0c4139bba0b418eba1b8b7c3a09213b1412c5e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "675fd0d0_d081c3f0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-08T10:07:02Z",
+      "side": 1,
+      "message": "nvm, I think we don\u0027t have a fixed rule for this... `mt8188-geralt-ciri` also makes sense as that better describe the relationship between the ref and oem devices.\n\nOTOH I would have rather had it use the new name from the beginning, but we can fix it up afterwards.\n\n+giver@ for ref since he\u0027s working on the DT rebase.",
+      "parentUuid": "5a6b938f_78f5220b",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "d0c4139bba0b418eba1b8b7c3a09213b1412c5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
