@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d79ab2_80b1669a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-01-09T15:12:16Z",
+      "side": 1,
+      "message": "Mostly just a rubber stamp since I don\u0027t think we really care too much.",
+      "revId": "8d2c186ff7d6d24ef7fdb8963372f04f799952ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
