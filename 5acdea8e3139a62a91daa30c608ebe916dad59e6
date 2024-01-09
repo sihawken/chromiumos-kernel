@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3260dc69_edb4ff89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-09T08:01:47Z",
+      "side": 1,
+      "message": "Changes requested in this comment are to be combined with changes requested in CL:5048412.",
+      "revId": "5acdea8e3139a62a91daa30c608ebe916dad59e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d516c9_e1f46e1a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-evb.dts",
+        "patchSetId": 20
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-09T08:01:47Z",
+      "side": 1,
+      "message": "Drop.",
+      "range": {
+        "startLine": 76,
+        "startChar": 7,
+        "endLine": 81,
+        "endChar": 0
+      },
+      "revId": "5acdea8e3139a62a91daa30c608ebe916dad59e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bee71d9b_27b2ae7d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dts",
+        "patchSetId": 20
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-09T08:01:47Z",
+      "side": 1,
+      "message": "Drop.",
+      "range": {
+        "startLine": 240,
+        "startChar": 6,
+        "endLine": 245,
+        "endChar": 0
+      },
+      "revId": "5acdea8e3139a62a91daa30c608ebe916dad59e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5e8fa29_303cdb96",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 20
+      },
+      "lineNbr": 2516,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-09T08:01:47Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\tapu_pwr_rx {\n\t\t\t\tcompatible \u003d \"mediatek,apupwr-rx-rpmsg\";\n\t\t\t\tmediatek,rpmsg-name \u003d \"apupwr-rx-rpmsg\";\n\t\t\t\tmediatek,apu-thermal-zones \u003d \"apu\";\n\t\t\t};\n\n```",
+      "range": {
+        "startLine": 2512,
+        "startChar": 1,
+        "endLine": 2516,
+        "endChar": 0
+      },
+      "revId": "5acdea8e3139a62a91daa30c608ebe916dad59e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f78010de_d5b1c896",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 20
+      },
+      "lineNbr": 2576,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-09T08:01:47Z",
+      "side": 1,
+      "message": "Drop.",
+      "range": {
+        "startLine": 2570,
+        "startChar": 0,
+        "endLine": 2576,
+        "endChar": 0
+      },
+      "revId": "5acdea8e3139a62a91daa30c608ebe916dad59e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
