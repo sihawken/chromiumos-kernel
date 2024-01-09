@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "413538cc_70f919c1",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-drv.c",
+        "patchSetId": 110
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-01-09T00:56:35Z",
+      "side": 1,
+      "message": "I see. Thanks for the pointer.",
+      "parentUuid": "2671d257_529989a9",
+      "revId": "4abf874679ffe09f4d09742dd6392866dc6d1b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5324e7c0_2a61f782",
