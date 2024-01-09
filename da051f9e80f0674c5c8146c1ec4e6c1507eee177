@@ -1098,6 +1098,30 @@
       },
       "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c92f9e4a_69d6ff1f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4603,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2024-01-09T07:32:28Z",
+      "side": 1,
+      "message": "We keep it for 8188 downstream as discussion.",
+      "parentUuid": "fff510f3_02f9e014",
+      "range": {
+        "startLine": 4589,
+        "startChar": 10,
+        "endLine": 4603,
+        "endChar": 4
+      },
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
