@@ -619,6 +619,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de94082c_be375f31",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4172,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-09T08:52:23Z",
+      "side": 1,
+      "message": "But what about access to its registers?\n\nThis is about what this hardware block needs directly. If it needs the power domain to operate or be accessed, it needs to be described. Implicit dependencies are bad, because the implementation (driver combination) may work now, but may change in the future and break.\n\nSuppose the APU is not running, but the driver preconfigures the HW logger. Will that succeed or not?",
+      "parentUuid": "e4a1c9a9_5300789a",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5eb5f7f_9795c5df",
         "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
         "patchSetId": 12
