@@ -16,6 +16,23 @@
       "message": "Suggestion: \u0027Add a pad variant\u0027",
       "revId": "05f9eabb4ecdbfb1b3908b66d4aaba195c09cdf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da122724_fb223294",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2024-01-09T08:43:40Z",
+      "side": 1,
+      "message": "IMO ready to be sent to the lists, but we might want to have someone else take a look at it.",
+      "revId": "05f9eabb4ecdbfb1b3908b66d4aaba195c09cdf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
