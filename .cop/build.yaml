@@ -22,6 +22,7 @@ steps:
         ./scripts/config -e CONFIG_MEMFD_CREATE -e CONFIG_DMA_SHARED_BUFFER -e CONFIG_UDMABUF
         ./scripts/config -d CONFIG_WERROR
         make olddefconfig
+        cat .config
 - name: 'gcr.io/cloud-builders/git'
   entrypoint: 'bash'
   id: 'makepatch'
