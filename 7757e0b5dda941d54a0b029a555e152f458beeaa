@@ -123,6 +123,30 @@
       },
       "revId": "7757e0b5dda941d54a0b029a555e152f458beeaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8432f978_39c6ce28",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-01-10T06:37:29Z",
+      "side": 1,
+      "message": "Umm... As you said, tinymw only support DMA_HEAP allocations.\nI did a simple unit test of MMAP META buffers, I checked the buffers are requested, queried and mmap successfully. And I add some log in kernel when allocating the MMAP buffer to confirm the physical address is within the reserved memory range.",
+      "parentUuid": "9fa534b4_721d7a2e",
+      "range": {
+        "startLine": 1292,
+        "startChar": 0,
+        "endLine": 1293,
+        "endChar": 23
+      },
+      "revId": "7757e0b5dda941d54a0b029a555e152f458beeaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
