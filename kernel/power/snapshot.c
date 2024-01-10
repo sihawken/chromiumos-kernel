@@ -166,6 +166,9 @@ static struct linked_page *safe_pages_list;
 /* Pointer to an auxiliary buffer (1 page) */
 static void *buffer;
 
+/* Pointer to a zero page */
+static void *zero_page;
+
 #define PG_ANY		0
 #define PG_SAFE		1
 #define PG_UNSAFE_CLEAR	1
@@ -2620,11 +2623,13 @@ static int prepare_image(struct memory_bitmap *new_bm, struct memory_bitmap *bm,
  * Get the address that snapshot_write_next() should return to its caller to
  * write to.
  */
-static void *get_buffer(struct memory_bitmap *bm, struct chain_allocator *ca)
+static void *get_buffer(struct memory_bitmap *bm, struct memory_bitmap *zero_bm,
+		struct chain_allocator *ca)
 {
 	struct pbe *pbe;
 	struct page *page;
 	unsigned long pfn = memory_bm_next_pfn(bm);
+	bool page_is_zero;
 
 	if (pfn == BM_END_OF_MAP)
 		return ERR_PTR(-EFAULT);
@@ -2633,12 +2638,23 @@ static void *get_buffer(struct memory_bitmap *bm, struct chain_allocator *ca)
 	if (PageHighMem(page))
 		return get_highmem_page_buffer(page, ca);
 
-	if (swsusp_page_is_forbidden(page) && swsusp_page_is_free(page))
+	page_is_zero = memory_bm_test_bit(zero_bm, memory_bm_get_current(bm));
+	if (swsusp_page_is_forbidden(page) && swsusp_page_is_free(page)) {
 		/*
 		 * We have allocated the "original" page frame and we can
 		 * use it directly to store the loaded page.
 		 */
+		if (page_is_zero) {
+			memset(page_address(page), 0, PAGE_SIZE);
+			/*
+			 * Returning the zero page tells the caller that nothing
+			 * further needs to happen.
+			 */
+			return zero_page;
+		}
+
 		return page_address(page);
+	}
 
 	/*
 	 * The "original" page frame has not been allocated and we have to
@@ -2650,7 +2666,13 @@ static void *get_buffer(struct memory_bitmap *bm, struct chain_allocator *ca)
 		return ERR_PTR(-ENOMEM);
 	}
 	pbe->orig_address = page_address(page);
-	pbe->address = __get_safe_page(ca->gfp_mask);
+
+	/*
+	 * If the page was a zero page, to avoid extra memsets/copies point to
+	 * the zero_page and it will be copied into place in core_restore_code.
+	 */
+	pbe->address = page_is_zero ? zero_page : __get_safe_page(ca->gfp_mask);
+
 	if (!pbe->address)
 		return ERR_PTR(-ENOMEM);
 	pbe->next = restore_pblist;
@@ -2721,30 +2743,31 @@ next:
 			if (error)
 				return error;
 
+			zero_page = get_image_page(GFP_RESUME | __GFP_ZERO, PG_SAFE);
 			chain_init(&ca, GFP_RESUME, PG_SAFE);
 			memory_bm_position_reset(&orig_bm);
 			memory_bm_position_reset(&zero_bm);
 			restore_pblist = NULL;
-			handle->buffer = get_buffer(&orig_bm, &ca);
+			handle->buffer = get_buffer(&orig_bm, &zero_bm, &ca);
 			if (IS_ERR(handle->buffer))
 				return PTR_ERR(handle->buffer);
 		}
 	} else {
 		copy_last_highmem_page();
 		hibernate_restore_protect_page(handle->buffer);
-		handle->buffer = get_buffer(&orig_bm, &ca);
+		handle->buffer = get_buffer(&orig_bm, &zero_bm, &ca);
 		if (IS_ERR(handle->buffer))
 			return PTR_ERR(handle->buffer);
 	}
 	handle->sync_read = (handle->buffer == buffer);
 	handle->cur++;
 
-	/* Zero pages were not included in the image, memset it and move on. */
-	if ((handle->cur > (nr_meta_pages + 1)) &&
-			memory_bm_test_bit(&zero_bm, memory_bm_get_current(&orig_bm))) {
-		memset(handle->buffer, 0, PAGE_SIZE);
+	/*
+	 * If get buffer returns zero_page either the page was already zero
+	 * filled or it will be copied from the zero page in core_restore code.
+	 */
+	if ((handle->cur > (nr_meta_pages + 1)) && handle->buffer == zero_page)
 		goto next;
-	}
 
 	return PAGE_SIZE;
 }
