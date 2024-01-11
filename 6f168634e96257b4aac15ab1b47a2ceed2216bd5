@@ -16,6 +16,24 @@
       "message": "nit nit nit: might be helpful to put in commit the bump in size to the kernels:\n```\n-rw-r--r--. 1 root root 48K Jan  2 08:04 /lib/modules/5.15.145-21386-g350ced6ff13d/kernel/fs/erofs/erofs.ko.gz\n```",
       "revId": "6f168634e96257b4aac15ab1b47a2ceed2216bd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08027235_5fcb45ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2024-01-11T23:19:34Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "7181d7ac_befc3d3f",
+      "revId": "6f168634e96257b4aac15ab1b47a2ceed2216bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
