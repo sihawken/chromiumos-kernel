@@ -16,6 +16,24 @@
       "message": "Can you double check, while I think this call order is right, in absence of LAT_ARCH the call order is the opposite:\n\n```\n           if (!IS_VDEC_LAT_ARCH(dev-\u003evdec_pdata-\u003ehw_arch) ||\n            ctx-\u003ecurrent_codec \u003d\u003d V4L2_PIX_FMT_VP8_FRAME) {\n                v4l2_m2m_buf_done_and_job_finish(dev-\u003em2m_dev_dec, ctx-\u003em2m_ctx, state);\n                if (src_buf_req)\n                        v4l2_ctrl_request_complete(src_buf_req, \u0026ctx-\u003ectrl_hdl);\n```\n\n\nI think both code path should have the exact same call order. Change is fine otherwise.",
       "revId": "761d62ccd73c704e97cc0181773b2ac8fe40f643",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efffd9f5_813762c9",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2024-01-11T01:30:16Z",
+      "side": 1,
+      "message": "Hi Nicolas,\n\nYes, you are right. Need to change the order for non-lat architecture in mtk_vdec_work.",
+      "parentUuid": "616f363e_54ee6114",
+      "revId": "761d62ccd73c704e97cc0181773b2ac8fe40f643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
