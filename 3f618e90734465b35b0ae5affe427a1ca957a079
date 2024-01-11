@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0908cfb7_b21097ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-01-11T21:10:12Z",
+      "side": 1,
+      "message": "Do we even have eMMC that we can freely test firmware upgrade/downgrade anymore?",
+      "revId": "3f618e90734465b35b0ae5affe427a1ca957a079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
