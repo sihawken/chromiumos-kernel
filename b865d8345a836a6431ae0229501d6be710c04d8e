@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc26005f_10bf4d8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-11T03:30:17Z",
+      "side": 1,
+      "message": "`FIXUP: BACKPORT: FROMLIST: soc: mediatek: mtk-socinfo: Add driver for getting chip information`",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 81
+      },
+      "revId": "b865d8345a836a6431ae0229501d6be710c04d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c3b18a1_ff121a59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-11T03:30:17Z",
+      "side": 1,
+      "message": "Please provided rationale.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "b865d8345a836a6431ae0229501d6be710c04d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "25ff71fe_7691ea85",
@@ -14,6 +60,23 @@
       "writtenOn": "2024-01-11T02:26:26Z",
       "side": 1,
       "message": "Jason \u0026 Kiwi, as we messaged in chat, please try out something similar to https://chromium-review.googlesource.com/c/chromiumos/overlays/chromiumos-overlay/+/3933479",
+      "revId": "b865d8345a836a6431ae0229501d6be710c04d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04a9ffc5_af53e494",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-11T03:30:17Z",
+      "side": 1,
+      "message": "Or we can still go with this one, but need some revision in commit message",
       "revId": "b865d8345a836a6431ae0229501d6be710c04d8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
