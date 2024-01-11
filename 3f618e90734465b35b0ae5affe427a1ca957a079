@@ -16,6 +16,24 @@
       "message": "Do we even have eMMC that we can freely test firmware upgrade/downgrade anymore?",
       "revId": "3f618e90734465b35b0ae5affe427a1ca957a079",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6255257e_8e084209",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2024-01-11T21:19:25Z",
+      "side": 1,
+      "message": "I only have WDC rollback FW on hands, and I assume WDC tested the patch with their own FW 😄",
+      "parentUuid": "0908cfb7_b21097ca",
+      "revId": "3f618e90734465b35b0ae5affe427a1ca957a079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
