@@ -753,6 +753,26 @@ DECLARE_TRACE(sched_update_nr_running_tp,
 	TP_PROTO(struct rq *rq, int change),
 	TP_ARGS(rq, change));
 
+#ifdef CONFIG_PARAVIRT_SCHED
+#include <linux/kvm_para.h>
+TRACE_EVENT(sched_pvsched_vcpu_update,
+	TP_PROTO(union vcpu_sched_attr *attr),
+	TP_ARGS(attr),
+
+	TP_STRUCT__entry(
+		__field(union vcpu_sched_attr *,	attr)
+	),
+
+	TP_fast_assign(
+		__entry->attr = attr;
+	),
+
+	TP_printk("policy: %d, rt_prio: %d, nice: %d, kerncs=%x",
+		__entry->attr->sched_policy, __entry->attr->rt_priority,
+		__entry->attr->sched_nice, __entry->attr->kern_cs)
+);
+#endif /* CONFIG_PARAVIRT_SCHED */
+
 #endif /* _TRACE_SCHED_H */
 
 /* This part must be outside protection */
