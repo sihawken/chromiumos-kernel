@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e4fe73_78c1b3f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-01-11T03:33:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc26005f_10bf4d8e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 81
+      },
+      "revId": "b865d8345a836a6431ae0229501d6be710c04d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c3b18a1_ff121a59",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-11T03:30:17Z",
       "side": 1,
       "message": "Please provided rationale.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "b865d8345a836a6431ae0229501d6be710c04d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90634e57_aae82539",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-01-11T03:33:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c3b18a1_ff121a59",
       "range": {
         "startLine": 9,
         "startChar": 0,
