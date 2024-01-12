@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5addd221_d30e72f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2024-01-12T20:08:47Z",
+      "side": 1,
+      "message": "I\u0027m not sure why gerrit claims this has a merge conflict. Is it not considering the dep in the relation chain? It\u0027s currently on the head commit for chromeos-5.15.",
+      "revId": "64562cc6c963460fd4cbdd94e460d9a3f74704dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

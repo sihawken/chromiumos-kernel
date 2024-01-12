@@ -16,6 +16,24 @@
       "message": "The regression was posted to the stable mailing list at:\nhttps://lore.kernel.org/stable/CAAzPG9MU2PfTk2Yn+spJqH6mLVsG1p6L6vhJ4LFG+aiojnN6HQ@mail.gmail.com/T/#u\n\nI don\u0027t know if upstream will revert the initial commits or pull these in.",
       "revId": "e39436c2bb56fbdc1aebcc7063454accb4091ad4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bcc20d3_8bba4364",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2024-01-12T20:08:47Z",
+      "side": 1,
+      "message": "They were just missed in the backports.\nWe should be able to merge these to unblock our tests.",
+      "parentUuid": "c3f62215_af4d2756",
+      "revId": "e39436c2bb56fbdc1aebcc7063454accb4091ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
