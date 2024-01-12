@@ -69,6 +69,24 @@
       "parentUuid": "2d322193_2be6a470",
       "revId": "011e6324a015a56a3ff8cf2a41c54ddaf8798b47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe853d0_232d5d46",
+        "filename": "kernel/trace/trace_events.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-01-12T18:32:29Z",
+      "side": 1,
+      "message": "Thanks for the heads up. But if they want that code upstream, it will need to be modified to not be a function call for the generic case.",
+      "parentUuid": "fa37c80b_178f0f8c",
+      "revId": "011e6324a015a56a3ff8cf2a41c54ddaf8798b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
