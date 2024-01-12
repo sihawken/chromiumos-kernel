@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f1c5e57_7197b786",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2024-01-12T09:50:03Z",
+      "side": 1,
+      "message": "The patch is reverted earlier in the chain.",
+      "parentUuid": "5afa8fc5_6ac9f4f7",
+      "revId": "011e6324a015a56a3ff8cf2a41c54ddaf8798b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d322193_2be6a470",
         "filename": "kernel/trace/trace_events.c",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2024-01-10T14:47:14Z",
       "side": 1,
       "message": "There\u0027s a reason this function is inline, and that is to keep overhead down of a function call. This is called in a fast path. What you could do instead is:\n```\nstatic inline void tracing_generic_entry_update(struct trace_entry *entry,\n\t\t\t\t  unsigned short type,\n\t\t\t\t  unsigned long trace_flags,\n\t\t\t\t  unsigned int trace_ctx)\n{\n\tif (trace_flags \u0026 TRACE_ITER_PID_IN_NS)\n\t\treturn tracing_ns_entry_update(entry, type, trace_flags, trace_ctx);\n\tentry-\u003epreempt_count\t\t\u003d trace_ctx \u0026 0xff;\n\tentry-\u003etype\t\t\t\u003d type;\n\tentry-\u003eflags\t\t\t\u003d trace_ctx \u003e\u003e 16;\n}\n```\n\nAnd do the function call only if the NS flag is set.",
+      "revId": "011e6324a015a56a3ff8cf2a41c54ddaf8798b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa37c80b_178f0f8c",
+        "filename": "kernel/trace/trace_events.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2024-01-12T09:50:03Z",
+      "side": 1,
+      "message": "Acknowledged and modified. \n\nHowever, just as a heads up, commit 63d36382000dd3e3f647449eac4c6299b501ebe1 on v5.15 also replaced the inline function of tracing_generic_entry_update with a non inline version.",
+      "parentUuid": "2d322193_2be6a470",
       "revId": "011e6324a015a56a3ff8cf2a41c54ddaf8798b47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
