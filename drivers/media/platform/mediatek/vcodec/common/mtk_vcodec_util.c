@@ -91,7 +91,7 @@ static int mtk_vcodec_mem_alloc_sec(struct mtk_vcodec_dec_ctx *ctx, struct mtk_v
 	if (!size)
 		return -EINVAL;
 
-	vdec_heap = dma_heap_find("mtk_svp");
+	vdec_heap = dma_heap_find("restricted_mtk_cm");
 	if (!vdec_heap) {
 		mtk_v4l2_vdec_err(ctx, "dma heap find failed!");
 		return -EPERM;
