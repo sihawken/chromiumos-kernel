@@ -934,8 +934,12 @@ static int ath10k_snoc_hif_start(struct ath10k *ar)
 	struct ath10k_snoc *ar_snoc = ath10k_snoc_priv(ar);
 
 	bitmap_clear(ar_snoc->pending_ce_irqs, 0, CE_COUNT_MAX);
+<<<<<<< HEAD   (00b9c5 UPSTREAM: Bluetooth: Fix atomicity violation in {min,max}_ke)
 	dev_set_threaded(&ar->napi_dev, true);
 	ath10k_core_napi_enable(ar);
+=======
+	napi_enable(&ar->napi);
+>>>>>>> BRANCH (86b133 Linux 5.4.267-rc1)
 	ath10k_snoc_irq_enable(ar);
 	ath10k_snoc_rx_post(ar);
 

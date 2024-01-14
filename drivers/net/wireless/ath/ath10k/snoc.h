@@ -81,8 +81,11 @@ struct ath10k_snoc {
 	struct notifier_block nb;
 	void *notifier;
 	unsigned long flags;
+<<<<<<< HEAD   (00b9c5 UPSTREAM: Bluetooth: Fix atomicity violation in {min,max}_ke)
 	bool xo_cal_supported;
 	u32 xo_cal_data;
+=======
+>>>>>>> BRANCH (86b133 Linux 5.4.267-rc1)
 	DECLARE_BITMAP(pending_ce_irqs, CE_COUNT_MAX);
 };
 
