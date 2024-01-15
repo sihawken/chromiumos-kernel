@@ -104,7 +104,11 @@ dns_resolver_preparse(struct key_preparsed_payload *prep)
 		const struct dns_server_list_v1_header *v1;
 
 		/* It may be a server list. */
+<<<<<<< HEAD   (a0bbeb UPSTREAM: ASoC: Intel: glk_rt5682_max98357a: fix board id mi)
 		if (datalen < sizeof(*v1))
+=======
+		if (datalen <= sizeof(*v1))
+>>>>>>> BRANCH (7884d8 Linux 5.10.208-rc1)
 			return -EINVAL;
 
 		v1 = (const struct dns_server_list_v1_header *)data;

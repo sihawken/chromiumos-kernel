@@ -34,6 +34,7 @@ int qxl_mode_dumb_create(struct drm_file *file_priv,
 {
 	struct qxl_device *qdev = to_qxl(dev);
 	struct qxl_bo *qobj;
+	struct drm_gem_object *gobj;
 	uint32_t handle;
 	int r;
 	struct qxl_surface surf;
@@ -61,12 +62,19 @@ int qxl_mode_dumb_create(struct drm_file *file_priv,
 	surf.data = 0;
 
 	r = qxl_gem_object_create_with_handle(qdev, file_priv,
+<<<<<<< HEAD   (a0bbeb UPSTREAM: ASoC: Intel: glk_rt5682_max98357a: fix board id mi)
 					      QXL_GEM_DOMAIN_CPU,
 					      args->size, &surf, &qobj,
+=======
+					      QXL_GEM_DOMAIN_SURFACE,
+					      args->size, &surf, &gobj,
+>>>>>>> BRANCH (7884d8 Linux 5.10.208-rc1)
 					      &handle);
 	if (r)
 		return r;
+	qobj = gem_to_qxl_bo(gobj);
 	qobj->is_dumb = true;
+	drm_gem_object_put(gobj);
 	args->pitch = pitch;
 	args->handle = handle;
 	return 0;
