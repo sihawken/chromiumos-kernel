@@ -104,7 +104,11 @@ dns_resolver_preparse(struct key_preparsed_payload *prep)
 		const struct dns_server_list_v1_header *v1;
 
 		/* It may be a server list. */
+<<<<<<< HEAD   (7d5b61 UPSTREAM: ext4: allow for the last group to be marked as tri)
 		if (datalen < sizeof(*v1))
+=======
+		if (datalen <= sizeof(*v1))
+>>>>>>> BRANCH (ddcaf4 Linux 5.15.147)
 			return -EINVAL;
 
 		v1 = (const struct dns_server_list_v1_header *)data;
