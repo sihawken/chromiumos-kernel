@@ -934,8 +934,12 @@ static int ath10k_snoc_hif_start(struct ath10k *ar)
 	struct ath10k_snoc *ar_snoc = ath10k_snoc_priv(ar);
 
 	bitmap_clear(ar_snoc->pending_ce_irqs, 0, CE_COUNT_MAX);
+<<<<<<< HEAD   (8695ac UPSTREAM: media: mediatek: vcodec: Fix potential crash in mt)
 	dev_set_threaded(&ar->napi_dev, true);
 	ath10k_core_napi_enable(ar);
+=======
+	napi_enable(&ar->napi);
+>>>>>>> BRANCH (9153fc Linux 5.4.267)
 	ath10k_snoc_irq_enable(ar);
 	ath10k_snoc_rx_post(ar);
 
