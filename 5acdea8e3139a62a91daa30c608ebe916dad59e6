@@ -66,6 +66,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35deee6b_3ba96736",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 20
+      },
+      "lineNbr": 2497,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T07:10:29Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\tinterrupts \u003d \u003cGIC_SPI 425 IRQ_TYPE_LEVEL_HIGH 0\u003e;\n```\n\nThis should not reference the mailbox interrupt. (Will discuss this elsewhere.) And with only one interrupt, `interrupt-names` can be dropped.\n\nQuestion: are there other interrupts for the RV33 core?",
+      "range": {
+        "startLine": 2492,
+        "startChar": 0,
+        "endLine": 2497,
+        "endChar": 0
+      },
+      "revId": "5acdea8e3139a62a91daa30c608ebe916dad59e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5e8fa29_303cdb96",
         "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
         "patchSetId": 20
