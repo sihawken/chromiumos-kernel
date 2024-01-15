@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c13d58_6d39ee86",
+        "filename": "kernel/sched/fair_eevdf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-01-15T13:48:17Z",
+      "side": 0,
+      "message": "This CL seems to be removing the changes from \"sched/fair: Add avg_vruntime\", which then get added back in the next CL.",
+      "revId": "129830791e40643d1e5d0833b82ca3bb0f8f9ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
