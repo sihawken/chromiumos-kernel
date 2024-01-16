@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright 2024 Google LLC
+ */
+
+/dts-v1/;
+#include "mt8186-corsola-woobat.dtsi"
+
+/ {
+	model = "Google Woobat board";
+	compatible = "google,corsola", "google,woobat", "mediatek,mt8186";
+};
