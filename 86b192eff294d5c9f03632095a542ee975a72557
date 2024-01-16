@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a49673a_96fdcc6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-01-16T16:55:14Z",
+      "side": 1,
+      "message": "We probably don\u0027t need this one. If you land it in 6.6 it will eventually filter to the upstream branches...",
+      "revId": "86b192eff294d5c9f03632095a542ee975a72557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
