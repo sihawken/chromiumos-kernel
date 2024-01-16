@@ -1004,6 +1004,14 @@ struct amdgpu_device {
 
 	/* s3/s4 mask */
 	bool                            in_suspend;
+<<<<<<< HEAD   (5d945b BACKPORT: FROMGIT: arm64/sve: Lower the maximum allocation f)
+=======
+	bool				in_s3;
+	bool				in_s4;
+	bool				in_s0ix;
+	/* indicate amdgpu suspension status */
+	bool				suspend_complete;
+>>>>>>> CHANGE (623e34 UPSTREAM: drm/amdgpu: skip to program GFXDEC registers for s)
 
 	/* record last mm index being written through WREG32*/
 	unsigned long last_mm_index;

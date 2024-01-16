@@ -1179,12 +1179,37 @@ static int amdgpu_pmops_suspend(struct device *dev)
 	struct amdgpu_device *adev = (struct amdgpu_device *) drm_dev->dev_private;
 	int r;
 
+<<<<<<< HEAD   (5d945b BACKPORT: FROMGIT: arm64/sve: Lower the maximum allocation f)
 	r = amdgpu_device_suspend(drm_dev, true, true);
 	if (r)
 		return r;
+=======
+	adev->suspend_complete = false;
+	if (amdgpu_acpi_is_s0ix_active(adev))
+		adev->in_s0ix = true;
+	else if (amdgpu_acpi_is_s3_active(adev))
+		adev->in_s3 = true;
+	if (!adev->in_s0ix && !adev->in_s3)
+		return 0;
+	return amdgpu_device_suspend(drm_dev, true);
+}
+>>>>>>> CHANGE (623e34 UPSTREAM: drm/amdgpu: skip to program GFXDEC registers for s)
 
+<<<<<<< HEAD   (5d945b BACKPORT: FROMGIT: arm64/sve: Lower the maximum allocation f)
 	r = amdgpu_asic_reset(adev);
 	return r;
+=======
+static int amdgpu_pmops_suspend_noirq(struct device *dev)
+{
+	struct drm_device *drm_dev = dev_get_drvdata(dev);
+	struct amdgpu_device *adev = drm_to_adev(drm_dev);
+
+	adev->suspend_complete = true;
+	if (amdgpu_acpi_should_gpu_reset(adev))
+		return amdgpu_asic_reset(adev);
+
+	return 0;
+>>>>>>> CHANGE (623e34 UPSTREAM: drm/amdgpu: skip to program GFXDEC registers for s)
 }
 
 static int amdgpu_pmops_resume(struct device *dev)
