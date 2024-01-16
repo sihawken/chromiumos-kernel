@@ -238,6 +238,30 @@
       },
       "revId": "a6d0b715a359c5ca45f75b5ca1365ac1d50868de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "661097f2_4ce0e670",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-01-16T21:40:38Z",
+      "side": 1,
+      "message": "Here are values for Nissa (Yaviks). Based on these results, it\u0027s probably better to move this to `chromeos/config/chromeos/base.config` so everyone can pick it up.\n\n# Nissa (Yaviks)\n\n### CONFIG_KERNEL_GZIP\u003dy\n\n```\ntimvp@timvp-p620-9115096:~/code/cros_1/out/build/nissa$ ls -l var/cache/portage/sys-kernel/chromeos-kernel-5_15/arch/x86/boot/compressed/vmlinux\n-rwxr-xr-x 1 timvp 250 13184472 Jan 16 14:22 var/cache/portage/sys-kernel/chromeos-kernel-5_15/arch/x86/boot/compressed/vmlinux\n```\n\n```\n(on 20 cycles):\n time  s%     dt  s%  event\n 1664  1%  +1664  1%  startup\n 1868  1%   +204  7%  splash_screen_visible\n 2965  1%  +1097  3%  startup_done\n 3604  1%   +639  3%  chrome_exec\n 3652  1%    +48 37%  chrome_main\n 4564  1%   +912  2%  wifi_registered\n 5257  1%   +693  4%  login\n11172  2%  +5915  4%  network\n```\n\n```\n1050:finished reading kernel from disk                 1,049,264 (15,443)\n1100:finished vboot kernel verification                1,057,128 (7,863)\n1101:jumping to kernel                                 1,066,710 (9,581)\n```\n\n### CONFIG_KERNEL_LZMA\u003dy\n\n```\ntimvp@timvp-p620-9115096:~/code/cros_1/out/build/nissa$ ls -l var/cache/portage/sys-kernel/chromeos-kernel-5_15/arch/x86/boot/compressed/vmlinux\n-rwxr-xr-x 1 timvp 250 10213808 Jan 16 13:51 var/cache/portage/sys-kernel/chromeos-kernel-5_15/arch/x86/boot/compressed/vmlinux\n```\n\n```\n(on 20 cycles):\n time  s%     dt  s%  event\n 1662  1%  +1662  1%  startup\n 1856  1%   +194  7%  splash_screen_visible\n 2968  1%  +1112  2%  startup_done\n 3600  1%   +632  3%  chrome_exec\n 3652  1%    +52 35%  chrome_main\n 4560  1%   +908  2%  wifi_registered\n 5257  1%   +697  4%  login\n11264  3%  +6007  5%  network\n```\n\n```\n1050:finished reading kernel from disk                 1,045,797 (12,549)\n1100:finished vboot kernel verification                1,051,959 (6,161)\n1101:jumping to kernel                                 1,061,486 (9,526)\n```",
+      "parentUuid": "38ca3184_0c1aaee3",
+      "range": {
+        "startLine": 26,
+        "startChar": 55,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "a6d0b715a359c5ca45f75b5ca1365ac1d50868de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
