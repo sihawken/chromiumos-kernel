@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ffd2784_d639969e",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-ctrl.c",
+        "patchSetId": 150
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-01-16T06:56:34Z",
+      "side": 1,
+      "message": "Is this still relavent?",
+      "range": {
+        "startLine": 1456,
+        "startChar": 8,
+        "endLine": 1456,
+        "endChar": 30
+      },
+      "revId": "73252321ab016398f91029059442a1fca67b0d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb468272_d2e59a8b",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-sv.h",
+        "patchSetId": 150
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-01-16T06:56:34Z",
+      "side": 1,
+      "message": "As discussed in the last weekly meeting, let\u0027s remove SV nodes and stagger HDR feature for upstream.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 22
+      },
+      "revId": "73252321ab016398f91029059442a1fca67b0d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d92bed88_4b497bce",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
+        "patchSetId": 150
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-01-16T06:56:34Z",
+      "side": 1,
+      "message": "Do we still need this?",
+      "range": {
+        "startLine": 359,
+        "startChar": 1,
+        "endLine": 359,
+        "endChar": 33
+      },
+      "revId": "73252321ab016398f91029059442a1fca67b0d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90cd248e_24c8005a",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
+        "patchSetId": 150
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-01-16T06:56:34Z",
+      "side": 1,
+      "message": "Do we still need this?",
+      "range": {
+        "startLine": 361,
+        "startChar": 1,
+        "endLine": 361,
+        "endChar": 33
+      },
+      "revId": "73252321ab016398f91029059442a1fca67b0d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
