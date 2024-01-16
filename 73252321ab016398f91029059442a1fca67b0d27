@@ -26,6 +26,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf88db8c_7dc4c4b2",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-raw.c",
+        "patchSetId": 150
+      },
+      "lineNbr": 3714,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-01-16T07:15:15Z",
+      "side": 1,
+      "message": "Does CAMSYS have a range of supported fps?\nAlso, what is the behavior where the FPS here does not match the sensor\u0027s FPS?",
+      "range": {
+        "startLine": 3714,
+        "startChar": 1,
+        "endLine": 3714,
+        "endChar": 48
+      },
+      "revId": "73252321ab016398f91029059442a1fca67b0d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "765e8650_079f8312",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-raw.c",
+        "patchSetId": 150
+      },
+      "lineNbr": 3726,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-01-16T07:15:15Z",
+      "side": 1,
+      "message": "Should we also implement g_frame_interval?",
+      "range": {
+        "startLine": 3726,
+        "startChar": 2,
+        "endLine": 3726,
+        "endChar": 18
+      },
+      "revId": "73252321ab016398f91029059442a1fca67b0d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb468272_d2e59a8b",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-sv.h",
         "patchSetId": 150
