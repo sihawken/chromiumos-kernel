@@ -47,9 +47,10 @@ struct scpsys_domain {
 	struct clk_bulk_data *subsys_clks;
 	struct regmap *infracfg_nao;
 	struct regmap *infracfg;
-	struct regmap *smi;
+	struct regmap **smi;
 	struct regmap **larb;
 	int num_larb;
+	int num_smi;
 	struct regulator *supply;
 };
 
@@ -122,29 +123,20 @@ static int scpsys_sram_disable(struct scpsys_domain *pd)
 					MTK_POLL_TIMEOUT);
 }
 
-static struct regmap *scpsys_bus_protect_get_regmap(struct scpsys_domain *pd,
-						    const struct scpsys_bus_prot_data *bpd)
-{
-	if (bpd->flags & BUS_PROT_COMPONENT_SMI)
-		return pd->smi;
-	else
-		return pd->infracfg;
-}
-
 static struct regmap *scpsys_bus_protect_get_sta_regmap(struct scpsys_domain *pd,
 							const struct scpsys_bus_prot_data *bpd)
 {
 	if (bpd->flags & BUS_PROT_STA_COMPONENT_INFRA_NAO)
 		return pd->infracfg_nao;
 	else
-		return scpsys_bus_protect_get_regmap(pd, bpd);
+		return pd->infracfg;
 }
 
 static int scpsys_bus_protect_clear(struct scpsys_domain *pd,
-				    const struct scpsys_bus_prot_data *bpd)
+				    const struct scpsys_bus_prot_data *bpd,
+				    struct regmap *regmap,
+				    struct regmap *sta_regmap)
 {
-	struct regmap *sta_regmap = scpsys_bus_protect_get_sta_regmap(pd, bpd);
-	struct regmap *regmap = scpsys_bus_protect_get_regmap(pd, bpd);
 	u32 sta_mask = bpd->bus_prot_sta_mask;
 	u32 expected_ack;
 	u32 val;
@@ -165,10 +157,10 @@ static int scpsys_bus_protect_clear(struct scpsys_domain *pd,
 }
 
 static int scpsys_bus_protect_set(struct scpsys_domain *pd,
-				  const struct scpsys_bus_prot_data *bpd)
+				  const struct scpsys_bus_prot_data *bpd,
+				  struct regmap *regmap,
+				  struct regmap *sta_regmap)
 {
-	struct regmap *sta_regmap = scpsys_bus_protect_get_sta_regmap(pd, bpd);
-	struct regmap *regmap = scpsys_bus_protect_get_regmap(pd, bpd);
 	u32 sta_mask = bpd->bus_prot_sta_mask;
 	u32 val;
 
@@ -182,42 +174,133 @@ static int scpsys_bus_protect_set(struct scpsys_domain *pd,
 					MTK_POLL_DELAY_US, MTK_POLL_TIMEOUT);
 }
 
-static int scpsys_bus_protect_enable(struct scpsys_domain *pd)
+static int __scpsys_bus_protect_enable(struct scpsys_domain *pd,
+				       enum scpsys_bus_prot_flags flags)
 {
 	for (int i = 0; i < SPM_MAX_BUS_PROT_DATA; i++) {
 		const struct scpsys_bus_prot_data *bpd = &pd->data->bp_cfg[i];
-		int ret;
+		int num_regmaps, ret;
+		bool is_smi = bpd->flags & BUS_PROT_COMPONENT_SMI;
 
 		if (!bpd->bus_prot_set_clr_mask)
 			break;
 
-		if (bpd->flags & BUS_PROT_INVERTED)
-			ret = scpsys_bus_protect_clear(pd, bpd);
-		else
-			ret = scpsys_bus_protect_set(pd, bpd);
-		if (ret)
-			return ret;
+		if (!(bpd->flags & flags))
+			continue;
+
+		num_regmaps = is_smi ? pd->num_smi:1;
+
+		for (int j = 0; j < num_regmaps; j++) {
+			struct regmap *sta_regmap, *regmap;
+
+			if (is_smi) {
+				regmap = pd->smi[j];
+				sta_regmap = pd->smi[j];
+			} else {
+				regmap = pd->infracfg;
+				sta_regmap = scpsys_bus_protect_get_sta_regmap(pd, bpd);
+			}
+
+			if (bpd->flags & BUS_PROT_INVERTED)
+				ret = scpsys_bus_protect_clear(pd, bpd, regmap, sta_regmap);
+			else
+				ret = scpsys_bus_protect_set(pd, bpd, regmap, sta_regmap);
+			if (ret)
+				return ret;
+		}
 	}
+
+	return 0;
+}
+
+static int __scpsys_bus_protect_disable(struct scpsys_domain *pd,
+					enum scpsys_bus_prot_flags flags)
+{
+	for (int i = 0; i < SPM_MAX_BUS_PROT_DATA; i++) {
+		const struct scpsys_bus_prot_data *bpd = &pd->data->bp_cfg[i];
+		int num_regmaps, ret;
+		bool is_smi = bpd->flags & BUS_PROT_COMPONENT_SMI;
+
+		if (!bpd->bus_prot_set_clr_mask)
+			break;
+
+		if (!(bpd->flags & flags))
+			continue;
+
+		num_regmaps = is_smi ? pd->num_smi:1;
+
+		for (int j = 0; j < num_regmaps; j++) {
+			struct regmap *sta_regmap, *regmap;
+
+			if (is_smi) {
+				regmap = pd->smi[j];
+				sta_regmap = pd->smi[j];
+			} else {
+				regmap = pd->infracfg;
+				sta_regmap = scpsys_bus_protect_get_sta_regmap(pd, bpd);
+			}
+
+			if (bpd->flags & BUS_PROT_INVERTED)
+				ret = scpsys_bus_protect_set(pd, bpd, regmap, sta_regmap);
+			else
+				ret = scpsys_bus_protect_clear(pd, bpd, regmap, sta_regmap);
+			if (ret)
+				return ret;
+		}
+	}
+
+	return 0;
+}
+
+static int scpsys_clamp_protection_enable(struct scpsys_domain *pd)
+{
+	int ret;
+
+	ret = __scpsys_bus_protect_enable(pd, BUS_PROT_COMPONENT_SMI);
+	if (ret)
+		return ret;
+
+	return 0;
+}
+
+static int scpsys_clamp_protection_disable(struct scpsys_domain *pd)
+{
+	int ret;
+
+	ret = __scpsys_bus_protect_disable(pd, BUS_PROT_COMPONENT_INFRA);
+	if (ret)
+		return ret;
+
+	return 0;
+}
+
+static int scpsys_bus_protect_enable(struct scpsys_domain *pd)
+{
+	int ret;
+
+	/*Enable bus protection and/or clamping on SMI first*/
+	ret = __scpsys_bus_protect_enable(pd, BUS_PROT_COMPONENT_SMI);
+	if (ret)
+		return ret;
+
+	ret = __scpsys_bus_protect_enable(pd, BUS_PROT_COMPONENT_INFRA);
+	if (ret)
+		return ret;
 
 	return 0;
 }
 
 static int scpsys_bus_protect_disable(struct scpsys_domain *pd)
 {
-	for (int i = SPM_MAX_BUS_PROT_DATA - 1; i >= 0; i--) {
-		const struct scpsys_bus_prot_data *bpd = &pd->data->bp_cfg[i];
-		int ret;
+	int ret;
 
-		if (!bpd->bus_prot_set_clr_mask)
-			continue;
+	ret = __scpsys_bus_protect_disable(pd, BUS_PROT_COMPONENT_INFRA);
+	if (ret)
+		return ret;
 
-		if (bpd->flags & BUS_PROT_INVERTED)
-			ret = scpsys_bus_protect_set(pd, bpd);
-		else
-			ret = scpsys_bus_protect_clear(pd, bpd);
-		if (ret)
-			return ret;
-	}
+	ret = __scpsys_bus_protect_disable(pd, BUS_PROT_COMPONENT_SMI);
+	if (ret)
+		return ret;
 
 	return 0;
 }
@@ -272,6 +355,12 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
 	bool tmp;
 	int ret;
 
+	if (MTK_SCPD_CAPS(pd, MTK_SCPD_CLAMP_PROTECTION)) {
+		ret = scpsys_clamp_protection_enable(pd);
+		if (ret)
+			return ret;
+	}
+
 	ret = scpsys_regulator_enable(pd->supply);
 	if (ret)
 		return ret;
@@ -318,6 +407,12 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
 	if (ret < 0)
 		goto err_disable_subsys_clks;
 
+	if (MTK_SCPD_CAPS(pd, MTK_SCPD_CLAMP_PROTECTION)) {
+		ret = scpsys_clamp_protection_disable(pd);
+		if (ret)
+			return ret;
+	}
+
 	ret = scpsys_bus_protect_disable(pd);
 	if (ret < 0)
 		goto err_disable_sram;
@@ -352,6 +447,12 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 	struct scpsys *scpsys = pd->scpsys;
 	bool tmp;
 	int ret;
+
+	if (MTK_SCPD_CAPS(pd, MTK_SCPD_CLAMP_PROTECTION)) {
+		ret = scpsys_clamp_protection_enable(pd);
+		if (ret)
+			return ret;
+	}
 
 	ret = scpsys_bus_protect_enable(pd);
 	if (ret < 0)
@@ -450,12 +551,23 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
 	if (IS_ERR(pd->infracfg))
 		return ERR_CAST(pd->infracfg);
 
-	smi_node = of_parse_phandle(node, "mediatek,smi", 0);
-	if (smi_node) {
-		pd->smi = device_node_to_regmap(smi_node);
-		of_node_put(smi_node);
-		if (IS_ERR(pd->smi))
-			return ERR_CAST(pd->smi);
+	pd->num_smi = of_count_phandle_with_args(node, "mediatek,smi", NULL);
+	if (pd->num_smi > 0) {
+		pd->smi = devm_kcalloc(scpsys->dev, pd->num_smi, sizeof(*pd->smi), GFP_KERNEL);
+		if (!pd->smi)
+			return ERR_PTR(-ENOMEM);
+
+		for (i = 0; i < pd->num_smi; i++) {
+			smi_node = of_parse_phandle(node, "mediatek,smi", i);
+			if (!smi_node)
+				return ERR_PTR(-EINVAL);
+
+			pd->smi[i] = syscon_node_to_regmap(smi_node);
+			if (IS_ERR(pd->smi[i]))
+				return ERR_CAST(pd->smi[i]);
+		}
+	} else {
+		pd->num_smi = 0;
 	}
 
 	pd->num_larb = of_count_phandle_with_args(node, "mediatek,larb", NULL);
