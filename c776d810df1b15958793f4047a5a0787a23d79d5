@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98652268_437dceaa",
+        "filename": "kernel/entry/common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2024-01-17T22:54:12Z",
+      "side": 1,
+      "message": "I think it needs an IS_ENABLED as tglx also mentioned",
+      "revId": "c776d810df1b15958793f4047a5a0787a23d79d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31b0b60c_6ba5797e",
+        "filename": "kernel/entry/common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2024-01-17T22:54:12Z",
+      "side": 1,
+      "message": "I looked at irq.c and I found the following (not says it is an issue but just sharing some insight):\n\nLets take scenario where softirq runs at tail end of IRQ (on IRQ exit).\n\nIRQ exit results in the following sequence:\n1. run_irq_on_irqstack_cond is called to execute the IRQ func.\n2. This calls call_on_irqstack_cond\n3. This may execute the func like this:\n```\n\t\tirq_enter_rcu();\t\t\t\t\t\\\n\t\tfunc(c_args);\t\t\t\t\t\t\\\n\t\tirq_exit_rcu();\n```\n4. Then irqentry_exit() runs.\n\nSo when #3 happens, irq_exit_rcu() is what runs the softirq. You\u0027re now boosting the softirq there.\n\nBut after the softirq runs, you unboost the softirq.\n\nNow, when #4 happens, you are unboosting the IRQ.\n\nBasically, in other words, AFAICS there is an overlap here between the IRQ exit and softirq exit as far as unboosting it goes. This is not a huge deal but I guess something to be aware. For instance, the IRQ unboost is basically a NOOP if a softirq already just caused the unboost. Hopefully there is no other issue with such overlap (example softirq boost state is overwriting the IRQ boost state before the IRQ unboost even happend).\n\nOn the other hand, you could also make the softirq boost/unboost happen only when running __do_softirq() via ksoftirqd. IOW, if __do_softirq() happens to be called from irq_exit_rcu(), then no need to do the boost since the IRQ unboost has not yet happened and it will keep the softirq boosted. That\u0027ll also save some cycles. On the other hand, if the VM was setting ksoftirqd to RT, then probably no softirq boost would be needed at all ;) But AFAICS, ksoftirqd is CFS.",
+      "range": {
+        "startLine": 469,
+        "startChar": 8,
+        "endLine": 473,
+        "endChar": 23
+      },
+      "revId": "c776d810df1b15958793f4047a5a0787a23d79d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "553a7121_d6e141ba",
+        "filename": "kernel/softirq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2024-01-17T22:54:12Z",
+      "side": 1,
+      "message": "nit: I think this needs an IS_ENABLED() similar to PREEMPT_RT check below.",
+      "range": {
+        "startLine": 554,
+        "startChar": 5,
+        "endLine": 554,
+        "endChar": 21
+      },
+      "revId": "c776d810df1b15958793f4047a5a0787a23d79d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
