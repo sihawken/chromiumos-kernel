@@ -46,6 +46,30 @@
       },
       "revId": "be99dc922d5f7380e3d83d6ce072452affa05f81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0ffb44c_fcddcd95",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 129
+      },
+      "lineNbr": 4801,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-01-17T01:44:57Z",
+      "side": 1,
+      "message": "Except workbuf and msg_buf, the other buffers are currently only used by SCP. I discussed with Harry that ecos cannot allocate buffers, therefore we have prepared the SCP buffers here. Correct me if I\u0027m wrong.",
+      "parentUuid": "e60aa0af_292c7588",
+      "range": {
+        "startLine": 4794,
+        "startChar": 0,
+        "endLine": 4801,
+        "endChar": 65
+      },
+      "revId": "be99dc922d5f7380e3d83d6ce072452affa05f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
