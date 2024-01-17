@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9047dde3_d865b387",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 151
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-01-17T03:15:35Z",
+      "side": 1,
+      "message": "Please also fix the permission of the files which are marked \"(executable)\". They shouldn\u0027t be executable, I suppose.",
+      "revId": "222dc080e22b4b7cbfb6d5c0300b1c97f5a8f692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
