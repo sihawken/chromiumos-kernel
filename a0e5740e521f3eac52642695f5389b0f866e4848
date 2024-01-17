@@ -22,6 +22,30 @@
       },
       "revId": "a0e5740e521f3eac52642695f5389b0f866e4848",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce7653a1_a0851140",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 142
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-01-17T03:09:25Z",
+      "side": 1,
+      "message": "I did not see vb2_queue_release() within video_unregister_device(), but in vb2_video_unregister_device(). Or should I use vb2_video_unregister_device() to cover them?",
+      "parentUuid": "8960cb73_4b212bc0",
+      "range": {
+        "startLine": 1407,
+        "startChar": 1,
+        "endLine": 1407,
+        "endChar": 34
+      },
+      "revId": "a0e5740e521f3eac52642695f5389b0f866e4848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

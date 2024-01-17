@@ -22,6 +22,30 @@
       },
       "revId": "9e5113d3bb8bcc256500ee06876f555814451ac1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "726feff9_4f801a91",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-drv.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-01-17T03:09:25Z",
+      "side": 1,
+      "message": "done, replaced by kcalloc",
+      "parentUuid": "8b004436_abcacc44",
+      "range": {
+        "startLine": 108,
+        "startChar": 22,
+        "endLine": 108,
+        "endChar": 48
+      },
+      "revId": "9e5113d3bb8bcc256500ee06876f555814451ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
