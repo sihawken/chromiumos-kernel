@@ -16,6 +16,24 @@
       "message": "We probably don\u0027t need this one. If you land it in 6.6 it will eventually filter to the upstream branches...",
       "revId": "86b192eff294d5c9f03632095a542ee975a72557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bfcdd8a_cf4d9490",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-01-17T03:56:19Z",
+      "side": 1,
+      "message": "But elm-kernelnext board is building with upstream branch, so landing this gives us the provisioning status weeks earlier. Now some tests are trying to schedule to elm-kernelnext board, but the infra fails to provision the device because the UI is not available.",
+      "parentUuid": "1a49673a_96fdcc6e",
+      "revId": "86b192eff294d5c9f03632095a542ee975a72557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
