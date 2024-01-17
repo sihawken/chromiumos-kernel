@@ -14,6 +14,63 @@
 #include "mtk_imgsys-engine.h"
 #include "mtk_imgsys-debug.h"
 
+#if 1 // Bruce
+#include <linux/debugfs.h>
+#include <linux/uaccess.h> // For copy_to_user
+//#include <errno.h>
+
+
+#define DEBUGFS_DIR "my_debug_dir"
+#define DEBUGFS_FILE "my_debug_file"
+#define FILE_PERMISSIONS 0644
+
+static char kernel_data[] = "Some kernel information";
+static struct dentry *debugfs_dir, *debugfs_file;
+
+
+static ssize_t debugfs_read(struct file *file, char __user *user_buffer, size_t count, loff_t *ppos) {
+    return simple_read_from_buffer(user_buffer, count, ppos, kernel_data, sizeof(kernel_data));
+}
+
+
+static const struct file_operations debugfs_fops = {
+    .read = debugfs_read,
+};
+
+#if 0
+
+static int __init my_module_init(void) {
+
+    debugfs_dir = debugfs_create_dir(DEBUGFS_DIR, NULL);
+    if (!debugfs_dir) {
+
+	    pr_err("Failed to create debugfs directory\n");
+	    return -ENOMEM;
+    }
+
+
+    debugfs_file = debugfs_create_file(DEBUGFS_FILE, FILE_PERMISSIONS, debugfs_dir, NULL, &debugfs_fops);
+    if (!debugfs_file) {
+
+	    pr_err("Failed to create debugfs file\n");
+	    return -ENOMEM;
+    }
+
+    return 0;
+}
+
+
+static void __exit my_module_exit(void) {
+
+    debugfs_remove(debugfs_file);
+    debugfs_remove(debugfs_dir);
+}
+#endif
+
+
+
+#endif
+
 #define DL_CHECK_ENG_NUM 11
 #define WPE_HW_SET    3
 #define ADL_HW_SET    2
@@ -124,6 +181,21 @@ void imgsys_main_init(struct mtk_imgsys_dev *imgsys_dev)
 		adlARegBA = NULL;
 		adlBRegBA = NULL;
 		dev_info(imgsys_dev->dev, "%s Do not have ADL hardware.\n", __func__);
+	}
+
+	debugfs_dir = debugfs_create_dir(DEBUGFS_DIR, NULL);
+	if (!debugfs_dir) {
+
+		pr_err("Failed to create debugfs directory\n");
+		return;
+	}
+
+
+	debugfs_file = debugfs_create_file(DEBUGFS_FILE, FILE_PERMISSIONS, debugfs_dir, NULL, &debugfs_fops);
+	if (!debugfs_file) {
+
+		pr_err("Failed to create debugfs file\n");
+		return;
 	}
 
 	pr_info("%s: -.\n", __func__);
@@ -258,6 +330,9 @@ void imgsys_main_uninit(struct mtk_imgsys_dev *imgsys_dev)
 		adlBRegBA = 0L;
 	}
 
+	debugfs_remove(debugfs_file);
+    	debugfs_remove(debugfs_dir);
+
 	pr_debug("%s: -.\n", __func__);
 }
 
@@ -300,6 +375,115 @@ void imgsys_debug_dump_routine(struct mtk_imgsys_dev *imgsys_dev,
 	}
 }
 EXPORT_SYMBOL(imgsys_debug_dump_routine);
+
+
+
+void imgsys_ndd_dump_wait(struct mtk_imgsys_dev *imgsys_dev,
+	const struct module_ops *imgsys_modules,
+	unsigned int hw_comb, uint64_t *nddofst, uint64_t *pspofst, char *wpe_filename, char *filename)
+{
+	int i = 0;
+	int mid = 0;
+	unsigned int hw_num = 0x1;
+	uint64_t wpe_psp = 0;
+
+	dev_dbg(imgsys_dev->dev,
+			"%s: hw comb set: 0x%x\n", __func__, hw_comb);
+
+	for (i = 0; hw_num < IMGSYS_ENG_MAX; i++, hw_num = (0x1 << i)) {
+
+		if (!(hw_comb & hw_num))
+			continue;
+
+		switch (hw_num) {
+		case IMGSYS_ENG_WPE_EIS:
+		case IMGSYS_ENG_WPE_TNR:
+		case IMGSYS_ENG_WPE_LITE:
+			//dev_info(imgsys_dev->dev, "[Bruce]%s  id %d  filename: %s \n", __func__, hw_num, filename);
+			mid = IMGSYS_MOD_WPE;
+			wpe_psp = pspofst[i];
+			break;
+		case IMGSYS_ENG_TRAW:
+		case IMGSYS_ENG_LTR:
+			mid = IMGSYS_MOD_TRAW;
+			break;
+		case IMGSYS_ENG_DIP:
+			mid = IMGSYS_MOD_DIP;
+			break;
+		case IMGSYS_ENG_PQDIP_A:
+		case IMGSYS_ENG_PQDIP_B:
+			mid = IMGSYS_MOD_PQDIP;
+			break;
+		case IMGSYS_ENG_ME:
+			mid = IMGSYS_MOD_ME;
+			break;
+		default:
+			dev_err(imgsys_dev->dev, "%s get wrong hw id %d\n", __func__, hw_num);
+			break;
+		}
+		//dev_info(imgsys_dev->dev, "[Bruce]%s  id %d  filename: %s \n", __func__, hw_num, filename);
+		imgsys_modules[mid].ndddump(imgsys_dev, hw_num, nddofst[i], wpe_psp, wpe_filename, filename);
+
+		/* reduce unnecessary loop */
+		if ((hw_comb >> i) == 0)
+			return;
+	}
+}
+EXPORT_SYMBOL(imgsys_ndd_dump_wait);
+
+
+void imgsys_ndd_dump_routine(struct mtk_imgsys_dev *imgsys_dev,
+	const struct module_ops *imgsys_modules,
+	unsigned int hw_comb, uint64_t *nddofst, uint64_t *pspofst, char *wpe_filename, char *filename)
+{
+	int i = 0;
+	int mid = 0;
+	unsigned int hw_num = 0x1;
+	uint64_t wpe_psp = 0;
+
+	dev_dbg(imgsys_dev->dev,
+			"%s: hw comb set: 0x%x\n", __func__, hw_comb);
+
+	for (i = 0; hw_num < IMGSYS_ENG_MAX; i++, hw_num = (0x1 << i)) {
+
+		if (!(hw_comb & hw_num))
+			continue;
+
+		switch (hw_num) {
+		case IMGSYS_ENG_WPE_EIS:
+		case IMGSYS_ENG_WPE_TNR:
+		case IMGSYS_ENG_WPE_LITE:
+			//dev_info(imgsys_dev->dev, "[Bruce]%s  id %d  filename: %s \n", __func__, hw_num, filename);
+			mid = IMGSYS_MOD_WPE;
+			wpe_psp = pspofst[i];
+			break;
+		case IMGSYS_ENG_TRAW:
+		case IMGSYS_ENG_LTR:
+			mid = IMGSYS_MOD_TRAW;
+			break;
+		case IMGSYS_ENG_DIP:
+			mid = IMGSYS_MOD_DIP;
+			break;
+		case IMGSYS_ENG_PQDIP_A:
+		case IMGSYS_ENG_PQDIP_B:
+			mid = IMGSYS_MOD_PQDIP;
+			break;
+		case IMGSYS_ENG_ME:
+			mid = IMGSYS_MOD_ME;
+			break;
+		default:
+			dev_err(imgsys_dev->dev, "%s get wrong hw id %d\n", __func__, hw_num);
+			break;
+		}
+		//dev_info(imgsys_dev->dev, "[Bruce]%s  id %d  filename: %s \n", __func__, hw_num, filename);
+		imgsys_modules[mid].ndddump(imgsys_dev, hw_num, nddofst[i], wpe_psp, wpe_filename, filename);
+
+		/* reduce unnecessary loop */
+		if ((hw_comb >> i) == 0)
+			return;
+	}
+}
+EXPORT_SYMBOL(imgsys_ndd_dump_routine);
 
 void imgsys_cg_debug_dump(struct mtk_imgsys_dev *imgsys_dev)
 {
