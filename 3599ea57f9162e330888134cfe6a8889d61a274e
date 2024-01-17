@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcb547cc_0f4ee46c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2024-01-17T22:09:28Z",
+      "side": 1,
+      "message": "LGTM, just few comments.",
+      "revId": "3599ea57f9162e330888134cfe6a8889d61a274e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c5e552c_83d3097a",
+        "filename": "arch/x86/include/asm/kvm_host.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2236,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2024-01-17T22:09:28Z",
+      "side": 1,
+      "message": "I am guessing that if boosted vCPU sleeps, it will reset both the _ns to 0 here. Right? If so that\u0027s good. Basically for boosted vCPU and vCPU halt/sleep should reset the accumulation of _ns..",
+      "range": {
+        "startLine": 2236,
+        "startChar": 0,
+        "endLine": 2236,
+        "endChar": 60
+      },
+      "revId": "3599ea57f9162e330888134cfe6a8889d61a274e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "751970af_93e7fe6e",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2024-01-17T22:09:28Z",
+      "side": 1,
+      "message": "Ick :) this is us but the us but the taskprio one is ms. That\u0027s confusing, suggest make all us or all ms ;)",
+      "range": {
+        "startLine": 203,
+        "startChar": 13,
+        "endLine": 203,
+        "endChar": 35
+      },
+      "revId": "3599ea57f9162e330888134cfe6a8889d61a274e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d8317df_3fe25d74",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 10762,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2024-01-17T22:09:28Z",
+      "side": 1,
+      "message": "Do we really need to read the TSC? jiffies might be sufficient to implement it. The duration of the throttling should be fine for a jiffies usage.\n\nThough, perhaps that can be a future design change and we can keep ktime_get() for this revision/merge.\n\nRecently, I found from some upstream patches that TSC readout can have significant overhead.",
+      "range": {
+        "startLine": 10762,
+        "startChar": 27,
+        "endLine": 10762,
+        "endChar": 41
+      },
+      "revId": "3599ea57f9162e330888134cfe6a8889d61a274e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c9521f9_2ef118bf",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 10785,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2024-01-17T22:09:28Z",
+      "side": 1,
+      "message": "There is a hardware feature in VMX called \"VMX preemption timer\" which counts down to interrupt a VM automatically. But it is not available on SVM which relies on self-IPIs to achieve same effect. Might be worth looking into for v2 (not for this merge). Because essentially, this boost_thr_timer is also a preemption timer.",
+      "range": {
+        "startLine": 10785,
+        "startChar": 1,
+        "endLine": 10785,
+        "endChar": 14
+      },
+      "revId": "3599ea57f9162e330888134cfe6a8889d61a274e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dddc75ce_00db1f1c",
+        "filename": "virt/kvm/kvm_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3937,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2024-01-17T22:09:28Z",
+      "side": 1,
+      "message": "One \"issue\" here might be, say the abuser runs for RT for 3ms. Then as soon as you revert to CFS, it goes to sleep. Then again it wakes up and gets boosted to RT. Effectively that means it will always run as RT and subvert the throttle. I think that might be an issue. So the throttling should not look at only elapsed time, but elapsed time per time window, or something. Basically similar to RT throttling (now known as DL server..).\n\nIt is not a huge issue, but could be some kind of security risk if the abuser exploits this design.",
+      "range": {
+        "startLine": 3937,
+        "startChar": 0,
+        "endLine": 3937,
+        "endChar": 87
+      },
+      "revId": "3599ea57f9162e330888134cfe6a8889d61a274e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
