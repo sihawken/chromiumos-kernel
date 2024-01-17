@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "343470b2_5186c5a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2024-01-17T20:49:56Z",
+      "side": 1,
+      "message": "It looks like this is exactly the same patch as what is reverted in the previous commit. Are the other patches in the chain different between v1 and v2?",
+      "revId": "d24d75772af4a9d8323ade864512196c7aa74434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
