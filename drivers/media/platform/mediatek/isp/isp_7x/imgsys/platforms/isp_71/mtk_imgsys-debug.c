@@ -14,6 +14,251 @@
 #include "mtk_imgsys-engine.h"
 #include "mtk_imgsys-debug.h"
 
+#if 1 // Bruce
+#include <linux/debugfs.h>
+#include <linux/uaccess.h> // For copy_to_user
+
+#include <linux/list.h>
+#include <linux/mutex.h>
+
+static DEFINE_SPINLOCK(ndd_swfrm_list_mutex);
+//const struct module_ops *g_imgsys_modules;
+//struct mtk_imgsys_dev *g_imgsys_dev;
+
+
+
+struct ndd_swfrm_info_t {
+	struct mtk_imgsys_dev *imgsys_dev;
+	struct swfrm_info_t *gwfrm_info;
+	struct list_head list;
+}__attribute__ ((__packed__));
+
+
+LIST_HEAD(ndd_swfrm_list);
+
+
+//#include <errno.h>
+
+
+#define DEBUGFS_DIR "my_debug_dir"
+#define DEBUGFS_FILE "my_debug_file"
+#define FILE_PERMISSIONS 0644
+
+//static char kernel_data[] = "Some kernel information";
+static struct dentry *debugfs_dir, *debugfs_file;
+
+#define FP_SIZE 256
+#define WPE_NDD_REG_SIZE	0x1000
+#define TRAW_NDD_REG_SIZE	0xC000
+#define DIP_NDD_REG_SIZE	0x5F000
+#define PQDIP_NDD_REG_SIZE	0x6000
+#define ME_NDD_REG_SIZE		0xA20
+#define FRAME_TIME_MAX		12
+
+
+
+struct nddfrm_reginfo_t{
+	char	wpe_filename[FP_SIZE];
+	u8	wpe_ndd_data[WPE_NDD_REG_SIZE];
+	char	traw_filename[FP_SIZE];
+	u8	traw_ndd_data[TRAW_NDD_REG_SIZE];
+	char	dip_filename[FP_SIZE];
+	u8	dip_ndd_data[DIP_NDD_REG_SIZE];
+	char	pqdip_filename[FP_SIZE];
+	u8	pqdip_ndd_data[PQDIP_NDD_REG_SIZE];
+	char	me_filename[FP_SIZE];
+	u8	me_ndd_data[ME_NDD_REG_SIZE];
+}__attribute__ ((__packed__));
+
+
+
+void imgsys_ndd_dump_copy( struct mtk_imgsys_dev *imgsys_dev, char __user *user_buffer,
+	unsigned int hw_comb, uint64_t *nddofst, uint64_t *pspofst, char *wpe_filename, char *filename)
+{
+	int i = 0;
+	int mid = 0;
+	unsigned int hw_num = 0x1;
+	uint64_t wpe_psp = 0;
+	unsigned int copy_ofst = 0;
+
+	const struct module_ops *imgsys_modules = imgsys_dev->modules;
+
+	pr_info("[Bruce]%s: hw comb set: 0x%x\n", __func__, hw_comb);
+
+	for (i = 0; hw_num < IMGSYS_ENG_MAX; i++, hw_num = (0x1 << i)) {
+
+		if(hw_num == IMGSYS_ENG_WPE_EIS )
+		    copy_ofst += 0;
+		else if(hw_num == IMGSYS_ENG_TRAW )
+			copy_ofst += (FP_SIZE + WPE_NDD_REG_SIZE);
+		else if(hw_num == IMGSYS_ENG_DIP )
+			copy_ofst += (FP_SIZE + TRAW_NDD_REG_SIZE);
+		else if(hw_num == IMGSYS_ENG_PQDIP_A )
+			copy_ofst += (FP_SIZE + DIP_NDD_REG_SIZE);
+		else if(hw_num == IMGSYS_ENG_ME )
+			copy_ofst += (FP_SIZE + PQDIP_NDD_REG_SIZE);
+
+		if (!(hw_comb & hw_num))
+			continue;
+
+		switch (hw_num) {
+		case IMGSYS_ENG_WPE_EIS:
+		case IMGSYS_ENG_WPE_TNR:
+		case IMGSYS_ENG_WPE_LITE:
+			//dev_info(imgsys_dev->dev, "[Bruce]%s  id %d  filename: %s \n", __func__, hw_num, filename);
+			mid = IMGSYS_MOD_WPE;
+			wpe_psp = pspofst[i];
+			break;
+		case IMGSYS_ENG_TRAW:
+		case IMGSYS_ENG_LTR:
+			mid = IMGSYS_MOD_TRAW;
+			break;
+		case IMGSYS_ENG_DIP:
+			mid = IMGSYS_MOD_DIP;
+			break;
+		case IMGSYS_ENG_PQDIP_A:
+		case IMGSYS_ENG_PQDIP_B:
+			mid = IMGSYS_MOD_PQDIP;
+			break;
+		case IMGSYS_ENG_ME:
+			mid = IMGSYS_MOD_ME;
+			break;
+		default:
+			pr_info("%s get wrong hw id %d\n", __func__, hw_num);
+			break;
+		}
+		//dev_info(imgsys_dev->dev, "[Bruce]%s  id %d  filename: %s \n", __func__, hw_num, filename);
+		//imgsys_modules[mid].ndddump(imgsys_dev, hw_num, nddofst[i], wpe_psp, wpe_filename, filename);
+
+		pr_info("[Bruce]%s: g_imgsys_modules ++ \n", __func__);
+		if(hw_num <= IMGSYS_ENG_ME)
+			imgsys_modules[mid].nddcopy(imgsys_dev, user_buffer + copy_ofst, hw_num, nddofst[i], wpe_psp, wpe_filename, filename);
+		pr_info("[Bruce]%s: g_imgsys_modules -- \n", __func__);
+
+		/* reduce unnecessary loop */
+		if ((hw_comb >> i) == 0)
+			return;
+	}
+}
+
+
+static ssize_t
+	debugfs_read(struct file *file, char __user *user_buffer, size_t count, loff_t *ppos) {
+
+	struct ndd_swfrm_info_t *cur_ndd_swfrm = NULL, *temp = NULL;
+	int frm = 0, i = 0;
+	size_t read_count = 0;
+	struct img_swfrm_info *subfrm_info = NULL;
+
+#if 0
+	struct nddfrm_reginfo_t *nddfrm_reginfo[FRAME_TIME_MAX];
+
+	for (i = 0; i < FRAME_TIME_MAX; i++) {
+        	nddfrm_reginfo[i] = (struct nddfrm_reginfo_t *)vzalloc(sizeof(struct nddfrm_reginfo_t));
+
+	        if (nddfrm_reginfo[i] == NULL) {
+	            pr_info("[Bruce][%s][%d] allocate fail \n", __func__, __LINE__);
+	            break;
+	        }
+    	}
+#endif
+	pr_info("[Bruce][%s][%d] debugfs_read ++ \n", __func__, __LINE__);
+
+	spin_lock(&ndd_swfrm_list_mutex);
+
+	i = 0;
+
+	list_for_each_entry_safe(cur_ndd_swfrm, temp, &ndd_swfrm_list, list) {
+		if (cur_ndd_swfrm->gwfrm_info->request_fd != 0) {
+		    pr_info("[Bruce][%s][%d] fd:%d \n", __func__, __LINE__, cur_ndd_swfrm->gwfrm_info->request_fd);
+
+
+			for (frm = 0 ; frm < cur_ndd_swfrm->gwfrm_info->total_frmnum ; frm++) {
+				subfrm_info = &(cur_ndd_swfrm->gwfrm_info->user_info[frm]);
+				if (subfrm_info->nddfp[0] != '\0') {
+
+
+					#if 1
+					pr_info("[Bruce][ndd_dump_routine] frame_no %d reqfd %d |owner %s hw_comb 0x%x frm:%d total_frmnum:%d\n",
+							      cur_ndd_swfrm->gwfrm_info->frame_no,
+							      cur_ndd_swfrm->gwfrm_info->request_fd,
+							      (char *)(&(cur_ndd_swfrm->gwfrm_info->frm_owner)),
+							      subfrm_info->hw_comb,
+							      frm,
+							      cur_ndd_swfrm->gwfrm_info->total_frmnum);
+					#endif
+					/* dump module ndd */
+
+					#if 1
+					imgsys_ndd_dump_copy(cur_ndd_swfrm->imgsys_dev, user_buffer + sizeof(struct nddfrm_reginfo_t)*i ,subfrm_info->hw_comb,
+						subfrm_info->ndd_ofst, subfrm_info->ndd_psp_ofst,
+						subfrm_info->ndd_wpe_fp, subfrm_info->nddfp);
+					#endif
+					i++;
+
+				}
+			}
+
+
+		    complete(cur_ndd_swfrm->gwfrm_info->debugfs_complete);
+		    list_del(&cur_ndd_swfrm->list);
+		    kfree(cur_ndd_swfrm);
+		}
+
+	}
+	spin_unlock(&ndd_swfrm_list_mutex);
+	pr_info("[Bruce][%s][%d] debugfs_read -- \n", __func__, __LINE__);
+	//read_count =  simple_read_from_buffer(user_buffer, count, ppos, kernel_data, sizeof(kernel_data));
+
+#if 0
+	for (i = 0; i < FRAME_TIME_MAX; i++) {
+	        if (nddfrm_reginfo[i] != NULL) {
+	            vfree (nddfrm_reginfo[i]);
+		}
+	}
+#endif
+	return read_count;
+}
+
+
+static const struct file_operations debugfs_fops = {
+    .read = debugfs_read,
+};
+
+#if 0
+
+static int __init my_module_init(void) {
+
+    debugfs_dir = debugfs_create_dir(DEBUGFS_DIR, NULL);
+    if (!debugfs_dir) {
+
+	    pr_err("Failed to create debugfs directory\n");
+	    return -ENOMEM;
+    }
+
+
+    debugfs_file = debugfs_create_file(DEBUGFS_FILE, FILE_PERMISSIONS, debugfs_dir, NULL, &debugfs_fops);
+    if (!debugfs_file) {
+
+	    pr_err("Failed to create debugfs file\n");
+	    return -ENOMEM;
+    }
+
+    return 0;
+}
+
+
+static void __exit my_module_exit(void) {
+
+    debugfs_remove(debugfs_file);
+    debugfs_remove(debugfs_dir);
+}
+#endif
+
+
+
+#endif
+
 #define DL_CHECK_ENG_NUM 11
 #define WPE_HW_SET    3
 #define ADL_HW_SET    2
@@ -125,6 +370,24 @@ void imgsys_main_init(struct mtk_imgsys_dev *imgsys_dev)
 		adlBRegBA = NULL;
 		dev_info(imgsys_dev->dev, "%s Do not have ADL hardware.\n", __func__);
 	}
+
+	debugfs_dir = debugfs_create_dir(DEBUGFS_DIR, NULL);
+	if (!debugfs_dir) {
+
+		pr_err("Failed to create debugfs directory\n");
+		return;
+	}
+
+
+	debugfs_file = debugfs_create_file(DEBUGFS_FILE, FILE_PERMISSIONS, debugfs_dir, NULL, &debugfs_fops);
+	if (!debugfs_file) {
+
+		pr_err("Failed to create debugfs file\n");
+		return;
+	}
+
+	//g_imgsys_modules = imgsys_dev->modules;
+	//g_imgsys_dev = imgsys_dev;
 
 	pr_info("%s: -.\n", __func__);
 }
@@ -258,6 +521,9 @@ void imgsys_main_uninit(struct mtk_imgsys_dev *imgsys_dev)
 		adlBRegBA = 0L;
 	}
 
+	debugfs_remove(debugfs_file);
+    	debugfs_remove(debugfs_dir);
+
 	pr_debug("%s: -.\n", __func__);
 }
 
@@ -300,6 +566,209 @@ void imgsys_debug_dump_routine(struct mtk_imgsys_dev *imgsys_dev,
 	}
 }
 EXPORT_SYMBOL(imgsys_debug_dump_routine);
+
+
+
+void imgsys_ndd_dump_add_debugfs(struct mtk_imgsys_dev *imgsys_dev,
+	struct swfrm_info_t *gwfrm_info)
+{
+	struct ndd_swfrm_info_t *new_ndd_swfrm = kmalloc(sizeof(struct ndd_swfrm_info_t), GFP_KERNEL);
+
+	if (!new_ndd_swfrm)
+	    return ;
+
+	new_ndd_swfrm->imgsys_dev = imgsys_dev;
+	new_ndd_swfrm->gwfrm_info = gwfrm_info;
+
+	spin_lock(&ndd_swfrm_list_mutex);
+	list_add_tail(&new_ndd_swfrm->list, &ndd_swfrm_list);
+	spin_unlock(&ndd_swfrm_list_mutex);
+
+	pr_info("[Bruce][%s][%d] fd:%d  ridx:%d \n", __func__, __LINE__,gwfrm_info->request_fd, gwfrm_info->swfrminfo_ridx);
+
+#if 0
+	int i = 0;
+	int mid = 0;
+	unsigned int hw_num = 0x1;
+	uint64_t wpe_psp = 0;
+
+	dev_dbg(imgsys_dev->dev,
+			"%s: hw comb set: 0x%x\n", __func__, hw_comb);
+
+	for (i = 0; hw_num < IMGSYS_ENG_MAX; i++, hw_num = (0x1 << i)) {
+
+		if (!(hw_comb & hw_num))
+			continue;
+
+		switch (hw_num) {
+		case IMGSYS_ENG_WPE_EIS:
+		case IMGSYS_ENG_WPE_TNR:
+		case IMGSYS_ENG_WPE_LITE:
+			//dev_info(imgsys_dev->dev, "[Bruce]%s  id %d  filename: %s \n", __func__, hw_num, filename);
+			mid = IMGSYS_MOD_WPE;
+			wpe_psp = pspofst[i];
+			break;
+		case IMGSYS_ENG_TRAW:
+		case IMGSYS_ENG_LTR:
+			mid = IMGSYS_MOD_TRAW;
+			break;
+		case IMGSYS_ENG_DIP:
+			mid = IMGSYS_MOD_DIP;
+			break;
+		case IMGSYS_ENG_PQDIP_A:
+		case IMGSYS_ENG_PQDIP_B:
+			mid = IMGSYS_MOD_PQDIP;
+			break;
+		case IMGSYS_ENG_ME:
+			mid = IMGSYS_MOD_ME;
+			break;
+		default:
+			dev_err(imgsys_dev->dev, "%s get wrong hw id %d\n", __func__, hw_num);
+			break;
+		}
+		//dev_info(imgsys_dev->dev, "[Bruce]%s  id %d  filename: %s \n", __func__, hw_num, filename);
+		imgsys_modules[mid].ndddump(imgsys_dev, hw_num, nddofst[i], wpe_psp, wpe_filename, filename);
+
+		/* reduce unnecessary loop */
+		if ((hw_comb >> i) == 0)
+			return;
+	}
+#endif
+}
+EXPORT_SYMBOL(imgsys_ndd_dump_add_debugfs);
+
+
+void imgsys_ndd_dump_wait_debugfs(struct mtk_imgsys_dev *imgsys_dev,
+	const struct module_ops *imgsys_modules,
+	struct swfrm_info_t *gwfrm_info)
+{
+
+#if 0
+	struct ndd_swfrm_info_t *new_ndd_swfrm = kmalloc(sizeof(struct ndd_swfrm_info_t), GFP_KERNEL);
+
+	if (!new_ndd_swfrm)
+	    return ;
+
+
+	new_ndd_swfrm->gwfrm_info = gwfrm_info;
+
+
+	spin_lock(&ndd_swfrm_list_mutex);
+	list_add_tail(&new_ndd_swfrm->list, &ndd_swfrm_list);
+	spin_unlock(&ndd_swfrm_list_mutex);
+#endif
+	//pr_info("[Bruce][%s][%d] wait_for_completion ++ \n", __func__, __LINE__);
+	pr_info("[Bruce][%s][%d] wait_for_completion ++ fd:%d  ridx:%d\n", __func__, __LINE__,gwfrm_info->request_fd, gwfrm_info->swfrminfo_ridx);
+
+	wait_for_completion(gwfrm_info->debugfs_complete);
+	///pr_info("[Bruce][%s][%d] wait_for_completion -- \n", __func__, __LINE__);
+	pr_info("[Bruce][%s][%d] wait_for_completion -- fd:%d  ridx:%d\n", __func__, __LINE__,gwfrm_info->request_fd, gwfrm_info->swfrminfo_ridx);
+
+#if 0
+	int i = 0;
+	int mid = 0;
+	unsigned int hw_num = 0x1;
+	uint64_t wpe_psp = 0;
+
+	dev_dbg(imgsys_dev->dev,
+			"%s: hw comb set: 0x%x\n", __func__, hw_comb);
+
+	for (i = 0; hw_num < IMGSYS_ENG_MAX; i++, hw_num = (0x1 << i)) {
+
+		if (!(hw_comb & hw_num))
+			continue;
+
+		switch (hw_num) {
+		case IMGSYS_ENG_WPE_EIS:
+		case IMGSYS_ENG_WPE_TNR:
+		case IMGSYS_ENG_WPE_LITE:
+			//dev_info(imgsys_dev->dev, "[Bruce]%s  id %d  filename: %s \n", __func__, hw_num, filename);
+			mid = IMGSYS_MOD_WPE;
+			wpe_psp = pspofst[i];
+			break;
+		case IMGSYS_ENG_TRAW:
+		case IMGSYS_ENG_LTR:
+			mid = IMGSYS_MOD_TRAW;
+			break;
+		case IMGSYS_ENG_DIP:
+			mid = IMGSYS_MOD_DIP;
+			break;
+		case IMGSYS_ENG_PQDIP_A:
+		case IMGSYS_ENG_PQDIP_B:
+			mid = IMGSYS_MOD_PQDIP;
+			break;
+		case IMGSYS_ENG_ME:
+			mid = IMGSYS_MOD_ME;
+			break;
+		default:
+			dev_err(imgsys_dev->dev, "%s get wrong hw id %d\n", __func__, hw_num);
+			break;
+		}
+		//dev_info(imgsys_dev->dev, "[Bruce]%s  id %d  filename: %s \n", __func__, hw_num, filename);
+		imgsys_modules[mid].ndddump(imgsys_dev, hw_num, nddofst[i], wpe_psp, wpe_filename, filename);
+
+		/* reduce unnecessary loop */
+		if ((hw_comb >> i) == 0)
+			return;
+	}
+#endif
+}
+EXPORT_SYMBOL(imgsys_ndd_dump_wait_debugfs);
+
+
+
+void imgsys_ndd_dump_routine(struct mtk_imgsys_dev *imgsys_dev,
+	const struct module_ops *imgsys_modules,
+	unsigned int hw_comb, uint64_t *nddofst, uint64_t *pspofst, char *wpe_filename, char *filename)
+{
+	int i = 0;
+	int mid = 0;
+	unsigned int hw_num = 0x1;
+	uint64_t wpe_psp = 0;
+
+	dev_dbg(imgsys_dev->dev,
+			"%s: hw comb set: 0x%x\n", __func__, hw_comb);
+
+	for (i = 0; hw_num < IMGSYS_ENG_MAX; i++, hw_num = (0x1 << i)) {
+
+		if (!(hw_comb & hw_num))
+			continue;
+
+		switch (hw_num) {
+		case IMGSYS_ENG_WPE_EIS:
+		case IMGSYS_ENG_WPE_TNR:
+		case IMGSYS_ENG_WPE_LITE:
+			//dev_info(imgsys_dev->dev, "[Bruce]%s  id %d  filename: %s \n", __func__, hw_num, filename);
+			mid = IMGSYS_MOD_WPE;
+			wpe_psp = pspofst[i];
+			break;
+		case IMGSYS_ENG_TRAW:
+		case IMGSYS_ENG_LTR:
+			mid = IMGSYS_MOD_TRAW;
+			break;
+		case IMGSYS_ENG_DIP:
+			mid = IMGSYS_MOD_DIP;
+			break;
+		case IMGSYS_ENG_PQDIP_A:
+		case IMGSYS_ENG_PQDIP_B:
+			mid = IMGSYS_MOD_PQDIP;
+			break;
+		case IMGSYS_ENG_ME:
+			mid = IMGSYS_MOD_ME;
+			break;
+		default:
+			dev_err(imgsys_dev->dev, "%s get wrong hw id %d\n", __func__, hw_num);
+			break;
+		}
+		//dev_info(imgsys_dev->dev, "[Bruce]%s  id %d  filename: %s \n", __func__, hw_num, filename);
+		imgsys_modules[mid].ndddump(imgsys_dev, hw_num, nddofst[i], wpe_psp, wpe_filename, filename);
+
+		/* reduce unnecessary loop */
+		if ((hw_comb >> i) == 0)
+			return;
+	}
+}
+EXPORT_SYMBOL(imgsys_ndd_dump_routine);
 
 void imgsys_cg_debug_dump(struct mtk_imgsys_dev *imgsys_dev)
 {

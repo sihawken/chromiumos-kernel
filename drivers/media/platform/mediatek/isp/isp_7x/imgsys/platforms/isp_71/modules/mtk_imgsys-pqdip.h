@@ -40,6 +40,13 @@ void imgsys_pqdip_set_initial_value(struct mtk_imgsys_dev *imgsys_dev);
 void imgsys_pqdip_set_hw_initial_value(struct mtk_imgsys_dev *imgsys_dev);
 void imgsys_pqdip_debug_dump(struct mtk_imgsys_dev *imgsys_dev,
 							unsigned int engine);
+void imgsys_pqdip_ndd_dump(struct mtk_imgsys_dev *imgsys_dev,
+							int hw,	uint64_t offset,
+							uint64_t psp_ofst, char *wpe_filename, char *filename);
+
+void imgsys_pqdip_ndd_copy(struct mtk_imgsys_dev *imgsys_dev, char __user *user_buffer,
+					int hw, uint64_t ofst, uint64_t psp_ofst, char *wpe_filename, char *filename);
+
 void imgsys_pqdip_uninit(struct mtk_imgsys_dev *imgsys_dev);
 
 

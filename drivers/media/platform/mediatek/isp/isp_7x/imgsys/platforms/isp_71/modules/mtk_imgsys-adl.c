@@ -36,11 +36,16 @@ void imgsys_adl_init(struct mtk_imgsys_dev *imgsys_dev)
 
 	pr_debug("%s: +\n", __func__);
 
+	pr_info("[Bruce][%s][%d]: +\n", __func__, __LINE__);
+
 	adl.start = 0;
 	if (of_address_to_resource(imgsys_dev->dev->of_node, REG_MAP_E_ADL_A, &adl)) {
 		pr_info("%s: of_address_to_resource fail\n", __func__);
 		return;
 	}
+
+	pr_info("[Bruce][%s][%d]: +\n", __func__, __LINE__);
+	pr_info("[Bruce][%s][%d]: adl.start = 0x%llx\n", __func__, __LINE__, adl.start);
 
 	if (adl.start) {
 		// ADL_A: 0x15005300
@@ -53,6 +58,8 @@ void imgsys_adl_init(struct mtk_imgsys_dev *imgsys_dev)
 	} else {
 		have_adl = false;
 	}
+
+	pr_info("[Bruce][%s][%d]: +\n", __func__, __LINE__);
 
 	pr_debug("%s: -\n", __func__);
 }

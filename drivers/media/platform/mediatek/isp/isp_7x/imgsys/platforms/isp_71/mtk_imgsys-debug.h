@@ -44,6 +44,14 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 void imgsys_debug_dump_routine(struct mtk_imgsys_dev *imgsys_dev,
 	const struct module_ops *imgsys_modules, int imgsys_module_num,
 	unsigned int hw_comb);
+void imgsys_ndd_dump_routine(struct mtk_imgsys_dev *imgsys_dev,
+	const struct module_ops *imgsys_modules, unsigned int hw_comb,
+	uint64_t *nddofst, uint64_t *pspofst, char *wpe_filename, char *filename);
+void imgsys_ndd_dump_wait_debugfs(struct mtk_imgsys_dev *imgsys_dev,
+	const struct module_ops *imgsys_modules,
+	struct swfrm_info_t *gwfrm_info);
+void imgsys_ndd_dump_add_debugfs(struct mtk_imgsys_dev *imgsys_dev,
+	struct swfrm_info_t *gwfrm_info);
 void imgsys_main_init(struct mtk_imgsys_dev *imgsys_dev);
 void imgsys_main_set_init(struct mtk_imgsys_dev *imgsys_dev);
 void imgsys_main_uninit(struct mtk_imgsys_dev *imgsys_dev);

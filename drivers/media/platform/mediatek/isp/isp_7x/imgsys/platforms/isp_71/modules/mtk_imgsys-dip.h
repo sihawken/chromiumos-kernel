@@ -12,6 +12,7 @@
 #include "mtk_imgsys-dev.h"
 #include "mtk_imgsys-cmdq.h"
 #include "mtk_imgsys-engine.h"
+
 /* DIP */
 #define TOP_CTL_OFFSET	0x0000
 #define TOP_CTL_RANGE	0x0334
@@ -39,11 +40,17 @@
 #define N_WDMA_OFFSET	0x2000
 #define N_WDMA_RANGE	0x0DEC
 
+#define DIP_REG_RANGE 0x17000
 
 void imgsys_dip_set_initial_value(struct mtk_imgsys_dev *imgsys_dev);
 void imgsys_dip_set_hw_initial_value(struct mtk_imgsys_dev *imgsys_dev);
 void imgsys_dip_debug_dump(struct mtk_imgsys_dev *imgsys_dev,
 							unsigned int engine);
+void imgsys_dip_ndd_dump(struct mtk_imgsys_dev *imgsys_dev,
+							int hw,	uint64_t offset,
+							uint64_t psp_ofst, char *wpe_filename, char *filename);
+void imgsys_dip_ndd_copy(struct mtk_imgsys_dev *imgsys_dev, char __user *user_buffer,
+					int hw, uint64_t ofst, uint64_t psp_ofst, char *wpe_filename, char *filename);
 
 void imgsys_dip_uninit(struct mtk_imgsys_dev *imgsys_dev);
 #endif /* _MTK_DIP_DIP_H_ */
