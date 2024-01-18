@@ -52,6 +52,24 @@
       "parentUuid": "430b2545_ac5305e1",
       "revId": "7e307c4b6da5c4435b925a6c251dc7fe4bf7225b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87dbc5f3_bd243f8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2024-01-18T21:08:51Z",
+      "side": 1,
+      "message": "Cool. Thanks, Drew!\n\nVivek let\u0027s abandon this chain.",
+      "parentUuid": "e5c9bd68_b02d3053",
+      "revId": "7e307c4b6da5c4435b925a6c251dc7fe4bf7225b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
