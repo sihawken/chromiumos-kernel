@@ -34,6 +34,24 @@
       "parentUuid": "042fba19_506ccf7c",
       "revId": "7e307c4b6da5c4435b925a6c251dc7fe4bf7225b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c9bd68_b02d3053",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-01-18T21:07:27Z",
+      "side": 1,
+      "message": "If the FROMLIST and FROMGIT changes are identical, I don\u0027t think it\u0027s necessary to revert/reland.",
+      "parentUuid": "430b2545_ac5305e1",
+      "revId": "7e307c4b6da5c4435b925a6c251dc7fe4bf7225b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
