@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "042fba19_506ccf7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-01-18T17:08:45Z",
+      "side": 1,
+      "message": "Does this change build?\n\nCAN_PSR is still defined in intel_display_types.h, so the macro is defined twice (in different ways), and (sink|source)_panel_replay_support don\u0027t exist.\n\nWhile generally we try to bring in the whole patch series, I think that we can drop this patch in this case since it has no functional change.",
+      "revId": "7e307c4b6da5c4435b925a6c251dc7fe4bf7225b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
