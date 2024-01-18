@@ -16,6 +16,24 @@
       "message": "@druth@chromium.org Here is a typo, this flag should be set to false here.",
       "revId": "90df230b71ae6c403269684b901c6e9ddeeba141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1898e2d_494e40b3",
+        "filename": "drivers/net/wireless/mediatek/mt76/mt7921/init.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2024-01-18T14:37:20Z",
+      "side": 0,
+      "message": "Thanks!",
+      "parentUuid": "215ff205_e94bb087",
+      "revId": "90df230b71ae6c403269684b901c6e9ddeeba141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
