@@ -16,6 +16,24 @@
       "message": "Does this change build?\n\nCAN_PSR is still defined in intel_display_types.h, so the macro is defined twice (in different ways), and (sink|source)_panel_replay_support don\u0027t exist.\n\nWhile generally we try to bring in the whole patch series, I think that we can drop this patch in this case since it has no functional change.",
       "revId": "7e307c4b6da5c4435b925a6c251dc7fe4bf7225b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430b2545_ac5305e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2024-01-18T21:02:38Z",
+      "side": 1,
+      "message": "In that case, there\u0027s no difference between the FROMLIST and the FROMGIT commit (change #1 and change #2 in the chain). Would you prefer a revision of the FROMLIST and landing of the FROMGIT, or should we abandon this chain?",
+      "parentUuid": "042fba19_506ccf7c",
+      "revId": "7e307c4b6da5c4435b925a6c251dc7fe4bf7225b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
