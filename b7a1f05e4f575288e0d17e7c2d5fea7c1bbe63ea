@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe33e9d_aae44f9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-01-19T07:18:40Z",
+      "side": 1,
+      "message": "nit: Some maintainers show a slight preference for the imperative form [1] so \"this change updates\" should become \"Update\".\n\n[1] https://docs.kernel.org/process/submitting-patches.html#describe-your-changes",
+      "range": {
+        "startLine": 10,
+        "startChar": 66,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "741eb48b_5725a1a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-01-19T07:18:40Z",
+      "side": 1,
+      "message": "I\u0027d prefer breaking this into 2 separate patches; the 1st updates the structs, the 2nd updates the `pd_revision`.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ec1bafe_30e284a5",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-01-19T07:18:40Z",
+      "side": 1,
+      "message": "Please use a macro, otherwise this is just a magic number (especially since the meaning is not trivially clear).",
+      "range": {
+        "startLine": 782,
+        "startChar": 9,
+        "endLine": 782,
+        "endChar": 10
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eefa538_1e08b61f",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-01-19T07:18:40Z",
+      "side": 1,
+      "message": "nit: Ditto comment on L781.",
+      "range": {
+        "startLine": 873,
+        "startChar": 7,
+        "endLine": 873,
+        "endChar": 8
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccc863c2_17beed3a",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-01-19T07:18:40Z",
+      "side": 1,
+      "message": "This should be used as a guard clause to exit early from the function.\n\n```\nif (!con-\u003epartner || !IS_MIN_VERSION_2_0(con-\u003eucsi))\n    return 0;\n    \ncommand \u003d UCSI_GET_CONNETOR_CAPABILITY...\n```",
+      "range": {
+        "startLine": 869,
+        "startChar": 0,
+        "endLine": 874,
+        "endChar": 2
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95c712bd_06c138ed",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-01-19T07:18:40Z",
+      "side": 1,
+      "message": "This is comment is probably dependent on one of the comments in an earlier patch in the series: If you use macros to extract major and minor version numbers as \"regular\" numbers, these macros won\u0027t be required.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cf6ea0f_52aa1718",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-01-19T07:18:40Z",
+      "side": 1,
+      "message": "Not sure so you\u0027ll have to check but: You can probably use machine code helpers helpers to do this (like get_unaligned_le32() in \u003casm-generic/unaligned.h\u003e",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 26
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e24ff5a5_9969229e",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-01-19T07:18:40Z",
+      "side": 1,
+      "message": "Same comment as L270.",
+      "range": {
+        "startLine": 214,
+        "startChar": 7,
+        "endLine": 214,
+        "endChar": 34
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a24b7b_01e27022",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-01-19T07:18:40Z",
+      "side": 1,
+      "message": "The rename to ucsiv3 from ucsi is only useful if both structs are being maintained simultaneously. If that\u0027s not the case, it should be fine to leave this struct name as is.",
+      "range": {
+        "startLine": 270,
+        "startChar": 7,
+        "endLine": 270,
+        "endChar": 13
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd36527e_9c310e55",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-01-19T07:18:40Z",
+      "side": 1,
+      "message": "Are these (L306 ane L311) fixes to previously erroneous bitmasks? If so, they should have their own patch.",
+      "range": {
+        "startLine": 306,
+        "startChar": 37,
+        "endLine": 306,
+        "endChar": 63
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
