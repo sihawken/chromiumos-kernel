@@ -229,6 +229,121 @@
       },
       "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb9c403_d875d688",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-01-19T18:08:48Z",
+      "side": 1,
+      "message": "nit: I am seeing some inconsistency with these definitions. Here it masks, then shifts. Elsewhere it shifts, then masks. I\u0027ll leave it up to you if you want to change this, but ideally we should be defining all these bit fields the same way.",
+      "range": {
+        "startLine": 311,
+        "startChar": 46,
+        "endLine": 311,
+        "endChar": 77
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fd85d2f_ebfabb3a",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-01-19T18:08:48Z",
+      "side": 1,
+      "message": "Does this need to be shifted 6 bits? Looks like it is grabbing bits 2-5 of pwr_status[0] here.",
+      "range": {
+        "startLine": 315,
+        "startChar": 45,
+        "endLine": 315,
+        "endChar": 50
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a44b5857_32e70cd1",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-01-19T18:08:48Z",
+      "side": 1,
+      "message": "Should this be 2? It looks like this is a 4 bit mask for a 3 bit field.",
+      "range": {
+        "startLine": 325,
+        "startChar": 67,
+        "endLine": 325,
+        "endChar": 69
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3331c15c_dd3673db",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-01-19T18:08:48Z",
+      "side": 1,
+      "message": "Shift by 5 here?",
+      "range": {
+        "startLine": 327,
+        "startChar": 48,
+        "endLine": 327,
+        "endChar": 49
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2987a4ba_745e45e5",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-01-19T18:08:48Z",
+      "side": 1,
+      "message": "I think this should be `_p_[7], _p_[6], _p_[5]`. The bit shift above this is only checking the LSB Of `_p_[5]` so there are 7 bits being jumped here if we start the u32 at `_p_[6]`",
+      "range": {
+        "startLine": 333,
+        "startChar": 21,
+        "endLine": 333,
+        "endChar": 43
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

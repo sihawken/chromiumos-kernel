@@ -51,6 +51,24 @@
       "message": "Please double check these bit shifts against spec -- I checked them again but second look doesn\u0027t hurt.",
       "revId": "e75f072c3733b5419f1c6130758f1521da08e51e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6948b139_6f75b9ae",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-01-19T18:08:48Z",
+      "side": 1,
+      "message": "Left some comments on the bit shifts. I think the way these structs are defined is making this all a lot harder than it needs to be. Might be worth redefining them with the same format we are using in the um_ppm where each field is a distinct variable.",
+      "parentUuid": "e39c5e4f_b1770c59",
+      "revId": "e75f072c3733b5419f1c6130758f1521da08e51e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
