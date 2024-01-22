@@ -1284,6 +1284,17 @@ config HID_KUNIT_TEST
 
 	  If in doubt, say "N".
 
+config HID_HIMAX_HX83102J
+       tristate "Himax IC_83012J SPI driver for HID"
+       depends on SPI
+       depends on HID
+       help
+         Say Y here if you have Himax touch IC HX83102J,
+         which is connected to your computer via SPI
+         and you want to use it as a HID device.
+
+         If unsure, say N.
+
 endmenu
 
 endif # HID
