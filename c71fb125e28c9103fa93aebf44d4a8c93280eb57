@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee43171e_faab460c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-23T07:06:21Z",
+      "side": 1,
+      "message": "Just FYI, FROMLIST version on 5.10:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5225135",
+      "revId": "c71fb125e28c9103fa93aebf44d4a8c93280eb57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
