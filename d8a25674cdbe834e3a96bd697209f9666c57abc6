@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3bdcab4_dc56e82d",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5659,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-01-23T10:27:39Z",
+      "side": 1,
+      "message": "Would it make sense to move this inside put_prev_task()? Then we can also remove the other places that reset it.",
+      "revId": "d8a25674cdbe834e3a96bd697209f9666c57abc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
