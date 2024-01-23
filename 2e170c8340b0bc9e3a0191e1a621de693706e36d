@@ -240,6 +240,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c3b5091_9374be61",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-01-23T05:22:31Z",
+      "side": 1,
+      "message": "hanks for explaining.\nI prefer removing this interface. If we want to support virtual channels in the future, we should probably use the upstream API https://www.kernel.org/doc/html/latest/userspace-api/media/v4l/dev-subdev.html#streams-multiplexed-media-pads-and-internal-routing",
+      "parentUuid": "87acd05a_1f9684aa",
+      "range": {
+        "startLine": 1426,
+        "startChar": 1,
+        "endLine": 1426,
+        "endChar": 39
+      },
+      "revId": "2e170c8340b0bc9e3a0191e1a621de693706e36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c031c70_79f0c58e",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
         "patchSetId": 8
