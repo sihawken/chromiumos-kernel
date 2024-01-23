@@ -216,6 +216,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87acd05a_1f9684aa",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-01-23T02:35:05Z",
+      "side": 1,
+      "message": "The hardware for the mipi_csi2 packet requires config of the virtual `channel` and `data_type`. We may assign these streams for different isp purposes with `user_data_desc`. If certain that only a single-channel sensor is used in the project, it\u0027s ok to remove this interface.",
+      "parentUuid": "8d34ccb0_8f62ebfe",
+      "range": {
+        "startLine": 1426,
+        "startChar": 1,
+        "endLine": 1426,
+        "endChar": 39
+      },
+      "revId": "2e170c8340b0bc9e3a0191e1a621de693706e36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c031c70_79f0c58e",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
         "patchSetId": 8

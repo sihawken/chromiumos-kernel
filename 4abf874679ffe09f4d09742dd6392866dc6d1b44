@@ -507,6 +507,30 @@
       },
       "revId": "4abf874679ffe09f4d09742dd6392866dc6d1b44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be2424b_faeda8a4",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
+        "patchSetId": 110
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-01-23T02:35:05Z",
+      "side": 1,
+      "message": "Removed `vsync_irq_en_flag`. These are used for debugging interrupts and check bus quality from status.",
+      "parentUuid": "7bc01884_7b583f3e",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 32
+      },
+      "revId": "4abf874679ffe09f4d09742dd6392866dc6d1b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

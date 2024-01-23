@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9a40e49_fdd46634",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-ctrl.c",
+        "patchSetId": 150
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-01-23T02:35:05Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "7ffd2784_d639969e",
+      "range": {
+        "startLine": 1456,
+        "startChar": 8,
+        "endLine": 1456,
+        "endChar": 30
+      },
+      "revId": "73252321ab016398f91029059442a1fca67b0d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf88db8c_7dc4c4b2",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-raw.c",
         "patchSetId": 150
