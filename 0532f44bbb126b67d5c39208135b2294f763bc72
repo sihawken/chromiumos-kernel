@@ -22,6 +22,30 @@
       },
       "revId": "0532f44bbb126b67d5c39208135b2294f763bc72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "494347cf_7930393f",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T20:15:32Z",
+      "side": 1,
+      "message": "For me, this makes version checks more searchable in code.\n\nYou end up doing `grep IS_MIN_VERSION` rather than `grep -E \u0027ucsi-\u003eversion.*UCSI_VERSION_\u0027`.\n\nI\u0027ll fold this into the PD_REVISION patch",
+      "parentUuid": "b954a8f2_3620a619",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 71
+      },
+      "revId": "0532f44bbb126b67d5c39208135b2294f763bc72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
