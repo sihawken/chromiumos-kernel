@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d134d17_f628193b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-01-23T13:52:18Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8758116168893457649) is being automatically retried for the following reasons:\n- Some child builders are now retryable:arm-generic-slim-cq, arm64-generic-kernel-v6_6-buildtest-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "8a09746930b0b039230fab38916c6d5931ffef40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
