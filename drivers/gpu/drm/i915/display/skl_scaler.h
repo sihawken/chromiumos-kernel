@@ -32,4 +32,9 @@ void skl_program_plane_scaler(struct intel_plane *plane,
 void skl_detach_scalers(const struct intel_crtc_state *crtc_state);
 void skl_scaler_disable(const struct intel_crtc_state *old_crtc_state);
 
+<<<<<<< HEAD   (50c05a CHROMIUM: media: intel/ipu6: Do not use autosuspend for psys)
+=======
+void skl_scaler_get_config(struct intel_crtc_state *crtc_state);
+
+>>>>>>> BRANCH (0e1052 UPSTREAM: drm/i915/selftests: Fix engine reset count storage)
 #endif
