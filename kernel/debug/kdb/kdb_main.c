@@ -1365,8 +1365,11 @@ do_full_getstr:
 		/* PROMPT can only be set if we have MEM_READ permission. */
 		snprintf(kdb_prompt_str, CMD_BUFLEN, kdbgetenv("PROMPT"),
 			 raw_smp_processor_id());
+<<<<<<< HEAD   (d30499 UPSTREAM: netfilter: nf_tables: skip dead set elements in ne)
 		if (defcmd_in_progress)
 			strncat(kdb_prompt_str, "[defcmd]", CMD_BUFLEN);
+=======
+>>>>>>> BRANCH (6207e0 Linux 5.4.268-rc2)
 
 		/*
 		 * Fetch command from keyboard
