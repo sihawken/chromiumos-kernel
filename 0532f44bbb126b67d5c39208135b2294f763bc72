@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b954a8f2_3620a619",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-01-23T20:12:28Z",
+      "side": 1,
+      "message": "Two comments:\n- Please fold this into the patch where it is being used.\n- Is this required? Since the version is BCD as you\u0027d mentioned, a straight comparison to `UCSI_VERSION_2_0` should be sufficient, no?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 71
+      },
+      "revId": "0532f44bbb126b67d5c39208135b2294f763bc72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
