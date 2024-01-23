@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e338d5b_a2d4a85e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfe33e9d_aae44f9f",
+      "range": {
+        "startLine": 10,
+        "startChar": 66,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "741eb48b_5725a1a9",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-19T07:18:40Z",
       "side": 1,
       "message": "I\u0027d prefer breaking this into 2 separate patches; the 1st updates the structs, the 2nd updates the `pd_revision`.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57a008c7_885d782c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "741eb48b_5725a1a9",
       "range": {
         "startLine": 11,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a9e42aa_e3689a01",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:32:29Z",
+      "side": 1,
+      "message": "Ack. I\u0027ll add a `TO_BCD` macro to the definition.",
+      "parentUuid": "8ec1bafe_30e284a5",
+      "range": {
+        "startLine": 782,
+        "startChar": 9,
+        "endLine": 782,
+        "endChar": 10
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87b1452b_36efb9d2",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-01-23T00:12:50Z",
       "side": 1,
       "message": "nit: Can we rename this? There is another command called \"GET_CAPABILITY\" which this is not sending, so I think it could get a bit confusing. Something like `ucsi_check_connector_capability` would be more representative of what this function is doing.",
+      "range": {
+        "startLine": 857,
+        "startChar": 11,
+        "endLine": 857,
+        "endChar": 32
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf88417_2eba3253",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87b1452b_36efb9d2",
       "range": {
         "startLine": 857,
         "startChar": 11,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0791721a_19309d03",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eefa538_1e08b61f",
+      "range": {
+        "startLine": 873,
+        "startChar": 7,
+        "endLine": 873,
+        "endChar": 8
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccc863c2_17beed3a",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-01-19T07:18:40Z",
       "side": 1,
       "message": "This should be used as a guard clause to exit early from the function.\n\n```\nif (!con-\u003epartner || !IS_MIN_VERSION_2_0(con-\u003eucsi))\n    return 0;\n    \ncommand \u003d UCSI_GET_CONNETOR_CAPABILITY...\n```",
+      "range": {
+        "startLine": 869,
+        "startChar": 0,
+        "endLine": 874,
+        "endChar": 2
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d622ece0_ea0bb870",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccc863c2_17beed3a",
       "range": {
         "startLine": 869,
         "startChar": 0,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd8a5180_12021fda",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:32:29Z",
+      "side": 1,
+      "message": "`ucsi_register_partner` does handle this scenario if the partner is already connected:\n* ucsi_register_port calls `GET_CONNECTOR_CAPABILITY`\n* then it calls `ucsi_register_partner` if a partner is already connected.",
+      "parentUuid": "c7f68e9c_27a8009e",
+      "range": {
+        "startLine": 948,
+        "startChar": 3,
+        "endLine": 948,
+        "endChar": 20
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95c712bd_06c138ed",
@@ -175,6 +343,30 @@
       "writtenOn": "2024-01-19T07:18:40Z",
       "side": 1,
       "message": "This is comment is probably dependent on one of the comments in an earlier patch in the series: If you use macros to extract major and minor version numbers as \"regular\" numbers, these macros won\u0027t be required.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b52a10_03662908",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:32:29Z",
+      "side": 1,
+      "message": "See earlier patch about BCD comment.",
+      "parentUuid": "95c712bd_06c138ed",
       "range": {
         "startLine": 34,
         "startChar": 0,
@@ -210,6 +402,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccabe6a4_0cbbed78",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:32:29Z",
+      "side": 1,
+      "message": "Will remove before sending upstream",
+      "parentUuid": "1cf6ea0f_52aa1718",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 26
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e24ff5a5_9969229e",
         "filename": "drivers/usb/typec/ucsi/ucsi.h",
         "patchSetId": 3
@@ -221,6 +437,30 @@
       "writtenOn": "2024-01-19T07:18:40Z",
       "side": 1,
       "message": "Same comment as L270.",
+      "range": {
+        "startLine": 214,
+        "startChar": 7,
+        "endLine": 214,
+        "endChar": 34
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb9f1b3d_53d1e0e3",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e24ff5a5_9969229e",
       "range": {
         "startLine": 214,
         "startChar": 7,
@@ -254,6 +494,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21bbc50e_406776bc",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08a24b7b_01e27022",
+      "range": {
+        "startLine": 270,
+        "startChar": 7,
+        "endLine": 270,
+        "endChar": 13
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd36527e_9c310e55",
@@ -267,6 +531,30 @@
       "writtenOn": "2024-01-19T07:18:40Z",
       "side": 1,
       "message": "Are these (L306 ane L311) fixes to previously erroneous bitmasks? If so, they should have their own patch.",
+      "range": {
+        "startLine": 306,
+        "startChar": 37,
+        "endLine": 306,
+        "endChar": 63
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d91e1860_978332f2",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:32:29Z",
+      "side": 1,
+      "message": "This is due to `pwr_status` changing from a u8 to a `u8[3]`. There\u0027s no error until you start using this for UCSI2+",
+      "parentUuid": "fd36527e_9c310e55",
       "range": {
         "startLine": 306,
         "startChar": 37,
@@ -300,6 +588,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc42379d_761d66f8",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:32:29Z",
+      "side": 1,
+      "message": "I\u0027ll mask and shift everywhere.",
+      "parentUuid": "9bb9c403_d875d688",
+      "range": {
+        "startLine": 311,
+        "startChar": 46,
+        "endLine": 311,
+        "endChar": 77
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fd85d2f_ebfabb3a",
@@ -313,6 +625,30 @@
       "writtenOn": "2024-01-19T18:08:48Z",
       "side": 1,
       "message": "Does this need to be shifted 6 bits? Looks like it is grabbing bits 2-5 of pwr_status[0] here.",
+      "range": {
+        "startLine": 315,
+        "startChar": 45,
+        "endLine": 315,
+        "endChar": 50
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5140677_402dbe1f",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:32:29Z",
+      "side": 1,
+      "message": "Yes. This is a mistake. Re-writing using GENMASK first makes this clear.",
+      "parentUuid": "4fd85d2f_ebfabb3a",
       "range": {
         "startLine": 315,
         "startChar": 45,
@@ -346,6 +682,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79252f4_4c9befbf",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a44b5857_32e70cd1",
+      "range": {
+        "startLine": 325,
+        "startChar": 67,
+        "endLine": 325,
+        "endChar": 69
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3331c15c_dd3673db",
@@ -369,6 +729,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f0e5b99_f63a7ee2",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3331c15c_dd3673db",
+      "range": {
+        "startLine": 327,
+        "startChar": 48,
+        "endLine": 327,
+        "endChar": 49
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2987a4ba_745e45e5",
@@ -382,6 +766,30 @@
       "writtenOn": "2024-01-19T18:08:48Z",
       "side": 1,
       "message": "I think this should be `_p_[7], _p_[6], _p_[5]`. The bit shift above this is only checking the LSB Of `_p_[5]` so there are 7 bits being jumped here if we start the u32 at `_p_[6]`",
+      "range": {
+        "startLine": 333,
+        "startChar": 21,
+        "endLine": 333,
+        "endChar": 43
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec915fd1_d95ae437",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:32:29Z",
+      "side": 1,
+      "message": "Yes. Clearer once I replaced this with `get_unaligned_le32` and mask first.",
+      "parentUuid": "2987a4ba_745e45e5",
       "range": {
         "startLine": 333,
         "startChar": 21,

@@ -69,6 +69,24 @@
       "parentUuid": "e39c5e4f_b1770c59",
       "revId": "e75f072c3733b5419f1c6130758f1521da08e51e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3989a02_859f5e80",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:32:29Z",
+      "side": 1,
+      "message": "Bitfields have pros and cons but I\u0027ve read they\u0027re frowned upon in the kernel: https://yarchive.net/comp/linux/bitfields.html\n\nIMO, re-writing using the generic bitfield packing/unpacking might be nice (aligned to uint32) and I\u0027ll bring that up during review with Heikki. That way we can just declare a bit range when we declare the struct itself.",
+      "parentUuid": "6948b139_6f75b9ae",
+      "revId": "e75f072c3733b5419f1c6130758f1521da08e51e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
