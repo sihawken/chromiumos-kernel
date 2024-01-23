@@ -72,6 +72,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87b1452b_36efb9d2",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-01-23T00:12:50Z",
+      "side": 1,
+      "message": "nit: Can we rename this? There is another command called \"GET_CAPABILITY\" which this is not sending, so I think it could get a bit confusing. Something like `ucsi_check_connector_capability` would be more representative of what this function is doing.",
+      "range": {
+        "startLine": 857,
+        "startChar": 11,
+        "endLine": 857,
+        "endChar": 32
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5eefa538_1e08b61f",
         "filename": "drivers/usb/typec/ucsi/ucsi.c",
         "patchSetId": 3
