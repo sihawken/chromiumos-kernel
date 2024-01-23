@@ -141,6 +141,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7f68e9c_27a8009e",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-01-23T00:26:07Z",
+      "side": 1,
+      "message": "IIUC, this will only run on a connection change so if something is connected during boot we won\u0027t set the PD revision. Can you check to see if that is the case? You should be able to test by running um_ppm with something connected. If the partner pd revision is populated in sysfs, feel free to ignore this comment.\n\nOtherwise, please add a call to `ucsi_check_capability` in `ucsi_register_port` somewhere under the \"/* Check if there is already something connected */\" comment",
+      "range": {
+        "startLine": 948,
+        "startChar": 3,
+        "endLine": 948,
+        "endChar": 20
+      },
+      "revId": "b7a1f05e4f575288e0d17e7c2d5fea7c1bbe63ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95c712bd_06c138ed",
         "filename": "drivers/usb/typec/ucsi/ucsi.h",
         "patchSetId": 3
