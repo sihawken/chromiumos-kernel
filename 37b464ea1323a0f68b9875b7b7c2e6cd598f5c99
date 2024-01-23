@@ -16,6 +16,24 @@
       "message": "Please find someone else to review and accept those changes. No explanation, and the bug doesn\u0027t even include a description, much less an explanation why this is needed. That makes this look like yet another pointless change where the only impact is to destabilize ChromeOS even further.",
       "revId": "37b464ea1323a0f68b9875b7b7c2e6cd598f5c99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2b6ce8c_589c262e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2024-01-23T19:37:58Z",
+      "side": 1,
+      "message": "Please see the parent issue of the bug this CL is attached to - b/288624957\nIt has a link to the document that explains the idea and motivation behind it http://shortn/_PRZ8Fqoxgb\n\nIn summary we want to be able to simulate a slower storage devices.\nThat is to achieve multiple goals\n1) Ablation testing for storage to establish correlations between storage performance and CUJs\n2) Try out throttling of lab devices to see if it reduces noise in the tests\n3) Allow for optimization of software against a target (\"worst possible\") performance of storage.\n\nI didn\u0027t want to use cgroups, and prototyped a dm-target some weeks ago, but the issue is that device mapper doesn\u0027t properly pass-through partitions, and thus it would be really hard to merge with ChromeOS disk layout. Cgroup based throttling is the only feasible approach.",
+      "parentUuid": "a70a6fd1_0ef1b34d",
+      "revId": "37b464ea1323a0f68b9875b7b7c2e6cd598f5c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
