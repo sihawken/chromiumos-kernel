@@ -16,6 +16,24 @@
       "message": "Would that affect in anyway the flow of a device with QS silicon?",
       "revId": "8fe841c6749be0ee637d94e8f8a7e5e15aeb3c8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f750fcd8_6d3822f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2024-01-24T17:29:39Z",
+      "side": 1,
+      "message": "Please correct me if I\u0027m wrong, but I think this is only a workaround that would affect ESx silicon. In that case, I don\u0027t think we should cherry-pick it to a beta branch since it was already reverted in ToT (M122) and shouldn\u0027t affect our clients.\n\nPlease correct me if I am mistaken.",
+      "parentUuid": "0489e623_0b202204",
+      "revId": "8fe841c6749be0ee637d94e8f8a7e5e15aeb3c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
