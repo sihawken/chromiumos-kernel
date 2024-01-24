@@ -16,6 +16,24 @@
       "message": "We don\u0027t want this to be a CMA heap, for many reasons, especially the following:\n\n1) This memory will be always accessible to the SCP so for security reasons we don\u0027t want other parts of the system to use it (and CMA is about reusability of the pool).\n\n2) CMA introduces a lot of unpredictability to the memory management code in various code paths and for the sake of memory allocation reliability we don\u0027t enable it in ChromeOS kernels.\n\nIf we really want to use DMA-buf heaps as the means of userspace memory allocations, we should have something like a DMA heap instead, which is backed by dma_alloc() on the given struct device, which would in turn just do a simple page allocation from the reserved pool.",
       "revId": "2b43dedf99e21e4d55ed91a9f7ae7f294963cc40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad1cb160_f3a7c5da",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 146
+      },
+      "lineNbr": 5913,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-01-24T05:50:06Z",
+      "side": 1,
+      "message": "Why do we need both scp_dual_mem_reserved and scp_isp_cma_reserved? I see HAL allocates buffers for IMGSYS from the same CMA heap. What is scp_dual_mem_reserved used for? Can we just allocate the buffers from scp_dual_mem_reserved instead?",
+      "parentUuid": "d0b91f29_7f846601",
+      "revId": "2b43dedf99e21e4d55ed91a9f7ae7f294963cc40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
