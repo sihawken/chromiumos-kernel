@@ -70,6 +70,24 @@
       "parentUuid": "fd0eb87a_d7ae5035",
       "revId": "8fe841c6749be0ee637d94e8f8a7e5e15aeb3c8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6daaf614_4945fac4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2024-01-25T02:45:40Z",
+      "side": 1,
+      "message": "I already reverted this change in TOT (M122 onwards). No need to revert it on M121.",
+      "parentUuid": "fd0eb87a_d7ae5035",
+      "revId": "8fe841c6749be0ee637d94e8f8a7e5e15aeb3c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
