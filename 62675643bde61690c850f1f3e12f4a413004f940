@@ -34,6 +34,24 @@
       "parentUuid": "9f375597_fade3d9a",
       "revId": "62675643bde61690c850f1f3e12f4a413004f940",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f91748c_96abfb58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-01-25T07:07:01Z",
+      "side": 1,
+      "message": "For stable merge we\u0027ll need approvals from the owners, which are still missing (as far as I\u0027m concerned)",
+      "parentUuid": "7b9a6a97_2a4eeca6",
+      "revId": "62675643bde61690c850f1f3e12f4a413004f940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
