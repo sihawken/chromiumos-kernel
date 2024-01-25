@@ -16,6 +16,24 @@
       "message": "Thanks Sergey.\n\nWe have a deadline, so can we merge the change today? and cherry-pick to the R121.",
       "revId": "62675643bde61690c850f1f3e12f4a413004f940",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b9a6a97_2a4eeca6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-01-25T06:50:15Z",
+      "side": 1,
+      "message": "Hi, I wasn\u0027t aware of the deadline.\n\nI\u0027ll try to land everything today. The v5 revert CL is taking awfully a lot of time to land, that\u0027s the only reason why v6 wasn\u0027t CQ-ed yet",
+      "parentUuid": "9f375597_fade3d9a",
+      "revId": "62675643bde61690c850f1f3e12f4a413004f940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
