@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f375597_fade3d9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548814
+      },
+      "writtenOn": "2024-01-25T06:46:22Z",
+      "side": 1,
+      "message": "Thanks Sergey.\n\nWe have a deadline, so can we merge the change today? and cherry-pick to the R121.",
+      "revId": "62675643bde61690c850f1f3e12f4a413004f940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
