@@ -33,6 +33,24 @@
       "message": "Looks like a manually resolved merge conflict, so the patch should be \"BACKPORT: FROMLIST:\"? (Maybe it\u0027s a nit, but I\u0027m not sure...)",
       "revId": "d97060d53337c740eb9e5f82eb627722fd91ab7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "669c3ddf_a97b7c93",
+        "filename": "include/uapi/linux/kvm.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1340323
+      },
+      "writtenOn": "2024-01-25T06:47:05Z",
+      "side": 1,
+      "message": "yeah, that can be added.",
+      "parentUuid": "b517a8d3_1359b7e0",
+      "revId": "d97060d53337c740eb9e5f82eb627722fd91ab7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
