@@ -15,6 +15,7 @@
 #include <media/v4l2-subdev.h>
 #include <drm/display/drm_dp.h>
 #include <drm/display/drm_dp_mst.h>
+#include "intel-dprx-nl.h"
 
 #define DPRX_MAX_EDID_BLOCKS	4
 #define DPRX_MAX_LANE_COUNT	4
@@ -1825,6 +1826,8 @@ static irqreturn_t dprx_isr(int irq, void *data)
 	if (!dprx_read_aux(dprx, &request)) {
 		dprx_handle_aux(dprx, &request, &reply);
 		dprx_write_aux(dprx, &reply);
+		dprx_nl_send(request.data, request.len, 1);
+		dprx_nl_send(reply.data, reply.len, 0);
 	}
 
 	writel(reg, dprx->iobase_irq + DPRX_IRQ_CLR);
@@ -2114,6 +2117,7 @@ static int dprx_probe(struct platform_device *pdev)
 
 	dprx_set_hpd(dprx, 0);
 	dprx_reset_hw(dprx);
+	dprx_nl_init();
 
 	dprx_set_irq(dprx, 1);
 	writel(DPRX_IRQ_AUX, dprx->iobase_irq + DPRX_IRQ_MASK);
