@@ -16,6 +16,24 @@
       "message": "@kranthi.kuntala@intel.corp-partner.google.com @pmalani@chromium.org Hi all,Sorry, I want to cherry-pick CL:5219453 to factory-rex-15708.B-chromeos-6.1 and release-R121-15699.B-chromeos-6.1 branches because b:302548062 causes FSI blocker. But a conflict occurred. I looked for the relevant cl, but found that it had already been cherry-picked. Please update the information again. In addition, Could you please help me cherry-pick CL:5219453 to these two branches? There are too many cls involved in the conflict. I\u0027m afraid there will be problems with updating information. Thank you very much!",
       "revId": "36d6ee9143c790f22f98e3926a75f93316d17e57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95bf81c_16fee9be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341715
+      },
+      "writtenOn": "2024-01-26T16:51:02Z",
+      "side": 1,
+      "message": "@Rui the CL:5219453 should apply on top of the series , let me upload the final set",
+      "parentUuid": "0cd46b04_a55843c5",
+      "revId": "36d6ee9143c790f22f98e3926a75f93316d17e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
