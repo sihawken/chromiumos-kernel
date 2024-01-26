@@ -599,11 +599,13 @@ static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 	drm_display_mode_to_videomode(mode, &vm);
 	pll_rate = vm.pixelclock * factor;
 
-	dev_dbg(dpi->dev, "Want PLL %lu Hz, pixel clock %lu Hz\n",
+	pr_info(dpi->dev, "Want PLL %lu Hz, pixel clock %lu Hz\n",
 		pll_rate, vm.pixelclock);
+	pr_info("pll_rate %lu\n", pll_rate);
 
 	clk_set_rate(dpi->tvd_clk, pll_rate);
 	pll_rate = clk_get_rate(dpi->tvd_clk);
+	pr_info("pll_rate %lu\n", pll_rate);
 
 	/*
 	 * Depending on the IP version, we may output a different amount of
@@ -622,7 +624,7 @@ static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 
 	vm.pixelclock = clk_get_rate(dpi->pixel_clk);
 
-	dev_dbg(dpi->dev, "Got  PLL %lu Hz, pixel clock %lu Hz\n",
+	pr_info(dpi->dev, "Got  PLL %lu Hz, pixel clock %lu Hz\n",
 		pll_rate, vm.pixelclock);
 
 	dpi_pol.ck_pol = MTK_DPI_POLARITY_FALLING;
@@ -646,6 +648,8 @@ static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 	vsync_lodd.back_porch = vm.vback_porch;
 	vsync_lodd.front_porch = vm.vfront_porch;
 	vsync_lodd.shift_half_line = false;
+	pr_info("hsync.sync_width %d, hsync.back_porc %d, hsync.front_porch %d\n",
+		hsync.sync_width, hsync.back_porc, hsync.front_porch);
 
 	if (vm.flags & DISPLAY_FLAGS_INTERLACED &&
 	    mode->flags & DRM_MODE_FLAG_3D_MASK) {
@@ -793,6 +797,8 @@ static void mtk_dpi_bridge_mode_set(struct drm_bridge *bridge,
 				const struct drm_display_mode *adjusted_mode)
 {
 	struct mtk_dpi *dpi = bridge_to_dpi(bridge);
+	if (adjusted_mode->htotal == 4400 && adjusted_mode->vtotal == 2250)
+		adjusted_mode = 297000;
 
 	drm_mode_copy(&dpi->mode, adjusted_mode);
 }
