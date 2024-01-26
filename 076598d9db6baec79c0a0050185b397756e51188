@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83dff50f_d31d9cec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564607
+      },
+      "writtenOn": "2024-01-26T12:40:52Z",
+      "side": 1,
+      "message": "Verified on a local rex build with related crosvm and mesa patches.",
+      "revId": "076598d9db6baec79c0a0050185b397756e51188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
