@@ -34,6 +34,24 @@
       "parentUuid": "0cd46b04_a55843c5",
       "revId": "36d6ee9143c790f22f98e3926a75f93316d17e57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d32aeec_bcb67646",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341715
+      },
+      "writtenOn": "2024-01-26T17:04:58Z",
+      "side": 1,
+      "message": "@prashant is the window now closed for R121 ? am not able to upload CL\u0027s\nerror: RPC failed; HTTP 499 curl 56 GnuTLS recv error (-110): The TLS connection was non-properly terminated.\nfatal: the remote end hung up unexpectedly\n\nby the @Rui the CL:5219453 is a test code do we still need in release branch ?",
+      "parentUuid": "d95bf81c_16fee9be",
+      "revId": "36d6ee9143c790f22f98e3926a75f93316d17e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
