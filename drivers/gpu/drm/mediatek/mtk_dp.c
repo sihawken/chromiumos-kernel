@@ -71,7 +71,7 @@ enum {
 };
 
 struct mtk_dp_train_info {
-	bool sink_ssc;
+	bool sink_ssc = false;
 	bool cable_plugged_in;
 	/* link_rate is in multiple of 0.27Gbps */
 	int link_rate;
@@ -1894,7 +1894,7 @@ static int mtk_dp_parse_capabilities(struct mtk_dp *mtk_dp)
 	else
 		mtk_dp->train_info.channel_eq_pattern = DP_TRAINING_PATTERN_2;
 
-	mtk_dp->train_info.sink_ssc = drm_dp_max_downspread(mtk_dp->rx_cap);
+//	mtk_dp->train_info.sink_ssc = drm_dp_max_downspread(mtk_dp->rx_cap);
 
 	ret = drm_dp_dpcd_readb(&mtk_dp->aux, DP_MSTM_CAP, &val);
 	if (ret < 1) {
