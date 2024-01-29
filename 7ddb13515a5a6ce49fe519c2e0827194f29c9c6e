@@ -16,6 +16,24 @@
       "message": "I think this patch may have introduced an issue with core scheduling.\n\nset_next_task_dl() also needs to set -\u003edl_server on the CFS task\u0027s p. Otherwise pick_next_task with CONFIG_SCHED_CORE will not set -\u003edl_server.\n\nI will look into this.",
       "revId": "7ddb13515a5a6ce49fe519c2e0827194f29c9c6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd5f61a_cb583ad7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2024-01-29T20:21:05Z",
+      "side": 1,
+      "message": "Also, core scheduling may need adjustment when comparing a DL-server-boosted CFS task with an RT task. Currently prio_less() does not look at if the CFS task is associated with a DL-server.",
+      "parentUuid": "a609ca86_58e5d6ff",
+      "revId": "7ddb13515a5a6ce49fe519c2e0827194f29c9c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
