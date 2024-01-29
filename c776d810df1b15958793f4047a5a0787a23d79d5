@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dd99e5c_e3d2935b",
+        "filename": "kernel/entry/common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2024-01-29T23:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b71cc072_d6cd5969",
+      "revId": "c776d810df1b15958793f4047a5a0787a23d79d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31b0b60c_6ba5797e",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "Thanks for the detailed explanation. I like your idea of doing boost/unboost only for ksoftirqd. Currently on the boost/unboost wrappers, we communicate with host only if the current request is different from existing vcpu state - if vcpu is already unboosted, then we wouldn\u0027t update the shared memory or incur a vmexit. This was there in the initial version of patch, but I missed it in this posting. I have added it back in this new iteration. So I think we should be good for now.\n\nIn v2, I shall investigate more into having only ksoftirqd boost/unboost",
       "parentUuid": "31b0b60c_6ba5797e",
+      "range": {
+        "startLine": 469,
+        "startChar": 8,
+        "endLine": 473,
+        "endChar": 23
+      },
+      "revId": "c776d810df1b15958793f4047a5a0787a23d79d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90f25af5_01faec9f",
+        "filename": "kernel/entry/common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2024-01-29T23:32:37Z",
+      "side": 1,
+      "message": "great!",
+      "parentUuid": "added970_828cadb5",
       "range": {
         "startLine": 469,
         "startChar": 8,
