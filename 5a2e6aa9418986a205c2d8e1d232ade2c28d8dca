@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98ffe107_e1935a42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2024-01-29T22:04:25Z",
+      "side": 1,
+      "message": "looks to be fixed in these upstream commits:\n```\ncommit d856b360aa82f0aa60bc469413743bf88768ac61\nAuthor: Yunfei Dong \u003cyunfei.dong@mediatek.com\u003e\nDate:   Thu May 12 04:19:44 2022 +0200\n\n    media: mediatek: vcodec: Fix v4l2-compliance fail\n    \n    Need to use default pic info when get pic info fail.\n    \n    Signed-off-by: Yunfei Dong \u003cyunfei.dong@mediatek.com\u003e\n    Reviewed-by: Steve Cho \u003cstevecho@chromium.org\u003e\n    Tested-by: Nícolas F. R. A. Prado \u003cnfraprado@collabora.com\u003e\n    Signed-off-by: Hans Verkuil \u003chverkuil-cisco@xs4all.nl\u003e\n    Signed-off-by: Mauro Carvalho Chehab \u003cmchehab@kernel.org\u003e\n```\n\n```\ncommit 76250b48de79f4a7a2708394aecd2009a0417cc1\nAuthor: Yunfei Dong \u003cyunfei.dong@mediatek.com\u003e\nDate:   Thu May 12 04:19:41 2022 +0200\n\n    media: mediatek: vcodec: Getting supported decoder format types\n    \n    Getting supported output and capture queue format types according\n    to decoder capability.\n    \n    Signed-off-by: Yunfei Dong \u003cyunfei.dong@mediatek.com\u003e\n    Reviewed-by: AngeloGioacchino Del Regno \u003cangelogioacchino.delregno@collabora.com\u003e\n    Tested-by: Nícolas F. R. A. Prado \u003cnfraprado@collabora.com\u003e\n    Signed-off-by: Hans Verkuil \u003chverkuil-cisco@xs4all.nl\u003e\n    Signed-off-by: Mauro Carvalho Chehab \u003cmchehab@kernel.org\u003e\n```",
+      "revId": "5a2e6aa9418986a205c2d8e1d232ade2c28d8dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
