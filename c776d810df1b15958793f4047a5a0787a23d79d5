@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b71cc072_d6cd5969",
+        "filename": "kernel/entry/common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-29T13:02:07Z",
+      "side": 1,
+      "message": "Fixed. Removed the `#ifdef` by adding stubs for pv_sched_* functions. Also verified that compiler doesn\u0027t generate code if the feature is disabled.",
+      "parentUuid": "98652268_437dceaa",
+      "revId": "c776d810df1b15958793f4047a5a0787a23d79d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31b0b60c_6ba5797e",
         "filename": "kernel/entry/common.c",
         "patchSetId": 2
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "added970_828cadb5",
+        "filename": "kernel/entry/common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-29T13:02:07Z",
+      "side": 1,
+      "message": "Thanks for the detailed explanation. I like your idea of doing boost/unboost only for ksoftirqd. Currently on the boost/unboost wrappers, we communicate with host only if the current request is different from existing vcpu state - if vcpu is already unboosted, then we wouldn\u0027t update the shared memory or incur a vmexit. This was there in the initial version of patch, but I missed it in this posting. I have added it back in this new iteration. So I think we should be good for now.\n\nIn v2, I shall investigate more into having only ksoftirqd boost/unboost",
+      "parentUuid": "31b0b60c_6ba5797e",
+      "range": {
+        "startLine": 469,
+        "startChar": 8,
+        "endLine": 473,
+        "endChar": 23
+      },
+      "revId": "c776d810df1b15958793f4047a5a0787a23d79d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "553a7121_d6e141ba",
         "filename": "kernel/softirq.c",
         "patchSetId": 2
@@ -54,6 +96,30 @@
       "writtenOn": "2024-01-17T22:54:12Z",
       "side": 1,
       "message": "nit: I think this needs an IS_ENABLED() similar to PREEMPT_RT check below.",
+      "range": {
+        "startLine": 554,
+        "startChar": 5,
+        "endLine": 554,
+        "endChar": 21
+      },
+      "revId": "c776d810df1b15958793f4047a5a0787a23d79d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f22b1d20_5cbb73b4",
+        "filename": "kernel/softirq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-29T13:02:07Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "553a7121_d6e141ba",
       "range": {
         "startLine": 554,
         "startChar": 5,
