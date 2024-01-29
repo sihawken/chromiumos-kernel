@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7aab457f_9e53802e",
+        "filename": "arch/x86/include/asm/kvm_host.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2236,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-29T12:56:11Z",
+      "side": 1,
+      "message": "The logic is like this. On vmeentry, you get a time stamp and on vmexit you get the timestamp and get the difference. So you never accumulate the time that you are in host(whether running in root mode or sleeping). So sleeping time is not accumulated.",
+      "parentUuid": "1c5e552c_83d3097a",
+      "range": {
+        "startLine": 2236,
+        "startChar": 0,
+        "endLine": 2236,
+        "endChar": 60
+      },
+      "revId": "3599ea57f9162e330888134cfe6a8889d61a274e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "751970af_93e7fe6e",
         "filename": "arch/x86/kvm/x86.c",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-17T22:09:28Z",
       "side": 1,
       "message": "Ick :) this is us but the us but the taskprio one is ms. That\u0027s confusing, suggest make all us or all ms ;)",
+      "range": {
+        "startLine": 203,
+        "startChar": 13,
+        "endLine": 203,
+        "endChar": 35
+      },
+      "revId": "3599ea57f9162e330888134cfe6a8889d61a274e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60194a46_e752fe19",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-29T12:56:11Z",
+      "side": 1,
+      "message": "The reason I did this to have kern_cs more granular, but I get your point. Made both microseconds.",
+      "parentUuid": "751970af_93e7fe6e",
       "range": {
         "startLine": 203,
         "startChar": 13,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b4bbdc4_13853630",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 10762,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-29T12:56:11Z",
+      "side": 1,
+      "message": "I will test with jiffies and see if it has any impact to logic and will update accordingly.",
+      "parentUuid": "9d8317df_3fe25d74",
+      "range": {
+        "startLine": 10762,
+        "startChar": 27,
+        "endLine": 10762,
+        "endChar": 41
+      },
+      "revId": "3599ea57f9162e330888134cfe6a8889d61a274e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c9521f9_2ef118bf",
         "filename": "arch/x86/kvm/x86.c",
         "patchSetId": 2
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7003e672_4ca5a44b",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 10785,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-29T12:56:11Z",
+      "side": 1,
+      "message": "Yeah, I had a look into that and decided to go with hrtimer as it was intel only. For VSM, I couldn\u0027t see set_hv_timer/cancel_hv_timer implemented. Thought of keeping the code generic :-). As you mentioned, I shall try preemption timer for intel as all our lowend platforms are intel and have it ready for v2.",
+      "parentUuid": "6c9521f9_2ef118bf",
+      "range": {
+        "startLine": 10785,
+        "startChar": 1,
+        "endLine": 10785,
+        "endChar": 14
+      },
+      "revId": "3599ea57f9162e330888134cfe6a8889d61a274e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dddc75ce_00db1f1c",
         "filename": "virt/kvm/kvm_main.c",
         "patchSetId": 2
@@ -123,6 +219,30 @@
       "writtenOn": "2024-01-17T22:09:28Z",
       "side": 1,
       "message": "One \"issue\" here might be, say the abuser runs for RT for 3ms. Then as soon as you revert to CFS, it goes to sleep. Then again it wakes up and gets boosted to RT. Effectively that means it will always run as RT and subvert the throttle. I think that might be an issue. So the throttling should not look at only elapsed time, but elapsed time per time window, or something. Basically similar to RT throttling (now known as DL server..).\n\nIt is not a huge issue, but could be some kind of security risk if the abuser exploits this design.",
+      "range": {
+        "startLine": 3937,
+        "startChar": 0,
+        "endLine": 3937,
+        "endChar": 87
+      },
+      "revId": "3599ea57f9162e330888134cfe6a8889d61a274e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd3c2b8e_8fe543d1",
+        "filename": "virt/kvm/kvm_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3937,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-29T12:56:11Z",
+      "side": 1,
+      "message": "The current logic is such that, once you are throttled, you stay throttled for the throttle duration. So if you are throttled for kern_cs you stay throttled for 3ms and for task you stay throttled for 500ms. Even if the misbehaving task wakes up during this throttle time, its boost request will not be honored. I think we should be good here right?\n\nWe could end up in a situation where the misbehaving task can time the guest and wakeup every 500ms so that the vcpu goes into boost/throttled pattern every 500ms. This is expected I guess. We can enhance this by using a exponential backoff(consecutive throttles can exponentially increase the throttle period). I can implement this as v2 if you think it might be necessary",
+      "parentUuid": "dddc75ce_00db1f1c",
       "range": {
         "startLine": 3937,
         "startChar": 0,
