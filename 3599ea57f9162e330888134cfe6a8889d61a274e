@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fdd8965_37ea3202",
+        "filename": "arch/x86/include/asm/kvm_host.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2236,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2024-01-30T00:21:26Z",
+      "side": 1,
+      "message": "Right, sounds good. I was mostly mentioning this so we do no have any of the _ns set to stale value and are clearing it in appropriate places.",
+      "parentUuid": "7aab457f_9e53802e",
+      "range": {
+        "startLine": 2236,
+        "startChar": 0,
+        "endLine": 2236,
+        "endChar": 60
+      },
+      "revId": "3599ea57f9162e330888134cfe6a8889d61a274e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "751970af_93e7fe6e",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "The reason I did this to have kern_cs more granular, but I get your point. Made both microseconds.",
       "parentUuid": "751970af_93e7fe6e",
+      "range": {
+        "startLine": 203,
+        "startChar": 13,
+        "endLine": 203,
+        "endChar": 35
+      },
+      "revId": "3599ea57f9162e330888134cfe6a8889d61a274e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9057295_de3c2027",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2024-01-30T00:21:26Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "60194a46_e752fe19",
       "range": {
         "startLine": 203,
         "startChar": 13,
@@ -161,6 +209,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74a651f9_b2a88364",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 10762,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2024-01-30T00:21:26Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "1b4bbdc4_13853630",
+      "range": {
+        "startLine": 10762,
+        "startChar": 27,
+        "endLine": 10762,
+        "endChar": 41
+      },
+      "revId": "3599ea57f9162e330888134cfe6a8889d61a274e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c9521f9_2ef118bf",
         "filename": "arch/x86/kvm/x86.c",
         "patchSetId": 2
@@ -208,6 +280,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "066b1dc7_6f948db3",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 10785,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2024-01-30T00:21:26Z",
+      "side": 1,
+      "message": "Great!",
+      "parentUuid": "7003e672_4ca5a44b",
+      "range": {
+        "startLine": 10785,
+        "startChar": 1,
+        "endLine": 10785,
+        "endChar": 14
+      },
+      "revId": "3599ea57f9162e330888134cfe6a8889d61a274e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dddc75ce_00db1f1c",
         "filename": "virt/kvm/kvm_main.c",
         "patchSetId": 2
@@ -243,6 +339,30 @@
       "side": 1,
       "message": "The current logic is such that, once you are throttled, you stay throttled for the throttle duration. So if you are throttled for kern_cs you stay throttled for 3ms and for task you stay throttled for 500ms. Even if the misbehaving task wakes up during this throttle time, its boost request will not be honored. I think we should be good here right?\n\nWe could end up in a situation where the misbehaving task can time the guest and wakeup every 500ms so that the vcpu goes into boost/throttled pattern every 500ms. This is expected I guess. We can enhance this by using a exponential backoff(consecutive throttles can exponentially increase the throttle period). I can implement this as v2 if you think it might be necessary",
       "parentUuid": "dddc75ce_00db1f1c",
+      "range": {
+        "startLine": 3937,
+        "startChar": 0,
+        "endLine": 3937,
+        "endChar": 87
+      },
+      "revId": "3599ea57f9162e330888134cfe6a8889d61a274e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0021e620_22d97df9",
+        "filename": "virt/kvm/kvm_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3937,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2024-01-30T00:21:26Z",
+      "side": 1,
+      "message": "My impression was that, when the vCPU goes to sleep (even if briefly), the throttle is reset. The throttle (to CFS) only holds as long as the vCPU is active. So an attacker can go to sleep briefly at the exact duration it is throttled, right? For v1 and since it is currently internal, that\u0027s ok. But for upstream/BPF design, maybe we want to make sure that the throttle does not get reset on sleep. Apologies, if that\u0027s not the case but just wanted to be sure.",
+      "parentUuid": "dd3c2b8e_8fe543d1",
       "range": {
         "startLine": 3937,
         "startChar": 0,
