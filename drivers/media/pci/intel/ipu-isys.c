@@ -1096,6 +1096,9 @@ static int isys_probe(struct ipu_bus_device *adev)
 	const struct firmware *fw;
 	int rval = 0;
 
+	printk("@@@ early out isys_probe\n");
+	return -EINVAL;
+
 	isys = devm_kzalloc(&adev->dev, sizeof(*isys), GFP_KERNEL);
 	if (!isys)
 		return -ENOMEM;
