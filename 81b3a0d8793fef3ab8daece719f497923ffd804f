@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04230045_3ffafa8a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 34
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-01-30T06:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85938ba6_4a155a76",
+      "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73bcece5_5c576683",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-01-03T07:12:51Z",
       "side": 1,
       "message": "Please add your \"Signed-off-by\".",
+      "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ff42dfc_84f2ace0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 34
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-01-30T06:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73bcece5_5c576683",
       "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f6b77b6_c574f45e",
+        "filename": "drivers/soc/mediatek/apusys/Kconfig",
+        "patchSetId": 34
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-01-30T06:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8f381b3_1a4d3947",
+      "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7eab284e_e701eab6",
@@ -88,6 +142,24 @@
       "writtenOn": "2024-01-03T06:55:57Z",
       "side": 1,
       "message": "Not used anymore. Please drop.",
+      "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0b2f9c_902c91c1",
+        "filename": "drivers/soc/mediatek/apusys/Kconfig",
+        "patchSetId": 34
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-01-30T06:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eab284e_e701eab6",
       "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff8a5504_26317042",
+        "filename": "drivers/soc/mediatek/apusys/Kconfig",
+        "patchSetId": 34
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-01-30T06:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fac2db8f_97ff728f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 32
+      },
+      "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ff2d479_041b7ab2",
@@ -128,6 +224,24 @@
       "writtenOn": "2024-01-03T06:55:57Z",
       "side": 1,
       "message": "Please explicitly include `linux/arm-smccc.h` for `arm_smccc_smc()`.",
+      "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f2c185_e0d19d56",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-01-30T06:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ff2d479_041b7ab2",
       "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -149,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a23f31_b9653e8e",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-01-30T06:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0843417d_4b04df69",
+      "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19251720_21e5f715",
@@ -166,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d9ab260_fcbbdfcd",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-01-30T06:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19251720_21e5f715",
+      "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdbdf63f_86006f26",
@@ -179,6 +329,30 @@
       "writtenOn": "2024-01-03T06:55:57Z",
       "side": 1,
       "message": "I think this should be reversed? When the domain is powered up, the VSRAM supply is enabled, then the domain supply.",
+      "range": {
+        "startLine": 121,
+        "startChar": 10,
+        "endLine": 131,
+        "endChar": 2
+      },
+      "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c6aafe3_895326cf",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-01-30T06:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdbdf63f_86006f26",
       "range": {
         "startLine": 121,
         "startChar": 10,
