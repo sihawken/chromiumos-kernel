@@ -16,6 +16,74 @@
       "message": "Sorry, ignore the comment, I abandoned the wrong patch.",
       "revId": "807689397e216b37abdf860e99ba6fd5969d2ed8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "678fb764_4fee7ff1",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 5667,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-31T17:59:27Z",
+      "side": 1,
+      "message": "If we move this to `__pick_next_task:line 5685`, I think we could remove multiple resets of this(like in `__pick_next_task: line 5705`)",
+      "revId": "807689397e216b37abdf860e99ba6fd5969d2ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b563c690_6f3ef414",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 5708,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-31T17:59:27Z",
+      "side": 1,
+      "message": "I think this can happen if coresched picks a `max` through dl_server and then replaces the max with another HT\u0027s task. So old_max\u0027s dl_server is not reset. We should probably reset dl_server for `old_max` in pick_next_task. This fix could probably remove the reset added in `pick_task_fair`",
+      "revId": "807689397e216b37abdf860e99ba6fd5969d2ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a0c225_7609dd98",
+        "filename": "kernel/sched/deadline.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2116,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-31T17:59:27Z",
+      "side": 1,
+      "message": "nit: this is very similar to the below function, would it be better to pass in a flag to one function that duplicating?",
+      "revId": "807689397e216b37abdf860e99ba6fd5969d2ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a98496e9_c17964e9",
+        "filename": "kernel/sched/deadline.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2140,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-31T17:59:27Z",
+      "side": 1,
+      "message": "nit: We might not probably need this as this task is a real DL task?",
+      "revId": "807689397e216b37abdf860e99ba6fd5969d2ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1049ee90_3de8a991",
+        "filename": "kernel/sched/deadline.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2131,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-31T17:59:27Z",
+      "side": 0,
+      "message": "I think we might need this 2 lines here as well. Without this, `goto again` might cause an infinite loop I guess",
+      "revId": "038e6217e412ac287842ae40c2a6ec0bc2d92d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
