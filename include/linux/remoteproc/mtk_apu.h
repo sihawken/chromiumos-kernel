@@ -89,10 +89,9 @@ struct mtk_apu {
 	struct rproc *rproc;
 	struct platform_device *pdev;
 	struct device *dev;
-	void *md32_tcm;
+	void __iomem *md32_tcm;
 	void *apu_sec_mem_base;
 	int wdt_irq_number;
-	int mbox0_irq_number;
 	spinlock_t reg_lock;
 
 	struct apusys_secure_info_t *apusys_sec_info;

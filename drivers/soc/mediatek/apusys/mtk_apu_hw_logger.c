@@ -56,9 +56,9 @@ struct hw_logger_seq_data {
 };
 
 struct global_log_data {
-	struct hw_logger_seq_data n;	/* for debugfs normal dump */
-	struct hw_logger_seq_data l;	/* for debugfs lock dump */
-	struct hw_logger_seq_data lm;	/* for debugfs mobile logger lock dump */
+	struct hw_logger_seq_data norm_mode;	/* for debugfs normal dump */
+	struct hw_logger_seq_data lock_mode;	/* for debugfs lock dump */
+	struct hw_logger_seq_data mobile_lock_mode;	/* for debugfs mobile logger lock dump */
 };
 
 /* dev */
@@ -267,15 +267,15 @@ int mtk_apu_hw_logger_config_init(struct mtk_apu *apu)
 		get_mtk_apu_config_user_ptr(apu->conf_buf, eLOGGER_INIT_INFO);
 
 	spin_lock_irqsave(&hw_logger_spinlock, flags);
-	g_log.n.w_ptr = 0;
-	g_log.n.r_ptr = U32_MAX;
-	g_log.n.ov_flg = 0;
-	g_log.l.w_ptr = 0;
-	g_log.l.r_ptr = U32_MAX;
-	g_log.l.ov_flg = 0;
-	g_log.lm.w_ptr = 0;
-	g_log.lm.r_ptr = U32_MAX;
-	g_log.lm.ov_flg = 0;
+	g_log.norm_mode.w_ptr = 0;
+	g_log.norm_mode.r_ptr = U32_MAX;
+	g_log.norm_mode.ov_flg = 0;
+	g_log.lock_mode.w_ptr = 0;
+	g_log.lock_mode.r_ptr = U32_MAX;
+	g_log.lock_mode.ov_flg = 0;
+	g_log.mobile_lock_mode.w_ptr = 0;
+	g_log.mobile_lock_mode.r_ptr = U32_MAX;
+	g_log.mobile_lock_mode.ov_flg = 0;
 	buf_track.__loc_log_sz = 0;
 
 	atomic_set(&apu_toplog_deep_idle, 0);
@@ -418,8 +418,8 @@ static int __apu_logtop_copy_buf(unsigned int w_ofs,
 	spin_lock_irqsave(&hw_logger_spinlock, flags);
 	buf_track.__loc_log_w_ofs = log_w_ofs;
 	buf_track.__loc_log_ov_flg = log_ov_flg;
-	g_log.l.not_rd_sz += ret;
-	g_log.lm.not_rd_sz += ret;
+	g_log.lock_mode.not_rd_sz += ret;
+	g_log.mobile_lock_mode.not_rd_sz += ret;
 	spin_unlock_irqrestore(&hw_logger_spinlock, flags);
 
 	/* set read pointer */
@@ -646,15 +646,15 @@ static ssize_t show_debuglv(struct file *filp, char __user *buffer,
 		buf_track.__loc_log_w_ofs, buf_track.__loc_log_ov_flg, buf_track.__loc_log_sz);
 	len += scnprintf(buf + len, sizeof(buf) - len,
 		"norm_log: w_ptr = %d, r_ptr = %d, ov_flg = %d\n",
-		g_log.n.w_ptr, g_log.n.r_ptr, g_log.n.ov_flg);
+		g_log.norm_mode.w_ptr, g_log.norm_mode.r_ptr, g_log.norm_mode.ov_flg);
 	len += scnprintf(buf + len, sizeof(buf) - len,
 		"lock_log: w_ptr = %d, r_ptr = %d, ov_flg = %d, not_rd_sz = %d\n",
-		g_log.l.w_ptr, g_log.l.r_ptr,
-		g_log.l.ov_flg, g_log.l.not_rd_sz);
+		g_log.lock_mode.w_ptr, g_log.lock_mode.r_ptr,
+		g_log.lock_mode.ov_flg, g_log.lock_mode.not_rd_sz);
 	len += scnprintf(buf + len, sizeof(buf) - len,
 		"mobile_lock_log: w_ptr = %d, r_ptr = %d, ov_flg = %d, not_rd_sz = %d\n",
-		g_log.lm.w_ptr, g_log.lm.r_ptr,
-		g_log.lm.ov_flg, g_log.lm.not_rd_sz);
+		g_log.mobile_lock_mode.w_ptr, g_log.mobile_lock_mode.r_ptr,
+		g_log.mobile_lock_mode.ov_flg, g_log.mobile_lock_mode.not_rd_sz);
 	spin_unlock_irqrestore(&hw_logger_spinlock, flags);
 
 	return simple_read_from_buffer(buffer, count, ppos, buf, len);
@@ -737,29 +737,29 @@ static ssize_t show_debugAttr(struct file *filp, char __user *buffer,
 			 buf_track.__loc_log_sz);
 
 	len += scnprintf(buf + len, sizeof(buf) - len, "norm_log.w_ptr = %d\n",
-			 g_log.n.w_ptr);
+			 g_log.norm_mode.w_ptr);
 	len += scnprintf(buf + len, sizeof(buf) - len, "norm_log.r_ptr = %d\n",
-			 g_log.n.r_ptr);
+			 g_log.norm_mode.r_ptr);
 	len += scnprintf(buf + len, sizeof(buf) - len, "norm_log.ov_flg = %d\n",
-			 g_log.n.ov_flg);
+			 g_log.norm_mode.ov_flg);
 
 	len += scnprintf(buf + len, sizeof(buf) - len, "lock_log.w_ptr = %d\n",
-			 g_log.l.w_ptr);
+			 g_log.lock_mode.w_ptr);
 	len += scnprintf(buf + len, sizeof(buf) - len, "lock_log.r_ptr = %d\n",
-			 g_log.l.r_ptr);
+			 g_log.lock_mode.r_ptr);
 	len += scnprintf(buf + len, sizeof(buf) - len, "lock_log.ov_flg = %d\n",
-			 g_log.l.ov_flg);
+			 g_log.lock_mode.ov_flg);
 	len += scnprintf(buf + len, sizeof(buf) - len, "lock_log.not_rd_sz = %d\n",
-			 g_log.l.not_rd_sz);
+			 g_log.lock_mode.not_rd_sz);
 
 	len += scnprintf(buf + len, sizeof(buf) - len, "mobile_lock_log.w_ptr = %d\n",
-			 g_log.lm.w_ptr);
+			 g_log.mobile_lock_mode.w_ptr);
 	len += scnprintf(buf + len, sizeof(buf) - len, "mobile_lock_log.r_ptr = %d\n",
-			 g_log.lm.r_ptr);
+			 g_log.mobile_lock_mode.r_ptr);
 	len += scnprintf(buf + len, sizeof(buf) - len, "mobile_lock_log.ov_flg = %d\n",
-			 g_log.lm.ov_flg);
+			 g_log.mobile_lock_mode.ov_flg);
 	len += scnprintf(buf + len, sizeof(buf) - len, "mobile_lock_log.not_rd_sz = %d\n",
-			 g_log.lm.not_rd_sz);
+			 g_log.mobile_lock_mode.not_rd_sz);
 
 	spin_unlock_irqrestore(&hw_logger_spinlock, flags);
 
@@ -780,36 +780,29 @@ static const struct file_operations hw_logger_attr_fops = {
 	.release = single_release,
 };
 
-/**
- * seq_start() takes a position as an argument and returns an iterator which
- * will start reading at that position.
- * start->show->next->show...->next->show->next->stop->start->stop
- */
 static void *seq_start(struct seq_file *s, loff_t *pos)
 {
 	struct hw_logger_seq_data *pSData;
 	unsigned int w_ptr, r_ptr, ov_flg = 0;
 	unsigned long flags;
 
-	pr_debug("in");
-
 	hw_logger_copy_buf();
 
 	spin_lock_irqsave(&hw_logger_spinlock, flags);
-	if (g_log.n.r_ptr == U32_MAX) {
+	if (g_log.norm_mode.r_ptr == U32_MAX) {
 		w_ptr = buf_track.__loc_log_w_ofs;
 		ov_flg = buf_track.__loc_log_ov_flg;
-		g_log.n.w_ptr = w_ptr;
-		g_log.n.ov_flg = ov_flg;
+		g_log.norm_mode.w_ptr = w_ptr;
+		g_log.norm_mode.ov_flg = ov_flg;
 		if (ov_flg)
 			/* avoid stuck at while loop move one forward */
 			r_ptr = (w_ptr + HWLOG_LINE_MAX_LENS) % HWLOGR_LOG_SIZE;
 		else
 			r_ptr = 0;
-		g_log.n.r_ptr = r_ptr;
+		g_log.norm_mode.r_ptr = r_ptr;
 	} else {
-		w_ptr = g_log.n.w_ptr;
-		r_ptr = g_log.n.r_ptr;
+		w_ptr = g_log.norm_mode.w_ptr;
+		r_ptr = g_log.norm_mode.r_ptr;
 	}
 	spin_unlock_irqrestore(&hw_logger_spinlock, flags);
 
@@ -818,7 +811,7 @@ static void *seq_start(struct seq_file *s, loff_t *pos)
 
 	if (w_ptr == r_ptr) {
 		spin_lock_irqsave(&hw_logger_spinlock, flags);
-		g_log.n.r_ptr = U32_MAX;
+		g_log.norm_mode.r_ptr = U32_MAX;
 		spin_unlock_irqrestore(&hw_logger_spinlock, flags);
 		return NULL;
 	}
@@ -838,17 +831,11 @@ static void *seq_start(struct seq_file *s, loff_t *pos)
 	return pSData;
 }
 
-/**
- * seq_start() takes a position as an argument and returns an iterator which
- * will start reading at that position.
- */
 static void *seq_startl(struct seq_file *s, loff_t *pos)
 {
 	uint32_t w_ptr, r_ptr, ov_flg;
 	struct hw_logger_seq_data *pSData, *gpSData;
 	unsigned long flags;
-
-	pr_debug("in");
 
 	pSData = kzalloc(sizeof(struct hw_logger_seq_data),
 		GFP_KERNEL);
@@ -858,10 +845,10 @@ static void *seq_startl(struct seq_file *s, loff_t *pos)
 	if (s->file &&
 		s->file->f_flags & O_NONBLOCK) {
 		pSData->nonblock = true;
-		gpSData = &g_log.lm;
+		gpSData = &g_log.mobile_lock_mode;
 	} else {
 		pSData->nonblock = false;
-		gpSData = &g_log.l;
+		gpSData = &g_log.lock_mode;
 	}
 
 	spin_lock_irqsave(&hw_logger_spinlock, flags);
@@ -944,7 +931,7 @@ static void *seq_next(struct seq_file *s, void *v, loff_t *pos)
 
 	pSData->r_ptr = (pSData->r_ptr + HWLOG_LINE_MAX_LENS) % LOCAL_LOG_SIZE;
 	spin_lock_irqsave(&hw_logger_spinlock, flags);
-	g_log.n.r_ptr = pSData->r_ptr;
+	g_log.norm_mode.r_ptr = pSData->r_ptr;
 	/* just prevent warning */
 	*pos = pSData->r_ptr + 1;
 	spin_unlock_irqrestore(&hw_logger_spinlock, flags);
@@ -954,8 +941,8 @@ static void *seq_next(struct seq_file *s, void *v, loff_t *pos)
 
 	pr_debug(
 		"END norm_log.w_ptr = %d, norm_log.r_ptr = %d, lock_log.ov_flg = %d\n",
-		g_log.n.w_ptr, g_log.n.r_ptr,
-		g_log.l.ov_flg);
+		g_log.norm_mode.w_ptr, g_log.norm_mode.r_ptr,
+		g_log.lock_mode.ov_flg);
 
 	kfree(pSData);
 	return NULL;
@@ -967,9 +954,9 @@ static void *seq_nextl(struct seq_file *s, void *v, loff_t *pos)
 	unsigned long flags;
 
 	if (pSData->nonblock)
-		gpSData = &g_log.lm;
+		gpSData = &g_log.mobile_lock_mode;
 	else
-		gpSData = &g_log.l;
+		gpSData = &g_log.lock_mode;
 
 	pr_debug(
 		"w_ptr = %d, r_ptr = %d, ov_flg = %d, nonblock = %d, *pos = %d\n",
@@ -1001,7 +988,6 @@ static void *seq_nextl(struct seq_file *s, void *v, loff_t *pos)
  */
 static void seq_stop(struct seq_file *s, void *v)
 {
-	pr_debug("in");
 	kfree(v);
 }
 
@@ -1050,7 +1036,7 @@ static unsigned int seq_poll(struct file *file, poll_table *wait)
 
 	poll_wait(file, &wq_data.apusys_hwlog_wait, wait);
 
-	if (g_log.lm.r_ptr != buf_track.__loc_log_w_ofs)
+	if (g_log.mobile_lock_mode.r_ptr != buf_track.__loc_log_w_ofs)
 		ret = POLLIN | POLLRDNORM;
 
 	return ret;
@@ -1092,16 +1078,16 @@ static void clear_local_log_buf(void)
 	buf_track.__loc_log_w_ofs = 0;
 	buf_track.__loc_log_ov_flg = 0;
 
-	g_log.n.w_ptr = 0;
-	g_log.n.r_ptr = U32_MAX;
-	g_log.n.ov_flg = 0;
-	g_log.n.not_rd_sz = 0;
-	g_log.l.w_ptr = 0;
-	g_log.l.r_ptr = U32_MAX;
-	g_log.l.ov_flg = 0;
-	g_log.l.not_rd_sz = 0;
+	g_log.norm_mode.w_ptr = 0;
+	g_log.norm_mode.r_ptr = U32_MAX;
+	g_log.norm_mode.ov_flg = 0;
+	g_log.norm_mode.not_rd_sz = 0;
+	g_log.lock_mode.w_ptr = 0;
+	g_log.lock_mode.r_ptr = U32_MAX;
+	g_log.lock_mode.ov_flg = 0;
+	g_log.lock_mode.not_rd_sz = 0;
 
-	g_log.lm.not_rd_sz = 0;
+	g_log.mobile_lock_mode.not_rd_sz = 0;
 	spin_unlock_irqrestore(&hw_logger_spinlock, flags);
 
 	mutex_unlock(&hw_logger_mutex);

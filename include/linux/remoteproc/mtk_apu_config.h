@@ -11,7 +11,7 @@ struct mtk_apu;
 struct mtk_apu_ipi_config {
 	u64 in_buf_da;
 	u64 out_buf_da;
-} __packed;
+};
 
 struct vpu_init_info {
 	uint32_t vpu_num;
@@ -25,14 +25,14 @@ struct vpu_init_info {
 	uint32_t cmd_addr[3];
 	uint32_t log_addr[3];
 	uint32_t log_size[3];
-} __packed;
+};
 
 struct apusys_chip_data {
 	uint32_t s_code;
 	uint32_t b_code;
 	uint32_t r_code;
 	uint32_t a_code;
-} __packed;
+};
 
 struct logger_init_info {
 	uint32_t iova;
@@ -40,19 +40,19 @@ struct logger_init_info {
 	uint32_t aov_iova;
 	uint32_t aov_iova_h;
 	uint32_t aov_buf_sz;
-} __packed;
+};
 
 struct reviser_init_info {
 	uint32_t boundary;
 	uint64_t dram[32];
-} __packed;
+};
 
 struct mvpu_preempt_data {
 	uint32_t itcm_buffer_core_0[5];
 	uint32_t l1_buffer_core_0[5];
 	uint32_t itcm_buffer_core_1[5];
 	uint32_t l1_buffer_core_1[5];
-} __packed;
+};
 
 enum user_config {
 	eMTK_APU_IPI_CONFIG = 0x0,
@@ -66,7 +66,7 @@ enum user_config {
 
 struct config_v1_entry_table {
 	u32 user_entry[eUSER_CONFIG_MAX];
-} __packed;
+};
 
 struct config_v1 {
 	/* header begin */
@@ -85,17 +85,17 @@ struct config_v1 {
 	/* system related config end */
 
 	/* entry table */
-	u8 entry_tbl[sizeof(struct config_v1_entry_table)];
+	struct config_v1_entry_table entry_tbl;
 
 	/* user data payload begin */
-	u8 user0_data[sizeof(struct mtk_apu_ipi_config)];
-	u8 user1_data[sizeof(struct vpu_init_info)];
-	u8 user2_data[sizeof(struct apusys_chip_data)];
-	u8 user3_data[sizeof(struct logger_init_info)];
-	u8 user4_data[sizeof(struct reviser_init_info)];
-	u8 user5_data[sizeof(struct mvpu_preempt_data)];
+	struct mtk_apu_ipi_config user0_data;
+	struct vpu_init_info user1_data;
+	struct apusys_chip_data user2_data;
+	struct logger_init_info user3_data;
+	struct reviser_init_info user4_data;
+	struct mvpu_preempt_data user5_data;
 	/* user data payload end */
-} __packed;
+};
 
 void mtk_apu_ipi_config_remove(struct mtk_apu *apu);
 int mtk_apu_ipi_config_init(struct mtk_apu *apu);

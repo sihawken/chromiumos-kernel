@@ -469,9 +469,6 @@ int mtk_apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 		goto remove_rpmsg_subdev;
 	}
 
-	apu->mbox0_irq_number = platform_get_irq_byname(pdev, "mbox0_irq");
-	dev_info(&pdev->dev, "%s: mbox0_irq = %d\n", __func__, apu->mbox0_irq_number);
-
 	mtk_apu_hw_register_apu_ipi_send(&mtk_apu_ipi_send);
 
 	return 0;
