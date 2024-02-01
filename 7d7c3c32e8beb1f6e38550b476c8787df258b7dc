@@ -16,6 +16,23 @@
       "message": "Hi, PTAL, thanks!\nI also run the TEST from crrev/c/5119099 on Asurada (My Brya is currently not in a good condition), test looks fine.",
       "revId": "7d7c3c32e8beb1f6e38550b476c8787df258b7dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e9b6427_97025755",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2024-02-01T08:29:19Z",
+      "side": 1,
+      "message": "LGTM. Thanks for the fix!",
+      "revId": "7d7c3c32e8beb1f6e38550b476c8787df258b7dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
