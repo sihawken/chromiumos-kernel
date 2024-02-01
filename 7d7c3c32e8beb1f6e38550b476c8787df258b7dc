@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "364703eb_7bec89d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2024-02-01T07:46:21Z",
+      "side": 1,
+      "message": "Hi, PTAL, thanks!\nI also run the TEST from crrev/c/5119099 on Asurada (My Brya is currently not in a good condition), test looks fine.",
+      "revId": "7d7c3c32e8beb1f6e38550b476c8787df258b7dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
