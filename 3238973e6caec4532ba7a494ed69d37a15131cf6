@@ -16,6 +16,24 @@
       "message": "Assuming merge conflict is resolved",
       "revId": "3238973e6caec4532ba7a494ed69d37a15131cf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45fbea4f_463696ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2024-02-02T06:26:32Z",
+      "side": 1,
+      "message": "The merge conflict is for this individual patch. When the whole chain is merged, it works fine.",
+      "parentUuid": "cb5cc791_4a0e3cdc",
+      "revId": "3238973e6caec4532ba7a494ed69d37a15131cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
