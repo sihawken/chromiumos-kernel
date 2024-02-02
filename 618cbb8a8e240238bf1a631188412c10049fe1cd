@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee443a5c_5ad5e214",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-02-02T14:10:27Z",
+      "side": 1,
+      "message": "The upstream alternative for this hasn\u0027t been accepted yet.",
+      "revId": "618cbb8a8e240238bf1a631188412c10049fe1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
