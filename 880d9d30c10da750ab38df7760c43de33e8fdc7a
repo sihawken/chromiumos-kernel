@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "43845262_577ddf01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-02-02T09:27:00Z",
+      "side": 1,
+      "message": "These are not the same patches. There were conflict resolutions. Do you still want the same change-id?",
+      "parentUuid": "a2244625_51694c68",
+      "range": {
+        "startLine": 17,
+        "startChar": 24,
+        "endLine": 17,
+        "endChar": 50
+      },
+      "revId": "880d9d30c10da750ab38df7760c43de33e8fdc7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1ceb81c6_dad65630",
