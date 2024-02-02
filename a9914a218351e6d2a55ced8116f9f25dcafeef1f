@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b8f4be6_4d1757b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-02-02T15:13:22Z",
+      "side": 1,
+      "message": "FWIW I always try to include an explanation in the commit message about why there are conflicts. I guess one of the reasons for conflicts here is that we locally have `CHROMIUM: thermal: mediatek: forward port svs driver for mt8173`. The other source of conflict is that we\u0027re missing some dts patches for 8195. Personally, If it were me, I\u0027d consider picking the 8195 patches to avoid the need for a backport, though given that this is 6.1 and we\u0027ll likely never target 6.1 for 8195 I guess it\u0027s not required.",
+      "revId": "a9914a218351e6d2a55ced8116f9f25dcafeef1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
