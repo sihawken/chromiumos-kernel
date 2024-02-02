@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f26d080e_08f4f7db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-02-02T20:51:29Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8757182378755777345) is being automatically retried for the following reasons:\n- Some tests are now retryable:amd64-generic-cq.tast_vm.tast_vm_default_shard_1_of_4, amd64-generic-cq.tast_vm.tast_vm_default_shard_2_of_4, amd64-generic-cq.tast_vm.tast_vm_default_shard_3_of_4, amd64-generic-cq.tast_vm.tast_vm_default_shard_4_of_4\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "9958e507e8f715be7ffe89313923a6afa92733fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
