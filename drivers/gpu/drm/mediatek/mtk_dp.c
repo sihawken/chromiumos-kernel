@@ -2475,7 +2475,7 @@ mtk_dp_bridge_mode_valid(struct drm_bridge *bridge,
 			 const struct drm_display_mode *mode)
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
-	u32 bpp = info->color_formats & DRM_COLOR_FORMAT_YCBCR422 ? 16 : 24;
+	u32 bpp = mtk_dp->info.format & DRM_COLOR_FORMAT_YCBCR422 ? 16 : 24;
 	u32 lane_count_min = min_t(u32, drm_dp_max_lane_count(mtk_dp->rx_cap),
 		mtk_dp->max_lanes);
 	u32 rate = min_t(u32, drm_dp_max_link_rate(mtk_dp->rx_cap) *
