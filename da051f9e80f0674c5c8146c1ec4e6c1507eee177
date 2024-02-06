@@ -635,6 +635,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51aa6f62_2fabe25d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 4172,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-06T07:56:21Z",
+      "side": 1,
+      "message": "You\u0027re right, hw_logger need to also be in power-domain.\nWe have add it in this node, thanks.",
+      "parentUuid": "de94082c_be375f31",
+      "revId": "da051f9e80f0674c5c8146c1ec4e6c1507eee177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5eb5f7f_9795c5df",

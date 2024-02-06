@@ -87,6 +87,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a9f537_a472c43d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 20
+      },
+      "lineNbr": 2497,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-06T07:56:21Z",
+      "side": 1,
+      "message": "Done, I think there\u0027s no other interrupt for the RV33 core except apu_wdt.",
+      "parentUuid": "35deee6b_3ba96736",
+      "range": {
+        "startLine": 2492,
+        "startChar": 0,
+        "endLine": 2497,
+        "endChar": 0
+      },
+      "revId": "5acdea8e3139a62a91daa30c608ebe916dad59e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5e8fa29_303cdb96",
@@ -100,6 +124,30 @@
       "writtenOn": "2024-01-09T08:01:47Z",
       "side": 1,
       "message": "```suggestion\n\t\t\tapu_pwr_rx {\n\t\t\t\tcompatible \u003d \"mediatek,apupwr-rx-rpmsg\";\n\t\t\t\tmediatek,rpmsg-name \u003d \"apupwr-rx-rpmsg\";\n\t\t\t\tmediatek,apu-thermal-zones \u003d \"apu\";\n\t\t\t};\n\n```",
+      "range": {
+        "startLine": 2512,
+        "startChar": 1,
+        "endLine": 2516,
+        "endChar": 0
+      },
+      "revId": "5acdea8e3139a62a91daa30c608ebe916dad59e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa829d9b_a966637d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 20
+      },
+      "lineNbr": 2516,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-06T07:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5e8fa29_303cdb96",
       "range": {
         "startLine": 2512,
         "startChar": 1,
