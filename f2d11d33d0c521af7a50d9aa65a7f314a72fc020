@@ -1,0 +1,285 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d756e0c7_9b3043f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1169769
+      },
+      "writtenOn": "2024-02-06T00:52:22Z",
+      "side": 1,
+      "message": "Commit message should include a performance comparison with sha256-avx2 and blake2b-generic",
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b8124de_d791a54c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1169769
+      },
+      "writtenOn": "2024-02-06T00:52:22Z",
+      "side": 1,
+      "message": "Also use CONFIG_CRYPTO_MANAGER_EXTRA_TESTS\u003dy",
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2ba74b8_cdb8b7d8",
+        "filename": "arch/x86/crypto/blake2b-avx2.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1169769
+      },
+      "writtenOn": "2024-02-06T00:52:22Z",
+      "side": 1,
+      "message": "Maybe explicitly write \"public domain implementation\"?  Otherwise it looks like it\u0027s missing someone\u0027s copyright statement.",
+      "range": {
+        "startLine": 5,
+        "startChar": 16,
+        "endLine": 5,
+        "endChar": 31
+      },
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6f5dbf6_f13e1485",
+        "filename": "arch/x86/crypto/blake2b-avx2.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1169769
+      },
+      "writtenOn": "2024-02-06T00:52:22Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 10,
+        "startChar": 13,
+        "endLine": 10,
+        "endChar": 17
+      },
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c5b24b_cd76be3f",
+        "filename": "arch/x86/crypto/blake2b-avx2.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1169769
+      },
+      "writtenOn": "2024-02-06T00:52:22Z",
+      "side": 1,
+      "message": "How does the performance of loading the message words using this approach compare with using vgatherdpd?  Note that https://github.com/sneves/blake2-avx2 has an implementation of the vgatherdpd method.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 35
+      },
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31e3d868_7735b011",
+        "filename": "arch/x86/crypto/blake2b-avx2.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1169769
+      },
+      "writtenOn": "2024-02-06T00:52:22Z",
+      "side": 1,
+      "message": "r10 and r11 aren\u0027t callee-saved, so they don\u0027t need to be saved and restored",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 11
+      },
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adeb66af_7a67a18f",
+        "filename": "arch/x86/crypto/blake2b-avx2.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1169769
+      },
+      "writtenOn": "2024-02-06T00:52:22Z",
+      "side": 1,
+      "message": "BLAKE2B_IV is 32-byte aligned, so loads from it can use vmovdqa instead of vmovdqu",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 24
+      },
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c17ed5_89dd9ac6",
+        "filename": "arch/x86/crypto/blake2b-avx2.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1169769
+      },
+      "writtenOn": "2024-02-06T00:52:22Z",
+      "side": 1,
+      "message": "subq $1, NBLOCKS\nje .compress_done",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 18
+      },
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27b68c1b_9a5a3350",
+        "filename": "arch/x86/crypto/blake2b-glue.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1169769
+      },
+      "writtenOn": "2024-02-06T00:52:22Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 5,
+        "startChar": 13,
+        "endLine": 5,
+        "endChar": 17
+      },
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c068eff0_1283f88d",
+        "filename": "arch/x86/crypto/blake2b-glue.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1169769
+      },
+      "writtenOn": "2024-02-06T00:52:22Z",
+      "side": 1,
+      "message": "These macros make things harder to read.  Maybe leave them out, unless you have immediate plans to add e.g. an SSE2 implementation too?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47f6486c_df6eb71f",
+        "filename": "arch/x86/crypto/blake2b-glue.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1169769
+      },
+      "writtenOn": "2024-02-06T00:52:22Z",
+      "side": 1,
+      "message": "Need to make sure the CPU actually has AVX-2 support before registering the algorithm",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 1
+      },
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f088a32_4bc3032a",
+        "filename": "arch/x86/crypto/blake2b-glue.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1169769
+      },
+      "writtenOn": "2024-02-06T00:52:22Z",
+      "side": 1,
+      "message": "Should also include a MODULE_DEVICE_TABLE so that module is autoloaded if AVX-2 support is detected",
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ce2de2a_be03fd19",
+        "filename": "crypto/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1169769
+      },
+      "writtenOn": "2024-02-06T00:52:22Z",
+      "side": 1,
+      "message": "There should only be one kconfig option, called CRYPTO_BLAKE2B_X86, similar to CRYPTO_BLAKE2S_X86.\n\nIt should also be a tristate, since unlike BLAKE2s there\u0027s nothing that requires that it be built-in.",
+      "range": {
+        "startLine": 687,
+        "startChar": 0,
+        "endLine": 701,
+        "endChar": 0
+      },
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
