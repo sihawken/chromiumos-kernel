@@ -34,6 +34,24 @@
       "parentUuid": "5be67e1e_a2ea658b",
       "revId": "d2d15ac9f4ad427e89e64c92d0bd7b028dc58c83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3278d849_a09072fa",
+        "filename": "kernel/sched/fair_eevdf.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 12863,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-02-07T19:23:47Z",
+      "side": 1,
+      "message": "The only downside is that, those functions are no longer inline. I don\u0027t have any strong opinion on this unless making it non-inline would cause any impact on perf.",
+      "parentUuid": "42339901_57a31fdb",
+      "revId": "d2d15ac9f4ad427e89e64c92d0bd7b028dc58c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
