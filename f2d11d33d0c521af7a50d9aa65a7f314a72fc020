@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a17ab6c4_c86b78fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2024-02-07T04:14:16Z",
+      "side": 1,
+      "message": "Will add that once play more with trying to figure all the sources of why AVX2 implementation is no better than a generic one (one interesting suggestion was that it might have to do with implicit instruction level parallelism of multiscalar pipelining)",
+      "parentUuid": "d756e0c7_9b3043f6",
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b8124de_d791a54c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2024-02-06T00:52:22Z",
       "side": 1,
       "message": "Also use CONFIG_CRYPTO_MANAGER_EXTRA_TESTS\u003dy",
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7321d0a6_5328239d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2024-02-07T04:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b8124de_d791a54c",
       "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,30 @@
       "writtenOn": "2024-02-06T00:52:22Z",
       "side": 1,
       "message": "Maybe explicitly write \"public domain implementation\"?  Otherwise it looks like it\u0027s missing someone\u0027s copyright statement.",
+      "range": {
+        "startLine": 5,
+        "startChar": 16,
+        "endLine": 5,
+        "endChar": 31
+      },
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d9588a0_b0a2510d",
+        "filename": "arch/x86/crypto/blake2b-avx2.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2024-02-07T04:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2ba74b8_cdb8b7d8",
       "range": {
         "startLine": 5,
         "startChar": 16,
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49850903_ecff4050",
+        "filename": "arch/x86/crypto/blake2b-avx2.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2024-02-07T04:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6f5dbf6_f13e1485",
+      "range": {
+        "startLine": 10,
+        "startChar": 13,
+        "endLine": 10,
+        "endChar": 17
+      },
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90c5b24b_cd76be3f",
@@ -94,6 +178,30 @@
       "writtenOn": "2024-02-06T00:52:22Z",
       "side": 1,
       "message": "How does the performance of loading the message words using this approach compare with using vgatherdpd?  Note that https://github.com/sneves/blake2-avx2 has an implementation of the vgatherdpd method.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 35
+      },
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c9bce66_9f82f0a8",
+        "filename": "arch/x86/crypto/blake2b-avx2.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2024-02-07T04:14:16Z",
+      "side": 1,
+      "message": "memory doesn\u0027t seem to be a major factor what so ever.\ncompletely removing any memory access gives only about 10% of perf on ADL, and 1% on Stoney Ridge.",
+      "parentUuid": "90c5b24b_cd76be3f",
       "range": {
         "startLine": 87,
         "startChar": 0,
@@ -127,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8c3d1f4_e1323243",
+        "filename": "arch/x86/crypto/blake2b-avx2.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2024-02-07T04:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31e3d868_7735b011",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 11
+      },
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adeb66af_7a67a18f",
@@ -140,6 +272,30 @@
       "writtenOn": "2024-02-06T00:52:22Z",
       "side": 1,
       "message": "BLAKE2B_IV is 32-byte aligned, so loads from it can use vmovdqa instead of vmovdqu",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 24
+      },
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d264b1ee_1e80d974",
+        "filename": "arch/x86/crypto/blake2b-avx2.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2024-02-07T04:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adeb66af_7a67a18f",
       "range": {
         "startLine": 156,
         "startChar": 0,
@@ -173,6 +329,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cdb2414_7c789747",
+        "filename": "arch/x86/crypto/blake2b-avx2.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2024-02-07T04:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6c17ed5_89dd9ac6",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 18
+      },
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27b68c1b_9a5a3350",
@@ -186,6 +366,30 @@
       "writtenOn": "2024-02-06T00:52:22Z",
       "side": 1,
       "message": "2024",
+      "range": {
+        "startLine": 5,
+        "startChar": 13,
+        "endLine": 5,
+        "endChar": 17
+      },
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92690e15_5764d35a",
+        "filename": "arch/x86/crypto/blake2b-glue.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2024-02-07T04:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27b68c1b_9a5a3350",
       "range": {
         "startLine": 5,
         "startChar": 13,
@@ -221,6 +425,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53612196_cf30011c",
+        "filename": "arch/x86/crypto/blake2b-glue.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2024-02-07T04:14:16Z",
+      "side": 1,
+      "message": "The issue is not different SIMD, but that it is a whole family of algos.\n\nAmount of boiler plate is just way too high when you define exactly same things for 4+ times. And I just packed everything in macro to minimize fat fingering the names of function or confusions when functions need to follow a certain patter.",
+      "parentUuid": "c068eff0_1283f88d",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47f6486c_df6eb71f",
         "filename": "arch/x86/crypto/blake2b-glue.c",
         "patchSetId": 4
@@ -232,6 +460,30 @@
       "writtenOn": "2024-02-06T00:52:22Z",
       "side": 1,
       "message": "Need to make sure the CPU actually has AVX-2 support before registering the algorithm",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 1
+      },
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33a66fab_819c452d",
+        "filename": "arch/x86/crypto/blake2b-glue.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2024-02-07T04:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47f6486c_df6eb71f",
       "range": {
         "startLine": 74,
         "startChar": 0,
@@ -259,6 +511,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c65ab8_b40df627",
+        "filename": "arch/x86/crypto/blake2b-glue.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2024-02-07T04:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f088a32_4bc3032a",
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ce2de2a_be03fd19",
@@ -272,6 +542,30 @@
       "writtenOn": "2024-02-06T00:52:22Z",
       "side": 1,
       "message": "There should only be one kconfig option, called CRYPTO_BLAKE2B_X86, similar to CRYPTO_BLAKE2S_X86.\n\nIt should also be a tristate, since unlike BLAKE2s there\u0027s nothing that requires that it be built-in.",
+      "range": {
+        "startLine": 687,
+        "startChar": 0,
+        "endLine": 701,
+        "endChar": 0
+      },
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be04396_01626e2d",
+        "filename": "crypto/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2024-02-07T04:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ce2de2a_be03fd19",
       "range": {
         "startLine": 687,
         "startChar": 0,
