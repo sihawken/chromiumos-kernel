@@ -449,6 +449,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51d60587_a74d9f93",
+        "filename": "arch/x86/crypto/blake2b-glue.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1169769
+      },
+      "writtenOn": "2024-02-07T18:43:44Z",
+      "side": 1,
+      "message": "It makes sense to use macros to create the algorithm structures for the 160-bit, 256-bit, 384-bit, and 512-bit variants.  But you also have another layer of macros that seems to be intended to reduce code duplication among different SIMD implementations (e.g. SSSE3 and AVX-2), which isn\u0027t currently helpful because only AVX-2 is there.",
+      "parentUuid": "53612196_cf30011c",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "revId": "f2d11d33d0c521af7a50d9aa65a7f314a72fc020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47f6486c_df6eb71f",
         "filename": "arch/x86/crypto/blake2b-glue.c",
         "patchSetId": 4
