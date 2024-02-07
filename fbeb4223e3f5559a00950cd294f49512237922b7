@@ -16,6 +16,23 @@
       "message": "Verify +1 from MTL side",
       "revId": "fbeb4223e3f5559a00950cd294f49512237922b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f54906_8a032f90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1271411
+      },
+      "writtenOn": "2024-02-07T09:50:23Z",
+      "side": 1,
+      "message": "Verify +1 from MTL side",
+      "revId": "fbeb4223e3f5559a00950cd294f49512237922b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
