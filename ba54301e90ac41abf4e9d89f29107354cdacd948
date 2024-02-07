@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6888091_fdacb70d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2024-02-07T07:56:15Z",
+      "side": 1,
+      "message": "Can\u0027t we have an easier reproduction step that upstream people can try?",
+      "revId": "ba54301e90ac41abf4e9d89f29107354cdacd948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99fa0554_e6bc1722",
+        "filename": "fs/fuse/dir.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2024-02-07T07:56:15Z",
+      "side": 1,
+      "message": "Can you add a comment about when `d_in_lookup(entry)` can be true?",
+      "revId": "ba54301e90ac41abf4e9d89f29107354cdacd948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
