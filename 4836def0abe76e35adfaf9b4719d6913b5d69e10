@@ -16,6 +16,24 @@
       "message": "Not that it matters much, but why use our version of the comment and not the upstream version ?",
       "revId": "4836def0abe76e35adfaf9b4719d6913b5d69e10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff6a9cb0_725fe58b",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3829,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2024-02-07T23:54:04Z",
+      "side": 1,
+      "message": "The stable version and cros version had similar changes (different commiters) \n40b2c85a61c529 (from cros) and  6d95ade9e6474c (from stable). I arbitrarily chose the Cros version as that was slightly bigger change.",
+      "parentUuid": "b88a106b_ba429b43",
+      "revId": "4836def0abe76e35adfaf9b4719d6913b5d69e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
