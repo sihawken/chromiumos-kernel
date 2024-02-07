@@ -16,6 +16,24 @@
       "message": "this extern would non-inline the functions I guess.\n\nBTW, I feel we could move this sysctl to core.c so that the functions can remain inlined. That would be cleaner I guess.",
       "revId": "d2d15ac9f4ad427e89e64c92d0bd7b028dc58c83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42339901_57a31fdb",
+        "filename": "kernel/sched/fair_eevdf.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 12863,
+      "author": {
+        "id": 1533068
+      },
+      "writtenOn": "2024-02-07T18:01:20Z",
+      "side": 1,
+      "message": "Since this was temporary I wanted to keep all the logic in one place to avoid scattering the code. If this was permanent I would agree with you.\n\nI am resolving this, if you feel strongly about it please open it up again.",
+      "parentUuid": "5be67e1e_a2ea658b",
+      "revId": "d2d15ac9f4ad427e89e64c92d0bd7b028dc58c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
