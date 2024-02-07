@@ -1237,7 +1237,7 @@ static int gc05a2_get_regulators(struct device *dev, struct gc05a2 *gc05a2)
 				       gc05a2->supplies);
 }
 
-static int gc05a2_parse_fwnode(struct device *dev)
+static int gc05a2_parse_fwnode(struct device *dev, struct gc05a2 *gc05a2)
 {
 	struct fwnode_handle *endpoint;
 	struct v4l2_fwnode_endpoint bus_cfg = {
@@ -1280,6 +1280,7 @@ static int gc05a2_parse_fwnode(struct device *dev)
 		}
 	}
 
+	dev_err(gc05a2->dev, "gc05a2_parse_fwnode OK\n");
 done:
 	v4l2_fwnode_endpoint_free(&bus_cfg);
 	fwnode_handle_put(endpoint);
@@ -1384,15 +1385,15 @@ static int gc05a2_probe(struct i2c_client *client)
 	struct gc05a2 *gc05a2;
 	int ret;
 
-	ret = gc05a2_parse_fwnode(dev);
-	if (ret)
-		return ret;
-
 	gc05a2 = devm_kzalloc(dev, sizeof(*gc05a2), GFP_KERNEL);
 	if (!gc05a2)
 		return -ENOMEM;
 
 	gc05a2->dev = dev;
+
+	ret = gc05a2_parse_fwnode(dev, gc05a2);
+	if (ret)
+		return ret;
 
 	gc05a2->regmap = devm_cci_regmap_init_i2c(client, 16);
 	if (IS_ERR(gc05a2->regmap))

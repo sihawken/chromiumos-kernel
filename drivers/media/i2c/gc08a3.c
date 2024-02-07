@@ -6,7 +6,6 @@
  *
  * Zhi Mao <zhi.mao@mediatek.com>
  */
-
 #include <asm/unaligned.h>
 #include <linux/clk.h>
 #include <linux/delay.h>
@@ -16,11 +15,41 @@
 #include <linux/pm_runtime.h>
 #include <linux/regulator/consumer.h>
 #include <media/media-entity.h>
+#include <media/v4l2-cci.h>
 #include <media/v4l2-ctrls.h>
+#include <media/v4l2-event.h>
 #include <media/v4l2-fwnode.h>
 #include <media/v4l2-subdev.h>
-#include <media/v4l2-cci.h>
-#include <media/v4l2-event.h>
+
+#define GC08A3_REG_TEST_PATTERN_EN CCI_REG8(0x008c)
+#define GC08A3_REG_TEST_PATTERN_IDX CCI_REG8(0x008d)
+#define GC08A3_TEST_PATTERN_EN 0x01
+
+#define GC08A3_STREAMING_REG CCI_REG8(0x0100)
+
+#define GC08A3_FLIP_REG CCI_REG8(0x0101)
+#define GC08A3_FLIP_H_MASK BIT(0)
+#define GC08A3_FLIP_V_MASK BIT(1)
+
+#define GC08A3_EXP_REG CCI_REG16(0x0202)
+#define GC08A3_EXP_MARGIN 16
+#define GC08A3_EXP_MIN 4
+#define GC08A3_EXP_STEP 1
+
+#define GC08A3_AGAIN_REG CCI_REG16(0x0204)
+#define GC08A3_AGAIN_MIN 1024
+#define GC08A3_AGAIN_MAX (1024 * 16)
+#define GC08A3_AGAIN_STEP 1
+
+#define GC08A3_FRAME_LENGTH_REG CCI_REG16(0x0340)
+// #define GC08A3_VTS_30FPS 2548
+// #define GC08A3_VTS_30FPS_MIN 2548
+// #define GC08A3_VTS_60FPS 1276
+// #define GC08A3_VTS_60FPS_MIN 1276
+#define GC08A3_VTS_MAX 0xfff0
+
+// #define GC08A3_HTS_30FPS 3640
+// #define GC08A3_HTS_60FPS 3640
 
 #define GC08A3_REG_CHIP_ID CCI_REG16(0x03f0)
 #define GC08A3_CHIP_ID 0x08a3
@@ -28,63 +57,38 @@
 #define GC08A3_NATIVE_WIDTH 3264
 #define GC08A3_NATIVE_HEIGHT 2448
 
-#define GC08A3_REG_TEST_PATTERN_EN CCI_REG8(0x008c)
-#define GC08A3_REG_TEST_PATTERN_IDX CCI_REG8(0x008d)
-#define GC08A3_TEST_PATTERN_EN 0x01
-
-#define GC08A3_STRAEMING_REG CCI_REG8(0x0100)
-
 #define GC08A3_DEFAULT_CLK_FREQ 24000000
 #define GC08A3_MBUS_CODE MEDIA_BUS_FMT_SRGGB10_1X10
 #define GC08A3_DATA_LANES 4
 
 /* for 1920*1080 */
-#define GC08A3_LINK_FREQ_207MHZ 207000000ULL
+// #define GC08A3_LINK_FREQ_207MHZ 207000000ULL
 /* for 3264*2448 */
-#define GC08A3_LINK_FREQ_336MHZ 336000000ULL
+// #define GC08A3_LINK_FREQ_336MHZ 336000000ULL
 
 #define GC08A3_RGB_DEPTH 10
 
-#define GC08A3_FRAME_LENGTH_REG CCI_REG16(0x0340)
-#define GC08A3_VTS_30FPS 2548
-#define GC08A3_VTS_30FPS_MIN 2548
-#define GC08A3_VTS_60FPS 1276
-#define GC08A3_VTS_60FPS_MIN 1276
-#define GC08A3_VTS_MAX 0xfff0
-
-#define GC08A3_HTS_30FPS 3640
-#define GC08A3_HTS_60FPS 3640
-
-#define GC08A3_EXP_REG CCI_REG16(0x0202)
-#define GC08A3_EXP_MARGIN 16
-#define GC08A3_EXP_MIN 4
-#define GC08A3_EXP_STEP 1
-
-#define GC08A3_FLIP_REG CCI_REG8(0x0101)
-#define GC08A3_FLIP_H_MASK 0x1
-#define GC08A3_FLIP_V_MASK 0x2
-
-#define GC08A3_AGAIN_REG CCI_REG16(0x0204)
-#define GC08A3_AGAIN_MIN 1024
-#define GC08A3_AGAIN_MAX (1024 * 16)
-#define GC08A3_AGAIN_STEP 1
-
-#define GC08A3_MIN_SLEEP_US  2000
-#define GC08A3_MAX_SLEEP_US  3000
+// #define GC08A3_MIN_SLEEP_US  2000
+// #define GC08A3_MAX_SLEEP_US  3000
+#define GC08A3_SLEEP_US  2000
 
 static const char *const gc08a3_test_pattern_menu[] = {
 	"No Pattern", "Solid Black", "Colour Bar", "Solid White",
 	"Solid Red", "Solid Green", "Solid Blue", "Solid Yellow",
 };
 
-enum {
-	GC08A3_LINK_FREQ_336MHZ_INDEX,
-	GC08A3_LINK_FREQ_207MHZ_INDEX,
-};
+// enum {
+// 	GC08A3_LINK_FREQ_336MHZ_INDEX,
+// 	//GC08A3_LINK_FREQ_207MHZ_INDEX,
+// };
 
-static const s64 link_freq_menu_items[] = {
-	GC08A3_LINK_FREQ_336MHZ,
-	GC08A3_LINK_FREQ_207MHZ,
+static const s64 gc08a3_link_freq_menu_items[] = {
+	// GC08A3_LINK_FREQ_336MHZ,
+	// GC08A3_LINK_FREQ_207MHZ,
+	/* for 3264*2448 */
+	336000000ULL,
+	/* for 1920*1080 */
+	207000000ULL,
 };
 
 static const char *const gc08a3_supply_name[] = {
@@ -97,7 +101,7 @@ struct gc08a3 {
 	struct device *dev;
 	struct v4l2_subdev sd;
 	struct media_pad pad;
-	struct i2c_client *client;
+	// struct i2c_client *client;
 
 	struct clk *xclk;
 	struct regulator_bulk_data supplies[ARRAY_SIZE(gc08a3_supply_name)];
@@ -109,10 +113,10 @@ struct gc08a3 {
 	struct v4l2_ctrl *exposure;
 	struct v4l2_ctrl *vblank;
 	struct v4l2_ctrl *hblank;
+	struct v4l2_ctrl *vflip;
+	struct v4l2_ctrl *hflip;
 
 	struct regmap *regmap;
-
-	bool streaming;
 
 	/* Current mode */
 	const struct gc08a3_mode *cur_mode;
@@ -123,9 +127,9 @@ struct gc08a3_reg_list {
 	const struct cci_reg_sequence *regs;
 };
 
-struct gc08a3_link_freq_config {
-	const struct gc08a3_reg_list reg_list;
-};
+// struct gc08a3_link_freq_config {
+// 	const struct gc08a3_reg_list reg_list;
+// };
 
 static const struct cci_reg_sequence mode_3264x2448[] = {
 	/* system */
@@ -199,13 +203,13 @@ static const struct cci_reg_sequence mode_3264x2448[] = {
 	{ CCI_REG8(0x0a70), 0x11 },
 	{ CCI_REG8(0x0313), 0x80 },
 	{ CCI_REG8(0x0aff), 0x00 },
-	{ CCI_REG8(0x0aff), 0x00 },
-	{ CCI_REG8(0x0aff), 0x00 },
-	{ CCI_REG8(0x0aff), 0x00 },
-	{ CCI_REG8(0x0aff), 0x00 },
-	{ CCI_REG8(0x0aff), 0x00 },
-	{ CCI_REG8(0x0aff), 0x00 },
-	{ CCI_REG8(0x0aff), 0x00 },
+	// { CCI_REG8(0x0aff), 0x00 },
+	// { CCI_REG8(0x0aff), 0x00 },
+	// { CCI_REG8(0x0aff), 0x00 },
+	// { CCI_REG8(0x0aff), 0x00 },
+	// { CCI_REG8(0x0aff), 0x00 },
+	// { CCI_REG8(0x0aff), 0x00 },
+	// { CCI_REG8(0x0aff), 0x00 },
 	{ CCI_REG8(0x0a70), 0x00 },
 	{ CCI_REG8(0x00a4), 0x80 },
 	{ CCI_REG8(0x0316), 0x01 },
@@ -285,13 +289,13 @@ static const struct cci_reg_sequence mode_1920x1080[] = {
 	{ CCI_REG8(0x0a70), 0x11 },
 	{ CCI_REG8(0x0313), 0x80 },
 	{ CCI_REG8(0x0aff), 0x00 },
-	{ CCI_REG8(0x0aff), 0x00 },
-	{ CCI_REG8(0x0aff), 0x00 },
-	{ CCI_REG8(0x0aff), 0x00 },
-	{ CCI_REG8(0x0aff), 0x00 },
-	{ CCI_REG8(0x0aff), 0x00 },
-	{ CCI_REG8(0x0aff), 0x00 },
-	{ CCI_REG8(0x0aff), 0x00 },
+	// { CCI_REG8(0x0aff), 0x00 },
+	// { CCI_REG8(0x0aff), 0x00 },
+	// { CCI_REG8(0x0aff), 0x00 },
+	// { CCI_REG8(0x0aff), 0x00 },
+	// { CCI_REG8(0x0aff), 0x00 },
+	// { CCI_REG8(0x0aff), 0x00 },
+	// { CCI_REG8(0x0aff), 0x00 },
 	{ CCI_REG8(0x0a70), 0x00 },
 	{ CCI_REG8(0x00a4), 0x80 },
 	{ CCI_REG8(0x0316), 0x01 },
@@ -301,7 +305,7 @@ static const struct cci_reg_sequence mode_1920x1080[] = {
 };
 
 static const struct cci_reg_sequence mode_table_common[] = {
-	{ GC08A3_STRAEMING_REG, 0x00 },
+	{ GC08A3_STREAMING_REG, 0x00 },
 	/* system */
 	{ CCI_REG8(0x031c), 0x60 },
 	{ CCI_REG8(0x0337), 0x04 },
@@ -574,19 +578,19 @@ static const struct cci_reg_sequence mode_table_common[] = {
 	{ CCI_REG8(0x047f), 0x04 },
 };
 
-static const struct gc08a3_link_freq_config gc08a3_link_freq_336m_configs = {
-	.reg_list = {
-		.num_of_regs = ARRAY_SIZE(mode_table_common),
-		.regs = mode_table_common,
-	}
-};
+// static const struct gc08a3_link_freq_config gc08a3_link_freq_336m_configs = {
+// 	.reg_list = {
+// 		.num_of_regs = ARRAY_SIZE(mode_table_common),
+// 		.regs = mode_table_common,
+// 	}
+// };
 
-static const struct gc08a3_link_freq_config gc08a3_link_freq_207m_configs = {
-	.reg_list = {
-		.num_of_regs = ARRAY_SIZE(mode_table_common),
-		.regs = mode_table_common,
-	}
-};
+// static const struct gc08a3_link_freq_config gc08a3_link_freq_207m_configs = {
+// 	.reg_list = {
+// 		.num_of_regs = ARRAY_SIZE(mode_table_common),
+// 		.regs = mode_table_common,
+// 	}
+// };
 
 struct gc08a3_mode {
 	u32 width;
@@ -597,13 +601,10 @@ struct gc08a3_mode {
 	u32 vts_def; /* Default vertical timining size */
 	u32 vts_min; /* Min vertical timining size */
 	u32 max_framerate;
-	const struct gc08a3_link_freq_config *link_freq_configs;
+	// const struct gc08a3_link_freq_config *link_freq_configs;
 };
 
-/*
- * Declare modes in order, from biggest
- * to smallest height.
- */
+/* Declare modes in order, from biggest to smallest height. */
 static const struct gc08a3_mode gc08a3_modes[] = {
 	{
 		.width = GC08A3_NATIVE_WIDTH,
@@ -612,11 +613,11 @@ static const struct gc08a3_mode gc08a3_modes[] = {
 			.num_of_regs = ARRAY_SIZE(mode_3264x2448),
 			.regs = mode_3264x2448,
 		},
-		.link_freq_configs = &gc08a3_link_freq_336m_configs,
+		// .link_freq_configs = &gc08a3_link_freq_336m_configs,
 
-		.hts = GC08A3_HTS_30FPS,
-		.vts_def = GC08A3_VTS_30FPS,
-		.vts_min = GC08A3_VTS_30FPS_MIN,
+		.hts = 3640,
+		.vts_def = 2548,
+		.vts_min = 2548,
 		.max_framerate = 300,
 	},
 	{
@@ -626,45 +627,14 @@ static const struct gc08a3_mode gc08a3_modes[] = {
 			.num_of_regs = ARRAY_SIZE(mode_1920x1080),
 			.regs = mode_1920x1080,
 		},
-		.link_freq_configs = &gc08a3_link_freq_207m_configs,
+		// .link_freq_configs = &gc08a3_link_freq_207m_configs,
 
-		.hts = GC08A3_HTS_60FPS,
-		.vts_def = GC08A3_VTS_60FPS,
-		.vts_min = GC08A3_VTS_60FPS_MIN,
+		.hts = 3640,
+		.vts_def = 1276,
+		.vts_min = 1276,
 		.max_framerate = 600,
 	},
 };
-
-static u64 to_pixel_rate(u32 f_index)
-{
-	u64 pixel_rate = link_freq_menu_items[f_index] * 2 * GC08A3_DATA_LANES;
-
-	do_div(pixel_rate, GC08A3_RGB_DEPTH);
-
-	return pixel_rate;
-}
-
-static int gc08a3_identify_module(struct gc08a3 *gc08a3)
-{
-	struct i2c_client *client = v4l2_get_subdevdata(&gc08a3->sd);
-	u64 val = 0;
-	int ret;
-
-	ret = cci_read(gc08a3->regmap, GC08A3_REG_CHIP_ID, &val, NULL);
-	if (ret) {
-		dev_err(&client->dev,
-			"failed to read chip id: 0x%x", GC08A3_CHIP_ID);
-		return ret;
-	}
-
-	if (val != GC08A3_CHIP_ID) {
-		dev_err(&client->dev, "chip id mismatch: 0x%x!=0x%llx",
-			GC08A3_CHIP_ID, val);
-		return -ENXIO;
-	}
-
-	return 0;
-}
 
 static inline struct gc08a3 *to_gc08a3(struct v4l2_subdev *sd)
 {
@@ -673,8 +643,9 @@ static inline struct gc08a3 *to_gc08a3(struct v4l2_subdev *sd)
 
 static int gc08a3_power_on(struct device *dev)
 {
-	struct i2c_client *client = to_i2c_client(dev);
-	struct v4l2_subdev *sd = i2c_get_clientdata(client);
+	// struct i2c_client *client = to_i2c_client(dev);
+	// struct v4l2_subdev *sd = i2c_get_clientdata(client);
+	struct v4l2_subdev *sd = dev_get_drvdata(dev);
 	struct gc08a3 *gc08a3 = to_gc08a3(sd);
 	int ret;
 
@@ -693,30 +664,27 @@ static int gc08a3_power_on(struct device *dev)
 		return ret;
 	}
 
-	usleep_range(GC08A3_MIN_SLEEP_US, GC08A3_MAX_SLEEP_US);
+	fsleep(GC08A3_SLEEP_US);
 
 	gpiod_set_value_cansleep(gc08a3->reset_gpio, 1);
-	usleep_range(GC08A3_MIN_SLEEP_US, GC08A3_MAX_SLEEP_US);
+	fsleep(GC08A3_SLEEP_US);
 
 	return 0;
 }
 
 static int gc08a3_power_off(struct device *dev)
 {
-	struct i2c_client *client = to_i2c_client(dev);
-	struct v4l2_subdev *sd = i2c_get_clientdata(client);
+	struct v4l2_subdev *sd = dev_get_drvdata(dev);
 	struct gc08a3 *gc08a3 = to_gc08a3(sd);
 
 	clk_disable_unprepare(gc08a3->xclk);
-
-	usleep_range(GC08A3_MIN_SLEEP_US, GC08A3_MAX_SLEEP_US);
+	// fsleep(GC08A3_SLEEP_US);
 
 	gpiod_set_value_cansleep(gc08a3->reset_gpio, 0);
-	usleep_range(GC08A3_MIN_SLEEP_US, GC08A3_MAX_SLEEP_US);
+	// fsleep(GC08A3_SLEEP_US);
 
 	regulator_bulk_disable(ARRAY_SIZE(gc08a3_supply_name),
 			       gc08a3->supplies);
-	usleep_range(GC08A3_MIN_SLEEP_US, GC08A3_MAX_SLEEP_US);
 
 	return 0;
 }
@@ -764,29 +732,35 @@ static int gc08a3_update_cur_mode_controls(struct gc08a3 *gc08a3,
 					   const struct gc08a3_mode *mode)
 {
 	s64 exposure_max, h_blank;
-	int ret = 0;
+	int ret;
 
 	ret = __v4l2_ctrl_modify_range(gc08a3->vblank,
 				       mode->vts_min - mode->height,
 				       GC08A3_VTS_MAX - mode->height, 1,
 				       mode->vts_def - mode->height);
-	if (ret)
+	if (ret) {
 		dev_err(gc08a3->dev, "VB ctrl range update failed\n");
+		return ret;
+	}
 
 	h_blank = mode->hts - mode->width;
 	ret = __v4l2_ctrl_modify_range(gc08a3->hblank, h_blank, h_blank, 1,
 				       h_blank);
-	if (ret)
+	if (ret) {
 		dev_err(gc08a3->dev, "HB ctrl range update failed\n");
+		return ret;
+	}
 
 	exposure_max = mode->vts_def - GC08A3_EXP_MARGIN;
 	ret = __v4l2_ctrl_modify_range(gc08a3->exposure, GC08A3_EXP_MIN,
 				       exposure_max, GC08A3_EXP_STEP,
 				       exposure_max);
-	if (ret)
+	if (ret) {
 		dev_err(gc08a3->dev, "exposure ctrl range update failed\n");
+		return ret;
+	}
 
-	return ret;
+	return 0;
 }
 
 static void gc08a3_update_pad_format(struct gc08a3 *gc08a3,
@@ -797,13 +771,10 @@ static void gc08a3_update_pad_format(struct gc08a3 *gc08a3,
 	fmt->height = mode->height;
 	fmt->code = GC08A3_MBUS_CODE;
 	fmt->field = V4L2_FIELD_NONE;
-	fmt->colorspace = V4L2_COLORSPACE_SRGB;
+	fmt->colorspace = V4L2_COLORSPACE_RAW;
 	fmt->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(fmt->colorspace);
-	fmt->quantization =
-		V4L2_MAP_QUANTIZATION_DEFAULT(true,
-					      fmt->colorspace,
-					      fmt->ycbcr_enc);
-	fmt->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(fmt->colorspace);
+	fmt->quantization = V4L2_QUANTIZATION_FULL_RANGE;
+	fmt->xfer_func = V4L2_XFER_FUNC_NONE;
 }
 
 static int gc08a3_set_format(struct v4l2_subdev *sd,
@@ -819,12 +790,12 @@ static int gc08a3_set_format(struct v4l2_subdev *sd,
 				      width, height, fmt->format.width,
 				      fmt->format.height);
 
-	/*update crop info to subdev state*/
+	/* update crop info to subdev state */
 	crop = v4l2_subdev_get_pad_crop(sd, sd_state, fmt->pad);
 	crop->width = mode->width;
 	crop->height = mode->height;
 
-	/*update fmt info to subdev state*/
+	/* update fmt info to subdev state */
 	gc08a3_update_pad_format(gc08a3, mode, &fmt->format);
 	mbus_fmt = v4l2_subdev_get_pad_format(sd, sd_state, fmt->pad);
 	*mbus_fmt = fmt->format;
@@ -842,9 +813,10 @@ static int gc08a3_get_selection(struct v4l2_subdev *sd,
 				struct v4l2_subdev_state *sd_state,
 				struct v4l2_subdev_selection *sel)
 {
-	struct gc08a3 *gc08a3 = to_gc08a3(sd);
+	// struct gc08a3 *gc08a3 = to_gc08a3(sd);
 
 	switch (sel->target) {
+	case V4L2_SEL_TGT_CROP_DEFAULT:
 	case V4L2_SEL_TGT_CROP:
 		sel->r = *v4l2_subdev_get_pad_crop(sd, sd_state, sel->pad);
 		break;
@@ -853,19 +825,6 @@ static int gc08a3_get_selection(struct v4l2_subdev *sd,
 		sel->r.left = 0;
 		sel->r.width = GC08A3_NATIVE_WIDTH;
 		sel->r.height = GC08A3_NATIVE_HEIGHT;
-		break;
-	case V4L2_SEL_TGT_CROP_DEFAULT:
-		if (gc08a3->cur_mode->width == GC08A3_NATIVE_WIDTH) {
-			sel->r.top = 0;
-			sel->r.left = 0;
-			sel->r.width = gc08a3_modes[0].width;
-			sel->r.height = gc08a3_modes[0].height;
-		} else {
-			sel->r.top = 0;
-			sel->r.left = 0;
-			sel->r.width = gc08a3_modes[1].width;
-			sel->r.height = gc08a3_modes[1].height;
-		}
 		break;
 	default:
 		return -EINVAL;
@@ -903,13 +862,14 @@ static int gc08a3_set_ctrl_hflip(struct gc08a3 *gc08a3, u32 ctrl_val)
 		return ret;
 	}
 
-	val = ctrl_val ? (val | GC08A3_FLIP_H_MASK) :
-			   (val & ~GC08A3_FLIP_H_MASK);
-	ret = cci_write(gc08a3->regmap, GC08A3_FLIP_REG, val, NULL);
-	if (ret < 0)
-		dev_err(gc08a3->dev, "Error %d\n", ret);
-
-	return ret;
+	// val = ctrl_val ? (val | GC08A3_FLIP_H_MASK) :
+	// 		   (val & ~GC08A3_FLIP_H_MASK);
+	// ret = cci_write(gc08a3->regmap, GC08A3_FLIP_REG, val, NULL);
+	// if (ret < 0)
+	// 	dev_err(gc08a3->dev, "Error %d\n", ret);
+	return cci_update_bits(gc08a3->regmap, GC08A3_FLIP_REG,
+			       GC08A3_FLIP_H_MASK,
+			       ctrl_val ? GC08A3_FLIP_H_MASK : 0, NULL);
 }
 
 static int gc08a3_set_ctrl_vflip(struct gc08a3 *gc08a3, u32 ctrl_val)
@@ -923,13 +883,17 @@ static int gc08a3_set_ctrl_vflip(struct gc08a3 *gc08a3, u32 ctrl_val)
 		return ret;
 	}
 
-	val = ctrl_val ? (val | GC08A3_FLIP_V_MASK) :
-			   (val & ~GC08A3_FLIP_V_MASK);
-	ret = cci_write(gc08a3->regmap, GC08A3_FLIP_REG, val, NULL);
-	if (ret < 0)
-		dev_err(gc08a3->dev, "Error %d\n", ret);
+	// val = ctrl_val ? (val | GC08A3_FLIP_V_MASK) :
+	// 		   (val & ~GC08A3_FLIP_V_MASK);
+	// ret = cci_write(gc08a3->regmap, GC08A3_FLIP_REG, val, NULL);
+	// if (ret < 0)
+	// 	dev_err(gc08a3->dev, "Error %d\n", ret);
 
-	return ret;
+	// return ret;
+
+	return cci_update_bits(gc08a3->regmap, GC08A3_FLIP_REG,
+			       GC08A3_FLIP_V_MASK,
+			       ctrl_val ? GC08A3_FLIP_V_MASK : 0, NULL);
 }
 
 static int gc08a3_test_pattern(struct gc08a3 *gc08a3, u32 pattern_menu)
@@ -954,20 +918,23 @@ static int gc08a3_test_pattern(struct gc08a3 *gc08a3, u32 pattern_menu)
 			break;
 		}
 
-		ret = cci_write(gc08a3->regmap, GC08A3_REG_TEST_PATTERN_EN,
-				GC08A3_TEST_PATTERN_EN, NULL);
+		ret = cci_write(gc08a3->regmap, GC08A3_REG_TEST_PATTERN_IDX,
+				pattern, NULL);
 		if (ret)
 			return ret;
 
-		ret = cci_write(gc08a3->regmap, GC08A3_REG_TEST_PATTERN_IDX,
-				pattern, NULL);
-
+		ret = cci_write(gc08a3->regmap, GC08A3_REG_TEST_PATTERN_EN,
+				GC08A3_TEST_PATTERN_EN, NULL);
+		if (ret)
+			return ret;				
 	} else {
 		ret = cci_write(gc08a3->regmap, GC08A3_REG_TEST_PATTERN_EN,
 				0x00, NULL);
+		if (ret)
+			return ret;		
 	}
 
-	return ret;
+	return 0;
 }
 
 static int gc08a3_set_ctrl(struct v4l2_ctrl *ctrl)
@@ -976,11 +943,17 @@ static int gc08a3_set_ctrl(struct v4l2_ctrl *ctrl)
 		container_of(ctrl->handler, struct gc08a3, ctrls);
 	int ret = 0;
 	s64 exposure_max;
+	struct v4l2_subdev_state *state;
+	const struct v4l2_mbus_framefmt *format;
+
+	state = v4l2_subdev_get_locked_active_state(&gc08a3->sd);
+	format = v4l2_subdev_get_pad_format(&gc08a3->sd, state, 0);	
 
 	if (ctrl->id == V4L2_CID_VBLANK) {
 		/* Update max exposure while meeting expected vblanking */
-		exposure_max = gc08a3->cur_mode->height + ctrl->val -
-			       GC08A3_EXP_MARGIN;
+		// exposure_max = gc08a3->cur_mode->height + ctrl->val -
+		// 	       GC08A3_EXP_MARGIN;  // TODO:
+		exposure_max = format->height + ctrl->val - GC08A3_EXP_MARGIN;
 		__v4l2_ctrl_modify_range(gc08a3->exposure,
 					 gc08a3->exposure->minimum,
 					 exposure_max, gc08a3->exposure->step,
@@ -1039,31 +1012,28 @@ static int gc08a3_start_streaming(struct gc08a3 *gc08a3)
 {
 	const struct gc08a3_mode *mode;
 	const struct gc08a3_reg_list *reg_list;
-	const struct gc08a3_link_freq_config *link_freq_cfg;
+	// const struct gc08a3_link_freq_config *link_freq_cfg;
 	int ret;
 
 	ret = pm_runtime_resume_and_get(gc08a3->dev);
 	if (ret < 0)
 		return ret;
 
-	link_freq_cfg = gc08a3->cur_mode->link_freq_configs;
+	// link_freq_cfg = gc08a3->cur_mode->link_freq_configs;
 
-	reg_list = &link_freq_cfg->reg_list;
+	// reg_list = &link_freq_cfg->reg_list;
 	ret = cci_multi_reg_write(gc08a3->regmap,
-				  reg_list->regs, reg_list->num_of_regs, NULL);
-	if (ret) {
-		dev_err(gc08a3->dev, "could not sent common table %d\n", ret);
+				  mode_table_common,
+				  ARRAY_SIZE(mode_table_common), NULL);
+	if (ret)
 		goto err_rpm_put;
-	}
 
 	mode = gc08a3->cur_mode;
 	reg_list = &mode->reg_list;
 	ret = cci_multi_reg_write(gc08a3->regmap,
 				  reg_list->regs, reg_list->num_of_regs, NULL);
-	if (ret < 0) {
-		dev_err(gc08a3->dev, "could not sent mode table %d\n", ret);
+	if (ret < 0)
 		goto err_rpm_put;
-	}
 
 	ret = __v4l2_ctrl_handler_setup(&gc08a3->ctrls);
 	if (ret < 0) {
@@ -1071,7 +1041,7 @@ static int gc08a3_start_streaming(struct gc08a3 *gc08a3)
 		goto err_rpm_put;
 	}
 
-	ret = cci_write(gc08a3->regmap, GC08A3_STRAEMING_REG, 1, NULL);
+	ret = cci_write(gc08a3->regmap, GC08A3_STREAMING_REG, 1, NULL);
 	if (ret < 0) {
 		dev_err(gc08a3->dev, "write STRAEMING_REG failed: %d\n", ret);
 		goto err_rpm_put;
@@ -1088,7 +1058,7 @@ static int gc08a3_stop_streaming(struct gc08a3 *gc08a3)
 {
 	int ret;
 
-	ret = cci_write(gc08a3->regmap, GC08A3_STRAEMING_REG, 0, NULL);
+	ret = cci_write(gc08a3->regmap, GC08A3_STREAMING_REG, 0, NULL);
 	if (ret < 0)
 		dev_err(gc08a3->dev, "could not sent stop streaming %d\n", ret);
 
@@ -1109,7 +1079,6 @@ static int gc08a3_s_stream(struct v4l2_subdev *subdev, int enable)
 	else
 		ret = gc08a3_stop_streaming(gc08a3);
 
-	gc08a3->streaming = enable;
 	v4l2_subdev_unlock_state(state);
 
 	return ret;
@@ -1187,7 +1156,7 @@ static int gc08a3_get_regulators(struct device *dev, struct gc08a3 *gc08a3)
 				       gc08a3->supplies);
 }
 
-static int gc08a3_parse_fwnode(struct device *dev)
+static int gc08a3_parse_fwnode(struct gc08a3 *gc08a3)
 {
 	struct fwnode_handle *endpoint;
 	struct v4l2_fwnode_endpoint bus_cfg = {
@@ -1195,8 +1164,12 @@ static int gc08a3_parse_fwnode(struct device *dev)
 	};
 	unsigned int i, j;
 	int ret;
+	struct device *dev = gc08a3->dev;
 
-	endpoint = fwnode_graph_get_next_endpoint(dev_fwnode(dev), NULL);
+	// endpoint = fwnode_graph_get_next_endpoint(dev_fwnode(dev), NULL);
+	endpoint =
+		fwnode_graph_get_endpoint_by_id(dev_fwnode(dev), 0, 0,
+						FWNODE_GRAPH_ENDPOINT_NEXT);
 	if (!endpoint) {
 		dev_err(dev, "endpoint node not found\n");
 		return -EINVAL;
@@ -1214,9 +1187,9 @@ static int gc08a3_parse_fwnode(struct device *dev)
 		goto done;
 	}
 
-	for (i = 0; i < ARRAY_SIZE(link_freq_menu_items); i++) {
+	for (i = 0; i < ARRAY_SIZE(gc08a3_link_freq_menu_items); i++) {
 		for (j = 0; j < bus_cfg.nr_of_link_frequencies; j++) {
-			if (link_freq_menu_items[i] ==
+			if (gc08a3_link_freq_menu_items[i] ==
 			    bus_cfg.link_frequencies[j])
 				break;
 		}
@@ -1224,7 +1197,7 @@ static int gc08a3_parse_fwnode(struct device *dev)
 		if (j == bus_cfg.nr_of_link_frequencies) {
 			dev_err(dev,
 				"no link frequency %lld supported, please check DT",
-				link_freq_menu_items[i]);
+				gc08a3_link_freq_menu_items[i]);
 			ret = -EINVAL;
 			goto done;
 		}
@@ -1234,6 +1207,15 @@ done:
 	v4l2_fwnode_endpoint_free(&bus_cfg);
 	fwnode_handle_put(endpoint);
 	return ret;
+}
+
+static u64 gc08a3_to_pixel_rate(u32 f_index)
+{
+	u64 pixel_rate = gc08a3_link_freq_menu_items[f_index] * 2 * GC08A3_DATA_LANES;
+
+	// do_div(pixel_rate, GC08A3_RGB_DEPTH);
+	// return pixel_rate;
+	return div_u64(pixel_rate, GC08A3_RGB_DEPTH);
 }
 
 static int gc08a3_init_controls(struct gc08a3 *gc08a3)
@@ -1255,8 +1237,8 @@ static int gc08a3_init_controls(struct gc08a3 *gc08a3)
 		v4l2_ctrl_new_int_menu(ctrl_hdlr,
 				       &gc08a3_ctrl_ops,
 				       V4L2_CID_LINK_FREQ,
-				       ARRAY_SIZE(link_freq_menu_items) - 1,
-				       0, link_freq_menu_items);
+				       ARRAY_SIZE(gc08a3_link_freq_menu_items) - 1,
+				       0, gc08a3_link_freq_menu_items);
 	if (gc08a3->link_freq)
 		gc08a3->link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
 
@@ -1264,9 +1246,9 @@ static int gc08a3_init_controls(struct gc08a3 *gc08a3)
 		v4l2_ctrl_new_std(ctrl_hdlr,
 				  &gc08a3_ctrl_ops,
 				  V4L2_CID_PIXEL_RATE, 0,
-				  to_pixel_rate(GC08A3_LINK_FREQ_336MHZ_INDEX),
+				  gc08a3_to_pixel_rate(0),
 				  1,
-				  to_pixel_rate(GC08A3_LINK_FREQ_336MHZ_INDEX));
+				  gc08a3_to_pixel_rate(0));
 
 	gc08a3->vblank =
 		v4l2_ctrl_new_std(ctrl_hdlr,
@@ -1298,11 +1280,11 @@ static int gc08a3_init_controls(struct gc08a3 *gc08a3)
 				     ARRAY_SIZE(gc08a3_test_pattern_menu) - 1,
 				     0, 0, gc08a3_test_pattern_menu);
 
-	v4l2_ctrl_new_std(ctrl_hdlr, &gc08a3_ctrl_ops, V4L2_CID_HFLIP, 0,
-			  1, 1, 0);
-
-	v4l2_ctrl_new_std(ctrl_hdlr, &gc08a3_ctrl_ops, V4L2_CID_VFLIP, 0,
-			  1, 1, 0);
+	gc08a3->hflip = v4l2_ctrl_new_std(ctrl_hdlr, &gc08a3_ctrl_ops,
+					  V4L2_CID_HFLIP, 0, 1, 1, 0);
+	gc08a3->vflip = v4l2_ctrl_new_std(ctrl_hdlr, &gc08a3_ctrl_ops,
+					  V4L2_CID_VFLIP, 0, 1, 1, 0);
+	// v4l2_ctrl_cluster(2, &gc08a3->hflip);
 
 	/* register properties to fwnode (e.g. rotation, orientation) */
 	ret = v4l2_fwnode_device_parse(&client->dev, &props);
@@ -1328,21 +1310,41 @@ error_ctrls:
 	return ret;
 }
 
+static int gc08a3_identify_module(struct gc08a3 *gc08a3)
+{
+	u64 val;
+	int ret;
+
+	ret = cci_read(gc08a3->regmap, GC08A3_REG_CHIP_ID, &val, NULL);
+	if (ret) {
+		dev_err(gc08a3->dev, "failed to read chip id");
+		return ret;
+	}
+
+	if (val != GC08A3_CHIP_ID) {
+		dev_err(gc08a3->dev, "chip id mismatch: 0x%x!=0x%llx",
+			GC08A3_CHIP_ID, val);
+		return -ENXIO;
+	}
+
+	return 0;
+}
+
 static int gc08a3_probe(struct i2c_client *client)
 {
 	struct device *dev = &client->dev;
 	struct gc08a3 *gc08a3;
 	int ret;
 
-	ret = gc08a3_parse_fwnode(dev);
-	if (ret)
-		return ret;
-
 	gc08a3 = devm_kzalloc(dev, sizeof(*gc08a3), GFP_KERNEL);
 	if (!gc08a3)
 		return -ENOMEM;
 
 	gc08a3->dev = dev;
+
+	ret = gc08a3_parse_fwnode(gc08a3);
+	if (ret)
+		return ret;
 
 	gc08a3->regmap = devm_cci_regmap_init_i2c(client, 16);
 	if (IS_ERR(gc08a3->regmap))
@@ -1411,6 +1413,8 @@ static int gc08a3_probe(struct i2c_client *client)
 
 	pm_runtime_set_active(gc08a3->dev);
 	pm_runtime_enable(gc08a3->dev);
+	pm_runtime_set_autosuspend_delay(gc08a3->dev, 1000);
+	pm_runtime_use_autosuspend(gc08a3->dev);
 	pm_runtime_idle(gc08a3->dev);
 
 	ret = v4l2_async_register_subdev_sensor(&gc08a3->sd);
