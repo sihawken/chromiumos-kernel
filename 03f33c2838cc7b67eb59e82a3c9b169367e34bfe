@@ -34,6 +34,24 @@
       "parentUuid": "dd2a7208_a5188de1",
       "revId": "03f33c2838cc7b67eb59e82a3c9b169367e34bfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21bdec18_31d54084",
+        "filename": "arch/x86/crypto/blake2b-avx2.S",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-02-08T02:00:25Z",
+      "side": 1,
+      "message": "Other places are doing it. For example take a look at arch/x86/crypto/sm4_aesni_avx_glue.c (or one of the many other crypto implementations in that directory).\nIf you don\u0027t save/restore the registers prior to modifying them in the kernel you will end up with corruption for userspace processes that use them.",
+      "parentUuid": "77262683_8669ce09",
+      "revId": "03f33c2838cc7b67eb59e82a3c9b169367e34bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
