@@ -16,6 +16,24 @@
       "message": "Doesn\u0027t there need to be some kind of FPU state save/restore somewhere before writing to these registers, maybe by calling kernel_fpu_begin/end?",
       "revId": "03f33c2838cc7b67eb59e82a3c9b169367e34bfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77262683_8669ce09",
+        "filename": "arch/x86/crypto/blake2b-avx2.S",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2024-02-08T01:54:43Z",
+      "side": 1,
+      "message": "Not sure anyone else is doing it, but I doubt we will progress further with the CL anyway - per our experiments, there is not much point in AVX2 implementation for blake2b - superscalar pipelining is just as performant as AVX2 here, since this is HAIFA construction and there is no way to parallelize it between blocks.",
+      "parentUuid": "dd2a7208_a5188de1",
+      "revId": "03f33c2838cc7b67eb59e82a3c9b169367e34bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
