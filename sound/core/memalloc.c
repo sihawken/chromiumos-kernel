@@ -539,19 +539,28 @@ static const struct snd_malloc_ops snd_dma_wc_ops = {
  */
 static void *snd_dma_noncontig_alloc(struct snd_dma_buffer *dmab, size_t size)
 {
-	struct sg_table *sgt;
+	struct sg_table *sgt = NULL;
 	void *p;
 
 #ifdef CONFIG_SND_DMA_SGBUF
 	if (cpu_feature_enabled(X86_FEATURE_XENPV))
 		return snd_dma_sg_fallback_alloc(dmab, size);
+
+	/*
+	 * For non-IOMMU scenario, try to allocate a single contiguous chunk but
+	 * when there is allocation failure do not retry. That way, allocation
+	 * can fail quickly and move to the fallback allocator.
+	 */
+	if (!get_dma_ops(dmab->dev.dev)) {
+		sgt = dma_alloc_noncontiguous(dmab->dev.dev, size, dmab->dev.dir,
+					      DEFAULT_GFP | __GFP_NORETRY, 0);
+		if (!sgt)
+			return snd_dma_sg_fallback_alloc(dmab, size);
+	}
 #endif
-	sgt = dma_alloc_noncontiguous(dmab->dev.dev, size, dmab->dev.dir,
-				      DEFAULT_GFP, 0);
-#ifdef CONFIG_SND_DMA_SGBUF
-	if (!sgt && !get_dma_ops(dmab->dev.dev))
-		return snd_dma_sg_fallback_alloc(dmab, size);
-#endif
+	if (!sgt)
+		sgt = dma_alloc_noncontiguous(dmab->dev.dev, size, dmab->dev.dir,
+					      DEFAULT_GFP, 0);
 	if (!sgt)
 		return NULL;
 
