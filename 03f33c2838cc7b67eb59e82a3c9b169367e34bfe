@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd2a7208_a5188de1",
+        "filename": "arch/x86/crypto/blake2b-avx2.S",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-02-08T00:48:11Z",
+      "side": 1,
+      "message": "Doesn\u0027t there need to be some kind of FPU state save/restore somewhere before writing to these registers, maybe by calling kernel_fpu_begin/end?",
+      "revId": "03f33c2838cc7b67eb59e82a3c9b169367e34bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
