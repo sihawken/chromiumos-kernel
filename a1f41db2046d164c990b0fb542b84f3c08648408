@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ff0c700_01a0dac8",
+        "filename": "include/media/v4l2-subdev.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2024-02-08T13:14:07Z",
+      "side": 1,
+      "message": "discussion: Add a proxy function to check \u0027pad\u0027 argument.",
+      "revId": "a1f41db2046d164c990b0fb542b84f3c08648408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
