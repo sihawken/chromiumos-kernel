@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "425d6ac8_1eb637f2",
+        "filename": "kernel/sched/fair_eevdf.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-02-08T17:35:35Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the above be done in a separate commit as it has nothing to do with the enforced eligibility?",
+      "revId": "9cf31747c0586105ec904c620c38f6ceed97aefb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "036ab0ee_bc1112af",
+        "filename": "kernel/sched/features.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-02-08T17:35:35Z",
+      "side": 1,
+      "message": "Why is all the above changed to set to false?",
+      "revId": "9cf31747c0586105ec904c620c38f6ceed97aefb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
