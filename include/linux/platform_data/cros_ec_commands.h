@@ -6385,6 +6385,24 @@ struct ec_response_battery_dynamic_info {
 } __ec_align2;
 
 /*
+ * Pretty generic memmap read/write interface.
+ */
+#define EC_CMD_UCSI_PPM_SET 0x0140
+
+/* The data size is stored in the host command protocol header. */
+struct ec_params_ucsi_ppm_set {
+	uint16_t offset;
+	uint8_t data[];
+} __ec_align2;
+
+#define EC_CMD_UCSI_PPM_GET 0x0141
+
+struct ec_params_ucsi_ppm_get {
+	uint16_t offset;
+	uint8_t size;
+} __ec_align2;
+
+/*
  * Control charger chip. Used to control charger chip on the slave.
  */
 #define EC_CMD_CHARGER_CONTROL 0x0602
