@@ -1008,6 +1008,27 @@ void intel_gt_info_print(const struct intel_gt_info *info,
 	intel_sseu_dump(&info->sseu, p);
 }
 
+enum i915_map_type intel_gt_coherent_map_type(struct intel_gt *gt,
+					      struct drm_i915_gem_object *obj,
+					      bool always_coherent)
+{
+	/*
+	 * Wa_22016122933: always return I915_MAP_WC for Media
+	 * version 13.0 when the object is on the Media GT
+	 */
+	if (i915_gem_object_is_lmem(obj) || intel_gt_needs_wa_22016122933(gt))
+		return I915_MAP_WC;
+	if (HAS_LLC(gt->i915) || always_coherent)
+		return I915_MAP_WB;
+	else
+		return I915_MAP_WC;
+}
+
+bool intel_gt_needs_wa_22016122933(struct intel_gt *gt)
+{
+	return MEDIA_VER_FULL(gt->i915) == IP_VER(13, 0) && gt->type == GT_MEDIA;
+}
+
 static void __intel_gt_bind_context_set_ready(struct intel_gt *gt, bool ready)
 {
 	struct intel_engine_cs *engine = gt->engine[BCS0];
@@ -1055,25 +1076,4 @@ bool intel_gt_is_bind_context_ready(struct intel_gt *gt)
 		return engine->bind_context_ready;
 
 	return false;
-}
-
-enum i915_map_type intel_gt_coherent_map_type(struct intel_gt *gt,
-					      struct drm_i915_gem_object *obj,
-					      bool always_coherent)
-{
-	/*
-	 * Wa_22016122933: always return I915_MAP_WC for Media
-	 * version 13.0 when the object is on the Media GT
-	 */
-	if (i915_gem_object_is_lmem(obj) || intel_gt_needs_wa_22016122933(gt))
-		return I915_MAP_WC;
-	if (HAS_LLC(gt->i915) || always_coherent)
-		return I915_MAP_WB;
-	else
-		return I915_MAP_WC;
-}
-
-bool intel_gt_needs_wa_22016122933(struct intel_gt *gt)
-{
-	return MEDIA_VER_FULL(gt->i915) == IP_VER(13, 0) && gt->type == GT_MEDIA;
 }

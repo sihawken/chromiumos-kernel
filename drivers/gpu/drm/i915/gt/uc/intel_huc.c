@@ -194,7 +194,7 @@ static int gsc_notifier(struct notifier_block *nb, unsigned long action, void *d
 	return 0;
 }
 
-void intel_huc_register_gsc_notifier(struct intel_huc *huc, struct bus_type *bus)
+void intel_huc_register_gsc_notifier(struct intel_huc *huc, const struct bus_type *bus)
 {
 	int ret;
 
@@ -202,7 +202,7 @@ void intel_huc_register_gsc_notifier(struct intel_huc *huc, struct bus_type *bus
 		return;
 
 	huc->delayed_load.nb.notifier_call = gsc_notifier;
-	ret = bus_register_notifier(bus, &huc->delayed_load.nb);
+	ret = bus_register_notifier((struct bus_type *)bus, &huc->delayed_load.nb);
 	if (ret) {
 		huc_err(huc, "failed to register GSC notifier %pe\n", ERR_PTR(ret));
 		huc->delayed_load.nb.notifier_call = NULL;
@@ -210,14 +210,14 @@ void intel_huc_register_gsc_notifier(struct intel_huc *huc, struct bus_type *bus
 	}
 }
 
-void intel_huc_unregister_gsc_notifier(struct intel_huc *huc, struct bus_type *bus)
+void intel_huc_unregister_gsc_notifier(struct intel_huc *huc, const struct bus_type *bus)
 {
 	if (!huc->delayed_load.nb.notifier_call)
 		return;
 
 	delayed_huc_load_complete(huc);
 
-	bus_unregister_notifier(bus, &huc->delayed_load.nb);
+	bus_unregister_notifier((struct bus_type *)bus, &huc->delayed_load.nb);
 	huc->delayed_load.nb.notifier_call = NULL;
 }
 

@@ -86,6 +86,11 @@ struct folio_batch {
 	struct folio *folios[PAGEVEC_SIZE];
 };
 
+static inline unsigned int folio_batch_space(struct folio_batch *fbatch)
+{
+	return PAGEVEC_SIZE - fbatch->nr;
+}
+
 /* Layout must match pagevec */
 static_assert(sizeof(struct pagevec) == sizeof(struct folio_batch));
 static_assert(offsetof(struct pagevec, pages) ==

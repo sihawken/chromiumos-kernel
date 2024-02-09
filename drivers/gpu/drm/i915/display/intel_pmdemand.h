@@ -6,8 +6,8 @@
 #ifndef __INTEL_PMDEMAND_H__
 #define __INTEL_PMDEMAND_H__
 
+#include "intel_display_limits.h"
 #include "intel_global_state.h"
-#include "intel_display.h"
 
 struct drm_i915_private;
 struct intel_atomic_state;

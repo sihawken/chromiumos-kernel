@@ -123,7 +123,7 @@ static void gen11_rc6_enable(struct intel_rc6 *rc6)
 	 * temporary wa and should be removed after fixing real cause
 	 * of forcewake timeouts.
 	 */
-	if (IS_GFX_GT_IP_RANGE(gt, IP_VER(12, 70), IP_VER(12, 71)))
+	if (IS_GFX_GT_IP_RANGE(gt, IP_VER(12, 70), IP_VER(12, 74)))
 		pg_enable =
 			GEN9_MEDIA_PG_ENABLE |
 			GEN11_MEDIA_SAMPLER_PG_ENABLE;
@@ -528,22 +528,6 @@ static bool rc6_supported(struct intel_rc6 *rc6)
 		drm_notice(&i915->drm,
 			   "Media RC6 disabled on A step\n");
 		return false;
-	}
-
-	/*
-	 * The temporary WA to prevent system hang is to stop doing
-	 * software RC6 control, which manually force GT entering
-	 * and exiting from RC6. Noted that HW RC6 is still enabled
-	 * by default.
-	 *
-	 * TODO: enable software RC6 contorl after a fix is found.
-	 */
-	if (DISPLAY_VER(i915) == 11) {
-		if (IS_JASPERLAKE(i915) || IS_ELKHARTLAKE(i915)) {
-			drm_notice(&i915->drm,
-			   "WA: Software RC6 disabled for Jasperlake/Elkhartlake platforms\n");
-			return false;
-		}
 	}
 
 	return true;

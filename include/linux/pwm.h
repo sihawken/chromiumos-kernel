@@ -338,6 +338,7 @@ struct pwm_device *pwm_request(int pwm_id, const char *label);
 void pwm_free(struct pwm_device *pwm);
 int pwm_apply_state(struct pwm_device *pwm, const struct pwm_state *state);
 int pwm_adjust_config(struct pwm_device *pwm);
+int pwm_apply_might_sleep(struct pwm_device *pwm, const struct pwm_state *state);
 
 /**
  * pwm_get_output_type_supported() - obtain output type of a PWM device.
@@ -453,6 +454,18 @@ struct pwm_device *devm_fwnode_pwm_get(struct device *dev,
 				       struct fwnode_handle *fwnode,
 				       const char *con_id);
 #else
+static inline bool pwm_might_sleep(struct pwm_device *pwm)
+{
+	return true;
+}
+
+static inline int pwm_apply_might_sleep(struct pwm_device *pwm,
+					const struct pwm_state *state)
+{
+	might_sleep();
+	return -EOPNOTSUPP;
+}
+
 static inline struct pwm_device *pwm_request(int pwm_id, const char *label)
 {
 	might_sleep();
