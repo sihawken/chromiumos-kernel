@@ -201,7 +201,10 @@ static inline struct vmw_bo *vmw_user_bo_ref(struct vmw_bo *vbo)
 	return vbo;
 }
 
+<<<<<<< HEAD   (c9baf2 CHROMIUM: arm64: dts: mediatek: mt8188: Change name of displ)
 
+=======
+>>>>>>> BRANCH (95cc8e UPSTREAM: fbdev/acornfb: Fix name of fb_ops initializer macr)
 static inline void vmw_user_bo_unref(struct vmw_bo **buf)
 {
 	struct vmw_bo *tmp_buf = *buf;
