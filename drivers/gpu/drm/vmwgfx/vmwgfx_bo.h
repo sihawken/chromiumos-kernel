@@ -201,7 +201,10 @@ static inline struct vmw_bo *vmw_user_bo_ref(struct vmw_bo *vbo)
 	return vbo;
 }
 
+<<<<<<< HEAD   (db8862 UPSTREAM: Bluetooth: btintel: Send new command for PPAG)
 
+=======
+>>>>>>> BRANCH (95cc8e UPSTREAM: fbdev/acornfb: Fix name of fb_ops initializer macr)
 static inline void vmw_user_bo_unref(struct vmw_bo **buf)
 {
 	struct vmw_bo *tmp_buf = *buf;
