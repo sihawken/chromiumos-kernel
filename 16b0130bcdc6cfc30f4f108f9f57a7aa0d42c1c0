@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b92a2cd3_ed1ef1f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-02-12T23:13:32Z",
+      "side": 1,
+      "message": "I still think this should be a separate patch. At least it will need to be if we push it upstream. And the wording should probably be changed to:\n\n\u003e  The default base slice of 0.75 msec is causing excessive context switches. Raise it to 3 msecs, which lowers the amount of context  switches and the added overhead of the scheduler.",
+      "revId": "16b0130bcdc6cfc30f4f108f9f57a7aa0d42c1c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe64f9ef_6d6e8fd9",
+        "filename": "kernel/sched/fair_eevdf.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-02-12T23:13:32Z",
+      "side": 1,
+      "message": "Should the comment be updated too?",
+      "revId": "16b0130bcdc6cfc30f4f108f9f57a7aa0d42c1c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
