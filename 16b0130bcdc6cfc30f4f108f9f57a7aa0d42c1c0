@@ -33,6 +33,23 @@
       "message": "Should the comment be updated too?",
       "revId": "16b0130bcdc6cfc30f4f108f9f57a7aa0d42c1c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "954f6a08_4c7f63fe",
+        "filename": "kernel/sched/features.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-02-12T23:17:37Z",
+      "side": 1,
+      "message": "You said we don\u0027t need these if we eliminate eligibility, but if the user wants it back, doesn\u0027t this affect the way the system behaves with eligibility?",
+      "revId": "16b0130bcdc6cfc30f4f108f9f57a7aa0d42c1c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
