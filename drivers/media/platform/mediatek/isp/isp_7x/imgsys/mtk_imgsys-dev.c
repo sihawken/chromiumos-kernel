@@ -19,11 +19,6 @@
 #include "mtk-img-ipi.h"
 #include "mtk_header_desc.h"
 
-struct fd_kva_list_t fd_kva_info_list = {
-	.mymutex = __MUTEX_INITIALIZER(fd_kva_info_list.mymutex),
-	.mylist = LIST_HEAD_INIT(fd_kva_info_list.mylist)
-};
-
 unsigned int nodes_num;
 
 int mtk_imgsys_pipe_init(struct mtk_imgsys_dev *imgsys_dev,
@@ -188,7 +183,7 @@ void mtk_imgsys_pipe_job_finish(struct mtk_imgsys_request *req,
 			     enum vb2_buffer_state vbf_state)
 {
 	struct mtk_imgsys_pipe *pipe = req->imgsys_pipe;
-	struct mtk_imgsys_dev_buffer *in_buf;
+	struct mtk_imgsys_dev_buffer *ctrl_meta_buf;
 	int req_id = req->id;
 	unsigned int vb2_buffer_index;
 	int i;
@@ -199,7 +194,9 @@ void mtk_imgsys_pipe_job_finish(struct mtk_imgsys_request *req,
 		goto done;
 	}
 
-	in_buf = req->buf_map[MTK_IMGSYS_VIDEO_NODE_ID_SIGDEV_NORM_OUT];
+	ctrl_meta_buf = req->buf_map[MTK_IMGSYS_VIDEO_NODE_ID_CTRLMETA_OUT];
+	if (!ctrl_meta_buf)
+		return;
 
 	for (i = 0; i < pipe->desc->total_queues; i++) {
 		struct mtk_imgsys_dev_buffer *dev_buf = req->buf_map[i];
@@ -208,9 +205,9 @@ void mtk_imgsys_pipe_job_finish(struct mtk_imgsys_request *req,
 		if (!dev_buf)
 			continue;
 
-		if (dev_buf != in_buf)
+		if (dev_buf != ctrl_meta_buf)
 			dev_buf->vbb.vb2_buf.timestamp =
-				in_buf->vbb.vb2_buf.timestamp;
+				ctrl_meta_buf->vbb.vb2_buf.timestamp;
 
 		vb2_buffer_index = dev_buf->vbb.vb2_buf.index;
 		node = mtk_imgsys_vbq_to_node(dev_buf->vbb.vb2_buf.vb2_queue);
@@ -359,103 +356,6 @@ mtk_imgsys_pipe_find_fmt(struct mtk_imgsys_pipe *pipe,
 	}
 
 	return NULL;
-}
-
-static void put_kva(struct buf_va_info_t *buf_va_info)
-{
-	struct dma_buf *dmabuf;
-	struct iosys_map map = IOSYS_MAP_INIT_VADDR((void *)buf_va_info->kva);
-
-	dmabuf = buf_va_info->dma_buf_putkva;
-	if (!IS_ERR(dmabuf)) {
-		dma_buf_vunmap(dmabuf, &map);
-		dma_buf_unmap_attachment(buf_va_info->attach, buf_va_info->sgt,
-			DMA_BIDIRECTIONAL);
-		dma_buf_detach(dmabuf, buf_va_info->attach);
-		dma_buf_put(dmabuf);
-	}
-}
-
-void flush_fd_kva_list(struct mtk_imgsys_dev *imgsys_dev)
-{
-	struct buf_va_info_t *buf_va_info = NULL;
-
-	dev_dbg(imgsys_dev->dev, "%s+\n", __func__);
-	mutex_lock(&(fd_kva_info_list.mymutex));
-	while (!list_empty(&fd_kva_info_list.mylist)) {
-		buf_va_info = vlist_node_of(fd_kva_info_list.mylist.next,
-			struct buf_va_info_t);
-		list_del_init(vlist_link(buf_va_info, struct buf_va_info_t));
-		dev_info(imgsys_dev->dev, "%s delete fd(%d) kva(0x%lx), dma_buf_putkva(%p)\n",
-				__func__, buf_va_info->buf_fd, buf_va_info->kva,
-				buf_va_info->dma_buf_putkva);
-		put_kva(buf_va_info);
-		vfree(buf_va_info);
-		buf_va_info = NULL;
-	}
-	mutex_unlock(&(fd_kva_info_list.mymutex));
-
-	dev_dbg(imgsys_dev->dev, "%s -\n", __func__);
-}
-
-struct fd_kva_list_t *get_fd_kva_list(void)
-{
-	return &fd_kva_info_list;
-}
-
-struct buf_va_info_t *get_first_sd_buf(void)
-{
-	struct buf_va_info_t_list *buf_entry;
-
-	if (list_empty(&fd_kva_info_list.mylist)) {
-		pr_info("%s no buffer found\n", __func__);
-
-		return NULL;
-	}
-
-	buf_entry = list_first_entry(&fd_kva_info_list.mylist,
-				struct buf_va_info_t_list, link);
-
-	return &buf_entry->node;
-}
-
-void mtk_imgsys_kva_cache(struct mtk_imgsys_dev_buffer *dev_buf, struct device *dev)
-{
-	struct list_head *ptr = NULL;
-	bool find = false;
-	struct buf_va_info_t *buf_va_info;
-	struct dma_buf *dbuf;
-
-	mutex_lock(&(fd_kva_info_list.mymutex));
-	list_for_each(ptr, &(fd_kva_info_list.mylist)) {
-		buf_va_info = vlist_node_of(ptr, struct buf_va_info_t);
-		if (buf_va_info->buf_fd == dev_buf->vbb.vb2_buf.planes[0].m.fd) {
-			find = true;
-			break;
-		}
-	}
-	if (find) {
-		dbuf = (struct dma_buf *)buf_va_info->dma_buf_putkva;
-		dev_buf->dma_buf_putkva = dbuf;
-		if (dbuf->size <= dev_buf->dataofst) {
-			mutex_unlock(&(fd_kva_info_list.mymutex));
-			pr_info("%s : dmabuf size (0x%zx) < offset(0x%x)\n",
-				__func__, dbuf->size, dev_buf->dataofst);
-			return;
-		}
-
-		dev_buf->va_daddr[0] = buf_va_info->kva + dev_buf->dataofst;
-		dev_buf->scp_daddr[0] = iommu_iova_to_phys(iommu_get_domain_for_dev(dev), buf_va_info->dma_addr);
-		mutex_unlock(&(fd_kva_info_list.mymutex));
-		pr_debug(
-			"%s : fd(%d), find kva(0x%lx), offset(0x%x) -> (0x%llx)\n",
-				__func__, dev_buf->vbb.vb2_buf.planes[0].m.fd,
-				buf_va_info->kva, dev_buf->dataofst,
-				dev_buf->va_daddr[0]);
-	} else {
-		pr_err("%s : couldn't find KVA for fd(%d)\n",
-			 __func__, dev_buf->vbb.vb2_buf.planes[0].m.fd);
-	}
 }
 
 void mtk_imgsys_pipe_try_enqueue(struct mtk_imgsys_pipe *pipe)

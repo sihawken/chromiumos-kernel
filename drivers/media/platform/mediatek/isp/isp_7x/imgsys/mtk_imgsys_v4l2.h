@@ -21,10 +21,6 @@
 #include <media/v4l2-ioctl.h>
 #include <media/v4l2-subdev.h>
 #include <media/v4l2-event.h>
-#include "mtk_imgsys-dev.h"
-#include "mtk_imgsys-hw.h"
-#include "mtk-hcp.h"
-#include "mtkdip.h"
 
 static int mtk_imgsys_sd_subscribe_event(struct v4l2_subdev *subdev,
 				      struct v4l2_fh *fh,
@@ -123,21 +119,10 @@ static int mtk_imgsys_g_selection(struct file *file, void *priv,
 static int mtk_imgsys_s_selection(struct file *file, void *priv,
 				  struct v4l2_selection *s);
 
-long mtk_imgsys_subdev_ioctl(struct v4l2_subdev *subdev, unsigned int cmd,
-								void *arg);
-#ifdef CONFIG_COMPAT
-long mtk_imgsys_subdev_compat_ioctl(struct v4l2_subdev *subdev, unsigned int cmd,
-								unsigned long arg);
-#endif
-
 /******************** function pointers ********************/
 static const struct v4l2_subdev_core_ops mtk_imgsys_subdev_core_ops = {
 	.subscribe_event = mtk_imgsys_sd_subscribe_event,
-	.ioctl = mtk_imgsys_subdev_ioctl,
 	.unsubscribe_event = v4l2_event_subdev_unsubscribe,
-#ifdef CONFIG_COMPAT
-	.compat_ioctl32 = mtk_imgsys_subdev_compat_ioctl,
-#endif
 };
 
 static const struct v4l2_subdev_video_ops mtk_imgsys_subdev_video_ops = {

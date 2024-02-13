@@ -26,7 +26,6 @@
 #include "mtk_imgsys-dev.h"
 #include "mtk_imgsys-hw.h"
 #include "mtk-hcp.h"
-#include "mtkdip.h"
 #include "mtk_imgsys-cmdq.h"
 
 #include "mtk_imgsys-data.h"
@@ -973,196 +972,6 @@ static int mtk_imgsys_s_selection(struct file *file, void *priv,
 	return 0;
 }
 
-static int mtkdip_ioc_add_kva(struct v4l2_subdev *subdev, void *arg)
-{
-	struct mtk_imgsys_pipe *imgsys_pipe = mtk_imgsys_subdev_to_pipe(subdev);
-	struct fd_info *fd_info = (struct fd_info *)arg;
-	struct fd_kva_list_t *kva_list;
-	struct buf_va_info_t *buf_va_info;
-	struct dma_buf *dmabuf;
-	struct dma_buf_attachment *attach;
-	struct sg_table *sgt;
-	dma_addr_t dma_addr;
-	struct iosys_map map = {0};
-	int i;
-
-	if (fd_info->fd_num > FD_MAX)
-		return -EINVAL;
-
-	kva_list = get_fd_kva_list();
-	for (i = 0; i < fd_info->fd_num; i++) {
-		buf_va_info = (struct buf_va_info_t *)
-			vzalloc(sizeof(vlist_type(struct buf_va_info_t)));
-		INIT_LIST_HEAD(vlist_link(buf_va_info, struct buf_va_info_t));
-		if (buf_va_info == NULL) {
-			dev_info(imgsys_pipe->imgsys_dev->dev, "%s: null buf_va_info\n",
-								__func__);
-			return -EINVAL;
-		}
-
-		if (!fd_info->fds[i]) {
-			dev_info(imgsys_pipe->imgsys_dev->dev, "%s: zero fd bypassed\n",
-								__func__);
-			continue;
-		}
-
-		buf_va_info->buf_fd = fd_info->fds[i];
-		dmabuf = dma_buf_get(fd_info->fds[i]);
-
-		if (IS_ERR(dmabuf)) {
-			dev_info(imgsys_pipe->imgsys_dev->dev, "%s:err fd %d",
-						__func__, fd_info->fds[i]);
-			vfree(buf_va_info);
-			continue;
-		}
-
-		fd_info->fds_size[i] = dmabuf->size;
-
-		dma_buf_vmap(dmabuf, &map);
-		buf_va_info->kva = (u64)(map.vaddr);
-		buf_va_info->dma_buf_putkva = dmabuf;
-
-		attach = dma_buf_attach(dmabuf, imgsys_pipe->imgsys_dev->dev);
-		if (IS_ERR(attach)) {
-			dma_buf_vunmap(dmabuf, &map);
-			dma_buf_put(dmabuf);
-			vfree(buf_va_info);
-			pr_info("dma_buf_attach fail fd:%d\n", fd_info->fds[i]);
-			continue;
-		}
-
-		sgt = dma_buf_map_attachment(attach, DMA_BIDIRECTIONAL);
-		if (IS_ERR(sgt)) {
-			dma_buf_vunmap(dmabuf, &map);
-			vfree(buf_va_info);
-
-			continue;
-		}
-		dma_addr = sg_dma_address(sgt->sgl);
-		fd_info->fds_phys_addr[i] =
-			iommu_iova_to_phys(iommu_get_domain_for_dev(imgsys_pipe->imgsys_dev->dev), dma_addr);
-		buf_va_info->attach = attach;
-		buf_va_info->sgt = sgt;
-		buf_va_info->dma_addr = dma_addr;
-
-		mutex_lock(&(kva_list->mymutex));
-		list_add_tail(vlist_link(buf_va_info, struct buf_va_info_t),
-		   &kva_list->mylist);
-		mutex_unlock(&(kva_list->mymutex));
-		pr_debug("%s: fd(%d) size(0x%x) cached\n", __func__,
-					fd_info->fds[i], fd_info->fds_size[i]);
-	}
-
-	mtk_hcp_send(imgsys_pipe->imgsys_dev->scp_pdev,
-		     HCP_IMGSYS_UVA_FDS_ADD_ID, fd_info,
-		     sizeof(struct fd_info), 0);
-
-	return 0;
-}
-
-static int mtkdip_ioc_del_kva(struct v4l2_subdev *subdev, void *arg)
-{
-	struct mtk_imgsys_pipe *imgsys_pipe = mtk_imgsys_subdev_to_pipe(subdev);
-	struct fd_info *fd_info = (struct fd_info *)arg;
-	struct fd_kva_list_t *kva_list;
-	struct buf_va_info_t *buf_va_info;
-	struct dma_buf *dmabuf;
-	bool find = false;
-	struct list_head *ptr = NULL;
-	int i;
-	struct iosys_map map = {0};
-
-	if (fd_info->fd_num > FD_MAX)
-		return -EINVAL;
-
-	kva_list = get_fd_kva_list();
-	for (i = 0; i < fd_info->fd_num; i++) {
-		find = false;
-		mutex_lock(&(kva_list->mymutex));
-		list_for_each(ptr, &(kva_list->mylist)) {
-			buf_va_info = vlist_node_of(ptr, struct buf_va_info_t);
-			if (buf_va_info->buf_fd == fd_info->fds[i]) {
-				find = true;
-				break;
-			}
-		}
-
-		if (!find) {
-			mutex_unlock(&(kva_list->mymutex));
-			dev_info(imgsys_pipe->imgsys_dev->dev, "%s: fd(%d) not found\n",
-						__func__, fd_info->fds[i]);
-			continue;
-		}
-		list_del_init(vlist_link(buf_va_info, struct buf_va_info_t));
-		mutex_unlock(&(kva_list->mymutex));
-
-		dmabuf = buf_va_info->dma_buf_putkva;
-		map.vaddr = ((void *)buf_va_info->kva);
-		map.is_iomem = false;
-		dma_buf_vunmap(dmabuf, &map);
-
-		dma_buf_unmap_attachment(buf_va_info->attach, buf_va_info->sgt,
-			DMA_BIDIRECTIONAL);
-		dma_buf_detach(dmabuf, buf_va_info->attach);
-		fd_info->fds_size[i] = dmabuf->size;
-		fd_info->fds_phys_addr[i] = 0;
-		dma_buf_put(dmabuf);
-		vfree(buf_va_info);
-		buf_va_info = NULL;
-		pr_debug("%s: fd(%d) size (0x%x) cache invalidated\n", __func__,
-					fd_info->fds[i], fd_info->fds_size[i]);
-	}
-
-	mtk_hcp_send(imgsys_pipe->imgsys_dev->scp_pdev,
-		     HCP_IMGSYS_UVA_FDS_DEL_ID, fd_info,
-		     sizeof(struct fd_info), 0);
-
-	return 0;
-}
-
-long mtk_imgsys_subdev_ioctl(struct v4l2_subdev *subdev, unsigned int cmd,
-								void *arg)
-{
-
-	pr_debug("%s cmd: %d\n", __func__, cmd);
-
-	switch (cmd) {
-	case MTKDIP_IOC_ADD_KVA:
-		return mtkdip_ioc_add_kva(subdev, arg);
-	case MTKDIP_IOC_DEL_KVA:
-		return mtkdip_ioc_del_kva(subdev, arg);
-	default:
-		pr_info("%s: non-supported cmd(%x)\n", __func__, cmd);
-		return -ENOTTY;
-	}
-
-	return 0;
-}
-
-#ifdef CONFIG_COMPAT
-long mtk_imgsys_subdev_compat_ioctl(struct v4l2_subdev *subdev, unsigned int cmd,
-								unsigned long arg)
-{
-	struct fd_info fd_data32;
-
-	pr_debug("%s campat cmd: %d\n", __func__, cmd);
-	switch (cmd) {
-	case MTKDIP_IOC_ADD_KVA:
-	case MTKDIP_IOC_DEL_KVA:
-		if (copy_from_user(&fd_data32, (void __user *)arg, sizeof(fd_data32))) {
-			pr_info("Failed to copy from user_ptr=%pK size=%zu\n",
-				(void __user *)arg, sizeof(fd_data32));
-			return -EFAULT;
-		}
-		return subdev->ops->core->ioctl(subdev, cmd, &fd_data32);
-	default:
-		pr_info("%s: non-supported cmd(%x)\n", __func__, cmd);
-		return -ENOTTY;
-	}
-
-}
-#endif
-
 static struct media_request *mtk_imgsys_request_alloc(struct media_device *mdev)
 {
 	struct mtk_imgsys_request *imgsys_req = NULL;
@@ -1774,7 +1583,7 @@ static int __maybe_unused mtk_imgsys_pm_suspend(struct device *dev)
 	ret = wait_event_timeout
 		(imgsys_dev->flushing_waitq,
 		 !(num = atomic_read(&imgsys_dev->num_composing)),
-		 msecs_to_jiffies(1000 / 30 * DIP_COMPOSING_MAX_NUM * 3));
+		 msecs_to_jiffies(1000 / 30 * IMGSYS_WORKING_BUF_NUM * 3));
 	if (!ret && num) {
 		dev_info(dev, "%s: flushing SCP job timeout, num(%d)\n",
 			__func__, num);

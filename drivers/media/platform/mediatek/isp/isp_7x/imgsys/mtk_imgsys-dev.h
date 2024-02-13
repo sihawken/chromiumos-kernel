@@ -85,11 +85,6 @@ struct mtk_imgsys_dev_buffer {
 	__u32 resize_ratio;
 	__u32 dataofst;
 	struct list_head list;
-
-// desc added {
-//Keep dmabuf used in latter for put kva
-	struct dma_buf *dma_buf_putkva;
-// } desc added
 };
 
 struct mtk_imgsys_pipe_desc {
@@ -225,13 +220,8 @@ struct mtk_imgsys_dev {
 	/* for SCP driver  */
 	struct platform_device *scp_pdev;
 	struct rproc *rproc_handle;
-	struct mtk_imgsys_hw_working_buf_list imgsys_freebufferlist;
-	struct mtk_imgsys_hw_working_buf_list imgsys_usedbufferlist;
-	dma_addr_t working_buf_mem_scp_daddr;
-	void *working_buf_mem_vaddr;
-	dma_addr_t working_buf_mem_isp_daddr;
-	int working_buf_mem_size;
-	struct mtk_imgsys_hw_subframe working_buf[DIP_SUB_FRM_DATA_NUM];
+	struct mtk_imgsys_hw_working_buf *working_bufs;
+	struct mtk_imgsys_hw_working_buf_list free_working_bufs;
 	/* increase after enqueue */
 	atomic_t imgsys_enqueue_cnt;
 	/* increase after stream on, decrease when stream off */
@@ -294,7 +284,7 @@ struct mtk_imgsys_request {
 	struct req_frame img_fparam;
 	struct work_struct composer_work;
 	struct work_struct runner_work;
-	struct mtk_imgsys_hw_subframe *working_buf;
+	struct mtk_imgsys_hw_working_buf *working_buf;
 	struct swfrm_info_t * swfrm_info;
 	atomic_t buf_count;
 	int request_fd;
@@ -324,9 +314,6 @@ mtk_imgsys_pipe_get_running_job(struct mtk_imgsys_pipe *pipe,
 void mtk_imgsys_pipe_remove_job(struct mtk_imgsys_request *req);
 
 int mtk_imgsys_pipe_next_job_id(struct mtk_imgsys_pipe *pipe);
-
-struct fd_kva_list_t *get_fd_kva_list(void);
-struct buf_va_info_t *get_first_sd_buf(void);
 
 void mtk_imgsys_pipe_debug_job(struct mtk_imgsys_pipe *pipe,
 			    struct mtk_imgsys_request *req);
@@ -431,25 +418,13 @@ static inline int mtk_imgsys_pipe_get_pipe_from_job_id(int id)
 {
 	return (id >> 16) & 0x0000FFFF;
 }
-
-static inline void
-mtk_imgsys_wbuf_to_ipi_img_sw_addr(struct img_sw_addr *ipi_addr,
-				struct mtk_imgsys_hw_working_buf *wbuf)
-{
-	ipi_addr->va = (u64)wbuf->vaddr;
-	ipi_addr->pa = (u32)wbuf->scp_daddr;
-}
-
 int mtk_imgsys_hw_working_buf_pool_init(struct mtk_imgsys_dev *imgsys_dev);
 void mtk_imgsys_hw_working_buf_pool_release(struct mtk_imgsys_dev *imgsys_dev);
 
 void mtk_imgsys_mod_get(struct mtk_imgsys_dev *imgsys_dev);
 void mtk_imgsys_mod_put(struct mtk_imgsys_dev *imgsys_dev);
 
-void mtk_imgsys_kva_cache(struct mtk_imgsys_dev_buffer *dev_buf, struct device *dev);
-
 /***************************************************************************/
-void flush_fd_kva_list(struct mtk_imgsys_dev *imgsys_dev);
 /*
  * macro define for list usage
  */
@@ -547,9 +522,4 @@ struct buf_va_info_t {
 	dma_addr_t dma_addr;
 };
 
-struct fd_kva_list_t {
-	struct mutex mymutex;
-	struct list_head mylist;
-};
-DECLARE_VLIST(buf_va_info_t);
 #endif /* _MTK_DIP_DEV_H_ */

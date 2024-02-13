@@ -10,29 +10,15 @@
 #ifndef _MTK_DIP_HW_H_
 #define _MTK_DIP_HW_H_
 
+#include "linux/dma-buf.h"
+#include "linux/scatterlist.h"
+#include "mtk_header_desc.h"
 #include <linux/clk.h>
 
 #define MTK_MDP_SUPPORT			(1)
 
 #define DIP_COMPOSING_MAX_NUM		30
-
-
-#define DIP_SUB_FRM_SZ		0 //(68*1024) /*  tdri:64k + tpipe_cfg:4k  */
-/*  isp register:48k + cq_descriptor:4k  */
-#define DIP_TUNING_SZ		0 //(52*1024)
-#define DIP_COMP_SZ		0 //((sizeof(struct img_config) + 1024) & ~1024)
-#define DIP_FRAMEPARAM_SZ \
-			((sizeof(struct img_ipi_frameparam) + 1024) & ~1024)
-#define DIP_FRM_SZ (DIP_SUB_FRM_SZ+DIP_TUNING_SZ+DIP_COMP_SZ+DIP_FRAMEPARAM_SZ)
-
-
-#define DIP_TUNING_OFFSET		DIP_SUB_FRM_SZ
-#define DIP_COMP_OFFSET			(DIP_TUNING_OFFSET + DIP_TUNING_SZ)
-#define DIP_FRAMEPARAM_OFFSET		(DIP_COMP_OFFSET + DIP_COMP_SZ)
-#define DIP_SUB_FRM_DATA_NUM		32
-#define DIP_SCP_WORKINGBUF_OFFSET	(5 * 1024 * 1024)
-#define DIP_V4l2_META_BUF_OFFSET	(DIP_SCP_WORKINGBUF_OFFSET + \
-					 DIP_SUB_FRM_DATA_NUM * DIP_FRM_SZ)
+#define IMGSYS_WORKING_BUF_NUM		32
 
 #ifdef MDP_COLOR
 /*
@@ -127,23 +113,17 @@ enum DIP_MDP_COLOR {
 #define FRAME_STATE_HW_TIMEOUT		1
 
 struct mtk_imgsys_hw_working_buf {
+	struct singlenode_desc_norm *sd_norm;
+	struct dma_buf *dbuf;
+	struct dma_buf_attachment *attach;
+	struct sg_table *sgt;
 	dma_addr_t scp_daddr;
-	void *vaddr;
 	dma_addr_t isp_daddr;
-};
-
-struct mtk_imgsys_hw_subframe {
-	struct mtk_imgsys_hw_working_buf buffer;
-	int size;
-	struct mtk_imgsys_hw_working_buf config_data;
-	struct mtk_imgsys_hw_working_buf tuning_buf;
-	struct mtk_imgsys_hw_working_buf frameparam;
-	struct list_head list_entry;
+	struct list_head list;
 };
 
 struct mtk_imgsys_hw_working_buf_list {
 	struct list_head list;
-	u32 cnt;
 	spinlock_t lock; /* protect the list and cnt */
 };
 

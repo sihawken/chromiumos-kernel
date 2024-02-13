@@ -7,6 +7,8 @@
  *
  */
 
+#include "linux/dma-buf.h"
+#include "linux/iosys-map.h"
 #include "mtk_header_desc.h"
 #include "mtk_imgsys-vnode_id.h"
 #include <linux/device.h>
@@ -49,113 +51,54 @@ static int imgsys_send(struct platform_device *pdev, enum hcp_id id,
 	return ret;
 }
 
-static int mtk_imgsys_hw_working_buf_pool_reinit(struct mtk_imgsys_dev *imgsys_dev)
-{
-	int i;
-
-	spin_lock(&imgsys_dev->imgsys_usedbufferlist.lock);
-	INIT_LIST_HEAD(&imgsys_dev->imgsys_usedbufferlist.list);
-	imgsys_dev->imgsys_usedbufferlist.cnt = 0;
-	spin_unlock(&imgsys_dev->imgsys_usedbufferlist.lock);
-
-	spin_lock(&imgsys_dev->imgsys_freebufferlist.lock);
-	INIT_LIST_HEAD(&imgsys_dev->imgsys_freebufferlist.list);
-	imgsys_dev->imgsys_freebufferlist.cnt = 0;
-
-	for (i = 0; i < DIP_SUB_FRM_DATA_NUM; i++) {
-		struct mtk_imgsys_hw_subframe *buf =
-						&imgsys_dev->working_buf[i];
-
-		list_add_tail(&buf->list_entry,
-			      &imgsys_dev->imgsys_freebufferlist.list);
-		imgsys_dev->imgsys_freebufferlist.cnt++;
-	}
-	spin_unlock(&imgsys_dev->imgsys_freebufferlist.lock);
-
-
-	dev_dbg(imgsys_dev->dev, "%s", __func__);
-
-	return 0;
-}
-
+/*
+ * TODO(yunkec): switch to dma_alloc from SCP device after MTK changes the
+ * cma_heap implementation.
+ */
 int mtk_imgsys_hw_working_buf_pool_init(struct mtk_imgsys_dev *imgsys_dev)
 {
+	struct dma_heap *heap;
+	struct mtk_imgsys_hw_working_buf *buf;
+	struct iosys_map map;
 	int i;
-	const int working_buf_size = round_up(0, PAGE_SIZE);
-	const u32 scp_workingbuf_offset = 0;
 
-	INIT_LIST_HEAD(&imgsys_dev->imgsys_freebufferlist.list);
-	spin_lock_init(&imgsys_dev->imgsys_freebufferlist.lock);
-	imgsys_dev->imgsys_freebufferlist.cnt = 0;
+	if (imgsys_dev->working_bufs)
+		return 0;
 
-	INIT_LIST_HEAD(&imgsys_dev->imgsys_usedbufferlist.list);
-	spin_lock_init(&imgsys_dev->imgsys_usedbufferlist.lock);
-	imgsys_dev->imgsys_usedbufferlist.cnt = 0;
+	heap = dma_heap_find("cma@7A000000");
+	if (!heap)
+		return -EFAULT;
 
-	dev_dbg(imgsys_dev->dev,
-		"%s: working_buf_mem: vaddr(%p), scp_daddr(%p)\n",
-		__func__,
-		imgsys_dev->working_buf_mem_vaddr,
-		&imgsys_dev->working_buf_mem_scp_daddr);
+	INIT_LIST_HEAD(&imgsys_dev->free_working_bufs.list);
+	spin_lock_init(&imgsys_dev->free_working_bufs.lock);
 
-	for (i = 0; i < DIP_SUB_FRM_DATA_NUM; i++) {
-		struct mtk_imgsys_hw_subframe *buf =
-						&imgsys_dev->working_buf[i];
+	imgsys_dev->working_bufs = kmalloc_array(IMGSYS_WORKING_BUF_NUM, sizeof(*buf), GFP_KERNEL);
+	if (!imgsys_dev->working_bufs)
+		return -ENOMEM;
 
-		/*
-		 * Total: 0 ~ 72 KB
-		 * SubFrame: 0 ~ 16 KB
-		 */
-		buf->buffer.scp_daddr = imgsys_dev->working_buf_mem_scp_daddr +
-			scp_workingbuf_offset + i * working_buf_size;
-		buf->buffer.vaddr = imgsys_dev->working_buf_mem_vaddr +
-			scp_workingbuf_offset + i * working_buf_size;
-		buf->buffer.isp_daddr = imgsys_dev->working_buf_mem_isp_daddr +
-			scp_workingbuf_offset + i * working_buf_size;
-		buf->size = working_buf_size;
+	for (i = 0; i < IMGSYS_WORKING_BUF_NUM; i++) {
+		buf = &imgsys_dev->working_bufs[i];
 
-		dev_dbg(imgsys_dev->dev,
-			"%s: buf(%d), scp_daddr(%pad), isp_daddr(%pad)\n",
-			__func__, i, &buf->buffer.scp_daddr,
-			&buf->buffer.isp_daddr);
+		buf->dbuf = dma_heap_buffer_alloc(heap, sizeof(struct singlenode_desc_norm), O_RDWR | O_CLOEXEC, 0);
+		if (!buf->dbuf)
+			return -ENOMEM;
 
-		/* Tuning: 16 ~ 48 KB */
-		buf->tuning_buf.scp_daddr =
-			buf->buffer.scp_daddr + DIP_TUNING_OFFSET;
-		buf->tuning_buf.vaddr =
-			buf->buffer.vaddr + DIP_TUNING_OFFSET;
-		buf->tuning_buf.isp_daddr =
-			buf->buffer.isp_daddr + DIP_TUNING_OFFSET;
+		buf->attach = dma_buf_attach(buf->dbuf, imgsys_dev->dev);
+		if (!buf->attach)
+			return -EFAULT;
 
-		dev_dbg(imgsys_dev->dev,
-			"%s: tuning_buf(%d), scp_daddr(%pad), isp_daddr(%pad)\n",
-			__func__, i, &buf->tuning_buf.scp_daddr,
-			&buf->tuning_buf.isp_daddr);
+		buf->sgt = dma_buf_map_attachment(buf->attach, DMA_TO_DEVICE);
+		if (!buf->sgt)
+			return -EFAULT;
 
-		/* Config_data: 48 ~ 72 KB */
-		buf->config_data.scp_daddr =
-			buf->buffer.scp_daddr + DIP_COMP_OFFSET;
-		buf->config_data.vaddr = buf->buffer.vaddr + DIP_COMP_OFFSET;
+		buf->isp_daddr = sg_dma_address(buf->sgt->sgl);
+		buf->scp_daddr = iommu_iova_to_phys(iommu_get_domain_for_dev(imgsys_dev->dev), buf->isp_daddr);
 
-		dev_dbg(imgsys_dev->dev,
-			"%s: config_data(%d), scp_daddr(%pad), vaddr(%p)\n",
-			__func__, i, &buf->config_data.scp_daddr,
-			buf->config_data.vaddr);
+		dma_buf_vmap(buf->dbuf, &map);
+		buf->sd_norm = map.vaddr;
 
-		/* Frame parameters: 72 ~ 76 KB */
-		buf->frameparam.scp_daddr =
-			buf->buffer.scp_daddr + DIP_FRAMEPARAM_OFFSET;
-		buf->frameparam.vaddr =
-			buf->buffer.vaddr + DIP_FRAMEPARAM_OFFSET;
-
-		dev_dbg(imgsys_dev->dev,
-			"%s: frameparam(%d), scp_daddr(%p), vaddr(%p)\n",
-			__func__, i, &buf->frameparam.scp_daddr,
-			buf->frameparam.vaddr);
-
-		list_add_tail(&buf->list_entry,
-			      &imgsys_dev->imgsys_freebufferlist.list);
-		imgsys_dev->imgsys_freebufferlist.cnt++;
+		list_add_tail(&buf->list,
+			      &imgsys_dev->free_working_bufs.list);
 	}
 
 	return 0;
@@ -163,59 +106,50 @@ int mtk_imgsys_hw_working_buf_pool_init(struct mtk_imgsys_dev *imgsys_dev)
 
 void mtk_imgsys_hw_working_buf_pool_release(struct mtk_imgsys_dev *imgsys_dev)
 {
-	/* All the buffer should be in the freebufferlist when release */
-	if (imgsys_dev->imgsys_usedbufferlist.cnt)
-		dev_info(imgsys_dev->dev,
-			 "%s: imgsys_usedbufferlist is not empty (%d)\n",
-			__func__, imgsys_dev->imgsys_usedbufferlist.cnt);
+	struct mtk_imgsys_hw_working_buf *buf;
+	struct iosys_map map;
+	int i;
+
+	map.is_iomem = false;
+	for (i = 0; i < IMGSYS_WORKING_BUF_NUM; i++) {
+		buf = &imgsys_dev->working_bufs[i];
+		map.vaddr = buf->sd_norm;
+		dma_buf_vunmap(buf->dbuf, &map);
+		dma_buf_detach(buf->dbuf, buf->attach);
+		dma_buf_put(buf->dbuf);
+	}
+
+	kfree(imgsys_dev->working_bufs);
 }
 
 static void mtk_imgsys_hw_working_buf_free(struct mtk_imgsys_dev *imgsys_dev,
-				struct mtk_imgsys_hw_subframe *working_buf,
-					bool error_free)
+					   struct mtk_imgsys_hw_working_buf *working_buf)
 {
 	if (!working_buf)
 		return;
 
-	spin_lock(&imgsys_dev->imgsys_usedbufferlist.lock);
-	list_del(&working_buf->list_entry);
-			imgsys_dev->imgsys_usedbufferlist.cnt--;
-	dev_dbg(imgsys_dev->dev,
-		"%s: Free used buffer(%pad)\n",
-		__func__, &working_buf->buffer.scp_daddr);
-	spin_unlock(&imgsys_dev->imgsys_usedbufferlist.lock);
-
-	spin_lock(&imgsys_dev->imgsys_freebufferlist.lock);
-	list_add_tail(&working_buf->list_entry,
-		      &imgsys_dev->imgsys_freebufferlist.list);
-	imgsys_dev->imgsys_freebufferlist.cnt++;
-	spin_unlock(&imgsys_dev->imgsys_freebufferlist.lock);
-
+	spin_lock(&imgsys_dev->free_working_bufs.lock);
+	list_add_tail(&working_buf->list,
+		      &imgsys_dev->free_working_bufs.list);
+	spin_unlock(&imgsys_dev->free_working_bufs.lock);
 }
 
-static struct mtk_imgsys_hw_subframe*
+static struct mtk_imgsys_hw_working_buf*
 mtk_imgsys_hw_working_buf_alloc(struct mtk_imgsys_dev *imgsys_dev)
 {
-	struct mtk_imgsys_hw_subframe *working_buf;
+	struct mtk_imgsys_hw_working_buf *working_buf;
 
-	spin_lock(&imgsys_dev->imgsys_freebufferlist.lock);
-	if (list_empty(&imgsys_dev->imgsys_freebufferlist.list)) {
-		spin_unlock(&imgsys_dev->imgsys_freebufferlist.lock);
+	spin_lock(&imgsys_dev->free_working_bufs.lock);
+	if (list_empty(&imgsys_dev->free_working_bufs.list)) {
+		spin_unlock(&imgsys_dev->free_working_bufs.lock);
 		return NULL;
 	}
 
-	working_buf = list_first_entry(&imgsys_dev->imgsys_freebufferlist.list,
-				       struct mtk_imgsys_hw_subframe,
-					list_entry);
-	list_del(&working_buf->list_entry);
-	imgsys_dev->imgsys_freebufferlist.cnt--;
-	spin_unlock(&imgsys_dev->imgsys_freebufferlist.lock);
-
-	spin_lock(&imgsys_dev->imgsys_usedbufferlist.lock);
-	list_add_tail(&working_buf->list_entry,
-		      &imgsys_dev->imgsys_usedbufferlist.list);
-	imgsys_dev->imgsys_usedbufferlist.cnt++;
-	spin_unlock(&imgsys_dev->imgsys_usedbufferlist.lock);
+	working_buf = list_first_entry(&imgsys_dev->free_working_bufs.list,
+				       struct mtk_imgsys_hw_working_buf,
+				       list);
+	list_del(&working_buf->list);
+	spin_unlock(&imgsys_dev->free_working_bufs.lock);
 
 	return working_buf;
 }
@@ -258,8 +192,7 @@ notify:
 	 */
 	atomic_dec(&imgsys_dev->num_composing);
 
-	mtk_imgsys_hw_working_buf_free(imgsys_dev, req->working_buf,
-								false);
+	mtk_imgsys_hw_working_buf_free(imgsys_dev, req->working_buf);
 	req->working_buf = NULL;
 	/*  vb2 bufer done in below function  */
 	if (vbf_state == VB2_BUF_STATE_DONE)
@@ -799,14 +732,12 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 }
 
 static void imgsys_sd_share_buffer(struct mtk_imgsys_request *req,
-					struct img_ipi_param *ipi_param)
+				   struct img_ipi_param *ipi_param)
 {
-	struct mtk_imgsys_dev_buffer *buf_in;
+	struct mtk_imgsys_hw_working_buf *buf = req->working_buf;
 
-	buf_in = req->buf_map[MTK_IMGSYS_VIDEO_NODE_ID_SIGDEV_NORM_OUT];
-	ipi_param->frm_param.fd = buf_in->vbb.vb2_buf.planes[0].m.fd;
-	ipi_param->frm_param.offset = buf_in->dataofst;
-	ipi_param->frm_param.scp_addr = buf_in->scp_daddr[0];
+	ipi_param->frm_param.offset = 0;
+	ipi_param->frm_param.scp_addr = buf->scp_daddr;
 }
 
 static int mtk_imgsys_hw_flush_pipe_jobs(struct mtk_imgsys_pipe *pipe)
@@ -827,7 +758,7 @@ static int mtk_imgsys_hw_flush_pipe_jobs(struct mtk_imgsys_pipe *pipe)
 	ret = wait_event_timeout
 		(pipe->imgsys_dev->flushing_waitq,
 		 !(num = atomic_read(&pipe->imgsys_dev->num_composing)),
-		 msecs_to_jiffies(1000 / 30 * DIP_COMPOSING_MAX_NUM * 3));
+		 msecs_to_jiffies(1000 / 30 * IMGSYS_WORKING_BUF_NUM * 3));
 	if (!ret && num) {
 		dev_info(pipe->imgsys_dev->dev,
 			"%s: flushing is aborted, num(%d)\n",
@@ -894,8 +825,6 @@ void mtk_imgsys_mod_get(struct mtk_imgsys_dev *imgsys_dev)
 static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 {
 	int ret, i;
-	struct buf_va_info_t *buf;
-	struct dma_buf *dbuf;
 	u32 user_cnt = 0;
 	unsigned int mode;
 	struct img_init_info info;
@@ -932,7 +861,6 @@ static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 				imgsys_dev->modules[i].set(imgsys_dev);
 	}
 
-	mtk_imgsys_hw_working_buf_pool_reinit(imgsys_dev);
 	/* ALLOCATE IMGSYS WORKING BUFFER FIRST */
 	mode = imgsys_dev->imgsys_pipe[0].init_info.is_smvr;
 	ret = mtk_hcp_allocate_working_buffer(imgsys_dev->scp_pdev, mode);
@@ -951,15 +879,6 @@ static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 	info.frameparam_size = sizeof(struct img_ipi_frameparam);
 	info.reg_phys_addr = imgsys_dev->imgsys_resource->start;
 	info.reg_range = resource_size(imgsys_dev->imgsys_resource);
-	/* TODO */
-	buf = get_first_sd_buf();
-	if (!buf) {
-		pr_debug("%s: no single device buff added\n", __func__);
-	} else {
-		dbuf = (struct dma_buf *)buf->dma_buf_putkva;
-		info.hw_buf_size = dbuf->size;
-		info.hw_buf_fd = buf->buf_fd;
-	}
 
 	mtk_hcp_get_init_info(imgsys_dev->scp_pdev, &info);
 	info.sec_tag = imgsys_dev->imgsys_pipe[0].init_info.sec_tag;
@@ -1081,8 +1000,6 @@ int mtk_imgsys_hw_streamoff(struct mtk_imgsys_pipe *pipe)
 
 		dev_info(imgsys_dev->dev, "%s: dip_hw disconnected, stream cnt(%d)\n",
 			__func__, imgsys_dev->imgsys_stream_cnt);
-
-		flush_fd_kva_list(imgsys_dev);
 	}
 	dev_dbg(pipe->imgsys_dev->dev,
 		"%s:%s: stopped stream id(%d), stream cnt(%d)\n",
@@ -1183,22 +1100,18 @@ static void fill_buf_info(int idx, struct mtk_imgsys_dev_buffer *dev_buf,
 
 static void fill_singledev_buf(struct mtk_imgsys_request *req)
 {
-	struct mtk_imgsys_dev_buffer *sd_buf = req->buf_map[MTK_IMGSYS_VIDEO_NODE_ID_SIGDEV_NORM_OUT];
-	struct singlenode_desc_norm *sd_norm;
+	struct mtk_imgsys_hw_working_buf *buf = req->working_buf;
 	int i;
 
-	mtk_imgsys_kva_cache(sd_buf, req->imgsys_pipe->imgsys_dev->dev);
-	sd_norm = (struct singlenode_desc_norm *)sd_buf->va_daddr[0];
-
-	if (!req->buf_map[MTK_IMGSYS_VIDEO_NODE_ID_CTRLMETA_OUT])
+	if (!buf)
 		return;
 
-	dma_buf_begin_cpu_access(sd_buf->dma_buf_putkva, DMA_BIDIRECTIONAL);
-	memset(sd_norm, 0, sizeof(*sd_norm));
+	dma_buf_begin_cpu_access(buf->dbuf, DMA_BIDIRECTIONAL);
+	memset(buf->sd_norm, 0, sizeof(*buf->sd_norm));
 	for (i = 0; i < req->imgsys_pipe->desc->total_queues; i++)
-		fill_buf_info(i, req->buf_map[i], sd_norm, req);
+		fill_buf_info(i, req->buf_map[i], buf->sd_norm, req);
 
-	dma_buf_end_cpu_access(sd_buf->dma_buf_putkva, DMA_TO_DEVICE);
+	dma_buf_end_cpu_access(buf->dbuf, DMA_TO_DEVICE);
 }
 
 static void imgsys_composer_workfunc(struct work_struct *work)
@@ -1206,7 +1119,7 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 	struct mtk_imgsys_request *req = mtk_imgsys_composer_work_to_req(work);
 	struct mtk_imgsys_dev *imgsys_dev = req->imgsys_pipe->imgsys_dev;
 	struct img_ipi_param ipi_param;
-	struct mtk_imgsys_hw_subframe *buf;
+	struct mtk_imgsys_hw_working_buf *buf;
 	int ret;
 
 	fill_singledev_buf(req);
@@ -1222,22 +1135,12 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 
 	buf = req->working_buf;
 
-	mtk_imgsys_wbuf_to_ipi_img_sw_addr(
-				&req->img_fparam.frameparam.self_data,
-						&buf->frameparam);
-
 	ipi_param.usage = IMG_IPI_FRAME;
 	ipi_param.frm_param.handle = req->id;
 	ipi_param.req_addr_va = (u64)req;
 	ipi_param.smvr_mode = false;
 
 	imgsys_sd_share_buffer(req, &ipi_param);
-
-	dev_dbg(imgsys_dev->dev, "req-fd:%d, va:%p,sva:%p, offset:%d, fd:%d\n",
-		req->request_fd,
-		buf->frameparam.vaddr,
-		mtk_hcp_get_hwid_mem_virt(imgsys_dev->scp_pdev),
-		ipi_param.frm_param.offset, ipi_param.frm_param.fd);
 
 	mutex_lock(&imgsys_dev->hw_op_lock);
 	atomic_inc(&imgsys_dev->num_composing);
@@ -1251,8 +1154,7 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 			"%s: frame_no(%d) send SCP_IPI_DIP_FRAME failed %d\n",
 			__func__, req->img_fparam.frameparam.frame_no, ret);
 		mtk_imgsys_pipe_remove_job(req);
-		mtk_imgsys_hw_working_buf_free(imgsys_dev,
-						req->working_buf, true);
+		mtk_imgsys_hw_working_buf_free(imgsys_dev, req->working_buf);
 		req->working_buf = NULL;
 		mtk_imgsys_pipe_job_finish(req, VB2_BUF_STATE_ERROR);
 		wake_up(&imgsys_dev->flushing_waitq);
@@ -1266,19 +1168,16 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 void mtk_imgsys_hw_enqueue(struct mtk_imgsys_dev *imgsys_dev,
 			struct mtk_imgsys_request *req)
 {
-	struct mtk_imgsys_hw_subframe *buf;
 	struct req_frameparam *frameparam = &req->img_fparam.frameparam;
 
 	/* TODO: use user fd + offset */
-	buf = mtk_imgsys_hw_working_buf_alloc(imgsys_dev);
-	if (!buf) {
-		dev_dbg(imgsys_dev->dev,
+	req->working_buf = mtk_imgsys_hw_working_buf_alloc(imgsys_dev);
+	if (!req->working_buf) {
+		dev_info(imgsys_dev->dev,
 			"%s:%s:req(%p): no free working buffer available\n",
 			__func__, req->imgsys_pipe->desc->name, req);
 		return;
 	}
-	req->working_buf = buf;
-	buf->frameparam.vaddr = 0;
 
 	frameparam->state = FRAME_STATE_INIT;
 	frameparam->frame_no =
