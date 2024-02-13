@@ -157,6 +157,24 @@
       "message": "You said we don\u0027t need these if we eliminate eligibility, but if the user wants it back, doesn\u0027t this affect the way the system behaves with eligibility?",
       "revId": "9cf31747c0586105ec904c620c38f6ceed97aefb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b15cdfc4_fca482c6",
+        "filename": "kernel/sched/features.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1533068
+      },
+      "writtenOn": "2024-02-13T15:57:48Z",
+      "side": 1,
+      "message": "I do not really understand the question. You can still set them but my argument is these are not necessary without eligibility. We can discuss this further in our meetings.\n\nI don\u0027t want us to block on this too long since this is based on my testing and we can try to play with these more later but its a good start to get some numbers.",
+      "parentUuid": "dca23b47_39ade6c0",
+      "revId": "9cf31747c0586105ec904c620c38f6ceed97aefb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
