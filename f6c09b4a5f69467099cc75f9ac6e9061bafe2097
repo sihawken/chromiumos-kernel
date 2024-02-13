@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a674cea_e1551e00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 160
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-02-13T01:33:12Z",
+      "side": 1,
+      "message": "Could we also get a list of instructions on how to capture frames using standard v4l2 utilities? An example: https://docs.kernel.org/admin-guide/media/ipu3.html",
+      "revId": "f6c09b4a5f69467099cc75f9ac6e9061bafe2097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
