@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b529b96_9169edca",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 5708,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2024-02-14T20:33:08Z",
+      "side": 1,
+      "message": "Lets discuss this on [1] as we are discussing it there and the comment was introduced on that CL:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5223789",
+      "parentUuid": "b563c690_6f3ef414",
+      "revId": "807689397e216b37abdf860e99ba6fd5969d2ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91a0c225_7609dd98",
         "filename": "kernel/sched/deadline.c",
         "patchSetId": 3
@@ -65,6 +83,24 @@
       "writtenOn": "2024-01-31T17:59:27Z",
       "side": 1,
       "message": "nit: this is very similar to the below function, would it be better to pass in a flag to one function that duplicating?",
+      "revId": "807689397e216b37abdf860e99ba6fd5969d2ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c71d39d_556950ff",
+        "filename": "kernel/sched/deadline.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2116,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2024-02-14T20:33:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "91a0c225_7609dd98",
       "revId": "807689397e216b37abdf860e99ba6fd5969d2ed8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +118,24 @@
       "writtenOn": "2024-01-31T17:59:27Z",
       "side": 1,
       "message": "nit: We might not probably need this as this task is a real DL task?",
+      "revId": "807689397e216b37abdf860e99ba6fd5969d2ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ffb5d79_39ce2aeb",
+        "filename": "kernel/sched/deadline.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2140,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2024-02-14T20:33:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a98496e9_c17964e9",
       "revId": "807689397e216b37abdf860e99ba6fd5969d2ed8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
