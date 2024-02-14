@@ -9,19 +9,7 @@
 #ifndef _MTK_TRAW_V4L2_VNODE_H_
 #define _MTK_TRAW_V4L2_VNODE_H_
 
-#include "mtk_imgsys-vnode_id.h"
-#include <linux/videodev2.h>
-#include <media/videobuf2-dma-contig.h>
-#include <media/v4l2-ioctl.h>
-#include <media/v4l2-subdev.h>
-#include <media/v4l2-event.h>
 #include "mtk_imgsys-dev.h"
-#include "mtk_imgsys-hw.h"
-
-#include "mtk_imgsys_v4l2.h"
-#include "mtk_header_desc.h"
-
-#define defaultdesc 0
 
 #define MTK_TRAW_OUTPUT_MIN_WIDTH		2U
 #define MTK_TRAW_OUTPUT_MIN_HEIGHT		2U
@@ -147,7 +135,6 @@ static const struct mtk_imgsys_dev_format traw_pdc_fmts[] = {
 	},
 };
 
-
 static const struct v4l2_frmsizeenum traw_in_frmsizeenum = {
 	.type = V4L2_FRMSIZE_TYPE_CONTINUOUS,
 	.stepwise.max_width = MTK_TRAW_CAPTURE_MAX_WIDTH,
@@ -182,10 +169,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.num_fmts = ARRAY_SIZE(traw_imgi_fmts),
 		.default_width = MTK_TRAW_OUTPUT_MAX_WIDTH,
 		.default_height = MTK_TRAW_OUTPUT_MAX_HEIGHT,
-		.dma_port = 0,
 		.frmsizeenum = &traw_in_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Imgi image source",
 	},
 	{
@@ -200,10 +184,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.num_fmts = ARRAY_SIZE(traw_metai_fmts),
 		.default_width = MTK_TRAW_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_TRAW_CAPTURE_MAX_HEIGHT,
-		.dma_port = 1,
 		.frmsizeenum = &traw_in_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_meta_out_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_meta_ops,
 		.description = "METAI image source",
 	},
 	{
@@ -218,10 +199,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.num_fmts = ARRAY_SIZE(traw_pdc_fmts),
 		.default_width = MTK_TRAW_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_TRAW_CAPTURE_MAX_HEIGHT,
-		.dma_port = 2,
 		.frmsizeenum = &traw_in_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "PDC image source",
 	},
 	/* Output Video Node */
@@ -237,10 +215,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.num_fmts = ARRAY_SIZE(traw_yuvo_fmts),
 		.default_width = MTK_TRAW_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_TRAW_CAPTURE_MAX_WIDTH,
-		.dma_port = 0,
 		.frmsizeenum = &traw_out_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "YUVO output",
 	},
 	{
@@ -255,10 +230,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.num_fmts = ARRAY_SIZE(traw_yuvo_fmts),
 		.default_width = MTK_TRAW_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_TRAW_CAPTURE_MAX_WIDTH,
-		.dma_port = 1,
 		.frmsizeenum = &traw_out_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "YUV2O output",
 	},
 	{
@@ -273,10 +245,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.num_fmts = ARRAY_SIZE(traw_yuvo_fmts),
 		.default_width = MTK_TRAW_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_TRAW_CAPTURE_MAX_WIDTH,
-		.dma_port = 2,
 		.frmsizeenum = &traw_out_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "YUV3O output",
 	},
 	{
@@ -291,10 +260,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.num_fmts = ARRAY_SIZE(traw_yuvo_fmts),
 		.default_width = MTK_TRAW_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_TRAW_CAPTURE_MAX_WIDTH,
-		.dma_port = 3,
 		.frmsizeenum = &traw_out_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "YUV4O output",
 	},
 	{
@@ -309,10 +275,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.num_fmts = ARRAY_SIZE(traw_yuvo_fmts),
 		.default_width = MTK_TRAW_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_TRAW_CAPTURE_MAX_WIDTH,
-		.dma_port = 4,
 		.frmsizeenum = &traw_out_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "YUV5O output",
 	},
 	{
@@ -327,10 +290,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.num_fmts = ARRAY_SIZE(traw_metai_fmts),
 		.default_width = MTK_TRAW_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_TRAW_CAPTURE_MAX_WIDTH,
-		.dma_port = 5,
 		.frmsizeenum = &traw_out_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_meta_cap_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_meta_ops,
 		.description = "FEO output",
 	},
 	{
@@ -345,10 +305,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.num_fmts = ARRAY_SIZE(traw_imgi_fmts),
 		.default_width = MTK_TRAW_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_TRAW_CAPTURE_MAX_WIDTH,
-		.dma_port = 6,
 		.frmsizeenum = &traw_out_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "TIMGO output",
 	},
 	{
@@ -363,10 +320,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.num_fmts = ARRAY_SIZE(traw_metai_fmts),
 		.default_width = MTK_TRAW_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_TRAW_CAPTURE_MAX_WIDTH,
-		.dma_port = 7,
 		.frmsizeenum = &traw_out_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_meta_cap_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_meta_ops,
 		.description = "IMGSTATO output",
 	},
 	{
@@ -381,10 +335,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.num_fmts = ARRAY_SIZE(traw_pdc_fmts),
 		.default_width = MTK_TRAW_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_TRAW_CAPTURE_MAX_WIDTH,
-		.dma_port = 8,
 		.frmsizeenum = &traw_out_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "XTMEO output",
 	},
 	{
@@ -399,10 +350,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.num_fmts = ARRAY_SIZE(traw_yuvo_fmts),
 		.default_width = MTK_TRAW_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_TRAW_CAPTURE_MAX_WIDTH,
-		.dma_port = 9,
 		.frmsizeenum = &traw_out_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "XTFDO output",
 	},
 	{
@@ -417,13 +365,9 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.num_fmts = ARRAY_SIZE(traw_imgi_fmts),
 		.default_width = MTK_TRAW_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_TRAW_CAPTURE_MAX_WIDTH,
-		.dma_port = 10,
 		.frmsizeenum = &traw_out_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "XTDBGO output",
 	},
-
 };
 
 #endif // _MTK_TRAW_V4L2_VNODE_H_

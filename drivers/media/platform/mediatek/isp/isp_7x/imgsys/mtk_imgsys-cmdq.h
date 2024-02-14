@@ -11,16 +11,8 @@
 #include <linux/platform_device.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
 #include "mtk_imgsys-dev.h"
-#include "mtk_imgsys-sys.h"
 
 #define MAX_FRAME_IN_TASK		64
-
-struct task_timestamp {
-	dma_addr_t dma_pa;
-	uint32_t *dma_va;
-	uint32_t num;
-	uint32_t ofst;
-};
 
 struct imgsys_cb_data {
 	struct cmdq_cb_data cmdq_data;
@@ -128,21 +120,12 @@ void imgsys_cmdq_init(struct mtk_imgsys_dev *imgsys_dev, const int nr_imgsys_dev
 void imgsys_cmdq_release(struct mtk_imgsys_dev *imgsys_dev);
 void imgsys_cmdq_streamon(struct mtk_imgsys_dev *imgsys_dev);
 void imgsys_cmdq_streamoff(struct mtk_imgsys_dev *imgsys_dev);
-void imgsys_cmdq_cmd_dump(struct swfrm_info_t *frm_info, u32 frm_idx);
 int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 				struct swfrm_info_t *frm_info,
 				void (*cmdq_cb)(struct imgsys_cb_data data,
 					uint32_t uinfo_idx, bool isLastTaskInReq),
 				void (*cmdq_err_cb)(struct imgsys_cb_data data,
 					uint32_t fail_uinfo_idx, bool isHWhang));
-int imgsys_cmdq_parser(struct swfrm_info_t *frm_info, struct cmdq_pkt *pkt,
-				struct Command *cmd, u32 hw_comb, u32 cmd_num,
-				dma_addr_t dma_pa, uint32_t *num, u32 thd_idx);
-int imgsys_cmdq_sec_sendtask(struct mtk_imgsys_dev *imgsys_dev);
-void imgsys_cmdq_sec_cmd(struct cmdq_pkt *pkt);
-void imgsys_cmdq_clearevent(int event_id);
-
-void mtk_imgsys_power_ctrl(struct mtk_imgsys_dev *imgsys_dev, bool isPowerOn);
 
 u32 imgsys_wpe_bwlog_enable(void);
 bool imgsys_dvfs_dbg_enable(void);

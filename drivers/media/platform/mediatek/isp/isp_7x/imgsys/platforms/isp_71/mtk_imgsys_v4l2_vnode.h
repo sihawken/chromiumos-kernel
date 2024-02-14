@@ -62,7 +62,6 @@ static const struct mtk_imgsys_mod_pipe_desc module_pipe_isp7[] = {
 	}
 };
 
-
 #define MTK_IMGSYS_MODULE_VNUM ARRAY_SIZE(module_pipe_isp7)
 
 static const struct mtk_imgsys_dev_format sd_fmts[] = {
@@ -101,8 +100,6 @@ queues_setting[MTK_IMGSYS_VIDEO_NODE_ID_TOTAL_NUM] = {
 		.num_fmts = ARRAY_SIZE(tuning_fmts),
 		.dma_port = 0,
 		.frmsizeenum = &dip_in_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_meta_out_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_meta_ops,
 		.description = "Tuning data",
 	},
 	[MTK_IMGSYS_VIDEO_NODE_ID_CTRLMETA_OUT] = {
@@ -116,8 +113,6 @@ queues_setting[MTK_IMGSYS_VIDEO_NODE_ID_TOTAL_NUM] = {
 		.num_fmts = ARRAY_SIZE(ctrlmeta_fmts),
 		.dma_port = 0,
 		.frmsizeenum = &dip_in_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_meta_out_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_meta_ops,
 		.description = "Control meta data for flow control",
 	},
 	[MTK_IMGSYS_VIDEO_NODE_ID_SIGDEV_OUT] = {
@@ -133,8 +128,6 @@ queues_setting[MTK_IMGSYS_VIDEO_NODE_ID_TOTAL_NUM] = {
 		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
 		.dma_port = 0,
 		.frmsizeenum = &dip_in_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Single Device Node",
 	},
 	[MTK_IMGSYS_VIDEO_NODE_ID_SIGDEV_NORM_OUT] = {
@@ -150,8 +143,6 @@ queues_setting[MTK_IMGSYS_VIDEO_NODE_ID_TOTAL_NUM] = {
 		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
 		.dma_port = 0,
 		.frmsizeenum = &dip_in_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Single Device Norm",
 	},
 };

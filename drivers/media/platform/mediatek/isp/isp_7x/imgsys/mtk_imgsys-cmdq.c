@@ -14,7 +14,6 @@
 #include <linux/regulator/consumer.h>
 #include "mtk_imgsys-engine.h"
 #include "mtk_imgsys-cmdq.h"
-#include "mtk_imgsys-cmdq-ext.h"
 #include "mtk_imgsys-cmdq-plat.h"
 
 #define WPE_BWLOG_HW_COMB (IMGSYS_ENG_WPE_TNR | IMGSYS_ENG_DIP)
@@ -105,9 +104,7 @@ void imgsys_cmdq_init(struct mtk_imgsys_dev *imgsys_dev, const int nr_imgsys_dev
 			imgsys_clt[idx]->client.knows_txdone = true;
 			imgsys_clt[idx]->client.rx_callback = imgsys_cmdq_task_cb;
 			imgsys_clt[idx]->chan =
-			mbox_request_channel(&imgsys_clt[idx]->client,
-					     idx);
-			pr_info("%s: mbox_request_channel(%d, %p)\n", __func__, idx, imgsys_clt[idx]);
+			mbox_request_channel(&imgsys_clt[idx]->client, idx);
 
 		}
 
@@ -116,9 +113,6 @@ void imgsys_cmdq_init(struct mtk_imgsys_dev *imgsys_dev, const int nr_imgsys_dev
 			of_property_read_u16(dev->of_node,
 				imgsys_event[idx].dts_name,
 				&imgsys_event[idx].event);
-			pr_info("%s: event idx %d is (%s, %d)\n", __func__,
-				idx, imgsys_event[idx].dts_name,
-				imgsys_event[idx].event);
 		}
 		break;
 	default:
@@ -126,13 +120,11 @@ void imgsys_cmdq_init(struct mtk_imgsys_dev *imgsys_dev, const int nr_imgsys_dev
 	}
 
 	mutex_init(&imgsys_dev->power_ctrl_lock);
-
 }
 
 void imgsys_cmdq_release(struct mtk_imgsys_dev *imgsys_dev)
 {
 	u32 idx = 0;
-	pr_info("%s: +\n", __func__);
 
 	/* Destroy cmdq client */
 	for (idx = 0; idx < IMGSYS_ENG_MAX; idx++) {
@@ -165,7 +157,7 @@ void imgsys_cmdq_streamoff(struct mtk_imgsys_dev *imgsys_dev)
 	is_stream_off = 1;
 }
 
-void imgsys_cmdq_cmd_dump(struct swfrm_info_t *frm_info, u32 frm_idx)
+static void imgsys_cmdq_cmd_dump(struct swfrm_info_t *frm_info, u32 frm_idx)
 {
 	struct GCERecoder *cmd_buf = NULL;
 	struct Command *cmd = NULL;
@@ -440,6 +432,165 @@ static void imgsys_cmdq_task_cb(struct mbox_client *cl, void *mssg)
 	queue_work(imgsys_cmdq_wq, &cb_param->cmdq_cb_work);
 }
 
+static int imgsys_cmdq_parser(struct swfrm_info_t *frm_info, struct cmdq_pkt *pkt,
+			      struct Command *cmd, u32 hw_comb, u32 cmd_num,
+			      dma_addr_t dma_pa, uint32_t *num, u32 thd_idx)
+{
+	bool stop = 0;
+	int count = 0;
+	int req_fd = 0, req_no = 0, frm_no = 0;
+	u32 event = 0;
+
+	req_fd = frm_info->request_fd;
+	req_no = frm_info->request_no;
+	frm_no = frm_info->frame_no;
+
+	pr_debug("%s: +, cmd(%d)\n", __func__, cmd->opcode);
+
+	do {
+		switch (cmd->opcode) {
+		case IMGSYS_CMD_READ:
+			if ((cmd->u.address < IMGSYS_REG_START) ||
+				(cmd->u.address > IMGSYS_REG_END)) {
+				pr_info(
+					"%s: [ERROR] READ with source(0x%08llx) target(0x%08llx) mask(0x%08x)\n",
+					__func__, cmd->u.source, cmd->u.target, cmd->u.mask);
+				return -1;
+			}
+			pr_debug(
+				"%s: READ with source(0x%08llx) target(0x%08llx) mask(0x%08x)\n",
+				__func__, cmd->u.source, cmd->u.target, cmd->u.mask);
+			if (imgsys_wpe_bwlog_enable()) {
+				cmdq_pkt_mem_move(pkt, (dma_addr_t)cmd->u.source,
+					dma_pa + (4*(*num)), CMDQ_THR_SPR_IDX3);
+				(*num)++;
+			} else
+				pr_info(
+					"%s: [ERROR]Not enable imgsys read cmd!!\n",
+					__func__);
+			break;
+		case IMGSYS_CMD_WRITE:
+			if ((cmd->u.address < IMGSYS_REG_START) ||
+				(cmd->u.address > IMGSYS_REG_END)) {
+				pr_info(
+					"%s: [ERROR] WRITE with addr(0x%08llx) value(0x%08x) mask(0x%08x)\n",
+					__func__, cmd->u.address, cmd->u.value, cmd->u.mask);
+				return -1;
+			}
+			pr_debug(
+				"%s: WRITE with addr(0x%08llx) value(0x%08x) mask(0x%08x)\n",
+				__func__, cmd->u.address, cmd->u.value, cmd->u.mask);
+			cmdq_pkt_write_value_addr(pkt, (dma_addr_t)cmd->u.address,
+					cmd->u.value, cmd->u.mask);
+			break;
+		case IMGSYS_CMD_POLL:
+			if ((cmd->u.address < IMGSYS_REG_START) ||
+				(cmd->u.address > IMGSYS_REG_END)) {
+				pr_info(
+					"%s: [ERROR] POLL with addr(0x%08llx) value(0x%08x) mask(0x%08x) thd(%d)\n",
+					__func__, cmd->u.address, cmd->u.value, cmd->u.mask,
+					thd_idx);
+				return -1;
+			}
+			pr_debug(
+				"%s: POLL with addr(0x%08llx) value(0x%08x) mask(0x%08x) thd(%d)\n",
+				__func__, cmd->u.address, cmd->u.value, cmd->u.mask, thd_idx);
+			/* cmdq_pkt_poll(pkt, NULL, cmd->u.value, cmd->u.address, */
+			/* cmd->u.mask, CMDQ_GPR_R15); */
+			cmdq_pkt_poll_addr(pkt, cmd->u.value, cmd->u.address, cmd->u.mask, 1);
+			break;
+		case IMGSYS_CMD_WAIT:
+			if ((cmd->u.event < 0) || (cmd->u.event >= IMGSYS_CMDQ_EVENT_MAX)) {
+				pr_info(
+					"%s: [ERROR] WAIT event(%d) index is over maximum(%d) with action(%d)!\n",
+					__func__, cmd->u.event, IMGSYS_CMDQ_EVENT_MAX,
+					cmd->u.action);
+				return -1;
+			}
+			pr_debug(
+				"%s: WAIT event(%d/%d) action(%d)\n",
+				__func__, cmd->u.event, imgsys_event[cmd->u.event].event,
+				cmd->u.action);
+			if (cmd->u.action == 1) {
+				cmdq_pkt_wfe(pkt, imgsys_event[cmd->u.event].event, true);
+				if ((cmd->u.event >= IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_POOL_START) &&
+					(cmd->u.event <= IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_END)) {
+					event = cmd->u.event -
+						IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_POOL_START;
+					event_hist[event].st++;
+					event_hist[event].wait.req_fd = req_fd;
+					event_hist[event].wait.req_no = req_no;
+					event_hist[event].wait.frm_no = frm_no;
+					event_hist[event].wait.ts = ktime_get_boottime_ns()/1000;
+					event_hist[event].wait.frm_info = frm_info;
+					event_hist[event].wait.pkt = pkt;
+				}
+			} else if (cmd->u.action == 0)
+				cmdq_pkt_wfe(pkt, imgsys_event[cmd->u.event].event, false);
+			else
+				pr_info("%s: [ERROR]Not Support wait action(%d)!\n",
+					__func__, cmd->u.action);
+			break;
+		case IMGSYS_CMD_UPDATE:
+			if ((cmd->u.event < 0) || (cmd->u.event >= IMGSYS_CMDQ_EVENT_MAX)) {
+				pr_info(
+					"%s: [ERROR] UPDATE event(%d) index is over maximum(%d) with action(%d)!\n",
+					__func__, cmd->u.event, IMGSYS_CMDQ_EVENT_MAX,
+					cmd->u.action);
+				return -1;
+			}
+			pr_debug(
+				"%s: UPDATE event(%d/%d) action(%d)\n",
+				__func__, cmd->u.event, imgsys_event[cmd->u.event].event,
+				cmd->u.action);
+			if (cmd->u.action == 1) {
+				cmdq_pkt_set_event(pkt, imgsys_event[cmd->u.event].event);
+				if ((cmd->u.event >= IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_POOL_START) &&
+					(cmd->u.event <= IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_END)) {
+					event = cmd->u.event -
+						IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_POOL_START;
+					event_hist[event].st--;
+					event_hist[event].set.req_fd = req_fd;
+					event_hist[event].set.req_no = req_no;
+					event_hist[event].set.frm_no = frm_no;
+					event_hist[event].set.ts = ktime_get_boottime_ns()/1000;
+					event_hist[event].set.frm_info = frm_info;
+					event_hist[event].set.pkt = pkt;
+				}
+			} else if (cmd->u.action == 0)
+				cmdq_pkt_clear_event(pkt, imgsys_event[cmd->u.event].event);
+			else
+				pr_info("%s: [ERROR]Not Support update action(%d)!\n",
+					__func__, cmd->u.action);
+			break;
+		case IMGSYS_CMD_ACQUIRE:
+			if ((cmd->u.event < 0) || (cmd->u.event >= IMGSYS_CMDQ_EVENT_MAX)) {
+				pr_info(
+					"%s: [ERROR] ACQUIRE event(%d) index is over maximum(%d) with action(%d)!\n",
+					__func__, cmd->u.event, IMGSYS_CMDQ_EVENT_MAX,
+					cmd->u.action);
+				return -1;
+			}
+			pr_debug(
+				"%s: ACQUIRE event(%d/%d) action(%d)\n", __func__,
+				cmd->u.event, imgsys_event[cmd->u.event].event, cmd->u.action);
+				cmdq_pkt_acquire_event(pkt, imgsys_event[cmd->u.event].event);
+			break;
+		case IMGSYS_CMD_STOP:
+			pr_debug("%s: End Of Cmd!\n", __func__);
+			stop = 1;
+			break;
+		default:
+			pr_info("%s: [ERROR]Not Support Cmd(%d)!\n", __func__, cmd->opcode);
+			return -1;
+		}
+		cmd++;
+		count++;
+	} while ((stop == 0) && (count < cmd_num));
+
+	return count;
+}
+
 int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 				struct swfrm_info_t *frm_info,
 				void (*cmdq_cb)(struct imgsys_cb_data data,
@@ -687,232 +838,7 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 
 sendtask_done:
 
-	return ret;
-}
-
-int imgsys_cmdq_parser(struct swfrm_info_t *frm_info, struct cmdq_pkt *pkt,
-						struct Command *cmd, u32 hw_comb, u32 cmd_num,
-						dma_addr_t dma_pa, uint32_t *num, u32 thd_idx)
-{
-	bool stop = 0;
-	int count = 0;
-	int req_fd = 0, req_no = 0, frm_no = 0;
-	u32 event = 0;
-
-	req_fd = frm_info->request_fd;
-	req_no = frm_info->request_no;
-	frm_no = frm_info->frame_no;
-
-	pr_debug("%s: +, cmd(%d)\n", __func__, cmd->opcode);
-
-	do {
-		switch (cmd->opcode) {
-		case IMGSYS_CMD_READ:
-			if ((cmd->u.address < IMGSYS_REG_START) ||
-				(cmd->u.address > IMGSYS_REG_END)) {
-				pr_info(
-					"%s: [ERROR] READ with source(0x%08llx) target(0x%08llx) mask(0x%08x)\n",
-					__func__, cmd->u.source, cmd->u.target, cmd->u.mask);
-				return -1;
-			}
-			pr_debug(
-				"%s: READ with source(0x%08llx) target(0x%08llx) mask(0x%08x)\n",
-				__func__, cmd->u.source, cmd->u.target, cmd->u.mask);
-			if (imgsys_wpe_bwlog_enable()) {
-				cmdq_pkt_mem_move(pkt, (dma_addr_t)cmd->u.source,
-					dma_pa + (4*(*num)), CMDQ_THR_SPR_IDX3);
-				(*num)++;
-			} else
-				pr_info(
-					"%s: [ERROR]Not enable imgsys read cmd!!\n",
-					__func__);
-			break;
-		case IMGSYS_CMD_WRITE:
-			if ((cmd->u.address < IMGSYS_REG_START) ||
-				(cmd->u.address > IMGSYS_REG_END)) {
-				pr_info(
-					"%s: [ERROR] WRITE with addr(0x%08llx) value(0x%08x) mask(0x%08x)\n",
-					__func__, cmd->u.address, cmd->u.value, cmd->u.mask);
-				return -1;
-			}
-			pr_debug(
-				"%s: WRITE with addr(0x%08llx) value(0x%08x) mask(0x%08x)\n",
-				__func__, cmd->u.address, cmd->u.value, cmd->u.mask);
-			cmdq_pkt_write_value_addr(pkt, (dma_addr_t)cmd->u.address,
-					cmd->u.value, cmd->u.mask);
-			break;
-		case IMGSYS_CMD_POLL:
-			if ((cmd->u.address < IMGSYS_REG_START) ||
-				(cmd->u.address > IMGSYS_REG_END)) {
-				pr_info(
-					"%s: [ERROR] POLL with addr(0x%08llx) value(0x%08x) mask(0x%08x) thd(%d)\n",
-					__func__, cmd->u.address, cmd->u.value, cmd->u.mask,
-					thd_idx);
-				return -1;
-			}
-			pr_debug(
-				"%s: POLL with addr(0x%08llx) value(0x%08x) mask(0x%08x) thd(%d)\n",
-				__func__, cmd->u.address, cmd->u.value, cmd->u.mask, thd_idx);
-			/* cmdq_pkt_poll(pkt, NULL, cmd->u.value, cmd->u.address, */
-			/* cmd->u.mask, CMDQ_GPR_R15); */
-			cmdq_pkt_poll_addr(pkt, cmd->u.value, cmd->u.address, cmd->u.mask, 1);
-			break;
-		case IMGSYS_CMD_WAIT:
-			if ((cmd->u.event < 0) || (cmd->u.event >= IMGSYS_CMDQ_EVENT_MAX)) {
-				pr_info(
-					"%s: [ERROR] WAIT event(%d) index is over maximum(%d) with action(%d)!\n",
-					__func__, cmd->u.event, IMGSYS_CMDQ_EVENT_MAX,
-					cmd->u.action);
-				return -1;
-			}
-			pr_debug(
-				"%s: WAIT event(%d/%d) action(%d)\n",
-				__func__, cmd->u.event, imgsys_event[cmd->u.event].event,
-				cmd->u.action);
-			if (cmd->u.action == 1) {
-				cmdq_pkt_wfe(pkt, imgsys_event[cmd->u.event].event, true);
-				if ((cmd->u.event >= IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_POOL_START) &&
-					(cmd->u.event <= IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_END)) {
-					event = cmd->u.event -
-						IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_POOL_START;
-					event_hist[event].st++;
-					event_hist[event].wait.req_fd = req_fd;
-					event_hist[event].wait.req_no = req_no;
-					event_hist[event].wait.frm_no = frm_no;
-					event_hist[event].wait.ts = ktime_get_boottime_ns()/1000;
-					event_hist[event].wait.frm_info = frm_info;
-					event_hist[event].wait.pkt = pkt;
-				}
-			} else if (cmd->u.action == 0)
-				cmdq_pkt_wfe(pkt, imgsys_event[cmd->u.event].event, false);
-			else
-				pr_info("%s: [ERROR]Not Support wait action(%d)!\n",
-					__func__, cmd->u.action);
-			break;
-		case IMGSYS_CMD_UPDATE:
-			if ((cmd->u.event < 0) || (cmd->u.event >= IMGSYS_CMDQ_EVENT_MAX)) {
-				pr_info(
-					"%s: [ERROR] UPDATE event(%d) index is over maximum(%d) with action(%d)!\n",
-					__func__, cmd->u.event, IMGSYS_CMDQ_EVENT_MAX,
-					cmd->u.action);
-				return -1;
-			}
-			pr_debug(
-				"%s: UPDATE event(%d/%d) action(%d)\n",
-				__func__, cmd->u.event, imgsys_event[cmd->u.event].event,
-				cmd->u.action);
-			if (cmd->u.action == 1) {
-				cmdq_pkt_set_event(pkt, imgsys_event[cmd->u.event].event);
-				if ((cmd->u.event >= IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_POOL_START) &&
-					(cmd->u.event <= IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_END)) {
-					event = cmd->u.event -
-						IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_POOL_START;
-					event_hist[event].st--;
-					event_hist[event].set.req_fd = req_fd;
-					event_hist[event].set.req_no = req_no;
-					event_hist[event].set.frm_no = frm_no;
-					event_hist[event].set.ts = ktime_get_boottime_ns()/1000;
-					event_hist[event].set.frm_info = frm_info;
-					event_hist[event].set.pkt = pkt;
-				}
-			} else if (cmd->u.action == 0)
-				cmdq_pkt_clear_event(pkt, imgsys_event[cmd->u.event].event);
-			else
-				pr_info("%s: [ERROR]Not Support update action(%d)!\n",
-					__func__, cmd->u.action);
-			break;
-		case IMGSYS_CMD_ACQUIRE:
-			if ((cmd->u.event < 0) || (cmd->u.event >= IMGSYS_CMDQ_EVENT_MAX)) {
-				pr_info(
-					"%s: [ERROR] ACQUIRE event(%d) index is over maximum(%d) with action(%d)!\n",
-					__func__, cmd->u.event, IMGSYS_CMDQ_EVENT_MAX,
-					cmd->u.action);
-				return -1;
-			}
-			pr_debug(
-				"%s: ACQUIRE event(%d/%d) action(%d)\n", __func__,
-				cmd->u.event, imgsys_event[cmd->u.event].event, cmd->u.action);
-				cmdq_pkt_acquire_event(pkt, imgsys_event[cmd->u.event].event);
-			break;
-		case IMGSYS_CMD_STOP:
-			pr_debug("%s: End Of Cmd!\n", __func__);
-			stop = 1;
-			break;
-		default:
-			pr_info("%s: [ERROR]Not Support Cmd(%d)!\n", __func__, cmd->opcode);
-			return -1;
-		}
-		cmd++;
-		count++;
-	} while ((stop == 0) && (count < cmd_num));
-
-	return count;
-}
-
-void imgsys_cmdq_sec_cmd(struct cmdq_pkt *pkt)
-{
-	cmdq_pkt_set_event(pkt, imgsys_event[IMGSYS_CMDQ_SYNC_TOKEN_TZMP_ISP_WAIT].event);
-	cmdq_pkt_wfe(pkt, imgsys_event[IMGSYS_CMDQ_SYNC_TOKEN_TZMP_ISP_SET].event, true);
-}
-
-void imgsys_cmdq_setevent(u64 u_id)
-{
-	u32 event_id = 0L, event_val = 0L;
-
-	event_id = 0/*IMGSYS_CMDQ_SYNC_TOKEN_CAMSYS_POOL_1*/ + (u_id % 10);
-	event_val = cmdq_get_event(imgsys_clt[0]->chan, imgsys_event[event_id].event);
-
-	if (event_val == 0) {
-		cmdq_set_event(imgsys_clt[0]->chan, imgsys_event[event_id].event);
-		pr_debug("%s: SetEvent success with (u_id/event_id/event_val)=(%lld/%d/%d)!\n",
-			__func__, u_id, event_id, event_val);
-	} else {
-		pr_info("%s: [ERROR]SetEvent fail with (u_id/event_id/event_val)=(%lld/%d/%d)!\n",
-			__func__, u_id, event_id, event_val);
-	}
-}
-
-void mtk_imgsys_power_ctrl(struct mtk_imgsys_dev *imgsys_dev, bool isPowerOn)
-{
-	struct mtk_imgsys_dvfs *dvfs_info = &imgsys_dev->dvfs_info;
-	u32 user_cnt = 0;
-	int i;
-
-	if (isPowerOn) {
-		user_cnt = atomic_inc_return(&imgsys_dev->imgsys_user_cnt);
-		if (user_cnt == 1) {
-			dev_info(dvfs_info->dev,
-				"[%s] isPowerOn(%d) user(%d)\n",
-				__func__, isPowerOn, user_cnt);
-
-			mutex_lock(&(imgsys_dev->power_ctrl_lock));
-
-			pm_runtime_get_sync(imgsys_dev->dev);
-
-			/*set default value for hw module*/
-			mtk_imgsys_mod_get(imgsys_dev);
-			for (i = 0; i < (imgsys_dev->num_mods); i++)
-				if (imgsys_dev->modules[i].set)
-					imgsys_dev->modules[i].set(imgsys_dev);
-			mutex_unlock(&(imgsys_dev->power_ctrl_lock));
-		}
-	} else {
-		user_cnt = atomic_dec_return(&imgsys_dev->imgsys_user_cnt);
-		if (user_cnt == 0) {
-			dev_info(dvfs_info->dev,
-				"[%s] isPowerOn(%d) user(%d)\n",
-				__func__, isPowerOn, user_cnt);
-
-			mutex_lock(&(imgsys_dev->power_ctrl_lock));
-
-			mtk_imgsys_mod_put(imgsys_dev);
-			pm_runtime_put_sync(imgsys_dev->dev);
-			//pm_runtime_mark_last_busy(imgsys_dev->dev);
-			//pm_runtime_put_autosuspend(imgsys_dev->dev);
-
-			mutex_unlock(&(imgsys_dev->power_ctrl_lock));
-		}
-	}
+	return 0;
 }
 
 u32 imgsys_wpe_bwlog_enable(void)

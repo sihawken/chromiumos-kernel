@@ -219,13 +219,8 @@ static void cmdq_cb_timeout_worker(struct work_struct *work)
 	swork = container_of(work, struct gce_timeout_work, work);
 	pipe = (struct mtk_imgsys_pipe *)swork->pipe;
 	if (!pipe->streaming) {
-		pr_info("%s pipe already streamoff\n", __func__);
+		dev_info(pipe->imgsys_dev->dev, "%s pipe already streamoff\n", __func__);
 		goto release_req;
-	}
-
-	if (!req) {
-		pr_info("%s NULL request Address\n", __func__);
-		goto release_work;
 	}
 
 	frm_info = (struct swfrm_info_t *)(swork->req_sbuf_kva);
@@ -254,10 +249,6 @@ static void cmdq_cb_timeout_worker(struct work_struct *work)
 	}
 release_req:
 	media_request_put(&req->req);
-
-release_work:
-	/*vfree(swork);*/
-	pr_debug("%s leave\n", __func__);
 }
 
 static void imgsys_cmdq_timeout_cb_func(struct imgsys_cb_data data,
@@ -291,17 +282,6 @@ static void imgsys_cmdq_timeout_cb_func(struct imgsys_cb_data data,
 	}
 	imgsys_dev = req->imgsys_pipe->imgsys_dev;
 	/*frm_info_cb->fail_uinfo_idx = fail_subfidx;*/
-	dev_info(imgsys_dev->dev,
-		"%s:%s:req fd/no(%d/%d) frmNo(%d) tfnum(%d)sidx/fidx/hw(%d/%d_%d/0x%x)timeout(%d/%d) dump cb +",
-		__func__, (char *)(&(frm_info_cb->frm_owner)), frm_info_cb->request_fd,
-		frm_info_cb->request_no,
-		frm_info_cb->frame_no,
-		frm_info_cb->total_frmnum,
-		frm_info_cb->swfrminfo_ridx,
-		fail_subfidx,
-		frm_info_cb->user_info[fail_subfidx].subfrm_idx,
-		frm_info_cb->user_info[fail_subfidx].hw_comb, isHWhang,
-		imgsys_timeout_idx);
 
 	/* DUMP DL CHECKSUM & HW REGISTERS*/
 	if (imgsys_dev->dump && isHWhang) {
@@ -324,18 +304,6 @@ static void imgsys_cmdq_timeout_cb_func(struct imgsys_cb_data data,
 	queue_work(req->imgsys_pipe->imgsys_dev->mdpcb_wq,
 		&swork->work);
 	imgsys_timeout_idx = (imgsys_timeout_idx + 1) % VIDEO_MAX_FRAME;
-
-	dev_info(imgsys_dev->dev,
-		"%s:%s:req fd/no(%d/%d) frmNo(%d) tfnum(%d)sidx/fidx/hw(%d/%d_%d/0x%x)timeout(%d/%d) dump cb -",
-		__func__, (char *)(&(frm_info_cb->frm_owner)), frm_info_cb->request_fd,
-		frm_info_cb->request_no,
-		frm_info_cb->frame_no,
-		frm_info_cb->total_frmnum,
-		frm_info_cb->swfrminfo_ridx,
-		fail_subfidx,
-		frm_info_cb->user_info[fail_subfidx].subfrm_idx,
-		frm_info_cb->user_info[fail_subfidx].hw_comb, isHWhang,
-		imgsys_timeout_idx);
 }
 
 static void cmdq_cb_done_worker(struct work_struct *work)
@@ -406,15 +374,6 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 	dev_dbg(imgsys_dev->dev, "%s:(reqfd-%d)frame_no(%d) +", __func__,
 		req->request_fd,
 		req->img_fparam.frameparam.frame_no);
-
-	dev_dbg(imgsys_dev->dev, "%s: req(%p), idx(%d), no(%d), s(%d), n_in(%d), n_out(%d)\n",
-		__func__,
-		req,
-		req->img_fparam.frameparam.index,
-		req->img_fparam.frameparam.frame_no,
-		req->img_fparam.frameparam.state,
-		req->img_fparam.frameparam.num_inputs,
-		req->img_fparam.frameparam.num_outputs);
 
 	/*check gce cb cnt*/
 	mutex_lock(&(reqfd_cbinfo_list.mymutex));
@@ -574,14 +533,11 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 
 static void imgsys_runner_func(struct work_struct *work)
 {
-	struct mtk_imgsys_request *req = container_of(work, struct mtk_imgsys_request, runner_work);
+	struct mtk_imgsys_request *req = mtk_imgsys_runner_work_to_req(work);
 	struct mtk_imgsys_dev *imgsys_dev = req->imgsys_pipe->imgsys_dev;
 	struct swfrm_info_t *frm_info;
 	int ret;
 
-	/* get corresponding setting, adopt is_sent to judge different frames
-	 * in same package/mtk_dip_request
-	 */
 	frm_info = req->swfrm_info;
 	frm_info->is_sent = true;
 
@@ -591,15 +547,10 @@ static void imgsys_runner_func(struct work_struct *work)
 	 */
 	ret = imgsys_cmdq_sendtask(imgsys_dev, frm_info, imgsys_mdp_cb_func,
 		imgsys_cmdq_timeout_cb_func);
-	dev_dbg(imgsys_dev->dev,
-		"%s:(reqfd-%d) send2GCE tfnum/fidx(%d/%d)\n",
-		__func__, req->request_fd,
-		frm_info->total_frmnum,
-		frm_info->user_info[0].subfrm_idx);
-	if (ret < 0) {
+
+	if (ret)
 		dev_info(imgsys_dev->dev,
 			"%s: imgsys_cmdq_sendtask fail(%d)\n", __func__, ret);
-	}
 }
 
 static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
@@ -770,12 +721,6 @@ static int mtk_imgsys_hw_flush_pipe_jobs(struct mtk_imgsys_pipe *pipe)
 		req_id = req->id;
 		frame_no = req->img_fparam.frameparam.frame_no;
 		mtk_imgsys_pipe_job_finish(req, VB2_BUF_STATE_ERROR);
-
-		dev_info(pipe->imgsys_dev->dev,
-			"%s:%s: not run job, id(%d), no(%d), state(%d), job cnt(%d)\n",
-			__func__, pipe->desc->name, req_id,
-			frame_no,
-			VB2_BUF_STATE_ERROR, pipe->num_jobs);
 	}
 
 	dev_dbg(pipe->imgsys_dev->dev,
@@ -802,8 +747,6 @@ static void module_uninit(struct kref *kref)
 			"%s: [ERROR] reg is null or disabled\n", __func__);
 	else
 		regulator_disable(dvfs_info->reg);
-
-	pr_info("%s", __func__);
 }
 
 void mtk_imgsys_mod_put(struct mtk_imgsys_dev *imgsys_dev)
@@ -1162,7 +1105,7 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 	mutex_unlock(&imgsys_dev->hw_op_lock);
 
 	dev_dbg(imgsys_dev->dev, "%s:(reqfd-%d) sent\n", __func__,
-							req->request_fd);
+		req->request_fd);
 }
 
 void mtk_imgsys_hw_enqueue(struct mtk_imgsys_dev *imgsys_dev,

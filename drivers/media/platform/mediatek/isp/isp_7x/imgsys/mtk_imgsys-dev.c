@@ -16,7 +16,6 @@
 #include <media/v4l2-event.h>
 #include <dma-iommu.h>
 #include "mtk_imgsys-dev.h"
-#include "mtk-img-ipi.h"
 #include "mtk_header_desc.h"
 
 unsigned int nodes_num;
@@ -313,18 +312,7 @@ static void set_meta_fmt(struct mtk_imgsys_pipe *pipe,
 			 const struct mtk_imgsys_dev_format *dev_fmt)
 {
 	fmt->dataformat = dev_fmt->format;
-
-	if (dev_fmt->buffer_size <= 0) {
-		dev_dbg(pipe->imgsys_dev->dev,
-			"%s: Invalid meta buf size(%u), use default(%u)\n",
-			pipe->desc->name, dev_fmt->buffer_size,
-			MTK_DIP_DEV_META_BUF_DEFAULT_SIZE);
-
-		fmt->buffersize =
-			MTK_DIP_DEV_META_BUF_DEFAULT_SIZE;
-	} else {
-		fmt->buffersize = dev_fmt->buffer_size;
-	}
+	fmt->buffersize = dev_fmt->buffer_size;
 }
 
 void mtk_imgsys_pipe_load_default_fmt(struct mtk_imgsys_pipe *pipe,
@@ -369,9 +357,9 @@ void mtk_imgsys_pipe_try_enqueue(struct mtk_imgsys_pipe *pipe)
 	spin_lock_irqsave(&pipe->pending_job_lock, flag);
 	if (list_empty(&pipe->pipe_job_pending_list)) {
 		spin_unlock_irqrestore(&pipe->pending_job_lock, flag);
-		pr_info("%s: no requests", __func__);
 		return;
 	}
+
 	req = list_first_entry(&pipe->pipe_job_pending_list, struct mtk_imgsys_request, list);
 	list_del(&req->list);
 	pipe->num_pending_jobs--;

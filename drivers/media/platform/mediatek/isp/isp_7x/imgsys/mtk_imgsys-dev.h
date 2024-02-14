@@ -49,7 +49,6 @@
 #define MTK_DIP_DEV_DIP_CAPTURE_NAME		"MTK-ISP-DIP-CAP-V4L2"
 #define MTK_DIP_DEV_DIP_REPROCESS_NAME		"MTK-ISP-DIP-REP-V4L2"
 
-#define MTK_DIP_DEV_META_BUF_DEFAULT_SIZE	(1024 * 128)
 #define MTK_IMGSYS_OPP_SET			2
 #define MTK_IMGSYS_CLK_LEVEL_CNT		5
 #define MTK_IMGSYS_DVFS_GROUP			3
@@ -108,8 +107,6 @@ struct mtk_imgsys_video_device_desc {
 	int default_height;
 	unsigned int dma_port;
 	const struct v4l2_frmsizeenum *frmsizeenum;
-	const struct v4l2_ioctl_ops *ops;
-	const struct vb2_ops *vb2_ops;
 	u32 flags;
 };
 
@@ -226,7 +223,6 @@ struct mtk_imgsys_dev {
 	atomic_t imgsys_enqueue_cnt;
 	/* increase after stream on, decrease when stream off */
 	int imgsys_stream_cnt;
-	int abnormal_stop;
 	/* To serialize request opertion to DIP co-procrosser and hadrware */
 	struct mutex hw_op_lock;
 	/* To restrict the max number of request be send to SCP */
@@ -289,9 +285,6 @@ struct mtk_imgsys_request {
 	atomic_t buf_count;
 	int request_fd;
 };
-
-int mtk_imgsys_dev_media_register(struct device *dev,
-			       struct media_device *media_dev);
 
 void mtk_imgsys_dev_v4l2_release(struct mtk_imgsys_dev *imgsys_dev);
 
@@ -399,6 +392,12 @@ mtk_imgsys_composer_work_to_req(struct work_struct *composer_work)
 	return container_of(composer_work, struct mtk_imgsys_request, composer_work);
 }
 
+static inline struct mtk_imgsys_request*
+mtk_imgsys_runner_work_to_req(struct work_struct *runner_work)
+{
+	return container_of(runner_work, struct mtk_imgsys_request, runner_work);
+}
+
 static inline struct mtk_imgsys_request *
 mtk_imgsys_hw_timeout_work_to_req(struct work_struct *gcetimeout_work)
 {
@@ -411,7 +410,7 @@ mtk_imgsys_hw_timeout_work_to_req(struct work_struct *gcetimeout_work)
 static inline int mtk_imgsys_buf_is_meta(u32 type)
 {
 	return type == V4L2_BUF_TYPE_META_CAPTURE ||
-		type == V4L2_BUF_TYPE_META_OUTPUT;
+	       type == V4L2_BUF_TYPE_META_OUTPUT;
 }
 
 static inline int mtk_imgsys_pipe_get_pipe_from_job_id(int id)

@@ -9,25 +9,7 @@
 #ifndef _MTK_WPE_V4L2_VNODE_H_
 #define _MTK_WPE_V4L2_VNODE_H_
 
-/*#include <linux/platform_device.h>
- * #include <linux/module.h>
- * #include <linux/of_device.h>
- * #include <linux/pm_runtime.h>
- * #include <linux/remoteproc.h>
- * #include <linux/remoteproc/mtk_scp.h>
- */
-#include <linux/videodev2.h>
-#include <media/videobuf2-dma-contig.h>
-#include <media/v4l2-ioctl.h>
-#include <media/v4l2-subdev.h>
-#include <media/v4l2-event.h>
 #include "mtk_imgsys-dev.h"
-#include "mtk_imgsys-hw.h"
-
-#include "mtk_imgsys_v4l2.h"
-#include "mtk_header_desc.h"
-
-#define defaultdesc 0
 
 #define MTK_WPE_OUTPUT_MIN_WIDTH		2U
 #define MTK_WPE_OUTPUT_MIN_HEIGHT		2U
@@ -46,7 +28,6 @@
 #define MTK_WPE_CAPTURE_MIN_HEIGHT		2U
 #define MTK_WPE_CAPTURE_MAX_WIDTH		18472U
 #define MTK_WPE_CAPTURE_MAX_HEIGHT		13856U
-
 
 static const struct mtk_imgsys_dev_format wpe_wpei_fmts[] = {
 	/* YUV420, 2 plane 8 bit */
@@ -107,7 +88,6 @@ static const struct mtk_imgsys_dev_format wpe_veci_fmts[] = {
 		.num_cplanes = 2,
 	},
 };
-
 
 static const struct mtk_imgsys_dev_format wpe_pspi_fmts[] = {
 	{
@@ -241,10 +221,7 @@ static const struct mtk_imgsys_video_device_desc wpe_setting[] = {
 		.num_fmts = ARRAY_SIZE(wpe_wpei_fmts),
 		.default_width = MTK_WPE_OUTPUT_MAX_WIDTH,
 		.default_height = MTK_WPE_OUTPUT_MAX_HEIGHT,
-		.dma_port = 0,
 		.frmsizeenum = &wpe_in_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "WPE main image input",
 	},
 	{
@@ -259,10 +236,7 @@ static const struct mtk_imgsys_video_device_desc wpe_setting[] = {
 		.num_fmts = ARRAY_SIZE(wpe_veci_fmts),
 		.default_width = MTK_WPE_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_WPE_CAPTURE_MAX_HEIGHT,
-		.dma_port = 1,
 		.frmsizeenum = &wpe_in_map_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "WarpMap input",
 	},
 	{
@@ -277,10 +251,7 @@ static const struct mtk_imgsys_video_device_desc wpe_setting[] = {
 		.num_fmts = ARRAY_SIZE(wpe_pspi_fmts),
 		.default_width = MTK_WPE_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_WPE_CAPTURE_MAX_HEIGHT,
-		.dma_port = 2,
 		.frmsizeenum = &wpe_in_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "PSP coef. table input",
 	},
 	/* WPE_EIS Output Video Node */
@@ -296,10 +267,7 @@ static const struct mtk_imgsys_video_device_desc wpe_setting[] = {
 		.num_fmts = ARRAY_SIZE(wpe_wpeo_fmts),
 		.default_width = MTK_WPE_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_WPE_CAPTURE_MAX_HEIGHT,
-		.dma_port = 0,
 		.frmsizeenum = &wpe_out_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "WPE image output",
 	},
 	{
@@ -314,10 +282,7 @@ static const struct mtk_imgsys_video_device_desc wpe_setting[] = {
 		.num_fmts = ARRAY_SIZE(wpe_msko_fmts),
 		.default_width = MTK_WPE_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_WPE_CAPTURE_MAX_HEIGHT,
-		.dma_port = 1,
 		.frmsizeenum = &wpe_out_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "WPE valid map output",
 	},
 	{
@@ -332,10 +297,7 @@ static const struct mtk_imgsys_video_device_desc wpe_setting[] = {
 		.num_fmts = ARRAY_SIZE(wpe_wpei_fmts),
 		.default_width = MTK_WPE_OUTPUT_MAX_WIDTH,
 		.default_height = MTK_WPE_OUTPUT_MAX_HEIGHT,
-		.dma_port = 0,
 		.frmsizeenum = &wpe_in_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "WPE main image input",
 	},
 	{
@@ -350,10 +312,7 @@ static const struct mtk_imgsys_video_device_desc wpe_setting[] = {
 		.num_fmts = ARRAY_SIZE(wpe_veci_fmts),
 		.default_width = MTK_WPE_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_WPE_CAPTURE_MAX_HEIGHT,
-		.dma_port = 1,
 		.frmsizeenum = &wpe_in_map_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "WarpMap input",
 	},
 	{
@@ -368,10 +327,7 @@ static const struct mtk_imgsys_video_device_desc wpe_setting[] = {
 		.num_fmts = ARRAY_SIZE(wpe_pspi_fmts),
 		.default_width = MTK_WPE_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_WPE_CAPTURE_MAX_HEIGHT,
-		.dma_port = 2,
 		.frmsizeenum = &wpe_in_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "PSP coef. table input",
 	},
 	/* WPE_TNR Output Video Node */
@@ -387,10 +343,7 @@ static const struct mtk_imgsys_video_device_desc wpe_setting[] = {
 		.num_fmts = ARRAY_SIZE(wpe_wpeo_fmts),
 		.default_width = MTK_WPE_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_WPE_CAPTURE_MAX_HEIGHT,
-		.dma_port = 0,
 		.frmsizeenum = &wpe_out_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "WPE image output",
 	},
 	{
@@ -405,10 +358,7 @@ static const struct mtk_imgsys_video_device_desc wpe_setting[] = {
 		.num_fmts = ARRAY_SIZE(wpe_msko_fmts),
 		.default_width = MTK_WPE_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_WPE_CAPTURE_MAX_HEIGHT,
-		.dma_port = 1,
 		.frmsizeenum = &wpe_out_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "WPE valid map output",
 	},
 };

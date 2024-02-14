@@ -9,18 +9,7 @@
 #ifndef _MTK_PQDIP_V4L2_VNODE_H_
 #define _MTK_PQDIP_V4L2_VNODE_H_
 
-#include <linux/videodev2.h>
-#include <media/videobuf2-dma-contig.h>
-#include <media/v4l2-ioctl.h>
-#include <media/v4l2-subdev.h>
-#include <media/v4l2-event.h>
 #include "mtk_imgsys-dev.h"
-#include "mtk_imgsys-hw.h"
-
-#include "mtk_imgsys_v4l2.h"
-#include "mtk_header_desc.h"
-
-#define defaultdesc 0
 
 #define MTK_PQDIP_OUTPUT_MIN_WIDTH		2U
 #define MTK_PQDIP_OUTPUT_MIN_HEIGHT		2U
@@ -96,10 +85,7 @@ static const struct mtk_imgsys_video_device_desc pqdip_setting[] = {
 		.num_fmts = ARRAY_SIZE(pqdip_pimgi_fmts),
 		.default_width = MTK_PQDIP_OUTPUT_MAX_WIDTH,
 		.default_height = MTK_PQDIP_OUTPUT_MAX_HEIGHT,
-		.dma_port = 0,
 		.frmsizeenum = &pqdip_in_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Imgi image source",
 	},
 	/* Output Video Node */
@@ -115,10 +101,7 @@ static const struct mtk_imgsys_video_device_desc pqdip_setting[] = {
 		.num_fmts = ARRAY_SIZE(pqdip_wroto_fmts),
 		.default_width = MTK_PQDIP_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_PQDIP_CAPTURE_MAX_WIDTH,
-		.dma_port = 0,
 		.frmsizeenum = &pqdip_out_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Output quality enhanced image",
 	},
 	{
@@ -133,10 +116,7 @@ static const struct mtk_imgsys_video_device_desc pqdip_setting[] = {
 		.num_fmts = ARRAY_SIZE(pqdip_wroto_fmts),
 		.default_width = MTK_PQDIP_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_PQDIP_CAPTURE_MAX_WIDTH,
-		.dma_port = 1,
 		.frmsizeenum = &pqdip_out_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Output quality enhanced image",
 	},
 	{
@@ -151,10 +131,7 @@ static const struct mtk_imgsys_video_device_desc pqdip_setting[] = {
 		.num_fmts = ARRAY_SIZE(pqdip_tccso_fmts),
 		.default_width = MTK_PQDIP_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_PQDIP_CAPTURE_MAX_WIDTH,
-		.dma_port = 2,
 		.frmsizeenum = &pqdip_out_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Output tone curve statistics",
 	},
 	{
@@ -169,10 +146,7 @@ static const struct mtk_imgsys_video_device_desc pqdip_setting[] = {
 		.num_fmts = ARRAY_SIZE(pqdip_tccso_fmts),
 		.default_width = MTK_PQDIP_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_PQDIP_CAPTURE_MAX_WIDTH,
-		.dma_port = 3,
 		.frmsizeenum = &pqdip_out_frmsizeenum,
-		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
-		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Output tone curve statistics",
 	},
 };

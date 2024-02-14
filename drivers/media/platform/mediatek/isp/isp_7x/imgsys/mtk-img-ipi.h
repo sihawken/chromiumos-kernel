@@ -7,40 +7,18 @@
 #define __MTK_IMG_IPI_H__
 
 #include <linux/types.h>
-#include <linux/time.h>
 #include <mtk_header_desc.h>
-
-#ifndef __KERNEL__
-#define BIT(nr)	(1UL << (nr))
-typedef u_int8_t u8;
-typedef int8_t s8;
-typedef u_int16_t u16;
-typedef int16_t s16;
-typedef u_int32_t u32;
-typedef int32_t s32;
-typedef u_int64_t u64;
-typedef int64_t s64;
-#endif
 
 /* updated in W1948.1 */
 #define HEADER_VER 19481
 
 /* ISP-MDP generic input information */
 #define MTK_V4L2_BATCH_MODE_SUPPORT	1
-#define MTK_V4L2_SKIP_TILE_SUPPORT	0
-#define MTK_V4L2_CTRL_META_SUPPORT	1
-
-/* TODO */
-#define IMG_MAX_HW_INPUTS	3
-
-#define IMG_MAX_HW_OUTPUTS	4
 
 #if defined(IMGSYS_VER_ISP71)
 #define IMG_MAX_HW_DMAS		72
 #define IMG_MODULE_SET 5
 #endif
-
-#define IMG_MAX_PLANES		3
 
 #define IMG_IPI_INIT    1
 #define IMG_IPI_DEINIT  2
