@@ -15,6 +15,7 @@
 #include "intel_pps.h"
 #include "intel_tc.h"
 
+<<<<<<< HEAD   (1d93a9 FIXUP: CHROMIUM: kvm: x86: paravirt sched framework)
 #define AUX_CH_NAME_BUFSIZE	6
 
 static const char *aux_ch_name(struct drm_i915_private *i915,
@@ -30,6 +31,8 @@ static const char *aux_ch_name(struct drm_i915_private *i915,
 	return buf;
 }
 
+=======
+>>>>>>> BRANCH (a5af6a UPSTREAM: fbdev/acornfb: Fix name of fb_ops initializer macr)
 u32 intel_dp_aux_pack(const u8 *src, int src_bytes)
 {
 	int i;
@@ -866,17 +869,30 @@ enum aux_ch intel_dp_aux_ch(struct intel_encoder *encoder)
 	other = get_encoder_by_aux_ch(encoder, aux_ch);
 	if (other) {
 		drm_dbg_kms(&i915->drm,
+<<<<<<< HEAD   (1d93a9 FIXUP: CHROMIUM: kvm: x86: paravirt sched framework)
 			    "[ENCODER:%d:%s] AUX CH %s already claimed by [ENCODER:%d:%s]\n",
 			    encoder->base.base.id, encoder->base.name,
 			    aux_ch_name(i915, buf, sizeof(buf), aux_ch),
+=======
+			    "[ENCODER:%d:%s] AUX CH %c already claimed by [ENCODER:%d:%s]\n",
+			    encoder->base.base.id, encoder->base.name, aux_ch_name(aux_ch),
+>>>>>>> BRANCH (a5af6a UPSTREAM: fbdev/acornfb: Fix name of fb_ops initializer macr)
 			    other->base.base.id, other->base.name);
 		return AUX_CH_NONE;
 	}
 
 	drm_dbg_kms(&i915->drm,
+<<<<<<< HEAD   (1d93a9 FIXUP: CHROMIUM: kvm: x86: paravirt sched framework)
 		    "[ENCODER:%d:%s] Using AUX CH %s (%s)\n",
+=======
+		    "[ENCODER:%d:%s] Using AUX CH %c (%s)\n",
+>>>>>>> BRANCH (a5af6a UPSTREAM: fbdev/acornfb: Fix name of fb_ops initializer macr)
 		    encoder->base.base.id, encoder->base.name,
+<<<<<<< HEAD   (1d93a9 FIXUP: CHROMIUM: kvm: x86: paravirt sched framework)
 		    aux_ch_name(i915, buf, sizeof(buf), aux_ch), source);
+=======
+		    aux_ch_name(aux_ch), source);
+>>>>>>> BRANCH (a5af6a UPSTREAM: fbdev/acornfb: Fix name of fb_ops initializer macr)
 
 	return aux_ch;
 }
