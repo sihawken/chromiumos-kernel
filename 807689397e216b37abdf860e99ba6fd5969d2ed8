@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9229cea_f69ee4bd",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 5708,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2024-02-16T14:08:08Z",
+      "side": 1,
+      "message": "The BUG_ON was added in only downstream in this gerrit series. For upstream there\u0027s no BUG_ON. Also lets continue discussing in [1] \n[1] \nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5223789\n\nI will close this comment",
+      "parentUuid": "6b529b96_9169edca",
+      "revId": "807689397e216b37abdf860e99ba6fd5969d2ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91a0c225_7609dd98",
