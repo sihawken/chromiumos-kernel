@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a78b299d_4aab7d4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-02-16T05:28:49Z",
+      "side": 1,
+      "message": "Tested by Intel in https://issuetracker.google.com/issues/320640006#comment3",
+      "revId": "9353f6a43c3e9fadc9e498e5c3289c44e00a624b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
