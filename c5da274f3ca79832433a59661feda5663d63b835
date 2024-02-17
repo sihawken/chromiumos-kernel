@@ -16,6 +16,23 @@
       "message": "It looks like this could be made into just \"FROMGIT\"?",
       "revId": "c5da274f3ca79832433a59661feda5663d63b835",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c9a373_a1998224",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-02-17T08:45:16Z",
+      "side": 1,
+      "message": "Down the line it\u0027s a tree of dependency for mt8195.dtsi on 6.1 (and less complex for 6.6).\n\nIt\u0027s appreciated if one of you can review those UPSTREAM patches, thanks.",
+      "revId": "c5da274f3ca79832433a59661feda5663d63b835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
