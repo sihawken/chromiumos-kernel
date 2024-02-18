@@ -33,6 +33,23 @@
       "message": "infra failure, try again",
       "revId": "a46afa1ebb897cf78cf4b4826b201f4e5966ac74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c73e2d_c7c6ee0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-02-18T18:43:27Z",
+      "side": 1,
+      "message": "This time it is coreboot build failures :-(. Time to just move forward.",
+      "revId": "a46afa1ebb897cf78cf4b4826b201f4e5966ac74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
