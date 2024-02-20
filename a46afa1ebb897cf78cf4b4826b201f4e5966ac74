@@ -50,6 +50,23 @@
       "message": "This time it is coreboot build failures :-(. Time to just move forward.",
       "revId": "a46afa1ebb897cf78cf4b4826b201f4e5966ac74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdbc0bcf_7f556e2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-02-20T08:10:26Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8755726694759004145) is being automatically retried for the following reasons:\n- Some child builders are now retryable:cherry-cq, corsola-cq, guybrush-cq, rex-slim-cq, skyrim-cq,...\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "a46afa1ebb897cf78cf4b4826b201f4e5966ac74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
