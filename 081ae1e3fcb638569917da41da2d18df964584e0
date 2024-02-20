@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee31a710_7f843d67",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-02-20T21:55:42Z",
+      "side": 1,
+      "message": "There should be an UPSTREAM-TASK bug for this.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "081ae1e3fcb638569917da41da2d18df964584e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22a7efe5_337c8b9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-02-20T21:55:42Z",
+      "side": 1,
+      "message": "LGTM after adding an UPSTREAM-TASK bug.",
+      "revId": "081ae1e3fcb638569917da41da2d18df964584e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3c3b451_c8f79346",
+        "filename": "drivers/gpu/drm/i915/display/intel_panel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-02-20T21:55:42Z",
+      "side": 1,
+      "message": "Review note: compare with the implementation of `intel_panel_highest_mode` in newer kernels which does a similar comparison to find the highest clock.",
+      "range": {
+        "startLine": 122,
+        "startChar": 6,
+        "endLine": 122,
+        "endChar": 50
+      },
+      "revId": "081ae1e3fcb638569917da41da2d18df964584e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
