@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41ed3872_37f118b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310243
+      },
+      "writtenOn": "2024-02-21T17:58:45Z",
+      "side": 1,
+      "message": "Cherry-pick not needed, we don\u0027t use kernel 6.1 for CfMs.",
+      "revId": "b424274996555580cff65f4dc57c0325d9db9e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
