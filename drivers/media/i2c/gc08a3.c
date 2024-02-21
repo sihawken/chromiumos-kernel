@@ -6,15 +6,13 @@
  *
  * Zhi Mao <zhi.mao@mediatek.com>
  */
-#include <asm/unaligned.h>
 #include <linux/clk.h>
 #include <linux/delay.h>
 #include <linux/gpio/consumer.h>
-#include <linux/i2c.h>
-#include <linux/module.h>
 #include <linux/pm_runtime.h>
 #include <linux/regulator/consumer.h>
-#include <media/media-entity.h>
+#include <linux/units.h>
+
 #include <media/v4l2-cci.h>
 #include <media/v4l2-ctrls.h>
 #include <media/v4l2-event.h>
@@ -50,13 +48,13 @@
 #define GC08A3_NATIVE_WIDTH 3264
 #define GC08A3_NATIVE_HEIGHT 2448
 
-#define GC08A3_DEFAULT_CLK_FREQ 24000000
+#define GC08A3_DEFAULT_CLK_FREQ (24 * HZ_PER_MHZ)
 #define GC08A3_MBUS_CODE MEDIA_BUS_FMT_SRGGB10_1X10
 #define GC08A3_DATA_LANES 4
 
 #define GC08A3_RGB_DEPTH 10
 
-#define GC08A3_SLEEP_US  2000
+#define GC08A3_SLEEP_US  (2 * USEC_PER_MSEC)
 
 static const char *const gc08a3_test_pattern_menu[] = {
 	"No Pattern", "Solid Black", "Colour Bar", "Solid White",
@@ -64,8 +62,8 @@ static const char *const gc08a3_test_pattern_menu[] = {
 };
 
 static const s64 gc08a3_link_freq_menu_items[] = {
-	336000000ULL,
-	207000000ULL,
+	(336 * HZ_PER_MHZ),
+	(207 * HZ_PER_MHZ),
 };
 
 static const char *const gc08a3_supply_name[] = {
@@ -602,7 +600,7 @@ static int gc08a3_power_on(struct device *dev)
 
 	fsleep(GC08A3_SLEEP_US);
 
-	gpiod_set_value_cansleep(gc08a3->reset_gpio, 1);
+	gpiod_set_value_cansleep(gc08a3->reset_gpio, 0);
 	fsleep(GC08A3_SLEEP_US);
 
 	return 0;
@@ -614,7 +612,7 @@ static int gc08a3_power_off(struct device *dev)
 	struct gc08a3 *gc08a3 = to_gc08a3(sd);
 
 	clk_disable_unprepare(gc08a3->xclk);
-	gpiod_set_value_cansleep(gc08a3->reset_gpio, 0);
+	gpiod_set_value_cansleep(gc08a3->reset_gpio, 1);
 	regulator_bulk_disable(ARRAY_SIZE(gc08a3_supply_name),
 			       gc08a3->supplies);
 
@@ -1337,13 +1335,13 @@ static const struct of_device_id gc08a3_of_match[] = {
 MODULE_DEVICE_TABLE(of, gc08a3_of_match);
 
 static const struct dev_pm_ops gc08a3_pm_ops = {
-	SET_RUNTIME_PM_OPS(gc08a3_power_off, gc08a3_power_on, NULL)
+	RUNTIME_PM_OPS(gc08a3_power_off, gc08a3_power_on, NULL)
 };
 
 static struct i2c_driver gc08a3_i2c_driver = {
 	.driver = {
 		.of_match_table = gc08a3_of_match,
-		.pm = &gc08a3_pm_ops,
+		.pm = pm_ptr(&gc08a3_pm_ops),
 		.name  = "gc08a3",
 	},
 	.probe_new  = gc08a3_probe,

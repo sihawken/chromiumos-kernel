@@ -6,15 +6,13 @@
  *
  * Zhi Mao <zhi.mao@mediatek.com>
  */
-#include <asm/unaligned.h>
 #include <linux/clk.h>
 #include <linux/delay.h>
 #include <linux/gpio/consumer.h>
-#include <linux/i2c.h>
-#include <linux/module.h>
 #include <linux/pm_runtime.h>
 #include <linux/regulator/consumer.h>
-#include <media/media-entity.h>
+#include <linux/units.h>
+
 #include <media/v4l2-cci.h>
 #include <media/v4l2-ctrls.h>
 #include <media/v4l2-event.h>
@@ -50,7 +48,7 @@
 #define GC05A2_NATIVE_WIDTH 2592
 #define GC05A2_NATIVE_HEIGHT 1944
 
-#define GC05A2_DEFAULT_CLK_FREQ 24000000
+#define GC05A2_DEFAULT_CLK_FREQ (24 * HZ_PER_MHZ)
 #define GC05A2_MBUS_CODE MEDIA_BUS_FMT_SGRBG10_1X10
 #define GC05A2_DATA_LANES 2
 #define GC05A2_RGB_DEPTH 10
@@ -64,8 +62,8 @@ static const char *const gc05a2_test_pattern_menu[] = {
 };
 
 static const s64 gc05a2_link_freq_menu_items[] = {
-	448000000ULL,
-	224000000ULL,
+	(448 * HZ_PER_MHZ),
+	(224 * HZ_PER_MHZ),
 };
 
 static const char *const gc05a2_supply_name[] = {
@@ -660,7 +658,7 @@ static int gc05a2_power_on(struct device *dev)
 
 	fsleep(GC05A2_SLEEP_US);
 
-	gpiod_set_value_cansleep(gc05a2->reset_gpio, 1);
+	gpiod_set_value_cansleep(gc05a2->reset_gpio, 0);
 	fsleep(GC05A2_SLEEP_US);
 
 	return 0;
@@ -672,7 +670,7 @@ static int gc05a2_power_off(struct device *dev)
 	struct gc05a2 *gc05a2 = to_gc05a2(sd);
 
 	clk_disable_unprepare(gc05a2->xclk);
-	gpiod_set_value_cansleep(gc05a2->reset_gpio, 0);
+	gpiod_set_value_cansleep(gc05a2->reset_gpio, 1);
 	regulator_bulk_disable(ARRAY_SIZE(gc05a2_supply_name),
 			       gc05a2->supplies);
 
@@ -1397,13 +1395,13 @@ static const struct of_device_id gc05a2_of_match[] = {
 MODULE_DEVICE_TABLE(of, gc05a2_of_match);
 
 static const struct dev_pm_ops gc05a2_pm_ops = {
-	SET_RUNTIME_PM_OPS(gc05a2_power_off, gc05a2_power_on, NULL)
+	RUNTIME_PM_OPS(gc05a2_power_off, gc05a2_power_on, NULL)
 };
 
 static struct i2c_driver gc05a2_i2c_driver = {
 	.driver = {
 		.of_match_table = gc05a2_of_match,
-		.pm = &gc05a2_pm_ops,
+		.pm = pm_ptr(&gc05a2_pm_ops),
 		.name  = "gc05a2",
 	},
 	.probe_new  = gc05a2_probe,
