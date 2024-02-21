@@ -29,6 +29,7 @@ SCHED_FEAT(ENFORCE_ELIGIBILITY, false)
 SCHED_FEAT(PLACE_LAG, false)
 SCHED_FEAT(PLACE_DEADLINE_INITIAL, false)
 SCHED_FEAT(RUN_TO_PARITY, false)
+SCHED_FEAT(DEADLINE_LOAD_BALANCING, false)
 
 /*
  * Prefer to schedule the task we woke last (assuming it failed

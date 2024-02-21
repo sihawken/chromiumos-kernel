@@ -886,14 +886,14 @@ static struct sched_entity *__pick_next_entity(struct sched_entity *se)
  *
  * Which allows an EDF like search on (sub)trees.
  */
-static struct sched_entity *__pick_eevdf(struct cfs_rq *cfs_rq)
+static struct sched_entity *__pick_eevdf(struct cfs_rq *cfs_rq, bool ignore_curr)
 {
 	struct rb_node *node = cfs_rq->tasks_timeline.rb_root.rb_node;
 	struct sched_entity *curr = cfs_rq->curr;
 	struct sched_entity *best = NULL;
 	struct sched_entity *best_left = NULL;
 
-	if (curr && (!curr->on_rq || !entity_eligible(cfs_rq, curr)))
+	if (curr && (!curr->on_rq || !entity_eligible(cfs_rq, curr) || ignore_curr))
 		curr = NULL;
 	best = curr;
 
@@ -980,9 +980,9 @@ static struct sched_entity *__pick_eevdf(struct cfs_rq *cfs_rq)
 	return NULL;
 }
 
-static struct sched_entity *pick_eevdf(struct cfs_rq *cfs_rq)
+static struct sched_entity *pick_eevdf(struct cfs_rq *cfs_rq, bool ignore_curr)
 {
-	struct sched_entity *se = __pick_eevdf(cfs_rq);
+	struct sched_entity *se = __pick_eevdf(cfs_rq, ignore_curr);
 
 	if (!se) {
 		struct sched_entity *left = __pick_first_entity(cfs_rq);
@@ -5328,7 +5328,7 @@ pick_cfs(struct cfs_rq *cfs_rq, struct sched_entity *curr)
  * 4) do not run the "skip" process, if something else is available
  */
 static struct sched_entity *
-pick_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *curr)
+pick_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *curr, bool ignore_curr)
 {
 	if (!sysctl_sched_use_eevdf)
 		return pick_cfs(cfs_rq, curr);
@@ -5339,7 +5339,7 @@ pick_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *curr)
 	    cfs_rq->next && entity_eligible(cfs_rq, cfs_rq->next))
 		return cfs_rq->next;
 
-	return pick_eevdf(cfs_rq);
+	return pick_eevdf(cfs_rq, ignore_curr);
 }
 
 static bool check_cfs_rq_runtime(struct cfs_rq *cfs_rq);
@@ -8076,7 +8076,7 @@ static void check_preempt_wakeup(struct rq *rq, struct task_struct *p, int wake_
 				set_next_buddy(pse);
 			goto preempt;
 		}
-	} else if (pick_eevdf(cfs_rq) == pse) {
+	} else if (pick_eevdf(cfs_rq, false) == pse) {
 			goto preempt;
 	}
 
@@ -8104,7 +8104,7 @@ preempt:
 }
 
 #ifdef CONFIG_SMP
-static struct task_struct *pick_task_fair(struct rq *rq)
+static struct task_struct *__pick_task_fair(struct rq *rq, bool ignore_curr)
 {
 	struct sched_entity *se;
 	struct cfs_rq *cfs_rq;
@@ -8128,11 +8128,21 @@ again:
 				goto again;
 		}
 
-		se = pick_next_entity(cfs_rq, curr);
+		se = pick_next_entity(cfs_rq, curr, ignore_curr);
+		if (!se) {
+			SCHED_WARN_ON(ignore_curr != true);
+			return NULL;
+		}
+
 		cfs_rq = group_cfs_rq(se);
 	} while (cfs_rq);
 
 	return task_of(se);
+}
+
+static struct task_struct *pick_task_fair(struct rq *rq)
+{
+	return __pick_task_fair(rq, false);
 }
 #endif
 
@@ -8191,7 +8201,7 @@ again:
 			}
 		}
 
-		se = pick_next_entity(cfs_rq, curr);
+		se = pick_next_entity(cfs_rq, curr, false);
 		cfs_rq = group_cfs_rq(se);
 	} while (cfs_rq);
 
@@ -8230,7 +8240,7 @@ simple:
 		put_prev_task(rq, prev);
 
 	do {
-		se = pick_next_entity(cfs_rq, NULL);
+		se = pick_next_entity(cfs_rq, NULL, false);
 		set_next_entity(cfs_rq, se);
 		cfs_rq = group_cfs_rq(se);
 	} while (cfs_rq);
@@ -8830,7 +8840,18 @@ static int detach_tasks(struct lb_env *env)
 		if (env->idle != CPU_NOT_IDLE && env->src_rq->nr_running <= 1)
 			break;
 
-		p = list_last_entry(tasks, struct task_struct, se.group_node);
+		if (sysctl_sched_use_eevdf && sched_feat(DEADLINE_LOAD_BALANCING)) {
+			// For this advanced load balancing pick the task with the
+			// soonest deadline.
+			p = NULL;
+			p = __pick_task_fair(env->src_rq, true);
+			// The reason p is NULL is because we ignored curr above. This
+			// means that curr is the only option, set it here.
+			if (!p)
+				p = list_last_entry(tasks, struct task_struct, se.group_node);
+		} else {
+			p = list_last_entry(tasks, struct task_struct, se.group_node);
+		}
 
 		env->loop++;
 		/* We've more or less seen every task there is, call it quits */
