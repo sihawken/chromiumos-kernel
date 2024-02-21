@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc0458a5_bd2d5397",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310243
+      },
+      "writtenOn": "2024-02-21T17:55:41Z",
+      "side": 1,
+      "message": "This didn\u0027t cherry-pick cleanly. Also we\u0027re not using kernel 6.1 on CfMs, so I think we can ignore this cherry-pick.",
+      "revId": "20272a54f830a235733e21b069ff6b45f88f554f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
