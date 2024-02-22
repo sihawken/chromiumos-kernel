@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8b164f_565d2cf4",
+        "filename": "drivers/gpu/drm/msm/disp/dpu1/dpu_kms.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2024-02-22T19:56:44Z",
+      "side": 0,
+      "message": "Keep both latest Cros and Stable changes.",
+      "revId": "110f4abb3cee6271a7aba1f225f40fd8d3c9f6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "966865dd_92b67e43",
+        "filename": "net/netfilter/ipset/ip_set_list_set.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2024-02-22T19:56:44Z",
+      "side": 0,
+      "message": "Resolved following upstream linux.",
+      "revId": "110f4abb3cee6271a7aba1f225f40fd8d3c9f6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ba56fe_25a35307",
+        "filename": "sound/pci/hda/hda_intel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2529,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2024-02-22T19:56:44Z",
+      "side": 0,
+      "message": "Keep both cros and stable changes.",
+      "revId": "110f4abb3cee6271a7aba1f225f40fd8d3c9f6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
