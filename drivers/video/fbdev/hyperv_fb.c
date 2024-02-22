@@ -438,7 +438,12 @@ static void synthvid_deferred_io(struct fb_info *p, struct list_head *pagereflis
 	 * value to yres.
 	 */
 	list_for_each_entry(pageref, pagereflist, list) {
+<<<<<<< HEAD   (f7e169 UPSTREAM: Revert "workqueue: Override implicit ordered attri)
 		start = pageref->offset;
+=======
+		struct page *page = pageref->page;
+		start = page->index << PAGE_SHIFT;
+>>>>>>> BRANCH (ae7005 Linux 5.15.149-rc1)
 		end = start + PAGE_SIZE - 1;
 		y1 = start / p->fix.line_length;
 		y2 = end / p->fix.line_length;

@@ -38,7 +38,12 @@
  */
 #define DPU_DEBUG_DRIVER(fmt, ...) DRM_DEBUG_DRIVER(fmt, ##__VA_ARGS__)
 
+<<<<<<< HEAD   (f7e169 UPSTREAM: Revert "workqueue: Override implicit ordered attri)
 #define DPU_ERROR(fmt, ...) DRM_ERROR(fmt, ##__VA_ARGS__)
+=======
+#define DPU_ERROR(fmt, ...) pr_err("[dpu error]" fmt, ##__VA_ARGS__)
+#define DPU_ERROR_RATELIMITED(fmt, ...) pr_err_ratelimited("[dpu error]" fmt, ##__VA_ARGS__)
+>>>>>>> BRANCH (ae7005 Linux 5.15.149-rc1)
 
 /**
  * ktime_compare_safe - compare two ktime structures

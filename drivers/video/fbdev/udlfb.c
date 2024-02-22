@@ -812,6 +812,11 @@ static void dlfb_dpy_deferred_io(struct fb_info *info, struct list_head *pageref
 
 	/* walk the written page list and render each to device */
 	list_for_each_entry(pageref, pagereflist, list) {
+<<<<<<< HEAD   (f7e169 UPSTREAM: Revert "workqueue: Override implicit ordered attri)
+=======
+		struct page *cur = pageref->page;
+
+>>>>>>> BRANCH (ae7005 Linux 5.15.149-rc1)
 		if (dlfb_render_hline(dlfb, &urb, (char *) info->fix.smem_start,
 				      &cmd, pageref->offset, PAGE_SIZE,
 				      &bytes_identical, &bytes_sent))

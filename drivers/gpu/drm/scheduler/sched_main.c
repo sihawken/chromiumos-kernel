@@ -841,10 +841,14 @@ drm_sched_get_cleanup_job(struct drm_gpu_scheduler *sched)
 
 		if (next) {
 			next->s_fence->scheduled.timestamp =
+<<<<<<< HEAD   (f7e169 UPSTREAM: Revert "workqueue: Override implicit ordered attri)
 				job->s_fence->finished.timestamp;
 			/* start TO timer for next job */
 			drm_sched_start_timeout(sched);
 		}
+=======
+				dma_fence_timestamp(&job->s_fence->finished);
+>>>>>>> BRANCH (ae7005 Linux 5.15.149-rc1)
 	} else {
 		job = NULL;
 	}

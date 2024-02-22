@@ -747,10 +747,17 @@ static void drm_fb_helper_memory_range_to_clip(struct fb_info *info, off_t off, 
  */
 void drm_fb_helper_deferred_io(struct fb_info *info, struct list_head *pagereflist)
 {
+<<<<<<< HEAD   (f7e169 UPSTREAM: Revert "workqueue: Override implicit ordered attri)
 	unsigned long start, end, min_off, max_off;
 	struct fb_deferred_io_pageref *pageref;
 	struct drm_rect damage_area;
+=======
+	unsigned long start, end, min, max;
+	struct fb_deferred_io_pageref *pageref;
+	u32 y1, y2;
+>>>>>>> BRANCH (ae7005 Linux 5.15.149-rc1)
 
+<<<<<<< HEAD   (f7e169 UPSTREAM: Revert "workqueue: Override implicit ordered attri)
 	min_off = ULONG_MAX;
 	max_off = 0;
 	list_for_each_entry(pageref, pagereflist, list) {
@@ -758,6 +765,15 @@ void drm_fb_helper_deferred_io(struct fb_info *info, struct list_head *pagerefli
 		end = start + PAGE_SIZE;
 		min_off = min(min_off, start);
 		max_off = max(max_off, end);
+=======
+	min = ULONG_MAX;
+	max = 0;
+	list_for_each_entry(pageref, pagereflist, list) {
+		start = pageref->offset;
+		end = start + PAGE_SIZE - 1;
+		min = min(min, start);
+		max = max(max, end);
+>>>>>>> BRANCH (ae7005 Linux 5.15.149-rc1)
 	}
 	if (min_off >= max_off)
 		return;

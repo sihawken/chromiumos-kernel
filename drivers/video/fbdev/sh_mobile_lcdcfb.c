@@ -445,7 +445,12 @@ static int sh_mobile_lcdc_sginit(struct fb_info *info, struct list_head *pageref
 	sg_init_table(ch->sglist, nr_pages_max);
 
 	list_for_each_entry(pageref, pagereflist, list) {
+<<<<<<< HEAD   (f7e169 UPSTREAM: Revert "workqueue: Override implicit ordered attri)
 		sg_set_page(&ch->sglist[nr_pages++], pageref->page, PAGE_SIZE, 0);
+=======
+		struct page *page = pageref->page;
+		sg_set_page(&ch->sglist[nr_pages++], page, PAGE_SIZE, 0);
+>>>>>>> BRANCH (ae7005 Linux 5.15.149-rc1)
 	}
 
 	return nr_pages;

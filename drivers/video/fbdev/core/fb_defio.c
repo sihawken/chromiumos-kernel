@@ -148,7 +148,22 @@ static vm_fault_t fb_deferred_io_track_page(struct fb_info *info, unsigned long 
 {
 	struct fb_deferred_io *fbdefio = info->fbdefio;
 	struct fb_deferred_io_pageref *pageref;
+<<<<<<< HEAD   (f7e169 UPSTREAM: Revert "workqueue: Override implicit ordered attri)
 	vm_fault_t ret;
+=======
+	unsigned long offset;
+	vm_fault_t ret;
+
+	offset = (vmf->address - vmf->vma->vm_start);
+
+	/* this is a callback we get when userspace first tries to
+	write to the page. we schedule a workqueue. that workqueue
+	will eventually mkclean the touched pages and execute the
+	deferred framebuffer IO. then if userspace touches a page
+	again, we repeat the same scheme */
+
+	file_update_time(vmf->vma->vm_file);
+>>>>>>> BRANCH (ae7005 Linux 5.15.149-rc1)
 
 	/* protect against the workqueue changing the page list */
 	mutex_lock(&fbdefio->lock);
@@ -182,6 +197,7 @@ static vm_fault_t fb_deferred_io_track_page(struct fb_info *info, unsigned long 
 err_mutex_unlock:
 	mutex_unlock(&fbdefio->lock);
 	return ret;
+<<<<<<< HEAD   (f7e169 UPSTREAM: Revert "workqueue: Override implicit ordered attri)
 }
 
 /*
@@ -214,6 +230,8 @@ static vm_fault_t fb_deferred_io_mkwrite(struct vm_fault *vmf)
 	struct fb_info *info = vmf->vma->vm_private_data;
 
 	return fb_deferred_io_page_mkwrite(info, vmf);
+=======
+>>>>>>> BRANCH (ae7005 Linux 5.15.149-rc1)
 }
 
 static const struct vm_operations_struct fb_deferred_io_vm_ops = {
@@ -324,7 +342,11 @@ static void fb_deferred_io_lastclose(struct fb_info *info)
 	struct page *page;
 	int i;
 
+<<<<<<< HEAD   (f7e169 UPSTREAM: Revert "workqueue: Override implicit ordered attri)
 	cancel_delayed_work_sync(&info->deferred_work);
+=======
+	flush_delayed_work(&info->deferred_work);
+>>>>>>> BRANCH (ae7005 Linux 5.15.149-rc1)
 
 	/* clear out the mapping that we setup */
 	for (i = 0 ; i < info->fix.smem_len; i += PAGE_SIZE) {

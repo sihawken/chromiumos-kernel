@@ -473,10 +473,18 @@ static void metronomefb_dpy_deferred_io(struct fb_info *info, struct list_head *
 
 	/* walk the written page list and swizzle the data */
 	list_for_each_entry(pageref, pagereflist, list) {
+<<<<<<< HEAD   (f7e169 UPSTREAM: Revert "workqueue: Override implicit ordered attri)
 		unsigned long pgoffset = pageref->offset >> PAGE_SHIFT;
 		cksum = metronomefb_dpy_update_page(par, pageref->offset);
 		par->metromem_img_csum -= par->csum_table[pgoffset];
 		par->csum_table[pgoffset] = cksum;
+=======
+		struct page *cur = pageref->page;
+		cksum = metronomefb_dpy_update_page(par,
+					(cur->index << PAGE_SHIFT));
+		par->metromem_img_csum -= par->csum_table[cur->index];
+		par->csum_table[cur->index] = cksum;
+>>>>>>> BRANCH (ae7005 Linux 5.15.149-rc1)
 		par->metromem_img_csum += cksum;
 	}
 
