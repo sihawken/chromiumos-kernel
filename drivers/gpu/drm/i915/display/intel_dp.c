@@ -473,7 +473,7 @@ static int mtl_max_source_rate(struct intel_dp *intel_dp)
 	if (intel_is_c10phy(i915, phy))
 		return intel_dp_is_edp(intel_dp) ? 675000 : 810000;
 
-	return 2000000;
+	return 810000; /* TODO(b/305140421): Disable UHBR on MTL */
 }
 
 static int vbt_max_link_rate(struct intel_dp *intel_dp)
