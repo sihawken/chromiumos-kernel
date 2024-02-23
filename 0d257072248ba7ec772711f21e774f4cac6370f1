@@ -16,6 +16,41 @@
       "message": "Should we use DRM_ERROR_RATELIMITED here?",
       "revId": "0d257072248ba7ec772711f21e774f4cac6370f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "826cb599_85add9b8",
+        "filename": "drivers/gpu/drm/msm/disp/dpu1/dpu_kms.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-02-23T15:18:20Z",
+      "side": 1,
+      "message": "As with 5.4, it doesn\u0027t really matter. We should not carry the patch that deviates from upstream to start with.",
+      "parentUuid": "7d4c904b_c788693d",
+      "revId": "0d257072248ba7ec772711f21e774f4cac6370f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "175320f4_43c3a190",
+        "filename": "net/netfilter/ipset/ip_set_list_set.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-02-23T15:18:20Z",
+      "side": 1,
+      "message": "Needs to call timer_shutdown_sync",
+      "revId": "0d257072248ba7ec772711f21e774f4cac6370f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
