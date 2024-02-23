@@ -709,6 +709,19 @@ static int dsi_phy_driver_probe(struct platform_device *pdev)
 		goto fail;
 	}
 
+<<<<<<< HEAD   (6c9243 UPSTREAM: crypto: blake2b - Fix clang optimization for ARMv7)
+=======
+	if (phy->cfg->ops.init) {
+		ret = phy->cfg->ops.init(phy);
+		if (ret)
+			goto fail;
+	}
+
+	ret = devm_pm_runtime_enable(&pdev->dev);
+	if (ret)
+		return ret;
+
+>>>>>>> BRANCH (6e1f54 Linux 5.4.269)
 	/* PLL init will call into clk_register which requires
 	 * register access, so we need to enable power and ahb clock.
 	 */

@@ -4,6 +4,17 @@
 
 #include <linux/kernel.h>
 
+<<<<<<< HEAD   (6c9243 UPSTREAM: crypto: blake2b - Fix clang optimization for ARMv7)
+=======
+#define HZ_PER_KHZ		1000UL
+#define KHZ_PER_MHZ		1000UL
+#define HZ_PER_MHZ		1000000UL
+
+#define MILLIWATT_PER_WATT	1000UL
+#define MICROWATT_PER_MILLIWATT	1000UL
+#define MICROWATT_PER_WATT	1000000UL
+
+>>>>>>> BRANCH (6e1f54 Linux 5.4.269)
 #define ABSOLUTE_ZERO_MILLICELSIUS -273150
 
 static inline long milli_kelvin_to_millicelsius(long t)

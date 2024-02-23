@@ -235,9 +235,15 @@ static void nft_rbtree_gc_remove(struct net *net, struct nft_set *set,
 	rb_erase(&rbe->node, &priv->root);
 }
 
+<<<<<<< HEAD   (6c9243 UPSTREAM: crypto: blake2b - Fix clang optimization for ARMv7)
 static const struct nft_rbtree_elem *
 nft_rbtree_gc_elem(const struct nft_set *__set, struct nft_rbtree *priv,
 		   struct nft_rbtree_elem *rbe, u8 genmask)
+=======
+static int nft_rbtree_gc_elem(const struct nft_set *__set,
+			      struct nft_rbtree *priv,
+			      struct nft_rbtree_elem *rbe)
+>>>>>>> BRANCH (6e1f54 Linux 5.4.269)
 {
 	struct nft_set *set = (struct nft_set *)__set;
 	struct rb_node *prev = rb_prev(&rbe->node);
@@ -256,7 +262,7 @@ nft_rbtree_gc_elem(const struct nft_set *__set, struct nft_rbtree *priv,
 	while (prev) {
 		rbe_prev = rb_entry(prev, struct nft_rbtree_elem, node);
 		if (nft_rbtree_interval_end(rbe_prev) &&
-		    nft_set_elem_active(&rbe_prev->ext, genmask))
+		    nft_set_elem_active(&rbe_prev->ext, NFT_GENMASK_ANY))
 			break;
 
 		prev = rb_prev(prev);
@@ -365,6 +371,7 @@ static int __nft_rbtree_insert(const struct net *net, const struct nft_set *set,
 		 */
 		if (nft_set_elem_expired(&rbe->ext) &&
 		    nft_set_elem_active(&rbe->ext, cur_genmask)) {
+<<<<<<< HEAD   (6c9243 UPSTREAM: crypto: blake2b - Fix clang optimization for ARMv7)
 			const struct nft_rbtree_elem *removed_end;
 
 			removed_end = nft_rbtree_gc_elem(set, priv, rbe, genmask);
@@ -373,6 +380,11 @@ static int __nft_rbtree_insert(const struct net *net, const struct nft_set *set,
 
 			if (removed_end == rbe_le || removed_end == rbe_ge)
 				return -EAGAIN;
+=======
+			err = nft_rbtree_gc_elem(set, priv, rbe);
+			if (err < 0)
+				return err;
+>>>>>>> BRANCH (6e1f54 Linux 5.4.269)
 
 			continue;
 		}
