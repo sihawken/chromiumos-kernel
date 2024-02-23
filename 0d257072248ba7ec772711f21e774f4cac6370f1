@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d4c904b_c788693d",
+        "filename": "drivers/gpu/drm/msm/disp/dpu1/dpu_kms.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2024-02-23T14:12:08Z",
+      "side": 1,
+      "message": "Should we use DRM_ERROR_RATELIMITED here?",
+      "revId": "0d257072248ba7ec772711f21e774f4cac6370f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
