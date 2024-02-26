@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e78b5dc8_e65f26e6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-evb.dts",
+        "patchSetId": 20
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-26T02:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8d516c9_e1f46e1a",
+      "range": {
+        "startLine": 76,
+        "startChar": 7,
+        "endLine": 81,
+        "endChar": 0
+      },
+      "revId": "5acdea8e3139a62a91daa30c608ebe916dad59e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bee71d9b_27b2ae7d",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-09T08:01:47Z",
       "side": 1,
       "message": "Drop.",
+      "range": {
+        "startLine": 240,
+        "startChar": 6,
+        "endLine": 245,
+        "endChar": 0
+      },
+      "revId": "5acdea8e3139a62a91daa30c608ebe916dad59e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce400697_aa7c2f37",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dts",
+        "patchSetId": 20
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-26T02:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bee71d9b_27b2ae7d",
       "range": {
         "startLine": 240,
         "startChar": 6,
@@ -171,6 +219,30 @@
       "writtenOn": "2024-01-09T08:01:47Z",
       "side": 1,
       "message": "Drop.",
+      "range": {
+        "startLine": 2570,
+        "startChar": 0,
+        "endLine": 2576,
+        "endChar": 0
+      },
+      "revId": "5acdea8e3139a62a91daa30c608ebe916dad59e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9ab5ac9_5de88ddf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 20
+      },
+      "lineNbr": 2576,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-26T02:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f78010de_d5b1c896",
       "range": {
         "startLine": 2570,
         "startChar": 0,
