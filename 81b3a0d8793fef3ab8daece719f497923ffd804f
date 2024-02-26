@@ -94,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d207a4_2b34b860",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 34
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-26T02:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49563fb5_79d3b093",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "81b3a0d8793fef3ab8daece719f497923ffd804f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8f381b3_1a4d3947",
