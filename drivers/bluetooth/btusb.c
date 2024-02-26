@@ -2926,6 +2926,7 @@ static int btusb_mtk_setup(struct hci_dev *hdev)
 	u32 fw_version = 0;
 	u8 param;
 	struct btmediatek_data *mediatek;
+	static const u8 iso_param[2] = { 0x46, 0x01 };
 
 	calltime = ktime_get();
 
@@ -3001,6 +3002,16 @@ static int btusb_mtk_setup(struct hci_dev *hdev)
 
 		hci_set_msft_opcode(hdev, 0xFD30);
 		hci_set_aosp_capable(hdev);
+
+		/* Setup USB ISO packet size setting */
+		skb = __hci_cmd_sync(hdev, 0xfd98, sizeof(iso_param), iso_param,
+				HCI_INIT_TIMEOUT);
+		if (IS_ERR(skb)) {
+			err = PTR_ERR(skb);
+			bt_dev_err(hdev, "Failed to setup iso packet size (%d)", err);
+			return err;
+		}
+		kfree_skb(skb);
 		goto done;
 	default:
 		bt_dev_err(hdev, "Unsupported hardware variant (%08x)",
