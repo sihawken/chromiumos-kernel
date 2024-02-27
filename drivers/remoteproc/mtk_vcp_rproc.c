@@ -1,0 +1,1528 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (C) 2020 MediaTek Inc.
+ */
+
+#include <linux/device.h>
+#include <linux/init.h>
+#include <linux/module.h>
+#include <linux/platform_device.h>
+#include <linux/vmalloc.h>
+#include <linux/slab.h>
+#include <linux/poll.h>         /* needed by poll */
+#include <linux/mutex.h>
+#include <linux/sched.h>
+#include <linux/interrupt.h>
+#include <linux/suspend.h>
+#include <linux/timer.h>
+#include <linux/notifier.h>
+#include <linux/of.h>
+#include <linux/of_address.h>
+#include <linux/of_irq.h>
+#include <linux/of_fdt.h>
+#include <linux/of_platform.h>
+#include <linux/ioport.h>
+#include <linux/io.h>
+#include <linux/iommu.h>
+#include <linux/dma-mapping.h>
+#include <linux/pm_runtime.h>
+#include <linux/delay.h>
+#include <linux/remoteproc.h>
+#include <soc/mediatek/smi.h>
+#include <linux/rpmsg/mtk_rpmsg.h>
+#include <linux/rpmsg/mtk_vcp_rpmsg.h>
+
+#include "mtk_vcp_reg.h"
+#include "mtk_vcp_rproc.h"
+#include "remoteproc_internal.h"
+
+#if IS_ENABLED(CONFIG_OF_RESERVED_MEM)
+#include <linux/of_reserved_mem.h>
+#include <linux/dma-heap.h>
+#include <uapi/linux/dma-heap.h>
+#include <linux/dma-buf.h>
+#endif
+
+/* vcp ready timeout definition */
+#define VCP_READY_TIMEOUT_MS 3000
+#define WAKE_POLL_TIMES 100
+#define USDELAY_RANGE_MIN 1000
+#define USDELAY_RANGE_MAX 2000
+#define SUSPEND_WAIT_TIMEOUT_US 5000
+#define SUSPEND_IPI_MAGIC 0x87654321
+#define RESUME_IPI_MAGIC 0x12345678
+#define MBOX_COUNT 5
+
+/* vcp ready status for notify*/
+static bool vcp_ready[VCP_CORE_TOTAL];
+static DEFINE_MUTEX(vcp_ready_mutex);
+static DEFINE_MUTEX(vcp_pw_clk_mutex);
+static DEFINE_MUTEX(vcp_A_notify_mutex);
+static DEFINE_MUTEX(vcp_feature_mutex);
+static DEFINE_SPINLOCK(vcp_awake_spinlock);
+
+static int pwclkcnt;
+static bool is_suspending;
+/*vcp awake variable*/
+int vcp_awake_counts[VCP_CORE_TOTAL];
+
+phys_addr_t vcp_mem_base_iova;
+phys_addr_t vcp_mem_logger_iova;
+uint32_t vcp_mem_size;
+uint32_t vcp_mem_logger_size;
+struct mtk_vcpcfg vcpcfg;
+
+struct vcp_work_struct vcp_sys_reset_work;
+struct wakeup_source *vcp_reset_lock;
+static struct workqueue_struct *vcp_workqueue;
+static struct vcp_work_struct vcp_A_notify_work[VCP_CORE_TOTAL];
+static BLOCKING_NOTIFIER_HEAD(mmup_notifier_list);
+static BLOCKING_NOTIFIER_HEAD(vcp_notifier_list);
+
+struct mtk_mbox_device vcp_mboxdev = {
+	.name = "vcp_mboxdev",
+	.pin_recv_table = 0,
+	.pin_send_table = 0,
+	.info_table = 0,
+	.recv_count = 0,
+	.send_count = 0,
+};
+
+struct mtk_ipi_device vcp_ipidev = {
+	.name = "vcp_ipidev",
+	.id = IPI_DEV_VCP,
+	.mbdev = &vcp_mboxdev,
+	.pre_cb = (ipi_tx_cb_t)vcp_awake_lock,
+	.post_cb = (ipi_tx_cb_t)vcp_awake_unlock,
+	.prdata = 0,
+};
+
+static const int vcp_reserve_mblock_remap[] = {
+	VCP_RTOS_MEM_ID,
+	VDEC_MEM_ID,
+	VENC_MEM_ID,
+	VCP_A_LOGGER_MEM_ID,
+};
+
+static struct vcp_reserve_mblock vcp_reserve_mblock[] = {
+	{
+		.num = VCP_RTOS_MEM_ID,
+		.start_phys = 0x0,
+		.start_iova = 0x0,
+		.start_virt = 0x0,
+		.size = 0x0,
+	},
+	{
+		.num = VDEC_MEM_ID,
+		.start_phys = 0x0,
+		.start_iova = 0x0,
+		.start_virt = 0x0,
+		.size = 0x0,
+	},
+	{
+		.num = VENC_MEM_ID,
+		.start_phys = 0x0,
+		.start_iova = 0x0,
+		.start_virt = 0x0,
+		.size = 0x0,
+	},
+	{
+		.num = VCP_A_LOGGER_MEM_ID,
+		.start_phys = 0x0,
+		.start_iova = 0x0,
+		.start_virt = 0x0,
+		.size = 0x0,
+	},
+};
+
+/*vcp feature list*/
+struct vcp_feature_tb feature_table[NUM_FEATURE_ID] = {
+	{
+		.feature    = RTOS_FEATURE_ID,
+		.core_id    = VCP_CORE_TOTAL,
+		.enable     = 0,
+		.sys_id     = VCPSYS_CORE0,
+	},
+	{
+		.feature    = VDEC_FEATURE_ID,
+		.core_id    = VCP_ID,
+		.enable     = 0,
+		.sys_id     = VCPSYS_CORE0,
+	},
+	{
+		.feature    = VENC_FEATURE_ID,
+		.core_id    = VCP_ID,
+		.enable     = 0,
+		.sys_id     = VCPSYS_CORE0,
+	},
+	{
+		.feature    = MMDVFS_MMUP_FEATURE_ID,
+		.core_id    = MMUP_ID,
+		.enable	    = 0,
+		.sys_id     = VCPSYS_CORE0,
+	},
+	{
+		.feature    = MMDVFS_VCP_FEATURE_ID,
+		.core_id    = VCP_ID,
+		.enable	    = 0,
+		.sys_id     = VCPSYS_CORE0,
+	},
+};
+
+/**
+ * vcp_get() - get a reference to VCP.
+ *
+ * @pdev:	the platform device of the module requesting VCP platform
+ *		device for using VCP API.
+ *
+ * Return: Return NULL if failed.  otherwise reference to VCP.
+ **/
+struct mtk_vcp_device *vcp_get(struct platform_device *pdev)
+{
+	struct device *dev = &pdev->dev;
+	struct device_node *vcp_node;
+	struct platform_device *vcp_pdev;
+
+	vcp_node = of_parse_phandle(dev->of_node, "mediatek,vcp", 0);
+	if (!vcp_node) {
+		dev_err(dev, "can't get VCP node\n");
+		return NULL;
+	}
+
+	vcp_pdev = of_find_device_by_node(vcp_node);
+	of_node_put(vcp_node);
+
+	if (WARN_ON(!vcp_pdev)) {
+		dev_err(dev, "VCP pdev failed\n");
+		return NULL;
+	}
+
+	return platform_get_drvdata(vcp_pdev);
+}
+EXPORT_SYMBOL_GPL(vcp_get);
+
+/**
+ * vcp_put() - "free" the VCP
+ *
+ * @scp:	mtk_vcp_device structure from vcp_put().
+ **/
+void vcp_put(struct mtk_vcp_device *vcp)
+{
+	put_device(vcp->dev);
+}
+EXPORT_SYMBOL_GPL(vcp_put);
+
+struct mtk_ipi_device *vcp_get_ipidev(struct mtk_vcp_device *vcp)
+{
+	return vcp->ipi_dev;
+}
+EXPORT_SYMBOL_GPL(vcp_get_ipidev);
+
+struct mtk_vcpcfg get_vcpcfg_data(void)
+{
+	return vcpcfg;
+}
+
+/*
+ * @return: true if vcp is ready for running tasks
+ */
+static bool is_vcp_ready_by_coreid(enum vcp_core_id core_id)
+{
+	switch (core_id) {
+	case VCP_ID:
+		return vcp_ready[VCP_ID];
+	case MMUP_ID:
+		return vcp_ready[MMUP_ID];
+	case VCP_CORE_TOTAL:
+	default:
+		if (vcp_ready[VCP_ID] == true &&
+			vcp_ready[MMUP_ID] == true)
+			return true;
+		else
+			return false;
+	}
+}
+
+static enum vcp_core_id get_core_by_feature(enum feature_id id)
+{
+	int i = 0;
+
+	for (i = 0; i < NUM_FEATURE_ID; i++) {
+		if (feature_table[i].feature == id)
+			return feature_table[i].core_id;
+	}
+
+	return VCP_ID;
+}
+
+static bool is_vcp_ready(enum feature_id id)
+{
+	enum vcp_core_id core_id = get_core_by_feature(id);
+
+	return is_vcp_ready_by_coreid(core_id);
+}
+
+/*
+ * register apps notification
+ * NOTE: this function may be blocked
+ * and should not be called in interrupt context
+ * @param nb:   notifier block struct
+ */
+static void vcp_A_register_notify(enum feature_id id,
+								  struct notifier_block *nb)
+{
+	enum vcp_core_id core_id = get_core_by_feature(id);
+
+	mutex_lock(&vcp_A_notify_mutex);
+	switch (core_id) {
+	case VCP_ID:
+		blocking_notifier_chain_register(&vcp_notifier_list, nb);
+		pr_debug("[VCP] feature %d register vcp notify callback\n", id);
+		if (is_vcp_ready_by_coreid(VCP_ID))
+			nb->notifier_call(nb, VCP_EVENT_READY, NULL);
+		break;
+	case MMUP_ID:
+		blocking_notifier_chain_register(&mmup_notifier_list, nb);
+		pr_debug("[VCP] feature %d register mmup notify callback\n", id);
+		if (is_vcp_ready_by_coreid(MMUP_ID))
+			nb->notifier_call(nb, VCP_EVENT_READY, NULL);
+		break;
+	default:
+		break;
+	}
+	mutex_unlock(&vcp_A_notify_mutex);
+}
+
+/*
+ * unregister apps notification
+ * NOTE: this function may be blocked
+ * and should not be called in interrupt context
+ * @param nb:     notifier block struct
+ */
+static void vcp_A_unregister_notify(enum feature_id id,
+									struct notifier_block *nb)
+{
+	enum vcp_core_id core_id = get_core_by_feature(id);
+
+	mutex_lock(&vcp_A_notify_mutex);
+	switch (core_id) {
+	case VCP_ID:
+		blocking_notifier_chain_unregister(&vcp_notifier_list, nb);
+		pr_debug("[VCP] feature %d unregister vcp notify callback\n", id);
+		break;
+	case MMUP_ID:
+		blocking_notifier_chain_unregister(&mmup_notifier_list, nb);
+		pr_debug("[VCP] feature %d unregister mmup notify callback\n", id);
+		break;
+	default:
+		break;
+	}
+	mutex_unlock(&vcp_A_notify_mutex);
+}
+
+/*
+ * apps notification
+ */
+void vcp_extern_notify(enum vcp_core_id core_id, enum VCP_NOTIFY_EVENT notify_status)
+{
+	pr_debug("[VCP] core id %d %s %d +\n", core_id, __func__, notify_status);
+	switch (core_id) {
+	case VCP_ID:
+		blocking_notifier_call_chain(&vcp_notifier_list, notify_status, NULL);
+		break;
+	case MMUP_ID:
+		blocking_notifier_call_chain(&mmup_notifier_list, notify_status, NULL);
+		break;
+	default:
+		break;
+	}
+	pr_debug("[VCP] core id %d %s %d -\n", core_id, __func__, notify_status);
+}
+
+/*
+ * reset awake counter
+ */
+void vcp_reset_awake_counts(void)
+{
+	int i;
+
+	/* vcp ready static flag initialise */
+	for (i = 0; i < VCP_CORE_TOTAL ; i++)
+		vcp_awake_counts[i] = 0;
+}
+
+static void vcp_wait_awake_count(void)
+{
+	int i = 0;
+	unsigned long spin_flags;
+
+	while (vcp_awake_counts[VCP_ID] != 0 || vcp_awake_counts[MMUP_ID] != 0) {
+		i++;
+		if (i > WAKE_POLL_TIMES) {
+			pr_info("wait vcp_awake_counts timeout %d %d\n",
+				vcp_awake_counts[VCP_ID], vcp_awake_counts[MMUP_ID]);
+			break;
+		}
+		usleep_range(USDELAY_RANGE_MIN, USDELAY_RANGE_MAX);
+	}
+
+	spin_lock_irqsave(&vcp_awake_spinlock, spin_flags);
+	vcp_reset_awake_counts();
+	spin_unlock_irqrestore(&vcp_awake_spinlock, spin_flags);
+}
+
+void vcp_schedule_work(struct vcp_work_struct *vcp_ws)
+{
+	/* for pm disable wait ready, no power check*/
+	if (!vcp_workqueue)
+		pr_notice("[VCP] vcp_workqueue is NULL\n");
+	else
+		queue_work(vcp_workqueue, &vcp_ws->work);
+}
+
+/*
+ * callback function for work struct
+ * notify apps to start their tasks
+ * or generate an exception according to flag
+ * NOTE: this function may be blocked
+ * and should not be called in interrupt context
+ * @param ws:   work struct
+ */
+static void vcp_A_notify_ws(struct work_struct *ws)
+{
+	struct vcp_work_struct *sws =
+		container_of(ws, struct vcp_work_struct, work);
+	enum vcp_core_id core_id = sws->flags;
+
+	if (core_id < VCP_CORE_TOTAL) {
+		mutex_lock(&vcp_ready_mutex);
+		vcp_ready[core_id] = 1;
+		mutex_unlock(&vcp_ready_mutex);
+
+		mutex_lock(&vcp_A_notify_mutex);
+
+		vcp_extern_notify(core_id, VCP_EVENT_READY);
+		mutex_unlock(&vcp_A_notify_mutex);
+
+		/*clear reset status and unlock wake lock*/
+		pr_notice("[VCP] %s core id %u ready\n", __func__, core_id);
+	} else
+		pr_notice("[VCP] %s wrong core id %u\n", __func__, core_id);
+}
+
+/*
+ * mark notify flag to 1 to notify apps to start their tasks
+ */
+static void vcp_A_set_ready(enum vcp_core_id core_id)
+{
+	if (core_id < VCP_CORE_TOTAL) {
+		vcp_A_notify_work[core_id].flags = core_id;
+		vcp_schedule_work(&vcp_A_notify_work[core_id]);
+	}
+}
+
+/*
+ * handle notification from vcp
+ * mark vcp is ready for running tasks
+ * It is important to call vcp_ram_dump_init() in this IPI handler. This
+ * timing is necessary to ensure that the region_info has been initialized.
+ * @param id:   ipi id
+ * @param prdata: ipi handler parameter
+ * @param data: ipi data
+ * @param len:  length of ipi data
+ */
+static int vcp_A_ready_ipi_handler(unsigned int id, void *prdata, void *data,
+				    unsigned int len)
+{
+	switch (id) {
+	case IPI_IN_VCP_READY_0:
+		if (!is_vcp_ready_by_coreid(VCP_ID))
+			vcp_A_set_ready(VCP_ID);
+		break;
+	case IPI_IN_VCP_READY_1:
+		if (!is_vcp_ready_by_coreid(MMUP_ID))
+			vcp_A_set_ready(MMUP_ID);
+		break;
+	default:
+		break;
+	}
+
+	return 0;
+}
+
+uint32_t vcp_wait_ready_sync(void)
+{
+	uint32_t poll_times = 0;
+	uint32_t feature_id = 0;
+
+	while (!is_vcp_ready_by_coreid(VCP_CORE_TOTAL)) {
+		poll_times++;
+		if (poll_times > VCP_SYNC_TIMEOUT_MS) {
+			for (feature_id = 0; feature_id < NUM_FEATURE_ID; feature_id++)
+				if (feature_table[feature_id].enable)
+					pr_info("[VCP] feat. id %d cnt %d\n",
+							feature_table[feature_id].feature,
+							feature_table[feature_id].enable);
+			break;
+		}
+		usleep_range(USDELAY_RANGE_MIN, USDELAY_RANGE_MAX);
+	}
+
+	return poll_times;
+}
+
+void vcp_wait_suspend_resume(bool suspend)
+{
+	int timeout = SUSPEND_WAIT_TIMEOUT_US;
+
+	if (suspend) {
+		writel(B_CORE0_SUSPEND, AP_R_GPR2);
+		writel(B_CORE1_SUSPEND, AP_R_GPR3);
+		writel(SUSPEND_IPI_MAGIC, R_CORE0_GENERAL_REG0);
+		writel(SUSPEND_IPI_MAGIC, R_CORE1_GENERAL_REG0);
+		if (!readl(AP_R_GPR2) || !readl(AP_R_GPR3)) {
+			pr_notice("[VCP] [%s] AP_R_GPR2/3 is null %x %x %x %x flag %x %x\n",
+				suspend ? "suspend" : "resume",
+				readl(AP_R_GPR2), readl(AP_R_GPR3),
+				readl(R_CORE0_GENERAL_REG0), readl(R_CORE1_GENERAL_REG0),
+				readl(R_GPR2_CFGREG_SEC), readl(R_GPR3_CFGREG_SEC));
+		}
+		writel(B_GIPC4_SETCLR_3, R_GIPC_IN_SET);
+	} else {
+		writel(B_CORE0_RESUME, AP_R_GPR2);
+		writel(B_CORE1_RESUME, AP_R_GPR3);
+		writel(RESUME_IPI_MAGIC, R_CORE0_GENERAL_REG0);
+		writel(RESUME_IPI_MAGIC, R_CORE1_GENERAL_REG0);
+		if (!readl(AP_R_GPR2) || !readl(AP_R_GPR3)) {
+			pr_notice("[VCP] [%s] AP_R_GPR2/3 is null %x %x %x %x flag %x %x\n",
+				suspend ? "suspend" : "resume",
+				readl(AP_R_GPR2), readl(AP_R_GPR3),
+				readl(R_CORE0_GENERAL_REG0), readl(R_CORE1_GENERAL_REG0),
+				readl(R_GPR2_CFGREG_SEC), readl(R_GPR3_CFGREG_SEC));
+		}
+		writel(B_GIPC4_SETCLR_3, R_GIPC_IN_SET);
+	}
+
+	while (--timeout) {
+		if (suspend && (readl(R_GPR3_CFGREG_SEC) & (VCP_AP_SUSPEND))
+			&& (readl(R_GPR2_CFGREG_SEC) & (MMUP_AP_SUSPEND)))
+			break;
+		else if (!suspend && !(readl(R_GPR3_CFGREG_SEC) & (VCP_AP_SUSPEND))
+			&& !(readl(R_GPR2_CFGREG_SEC) & (MMUP_AP_SUSPEND)))
+			break;
+
+		usleep_range(USDELAY_RANGE_MIN, USDELAY_RANGE_MAX);
+	}
+	if (timeout <= 0) {
+		pr_notice("[VCP] vcp %s timeout GPIC 0x%x 0x%x 0x%x 0x%x flag 0x%x 0x%x\n",
+			suspend ? "suspend" : "resume",
+			readl(R_GIPC_IN_SET), readl(R_GIPC_IN_CLR),
+			readl(AP_R_GPR2), readl(AP_R_GPR3),
+			readl(R_GPR2_CFGREG_SEC), readl(R_GPR3_CFGREG_SEC));
+	}
+}
+
+void vcp_wait_core_stop_timeout(enum vcp_core_id core_id)
+{
+	uint32_t core0_halt = 1, core1_halt = 1;
+	uint32_t core0_axi = 0, core1_axi = 0;
+	uint32_t core0_status = 0, core1_status = 0;
+	uint32_t status = 0;
+
+	/* make sure vcp is in idle state */
+	int timeout = SUSPEND_WAIT_TIMEOUT_US;
+
+	while (--timeout) {
+		switch (core_id) {
+		case VCP_ID:
+			core0_status = readl(R_CORE0_STATUS);
+			status = (vcpcfg.twohart[VCP_ID] ? (B_CORE_GATED | B_HART0_HALT | B_HART1_HALT) :
+				(B_CORE_GATED | B_HART0_HALT));
+			core0_halt = ((core0_status & status) == status);
+			core0_axi = core0_status & (B_CORE_AXIS_BUSY);
+			break;
+		case MMUP_ID:
+			core1_status = readl(R_CORE1_STATUS);
+			status = (vcpcfg.twohart[MMUP_ID] ?
+				(B_CORE_GATED | B_HART0_HALT | B_HART1_HALT) :
+				(B_CORE_GATED | B_HART0_HALT));
+			core1_halt = ((core1_status & status) == status);
+			core1_axi = core1_status & (B_CORE_AXIS_BUSY);
+			break;
+		case VCP_CORE_TOTAL:
+		default:
+			core0_status = readl(R_CORE0_STATUS);
+			status = (vcpcfg.twohart[VCP_ID] ? (B_CORE_GATED | B_HART0_HALT | B_HART1_HALT) :
+				(B_CORE_GATED | B_HART0_HALT));
+			core0_halt = ((core0_status & status) == status);
+			core0_axi = core0_status & (B_CORE_AXIS_BUSY);
+
+			core1_status = readl(R_CORE1_STATUS);
+			status = (vcpcfg.twohart[MMUP_ID] ?
+				(B_CORE_GATED | B_HART0_HALT | B_HART1_HALT) :
+				(B_CORE_GATED | B_HART0_HALT));
+			core1_halt = ((core1_status & status) == status);
+			core1_axi = core1_status & (B_CORE_AXIS_BUSY);
+			break;
+		}
+
+		if (core0_halt && core1_halt && (!core0_axi) && (!core1_axi)) {
+			pr_notice("[VCP] core idle 0x%x, 0x%x GPIC 0x%x flag 0x%x\n",
+				core0_status, core1_status,
+				readl(R_GIPC_IN_SET), readl(R_GPR3_CFGREG_SEC));
+			/* VCP stops any activities
+			 * and parks at wfi
+			 */
+			break;
+		}
+		usleep_range(USDELAY_RANGE_MIN, USDELAY_RANGE_MAX);
+	}
+
+	if (timeout == 0) {
+		pr_notice("[VCP] reset timeout, still reset vcp: 0x%x, 0x%x\n",
+			core0_status, core1_status);
+	}
+}
+
+void vcp_wait_rdy_bit(bool rdy)
+{
+	int timeout = SUSPEND_WAIT_TIMEOUT_US; /* max wait 0.5s */
+
+	if (!IS_ERR((void const *) vcpcfg.vcp_vlp_ao_rsvd7)) {
+		while (--timeout) {
+			if (rdy && (readl(VLP_AO_RSVD7) & (READY_BIT)))
+				break;
+			udelay(10);
+		}
+		if (timeout <= 0)
+			pr_notice("[VCP] wait vcp %s timeout 0x%x\n",
+				rdy ? "set rdy bit" : "clr rdy bit", readl(VLP_AO_RSVD7));
+	}
+}
+
+/*
+ * reset vcp and create a timer waiting for vcp notify
+ * apps to stop their tasks if needed
+ * generate error if reset fail
+ * NOTE: this function may be blocked
+ *       and should not be called in interrupt context
+ * @param reset:    bit[0-3]=0 for vcp enable, =1 for reboot
+ *                  bit[4-7]=0 for All, =1 for vcp_A, =2 for vcp_B
+ * @return:         0 if success
+ */
+int reset_vcp(void)
+{
+	struct arm_smccc_res res;
+	uint32_t timeout = VCP_READY_TIMEOUT_MS;
+
+	if (vcpcfg.core_nums >= MMUP_ID) {
+		/* write vcp reserved memory address/size to GRP1/GRP2
+		 * to let vcp setup MPU
+		 */
+		writel((unsigned int)VCP_PACK_IOVA(vcp_mem_base_iova),
+			DRAM_RESV_ADDR_REG_MMUP);
+		writel((unsigned int)vcp_mem_size, DRAM_RESV_SIZE_REG_MMUP);
+		writel((unsigned int)VCP_PACK_IOVA(vcp_mem_logger_iova),
+			DRAM_RESV_LOGGER_REG_MMUP);
+
+		arm_smccc_smc(MTK_SIP_TINYSYS_VCP_CONTROL,
+			MTK_TINYSYS_MMUP_KERNEL_OP_RESET_RELEASE,
+			1, 0, 0, 0, 0, 0, &res);
+
+		while (!is_vcp_ready_by_coreid(MMUP_ID)) {
+			if (timeout == 0) {
+				pr_notice("[VCP] MMUP_ID bootup timeout. Stop vcp booting\n");
+				return -EINVAL;
+			}
+			timeout--;
+			usleep_range(USDELAY_RANGE_MIN, USDELAY_RANGE_MAX);
+		}
+	}
+
+	timeout = VCP_READY_TIMEOUT_MS;
+
+	/* write vcp reserved memory address/size to GRP1/GRP2
+	 * to let vcp setup MPU
+	 */
+	writel((unsigned int)VCP_PACK_IOVA(vcp_mem_base_iova),
+		DRAM_RESV_ADDR_REG_VCP);
+	writel((unsigned int)vcp_mem_size, DRAM_RESV_SIZE_REG_VCP);
+	writel((unsigned int)VCP_PACK_IOVA(vcp_mem_logger_iova + vcp_mem_logger_size),
+		DRAM_RESV_LOGGER_REG_VCP);
+
+	arm_smccc_smc(MTK_SIP_TINYSYS_VCP_CONTROL,
+		MTK_TINYSYS_VCP_KERNEL_OP_RESET_RELEASE,
+		1, 0, 0, 0, 0, 0, &res);
+
+	while (!is_vcp_ready_by_coreid(VCP_ID)) {
+		if (timeout == 0) {
+			pr_notice("[VCP] VCP_ID bootup timeout. Stop vcp booting\n");
+			return -EINVAL;
+		}
+		timeout--;
+		usleep_range(USDELAY_RANGE_MIN, USDELAY_RANGE_MAX);
+	}
+
+	return 0;
+}
+
+static int vcp_enable_pm_clk(enum feature_id id)
+{
+	int ret = 0;
+	struct slp_ctrl_data ipi_data;
+
+	mutex_lock(&vcp_pw_clk_mutex);
+	while (is_suspending) {
+		pr_notice("[VCP] %s blocked %d %d\n", __func__, pwclkcnt, is_suspending);
+		mutex_unlock(&vcp_pw_clk_mutex);
+		usleep_range(USDELAY_RANGE_MIN, USDELAY_RANGE_MAX);
+		mutex_lock(&vcp_pw_clk_mutex);
+	}
+
+	if (pwclkcnt == 0) {
+		vcp_enable_irqs();
+
+		if (!is_vcp_ready_by_coreid(VCP_CORE_TOTAL)) {
+			if (reset_vcp()) {
+				mutex_unlock(&vcp_pw_clk_mutex);
+				return -1;
+			}
+		}
+	}
+	pwclkcnt++;
+	if (id != RTOS_FEATURE_ID) {
+		ipi_data.cmd = SLP_WAKE_LOCK;
+		ipi_data.feature = id;
+		ret = vcp_ipi_send_compl(&vcp_ipidev, IPI_OUT_C_SLEEP_0,
+					&ipi_data, PIN_OUT_C_SIZE_SLEEP_0, 500);
+	}
+	mutex_unlock(&vcp_pw_clk_mutex);
+	return ret;
+}
+
+static int vcp_disable_pm_clk(enum feature_id id)
+{
+	int ret = 0;
+	int i = 0;
+	struct slp_ctrl_data ipi_data;
+
+	mutex_lock(&vcp_pw_clk_mutex);
+	while (is_suspending) {
+		pr_notice("[VCP] %s blocked %d %d\n", __func__, pwclkcnt, is_suspending);
+		mutex_unlock(&vcp_pw_clk_mutex);
+		usleep_range(USDELAY_RANGE_MIN, USDELAY_RANGE_MAX);
+		mutex_lock(&vcp_pw_clk_mutex);
+	}
+
+	pr_notice("[VCP] %s id %d entered %d ready %d %d\n", __func__, id,
+		pwclkcnt, is_vcp_ready_by_coreid(VCP_ID), is_vcp_ready_by_coreid(MMUP_ID));
+
+	if (id != RTOS_FEATURE_ID) {
+		ipi_data.cmd = SLP_WAKE_UNLOCK;
+		ipi_data.feature = id;
+		ret = vcp_ipi_send_compl(&vcp_ipidev, IPI_OUT_C_SLEEP_0,
+					&ipi_data, PIN_OUT_C_SIZE_SLEEP_0, 500);
+		if (ret < 0)
+			pr_warn("[%s]vcp_ipi_send_compl failed. ret %d\n", __func__, ret);
+	}
+	pwclkcnt--;
+
+	if (pwclkcnt <= 0) {
+		for (i = 0; i < NUM_FEATURE_ID; i++)
+			pr_info("[%s]Check feature id %d enable cnt %d\n",
+				__func__, feature_table[i].feature, feature_table[i].enable);
+		pwclkcnt = 0;
+	}
+	mutex_unlock(&vcp_pw_clk_mutex);
+
+	return 0;
+}
+
+static int mtk_vcp_suspend(struct device *dev)
+{
+	struct rproc *rproc = dev_get_drvdata(dev);
+	struct mtk_vcp_device *vcp = rproc->priv;
+	unsigned int wait_count, i;
+
+	mutex_lock(&vcp_A_notify_mutex);
+	vcp_extern_notify(VCP_ID, VCP_EVENT_SUSPEND);
+	vcp_extern_notify(MMUP_ID, VCP_EVENT_SUSPEND);
+	mutex_unlock(&vcp_A_notify_mutex);
+
+	mutex_lock(&vcp_pw_clk_mutex);
+	if (!IS_ERR((void const *) vcp->vcp_cluster->vcp_rdy))
+		dev_info(vcp->dev, "vcp suspend entered %d %d rdy %x\n",
+				 pwclkcnt, is_suspending, readl(VLP_AO_RSVD7));
+	else
+		dev_info(vcp->dev, "vcp suspend entered %d %d\n",
+				 pwclkcnt, is_suspending);
+	if ((!is_suspending) && pwclkcnt) {
+		is_suspending = true;
+
+		wait_count = vcp_wait_ready_sync();
+		flush_workqueue(vcp_workqueue);
+
+		mutex_lock(&vcp_ready_mutex);
+		for (i = 0; i < VCP_CORE_TOTAL ; i++)
+			vcp_ready[i] = 0;
+		mutex_unlock(&vcp_ready_mutex);
+
+		vcp_wait_suspend_resume(1);
+		vcp_wait_core_stop_timeout(VCP_CORE_TOTAL);
+		vcp_wait_awake_count();
+
+		pm_runtime_put_sync(dev);
+
+		/* wait vcp clr rdy bit */
+		vcp_wait_rdy_bit(0);
+	}
+	is_suspending = true;
+	mutex_unlock(&vcp_pw_clk_mutex);
+
+	return 0;
+}
+
+static int mtk_vcp_resume(struct device *dev)
+{
+	struct rproc *rproc = dev_get_drvdata(dev);
+	struct mtk_vcp_device *vcp = rproc->priv;
+
+	mutex_lock(&vcp_pw_clk_mutex);
+	if (!IS_ERR((void const *) vcp->vcp_cluster->vcp_rdy))
+		dev_info(vcp->dev, "vcp suspend entered %d %d rdy %x\n",
+				 pwclkcnt, is_suspending, readl(VLP_AO_RSVD7));
+	else
+		dev_info(vcp->dev, "vcp suspend entered %d %d\n",
+				 pwclkcnt, is_suspending);
+
+	if (is_suspending && pwclkcnt) {
+		pm_runtime_get_sync(dev);
+
+		/* wait vcp set rdy bit */
+		vcp_wait_rdy_bit(1);
+		vcp_wait_suspend_resume(0);
+	}
+	is_suspending = false;
+	mutex_unlock(&vcp_pw_clk_mutex);
+
+	mutex_lock(&vcp_A_notify_mutex);
+	vcp_extern_notify(MMUP_ID, VCP_EVENT_RESUME);
+	vcp_extern_notify(VCP_ID, VCP_EVENT_RESUME);
+	mutex_unlock(&vcp_A_notify_mutex);
+
+	return 0;
+}
+
+phys_addr_t vcp_get_reserve_mem_phys(enum vcp_reserve_mem_id_t id)
+{
+	if (id >= 0 && id < NUMS_MEM_ID)
+		return vcp_reserve_mblock[id].start_phys;
+
+	return 0;
+}
+
+phys_addr_t vcp_get_reserve_mem_iova(enum vcp_reserve_mem_id_t id)
+{
+	if (id >= 0 && id < NUMS_MEM_ID)
+		return vcp_reserve_mblock[id].start_iova;
+
+	return 0;
+}
+
+void __iomem *vcp_get_reserve_mem_virt(enum vcp_reserve_mem_id_t id)
+{
+	if (id >= 0 && id < NUMS_MEM_ID)
+		return vcp_reserve_mblock[id].start_virt;
+
+	return NULL;
+}
+
+uint32_t vcp_get_reserve_mem_size(enum vcp_reserve_mem_id_t id)
+{
+	if (id >= 0 && id < NUMS_MEM_ID)
+		return vcp_reserve_mblock[id].size;
+
+	return 0;
+}
+
+#if IS_ENABLED(CONFIG_OF_RESERVED_MEM)
+static int vcp_reserve_memory_ioremap(struct mtk_vcp_device *vcp)
+{
+#define MEMORY_TBL_ELEM_NUM (2)
+	unsigned int num = (unsigned int)(sizeof(vcp_reserve_mblock)
+			/ sizeof(vcp_reserve_mblock[0]));
+	enum vcp_reserve_mem_id_t id;
+	unsigned int accumlate_memory_size = 0;
+	unsigned int vcp_mem_num = 0;
+	unsigned int i = 0, m_idx = 0, m_size = 0;
+	struct device_node *rmem_node;
+	struct resource res;
+	struct iommu_domain *domain;
+	void __iomem *mblock_start_virt;
+	phys_addr_t mblock_start_phys;
+	phys_addr_t mblock_start_iova;
+	uint32_t mblock_start_size, offset;
+	int ret;
+
+	if (num != NUMS_MEM_ID) {
+		pr_notice("[VCP] number of entries of reserved memory %u / %u\n",
+			  num, NUMS_MEM_ID);
+		WARN_ON(1);
+		return -EINVAL;
+	}
+
+	rmem_node = of_parse_phandle(vcp->dev->of_node, "memory-region", 0);
+	if (!rmem_node) {
+		dev_err(vcp->dev, "No reserved memory region found.\n");
+		return -EINVAL;
+	}
+
+	ret = of_address_to_resource(rmem_node, 0, &res);
+	if (ret) {
+		dev_err(vcp->dev, "failed to parse reserved memory: %d\n", ret);
+		return ret;
+	}
+
+	mblock_start_phys = (phys_addr_t)res.start;
+	mblock_start_size = (uint32_t)resource_size(&res);
+	mblock_start_virt = devm_ioremap(vcp->dev,
+							mblock_start_phys, mblock_start_size);
+
+	domain = iommu_get_domain_for_dev(vcp->dev);
+	ret = iommu_map(domain, IMG_MEMORY_STATIC_IOVA, mblock_start_phys,
+				mblock_start_size, IOMMU_READ | IOMMU_WRITE | IOMMU_PRIV, GFP_KERNEL);
+	if (ret) {
+		dev_err(vcp->dev, "%s iommu map fail, ret:%d.\n", __func__, ret);
+		return ret;
+	}
+	mblock_start_iova = IMG_MEMORY_STATIC_IOVA;
+
+	/* Set reserved memory table */
+	vcp_mem_num = of_property_count_u32_elems(vcp->dev->of_node, "vcp-mem-tbl")
+		      / MEMORY_TBL_ELEM_NUM;
+	if (vcp_mem_num <= 0) {
+		pr_notice("[VCP] vcp-mem-tbl not found\n");
+		vcp_mem_num = 0;
+	}
+
+	for (i = 0; i < vcp_mem_num; i++) {
+		ret = of_property_read_u32_index(vcp->dev->of_node, "vcp-mem-tbl",
+						 i * MEMORY_TBL_ELEM_NUM, &m_idx);
+		if (ret) {
+			dev_err(vcp->dev, "cannot get memory index(%d)\n", i);
+			return -EINVAL;
+		}
+
+		ret = of_property_read_u32_index(vcp->dev->of_node, "vcp-mem-tbl",
+						 (i * MEMORY_TBL_ELEM_NUM) + 1, &m_size);
+		if (ret) {
+			pr_notice("Cannot get memory size(%d)(%d)\n", i, m_idx);
+			return -EINVAL;
+		}
+
+		if (m_idx >= NUMS_MEM_ID) {
+			pr_notice("[VCP] skip unexpected index, %d\n", m_idx);
+			continue;
+		}
+
+		vcp_reserve_mblock[m_idx].size = m_size;
+		pr_info("@@@@ reserved: <%d  %d>\n", m_idx, m_size);
+	}
+
+	if (!vcp->dev) {
+		pr_notice("[VCP] memory device is null\n");
+		return -EINVAL;
+	}
+
+	accumlate_memory_size = 0;
+	for (id = 0; id < NUMS_MEM_ID; id++) {
+		if (vcp_reserve_mblock[id].size == 0)
+			continue;
+
+		accumlate_memory_size += vcp_reserve_mblock[id].size;
+	}
+
+	offset = 0;
+	for (i = 0; i < ARRAY_SIZE(vcp_reserve_mblock_remap); i++) {
+		id = vcp_reserve_mblock_remap[i];
+		if (vcp_reserve_mblock[id].size == 0)
+			continue;
+
+		vcp_reserve_mblock[id].start_phys = mblock_start_phys + offset;
+		vcp_reserve_mblock[id].start_iova = mblock_start_iova + offset;
+		vcp_reserve_mblock[id].start_virt = mblock_start_virt + offset;
+		offset += (phys_addr_t)vcp_reserve_mblock[id].size;
+
+		pr_info("[VCP] [%d] iova:0x%llx, virt:%p, len:0x%x\n",
+			  id, (uint64_t)vcp_reserve_mblock[id].start_iova,
+			  vcp_reserve_mblock[id].start_virt,
+			  vcp_reserve_mblock[id].size);
+	}
+
+	vcp_mem_base_iova = (phys_addr_t)mblock_start_iova;
+	vcp_mem_size = (uint32_t)accumlate_memory_size;
+	vcp_mem_logger_iova = (phys_addr_t)vcp_reserve_mblock[VCP_A_LOGGER_MEM_ID].start_iova;
+	vcp_mem_logger_size = vcp_reserve_mblock[VCP_A_LOGGER_MEM_ID].size;
+
+	return 0;
+}
+#endif
+
+static int vcp_register_feature(enum feature_id id)
+{
+	uint32_t i;
+	int ret = 0;
+
+	if (id >= NUM_FEATURE_ID) {
+		pr_info("[VCP][Warning] %s unsupported feature id %d\n",
+			__func__, id);
+		return -EINVAL;
+	}
+	mutex_lock(&vcp_feature_mutex);
+	for (i = 0; i < NUM_FEATURE_ID; i++) {
+		if (feature_table[i].feature == id)
+			feature_table[i].enable++;
+	}
+	ret = vcp_enable_pm_clk(id);
+	mutex_unlock(&vcp_feature_mutex);
+
+	return ret;
+}
+
+static int vcp_deregister_feature(enum feature_id id)
+{
+	uint32_t i;
+	int ret = 0;
+
+	if (id >= NUM_FEATURE_ID) {
+		pr_info("[VCP][Warning] %s unsupported feature id %d\n",
+			__func__, id);
+		return -EINVAL;
+	}
+	mutex_lock(&vcp_feature_mutex);
+	for (i = 0; i < NUM_FEATURE_ID; i++) {
+		if (feature_table[i].feature == id) {
+			if (feature_table[i].enable == 0) {
+				pr_info("[VCP][Warning] %s unbalanced feature id %d enable cnt %d\n",
+					__func__, id, feature_table[i].enable);
+				mutex_unlock(&vcp_feature_mutex);
+				return -EINVAL;
+			}
+			feature_table[i].enable--;
+		}
+	}
+	ret = vcp_disable_pm_clk(id);
+	mutex_unlock(&vcp_feature_mutex);
+
+	return ret;
+}
+
+/*
+ * acquire vcp lock flag, keep vcp awake
+ * @param vcp_core_id: vcp core id
+ * return  0 :get lock success
+ *        -EINVAL :get lock timeout
+ */
+int vcp_awake_lock(void *vcp_core_id)
+{
+	enum vcp_core_id core_id = (enum vcp_core_id) vcp_core_id;
+	unsigned long spin_flags;
+	int *vcp_awake_count;
+
+	if (core_id >= VCP_CORE_TOTAL) {
+		pr_notice("%s: VCP ID >= VCP_CORE_TOTAL\n", __func__);
+		return -EINVAL;
+	}
+
+	vcp_awake_count = (int *)&vcp_awake_counts[core_id];
+
+	if (is_vcp_ready_by_coreid(core_id) == 0) {
+		pr_notice("%s: %u not enabled\n", __func__, core_id);
+		return -EINVAL;
+	}
+
+	/* vcp unlock awake */
+	spin_lock_irqsave(&vcp_awake_spinlock, spin_flags);
+
+	/* vcp lock awake success*/
+	*vcp_awake_count = *vcp_awake_count + 1;
+
+	spin_unlock_irqrestore(&vcp_awake_spinlock, spin_flags);
+
+	return 0;
+}
+
+/*
+ * release vcp awake lock flag
+ * @param vcp_core_id: vcp core id
+ * return  0 :release lock success
+ *        -EINVAL :release lock fail
+ */
+int vcp_awake_unlock(void *vcp_core_id)
+{
+	enum vcp_core_id core_id = (enum vcp_core_id) vcp_core_id;
+	unsigned long spin_flags;
+	int *vcp_awake_count;
+
+	if (core_id >= VCP_CORE_TOTAL) {
+		pr_notice("%s: VCP ID >= VCP_CORE_TOTAL\n", __func__);
+		return -EINVAL;
+	}
+
+	vcp_awake_count = (int *)&vcp_awake_counts[core_id];
+
+	if (is_vcp_ready_by_coreid(core_id) == 0) {
+		pr_notice("%s: %u not enabled\n", __func__, core_id);
+		return -EINVAL;
+	}
+
+	/* vcp unlock awake */
+	spin_lock_irqsave(&vcp_awake_spinlock, spin_flags);
+	if (*vcp_awake_count > 0)
+		*vcp_awake_count = *vcp_awake_count - 1;
+	else
+		pr_notice("%s:%u awake_count=%d NOT SYNC!\n", __func__,
+			core_id, *vcp_awake_count);
+
+	/* spinlock context safe */
+	spin_unlock_irqrestore(&vcp_awake_spinlock, spin_flags);
+
+	return 0;
+}
+
+void vcp_awake_init(void)
+{
+	vcp_reset_awake_counts();
+}
+
+static int mtk_vcp_start(struct rproc *rproc)
+{
+	struct mtk_vcp_device *vcp = (struct mtk_vcp_device *)rproc->priv;
+	struct arm_smccc_res res;
+
+	vcp_disable_irqs();
+	arm_smccc_smc(MTK_SIP_TINYSYS_VCP_CONTROL,
+		MTK_TINYSYS_VCP_KERNEL_OP_RESET_SET,
+		1, 0, 0, 0, 0, 0, &res);
+
+	/* core 1 */
+	arm_smccc_smc(MTK_SIP_TINYSYS_VCP_CONTROL,
+		MTK_TINYSYS_MMUP_KERNEL_OP_RESET_SET,
+		1, 0, 0, 0, 0, 0, &res);
+
+	if (vcp_register_feature(RTOS_FEATURE_ID) < 0) {
+		dev_info(vcp->dev, "bootup fail\n");
+		vcp_deregister_feature(RTOS_FEATURE_ID);
+	} else
+		dev_info(vcp->dev,"bootup successfully\n");
+
+	dev_info(vcp->dev, "%s core0 status: 0x%x, core1 status: 0x%x\n",
+			 __func__, readl(R_CORE0_STATUS), readl(R_CORE1_STATUS));
+
+	return 0;
+}
+
+static int mtk_vcp_stop(struct rproc *rproc)
+{
+	vcp_deregister_feature(RTOS_FEATURE_ID);
+
+	mutex_lock(&vcp_A_notify_mutex);
+	vcp_extern_notify(VCP_ID, VCP_EVENT_STOP);
+	vcp_extern_notify(MMUP_ID, VCP_EVENT_STOP);
+	mutex_unlock(&vcp_A_notify_mutex);
+
+	return 0;
+}
+static const struct rproc_ops mtk_vcp_ops = {
+	.load		= mtk_vcp_load,
+	.start		= mtk_vcp_start,
+	.stop		= mtk_vcp_stop,
+};
+
+static int vcp_register_ipi(struct platform_device *pdev, u32 id,
+			    ipi_handler_t handler, void *priv)
+{
+	struct mtk_vcp_device *vcp;
+	struct rpmsg_channel_info *chinfo = NULL;
+
+	vcp = platform_get_drvdata(pdev);
+	if (!vcp)
+		return -ENXIO;
+	if (id == VCP_IPI_NS_SERVICE) {
+		chinfo = kzalloc(sizeof(*chinfo), GFP_KERNEL);
+		if (!chinfo)
+			return -ENOMEM;
+		snprintf(chinfo->name, RPMSG_NAME_SIZE, "%s", dev_name(vcp->dev));
+		handler(chinfo, sizeof(*chinfo) - sizeof(u32), priv);
+		chinfo->dst = RPMSG_ADDR_ANY;
+		vcp->ipi_dev->chinfo = chinfo;
+	}
+
+	return 0;
+}
+
+static void vcp_unregister_ipi(struct platform_device *pdev, u32 id)
+{
+	struct mtk_vcp_device *vcp = platform_get_drvdata(pdev);
+
+	vcp_mbox_ipi_unregister(vcp->ipi_dev, id);
+}
+
+static int vcp_send_ipi(struct platform_device *pdev, u32 id, void *buf,
+			u32 len, u32 wait)
+{
+	struct mtk_vcp_device *vcp = platform_get_drvdata(pdev);
+
+	if (!vcp || !vcp->ipi_dev)
+		return -EINVAL;
+
+	return vcp_mbox_send(vcp->ipi_dev, id, buf, len, wait);
+}
+
+static struct mtk_rpmsg_info mtk_vcp_rpmsg_info = {
+	.send_ipi = vcp_send_ipi,
+	.register_ipi = vcp_register_ipi,
+	.unregister_ipi = vcp_unregister_ipi,
+	.ns_ipi_id = VCP_IPI_NS_SERVICE,
+};
+
+static void vcp_add_rpmsg_subdev(struct mtk_vcp_device *vcp)
+{
+	vcp->rpmsg_subdev =
+		mtk_rpmsg_create_rproc_subdev(to_platform_device(vcp->dev),
+					      &mtk_vcp_rpmsg_info);
+	if (!vcp->rpmsg_subdev)
+		dev_err(vcp->dev, "create rpmsg subdev failed");
+	else
+		vcp->rpmsg_subdev->prepare(vcp->rpmsg_subdev);
+}
+
+static void vcp_remove_rpmsg_subdev(struct mtk_vcp_device *vcp)
+{
+	if (vcp->rpmsg_subdev) {
+		vcp->rpmsg_subdev->unprepare(vcp->rpmsg_subdev);
+		rproc_remove_subdev(vcp->rproc, vcp->rpmsg_subdev);
+		mtk_rpmsg_destroy_rproc_subdev(vcp->rpmsg_subdev);
+		vcp->rpmsg_subdev = NULL;
+	}
+}
+static int vcp_ipi_mbox_init(struct mtk_vcp_device *vcp)
+{
+	int ret = 0;
+
+	if (vcp_ipi_table_init(vcp->vcp_cluster->mbox_base,
+			vcp->vcp_cluster->mbox_init, MBOX_COUNT, &vcp_mboxdev, vcp->pdev))
+		return -ENODEV;
+
+	ret = vcp_ipi_device_register(vcp->ipi_dev, VCP_IPI_COUNT, vcp->pdev, &vcp_mboxdev);
+	if (ret) {
+		dev_err(vcp->dev, "ipi_dev_register failed, ret %d\n", ret);
+		return ret;
+	}
+
+	return ret;
+}
+static int vcp_multi_core_init(struct platform_device *pdev,
+							   enum vcp_core_id core_id)
+
+{
+
+	int ret = 0;
+
+	of_property_read_u32(pdev->dev.of_node, "twohart", &vcpcfg.twohart[core_id]);
+	if (!vcpcfg.twohart[core_id])
+		dev_info(&pdev->dev, "%s, twohart not found\n", __func__);
+
+	return ret;
+}
+
+static bool vcp_is_single_core(struct platform_device *pdev)
+{
+	struct device *dev = &pdev->dev;
+	struct device_node *np = dev_of_node(dev);
+	struct device_node *child;
+	uint32_t num_cores = 0;
+
+	for_each_available_child_of_node(np, child) {
+		num_cores++;
+	}
+	vcpcfg.core_nums = num_cores;
+
+	return num_cores < VCP_CORE_TOTAL ? true : false;
+}
+
+static int vcp_add_single_core(struct platform_device *pdev,
+							   struct mtk_vcp_of_cluster *vcp_cluster)
+{
+	return 0;
+}
+
+static int vcp_add_multi_core(struct platform_device *pdev,
+							  struct mtk_vcp_of_cluster *vcp_cluster)
+{
+	struct device *dev = &pdev->dev;
+	struct device_node *np = dev_of_node(dev);
+	struct device_node *child;
+	struct platform_device *cpdev;
+	struct mtk_vcp_device *vcp;
+	struct rproc *rproc;
+	const struct mtk_vcp_of_data *vcp_of_data;
+	const char *fw_name = "mediatek/mt8196/vcp.img";
+	uint32_t msg_vcp_ready0;
+	uint32_t msg_vcp_ready1;
+	uint32_t slp_ipi_ack_data;
+	uint32_t core_id;
+	int ret = 0;
+
+	vcp_of_data = of_device_get_match_data(dev);
+	rproc = devm_rproc_alloc(dev, np->name, &mtk_vcp_ops, fw_name, sizeof(struct mtk_vcp_device));
+	if (!rproc)
+		return dev_err_probe(dev, -ENOMEM, "unable to allocate remoteproc\n");
+
+	vcp  = rproc->priv;
+	vcp->rproc = rproc;
+	vcp->pdev = pdev;
+	vcp->dev = dev;
+	vcp->data = vcp_of_data;
+	vcp->ipi_dev = &vcp_ipidev;
+	vcp->vcp_cluster = vcp_cluster;
+
+	rproc->auto_boot = true;
+	rproc->sysfs_read_only = true;
+	platform_set_drvdata(pdev, vcp);
+	vcp_add_rpmsg_subdev(vcp);
+
+	vcpcfg.sram = vcp_cluster->sram_base;
+	vcpcfg.sram_size = vcp_cluster->sram_size;
+	vcpcfg.cfg_core = vcp_cluster->cfg_core;
+	vcpcfg.cfg = vcp_cluster->reg_base;
+	vcpcfg.vcp_vlp_ao_rsvd7 = vcp_cluster->vcp_rdy;
+
+#if IS_ENABLED(CONFIG_OF_RESERVED_MEM)
+	ret = vcp_reserve_memory_ioremap(vcp);
+	if (ret) {
+		dev_err(dev, "vcp_reserve_memory_ioremap failed ret = %d\n", ret);
+		return ret;
+	}
+#endif
+
+	for_each_available_child_of_node(np, child) {
+		if (of_device_is_compatible(child, "mediatek,vcp-core")) {
+			cpdev = of_find_device_by_node(child);
+			if (!cpdev) {
+				ret = -ENODEV;
+				dev_err(dev, "Not found platform device for core\n");
+				return ret;
+			}
+			ret = vcp_multi_core_init(cpdev, VCP_ID);
+		} else if (of_device_is_compatible(child, "mediatek,mmup-core")) {
+			cpdev = of_find_device_by_node(child);
+			if (!cpdev) {
+				ret = -ENODEV;
+				dev_err(dev, "Not found platform device for core\n");
+				return ret;
+			}
+			ret = vcp_multi_core_init(cpdev, MMUP_ID);
+		}
+	}
+
+	ret = vcp_ipi_mbox_init(vcp);
+	if(ret) {
+		dev_err(dev, "Failed to init vcp ipi-mbox\n");
+		goto remove_subdev;
+	}
+
+	ret = vcp_mbox_ipi_register(vcp->ipi_dev, IPI_OUT_C_SLEEP_0,
+			NULL, NULL, &slp_ipi_ack_data);
+	if (ret) {
+		dev_err(dev, "Failed to register IPI_OUT_C_SLEEP_0\n");
+		goto ipi_unregister;
+	}
+
+	vcp_mbox_ipi_register(vcp->ipi_dev, IPI_IN_VCP_READY_0,
+			(void *)vcp_A_ready_ipi_handler, NULL, &msg_vcp_ready0);
+	if (ret) {
+		dev_err(dev, "Failed to register IPI_IN_VCP_READY_0\n");
+		goto ipi_unregister;
+	}
+
+	vcp_mbox_ipi_register(vcp->ipi_dev, IPI_IN_VCP_READY_1,
+			(void *)vcp_A_ready_ipi_handler, NULL, &msg_vcp_ready1);
+	if (ret) {
+		dev_err(dev, "Failed to register IPI_IN_VCP_READY_1\n");
+		goto ipi_unregister;
+	}
+
+	vcp_awake_init();
+	vcp_workqueue = create_singlethread_workqueue("VCP_WQ");
+	if (!vcp_workqueue)
+		dev_info(vcp->dev, "vcp_workqueue create fail\n");
+
+	for (core_id = 0; core_id < VCP_CORE_TOTAL; core_id++)
+		INIT_WORK(&vcp_A_notify_work[core_id].work, vcp_A_notify_ws);
+
+	vcp_wdt_irq_init(vcp);
+
+	pm_runtime_get_sync(dev);
+
+	ret = rproc_add(rproc);
+	if (ret)
+		goto remove_subdev;
+
+	return ret;
+
+ipi_unregister:
+	vcp_mbox_ipi_unregister(vcp->ipi_dev, IPI_OUT_C_SLEEP_0);
+	vcp_mbox_ipi_unregister(vcp->ipi_dev, IPI_IN_VCP_READY_0);
+	vcp_mbox_ipi_unregister(vcp->ipi_dev, IPI_IN_VCP_READY_1);
+remove_subdev:
+	return ret;
+	vcp_remove_rpmsg_subdev(vcp);
+	return ret;
+}
+
+static int vcp_cluster_init(struct platform_device *pdev,
+							struct mtk_vcp_of_cluster *vcp_cluster)
+{
+	int ret;
+
+	if (vcp_is_single_core(pdev))
+		ret = vcp_add_single_core(pdev, vcp_cluster);
+	else
+		ret = vcp_add_multi_core(pdev, vcp_cluster);
+
+	return ret;
+}
+
+static int vcp_device_probe(struct platform_device *pdev)
+{
+	struct resource *res;
+	struct device *dev = &pdev->dev;
+	struct mtk_vcp_of_cluster *vcp_cluster;
+	int ret;
+
+	pm_runtime_enable(dev);
+
+	vcp_cluster = devm_kzalloc(dev, sizeof(*vcp_cluster), GFP_KERNEL);
+	if (!vcp_cluster)
+		return -ENOMEM;
+
+	vcp_cluster->reg_base = devm_platform_ioremap_resource_byname(pdev, "cfg");
+	if (IS_ERR(vcp_cluster->reg_base))
+		return dev_err_probe(dev, PTR_ERR(vcp_cluster->reg_base),
+							 "Failed to parse and map cfg memory\n");
+
+	vcp_cluster->mbox_base = devm_platform_ioremap_resource_byname(pdev, "mbox_base");
+	if (IS_ERR(vcp_cluster->mbox_base))
+		return dev_err_probe(dev, PTR_ERR(vcp_cluster->mbox_base),
+							 "Failed to parse and map mbox_base memory\n");
+
+	vcp_cluster->mbox_init = devm_platform_ioremap_resource_byname(pdev, "mbox_init");
+	if (IS_ERR(vcp_cluster->mbox_init))
+		return dev_err_probe(dev, PTR_ERR(vcp_cluster->mbox_init),
+							 "Failed to parse and map mbox_init memory\n");
+
+	vcp_cluster->cfg_core = devm_platform_ioremap_resource_byname(pdev, "cfg_core");
+	if (IS_ERR(vcp_cluster->cfg_core))
+		return dev_err_probe(dev, PTR_ERR(vcp_cluster->cfg_core),
+							 "Failed to parse and map cfg_core memory\n");
+
+	vcp_cluster->vcp_rdy = devm_platform_ioremap_resource_byname(pdev, "vcp_vlp_ao_rsvd7");
+	if (IS_ERR(vcp_cluster->vcp_rdy))
+		return dev_err_probe(dev, PTR_ERR(vcp_cluster->vcp_rdy),
+							 "Failed to parse and map vcp_rdy memory\n");
+
+	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "sram");
+	vcp_cluster->sram_base = devm_ioremap_resource(dev, res);
+	if (IS_ERR(vcp_cluster->sram_base))
+		return dev_err_probe(dev, PTR_ERR(vcp_cluster->sram_base),
+							 "Failed to parse and map sram memory\n");
+	vcp_cluster->sram_size = (unsigned int)resource_size(res);
+
+	ret = devm_of_platform_populate(dev);
+	if (ret)
+		return dev_err_probe(dev, ret, "Failed to populate platform devices\n");
+
+	ret = vcp_cluster_init(pdev, vcp_cluster);
+	if (ret)
+		return ret;
+
+	return 0;
+}
+
+static int vcp_device_remove(struct platform_device *pdev)
+{
+	struct mtk_vcp_device *vcp = platform_get_drvdata(pdev);
+
+	free_irq(vcpcfg.irq0, NULL);
+
+	flush_workqueue(vcp_workqueue);
+	destroy_workqueue(vcp_workqueue);
+	vcp_remove_rpmsg_subdev(vcp);
+	pm_runtime_disable(&pdev->dev);
+
+	rproc_del(vcp->rproc);
+
+	return 0;
+}
+
+static void vcp_device_shutdown(struct platform_device *pdev)
+{
+	int i;
+
+	mutex_lock(&vcp_ready_mutex);
+	for (i = 0; i < VCP_CORE_TOTAL ; i++)
+		vcp_ready[i] = 0;
+	mutex_unlock(&vcp_ready_mutex);
+
+	mutex_lock(&vcp_A_notify_mutex);
+	vcp_extern_notify(VCP_ID, VCP_EVENT_STOP);
+	vcp_extern_notify(MMUP_ID, VCP_EVENT_STOP);
+	mutex_unlock(&vcp_A_notify_mutex);
+
+	// trigger halt isr to change spm control power
+	writel(GIPC_VCP_HART0_SHUT, R_GIPC_IN_SET);
+	if (vcpcfg.core_nums == 2) {
+		wait_vcp_ready_to_reboot(VCP_ID);
+		writel(GIPC_MMUP_SHUT, R_GIPC_IN_SET);
+	}
+}
+
+static const struct mtk_vcp_of_data mt8196_of_data = {
+	.vcp_is_ready = is_vcp_ready,
+	.vcp_register_notify = vcp_A_register_notify,
+	.vcp_unregister_notify = vcp_A_unregister_notify,
+	.vcp_get_mem_phys = vcp_get_reserve_mem_phys,
+	.vcp_get_mem_iova = vcp_get_reserve_mem_iova,
+	.vcp_get_mem_virt = vcp_get_reserve_mem_virt,
+	.vcp_get_mem_size = vcp_get_reserve_mem_size,
+};
+
+static const struct dev_pm_ops mtk_vcp_rproc_pm_ops = {
+	SYSTEM_SLEEP_PM_OPS(mtk_vcp_suspend, mtk_vcp_resume)
+};
+
+static const struct of_device_id vcp_of_ids[] = {
+	{ .compatible = "mediatek,vcp", .data = &mt8196_of_data},
+	{}
+};
+MODULE_DEVICE_TABLE(of, vcp_of_ids);
+
+static struct platform_driver mtk_vcp_device = {
+	.probe = vcp_device_probe,
+	.remove = vcp_device_remove,
+	.shutdown = vcp_device_shutdown,
+	.driver = {
+		.name = "mtk-vcp",
+		.owner = THIS_MODULE,
+		.of_match_table = of_match_ptr(vcp_of_ids),
+		.pm = pm_ptr(&mtk_vcp_rproc_pm_ops),
+	},
+};
+
+module_platform_driver(mtk_vcp_device);
+
+MODULE_DESCRIPTION("MEDIATEK Module VCP driver");
+MODULE_AUTHOR("Mediatek");
+MODULE_IMPORT_NS(DMA_BUF);
+MODULE_LICENSE("GPL");
