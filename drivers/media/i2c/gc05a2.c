@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * gc05a2.c - gc05a2 sensor driver
+ * Driver for GalaxyCore gc05a2 image sensor
  *
- * Copyright 2023 MediaTek
+ * Copyright 2024 MediaTek
  *
  * Zhi Mao <zhi.mao@mediatek.com>
  */
 #include <linux/clk.h>
 #include <linux/delay.h>
-#include <linux/gpio/consumer.h>
+// #include <linux/gpio/consumer.h>
 #include <linux/pm_runtime.h>
-#include <linux/regulator/consumer.h>
+// #include <linux/regulator/consumer.h>
 #include <linux/units.h>
 
 #include <media/v4l2-cci.h>
@@ -870,7 +870,7 @@ static int gc05a2_set_ctrl_vflip(struct gc05a2 *gc05a2, u32 ctrl_val)
 
 static int gc05a2_test_pattern(struct gc05a2 *gc05a2, u32 pattern_menu)
 {
-	u32 pattern = 0;
+	u32 pattern;
 	int ret;
 
 	if (pattern_menu) {
@@ -892,6 +892,9 @@ static int gc05a2_test_pattern(struct gc05a2 *gc05a2, u32 pattern_menu)
 		case 9:
 			pattern = 4;
 			break;
+		default:
+			pattern = 0x00;
+			break;
 		}
 
 		ret = cci_write(gc05a2->regmap, GC05A2_REG_TEST_PATTERN_IDX,
@@ -899,18 +902,12 @@ static int gc05a2_test_pattern(struct gc05a2 *gc05a2, u32 pattern_menu)
 		if (ret)
 			return ret;
 
-		ret = cci_write(gc05a2->regmap, GC05A2_REG_TEST_PATTERN_EN,
+		return cci_write(gc05a2->regmap, GC05A2_REG_TEST_PATTERN_EN,
 				GC05A2_TEST_PATTERN_EN, NULL);
-		if (ret)
-			return ret;
 	} else {
-		ret = cci_write(gc05a2->regmap, GC05A2_REG_TEST_PATTERN_EN,
+		return cci_write(gc05a2->regmap, GC05A2_REG_TEST_PATTERN_EN,
 				0x00, NULL);
-		if (ret)
-			return ret;
 	}
-
-	return 0;
 }
 
 static int gc05a2_set_ctrl(struct v4l2_ctrl *ctrl)
@@ -1394,9 +1391,12 @@ static const struct of_device_id gc05a2_of_match[] = {
 };
 MODULE_DEVICE_TABLE(of, gc05a2_of_match);
 
-static const struct dev_pm_ops gc05a2_pm_ops = {
-	RUNTIME_PM_OPS(gc05a2_power_off, gc05a2_power_on, NULL)
-};
+// static const struct dev_pm_ops gc05a2_pm_ops = {
+//	RUNTIME_PM_OPS(gc05a2_power_off, gc05a2_power_on, NULL)
+// };
+static DEFINE_SIMPLE_DEV_PM_OPS(gc05a2_pm_ops,
+				gc05a2_power_off,
+				gc05a2_power_on);
 
 static struct i2c_driver gc05a2_i2c_driver = {
 	.driver = {
@@ -1407,7 +1407,6 @@ static struct i2c_driver gc05a2_i2c_driver = {
 	.probe_new  = gc05a2_probe,
 	.remove = gc05a2_remove,
 };
-
 module_i2c_driver(gc05a2_i2c_driver);
 
 MODULE_DESCRIPTION("GalaxyCore gc05a2 Camera driver");

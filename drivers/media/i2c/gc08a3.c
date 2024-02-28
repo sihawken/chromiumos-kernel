@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * gc08a3.c - gc08a3 sensor driver
+ * Driver for GalaxyCore gc08a3 image sensor
  *
- * Copyright 2023 MediaTek
+ * Copyright 2024 MediaTek
  *
  * Zhi Mao <zhi.mao@mediatek.com>
  */
 #include <linux/clk.h>
 #include <linux/delay.h>
-#include <linux/gpio/consumer.h>
+// #include <linux/gpio/consumer.h>
 #include <linux/pm_runtime.h>
-#include <linux/regulator/consumer.h>
+// #include <linux/regulator/consumer.h>
 #include <linux/units.h>
 
 #include <media/v4l2-cci.h>
@@ -813,7 +813,7 @@ static int gc08a3_set_ctrl_vflip(struct gc08a3 *gc08a3, u32 ctrl_val)
 
 static int gc08a3_test_pattern(struct gc08a3 *gc08a3, u32 pattern_menu)
 {
-	u32 pattern = 0;
+	u32 pattern;
 	int ret;
 
 	if (pattern_menu) {
@@ -831,6 +831,9 @@ static int gc08a3_test_pattern(struct gc08a3 *gc08a3, u32 pattern_menu)
 		case 7:
 			pattern = pattern_menu + 1;
 			break;
+		default:
+			pattern = 0x00;
+			break;
 		}
 
 		ret = cci_write(gc08a3->regmap, GC08A3_REG_TEST_PATTERN_IDX,
@@ -838,18 +841,12 @@ static int gc08a3_test_pattern(struct gc08a3 *gc08a3, u32 pattern_menu)
 		if (ret)
 			return ret;
 
-		ret = cci_write(gc08a3->regmap, GC08A3_REG_TEST_PATTERN_EN,
+		return cci_write(gc08a3->regmap, GC08A3_REG_TEST_PATTERN_EN,
 				GC08A3_TEST_PATTERN_EN, NULL);
-		if (ret)
-			return ret;
 	} else {
-		ret = cci_write(gc08a3->regmap, GC08A3_REG_TEST_PATTERN_EN,
+		return cci_write(gc08a3->regmap, GC08A3_REG_TEST_PATTERN_EN,
 				0x00, NULL);
-		if (ret)
-			return ret;
 	}
-
-	return 0;
 }
 
 static int gc08a3_set_ctrl(struct v4l2_ctrl *ctrl)
@@ -1334,9 +1331,12 @@ static const struct of_device_id gc08a3_of_match[] = {
 };
 MODULE_DEVICE_TABLE(of, gc08a3_of_match);
 
-static const struct dev_pm_ops gc08a3_pm_ops = {
-	RUNTIME_PM_OPS(gc08a3_power_off, gc08a3_power_on, NULL)
-};
+// static const struct dev_pm_ops gc08a3_pm_ops = {
+//	RUNTIME_PM_OPS(gc08a3_power_off, gc08a3_power_on, NULL)
+// };
+static DEFINE_SIMPLE_DEV_PM_OPS(gc08a3_pm_ops,
+				gc08a3_power_off,
+				gc08a3_power_on);
 
 static struct i2c_driver gc08a3_i2c_driver = {
 	.driver = {
@@ -1347,7 +1347,6 @@ static struct i2c_driver gc08a3_i2c_driver = {
 	.probe_new  = gc08a3_probe,
 	.remove = gc08a3_remove,
 };
-
 module_i2c_driver(gc08a3_i2c_driver);
 
 MODULE_DESCRIPTION("GalaxyCore gc08a3 Camera driver");
