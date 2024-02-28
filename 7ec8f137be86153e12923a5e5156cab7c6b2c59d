@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f10dd7f_63523d48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2024-02-28T19:56:55Z",
+      "side": 1,
+      "message": "The patch that fixes this is part of the patchset.",
+      "revId": "7ec8f137be86153e12923a5e5156cab7c6b2c59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
