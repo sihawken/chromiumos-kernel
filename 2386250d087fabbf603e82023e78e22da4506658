@@ -16,6 +16,24 @@
       "message": "Suppose the merge conflicts should be resolved before requesting for review.",
       "revId": "2386250d087fabbf603e82023e78e22da4506658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10d05f19_5b13979a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525872
+      },
+      "writtenOn": "2024-02-29T01:53:31Z",
+      "side": 1,
+      "message": "Sorry, forgot to publish edit content.",
+      "parentUuid": "9eac9da5_b34187da",
+      "revId": "2386250d087fabbf603e82023e78e22da4506658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
