@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "126a6af6_df6c13fc",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2569,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2024-02-29T21:49:00Z",
+      "side": 1,
+      "message": "Set the wrong bit?",
+      "range": {
+        "startLine": 2569,
+        "startChar": 11,
+        "endLine": 2569,
+        "endChar": 36
+      },
+      "revId": "a58cd053cc71c58ad622cf5f2ff2033f9e4ab44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
