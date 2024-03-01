@@ -16,6 +16,24 @@
       "message": "Error:\n\nINFO - Generating splitconfigs\nERROR - checkconfig failed for config chromeos/config/chromeos/x86_64/chromeos-intel-pineview.flavour.config\nERROR - Consider running `./chromeos/scripts/kernelconfig olddefconfig` to normalize.\n\nNOTE: chromeos/config changes should always be in a CL by themselves and never\nsquashed into the same patch as code changes. If code and config changes need\nto land together, consider using Cq-Depend to make a circular dependency.\n*** a/chromeos/config/chromeos/x86_64/chromeos-intel-pineview.flavour.config\n--- b/chromeos/config/chromeos/x86_64/chromeos-intel-pineview.flavour.config\n***************\n*** 64,78 ****\n  CONFIG_MFD_INTEL_LPSS_PCI\u003dy\n  CONFIG_MFD_INTEL_PMC_BXT\u003dy\n  CONFIG_MISC_RTSX_PCI\u003dy\n  CONFIG_MMC_REALTEK_PCI\u003dy\n  # CONFIG_MOUSE_PS2_SYNAPTICS is not set\n  CONFIG_MT7921E\u003dm\n  CONFIG_MTK_T7XX\u003dm\n  # CONFIG_NET_VENDOR_VERTEXCOM is not set\n  CONFIG_NR_CPUS\u003d24\n  CONFIG_PCI_IOV\u003dy\n- CONFIG_MISC_RTSX_USB\u003dy\n- CONFIG_MMC_REALTEK_USB\u003dy\n  CONFIG_PCI_MSI\u003dy\n  CONFIG_PCI_PF_STUB\u003dm\n  CONFIG_PCI_STUB\u003dm\n--- 64,78 ----\n  CONFIG_MFD_INTEL_LPSS_PCI\u003dy\n  CONFIG_MFD_INTEL_PMC_BXT\u003dy\n  CONFIG_MISC_RTSX_PCI\u003dy\n+ CONFIG_MISC_RTSX_USB\u003dy\n  CONFIG_MMC_REALTEK_PCI\u003dy\n+ CONFIG_MMC_REALTEK_USB\u003dy\n  # CONFIG_MOUSE_PS2_SYNAPTICS is not set\n  CONFIG_MT7921E\u003dm\n  CONFIG_MTK_T7XX\u003dm\n  # CONFIG_NET_VENDOR_VERTEXCOM is not set\n  CONFIG_NR_CPUS\u003d24\n  CONFIG_PCI_IOV\u003dy\n  CONFIG_PCI_MSI\u003dy\n  CONFIG_PCI_PF_STUB\u003dm\n  CONFIG_PCI_STUB\u003dm",
       "revId": "e2f4d265938d836451338cdafe2985b7d5651b12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "284266d0_624b296c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525872
+      },
+      "writtenOn": "2024-03-01T02:13:39Z",
+      "side": 1,
+      "message": "I have run \"./chromeos/scripts/kernelconfig olddefconfig\" and check function by loacl build, please check it.",
+      "parentUuid": "3eb25849_30fe77f7",
+      "revId": "e2f4d265938d836451338cdafe2985b7d5651b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
