@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "096a17c3_c1b08b7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-03-01T06:03:29Z",
+      "side": 1,
+      "message": "We\u0027ll need to open a tracking bug (similar to the other revert) to ensure this doesn\u0027t get lost.",
+      "revId": "be8c39e09ebf55fbf43c102a162bf498b0505b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
