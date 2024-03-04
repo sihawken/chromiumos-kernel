@@ -78,12 +78,62 @@
 #define DRIVING_PARAM_8_DEFAULT	(XTP_LN_TX_LCTXCP1_SW2_PRE1_DEFAULT | \
 				 XTP_LN_TX_LCTXCP1_SW3_PRE0_DEFAULT)
 
-#define MTK_DP_PHY_DIG_DA_REG_14		(PHY_OFFSET + 0xd8)
-#define RG_XTP_glb_txpll_ssc_delta1_hbr         0x01fe02b0
+#define prop_name "phyd-reg-setting"
 
 struct mtk_dp_phy {
 	struct regmap *regs;
+	struct device_node *dp_node;
 };
+
+static int mtk_dp_get_phyd_config(struct phy *phy, struct mtk_dp_phy *dp_phy)
+{
+	int i, len, ret;
+	u32 *read_value = NULL;
+
+	len = of_property_count_elems_of_size(dp_phy->dp_node, prop_name, sizeof(u32));
+	if (len < 0) {
+		dev_err(&phy->dev, "Property my-property not found\n");
+		return -ENOMEM;
+	}
+
+	read_value = kmalloc(len * sizeof(u32), GFP_KERNEL);
+
+	ret = of_property_read_u32_array(dp_phy->dp_node, prop_name, read_value, len);
+	if (ret) {
+		dev_err(&phy->dev, "Failed to read PHYD-REG-SETTING\n");
+		return -ENOMEM;
+	}
+
+	if (!read_value) {
+		dev_err(&phy->dev, "DPTX read_value is NULL\n");
+		return -ENOMEM;
+	}
+
+	for (i = 0; i < len; i += 2)
+		regmap_write(dp_phy->regs, read_value[i], read_value[i + 1]);
+
+	kfree(read_value);
+
+	return 0;
+}
+
+static int mtk_dp_get_dp_node(struct phy *phy, struct mtk_dp_phy *dp_phy)
+{
+	struct device_node *dpnode;
+
+	dpnode = of_find_compatible_node(NULL, NULL, "mediatek,mt8188-dp-tx");
+	if (!dpnode)
+		dpnode = of_find_compatible_node(NULL, NULL, "mediatek,mt8195-dp-tx");
+
+	if (!dpnode) {
+		dev_err(&phy->dev, "Find dptx node failed\n");
+		return -ENOMEM;
+	}
+
+	dp_phy->dp_node = dpnode;
+
+	return 0;
+}
 
 static int mtk_dp_phy_init(struct phy *phy)
 {
@@ -106,6 +156,7 @@ static int mtk_dp_phy_init(struct phy *phy)
 	regmap_bulk_write(dp_phy->regs, MTK_DP_LANE3_DRIVING_PARAM_3,
 			  driving_params, ARRAY_SIZE(driving_params));
 
+	mtk_dp_get_dp_node(phy, dp_phy);
 	return 0;
 }
 
@@ -140,8 +191,8 @@ static int mtk_dp_phy_configure(struct phy *phy, union phy_configure_opts *opts)
 	regmap_update_bits(dp_phy->regs, MTK_DP_PHY_DIG_PLL_CTL_1,
 			   TPLL_SSC_EN, opts->dp.ssc ? TPLL_SSC_EN : 0);
 
-	regmap_write(dp_phy->regs, MTK_DP_PHY_DIG_DA_REG_14,
-			   RG_XTP_glb_txpll_ssc_delta1_hbr);
+	mtk_dp_get_phyd_config(phy, dp_phy);
+
 	return 0;
 }
 
