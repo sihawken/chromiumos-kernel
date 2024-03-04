@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da4dcbc_f7bb045c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-03-04T22:49:11Z",
+      "side": 1,
+      "message": "Should we also pick a revert of https://crrev.com/c/5322930 to avoid the chance of that code causing conflicts/confusion?",
+      "revId": "64698fd2974eb2f31cab9f17321a94ca0ef09d23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
