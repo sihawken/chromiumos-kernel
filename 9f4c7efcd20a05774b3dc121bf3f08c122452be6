@@ -1,0 +1,337 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba85f5e_8a600e17",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-evb.dts",
+        "patchSetId": 27
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-04T09:53:03Z",
+      "side": 1,
+      "message": "Please move them lower in the file. All label references should be sorted.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 0
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4533e7_43d97f6f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-evb.dts",
+        "patchSetId": 27
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-04T09:53:03Z",
+      "side": 1,
+      "message": "Please move this above `\u0026apuspm`. All label references should be sorted.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 2
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "648ac520_915af031",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-evb.dts",
+        "patchSetId": 27
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-04T09:53:03Z",
+      "side": 1,
+      "message": "Please move them lower in the file. All label references should be sorted.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 0
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac73bd8_43657388",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-04T09:53:03Z",
+      "side": 1,
+      "message": "Please move them lower in the file. All label references should be sorted.",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 0
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92632c91_25802960",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-04T09:53:03Z",
+      "side": 1,
+      "message": "Please move this above `\u0026apuspm`. All label references should be sorted.",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 2
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc3a9334_02ad5ade",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-04T09:53:03Z",
+      "side": 1,
+      "message": "Please move them lower in the file. All label references should be sorted.",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 0
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c9b4dc5_4c0fed2d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 2548,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-04T09:53:03Z",
+      "side": 1,
+      "message": "`reg` should come immediately after `compatible`, and `reg-names` should follow `reg`.\n\nPlease move `memory-region` line to after these two.\n\nAlso please remove all the empty lines between the various properties. An empty line is only needed before each child node.",
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d1c5c26_4ad5ddb5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 2551,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-04T09:53:03Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\treg \u003d \u003c0 0x19001000 0 0x1000\u003e, \u003c0 0x19002000 0 0x10\u003e;\n```",
+      "range": {
+        "startLine": 2550,
+        "startChar": 0,
+        "endLine": 2551,
+        "endChar": 26
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52bcdbb5_2993875e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 2554,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-04T09:53:03Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\treg-names \u003d \"apusys_rv\", \"apu_wdt\";\n```",
+      "range": {
+        "startLine": 2553,
+        "startChar": 3,
+        "endLine": 2554,
+        "endChar": 14
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eaab44a_3dec8fd0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 2564,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-04T09:53:03Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\tmediatek,hw-logger \u003d \u003c\u0026apusys_hw_logger\u003e;\n```",
+      "range": {
+        "startLine": 2564,
+        "startChar": 3,
+        "endLine": 2564,
+        "endChar": 35
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ced6bf82_5132a7ea",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 2568,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-04T09:53:03Z",
+      "side": 1,
+      "message": "No underscores in device node name. Please also fix the others.\n\n```suggestion\n\t\t\tapu-ctrl {\n```",
+      "range": {
+        "startLine": 2568,
+        "startChar": 3,
+        "endLine": 2568,
+        "endChar": 11
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21da35e7_fdd2719b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 2653,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-04T09:53:03Z",
+      "side": 1,
+      "message": "To match the binding:\n\n```suggestion\n\t\tapuspm: power-controller@190f0000 {\n```",
+      "range": {
+        "startLine": 2653,
+        "startChar": 0,
+        "endLine": 2653,
+        "endChar": 33
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f99db0cd_ccf5c719",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 2937,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-04T09:53:03Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tmtk_apu_mem_code: mtk-apu-mem-code {\n```",
+      "range": {
+        "startLine": 2937,
+        "startChar": 2,
+        "endLine": 2937,
+        "endChar": 38
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d35a9317_c92d2955",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 2938,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-04T09:53:03Z",
+      "side": 1,
+      "message": "Compatible string should not have space, and preferably not have underscore.\nCan you fix this and `apu-mem-data`, and also the two entries in the midware in `drivers/soc/mediatek/apusys/midware/2.0/mdw_mem_drv.c?\n\n```suggestion\n\t\t\tcompatible \u003d \"mediatek,apu-mem-code\";\n```",
+      "range": {
+        "startLine": 2938,
+        "startChar": 3,
+        "endLine": 2938,
+        "endChar": 41
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41dfd443_d4d87083",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 2945,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-04T09:53:03Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tmtk_apu_mem_data: mtk-apu-mem-data {\n```",
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
