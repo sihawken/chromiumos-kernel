@@ -16,6 +16,24 @@
       "message": "I can\u0027t find this config in the kernel repo. Do you mean `CONFIG_LEDS_PWM`?\n\nYou can run `./chromeos/scripts/kernelconfig olddefconfig` as a test when modifying kernel configs. It can catch issues like this.",
       "revId": "10c908f8c7d8efa33df57a7db76fccd8003fe16d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38925b4a_0f6c08d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1588887
+      },
+      "writtenOn": "2024-03-04T10:01:32Z",
+      "side": 1,
+      "message": "You\u0027re right, I\u0027ve uploaded new `common.config`",
+      "parentUuid": "d509bf00_6ba98a91",
+      "revId": "10c908f8c7d8efa33df57a7db76fccd8003fe16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
