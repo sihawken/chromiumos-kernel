@@ -2639,9 +2639,6 @@ static void da7219_remove(struct snd_soc_component *component)
 	da7219_free_dai_clks(component);
 	clk_put(da7219->mclk);
 
-	if (da7219->pdata->mclk_name)
-		clk_put(da7219->mclk);
-
 	/* Supplies */
 	regulator_bulk_disable(DA7219_NUM_SUPPLIES, da7219->supplies);
 	regulator_bulk_free(DA7219_NUM_SUPPLIES, da7219->supplies);
