@@ -46,6 +46,30 @@
       },
       "revId": "a58cd053cc71c58ad622cf5f2ff2033f9e4ab44a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ec3ecf_d7e55edb",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2569,
+      "author": {
+        "id": 1549142
+      },
+      "writtenOn": "2024-03-04T19:38:22Z",
+      "side": 1,
+      "message": "Apologize, I might accidentally pasted the wrong bit when I push my cl. The quirk is needed.",
+      "parentUuid": "63da6e3f_e0f5cd6a",
+      "range": {
+        "startLine": 2569,
+        "startChar": 11,
+        "endLine": 2569,
+        "endChar": 36
+      },
+      "revId": "a58cd053cc71c58ad622cf5f2ff2033f9e4ab44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
