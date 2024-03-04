@@ -16,6 +16,24 @@
       "message": "This latest patchset, you still have the wrong quirk set",
       "revId": "047859d7fb77f41d0c4f014c2d9082f98df4980b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beb90f2f_1429e270",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2569,
+      "author": {
+        "id": 1549142
+      },
+      "writtenOn": "2024-03-04T20:22:03Z",
+      "side": 1,
+      "message": "I fixed it, thanks",
+      "parentUuid": "8c0e912d_4d2ce738",
+      "revId": "047859d7fb77f41d0c4f014c2d9082f98df4980b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
