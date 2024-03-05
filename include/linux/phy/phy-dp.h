@@ -16,6 +16,16 @@
  */
 struct phy_configure_opts_dp {
 	/**
+	 * @dp_node:
+	 *
+	 * Displayport node, as specified by DisplayPort specification,
+	 * to be used by special parameters.
+	 *
+	 * Example:The SSC parameters are obtained by parsing the dp_node through dts.
+	 */
+	struct device_node *dp_node;
+
+	/**
 	 * @link_rate:
 	 *
 	 * Link Rate, in Mb/s, of the main link.

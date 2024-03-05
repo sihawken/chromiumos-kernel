@@ -78,12 +78,62 @@
 #define DRIVING_PARAM_8_DEFAULT	(XTP_LN_TX_LCTXCP1_SW2_PRE1_DEFAULT | \
 				 XTP_LN_TX_LCTXCP1_SW3_PRE0_DEFAULT)
 
-#define MTK_DP_PHY_DIG_DA_REG_14		(PHY_OFFSET + 0xd8)
-#define RG_XTP_glb_txpll_ssc_delta1_hbr         0x01fe02b0
+#define XTP_GLB_TXPLL_SSC_DELTA1_HBR_RBR	(PHY_OFFSET + 0xD0)
+#define XTP_GLB_TXPLL_SSC_DELTA1_HBR3_HBR2	(PHY_OFFSET + 0xD4)
+#define XTP_GLB_TXPLL_SSC_DELTA_HBR_RBR		(PHY_OFFSET + 0xD8)
+#define XTP_GLB_TXPLL_SSC_DELTA_HBR3_HBR2	(PHY_OFFSET + 0xDC)
+
+#define SSC_SETTING						"ssc-setting"
+#define SSC_DELTA1_HBR_RBR_MODE_NAME	"ssc-delta1-hbr-rbr"
+#define SSC_DELTA1_HBR3_HBR2_MODE_NAME	"ssc-delta1-hbr3-hbr2"
+#define SSC_DELTA_HBR_RBR_MODE_NAME		"ssc-delta-hbr-rbr"
+#define SSC_DELTA_HBR3_HBR2_MODE_NAME	"ssc-delta-hbr3-hbr2"
 
 struct mtk_dp_phy {
 	struct regmap *regs;
+	struct device_node *dp_node;
 };
+
+static int mtk_dp_set_ssc_config(struct phy *phy, struct mtk_dp_phy *dp_phy, struct device_node *mode_node,
+				  char *mode_name, u32 ssc_reg_offset)
+{
+	int ret;
+	u32 read_value = 0;
+
+	ret = of_property_read_u32(mode_node, mode_name, &read_value);
+	if (ret) {
+		dev_err(&phy->dev, "DPTX is not %s\n", mode_name);
+		return -ENOMEM;
+	}
+
+	if (!read_value) {
+		dev_err(&phy->dev, "DPTX read_value is NULL\n");
+		return -ENOMEM;
+	}
+
+	regmap_write(dp_phy->regs, ssc_reg_offset, read_value);
+
+	return 0;
+}
+
+static int mtk_dp_ssc_map(struct phy *phy, struct mtk_dp_phy *dp_phy)
+{
+	struct device_node *mode_node = NULL;
+
+	mode_node = of_find_node_by_name(dp_phy->dp_node, SSC_SETTING);
+	if (mode_node) {
+		mtk_dp_set_ssc_config(phy, dp_phy, mode_node, SSC_DELTA1_HBR_RBR_MODE_NAME,
+							XTP_GLB_TXPLL_SSC_DELTA1_HBR_RBR);
+	    mtk_dp_set_ssc_config(phy, dp_phy, mode_node, SSC_DELTA1_HBR3_HBR2_MODE_NAME,
+							XTP_GLB_TXPLL_SSC_DELTA1_HBR3_HBR2);
+	    mtk_dp_set_ssc_config(phy, dp_phy, mode_node, SSC_DELTA_HBR_RBR_MODE_NAME,
+							XTP_GLB_TXPLL_SSC_DELTA_HBR_RBR);
+	    mtk_dp_set_ssc_config(phy, dp_phy, mode_node, SSC_DELTA_HBR3_HBR2_MODE_NAME,
+							XTP_GLB_TXPLL_SSC_DELTA_HBR3_HBR2);
+	}
+
+	return 0;
+}
 
 static int mtk_dp_phy_init(struct phy *phy)
 {
@@ -137,11 +187,14 @@ static int mtk_dp_phy_configure(struct phy *phy, union phy_configure_opts *opts)
 		regmap_write(dp_phy->regs, MTK_DP_PHY_DIG_BIT_RATE, val);
 	}
 
+	if (opts->dp.dp_node)
+		dp_phy->dp_node = opts->dp.dp_node;
+
 	regmap_update_bits(dp_phy->regs, MTK_DP_PHY_DIG_PLL_CTL_1,
 			   TPLL_SSC_EN, opts->dp.ssc ? TPLL_SSC_EN : 0);
 
-	regmap_write(dp_phy->regs, MTK_DP_PHY_DIG_DA_REG_14,
-			   RG_XTP_glb_txpll_ssc_delta1_hbr);
+	mtk_dp_ssc_map(phy, dp_phy);
+
 	return 0;
 }
 

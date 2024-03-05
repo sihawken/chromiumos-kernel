@@ -1319,6 +1319,7 @@ static int mtk_dp_phy_configure(struct mtk_dp *mtk_dp,
 	int ret;
 	union phy_configure_opts phy_opts = {
 		.dp = {
+			.dp_node = mtk_dp->dev->of_node,
 			.link_rate = drm_dp_bw_code_to_link_rate(link_rate) / 100,
 			.set_rate = 1,
 			.lanes = lane_count,
