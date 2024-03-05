@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31da6bf3_12a6107e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453387
+      },
+      "writtenOn": "2024-03-05T05:28:59Z",
+      "side": 1,
+      "message": "This series is verified and is fixing HDCP2.2 Protected Content Playback issues over MST and Type-c Docks. Additionally, No regression is observed.\nIt has been verified End-to-End with Shaka Player and, Good to go with the patches. Thanks!",
+      "revId": "90068c4ad4874ef48a35eb71a5caac246589d979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
