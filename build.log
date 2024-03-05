@@ -1,0 +1,34 @@
+CHECK: Alignment should match open parenthesis
+#98: FILE: drivers/phy/mediatek/phy-mtk-dp.c:98:
++static int mtk_dp_set_ssc_config(struct phy *phy, struct mtk_dp_phy *dp_phy,
++			struct device_node *mode_node, char *mode_name, u32 ssc_reg_offset)
+
+CHECK: Alignment should match open parenthesis
+#126: FILE: drivers/phy/mediatek/phy-mtk-dp.c:126:
++		mtk_dp_set_ssc_config(phy, dp_phy, mode_node, SSC_DELTA1_HBR_RBR_MODE_NAME,
++							XTP_GLB_TXPLL_SSC_DELTA1_HBR_RBR);
+
+CHECK: Alignment should match open parenthesis
+#128: FILE: drivers/phy/mediatek/phy-mtk-dp.c:128:
++		mtk_dp_set_ssc_config(phy, dp_phy, mode_node, SSC_DELTA1_HBR3_HBR2_MODE_NAME,
++							XTP_GLB_TXPLL_SSC_DELTA1_HBR3_HBR2);
+
+CHECK: Alignment should match open parenthesis
+#130: FILE: drivers/phy/mediatek/phy-mtk-dp.c:130:
++		mtk_dp_set_ssc_config(phy, dp_phy, mode_node, SSC_DELTA_HBR_RBR_MODE_NAME,
++							XTP_GLB_TXPLL_SSC_DELTA_HBR_RBR);
+
+CHECK: Alignment should match open parenthesis
+#132: FILE: drivers/phy/mediatek/phy-mtk-dp.c:132:
++		mtk_dp_set_ssc_config(phy, dp_phy, mode_node, SSC_DELTA_HBR3_HBR2_MODE_NAME,
++							XTP_GLB_TXPLL_SSC_DELTA_HBR3_HBR2);
+
+total: 0 errors, 0 warnings, 5 checks, 260 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+drivers/phy/mediatek/phy-mtk-dp.c has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
