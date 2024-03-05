@@ -68,7 +68,11 @@ static const struct mtk_imgsys_dev_format traw_imgi_fmts[] = {
 	{
 		.format = V4L2_PIX_FMT_MTISP_SRGGB10,
 		.num_planes = 1,
-	}
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGRBG10,
+		.num_planes = 1,
+	},
 };
 
 static const struct mtk_imgsys_dev_format traw_metai_fmts[] = {
