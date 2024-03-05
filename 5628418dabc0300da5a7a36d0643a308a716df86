@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86f99b01_043c4b6d",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 177
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-05T01:52:46Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 1
+      },
+      "revId": "5628418dabc0300da5a7a36d0643a308a716df86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35173c3b_20dbed8a",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
+        "patchSetId": 177
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-05T01:52:46Z",
+      "side": 1,
+      "message": "Do we still need these?",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 2
+      },
+      "revId": "5628418dabc0300da5a7a36d0643a308a716df86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b0e0e48_4041ace5",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
+        "patchSetId": 177
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-05T01:52:46Z",
+      "side": 1,
+      "message": "Do we still need this?",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 33
+      },
+      "revId": "5628418dabc0300da5a7a36d0643a308a716df86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0404e8a9_7258f79d",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
+        "patchSetId": 177
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-05T01:52:46Z",
+      "side": 1,
+      "message": "Do we still need this?",
+      "range": {
+        "startLine": 279,
+        "startChar": 1,
+        "endLine": 279,
+        "endChar": 30
+      },
+      "revId": "5628418dabc0300da5a7a36d0643a308a716df86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e832d761_4036220f",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
+        "patchSetId": 177
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-05T01:52:46Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 287,
+        "startChar": 1,
+        "endLine": 287,
+        "endChar": 30
+      },
+      "revId": "5628418dabc0300da5a7a36d0643a308a716df86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cef11b7_a4a73083",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
+        "patchSetId": 177
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-05T01:52:46Z",
+      "side": 1,
+      "message": "Do we still need this?",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 47
+      },
+      "revId": "5628418dabc0300da5a7a36d0643a308a716df86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16004721_25c3d4b9",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
+        "patchSetId": 177
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-05T01:52:46Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 390,
+        "startChar": 14,
+        "endLine": 390,
+        "endChar": 38
+      },
+      "revId": "5628418dabc0300da5a7a36d0643a308a716df86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4b8d8a_8ae78fcf",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
+        "patchSetId": 177
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-05T01:52:46Z",
+      "side": 1,
+      "message": "Do we still need this?",
+      "range": {
+        "startLine": 419,
+        "startChar": 1,
+        "endLine": 419,
+        "endChar": 41
+      },
+      "revId": "5628418dabc0300da5a7a36d0643a308a716df86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34d655e1_c163b12a",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
+        "patchSetId": 177
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-05T01:52:46Z",
+      "side": 1,
+      "message": "Do we still need this?",
+      "range": {
+        "startLine": 769,
+        "startChar": 0,
+        "endLine": 769,
+        "endChar": 77
+      },
+      "revId": "5628418dabc0300da5a7a36d0643a308a716df86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c4f1aab_4d768fc5",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
+        "patchSetId": 177
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-05T01:52:46Z",
+      "side": 1,
+      "message": "Do we still need this?",
+      "range": {
+        "startLine": 785,
+        "startChar": 0,
+        "endLine": 787,
+        "endChar": 71
+      },
+      "revId": "5628418dabc0300da5a7a36d0643a308a716df86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
