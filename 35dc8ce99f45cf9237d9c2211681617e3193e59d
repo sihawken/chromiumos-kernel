@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d97b66_3dd8a1cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-05T09:46:12Z",
+      "side": 1,
+      "message": "These two should be the final changes needed for this CL.",
+      "revId": "35dc8ce99f45cf9237d9c2211681617e3193e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6979faa_477a7e1c",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-05T09:46:12Z",
+      "side": 1,
+      "message": "```suggestion\nstatic struct generic_pm_domain *mtk_apu_add_one_domain(struct apusys *apusys,\n\t\t\t\t\t\t\tstruct device_node *node)\n```",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 35
+      },
+      "revId": "35dc8ce99f45cf9237d9c2211681617e3193e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17176a1d_e3631248",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-05T09:46:12Z",
+      "side": 1,
+      "message": "Please add:\n```\nMODULE_DEVICE_TABLE(of, mtk_apu_pm_of_match);\n```\n\nso that module autoloading works.",
+      "revId": "35dc8ce99f45cf9237d9c2211681617e3193e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
