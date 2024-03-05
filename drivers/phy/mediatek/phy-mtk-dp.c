@@ -78,12 +78,71 @@
 #define DRIVING_PARAM_8_DEFAULT	(XTP_LN_TX_LCTXCP1_SW2_PRE1_DEFAULT | \
 				 XTP_LN_TX_LCTXCP1_SW3_PRE0_DEFAULT)
 
-#define MTK_DP_PHY_DIG_DA_REG_14		(PHY_OFFSET + 0xd8)
-#define RG_XTP_glb_txpll_ssc_delta1_hbr         0x01fe02b0
+#define XTP_GLB_TXPLL_SSC_DELTA1_HBR_RBR	(PHY_OFFSET + 0xD0)
+#define XTP_GLB_TXPLL_SSC_DELTA1_HBR3_HBR2	(PHY_OFFSET + 0xD4)
+#define XTP_GLB_TXPLL_SSC_DELTA_HBR_RBR		(PHY_OFFSET + 0xD8)
+#define XTP_GLB_TXPLL_SSC_DELTA_HBR3_HBR2	(PHY_OFFSET + 0xDC)
+
+#define SSC_SETTING	"ssc-setting"
+#define SSC_DELTA1_HBR_RBR_MODE_NAME	"ssc-delta1-hbr-rbr"
+#define SSC_DELTA1_HBR3_HBR2_MODE_NAME	"ssc-delta1-hbr3-hbr2"
+#define SSC_DELTA_HBR_RBR_MODE_NAME	"ssc-delta-hbr-rbr"
+#define SSC_DELTA_HBR3_HBR2_MODE_NAME	"ssc-delta-hbr3-hbr2"
 
 struct mtk_dp_phy {
 	struct regmap *regs;
+	struct device *dev;
 };
+
+static const struct regmap_config mtk_dp_phy_regmap_config = {
+	.reg_bits = 32,
+	.val_bits = 32,
+	.reg_stride = 4,
+	.max_register = PHY_OFFSET + 0x170,
+};
+
+static int mtk_dp_set_ssc_config(struct phy *phy, struct mtk_dp_phy *dp_phy,
+			struct device_node *mode_node, char *mode_name, u32 ssc_reg_offset)
+{
+	int ret;
+	u32 read_value = 0;
+
+	ret = of_property_read_u32(mode_node, mode_name, &read_value);
+	if (ret) {
+		dev_err(&phy->dev, "DPTX is not %s\n", mode_name);
+		return -ENOMEM;
+	}
+
+	if (!read_value) {
+		dev_err(&phy->dev, "DPTX read_value is NULL\n");
+		return -ENOMEM;
+	}
+	pr_notice("[liankun]++++ read_value:0x%x \n",  read_value);
+	regmap_write(dp_phy->regs, ssc_reg_offset, read_value);
+	pr_notice("[liankun]++++ read_value:0x%x \n",  read_value);
+
+	return 0;
+}
+
+static int mtk_dp_ssc_map(struct phy *phy, struct mtk_dp_phy *dp_phy)
+{
+	struct device_node *mode_node = NULL;
+	pr_notice("[liankun]++++ %s \n",  __func__);
+
+	mode_node = of_find_node_by_name(dp_phy->dev->of_node, SSC_SETTING);
+	if (mode_node) {
+		mtk_dp_set_ssc_config(phy, dp_phy, mode_node, SSC_DELTA1_HBR_RBR_MODE_NAME,
+							XTP_GLB_TXPLL_SSC_DELTA1_HBR_RBR);
+		mtk_dp_set_ssc_config(phy, dp_phy, mode_node, SSC_DELTA1_HBR3_HBR2_MODE_NAME,
+							XTP_GLB_TXPLL_SSC_DELTA1_HBR3_HBR2);
+		mtk_dp_set_ssc_config(phy, dp_phy, mode_node, SSC_DELTA_HBR_RBR_MODE_NAME,
+							XTP_GLB_TXPLL_SSC_DELTA_HBR_RBR);
+		mtk_dp_set_ssc_config(phy, dp_phy, mode_node, SSC_DELTA_HBR3_HBR2_MODE_NAME,
+							XTP_GLB_TXPLL_SSC_DELTA_HBR3_HBR2);
+	}
+
+	return 0;
+}
 
 static int mtk_dp_phy_init(struct phy *phy)
 {
@@ -140,8 +199,25 @@ static int mtk_dp_phy_configure(struct phy *phy, union phy_configure_opts *opts)
 	regmap_update_bits(dp_phy->regs, MTK_DP_PHY_DIG_PLL_CTL_1,
 			   TPLL_SSC_EN, opts->dp.ssc ? TPLL_SSC_EN : 0);
 
-	regmap_write(dp_phy->regs, MTK_DP_PHY_DIG_DA_REG_14,
-			   RG_XTP_glb_txpll_ssc_delta1_hbr);
+	mtk_dp_ssc_map(phy, dp_phy);
+
+	return 0;
+}
+
+static int mtk_dp_phy_dt_parse(struct mtk_dp_phy *dp_phy,
+			   struct platform_device *pdev)
+{
+	struct device *dev = &pdev->dev;
+	void __iomem *base;
+
+	base = devm_platform_ioremap_resource(pdev, 0);
+	if (IS_ERR(base))
+		return PTR_ERR(base);
+
+	dp_phy->regs = devm_regmap_init_mmio(dev, base, &mtk_dp_phy_regmap_config);
+	if (IS_ERR(dp_phy->regs))
+		return PTR_ERR(dp_phy->regs);
+
 	return 0;
 }
 
@@ -171,22 +247,32 @@ static int mtk_dp_phy_probe(struct platform_device *pdev)
 	struct mtk_dp_phy *dp_phy;
 	struct phy *phy;
 	struct regmap *regs;
+	int ret;
 
+	pr_notice("%s\n", __func__);
+	dp_phy = devm_kzalloc(dev, sizeof(*dp_phy), GFP_KERNEL);
+	if (!dp_phy)
+		return -ENOMEM;
+
+	pr_notice("%s\n", __func__);
 	regs = *(struct regmap **)dev->platform_data;
 	if (!regs)
 		return dev_err_probe(dev, -EINVAL,
 				     "No data passed, requires struct regmap**\n");
 
-	dp_phy = devm_kzalloc(dev, sizeof(*dp_phy), GFP_KERNEL);
-	if (!dp_phy)
-		return -ENOMEM;
-
+	dp_phy->dev = dev;
 	dp_phy->regs = regs;
-	phy = devm_phy_create(dev, NULL, &mtk_dp_phy_dev_ops);
+	ret = mtk_dp_phy_dt_parse(dp_phy, pdev);
+	if (ret)
+		pr_notice("%s mtk_dp_phy_dt_parse\n", __func__);
+
+	phy = devm_phy_create(dev, dev->of_node, &mtk_dp_phy_dev_ops);
 	if (IS_ERR(phy))
 		return dev_err_probe(dev, PTR_ERR(phy),
 				     "Failed to create DP PHY\n");
+	pr_notice("%s\n", __func__);
 
+	platform_set_drvdata(pdev, dp_phy);
 	phy_set_drvdata(phy, dp_phy);
 	if (!dev->of_node)
 		phy_create_lookup(phy, "dp", dev_name(dev));
@@ -194,10 +280,18 @@ static int mtk_dp_phy_probe(struct platform_device *pdev)
 	return 0;
 }
 
+static const struct of_device_id mtk_dp_phy_of_match[] = {
+	{ .compatible = "mediatek,mt8188-dp-phy", },
+	{ .compatible = "mediatek,mt8195-dp-phy" },
+	{},
+};
+MODULE_DEVICE_TABLE(of, mtk_dp_phy_of_match);
+
 static struct platform_driver mtk_dp_phy_driver = {
 	.probe = mtk_dp_phy_probe,
 	.driver = {
 		.name = "mediatek-dp-phy",
+		.of_match_table = mtk_dp_phy_of_match,
 	},
 };
 module_platform_driver(mtk_dp_phy_driver);

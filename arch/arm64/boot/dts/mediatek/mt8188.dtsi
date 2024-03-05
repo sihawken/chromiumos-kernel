@@ -3148,6 +3148,11 @@
 			status = "disabled";
 		};
 
+		dp_phy: dp-phy@1 {
+			compatible = "mediatek,mt8188-dp-phy";
+			status = "disabled";
+		};
+
 		dp_tx: dp-tx@1c600000 {
 			#sound-dai-cells = <0>;
 			compatible = "mediatek,mt8188-dp-tx";
@@ -3161,6 +3166,7 @@
 			max-linkrate-mhz = <5400>;
 			status = "disabled";
 		};
+
 
 		bring-up {
 			compatible = "mediatek,clk-bring-up";
