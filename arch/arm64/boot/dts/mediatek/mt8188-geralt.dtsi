@@ -318,6 +318,13 @@
 	};
 };
 
+&dp_phy {
+	status = "okay";
+	ssc-setting {
+		ssc-delta-hbr-rbr = <0x01fe02b0>;
+	};
+};
+
 &edp_tx {
 	status = "disabled";
 
