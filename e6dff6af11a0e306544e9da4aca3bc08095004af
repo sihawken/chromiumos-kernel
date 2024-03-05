@@ -16,6 +16,24 @@
       "message": "we don\u0027t need this as the CHROMIUM patch https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5207762 is landed in 123",
       "revId": "e6dff6af11a0e306544e9da4aca3bc08095004af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "687022c5_66d8edb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-03-05T18:35:55Z",
+      "side": 1,
+      "message": "the above patch is only in 5.10",
+      "parentUuid": "fd82843e_a2b896fe",
+      "revId": "e6dff6af11a0e306544e9da4aca3bc08095004af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
