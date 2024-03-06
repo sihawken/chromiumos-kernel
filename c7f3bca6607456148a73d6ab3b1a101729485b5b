@@ -39,6 +39,30 @@
       },
       "revId": "c7f3bca6607456148a73d6ab3b1a101729485b5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2b051f7_a6640c62",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2698,
+      "author": {
+        "id": 1549142
+      },
+      "writtenOn": "2024-03-06T20:38:21Z",
+      "side": 1,
+      "message": "btintel_setup_combined is called in hdev-\u003esetup(), and if I understand correctly, setup is actually called at the end of the usb_probe https://osscs.corp.google.com/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.15/drivers/bluetooth/bfusb.c;l\u003d676\n\nso if I want to apply the quirk in btusb_probe function, I have to set the quirk before\nhdev-\u003ewbs_pkt_len \u003d\n                hci_packet_size_usb_alt[btusb_find_altsetting(data, 6) ?\n                                6 :\n                            btusb_find_altsetting(data, 3) ?\n                                3 :\n                                    1];\nand btusb_work function call.\n\n\nPlacing the quirk in the exit logic can make sure it is called at the very end.",
+      "parentUuid": "294784c1_050ccf36",
+      "range": {
+        "startLine": 2696,
+        "startChar": 0,
+        "endLine": 2698,
+        "endChar": 0
+      },
+      "revId": "c7f3bca6607456148a73d6ab3b1a101729485b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
