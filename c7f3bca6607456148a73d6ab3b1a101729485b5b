@@ -63,6 +63,30 @@
       },
       "revId": "c7f3bca6607456148a73d6ab3b1a101729485b5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72726509_11c01461",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2698,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2024-03-06T21:12:52Z",
+      "side": 1,
+      "message": "In that case this is no longer a HCI quirk but controller level quirk. Then why don\u0027t we\n\n```\ncase 0x0b:      /* SfP */\n    hdev-\u003ewbs_pkt_len \u003d 24;\n```",
+      "parentUuid": "a2b051f7_a6640c62",
+      "range": {
+        "startLine": 2696,
+        "startChar": 0,
+        "endLine": 2698,
+        "endChar": 0
+      },
+      "revId": "c7f3bca6607456148a73d6ab3b1a101729485b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
