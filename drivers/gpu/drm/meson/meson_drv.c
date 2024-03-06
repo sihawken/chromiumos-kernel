@@ -329,12 +329,15 @@ static int meson_drv_bind_master(struct device *dev, bool has_components)
 	ret = meson_encoder_hdmi_init(priv);
 	if (ret)
 		goto exit_afbcd;
+<<<<<<< HEAD   (9af0c2 FROMGIT: drm/udl: Add ARGB8888 as a format)
 
 	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
 		ret = meson_encoder_dsi_init(priv);
 		if (ret)
 			goto exit_afbcd;
 	}
+=======
+>>>>>>> BRANCH (cf578a Linux 6.1.81-rc1)
 
 	ret = meson_plane_create(priv);
 	if (ret)
@@ -374,7 +377,10 @@ exit_afbcd:
 free_drm:
 	drm_dev_put(drm);
 
+<<<<<<< HEAD   (9af0c2 FROMGIT: drm/udl: Add ARGB8888 as a format)
 	meson_encoder_dsi_remove(priv);
+=======
+>>>>>>> BRANCH (cf578a Linux 6.1.81-rc1)
 	meson_encoder_hdmi_remove(priv);
 	meson_encoder_cvbs_remove(priv);
 
