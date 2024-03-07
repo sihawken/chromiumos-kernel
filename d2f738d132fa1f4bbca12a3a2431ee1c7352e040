@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08db00ce_5a3fbd1e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-03-07T07:15:08Z",
+      "side": 1,
+      "message": "nit: remove the space here.",
+      "range": {
+        "startLine": 11,
+        "startChar": 45,
+        "endLine": 11,
+        "endChar": 46
+      },
+      "revId": "d2f738d132fa1f4bbca12a3a2431ee1c7352e040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
