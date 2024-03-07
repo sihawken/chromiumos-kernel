@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44a333bf_e6188e20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-03-07T19:30:13Z",
+      "side": 1,
+      "message": "for FROMLIST patches, you need to create a bug to track the upstream status. UPSTREAM-TASK\u003db:xxxxx",
+      "revId": "7bfb1c0f73a1615287955596c7be22a743923845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d422766_cb3aca8a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
