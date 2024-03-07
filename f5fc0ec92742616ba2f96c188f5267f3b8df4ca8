@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a97c5578_e21ac045",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-03-07T04:28:56Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8754179921522528673) is being automatically retried for the following reasons:\n- Some child builders are now retryable:asurada-cq, cherry-cq, corsola-cq, jacuzzi-cq, kukui-cq,...\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "f5fc0ec92742616ba2f96c188f5267f3b8df4ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
