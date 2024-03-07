@@ -1447,7 +1447,7 @@
 				static-coefficient = <162868>;
 				dynamic-coefficient = <2649>;
 				ts = <(-199560) 37873 (-665) 9>;
-				thermal-zone = "soc_max";
+				thermal-zone = "cpu4-thermal";
 			};
 
 			power_model@1 {
