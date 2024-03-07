@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "852af4be_323514a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2024-03-07T22:23:54Z",
+      "side": 1,
+      "message": "After looking at this closely the issue is caused because of interference from ideapad-laptop driver, and the fix should be to that driver.\n\nPlease see the patches upstream to this driver that have landed after 5.15 was released, especially c69e7d843d2c3.",
+      "revId": "56e33ceccb4ba99b46ce63aee9e32237a49695f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
