@@ -16,6 +16,24 @@
       "message": "Can this wait to be upstreamed first? I\u0027m not sure I understand the potential impact. Also, this should probably be cherrypicked to chromeos-6.1 and chromeos-6.6 if the issue warrants taking as FROMLIST. If not, when it\u0027s upstream, the UPSTREAM patch should be cherry-picked.",
       "revId": "7bfb1c0f73a1615287955596c7be22a743923845",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7a22b09_f10c41c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1573052
+      },
+      "writtenOn": "2024-03-07T11:39:04Z",
+      "side": 1,
+      "message": "Hi David,\nThis issue is related to SAR function, and the odm verified it during its PVT stage. It\u0027s a bit urgent right now, so we have to use fromlist.\nWe are deeply sorry for the inconvenience caused to you.",
+      "parentUuid": "8d422766_cb3aca8a",
+      "revId": "7bfb1c0f73a1615287955596c7be22a743923845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
