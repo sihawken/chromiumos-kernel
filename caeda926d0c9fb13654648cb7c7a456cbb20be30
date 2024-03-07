@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ba66416_e9b74728",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5355,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2024-03-07T08:20:48Z",
+      "side": 1,
+      "message": "The conflict is caused by 8f91972ac6f47 (the revert of 40a33a129d996). The incoming patch fba268ac36ab1 has fixed it.",
+      "revId": "caeda926d0c9fb13654648cb7c7a456cbb20be30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d84d753_2f4838af",
+        "filename": "net/bluetooth/l2cap_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5621,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2024-03-07T08:20:48Z",
+      "side": 1,
+      "message": "Conflict is caused by [aa02d10d4cf02 FROMLIST: Bluetooth: Tolerate valid pre 4.2 conn params], move the block of the added code accordingly.",
+      "revId": "caeda926d0c9fb13654648cb7c7a456cbb20be30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
