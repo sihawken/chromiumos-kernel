@@ -21,6 +21,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c685a1c8_b0a5e131",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 167
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-03-07T12:20:33Z",
+      "side": 1,
+      "message": "Hi @yunkec@chromium.org,\nDo we need to resolve all issues at CHECK level?\nI thought it is disabled by default in checkpatch.\nIf so, do you have any suggestions for dealing with the \"macro argument reuse\" issue?\n------- example -----------\nCHECK: Macro argument reuse \u0027ptr\u0027 - possible side-effects?\n#25: FILE: drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_csi_phy_2_0/mtk_cam-seninf-hw_phy_2_0.c:25:\n+#define SET_DI_CTRL(ptr, s, vc)                                    \\\n+       do {                                                        \\\n+               SENINF_BITS(ptr, SENINF_CSI2_S##s##_DI_CTRL,       \\\n+                           RG_CSI2_S##s##_DT_SEL, vc-\u003edt);        \\\n+               SENINF_BITS(ptr, SENINF_CSI2_S##s##_DI_CTRL,       \\\n+                           RG_CSI2_S##s##_VC_SEL, vc-\u003evc);        \\\n+               SENINF_BITS(ptr, SENINF_CSI2_S##s##_DI_CTRL,       \\\n+                           RG_CSI2_S##s##_DT_INTERLEAVE_MODE, 1);  \\\n+               SENINF_BITS(ptr, SENINF_CSI2_S##s##_DI_CTRL,       \\\n+                           RG_CSI2_S##s##_VC_INTERLEAVE_EN, 1);    \\\n+       } while (0)",
+      "parentUuid": "817c4e4b_2273c1c2",
+      "revId": "b34fe99c6f65f17109242a06612cde01180e5d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7fcf6f8_da63c1fa",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/Makefile",
         "patchSetId": 167
