@@ -2545,68 +2545,58 @@
 
 		apusys_rv: remoteproc@19001000 {
 			compatible = "mediatek,mt8188-apusys-rv";
+			reg = <0 0x19001000 0 0x1000>, <0 0x19002000 0 0x10>;
+			reg-names = "apusys_rv", "apu_wdt";
 			memory-region = <&apu_reserve_memory>;
-
-			reg = <0 0x19001000 0 0x1000>,
-				<0 0x19002000 0 0x10>;
-
-			reg-names = "apusys_rv",
-				"apu_wdt";
-
 			power-domains = <&apuspm 0>;
-
 			iommus = <&iommu_apu0 M4U_PORT_L0_APU_SECURE>;
-
 			interrupts = <GIC_SPI 425 IRQ_TYPE_LEVEL_HIGH 0>;
-
 			mboxes = <&apu_mailbox 0>;
-
-			hw-logger = <&apusys_hw_logger>;
-
+			mediatek,hw-logger = <&apusys_hw_logger>;
 			status = "disabled";
 
-			apu_ctrl {
+			apu-ctrl {
 				compatible = "mediatek,apu-ctrl-rpmsg";
 				mediatek,rpmsg-name = "apu-ctrl-rpmsg";
 			};
 
-			apu_pwr_tx {
+			apu-pwr-tx {
 				compatible = "mediatek,apupwr-tx-rpmsg";
 				mediatek,rpmsg-name = "apupwr-tx-rpmsg";
 			};
 
-			apu_pwr_rx {
+			apu-pwr-rx {
 				compatible = "mediatek,apupwr-rx-rpmsg";
 				mediatek,rpmsg-name = "apupwr-rx-rpmsg";
 				apusys,thermal-zones = "apu";
 			};
 
-			apu_mdw {
+			apu-mdw {
 				compatible = "mediatek,apu-mdw-rpmsg";
 				mediatek,rpmsg-name = "apu-mdw-rpmsg";
 			};
 
-			apu_reviser {
+			apu-reviser {
 				compatible = "mediatek,apu-reviser-rpmsg";
 				mediatek,rpmsg-name = "apu-reviser-rpmsg";
 			};
 
-			apu_edma {
+			apu-edma {
 				compatible = "mediatek,apu-edma-rpmsg";
 				mediatek,rpmsg-name = "apu-edma-rpmsg";
 			};
 
-			apu_mnoc {
+			apu-mnoc {
 				compatible = "mediatek,apu-mnoc-rpmsg";
 				mediatek,rpmsg-name = "apu-mnoc-rpmsg";
 			};
 
-			mdla_tx_rpmsg {
+			mdla-tx-rpmsg {
 				compatible = "mediatek,mdla-tx-rpmsg";
 				mediatek,rpmsg-name = "mdla-tx-rpmsg";
 			};
 
-			mdla_rx_rpmsg {
+			mdla-rx-rpmsg {
 				compatible = "mediatek,mdla-rx-rpmsg";
 				mediatek,rpmsg-name = "mdla-rx-rpmsg";
 			};
@@ -2634,6 +2624,57 @@
 			status = "disabled";
 		};
 
+		apusys_power: apusys-power@0x19020000 {
+			compatible = "mediatek,mt8188-apu-power";
+			clocks = <&topckgen CLK_TOP_DSP>,
+				<&topckgen CLK_TOP_DSP1>,
+				<&topckgen CLK_TOP_DSP2>,
+				<&topckgen CLK_TOP_DSP3>,
+				<&topckgen CLK_TOP_DSP4>,
+				<&topckgen CLK_TOP_DSP5>,
+				<&topckgen CLK_TOP_DSP6>,
+				<&topckgen CLK_TOP_DSP7>;
+			clock-names = "clk_top_dsp",
+					"clk_top_dsp1",
+					"clk_top_dsp2",
+					"clk_top_dsp3",
+					"clk_top_dsp4",
+					"clk_top_dsp5",
+					"clk_top_dsp6",
+					"clk_top_dsp7";
+			reg = <0 0x10006000 0 0x1000>,		// sys_spm
+				<0 0x19020000 0 0x1000>,		// apu_rcx
+				<0 0x190e0000 0 0x1000>,		// apu_vcore
+				<0 0x190e1000 0 0x1000>,		// apu_md32_mbox
+				<0 0x190f0000 0 0x1000>,		// apu_rpc
+				<0 0x190f1000 0 0x1000>,		// apu_pcu
+				<0 0x190f2000 0 0x1000>,		// apu_ao_ctl
+				<0 0x190f3000 0 0x1000>,		// apu_pll
+				<0 0x190f4000 0 0x1000>,		// apu_acc
+				<0 0x190f6000 0 0x1000>,		// apu_are0
+				<0 0x190f7000 0 0x1000>,		// apu_are1
+				<0 0x190f8000 0 0x1000>,		// apu_are2
+				<0 0x19100000 0 0x40000>,		// apu_acx0
+				<0 0x19140000 0 0x1000>;		// apu_acx0_rpc_lite
+			reg-names =
+				"sys_spm",
+				"apu_rcx",
+				"apu_vcore",
+				"apu_md32_mbox",
+				"apu_rpc",
+				"apu_pcu",
+				"apu_ao_ctl",
+				"apu_pll",
+				"apu_acc",
+				"apu_are0",
+				"apu_are1",
+				"apu_are2",
+				"apu_acx0",
+				"apu_acx0_rpc_lite";
+			power-domains = <&apuspm 0>;
+			status = "disabled";
+		};
+
 		apusys_hw_logger: apusys-hw-logger@0x19024000 {
 			compatible = "mediatek,apusys-hw-logger";
 			reg = <0 0x19024000 0 0x1000>;
@@ -2650,7 +2691,7 @@
 			#mbox-cells = <1>;
 		};
 
-		apuspm: power-domain@190f0000 {
+		apuspm: power-controller@190f0000 {
 			compatible = "mediatek,mt8188-apu-pm", "syscon";
 			reg = <0 0x190f0000 0 0x1000>;
 			#address-cells = <1>;
@@ -2934,16 +2975,16 @@
 			#reset-cells = <1>;
 		};
 
-		mtk_apu_mem_code: mtk_apu_mem_code {
-			compatible = "mediatek, apu_mem_code";
+		mtk_apu_mem_code: mtk-apu-mem-code {
+			compatible = "mediatek,apu-mem-code";
 			type = <1>;
 			mask = /bits/ 64 <0x00000003ffffffff>;
 			iommus = <&iommu_apu0 M4U_PORT_L0_APU_CODE>;
 			status = "disabled";
 		};
 
-		mtk_apu_mem_data: mtk_apu_mem_data {
-			compatible = "mediatek, apu_mem_data";
+		mtk_apu_mem_data: mtk-apu-mem-data {
+			compatible = "mediatek,apu-mem-data";
 			type = <2>;
 			mask = /bits/ 64 <0x00000003ffffffff>;
 			iommus = <&iommu_apu0 M4U_PORT_L0_APU_DATA>;

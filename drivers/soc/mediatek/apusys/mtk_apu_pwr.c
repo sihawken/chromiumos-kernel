@@ -11,7 +11,7 @@
 #include <linux/rpmsg.h>
 #include <linux/thermal.h>
 
-#include "apu-pwr.h"
+#include "mtk_apu_pwr.h"
 
 struct apu_power_rpmsg {
 	struct rpmsg_endpoint *ept;
@@ -33,11 +33,9 @@ static int apu_power_rx_send(struct apu_power_rpmsg *power_rpmsg,
 	mutex_lock(&power_rpmsg->lock);
 	reinit_completion(&power_rpmsg->comp);
 
-	ret = rpmsg_send(power_rpmsg->ept, (void *)rpmsg_data,
-			sizeof(struct apupwr_rpmsg_data));
+	ret = rpmsg_send(power_rpmsg->ept, rpmsg_data, sizeof(*rpmsg_data));
 	if (ret)
-		pr_info("%s: failed to send rx msg to remote, ret=%d\n",
-				__func__, ret);
+		dev_info(&power_rpmsg->rpdev->dev, "send reply failed: %d\n", ret);
 
 	mutex_unlock(&power_rpmsg->lock);
 
@@ -165,4 +163,4 @@ static struct rpmsg_driver pwr_rx_rpmsg_drv = {
 
 module_rpmsg_driver(pwr_rx_rpmsg_drv);
 MODULE_LICENSE("GPL v2");
-MODULE_DESCRIPTION("apu-rx-ipi rpmsg driver");
+MODULE_DESCRIPTION("MediaTek apu-rx-ipi rpmsg driver");

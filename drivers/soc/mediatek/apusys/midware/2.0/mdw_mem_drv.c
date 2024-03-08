@@ -76,10 +76,11 @@ static int apumem_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id mem_of_match[] = {
-	{.compatible = "mediatek, apu_mem_code"},
-	{.compatible = "mediatek, apu_mem_data"},
+	{.compatible = "mediatek,apu-mem-code"},
+	{.compatible = "mediatek,apu-mem-data"},
 	{},
 };
+MODULE_DEVICE_TABLE(of, mem_of_match);
 
 static struct platform_driver apumem_driver = {
 	.driver = {

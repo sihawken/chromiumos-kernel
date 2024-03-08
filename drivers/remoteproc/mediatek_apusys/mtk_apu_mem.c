@@ -13,12 +13,13 @@ int mtk_apu_mem_init(struct mtk_apu *apu)
 	struct device *dev = apu->dev;
 	int ret;
 
-	if (!apu->platdata->flags.bypass_iommu) {
-		ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(34));
-		if (ret) {
-			dev_info(dev, "%s: dma_set_mask_and_coherent fail(%d)\n", __func__, ret);
-			return -ENOMEM;
-		}
+	if (apu->platdata->flags.bypass_iommu)
+		return 0;
+
+	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(34));
+	if (ret) {
+		dev_err(dev, "%s: dma_set_mask_and_coherent failed: %d\n", __func__, ret);
+		return ret;
 	}
 
 	return 0;

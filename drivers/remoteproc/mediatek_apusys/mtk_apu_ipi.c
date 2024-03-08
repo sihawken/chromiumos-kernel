@@ -213,13 +213,13 @@ int mtk_apu_ipi_register(struct mtk_apu *apu, u32 id, ipi_handler_t handler, voi
 {
 	if (!apu || id >= MTK_APU_IPI_MAX || WARN_ON(!handler)) {
 		if (apu)
-			dev_info(apu->dev, "%s failed. apu=%p, id=%d, handler=%p, priv=%p\n",
-				 __func__, apu, id, handler, priv);
+			dev_err(apu->dev, "%s failed. apu=%p, id=%d, handler=%p, priv=%p\n",
+				__func__, apu, id, handler, priv);
 		return -EINVAL;
 	}
 
-	dev_info(apu->dev, "%s: apu=%p, ipi=%d, handler=%p, priv=%p",
-		 __func__, apu, id, handler, priv);
+	dev_dbg(apu->dev, "%s: apu=%p, ipi=%d, handler=%p, priv=%p",
+		__func__, apu, id, handler, priv);
 
 	mutex_lock(&apu->ipi_desc[id].lock);
 	apu->ipi_desc[id].handler = handler;
@@ -459,9 +459,7 @@ int mtk_apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 
 	if (IS_ERR(apu->ch)) {
 		ret = PTR_ERR(apu->ch);
-		if (ret != -EPROBE_DEFER)
-			dev_err(dev, "Failed to request mbox chan, ret %d\n", ret);
-
+		dev_err_probe(dev, ret, "Failed to request mbox chan: %d\n", ret);
 		goto remove_rpmsg_subdev;
 	}
 

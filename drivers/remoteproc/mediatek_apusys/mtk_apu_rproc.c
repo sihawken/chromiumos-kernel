@@ -5,6 +5,7 @@
 
 #include <linux/dma-mapping.h>
 #include <linux/iommu.h>
+#include <linux/of_address.h>
 #include <linux/of_device.h>
 #include <linux/pm_domain.h>
 #include <linux/pm_runtime.h>
@@ -250,7 +251,6 @@ static int mtk_apu_stop(struct rproc *rproc)
 
 int mtk_apu_init(struct mtk_apu *apu)
 {
-	const struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
 	int ret;
 
 	/* prevent MPU violation when secure_boot is enabled */
@@ -267,10 +267,6 @@ int mtk_apu_init(struct mtk_apu *apu)
 			apu->apusys_sec_info->up_xfile_ofs,
 			apu->apusys_sec_info->up_xfile_sz);
 	}
-
-	ret = hw_ops->mtk_apu_memmap_init(apu);
-	if (ret)
-		goto out;
 
 	ret = mtk_apu_mem_init(apu);
 	if (ret)
@@ -330,10 +326,49 @@ out:
 	return ret;
 }
 
+static int mtk_apu_prepare(struct rproc *rproc)
+{
+	struct mtk_apu *apu = rproc->priv;
+	struct device_node *data_np;
+	struct resource r;
+	int ret;
+
+	/* get reserved memory */
+	data_np = of_parse_phandle(apu->pdev->dev.of_node, "memory-region", 0);
+	if (!data_np) {
+		dev_err(apu->dev, "No reserved memory region found.\n");
+		return -EINVAL;
+	}
+
+	ret = of_address_to_resource(data_np, 0, &r);
+	if (ret) {
+		dev_err(apu->dev, "failed to parse reserved memory: %d\n", ret);
+		of_node_put(data_np);
+		return ret;
+	}
+	of_node_put(data_np);
+
+	apu->resv_mem_pa = r.start;
+	apu->resv_mem_va = memremap(r.start, resource_size(&r), MEMREMAP_WB);
+	dev_dbg(apu->dev, "Reserved memory %pR mapped to %p\n\n", &r, apu->resv_mem_va);
+	memset(apu->resv_mem_va, 0, resource_size(&r));
+
+	return ret;
+}
+
+static int mtk_apu_unprepare(struct rproc *rproc)
+{
+	struct mtk_apu *apu = rproc->priv;
+	memunmap(apu->resv_mem_va);
+	return 0;
+}
+
 static const struct rproc_ops mtk_apu_ops = {
 	.start		= mtk_apu_start,
 	.stop		= mtk_apu_stop,
 	.load		= mtk_apu_load,
+	.prepare	= mtk_apu_prepare,
+	.unprepare	= mtk_apu_unprepare,
 	.da_to_va	= mtk_apu_da_to_va,
 };
 
@@ -372,7 +407,7 @@ static int mtk_apu_probe(struct platform_device *pdev)
 	data = of_device_get_match_data(dev);
 	hw_ops = &data->ops;
 
-	hw_logger_np = of_parse_phandle(np, "hw-logger", 0);
+	hw_logger_np = of_parse_phandle(np, "mediatek,hw-logger", 0);
 	if (!hw_logger_np) {
 		dev_err(dev, "failed to get hw-logger phandle\n");
 	}
@@ -398,11 +433,6 @@ static int mtk_apu_probe(struct platform_device *pdev)
 
 	pm_runtime_enable(&pdev->dev);
 	pm_runtime_get_sync(&pdev->dev);
-
-	if (!hw_ops->mtk_apu_memmap_init) {
-		WARN_ON(1);
-		goto out_free_rproc;
-	}
 
 	ret = rproc_add(rproc);
 	if (ret < 0) {
@@ -452,6 +482,7 @@ static const struct of_device_id mtk_apu_of_match[] = {
 	{ .compatible = "mediatek,mt8188-apusys-rv", .data = &mt8188_platdata},
 	{},
 };
+MODULE_DEVICE_TABLE(of, mtk_apu_of_match);
 
 static struct platform_driver mtk_apu_driver = {
 	.probe = mtk_apu_probe,
@@ -463,6 +494,5 @@ static struct platform_driver mtk_apu_driver = {
 };
 
 module_platform_driver(mtk_apu_driver);
-MODULE_SOFTDEP("pre: mtk_apu_mdw");
 MODULE_DESCRIPTION("MTK APUSys Driver");
 MODULE_LICENSE("GPL");

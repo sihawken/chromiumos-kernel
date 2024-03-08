@@ -135,7 +135,7 @@ static int mtk_apu_top_power_off(struct generic_pm_domain *genpd)
 }
 
 static struct generic_pm_domain *mtk_apu_add_one_domain(struct apusys *apusys,
-						    struct device_node *node)
+							struct device_node *node)
 {
 	const struct mtk_apu_domain_data *domain_data;
 	struct mtk_apu_domain *pd;
@@ -236,6 +236,7 @@ static const struct of_device_id mtk_apu_pm_of_match[] = {
 	},
 	{}
 };
+MODULE_DEVICE_TABLE(of, mtk_apu_pm_of_match);
 
 static int mtk_apu_pm_probe(struct platform_device *pdev)
 {

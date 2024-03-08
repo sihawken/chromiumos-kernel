@@ -222,29 +222,12 @@
 	status = "okay";
 };
 
-&mt6359_vmodem_buck_reg {
-	regulator-min-microvolt = <775000>;
-	regulator-max-microvolt = <775000>;
-};
-&mt6359_vsram_md_ldo_reg {
-	regulator-min-microvolt = <800000>;
-	regulator-max-microvolt = <800000>;
-};
-
-&apuspm {
-	vsram-supply = <&mt6359_vsram_md_ldo_reg>;
-	status = "okay";
-};
-
 &apu_top {
 	domain-supply = <&mt6359_vmodem_buck_reg>;
 };
 
-&iommu_apu0 {
-	status = "okay";
-};
-
-&iommu_apu1 {
+&apuspm {
+	vsram-supply = <&mt6359_vsram_md_ldo_reg>;
 	status = "okay";
 };
 
@@ -563,6 +546,14 @@
 	domain-supply = <&mt6359_vproc1_buck_reg>;
 };
 
+&iommu_apu0 {
+	status = "okay";
+};
+
+&iommu_apu1 {
+	status = "okay";
+};
+
 &mfg0 {
 	domain-supply = <&mt6359_vproc2_buck_reg>;
 };
@@ -636,12 +627,22 @@
 	/delete-property/ regulator-always-on;
 };
 
+&mt6359_vmodem_buck_reg {
+	regulator-min-microvolt = <775000>;
+	regulator-max-microvolt = <775000>;
+};
+
 &mt6359_vpu_buck_reg {
 	regulator-always-on;
 };
 
 &mt6359_vrf12_ldo_reg {
 	regulator-always-on;
+};
+
+&mt6359_vsram_md_ldo_reg {
+	regulator-min-microvolt = <800000>;
+	regulator-max-microvolt = <800000>;
 };
 
 &mt6359_vufs_ldo_reg {

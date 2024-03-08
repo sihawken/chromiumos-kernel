@@ -133,8 +133,6 @@ struct mtk_apu {
 	struct mtk_share_obj *send_buf;
 	struct mtk_ipi_task ipi_task;
 
-	struct work_struct timesync_work;
-
 	struct rproc_subdev *rpmsg_subdev;
 
 	const struct mtk_apu_platdata *platdata;
@@ -145,6 +143,14 @@ struct mtk_apu {
 
 	/* genpd notifier */
 	struct notifier_block genpd_nb;
+
+	/* timesync workqueue */
+	struct work_struct timesync_work;
+	struct workqueue_struct *timesync_workq;
+
+	/* reserved memory */
+	uint64_t resv_mem_pa;
+	void *resv_mem_va;
 
 	const struct firmware *fw;
 };

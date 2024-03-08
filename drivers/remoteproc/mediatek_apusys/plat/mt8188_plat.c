@@ -33,8 +33,6 @@ static void mtk_apu_setup_devapc(struct mtk_apu *apu)
 	struct device *dev = apu->dev;
 
 	ret = (int32_t)mtk_apu_rv_smc_call(dev, MTK_APUSYS_KERNEL_OP_DEVAPC_INIT_RCX, 0);
-
-	dev_info(dev, "%s: %d\n", __func__, ret);
 }
 
 static void mtk_apu_reset_mp(struct mtk_apu *apu)
@@ -106,7 +104,7 @@ static int mt8188_apu_power_on(struct mtk_apu *apu)
 
 	ret = pm_runtime_get_sync(dev);
 	if (ret < 0) {
-		dev_info(dev, "%s: call to get_sync(dev) failed, ret=%d\n", __func__, ret);
+		dev_err(dev, "runtime PM get_sync failed: %d\n", ret);
 		return ret;
 	}
 
@@ -120,25 +118,21 @@ static int mt8188_apu_power_off(struct mtk_apu *apu)
 
 	ret = pm_runtime_put_sync(dev);
 	if (ret) {
-		dev_info(dev, "%s: call to put_sync(dev) failed, ret=%d\n", __func__, ret);
+		dev_warn(dev, "%s: runtime PM put_sync(dev) failed: %d\n", __func__, ret);
 		goto error_genpd;
 	}
 
 	/* polling APU TOP rpm state till suspended */
-	dev_info(dev, "start polling power off\n");
 	timeout = 500;
-	while (apu->top_genpd && timeout-- > 0)
+	while (READ_ONCE(apu->top_genpd) && timeout-- > 0)
 		msleep(20);
 
 	if (timeout <= 0) {
-		dev_info(dev, "%s: polling power off timeout!!\n", __func__);
+		dev_warn(dev, "Wait for APU power off timed out!\n");
 		mtk_apu_ipi_unlock(apu);
-		WARN_ON(0);
 		ret = -ETIMEDOUT;
 		goto error_genpd;
 	}
-
-	dev_info(dev, "polling power done\n");
 
 	return 0;
 
@@ -146,12 +140,6 @@ error_genpd:
 	pm_runtime_get_sync(dev);
 
 	return ret;
-}
-
-static int mt8188_apu_memmap_init(struct mtk_apu *apu)
-{
-	apu->md32_tcm = NULL;
-	return 0;
 }
 
 const struct mtk_apu_platdata mt8188_platdata = {
@@ -173,9 +161,8 @@ const struct mtk_apu_platdata mt8188_platdata = {
 	.ops	= {
 		.start	= mt8188_rproc_start,
 		.stop	= mt8188_rproc_stop,
-		.mtk_apu_memmap_init = mt8188_apu_memmap_init,
 		.power_on = mt8188_apu_power_on,
 		.power_off = mt8188_apu_power_off,
 	},
-	.fw_name = "apusys.img",
+	.fw_name = "mediatek/mt8188/apusys.img",
 };

@@ -19,7 +19,7 @@ static void mtk_apu_config_user_ptr_init(const struct mtk_apu *apu)
 	struct config_v1_entry_table *entry_table;
 
 	if (!apu || !apu->conf_buf) {
-		pr_info("%s: error\n", __func__);
+		pr_err("%s: error\n", __func__);
 		return;
 	}
 
@@ -49,12 +49,12 @@ int mtk_apu_config_setup(struct mtk_apu *apu)
 	apu->conf_buf = dma_alloc_coherent(apu->dev, CONFIG_SIZE, &apu->conf_da, GFP_KERNEL);
 
 	if (apu->conf_buf == NULL || apu->conf_da == 0) {
-		dev_info(dev, "%s: dma_alloc_coherent fail\n", __func__);
+		dev_err(dev, "%s: dma_alloc_coherent fail\n", __func__);
 		return -ENOMEM;
 	}
 
-	dev_info(dev, "%s: apu->conf_buf = 0x%llx, apu->conf_da = 0x%llx\n", __func__,
-		 (uint64_t) apu->conf_buf, (uint64_t) apu->conf_da);
+	dev_dbg(dev, "%s: apu->conf_buf = %p, apu->conf_da = %llx\n", __func__,
+		apu->conf_buf, (uint64_t) apu->conf_da);
 
 	mtk_apu_config_user_ptr_init(apu);
 
@@ -67,13 +67,13 @@ int mtk_apu_config_setup(struct mtk_apu *apu)
 
 	ret = mtk_apu_ipi_config_init(apu);
 	if (ret) {
-		dev_info(dev, "apu ipi config init failed\n");
+		dev_err(dev, "apu ipi config init failed: %d\n", ret);
 		goto free_apu_conf_buf;
 	}
 
 	ret = mtk_apu_hw_logger_config_init(apu);
 	if (ret) {
-		dev_info(apu->dev, "hw logger config init failed\n");
+		dev_err(apu->dev, "hw logger config init failed: %d\n", ret);
 		goto remove_apu_ipi_config;
 	}
 

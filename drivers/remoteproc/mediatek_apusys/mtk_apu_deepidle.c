@@ -47,63 +47,62 @@ int mtk_apu_deepidle_power_on_aputop(struct mtk_apu *apu)
 	int ret;
 	u64 t;
 
-	if (pm_runtime_suspended(apu->dev)) {
-		init_waitqueue_head(&apu->run.wq);
-		apu->run.signaled = 0;
+	if (!pm_runtime_suspended(apu->dev))
+		return 0;
 
-		apu->conf_buf->time_offset = sched_clock();
-		ret = hw_ops->power_on(apu);
+	init_waitqueue_head(&apu->run.wq);
+	apu->run.signaled = 0;
 
-		if (ret == 0)
-			mtk_apu_hw_logger_deep_idle_leave(apu);
-		else
-			return ret;
+	apu->conf_buf->time_offset = sched_clock();
+	ret = hw_ops->power_on(apu);
 
-		if (!apu->platdata->flags.secure_boot)
-			dev_err(dev, "Not support non-secure boot\n");
+	if (ret == 0)
+		mtk_apu_hw_logger_deep_idle_leave(apu);
+	else
+		return ret;
 
-		ktime_get_ts64(&begin);
+	if (!apu->platdata->flags.secure_boot)
+		dev_err(dev, "Not support non-secure boot\n");
+
+	ktime_get_ts64(&begin);
 wait_for_warm_boot:
-		/* wait for remote warm boot done */
-		ret = wait_event_interruptible_timeout(apu->run.wq, apu->run.signaled,
-						       msecs_to_jiffies(wait_ms));
-		if (ret == -ERESTARTSYS) {
-			ktime_get_ts64(&end);
-			delta = timespec64_sub(end, begin);
-			if (delta.tv_sec > (wait_ms/1000)) {
-				dev_info(dev, "%s: retry(%d) over %u seconds!\n",
-					 __func__, retry, (wait_ms/1000));
-				dev_info(dev, "APU warm boot timeout!!\n");
-				/*
-				 * since exception is triggered
-				 * so bypass power off timeout check
-				 */
-				apu->bypass_pwr_off_chk = true;
-				return -1;
-			}
-			if (retry % 50 == 0)
-				dev_info(dev,
-					"%s: wait APU interrupted by a signal, retry again\n",
-					__func__);
-			retry++;
-			msleep(20);
-			goto wait_for_warm_boot;
-		}
-
-		if (ret == 0) {
-			dev_info(dev, "APU warm boot timeout!!\n");
+	/* wait for remote warm boot done */
+	ret = wait_event_interruptible_timeout(apu->run.wq, apu->run.signaled,
+							msecs_to_jiffies(wait_ms));
+	if (ret == -ERESTARTSYS) {
+		ktime_get_ts64(&end);
+		delta = timespec64_sub(end, begin);
+		if (delta.tv_sec > (wait_ms/1000)) {
+			dev_warn(dev, "APU warm boot timeout!!\n");
+			/*
+			 * since exception is triggered
+			 * so bypass power off timeout check
+			 */
 			apu->bypass_pwr_off_chk = true;
 			return -1;
 		}
-
-		ktime_get_ts64(&end);
-		delta = timespec64_sub(end, begin);
-		t = timespec64_to_ns(&delta);
-		if (t > BOOT_WARN_LOG_TIME_US * 1000)
-			dev_info(dev, "%s: warm boot done (%lldns)\n", __func__, t);
-		else
-			dev_dbg(dev, "%s: warm boot done\n", __func__);
+		if (retry % 50 == 0)
+			dev_info(dev,
+				"%s: wait APU interrupted by a signal, retry again\n",
+				__func__);
+		retry++;
+		msleep(20);
+		goto wait_for_warm_boot;
 	}
+
+	if (ret == 0) {
+		dev_info(dev, "APU warm boot timeout!!\n");
+		apu->bypass_pwr_off_chk = true;
+		return -1;
+	}
+
+	ktime_get_ts64(&end);
+	delta = timespec64_sub(end, begin);
+	t = timespec64_to_ns(&delta);
+	if (t > BOOT_WARN_LOG_TIME_US * 1000)
+		dev_info(dev, "%s: warm boot done (%lldns)\n", __func__, t);
+	else
+		dev_dbg(dev, "%s: warm boot done\n", __func__);
 
 	return 0;
 }

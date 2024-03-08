@@ -1168,6 +1168,7 @@ static const struct of_device_id apusys_hw_logger_of_match[] = {
 	{ .compatible = "mediatek,apusys-hw-logger"},
 	{},
 };
+MODULE_DEVICE_TABLE(of, apusys_hw_logger_of_match);
 
 static struct platform_driver hw_logger_driver = {
 	.probe = hw_logger_probe,

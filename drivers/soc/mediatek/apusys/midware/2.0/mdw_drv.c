@@ -221,6 +221,7 @@ static const struct of_device_id mdw_rpmsg_of_match[] = {
 	{ .compatible = "mediatek,apu-mdw-rpmsg", },
 	{ },
 };
+MODULE_DEVICE_TABLE(of, mdw_rpmsg_of_match);
 
 static struct rpmsg_driver mdw_rpmsg_driver = {
 	.drv = {
