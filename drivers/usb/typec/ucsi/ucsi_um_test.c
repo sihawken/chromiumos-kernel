@@ -67,7 +67,7 @@ struct ucsi_um_test_data {
 	struct list_head comp_list;
 
 	struct work_struct work;
-	uint8_t work_type;
+	struct list_head work_list;
 };
 
 #define UM_TEST_MESSAGE_NOTIFY 0x1
@@ -345,22 +345,16 @@ ssize_t ucsi_um_test_device_write(struct file *fd, const char __user *ubuf,
 
 	// Handle messages
 	switch (msg->message.type) {
-	case UM_TEST_MESSAGE_NOTIFY:
-		mutex_lock(&udata->lock);
-		udata->work_type = msg->message.type;
-		mutex_unlock(&udata->lock);
-
-		devm_kfree(udata->dev, msg);
-		schedule_work(&udata->work);
-		break;
 	case UM_TEST_MESSAGE_READ_RSP:
 		mutex_lock(&udata->lock);
 
-		list_for_each_entry(comp, &udata->comp_list, list)
-			if (msg->message.offset == comp->offset) {
-				comp_found = true;
-				break;
-			}
+		if (!list_empty(&udata->comp_list)) {
+			list_for_each_entry(comp, &udata->comp_list, list)
+				if (msg->message.offset == comp->offset) {
+					comp_found = true;
+					break;
+				}
+		}
 
 		if (!comp_found) {
 			mutex_unlock(&udata->lock);
@@ -375,22 +369,15 @@ ssize_t ucsi_um_test_device_write(struct file *fd, const char __user *ubuf,
 
 		complete(&comp->comp);
 		break;
+	case UM_TEST_MESSAGE_NOTIFY:
 	case UM_TEST_MESSAGE_USERSPACE_READY:
-		mutex_lock(&udata->lock);
-		udata->work_type = msg->message.type;
-		mutex_unlock(&udata->lock);
-
-		devm_kfree(udata->dev, msg);
-		schedule_work(&udata->work);
-		break;
 	case UM_TEST_MESSAGE_USERSPACE_CLOSING:
 		mutex_lock(&udata->lock);
-		udata->work_type = msg->message.type;
+		list_add_tail(&msg->list, &udata->work_list);
 		mutex_unlock(&udata->lock);
 
-		devm_kfree(udata->dev, msg);
 		schedule_work(&udata->work);
-		fallthrough;
+		break;
 	default:
 		pr_err("Not expecting a write of type %d", msg->message.type);
 		devm_kfree(udata->dev, msg);
@@ -497,14 +484,21 @@ static void ucsi_um_test_work(struct work_struct *work)
 {
 	struct ucsi_um_test_data *udata =
 		container_of(work, struct ucsi_um_test_data, work);
-	uint8_t work_type;
+	struct um_message_list_entry *msg;
 
+next_msg:
+	msg = NULL;
 	mutex_lock(&udata->lock);
-	work_type = udata->work_type;
-	udata->work_type = 0;
+	if (!list_empty(&udata->work_list)) {
+		msg = list_first_entry(&udata->work_list,
+				       struct um_message_list_entry, list);
+		list_del(&msg->list);
+	}
 	mutex_unlock(&udata->lock);
+	if (!msg)
+		return;
 
-	switch (work_type) {
+	switch (msg->message.type) {
 	case UM_TEST_MESSAGE_NOTIFY:
 		ucsi_um_test_notify(udata);
 		break;
@@ -515,10 +509,13 @@ static void ucsi_um_test_work(struct work_struct *work)
 		ucsi_um_test_device_closing(udata);
 		break;
 
-	// Do nothing
-	default:
+		default:
+		pr_err("Unknown msg type=%d", msg->message.type);
 		break;
 	}
+
+	devm_kfree(udata->dev, msg);
+	goto next_msg;
 }
 
 static int ucsi_um_test_probe(struct platform_device *pdev)
@@ -539,6 +536,7 @@ static int ucsi_um_test_probe(struct platform_device *pdev)
 	INIT_WORK(&udata->work, ucsi_um_test_work);
 	INIT_LIST_HEAD(&udata->read_list);
 	INIT_LIST_HEAD(&udata->comp_list);
+	INIT_LIST_HEAD(&udata->work_list);
 	mutex_init(&udata->lock);
 
 	udata->dev = &pdev->dev;
