@@ -541,7 +541,8 @@ static int intel_dp_mst_compute_config(struct intel_encoder *encoder,
 		return -EINVAL;
 
 	if (intel_dp_need_bigjoiner(intel_dp, adjusted_mode->crtc_hdisplay,
-				    adjusted_mode->crtc_clock))
+				    adjusted_mode->crtc_clock) &&
+	    DISPLAY_VER(dev_priv) > 13)
 		pipe_config->bigjoiner_pipes = GENMASK(crtc->pipe + 1, crtc->pipe);
 
 	pipe_config->sink_format = INTEL_OUTPUT_FORMAT_RGB;
@@ -1330,7 +1331,8 @@ intel_dp_mst_mode_valid_ctx(struct drm_connector *connector,
 		return 0;
 	}
 
-	if (intel_dp_need_bigjoiner(intel_dp, mode->hdisplay, target_clock)) {
+	if (intel_dp_need_bigjoiner(intel_dp, mode->hdisplay, target_clock) &&
+	    DISPLAY_VER(dev_priv) > 13) {
 		bigjoiner = true;
 		max_dotclk *= 2;
 	}
