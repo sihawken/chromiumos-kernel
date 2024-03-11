@@ -98,6 +98,30 @@
       },
       "revId": "feffde2d46113b8d37b480a7816a2d3d5daf5529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed80658a_99bfb830",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1455998
+      },
+      "writtenOn": "2024-03-11T03:16:13Z",
+      "side": 1,
+      "message": "Do you see such a case? unaligned size will be disallowed.\n`if (!IS_ALIGNED(iova | paddr | size, min_pagesz)) {`",
+      "parentUuid": "94335ef0_7b32c633",
+      "range": {
+        "startLine": 334,
+        "startChar": 5,
+        "endLine": 334,
+        "endChar": 10
+      },
+      "revId": "feffde2d46113b8d37b480a7816a2d3d5daf5529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
