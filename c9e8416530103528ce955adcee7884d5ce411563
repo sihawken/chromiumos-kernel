@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080599aa_4b6b6371",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-03-11T19:34:58Z",
+      "side": 1,
+      "message": "FWIW: with a BACKPORT it\u0027s nice to keep the \"Conflicts\" line here to help reviewers. ...and even better to explain why the conflicts where there and how you resolved them.\n\nIt looks as if one reason for the conflicts is because upstream contains an extra series:\n\n```\n$ git log --oneline 6c370dc65374^1..6c370dc65374\n6c370dc65374 Merge branch \u0027kvm-guestmemfd\u0027 into HEAD\n5d74316466f4 KVM: selftests: Add a memory region subtest to validate invalid flags\ne3577788de64 KVM: selftests: Test KVM exit behavior for private memory/access\n8a89efd43423 KVM: selftests: Add basic selftest for guest_memfd()\n2feabb855df8 KVM: selftests: Expand set_memory_region_test to validate guest_memfd()\ne6f4f345b259 KVM: selftests: Add KVM_SET_USER_MEMORY_REGION2 helper\n43f623f350ce KVM: selftests: Add x86-only selftest for private memory conversions\n242331dfc495 KVM: selftests: Add GUEST_SYNC[1-6] macros for synchronizing more data\n672eaa351015 KVM: selftests: Introduce VM \"shape\" to allow tests to specify the VM type\n01244fce2fa2 KVM: selftests: Add helpers to do KVM_HC_MAP_GPA_RANGE hypercalls (x86)\nf7fa67495d11 KVM: selftests: Add helpers to convert guest memory b/w private and shared\nbb2968ad6c33 KVM: selftests: Add support for creating private memslots\n8d99e347c097 KVM: selftests: Convert lib\u0027s mem regions to KVM_SET_USER_MEMORY_REGION2\n335869c3f2b8 KVM: selftests: Drop unused kvm_userspace_memory_region_find() helper\n89ea60c2c7b5 KVM: x86: Add support for \"protected VMs\" that can utilize private memory\need52e434bc3 KVM: Allow arch code to track number of memslot address spaces per VM\n2333afa17af0 KVM: Drop superfluous __KVM_VCPU_MULTIPLE_ADDRESS_SPACE macro\n8dd2eee9d526 KVM: x86/mmu: Handle page fault for private memory\n90b4fe17981e KVM: x86: Disallow hugepages when memory attributes are mixed\nee605e315633 KVM: x86: \"Reset\" vcpu-\u003erun-\u003eexit_reason early in KVM_RUN\na7800aa80ea4 KVM: Add KVM_CREATE_GUEST_MEMFD ioctl() for guest-specific backing memory\n4f0b9194bc11 fs: Rename anon_inode_getfile_secure() and anon_inode_getfd_secure()\n0003e2a41468 mm: Add AS_UNMOVABLE to mark mapping as completely unmovable\n5a475554db1e KVM: Introduce per-page memory attributes\n193bbfaacc84 KVM: Drop .on_unlock() mmu_notifier hook\ncec29eef0a81 KVM: Add a dedicated mmu_notifier flag for reclaiming freed memory\n16f95f3b95ca KVM: Add KVM_EXIT_MEMORY_FAULT exit to report faults to userspace\nbb58b90b1a8f KVM: Introduce KVM_SET_USER_MEMORY_REGION2\nf128cf8cfbec KVM: Convert KVM_ARCH_WANT_MMU_NOTIFIER to CONFIG_KVM_GENERIC_MMU_NOTIFIER\n4a2e993faad3 KVM: PPC: Return \u00271\u0027 unconditionally for KVM_CAP_SYNC_MMU\n1853d7502a19 KVM: PPC: Drop dead code related to KVM_ARCH_WANT_MMU_NOTIFIER\nd497a0fab8b8 KVM: WARN if there are dangling MMU invalidations at VM destruction\n8569992d64b8 KVM: Use gfn instead of hva for mmu_notifier_retry\nc0db19232c1e KVM: Assert that mmu_invalidate_in_progress *never* goes negative\ne97b39c5c436 KVM: Tweak kvm_hva_range and hva_handler_t to allow reusing for gfn ranges\nef5b6a542b1d selftests: kvm/s390x: use vm_create_barebones()\n```\n\nIf you think it\u0027s likely that we might later want to pick that series, it\u0027s probably worth doing it now to avoid the conflicts...\n\nIn any case, from my inexpert knoweldge, your conflicts resolution seems right.",
+      "revId": "c9e8416530103528ce955adcee7884d5ce411563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
