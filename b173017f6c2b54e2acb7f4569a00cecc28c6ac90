@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd5e0ad_707ea987",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 65
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T04:33:52Z",
+      "side": 1,
+      "message": "https://lore.kernel.org/all/66a2307a-1420-4cea-aab3-53ac81f8c246@collabora.com/\n\nReviewed in mailing list.",
+      "revId": "b173017f6c2b54e2acb7f4569a00cecc28c6ac90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
