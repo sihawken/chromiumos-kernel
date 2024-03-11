@@ -16,6 +16,24 @@
       "message": "What\u0027s the benefit of using a union here?",
       "revId": "b1e60ff3bafb4732b82ae319714ec53e1bd8b51c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "355395b8_87606c44",
+        "filename": "drivers/media/pci/intel/ipu-psys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-11T04:37:21Z",
+      "side": 1,
+      "message": "At this point simply makes the code a little more readable: list_add(active) and list_add(inactive) rather that list_add(list). I kind of like active/inactive separation, and it comes at no extra memory cost.\n\nWhat I may do in the future is splitting those further. We do quite a bit of lookups and all of them are O(n). Instead we may have hlist for active and do O(1) lookups.",
+      "parentUuid": "b1983ebc_472fad1d",
+      "revId": "b1e60ff3bafb4732b82ae319714ec53e1bd8b51c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
