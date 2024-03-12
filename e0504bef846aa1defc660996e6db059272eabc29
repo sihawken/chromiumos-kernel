@@ -45,6 +45,30 @@
       },
       "revId": "e0504bef846aa1defc660996e6db059272eabc29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01b132f6_8481049c",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 193
+      },
+      "lineNbr": 1734,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-12T05:31:30Z",
+      "side": 1,
+      "message": "There are still quite a lot of \"hdr\" in the code. Do we still need any of them?",
+      "parentUuid": "52e91535_fbb8bc5f",
+      "range": {
+        "startLine": 1709,
+        "startChar": 0,
+        "endLine": 1734,
+        "endChar": 1
+      },
+      "revId": "e0504bef846aa1defc660996e6db059272eabc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
