@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a3b528_a0ed3559",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 28
+      },
+      "lineNbr": 2676,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-12T07:59:44Z",
+      "side": 1,
+      "message": "This node is not referenced nor supported by any driver. Is it still needed?",
+      "range": {
+        "startLine": 2627,
+        "startChar": 0,
+        "endLine": 2676,
+        "endChar": 4
+      },
+      "revId": "6ad4d8cc10087cef9856034bb96db7b24cd9f114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
