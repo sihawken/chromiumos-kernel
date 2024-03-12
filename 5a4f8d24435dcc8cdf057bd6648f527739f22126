@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9a4ebe2_c5729e45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2024-03-12T21:58:17Z",
+      "side": 1,
+      "message": "@Drew: Thanks for your review here. Before Vidya\u0027s patch, it would return MODE_CLOCK_HIGH if the requested mode clock was higher than the dotclock, so essentially it would return clock high for modes that require bigjoiner.\n\nNow with my additional condition on Display version, only for MTL it would check the bigjoiner need and set dotclock to twice. So it would avoid going through this entire block and then return clock high as expected if the mode\u0027s clock is greater than dotclock and reject that.\n\nI dont see the need here for changing the structure of the code , just this added condition should make it skip bigjoiner for older platforms and reject the modes that would need bigjoiner.",
+      "revId": "5a4f8d24435dcc8cdf057bd6648f527739f22126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49a37fd6_89004c28",
         "filename": "drivers/gpu/drm/i915/display/intel_dp_mst.c",
         "patchSetId": 1
@@ -37,6 +54,30 @@
       "writtenOn": "2024-03-12T18:50:57Z",
       "side": 1,
       "message": "Before Vidya\u0027s change, the conditional line 1340 was up before this `intel_dp_need_bigjoiner` conditional, and this conditional would always return `MODE_CLOCK_HIGH`.\n\nBefore Vidya\u0027s change, could there be a case where:\n- The conditional in line 1340 failed (so we did not return `MODE_CLOCK_HIGH`)\n- `intel_dp_need_bigjoiner` is true, so we would have returned `MODE_CLOCK_HIGH` here.\n\nIf such a case could happen now, then we would run into the scenario where:\n- The conditional here is skipped for `DISPLAY_VER \u003c\u003d 13`\n- The conditional at line 1340 fails (so we do not return `MODE_CLOCK_HIGH`.\n- the rest of the code from 1346 onwards would be executed, where it would not have been before Vidya\u0027s change.\n\nTo avoid this scenario, I\u0027d suggest changing this to something like:\n\n```\nif (intel_dp_need_bigjoiner(...) {\n  if (DISPLAY_VER(dev_priv) \u003c 14) {\n    *status \u003d MODE_CLOCK_HIGH;\n    return 0;\n  }\n  bigjoiner \u003d true;\n  max_dotclk *\u003d 2;\n}\n\n```",
+      "range": {
+        "startLine": 1335,
+        "startChar": 5,
+        "endLine": 1335,
+        "endChar": 32
+      },
+      "revId": "5a4f8d24435dcc8cdf057bd6648f527739f22126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef27a48d_cbc3161c",
+        "filename": "drivers/gpu/drm/i915/display/intel_dp_mst.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2024-03-12T21:58:17Z",
+      "side": 1,
+      "message": "@ddavenport@chromium.org: Thanks for your review here. Before Vidya\u0027s patch, it would return MODE_CLOCK_HIGH if the requested mode clock was higher than the dotclock, so essentially it would return clock high for modes that require bigjoiner. \n\nNow with my additional condition on Display version, only for MTL it would check the bigjoiner need and set dotclock to twice. So it would avoid going through this entire block and then return clock high as expected if the mode\u0027s clock is greater than dotclock and reject that.\n\nI dont see the need here for changing the structure of the code , just this added condition should make it skip bigjoiner for older platforms and reject the modes that would need bigjoiner.",
+      "parentUuid": "b3cfd04f_2b0da5ec",
       "range": {
         "startLine": 1335,
         "startChar": 5,
