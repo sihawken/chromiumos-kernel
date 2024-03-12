@@ -34,6 +34,24 @@
       "parentUuid": "b1983ebc_472fad1d",
       "revId": "b1e60ff3bafb4732b82ae319714ec53e1bd8b51c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad4fc49_4717b277",
+        "filename": "drivers/media/pci/intel/ipu-psys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-03-12T09:57:28Z",
+      "side": 1,
+      "message": "My feeling is that it could be confusing for someone making changes in the code in the future, because if they don\u0027t check the definition of the struct, they may think that active and inactive are separate members.\n\nMy recommendation would be to just separate them, since it\u0027s not a significant memory cost, but then if we use list_del_init() at removal time, then we can also  to determine in which list the buffer is by checking the two list heads (if there is such a need). And generally there would be no potential for confusion.",
+      "parentUuid": "355395b8_87606c44",
+      "revId": "b1e60ff3bafb4732b82ae319714ec53e1bd8b51c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
