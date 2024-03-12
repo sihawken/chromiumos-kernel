@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7491bc93_a64d87ee",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 193
+      },
+      "lineNbr": 1423,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-12T02:41:44Z",
+      "side": 1,
+      "message": "Do we still need this?\n\nCorrect me if I\u0027m wrong, after removing SV and stargger HDR, the driver shouldn\u0027t be doing much more than the isp_50\u0027s driver, right?",
+      "range": {
+        "startLine": 1423,
+        "startChar": 0,
+        "endLine": 1423,
+        "endChar": 67
+      },
+      "revId": "e0504bef846aa1defc660996e6db059272eabc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e91535_fbb8bc5f",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 193
+      },
+      "lineNbr": 1734,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-12T02:41:44Z",
+      "side": 1,
+      "message": "Do we still need this?",
+      "range": {
+        "startLine": 1709,
+        "startChar": 0,
+        "endLine": 1734,
+        "endChar": 1
+      },
+      "revId": "e0504bef846aa1defc660996e6db059272eabc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
