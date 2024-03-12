@@ -39,6 +39,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70185d44_cb8ecf84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 167
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-12T02:45:36Z",
+      "side": 1,
+      "message": "I think it\u0027s up to the upstream reviewer to decide whether they take this patch or not. I would expect the same question from them... If you find this hard to fix, we can move the discussion to upstream review.",
+      "parentUuid": "c685a1c8_b0a5e131",
+      "revId": "b34fe99c6f65f17109242a06612cde01180e5d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7fcf6f8_da63c1fa",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/Makefile",
         "patchSetId": 167
