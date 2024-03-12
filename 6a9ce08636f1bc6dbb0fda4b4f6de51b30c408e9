@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48734c76_b30c0875",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-03-12T14:49:06Z",
+      "side": 1,
+      "message": "Now you are releasing the buffer if IPU_PSYS_MAX_NUM_INACTIVE \u003e X, regardless of the total number of active bufs.\n\nWould it make sense to release if inactive \u003e X and inactive + active \u003e Y?",
+      "revId": "6a9ce08636f1bc6dbb0fda4b4f6de51b30c408e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e192017_841bb5dd",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-03-12T14:49:06Z",
+      "side": 1,
+      "message": "maybe it could be good to add a check if the buffer is active already\n\n```\nif !list_empty(fh-\u003eactive)\n  return kbuf\n```",
+      "revId": "6a9ce08636f1bc6dbb0fda4b4f6de51b30c408e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efe9e70c_887efcec",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-03-12T14:49:06Z",
+      "side": 1,
+      "message": "nit:\n\n```\nif (!found)\n  return NULL\n```\n  \nand you save a tab.... not a very useful comment, but a comment anyway",
+      "revId": "6a9ce08636f1bc6dbb0fda4b4f6de51b30c408e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00452f3b_4d84e08d",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-03-12T14:49:06Z",
+      "side": 1,
+      "message": "I would add also here a check to make sure that the buffer is not deactivated already.",
+      "revId": "6a9ce08636f1bc6dbb0fda4b4f6de51b30c408e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
