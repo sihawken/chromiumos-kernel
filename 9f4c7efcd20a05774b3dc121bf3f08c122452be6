@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9c95aa2_af34ca72",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-evb.dts",
+        "patchSetId": 27
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-12T03:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ba85f5e_8a600e17",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 0
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c4533e7_43d97f6f",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-04T09:53:03Z",
       "side": 1,
       "message": "Please move this above `\u0026apuspm`. All label references should be sorted.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 2
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2dcf0e0_79f48ab4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-evb.dts",
+        "patchSetId": 27
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-12T03:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c4533e7_43d97f6f",
       "range": {
         "startLine": 73,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e89a62_73a8fe87",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-evb.dts",
+        "patchSetId": 27
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-12T03:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "648ac520_915af031",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 0
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ac73bd8_43657388",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-03-04T09:53:03Z",
       "side": 1,
       "message": "Please move them lower in the file. All label references should be sorted.",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 0
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42830f69_5c29c614",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-12T03:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ac73bd8_43657388",
       "range": {
         "startLine": 225,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "766e9647_02588cc1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-12T03:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92632c91_25802960",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 2
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc3a9334_02ad5ade",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-03-04T09:53:03Z",
       "side": 1,
       "message": "Please move them lower in the file. All label references should be sorted.",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 0
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65816769_38867dac",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-12T03:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc3a9334_02ad5ade",
       "range": {
         "startLine": 243,
         "startChar": 0,
@@ -156,6 +300,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49a9139d_122e49ef",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 2548,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-12T03:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c9b4dc5_4c0fed2d",
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d1c5c26_4ad5ddb5",
@@ -169,6 +331,30 @@
       "writtenOn": "2024-03-04T09:53:03Z",
       "side": 1,
       "message": "```suggestion\n\t\t\treg \u003d \u003c0 0x19001000 0 0x1000\u003e, \u003c0 0x19002000 0 0x10\u003e;\n```",
+      "range": {
+        "startLine": 2550,
+        "startChar": 0,
+        "endLine": 2551,
+        "endChar": 26
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db519976_b0398b65",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 2551,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-12T03:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d1c5c26_4ad5ddb5",
       "range": {
         "startLine": 2550,
         "startChar": 0,
@@ -202,6 +388,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32d75eca_57902471",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 2554,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-12T03:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52bcdbb5_2993875e",
+      "range": {
+        "startLine": 2553,
+        "startChar": 3,
+        "endLine": 2554,
+        "endChar": 14
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1eaab44a_3dec8fd0",
@@ -215,6 +425,30 @@
       "writtenOn": "2024-03-04T09:53:03Z",
       "side": 1,
       "message": "```suggestion\n\t\t\tmediatek,hw-logger \u003d \u003c\u0026apusys_hw_logger\u003e;\n```",
+      "range": {
+        "startLine": 2564,
+        "startChar": 3,
+        "endLine": 2564,
+        "endChar": 35
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d70f69d_6545c788",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 2564,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-12T03:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eaab44a_3dec8fd0",
       "range": {
         "startLine": 2564,
         "startChar": 3,
@@ -248,6 +482,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c64d8d3c_03e6782f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 2568,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-12T03:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ced6bf82_5132a7ea",
+      "range": {
+        "startLine": 2568,
+        "startChar": 3,
+        "endLine": 2568,
+        "endChar": 11
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21da35e7_fdd2719b",
@@ -261,6 +519,30 @@
       "writtenOn": "2024-03-04T09:53:03Z",
       "side": 1,
       "message": "To match the binding:\n\n```suggestion\n\t\tapuspm: power-controller@190f0000 {\n```",
+      "range": {
+        "startLine": 2653,
+        "startChar": 0,
+        "endLine": 2653,
+        "endChar": 33
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eba9e90_c32b3498",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 2653,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-12T03:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21da35e7_fdd2719b",
       "range": {
         "startLine": 2653,
         "startChar": 0,
@@ -294,6 +576,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e37c90_e404d567",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 2937,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-12T03:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f99db0cd_ccf5c719",
+      "range": {
+        "startLine": 2937,
+        "startChar": 2,
+        "endLine": 2937,
+        "endChar": 38
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d35a9317_c92d2955",
@@ -317,6 +623,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "089096ae_98df48e7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 2938,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-12T03:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d35a9317_c92d2955",
+      "range": {
+        "startLine": 2938,
+        "startChar": 3,
+        "endLine": 2938,
+        "endChar": 41
+      },
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41dfd443_d4d87083",
@@ -330,6 +660,24 @@
       "writtenOn": "2024-03-04T09:53:03Z",
       "side": 1,
       "message": "```suggestion\n\t\tmtk_apu_mem_data: mtk-apu-mem-data {\n```",
+      "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e53785a9_d8204b0d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 2945,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-12T03:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41dfd443_d4d87083",
       "revId": "9f4c7efcd20a05774b3dc121bf3f08c122452be6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
