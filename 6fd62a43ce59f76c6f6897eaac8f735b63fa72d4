@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "224622f3_55a9310a",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-12T06:58:10Z",
+      "side": 1,
+      "message": "We probably should remove dynamic_exposure_num_max?\nI also think the current behavior is wrong, we are setting num_planes \u003d 3 while\nthe format claims it only has one plane.\nuserspace cannot queue a normal buffer with 1 plane.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 22
+      },
+      "revId": "6fd62a43ce59f76c6f6897eaac8f735b63fa72d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
