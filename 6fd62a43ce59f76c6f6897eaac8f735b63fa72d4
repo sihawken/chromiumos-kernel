@@ -22,6 +22,29 @@
       },
       "revId": "6fd62a43ce59f76c6f6897eaac8f735b63fa72d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40ba74ff_c0f524c9",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 1698,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-12T07:25:04Z",
+      "side": 1,
+      "message": "Are these still relevant? If so, we need to find a proper way to implement them.",
+      "range": {
+        "startLine": 1674,
+        "startChar": 0,
+        "endLine": 1698,
+        "endChar": 1
+      },
+      "revId": "6fd62a43ce59f76c6f6897eaac8f735b63fa72d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
