@@ -16,6 +16,24 @@
       "message": "Would it make sense to add a drm_dbg_kms when you set the link rate and lane count to 0 to let the user know along with just Link training unsuccessful error message",
       "revId": "31a7d282e416528f3078250351c58b9256281170",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "716a6ee7_48be2c36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340962
+      },
+      "writtenOn": "2024-03-12T18:13:58Z",
+      "side": 1,
+      "message": "Yes, agreed. I consolidated a print for both when SST and MST cases fail to train and their link rates and lane counts are zeroed out.\n\nThanks for the suggestion!",
+      "parentUuid": "6ed196f6_3756f91d",
+      "revId": "31a7d282e416528f3078250351c58b9256281170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
