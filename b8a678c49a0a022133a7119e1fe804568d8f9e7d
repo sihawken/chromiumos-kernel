@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4bbaac53_f067baec",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-03-12T09:59:59Z",
+      "side": 1,
+      "message": "I find it quite confusing. One could assume that this function should only be called for active buffers from reading it.",
+      "parentUuid": "007e9991_f4f74cba",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 25
+      },
+      "revId": "b8a678c49a0a022133a7119e1fe804568d8f9e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e112384_e77fbff2",
         "filename": "drivers/media/pci/intel/ipu-psys.c",
         "patchSetId": 5
