@@ -88,6 +88,24 @@
       "parentUuid": "5314b999_c60be0d2",
       "revId": "b1e60ff3bafb4732b82ae319714ec53e1bd8b51c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62912cd2_f13e22f6",
+        "filename": "drivers/media/pci/intel/ipu-psys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-12T10:21:42Z",
+      "side": 1,
+      "message": "\u003e Why not just use two separate heads\n\nOK",
+      "parentUuid": "70117490_5fec7b38",
+      "revId": "b1e60ff3bafb4732b82ae319714ec53e1bd8b51c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
