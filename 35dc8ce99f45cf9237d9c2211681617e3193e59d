@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb36d01_d5bcdf8f",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-12T03:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6979faa_477a7e1c",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 35
+      },
+      "revId": "35dc8ce99f45cf9237d9c2211681617e3193e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17176a1d_e3631248",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-03-05T09:46:12Z",
       "side": 1,
       "message": "Please add:\n```\nMODULE_DEVICE_TABLE(of, mtk_apu_pm_of_match);\n```\n\nso that module autoloading works.",
+      "revId": "35dc8ce99f45cf9237d9c2211681617e3193e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8195fde2_d9dd4e7e",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pm.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-12T03:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17176a1d_e3631248",
       "revId": "35dc8ce99f45cf9237d9c2211681617e3193e59d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
