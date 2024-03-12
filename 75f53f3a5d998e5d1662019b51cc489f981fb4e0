@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5438d66_e78172ae",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-03-12T14:25:37Z",
+      "side": 1,
+      "message": "nit: not needed.",
+      "range": {
+        "startLine": 441,
+        "startChar": 1,
+        "endLine": 441,
+        "endChar": 22
+      },
+      "revId": "75f53f3a5d998e5d1662019b51cc489f981fb4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
