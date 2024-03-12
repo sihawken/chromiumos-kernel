@@ -38,6 +38,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35ac7350_71a96f6b",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-03-12T15:36:06Z",
+      "side": 1,
+      "message": "nit: Maybe WARN_ON() so that we know there is a bug somewhere if this happens?\n\nThat said, I see this is called only in places where the code would crash anyway if kbuf is NULL, so not sure if this check adds any value.\n\n(I wish C had some way to validate a pointer once and then have a non-NULLable pointer type that can be passed around without the need to check it everywhere... C2025 anyone?)",
+      "revId": "6a9ce08636f1bc6dbb0fda4b4f6de51b30c408e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65feaa4e_9ba65626",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-03-12T15:36:06Z",
+      "side": 1,
+      "message": "If we leave this struct around (in the kbuf-\u003euserptr case), should we list_del_init() here to avoid leaving dangling pointers?",
+      "revId": "6a9ce08636f1bc6dbb0fda4b4f6de51b30c408e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e192017_841bb5dd",
         "filename": "drivers/media/pci/intel/ipu-psys.c",
         "patchSetId": 7
@@ -49,6 +83,24 @@
       "writtenOn": "2024-03-12T14:49:06Z",
       "side": 1,
       "message": "maybe it could be good to add a check if the buffer is active already\n\n```\nif !list_empty(fh-\u003eactive)\n  return kbuf\n```",
+      "revId": "6a9ce08636f1bc6dbb0fda4b4f6de51b30c408e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95e7f8f3_25fd0433",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-03-12T15:36:06Z",
+      "side": 1,
+      "message": "fh is not a buffer. The function looks through the list of inactive buffers and checks if there is an entry matching the given dma_buf and reactivates it if so.",
+      "parentUuid": "8e192017_841bb5dd",
       "revId": "6a9ce08636f1bc6dbb0fda4b4f6de51b30c408e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +135,29 @@
       "writtenOn": "2024-03-12T14:49:06Z",
       "side": 1,
       "message": "I would add also here a check to make sure that the buffer is not deactivated already.",
+      "revId": "6a9ce08636f1bc6dbb0fda4b4f6de51b30c408e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb46626d_874ee60e",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-03-12T15:36:06Z",
+      "side": 1,
+      "message": "Not a problem with this patch, but where do we free the kbuf in the case when (kbuf-\u003edbuf \u0026\u0026 db_attach)?",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 612,
+        "endChar": 3
+      },
       "revId": "6a9ce08636f1bc6dbb0fda4b4f6de51b30c408e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
