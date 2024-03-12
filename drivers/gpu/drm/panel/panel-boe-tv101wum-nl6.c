@@ -1951,11 +1951,11 @@ static const struct panel_desc starry_himax83102_j02_desc = {
 };
 
 static const struct drm_display_mode boe_tv110wum_default_mode = {
-	.clock = 175086,
+	.clock = 162760,
 	.hdisplay = 1200,
-	.hsync_start = 1200 + 160,
-	.hsync_end = 1200 + 160 + 20,
-	.htotal = 1200 + 160 + 20 + 40,
+	.hsync_start = 1200 + 50,
+	.hsync_end = 1200 + 50 + 20,
+	.htotal = 1200 + 50 + 20 + 50,
 	.vdisplay = 1920,
 	.vsync_start = 1920 + 115,
 	.vsync_end = 1920 + 115 + 8,
