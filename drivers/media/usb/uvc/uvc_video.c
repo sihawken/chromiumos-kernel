@@ -24,6 +24,10 @@
 
 #include "uvcvideo.h"
 
+extern bool uvc_disable_memcpy_param;
+extern bool uvc_disable_worker_param;
+extern u16 uvc_force_psize_param;
+
 /* ------------------------------------------------------------------------
  * UVC Controls
  */
@@ -1187,6 +1191,7 @@ static void uvc_video_copy_data_work(struct work_struct *work)
 	for (i = 0; i < uvc_urb->async_operations; i++) {
 		struct uvc_copy_op *op = &uvc_urb->copy_operations[i];
 
+		if (!uvc_disable_memcpy_param)
 		memcpy(op->dst, op->src, op->len);
 
 		/* Release reference taken on this buffer. */
@@ -1212,6 +1217,7 @@ static void uvc_video_decode_data(struct uvc_urb *uvc_urb,
 	maxlen = buf->length - buf->bytesused;
 
 	/* Take a buffer reference for async work. */
+	if (!uvc_disable_worker_param)
 	kref_get(&buf->ref);
 
 	op->buf = buf;
@@ -1229,6 +1235,7 @@ static void uvc_video_decode_data(struct uvc_urb *uvc_urb,
 		buf->state = UVC_BUF_STATE_READY;
 	}
 
+	if (!uvc_disable_worker_param)
 	uvc_urb->async_operations++;
 }
 
@@ -1636,6 +1643,7 @@ static void uvc_video_complete(struct urb *urb)
 		return;
 	}
 
+	if (!uvc_disable_worker_param)
 	queue_work(stream->async_wq, &uvc_urb->work);
 }
 
@@ -1716,7 +1724,7 @@ static int uvc_alloc_urb_buffers(struct uvc_streaming *stream,
 		npackets = UVC_MAX_PACKETS;
 
 	/* Retry allocations until one succeed. */
-	for (; npackets > 1; npackets /= 2) {
+	for (; npackets >= 1; npackets /= 2) {
 		stream->urb_size = psize * npackets;
 
 		for (i = 0; i < UVC_URBS; ++i) {
@@ -1865,8 +1873,19 @@ static int uvc_init_video_bulk(struct uvc_streaming *stream,
 	u32 size;
 
 	psize = usb_endpoint_maxp(&ep->desc);
+	if (uvc_force_psize_param > 0)
+		psize = uvc_force_psize_param;
 	size = stream->ctrl.dwMaxPayloadTransferSize;
 	stream->bulk.max_payload_size = size;
+
+	/* uvcvideo's logic cannot handle URBs larger than a UVC transfer */
+	if (psize > size)
+		psize = size;
+
+	printk(KERN_EMERG "uvcvideo: init_bulk -- usb_endpoint_maxp(&ep->desc): %d\n", usb_endpoint_maxp(&ep->desc));
+	printk(KERN_EMERG "uvcvideo: init_bulk -- psize: %d\n", psize);
+	printk(KERN_EMERG "uvcvideo: init_bulk -- dwMaxPayloadTransferSize: %d\n", stream->ctrl.dwMaxPayloadTransferSize);
+	printk(KERN_EMERG "uvcvideo: init_bulk -- size: %d\n", size);
 
 	npackets = uvc_alloc_urb_buffers(stream, size, psize, gfp_flags);
 	if (npackets == 0)
@@ -2246,6 +2265,16 @@ int uvc_video_start_streaming(struct uvc_streaming *stream)
 		goto error_video;
 
 	uvc_gpio_privacy_quirks(stream, true);
+
+	if (uvc_disable_memcpy_param)
+		printk(KERN_EMERG "uvcvideo: memcpy() off\n");
+	else
+		printk(KERN_EMERG "uvcvideo: memcpy() ACTIVE\n");
+
+	if (uvc_disable_worker_param)
+		printk(KERN_EMERG "uvcvideo: work off\n");
+	else
+		printk(KERN_EMERG "uvcvideo: work ACTIVE\n");
 
 	return 0;
 

@@ -30,6 +30,10 @@
 				"<laurent.pinchart@ideasonboard.com>"
 #define DRIVER_DESC		"USB Video Class driver"
 
+bool uvc_disable_memcpy_param = false;
+bool uvc_disable_worker_param = false;
+int uvc_force_psize_param = 0;
+
 unsigned int uvc_clock_param = CLOCK_MONOTONIC;
 unsigned int uvc_hw_timestamps_param;
 unsigned int uvc_no_drop_param;
@@ -2674,6 +2678,13 @@ static int uvc_clock_param_set(const char *val, const struct kernel_param *kp)
 
 	return 0;
 }
+
+MODULE_PARM_DESC(disable_memcpy, " HACK: Disable memcpy for video data");
+module_param_named(disable_memcpy, uvc_disable_memcpy_param, bool, 0644);
+MODULE_PARM_DESC(disable_worker, " HACK: Disable worker for video data");
+module_param_named(disable_worker, uvc_disable_worker_param, bool, 0644);
+MODULE_PARM_DESC(force_psize, " HACK: Force packet size for calculations in uvc_init_video_bulk()");
+module_param_named(force_psize, uvc_force_psize_param, int, 0644);
 
 module_param_call(clock, uvc_clock_param_set, uvc_clock_param_get,
 		  &uvc_clock_param, S_IRUGO|S_IWUSR);
