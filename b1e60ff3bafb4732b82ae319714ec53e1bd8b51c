@@ -70,6 +70,24 @@
       "parentUuid": "2ad4fc49_4717b277",
       "revId": "b1e60ff3bafb4732b82ae319714ec53e1bd8b51c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70117490_5fec7b38",
+        "filename": "drivers/media/pci/intel/ipu-psys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-03-12T10:11:48Z",
+      "side": 1,
+      "message": "How about active_inactive_bufs? (Long, but well...)\n\nWhy not just use two separate heads, though? For the extra safety benefits.",
+      "parentUuid": "5314b999_c60be0d2",
+      "revId": "b1e60ff3bafb4732b82ae319714ec53e1bd8b51c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
