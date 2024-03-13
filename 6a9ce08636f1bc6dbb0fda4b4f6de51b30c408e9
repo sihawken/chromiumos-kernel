@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "178065ed_5a230db2",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-13T00:50:48Z",
+      "side": 1,
+      "message": "This is original driver code. I can add WARN_ON as a follow up patch.",
+      "parentUuid": "35ac7350_71a96f6b",
+      "revId": "6a9ce08636f1bc6dbb0fda4b4f6de51b30c408e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65feaa4e_9ba65626",
         "filename": "drivers/media/pci/intel/ipu-psys.c",
         "patchSetId": 7
@@ -66,6 +84,24 @@
       "writtenOn": "2024-03-12T15:36:06Z",
       "side": 1,
       "message": "If we leave this struct around (in the kbuf-\u003euserptr case), should we list_del_init() here to avoid leaving dangling pointers?",
+      "revId": "6a9ce08636f1bc6dbb0fda4b4f6de51b30c408e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7fe9a78_e12a6da9",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-13T00:50:48Z",
+      "side": 1,
+      "message": "It\u0027s removed from fh-\u003ebufs, we don\u0027t have access to it. Who freed-s is a question.",
+      "parentUuid": "65feaa4e_9ba65626",
       "revId": "6a9ce08636f1bc6dbb0fda4b4f6de51b30c408e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -124,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da2c9992_2caf41fd",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-13T00:50:48Z",
+      "side": 1,
+      "message": "Guys... please....",
+      "parentUuid": "efe9e70c_887efcec",
+      "revId": "6a9ce08636f1bc6dbb0fda4b4f6de51b30c408e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00452f3b_4d84e08d",
         "filename": "drivers/media/pci/intel/ipu-psys.c",
         "patchSetId": 7
@@ -141,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97020352_3863a226",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-13T00:50:48Z",
+      "side": 1,
+      "message": "This cannot happen. Active buffers are removed from active list, we cannot deactivate them twice.",
+      "parentUuid": "00452f3b_4d84e08d",
+      "revId": "6a9ce08636f1bc6dbb0fda4b4f6de51b30c408e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb46626d_874ee60e",
         "filename": "drivers/media/pci/intel/ipu-psys.c",
         "patchSetId": 7
@@ -152,6 +224,30 @@
       "writtenOn": "2024-03-12T15:36:06Z",
       "side": 1,
       "message": "Not a problem with this patch, but where do we free the kbuf in the case when (kbuf-\u003edbuf \u0026\u0026 db_attach)?",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 612,
+        "endChar": 3
+      },
+      "revId": "6a9ce08636f1bc6dbb0fda4b4f6de51b30c408e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90b091fd_d1d34864",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-13T00:50:48Z",
+      "side": 1,
+      "message": "Yeah, I\u0027ve been curious myself as well. Something that I can look into after we land this.",
+      "parentUuid": "bb46626d_874ee60e",
       "range": {
         "startLine": 606,
         "startChar": 0,
