@@ -86,6 +86,30 @@
       },
       "revId": "5a4f8d24435dcc8cdf057bd6648f527739f22126",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84a5d652_2574b4c4",
+        "filename": "drivers/gpu/drm/i915/display/intel_dp_mst.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-03-13T16:19:23Z",
+      "side": 1,
+      "message": "With the structure I suggested, it is clear from looking at this file that there will be no change to the execution flow for any `DISPLAY_VER \u003c\u003d 13`, compared to how it was before Vidya\u0027s change.\n\nWith the structure in the current patchset, if there is any case where the conditional at line 1340 is false and `intel_dp_need_bigjoiner(...)` is true, the execution flow will be different. Is this case impossible? I can\u0027t tell without digging into the implementation of `intel_dp_need_bigjoiner`. The code can be restructured to avoid that concern altogether.",
+      "parentUuid": "ef27a48d_cbc3161c",
+      "range": {
+        "startLine": 1335,
+        "startChar": 5,
+        "endLine": 1335,
+        "endChar": 32
+      },
+      "revId": "5a4f8d24435dcc8cdf057bd6648f527739f22126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
