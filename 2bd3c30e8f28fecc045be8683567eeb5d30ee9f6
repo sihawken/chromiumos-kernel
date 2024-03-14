@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a10ba820_7b0e3faa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-03-14T15:41:36Z",
+      "side": 1,
+      "message": "Angelo replied my patch on the mailing list. I\u0027ll send out v2 and pull it down.",
+      "revId": "2bd3c30e8f28fecc045be8683567eeb5d30ee9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
