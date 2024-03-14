@@ -264,6 +264,19 @@ ipu_psys_lookup_kbuffer_by_kaddr(struct ipu_psys_fh *fh, void *kaddr)
 	return NULL;
 }
 
+struct ipu_psys_kbuffer *ipu_psys_lookup_getbuf_kbuffer(struct ipu_psys_fh *fh,
+							int fd)
+{
+	struct ipu_psys_kbuffer *kbuf;
+
+	list_for_each_entry(kbuf, &fh->active_bufs, active) {
+		if (!kbuf->dbuf && kbuf->fd == fd)
+			return kbuf;
+	}
+
+	return NULL;
+}
+
 static int ipu_psys_get_userpages(struct ipu_dma_buf_attach *attach)
 {
 	struct vm_area_struct *vma;
@@ -714,8 +727,37 @@ int ipu_psys_mapbuf_locked(int fd, struct ipu_psys_fh *fh,
 			fd, kbuf);
 
 		ipu_psys_kbuffer_deactivate(fh, kbuf);
-		/* We'll allocate new kbuf very soon */
-		kbuf = NULL;
+
+		/* Lookup for conflicts. This is a little complicated.
+		 *
+		 * Assume the following case:
+		 *
+		 * - ioctl MAPBUF fd 449 dbuf:0x800
+		 *   adds a new kbuf to the active lise
+		 *
+		 * - close(449)
+		 *   no buffer unmap
+		 *
+		 * - ioctl GEBUF
+		 *   this reuses fd 449, adds new kbuf to the active list
+		 *   the kbuf has no dbuf set yet, so it's fd:449 dbuf:nil
+		 *
+		 * - ioctl MAPBUF fd 449 dbuf:0x900
+		 *   lookup finds kbuf fd:449 dbuf:0x800
+		 *   detect dbuf mismatch, retire fd:449 dbuf:0x800
+		 *   allocate new kbuf fd:449 dbuf:0x900, adds it to active list
+		 *
+		 * Now we have:
+		 * inactive list fd:449 dbuf:0x800
+		 * active list   fd:449 dbuf:nil
+		 * active list   fd:449 dbuf:0x900
+		 *
+		 * And this confuses lookup. When we retire a buffer we should
+		 * lookup for getbuf candidate - kbuf that re-used fd but does
+		 * not have dbuf yet and use it for ioctl MAPBUF instead of
+		 * allocating new kbuf.
+		 */
+		kbuf = ipu_psys_lookup_getbuf_kbuffer(fh, fd);
 	}
 
 	if (!kbuf) {
