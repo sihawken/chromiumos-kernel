@@ -14,6 +14,8 @@
 #include <linux/platform_data/cros_ec_proto.h>
 #include <linux/platform_device.h>
 #include <linux/slab.h>
+#include <linux/time64.h>
+#include <linux/timekeeping.h>
 #include <linux/wait.h>
 
 #include "ucsi.h"
@@ -40,6 +42,8 @@ struct cros_ucsi_data {
 	unsigned long flags;
 };
 
+#define TS_MS(ts) (ts.tv_nsec / 1000000)
+
 static int cros_ucsi_read(struct ucsi *ucsi, unsigned int offset, void *val,
 			  size_t val_len)
 {
@@ -48,6 +52,9 @@ static int cros_ucsi_read(struct ucsi *ucsi, unsigned int offset, void *val,
 		.offset = offset,
 		.size = val_len,
 	};
+	struct timespec64 start;
+	struct timespec64 end;
+	struct timespec64 delta;
 	int ret;
 
 	if (val_len > MAX_EC_DATA_SIZE) {
@@ -55,12 +62,23 @@ static int cros_ucsi_read(struct ucsi *ucsi, unsigned int offset, void *val,
 		return -EINVAL;
 	}
 
+	ktime_get_ts64(&start);
+
 	ret = cros_ec_cmd(udata->ec, 0, EC_CMD_UCSI_PPM_GET,
 			  &req, sizeof(req), val, val_len);
 	if (ret < 0) {
 		dev_warn(udata->dev, "Failed to send EC message UCSI_PPM_GET: error=%d", ret);
 		return ret;
 	}
+
+	ktime_get_ts64(&end);
+	delta = timespec64_sub(end, start);
+
+	pr_info("UCSI read [duration=%lld.%03ld], offset=%d, val=0x", delta.tv_sec, TS_MS(delta), offset);
+	for (int i = val_len-1; i >= 0; i--)
+		pr_cont("%02x", *((uint8_t *)val + i));
+	pr_cont("\n");
+
 	return 0;
 }
 
@@ -69,6 +87,9 @@ static int cros_ucsi_async_write(struct ucsi *ucsi, unsigned int offset,
 {
 	struct cros_ucsi_data *udata = ucsi_get_drvdata(ucsi);
 	struct ec_params_ucsi_ppm_set *req;
+	struct timespec64 start;
+	struct timespec64 end;
+	struct timespec64 delta;
 	size_t req_len;
 	int ret;
 
@@ -83,6 +104,13 @@ static int cros_ucsi_async_write(struct ucsi *ucsi, unsigned int offset,
 		return -ENOMEM;
 	req->offset = offset;
 	memcpy(req->data, val, val_len);
+
+	pr_info("UCSI write, offset=%d, val=0x", offset);
+	for (int i = val_len-1; i >= 0; i--)
+		pr_cont("%02x", req->data[i]);
+	pr_cont("\n");
+
+	ktime_get_ts64(&start);
 	ret = cros_ec_cmd(udata->ec, 0, EC_CMD_UCSI_PPM_SET,
 			  req, req_len, NULL, 0);
 	kfree(req);
@@ -91,6 +119,12 @@ static int cros_ucsi_async_write(struct ucsi *ucsi, unsigned int offset,
 		dev_warn(udata->dev, "Failed to send EC message UCSI_PPM_SET: error=%d", ret);
 		return ret;
 	}
+
+	ktime_get_ts64(&end);
+	delta = timespec64_sub(end, start);
+
+	pr_info("UCSI async write [duration=%lld.%03ld]", delta.tv_sec, TS_MS(delta));
+
 	return 0;
 }
 
@@ -99,8 +133,12 @@ static int cros_ucsi_sync_write(struct ucsi *ucsi, unsigned int offset,
 {
 	struct cros_ucsi_data *udata = ucsi_get_drvdata(ucsi);
 	bool ack = UCSI_COMMAND(*(u64 *)val) == UCSI_ACK_CC_CI;
+	struct timespec64 start;
+	struct timespec64 end;
+	struct timespec64 delta;
 	int ret;
 
+	ktime_get_ts64(&start);
 	if (ack)
 		set_bit(ACK_PENDING, &udata->flags);
 	else
@@ -115,7 +153,13 @@ static int cros_ucsi_sync_write(struct ucsi *ucsi, unsigned int offset,
 		goto err;
 	}
 
-		return 0;
+	ktime_get_ts64(&end);
+	delta = timespec64_sub(end, start);
+
+	pr_info("[%s] UCSI sync write [duration=%lld.%03ld]",
+		ack ? "ack" : "cmd", delta.tv_sec, TS_MS(delta));
+
+	return 0;
 err:
 	if (ack)
 		clear_bit(ACK_PENDING, &udata->flags);
@@ -178,6 +222,7 @@ static int cros_ucsi_probe(struct platform_device *pdev)
 	struct cros_ucsi_data *udata;
 	int ret;
 
+	pr_info("cros_ec_ucsi Compiled ::");
 	udata = devm_kzalloc(dev, sizeof(*udata), GFP_KERNEL);
 	if (!udata)
 		return -ENOMEM;
