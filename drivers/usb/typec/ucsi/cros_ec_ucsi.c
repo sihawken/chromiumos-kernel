@@ -57,6 +57,12 @@ static int cros_ucsi_read(struct ucsi *ucsi, unsigned int offset, void *val,
 		dev_warn(udata->dev, "Failed to send EC message UCSI_PPM_GET: error=%d", ret);
 		return ret;
 	}
+
+	pr_info("UCSI read, offset=%d, val=0x", offset);
+	for (int i = val_len-1; i >= 0; i--)
+		pr_cont("%02x", *((uint8_t *)val + i));
+	pr_cont("\n");
+	
 	return 0;
 }
 
@@ -76,6 +82,12 @@ static int cros_ucsi_async_write(struct ucsi *ucsi, unsigned int offset,
 	memset(req, 0, sizeof(ec_buffer));
 	req->offset = offset;
 	memcpy(req->data, val, val_len);
+
+	pr_info("UCSI write, offset=%d, val=0x", offset);
+	for (int i = val_len-1; i >= 0; i--)
+		pr_cont("%02x", req->data[i]);
+	pr_cont("\n");
+
 	ret = cros_ec_cmd(udata->ec, 0, EC_CMD_UCSI_PPM_SET,
 			  req, sizeof(struct ec_params_ucsi_ppm_set) + val_len, NULL, 0);
 
@@ -160,7 +172,8 @@ static int cros_ucsi_probe(struct platform_device *pdev)
 	struct cros_ec_dev *ec_data = dev_get_drvdata(dev->parent);
 	struct cros_ucsi_data *udata;
 	int ret;
-
+	
+	pr_info("cros_ec_ucsi Compiled ::");
 	udata = devm_kzalloc(dev, sizeof(*udata), GFP_KERNEL);
 	if (!udata)
 		return -ENOMEM;
