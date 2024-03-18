@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ec8dcdd_76f948cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-03-18T08:26:41Z",
+      "side": 1,
+      "message": "This one has been reviewed by Angelo, so it\u0027s more likely that it\u0027ll be accepted as it is.",
+      "revId": "b2d94d88db148fab46a1017c7e84acd5a2af85db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
