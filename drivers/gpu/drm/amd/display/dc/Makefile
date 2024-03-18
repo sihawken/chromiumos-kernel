@@ -22,7 +22,11 @@
 #
 # Makefile for Display Core (dc) component.
 
+<<<<<<< HEAD   (e05142 UPSTREAM: pinctrl: mediatek: Drop bogus slew rate register r)
 DC_LIBS = basics bios dml clk_mgr dce gpio irq link virtual
+=======
+DC_LIBS = basics bios clk_mgr dce dml gpio irq virtual
+>>>>>>> BRANCH (b95c01 Linux 5.15.152)
 
 ifdef CONFIG_DRM_AMD_DC_DCN
 

@@ -23,6 +23,7 @@
  * Authors: AMD
  *
  */
+<<<<<<< HEAD   (e05142 UPSTREAM: pinctrl: mediatek: Drop bogus slew rate register r)
 #include "core_types.h"
 
 #ifndef __DCN20_FPU_H__
@@ -87,5 +88,14 @@ void dcn21_clk_mgr_set_bw_params_wm_table(struct clk_bw_params *bw_params);
 void dcn201_populate_dml_writeback_from_context_fpu(struct dc *dc,
 						struct resource_context *res_ctx,
 						display_e2e_pipe_params_st *pipes);
+=======
+
+#ifndef __DCN20_FPU_H__
+#define __DCN20_FPU_H__
+
+void dcn20_populate_dml_writeback_from_context(struct dc *dc,
+					       struct resource_context *res_ctx,
+					       display_e2e_pipe_params_st *pipes);
+>>>>>>> BRANCH (b95c01 Linux 5.15.152)
 
 #endif /* __DCN20_FPU_H__ */
