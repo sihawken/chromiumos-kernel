@@ -34,6 +34,24 @@
       "parentUuid": "75eb3c1a_49728a48",
       "revId": "a15598f3b8af6ee9398d9ab8d598b98ffc85a26e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4eeb01f_f1787178",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-18T08:58:01Z",
+      "side": 1,
+      "message": "CL:5334669 ~ CL:5334671 also need to be updated.",
+      "parentUuid": "2b9080fe_622ad401",
+      "revId": "a15598f3b8af6ee9398d9ab8d598b98ffc85a26e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
