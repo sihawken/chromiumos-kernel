@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be4ee6a0_97fa9624",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2024-03-18T03:59:22Z",
+      "side": 1,
+      "message": "Conflicts:\ndrivers/gpu/drm/amd/display/dc/Makefile:\n * The incoming patch [b4bab46400a0 drm/amd/display: move calcs folder into DML] is already in the CrOS branch as [e401dbe5fdb0 UPSTREAM: drm/amd/display: move calcs folder into DML]. Keep using the CrOS version.\n\ndrivers/gpu/drm/amd/display/dc/dml/Makefile:\n * The stable release patch [b00e4d44ac77 drm/amd/display: Re-arrange FPU code structure for dcn2x] is already in the CrOS branch as [9d623e8d4164 UPSTREAM: drm/amd/display: Re-arrange FPU code structure for dcn2x].\n * The incoming patch [b4bab46400a0 drm/amd/display: move calcs folder into DML] is already in the CrOS branch as [e401dbe5fdb0 UPSTREAM: drm/amd/display: move calcs folder into DML].\n * The incoming patch [f4442513e426 drm/amd/display: remove DML Makefile duplicate lines] is already in the CrOS branch as [cc9114854e23 UPSTREAM: drm/amd/display: remove DML Makefile duplicate lines].\n * Applying the incoming patch [63e09c1f46d6 drm/amd/display: Increase frame-larger-than for all display_mode_vba files] on top of the CrOS branch.\n\ndrivers/gpu/drm/amd/display/dc/dml/dcn20/dcn20_fpu.c:\n * The stable release patch [b00e4d44ac77 drm/amd/display: Re-arrange FPU code structure for dcn2x] is already in the CrOS branch as [9d623e8d4164 UPSTREAM: drm/amd/display: Re-arrange FPU code structure for dcn2x]. Keep using the CrOS version.\n\ndrivers/gpu/drm/amd/display/dc/dml/dcn20/dcn20_fpu.h:\n * The stable release patch [b00e4d44ac77 drm/amd/display: Re-arrange FPU code structure for dcn2x] is already in the CrOS branch as [9d623e8d4164 UPSTREAM: drm/amd/display: Re-arrange FPU code structure for dcn2x]. Keep using the CrOS version.\n\ndrivers/gpu/drm/amd/pm/amdgpu_dpm.c:\n * The incoming patch [f57431896095 drm/amd/pm: do not expose the API used internally only in kv_dpm.c] is already in the CrOS branch as [9527c9c8bf9c UPSTREAM: drm/amd/pm: do not expose the API used internally only in kv_dpm.c]. Keep using the CrOS version.\n\ndrivers/gpu/drm/amd/pm/inc/amdgpu_dpm.h:\n * The incoming patch [f57431896095 drm/amd/pm: do not expose the API used internally only in kv_dpm.c] is already in the CrOS branch as [9527c9c8bf9c UPSTREAM: drm/amd/pm: do not expose the API used internally only in kv_dpm.c]. Keep using the CrOS version.",
+      "revId": "46c577639ab94c09cda1a725995cc8d2a6da1ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
