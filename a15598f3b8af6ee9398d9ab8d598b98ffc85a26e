@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75eb3c1a_49728a48",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-18T03:10:47Z",
+      "side": 1,
+      "message": "```\nBUG\u003db:236331715\nUPSTREAM-TASK\u003db:326884508\n```\n\nWe need a separate issue to track FROMLIST. The same applies to the the whole series.",
+      "revId": "a15598f3b8af6ee9398d9ab8d598b98ffc85a26e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
