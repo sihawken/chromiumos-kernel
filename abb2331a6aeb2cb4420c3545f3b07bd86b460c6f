@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5753b146_37607f13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 80
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-18T03:22:40Z",
+      "side": 1,
+      "message": "This is outdated and an upstreamed version has landed CL:5305045",
+      "revId": "abb2331a6aeb2cb4420c3545f3b07bd86b460c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
