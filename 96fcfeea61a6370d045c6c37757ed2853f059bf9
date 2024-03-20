@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce5b3319_2cc46c8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511343
+      },
+      "writtenOn": "2024-03-20T11:28:08Z",
+      "side": 1,
+      "message": "It seems that the automated script has some problem with UTF-8 encoding. Letter \"ł\" is U+0142 (hex c5 82), but tool has replaced it with two characters \"Å\" U+00C5 (hex c3 85) and unprintable character \"\" U+0082 (hex c2 82).\n\nSean Paul, could you please take a look on that?",
+      "revId": "96fcfeea61a6370d045c6c37757ed2853f059bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
