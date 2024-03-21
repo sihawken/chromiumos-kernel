@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1030410_bc66f06d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-21T04:09:15Z",
+      "side": 1,
+      "message": "Can you move this to be the last CL, and also run `./chromeos/scripts/kernelconfig olddefconfig` and squash in the changes?\n\nIt looks like because one of the drivers selects `MTK_SCP`, the `CONFIG_MTK_SCP\u003dm` line in the configs needs to be removed.",
+      "revId": "6db4b2ba6eebbce2b8783bd2079fbefa33e22acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
