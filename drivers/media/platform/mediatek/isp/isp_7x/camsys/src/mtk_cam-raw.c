@@ -3,7 +3,6 @@
 // Copyright (c) 2022 MediaTek Inc.
 
 #include <linux/clk.h>
-#include <linux/component.h>
 #include <linux/interrupt.h>
 #include <linux/iopoll.h>
 #include <linux/module.h>
@@ -5072,7 +5071,7 @@ static int mtk_raw_pipeline_register(unsigned int id, struct device *dev,
 	pipe->id = id;
 	pipe->dynamic_exposure_num_max = 3;
 
-	/* Initialize subdev */
+	/* Initialize raw_pipe subdev */
 	v4l2_subdev_init(sd, &mtk_raw_subdev_ops);
 	sd->entity.function = MEDIA_ENT_F_PROC_VIDEO_PIXEL_FORMATTER;
 	sd->entity.ops = &mtk_cam_media_entity_ops;
@@ -5221,45 +5220,11 @@ void mtk_raw_unregister_entities(struct mtk_raw *raw)
 		mtk_raw_pipeline_unregister(raw->pipelines + i);
 }
 
-static int mtk_raw_component_bind(struct device *dev, struct device *master,
-				  void *data)
-{
-	struct mtk_raw_device *raw_dev = dev_get_drvdata(dev);
-	struct mtk_cam_device *cam_dev = data;
-	struct mtk_raw *raw = &cam_dev->raw;
-
-	dev_info(dev, "%s: id=%d\n", __func__, raw_dev->id);
-
-	raw_dev->cam = cam_dev;
-	raw->devs[raw_dev->id] = dev;
-	raw->cam_dev = cam_dev->dev;
-
-	return 0;
-}
-
-static void mtk_raw_component_unbind(struct device *dev, struct device *master,
-				     void *data)
-{
-	struct mtk_raw_device *raw_dev = dev_get_drvdata(dev);
-	struct mtk_cam_device *cam_dev = data;
-	struct mtk_raw *raw = &cam_dev->raw;
-
-	dev_info(dev, "trigger %s\n", __func__);
-
-	raw_dev->cam = NULL;
-	raw_dev->pipeline = NULL;
-	raw->devs[raw_dev->id] = NULL;
-}
-
-static const struct component_ops mtk_raw_component_ops = {
-	.bind = mtk_raw_component_bind,
-	.unbind = mtk_raw_component_unbind,
-};
-
 static int mtk_raw_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct mtk_raw_device *raw_dev;
+	struct v4l2_subdev *sd;
 	int ret;
 
 	dev_info(dev, "camsys | start %s\n", __func__);
@@ -5281,22 +5246,41 @@ static int mtk_raw_probe(struct platform_device *pdev)
 	if (!raw_dev->msg_buffer)
 		return -ENOMEM;
 
+	/* register raw as mtk_cam async child */
+	sd = &raw_dev->subdev;
+	v4l2_subdev_init(sd, &mtk_raw_subdev_ops);
+	snprintf(sd->name, sizeof(sd->name), "%s",
+		 of_node_full_name(dev->of_node));
+	sd->dev = dev;
+	sd->owner = THIS_MODULE;
+
+	ret = v4l2_async_register_subdev(sd);
+	if (ret) {
+		dev_err(dev, "%s failed on async_register_subdev\n", __func__);
+		return ret;
+	}
+	dev_dbg(dev, "%s id:%d register subdev\n", __func__, raw_dev->id);
+
 	pm_runtime_enable(dev);
 
-	return component_add(dev, &mtk_raw_component_ops);
+	dev_info(dev, "camsys | [%s] success\n", __func__);
+
+	return 0;
 }
 
 static int mtk_raw_remove(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct mtk_raw_device *raw_dev = dev_get_drvdata(dev);
+	struct v4l2_subdev *sd = &raw_dev->subdev;
 
 	dev_info(dev, "camsys | start %s\n", __func__);
 
 	unregister_pm_notifier(&raw_dev->pm_notifier);
 
 	pm_runtime_disable(dev);
-	component_del(dev, &mtk_raw_component_ops);
+
+	v4l2_async_unregister_subdev(sd);
 
 	return 0;
 }
@@ -5361,35 +5345,6 @@ struct platform_driver mtk_cam_raw_driver = {
 		.of_match_table = of_match_ptr(mtk_raw_of_ids),
 		.pm     = &mtk_raw_pm_ops,
 	}
-};
-
-static int mtk_yuv_component_bind(struct device *dev, struct device *master,
-				  void *data)
-{
-	struct mtk_yuv_device *drvdata = dev_get_drvdata(dev);
-	struct mtk_cam_device *cam_dev = data;
-	struct mtk_raw *raw = &cam_dev->raw;
-
-	dev_info(dev, "%s: id=%d\n", __func__, drvdata->id);
-	raw->yuvs[drvdata->id] = dev;
-
-	return 0;
-}
-
-static void mtk_yuv_component_unbind(struct device *dev, struct device *master,
-				     void *data)
-{
-	struct mtk_yuv_device *drvdata = dev_get_drvdata(dev);
-	struct mtk_cam_device *cam_dev = data;
-	struct mtk_raw *raw = &cam_dev->raw;
-
-	dev_info(dev, "camsys | trigger %s\n", __func__);
-	raw->yuvs[drvdata->id] = NULL;
-}
-
-static const struct component_ops mtk_yuv_component_ops = {
-	.bind = mtk_yuv_component_bind,
-	.unbind = mtk_yuv_component_unbind,
 };
 
 static inline unsigned int mtk_yuv_get_err_status(unsigned int irq_status)
@@ -5559,6 +5514,7 @@ static int mtk_yuv_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct mtk_yuv_device *drvdata;
+	struct v4l2_subdev *sd;
 	int ret;
 
 	dev_info(dev, "camsys | start %s\n", __func__);
@@ -5576,22 +5532,40 @@ static int mtk_yuv_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+	/* register yuv as mtk_cam async child */
+	sd = &drvdata->subdev;
+	v4l2_subdev_init(sd, &mtk_raw_subdev_ops);
+	snprintf(sd->name, sizeof(sd->name), "%s",
+		 of_node_full_name(dev->of_node));
+	sd->dev = dev;
+	sd->owner = THIS_MODULE;
+
+	ret = v4l2_async_register_subdev(sd);
+	if (ret) {
+		dev_err(dev, "%s failed on async_register_subdev\n", __func__);
+		return ret;
+	}
+
 	pm_runtime_enable(dev);
 
-	return component_add(dev, &mtk_yuv_component_ops);
+	dev_info(dev, "camsys | [%s] success\n", __func__);
+
+	return 0;
 }
 
 static int mtk_yuv_remove(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct mtk_yuv_device *yuv_dev = dev_get_drvdata(dev);
+	struct v4l2_subdev *sd = &yuv_dev->subdev;
 
 	dev_info(dev, "camsys | start %s\n", __func__);
 
 	unregister_pm_notifier(&yuv_dev->pm_notifier);
 
 	pm_runtime_disable(dev);
-	component_del(dev, &mtk_yuv_component_ops);
+
+	v4l2_async_unregister_subdev(sd);
 
 	return 0;
 }

@@ -11,7 +11,6 @@
 #include <linux/of_graph.h>
 #include <linux/of_irq.h>
 #include <linux/of_device.h>
-#include <linux/component.h>
 #include <linux/pm_opp.h>
 #include <linux/regulator/consumer.h>
 
@@ -1456,7 +1455,7 @@ int seninf_parse_endpoint(struct device *dev,
 	return 0;
 }
 
-static int register_subdev(struct seninf_ctx *ctx, struct v4l2_device *v4l2_dev)
+static int register_subdev(struct seninf_ctx *ctx)
 {
 	int i, ret;
 	struct v4l2_subdev *sd = &ctx->subdev;
@@ -1496,12 +1495,14 @@ static int register_subdev(struct seninf_ctx *ctx, struct v4l2_device *v4l2_dev)
 		return ret;
 	}
 
-	ret = v4l2_device_register_subdev(v4l2_dev, sd);
+	/* register seninf as mtk_cam async child */
+	ret = v4l2_async_register_subdev(sd);
 	if (ret < 0) {
 		dev_info(dev, "failed to register subdev\n");
 		return ret;
 	}
 
+	/* register seninf as sensor async parent */
 	v4l2_async_nf_init(notifier);
 	ret = v4l2_async_nf_parse_fwnode_endpoints(dev, notifier,
 		sizeof(struct sensor_async_subdev), seninf_parse_endpoint);
@@ -1509,7 +1510,7 @@ static int register_subdev(struct seninf_ctx *ctx, struct v4l2_device *v4l2_dev)
 		dev_info(dev, "no endpoint\n");
 
 	notifier->ops = &seninf_async_ops;
-	ret = v4l2_async_nf_register(v4l2_dev, notifier);
+	ret = v4l2_async_subdev_nf_register(sd, notifier);
 	if (ret < 0) {
 		dev_info(dev, "failed to register notifier\n");
 		goto err_unregister_subdev;
@@ -1530,32 +1531,9 @@ static void unregister_subdev(struct seninf_ctx *ctx)
 
 	v4l2_async_nf_unregister(&ctx->notifier);
 	v4l2_async_nf_cleanup(&ctx->notifier);
-	v4l2_device_unregister_subdev(sd);
+	v4l2_async_unregister_subdev(sd);
 	media_entity_cleanup(&sd->entity);
 }
-
-static int seninf_comp_bind(struct device *dev, struct device *master,
-			    void *data)
-{
-	struct mtk_cam_device *cam_dev = data;
-	struct v4l2_device *v4l2_dev = &cam_dev->v4l2_dev;
-	struct seninf_ctx *ctx = dev_get_drvdata(dev);
-
-	return register_subdev(ctx, v4l2_dev);
-}
-
-static void seninf_comp_unbind(struct device *dev, struct device *master,
-			       void *data)
-{
-	struct seninf_ctx *ctx = dev_get_drvdata(dev);
-
-	unregister_subdev(ctx);
-}
-
-static const struct component_ops seninf_comp_ops = {
-	.bind = seninf_comp_bind,
-	.unbind = seninf_comp_unbind,
-};
 
 static int seninf_probe(struct platform_device *pdev)
 {
@@ -1567,10 +1545,12 @@ static int seninf_probe(struct platform_device *pdev)
 	if (!dev->parent)
 		return -EPROBE_DEFER;
 
+	/* get mtk seninf_core */
 	core = dev_get_drvdata(dev->parent);
 	if (!core)
 		return -EPROBE_DEFER;
 
+	/* init seninf_csi ctx */
 	ctx = devm_kzalloc(dev, sizeof(*ctx), GFP_KERNEL);
 	if (!ctx)
 		return -ENOMEM;
@@ -1637,15 +1617,18 @@ static int seninf_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	ret = component_add(dev, &seninf_comp_ops);
+	/* bind seninf_csi to mtkcam */
+	ret = register_subdev(ctx);
 	if (ret < 0) {
-		dev_info(dev, "component_add failed\n");
+		dev_err(dev, "register_subdev failed\n");
 		goto err_free_handler;
 	}
 
 	pm_runtime_enable(dev);
 
 	dev_info(dev, "%s: port=%d\n", __func__, ctx->port);
+
+	dev_info(dev, "camsys | [%s] success\n", __func__);
 
 	return 0;
 
@@ -1727,7 +1710,7 @@ static int seninf_remove(struct platform_device *pdev)
 
 	pm_runtime_disable(ctx->dev);
 
-	component_del(dev, &seninf_comp_ops);
+	unregister_subdev(ctx);
 
 	v4l2_ctrl_handler_free(&ctx->ctrl_handler);
 

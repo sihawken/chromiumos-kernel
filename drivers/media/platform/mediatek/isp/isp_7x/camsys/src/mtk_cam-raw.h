@@ -240,6 +240,7 @@ struct mtk_raw_pipeline {
 };
 
 struct mtk_raw_device {
+	struct v4l2_subdev subdev;
 	struct device *dev;
 	struct mtk_cam_device *cam;
 	unsigned int id;
@@ -274,6 +275,7 @@ struct mtk_raw_device {
 };
 
 struct mtk_yuv_device {
+	struct v4l2_subdev subdev;
 	struct device *dev;
 	unsigned int id;
 	void __iomem *base;

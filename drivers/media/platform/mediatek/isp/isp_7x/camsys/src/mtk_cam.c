@@ -2,7 +2,6 @@
 //
 // Copyright (c) 2022 MediaTek Inc.
 
-#include <linux/component.h>
 #include <linux/iopoll.h>
 #include <linux/module.h>
 #include <linux/of_platform.h>
@@ -4298,13 +4297,13 @@ static int mtk_cam_create_links(struct mtk_cam_device *cam)
 	return ret;
 }
 
-static int mtk_cam_master_bind(struct device *dev)
+static int mtk_cam_master_register(struct device *dev)
 {
 	struct mtk_cam_device *cam_dev = dev_get_drvdata(dev);
 	struct media_device *media_dev = &cam_dev->media_dev;
 	int ret;
 
-	dev_info(dev, "camsys | trigger %s\n", __func__);
+	dev_info(dev, "camsys | start %s\n", __func__);
 
 	media_dev->dev = cam_dev->dev;
 	strscpy(media_dev->model, dev_driver_string(dev),
@@ -4329,46 +4328,8 @@ static int mtk_cam_master_bind(struct device *dev)
 		goto fail_v4l2_device_unreg;
 	}
 
-	ret = component_bind_all(dev, cam_dev);
-	if (ret) {
-		dev_dbg(dev, "Failed to bind all component: %d\n", ret);
-		goto fail_media_device_unreg;
-	}
-
-	ret = mtk_raw_setup_dependencies(&cam_dev->raw);
-	if (ret) {
-		dev_dbg(dev, "Failed to mtk_raw_setup_dependencies: %d\n", ret);
-		goto fail_unbind_all;
-	}
-
-	ret = mtk_raw_register_entities(&cam_dev->raw, &cam_dev->v4l2_dev);
-	if (ret) {
-		dev_dbg(dev, "Failed to init raw subdevs: %d\n", ret);
-		goto fail_remove_dependencies;
-	}
-
-	mtk_cam_create_links(cam_dev);
-	/* Expose all subdev's nodes */
-	ret = v4l2_device_register_subdev_nodes(&cam_dev->v4l2_dev);
-	if (ret) {
-		dev_dbg(dev, "Failed to register subdev nodes\n");
-		goto fail_unreg_raw_entities;
-	}
-
 	dev_info(dev, "%s success\n", __func__);
 	return 0;
-
-fail_unreg_raw_entities:
-	mtk_raw_unregister_entities(&cam_dev->raw);
-
-fail_remove_dependencies:
-	/* nothing to do for now */
-
-fail_unbind_all:
-	component_unbind_all(dev, cam_dev);
-
-fail_media_device_unreg:
-	media_device_unregister(&cam_dev->media_dev);
 
 fail_v4l2_device_unreg:
 	v4l2_device_unregister(&cam_dev->v4l2_dev);
@@ -4379,79 +4340,73 @@ fail_media_device_cleanup:
 	return ret;
 }
 
-static void mtk_cam_master_unbind(struct device *dev)
+static void mtk_cam_master_unregister(struct device *dev)
 {
 	struct mtk_cam_device *cam_dev = dev_get_drvdata(dev);
 
-	dev_info(dev, "camsys | trigger %s\n", __func__);
-
-	mtk_raw_unregister_entities(&cam_dev->raw);
-	component_unbind_all(dev, cam_dev);
+	dev_info(dev, "camsys | start %s\n", __func__);
 
 	media_device_unregister(&cam_dev->media_dev);
 	v4l2_device_unregister(&cam_dev->v4l2_dev);
 	media_device_cleanup(&cam_dev->media_dev);
 }
 
-static int compare_dev(struct device *dev, void *data)
+static int add_async_by_driver(struct device *dev,
+				struct platform_driver *drv,
+				struct v4l2_async_notifier *notifier)
 {
-	return dev == (struct device *)data;
-}
+	struct fwnode_handle *fwnode;
+	struct device *p = NULL;
+	struct v4l2_async_subdev *asd;
+	int dev_num = 0;
 
-static void mtk_cam_match_remove(struct device *dev)
-{
-	(void) dev;
-}
+	p = platform_find_device_by_driver(NULL, &drv->driver);
+	while (p != NULL) {
+		dev_info(dev, "camsys | %s add %s\n", __func__, p->kobj.name);
 
-static int add_match_by_driver(struct device *dev,
-			       struct component_match **match,
-			       struct platform_driver *drv)
-{
-	struct device *p = NULL, *d;
-	int num = 0;
-
-	do {
-		d = platform_find_device_by_driver(p, &drv->driver);
+		fwnode = dev_fwnode(p);
+		asd = v4l2_async_nf_add_fwnode(notifier, fwnode,
+					       struct v4l2_async_subdev);
 		put_device(p);
-		p = d;
-		if (!d)
+
+		if (IS_ERR(asd)) {
+			dev_info(dev, "%s add fwnode fail %ld\n", __func__,
+				 PTR_ERR(asd));
+
+			dev_num = PTR_ERR(asd);
 			break;
+		}
+		++dev_num;
 
-		component_match_add(dev, match, compare_dev, d);
-		num++;
-	} while (true);
+		p = platform_find_device_by_driver(p, &drv->driver);
+	}
 
-	return num;
+	return dev_num;
 }
 
-static struct component_match *mtk_cam_match_add(struct device *dev)
+static int mtk_cam_async_subdev_add(struct device *dev)
 {
 	struct mtk_cam_device *cam_dev = dev_get_drvdata(dev);
-	struct component_match *match = NULL;
-	int yuv_num;
+	struct v4l2_async_notifier *notifier = &cam_dev->notifier;
+	int raw_num, yuv_num, seninf_num;
 
-	cam_dev->num_raw_devices =
-		add_match_by_driver(dev, &match, &mtk_cam_raw_driver);
+	raw_num = add_async_by_driver(dev, &mtk_cam_raw_driver, notifier);
+	yuv_num = add_async_by_driver(dev, &mtk_cam_yuv_driver, notifier);
+	seninf_num = add_async_by_driver(dev, &seninf_pdrv, notifier);
 
-	yuv_num = add_match_by_driver(dev, &match, &mtk_cam_yuv_driver);
+	if (IS_ERR(raw_num) || IS_ERR(yuv_num) || IS_ERR(seninf_num)) {
+		dev_err(dev, "%s failed\n", __func__);
+		return -ENODEV;
+	}
 
-	cam_dev->num_seninf_devices =
-		add_match_by_driver(dev, &match, &seninf_pdrv);
-
-	if (IS_ERR(match))
-		mtk_cam_match_remove(dev);
-
-	dev_info(dev, "#: raw %d, yuv %d, seninf %d\n",
+	cam_dev->num_raw_devices = raw_num;
+	cam_dev->num_seninf_devices = seninf_num;
+	dev_info(dev, "dependent module #: raw %d, yuv %d, seninf %d\n",
 		 cam_dev->num_raw_devices, yuv_num,
 		 cam_dev->num_seninf_devices);
 
-	return match ? match : ERR_PTR(-ENODEV);
+	return 0;
 }
-
-static const struct component_master_ops mtk_cam_master_ops = {
-	.bind = mtk_cam_master_bind,
-	.unbind = mtk_cam_master_unbind,
-};
 
 static void mtk_cam_ctx_init(struct mtk_cam_ctx *ctx,
 			     struct mtk_cam_device *cam,
@@ -4603,7 +4558,6 @@ static void mtk_cam_debug_fs_deinit(struct mtk_cam_device *cam)
 
 static int register_sub_drivers(struct device *dev)
 {
-	struct component_match *match = NULL;
 	int ret;
 
 	ret = platform_driver_register(&seninf_pdrv);
@@ -4630,22 +4584,15 @@ static int register_sub_drivers(struct device *dev)
 		goto REGISTER_YUV_FAIL;
 	}
 
-	match = mtk_cam_match_add(dev);
-	if (IS_ERR(match)) {
-		ret = PTR_ERR(match);
-		goto ADD_MATCH_FAIL;
+	ret = mtk_cam_master_register(dev);
+	if (ret) {
+		dev_err(dev, "%s mtk_cam_master_register fail\n", __func__);
+		goto ADD_CAM_MASTER_FAIL;
 	}
-
-	ret = component_master_add_with_match(dev, &mtk_cam_master_ops, match);
-	if (ret < 0)
-		goto MASTER_ADD_MATCH_FAIL;
 
 	return 0;
 
-MASTER_ADD_MATCH_FAIL:
-	mtk_cam_match_remove(dev);
-
-ADD_MATCH_FAIL:
+ADD_CAM_MASTER_FAIL:
 	platform_driver_unregister(&mtk_cam_yuv_driver);
 
 REGISTER_YUV_FAIL:
@@ -4663,14 +4610,131 @@ REGISTER_SENINF_FAIL:
 
 static void unregister_sub_drivers(struct device *dev)
 {
-	component_master_del(dev, &mtk_cam_master_ops);
-	mtk_cam_match_remove(dev);
+	mtk_cam_master_unregister(dev);
 
 	platform_driver_unregister(&mtk_cam_yuv_driver);
 	platform_driver_unregister(&mtk_cam_raw_driver);
 	platform_driver_unregister(&seninf_core_pdrv);
 	platform_driver_unregister(&seninf_pdrv);
 }
+
+static int mtk_cam_master_complete(struct v4l2_async_notifier *notifier)
+{
+	struct mtk_cam_device *cam_dev =
+		container_of(notifier, struct mtk_cam_device, notifier);
+	struct device *dev = cam_dev->dev;
+	int ret;
+
+	dev_info(dev, "cmasys | trigger %s\n", __func__);
+
+	/* set raw and yuv internal */
+	ret = mtk_raw_setup_dependencies(&cam_dev->raw);
+	if (ret) {
+		dev_err(dev, "Failed to mtk_raw_setup_dependencies: %d\n", ret);
+		goto fail_unbind_all;
+	}
+
+	/* register raw subdev */
+	ret = mtk_raw_register_entities(&cam_dev->raw, &cam_dev->v4l2_dev);
+	if (ret) {
+		dev_err(dev, "Failed to init raw subdevs: %d\n", ret);
+		goto fail_remove_dependencies;
+	}
+
+	mtk_cam_create_links(cam_dev);
+
+	/* Expose all subdev's nodes */
+	ret = v4l2_device_register_subdev_nodes(&cam_dev->v4l2_dev);
+	if (ret) {
+		dev_err(dev, "Failed to register subdev nodes\n");
+		goto fail_unreg_raw_entities;
+	}
+
+	dev_info(dev, "%s success\n", __func__);
+
+	return 0;
+
+fail_unreg_raw_entities:
+	mtk_raw_unregister_entities(&cam_dev->raw);
+
+fail_remove_dependencies:
+	/* nothing to do for now */
+
+fail_unbind_all:
+	return ret;
+}
+
+static int mtk_cam_master_bound(struct v4l2_async_notifier *notifier,
+				struct v4l2_subdev *subdev,
+				struct v4l2_async_subdev *asd)
+{
+	struct mtk_cam_device *cam_dev =
+		container_of(notifier, struct mtk_cam_device, notifier);
+	struct mtk_raw *raw = &cam_dev->raw;
+	struct device *cam = cam_dev->dev;
+	struct device *dev = subdev->dev;
+
+	dev_info(cam, "cmasys | %s trigger %s\n", subdev->name, __func__);
+
+	if (strcmp(dev_driver_string(dev), "seninf") == 0) {
+		dev_dbg(cam, "%s@(seninf) done\n", __func__);
+	} else if (strcmp(dev_driver_string(dev), "mtk-cam raw") == 0) {
+		struct mtk_raw_device *raw_dev = dev_get_drvdata(dev);
+
+		raw_dev->cam = cam_dev;
+		raw->devs[raw_dev->id] = dev;
+		raw->cam_dev = cam_dev->dev;
+		dev_dbg(cam, "%s@(mtk-cam raw) done\n", __func__);
+	} else if (strcmp(dev_driver_string(dev), "mtk-cam yuv") == 0) {
+		struct mtk_yuv_device *yuv_dev = dev_get_drvdata(dev);
+
+		raw->yuvs[yuv_dev->id] = dev;
+		dev_dbg(cam, "%s@(mtk-cam yuv) done\n", __func__);
+	} else {
+		dev_warn(cam, "%s got unrecongized device\n", __func__);
+	}
+
+	return 0;
+}
+
+static void mtk_cam_master_unbound(struct v4l2_async_notifier *notifier,
+				   struct v4l2_subdev *subdev,
+				   struct v4l2_async_subdev *asd)
+{
+	struct mtk_cam_device *cam_dev =
+		container_of(notifier, struct mtk_cam_device, notifier);
+	struct mtk_raw *raw = &cam_dev->raw;
+	struct device *cam = cam_dev->dev;
+	struct device *dev = subdev->dev;
+
+	dev_info(cam, "cmasys | %s trigger %s\n", subdev->name, __func__);
+
+	if (strcmp(dev_driver_string(dev), "seninf") == 0) {
+		dev_dbg(cam, "%s@(seninf) done\n", __func__);
+	} else if (strcmp(dev_driver_string(dev), "mtk-cam raw") == 0) {
+		struct mtk_raw_device *raw_dev = dev_get_drvdata(dev);
+
+		mtk_raw_unregister_entities(&cam_dev->raw);
+
+		raw_dev->cam = NULL;
+		raw->devs[raw_dev->id] = NULL;
+		raw->cam_dev = NULL;
+		dev_dbg(cam, "%s@(mtk-cam raw) done\n", __func__);
+	} else if (strcmp(dev_driver_string(dev), "mtk-cam yuv") == 0) {
+		struct mtk_yuv_device *yuv_dev = dev_get_drvdata(dev);
+
+		raw->yuvs[yuv_dev->id] = NULL;
+		dev_dbg(cam, "%s@(mtk-cam yuv) done\n", __func__);
+	} else {
+		dev_warn(cam, "%s got unrecongized device\n", __func__);
+	}
+}
+
+static const struct v4l2_async_notifier_operations mtk_cam_async_nf_ops = {
+	.complete = mtk_cam_master_complete,
+	.bound = mtk_cam_master_bound,
+	.unbind = mtk_cam_master_unbound,
+};
 
 static int mtk_cam_probe(struct platform_device *pdev)
 {
@@ -4764,25 +4828,45 @@ static int mtk_cam_probe(struct platform_device *pdev)
 		goto fail_destroy_mutex;
 	}
 
+	/* register mtk_cam as all isp subdev async parent */
+	cam_dev->notifier.ops = &mtk_cam_async_nf_ops;
+	v4l2_async_nf_init(&cam_dev->notifier);
+	ret = mtk_cam_async_subdev_add(dev); /* wait all isp sub drivers */
+	if (ret) {
+		dev_err(dev, "%s failed mtk_cam_async_subdev_add\n", __func__);
+		goto fail_unregister_sub_drivers;
+	}
+
+	ret = v4l2_async_nf_register(&cam_dev->v4l2_dev, &cam_dev->notifier);
+	if (ret) {
+		dev_err(dev, "%s async_nf_register ret:%d\n", __func__, ret);
+		v4l2_async_nf_cleanup(&cam_dev->notifier);
+		goto fail_unregister_sub_drivers;
+	}
 
 	cam_dev->link_change_wq =
 		alloc_ordered_workqueue(dev_name(cam_dev->dev),
 					WQ_HIGHPRI | WQ_FREEZABLE);
 	if (!cam_dev->link_change_wq) {
-		dev_dbg(cam_dev->dev, "failed to alloc link_change_wq\n");
-		goto fail_match_remove;
+		dev_err(cam_dev->dev, "failed to alloc link_change_wq\n");
+		goto fail_unregister_async_nf;
 	}
 
 	ret = mtk_cam_debug_fs_init(cam_dev);
 	if (ret < 0)
 		goto fail_uninit_link_change_wq;
 
+	dev_info(dev, "camsys | [%s] success\n", __func__);
+
 	return 0;
 
 fail_uninit_link_change_wq:
 	destroy_workqueue(cam_dev->link_change_wq);
 
-fail_match_remove:
+fail_unregister_async_nf:
+	v4l2_async_nf_unregister(&cam_dev->notifier);
+
+fail_unregister_sub_drivers:
 	unregister_sub_drivers(dev);
 
 fail_destroy_mutex:
@@ -4798,12 +4882,15 @@ static int mtk_cam_remove(struct platform_device *pdev)
 
 	pm_runtime_disable(dev);
 
-	mutex_destroy(&cam_dev->queue_lock);
-		mtk_cam_debug_fs_deinit(cam_dev);
+	mtk_cam_debug_fs_deinit(cam_dev);
 
 	destroy_workqueue(cam_dev->link_change_wq);
 
+	v4l2_async_nf_unregister(&cam_dev->notifier);
+
 	unregister_sub_drivers(dev);
+
+	mutex_destroy(&cam_dev->queue_lock);
 
 	return 0;
 }

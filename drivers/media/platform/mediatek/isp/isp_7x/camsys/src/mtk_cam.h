@@ -423,6 +423,7 @@ struct mtk_cam_device {
 	unsigned int num_raw_devices;
 	unsigned int num_larb_devices;
 
+	/* raw_pipe controller subdev */
 	struct mtk_raw raw;
 	struct mutex queue_lock;
 
