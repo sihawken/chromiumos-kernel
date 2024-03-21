@@ -120,7 +120,13 @@ static void dpt_cleanup(struct i915_address_space *vm)
 {
 	struct i915_dpt *dpt = i915_vm_to_dpt(vm);
 
+	if (!kref_read(&dpt->obj->base.refcount)) {
+		printk(KERN_ERR "shawn : intel_%s : dpt->obj = 0x%p is not valid. refcount is zero.\n", __func__, dpt->obj);
+		return;
+	}
+
 	i915_gem_object_put(dpt->obj);
+	printk(KERN_ERR "shawn : %s : dpt->obj 0x%p refcount = %d\n", __func__, dpt->obj, kref_read(&dpt->obj->base.refcount));
 }
 
 struct i915_vma *intel_dpt_pin(struct i915_address_space *vm)
@@ -265,12 +271,16 @@ intel_dpt_create(struct intel_framebuffer *fb)
 		drm_dbg_kms(&i915->drm, "Allocating dpt from smem\n");
 		dpt_obj = i915_gem_object_create_shmem(i915, size);
 	}
-	if (IS_ERR(dpt_obj))
+	if (IS_ERR(dpt_obj)) {
+		printk(KERN_ERR "shawn : DPT create failed\n");
 		return ERR_CAST(dpt_obj);
+	}
 
 	ret = i915_gem_object_lock_interruptible(dpt_obj, NULL);
 	if (!ret) {
 		ret = i915_gem_object_set_cache_level(dpt_obj, I915_CACHE_NONE);
+		if (ret)
+			printk(KERN_ERR "shawn : DPT set I915_CACHE_NONE failed\n");
 		i915_gem_object_unlock(dpt_obj);
 	}
 	if (ret) {
@@ -306,6 +316,8 @@ intel_dpt_create(struct intel_framebuffer *fb)
 
 	dpt->obj = dpt_obj;
 	dpt->obj->is_dpt = true;
+
+	printk(KERN_ERR "shawn : %s : dpt->obj 0x%p refcount = %d\n", __func__, dpt->obj, kref_read(&dpt->obj->base.refcount));
 
 	return &dpt->vm;
 }
