@@ -195,22 +195,33 @@ static int ucsi_um_test_sync_write(struct ucsi *ucsi, unsigned int offset,
 {
 	struct ucsi_um_test_data *udata = ucsi_get_drvdata(ucsi);
 	unsigned long tmo = msecs_to_jiffies(COMPLETION_TMO_MS);
+	bool ack = UCSI_COMMAND(*(u64 *)val) == UCSI_ACK_CC_CI;
 	int ret;
 
 	if (!udata->fd)
 		return -EINVAL;
 
-	set_bit(COMMAND_PENDING, &udata->flags);
+	if (ack)
+		set_bit(ACK_PENDING, &udata->flags);
+	else
+		set_bit(COMMAND_PENDING, &udata->flags);
 
 	ret = ucsi_um_test_async_write(ucsi, offset, val, val_len);
 	if (ret)
-		goto out;
+		goto err;
 
-	if (!wait_for_completion_timeout(&udata->complete, tmo))
+	if (!wait_for_completion_timeout(&udata->complete, tmo)) {
 		ret = -ETIMEDOUT;
+		goto err;
+	}
 
-out:
-	clear_bit(COMMAND_PENDING, &udata->flags);
+	return 0;
+err:
+	if (ack)
+		clear_bit(ACK_PENDING, &udata->flags);
+	else
+		clear_bit(COMMAND_PENDING, &udata->flags);
+
 	return ret;
 }
 
@@ -226,8 +237,11 @@ static void ucsi_um_test_notify(struct ucsi_um_test_data *udata)
 	if (UCSI_CCI_CONNECTOR(cci))
 		ucsi_connector_change(udata->ucsi, UCSI_CCI_CONNECTOR(cci));
 
-	if (test_bit(COMMAND_PENDING, &udata->flags) &&
-	    cci & (UCSI_CCI_ACK_COMPLETE | UCSI_CCI_COMMAND_COMPLETE))
+	if (cci & UCSI_CCI_ACK_COMPLETE &&
+	    test_and_clear_bit(ACK_PENDING, &udata->flags))
+		complete(&udata->complete);
+	if (cci & UCSI_CCI_COMMAND_COMPLETE &&
+	    test_and_clear_bit(COMMAND_PENDING, &udata->flags))
 		complete(&udata->complete);
 }
 
