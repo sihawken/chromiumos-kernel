@@ -52,6 +52,24 @@
       "parentUuid": "fc603af8_9315732b",
       "revId": "be028e4684b349fbb8fb226541a4056243ef7032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e4a14d7_58722c55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-03-22T08:09:23Z",
+      "side": 1,
+      "message": "I was asking about the patch just now because it added the macro. If we keep the macro I think it is good enough. Thanks for cherry-picking the patches.",
+      "parentUuid": "26fca785_e6ebaa61",
+      "revId": "be028e4684b349fbb8fb226541a4056243ef7032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
