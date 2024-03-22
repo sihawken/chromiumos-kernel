@@ -34,6 +34,24 @@
       "parentUuid": "218774b7_d24a47ff",
       "revId": "be028e4684b349fbb8fb226541a4056243ef7032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26fca785_e6ebaa61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2024-03-22T07:29:56Z",
+      "side": 1,
+      "message": "I\u0027ve uploaded patches related to Intel SoC. I didn\u0027t cherry-pick ad484cc98f2c(\"ASoC: remove asoc_xxx() compatible macro\") or it will break other SoC\u0027s builds.",
+      "parentUuid": "fc603af8_9315732b",
+      "revId": "be028e4684b349fbb8fb226541a4056243ef7032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
