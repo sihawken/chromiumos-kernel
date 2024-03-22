@@ -16,6 +16,24 @@
       "message": "Friendly ping.",
       "revId": "30a87192cae2a9f26e694f5021bf9fc8e129a2b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ceec67d_c8527795",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2024-03-22T01:03:14Z",
+      "side": 1,
+      "message": "Sergey also posted a patch series for b:195092706, I think Sergey will try to land them first and then this CL.",
+      "parentUuid": "af2b62df_a81420c1",
+      "revId": "30a87192cae2a9f26e694f5021bf9fc8e129a2b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
