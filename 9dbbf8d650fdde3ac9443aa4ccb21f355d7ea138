@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "935cdb8f_cd3cd7b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 129
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-22T10:48:05Z",
+      "side": 1,
+      "message": "No patchwork link. Make sure you follow the right commit message requirement for FROMLIST patches",
+      "revId": "9dbbf8d650fdde3ac9443aa4ccb21f355d7ea138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
