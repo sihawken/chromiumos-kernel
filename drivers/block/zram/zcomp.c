@@ -9,7 +9,6 @@
 #include <linux/slab.h>
 #include <linux/wait.h>
 #include <linux/sched.h>
-#include <linux/cpu.h>
 #include <linux/crypto.h>
 #include <linux/vmalloc.h>
 
@@ -39,27 +38,29 @@ static void zcomp_strm_free(struct zcomp_strm *zstrm)
 	if (!IS_ERR_OR_NULL(zstrm->tfm))
 		crypto_free_comp(zstrm->tfm);
 	vfree(zstrm->buffer);
-	zstrm->tfm = NULL;
-	zstrm->buffer = NULL;
 }
 
-/*
- * Initialize zcomp_strm structure with ->tfm initialized by backend, and
- * ->buffer. Return a negative value on error.
- */
-static int zcomp_strm_init(struct zcomp_strm *zstrm, struct zcomp *comp)
+static struct zcomp_strm *zcomp_strm_alloc(struct zcomp *comp)
 {
-	zstrm->tfm = crypto_alloc_comp(comp->name, 0, 0);
+	struct zcomp_strm *strm;
+
+	strm = kmalloc(sizeof(*strm), GFP_KERNEL);
+	if (!strm)
+		return NULL;
+
+	INIT_LIST_HEAD(&strm->list);
+	strm->tfm = crypto_alloc_comp(comp->name, 0, 0);
 	/*
 	 * allocate 2 pages. 1 for compressed data, plus 1 extra for the
 	 * case when compressed size is larger than the original one
 	 */
-	zstrm->buffer = vzalloc(2 * PAGE_SIZE);
-	if (IS_ERR_OR_NULL(zstrm->tfm) || !zstrm->buffer) {
-		zcomp_strm_free(zstrm);
-		return -ENOMEM;
+	strm->buffer = vzalloc(2 * PAGE_SIZE);
+	if (IS_ERR_OR_NULL(strm->tfm) || !strm->buffer) {
+		zcomp_strm_free(strm);
+		return NULL;
 	}
-	return 0;
+
+	return strm;
 }
 
 bool zcomp_available_algorithm(const char *comp)
@@ -106,13 +107,73 @@ ssize_t zcomp_available_show(const char *comp, char *buf)
 
 struct zcomp_strm *zcomp_stream_get(struct zcomp *comp)
 {
-	local_lock(&comp->stream->lock);
-	return this_cpu_ptr(comp->stream);
+	struct zcomp_strm *strm;
+
+	while (1) {
+		spin_lock(&comp->idle_lock);
+		if (!list_empty(&comp->idle_strm)) {
+			strm = list_first_entry(&comp->idle_strm,
+						struct zcomp_strm,
+						list);
+			list_del(&strm->list);
+			spin_unlock(&comp->idle_lock);
+			return strm;
+		}
+
+		if (comp->num_strm > num_online_cpus()) {
+			spin_unlock(&comp->idle_lock);
+			wait_event(comp->idle_wait,
+				   !list_empty(&comp->idle_strm));
+			continue;
+		}
+
+		comp->num_strm++;
+		spin_unlock(&comp->idle_lock);
+
+		strm = zcomp_strm_alloc(comp);
+		if (strm)
+			break;
+
+		spin_lock(&comp->idle_lock);
+		comp->num_strm--;
+		spin_unlock(&comp->idle_lock);
+		wait_event(comp->idle_wait, !list_empty(&comp->idle_strm));
+	}
+	return strm;
 }
 
-void zcomp_stream_put(struct zcomp *comp)
+struct zcomp_strm *zcomp_stream_get_in_atomic(struct zcomp *comp)
 {
-	local_unlock(&comp->stream->lock);
+	struct zcomp_strm *strm = NULL;
+
+	/* Make sure that this is called from actual atomic context */
+	WARN_ON_ONCE(!in_atomic());
+
+	spin_lock(&comp->idle_lock);
+	if (!list_empty(&comp->idle_strm)) {
+		strm = list_first_entry(&comp->idle_strm,
+					struct zcomp_strm,
+					list);
+		list_del(&strm->list);
+	}
+	spin_unlock(&comp->idle_lock);
+
+	return strm;
+}
+
+void zcomp_stream_put(struct zcomp *comp, struct zcomp_strm *strm)
+{
+	spin_lock(&comp->idle_lock);
+	if (comp->num_strm <= num_online_cpus()) {
+		list_add(&strm->list, &comp->idle_strm);
+		spin_unlock(&comp->idle_lock);
+		wake_up(&comp->idle_wait);
+		return;
+	}
+
+	comp->num_strm--;
+	spin_unlock(&comp->idle_lock);
+	zcomp_strm_free(strm);
 }
 
 int zcomp_compress(struct zcomp_strm *zstrm,
@@ -149,53 +210,17 @@ int zcomp_decompress(struct zcomp_strm *zstrm,
 			dst, &dst_len);
 }
 
-int zcomp_cpu_up_prepare(unsigned int cpu, struct hlist_node *node)
-{
-	struct zcomp *comp = hlist_entry(node, struct zcomp, node);
-	struct zcomp_strm *zstrm;
-	int ret;
-
-	zstrm = per_cpu_ptr(comp->stream, cpu);
-	local_lock_init(&zstrm->lock);
-
-	ret = zcomp_strm_init(zstrm, comp);
-	if (ret)
-		pr_err("Can't allocate a compression stream\n");
-	return ret;
-}
-
-int zcomp_cpu_dead(unsigned int cpu, struct hlist_node *node)
-{
-	struct zcomp *comp = hlist_entry(node, struct zcomp, node);
-	struct zcomp_strm *zstrm;
-
-	zstrm = per_cpu_ptr(comp->stream, cpu);
-	zcomp_strm_free(zstrm);
-	return 0;
-}
-
-static int zcomp_init(struct zcomp *comp)
-{
-	int ret;
-
-	comp->stream = alloc_percpu(struct zcomp_strm);
-	if (!comp->stream)
-		return -ENOMEM;
-
-	ret = cpuhp_state_add_instance(CPUHP_ZCOMP_PREPARE, &comp->node);
-	if (ret < 0)
-		goto cleanup;
-	return 0;
-
-cleanup:
-	free_percpu(comp->stream);
-	return ret;
-}
-
 void zcomp_destroy(struct zcomp *comp)
 {
-	cpuhp_state_remove_instance(CPUHP_ZCOMP_PREPARE, &comp->node);
-	free_percpu(comp->stream);
+	while (!list_empty(&comp->idle_strm)) {
+		struct zcomp_strm *strm;
+
+		strm = list_first_entry(&comp->idle_strm,
+					struct zcomp_strm,
+					list);
+		list_del(&strm->list);
+		zcomp_strm_free(strm);
+	}
 	kfree(comp);
 }
 
@@ -210,7 +235,6 @@ void zcomp_destroy(struct zcomp *comp)
 struct zcomp *zcomp_create(const char *alg)
 {
 	struct zcomp *comp;
-	int error;
 
 	/*
 	 * Crypto API will execute /sbin/modprobe if the compression module
@@ -225,10 +249,9 @@ struct zcomp *zcomp_create(const char *alg)
 		return ERR_PTR(-ENOMEM);
 
 	comp->name = alg;
-	error = zcomp_init(comp);
-	if (error) {
-		kfree(comp);
-		return ERR_PTR(error);
-	}
+	INIT_LIST_HEAD(&comp->idle_strm);
+	spin_lock_init(&comp->idle_lock);
+	init_waitqueue_head(&comp->idle_wait);
+
 	return comp;
 }
