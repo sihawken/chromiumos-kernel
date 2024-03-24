@@ -234,6 +234,7 @@ void zcomp_destroy(struct zcomp *comp)
  */
 struct zcomp *zcomp_create(const char *alg)
 {
+	struct zcomp_strm *strm;
 	struct zcomp *comp;
 
 	/*
@@ -252,6 +253,22 @@ struct zcomp *zcomp_create(const char *alg)
 	INIT_LIST_HEAD(&comp->idle_strm);
 	spin_lock_init(&comp->idle_lock);
 	init_waitqueue_head(&comp->idle_wait);
+
+	/*
+	 * Guarantee at lest one stream per-comp.
+	 *
+	 * This is especially important for secondary streams (recompression),
+	 * because for those stream_get() is called from atomic context which
+	 * does not permit dynamic resizing.
+	 */
+	strm = zcomp_strm_alloc(comp);
+	if (!strm) {
+		zcomp_destroy(comp);
+		return ERR_PTR(-ENOMEM);
+	}
+
+	list_add(&strm->list, &comp->idle_strm);
+	comp->num_strm++;
 
 	return comp;
 }
