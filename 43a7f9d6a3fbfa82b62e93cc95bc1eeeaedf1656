@@ -140,6 +140,24 @@
       "message": "This is causing b:330366496 it could be attached as a culprit.",
       "revId": "43a7f9d6a3fbfa82b62e93cc95bc1eeeaedf1656",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e468b656_dee9d6e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548047
+      },
+      "writtenOn": "2024-03-26T19:07:27Z",
+      "side": 1,
+      "message": "Yes, I\u0027ve added that bug and the recent 6.6 bugs that brought this to our attention.",
+      "parentUuid": "53e8dd10_cf05014b",
+      "revId": "43a7f9d6a3fbfa82b62e93cc95bc1eeeaedf1656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
