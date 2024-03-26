@@ -16,6 +16,24 @@
       "message": "This was cryptic change while back for 5.15 and now we are reverting again without explanation.\nIt point to the same bug, for 5.15, 6.6 and this revert.\n\nAny reasoning for going back and forth with config changes for IWL under common.config (affecting compilation of AMD and Intel?)",
       "revId": "43a7f9d6a3fbfa82b62e93cc95bc1eeeaedf1656",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68cbbb3a_fba39767",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1467080
+      },
+      "writtenOn": "2024-03-26T18:31:52Z",
+      "side": 1,
+      "message": "Reven is a special case in that it uses only the upstream driver.  The purpose of this CL was to enable iwl7000 on stoney ridge but it incorrectly assumed we could move that logic up into common as a clean up.  I\u0027ll file a new bug for stoney ridge/6.6 and land a CL that addresses only that issue without unnecessarily touching other configs.",
+      "parentUuid": "8b59ebf8_4cd55a07",
+      "revId": "43a7f9d6a3fbfa82b62e93cc95bc1eeeaedf1656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
