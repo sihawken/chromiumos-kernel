@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22f7051e_4fe60550",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-03-26T15:45:00Z",
+      "side": 1,
+      "message": "I know we\u0027ll probably get these through stable, but call me paranoid and I really don\u0027t want there to be any chance that we somehow get the Bluetooth code changes without the DT property. The DT property is harmless on its own so might as well land it.",
+      "revId": "61295c6e464255fed86ad999b4cf20eec3887abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
