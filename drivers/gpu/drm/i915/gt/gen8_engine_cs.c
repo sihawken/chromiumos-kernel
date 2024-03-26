@@ -43,7 +43,11 @@ int gen8_emit_flush_rcs(struct i915_request *rq, u32 mode)
 			vf_flush_wa = true;
 
 		/* WaForGAMHang:kbl */
+<<<<<<< HEAD   (67a61d FROMLIST: media: ov08x40: Reduce start streaming time)
 		if (IS_KBL_GRAPHICS_STEP(rq->i915, 0, STEP_C0))
+=======
+		if (IS_KABYLAKE(rq->i915) && IS_GRAPHICS_STEP(rq->i915, 0, STEP_C0))
+>>>>>>> BRANCH (8135cb FROMGIT: drm/i915/display: Include debugfs.h in intel_displa)
 			dc_flush_wa = true;
 	}
 

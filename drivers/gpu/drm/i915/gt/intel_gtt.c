@@ -24,7 +24,12 @@
 bool i915_ggtt_require_binder(struct drm_i915_private *i915)
 {
 	/* Wa_13010847436 & Wa_14019519902 */
+<<<<<<< HEAD   (67a61d FROMLIST: media: ov08x40: Reduce start streaming time)
 	return MEDIA_VER_FULL(i915) == IP_VER(13, 0);
+=======
+	return !i915_direct_stolen_access(i915) &&
+		MEDIA_VER_FULL(i915) == IP_VER(13, 0);
+>>>>>>> BRANCH (8135cb FROMGIT: drm/i915/display: Include debugfs.h in intel_displa)
 }
 
 static bool intel_ggtt_update_needs_vtd_wa(struct drm_i915_private *i915)

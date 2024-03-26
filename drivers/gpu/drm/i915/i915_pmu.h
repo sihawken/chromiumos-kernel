@@ -38,7 +38,11 @@ enum {
 	__I915_NUM_PMU_SAMPLERS
 };
 
+<<<<<<< HEAD   (67a61d FROMLIST: media: ov08x40: Reduce start streaming time)
 #define I915_PMU_MAX_GTS 2
+=======
+#define I915_PMU_MAX_GT 2
+>>>>>>> BRANCH (8135cb FROMGIT: drm/i915/display: Include debugfs.h in intel_displa)
 
 /*
  * How many different events we track in the global PMU mask.
@@ -47,7 +51,11 @@ enum {
  */
 #define I915_PMU_MASK_BITS \
 	(I915_ENGINE_SAMPLE_COUNT + \
+<<<<<<< HEAD   (67a61d FROMLIST: media: ov08x40: Reduce start streaming time)
 	 I915_PMU_MAX_GTS * __I915_PMU_TRACKED_EVENT_COUNT)
+=======
+	 I915_PMU_MAX_GT * __I915_PMU_TRACKED_EVENT_COUNT)
+>>>>>>> BRANCH (8135cb FROMGIT: drm/i915/display: Include debugfs.h in intel_displa)
 
 #define I915_ENGINE_SAMPLE_COUNT (I915_SAMPLE_SEMA + 1)
 
@@ -127,11 +135,19 @@ struct i915_pmu {
 	 * Only global counters are held here, while the per-engine ones are in
 	 * struct intel_engine_cs.
 	 */
+<<<<<<< HEAD   (67a61d FROMLIST: media: ov08x40: Reduce start streaming time)
 	struct i915_pmu_sample sample[I915_PMU_MAX_GTS * __I915_NUM_PMU_SAMPLERS];
+=======
+	struct i915_pmu_sample sample[I915_PMU_MAX_GT][__I915_NUM_PMU_SAMPLERS];
+>>>>>>> BRANCH (8135cb FROMGIT: drm/i915/display: Include debugfs.h in intel_displa)
 	/**
 	 * @sleep_last: Last time GT parked for RC6 estimation.
 	 */
+<<<<<<< HEAD   (67a61d FROMLIST: media: ov08x40: Reduce start streaming time)
 	ktime_t sleep_last[I915_PMU_MAX_GTS];
+=======
+	ktime_t sleep_last[I915_PMU_MAX_GT];
+>>>>>>> BRANCH (8135cb FROMGIT: drm/i915/display: Include debugfs.h in intel_displa)
 	/**
 	 * @irq_count: Number of interrupts
 	 *
