@@ -16,6 +16,24 @@
       "message": "I look forward to seeing an UPSTREAM bug for this.",
       "revId": "a43b275ef48e3dc14c475384c75044b9e65a64b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a64c4ed_9b300d54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511343
+      },
+      "writtenOn": "2024-03-26T14:36:35Z",
+      "side": 1,
+      "message": "I am not sure if we are going to upstream that, since this is WA for issue in FPGA bitstream.",
+      "parentUuid": "e809cd8f_a5f1cff2",
+      "revId": "a43b275ef48e3dc14c475384c75044b9e65a64b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
