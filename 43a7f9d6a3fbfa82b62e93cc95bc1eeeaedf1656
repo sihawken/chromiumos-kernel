@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b59ebf8_4cd55a07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2024-03-26T18:26:35Z",
+      "side": 1,
+      "message": "This was cryptic change while back for 5.15 and now we are reverting again without explanation.\nIt point to the same bug, for 5.15, 6.6 and this revert.\n\nAny reasoning for going back and forth with config changes for IWL under common.config (affecting compilation of AMD and Intel?)",
+      "revId": "43a7f9d6a3fbfa82b62e93cc95bc1eeeaedf1656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
