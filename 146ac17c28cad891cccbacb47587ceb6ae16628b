@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bca0dbf3_fbf2bfa7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 71
+      },
+      "lineNbr": 2362,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-26T02:30:05Z",
+      "side": 1,
+      "message": "Warnings:\n\n\"dma-ranges\" property has invalid length (24 bytes) (parent #address-cells \u003d\u003d 2, child #address-cells \u003d\u003d 2, #size-cells \u003d\u003d 1)",
+      "range": {
+        "startLine": 2362,
+        "startChar": 3,
+        "endLine": 2362,
+        "endChar": 49
+      },
+      "revId": "146ac17c28cad891cccbacb47587ceb6ae16628b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "615e15c7_4c7d59cf",
         "filename": "include/dt-bindings/gce/mt8188-gce.h",
         "patchSetId": 71
