@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "615e15c7_4c7d59cf",
+        "filename": "include/dt-bindings/gce/mt8188-gce.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-26T02:05:52Z",
+      "side": 1,
+      "message": "This need to be upstreamed",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 38
+      },
+      "revId": "146ac17c28cad891cccbacb47587ceb6ae16628b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
