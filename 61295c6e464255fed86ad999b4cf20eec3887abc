@@ -33,6 +33,23 @@
       "message": "The previous build (https://cr-buildbucket.appspot.com/build/8752389302349555569) is being automatically retried for the following reasons:\n- Some child builders are now retryable:amd64-generic-kernel-v6_6-cq, arm64-generic-kernel-v6_6-cq, brya-bazel-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
       "revId": "61295c6e464255fed86ad999b4cf20eec3887abc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56422bea_e0d27c2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-03-27T00:00:57Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8752379627767568833) is being automatically retried for the following reasons:\n- Some child builders are now retryable:amd64-generic-kernel-v6_6-cq, arm64-generic-kernel-v6_6-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "61295c6e464255fed86ad999b4cf20eec3887abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
