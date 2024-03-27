@@ -155,6 +155,9 @@
 };
 
 &i2c4 {
+	status = "okay";
+	clock-frequency = <400000>;
+
 	ap_sar_sensor: hx9031as@28 {
 		compatible = "tyhx,hx9031as";
 		reg = <0x28>;
@@ -162,10 +165,11 @@
 		pinctrl-0 = <&sar_sensor_pins>;
 		interrupt-parent = <&pio>;
 		interrupts = <5 IRQ_TYPE_EDGE_FALLING>;
-		tyhx,irq-gpio = <&pio 5 0x0>;
-		tyhx,irq-flags = <2>;           // 1:rising, 2:falling;
-		tyhx,channel-flag = <0x4>;      // cs1
-		tyhx,power-supply-type =<&mt6366_vio18_reg>;
+//		tyhx,irq-gpio = <&pio 5 0x0>;
+//		tyhx,chip-select = <0>;
+//		tyhx,irq-flags = <2>;           // 1:rising, 2:falling;
+//		tyhx,channel-flag = <0x7>;      // cs1
+//		tyhx,power-supply-type =<&mt6366_vio18_reg>;
 	};
 };
 
