@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "870a077f_0da8e2c4",
+        "filename": "drivers/gpu/drm/i915/display/intel_dp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-03-27T20:23:43Z",
+      "side": 1,
+      "message": "If the goal of this patch is to disable dsc, would it make sense to set `has_dsc \u003d 0` in `__intel_display_device_info_runtime_init` when `(DISPLAY_VER(dev_priv) \u003e 13`?",
+      "range": {
+        "startLine": 1335,
+        "startChar": 61,
+        "endLine": 1335,
+        "endChar": 64
+      },
+      "revId": "13c76ae76b2e45c316efa0562978e8cbb108582f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
