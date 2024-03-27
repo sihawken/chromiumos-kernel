@@ -1,0 +1,1779 @@
+/*
+*
+* Driver for NanJingTianYiHeXin HX9031AS & HX9023S Cap Sensor
+*
+*/
+
+#include <linux/module.h>
+#include <linux/i2c.h>
+#include <linux/delay.h>
+#include <linux/input.h>
+#include <linux/device.h>
+#include <linux/interrupt.h>
+#include <linux/version.h>
+#include <linux/of.h>
+#include <linux/of_gpio.h>
+#include <linux/irq.h>
+#include "hx9031as.h"
+
+#define HX9031AS_DRIVER_VER "b4b7fc" //Change-Id
+#define filename(x) strrchr(x,'/')?strrchr(x,'/')+1:x
+#define ENTER \
+do{printk(KERN_INFO "[TYHX_DBG][%s][%04d][%s]\n", filename(__FILE__), __LINE__, __func__); }while(0)
+#define PRINT_DBG(format,x...) \
+do{printk(KERN_INFO "[TYHX_DBG][%s][%04d][%s] " format, filename(__FILE__), __LINE__, __func__, ## x); }while(0)
+#define PRINT_INF(format,x...) \
+do{printk(KERN_INFO "[TYHX_INF][%s][%04d][%s] " format, filename(__FILE__), __LINE__, __func__, ## x); }while(0)
+#define PRINT_ERR(format,x...) \
+do{printk(KERN_ERR "[TYHX_ERR][%s][%04d][%s] " format, filename(__FILE__), __LINE__, __func__, ## x); }while(0)
+
+static struct hx9031as_platform_data hx9031as_pdata = {
+    .i2c_client = NULL,
+    .ch_en_stat = 0x00,
+    .polling_period_ms = 0,
+    .accuracy = 16,
+    .polling_flag = ATOMIC_INIT(0),
+    .irq_en = ATOMIC_INIT(0),
+    .thres = {
+        {.near = 320, .far = 320},
+        {.near = 320, .far = 320},
+        {.near = 640, .far = 640},
+        {.near = 640, .far = 640},
+        {.near = 960, .far = 960}
+    }
+};
+
+static DEFINE_MUTEX(hx9031as_i2c_rw_mutex);
+static DEFINE_MUTEX(hx9031as_ch_en_mutex);
+static DEFINE_MUTEX(hx9031as_cali_mutex);
+
+static int linux_common_i2c_write(struct i2c_client *client, uint8_t *reg_addr, uint8_t *txbuf, int count)
+{
+    int ret = -1;
+    int ii = 0;
+    uint8_t buf[HX9031AS_MAX_XFER_SIZE + 1] = {0};
+    struct i2c_msg msg[1];
+
+    if(count > HX9031AS_MAX_XFER_SIZE) {
+        count = HX9031AS_MAX_XFER_SIZE;
+        PRINT_ERR("block write over size!!!\n");
+    }
+    buf[0] = *reg_addr;
+    memcpy(buf + 1, txbuf, count);
+
+    msg[0].addr = client->addr;
+    msg[0].flags = 0;//write
+    msg[0].len = count + 1;
+    msg[0].buf = buf;
+
+    ret = i2c_transfer(client->adapter, msg, ARRAY_SIZE(msg));
+    if (ARRAY_SIZE(msg) != ret) {
+        PRINT_ERR("linux_common_i2c_write failed. ret=%d\n", ret);
+        ret = -1;
+        for(ii = 0; ii < msg[0].len; ii++) {
+            PRINT_ERR("msg[0].addr=0x%04X, msg[0].flags=0x%04X, msg[0].len=0x%04X, msg[0].buf[%02d]=0x%02X\n",
+                      msg[0].addr,
+                      msg[0].flags,
+                      msg[0].len,
+                      ii,
+                      msg[0].buf[ii]);
+        }
+    } else {
+        ret = 0;
+    }
+
+    return ret;
+}
+
+static int linux_common_i2c_read(struct i2c_client *client, uint8_t *reg_addr, uint8_t *rxbuf, int count)
+{
+    int ret = -1;
+    int ii = 0;
+    struct i2c_msg msg[2];
+
+    if(count > HX9031AS_MAX_XFER_SIZE) {
+        count = HX9031AS_MAX_XFER_SIZE;
+        PRINT_ERR("block read over size!!!\n");
+    }
+
+    msg[0].addr = client->addr;
+    msg[0].flags = 0;//write
+    msg[0].len = 1;
+    msg[0].buf = reg_addr;
+
+    msg[1].addr = client->addr;
+    msg[1].flags = I2C_M_RD;//read
+    msg[1].len = count;
+    msg[1].buf = rxbuf;
+
+    ret = i2c_transfer(client->adapter, msg, ARRAY_SIZE(msg));
+    if (ARRAY_SIZE(msg) != ret) {
+        PRINT_ERR("linux_common_i2c_read failed. ret=%d\n", ret);
+        ret = -1;
+        PRINT_ERR("msg[0].addr=0x%04X, msg[0].flags=0x%04X, msg[0].len=0x%04X, msg[0].buf[0]=0x%02X\n",
+                  msg[0].addr,
+                  msg[0].flags,
+                  msg[0].len,
+                  msg[0].buf[0]);
+        if(msg[1].len >= 1) {
+            for(ii = 0; ii < msg[1].len; ii++) {
+                PRINT_ERR("msg[1].addr=0x%04X, msg[1].flags=0x%04X, msg[1].len=0x%04X, msg[1].buf[%02d]=0x%02X\n",
+                          msg[1].addr,
+                          msg[1].flags,
+                          msg[1].len,
+                          ii,
+                          msg[1].buf[ii]);
+            }
+        }
+    } else {
+        ret = 0;
+    }
+
+    return ret;
+}
+
+static int hx9031as_read(uint8_t addr, uint8_t *rxbuf, int count)
+{
+    int ret = -1;
+
+    mutex_lock(&hx9031as_i2c_rw_mutex);
+    ret = linux_common_i2c_read(hx9031as_pdata.i2c_client, &addr, rxbuf, count);
+    if(0 != ret) {
+        PRINT_ERR("linux_common_i2c_read failed\n");
+        goto exit;
+    }
+
+exit:
+    mutex_unlock(&hx9031as_i2c_rw_mutex);
+    return ret;
+}
+
+static int hx9031as_write(uint8_t addr, uint8_t *txbuf, int count)
+{
+    int ret = -1;
+
+    mutex_lock(&hx9031as_i2c_rw_mutex);
+    ret = linux_common_i2c_write(hx9031as_pdata.i2c_client, &addr, txbuf, count);
+    if(0 != ret) {
+        PRINT_ERR("linux_common_i2c_write failed\n");
+        goto exit;
+    }
+
+exit:
+    mutex_unlock(&hx9031as_i2c_rw_mutex);
+    return ret;
+}
+
+static void hx9031as_data_lock(uint8_t lock_flag)
+{
+    int ret = -1;
+    uint8_t rx_buf[1] = {0};
+
+    if(HX9031AS_DATA_LOCK == lock_flag) {
+        ret = hx9031as_read(RW_C8_DSP_CONFIG_CTRL1, rx_buf, 1);
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_read failed\n");
+        }
+
+        rx_buf[0] = rx_buf[0] | 0x10;
+        ret = hx9031as_write(RW_C8_DSP_CONFIG_CTRL1, rx_buf, 1);
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_write failed\n");
+        }
+    } else if(HX9031AS_DATA_UNLOCK == lock_flag) {
+        ret = hx9031as_read(RW_C8_DSP_CONFIG_CTRL1, rx_buf, 1);
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_read failed\n");
+        }
+
+        rx_buf[0] = rx_buf[0] & 0xE7;
+        ret = hx9031as_write(RW_C8_DSP_CONFIG_CTRL1, rx_buf, 1);
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_write failed\n");
+        }
+    } else {
+        PRINT_ERR("ERROR!!! hx9031as_data_lock wrong para. now do data unlock!\n");
+        ret = hx9031as_read(RW_C8_DSP_CONFIG_CTRL1, rx_buf, 1);
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_read failed\n");
+        }
+
+        rx_buf[0] = rx_buf[0] & 0xE7;
+        ret = hx9031as_write(RW_C8_DSP_CONFIG_CTRL1, rx_buf, 1);
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_write failed\n");
+        }
+    }
+}
+
+static int hx9031as_id_check(void)
+{
+    int ret = -1;
+    int ii = 0;
+    uint8_t rxbuf[1] = {0};
+
+    for(ii = 0; ii < HX9031AS_ID_CHECK_COUNT; ii++) {
+        ret = hx9031as_read(RO_60_DEVICE_ID, rxbuf, 1);
+        if(ret < 0) {
+            PRINT_ERR("hx9031as_read failed\n");
+            continue;
+        }
+        hx9031as_pdata.device_id = rxbuf[0];
+        if((HX9031AS_CHIP_ID == hx9031as_pdata.device_id))
+            break;
+        else
+            continue;
+    }
+
+    if(HX9031AS_CHIP_ID == hx9031as_pdata.device_id) {
+        ret = hx9031as_read(RO_5F_VERION_ID, rxbuf, 1);
+        if(ret < 0) {
+            PRINT_ERR("hx9031as_read failed\n");
+        }
+        hx9031as_pdata.version_id = rxbuf[0];
+        PRINT_INF("success! hx9031as_pdata.device_id=0x%02X(HX9031AS) hx9031as_pdata.version_id=0x%02X\n",
+                  hx9031as_pdata.device_id, hx9031as_pdata.version_id);
+        return 0;
+    } else {
+        PRINT_ERR("failed! hx9031as_pdata.device_id=0x%02X(UNKNOW_CHIP_ID) hx9031as_pdata.version_id=0x%02X\n",
+                  hx9031as_pdata.device_id, hx9031as_pdata.version_id);
+        return -1;
+    }
+}
+
+static void hx9031as_ch_cfg(uint8_t chip_select)
+{
+    int ret = -1;
+    int ii = 0;
+    uint16_t ch_cfg = 0;
+    uint8_t cfg[HX9031AS_CH_NUM * 2] = {0};
+
+    uint8_t cs0 = 0;
+    uint8_t cs1 = 0;
+    uint8_t cs2 = 0;
+    uint8_t cs3 = 0;
+    uint8_t cs4 = 0;
+    uint8_t na = 16;
+    uint8_t ch0_pos = na;
+    uint8_t ch0_neg = na;
+    uint8_t ch1_pos = na;
+    uint8_t ch1_neg = na;
+    uint8_t ch2_pos = na;
+    uint8_t ch2_neg = na;
+    uint8_t ch3_pos = na;
+    uint8_t ch3_neg = na;
+    uint8_t ch4_pos = na;
+    uint8_t ch4_neg = na;
+
+    ENTER;
+    if(HX9023S_ON_BOARD == chip_select) {
+        cs0 = 0; //Lshift0
+        cs1 = 2; //Lshift2
+        cs2 = 4; //Lshift4
+        cs3 = 6; //Lshift6
+        cs4 = 8; //Lshift8
+        na = 16; //Lshift16
+        PRINT_INF("HX9023S_ON_BOARD\n");
+    } else if(HX9031AS_ON_BOARD == chip_select) {
+        cs0 = 4; //Lshift4
+        cs1 = 2; //Lshift2
+        cs2 = 6; //Lshift6
+        cs3 = 0; //Lshift0
+        cs4 = 8; //Lshift8
+        na = 16; //Lshift16
+        PRINT_INF("HX9031AS_ON_BOARD\n");
+    }
+
+    ch0_pos = cs0;
+    ch0_neg = na;
+    ch1_pos = cs1;
+    ch1_neg = na;
+    ch2_pos = cs2;
+    ch2_neg = na;
+    ch3_pos = cs3;
+    ch3_neg = na;
+    ch4_pos = cs4;
+    ch4_neg = na;
+
+    ch_cfg = (uint16_t)((0x03 << ch0_pos) + (0x02 << ch0_neg));
+    cfg[ii++] = (uint8_t)(ch_cfg);
+    cfg[ii++] = (uint8_t)(ch_cfg >> 8);
+
+    ch_cfg = (uint16_t)((0x03 << ch1_pos) + (0x02 << ch1_neg));
+    cfg[ii++] = (uint8_t)(ch_cfg);
+    cfg[ii++] = (uint8_t)(ch_cfg >> 8);
+
+    ch_cfg = (uint16_t)((0x03 << ch2_pos) + (0x02 << ch2_neg));
+    cfg[ii++] = (uint8_t)(ch_cfg);
+    cfg[ii++] = (uint8_t)(ch_cfg >> 8);
+
+    ch_cfg = (uint16_t)((0x03 << ch3_pos) + (0x02 << ch3_neg));
+    cfg[ii++] = (uint8_t)(ch_cfg);
+    cfg[ii++] = (uint8_t)(ch_cfg >> 8);
+
+    ch_cfg = (uint16_t)((0x03 << ch4_pos) + (0x02 << ch4_neg));
+    cfg[ii++] = (uint8_t)(ch_cfg);
+    cfg[ii++] = (uint8_t)(ch_cfg >> 8);
+
+    ret = hx9031as_write(RW_03_CH0_CFG_7_0, cfg, HX9031AS_CH_NUM * 2);
+    if(0 != ret) {
+        PRINT_ERR("hx9031as_write failed\n");
+    }
+}
+
+static void hx9031as_reg_init(void)
+{
+    int ii = 0;
+    int ret = -1;
+
+    while(ii < (int)ARRAY_SIZE(hx9031as_reg_init_list)) {
+        ret = hx9031as_write(hx9031as_reg_init_list[ii].addr, &hx9031as_reg_init_list[ii].val, 1);
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_write failed\n");
+        }
+        ii++;
+    }
+}
+
+static void hx9031as_read_offset_dac(void)
+{
+    int ret = -1;
+    int ii = 0;
+    uint8_t bytes_per_channel = 0;
+    uint8_t bytes_all_channels = 0;
+    uint8_t rx_buf[HX9031AS_CH_NUM * CH_DATA_BYTES_MAX] = {0};
+    uint32_t data = 0;
+
+    hx9031as_data_lock(HX9031AS_DATA_LOCK);
+    bytes_per_channel = CH_DATA_2BYTES;
+    bytes_all_channels = HX9031AS_CH_NUM * bytes_per_channel;
+    ret = hx9031as_read(RW_15_OFFSET_DAC0_7_0, rx_buf, bytes_all_channels);
+    if(0 == ret) {
+        for(ii = 0; ii < HX9031AS_CH_NUM; ii++) {
+            data = ((rx_buf[ii * bytes_per_channel + 1] << 8) | (rx_buf[ii * bytes_per_channel]));
+            data = data & 0xFFF;//12位
+            hx9031as_pdata.dac[ii] = data;
+        }
+    }
+    hx9031as_data_lock(HX9031AS_DATA_UNLOCK);
+
+    PRINT_DBG("OFFSET_DAC, %-8d, %-8d, %-8d, %-8d, %-8d\n",
+              hx9031as_pdata.dac[0], hx9031as_pdata.dac[1], hx9031as_pdata.dac[2],
+              hx9031as_pdata.dac[3], hx9031as_pdata.dac[4]);
+}
+
+static void hx9031as_manual_offset_calibration(uint8_t ch_id)
+{
+    int ret = -1;
+    uint8_t buf[2] = {0};
+
+    mutex_lock(&hx9031as_cali_mutex);
+    ret = hx9031as_read(RW_C2_OFFSET_CALI_CTRL, &buf[0], 1);
+    if(0 != ret) {
+        PRINT_ERR("hx9031as_read failed\n");
+    }
+    ret = hx9031as_read(RW_90_OFFSET_CALI_CTRL1, &buf[1], 1);
+    if(0 != ret) {
+        PRINT_ERR("hx9031as_read failed\n");
+    }
+
+    if (ch_id < 4) {
+        buf[0] |= (1 << (ch_id + 4));
+        ret = hx9031as_write(RW_C2_OFFSET_CALI_CTRL, &buf[0], 1);
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_write failed\n");
+        }
+    } else {
+        buf[1] |= 0x10;
+        ret = hx9031as_write(RW_90_OFFSET_CALI_CTRL1, &buf[1], 1);
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_write failed\n");
+        }
+    }
+
+    PRINT_INF("ch_%d will calibrate in next convert cycle (ODR=%dms)\n", ch_id, HX9031AS_ODR_MS);
+    TYHX_DELAY_MS(HX9031AS_ODR_MS);
+    mutex_unlock(&hx9031as_cali_mutex);
+}
+
+static void hx9031as_manual_offset_calibration_all_chs(void)
+{
+    int ret = -1;
+    uint8_t buf[2] = {0};
+
+    mutex_lock(&hx9031as_cali_mutex);
+    ret = hx9031as_read(RW_C2_OFFSET_CALI_CTRL, &buf[0], 1);
+    if(0 != ret) {
+        PRINT_ERR("hx9031as_read failed\n");
+    }
+    ret = hx9031as_read(RW_90_OFFSET_CALI_CTRL1, &buf[1], 1);
+    if(0 != ret) {
+        PRINT_ERR("hx9031as_read failed\n");
+    }
+
+    buf[0] |= 0xF0;
+    buf[1] |= 0x10;
+
+    ret = hx9031as_write(RW_C2_OFFSET_CALI_CTRL, &buf[0], 1);
+    if(0 != ret) {
+        PRINT_ERR("hx9031as_write failed\n");
+    }
+    ret = hx9031as_write(RW_90_OFFSET_CALI_CTRL1, &buf[1], 1);
+    if(0 != ret) {
+        PRINT_ERR("hx9031as_write failed\n");
+    }
+
+    PRINT_INF("channels will calibrate in next convert cycle (ODR=%dms)\n", HX9031AS_ODR_MS);
+    TYHX_DELAY_MS(HX9031AS_ODR_MS);
+    mutex_unlock(&hx9031as_cali_mutex);
+}
+
+static int32_t hx9031as_get_thres_near(uint8_t ch)
+{
+    int ret = -1;
+    uint8_t buf[2] = {0};
+
+    if(4 == ch) {
+        ret = hx9031as_read(RW_9E_PROX_HIGH_DIFF_CFG_CH4_0, buf, 2);
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_read failed\n");
+        }
+    } else {
+        ret = hx9031as_read(RW_80_PROX_HIGH_DIFF_CFG_CH0_0 + (ch * CH_DATA_2BYTES), buf, 2);
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_read failed\n");
+        }
+    }
+
+    hx9031as_pdata.thres[ch].near = (buf[0] + ((buf[1] & 0x03) << 8)) * 32;
+    PRINT_INF("hx9031as_pdata.thres[%d].near=%d\n", ch, hx9031as_pdata.thres[ch].near);
+    return hx9031as_pdata.thres[ch].near;
+}
+
+static int32_t hx9031as_get_thres_far(uint8_t ch)
+{
+    int ret = -1;
+    uint8_t buf[2] = {0};
+
+    if(4 == ch) {
+        ret = hx9031as_read(RW_A2_PROX_LOW_DIFF_CFG_CH4_0, buf, 2);
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_read failed\n");
+        }
+    } else {
+        ret = hx9031as_read(RW_88_PROX_LOW_DIFF_CFG_CH0_0 + (ch * CH_DATA_2BYTES), buf, 2);
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_read failed\n");
+        }
+    }
+
+    hx9031as_pdata.thres[ch].far = (buf[0] + ((buf[1] & 0x03) << 8)) * 32;
+    PRINT_INF("hx9031as_pdata.thres[%d].far=%d\n", ch, hx9031as_pdata.thres[ch].far);
+    return hx9031as_pdata.thres[ch].far;
+}
+
+static int32_t hx9031as_set_thres_near(uint8_t ch, int32_t val)
+{
+    int ret = -1;
+    uint8_t buf[2];
+
+    val /= 32;
+    buf[0] = val & 0xFF;
+    buf[1] = (val >> 8) & 0x03;
+    hx9031as_pdata.thres[ch].near = (val & 0x03FF) * 32;
+
+    if(4 == ch) {
+        ret = hx9031as_write(RW_9E_PROX_HIGH_DIFF_CFG_CH4_0, buf, 2);
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_write failed\n");
+        }
+    } else {
+        ret = hx9031as_write(RW_80_PROX_HIGH_DIFF_CFG_CH0_0 + (ch * CH_DATA_2BYTES), buf, 2);
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_write failed\n");
+        }
+    }
+
+    PRINT_INF("hx9031as_pdata.thres[%d].near=%d\n", ch, hx9031as_pdata.thres[ch].near);
+    return hx9031as_pdata.thres[ch].near;
+}
+
+static int32_t hx9031as_set_thres_far(uint8_t ch, int32_t val)
+{
+    int ret = -1;
+    uint8_t buf[2];
+
+    val /= 32;
+    buf[0] = val & 0xFF;
+    buf[1] = (val >> 8) & 0x03;
+    hx9031as_pdata.thres[ch].far = (val & 0x03FF) * 32;
+
+    if(4 == ch) {
+        ret = hx9031as_write(RW_A2_PROX_LOW_DIFF_CFG_CH4_0, buf, 2);
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_write failed\n");
+        }
+    } else {
+        ret = hx9031as_write(RW_88_PROX_LOW_DIFF_CFG_CH0_0 + (ch * CH_DATA_2BYTES), buf, 2);
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_write failed\n");
+        }
+    }
+
+    PRINT_INF("hx9031as_pdata.thres[%d].far=%d\n", ch, hx9031as_pdata.thres[ch].far);
+    return hx9031as_pdata.thres[ch].far;
+}
+
+static void hx9031as_get_prox_state(void)
+{
+    int ret = -1;
+    uint8_t buf[1] = {0};
+
+    hx9031as_pdata.prox_state_reg = 0;
+    ret = hx9031as_read(RO_6B_PROX_STATUS, buf, 1);
+    if(0 != ret) {
+        PRINT_ERR("hx9031as_read failed\n");
+    }
+    hx9031as_pdata.prox_state_reg = buf[0];
+
+    PRINT_INF("prox_state_reg=0x%02X\n", hx9031as_pdata.prox_state_reg);
+}
+
+static void hx9031as_data_select(void)
+{
+    int ret = -1;
+    int ii = 0;
+    uint8_t buf[1] = {0};
+
+    ret = hx9031as_read(RW_38_RAW_BL_RD_CFG, buf, 1);
+    if(0 != ret) {
+        PRINT_ERR("hx9031as_read failed\n");
+    }
+
+    for(ii = 0; ii < 4; ii++) {//ch0~sh3
+        hx9031as_pdata.sel_diff[ii] = buf[0] & (0x01 << ii);
+        hx9031as_pdata.sel_lp[ii] = !hx9031as_pdata.sel_diff[ii];
+        hx9031as_pdata.sel_bl[ii] = buf[0] & (0x10 << ii);
+        hx9031as_pdata.sel_raw[ii] = !hx9031as_pdata.sel_bl[ii];
+    }
+
+    ret = hx9031as_read(RW_3A_INTERRUPT_CFG1, buf, 1);
+    if(0 != ret) {
+        PRINT_ERR("hx9031as_read failed\n");
+    }
+
+    //ch4
+    hx9031as_pdata.sel_diff[4] = buf[0] & (0x01 << 2);
+    hx9031as_pdata.sel_lp[4] = !hx9031as_pdata.sel_diff[4];
+    hx9031as_pdata.sel_bl[4] = buf[0] & (0x01 << 3);
+    hx9031as_pdata.sel_raw[4] = !hx9031as_pdata.sel_bl[4];
+}
+
+static void hx9031as_sample(void)
+{
+    int ret = -1;
+    int ii = 0;
+    uint8_t bytes_per_channel = 0;
+    uint8_t bytes_all_channels = 0;
+    uint8_t rx_buf[HX9031AS_CH_NUM * CH_DATA_BYTES_MAX] = {0};
+    int32_t data = 0;
+
+    hx9031as_data_lock(HX9031AS_DATA_LOCK);
+    hx9031as_data_select();
+
+    bytes_per_channel = CH_DATA_3BYTES;
+    bytes_all_channels = HX9031AS_CH_NUM * bytes_per_channel;
+    ret = hx9031as_read(RO_E8_RAW_BL_CH0_0, rx_buf, bytes_all_channels - bytes_per_channel);
+    if(0 != ret) {
+        PRINT_ERR("hx9031as_read failed\n");
+    }
+    ret = hx9031as_read(RO_B5_RAW_BL_CH4_0, rx_buf + (bytes_all_channels - bytes_per_channel), bytes_per_channel);
+    if(0 != ret) {
+        PRINT_ERR("hx9031as_read failed\n");
+    }
+    for(ii = 0; ii < HX9031AS_CH_NUM; ii++) {
+        if(16 == hx9031as_pdata.accuracy) {
+            data = ((rx_buf[ii * bytes_per_channel + 2] << 8) | (rx_buf[ii * bytes_per_channel + 1]));
+            data = (data > 0x7FFF) ? (data - (0xFFFF + 1)) : data;
+        } else {
+            data = ((rx_buf[ii * bytes_per_channel + 2] << 16) | (rx_buf[ii * bytes_per_channel + 1] << 8)
+                    | (rx_buf[ii * bytes_per_channel]));
+            data = (data > 0x7FFFFF) ? (data - (0xFFFFFF + 1)) : data;
+        }
+        hx9031as_pdata.raw[ii] = 0;
+        hx9031as_pdata.bl[ii] = 0;
+        if(true == hx9031as_pdata.sel_raw[ii]) {
+            hx9031as_pdata.raw[ii] = data;
+        }
+        if(true == hx9031as_pdata.sel_bl[ii]) {
+            hx9031as_pdata.bl[ii] = data;
+        }
+    }
+
+    bytes_per_channel = CH_DATA_3BYTES;
+    bytes_all_channels = HX9031AS_CH_NUM * bytes_per_channel;
+    ret = hx9031as_read(RO_F4_LP_DIFF_CH0_0, rx_buf, bytes_all_channels - bytes_per_channel);
+    if(0 != ret) {
+        PRINT_ERR("hx9031as_read failed\n");
+    }
+    ret = hx9031as_read(RO_B8_LP_DIFF_CH4_0, rx_buf + (bytes_all_channels - bytes_per_channel), bytes_per_channel);
+    if(0 != ret) {
+        PRINT_ERR("hx9031as_read failed\n");
+    }
+    for(ii = 0; ii < HX9031AS_CH_NUM; ii++) {
+        if(16 == hx9031as_pdata.accuracy) {
+            data = ((rx_buf[ii * bytes_per_channel + 2] << 8) | (rx_buf[ii * bytes_per_channel + 1]));
+            data = (data > 0x7FFF) ? (data - (0xFFFF + 1)) : data;
+        } else {
+            data = ((rx_buf[ii * bytes_per_channel + 2] << 16) | (rx_buf[ii * bytes_per_channel + 1] << 8)
+                    | (rx_buf[ii * bytes_per_channel]));
+            data = (data > 0x7FFFFF) ? (data - (0xFFFFFF + 1)) : data;
+        }
+        hx9031as_pdata.lp[ii] = 0;
+        hx9031as_pdata.diff[ii] = 0;
+        if(true == hx9031as_pdata.sel_lp[ii]) {
+            hx9031as_pdata.lp[ii] = data;
+        }
+        if(true == hx9031as_pdata.sel_diff[ii]) {
+            hx9031as_pdata.diff[ii] = data;
+        }
+    }
+
+    for(ii = 0; ii < HX9031AS_CH_NUM; ii++) {
+        if(true == hx9031as_pdata.sel_lp[ii] && true == hx9031as_pdata.sel_bl[ii]) {
+            hx9031as_pdata.diff[ii] = hx9031as_pdata.lp[ii] - hx9031as_pdata.bl[ii];
+        }
+    }
+
+    bytes_per_channel = CH_DATA_2BYTES;
+    bytes_all_channels = HX9031AS_CH_NUM * bytes_per_channel;
+    ret = hx9031as_read(RW_15_OFFSET_DAC0_7_0, rx_buf, bytes_all_channels);
+    if(0 != ret) {
+        PRINT_ERR("hx9031as_read failed\n");
+    }
+    for(ii = 0; ii < HX9031AS_CH_NUM; ii++) {
+        data = ((rx_buf[ii * bytes_per_channel + 1] << 8) | (rx_buf[ii * bytes_per_channel]));
+        data = data & 0xFFF;//12位
+        hx9031as_pdata.dac[ii] = data;
+    }
+
+    hx9031as_data_lock(HX9031AS_DATA_UNLOCK);
+
+    PRINT_DBG("accuracy=%d\n", hx9031as_pdata.accuracy);
+    PRINT_DBG("DIFF  , %-8d, %-8d, %-8d, %-8d, %-8d\n",
+              hx9031as_pdata.diff[0], hx9031as_pdata.diff[1], hx9031as_pdata.diff[2],
+              hx9031as_pdata.diff[3], hx9031as_pdata.diff[4]);
+    PRINT_DBG("RAW   , %-8d, %-8d, %-8d, %-8d, %-8d\n",
+              hx9031as_pdata.raw[0], hx9031as_pdata.raw[1], hx9031as_pdata.raw[2],
+              hx9031as_pdata.raw[3], hx9031as_pdata.raw[4]);
+    PRINT_DBG("OFFSET, %-8d, %-8d, %-8d, %-8d, %-8d\n",
+              hx9031as_pdata.dac[0], hx9031as_pdata.dac[1], hx9031as_pdata.dac[2],
+              hx9031as_pdata.dac[3], hx9031as_pdata.dac[4]);
+    PRINT_DBG("BL    , %-8d, %-8d, %-8d, %-8d, %-8d\n",
+              hx9031as_pdata.bl[0], hx9031as_pdata.bl[1], hx9031as_pdata.bl[2],
+              hx9031as_pdata.bl[3], hx9031as_pdata.bl[4]);
+    PRINT_DBG("LP    , %-8d, %-8d, %-8d, %-8d, %-8d\n",
+              hx9031as_pdata.lp[0], hx9031as_pdata.lp[1], hx9031as_pdata.lp[2],
+              hx9031as_pdata.lp[3], hx9031as_pdata.lp[4]);
+}
+
+static void hx9031as_disable_irq(unsigned int irq)
+{
+    if(0 == irq) {
+        PRINT_ERR("wrong irq number!\n");
+        return;
+    }
+
+    if(1 == atomic_read(&hx9031as_pdata.irq_en)) {
+        disable_irq_nosync(hx9031as_pdata.irq);
+        atomic_set(&hx9031as_pdata.irq_en, 0);
+        PRINT_DBG("irq_%d is disabled!\n", irq);
+    } else {
+        PRINT_ERR("irq_%d is disabled already!\n", irq);
+    }
+}
+
+static void hx9031as_enable_irq(unsigned int irq)
+{
+    if(0 == irq) {
+        PRINT_ERR("wrong irq number!\n");
+        return;
+    }
+
+    if(0 == atomic_read(&hx9031as_pdata.irq_en)) {
+        enable_irq(hx9031as_pdata.irq);
+        atomic_set(&hx9031as_pdata.irq_en, 1);
+        PRINT_DBG("irq_%d is enabled!\n", irq);
+    } else {
+        PRINT_ERR("irq_%d is enabled already!\n", irq);
+    }
+}
+
+#if HX9031AS_REPORT_EVKEY
+static void hx9031as_input_report_key(void)
+{
+    int ii = 0;
+    uint8_t touch_state = 0;
+
+    for (ii = 0; ii < HX9031AS_CH_NUM; ii++) {
+        if (false == hx9031as_pdata.chs_info[ii].enabled) {
+            PRINT_DBG("ch_%d(name:%s) is disabled, nothing report\n", ii, hx9031as_pdata.chs_info[ii].name);
+            continue;
+        }
+        if (false == hx9031as_pdata.chs_info[ii].used) {
+            PRINT_DBG("ch_%d(name:%s) is unused, nothing report\n", ii, hx9031as_pdata.chs_info[ii].name);
+            continue;
+        }
+
+        touch_state = (hx9031as_pdata.prox_state_reg >> ii) & 0x1;
+
+        if (BODYACTIVE == touch_state) {
+            if (hx9031as_pdata.chs_info[ii].state == BODYACTIVE)
+                PRINT_DBG("%s already BODYACTIVE, nothing report\n", hx9031as_pdata.chs_info[ii].name);
+            else {
+                input_event(hx9031as_pdata.input_dev_key, EV_KEY, hx9031as_pdata.chs_info[ii].keycode, BODYACTIVE);
+                hx9031as_pdata.chs_info[ii].state = BODYACTIVE;
+                PRINT_DBG("%s report BODYACTIVE(5mm)\n", hx9031as_pdata.chs_info[ii].name);
+            }
+        } else if (PROXACTIVE == touch_state) {
+            if (hx9031as_pdata.chs_info[ii].state == PROXACTIVE)
+                PRINT_DBG("%s already PROXACTIVE, nothing report\n", hx9031as_pdata.chs_info[ii].name);
+            else {
+                input_event(hx9031as_pdata.input_dev_key, EV_KEY, hx9031as_pdata.chs_info[ii].keycode, PROXACTIVE);
+                hx9031as_pdata.chs_info[ii].state = PROXACTIVE;
+                PRINT_DBG("%s report PROXACTIVE(15mm)\n", hx9031as_pdata.chs_info[ii].name);
+            }
+        } else if (IDLE == touch_state) {
+            if (hx9031as_pdata.chs_info[ii].state == IDLE)
+                PRINT_DBG("%s already released, nothing report\n", hx9031as_pdata.chs_info[ii].name);
+            else {
+                input_event(hx9031as_pdata.input_dev_key, EV_KEY, hx9031as_pdata.chs_info[ii].keycode, IDLE);
+                hx9031as_pdata.chs_info[ii].state = IDLE;
+                PRINT_DBG("%s report released\n", hx9031as_pdata.chs_info[ii].name);
+            }
+        } else {
+            PRINT_ERR("unknow touch state! touch_state=%d\n", touch_state);
+        }
+    }
+    input_sync(hx9031as_pdata.input_dev_key);
+}
+
+#else
+
+static void hx9031as_input_report_abs(void)
+{
+    int ii = 0;
+    uint8_t touch_state = 0;
+
+    for (ii = 0; ii < HX9031AS_CH_NUM; ii++) {
+        if (false == hx9031as_pdata.chs_info[ii].enabled) {
+            PRINT_DBG("ch_%d(name:%s) is disabled, nothing report\n", ii, hx9031as_pdata.chs_info[ii].name);
+            continue;
+        }
+        if (false == hx9031as_pdata.chs_info[ii].used) {
+            PRINT_DBG("ch_%d(name:%s) is unused, nothing report\n", ii, hx9031as_pdata.chs_info[ii].name);
+            continue;
+        }
+
+        touch_state = (hx9031as_pdata.prox_state_reg >> ii) & 0x1;
+
+        if (BODYACTIVE == touch_state) {
+            if (hx9031as_pdata.chs_info[ii].state == BODYACTIVE)
+                PRINT_DBG("%s already BODYACTIVE, nothing report\n", hx9031as_pdata.chs_info[ii].name);
+            else {
+                input_report_abs(hx9031as_pdata.chs_info[ii].input_dev_abs, ABS_DISTANCE, BODYACTIVE);
+                input_sync(hx9031as_pdata.chs_info[ii].input_dev_abs);
+                hx9031as_pdata.chs_info[ii].state = BODYACTIVE;
+                PRINT_DBG("%s report BODYACTIVE(5mm)\n", hx9031as_pdata.chs_info[ii].name);
+            }
+        } else if (PROXACTIVE == touch_state) {
+            if (hx9031as_pdata.chs_info[ii].state == PROXACTIVE)
+                PRINT_DBG("%s already PROXACTIVE, nothing report\n", hx9031as_pdata.chs_info[ii].name);
+            else {
+                input_report_abs(hx9031as_pdata.chs_info[ii].input_dev_abs, ABS_DISTANCE, PROXACTIVE);
+                input_sync(hx9031as_pdata.chs_info[ii].input_dev_abs);
+                hx9031as_pdata.chs_info[ii].state = PROXACTIVE;
+                PRINT_DBG("%s report PROXACTIVE(15mm)\n", hx9031as_pdata.chs_info[ii].name);
+            }
+        } else if (IDLE == touch_state) {
+            if (hx9031as_pdata.chs_info[ii].state == IDLE)
+                PRINT_DBG("%s already released, nothing report\n", hx9031as_pdata.chs_info[ii].name);
+            else {
+                input_report_abs(hx9031as_pdata.chs_info[ii].input_dev_abs, ABS_DISTANCE, IDLE);
+                input_sync(hx9031as_pdata.chs_info[ii].input_dev_abs);
+                hx9031as_pdata.chs_info[ii].state = IDLE;
+                PRINT_DBG("%s report released\n", hx9031as_pdata.chs_info[ii].name);
+            }
+        } else {
+            PRINT_ERR("unknow touch state! touch_state=%d\n", touch_state);
+        }
+    }
+}
+#endif
+
+static int hx9031as_parse_dt(struct device *dev)
+{
+    int ret = -1;
+    struct device_node *dt_node = dev->of_node;
+
+    if (NULL == dt_node) {
+        PRINT_ERR("No DTS node\n");
+        return -ENODEV;
+    }
+
+    hx9031as_pdata.irq_gpio = of_get_named_gpio_flags(dt_node, "tyhx,irq-gpio", 0, NULL);
+    if(hx9031as_pdata.irq_gpio < 0) {
+        PRINT_ERR("failed to get irq_gpio from DT\n");
+        return -1;
+    }
+    PRINT_INF("hx9031as_pdata.irq_gpio=%d\n", hx9031as_pdata.irq_gpio);
+
+    hx9031as_pdata.chip_select = 0;
+    ret = of_property_read_u8(dt_node, "tyhx,chip-select", &hx9031as_pdata.chip_select);
+    if(ret < 0) {
+        PRINT_ERR("\"tyhx,chip-select\" is not set in DT\n");
+        return -1;
+    }
+
+    hx9031as_pdata.channel_used_flag = HX9031AS_CH_USED;
+    ret = of_property_read_u32(dt_node, "tyhx,channel-flag", &hx9031as_pdata.channel_used_flag);
+    if(ret < 0) {
+        PRINT_ERR("\"tyhx,channel-flag\" is not set in DT\n");
+        return -1;
+    }
+    if(hx9031as_pdata.channel_used_flag > ((1 << HX9031AS_CH_NUM) - 1)) {
+        PRINT_ERR("the max value of channel_used_flag is 0x%X\n", ((1 << HX9031AS_CH_NUM) - 1));
+        return -1;
+    }
+    PRINT_INF("hx9031as_pdata.channel_used_flag=0x%X\n", hx9031as_pdata.channel_used_flag);
+
+    return 0;
+}
+
+static int hx9031as_gpio_init(void)
+{
+    int ret = -1;
+    if (gpio_is_valid(hx9031as_pdata.irq_gpio)) {
+        ret = gpio_request(hx9031as_pdata.irq_gpio, "hx9031as_irq_gpio");
+        if (ret < 0) {
+            PRINT_ERR("gpio_request failed. ret=%d\n", ret);
+            return ret;
+        }
+        ret = gpio_direction_input(hx9031as_pdata.irq_gpio);
+        if (ret < 0) {
+            PRINT_ERR("gpio_direction_input failed. ret=%d\n", ret);
+            gpio_free(hx9031as_pdata.irq_gpio);
+            return ret;
+        }
+    } else {
+        PRINT_ERR("Invalid gpio num\n");
+        return -1;
+    }
+
+    hx9031as_pdata.irq = gpio_to_irq(hx9031as_pdata.irq_gpio);
+    PRINT_INF("hx9031as_pdata.irq_gpio=%d hx9031as_pdata.irq=%d\n",
+              hx9031as_pdata.irq_gpio, hx9031as_pdata.irq);
+    return 0;
+}
+
+static void hx9031as_gpio_deinit(void)
+{
+    ENTER;
+    gpio_free(hx9031as_pdata.irq_gpio);
+}
+
+static void hx9031as_power_on(uint8_t on)
+{
+    if(on) {
+        //TODO:
+        PRINT_INF("power on\n");
+    } else {
+        //TODO:
+        PRINT_INF("power off\n");
+    }
+}
+
+#if HX9031AS_TEST_CHS_EN
+static int hx9031as_ch_en(uint8_t ch_id, uint8_t en)
+{
+    int ret = -1;
+    uint8_t tx_buf[1] = {0};
+
+    en = !!en;
+    if(ch_id >= HX9031AS_CH_NUM) {
+        PRINT_ERR("channel index over range!!! hx9031as_pdata.ch_en_stat=0x%02X (ch_id=%d, en=%d)\n",
+                  hx9031as_pdata.ch_en_stat, ch_id, en);
+        return -1;
+    }
+
+    if(1 == en) {
+        if(0 == hx9031as_pdata.ch_en_stat) {
+            hx9031as_pdata.prox_state_reg = 0;
+            tx_buf[0] = hx9031as_pdata.channel_used_flag;
+            ret = hx9031as_write(RW_24_CH_NUM_CFG, tx_buf, 1);
+            if(0 != ret) {
+                PRINT_ERR("hx9031as_write failed\n");
+                return -1;
+            }
+        }
+        hx9031as_pdata.ch_en_stat |= (1 << ch_id);
+        PRINT_INF("hx9031as_pdata.ch_en_stat=0x%02X (ch_%d enabled)\n", hx9031as_pdata.ch_en_stat, ch_id);
+    } else {
+        hx9031as_pdata.ch_en_stat &= ~(1 << ch_id);
+        if(0 == hx9031as_pdata.ch_en_stat) {
+            tx_buf[0] = 0x00;
+            ret = hx9031as_write(RW_24_CH_NUM_CFG, tx_buf, 1);
+            if(0 != ret) {
+                PRINT_ERR("hx9031as_write failed\n");
+                return -1;
+            }
+        }
+        PRINT_INF("hx9031as_pdata.ch_en_stat=0x%02X (ch_%d disabled)\n", hx9031as_pdata.ch_en_stat, ch_id);
+    }
+    return 0;
+}
+
+#else
+
+static int hx9031as_ch_en(uint8_t ch_id, uint8_t en)
+{
+    int ret = -1;
+    uint8_t rx_buf[1] = {0};
+    uint8_t tx_buf[1] = {0};
+
+    en = !!en;
+    if(ch_id >= HX9031AS_CH_NUM) {
+        PRINT_ERR("channel index over range!!! hx9031as_pdata.ch_en_stat=0x%02X (ch_id=%d, en=%d)\n",
+                  hx9031as_pdata.ch_en_stat, ch_id, en);
+        return -1;
+    }
+
+    ret = hx9031as_read(RW_24_CH_NUM_CFG, rx_buf, 1);
+    if(0 != ret) {
+        PRINT_ERR("hx9031as_read failed\n");
+        return -1;
+    }
+    hx9031as_pdata.ch_en_stat = rx_buf[0];
+
+    if(1 == en) {
+        if(0 == hx9031as_pdata.ch_en_stat) { //开启第一个ch
+            hx9031as_pdata.prox_state_reg = 0;
+        }
+        hx9031as_pdata.ch_en_stat |= (1 << ch_id);
+        tx_buf[0] = hx9031as_pdata.ch_en_stat;
+        ret = hx9031as_write(RW_24_CH_NUM_CFG, tx_buf, 1);
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_write failed\n");
+            return -1;
+        }
+        PRINT_INF("hx9031as_pdata.ch_en_stat=0x%02X (ch_%d enabled)\n", hx9031as_pdata.ch_en_stat, ch_id);
+        TYHX_DELAY_MS(10);
+    } else {
+        hx9031as_pdata.ch_en_stat &= ~(1 << ch_id);
+        tx_buf[0] = hx9031as_pdata.ch_en_stat;
+        ret = hx9031as_write(RW_24_CH_NUM_CFG, tx_buf, 1);
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_write failed\n");
+            return -1;
+        }
+        PRINT_INF("hx9031as_pdata.ch_en_stat=0x%02X (ch_%d disabled)\n", hx9031as_pdata.ch_en_stat, ch_id);
+    }
+    return 0;
+}
+#endif
+
+static int hx9031as_ch_en_hal(uint8_t ch_id, uint8_t enable)
+{
+    int ret = -1;
+
+    mutex_lock(&hx9031as_ch_en_mutex);
+    if (1 == enable) {
+        PRINT_INF("enable ch_%d(name:%s)\n", ch_id, hx9031as_pdata.chs_info[ch_id].name);
+        ret = hx9031as_ch_en(ch_id, 1);
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_ch_en failed\n");
+            mutex_unlock(&hx9031as_ch_en_mutex);
+            return -1;
+        }
+        hx9031as_pdata.chs_info[ch_id].state = IDLE;
+        hx9031as_pdata.chs_info[ch_id].enabled = true;
+
+#if HX9031AS_REPORT_EVKEY
+        input_event(hx9031as_pdata.input_dev_key, EV_KEY, hx9031as_pdata.chs_info[ch_id].keycode, IDLE);
+        input_sync(hx9031as_pdata.input_dev_key);
+#else
+        input_report_abs(hx9031as_pdata.chs_info[ch_id].input_dev_abs, ABS_DISTANCE, IDLE);
+        input_sync(hx9031as_pdata.chs_info[ch_id].input_dev_abs);
+#endif
+    } else if (0 == enable) {
+        PRINT_INF("disable ch_%d(name:%s)\n", ch_id, hx9031as_pdata.chs_info[ch_id].name);
+        ret = hx9031as_ch_en(ch_id, 0);
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_ch_en failed\n");
+            mutex_unlock(&hx9031as_ch_en_mutex);
+            return -1;
+        }
+        hx9031as_pdata.chs_info[ch_id].state = IDLE;
+        hx9031as_pdata.chs_info[ch_id].enabled = false;
+
+#if HX9031AS_REPORT_EVKEY
+        input_event(hx9031as_pdata.input_dev_key, EV_KEY, hx9031as_pdata.chs_info[ch_id].keycode, -1);
+        input_sync(hx9031as_pdata.input_dev_key);
+#else
+        input_report_abs(hx9031as_pdata.chs_info[ch_id].input_dev_abs, ABS_DISTANCE, -1);
+        input_sync(hx9031as_pdata.chs_info[ch_id].input_dev_abs);
+#endif
+    } else {
+        PRINT_ERR("unknown enable symbol\n");
+    }
+    mutex_unlock(&hx9031as_ch_en_mutex);
+
+    return 0;
+}
+
+static void hx9031as_polling_work_func(struct work_struct *work)
+{
+    ENTER;
+    mutex_lock(&hx9031as_ch_en_mutex);
+    hx9031as_sample();
+    hx9031as_get_prox_state();
+
+#if HX9031AS_REPORT_EVKEY
+    hx9031as_input_report_key();
+#else
+    hx9031as_input_report_abs();
+#endif
+
+    if(1 == atomic_read(&hx9031as_pdata.polling_flag))
+        schedule_delayed_work(&hx9031as_pdata.polling_work, msecs_to_jiffies(hx9031as_pdata.polling_period_ms));
+    mutex_unlock(&hx9031as_ch_en_mutex);
+    return;
+}
+
+static irqreturn_t hx9031as_irq_handler(int irq, void *pvoid)
+{
+    ENTER;
+    mutex_lock(&hx9031as_ch_en_mutex);
+
+    hx9031as_sample();
+    hx9031as_get_prox_state();
+
+#if HX9031AS_REPORT_EVKEY
+    hx9031as_input_report_key();
+#else
+    hx9031as_input_report_abs();
+#endif
+
+    mutex_unlock(&hx9031as_ch_en_mutex);
+    return IRQ_HANDLED;
+}
+
+static ssize_t hx9031as_raw_data_show(struct class *class, struct class_attribute *attr, char *buf)
+{
+    char *p = buf;
+    int ii = 0;
+
+    ENTER;
+    hx9031as_sample();
+    for(ii = 0; ii < HX9031AS_CH_NUM; ii++) {
+        p += snprintf(p, PAGE_SIZE, "ch[%d]: DIFF=%-8d, RAW=%-8d, OFFSET=%-8d, BL=%-8d, LP=%-8d\n",
+                      ii, hx9031as_pdata.diff[ii], hx9031as_pdata.raw[ii], hx9031as_pdata.dac[ii],
+                      hx9031as_pdata.bl[ii], hx9031as_pdata.lp[ii]);
+    }
+    return (p - buf);//返回实际放到buf中的实际字符个数
+}
+
+static ssize_t hx9031as_reg_write_store(struct class *class, struct class_attribute *attr,
+                                        const char *buf, size_t count)
+{
+    int ret = -1;
+    unsigned int reg_address = 0;
+    unsigned int val = 0;
+    uint8_t addr = 0;
+    uint8_t tx_buf[1] = {0};
+
+    ENTER;
+    if (sscanf(buf, "%x,%x", &reg_address, &val) != 2) {
+        PRINT_ERR("please input two HEX numbers: aa,bb (aa: reg_address, bb: value_to_be_set)\n");
+        return -EINVAL;
+    }
+
+    addr = (uint8_t)reg_address;
+    tx_buf[0] = (uint8_t)val;
+
+    ret = hx9031as_write(addr, tx_buf, 1);
+    if(0 != ret) {
+        PRINT_ERR("hx9031as_write failed\n");
+    }
+
+    PRINT_INF("WRITE:Reg0x%02X=0x%02X\n", addr, tx_buf[0]);
+    return count;
+}
+
+static ssize_t hx9031as_reg_read_store(struct class *class, struct class_attribute *attr,
+                                       const char *buf, size_t count)
+{
+    int ret = -1;
+    unsigned int reg_address = 0;
+    uint8_t addr = 0;
+    uint8_t rx_buf[1] = {0};
+
+    ENTER;
+    if (sscanf(buf, "%x", &reg_address) != 1) {
+        PRINT_ERR("please input a HEX number\n");
+        return -EINVAL;
+    }
+    addr = (uint8_t)reg_address;
+
+    ret = hx9031as_read(addr, rx_buf, 1);
+    if(0 != ret) {
+        PRINT_ERR("hx9031as_read failed\n");
+    }
+
+    PRINT_INF("READ:Reg0x%02X=0x%02X\n", addr, rx_buf[0]);
+    return count;
+}
+
+static ssize_t hx9031as_channel_en_store(struct class *class, struct class_attribute *attr,
+        const char *buf, size_t count)
+{
+    int ch_id = 0;
+    int en = 0;
+
+    ENTER;
+    if (sscanf(buf, "%d,%d", &ch_id, &en) != 2) {
+        PRINT_ERR("please input two DEC numbers: ch_id,en (ch_id: channel number, en: 1=enable, 0=disable)\n");
+        return -EINVAL;
+    }
+
+    if((ch_id >= HX9031AS_CH_NUM) || (ch_id < 0)) {
+        PRINT_ERR("channel number out of range, the effective number is 0~%d\n", HX9031AS_CH_NUM - 1);
+        return -EINVAL;
+    }
+
+    if ((hx9031as_pdata.channel_used_flag >> ch_id) & 0x01) {
+        hx9031as_ch_en_hal(ch_id, (en > 0) ? 1 : 0);
+    } else {
+        PRINT_ERR("ch_%d is unused, you can not enable or disable an unused channel\n", ch_id);
+    }
+
+    return count;
+}
+
+static ssize_t hx9031as_channel_en_show(struct class *class, struct class_attribute *attr, char *buf)
+{
+    int ii = 0;
+    char *p = buf;
+
+    ENTER;
+    for(ii = 0; ii < HX9031AS_CH_NUM; ii++) {
+        if ((hx9031as_pdata.channel_used_flag >> ii) & 0x1) {
+            PRINT_INF("hx9031as_pdata.chs_info[%d].enabled=%d\n",
+                      ii, hx9031as_pdata.chs_info[ii].enabled);
+            p += snprintf(p, PAGE_SIZE, "hx9031as_pdata.chs_info[%d].enabled=%d\n",
+                          ii, hx9031as_pdata.chs_info[ii].enabled);
+        }
+    }
+
+    return (p - buf);
+}
+
+static ssize_t hx9031as_manual_offset_calibration_show(
+    struct class *class, struct class_attribute *attr, char *buf)
+{
+    hx9031as_read_offset_dac();
+    return sprintf(buf, "OFFSET_DAC, %-8d, %-8d, %-8d, %-8d, %-8d\n",
+                   hx9031as_pdata.dac[0], hx9031as_pdata.dac[1], hx9031as_pdata.dac[2],
+                   hx9031as_pdata.dac[3], hx9031as_pdata.dac[4]);
+}
+
+static ssize_t hx9031as_manual_offset_calibration_store(
+    struct class *class, struct class_attribute *attr, const char *buf, size_t count)
+{
+    unsigned long val;
+    uint8_t ch_id = 0;
+
+    ENTER;
+    if (kstrtoul(buf, 10, &val)) {
+        PRINT_ERR("Invalid Argument\n");
+        return -EINVAL;
+    }
+    ch_id = (uint8_t)val;
+
+    if (99 == ch_id) {
+        PRINT_INF("you are enter the calibration test mode, all channels will be calibrated\n");
+        hx9031as_manual_offset_calibration_all_chs();
+        return count;
+    }
+
+    if (ch_id < HX9031AS_CH_NUM)
+        hx9031as_manual_offset_calibration(ch_id);
+    else
+        PRINT_ERR(" \"echo ch_id > calibrate\" to do a manual calibrate(ch_id is a channel num (0~%d)\n", HX9031AS_CH_NUM);
+    return count;
+}
+
+static ssize_t hx9031as_prox_state_show(struct class *class, struct class_attribute *attr, char *buf)
+{
+    hx9031as_get_prox_state();
+    return sprintf(buf, "prox_state_reg=0x%02X\n", hx9031as_pdata.prox_state_reg);
+}
+
+static ssize_t hx9031as_polling_store(struct class *class, struct class_attribute *attr,
+                                      const char *buf, size_t count)
+{
+    int value = 0;
+    int ret = -1;
+
+    ENTER;
+    ret = kstrtoint(buf, 10, &value);
+    if (0 != ret) {
+        PRINT_ERR("kstrtoint failed\n");
+        goto exit;
+    }
+
+    if (value >= 10) {
+        hx9031as_pdata.polling_period_ms = value;
+        if(1 == atomic_read(&hx9031as_pdata.polling_flag)) {
+            PRINT_INF("polling is already enabled!, no need to do enable again!, just update the polling period\n");
+            goto exit;
+        }
+
+        atomic_set(&hx9031as_pdata.polling_flag, 1);
+        hx9031as_disable_irq(hx9031as_pdata.irq);
+
+        PRINT_INF("polling started! period=%dms\n", hx9031as_pdata.polling_period_ms);
+        schedule_delayed_work(&hx9031as_pdata.polling_work, msecs_to_jiffies(hx9031as_pdata.polling_period_ms));
+    } else {
+        if(0 == atomic_read(&hx9031as_pdata.polling_flag)) {
+            PRINT_INF("polling is already disabled!, no need to do again!\n");
+            goto exit;
+        }
+        hx9031as_pdata.polling_period_ms = 0;
+        atomic_set(&hx9031as_pdata.polling_flag, 0);
+        PRINT_INF("polling stoped!\n");
+
+        cancel_delayed_work(&hx9031as_pdata.polling_work);
+        hx9031as_enable_irq(hx9031as_pdata.irq);
+    }
+
+exit:
+    return count;
+}
+
+static ssize_t hx9031as_polling_show(struct class *class, struct class_attribute *attr, char *buf)
+{
+    PRINT_INF("hx9031as_pdata.polling_flag=%d hx9031as_pdata.polling_period_ms=%d\n",
+              hx9031as_pdata.polling_flag, hx9031as_pdata.polling_period_ms);
+    return sprintf(buf, "hx9031as_pdata.polling_flag=%d hx9031as_pdata.polling_period_ms=%d\n",
+                   hx9031as_pdata.polling_flag, hx9031as_pdata.polling_period_ms);
+}
+
+static ssize_t hx9031as_accuracy_show(struct class *class, struct class_attribute *attr, char *buf)
+{
+    PRINT_INF("hx9031as_pdata.accuracy=%d\n", hx9031as_pdata.accuracy);
+    return sprintf(buf, "hx9031as_pdata.accuracy=%d\n", hx9031as_pdata.accuracy);
+}
+
+static ssize_t hx9031as_accuracy_store(struct class *class, struct class_attribute *attr,
+                                       const char *buf, size_t count)
+{
+    int ret = -1;
+    int value = 0;
+
+    ret = kstrtoint(buf, 10, &value);
+    if (0 != ret) {
+        PRINT_ERR("kstrtoint failed\n");
+        return count;
+    }
+
+    hx9031as_pdata.accuracy = (24 == value) ? 24 : 16;
+    PRINT_INF("set hx9031as_pdata.accuracy=%d\n", hx9031as_pdata.accuracy);
+    return count;
+}
+
+static ssize_t hx9031as_threshold_store(struct class *class, struct class_attribute *attr,
+                                        const char *buf, size_t count)
+{
+    unsigned int ch = 0;
+    unsigned int near = 0;
+    unsigned int far = 0;
+
+    ENTER;
+    if (sscanf(buf, "%d,%d,%d", &ch, &near, &far) != 3) {
+        PRINT_ERR("please input 3 numbers in DEC: ch,near,far (eg: 0,500,300)\n");
+        return -EINVAL;
+    }
+
+    if(ch >= HX9031AS_CH_NUM || near > (0x03FF * 32) || far > near) {
+        PRINT_ERR("input value over range! (valid value: ch=%d, near=%d, far=%d)\n", ch, near, far);
+        return -EINVAL;
+    }
+
+    near = (near / 32) * 32;
+    far = (far / 32) * 32;
+
+    PRINT_INF("set threshold: ch=%d, near=%d, far=%d\n", ch, near, far);
+    hx9031as_set_thres_near(ch, near);
+    hx9031as_set_thres_far(ch, far);
+
+    return count;
+}
+
+static ssize_t hx9031as_threshold_show(struct class *class, struct class_attribute *attr, char *buf)
+{
+    int ii = 0;
+    char *p = buf;
+
+    for(ii = 0; ii < HX9031AS_CH_NUM; ii++) {
+        hx9031as_get_thres_near(ii);
+        hx9031as_get_thres_far(ii);
+        PRINT_INF("ch_%d threshold: near=%-8d, far=%-8d\n",
+                  ii, hx9031as_pdata.thres[ii].near, hx9031as_pdata.thres[ii].far);
+        p += snprintf(p, PAGE_SIZE, "ch_%d threshold: near=%-8d, far=%-8d\n",
+                      ii, hx9031as_pdata.thres[ii].near, hx9031as_pdata.thres[ii].far);
+    }
+
+    return (p - buf);
+}
+
+static ssize_t hx9031as_dump_show(struct class *class, struct class_attribute *attr, char *buf)
+{
+    int ret = -1;
+    int ii = 0;
+    char *p = buf;
+    uint8_t rx_buf[1] = {0};
+
+    for(ii = 0; ii < ARRAY_SIZE(hx9031as_reg_init_list); ii++) {
+        ret = hx9031as_read(hx9031as_reg_init_list[ii].addr, rx_buf, 1);
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_read failed\n");
+        }
+        PRINT_INF("0x%02X=0x%02X\n", hx9031as_reg_init_list[ii].addr, rx_buf[0]);
+        p += snprintf(p, PAGE_SIZE, "0x%02X=0x%02X\n", hx9031as_reg_init_list[ii].addr, rx_buf[0]);
+    }
+
+    p += snprintf(p, PAGE_SIZE, "driver version:%s\n", HX9031AS_DRIVER_VER);
+    return (p - buf);
+}
+
+static ssize_t hx9031as_offset_dac_show(struct class *class, struct class_attribute *attr, char *buf)
+{
+    int ii = 0;
+    char *p = buf;
+
+    hx9031as_read_offset_dac();
+
+    for(ii = 0; ii < HX9031AS_CH_NUM; ii++) {
+        PRINT_INF("hx9031as_pdata.dac[%d]=%dpF\n", ii, hx9031as_pdata.dac[ii] * 58 / 1000);
+        p += snprintf(p, PAGE_SIZE, "ch[%d]=%dpF ", ii, hx9031as_pdata.dac[ii] * 58 / 1000);
+    }
+    p += snprintf(p, PAGE_SIZE, "\n");
+
+    return (p - buf);
+}
+
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(4,14,0)
+static struct class_attribute class_attr_raw_data = __ATTR(raw_data, 0664, hx9031as_raw_data_show, NULL);
+static struct class_attribute class_attr_reg_write = __ATTR(reg_write,  0664, NULL, hx9031as_reg_write_store);
+static struct class_attribute class_attr_reg_read = __ATTR(reg_read, 0664, NULL, hx9031as_reg_read_store);
+static struct class_attribute class_attr_channel_en = __ATTR(channel_en, 0664, hx9031as_channel_en_show, hx9031as_channel_en_store);
+static struct class_attribute class_attr_calibrate = __ATTR(calibrate, 0664, hx9031as_manual_offset_calibration_show, hx9031as_manual_offset_calibration_store);
+static struct class_attribute class_attr_prox_state = __ATTR(prox_state, 0664, hx9031as_prox_state_show, NULL);
+static struct class_attribute class_attr_polling_period = __ATTR(polling_period, 0664, hx9031as_polling_show, hx9031as_polling_store);
+static struct class_attribute class_attr_threshold = __ATTR(threshold, 0664, hx9031as_threshold_show, hx9031as_threshold_store);
+static struct class_attribute class_attr_accuracy = __ATTR(accuracy, 0664, hx9031as_accuracy_show, hx9031as_accuracy_store);
+static struct class_attribute class_attr_dump = __ATTR(dump, 0664, hx9031as_dump_show, NULL);
+static struct class_attribute class_attr_offset_dac = __ATTR(offset_dac, 0664, hx9031as_offset_dac_show, NULL);
+
+static struct attribute *hx9031as_class_attrs[] = {
+    &class_attr_raw_data.attr,
+    &class_attr_reg_write.attr,
+    &class_attr_reg_read.attr,
+    &class_attr_channel_en.attr,
+    &class_attr_calibrate.attr,
+    &class_attr_prox_state.attr,
+    &class_attr_polling_period.attr,
+    &class_attr_threshold.attr,
+    &class_attr_accuracy.attr,
+    &class_attr_dump.attr,
+    &class_attr_offset_dac.attr,
+    NULL,
+};
+ATTRIBUTE_GROUPS(hx9031as_class);
+#else
+static struct class_attribute hx9031as_class_attributes[] = {
+    __ATTR(raw_data, 0664, hx9031as_raw_data_show, NULL),
+    __ATTR(reg_write,  0664, NULL, hx9031as_reg_write_store),
+    __ATTR(reg_read, 0664, NULL, hx9031as_reg_read_store),
+    __ATTR(channel_en, 0664, hx9031as_channel_en_show, hx9031as_channel_en_store),
+    __ATTR(calibrate, 0664, hx9031as_manual_offset_calibration_show, hx9031as_manual_offset_calibration_store),
+    __ATTR(prox_state, 0664, hx9031as_prox_state_show, NULL),
+    __ATTR(polling_period, 0664, hx9031as_polling_show, hx9031as_polling_store),
+    __ATTR(threshold, 0664, hx9031as_threshold_show, hx9031as_threshold_store),
+    __ATTR(accuracy, 0664, hx9031as_accuracy_show, hx9031as_accuracy_store),
+    __ATTR(dump, 0664, hx9031as_dump_show, NULL),
+    __ATTR(offset_dac, 0664, hx9031as_offset_dac_show, NULL),
+    __ATTR_NULL,
+};
+#endif
+
+struct class hx9031as_class = {
+        .name = "hx9031as",
+        .owner = THIS_MODULE,
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(4,14,0)
+        .class_groups = hx9031as_class_groups,
+#else
+        .class_attrs = hx9031as_class_attributes,
+#endif
+    };
+
+#if HX9031AS_REPORT_EVKEY
+static int hx9031as_input_init_key(struct i2c_client *client)
+{
+    int ii = 0;
+    int ret = -1;
+
+    hx9031as_pdata.chs_info = devm_kzalloc(&client->dev,
+                                           sizeof(struct hx9031as_channel_info) * HX9031AS_CH_NUM,
+                                           GFP_KERNEL);
+    if (NULL == hx9031as_pdata.chs_info) {
+        PRINT_ERR("devm_kzalloc failed\n");
+        ret = -ENOMEM;
+        goto failed_devm_kzalloc;
+    }
+
+    hx9031as_pdata.input_dev_key = input_allocate_device();
+    if (NULL == hx9031as_pdata.input_dev_key) {
+        PRINT_ERR("input_allocate_device failed\n");
+        ret = -ENOMEM;
+        goto failed_input_allocate_device;
+    }
+
+    for (ii = 0; ii < HX9031AS_CH_NUM; ii++) {
+        snprintf(hx9031as_pdata.chs_info[ii].name,
+                 sizeof(hx9031as_pdata.chs_info[ii].name),
+                 "hx9031as_key_ch%d",
+                 ii);
+        PRINT_DBG("name of ch_%d:\"%s\"\n", ii, hx9031as_pdata.chs_info[ii].name);
+        hx9031as_pdata.chs_info[ii].used = false;
+        hx9031as_pdata.chs_info[ii].enabled = false;
+        hx9031as_pdata.chs_info[ii].keycode = KEY_1 + ii;
+        if ((hx9031as_pdata.channel_used_flag >> ii) & 0x1) {
+            hx9031as_pdata.chs_info[ii].used = true;
+            hx9031as_pdata.chs_info[ii].state = IDLE;
+            __set_bit(hx9031as_pdata.chs_info[ii].keycode, hx9031as_pdata.input_dev_key->keybit);
+        }
+    }
+
+    hx9031as_pdata.input_dev_key->name = HX9031AS_DRIVER_NAME;
+    __set_bit(EV_KEY, hx9031as_pdata.input_dev_key->evbit);
+    ret = input_register_device(hx9031as_pdata.input_dev_key);
+    if(ret) {
+        PRINT_ERR("input_register_device failed\n");
+        goto failed_input_register_device;
+    }
+
+    PRINT_INF("input init success\n");
+    return ret;
+
+failed_input_register_device:
+    input_free_device(hx9031as_pdata.input_dev_key);
+failed_input_allocate_device:
+    devm_kfree(&client->dev, hx9031as_pdata.chs_info);
+failed_devm_kzalloc:
+    PRINT_ERR("hx9031as_input_init_key failed\n");
+    return ret;
+}
+
+static void hx9031as_input_deinit_key(struct i2c_client *client)
+{
+    ENTER;
+    input_unregister_device(hx9031as_pdata.input_dev_key);
+    input_free_device(hx9031as_pdata.input_dev_key);
+    devm_kfree(&client->dev, hx9031as_pdata.chs_info);
+}
+
+#else
+
+static int hx9031as_input_init_abs(struct i2c_client *client)
+{
+    int ii = 0;
+    int jj = 0;
+    int ret = -1;
+
+    hx9031as_pdata.chs_info = devm_kzalloc(&client->dev,
+                                           sizeof(struct hx9031as_channel_info) * HX9031AS_CH_NUM,
+                                           GFP_KERNEL);
+    if (NULL == hx9031as_pdata.chs_info) {
+        PRINT_ERR("devm_kzalloc failed\n");
+        ret = -ENOMEM;
+        goto failed_devm_kzalloc;
+    }
+
+    for (ii = 0; ii < HX9031AS_CH_NUM; ii++) {
+        snprintf(hx9031as_pdata.chs_info[ii].name,
+                 sizeof(hx9031as_pdata.chs_info[ii].name),
+                 "hx9031as_abs_ch%d",
+                 ii);
+        PRINT_DBG("name of ch_%d:\"%s\"\n", ii, hx9031as_pdata.chs_info[ii].name);
+        hx9031as_pdata.chs_info[ii].used = false;
+        hx9031as_pdata.chs_info[ii].enabled = false;
+
+        hx9031as_pdata.chs_info[ii].input_dev_abs = input_allocate_device();
+        if (NULL == hx9031as_pdata.chs_info[ii].input_dev_abs) {
+            PRINT_ERR("input_allocate_device failed, ii=%d\n", ii);
+            ret = -ENOMEM;
+            goto failed_input_allocate_device;
+        }
+
+        hx9031as_pdata.chs_info[ii].input_dev_abs->name = hx9031as_pdata.chs_info[ii].name;
+        __set_bit(EV_ABS, hx9031as_pdata.chs_info[ii].input_dev_abs->evbit);
+        input_set_abs_params(hx9031as_pdata.chs_info[ii].input_dev_abs, ABS_DISTANCE, -1, 100, 0, 0);
+
+        ret = input_register_device(hx9031as_pdata.chs_info[ii].input_dev_abs);
+        if (ret) {
+            PRINT_ERR("input_register_device failed, ii=%d\n", ii);
+            goto failed_input_register_device;
+        }
+
+        input_report_abs(hx9031as_pdata.chs_info[ii].input_dev_abs, ABS_DISTANCE, -1);
+        input_sync(hx9031as_pdata.chs_info[ii].input_dev_abs);
+
+        if ((hx9031as_pdata.channel_used_flag >> ii) & 0x1) {
+            hx9031as_pdata.chs_info[ii].used = true;
+            hx9031as_pdata.chs_info[ii].state = IDLE;
+        }
+    }
+
+    PRINT_INF("input init success\n");
+    return ret;
+
+failed_input_register_device:
+    for(jj = ii - 1; jj >= 0; jj--) {
+        input_unregister_device(hx9031as_pdata.chs_info[jj].input_dev_abs);
+    }
+    ii++;
+failed_input_allocate_device:
+    for(jj = ii - 1; jj >= 0; jj--) {
+        input_free_device(hx9031as_pdata.chs_info[jj].input_dev_abs);
+    }
+    devm_kfree(&client->dev, hx9031as_pdata.chs_info);
+failed_devm_kzalloc:
+    PRINT_ERR("hx9031as_input_init_abs failed\n");
+    return ret;
+}
+
+static void hx9031as_input_deinit_abs(struct i2c_client *client)
+{
+    int ii = 0;
+
+    ENTER;
+    for (ii = 0; ii < HX9031AS_CH_NUM; ii++) {
+        input_unregister_device(hx9031as_pdata.chs_info[ii].input_dev_abs);
+        input_free_device(hx9031as_pdata.chs_info[ii].input_dev_abs);
+    }
+    devm_kfree(&client->dev, hx9031as_pdata.chs_info);
+}
+#endif
+
+static int hx9031as_probe(struct i2c_client *client, const struct i2c_device_id *id)
+{
+    int ii = 0;
+    int ret = 0;
+
+    PRINT_INF("i2c address:0x%02X\n", client->addr);
+    if (!i2c_check_functionality(to_i2c_adapter(client->dev.parent), I2C_FUNC_SMBUS_READ_WORD_DATA)) {
+        PRINT_ERR("i2c_check_functionality failed\n");
+        ret = -EIO;
+        goto failed_i2c_check_functionality;
+    }
+    i2c_set_clientdata(client, &hx9031as_pdata);
+    hx9031as_pdata.i2c_client = client;
+    hx9031as_pdata.pdev = &client->dev;
+    client->dev.platform_data = &hx9031as_pdata;
+
+    ret = hx9031as_parse_dt(&client->dev);
+    if (ret) {
+        PRINT_ERR("hx9031as_parse_dt failed\n");
+        ret = -ENODEV;
+        goto failed_parse_dt;
+    }
+
+    ret = hx9031as_gpio_init();
+    if (ret) {
+        PRINT_ERR("hx9031as_gpio_init failed\n");
+        ret = -1;
+        goto failed_gpio_init;
+    }
+
+    client->irq = hx9031as_pdata.irq;
+    hx9031as_power_on(1);
+
+    ret = hx9031as_id_check();
+    if(0 != ret) {
+        PRINT_INF("hx9031as_id_check failed, retry\n");
+        if(0x28 == client->addr)
+            client->addr = 0x2A;
+        else
+            client->addr = 0x28;
+        PRINT_INF("i2c address:0x%02X\n", client->addr);
+        ret = hx9031as_id_check();
+        if(0 != ret) {
+            PRINT_ERR("hx9031as_id_check failed\n");
+            goto failed_id_check;
+        }
+    }
+
+    hx9031as_reg_init();
+    hx9031as_ch_cfg(hx9031as_pdata.chip_select);
+
+    for(ii = 0; ii < HX9031AS_CH_NUM; ii++) {
+        hx9031as_set_thres_near(ii, hx9031as_pdata.thres[ii].near);
+        hx9031as_set_thres_far(ii, hx9031as_pdata.thres[ii].far);
+    }
+
+    INIT_DELAYED_WORK(&hx9031as_pdata.polling_work, hx9031as_polling_work_func);
+
+#if HX9031AS_REPORT_EVKEY
+    ret = hx9031as_input_init_key(client);
+    if(0 != ret) {
+        PRINT_ERR("hx9031as_input_init_key failed\n");
+        goto failed_input_init;
+    }
+#else
+    ret = hx9031as_input_init_abs(client);
+    if(0 != ret) {
+        PRINT_ERR("hx9031as_input_init_abs failed\n");
+        goto failed_input_init;
+    }
+#endif
+
+    ret = class_register(&hx9031as_class);//path:/sys/class/hx9031as/*
+    if (ret < 0) {
+        PRINT_ERR("class_register failed\n");
+        goto failed_class_register;
+    }
+
+    ret = request_threaded_irq(hx9031as_pdata.irq, NULL, hx9031as_irq_handler,
+                               IRQF_TRIGGER_FALLING | IRQF_ONESHOT | IRQF_NO_SUSPEND,
+                               hx9031as_pdata.pdev->driver->name, (&hx9031as_pdata));
+    if(ret < 0) {
+        PRINT_ERR("request_irq failed irq=%d ret=%d\n", hx9031as_pdata.irq, ret);
+        goto failed_request_irq;
+    }
+    enable_irq_wake(hx9031as_pdata.irq);
+    atomic_set(&hx9031as_pdata.irq_en, 1);
+
+#if HX9031AS_TEST_CHS_EN
+    PRINT_INF("enable all chs for test\n");
+    for(ii = 0; ii < HX9031AS_CH_NUM; ii++) {
+        if ((hx9031as_pdata.channel_used_flag >> ii) & 0x1) {
+            hx9031as_ch_en_hal(ii, 1);
+        }
+    }
+#endif
+
+    PRINT_INF("probe success\n");
+    return 0;
+
+failed_request_irq:
+    class_unregister(&hx9031as_class);
+failed_class_register:
+#if HX9031AS_REPORT_EVKEY
+    hx9031as_input_deinit_key(client);
+#else
+    hx9031as_input_deinit_abs(client);
+#endif
+failed_input_init:
+    cancel_delayed_work_sync(&(hx9031as_pdata.polling_work));
+failed_id_check:
+    hx9031as_power_on(0);
+    hx9031as_gpio_deinit();
+failed_gpio_init:
+failed_parse_dt:
+failed_i2c_check_functionality:
+    PRINT_ERR("probe failed\n");
+    return ret;
+}
+
+static int hx9031as_remove(struct i2c_client *client)
+{
+    ENTER;
+    free_irq(hx9031as_pdata.irq, &hx9031as_pdata);
+    class_unregister(&hx9031as_class);
+#if HX9031AS_REPORT_EVKEY
+    hx9031as_input_deinit_key(client);
+#else
+    hx9031as_input_deinit_abs(client);
+#endif
+    cancel_delayed_work_sync(&(hx9031as_pdata.polling_work));
+    hx9031as_power_on(0);
+    hx9031as_gpio_deinit();
+    return 0;
+}
+
+static int hx9031as_suspend(struct device *dev)
+{
+    ENTER;
+    return 0;
+}
+
+static int hx9031as_resume(struct device *dev)
+{
+    ENTER;
+    return 0;
+}
+
+static struct i2c_device_id hx9031as_i2c_id_table[] = {
+    { HX9031AS_DRIVER_NAME, 0 },
+    { }
+};
+
+MODULE_DEVICE_TABLE(i2c, hx9031as_i2c_id_table);
+#ifdef CONFIG_OF
+static struct of_device_id hx9031as_of_match_table[] = {
+    {.compatible = "tyhx,hx9031as"},
+    { },
+};
+#else
+#define hx9031as_of_match_table NULL
+#endif
+
+static const struct dev_pm_ops hx9031as_pm_ops = {
+    .suspend = hx9031as_suspend,
+    .resume = hx9031as_resume,
+};
+
+static struct i2c_driver hx9031as_i2c_driver = {
+    .driver = {
+        .owner = THIS_MODULE,
+        .name = HX9031AS_DRIVER_NAME,
+        .of_match_table = hx9031as_of_match_table,
+        .pm = &hx9031as_pm_ops,
+    },
+    .id_table = hx9031as_i2c_id_table,
+    .probe = hx9031as_probe,
+    .remove = hx9031as_remove,
+};
+
+static int __init hx9031as_module_init(void)
+{
+    ENTER;
+    PRINT_INF("driver version:%s\n", HX9031AS_DRIVER_VER);
+    return i2c_add_driver(&hx9031as_i2c_driver);
+}
+
+static void __exit hx9031as_module_exit(void)
+{
+    ENTER;
+    i2c_del_driver(&hx9031as_i2c_driver);
+}
+
+module_init(hx9031as_module_init);
+module_exit(hx9031as_module_exit);
+
+MODULE_AUTHOR("Yasin Lee <yasin.lee.x@gmail.com>");
+MODULE_DESCRIPTION("Driver for NanJingTianYiHeXin HX9031AS & HX9023S Cap Sensor");
+MODULE_ALIAS("sar driver");
+MODULE_LICENSE("GPL");

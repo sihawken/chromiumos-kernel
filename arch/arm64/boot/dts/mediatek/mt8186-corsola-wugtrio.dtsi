@@ -163,9 +163,10 @@
 		interrupt-parent = <&pio>;
 		interrupts = <5 IRQ_TYPE_EDGE_FALLING>;
 		tyhx,irq-gpio = <&pio 5 0x0>;
+		tyhx,chip-select = <0>;
 		tyhx,irq-flags = <2>;           // 1:rising, 2:falling;
-		tyhx,channel-flag = <0x4>;      // cs1
-		tyhx,power-supply-type =<&mt6366_vio18_reg>;
+		tyhx,channel-flag = <0x7>;      // cs1
+//		tyhx,power-supply-type =<&mt6366_vio18_reg>;
 	};
 };
 
