@@ -32,6 +32,17 @@ config CROS_EC_MKBP_PROXIMITY
 	  To compile this driver as a module, choose M here: the
 	  module will be called cros_ec_mkbp_proximity.
 
+config HX9031AS_IIO
+	tristate "HX9031AS/HX9031S proximity sensor"
+	depends on I2C
+	select IIO_BUFFER
+	select IIO_TRIGGERED_BUFFER
+	help
+	  Say Y here to build a driver for HX9301AS proximity/button sensor.
+
+	  To compile this driver as a module, choose M here: the
+	  module will be called HX9031AS.
+
 config ISL29501
 	tristate "Intersil ISL29501 Time Of Flight sensor"
 	depends on I2C
