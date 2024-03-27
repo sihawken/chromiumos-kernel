@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "727fcdc1_cf5902d9",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2125,
+      "author": {
+        "id": 1487763
+      },
+      "writtenOn": "2024-03-27T22:20:17Z",
+      "side": 1,
+      "message": "Just to be clear, you mean just this line? It is actually dereferencing and I missed that.",
+      "revId": "0fba90361351a8ecfd3584e1a3f98fcaff46b26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1c7fcc3_21b959f9",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2126,
+      "author": {
+        "id": 1487763
+      },
+      "writtenOn": "2024-03-27T22:20:17Z",
+      "side": 1,
+      "message": "This should be fine, though, shouldn\u0027t it? I mean there is `\u0026`, so it shouldn\u0027t really try to read the contents of `td` (correct me if I\u0027m wrong). Nonetheless, I can defer the assignment anyway.",
+      "revId": "0fba90361351a8ecfd3584e1a3f98fcaff46b26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf45e3cc_0f0756f1",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 1
@@ -14,6 +48,24 @@
       "writtenOn": "2024-03-27T21:44:33Z",
       "side": 1,
       "message": "The check is too late, you already dereferenced \u0027td\u0027 on the 2 lines above.",
+      "revId": "0fba90361351a8ecfd3584e1a3f98fcaff46b26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eccbfef3_d0aa3290",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2128,
+      "author": {
+        "id": 1487763
+      },
+      "writtenOn": "2024-03-27T22:20:17Z",
+      "side": 1,
+      "message": "Please check my comments above.",
+      "parentUuid": "cf45e3cc_0f0756f1",
       "revId": "0fba90361351a8ecfd3584e1a3f98fcaff46b26f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
