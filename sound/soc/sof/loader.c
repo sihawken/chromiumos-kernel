@@ -58,6 +58,12 @@ int snd_sof_load_firmware_raw(struct snd_sof_dev *sdev)
 			fw_filename, ret);
 	}
 
+	/*
+	 * Until the platform code is switched to use the new container the fw
+	 * and payload offset must be set in plat_data
+	 */
+	plat_data->fw = sdev->basefw.fw;
+	plat_data->fw_offset = sdev->basefw.payload_offset;
 err:
 	kfree(fw_filename);
 
@@ -101,6 +107,10 @@ int snd_sof_load_firmware_memcpy(struct snd_sof_dev *sdev)
 error:
 	release_firmware(sdev->basefw.fw);
 	sdev->basefw.fw = NULL;
+<<<<<<< HEAD   (48c81f FROMGIT: drm/panel-edp: Add AUO B120XAN01.0)
+=======
+	plat_data->fw = NULL;
+>>>>>>> BRANCH (e5cd59 Linux 6.1.83)
 	return ret;
 
 }
@@ -186,5 +196,9 @@ void snd_sof_fw_unload(struct snd_sof_dev *sdev)
 	/* TODO: support module unloading at runtime */
 	release_firmware(sdev->basefw.fw);
 	sdev->basefw.fw = NULL;
+<<<<<<< HEAD   (48c81f FROMGIT: drm/panel-edp: Add AUO B120XAN01.0)
+=======
+	sdev->pdata->fw = NULL;
+>>>>>>> BRANCH (e5cd59 Linux 6.1.83)
 }
 EXPORT_SYMBOL(snd_sof_fw_unload);

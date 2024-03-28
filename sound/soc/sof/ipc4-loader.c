@@ -21,8 +21,15 @@ static ssize_t sof_ipc4_fw_parse_ext_man(struct snd_sof_dev *sdev,
 					 struct sof_ipc4_fw_library *fw_lib)
 {
 	struct sof_ipc4_fw_data *ipc4_data = sdev->private;
+<<<<<<< HEAD   (48c81f FROMGIT: drm/panel-edp: Add AUO B120XAN01.0)
 	const struct firmware *fw = fw_lib->sof_fw.fw;
+=======
+>>>>>>> BRANCH (e5cd59 Linux 6.1.83)
 	struct sof_man4_fw_binary_header *fw_header;
+<<<<<<< HEAD   (48c81f FROMGIT: drm/panel-edp: Add AUO B120XAN01.0)
+=======
+	const struct firmware *fw = sdev->basefw.fw;
+>>>>>>> BRANCH (e5cd59 Linux 6.1.83)
 	struct sof_ext_manifest4_hdr *ext_man_hdr;
 	struct sof_man4_module_config *fm_config;
 	struct sof_ipc4_fw_module *fw_module;
