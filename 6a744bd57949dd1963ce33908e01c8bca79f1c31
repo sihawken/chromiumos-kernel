@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "794b2260_ae7e84ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487763
+      },
+      "writtenOn": "2024-03-28T13:25:27Z",
+      "side": 1,
+      "message": "Sean, please let me know how to handle this fix, given that the upstream is still in progress. Ideally it would probably be good to squash this commit with the original one, though most of this patch is just a quirk workaround... So maybe upstreaming is not really required, only fixing handling of `td` validation.",
+      "revId": "6a744bd57949dd1963ce33908e01c8bca79f1c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

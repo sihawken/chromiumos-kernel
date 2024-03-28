@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ed5c62a_c8c6d8d3",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2125,
+      "author": {
+        "id": 1487763
+      },
+      "writtenOn": "2024-03-28T13:25:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "950bd303_3c460b33",
+      "revId": "0fba90361351a8ecfd3584e1a3f98fcaff46b26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1c7fcc3_21b959f9",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "C rules for this quite arcane. You might be right because we do not actually read from the location at this point, but I worry if C declares this as \"undefinied\" behavior. It is safer to rearrange the code.",
       "parentUuid": "d1c7fcc3_21b959f9",
+      "revId": "0fba90361351a8ecfd3584e1a3f98fcaff46b26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c04a08cb_9bc4f892",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2126,
+      "author": {
+        "id": 1487763
+      },
+      "writtenOn": "2024-03-28T13:25:27Z",
+      "side": 1,
+      "message": "Ack, got it!",
+      "parentUuid": "3944015d_47b6ea66",
       "revId": "0fba90361351a8ecfd3584e1a3f98fcaff46b26f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
