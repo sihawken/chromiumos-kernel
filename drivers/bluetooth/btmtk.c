@@ -4,6 +4,7 @@
  */
 #include <linux/module.h>
 #include <linux/firmware.h>
+#include <linux/usb.h>
 
 #include <net/bluetooth/bluetooth.h>
 #include <net/bluetooth/hci_core.h>
@@ -333,6 +334,54 @@ int btmtk_set_bdaddr(struct hci_dev *hdev, const bdaddr_t *bdaddr)
 	return 0;
 }
 EXPORT_SYMBOL_GPL(btmtk_set_bdaddr);
+
+int btmtk_setup_iso(struct hci_dev *hdev)
+{
+	struct sk_buff *skb;
+	long ret;
+	u8 iso_param[2];
+
+	iso_param[0] = HCI_MAX_ISO_SIZE & 0xff;
+	iso_param[1] = HCI_MAX_ISO_SIZE >> 8;
+
+	skb = __hci_cmd_sync(hdev, 0xfd98, sizeof(iso_param), iso_param,
+			     HCI_INIT_TIMEOUT);
+	if (IS_ERR(skb)) {
+		ret = PTR_ERR(skb);
+		bt_dev_err(hdev, "Failed to apply iso setting (%ld)", ret);
+		return ret;
+	}
+	kfree_skb(skb);
+
+	return 0;
+}
+EXPORT_SYMBOL_GPL(btmtk_setup_iso);
+
+struct sk_buff *btmtk_iso_padding(struct hci_dev *hdev, struct sk_buff *skb)
+{
+	struct sk_buff *iso_skb;
+	int isoc_pkt_padding;
+	unsigned char *skb_tmp;
+
+	/* Padding packet to Max ISO packet size */
+	isoc_pkt_padding = HCI_MAX_ISO_SIZE - skb->len;
+
+	iso_skb = alloc_skb(HCI_MAX_ISO_SIZE + BT_SKB_RESERVE, GFP_ATOMIC);
+	if (!iso_skb) {
+		return -ENOMEM;
+	}
+	skb_copy_bits(skb, 0, skb_put(iso_skb, skb->len), skb->len);
+	skb_tmp = skb_put(iso_skb, isoc_pkt_padding);
+		if (!skb_tmp) {
+			kfree_skb(iso_skb);
+			kfree_skb(skb);
+			return -ENOMEM;
+		}
+	memset(skb_tmp, 0, isoc_pkt_padding);
+
+	return iso_skb;
+}
+EXPORT_SYMBOL_GPL(btmtk_iso_padding);
 
 void btmtk_reset_sync(struct hci_dev *hdev)
 {
