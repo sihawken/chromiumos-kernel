@@ -4,6 +4,7 @@
  */
 #include <linux/module.h>
 #include <linux/firmware.h>
+#include <linux/usb.h>
 
 #include <net/bluetooth/bluetooth.h>
 #include <net/bluetooth/hci_core.h>
@@ -18,6 +19,9 @@
 #define MTK_FW_ROM_PATCH_SEC_MAP_SIZE	64
 #define MTK_SEC_MAP_COMMON_SIZE	12
 #define MTK_SEC_MAP_NEED_SEND_SIZE	52
+
+/* It is for mt79xx iso data transmission setting */
+#define MTK_ISO_THRESHOLD	264
 
 struct btmtk_patch_header {
 	u8 datetime[16];
@@ -333,6 +337,58 @@ int btmtk_set_bdaddr(struct hci_dev *hdev, const bdaddr_t *bdaddr)
 	return 0;
 }
 EXPORT_SYMBOL_GPL(btmtk_set_bdaddr);
+
+int btmtk_iso_setup(struct hci_dev *hdev)
+{
+	u8 iso_param[2] = { 0x08, 0x01 };
+	struct sk_buff *skb;
+	long ret;
+
+	skb = __hci_cmd_sync(hdev, 0xfd98, sizeof(iso_param), iso_param,
+			     HCI_INIT_TIMEOUT);
+	if (IS_ERR(skb)) {
+		ret = PTR_ERR(skb);
+		bt_dev_err(hdev, "Failed to apply iso setting (%ld)", ret);
+		return ret;
+	}
+	kfree_skb(skb);
+
+	return 0;
+}
+EXPORT_SYMBOL_GPL(btmtk_iso_setup);
+
+struct sk_buff *btmtk_iso_padding(struct hci_dev *hdev, struct sk_buff *skb)
+{
+	struct sk_buff *iso_skb;
+	unsigned char *skb_tmp;
+	int padding;
+
+	/* Padding packet to ISO threshold */
+	if (MTK_ISO_THRESHOLD > skb->len) {
+		padding = MTK_ISO_THRESHOLD - skb->len;
+
+		iso_skb = alloc_skb(MTK_ISO_THRESHOLD + BT_SKB_RESERVE, GFP_ATOMIC);
+		if (!iso_skb) {
+			return ERR_PTR(-ENOMEM);
+		}
+
+		skb_copy_bits(skb, 0, skb_put(iso_skb, skb->len), skb->len);
+		skb_tmp = skb_put(iso_skb, padding);
+		if (!skb_tmp) {
+			kfree_skb(iso_skb);
+			kfree_skb(skb);
+			return ERR_PTR(-ENOMEM);
+		}
+		memset(skb_tmp, 0, padding);
+		kfree_skb(skb);
+	} else {
+		bt_dev_err(hdev, "ISO data failed to padding");
+		return ERR_PTR(-EILSEQ);
+	}
+
+	return iso_skb;
+}
+EXPORT_SYMBOL_GPL(btmtk_iso_padding);
 
 void btmtk_reset_sync(struct hci_dev *hdev)
 {

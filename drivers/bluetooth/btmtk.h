@@ -126,6 +126,12 @@ struct btmtk_hci_wmt_params {
 
 typedef int (*btmtk_reset_sync_func_t)(struct hci_dev *, void *);
 
+enum {
+	MEDIATEK_ISO_OVER_INTR,
+
+	__MEDIATEK_NUM_FLAGS,
+};
+
 struct btmtk_coredump_info {
 	const char *driver_name;
 	u32 fw_version;
@@ -133,11 +139,37 @@ struct btmtk_coredump_info {
 	int state;
 };
 
+struct btmtk_lea_usb_info {
+	struct usb_interface *iso_intf;
+	struct usb_endpoint_descriptor *iso_pkt_tx_ep;
+	struct usb_endpoint_descriptor *iso_pkt_rx_ep;
+};
+
 struct btmediatek_data {
+	DECLARE_BITMAP(flags, __MEDIATEK_NUM_FLAGS);
+
 	u32 dev_id;
 	btmtk_reset_sync_func_t reset_sync;
 	struct btmtk_coredump_info cd_info;
+	struct btmtk_lea_usb_info lea_info;
 };
+
+#define btmediatek_set_flag(hdev, nr)						\
+	do {									\
+		struct btmediatek_data *mediatek = hci_get_priv((hdev));	\
+		set_bit((nr), mediatek->flags);					\
+	} while (0)
+
+#define btmediatek_clear_flag(hdev, nr)						\
+	do {									\
+		struct btmediatek_data *mediatek = hci_get_priv((hdev));	\
+		clear_bit((nr), mediatek->flags);				\
+	} while (0)
+
+#define btmediatek_get_flag(hdev)						\
+	(((struct btmediatek_data *)hci_get_priv(hdev))->flags)
+
+#define btmediatek_test_flag(hdev, nr)	test_bit((nr), btmediatek_get_flag(hdev))
 
 typedef int (*wmt_cmd_sync_func_t)(struct hci_dev *,
 				   struct btmtk_hci_wmt_params *);
@@ -158,6 +190,11 @@ int btmtk_register_coredump(struct hci_dev *hdev, const char *name,
 			    u32 fw_version);
 
 int btmtk_process_coredump(struct hci_dev *hdev, struct sk_buff *skb);
+
+int btmtk_iso_setup(struct hci_dev *hdev);
+
+struct sk_buff *btmtk_iso_padding(struct hci_dev *hdev, struct sk_buff *skb);
+
 #else
 
 static inline int btmtk_set_bdaddr(struct hci_dev *hdev,
@@ -191,5 +228,15 @@ static int btmtk_register_coredump(struct hci_dev *hdev, const char *name,
 static int btmtk_process_coredump(struct hci_dev *hdev, struct sk_buff *skb)
 {
 	return -EOPNOTSUPP;
+}
+
+static int btmtk_iso_setup(struct hci_dev *hdev)
+{
+	return -EOPNOTSUPP;
+}
+
+static struct sk_buff *btmtk_iso_padding(struct hci_dev *hdev, struct sk_buff *skb)
+{
+	return ERR_PTR(-EOPNOTSUPP);
 }
 #endif
