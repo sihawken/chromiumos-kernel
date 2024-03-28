@@ -158,6 +158,11 @@ int btmtk_register_coredump(struct hci_dev *hdev, const char *name,
 			    u32 fw_version);
 
 int btmtk_process_coredump(struct hci_dev *hdev, struct sk_buff *skb);
+
+int btmtk_setup_iso(struct hci_dev *hdev);
+
+struct sk_buff *btmtk_iso_padding(struct hci_dev *hdev, struct sk_buff *skb);
+
 #else
 
 static inline int btmtk_set_bdaddr(struct hci_dev *hdev,
@@ -192,4 +197,15 @@ static int btmtk_process_coredump(struct hci_dev *hdev, struct sk_buff *skb)
 {
 	return -EOPNOTSUPP;
 }
+
+static int btmtk_setup_iso(struct hci_dev *hdev)
+{
+	return -EOPNOTSUPP;
+}
+
+static struct sk_buff *btmtk_iso_padding(struct hci_dev *hdev, struct sk_buff *skb)
+{
+	return ERR_PTR(-EOPNOTSUPP);
+}
+
 #endif
