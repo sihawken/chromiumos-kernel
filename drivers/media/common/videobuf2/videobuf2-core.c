@@ -294,10 +294,13 @@ static void __vb2_plane_dmabuf_put(struct vb2_buffer *vb, struct vb2_plane *p)
 	if (!p->mem_priv)
 		return;
 
-	if (p->dbuf_mapped)
-		call_void_memop(vb, unmap_dmabuf, p->mem_priv);
+	if (!p->duplicated_dbuf) {
+		if (p->dbuf_mapped)
+			call_void_memop(vb, unmap_dmabuf, p->mem_priv);
 
-	call_void_memop(vb, detach_dmabuf, p->mem_priv);
+		call_void_memop(vb, detach_dmabuf, p->mem_priv);
+	}
+
 	dma_buf_put(p->dbuf);
 	p->mem_priv = NULL;
 	p->dbuf = NULL;
@@ -1308,6 +1311,13 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
 		vb->planes[plane].m.fd = 0;
 		vb->planes[plane].data_offset = 0;
 
+		if (mem_priv && plane > 0 && dbuf == vb->planes[0].dbuf) {
+			vb->planes[plane].dbuf = dbuf;
+			vb->planes[plane].mem_priv = mem_priv;
+			vb->planes[plane].duplicated_dbuf = true;
+			continue;
+		}
+
 		/* Acquire each plane's memory */
 		mem_priv = call_ptr_memop(attach_dmabuf,
 					  vb,
@@ -1323,6 +1333,7 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
 
 		vb->planes[plane].dbuf = dbuf;
 		vb->planes[plane].mem_priv = mem_priv;
+		vb->planes[plane].duplicated_dbuf = false;
 	}
 
 	for (; plane < VB2_MAX_PLANES; ++plane) {
@@ -1342,6 +1353,9 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
 	 */
 	for (plane = 0; plane < vb->num_planes; ++plane) {
 		if (vb->planes[plane].dbuf_mapped)
+			continue;
+
+		if (vb->planes[plane].duplicated_dbuf)
 			continue;
 
 		ret = call_memop(vb, map_dmabuf, vb->planes[plane].mem_priv);
