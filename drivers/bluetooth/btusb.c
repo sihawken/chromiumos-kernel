@@ -884,6 +884,12 @@ static inline void btusb_free_frags(struct btusb_data *data)
 	dev_kfree_skb_irq(data->sco_skb);
 	data->sco_skb = NULL;
 
+	if (btmediatek_test_flag(data->hdev, MEDIATEK_ISO_OVER_INTR)) {
+		struct btmediatek_data *mediatek = hci_get_priv(data->hdev);
+		dev_kfree_skb_irq(mediatek->lea_info.iso_skb);
+		mediatek->lea_info.iso_skb = NULL;
+	}
+
 	spin_unlock_irqrestore(&data->rxlock, flags);
 }
 
@@ -1781,6 +1787,74 @@ static struct urb *alloc_isoc_urb(struct hci_dev *hdev, struct sk_buff *skb)
 	return urb;
 }
 
+static inline int __set_intr_interface_mtk(struct hci_dev *hdev, unsigned ifnum)
+{
+	struct btusb_data *data = hci_get_drvdata(hdev);
+	struct btmediatek_data *mediatek = hci_get_priv(hdev);
+	struct usb_interface *intf = mediatek->lea_info.iso_intf;
+	int i, err;
+
+	if (!mediatek->lea_info.iso_intf)
+		return -ENODEV;
+
+	err = usb_set_interface(data->udev, ifnum, 1);
+	if (err < 0) {
+		bt_dev_err(hdev, "setting interface failed (%d)", -err);
+		return err;
+	}
+
+	mediatek->lea_info.iso_pkt_tx_ep = NULL;
+	mediatek->lea_info.iso_pkt_rx_ep = NULL;
+
+	for (i = 0; i < intf->cur_altsetting->desc.bNumEndpoints; i++) {
+		struct usb_endpoint_descriptor *ep_desc;
+
+		ep_desc = &intf->cur_altsetting->endpoint[i].desc;
+
+		if (!mediatek->lea_info.iso_pkt_tx_ep && usb_endpoint_is_int_out(ep_desc)) {
+			 mediatek->lea_info.iso_pkt_tx_ep = ep_desc;
+			continue;
+		}
+
+		if (!mediatek->lea_info.iso_pkt_rx_ep && usb_endpoint_is_int_in(ep_desc)) {
+			 mediatek->lea_info.iso_pkt_rx_ep = ep_desc;
+			continue;
+		}
+	}
+
+	if (!mediatek->lea_info.iso_pkt_tx_ep || !mediatek->lea_info.iso_pkt_rx_ep) {
+		bt_dev_err(hdev, "invalid interrupt descriptors");
+		return -ENODEV;
+	}
+
+	return 0;
+}
+
+static struct urb *alloc_intr_urb_mtk(struct hci_dev *hdev, struct sk_buff *skb)
+{
+	struct btusb_data *data = hci_get_drvdata(hdev);
+	struct btmediatek_data *mediatek = hci_get_priv(hdev);
+	struct urb *urb;
+	unsigned int pipe;
+
+	if (!mediatek->lea_info.iso_pkt_tx_ep)
+		return ERR_PTR(-ENODEV);
+
+	urb = usb_alloc_urb(0, GFP_KERNEL);
+	if (!urb)
+		return ERR_PTR(-ENOMEM);
+
+	pipe = usb_sndintpipe(data->udev, mediatek->lea_info.iso_pkt_tx_ep->bEndpointAddress);
+
+	usb_fill_int_urb(urb, data->udev, pipe,
+			 skb->data, skb->len, btusb_tx_complete,
+			 skb, mediatek->lea_info.iso_pkt_tx_ep->bInterval);
+
+	skb->dev = (void *)hdev;
+
+	return urb;
+}
+
 static int submit_tx_urb(struct hci_dev *hdev, struct urb *urb)
 {
 	struct btusb_data *data = hci_get_drvdata(hdev);
@@ -1860,7 +1934,11 @@ static int btusb_send_frame(struct hci_dev *hdev, struct sk_buff *skb)
 		return submit_tx_urb(hdev, urb);
 
 	case HCI_ISODATA_PKT:
-		urb = alloc_bulk_urb(hdev, skb);
+		if (btmediatek_test_flag(hdev, MEDIATEK_ISO_OVER_INTR)) {
+			skb = btmtk_iso_padding(hdev, skb);
+			urb = alloc_intr_urb_mtk(hdev, skb);
+		} else
+			urb = alloc_bulk_urb(hdev, skb);
 		if (IS_ERR(urb))
 			return PTR_ERR(urb);
 
@@ -2999,6 +3077,17 @@ static int btusb_mtk_setup(struct hci_dev *hdev)
 		/* It's Device EndPoint Reset Option Register */
 		btusb_mtk_uhw_reg_write(data, MTK_EP_RST_OPT, MTK_EP_RST_IN_OUT_OPT);
 
+		/* LE Audio Endpoint Setup */
+		mediatek->lea_info.iso_intf = usb_ifnum_to_if(data->udev, MTK_ISO_IFNUM);
+		if (mediatek->lea_info.iso_intf) {
+			if (!usb_driver_claim_interface(&btusb_driver,
+				mediatek->lea_info.iso_intf, data)) {
+				__set_intr_interface_mtk(hdev, MTK_ISO_IFNUM);
+				btmediatek_set_flag(hdev, MEDIATEK_ISO_OVER_INTR);
+			} else
+				mediatek->lea_info.iso_intf = NULL;
+		}
+
 		/* Enable Bluetooth protocol */
 		param = 1;
 		wmt_params.op = BTMTK_WMT_FUNC_CTRL;
@@ -3015,6 +3104,10 @@ static int btusb_mtk_setup(struct hci_dev *hdev)
 
 		hci_set_msft_opcode(hdev, 0xFD30);
 		hci_set_aosp_capable(hdev);
+		err = btmtk_setup_iso(hdev);
+		if (err < 0)
+			bt_dev_err(hdev, "ISO data not support (%d)", err);
+
 		goto done;
 	default:
 		bt_dev_err(hdev, "Unsupported hardware variant (%08x)",
@@ -4416,6 +4509,15 @@ static void btusb_disconnect(struct usb_interface *intf)
 
 	if (data->diag)
 		usb_set_intfdata(data->diag, NULL);
+
+	if (btmediatek_test_flag(hdev, MEDIATEK_ISO_OVER_INTR)) {
+		struct btmediatek_data *mediatek = hci_get_priv(hdev);
+		if (mediatek->lea_info.iso_intf) {
+			usb_set_intfdata(mediatek->lea_info.iso_intf, NULL);
+			usb_driver_release_interface(&btusb_driver, mediatek->lea_info.iso_intf);
+		}
+		btmediatek_clear_flag(hdev, MEDIATEK_ISO_OVER_INTR);
+	}
 
 	hci_unregister_dev(hdev);
 
