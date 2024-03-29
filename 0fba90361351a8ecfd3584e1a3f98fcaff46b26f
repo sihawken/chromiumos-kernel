@@ -140,6 +140,24 @@
       "parentUuid": "cf45e3cc_0f0756f1",
       "revId": "0fba90361351a8ecfd3584e1a3f98fcaff46b26f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee23c31_bb3ac9da",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2128,
+      "author": {
+        "id": 1487763
+      },
+      "writtenOn": "2024-03-29T12:43:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eccbfef3_d0aa3290",
+      "revId": "0fba90361351a8ecfd3584e1a3f98fcaff46b26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
