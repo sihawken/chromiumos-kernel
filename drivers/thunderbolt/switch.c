@@ -17,6 +17,7 @@
 #include <linux/string_helpers.h>
 
 #include "tb.h"
+extern int gpio_toggle(int val);
 
 /* Switch NVM support */
 
@@ -2979,8 +2980,11 @@ int tb_switch_add(struct tb_switch *sw)
 	}
 
 	if (tb_route(sw)) {
-		dev_info(&sw->dev, "new device found, vendor=%#x device=%#x\n",
+		dev_info(&sw->dev, "m***new device found, vendor=%#x device=%#x\n",
 			 sw->vendor, sw->device);
+		 printk("============= tbt gpio togle ============\n");
+      		 gpio_toggle(10);
+
 		if (sw->vendor_name && sw->device_name)
 			dev_info(&sw->dev, "%s %s\n", sw->vendor_name,
 				 sw->device_name);

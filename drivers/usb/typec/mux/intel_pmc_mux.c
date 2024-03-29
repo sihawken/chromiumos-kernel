@@ -118,6 +118,8 @@ enum {
 	  IOM_PORT_STATUS_DHPD_HPD_STATUS_SHIFT) &			\
 	 IOM_PORT_STATUS_DHPD_HPD_STATUS_ASSERT)
 
+extern int gpio_toggle(int val);
+
 /* IOM port status register */
 #define IOM_PORT_STATUS_REGS(_offset_, _size_)	((_offset_) | (_size_))
 #define IOM_PORT_STATUS_REGS_SZ_MASK		BIT(0)
@@ -203,6 +205,8 @@ static int pmc_usb_send_command(struct intel_scu_ipc_dev *ipc, u8 *msg, u32 len)
 	u8 status_res;
 	int ret;
 
+	printk(KERN_ERR "\n Before pmc usb command\n");
+	gpio_toggle(10);
 	/*
 	 * Error bit will always be 0 with the USBC command.
 	 * Status can be checked from the response message if the
@@ -210,6 +214,9 @@ static int pmc_usb_send_command(struct intel_scu_ipc_dev *ipc, u8 *msg, u32 len)
 	 */
 	ret = intel_scu_ipc_dev_command(ipc, PMC_USBC_CMD, 0, msg,
 					len, response, sizeof(response));
+
+	printk(KERN_ERR "\n After pmc usb command\n");
+	gpio_toggle(10);
 
 	if (ret)
 		return ret;

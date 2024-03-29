@@ -123,7 +123,7 @@ static void intel_set_transcoder_timings(const struct intel_crtc_state *crtc_sta
 static void intel_set_pipe_src_size(const struct intel_crtc_state *crtc_state);
 static void hsw_set_transconf(const struct intel_crtc_state *crtc_state);
 static void bdw_set_pipe_misc(const struct intel_crtc_state *crtc_state);
-
+extern int gpio_toggle(int val);
 /* returns HPLL frequency in kHz */
 int vlv_get_hpll_vco(struct drm_i915_private *dev_priv)
 {
@@ -4943,6 +4943,8 @@ pipe_config_buffer_mismatch(struct drm_i915_private *dev_priv,
 
 		drm_dbg_kms(&dev_priv->drm,
 			    "fastset requirement not met in %s buffer\n", name);
+		printk("===== DP gpio toggle ====\n");
+		gpio_toggle(10);
 		print_hex_dump(KERN_DEBUG, "expected: ", DUMP_PREFIX_NONE,
 			       16, 0, a, len, false);
 		print_hex_dump(KERN_DEBUG, "found: ", DUMP_PREFIX_NONE,

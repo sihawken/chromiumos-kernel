@@ -19,6 +19,8 @@
 #define TB_TIMEOUT	100	/* ms */
 #define MAX_GROUPS	7	/* max Group_ID is 7 */
 
+extern int gpio_toggle(int val);
+
 /**
  * struct tb_cm - Simple Thunderbolt connection manager
  * @tunnel_list: List of active tunnels
@@ -2037,6 +2039,8 @@ static void tb_handle_event(struct tb *tb, enum tb_cfg_pkg_type type,
 		tb_warn(tb, "could not ack plug event on %llx:%x\n", route,
 			pkg->port);
 	}
+//	printk("============= tbt gpio togle ============\n");
+//	gpio_toggle(10);
 
 	tb_queue_hotplug(tb, route, pkg->port, pkg->unplug);
 }
