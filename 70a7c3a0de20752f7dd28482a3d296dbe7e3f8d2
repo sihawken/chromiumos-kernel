@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d05a25b1_071989d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-04-01T20:45:34Z",
+      "side": 1,
+      "message": "The description auggests that one code path may be missing a necessary protection in the calling code. Code analysis suggests that this may indeed be the case at least in older kernels which may miss the context patch (which unfortunately isn\u0027t referenced). Either case, this added check does not hurt. Moving forward.",
+      "revId": "70a7c3a0de20752f7dd28482a3d296dbe7e3f8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
