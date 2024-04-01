@@ -1144,12 +1144,17 @@ out_unlock:
  * mod_timer_pending() is the same for pending timers as mod_timer(), but
  * will not activate inactive timers.
  *
+<<<<<<< HEAD   (d010d5 CHROMIUM: config: Enable MTK APU config)
  * If @timer->function == NULL then the start operation is silently
  * discarded.
  *
  * Return:
  * * %0 - The timer was inactive and not modified or was in
  *	  shutdown state and the operation was discarded
+=======
+ * Return:
+ * * %0 - The timer was inactive and not modified
+>>>>>>> BRANCH (40db66 Linux 6.1.84-rc1)
  * * %1 - The timer was active and requeued to expire at @expires
  */
 int mod_timer_pending(struct timer_list *timer, unsigned long expires)
@@ -1175,12 +1180,17 @@ EXPORT_SYMBOL(mod_timer_pending);
  * same timer, then mod_timer() is the only safe way to modify the timeout,
  * since add_timer() cannot modify an already running timer.
  *
+<<<<<<< HEAD   (d010d5 CHROMIUM: config: Enable MTK APU config)
  * If @timer->function == NULL then the start operation is silently
  * discarded. In this case the return value is 0 and meaningless.
  *
  * Return:
  * * %0 - The timer was inactive and started or was in shutdown
  *	  state and the operation was discarded
+=======
+ * Return:
+ * * %0 - The timer was inactive and started
+>>>>>>> BRANCH (40db66 Linux 6.1.84-rc1)
  * * %1 - The timer was active and requeued to expire at @expires or
  *	  the timer was active and not modified because @expires did
  *	  not change the effective expiry time
@@ -1200,12 +1210,17 @@ EXPORT_SYMBOL(mod_timer);
  * modify an enqueued timer if that would reduce the expiration time. If
  * @timer is not enqueued it starts the timer.
  *
+<<<<<<< HEAD   (d010d5 CHROMIUM: config: Enable MTK APU config)
  * If @timer->function == NULL then the start operation is silently
  * discarded.
  *
  * Return:
  * * %0 - The timer was inactive and started or was in shutdown
  *	  state and the operation was discarded
+=======
+ * Return:
+ * * %0 - The timer was inactive and started
+>>>>>>> BRANCH (40db66 Linux 6.1.84-rc1)
  * * %1 - The timer was active and requeued to expire at @expires or
  *	  the timer was active and not modified because @expires
  *	  did not change the effective expiry time such that the
@@ -1228,9 +1243,12 @@ EXPORT_SYMBOL(timer_reduce);
  * The @timer->expires and @timer->function fields must be set prior
  * to calling this function.
  *
+<<<<<<< HEAD   (d010d5 CHROMIUM: config: Enable MTK APU config)
  * If @timer->function == NULL then the start operation is silently
  * discarded.
  *
+=======
+>>>>>>> BRANCH (40db66 Linux 6.1.84-rc1)
  * If @timer->expires is already in the past @timer will be queued to
  * expire at the next timer tick.
  *
@@ -1298,15 +1316,28 @@ out_unlock:
 EXPORT_SYMBOL_GPL(add_timer_on);
 
 /**
+<<<<<<< HEAD   (d010d5 CHROMIUM: config: Enable MTK APU config)
  * __timer_delete - Internal function: Deactivate a timer
  * @timer:	The timer to be deactivated
  * @shutdown:	If true, this indicates that the timer is about to be
  *		shutdown permanently.
+=======
+ * del_timer - Deactivate a timer.
+ * @timer:	The timer to be deactivated
+>>>>>>> BRANCH (40db66 Linux 6.1.84-rc1)
  *
+<<<<<<< HEAD   (d010d5 CHROMIUM: config: Enable MTK APU config)
  * If @shutdown is true then @timer->function is set to NULL under the
  * timer base lock which prevents further rearming of the time. In that
  * case any attempt to rearm @timer after this function returns will be
  * silently ignored.
+=======
+ * The function only deactivates a pending timer, but contrary to
+ * timer_delete_sync() it does not take into account whether the timer's
+ * callback function is concurrently executed on a different CPU or not.
+ * It neither prevents rearming of the timer. If @timer can be rearmed
+ * concurrently then the return value of this function is meaningless.
+>>>>>>> BRANCH (40db66 Linux 6.1.84-rc1)
  *
  * Return:
  * * %0 - The timer was not pending
@@ -1343,9 +1374,15 @@ static int __timer_delete(struct timer_list *timer, bool shutdown)
 }
 
 /**
+<<<<<<< HEAD   (d010d5 CHROMIUM: config: Enable MTK APU config)
  * timer_delete - Deactivate a timer
  * @timer:	The timer to be deactivated
+=======
+ * try_to_del_timer_sync - Try to deactivate a timer
+ * @timer:	Timer to deactivate
+>>>>>>> BRANCH (40db66 Linux 6.1.84-rc1)
  *
+<<<<<<< HEAD   (d010d5 CHROMIUM: config: Enable MTK APU config)
  * The function only deactivates a pending timer, but contrary to
  * timer_delete_sync() it does not take into account whether the timer's
  * callback function is concurrently executed on a different CPU or not.
@@ -1355,6 +1392,19 @@ static int __timer_delete(struct timer_list *timer, bool shutdown)
  * Return:
  * * %0 - The timer was not pending
  * * %1 - The timer was pending and deactivated
+=======
+ * This function tries to deactivate a timer. On success the timer is not
+ * queued and the timer callback function is not running on any CPU.
+ *
+ * This function does not guarantee that the timer cannot be rearmed right
+ * after dropping the base lock. That needs to be prevented by the calling
+ * code if necessary.
+ *
+ * Return:
+ * * %0  - The timer was not pending
+ * * %1  - The timer was pending and deactivated
+ * * %-1 - The timer callback function is running on a different CPU
+>>>>>>> BRANCH (40db66 Linux 6.1.84-rc1)
  */
 int timer_delete(struct timer_list *timer)
 {
@@ -1519,6 +1569,7 @@ static inline void del_timer_wait_running(struct timer_list *timer) { }
 #endif
 
 /**
+<<<<<<< HEAD   (d010d5 CHROMIUM: config: Enable MTK APU config)
  * __timer_delete_sync - Internal function: Deactivate a timer and wait
  *			 for the handler to finish.
  * @timer:	The timer to be deactivated
@@ -1528,19 +1579,65 @@ static inline void del_timer_wait_running(struct timer_list *timer) { }
  * If @shutdown is not set the timer can be rearmed later. If the timer can
  * be rearmed concurrently, i.e. after dropping the base lock then the
  * return value is meaningless.
+=======
+ * timer_delete_sync - Deactivate a timer and wait for the handler to finish.
+ * @timer:	The timer to be deactivated
+>>>>>>> BRANCH (40db66 Linux 6.1.84-rc1)
  *
+<<<<<<< HEAD   (d010d5 CHROMIUM: config: Enable MTK APU config)
  * If @shutdown is set then @timer->function is set to NULL under timer
  * base lock which prevents rearming of the timer. Any attempt to rearm
  * a shutdown timer is silently ignored.
+=======
+ * Synchronization rules: Callers must prevent restarting of the timer,
+ * otherwise this function is meaningless. It must not be called from
+ * interrupt contexts unless the timer is an irqsafe one. The caller must
+ * not hold locks which would prevent completion of the timer's callback
+ * function. The timer's handler must not call add_timer_on(). Upon exit
+ * the timer is not queued and the handler is not running on any CPU.
+>>>>>>> BRANCH (40db66 Linux 6.1.84-rc1)
  *
+<<<<<<< HEAD   (d010d5 CHROMIUM: config: Enable MTK APU config)
  * If the timer should be reused after shutdown it has to be initialized
  * again.
+=======
+ * For !irqsafe timers, the caller must not hold locks that are held in
+ * interrupt context. Even if the lock has nothing to do with the timer in
+ * question.  Here's why::
+>>>>>>> BRANCH (40db66 Linux 6.1.84-rc1)
  *
+<<<<<<< HEAD   (d010d5 CHROMIUM: config: Enable MTK APU config)
+=======
+ *    CPU0                             CPU1
+ *    ----                             ----
+ *                                     <SOFTIRQ>
+ *                                       call_timer_fn();
+ *                                       base->running_timer = mytimer;
+ *    spin_lock_irq(somelock);
+ *                                     <IRQ>
+ *                                        spin_lock(somelock);
+ *    timer_delete_sync(mytimer);
+ *    while (base->running_timer == mytimer);
+ *
+ * Now timer_delete_sync() will never return and never release somelock.
+ * The interrupt on the other CPU is waiting to grab somelock but it has
+ * interrupted the softirq that CPU0 is waiting to finish.
+ *
+ * This function cannot guarantee that the timer is not rearmed again by
+ * some concurrent or preempting code, right after it dropped the base
+ * lock. If there is the possibility of a concurrent rearm then the return
+ * value of the function is meaningless.
+ *
+>>>>>>> BRANCH (40db66 Linux 6.1.84-rc1)
  * Return:
  * * %0	- The timer was not pending
  * * %1	- The timer was pending and deactivated
  */
+<<<<<<< HEAD   (d010d5 CHROMIUM: config: Enable MTK APU config)
 static int __timer_delete_sync(struct timer_list *timer, bool shutdown)
+=======
+int timer_delete_sync(struct timer_list *timer)
+>>>>>>> BRANCH (40db66 Linux 6.1.84-rc1)
 {
 	int ret;
 
@@ -1580,6 +1677,7 @@ static int __timer_delete_sync(struct timer_list *timer, bool shutdown)
 
 	return ret;
 }
+<<<<<<< HEAD   (d010d5 CHROMIUM: config: Enable MTK APU config)
 
 /**
  * timer_delete_sync - Deactivate a timer and wait for the handler to finish.
@@ -1670,6 +1768,9 @@ int timer_shutdown_sync(struct timer_list *timer)
 	return __timer_delete_sync(timer, true);
 }
 EXPORT_SYMBOL_GPL(timer_shutdown_sync);
+=======
+EXPORT_SYMBOL(timer_delete_sync);
+>>>>>>> BRANCH (40db66 Linux 6.1.84-rc1)
 
 static void call_timer_fn(struct timer_list *timer,
 			  void (*fn)(struct timer_list *),
