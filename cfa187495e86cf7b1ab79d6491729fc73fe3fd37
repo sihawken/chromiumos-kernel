@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "827b5ef7_194f7ead",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548047
+      },
+      "writtenOn": "2024-04-02T14:34:26Z",
+      "side": 1,
+      "message": "I verified the reven-kernelnext build.",
+      "revId": "cfa187495e86cf7b1ab79d6491729fc73fe3fd37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
