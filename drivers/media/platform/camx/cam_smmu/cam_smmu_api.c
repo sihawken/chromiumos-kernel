@@ -666,19 +666,16 @@ static struct cam_dma_buff_info *cam_smmu_find_mapping_by_ion_index(int idx,
 	unsigned long i_ino;
 
 	i_ino = file_inode(dmabuf->file)->i_ino;
-	cb_info_read_lock(idx);
 	list_for_each_entry(mapping,
 			&iommu_cb_set.cb_info[idx].smmu_buf_list,
 			list) {
 		if (mapping->i_ino == i_ino)  {
 			CAM_DBG(CAM_SMMU, "find i_ino %lu",
 				i_ino);
-			cb_info_read_unlock(idx);
 			return mapping;
 		}
 	}
 
-	cb_info_read_unlock(idx);
 	CAM_ERR(CAM_SMMU, "Error: Cannot find entry by index %d, i_ino %lu",
 		idx, i_ino);
 
@@ -1926,9 +1923,11 @@ int cam_smmu_unmap_user_iova(int handle,
 		goto unmap_end;
 	}
 
+	cb_info_write_lock(idx);
 	/* Based on inode & index, we can find mapping info of buffer */
 	mapping_info = cam_smmu_find_mapping_by_ion_index(idx, dma_buf);
 	if (!mapping_info) {
+		cb_info_write_unlock(idx);
 		CAM_ERR(CAM_SMMU,
 			"Error: Invalid params idx = %d, fd = %d",
 			idx, dma_fd);
@@ -1936,12 +1935,11 @@ int cam_smmu_unmap_user_iova(int handle,
 		goto unmap_end;
 	}
 
-	/* Unmapping one buffer from device */
-	CAM_DBG(CAM_SMMU, "SMMU: removing buffer idx = %d", idx);
-	cb_info_write_lock(idx);
 	list_del_init(&mapping_info->list);
 	cb_info_write_unlock(idx);
 
+	/* Unmapping one buffer from device */
+	CAM_DBG(CAM_SMMU, "SMMU: removing buffer idx = %d", idx);
 	rc = cam_smmu_unmap_buf(mapping_info, idx);
 	if (rc < 0)
 		CAM_ERR(CAM_SMMU, "Error: unmap or remove list fail");
