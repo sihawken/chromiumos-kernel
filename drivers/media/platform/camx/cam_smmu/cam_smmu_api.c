@@ -1553,6 +1553,8 @@ static int cam_smmu_unmap_buf(struct cam_dma_buff_info *mapping_info, int idx)
 		CAM_ERR(CAM_SMMU, "Error:dma_buf = %pK, attach = %pK",
 			(void *)mapping_info->buf,
 			(void *)mapping_info->attach);
+
+		kfree(mapping_info);
 		return -EINVAL;
 	}
 
