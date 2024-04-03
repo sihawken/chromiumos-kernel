@@ -16,6 +16,24 @@
       "message": "Are you planning to land revert of crrev.com/c/5278200 together with this CL?",
       "revId": "4fa5dc6bfcda2b2a114620e6f4e26fad05a3bd7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d141d33_e8f657d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2024-04-03T22:32:56Z",
+      "side": 1,
+      "message": "would that also possibly decrease chances of failed allocs?",
+      "parentUuid": "57883411_c72cd204",
+      "revId": "4fa5dc6bfcda2b2a114620e6f4e26fad05a3bd7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
