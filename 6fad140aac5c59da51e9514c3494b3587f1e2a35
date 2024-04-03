@@ -16,6 +16,23 @@
       "message": "issue with merge markers in known.",
       "revId": "6fad140aac5c59da51e9514c3494b3587f1e2a35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "303c0d25_e6181044",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-04-03T16:24:51Z",
+      "side": 1,
+      "message": "not worth fixing build test failures prior to final release. Hopefully those will be fixed by then.",
+      "revId": "6fad140aac5c59da51e9514c3494b3587f1e2a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
