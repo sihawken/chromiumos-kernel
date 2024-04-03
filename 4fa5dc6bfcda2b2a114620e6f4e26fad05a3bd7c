@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57883411_c72cd204",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2024-04-03T21:30:44Z",
+      "side": 1,
+      "message": "Are you planning to land revert of crrev.com/c/5278200 together with this CL?",
+      "revId": "4fa5dc6bfcda2b2a114620e6f4e26fad05a3bd7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
