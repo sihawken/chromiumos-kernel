@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e7b2ac_e8c0228d",
+        "filename": "drivers/gpu/drm/display/drm_dp_tunnel.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-04-04T15:31:31Z",
+      "side": 1,
+      "message": "The build error is coming from here:\n\n```\n/mnt/host/source/src/third_party/kernel/v6.1/drivers/gpu/drm/display/drm_dp_tunnel.c:1922:46: error: \n      too many arguments to function call, expected 2, have 3\n 1922 |         ref_tracker_dir_init(\u0026mgr-\u003eref_tracker, 16, \"dptun\");\n```\n\nThis change was backported from a newer kernel version where `ref_tracker_dir_init` takes 3 arguments, where it only takes 2 arguments in the chromeos-6.1 kernel.",
+      "range": {
+        "startLine": 1922,
+        "startChar": 1,
+        "endLine": 1922,
+        "endChar": 21
+      },
+      "revId": "257e6d064400e102f1800438ae0d443956e5a217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
