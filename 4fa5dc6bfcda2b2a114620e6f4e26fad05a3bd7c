@@ -34,6 +34,24 @@
       "parentUuid": "57883411_c72cd204",
       "revId": "4fa5dc6bfcda2b2a114620e6f4e26fad05a3bd7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce003484_40451c4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2024-04-04T00:09:56Z",
+      "side": 1,
+      "message": "6.6 kernel does not have crrev.com/c/5278200. Only 6.1 kernel has. This patch needs backporting to 6.1 kernel. I will upload the backported patch tomorrow along with the revert.\n\n\u003e would that also possibly decrease chances of failed allocs?\n\nUnfortunately not. I tried that in dedede and the issue still happened with that. A test run of 40 minutes was successful. But the second run of the same test hit the failure.",
+      "parentUuid": "5d141d33_e8f657d5",
+      "revId": "4fa5dc6bfcda2b2a114620e6f4e26fad05a3bd7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
