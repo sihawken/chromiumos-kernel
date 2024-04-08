@@ -432,6 +432,8 @@ static int sof_ipc3_set_get_data(struct snd_sof_dev *sdev, void *data, size_t da
 		return -EINVAL;
 	}
 
+
+	
 	/* send normal size ipc in one part */
 	if (cdata->rhdr.hdr.size <= ipc->max_payload_size)
 		return sof_ipc3_tx_msg(sdev, cdata, cdata->rhdr.hdr.size,
@@ -476,6 +478,8 @@ static int sof_ipc3_set_get_data(struct snd_sof_dev *sdev, void *data, size_t da
 	/* copy the header data */
 	memcpy(cdata_chunk, cdata, hdr_bytes);
 
+	//printk("cdata_chunk:%d %d %d %d hdr_bytes %d\n",cdata_chunk->data->data[0], cdata->data->data[0], cdata_chunk->data->data[1], cdata->data->data[1], (int)hdr_bytes);
+
 	/* Serialise IPC TX */
 	mutex_lock(&sdev->ipc->tx_mutex);
 
@@ -490,6 +494,8 @@ static int sof_ipc3_set_get_data(struct snd_sof_dev *sdev, void *data, size_t da
 
 		if (set)
 			memcpy(dst, src + offset, send_bytes);
+
+
 
 		ret = ipc3_tx_msg_unlocked(sdev->ipc,
 					   cdata_chunk, cdata_chunk->rhdr.hdr.size,
