@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1171a7f8_367cae19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-04-08T09:15:39Z",
+      "side": 1,
+      "message": "Overall diff from downstream\n\n```\ndiff --git a/drivers/virtio/virtio_balloon.c b/drivers/virtio/virtio_balloon.c\nindex 400acd88f022..5bc7eeb61eb8 100644\n--- a/drivers/virtio/virtio_balloon.c\n+++ b/drivers/virtio/virtio_balloon.c\n@@ -129,7 +129,7 @@ struct virtio_balloon {\n \n        /* State for keeping the wakeup_source active while adjusting the balloon */\n        spinlock_t adjustment_lock;\n-       u32 adjustment_seqno;\n+       bool adjustment_signal_pending;\n        bool adjustment_in_progress;\n };\n \n@@ -460,24 +460,24 @@ static void start_update_balloon_size(struct virtio_balloon *vb)\n        unsigned long flags;\n \n        spin_lock_irqsave(\u0026vb-\u003eadjustment_lock, flags);\n-       vb-\u003eadjustment_seqno++;\n+       vb-\u003eadjustment_signal_pending \u003d true;\n        if (!vb-\u003eadjustment_in_progress) {\n                vb-\u003eadjustment_in_progress \u003d true;\n-               pm_stay_awake(\u0026vb-\u003evdev-\u003edev);\n+               pm_stay_awake(vb-\u003evdev-\u003edev.parent);\n        }\n        spin_unlock_irqrestore(\u0026vb-\u003eadjustment_lock, flags);\n \n        queue_work(system_freezable_wq, \u0026vb-\u003eupdate_balloon_size_work);\n }\n \n-static void end_update_balloon_size(struct virtio_balloon *vb, u32 seqno)\n+static void end_update_balloon_size(struct virtio_balloon *vb)\n {\n-       spin_lock(\u0026vb-\u003eadjustment_lock);\n-       if (vb-\u003eadjustment_seqno \u003d\u003d seqno \u0026\u0026 vb-\u003eadjustment_in_progress) {\n+       spin_lock_irq(\u0026vb-\u003eadjustment_lock);\n+       if (!vb-\u003eadjustment_signal_pending \u0026\u0026 vb-\u003eadjustment_in_progress) {\n                vb-\u003eadjustment_in_progress \u003d false;\n-               pm_relax(\u0026vb-\u003evdev-\u003edev);\n+               pm_relax(vb-\u003evdev-\u003edev.parent);\n        }\n-       spin_unlock(\u0026vb-\u003eadjustment_lock);\n+       spin_unlock_irq(\u0026vb-\u003eadjustment_lock);\n }\n \n static void virtballoon_changed(struct virtio_device *vdev)\n@@ -515,14 +515,13 @@ static void update_balloon_size_func(struct work_struct *work)\n {\n        struct virtio_balloon *vb;\n        s64 diff;\n-       u32 seqno;\n \n        vb \u003d container_of(work, struct virtio_balloon,\n                          update_balloon_size_work);\n \n-       spin_lock(\u0026vb-\u003eadjustment_lock);\n-       seqno \u003d vb-\u003eadjustment_seqno;\n-       spin_unlock(\u0026vb-\u003eadjustment_lock);\n+       spin_lock_irq(\u0026vb-\u003eadjustment_lock);\n+       vb-\u003eadjustment_signal_pending \u003d false;\n+       spin_unlock_irq(\u0026vb-\u003eadjustment_lock);\n \n        diff \u003d towards_target(vb);\n \n@@ -537,7 +536,7 @@ static void update_balloon_size_func(struct work_struct *work)\n        if (diff)\n                queue_work(system_freezable_wq, work);\n        else\n-               end_update_balloon_size(vb, seqno);\n+               end_update_balloon_size(vb);\n }\n \n static int init_vqs(struct virtio_balloon *vb)\n@@ -1045,7 +1044,6 @@ static int virtballoon_probe(struct virtio_device *vdev)\n        }\n \n        spin_lock_init(\u0026vb-\u003eadjustment_lock);\n-       device_set_wakeup_capable(\u0026vb-\u003evdev-\u003edev, true);\n \n        virtio_device_ready(vdev);\n```",
+      "revId": "8400145b41360bd44d9a4f822cef6f512f11b166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
