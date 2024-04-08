@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd479f8_d7cfc657",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2024-04-08T01:30:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "566d1d81_1428435d",
+      "range": {
+        "startLine": 3,
+        "startChar": 17,
+        "endLine": 3,
+        "endChar": 21
+      },
+      "revId": "2da45eaf7c36a9138e7c0f0586fce36b8febe862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "316c6996_199e7075",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8690f5b9_7e8efdc4",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2024-04-08T01:30:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "316c6996_199e7075",
+      "range": {
+        "startLine": 4,
+        "startChar": 3,
+        "endLine": 4,
+        "endChar": 45
+      },
+      "revId": "2da45eaf7c36a9138e7c0f0586fce36b8febe862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdcd5581_04d29e47",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-03-28T19:07:58Z",
       "side": 1,
       "message": "please use _INIT_DCS_CMD and _INIT_DELAY_CMD to avoid increasing kernel size too much. you can copy the macros from boe-tv101 driver.",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 23
+      },
+      "revId": "2da45eaf7c36a9138e7c0f0586fce36b8febe862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2b18fad_4c3d3beb",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2024-04-08T01:30:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdcd5581_04d29e47",
       "range": {
         "startLine": 56,
         "startChar": 1,
