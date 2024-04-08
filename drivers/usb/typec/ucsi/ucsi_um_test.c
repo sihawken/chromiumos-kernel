@@ -363,6 +363,7 @@ ssize_t ucsi_um_test_device_write(struct file *fd, const char __user *ubuf,
 			}
 
 		if (!comp_found) {
+			mutex_unlock(&udata->lock);
 			pr_err("Didn't find the completion to signal the waiter.");
 			devm_kfree(udata->dev, msg);
 			return -ENOENT;
