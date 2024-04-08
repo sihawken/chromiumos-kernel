@@ -126,6 +126,9 @@ static int ucsi_um_test_read(struct ucsi *ucsi, unsigned int offset, void *val,
 	wake_up_interruptible(&udata->read_q);
 
 	if (!wait_for_completion_timeout(&comp->comp, tmo)) {
+		mutex_lock(&udata->lock);
+		list_del(&comp->list);
+		mutex_unlock(&udata->lock);
 		ret = -ETIMEDOUT;
 		goto end;
 	}
