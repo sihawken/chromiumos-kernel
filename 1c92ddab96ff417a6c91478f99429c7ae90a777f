@@ -33,6 +33,24 @@
       "message": "Also don\u0027t forget the binding patch. I didn\u0027t see it in this chain.",
       "revId": "1c92ddab96ff417a6c91478f99429c7ae90a777f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c265f5_a1b244a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2024-04-09T03:40:31Z",
+      "side": 1,
+      "message": "dt-binding: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5437597/1",
+      "parentUuid": "c31cab67_25e2b112",
+      "revId": "1c92ddab96ff417a6c91478f99429c7ae90a777f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
