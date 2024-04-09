@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c684fdeb_7f8506a8",
+        "filename": "Documentation/devicetree/bindings/display/panel/kingdisplay,kd101ne3-40ti.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-04-09T03:51:59Z",
+      "side": 1,
+      "message": "driver said \"Panels based on the Ilitek ILI2900 display controller.\"  can you check which is correct? Also it\u0027s a King Display KD035G6-40TI why does it based on ilitek?",
+      "range": {
+        "startLine": 10,
+        "startChar": 47,
+        "endLine": 10,
+        "endChar": 72
+      },
+      "revId": "233e631ed8f210256dfec8815b8e7fe947b0bf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d53e4468_2b918ca3",
+        "filename": "Documentation/devicetree/bindings/display/panel/kingdisplay,kd101ne3-40ti.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-04-09T03:51:59Z",
+      "side": 1,
+      "message": "true",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "233e631ed8f210256dfec8815b8e7fe947b0bf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18333f9a_5bb8d273",
+        "filename": "Documentation/devicetree/bindings/display/panel/kingdisplay,kd101ne3-40ti.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-04-09T03:51:59Z",
+      "side": 1,
+      "message": "rotation: true",
+      "revId": "233e631ed8f210256dfec8815b8e7fe947b0bf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3234ca0f_505a59aa",
+        "filename": "Documentation/devicetree/bindings/display/panel/kingdisplay,kd101ne3-40ti.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-04-09T03:51:59Z",
+      "side": 1,
+      "message": "rotation normally is not required. It\u0027s optional property.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "233e631ed8f210256dfec8815b8e7fe947b0bf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09660862_a4db5831",
+        "filename": "Documentation/devicetree/bindings/display/panel/kingdisplay,kd101ne3-40ti.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-04-09T03:51:59Z",
+      "side": 1,
+      "message": "dsi",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 9
+      },
+      "revId": "233e631ed8f210256dfec8815b8e7fe947b0bf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd909645_86029b65",
+        "filename": "Documentation/devicetree/bindings/display/panel/kingdisplay,kd101ne3-40ti.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-04-09T03:51:59Z",
+      "side": 1,
+      "message": "remove status.",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "233e631ed8f210256dfec8815b8e7fe947b0bf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25d512df_d2cd62ee",
+        "filename": "Documentation/devicetree/bindings/display/panel/kingdisplay,kd101ne3-40ti.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-04-09T03:51:59Z",
+      "side": 1,
+      "message": "should be space, not tab. Same applies to the below lines.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "233e631ed8f210256dfec8815b8e7fe947b0bf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
