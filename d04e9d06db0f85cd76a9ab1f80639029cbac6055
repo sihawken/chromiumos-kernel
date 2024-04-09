@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b56f6126_f61feee2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-04-09T05:01:08Z",
+      "side": 1,
+      "message": "I\u0027d probably pick the bindings too, but not sure if it really matters...",
+      "revId": "d04e9d06db0f85cd76a9ab1f80639029cbac6055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
