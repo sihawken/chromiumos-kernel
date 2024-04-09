@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d9869d1_a2c955d2",
+        "filename": "Documentation/devicetree/bindings/display/panel/kingdisplay,kd101ne3-40ti.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2024-04-09T07:06:20Z",
+      "side": 1,
+      "message": "hi Hsin \nThe King Display based on the JD9365DA controller, and I have already corrected it in the driver.",
+      "parentUuid": "c684fdeb_7f8506a8",
+      "range": {
+        "startLine": 10,
+        "startChar": 47,
+        "endLine": 10,
+        "endChar": 72
+      },
+      "revId": "233e631ed8f210256dfec8815b8e7fe947b0bf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d53e4468_2b918ca3",
         "filename": "Documentation/devicetree/bindings/display/panel/kingdisplay,kd101ne3-40ti.yaml",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-09T03:51:59Z",
       "side": 1,
       "message": "true",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "233e631ed8f210256dfec8815b8e7fe947b0bf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "128bbe3d_9e5c6214",
+        "filename": "Documentation/devicetree/bindings/display/panel/kingdisplay,kd101ne3-40ti.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2024-04-09T07:06:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d53e4468_2b918ca3",
       "range": {
         "startLine": 26,
         "startChar": 16,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0599a06_4e5a1269",
+        "filename": "Documentation/devicetree/bindings/display/panel/kingdisplay,kd101ne3-40ti.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2024-04-09T07:06:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18333f9a_5bb8d273",
+      "revId": "233e631ed8f210256dfec8815b8e7fe947b0bf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3234ca0f_505a59aa",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a20f475f_788e946a",
+        "filename": "Documentation/devicetree/bindings/display/panel/kingdisplay,kd101ne3-40ti.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2024-04-09T07:06:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3234ca0f_505a59aa",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "233e631ed8f210256dfec8815b8e7fe947b0bf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09660862_a4db5831",
@@ -100,6 +190,30 @@
       "writtenOn": "2024-04-09T03:51:59Z",
       "side": 1,
       "message": "dsi",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 9
+      },
+      "revId": "233e631ed8f210256dfec8815b8e7fe947b0bf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "363a728c_04b36207",
+        "filename": "Documentation/devicetree/bindings/display/panel/kingdisplay,kd101ne3-40ti.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2024-04-09T07:06:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09660862_a4db5831",
       "range": {
         "startLine": 43,
         "startChar": 4,
@@ -146,6 +260,54 @@
       "writtenOn": "2024-04-09T03:51:59Z",
       "side": 1,
       "message": "should be space, not tab. Same applies to the below lines.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "233e631ed8f210256dfec8815b8e7fe947b0bf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23250d56_1237de30",
+        "filename": "Documentation/devicetree/bindings/display/panel/kingdisplay,kd101ne3-40ti.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2024-04-09T07:06:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd909645_86029b65",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "233e631ed8f210256dfec8815b8e7fe947b0bf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "478c93fb_6a362e7c",
+        "filename": "Documentation/devicetree/bindings/display/panel/kingdisplay,kd101ne3-40ti.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2024-04-09T07:06:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25d512df_d2cd62ee",
       "range": {
         "startLine": 44,
         "startChar": 0,
