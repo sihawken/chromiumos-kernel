@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a56a498e_f2f25246",
+        "filename": "Documentation/devicetree/bindings/display/panel/kingdisplay,kd101ne3-40ti.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-04-09T07:08:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7d9869d1_a2c955d2",
+      "range": {
+        "startLine": 10,
+        "startChar": 47,
+        "endLine": 10,
+        "endChar": 72
+      },
+      "revId": "233e631ed8f210256dfec8815b8e7fe947b0bf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d53e4468_2b918ca3",
