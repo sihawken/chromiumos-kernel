@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32e8493e_3a1e3fee",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 54
+      },
+      "lineNbr": 2333,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-04-09T05:08:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f9c3afa_1933a908",
+      "range": {
+        "startLine": 2333,
+        "startChar": 3,
+        "endLine": 2333,
+        "endChar": 49
+      },
+      "revId": "dfa69e0d40891b7a2e307f62f967928c3196e646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d0dacc8_92eef66a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
         "patchSetId": 54
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-26T02:03:40Z",
       "side": 1,
       "message": "Should we also drop the sv nodes in the DT?",
+      "range": {
+        "startLine": 2690,
+        "startChar": 2,
+        "endLine": 2690,
+        "endChar": 8
+      },
+      "revId": "dfa69e0d40891b7a2e307f62f967928c3196e646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "459564d0_70dad335",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 54
+      },
+      "lineNbr": 2690,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-04-09T05:08:20Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "3d0dacc8_92eef66a",
       "range": {
         "startLine": 2690,
         "startChar": 2,
