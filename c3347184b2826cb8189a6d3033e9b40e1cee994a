@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e196d9a_da250dd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 86
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-10T04:19:24Z",
+      "side": 1,
+      "message": "And fix the indentation given this CL needs some update anyway",
+      "revId": "c3347184b2826cb8189a6d3033e9b40e1cee994a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3684d15_4d35c11c",
@@ -36,6 +53,29 @@
         "startChar": 14,
         "endLine": 2420,
         "endChar": 24
+      },
+      "revId": "c3347184b2826cb8189a6d3033e9b40e1cee994a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b20f2926_540918ce",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 86
+      },
+      "lineNbr": 2428,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-10T04:19:24Z",
+      "side": 1,
+      "message": "improper indentation, use 8-space tabs",
+      "range": {
+        "startLine": 2428,
+        "startChar": 5,
+        "endLine": 2428,
+        "endChar": 7
       },
       "revId": "c3347184b2826cb8189a6d3033e9b40e1cee994a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
