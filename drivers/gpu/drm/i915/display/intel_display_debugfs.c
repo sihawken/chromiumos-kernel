@@ -598,6 +598,15 @@ static void intel_crtc_info(struct seq_file *m, struct intel_crtc *crtc)
 		   DRM_RECT_ARG(&crtc_state->pipe_src),
 		   str_yes_no(crtc_state->dither), crtc_state->pipe_bpp);
 
+	if (crtc_state->dsc.compression_enable)
+		seq_printf(m, "\tDSC version=%d.%d, compressed-bpp=" BPP_X16_FMT ", slice count=%d, width=%d, height=%d\n",
+			   crtc_state->dsc.config.dsc_version_major,
+			   crtc_state->dsc.config.dsc_version_minor,
+			   BPP_X16_ARGS(crtc_state->dsc.compressed_bpp_x16),
+			   crtc_state->dsc.slice_count,
+			   crtc_state->dsc.config.slice_width,
+			   crtc_state->dsc.config.slice_height);
+
 	intel_scaler_info(m, crtc);
 
 	if (crtc_state->bigjoiner_pipes)
