@@ -34,6 +34,24 @@
       "parentUuid": "70e40636_b46a57e9",
       "revId": "050320eb510fbb77c2e30d3c164bcb7d0082f76e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc7d63a_c00325b6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-04-10T07:06:34Z",
+      "side": 1,
+      "message": "Got it.",
+      "parentUuid": "67c248e7_2b1c306a",
+      "revId": "050320eb510fbb77c2e30d3c164bcb7d0082f76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
