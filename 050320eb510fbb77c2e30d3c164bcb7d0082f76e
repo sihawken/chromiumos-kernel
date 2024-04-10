@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70e40636_b46a57e9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-04-10T03:40:40Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tscp_mem_reserved: scp-mem-region {\n```\n\nAnd maybe fix up the other entries, either together or in a separate CL?",
+      "revId": "050320eb510fbb77c2e30d3c164bcb7d0082f76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
