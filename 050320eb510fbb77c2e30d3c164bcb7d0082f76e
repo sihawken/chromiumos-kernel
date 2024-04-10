@@ -16,6 +16,24 @@
       "message": "```suggestion\n\t\tscp_mem_reserved: scp-mem-region {\n```\n\nAnd maybe fix up the other entries, either together or in a separate CL?",
       "revId": "050320eb510fbb77c2e30d3c164bcb7d0082f76e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67c248e7_2b1c306a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-10T06:07:11Z",
+      "side": 1,
+      "message": "Yeah I\u0027ve thought about that, but we once broke the camera because it relies on a hardcoded node name: https://source.corp.google.com/h/chromium/chromiumos/codesearch/+/main:src/third_party/libcamera/mtkisp7/src/libcamera/dma_heaps.cpp;l\u003d24\n\nSo now I\u0027m afraid that it might happen again and waste more time before FSI.\n\nI personally want to avoid such breakages for now until we get everything settles down and have more time to verify these kind of dependencies carefully, and that\u0027s why I left it as-is.\n\nWe need to polish the device tree before sending it to upstream anyway so we can do that by then.",
+      "parentUuid": "70e40636_b46a57e9",
+      "revId": "050320eb510fbb77c2e30d3c164bcb7d0082f76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
