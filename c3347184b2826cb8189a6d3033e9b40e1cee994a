@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b38b1179_c51fb762",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 86
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-10T04:10:11Z",
+      "side": 1,
+      "message": "Looks okay except the node naming style.",
+      "revId": "c3347184b2826cb8189a6d3033e9b40e1cee994a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3684d15_4d35c11c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 86
+      },
+      "lineNbr": 2420,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-10T04:10:11Z",
+      "side": 1,
+      "message": "https://docs.kernel.org/devicetree/bindings/dts-coding-style.html#naming-and-valid-characters\n\nnode names should use dash `-` instead of underscore `_`.",
+      "range": {
+        "startLine": 2420,
+        "startChar": 14,
+        "endLine": 2420,
+        "endChar": 24
+      },
+      "revId": "c3347184b2826cb8189a6d3033e9b40e1cee994a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2883bbe8_84e208d8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 86
+      },
+      "lineNbr": 2440,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-10T04:10:11Z",
+      "side": 1,
+      "message": "same, and below",
+      "range": {
+        "startLine": 2440,
+        "startChar": 2,
+        "endLine": 2440,
+        "endChar": 11
+      },
+      "revId": "c3347184b2826cb8189a6d3033e9b40e1cee994a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
