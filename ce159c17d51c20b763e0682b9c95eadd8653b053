@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80fd6c5a_df2ef3c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-04-11T23:06:38Z",
+      "side": 1,
+      "message": "Looks like this relation chain is failing to build:\n\n```\n/mnt/host/source/src/third_party/kernel/v6.6/drivers/net/wireless/ath/ath11k/mac.c:7652:30: error: \n      use of undeclared identifier \u0027IEEE80211_CHAN_PSD\u0027\n 7652 |         if (chan_def-\u003echan-\u003eflags \u0026 IEEE80211_CHAN_PSD) {\n      |                                     ^\n  CC [M]  drivers/i2c/busses/i2c-emev2.o\n/mnt/host/source/src/third_party/kernel/v6.6/drivers/net/wireless/ath/ath11k/mac.c:7824:22: error: \n      use of undeclared identifier \u0027IEEE80211_CHAN_PSD\u0027\n 7824 |                         if (chan-\u003eflags \u0026 IEEE80211_CHA  CC [M]  sound/soc/sof/intel/hda.o\n  CC [M]  drivers/net/wireless/mediatek/mt76/pci.o\nN_PSD) {\n      |                                           ^\n/mnt/host/source/src/third_party/kernel/v6.6/drivers/net/wireless/ath/ath11k/mac.c:7834:29: error: \n      no member named \u0027psd\u0027 in \u0027struct ieee80211_channel\u0027\n 7834 |                                         psd_power \u003d temp_chan-\u003epsd;\n      |                                                     ~~~~~~~~~  ^\n/mnt/host/source/src/third_party/kernel/v6.6/drivers/net/wireless/ath/ath11k/mac.c:7849:29: error: \n      no member named \u0027psd\u0027 in \u0027struct ieee80211_channel\u0027\n 7849 |                                         psd_power \u003d temp_chan-\u003epsd;\n      |                                                     ~~~~~~~~~  ^\n/mnt/host/source/src/third_party/kernel/v6.6/drivers/net/wireless/ath/ath11k/mac.c:7893:22: error: \n      use of undeclared identifier \u0027IEEE80211_CHAN_PSD\u0027\n 7893 |                         if (chan-\u003eflags \u0026 IEEE80211_CHAN_PSD) {\n      |                                           ^\n/mnt/host/source/src/third_party/kernel/v6.6/drivers/net/wireless/ath/ath11k/mac.c:7901:28: error: \n      no member named \u0027psd\u0027 in \u0027struct ieee80211_channel\u0027\n 7901 |                                 psd_power \u003d temp_chan-\u003epsd;\n      |                                             ~~~~~~~~~  ^\n```",
+      "revId": "ce159c17d51c20b763e0682b9c95eadd8653b053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
