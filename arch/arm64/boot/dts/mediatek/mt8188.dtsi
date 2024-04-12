@@ -1323,6 +1323,27 @@
 			mediatek,gce-events = <CMDQ_SYNC_TOKEN_SECURE_THR_EOF>;
 		};
 
+		emicen: emicen@10219000 {
+			compatible = "mediatek,mt8188-emicen",
+					 "mediatek,common-emicen";
+			reg = <0 0x10219000 0 0x1000>,
+				  <0 0x1021d000 0 0x1000>;
+			mediatek,emi-reg = <&emichn>;
+		};
+
+		emimpu@10226000 {
+			compatible = "mediatek,mt8188-emimpu",
+					 "mediatek,common-emimpu";
+			reg = <0 0x10226000 0 0x1000>,
+				  <0 0x10225000 0 0x1000>;
+			mediatek,emi-reg = <&emicen>;
+			interrupts = <GIC_SPI 214 IRQ_TYPE_LEVEL_HIGH 0>;
+			dump = <0x1f0 0x1f8 0x1fc>;
+			clear = <0x160 0xffffffff 16>,
+				<0x200 0x00000003 16>,
+				<0x1f0 0x80000000 1>;
+		};
+
 		gce1: mailbox@10330000 {
 			compatible = "mediatek,mt8188-gce";
 			reg = <0 0x10330000 0 0x4000>;

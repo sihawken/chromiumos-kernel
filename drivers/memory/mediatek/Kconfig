@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-2.0
+config MEDIATEK_MC
+	bool "MediaTek Memory Controller support"
+	help
+	  Support for the Memory Controller (MC) devices found on
+	  MediaTek(R) SoCs.
+	  This config enables MTK_EMI for EMI drivers.
+
+if MEDIATEK_MC
+
+config MTK_EMI
+	tristate "MediaTek External Memory Interface driver"
+	depends on MEDIATEK_MC
+	help
+	  This selects the MediaTek(R) EMI driver.
+	  Provide the API for MPU registration, EMI MPU violation handling.
+
+endif
