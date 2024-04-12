@@ -16,6 +16,24 @@
       "message": "How did you do the revert of the x86/syscall?  I didn\u0027t see it as part of the v6.6.26 branch, which is the recommended way to revert incoming stable patches.",
       "revId": "a951c921e358aae3bd8068eeb26921af5b228415",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e0ce25e_e337a5ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2024-04-12T21:28:17Z",
+      "side": 1,
+      "message": "Strange. Its in commit eb0f175b3428.",
+      "parentUuid": "05e9c6a4_9b8b6989",
+      "revId": "a951c921e358aae3bd8068eeb26921af5b228415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
