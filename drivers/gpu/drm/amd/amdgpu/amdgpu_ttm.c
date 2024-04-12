@@ -836,6 +836,17 @@ static void amdgpu_ttm_gart_bind(struct amdgpu_device *adev,
 		amdgpu_gart_bind(adev, gtt->offset, ttm->num_pages,
 				 gtt->ttm.dma_address, flags);
 	}
+<<<<<<< HEAD   (d56a5d UPSTREAM: PM: sleep: Restore asynchronous device resume opti)
+=======
+	gtt->bound = true;
+
+gart_bind_fail:
+	if (r)
+		DRM_ERROR("failed to bind %u pages at 0x%08llX\n",
+			  ttm->num_pages, gtt->offset);
+
+	return r;
+>>>>>>> BRANCH (d1fdec Revert "x86/syscall: Don't force use of indirect calls for s)
 }
 
 /*

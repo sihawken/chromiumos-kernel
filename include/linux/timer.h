@@ -183,9 +183,12 @@ extern void add_timer(struct timer_list *timer);
 
 extern int try_to_del_timer_sync(struct timer_list *timer);
 extern int timer_delete_sync(struct timer_list *timer);
+<<<<<<< HEAD   (d56a5d UPSTREAM: PM: sleep: Restore asynchronous device resume opti)
 extern int timer_delete(struct timer_list *timer);
 extern int timer_shutdown_sync(struct timer_list *timer);
 extern int timer_shutdown(struct timer_list *timer);
+=======
+>>>>>>> BRANCH (d1fdec Revert "x86/syscall: Don't force use of indirect calls for s)
 
 /**
  * del_timer_sync - Delete a pending timer and wait for a running callback

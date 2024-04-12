@@ -485,7 +485,10 @@ static unsigned int brcm_avs_cpufreq_get(unsigned int cpu)
 
 	if (!policy)
 		return 0;
+<<<<<<< HEAD   (d56a5d UPSTREAM: PM: sleep: Restore asynchronous device resume opti)
 
+=======
+>>>>>>> BRANCH (d1fdec Revert "x86/syscall: Don't force use of indirect calls for s)
 	priv = policy->driver_data;
 	cpufreq_cpu_put(policy);
 
