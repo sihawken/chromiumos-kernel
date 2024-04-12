@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfccbd3b_5dd5470d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-04-12T16:10:21Z",
+      "side": 1,
+      "message": "Ack. Will merge into Maverick ToT.",
+      "revId": "600d179278fdee24cb8700d19d4ac6972d4c56df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
