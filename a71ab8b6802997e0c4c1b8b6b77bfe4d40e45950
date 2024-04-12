@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae71fa6_1e0110b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377951
+      },
+      "writtenOn": "2024-04-12T21:24:40Z",
+      "side": 1,
+      "message": "Please wait on this merge.\nthe cdc-wdm patch is breaking cellular devices.\nWe have reverted that CL on 6.1 and 6.6\nb/333513074",
+      "revId": "a71ab8b6802997e0c4c1b8b6b77bfe4d40e45950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
