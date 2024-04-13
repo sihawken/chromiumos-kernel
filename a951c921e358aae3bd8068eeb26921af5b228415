@@ -51,6 +51,24 @@
       "message": "That sha eb0f175b is the commit we are trying to revert. I was wondering where is the revert commit?  It should look something like:  https://crrev.com/d1fdec8a08489cbe4b4b7190019faf6e5b2eb781 and be the second parent of the merge. Maybe you have squashed it into the merge?",
       "revId": "a951c921e358aae3bd8068eeb26921af5b228415",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "153f1b4a_01cc8589",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2024-04-13T00:46:43Z",
+      "side": 1,
+      "message": "Thanks for pointing out. I corrected it.",
+      "parentUuid": "28238a2b_c733523c",
+      "revId": "a951c921e358aae3bd8068eeb26921af5b228415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
