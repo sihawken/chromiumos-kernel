@@ -33,6 +33,23 @@
       "message": "Yup, we have it covered in this merge. See a bit down in the commit message:\n\nChanges applied on top of \u0027v5.15.154\u0027 prior to merge:\n    cd5e18b1fdf1 Revert \"usb: cdc-wdm: close race between read and workqueue\"",
       "revId": "9ecc16d2d894529c2bd667f405243d2ef158e640",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52f44178_6e81e96d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-04-15T15:03:17Z",
+      "side": 1,
+      "message": "As an additional comment on this release: it is known to introduce fanotify issues. The culprit patch is known and can be reverted w/o waiting for a future stable release if needed.",
+      "revId": "9ecc16d2d894529c2bd667f405243d2ef158e640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
