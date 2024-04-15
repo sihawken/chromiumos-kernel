@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8a893c_319a7657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529893
+      },
+      "writtenOn": "2024-04-15T23:51:34Z",
+      "side": 1,
+      "message": "The patch link is https://lore.kernel.org/all/BYAPR02MB54302CD5FF7C8C38710A4B83E02F9@BYAPR02MB5430.namprd02.prod.outlook.com/T/\nThis patch was submitted upstream on 2022-02-07, but not accepted yet. I searched kernel/upstream, this patch has not been applied. Not sure if it is really required.",
+      "revId": "85d65da2bb6989693520c075cc7e68490323fbaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
