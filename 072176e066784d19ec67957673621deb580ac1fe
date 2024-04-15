@@ -16,6 +16,24 @@
       "message": "If we do merge this soon, will we revert the one problematic patch as suggested in CL:5407840?",
       "revId": "072176e066784d19ec67957673621deb580ac1fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf61387c_e4ce1328",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2024-04-15T13:52:38Z",
+      "side": 1,
+      "message": "Yup, we have that covered. Just look a bit down in the commit message:\n\nChanges applied on top of \u0027v5.10.215\u0027 prior to merge:\n    e51627a49063 Revert \"usb: cdc-wdm: close race between read and workqueue\"\n    \nI\u0027ll add that bugid to this merge so it\u0027s better documented.",
+      "parentUuid": "8aa710f2_c928de90",
+      "revId": "072176e066784d19ec67957673621deb580ac1fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
