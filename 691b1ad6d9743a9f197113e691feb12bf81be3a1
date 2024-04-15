@@ -16,6 +16,24 @@
       "message": "Drop all these in the change that introduces `imgsys_fw` node",
       "revId": "691b1ad6d9743a9f197113e691feb12bf81be3a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a6298c_56f58a53",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 100
+      },
+      "lineNbr": 2416,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-15T04:02:03Z",
+      "side": 0,
+      "message": "Sorry nvm I guess I misunderstood this part in the beginning. These are separated and moved into other nodes so it\u0027s actually fine.",
+      "parentUuid": "a3706c3f_c518604b",
+      "revId": "691b1ad6d9743a9f197113e691feb12bf81be3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
