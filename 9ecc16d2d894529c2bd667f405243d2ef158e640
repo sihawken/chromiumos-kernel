@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c1d6d5f_ac1a7c73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2024-04-15T13:45:28Z",
+      "side": 1,
+      "message": "If we do merge this soon, will we revert the one problematic patch as suggested in CL:5407840?",
+      "revId": "9ecc16d2d894529c2bd667f405243d2ef158e640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
