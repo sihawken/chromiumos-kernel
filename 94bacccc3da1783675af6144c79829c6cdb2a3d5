@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7388180_39444de0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-04-15T21:28:01Z",
+      "side": 1,
+      "message": "When I try it in chromeos8-row5-rack2-host10, one of the nvmems returns 0 😞\n\nI can also see:\n```\n[    0.970109] CAM_ERR: CAM-EEPROM: cam_eeprom_read_memory: 123 read failed rc -14\n[    0.970112] CAM_ERR: CAM-EEPROM: cam_eeprom_nvmem_read: 1090 read_eeprom_memory failed -14\n```\n\nThe smoke test is still ok though",
+      "revId": "94bacccc3da1783675af6144c79829c6cdb2a3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
