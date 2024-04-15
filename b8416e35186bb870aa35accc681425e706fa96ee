@@ -46,6 +46,29 @@
       },
       "revId": "b8416e35186bb870aa35accc681425e706fa96ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7825d37a_6d3f1591",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_eeprom/cam_eeprom_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-04-15T15:26:47Z",
+      "side": 1,
+      "message": "Shouldn\u0027t `CAM_EEPROM_INIT` be set after we call `cam_eeprom_init`?\n\nMore importantly, this calls `cam_eeprom_init_subdev()` using not fully initialized `e_ctrl`, specifically `-\u003envmem` is not set. Is this safe? Can `cam_eeprom_init_nvmem()` be called before `cam_eeprom_init_subdev()`?",
+      "range": {
+        "startLine": 551,
+        "startChar": 0,
+        "endLine": 553,
+        "endChar": 47
+      },
+      "revId": "b8416e35186bb870aa35accc681425e706fa96ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
