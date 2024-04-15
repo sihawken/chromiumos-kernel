@@ -69,6 +69,30 @@
       },
       "revId": "b8416e35186bb870aa35accc681425e706fa96ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63f2fd99_c52f37e6",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_eeprom/cam_eeprom_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-04-15T15:52:49Z",
+      "side": 1,
+      "message": "`CAM_EEPROM_INIT` is just used by `cam_eeprom_shutdown()`, so I guess it is safe the way it is. But it looks nicer if I move it after cam_eeprom_init_nvmem().\n\nAll that said... I guess there is no point in reordering the probe if we have to end up analyzing lots  of code.\n\nLet me send a v2, without the init reorder. Thanks :)",
+      "parentUuid": "7825d37a_6d3f1591",
+      "range": {
+        "startLine": 551,
+        "startChar": 0,
+        "endLine": 553,
+        "endChar": 47
+      },
+      "revId": "b8416e35186bb870aa35accc681425e706fa96ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
