@@ -325,8 +325,8 @@ static void __vb2_buf_dmabuf_put(struct vb2_buffer *vb)
 {
 	unsigned int i;
 
-	for (i = 0; i < VB2_MAX_PLANES; ++i)
-		__vb2_plane_dmabuf_put(vb, &vb->planes[VB2_MAX_PLANES - 1 - i]);
+	for (i = 0; i < vb->num_planes; ++i)
+		__vb2_plane_dmabuf_put(vb, &vb->planes[vb->num_planes - 1 - i]);
 }
 
 /*
@@ -1365,7 +1365,8 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
 		}
 
 		/* Skip the plane if already verified */
-		if (dbuf == vb->planes[plane].dbuf)
+		if (dbuf == vb->planes[plane].dbuf &&
+		    vb->planes[plane].length == planes[plane].length)
 			continue;
 
 		dprintk(q, 3, "buffer for plane %d changed\n", plane);
