@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90d72891_a6f93979",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2024-04-16T00:57:45Z",
+      "side": 1,
+      "message": "Reverted \"usb: cdc-wdm: close race between read and workqueue\"",
+      "revId": "42e28920a969a80f5df8f11a8f03d2f93cd5f0ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
