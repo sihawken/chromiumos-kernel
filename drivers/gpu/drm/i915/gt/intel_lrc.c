@@ -4909,8 +4909,15 @@ gen12_emit_fini_breadcrumb_rcs(struct i915_request *request, u32 *cs)
 
 static void execlists_park(struct intel_engine_cs *engine)
 {
+<<<<<<< HEAD   (158b46 UPSTREAM: Bluetooth: hci_core: Fix missing instances using H)
 	cancel_timer(&engine->execlists.timer);
 	cancel_timer(&engine->execlists.preempt);
+=======
+	del_timer(&engine->execlists.timer);
+
+	/* Reset upon idling, or we may delay the busy wakeup. */
+	WRITE_ONCE(engine->execlists.queue_priority_hint, INT_MIN);
+>>>>>>> BRANCH (82d43f Revert "usb: cdc-wdm: close race between read and workqueue")
 }
 
 void intel_execlists_set_default_submission(struct intel_engine_cs *engine)
