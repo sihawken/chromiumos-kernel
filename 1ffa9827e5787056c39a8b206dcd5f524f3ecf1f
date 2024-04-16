@@ -16,6 +16,24 @@
       "message": "Maybe you can add according to the dt-bindings provided by ARM, the compatible string of Mali OPP table should be \"operating-points-v2\", \"operating-points-v2-mali\".",
       "revId": "1ffa9827e5787056c39a8b206dcd5f524f3ecf1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d40f8de5_aeabefd0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-04-16T08:00:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14ebc8cb_972900e6",
+      "revId": "1ffa9827e5787056c39a8b206dcd5f524f3ecf1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
