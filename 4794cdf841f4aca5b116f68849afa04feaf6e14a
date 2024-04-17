@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2865a438_08b5496c",
+        "filename": "include/uapi/linux/videodev2.h",
+        "patchSetId": 64
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-04-17T08:46:53Z",
+      "side": 1,
+      "message": "Is this line intended here? I think it belongs to another patch.",
+      "revId": "4794cdf841f4aca5b116f68849afa04feaf6e14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
