@@ -46,6 +46,30 @@
       },
       "revId": "ac45ec22b74ce3fcf5b8909838b48b25d0d31040",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49be5f9d_d8eef415",
+        "filename": "drivers/media/common/videobuf2/videobuf2-core.c",
+        "patchSetId": 63
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-17T07:08:49Z",
+      "side": 1,
+      "message": "Thanks Yunke for spotting this.\n\nGiven the time we left for cleaning up ToT, I don\u0027t think we have time to wait for the next revision... I\u0027d personally like to take it into 6.1 and report this in the patch series concurrently (which I can do that, but you are the one who caught this... it\u0027s up to you)\n\nwhat do you think?",
+      "parentUuid": "d413da9c_6469cfc3",
+      "range": {
+        "startLine": 1020,
+        "startChar": 52,
+        "endLine": 1020,
+        "endChar": 80
+      },
+      "revId": "ac45ec22b74ce3fcf5b8909838b48b25d0d31040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
