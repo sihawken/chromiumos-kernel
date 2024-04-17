@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d65e52ce_b824723d",
+        "filename": "drivers/media/common/videobuf2/videobuf2-core.c",
+        "patchSetId": 63
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-17T04:28:45Z",
+      "side": 1,
+      "message": "warning: comparison between \u0027enum vb2_memory\u0027 and \u0027enum v4l2_memory\u0027 [-Wenum-compare]\n\nI guess this should be VB2_MEMORY_DMABUF?",
+      "range": {
+        "startLine": 1020,
+        "startChar": 52,
+        "endLine": 1020,
+        "endChar": 80
+      },
+      "revId": "ac45ec22b74ce3fcf5b8909838b48b25d0d31040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
