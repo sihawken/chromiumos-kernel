@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf15c9b7_6122eede",
+        "filename": "arch/arm64/boot/dts/freescale/imx8-ss-conn.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2024-04-18T22:20:57Z",
+      "side": 0,
+      "message": "repo sync before merge same goes for the other branches.",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 33
+      },
+      "revId": "fd143f673bfafeb366e3b40beea4ce24eac7816b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
