@@ -33,6 +33,24 @@
       "message": "Did you try backporting upstream commit 726a09c1b689 as alternative ?",
       "revId": "ddad4a1f2a86031f70cb8b77d183af8c0ab43c4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c8054f_4872591d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2024-04-18T15:23:11Z",
+      "side": 1,
+      "message": "yes, together with `7c251b372193 media: v4l: Add a helper for setting up link-frequencies control` but unfortunately it doesn\u0027t help",
+      "parentUuid": "69e49d9c_f4cef309",
+      "revId": "ddad4a1f2a86031f70cb8b77d183af8c0ab43c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
