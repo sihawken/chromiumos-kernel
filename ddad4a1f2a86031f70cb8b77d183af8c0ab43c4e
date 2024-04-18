@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf53b16b_8f8ceb8a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-04-18T14:07:55Z",
+      "side": 1,
+      "message": "long since obsolete",
+      "revId": "ddad4a1f2a86031f70cb8b77d183af8c0ab43c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69e49d9c_f4cef309",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-04-18T14:07:55Z",
+      "side": 1,
+      "message": "Did you try backporting upstream commit 726a09c1b689 as alternative ?",
+      "revId": "ddad4a1f2a86031f70cb8b77d183af8c0ab43c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
