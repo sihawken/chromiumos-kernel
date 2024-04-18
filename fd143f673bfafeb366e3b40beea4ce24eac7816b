@@ -22,6 +22,30 @@
       },
       "revId": "fd143f673bfafeb366e3b40beea4ce24eac7816b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "393dcbe1_26d7a6c0",
+        "filename": "arch/arm64/boot/dts/freescale/imx8-ss-conn.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2024-04-18T22:35:26Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "cf15c9b7_6122eede",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 33
+      },
+      "revId": "fd143f673bfafeb366e3b40beea4ce24eac7816b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
