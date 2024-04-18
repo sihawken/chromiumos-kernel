@@ -179,7 +179,7 @@ static int chromeos_invalidate_kernel_bio(struct block_device *root_bdev)
 	 */
 	if (chromeos_invalidate_kernel_submit(bio, bdev,
 					      REQ_OP_READ,
-					      REQ_SYNC | REQ_PREFLUSH,
+					      REQ_SYNC,
 					      page)) {
 		ret = -1;
 		goto failed_to_submit_read;
