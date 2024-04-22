@@ -503,10 +503,9 @@ static int chv3_fb_start_streaming(struct vb2_queue *q, unsigned int count)
 
 	spin_lock_irqsave(&fb->bufs_lock, flags);
 	buf = list_first_entry_or_null(&fb->bufs, struct chv3_fb_buffer, link);
-	if (buf) {
+	if (buf && !list_is_last(&buf->link, &fb->bufs)) {
 		chv3_fb_start_frame(fb, buf);
-		if (!list_is_last(&buf->link, &fb->bufs))
-			chv3_fb_next_frame(fb, list_next_entry(buf, link));
+		chv3_fb_next_frame(fb, list_next_entry(buf, link));
 	}
 	spin_unlock_irqrestore(&fb->bufs_lock, flags);
 
@@ -533,18 +532,17 @@ static void chv3_fb_buf_queue(struct vb2_buffer *vb)
 	struct chv3_fb *fb = vb2_get_drv_priv(vb->vb2_queue);
 	struct vb2_v4l2_buffer *v4l2_buf = to_vb2_v4l2_buffer(vb);
 	struct chv3_fb_buffer *buf = container_of(v4l2_buf, struct chv3_fb_buffer, vb);
-	bool first, second;
+	bool restart;
 	unsigned long flags;
 
 	spin_lock_irqsave(&fb->bufs_lock, flags);
-	first = list_empty(&fb->bufs);
-	second = list_is_singular(&fb->bufs);
+	restart = list_is_singular(&fb->bufs);
 	list_add_tail(&buf->link, &fb->bufs);
-	if (vb2_is_streaming(vb->vb2_queue)) {
-		if (first)
-			chv3_fb_start_frame(fb, buf);
-		else if (second)
-			chv3_fb_next_frame(fb, buf);
+	if (vb2_is_streaming(vb->vb2_queue) && restart) {
+		chv3_fb_start_frame(fb, list_first_entry(&fb->bufs,
+							 struct chv3_fb_buffer,
+							 link));
+		chv3_fb_next_frame(fb, buf);
 	}
 	spin_unlock_irqrestore(&fb->bufs_lock, flags);
 }
@@ -600,12 +598,13 @@ static void chv3_fb_frame_irq(struct chv3_fb *fb)
 	buf->vb.field = V4L2_FIELD_NONE;
 	vb2_buffer_done(&buf->vb.vb2_buf, VB2_BUF_STATE_DONE);
 
-	buf = list_first_entry_or_null(&fb->bufs, struct chv3_fb_buffer, link);
-	if (buf) {
+	buf = list_first_entry(&fb->bufs, struct chv3_fb_buffer, link);
+	if (!list_is_last(&buf->link, &fb->bufs)) {
 		fb->writing_to_a = !fb->writing_to_a;
-		if (!list_is_last(&buf->link, &fb->bufs))
-			chv3_fb_next_frame(fb, list_next_entry(buf, link));
+		chv3_fb_next_frame(fb, list_next_entry(buf, link));
 	} else {
+		/* We will miss at least one frame, inform userspace */
+		fb->sequence++;
 		writel(0, fb->iobase + FB_EN);
 	}
 empty:
@@ -900,6 +899,7 @@ static int chv3_fb_probe(struct platform_device *pdev)
 	fb->queue.drv_priv = fb;
 	fb->queue.buf_struct_size = sizeof(struct chv3_fb_buffer);
 	fb->queue.timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC;
+	fb->queue.min_buffers_needed = 2;
 	res = vb2_queue_init(&fb->queue);
 	if (res)
 		goto error;
