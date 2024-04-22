@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d7b4160_b03ebd7e",
+        "filename": "drivers/gpu/arm/mali/mali_kbase_mem_linux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2024-04-22T02:54:44Z",
+      "side": 0,
+      "message": "Normally the sg_dma_address is iova for iommu buffer.\n\nIf it requires pa here, the sg_phys should be used.",
+      "range": {
+        "startLine": 1246,
+        "startChar": 21,
+        "endLine": 1246,
+        "endChar": 35
+      },
+      "revId": "af51b7ddd1eee563f2a8b237f238e2a03abd7068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
