@@ -645,6 +645,7 @@ static u32 *mtk_dpi_bridge_atomic_get_output_bus_fmts(struct drm_bridge *bridge,
 
 	memcpy(output_fmts, dpi->conf->output_fmts,
 	       sizeof(*output_fmts) * dpi->conf->num_output_fmts);
+	pr_notice("[shuijing]++++num_output_fmts=%d %s \n", *num_output_fmts, __func__);
 
 	return output_fmts;
 }
@@ -668,6 +669,8 @@ static u32 *mtk_dpi_bridge_atomic_get_input_bus_fmts(struct drm_bridge *bridge,
 	*num_input_fmts = 1;
 	input_fmts[0] = MEDIA_BUS_FMT_RGB888_1X24;
 
+	pr_notice("[shuijing]++++input_fmts=0x%d %s \n", input_fmts[0], __func__);
+
 	return input_fmts;
 }
 
@@ -688,6 +691,10 @@ static int mtk_dpi_bridge_atomic_check(struct drm_bridge *bridge,
 	dev_dbg(dpi->dev, "input format 0x%04x, output format 0x%04x\n",
 		bridge_state->input_bus_cfg.format,
 		bridge_state->output_bus_cfg.format);
+
+	pr_notice("[shuijing]++dpi++ input format 0x%04x, output format 0x%04x\n",
+		bridge_state->input_bus_cfg.format,
+		 bridge_state->output_bus_cfg.format);
 
 	dpi->output_fmt = out_bus_format;
 	dpi->bit_num = MTK_DPI_OUT_BIT_NUM_8BITS;
@@ -716,6 +723,11 @@ static void mtk_dpi_bridge_mode_set(struct drm_bridge *bridge,
 {
 	struct mtk_dpi *dpi = bridge_to_dpi(bridge);
 
+	pr_notice("[shuijing]clock=%d hdisplay=%d hsync_start=%d %s \n", adjusted_mode->clock, adjusted_mode->hdisplay, adjusted_mode->hsync_start, __func__);
+	pr_notice("[shuijing]hsync_end=%d htotal=%d hskew=%d %s \n", adjusted_mode->hsync_end, adjusted_mode->htotal, adjusted_mode->hskew, __func__);
+	pr_notice("[shuijing]vdisplay=%d vsync_start=%d vsync_end=%d %s \n", adjusted_mode->vdisplay, adjusted_mode->vsync_start, adjusted_mode->vsync_end, __func__);
+	pr_notice("[shuijing]vtotal=%d vscan=%d  %s \n", adjusted_mode->vtotal, adjusted_mode->vscan, __func__);
+
 	drm_mode_copy(&dpi->mode, adjusted_mode);
 }
 
@@ -739,6 +751,8 @@ static void mtk_dpi_bridge_enable(struct drm_bridge *bridge)
 	mtk_dpi_power_on(dpi);
 	mtk_dpi_set_display_mode(dpi, &dpi->mode);
 	mtk_dpi_enable(dpi);
+	pr_notice("[shuijing] %s \n", __func__);
+
 }
 
 static enum drm_mode_status
