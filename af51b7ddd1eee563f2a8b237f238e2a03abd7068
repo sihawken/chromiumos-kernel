@@ -22,6 +22,30 @@
       },
       "revId": "af51b7ddd1eee563f2a8b237f238e2a03abd7068",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8936398a_6362f12d",
+        "filename": "drivers/gpu/arm/mali/mali_kbase_mem_linux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1298800
+      },
+      "writtenOn": "2024-04-23T21:37:59Z",
+      "side": 0,
+      "message": "This code should not be changed. This should be fixed in the dma_heap code.",
+      "parentUuid": "1d7b4160_b03ebd7e",
+      "range": {
+        "startLine": 1246,
+        "startChar": 21,
+        "endLine": 1246,
+        "endChar": 35
+      },
+      "revId": "af51b7ddd1eee563f2a8b237f238e2a03abd7068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
