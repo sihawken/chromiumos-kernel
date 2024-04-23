@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b648e3b_49483bad",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2024-04-23T21:57:38Z",
+      "side": 1,
+      "message": "I do not think you need this. The psmouse driver recognizes when it is in a middle of resuming/reconnecting and will not send command responses to userspace.",
+      "revId": "7fed0e568efd70b07a08d8c27e7b6486086b3536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97688b5e_33514e49",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2024-04-23T21:57:38Z",
+      "side": 1,
+      "message": "I suspect everything from here down is not needed as we will reactivate the device in pmouse_reconnect() and you do not need to schedule rescan in the middle of reconnect sequence. If it fails we will try rescan/reconnect next time we get a byte from the device.",
+      "revId": "7fed0e568efd70b07a08d8c27e7b6486086b3536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "911a975e_24738358",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2024-04-23T21:57:38Z",
+      "side": 1,
+      "message": "I wonder if your issue will be fixed if you stick call to \"ps2_sendbyte(\u0026psmouse-\u003eps2dev, PSMOUSE_CMD_DISABLE, 20);\" right here and leave everything else as is (i.e. without the rest of your changes).",
+      "revId": "7fed0e568efd70b07a08d8c27e7b6486086b3536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
