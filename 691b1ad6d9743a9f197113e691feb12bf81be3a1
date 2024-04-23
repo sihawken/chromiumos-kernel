@@ -33,6 +33,24 @@
       "message": "Don\u0027t add this file. This is already presented in upstream, just in a different directory: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4151114\n\n\nMake sure you have all your new changes added in `include/dt-bindings/mailbox/mediatek,mt8188-gce.h` and make the ISP driver use that one.",
       "revId": "691b1ad6d9743a9f197113e691feb12bf81be3a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08a98993_7bef577d",
+        "filename": "include/dt-bindings/gce/mt8188-gce.h",
+        "patchSetId": 104
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2024-04-23T08:24:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "069d201c_5ed8ded3",
+      "revId": "691b1ad6d9743a9f197113e691feb12bf81be3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
