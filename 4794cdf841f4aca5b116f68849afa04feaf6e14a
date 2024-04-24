@@ -16,6 +16,24 @@
       "message": "Is this line intended here? I think it belongs to another patch.",
       "revId": "4794cdf841f4aca5b116f68849afa04feaf6e14a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b371a60e_b5295ddb",
+        "filename": "include/uapi/linux/videodev2.h",
+        "patchSetId": 64
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-24T06:25:32Z",
+      "side": 1,
+      "message": "Correct... Please drop this line to avoid potential confusion in the future",
+      "parentUuid": "2865a438_08b5496c",
+      "revId": "4794cdf841f4aca5b116f68849afa04feaf6e14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
