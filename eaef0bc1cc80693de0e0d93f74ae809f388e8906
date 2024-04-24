@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e424be6a_1767f217",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-04-24T23:19:53Z",
+      "side": 1,
+      "message": "Add the same reasoning here about the commit that was too invasive.",
+      "revId": "eaef0bc1cc80693de0e0d93f74ae809f388e8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
