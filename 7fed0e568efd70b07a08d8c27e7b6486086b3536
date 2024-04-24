@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d94d80e2_30c9c453",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 1573387
+      },
+      "writtenOn": "2024-04-24T22:34:51Z",
+      "side": 1,
+      "message": "Yes, ps2_command(\u0026psmouse-\u003eps2dev, NULL, PSMOUSE_CMD_ENABLE) fails once on resume but then on the second iteration goes through reconnect. This is all with the platform driver enabled.\n\nI\u0027ve emailed you the i8042 traces.",
+      "parentUuid": "3a14fbd9_b54bde21",
+      "revId": "7fed0e568efd70b07a08d8c27e7b6486086b3536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "911a975e_24738358",
         "filename": "drivers/input/mouse/elantech.c",
         "patchSetId": 1
