@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a14fbd9_b54bde21",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2024-04-24T21:19:18Z",
+      "side": 1,
+      "message": "Does this mean that you observe \"ps2_command(\u0026psmouse-\u003eps2dev, NULL, PSMOUSE_CMD_ENABLE)\" failing on your device and it actually goes through reconnect?\nAlso, is this still with the platform driver that also tries to poke at the 8042 controller enabled or disabled? I\u0027d like to see the 8042 data in the failing case...",
+      "parentUuid": "b99ada65_c774827c",
+      "revId": "7fed0e568efd70b07a08d8c27e7b6486086b3536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "911a975e_24738358",
         "filename": "drivers/input/mouse/elantech.c",
         "patchSetId": 1
