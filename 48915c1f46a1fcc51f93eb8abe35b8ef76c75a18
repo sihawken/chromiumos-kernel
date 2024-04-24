@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4373272d_73ffe36a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-04-24T09:03:02Z",
+      "side": 1,
+      "message": "For testing PnP with v5.4 thermal dirver",
+      "revId": "48915c1f46a1fcc51f93eb8abe35b8ef76c75a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
