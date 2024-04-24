@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7149e33c_89aa5f0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1509302
+      },
+      "writtenOn": "2024-04-24T00:15:17Z",
+      "side": 1,
+      "message": "Please refer to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5171888 for the patch diff. Meanwhile, refer to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5391760 for the commit message.",
+      "revId": "a3b05b8740512d87cec0056fbaa43098385ad69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
