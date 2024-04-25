@@ -6,7 +6,7 @@
  *
  * Zhi Mao <zhi.mao@mediatek.com>
  */
-// #include <linux/array_size.h>
+
 #include <linux/bits.h>
 #include <linux/clk.h>
 #include <linux/container_of.h>
@@ -100,7 +100,7 @@ struct gc08a3 {
 	struct v4l2_ctrl *vflip;
 
 	struct regmap *regmap;
-
+	unsigned long link_freq_bitmap;
 	const struct gc08a3_mode *cur_mode;
 };
 
@@ -657,15 +657,6 @@ static int gc08a3_enum_frame_size(struct v4l2_subdev *subdev,
 	return 0;
 }
 
-static int gc08a3_get_format(struct v4l2_subdev *sd,
-			     struct v4l2_subdev_state *sd_state,
-			     struct v4l2_subdev_format *fmt)
-{
-	fmt->format = *v4l2_subdev_get_pad_format(sd, sd_state, fmt->pad);
-
-	return 0;
-}
-
 static int gc08a3_update_cur_mode_controls(struct gc08a3 *gc08a3,
 					   const struct gc08a3_mode *mode)
 {
@@ -1005,7 +996,7 @@ static const struct v4l2_subdev_video_ops gc08a3_video_ops = {
 static const struct v4l2_subdev_pad_ops gc08a3_subdev_pad_ops = {
 	.enum_mbus_code = gc08a3_enum_mbus_code,
 	.enum_frame_size = gc08a3_enum_frame_size,
-	.get_fmt = gc08a3_get_format,
+	.get_fmt = v4l2_subdev_get_fmt,
 	.set_fmt = gc08a3_set_format,
 	.get_selection = gc08a3_get_selection,
 	.init_cfg = gc08a3_init_state,
@@ -1039,7 +1030,6 @@ static int gc08a3_parse_fwnode(struct gc08a3 *gc08a3)
 	struct v4l2_fwnode_endpoint bus_cfg = {
 		.bus_type = V4L2_MBUS_CSI2_DPHY,
 	};
-	unsigned int i, j;
 	int ret;
 	struct device *dev = gc08a3->dev;
 
@@ -1057,27 +1047,13 @@ static int gc08a3_parse_fwnode(struct gc08a3 *gc08a3)
 		goto done;
 	}
 
-	if (!bus_cfg.nr_of_link_frequencies) {
-		dev_err(dev, "no link frequencies defined");
-		ret = -EINVAL;
+	ret = v4l2_link_freq_to_bitmap(dev, bus_cfg.link_frequencies,
+				       bus_cfg.nr_of_link_frequencies,
+				       gc08a3_link_freq_menu_items,
+				       ARRAY_SIZE(gc08a3_link_freq_menu_items),
+				       &gc08a3->link_freq_bitmap);
+	if (ret)
 		goto done;
-	}
-
-	for (i = 0; i < ARRAY_SIZE(gc08a3_link_freq_menu_items); i++) {
-		for (j = 0; j < bus_cfg.nr_of_link_frequencies; j++) {
-			if (gc08a3_link_freq_menu_items[i] ==
-			    bus_cfg.link_frequencies[j])
-				break;
-		}
-
-		if (j == bus_cfg.nr_of_link_frequencies) {
-			dev_err(dev,
-				"no link frequency %lld supported, please check DT",
-				gc08a3_link_freq_menu_items[i]);
-			ret = -EINVAL;
-			goto done;
-		}
-	}
 
 done:
 	v4l2_fwnode_endpoint_free(&bus_cfg);
