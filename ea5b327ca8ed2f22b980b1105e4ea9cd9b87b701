@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b32be02_3bb02efb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-04-25T19:47:22Z",
+      "side": 1,
+      "message": "I did check earlier that DP was all working fine with this change, but this driver is all full of corner cases so it would be good to keep an eye out and make sure nothing ends up broken with it, especially since upstream has already landed a bunch more patches compared to our 6.6...",
+      "revId": "ea5b327ca8ed2f22b980b1105e4ea9cd9b87b701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
