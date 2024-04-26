@@ -45,11 +45,35 @@ static const struct mtk_clk_desc eth_desc = {
 	.rst_desc = &clk_rst_desc,
 };
 
+<<<<<<< HEAD   (baf623 CHROMIUM: add virtio_block, virtio_input settings for x86_64)
 static const struct of_device_id of_match_clk_mt2701_eth[] = {
 	{ .compatible = "mediatek,mt2701-ethsys", .data = &eth_desc },
 	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(of, of_match_clk_mt2701_eth);
+=======
+static int clk_mt2701_eth_probe(struct platform_device *pdev)
+{
+	struct clk_hw_onecell_data *clk_data;
+	int r;
+	struct device_node *node = pdev->dev.of_node;
+
+	clk_data = mtk_alloc_clk_data(CLK_ETHSYS_NR);
+
+	mtk_clk_register_gates(&pdev->dev, node, eth_clks,
+			       ARRAY_SIZE(eth_clks), clk_data);
+
+	r = of_clk_add_hw_provider(node, of_clk_hw_onecell_get, clk_data);
+	if (r)
+		dev_err(&pdev->dev,
+			"could not register clock provider: %s: %d\n",
+			pdev->name, r);
+
+	mtk_register_reset_controller_with_dev(&pdev->dev, &clk_rst_desc);
+
+	return r;
+}
+>>>>>>> BRANCH (cde450 Linux 6.1.88-rc1)
 
 static struct platform_driver clk_mt2701_eth_drv = {
 	.probe = mtk_clk_simple_probe,

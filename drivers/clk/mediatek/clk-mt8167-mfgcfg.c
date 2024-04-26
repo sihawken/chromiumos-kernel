@@ -44,6 +44,7 @@ static const struct of_device_id of_match_clk_mt8167_mfgcfg[] = {
 };
 MODULE_DEVICE_TABLE(of, of_match_clk_mt8167_mfgcfg);
 
+<<<<<<< HEAD   (baf623 CHROMIUM: add virtio_block, virtio_input settings for x86_64)
 static struct platform_driver clk_mt8167_mfgcfg_drv = {
 	.probe = mtk_clk_simple_probe,
 	.remove = mtk_clk_simple_remove,
@@ -54,3 +55,15 @@ static struct platform_driver clk_mt8167_mfgcfg_drv = {
 };
 module_platform_driver(clk_mt8167_mfgcfg_drv);
 MODULE_LICENSE("GPL");
+=======
+	mtk_clk_register_gates(NULL, node, mfg_clks, ARRAY_SIZE(mfg_clks), clk_data);
+
+	r = of_clk_add_hw_provider(node, of_clk_hw_onecell_get, clk_data);
+
+	if (r)
+		pr_err("%s(): could not register clock provider: %d\n",
+			__func__, r);
+
+}
+CLK_OF_DECLARE(mtk_mfgcfg, "mediatek,mt8167-mfgcfg", mtk_mfgcfg_init);
+>>>>>>> BRANCH (cde450 Linux 6.1.88-rc1)

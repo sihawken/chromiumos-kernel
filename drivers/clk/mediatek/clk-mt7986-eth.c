@@ -75,10 +75,15 @@ static const struct mtk_clk_desc sgmii0_desc = {
 	.num_clks = ARRAY_SIZE(sgmii0_clks),
 };
 
+<<<<<<< HEAD   (baf623 CHROMIUM: add virtio_block, virtio_input settings for x86_64)
 static const struct mtk_clk_desc sgmii1_desc = {
 	.clks = sgmii1_clks,
 	.num_clks = ARRAY_SIZE(sgmii1_clks),
 };
+=======
+	mtk_clk_register_gates(NULL, node, sgmii0_clks,
+			       ARRAY_SIZE(sgmii0_clks), clk_data);
+>>>>>>> BRANCH (cde450 Linux 6.1.88-rc1)
 
 static const struct of_device_id of_match_clk_mt7986_eth[] = {
 	{ .compatible = "mediatek,mt7986-ethsys", .data = &eth_desc },
@@ -98,5 +103,38 @@ static struct platform_driver clk_mt7986_eth_drv = {
 };
 module_platform_driver(clk_mt7986_eth_drv);
 
+<<<<<<< HEAD   (baf623 CHROMIUM: add virtio_block, virtio_input settings for x86_64)
 MODULE_DESCRIPTION("MediaTek MT7986 Ethernet clocks driver");
 MODULE_LICENSE("GPL");
+=======
+	clk_data = mtk_alloc_clk_data(ARRAY_SIZE(sgmii1_clks));
+
+	mtk_clk_register_gates(NULL, node, sgmii1_clks,
+			       ARRAY_SIZE(sgmii1_clks), clk_data);
+
+	r = of_clk_add_hw_provider(node, of_clk_hw_onecell_get, clk_data);
+
+	if (r)
+		pr_err("%s(): could not register clock provider: %d\n",
+		       __func__, r);
+}
+CLK_OF_DECLARE(mtk_sgmiisys_1, "mediatek,mt7986-sgmiisys_1",
+	       mtk_sgmiisys_1_init);
+
+static void __init mtk_ethsys_init(struct device_node *node)
+{
+	struct clk_hw_onecell_data *clk_data;
+	int r;
+
+	clk_data = mtk_alloc_clk_data(ARRAY_SIZE(eth_clks));
+
+	mtk_clk_register_gates(NULL, node, eth_clks, ARRAY_SIZE(eth_clks), clk_data);
+
+	r = of_clk_add_hw_provider(node, of_clk_hw_onecell_get, clk_data);
+
+	if (r)
+		pr_err("%s(): could not register clock provider: %d\n",
+		       __func__, r);
+}
+CLK_OF_DECLARE(mtk_ethsys, "mediatek,mt7986-ethsys", mtk_ethsys_init);
+>>>>>>> BRANCH (cde450 Linux 6.1.88-rc1)

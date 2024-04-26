@@ -86,7 +86,20 @@ static int clk_mt8192_aud_probe(struct platform_device *pdev)
 {
 	int r;
 
+<<<<<<< HEAD   (baf623 CHROMIUM: add virtio_block, virtio_input settings for x86_64)
 	r = mtk_clk_simple_probe(pdev);
+=======
+	clk_data = mtk_alloc_clk_data(CLK_AUD_NR_CLK);
+	if (!clk_data)
+		return -ENOMEM;
+
+	r = mtk_clk_register_gates(&pdev->dev, node, aud_clks,
+				   ARRAY_SIZE(aud_clks), clk_data);
+	if (r)
+		return r;
+
+	r = of_clk_add_hw_provider(node, of_clk_hw_onecell_get, clk_data);
+>>>>>>> BRANCH (cde450 Linux 6.1.88-rc1)
 	if (r)
 		return r;
 

@@ -223,8 +223,11 @@ struct mtk_clk_desc {
 	size_t num_clks;
 	const struct mtk_composite *composite_clks;
 	size_t num_composite_clks;
+<<<<<<< HEAD   (baf623 CHROMIUM: add virtio_block, virtio_input settings for x86_64)
 	const struct mtk_clk_divider *divider_clks;
 	size_t num_divider_clks;
+=======
+>>>>>>> BRANCH (cde450 Linux 6.1.88-rc1)
 	const struct mtk_fixed_clk *fixed_clks;
 	size_t num_fixed_clks;
 	const struct mtk_fixed_factor *factor_clks;
@@ -234,9 +237,12 @@ struct mtk_clk_desc {
 	const struct mtk_clk_rst_desc *rst_desc;
 	spinlock_t *clk_lock;
 	bool shared_io;
+<<<<<<< HEAD   (baf623 CHROMIUM: add virtio_block, virtio_input settings for x86_64)
 
 	int (*clk_notifier_func)(struct device *dev, struct clk *clk);
 	unsigned int mfg_clk_idx;
+=======
+>>>>>>> BRANCH (cde450 Linux 6.1.88-rc1)
 };
 
 int mtk_clk_pdev_probe(struct platform_device *pdev);

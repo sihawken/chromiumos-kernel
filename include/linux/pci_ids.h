@@ -161,8 +161,12 @@
 
 #define PCI_VENDOR_ID_LOONGSON		0x0014
 
+<<<<<<< HEAD   (baf623 CHROMIUM: add virtio_block, virtio_input settings for x86_64)
 #define PCI_DEVICE_ID_LOONGSON_HDA      0x7a07
 #define PCI_DEVICE_ID_LOONGSON_HDMI     0x7a37
+=======
+#define PCI_VENDOR_ID_SOLIDIGM		0x025e
+>>>>>>> BRANCH (cde450 Linux 6.1.88-rc1)
 
 #define PCI_VENDOR_ID_TTTECH		0x0357
 #define PCI_DEVICE_ID_TTTECH_MC322	0x000a

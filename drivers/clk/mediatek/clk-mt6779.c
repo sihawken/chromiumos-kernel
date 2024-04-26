@@ -1260,6 +1260,22 @@ static int clk_mt6779_top_probe(struct platform_device *pdev)
 	mtk_clk_register_composites(&pdev->dev, top_aud_divs,
 				    ARRAY_SIZE(top_aud_divs), base,
 				    &mt6779_clk_lock, clk_data);
+<<<<<<< HEAD   (baf623 CHROMIUM: add virtio_block, virtio_input settings for x86_64)
+=======
+
+	return of_clk_add_hw_provider(node, of_clk_hw_onecell_get, clk_data);
+}
+
+static int clk_mt6779_infra_probe(struct platform_device *pdev)
+{
+	struct clk_hw_onecell_data *clk_data;
+	struct device_node *node = pdev->dev.of_node;
+
+	clk_data = mtk_alloc_clk_data(CLK_INFRA_NR_CLK);
+
+	mtk_clk_register_gates(&pdev->dev, node, infra_clks,
+			       ARRAY_SIZE(infra_clks), clk_data);
+>>>>>>> BRANCH (cde450 Linux 6.1.88-rc1)
 
 	return of_clk_add_hw_provider(node, of_clk_hw_onecell_get, clk_data);
 }

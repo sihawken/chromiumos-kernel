@@ -54,6 +54,7 @@ static const struct of_device_id of_match_clk_mt8167_audsys[] = {
 };
 MODULE_DEVICE_TABLE(of, of_match_clk_mt8167_audsys);
 
+<<<<<<< HEAD   (baf623 CHROMIUM: add virtio_block, virtio_input settings for x86_64)
 static struct platform_driver clk_mt8167_audsys_drv = {
 	.probe = mtk_clk_simple_probe,
 	.remove = mtk_clk_simple_remove,
@@ -64,3 +65,14 @@ static struct platform_driver clk_mt8167_audsys_drv = {
 };
 module_platform_driver(clk_mt8167_audsys_drv);
 MODULE_LICENSE("GPL");
+=======
+	mtk_clk_register_gates(NULL, node, aud_clks, ARRAY_SIZE(aud_clks), clk_data);
+
+	r = of_clk_add_hw_provider(node, of_clk_hw_onecell_get, clk_data);
+	if (r)
+		pr_err("%s(): could not register clock provider: %d\n",
+			__func__, r);
+
+}
+CLK_OF_DECLARE(mtk_audsys, "mediatek,mt8167-audsys", mtk_audsys_init);
+>>>>>>> BRANCH (cde450 Linux 6.1.88-rc1)

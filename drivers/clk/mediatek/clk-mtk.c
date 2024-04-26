@@ -12,12 +12,18 @@
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/of_address.h>
+<<<<<<< HEAD   (baf623 CHROMIUM: add virtio_block, virtio_input settings for x86_64)
+=======
+#include <linux/of_device.h>
+>>>>>>> BRANCH (cde450 Linux 6.1.88-rc1)
 #include <linux/platform_device.h>
+#include <linux/pm_runtime.h>
 #include <linux/slab.h>
 
 #include "clk-mtk.h"
 #include "clk-gate.h"
 #include "clk-mux.h"
+<<<<<<< HEAD   (baf623 CHROMIUM: add virtio_block, virtio_input settings for x86_64)
 
 const struct mtk_gate_regs cg_regs_dummy = { 0, 0, 0 };
 EXPORT_SYMBOL_GPL(cg_regs_dummy);
@@ -34,6 +40,8 @@ const struct clk_ops mtk_clk_dummy_ops = {
 	.disable	= mtk_clk_dummy_disable,
 };
 EXPORT_SYMBOL_GPL(mtk_clk_dummy_ops);
+=======
+>>>>>>> BRANCH (cde450 Linux 6.1.88-rc1)
 
 static void mtk_init_clk_data(struct clk_hw_onecell_data *clk_data,
 			      unsigned int clk_num)
@@ -469,7 +477,12 @@ static int __mtk_clk_simple_probe(struct platform_device *pdev,
 	const struct platform_device_id *id;
 	const struct mtk_clk_desc *mcd;
 	struct clk_hw_onecell_data *clk_data;
+<<<<<<< HEAD   (baf623 CHROMIUM: add virtio_block, virtio_input settings for x86_64)
 	void __iomem *base = NULL;
+=======
+	struct device_node *node = pdev->dev.of_node;
+	void __iomem *base;
+>>>>>>> BRANCH (cde450 Linux 6.1.88-rc1)
 	int num_clks, r;
 
 	mcd = device_get_match_data(&pdev->dev);
@@ -479,6 +492,7 @@ static int __mtk_clk_simple_probe(struct platform_device *pdev,
 		if (id)
 			mcd = (const struct mtk_clk_desc *)id->driver_data;
 
+<<<<<<< HEAD   (baf623 CHROMIUM: add virtio_block, virtio_input settings for x86_64)
 		if (!mcd)
 			return -EINVAL;
 	}
@@ -498,6 +512,33 @@ static int __mtk_clk_simple_probe(struct platform_device *pdev,
 	num_clks = mcd->num_clks + mcd->num_composite_clks;
 	num_clks += mcd->num_fixed_clks + mcd->num_factor_clks;
 	num_clks += mcd->num_mux_clks + mcd->num_divider_clks;
+=======
+	/* Composite clocks needs us to pass iomem pointer */
+	if (mcd->composite_clks) {
+		if (!mcd->shared_io)
+			base = devm_platform_ioremap_resource(pdev, 0);
+		else
+			base = of_iomap(node, 0);
+
+		if (IS_ERR_OR_NULL(base))
+			return IS_ERR(base) ? PTR_ERR(base) : -ENOMEM;
+	}
+
+
+	devm_pm_runtime_enable(&pdev->dev);
+	/*
+	 * Do a pm_runtime_resume_and_get() to workaround a possible
+	 * deadlock between clk_register() and the genpd framework.
+	 */
+	r = pm_runtime_resume_and_get(&pdev->dev);
+	if (r)
+		return r;
+
+	/* Calculate how many clk_hw_onecell_data entries to allocate */
+	num_clks = mcd->num_clks + mcd->num_composite_clks;
+	num_clks += mcd->num_fixed_clks + mcd->num_factor_clks;
+	num_clks += mcd->num_mux_clks;
+>>>>>>> BRANCH (cde450 Linux 6.1.88-rc1)
 
 	clk_data = mtk_alloc_clk_data(num_clks);
 	if (!clk_data)
@@ -523,6 +564,7 @@ static int __mtk_clk_simple_probe(struct platform_device *pdev,
 					   mcd->clk_lock, clk_data);
 		if (r)
 			goto unregister_factors;
+<<<<<<< HEAD   (baf623 CHROMIUM: add virtio_block, virtio_input settings for x86_64)
 	}
 
 	if (mcd->composite_clks) {
@@ -557,6 +599,25 @@ static int __mtk_clk_simple_probe(struct platform_device *pdev,
 		r = mcd->clk_notifier_func(&pdev->dev, mfg_mux);
 		if (r)
 			goto unregister_clks;
+=======
+	};
+
+	if (mcd->composite_clks) {
+		/* We don't check composite_lock because it's optional */
+		r = mtk_clk_register_composites(&pdev->dev,
+						mcd->composite_clks,
+						mcd->num_composite_clks,
+						base, mcd->clk_lock, clk_data);
+		if (r)
+			goto unregister_muxes;
+	}
+
+	if (mcd->clks) {
+		r = mtk_clk_register_gates(&pdev->dev, node, mcd->clks,
+					   mcd->num_clks, clk_data);
+		if (r)
+			goto unregister_composites;
+>>>>>>> BRANCH (cde450 Linux 6.1.88-rc1)
 	}
 
 	r = of_clk_add_hw_provider(node, of_clk_hw_onecell_get, clk_data);
@@ -572,15 +633,20 @@ static int __mtk_clk_simple_probe(struct platform_device *pdev,
 			goto unregister_clks;
 	}
 
+	pm_runtime_put(&pdev->dev);
+
 	return r;
 
 unregister_clks:
 	if (mcd->clks)
 		mtk_clk_unregister_gates(mcd->clks, mcd->num_clks, clk_data);
+<<<<<<< HEAD   (baf623 CHROMIUM: add virtio_block, virtio_input settings for x86_64)
 unregister_dividers:
 	if (mcd->divider_clks)
 		mtk_clk_unregister_dividers(mcd->divider_clks,
 					    mcd->num_divider_clks, clk_data);
+=======
+>>>>>>> BRANCH (cde450 Linux 6.1.88-rc1)
 unregister_composites:
 	if (mcd->composite_clks)
 		mtk_clk_unregister_composites(mcd->composite_clks,
@@ -601,6 +667,11 @@ free_data:
 	mtk_free_clk_data(clk_data);
 	if (mcd->shared_io && base)
 		iounmap(base);
+<<<<<<< HEAD   (baf623 CHROMIUM: add virtio_block, virtio_input settings for x86_64)
+=======
+
+	pm_runtime_put(&pdev->dev);
+>>>>>>> BRANCH (cde450 Linux 6.1.88-rc1)
 	return r;
 }
 
@@ -613,9 +684,12 @@ static int __mtk_clk_simple_remove(struct platform_device *pdev,
 	of_clk_del_provider(node);
 	if (mcd->clks)
 		mtk_clk_unregister_gates(mcd->clks, mcd->num_clks, clk_data);
+<<<<<<< HEAD   (baf623 CHROMIUM: add virtio_block, virtio_input settings for x86_64)
 	if (mcd->divider_clks)
 		mtk_clk_unregister_dividers(mcd->divider_clks,
 					    mcd->num_divider_clks, clk_data);
+=======
+>>>>>>> BRANCH (cde450 Linux 6.1.88-rc1)
 	if (mcd->composite_clks)
 		mtk_clk_unregister_composites(mcd->composite_clks,
 					      mcd->num_composite_clks, clk_data);
