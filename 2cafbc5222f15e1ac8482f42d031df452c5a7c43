@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f106f42_45cfe69b",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1495,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2024-04-26T23:04:00Z",
+      "side": 1,
+      "message": "The condition is wrong here. ps2_command() returns negative error or 0 for success.",
+      "revId": "2cafbc5222f15e1ac8482f42d031df452c5a7c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da539f60_a7a1448c",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2024-04-26T23:04:00Z",
+      "side": 1,
+      "message": "I would say:\n\n\"Some hw_version 4 models fail to properly activate absolute mode on resume without going through disable/enable cycle.\"",
+      "revId": "2cafbc5222f15e1ac8482f42d031df452c5a7c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d3039a_ddf4de99",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2024-04-26T23:04:00Z",
+      "side": 1,
+      "message": "I would call this elantech_needs_reenable.",
+      "revId": "2cafbc5222f15e1ac8482f42d031df452c5a7c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0abd2c20_26b65aa1",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2024-04-26T23:04:00Z",
+      "side": 1,
+      "message": "Let\u0027s do this:\n\nif (dmi_check_system(elantech_needs_reenable)) {\n    int err;\n\n    err \u003d ps2_sendbyte(\u0026psmouse-\u003eps2dev, NULL, PSMOUSE_CMD_DISABLE);\n    if (err)\n        psmouse_warn(psmouse, \"Failed to deactivate mouse on %s when reconnecting: %d\\n\",\n\t\t\t     psmouse-\u003eps2dev.serio-\u003ephys, err);\n\n    err \u003d ps2_sendbyte(\u0026psmouse-\u003eps2dev, NULL, PSMOUSE_CMD_ENABLE);\n    if (err)\n        psmouse_warn(psmouse, \"Failed to reactivate mouse on %s when reconnecting: %d\\n\",\n\t\t\t     psmouse-\u003eps2dev.serio-\u003ephys, err);\n}",
+      "revId": "2cafbc5222f15e1ac8482f42d031df452c5a7c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
