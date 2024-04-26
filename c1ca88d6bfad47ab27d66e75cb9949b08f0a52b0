@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d499092_5eb4e781",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-26T05:41:30Z",
+      "side": 1,
+      "message": "I think we can make it CHROMIUM after validation and land it anyway. APU driver is not upstreamed.",
+      "revId": "c1ca88d6bfad47ab27d66e75cb9949b08f0a52b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
