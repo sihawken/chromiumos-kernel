@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7654d9_ad6ba2ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2024-04-26T19:34:25Z",
+      "side": 1,
+      "message": "Please include the fix \"e9a46175a79fb wifi: mt76: fix the issue of missing txpwr settings from ch153 to ch177\" in this relation chain.",
+      "revId": "f95773ed3c6e187b757753c10f276048d7bd927a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
