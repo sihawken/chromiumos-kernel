@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f416a790_3e2036e5",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 1573387
+      },
+      "writtenOn": "2024-04-29T20:48:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d94d80e2_30c9c453",
+      "revId": "7fed0e568efd70b07a08d8c27e7b6486086b3536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "911a975e_24738358",
@@ -138,6 +156,24 @@
       "side": 1,
       "message": "I tried adding only this and removing the rest and it the issue showed up less but it wasn\u0027t resolved completely.",
       "parentUuid": "911a975e_24738358",
+      "revId": "7fed0e568efd70b07a08d8c27e7b6486086b3536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d41fa8cd_e0f1c8a4",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1573387
+      },
+      "writtenOn": "2024-04-29T20:48:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e1e683b_93ebad3f",
       "revId": "7fed0e568efd70b07a08d8c27e7b6486086b3536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
