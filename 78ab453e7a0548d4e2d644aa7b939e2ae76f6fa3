@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc200989_33cccee6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 119
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-29T15:59:33Z",
+      "side": 1,
+      "message": "dt-bindings: media: mediatek:",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 39
+      },
+      "revId": "78ab453e7a0548d4e2d644aa7b939e2ae76f6fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
