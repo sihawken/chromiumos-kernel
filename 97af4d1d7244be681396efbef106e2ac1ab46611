@@ -16,6 +16,24 @@
       "message": "I don\u0027t know the criteria for accepting patches into factory branches. Someone familiar with those branches should review this and similar series.",
       "revId": "97af4d1d7244be681396efbef106e2ac1ab46611",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a0d732b_e593de53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-29T15:07:15Z",
+      "side": 1,
+      "message": "Yes, I\u0027ll reach out to SIE for help.\n\nFeel free to ignore patches in this factory branch - Gerrit automatically CC people on these patches but I don\u0027t know how to to avoid that.",
+      "parentUuid": "288390cc_d85e86df",
+      "revId": "97af4d1d7244be681396efbef106e2ac1ab46611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
