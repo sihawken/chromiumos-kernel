@@ -1106,7 +1106,10 @@ struct intel_crtc_state {
 	unsigned fb_bits; /* framebuffers to flip */
 	bool update_pipe; /* can a fast modeset be performed? */
 	bool update_m_n; /* update M/N seamlessly during fastset? */
+<<<<<<< HEAD   (efc837 UPSTREAM: swiotlb: extend buffer pre-padding to alloc_align_)
 	bool update_lrr; /* update TRANS_VTOTAL/etc. during fastset? */
+=======
+>>>>>>> BRANCH (a3463f Linux 6.6.29)
 	bool disable_cxsr;
 	bool update_wm_pre, update_wm_post; /* watermarks are updated */
 	bool fifo_changed; /* FIFO split is changed */

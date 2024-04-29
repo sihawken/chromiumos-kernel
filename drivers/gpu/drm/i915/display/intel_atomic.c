@@ -260,7 +260,10 @@ intel_crtc_duplicate_state(struct drm_crtc *crtc)
 
 	crtc_state->update_pipe = false;
 	crtc_state->update_m_n = false;
+<<<<<<< HEAD   (efc837 UPSTREAM: swiotlb: extend buffer pre-padding to alloc_align_)
 	crtc_state->update_lrr = false;
+=======
+>>>>>>> BRANCH (a3463f Linux 6.6.29)
 	crtc_state->disable_lp_wm = false;
 	crtc_state->disable_cxsr = false;
 	crtc_state->update_wm_pre = false;

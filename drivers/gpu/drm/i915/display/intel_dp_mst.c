@@ -1339,8 +1339,13 @@ intel_dp_mst_mode_valid_ctx(struct drm_connector *connector,
 		return 0;
 	}
 
+<<<<<<< HEAD   (efc837 UPSTREAM: swiotlb: extend buffer pre-padding to alloc_align_)
 	if (DISPLAY_VER(dev_priv) >= 10 &&
 	    drm_dp_sink_supports_dsc(intel_connector->dp.dsc_dpcd)) {
+=======
+	if (HAS_DSC_MST(dev_priv) &&
+	    drm_dp_sink_supports_dsc(intel_dp->dsc_dpcd)) {
+>>>>>>> BRANCH (a3463f Linux 6.6.29)
 		/*
 		 * TBD pass the connector BPC,
 		 * for now U8_MAX so that max BPC on that platform would be picked

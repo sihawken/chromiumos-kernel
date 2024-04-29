@@ -5601,7 +5601,19 @@ int intel_modeset_all_pipes_late(struct intel_atomic_state *state,
 		    intel_crtc_needs_modeset(crtc_state))
 			continue;
 
+<<<<<<< HEAD   (efc837 UPSTREAM: swiotlb: extend buffer pre-padding to alloc_align_)
 		ret = intel_modeset_pipe(state, crtc_state, reason);
+=======
+		drm_dbg_kms(&dev_priv->drm, "[CRTC:%d:%s] Full modeset due to %s\n",
+			    crtc->base.base.id, crtc->base.name, reason);
+
+		crtc_state->uapi.mode_changed = true;
+		crtc_state->update_pipe = false;
+		crtc_state->update_m_n = false;
+
+		ret = drm_atomic_add_affected_connectors(&state->base,
+							 &crtc->base);
+>>>>>>> BRANCH (a3463f Linux 6.6.29)
 		if (ret)
 			return ret;
 
@@ -5710,19 +5722,27 @@ static void intel_crtc_check_fastset(const struct intel_crtc_state *old_crtc_sta
 {
 	struct drm_i915_private *i915 = to_i915(old_crtc_state->uapi.crtc->dev);
 
+<<<<<<< HEAD   (efc837 UPSTREAM: swiotlb: extend buffer pre-padding to alloc_align_)
 	/* only allow LRR when the timings stay within the VRR range */
 	if (old_crtc_state->vrr.in_range != new_crtc_state->vrr.in_range)
 		new_crtc_state->update_lrr = false;
 
+=======
+>>>>>>> BRANCH (a3463f Linux 6.6.29)
 	if (!intel_pipe_config_compare(old_crtc_state, new_crtc_state, true))
 		drm_dbg_kms(&i915->drm, "fastset requirement not met, forcing full modeset\n");
 	else
 		new_crtc_state->uapi.mode_changed = false;
 
+<<<<<<< HEAD   (efc837 UPSTREAM: swiotlb: extend buffer pre-padding to alloc_align_)
 	if (intel_compare_link_m_n(&old_crtc_state->dp_m_n,
 				   &new_crtc_state->dp_m_n))
+=======
+	if (intel_crtc_needs_modeset(new_crtc_state))
+>>>>>>> BRANCH (a3463f Linux 6.6.29)
 		new_crtc_state->update_m_n = false;
 
+<<<<<<< HEAD   (efc837 UPSTREAM: swiotlb: extend buffer pre-padding to alloc_align_)
 	if ((old_crtc_state->hw.adjusted_mode.crtc_vtotal == new_crtc_state->hw.adjusted_mode.crtc_vtotal &&
 	     old_crtc_state->hw.adjusted_mode.crtc_vblank_end == new_crtc_state->hw.adjusted_mode.crtc_vblank_end))
 		new_crtc_state->update_lrr = false;
@@ -5730,6 +5750,9 @@ static void intel_crtc_check_fastset(const struct intel_crtc_state *old_crtc_sta
 	if (intel_crtc_needs_modeset(new_crtc_state))
 		intel_crtc_flag_modeset(new_crtc_state);
 	else
+=======
+	if (!intel_crtc_needs_modeset(new_crtc_state))
+>>>>>>> BRANCH (a3463f Linux 6.6.29)
 		new_crtc_state->update_pipe = true;
 }
 
@@ -6518,8 +6541,16 @@ int intel_atomic_check(struct drm_device *dev,
 		if (intel_dp_mst_is_slave_trans(new_crtc_state)) {
 			enum transcoder master = new_crtc_state->mst_master_transcoder;
 
+<<<<<<< HEAD   (efc837 UPSTREAM: swiotlb: extend buffer pre-padding to alloc_align_)
 			if (intel_cpu_transcoders_need_modeset(state, BIT(master)))
 				intel_crtc_flag_modeset(new_crtc_state);
+=======
+			if (intel_cpu_transcoders_need_modeset(state, BIT(master))) {
+				new_crtc_state->uapi.mode_changed = true;
+				new_crtc_state->update_pipe = false;
+				new_crtc_state->update_m_n = false;
+			}
+>>>>>>> BRANCH (a3463f Linux 6.6.29)
 		}
 
 		if (is_trans_port_sync_mode(new_crtc_state)) {
@@ -6528,13 +6559,29 @@ int intel_atomic_check(struct drm_device *dev,
 			if (new_crtc_state->master_transcoder != INVALID_TRANSCODER)
 				trans |= BIT(new_crtc_state->master_transcoder);
 
+<<<<<<< HEAD   (efc837 UPSTREAM: swiotlb: extend buffer pre-padding to alloc_align_)
 			if (intel_cpu_transcoders_need_modeset(state, trans))
 				intel_crtc_flag_modeset(new_crtc_state);
+=======
+			if (intel_cpu_transcoders_need_modeset(state, trans)) {
+				new_crtc_state->uapi.mode_changed = true;
+				new_crtc_state->update_pipe = false;
+				new_crtc_state->update_m_n = false;
+			}
+>>>>>>> BRANCH (a3463f Linux 6.6.29)
 		}
 
 		if (new_crtc_state->bigjoiner_pipes) {
+<<<<<<< HEAD   (efc837 UPSTREAM: swiotlb: extend buffer pre-padding to alloc_align_)
 			if (intel_pipes_need_modeset(state, new_crtc_state->bigjoiner_pipes))
 				intel_crtc_flag_modeset(new_crtc_state);
+=======
+			if (intel_pipes_need_modeset(state, new_crtc_state->bigjoiner_pipes)) {
+				new_crtc_state->uapi.mode_changed = true;
+				new_crtc_state->update_pipe = false;
+				new_crtc_state->update_m_n = false;
+			}
+>>>>>>> BRANCH (a3463f Linux 6.6.29)
 		}
 	}
 
@@ -6850,8 +6897,12 @@ static void intel_update_crtc(struct intel_atomic_state *state,
 	 *
 	 * FIXME Should be synchronized with the start of vblank somehow...
 	 */
+<<<<<<< HEAD   (efc837 UPSTREAM: swiotlb: extend buffer pre-padding to alloc_align_)
 	if (vrr_enabling(old_crtc_state, new_crtc_state) ||
 	    new_crtc_state->update_m_n || new_crtc_state->update_lrr)
+=======
+	if (vrr_enabling(old_crtc_state, new_crtc_state) || new_crtc_state->update_m_n)
+>>>>>>> BRANCH (a3463f Linux 6.6.29)
 		intel_crtc_update_active_timings(new_crtc_state,
 						 new_crtc_state->vrr.enable);
 
