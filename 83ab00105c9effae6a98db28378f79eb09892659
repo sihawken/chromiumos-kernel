@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c816e4_6651982c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-29T15:10:57Z",
+      "side": 1,
+      "message": "For posterity: This should go with the secure CMDQ driver and I expect MTK to resend the series with this integrated when they have cycle to do so.",
+      "revId": "83ab00105c9effae6a98db28378f79eb09892659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
