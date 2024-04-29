@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea420ecf_f8a1a91c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-skitty.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-04-29T20:39:22Z",
+      "side": 1,
+      "message": "krabby already had this property. no need to specify again.",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "eb3835a8c3869f57cd814f63335741318da3e0da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fed459bf_9585caea",
         "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-skitty.dtsi",
         "patchSetId": 1
@@ -14,6 +37,29 @@
       "writtenOn": "2024-04-29T20:38:06Z",
       "side": 1,
       "message": "krabby i2c1 already had touchscreen: touchscreen@10, you should delete this is it\u0027s unused. Or is this a second source that is on the same register?",
+      "revId": "eb3835a8c3869f57cd814f63335741318da3e0da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "613bc7cc_aaa6f20d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-skitty.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-04-29T20:39:22Z",
+      "side": 1,
+      "message": "please use interrupts-extended",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 39
+      },
       "revId": "eb3835a8c3869f57cd814f63335741318da3e0da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
