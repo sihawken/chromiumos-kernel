@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f8c342_27482945",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-30T05:49:17Z",
+      "side": 1,
+      "message": "It\u0027s for testing only (to share with partner). No need to review it, at least for now.",
+      "revId": "6139b278916e5851f7da302ca61317ecb89467cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
