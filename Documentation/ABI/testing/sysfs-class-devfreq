@@ -52,6 +52,20 @@ Description:
 
 			echo 0 > /sys/class/devfreq/.../trans_stat
 
+<<<<<<< HEAD   (0951fd CHROMIUM: arm64: dts: mt8195: reserved memory align MPU ragi)
+=======
+		If the transition table is bigger than PAGE_SIZE, reading
+		this will return an -EFBIG error.
+
+What:		/sys/class/devfreq/.../userspace/set_freq
+Date:		September 2011
+Contact:	MyungJoo Ham <myungjoo.ham@samsung.com>
+Description:
+		The /sys/class/devfreq/.../userspace/set_freq shows and
+		sets the requested frequency for the devfreq object if
+		userspace governor is in effect.
+
+>>>>>>> BRANCH (4d39cb Linux 5.10.216-rc2)
 What:		/sys/class/devfreq/.../available_frequencies
 Date:		October 2012
 Contact:	Nishanth Menon <nm@ti.com>

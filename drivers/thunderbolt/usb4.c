@@ -127,6 +127,7 @@ static int usb4_native_switch_op(struct tb_switch *sw, u16 opcode,
 	return 0;
 }
 
+<<<<<<< HEAD   (0951fd CHROMIUM: arm64: dts: mt8195: reserved memory align MPU ragi)
 static int __usb4_switch_op(struct tb_switch *sw, u16 opcode, u32 *metadata,
 			    u8 *status, const void *tx_data, size_t tx_dwords,
 			    void *rx_data, size_t rx_dwords)
@@ -176,15 +177,21 @@ static inline int usb4_switch_op_data(struct tb_switch *sw, u16 opcode,
 }
 
 static void usb4_switch_check_wakes(struct tb_switch *sw)
+=======
+/**
+ * usb4_switch_check_wakes() - Check for wakes and notify PM core about them
+ * @sw: Router whose wakes to check
+ *
+ * Checks wakes occurred during suspend and notify the PM core about them.
+ */
+void usb4_switch_check_wakes(struct tb_switch *sw)
+>>>>>>> BRANCH (4d39cb Linux 5.10.216-rc2)
 {
 	bool wakeup_usb4 = false;
 	struct usb4_port *usb4;
 	struct tb_port *port;
 	bool wakeup = false;
 	u32 val;
-
-	if (!device_may_wakeup(&sw->dev))
-		return;
 
 	if (tb_route(sw)) {
 		if (tb_sw_read(sw, &val, TB_CFG_SWITCH, ROUTER_CS_6, 1))
@@ -260,8 +267,6 @@ int usb4_switch_setup(struct tb_switch *sw)
 	bool tbt3, xhci;
 	u32 val = 0;
 	int ret;
-
-	usb4_switch_check_wakes(sw);
 
 	if (!tb_route(sw))
 		return 0;
