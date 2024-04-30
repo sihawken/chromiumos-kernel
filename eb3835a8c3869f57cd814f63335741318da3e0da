@@ -83,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4071a93_c03ef1f5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-skitty.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3363370
+      },
+      "writtenOn": "2024-04-30T07:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e29a812_9d6635b6",
+      "revId": "eb3835a8c3869f57cd814f63335741318da3e0da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "613bc7cc_aaa6f20d",
