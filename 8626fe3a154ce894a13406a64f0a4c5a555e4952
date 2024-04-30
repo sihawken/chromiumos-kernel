@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ed9f58d_2df6e66b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-skitty.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-04-30T18:13:55Z",
+      "side": 1,
+      "message": "If you only use elan,ekth3500 and won\u0027t use hid as 2nd source, you can just replace the compatible like this. Other properties are not changed.\n\n```\n\u0026touchscreen {\n    compatible \u003d \"elan,ekth3500\";\n};\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 2
+      },
+      "revId": "8626fe3a154ce894a13406a64f0a4c5a555e4952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
