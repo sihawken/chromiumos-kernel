@@ -16,6 +16,24 @@
       "message": "I think this looks OK. If this fixes your issue reliably please post it upstream.",
       "revId": "327afebffb55fdb53621397843e11e438cd1145f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d340a054_b054396f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1573387
+      },
+      "writtenOn": "2024-05-01T15:09:57Z",
+      "side": 1,
+      "message": "Great, thank you for the review. I posted it: https://lore.kernel.org/linux-input/20240501140231.1.Ifa0e25ebf968d8f307f58d678036944141ab17e6@changeid/T/#u",
+      "parentUuid": "fb5afcc0_2a0de7ee",
+      "revId": "327afebffb55fdb53621397843e11e438cd1145f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
