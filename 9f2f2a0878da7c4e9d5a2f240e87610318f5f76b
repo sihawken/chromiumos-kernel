@@ -16,6 +16,24 @@
       "message": "Will there be other skitty skus? If not, you don\u0027t need skitty.dtsi, since the change is not much.",
       "revId": "9f2f2a0878da7c4e9d5a2f240e87610318f5f76b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccc166ce_af9ea3c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3363370
+      },
+      "writtenOn": "2024-05-02T06:36:57Z",
+      "side": 1,
+      "message": "We have only touch and non-touch sku now, sould we separate then to two DTS?",
+      "parentUuid": "2fa8d88d_518a3a79",
+      "revId": "9f2f2a0878da7c4e9d5a2f240e87610318f5f76b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
