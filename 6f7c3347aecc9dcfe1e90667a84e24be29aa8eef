@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82484629_05b7b338",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2024-05-02T23:29:48Z",
+      "side": 1,
+      "message": "Verified with Casa Touch and entire stack of patches on Morphius/Zork. Bug repro before fix, cannot repro after fix, and quirk is present.",
+      "revId": "6f7c3347aecc9dcfe1e90667a84e24be29aa8eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
