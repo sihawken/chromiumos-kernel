@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae99b418_9480bcbf",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 23
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-02T11:39:31Z",
+      "side": 1,
+      "message": "Need to run `./chromeos/scripts/kernelconfig olddefconfig`",
+      "revId": "ec49963ed55d391fdfad5e58a3d385276799e176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
