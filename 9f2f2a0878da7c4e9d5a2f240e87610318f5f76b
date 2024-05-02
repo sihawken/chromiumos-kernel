@@ -34,6 +34,24 @@
       "parentUuid": "2fa8d88d_518a3a79",
       "revId": "9f2f2a0878da7c4e9d5a2f240e87610318f5f76b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b914d42c_9a389ff0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-05-02T18:40:30Z",
+      "side": 1,
+      "message": "you need to delete the touchscreen for the non touch sku.\n\nthis CL is ok for now. However you will conflict with this one: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5500020  please stack your CL on top of that one, or the opposite.",
+      "parentUuid": "ccc166ce_af9ea3c8",
+      "revId": "9f2f2a0878da7c4e9d5a2f240e87610318f5f76b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
