@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "981e3129_7e854c40",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-skitty.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-05-02T01:14:42Z",
+      "side": 1,
+      "message": "delete all of this. Just set:\n```\n\u0026touchscreen {\n    compatible \u003d \"elan,ekth3500\";\n};\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 2
+      },
+      "revId": "0574028d48ed03f44a04b077fd52ed72cbb3bedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
