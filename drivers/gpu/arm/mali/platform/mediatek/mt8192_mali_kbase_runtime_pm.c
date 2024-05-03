@@ -39,7 +39,7 @@ const struct mtk_hw_config mt8192_hw_config = {
 	.bias_max_microvolt = 250000,
 	.supply_tolerance_microvolt = 125,
 	.gpu_freq_min_khz = 358000,
-	.gpu_freq_max_khz = 950000,
+	.gpu_freq_max_khz = 866000,
 	.auto_suspend_delay_ms = 50,
 };
 
