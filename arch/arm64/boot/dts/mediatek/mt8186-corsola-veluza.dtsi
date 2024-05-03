@@ -8,7 +8,12 @@
 
 &i2c1 {
 	/delete-node/ touchscreen@10;
-	touchscreen@15 {
+	touchscreen_10: touchscreen@10 {
+		compatible = "elan,ekth3500";
+		reg = <0x10>;
+		interrupts-extended = <&pio 12 IRQ_TYPE_LEVEL_LOW>;
+	};
+	touchscreen_15: touchscreen@15 {
 		compatible = "hid-over-i2c";
 		reg = <0x15>;
 		interrupts-extended = <&pio 12 IRQ_TYPE_LEVEL_LOW>;
@@ -17,7 +22,6 @@
 		post-power-on-delay-ms = <10>;
 		hid-descr-addr = <0x0001>;
 		vdd-supply = <&pp3300_s3>;
-		status = "okay";
 	};
 };
 

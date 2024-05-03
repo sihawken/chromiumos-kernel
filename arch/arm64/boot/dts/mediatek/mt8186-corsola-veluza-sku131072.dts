@@ -12,6 +12,14 @@
 		     "google,veluza", "google,corsola", "mediatek,mt8186";
 };
 
+&touchscreen_10 {
+	status = "disabled";
+};
+
+&touchscreen_15 {
+	status = "okay";
+};
+
 &gpio_keys {
 	status = "okay";
 };
