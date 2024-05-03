@@ -16,6 +16,24 @@
       "message": "Need to run `./chromeos/scripts/kernelconfig olddefconfig`",
       "revId": "ec49963ed55d391fdfad5e58a3d385276799e176",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "440d356c_1054d247",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 23
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2024-05-03T08:29:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae99b418_9480bcbf",
+      "revId": "ec49963ed55d391fdfad5e58a3d385276799e176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
