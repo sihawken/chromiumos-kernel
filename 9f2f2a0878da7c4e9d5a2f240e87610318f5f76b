@@ -70,6 +70,24 @@
       "parentUuid": "b914d42c_9a389ff0",
       "revId": "9f2f2a0878da7c4e9d5a2f240e87610318f5f76b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "144ec1da_db83f63a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-05-06T04:39:09Z",
+      "side": 1,
+      "message": "hi, the CL would still conflict with https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5500020. Please base this CL on top of that one.\n\nAnd as you mentioned before that there are 2 sku for skitty: touch and non-touch, you can still create a .dtsi for common skitty. Put it together:\n\n1. Base this CL on top of https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5500020\n\n2. move the keyboard_controller and usb_c1 to skitty.dtsi. \n\n3. For non touch: delete touchscreen in skitty-skuX.dts. For touch: override touch to elan in skitty-skuY.dts",
+      "parentUuid": "c293b6b6_889664d1",
+      "revId": "9f2f2a0878da7c4e9d5a2f240e87610318f5f76b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
