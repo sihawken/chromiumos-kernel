@@ -51,6 +51,24 @@
       "parentUuid": "8eea0fd4_68b9c8cd",
       "revId": "f085e38a1737fb51b2640557651b66024b1b1abd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53d78c43_5f0219ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-05-06T22:09:00Z",
+      "side": 1,
+      "message": "\u003e Is this patch applied because the probplem is still seen in chromeos-6.6, or is it applied because it was applied to chromeos-5.10 ?\n\nBecause it was applied to v5.10 and grabbing the list of known issues.\n\nAh, I see:\n\nhttps://lists.freedesktop.org/archives/dri-devel/2023-September/420975.html\n\n\u003e Both the feature and the bug fix landed in 6.5.\n\u003e \n\u003e The bug fix should have never been backported to any older kernel at all \nas far as I can see.\n\nSo it never should have landed in v5.10 and reverting it there was necessary. I\u0027ll abandon the CP to v6.6. Thanks.",
+      "parentUuid": "e7341dce_50fcf009",
+      "revId": "f085e38a1737fb51b2640557651b66024b1b1abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
