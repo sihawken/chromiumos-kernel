@@ -16,6 +16,23 @@
       "message": "Obviously the claim in the bug stating that the patch was reverted upstream is wrong.",
       "revId": "f085e38a1737fb51b2640557651b66024b1b1abd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eea0fd4_68b9c8cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-05-06T21:15:42Z",
+      "side": 1,
+      "message": "CP\u0027ing CLs missing from v5.10 -\u003e v6.6.",
+      "revId": "f085e38a1737fb51b2640557651b66024b1b1abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
