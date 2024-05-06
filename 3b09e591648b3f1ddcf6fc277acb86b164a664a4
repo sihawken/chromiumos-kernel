@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0f159f7_6c8f0642",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-05-06T21:13:07Z",
+      "side": 1,
+      "message": "CP\u0027ing CLs missing from v5.10 -\u003e v6.6.\n\nI\u0027ve opened b/339072788 to get the SMU uprev\u0027ed, and then we can do a FW Qual to revert this.",
+      "revId": "3b09e591648b3f1ddcf6fc277acb86b164a664a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
