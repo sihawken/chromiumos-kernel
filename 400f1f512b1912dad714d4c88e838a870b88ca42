@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a884d813_ee148255",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 122
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2024-05-06T03:54:57Z",
+      "side": 1,
+      "message": "Is it the error part ? \n\n```\n  AS [M]  arch/x86/crypto/crc32-pclmul_asm.o\n  HDRTEST usr/include/linux/mtkisp_imgsys.h\nIn file included from \u003cbuilt-in\u003e:1:\nIn file included from ./usr/include/linux/mtkisp_imgsys.h:11:\nusr/include/linux/videodev2.h:2467:20: error: field has incomplete type\n      \u0027struct timespec\u0027\n 2467 |         struct timespec                 timestamp;\n      |                                         ^\nusr/include/linux/videodev2.h:2467:9: note: forward declaration of\n      \u0027struct timespec\u0027\n 2467 |         struct timespec                 timestamp;\n      |                ^\n1 error generated.\n\n```\n```\nIn file included from ./usr/include/linux/mtkisp_camsys.h:11:\nusr/include/linux/videodev2.h:2467:20: error: field has incomplete type\n      \u0027struct timespec\u0027\n 2467 |         struct timespec                 timestamp;\n      |                                         ^\nusr/include/linux/videodev2.h:2467:9: note: forward declaration of\n      \u0027struct timespec\u0027\n 2467 |         struct timespec                 timestamp;\n      |                ^\n1 error generated.\nmake[4]: *** [/mnt/host/source/src/third_party/kernel/v6.1/usr/include/Makefile:91: usr/include/linux/mtkisp_camsys.hdrtest] Error 1\n```",
+      "revId": "400f1f512b1912dad714d4c88e838a870b88ca42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
