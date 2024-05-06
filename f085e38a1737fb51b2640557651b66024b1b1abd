@@ -33,6 +33,24 @@
       "message": "CP\u0027ing CLs missing from v5.10 -\u003e v6.6.",
       "revId": "f085e38a1737fb51b2640557651b66024b1b1abd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7341dce_50fcf009",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-05-06T21:54:09Z",
+      "side": 1,
+      "message": "Upstream discussion suggests that the problem solved by this revert should not exist in v6.6+. Is this patch applied because the probplem is still seen in chromeos-6.6, or is it applied because it was applied to chromeos-5.10 ?",
+      "parentUuid": "8eea0fd4_68b9c8cd",
+      "revId": "f085e38a1737fb51b2640557651b66024b1b1abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
