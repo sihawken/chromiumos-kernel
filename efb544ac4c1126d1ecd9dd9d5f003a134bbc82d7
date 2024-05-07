@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99840896_da86fd52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-07T06:05:13Z",
+      "side": 1,
+      "message": "Actually, let\u0027s merge this one. Collabora also looks happy with this in the mail reply so I don\u0027t see any reason not to.",
+      "revId": "efb544ac4c1126d1ecd9dd9d5f003a134bbc82d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
