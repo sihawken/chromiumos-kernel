@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b7e8826_fd0248b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-07T07:57:42Z",
+      "side": 1,
+      "message": "Pin-Yen and Hsin-Te could you help test this on Asurada kernelnext?",
+      "revId": "299fba799ef4fc83cbd681d7f76b6bee5aa6c6b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
