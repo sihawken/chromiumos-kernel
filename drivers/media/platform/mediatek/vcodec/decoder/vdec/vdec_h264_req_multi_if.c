@@ -16,7 +16,9 @@
 #include "../vdec_drv_if.h"
 #include "../vdec_vpu_if.h"
 #include "vdec_h264_req_common.h"
+#include <linux/fs.h>
 
+#define dump_data 1
 /**
  * enum vdec_h264_core_dec_err_type  - core decode error type
  *
@@ -443,6 +445,30 @@ static void vdec_h264_slice_deinit(void *h_vdec)
 	kfree(inst);
 }
 
+int mtk_vdec_dump_buffer(unsigned char *buffer, unsigned int size, unsigned char *filename)
+{
+	struct file *file_path = NULL;
+	mm_segment_t old_fs;
+	long long int u4Begin_size = 0;
+
+	file_path = filp_open(filename, O_RDWR | O_CREAT, 0644);
+	if (IS_ERR(file_path)) {
+		printk("error open file name(%s)\n", filename);
+		return 0;
+	}
+
+	old_fs = get_fs();
+	set_fs(KERNEL_DS);
+
+	printk("open file name(%s) sizeof = %d\n", filename, sizeof(buffer));
+	vfs_write(file_path, buffer, size, &u4Begin_size);
+
+	set_fs(old_fs);
+	filp_close(file_path, NULL);
+	file_path = NULL;
+	return 0;
+}
+
 static int vdec_h264_slice_core_decode(struct vdec_lat_buf *lat_buf)
 {
 	struct vdec_fb *fb;
@@ -455,6 +481,7 @@ static int vdec_h264_slice_core_decode(struct vdec_lat_buf *lat_buf)
 	struct vdec_h264_slice_share_info *share_info = lat_buf->private_data;
 	struct mtk_vcodec_mem *mem;
 	struct vdec_vpu_inst *vpu = &inst->vpu;
+	unsigned char file_name[200];
 
 	mtk_vdec_debug(ctx, "[h264-core] vdec_h264 core decode");
 	memcpy(&inst->vsi_core->h264_slice_params, &share_info->h264_slice_params,
@@ -523,6 +550,22 @@ static int vdec_h264_slice_core_decode(struct vdec_lat_buf *lat_buf)
 		       inst->vsi_core->dec.crc[2], inst->vsi_core->dec.crc[3],
 		       inst->vsi_core->dec.crc[4], inst->vsi_core->dec.crc[5],
 		       inst->vsi_core->dec.crc[6], inst->vsi_core->dec.crc[7]);
+
+#ifdef dump_data
+	sprintf(file_name, "/lib/firmware/dump_frame_y_%d_0x%x_0x%x.bin",
+		ctx->decoded_frame_cnt,
+		y_fb_dma,
+		fb->base_y.size);
+	mtk_vdec_dump_buffer((unsigned char*)fb->base_y.va,
+			fb->base_y.size, file_name);
+
+	sprintf(file_name, "/lib/firmware/dump_frame_c_%d_0x%x_0x%x.bin",
+		ctx->decoded_frame_cnt,
+		y_fb_dma,
+		fb->base_c.size);
+	mtk_vdec_dump_buffer((unsigned char*)fb->base_c.va,
+		fb->base_c.size, file_name);
+#endif
 
 vdec_dec_end:
 	vdec_msg_queue_update_ube_rptr(&lat_buf->ctx->msg_queue, share_info->trans_end);
