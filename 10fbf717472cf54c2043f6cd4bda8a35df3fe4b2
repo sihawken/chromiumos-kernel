@@ -16,6 +16,24 @@
       "message": "missing `};` ?",
       "revId": "10fbf717472cf54c2043f6cd4bda8a35df3fe4b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3352221_ed1d635e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-skitty.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3363370
+      },
+      "writtenOn": "2024-05-08T04:27:34Z",
+      "side": 1,
+      "message": "sorry, system had some problem,\nand made some mistakes fix it in hurry.",
+      "parentUuid": "ea164c48_e2df5b61",
+      "revId": "10fbf717472cf54c2043f6cd4bda8a35df3fe4b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
