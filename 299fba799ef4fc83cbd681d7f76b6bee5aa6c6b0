@@ -51,6 +51,23 @@
       "parentUuid": "6f2fd5af_fd0b9e54",
       "revId": "299fba799ef4fc83cbd681d7f76b6bee5aa6c6b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ac82d5_acd8e6ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-08T08:48:57Z",
+      "side": 1,
+      "message": "The chain of CL:5520419 landed. Please refer that for details\n\nI\u0027ll abandon this chain",
+      "revId": "299fba799ef4fc83cbd681d7f76b6bee5aa6c6b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
