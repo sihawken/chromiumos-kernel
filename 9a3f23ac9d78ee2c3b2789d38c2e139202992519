@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1012eef6_ebcc6361",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-08T12:03:10Z",
+      "side": 1,
+      "message": "I also need CR for these UPSTREAM patches, or I can\u0027t land them without conflicts",
+      "revId": "9a3f23ac9d78ee2c3b2789d38c2e139202992519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
