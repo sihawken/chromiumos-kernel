@@ -33,6 +33,24 @@
       "message": "Build failure\n\n```\nError: /mnt/host/source/src/third_party/kernel/v6.1/arch/arm64/boot/dts/mediatek/mt8192.dtsi:1978.33-34 syntax error\nFATAL ERROR: Unable to parse input tree\n  DTC     arch/arm64/boot/dts/qcom/sc8280xp-crd.dtb\nmake[3]: *** [/mnt/host/source/src/third_party/kernel/v6.1/scripts/Makefile.lib:406: arch/arm64/boot/dts/mediatek/mt8192-asurada-spherion-r0.dtb] Error 1\nError: /mnt/host/source/src/third_party/kernel/v6.1/arch/arm64/boot/dts/mediatek/mt8192.dtsi:1978.33-34 syntax error\nFATAL ERROR: Unable to parse input tree\n  DTC     arch/arm64/boot/dts/qcom/sc8280xp-lenovo-thinkpad-x13s.dtb\n  DTC     arch/arm64/boot/dts/qcom/sda660-inforce-ifc6560.dtb\nError: /mnt/host/source/src/third_party/kernel/v6.1/arch/arm64/boot/dts/mediatek/mt8192.dtsi:1978.33-34 syntax error\nFATAL ERROR: Unable to parse input tree\nmake[3]: *** [/mnt/host/source/src/third_party/kernel/v6.1/scripts/Makefile.lib:406: arch/arm64/boot/dts/mediatek/mt8192-evb.dtb] Error 1\nmake[3]: *** [/mnt/host/source/src/third_party/kernel/v6.1/scripts/Makefile.lib:406: arch/arm64/boot/dts/mediatek/mt8192-asurada-hayato-r1.dtb] Error 1\n```",
       "revId": "299fba799ef4fc83cbd681d7f76b6bee5aa6c6b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58a30024_daabe729",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-08T03:22:30Z",
+      "side": 1,
+      "message": "This didn\u0027t get sent out last night... I guess we shouldn\u0027t revert CL:5520543 and CL:5520544\n\n\nWe\u0027ll need HsinTe\u0027s CL:5520419 chain to fix Asurada DT anyway, so it\u0027s best to just land",
+      "parentUuid": "6f2fd5af_fd0b9e54",
+      "revId": "299fba799ef4fc83cbd681d7f76b6bee5aa6c6b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
