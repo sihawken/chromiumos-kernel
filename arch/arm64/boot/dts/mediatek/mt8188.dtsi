@@ -2313,12 +2313,11 @@
 			};
 		};
 
-		hcp: hcp@0 {
-			compatible = "mediatek,hcp";
+		hcp_l11b {
+			compatible = "mediatek,imgsys-larb";
 			#address-cells = <2>;
 			#size-cells = <2>;
 			dma-ranges = <0x2 0x0 0x0 0x40000000 0x1 0x0>;
-			mediatek,scp = <&scp_c1>;
 			iommus = <&vpp_iommu M4U_PORT_L11B_WPE_RDMA_0>,
 				 <&vpp_iommu M4U_PORT_L11B_WPE_RDMA_1>,
 				 <&vpp_iommu M4U_PORT_L11B_WPE_RDMA_4P_0>,
@@ -2402,7 +2401,6 @@
 			      <0 0x15110000 0 0x00100>,	/* 16 IMGSYS_DIP_TOP */
 			      <0 0x15130000 0 0x00100>;	/* 17 IMGSYS_DIP_TOP_NR */
 			mediatek,scp = <&scp_c1>;
-			mediatek,hcp = <&hcp>;
 			mediatek,larbs = <&larb9>,
 					 <&larb10>,
 					 <&larb11a>,
