@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54cb4963_5dc05cd1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-skitty-sku2.dts",
+        "patchSetId": 15
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3363370
+      },
+      "writtenOn": "2024-05-10T07:43:11Z",
+      "side": 1,
+      "message": "Function Verified.\ntouchscreen disable is not need",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 2
+      },
+      "revId": "eb6340a1067d7135d60d3c66ab0bd2f74b01396b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
