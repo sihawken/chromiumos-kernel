@@ -16,6 +16,24 @@
       "message": "Build failure:\n\n```\n/mnt/host/source/src/third_party/kernel/v6.1/drivers/gpu/drm/mediatek/mtk_dp.c:2008:62: error: \n      format specifies type \u0027long\u0027 but the argument has type \u0027ssize_t\u0027\n      (aka \u0027int\u0027) [-Werror,-Wformat]\n 2008 |                 drm_info(mtk_dp-\u003edrm_dev, \"Read sink count failed: %ld\\n\", ret);\n      |                                                                    ~~~     ^~~\n      |                                                                    %zd\n/mnt/host/source/src/third_party/kernel/v6.1/include/drm/drm_print.h:540:36: note: \n      expanded from macro \u0027drm_info\u0027\n  540 |         __drm_printk((drm), info,, fmt, ##__VA_ARGS__)\n      |                                    ~~~    ^~~~~~~~~~~\n/mnt/host/source/src/third_party/kernel/v6.1/include/drm/drm_print.h:536:48: note: \n      expanded from macro \u0027__drm_printk\u0027\n  536 |         dev_##level##type((drm)-\u003edev, \"[drm] \" fmt, ##__VA_ARGS__)\n      |                                                ~~~    ^~~~~~~~~~~\n/mnt/host/source/src/third_party/kernel/v6.1/include/linux/dev_printk.h:150:67: note: \n      expanded from macro \u0027dev_info\u0027\n  150 |   ...KERN_INFO, dev, dev_fmt(fmt), ##__VA_ARGS__)\n      |                              ~~~     ^~~~~~~~~~~\n/mnt/host/source/src/third_party/kernel/v6.1/include/linux/dev_printk.h:110:23: note: \n      expanded from macro \u0027dev_printk_index_wrap\u0027\n  110 |                 _p_func(dev, fmt, ##__VA_ARGS__);                       \\\n      |                              ~~~    ^~~~~~~~~~~\n/mnt/host/source/src/third_party/kernel/v6.1/drivers/gpu/drm/mediatek/mtk_dp.c:2015:45: error: \n      format specifies type \u0027long\u0027 but the argument has type \u0027ssize_t\u0027\n      (aka \u0027int\u0027) [-Werror,-Wformat]\n 2015 |                          \"Read DP_SINK_COUNT_ESI failed: %ld\\n\", ret);\n      |                                                          ~~~     ^~~\n      |                                                          %zd\n/mnt/host/source/src/third_party/kernel/v6.1/include/drm/drm_print.h:540:36: note: \n      expanded from macro \u0027drm_info\u0027\n  540 |         __drm_printk((drm), info,, fmt, ##__VA_ARGS__)\n      |                                    ~~~    ^~~~~~~~~~~\n/mnt/host/source/src/third_party/kernel/v6.1/include/drm/drm_print.h:536:48: note: \n      expanded from macro \u0027__drm_printk\u0027\n  536 |         dev_##level##type((drm)-\u003edev, \"[drm] \" fmt, ##__VA_ARGS__)\n      |                                                ~~~    ^~~~~~~~~~~\n/mnt/host/source/src/third_party/kernel/v6.1/include/linux/dev_printk.h:150:67: note: \n      expanded from macro \u0027dev_info\u0027\n  150 |   ...KERN_INFO, dev, dev_fmt(fmt), ##__VA_ARGS__)\n      |                              ~~~     ^~~~~~~~~~~\n/mnt/host/source/src/third_party/kernel/v6.1/include/linux/dev_printk.h:110:23: note: \n      expanded from macro \u0027dev_printk_index_wrap\u0027\n  110 |                 _p_func(dev, fmt, ##__VA_ARGS__);                       \\\n      |                              ~~~    ^~~~~~~~~~~\n  LD [M]  drivers/hid/i2c-hid/i2c-hid.o\n2 errors generated.\nmake[6]: *** [/mnt/host/source/src/third_party/kernel/v6.1/scripts/Makefile.build:250: drivers/gpu/drm/mediatek/mtk_dp.o] Error 1\n```",
       "revId": "ecc6ff6d38b4c569f3f40cd00ba3c0f45073684f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "530a467b_3d050720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 124
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-10T14:17:49Z",
+      "side": 1,
+      "message": "this breaks on arm-generic builds (32 bits)",
+      "parentUuid": "76fdbe85_278fd256",
+      "revId": "ecc6ff6d38b4c569f3f40cd00ba3c0f45073684f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
