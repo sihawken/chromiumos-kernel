@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bd20e22_74786e2c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-wugtrio-sku0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2024-05-13T03:03:58Z",
+      "side": 1,
+      "message": "Do we plan to handle SKU1 somewhere else?\n\nhttps://docs.google.com/spreadsheets/d/1z60UuHIJ7zRrELnjGYT9bqc9NemhehLe/edit#gid\u003d355856586",
+      "revId": "8d9ec53835eb5d0703775fad30a154b3814888e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
