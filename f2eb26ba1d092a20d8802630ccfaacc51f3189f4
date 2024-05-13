@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25b86da4_1c0824d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-05-13T22:23:59Z",
+      "side": 1,
+      "message": "Can you cherry-pick in the UI and keep the same change id? Then maybe you can use rubber stamper.",
+      "revId": "f2eb26ba1d092a20d8802630ccfaacc51f3189f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
