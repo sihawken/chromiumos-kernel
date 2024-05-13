@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e6c3e36_f5deee07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2024-05-13T06:20:19Z",
+      "side": 1,
+      "message": "LGTM, thanks for making it work on arm64!\n\nMaybe adding some comments that explains the different behavior between x86 and arm64 (On x86, CLOCK_MONOTONIC is adjusted through the virtio-pvclock as a clocksource and CLOCK_BOOTTIME via inject_sleeptime, but on arm64 only the BOOT TIME adjustment is done by virtio-pvclock guest driver as the host VMM is responsible to adjust the hardware clock (CNTVCT_EL0) as if it is stopped)",
+      "revId": "67841f9d2c975dc70d5e82ab2002b7256efac81b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
