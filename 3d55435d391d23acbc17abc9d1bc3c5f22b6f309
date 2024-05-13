@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a0c5917_6bade637",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2024-05-13T02:06:36Z",
+      "side": 1,
+      "message": "please remove `Cq-Depend: chromium:5500020` in commit msg given 5500020 has been abandoned",
+      "revId": "3d55435d391d23acbc17abc9d1bc3c5f22b6f309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
