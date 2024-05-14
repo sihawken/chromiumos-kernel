@@ -34,6 +34,24 @@
       "parentUuid": "25b86da4_1c0824d7",
       "revId": "f2eb26ba1d092a20d8802630ccfaacc51f3189f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c6dace6_5c8cecc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-05-14T00:51:51Z",
+      "side": 1,
+      "message": "They should be the same change-id though.",
+      "parentUuid": "0cd6eda8_33623fe4",
+      "revId": "f2eb26ba1d092a20d8802630ccfaacc51f3189f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
