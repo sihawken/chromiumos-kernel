@@ -635,7 +635,8 @@ static bool cam_irq_controller_match_bit_mask(
 
 static void cam_irq_controller_th_processing(
 	struct cam_irq_controller      *controller,
-	struct list_head               *th_list_head)
+	struct list_head               *th_list_head,
+	int *is_lock)
 {
 	struct cam_irq_evt_handler     *evt_handler = NULL;
 	struct cam_irq_th_payload      *th_payload = &controller->th_payload;
@@ -650,6 +651,7 @@ static void cam_irq_controller_th_processing(
 	if (list_empty(th_list_head))
 		return;
 
+	th_payload->is_lock = is_lock;
 	list_for_each_entry(evt_handler, th_list_head, th_list_node) {
 		is_irq_match = cam_irq_controller_match_bit_mask(controller,
 			evt_handler);
@@ -685,11 +687,12 @@ static void cam_irq_controller_th_processing(
 		 * irq_status_arr[0] is dummy argument passed. the entire
 		 * status array is passed in th_payload.
 		 */
-		if (evt_handler->top_half_handler)
+		if (evt_handler->top_half_handler) {
+			CAM_INFO(CAM_IRQ_CTRL, "Call top half , lock:%d", *is_lock);
 			rc = evt_handler->top_half_handler(
 				controller->irq_status_arr[0],
 				(void *)th_payload);
-
+		}
 		if (rc && bh_cmd) {
 			irq_bh_api->put_bh_payload_func(
 				evt_handler->bottom_half, &bh_cmd);
@@ -738,7 +741,7 @@ irqreturn_t cam_irq_controller_clear_and_mask(int irq_num, void *priv)
 	return IRQ_HANDLED;
 }
 
-irqreturn_t cam_irq_controller_handle_irq(int irq_num, void *priv)
+irqreturn_t cam_irq_controller_handle_irq(int irq_num, void *priv, int *is_lock)
 {
 	struct cam_irq_controller   *controller  = priv;
 	struct cam_irq_register_obj *irq_register;
@@ -749,9 +752,9 @@ irqreturn_t cam_irq_controller_handle_irq(int irq_num, void *priv)
 	if (!controller)
 		return IRQ_NONE;
 
-	CAM_DBG(CAM_IRQ_CTRL, "locking controller %pK name %s lock %pK",
-		controller, controller->name, &controller->lock);
-	spin_lock(&controller->lock);
+	CAM_INFO(CAM_IRQ_CTRL, "locking controller %pK name %s lock %pK is_locked:%d",
+		controller, controller->name, &controller->lock, *is_lock);
+//	spin_lock(&controller->lock);
 	for (i = 0; i < controller->num_registers; i++) {
 		irq_register = &controller->irq_register_arr[i];
 		controller->irq_status_arr[i] = cam_io_r_mb(
@@ -785,10 +788,10 @@ irqreturn_t cam_irq_controller_handle_irq(int irq_num, void *priv)
 		if (need_th_processing[i]) {
 			CAM_DBG(CAM_IRQ_CTRL, "Invoke TH processing");
 			cam_irq_controller_th_processing(controller,
-				&controller->th_list_head[i]);
+				&controller->th_list_head[i], is_lock);
 		}
 	}
-	spin_unlock(&controller->lock);
+//	spin_unlock(&controller->lock);
 	CAM_DBG(CAM_IRQ_CTRL, "unlocked controller %pK name %s lock %pK",
 		controller, controller->name, &controller->lock);
 

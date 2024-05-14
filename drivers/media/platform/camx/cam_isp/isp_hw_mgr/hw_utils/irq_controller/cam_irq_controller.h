@@ -89,6 +89,7 @@ struct cam_irq_th_payload {
 	uint32_t    num_registers;
 	uint32_t   *evt_status_arr;
 	void       *evt_payload_priv;
+	int        *is_lock;
 };
 
 /*
@@ -224,7 +225,7 @@ int cam_irq_controller_deinit(void **irq_controller);
  *
  * @return:             IRQ_HANDLED/IRQ_NONE
  */
-irqreturn_t cam_irq_controller_handle_irq(int irq_num, void *priv);
+irqreturn_t cam_irq_controller_handle_irq(int irq_num, void *priv, int *is_lock);
 
 /*
  * cam_irq_controller_disable_irq()

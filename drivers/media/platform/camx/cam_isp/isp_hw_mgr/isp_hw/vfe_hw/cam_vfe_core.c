@@ -813,15 +813,19 @@ irqreturn_t cam_vfe_irq(int irq_num, void *data)
 {
 	struct cam_hw_info            *vfe_hw;
 	struct cam_vfe_hw_core_info   *core_info;
-
+	int is_locked = 0, rc;
 	if (!data)
 		return IRQ_NONE;
 
 	vfe_hw = (struct cam_hw_info *)data;
 	core_info = (struct cam_vfe_hw_core_info *)vfe_hw->core_info;
-
-	return cam_irq_controller_handle_irq(irq_num,
-		core_info->vfe_irq_controller);
+	spin_lock(&vfe_hw->hw_lock);
+	is_locked = 1;
+	CAM_ERR(CAM_ISP, "Irq entry lock:%d", is_locked);
+	rc = cam_irq_controller_handle_irq(irq_num,
+		core_info->vfe_irq_controller, &is_locked);
+	spin_unlock(&vfe_hw->hw_lock);
+	return rc;
 }
 
 int cam_vfe_core_init(struct cam_vfe_hw_core_info *core_info,

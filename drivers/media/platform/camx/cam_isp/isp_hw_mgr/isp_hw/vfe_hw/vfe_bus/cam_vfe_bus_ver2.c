@@ -2677,9 +2677,10 @@ static int cam_vfe_bus_ver2_handle_irq(uint32_t    evt_id,
 	int rc = 0;
 
 	bus_priv     = th_payload->handler_priv;
-	CAM_DBG(CAM_ISP, "Enter");
+	CAM_INFO(CAM_ISP, "Enter Yash lock:%d", *(th_payload->is_lock));
 	rc = cam_irq_controller_handle_irq(evt_id,
-		bus_priv->common_data.bus_irq_controller);
+		bus_priv->common_data.bus_irq_controller,
+		th_payload->is_lock);
 	return (rc == IRQ_HANDLED) ? 0 : -EINVAL;
 }
 
