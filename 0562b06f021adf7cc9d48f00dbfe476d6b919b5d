@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81d840cc_e1acd725",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2024-05-14T09:33:35Z",
+      "side": 1,
+      "message": "Kernel patches need a Signed-off-by",
+      "revId": "0562b06f021adf7cc9d48f00dbfe476d6b919b5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
