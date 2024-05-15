@@ -34,6 +34,24 @@
       "parentUuid": "06b79e7c_9a825904",
       "revId": "4c48dd90479442427877116a6b36b85c44f1ab0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f8cf5b5_b7aa096c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-05-15T23:24:37Z",
+      "side": 1,
+      "message": "You upload that one on the commandline and then set the commit hash as the base in the ui when cherry-picking.",
+      "parentUuid": "37c24638_2a12af70",
+      "revId": "4c48dd90479442427877116a6b36b85c44f1ab0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
