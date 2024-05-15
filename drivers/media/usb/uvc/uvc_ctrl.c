@@ -517,10 +517,6 @@ static const struct uvc_control_info uvc_ctrls[] = {
 	 * except in the case where the 'Auto Detect and Track' and/or
 	 * 'Image Stabilization' bit have been set."
 	 * 4.2.2.1.20 Digital Region of Interest (ROI) Control
-	 *
-	 * UVC_CTRL_FLAG_NO_CACHE is needed because the RoI max/min values may
-	 * get updated when resolution changes for
-	 * V4L2_CID_UVC_REGION_OF_INTEREST_RECT_RELATIVE.
 	 */
 	{
 		.entity		= UVC_GUID_UVC_CAMERA,
@@ -530,8 +526,7 @@ static const struct uvc_control_info uvc_ctrls[] = {
 		.flags		= UVC_CTRL_FLAG_SET_CUR | UVC_CTRL_FLAG_GET_CUR
 				| UVC_CTRL_FLAG_GET_MIN | UVC_CTRL_FLAG_GET_MAX
 				| UVC_CTRL_FLAG_GET_DEF
-				| UVC_CTRL_FLAG_AUTO_UPDATE
-				| UVC_CTRL_FLAG_NO_CACHE,
+				| UVC_CTRL_FLAG_AUTO_UPDATE,
 		.init		= uvc_ctrl_init_roi,
 	},
 };
@@ -1223,8 +1218,7 @@ static int uvc_ctrl_populate_cache(struct uvc_video_chain *chain,
 		}
 	}
 
-	if (!(ctrl->info.flags & UVC_CTRL_FLAG_NO_CACHE))
-		ctrl->cached = 1;
+	ctrl->cached = 1;
 
 	return 0;
 }
