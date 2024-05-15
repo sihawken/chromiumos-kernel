@@ -2235,6 +2235,8 @@ static struct edid *mtk_dp_get_edid(struct drm_bridge *bridge,
 	bool enabled = mtk_dp->enabled;
 	struct edid *new_edid = NULL;
 	struct mtk_dp_audio_cfg *audio_caps = &mtk_dp->info.audio_cur_cfg;
+	unsigned int caps = 0;
+	int i, j;
 
 	if (!enabled) {
 		drm_atomic_bridge_chain_pre_enable(bridge, connector->state->state);
@@ -2242,14 +2244,40 @@ static struct edid *mtk_dp_get_edid(struct drm_bridge *bridge,
 	}
 
 	new_edid = drm_get_edid(connector, &mtk_dp->aux.ddc);
+	pr_notice ("macshen %s\n", __func__);
 
 	if (new_edid) {
 		struct cea_sad *sads;
+		pr_notice ("macshen %s new edid\n", __func__);
 
 		audio_caps->sad_count = drm_edid_to_sad(new_edid, &sads);
+		pr_notice ("macshen %s new edid, audio_caps->sad_count %d\n", __func__, audio_caps->sad_count);
+
 		kfree(sads);
 
 		audio_caps->detect_monitor = drm_detect_monitor_audio(new_edid);
+		pr_notice ("macshen %s new edid, audio_caps->detect_monitor %d\n", __func__, audio_caps->detect_monitor);
+
+		for (i = 0; i < audio_caps->sad_count; i++) {
+		if (sads[i].format == 0x01)	{
+			for (j = 0; j < sads[i].channels; j++)
+				caps |= ((1 << j) <<
+					0) &
+					(0x7f <<
+					0);
+
+			caps |= (sads[i].freq << 8) &
+				(0x1F <<
+				8);
+			caps |= (sads[i].byte2 << 16) &
+				(0x07 <<
+				16);
+		}
+	}
+
+	pr_notice ("macshen %s audio caps %d\n", __func__, caps);
+
+
 	}
 
 	if (!enabled) {
@@ -2640,7 +2668,7 @@ static int mtk_dp_audio_hw_params(struct device *dev, void *data,
 static int mtk_dp_audio_startup(struct device *dev, void *data)
 {
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
-
+	pr_notice ("macshen %s\n", __func__);
 	mtk_dp_audio_mute(mtk_dp, false);
 
 	return 0;
@@ -2649,7 +2677,7 @@ static int mtk_dp_audio_startup(struct device *dev, void *data)
 static void mtk_dp_audio_shutdown(struct device *dev, void *data)
 {
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
-
+	pr_notice ("macshen %s\n", __func__);
 	mtk_dp_audio_mute(mtk_dp, true);
 }
 
@@ -2657,6 +2685,7 @@ static int mtk_dp_audio_get_eld(struct device *dev, void *data, uint8_t *buf,
 				size_t len)
 {
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
+	pr_notice ("macshen %s\n", __func__);
 
 	if (mtk_dp->enabled)
 		memcpy(buf, mtk_dp->conn->eld, len);
@@ -2676,6 +2705,7 @@ static int mtk_dp_audio_hook_plugged_cb(struct device *dev, void *data,
 	mtk_dp->plugged_cb = fn;
 	mtk_dp->codec_dev = codec_dev;
 	mutex_unlock(&mtk_dp->update_plugged_status_lock);
+	pr_notice ("macshen %s\n", __func__);
 
 	mtk_dp_update_plugged_status(mtk_dp);
 
