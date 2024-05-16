@@ -4761,31 +4761,47 @@ static void intel_dp_phy_pattern_update(struct intel_dp *intel_dp,
 	struct drm_dp_phy_test_params *data =
 			&intel_dp->compliance.test_data.phytest;
 	struct intel_crtc *crtc = to_intel_crtc(crtc_state->uapi.crtc);
+	struct intel_encoder *encoder = &dp_to_dig_port(intel_dp)->base;
 	enum pipe pipe = crtc->pipe;
 	u32 pattern_val;
+	bool uhbr = intel_dp_is_uhbr(crtc_state);
+	u8 val = 0;
+	int err;
+
+	/* Disable compliance pattern first*/
+	intel_de_write(dev_priv, DDI_DP_COMP_CTL(pipe), 0x0);
+	intel_de_write(dev_priv, DDI_DP2_COMP_CTL(pipe), 0x0);
 
 	switch (data->phy_pattern) {
-	case DP_PHY_TEST_PATTERN_NONE:
+	case DP_LINK_QUAL_PATTERN_DISABLE:
 		drm_dbg_kms(&dev_priv->drm, "Disable Phy Test Pattern\n");
 		intel_de_write(dev_priv, DDI_DP_COMP_CTL(pipe), 0x0);
+		if (DISPLAY_VER(dev_priv) >= 10)
+			intel_de_rmw(dev_priv, dp_tp_ctl_reg(encoder, crtc_state),
+				     DP_TP_CTL_TRAIN_PAT4_SEL_MASK | DP_TP_CTL_LINK_TRAIN_MASK,
+				     DP_TP_CTL_LINK_TRAIN_NORMAL);
 		break;
-	case DP_PHY_TEST_PATTERN_D10_2:
+	case DP_LINK_QUAL_PATTERN_D10_2:
 		drm_dbg_kms(&dev_priv->drm, "Set D10.2 Phy Test Pattern\n");
 		intel_de_write(dev_priv, DDI_DP_COMP_CTL(pipe),
 			       DDI_DP_COMP_CTL_ENABLE | DDI_DP_COMP_CTL_D10_2);
 		break;
-	case DP_PHY_TEST_PATTERN_ERROR_COUNT:
+	case DP_LINK_QUAL_PATTERN_ERROR_RATE:
 		drm_dbg_kms(&dev_priv->drm, "Set Error Count Phy Test Pattern\n");
 		intel_de_write(dev_priv, DDI_DP_COMP_CTL(pipe),
 			       DDI_DP_COMP_CTL_ENABLE |
 			       DDI_DP_COMP_CTL_SCRAMBLED_0);
 		break;
-	case DP_PHY_TEST_PATTERN_PRBS7:
+	case DP_LINK_QUAL_PATTERN_PRBS7:
 		drm_dbg_kms(&dev_priv->drm, "Set PRBS7 Phy Test Pattern\n");
-		intel_de_write(dev_priv, DDI_DP_COMP_CTL(pipe),
-			       DDI_DP_COMP_CTL_ENABLE | DDI_DP_COMP_CTL_PRBS7);
+		if (uhbr)
+			intel_de_write(dev_priv, DDI_DP2_COMP_CTL(pipe),
+				DDI_DP2_COMP_CTL_ENABLE | DDI_DP2_COMP_CTL_PRBS7);
+		else
+			intel_de_write(dev_priv, DDI_DP_COMP_CTL(pipe),
+				DDI_DP_COMP_CTL_ENABLE | DDI_DP_COMP_CTL_PRBS7);
 		break;
-	case DP_PHY_TEST_PATTERN_80BIT_CUSTOM:
+	case DP_LINK_QUAL_PATTERN_80BIT_CUSTOM:
 		/*
 		 * FIXME: Ideally pattern should come from DPCD 0x250. As
 		 * current firmware of DPR-100 could not set it, so hardcoding
@@ -4803,7 +4819,7 @@ static void intel_dp_phy_pattern_update(struct intel_dp *intel_dp,
 			       DDI_DP_COMP_CTL_ENABLE |
 			       DDI_DP_COMP_CTL_CUSTOM80);
 		break;
-	case DP_PHY_TEST_PATTERN_CP2520:
+	case DP_LINK_QUAL_PATTERN_CP2520_PAT_1:
 		/*
 		 * FIXME: Ideally pattern should come from DPCD 0x24A. As
 		 * current firmware of DPR-100 could not set it, so hardcoding
@@ -4815,8 +4831,58 @@ static void intel_dp_phy_pattern_update(struct intel_dp *intel_dp,
 			       DDI_DP_COMP_CTL_ENABLE | DDI_DP_COMP_CTL_HBR2 |
 			       pattern_val);
 		break;
+	case DP_LINK_QUAL_PATTERN_CP2520_PAT_3:
+		if (DISPLAY_VER(dev_priv) < 10)  {
+			drm_warn(&dev_priv->drm, "Platform does not support TPS4\n");
+			break;
+		}
+		drm_dbg_kms(&dev_priv->drm, "Set TPS4 compliance Phy Test Pattern\n");
+		intel_de_write(dev_priv, DDI_DP_COMP_CTL(pipe), 0x0);
+		intel_de_rmw(dev_priv, dp_tp_ctl_reg(encoder, crtc_state),
+			     DP_TP_CTL_TRAIN_PAT4_SEL_MASK | DP_TP_CTL_LINK_TRAIN_MASK,
+			     DP_TP_CTL_TRAIN_PAT4_SEL_TP4A | DP_TP_CTL_LINK_TRAIN_PAT4);
+		break;
+	case DP_LINK_QUAL_PATTERN_PRSBS9:
+		drm_dbg_kms(&dev_priv->drm, "Set PRSBS9  Phy Test Pattern\n");
+		intel_de_write(dev_priv, DDI_DP2_COMP_CTL(pipe),
+			       DDI_DP2_COMP_CTL_ENABLE | DDI_DP2_COMP_CTL_PRBS9);
+		break;
+	case DP_LINK_QUAL_PATTERN_PRSBS11:
+		drm_dbg_kms(&dev_priv->drm, "Set PRSBS11  Phy Test Pattern\n");
+		intel_de_write(dev_priv, DDI_DP2_COMP_CTL(pipe),
+			       DDI_DP2_COMP_CTL_ENABLE | DDI_DP2_COMP_CTL_PRBS11);
+		break;
+	case DP_LINK_QUAL_PATTERN_PRSBS15:
+		drm_dbg_kms(&dev_priv->drm, "Set PRSBS15  Phy Test Pattern\n");
+		intel_de_write(dev_priv, DDI_DP2_COMP_CTL(pipe),
+			       DDI_DP2_COMP_CTL_ENABLE | DDI_DP2_COMP_CTL_PRBS15);
+		break;
+	case DP_LINK_QUAL_PATTERN_PRSBS23:
+		drm_dbg_kms(&dev_priv->drm, "Set PRSBS23  Phy Test Pattern\n");
+		intel_de_write(dev_priv, DDI_DP2_COMP_CTL(pipe),
+			       DDI_DP2_COMP_CTL_ENABLE | DDI_DP2_COMP_CTL_PRBS23);
+		break;
+	case DP_LINK_QUAL_PATTERN_PRSBS31:
+		drm_dbg_kms(&dev_priv->drm, "Set PRSBS31  Phy Test Pattern\n");
+		intel_de_write(dev_priv, DDI_DP2_COMP_CTL(pipe),
+			       DDI_DP2_COMP_CTL_ENABLE | DDI_DP2_COMP_CTL_PRBS31);
+		break;
+	case DP_LINK_QUAL_PATTERN_SQUARE:
+	case DP_LINK_QUAL_PATTERN_SQUARE_PRESHOOT_DISABLED:
+	case DP_LINK_QUAL_PATTERN_SQUARE_DEEMPHASIS_DISABLED:
+	case DP_LINK_QUAL_PATTERN_SQUARE_PRESHOOT_DEEMPHASIS_DISABLED:
+		drm_dbg_kms(&dev_priv->drm, "Set Square  Phy Test Pattern %0x\n", data->phy_pattern);
+		err = drm_dp_dpcd_readb(&intel_dp->aux, DP_PHY_SQUARE_PATTERN, &val);
+		if (err < 0)
+			DRM_ERROR("I915-DEBUG: %s %d error reading DP_PHY_SQUARE_PATTERN\n", __FUNCTION__, __LINE__);
+		else
+			DRM_ERROR("I915-DEBUG: %s %d sq_num=%d\n", __FUNCTION__, __LINE__, val);
+		intel_de_write(dev_priv, DDI_DP2_COMP_CTL(pipe),
+			       DDI_DP2_COMP_CTL_ENABLE | DDI_DP2_COMP_CTL_SQUARE | val);
+		drm_dp_dpcd_writeb(&intel_dp->aux, DP_TRAINING_LANE0_1_SET2, val);
+		break;
 	default:
-		WARN(1, "Invalid Phy Test Pattern\n");
+		drm_warn(&dev_priv->drm, "Invalid Phy Test Pattern\n");
 	}
 }
 
@@ -4842,11 +4908,13 @@ static void intel_dp_process_phy_request(struct intel_dp *intel_dp,
 
 	intel_dp_phy_pattern_update(intel_dp, crtc_state);
 
-	drm_dp_dpcd_write(&intel_dp->aux, DP_TRAINING_LANE0_SET,
-			  intel_dp->train_set, crtc_state->lane_count);
-
 	drm_dp_set_phy_test_pattern(&intel_dp->aux, data,
 				    intel_dp->dpcd[DP_DPCD_REV]);
+
+	drm_dp_dpcd_writeb(&intel_dp->aux, DP_TRAINING_PATTERN_SET, DP_TRAINING_PATTERN_DISABLE);
+
+	drm_dp_dpcd_write(&intel_dp->aux, DP_TRAINING_LANE0_SET,
+			  intel_dp->train_set, crtc_state->lane_count);
 }
 
 static u8 intel_dp_autotest_phy_pattern(struct intel_dp *intel_dp)
@@ -4894,7 +4962,9 @@ static void intel_dp_handle_test_request(struct intel_dp *intel_dp)
 		response = intel_dp_autotest_edid(intel_dp);
 		break;
 	case DP_TEST_LINK_PHY_TEST_PATTERN:
+	case DP_TEST_LINK_PHY_TEST_PATTERN | DP_TEST_PHY_TEST_CHANNEL_CODING_TYPE:
 		drm_dbg_kms(&i915->drm, "PHY_PATTERN test requested\n");
+		drm_dp_dpcd_writeb(&intel_dp->aux, DP_TEST_RESPONSE, DP_TEST_ACK);
 		response = intel_dp_autotest_phy_pattern(intel_dp);
 		break;
 	default:
@@ -5441,6 +5511,8 @@ intel_dp_short_pulse(struct intel_dp *intel_dp)
 	u8 old_sink_count = intel_dp->sink_count;
 	bool reprobe_needed = false;
 	bool ret;
+	struct intel_digital_port *dig_port = dp_to_dig_port(intel_dp);
+	struct intel_encoder *encoder = &dig_port->base;
 
 	/*
 	 * Clearing compliance test variables to allow capturing
@@ -5462,7 +5534,7 @@ intel_dp_short_pulse(struct intel_dp *intel_dp)
 	}
 
 	intel_dp_check_device_service_irq(intel_dp);
-	reprobe_needed = intel_dp_check_link_service_irq(intel_dp);
+	intel_dp_check_link_service_irq(intel_dp);
 
 	/* Handle CEC interrupts, if any */
 	drm_dp_cec_irq(&intel_dp->aux);
@@ -5481,6 +5553,7 @@ intel_dp_short_pulse(struct intel_dp *intel_dp)
 		drm_kms_helper_hotplug_event(&dev_priv->drm);
 		break;
 	case DP_TEST_LINK_PHY_TEST_PATTERN:
+	case DP_TEST_LINK_PHY_TEST_PATTERN | DP_TEST_PHY_TEST_CHANNEL_CODING_TYPE:
 		drm_dbg_kms(&dev_priv->drm,
 			    "PHY test pattern Compliance Test requested\n");
 		/*
@@ -5489,7 +5562,8 @@ intel_dp_short_pulse(struct intel_dp *intel_dp)
 		 * FIXME get rid of the ad-hoc phy test modeset code
 		 * and properly incorporate it into the normal modeset.
 		 */
-		reprobe_needed = true;
+		intel_dp_phy_test(encoder);
+		break;
 	}
 
 	return !reprobe_needed;
@@ -6265,6 +6339,7 @@ intel_dp_hpd_pulse(struct intel_digital_port *dig_port, bool long_hpd)
 	struct drm_i915_private *i915 = to_i915(dig_port->base.base.dev);
 	struct intel_dp *intel_dp = &dig_port->dp;
 	u8 dpcd[DP_RECEIVER_CAP_SIZE];
+	u8 val;
 
 	if (dig_port->base.type == INTEL_OUTPUT_EDP &&
 	    (long_hpd || !intel_pps_have_panel_power_or_vdd(intel_dp))) {
@@ -6303,9 +6378,21 @@ intel_dp_hpd_pulse(struct intel_digital_port *dig_port, bool long_hpd)
 		return IRQ_NONE;
 	}
 
+	drm_dp_dpcd_readb(&intel_dp->aux,
+			DP_DEVICE_SERVICE_IRQ_VECTOR, &val) ;
+
+	/* Handle the case of DP2.1 Compliance with MST DPRX aux emulator UCD-323*/
+	if (val & DP_AUTOMATED_TEST_REQUEST) {
+		DRM_ERROR("I915-DEBUG: %s %d PHY CTS\n", __FUNCTION__, __LINE__);
+		if (!intel_dp_short_pulse(intel_dp)) {
+			return IRQ_NONE;
+		}
+	}
+
 	if (intel_dp->is_mst) {
 		if (!intel_dp_check_mst_status(intel_dp))
 			return IRQ_NONE;
+		DRM_ERROR("I915-DEBUG: %s %d MST status\n", __FUNCTION__, __LINE__);
 	} else if (!intel_dp_short_pulse(intel_dp)) {
 		return IRQ_NONE;
 	}

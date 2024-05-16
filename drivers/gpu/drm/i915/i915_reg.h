@@ -5693,6 +5693,10 @@ enum skl_power_gate {
 #define  DP_TP_CTL_MODE_SST			(0 << 27)
 #define  DP_TP_CTL_MODE_MST			(1 << 27)
 #define  DP_TP_CTL_FORCE_ACT			(1 << 25)
+#define  DP_TP_CTL_TRAIN_PAT4_SEL_MASK		(3 << 19)
+#define  DP_TP_CTL_TRAIN_PAT4_SEL_TP4A		(0 << 19)
+#define  DP_TP_CTL_TRAIN_PAT4_SEL_TP4B		(1 << 19)
+#define  DP_TP_CTL_TRAIN_PAT4_SEL_TP4C		(2 << 19)
 #define  DP_TP_CTL_ENHANCED_FRAME_ENABLE	(1 << 18)
 #define  DP_TP_CTL_FDI_AUTOTRAIN		(1 << 15)
 #define  DP_TP_CTL_LINK_TRAIN_MASK		(7 << 8)
@@ -5765,6 +5769,27 @@ enum skl_power_gate {
 #define _DDI_DP_COMP_PAT_A			0x605F4
 #define _DDI_DP_COMP_PAT_B			0x615F4
 #define DDI_DP_COMP_PAT(pipe, i)		_MMIO(_PIPE(pipe, _DDI_DP_COMP_PAT_A, _DDI_DP_COMP_PAT_B) + (i) * 4)
+
+/* DDI DP2 Compliance Control */
+#define _DDI_DP2_COMP_CTL_A			0x60600
+#define _DDI_DP2_COMP_CTL_B			0x61600
+#define DDI_DP2_COMP_CTL(pipe)			_MMIO_PIPE(pipe, _DDI_DP2_COMP_CTL_A, _DDI_DP2_COMP_CTL_B)
+#define   DDI_DP2_COMP_CTL_ENABLE		(1 << 31)
+#define   DDI_DP2_COMP_CTL_RESET_PAT		(1 << 30)
+#define   DDI_DP2_COMP_CTL_PRBS7		(2 << 24)
+#define   DDI_DP2_COMP_CTL_PRBS9		(3 << 24)
+#define   DDI_DP2_COMP_CTL_PRBS11		(4 << 24)
+#define   DDI_DP2_COMP_CTL_PRBS15		(5 << 24)
+#define   DDI_DP2_COMP_CTL_PRBS23		(6 << 24)
+#define   DDI_DP2_COMP_CTL_PRBS31		(7 << 24)
+#define   DDI_DP2_COMP_CTL_CUSTOM_264		(8 << 24)
+#define   DDI_DP2_COMP_CTL_SQUARE		(9 << 24)
+#define   DDI_DP2_COMP_CTL_SQUARE_WAVE_NUMBER	(0xFF << 16)
+
+/* DDI DP2 Compliance Custom Pattern*/
+#define _DDI_DP2_COMP_CUSTOM_A			0x60604
+#define _DDI_DP2_COMP_CUSTOM_B			0x61604
+#define DDI_DP2_COMP_CUSTOM(pipe, i)		_MMIO_PIPE(pipe, _DDI_DP2_COMP_CUSTOM_A, _DDI_DP2_COMP_CUSTOM_B)
 
 /* Sideband Interface (SBI) is programmed indirectly, via
  * SBI_ADDR, which contains the register offset; and SBI_DATA,
