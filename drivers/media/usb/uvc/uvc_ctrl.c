@@ -2036,6 +2036,23 @@ int uvc_ctrl_begin(struct uvc_video_chain *chain)
 	return mutex_lock_interruptible(&chain->ctrl_mutex) ? -ERESTARTSYS : 0;
 }
 
+static bool uvc_should_reset_loaded(const struct uvc_device *dev, const struct uvc_control *ctrl)
+{
+		if (dev->quirks & UVC_QUIRK_ROI_CACHE_GET_CUR &&
+		    ctrl->info.selector == UVC_CT_REGION_OF_INTEREST_CONTROL)
+			return false;
+
+		/*
+		 * Reset the loaded flag for auto-update controls that were
+		 * marked as loaded in uvc_ctrl_get/uvc_ctrl_set to prevent
+		 * uvc_ctrl_get from using the cached value, and for write-only
+		 * controls to prevent uvc_ctrl_set from setting bits not
+		 * explicitly set by the user.
+		 */
+		return ctrl->info.flags & UVC_CTRL_FLAG_AUTO_UPDATE ||
+		       !(ctrl->info.flags & UVC_CTRL_FLAG_GET_CUR);
+}
+
 static int uvc_ctrl_commit_entity(struct uvc_device *dev,
 	struct uvc_entity *entity, int rollback, struct uvc_control **err_ctrl)
 {
@@ -2051,15 +2068,7 @@ static int uvc_ctrl_commit_entity(struct uvc_device *dev,
 		if (!ctrl->initialized)
 			continue;
 
-		/*
-		 * Reset the loaded flag for auto-update controls that were
-		 * marked as loaded in uvc_ctrl_get/uvc_ctrl_set to prevent
-		 * uvc_ctrl_get from using the cached value, and for write-only
-		 * controls to prevent uvc_ctrl_set from setting bits not
-		 * explicitly set by the user.
-		 */
-		if (ctrl->info.flags & UVC_CTRL_FLAG_AUTO_UPDATE ||
-		    !(ctrl->info.flags & UVC_CTRL_FLAG_GET_CUR))
+		if (uvc_should_reset_loaded(dev, ctrl))
 			ctrl->loaded = 0;
 
 		if (!ctrl->dirty)
