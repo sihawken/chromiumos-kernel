@@ -579,6 +579,19 @@ static inline bool dma_buf_is_dynamic(struct dma_buf *dmabuf)
 }
 
 /**
+ * dma_buf_is_some_heap_buf - check if a DMA-buf is a special heap buffer.
+ * @dmabuf:	[in]	pointer to dma_buf
+ * @heap_name:	[in]    the heap name, like "system"
+ *
+ * Returns true if a DMA-buf is a special heap buffer.
+ * Please get the dma-buf if calling this.
+ */
+static inline bool dma_buf_is_a_heap_buf(struct dma_buf *dmabuf, const char *heap_name)
+{
+	return !strcmp(dmabuf->exp_name, heap_name);
+}
+
+/**
  * dma_buf_attachment_is_dynamic - check if a DMA-buf attachment uses dynamic
  * mappings
  * @attach: the DMA-buf attachment to check
