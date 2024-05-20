@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3926373a_56325279",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2024-05-20T12:06:53Z",
+      "side": 1,
+      "message": "Since devm_regulator_get_enable function is used after importing https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5550394/3, we need to cherry-pick to factory-corsola",
+      "revId": "2f7c9b5eac08806b4f4c97d9e219072fe5573e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
