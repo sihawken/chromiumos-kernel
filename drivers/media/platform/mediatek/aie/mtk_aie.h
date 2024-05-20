@@ -844,41 +844,13 @@ struct imem_buf_info {
 
 struct fd_buffer {
 	u32 dma_addr; /* used by DMA HW */
-} __packed;
-
-struct user_init {
-	unsigned int max_img_width;
-	unsigned int max_img_height;
-	unsigned int pyramid_width;
-	unsigned int pyramid_height;
-	signed int feature_threshold;
-} __packed;
-
-struct user_param {
-	unsigned int fd_mode;
-	unsigned int src_img_fmt;
-	unsigned int src_img_width;
-	unsigned int src_img_height;
-	unsigned int src_img_stride;
-	unsigned int pyramid_base_width;
-	unsigned int pyramid_base_height;
-	unsigned int number_of_pyramid;
-	unsigned int rotate_degree;
-	int en_roi;
-	struct aie_roi src_roi;
-	int en_padding;
-	struct aie_padding src_padding;
-	unsigned int freq_level;
-	// AIE 3.X
-	unsigned int fld_face_num;
-	struct fld_crop_rip_rop fld_input[FLD_MAX_FRAME];
-} __packed;
+};
 
 struct fd_enq_param {
 	struct fd_buffer src_img[2];
 	struct fd_buffer user_result;
-	struct user_param user_param;
-} __packed;
+	struct v4l2_ctrl_aie_param user_param;
+};
 
 // AIE 3.X
 #ifdef CONFIG_INTERCONNECT_MTK_EXTENSION
@@ -1029,6 +1001,7 @@ struct mtk_aie_ctx {
 	struct v4l2_ctrl_handler hdl;
 	struct v4l2_pix_format_mplane src_fmt;
 	struct v4l2_meta_format dst_fmt;
+	struct v4l2_ctrl *user_param_ctrl;
 };
 
 /**************************************************************************/
@@ -1036,9 +1009,9 @@ struct mtk_aie_ctx {
 /**************************************************************************/
 
 void aie_reset(struct mtk_aie_dev *fd);
-int aie_init(struct mtk_aie_dev *fd, struct user_init *user_init);
+int aie_init(struct mtk_aie_dev *fd, struct v4l2_ctrl_aie_init *user_init);
 void aie_uninit(struct mtk_aie_dev *fd);
-int aie_prepare(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg);
+void aie_prepare(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg);
 void aie_execute(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg);
 void aie_irqhandle(struct mtk_aie_dev *fd);
 void aie_get_fd_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg);

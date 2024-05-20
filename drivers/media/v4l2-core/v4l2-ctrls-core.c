@@ -1865,6 +1865,12 @@ static struct v4l2_ctrl *v4l2_ctrl_new(struct v4l2_ctrl_handler *hdl,
 	case V4L2_CTRL_TYPE_AV1_FILM_GRAIN:
 		elem_size = sizeof(struct v4l2_ctrl_av1_film_grain);
 		break;
+	case V4L2_CTRL_TYPE_AIE_INIT:
+		elem_size = sizeof(struct v4l2_ctrl_aie_init);
+		break;
+	case V4L2_CTRL_TYPE_AIE_PARAM:
+		elem_size = sizeof(struct v4l2_ctrl_aie_param);
+		break;
 	case V4L2_CTRL_TYPE_AREA:
 		elem_size = sizeof(struct v4l2_area);
 		break;

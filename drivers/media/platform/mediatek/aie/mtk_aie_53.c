@@ -349,14 +349,14 @@ static void mtk_aie_mmqos_set(struct mtk_aie_dev *fd, bool is_set)
 #endif
 
 static int mtk_aie_fill_init_param(struct mtk_aie_dev *fd,
-				   struct user_init *user_init,
+				   struct v4l2_ctrl_aie_init *user_init,
 				   struct v4l2_ctrl_handler *hdl)
 {
 	struct v4l2_ctrl *ctrl = NULL;
 
 	ctrl = v4l2_ctrl_find(hdl, V4L2_CID_MTK_AIE_INIT);
 	if (ctrl) {
-		memcpy(user_init, ctrl->p_new.p_u32, sizeof(struct user_init));
+		memcpy(user_init, ctrl->p_new.p_aie_init, sizeof(struct v4l2_ctrl_aie_init));
 		dev_info(fd->dev,
 			 "init param : max w:%d, max h:%d",
 			 user_init->max_img_width,
@@ -373,16 +373,24 @@ static int mtk_aie_fill_init_param(struct mtk_aie_dev *fd,
 		return -EINVAL;
 	}
 
+	ctrl = v4l2_ctrl_find(hdl, V4L2_CID_MTK_AIE_PARAM);
+	if (ctrl) {
+		fd->ctx->user_param_ctrl= ctrl;
+	} else {
+		dev_err(fd->dev, "NO V4L2_CID_MTK_AIE_PARAM!\n");
+		return -EINVAL;
+	}
+
 	return 0;
 }
 
 static int mtk_aie_hw_enable(struct mtk_aie_dev *fd)
 {
 	struct mtk_aie_ctx *ctx = fd->ctx;
-	struct user_init user_init;
+	struct v4l2_ctrl_aie_init user_init;
 	int ret = -EINVAL;
 
-	memset(&user_init, 0, sizeof(struct user_init));
+	memset(&user_init, 0, sizeof(struct v4l2_ctrl_aie_init));
 
 	/* initial value */
 	ret = mtk_aie_fill_init_param(fd, &user_init, &ctx->hdl);
@@ -988,26 +996,125 @@ static int mtk_aie_queue_init(void *priv, struct vb2_queue *src_vq,
 	return vb2_queue_init(dst_vq);
 }
 
+static int mtk_aie_ctrl_type_op_validate(const struct v4l2_ctrl *ctrl,
+	union v4l2_ctrl_ptr ptr)
+{
+	struct mtk_aie_ctx *ctx = container_of(ctrl->handler, struct mtk_aie_ctx, hdl);
+	struct mtk_aie_dev *fd = NULL;
+	struct v4l2_ctrl_aie_param *p_aie_param = NULL;
+
+	if (!ctx)
+		return -EINVAL;
+
+	fd = ctx->fd_dev;
+
+	switch (ctrl->id) {
+		case V4L2_CID_MTK_AIE_PARAM:
+			p_aie_param = ptr.p_aie_param;
+
+			switch (p_aie_param->fd_mode) {
+				case FDMODE:
+				case ATTRIBUTEMODE:
+				case FLDMODE:
+					break;
+				default:
+					dev_err(ctx->dev,"AIE err:  mode: %d\n",
+						p_aie_param->fd_mode
+					);
+					return -EINVAL;
+			}
+
+			switch (p_aie_param->src_img_fmt) {
+				case FMT_YUV_2P:
+				case FMT_YVU_2P:
+				case FMT_YUYV:
+				case FMT_YVYU:
+				case FMT_UYVY:
+				case FMT_VYUY:
+				case FMT_MONO:
+				case FMT_YUV420_2P:
+				case FMT_YUV420_1P:
+					break;
+				default:
+					dev_err(ctx->dev,"AIE err:  fmt: %d\n",
+						p_aie_param->src_img_fmt
+					);
+					return -EINVAL;
+			}
+
+			if (p_aie_param->src_img_width >
+					fd->base_para->max_img_width ||
+				p_aie_param->src_img_height >
+					fd->base_para->max_img_height ||
+				p_aie_param->src_img_width == 0 ||
+				p_aie_param->src_img_height == 0) {
+				dev_err(fd->dev,
+					"AIE err: Src_WD: %d Src_HT: %d\n",
+					p_aie_param->src_img_width,
+					p_aie_param->src_img_height
+				);
+
+				dev_err(fd->dev,
+					"AIE err: MAX_Src_WD: %d MAX_Src_HT: %d\n",
+					fd->base_para->max_img_width,
+					fd->base_para->max_img_height
+				);
+
+				return -EINVAL;
+			}
+
+			if (p_aie_param->pyramid_base_width
+					> fd->base_para->max_pyramid_width ||
+				p_aie_param->pyramid_base_height
+					> fd->base_para->max_pyramid_height ||
+				p_aie_param->number_of_pyramid > 3 ||
+				p_aie_param->number_of_pyramid <= 0) {
+				dev_err(fd->dev,
+					"AIE err: base w: %d h: %d num: %d\n",
+					p_aie_param->pyramid_base_width,
+					p_aie_param->pyramid_base_height,
+					p_aie_param->number_of_pyramid
+				);
+				dev_err(fd->dev,
+					"AIE err: max w: %d h: %d\n",
+					fd->base_para->max_pyramid_width,
+					fd->base_para->max_pyramid_height
+				);
+
+				return -EINVAL;
+			}
+
+			break;
+
+		case V4L2_CID_MTK_AIE_INIT:
+			break;
+
+		default:
+			return -EINVAL;
+	}
+
+	return 0;
+}
+
+static const struct v4l2_ctrl_type_ops aie_ctrl_type_ops = {
+	.equal = v4l2_ctrl_type_op_equal,
+	.init = v4l2_ctrl_type_op_init,
+	.log = v4l2_ctrl_type_op_log,
+	.validate = mtk_aie_ctrl_type_op_validate,
+};
+
 static struct v4l2_ctrl_config mtk_aie_controls[] = {
 	{
+		.type_ops= &aie_ctrl_type_ops,
 		.id = V4L2_CID_MTK_AIE_INIT,
 		.name = "FD detection init",
-		.type = V4L2_CTRL_TYPE_U32,
-		.min = 0,
-		.max = 0xffffffff,
-		.step = 1,
-		.def = 0,
-		.dims = { sizeof(struct user_init) / 4 },
+		.type = V4L2_CTRL_TYPE_AIE_INIT,
 	},
 	{
+		.type_ops= &aie_ctrl_type_ops,
 		.id = V4L2_CID_MTK_AIE_PARAM,
 		.name = "FD detection param",
-		.type = V4L2_CTRL_TYPE_U32,
-		.min = 0,
-		.max = 0xffffffff,
-		.step = 1,
-		.def = 0,
-		.dims = { sizeof(struct user_param) / 4 },
+		.type = V4L2_CTRL_TYPE_AIE_PARAM,
 	},
 };
 
@@ -1160,14 +1267,14 @@ static const struct v4l2_file_operations fd_video_fops = {
 };
 
 static void mtk_aie_fill_user_param(struct mtk_aie_dev *fd,
-				    struct user_param *user_param,
+				    struct v4l2_ctrl_aie_param *user_param,
 				    struct v4l2_ctrl_handler *hdl)
 {
 	struct v4l2_ctrl *ctrl;
 
-	ctrl = v4l2_ctrl_find(hdl, V4L2_CID_MTK_AIE_PARAM);
+	ctrl = fd->ctx->user_param_ctrl;
 	if (ctrl)
-		memcpy(user_param, ctrl->p_new.p_u32, sizeof(struct user_param));
+		memcpy(user_param, ctrl->p_new.p_aie_param, sizeof(struct v4l2_ctrl_aie_param));
 	else
 		dev_err(fd->dev, "NO V4L2_CID_MTK_AIE_PARAM!\n");
 }
@@ -1218,7 +1325,7 @@ static int mtk_aie_job_ready(void *priv)
 
 	memset(fd->aie_cfg, 0, sizeof(struct aie_enq_info));
 
-	memcpy(fd->aie_cfg, &fd_param.user_param, sizeof(struct user_param));
+	memcpy(fd->aie_cfg, &fd_param.user_param, sizeof(struct v4l2_ctrl_aie_param));
 
 	if (fd->variant->fld_enable) {
 		fd->aie_cfg->fld_face_num = fd_param.user_param.fld_face_num;
@@ -1247,11 +1354,7 @@ static int mtk_aie_job_ready(void *priv)
 	fd->aie_cfg->src_img_addr = fd_param.src_img[0].dma_addr;
 	fd->aie_cfg->src_img_addr_uv = fd_param.src_img[1].dma_addr;
 
-	if (aie_prepare(fd, fd->aie_cfg)) {
-		dev_err(fd->dev, "Failed to prepare aie setting\n");
-		ret = 0;
-		goto err_unlock;
-	}
+	aie_prepare(fd, fd->aie_cfg);
 
 #ifdef CONFIG_INTERCONNECT_MTK_EXTENSION
 	mtk_aie_mmdvfs_set(fd, 1, fd->aie_cfg->freq_level);
