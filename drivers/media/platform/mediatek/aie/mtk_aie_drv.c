@@ -2831,7 +2831,7 @@ void aie_reset(struct mtk_aie_dev *fd)
 	writel(0x0, fd->fd_base + AIE_START_REG);
 }
 
-int aie_init(struct mtk_aie_dev *fd, struct user_init *user_init)
+int aie_init(struct mtk_aie_dev *fd, struct v4l2_ctrl_aie_init *user_init)
 {
 	int ret = -ENOMEM;
 	int i = 0, j = 0;
@@ -2962,14 +2962,12 @@ void aie_uninit(struct mtk_aie_dev *fd)
 	kfree(fd->fld_para);
 }
 
-int aie_prepare(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
+void aie_prepare(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 {
-	int ret = -EINVAL;
-
 	if (fd->variant->fld_enable) {
 		if (aie_cfg->sel_mode == FLDMODE) { /* FLD don't need to prepare buf */
 			dev_dbg(fd->dev, "FLD, Mode: %d", aie_cfg->sel_mode);
-			return 0;
+			return;
 		}
 	}
 
@@ -2981,27 +2979,6 @@ int aie_prepare(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 			fd->base_para->max_pyramid_height;
 		fd->base_para->number_of_pyramid = 3;
 	} else {
-		if (aie_cfg->pyramid_base_width >
-			    fd->base_para->max_pyramid_width ||
-		    aie_cfg->pyramid_base_height >
-			    fd->base_para->max_pyramid_height ||
-		    aie_cfg->number_of_pyramid > 3 ||
-		    aie_cfg->number_of_pyramid <= 0) {
-			dev_err(fd->dev,
-				"err: base w: %d h: %d num: %d\n",
-				aie_cfg->pyramid_base_width,
-				aie_cfg->pyramid_base_height,
-				aie_cfg->number_of_pyramid
-			);
-			dev_err(fd->dev,
-				"err: max w: %d h: %d\n",
-				fd->base_para->max_pyramid_width,
-				fd->base_para->max_pyramid_height
-			);
-
-			return ret;
-		}
-
 		fd->base_para->pyramid_height =
 			fd->base_para->max_pyramid_height;
 		fd->base_para->number_of_pyramid = aie_cfg->number_of_pyramid;
@@ -3019,22 +2996,6 @@ int aie_prepare(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 					 fd->base_para->pyramid_height);
 			aie_update_fddma_buf(fd);
 		}
-	}
-
-	if (aie_cfg->src_img_width > fd->base_para->max_img_width ||
-	    aie_cfg->src_img_height > fd->base_para->max_img_height) {
-		dev_err(fd->dev,
-			"AIE error: Enque Size error Src_WD: %d Src_HT: %d\n",
-			aie_cfg->src_img_width,
-			aie_cfg->src_img_height
-		);
-
-		dev_err(fd->dev,
-			"AIE error: MAX_Src_WD: %d MAX_Src_HT: %d\n",
-			fd->base_para->max_img_width,
-			fd->base_para->max_img_height
-		);
-		return ret;
 	}
 
 	aie_reset_output_buf(fd, aie_cfg);
@@ -3055,22 +3016,15 @@ int aie_prepare(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 			(u32)fd->base_para->attr_fd_cfg_pa[fd->attr_para->w_idx];
 	} else {
 		dev_err(fd->dev, "AIE error, Mode: %d", aie_cfg->sel_mode);
-		return ret;
 	}
 
-	ret = aie_update_cfg(fd, aie_cfg);
-	if (ret)
-		return ret;
+	aie_update_cfg(fd, aie_cfg);
 
-	ret = aie_config_dram(fd, aie_cfg);
-	if (ret)
-		return ret;
+	aie_config_dram(fd, aie_cfg);
 
 	if (aie_cfg->sel_mode == ATTRIBUTEMODE)
 		fd->attr_para->w_idx =
 			(fd->attr_para->w_idx + 1) % MAX_ENQUE_FRAME_NUM;
-
-	return ret;
 }
 
 void aie_execute(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
