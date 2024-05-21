@@ -111,6 +111,7 @@
 		interrupts = <12 IRQ_TYPE_EDGE_FALLING>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&touchscreen_pins>;
+		panel = <&panel>;
 		reset-gpios = <&pio 60 GPIO_ACTIVE_LOW>;
 		vdd-supply = <&pp3300_s3>;
 		goodix,no-reset-during-suspend;
