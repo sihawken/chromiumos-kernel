@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a3f51c0_3d770786",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 127
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-21T06:54:42Z",
+      "side": 1,
+      "message": "__aeabi_uldivmod is not found:\n\n```\nERROR: modpost: \"__aeabi_uldivmod\" [drivers/gpu/drm/mediatek/mtk-dp.ko] undefined!\nmake[2]: *** [/mnt/host/source/src/third_party/kernel/v6.1/scripts/Makefile.modpost:127: Module.symvers] Error 1\nmake[2]: Target \u0027__modpost\u0027 not remade because of errors.\nmake[1]: *** [/mnt/host/source/src/third_party/kernel/v6.1/Makefile:1960: modpost] Error 2\nmake[1]: Target \u0027zImage\u0027 not remade because of errors.\nmake[1]: Target \u0027modules\u0027 not remade because of errors.\nmake[1]: Leaving directory \u0027/build/arm-generic/var/cache/portage/sys-kernel/chromeos-kernel-6_1\u0027\nmake: *** [Makefile:238: __sub-make] Error 2\nmake: Target \u0027zImage\u0027 not remade because of errors.\nmake: Target \u0027dtbs\u0027 not remade because of errors.\nmake: Target \u0027modules\u0027 not remade because of errors.\n```",
+      "revId": "5b41a8a32872bce526ce41b37f7e9c4afc2c304d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
