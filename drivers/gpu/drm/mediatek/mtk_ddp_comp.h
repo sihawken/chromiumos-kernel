@@ -7,7 +7,6 @@
 #define MTK_DDP_COMP_H
 
 #include <linux/io.h>
-#include <linux/mailbox/mtk-cmdq-sec-mailbox.h>
 #include <linux/pm_runtime.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
 #include <linux/soc/mediatek/mtk-mmsys.h>
@@ -92,7 +91,6 @@ struct mtk_ddp_comp_funcs {
 	size_t (*crc_cnt)(struct device *dev);
 	u32 *(*crc_entry)(struct device *dev);
 	void (*crc_read)(struct device *dev);
-	u64 (*get_sec_port)(struct mtk_ddp_comp *comp, unsigned int idx);
 };
 
 struct mtk_ddp_comp {
@@ -238,14 +236,6 @@ static inline unsigned int mtk_ddp_gamma_get_lut_size(struct mtk_ddp_comp *comp)
 	return 0;
 }
 
-static inline u64 mtk_ddp_comp_layer_get_sec_port(struct mtk_ddp_comp *comp,
-						  unsigned int idx)
-{
-	if (comp->funcs && comp->funcs->get_sec_port)
-		return comp->funcs->get_sec_port(comp, idx);
-	return 0;
-}
-
 static inline void mtk_ddp_gamma_set(struct mtk_ddp_comp *comp,
 				     struct drm_crtc_state *state)
 {
@@ -356,7 +346,4 @@ void mtk_ddp_write_relaxed(struct cmdq_pkt *cmdq_pkt, unsigned int value,
 void mtk_ddp_write_mask(struct cmdq_pkt *cmdq_pkt, unsigned int value,
 			struct cmdq_client_reg *cmdq_reg, void __iomem *regs,
 			unsigned int offset, unsigned int mask);
-void mtk_ddp_sec_write(struct cmdq_pkt *cmdq_pkt, u32 addr, u64 base,
-		       const enum cmdq_iwc_addr_metadata_type type,
-		       const u32 offset, const u32 size, const u32 port);
 #endif /* MTK_DDP_COMP_H */

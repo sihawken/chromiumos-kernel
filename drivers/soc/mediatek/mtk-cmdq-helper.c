@@ -14,20 +14,8 @@
 /* dedicate the last GPR_R15 to assign the register address to be poll */
 #define CMDQ_POLL_ADDR_GPR	(15)
 #define CMDQ_EOC_IRQ_EN		BIT(0)
-#define CMDQ_IMMEDIATE_VALUE	0
 #define CMDQ_REG_TYPE		1
 #define CMDQ_JUMP_RELATIVE	1
-
-#define CMDQ_GET_ARG_B(arg)		(((arg) & GENMASK(31, 16)) >> 16)
-#define CMDQ_GET_ARG_C(arg)		((arg) & GENMASK(15, 0))
-
-#define CMDQ_OPERAND_GET_IDX_VALUE(operand) \
-	({ \
-		struct cmdq_operand *op = operand; \
-		op->reg ? op->idx : op->value; \
-	})
-#define CMDQ_OPERAND_TYPE(operand) \
-	((operand)->reg ? CMDQ_REG_TYPE : CMDQ_IMMEDIATE_VALUE)
 
 struct cmdq_instruction {
 	union {
@@ -291,19 +279,6 @@ int cmdq_pkt_write_s_value(struct cmdq_pkt *pkt, u8 high_addr_reg_idx,
 }
 EXPORT_SYMBOL(cmdq_pkt_write_s_value);
 
-int cmdq_pkt_write_s_reg_value(struct cmdq_pkt *pkt, u8 high_addr_reg_idx, u32 value)
-{
-	struct cmdq_instruction inst = {};
-
-	inst.op = CMDQ_CODE_WRITE_S;
-	inst.dst_t = CMDQ_REG_TYPE;
-	inst.reg_dst = high_addr_reg_idx;
-	inst.value = value;
-
-	return cmdq_pkt_append_command(pkt, inst);
-}
-EXPORT_SYMBOL(cmdq_pkt_write_s_reg_value);
-
 int cmdq_pkt_write_s_mask_value(struct cmdq_pkt *pkt, u8 high_addr_reg_idx,
 				u16 addr_low, u32 value, u32 mask)
 {
@@ -494,33 +469,6 @@ int cmdq_pkt_poll_addr(struct cmdq_pkt *pkt, dma_addr_t addr, u32 value, u32 mas
 }
 EXPORT_SYMBOL(cmdq_pkt_poll_addr);
 
-int cmdq_pkt_logic_command(struct cmdq_pkt *pkt, u16 result_reg_idx,
-			   struct cmdq_operand *left_operand,
-			   enum cmdq_logic_op s_op,
-			   struct cmdq_operand *right_operand)
-{
-	struct cmdq_instruction inst = { {0} };
-	u32 left_idx_value;
-	u32 right_idx_value;
-
-	if (!left_operand || !right_operand || s_op >= CMDQ_LOGIC_MAX)
-		return -EINVAL;
-
-	left_idx_value = CMDQ_OPERAND_GET_IDX_VALUE(left_operand);
-	right_idx_value = CMDQ_OPERAND_GET_IDX_VALUE(right_operand);
-	inst.op = CMDQ_CODE_LOGIC;
-	inst.dst_t = CMDQ_REG_TYPE;
-	inst.src_t = CMDQ_OPERAND_TYPE(left_operand);
-	inst.arg_c_t = CMDQ_OPERAND_TYPE(right_operand);
-	inst.sop = s_op;
-	inst.reg_dst = right_idx_value;
-	inst.src_reg = left_idx_value;
-	inst.arg_c = result_reg_idx;
-
-	return cmdq_pkt_append_command(pkt, inst);
-}
-EXPORT_SYMBOL(cmdq_pkt_logic_command);
-
 int cmdq_pkt_assign(struct cmdq_pkt *pkt, u16 reg_idx, u32 value)
 {
 	struct cmdq_instruction inst = {};
@@ -567,29 +515,6 @@ int cmdq_pkt_finalize(struct cmdq_pkt *pkt)
 }
 EXPORT_SYMBOL(cmdq_pkt_finalize);
 
-int cmdq_pkt_finalize_loop(struct cmdq_pkt *pkt)
-{
-	struct cmdq_instruction inst = { {0} };
-	int err;
-
-	/* insert EOC and generate IRQ for each command iteration */
-	inst.op = CMDQ_CODE_EOC;
-	inst.value = CMDQ_EOC_IRQ_EN;
-	err = cmdq_pkt_append_command(pkt, inst);
-	if (err < 0)
-		return err;
-
-	/* JUMP to start of pkt */
-	err = cmdq_pkt_jump(pkt, pkt->pa_base);
-	if (err < 0)
-		return err;
-
-	pkt->loop = true;
-
-	return err;
-}
-EXPORT_SYMBOL(cmdq_pkt_finalize_loop);
-
 int cmdq_pkt_flush_async(struct cmdq_pkt *pkt)
 {
 	int err;
@@ -604,175 +529,5 @@ int cmdq_pkt_flush_async(struct cmdq_pkt *pkt)
 	return 0;
 }
 EXPORT_SYMBOL(cmdq_pkt_flush_async);
-
-int cmdq_sec_insert_backup_cookie(struct cmdq_pkt *pkt)
-{
-	struct cmdq_client *cl = (struct cmdq_client *)pkt->cl;
-	struct cmdq_operand left, right;
-	dma_addr_t addr;
-
-	addr = cmdq_sec_get_exec_cnt_addr(cl);
-	cmdq_pkt_assign(pkt, CMDQ_THR_SPR_IDX1, CMDQ_ADDR_HIGH(addr));
-	cmdq_pkt_read_s(pkt, CMDQ_THR_SPR_IDX1, CMDQ_ADDR_LOW(addr), CMDQ_THR_SPR_IDX1);
-
-	left.reg = true;
-	left.idx = CMDQ_THR_SPR_IDX1;
-	right.reg = false;
-	right.value = 1;
-	cmdq_pkt_logic_command(pkt, CMDQ_THR_SPR_IDX1, &left, CMDQ_LOGIC_ADD, &right);
-
-	addr = cmdq_sec_get_cookie_addr(cl);
-	cmdq_pkt_assign(pkt, CMDQ_THR_SPR_IDX2, CMDQ_ADDR_HIGH(addr));
-	cmdq_pkt_write_s(pkt, CMDQ_THR_SPR_IDX2, CMDQ_ADDR_LOW(addr), CMDQ_THR_SPR_IDX1);
-	cmdq_pkt_set_event(pkt, cmdq_sec_get_eof_event_id(cl));
-
-	return 0;
-}
-EXPORT_SYMBOL_GPL(cmdq_sec_insert_backup_cookie);
-
-static int cmdq_sec_realloc_addr_list(struct cmdq_pkt *pkt, const u32 count)
-{
-	struct cmdq_sec_data *sec_data = (struct cmdq_sec_data *)pkt->sec_data;
-	void *prev = (void *)(unsigned long)sec_data->addr_metadatas, *curr;
-
-	if (count <= sec_data->addr_metadata_max_cnt)
-		return 0;
-
-	curr = kcalloc(count, sizeof(*sec_data), GFP_KERNEL);
-	if (!curr)
-		return -ENOMEM;
-
-	if (count && sec_data->addr_metadatas)
-		memcpy(curr, prev, sizeof(*sec_data) * sec_data->addr_metadata_max_cnt);
-
-	kfree(prev);
-
-	sec_data->addr_metadatas = (uintptr_t)curr;
-	sec_data->addr_metadata_max_cnt = count;
-	return 0;
-}
-
-void cmdq_sec_pkt_free_sec_data(struct cmdq_pkt *pkt)
-{
-	kfree(pkt->sec_data);
-}
-EXPORT_SYMBOL_GPL(cmdq_sec_pkt_free_sec_data);
-
-int cmdq_sec_pkt_alloc_sec_data(struct cmdq_pkt *pkt)
-{
-	struct cmdq_sec_data *sec_data;
-
-	if (pkt->sec_data)
-		return 0;
-
-	sec_data = kzalloc(sizeof(*sec_data), GFP_KERNEL);
-	if (!sec_data)
-		return -ENOMEM;
-
-	pkt->sec_data = (void *)sec_data;
-
-	return 0;
-}
-EXPORT_SYMBOL_GPL(cmdq_sec_pkt_alloc_sec_data);
-
-static int cmdq_sec_append_metadata(struct cmdq_pkt *pkt,
-				    const enum cmdq_iwc_addr_metadata_type type,
-				    const u64 base, const u32 offset, const u32 size,
-				    const u32 port)
-{
-	struct cmdq_sec_data *sec_data;
-	struct iwc_cmdq_addr_metadata_t *meta;
-	int idx, max, ret;
-
-	pr_debug("[%s %d] pkt:%p type:%u base:%#llx offset:%#x size:%#x port:%#x",
-		 __func__, __LINE__, pkt, type, base, offset, size, port);
-
-	ret = cmdq_sec_pkt_alloc_sec_data(pkt);
-	if (ret < 0)
-		return ret;
-
-	sec_data = (struct cmdq_sec_data *)pkt->sec_data;
-	idx = sec_data->addr_metadata_cnt;
-	if (idx >= CMDQ_IWC_MAX_ADDR_LIST_LENGTH) {
-		pr_err("idx:%u reach over:%u", idx, CMDQ_IWC_MAX_ADDR_LIST_LENGTH);
-		return -EFAULT;
-	}
-
-	if (!sec_data->addr_metadata_max_cnt)
-		max = ADDR_METADATA_MAX_COUNT_ORIGIN;
-	else if (idx >= sec_data->addr_metadata_max_cnt)
-		max = sec_data->addr_metadata_max_cnt * 2;
-	else
-		max = sec_data->addr_metadata_max_cnt;
-
-	ret = cmdq_sec_realloc_addr_list(pkt, max);
-	if (ret)
-		return ret;
-
-	if (!sec_data->addr_metadatas) {
-		pr_info("addr_metadatas is missing");
-
-		meta = kzalloc(sizeof(*meta), GFP_KERNEL);
-		if (!meta)
-			return -ENOMEM;
-
-		sec_data->addr_metadatas = (uintptr_t)(void *)meta;
-	}
-	meta = (struct iwc_cmdq_addr_metadata_t *)(uintptr_t)sec_data->addr_metadatas;
-
-	meta[idx].instr_idx = pkt->cmd_buf_size / CMDQ_INST_SIZE - 1;
-	meta[idx].type = type;
-	meta[idx].base_handle = base;
-	meta[idx].offset = offset;
-	meta[idx].size = size;
-	meta[idx].port = port;
-	sec_data->addr_metadata_cnt += 1;
-	return 0;
-}
-
-int cmdq_sec_pkt_set_data(struct cmdq_pkt *pkt, const u64 dapc_engine,
-			  const u64 port_sec_engine, const enum cmdq_sec_scenario scenario)
-{
-	struct cmdq_sec_data *sec_data;
-	int ret;
-
-	if (!pkt) {
-		pr_err("invalid pkt:%p", pkt);
-		return -EINVAL;
-	}
-
-	ret = cmdq_sec_pkt_alloc_sec_data(pkt);
-	if (ret < 0)
-		return ret;
-
-	pr_debug("[%s %d] pkt:%p sec_data:%p dapc:%llu port_sec:%llu scen:%u",
-		 __func__, __LINE__, pkt, pkt->sec_data, dapc_engine, port_sec_engine, scenario);
-
-	sec_data = (struct cmdq_sec_data *)pkt->sec_data;
-	sec_data->engs_need_dapc |= dapc_engine;
-	sec_data->engs_need_sec_port |= port_sec_engine;
-	sec_data->scenario = scenario;
-
-	return 0;
-}
-EXPORT_SYMBOL_GPL(cmdq_sec_pkt_set_data);
-
-int cmdq_sec_pkt_write(struct cmdq_pkt *pkt, u32 addr, u64 base,
-		       const enum cmdq_iwc_addr_metadata_type type,
-		       const u32 offset, const u32 size, const u32 port)
-{
-	int ret;
-
-	ret = cmdq_pkt_assign(pkt, CMDQ_THR_SPR_IDX0, addr);
-	if (ret)
-		return ret;
-
-	ret = cmdq_pkt_write_s_reg_value(pkt, CMDQ_THR_SPR_IDX0, (u32)base);
-	if (ret)
-		return ret;
-
-	return cmdq_sec_append_metadata(pkt, type, base, offset, size, port);
-}
-EXPORT_SYMBOL_GPL(cmdq_sec_pkt_write);
 
 MODULE_LICENSE("GPL v2");

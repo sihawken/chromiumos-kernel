@@ -9,7 +9,6 @@
 
 #include <linux/mailbox_client.h>
 #include <linux/mailbox/mtk-cmdq-mailbox.h>
-#include <linux/mailbox/mtk-cmdq-sec-mailbox.h>
 #include <linux/timer.h>
 
 #define CMDQ_ADDR_HIGH(addr)	((u32)(((addr) >> 16) & GENMASK(31, 0)))
@@ -25,31 +24,6 @@
 #define CMDQ_THR_SPR_IDX3	(3)
 
 struct cmdq_pkt;
-
-enum cmdq_logic_op {
-	CMDQ_LOGIC_ASSIGN = 0,
-	CMDQ_LOGIC_ADD = 1,
-	CMDQ_LOGIC_SUBTRACT = 2,
-	CMDQ_LOGIC_MULTIPLY = 3,
-	CMDQ_LOGIC_XOR = 8,
-	CMDQ_LOGIC_NOT = 9,
-	CMDQ_LOGIC_OR = 10,
-	CMDQ_LOGIC_AND = 11,
-	CMDQ_LOGIC_LEFT_SHIFT = 12,
-	CMDQ_LOGIC_RIGHT_SHIFT = 13,
-	CMDQ_LOGIC_MAX,
-};
-
-struct cmdq_operand {
-	/* register type */
-	bool reg;
-	union {
-		/* index */
-		u16 idx;
-		/* value */
-		u16 value;
-	};
-};
 
 struct cmdq_client_reg {
 	u8 subsys;
@@ -209,17 +183,6 @@ int cmdq_pkt_write_s_mask_value(struct cmdq_pkt *pkt, u8 high_addr_reg_idx,
 				u16 addr_low, u32 value, u32 mask);
 
 /**
- * cmdq_pkt_write_s_reg_value() - append write_s command to the CMDQ packet which
- *				  write value to a register with low address pa
- * @pkt:	the CMDQ packet
- * @high_addr_reg_idx:	internal register ID which contains high address of pa
- * @value:	the specified target value
- *
- * Return: 0 for success; else the error code is returned
- */
-int cmdq_pkt_write_s_reg_value(struct cmdq_pkt *pkt, u8 high_addr_reg_idx, u32 value);
-
-/**
  * cmdq_pkt_mem_move() - append memory move command to the CMDQ packet
  * @pkt:	the CMDQ packet
  * @src_addr:	source address
@@ -324,23 +287,6 @@ int cmdq_pkt_poll_mask(struct cmdq_pkt *pkt, u8 subsys,
 int cmdq_pkt_poll_addr(struct cmdq_pkt *pkt, dma_addr_t addr, u32 value, u32 mask);
 
 /**
- * cmdq_pkt_logic_command() - Append logic command to the CMDQ packet, ask GCE to
- *		          execute an instruction that store the result of logic operation
- *		          with left and right operand into result_reg_idx.
- * @pkt:		the CMDQ packet
- * @result_reg_idx:	SPR index that store operation result of left_operand and right_operand
- * @left_operand:	left operand
- * @s_op:		the logic operator enum
- * @right_operand:	right operand
- *
- * Return: 0 for success; else the error code is returned
- */
-int cmdq_pkt_logic_command(struct cmdq_pkt *pkt, u16 result_reg_idx,
-			   struct cmdq_operand *left_operand,
-			   enum cmdq_logic_op s_op,
-			   struct cmdq_operand *right_operand);
-
-/**
  * cmdq_pkt_assign() - Append logic assign command to the CMDQ packet, ask GCE
  *		       to execute an instruction that set a constant value into
  *		       internal register and use as value, mask or address in
@@ -373,14 +319,6 @@ int cmdq_pkt_jump(struct cmdq_pkt *pkt, dma_addr_t addr);
 int cmdq_pkt_finalize(struct cmdq_pkt *pkt);
 
 /**
- * cmdq_pkt_finalize_loop() - Append EOC and jump to start command.
- * @pkt:	the CMDQ packet
- *
- * Return: 0 for success; else the error code is returned
- */
-int cmdq_pkt_finalize_loop(struct cmdq_pkt *pkt);
-
-/**
  * cmdq_pkt_flush_async() - trigger CMDQ to asynchronously execute the CMDQ
  *                          packet and call back at the end of done packet
  * @pkt:	the CMDQ packet
@@ -392,56 +330,6 @@ int cmdq_pkt_finalize_loop(struct cmdq_pkt *pkt);
  * function returned, it may or may not be finished.
  */
 int cmdq_pkt_flush_async(struct cmdq_pkt *pkt);
-
-/**
- * cmdq_sec_pkt_free_sec_data() - free sec_data for CMDQ packet.
- * @pkt:	the CMDQ packet.
- */
-void cmdq_sec_pkt_free_sec_data(struct cmdq_pkt *pkt);
-
-/**
- * cmdq_sec_pkt_alloc_sec_data() - allocate sec_data for CMDQ packet.
- * @pkt:	the CMDQ packet.
- *
- * Return: 0 for success; else the error code is returned
- */
-int cmdq_sec_pkt_alloc_sec_data(struct cmdq_pkt *pkt);
-
-/**
- * cmdq_sec_insert_backup_cookie() - append backup cookie related instructions.
- * @pkt:	the CMDQ packet.
- *
- * Return: 0 for success; else the error code is returned
- */
-int cmdq_sec_insert_backup_cookie(struct cmdq_pkt *pkt);
-
-/**
- * cmdq_sec_pkt_set_data() - set secure configuration to sec_data in CDMQ packet.
- * @pkt:	the CMDQ packet.
- * @dapc_engine:	the engine flag for dapc protection.
- * @port_sec_engine:	the engine flag for secure larb prot protection.
- * @scenario:		the scenario to CMDQ TA.
- *
- * Return: 0 for success; else the error code is returned
- */
-int cmdq_sec_pkt_set_data(struct cmdq_pkt *pkt, const u64 dapc_engine,
-			  const u64 port_sec_engine, const enum cmdq_sec_scenario scenario);
-
-/**
- * cmdq_sec_pkt_write() - append write secure buffer related instructions.
- * @pkt:	  the CMDQ packet.
- * @addr:	the register to be configured.
- * @base:	the secure handle of secure buffer.
- * @type:	the address metadata conversion type.
- * @offset:	the address offset of secure buffer.
- * @size:	the secure buffer size.
- * @port:	the HW port id to M4U TA.
- *
- * Return: 0 for success; else the error code is returned
- */
-int cmdq_sec_pkt_write(struct cmdq_pkt *pkt, u32 addr, u64 base,
-		       const enum cmdq_iwc_addr_metadata_type type,
-		       const u32 offset, const u32 size, const u32 port);
 
 #else /* IS_ENABLED(CONFIG_MTK_CMDQ) */
 
@@ -549,31 +437,6 @@ static inline int cmdq_pkt_finalize(struct cmdq_pkt *pkt)
 }
 
 static inline int cmdq_pkt_flush_async(struct cmdq_pkt *pkt)
-{
-	return -EINVAL;
-}
-
-static inline void cmdq_sec_pkt_free_sec_data(struct cmdq_pkt *pkt) {}
-
-static inline int cmdq_sec_pkt_alloc_sec_data(struct cmdq_pkt *pkt)
-{
-	return -EINVAL;
-}
-
-static inline int cmdq_sec_insert_backup_cookie(struct cmdq_pkt *pkt)
-{
-	return -EINVAL;
-}
-
-static inline int cmdq_sec_pkt_set_data(struct cmdq_pkt *pkt, const u64 dapc_engine,
-			  const u64 port_sec_engine, const enum cmdq_sec_scenario scenario)
-{
-	return -EINVAL;
-}
-
-static inline int cmdq_sec_pkt_write(struct cmdq_pkt *pkt, u32 addr, u64 base,
-		       const enum cmdq_iwc_addr_metadata_type type,
-		       const u32 offset, const u32 size, const u32 port)
 {
 	return -EINVAL;
 }
