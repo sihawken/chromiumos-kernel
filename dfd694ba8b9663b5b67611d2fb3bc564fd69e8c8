@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10595313_46d7953d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-21T01:44:02Z",
+      "side": 1,
+      "message": "Hi Ricardo, can you take a look and let me know if it\u0027s okay to share this with Realtek to test their firmware?",
+      "revId": "dfd694ba8b9663b5b67611d2fb3bc564fd69e8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
