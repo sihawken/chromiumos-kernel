@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf3131b_1f2d6ed7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2024-05-21T07:21:22Z",
+      "side": 1,
+      "message": "Okay to have this land on kernel 6.6 as it addressed a known HW issue of RTL8852AE. However, I\u0027d like to see confirmation of positive impacts on RTL8822CE in kernel 6.6 before cherrypicking to other branches.",
+      "revId": "6e8b939a1986bf2f053ba5e4b103136ab8443d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
