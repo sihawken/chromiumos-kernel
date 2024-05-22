@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "342564cc_c1133943",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-05-22T13:08:46Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8747246129306984625) is being automatically retried for the following reasons:\n- Some tests are now retryable:coral-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "efd5761d214c88b7700a0b62c4c85f101d034792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
