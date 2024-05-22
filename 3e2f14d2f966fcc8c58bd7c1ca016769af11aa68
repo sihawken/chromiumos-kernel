@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "027e139e_fdfe2965",
+        "filename": "drivers/gpu/drm/panel/Kconfig",
+        "patchSetId": 15
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-05-22T10:40:14Z",
+      "side": 1,
+      "message": "Kingdisplay kd101ne3 is controller？  \n\nmay be \"if you want to support for Kingdisplay kd101ne3 PANEL DSI Video Mode panel\"",
+      "range": {
+        "startLine": 264,
+        "startChar": 3,
+        "endLine": 264,
+        "endChar": 23
+      },
+      "revId": "3e2f14d2f966fcc8c58bd7c1ca016769af11aa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8734e887_ed5718ff",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-05-22T10:40:14Z",
+      "side": 1,
+      "message": "JD9365DA is display controller?",
+      "range": {
+        "startLine": 3,
+        "startChar": 23,
+        "endLine": 3,
+        "endChar": 31
+      },
+      "revId": "3e2f14d2f966fcc8c58bd7c1ca016769af11aa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab0814c6_9bdfea59",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-05-22T10:40:14Z",
+      "side": 1,
+      "message": "JD9365DA display is controller?",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 51
+      },
+      "revId": "3e2f14d2f966fcc8c58bd7c1ca016769af11aa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98383d60_b1608230",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-05-22T10:40:14Z",
+      "side": 1,
+      "message": "I think you may need to separate 2 patches",
+      "range": {
+        "startLine": 55,
+        "startChar": 11,
+        "endLine": 55,
+        "endChar": 36
+      },
+      "revId": "3e2f14d2f966fcc8c58bd7c1ca016769af11aa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041b1834_bf755e8c",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-05-22T10:40:14Z",
+      "side": 1,
+      "message": "The Linux community prefers lowercase\nhex, so 0xff instead of 0xFF.",
+      "range": {
+        "startLine": 278,
+        "startChar": 64,
+        "endLine": 278,
+        "endChar": 68
+      },
+      "revId": "3e2f14d2f966fcc8c58bd7c1ca016769af11aa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a98cc36e_66ad851d",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-05-22T10:40:14Z",
+      "side": 1,
+      "message": "Correct indentation",
+      "range": {
+        "startLine": 284,
+        "startChar": 93,
+        "endLine": 284,
+        "endChar": 193
+      },
+      "revId": "3e2f14d2f966fcc8c58bd7c1ca016769af11aa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af755a53_8725a423",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-05-22T10:40:14Z",
+      "side": 1,
+      "message": "if (IS_ERR(kingdisplay-\u003eenable_gpio))\n\t\treturn dev_err_probe(dev, PTR_ERR(kingdisplay-\u003eenable_gpio), \"Cannot get enable GPIO\\n\");",
+      "range": {
+        "startLine": 513,
+        "startChar": 0,
+        "endLine": 516,
+        "endChar": 43
+      },
+      "revId": "3e2f14d2f966fcc8c58bd7c1ca016769af11aa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3263b70_a5d0ac3b",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-05-22T10:40:14Z",
+      "side": 1,
+      "message": "if (err \u003c 0)\n  return dev_err_probe(dev, err, \"failed to get orientation\\n\")",
+      "range": {
+        "startLine": 522,
+        "startChar": 0,
+        "endLine": 525,
+        "endChar": 2
+      },
+      "revId": "3e2f14d2f966fcc8c58bd7c1ca016769af11aa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
