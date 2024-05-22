@@ -16,6 +16,47 @@
       "message": "Hi Ricardo, can you take a look and let me know if it\u0027s okay to share this with Realtek to test their firmware?",
       "revId": "dfd694ba8b9663b5b67611d2fb3bc564fd69e8c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18a2f0c8_a00d1416",
+        "filename": "drivers/media/usb/uvc/uvcvideo.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-05-22T09:28:45Z",
+      "side": 1,
+      "message": "please use 0x10000000\n\n\nwe use the top bits for downstream and the bottom bits for upstream",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "15140aa9_6e609904",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/media/usb/uvc/uvcvideo.h",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "#define UVC_QUIRK_ROI_CACHE_GET_CUR\t0x10000000\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dfd694ba8b9663b5b67611d2fb3bc564fd69e8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
