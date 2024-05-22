@@ -20,6 +20,8 @@
 
 #include "uvcvideo.h"
 
+#include <linux/firmware.h>
+
 /* ------------------------------------------------------------------------
  * Video buffers queue management.
  *
@@ -191,7 +193,59 @@ static void uvc_stop_streaming(struct vb2_queue *vq)
 	spin_unlock_irq(&queue->irqlock);
 }
 
+static int _buf_init(struct vb2_buffer *vb)
+{
+	void *buf = vb2_plane_vaddr(vb, 0);
+	unsigned long length = vb2_plane_size(vb, 0);
+
+	printk("Plane length: %d\n", length);
+
+
+	if (length == 4147200) {
+		printk("Clobbering plane...\n");
+		memset(buf, 0xaa, 1000000);
+	}
+
+	if (length == 4147200) {
+		const struct firmware *fw;
+
+		if (request_firmware(&fw, "yuyv-4147200.bin", NULL)) {
+			pr_err("uvcvideo: request_firmare failed.\n");
+			return 0;
+		}
+
+		if (fw->size != 4147200) {
+			pr_err("uvcvideo: Dummy image size incorrect.\n");
+
+			release_firmware(fw);
+			return 0;
+		}
+
+		printk("Preloading plane from YUYV file...\n");
+		memcpy(buf, fw->data, length);
+
+		release_firmware(fw);
+	}
+
+	if (length == 1555200) {
+		const struct firmware *fw;
+
+		if (request_firmware(&fw, "mjpeg-1555200.jpg", NULL)) {
+			pr_err("uvcvideo: request_firmare failed.\n");
+			return 0;
+		}
+
+		printk("Preloading plane from MJPEG file...\n");
+		memcpy(buf, fw->data, min(fw->size, 1555200u));
+
+		release_firmware(fw);
+	}
+
+	return 0;
+}
+
 static const struct vb2_ops uvc_queue_qops = {
+	.buf_init = _buf_init,
 	.queue_setup = uvc_queue_setup,
 	.buf_prepare = uvc_buffer_prepare,
 	.buf_queue = uvc_buffer_queue,
