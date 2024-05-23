@@ -16,6 +16,24 @@
       "message": "What will happen when there is a resolution change?\n\nWhat value will we send to the user?",
       "revId": "94c86e2fb4e428c95188a760aa0057e5b7b53374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df536768_b70d15d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-23T01:20:28Z",
+      "side": 1,
+      "message": "The user can get stale relative ROI values for def, min, max that the we got from the device. It makes no difference to the applications since these values are not guaranteed to be valid.\n\nI think a possible alternative is to always return the current resolution for def/max and a 1x1 rectangle for min instead of returning the value from the device.\n\nWhat do you think?",
+      "parentUuid": "4f6477e5_4e74ce89",
+      "revId": "94c86e2fb4e428c95188a760aa0057e5b7b53374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
