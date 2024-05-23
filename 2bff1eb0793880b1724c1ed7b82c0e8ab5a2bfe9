@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31ba749c_8d8c999f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2024-05-23T22:57:00Z",
+      "side": 1,
+      "message": "This revert is immediately followed by the upstream fix in crrev.com/c/5567091\n\nI\u0027ve verified them both together fix the issue.",
+      "revId": "2bff1eb0793880b1724c1ed7b82c0e8ab5a2bfe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
