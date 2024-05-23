@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2813a782_352ee91c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-05-23T08:08:42Z",
+      "side": 1,
+      "message": "This was rejected by the maintainer: https://lore.kernel.org/linux-kbuild/CAK7LNAQC+z51RcaDKqFWs7AmFJvwvpZJ2NO2eKTbPbP-BGuAkw@mail.gmail.com/",
+      "revId": "5c3940c4682e8535f98810542f808f4c8631fcdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
