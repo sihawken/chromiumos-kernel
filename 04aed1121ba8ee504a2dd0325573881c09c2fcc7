@@ -16,6 +16,23 @@
       "message": "Is the change ready on OPTEE side? (ebuild?)",
       "revId": "04aed1121ba8ee504a2dd0325573881c09c2fcc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a5cd1fa_581d8583",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-23T08:01:59Z",
+      "side": 1,
+      "message": "OPTEE change: CL:*7310538",
+      "revId": "04aed1121ba8ee504a2dd0325573881c09c2fcc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
