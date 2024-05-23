@@ -69,6 +69,23 @@
       "parentUuid": "22fd8f00_b5558aa1",
       "revId": "5c3940c4682e8535f98810542f808f4c8631fcdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f009e993_77587412",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2024-05-23T17:24:30Z",
+      "side": 1,
+      "message": "This is a strange limitation. Would it be worth doing a firmware update to fix it?\n\nIn any case, having this locally for now makes sense to me",
+      "revId": "5c3940c4682e8535f98810542f808f4c8631fcdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
