@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c343dd9_cc2e3c98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1603427
+      },
+      "writtenOn": "2024-05-23T22:47:05Z",
+      "side": 1,
+      "message": "We discovered some issue on this change. So we would like to hold this changes until the issue is fixed.",
+      "revId": "5acfe7e45fe29fcb16aa1f72ef13bef7b0c0c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
