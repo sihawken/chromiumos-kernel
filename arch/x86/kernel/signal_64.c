@@ -261,13 +261,17 @@ SYSCALL_DEFINE0(rt_sigreturn)
 
 	set_current_blocked(&set);
 
+	if (restore_altstack(&frame->uc.uc_stack))
+		goto badframe;
+
 	if (!restore_sigcontext(regs, &frame->uc.uc_mcontext, uc_flags))
 		goto badframe;
 
-	if (restore_signal_shadow_stack())
-		goto badframe;
+	//u32 orig_pkru = read_pkru();
+	//write_pkru(0);
+	//printk("rt_sigreturn: orig_pkru=%x, new_pkru=%x, pid=%d\n", orig_pkru, 0, current->pid);
 
-	if (restore_altstack(&frame->uc.uc_stack))
+	if (restore_signal_shadow_stack())
 		goto badframe;
 
 	return regs->ax;

@@ -233,9 +233,8 @@ setup_rt_frame(struct ksignal *ksig, struct pt_regs *regs, u32 pkru)
 static inline u32 sig_prepare_pkru(void)
 {
 	u32 current_pkru = read_pkru();
-	u32 init_pkru_snapshot = pkru_get_init_value();
-
-	write_pkru(current_pkru & init_pkru_snapshot);
+	write_pkru(0);
+	printk("sig_prepare_pkru orig_pkru=%x, new_pkur=%x, pid=%d\n", current_pkru, 0, current->pid);
 	return current_pkru;
 }
 
