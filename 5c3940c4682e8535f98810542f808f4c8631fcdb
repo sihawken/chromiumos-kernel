@@ -51,6 +51,24 @@
       "parentUuid": "48b775a0_985f0b4d",
       "revId": "5c3940c4682e8535f98810542f808f4c8631fcdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9927713_71491644",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2024-05-23T17:07:01Z",
+      "side": 1,
+      "message": "It didn\u0027t seem to me like the decomposition stuff was going to have a good time being maintained outside the kernel repo, so I think I\u0027d prefer keeping this in-tree.\n\nBut if the kernel maintainers don\u0027t like supporting reality, I guess we just have to carry this...",
+      "parentUuid": "22fd8f00_b5558aa1",
+      "revId": "5c3940c4682e8535f98810542f808f4c8631fcdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
