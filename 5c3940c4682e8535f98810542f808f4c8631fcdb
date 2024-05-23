@@ -33,6 +33,24 @@
       "message": "OK w/ me if you want to land this FROMLIST, but by themselves these two FROMLIST patches don\u0027t fully accomplish your goal, right? Might as well wait to land them upstream or until we have more of the patches done?",
       "revId": "5c3940c4682e8535f98810542f808f4c8631fcdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22fd8f00_b5558aa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-05-23T16:18:12Z",
+      "side": 1,
+      "message": "Yeah, there\u0027s no rush. There\u0027s another patch I haven\u0027t sent that does the DTB decomposition.\n\nAnd this patch was rejected by the maintainer. I should ask what his stance on the script is: is it just for kernel usage or should it support wider usage by developers and distributions. If it still gets rejected then we either have to carry this patch ourselves to support MT8173 for its remaining lifetime, or export this to live alongside the eclass?",
+      "parentUuid": "48b775a0_985f0b4d",
+      "revId": "5c3940c4682e8535f98810542f808f4c8631fcdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
