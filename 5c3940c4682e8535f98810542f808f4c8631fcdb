@@ -86,6 +86,42 @@
       "message": "This is a strange limitation. Would it be worth doing a firmware update to fix it?\n\nIn any case, having this locally for now makes sense to me",
       "revId": "5c3940c4682e8535f98810542f808f4c8631fcdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "825cba9b_ad475609",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-05-24T04:10:27Z",
+      "side": 1,
+      "message": "A firmware update would benefit most users running dev mode and booting their own kernel images. Not sure if we could get folks to redo a FW qual though.\n\nIt won\u0027t help us since the RO part still doesn\u0027t have the support, and we would need to disable DTB compression for recovery kernels.\n\nFor RK3399 that is AUE, I don\u0027t see how we would do an update.",
+      "parentUuid": "f009e993_77587412",
+      "revId": "5c3940c4682e8535f98810542f808f4c8631fcdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b79969fc_5881a34c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-05-24T04:10:27Z",
+      "side": 1,
+      "message": "This change is for DTB compression. I haven\u0027t sent the decomposition patch yet. Hopefully the maintainer actually sees value in it.",
+      "parentUuid": "a9927713_71491644",
+      "revId": "5c3940c4682e8535f98810542f808f4c8631fcdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
