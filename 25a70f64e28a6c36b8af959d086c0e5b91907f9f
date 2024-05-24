@@ -34,6 +34,24 @@
       "parentUuid": "753dd80e_4f710fd1",
       "revId": "25a70f64e28a6c36b8af959d086c0e5b91907f9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc733402_81372493",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2024-05-24T04:09:23Z",
+      "side": 1,
+      "message": "Enable the devres debug log and see:\n```\n[  130.753879] intel-ipu6 0000:00:05.0: DEVRES REL 00000000320d31c2 devm_kzalloc_release (6616 bytes)\n[  130.753883] intel-ipu6 0000:00:05.0: DEVRES REL 00000000cc02e6c0 fw_name_devm_release (16 bytes)\n[  130.753887] intel-ipu6 0000:00:05.0: DEVRES REL 00000000ebebee73 devm_irq_release (16 bytes)\n[  130.753982] intel-ipu6 0000:00:05.0: DEVRES REL 00000000252b2aad pcim_iomap_release (48 bytes)\n[  130.754015] intel-ipu6 0000:00:05.0: DEVRES REL 00000000bac771f1 pcim_release (8 bytes)\n[  130.754370] intel-ipu6 0000:00:05.0: DEVRES REL 00000000969c0ead devm_kzalloc_release (528 bytes)\n\n```",
+      "parentUuid": "ff749116_ee8bd66d",
+      "revId": "25a70f64e28a6c36b8af959d086c0e5b91907f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
