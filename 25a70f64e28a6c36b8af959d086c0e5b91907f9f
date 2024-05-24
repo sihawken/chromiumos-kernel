@@ -16,6 +16,24 @@
       "message": "Sorry, what calls `pci_release_regions()`, for instance?",
       "revId": "25a70f64e28a6c36b8af959d086c0e5b91907f9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff749116_ee8bd66d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2024-05-24T03:48:58Z",
+      "side": 1,
+      "message": "AFAIK, `pcim_enable_device()` will make the PCI device `.is_managed \u003d true` and set the `node.release` to be `pcim_release()`, `node.release` is called in `device_release()`, `pcim_release()` will cleanup all the device resources include `pci_release_region()` eventually.",
+      "parentUuid": "753dd80e_4f710fd1",
+      "revId": "25a70f64e28a6c36b8af959d086c0e5b91907f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
