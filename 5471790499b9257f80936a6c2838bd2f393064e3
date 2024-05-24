@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f8f328_938c691c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1254799
+      },
+      "writtenOn": "2024-05-24T15:25:42Z",
+      "side": 1,
+      "message": "Back porting intel\u0027s dbc kernel fixes to add usb-role-switch symlink. Prashant are you the right person to review?",
+      "revId": "5471790499b9257f80936a6c2838bd2f393064e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
