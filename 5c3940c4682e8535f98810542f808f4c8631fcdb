@@ -140,6 +140,24 @@
       "parentUuid": "825cba9b_ad475609",
       "revId": "5c3940c4682e8535f98810542f808f4c8631fcdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e8b12d_7d5da46b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2024-05-24T16:27:06Z",
+      "side": 1,
+      "message": "\u003e I haven\u0027t sent the decomposition patch yet.\n\nRight, but if we\u0027re talking about copy/paste/forking this script now, then we\u0027re talking about the whole package, including upcoming features.",
+      "parentUuid": "b79969fc_5881a34c",
+      "revId": "5c3940c4682e8535f98810542f808f4c8631fcdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
