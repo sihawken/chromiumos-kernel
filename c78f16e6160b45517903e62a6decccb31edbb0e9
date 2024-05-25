@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e7acf92_4b416bb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-05-25T01:48:14Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8747011643028328161) is being automatically retried for the following reasons:\n- Some tests are now retryable:hatch-cq.hw.cq-medium, jacuzzi-cq.hw.cq-medium\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "c78f16e6160b45517903e62a6decccb31edbb0e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
