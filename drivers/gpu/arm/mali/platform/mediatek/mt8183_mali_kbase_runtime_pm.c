@@ -16,10 +16,7 @@
 
 /* list of clocks required by GPU */
 static const char * const mt8183_gpu_clks[] = {
-	"clk_mux",
-	"clk_main_parent",
-	"clk_sub_parent",
-	"subsys_mfg_cg",
+	NULL,
 };
 
 const struct mtk_hw_config mt8183_hw_config = {
@@ -46,7 +43,6 @@ const struct mtk_hw_config mt8183_hw_config = {
 };
 
 struct mtk_platform_context mt8183_platform_context = {
-	.manual_mux_reparent = true,
 	.config = &mt8183_hw_config,
 };
 
