@@ -373,7 +373,8 @@ static int mtk_ethdr_probe(struct platform_device *pdev)
 	if (!priv)
 		return -ENOMEM;
 
-	mtk_crtc_init_crc(&priv->crc, ethdr_crc_ofs, ARRAY_SIZE(ethdr_crc_ofs),
+	//mtk_crtc_init_crc(&priv->crc, ethdr_crc_ofs, ARRAY_SIZE(ethdr_crc_ofs),
+	mtk_crtc_init_crc(&priv->crc, ethdr_crc_ofs, 0,
 			  MIX_TRIG, MIX_TRIG_CRC_RST);
 
 	for (i = 0; i < ETHDR_ID_MAX; i++) {

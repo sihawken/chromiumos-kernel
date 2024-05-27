@@ -273,15 +273,19 @@ void mtk_ovl_enable_vblank(struct device *dev)
 {
 	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
 
+	pr_err("%s %d + \n", __func__, __LINE__);
 	writel(0x0, ovl->regs + DISP_REG_OVL_INTSTA);
 	writel_relaxed(OVL_FME_CPL_INT, ovl->regs + DISP_REG_OVL_INTEN);
+	pr_err("%s %d - \n", __func__, __LINE__);
 }
 
 void mtk_ovl_disable_vblank(struct device *dev)
 {
 	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
 
+	pr_err("%s %d + \n", __func__, __LINE__);
 	writel_relaxed(0x0, ovl->regs + DISP_REG_OVL_INTEN);
+	pr_err("%s %d - \n", __func__, __LINE__);
 }
 
 const u32 *mtk_ovl_get_formats(struct device *dev)
@@ -333,9 +337,17 @@ void mtk_ovl_start(struct device *dev)
 	if (ovl->data->crc_cnt) {
 		/* enable crc  and its related clocks */
 		writel_relaxed(OVL_CRC_EN, ovl->regs + DISP_REG_OVL_TRIG);
-		reg |= OVL_OP_8BIT_MODE | OVL_HG_FOVL_CK_ON | OVL_HF_FOVL_CK_ON;
+		reg |= OVL_OP_8BIT_MODE | OVL_HG_FOVL_CK_ON | OVL_HF_FOVL_CK_ON | BIT(9);
 	}
 	writel_relaxed(reg, ovl->regs + DISP_REG_OVL_EN);
+
+	// Set DCM0 / DCM1
+	writel_relaxed(0xffffffff, ovl->regs + 0x2a0);
+	writel_relaxed(0xffffffff, ovl->regs + 0x2a4);
+
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
+	mtk_crtc_start_crc_cmdq(&ovl->crc);
+#endif
 }
 
 void mtk_ovl_stop(struct device *dev)

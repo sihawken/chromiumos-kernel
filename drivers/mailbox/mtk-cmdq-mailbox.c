@@ -75,6 +75,42 @@ struct gce_plat {
 	u32 gce_num;
 };
 
+static void cmdq_dump_pkt_buffer(struct cmdq *cmdq, struct cmdq_task *task)
+{
+	int i;
+	u32 cur_pc = 0, end_pc = 0;
+
+	if (!task) {
+		pr_err("%s: task is NULL\n", __func__);
+		return;
+	}
+
+	cur_pc = readl(task->thread->base + CMDQ_THR_CURR_ADDR) << cmdq->pdata->shift;
+	end_pc = readl(task->thread->base + CMDQ_THR_END_ADDR) << cmdq->pdata->shift;
+
+	pr_info("!!! %s: current inst (pc:0x%08x end:0x%08x, inst_num:%zu) in thread:%ld !!!\n",
+		__func__, cur_pc, end_pc, task->pkt->cmd_buf_size / CMDQ_INST_SIZE,
+		(task->thread->base - cmdq->base - CMDQ_THR_BASE) / CMDQ_THR_SIZE);
+	pr_info("===============DUMP CMD BUFFER START===============\n");
+
+	for (i = 0; i < task->pkt->cmd_buf_size; i += CMDQ_INST_SIZE) {
+		u32 pc = 0;
+
+		if (!task->pkt->va_base) {
+			pr_err("cmd buffer is NULL!\n");
+			return;
+		}
+
+		pc = task->pkt->va_base + i;
+		pr_info("%scmd_buf[%03d](pc:0x%08x)=0x%08x %08x",
+			(cur_pc == pc) ? ">> " : "", i / CMDQ_INST_SIZE, pc,
+			readl(task->pkt->va_base + i + CMDQ_INST_SIZE / 2),
+			readl(task->pkt->va_base + i));
+	}
+
+	pr_info("===============DUMP CMD BUFFER END===============\n");
+}
+
 static void cmdq_sw_ddr_enable(struct cmdq *cmdq, bool enable)
 {
 	WARN_ON(clk_bulk_enable(cmdq->pdata->gce_num, cmdq->clocks));
@@ -85,6 +121,41 @@ static void cmdq_sw_ddr_enable(struct cmdq *cmdq, bool enable)
 		writel(GCE_CTRL_BY_SW, cmdq->base + GCE_GCTL_VALUE);
 
 	clk_bulk_disable(cmdq->pdata->gce_num, cmdq->clocks);
+}
+
+static void cmdq_mbox_dump_dbg(struct cmdq *cmdq)
+{
+#define GCE_DBG_CTL			0x3000
+#define GCE_DBG0			0x3004
+#define GCE_DBG2			0x300C
+#define GCE_DBG3			0x3010
+
+	void *base = cmdq->base;
+	u32 dbg0[3], dbg2[6], dbg3, i;
+
+	if (!base) {
+		pr_err("no cmdq dbg since no base");
+		return;
+	}
+
+	/* debug select */
+	for (i = 0; i < 6; i++) {
+		if (i < 3) {
+			writel((i << 8) | i, base + GCE_DBG_CTL);
+			dbg0[i] = readl(base + GCE_DBG0);
+		} else {
+			/* only other part */
+			writel(i << 8, base + GCE_DBG_CTL);
+		}
+		dbg2[i] = readl(base + GCE_DBG2);
+	}
+
+	dbg3 = readl(base + GCE_DBG3);
+	pr_err("GCE id:%u dbg0:%#x %#x %#x dbg2:%#x %#x %#x %#x %#x %#x dbg3:%#x",
+		cmdq->hwid,
+		dbg0[0], dbg0[1], dbg0[2],
+		dbg2[0], dbg2[1], dbg2[2], dbg2[3], dbg2[4], dbg2[5],
+		dbg3);
 }
 
 u8 cmdq_get_shift_pa(struct mbox_chan *chan)
@@ -98,6 +169,7 @@ EXPORT_SYMBOL(cmdq_get_shift_pa);
 static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
 {
 	u32 status;
+	void *ovl_reg = ioremap(0x1c000000, 0x10000);
 
 	writel(CMDQ_THR_SUSPEND, thread->base + CMDQ_THR_SUSPEND_TASK);
 
@@ -105,10 +177,23 @@ static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
 	if (!(readl(thread->base + CMDQ_THR_ENABLE_TASK) & CMDQ_THR_ENABLED))
 		return 0;
 
+	pr_err("OVL_INTEN=0x%x, OVL_EN=0x%x\n", readl(ovl_reg + 0x4), readl(ovl_reg + 0xc));
+
 	if (readl_poll_timeout_atomic(thread->base + CMDQ_THR_CURR_STATUS,
 			status, status & CMDQ_THR_STATUS_SUSPENDED, 0, 10)) {
-		dev_err(cmdq->mbox.dev, "suspend GCE thread 0x%x failed\n",
-			(u32)(thread->base - cmdq->base));
+		struct cmdq_task *task, *tmp;
+
+		dev_err(cmdq->mbox.dev, "suspend GCE thread %ld failed, status:0x%x\n",
+			((thread->base - cmdq->base - CMDQ_THR_BASE) / CMDQ_THR_SIZE),
+			status);
+
+		cmdq_mbox_dump_dbg(cmdq);
+
+		list_for_each_entry_safe(task, tmp, &thread->task_busy_list,
+						 list_entry) {
+			cmdq_dump_pkt_buffer(cmdq, task);
+		}
+
 		return -EFAULT;
 	}
 
@@ -570,8 +655,15 @@ wait:
 	spin_unlock_irqrestore(&thread->chan->lock, flags);
 	if (readl_poll_timeout_atomic(thread->base + CMDQ_THR_ENABLE_TASK,
 				      enable, enable == 0, 1, timeout)) {
-		dev_err(cmdq->mbox.dev, "Fail to wait GCE thread 0x%x done\n",
-			(u32)(thread->base - cmdq->base));
+		dev_err(cmdq->mbox.dev, "Fail to wait GCE thread idx:%ld done, en:0x%x, status:0x%x\n",
+			(thread->base - cmdq->base - CMDQ_THR_BASE) / CMDQ_THR_SIZE,
+			readl(thread->base + CMDQ_THR_ENABLE_TASK),
+			readl(thread->base + CMDQ_THR_CURR_STATUS));
+
+		list_for_each_entry_safe(task, tmp, &thread->task_busy_list,
+						 list_entry) {
+			cmdq_dump_pkt_buffer(cmdq, task);
+		}
 
 		return -EFAULT;
 	}
@@ -645,7 +737,7 @@ static int cmdq_probe(struct platform_device *pdev)
 		dev, cmdq->base, cmdq->irq);
 
 	if (cmdq->pdata->gce_num > 1) {
-		hwid = of_alias_get_id(dev->of_node, clk_name);
+		cmdq->hwid = hwid = of_alias_get_id(dev->of_node, clk_name);
 
 		for_each_child_of_node(phandle->parent, node) {
 			alias_id = of_alias_get_id(node, clk_name);
