@@ -16,6 +16,24 @@
       "message": "We discovered some issue on this change. So we would like to hold this changes until the issue is fixed.",
       "revId": "5acfe7e45fe29fcb16aa1f72ef13bef7b0c0c7fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee10d325_1fd589dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-05-27T02:15:31Z",
+      "side": 1,
+      "message": "Acked. I\u0027ll hold my +2 until the issue is resolved.",
+      "parentUuid": "8c343dd9_cc2e3c98",
+      "revId": "5acfe7e45fe29fcb16aa1f72ef13bef7b0c0c7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
