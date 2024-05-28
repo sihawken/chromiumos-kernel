@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08017ea1_56e5f363",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 129
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-28T06:04:05Z",
+      "side": 1,
+      "message": "`BACKPORT: FROMLIST: `\n\nSince you\u0027ve modified the content for backport purpose",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "cc93c42ae1c85eb27365301caccfb2aee59315b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
