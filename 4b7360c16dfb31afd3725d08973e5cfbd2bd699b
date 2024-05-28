@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "277acbf5_0379085f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2024-05-28T14:30:50Z",
+      "side": 1,
+      "message": "The upstream fix was brought in as part of the v6.6.32 merge yesterday (commit a202b26d9531dab60f9f90af55c6538948d0f344).\nThis required a rebase of this revert and it reduced the amount of changes that were necessary.",
+      "revId": "4b7360c16dfb31afd3725d08973e5cfbd2bd699b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
