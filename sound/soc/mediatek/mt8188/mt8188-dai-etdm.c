@@ -49,6 +49,20 @@ enum {
 };
 
 enum {
+	ETDM_IN_FROM_PAD,
+	ETDM_IN_FROM_ETDM_OUT1,
+	ETDM_IN_FROM_ETDM_OUT2,
+	ETDM_IN_FROM_ETDM_OUT3,
+};
+
+enum {
+	ETDM_IN_SLAVE_FROM_PAD,
+	ETDM_IN_SLAVE_FROM_ETDM_OUT1,
+	ETDM_IN_SLAVE_FROM_ETDM_OUT2,
+	ETDM_IN_SLAVE_FROM_ETDM_OUT3,
+};
+
+enum {
 	COWORK_ETDM_NONE = 0,
 	COWORK_ETDM_IN1_M = 2,
 	COWORK_ETDM_IN1_S = 3,
@@ -890,6 +904,26 @@ static const char * const mt8188_etdm_clk_src_sel_text[] = {
 static SOC_ENUM_SINGLE_EXT_DECL(etdmout_clk_src_enum,
 	mt8188_etdm_clk_src_sel_text);
 
+static const char * const mt8188_etdmin_loopback_text[] = {
+	ENUM_TO_STR(ETDM_IN_FROM_PAD),
+	ENUM_TO_STR(ETDM_IN_FROM_ETDM_OUT1),
+	ENUM_TO_STR(ETDM_IN_FROM_ETDM_OUT2),
+	ENUM_TO_STR(ETDM_IN_FROM_ETDM_OUT3),
+};
+static SOC_ENUM_SINGLE_EXT_DECL(etdmin_loopback_src_enum,
+	mt8188_etdmin_loopback_text);
+
+static const char * const mt8188_etdmin_slv_clk_text[] = {
+	ENUM_TO_STR(ETDM_IN_SLAVE_FROM_PAD),
+	ENUM_TO_STR(ETDM_IN_SLAVE_FROM_ETDM_OUT1),
+	ENUM_TO_STR(ETDM_IN_SLAVE_FROM_ETDM_OUT2),
+	ENUM_TO_STR(ETDM_IN_SLAVE_FROM_ETDM_OUT3),
+};
+
+static SOC_ENUM_SINGLE_EXT_DECL(etdmin_slv_clk_enum,
+	mt8188_etdmin_slv_clk_text);
+
+
 static const char * const hdmitx_dptx_mux_map[] = {
 	"Disconnect", "Connect",
 };
@@ -1101,6 +1135,176 @@ static int mt8188_etdm_clk_src_sel_get(struct snd_kcontrol *kcontrol,
 	return 0;
 }
 
+static int mt8188_etdmin_lpbk_src_put(struct snd_kcontrol *kcontrol,
+				      struct snd_ctl_elem_value *ucontrol)
+{
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
+	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
+	unsigned int source = ucontrol->value.enumerated.item[0];
+	unsigned int value = 0;
+	unsigned int reg = 0;
+	unsigned int val;
+	unsigned int mask;
+
+	if (!strcmp(kcontrol->id.name, "ETDM_IN1_Loopback_Source")) {
+		if (source == ETDM_IN_FROM_PAD)
+			value = COWORK_ETDM_IN1_M;
+		else if (source == ETDM_IN_FROM_ETDM_OUT1)
+			value = COWORK_ETDM_OUT1_M;
+		else if (source == ETDM_IN_FROM_ETDM_OUT2)
+			value = COWORK_ETDM_OUT2_M;
+		else if (source == ETDM_IN_FROM_ETDM_OUT3)
+			value = COWORK_ETDM_OUT3_M;
+		reg = ETDM_COWORK_CON1;
+		mask = (ETDM_IN1_SDATA0_SEL_MASK | ETDM_IN1_SDATA_SEL_MASK);
+		val = ((ETDM_IN1_SDATA0_SEL_MASK & ETDM_IN1_SDATA0_SEL(value)) |
+			(ETDM_IN1_SDATA_SEL_MASK & ETDM_IN1_SDATA_SEL(value)));
+		dev_info(afe->dev, "etdmin_lpbk_src_put ETDM_IN1: reg = 0x%x, val = 0x%x, mask = 0x%x\n",
+				reg, val, mask);
+	} else if (!strcmp(kcontrol->id.name, "ETDM_IN2_Loopback_Source"))  {
+		if (source == ETDM_IN_FROM_PAD)
+			value = COWORK_ETDM_IN2_M;
+		else if (source == ETDM_IN_FROM_ETDM_OUT1)
+			value = COWORK_ETDM_OUT1_M;
+		else if (source == ETDM_IN_FROM_ETDM_OUT2)
+			value = COWORK_ETDM_OUT2_M;
+		else if (source == ETDM_IN_FROM_ETDM_OUT3)
+			value = COWORK_ETDM_OUT3_M;
+		reg = ETDM_COWORK_CON3;
+		mask = (ETDM_IN2_SDATA0_SEL_MASK | ETDM_IN2_SDATA_SEL_MASK);
+		val = ((ETDM_IN2_SDATA0_SEL_MASK & ETDM_IN2_SDATA0_SEL(value)) |
+			(ETDM_IN2_SDATA_SEL_MASK & ETDM_IN2_SDATA_SEL(value)));
+		dev_info(afe->dev, "etdmin_lpbk_src_put ETDM_IN2: reg = 0x%x, val = 0x%x, mask = 0x%x\n",
+				reg, val, mask);
+	}
+	if (reg)
+		regmap_update_bits(afe->regmap, reg, mask, val);
+
+	return 0;
+}
+
+static int mt8188_etdmin_lpbk_src_get(struct snd_kcontrol *kcontrol,
+				      struct snd_ctl_elem_value *ucontrol)
+{
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
+	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
+	unsigned int reg = 0;
+	unsigned int value = 0;
+	unsigned int mask = 0;
+	unsigned int shift = 0;
+
+	if (!strcmp(kcontrol->id.name, "ETDM_IN1_Loopback_Source")) {
+		reg = ETDM_COWORK_CON1;
+		mask = ETDM_IN1_SDATA0_SEL_MASK;
+		shift = ETDM_IN1_SDATA0_SEL_SHIFT;
+	} else if (!strcmp(kcontrol->id.name, "ETDM_IN2_Loopback_Source")) {
+		reg = ETDM_COWORK_CON3;
+		mask = ETDM_IN2_SDATA0_SEL_MASK;
+		shift = ETDM_IN2_SDATA0_SEL_SHIFT;
+	}
+
+	if (reg)
+		regmap_read(afe->regmap, reg, &value);
+
+	value &= mask;
+	value >>= shift;
+
+	if (value == COWORK_ETDM_OUT1_M)
+		ucontrol->value.enumerated.item[0] = ETDM_IN_FROM_ETDM_OUT1;
+	else if (value == COWORK_ETDM_OUT2_M)
+		ucontrol->value.enumerated.item[0] = ETDM_IN_FROM_ETDM_OUT2;
+	else if (value == COWORK_ETDM_OUT3_M)
+		ucontrol->value.enumerated.item[0] = ETDM_IN_FROM_ETDM_OUT3;
+	else
+		ucontrol->value.enumerated.item[0] = ETDM_IN_FROM_PAD;
+	return 0;
+}
+
+static int mt8188_etdmin_slv_clk_put(struct snd_kcontrol *kcontrol,
+				     struct snd_ctl_elem_value *ucontrol)
+{
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
+	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
+	unsigned int source = ucontrol->value.enumerated.item[0];
+	unsigned int value = 0;
+	unsigned int reg = 0;
+	unsigned int val;
+	unsigned int mask;
+
+	if (!strcmp(kcontrol->id.name, "ETDM_IN1_Slave_Clock_Source")) {
+		if (source == ETDM_IN_SLAVE_FROM_PAD)
+			value = COWORK_ETDM_IN1_S;
+		else if (source == ETDM_IN_SLAVE_FROM_ETDM_OUT1)
+			value = COWORK_ETDM_OUT1_M;
+		else if (source == ETDM_IN_SLAVE_FROM_ETDM_OUT2)
+			value = COWORK_ETDM_OUT2_M;
+		else if (source == ETDM_IN_SLAVE_FROM_ETDM_OUT3)
+			value = COWORK_ETDM_OUT3_M;
+		reg = ETDM_COWORK_CON1;
+		mask = ETDM_IN1_SLAVE_SEL_MASK;
+		val = ETDM_IN1_SLAVE_SEL(value);
+	} else if (!strcmp(kcontrol->id.name, "ETDM_IN2_Slave_Clock_Source")) {
+		if (source == ETDM_IN_SLAVE_FROM_PAD)
+			value = COWORK_ETDM_IN2_S;
+		else if (source == ETDM_IN_SLAVE_FROM_ETDM_OUT1)
+			value = COWORK_ETDM_OUT1_M;
+		else if (source == ETDM_IN_SLAVE_FROM_ETDM_OUT2)
+			value = COWORK_ETDM_OUT2_M;
+		else if (source == ETDM_IN_SLAVE_FROM_ETDM_OUT3)
+			value = COWORK_ETDM_OUT3_M;
+		reg = ETDM_COWORK_CON2;
+		mask = ETDM_IN2_SLAVE_SEL_MASK;
+		val = ETDM_IN2_SLAVE_SEL(value);
+	}
+
+	if (reg)
+		regmap_update_bits(afe->regmap, reg, mask, val);
+
+	return 0;
+}
+
+static int mt8188_etdmin_slv_clk_get(struct snd_kcontrol *kcontrol,
+				     struct snd_ctl_elem_value *ucontrol)
+{
+	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
+	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
+	unsigned int reg = 0;
+	unsigned int value = 0;
+	unsigned int mask = 0;
+	unsigned int shift = 0;
+
+	if (!strcmp(kcontrol->id.name, "ETDM_IN1_Slave_Clock_Source")) {
+		reg = ETDM_COWORK_CON1;
+		mask = ETDM_IN1_SLAVE_SEL_MASK;
+		shift = ETDM_IN1_SLAVE_SEL_SHIFT;
+	} else if (!strcmp(kcontrol->id.name, "ETDM_IN2_Slave_Clock_Source")) {
+		reg = ETDM_COWORK_CON2;
+		mask = ETDM_IN2_SLAVE_SEL_MASK;
+		shift = ETDM_IN2_SLAVE_SEL_SHIFT;
+	}
+
+	if (reg)
+		regmap_read(afe->regmap, reg, &value);
+
+	value &= mask;
+	value >>= shift;
+
+	if (value == COWORK_ETDM_OUT1_M)
+		ucontrol->value.enumerated.item[0] =
+			ETDM_IN_SLAVE_FROM_ETDM_OUT1;
+	else if (value == COWORK_ETDM_OUT2_M)
+		ucontrol->value.enumerated.item[0] =
+			ETDM_IN_SLAVE_FROM_ETDM_OUT2;
+	else if (value == COWORK_ETDM_OUT3_M)
+		ucontrol->value.enumerated.item[0] =
+			ETDM_IN_SLAVE_FROM_ETDM_OUT3;
+	else
+		ucontrol->value.enumerated.item[0] =
+			ETDM_IN_SLAVE_FROM_PAD;
+	return 0;
+}
+
+
 static const struct snd_kcontrol_new mtk_dai_etdm_controls[] = {
 	SOC_ENUM_EXT("ETDM_OUT1_Clock_Source", etdmout_clk_src_enum,
 		     mt8188_etdm_clk_src_sel_get,
@@ -1117,6 +1321,18 @@ static const struct snd_kcontrol_new mtk_dai_etdm_controls[] = {
 	SOC_ENUM_EXT("ETDM_IN2_Clock_Source", etdmout_clk_src_enum,
 		     mt8188_etdm_clk_src_sel_get,
 		     mt8188_etdm_clk_src_sel_put),
+	SOC_ENUM_EXT("ETDM_IN1_Loopback_Source", etdmin_loopback_src_enum,
+		     mt8188_etdmin_lpbk_src_get,
+		     mt8188_etdmin_lpbk_src_put),
+	SOC_ENUM_EXT("ETDM_IN2_Loopback_Source", etdmin_loopback_src_enum,
+		     mt8188_etdmin_lpbk_src_get,
+		     mt8188_etdmin_lpbk_src_put),
+	SOC_ENUM_EXT("ETDM_IN1_Slave_Clock_Source", etdmin_slv_clk_enum,
+		     mt8188_etdmin_slv_clk_get,
+		     mt8188_etdmin_slv_clk_put),
+	SOC_ENUM_EXT("ETDM_IN2_Slave_Clock_Source", etdmin_slv_clk_enum,
+		     mt8188_etdmin_slv_clk_get,
+		     mt8188_etdmin_slv_clk_put),
 };
 
 static const struct snd_soc_dapm_widget mtk_dai_etdm_widgets[] = {
