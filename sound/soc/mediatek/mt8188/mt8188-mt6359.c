@@ -5,7 +5,7 @@
  * Copyright (c) 2022 MediaTek Inc.
  * Author: Trevor Wu <trevor.wu@mediatek.com>
  */
-
+#define DEBUG
 #include <linux/bitfield.h>
 #include <linux/input.h>
 #include <linux/module.h>
@@ -45,6 +45,7 @@
 #define MAX98390_DEV2_NAME     "max98390.0-003a" /* front right */
 #define MAX98390_DEV3_NAME     "max98390.0-003b" /* front left */
 
+#define TAS2563_CODEC_DAI     "tas2781_codec"
 /*
  * Nau88l25
  */
@@ -732,7 +733,23 @@ static int mt8188_max98390_codec_init(struct snd_soc_pcm_runtime *rtd)
 
 	return 0;
 }
+#if 0
+static int mt8188_tas2563_hw_params(struct snd_pcm_substream *substream,
+				     struct snd_pcm_hw_params *params)
+{
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	unsigned int bit_width = params_width(params);
+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
+	struct snd_soc_dai *codec_dai;
 
+
+	return 0;
+}
+
+static const struct snd_soc_ops mt8188_tas2563_ops = {
+	.hw_params = mt8188_tas2563_hw_params,
+};
+#endif
 static int mt8188_headset_codec_init(struct snd_soc_pcm_runtime *rtd)
 {
 	struct snd_soc_card *card = rtd->card;
@@ -1283,6 +1300,7 @@ static int mt8188_mt6359_dev_probe(struct platform_device *pdev)
 	bool init_nau8825 = false;
 	bool init_rt5682s = false;
 	bool init_max98390 = false;
+	//bool init_tas2563 = false;
 	bool init_dumb = false;
 	int ret, i;
 
@@ -1398,6 +1416,10 @@ static int mt8188_mt6359_dev_probe(struct platform_device *pdev)
 					dai_link->init = mt8188_max98390_codec_init;
 					init_max98390 = true;
 				}
+#if 0
+			} else if (!strcmp(dai_link->codecs->dai_name, TAS2563_CODEC_DAI)) {
+				dai_link->ops = &mt8188_tas2563_ops;
+#endif
 			} else if (!strcmp(dai_link->codecs->dai_name, NAU8825_CODEC_DAI)) {
 				dai_link->ops = &mt8188_nau8825_ops;
 				if (!init_nau8825) {
