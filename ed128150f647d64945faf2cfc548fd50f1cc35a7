@@ -22,6 +22,30 @@
       },
       "revId": "ed128150f647d64945faf2cfc548fd50f1cc35a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feda63b9_b43ee31c",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2024-05-29T09:07:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d0f045e_8a46e7b7",
+      "range": {
+        "startLine": 347,
+        "startChar": 1,
+        "endLine": 347,
+        "endChar": 46
+      },
+      "revId": "ed128150f647d64945faf2cfc548fd50f1cc35a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
