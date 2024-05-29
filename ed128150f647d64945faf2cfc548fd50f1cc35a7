@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d0f045e_8a46e7b7",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-05-29T01:45:33Z",
+      "side": 1,
+      "message": "The enable GPIO should clearly be set low before turning off\nregulators.",
+      "range": {
+        "startLine": 347,
+        "startChar": 1,
+        "endLine": 347,
+        "endChar": 46
+      },
+      "revId": "ed128150f647d64945faf2cfc548fd50f1cc35a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
