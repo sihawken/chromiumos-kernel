@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11d6ee3e_2d82e45f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-05-30T19:40:46Z",
+      "side": 1,
+      "message": "remember to change this base on reviewers\u0027 comments",
+      "range": {
+        "startLine": 18,
+        "startChar": 15,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "d6f5484b10c82e6841230f049b7bd00eb7275a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c6a9375_9d7cd073",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-05-30T19:40:46Z",
+      "side": 1,
+      "message": "you can just use mipi_dsi_dcs_set_display_off() and int err since it\u0027s only called twice in this function.",
+      "range": {
+        "startLine": 276,
+        "startChar": 1,
+        "endLine": 276,
+        "endChar": 69
+      },
+      "revId": "d6f5484b10c82e6841230f049b7bd00eb7275a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "715bdf7a_e4f6aed7",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-05-30T19:40:46Z",
+      "side": 1,
+      "message": "remove this, just use int err.",
+      "range": {
+        "startLine": 313,
+        "startChar": 1,
+        "endLine": 313,
+        "endChar": 69
+      },
+      "revId": "d6f5484b10c82e6841230f049b7bd00eb7275a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef513af7_895060bb",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-05-30T19:40:46Z",
+      "side": 1,
+      "message": "you don\u0027t need to use _multi here, as this is just one line. use mipi_dsi_dcs_nop instead.",
+      "range": {
+        "startLine": 325,
+        "startChar": 2,
+        "endLine": 325,
+        "endChar": 24
+      },
+      "revId": "d6f5484b10c82e6841230f049b7bd00eb7275a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a38e36a_532a7c47",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-05-30T19:40:46Z",
+      "side": 1,
+      "message": "space before */",
+      "range": {
+        "startLine": 332,
+        "startChar": 28,
+        "endLine": 332,
+        "endChar": 30
+      },
+      "revId": "d6f5484b10c82e6841230f049b7bd00eb7275a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
