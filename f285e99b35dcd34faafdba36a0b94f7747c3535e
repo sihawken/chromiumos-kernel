@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c0e9aff_90efa138",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-05-30T19:00:30Z",
+      "side": 1,
+      "message": "It looks like it\u0027s available in the maintainer\u0027s git repo here:\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/chrome-platform/linux.git/commit/?id\u003d7b44d5381e54\n\nSo, this can be a `FROMGIT` patch instead. The instructions here should work, but let me know if you need some help:\n\nhttps://www.chromium.org/chromium-os/developer-library/guides/kernel/kernel-development/#fromgit",
+      "parentUuid": "3eab240d_c0945d1e",
+      "revId": "f285e99b35dcd34faafdba36a0b94f7747c3535e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5812b7e0_83c1bb9c",
         "filename": "drivers/platform/chrome/cros_ec_debugfs.c",
         "patchSetId": 1
