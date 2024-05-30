@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4ebb53f_678c3560",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-05-30T17:13:17Z",
+      "side": 1,
+      "message": "How close is this to landing upstream? Can we wait for a FROMGIT patch so it can be carried to later kernels more easily or do we need this to unblock something now?",
+      "revId": "f285e99b35dcd34faafdba36a0b94f7747c3535e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5812b7e0_83c1bb9c",
         "filename": "drivers/platform/chrome/cros_ec_debugfs.c",
         "patchSetId": 1
