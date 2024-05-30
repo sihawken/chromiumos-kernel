@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3eab240d_c0945d1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2024-05-30T18:53:10Z",
+      "side": 1,
+      "message": "idk, how long does it usually take between landing in a list to landing upstream?",
+      "parentUuid": "a4ebb53f_678c3560",
+      "revId": "f285e99b35dcd34faafdba36a0b94f7747c3535e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5812b7e0_83c1bb9c",
         "filename": "drivers/platform/chrome/cros_ec_debugfs.c",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2024-05-30T17:01:21Z",
       "side": 1,
       "message": "Nit: If this value can be changed, then the constant should be called something like `LOG_POLL_SEC_DEFAULT`.",
+      "revId": "f285e99b35dcd34faafdba36a0b94f7747c3535e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4521d7ae_662eedfa",
+        "filename": "drivers/platform/chrome/cros_ec_debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2024-05-30T18:53:10Z",
+      "side": 1,
+      "message": "Good callout. I\u0027ll submit a patch upstream.",
+      "parentUuid": "5812b7e0_83c1bb9c",
       "revId": "f285e99b35dcd34faafdba36a0b94f7747c3535e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
