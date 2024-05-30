@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e172dd48_2357a892",
+        "filename": "Documentation/devicetree/bindings/display/panel/kingdisplay,kd101ne3-40ti.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-05-30T19:32:34Z",
+      "side": 1,
+      "message": "add these:\n\nenable-gpios: true\nbacklight: true\nport: true",
+      "revId": "3013485a58643d414ebcb07e87482d63835914b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
