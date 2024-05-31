@@ -480,6 +480,10 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	drm->mode_config.funcs = &mtk_drm_mode_config_funcs;
 	drm->mode_config.helper_private = &mtk_drm_mode_config_helpers;
 
+	/* IGT will check if the cursor size is configured */
+	drm->mode_config.cursor_width = DEFAULT_CURSOR_SIZE;
+	drm->mode_config.cursor_height = DEFAULT_CURSOR_SIZE;
+
 	for (i = 0; i < private->data->mmsys_dev_num; i++) {
 		drm->dev_private = private->all_drm_private[i];
 		ret = component_bind_all(private->all_drm_private[i]->dev, drm);
@@ -541,10 +545,6 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 			}
 		}
 	}
-
-	/* IGT will check if the cursor size is configured */
-	drm->mode_config.cursor_width = DEFAULT_CURSOR_SIZE;
-	drm->mode_config.cursor_height = DEFAULT_CURSOR_SIZE;
 
 	/* Use OVL device for all DMA memory allocations */
 	crtc = drm_crtc_from_index(drm, 0);
