@@ -33,6 +33,24 @@
       "message": "The diff seems small enough that we can just pull in the patch that introduced the diff as well, so that we are not deviating from upstream.\n\nCan you add that commit to this CL chain please?",
       "revId": "5471790499b9257f80936a6c2838bd2f393064e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "463de5b6_9752fe35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1254799
+      },
+      "writtenOn": "2024-05-31T14:40:51Z",
+      "side": 1,
+      "message": "I think the diff was my error doing the backport, the original patch is supposed to have these changes. There are later commits that modify this logic in master but they are not yet in the release kernel, only usb-next (commit ID: b787a3e78175 usb: roles: don\u0027t get/set_role() when usb_role_switch is unregistered and commit ID : a560a5672826 Merge v6.8-rc6 into usb-next). I believe I fixed the backport. Let\u0027s see what Sean Paul says.",
+      "parentUuid": "2eee62ac_a8092eac",
+      "revId": "5471790499b9257f80936a6c2838bd2f393064e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
