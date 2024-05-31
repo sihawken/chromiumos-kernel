@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a98a6dcb_82a3e674",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2024-05-31T13:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11d6ee3e_2d82e45f",
+      "range": {
+        "startLine": 18,
+        "startChar": 15,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "d6f5484b10c82e6841230f049b7bd00eb7275a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c6a9375_9d7cd073",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-30T19:40:46Z",
       "side": 1,
       "message": "you can just use mipi_dsi_dcs_set_display_off() and int err since it\u0027s only called twice in this function.",
+      "range": {
+        "startLine": 276,
+        "startChar": 1,
+        "endLine": 276,
+        "endChar": 69
+      },
+      "revId": "d6f5484b10c82e6841230f049b7bd00eb7275a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcd68eb2_ae3f1ce5",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2024-05-31T13:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c6a9375_9d7cd073",
       "range": {
         "startLine": 276,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8c5b54d_bd55d953",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2024-05-31T13:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "715bdf7a_e4f6aed7",
+      "range": {
+        "startLine": 313,
+        "startChar": 1,
+        "endLine": 313,
+        "endChar": 69
+      },
+      "revId": "d6f5484b10c82e6841230f049b7bd00eb7275a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef513af7_895060bb",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4545a820_6f31b096",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2024-05-31T13:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef513af7_895060bb",
+      "range": {
+        "startLine": 325,
+        "startChar": 2,
+        "endLine": 325,
+        "endChar": 24
+      },
+      "revId": "d6f5484b10c82e6841230f049b7bd00eb7275a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a38e36a_532a7c47",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-05-30T19:40:46Z",
       "side": 1,
       "message": "space before */",
+      "range": {
+        "startLine": 332,
+        "startChar": 28,
+        "endLine": 332,
+        "endChar": 30
+      },
+      "revId": "d6f5484b10c82e6841230f049b7bd00eb7275a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e2c748e_5fcb89e3",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2024-05-31T13:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a38e36a_532a7c47",
       "range": {
         "startLine": 332,
         "startChar": 28,
