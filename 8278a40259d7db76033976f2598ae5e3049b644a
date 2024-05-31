@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9db6e4d4_5d715218",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-05-31T15:51:36Z",
+      "side": 1,
+      "message": "Tast tests result please before Verified +1. Thank you.",
+      "revId": "8278a40259d7db76033976f2598ae5e3049b644a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
