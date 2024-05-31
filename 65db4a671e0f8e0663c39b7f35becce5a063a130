@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bd851a7_c7d6c745",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-05-31T19:38:28Z",
+      "side": 1,
+      "message": "Panels based on the xxxx",
+      "range": {
+        "startLine": 3,
+        "startChar": 3,
+        "endLine": 3,
+        "endChar": 68
+      },
+      "revId": "65db4a671e0f8e0663c39b7f35becce5a063a130",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "418e2cb5_06331ba0",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-05-31T19:38:28Z",
+      "side": 1,
+      "message": "use MIPI_DCS_EXIT_SLEEP_MODE",
+      "range": {
+        "startLine": 255,
+        "startChar": 40,
+        "endLine": 255,
+        "endChar": 44
+      },
+      "revId": "65db4a671e0f8e0663c39b7f35becce5a063a130",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37895e8_d1e3da5c",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-05-31T19:38:28Z",
+      "side": 1,
+      "message": "use MIPI_DCS_SET_DISPLAY_ON",
+      "range": {
+        "startLine": 261,
+        "startChar": 40,
+        "endLine": 261,
+        "endChar": 44
+      },
+      "revId": "65db4a671e0f8e0663c39b7f35becce5a063a130",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b009d068_b10038c3",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-05-31T19:38:28Z",
+      "side": 1,
+      "message": "also log for this failure? ie. dev_err_probe",
+      "range": {
+        "startLine": 442,
+        "startChar": 9,
+        "endLine": 442,
+        "endChar": 16
+      },
+      "revId": "65db4a671e0f8e0663c39b7f35becce5a063a130",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75080f23_4a03d608",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-05-31T19:38:28Z",
+      "side": 1,
+      "message": "we won\u0027t return PROBE_DEFER in of_drm_get_panel_orientation, so you can use dev_err then return",
+      "range": {
+        "startLine": 454,
+        "startChar": 9,
+        "endLine": 454,
+        "endChar": 22
+      },
+      "revId": "65db4a671e0f8e0663c39b7f35becce5a063a130",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
