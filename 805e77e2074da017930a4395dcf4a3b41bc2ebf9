@@ -16,6 +16,24 @@
       "message": "Wait, I\u0027m confused, is Sean Paul confused with release vs. master branch? The original patch the bot linked matches this patch line-per-line. Should I pull in the usb-next patch and the usb-next merge?",
       "revId": "805e77e2074da017930a4395dcf4a3b41bc2ebf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4efedb7e_849ac9b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1254799
+      },
+      "writtenOn": "2024-05-31T15:17:44Z",
+      "side": 1,
+      "message": "I think figured this out by pulling in the other patch and resolving the merge conflicts like upstream did.",
+      "parentUuid": "b80a1fbb_83df8722",
+      "revId": "805e77e2074da017930a4395dcf4a3b41bc2ebf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
