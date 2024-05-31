@@ -16,6 +16,23 @@
       "message": "For clarity\u0027s sake, there was a merge conflict caused by 2 commits to upstream:\n - this current backport : 9a270ec7bfb0 usb: roles: Link the switch to its connector\n - and this one : b787a3e78175  usb: roles: don\u0027t get/set_role() when usb_role_switch is unregistered\n - This conflict was fixed by the usb maintainer in this merge patch : a560a5672826 Merge v6.8-rc6 into usb-next\n\nHowever, in chromeos-6.6, b787a3e78175 has already been merged, along with 4b458294 (see crrev/c/5327308 line 111 of the Merge list)\n\nFor this backport, I followed the maintainers choices to bring class.c into line with upstream stable 6.9. I noted the lines in the commit message.",
       "revId": "f5af0fc9e9b953593083c03e6199b48b60ac1c1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f2af7d_ee478599",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-05-31T21:05:49Z",
+      "side": 1,
+      "message": "This seems to have gotten a little messy upstream v/s downstream, since a chronologically more recent patch - 6aba8cf676c0 (\"usb: roles: don\u0027t get/set_role() when usb_role_switch is unregistered\") - was merged to stable (so also to chromeos-6.6) before this one.\n\nI think as long as you are mimicking upstream, that\u0027s the best we can hope for.",
+      "revId": "f5af0fc9e9b953593083c03e6199b48b60ac1c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
