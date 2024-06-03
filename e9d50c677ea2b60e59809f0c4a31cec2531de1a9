@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ebb3a4e_d012e488",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-03T10:58:45Z",
+      "side": 1,
+      "message": "Knox: we\u0027ll need this in M126\n\nODM verified it in b/342719074#comment15.",
+      "revId": "e9d50c677ea2b60e59809f0c4a31cec2531de1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
