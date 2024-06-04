@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "128f4974_6d9094bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2024-06-04T15:02:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c0e9aff_90efa138",
+      "revId": "f285e99b35dcd34faafdba36a0b94f7747c3535e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5812b7e0_83c1bb9c",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "Good callout. I\u0027ll submit a patch upstream.",
       "parentUuid": "5812b7e0_83c1bb9c",
+      "revId": "f285e99b35dcd34faafdba36a0b94f7747c3535e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec273db4_772e5fb1",
+        "filename": "drivers/platform/chrome/cros_ec_debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2024-06-04T15:02:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4521d7ae_662eedfa",
       "revId": "f285e99b35dcd34faafdba36a0b94f7747c3535e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
