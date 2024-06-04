@@ -121,6 +121,7 @@ enum tasdevice_dsp_fw_state {
 	TASDEVICE_DSP_FW_NONE = 0,
 	TASDEVICE_DSP_FW_PENDING,
 	TASDEVICE_DSP_FW_FAIL,
+	TASDEVICE_RCA_FW_OK,
 	TASDEVICE_DSP_FW_ALL_OK,
 };
 
@@ -156,6 +157,7 @@ struct tasdev_blk_data {
 };
 
 struct tasdevice_config_info {
+	char pname[64];
 	unsigned int nblocks;
 	unsigned int real_nblocks;
 	unsigned char active_dev;

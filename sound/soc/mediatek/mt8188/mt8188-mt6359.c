@@ -45,6 +45,7 @@
 #define MAX98390_DEV2_NAME     "max98390.0-003a" /* front right */
 #define MAX98390_DEV3_NAME     "max98390.0-003b" /* front left */
 
+#define TAS2563_CODEC_DAI      "tasdev_codec"
 /*
  * Nau88l25
  */
@@ -1283,6 +1284,7 @@ static int mt8188_mt6359_dev_probe(struct platform_device *pdev)
 	bool init_nau8825 = false;
 	bool init_rt5682s = false;
 	bool init_max98390 = false;
+	bool init_tas2563 = false;
 	bool init_dumb = false;
 	int ret, i;
 
@@ -1395,6 +1397,11 @@ static int mt8188_mt6359_dev_probe(struct platform_device *pdev)
 					dai_link->ops = &mt8188_max98390_ops;
 				}
 				if (!init_max98390) {
+					dai_link->init = mt8188_max98390_codec_init;
+					init_max98390 = true;
+				}
+			} else if (!strcmp(dai_link->codecs->dai_name, TAS2563_CODEC_DAI)) {
+				if (!init_tas2563) {
 					dai_link->init = mt8188_max98390_codec_init;
 					init_max98390 = true;
 				}

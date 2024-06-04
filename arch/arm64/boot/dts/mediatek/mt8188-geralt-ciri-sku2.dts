@@ -24,7 +24,7 @@
 		#sound-dai-cells = <0>;
 		compatible = "ti,tas2563";
 		reg = <0x4C>, /* right-channel */
-			  <0x4F>; /* lift-channel */
+			  <0x4D>; /* lift-channel */
 		reset-gpios = <&pio 118 GPIO_ACTIVE_HIGH>;
 		status = "okay";
      };
@@ -54,8 +54,8 @@
 		"Headphone Jack", "HPOL",
 		"Headphone Jack", "HPOR",
 		"MIC1", "Headset Mic",
-		"Left Spk", "Left BE_OUT",
-		"Right Spk", "Right BE_OUT";
+		"Left Spk", "Front Left BE_OUT",
+		"Right Spk", "Front Right BE_OUT";
 	status = "okay";
 
 	dai-link-0 {
@@ -73,13 +73,13 @@
 			sound-dai = <&es8326>;
 		};
 	};
+
 	dai-link-2 {
 		link-name = "ETDM1_OUT_BE";
 		dai-format = "i2s";
 		mediatek,clk-provider = "cpu";
 		codec {
-			sound-dai = <&tas2563>,
-						<&tas2563>;
+			sound-dai = <&tas2563>;
 		};
 	};
 };
