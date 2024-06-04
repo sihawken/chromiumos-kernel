@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd01c890_685220d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2024-06-04T22:30:16Z",
+      "side": 1,
+      "message": "Some of the changes in the upstream patch were already present and hence the script only pulled the missing changes.",
+      "revId": "d8742ece07ec3824ff97231b84bfbe67e99c09b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
