@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86d857be_703108b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-06-05T02:17:29Z",
+      "side": 1,
+      "message": "It looks like this may have gotten uploaded with the conflict unresolved. I wonder if there is some patch or set of patches that are missing that could make this apply more cleanly (in particular there seem to be some problematic horizontal whitespace changes)\n\nCR-1 to make it easier to find.",
+      "revId": "b34133f08d25a8f2861bfdfa21b25af9ba207011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
