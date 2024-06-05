@@ -16,6 +16,24 @@
       "message": "Let\u0027s just remove this and the original reverted change from the forklift.\n\nIf a change lands and is subsequently reverted in the forklift, it\u0027s fine to either leave it as is or remove both changes. In this case, since both changes are BACKPORTs, it makes the whole forklift cleaner (fewer BACKPORT changes).",
       "revId": "b764fdab2117b7b1165e16d93083ccb41b277344",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9115b84_c147ccba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2024-06-05T07:51:33Z",
+      "side": 1,
+      "message": "Makes sense, removed both in my next rev",
+      "parentUuid": "ad27f9c5_b70c30f5",
+      "revId": "b764fdab2117b7b1165e16d93083ccb41b277344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
