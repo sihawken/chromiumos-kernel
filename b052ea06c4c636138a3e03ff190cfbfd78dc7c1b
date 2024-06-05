@@ -22,6 +22,30 @@
       },
       "revId": "b052ea06c4c636138a3e03ff190cfbfd78dc7c1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bccc5b2f_ccd7439c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/disp/uoutp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2024-06-05T19:07:24Z",
+      "side": 1,
+      "message": "I tried to remove the white spaces but it still shows as 4 lines brought in even though they are identical",
+      "parentUuid": "8c8aabc2_b4ac4484",
+      "range": {
+        "startLine": 368,
+        "startChar": 1,
+        "endLine": 373,
+        "endChar": 89
+      },
+      "revId": "b052ea06c4c636138a3e03ff190cfbfd78dc7c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
