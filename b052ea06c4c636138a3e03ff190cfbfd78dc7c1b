@@ -46,6 +46,30 @@
       },
       "revId": "b052ea06c4c636138a3e03ff190cfbfd78dc7c1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74f9733e_a52f16e2",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/disp/uoutp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-06-05T22:20:34Z",
+      "side": 1,
+      "message": "Do you have any plugins or anything in your ide/editor that automatically adjust whitespace?\n\nThere seems to be a change somewhere that adjusts the whitespace for this block upstream. Rather than fighting with whitespace here, another approach would be to identify that change and backport it as an ancestor of this change, which might make this one apply cleanly.",
+      "parentUuid": "bccc5b2f_ccd7439c",
+      "range": {
+        "startLine": 368,
+        "startChar": 1,
+        "endLine": 373,
+        "endChar": 89
+      },
+      "revId": "b052ea06c4c636138a3e03ff190cfbfd78dc7c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
