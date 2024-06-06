@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa47db2_227947ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-06-06T00:39:18Z",
+      "side": 1,
+      "message": "This is fine, but I think a preferred approach would be to revert `54d72f6ab73e7a0d75c2a80f2906958112b7be40` and then `fromupstream` this one. I\u0027d expect it to apply cleanly after doing so.",
+      "revId": "08b4fbf6722dd90f500ed242c686da6e7ebd780e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
