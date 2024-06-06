@@ -219,6 +219,9 @@ struct mtk_vcodec_dec_ctx {
 	void *vpu_inst;
 
 	bool is_10bit_bitstream;
+
+	/* Add is_secure_playback to resolve build issue */
+	bool is_secure_playback;
 };
 
 /**
