@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c222375b_e530ab88",
+        "filename": "drivers/gpu/drm/nouveau/include/nvif/if0012.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-06-06T00:22:14Z",
+      "side": 1,
+      "message": "The upstream change is supposed to just add this macro; the whitespace for the other ones should not be changed.\n\nMaybe there is an upstream change that affected the whitespace for the other macros? If so, pulling that it underneath this change might make this one apply without conflict.\n\nOtherwise, revert the unrelated whitespace changes.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 39
+      },
+      "revId": "6ff4351ae097fe57aeeecfe701aadd41eef38c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
