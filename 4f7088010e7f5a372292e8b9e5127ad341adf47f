@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda56429_4c51b315",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256179
+      },
+      "writtenOn": "2024-06-07T05:13:51Z",
+      "side": 1,
+      "message": "I suggest we hold off on submitting this large CL until after the M127 branch date (June 10th).",
+      "revId": "4f7088010e7f5a372292e8b9e5127ad341adf47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
