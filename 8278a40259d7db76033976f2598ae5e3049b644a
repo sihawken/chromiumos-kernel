@@ -16,6 +16,23 @@
       "message": "Tast tests result please before Verified +1. Thank you.",
       "revId": "8278a40259d7db76033976f2598ae5e3049b644a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce3b9649_b371ff6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2024-06-07T07:06:59Z",
+      "side": 1,
+      "message": "\u003d\u003e tast run video.PlatformV4L2.decoder PASS",
+      "revId": "8278a40259d7db76033976f2598ae5e3049b644a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
