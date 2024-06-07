@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9754edc_192a1783",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-06-07T16:18:36Z",
+      "side": 1,
+      "message": "Skyrim hasn\u0027t been on kernel v5.15 since M123 (February, 2024), so this CL isn\u0027t strictly necessary anymore. I\u0027ll go ahead and land it anyway though, so we cleanup any known issues.\n\nAdditionally, both v6.1 and v6.6 have the broken patch so I\u0027ll cherry-pick this over to those branches as well.",
+      "revId": "798f11e5c46f3d2737cd04637a8a560e134dc5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bffd4b47_71f4e2ba",
+        "filename": "drivers/cpufreq/amd-pstate.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-06-07T16:18:36Z",
+      "side": 1,
+      "message": "It would have been nice if the original CL didn\u0027t use magic numbers:\n\n`include/linux/units.h`:\n```\n#define KHZ_PER_MHZ\t\t1000UL\n```",
+      "range": {
+        "startLine": 460,
+        "startChar": 53,
+        "endLine": 460,
+        "endChar": 57
+      },
+      "revId": "798f11e5c46f3d2737cd04637a8a560e134dc5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
