@@ -16,6 +16,23 @@
       "message": "The previous build (https://cr-buildbucket.appspot.com/build/8745758777434431025) is being automatically retried for the following reasons:\n- Some tests are now retryable:hatch-cq.hw.cq-medium, jacuzzi-cq.hw.cq-medium, zork-cq.hw.cq-medium\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
       "revId": "52a3d2d3ced8ca22f00ffe189f3cc07fabd829b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "412c79df_dc132581",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-06-08T04:05:46Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8745752858551481313) is being automatically retried for the following reasons:\n- Some tests are now retryable:jacuzzi-cq.hw.cq-medium, zork-cq.hw.cq-medium\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "52a3d2d3ced8ca22f00ffe189f3cc07fabd829b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
