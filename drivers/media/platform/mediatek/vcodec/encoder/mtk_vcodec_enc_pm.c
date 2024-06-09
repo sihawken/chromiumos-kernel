@@ -58,6 +58,7 @@ int mtk_vcodec_init_enc_clk(struct mtk_vcodec_enc_dev *mtkdev)
 	return 0;
 }
 
+<<<<<<< HEAD   (5dc42c BACKPORT: FROMGIT: arm64: dts: qcom: sc7180: Disable SuperSp)
 void mtk_vcodec_enc_pw_on(struct mtk_vcodec_pm *pm)
 {
 	int ret;
@@ -65,6 +66,17 @@ void mtk_vcodec_enc_pw_on(struct mtk_vcodec_pm *pm)
 	ret = pm_runtime_resume_and_get(pm->dev);
 	if (ret)
 		dev_err(pm->dev, "pm_runtime_resume_and_get fail: %d", ret);
+=======
+int mtk_vcodec_enc_pw_on(struct mtk_vcodec_pm *pm)
+{
+	int ret;
+
+	ret = pm_runtime_resume_and_get(pm->dev);
+	if (ret)
+		dev_err(pm->dev, "pm_runtime_resume_and_get fail: %d", ret);
+
+	return ret;
+>>>>>>> BRANCH (7fa271 Linux 6.6.33-rc2)
 }
 
 void mtk_vcodec_enc_pw_off(struct mtk_vcodec_pm *pm)
