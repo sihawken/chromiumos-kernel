@@ -34,6 +34,23 @@
       "parentUuid": "ad27f9c5_b70c30f5",
       "revId": "b764fdab2117b7b1165e16d93083ccb41b277344",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "291d8808_41f9dfb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-06-10T00:23:20Z",
+      "side": 1,
+      "message": "This patch can now be abandoned so it\u0027s removed from our Gerrit dashboards.",
+      "revId": "b764fdab2117b7b1165e16d93083ccb41b277344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
