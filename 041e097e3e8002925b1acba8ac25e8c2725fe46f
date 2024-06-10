@@ -16,6 +16,23 @@
       "message": "I picked that patch and now this patch is no longer needed",
       "revId": "041e097e3e8002925b1acba8ac25e8c2725fe46f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86442e4d_58847d49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2024-06-10T23:27:41Z",
+      "side": 1,
+      "message": "Pulled the patch that you recommended and now this is a clean upstream pull",
+      "revId": "041e097e3e8002925b1acba8ac25e8c2725fe46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
