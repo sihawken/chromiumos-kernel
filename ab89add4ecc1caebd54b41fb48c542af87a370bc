@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a863eea0_c023c117",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557302
+      },
+      "writtenOn": "2024-06-10T04:34:48Z",
+      "side": 1,
+      "message": "From sean paul bot comment \n7f66319927a8c accel/ivpu: Fix for missing lock around drm_gem_shmem_vmap()\n\nabove patch is already part of this backport series.",
+      "revId": "ab89add4ecc1caebd54b41fb48c542af87a370bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
