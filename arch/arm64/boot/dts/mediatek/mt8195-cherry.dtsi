@@ -344,7 +344,7 @@
 
 	aux-bus {
 		panel {
-			compatible = "edp-panel";
+			compatible = "boe,ne135fbm-n41";
 			power-supply = <&pp3300_disp_x>;
 			backlight = <&backlight_lcd0>;
 			port {
