@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18600a15_3337780a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557302
+      },
+      "writtenOn": "2024-06-10T04:39:22Z",
+      "side": 1,
+      "message": "From sean paul bot comment \nc52c35e5b404b accel/ivpu: Return max freq for DRM_IVPU_PARAM_CORE_CLOCK_RATE\n00a614fc3527b accel/ivpu: avoid build failure with CONFIG_PM\u003dn\n1470acbef122c accel/ivpu: avoid build failure with CONFIG_PM\u003dn\n\nabove patches are already part of this backport series.",
+      "revId": "6253a0d6327fb97b731804a58ac5e84510594516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
