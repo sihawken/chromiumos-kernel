@@ -68,6 +68,23 @@
       "message": "Merge to 127 approval is at b:346392378#comment16",
       "revId": "f694273859e9b717276e7be32e49c41848982a3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca0e9b74_817a204d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1492097
+      },
+      "writtenOn": "2024-06-11T18:27:27Z",
+      "side": 1,
+      "message": "I took a look at the bug, looks like this has now been approved for backport to 127.",
+      "revId": "f694273859e9b717276e7be32e49c41848982a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
