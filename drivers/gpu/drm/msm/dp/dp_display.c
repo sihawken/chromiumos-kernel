@@ -580,6 +580,14 @@ static int dp_hpd_plug_handle(struct dp_display_private *dp, u32 data)
 	u32 state;
 	int ret;
 
+<<<<<<< HEAD   (54e158 CHROMIUM: drm/mediatek: Add secure buffer check before conti)
+=======
+	if (!hpd)
+		return 0;
+
+	dp_aux_enable_xfers(dp->aux, true);
+
+>>>>>>> BRANCH (ae9f2a Linux 6.1.93)
 	mutex_lock(&dp->event_mutex);
 
 	state =  dp->hpd_state;
@@ -636,6 +644,14 @@ static int dp_hpd_unplug_handle(struct dp_display_private *dp, u32 data)
 {
 	u32 state;
 
+<<<<<<< HEAD   (54e158 CHROMIUM: drm/mediatek: Add secure buffer check before conti)
+=======
+	if (!hpd)
+		return 0;
+
+	dp_aux_enable_xfers(dp->aux, false);
+
+>>>>>>> BRANCH (ae9f2a Linux 6.1.93)
 	mutex_lock(&dp->event_mutex);
 
 	state = dp->hpd_state;

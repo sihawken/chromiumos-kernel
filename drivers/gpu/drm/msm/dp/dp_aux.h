@@ -12,6 +12,10 @@
 int dp_aux_register(struct drm_dp_aux *dp_aux);
 void dp_aux_unregister(struct drm_dp_aux *dp_aux);
 irqreturn_t dp_aux_isr(struct drm_dp_aux *dp_aux);
+<<<<<<< HEAD   (54e158 CHROMIUM: drm/mediatek: Add secure buffer check before conti)
+=======
+void dp_aux_enable_xfers(struct drm_dp_aux *dp_aux, bool enabled);
+>>>>>>> BRANCH (ae9f2a Linux 6.1.93)
 void dp_aux_init(struct drm_dp_aux *dp_aux);
 void dp_aux_deinit(struct drm_dp_aux *dp_aux);
 void dp_aux_reconfig(struct drm_dp_aux *dp_aux);
