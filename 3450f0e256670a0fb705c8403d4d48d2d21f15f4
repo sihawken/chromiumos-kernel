@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2601d58f_2fcb1b1f",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5760,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-06-12T17:24:16Z",
+      "side": 0,
+      "message": "That code is needed.\n/mnt/host/source/src/third_party/kernel/v6.6/net/bluetooth/hci_event.c:7414:27: error: \n      use of undeclared identifier \u0027hci_vendor_evt\u0027",
+      "revId": "3450f0e256670a0fb705c8403d4d48d2d21f15f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
