@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d31df3c_ddb2114b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551167
+      },
+      "writtenOn": "2024-06-12T06:55:18Z",
+      "side": 1,
+      "message": "Per https://b.corp.google.com/issues/342168920#comment97 this doesn\u0027t change observable behavior.",
+      "revId": "56eee4df8fc9e22866a2419c227beac502f089cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
