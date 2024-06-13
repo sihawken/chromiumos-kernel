@@ -835,5 +835,9 @@ struct dpu_encoder_phys *dpu_encoder_phys_cmd_init(
 
 	return phys_enc;
 
+<<<<<<< HEAD   (4027c5 BACKPORT: net: fix __dst_negative_advice() race)
+=======
+fail:
+>>>>>>> BRANCH (afbf71 Linux 4.19.316-rc1)
 	return ERR_PTR(ret);
 }

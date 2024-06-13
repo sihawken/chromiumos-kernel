@@ -765,6 +765,10 @@ struct dpu_encoder_phys *dpu_encoder_phys_vid_init(
 {
 	struct dpu_encoder_phys *phys_enc = NULL;
 	struct dpu_encoder_phys_vid *vid_enc = NULL;
+<<<<<<< HEAD   (4027c5 BACKPORT: net: fix __dst_negative_advice() race)
+=======
+	struct dpu_rm_hw_iter iter;
+>>>>>>> BRANCH (afbf71 Linux 4.19.316-rc1)
 	struct dpu_encoder_irq *irq;
 	int i, ret = 0;
 
