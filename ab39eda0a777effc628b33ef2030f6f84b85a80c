@@ -34,6 +34,24 @@
       "parentUuid": "a20e9656_0b9a5d76",
       "revId": "ab39eda0a777effc628b33ef2030f6f84b85a80c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba8ce6ea_3b5c2f98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-13T03:04:52Z",
+      "side": 1,
+      "message": "It\u0027s fine to noe have the SoB tag for uploader.\nThe diff looks fine as well (struct and debug lines has different names on older kernel)",
+      "parentUuid": "1ce2d6f1_14e88fbf",
+      "revId": "ab39eda0a777effc628b33ef2030f6f84b85a80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
