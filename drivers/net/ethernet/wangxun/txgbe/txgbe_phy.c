@@ -551,7 +551,11 @@ static int txgbe_clock_register(struct txgbe *txgbe)
 	char clk_name[32];
 	struct clk *clk;
 
+<<<<<<< HEAD   (d74184 CHROMIUM: config: mediatek: enable CONFIG_ARM_MEDIATEK_CPUFR)
 	snprintf(clk_name, sizeof(clk_name), "i2c_dw.%d",
+=======
+	snprintf(clk_name, sizeof(clk_name), "i2c_designware.%d",
+>>>>>>> BRANCH (140cf9 Linux 6.6.33)
 		 pci_dev_id(pdev));
 
 	clk = clk_register_fixed_rate(NULL, clk_name, NULL, 0, 156250000);

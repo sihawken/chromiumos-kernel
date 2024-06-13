@@ -58,6 +58,7 @@ int mtk_vcodec_init_enc_clk(struct mtk_vcodec_enc_dev *mtkdev)
 	return 0;
 }
 
+<<<<<<< HEAD   (d74184 CHROMIUM: config: mediatek: enable CONFIG_ARM_MEDIATEK_CPUFR)
 void mtk_vcodec_enc_pw_on(struct mtk_vcodec_pm *pm)
 {
 	int ret;
@@ -65,6 +66,17 @@ void mtk_vcodec_enc_pw_on(struct mtk_vcodec_pm *pm)
 	ret = pm_runtime_resume_and_get(pm->dev);
 	if (ret)
 		dev_err(pm->dev, "pm_runtime_resume_and_get fail: %d", ret);
+=======
+int mtk_vcodec_enc_pw_on(struct mtk_vcodec_pm *pm)
+{
+	int ret;
+
+	ret = pm_runtime_resume_and_get(pm->dev);
+	if (ret)
+		dev_err(pm->dev, "pm_runtime_resume_and_get fail: %d", ret);
+
+	return ret;
+>>>>>>> BRANCH (140cf9 Linux 6.6.33)
 }
 
 void mtk_vcodec_enc_pw_off(struct mtk_vcodec_pm *pm)
