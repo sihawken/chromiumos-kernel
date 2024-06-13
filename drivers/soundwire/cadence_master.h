@@ -164,6 +164,12 @@ int sdw_cdns_clock_restart(struct sdw_cdns *cdns, bool bus_reset);
 void sdw_cdns_debugfs_init(struct sdw_cdns *cdns, struct dentry *root);
 #endif
 
+<<<<<<< HEAD   (73ff8c CHROMIUM: config: Make IP_NF_NAT a module)
+=======
+int sdw_cdns_get_stream(struct sdw_cdns *cdns,
+			struct sdw_cdns_streams *stream,
+			u32 ch, u32 dir);
+>>>>>>> BRANCH (b99e42 Linux 5.4.278-rc1)
 struct sdw_cdns_pdi *sdw_cdns_alloc_pdi(struct sdw_cdns *cdns,
 					struct sdw_cdns_streams *stream,
 					u32 ch, u32 dir, int dai_id);

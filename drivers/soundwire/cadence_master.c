@@ -188,7 +188,12 @@ MODULE_PARM_DESC(cdns_mcp_int_mask, "Cadence MCP IntMask");
 #define CDNS_PDI_CONFIG_PORT			GENMASK(4, 0)
 
 /* Driver defaults */
+<<<<<<< HEAD   (73ff8c CHROMIUM: config: Make IP_NF_NAT a module)
 #define CDNS_TX_TIMEOUT				500
+=======
+#define CDNS_DEFAULT_SSP_INTERVAL		0x18
+#define CDNS_TX_TIMEOUT				2000
+>>>>>>> BRANCH (b99e42 Linux 5.4.278-rc1)
 
 #define CDNS_SCP_RX_FIFOLEVEL			0x2
 
@@ -1147,6 +1152,11 @@ int sdw_cdns_pdi_init(struct sdw_cdns *cdns,
 	ret = cdns_allocate_pdi(cdns, &stream->out,
 				stream->num_out, offset);
 
+<<<<<<< HEAD   (73ff8c CHROMIUM: config: Make IP_NF_NAT a module)
+=======
+	offset += stream->num_out;
+
+>>>>>>> BRANCH (b99e42 Linux 5.4.278-rc1)
 	if (ret)
 		return ret;
 
@@ -1644,6 +1654,7 @@ void sdw_cdns_config_stream(struct sdw_cdns *cdns,
 	if (dir == SDW_DATA_DIR_RX) {
 		val = CDNS_PORTCTRL_DIRN;
 
+<<<<<<< HEAD   (73ff8c CHROMIUM: config: Make IP_NF_NAT a module)
 		if (cdns->bus.params.m_data_mode != SDW_PORT_DATA_MODE_NORMAL)
 			val |= CDNS_PORTCTRL_TEST_FAILED;
 	}
@@ -1651,10 +1662,18 @@ void sdw_cdns_config_stream(struct sdw_cdns *cdns,
 	cdns_updatel(cdns, offset,
 		     CDNS_PORTCTRL_DIRN | CDNS_PORTCTRL_TEST_FAILED,
 		     val);
+=======
+	offset = CDNS_PORTCTRL + pdi->num * CDNS_PORT_OFFSET;
+	cdns_updatel(cdns, offset, CDNS_PORTCTRL_DIRN, val);
+>>>>>>> BRANCH (b99e42 Linux 5.4.278-rc1)
 
 	val = pdi->num;
+<<<<<<< HEAD   (73ff8c CHROMIUM: config: Make IP_NF_NAT a module)
 	val |= CDNS_PDI_CONFIG_SOFT_RESET;
 	val |= FIELD_PREP(CDNS_PDI_CONFIG_CHANNEL, (1 << ch) - 1);
+=======
+	val |= ((1 << ch) - 1) << SDW_REG_SHIFT(CDNS_PDI_CONFIG_CHANNEL);
+>>>>>>> BRANCH (b99e42 Linux 5.4.278-rc1)
 	cdns_writel(cdns, CDNS_PDI_CONFIG(pdi->num), val);
 }
 EXPORT_SYMBOL(sdw_cdns_config_stream);
@@ -1683,7 +1702,11 @@ struct sdw_cdns_pdi *sdw_cdns_alloc_pdi(struct sdw_cdns *cdns,
 
 	/* check if we found a PDI, else find in bi-directional */
 	if (!pdi)
+<<<<<<< HEAD   (73ff8c CHROMIUM: config: Make IP_NF_NAT a module)
 		pdi = cdns_find_pdi(cdns, 2, stream->num_bd, stream->bd,
+=======
+		pdi = cdns_find_pdi(cdns, 0, stream->num_bd, stream->bd,
+>>>>>>> BRANCH (b99e42 Linux 5.4.278-rc1)
 				    dai_id);
 
 	if (pdi) {

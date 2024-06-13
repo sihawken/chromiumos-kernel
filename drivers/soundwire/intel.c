@@ -883,6 +883,7 @@ unlock:
  * DAI routines
  */
 
+<<<<<<< HEAD   (73ff8c CHROMIUM: config: Make IP_NF_NAT a module)
 static int intel_startup(struct snd_pcm_substream *substream,
 			 struct snd_soc_dai *dai)
 {
@@ -900,6 +901,8 @@ static int intel_startup(struct snd_pcm_substream *substream,
 	return 0;
 }
 
+=======
+>>>>>>> BRANCH (b99e42 Linux 5.4.278-rc1)
 static int intel_hw_params(struct snd_pcm_substream *substream,
 			   struct snd_pcm_hw_params *params,
 			   struct snd_soc_dai *dai)
@@ -942,14 +945,21 @@ static int intel_hw_params(struct snd_pcm_substream *substream,
 	intel_pdi_alh_configure(sdw, pdi);
 	sdw_cdns_config_stream(cdns, ch, dir, pdi);
 
+<<<<<<< HEAD   (73ff8c CHROMIUM: config: Make IP_NF_NAT a module)
 	/* store pdi and hw_params, may be needed in prepare step */
 	dma->suspended = false;
 	dma->pdi = pdi;
 	dma->hw_params = params;
+=======
+>>>>>>> BRANCH (b99e42 Linux 5.4.278-rc1)
 
 	/* Inform DSP about PDI stream number */
+<<<<<<< HEAD   (73ff8c CHROMIUM: config: Make IP_NF_NAT a module)
 	ret = intel_params_stream(sdw, substream, dai, params,
 				  sdw->instance,
+=======
+	ret = intel_config_stream(sdw, substream, dai, params,
+>>>>>>> BRANCH (b99e42 Linux 5.4.278-rc1)
 				  pdi->intel_alh_id);
 	if (ret)
 		goto error;
@@ -967,7 +977,11 @@ static int intel_hw_params(struct snd_pcm_substream *substream,
 	}
 
 	/* Port configuration */
+<<<<<<< HEAD   (73ff8c CHROMIUM: config: Make IP_NF_NAT a module)
 	pconfig = kzalloc(sizeof(*pconfig), GFP_KERNEL);
+=======
+	pconfig = kcalloc(1, sizeof(*pconfig), GFP_KERNEL);
+>>>>>>> BRANCH (b99e42 Linux 5.4.278-rc1)
 	if (!pconfig) {
 		ret =  -ENOMEM;
 		goto error;
@@ -980,6 +994,7 @@ static int intel_hw_params(struct snd_pcm_substream *substream,
 				    pconfig, 1, dma->stream);
 	if (ret)
 		dev_err(cdns->dev, "add master to stream failed:%d\n", ret);
+<<<<<<< HEAD   (73ff8c CHROMIUM: config: Make IP_NF_NAT a module)
 
 	kfree(pconfig);
 error:
@@ -1001,7 +1016,10 @@ static int intel_prepare(struct snd_pcm_substream *substream,
 			__func__);
 		return -EIO;
 	}
+=======
+>>>>>>> BRANCH (b99e42 Linux 5.4.278-rc1)
 
+<<<<<<< HEAD   (73ff8c CHROMIUM: config: Make IP_NF_NAT a module)
 	if (dma->suspended) {
 		dma->suspended = false;
 
@@ -1031,6 +1049,10 @@ static int intel_prepare(struct snd_pcm_substream *substream,
 					  dma->pdi->intel_alh_id);
 	}
 
+=======
+	kfree(pconfig);
+error:
+>>>>>>> BRANCH (b99e42 Linux 5.4.278-rc1)
 	return ret;
 }
 
@@ -1059,6 +1081,7 @@ intel_hw_free(struct snd_pcm_substream *substream, struct snd_soc_dai *dai)
 		return ret;
 	}
 
+<<<<<<< HEAD   (73ff8c CHROMIUM: config: Make IP_NF_NAT a module)
 	ret = intel_free_stream(sdw, substream, dai, sdw->instance);
 	if (ret < 0) {
 		dev_err(dai->dev, "intel_free_stream: failed %d", ret);
@@ -1069,6 +1092,9 @@ intel_hw_free(struct snd_pcm_substream *substream, struct snd_soc_dai *dai)
 	dma->pdi = NULL;
 
 	return 0;
+=======
+	return ret;
+>>>>>>> BRANCH (b99e42 Linux 5.4.278-rc1)
 }
 
 static void intel_shutdown(struct snd_pcm_substream *substream,
