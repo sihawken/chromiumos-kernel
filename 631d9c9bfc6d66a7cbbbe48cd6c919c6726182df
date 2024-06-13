@@ -22,6 +22,30 @@
       },
       "revId": "631d9c9bfc6d66a7cbbbe48cd6c919c6726182df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c112ece_34b24361",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-06-13T16:30:46Z",
+      "side": 1,
+      "message": "PTAL at the upstream task -- the whole driver and integration with mfd needs to be upstreamed but we need to land these for the Brox project quickly hence why this is CHROMIUM.\n\nThis will be upstreamed after the UCSI driver switch.",
+      "parentUuid": "b4ae3150_f38533b6",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "631d9c9bfc6d66a7cbbbe48cd6c919c6726182df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
