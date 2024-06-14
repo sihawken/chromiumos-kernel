@@ -468,8 +468,11 @@ static int panel_edp_prepare_once(struct panel_edp *p)
 
 	gpiod_set_value_cansleep(p->enable_gpio, 1);
 	drm_dp_dpcd_set_powered(p->aux, true);
+<<<<<<< HEAD   (54e158 CHROMIUM: drm/mediatek: Add secure buffer check before conti)
 
 	p->powered_on_time = ktime_get_boottime();
+=======
+>>>>>>> BRANCH (ae9f2a Linux 6.1.93)
 
 	delay = p->desc->delay.hpd_reliable;
 	if (p->no_hpd)
