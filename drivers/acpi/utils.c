@@ -517,13 +517,15 @@ acpi_handle_printk(const char *level, acpi_handle handle, const char *fmt, ...)
 	struct va_format vaf;
 	va_list args;
 	const char *path;
+	const char *pre = "\\_SB_.PCI0.RP01";
 
 	va_start(args, fmt);
 	vaf.fmt = fmt;
 	vaf.va = &args;
 
 	path = acpi_handle_path(handle);
-	printk("%sACPI: %s: %pV", level, path ? path : "<n/a>" , &vaf);
+	if (path && !strncmp(path, pre, strlen(pre)))
+		printk("%sACPI: %s: %pV", level, path, &vaf);
 
 	va_end(args);
 	kfree(path);
