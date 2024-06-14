@@ -16,6 +16,24 @@
       "message": "chromium:5631824",
       "revId": "50563740ada734f38d4beaa6f601d1a81f158cb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e54c93b0_8584b77c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1545782
+      },
+      "writtenOn": "2024-06-14T18:29:58Z",
+      "side": 1,
+      "message": "I think just the change number is also permissible: https://g3doc.corp.google.com/company/teams/chrome/ops/luci/cq/index.md?cl\u003dhead",
+      "parentUuid": "5c31670d_5a83381a",
+      "revId": "50563740ada734f38d4beaa6f601d1a81f158cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
