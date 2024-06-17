@@ -16,6 +16,24 @@
       "message": "+hsinyi for UPSTREAM-TASK review.",
       "revId": "9a02711f7a9c4bfbc73b524c832200fbf0906c28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b8f195_87555315",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-06-17T18:44:55Z",
+      "side": 1,
+      "message": "Do we have plans to the next step? eg: add CRC to asurada, exclude asurada from CRC.",
+      "parentUuid": "369d12b3_c058b0b8",
+      "revId": "9a02711f7a9c4bfbc73b524c832200fbf0906c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
