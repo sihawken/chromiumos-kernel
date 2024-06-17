@@ -293,14 +293,27 @@ static void reschedule_output_poll_work(struct drm_device *dev)
  * Drivers can call this helper from their device resume implementation. It is
  * not an error to call this even when output polling isn't enabled.
  *
+ * If device polling was never initialized before, this call will trigger a
+ * warning and return.
+ *
  * Note that calls to enable and disable polling must be strictly ordered, which
  * is automatically the case when they're only call from suspend/resume
  * callbacks.
  */
 void drm_kms_helper_poll_enable(struct drm_device *dev)
 {
+<<<<<<< HEAD   (ff24d0 Merge "CHROMIUM: Merge 'v6.1.93' into chromeos-6.1" into chr)
 	if (!dev->mode_config.poll_enabled || !drm_kms_helper_poll ||
 	    dev->mode_config.poll_running)
+=======
+	bool poll = false;
+	struct drm_connector *connector;
+	struct drm_connector_list_iter conn_iter;
+	unsigned long delay = DRM_OUTPUT_POLL_PERIOD;
+
+	if (drm_WARN_ON_ONCE(dev, !dev->mode_config.poll_enabled) ||
+	    !drm_kms_helper_poll || dev->mode_config.poll_running)
+>>>>>>> BRANCH (eb44d8 Linux 6.1.94)
 		return;
 
 	if (drm_kms_helper_enable_hpd(dev) ||
@@ -627,7 +640,15 @@ retry:
 	}
 
 	/* Re-enable polling in case the global poll config changed. */
+<<<<<<< HEAD   (ff24d0 Merge "CHROMIUM: Merge 'v6.1.93' into chromeos-6.1" into chr)
 	drm_kms_helper_poll_enable(dev);
+=======
+	if (dev->mode_config.poll_enabled &&
+	    (drm_kms_helper_poll != dev->mode_config.poll_running))
+		drm_kms_helper_poll_enable(dev);
+
+	dev->mode_config.poll_running = drm_kms_helper_poll;
+>>>>>>> BRANCH (eb44d8 Linux 6.1.94)
 
 	if (connector->status == connector_status_disconnected) {
 		DRM_DEBUG_KMS("[CONNECTOR:%d:%s] disconnected\n",
@@ -878,14 +899,22 @@ EXPORT_SYMBOL(drm_kms_helper_is_poll_worker);
  * not an error to call this even when output polling isn't enabled or already
  * disabled. Polling is re-enabled by calling drm_kms_helper_poll_enable().
  *
+ * If however, the polling was never initialized, this call will trigger a
+ * warning and return
+ *
  * Note that calls to enable and disable polling must be strictly ordered, which
  * is automatically the case when they're only call from suspend/resume
  * callbacks.
  */
 void drm_kms_helper_poll_disable(struct drm_device *dev)
 {
+<<<<<<< HEAD   (ff24d0 Merge "CHROMIUM: Merge 'v6.1.93' into chromeos-6.1" into chr)
 	if (dev->mode_config.poll_running)
 		drm_kms_helper_disable_hpd(dev);
+=======
+	if (drm_WARN_ON(dev, !dev->mode_config.poll_enabled))
+		return;
+>>>>>>> BRANCH (eb44d8 Linux 6.1.94)
 
 	cancel_delayed_work_sync(&dev->mode_config.output_poll_work);
 
