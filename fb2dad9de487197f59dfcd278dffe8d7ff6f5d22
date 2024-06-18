@@ -16,6 +16,24 @@
       "message": "nit: add a link / CL ID to the FROMLIST CL where this one is based on.",
       "revId": "fb2dad9de487197f59dfcd278dffe8d7ff6f5d22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dfeb31a_b94a54b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-06-18T08:59:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "007b47cd_6a690e58",
+      "revId": "fb2dad9de487197f59dfcd278dffe8d7ff6f5d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
