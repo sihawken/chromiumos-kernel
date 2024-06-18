@@ -34,6 +34,24 @@
       "parentUuid": "369d12b3_c058b0b8",
       "revId": "9a02711f7a9c4bfbc73b524c832200fbf0906c28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43b80800_a43a933b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-06-18T01:41:36Z",
+      "side": 1,
+      "message": "We don\u0027t have a clear plan for now. I hope we can add CRC to asurada, but we probably need MTK to help on this",
+      "parentUuid": "e6b8f195_87555315",
+      "revId": "9a02711f7a9c4bfbc73b524c832200fbf0906c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
