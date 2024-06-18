@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "21576aa3e9e3bcb53f2960397ad9f5296cb8fe21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3208abe0_057d76ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-18T10:13:07Z",
+      "side": 1,
+      "message": "Hi Jason FYI, this FROMLIST fixup is needed for platforms that don\u0027t support CRC.\nIt functionally works, but we don\u0027t know if you have better way to implement this.\n\nWe\u0027d like to have this included in the next revision of `Support IGT in display driver` upstreaming. Thanks!",
+      "revId": "21576aa3e9e3bcb53f2960397ad9f5296cb8fe21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
