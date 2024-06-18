@@ -16,6 +16,24 @@
       "message": "Hi Pin-Yen,\n\nIs there any way to submit this change in a way so that it does not depends on https://chrome-internal-review.googlesource.com/c/7394358?\n\nI believe if we could do that then the dependency issue of 7394358 could have been resolved easily.",
       "revId": "9695e551f151e9aa63ce891fa8c88021aadaf52c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "441a0659_2fb110d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-06-18T09:54:58Z",
+      "side": 1,
+      "message": "We shouldn\u0027t get the dependency issue if we submit this one first",
+      "parentUuid": "ec72cc43_72258021",
+      "revId": "9695e551f151e9aa63ce891fa8c88021aadaf52c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
