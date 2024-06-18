@@ -87,6 +87,24 @@
       "message": "I wonder if you can check `mtk_crtc-\u003ecrc_provider !\u003d NULL` instead. Only MT8188 and MT8195 use the driver data that has `.crc_cnt` set and ideally that should be enough.",
       "revId": "9a02711f7a9c4bfbc73b524c832200fbf0906c28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88b72690_56a6d6c9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-06-18T02:56:22Z",
+      "side": 1,
+      "message": "That doesn\u0027t work because the `.crc_cnt()` and other callbacks in are registered regardless of whether `.crc_cnt` is set, so `mtk_crtc-\u003ecrc_provider` will never be NULL.",
+      "parentUuid": "fbd80c74_684c23f6",
+      "revId": "9a02711f7a9c4bfbc73b524c832200fbf0906c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
