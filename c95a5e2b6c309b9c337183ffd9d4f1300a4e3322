@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07ffe13e_f340c5b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2024-06-18T12:47:14Z",
+      "side": 1,
+      "message": "Please explain briefly why we need to do this. (\"regular\" suspend)",
+      "revId": "c95a5e2b6c309b9c337183ffd9d4f1300a4e3322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
