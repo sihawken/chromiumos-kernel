@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84ad35eb_be5301dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-18T01:49:15Z",
+      "side": 1,
+      "message": "https://lore.kernel.org/all/20240322052829.9893-13-shawn.sung@mediatek.com/ is not merged.\n\nIf we can verify and agree on a way to fix this, we can ask MTK to include that in the next revision.",
+      "parentUuid": "43b80800_a43a933b",
+      "revId": "9a02711f7a9c4bfbc73b524c832200fbf0906c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbd80c74_684c23f6",
         "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
         "patchSetId": 1
