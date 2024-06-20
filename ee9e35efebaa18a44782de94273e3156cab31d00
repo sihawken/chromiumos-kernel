@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5103ee91_eac1f108",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2024-06-20T20:34:09Z",
+      "side": 1,
+      "message": "Yes, that is what I had in mind generally.",
+      "revId": "ee9e35efebaa18a44782de94273e3156cab31d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8e5f101_a664439c",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2024-06-20T20:34:09Z",
+      "side": 1,
+      "message": "Will EC properly handle request for more data than given version specifies? If not you might need to adjust the \"size\". You know what the size is for each protocol version.",
+      "revId": "ee9e35efebaa18a44782de94273e3156cab31d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
