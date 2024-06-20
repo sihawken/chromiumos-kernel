@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee1ad09_531ef3d8",
+        "filename": "net/bluetooth/l2cap_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4649,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2024-06-20T22:13:11Z",
+      "side": 1,
+      "message": "refer crrev/c/5347362",
+      "revId": "30d80a66ced3ca63eebc6daa8a09fc420c79955d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
