@@ -16,6 +16,24 @@
       "message": "Add a proper commit message.\n\nUPSTREAM-TASK\u003db:335344019\nCq-Depend: chromium:5627455\n\nAnd please don\u0027t use \"--no-verify\" when uploading the change. We should run those checks.",
       "revId": "b913d5ac6f363461e5b2cf98d5d3b8222f27d285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "813ca101_85282546",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1560377
+      },
+      "writtenOn": "2024-06-20T08:31:46Z",
+      "side": 1,
+      "message": "Thanks, \nrun --cbr and re-upload (somehow run into another CL crrev/c/5644270), I will abandon this one.",
+      "parentUuid": "6e24e28e_343c6105",
+      "revId": "b913d5ac6f363461e5b2cf98d5d3b8222f27d285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
