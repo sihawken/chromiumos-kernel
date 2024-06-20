@@ -18,6 +18,7 @@ enum intel_quirk_id {
 	QUIRK_LVDS_SSC_DISABLE,
 	QUIRK_NO_PPS_BACKLIGHT_POWER_HOOK,
 	QUIRK_IGNORE_DEFAULT_PWM_FREQUENCY,
+	QUIRK_OLED_PANEL_POWER_SAVING_FEATURE,
 };
 
 void intel_init_quirks(struct drm_i915_private *i915);
