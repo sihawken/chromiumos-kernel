@@ -33,6 +33,24 @@
       "message": "Hi Jason FYI, this FROMLIST fixup is needed for platforms that don\u0027t support CRC.\nIt functionally works, but we don\u0027t know if you have better way to implement this.\n\nWe\u0027d like to have this included in the next revision of `Support IGT in display driver` upstreaming. Thanks!",
       "revId": "21576aa3e9e3bcb53f2960397ad9f5296cb8fe21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75bb3a61_1a2a3241",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2024-06-20T06:00:35Z",
+      "side": 1,
+      "message": "It looks good to me.\nOK, I\u0027ll squash this patch in the next version.",
+      "parentUuid": "3208abe0_057d76ee",
+      "revId": "21576aa3e9e3bcb53f2960397ad9f5296cb8fe21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
