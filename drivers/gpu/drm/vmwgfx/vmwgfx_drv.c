@@ -36,7 +36,11 @@
 
 #include <drm/drm_aperture.h>
 #include <drm/drm_drv.h>
+<<<<<<< HEAD   (d47fe7 Revert "CHROMIUM: alt-syscall: Make required syscalls availa)
 #include <drm/drm_fbdev_generic.h>
+=======
+#include <drm/drm_fb_helper.h>
+>>>>>>> BRANCH (a6398e Linux 6.1.95)
 #include <drm/drm_gem_ttm_helper.h>
 #include <drm/drm_ioctl.h>
 #include <drm/drm_module.h>
@@ -956,13 +960,6 @@ static int vmw_driver_load(struct vmw_private *dev_priv, u32 pci_id)
 				vmw_read(dev_priv,
 					 SVGA_REG_SUGGESTED_GBOBJECT_MEM_SIZE_KB);
 
-		/*
-		 * Workaround for low memory 2D VMs to compensate for the
-		 * allocation taken by fbdev
-		 */
-		if (!(dev_priv->capabilities & SVGA_CAP_3D))
-			mem_size *= 3;
-
 		dev_priv->max_mob_pages = mem_size * 1024 / PAGE_SIZE;
 		dev_priv->max_primary_mem =
 			vmw_read(dev_priv, SVGA_REG_MAX_PRIMARY_MEM);
@@ -1332,6 +1329,7 @@ static void vmw_master_drop(struct drm_device *dev,
 	struct vmw_private *dev_priv = vmw_priv(dev);
 
 	vmw_kms_legacy_hotspot_clear(dev_priv);
+<<<<<<< HEAD   (d47fe7 Revert "CHROMIUM: alt-syscall: Make required syscalls availa)
 }
 
 bool vmwgfx_supported(struct vmw_private *vmw)
@@ -1348,6 +1346,8 @@ bool vmwgfx_supported(struct vmw_private *vmw)
 		      "vmwgfx is running on an unknown architecture.");
 	return false;
 #endif
+=======
+>>>>>>> BRANCH (a6398e Linux 6.1.95)
 }
 
 /**
