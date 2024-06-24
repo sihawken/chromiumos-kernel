@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20fd7035_65ae74ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564607
+      },
+      "writtenOn": "2024-06-24T12:05:05Z",
+      "side": 1,
+      "message": "Taking the lack of prefix aside, this patchset seems like a combination of modified upstream commits, not-upstreamed changes and hacks in the Kconfigs.",
+      "revId": "51a004acfff58181a6deca6717deeba1d1cc0342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d9f301_6fb2efff",
+        "filename": "arch/x86/Kconfig",
+        "patchSetId": 13
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1564607
+      },
+      "writtenOn": "2024-06-24T12:05:05Z",
+      "side": 1,
+      "message": "Why would you want to change this? This is not a ChromeOS specific config, it\u0027s a general config for x86.",
+      "revId": "51a004acfff58181a6deca6717deeba1d1cc0342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1011608_336f6799",
+        "filename": "drivers/cpuidle/cpuidle-haltpoll.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1564607
+      },
+      "writtenOn": "2024-06-24T12:05:05Z",
+      "side": 1,
+      "message": "This should go upstream first. I don\u0027t see it in https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/drivers/cpuidle/cpuidle-haltpoll.c",
+      "revId": "51a004acfff58181a6deca6717deeba1d1cc0342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ef4abc_5047f972",
+        "filename": "drivers/cpuidle/governors/haltpoll.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1564607
+      },
+      "writtenOn": "2024-06-24T12:05:05Z",
+      "side": 1,
+      "message": "This seems like a variation on https://lore.kernel.org/all/CAJZ5v0jyUSWuj0RZg9o2yASZjkxf+X3_J52jiUwQuzeCKN88_w@mail.gmail.com/ Why not backport the original patch?",
+      "revId": "51a004acfff58181a6deca6717deeba1d1cc0342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
