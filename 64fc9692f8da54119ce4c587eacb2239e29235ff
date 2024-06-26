@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c4d07b0_832083ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-06-26T07:37:03Z",
+      "side": 1,
+      "message": "\u003e The subject of this patch does not include a valid tag. Please check: https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md. If you\u0027d like to silence this warning for a work-in-progress change, prefix your subject with \"WIP:\" or \"DO-NOT-SUBMIT:\"\n\nPlease fix.\n\nThe tag should be added automatically if you used fromupstream.py to pull the patch down. Was there some error when you use the script?",
+      "parentUuid": "5339990e_0cda6749",
+      "revId": "64fc9692f8da54119ce4c587eacb2239e29235ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
