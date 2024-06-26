@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (00b22e CHROMIUM: arm64: dts: mt8186: wugtrio-sku1: Modify the name )
 // SPDX-License-Identifier: GPL-2.0
 /*
  * Copyright (C) 2024 NanjingTianyihexin Electronics Ltd.
@@ -1385,3 +1386,5 @@ module_i2c_driver(hx9031as_driver);
 MODULE_AUTHOR("Yasin Lee <yasin.lee.x@gmail.com>");
 MODULE_DESCRIPTION("Driver for TYHX HX9031AS/HX9023S SAR sensor");
 MODULE_LICENSE("GPL");
+=======
+>>>>>>> CHANGE (283bf9 Revert "BACKPORT: FROMLIST: iio:proximity:hx9031as: Add TYHX)
