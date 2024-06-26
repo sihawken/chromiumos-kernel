@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a67e101_af2106fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-26T06:34:11Z",
+      "side": 1,
+      "message": "I checked and believe Sean Bot\u0027s saw the conflict simply because we haven\u0027t revert the FROMLIST change. That looks fine to me.",
+      "revId": "d934fa94978a4a5d9cd34e8834d1f17a7f1dab38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
