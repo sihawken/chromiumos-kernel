@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75999383_bdeb3738",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1547312
+      },
+      "writtenOn": "2024-06-27T12:46:48Z",
+      "side": 1,
+      "message": "merge into heap data",
+      "range": {
+        "startLine": 112,
+        "startChar": 28,
+        "endLine": 112,
+        "endChar": 41
+      },
+      "revId": "a3b0a355cb1bc8647b668fd75e2f167fee875e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b18ad26f_16de3131",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1547312
+      },
+      "writtenOn": "2024-06-27T12:46:48Z",
+      "side": 1,
+      "message": "alloc after cma_alloc",
+      "range": {
+        "startLine": 356,
+        "startChar": 2,
+        "endLine": 356,
+        "endChar": 44
+      },
+      "revId": "a3b0a355cb1bc8647b668fd75e2f167fee875e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea00830_9c0e24ba",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1547312
+      },
+      "writtenOn": "2024-06-27T12:46:48Z",
+      "side": 1,
+      "message": "repeat.",
+      "range": {
+        "startLine": 505,
+        "startChar": 1,
+        "endLine": 506,
+        "endChar": 47
+      },
+      "revId": "a3b0a355cb1bc8647b668fd75e2f167fee875e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
