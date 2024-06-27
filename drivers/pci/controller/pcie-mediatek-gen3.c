@@ -33,6 +33,12 @@
 #define PCI_CLASS(class)		(class << 8)
 #define PCIE_RC_MODE			BIT(0)
 
+#define PCIE_PEX_NFTS_REG		0xdc
+#define PCIE_GEN1_FTS_NUM_MASK		GENMASK(7, 0)
+#define PCIE_GEN2_FTS_NUM_MASK		GENMASK(15, 8)
+#define PCIE_GEN3_FTS_NUM_MASK		GENMASK(23, 16)
+#define PCIE_FTS_NUM_MAX		0xff
+
 #define PCIE_CFGNUM_REG			0x140
 #define PCIE_CFG_DEVFN(devfn)		((devfn) & GENMASK(7, 0))
 #define PCIE_CFG_BUS(bus)		(((bus) << 8) & GENMASK(15, 8))
@@ -369,6 +375,12 @@ static int mtk_pcie_startup_port(struct mtk_gen3_pcie *pcie)
 	val &= ~GENMASK(31, 8);
 	val |= PCI_CLASS(PCI_CLASS_BRIDGE_PCI_NORMAL);
 	writel_relaxed(val, pcie->base + PCIE_PCI_IDS_1);
+
+	/* Set number of FTS at GEN2 */
+	val = readl_relaxed(pcie->base + PCIE_PEX_NFTS_REG);
+	val &= ~PCIE_GEN2_FTS_NUM_MASK;
+	val |= PCIE_FTS_NUM_MAX << 8;
+	writel_relaxed(val, pcie->base + PCIE_PEX_NFTS_REG);
 
 	/* Mask all INTx interrupts */
 	val = readl_relaxed(pcie->base + PCIE_INT_ENABLE_REG);
