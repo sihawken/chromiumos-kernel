@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b454618_1ec94a63",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-06-28T02:37:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75999383_bdeb3738",
+      "range": {
+        "startLine": 112,
+        "startChar": 28,
+        "endLine": 112,
+        "endChar": 41
+      },
+      "revId": "a3b0a355cb1bc8647b668fd75e2f167fee875e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b18ad26f_16de3131",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8b46c6d_403bce91",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-06-28T02:37:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b18ad26f_16de3131",
+      "range": {
+        "startLine": 356,
+        "startChar": 2,
+        "endLine": 356,
+        "endChar": 44
+      },
+      "revId": "a3b0a355cb1bc8647b668fd75e2f167fee875e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fea00830_9c0e24ba",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-06-27T12:46:48Z",
       "side": 1,
       "message": "repeat.",
+      "range": {
+        "startLine": 505,
+        "startChar": 1,
+        "endLine": 506,
+        "endChar": 47
+      },
+      "revId": "a3b0a355cb1bc8647b668fd75e2f167fee875e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cd530f2_6b836b42",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-06-28T02:37:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fea00830_9c0e24ba",
       "range": {
         "startLine": 505,
         "startChar": 1,
