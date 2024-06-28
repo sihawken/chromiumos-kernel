@@ -16,6 +16,24 @@
       "message": "Please refine the title to `CHROMIUM: config: mediatek: Enable CONFIG_DRM_PANEL_SAMSUNG_ATNA33XC20`",
       "revId": "68586ed5cf42ec50f4a1efef72f70377a84f3314",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "810aa93b_f48290c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549192
+      },
+      "writtenOn": "2024-06-28T03:55:29Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "b358edd2_5c7ee816",
+      "revId": "68586ed5cf42ec50f4a1efef72f70377a84f3314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
