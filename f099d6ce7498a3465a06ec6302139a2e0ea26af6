@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af7011b1_1fd5a342",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-01T10:06:16Z",
+      "side": 1,
+      "message": "We need to cp this to 6.6 I guess.\n\nAlso, I\u0027m not sure if we need to upstream this - will we update the upstreamed SCP image?",
+      "revId": "f099d6ce7498a3465a06ec6302139a2e0ea26af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
