@@ -524,19 +524,11 @@ static int cmdq_mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 	struct cmdq_task *task, *tmp;
 	unsigned long flags;
 	u32 enable;
-	u32 idx = CMDQ_THR_IDX(thread, cmdq);
 	int ret;
 
 	ret = pm_runtime_get_sync(cmdq->mbox.dev);
 	if (ret < 0)
 		return ret;
-
-	if (CMDQ_IS_SECURE_THREAD(idx, cmdq)) {
-		cmdq_sec_mbox.ops->flush(chan, timeout);
-		pm_runtime_mark_last_busy(cmdq->mbox.dev);
-		pm_runtime_put_autosuspend(cmdq->mbox.dev);
-		return 0;
-	}
 
 	spin_lock_irqsave(&thread->chan->lock, flags);
 	if (list_empty(&thread->task_busy_list))
