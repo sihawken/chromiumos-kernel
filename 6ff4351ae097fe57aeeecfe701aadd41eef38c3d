@@ -22,6 +22,30 @@
       },
       "revId": "6ff4351ae097fe57aeeecfe701aadd41eef38c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22f9f979_abf723da",
+        "filename": "drivers/gpu/drm/nouveau/include/nvif/if0012.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-07-02T02:28:12Z",
+      "side": 1,
+      "message": "Ping this comment",
+      "parentUuid": "c222375b_e530ab88",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 39
+      },
+      "revId": "6ff4351ae097fe57aeeecfe701aadd41eef38c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
