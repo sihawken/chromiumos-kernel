@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a760533_8f97d38b",
+        "filename": "sound/pci/hda/cs35l41_hda.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1759,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-07-02T07:41:24Z",
+      "side": 1,
+      "message": "No. We can\u0027t have this line. Remove this line.",
+      "revId": "4561eb10bf4676fe165f68d295f4856b6adf2177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81a80c54_728188d2",
+        "filename": "sound/pci/hda/cs35l41_hda.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-07-02T07:41:24Z",
+      "side": 1,
+      "message": "We don\u0027t have dacpi here.",
+      "revId": "4561eb10bf4676fe165f68d295f4856b6adf2177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
