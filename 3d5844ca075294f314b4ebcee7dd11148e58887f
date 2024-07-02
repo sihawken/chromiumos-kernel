@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71900941_3b40940b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-07-02T02:31:11Z",
+      "side": 1,
+      "message": "Looks like the backport diffs are due to the whitespace changes being applied in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5565832/2\n\nPlease address the comment in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5565832/2, and then revisit this backport.",
+      "revId": "3d5844ca075294f314b4ebcee7dd11148e58887f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
