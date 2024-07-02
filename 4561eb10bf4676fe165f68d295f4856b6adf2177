@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12522345_4d173ec6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-07-02T07:42:07Z",
+      "side": 1,
+      "message": "Remove them is better. We can later pull this https://lore.kernel.org/all/20230921162849.1988124-1-sbinding@opensource.cirrus.com/ to save some cost when we need it.",
+      "revId": "4561eb10bf4676fe165f68d295f4856b6adf2177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a760533_8f97d38b",
