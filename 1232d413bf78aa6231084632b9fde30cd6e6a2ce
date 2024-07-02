@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ace76fd_6a6c1bc5",
+        "filename": "sound/pci/hda/cs35l41_hda.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1834,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-07-02T07:44:10Z",
+      "side": 1,
+      "message": "Put this line back to this CL.",
+      "revId": "1232d413bf78aa6231084632b9fde30cd6e6a2ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
