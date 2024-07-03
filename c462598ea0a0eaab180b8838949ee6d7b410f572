@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c312449c_a6ed74d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356183
+      },
+      "writtenOn": "2024-07-03T07:47:44Z",
+      "side": 1,
+      "message": "So we only need to revert this on 5.4, 5.10, and 5.15, and can keep the patch landed on 6.1 and 6.6 where there\u0027ll be no ARC container, right?",
+      "revId": "c462598ea0a0eaab180b8838949ee6d7b410f572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
