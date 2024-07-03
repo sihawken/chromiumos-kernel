@@ -34,6 +34,24 @@
       "parentUuid": "c312449c_a6ed74d8",
       "revId": "c462598ea0a0eaab180b8838949ee6d7b410f572",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c649bbd_db614a07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520542
+      },
+      "writtenOn": "2024-07-03T08:00:22Z",
+      "side": 1,
+      "message": "Yup, 5.10 and 5.15 only confirmed by Garrick :D",
+      "parentUuid": "baf6724f_ec2896c6",
+      "revId": "c462598ea0a0eaab180b8838949ee6d7b410f572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
