@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22dd0048_02e51a1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2024-07-03T03:04:13Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi,\n\nDo you have any concern on this CL ?\nIf not, I\u0027ll provide CR+2 instead.\n\nThanks.",
+      "revId": "8a062bd77502b2f1c62bffca950f24bf098324ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
