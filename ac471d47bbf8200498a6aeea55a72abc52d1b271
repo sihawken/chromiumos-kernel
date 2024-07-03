@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cdba73e7_3f11c6bb",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-03T03:19:48Z",
+      "side": 1,
+      "message": "patchset 7 use list, change to use static array here. When alloc static array fail, just return error in function mtk_tee_get_cma_region_num.",
+      "parentUuid": "fcaf0352_c7660381",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 19
+      },
+      "revId": "ac471d47bbf8200498a6aeea55a72abc52d1b271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74f54643_839547a2",
         "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
         "patchSetId": 7
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-02T01:53:49Z",
       "side": 1,
       "message": "add a comment here to show that framework will call alloc_memory which is always followed by a restrict_memory. Thus, data-\u003ecma_page will be valid before been sent to TEE.",
+      "range": {
+        "startLine": 260,
+        "startChar": 2,
+        "endLine": 263,
+        "endChar": 3
+      },
+      "revId": "ac471d47bbf8200498a6aeea55a72abc52d1b271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47dedee2_831416c0",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-03T03:19:48Z",
+      "side": 1,
+      "message": "comment add done",
+      "parentUuid": "74f54643_839547a2",
       "range": {
         "startLine": 260,
         "startChar": 2,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a97877da_b346f8e5",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-03T03:19:48Z",
+      "side": 1,
+      "message": "Confirmed by TEE owner, TEE can handle same cma page when current block is enough for allocation.",
+      "parentUuid": "d3990924_1a6f9c11",
+      "range": {
+        "startLine": 266,
+        "startChar": 8,
+        "endLine": 266,
+        "endChar": 31
+      },
+      "revId": "ac471d47bbf8200498a6aeea55a72abc52d1b271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07e1cb43_ea4ea340",
         "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
         "patchSetId": 7
@@ -83,6 +155,30 @@
       "writtenOn": "2024-07-02T01:53:49Z",
       "side": 1,
       "message": "shall we have an error log for debug here?",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 270,
+        "endChar": 13
+      },
+      "revId": "ac471d47bbf8200498a6aeea55a72abc52d1b271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26dcfc92_c4c8a9d8",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-03T03:19:48Z",
+      "side": 1,
+      "message": "error log add done",
+      "parentUuid": "07e1cb43_ea4ea340",
       "range": {
         "startLine": 269,
         "startChar": 2,
