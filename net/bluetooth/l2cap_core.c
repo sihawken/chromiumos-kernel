@@ -5340,6 +5340,7 @@ static inline int l2cap_conn_param_update_req(struct l2cap_conn *conn,
 
 	memset(&rsp, 0, sizeof(rsp));
 
+<<<<<<< HEAD   (9d1bba BACKPORT: drm: Fix plane SIZE_HINTS property docs)
 	if (max > hcon->le_conn_max_interval) {
 		BT_DBG("requested connection interval exceeds current bounds.");
 		err = -EINVAL;
@@ -5358,6 +5359,9 @@ static inline int l2cap_conn_param_update_req(struct l2cap_conn *conn,
 		}
 	}
 
+=======
+	err = hci_check_conn_params(min, max, latency, to_multiplier);
+>>>>>>> BRANCH (ccd911 Linux 5.4.279-rc1)
 	if (err)
 		rsp.result = cpu_to_le16(L2CAP_CONN_PARAM_REJECTED);
 	else
