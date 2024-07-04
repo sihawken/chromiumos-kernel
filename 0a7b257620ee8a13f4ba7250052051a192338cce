@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2470ddef_9cfc9333",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1547312
+      },
+      "writtenOn": "2024-07-04T02:48:03Z",
+      "side": 1,
+      "message": "move to line 95, together with its array, \n\"cma_alloc pages\" -\u003e \"the index of cma_page array\"",
+      "range": {
+        "startLine": 99,
+        "startChar": 27,
+        "endLine": 99,
+        "endChar": 51
+      },
+      "revId": "0a7b257620ee8a13f4ba7250052051a192338cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5945036d_195f1557",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1547312
+      },
+      "writtenOn": "2024-07-04T02:48:03Z",
+      "side": 1,
+      "message": "better move to line 185",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 26
+      },
+      "revId": "0a7b257620ee8a13f4ba7250052051a192338cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07fbeca6_3a6215c5",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1547312
+      },
+      "writtenOn": "2024-07-04T02:48:03Z",
+      "side": 1,
+      "message": "here we use the index without a lock.\nand there is a racing case in increase index and use index.\nalthough restrict_memory is called immediately after alloc_memory, there still some time for other process to schedule in and take over the control, increasing index again. thus, index has been increased twice, we will ignore the first one.\nThis is a big question!",
+      "range": {
+        "startLine": 261,
+        "startChar": 9,
+        "endLine": 261,
+        "endChar": 34
+      },
+      "revId": "0a7b257620ee8a13f4ba7250052051a192338cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58443372_bc762e81",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1547312
+      },
+      "writtenOn": "2024-07-04T02:48:03Z",
+      "side": 1,
+      "message": "set cma_page[idx] \u003d NULL;\nand reset index.",
+      "range": {
+        "startLine": 395,
+        "startChar": 3,
+        "endLine": 396,
+        "endChar": 10
+      },
+      "revId": "0a7b257620ee8a13f4ba7250052051a192338cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
