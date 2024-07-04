@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7799568f_46440f1c",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-04T08:09:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2470ddef_9cfc9333",
+      "range": {
+        "startLine": 99,
+        "startChar": 27,
+        "endLine": 99,
+        "endChar": 51
+      },
+      "revId": "0a7b257620ee8a13f4ba7250052051a192338cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5945036d_195f1557",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-04T02:48:03Z",
       "side": 1,
       "message": "better move to line 185",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 26
+      },
+      "revId": "0a7b257620ee8a13f4ba7250052051a192338cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9775048b_59cc4a03",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-04T08:09:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5945036d_195f1557",
       "range": {
         "startLine": 179,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "991791dd_f015a8be",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-04T08:09:15Z",
+      "side": 1,
+      "message": "You are right, add mutex_lock when read cma_page_index.",
+      "parentUuid": "07fbeca6_3a6215c5",
+      "range": {
+        "startLine": 261,
+        "startChar": 9,
+        "endLine": 261,
+        "endChar": 34
+      },
+      "revId": "0a7b257620ee8a13f4ba7250052051a192338cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58443372_bc762e81",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-07-04T02:48:03Z",
       "side": 1,
       "message": "set cma_page[idx] \u003d NULL;\nand reset index.",
+      "range": {
+        "startLine": 395,
+        "startChar": 3,
+        "endLine": 396,
+        "endChar": 10
+      },
+      "revId": "0a7b257620ee8a13f4ba7250052051a192338cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12f790cb_055b1977",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-04T08:09:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58443372_bc762e81",
       "range": {
         "startLine": 395,
         "startChar": 3,
