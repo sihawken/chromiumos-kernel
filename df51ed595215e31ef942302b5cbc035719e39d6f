@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c142198_2e6d10b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-07-05T07:38:53Z",
+      "side": 1,
+      "message": "Add a BUG\u003d\n\nDo not use \"no-verify\" when uploading the change, please run those checks.\n\nSame for other CLs.",
+      "revId": "df51ed595215e31ef942302b5cbc035719e39d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adfd263d_a696ec6d",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-07-05T07:38:53Z",
+      "side": 1,
+      "message": "Hmm, in the two places that \"goto ctrl_ret\" are called, src_buf are always null?",
+      "range": {
+        "startLine": 1275,
+        "startChar": 0,
+        "endLine": 1275,
+        "endChar": 8
+      },
+      "revId": "df51ed595215e31ef942302b5cbc035719e39d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
