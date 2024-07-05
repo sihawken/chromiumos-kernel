@@ -2341,7 +2341,11 @@ static const struct hid_device_id mt_devices[] = {
 			   USB_DEVICE_ID_LENOVO_X12_TAB) },
 
 	/* Logitech devices */
+<<<<<<< HEAD   (6c89c9 UPSTREAM: Revert "mm/writeback: fix possible divide-by-zero )
 	{ .driver_data = MT_CLS_WIN_8_FORCE_MULTI_INPUT_NSMU,
+=======
+	{ .driver_data = MT_CLS_NSMU,
+>>>>>>> BRANCH (6ab8b6 Linux 5.10.221)
 		HID_DEVICE(BUS_BLUETOOTH, HID_GROUP_MULTITOUCH_WIN_8,
 			USB_VENDOR_ID_LOGITECH,
 			USB_DEVICE_ID_LOGITECH_CASA_TOUCHPAD) },

@@ -5613,6 +5613,7 @@ static inline int l2cap_conn_param_update_req(struct l2cap_conn *conn,
 
 	memset(&rsp, 0, sizeof(rsp));
 
+<<<<<<< HEAD   (6c89c9 UPSTREAM: Revert "mm/writeback: fix possible divide-by-zero )
 	if (max > hcon->le_conn_max_interval) {
 		BT_DBG("requested connection interval exceeds current bounds.");
 		err = -EINVAL;
@@ -5631,6 +5632,9 @@ static inline int l2cap_conn_param_update_req(struct l2cap_conn *conn,
 		}
 	}
 
+=======
+	err = hci_check_conn_params(min, max, latency, to_multiplier);
+>>>>>>> BRANCH (6ab8b6 Linux 5.10.221)
 	if (err)
 		rsp.result = cpu_to_le16(L2CAP_CONN_PARAM_REJECTED);
 	else
