@@ -39,6 +39,30 @@
       },
       "revId": "df51ed595215e31ef942302b5cbc035719e39d6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a664fc7_04e38fec",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 3337634
+      },
+      "writtenOn": "2024-07-05T09:57:55Z",
+      "side": 1,
+      "message": "Oh, yes.. should I modify it like this:\n    if (src_buf) {\n        ...\n    }\nctrl_ret:\n    return ret;",
+      "parentUuid": "adfd263d_a696ec6d",
+      "range": {
+        "startLine": 1275,
+        "startChar": 0,
+        "endLine": 1275,
+        "endChar": 8
+      },
+      "revId": "df51ed595215e31ef942302b5cbc035719e39d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
