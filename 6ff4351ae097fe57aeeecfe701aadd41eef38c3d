@@ -46,6 +46,30 @@
       },
       "revId": "6ff4351ae097fe57aeeecfe701aadd41eef38c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41d93f1d_6ceeca70",
+        "filename": "drivers/gpu/drm/nouveau/include/nvif/if0012.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2024-07-08T21:57:22Z",
+      "side": 1,
+      "message": "I am not able to fix this, I tried adjusting the whitespaces in the definitions and different tabs but it doesnt seem to get rid of the changes. It still shows this as a change in white spaces",
+      "parentUuid": "22f9f979_abf723da",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 39
+      },
+      "revId": "6ff4351ae097fe57aeeecfe701aadd41eef38c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
