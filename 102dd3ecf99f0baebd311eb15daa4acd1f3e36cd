@@ -16,6 +16,24 @@
       "message": "Do you have links of the patches sent to the mailing list?",
       "revId": "102dd3ecf99f0baebd311eb15daa4acd1f3e36cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "553bd5d3_dee48418",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-07-08T09:38:54Z",
+      "side": 1,
+      "message": "Not yet. TI is still being submitted slowly. The community said that uploading multiple at a time is very slow and requires TI to submit one by one, so there is no record yet.",
+      "parentUuid": "6b6ab117_24876a33",
+      "revId": "102dd3ecf99f0baebd311eb15daa4acd1f3e36cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
