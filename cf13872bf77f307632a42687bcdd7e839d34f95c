@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3b041cd_c9299310",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2024-07-08T03:39:32Z",
+      "side": 1,
+      "message": "Conflicts:\nThe file resolved by the robot looks good to me:\n* drivers/gpu/drm/amd/amdgpu/amdgpu_device.c\nThe incoming patch 87a2448efcb6b is already in the CrOS branch as c41626144b575.\nApply the incoming patch 09f64e7ad72bc.\n\nSide note for a non-conflict file:\n* include/trace/events/qdisc.h\nAlthough the previous patch a108d5f4ad7d4 in chromeos-6.1 was cherry-picked from upstream and applied neatly on chromeos-6.1, it missed some relevant code change for v6.1 code base. This merge applied f19cca5d16695 from v6.1.97 stable release, which fixes the problem mentioned above.",
+      "revId": "cf13872bf77f307632a42687bcdd7e839d34f95c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
