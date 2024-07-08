@@ -33,6 +33,29 @@
       "message": "INFO - Generating splitconfigs\nERROR - checkconfig failed for config chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config\nERROR - Consider running `./chromeos/scripts/kernelconfig olddefconfig` to normali\n\nTry this : \n```\n*** a/chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config\n--- b/chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config\n***************\n*** 38,46 ****\n  CONFIG_DRM_PANEL_BOE_TV101WUM_NL6\u003dy\n  CONFIG_DRM_PANEL_HIMAX_HX83102\u003dy\n  CONFIG_DRM_PANEL_INNOLUX_P079ZCA\u003dy\n  CONFIG_DRM_PARADE_PS8640\u003dy\n  CONFIG_DRM_POWERVR_ROGUE_1_17\u003dy\n- CONFIG_DRM_PANEL_SAMSUNG_ATNA33XC20\u003dy\n  CONFIG_EEPROM_AT24\u003dy\n  # CONFIG_EFI is not set\n  CONFIG_EXTCON_USBC_CROS_EC\u003dy\n--- 38,46 ----\n  CONFIG_DRM_PANEL_BOE_TV101WUM_NL6\u003dy\n  CONFIG_DRM_PANEL_HIMAX_HX83102\u003dy\n  CONFIG_DRM_PANEL_INNOLUX_P079ZCA\u003dy\n+ CONFIG_DRM_PANEL_SAMSUNG_ATNA33XC20\u003dy\n  CONFIG_DRM_PARADE_PS8640\u003dy\n  CONFIG_DRM_POWERVR_ROGUE_1_17\u003dy\n  CONFIG_EEPROM_AT24\u003dy\n  # CONFIG_EFI is not set\n  CONFIG_EXTCON_USBC_CROS_EC\u003dy\n\n```",
       "revId": "8a062bd77502b2f1c62bffca950f24bf098324ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd071e8a_86afc745",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-07-08T21:00:21Z",
+      "side": 1,
+      "message": "this is not sorted. Did you run ./chromeos/scripts/kernelconfig olddefconfig?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 35
+      },
+      "revId": "8a062bd77502b2f1c62bffca950f24bf098324ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
