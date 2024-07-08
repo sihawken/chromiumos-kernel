@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f702393_3e9ae7f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3337634
+      },
+      "writtenOn": "2024-07-08T08:26:36Z",
+      "side": 1,
+      "message": "Added in the latest version.\nHmm... Do not use \"no-verify\"? run those checks?\nDoes it mean that I need to run some checks? How to run those?\nSorry, I don\u0027t quite understand, can you tell me how to do?",
+      "parentUuid": "5c142198_2e6d10b7",
+      "revId": "df51ed595215e31ef942302b5cbc035719e39d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "adfd263d_a696ec6d",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 1
@@ -79,6 +97,30 @@
       "side": 1,
       "message": "Can they just return?\nWe probably don\u0027t need \"ctrl_ret\" anymore.",
       "parentUuid": "3a664fc7_04e38fec",
+      "range": {
+        "startLine": 1275,
+        "startChar": 0,
+        "endLine": 1275,
+        "endChar": 8
+      },
+      "revId": "df51ed595215e31ef942302b5cbc035719e39d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e013e5c4_cdaa1812",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 3337634
+      },
+      "writtenOn": "2024-07-08T08:26:36Z",
+      "side": 1,
+      "message": "Modified in the latest version.",
+      "parentUuid": "488dcbd5_992ac38c",
       "range": {
         "startLine": 1275,
         "startChar": 0,
