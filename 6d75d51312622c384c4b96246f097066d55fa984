@@ -16,6 +16,24 @@
       "message": "BUG\u003db:331752740, b:340889609\nTEST\u003demerge-geralt sys-kernel/chromeos-kernel-6_1\nUPSTREAM-TASK\u003db:326882439",
       "revId": "6d75d51312622c384c4b96246f097066d55fa984",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ab3b84c_02cc6812",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-07-09T11:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcd3d56e_e17342d7",
+      "revId": "6d75d51312622c384c4b96246f097066d55fa984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
