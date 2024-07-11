@@ -274,7 +274,7 @@ mtk_restricted_memory_free(struct restricted_heap *heap, struct restricted_buffe
 {
 }
 
-static int mtk_restricted_memory_cma_allocate(struct restricted_heap *heap,
+static int mtk_restricted_memory_resv_allocate(struct restricted_heap *heap,
 					      struct restricted_buffer *buf)
 {
 	struct mtk_restricted_heap_data *data = heap->priv_data;
@@ -303,7 +303,7 @@ out_unlock:
 	return ret;
 }
 
-static void mtk_restricted_memory_cma_free(struct restricted_heap *heap,
+static void mtk_restricted_memory_resv_free(struct restricted_heap *heap,
 					   struct restricted_buffer *buf)
 {
 	struct mtk_restricted_heap_data *data = heap->priv_data;
@@ -362,17 +362,17 @@ static struct mtk_restricted_heap_data mtk_restricted_heap_data = {
 	.isCarveoutMem		= false,
 };
 
-static const struct restricted_heap_ops mtk_restricted_heap_ops_cma = {
+static const struct restricted_heap_ops mtk_restricted_heap_ops_resv = {
 	.heap_init		= mtk_restricted_heap_init,
-	.memory_alloc		= mtk_restricted_memory_cma_allocate,
-	.memory_free		= mtk_restricted_memory_cma_free,
+	.memory_alloc		= mtk_restricted_memory_resv_allocate,
+	.memory_free		= mtk_restricted_memory_resv_free,
 	.memory_restrict	= mtk_tee_restrict_memory,
 	.memory_unrestrict	= mtk_tee_unrestrict_memory,
 	.map_dma_buf		= mtk_restricted_map_dma_buf,
 	.unmap_dma_buf		= mtk_restricted_unmap_dma_buf,
 };
 
-static struct mtk_restricted_heap_data mtk_restricted_heap_data_cma = {
+static struct mtk_restricted_heap_data mtk_restricted_heap_data_resv = {
 	.mem_type		= MTK_SECURE_MEMORY_TYPE_CM_CMA,
 	.isCarveoutMem		= false,
 };
@@ -385,8 +385,8 @@ static struct restricted_heap mtk_restricted_heaps[] = {
 	},
 	{
 		.name		= "restricted_mtk_cma",
-		.ops		= &mtk_restricted_heap_ops_cma,
-		.priv_data	= &mtk_restricted_heap_data_cma,
+		.ops		= &mtk_restricted_heap_ops_resv,
+		.priv_data	= &mtk_restricted_heap_data_resv,
 	},
 };
 
