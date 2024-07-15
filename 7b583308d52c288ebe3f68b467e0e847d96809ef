@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad7b4c29_11435e25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-07-15T05:49:48Z",
+      "side": 1,
+      "message": "This is a merge commit for the chain crrev/c/5680124 that cannot be merged one by one (revert and reland too far away, build dependency as well)",
+      "revId": "7b583308d52c288ebe3f68b467e0e847d96809ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
