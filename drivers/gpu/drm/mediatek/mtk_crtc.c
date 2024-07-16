@@ -1252,6 +1252,7 @@ int mtk_crtc_create(struct drm_device *drm_dev, const unsigned int *path,
 	uint gamma_lut_size = 0;
 	struct drm_crtc *tmp;
 	int crtc_i = 0;
+	bool sec_mbox_support = false;
 
 	if (!path)
 		return 0;
@@ -1378,6 +1379,8 @@ int mtk_crtc_create(struct drm_device *drm_dev, const unsigned int *path,
 	}
 
 	if (mtk_crtc->cmdq_client.chan) {
+		u32 sec_mbox_event = 0;
+
 		ret = of_property_read_u32_index(priv->mutex_node,
 						 "mediatek,gce-events",
 						 i,
@@ -1399,35 +1402,31 @@ int mtk_crtc_create(struct drm_device *drm_dev, const unsigned int *path,
 
 		/* for sending blocking cmd in crtc disable */
 		init_waitqueue_head(&mtk_crtc->cb_blocking_queue);
+
+		/* check the GCE support secure mailbox */
+		ret = of_property_read_u32_index(mtk_crtc->cmdq_client.chan->cl->dev->of_node,
+						 "mediatek,gce-events", 0, &sec_mbox_event);
+		if (ret == 0 && sec_mbox_event != 0)
+			sec_mbox_support = true;
 	}
 
-	mtk_crtc->sec_cmdq_client.client.dev = mtk_crtc->mmsys_dev;
-	mtk_crtc->sec_cmdq_client.client.tx_block = false;
-	mtk_crtc->sec_cmdq_client.client.knows_txdone = true;
-	mtk_crtc->sec_cmdq_client.client.rx_callback = ddp_cmdq_cb;
-	mtk_crtc->sec_cmdq_client.chan =
-			mbox_request_channel(&mtk_crtc->sec_cmdq_client.client, i + 1);
-	if (IS_ERR(mtk_crtc->sec_cmdq_client.chan)) {
-		dev_err(dev, "mtk_crtc %d failed to create sec mailbox client\n",
-			drm_crtc_index(&mtk_crtc->base));
-		mtk_crtc->sec_cmdq_client.chan = NULL;
-	}
-
-	if (mtk_crtc->sec_cmdq_client.chan) {
-		struct device_link *link;
-
-		/* add devlink to cmdq dev to make sure suspend/resume order is correct */
-		link = device_link_add(priv->dev, mtk_crtc->sec_cmdq_client.chan->mbox->dev,
-				       DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS);
-		if (!link) {
-			dev_err(priv->dev, "Unable to link dev=%s\n",
-				dev_name(mtk_crtc->sec_cmdq_client.chan->mbox->dev));
-			ret = -ENODEV;
-			goto cmdq_err;
+	if (sec_mbox_support) {
+		mtk_crtc->sec_cmdq_client.client.dev = mtk_crtc->mmsys_dev;
+		mtk_crtc->sec_cmdq_client.client.tx_block = false;
+		mtk_crtc->sec_cmdq_client.client.knows_txdone = true;
+		mtk_crtc->sec_cmdq_client.client.rx_callback = ddp_cmdq_cb;
+		mtk_crtc->sec_cmdq_client.chan =
+				mbox_request_channel(&mtk_crtc->sec_cmdq_client.client, i + 1);
+		if (IS_ERR(mtk_crtc->sec_cmdq_client.chan)) {
+			dev_err(dev, "mtk_crtc %d failed to create sec mailbox client\n",
+				drm_crtc_index(&mtk_crtc->base));
+			mtk_crtc->sec_cmdq_client.chan = NULL;
 		}
 
-		/* for sending blocking cmd in crtc disable */
-		init_waitqueue_head(&mtk_crtc->sec_cb_blocking_queue);
+		if (mtk_crtc->sec_cmdq_client.chan) {
+			/* for sending blocking cmd in crtc disable */
+			init_waitqueue_head(&mtk_crtc->sec_cb_blocking_queue);
+		}
 	}
 
 cmdq_err:
