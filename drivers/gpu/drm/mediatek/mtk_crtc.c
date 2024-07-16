@@ -152,11 +152,16 @@ static int mtk_drm_cmdq_pkt_create(struct cmdq_client *client, struct cmdq_pkt *
 
 static void mtk_drm_cmdq_pkt_destroy(struct cmdq_pkt *pkt)
 {
-	if (!pkt || !pkt->cl)
-		return;
+	struct cmdq_client *client = (struct cmdq_client *)pkt->cl;
 
-	dma_unmap_single(((struct cmdq_client *)pkt->cl)->chan->mbox->dev,
-			 pkt->pa_base, pkt->buf_size, DMA_TO_DEVICE);
+	if (!client->chan) {
+		pr_err("%s: client->chan is NULL\n", __func__);
+	} else if (!client->chan->mbox) {
+		pr_err("%s: client->chan->mbox is NULL\n", __func__);
+	} else {
+		dma_unmap_single(client->chan->mbox->dev, pkt->pa_base,
+				 pkt->buf_size, DMA_TO_DEVICE);
+	}
 	kfree(pkt->va_base);
 	kfree(pkt->sec_data);
 }
@@ -1355,8 +1360,10 @@ int mtk_crtc_create(struct drm_device *drm_dev, const unsigned int *path,
 	mtk_crtc->dma_dev = mtk_ddp_comp_dma_dev_get(&priv->ddp_comp[path[0]]);
 
 	ret = mtk_crtc_init(drm_dev, mtk_crtc, crtc_i);
-	if (ret < 0)
+	if (ret < 0) {
+		dev_err(dev, "mtk_crtc_init fail: %d\n", ret);
 		return ret;
+	}
 
 	if (gamma_lut_size)
 		drm_mode_crtc_set_gamma_size(&mtk_crtc->base, gamma_lut_size);
@@ -1372,7 +1379,7 @@ int mtk_crtc_create(struct drm_device *drm_dev, const unsigned int *path,
 	mtk_crtc->cmdq_client.chan =
 			mbox_request_channel(&mtk_crtc->cmdq_client.client, i);
 	if (IS_ERR(mtk_crtc->cmdq_client.chan)) {
-		dev_dbg(dev, "mtk_crtc %d failed to create mailbox client, writing register by CPU now\n",
+		dev_err(dev, "mtk_crtc %d failed to create mailbox client, writing register by CPU now\n",
 			drm_crtc_index(&mtk_crtc->base));
 		mtk_crtc->cmdq_client.chan = NULL;
 	}
@@ -1391,7 +1398,7 @@ int mtk_crtc_create(struct drm_device *drm_dev, const unsigned int *path,
 						      &mtk_crtc->cmdq_handle,
 						      PAGE_SIZE);
 			if (ret) {
-				dev_dbg(dev, "mtk_crtc %d failed to create cmdq packet\n",
+				dev_err(dev, "mtk_crtc %d failed to create cmdq packet\n",
 					drm_crtc_index(&mtk_crtc->base));
 				goto cmdq_err;
 			}
