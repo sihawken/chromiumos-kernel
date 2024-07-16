@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "864fb83c_140fdfc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-07-16T04:36:17Z",
+      "side": 1,
+      "message": "Please split this into smaller CLs, one CL for each logical change. See crrev/c/5622556 .",
+      "revId": "8aaa343db7a2c2515ec6b96356f4583e70830452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
