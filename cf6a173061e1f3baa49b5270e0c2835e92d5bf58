@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9aea0af_b991a99a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2024-07-16T00:22:34Z",
+      "side": 1,
+      "message": "Hi Ujjwal, I realized that there will also be an LCUK54 device launching on 6.6 kernel, so we need the patch in 6.6 as well. PTAL, thanks!",
+      "revId": "cf6a173061e1f3baa49b5270e0c2835e92d5bf58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
