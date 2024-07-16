@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38cb6221_dbd4105b",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-07-16T04:39:15Z",
+      "side": 1,
+      "message": "Is 0 the correct return value here?",
+      "range": {
+        "startLine": 1191,
+        "startChar": 9,
+        "endLine": 1191,
+        "endChar": 10
+      },
+      "revId": "7921a63242fbe20a5a06cb7aa762973ca1e9772d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
