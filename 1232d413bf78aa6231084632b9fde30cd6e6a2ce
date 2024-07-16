@@ -16,6 +16,24 @@
       "message": "Put this line back to this CL.",
       "revId": "1232d413bf78aa6231084632b9fde30cd6e6a2ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "331e1734_d05b4ef2",
+        "filename": "sound/pci/hda/cs35l41_hda.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1834,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-07-16T04:59:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ace76fd_6a6c1bc5",
+      "revId": "1232d413bf78aa6231084632b9fde30cd6e6a2ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
