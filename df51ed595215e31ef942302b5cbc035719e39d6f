@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b124f940_fac14bbc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-07-16T07:30:23Z",
+      "side": 1,
+      "message": "If you do \"repo upload --cbr .\", it will run some tests before uploading, which should be able to catch such errors so that reviewers don\u0027t have to review it manually.",
+      "parentUuid": "ee6924c1_9cddb1ed",
+      "revId": "df51ed595215e31ef942302b5cbc035719e39d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adfd263d_a696ec6d",
@@ -157,6 +175,30 @@
       "side": 1,
       "message": "Modified in the latest version.",
       "parentUuid": "488dcbd5_992ac38c",
+      "range": {
+        "startLine": 1275,
+        "startChar": 0,
+        "endLine": 1275,
+        "endChar": 8
+      },
+      "revId": "df51ed595215e31ef942302b5cbc035719e39d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "933e3cdd_aaf7d4f5",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-07-16T07:30:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e013e5c4_cdaa1812",
       "range": {
         "startLine": 1275,
         "startChar": 0,
