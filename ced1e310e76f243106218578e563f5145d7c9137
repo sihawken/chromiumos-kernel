@@ -16,6 +16,42 @@
       "message": "where are the original patches? have I reviewed the backports directly?",
       "revId": "ced1e310e76f243106218578e563f5145d7c9137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ea316a5_9f80619e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-07-16T05:00:37Z",
+      "side": 1,
+      "message": "The original patches are crrev/c/5680124.",
+      "parentUuid": "019b3166_a0bf0693",
+      "revId": "ced1e310e76f243106218578e563f5145d7c9137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a86a965_8c1dd3e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-07-16T05:00:37Z",
+      "side": 1,
+      "message": "The original patches are crrev/c/5680124. Just added you to the reviewer of the backports",
+      "parentUuid": "019b3166_a0bf0693",
+      "revId": "ced1e310e76f243106218578e563f5145d7c9137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
