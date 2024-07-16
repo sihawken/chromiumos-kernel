@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be1ad696_db18cad4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-07-16T04:37:36Z",
+      "side": 1,
+      "message": "Which command did you use to upload the change? \"repo upload --cbr . --no-verify\"?",
+      "parentUuid": "5f702393_3e9ae7f5",
+      "revId": "df51ed595215e31ef942302b5cbc035719e39d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "adfd263d_a696ec6d",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 1
