@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48262ba9_a37c73e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-07-17T01:56:00Z",
+      "side": 1,
+      "message": "Hey Lukasz and Shyam, I have a series up for review on the linux mailing list to add missing functionality to the UCSI power supply driver. But, these limitations in the UCSI power supply driver is blocking Brox. Can you help review this series for the 6.6 kernel while the upstream review is in progress? Let me know if you have any questions.",
+      "revId": "3608285658b103c92fc1db873287ebe20a43b413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
