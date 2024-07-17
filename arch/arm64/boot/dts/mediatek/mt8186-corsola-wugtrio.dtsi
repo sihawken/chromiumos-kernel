@@ -14,14 +14,41 @@
 &i2c4 {
 	status = "okay";
 	clock-frequency = <400000>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c4_pins &sar_sensor_pins>;
 
+<<<<<<< HEAD   (00b22e CHROMIUM: arm64: dts: mt8186: wugtrio-sku1: Modify the name )
 	ap_sar_sensor: hx9031as@28 {
 		compatible = "tyhx,hx9031as";
+=======
+	hx9023s@28 {
+		compatible = "tyhx,hx9023s";
+>>>>>>> CHANGE (c43b6a CHROMIUM: arm64: dts: mt8186-wugtrio: Add the sx9324 sar sen)
 		reg = <0x28>;
+<<<<<<< HEAD   (00b22e CHROMIUM: arm64: dts: mt8186: wugtrio-sku1: Modify the name )
 		pinctrl-names = "default";
 		pinctrl-0 = <&sar_sensor_pins>;
 		interrupt-parent = <&pio>;
 		interrupts = <5 IRQ_TYPE_EDGE_FALLING>;
+=======
+		interrupts-extended = <&pio 5 IRQ_TYPE_LEVEL_LOW>;
+
+		#address-cells = <1>;
+		#size-cells = <0>;
+		channel@1 {
+			reg = <1>;
+			single-channel = <1>;
+		};
+>>>>>>> CHANGE (c43b6a CHROMIUM: arm64: dts: mt8186-wugtrio: Add the sx9324 sar sen)
+	};
+
+	sx9324@2c {
+		compatible = "semtech,sx9324";
+		reg = <0x2c>;
+		#io-channel-cells = <1>;
+		interrupts-extended = <&pio 5 IRQ_TYPE_LEVEL_LOW>;
+		vdd-supply = <&mt6366_vio18_reg>;
+		svdd-supply = <&mt6366_vio18_reg>;
 	};
 };
 
