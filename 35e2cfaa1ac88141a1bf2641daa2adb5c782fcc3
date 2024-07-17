@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ec2b06f_8fcab07f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-07-17T06:51:57Z",
+      "side": 1,
+      "message": "Since `hx9023s.c` is added, it should not be a conflict.\n\nRemove conflicts section and add:\n\nReplaced guard() with lock()/unlock(), since guard has only be added in 6.8.",
+      "revId": "35e2cfaa1ac88141a1bf2641daa2adb5c782fcc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f149629c_5d0d08e3",
