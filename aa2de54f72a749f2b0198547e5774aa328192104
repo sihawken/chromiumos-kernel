@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16493638_d670ae90",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-07-19T03:20:34Z",
+      "side": 1,
+      "message": "You don\u0027t need `CHROMIUM` tag when you revert BACKPORT/FROMLIST changes.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "aa2de54f72a749f2b0198547e5774aa328192104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "477626e1_bb6a69c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-07-19T03:20:34Z",
+      "side": 1,
+      "message": "Seanbot is unhappy about missing `am from` in the commit message, but I think that is okay for reverts.",
+      "revId": "aa2de54f72a749f2b0198547e5774aa328192104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
