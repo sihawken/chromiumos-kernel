@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6c8abe9_4599d116",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-07-22T17:01:19Z",
+      "side": 1,
+      "message": "We don\u0027t really need it, but since it\u0027s already passed the dry run then it seems fine.",
+      "revId": "3c587e1614b57db42074d0474245f550026b3cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
