@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be6ce04b_ef1519ab",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-22T09:50:56Z",
+      "side": 1,
+      "message": "Probably not change the name (since you likely are going to change it back).",
+      "revId": "14d01946f1a354b2bb941697ad796ee9b3a48c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10698a24_55f52859",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-22T09:50:56Z",
+      "side": 1,
+      "message": "Should mention this name change.",
+      "revId": "14d01946f1a354b2bb941697ad796ee9b3a48c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
