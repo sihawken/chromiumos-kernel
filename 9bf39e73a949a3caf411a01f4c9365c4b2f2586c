@@ -16,6 +16,24 @@
       "message": "Upstream has said that peripheral aliases belong at the board level, since not every board has the same peripherals enabled, and the numbering would be different.",
       "revId": "9bf39e73a949a3caf411a01f4c9365c4b2f2586c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cc9b378_0df0f17e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-22T11:01:25Z",
+      "side": 1,
+      "message": "acked",
+      "parentUuid": "1f5eaae4_a346a2fa",
+      "revId": "9bf39e73a949a3caf411a01f4c9365c4b2f2586c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
