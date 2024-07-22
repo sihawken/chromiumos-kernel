@@ -29,9 +29,17 @@
 #include "../pci.h"
 
 #define PCIE_SETTING_REG		0x80
+#define PCIE_G234_SUP			GENMASK(14, 12)
 #define PCIE_PCI_IDS_1			0x9c
 #define PCI_CLASS(class)		(class << 8)
 #define PCIE_RC_MODE			BIT(0)
+
+#define PCIE_PEX_NFTS_REG		0xdc
+#define PCIE_GEN1_FTS_NUM_MASK		GENMASK(7, 0)
+#define PCIE_GEN2_FTS_NUM_MASK		GENMASK(15, 8)
+#define PCIE_GEN3_FTS_NUM_MASK		GENMASK(23, 16)
+#define PCIE_PEX_FTS_NUM_MASK		GENMASK(23, 0)
+#define PCIE_FTS_NUM_MAX		0xfe
 
 #define PCIE_CFGNUM_REG			0x140
 #define PCIE_CFG_DEVFN(devfn)		((devfn) & GENMASK(7, 0))
@@ -369,6 +377,21 @@ static int mtk_pcie_startup_port(struct mtk_gen3_pcie *pcie)
 	val &= ~GENMASK(31, 8);
 	val |= PCI_CLASS(PCI_CLASS_BRIDGE_PCI_NORMAL);
 	writel_relaxed(val, pcie->base + PCIE_PCI_IDS_1);
+
+	/* Set number of FTS at GEN1/2/3 */
+	val = readl_relaxed(pcie->base + PCIE_PEX_NFTS_REG);
+	val &= ~PCIE_PEX_FTS_NUM_MASK;
+	val |= PCIE_FTS_NUM_MAX << 16 | PCIE_FTS_NUM_MAX << 8 | PCIE_FTS_NUM_MAX;
+	writel_relaxed(val, pcie->base + PCIE_PEX_NFTS_REG);
+	dev_info(dev, "PCIE_MTK_debug L0s: DOE1 set FTS: 0xe0=0x%#x\n",
+		 readl_relaxed(pcie->base + PCIE_PEX_NFTS_REG));
+
+	/* Limit speed GEN1 */
+	val = readl_relaxed(pcie->base + PCIE_SETTING_REG);
+	val &= ~PCIE_G234_SUP;
+	writel_relaxed(val, pcie->base + PCIE_SETTING_REG);
+	dev_info(dev, "PCIE_MTK_debug L0s: DOE2 limit gen1: 0x80=0x%#x\n",
+		 readl_relaxed(pcie->base + PCIE_SETTING_REG));
 
 	/* Mask all INTx interrupts */
 	val = readl_relaxed(pcie->base + PCIE_INT_ENABLE_REG);
