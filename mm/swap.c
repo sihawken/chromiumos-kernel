@@ -254,6 +254,34 @@ static void folio_batch_move_lru(struct folio_batch *fbatch, move_fn_t move_fn)
 	folio_batch_init(fbatch);
 }
 
+static void folio_batch_reclaim(struct folio_batch *fbatch,
+    unsigned long oflags)
+{
+	int i;
+	struct list_head list;
+	struct lruvec *lruvec = NULL;
+	unsigned long flags = 0;
+
+	INIT_LIST_HEAD(&list);
+	for (i = 0; i < folio_batch_count(fbatch); i++) {
+		struct folio *folio = fbatch->folios[i];
+
+		if (!folio_test_clear_lru(folio))
+			continue;
+
+		lruvec = folio_lruvec_relock_irqsave(folio, lruvec, &flags);
+		lruvec_del_folio(lruvec, folio);
+		folio_clear_active(folio);
+		list_add(&folio->lru, &list);
+	}
+
+	if (lruvec)
+		unlock_page_lruvec_irqrestore(lruvec, flags);
+	folio_batch_init(fbatch);
+	local_unlock_irqrestore(&lru_rotate.lock, oflags);
+	reclaim_pages_noio(&list);
+}
+
 static void folio_batch_add_and_move(struct folio_batch *fbatch,
 		struct folio *folio, move_fn_t move_fn)
 {
@@ -263,35 +291,34 @@ static void folio_batch_add_and_move(struct folio_batch *fbatch,
 	folio_batch_move_lru(fbatch, move_fn);
 }
 
-static void lru_move_tail_fn(struct lruvec *lruvec, struct folio *folio)
+static void
+folio_batch_add_reclaim(struct folio *folio)
 {
-	if (!folio_test_unevictable(folio)) {
-		lruvec_del_folio(lruvec, folio);
-		folio_clear_active(folio);
-		lruvec_add_folio_tail(lruvec, folio);
-		__count_vm_events(PGROTATED, folio_nr_pages(folio));
+	struct folio_batch *fbatch;
+	unsigned long flags;
+
+	local_lock_irqsave(&lru_rotate.lock, flags);
+	fbatch = this_cpu_ptr(&lru_rotate.fbatch);
+	if (folio_batch_add(fbatch, folio) && !folio_test_large(folio) &&
+	    !lru_cache_disabled()) {
+		local_unlock_irqrestore(&lru_rotate.lock, flags);
+		return;
 	}
+	folio_batch_reclaim(fbatch, flags); /* Drops the lock */
 }
 
 /*
  * Writeback is about to end against a folio which has been marked for
- * immediate reclaim.  If it still appears to be reclaimable, move it
- * to the tail of the inactive list.
- *
- * folio_rotate_reclaimable() must disable IRQs, to prevent nasty races.
+ * immediate reclaim.  If it still appears to be reclaimable, try to
+ * reclaim it now. If the page has since been accessed or is otherwise
+ * unreclaimable, reclaim will add it back in the appropriate LRU.
  */
-void folio_rotate_reclaimable(struct folio *folio)
+void folio_reclaim_reclaimable(struct folio *folio)
 {
 	if (!folio_test_locked(folio) && !folio_test_dirty(folio) &&
 	    !folio_test_unevictable(folio) && folio_test_lru(folio)) {
-		struct folio_batch *fbatch;
-		unsigned long flags;
-
 		folio_get(folio);
-		local_lock_irqsave(&lru_rotate.lock, flags);
-		fbatch = this_cpu_ptr(&lru_rotate.fbatch);
-		folio_batch_add_and_move(fbatch, folio, lru_move_tail_fn);
-		local_unlock_irqrestore(&lru_rotate.lock, flags);
+		folio_batch_add_reclaim(folio);
 	}
 }
 
@@ -676,8 +703,7 @@ void lru_add_drain_cpu(int cpu)
 
 		/* No harm done if a racing interrupt already did this */
 		local_lock_irqsave(&lru_rotate.lock, flags);
-		folio_batch_move_lru(fbatch, lru_move_tail_fn);
-		local_unlock_irqrestore(&lru_rotate.lock, flags);
+		folio_batch_reclaim(fbatch, flags); /* Drops the local_lock */
 	}
 
 	fbatch = &fbatches->lru_deactivate_file;

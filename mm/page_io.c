@@ -40,7 +40,7 @@ static void end_swap_bio_write(struct bio *bio)
 		 * Also print a dire warning that things will go BAD (tm)
 		 * very quickly.
 		 *
-		 * Also clear PG_reclaim to avoid folio_rotate_reclaimable()
+		 * Also clear PG_reclaim to avoid folio_reclaim_reclaimable()
 		 */
 		set_page_dirty(page);
 		pr_alert_ratelimited("Write-error on swap-device (%u:%u:%llu)\n",
@@ -269,7 +269,7 @@ static void sio_write_complete(struct kiocb *iocb, long ret)
 		 * temporary failure if the system has limited
 		 * memory for allocating transmit buffers.
 		 * Mark the page dirty and avoid
-		 * folio_rotate_reclaimable but rate-limit the
+		 * folio_reclaim_reclaimable but rate-limit the
 		 * messages but do not flag PageError like
 		 * the normal direct-to-bio case as it could
 		 * be temporary.

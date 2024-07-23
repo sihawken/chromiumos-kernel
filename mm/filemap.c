@@ -1594,13 +1594,13 @@ void folio_end_writeback(struct folio *folio)
 	/*
 	 * folio_test_clear_reclaim() could be used here but it is an
 	 * atomic operation and overkill in this particular case. Failing
-	 * to shuffle a folio marked for immediate reclaim is too mild
+	 * to immediately reclaim a folio marked for reclaim is too mild
 	 * a gain to justify taking an atomic operation penalty at the
 	 * end of every folio writeback.
 	 */
 	if (folio_test_reclaim(folio)) {
 		folio_clear_reclaim(folio);
-		folio_rotate_reclaimable(folio);
+		folio_reclaim_reclaimable(folio);
 	}
 
 	/*
