@@ -2682,20 +2682,14 @@ static void shrink_active_list(unsigned long nr_to_scan,
 }
 
 static unsigned int reclaim_folio_list(struct list_head *folio_list,
-				      struct pglist_data *pgdat)
+				      struct pglist_data *pgdat,
+				      struct scan_control *sc)
 {
 	struct reclaim_stat dummy_stat;
 	unsigned int nr_reclaimed;
 	struct folio *folio;
-	struct scan_control sc = {
-		.gfp_mask = GFP_KERNEL,
-		.may_writepage = 1,
-		.may_unmap = 1,
-		.may_swap = 1,
-		.no_demotion = 1,
-	};
 
-	nr_reclaimed = shrink_folio_list(folio_list, pgdat, &sc, &dummy_stat, false);
+	nr_reclaimed = shrink_folio_list(folio_list, pgdat, sc, &dummy_stat, false);
 	while (!list_empty(folio_list)) {
 		folio = lru_to_folio(folio_list);
 		list_del(&folio->lru);
@@ -2705,7 +2699,8 @@ static unsigned int reclaim_folio_list(struct list_head *folio_list,
 	return nr_reclaimed;
 }
 
-unsigned long reclaim_pages(struct list_head *folio_list)
+static unsigned long _reclaim_pages(struct list_head *folio_list,
+    struct scan_control *sc)
 {
 	int nid;
 	unsigned int nr_reclaimed = 0;
@@ -2727,15 +2722,43 @@ unsigned long reclaim_pages(struct list_head *folio_list)
 			continue;
 		}
 
-		nr_reclaimed += reclaim_folio_list(&node_folio_list, NODE_DATA(nid));
+		nr_reclaimed += reclaim_folio_list(&node_folio_list,
+		    NODE_DATA(nid), sc);
 		nid = folio_nid(lru_to_folio(folio_list));
 	} while (!list_empty(folio_list));
 
-	nr_reclaimed += reclaim_folio_list(&node_folio_list, NODE_DATA(nid));
+	nr_reclaimed += reclaim_folio_list(&node_folio_list, NODE_DATA(nid),
+	    sc);
 
 	memalloc_noreclaim_restore(noreclaim_flag);
 
 	return nr_reclaimed;
+}
+
+unsigned long
+reclaim_pages(struct list_head *folio_list)
+{
+	struct scan_control sc = {
+		.gfp_mask = GFP_KERNEL,
+		.may_writepage = 1,
+		.may_unmap = 1,
+		.may_swap = 1,
+		.no_demotion = 1,
+	};
+	return _reclaim_pages(folio_list, &sc);
+}
+
+unsigned long
+reclaim_pages_noio(struct list_head *folio_list)
+{
+	struct scan_control sc = {
+		.gfp_mask = GFP_NOIO,
+		.may_writepage = 0,
+		.may_unmap = 1,
+		.may_swap = 0,
+		.no_demotion = 1,
+	};
+	return _reclaim_pages(folio_list, &sc);
 }
 
 static unsigned long shrink_list(enum lru_list lru, unsigned long nr_to_scan,
