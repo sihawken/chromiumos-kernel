@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "646f69f8_9ce3e2ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2024-07-24T19:36:18Z",
+      "side": 1,
+      "message": "I\u0027m giving CR+2 instead of Miguel who is unavailable for review.",
+      "revId": "abf64ae301aae3507621495397dea78bf16d28cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
