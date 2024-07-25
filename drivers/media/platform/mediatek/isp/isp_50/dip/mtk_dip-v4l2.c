@@ -29,9 +29,9 @@ static int mtk_dip_subdev_open(struct v4l2_subdev *sd,
 	struct mtk_dip_pipe *pipe = mtk_dip_subdev_to_pipe(sd);
 
 	for (i = 0; i < pipe->desc->total_queues; i++) {
-		*v4l2_subdev_get_try_format(&pipe->subdev, fh->pad, i) =
+		*v4l2_subdev_get_pad_format(&pipe->subdev, fh->state, i) =
 			pipe->nodes[i].pad_fmt;
-		*v4l2_subdev_get_try_crop(&pipe->subdev, fh->pad, i) =
+		*v4l2_subdev_get_pad_crop(&pipe->subdev, fh->state, i) =
 			pipe->nodes[i].crop;
 	}
 
@@ -62,7 +62,7 @@ static int mtk_dip_subdev_s_stream(struct v4l2_subdev *sd,
 }
 
 static int mtk_dip_subdev_get_fmt(struct v4l2_subdev *sd,
-				  struct v4l2_subdev_pad_config *cfg,
+				  struct v4l2_subdev_state *state,
 				  struct v4l2_subdev_format *fmt)
 {
 	struct mtk_dip_pipe *dip_pipe = mtk_dip_subdev_to_pipe(sd);
@@ -75,7 +75,9 @@ static int mtk_dip_subdev_get_fmt(struct v4l2_subdev *sd,
 	if (fmt->which == V4L2_SUBDEV_FORMAT_ACTIVE) {
 		fmt->format = dip_pipe->nodes[pad].pad_fmt;
 	} else {
-		mf = v4l2_subdev_get_try_format(sd, cfg, pad);
+		mf = v4l2_subdev_get_pad_format(sd, state, pad);
+		if (!mf)
+			return -EINVAL;
 		fmt->format = *mf;
 	}
 
@@ -83,7 +85,7 @@ static int mtk_dip_subdev_get_fmt(struct v4l2_subdev *sd,
 }
 
 static int mtk_dip_subdev_set_fmt(struct v4l2_subdev *sd,
-				  struct v4l2_subdev_pad_config *cfg,
+				  struct v4l2_subdev_state *state,
 				  struct v4l2_subdev_format *fmt)
 {
 	struct mtk_dip_pipe *dip_pipe = mtk_dip_subdev_to_pipe(sd);
@@ -94,8 +96,12 @@ static int mtk_dip_subdev_set_fmt(struct v4l2_subdev *sd,
 	if (pad == MTK_DIP_VIDEO_NODE_ID_TUNING_OUT)
 		return -EINVAL;
 
-	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY)
-		mf = v4l2_subdev_get_try_format(sd, cfg, pad);
+	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY) {
+		mf = v4l2_subdev_get_pad_format(sd, state, pad);
+
+		if (!mf)
+			return -EINVAL;
+	}
 	else
 		mf = &dip_pipe->nodes[pad].pad_fmt;
 
@@ -115,7 +121,7 @@ static int mtk_dip_subdev_set_fmt(struct v4l2_subdev *sd,
 }
 
 static int mtk_dip_subdev_get_selection(struct v4l2_subdev *sd,
-					struct v4l2_subdev_pad_config *cfg,
+					struct v4l2_subdev_state *state,
 					struct v4l2_subdev_selection *sel)
 {
 	struct v4l2_rect *try_sel, *r;
@@ -131,7 +137,7 @@ static int mtk_dip_subdev_get_selection(struct v4l2_subdev *sd,
 
 	switch (sel->target) {
 	case V4L2_SEL_TGT_CROP:
-		try_sel = v4l2_subdev_get_try_crop(sd, cfg, sel->pad);
+		try_sel = v4l2_subdev_get_pad_crop(sd, state, sel->pad);
 		r = &dip_pipe->nodes[sel->pad].crop;  /* effective resolution */
 		break;
 	default:
@@ -151,7 +157,7 @@ static int mtk_dip_subdev_get_selection(struct v4l2_subdev *sd,
 }
 
 static int mtk_dip_subdev_set_selection(struct v4l2_subdev *sd,
-					struct v4l2_subdev_pad_config *cfg,
+					struct v4l2_subdev_state *state,
 					struct v4l2_subdev_selection *sel)
 {
 	struct v4l2_rect *rect, *try_sel;
@@ -167,7 +173,7 @@ static int mtk_dip_subdev_set_selection(struct v4l2_subdev *sd,
 
 	switch (sel->target) {
 	case V4L2_SEL_TGT_CROP:
-		try_sel = v4l2_subdev_get_try_crop(sd, cfg, sel->pad);
+		try_sel = v4l2_subdev_get_pad_crop(sd, state, sel->pad);
 		rect = &dip_pipe->nodes[sel->pad].crop;
 		break;
 	default:
@@ -429,7 +435,7 @@ static int mtk_dip_vb2_start_streaming(struct vb2_queue *vq, unsigned int count)
 
 	mutex_lock(&pipe->lock);
 	if (!pipe->nodes_streaming) {
-		ret = media_pipeline_start(&node->vdev.entity, &pipe->pipeline);
+		ret = media_pipeline_start(&node->vdev_pad, &pipe->pipeline);
 		if (ret < 0) {
 			dev_err(pipe->dip_dev->dev,
 				"%s:%s: media_pipeline_start failed(%d)\n",
@@ -465,7 +471,7 @@ static int mtk_dip_vb2_start_streaming(struct vb2_queue *vq, unsigned int count)
 	return 0;
 
 fail_stop_pipeline:
-	media_pipeline_stop(&node->vdev.entity);
+	media_pipeline_stop(&node->vdev_pad);
 
 fail_return_bufs:
 	mtk_dip_return_all_buffers(pipe, node, VB2_BUF_STATE_QUEUED);
@@ -492,7 +498,7 @@ static void mtk_dip_vb2_stop_streaming(struct vb2_queue *vq)
 
 	pipe->nodes_streaming &= ~(1 << node->desc->id);
 	if (!pipe->nodes_streaming)
-		media_pipeline_stop(&node->vdev.entity);
+		media_pipeline_stop(&node->vdev_pad);
 
 	mtk_dip_return_all_buffers(pipe, node, VB2_BUF_STATE_ERROR);
 
@@ -2203,15 +2209,13 @@ static int __maybe_unused mtk_dip_pm_suspend(struct device *dev)
 {
 	struct mtk_dip_dev *dip_dev = dev_get_drvdata(dev);
 	int ret, num;
-	struct mdp_dev *mdp = platform_get_drvdata(dip_dev->mdp_pdev);
 
 	if (pm_runtime_suspended(dev))
 		return 0;
 
 	dev_info(dev, "%s: wait for composing num(%d) to suspend\n",
 		 __func__, atomic_read(&dip_dev->num_composing));
-	if (MDP_STAGE_ERROR(mdp->stage_flag[0]) || MDP_STAGE_ERROR(mdp->stage_flag[1]))
-		dev_err(dev, "suspend enter : stage flag 1st %x, 2nd %x\n", mdp ->stage_flag[0], mdp->stage_flag[1]);
+
 	ret = wait_event_timeout
 		(dip_dev->flushing_waitq,
 		 !(num = atomic_read(&dip_dev->num_composing)),
@@ -2220,42 +2224,33 @@ static int __maybe_unused mtk_dip_pm_suspend(struct device *dev)
 		dev_err(dev, "%s: flushing SCP job timeout, num(%d)\n",
 			__func__, num);
 
-		if (MDP_STAGE_ERROR(mdp->stage_flag[0]) || MDP_STAGE_ERROR(mdp->stage_flag[1]))
-			dev_err(dev, "suspend timeout : stage flag 1st %x, 2nd %x\n", mdp ->stage_flag[0], mdp->stage_flag[1]);
 		return -EBUSY;
 	}
 
 	ret = pm_runtime_force_suspend(dev);
 	if (ret) {
-		if (MDP_STAGE_ERROR(mdp->stage_flag[0]) || MDP_STAGE_ERROR(mdp->stage_flag[1]))
-			dev_err(dev, "suspend force : stage flag 1st %x, 2nd %x\n", mdp ->stage_flag[0], mdp->stage_flag[1]);
+			dev_err(dev, "%s: force suspend fail, num(%d)\n",
+			__func__, num);
 		return ret;
 	}
-	if (MDP_STAGE_ERROR(mdp->stage_flag[0]) || MDP_STAGE_ERROR(mdp->stage_flag[1]))
-		dev_err(dev, "suspend done : stage flag 1st %x, 2nd %x\n", mdp ->stage_flag[0], mdp->stage_flag[1]);
+
 	return 0;
 }
 
 static int __maybe_unused mtk_dip_pm_resume(struct device *dev)
 {
 	int ret;
-	struct mtk_dip_dev *dip_dev = dev_get_drvdata(dev);
-	struct mdp_dev *mdp = platform_get_drvdata(dip_dev->mdp_pdev);
 
 	if (pm_runtime_suspended(dev))
 		return 0;
 
-	if (MDP_STAGE_ERROR(mdp->stage_flag[0]) || MDP_STAGE_ERROR(mdp->stage_flag[1]))
-		dev_err(dev, "resume start : stage flag 1st %x, 2nd %x\n", mdp ->stage_flag[0], mdp->stage_flag[1]);
 	ret = pm_runtime_force_resume(dev);
 	if (ret) {
-		if (MDP_STAGE_ERROR(mdp->stage_flag[0]) || MDP_STAGE_ERROR(mdp->stage_flag[1]))
-			dev_err(dev, "resume force : stage flag 1st %x, 2nd %x\n", mdp ->stage_flag[0], mdp->stage_flag[1]);
+		dev_err(dev, "%s: force suspend fail\n",
+			__func__);
 		return ret;
 	}
 
-	if (MDP_STAGE_ERROR(mdp->stage_flag[0]) || MDP_STAGE_ERROR(mdp->stage_flag[1]))
-		dev_err(dev, "resume done : stage flag 1st %x, 2nd %x\n", mdp ->stage_flag[0], mdp->stage_flag[1]);
 	return 0;
 }
 

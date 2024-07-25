@@ -4,7 +4,7 @@
 #
 
 $(info $(srctree))
-ccflags-y += -I$(srctree)/drivers/media/platform/mtk-mdp3
+ccflags-y += -I$(srctree)/drivers/media/platform/mediatek/mdp3
 
 mtk_dip-objs := \
 mtk_dip-v4l2.o \

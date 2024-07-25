@@ -8,7 +8,6 @@
  */
 
 #include <linux/device.h>
-#include <linux/dma-iommu.h>
 #include <linux/freezer.h>
 #include <linux/pm_runtime.h>
 #include <linux/remoteproc.h>
@@ -17,6 +16,7 @@
 #include <linux/spinlock.h>
 #include <linux/wait.h>
 #include "mtk-mdp3-cmdq.h"
+#include "mtk-mdp3-core.h"
 #include "mtk_dip-dev.h"
 #include "mtk_dip-hw.h"
 
@@ -213,19 +213,21 @@ static void dip_mdp_cb_func(struct cmdq_cb_data data)
 {
 	struct mtk_dip_request *req;
 	struct mtk_dip_dev *dip_dev;
+	struct mdp_cmdq_cmd *cmd;
 
-	if (!data.data) {
-		pr_err("%s: data->data is NULL\n",
-		       __func__);
-		return;
-	}
 	if (data.sta < 0) {
 		pr_err("%s: callback data return error\n",
 		       __func__);
 		return;
 	}
 
-	req = data.data;
+	cmd = container_of(data.pkt, struct mdp_cmdq_cmd, pkt);
+	if (!cmd) {
+		pr_err("%s: cmd is NULL\n", __func__);
+		return;
+	}
+
+	req = cmd->user_cb_data;
 	if (!req->dip_pipe) {
 		pr_err("%s: req->dip_pipe is NULL\n", __func__);
 		return;
@@ -250,6 +252,24 @@ static void dip_mdp_cb_func(struct cmdq_cb_data data)
 	} else {
 		mtk_dip_notify(req);
 	}
+}
+
+static int mdp_cmdq_sendtask(struct platform_device *pdev, struct img_config *config,
+                      struct img_ipi_frameparam *param,
+                      struct v4l2_rect *compose,
+                      void (*cmdq_cb)(struct cmdq_cb_data data), void *cb_data)
+{
+	struct mdp_dev *mdp = platform_get_drvdata(pdev);
+	struct mdp_cmdq_param task = {
+			.config = config,
+			.param = param,
+			.composes[0] = compose,
+			.cmdq_cb = cmdq_cb,
+			.cb_data = cb_data,
+			.mdp_ctx = NULL,
+	};
+
+	return mdp_cmdq_send(mdp, &task);
 }
 
 static void dip_runner_func(struct work_struct *work)
