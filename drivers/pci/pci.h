@@ -626,6 +626,7 @@ struct device_node;
 int of_pci_parse_bus_range(struct device_node *node, struct resource *res);
 int of_get_pci_domain_nr(struct device_node *node);
 int of_pci_get_max_link_speed(struct device_node *node);
+bool of_pci_host_bridge_d3(struct pci_dev *dev);
 u32 of_pci_get_slot_power_limit(struct device_node *node,
 				u8 *slot_power_limit_value,
 				u8 *slot_power_limit_scale);
@@ -653,6 +654,11 @@ static inline int
 of_pci_get_max_link_speed(struct device_node *node)
 {
 	return -EINVAL;
+}
+
+bool of_pci_host_bridge_d3(struct pci_dev *dev)
+{
+	return false;
 }
 
 static inline u32

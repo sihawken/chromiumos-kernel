@@ -1083,6 +1083,9 @@ static inline bool platform_pci_bridge_d3(struct pci_dev *dev)
 	if (pci_use_mid_pm())
 		return false;
 
+	if (of_pci_host_bridge_d3(dev))
+		return true;
+
 	return acpi_pci_bridge_d3(dev);
 }
 

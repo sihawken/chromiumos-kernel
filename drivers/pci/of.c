@@ -410,6 +410,41 @@ failed:
 	return err;
 }
 
+/**
+ * of_pci_host_bridge_d3- Check if host bridge supports D3
+ * @dev: PCIe device
+ *
+ * This function checks if PCIe controller specifies the host
+ * bridge supports D3.
+ *
+ * Returns true if host bridge supports D3, otherwise false.
+ */
+bool of_pci_host_bridge_d3(struct pci_dev *dev)
+{
+	struct pci_dev *rpdev = pcie_find_root_port(dev);
+	struct pci_host_bridge *bridge;
+	struct device_node *np;
+	bool ret;
+
+	if (!rpdev)
+		return false;
+
+	bridge = pci_find_host_bridge(rpdev->bus);
+
+	if (!bridge || !bridge->dev.parent)
+		return false;
+
+	np = bridge->dev.parent->of_node;
+
+	if (!np)
+		return false;
+
+	ret = of_property_read_bool(np, "bridge-d3");
+	of_node_put(np);
+	return ret;
+}
+EXPORT_SYMBOL_GPL(of_pci_bridge_d3);
+
 #if IS_ENABLED(CONFIG_OF_IRQ)
 /**
  * of_irq_parse_pci - Resolve the interrupt for a PCI device
