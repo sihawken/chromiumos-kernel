@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9105690c_f2932d4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2024-07-29T01:30:05Z",
+      "side": 1,
+      "message": "Please change toe UPSREAM-TASK\u003db:355547083 for this project",
+      "revId": "5706c796ca13f1fdf3cbfab6a6d9219ebb44b95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
