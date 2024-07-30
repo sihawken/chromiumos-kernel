@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "784fdfbe_d2477416",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546718
+      },
+      "writtenOn": "2024-07-30T12:29:51Z",
+      "side": 1,
+      "message": "You might also want to pick the (backported) tests: https://git.kernel.org/pub/scm/linux/kernel/git/stable/stable-queue.git/tree/queue-5.15/selftests-landlock-add-cred_transfer-test.patch",
+      "revId": "9a070dc2f1b572e834821fcaa7ecaed0b74da787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
