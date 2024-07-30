@@ -16,6 +16,24 @@
       "message": "Won\u0027t this break the existing DW9768 functionality? I don\u0027t get what you\u0027re trying to fix, why the deletions will fix the issue, and how this is compatible with the existing sensors using this driver.",
       "revId": "c942748a2e90d8f2c9b482e05dcb7500270b6c43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc4ccf47_e88915f1",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-07-30T08:01:59Z",
+      "side": 0,
+      "message": "I\u0027m afraid about this, too. Since we don\u0027t use this driver elsewhere in Chrome OS and do not know about the intended behavior, I highly suggest cleaning up this change and sending it upstream for review.",
+      "parentUuid": "4626c5f6_dfa0788b",
+      "revId": "c942748a2e90d8f2c9b482e05dcb7500270b6c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
