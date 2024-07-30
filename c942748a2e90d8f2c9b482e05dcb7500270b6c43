@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4626c5f6_dfa0788b",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-30T03:26:37Z",
+      "side": 0,
+      "message": "Won\u0027t this break the existing DW9768 functionality? I don\u0027t get what you\u0027re trying to fix, why the deletions will fix the issue, and how this is compatible with the existing sensors using this driver.",
+      "revId": "c942748a2e90d8f2c9b482e05dcb7500270b6c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

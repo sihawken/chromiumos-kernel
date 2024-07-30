@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5fd7b481_72172219",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-30T03:26:37Z",
+      "side": 1,
+      "message": "Describe why you need to remove these lines given this will affect the existing devices e.g. why the code is \"redundant\", why this fixes the issue etc.",
+      "revId": "012d169b1061574aeddcc166b90ee05fe1109451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77c0a3e5_8627d924",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-30T03:26:37Z",
+      "side": 1,
+      "message": "Please use git log to check how other commits use BUG\u003d and TEST\u003d\n\nYou don\u0027t need Cq-Depend in this case I guess, given your change doesn\u0027t have an unmerged dependency.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "012d169b1061574aeddcc166b90ee05fe1109451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7520ebda_5c187bd5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
