@@ -52,6 +52,24 @@
       "parentUuid": "dc4ccf47_e88915f1",
       "revId": "c942748a2e90d8f2c9b482e05dcb7500270b6c43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f75839d_143dfe1c",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-30T08:52:31Z",
+      "side": 0,
+      "message": "Or maybe try to:\n1. Add `giantec,gt9768` in `dw9768_of_table`, and update DW9768\u0027s dt-binding YAML accordingly\n2. Apply CL:5664796\n3. Update Geralt DT to use `giantec,gt9768` instead\n\nI suspect if that\u0027s all you need.",
+      "parentUuid": "45d33440_2d546e56",
+      "revId": "c942748a2e90d8f2c9b482e05dcb7500270b6c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
