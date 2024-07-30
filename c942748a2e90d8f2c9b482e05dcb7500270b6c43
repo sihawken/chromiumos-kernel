@@ -34,6 +34,24 @@
       "parentUuid": "4626c5f6_dfa0788b",
       "revId": "c942748a2e90d8f2c9b482e05dcb7500270b6c43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45d33440_2d546e56",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-30T08:50:10Z",
+      "side": 0,
+      "message": "The control reg initialization seems valid, so my wild guess is just that your sensor doesn\u0027t need to set `DW9768_PD_MODE_OFF`? If that\u0027s the case then you shouldn\u0027t delete it since other sensors still rely on that. Just leave it as is.\n\nOn the other hand, if the sensor you\u0027re using really can\u0027t work with these, you should introduce a new compatible entry (e.g. `giantec,gt9768` from the mail thread I guess) with a new struct holding the device data in `dw9768_of_table`, and then use `of_device_get_match_data()` to retrieve the matched data to customize the behavior wherever needed.\nIn this way you can avoid affecting the existing code for other sensors.\nCheck how it\u0027s done in other drivers using `of_device_get_match_data()`.",
+      "parentUuid": "dc4ccf47_e88915f1",
+      "revId": "c942748a2e90d8f2c9b482e05dcb7500270b6c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
