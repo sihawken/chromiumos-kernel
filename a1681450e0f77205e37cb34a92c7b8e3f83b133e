@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfcd4608_2912d469",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-31T03:38:05Z",
+      "side": 1,
+      "message": "Just one comment.",
+      "revId": "a1681450e0f77205e37cb34a92c7b8e3f83b133e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07a81d1a_af6de49d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-31T03:38:05Z",
+      "side": 1,
+      "message": "Probably makes more sense to group it with `#interrupt-cells` and `#redistributor-regions`.",
+      "revId": "a1681450e0f77205e37cb34a92c7b8e3f83b133e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
