@@ -33,6 +33,23 @@
       "message": "Do we have a bug number for enabling rtl8852BE on Nirul?",
       "revId": "6ae0b2d6b97a628fe95343187418c9a6fffd6709",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e3c0dc_6a6211a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2024-07-31T17:19:02Z",
+      "side": 1,
+      "message": "Why is this being enabled on pineview for kernel 6.6?",
+      "revId": "6ae0b2d6b97a628fe95343187418c9a6fffd6709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
