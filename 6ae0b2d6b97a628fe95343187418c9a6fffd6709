@@ -16,6 +16,23 @@
       "message": "This change is support rtl8852be for nirul-teliks.",
       "revId": "6ae0b2d6b97a628fe95343187418c9a6fffd6709",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "864f1c4c_2ca631c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477752
+      },
+      "writtenOn": "2024-07-31T17:13:54Z",
+      "side": 1,
+      "message": "Do we have a bug number for enabling rtl8852BE on Nirul?",
+      "revId": "6ae0b2d6b97a628fe95343187418c9a6fffd6709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
