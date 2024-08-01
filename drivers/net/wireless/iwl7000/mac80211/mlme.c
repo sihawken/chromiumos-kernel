@@ -8242,7 +8242,11 @@ static bool ieee80211_mgd_csa_in_process(struct ieee80211_sub_if_data *sdata,
 
 	if (ieee80211_mgd_csa_present(sdata,
 				      rcu_dereference(bss->proberesp_ies),
+<<<<<<< HEAD   (7a4ef6 BACKPORT: wifi: mac80211: improve CSA/ECSA connection refusa)
 				      cur_channel, cfg80211_bss_proberesp_ecsa_stuck(bss))) {
+=======
+				      cur_channel, bss->proberesp_ecsa_stuck)) {
+>>>>>>> CHANGE (e06be8 CHROMIUM: wifi: mac80211: avoid ECSA stuck)
 		ret = true;
 		goto out;
 	}
