@@ -50,6 +50,42 @@
       "message": "Why is this being enabled on pineview for kernel 6.6?",
       "revId": "6ae0b2d6b97a628fe95343187418c9a6fffd6709",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55cd378d_c98954f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559497
+      },
+      "writtenOn": "2024-08-01T00:59:28Z",
+      "side": 1,
+      "message": "I have created a bug. Sorry for update not timely.",
+      "parentUuid": "864f1c4c_2ca631c4",
+      "revId": "6ae0b2d6b97a628fe95343187418c9a6fffd6709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e53df90_17b25082",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559497
+      },
+      "writtenOn": "2024-08-01T00:59:28Z",
+      "side": 1,
+      "message": "Nirul-Teliks is use kernel 6.6 on ToT.",
+      "parentUuid": "76e3c0dc_6a6211a3",
+      "revId": "6ae0b2d6b97a628fe95343187418c9a6fffd6709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
