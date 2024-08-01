@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "968b05c1_b057bc22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-01T11:13:54Z",
+      "side": 1,
+      "message": "Just a note: I did some more reordering in the newer patchset.",
+      "revId": "924fcd6b373a32eac461bfb314fe072cf6fd1ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
