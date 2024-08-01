@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd312e0a_0667c85d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559497
+      },
+      "writtenOn": "2024-08-01T06:54:02Z",
+      "side": 1,
+      "message": "This CL is used to fix the problem that MT7921L has a low probability of not being able to scan AP, suitable for anraggar \u0026 teliks.\nb/322942042",
+      "revId": "17d4de5ff7f2993de6ebe83ee28ed858bfc04f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
