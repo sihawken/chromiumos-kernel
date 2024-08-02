@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a82beabc_56c8250e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2024-08-02T11:29:13Z",
+      "side": 1,
+      "message": "I personally have no problem with this patch, but I am not from the kernel team.\nLGTM from bluetooth.",
+      "revId": "68696678aaa29f9b03f0507b78873b8c87869f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
