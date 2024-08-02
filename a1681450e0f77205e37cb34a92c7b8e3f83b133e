@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9477d1f4_113810ad",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-02T04:08:18Z",
+      "side": 1,
+      "message": "Done in CL:5759147",
+      "parentUuid": "8ae5036a_15cf36fb",
+      "revId": "a1681450e0f77205e37cb34a92c7b8e3f83b133e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07a81d1a_af6de49d",
