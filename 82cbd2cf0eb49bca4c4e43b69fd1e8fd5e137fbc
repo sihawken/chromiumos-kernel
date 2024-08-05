@@ -16,6 +16,24 @@
       "message": "wanna look at this stack? if you really want to read up, CL:5763340 is the most thorough explanation",
       "revId": "82cbd2cf0eb49bca4c4e43b69fd1e8fd5e137fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd90b27_04812840",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2024-08-05T22:19:26Z",
+      "side": 1,
+      "message": "hmm, I\u0027m also not 100% sure if the source git tree is considered \"stable\" -- Yury\u0027s merge message says \"Applied in bitmap-for-next for testing\", and I don\u0027t know if that means it\u0027ll be rebased, rewritten, dropped based on that testing.\n\nhttps://lore.kernel.org/all/Zq4uvqU3yg7bJ1Lk@yury-ThinkPad/\n\nI can sit on it if you\u0027d rather, although that may eventually drop on the floor.",
+      "parentUuid": "5ba28b79_9a34534e",
+      "revId": "82cbd2cf0eb49bca4c4e43b69fd1e8fd5e137fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
