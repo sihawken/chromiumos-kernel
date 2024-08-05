@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba28b79_9a34534e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2024-08-05T22:16:41Z",
+      "side": 1,
+      "message": "wanna look at this stack? if you really want to read up, CL:5763340 is the most thorough explanation",
+      "revId": "82cbd2cf0eb49bca4c4e43b69fd1e8fd5e137fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
