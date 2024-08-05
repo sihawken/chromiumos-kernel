@@ -110,6 +110,8 @@ struct mtk_restricted_heap_data {
 	u32				cma_block_count; /* number of blocks */
 	struct mutex			lock; /* lock for cma_used_size */
 	bool				oom_retry; /* true if TEE return OOM */
+
+	bool				init_on_demand;
 };
 
 static int mtk_tee_ctx_match(struct tee_ioctl_version_data *ver, const void *data)
@@ -204,8 +206,16 @@ static int mtk_restricted_memory_resv_allocate(struct restricted_heap *heap,
 					      struct restricted_buffer *buf)
 {
 	struct mtk_restricted_heap_data *data = heap->priv_data;
+	const struct restricted_heap_ops *ops = heap->ops;
 	unsigned long block_start, block_size, cm_mem_end;
 	int ret = 0, i;
+
+	if (!data->init_on_demand && ops->heap_init) {
+		ret = ops->heap_init(heap);
+		if (ret)
+			return ret;
+		data->init_on_demand = true;
+	}
 
 	if (data->mem_type == MTK_SECURE_MEMORY_TYPE_CM_CMA && !data->cma_block_count) {
 		ret = mtk_tee_get_cma_region_num(heap);
@@ -414,7 +424,17 @@ static void mtk_tee_unrestrict_memory(struct restricted_heap *heap, struct restr
 static int
 mtk_restricted_memory_allocate(struct restricted_heap *heap, struct restricted_buffer *buf)
 {
+	struct mtk_restricted_heap_data *data = heap->priv_data;
+	const struct restricted_heap_ops *ops = heap->ops;
+	int ret = 0;
+
 	/* The memory allocating is within the TEE. */
+	if (!data->init_on_demand && ops->heap_init) {
+		ret = ops->heap_init(heap);
+		if (ret)
+			return ret;
+		data->init_on_demand = true;
+	}
 	return 0;
 }
 
@@ -495,6 +515,7 @@ static const struct restricted_heap_ops mtk_restricted_heap_ops = {
 
 static struct mtk_restricted_heap_data mtk_restricted_heap_data = {
 	.mem_type		= MTK_SECURE_MEMORY_TYPE_CM_TZ,
+	.init_on_demand		= false,
 };
 
 static const struct restricted_heap_ops mtk_restricted_heap_ops_resv = {
@@ -509,10 +530,12 @@ static const struct restricted_heap_ops mtk_restricted_heap_ops_resv = {
 
 static struct mtk_restricted_heap_data mtk_restricted_heap_data_cma = {
 	.mem_type		= MTK_SECURE_MEMORY_TYPE_CM_CMA,
+	.init_on_demand		= false,
 };
 
 static struct mtk_restricted_heap_data mtk_restricted_heap_data_carveout = {
 	.mem_type		= MTK_SECURE_MEMORY_TYPE_CM_CARVEOUT,
+	.init_on_demand		= false,
 };
 
 static struct restricted_heap mtk_restricted_heaps[] = {
@@ -573,11 +596,22 @@ RESERVEDMEM_OF_DECLARE(restricted_cma, "mediatek,dynamic-restricted-region",
 static int mtk_restricted_heap_initialize(void)
 {
 	struct restricted_heap *rstrd_heap = mtk_restricted_heaps;
+	const struct restricted_heap_ops *ops = rstrd_heap->ops;
 	struct mtk_restricted_heap_data *data;
 	unsigned int i;
+	int ret = 0;
 
 	for (i = 0; i < ARRAY_SIZE(mtk_restricted_heaps); i++, rstrd_heap++) {
 		data = rstrd_heap->priv_data;
+		/*
+		 * In some implements, TEE is required to protect buffer. However TEE probe
+		 * may be late, Thus heap_init is performed when the first buffer is requested.
+		 */
+		if (ops->heap_init)
+			ret = ops->heap_init(rstrd_heap);
+		if (!ret)
+			data->init_on_demand = true;
+
 		if ((data->mem_type == MTK_SECURE_MEMORY_TYPE_CM_CMA && !rstrd_heap->cma) ||
 		    (data->mem_type == MTK_SECURE_MEMORY_TYPE_CM_CARVEOUT && !rstrd_heap->resv_size))
 			continue;

@@ -19,15 +19,15 @@ struct restricted_buffer {
 };
 
 struct restricted_heap {
-	const char		*name;
+	const char				*name;
 
-	const struct restricted_heap_ops *ops;
+	const struct restricted_heap_ops	*ops;
 
-	struct cma		*cma;
-	unsigned long		resv_paddr;
-	unsigned long		resv_size;
+	struct cma				*cma;
+	unsigned long				resv_paddr;
+	unsigned long				resv_size;
 
-	void			*priv_data;
+	void					*priv_data;
 };
 
 struct restricted_heap_ops {
