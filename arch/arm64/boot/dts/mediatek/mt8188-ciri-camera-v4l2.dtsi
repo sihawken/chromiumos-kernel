@@ -128,7 +128,7 @@
 	clock-frequency = <400000>;
 
 	camera_main_lens: camera-main-lens@c {
-		compatible = "giantec,gt9769";
+		compatible = "giantec,gt9768";
 		reg = <0x0c>;
 
 		vin-supply = <&mt6359_vrf18_ldo_reg>;
