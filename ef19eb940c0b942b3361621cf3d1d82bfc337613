@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa82630d_d392f4a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-08-06T02:55:41Z",
+      "side": 1,
+      "message": "Hey Benson and Abhishek, last week I landed this Chromium patch to send a SET_PDR command on the current source port when the user selects the battery as the power source. This was to allow for some power source selection support before SET_SINK_PATH was properly handled in the EC.\n\nWe are getting close to landing SET_SINK_PATH support in the EC, so I think this should be reverted. When this driver disables charging on the current sink port, the EC will call `charge_manager_set_override` with `OVERRIDE_OFF`. This CL also introduces a case where we send SET_SINK_PATH to a source port, which is invalid according to the UCSI spec. Let me know if you have any questions.",
+      "revId": "ef19eb940c0b942b3361621cf3d1d82bfc337613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
