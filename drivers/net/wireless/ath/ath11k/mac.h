@@ -1,7 +1,11 @@
 /* SPDX-License-Identifier: BSD-3-Clause-Clear */
 /*
  * Copyright (c) 2018-2019 The Linux Foundation. All rights reserved.
+<<<<<<< HEAD   (7edf03 FROMGIT: drm/panel-edp: Fix HKC MB116AN01 name)
  * Copyright (c) 2021-2023 Qualcomm Innovation Center, Inc. All rights reserved.
+=======
+ * Copyright (c) 2021-2022 Qualcomm Innovation Center, Inc. All rights reserved.
+>>>>>>> BRANCH (721391 Linux 6.6.44)
  */
 
 #ifndef ATH11K_MAC_H
