@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+# Copyright (c) 2024 MediaTek Inc.
+%YAML 1.2
+---
+$id: "http://devicetree.org/schemas/reset/mediatek,smi-reset.yaml#"
+$schema: "http://devicetree.org/meta-schemas/core.yaml#"
+
+title: MediaTek SMI Reset Controller
+
+maintainers:
+  - Friday Yang <friday.yang@mediatek.com>
+
+description: |
+  This reset controller node is used to perform reset management
+  of SMI larbs on MediaTek platform. It is used to implement various
+  reset functions required when SMI larb applies clamp operation.
+
+  For list of all valid reset indices see
+    <dt-bindings/reset/mt8188-reset-.h> for MT8188.
+
+properties:
+  compatible:
+    enum:
+      - mediatek,smi-reset-mt8188
+
+  mediatek,larb-rst-syscon:
+    $ref: "/schemas/types.yaml#/definitions/phandle"
+    description: phandle of the SMI larb's reset controller syscon.
+
+  "#reset-cells":
+    const: 1
+
+required:
+  - compatible
+  - mediatek,larb-reset
+  - "#reset-cells"
+
+additionalProperties: false
+
+examples:
+  - |
+    imgsys1_dip_top_rst: reset-controller0 {
+          compatible = "mediatek,smi-reset-mt8188";
+          #reset-cells = <1>;
+          mediatek,larb-reset = <&imgsys1_dip_top>;
+    };
