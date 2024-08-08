@@ -1549,7 +1549,7 @@ static int runtime_suspend(struct device *dev)
 
 static int runtime_resume(struct device *dev)
 {
-	int i;
+	u32 i;
 	int ret;
 
 	struct seninf_ctx *ctx = dev_get_drvdata(dev);
