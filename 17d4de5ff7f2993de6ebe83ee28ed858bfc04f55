@@ -16,6 +16,24 @@
       "message": "This CL is used to fix the problem that MT7921L has a low probability of not being able to scan AP, suitable for anraggar \u0026 teliks.\nb/322942042",
       "revId": "17d4de5ff7f2993de6ebe83ee28ed858bfc04f55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d76aeeb_7abfbe9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2024-08-09T14:27:35Z",
+      "side": 1,
+      "message": "As a P2, can\u0027t this wait until the change is accepted by upstream?",
+      "parentUuid": "fd312e0a_0667c85d",
+      "revId": "17d4de5ff7f2993de6ebe83ee28ed858bfc04f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
