@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1502692_486f5be3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2024-08-09T10:39:53Z",
+      "side": 1,
+      "message": "LGTM. But since we probably are not in a hurry(?), we can just wait until it\u0027s accepted upstream then we can cherrypick with FROMGIT?",
+      "revId": "9bb5467601f46f59951f610b44e1f4c476ca01ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
