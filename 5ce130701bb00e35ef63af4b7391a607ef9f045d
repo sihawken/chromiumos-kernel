@@ -16,6 +16,24 @@
       "message": "Use a more descriptive title and needed tags (`media: i2c: dw9768: ......`)\n\nFor the usage of CHROMIUM/FROMLIST/etc please check https://chromium.googlesource.com/website/+/HEAD/site/chromium-os/developer-library/guides/kernel/kernel-development/index.md#upstream_backport_fromlist_and-you",
       "revId": "5ce130701bb00e35ef63af4b7391a607ef9f045d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b0a5f8f_a4d28807",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3320692
+      },
+      "writtenOn": "2024-08-12T06:50:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd1a86f9_bef52d04",
+      "revId": "5ce130701bb00e35ef63af4b7391a607ef9f045d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

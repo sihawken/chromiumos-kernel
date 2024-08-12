@@ -70,6 +70,24 @@
       "parentUuid": "45d33440_2d546e56",
       "revId": "c942748a2e90d8f2c9b482e05dcb7500270b6c43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b29ec9d_b76618fb",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 3320692
+      },
+      "writtenOn": "2024-08-12T06:50:49Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "6f75839d_143dfe1c",
+      "revId": "c942748a2e90d8f2c9b482e05dcb7500270b6c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
