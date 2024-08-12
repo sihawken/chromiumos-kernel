@@ -1989,6 +1989,10 @@ static int hdmi_add_cvt(struct hda_codec *codec, hda_nid_t cvt_nid)
 }
 
 static const struct snd_pci_quirk force_connect_list[] = {
+<<<<<<< HEAD   (893178 Merge "CHROMIUM: Merge 'v6.6.45' into chromeos-6.6" into chr)
+=======
+	SND_PCI_QUIRK(0x103c, 0x83e2, "HP EliteDesk 800 G4", 1),
+>>>>>>> BRANCH (a67ef8 Linux 6.6.46-rc1)
 	SND_PCI_QUIRK(0x103c, 0x83ef, "HP MP9 G4 Retail System AMS", 1),
 	SND_PCI_QUIRK(0x103c, 0x870f, "HP", 1),
 	SND_PCI_QUIRK(0x103c, 0x871a, "HP", 1),

@@ -576,9 +576,12 @@ static struct snd_sof_of_mach sof_mt8195_machs[] = {
 	{
 		.compatible = "google,tomato",
 		.sof_tplg_filename = "sof-mt8195-mt6359-rt1019-rt5682.tplg"
+<<<<<<< HEAD   (893178 Merge "CHROMIUM: Merge 'v6.6.45' into chromeos-6.6" into chr)
 	}, {
 		.compatible = "google,dojo",
 		.sof_tplg_filename = "sof-mt8195-mt6359-max98390-rt5682.tplg"
+=======
+>>>>>>> BRANCH (a67ef8 Linux 6.6.46-rc1)
 	}, {
 		.compatible = "mediatek,mt8195",
 		.sof_tplg_filename = "sof-mt8195.tplg"
