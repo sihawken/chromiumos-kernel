@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b13e7e9_e0fc448d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3320692
+      },
+      "writtenOn": "2024-08-12T06:55:50Z",
+      "side": 1,
+      "message": "Hi Fei, the patch has been updated, Do you have any other comment?\nCan we upstream base on the latest change? thanks",
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
