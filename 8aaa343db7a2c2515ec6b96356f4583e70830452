@@ -16,6 +16,24 @@
       "message": "Please split this into smaller CLs, one CL for each logical change. See crrev/c/5622556 .",
       "revId": "8aaa343db7a2c2515ec6b96356f4583e70830452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ee9dbfc_06e24746",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-08-12T02:36:26Z",
+      "side": 1,
+      "message": "Hi Yunke,\nI split this CL, could you have look at CL:5772198, CL:5776082, CL:5776322, CL:5776223, CL:5775545 and CL:5776423.\nThanks.",
+      "parentUuid": "864fb83c_140fdfc9",
+      "revId": "8aaa343db7a2c2515ec6b96356f4583e70830452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
