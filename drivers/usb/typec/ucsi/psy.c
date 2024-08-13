@@ -70,10 +70,23 @@ static int ucsi_psy_get_status(struct ucsi_connector *con,
 static int ucsi_psy_get_online(struct ucsi_connector *con,
 			       union power_supply_propval *val)
 {
+	bool is_connected_sink = false;
+	bool sink_path_enabled = false;
+
 	val->intval = UCSI_PSY_OFFLINE;
+
 	if (con->status.flags & UCSI_CONSTAT_CONNECTED &&
 	    (con->status.flags & UCSI_CONSTAT_PWR_DIR) == TYPEC_SINK)
+		is_connected_sink = true;
+
+	if (con->ucsi->version < UCSI_VERSION_2_0 ||
+	    UCSI_CONSTAT_SINK_PATH_STATUS(con->status.pwr_status) ==
+		    UCSI_CONSTAT_SINK_PATH_ENABLED)
+		sink_path_enabled = true;
+
+	if (is_connected_sink && sink_path_enabled)
 		val->intval = UCSI_PSY_FIXED_ONLINE;
+
 	return 0;
 }
 
