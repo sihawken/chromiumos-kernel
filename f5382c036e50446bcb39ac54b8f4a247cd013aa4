@@ -33,6 +33,42 @@
       "message": "Should the previous behavior be the default?",
       "revId": "f5382c036e50446bcb39ac54b8f4a247cd013aa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "469e31eb_a7d1f715",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2024-08-13T04:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4c527e3_c255a0d7",
+      "revId": "f5382c036e50446bcb39ac54b8f4a247cd013aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31c57333_ded76921",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2024-08-13T04:26:34Z",
+      "side": 1,
+      "message": "The previous behavior is the default, I\u0027ve added that to the commit message.",
+      "parentUuid": "55318dd8_b1cd56f2",
+      "revId": "f5382c036e50446bcb39ac54b8f4a247cd013aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
