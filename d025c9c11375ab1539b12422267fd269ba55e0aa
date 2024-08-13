@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5440d4ad_2d74042b",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2024-08-13T10:49:17Z",
+      "side": 1,
+      "message": "nit: please put the firmwares in order.",
+      "range": {
+        "startLine": 1335,
+        "startChar": 0,
+        "endLine": 1336,
+        "endChar": 47
+      },
+      "revId": "d025c9c11375ab1539b12422267fd269ba55e0aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
