@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4c527e3_c255a0d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-08-13T03:15:38Z",
+      "side": 1,
+      "message": "What is the runtime configuration? The commit message should mention it.",
+      "revId": "f5382c036e50446bcb39ac54b8f4a247cd013aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55318dd8_b1cd56f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-08-13T03:15:38Z",
+      "side": 1,
+      "message": "Should the previous behavior be the default?",
+      "revId": "f5382c036e50446bcb39ac54b8f4a247cd013aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
