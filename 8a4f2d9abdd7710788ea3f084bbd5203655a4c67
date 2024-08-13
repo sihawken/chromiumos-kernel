@@ -16,6 +16,24 @@
       "message": "you didn\u0027t add the dtb to Makefile?",
       "revId": "8a4f2d9abdd7710788ea3f084bbd5203655a4c67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea12bc03_b9d4b7cb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-skitty-sku3.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 3057273
+      },
+      "writtenOn": "2024-08-13T06:23:01Z",
+      "side": 1,
+      "message": "Hi, Hsin-Yi:\n\nThanks for the info, we have added the Makefile.",
+      "parentUuid": "8ee0b0c7_b8e0dd0b",
+      "revId": "8a4f2d9abdd7710788ea3f084bbd5203655a4c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
