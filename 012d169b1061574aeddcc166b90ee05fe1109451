@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1828dee1_fd91c09b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-14T10:56:25Z",
+      "side": 1,
+      "message": "Sorry for the delayed response.\n\nI think you can start upstreaming after addressing the comments.\n\nHowever, I read the driver again and started wondering if my previous suggestion was wrong - using `fwnode_property_read_bool()` to read a new property e.g. `dongwoon,no-pd-mode-ctrl` looks more aligned with the existing code.\nI\u0027m not sure if reviewers would like the idea of adding a new device data structure... it\u0027s up to you, maybe you can send this version and see reviewers\u0027 feedback.\n\nIn any case, don\u0027t forget to also send this along with a patch for `Documentation/devicetree/bindings/media/i2c/dongwoon,dw9768.yaml` for newly introduced compatible string.",
+      "parentUuid": "56e63cc8_89248a35",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "012d169b1061574aeddcc166b90ee05fe1109451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7520ebda_5c187bd5",
