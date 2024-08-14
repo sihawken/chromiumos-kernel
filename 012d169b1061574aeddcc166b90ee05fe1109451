@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56e63cc8_89248a35",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3320692
+      },
+      "writtenOn": "2024-08-14T09:12:07Z",
+      "side": 1,
+      "message": "Hi Fei, please review again thanks",
+      "parentUuid": "7c37f5b5_89e3195c",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "012d169b1061574aeddcc166b90ee05fe1109451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7520ebda_5c187bd5",
