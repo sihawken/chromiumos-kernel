@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "da8dabc1_72d2d3a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-14T10:43:44Z",
+      "side": 1,
+      "message": "Reviewers will ask \"why\" GT9768 doesn\u0027t need PD mode on/off. Explain it (or at least quote GT9768 spec) in the commit when upstreaming.",
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6b13e7e9_e0fc448d",
@@ -14,6 +31,206 @@
       "writtenOn": "2024-08-12T06:55:50Z",
       "side": 1,
       "message": "Hi Fei, the patch has been updated, Do you have any other comment?\nCan we upstream base on the latest change? thanks",
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3a6d01f_c4d02610",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-14T10:43:44Z",
+      "side": 1,
+      "message": "Drop this and see below.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 2
+      },
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8aba0d9_9196dd99",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-14T10:43:44Z",
+      "side": 1,
+      "message": "`*data`, and move this before the `u32` declarations.",
+      "range": {
+        "startLine": 118,
+        "startChar": 27,
+        "endLine": 118,
+        "endChar": 31
+      },
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df1e658f_df723e20",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-14T10:43:44Z",
+      "side": 1,
+      "message": "Declare this struct before `struct dw9768`",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 6
+      },
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1877009_f4c0282f",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-14T10:43:44Z",
+      "side": 1,
+      "message": "First, the name is a bit too generic. Maybe `dw9768_vcm_data`.\n\nI\u0027d prefer just using a bool to control the behavior over passing an ID, so people don\u0027t need to chain `if (GT9768_ID !\u003d dw9768-\u003echip-\u003eid || GTXXXX_ID !\u003d dw9768-\u003echip-\u003eid || ... )` when extending the list in the future.\n\nI\u0027d write:\n```\nstruct dw9768_vcm_data {\n  bool pd_mode_ctrl;\n};\n```",
+      "range": {
+        "startLine": 122,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 17
+      },
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "106c5639_3a1ef48e",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-14T10:43:44Z",
+      "side": 1,
+      "message": "`if (dw9768-\u003edata-\u003epd_mode_ctrl) {`",
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9bd3fb3_7317067c",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-14T10:43:44Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4dd4c28_84735887",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-14T10:43:44Z",
+      "side": 1,
+      "message": "`.pd_mode_ctrl \u003d true,`",
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c03a85_5503e3b8",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-14T10:43:44Z",
+      "side": 1,
+      "message": "`.pd_mode_ctrl \u003d false,`",
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca3a7479_6d550c76",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-14T10:43:44Z",
+      "side": 1,
+      "message": "`.pd_mode_ctrl \u003d true,`",
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "148eebd9_ebaa4171",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-14T10:43:44Z",
+      "side": 1,
+      "message": "nit: missing a space",
+      "range": {
+        "startLine": 562,
+        "startChar": 56,
+        "endLine": 562,
+        "endChar": 57
+      },
       "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
