@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7918c4bd_8c6961b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3320692
+      },
+      "writtenOn": "2024-08-15T08:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da8dabc1_72d2d3a0",
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6b13e7e9_e0fc448d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 10
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fcde224_548127ac",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 3320692
+      },
+      "writtenOn": "2024-08-15T08:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3a6d01f_c4d02610",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 2
+      },
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8aba0d9_9196dd99",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-08-14T10:43:44Z",
       "side": 1,
       "message": "`*data`, and move this before the `u32` declarations.",
+      "range": {
+        "startLine": 118,
+        "startChar": 27,
+        "endLine": 118,
+        "endChar": 31
+      },
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd38b244_6073dd32",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 3320692
+      },
+      "writtenOn": "2024-08-15T08:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8aba0d9_9196dd99",
       "range": {
         "startLine": 118,
         "startChar": 27,
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cda5d29_2e629d00",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 3320692
+      },
+      "writtenOn": "2024-08-15T08:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df1e658f_df723e20",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 6
+      },
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1877009_f4c0282f",
@@ -117,6 +207,30 @@
       "writtenOn": "2024-08-14T10:43:44Z",
       "side": 1,
       "message": "First, the name is a bit too generic. Maybe `dw9768_vcm_data`.\n\nI\u0027d prefer just using a bool to control the behavior over passing an ID, so people don\u0027t need to chain `if (GT9768_ID !\u003d dw9768-\u003echip-\u003eid || GTXXXX_ID !\u003d dw9768-\u003echip-\u003eid || ... )` when extending the list in the future.\n\nI\u0027d write:\n```\nstruct dw9768_vcm_data {\n  bool pd_mode_ctrl;\n};\n```",
+      "range": {
+        "startLine": 122,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 17
+      },
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b72a9467_bc7797fd",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 3320692
+      },
+      "writtenOn": "2024-08-15T08:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1877009_f4c0282f",
       "range": {
         "startLine": 122,
         "startChar": 1,
@@ -144,6 +258,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa48554_01b1fa0e",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 3320692
+      },
+      "writtenOn": "2024-08-15T08:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "106c5639_3a1ef48e",
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9bd3fb3_7317067c",
@@ -157,6 +289,24 @@
       "writtenOn": "2024-08-14T10:43:44Z",
       "side": 1,
       "message": "ditto",
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996f4ab0_a2bb2f2f",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 3320692
+      },
+      "writtenOn": "2024-08-15T08:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9bd3fb3_7317067c",
       "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -178,6 +328,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7713eba_f924d5eb",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 3320692
+      },
+      "writtenOn": "2024-08-15T08:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4dd4c28_84735887",
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40c03a85_5503e3b8",
@@ -191,6 +359,24 @@
       "writtenOn": "2024-08-14T10:43:44Z",
       "side": 1,
       "message": "`.pd_mode_ctrl \u003d false,`",
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7bb30e0_9bac2e95",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 3320692
+      },
+      "writtenOn": "2024-08-15T08:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40c03a85_5503e3b8",
       "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -212,6 +398,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d6ca02c_6f25e81f",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 3320692
+      },
+      "writtenOn": "2024-08-15T08:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca3a7479_6d550c76",
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "148eebd9_ebaa4171",
@@ -225,6 +429,30 @@
       "writtenOn": "2024-08-14T10:43:44Z",
       "side": 1,
       "message": "nit: missing a space",
+      "range": {
+        "startLine": 562,
+        "startChar": 56,
+        "endLine": 562,
+        "endChar": 57
+      },
+      "revId": "280573b4c4483d6f03ca36e5a1e74e5074f105df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17dcb572_1f90ecb3",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 3320692
+      },
+      "writtenOn": "2024-08-15T08:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "148eebd9_ebaa4171",
       "range": {
         "startLine": 562,
         "startChar": 56,
