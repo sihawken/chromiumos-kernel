@@ -22,6 +22,30 @@
       },
       "revId": "d025c9c11375ab1539b12422267fd269ba55e0aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e42cf5f0_02642a8f",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2024-08-15T03:06:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5440d4ad_2d74042b",
+      "range": {
+        "startLine": 1335,
+        "startChar": 0,
+        "endLine": 1336,
+        "endChar": 47
+      },
+      "revId": "d025c9c11375ab1539b12422267fd269ba55e0aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
