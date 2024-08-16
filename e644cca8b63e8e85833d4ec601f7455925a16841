@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "435b3e16_9e7d7d1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-08-16T16:43:58Z",
+      "side": 1,
+      "message": "All the commits listed that have a `Fixes` tag for this commit have been included as part of this series.",
+      "revId": "e644cca8b63e8e85833d4ec601f7455925a16841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
