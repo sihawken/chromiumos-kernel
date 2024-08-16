@@ -546,7 +546,11 @@ list_set_cancel_gc(struct ip_set *set)
 	struct list_set *map = set->data;
 
 	if (SET_WITH_TIMEOUT(set))
+<<<<<<< HEAD   (ca3d4c Revert "CHROMIUM: i915/dp_link_training: Final failing state)
 		timer_shutdown_sync(&map->gc);
+=======
+		del_timer_sync(&map->gc);
+>>>>>>> BRANCH (aff234 Linux 5.15.165-rc2)
 
 	/* Flush list to drop references to other ipsets */
 	list_set_flush(set);
