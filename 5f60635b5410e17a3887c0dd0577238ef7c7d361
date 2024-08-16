@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6c41a00_7f314a46",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-16T05:55:23Z",
+      "side": 1,
+      "message": "reference: https://www.kernel.org/doc/Documentation/power/runtime_pm.txt",
+      "parentUuid": "e9515607_1230359b",
+      "revId": "5f60635b5410e17a3887c0dd0577238ef7c7d361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd9036c9_2261ccf7",
         "filename": "drivers/i2c/busses/i2c-mt65xx.c",
         "patchSetId": 2
