@@ -17,6 +17,24 @@
       "parentUuid": "2657edc3_b1d2002e",
       "revId": "c0ffc5783abbf4ed382deb83976f54484362f477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff9f641_3b53cfff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-08-16T00:12:38Z",
+      "side": 1,
+      "message": "Thanks Stephen. I also asked it as well.",
+      "parentUuid": "5f8b4661_c0aaa0a8",
+      "revId": "c0ffc5783abbf4ed382deb83976f54484362f477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
