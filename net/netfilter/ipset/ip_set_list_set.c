@@ -546,7 +546,11 @@ list_set_cancel_gc(struct ip_set *set)
 	struct list_set *map = set->data;
 
 	if (SET_WITH_TIMEOUT(set))
+<<<<<<< HEAD   (f8974d CHROMIUM: mm/mglru: Fix uninitialized variable)
 		timer_shutdown_sync(&map->gc);
+=======
+		del_timer_sync(&map->gc);
+>>>>>>> BRANCH (2a66d0 Linux 5.15.165-rc3)
 
 	/* Flush list to drop references to other ipsets */
 	list_set_flush(set);
