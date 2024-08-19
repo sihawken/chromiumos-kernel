@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9c220bc_e4ccdbe8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2024-08-19T14:57:34Z",
+      "side": 1,
+      "message": "these patches don\u0027t fix _all_ of b/360259337. still, the functions in these files are prone to reaching stack limits, so while i can vouch for these helping, seems useful to pick back.",
+      "revId": "e5937501fddf59ea52e4cfd0fe97569508fd98a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
