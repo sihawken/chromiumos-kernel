@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50ae1875_eb7ac35f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-kyogre.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-08-19T21:06:10Z",
+      "side": 1,
+      "message": "newline between nodes.",
+      "revId": "31affffe64f966cc45c32b7a2dae4bae0f35cce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "026aed81_f2c38690",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-kyogre.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-08-19T21:06:10Z",
+      "side": 1,
+      "message": "remove this extra newline",
+      "revId": "31affffe64f966cc45c32b7a2dae4bae0f35cce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
