@@ -16,6 +16,23 @@
       "message": "All the commits listed that have a `Fixes` tag for this commit have been included as part of this series.",
       "revId": "f0403070f18774eb7d1bba8a01ea6aea9626057c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8583e03_b362a419",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2024-08-21T14:06:55Z",
+      "side": 1,
+      "message": "This seems that imported twice. Can you check\ncommit 23a5f9797d6cad693d990486836311d750c4407f\n?",
+      "revId": "f0403070f18774eb7d1bba8a01ea6aea9626057c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
