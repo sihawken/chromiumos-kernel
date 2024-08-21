@@ -16,6 +16,24 @@
       "message": "@jiangzp@google.com - Could you please review this patch ? some minor fixes and improvements based on the feedback from validation. Thanks.",
       "revId": "8ce3ae3e6d45e4ef898c7bc8edcb762a1e9e4b31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f1ac478_22912e5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2024-08-21T16:12:08Z",
+      "side": 1,
+      "message": "Is this patch required for GaP2? Do we need to cherry pick to R128?",
+      "parentUuid": "658b3ea2_6f540249",
+      "revId": "8ce3ae3e6d45e4ef898c7bc8edcb762a1e9e4b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
