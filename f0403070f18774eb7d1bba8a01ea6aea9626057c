@@ -51,6 +51,24 @@
       "parentUuid": "f8583e03_b362a419",
       "revId": "f0403070f18774eb7d1bba8a01ea6aea9626057c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9666caf_1c016f52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-08-21T16:11:19Z",
+      "side": 1,
+      "message": "Never mind, as you pointed out, there\u0027s another commit that was incorrectly backported that removed the set_gid(). OK, these two commits need to be removed from the queue. Thanks!",
+      "parentUuid": "8481a237_1b057e4e",
+      "revId": "f0403070f18774eb7d1bba8a01ea6aea9626057c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
