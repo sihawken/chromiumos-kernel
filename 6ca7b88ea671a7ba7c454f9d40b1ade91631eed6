@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4bdb3c0_084969d9",
+        "filename": "drivers/usb/typec/ucsi/psy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-08-21T00:33:02Z",
+      "side": 1,
+      "message": "`con-\u003etypec_cap.type \u003d\u003d TYPEC_PORT_DRP)`?",
+      "range": {
+        "startLine": 319,
+        "startChar": 12,
+        "endLine": 319,
+        "endChar": 49
+      },
+      "revId": "6ca7b88ea671a7ba7c454f9d40b1ade91631eed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
