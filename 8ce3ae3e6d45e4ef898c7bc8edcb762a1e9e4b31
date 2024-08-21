@@ -34,6 +34,24 @@
       "parentUuid": "658b3ea2_6f540249",
       "revId": "8ce3ae3e6d45e4ef898c7bc8edcb762a1e9e4b31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8d02213_a74ae024",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2024-08-21T16:14:23Z",
+      "side": 1,
+      "message": "Actually we are already at R130. So if the firmware can be qualified for R129, do we need this at R129?",
+      "parentUuid": "2f1ac478_22912e5b",
+      "revId": "8ce3ae3e6d45e4ef898c7bc8edcb762a1e9e4b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
