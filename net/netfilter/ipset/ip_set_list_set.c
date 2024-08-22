@@ -546,7 +546,11 @@ list_set_cancel_gc(struct ip_set *set)
 	struct list_set *map = set->data;
 
 	if (SET_WITH_TIMEOUT(set))
+<<<<<<< HEAD   (6a133d BACKPORT: FROMLIST: wifi: mt76: mt7921: fix a potential scan)
 		timer_shutdown_sync(&map->gc);
+=======
+		del_timer_sync(&map->gc);
+>>>>>>> BRANCH (fa93fa Linux 5.15.165)
 
 	/* Flush list to drop references to other ipsets */
 	list_set_flush(set);

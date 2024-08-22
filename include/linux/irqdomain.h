@@ -143,6 +143,7 @@ struct irq_domain_chip_generic;
  * @mutex:	Domain lock, hierarchical domains use root domain's lock
  * @root:	Pointer to root domain, or containing structure if non-hierarchical
  *
+<<<<<<< HEAD   (6a133d BACKPORT: FROMLIST: wifi: mt76: mt7921: fix a potential scan)
  * Optional elements:
  * @fwnode:	Pointer to firmware node associated with the irq_domain. Pretty easy
  *		to swap it for the of_node via the irq_domain_get_of_node accessor
@@ -152,6 +153,17 @@ struct irq_domain_chip_generic;
  * @dev:	Pointer to a device that can be utilized for power management
  *		purposes related to the irq domain.
  * @parent:	Pointer to parent irq_domain to support hierarchy irq_domains
+=======
+ * Optional elements
+ * @fwnode: Pointer to firmware node associated with the irq_domain. Pretty easy
+ *          to swap it for the of_node via the irq_domain_get_of_node accessor
+ * @gc: Pointer to a list of generic chips. There is a helper function for
+ *      setting up one or more generic chips for interrupt controllers
+ *      drivers using the generic chip library which uses this pointer.
+ * @dev: Pointer to a device that the domain represent, and that will be
+ *       used for power management purposes.
+ * @parent: Pointer to parent irq_domain to support hierarchy irq_domains
+>>>>>>> BRANCH (fa93fa Linux 5.15.165)
  *
  * Revmap data, used internally by the irq domain code:
  * @revmap_size:	Size of the linear map table @revmap[]
@@ -169,10 +181,17 @@ struct irq_domain {
 	struct irq_domain		*root;
 
 	/* Optional data */
+<<<<<<< HEAD   (6a133d BACKPORT: FROMLIST: wifi: mt76: mt7921: fix a potential scan)
 	struct fwnode_handle		*fwnode;
 	enum irq_domain_bus_token	bus_token;
 	struct irq_domain_chip_generic	*gc;
 	struct device			*dev;
+=======
+	struct fwnode_handle *fwnode;
+	enum irq_domain_bus_token bus_token;
+	struct irq_domain_chip_generic *gc;
+	struct device *dev;
+>>>>>>> BRANCH (fa93fa Linux 5.15.165)
 #ifdef	CONFIG_IRQ_DOMAIN_HIERARCHY
 	struct irq_domain		*parent;
 #endif
