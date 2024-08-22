@@ -87,6 +87,24 @@
       "message": "Hi Kiran, Rex kernel has been uprev\u0027d to 6.6 from R129-15970.0.0. So please cherry pick this to 6.6. Do we still need this on 6.1?",
       "revId": "8ce3ae3e6d45e4ef898c7bc8edcb762a1e9e4b31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c533db72_5e2e7658",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426323
+      },
+      "writtenOn": "2024-08-22T12:46:48Z",
+      "side": 1,
+      "message": "Hi @jiangzp@google.com, I prefer to have it on 6.1 as well as the initial patch is already merged on 6.1 so that we have clean set of patches for this feature. I will cherry-pick to 6.6 as well. Thanks.",
+      "parentUuid": "d9d79d45_0b48521a",
+      "revId": "8ce3ae3e6d45e4ef898c7bc8edcb762a1e9e4b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
