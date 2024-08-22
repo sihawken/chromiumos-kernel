@@ -52,6 +52,24 @@
       "parentUuid": "2f1ac478_22912e5b",
       "revId": "8ce3ae3e6d45e4ef898c7bc8edcb762a1e9e4b31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fbf0bf3_56fad89e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426323
+      },
+      "writtenOn": "2024-08-22T06:42:45Z",
+      "side": 1,
+      "message": "This is required for GaP2. We need this patch for R128, R129 and R130. Firmware is already having BRDS support.  Now driver is supporting BRDS feature.",
+      "parentUuid": "f8d02213_a74ae024",
+      "revId": "8ce3ae3e6d45e4ef898c7bc8edcb762a1e9e4b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
