@@ -16,6 +16,24 @@
       "message": "I don\u0027t see any changes in v5.15.165 touch kernel/sched/fair_eevdf.c, did I miss something?",
       "revId": "cf327252edfe10ffb4b3e678f43943821d7cf708",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e536f6_ef6cd1d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2024-08-22T16:57:36Z",
+      "side": 1,
+      "message": "I made these two changes:\n1. kernel/sched/fair_eevdf.c - updated it as per kernel/sched/fair.c\n2. drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.h - added the missing header\n\nThere is merge conflict now because of this missing change crrev/c/3289646",
+      "parentUuid": "f09c9ef7_e3351fec",
+      "revId": "cf327252edfe10ffb4b3e678f43943821d7cf708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
