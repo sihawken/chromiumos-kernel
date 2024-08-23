@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "794fdbaf_2a8c66cd",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-23T06:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64e02756_12d4a82f",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 29
+      },
+      "revId": "5f60635b5410e17a3887c0dd0577238ef7c7d361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9515607_1230359b",
@@ -59,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a4a088_abcd4eb4",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-23T06:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6c41a00_7f314a46",
+      "revId": "5f60635b5410e17a3887c0dd0577238ef7c7d361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd9036c9_2261ccf7",
@@ -72,6 +114,30 @@
       "writtenOn": "2024-08-16T05:54:15Z",
       "side": 1,
       "message": "This should be either clk_bulk_disable() or clk_bulk_disable_unprepare().\n\nAnd I feel it\u0027s unnecessary to do unprepare/prepare every time calling suspend/resume.\n\nI could be wrong (so check again with your HW DE or peer), but I guess the clk workflow should be like:\n\n1. clk_bulk_prepare() in probe function (so prepare once only throughout the driver life cycle)\n2. clk_bulk_enable() in resume function, and clk_bulk_disable() in suspend function()\n3. clocks are needed for I2C HW init, so manually calling resume -\u003e  mtk_i2c_init_hw() -\u003e suspend\n4. clk_bulk_unprepare() on remove function\n\nto avoid unnecessary (I guess?) prepare/unprepare during I2C transfer.",
+      "range": {
+        "startLine": 1365,
+        "startChar": 1,
+        "endLine": 1365,
+        "endChar": 19
+      },
+      "revId": "5f60635b5410e17a3887c0dd0577238ef7c7d361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80491f52_6af46b19",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-23T06:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd9036c9_2261ccf7",
       "range": {
         "startLine": 1365,
         "startChar": 1,
@@ -99,6 +165,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02248aeb_ee4d11ee",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-23T06:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eabffc1c_96b0adc0",
+      "revId": "5f60635b5410e17a3887c0dd0577238ef7c7d361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb43b4b0_81d64c0f",
@@ -112,6 +196,24 @@
       "writtenOn": "2024-08-16T05:54:15Z",
       "side": 1,
       "message": "I think this is an unbalanced PM runtime put. \nPM runtime enable doesn\u0027t mean you get a PM usage counter. The only place it gets a PM usage counter is when doing I2C transfer, and it always put the counter before exiting.",
+      "revId": "5f60635b5410e17a3887c0dd0577238ef7c7d361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08e11cd2_95674c40",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1535,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-23T06:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb43b4b0_81d64c0f",
       "revId": "5f60635b5410e17a3887c0dd0577238ef7c7d361",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

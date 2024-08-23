@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0c723f2_29472cad",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-23T06:53:04Z",
+      "side": 1,
+      "message": "Don\u0027t change the file to executable. Run `git update-index --chmod\u003d-x drivers/i2c/busses/i2c-mt65xx.c`",
+      "revId": "1c2d221634d95153c9040c0afef66d7944005e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d1a5bb8_07a13b6f",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-23T06:53:04Z",
+      "side": 1,
+      "message": "nit: only one line in if branch, so drop the braces.",
+      "range": {
+        "startLine": 1359,
+        "startChar": 29,
+        "endLine": 1359,
+        "endChar": 31
+      },
+      "revId": "1c2d221634d95153c9040c0afef66d7944005e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea68516d_1da2ddb5",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-23T06:53:04Z",
+      "side": 1,
+      "message": "nit: `ret \u003c 0` to be consistent.",
+      "range": {
+        "startLine": 1380,
+        "startChar": 5,
+        "endLine": 1380,
+        "endChar": 8
+      },
+      "revId": "1c2d221634d95153c9040c0afef66d7944005e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c279c6f1_55671a40",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-23T06:53:04Z",
+      "side": 1,
+      "message": "Add\n\n```\n\t\tif (i2c-\u003eadap.bus_regulator)\n\t\t\tregulator_disable(i2c-\u003eadap.bus_regulator);\n```",
+      "revId": "1c2d221634d95153c9040c0afef66d7944005e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9896842a_b29ab236",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-23T06:53:04Z",
+      "side": 1,
+      "message": "mtk_i2c_runtime_resume() prints error, so no need to dev_err() again. Just\n\n```\ngoto err_clk_bulk_unprepare;\n```",
+      "range": {
+        "startLine": 1498,
+        "startChar": 14,
+        "endLine": 1502,
+        "endChar": 2
+      },
+      "revId": "1c2d221634d95153c9040c0afef66d7944005e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3076e4b2_a92acaca",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-23T06:53:04Z",
+      "side": 1,
+      "message": "```\ngoto err_clk_bulk_unprepare;\n```",
+      "range": {
+        "startLine": 1512,
+        "startChar": 0,
+        "endLine": 1513,
+        "endChar": 13
+      },
+      "revId": "1c2d221634d95153c9040c0afef66d7944005e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7b50c94_cae1552e",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1522,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-23T06:53:04Z",
+      "side": 1,
+      "message": "```\ngoto err_pm_runtime_disable;\n```",
+      "revId": "1c2d221634d95153c9040c0afef66d7944005e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5baef253_818731a4",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-23T06:53:04Z",
+      "side": 1,
+      "message": "```\nerr_pm_runtime_disable:\n\tpm_runtime_disable(\u0026pdev-\u003edev);\nerr_clk_bulk_unprepare:\n\tclk_bulk_unprepare(I2C_MT65XX_CLK_MAX, i2c-\u003eclocks);\n```\n\nUse the right order and specific tags for the error handling paths.",
+      "range": {
+        "startLine": 1526,
+        "startChar": 0,
+        "endLine": 1528,
+        "endChar": 32
+      },
+      "revId": "1c2d221634d95153c9040c0afef66d7944005e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23cb8e83_60662848",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1540,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-23T06:53:04Z",
+      "side": 1,
+      "message": "nit: move this before clk_bulk_unprepare() to match the order in probe function.",
+      "revId": "1c2d221634d95153c9040c0afef66d7944005e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

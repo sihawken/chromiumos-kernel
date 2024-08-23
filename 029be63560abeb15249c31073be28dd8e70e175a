@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b29cf9d_c79c9e9d",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1452,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-23T06:53:04Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "552f55cc_f4ddf03d",
+      "revId": "029be63560abeb15249c31073be28dd8e70e175a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "397ec7fe_9d2f1678",
