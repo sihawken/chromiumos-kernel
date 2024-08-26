@@ -51,6 +51,24 @@
       "message": "so this is also needed, in addition to pm_runtime_disable()",
       "revId": "029be63560abeb15249c31073be28dd8e70e175a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1606a345_98ddda43",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-26T06:53:04Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "397ec7fe_9d2f1678",
+      "revId": "029be63560abeb15249c31073be28dd8e70e175a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
