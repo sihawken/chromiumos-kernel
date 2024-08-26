@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1567f566_ad3eae20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2024-08-26T11:24:37Z",
+      "side": 1,
+      "message": "@chris.lu@mediatek.corp-partner.google.com\n\nPlease check the below build error. Thanks!\n```\nIn file included from /mnt/host/source/src/third_party/kernel/v6.6/drivers/bluetooth/btusb.c:28:\n/mnt/host/source/src/third_party/kernel/v6.6/drivers/bluetooth/btmtk.h:232:12: error: \n      unused function \u0027btmtk_setup_firmware_79xx\u0027 [-Werror,-Wunused-function]\n  232 | static int btmtk_setup_firmware_79xx(struct hci_dev *hdev,  CC [M]  drivers/soundwire/master.o\n const char *fwname,\n      |            ^~~~~~~~~~~~~~~~~~~~~~~~~\n/mnt/host/source/src/third_party/kernel/v6.6/drivers/bluetooth/btmtk.h:238:12: error: \n      unused function \u0027btmtk_setup_firmware\u0027 [-Werror,-Wunused-function]\n  238 | static int btmtk_setup_firmware(struct hci_dev *hdev, const char *fwname,\n      |            ^~~~~~~~~~~~~~~~~~~~\n/mnt/host/source/src/third_party/kernel/v6.6/drivers/bluetooth/btmtk.h:248:12: error: \n      unused function \u0027btmtk_register_coredump\u0027 [-Werror,-Wunused-function]\n  248 | static int btmtk_register_coredump(struct hci_dev *hdev, const char *name,\n      |            ^~~~~~~~~~~~~~~~~~~~~~~\n/mnt/host/source/src/third_party/kernel/v6.6/drivers/bluetooth/btmtk.h:254:12: error: \n      unused function \u0027btmtk_process_coredump\u0027 [-Werror,-Wunused-function]\n  254 | static int btmtk_process_coredump(struct hci_dev *hdev, struct sk_buff *skb)\n      |            ^~~~~~~~~~~~~~~~~~~~~~\n/mnt/host/source/src/third_party/kernel/v6.6/drivers/bluetooth/btmtk.h:269:12: error: \n      unused function \u0027btmtk_usb_reg_read\u0027 [-Werror,-Wunused-function]\n  269 | static int btmtk_usb_reg_read(struct hci_dev *hdev, u32 reg, u32 *val)\n      |            ^~~~~~~~~~~~~~~~~~\n5 errors generated.\nmake[5]: *** [/mnt/ho\n```",
+      "revId": "40ab53b278339fab648c70ce2c76f959ad18e31a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
