@@ -34,6 +34,24 @@
       "parentUuid": "1567f566_ad3eae20",
       "revId": "40ab53b278339fab648c70ce2c76f959ad18e31a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d92d8d_19b5d5de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2024-08-27T03:07:39Z",
+      "side": 1,
+      "message": "This happens when building kernel 6.6 for non-MTK project. One possible way to repro locally is\n```\nsetup_board --board\u003dstrongbad\ncros workon --board\u003dstrongbad start chromeos-kernel-6_6\nemerge-strongbad chromeos-kernel-6_6\n```\n\nWith the above backports the issue still exists.",
+      "parentUuid": "c6134dd0_7a44d82e",
+      "revId": "40ab53b278339fab648c70ce2c76f959ad18e31a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
