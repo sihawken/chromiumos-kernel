@@ -16,6 +16,24 @@
       "message": "IMO we _shouldn\u0027t_ do it this way. Instead, we should wipe out all the downstream dts and re-pick what\u0027s upstream.\n\nLanding this as a stopgap in \u003chttps://r.android.com/3237025\u003e made sense since there were people actively hitting it. I don\u0027t _think_ the stopgap makes as much sense in chromeos-6.6. There, we should focus on the more correct solution. Once we have the correct solution we should apply that to `android15-6.6-desktop`.\n\nIf you think there\u0027s a reason we need the stopgap in `chromeos-6.6` then I\u0027m not dead-set on blocking this--I just want to make sure we\u0027re moving in the fight direction.",
       "revId": "275bea244713ec09f1456297a5026f5045107a57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87bdf2e8_b73c1f34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3498113
+      },
+      "writtenOn": "2024-08-27T05:45:26Z",
+      "side": 1,
+      "message": "Thank you for the comment. To be honest, I haven\u0027t given much thought to this change, I simply cherry-picked your commits and verified that it gets the job done and fixes the issue. Let me come back to you either with a justification for this change or with a more refined approach.",
+      "parentUuid": "38fab516_c1a57bf6",
+      "revId": "275bea244713ec09f1456297a5026f5045107a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
