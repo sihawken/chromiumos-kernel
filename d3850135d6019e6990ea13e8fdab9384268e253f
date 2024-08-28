@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b74b41_04cfbc9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559497
+      },
+      "writtenOn": "2024-08-28T02:00:16Z",
+      "side": 1,
+      "message": "Teliks is about to start DVT build. Maybe the factory will encounter the problem that mt7921 cannot scan APs. Can we merge it first?",
+      "revId": "d3850135d6019e6990ea13e8fdab9384268e253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
