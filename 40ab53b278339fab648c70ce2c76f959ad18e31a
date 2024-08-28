@@ -88,6 +88,24 @@
       "parentUuid": "dca5f3bc_0fc36a60",
       "revId": "40ab53b278339fab648c70ce2c76f959ad18e31a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b35e836_47123a45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2024-08-28T09:04:07Z",
+      "side": 1,
+      "message": "Confirmed that this fixes the build error. Thanks!",
+      "parentUuid": "0d8213ac_4430d7b8",
+      "revId": "40ab53b278339fab648c70ce2c76f959ad18e31a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
