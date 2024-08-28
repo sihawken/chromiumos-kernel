@@ -70,6 +70,24 @@
       "parentUuid": "77d92d8d_19b5d5de",
       "revId": "40ab53b278339fab648c70ce2c76f959ad18e31a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d8213ac_4430d7b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2024-08-28T08:35:41Z",
+      "side": 1,
+      "message": "Please fix this issue with 5820934\n\nI\u0027ve run with it and built pass locally.",
+      "parentUuid": "dca5f3bc_0fc36a60",
+      "revId": "40ab53b278339fab648c70ce2c76f959ad18e31a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
