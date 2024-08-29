@@ -574,9 +574,12 @@ int chmod_common(const struct path *path, umode_t mode)
 	struct iattr newattrs;
 	int error;
 
+	trace_cros_chmod_common_enter(path, mode);
 	error = mnt_want_write(path->mnt);
-	if (error)
+	if (error) {
+		trace_cros_chmod_common_exit(path, mode, error);
 		return error;
+	}
 retry_deleg:
 	inode_lock(inode);
 	error = security_path_chmod(path, mode);
@@ -593,6 +596,7 @@ out_unlock:
 			goto retry_deleg;
 	}
 	mnt_drop_write(path->mnt);
+	trace_cros_chmod_common_exit(path, mode, error);
 	return error;
 }
 
@@ -651,6 +655,7 @@ int chown_common(const struct path *path, uid_t user, gid_t group)
 	struct iattr newattrs;
 	kuid_t uid;
 	kgid_t gid;
+	trace_cros_chown_common_enter(path, user, group);
 
 	uid = make_kuid(current_user_ns(), user);
 	gid = make_kgid(current_user_ns(), group);
@@ -658,14 +663,18 @@ int chown_common(const struct path *path, uid_t user, gid_t group)
 retry_deleg:
 	newattrs.ia_valid =  ATTR_CTIME;
 	if (user != (uid_t) -1) {
-		if (!uid_valid(uid))
+		if (!uid_valid(uid)) {
+			trace_cros_chown_common_exit(path, user, group, -EINVAL);
 			return -EINVAL;
+		}
 		newattrs.ia_valid |= ATTR_UID;
 		newattrs.ia_uid = uid;
 	}
 	if (group != (gid_t) -1) {
-		if (!gid_valid(gid))
+		if (!gid_valid(gid)) {
+			trace_cros_chown_common_exit(path, user, group, -EINVAL);
 			return -EINVAL;
+		}
 		newattrs.ia_valid |= ATTR_GID;
 		newattrs.ia_gid = gid;
 	}
@@ -682,6 +691,7 @@ retry_deleg:
 		if (!error)
 			goto retry_deleg;
 	}
+	trace_cros_chown_common_exit(path, user, group, error);
 	return error;
 }
 

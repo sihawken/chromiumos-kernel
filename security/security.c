@@ -972,18 +972,12 @@ int security_sb_statfs(struct dentry *dentry)
 int security_sb_mount(const char *dev_name, const struct path *path,
                        const char *type, unsigned long flags, void *data)
 {
-	int ret = call_int_hook(sb_mount, 0, dev_name, path, type, flags, data);
-
-	trace_cros_security_sb_mount_exit(dev_name, path, type, flags, data, ret);
-	return ret;
+	return call_int_hook(sb_mount, 0, dev_name, path, type, flags, data);
 }
 
 int security_sb_umount(struct vfsmount *mnt, int flags)
 {
-	int ret = call_int_hook(sb_umount, 0, mnt, flags);
-
-	trace_cros_security_sb_umount_exit(mnt, flags, ret);
-	return ret;
+	return call_int_hook(sb_umount, 0, mnt, flags);
 }
 
 int security_sb_pivotroot(const struct path *old_path, const struct path *new_path)
