@@ -16,6 +16,24 @@
       "message": "Here intel_psr_compute_config() in intel_mst.c file is not part of the upstream patch, can we avoid this backport by pulling in the patch that perhaps adds that?",
       "revId": "f4536d5b462645a1eb1f9000b0effcef99f1302f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3a735b4_4a700a92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546674
+      },
+      "writtenOn": "2024-08-29T04:58:51Z",
+      "side": 1,
+      "message": "Hi Manasi,\nintel_psr_compute_config() Is part of original UPSTREAM patch.\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003db8cf5b5d266ec20e1ab90f38c8d779c669c2d219",
+      "parentUuid": "8d5e5ea9_44275e44",
+      "revId": "f4536d5b462645a1eb1f9000b0effcef99f1302f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
