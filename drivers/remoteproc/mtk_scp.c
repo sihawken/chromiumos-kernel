@@ -639,8 +639,8 @@ static int scp_start(struct rproc *rproc)
 
 	if (ret == 0) {
 		dev_err(dev, "wait SCP initialization timeout!\n");
-		ret = -ETIME;
-		goto stop;
+		//ret = -ETIME;
+		//goto stop;
 	}
 	if (ret == -ERESTARTSYS) {
 		dev_err(dev, "wait SCP interrupted by a signal!\n");
