@@ -51,6 +51,24 @@
       "message": "Remove this whitespace",
       "revId": "f4536d5b462645a1eb1f9000b0effcef99f1302f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4775728_5c9a50bf",
+        "filename": "drivers/gpu/drm/i915/display/intel_dp_mst.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1546674
+      },
+      "writtenOn": "2024-08-31T04:50:05Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "6933bd2f_a2fb1da6",
+      "revId": "f4536d5b462645a1eb1f9000b0effcef99f1302f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
