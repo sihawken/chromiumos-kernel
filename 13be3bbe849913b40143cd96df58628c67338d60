@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b51ebe4_07d86289",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-09-03T11:25:02Z",
+      "side": 1,
+      "message": "nit: Gerrit\u0027s commit message width is 72 characters. It\u0027s probably fine as many script-generated commits also exceed this limit though.",
+      "revId": "13be3bbe849913b40143cd96df58628c67338d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "560fe4a6_1c95f907",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-09-03T11:25:02Z",
+      "side": 1,
+      "message": "Just wondering: is Baylibre working on upstreaming mt8188\u0027s SVS?",
+      "revId": "13be3bbe849913b40143cd96df58628c67338d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
