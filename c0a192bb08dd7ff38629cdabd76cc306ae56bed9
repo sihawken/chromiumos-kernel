@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3515fb38_4c818cc6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-09-03T14:13:45Z",
+      "side": 1,
+      "message": "nit: upstream style guidelines [1] say `status` should be the last property. That would make your diff one line less.\n\n[1] https://docs.kernel.org/devicetree/bindings/dts-coding-style.html",
+      "range": {
+        "startLine": 372,
+        "startChar": 1,
+        "endLine": 372,
+        "endChar": 17
+      },
+      "revId": "c0a192bb08dd7ff38629cdabd76cc306ae56bed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
