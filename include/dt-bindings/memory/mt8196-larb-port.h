@@ -1,14 +1,14 @@
-/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
+/* SPDX-License-Identifier: GPL-2.0 */
 /*
- * Copyright (c) 2023 MediaTek Inc.
- * Author: Mingyuan Ma <mingyuan.ma@mediatek.com>
+ * Copyright (c) 2025 MediaTek Inc.
+ * Author: Kyrie Wu <kyrie.wu@mediatek.com>
  */
 
-#ifndef _DTS_IOMMU_PORT_MT8196_H_
-#define _DTS_IOMMU_PORT_MT8196_H_
+#ifndef __DTS_IOMMU_PORT_MT6991_H__
+#define __DTS_IOMMU_PORT_MT6991_H__
 
-#define MTK_M4U_PORT_ID(tab, dom, larb, port)	(((tab & 0x3) << 20) | ((dom & 0xf) << 16) |\
-						((larb & 0x3f) << 5) | (port & 0x1f))
+#include <dt-bindings/memory/mtk-memory-port.h>
+
 #define MTK_SMMU_PORT_ID(larb, port)		(MTK_M4U_PORT_ID(0, 0, larb, port))
 
 /* Larb0 -- 13 */
@@ -327,7 +327,7 @@
 #define SMMU_L19_P11_DVGF_WT			MTK_SMMU_PORT_ID(19, 11)
 #define SMMU_L19_P12_STG_WR			MTK_SMMU_PORT_ID(19, 12)
 #define SMMU_L19_P13_YUV_FUS_STG		MTK_SMMU_PORT_ID(19, 13)
-#define SMMU_L19_P14_YUV_LA_STG			MTK_SMMU_PORT_ID(19, 14)
+#define SMMU_L19_P14_YUV_LA_STG 		MTK_SMMU_PORT_ID(19, 14)
 
 /* Larb20 -- 15 */
 #define SMMU_L20_P0_OVL_RDMA4_HDR		MTK_SMMU_PORT_ID(20, 0)
@@ -847,4 +847,4 @@
 #define SMMU_L49_GCE_D				MTK_SMMU_PORT_ID(49, 1)
 #define SMMU_L49_GCE_M				MTK_SMMU_PORT_ID(49, 2)
 
-#endif /* _DTS_IOMMU_PORT_MT8196_H_ */
+#endif /* _DTS_IOMMU_PORT_MT6991_H_ */
