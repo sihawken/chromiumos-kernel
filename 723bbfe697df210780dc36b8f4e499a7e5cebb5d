@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fbbe5d2_01370037",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-09-03T11:18:30Z",
+      "side": 1,
+      "message": "Same as the comment for mt8192 patch, maybe mention that it\u0027s because the estimated `sustainable-power` is too small/conservative?",
+      "range": {
+        "startLine": 10,
+        "startChar": 44,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "723bbfe697df210780dc36b8f4e499a7e5cebb5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
