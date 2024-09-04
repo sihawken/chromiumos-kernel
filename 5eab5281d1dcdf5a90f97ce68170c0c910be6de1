@@ -16,6 +16,24 @@
       "message": "Sorry, I\u0027m a bit confused.\nIs the bugfix in this CL or is this an exact reland of the broken CL?\nIf it\u0027s the former, maybe it should be in a separate commit, so that it can be reviewed more easily. If it\u0027s the latter, where is the fix?",
       "revId": "5eab5281d1dcdf5a90f97ce68170c0c910be6de1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f92d1eb_3d27dfae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2024-09-04T23:57:00Z",
+      "side": 1,
+      "message": "This patch contains the bugfix. Patchset 1 is a direct reland of the orignal CL, so you can view the changes by changing the diff to compare against Patchset 1 instead of base (http://crrev.com/c/5829593/1..4).",
+      "parentUuid": "84edfd8a_898f5aa7",
+      "revId": "5eab5281d1dcdf5a90f97ce68170c0c910be6de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
