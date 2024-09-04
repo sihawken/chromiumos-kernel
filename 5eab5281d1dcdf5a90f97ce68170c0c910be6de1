@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84edfd8a_898f5aa7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-09-04T13:58:35Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m a bit confused.\nIs the bugfix in this CL or is this an exact reland of the broken CL?\nIf it\u0027s the former, maybe it should be in a separate commit, so that it can be reviewed more easily. If it\u0027s the latter, where is the fix?",
+      "revId": "5eab5281d1dcdf5a90f97ce68170c0c910be6de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
