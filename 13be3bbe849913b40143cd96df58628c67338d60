@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5f84183_690895f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-09-04T03:28:09Z",
+      "side": 1,
+      "message": "Thanks for catching, I\u0027ll fix it.",
+      "parentUuid": "3b51ebe4_07d86289",
+      "revId": "13be3bbe849913b40143cd96df58628c67338d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "560fe4a6_1c95f907",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-09-03T11:25:02Z",
       "side": 1,
       "message": "Just wondering: is Baylibre working on upstreaming mt8188\u0027s SVS?",
+      "revId": "13be3bbe849913b40143cd96df58628c67338d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "330fe853_d9d5afe6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-09-04T03:28:09Z",
+      "side": 1,
+      "message": "Probably not. The platform configs are in the SVS driver, I can upstream the SVS node along with other patches.",
+      "parentUuid": "560fe4a6_1c95f907",
       "revId": "13be3bbe849913b40143cd96df58628c67338d60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
