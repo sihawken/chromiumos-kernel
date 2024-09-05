@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b2fb78e_9fec2d5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-09-05T18:29:19Z",
+      "side": 1,
+      "message": "Soft -1 (ignore if you have to) since I don\u0027t see why this can\u0027t be at least FROMLIST. See my comment in the `UPSTREAM-TASK` bug.",
+      "revId": "8e04e8a4cd5cc4927e427950d0d1ba4bb48d8f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
