@@ -30,13 +30,23 @@
  * DPU_DEBUG - macro for kms/plane/crtc/encoder/connector logs
  * @fmt: Pointer to format string
  */
+<<<<<<< HEAD   (a2ade9 CHROMIUM: arm64: dts: mt8188: Drop bogus DSI node address ra)
 #define DPU_DEBUG(fmt, ...) DRM_DEBUG_KMS(fmt, ##__VA_ARGS__)
+=======
+#define DPU_DEBUG(fmt, ...)                                                \
+	DRM_DEBUG_DRIVER(fmt, ##__VA_ARGS__)
+>>>>>>> BRANCH (311d85 Linux 6.1.107)
 
 /**
  * DPU_DEBUG_DRIVER - macro for hardware driver logging
  * @fmt: Pointer to format string
  */
+<<<<<<< HEAD   (a2ade9 CHROMIUM: arm64: dts: mt8188: Drop bogus DSI node address ra)
 #define DPU_DEBUG_DRIVER(fmt, ...) DRM_DEBUG_DRIVER(fmt, ##__VA_ARGS__)
+=======
+#define DPU_DEBUG_DRIVER(fmt, ...)                                         \
+	DRM_DEBUG_DRIVER(fmt, ##__VA_ARGS__)
+>>>>>>> BRANCH (311d85 Linux 6.1.107)
 
 #define DPU_ERROR(fmt, ...) DRM_ERROR(fmt, ##__VA_ARGS__)
 #define DPU_ERROR_RATELIMITED(fmt, ...) pr_err_ratelimited("[dpu error]" fmt, ##__VA_ARGS__)

@@ -56,8 +56,11 @@ enum scan_result {
 	SCAN_TRUNCATED,
 	SCAN_PAGE_HAS_PRIVATE,
 	SCAN_STORE_FAILED,
+<<<<<<< HEAD   (a2ade9 CHROMIUM: arm64: dts: mt8188: Drop bogus DSI node address ra)
 	SCAN_COPY_MC,
 	SCAN_PAGE_FILLED,
+=======
+>>>>>>> BRANCH (311d85 Linux 6.1.107)
 };
 
 #define CREATE_TRACE_POINTS
@@ -1921,6 +1924,19 @@ static int collapse_file(struct mm_struct *mm, unsigned long addr,
 					result = SCAN_FAIL;
 					goto xa_locked;
 				}
+<<<<<<< HEAD   (a2ade9 CHROMIUM: arm64: dts: mt8188: Drop bogus DSI node address ra)
+=======
+				xas_store(&xas, hpage);
+				if (xas_error(&xas)) {
+					/* revert shmem_charge performed
+					 * in the previous condition
+					 */
+					mapping->nrpages--;
+					shmem_uncharge(mapping->host, 1);
+					result = SCAN_STORE_FAILED;
+					goto xa_locked;
+				}
+>>>>>>> BRANCH (311d85 Linux 6.1.107)
 				nr_none++;
 				continue;
 			}
@@ -2073,6 +2089,17 @@ static int collapse_file(struct mm_struct *mm, unsigned long addr,
 		 * Accumulate the pages that are being collapsed.
 		 */
 		list_add_tail(&page->lru, &pagelist);
+<<<<<<< HEAD   (a2ade9 CHROMIUM: arm64: dts: mt8188: Drop bogus DSI node address ra)
+=======
+
+		/* Finally, replace with the new page. */
+		xas_store(&xas, hpage);
+		/* We can't get an ENOMEM here (because the allocation happened before)
+		 * but let's check for errors (XArray implementation can be
+		 * changed in the future)
+		 */
+		WARN_ON_ONCE(xas_error(&xas));
+>>>>>>> BRANCH (311d85 Linux 6.1.107)
 		continue;
 out_unlock:
 		unlock_page(page);
@@ -2095,6 +2122,23 @@ out_unlock:
 		}
 	}
 
+<<<<<<< HEAD   (a2ade9 CHROMIUM: arm64: dts: mt8188: Drop bogus DSI node address ra)
+=======
+	if (nr_none) {
+		__mod_lruvec_page_state(hpage, NR_FILE_PAGES, nr_none);
+		/* nr_none is always 0 for non-shmem. */
+		__mod_lruvec_page_state(hpage, NR_SHMEM, nr_none);
+	}
+
+	/* Join all the small entries into a single multi-index entry */
+	xas_set_order(&xas, start, HPAGE_PMD_ORDER);
+	xas_store(&xas, hpage);
+	/* Here we can't get an ENOMEM (because entries were
+	 * previously allocated) But let's check for errors
+	 * (XArray implementation can be changed in the future)
+	 */
+	WARN_ON_ONCE(xas_error(&xas));
+>>>>>>> BRANCH (311d85 Linux 6.1.107)
 xa_locked:
 	xas_unlock_irq(&xas);
 xa_unlocked:

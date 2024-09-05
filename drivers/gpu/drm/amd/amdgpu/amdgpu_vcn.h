@@ -281,9 +281,13 @@ struct amdgpu_vcn {
 
 	struct ras_common_if    *ras_if;
 	struct amdgpu_vcn_ras   *ras;
+<<<<<<< HEAD   (a2ade9 CHROMIUM: arm64: dts: mt8188: Drop bogus DSI node address ra)
 
 	uint16_t inst_mask;
 	uint8_t	num_inst_per_aid;
+=======
+	bool using_unified_queue;
+>>>>>>> BRANCH (311d85 Linux 6.1.107)
 };
 
 struct amdgpu_fw_shared_rb_ptrs_struct {

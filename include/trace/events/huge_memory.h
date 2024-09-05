@@ -37,9 +37,13 @@
 	EM( SCAN_CGROUP_CHARGE_FAIL,	"ccgroup_charge_failed")	\
 	EM( SCAN_TRUNCATED,		"truncated")			\
 	EM( SCAN_PAGE_HAS_PRIVATE,	"page_has_private")		\
+<<<<<<< HEAD   (a2ade9 CHROMIUM: arm64: dts: mt8188: Drop bogus DSI node address ra)
 	EM( SCAN_STORE_FAILED,		"store_failed")			\
 	EM( SCAN_COPY_MC,		"copy_poisoned_page")		\
 	EMe(SCAN_PAGE_FILLED,		"page_filled")
+=======
+	EMe(SCAN_STORE_FAILED,		"store_failed")
+>>>>>>> BRANCH (311d85 Linux 6.1.107)
 
 #undef EM
 #undef EMe
