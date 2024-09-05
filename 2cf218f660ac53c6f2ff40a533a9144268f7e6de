@@ -22,6 +22,30 @@
       },
       "revId": "2cf218f660ac53c6f2ff40a533a9144268f7e6de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a1c02c2_4df05628",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada-spherion-r0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-09-05T08:08:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1398245_8a020ea1",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 31
+      },
+      "revId": "2cf218f660ac53c6f2ff40a533a9144268f7e6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
