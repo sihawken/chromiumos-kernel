@@ -11,14 +11,24 @@
 
 #include <linux/clk.h>
 #include <linux/interrupt.h>
+#include <linux/pm_opp.h>
+#include <linux/regulator/consumer.h>
 #include <media/v4l2-ctrls.h>
 #include <media/v4l2-device.h>
 #include <media/v4l2-fh.h>
 #include <media/videobuf2-v4l2.h>
+#if IS_ENABLED(CONFIG_MTK_MMDVFS)
+#include <soc/mediatek/mmdvfs_v3.h>
+#endif
+#include <soc/mediatek/smi.h>
 
+#include "mtk-interconnect.h"
 #include "mtk_jpeg_dec_hw.h"
 
 #define MTK_JPEG_NAME		"mtk-jpeg"
+
+#define MTK_JPEG_MAX_FREQ		8
+#define MTK_JPEG_MAX_LARB_COUNT		2
 
 #define MTK_JPEG_FMT_FLAG_OUTPUT	BIT(0)
 #define MTK_JPEG_FMT_FLAG_CAPTURE	BIT(1)
@@ -173,6 +183,15 @@ struct mtk_jpegenc_comp_dev {
 	enum mtk_jpeg_hw_state hw_state;
 	/* spinlock protecting the hw device resource */
 	spinlock_t hw_lock;
+
+	struct icc_path *path_y_rdma;
+	struct icc_path *path_c_rdma;
+	struct icc_path *path_qtbl;
+	struct icc_path *path_bsdma;
+	struct regulator *jpeg_reg;
+	struct clk *jpeg_mmdvfs_clk;
+	int freq_cnt;
+	unsigned long freqs[MTK_JPEG_MAX_FREQ];
 };
 
 /**
@@ -200,6 +219,14 @@ struct mtk_jpegdec_comp_dev {
 	enum mtk_jpeg_hw_state hw_state;
 	/* spinlock protecting the hw device resource */
 	spinlock_t hw_lock;
+
+	struct icc_path *jpeg_path_wdma;
+	struct icc_path *jpeg_path_bsdma;
+	struct icc_path *jpeg_path_huff_offset;
+	struct regulator *jpeg_reg;
+	struct clk *jpeg_mmdvfs_clk;
+	int freq_cnt;
+	unsigned long freqs[MTK_JPEG_MAX_FREQ];
 };
 
 /**
