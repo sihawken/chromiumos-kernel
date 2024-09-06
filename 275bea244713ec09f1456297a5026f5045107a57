@@ -34,6 +34,24 @@
       "parentUuid": "38fab516_c1a57bf6",
       "revId": "275bea244713ec09f1456297a5026f5045107a57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c1575d8_0d610370",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3498113
+      },
+      "writtenOn": "2024-09-06T05:37:44Z",
+      "side": 1,
+      "message": "@dianders@chromium.org the current idea is to add the fixes from this patchset here: crrev/c/5817863. The linked patchset is an attempt to clean up and consolidate Corsola dts files for v6.6 branch: align with the upstream on the existing code and contribute upstream any missing pieces discovered on the way. I guess it\u0027s close to what you suggested:\n\u003e Instead, we should wipe out all the downstream dts and re-pick what\u0027s upstream.\n\n(EDIT: sorry, I was sure I published this comment yesterday but I forgot to hit the reply button. I see you\u0027ve already found the changes I added to that Corsola dts cleanup patchset)",
+      "parentUuid": "87bdf2e8_b73c1f34",
+      "revId": "275bea244713ec09f1456297a5026f5045107a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
