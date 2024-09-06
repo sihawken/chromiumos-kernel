@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b6077ce_33152fae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2024-09-06T21:56:45Z",
+      "side": 1,
+      "message": "The 5.15 patch cherry-picked onto the 6.1 branch, minor merge resolutions.",
+      "revId": "b3f60c13ead3247a5aeebc11b8a98fcbc2a71355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
