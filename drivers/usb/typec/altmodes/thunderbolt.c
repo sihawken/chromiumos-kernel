@@ -57,6 +57,8 @@ struct tbt_altmode {
 	struct mutex lock; /* device lock */
 };
 
+static bool tbt_ready(struct typec_altmode *alt);
+
 static int tbt_enter_mode(struct tbt_altmode *tbt)
 {
 	struct typec_altmode *plug = tbt->plug[TYPEC_PLUG_SOP_P];
@@ -200,6 +202,9 @@ static int tbt_altmode_activate(struct typec_altmode *alt, int activate)
 
 	mutex_lock(&tbt->lock);
 
+	if (!tbt_ready(alt))
+		return -ENODEV;
+
 	/* Preventing the user space from entering/exiting the cable alt mode */
 	if (alt != tbt->alt)
 		ret = -EPERM;
@@ -220,25 +225,66 @@ static const struct typec_altmode_ops tbt_altmode_ops = {
 
 static int tbt_altmode_probe(struct typec_altmode *alt)
 {
-	struct typec_altmode *plug;
 	struct tbt_altmode *tbt;
-	int err;
-	int i;
 
 	tbt = devm_kzalloc(&alt->dev, sizeof(*tbt), GFP_KERNEL);
 	if (!tbt)
 		return -ENOMEM;
 
-	/* Thundebolt 3 requires a cable with eMarker */
-	tbt->cable = typec_cable_get(typec_altmode2port(alt));
-	if (!tbt->cable)
-		return -ENODEV;
+	INIT_WORK(&tbt->work, tbt_altmode_work);
+	mutex_init(&tbt->lock);
+	tbt->alt = alt;
 
-	for (i = 0; i < TYPEC_PLUG_SOP_PP + 1; i++) {
-		plug = typec_altmode_get_plug(alt, i);
+	alt->desc = "Thunderbolt3";
+	typec_altmode_set_drvdata(alt, tbt);
+	typec_altmode_set_ops(alt, &tbt_altmode_ops);
+
+	if (tbt_ready(alt)) {
+		if (tbt->plug[TYPEC_PLUG_SOP_PP])
+			tbt->state = TBT_STATE_SOP_PP_ENTER;
+		else if (tbt->plug[TYPEC_PLUG_SOP_P])
+			tbt->state = TBT_STATE_SOP_P_ENTER;
+		else
+			tbt->state = TBT_STATE_ENTER;
+		schedule_work(&tbt->work);
+	}
+
+	return 0;
+}
+
+static void tbt_altmode_remove(struct typec_altmode *alt)
+{
+	struct tbt_altmode *tbt = typec_altmode_get_drvdata(alt);
+
+	for (int i = TYPEC_PLUG_SOP_PP; i > 0; --i) {
+		if (tbt->plug[i])
+			typec_altmode_put_plug(tbt->plug[i]);
+	}
+
+	if (tbt->cable)
+		typec_cable_put(tbt->cable);
+}
+
+static bool tbt_ready(struct typec_altmode *alt)
+{
+	struct tbt_altmode *tbt = typec_altmode_get_drvdata(alt);
+	struct typec_altmode *plug;
+
+	if (tbt->cable)
+		return true;
+
+	/* Thundebolt 3 requires a cable with eMarker */
+	tbt->cable = typec_cable_get(typec_altmode2port(tbt->alt));
+	if (!tbt->cable)
+		return false;
+
+	/* We accept systems without SOP' or SOP''. This means the port altmode
+	 * driver will be responsible for properly ordering entry/exit.
+	 */
+	for (int i = 0; i < TYPEC_PLUG_SOP_PP + 1; i++) {
+		plug = typec_altmode_get_plug(tbt->alt, i);
 		if (IS_ERR(plug)) {
-			err = PTR_ERR(plug);
-			goto err_put_plugs;
+			continue;
 		}
 
 		if (!plug || plug->svid != USB_TYPEC_VENDOR_INTEL)
@@ -251,40 +297,7 @@ static int tbt_altmode_probe(struct typec_altmode *alt)
 		tbt->plug[i] = plug;
 	}
 
-	INIT_WORK(&tbt->work, tbt_altmode_work);
-	mutex_init(&tbt->lock);
-	tbt->alt = alt;
-
-	alt->desc = "Thunderbolt3";
-	alt->ops = &tbt_altmode_ops;
-
-	typec_altmode_set_drvdata(alt, tbt);
-
-	if (tbt->plug[TYPEC_PLUG_SOP_PP])
-		tbt->state = TBT_STATE_SOP_PP_ENTER;
-	else if (tbt->plug[TYPEC_PLUG_SOP_P])
-		tbt->state = TBT_STATE_SOP_P_ENTER;
-	else
-		tbt->state = TBT_STATE_ENTER;
-	schedule_work(&tbt->work);
-
-	return 0;
-
-err_put_plugs:
-	typec_altmode_put_plug(tbt->plug[TYPEC_PLUG_SOP_PP]);
-	typec_altmode_put_plug(tbt->plug[TYPEC_PLUG_SOP_P]);
-	typec_cable_put(tbt->cable);
-
-	return err;
-}
-
-static void tbt_altmode_remove(struct typec_altmode *alt)
-{
-	struct tbt_altmode *tbt = typec_altmode_get_drvdata(alt);
-
-	typec_altmode_put_plug(tbt->plug[TYPEC_PLUG_SOP_PP]);
-	typec_altmode_put_plug(tbt->plug[TYPEC_PLUG_SOP_P]);
-	typec_cable_put(tbt->cable);
+	return true;
 }
 
 static const struct typec_device_id tbt_typec_id[] = {
