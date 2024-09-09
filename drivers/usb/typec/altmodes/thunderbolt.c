@@ -158,8 +158,10 @@ static int tbt_altmode_vdm(struct typec_altmode *alt,
 			} else if (alt == tbt->plug[TYPEC_PLUG_SOP_PP]) {
 				tbt->state = TBT_STATE_ENTER;
 			} else {
-				typec_altmode_notify(alt, TYPEC_STATE_MODAL,
-						     NULL);
+				dev_err(&alt->dev,
+					"Successfully entered tbt mode and notifying (crash)");
+				/*typec_altmode_notify(alt, TYPEC_STATE_MODAL,
+						     NULL); */
 			}
 			break;
 		case CMD_EXIT_MODE:
@@ -239,6 +241,7 @@ static int tbt_altmode_probe(struct typec_altmode *alt)
 	typec_altmode_set_drvdata(alt, tbt);
 	typec_altmode_set_ops(alt, &tbt_altmode_ops);
 
+#if 0
 	if (tbt_ready(alt)) {
 		if (tbt->plug[TYPEC_PLUG_SOP_PP])
 			tbt->state = TBT_STATE_SOP_PP_ENTER;
@@ -248,6 +251,7 @@ static int tbt_altmode_probe(struct typec_altmode *alt)
 			tbt->state = TBT_STATE_ENTER;
 		schedule_work(&tbt->work);
 	}
+#endif
 
 	return 0;
 }
