@@ -4396,6 +4396,19 @@ void destroy_workqueue(struct workqueue_struct *wq)
 	 * Remove it from sysfs first so that sanity check failure doesn't
 	 * lead to sysfs name conflicts.
 	 */
+	pr_err("%s, %d, wq check",__func__, __LINE__);
+	if (wq) {
+		pr_err("%s, %d, memory access for wq",__func__, __LINE__);
+		pr_err("%s, %d, wq address %pK",__func__, __LINE__, wq);
+		if (wq->wq_dev)
+			pr_err("%s, %d, memory access to wq->wq_dev",__func__, __LINE__);
+		else
+			pr_err("%s, %d, wq->wq_dev is NULL",__func__, __LINE__);
+		pr_err("%s, %d, wq->wq_dev address %pK",__func__, __LINE__, wq->wq_dev);
+	} else {
+		pr_err("%s, %d, wq is NULL !",__func__, __LINE__);
+	}
+
 	workqueue_sysfs_unregister(wq);
 
 	/* drain it before proceeding with destruction */
