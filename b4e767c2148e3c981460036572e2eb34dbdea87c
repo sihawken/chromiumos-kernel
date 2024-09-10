@@ -16,6 +16,23 @@
       "message": "We should be able to land this separately from the revert revert. If you agree, please rebase.",
       "revId": "b4e767c2148e3c981460036572e2eb34dbdea87c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ead0b6d_bd4efece",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2024-09-10T20:06:52Z",
+      "side": 1,
+      "message": "If this is not too urgent, I am hoping to wait until this becomes `FROMGIT`.\n\nAlso it seems there will be a follow-up according to the thread at https://lore.kernel.org/amd-gfx/20240902081311.2918278-1-Prike.Liang@amd.com/.",
+      "revId": "b4e767c2148e3c981460036572e2eb34dbdea87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
