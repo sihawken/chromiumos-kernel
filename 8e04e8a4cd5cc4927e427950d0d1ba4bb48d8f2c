@@ -16,6 +16,23 @@
       "message": "Soft -1 (ignore if you have to) since I don\u0027t see why this can\u0027t be at least FROMLIST. See my comment in the `UPSTREAM-TASK` bug.",
       "revId": "8e04e8a4cd5cc4927e427950d0d1ba4bb48d8f2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddeb018c_59616b83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-09-10T02:54:23Z",
+      "side": 1,
+      "message": "I\u0027m sending this to CQ on ToT first, so we can pick this to the release branch ASAP after the verification is done. This has been tested on a elan trackpad SKU so I think it\u0027s okay to land this on ToT.",
+      "revId": "8e04e8a4cd5cc4927e427950d0d1ba4bb48d8f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
