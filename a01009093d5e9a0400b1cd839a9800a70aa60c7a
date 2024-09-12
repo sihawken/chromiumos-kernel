@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21cb63ca_3a5c661a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-09-12T14:59:43Z",
+      "side": 1,
+      "message": "Do we need `ASoC: mediatek: Add common machine soundcard driver probe mechanism` and `ASoC: mediatek: common: Constify struct mtk_sof_priv`? I saw them included in the same series, though the audio seems to work without those two patches.",
+      "revId": "a01009093d5e9a0400b1cd839a9800a70aa60c7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
