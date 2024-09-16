@@ -16,6 +16,23 @@
       "message": "`control_add` is not on 6.1",
       "revId": "881a4061ea3acb1f938bfe71568eed9c2872db28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa2e0b0_3fa15ae5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-09-16T01:55:02Z",
+      "side": 1,
+      "message": "Hi Curtis, do you think we should cherry-pick https://lore.kernel.org/all/20240805102721.30102-2-simont@opensource.cirrus.com/ for this patch?",
+      "revId": "881a4061ea3acb1f938bfe71568eed9c2872db28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
