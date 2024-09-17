@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5242f6a0_0c2ce627",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2024-09-17T21:52:23Z",
+      "side": 1,
+      "message": "LGTM. Need approval for Upstream debt.",
+      "revId": "10c6220dffd5d95bda3f3fa8f139e0cbe79d9315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
