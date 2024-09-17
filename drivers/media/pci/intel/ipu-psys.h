@@ -188,8 +188,6 @@ struct ipu_psys_kbuffer {
 	struct dma_buf_attachment *db_attach;
 	struct dma_buf *dbuf;
 	u32 flags;
-	/* The number of times this buffer is mapped */
-	atomic_t map_count;
 	bool valid;	/* True when buffer is usable */
 };
 
