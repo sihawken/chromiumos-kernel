@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31ba25be_80547f38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1567277
+      },
+      "writtenOn": "2024-09-17T18:51:08Z",
+      "side": 1,
+      "message": "Yes, it\u0027s a precursory review. I will upstream the patch soon.",
+      "parentUuid": "207f2c9a_a746a15f",
+      "revId": "7dd68c8831e1d92708510e36cf5eedd73a0cd1e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f76282f_0f384a72",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-09-17T18:30:03Z",
       "side": 1,
       "message": "This seems like it could break userspace, which is the first rule for the Linux kernel... \"we don\u0027t cause regressions\" (See https://docs.kernel.org/process/handling-regressions.html) As this seems to be a new event code, userspace wouldn\u0027t have support for a \"system\" mic mute. This will cause a regression as a user who then presses a mic mute key on a keyboard that generates that HID Usage will now not work.\n\nHave you checked to see what frameworks are relying on `KEY_MICMUTE`? Do we know what devices are using/generating this usage?",
+      "range": {
+        "startLine": 970,
+        "startChar": 0,
+        "endLine": 970,
+        "endChar": 50
+      },
+      "revId": "7dd68c8831e1d92708510e36cf5eedd73a0cd1e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a10b1ce_a0a789da",
+        "filename": "drivers/hid/hid-input.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1567277
+      },
+      "writtenOn": "2024-09-17T18:51:08Z",
+      "side": 1,
+      "message": "Userspace CL is here crrev/c/5868346 to handle the new event code. The purpose of this change is to map the telephony mute and system mic mute to different event codes so we can handle it separately. 0x01 0xa9 has not been added for too long (about two years), so I want to see if it is possible to correct the mapping and does not cause many regressions. For now. as KEY_MICMUTE causes user confusions, we want to block it entirely.",
+      "parentUuid": "8f76282f_0f384a72",
       "range": {
         "startLine": 970,
         "startChar": 0,
