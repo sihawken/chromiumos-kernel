@@ -1590,6 +1590,8 @@ static inline bool slab_free_freelist_hook(struct kmem_cache *s,
 							   : 0;
 			memset((char *)object + s->inuse, 0,
 			       s->size - s->inuse - rsize);
+			pr_info("%s, %d, init on free, object %pK, (char *)object: %pK, s->inuse %x, s->size %x, rsize %x",
+					__func__, __LINE__, (void*)&object, (void*)((char*)&object), s->inuse, s->size, rsize);
 
 		}
 		/* If object's reuse doesn't have to be delayed */
