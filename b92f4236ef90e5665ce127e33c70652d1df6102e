@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4017967f_d4b10b72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-09-18T17:51:37Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8736444574980802129) is being automatically retried for the following reasons:\n- Some tests are now retryable:atlas-cq.hw.cq-minimal, coral-cq.hw.cq-minimal, nocturne-cq.hw.cq-minimal, rammus-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "b92f4236ef90e5665ce127e33c70652d1df6102e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
