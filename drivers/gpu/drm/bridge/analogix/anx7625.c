@@ -15,8 +15,6 @@
 #include <linux/regulator/consumer.h>
 #include <linux/slab.h>
 #include <linux/types.h>
-#include <linux/usb/typec_dp.h>
-#include <linux/usb/typec_mux.h>
 #include <linux/workqueue.h>
 
 #include <linux/of_graph.h>
@@ -466,9 +464,11 @@ static int anx7625_odfc_config(struct anx7625_data *ctx,
  */
 static int anx7625_set_k_value(struct anx7625_data *ctx)
 {
-	struct edid *edid = (struct edid *)ctx->slimport_edid_p.edid_raw_data;
+	struct drm_edid_product_id id;
 
-	if (edid->mfg_id[0] == IVO_MID0 && edid->mfg_id[1] == IVO_MID1)
+	drm_edid_get_product_id(ctx->cached_drm_edid, &id);
+
+	if (be16_to_cpu(id.manufacturer_name) == IVO_MID)
 		return anx7625_reg_write(ctx, ctx->i2c.rx_p1_client,
 					 MIPI_DIGITAL_ADJ_1, 0x3B);
 
@@ -1528,7 +1528,8 @@ static int anx7625_wait_hpd_asserted(struct drm_dp_aux *aux,
 
 static void anx7625_remove_edid(struct anx7625_data *ctx)
 {
-	ctx->slimport_edid_p.edid_block_num = -1;
+	drm_edid_free(ctx->cached_drm_edid);
+	ctx->cached_drm_edid = NULL;
 }
 
 static void anx7625_dp_adjust_swing(struct anx7625_data *ctx)
@@ -1786,40 +1787,35 @@ static ssize_t anx7625_aux_transfer(struct drm_dp_aux *aux,
 	return ret;
 }
 
-static struct edid *anx7625_get_edid(struct anx7625_data *ctx)
+static const struct drm_edid *anx7625_edid_read(struct anx7625_data *ctx)
 {
 	struct device *dev = ctx->dev;
-	struct s_edid_data *p_edid = &ctx->slimport_edid_p;
+	u8 *edid_buf;
 	int edid_num;
-	u8 *edid;
 
-	edid = kmalloc(FOUR_BLOCK_SIZE, GFP_KERNEL);
-	if (!edid) {
-		DRM_DEV_ERROR(dev, "Fail to allocate buffer\n");
+	if (ctx->cached_drm_edid)
+		goto out;
+
+	edid_buf = kmalloc(FOUR_BLOCK_SIZE, GFP_KERNEL);
+	if (!edid_buf)
 		return NULL;
-	}
-
-	if (ctx->slimport_edid_p.edid_block_num > 0) {
-		memcpy(edid, ctx->slimport_edid_p.edid_raw_data,
-		       FOUR_BLOCK_SIZE);
-		return (struct edid *)edid;
-	}
 
 	pm_runtime_get_sync(dev);
 	_anx7625_hpd_polling(ctx, 5000 * 100);
-	edid_num = sp_tx_edid_read(ctx, p_edid->edid_raw_data);
+	edid_num = sp_tx_edid_read(ctx, edid_buf);
 	pm_runtime_put_sync(dev);
 
 	if (edid_num < 1) {
 		DRM_DEV_ERROR(dev, "Fail to read EDID: %d\n", edid_num);
-		kfree(edid);
+		kfree(edid_buf);
 		return NULL;
 	}
 
-	p_edid->edid_block_num = edid_num;
+	ctx->cached_drm_edid = drm_edid_alloc(edid_buf, FOUR_BLOCK_SIZE);
+	kfree(edid_buf);
 
-	memcpy(edid, ctx->slimport_edid_p.edid_raw_data, FOUR_BLOCK_SIZE);
-	return (struct edid *)edid;
+out:
+	return drm_edid_dup(ctx->cached_drm_edid);
 }
 
 static enum drm_connector_status anx7625_sink_detect(struct anx7625_data *ctx)
@@ -2205,11 +2201,6 @@ static int anx7625_bridge_attach(struct drm_bridge *bridge,
 	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR))
 		return -EINVAL;
 
-	if (!bridge->encoder) {
-		DRM_DEV_ERROR(dev, "Parent encoder object not found");
-		return -ENODEV;
-	}
-
 	ctx->aux.drm_dev = bridge->dev;
 	err = drm_dp_aux_register(&ctx->aux);
 	if (err) {
@@ -2447,11 +2438,6 @@ static void anx7625_bridge_atomic_enable(struct drm_bridge *bridge,
 
 	dev_dbg(dev, "drm atomic enable\n");
 
-	if (!bridge->encoder) {
-		dev_err(dev, "Parent encoder object not found");
-		return;
-	}
-
 	connector = drm_atomic_get_new_connector_for_encoder(state->base.state,
 							     bridge->encoder);
 	if (!connector)
@@ -2499,15 +2485,15 @@ anx7625_bridge_detect(struct drm_bridge *bridge)
 	return status;
 }
 
-static struct edid *anx7625_bridge_get_edid(struct drm_bridge *bridge,
-					    struct drm_connector *connector)
+static const struct drm_edid *anx7625_bridge_edid_read(struct drm_bridge *bridge,
+						       struct drm_connector *connector)
 {
 	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
 	struct device *dev = ctx->dev;
 
 	DRM_DEV_DEBUG_DRIVER(dev, "drm bridge get edid\n");
 
-	return anx7625_get_edid(ctx);
+	return anx7625_edid_read(ctx);
 }
 
 static const struct drm_bridge_funcs anx7625_bridge_funcs = {
@@ -2522,7 +2508,7 @@ static const struct drm_bridge_funcs anx7625_bridge_funcs = {
 	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
 	.atomic_reset = drm_atomic_helper_bridge_reset,
 	.detect = anx7625_bridge_detect,
-	.get_edid = anx7625_bridge_get_edid,
+	.edid_read = anx7625_bridge_edid_read,
 };
 
 static int anx7625_register_i2c_dummy_clients(struct anx7625_data *ctx,
@@ -2607,158 +2593,6 @@ static void anx7625_runtime_disable(void *data)
 	pm_runtime_dont_use_autosuspend(data);
 	pm_runtime_disable(data);
 }
-
-static void anx7625_set_crosspoint_switch(struct anx7625_data *ctx,
-					  enum typec_orientation orientation)
-{
-	if (orientation == TYPEC_ORIENTATION_NORMAL) {
-		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_0,
-				  SW_SEL1_SSRX_RX1 | SW_SEL1_DPTX0_RX2);
-		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_1,
-				  SW_SEL2_SSTX_TX1 | SW_SEL2_DPTX1_TX2);
-	} else if (orientation == TYPEC_ORIENTATION_REVERSE) {
-		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_0,
-				  SW_SEL1_SSRX_RX2 | SW_SEL1_DPTX0_RX1);
-		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_1,
-				  SW_SEL2_SSTX_TX2 | SW_SEL2_DPTX1_TX1);
-	}
-}
-
-static void anx7625_typec_two_ports_update(struct anx7625_data *ctx)
-{
-	if (ctx->typec_ports[0].dp_connected && ctx->typec_ports[1].dp_connected)
-		/* Both ports available, do nothing to retain the current one. */
-		return;
-	else if (ctx->typec_ports[0].dp_connected)
-		anx7625_set_crosspoint_switch(ctx, TYPEC_ORIENTATION_NORMAL);
-	else if (ctx->typec_ports[1].dp_connected)
-		anx7625_set_crosspoint_switch(ctx, TYPEC_ORIENTATION_REVERSE);
-}
-
-static bool _anx7625_typec_is_dp_connected(struct anx7625_data *ctx)
-{
-	int i;
-
-	for (i = 0; i < ctx->num_typec_switches; i++)
-		if (ctx->typec_ports[i].dp_connected)
-			return true;
-
-	return false;
-}
-
-static int anx7625_typec_mux_set(struct typec_mux_dev *mux,
-				 struct typec_mux_state *state)
-{
-	struct anx7625_port_data *data = typec_mux_get_drvdata(mux);
-	struct anx7625_data *ctx = data->ctx;
-	struct device *dev = ctx->dev;
-	bool new_dp_connected, old_dp_connected;
-
-	old_dp_connected = _anx7625_typec_is_dp_connected(ctx);
-
-	data->dp_connected = (state->alt &&
-			      state->alt->svid == USB_TYPEC_DP_SID &&
-			      state->alt->mode == USB_TYPEC_DP_MODE);
-
-	new_dp_connected = _anx7625_typec_is_dp_connected(ctx);
-
-	dev_dbg(dev, "mux_set old_dp_connected=%d, new_dp_connected=%d\n",
-		old_dp_connected, new_dp_connected);
-
-	/* dp on, power on first */
-	if (!old_dp_connected && new_dp_connected)
-		pm_runtime_get_sync(dev);
-
-	if (ctx->num_typec_switches == 2)
-		anx7625_typec_two_ports_update(ctx);
-
-	/* dp off, power off last */
-	if (old_dp_connected && !new_dp_connected)
-		pm_runtime_put_sync(dev);
-
-	return 0;
-}
-
-static int anx7625_register_mode_switch(struct device *dev, struct device_node *node,
-					struct anx7625_data *ctx)
-{
-	struct anx7625_port_data *port_data;
-	struct typec_mux_desc mux_desc = {};
-	char name[32];
-	u32 port_num;
-	int ret;
-
-	ret = of_property_read_u32(node, "reg", &port_num);
-	if (ret)
-		return ret;
-
-	if (port_num >= ctx->num_typec_switches) {
-		dev_err(dev, "Invalid port number specified: %d\n", port_num);
-		return -EINVAL;
-	}
-
-	port_data = &ctx->typec_ports[port_num];
-	port_data->ctx = ctx;
-	mux_desc.fwnode = &node->fwnode;
-	mux_desc.drvdata = port_data;
-	snprintf(name, sizeof(name), "%s-%u", node->name, port_num);
-	mux_desc.name = name;
-	mux_desc.set = anx7625_typec_mux_set;
-
-	port_data->typec_mux = typec_mux_register(dev, &mux_desc);
-	if (IS_ERR(port_data->typec_mux)) {
-		ret = PTR_ERR(port_data->typec_mux);
-		dev_err(dev, "Mode switch register for port %d failed: %d", port_num, ret);
-	}
-
-	return ret;
-}
-
-static void anx7625_unregister_typec_switches(struct anx7625_data *ctx)
-{
-	int i;
-
-	for (i = 0; i < ctx->num_typec_switches; i++)
-		typec_mux_unregister(ctx->typec_ports[i].typec_mux);
-}
-
-static int anx7625_register_typec_switches(struct device *device, struct anx7625_data *ctx)
-{
-	struct device_node *of, *sw;
-	int ret = 0;
-
-	of = of_get_child_by_name(device->of_node, "switches");
-	if (!of)
-		return -ENODEV;
-
-	ctx->num_typec_switches = of_get_child_count(of);
-	if (ctx->num_typec_switches <= 0)
-		return -ENODEV;
-
-	ctx->typec_ports = devm_kzalloc(device,
-					ctx->num_typec_switches * sizeof(struct anx7625_port_data),
-					GFP_KERNEL);
-	if (!ctx->typec_ports)
-		return -ENOMEM;
-
-	/* Register switches for each connector. */
-	for_each_available_child_of_node(of, sw) {
-		if (!of_property_read_bool(sw, "mode-switch"))
-			continue;
-		ret = anx7625_register_mode_switch(device, sw, ctx);
-		if (ret) {
-			dev_err(device, "Failed to register mode switch: %d\n", ret);
-			of_node_put(sw);
-			break;
-		}
-	}
-
-	if (ret)
-		anx7625_unregister_typec_switches(ctx);
-
-	return ret;
-}
-
 
 static int anx7625_link_bridge(struct drm_dp_aux *aux)
 {
@@ -2928,10 +2762,6 @@ static int anx7625_i2c_probe(struct i2c_client *client)
 	if (platform->pdata.intp_irq)
 		queue_work(platform->workqueue, &platform->work);
 
-	ret = anx7625_register_typec_switches(dev, platform);
-	if (ret && ret != -ENODEV)
-		dev_warn(dev, "Didn't register Type C switches, err: %d\n", ret);
-
 	if (platform->pdata.audio_en)
 		anx7625_register_audio(dev, platform);
 
@@ -2955,8 +2785,6 @@ static void anx7625_i2c_remove(struct i2c_client *client)
 	struct anx7625_data *platform = i2c_get_clientdata(client);
 
 	drm_bridge_remove(&platform->bridge);
-
-	anx7625_unregister_typec_switches(platform);
 
 	if (platform->pdata.intp_irq)
 		destroy_workqueue(platform->workqueue);

@@ -55,18 +55,6 @@
 #define HPD_STATUS_CHANGE 0x80
 #define HPD_STATUS 0x80
 
-#define TCPC_SWITCH_0 0xB4
-#define SW_SEL1_DPTX0_RX2 BIT(0)
-#define SW_SEL1_DPTX0_RX1 BIT(1)
-#define SW_SEL1_SSRX_RX2 BIT(4)
-#define SW_SEL1_SSRX_RX1 BIT(5)
-
-#define TCPC_SWITCH_1 0xB5
-#define SW_SEL2_DPTX1_TX2 BIT(0)
-#define SW_SEL2_DPTX1_TX1 BIT(1)
-#define SW_SEL2_SSTX_TX2 BIT(4)
-#define SW_SEL2_SSTX_TX1 BIT(5)
-
 /******** END of I2C Address 0x58 ********/
 
 /***************************************************************/
@@ -298,8 +286,7 @@
 
 #define  MIPI_LANE_CTRL_10               0x0F
 #define  MIPI_DIGITAL_ADJ_1     0x1B
-#define  IVO_MID0               0x26
-#define  IVO_MID1               0xCF
+#define  IVO_MID                0x26CF
 
 #define  MIPI_PLL_M_NUM_23_16   0x1E
 #define  MIPI_PLL_M_NUM_15_8    0x1F
@@ -429,11 +416,6 @@ enum audio_wd_len {
 #define EDID_TRY_CNT	3
 #define SUPPORT_PIXEL_CLOCK	300000
 
-struct s_edid_data {
-	int edid_block_num;
-	u8 edid_raw_data[FOUR_BLOCK_SIZE];
-};
-
 /***************** Display End *****************/
 
 #define MAX_LANES_SUPPORT	4
@@ -465,12 +447,6 @@ struct anx7625_i2c_client {
 	struct i2c_client *tcpc_client;
 };
 
-struct anx7625_port_data {
-	bool dp_connected;
-	struct typec_mux_dev *typec_mux;
-	struct anx7625_data *ctx;
-};
-
 struct anx7625_data {
 	struct anx7625_platform_data pdata;
 	struct platform_device *audio_pdev;
@@ -484,7 +460,7 @@ struct anx7625_data {
 	struct anx7625_i2c_client i2c;
 	struct i2c_client *last_client;
 	struct timer_list hdcp_timer;
-	struct s_edid_data slimport_edid_p;
+	const struct drm_edid *cached_drm_edid;
 	struct device *codec_dev;
 	hdmi_codec_plugged_cb plugged_cb;
 	struct work_struct work;
@@ -503,8 +479,6 @@ struct anx7625_data {
 	struct drm_connector *connector;
 	struct mipi_dsi_device *dsi;
 	struct drm_dp_aux aux;
-	int num_typec_switches;
-	struct anx7625_port_data *typec_ports;
 };
 
 #endif  /* __ANX7625_H__ */
