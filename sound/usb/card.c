@@ -384,6 +384,10 @@ static const struct usb_audio_device_name usb_audio_names[] = {
 
 	/* Logitech Audio Devices */
 	DEVICE_NAME(0x046d, 0x0867, "Logitech, Inc.", "Logi-MeetUp"),
+<<<<<<< HEAD   (6ce58b UPSTREAM: net: tighten bad gso csum offset check in virtio_n)
+=======
+	DEVICE_NAME(0x046d, 0x0874, "Logitech, Inc.", "Logi-Tap-Audio"),
+>>>>>>> CHANGE (6c73a1 FROMLIST: ALSA: usb-audio: Add logitech Audio profile quirk)
 	DEVICE_NAME(0x046d, 0x087c, "Logitech, Inc.", "Logi-Huddle"),
 	DEVICE_NAME(0x046d, 0x0898, "Logitech, Inc.", "Logi-RB-Audio"),
 	DEVICE_NAME(0x046d, 0x08d2, "Logitech, Inc.", "Logi-RBM-Audio"),
