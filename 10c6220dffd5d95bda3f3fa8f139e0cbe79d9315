@@ -16,6 +16,23 @@
       "message": "LGTM. Need approval for Upstream debt.",
       "revId": "10c6220dffd5d95bda3f3fa8f139e0cbe79d9315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dfeebb2_fed84870",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438826
+      },
+      "writtenOn": "2024-09-18T06:21:36Z",
+      "side": 1,
+      "message": "Verified cold reboot for 2500 cycles on 29 Wugtrio machines using the local build version, with no crashes occurring.",
+      "revId": "10c6220dffd5d95bda3f3fa8f139e0cbe79d9315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
