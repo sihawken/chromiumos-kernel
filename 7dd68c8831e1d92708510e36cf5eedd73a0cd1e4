@@ -105,6 +105,30 @@
       },
       "revId": "7dd68c8831e1d92708510e36cf5eedd73a0cd1e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e3e1076_b30f1c35",
+        "filename": "drivers/hid/hid-input.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1567277
+      },
+      "writtenOn": "2024-09-18T20:37:10Z",
+      "side": 1,
+      "message": "Thanks Aseda, you are right. Logitech has keyboards with a mic mute key and I think that key sends 0x01 0xa9 code. This change will impact other Linux users if they use these Logitech keyboards. I will abandon this CL to avoid regressions and will submit a chromium only patch.",
+      "parentUuid": "622c67fa_1fc67b11",
+      "range": {
+        "startLine": 970,
+        "startChar": 0,
+        "endLine": 970,
+        "endChar": 50
+      },
+      "revId": "7dd68c8831e1d92708510e36cf5eedd73a0cd1e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
