@@ -4,16 +4,14 @@
 #include <linux/dma-direction.h>
 #include <linux/dma-mapping.h>
 #include <linux/iommu.h>
-#include <linux/soc/mediatek/mtk_tinysys_ipi.h>
+#include <linux/rpmsg/mtk_vcp_rpmsg.h>
+#include <linux/remoteproc/mtk_vcp_public.h>
 
 #include "../decoder/mtk_vcodec_dec_drv.h"
 #include "../encoder/mtk_vcodec_enc_drv.h"
 #include "../decoder/vdec_ipi_msg.h"
 #include "mtk_vcodec_fw_priv.h"
 #include "mtk_vcodec_fw_vcp.h"
-#include "vcp_helper.h"
-#include "vcp_status.h"
-#include "vcp.h"
 
 #define IPI_SEND_TIMEOUT_MS	1000U
 #define IPI_TIMEOUT_MS          10000U
@@ -23,12 +21,18 @@ void *mtk_vcodec_vcp_get_vsi(struct mtk_vcodec_fw *fw, int is_lat)
 	if (fw->fw_use == ENCODER)
 		return fw->vcp->vsi_addr;
 
-	 if (is_lat)
+	if (is_lat)
 		return fw->vcp->vsi_addr;
-	 else
+	else
 		return fw->vcp->vsi_core_addr;
 }
 EXPORT_SYMBOL_GPL(mtk_vcodec_vcp_get_vsi);
+
+dma_addr_t mtk_vcodec_vcp_get_vsi_iova(struct mtk_vcodec_fw *fw)
+{
+	return fw->vcp->iova_addr;
+}
+EXPORT_SYMBOL_GPL(mtk_vcodec_vcp_get_vsi_iova);
 
 static void vcp_ipi_lock(struct mtk_vcp *vcp, u32 ipi_id)
 {
@@ -171,19 +175,25 @@ static int vcp_msg_ipi_send(struct mtk_vcodec_fw *fw, int id, void *buf,
 			    unsigned int len, unsigned int wait)
 {
 	struct mtk_vcp *vcp = fw->vcp;
+	struct mtk_vcp_device *vcp_device;
 	struct mutex *msg_mutex = &vcp->ipi_mutex;
 	unsigned int *msg_signaled = &vcp->msg_signaled[id];
 	wait_queue_head_t *msg_wq = &vcp->msg_wq[id];
-	int ipi_wait_type = IPI_SEND_WAIT;
 	int ret, ipi_size, feature_id, mailbox_id;
 	unsigned long timeout = 0;
 	struct share_obj obj;
 	unsigned int *data;
 
+	vcp_device = vcp_get(fw->pdev);
+	if (!vcp_device) {
+		dev_dbg(&fw->pdev->dev, "get vcp device failed\n");
+		return 0;
+	}
+
 	mutex_lock(msg_mutex);
 	feature_id = (fw->fw_use == ENCODER) ? VENC_FEATURE_ID : VDEC_FEATURE_ID;
 	mailbox_id = (fw->fw_use == ENCODER) ? IPI_OUT_VENC_0: IPI_OUT_VDEC_1;
-	while (!is_vcp_ready_ex(feature_id)) {
+	while (!vcp_device->data->vcp_is_ready(feature_id)) {
 		mdelay(1);
 		timeout++;
 		if (timeout > VCP_SYNC_TIMEOUT_MS) {
@@ -210,7 +220,7 @@ static int vcp_msg_ipi_send(struct mtk_vcodec_fw *fw, int id, void *buf,
 	dev_dbg(&fw->pdev->dev, "begin to send message id %d len %d data 0x%x\n",
 		obj.id, obj.len, data[0]);
 
-	ret = mtk_ipi_send(vcp_get_ipidev(feature_id), mailbox_id, ipi_wait_type, &obj,
+	ret = vcp_ipi_send(vcp_get_ipidev(vcp_device), mailbox_id, &obj,
 			   ipi_size, IPI_SEND_TIMEOUT_MS);
 	if (ret != IPI_ACTION_DONE) {
 		dev_err(&fw->pdev->dev, "mtk_ipi_send fail %d\n", ret);
@@ -245,6 +255,7 @@ error:
 
 static int mtk_vcodec_vcp_load_firmware(struct mtk_vcodec_fw *fw)
 {
+	struct mtk_vcp_device *vcp_device;
 	int ret, feature_id, mem_id, mailbox_id, ipi_id;
 	void *ipi_device;
 
@@ -253,25 +264,31 @@ static int mtk_vcodec_vcp_load_firmware(struct mtk_vcodec_fw *fw)
 		return 0;
 	}
 
+	vcp_device = vcp_get(fw->pdev);
+	if (!vcp_device) {
+		dev_dbg(&fw->pdev->dev, "get vcp device failed\n");
+		return 0;
+	}
+
 	feature_id = (fw->fw_use == ENCODER) ? VENC_FEATURE_ID : VDEC_FEATURE_ID;
 	mem_id = (fw->fw_use == ENCODER) ? VENC_MEM_ID : VDEC_MEM_ID;
 	mailbox_id = (fw->fw_use == ENCODER) ? IPI_IN_VENC_0 : IPI_IN_VDEC_1;
 	ipi_id = (fw->fw_use == ENCODER) ? VCP_IPI_ENCODER : VCP_IPI_LAT_DECODER;
 
-	ipi_device = vcp_get_ipidev(feature_id);
+	ipi_device = vcp_get_ipidev(vcp_device);
 	if (!ipi_device) {
 		dev_dbg(&fw->pdev->dev, "vcodec ipi_device is NULL.\n");
 		return -EINVAL;
 	}
 
-	ret = mtk_ipi_register(ipi_device, mailbox_id, vcp_msg_ack_isr, fw, &fw->vcp->share_data);
+	ret = vcp_mbox_ipi_register(ipi_device, mailbox_id, vcp_msg_ack_isr, fw, &fw->vcp->share_data);
 	if (ret)
 		dev_dbg(&fw->pdev->dev, "ipi register fail %d %d %d %d\n", ret, feature_id,
 			mem_id, mailbox_id);
 
 	fw->vcp->vcp_notify.notifier_call = vcp_notify_callback;
 	fw->vcp->vcp_notify.priority = 1;
-	vcp_A_register_notify_ex(feature_id, &fw->vcp->vcp_notify);
+	vcp_device->data->vcp_register_notify(feature_id, &fw->vcp->vcp_notify);
 
 	fw->vcp->is_init_done = true;
 
@@ -282,9 +299,9 @@ static int mtk_vcodec_vcp_load_firmware(struct mtk_vcodec_fw *fw)
 	if (fw->fw_use == ENCODER) {
 		kthread_run(vcp_msg_process_thread, fw, "enc_msq_queue_proc");
 
-		fw->vcp->vsi_addr = (char *)vcp_get_reserve_mem_virt(mem_id);
-		fw->vcp->vsi_size = vcp_get_reserve_mem_size(mem_id);
-		fw->vcp->iova_addr = (char *)vcp_get_reserve_mem_phys(mem_id);
+		fw->vcp->vsi_addr = (char *)vcp_device->data->vcp_get_mem_virt(mem_id);
+		fw->vcp->vsi_size = vcp_device->data->vcp_get_mem_size(mem_id);
+		fw->vcp->iova_addr = vcp_device->data->vcp_get_mem_iova(mem_id);
 
 		dev_dbg(&fw->pdev->dev, "enc vcp init done => va: %p size:0x%x iova:%pad.\n",
 			fw->vcp->vsi_addr, fw->vcp->vsi_size, &fw->vcp->iova_addr);
@@ -296,10 +313,10 @@ static int mtk_vcodec_vcp_load_firmware(struct mtk_vcodec_fw *fw)
 
 	kthread_run(vcp_msg_process_thread, fw, "dec_msq_queue_proc");
 
-	fw->vcp->vsi_addr = (char *)vcp_get_reserve_mem_virt(mem_id);
+	fw->vcp->vsi_addr = (char *)vcp_device->data->vcp_get_mem_virt(mem_id);
 	fw->vcp->vsi_core_addr = fw->vcp->vsi_addr + VCODEC_VSI_LEN;
-	fw->vcp->vsi_size = vcp_get_reserve_mem_size(mem_id);
-	fw->vcp->iova_addr = (char *)vcp_get_reserve_mem_phys(mem_id);
+	fw->vcp->vsi_size = vcp_device->data->vcp_get_mem_size(mem_id);
+	fw->vcp->iova_addr = vcp_device->data->vcp_get_mem_iova(mem_id);
 
 	init_waitqueue_head(&fw->vcp->msg_wq[VCP_IPI_LAT_DECODER]);
 	init_waitqueue_head(&fw->vcp->msg_wq[VCP_IPI_CORE_DECODER]);
@@ -317,7 +334,7 @@ static unsigned int mtk_vcodec_vcp_get_vdec_capa(struct mtk_vcodec_fw *fw)
 
 static unsigned int mtk_vcodec_vcp_get_venc_capa(struct mtk_vcodec_fw *fw)
 {
-	return 0x1F20;
+	return 0x1;
 }
 
 static void *mtk_vcodec_vcp_dm_addr(struct mtk_vcodec_fw *fw, u32 dtcm_dmem_addr)
@@ -343,6 +360,19 @@ static void mtk_vcodec_vcp_release(struct mtk_vcodec_fw *fw)
 
 }
 
+static struct device *mtk_vcodec_vcp_get_io_dev(struct mtk_vcodec_fw *fw)
+{
+	struct mtk_vcp_device *vcp_device;
+
+	vcp_device = vcp_get(fw->pdev);
+	if (!vcp_device) {
+		dev_dbg(&fw->pdev->dev, "get vcp device failed\n");
+		return 0;
+	}
+
+	return vcp_device->dev;
+}
+
 static const struct mtk_vcodec_fw_ops mtk_vcodec_vcp_msg = {
 	.load_firmware = mtk_vcodec_vcp_load_firmware,
 	.get_vdec_capa = mtk_vcodec_vcp_get_vdec_capa,
@@ -351,6 +381,7 @@ static const struct mtk_vcodec_fw_ops mtk_vcodec_vcp_msg = {
 	.ipi_register = mtk_vcodec_vcp_set_ipi_register,
 	.ipi_send = mtk_vcodec_vcp_ipi_send,
 	.release = mtk_vcodec_vcp_release,
+	.get_io_dev = mtk_vcodec_vcp_get_io_dev,
 };
 
 struct mtk_vcodec_fw *mtk_vcodec_fw_vcp_init(void *priv, enum mtk_vcodec_fw_use fw_use)
@@ -375,7 +406,7 @@ struct mtk_vcodec_fw *mtk_vcodec_fw_vcp_init(void *priv, enum mtk_vcodec_fw_use 
 
 	fw = devm_kzalloc(&plat_dev->dev, sizeof(*fw), GFP_KERNEL);
 	if (!fw)
-		return -ENOMEM;
+		return ERR_PTR(-ENOMEM);
 
 	fw->type = VCP;
 	fw->pdev = plat_dev;
@@ -384,7 +415,7 @@ struct mtk_vcodec_fw *mtk_vcodec_fw_vcp_init(void *priv, enum mtk_vcodec_fw_use 
 	fw->vcp = devm_kzalloc(&plat_dev->dev, sizeof(*(fw->vcp)), GFP_KERNEL);
 	if (!fw->vcp) {
 		dev_dbg(&fw->pdev->dev, "vcodec vcp initialized fail.\n");
-		return -ENOMEM;
+		return ERR_PTR(-ENOMEM);
 	}
 
 	INIT_LIST_HEAD(&fw->vcp->msg_queue.msg_list);
