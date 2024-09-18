@@ -2734,6 +2734,7 @@ void drm_edid_get_product_id(const struct drm_edid *drm_edid,
 }
 EXPORT_SYMBOL(drm_edid_get_product_id);
 
+#if 0
 static void decode_date(struct seq_buf *s, const struct drm_edid_product_id *id)
 {
 	int week = id->week_of_manufacture;
@@ -2746,6 +2747,7 @@ static void decode_date(struct seq_buf *s, const struct drm_edid_product_id *id)
 	else
 		seq_buf_printf(s, "week/year of manufacture: %d/%d", week, year);
 }
+#endif
 
 /**
  * drm_edid_print_product_id - Print decoded product id to printer
@@ -2758,6 +2760,7 @@ static void decode_date(struct seq_buf *s, const struct drm_edid_product_id *id)
 void drm_edid_print_product_id(struct drm_printer *p,
 			       const struct drm_edid_product_id *id, bool raw)
 {
+#if 0
 	DECLARE_SEQ_BUF(date, 40);
 	char vend[4];
 
@@ -2773,6 +2776,7 @@ void drm_edid_print_product_id(struct drm_printer *p,
 		drm_printf(p, "raw product id: %*ph\n", (int)sizeof(*id), id);
 
 	WARN_ON(seq_buf_has_overflowed(&date));
+#endif
 }
 EXPORT_SYMBOL(drm_edid_print_product_id);
 
