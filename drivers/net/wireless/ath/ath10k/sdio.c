@@ -2677,7 +2677,8 @@ static void ath10k_sdio_remove(struct sdio_func *func)
 	ath10k_check_workqueue(ar);
 
 	pr_err("%s, %d, enter destroy_workqueue",__func__, __LINE__);
-	destroy_workqueue(ar_sdio->workqueue);
+	if (ar_sdio->workqueue)
+		destroy_workqueue(ar_sdio->workqueue);
 
 	pr_err("%s, %d, Shouldn't be here before BUG fix",__func__, __LINE__);
 }
