@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c1c0916_b40e9a9f",
+        "filename": "net/bluetooth/hci_conn.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1349,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2024-09-20T09:32:14Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "679c48a3_5f7244cd",
+      "revId": "9e7e2e2781aaf3a8e4f5faa3438248f9579e7a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abda6482_2eccf77f",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-09-18T09:56:05Z",
       "side": 0,
       "message": "hci_connect_le_sync is defined in net/bluetooth/hci_sync.c",
+      "revId": "9e7e2e2781aaf3a8e4f5faa3438248f9579e7a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1806f85a_45b3442f",
+        "filename": "net/bluetooth/hci_conn.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2024-09-20T09:32:14Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "abda6482_2eccf77f",
       "revId": "9e7e2e2781aaf3a8e4f5faa3438248f9579e7a10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
