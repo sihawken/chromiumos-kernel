@@ -427,43 +427,43 @@ static const struct drm_i915_mocs_entry mtl_mocs_table[] = {
 	/* L4 - GO:L3 */
 	MOCS_ENTRY(2,
 		   IG_PAT(1),
-		   L3_LKUP(1) | L3_1_UC),
+		   L3_LKUP(1) | L3_3_WB),
 	/* Uncached - GO:L3 */
 	MOCS_ENTRY(3,
-		   IG_PAT(1) | L4_3_UC,
-		   L3_LKUP(1) | L3_1_UC),
+		   IG_PAT(1),
+		   L3_LKUP(1) | L3_3_WB),
 	/* L4 - GO:Mem */
 	MOCS_ENTRY(4,
 		   IG_PAT(1),
-		   L3_LKUP(1) | L3_GLBGO(1) | L3_1_UC),
+		   L3_LKUP(1) | L3_3_WB),
 	/* Uncached - GO:Mem */
 	MOCS_ENTRY(5,
-		   IG_PAT(1) | L4_3_UC,
-		   L3_LKUP(1) | L3_GLBGO(1) | L3_1_UC),
+		   IG_PAT(1),
+		   L3_LKUP(1) | L3_3_WB),
 	/* L4 - L3:NoLKUP; GO:L3 */
 	MOCS_ENTRY(6,
 		   IG_PAT(1),
-		   L3_1_UC),
+		   L3_LKUP(1) | L3_3_WB),
 	/* Uncached - L3:NoLKUP; GO:L3 */
 	MOCS_ENTRY(7,
-		   IG_PAT(1) | L4_3_UC,
-		   L3_1_UC),
+		   IG_PAT(1),
+		   L3_LKUP(1) | L3_3_WB),
 	/* L4 - L3:NoLKUP; GO:Mem */
 	MOCS_ENTRY(8,
 		   IG_PAT(1),
-		   L3_GLBGO(1) | L3_1_UC),
+		   L3_LKUP(1) | L3_3_WB),
 	/* Uncached - L3:NoLKUP; GO:Mem */
 	MOCS_ENTRY(9,
-		   IG_PAT(1) | L4_3_UC,
-		   L3_GLBGO(1) | L3_1_UC),
+		   IG_PAT(1),
+		   L3_LKUP(1) | L3_3_WB),,
 	/* Display - L3; L4:WT */
 	MOCS_ENTRY(14,
-		   IG_PAT(1) | L4_1_WT,
+		   IG_PAT(1),
 		   L3_LKUP(1) | L3_3_WB),
 	/* CCS - Non-Displayable */
 	MOCS_ENTRY(15,
 		   IG_PAT(1),
-		   L3_GLBGO(1) | L3_1_UC),
+		   L3_LKUP(1) | L3_3_WB),
 };
 
 enum {
