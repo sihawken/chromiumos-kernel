@@ -1450,7 +1450,6 @@ static void ath10k_sdio_sleep_timer_handler(struct timer_list *t)
 	struct ath10k_sdio *ar_sdio = from_timer(ar_sdio, t, sleep_timer);
 
 	ar_sdio->mbox_state = SDIO_MBOX_REQUEST_TO_SLEEP_STATE;
-	pr_err("%s, %d, wr_async_work",__func__, __LINE__);
 	queue_work(ar_sdio->workqueue, &ar_sdio->wr_async_work);
 }
 
@@ -1941,8 +1940,6 @@ static void ath10k_sdio_irq_disable(struct ath10k *ar)
 	if (ret)
 		goto out;
 
-	pr_err("%s, %d, wr_async_work",__func__, __LINE__);
-	ath10k_check_workqueue(ar);
 	queue_work(ar_sdio->workqueue, &ar_sdio->wr_async_work);
 
 	/* Wait for the completion of the IRQ disable request.

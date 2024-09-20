@@ -295,6 +295,7 @@ static void sdio_release_func(struct device *dev)
 	if (!(func->card->quirks & MMC_QUIRK_NONSTD_SDIO))
 		sdio_free_func_cis(func);
 
+	pr_err("%s, %d",__func__, __LINE__);
 	/*
 	 * We have now removed the link to the tuples in the
 	 * card structure, so remove the reference.

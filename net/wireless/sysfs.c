@@ -78,6 +78,7 @@ static void wiphy_dev_release(struct device *dev)
 {
 	struct cfg80211_registered_device *rdev = dev_to_rdev(dev);
 
+	pr_err("%s, %d",__func__, __LINE__);
 	cfg80211_dev_free(rdev);
 }
 

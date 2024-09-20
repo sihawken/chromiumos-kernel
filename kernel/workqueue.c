@@ -5678,6 +5678,7 @@ static void wq_device_release(struct device *dev)
 {
 	struct wq_device *wq_dev = container_of(dev, struct wq_device, dev);
 
+	pr_err("%s, %d",__func__, __LINE__);
 	kfree(wq_dev);
 }
 

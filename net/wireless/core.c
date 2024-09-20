@@ -1077,6 +1077,7 @@ void cfg80211_dev_free(struct cfg80211_registered_device *rdev)
 	}
 	list_for_each_entry_safe(scan, tmp, &rdev->bss_list, list)
 		cfg80211_put_bss(&rdev->wiphy, &scan->pub);
+	pr_err("%s, %d",__func__, __LINE__);
 	kfree(rdev);
 }
 
