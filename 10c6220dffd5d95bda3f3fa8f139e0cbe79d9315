@@ -33,6 +33,24 @@
       "message": "Verified cold reboot for 2500 cycles on 29 Wugtrio machines using the local build version, with no crashes occurring.",
       "revId": "10c6220dffd5d95bda3f3fa8f139e0cbe79d9315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a0f99f0_05735b54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-09-23T16:40:24Z",
+      "side": 1,
+      "message": "Sorry, was at a conference last week, but LGTM from a debt perspective anyway.",
+      "parentUuid": "5242f6a0_0c2ce627",
+      "revId": "10c6220dffd5d95bda3f3fa8f139e0cbe79d9315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
