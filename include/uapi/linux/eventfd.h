@@ -5,6 +5,7 @@
 #include <linux/fcntl.h>
 
 #define EFD_SEMAPHORE (1 << 0)
+#define EFD_SYNC (1 << 1)
 #define EFD_CLOEXEC O_CLOEXEC
 #define EFD_NONBLOCK O_NONBLOCK
 

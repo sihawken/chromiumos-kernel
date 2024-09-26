@@ -14,6 +14,7 @@
 #include <linux/percpu-defs.h>
 #include <linux/percpu.h>
 #include <linux/sched.h>
+#include <linux/build_bug.h>
 #include <uapi/linux/eventfd.h>
 
 /*
@@ -30,7 +31,7 @@
 #define EFD_ZERO_ON_WAKE O_NOFOLLOW
 
 #define EFD_SHARED_FCNTL_FLAGS (O_CLOEXEC | O_NONBLOCK)
-#define EFD_FLAGS_SET (EFD_SHARED_FCNTL_FLAGS | EFD_SEMAPHORE | EFD_ZERO_ON_WAKE)
+#define EFD_FLAGS_SET (EFD_SHARED_FCNTL_FLAGS | EFD_SEMAPHORE | EFD_ZERO_ON_WAKE | EFD_SYNC)
 
 struct eventfd_ctx;
 struct file;

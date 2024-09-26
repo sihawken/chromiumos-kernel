@@ -250,8 +250,12 @@ static ssize_t eventfd_read(struct kiocb *iocb, struct iov_iter *to)
 	}
 	eventfd_ctx_do_read(ctx, &ucnt);
 	current->in_eventfd = 1;
-	if (waitqueue_active(&ctx->wqh))
-		wake_up_locked_poll(&ctx->wqh, EPOLLOUT);
+	if (waitqueue_active(&ctx->wqh)) {
+		if (ctx->flags & EFD_SYNC)
+			wake_up_interruptible_sync_poll_locked(&ctx->wqh, EPOLLOUT);
+		else
+			wake_up_locked_poll(&ctx->wqh, EPOLLOUT);
+	}
 	current->in_eventfd = 0;
 	spin_unlock_irq(&ctx->wqh.lock);
 	if (unlikely(copy_to_iter(&ucnt, sizeof(ucnt), to) != sizeof(ucnt)))
@@ -298,8 +302,12 @@ static ssize_t eventfd_write(struct file *file, const char __user *buf, size_t c
 	if (likely(res > 0)) {
 		ctx->count += ucnt;
 		current->in_eventfd = 1;
-		if (waitqueue_active(&ctx->wqh))
-			wake_up_locked_poll(&ctx->wqh, EPOLLIN);
+		if (waitqueue_active(&ctx->wqh)) {
+			if (ctx->flags & EFD_SYNC)
+				wake_up_interruptible_sync_poll_locked(&ctx->wqh, EPOLLIN);
+			else
+				wake_up_locked_poll(&ctx->wqh, EPOLLIN);
+		}
 		current->in_eventfd = 0;
 	}
 	spin_unlock_irq(&ctx->wqh.lock);
@@ -320,10 +328,12 @@ static void eventfd_show_fdinfo(struct seq_file *m, struct file *f)
 	seq_printf(m,
 		   "eventfd-count: %16llx\n"
 		   "eventfd-id: %d\n"
-		   "eventfd-semaphore: %d\n",
+		   "eventfd-semaphore: %d\n"
+		   "eventfd-sync: %d\n",
 		   cnt,
 		   ctx->id,
-		   !!(ctx->flags & EFD_SEMAPHORE));
+		   !!(ctx->flags & EFD_SEMAPHORE),
+		   !!(ctx->flags & EFD_SYNC));
 }
 #endif
 
@@ -417,6 +427,9 @@ static int do_eventfd(unsigned int count, int flags)
 	BUILD_BUG_ON(EFD_CLOEXEC != O_CLOEXEC);
 	BUILD_BUG_ON(EFD_NONBLOCK != O_NONBLOCK);
 	BUILD_BUG_ON(EFD_SEMAPHORE != (1 << 0));
+	BUILD_BUG_ON(EFD_SYNC != (1 << 1));
+	/* Confirm the EFD_* constants don't overlap with FCNTL_FLAGS */
+	BUILD_BUG_ON(EFD_SHARED_FCNTL_FLAGS & (EFD_SEMAPHORE | EFD_SYNC));
 
 	/* O_NOFOLLOW has been repurposed as EFD_ZERO_ON_WAKE */
 	BUILD_BUG_ON(EFD_ZERO_ON_WAKE != O_NOFOLLOW);
