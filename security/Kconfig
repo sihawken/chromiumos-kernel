@@ -7,6 +7,26 @@ menu "Security options"
 
 source "security/keys/Kconfig"
 
+choice
+	prompt "Seal NX Stack"
+	default SEAL_NX_STACK_NEVER
+	help
+	  Seal NX STACK so it never become executable.
+	  Note: kernel command line exec.seal_nx_stack overwrites this.
+
+config SEAL_NX_STACK_NEVER
+	bool "Traditional behavior - not sealed"
+	help
+	  Do not NX Stack.
+	  This is default.
+
+config SEAL_NX_STACK_ALWAYS
+	bool "Always seal system mappings"
+	depends on 64BIT
+	help
+	  Seal NX Stack.
+endchoice
+
 config SECURITY_DMESG_RESTRICT
 	bool "Restrict unprivileged access to the kernel syslog"
 	default n
