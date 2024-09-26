@@ -1,5 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0 */
-/* Copyright (c) 2022 MediaTek Inc. */
+/*
+ * Copyright (c) 2022 MediaTek Inc.
+ */
 
 #ifndef __MTK_CAM_SENINF_ROUTE_H__
 #define __MTK_CAM_SENINF_ROUTE_H__
@@ -18,4 +20,4 @@ struct seninf_vc *mtk_cam_seninf_get_vc_by_pad(struct seninf_ctx *ctx, int idx);
 int mtk_cam_seninf_get_vcinfo(struct seninf_ctx *ctx);
 int mtk_cam_seninf_is_di_enabled(struct seninf_ctx *ctx, u8 ch, u8 dt);
 
-#endif
+#endif /* __MTK_CAM_SENINF_ROUTE_H__ */

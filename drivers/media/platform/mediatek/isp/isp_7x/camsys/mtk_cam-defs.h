@@ -85,14 +85,7 @@ enum mtkcam_ipi_raw_video_id {
 	MTKCAM_IPI_RAW_ID_MAX,
 };
 
-enum mtkcam_ipi_camsv_video_id {
-	MTKCAM_IPI_CAMSV_ID_UNKNOWN	= 0,
-	MTKCAM_IPI_CAMSV_MAIN_OUT = MTKCAM_IPI_RAW_ID_MAX,	/* imgo */
-
-	MTKCAM_IPI_CAMSV_ID_MAX,
-};
-
-/* Supported bayer pixel order: */
+/* Supported bayer pixel order */
 enum mtkcam_ipi_bayer_pxl_id {
 	MTKCAM_IPI_BAYER_PXL_ID_B		= 0,
 	MTKCAM_IPI_BAYER_PXL_ID_GB		= 1,
@@ -133,7 +126,7 @@ enum mtkcam_ipi_raw_path_control {
 /* For LBIT_MODE G2 */
 enum mtkcam_ipi_sw_feature_control {
 	MTKCAM_IPI_SW_FEATURE_NORMAL		= 0,
-	/* TG direct link */
+	/* Normal */
 };
 
 enum mtkcam_ipi_hw_path_control {

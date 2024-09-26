@@ -1,13 +1,10 @@
 /* SPDX-License-Identifier: GPL-2.0 */
-// Copyright (c) 2022 MediaTek Inc.
+/*
+ * Copyright (c) 2022 MediaTek Inc.
+ */
 
 #ifndef __MTK_CAM_SENINF_HW_H__
 #define __MTK_CAM_SENINF_HW_H__
-
-//#include <linux/irqreturn.h>
-#include <linux/interrupt.h>
-#include <linux/sched/signal.h>
-#include <linux/sched.h>
 
 enum SET_REG_KEYS {
 	REG_KEY_MIN = 0,

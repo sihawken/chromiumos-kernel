@@ -27,8 +27,7 @@
 	      MTK_CAM_UAPI_LTMSO_SIZE + \
 	      MTK_CAM_UAPI_FLK_MAX_BUF_SIZE + \
 	      MTK_CAM_UAPI_TSFSO_SIZE * 2 + /* r1 & r2 */ \
-	      MTK_CAM_UAPI_TNCSYO_SIZE \
-	      , (4 * SZ_1K))
+	      MTK_CAM_UAPI_TNCSYO_SIZE, (4 * SZ_1K))
 
 #define RAW_STATS_1_SIZE \
 	ALIGN(ALIGN(sizeof(struct mtk_cam_uapi_meta_raw_stats_1), SZ_1K) + \
@@ -84,7 +83,7 @@ struct mtk_cam_vb2_buf {
 
 	/* DMABUF related */
 	struct dma_buf_attachment	*db_attach;
-	struct iosys_map map;
+	struct iosys_map		map;
 };
 
 static void set_payload(struct mtk_cam_uapi_meta_hw_buf *buf,
@@ -128,30 +127,36 @@ void camsys_set_meta_stats_info(u32 dma_port, struct vb2_buffer *vb,
 	case MTKCAM_IPI_RAW_META_STATS_0:
 		stats0 = (struct mtk_cam_uapi_meta_raw_stats_0 *)vaddr;
 		offset = sizeof(*stats0);
-		set_payload(&stats0->ae_awb_stats.aao_buf, MTK_CAM_UAPI_AAO_MAX_BUF_SIZE, &offset);
+		set_payload(&stats0->ae_awb_stats.aao_buf,
+			    MTK_CAM_UAPI_AAO_MAX_BUF_SIZE, &offset);
 		set_payload(&stats0->ae_awb_stats.aaho_buf,
 			    MTK_CAM_UAPI_AAHO_MAX_BUF_SIZE, &offset);
-		set_payload(&stats0->ltm_stats.ltmso_buf, MTK_CAM_UAPI_LTMSO_SIZE, &offset);
-		set_payload(&stats0->flk_stats.flko_buf, MTK_CAM_UAPI_FLK_MAX_BUF_SIZE, &offset);
-		set_payload(&stats0->tsf_stats.tsfo_r1_buf, MTK_CAM_UAPI_TSFSO_SIZE, &offset);
-		set_payload(&stats0->tsf_stats.tsfo_r2_buf, MTK_CAM_UAPI_TSFSO_SIZE, &offset);
-		set_payload(&stats0->tncy_stats.tncsyo_buf, MTK_CAM_UAPI_TNCSYO_SIZE, &offset);
+		set_payload(&stats0->ltm_stats.ltmso_buf,
+			    MTK_CAM_UAPI_LTMSO_SIZE, &offset);
+		set_payload(&stats0->flk_stats.flko_buf,
+			    MTK_CAM_UAPI_FLK_MAX_BUF_SIZE, &offset);
+		set_payload(&stats0->tsf_stats.tsfo_r1_buf,
+			    MTK_CAM_UAPI_TSFSO_SIZE, &offset);
+		set_payload(&stats0->tsf_stats.tsfo_r2_buf,
+			    MTK_CAM_UAPI_TSFSO_SIZE, &offset);
+		set_payload(&stats0->tncy_stats.tncsyo_buf,
+			    MTK_CAM_UAPI_TNCSYO_SIZE, &offset);
 		if (pde_cfg) {
 			if (pde_cfg->pde_info.pd_table_offset) {
 				set_payload(&stats0->pde_stats.pdo_buf,
-					    pde_cfg->pde_info.pdo_max_size,
-					    &offset);
+					    pde_cfg->pde_info.pdo_max_size, &offset);
 			}
 		}
-		/* Use scp reserved cache buffer, do buffer cache sync after fill in meta payload */
+	/* Use scp reserved cache buffer, do buffer cache sync after fill in meta payload */
 		for (plane = 0; plane < vb->num_planes; ++plane)
 			vb2_sync_for_device(vb->planes[plane].mem_priv);
 		break;
 	case MTKCAM_IPI_RAW_META_STATS_1:
 		stats1 = (struct mtk_cam_uapi_meta_raw_stats_1 *)vaddr;
 		offset = sizeof(*stats1);
-		set_payload(&stats1->af_stats.afo_buf, MTK_CAM_UAPI_AFO_MAX_BUF_SIZE, &offset);
-		/* Use scp reserved cache buffer, do buffer cache sync after fill in meta payload */
+		set_payload(&stats1->af_stats.afo_buf,
+			    MTK_CAM_UAPI_AFO_MAX_BUF_SIZE, &offset);
+	/* Use scp reserved cache buffer, do buffer cache sync after fill in meta payload */
 		for (plane = 0; plane < vb->num_planes; ++plane)
 			vb2_sync_for_device(vb->planes[plane].mem_priv);
 		break;

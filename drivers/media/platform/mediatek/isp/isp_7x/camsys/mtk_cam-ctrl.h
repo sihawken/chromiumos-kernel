@@ -31,9 +31,12 @@ enum MTK_CAMSYS_IRQ_EVENT {
 	CAMSYS_IRQ_ERROR,
 };
 
-struct mtk_camsys_irq_normal_data {};
+struct mtk_camsys_irq_normal_data {
+	/* with normal_status */
+};
 
 struct mtk_camsys_irq_error_data {
+	/* with error_status */
 	int err_status;
 };
 
@@ -51,8 +54,8 @@ struct mtk_camsys_irq_info {
 	};
 };
 
-/*For state analysis and controlling for request*/
 enum MTK_CAMSYS_STATE_IDX {
+	/* For state analysis and controlling for request */
 	E_STATE_READY = 0x0,
 	E_STATE_SENINF,
 	E_STATE_SENSOR,
@@ -82,7 +85,7 @@ struct mtk_camsys_link_ctrl {
 	u8 wait_exchange;
 };
 
-/*per stream (sensor) */
+/* per stream from sensor */
 struct mtk_camsys_sensor_ctrl {
 	struct mtk_cam_ctx *ctx;
 	struct kthread_worker *sensorsetting_wq;
@@ -103,10 +106,6 @@ struct mtk_camsys_sensor_ctrl {
 	/* link change ctrl */
 	struct mtk_camsys_link_ctrl link_ctrl;
 	struct mtk_cam_request *link_change_req;
-};
-
-enum {
-	EXPOSURE_CHANGE_NONE = 0,
 };
 
 void mtk_camsys_state_delete(struct mtk_cam_ctx *ctx,
@@ -138,4 +137,4 @@ void state_transition(struct mtk_camsys_ctrl_state *state_entry,
 void mtk_cam_set_sensor_switch(struct mtk_cam_request_stream_data *s_data,
 			       struct mtk_camsys_sensor_ctrl *sensor_ctrl);
 
-#endif
+#endif /* __MTK_CAM_CTRL_H */

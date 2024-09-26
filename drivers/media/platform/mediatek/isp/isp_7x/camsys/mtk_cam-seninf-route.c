@@ -67,8 +67,7 @@ struct seninf_mux *mtk_cam_seninf_mux_get_pref(struct seninf_ctx *ctx,
 	list_for_each_entry(ent, &core->list_mux, list) {
 		for (i = 0; i < pref_cnt; i++) {
 			if (ent->idx == pref_idx[i]) {
-				list_move_tail(&ent->list,
-					       &ctx->list_mux);
+				list_move_tail(&ent->list, &ctx->list_mux);
 				mutex_unlock(&core->mutex);
 				return ent;
 			}
@@ -355,4 +354,3 @@ int mtk_cam_seninf_set_camtg(struct v4l2_subdev *sd, int pad_id, int camtg)
 {
 	return _mtk_cam_seninf_set_camtg(sd, pad_id, camtg, true);
 }
-

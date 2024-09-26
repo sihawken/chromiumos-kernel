@@ -13,7 +13,7 @@
 
 struct mtk_cam_request_stream_data;
 
-/* ISP7_1 */
+/* ISP7_1 control */
 #define RAW_PIPELINE_NUM 3
 
 #define SCQ_DEADLINE_MS  15 /* ~1/2 frame length */
@@ -21,7 +21,7 @@ struct mtk_cam_request_stream_data;
 
 #define MTK_CAMSYS_RES_STEP_NUM	8
 
-/* ISP7_1 */
+/* ISP7_1 image */
 #define IMG_MAX_WIDTH		12000
 #define IMG_MAX_HEIGHT		9000
 
@@ -70,8 +70,8 @@ enum raw_module_id {
 #define MTK_CAM_FEATURE_PURE_OFFLINE_M2M_MASK	0x00000200
 
 enum raw_function_id {
-	/* bit [0~3] reserved for hdr */
-	/* bit [4~7] reserved for high fps */
+	/* bit [0~3] hdr */
+	/* bit [4~7] fps */
 	/* bit [8~9] m2m */
 	OFFLINE_M2M			= (1 << 8),
 	PURE_OFFLINE_M2M		= (1 << 9),
@@ -133,7 +133,7 @@ static inline bool is_yuv_node(u32 desc_id)
 	}
 }
 
-/* max(pdi_table1, pdi_table2, ...)*/
+/* max(pdi_table1, pdi_table2, ...) */
 #define RAW_STATS_CFG_VARIOUS_SIZE ALIGN(0x7500, SZ_1K)
 
 #define MTK_RAW_TOTAL_NODES (MTK_RAW_PIPELINE_PADS_NUM - MTK_RAW_SINK_NUM)
@@ -197,6 +197,7 @@ struct mtk_raw_pipeline {
 	struct mtk_cam_video_device vdev_nodes[MTK_RAW_TOTAL_NODES];
 	struct mtk_raw *raw;
 	struct mtk_raw_pad_config cfg[MTK_RAW_PIPELINE_PADS_NUM];
+
 	/* cached settings */
 	unsigned int enabled_raw;
 	unsigned long enabled_dmas;
@@ -213,7 +214,6 @@ struct mtk_raw_pipeline {
 	/* pde module */
 	struct mtk_raw_pde_config pde_config;
 	s64 hw_mode;
-
 };
 
 struct mtk_raw_device {
@@ -268,9 +268,7 @@ struct mtk_ae_debug_data {
 };
 
 /*
- * struct mtk_raw - the raw information
- *
- *
+ * struct mtk_raw - the raw device information
  */
 struct mtk_raw {
 	struct device *cam_dev;
@@ -279,7 +277,7 @@ struct mtk_raw {
 	struct mtk_raw_pipeline pipelines[RAW_PIPELINE_NUM];
 };
 
-static inline struct mtk_raw_pipeline*
+static inline struct mtk_raw_pipeline *
 mtk_cam_ctrl_handler_to_raw_pipeline(struct v4l2_ctrl_handler *handler)
 {
 	return container_of(handler, struct mtk_raw_pipeline, ctrl_handler);
@@ -302,19 +300,21 @@ void mtk_cam_raw_apply_cq(struct mtk_raw_device *dev, dma_addr_t cq_addr,
 			  unsigned int cq_size, unsigned int cq_offset,
 			  unsigned int sub_cq_size, unsigned int sub_cq_offset);
 
-void mtk_cam_raw_trigger_rawi(struct mtk_raw_device *dev, struct mtk_cam_ctx *ctx,
+void mtk_cam_raw_trigger_rawi(struct mtk_raw_device *dev,
+			      struct mtk_cam_ctx *ctx,
 			      signed int hw_scene);
 
 void mtk_cam_raw_reset(struct mtk_raw_device *dev);
 
-void mtk_cam_raw_dump_aa_info(struct mtk_cam_ctx *ctx, struct mtk_ae_debug_data *ae_info);
+void mtk_cam_raw_dump_aa_info(struct mtk_cam_ctx *ctx,
+			      struct mtk_ae_debug_data *ae_info);
 
 extern struct platform_driver mtk_cam_raw_driver;
 extern struct platform_driver mtk_cam_yuv_driver;
 
 static inline u32 dmaaddr_lsb(dma_addr_t addr)
 {
-	return addr & (BIT_MASK(32) - 1UL);
+	return addr & (u32)U32_MAX;
 }
 
 static inline u32 dmaaddr_msb(dma_addr_t addr)
@@ -322,4 +322,4 @@ static inline u32 dmaaddr_msb(dma_addr_t addr)
 	return (u64)addr >> 32;
 }
 
-#endif /*__MTK_CAM_RAW_H*/
+#endif /*__MTK_CAM_RAW_H */

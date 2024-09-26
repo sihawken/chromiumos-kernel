@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
  * Copyright (c) 2018 MediaTek Inc.
- *
  * Author: Louis Kuo <louis.kuo@mediatek.com>
  */
 
@@ -201,8 +200,7 @@ void mtk_cam_working_buf_pool_release(struct mtk_cam_ctx *ctx, struct device *de
 		ctx->buf_pool.raw_workbuf_size);
 }
 
-void
-mtk_cam_working_buf_put(struct mtk_cam_working_buf_entry *buf_entry)
+void mtk_cam_working_buf_put(struct mtk_cam_working_buf_entry *buf_entry)
 {
 	struct mtk_cam_ctx *ctx = buf_entry->ctx;
 	int cnt;
@@ -219,8 +217,7 @@ mtk_cam_working_buf_put(struct mtk_cam_working_buf_entry *buf_entry)
 		__func__, ctx->stream_id, &buf_entry->buffer.iova, cnt);
 }
 
-struct mtk_cam_working_buf_entry*
-mtk_cam_working_buf_get(struct mtk_cam_ctx *ctx)
+struct mtk_cam_working_buf_entry *mtk_cam_working_buf_get(struct mtk_cam_ctx *ctx)
 {
 	struct mtk_cam_working_buf_entry *buf_entry;
 	int cnt;
@@ -289,7 +286,8 @@ int mtk_cam_img_working_buf_pool_init(struct mtk_cam_ctx *ctx, int buf_num,
 		goto fail_free_mem;
 	}
 	ctx->img_buf_pool.working_img_buf_iova = addr;
-	dev_dbg(dev, "[%s] img working buf scp addr:%pad va:%pK iova: %pad size %d\n",
+	dev_dbg(dev,
+		"[%s] img working buf scp addr:%pad va:%pK iova: %pad size %d\n",
 		__func__,
 		&ctx->img_buf_pool.working_img_buf_scp_addr,
 		ctx->img_buf_pool.working_img_buf_va,
@@ -297,20 +295,25 @@ int mtk_cam_img_working_buf_pool_init(struct mtk_cam_ctx *ctx, int buf_num,
 		ctx->img_buf_pool.working_img_buf_size);
 
 	for (i = 0; i < buf_num; i++) {
-		struct mtk_cam_img_working_buf_entry *buf = &ctx->img_buf_pool.img_working_buf[i];
+		struct mtk_cam_img_working_buf_entry *buf =
+			&ctx->img_buf_pool.img_working_buf[i];
 		int offset = i * working_buf_size;
 
 		buf->ctx = ctx;
-		buf->img_buffer.va = ctx->img_buf_pool.working_img_buf_va + offset;
-		buf->img_buffer.scp_addr = ctx->img_buf_pool.working_img_buf_scp_addr + offset;
-		buf->img_buffer.iova = ctx->img_buf_pool.working_img_buf_iova + offset;
+		buf->img_buffer.va =
+			ctx->img_buf_pool.working_img_buf_va + offset;
+		buf->img_buffer.scp_addr =
+			ctx->img_buf_pool.working_img_buf_scp_addr + offset;
+		buf->img_buffer.iova =
+			ctx->img_buf_pool.working_img_buf_iova + offset;
 		buf->img_buffer.size = working_buf_size;
-		list_add_tail(&buf->list_entry, &ctx->img_buf_pool.cam_freeimglist.list);
+
+		list_add_tail(&buf->list_entry,
+			      &ctx->img_buf_pool.cam_freeimglist.list);
 		ctx->img_buf_pool.cam_freeimglist.cnt++;
 	}
 
-	dev_dbg(dev,
-		"%s: ctx(%d): image buffers init, freebuf cnt(%d)\n",
+	dev_dbg(dev, "%s: ctx(%d): image buffers init, freebuf cnt(%d)\n",
 		__func__, ctx->stream_id, ctx->img_buf_pool.cam_freeimglist.cnt);
 	return 0;
 
@@ -359,7 +362,7 @@ void mtk_cam_img_working_buf_put(struct mtk_cam_img_working_buf_entry *buf_entry
 		__func__, ctx->stream_id, &buf_entry->img_buffer.iova, cnt);
 }
 
-struct mtk_cam_img_working_buf_entry*
+struct mtk_cam_img_working_buf_entry *
 mtk_cam_img_working_buf_get(struct mtk_cam_ctx *ctx)
 {
 	struct mtk_cam_img_working_buf_entry *buf_entry;
@@ -388,4 +391,3 @@ mtk_cam_img_working_buf_get(struct mtk_cam_ctx *ctx)
 
 	return buf_entry;
 }
-

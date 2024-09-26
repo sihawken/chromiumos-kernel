@@ -13,10 +13,7 @@ struct mtk_cam_ctx;
 
 static bool mtk_cam_is_no_seninf(struct mtk_cam_ctx *ctx)
 {
-	if (!media_pad_remote_pad_first(&ctx->pipe->pads[MTK_RAW_SINK]))
-		return true;
-
-	return false;
+	return media_pad_remote_pad_first(&ctx->pipe->pads[MTK_RAW_SINK]) == NULL;
 }
 
 bool mtk_cam_is_pure_m2m(struct mtk_cam_ctx *ctx)
@@ -40,18 +37,4 @@ bool mtk_cam_is_m2m(struct mtk_cam_ctx *ctx)
 		return true;
 	else
 		return mtk_cam_feature_is_m2m(ctx->pipe->feature_pending);
-}
-
-int mtk_cam_get_feature_switch(struct mtk_raw_pipeline *raw_pipe,
-			       int prev)
-{
-	int cur = raw_pipe->feature_pending;
-	int res = EXPOSURE_CHANGE_NONE;
-
-	if (cur == prev)
-		return EXPOSURE_CHANGE_NONE;
-
-	dev_dbg(raw_pipe->subdev.dev, "[%s] res:%d\n", __func__, res);
-
-	return res;
 }

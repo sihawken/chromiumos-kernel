@@ -333,9 +333,9 @@ struct mtk_cam_uapi_meta_hw_buf {
  * This is the PD statistic returned to user.
  */
 struct mtk_cam_uapi_pdp_stats {
-	struct  mtk_cam_uapi_meta_size stats_src;
-	u32   stride;
-	struct  mtk_cam_uapi_meta_hw_buf pdo_buf;
+	struct mtk_cam_uapi_meta_size stats_src;
+	u32 stride;
+	struct mtk_cam_uapi_meta_hw_buf pdo_buf;
 };
 
 /**
@@ -348,9 +348,9 @@ struct mtk_cam_uapi_pdp_stats {
  * This is the PD statistic returned to user.
  */
 struct mtk_cam_uapi_cpi_stats {
-	struct  mtk_cam_uapi_meta_size stats_src;
-	u32   stride;
-	struct  mtk_cam_uapi_meta_hw_buf cpio_buf;
+	struct mtk_cam_uapi_meta_size stats_src;
+	u32 stride;
+	struct mtk_cam_uapi_meta_hw_buf cpio_buf;
 };
 
 /*
@@ -364,8 +364,6 @@ struct mtk_cam_uapi_mqe_param {
 
 /*
  * struct mtk_cam_uapi_mobc_param
- *
- *
  */
 struct mtk_cam_uapi_mobc_param {
 	u32 mobc_offst0;
@@ -380,8 +378,6 @@ struct mtk_cam_uapi_mobc_param {
 
 /*
  * struct mtk_cam_uapi_lsc_param
- *
- *
  */
 struct mtk_cam_uapi_lsc_param {
 	u32 lsc_ctl1;
@@ -396,8 +392,6 @@ struct mtk_cam_uapi_lsc_param {
 
 /*
  * struct mtk_cam_uapi_sgg_param
- *
- *
  */
 struct mtk_cam_uapi_sgg_param {
 	u32 sgg_pgn;
@@ -407,8 +401,6 @@ struct mtk_cam_uapi_sgg_param {
 
 /*
  * struct mtk_cam_uapi_mbn_param
- *
- *
  */
 struct mtk_cam_uapi_mbn_param {
 	u32 mbn_pow;
@@ -422,8 +414,6 @@ struct mtk_cam_uapi_mbn_param {
 
 /*
  * struct mtk_cam_uapi_cpi_param
- *
- *
  */
 struct mtk_cam_uapi_cpi_param {
 	u32 cpi_th;
@@ -438,8 +428,6 @@ struct mtk_cam_uapi_cpi_param {
 
 /*
  * struct mtk_cam_uapi_lsci_param
- *
- *
  */
 struct mtk_cam_uapi_lsci_param {
 	u32 lsci_xsize;
@@ -796,7 +784,6 @@ struct mtk_cam_uapi_meta_raw_stats_1 {
  */
 struct mtk_cam_uapi_meta_raw_stats_2 {
 	u8 act_stats_enabled;
-
 	struct mtk_cam_uapi_act_stats act_stats;
 };
 
@@ -810,7 +797,6 @@ struct mtk_cam_uapi_meta_raw_stats_2 {
  */
 struct mtk_cam_uapi_meta_camsv_stats_0 {
 	u8   pd_stats_enabled;
-
 	struct mtk_cam_uapi_pd_stats pd_stats;
 };
 

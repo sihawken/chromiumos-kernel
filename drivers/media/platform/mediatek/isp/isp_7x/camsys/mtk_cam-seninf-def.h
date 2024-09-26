@@ -1,5 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0 */
-// Copyright (c) 2022 MediaTek Inc.
+/*
+ * Copyright (c) 2022 MediaTek Inc.
+ */
 
 #ifndef __MTK_CAM_SENINF_DEF_H__
 #define __MTK_CAM_SENINF_DEF_H__
@@ -9,68 +11,15 @@
 
 #define SENINF_CLK_MARGIN_IN_PERCENT 0
 #define HW_BUF_EFFECT 10
-#define CSI_CLK_273MHZ
 
-/* under 1.45 Gbps, trail should be enable */
 #define SENINF_HS_TRAIL_EN_CONDITION 1450000000
-
 #define SENINF_TIMESTAMP_CLK 1000
 #define ISP_CLK_LOW 273000000
 
-/* data lane hs settle, base on 208 MHz csi ck */
-#ifdef CSI_CLK_208MHZ
-#define SENINF_CPHY_SETTLE_DELAY_DT 0x15
-#define SENINF_DPHY_SETTLE_DELAY_DT 0x15
-#define SENINF_SETTLE_DELAY_CK 0x9
-#define SENINF_HS_TRAIL_PARAMETER 0x8
-#endif
-
-/* data lane hs settle, base on 273 MHz csi ck */
-#ifdef CSI_CLK_273MHZ
 #define SENINF_CPHY_SETTLE_DELAY_DT 0x10
 #define SENINF_DPHY_SETTLE_DELAY_DT 0x10
 #define SENINF_SETTLE_DELAY_CK 0x11
 #define SENINF_HS_TRAIL_PARAMETER 0x34
-#endif
-
-#ifdef CSI_CLK_499MHZ
-#define SENINF_CPHY_SETTLE_DELAY_DT 0x20
-#define SENINF_DPHY_SETTLE_DELAY_DT 0x2f
-#define SENINF_SETTLE_DELAY_CK 0x2f
-#define SENINF_HS_TRAIL_PARAMETER 0x34
-#endif
-
-/* data lane hs settle, base on 312 MHz csi ck */
-#ifdef CSI_CLK_312MHZ
-#define SENINF_CPHY_SETTLE_DELAY_DT 0x20
-#define SENINF_DPHY_SETTLE_DELAY_DT 0x20
-#define SENINF_SETTLE_DELAY_CK 0xD
-#define SENINF_HS_TRAIL_PARAMETER 0xa
-#endif
-
-/* data lane hs settle, base on 356 MHz csi ck */
-#ifdef CSI_CLK_356MHZ
-#define SENINF_CPHY_SETTLE_DELAY_DT 0x1c
-#define SENINF_DPHY_SETTLE_DELAY_DT 0x27
-#define SENINF_SETTLE_DELAY_CK 0x13
-#define SENINF_HS_TRAIL_PARAMETER 0x25
-#endif
-
-/* clock lane hs settle, base on 393 MHz csi ck */
-#ifdef CSI_CLK_393MHZ
-#define SENINF_CPHY_SETTLE_DELAY_DT 0x28
-#define SENINF_DPHY_SETTLE_DELAY_DT 0x28
-#define SENINF_SETTLE_DELAY_CK 0x10
-#define SENINF_HS_TRAIL_PARAMETER 0x30
-#endif
-
-/* clock lane hs settle, base on 416 MHz csi ck */
-#ifdef CSI_CLK_416MHZ
-#define SENINF_CPHY_SETTLE_DELAY_DT 0x27
-#define SENINF_DPHY_SETTLE_DELAY_DT 0x27
-#define SENINF_SETTLE_DELAY_CK 0x13
-#define SENINF_HS_TRAIL_PARAMETER 0x30
-#endif
 
 #define SENSOR_CLOCK_POLARITY_HIGH	0
 #define SENSOR_CLOCK_POLARITY_LOW	1
@@ -158,7 +107,6 @@ enum SENINF_MUX_ENUM {
 	SENINF_MUX12,
 	SENINF_MUX13,
 	SENINF_MUX_NUM,
-
 	SENINF_MUX_ERROR = -1,
 };
 
@@ -180,13 +128,12 @@ enum SENINF_CAM_MUX_ENUM {
 	SENINF_CAM_MUX14,
 	SENINF_CAM_MUX15,
 	SENINF_CAM_MUX_NUM,
-
 	SENINF_CAM_MUX_ERR = 0xff
 };
 
 /* 0:CSI2(2.5G), 3: parallel, 8:NCSI2(1.5G) */
 enum SENINF_SOURCE_ENUM {
-	CSI2 = 0x0, /* 2.5G support */
+	CSI2 = 0x0,
 	TEST_MODEL = 0x1,
 	CCIR656	= 0x2,
 	PARALLEL_SENSOR = 0x3,
@@ -194,7 +141,7 @@ enum SENINF_SOURCE_ENUM {
 	HD_TV = 0x5,
 	EXT_CSI2_OUT1 = 0x6,
 	EXT_CSI2_OUT2 = 0x7,
-	MIPI_SENSOR = 0x8, /* 1.5G support */
+	MIPI_SENSOR = 0x8,
 	VIRTUAL_CHANNEL_1 = 0x9,
 	VIRTUAL_CHANNEL_2 = 0xA,
 	VIRTUAL_CHANNEL_3 = 0xB,
@@ -204,20 +151,20 @@ enum SENINF_SOURCE_ENUM {
 };
 
 enum SENINF_CSI2_ENUM {
-	CSI2_1_5G = 0x0, /* 1.5G support */
-	CSI2_2_5G = 0x1, /* 2.5G support */
-	CSI2_2_5G_CPHY = 0x2, /* 2.5G support */
+	CSI2_1_5G = 0x0,
+	CSI2_2_5G = 0x1,
+	CSI2_2_5G_CPHY = 0x2,
 };
 
 enum TG_FORMAT_ENUM {
-	RAW_8BIT_FMT = 0x0,
-	RAW_10BIT_FMT = 0x1,
-	RAW_12BIT_FMT = 0x2,
-	YUV422_FMT = 0x3,
-	RAW_14BIT_FMT = 0x4,
-	RGB565_MIPI_FMT	= 0x5,
-	RGB888_MIPI_FMT	= 0x6,
-	JPEG_FMT = 0x7
+	FMT_RAW_8BIT = 0x0,
+	FMT_RAW_10BIT = 0x1,
+	FMT_RAW_12BIT = 0x2,
+	FMT_YUV422 = 0x3,
+	FMT_RAW_14BIT = 0x4,
+	FMT_RGB565_MIPI	= 0x5,
+	FMT_RGB888_MIPI	= 0x6,
+	FMT_JPEG = 0x7
 };
 
 enum {
@@ -243,4 +190,4 @@ enum {
 	"clk_top_seninf5", \
 	"clk_top_camtm", \
 
-#endif
+#endif /* __MTK_CAM_SENINF_DEF_H__ */

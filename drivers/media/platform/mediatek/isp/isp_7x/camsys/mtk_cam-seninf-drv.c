@@ -4,6 +4,7 @@
 #include <linux/module.h>
 #include <linux/delay.h>
 #include <linux/platform_device.h>
+#include <linux/interrupt.h>
 #include <linux/slab.h>
 #include <linux/pm_domain.h>
 #include <linux/pm_runtime.h>
@@ -15,9 +16,6 @@
 #include <linux/regulator/consumer.h>
 #include <linux/nvmem-consumer.h>
 
-#ifdef CONFIG_COMPAT
-#include <linux/compat.h>
-#endif
 #include <linux/videodev2.h>
 #include <media/v4l2-subdev.h>
 #include <media/v4l2-fwnode.h>
@@ -142,7 +140,7 @@ static ssize_t debug_ops_store(struct device *dev,
 		if (csi_port < 0)
 			goto ERR_DEBUG_OPS_STORE;
 
-		// reg call
+		/* reg call */
 		mutex_lock(&core->mutex);
 
 		list_for_each_entry(ctx, &core->list, list) {
@@ -289,8 +287,8 @@ static int get_seninf_cfg(struct device *dev, struct seninf_core *core)
 	ret = of_property_read_string(dev->of_node, "mtk_csi_phy_ver", &ver);
 	if (ret) {
 		dev_err(dev,
-			"Fail to get mtk_csi_phy_ver property (err=%d)\n",
-			ret);
+			"Fail to get mtk_csi_phy_ver property (err=%d)\n", ret);
+
 		return ret;
 	}
 
@@ -593,7 +591,7 @@ static int mtk_cam_seninf_set_fmt(struct v4l2_subdev *sd,
 			format->width,
 			format->height);
 	} else {
-		/* NOTE: update vcinfo once the SINK format changed */
+		/* Update vcinfo once the SINK format changed */
 		if (fmt->pad == PAD_SINK)
 			sink_format_changed = 1;
 
@@ -1113,7 +1111,7 @@ static int seninf_link_setup(struct media_entity *entity,
 			}
 		}
 	} else {
-		/* NOTE: update vcinfo once the link becomes enabled */
+		/* Update vcinfo once the link becomes enabled */
 		if (flags & MEDIA_LNK_FL_ENABLED) {
 			ctx->sensor_sd =
 				media_entity_to_v4l2_subdev(remote->entity);
@@ -1154,8 +1152,7 @@ static int seninf_notifier_bound(struct v4l2_async_notifier *notifier,
 
 	ret = media_create_pad_link(&sd->entity, 0, &ctx->subdev.entity, 0, 0);
 	if (ret) {
-		dev_info(ctx->dev,
-			 "failed to create link for %s\n",
+		dev_info(ctx->dev, "failed to create link for %s\n",
 			 sd->entity.name);
 		return ret;
 	}
@@ -1183,7 +1180,7 @@ static const struct v4l2_async_notifier_operations seninf_async_ops = {
 	.unbind = seninf_notifier_unbind,
 };
 
-/* NOTE: update vcinfo once test_model switches */
+/* Update vcinfo once test_model switches */
 static int seninf_test_pattern(struct seninf_ctx *ctx, u32 pattern)
 {
 	switch (pattern) {
@@ -1194,9 +1191,9 @@ static int seninf_test_pattern(struct seninf_ctx *ctx, u32 pattern)
 		mtk_cam_seninf_get_vcinfo(ctx);
 		dev_info(ctx->dev, "test pattern off\n");
 		break;
-	case 1: // RAW only
-	case 2: // Stagger: 3 expo
-	case 3: // 1 RAW + 1 PD
+	case 1: /* 1 RAW only */
+	case 2: /* 3 Stagger expo */
+	case 3: /* 1 RAW and 1 PD */
 		if (ctx->streaming)
 			return -EBUSY;
 		ctx->is_test_model = pattern;
@@ -1476,7 +1473,7 @@ static int seninf_probe(struct platform_device *pdev)
 	mtk_cam_seninf_init_port(ctx, port);
 	init_fmt(ctx);
 
-	/* mipi platform properties */
+	/* platform properties */
 	ctx->cphy_settle_delay_dt = ctx->core->cphy_settle_delay_dt;
 	ctx->dphy_settle_delay_dt = ctx->core->dphy_settle_delay_dt;
 	ctx->settle_delay_ck = ctx->core->settle_delay_ck;
@@ -1700,7 +1697,7 @@ int mtk_cam_seninf_dump(struct v4l2_subdev *sd)
 
 	if (ctx->streaming) {
 		ret = mtk_cam_seninf_debug(sd_to_ctx(sd));
-		/* middleware may call sensor ESD_RESET_SUPPORT */
+		/* user may call sensor ESD_RESET_SUPPORT */
 	} else {
 		dev_info(ctx->dev, "%s should not dump during stream off\n",
 			 __func__);
@@ -1708,15 +1705,4 @@ int mtk_cam_seninf_dump(struct v4l2_subdev *sd)
 
 	pm_runtime_put_sync(ctx->dev);
 	return ret;
-}
-
-void mtk_cam_seninf_set_secure(struct v4l2_subdev *sd,
-			       int enable, unsigned int sec_info_addr)
-{
-	struct seninf_ctx *ctx = sd_to_ctx(sd);
-
-	ctx->sec_info_addr = sec_info_addr;
-	dev_info(ctx->dev, "[%s]: %x, enable: %d\n",
-		 __func__, sec_info_addr, enable);
-	ctx->is_secure = enable ? 1 : 0;
 }

@@ -35,11 +35,11 @@ MODULE_PARM_DESC(debug_ae, "activates debug ae info");
 #define MTK_CAM_IPI_SEND_TIMEOUT	1000
 /* consider running_job_list depth 3*3 */
 #define RUNNING_JOB_DEPTH		9
+
 static const struct of_device_id mtk_cam_of_ids[] = {
 	{.compatible = "mediatek,camisp",},
 	{}
 };
-
 MODULE_DEVICE_TABLE(of, mtk_cam_of_ids);
 
 /*
@@ -71,7 +71,7 @@ mtk_cam_req_pipe_s_data_clean(struct mtk_cam_request *req, int pipe_id,
 		 * mtk_cam_vb2_return_all_buffers() uses another list
 		 * of mtk_cam_video_device to keep the vb2 buffers to be clean.
 		 */
-		 memset(req_stream_data->bufs, 0, sizeof(req_stream_data->bufs));
+		memset(req_stream_data->bufs, 0, sizeof(req_stream_data->bufs));
 	}
 }
 
@@ -97,7 +97,7 @@ void mtk_cam_s_data_update_timestamp(struct mtk_cam_buffer *buf,
 	else
 		vb->timestamp = s_data->timestamp;
 
-	/*check buffer's timestamp*/
+	/* check buffer's timestamp */
 	if (node->desc.dma_port == MTKCAM_IPI_RAW_META_STATS_CFG)
 		dev_dbg(ctx->cam->dev,
 			"%s:%s:vb sequence:%d, queue type:%d, timestamp_flags:0x%x, timestamp:%lld\n",
@@ -170,7 +170,7 @@ static void mtk_cam_req_return_pipe_buffers(struct mtk_cam_request *req,
 	}
 }
 
-struct mtk_cam_request_stream_data*
+struct mtk_cam_request_stream_data *
 mtk_cam_get_req_s_data(struct mtk_cam_ctx *ctx, unsigned int pipe_id,
 		       unsigned int frame_seq_no)
 
@@ -231,9 +231,9 @@ static bool finish_cq_buf(struct mtk_cam_request_stream_data *req_stream_data)
 	/* Check if the cq buffer is already finished */
 	if (!cq_buf_entry || !cq_buf_entry->s_data) {
 		dev_info(ctx->cam->dev,
-			 "%s:%s:ctx(%d):req(%d):working_buf is already release\n", __func__,
-			 req_stream_data->req->req.debug_str, ctx->stream_id,
-			 req_stream_data->frame_seq_no);
+			 "%s:%s:ctx(%d):req(%d):working_buf is already release\n",
+			 __func__, req_stream_data->req->req.debug_str,
+			 ctx->stream_id, req_stream_data->frame_seq_no);
 		spin_unlock(&ctx->processing_buffer_list.lock);
 		return false;
 	}
@@ -255,7 +255,7 @@ static bool finish_cq_buf(struct mtk_cam_request_stream_data *req_stream_data)
 static void update_hw_mapping(struct mtk_cam_ctx *ctx,
 			      struct mtkcam_ipi_config_param *config_param)
 {
-	// raw
+	/* raw config */
 	config_param->maps[0].pipe_id = ctx->pipe->id;
 	config_param->maps[0].dev_mask = MTKCAM_SUBDEV_RAW_MASK & ctx->used_raw_dev;
 	config_param->n_maps = 1;
@@ -439,10 +439,12 @@ STOP_SCAN:
 			dev_dbg(ctx->cam->dev,
 				"%s:%s:ctx(%d):pipe(%d):de-queue seq(%d):handle seq(%d),done(0x%x),pipes(req:0x%x,ctx:0x%x,all:0x%x),del_job(%d),del_req(%d),metaout,size(%u,%u),AA(0x%llx,0x%llx,0x%llx,0x%llx)(0x%llx,0x%llx,0x%llx,0x%llx)(0x%llx,0x%llx,0x%llx,0x%llx)(0x%llx,0x%llx,0x%llx,0x%llx)(0x%llx,0x%llx,0x%llx,0x%llx)\n",
 				__func__, req->req.debug_str, ctx->stream_id, pipe_id,
-				dequeued_frame_seq_no, s_data->frame_seq_no, done_status_latch,
-				req->pipe_used, ctx->streaming_pipe, ctx->cam->streaming_pipe,
+				dequeued_frame_seq_no, s_data->frame_seq_no,
+				done_status_latch, req->pipe_used,
+				ctx->streaming_pipe, ctx->cam->streaming_pipe,
 				del_job, del_req,
-				pipe->res_config.sink_fmt.width, pipe->res_config.sink_fmt.height,
+				pipe->res_config.sink_fmt.width,
+				pipe->res_config.sink_fmt.height,
 				ae_data.obc_r1_sum[0], ae_data.obc_r1_sum[1],
 				ae_data.obc_r1_sum[2], ae_data.obc_r1_sum[3],
 				ae_data.obc_r2_sum[0], ae_data.obc_r2_sum[1],
@@ -457,8 +459,9 @@ STOP_SCAN:
 			dev_dbg(ctx->cam->dev,
 				"%s:%s:ctx(%d):pipe(%d):de-queue seq(%d):handle seq(%d),done(0x%x),pipes(req:0x%x,ctx:0x%x,all:0x%x),del_job(%d),del_req(%d)\n",
 				__func__, req->req.debug_str, ctx->stream_id, pipe_id,
-				dequeued_frame_seq_no, s_data->frame_seq_no, done_status_latch,
-				req->pipe_used, ctx->streaming_pipe, ctx->cam->streaming_pipe,
+				dequeued_frame_seq_no, s_data->frame_seq_no,
+				done_status_latch, req->pipe_used,
+				ctx->streaming_pipe, ctx->cam->streaming_pipe,
 				del_job, del_req);
 		}
 
@@ -675,7 +678,8 @@ STOP_SCAN:
 
 		if (atomic_read(&s_data->dbg_exception_work.state) ==
 			MTK_CAM_REQ_DBGWORK_S_PREPARED) {
-			atomic_set(&s_data->dbg_exception_work.state, MTK_CAM_REQ_DBGWORK_S_CANCEL);
+			atomic_set(&s_data->dbg_exception_work.state,
+				   MTK_CAM_REQ_DBGWORK_S_CANCEL);
 			mtk_cam_debug_wakeup(&ctx->cam->debug_exception_waitq);
 			cancel_work_sync(&s_data->dbg_exception_work.work);
 			dev_info(cam->dev,
@@ -683,7 +687,8 @@ STOP_SCAN:
 				 __func__, req->req.debug_str, pipe_id,
 				 s_data->frame_seq_no);
 		}
-		atomic_set(&s_data->dbg_exception_work.state, MTK_CAM_REQ_DBGWORK_S_FINISHED);
+		atomic_set(&s_data->dbg_exception_work.state,
+			   MTK_CAM_REQ_DBGWORK_S_FINISHED);
 
 		if (atomic_read(&s_data->dbg_work.state) ==
 			MTK_CAM_REQ_DBGWORK_S_PREPARED) {
@@ -693,7 +698,8 @@ STOP_SCAN:
 				 __func__, req->req.debug_str, pipe_id,
 				 s_data->frame_seq_no);
 		}
-		atomic_set(&s_data->dbg_work.state, MTK_CAM_REQ_DBGWORK_S_FINISHED);
+		atomic_set(&s_data->dbg_work.state,
+			   MTK_CAM_REQ_DBGWORK_S_FINISHED);
 
 		spin_lock(&req->done_status_lock);
 		dev_dbg(cam->dev,
@@ -857,7 +863,8 @@ static int config_img_fmt(struct mtk_cam_device *cam,
 	    (cfg_fmt->fmt.pix_mp.width > sd_width ||
 			cfg_fmt->fmt.pix_mp.height > sd_height)) {
 		dev_err(cam->dev, "pipe: %d cfg(%d,%d) size is larger than sensor(%d,%d)\n",
-			node->uid.pipe_id, cfg_fmt->fmt.pix_mp.width, cfg_fmt->fmt.pix_mp.height,
+			node->uid.pipe_id,
+			cfg_fmt->fmt.pix_mp.width, cfg_fmt->fmt.pix_mp.height,
 			sd_width, sd_height);
 		return -EINVAL;
 	}
@@ -920,8 +927,7 @@ static void mtk_cam_req_set_vfmt(struct mtk_cam_device *cam,
 				__func__, req->req.debug_str,
 				node->uid.pipe_id, node->desc.name,
 				f->fmt.pix_mp.pixelformat,
-				f->fmt.pix_mp.width,
-				f->fmt.pix_mp.height);
+				f->fmt.pix_mp.width, f->fmt.pix_mp.height);
 		}
 
 		s = mtk_cam_s_data_get_vsel(s_data, node->desc.id);
@@ -1062,7 +1068,8 @@ static int mtk_cam_fill_img_buf(struct mtkcam_ipi_img_output *img_out,
 				img_out->buf[0][0].size += sizeof(struct ufbc_buffer_header);
 
 				pr_debug("plane:%d stride:%d plane_size:%d addr:0x%lx\n",
-					 0, img_out->fmt.stride[0], img_out->buf[0][0].size,
+					 0, img_out->fmt.stride[0],
+					 img_out->buf[0][0].size,
 					 (unsigned long)img_out->buf[0][0].iova);
 			} else {
 				for (i = 0; i < info->comp_planes; i++) {
@@ -1075,8 +1082,10 @@ static int mtk_cam_fill_img_buf(struct mtkcam_ipi_img_output *img_out,
 					img_out->buf[0][i].size = img_out->fmt.stride[i]
 						* DIV_ROUND_UP(height, vdiv);
 					addr_offset += img_out->buf[0][i].size;
+
 					pr_debug("plane:%d stride:%d plane_size:%d addr:0x%lx\n",
-						 i, img_out->fmt.stride[i], img_out->buf[0][i].size,
+						 i, img_out->fmt.stride[i],
+						 img_out->buf[0][i].size,
 						 (unsigned long)img_out->buf[0][i].iova);
 				}
 			}
@@ -1102,8 +1111,10 @@ static int mtk_cam_fill_img_buf(struct mtkcam_ipi_img_output *img_out,
 				img_out->buf[0][i].size = img_out->fmt.stride[i]
 					* DIV_ROUND_UP(height, vdiv);
 				addr_offset += img_out->buf[0][i].size;
+
 				pr_debug("stride:%d plane_size:%d addr:0x%lx\n",
-					 img_out->fmt.stride[i], img_out->buf[0][i].size,
+					 img_out->fmt.stride[i],
+					 img_out->buf[0][i].size,
 					 (unsigned long)img_out->buf[0][i].iova);
 			}
 		} else {
@@ -1210,7 +1221,8 @@ mtk_cam_config_raw_img_fmt(struct mtk_cam_device *cam,
 	img_out->crop.s.w = node->active_crop.r.width;
 	img_out->crop.s.h = node->active_crop.r.height;
 
-	ret = config_img_fmt(cam, node, &node->active_fmt, img_out, sd_width, sd_height);
+	ret = config_img_fmt(cam, node, &node->active_fmt, img_out,
+			     sd_width, sd_height);
 	if (ret)
 		return ret;
 
@@ -1626,7 +1638,8 @@ void mtk_cam_dev_req_try_queue(struct mtk_cam_device *cam)
 
 			/* Update frame_seq_no */
 			s_data = mtk_cam_req_get_s_data(req, i, 0);
-			s_data->frame_seq_no = atomic_inc_return(&ctx->enqueued_frame_seq_no);
+			s_data->frame_seq_no =
+				atomic_inc_return(&ctx->enqueued_frame_seq_no);
 			if (is_raw_subdev(i) && ctx->sensor) {
 				s_data_cnt =
 					atomic_inc_return(&ctx->running_s_data_cnt);
@@ -1646,7 +1659,8 @@ void mtk_cam_dev_req_try_queue(struct mtk_cam_device *cam)
 				spin_unlock_irqrestore(&req->req.lock, flags);
 
 				if (raw_hdl_obj) {
-					s_data->flags |= MTK_CAM_REQ_S_DATA_FLAG_RAW_HDL_EN;
+					s_data->flags |=
+						MTK_CAM_REQ_S_DATA_FLAG_RAW_HDL_EN;
 					s_data->raw_hdl_obj = raw_hdl_obj;
 					dev_dbg(cam->dev,
 						"%s:%s:ctx(%d): find pipe hdl\n",
@@ -1698,11 +1712,13 @@ void mtk_cam_dev_req_try_queue(struct mtk_cam_device *cam)
 				spin_unlock_irqrestore(&req->req.lock, flags);
 
 				if (raw_hdl_obj) {
-					s_data->flags |= MTK_CAM_REQ_S_DATA_FLAG_RAW_HDL_EN;
+					s_data->flags |=
+						MTK_CAM_REQ_S_DATA_FLAG_RAW_HDL_EN;
 					s_data->raw_hdl_obj = raw_hdl_obj;
 					dev_dbg(cam->dev,
 						"%s:%s:ctx(%d): find pipe hdl, s_data_cnt(%d)\n",
-						__func__, req->req.debug_str, i, s_data_cnt);
+						__func__, req->req.debug_str, i,
+						s_data_cnt);
 				}
 
 				/* Apply raw subdev's ctrl */
@@ -1751,8 +1767,7 @@ static int mtk_cam_req_chk_job_list(struct mtk_cam_device *cam,
 				    struct list_head *job_list,
 				    char *job_list_name)
 {
-	if (!job_list || !job_list->prev || !job_list->prev->next ||
-	    !new_req) {
+	if (!job_list || !job_list->prev || !job_list->prev->next || !new_req) {
 		dev_dbg(cam->dev,
 			"%s:%s: job_list, job_list->prev, job_list->prev->next, new_req can't be NULL\n",
 			__func__, job_list_name);
@@ -1760,7 +1775,8 @@ static int mtk_cam_req_chk_job_list(struct mtk_cam_device *cam,
 	}
 
 	if (job_list->prev->next != job_list) {
-		dev_dbg(cam->dev, "%s broken: job_list->prev->next(%p), job_list(%p), req(%s)\n",
+		dev_dbg(cam->dev,
+			"%s broken: job_list->prev->next(%p), job_list(%p), req(%s)\n",
 			job_list_name, job_list->prev->next, job_list,
 			new_req->req.debug_str);
 		return -EINVAL;
@@ -1798,8 +1814,8 @@ static unsigned int mtk_cam_req_get_pipe_used(struct media_request *req)
 {
 	/**
 	 * V4L2 framework doesn't trigger q->ops->buf_queue(q, buf) when it is
-	 * stream off. We have to check the used context through the request directly
-	 * before streaming on.
+	 * stream off. We have to check the used context through the request
+	 * directly before streaming on.
 	 */
 	struct media_request_object *obj;
 	unsigned int pipe_used = 0;
@@ -1849,8 +1865,7 @@ static void mtk_cam_req_queue(struct media_request *req)
 
 	/* add to pending job list */
 	spin_lock(&cam->pending_job_lock);
-	if (mtk_cam_req_chk_job_list(cam, cam_req,
-				     &cam->pending_job_list,
+	if (mtk_cam_req_chk_job_list(cam, cam_req, &cam->pending_job_list,
 				     "pending_job_list")) {
 		spin_unlock(&cam->pending_job_lock);
 		return;
@@ -2061,19 +2076,17 @@ static int isp_composer_handle_ack(struct mtk_cam_device *cam,
 		ipi_msg->ack_data.frame_result.sub_cq_desc_size;
 
 	/* Do nothing if the user doesn't enable force dump */
-	mtk_cam_req_dump(s_data,
-			 MTK_CAM_REQ_DUMP_FORCE,
+	mtk_cam_req_dump(s_data, MTK_CAM_REQ_DUMP_FORCE,
 			 "Camsys Force Dump", false);
 
-	if (ipi_msg->ack_data.ret) {
-		mtk_cam_req_dump(s_data,
-				 MTK_CAM_REQ_DUMP_DEQUEUE_FAILED,
+	if (ipi_msg->ack_data.ret)
+		mtk_cam_req_dump(s_data, MTK_CAM_REQ_DUMP_DEQUEUE_FAILED,
 				 "Camsys compose error", false);
-	}
+
 	if (mtk_cam_is_m2m(ctx)) {
 		spin_lock(&ctx->composed_buffer_list.lock);
-		dev_dbg(dev, "%s ctx->composed_buffer_list.cnt %d\n", __func__,
-			ctx->composed_buffer_list.cnt);
+		dev_dbg(dev, "%s ctx->composed_buffer_list.cnt %d\n",
+			__func__, ctx->composed_buffer_list.cnt);
 
 		if (ctx->composed_buffer_list.cnt == 0)
 			is_m2m_apply_cq = true;
@@ -2081,8 +2094,8 @@ static int isp_composer_handle_ack(struct mtk_cam_device *cam,
 		spin_unlock(&ctx->composed_buffer_list.lock);
 
 		spin_lock(&ctx->processing_buffer_list.lock);
-		dev_dbg(dev, "%s ctx->processing_buffer_list.cnt %d\n", __func__,
-			ctx->processing_buffer_list.cnt);
+		dev_dbg(dev, "%s ctx->processing_buffer_list.cnt %d\n",
+			__func__, ctx->processing_buffer_list.cnt);
 		spin_unlock(&ctx->processing_buffer_list.lock);
 	}
 
@@ -2106,7 +2119,8 @@ skip_req:
 		raw_dev = dev_get_drvdata(dev);
 
 		if (mtk_cam_is_m2m(ctx)) {
-			dev_dbg(dev, "%s M2M apply_cq, composed_buffer_list.cnt %d frame_seq_no %d\n",
+			dev_dbg(dev,
+				"%s M2M apply_cq, composed_buffer_list.cnt %d frame_seq_no %d\n",
 				__func__, ctx->composed_buffer_list.cnt,
 				s_data->frame_seq_no);
 			mtk_cam_m2m_enter_cq_state(&s_data->state);
@@ -2125,15 +2139,16 @@ skip_req:
 		return 0;
 	}
 
+	/* add composed_buffer_list */
 	spin_lock(&ctx->composed_buffer_list.lock);
-	list_add_tail(&buf_entry->list_entry,
-		      &ctx->composed_buffer_list.list);
+	list_add_tail(&buf_entry->list_entry, &ctx->composed_buffer_list.list);
 	ctx->composed_buffer_list.cnt++;
 	if (mtk_cam_is_m2m(ctx)) {
 		dev_dbg(dev, "%s M2M composed_buffer_list.cnt %d\n",
 			__func__, ctx->composed_buffer_list.cnt);
 	}
 	spin_unlock(&ctx->composed_buffer_list.lock);
+
 	spin_unlock(&ctx->using_buffer_list.lock);
 
 	return 0;
@@ -2328,7 +2343,8 @@ static int mtk_cam_s_data_dev_config(struct mtk_cam_request_stream_data *s_data)
 		return -EINVAL;
 	}
 
-	s_raw_pipe_data->enabled_raw = ctx->pipe->enabled_raw & MTKCAM_SUBDEV_RAW_MASK;
+	s_raw_pipe_data->enabled_raw = ctx->pipe->enabled_raw &
+		MTKCAM_SUBDEV_RAW_MASK;
 	config_param.flags = MTK_CAM_IPI_CONFIG_TYPE_INPUT_CHANGE;
 
 	dev_dbg(dev, "%s: config_param flag:0x%x enabled_raw:0x%x\n", __func__,
@@ -2359,8 +2375,10 @@ static int mtk_cam_s_data_dev_config(struct mtk_cam_request_stream_data *s_data)
 					struct mtk_raw_device *raw_dev_sub2 =
 						get_sub2_raw_dev(cam, ctx->pipe);
 					raw_dev_sub2->pipeline = &raw->pipelines[i];
-					dev_dbg(dev, "triplet m/s/s2 raw_id:%d/%d/%d\n",
-						raw_dev->id, raw_dev_sub->id, raw_dev_sub2->id);
+					dev_dbg(dev,
+						"triplet m/s/s2 raw_id:%d/%d/%d\n",
+						raw_dev->id, raw_dev_sub->id,
+						raw_dev_sub2->id);
 				}
 			}
 			break;
@@ -2454,7 +2472,8 @@ void mtk_cam_buf_try_queue(struct mtk_cam_ctx *ctx)
 	spin_lock(&cam->dma_pending_lock);
 	list_for_each_entry_safe(buf, buf_prev, &cam->dma_pending, list) {
 		if (processing_cnt + enque_cnt >= MTK_CAM_MAX_PROCESSING_BUFS) {
-			dev_dbg(cam->dev, "processing bufs are full, buf cnt(%d)\n",
+			dev_dbg(cam->dev,
+				"processing bufs are full, buf cnt(%d)\n",
 				processing_cnt);
 			break;
 		}
@@ -2484,7 +2503,8 @@ void mtk_cam_buf_try_queue(struct mtk_cam_ctx *ctx)
 		/* prepare working buffer */
 		buf_entry = mtk_cam_working_buf_get(ctx);
 		if (!buf_entry) {
-			dev_info(cam->dev, "%s: No CQ buf availablle: enqueued_frame_seq_no:%d\n",
+			dev_info(cam->dev,
+				 "%s: No CQ buf availablle: enqueued_frame_seq_no:%d\n",
 				 __func__, atomic_read(&ctx->enqueued_frame_seq_no));
 			WARN_ON(1);
 			goto EXIT;
@@ -2500,6 +2520,7 @@ void mtk_cam_buf_try_queue(struct mtk_cam_ctx *ctx)
 		list_add_tail(&buf->list, &cam->dma_processing);
 		cam->dma_processing_count++;
 		spin_unlock(&cam->dma_processing_lock);
+
 		/* Prepare rp message */
 		frame_info->cur_msgbuf_offset =
 			buf_entry->msg_buffer.va -
@@ -2663,9 +2684,10 @@ void mtk_cam_dev_req_enqueue(struct mtk_cam_device *cam,
 
 			if (!ctx->streaming)
 				continue;
+
 			atomic_set(&ctx->sensor_ctrl.sensor_enq_seq_no,
 				   atomic_read(&ctx->enqueued_frame_seq_no));
-			/*sensor setting after request drained check*/
+			/* sensor setting after request drained check */
 			if (ctx->used_raw_num) {
 				if (ctx->pipe->feature_active == 0 &&
 				    ctx->dequeued_frame_seq_no > 3) {
@@ -2673,8 +2695,9 @@ void mtk_cam_dev_req_enqueue(struct mtk_cam_device *cam,
 						atomic_read(&sensor_ctrl->last_drained_seq_no);
 					if (atomic_read(&sensor_ctrl->sensor_enq_seq_no) ==
 					    drained_seq_no)
-						mtk_cam_submit_kwork_in_sensorctrl
-						(sensor_ctrl->sensorsetting_wq, sensor_ctrl);
+						mtk_cam_submit_kwork_in_sensorctrl(
+							sensor_ctrl->sensorsetting_wq,
+							sensor_ctrl);
 				}
 			}
 			req_stream_data = mtk_cam_req_get_s_data(req, stream_id, 0);
@@ -2685,7 +2708,8 @@ void mtk_cam_dev_req_enqueue(struct mtk_cam_device *cam,
 			mtk_cam_req_work_init(frame_work, req_stream_data);
 
 			for (j = 0 ; j < MTKCAM_SUBDEV_MAX ; j++) {
-				if ((1 << j & ctx->streaming_pipe) && (1 << j & req->pipe_used)) {
+				if ((1 << j & ctx->streaming_pipe) &&
+				    (1 << j & req->pipe_used)) {
 					pipe_stream_data = mtk_cam_req_get_s_data(req, j, 0);
 					done_work = &pipe_stream_data->frame_done_work;
 					INIT_WORK(&done_work->work, mtk_cam_frame_done_work);
@@ -2696,21 +2720,18 @@ void mtk_cam_dev_req_enqueue(struct mtk_cam_device *cam,
 				}
 			}
 
-			if (ctx->sensor &&
-			    (initial_frame || mtk_cam_is_m2m(ctx)))
+			if (ctx->sensor && (initial_frame || mtk_cam_is_m2m(ctx)))
 				mtk_cam_initial_sensor_setup(req, ctx);
 
 			if (ctx->used_raw_num != 0) {
 				if (ctx->sensor &&
 				    ctx->pipe->feature_active == 0 &&
-				    req_stream_data->frame_seq_no == 2) {
+				    req_stream_data->frame_seq_no == 2)
 					mtk_cam_initial_sensor_setup(req, ctx);
-				}
 			} else {
 				if (ctx->sensor &&
-				    req_stream_data->frame_seq_no == 2) {
+				    req_stream_data->frame_seq_no == 2)
 					mtk_cam_initial_sensor_setup(req, ctx);
-				}
 			}
 
 			/* Prepare CQ compose work */
@@ -2718,17 +2739,18 @@ void mtk_cam_dev_req_enqueue(struct mtk_cam_device *cam,
 			INIT_WORK(&frame_work->work, isp_tx_frame_worker);
 			queue_work(ctx->composer_wq, &frame_work->work);
 
-			dev_dbg(cam->dev, "%s:ctx:%d:req:%d(%s) enqueue ctx_used:0x%x,streaming_ctx:0x%x,job cnt:%d, running(%d)\n",
+			dev_dbg(cam->dev,
+				"%s:ctx:%d:req:%d(%s) enqueue ctx_used:0x%x,streaming_ctx:0x%x,job cnt:%d, running(%d)\n",
 				__func__, stream_id, req_stream_data->frame_seq_no,
-				req->req.debug_str, req->ctx_used, cam->streaming_ctx,
-				cam->running_job_count, atomic_read(&ctx->running_s_data_cnt));
+				req->req.debug_str, req->ctx_used,
+				cam->streaming_ctx, cam->running_job_count,
+				atomic_read(&ctx->running_s_data_cnt));
 		}
 	}
 }
 
-struct mtk_raw_pipeline*
-mtk_cam_dev_get_raw_pipeline(struct mtk_cam_device *cam,
-			     unsigned int pipe_id)
+struct mtk_raw_pipeline *
+mtk_cam_dev_get_raw_pipeline(struct mtk_cam_device *cam, unsigned int pipe_id)
 {
 	if (pipe_id < MTKCAM_SUBDEV_RAW_START ||
 	    pipe_id >= MTKCAM_SUBDEV_RAW_START + cam->num_raw_devices)
@@ -2749,7 +2771,8 @@ mtk_cam_raw_pipeline_config(struct mtk_cam_ctx *ctx,
 	if (ctx->streaming) {
 		for (i = 0; i < ARRAY_SIZE(raw->devs); i++) {
 			if (pipe->enabled_raw & 1 << i) {
-				dev_info(raw->cam_dev, "%s: power off raw (%d) for reset\n",
+				dev_info(raw->cam_dev,
+					 "%s: power off raw (%d) for reset\n",
 					 __func__, i);
 				pm_runtime_put_sync(raw->devs[i]);
 			}
@@ -2765,7 +2788,8 @@ mtk_cam_raw_pipeline_config(struct mtk_cam_ctx *ctx,
 
 	for (i = 0; i < ARRAY_SIZE(raw->devs); i++) {
 		if (pipe->enabled_raw & 1 << i) {
-			dev_info(raw->cam_dev, "%s: power on raw (%d)\n", __func__, i);
+			dev_info(raw->cam_dev, "%s: power on raw (%d)\n",
+				 __func__, i);
 			ret = pm_runtime_get_sync(raw->devs[i]);
 
 			if (ret < 0) {
@@ -2776,7 +2800,8 @@ mtk_cam_raw_pipeline_config(struct mtk_cam_ctx *ctx,
 				/* put devices already get */
 				for (; i >= 0; i--) {
 					pm_runtime_put_sync(raw->devs[i]);
-					dev_info(raw->cam_dev, "%s: power off raw (%d)\n",
+					dev_info(raw->cam_dev,
+						 "%s: power off raw (%d)\n",
 						 __func__, i);
 				}
 
@@ -2869,8 +2894,8 @@ static int mtk_cam_dev_config(struct mtk_cam_ctx *ctx)
 	if (ret)
 		return ret;
 
-	dev_dbg(dev, "%s: config_param flag:0x%x enabled_raw:0x%x\n", __func__,
-		config_param.flags, ctx->pipe->enabled_raw);
+	dev_dbg(dev, "%s: config_param flag:0x%x enabled_raw:0x%x\n",
+		 __func__, config_param.flags, ctx->pipe->enabled_raw);
 
 	update_hw_mapping(ctx, &config_param);
 	config_param.sw_feature = MTKCAM_IPI_SW_FEATURE_NORMAL;
@@ -3043,6 +3068,7 @@ struct mtk_cam_ctx *mtk_cam_start_ctx(struct mtk_cam_device *cam,
 		spin_lock(&cam->dma_processing_lock);
 		cam->dma_processing_count = 0;
 		spin_unlock(&cam->dma_processing_lock);
+
 		spin_lock(&cam->running_job_lock);
 		cam->running_job_count = 0;
 		spin_unlock(&cam->running_job_lock);
@@ -3050,7 +3076,8 @@ struct mtk_cam_ctx *mtk_cam_start_ctx(struct mtk_cam_device *cam,
 		dev_info(cam->dev, "%s: power on camsys\n", __func__);
 		ret = pm_runtime_resume_and_get(cam->dev);
 		if (ret < 0) {
-			dev_info(cam->dev, "%s: power on camsys failed\n", __func__);
+			dev_info(cam->dev, "%s: power on camsys failed\n",
+				 __func__);
 			return NULL;
 		}
 
@@ -3080,24 +3107,23 @@ struct mtk_cam_ctx *mtk_cam_start_ctx(struct mtk_cam_device *cam,
 					      "sensor_worker-%d",
 					      ctx->stream_id);
 	if (IS_ERR(ctx->sensor_worker_task)) {
-		dev_info(cam->dev, "%s:ctx(%d): could not create sensor_worker_task\n",
+		dev_info(cam->dev,
+			 "%s:ctx(%d): could not create sensor_worker_task\n",
 			 __func__, ctx->stream_id);
 		goto fail_release_buffer_pool;
 	}
 
 	sched_set_fifo(ctx->sensor_worker_task);
 
-	ctx->composer_wq =
-			alloc_ordered_workqueue(dev_name(cam->dev),
-						WQ_HIGHPRI | WQ_FREEZABLE);
+	ctx->composer_wq = alloc_ordered_workqueue(dev_name(cam->dev),
+						   WQ_HIGHPRI | WQ_FREEZABLE);
 	if (!ctx->composer_wq) {
 		dev_info(cam->dev, "failed to alloc composer workqueue\n");
 		goto fail_uninit_sensor_worker_task;
 	}
 
-	ctx->frame_done_wq =
-			alloc_ordered_workqueue(dev_name(cam->dev),
-						WQ_HIGHPRI | WQ_FREEZABLE);
+	ctx->frame_done_wq = alloc_ordered_workqueue(dev_name(cam->dev),
+						     WQ_HIGHPRI | WQ_FREEZABLE);
 	if (!ctx->frame_done_wq) {
 		dev_info(cam->dev, "failed to alloc frame_done workqueue\n");
 		goto fail_uninit_composer_wq;
@@ -3362,15 +3388,18 @@ int mtk_cam_ctx_stream_on(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *
 	} else {
 		ctx->processing_buffer_list.cnt = 0;
 		ctx->composed_buffer_list.cnt = 0;
-		dev_dbg(cam->dev, "[M2M] reset processing_buffer_list.cnt & composed_buffer_list.cnt\n");
+		dev_dbg(cam->dev,
+			"[M2M] reset processing_buffer_list.cnt & composed_buffer_list.cnt\n");
 	}
+
 	if (ctx->used_raw_num) {
 		mtk_cam_raw_initialize(raw_dev, 0);
 		/* Twin */
 		if (ctx->pipe->res_config.raw_num_used != 1) {
 			struct mtk_raw_device *raw_dev_sub =
-			get_sub_raw_dev(cam, ctx->pipe);
+				get_sub_raw_dev(cam, ctx->pipe);
 			mtk_cam_raw_initialize(raw_dev_sub, 1);
+
 			if (ctx->pipe->res_config.raw_num_used == 3) {
 				struct mtk_raw_device *raw_dev_sub2 =
 					get_sub2_raw_dev(cam, ctx->pipe);
@@ -3401,6 +3430,7 @@ int mtk_cam_ctx_stream_on(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *
 	mutex_lock(&cam->queue_lock);
 	mtk_cam_dev_req_try_queue(cam);  /* request moved into working list */
 	mutex_unlock(&cam->queue_lock);
+
 	if (watchdog_scenario(ctx))
 		mtk_ctx_watchdog_start(ctx, 4);
 
@@ -3413,6 +3443,7 @@ fail_streaming_off:
 	ctx->streaming = false;
 	cam->streaming_ctx &= ~(1 << ctx->stream_id);
 	spin_unlock(&ctx->streaming_lock);
+
 	if (!mtk_cam_is_m2m(ctx))
 		v4l2_subdev_call(ctx->seninf, video, s_stream, 0);
 fail_pipe_off:
@@ -3472,6 +3503,7 @@ int mtk_cam_ctx_stream_off(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device 
 			struct mtk_raw_device *raw_dev_sub =
 						get_sub_raw_dev(cam, ctx->pipe);
 			mtk_cam_raw_stream_on(raw_dev_sub, 0);
+
 			if (ctx->pipe->res_config.raw_num_used == 3) {
 				struct mtk_raw_device *raw_dev_sub2 =
 					get_sub2_raw_dev(cam, ctx->pipe);
@@ -3481,8 +3513,7 @@ int mtk_cam_ctx_stream_off(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device 
 	}
 
 	for (i = 0; i < MAX_PIPES_PER_STREAM && ctx->pipe_subdevs[i]; i++) {
-		ret = v4l2_subdev_call(ctx->pipe_subdevs[i], video,
-				       s_stream, 0);
+		ret = v4l2_subdev_call(ctx->pipe_subdevs[i], video, s_stream, 0);
 		if (ret) {
 			dev_err(cam->dev, "failed to stream off %s: %d\n",
 				ctx->pipe_subdevs[i]->name, ret);
@@ -3614,7 +3645,7 @@ static int mtk_cam_async_add_by_driver(struct device *dev,
 				       struct v4l2_async_notifier *notifier)
 {
 	struct fwnode_handle *fwnode;
-	struct device *p = NULL;
+	struct device *p;
 	struct v4l2_async_subdev *asd;
 	int dev_num = 0;
 
@@ -3738,7 +3769,8 @@ int mtk_cam_link_validate(struct v4l2_subdev *sd,
 		link->sink->entity->name, link->sink->index);
 
 	if (ret)
-		dev_info(sd->v4l2_dev->dev, "%s: link validate failed pad/code/w/h: SRC(%d/0x%x/%d/%d), SINK(%d:0x%x/%d/%d)\n",
+		dev_info(sd->v4l2_dev->dev,
+			 "%s: link validate failed pad/code/w/h: SRC(%d/0x%x/%d/%d), SINK(%d:0x%x/%d/%d)\n",
 			 sd->name, source_fmt->pad, source_fmt->format.code,
 			 source_fmt->format.width, source_fmt->format.height,
 			 sink_fmt->pad, sink_fmt->format.code,

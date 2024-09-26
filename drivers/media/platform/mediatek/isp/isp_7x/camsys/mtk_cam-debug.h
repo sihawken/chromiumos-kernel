@@ -7,7 +7,7 @@
 #define __MTK_CAM_DEBUG__
 
 #include <linux/debugfs.h>
-struct mtk_cam_debug_fs;
+
 struct mtk_cam_device;
 struct mtk_cam_dump_param;
 struct mtk_raw_device;
@@ -55,22 +55,22 @@ struct mtk_cam_dump_param {
 	/* meta in */
 	void *meta_in_cpu_addr;
 	u32 meta_in_dump_buf_size;
-	u64	meta_in_iova;
+	u64 meta_in_iova;
 
 	/* meta out 0 */
 	void *meta_out_0_cpu_addr;
 	u32 meta_out_0_dump_buf_size;
-	u64	meta_out_0_iova;
+	u64 meta_out_0_iova;
 
 	/* meta out 1 */
 	void *meta_out_1_cpu_addr;
 	u32 meta_out_1_dump_buf_size;
-	u64	meta_out_1_iova;
+	u64 meta_out_1_iova;
 
 	/* meta out 2 */
 	void *meta_out_2_cpu_addr;
 	u32 meta_out_2_dump_buf_size;
-	u64	meta_out_2_iova;
+	u64 meta_out_2_iova;
 
 	/* ipi frame param */
 	struct mtkcam_ipi_frame_param *frame_params;
@@ -106,7 +106,7 @@ struct mtk_cam_dump_header {
 	/* Common Debug Information*/
 	u8	desc[MTK_CAM_DEBUG_DUMP_DESC_SIZE];
 	u32	request_fd;
-	u32   stream_id;
+	u32	stream_id;
 	u64	timestamp;
 	u32	sequence;
 	u32	header_size;
@@ -190,8 +190,7 @@ struct mtk_cam_debug_ops {
 	int (*exp_dump)(struct mtk_cam_debug_fs *debug_fs,
 			struct mtk_cam_dump_param *param);
 	int (*exp_reinit)(struct mtk_cam_debug_fs *debug_fs);
-	int (*reinit)(struct mtk_cam_debug_fs *debug_fs,
-		      int stream_id);
+	int (*reinit)(struct mtk_cam_debug_fs *debug_fs, int stream_id);
 	void (*deinit)(struct mtk_cam_debug_fs *debug_fs);
 };
 
@@ -214,8 +213,9 @@ static inline struct mtk_cam_debug_fs *mtk_cam_get_debugfs(void)
 	return NULL;
 }
 
-static inline int mtk_cam_req_dump(struct mtk_cam_request_stream_data *s_data,
-				   unsigned int dump_flag, char *desc, bool smi_dump)
+static inline int
+mtk_cam_req_dump(struct mtk_cam_request_stream_data *s_data,
+		 unsigned int dump_flag, char *desc, bool smi_dump)
 {
 	return 0;
 }
@@ -248,6 +248,7 @@ mtk_cam_debug_seninf_dump(struct mtk_cam_request_stream_data *s_data)
 }
 
 #else
+
 struct mtk_cam_debug_fs *mtk_cam_get_debugfs(void);
 
 int mtk_cam_req_dump(struct mtk_cam_request_stream_data *s_data,

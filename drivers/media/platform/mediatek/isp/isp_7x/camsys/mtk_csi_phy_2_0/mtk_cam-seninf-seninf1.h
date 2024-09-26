@@ -44,10 +44,4 @@
 #define SENINF_CCIR_SW_RST_SHIFT 4
 #define SENINF_CCIR_SW_RST_MASK (0x1 << 4)
 
-#define SENINF_SPARE 0x00f8
-#define RG_SENINF_SPARE_0_SHIFT 0
-#define RG_SENINF_SPARE_0_MASK (0xff << 0)
-#define RG_SENINF_SPARE_1_SHIFT 16
-#define RG_SENINF_SPARE_1_MASK (0xff << 16)
-
 #endif

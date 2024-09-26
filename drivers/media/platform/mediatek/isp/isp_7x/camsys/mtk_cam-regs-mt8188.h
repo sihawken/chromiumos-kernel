@@ -47,20 +47,20 @@
 
 /* IRQ signal mask */
 #define INT_ST_MASK_CAM (VS_INT_ST	 |\
-			TG_INT1_ST	 |\
-			TG_INT2_ST	 |\
-			EXPDON_ST       |\
-			HW_PASS1_DON_ST |\
-			SOF_INT_ST      |\
-			SW_PASS1_DON_ST)
+			 TG_INT1_ST	 |\
+			 TG_INT2_ST	 |\
+			 EXPDON_ST       |\
+			 HW_PASS1_DON_ST |\
+			 SOF_INT_ST      |\
+			 SW_PASS1_DON_ST)
 
 /* IRQ Error Mask */
 #define INT_ST_MASK_CAM_ERR	(TG_OVRUN_ST		|\
-				TG_GBERR_ST		|\
-				CQ_DB_LOAD_ERR_ST	|\
-				CQ_MAIN_CODE_ERR_ST	|\
-				CQ_MAIN_VS_ERR_ST	|\
-				DMA_ERR_ST)
+				 TG_GBERR_ST		|\
+				 CQ_DB_LOAD_ERR_ST	|\
+				 CQ_MAIN_CODE_ERR_ST	|\
+				 CQ_MAIN_VS_ERR_ST	|\
+				 DMA_ERR_ST)
 
 /* camsys */
 #define REG_CAMSYS_CG_SET				0x0004
@@ -233,7 +233,6 @@
 #define CAMCTL_CQ_THRSUB_DONE_EN			BIT(10)
 #define CTL_CQ_THR0_START				BIT(0)
 
-/* AE debug info */
 /* CAMSYS_RAW 0x1a03 */
 #define OFFSET_OBC_R1_R_SUM_L				0x1178
 #define OFFSET_OBC_R1_R_SUM_H				0x117c

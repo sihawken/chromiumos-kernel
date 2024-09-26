@@ -1,10 +1,11 @@
 /* SPDX-License-Identifier: GPL-2.0 */
-/* Copyright (c) 2022 MediaTek Inc. */
+/*
+ * Copyright (c) 2022 MediaTek Inc.
+ */
 
 #ifndef __MTK_CAM_SENINF_H__
 #define __MTK_CAM_SENINF_H__
 
-#include <linux/kthread.h>
 #include <media/v4l2-subdev.h>
 #include <media/v4l2-ctrls.h>
 #include <media/v4l2-fwnode.h>
@@ -57,7 +58,7 @@ struct seninf_core {
 	struct clk *clk[CLK_MAXCNT];
 	struct seninf_dfs dfs;
 	struct list_head list;
-	struct list_head list_mux;
+	struct list_head list_mux; /* available mux */
 	struct seninf_mux mux[SENINF_MUX_NUM];
 	struct mutex mutex;  /* protect seninf core operations */
 	void __iomem *reg_if;
@@ -132,7 +133,7 @@ struct seninf_ctx {
 	void __iomem *reg_if_mux[SENINF_MUX_NUM];
 
 	/* resources */
-	struct list_head list_mux;
+	struct list_head list_mux; /* work mux */
 	struct list_head list_cam_mux;
 
 	/* flags */
@@ -166,4 +167,4 @@ struct seninf_ctx {
 	unsigned int size_err_flag;
 };
 
-#endif
+#endif /* __MTK_CAM_SENINF_H__ */

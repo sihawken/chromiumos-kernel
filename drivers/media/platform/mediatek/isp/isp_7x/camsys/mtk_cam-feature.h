@@ -22,6 +22,5 @@ static inline bool mtk_cam_feature_is_pure_m2m(int feature)
 
 bool mtk_cam_is_m2m(struct mtk_cam_ctx *ctx);
 bool mtk_cam_is_pure_m2m(struct mtk_cam_ctx *ctx);
-int mtk_cam_get_feature_switch(struct mtk_raw_pipeline *raw_pipe,
-			       int prev);
+
 #endif /*__MTK_CAM_FEATURE_H */

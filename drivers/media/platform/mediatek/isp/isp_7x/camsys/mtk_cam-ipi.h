@@ -12,10 +12,10 @@
 #include <linux/types.h>
 #include "mtk_cam-defs.h"
 
-#define MTK_CAM_MAX_RUNNING_JOBS (3)
-#define CAM_MAX_PLANENUM (3)
-#define CAM_MAX_SUBSAMPLE (32)
-#define MTK_CAM_MAX_PROCESSING_BUFS (2)
+#define MTK_CAM_MAX_RUNNING_JOBS	(3)
+#define CAM_MAX_PLANENUM		(3)
+#define CAM_MAX_SUBSAMPLE		(32)
+#define MTK_CAM_MAX_PROCESSING_BUFS	(2)
 
 /*
  * struct mtkcam_ipi_point - Point
@@ -76,9 +76,9 @@ struct mtkcam_ipi_hw_buffer {
 } __packed;
 
 struct mtkcam_ipi_pix_fmt {
-	u32			format;
+	u32	format;
 	struct mtkcam_ipi_size	s;
-	u16			stride[CAM_MAX_PLANENUM];
+	u16	stride[CAM_MAX_PLANENUM];
 } __packed;
 
 struct mtkcam_ipi_crop {
@@ -127,14 +127,14 @@ struct mtkcam_ipi_raw_frame_param {
 	u8	imgo_path_sel; /* mtkcam_ipi_raw_path_control */
 	u8	hardware_scenario;
 	u32	bin_flag;
-	u8    exposure_num;
-	u8    previous_exposure_num;
+	u8	exposure_num;
+	u8	previous_exposure_num;
 	struct mtkcam_ipi_fract	frz_ratio;
 } __packed;
 
 struct mtkcam_ipi_session_cookie {
-	u8 session_id;
-	u32 frame_no;
+	u8	session_id;
+	u32	frame_no;
 } __packed;
 
 struct mtkcam_ipi_session_param {
@@ -146,9 +146,9 @@ struct mtkcam_ipi_session_param {
 } __packed;
 
 struct mtkcam_ipi_hw_mapping {
-	u8 pipe_id; /* ref. to mtkcam_pipe_subdev */
-	u16 dev_mask; /* ref. to mtkcam_pipe_dev */
-	u8 exp_order;
+	u8	pipe_id; /* ref. to mtkcam_pipe_subdev */
+	u16	dev_mask; /* ref. to mtkcam_pipe_dev */
+	u8	exp_order;
 } __packed;
 
 /*  Control flags of CAM_CMD_CONFIG */
@@ -158,13 +158,13 @@ struct mtkcam_ipi_hw_mapping {
 #define MTK_CAM_IPI_CONFIG_TYPE_SMVR_PREVIEW		0x0008
 
 struct mtkcam_ipi_config_param {
-	u8 flags;
+	u8	flags;
 	struct mtkcam_ipi_input_param	input;
-	u8 n_maps;
+	u8	n_maps;
 	/* maximum # of pipes per stream */
 	struct mtkcam_ipi_hw_mapping maps[6];
 	/* sub_ratio:8, valid number: 8 */
-	u16 valid_numbers[MTKCAM_IPI_FBCX_LAST];
+	u16	valid_numbers[MTKCAM_IPI_FBCX_LAST];
 	u8	sw_feature;
 } __packed;
 
@@ -190,15 +190,15 @@ struct mtkcam_ipi_frame_info {
 } __packed;
 
 struct mtkcam_ipi_frame_ack_result {
-	u32 cq_desc_offset;
-	u32 sub_cq_desc_offset;
-	u32 cq_desc_size;
-	u32 sub_cq_desc_size;
+	u32	cq_desc_offset;
+	u32	sub_cq_desc_offset;
+	u32	cq_desc_size;
+	u32	sub_cq_desc_size;
 } __packed;
 
 struct mtkcam_ipi_ack_info {
-	u8 ack_cmd_id;
-	s32 ret;
+	u8	ack_cmd_id;
+	s32	ret;
 	struct mtkcam_ipi_frame_ack_result frame_result;
 } __packed;
 

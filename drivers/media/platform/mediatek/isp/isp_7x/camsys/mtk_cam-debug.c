@@ -7,14 +7,14 @@
 #include <linux/freezer.h>
 #include <linux/videodev2.h>
 #include <media/v4l2-event.h>
+
+#include <soc/mediatek/smi.h>
+#include "mtk_camera-v4l2-controls.h"
+#include "mtk_cam-regs-mt8188.h"
 #include "mtk_cam.h"
 #include "mtk_cam-raw.h"
-
-#include "mtk_cam-regs-mt8188.h"
-
 #include "mtk_cam-debug.h"
-#include "mtk_camera-v4l2-controls.h"
-#include <soc/mediatek/smi.h>
+
 #define CAMSYS_DUMP_SATATE_INIT		0
 #define CAMSYS_DUMP_SATATE_READY	1
 
@@ -23,10 +23,11 @@
 #define CTRL_BLOCK_STATE_READY		2
 #define CTRL_BLOCK_STATE_READ		3
 
-static int mtk_cam_debug_init_dump_param(struct mtk_cam_ctx *ctx,
-					 struct mtk_cam_dump_param *param,
-					 struct mtk_cam_request_stream_data *stream_data,
-					 char *desc)
+static int
+mtk_cam_debug_init_dump_param(struct mtk_cam_ctx *ctx,
+			      struct mtk_cam_dump_param *param,
+			      struct mtk_cam_request_stream_data *stream_data,
+			      char *desc)
 {
 	struct mtk_cam_device *cam = ctx->cam;
 	struct mtk_cam_buffer *buf;
@@ -75,15 +76,13 @@ static int mtk_cam_debug_init_dump_param(struct mtk_cam_ctx *ctx,
 	param->frame_params = &stream_data->frame_params;
 	param->frame_param_size = sizeof(stream_data->frame_params);
 	dev_dbg(cam->dev, "%s:ctx(%d):req(%d), frame_param size(%u)\n",
-		__func__, ctx->stream_id, param->sequence,
-		param->frame_param_size);
+		__func__, ctx->stream_id, param->sequence, param->frame_param_size);
 
 	/* add mtkcam_ipi_config_param to dump */
 	param->config_params = &ctx->config_params;
 	param->config_param_size = sizeof(ctx->config_params);
 	dev_dbg(cam->dev, "%s:ctx(%d):req(%d), cofig_param size(%u)\n",
-		__func__, ctx->stream_id, param->sequence,
-		param->config_param_size);
+		__func__, ctx->stream_id, param->sequence, param->config_param_size);
 
 	return 0;
 }
@@ -119,8 +118,8 @@ mtk_cam_debug_dump_all_content(struct mtk_cam_debug_fs *debug_fs,
 	header->sequence = param->sequence;
 	header->header_size = sizeof(*header);
 	header->payload_offset = header->header_size;
-	header->payload_size = debug_fs->buf_size -
-			       header->header_size;
+	header->payload_size = debug_fs->buf_size - header->header_size;
+
 	dev_dbg(dev,
 		"%s:ctx(%d):req_fd(%d),ts(%llu),req(%d),header_sz(%d),payload_offset(%d),payload_sz(%d)",
 		__func__, header->stream_id, header->request_fd,
@@ -141,13 +140,14 @@ mtk_cam_debug_dump_all_content(struct mtk_cam_debug_fs *debug_fs,
 	header->sub_cq_desc_size = param->sub_cq_desc_size;
 
 	/* meta in */
-	header->meta_in_dump_buf_offset = header->cq_dump_buf_offset +
-		header->cq_size;
+	header->meta_in_dump_buf_offset =
+		header->cq_dump_buf_offset + header->cq_size;
 	header->meta_in_dump_buf_size = param->meta_in_dump_buf_size;
 	header->meta_in_iova = param->meta_in_iova;
 
 	/* meta out 0 */
-	header->meta_out_0_dump_buf_offset = header->meta_in_dump_buf_offset +
+	header->meta_out_0_dump_buf_offset =
+		header->meta_in_dump_buf_offset +
 		header->meta_in_dump_buf_size;
 	header->meta_out_0_dump_buf_size = param->meta_out_0_dump_buf_size;
 	header->meta_out_0_iova = param->meta_out_0_iova;
@@ -181,7 +181,8 @@ mtk_cam_debug_dump_all_content(struct mtk_cam_debug_fs *debug_fs,
 
 	mtk_cam_dump_buf_content(dev, dump_buf, param->cq_cpu_addr,
 				 header->cq_dump_buf_offset,
-				 header->cq_size, "CQ");
+				 header->cq_size,
+				 "CQ");
 
 	mtk_cam_dump_buf_content(dev, dump_buf, param->meta_in_cpu_addr,
 				 header->meta_in_dump_buf_offset,
@@ -214,7 +215,7 @@ mtk_cam_debug_dump_all_content(struct mtk_cam_debug_fs *debug_fs,
 				 "Ipi-config-params");
 }
 
-static struct mtk_cam_dump_ctrl_block*
+static struct mtk_cam_dump_ctrl_block *
 mtk_cam_dump_ctrl_block_next(struct mtk_cam_debug_fs *debug_fs,
 			     struct mtk_cam_dump_buf_ctrl *ctrl)
 {
@@ -226,8 +227,8 @@ mtk_cam_dump_ctrl_block_next(struct mtk_cam_debug_fs *debug_fs,
 	tail = ctrl->tail;
 
 	if (ctrl->num <= 0) {
-		dev_info(dev, "%s:pipe(%d):no buffer allocated:%d\n", __func__,
-			 ctrl->pipe_id, ctrl->num);
+		dev_info(dev, "%s:pipe(%d):no buffer allocated:%d\n",
+			 __func__, ctrl->pipe_id, ctrl->num);
 		return NULL;
 	}
 
@@ -254,8 +255,8 @@ mtk_cam_dump_ctrl_block_next(struct mtk_cam_debug_fs *debug_fs,
 	ctrl_block = &ctrl->blocks[ctrl->head];
 	dev_dbg(dev,
 		"%s:pipe(%d):ctrl_block(%p),buf(%p),head(%d),tail(%d),cnt(%d),num(%d)\n",
-		__func__, ctrl->pipe_id, ctrl_block, ctrl_block->buf, ctrl->head,
-		ctrl->tail, ctrl->count, ctrl->num);
+		__func__, ctrl->pipe_id, ctrl_block, ctrl_block->buf,
+		ctrl->head, ctrl->tail, ctrl->count, ctrl->num);
 
 	return ctrl_block;
 }
@@ -304,7 +305,8 @@ static int mtk_cam_debug_exp_dump(struct mtk_cam_debug_fs *debug_fs,
 
 	mutex_lock(&debug_fs->exp_dump_buf_lock);
 	if (atomic_read(&debug_fs->exp_dump_state) != CAMSYS_DUMP_SATATE_INIT) {
-		dev_info(dev, "%s:pipe(%d):req(%d):dump can't be written, state(%d), buf(%p), sz(%u)\n",
+		dev_info(dev,
+			 "%s:pipe(%d):req(%d):dump can't be written, state(%d), buf(%p), sz(%u)\n",
 			 __func__, param->stream_id, param->sequence,
 			 atomic_read(&debug_fs->exp_dump_state), dump_buf,
 			 debug_fs->buf_size);
@@ -357,8 +359,8 @@ static int mtk_cam_debug_dump_ctrl_set(struct mtk_cam_dump_buf_ctrl *ctrl,
 	int ctrl_block_idx;
 
 	dev_info(ctrl->debug_fs->cam->dev,
-		 "%s:pipe_id(%d):to read req(%ld), start/end(%d)\n", __func__,
-		 ctrl->pipe_id, seq, start);
+		 "%s:pipe_id(%d):to read req(%ld), start/end(%d)\n",
+		 __func__, ctrl->pipe_id, seq, start);
 	mutex_lock(&ctrl->ctrl_lock);
 	ctrl_block_idx = mtk_cam_debug_find_dump_ctrl(ctrl, seq);
 	if (ctrl_block_idx < 0) {
@@ -372,8 +374,8 @@ static int mtk_cam_debug_dump_ctrl_set(struct mtk_cam_dump_buf_ctrl *ctrl,
 		if (atomic_read(&ctrl_block->state) != CTRL_BLOCK_STATE_READY) {
 			dev_info(ctrl->debug_fs->cam->dev,
 				 "%s:pipe_id(%d):to get req(%ld) dump failed, state(%d)\n",
-				__func__, ctrl->pipe_id, seq,
-				atomic_read(&ctrl_block->state));
+				 __func__, ctrl->pipe_id, seq,
+				 atomic_read(&ctrl_block->state));
 			goto FAIL_RELEASE_LOCK;
 		}
 		atomic_set(&ctrl_block->state, CTRL_BLOCK_STATE_READ);
@@ -462,7 +464,8 @@ static int mtk_cam_dump_buf_realloc(struct mtk_cam_dump_buf_ctrl *ctrl,
 	}
 
 	mtk_cam_dump_ctrl_init(debug_fs, ctrl, num_of_alloc);
-	dev_info(dev, "%s:pipe(%d):cnt(%d), head(%d), tail(%d), entry_sz(%u), entry_num(%d)\n",
+	dev_info(dev,
+		 "%s:pipe(%d):cnt(%d), head(%d), tail(%d), entry_sz(%u), entry_num(%d)\n",
 		 __func__, ctrl->pipe_id, ctrl->count, ctrl->head,
 		 ctrl->tail, debug_fs->buf_size, ctrl->num);
 	mutex_unlock(&ctrl->ctrl_lock);
@@ -763,7 +766,7 @@ static int mtk_cam_debug_init(struct mtk_cam_debug_fs *debug_fs,
 	mutex_init(&debug_fs->exp_dump_buf_lock);
 
 	debug_fs->exp_dump_entry = debugfs_create_file("mtk_cam_exp_dump",
-						       0444, NULL, cam->dev,
+						       0440, NULL, cam->dev,
 						       &exp_fops);
 	if (!debug_fs->exp_dump_entry) {
 		dev_err(cam->dev, "Can't create debug fs\n");
@@ -783,12 +786,11 @@ static int mtk_cam_debug_init(struct mtk_cam_debug_fs *debug_fs,
 		snprintf(name, 4, "%d", i);
 		ctrl->dir_entry = debugfs_create_dir(name, debug_fs->dbg_entry);
 		if (!ctrl->dir_entry) {
-			dev_err(cam->dev,
-				"Can't create dir for pipe:%d\n", i);
+			dev_err(cam->dev, "Can't create dir for pipe:%d\n", i);
 			return -ENOMEM;
 		}
 
-		ctrl->ctrl_entry = debugfs_create_file("ctrl", 0664,
+		ctrl->ctrl_entry = debugfs_create_file("ctrl", 0640,
 						       ctrl->dir_entry, ctrl,
 						       &dbg_ctrl_fops);
 		if (!ctrl->ctrl_entry) {
@@ -797,7 +799,7 @@ static int mtk_cam_debug_init(struct mtk_cam_debug_fs *debug_fs,
 			return -ENOMEM;
 		}
 
-		ctrl->data_entry = debugfs_create_file("data", 0444,
+		ctrl->data_entry = debugfs_create_file("data", 0440,
 						       ctrl->dir_entry, ctrl,
 						       &dbg_data_fops);
 		if (!ctrl->data_entry) {
@@ -1048,8 +1050,8 @@ mtk_cam_debug_detect_dequeue_failed(struct mtk_cam_request_stream_data *s_data,
 	if (irq_info->fbc_cnt == 0)
 		return;
 	/**
-	 * If the requset is already dequeued (for example, the p1 done and sof
-	 * interrupt come almost together), skip the check.
+	 * If the requset is already dequeued (for example, the p1 done and
+	 * sof interrupt come almost together), skip the check.
 	 */
 	if (!s_data)
 		return;

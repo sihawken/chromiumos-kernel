@@ -46,7 +46,7 @@ struct mtk_buf_state {
 	struct list_head list;
 };
 
-/*
+/**
  * struct mtk_cam_buffer - MTK camera device buffer.
  *
  * @vbb: Embedded struct vb2_v4l2_buffer.
@@ -54,7 +54,7 @@ struct mtk_buf_state {
  * @daddr: The DMA address of this buffer.
  * @scp_addr: The SCP address of this buffer which
  *            is only supported for meta input node.
- *
+ * @state: The camera buffer status.
  */
 struct mtk_cam_buffer {
 	struct vb2_v4l2_buffer vbb;
@@ -75,7 +75,7 @@ struct mtk_cam_pad_ops {
 	set_pad_selection_func_t set_pad_selection;
 };
 
-/*
+/**
  * struct mtk_cam_dev_node_desc - MTK camera device node descriptor
  *
  * @id: id of the node
@@ -94,7 +94,7 @@ struct mtk_cam_pad_ops {
  * @ioctl_ops:  mapped to v4l2_ioctl_ops
  * @fmts: supported format
  * @frmsizes: supported V4L2 frame size number
- *
+ * @pad_ops: set and select pad configurations and formats
  */
 struct mtk_cam_dev_node_desc {
 	u8 id;
@@ -114,10 +114,8 @@ struct mtk_cam_dev_node_desc {
 	struct mtk_cam_pad_ops *pad_ops;
 };
 
-/*
+/**
  * struct mtk_cam_video_device - Mediatek video device structure.
- *
- *
  */
 struct mtk_cam_video_device {
 	struct mtkcam_ipi_uid uid;
@@ -147,21 +145,19 @@ struct mtk_format_info {
 	u8 bpp[4];
 	u8 hdiv;
 	u8 vdiv;
-	/* numerator of bit ratio */
-	u8 bit_r_num;
-	/* denominator of bit ratio */
-	u8 bit_r_den;
+	u8 bit_r_num; /* numerator of bit ratio */
+	u8 bit_r_den; /* denominator of bit ratio */
 };
 
 int mtk_cam_video_register(struct mtk_cam_video_device *video,
 			   struct v4l2_device *v4l2_dev);
+
 void mtk_cam_video_unregister(struct mtk_cam_video_device *video);
 
 static inline struct mtk_cam_video_device *
 file_to_mtk_cam_node(struct file *__file)
 {
-	return container_of(video_devdata(__file),
-		struct mtk_cam_video_device, vdev);
+	return container_of(video_devdata(__file), struct mtk_cam_video_device, vdev);
 }
 
 static inline struct mtk_cam_buffer *
@@ -188,14 +184,11 @@ int mtk_cam_vidioc_enum_framesizes(struct file *filp, void *priv,
 int mtk_cam_vidioc_enum_fmt(struct file *file, void *fh,
 			    struct v4l2_fmtdesc *f);
 
-int mtk_cam_vidioc_g_fmt(struct file *file, void *fh,
-			 struct v4l2_format *f);
+int mtk_cam_vidioc_g_fmt(struct file *file, void *fh, struct v4l2_format *f);
 
-int mtk_cam_vidioc_s_fmt(struct file *file, void *fh,
-			 struct v4l2_format *f);
+int mtk_cam_vidioc_s_fmt(struct file *file, void *fh, struct v4l2_format *f);
 
-int mtk_cam_vidioc_try_fmt(struct file *file, void *fh,
-			   struct v4l2_format *f);
+int mtk_cam_vidioc_try_fmt(struct file *file, void *fh, struct v4l2_format *f);
 
 int mtk_cam_vidioc_meta_enum_fmt(struct file *file, void *fh,
 				 struct v4l2_fmtdesc *f);
@@ -215,7 +208,8 @@ unsigned int mtk_cam_get_pixel_bits(unsigned int pix_fmt);
 
 unsigned int mtk_cam_get_img_fmt(unsigned int fourcc);
 
-int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format *f, int feature);
+int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node,
+			  struct v4l2_format *f, int feature);
 
 int is_mtk_format(u32 pixelformat);
 
@@ -227,4 +221,4 @@ int is_fullg_rb(u32 pixelformat);
 
 const struct mtk_format_info *mtk_format_info(u32 format);
 
-#endif /*__MTK_CAM_VIDEO_H*/
+#endif /*__MTK_CAM_VIDEO_H */

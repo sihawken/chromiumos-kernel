@@ -5,6 +5,7 @@
 
 #ifndef __MTK_CAM_SENINF_DRV_H
 #define __MTK_CAM_SENINF_DRV_H
+
 #include "mtk_cam-seninf.h"
 
 extern struct platform_driver seninf_core_pdrv;

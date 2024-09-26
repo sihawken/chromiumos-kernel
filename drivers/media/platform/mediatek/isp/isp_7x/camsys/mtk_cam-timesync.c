@@ -28,9 +28,9 @@ static struct moving_average moving_average_algo_mono;
 static struct moving_average moving_average_algo_boot;
 static DEFINE_SPINLOCK(moving_average_lock);
 
-/* arch counter is 13M, mult is 161319385, shift is 21 */
 static u64 arch_counter_to_ns(u64 cyc)
 {
+	/* arch counter is 13M */
 	u64 num, max = ULLONG_MAX;
 	u32 mult = 161319385;
 	u32 shift = 21;

@@ -115,7 +115,7 @@ static __maybe_unused struct dma_debug_item dbg_PDI_R1[] = {
 	{0x00000814, "pdi_r1 burst_line_cnt"},
 };
 
-// M4U_PORT CAM3_YUVO_R1 : yuvo_r1 + yuvbo_r1
+// M4U_PORT CAM3_YUVO_R1: yuvo_r1 + yuvbo_r1
 static __maybe_unused struct dma_debug_item dbg_YUVO_R1[] = {
 	{0x00000000, "yuvo_r1 32(hex) 0000"},
 	{0x00000100, "yuvo_r1 state_checksum"},
@@ -153,7 +153,7 @@ static __maybe_unused struct dma_debug_item dbg_YUVO_R1[] = {
 	 "yuvo_r1_smi / plane-1 - yuvo_r1_smi / plane-0 - yuvbo_r1 / maddr_min"},
 };
 
-// M4U_PORT CAM3_YUVO_R3 : yuvo_r3 + yuvbo_r3
+// M4U_PORT CAM3_YUVO_R3: yuvo_r3 + yuvbo_r3
 static __maybe_unused struct dma_debug_item dbg_YUVO_R3[] = {
 	{0x00000004, "yuvo_r3 32(hex) 0000"},
 	{0x00000104, "yuvo_r3 state_checksum"},
@@ -191,7 +191,7 @@ static __maybe_unused struct dma_debug_item dbg_YUVO_R3[] = {
 	 "yuvo_r3_smi / plane-1 - yuvo_r3_smi / plane-0 - yuvbo_r3 / maddr_min"},
 };
 
-// M4U_PORT CAM3_YUVCO_R1 : yuvco_r1 + yuvdo_r1 + yuvco_r3 + yuvdo_r3
+// M4U_PORT CAM3_YUVCO_R1: yuvco_r1 + yuvdo_r1 + yuvco_r3 + yuvdo_r3
 static __maybe_unused struct dma_debug_item dbg_YUVCO_R1[] = {
 	{0x00000002, "yuvco_r1 32(hex) 0000"},
 	{0x00000102, "yuvco_r1 state_checksum"},
@@ -260,7 +260,7 @@ static __maybe_unused struct dma_debug_item dbg_YUVCO_R3[] = {
 	 "yuvco_r1_smi / plane-3 - yuvco_r1_smi / plane-0 - yuvdo_r3 / maddr_min"},
 };
 
-// M4U_PORT CAM3_YUVO_R2 : yuvo_r2 + yuvbo_r2 + yuvo_r4 + yuvbo_r4 + yuvo_r5 + yuvbo_r5
+// M4U_PORT CAM3_YUVO_R2: yuvo_r2 + yuvbo_r2 + yuvo_r4 + yuvbo_r4 + yuvo_r5 + yuvbo_r5
 static __maybe_unused struct dma_debug_item dbg_YUVO_R2[] = {
 	{0x00000008, "yuvo_r2 32(hex) 0000"},
 	{0x00000108, "yuvo_r2 state_checksum"},
@@ -375,7 +375,7 @@ static __maybe_unused struct dma_debug_item dbg_YUVO_R5[] = {
 	 "yuvo_r2_smi / plane-5 - yuvo_r2_smi / plane-2 - bpci_r3 / maddr_min"},
 };
 
-// M4U_PORT CAM3_RZH1N2TO_R1 : rzh1n2to_r1 + rzh1n2tbo_r1 + rzh1n2to_r2 + rzh1n2to_r3 + rzh1n2tbo_r3
+// M4U_PORT CAM3_RZH1N2TO_R1: rzh1n2to_r1 + rzh1n2tbo_r1 + rzh1n2to_r2 + rzh1n2to_r3 + rzh1n2tbo_r3
 static __maybe_unused struct dma_debug_item dbg_RZH1N2TO_R1[] = {
 	{0x0000000E, "rzh1n2to_r1 32(hex) 0000"},
 	{0x0000010E, "rzh1n2to_r1 state_checksum"},
@@ -471,7 +471,7 @@ static __maybe_unused struct dma_debug_item dbg_RZH1N2TO_R3[] = {
 	 "rzh1n2to_r1_smi / plane-4 - rzh1n2to_r1_smi / plane-2 - rzh1n2tbo_r3 / maddr_min"},
 };
 
-// M4U_PORT CAM3_DRZS4NO_R1 : drzs4no_r1 + drzs4no_r2 + drzs4no_r3 + lmvo_r1 + actso_r1
+// M4U_PORT CAM3_DRZS4NO_R1: drzs4no_r1 + drzs4no_r2 + drzs4no_r3 + lmvo_r1 + actso_r1
 static __maybe_unused struct dma_debug_item dbg_DRZS4NO_R1[] = {
 	{0x00000013, "drzs4no_r1 32(hex) 0000"},
 	{0x00000113, "drzs4no_r1 state_checksum"},
@@ -582,7 +582,7 @@ static __maybe_unused struct dma_debug_item dbg_ACTSO_R1[] = {
 	 "drzs4no_r1_smi / plane-4 - drzs4no_r1_smi / plane-0 - actsoo_r1 / maddr_min record"},
 };
 
-// M4U_PORT CAM3_TNCSO_R1 : tncso_r1 + tncsbo_r1 + tncsho_r1 + tncsyo_r1
+// M4U_PORT CAM3_TNCSO_R1: tncso_r1 + tncsbo_r1 + tncsho_r1 + tncsyo_r1
 static __maybe_unused struct dma_debug_item dbg_TNCSO_R1[] = {
 	{0x00000018, "tncso_r1 32(hex) 0000"},
 	{0x00000118, "tncso_r1 state_checksum"},
@@ -717,4 +717,5 @@ static __maybe_unused struct dma_debug_item dbg_ori_cmd_cnt[] = {
 	{0x000000B6, "aao_r1_smi / plane-1 - afo_r1 / { load_com-cnt, bvalid-cnt }"},
 	{0x000000B7, "ufdi_r5_smi / plane-0 - ufdi_r5 / { len-cnt, dle-cnt }"},
 };
+
 #endif /*__MTK_CAM_RAW_DMADBG_H*/

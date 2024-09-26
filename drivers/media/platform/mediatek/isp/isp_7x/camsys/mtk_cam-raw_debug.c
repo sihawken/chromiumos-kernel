@@ -95,8 +95,7 @@ static void mtk_cam_log_handle_limited(struct buffered_logger *log)
 
 static void mtk_cam_log_handle_info(struct buffered_logger *log)
 {
-	dev_info(log->dev, "%s: %.*s\n",
-		 log->prefix, log->size, log->buf);
+	dev_info(log->dev, "%s: %.*s\n", log->prefix, log->size, log->buf);
 	log->size = 0;
 }
 
@@ -402,4 +401,3 @@ void mtk_cam_dump_topdebug_rdyreq(struct device *dev,
 			 readl(dbg_set), readl(dbg_port));
 	}
 }
-

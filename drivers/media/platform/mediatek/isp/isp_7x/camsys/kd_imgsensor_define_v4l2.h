@@ -84,4 +84,4 @@ enum {
 	PAD_ERR = 0xffff,
 };
 
-#endif              /* _KD_IMGSENSOR_DATA_H */
+#endif /* _KD_IMGSENSOR_DATA_H */

@@ -24,30 +24,25 @@
 #include "mtk_cam-debug.h"
 #include "mtk_cam-plat-util.h"
 
-#define MTK_CAM_REQ_MAX_S_DATA	2
 /* for SCP internal working buffers, need to align it with SCP */
 #define SIZE_OF_RAW_PRIV		20788
 #define SIZE_OF_RAW_WORKBUF		18600
 #define SIZE_OF_SESSION			22596
 
-/* for cq working buffers */
-#define CQ_BUF_SIZE	0x8000 /* ISP7_1 */
-
-#define CAM_CQ_BUF_NUM 16
 #define IPI_FRAME_BUF_SIZE ALIGN(sizeof(struct mtkcam_ipi_frame_param), SZ_1K)
-#define CAM_IMG_BUF_NUM (6)
-#define MAX_PIPES_PER_STREAM 5
+
+/* for cq working buffers */
+#define CQ_BUF_SIZE			0x8000 /* ISP7_1 */
+#define CAM_CQ_BUF_NUM			16
+#define CAM_IMG_BUF_NUM			6
+#define MAX_PIPES_PER_STREAM		5
 #define MTK_CAM_CTX_WATCHDOG_INTERVAL	100
+#define MTK_CAM_REQ_MAX_S_DATA		2
 
-struct mtk_cam_debug_fs;
-struct mtk_cam_request;
-struct mtk_raw_pipeline;
+#define SENSOR_FMT_MASK					0xFFFF
 
-#define SENSOR_FMT_MASK			0xFFFF
-/* flags of mtk_cam_request_stream_data */
 /* flags of mtk_cam_request */
 #define MTK_CAM_REQ_FLAG_SENINF_CHANGED			BIT(0)
-
 #define MTK_CAM_REQ_FLAG_SENINF_IMMEDIATE_UPDATE	BIT(1)
 
 /* flags of mtk_cam_request_stream_data */
@@ -56,7 +51,6 @@ struct mtk_raw_pipeline;
 #define MTK_CAM_REQ_S_DATA_FLAG_META1_INDEPENDENT	BIT(1)
 
 #define MTK_CAM_REQ_S_DATA_FLAG_SINK_FMT_UPDATE		BIT(2)
-
 /* Apply sensor mode and the timing is 1 vsync before */
 #define MTK_CAM_REQ_S_DATA_FLAG_SENSOR_MODE_UPDATE_T1	BIT(3)
 
@@ -69,6 +63,11 @@ struct mtk_raw_pipeline;
 #define MTK_CAM_REQ_S_DATA_FLAG_RAW_HDL_COMPLETE	BIT(7)
 
 #define MTK_CAM_REQ_S_DATA_FLAG_SENSOR_HDL_DELAYED	BIT(8)
+
+struct mtk_cam_request;
+struct mtk_cam_debug_fs;
+struct mtk_cam_device;
+struct mtk_raw_pipeline;
 
 struct mtk_cam_working_buf {
 	void *va;
@@ -105,7 +104,7 @@ struct mtk_cam_img_working_buf_entry {
 struct mtk_cam_working_buf_list {
 	struct list_head list;
 	u32 cnt;
-	spinlock_t lock; /* protect the list and cnt */
+	spinlock_t lock; /* protect this list and cnt */
 };
 
 struct mtk_cam_req_work {
@@ -114,12 +113,6 @@ struct mtk_cam_req_work {
 	struct list_head list;
 	atomic_t is_queued;
 };
-
-static inline struct mtk_cam_request_stream_data*
-mtk_cam_req_work_get_s_data(struct mtk_cam_req_work *work)
-{
-	return work->s_data;
-}
 
 struct mtk_cam_req_feature {
 	int raw_feature;
@@ -142,7 +135,6 @@ struct mtk_cam_sensor_work {
  * @working_buf: command queue buffer associated to this request
  * @deque_list_node: the entry node of s_data for deque
  * @cleanup_list_node: the entry node of s_data for cleanup
- *
  */
 struct mtk_cam_request_stream_data {
 	u32 index;
@@ -157,8 +149,8 @@ struct mtk_cam_request_stream_data {
 	atomic_t buf_state; /* default: -1 */
 	struct mtk_cam_buffer *bufs[MTK_RAW_TOTAL_NODES];
 	struct v4l2_subdev *sensor;
-	struct media_request_object *sensor_hdl_obj;  /* for complete only */
-	struct media_request_object *raw_hdl_obj;  /* for complete only */
+	struct media_request_object *sensor_hdl_obj;
+	struct media_request_object *raw_hdl_obj;
 	struct v4l2_subdev_format seninf_fmt;
 	struct v4l2_subdev_format pad_fmt[MTK_RAW_PIPELINE_PADS_NUM];
 	struct v4l2_rect pad_selection[MTK_RAW_PIPELINE_PADS_NUM];
@@ -216,7 +208,7 @@ struct mtk_cam_frame_sync {
 	unsigned int target;
 	unsigned int on_cnt;
 	unsigned int off_cnt;
-	struct mutex op_lock; /* protect frame sync state */
+	struct mutex op_lock;
 };
 
 struct mtk_cam_req_raw_pipe_data {
@@ -229,13 +221,12 @@ struct mtk_cam_req_raw_pipe_data {
  *
  * @req: Embedded struct media request.
  * @pipe_used: pipe used in this request. Two or more pipes may share
- * the same context.
+ *     the same context.
  * @ctx_used: context used in this request.
  * @done_status: Record context done status.
  * @done_status_lock: Spinlock for context done status.
  * @fs: the frame sync state.
- * @list: List entry of the object for pending_job_list
- * or running_job_list.
+ * @list: List entry of the object for pending_job_list or running_job_list.
  * @cleanup_list: List entry of the request to cleanup.
  * @p_data: restore stream request data in a pipe.
  * @p_data: restore raw pipe resource data.
@@ -246,7 +237,7 @@ struct mtk_cam_request {
 	unsigned int pipe_used;
 	unsigned int ctx_used;
 	unsigned int done_status;
-	spinlock_t done_status_lock; /* protect done_status */
+	spinlock_t done_status_lock;
 	atomic_t state;
 	struct mtk_cam_frame_sync fs;
 	struct list_head list;
@@ -262,7 +253,6 @@ struct mtk_cam_working_buf_pool {
 	struct mtk_cam_ctx *ctx;
 
 	struct dma_buf *working_buf_dmabuf;
-
 	void *working_buf_va;
 	dma_addr_t working_buf_iova;
 	dma_addr_t working_buf_scp_addr;
@@ -275,9 +265,11 @@ struct mtk_cam_working_buf_pool {
 	void *raw_workbuf_va;
 	dma_addr_t raw_workbuf_scp_addr;
 	unsigned int raw_workbuf_size;
+
 	void *priv_workbuf_va;
 	dma_addr_t priv_workbuf_scp_addr;
 	unsigned int priv_workbuf_size;
+
 	void *session_buf_va;
 	dma_addr_t session_buf_scp_addr;
 	unsigned int session_buf_size;
@@ -296,8 +288,6 @@ struct mtk_cam_img_working_buf_pool {
 	struct mtk_cam_img_working_buf_entry img_working_buf[CAM_IMG_BUF_NUM];
 	struct mtk_cam_working_buf_list cam_freeimglist;
 };
-
-struct mtk_cam_device;
 
 struct mtk_cam_ctx {
 	struct mtk_cam_device *cam;
@@ -352,7 +342,7 @@ struct mtk_cam_ctx {
 	struct timer_list watchdog_timer;
 	struct work_struct watchdog_work;
 
-	/* To support debug dump */
+	/* support debug dump */
 	struct mtkcam_ipi_config_param config_params;
 };
 
@@ -404,13 +394,19 @@ struct mtk_cam_device {
 	wait_queue_head_t debug_exception_waitq;
 };
 
-static inline struct mtk_cam_request_stream_data*
+static inline struct mtk_cam_request_stream_data *
+mtk_cam_req_work_get_s_data(struct mtk_cam_req_work *work)
+{
+	return work->s_data;
+}
+
+static inline struct mtk_cam_request_stream_data *
 mtk_cam_ctrl_state_to_req_s_data(struct mtk_camsys_ctrl_state *state)
 {
 	return container_of(state, struct mtk_cam_request_stream_data, state);
 }
 
-static inline struct mtk_cam_request*
+static inline struct mtk_cam_request *
 mtk_cam_ctrl_state_get_req(struct mtk_camsys_ctrl_state *state)
 {
 	struct mtk_cam_request_stream_data *request_stream_data;
@@ -432,13 +428,13 @@ mtk_cam_req_get_num_s_data(struct mtk_cam_request *req, u32 pipe_id)
  * Be used operation between request reinit and enqueue.
  * For example, request-based set fmt and selection.
  */
-static inline struct mtk_cam_request_stream_data*
+static inline struct mtk_cam_request_stream_data *
 mtk_cam_req_get_s_data_no_chk(struct mtk_cam_request *req, u32 pipe_id, u32 idx)
 {
 	return &req->p_data[pipe_id].s_data[idx];
 }
 
-static inline struct mtk_cam_request_stream_data*
+static inline struct mtk_cam_request_stream_data *
 mtk_cam_req_get_s_data(struct mtk_cam_request *req, u32 pipe_id, u32 idx)
 {
 	if (!req || pipe_id >= MTKCAM_SUBDEV_MAX)
@@ -450,7 +446,7 @@ mtk_cam_req_get_s_data(struct mtk_cam_request *req, u32 pipe_id, u32 idx)
 	return mtk_cam_req_get_s_data_no_chk(req, pipe_id, idx);
 }
 
-static inline struct mtk_cam_ctx*
+static inline struct mtk_cam_ctx *
 mtk_cam_s_data_get_ctx(struct mtk_cam_request_stream_data *s_data)
 {
 	if (!s_data)
@@ -459,13 +455,13 @@ mtk_cam_s_data_get_ctx(struct mtk_cam_request_stream_data *s_data)
 	return s_data->ctx;
 }
 
-static inline char*
+static inline char *
 mtk_cam_s_data_get_dbg_str(struct mtk_cam_request_stream_data *s_data)
 {
 	return s_data->req->req.debug_str;
 }
 
-static inline struct mtk_cam_request*
+static inline struct mtk_cam_request *
 mtk_cam_s_data_get_req(struct mtk_cam_request_stream_data *s_data)
 {
 	if (!s_data)
@@ -474,7 +470,7 @@ mtk_cam_s_data_get_req(struct mtk_cam_request_stream_data *s_data)
 	return s_data->req;
 }
 
-static inline struct mtk_cam_req_raw_pipe_data*
+static inline struct mtk_cam_req_raw_pipe_data *
 mtk_cam_s_data_get_raw_pipe_data(struct mtk_cam_request_stream_data *s_data)
 {
 	if (!is_raw_subdev(s_data->pipe_id))
@@ -483,7 +479,7 @@ mtk_cam_s_data_get_raw_pipe_data(struct mtk_cam_request_stream_data *s_data)
 	return &s_data->req->raw_pipe_data[s_data->pipe_id];
 }
 
-static inline struct mtk_cam_resource*
+static inline struct mtk_cam_resource *
 mtk_cam_s_data_get_res(struct mtk_cam_request_stream_data *s_data)
 {
 	if (!s_data)
@@ -523,7 +519,7 @@ mtk_cam_s_data_set_vbuf(struct mtk_cam_request_stream_data *s_data,
 		s_data->bufs[idx] = buf;
 }
 
-static inline struct mtk_cam_buffer*
+static inline struct mtk_cam_buffer *
 mtk_cam_s_data_get_vbuf(struct mtk_cam_request_stream_data *s_data, int node_id)
 {
 	int idx = mtk_cam_s_data_get_vbuf_idx(s_data, node_id);
@@ -533,7 +529,7 @@ mtk_cam_s_data_get_vbuf(struct mtk_cam_request_stream_data *s_data, int node_id)
 	return NULL;
 }
 
-static inline struct v4l2_format*
+static inline struct v4l2_format *
 mtk_cam_s_data_get_vfmt(struct mtk_cam_request_stream_data *s_data, int node_id)
 {
 	int idx = mtk_cam_s_data_get_vbuf_idx(s_data, node_id);
@@ -544,7 +540,7 @@ mtk_cam_s_data_get_vfmt(struct mtk_cam_request_stream_data *s_data, int node_id)
 	return NULL;
 }
 
-static inline struct v4l2_mbus_framefmt*
+static inline struct v4l2_mbus_framefmt *
 mtk_cam_s_data_get_pfmt(struct mtk_cam_request_stream_data *s_data, int pad)
 {
 	if (pad >= 0)
@@ -553,7 +549,7 @@ mtk_cam_s_data_get_pfmt(struct mtk_cam_request_stream_data *s_data, int pad)
 	return NULL;
 }
 
-static inline struct v4l2_selection*
+static inline struct v4l2_selection *
 mtk_cam_s_data_get_vsel(struct mtk_cam_request_stream_data *s_data, int node_id)
 {
 	int idx = mtk_cam_s_data_get_vbuf_idx(s_data, node_id);
@@ -607,14 +603,14 @@ mtk_cam_s_data_set_buf_state(struct mtk_cam_request_stream_data *s_data,
 int mtk_cam_s_data_raw_select(struct mtk_cam_request_stream_data *s_data,
 			      struct mtkcam_ipi_input_param *cfg_in_param);
 
-static inline struct mtk_cam_request_stream_data*
+static inline struct mtk_cam_request_stream_data *
 mtk_cam_sensor_work_to_s_data(struct kthread_work *work)
 {
 	return container_of(work, struct mtk_cam_request_stream_data,
 			    sensor_work.work);
 }
 
-static inline struct mtk_cam_seninf_dump_work*
+static inline struct mtk_cam_seninf_dump_work *
 to_mtk_cam_seninf_dump_work(struct work_struct *work)
 {
 	return container_of(work, struct mtk_cam_seninf_dump_work, work);
@@ -651,8 +647,8 @@ static inline void mtk_cam_fs_reset(struct mtk_cam_frame_sync *fs)
 	fs->off_cnt = 0;
 }
 
-static inline struct device *mtk_cam_find_raw_dev(struct mtk_cam_device *cam,
-						  unsigned int raw_mask)
+static inline struct device *
+mtk_cam_find_raw_dev(struct mtk_cam_device *cam,  unsigned int raw_mask)
 {
 	unsigned int i;
 
@@ -664,15 +660,20 @@ static inline struct device *mtk_cam_find_raw_dev(struct mtk_cam_device *cam,
 }
 
 void mtk_cam_buf_try_queue(struct mtk_cam_ctx *ctx);
-struct mtk_cam_ctx *mtk_cam_start_ctx(struct mtk_cam_device *cam,
-				      struct mtk_cam_video_device *node);
+
 struct mtk_cam_ctx *mtk_cam_find_ctx(struct mtk_cam_device *cam,
 				     struct media_entity *entity);
-void mtk_cam_stop_ctx(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *node);
+struct mtk_cam_ctx *mtk_cam_start_ctx(struct mtk_cam_device *cam,
+				      struct mtk_cam_video_device *node);
+void mtk_cam_stop_ctx(struct mtk_cam_ctx *ctx,
+		      struct mtk_cam_video_device *node);
+int mtk_cam_ctx_stream_on(struct mtk_cam_ctx *ctx,
+			  struct mtk_cam_video_device *node);
+int mtk_cam_ctx_stream_off(struct mtk_cam_ctx *ctx,
+			   struct mtk_cam_video_device *node);
 void mtk_cam_complete_raw_hdl(struct mtk_cam_request_stream_data *s_data);
 void mtk_cam_complete_sensor_hdl(struct mtk_cam_request_stream_data *s_data);
-int mtk_cam_ctx_stream_on(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *node);
-int mtk_cam_ctx_stream_off(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *node);
+
 bool watchdog_scenario(struct mtk_cam_ctx *ctx);
 void mtk_ctx_watchdog_kick(struct mtk_cam_ctx *ctx);
 
@@ -681,7 +682,8 @@ int mtk_cam_call_seninf_set_pixelmode(struct mtk_cam_ctx *ctx,
 				      int pad_id, int pixel_mode);
 void mtk_cam_dev_req_enqueue(struct mtk_cam_device *cam,
 			     struct mtk_cam_request *req);
-void mtk_cam_dev_req_cleanup(struct mtk_cam_ctx *ctx, int pipe_id, int buf_state);
+void mtk_cam_dev_req_cleanup(struct mtk_cam_ctx *ctx, int pipe_id,
+			     int buf_state);
 void mtk_cam_dev_req_clean_pending(struct mtk_cam_device *cam, int pipe_id,
 				   int buf_state);
 
@@ -711,9 +713,10 @@ int mtk_cam_link_validate(struct v4l2_subdev *sd,
 
 struct mtk_cam_request *mtk_cam_get_req(struct mtk_cam_ctx *ctx,
 					unsigned int frame_seq_no);
-struct mtk_cam_request_stream_data*
-mtk_cam_get_req_s_data(struct mtk_cam_ctx *ctx,
-		       unsigned int pipe_id, unsigned int frame_seq_no);
+struct mtk_cam_request_stream_data *
+mtk_cam_get_req_s_data(struct mtk_cam_ctx *ctx, unsigned int pipe_id,
+		       unsigned int frame_seq_no);
+
 struct mtk_raw_pipeline *mtk_cam_dev_get_raw_pipeline(struct mtk_cam_device *cam,
 						      unsigned int id);
 
@@ -723,7 +726,8 @@ struct mtk_raw_device *get_sub_raw_dev(struct mtk_cam_device *cam,
 				       struct mtk_raw_pipeline *pipe);
 struct mtk_raw_device *get_sub2_raw_dev(struct mtk_cam_device *cam,
 					struct mtk_raw_pipeline *pipe);
+
 int isp_composer_create_session(struct mtk_cam_ctx *ctx);
 void isp_composer_destroy_session(struct mtk_cam_ctx *ctx);
 
-#endif /*__MTK_CAM_H*/
+#endif /*__MTK_CAM_H */

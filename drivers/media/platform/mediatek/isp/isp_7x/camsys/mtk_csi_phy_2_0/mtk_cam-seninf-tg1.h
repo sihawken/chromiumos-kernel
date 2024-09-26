@@ -46,44 +46,4 @@
 #define TM_DIFF_FRM_SHIFT 0
 #define TM_DIFF_FRM_MASK (0x1 << 0)
 
-#define TM_STAGGER_CTL 0x0024
-#define STAGGER_MODE_EN_SHIFT 0
-#define STAGGER_MODE_EN_MASK (0x1 << 0)
-#define EXP_NUM_SHIFT 4
-#define EXP_NUM_MASK (0x7 << 4)
-#define EXP_ONE_VSYNC_SHIFT 8
-#define EXP_ONE_VSYNC_MASK (0x1 << 8)
-
-#define TM_STAGGER_CON0 0x0028
-#define TM_EXP_DT0_SHIFT 0
-#define TM_EXP_DT0_MASK (0x3f << 0)
-#define TM_EXP_VSYNC_VC0_SHIFT 8
-#define TM_EXP_VSYNC_VC0_MASK (0x1f << 8)
-#define TM_EXP_HSYNC_VC0_SHIFT 16
-#define TM_EXP_HSYNC_VC0_MASK (0x1f << 16)
-
-#define TM_STAGGER_CON1 0x002c
-#define TM_EXP_DT1_SHIFT 0
-#define TM_EXP_DT1_MASK (0x3f << 0)
-#define TM_EXP_VSYNC_VC1_SHIFT 8
-#define TM_EXP_VSYNC_VC1_MASK (0x1f << 8)
-#define TM_EXP_HSYNC_VC1_SHIFT 16
-#define TM_EXP_HSYNC_VC1_MASK (0x1f << 16)
-
-#define TM_STAGGER_CON2 0x0030
-#define TM_EXP_DT2_SHIFT 0
-#define TM_EXP_DT2_MASK (0x3f << 0)
-#define TM_EXP_VSYNC_VC2_SHIFT 8
-#define TM_EXP_VSYNC_VC2_MASK (0x1f << 8)
-#define TM_EXP_HSYNC_VC2_SHIFT 16
-#define TM_EXP_HSYNC_VC2_MASK (0x1f << 16)
-
-#define TM_STAGGER_CON3 0x0034
-#define TM_EXP_DT3_SHIFT 0
-#define TM_EXP_DT3_MASK (0x3f << 0)
-#define TM_EXP_VSYNC_VC3_SHIFT 8
-#define TM_EXP_VSYNC_VC3_MASK (0x1f << 8)
-#define TM_EXP_HSYNC_VC3_SHIFT 16
-#define TM_EXP_HSYNC_VC3_MASK (0x1f << 16)
-
 #endif

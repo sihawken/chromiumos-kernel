@@ -14,13 +14,11 @@
 #include "mtk_camera-v4l2-controls.h"
 #include "mtk_cam-ufbc-def.h"
 
-/*
- * Note
- *	differt dma(fmt) would have different bus_size
- *	align xsize(bytes per line) with [bus_size * pixel_mode]
+/**
+ * differt dma (fmt) would have different bus_size
+ * align xsize(bytes per line) with [bus_size * pixel_mode]
  */
-static inline
-int mtk_cam_is_fullg(unsigned int ipi_fmt)
+static inline int mtk_cam_is_fullg(unsigned int ipi_fmt)
 {
 	return (ipi_fmt == MTKCAM_IPI_IMG_FMT_FG_BAYER8) ||
 	       (ipi_fmt == MTKCAM_IPI_IMG_FMT_FG_BAYER10) ||
@@ -109,31 +107,21 @@ static int mtk_cam_vb2_queue_setup(struct vb2_queue *vq,
 		if (sizes[0] < size || *num_planes != 1)
 			return -EINVAL;
 	} else {
-		if (is_raw_subdev(node->uid.pipe_id)) {
-			raw_pipeline = mtk_cam_dev_get_raw_pipeline(cam, node->uid.pipe_id);
-			if (raw_pipeline && node->desc.id == MTK_RAW_MAIN_STREAM_OUT) {
-				if (raw_pipeline && raw_pipeline->user_res.raw_res.feature &&
-				    fmt->fmt.pix_mp.num_planes > 1) {
-					*num_planes = fmt->fmt.pix_mp.num_planes;
+		/* Set default as one plane */
+		*num_planes = 1;
+		sizes[0] = size;
 
-					for (i = 0; i < *num_planes; i++)
-						sizes[i] = size;
-				} else {
-					*num_planes = 1;
-					sizes[0] = size;
-				}
-			} else if (raw_pipeline && raw_pipeline->user_res.raw_res.feature &&
-				   fmt->fmt.pix_mp.num_planes > 1) {
+		if (is_raw_subdev(node->uid.pipe_id)) {
+			raw_pipeline =
+				mtk_cam_dev_get_raw_pipeline(cam, node->uid.pipe_id);
+
+			if (raw_pipeline &&
+			    raw_pipeline->user_res.raw_res.feature &&
+			    fmt->fmt.pix_mp.num_planes > 1) {
 				*num_planes = fmt->fmt.pix_mp.num_planes;
 				for (i = 0; i < *num_planes; i++)
 					sizes[i] = size;
-			} else {
-				*num_planes = 1;
-				sizes[0] = size;
 			}
-		} else {
-			*num_planes = 1;
-			sizes[0] = size;
 		}
 	}
 
@@ -185,13 +173,16 @@ static int mtk_cam_vb2_buf_prepare(struct vb2_buffer *vb)
 		size = fmt->fmt.pix_mp.plane_fmt[0].sizeimage;
 
 	if (vb2_plane_size(vb, 0) < size) {
-		dev_info(vb->vb2_queue->dev, "plane size is too small:%lu<%u\n",
+		dev_info(vb->vb2_queue->dev,
+			 "plane size is too small:%lu<%u\n",
 			 vb2_plane_size(vb, 0), size);
 	}
 
 	if (V4L2_TYPE_IS_OUTPUT(vb->vb2_queue->type)) {
-		if ((vb2_get_plane_payload(vb, 0) != size) && vb->vb2_queue->streaming) {
-			dev_dbg(vb->vb2_queue->dev, "plane payload is mismatch:%lu:%u\n",
+		if ((vb2_get_plane_payload(vb, 0) != size) &&
+		    vb->vb2_queue->streaming) {
+			dev_dbg(vb->vb2_queue->dev,
+				"plane payload is mismatch:%lu:%u\n",
 				vb2_get_plane_payload(vb, 0), size);
 		}
 		return 0;
@@ -252,7 +243,8 @@ static int mtk_cam_vb2_start_streaming(struct vb2_queue *vq,
 		}
 
 	dev_dbg(dev, "%s:%s:ctx(%d): node:%d count info:%d\n", __func__,
-		node->desc.name, ctx->stream_id, node->desc.id, ctx->streaming_node_cnt);
+		node->desc.name, ctx->stream_id, node->desc.id,
+		ctx->streaming_node_cnt);
 
 	ret = mtk_cam_ctx_stream_on(ctx, node);
 	if (ret)
@@ -293,7 +285,8 @@ static void mtk_cam_vb2_stop_streaming(struct vb2_queue *vq)
 	}
 
 	dev_dbg(dev, "%s:%s:ctx(%d): node:%d count info:%d\n", __func__,
-		node->desc.name, ctx->stream_id, node->desc.id, ctx->streaming_node_cnt);
+		node->desc.name, ctx->stream_id, node->desc.id,
+		ctx->streaming_node_cnt);
 
 	mtk_cam_ctx_stream_off(ctx, node);
 
@@ -415,144 +408,144 @@ const struct mtk_format_info *mtk_format_info(u32 format)
 {
 	static const struct mtk_format_info formats[] = {
 		/* YUV planar formats */
-		{ .format = V4L2_PIX_FMT_NV12_10,  .mem_planes = 1, .comp_planes = 2,
-			.bpp = { 1, 2, 0, 0 }, .hdiv = 2, .vdiv = 2,
-			.bit_r_num = 2, .bit_r_den = 1 },
-		{ .format = V4L2_PIX_FMT_NV21_10,  .mem_planes = 1, .comp_planes = 2,
-			.bpp = { 1, 2, 0, 0 }, .hdiv = 2, .vdiv = 2,
-			.bit_r_num = 2, .bit_r_den = 1 },
-		{ .format = V4L2_PIX_FMT_NV16_10,  .mem_planes = 1, .comp_planes = 2,
-			.bpp = { 1, 2, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 2, .bit_r_den = 1 },
-		{ .format = V4L2_PIX_FMT_NV61_10,  .mem_planes = 1, .comp_planes = 2,
-			.bpp = { 1, 2, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 2, .bit_r_den = 1 },
-		{ .format = V4L2_PIX_FMT_YUYV10,	  .mem_planes = 1, .comp_planes = 1,
-			.bpp = { 2, 0, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 2, .bit_r_den = 1 },
-		{ .format = V4L2_PIX_FMT_YVYU10,	  .mem_planes = 1, .comp_planes = 1,
-			.bpp = { 2, 0, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 2, .bit_r_den = 1 },
-		{ .format = V4L2_PIX_FMT_UYVY10,	  .mem_planes = 1, .comp_planes = 1,
-			.bpp = { 2, 0, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 2, .bit_r_den = 1 },
-		{ .format = V4L2_PIX_FMT_VYUY10,	  .mem_planes = 1, .comp_planes = 1,
-			.bpp = { 2, 0, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 2, .bit_r_den = 1 },
-		{ .format = V4L2_PIX_FMT_NV12_12,  .mem_planes = 1, .comp_planes = 2,
-			.bpp = { 1, 2, 0, 0 }, .hdiv = 2, .vdiv = 2,
-			.bit_r_num = 2, .bit_r_den = 1 },
-		{ .format = V4L2_PIX_FMT_NV21_12,  .mem_planes = 1, .comp_planes = 2,
-			.bpp = { 1, 2, 0, 0 }, .hdiv = 2, .vdiv = 2,
-			.bit_r_num = 2, .bit_r_den = 1 },
-		{ .format = V4L2_PIX_FMT_NV16_12,  .mem_planes = 1, .comp_planes = 2,
-			.bpp = { 1, 2, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 2, .bit_r_den = 1 },
-		{ .format = V4L2_PIX_FMT_NV61_12,  .mem_planes = 1, .comp_planes = 2,
-			.bpp = { 1, 2, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 2, .bit_r_den = 1 },
-		{ .format = V4L2_PIX_FMT_YUYV12,	  .mem_planes = 1, .comp_planes = 1,
-			.bpp = { 2, 0, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 2, .bit_r_den = 1 },
-		{ .format = V4L2_PIX_FMT_YVYU12,	  .mem_planes = 1, .comp_planes = 1,
-			.bpp = { 2, 0, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 2, .bit_r_den = 1 },
-		{ .format = V4L2_PIX_FMT_UYVY12,	  .mem_planes = 1, .comp_planes = 1,
-			.bpp = { 2, 0, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 2, .bit_r_den = 1 },
-		{ .format = V4L2_PIX_FMT_VYUY12,	  .mem_planes = 1, .comp_planes = 1,
-			.bpp = { 2, 0, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 2, .bit_r_den = 1 },
+		{ .format = V4L2_PIX_FMT_NV12_10,
+			.mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 },
+			.hdiv = 2, .vdiv = 2, .bit_r_num = 2, .bit_r_den = 1 },
+		{ .format = V4L2_PIX_FMT_NV21_10,
+			.mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 },
+			.hdiv = 2, .vdiv = 2, .bit_r_num = 2, .bit_r_den = 1 },
+		{ .format = V4L2_PIX_FMT_NV16_10,
+			.mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 2, .bit_r_den = 1 },
+		{ .format = V4L2_PIX_FMT_NV61_10,
+			.mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 2, .bit_r_den = 1 },
+		{ .format = V4L2_PIX_FMT_YUYV10,
+			.mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 2, .bit_r_den = 1 },
+		{ .format = V4L2_PIX_FMT_YVYU10,
+			.mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 2, .bit_r_den = 1 },
+		{ .format = V4L2_PIX_FMT_UYVY10,
+			.mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 2, .bit_r_den = 1 },
+		{ .format = V4L2_PIX_FMT_VYUY10,
+			.mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 2, .bit_r_den = 1 },
+		{ .format = V4L2_PIX_FMT_NV12_12,
+			.mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 },
+			.hdiv = 2, .vdiv = 2, .bit_r_num = 2, .bit_r_den = 1 },
+		{ .format = V4L2_PIX_FMT_NV21_12,
+			.mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 },
+			.hdiv = 2, .vdiv = 2, .bit_r_num = 2, .bit_r_den = 1 },
+		{ .format = V4L2_PIX_FMT_NV16_12,
+			.mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 2, .bit_r_den = 1 },
+		{ .format = V4L2_PIX_FMT_NV61_12,
+			.mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 2, .bit_r_den = 1 },
+		{ .format = V4L2_PIX_FMT_YUYV12,
+			.mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 2, .bit_r_den = 1 },
+		{ .format = V4L2_PIX_FMT_YVYU12,
+			.mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 2, .bit_r_den = 1 },
+		{ .format = V4L2_PIX_FMT_UYVY12,
+			.mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 2, .bit_r_den = 1 },
+		{ .format = V4L2_PIX_FMT_VYUY12,
+			.mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 2, .bit_r_den = 1 },
 		/* YUV packed formats */
-		{ .format = V4L2_PIX_FMT_MTISP_YUYV10P,	  .mem_planes = 1, .comp_planes = 1,
-			.bpp = { 2, 0, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 5, .bit_r_den = 4 },
-		{ .format = V4L2_PIX_FMT_MTISP_YVYU10P,	  .mem_planes = 1, .comp_planes = 1,
-			.bpp = { 2, 0, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 5, .bit_r_den = 4 },
-		{ .format = V4L2_PIX_FMT_MTISP_UYVY10P,	  .mem_planes = 1, .comp_planes = 1,
-			.bpp = { 2, 0, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 5, .bit_r_den = 4 },
-		{ .format = V4L2_PIX_FMT_MTISP_VYUY10P,	  .mem_planes = 1, .comp_planes = 1,
-			.bpp = { 2, 0, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 5, .bit_r_den = 4 },
-		{ .format = V4L2_PIX_FMT_MTISP_NV12_10P, .mem_planes = 1, .comp_planes = 2,
-			.bpp = { 1, 2, 0, 0 }, .hdiv = 2, .vdiv = 2,
-			.bit_r_num = 5, .bit_r_den = 4 },
-		{ .format = V4L2_PIX_FMT_MTISP_NV21_10P, .mem_planes = 1, .comp_planes = 2,
-			.bpp = { 1, 2, 0, 0 }, .hdiv = 2, .vdiv = 2,
-			.bit_r_num = 5, .bit_r_den = 4 },
-		{ .format = V4L2_PIX_FMT_MTISP_NV16_10P, .mem_planes = 1, .comp_planes = 2,
-			.bpp = { 1, 2, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 5, .bit_r_den = 4 },
-		{ .format = V4L2_PIX_FMT_MTISP_NV61_10P, .mem_planes = 1, .comp_planes = 2,
-			.bpp = { 1, 2, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 5, .bit_r_den = 4 },
-		{ .format = V4L2_PIX_FMT_MTISP_YUYV12P,	  .mem_planes = 1, .comp_planes = 1,
-			.bpp = { 2, 0, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 3, .bit_r_den = 2 },
-		{ .format = V4L2_PIX_FMT_MTISP_YVYU12P,	  .mem_planes = 1, .comp_planes = 1,
-			.bpp = { 2, 0, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 3, .bit_r_den = 2 },
-		{ .format = V4L2_PIX_FMT_MTISP_UYVY12P,	  .mem_planes = 1, .comp_planes = 1,
-			.bpp = { 2, 0, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 3, .bit_r_den = 2 },
-		{ .format = V4L2_PIX_FMT_MTISP_VYUY12P,	  .mem_planes = 1, .comp_planes = 1,
-			.bpp = { 2, 0, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 3, .bit_r_den = 2 },
-		{ .format = V4L2_PIX_FMT_MTISP_NV12_12P, .mem_planes = 1, .comp_planes = 2,
-			.bpp = { 1, 2, 0, 0 }, .hdiv = 2, .vdiv = 2,
-			.bit_r_num = 3, .bit_r_den = 2 },
-		{ .format = V4L2_PIX_FMT_MTISP_NV21_12P, .mem_planes = 1, .comp_planes = 2,
-			.bpp = { 1, 2, 0, 0 }, .hdiv = 2, .vdiv = 2,
-			.bit_r_num = 3, .bit_r_den = 2 },
-		{ .format = V4L2_PIX_FMT_MTISP_NV16_12P, .mem_planes = 1, .comp_planes = 2,
-			.bpp = { 1, 2, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 3, .bit_r_den = 2 },
-		{ .format = V4L2_PIX_FMT_MTISP_NV61_12P, .mem_planes = 1, .comp_planes = 2,
-			.bpp = { 1, 2, 0, 0 }, .hdiv = 2, .vdiv = 1,
-			.bit_r_num = 3, .bit_r_den = 2 },
+		{ .format = V4L2_PIX_FMT_MTISP_YUYV10P,
+			.mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 5, .bit_r_den = 4 },
+		{ .format = V4L2_PIX_FMT_MTISP_YVYU10P,
+			.mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 5, .bit_r_den = 4 },
+		{ .format = V4L2_PIX_FMT_MTISP_UYVY10P,
+			.mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 5, .bit_r_den = 4 },
+		{ .format = V4L2_PIX_FMT_MTISP_VYUY10P,
+			.mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 5, .bit_r_den = 4 },
+		{ .format = V4L2_PIX_FMT_MTISP_NV12_10P,
+			.mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 },
+			.hdiv = 2, .vdiv = 2, .bit_r_num = 5, .bit_r_den = 4 },
+		{ .format = V4L2_PIX_FMT_MTISP_NV21_10P,
+			.mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 },
+			.hdiv = 2, .vdiv = 2, .bit_r_num = 5, .bit_r_den = 4 },
+		{ .format = V4L2_PIX_FMT_MTISP_NV16_10P,
+			.mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 5, .bit_r_den = 4 },
+		{ .format = V4L2_PIX_FMT_MTISP_NV61_10P,
+			.mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 5, .bit_r_den = 4 },
+		{ .format = V4L2_PIX_FMT_MTISP_YUYV12P,
+			.mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 3, .bit_r_den = 2 },
+		{ .format = V4L2_PIX_FMT_MTISP_YVYU12P,
+			.mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 3, .bit_r_den = 2 },
+		{ .format = V4L2_PIX_FMT_MTISP_UYVY12P,
+			.mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 3, .bit_r_den = 2 },
+		{ .format = V4L2_PIX_FMT_MTISP_VYUY12P,
+			.mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 3, .bit_r_den = 2 },
+		{ .format = V4L2_PIX_FMT_MTISP_NV12_12P,
+			.mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 },
+			.hdiv = 2, .vdiv = 2, .bit_r_num = 3, .bit_r_den = 2 },
+		{ .format = V4L2_PIX_FMT_MTISP_NV21_12P,
+			.mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 },
+			.hdiv = 2, .vdiv = 2, .bit_r_num = 3, .bit_r_den = 2 },
+		{ .format = V4L2_PIX_FMT_MTISP_NV16_12P,
+			.mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 3, .bit_r_den = 2 },
+		{ .format = V4L2_PIX_FMT_MTISP_NV61_12P,
+			.mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 },
+			.hdiv = 2, .vdiv = 1, .bit_r_num = 3, .bit_r_den = 2 },
 		/* YUV UFBC formats */
-		{ .format = V4L2_PIX_FMT_MTISP_NV12_UFBC, .mem_planes = 1, .comp_planes = 2,
-			.bpp = { 1, 2, 0, 0 }, .hdiv = 2, .vdiv = 2,
-			.bit_r_num = 2, .bit_r_den = 1 },
-		{ .format = V4L2_PIX_FMT_MTISP_NV21_UFBC, .mem_planes = 1, .comp_planes = 2,
-			.bpp = { 1, 2, 0, 0 }, .hdiv = 2, .vdiv = 2,
-			.bit_r_num = 2, .bit_r_den = 1 },
-		{ .format = V4L2_PIX_FMT_MTISP_NV12_10_UFBC, .mem_planes = 1, .comp_planes = 2,
-			.bpp = { 1, 2, 0, 0 }, .hdiv = 2, .vdiv = 2,
-			.bit_r_num = 5, .bit_r_den = 4 },
-		{ .format = V4L2_PIX_FMT_MTISP_NV21_10_UFBC, .mem_planes = 1, .comp_planes = 2,
-			.bpp = { 1, 2, 0, 0 }, .hdiv = 2, .vdiv = 2,
-			.bit_r_num = 5, .bit_r_den = 4 },
-		{ .format = V4L2_PIX_FMT_MTISP_NV12_12_UFBC, .mem_planes = 1, .comp_planes = 2,
-			.bpp = { 1, 2, 0, 0 }, .hdiv = 2, .vdiv = 2,
-			.bit_r_num = 3, .bit_r_den = 2 },
-		{ .format = V4L2_PIX_FMT_MTISP_NV21_12_UFBC, .mem_planes = 1, .comp_planes = 2,
-			.bpp = { 1, 2, 0, 0 }, .hdiv = 2, .vdiv = 2,
-			.bit_r_num = 3, .bit_r_den = 2 },
-		{ .format = V4L2_PIX_FMT_MTISP_BAYER8_UFBC, .mem_planes = 1, .comp_planes = 1,
-			.bpp = { 1, 0, 0, 0 }, .hdiv = 1, .vdiv = 1,
-			.bit_r_num = 1, .bit_r_den = 1 },
-		{ .format = V4L2_PIX_FMT_MTISP_BAYER10_UFBC, .mem_planes = 1, .comp_planes = 1,
-			.bpp = { 1, 0, 0, 0 }, .hdiv = 1, .vdiv = 1,
-			.bit_r_num = 5, .bit_r_den = 4 },
-		{ .format = V4L2_PIX_FMT_MTISP_BAYER12_UFBC, .mem_planes = 1, .comp_planes = 1,
-			.bpp = { 1, 0, 0, 0 }, .hdiv = 1, .vdiv = 1,
-			.bit_r_num = 3, .bit_r_den = 2 },
-		{ .format = V4L2_PIX_FMT_MTISP_BAYER14_UFBC, .mem_planes = 1, .comp_planes = 1,
-			.bpp = { 1, 0, 0, 0 }, .hdiv = 1, .vdiv = 1,
-			.bit_r_num = 7, .bit_r_den = 4 },
+		{ .format = V4L2_PIX_FMT_MTISP_NV12_UFBC,
+			.mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 },
+			.hdiv = 2, .vdiv = 2, .bit_r_num = 2, .bit_r_den = 1 },
+		{ .format = V4L2_PIX_FMT_MTISP_NV21_UFBC,
+			.mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 },
+			.hdiv = 2, .vdiv = 2, .bit_r_num = 2, .bit_r_den = 1 },
+		{ .format = V4L2_PIX_FMT_MTISP_NV12_10_UFBC,
+			.mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 },
+			.hdiv = 2, .vdiv = 2, .bit_r_num = 5, .bit_r_den = 4 },
+		{ .format = V4L2_PIX_FMT_MTISP_NV21_10_UFBC,
+			.mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 },
+			.hdiv = 2, .vdiv = 2, .bit_r_num = 5, .bit_r_den = 4 },
+		{ .format = V4L2_PIX_FMT_MTISP_NV12_12_UFBC,
+			.mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 },
+			.hdiv = 2, .vdiv = 2, .bit_r_num = 3, .bit_r_den = 2 },
+		{ .format = V4L2_PIX_FMT_MTISP_NV21_12_UFBC,
+			.mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 },
+			.hdiv = 2, .vdiv = 2, .bit_r_num = 3, .bit_r_den = 2 },
+		{ .format = V4L2_PIX_FMT_MTISP_BAYER8_UFBC,
+			.mem_planes = 1, .comp_planes = 1, .bpp = { 1, 0, 0, 0 },
+			.hdiv = 1, .vdiv = 1, .bit_r_num = 1, .bit_r_den = 1 },
+		{ .format = V4L2_PIX_FMT_MTISP_BAYER10_UFBC,
+			.mem_planes = 1, .comp_planes = 1, .bpp = { 1, 0, 0, 0 },
+			.hdiv = 1, .vdiv = 1, .bit_r_num = 5, .bit_r_den = 4 },
+		{ .format = V4L2_PIX_FMT_MTISP_BAYER12_UFBC,
+			.mem_planes = 1, .comp_planes = 1, .bpp = { 1, 0, 0, 0 },
+			.hdiv = 1, .vdiv = 1, .bit_r_num = 3, .bit_r_den = 2 },
+		{ .format = V4L2_PIX_FMT_MTISP_BAYER14_UFBC,
+			.mem_planes = 1, .comp_planes = 1, .bpp = { 1, 0, 0, 0 },
+			.hdiv = 1, .vdiv = 1, .bit_r_num = 7, .bit_r_den = 4 },
 		/* Full-G RGB formats */
-		{ .format = V4L2_PIX_FMT_MTISP_SGRB8F, .mem_planes = 1, .comp_planes = 3,
-			.bpp = { 1, 1, 1, 0 }, .hdiv = 2, .vdiv = 2,
-			.bit_r_num = 1, .bit_r_den = 1 },
-		{ .format = V4L2_PIX_FMT_MTISP_SGRB10F, .mem_planes = 1, .comp_planes = 3,
-			.bpp = { 1, 1, 1, 0 }, .hdiv = 2, .vdiv = 2,
-			.bit_r_num = 5, .bit_r_den = 4 },
-		{ .format = V4L2_PIX_FMT_MTISP_SGRB12F, .mem_planes = 1, .comp_planes = 3,
-			.bpp = { 1, 1, 1, 0 }, .hdiv = 2, .vdiv = 2,
-			.bit_r_num = 3, .bit_r_den = 2 },
+		{ .format = V4L2_PIX_FMT_MTISP_SGRB8F,
+			.mem_planes = 1, .comp_planes = 3, .bpp = { 1, 1, 1, 0 },
+			.hdiv = 2, .vdiv = 2, .bit_r_num = 1, .bit_r_den = 1 },
+		{ .format = V4L2_PIX_FMT_MTISP_SGRB10F,
+			.mem_planes = 1, .comp_planes = 3, .bpp = { 1, 1, 1, 0 },
+			.hdiv = 2, .vdiv = 2, .bit_r_num = 5, .bit_r_den = 4 },
+		{ .format = V4L2_PIX_FMT_MTISP_SGRB12F,
+			.mem_planes = 1, .comp_planes = 3, .bpp = { 1, 1, 1, 0 },
+			.hdiv = 2, .vdiv = 2, .bit_r_num = 3, .bit_r_den = 2 },
 	};
 	unsigned int i;
 
@@ -648,8 +641,7 @@ static void mtk_cam_vb2_request_complete(struct vb2_buffer *vb)
 
 	dev_dbg(vb->vb2_queue->dev, "camsys | request %s\n", __func__);
 
-	v4l2_ctrl_request_complete(vb->req_obj.req,
-				   cam->v4l2_dev.ctrl_handler);
+	v4l2_ctrl_request_complete(vb->req_obj.req, cam->v4l2_dev.ctrl_handler);
 }
 
 static int mtk_cam_vb2_buf_out_validate(struct vb2_buffer *vb)
@@ -839,7 +831,6 @@ unsigned int mtk_cam_get_pixel_bits(unsigned int ipi_fmt)
 	case MTKCAM_IPI_IMG_FMT_RGB_12B_3P:
 	case MTKCAM_IPI_IMG_FMT_FG_BAYER12_3P:
 		return 16;
-
 	default:
 		break;
 	}
@@ -1084,7 +1075,8 @@ static void mtk_cam_fill_pixfmt_mp(struct v4l2_pix_format_mplane *pixfmt,
 							* DIV_ROUND_UP(height, vdiv);
 					} else if (plane->bytesperline > stride &&
 						   !is_fullg_rb(pixelformat)) {
-						plane->sizeimage += plane->bytesperline
+						plane->sizeimage +=
+							plane->bytesperline
 							* DIV_ROUND_UP(height, vdiv);
 					} else {
 						plane->sizeimage += info->bpp[i]
@@ -1101,7 +1093,8 @@ static void mtk_cam_fill_pixfmt_mp(struct v4l2_pix_format_mplane *pixfmt,
 	} else {
 		const struct v4l2_format_info *info;
 
-		pr_debug("pixelformat:0x%x sizeimage:%d\n", pixelformat, plane->sizeimage);
+		pr_debug("pixelformat:0x%x sizeimage:%d\n",
+			 pixelformat, plane->sizeimage);
 		info = v4l2_format_info(pixelformat);
 		if (!info)
 			return;
@@ -1370,7 +1363,8 @@ static void cal_image_pix_mp(unsigned int node_id,
 		for (i = 0; i < mp->num_planes; i++) {
 			if (stride > mp->plane_fmt[i].bytesperline)
 				mp->plane_fmt[i].bytesperline = stride;
-			mp->plane_fmt[i].sizeimage = mp->plane_fmt[i].bytesperline * height;
+			mp->plane_fmt[i].sizeimage =
+				mp->plane_fmt[i].bytesperline * height;
 		}
 	break;
 	case MTKCAM_IPI_IMG_FMT_YUYV:
@@ -1524,8 +1518,7 @@ int mtk_cam_video_register(struct mtk_cam_video_device *video,
 	pad->flags = output ? MEDIA_PAD_FL_SOURCE : MEDIA_PAD_FL_SINK;
 	ret = media_entity_pads_init(&vdev->entity, 1, pad);
 	if (ret < 0) {
-		dev_info(v4l2_dev->dev, "Failed to init video entity: %d\n",
-			 ret);
+		dev_info(v4l2_dev->dev, "Failed to init video entity: %d\n", ret);
 		goto error_media_init;
 	}
 
@@ -1680,7 +1673,8 @@ int mtk_cam_vidioc_s_fmt(struct file *file, void *fh,
 	return -EBUSY;
 }
 
-int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format *f, int raw_feature)
+int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node,
+			  struct v4l2_format *f, int raw_feature)
 {
 	struct mtk_cam_device *cam = video_get_drvdata(&node->vdev);
 	const struct v4l2_format *dev_fmt;
@@ -1775,8 +1769,9 @@ int mtk_cam_vidioc_g_meta_fmt(struct file *file, void *fh,
 		pde_info = &pde_cfg->pde_info;
 		if (pde_info->pd_table_offset) {
 			node->active_fmt.fmt.meta.buffersize =
-				default_fmt->fmt.meta.buffersize
-				+ pde_info->pdi_max_size;
+				default_fmt->fmt.meta.buffersize +
+				pde_info->pdi_max_size;
+
 			dev_dbg(cam->dev, "PDE: node(%d), enlarge meta size(%u)",
 				node->desc.dma_port,
 				node->active_fmt.fmt.meta.buffersize);
@@ -1787,8 +1782,9 @@ int mtk_cam_vidioc_g_meta_fmt(struct file *file, void *fh,
 		pde_info = &pde_cfg->pde_info;
 		if (pde_info->pd_table_offset) {
 			node->active_fmt.fmt.meta.buffersize =
-				default_fmt->fmt.meta.buffersize
-				+ pde_info->pdo_max_size;
+				default_fmt->fmt.meta.buffersize +
+				pde_info->pdo_max_size;
+
 			dev_dbg(cam->dev, "PDE: node(%d), enlarge meta size(%u)",
 				node->desc.dma_port,
 				node->active_fmt.fmt.meta.buffersize);
