@@ -35,14 +35,6 @@ static unsigned int temp_buf[MTK_APU_SHARE_BUFFER_SIZE / 4];
 static int current_ipi_handler_id;
 static int power_dtime;
 
-void mtk_apu_init_mdw_dtime_setting(void (*update_power_dtime)(int dtime))
-{
-	/*
-	 * Temporary function for power down time setting.
-	 * The actual implementation will be done in other module which hasn't been upstreamed yet.
-	 */
-}
-
 static void mtk_apu_update_power_dtime(int dtime)
 {
 	power_dtime = dtime;
