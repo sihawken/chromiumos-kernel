@@ -16,6 +16,24 @@
       "message": "Just checking, is this a cherry pick of the Android GKI backport or your own backport ?",
       "revId": "c22e943f92e514ad7c3c43b53f4304a4a95afba4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1dce825_cebea7d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392159
+      },
+      "writtenOn": "2024-09-30T15:31:30Z",
+      "side": 1,
+      "message": "We didn\u0027t backport them in GKI. It\u0027s going to take years for routers to start supporting the p-flag, and by then all kernels should support it (especially considering the reduction of upstream LTS support).\nI don\u0027t know the purpose of this backport, but if you are looking at adding support for DHCPv6-PD, you may also be interested in the heuristic we have added here: https://cs.android.com/android/platform/superproject/main/+/main:packages/modules/NetworkStack/src/android/net/ip/IpClient.java;l\u003d3677;drc\u003d77b59023a4ce5841a018bf363f10547751595869",
+      "parentUuid": "e7476621_b4b90cf7",
+      "revId": "c22e943f92e514ad7c3c43b53f4304a4a95afba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
