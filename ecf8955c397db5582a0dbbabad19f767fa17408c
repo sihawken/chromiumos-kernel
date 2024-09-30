@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f9479a_8324c012",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2024-09-30T04:36:40Z",
+      "side": 1,
+      "message": "Is this intended that the Change-Id is different from the 6.1 and 6.6 patches and does not show up as a cherry pick ?",
+      "revId": "ecf8955c397db5582a0dbbabad19f767fa17408c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
