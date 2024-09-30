@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7476621_b4b90cf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2024-09-30T04:11:03Z",
+      "side": 1,
+      "message": "Just checking, is this a cherry pick of the Android GKI backport or your own backport ?",
+      "revId": "c22e943f92e514ad7c3c43b53f4304a4a95afba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
