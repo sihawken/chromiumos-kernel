@@ -34,6 +34,41 @@
       "parentUuid": "e7476621_b4b90cf7",
       "revId": "c22e943f92e514ad7c3c43b53f4304a4a95afba4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2580f4e_114c9d56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2024-10-01T00:29:03Z",
+      "side": 1,
+      "message": "LGTM. @prohr@google.com could you also take a look at the backport before I +2 ? Thanks",
+      "revId": "c22e943f92e514ad7c3c43b53f4304a4a95afba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b8ca35_5231a0b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2024-10-01T00:29:03Z",
+      "side": 1,
+      "message": "Thanks for the context.\n\n\u003e  It\u0027s going to take years for routers to start supporting the p-flag,\n\nBut what about the GEN case inside Google ?\n\nIn ChromeOS case, we have anyway a couple of CPU platforms that will reach EoL in 2030 on 5.10. 6.6 and 5.15 are also going to be active several more years (~4) so it makes sense to backport.",
+      "parentUuid": "b1dce825_cebea7d1",
+      "revId": "c22e943f92e514ad7c3c43b53f4304a4a95afba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
