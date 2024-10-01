@@ -16,6 +16,23 @@
       "message": "This series is for the release M130 branch.\nPlease update the bug ID to reference the issue in where you requested the merge review.",
       "revId": "04cf86c8247ecd1e3d3f3695d8e8653a8f4a17c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c305bc0f_55230db8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-10-01T19:11:21Z",
+      "side": 1,
+      "message": "please merge it after merge request is approved.",
+      "revId": "04cf86c8247ecd1e3d3f3695d8e8653a8f4a17c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
