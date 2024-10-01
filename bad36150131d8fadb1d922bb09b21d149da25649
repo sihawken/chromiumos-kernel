@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c4fbb665_37aa1e00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-10-01T23:47:43Z",
+      "side": 1,
+      "message": "...and the git hash did change. ;-)",
+      "range": {
+        "startLine": 28,
+        "startChar": 27,
+        "endLine": 28,
+        "endChar": 67
+      },
+      "revId": "bad36150131d8fadb1d922bb09b21d149da25649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6c89e2bb_c59ee5f3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
