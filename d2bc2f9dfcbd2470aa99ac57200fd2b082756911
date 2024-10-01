@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e28b654c_e98aab81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-10-01T23:47:23Z",
+      "side": 1,
+      "message": "Hmmm, I always try to see how hard it is to remove the conflicts with the assumption that someone will eventually want to pick more patches so (unless it\u0027s disruptive) it\u0027s better to pick more now...\n\nWith that in mind, I managed to get conflict-free with this set of patches:\n```\n7733aa893847 bitmap: Remove dead code, i.e. bitmap_copy_le()\n82bf9bdfbce9 bitmap: align __reg_op() wrappers with modern coding style\nb085f969ed3d bitmap: fix opencoded bitmap_allocate_region()\neae5acbd7572 bitmap: replace _reg_op(REG_OP_ALLOC) with bitmap_set()\n9276819a68b5 bitmap: replace _reg_op(REG_OP_ISFREE) with find_next_bit()\nadd00c76ee4d bitmap: replace _reg_op(REG_OP_RELEASE) with bitmap_clear()\n1d4836527d41 bitmap: drop _reg_op() function\n6cb42f91aa6d bitmap: move bitmap_*_region() functions to bitmap.h\nc1f5204efcbc cpumask: add cpumask_weight_andnot()\n\nde5f84338970 lib/bitmap: Introduce bitmap_scatter() and bitmap_gather() helpers\n2d9d9f256c8c lib/bitmap: Fix bitmap_scatter() and bitmap_gather() kernel doc\n\n63c15822b8dd lib/bitmap: add bitmap_{read,write}()\nb44759705f7d bitmap: make bitmap_{get,set}_value8() use bitmap_{read,write}()\n```\n\nI haven\u0027t looked 100% in detail if all of them are safe but they all look pretty safe.\n\nWhat do you think?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "d2bc2f9dfcbd2470aa99ac57200fd2b082756911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3b9525d_28634afd",
+        "filename": "include/linux/bitmap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-10-01T23:47:23Z",
+      "side": 1,
+      "message": "This is one of the \"Conflicts\" because `bitmap_copy_and_extend` didn\u0027t exist in upstream when the original change landed. We got `bitmap_copy_and_extend` through stable.\n\n...so your resolution is fine, but the above observation shows that _upstream_ is currently broken. This function is _not_ marked `__always_inline` in Linus\u0027s tree.\n\nSeems like this needs to be fixed upstream...",
+      "range": {
+        "startLine": 284,
+        "startChar": 7,
+        "endLine": 284,
+        "endChar": 22
+      },
+      "revId": "d2bc2f9dfcbd2470aa99ac57200fd2b082756911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fc6eaec_7b967118",
+        "filename": "include/linux/bitmap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-10-01T23:47:23Z",
+      "side": 1,
+      "message": "Upstream changed the word wrapping here. You should too, to match.",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 470,
+        "endChar": 21
+      },
+      "revId": "d2bc2f9dfcbd2470aa99ac57200fd2b082756911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
