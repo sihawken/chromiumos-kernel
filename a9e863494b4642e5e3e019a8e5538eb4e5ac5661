@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd1cf1b5_12d55927",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-10-01T07:40:41Z",
+      "side": 1,
+      "message": "Mostly trivial fixes which are not critical unless the patch needs to be upstreamed.\n\nBut I still have some questions inline.\n\nAlso, have you tried this on v6.6 kernel / Rauru?",
+      "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31ed1150_8cf6f2cc",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-10-01T07:40:41Z",
+      "side": 1,
+      "message": "nit: divided",
+      "range": {
+        "startLine": 35,
+        "startChar": 36,
+        "endLine": 35,
+        "endChar": 42
+      },
+      "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8124acf6_7d13e1a6",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-10-01T07:40:41Z",
+      "side": 1,
+      "message": "nit: Can these two be unified to u32?",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 14
+      },
+      "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a62a2df1_ca2d660b",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-10-01T07:40:41Z",
+      "side": 1,
+      "message": "What\u0027s the maximum block count? 32 sounds slightly less? (or maybe not?)",
+      "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e26669fe_765141af",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-10-01T07:40:41Z",
+      "side": 1,
+      "message": "if (ret \u003c 0 || arg.ret) {\n        pr_err(\"%s: cmd 0x%x ret %d:%x.\\n\", __func__, command, ret, arg.ret);\n\n        if (arg.ret \u003d\u003d TEE_RESULT_OOM)\n            ret \u003d -ENOMEM;\n        else\n            ret \u003d -EOPNOTSUPP;\n    }",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 2
+      },
+      "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76d0304a_1a58456f",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-10-01T07:40:41Z",
+      "side": 1,
+      "message": "nit: divided",
+      "range": {
+        "startLine": 215,
+        "startChar": 32,
+        "endLine": 215,
+        "endChar": 38
+      },
+      "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "330a67ce_11f5906b",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-10-01T07:40:41Z",
+      "side": 1,
+      "message": "%d",
+      "range": {
+        "startLine": 239,
+        "startChar": 38,
+        "endLine": 239,
+        "endChar": 40
+      },
+      "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26830e9a_9710c0b8",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-10-01T07:40:41Z",
+      "side": 1,
+      "message": "If a block allocation succeeds, how do you assure that (block_size + cma_hold_size) \u003e\u003d (bif-\u003esize + cma_used_size), i.e. the newly allocated block will always satisfy the need of the buffer?",
+      "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
