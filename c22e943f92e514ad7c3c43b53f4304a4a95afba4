@@ -69,6 +69,24 @@
       "parentUuid": "b1dce825_cebea7d1",
       "revId": "c22e943f92e514ad7c3c43b53f4304a4a95afba4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3754cec1_582d2117",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356183
+      },
+      "writtenOn": "2024-10-01T02:19:52Z",
+      "side": 1,
+      "message": "\u003e heuristic in IpClient\n\nThanks for the info. Yes we plan to do a similar logic in ChromeOS to start PD if a default route from RA is detected through RTM_NEWROUTE but RTM_NEWPREFIX is not seen within a certain period of time.",
+      "parentUuid": "b4b8ca35_5231a0b4",
+      "revId": "c22e943f92e514ad7c3c43b53f4304a4a95afba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
