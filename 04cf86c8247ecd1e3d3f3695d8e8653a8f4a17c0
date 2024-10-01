@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4a84d5_648b729b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-10-01T06:22:14Z",
+      "side": 1,
+      "message": "This series is for the release M130 branch.\nPlease update the bug ID to reference the issue in where you requested the merge review.",
+      "revId": "04cf86c8247ecd1e3d3f3695d8e8653a8f4a17c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
