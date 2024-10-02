@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce81152c_07f3a488",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2024-10-02T00:20:18Z",
+      "side": 1,
+      "message": "My first thought is that I\u0027m not excited to backport a bunch more stuff. Somewhere along the way, I believe some helpers were deprecated and removed, which would induce a larger fallout than I care to deal with. But maybe you\u0027ve found a safe subset.\n\nI\u0027d have to look more. But at some point, \"look more\" means \"drop the work.\" We\u0027ll see how it goes tomorrow.",
+      "parentUuid": "e28b654c_e98aab81",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "d2bc2f9dfcbd2470aa99ac57200fd2b082756911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3b9525d_28634afd",
         "filename": "include/linux/bitmap.h",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-01T23:47:23Z",
       "side": 1,
       "message": "This is one of the \"Conflicts\" because `bitmap_copy_and_extend` didn\u0027t exist in upstream when the original change landed. We got `bitmap_copy_and_extend` through stable.\n\n...so your resolution is fine, but the above observation shows that _upstream_ is currently broken. This function is _not_ marked `__always_inline` in Linus\u0027s tree.\n\nSeems like this needs to be fixed upstream...",
+      "range": {
+        "startLine": 284,
+        "startChar": 7,
+        "endLine": 284,
+        "endChar": 22
+      },
+      "revId": "d2bc2f9dfcbd2470aa99ac57200fd2b082756911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d736b92b_aaa56ada",
+        "filename": "include/linux/bitmap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2024-10-02T00:20:18Z",
+      "side": 1,
+      "message": "good catch. it\u0027s probably not *actually* important, but I\u0027ll see if I can poke this upstream to get things consistent.",
+      "parentUuid": "d3b9525d_28634afd",
       "range": {
         "startLine": 284,
         "startChar": 7,
