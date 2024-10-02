@@ -16,6 +16,24 @@
       "message": "Please request merge to R130 as I am not seeing it has been done in bug.",
       "revId": "55fc8e4cacb2c54944173ccccf356929da2debad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "877e9ee3_c2f7e61d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529538
+      },
+      "writtenOn": "2024-10-02T01:55:25Z",
+      "side": 1,
+      "message": "And per merge guideline, I am wondering it could be merged if it is classified as new feature though only unreleased device is used ?",
+      "parentUuid": "5c6a8ed4_224a13d0",
+      "revId": "55fc8e4cacb2c54944173ccccf356929da2debad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
