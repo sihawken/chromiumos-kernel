@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c83464a_99f290d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2024-10-02T18:07:01Z",
+      "side": 1,
+      "message": "given you did most of the work finding the cherry-picks, this wasn\u0027t too hard, and it seems to test out fine. so I put up ~18 more CLs.",
+      "parentUuid": "ce81152c_07f3a488",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "d2bc2f9dfcbd2470aa99ac57200fd2b082756911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3b9525d_28634afd",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "good catch. it\u0027s probably not *actually* important, but I\u0027ll see if I can poke this upstream to get things consistent.",
       "parentUuid": "d3b9525d_28634afd",
+      "range": {
+        "startLine": 284,
+        "startChar": 7,
+        "endLine": 284,
+        "endChar": 22
+      },
+      "revId": "d2bc2f9dfcbd2470aa99ac57200fd2b082756911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60284f0c_156e7a18",
+        "filename": "include/linux/bitmap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2024-10-02T18:07:01Z",
+      "side": 1,
+      "message": "actually, checking again, this API doesn\u0027t use any of the const-related machinery that\u0027s one of the reasons for making everything __always_inline. So I\u0027m going to just leave it alone.",
+      "parentUuid": "d736b92b_aaa56ada",
       "range": {
         "startLine": 284,
         "startChar": 7,
