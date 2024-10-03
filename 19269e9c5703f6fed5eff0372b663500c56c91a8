@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d390cd12_2e9cc47e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-10-03T15:13:58Z",
+      "side": 1,
+      "message": "It\u0027s not absolutely critical, but for revert/readd I usually make a circular dependency just so the CQ doesn\u0027t land the revert without the readd.\n\nCq-Depend: chromium:5907461",
+      "revId": "19269e9c5703f6fed5eff0372b663500c56c91a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
