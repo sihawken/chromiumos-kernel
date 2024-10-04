@@ -16,6 +16,24 @@
       "message": "It\u0027s not absolutely critical, but for revert/readd I usually make a circular dependency just so the CQ doesn\u0027t land the revert without the readd.\n\nCq-Depend: chromium:5907461",
       "revId": "19269e9c5703f6fed5eff0372b663500c56c91a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c629ad7_ec3b9dda",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-10-04T04:57:00Z",
+      "side": 1,
+      "message": "I usually assume that they will be sent to the same CQ run as long as I CQ+2 them in 5 minutes, but let\u0027s add it just to be extra careful.",
+      "parentUuid": "d390cd12_2e9cc47e",
+      "revId": "19269e9c5703f6fed5eff0372b663500c56c91a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
