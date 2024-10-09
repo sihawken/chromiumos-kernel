@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6964ca8b_1523adcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-10-09T12:20:42Z",
+      "side": 1,
+      "message": "No, only test on v6.1 kernel",
+      "parentUuid": "cd1cf1b5_12d55927",
+      "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31ed1150_8cf6f2cc",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-10-01T07:40:41Z",
       "side": 1,
       "message": "nit: divided",
+      "range": {
+        "startLine": 35,
+        "startChar": 36,
+        "endLine": 35,
+        "endChar": 42
+      },
+      "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd4786f_e1346920",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-10-09T12:20:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31ed1150_8cf6f2cc",
       "range": {
         "startLine": 35,
         "startChar": 36,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3aed246_eb540b6a",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-10-09T12:20:42Z",
+      "side": 1,
+      "message": "CMA memory does not beyond 4GB currently, u32 could work.",
+      "parentUuid": "8124acf6_7d13e1a6",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 14
+      },
+      "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a62a2df1_ca2d660b",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee39e484_af25f6b5",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-10-09T12:20:42Z",
+      "side": 1,
+      "message": "block count depends on OP-TEE, restricted heap driver get block count by MTK_TZCMD_SECMEM_GET_REGION_NUM, currently we have only 10 blocks and u32 could work.",
+      "parentUuid": "a62a2df1_ca2d660b",
+      "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e26669fe_765141af",
@@ -94,6 +178,30 @@
       "writtenOn": "2024-10-01T07:40:41Z",
       "side": 1,
       "message": "if (ret \u003c 0 || arg.ret) {\n        pr_err(\"%s: cmd 0x%x ret %d:%x.\\n\", __func__, command, ret, arg.ret);\n\n        if (arg.ret \u003d\u003d TEE_RESULT_OOM)\n            ret \u003d -ENOMEM;\n        else\n            ret \u003d -EOPNOTSUPP;\n    }",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 2
+      },
+      "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92383d36_936c6c26",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-10-09T12:20:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e26669fe_765141af",
       "range": {
         "startLine": 162,
         "startChar": 0,
@@ -127,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a097b9a_c1908695",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-10-09T12:20:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76d0304a_1a58456f",
+      "range": {
+        "startLine": 215,
+        "startChar": 32,
+        "endLine": 215,
+        "endChar": 38
+      },
+      "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "330a67ce_11f5906b",
@@ -150,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb90b4d5_25aa315c",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-10-09T12:20:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "330a67ce_11f5906b",
+      "range": {
+        "startLine": 239,
+        "startChar": 38,
+        "endLine": 239,
+        "endChar": 40
+      },
+      "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26830e9a_9710c0b8",
@@ -163,6 +319,24 @@
       "writtenOn": "2024-10-01T07:40:41Z",
       "side": 1,
       "message": "If a block allocation succeeds, how do you assure that (block_size + cma_hold_size) \u003e\u003d (bif-\u003esize + cma_used_size), i.e. the newly allocated block will always satisfy the need of the buffer?",
+      "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf130922_37f8509a",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-10-09T12:20:42Z",
+      "side": 1,
+      "message": "The block size is generally larger than the secure buffer size, which is sufficient in most cases. If the newly added block can not meet the requirements, OPTEE will return an OOM error. A new block will be allocated again.",
+      "parentUuid": "26830e9a_9710c0b8",
       "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
