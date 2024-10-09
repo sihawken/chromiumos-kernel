@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6949dcb5_b7e98d66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541210
+      },
+      "writtenOn": "2024-10-09T07:36:13Z",
+      "side": 1,
+      "message": "PTAL, thanks!\n\nLooks like there was only one change (https://r.android.com/3281761) again.",
+      "revId": "a008d597f5ebedde0d000d27364ddb38be189ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
