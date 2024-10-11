@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0658cf0_91eeb12a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-10-11T06:41:13Z",
+      "side": 1,
+      "message": "I see. The patches look good to me now, and I believe this should be further tested on Rauru/Navi. Please cherrypick them to v6.6 Rauru kernel ToT and cc hsinyi@",
+      "parentUuid": "6964ca8b_1523adcb",
+      "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31ed1150_8cf6f2cc",
@@ -161,6 +179,24 @@
       "side": 1,
       "message": "block count depends on OP-TEE, restricted heap driver get block count by MTK_TZCMD_SECMEM_GET_REGION_NUM, currently we have only 10 blocks and u32 could work.",
       "parentUuid": "a62a2df1_ca2d660b",
+      "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2838a595_392dd5c9",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-10-11T06:41:13Z",
+      "side": 1,
+      "message": "Acked.",
+      "parentUuid": "ee39e484_af25f6b5",
       "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -337,6 +373,24 @@
       "side": 1,
       "message": "The block size is generally larger than the secure buffer size, which is sufficient in most cases. If the newly added block can not meet the requirements, OPTEE will return an OOM error. A new block will be allocated again.",
       "parentUuid": "26830e9a_9710c0b8",
+      "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcff0ec8_c793ab52",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-10-11T06:41:13Z",
+      "side": 1,
+      "message": "Acked. Thanks for explaining.",
+      "parentUuid": "cf130922_37f8509a",
       "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
