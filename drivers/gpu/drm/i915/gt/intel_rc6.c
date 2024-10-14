@@ -109,13 +109,9 @@ static void gen11_rc6_enable(struct intel_rc6 *rc6)
 	 * thus allowing GuC to control RC6 entry/exit fully instead.
 	 * We will not set the HW ENABLE and EI bits
 	 */
-	if (!intel_guc_rc_enable(&gt->uc.guc))
-		rc6->ctl_enable = GEN6_RC_CTL_RC6_ENABLE;
-	else
-		rc6->ctl_enable =
-			GEN6_RC_CTL_HW_ENABLE |
-			GEN6_RC_CTL_RC6_ENABLE |
-			GEN6_RC_CTL_EI_MODE(1);
+	rc6->ctl_enable = 0;
+	set(uncore, GEN6_RC_CONTROL, rc6->ctl_enable);
+	set(uncore, GEN6_RC_STATE, rc6->ctl_enable);
 
 	/*
 	 * BSpec 52698 - Render powergating must be off.
@@ -697,6 +693,12 @@ void intel_rc6_enable(struct intel_rc6 *rc6)
 void intel_rc6_unpark(struct intel_rc6 *rc6)
 {
 	struct intel_uncore *uncore = rc6_to_uncore(rc6);
+	struct drm_i915_private *i915 = rc6_to_i915(rc6);
+
+	if (!rc6->ctl_enable) {
+		drm_dbg(&i915->drm, "not doing intel_rc6_unpark\n");
+		return;
+	}
 
 	if (!rc6->enabled)
 		return;
@@ -709,6 +711,12 @@ void intel_rc6_park(struct intel_rc6 *rc6)
 {
 	struct intel_uncore *uncore = rc6_to_uncore(rc6);
 	unsigned int target;
+	struct drm_i915_private *i915 = rc6_to_i915(rc6);
+
+	if (!rc6->ctl_enable) {
+		drm_dbg(&i915->drm, "not doing intel_rc6_park\n");
+		return;
+	}
 
 	if (!rc6->enabled)
 		return;
