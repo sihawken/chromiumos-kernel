@@ -130,6 +130,13 @@ static const struct mfd_cell cros_ec_vbc_cells[] = {
 	{ .name = "cros-ec-vbc", }
 };
 
+static const struct mfd_cell cros_ec_thermal_cells[] = {
+	{
+		.name = "cros-ec-thermals",
+		.of_compatible = "google,cros-ec-thermals",
+	},
+};
+
 static void cros_ec_class_release(struct device *dev)
 {
 	kfree(to_cros_ec_dev(dev));
@@ -282,6 +289,14 @@ static int ec_device_probe(struct platform_device *pdev)
 		if (retval)
 			dev_warn(ec->dev, "failed to add VBC devices: %d\n",
 				 retval);
+	}
+
+	/* Register thermal devices */
+	retval = mfd_add_hotplug_devices(dev->parent, cros_ec_thermal_cells,
+					 ARRAY_SIZE(cros_ec_thermal_cells));
+	if (retval) {
+		dev_warn(ec->dev, "failed to add thermal related devices: %d\n",
+			 retval);
 	}
 
 	return 0;
