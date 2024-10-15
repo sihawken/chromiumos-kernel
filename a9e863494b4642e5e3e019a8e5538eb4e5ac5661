@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54d4c73f_7227cfbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-10-15T06:37:47Z",
+      "side": 1,
+      "message": "For record: MTK verified the series on v6.1 with the developmental OPTEE builds and the production build (should be a no-op).\nRauru is not yet ready for testing OPTEE, so we decided to land this on 6.1 for now. The corresponding MTK owner should port the code to v6.6 afterwards.",
+      "parentUuid": "c0658cf0_91eeb12a",
+      "revId": "a9e863494b4642e5e3e019a8e5538eb4e5ac5661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31ed1150_8cf6f2cc",
