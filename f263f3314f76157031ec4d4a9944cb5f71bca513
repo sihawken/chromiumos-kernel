@@ -16,6 +16,24 @@
       "message": "rex is on kernel v6.6",
       "revId": "f263f3314f76157031ec4d4a9944cb5f71bca513",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5791d2a_1d50f2d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2024-10-16T21:31:43Z",
+      "side": 1,
+      "message": "I changed it to rex-kernelnext which seems to be on v6.1",
+      "parentUuid": "bd57edaf_142ed93b",
+      "revId": "f263f3314f76157031ec4d4a9944cb5f71bca513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
