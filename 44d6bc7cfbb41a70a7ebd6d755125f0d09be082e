@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4499a4b7_45c9c71e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2024-10-16T20:46:24Z",
+      "side": 1,
+      "message": "Hi Kornel, I\u0027d like your feedback here. This is an upstream patch, so I expect we\u0027ll approve and land it, but can you comment if this solution will result in the same functionality as your cold_reboot endpoint? I think your cold_reboot endpoint poked down into ACPI to do a GPIO toggle, and presumably this upstream implementation will not.",
+      "revId": "44d6bc7cfbb41a70a7ebd6d755125f0d09be082e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
