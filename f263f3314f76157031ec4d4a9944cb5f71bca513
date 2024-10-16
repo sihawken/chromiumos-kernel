@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd57edaf_142ed93b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1545782
+      },
+      "writtenOn": "2024-10-16T18:14:39Z",
+      "side": 1,
+      "message": "rex is on kernel v6.6",
+      "revId": "f263f3314f76157031ec4d4a9944cb5f71bca513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
