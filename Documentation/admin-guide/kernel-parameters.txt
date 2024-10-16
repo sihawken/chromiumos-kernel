@@ -4644,6 +4644,7 @@
 	printk.time=	Show timing data prefixed to each printk message line
 			Format: <bool>  (1/Y/y=enable, 0/N/n=disable)
 
+<<<<<<< HEAD   (dc3477 CHROMIUM:bluetooth: add quirk using packet size 24)
 	proc_mem.restrict_foll_force= [KNL]
 			Format: {all | ptracer}
 			Restricts the use of the FOLL_FORCE flag for /proc/*/mem access.
@@ -4681,6 +4682,17 @@
 			- 'all' restricts all access unconditionally.
 			- 'ptracer' allows access only for ptracer processes.
 			If not specified, then basic file permissions continue to apply.
+=======
+	proc_mem.force_override= [KNL]
+			Format: {always | ptrace | never}
+			Traditionally /proc/pid/mem allows memory permissions to be
+			overridden without restrictions. This option may be set to
+			restrict that. Can be one of:
+			- 'always': traditional behavior always allows mem overrides.
+			- 'ptrace': only allow mem overrides for active ptracers.
+			- 'never':  never allow mem overrides.
+			If not specified, default is the CONFIG_PROC_MEM_* choice.
+>>>>>>> BRANCH (9b15f6 Linux 6.6.55)
 
 	processor.max_cstate=	[HW,ACPI]
 			Limit processor to maximum C-state
