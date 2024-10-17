@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7610397_ac2e2b33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2024-10-17T15:04:09Z",
+      "side": 1,
+      "message": "A reworked version of this patch is going to land in 6.13: https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/?id\u003d17b655759e83fd5e28931a0ece96fa9c2ab718e7",
+      "revId": "748b0b0df12458d215942f96b7c6a6fbcc39a0fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
