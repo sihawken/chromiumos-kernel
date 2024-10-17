@@ -16,6 +16,24 @@
       "message": "Hi Kornel, I\u0027d like your feedback here. This is an upstream patch, so I expect we\u0027ll approve and land it, but can you comment if this solution will result in the same functionality as your cold_reboot endpoint? I think your cold_reboot endpoint poked down into ACPI to do a GPIO toggle, and presumably this upstream implementation will not.",
       "revId": "44d6bc7cfbb41a70a7ebd6d755125f0d09be082e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf72fa7_6bca758c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2024-10-17T08:16:03Z",
+      "side": 1,
+      "message": "Hi Daniel,\n\nGlancing at the code the new reset method(PLDR) calls MRST._RST, which does a cold reboot. You\u0027ll need to adjust the watchdog to use the new API, but I think it should work just fine. There\u0027s one caveat though. In my solution(crrev/c/4218573) I\u0027m bypassing MRST._RST, because of a FW bug that was fixed a long time ago in crrev/c/4264309. I think the fix should be present on boards that use FM350, but you might want to double check that.",
+      "parentUuid": "4499a4b7_45c9c71e",
+      "revId": "44d6bc7cfbb41a70a7ebd6d755125f0d09be082e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
