@@ -135,6 +135,10 @@ static const struct mfd_cell cros_ec_thermal_cells[] = {
 		.name = "cros-ec-thermals",
 		.of_compatible = "google,cros-ec-thermals",
 	},
+	{
+		.name = "cros-ec-charge",
+		.of_compatible = "google,cros-ec-charge",
+	},
 };
 
 static void cros_ec_class_release(struct device *dev)

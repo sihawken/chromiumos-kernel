@@ -318,6 +318,17 @@ config CROS_THERMAL
 	  This driver can read each thermal values from thermal sensors, and
 	  registers these sensors as a thermal zone sensor in thermal framework.
 
+config CROS_CHARGE
+	tristate "ChromeOS EC charger chip support"
+	depends on MFD_CROS_EC_DEV
+	help
+	  This driver provides the support for interacting with charge chip that
+	  is connect on the ChromeOS EC.
+
+	  This driver can get and set charging current settings on EC, and
+	  registers the EC charge chip as a thermal zone cooling device in
+	  thermal framework.
+
 source "drivers/platform/chrome/wilco_ec/Kconfig"
 
 endif # CHROMEOS_PLATFORMS
