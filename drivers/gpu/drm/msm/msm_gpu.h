@@ -190,9 +190,25 @@ struct msm_gpu {
 	int nr_rings;
 
 	/**
+<<<<<<< HEAD   (aafbac BACKPORT: FROMLIST: mei: use kvmalloc for read buffer)
 	 * sysprof_active:
 	 *
 	 * The count of contexts that have enabled system profiling.
+=======
+	 * cur_ctx_seqno:
+	 *
+	 * The ctx->seqno value of the last context to submit rendering,
+	 * and the one with current pgtables installed (for generations
+	 * that support per-context pgtables).  Tracked by seqno rather
+	 * than pointer value to avoid dangling pointers, and cases where
+	 * a ctx can be freed and a new one created with the same address.
+	 */
+	int cur_ctx_seqno;
+
+	/*
+	 * List of GEM active objects on this gpu.  Protected by
+	 * msm_drm_private::mm_lock
+>>>>>>> BRANCH (584a40 Linux 5.15.168)
 	 */
 	refcount_t sysprof_active;
 

@@ -615,9 +615,9 @@ static void context_close(struct msm_file_private *ctx)
 
 static void msm_postclose(struct drm_device *dev, struct drm_file *file)
 {
-	struct msm_drm_private *priv = dev->dev_private;
 	struct msm_file_private *ctx = file->driver_priv;
 
+<<<<<<< HEAD   (aafbac BACKPORT: FROMLIST: mei: use kvmalloc for read buffer)
 	/*
 	 * It is not possible to set sysprof param to non-zero if gpu
 	 * is not initialized:
@@ -625,6 +625,8 @@ static void msm_postclose(struct drm_device *dev, struct drm_file *file)
 	if (priv->gpu)
 		msm_file_private_set_sysprof(ctx, priv->gpu, 0);
 
+=======
+>>>>>>> BRANCH (584a40 Linux 5.15.168)
 	context_close(ctx);
 }
 
