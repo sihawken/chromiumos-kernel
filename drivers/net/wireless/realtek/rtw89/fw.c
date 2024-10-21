@@ -4999,7 +4999,12 @@ void rtw89_hw_scan_complete(struct rtw89_dev *rtwdev, struct ieee80211_vif *vif,
 	if (!vif)
 		return;
 
+<<<<<<< HEAD   (851fc599c71efbd42ff7731cc9884abf934c7b11 FROMGIT: wifi: rtw89: coex: Set Wi-Fi/Bluetooth priority for)
 	rtw89_chanctx_proceed(rtwdev);
+||||||| BASE
+=======
+	rtw89_set_channel(rtwdev);
+>>>>>>> CHANGE (2102e8ed9a800e254b164a661211503ba887460d BACKPORT: FROMGIT: wifi: rtw89: Fix TX fail with A2DP after )
 
 	rtw89_write32_mask(rtwdev,
 			   rtw89_mac_reg_by_idx(rtwdev, mac->rx_fltr, RTW89_MAC_0),
@@ -5017,8 +5022,6 @@ void rtw89_hw_scan_complete(struct rtw89_dev *rtwdev, struct ieee80211_vif *vif,
 	rtwvif->scan_ies = NULL;
 	scan_info->last_chan_idx = 0;
 	scan_info->scanning_vif = NULL;
-
-	rtw89_set_channel(rtwdev);
 }
 
 void rtw89_hw_scan_abort(struct rtw89_dev *rtwdev, struct ieee80211_vif *vif)
