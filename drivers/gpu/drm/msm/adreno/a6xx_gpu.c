@@ -147,6 +147,7 @@ static void a6xx_set_pagetable(struct a6xx_gpu *a6xx_gpu,
 	 */
 
 	OUT_PKT7(ring, CP_EVENT_WRITE, 1);
+<<<<<<< HEAD   (25c196 CHROMIUM: img-rogue: Fix for a bug in _ExtractAllPages())
 	OUT_RING(ring, CACHE_INVALIDATE);
 
 	if (!sysprof) {
@@ -167,6 +168,9 @@ static void a6xx_set_pagetable(struct a6xx_gpu *a6xx_gpu,
 		OUT_PKT7(ring, CP_SET_PROTECTED_MODE, 1);
 		OUT_RING(ring, 1);
 	}
+=======
+	OUT_RING(ring, 0x31);
+>>>>>>> BRANCH (584a40 Linux 5.15.168)
 }
 
 static void a6xx_submit(struct msm_gpu *gpu, struct msm_gem_submit *submit)
