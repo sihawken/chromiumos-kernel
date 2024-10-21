@@ -1431,7 +1431,10 @@ extern int send_sigurg(struct fown_struct *fown);
 #define SB_I_SKIP_SYNC	0x00000100	/* Skip superblock at global sync */
 #define SB_I_PERSB_BDI	0x00000200	/* has a per-sb bdi */
 #define SB_I_TS_EXPIRY_WARNED 0x00000400 /* warned about timestamp range expiry */
+<<<<<<< HEAD   (7a4dc2 UPSTREAM: ALSA: hda/cs8409: Fix possible NULL dereference)
 #define SB_I_RETIRED	0x00000800	/* superblock shouldn't be reused */
+=======
+>>>>>>> BRANCH (eac1c5 Linux 5.10.227)
 
 /* Possible states of 'frozen' field */
 enum {

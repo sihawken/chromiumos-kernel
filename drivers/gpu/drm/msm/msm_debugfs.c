@@ -112,7 +112,16 @@ static const struct file_operations msm_gpu_fops = {
 static int msm_gem_show(struct drm_device *dev, struct seq_file *m)
 {
 	struct msm_drm_private *priv = dev->dev_private;
+<<<<<<< HEAD   (7a4dc2 UPSTREAM: ALSA: hda/cs8409: Fix possible NULL dereference)
 	int ret;
+=======
+	struct msm_gpu *gpu = priv->gpu;
+	int ret;
+
+	ret = mutex_lock_interruptible(&priv->mm_lock);
+	if (ret)
+		return ret;
+>>>>>>> BRANCH (eac1c5 Linux 5.10.227)
 
 	ret = mutex_lock_interruptible(&priv->obj_lock);
 	if (ret)
@@ -121,6 +130,8 @@ static int msm_gem_show(struct drm_device *dev, struct seq_file *m)
 	msm_gem_describe_objects(&priv->objects, m);
 
 	mutex_unlock(&priv->obj_lock);
+
+	mutex_unlock(&priv->mm_lock);
 
 	return 0;
 }

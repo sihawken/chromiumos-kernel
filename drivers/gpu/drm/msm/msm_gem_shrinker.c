@@ -28,8 +28,25 @@ msm_gem_shrinker_count(struct shrinker *shrinker, struct shrink_control *sc)
 		container_of(shrinker, struct msm_drm_private, shrinker);
 	unsigned count = priv->shrinkable_count;
 
+<<<<<<< HEAD   (7a4dc2 UPSTREAM: ALSA: hda/cs8409: Fix possible NULL dereference)
 	if (can_swap())
 		count += priv->evictable_count;
+=======
+	if (!msm_gem_shrinker_lock(dev, &unlock))
+		return 0;
+
+	mutex_lock(&priv->mm_lock);
+
+	list_for_each_entry(msm_obj, &priv->inactive_list, mm_list) {
+		if (is_purgeable(msm_obj))
+			count += msm_obj->base.size >> PAGE_SHIFT;
+	}
+
+	mutex_unlock(&priv->mm_lock);
+
+	if (unlock)
+		mutex_unlock(&dev->struct_mutex);
+>>>>>>> BRANCH (eac1c5 Linux 5.10.227)
 
 	return count;
 }
@@ -127,7 +144,28 @@ msm_gem_shrinker_scan(struct shrinker *shrinker, struct shrink_control *sc)
 		container_of(shrinker, struct msm_drm_private, shrinker);
 	unsigned long freed;
 
+<<<<<<< HEAD   (7a4dc2 UPSTREAM: ALSA: hda/cs8409: Fix possible NULL dereference)
 	freed = scan(priv, sc->nr_to_scan, &priv->inactive_dontneed, purge);
+=======
+	if (!msm_gem_shrinker_lock(dev, &unlock))
+		return SHRINK_STOP;
+
+	mutex_lock(&priv->mm_lock);
+
+	list_for_each_entry(msm_obj, &priv->inactive_list, mm_list) {
+		if (freed >= sc->nr_to_scan)
+			break;
+		if (is_purgeable(msm_obj)) {
+			msm_gem_purge(&msm_obj->base, OBJ_LOCK_SHRINKER);
+			freed += msm_obj->base.size >> PAGE_SHIFT;
+		}
+	}
+
+	mutex_unlock(&priv->mm_lock);
+
+	if (unlock)
+		mutex_unlock(&dev->struct_mutex);
+>>>>>>> BRANCH (eac1c5 Linux 5.10.227)
 
 	if (freed > 0)
 		trace_msm_gem_purge(freed << PAGE_SHIFT);
@@ -175,11 +213,37 @@ msm_gem_shrinker_vmap(struct notifier_block *nb, unsigned long event, void *ptr)
 	};
 	unsigned idx, unmapped = 0;
 
+<<<<<<< HEAD   (7a4dc2 UPSTREAM: ALSA: hda/cs8409: Fix possible NULL dereference)
 	for (idx = 0; mm_lists[idx] && unmapped < vmap_shrink_limit; idx++) {
 		unmapped += scan(priv, vmap_shrink_limit - unmapped,
 				mm_lists[idx], vmap_shrink);
+=======
+	if (!msm_gem_shrinker_lock(dev, &unlock))
+		return NOTIFY_DONE;
+
+	mutex_lock(&priv->mm_lock);
+
+	list_for_each_entry(msm_obj, &priv->inactive_list, mm_list) {
+		if (is_vunmapable(msm_obj)) {
+			msm_gem_vunmap(&msm_obj->base, OBJ_LOCK_SHRINKER);
+			/* since we don't know any better, lets bail after a few
+			 * and if necessary the shrinker will be invoked again.
+			 * Seems better than unmapping *everything*
+			 */
+			if (++unmapped >= 15)
+				break;
+		}
+>>>>>>> BRANCH (eac1c5 Linux 5.10.227)
 	}
 
+<<<<<<< HEAD   (7a4dc2 UPSTREAM: ALSA: hda/cs8409: Fix possible NULL dereference)
+=======
+	mutex_unlock(&priv->mm_lock);
+
+	if (unlock)
+		mutex_unlock(&dev->struct_mutex);
+
+>>>>>>> BRANCH (eac1c5 Linux 5.10.227)
 	*(unsigned long *)ptr += unmapped;
 
 	if (unmapped > 0)

@@ -782,7 +782,14 @@ void msm_gem_active_get(struct drm_gem_object *obj, struct msm_gpu *gpu)
 {
 	struct msm_gem_object *msm_obj = to_msm_bo(obj);
 	struct msm_drm_private *priv = obj->dev->dev_private;
+<<<<<<< HEAD   (7a4dc2 UPSTREAM: ALSA: hda/cs8409: Fix possible NULL dereference)
+=======
 
+	might_sleep();
+	WARN_ON(msm_obj->madv != MSM_MADV_WILLNEED);
+>>>>>>> BRANCH (eac1c5 Linux 5.10.227)
+
+<<<<<<< HEAD   (7a4dc2 UPSTREAM: ALSA: hda/cs8409: Fix possible NULL dereference)
 	might_sleep();
 	GEM_WARN_ON(!msm_gem_is_locked(obj));
 	GEM_WARN_ON(msm_obj->madv != MSM_MADV_WILLNEED);
@@ -793,6 +800,13 @@ void msm_gem_active_get(struct drm_gem_object *obj, struct msm_gpu *gpu)
 		if (msm_obj->evictable)
 			mark_unevictable(msm_obj);
 		list_move_tail(&msm_obj->mm_list, &gpu->active_list);
+=======
+	if (!atomic_fetch_inc(&msm_obj->active_count)) {
+		mutex_lock(&priv->mm_lock);
+		msm_obj->gpu = gpu;
+		list_del_init(&msm_obj->mm_list);
+		list_add_tail(&msm_obj->mm_list, &gpu->active_list);
+>>>>>>> BRANCH (eac1c5 Linux 5.10.227)
 		mutex_unlock(&priv->mm_lock);
 	}
 }
@@ -802,10 +816,22 @@ void msm_gem_active_put(struct drm_gem_object *obj)
 	struct msm_gem_object *msm_obj = to_msm_bo(obj);
 
 	might_sleep();
+<<<<<<< HEAD   (7a4dc2 UPSTREAM: ALSA: hda/cs8409: Fix possible NULL dereference)
 	GEM_WARN_ON(!msm_gem_is_locked(obj));
+=======
+>>>>>>> BRANCH (eac1c5 Linux 5.10.227)
 
+<<<<<<< HEAD   (7a4dc2 UPSTREAM: ALSA: hda/cs8409: Fix possible NULL dereference)
 	if (--msm_obj->active_count == 0) {
 		update_inactive(msm_obj);
+=======
+	if (!atomic_dec_return(&msm_obj->active_count)) {
+		mutex_lock(&priv->mm_lock);
+		msm_obj->gpu = NULL;
+		list_del_init(&msm_obj->mm_list);
+		list_add_tail(&msm_obj->mm_list, &priv->inactive_list);
+		mutex_unlock(&priv->mm_lock);
+>>>>>>> BRANCH (eac1c5 Linux 5.10.227)
 	}
 }
 
@@ -1011,18 +1037,36 @@ void msm_gem_free_object(struct drm_gem_object *obj)
 	list_del(&msm_obj->node);
 	mutex_unlock(&priv->obj_lock);
 
+<<<<<<< HEAD   (7a4dc2 UPSTREAM: ALSA: hda/cs8409: Fix possible NULL dereference)
 	mutex_lock(&priv->mm_lock);
 	if (msm_obj->dontneed)
 		mark_unpurgeable(msm_obj);
 	list_del(&msm_obj->mm_list);
 	mutex_unlock(&priv->mm_lock);
+=======
+static void free_object(struct msm_gem_object *msm_obj)
+{
+	struct drm_gem_object *obj = &msm_obj->base;
+	struct drm_device *dev = obj->dev;
+	struct msm_drm_private *priv = dev->dev_private;
+>>>>>>> BRANCH (eac1c5 Linux 5.10.227)
 
 	msm_gem_lock(obj);
 
 	/* object should not be on active list: */
 	GEM_WARN_ON(is_active(msm_obj));
 
+<<<<<<< HEAD   (7a4dc2 UPSTREAM: ALSA: hda/cs8409: Fix possible NULL dereference)
 	put_iova_spaces(obj, true);
+=======
+	mutex_lock(&priv->mm_lock);
+	list_del(&msm_obj->mm_list);
+	mutex_unlock(&priv->mm_lock);
+
+	mutex_lock(&msm_obj->lock);
+
+	put_iova(obj);
+>>>>>>> BRANCH (eac1c5 Linux 5.10.227)
 
 	if (obj->import_attach) {
 		GEM_WARN_ON(msm_obj->vaddr);
@@ -1218,12 +1262,17 @@ struct drm_gem_object *msm_gem_new(struct drm_device *dev, uint32_t size, uint32
 	}
 
 	mutex_lock(&priv->mm_lock);
+<<<<<<< HEAD   (7a4dc2 UPSTREAM: ALSA: hda/cs8409: Fix possible NULL dereference)
 	list_add_tail(&msm_obj->mm_list, &priv->inactive_unpinned);
 	mutex_unlock(&priv->mm_lock);
 
 	mutex_lock(&priv->obj_lock);
 	list_add_tail(&msm_obj->node, &priv->objects);
 	mutex_unlock(&priv->obj_lock);
+=======
+	list_add_tail(&msm_obj->mm_list, &priv->inactive_list);
+	mutex_unlock(&priv->mm_lock);
+>>>>>>> BRANCH (eac1c5 Linux 5.10.227)
 
 	return obj;
 
@@ -1276,12 +1325,17 @@ struct drm_gem_object *msm_gem_import(struct drm_device *dev,
 	msm_gem_unlock(obj);
 
 	mutex_lock(&priv->mm_lock);
+<<<<<<< HEAD   (7a4dc2 UPSTREAM: ALSA: hda/cs8409: Fix possible NULL dereference)
 	list_add_tail(&msm_obj->mm_list, &priv->inactive_unpinned);
 	mutex_unlock(&priv->mm_lock);
 
 	mutex_lock(&priv->obj_lock);
 	list_add_tail(&msm_obj->node, &priv->objects);
 	mutex_unlock(&priv->obj_lock);
+=======
+	list_add_tail(&msm_obj->mm_list, &priv->inactive_list);
+	mutex_unlock(&priv->mm_lock);
+>>>>>>> BRANCH (eac1c5 Linux 5.10.227)
 
 	return obj;
 
