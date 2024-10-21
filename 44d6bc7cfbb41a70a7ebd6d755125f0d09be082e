@@ -34,6 +34,24 @@
       "parentUuid": "4499a4b7_45c9c71e",
       "revId": "44d6bc7cfbb41a70a7ebd6d755125f0d09be082e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cad42608_7442ffa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2024-10-21T18:22:43Z",
+      "side": 1,
+      "message": "Got it, thanks for your input! I\u0027ll keep these details in mind when I\u0027m testing, but it\u0027s good to know that functionally we *should* have the same reset capabilities if everything is working properly.",
+      "parentUuid": "2bf72fa7_6bca758c",
+      "revId": "44d6bc7cfbb41a70a7ebd6d755125f0d09be082e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
