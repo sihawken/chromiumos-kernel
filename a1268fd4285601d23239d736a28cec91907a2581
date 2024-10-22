@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9358b24_35529149",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2024-10-22T08:41:25Z",
+      "side": 1,
+      "message": "Can you clarify why we need this CL given no non-standard command is neeeded?",
+      "revId": "a1268fd4285601d23239d736a28cec91907a2581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
