@@ -16,6 +16,24 @@
       "message": "Can you clarify why we need this CL given no non-standard command is neeeded?",
       "revId": "a1268fd4285601d23239d736a28cec91907a2581",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c7717f_ef0cef9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3057273
+      },
+      "writtenOn": "2024-10-22T10:33:49Z",
+      "side": 1,
+      "message": "Hi, Shawn:\nSkitty do need to support battery MFG access, so EC keeps VIRTUAL_BATTERY_ADD\u003d0x0F and just modify the kernel to use 0x0F.",
+      "parentUuid": "b9358b24_35529149",
+      "revId": "a1268fd4285601d23239d736a28cec91907a2581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
