@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94b64330_cab4c44c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-10-22T11:22:10Z",
+      "side": 1,
+      "message": "Could we remove all the UVC roi patches from this series and instead create a new CL with https://b.corp.google.com/issues/371947299#comment5",
+      "revId": "aeec91a21f2fff4d087d4c527fb151b6c0a146b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
