@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c1cc41e_75d9d306",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-10-22T17:40:03Z",
+      "side": 1,
+      "message": "`git diff` shows no difference before the revert / re-pick, so setting V+1.",
+      "revId": "ef826edff04cb8dfe1af55cd949c1f433caa8988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
