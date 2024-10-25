@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9794df1_3dc9056c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2024-10-25T11:51:07Z",
+      "side": 1,
+      "message": "\u003e This change has a BACKPORT prefix, however it does not differ from its upstream\nsource. \n\nFA? I did see conflicts in git.",
+      "revId": "68cc771238ba2d2d40296fbff64848f15cc2f99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
