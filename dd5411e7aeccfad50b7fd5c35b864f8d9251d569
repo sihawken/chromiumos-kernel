@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2826c815_11fd1089",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2024-10-28T07:32:42Z",
+      "side": 1,
+      "message": "Marking -2 until questions are clarified:\n\n1. I assume MTK can reproduce the crash locally without initializing the ISO anchor and that the fix resolves the crash. Is this correct?\n2. btusb_mtk_claim_iso_intf() is called within the HCI open context, which occurs later than the USB probe. Could the issue still exist in the short period between the USB probe and HCI open?\n3. btmtk_usb_isointf_init() is called after btmtk_usb_setup(), which occurs within btusb_mtk_setup(). Consequently, it happens after btusb_mtk_claim_iso_intf(). Initializing the URB anchor twice seems potentially problematic. Could you explain the purpose of this?",
+      "revId": "dd5411e7aeccfad50b7fd5c35b864f8d9251d569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
