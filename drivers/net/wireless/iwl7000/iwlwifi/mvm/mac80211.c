@@ -1365,11 +1365,13 @@ int iwl_mvm_mac_start(struct ieee80211_hw *hw)
 {
 	struct iwl_mvm *mvm = IWL_MAC80211_GET_MVM(hw);
 	int ret;
+	int retry, max_retry = 0;
 
 	mutex_lock(&mvm->mutex);
 
 	/* we are starting the mac not in error flow, and restart is enabled */
 	if (!test_bit(IWL_MVM_STATUS_HW_RESTART_REQUESTED, &mvm->status) &&
+<<<<<<< HEAD   (e03bde FROMGIT: drm/i915/hdcp: Pin the hdcp gsc message high in ggt)
 	    iwlwifi_mod_params.fw_restart) {
 		/*
 		 * This will prevent mac80211 recovery flows to trigger during
@@ -1380,6 +1382,18 @@ int iwl_mvm_mac_start(struct ieee80211_hw *hw)
 
 	ret = __iwl_mvm_mac_start(mvm);
 	clear_bit(IWL_MVM_STATUS_STARTING, &mvm->status);
+=======
+	    iwlwifi_mod_params.fw_restart)
+		max_retry = IWL_MAX_INIT_RETRY;
+
+	for (retry = 0; retry <= max_retry; retry++) {
+		ret = __iwl_mvm_mac_start(mvm);
+		if (!ret)
+			break;
+
+		IWL_ERR(mvm, "mac start retry %d\n", retry);
+	}
+>>>>>>> CHANGE (78029e CHROMIUM: iwl7000: Revert "wifi: iwlwifi: remove retry loops)
 
 	mutex_unlock(&mvm->mutex);
 
