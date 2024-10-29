@@ -2849,113 +2849,8 @@ enum reclaim_type {
 struct walk_data {
 	unsigned long nr_to_try;
 	enum reclaim_type type;
+	bool reclaim;
 };
-
-static int deactivate_pte_range(pmd_t *pmd, unsigned long addr,
-				unsigned long end, struct mm_walk *walk)
-{
-	pte_t *orig_pte, *pte, ptent;
-	spinlock_t *ptl;
-	struct vm_area_struct *vma = walk->vma;
-	struct mm_struct *mm = vma->vm_mm;
-	unsigned long next = pmd_addr_end(addr, end);
-
-	ptl = pmd_trans_huge_lock(pmd, vma);
-	if (ptl) {
-		struct page *page;
-		struct folio *folio;
-
-		if (!pmd_present(*pmd))
-			goto huge_unlock;
-
-		if (is_huge_zero_pmd(*pmd))
-			goto huge_unlock;
-
-		page = pmd_page(*pmd);
-		folio = page_folio(page);
-		folio_get(folio);
-		if (folio_likely_mapped_shared(folio))
-			goto huge_put;
-
-		if (next - addr != HPAGE_PMD_SIZE) {
-			int err;
-
-			spin_unlock(ptl);
-			folio_lock(folio);
-			err = split_folio(folio);
-			folio_unlock(folio);
-			folio_put(folio);
-			if (!err)
-				goto regular_page;
-			return 0;
-		}
-
-		pmdp_test_and_clear_young(vma, addr, pmd);
-		folio_deactivate(folio);
-huge_put:
-		folio_put(folio);
-huge_unlock:
-		spin_unlock(ptl);
-		return 0;
-	}
-
-regular_page:
-
-	orig_pte = pte_offset_map_lock(vma->vm_mm, pmd, addr, &ptl);
-	for (pte = orig_pte; addr < end; pte++, addr += PAGE_SIZE) {
-		struct page *page;
-		struct folio *folio;
-
-		ptent = *pte;
-
-		if (!pte_present(ptent))
-			continue;
-
-		page = vm_normal_page(vma, addr, ptent);
-		if (!page)
-			continue;
-		folio = page_folio(page);
-
-		folio_get(folio);
-		if (folio_nr_pages(folio) > 1) {
-			if (folio_likely_mapped_shared(folio)) {
-				folio_put(folio);
-				break;
-			}
-			if (!folio_trylock(folio)) {
-				folio_put(folio);
-				break;
-			}
-			pte_unmap_unlock(orig_pte, ptl);
-			if (split_folio(folio)) {
-				folio_unlock(folio);
-				folio_put(folio);
-				pte_offset_map_lock(mm, pmd, addr, &ptl);
-				break;
-			}
-			folio_unlock(folio);
-			folio_put(folio);
-			pte = pte_offset_map_lock(mm, pmd, addr, &ptl);
-			pte--;
-			addr -= PAGE_SIZE;
-			continue;
-		}
-
-		VM_BUG_ON_FOLIO(folio_nr_pages(folio) > 1, folio);
-
-		if (folio_likely_mapped_shared(folio))
-			goto folio_put;
-
-		ptep_test_and_clear_young(vma, addr, pte);
-		folio_deactivate(folio);
-folio_put:
-		folio_put(folio);
-	}
-	pte_unmap_unlock(orig_pte, ptl);
-	cond_resched();
-	return 0;
-}
-
 
 static int reclaim_pte_range(pmd_t *pmd, unsigned long addr,
 				unsigned long end, struct mm_walk *walk)
@@ -2965,14 +2860,10 @@ static int reclaim_pte_range(pmd_t *pmd, unsigned long addr,
 	LIST_HEAD(folio_list);
 	int isolated = 0;
 	struct vm_area_struct *vma = walk->vma;
-	struct walk_data *data = (struct walk_data*)walk->private;
-	enum reclaim_type type = 0;
+	struct walk_data *data = walk->private;
 	struct mm_struct *mm = vma->vm_mm;
 	unsigned long next = pmd_addr_end(addr, end);
 	unsigned int batch_count = 0;
-
-	if (data)
-		type = data->type;
 
 	ptl = pmd_trans_huge_lock(pmd, vma);
 	if (ptl) {
@@ -2989,10 +2880,11 @@ static int reclaim_pte_range(pmd_t *pmd, unsigned long addr,
 		folio = page_folio(page);
 		folio_get(folio);
 
-		if (type != RECLAIM_SHMEM && folio_likely_mapped_shared(folio))
+		if (data->type != RECLAIM_SHMEM
+		    && folio_likely_mapped_shared(folio))
 			goto huge_put;
 
-		if (!data->nr_to_try)
+		if (data->reclaim && !data->nr_to_try)
 			goto huge_put;
 
 		if (next - addr != HPAGE_PMD_SIZE) {
@@ -3008,39 +2900,45 @@ static int reclaim_pte_range(pmd_t *pmd, unsigned long addr,
 			return 0;
 		}
 
-		if (!isolate_folio_to_list(folio, &folio_list))
-			goto huge_put;
+		if (data->reclaim) {
+			if (!isolate_folio_to_list(folio, &folio_list))
+				goto huge_put;
 
-		/*
-		 * Reclaim the whole huge page even if it would make us go
-		 * over our limit.
-		 */
-		data->nr_to_try -= min_t(unsigned long, data->nr_to_try,
-					 folio_nr_pages(folio));
+			/*
+			 * Reclaim the whole huge page even if it would make us go
+			 * over our limit.
+			 */
+			data->nr_to_try -= min_t(unsigned long, data->nr_to_try,
+						 folio_nr_pages(folio));
 
-		/* Clear all the references to make sure it gets reclaimed */
+			/* Clear all the references to make sure it gets reclaimed */
+			folio_clear_referenced(folio);
+			folio_test_clear_young(folio);
+		} else {
+			folio_deactivate(folio);
+		}
 		pmdp_test_and_clear_young(vma, addr, pmd);
-		folio_clear_referenced(folio);
-		folio_test_clear_young(folio);
 huge_put:
 		folio_put(folio);
 huge_unlock:
 		spin_unlock(ptl);
-		reclaim_pages(&folio_list);
+		if (data->reclaim)
+			reclaim_pages(&folio_list);
 		return 0;
 	}
 
 regular_page:
-
 	orig_pte = pte_offset_map_lock(vma->vm_mm, pmd, addr, &ptl);
 	if (!orig_pte)
 		return 0;
+
 	for (pte = orig_pte; addr < end; pte++, addr += PAGE_SIZE) {
 		struct page *page;
 		struct folio *folio;
 
-		if (!data->nr_to_try)
+		if (data->reclaim && !data->nr_to_try)
 			break;
+
 		ptent = *pte;
 		if (!pte_present(ptent))
 			continue;
@@ -3050,7 +2948,7 @@ regular_page:
 			continue;
 		folio = page_folio(page);
 
-		if (++batch_count == SWAP_CLUSTER_MAX) {
+		if (data->reclaim && ++batch_count == SWAP_CLUSTER_MAX) {
 			batch_count = 0;
 			if (need_resched()) {
 				arch_leave_lazy_mmu_mode();
@@ -3062,7 +2960,8 @@ regular_page:
 
 		folio_get(folio);
 		if (folio_nr_pages(folio) > 1) {
-			if (type != RECLAIM_SHMEM && folio_likely_mapped_shared(folio)) {
+			if (data->type != RECLAIM_SHMEM
+			    && folio_likely_mapped_shared(folio)) {
 				folio_put(folio);
 				break;
 			}
@@ -3071,7 +2970,6 @@ regular_page:
 				break;
 			}
 			pte_unmap_unlock(orig_pte, ptl);
-
 			if (split_folio(folio)) {
 				folio_unlock(folio);
 				folio_put(folio);
@@ -3088,34 +2986,41 @@ regular_page:
 
 		VM_BUG_ON_FOLIO(folio_nr_pages(folio) > 1, folio);
 
-		if (!PageLRU(page))
+		if (data->type != RECLAIM_SHMEM
+		    && folio_likely_mapped_shared(folio))
 			goto folio_put;
 
-		if (type != RECLAIM_SHMEM && folio_likely_mapped_shared(folio))
-			goto folio_put;
+		if (data->reclaim) {
+			if (!PageLRU(page))
+				goto folio_put;
 
-		if (!isolate_folio_to_list(folio, &folio_list))
-			goto folio_put;
+			if (!isolate_folio_to_list(folio, &folio_list))
+				goto folio_put;
 
-		isolated++;
-		data->nr_to_try--;
-		/* Clear all the references to make sure it gets reclaimed */
-		ptep_test_and_clear_young(vma, addr, pte);
-		folio_clear_referenced(folio);
-		folio_test_clear_young(folio);
-		if (isolated >= SWAP_CLUSTER_MAX) {
-			pte_unmap_unlock(orig_pte, ptl);
-			reclaim_pages(&folio_list);
-			isolated = 0;
-			pte = pte_offset_map_lock(vma->vm_mm, pmd, addr, &ptl);
-			orig_pte = pte;
+			isolated++;
+			data->nr_to_try--;
+			/* Clear all the references to make sure it gets reclaimed */
+			folio_clear_referenced(folio);
+			folio_test_clear_young(folio);
+			if (isolated >= SWAP_CLUSTER_MAX) {
+				pte_unmap_unlock(orig_pte, ptl);
+				reclaim_pages(&folio_list);
+				isolated = 0;
+				pte = pte_offset_map_lock(vma->vm_mm, pmd, addr, &ptl);
+				orig_pte = pte;
+			}
+		} else {
+			folio_deactivate(folio);
 		}
+		ptep_test_and_clear_young(vma, addr, pte);
 folio_put:
 		folio_put(folio);
 	}
 
 	pte_unmap_unlock(orig_pte, ptl);
-	reclaim_pages(&folio_list);
+
+	if (data->reclaim)
+		reclaim_pages(&folio_list);
 
 	cond_resched();
 	return 0;
@@ -3124,7 +3029,9 @@ folio_put:
 static void reclaim_mm(struct mm_struct *mm, enum reclaim_type type, unsigned long nr_to_try)
 {
 	struct vm_area_struct *start, *vma;
-	struct mm_walk_ops reclaim_walk = {};
+	struct mm_walk_ops reclaim_walk = {
+		.pmd_entry = reclaim_pte_range,
+	};
 	struct walk_data reclaim_data = {
 		.type = type,
 		.nr_to_try = nr_to_try,
@@ -3173,9 +3080,9 @@ static void reclaim_mm(struct mm_struct *mm, enum reclaim_type type, unsigned lo
 			if (shmem_file(vma->vm_file) && type != RECLAIM_SHMEM)
 				goto next;
 
-			reclaim_walk.pmd_entry = reclaim_pte_range;
+			reclaim_data.reclaim = true;
 		} else {
-			reclaim_walk.pmd_entry = deactivate_pte_range;
+			reclaim_data.reclaim = false;
 		}
 
 		/*
@@ -3191,14 +3098,14 @@ static void reclaim_mm(struct mm_struct *mm, enum reclaim_type type, unsigned lo
 			start = vma->vm_start + PAGE_SIZE * idx;
 
 			walk_page_range(mm, start, vma->vm_end,
-			    &reclaim_walk, (void *)&reclaim_data);
+			    &reclaim_walk, &reclaim_data);
 			if (start != vma->vm_start)
 				walk_page_range(mm, vma->vm_start,
 				    start, &reclaim_walk,
-				    (void *)&reclaim_data);
+				    &reclaim_data);
 		} else {
 			walk_page_range(mm, vma->vm_start, vma->vm_end,
-			    &reclaim_walk, (void *)&reclaim_data);
+			    &reclaim_walk, &reclaim_data);
 		}
 
 next:
