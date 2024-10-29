@@ -16,6 +16,24 @@
       "message": "Marking -2 until questions are clarified:\n\n1. I assume MTK can reproduce the crash locally without initializing the ISO anchor and that the fix resolves the crash. Is this correct?\n2. btusb_mtk_claim_iso_intf() is called within the HCI open context, which occurs later than the USB probe. Could the issue still exist in the short period between the USB probe and HCI open?\n3. btmtk_usb_isointf_init() is called after btmtk_usb_setup(), which occurs within btusb_mtk_setup(). Consequently, it happens after btusb_mtk_claim_iso_intf(). Initializing the URB anchor twice seems potentially problematic. Could you explain the purpose of this?",
       "revId": "dd5411e7aeccfad50b7fd5c35b864f8d9251d569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aea5b4cc_a1ead29d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2024-10-29T02:28:50Z",
+      "side": 1,
+      "message": "Hi Ying,\n\n1.\nThis is how I simulate the problem.\n1)remove original M.2 module on DUT, use an MT7921 USB module instead,\n2)rename the MT7921 firmware to let it can\u0027t be found when request_firmware(to simulate setup failed)\n3)after setup failed, remove USB module physically.\nsame KE can be reproduced\n\n2.\nActually it\u0027s not related to btusb_mtk_claim_iso_intf function.\nThe variable cause NULL pointer is isopkt_anchor which is init after downloading firmware (btmtk_usb_isointf_init) previously.\nOnce downalod firmware failed, setup function will be returned and isopkt_anchor won\u0027t be init.\nIf I remove usb module at this moment, btusb_mtk_release_iso_intf will be called and released isopkt_anchor. This is the reason why KE happened.\n\n3.\nYes, as a result, iso pkt anchor init has been move from btmtk_usb_isointf_init to btusb_mtk_claim_iso_intf which will only be init once during setup flow.\nI\u0027ve also evaluated the other variable which will be released in disconnect flow,iso pkt anchor is the only need to be handled.\n\n\nI can reproduce the same issue manually on Chromebook or Ubuntu PC by the method above, with this patch, KE no longer happened when removing USB module if setup failed.",
+      "parentUuid": "2826c815_11fd1089",
+      "revId": "dd5411e7aeccfad50b7fd5c35b864f8d9251d569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
