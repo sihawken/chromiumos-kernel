@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0bf3125_3b42e962",
+        "filename": "drivers/usb/typec/ucsi/psy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-10-29T06:25:41Z",
+      "side": 1,
+      "message": "This looks different in 6.6 https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5941474",
+      "range": {
+        "startLine": 202,
+        "startChar": 1,
+        "endLine": 212,
+        "endChar": 2
+      },
+      "revId": "e863c623816067f4c53324737bf7105831c0571e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
