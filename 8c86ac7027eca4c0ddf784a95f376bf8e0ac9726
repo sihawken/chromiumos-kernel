@@ -46,6 +46,30 @@
       },
       "revId": "8c86ac7027eca4c0ddf784a95f376bf8e0ac9726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcd532f5_6089fcc8",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3030,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-10-29T11:29:08Z",
+      "side": 1,
+      "message": "E.g. https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5975356\n\ncan land it and then cherry-pick for 6.12",
+      "parentUuid": "cf03d329_35fd5a5f",
+      "range": {
+        "startLine": 3030,
+        "startChar": 1,
+        "endLine": 3030,
+        "endChar": 31
+      },
+      "revId": "8c86ac7027eca4c0ddf784a95f376bf8e0ac9726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
