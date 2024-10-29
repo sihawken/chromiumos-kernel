@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e98d212_99f44e0f",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3030,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-10-29T10:54:16Z",
+      "side": 1,
+      "message": "I\u0027m not sure if we are in lazy MMU mode.\n\nWe need to explicitly enter it before we leave it - arch_enter_lazy_mmu_mode() after pte-lock and leave it before pte-unlock.",
+      "range": {
+        "startLine": 3030,
+        "startChar": 1,
+        "endLine": 3030,
+        "endChar": 31
+      },
+      "revId": "8c86ac7027eca4c0ddf784a95f376bf8e0ac9726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
