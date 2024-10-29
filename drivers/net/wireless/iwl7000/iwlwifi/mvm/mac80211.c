@@ -1371,12 +1371,30 @@ int iwl_mvm_mac_start(struct ieee80211_hw *hw)
 	/* we are starting the mac not in error flow, and restart is enabled */
 	if (!test_bit(IWL_MVM_STATUS_HW_RESTART_REQUESTED, &mvm->status) &&
 	    iwlwifi_mod_params.fw_restart) {
+<<<<<<< HEAD   (e03bde FROMGIT: drm/i915/hdcp: Pin the hdcp gsc message high in ggt)
 		/*
 		 * This will prevent mac80211 recovery flows to trigger during
 		 * init failures
 		 */
 		set_bit(IWL_MVM_STATUS_STARTING, &mvm->status);
+=======
+		max_retry = IWL_MAX_INIT_RETRY;
+		/*
+		 * This will prevent mac80211 recovery flows to trigger during
+		 * init failures
+		 */
+		set_bit(IWL_MVM_STATUS_STARTING, &mvm->status);
+	    }
+
+	for (retry = 0; retry <= max_retry; retry++) {
+		ret = __iwl_mvm_mac_start(mvm);
+		if (!ret)
+			break;
+
+		IWL_ERR(mvm, "mac start retry %d\n", retry);
+>>>>>>> CHANGE (a90009 CHROMIUM: iwl7000: Revert "wifi: iwlwifi: mvm: remove STARTI)
 	}
+	clear_bit(IWL_MVM_STATUS_STARTING, &mvm->status);
 
 	ret = __iwl_mvm_mac_start(mvm);
 	clear_bit(IWL_MVM_STATUS_STARTING, &mvm->status);
