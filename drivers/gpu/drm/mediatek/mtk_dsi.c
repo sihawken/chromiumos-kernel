@@ -618,6 +618,8 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	int ret;
 	u32 bit_per_pixel;
 
+	DRM_DEBUG_DRIVER("%s refcount %d +\n", __func__, dsi->refcount);
+
 	if (++dsi->refcount != 1)
 		return 0;
 
@@ -672,6 +674,8 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	mtk_dsi_config_vdo_timing(dsi);
 	mtk_dsi_set_interrupt_enable(dsi);
 
+	DRM_DEBUG_DRIVER("%s refcount %d -\n", __func__, dsi->refcount);
+
 	return 0;
 err_disable_engine_clk:
 	clk_disable_unprepare(dsi->engine_clk);
@@ -686,6 +690,8 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 {
 	if (WARN_ON(dsi->refcount == 0))
 		return;
+
+	DRM_DEBUG_DRIVER("%s refcount %d +\n", __func__, dsi->refcount);
 
 	if (--dsi->refcount != 0)
 		return;
@@ -714,6 +720,8 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 	phy_power_off(dsi->phy);
 
 	dsi->lanes_ready = false;
+
+	DRM_DEBUG_DRIVER("%s refcount %d -\n", __func__, dsi->refcount);
 }
 
 static void mtk_dsi_lane_ready(struct mtk_dsi *dsi)
@@ -797,9 +805,13 @@ static void mtk_dsi_bridge_atomic_pre_enable(struct drm_bridge *bridge,
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
 	int ret;
 
+	DRM_DEBUG_DRIVER("%s +\n", __func__);
+
 	ret = mtk_dsi_poweron(dsi);
 	if (ret < 0)
 		DRM_ERROR("failed to power on dsi\n");
+
+	DRM_DEBUG_DRIVER("%s -\n", __func__);
 }
 
 static void mtk_dsi_bridge_atomic_post_disable(struct drm_bridge *bridge,
@@ -807,7 +819,11 @@ static void mtk_dsi_bridge_atomic_post_disable(struct drm_bridge *bridge,
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
 
+	DRM_DEBUG_DRIVER("%s +\n", __func__);
+
 	mtk_dsi_poweroff(dsi);
+
+	DRM_DEBUG_DRIVER("%s -\n", __func__);
 }
 
 static const struct drm_bridge_funcs mtk_dsi_bridge_funcs = {
@@ -826,14 +842,22 @@ void mtk_dsi_ddp_start(struct device *dev)
 {
 	struct mtk_dsi *dsi = dev_get_drvdata(dev);
 
+	DRM_DEBUG_DRIVER("%s +\n", __func__);
+
 	mtk_dsi_poweron(dsi);
+
+	DRM_DEBUG_DRIVER("%s -\n", __func__);
 }
 
 void mtk_dsi_ddp_stop(struct device *dev)
 {
 	struct mtk_dsi *dsi = dev_get_drvdata(dev);
 
+	DRM_DEBUG_DRIVER("%s +\n", __func__);
+
 	mtk_dsi_poweroff(dsi);
+
+	DRM_DEBUG_DRIVER("%s -\n", __func__);
 }
 
 static int mtk_dsi_encoder_init(struct drm_device *drm, struct mtk_dsi *dsi)
