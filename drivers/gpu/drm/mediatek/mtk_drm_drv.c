@@ -857,8 +857,15 @@ static int mtk_drm_sys_prepare(struct device *dev)
 {
 	struct mtk_drm_private *private = dev_get_drvdata(dev);
 	struct drm_device *drm = private->drm;
+	int ret;
 
-	return drm_mode_config_helper_suspend(drm);
+	DRM_DEBUG_DRIVER("%s +\n", __func__);
+
+	ret = drm_mode_config_helper_suspend(drm);
+
+	DRM_DEBUG_DRIVER("%s ret %d -\n", __func__, ret);
+
+	return ret;
 }
 
 static void mtk_drm_sys_complete(struct device *dev)
@@ -867,9 +874,13 @@ static void mtk_drm_sys_complete(struct device *dev)
 	struct drm_device *drm = private->drm;
 	int ret;
 
+	DRM_DEBUG_DRIVER("%s +\n", __func__);
+
 	ret = drm_mode_config_helper_resume(drm);
 	if (ret)
 		dev_err(dev, "Failed to resume\n");
+
+	DRM_DEBUG_DRIVER("%s ret %d -\n", __func__, ret);
 }
 
 static const struct dev_pm_ops mtk_drm_pm_ops = {

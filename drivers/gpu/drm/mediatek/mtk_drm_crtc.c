@@ -17,6 +17,7 @@
 #include <drm/drm_atomic_helper.h>
 #include <drm/drm_probe_helper.h>
 #include <drm/drm_vblank.h>
+#include <../drm_internal.h>
 
 #include "mtk_drm_drv.h"
 #include "mtk_drm_crtc.h"
@@ -65,6 +66,13 @@ struct mtk_drm_crtc {
 	/* lock for display hardware access */
 	struct mutex			hw_lock;
 	bool				config_updating;
+
+	u32				config_frames;
+	u32				callback_frames;
+
+	u32				vbank_cnt;
+
+	bool				enabling;
 };
 
 struct mtk_crtc_state {
@@ -290,8 +298,11 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 	struct mtk_crtc_state *state;
 	unsigned int i;
 
-	if (data->sta < 0)
+	if (data->sta < 0) {
+		DRM_ERROR("%s crtc %d cb err %d\n",
+			  __func__, drm_crtc_index(&mtk_crtc->base), data->sta);
 		return;
+	}
 
 	state = to_mtk_crtc_state(mtk_crtc->base.state);
 
@@ -320,6 +331,13 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 		}
 		mtk_crtc->pending_async_planes = false;
 	}
+
+	mtk_crtc->callback_frames++;
+
+	DRM_DEBUG_DRIVER("%s crtc %d callback_frames %d cmdq_vblank_cnt %d\n",
+			 __func__, drm_crtc_index(&mtk_crtc->base),
+			 mtk_crtc->callback_frames,
+			 mtk_crtc->cmdq_vblank_cnt);
 
 	mtk_crtc->cmdq_vblank_cnt = 0;
 	wake_up(&mtk_crtc->cb_blocking_queue);
@@ -601,6 +619,13 @@ static void mtk_drm_crtc_update_config(struct mtk_drm_crtc *mtk_crtc,
 		mbox_client_txdone(mtk_crtc->cmdq_client.chan, 0);
 	}
 #endif
+
+	mtk_crtc->config_frames++;
+
+	DRM_DEBUG_DRIVER("%s crtc %d config_frames %d cmdq_vblank_cnt %d\n",
+			 __func__, drm_crtc_index(crtc), mtk_crtc->config_frames,
+			 mtk_crtc->cmdq_vblank_cnt);
+
 	mtk_crtc->config_updating = false;
 	mutex_unlock(&mtk_crtc->hw_lock);
 }
@@ -621,6 +646,12 @@ static void mtk_crtc_ddp_irq(void *data)
 	if (!priv->data->shadow_register)
 		mtk_crtc_ddp_config(crtc, NULL);
 #endif
+
+	mtk_crtc->vbank_cnt++;
+
+	DRM_DEBUG_DRIVER("%s crtc %d vblank_count %d\n",
+			__func__, drm_crtc_index(crtc),
+			mtk_crtc->vbank_cnt);
 	mtk_drm_finish_page_flip(mtk_crtc);
 }
 
@@ -628,6 +659,8 @@ static int mtk_drm_crtc_enable_vblank(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
+
+	DRM_DEBUG_DRIVER("%s crtc %d\n", __func__, drm_crtc_index(crtc));
 
 	mtk_ddp_comp_enable_vblank(comp);
 
@@ -638,6 +671,8 @@ static void mtk_drm_crtc_disable_vblank(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
+
+	DRM_DEBUG_DRIVER("%s crtc %d\n", __func__, drm_crtc_index(crtc));
 
 	mtk_ddp_comp_disable_vblank(comp);
 }
@@ -672,7 +707,12 @@ static void mtk_drm_crtc_atomic_enable(struct drm_crtc *crtc,
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
 	int ret;
 
-	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
+	DRM_DEBUG_DRIVER("%s crtc %d comp %s power usage_count %d+\n",
+		__func__, drm_crtc_index(crtc),
+		dev_name(comp->dev),
+		atomic_read(&comp->dev->power.usage_count));
+
+	mtk_crtc->vbank_cnt = 0;
 
 	ret = pm_runtime_resume_and_get(comp->dev);
 	if (ret < 0) {
@@ -688,6 +728,11 @@ static void mtk_drm_crtc_atomic_enable(struct drm_crtc *crtc,
 
 	drm_crtc_vblank_on(crtc);
 	mtk_crtc->enabled = true;
+
+	DRM_DEBUG_DRIVER("%s crtc %d comp %s power usage_count %d-\n",
+			__func__, drm_crtc_index(crtc),
+			dev_name(comp->dev),
+			atomic_read(&comp->dev->power.usage_count));
 }
 
 static void mtk_drm_crtc_atomic_disable(struct drm_crtc *crtc,
@@ -696,10 +741,16 @@ static void mtk_drm_crtc_atomic_disable(struct drm_crtc *crtc,
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
 	int i, ret;
+	unsigned int pipe = drm_crtc_index(crtc);
 
-	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
+	DRM_DEBUG_DRIVER("%s crtc %d comp %s power usage_count %d+\n",
+			__func__, pipe,
+			dev_name(comp->dev),
+			atomic_read(&comp->dev->power.usage_count));
 	if (!mtk_crtc->enabled)
 		return;
+
+	mtk_crtc->enabling = true;
 
 	/* Set all pending plane state to disabled */
 	for (i = 0; i < mtk_crtc->layer_nr; i++) {
@@ -715,10 +766,16 @@ static void mtk_drm_crtc_atomic_disable(struct drm_crtc *crtc,
 	mtk_drm_crtc_update_config(mtk_crtc, false);
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	/* Wait for planes to be disabled by cmdq */
-	if (mtk_crtc->cmdq_client.chan)
-		wait_event_timeout(mtk_crtc->cb_blocking_queue,
+	if (mtk_crtc->cmdq_client.chan) {
+		ret = wait_event_timeout(mtk_crtc->cb_blocking_queue,
 				   mtk_crtc->cmdq_vblank_cnt == 0,
 				   msecs_to_jiffies(500));
+
+		DRM_DEBUG_DRIVER("%s crtc %d wait cmdq ret %d-\n", __func__, pipe, ret);
+
+		if (ret == 0)
+			DRM_DEBUG_DRIVER("wait cmdq ret timed out on crtc %d\n", pipe);
+	}
 #endif
 	/* Wait for planes to be disabled */
 	drm_crtc_wait_one_vblank(crtc);
@@ -729,7 +786,14 @@ static void mtk_drm_crtc_atomic_disable(struct drm_crtc *crtc,
 	if (ret < 0)
 		DRM_DEV_ERROR(comp->dev, "Failed to disable power domain: %d\n", ret);
 
+	DRM_DEBUG_DRIVER("%s crtc %d comp %s power usage_count %d-\n",
+		__func__, pipe,
+		dev_name(comp->dev),
+		atomic_read(&comp->dev->power.usage_count));
+
 	mtk_crtc->enabled = false;
+
+	mtk_crtc->enabling = false;
 }
 
 static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,

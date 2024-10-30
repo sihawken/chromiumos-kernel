@@ -279,6 +279,8 @@ static void mtk_dsi_reset_engine(struct mtk_dsi *dsi)
 {
 	mtk_dsi_mask(dsi, DSI_CON_CTRL, DSI_RESET, DSI_RESET);
 	mtk_dsi_mask(dsi, DSI_CON_CTRL, DSI_RESET, 0);
+
+	DRM_ERROR("%s\n", __func__);
 }
 
 static void mtk_dsi_reset_dphy(struct mtk_dsi *dsi)
@@ -338,6 +340,9 @@ static void mtk_dsi_set_mode(struct mtk_dsi *dsi)
 		else
 			vid_mode = SYNC_EVENT_MODE;
 	}
+
+	DRM_ERROR("%s mode_flags 0x%X vid_mode 0x%X\n",
+		   __func__, dsi->mode_flags, vid_mode);
 
 	writel(vid_mode, dsi->regs + DSI_MODE_CTRL);
 }
@@ -529,11 +534,15 @@ static void mtk_dsi_start(struct mtk_dsi *dsi)
 {
 	writel(0, dsi->regs + DSI_START);
 	writel(1, dsi->regs + DSI_START);
+
+	DRM_ERROR("%s\n", __func__);
 }
 
 static void mtk_dsi_stop(struct mtk_dsi *dsi)
 {
 	writel(0, dsi->regs + DSI_START);
+
+	DRM_ERROR("%s\n", __func__);
 }
 
 static void mtk_dsi_set_cmd_mode(struct mtk_dsi *dsi)
@@ -618,6 +627,8 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	int ret;
 	u32 bit_per_pixel;
 
+	DRM_DEBUG_DRIVER("%s refcount %d +\n", __func__, dsi->refcount);
+
 	if (++dsi->refcount != 1)
 		return 0;
 
@@ -672,6 +683,8 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	mtk_dsi_config_vdo_timing(dsi);
 	mtk_dsi_set_interrupt_enable(dsi);
 
+	DRM_DEBUG_DRIVER("%s refcount %d -\n", __func__, dsi->refcount);
+
 	return 0;
 err_disable_engine_clk:
 	clk_disable_unprepare(dsi->engine_clk);
@@ -686,6 +699,8 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 {
 	if (WARN_ON(dsi->refcount == 0))
 		return;
+
+	DRM_DEBUG_DRIVER("%s refcount %d +\n", __func__, dsi->refcount);
 
 	if (--dsi->refcount != 0)
 		return;
@@ -714,6 +729,8 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 	phy_power_off(dsi->phy);
 
 	dsi->lanes_ready = false;
+
+	DRM_DEBUG_DRIVER("%s refcount %d -\n", __func__, dsi->refcount);
 }
 
 static void mtk_dsi_lane_ready(struct mtk_dsi *dsi)
@@ -797,9 +814,13 @@ static void mtk_dsi_bridge_atomic_pre_enable(struct drm_bridge *bridge,
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
 	int ret;
 
+	DRM_DEBUG_DRIVER("%s +\n", __func__);
+
 	ret = mtk_dsi_poweron(dsi);
 	if (ret < 0)
 		DRM_ERROR("failed to power on dsi\n");
+
+	DRM_DEBUG_DRIVER("%s -\n", __func__);
 }
 
 static void mtk_dsi_bridge_atomic_post_disable(struct drm_bridge *bridge,
@@ -807,7 +828,11 @@ static void mtk_dsi_bridge_atomic_post_disable(struct drm_bridge *bridge,
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
 
+	DRM_DEBUG_DRIVER("%s +\n", __func__);
+
 	mtk_dsi_poweroff(dsi);
+
+	DRM_DEBUG_DRIVER("%s -\n", __func__);
 }
 
 static const struct drm_bridge_funcs mtk_dsi_bridge_funcs = {
@@ -826,14 +851,22 @@ void mtk_dsi_ddp_start(struct device *dev)
 {
 	struct mtk_dsi *dsi = dev_get_drvdata(dev);
 
+	DRM_DEBUG_DRIVER("%s +\n", __func__);
+
 	mtk_dsi_poweron(dsi);
+
+	DRM_DEBUG_DRIVER("%s -\n", __func__);
 }
 
 void mtk_dsi_ddp_stop(struct device *dev)
 {
 	struct mtk_dsi *dsi = dev_get_drvdata(dev);
 
+	DRM_DEBUG_DRIVER("%s +\n", __func__);
+
 	mtk_dsi_poweroff(dsi);
+
+	DRM_DEBUG_DRIVER("%s -\n", __func__);
 }
 
 static int mtk_dsi_encoder_init(struct drm_device *drm, struct mtk_dsi *dsi)
@@ -905,6 +938,9 @@ static int mtk_dsi_host_attach(struct mipi_dsi_host *host,
 	dsi->lanes = device->lanes;
 	dsi->format = device->format;
 	dsi->mode_flags = device->mode_flags;
+
+	DRM_ERROR("%s mode_flags 0x%X\n",
+		   __func__, dsi->mode_flags);
 	dsi->next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 0, 0);
 	if (IS_ERR(dsi->next_bridge))
 		return PTR_ERR(dsi->next_bridge);
@@ -1028,6 +1064,7 @@ static ssize_t mtk_dsi_host_transfer(struct mipi_dsi_host *host,
 	int ret;
 
 	dsi_mode = readl(dsi->regs + DSI_MODE_CTRL);
+	DRM_ERROR("%s dsi_mode 0x%X\n", __func__, dsi_mode);
 	if (dsi_mode & MODE) {
 		mtk_dsi_stop(dsi);
 		ret = mtk_dsi_switch_to_cmd_mode(dsi, VM_DONE_INT_FLAG, 500);
@@ -1074,7 +1111,7 @@ static ssize_t mtk_dsi_host_transfer(struct mipi_dsi_host *host,
 	if (recv_cnt)
 		memcpy(msg->rx_buf, src_addr, recv_cnt);
 
-	DRM_INFO("dsi get %d byte data from the panel address(0x%x)\n",
+	DRM_ERROR("dsi get %d byte data from the panel address(0x%x)\n",
 		 recv_cnt, *((u8 *)(msg->tx_buf)));
 
 restore_dsi_mode:
