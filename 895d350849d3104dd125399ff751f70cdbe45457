@@ -102,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fd948c9_00ce4fb7",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2904,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2024-10-31T17:38:40Z",
+      "side": 1,
+      "message": "Yes because if it\u0027s null we also didn\u0027t get a lock.\n\nif (!orig_pte)\n  return 0;",
+      "parentUuid": "bf99b82a_5248965e",
+      "revId": "895d350849d3104dd125399ff751f70cdbe45457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4cdc3be0_eb9cb626",
         "filename": "fs/proc/task_mmu.c",
         "patchSetId": 1
@@ -113,6 +131,30 @@
       "writtenOn": "2024-10-29T13:11:37Z",
       "side": 1,
       "message": "Is the check for !\u003d 1 instead of \u003e 1 expected here?",
+      "range": {
+        "startLine": 2921,
+        "startChar": 0,
+        "endLine": 2921,
+        "endChar": 55
+      },
+      "revId": "895d350849d3104dd125399ff751f70cdbe45457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b615eb40_34a7b310",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2921,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2024-10-31T17:38:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cdc3be0_eb9cb626",
       "range": {
         "startLine": 2921,
         "startChar": 0,
@@ -142,6 +184,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9704fb90_d3035b10",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2974,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2024-10-31T17:38:40Z",
+      "side": 1,
+      "message": "Safe to assume non-null",
+      "parentUuid": "f1745941_29a346d1",
+      "revId": "895d350849d3104dd125399ff751f70cdbe45457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e262d25_49793aa8",
         "filename": "fs/proc/task_mmu.c",
         "patchSetId": 1
@@ -153,6 +213,30 @@
       "writtenOn": "2024-10-29T13:11:37Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 3065,
+        "startChar": 72,
+        "endLine": 3065,
+        "endChar": 77
+      },
+      "revId": "895d350849d3104dd125399ff751f70cdbe45457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85a5b0cd_86c5e8b2",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3065,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2024-10-31T17:38:40Z",
+      "side": 1,
+      "message": "Resolved in follow up patch you sent.",
+      "parentUuid": "1e262d25_49793aa8",
       "range": {
         "startLine": 3065,
         "startChar": 72,
