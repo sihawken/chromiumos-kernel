@@ -16,6 +16,24 @@
       "message": "\u003e This change has a BACKPORT prefix, however it does not differ from its upstream\nsource. \n\nFA? I did see conflicts in git.",
       "revId": "68cc771238ba2d2d40296fbff64848f15cc2f99d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab51ba08_94344b21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545782
+      },
+      "writtenOn": "2024-10-31T18:02:47Z",
+      "side": 1,
+      "message": "I agree that this seems like a false alarm as I do see a contextual conflict in pci.c.\nIn the original patchset the first diff in pci.c is followed by \n`static int rtw89_pci_rst_bdram_ax(struct rtw89_dev *rtwdev)`\nwhereas in your patch it\u0027s followed by\n`static int rtw89_pci_rst_bdram_pcie(struct rtw89_dev *rtwdev)` so the BACKPORT tag makes sense.",
+      "parentUuid": "d9794df1_3dc9056c",
+      "revId": "68cc771238ba2d2d40296fbff64848f15cc2f99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
