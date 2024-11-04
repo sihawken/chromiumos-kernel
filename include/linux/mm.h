@@ -4088,4 +4088,16 @@ static inline void accept_memory(phys_addr_t start, phys_addr_t end)
 
 #endif
 
+#ifdef CONFIG_64BIT
+static inline void add_vm_sealed(unsigned long *vm_flags)
+{
+	*vm_flags |= VM_SEALED;
+}
+#else
+static inline void add_vm_sealed(unsigned long *vm_flags)
+{
+}
+
+#endif
+
 #endif /* _LINUX_MM_H */

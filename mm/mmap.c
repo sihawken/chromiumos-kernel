@@ -3621,6 +3621,16 @@ struct vm_area_struct *_install_special_mapping(
 	unsigned long addr, unsigned long len,
 	unsigned long vm_flags, const struct vm_special_mapping *spec)
 {
+	/*
+	 * Currently, all mappings (vdso, vvar, sigpage and uprobe)
+	 * that calls _install_special_mapping can be sealed, so it
+	 * makes sense to check seal_system_mappings_enabled() here.
+	 * In future, if this is not the case, i.e. some mappings
+	 * can't be sealed, then we should move this check to caller.
+	 */
+	if (seal_system_mappings_enabled())
+		add_vm_sealed(&vm_flags);
+
 	return __install_special_mapping(mm, addr, len, vm_flags, (void *)spec,
 					&special_mapping_vmops);
 }
