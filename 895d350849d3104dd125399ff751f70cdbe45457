@@ -120,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "311cbaaf_7ffb1fe3",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2904,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-11-05T03:51:41Z",
+      "side": 1,
+      "message": "Right. Do we need to add this check to our current kernels?",
+      "parentUuid": "4fd948c9_00ce4fb7",
+      "revId": "895d350849d3104dd125399ff751f70cdbe45457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4cdc3be0_eb9cb626",
         "filename": "fs/proc/task_mmu.c",
         "patchSetId": 1
@@ -196,6 +214,24 @@
       "side": 1,
       "message": "Safe to assume non-null",
       "parentUuid": "f1745941_29a346d1",
+      "revId": "895d350849d3104dd125399ff751f70cdbe45457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85394ccf_bebf6353",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2974,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-11-05T03:51:41Z",
+      "side": 1,
+      "message": "Okay, I\u0027ll clean this up in the clean-up CL. Thanks.",
+      "parentUuid": "9704fb90_d3035b10",
       "revId": "895d350849d3104dd125399ff751f70cdbe45457",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
