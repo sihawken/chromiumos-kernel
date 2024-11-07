@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e97ad38_3093571a",
+        "filename": "net/mac80211/util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2438,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2024-11-07T08:50:45Z",
+      "side": 0,
+      "message": "@norvez@chromium.org, can you please review this merge conflict. Here the stable change from upstream is conflicting with a previous FROMLIST: change (crrev/c/2601942).",
+      "revId": "6d6c876c1270f206f9959d497bca2a0a10f59dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
