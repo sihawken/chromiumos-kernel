@@ -200,6 +200,10 @@ struct mt7921_vif {
 	struct ewma_rssi rssi;
 
 	struct ieee80211_tx_queue_params queue_params[IEEE80211_NUM_ACS];
+
+	struct work_struct csa_work;
+	struct timer_list csa_timer;
+
 };
 
 struct mib_stats {
@@ -311,6 +315,8 @@ struct mt7921_dev {
 	const struct mt7921_hif_ops *hif_ops;
 
 	enum environment_cap country_ie_env;
+
+	struct ieee80211_chanctx_conf *new_ctx;
 };
 
 enum {
@@ -506,6 +512,8 @@ int mt7921_mcu_uni_rx_ba(struct mt7921_dev *dev,
 void mt7921_scan_work(struct work_struct *work);
 void mt7921_roc_work(struct work_struct *work);
 void mt7921_roc_timer(struct timer_list *timer);
+void mt7921_csa_work(struct work_struct *work);
+void mt7921_csa_timer(struct timer_list *timer);
 int mt7921_mcu_uni_bss_ps(struct mt7921_dev *dev, struct ieee80211_vif *vif);
 int mt7921_mcu_drv_pmctrl(struct mt7921_dev *dev);
 int mt7921_mcu_fw_pmctrl(struct mt7921_dev *dev);
