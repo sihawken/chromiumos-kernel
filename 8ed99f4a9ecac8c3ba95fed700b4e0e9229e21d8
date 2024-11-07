@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16e7cb06_9db98b68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2024-11-07T13:53:28Z",
+      "side": 1,
+      "message": "It\u0027s looking better, but why not just fully copy the madvise_cold_or_pageout_pte_range() and adapt it to work with our data-\u003enr_to_try changes? The code is pretty close the primary difference are the modes we support shmem only, anon only, file, etc, and the page limiting.",
+      "revId": "8ed99f4a9ecac8c3ba95fed700b4e0e9229e21d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80141349_f2655d3c",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2927,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2024-11-07T13:53:28Z",
+      "side": 1,
+      "message": "Why did we drop the `cond_resched()`? In MADV_PAGEOUT it reschedules: https://crsrc.org/o/src/third_party/kernel/upstream/mm/madvise.c;l\u003d551",
+      "range": {
+        "startLine": 2927,
+        "startChar": 0,
+        "endLine": 2927,
+        "endChar": 11
+      },
+      "revId": "8ed99f4a9ecac8c3ba95fed700b4e0e9229e21d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
