@@ -610,7 +610,13 @@ int drm_gem_shmem_mmap(struct drm_gem_shmem_object *shmem, struct vm_area_struct
 		return ret;
 	}
 
+<<<<<<< HEAD   (657105 CHROMIUM: Merge 'v6.1.113' into chromeos-6.1)
 	dma_resv_lock(shmem->base.resv, NULL);
+=======
+	if (is_cow_mapping(vma->vm_flags))
+		return -EINVAL;
+
+>>>>>>> BRANCH (7ec6f9 Linux 6.1.114)
 	ret = drm_gem_shmem_get_pages(shmem);
 	dma_resv_unlock(shmem->base.resv);
 
