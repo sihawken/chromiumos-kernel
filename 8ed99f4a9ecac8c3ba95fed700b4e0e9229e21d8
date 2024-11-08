@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "181feb92_a6e39c5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-11-08T05:32:05Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure if some of the differences were expected or not, so I went for keeping the existing code as much as possible. I\u0027ve decided to keep this separate from the 6.12 rebase, to keep the diff between 6.6 and 6.12 minimal. Once we have the 6.12 branch created, I (or someone else) can revisit this and possibly converge even more with madvise_cold_or_pageout_pte_range().",
+      "parentUuid": "0f760e06_e79c5184",
+      "revId": "8ed99f4a9ecac8c3ba95fed700b4e0e9229e21d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80141349_f2655d3c",
         "filename": "fs/proc/task_mmu.c",
         "patchSetId": 2
