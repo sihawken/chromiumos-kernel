@@ -71,6 +71,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d31ea9e9_8b1c2d13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2024-11-08T15:55:26Z",
+      "side": 1,
+      "message": "I took another look and I think it looks correct. One thing to note here is that after reviewing your refactor I realized we never limited the number of pages on the deactivate (file path). Suleiman, do you think we should enforce the limit there too?\n\nLet\u0027s get this in and run the tast tests to see how it behaves and smoke test things before devices start landing on 6.12",
+      "revId": "8ed99f4a9ecac8c3ba95fed700b4e0e9229e21d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80141349_f2655d3c",
@@ -84,6 +101,30 @@
       "writtenOn": "2024-11-07T13:53:28Z",
       "side": 1,
       "message": "Why did we drop the `cond_resched()`? In MADV_PAGEOUT it reschedules: https://crsrc.org/o/src/third_party/kernel/upstream/mm/madvise.c;l\u003d551",
+      "range": {
+        "startLine": 2927,
+        "startChar": 0,
+        "endLine": 2927,
+        "endChar": 11
+      },
+      "revId": "8ed99f4a9ecac8c3ba95fed700b4e0e9229e21d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27c6ae4e_4730793d",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2927,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2024-11-08T15:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80141349_f2655d3c",
       "range": {
         "startLine": 2927,
         "startChar": 0,
