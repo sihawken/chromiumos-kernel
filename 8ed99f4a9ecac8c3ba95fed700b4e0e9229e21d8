@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74e9def0_822ffe60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-11-13T05:05:36Z",
+      "side": 1,
+      "message": "I think not limiting file pages was intentional, as it\u0027s mentioned in the original CL\u0027s commit message https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3581970 but I don\u0027t remember exactly why. Maybe because the purpose of the change was to avoid compressing too many pages at once, which is not an issue with file pages.",
+      "parentUuid": "d31ea9e9_8b1c2d13",
+      "revId": "8ed99f4a9ecac8c3ba95fed700b4e0e9229e21d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80141349_f2655d3c",
