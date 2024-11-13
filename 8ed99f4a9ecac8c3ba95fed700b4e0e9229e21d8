@@ -174,6 +174,30 @@
       },
       "revId": "8ed99f4a9ecac8c3ba95fed700b4e0e9229e21d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5438c197_dcfa1679",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2954,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-11-13T09:12:47Z",
+      "side": 1,
+      "message": "We\u0027ll get your fix from 6.6 in the next rebase round, so we should be good. Thanks for the careful review, though!",
+      "parentUuid": "de0437c4_64da71f8",
+      "range": {
+        "startLine": 2954,
+        "startChar": 1,
+        "endLine": 2954,
+        "endChar": 31
+      },
+      "revId": "8ed99f4a9ecac8c3ba95fed700b4e0e9229e21d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
