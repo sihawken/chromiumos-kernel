@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7beb353_26b43dcf",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-11-14T03:32:29Z",
+      "side": 1,
+      "message": "How about using `printk_ratelimited`?",
+      "revId": "a94afc2513de1702246ef55460e6bcda697afe9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
