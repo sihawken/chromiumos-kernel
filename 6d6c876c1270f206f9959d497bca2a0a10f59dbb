@@ -52,6 +52,24 @@
       "parentUuid": "d27c96f6_8012d85a",
       "revId": "6d6c876c1270f206f9959d497bca2a0a10f59dbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8cd775e_4ac96c4a",
+        "filename": "net/mac80211/util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2438,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2024-11-15T05:51:43Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "35404380_03680f70",
+      "revId": "6d6c876c1270f206f9959d497bca2a0a10f59dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
