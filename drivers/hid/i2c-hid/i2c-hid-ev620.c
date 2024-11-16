@@ -308,16 +308,19 @@ static int ev620_flashless(struct i2c_client *client)
 	int sensor_type;
 	int ret;
 
+	printk(KERN_ERR "%s:%d getting ic_version %s\n", __FILE__, __LINE__, __func__);
 	ret = ev620_ic_version(client);
 	if (ret < 0)
 		return ret;
 	if (ret != 0x620)
 		return -ENODEV;
 
+	printk(KERN_ERR "%s:%d ram ic_version %s\n", __FILE__, __LINE__, __func__);
 	ret = ev620_ram_version(client);
 	if (ret < 0)
 		return ret;
 
+	printk(KERN_ERR "%s:%d checking clocks %s\n", __FILE__, __LINE__, __func__);
 	ret = ev620_check_clock(client, 0x20000, 0x09);
 	if (ret < 0)
 		return ret;
@@ -334,22 +337,27 @@ static int ev620_flashless(struct i2c_client *client)
 	if (ret < 0)
 		return ret;
 
+	printk(KERN_ERR "%s:%d overwriting default sensor function %s\n", __FILE__, __LINE__, __func__);
 	ret = ev620_overwrite_default_sensor_function(client);
 	if (ret < 0)
 		return ret;
 
+	printk(KERN_ERR "%s:%d reading sensor type %s\n", __FILE__, __LINE__, __func__);
 	sensor_type = ev620_read_sensor_type(client);
 	if (sensor_type < 0)
 		return sensor_type;
 
+	printk(KERN_ERR "%s:%d resetting sensor %s\n", __FILE__, __LINE__, __func__);
 	ret = ev620_sensor_reset(client);
 	if (ret < 0)
 		return ret;
 
+	printk(KERN_ERR "%s:%d programming sensor %s\n", __FILE__, __LINE__, __func__);
 	ret = ev620_program_firmware(client, sensor_type);
 	if (ret < 0)
 		return ret;
 
+	printk(KERN_ERR "%s:%d initting firmware %s\n", __FILE__, __LINE__, __func__);
 	ret = ev620_firmware_init(client);
 	if (ret < 0)
 		return ret;
@@ -392,6 +400,7 @@ static int ev620_probe(struct i2c_client *client)
 			continue;
 		}
 		usleep_range(10000, 20000);
+		printk(KERN_ERR "%s:%d probing hid %s\n", __FILE__, __LINE__, __func__);
 		ret = i2c_hid_core_probe(client, &ev620_i2c_ops, 0x0001, 0);
 		if (!ret || ret == -EPROBE_DEFER)
 			return ret;
