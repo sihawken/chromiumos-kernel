@@ -401,6 +401,8 @@ extern unsigned int kobjsize(const void *objp);
 #ifdef CONFIG_64BIT
 /* VM is sealed, in vm_flags */
 #define VM_SEALED	_BITUL(63)
+/* VM is sealed for NX, in vm_flags */
+#define VM_SEAL_NX	_BITUL(62)
 #endif
 
 /*
@@ -4086,6 +4088,18 @@ static inline void accept_memory(phys_addr_t start, phys_addr_t end)
 {
 }
 
+#endif
+
+#ifdef CONFIG_64BIT
+static inline unsigned long seal_nx_stack(void)
+{
+	return VM_SEALED | VM_SEAL_NX;
+}
+#else
+static inline unsigned long seal_nx_stack(void)
+{
+	return 0;
+}
 #endif
 
 #endif /* _LINUX_MM_H */

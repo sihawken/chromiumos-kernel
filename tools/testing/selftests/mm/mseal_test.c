@@ -724,14 +724,14 @@ static void test_seal_mprotect_two_vma(bool seal)
 		FAIL_TEST_IF_FALSE(!ret);
 	}
 
-	ret = sys_mprotect(ptr, page_size * 2, PROT_READ | PROT_WRITE);
+	ret = sys_mprotect(ptr, page_size * 2, PROT_READ | PROT_EXEC);
 	if (seal)
 		FAIL_TEST_IF_FALSE(ret < 0);
 	else
 		FAIL_TEST_IF_FALSE(!ret);
 
 	ret = sys_mprotect(ptr + page_size * 2, page_size * 2,
-			PROT_READ | PROT_WRITE);
+			PROT_READ | PROT_EXEC);
 	if (seal)
 		FAIL_TEST_IF_FALSE(ret < 0);
 	else
@@ -761,11 +761,11 @@ static void test_seal_mprotect_two_vma_with_split(bool seal)
 	}
 
 	/* the first page is not sealed. */
-	ret = sys_mprotect(ptr, page_size, PROT_READ | PROT_WRITE);
+	ret = sys_mprotect(ptr, page_size, PROT_READ | PROT_EXEC);
 	FAIL_TEST_IF_FALSE(!ret);
 
 	/* the second page is sealed. */
-	ret = sys_mprotect(ptr + page_size, page_size, PROT_READ | PROT_WRITE);
+	ret = sys_mprotect(ptr + page_size, page_size, PROT_READ | PROT_EXEC);
 	if (seal)
 		FAIL_TEST_IF_FALSE(ret < 0);
 	else
@@ -773,7 +773,7 @@ static void test_seal_mprotect_two_vma_with_split(bool seal)
 
 	/* the third page is sealed. */
 	ret = sys_mprotect(ptr + 2 * page_size, page_size,
-			PROT_READ | PROT_WRITE);
+			PROT_READ | PROT_EXEC);
 	if (seal)
 		FAIL_TEST_IF_FALSE(ret < 0);
 	else
@@ -781,7 +781,7 @@ static void test_seal_mprotect_two_vma_with_split(bool seal)
 
 	/* the fouth page is not sealed. */
 	ret = sys_mprotect(ptr + 3 * page_size, page_size,
-			PROT_READ | PROT_WRITE);
+			PROT_READ | PROT_EXEC);
 	FAIL_TEST_IF_FALSE(!ret);
 
 	TEST_END_CHECK();
@@ -913,14 +913,14 @@ static void test_seal_mprotect_split(bool seal)
 	}
 
 	/* mprotect is sealed. */
-	ret = sys_mprotect(ptr, 2 * page_size, PROT_READ);
+	ret = sys_mprotect(ptr, 2 * page_size, PROT_READ | PROT_EXEC);
 	if (seal)
 		FAIL_TEST_IF_FALSE(ret < 0);
 	else
 		FAIL_TEST_IF_FALSE(!ret);
 
 
-	ret = sys_mprotect(ptr + 2 * page_size, 2 * page_size, PROT_READ);
+	ret = sys_mprotect(ptr + 2 * page_size, 2 * page_size, PROT_READ | PROT_EXEC);
 	if (seal)
 		FAIL_TEST_IF_FALSE(ret < 0);
 	else
