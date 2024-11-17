@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30e9d28a_a6a0f533",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3737380
+      },
+      "writtenOn": "2024-11-17T11:45:28Z",
+      "side": 1,
+      "message": "Same problem as with chromeos-6.6: \nEric Biggers: This broke kernel builds when !CONFIG_LRU_GEN because lru_raw_gen_from_flags() is undefined.  Can you fix this?  Thanks!\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5922296/comment/c2ed10ea_4f7202bf/\n\nThe same patch should work: 5980902: FIXUP: CHROMIUM: mm/mglru: Fix compilation with no MGLRU | https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5980902",
+      "revId": "d416410f364c9691e11040ebd517f73c24bc0f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
