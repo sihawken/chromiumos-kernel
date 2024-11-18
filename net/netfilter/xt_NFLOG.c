@@ -64,6 +64,7 @@ static void nflog_tg_destroy(const struct xt_tgdtor_param *par)
 	nf_logger_put(par->family, NF_LOG_TYPE_ULOG);
 }
 
+<<<<<<< HEAD   (5e77da Merge "CHROMIUM: Merge 'v6.6.58' into chromeos-6.6" into chr)
 static struct xt_target nflog_tg_reg __read_mostly = {
 	.name       = "NFLOG",
 	.revision   = 0,
@@ -73,6 +74,31 @@ static struct xt_target nflog_tg_reg __read_mostly = {
 	.target     = nflog_tg,
 	.targetsize = sizeof(struct xt_nflog_info),
 	.me         = THIS_MODULE,
+=======
+static struct xt_target nflog_tg_reg[] __read_mostly = {
+	{
+		.name       = "NFLOG",
+		.revision   = 0,
+		.family     = NFPROTO_IPV4,
+		.checkentry = nflog_tg_check,
+		.destroy    = nflog_tg_destroy,
+		.target     = nflog_tg,
+		.targetsize = sizeof(struct xt_nflog_info),
+		.me         = THIS_MODULE,
+	},
+#if IS_ENABLED(CONFIG_IP6_NF_IPTABLES)
+	{
+		.name       = "NFLOG",
+		.revision   = 0,
+		.family     = NFPROTO_IPV6,
+		.checkentry = nflog_tg_check,
+		.destroy    = nflog_tg_destroy,
+		.target     = nflog_tg,
+		.targetsize = sizeof(struct xt_nflog_info),
+		.me         = THIS_MODULE,
+	},
+#endif
+>>>>>>> BRANCH (bf3af7 Linux 6.6.59)
 };
 
 static int __init nflog_tg_init(void)
