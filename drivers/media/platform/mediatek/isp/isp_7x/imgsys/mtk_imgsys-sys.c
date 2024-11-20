@@ -159,18 +159,20 @@ static void mtk_imgsys_notify(struct mtk_imgsys_request *req, uint64_t frm_owner
 	if (!mtk_imgsys_pipe_get_running_job(pipe, req->id))
 		goto out;
 
-	if (iparam->state != FRAME_STATE_HW_TIMEOUT)
+	if (iparam->state == FRAME_STATE_DONE)
 		vbf_state = VB2_BUF_STATE_DONE;
-	else
+	else if (iparam->state != FRAME_STATE_HW_TIMEOUT)
 		vbf_state = VB2_BUF_STATE_ERROR;
 
 	atomic_dec(&imgsys_dev->num_composing);
 
 	mtk_imgsys_hw_working_buf_free(imgsys_dev, req->working_buf);
 	req->working_buf = NULL;
-	if (vbf_state == VB2_BUF_STATE_DONE)
-		mtk_imgsys_pipe_job_finish(req, vbf_state);
+
 	mtk_imgsys_pipe_remove_job(req);
+	/* Not setting the VB status allows us to accurately represent the timeout case.*/
+	if (iparam->state != FRAME_STATE_HW_TIMEOUT)
+		mtk_imgsys_pipe_job_finish(req, vbf_state);
 
 	wake_up(&imgsys_dev->flushing_waitq);
 	dev_dbg(imgsys_dev->dev,
@@ -241,6 +243,8 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 
 	if (swfrminfo_cb->hw_hang >= 0)
 		req->img_fparam.frameparam.state = FRAME_STATE_HW_TIMEOUT;
+	else
+		req->img_fparam.frameparam.state = FRAME_STATE_DONE;
 
 	mtk_imgsys_notify(req, swfrminfo_cb->frm_owner);
 

@@ -20,6 +20,7 @@
 
 #define FRAME_STATE_INIT		0
 #define FRAME_STATE_HW_TIMEOUT		1
+#define FRAME_STATE_DONE		2
 
 struct mtk_imgsys_hw_working_buf {
 	struct singlenode_desc_norm *sd_norm;
