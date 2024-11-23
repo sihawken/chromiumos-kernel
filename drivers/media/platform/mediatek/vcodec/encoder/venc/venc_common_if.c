@@ -5,6 +5,7 @@
 
 #include "../mtk_vcodec_enc.h"
 #include "../mtk_vcodec_enc_drv.h"
+#include "../mtk_vcodec_enc_dvfs.h"
 #include "../venc_drv_base.h"
 #include "../venc_drv_if.h"
 #include "../venc_vpu_if.h"
@@ -188,6 +189,8 @@ static int venc_init(struct mtk_vcodec_enc_ctx *ctx)
 		kfree(inst);
 	else
 		ctx->drv_handle = inst;
+
+	mtk_venc_fill_dvfs_param(inst->ctx->dev, inst->vsi->data.config_data);
 
 	return ret;
 }

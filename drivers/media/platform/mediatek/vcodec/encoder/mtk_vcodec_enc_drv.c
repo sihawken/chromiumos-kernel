@@ -10,6 +10,7 @@
 #include <linux/irq.h>
 #include <linux/module.h>
 #include <linux/of.h>
+#include <linux/of_address.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
 #include <media/v4l2-event.h>
@@ -233,6 +234,33 @@ static const struct v4l2_file_operations mtk_vcodec_fops = {
 	.mmap		= v4l2_m2m_fop_mmap,
 };
 
+static void __iomem *mtk_venc_get_gcon(void)
+{
+	struct device_node *vencsys_node;
+	struct resource res;
+	void   __iomem *gcon = NULL;
+	int	   ret;
+
+	vencsys_node =
+		of_find_compatible_node(NULL, NULL,
+					"mediatek,mt8196-vencsys");
+	if (!vencsys_node) {
+		pr_err("No vencsys node\n");
+		return NULL;
+	}
+
+	ret = of_address_to_resource(vencsys_node, 0, &res);
+	if (ret) {
+		pr_err("Can't map vencsys registers\n");
+		goto out;
+	}
+
+	gcon = ioremap(res.start, resource_size(&res));
+out:
+	of_node_put(vencsys_node);
+	return gcon;
+}
+
 static int mtk_vcodec_probe(struct platform_device *pdev)
 {
 	struct mtk_vcodec_enc_dev *dev;
@@ -302,9 +330,13 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 		goto err_res;
 	}
 
+	dev->venc_gcon = mtk_venc_get_gcon();
+	// dev->venc_mmpc = ioremap(0x31a90000, 0x1000);
+
 	mutex_init(&dev->enc_mutex);
 	mutex_init(&dev->dev_mutex);
 	mutex_init(&dev->dev_ctx_lock);
+	mutex_init(&dev->dvfs_mux);
 	spin_lock_init(&dev->irqlock);
 
 	snprintf(dev->v4l2_dev.name, sizeof(dev->v4l2_dev.name), "%s",
@@ -362,6 +394,9 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 	}
 
 	mtk_vcodec_dbgfs_init(dev, true);
+
+	mtk_venc_prepare_dvfs(dev);
+	mtk_venc_prepare_emi_bw(dev);
 	dev_dbg(&pdev->dev,  "[MTK VCODEC] encoder %d registered as /dev/video%d",
 		dev->venc_pdata->core_id, vfd_enc->num);
 
@@ -476,12 +511,17 @@ static void mtk_vcodec_enc_remove(struct platform_device *pdev)
 {
 	struct mtk_vcodec_enc_dev *dev = platform_get_drvdata(pdev);
 
+	mtk_venc_unprepare_dvfs(dev);
+
 	destroy_workqueue(dev->encode_workqueue);
 	if (dev->m2m_dev_enc)
 		v4l2_m2m_release(dev->m2m_dev_enc);
 
 	if (dev->vfd_enc)
 		video_unregister_device(dev->vfd_enc);
+
+	if (dev->venc_gcon)
+		iounmap(dev->venc_gcon);
 
 	mtk_vcodec_dbgfs_deinit(&dev->dbgfs);
 	v4l2_device_unregister(&dev->v4l2_dev);
