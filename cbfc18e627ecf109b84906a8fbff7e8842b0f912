@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88d00e1a_a32c1f53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-11-25T21:31:32Z",
+      "side": 1,
+      "message": "spelling: `usb_capability`",
+      "revId": "cbfc18e627ecf109b84906a8fbff7e8842b0f912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
