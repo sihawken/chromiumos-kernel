@@ -51,6 +51,24 @@
       "message": "Can you respin with `FROMGIT`?",
       "revId": "f099d6ce7498a3465a06ec6302139a2e0ea26af6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d577fce_64f7f46b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-11-26T06:13:14Z",
+      "side": 1,
+      "message": "We still have this opened, and 5.10 seems to outdated to apply the upstreamed 19cb6058620. I think we should just take this one.\n\nCamera team suspects this causes b/374657378 as the HW venc regressed.\n\nwenst@ WDYT?",
+      "parentUuid": "c02d2dda_cc232ae1",
+      "revId": "f099d6ce7498a3465a06ec6302139a2e0ea26af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
