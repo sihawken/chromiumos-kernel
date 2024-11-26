@@ -69,6 +69,24 @@
       "parentUuid": "c02d2dda_cc232ae1",
       "revId": "f099d6ce7498a3465a06ec6302139a2e0ea26af6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f73a74cd_dbf7dc9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-11-26T06:18:47Z",
+      "side": 1,
+      "message": "It was merged upstream, so we should update the commit metadata, essentially treating it as a backport.",
+      "parentUuid": "4d577fce_64f7f46b",
+      "revId": "f099d6ce7498a3465a06ec6302139a2e0ea26af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
