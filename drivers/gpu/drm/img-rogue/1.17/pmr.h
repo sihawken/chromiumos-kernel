@@ -738,6 +738,10 @@ PMRGetUID(PMR *psPMR,
 IMG_BOOL
 PMR_IsZombie(const PMR *psPMR);
 
+
+IMG_BOOL
+PMR_SetExclusiveUse(PMR *psPMR, IMG_BOOL bFlag);
+
 /*
  * PMRMarkForDeferFree
  *
