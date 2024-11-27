@@ -21,6 +21,7 @@
 #include <linux/swap.h>
 #include <linux/splice.h>
 #include <linux/sched.h>
+#include <linux/sched/sysctl.h>
 
 MODULE_ALIAS_MISCDEV(FUSE_MINOR);
 MODULE_ALIAS("devname:fuse");
@@ -368,11 +369,24 @@ static void request_wait_answer(struct fuse_req *req)
 	int err;
 
 	if (!fc->no_interrupt) {
-		/* Any signal may interrupt this */
-		err = wait_event_interruptible(req->waitq,
+		/* We can use CONFIG_DEFAULT_HUNG_TASK_TIMEOUT here */
+		unsigned long hang_check = sysctl_hung_task_timeout_secs;
+
+		if (hang_check) {
+			/* Any signal or timeout may interrupt this */
+			err = wait_event_interruptible_timeout(req->waitq,
+					test_bit(FR_FINISHED, &req->flags),
+					hang_check * (HZ/2));
+			if (err > 0)
+				return;
+		} else {
+			/* Any signal may interrupt this */
+			err = wait_event_interruptible(req->waitq,
 					test_bit(FR_FINISHED, &req->flags));
-		if (!err)
-			return;
+
+			if (!err)
+				return;
+		}
 
 		set_bit(FR_INTERRUPTED, &req->flags);
 		/* matches barrier in fuse_dev_do_read() */
