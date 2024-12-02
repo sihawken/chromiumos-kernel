@@ -539,7 +539,7 @@
 	};
 
 	thermal_zones: thermal-zones {
-		cpu_little1 {
+		cpu-little0-thermal {
 			polling-delay = <0>; /* milliseconds */
 			polling-delay-passive = <0>; /* milliseconds */
 			thermal-sensors = <&lvtsmcu 0>;
@@ -553,7 +553,7 @@
 			};
 		};
 
-		cpu_little2 {
+		cpu-little1-thermal {
 			polling-delay = <0>; /* milliseconds */
 			polling-delay-passive = <0>; /* milliseconds */
 			thermal-sensors = <&lvtsmcu 1>;
@@ -567,7 +567,7 @@
 			};
 		};
 
-		cpu_little3 {
+		cpu-little2-thermal {
 			polling-delay = <0>; /* milliseconds */
 			polling-delay-passive = <0>; /* milliseconds */
 			thermal-sensors = <&lvtsmcu 2>;
@@ -581,7 +581,7 @@
 			};
 		};
 
-		cpu_little4 {
+		cpu-little3-thermal {
 			polling-delay = <0>; /* milliseconds */
 			polling-delay-passive = <0>; /* milliseconds */
 			thermal-sensors = <&lvtsmcu 3>;
@@ -595,7 +595,7 @@
 			};
 		};
 
-		cpu_big0 {
+		cpu-big0-thermal {
 			polling-delay = <0>; /* milliseconds */
 			polling-delay-passive = <0>; /* milliseconds */
 			thermal-sensors = <&lvtsmcu 4>;
@@ -609,7 +609,7 @@
 			};
 		};
 
-		cpu_big1 {
+		cpu-big1-thermal {
 			polling-delay = <0>; /* milliseconds */
 			polling-delay-passive = <0>; /* milliseconds */
 			thermal-sensors = <&lvtsmcu 5>;
@@ -623,7 +623,7 @@
 			};
 		};
 
-		apu {
+		apu-thermal {
 			polling-delay = <0>; /* milliseconds */
 			polling-delay-passive = <0>; /* milliseconds */
 			thermal-sensors = <&lvtsap 0>;
@@ -637,7 +637,7 @@
 			};
 		};
 
-		gpu1 {
+		gpu-thermal {
 			polling-delay = <0>; /* milliseconds */
 			polling-delay-passive = <0>; /* milliseconds */
 			thermal-sensors = <&lvtsap 1>;
@@ -651,7 +651,7 @@
 			};
 		};
 
-		gpu2 {
+		gpu1-thermal {
 			polling-delay = <0>; /* milliseconds */
 			polling-delay-passive = <0>; /* milliseconds */
 			thermal-sensors = <&lvtsap 2>;
@@ -665,7 +665,7 @@
 			};
 		};
 
-		soc1 {
+		adsp-thermal {
 			polling-delay = <0>; /* milliseconds */
 			polling-delay-passive = <0>; /* milliseconds */
 			thermal-sensors = <&lvtsap 3>;
@@ -679,7 +679,7 @@
 			};
 		};
 
-		soc2 {
+		vdo-thermal {
 			polling-delay = <0>; /* milliseconds */
 			polling-delay-passive = <0>; /* milliseconds */
 			thermal-sensors = <&lvtsap 4>;
@@ -693,7 +693,7 @@
 			};
 		};
 
-		soc3 {
+		infra-thermal {
 			polling-delay = <0>; /* milliseconds */
 			polling-delay-passive = <0>; /* milliseconds */
 			thermal-sensors = <&lvtsap 5>;
@@ -707,7 +707,7 @@
 			};
 		};
 
-		cam1 {
+		cam1-thermal {
 			polling-delay = <0>; /* milliseconds */
 			polling-delay-passive = <0>; /* milliseconds */
 			thermal-sensors = <&lvtsap 6>;
@@ -721,7 +721,7 @@
 			};
 		};
 
-		cam2 {
+		cam2-thermal {
 			polling-delay = <0>; /* milliseconds */
 			polling-delay-passive = <0>; /* milliseconds */
 			thermal-sensors = <&lvtsap 7>;
