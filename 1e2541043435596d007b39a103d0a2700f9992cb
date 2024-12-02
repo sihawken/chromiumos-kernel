@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0b85e8b_37ce2ad6",
+        "filename": "drivers/gpu/drm/i915/gt/intel_ggtt.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2024-12-02T15:41:50Z",
+      "side": 1,
+      "message": "I asked about this upstream but it\u0027s unclear to me why it\u0027s safe to do __i915_vma_evict if the vma is potentially still bound",
+      "revId": "1e2541043435596d007b39a103d0a2700f9992cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
