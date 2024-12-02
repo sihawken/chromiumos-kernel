@@ -13,18 +13,18 @@
 #include <linux/slab.h>
 #include <linux/thermal.h>
 
+struct thermal_zone_device *tzd_cpu_little0;
 struct thermal_zone_device *tzd_cpu_little1;
 struct thermal_zone_device *tzd_cpu_little2;
 struct thermal_zone_device *tzd_cpu_little3;
-struct thermal_zone_device *tzd_cpu_little4;
 struct thermal_zone_device *tzd_cpu_big0;
 struct thermal_zone_device *tzd_cpu_big1;
 struct thermal_zone_device *tzd_apu;
+struct thermal_zone_device *tzd_gpu;
 struct thermal_zone_device *tzd_gpu1;
-struct thermal_zone_device *tzd_gpu2;
-struct thermal_zone_device *tzd_soc1;
-struct thermal_zone_device *tzd_soc2;
-struct thermal_zone_device *tzd_soc3;
+struct thermal_zone_device *tzd_adsp;
+struct thermal_zone_device *tzd_vdo;
+struct thermal_zone_device *tzd_infra;
 struct thermal_zone_device *tzd_cam1;
 struct thermal_zone_device *tzd_cam2;
 
@@ -32,6 +32,10 @@ static int vtemp_get_temp(struct thermal_zone_device *tz, int *temp)
 {
 	int tz_temp0 = 0;
 	int tz_temp_max = 0;
+
+	thermal_zone_get_temp(tzd_cpu_little0, &tz_temp0);
+	if (tz_temp0 > tz_temp_max)
+		tz_temp_max = tz_temp0;
 
 	thermal_zone_get_temp(tzd_cpu_little1, &tz_temp0);
 	if (tz_temp0 > tz_temp_max)
@@ -42,10 +46,6 @@ static int vtemp_get_temp(struct thermal_zone_device *tz, int *temp)
 		tz_temp_max = tz_temp0;
 
 	thermal_zone_get_temp(tzd_cpu_little3, &tz_temp0);
-	if (tz_temp0 > tz_temp_max)
-		tz_temp_max = tz_temp0;
-
-	thermal_zone_get_temp(tzd_cpu_little4, &tz_temp0);
 	if (tz_temp0 > tz_temp_max)
 		tz_temp_max = tz_temp0;
 
@@ -61,23 +61,23 @@ static int vtemp_get_temp(struct thermal_zone_device *tz, int *temp)
 	if (tz_temp0 > tz_temp_max)
 		tz_temp_max = tz_temp0;
 
+	thermal_zone_get_temp(tzd_gpu, &tz_temp0);
+	if (tz_temp0 > tz_temp_max)
+		tz_temp_max = tz_temp0;
+
 	thermal_zone_get_temp(tzd_gpu1, &tz_temp0);
 	if (tz_temp0 > tz_temp_max)
 		tz_temp_max = tz_temp0;
 
-	thermal_zone_get_temp(tzd_gpu2, &tz_temp0);
+	thermal_zone_get_temp(tzd_adsp, &tz_temp0);
 	if (tz_temp0 > tz_temp_max)
 		tz_temp_max = tz_temp0;
 
-	thermal_zone_get_temp(tzd_soc1, &tz_temp0);
+	thermal_zone_get_temp(tzd_vdo, &tz_temp0);
 	if (tz_temp0 > tz_temp_max)
 		tz_temp_max = tz_temp0;
 
-	thermal_zone_get_temp(tzd_soc2, &tz_temp0);
-	if (tz_temp0 > tz_temp_max)
-		tz_temp_max = tz_temp0;
-
-	thermal_zone_get_temp(tzd_soc3, &tz_temp0);
+	thermal_zone_get_temp(tzd_infra, &tz_temp0);
 	if (tz_temp0 > tz_temp_max)
 		tz_temp_max = tz_temp0;
 
@@ -105,20 +105,20 @@ static int vtemp_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct thermal_zone_device *tzdev;
 
-	tzd_cpu_little1 = thermal_zone_get_zone_by_name("cpu_little1");
-	tzd_cpu_little2 = thermal_zone_get_zone_by_name("cpu_little2");
-	tzd_cpu_little3 = thermal_zone_get_zone_by_name("cpu_little3");
-	tzd_cpu_little4 = thermal_zone_get_zone_by_name("cpu_little4");
-	tzd_cpu_big0 = thermal_zone_get_zone_by_name("cpu_big0");
-	tzd_cpu_big1 = thermal_zone_get_zone_by_name("cpu_big1");
-	tzd_apu = thermal_zone_get_zone_by_name("apu");
-	tzd_gpu1 = thermal_zone_get_zone_by_name("gpu1");
-	tzd_gpu2 = thermal_zone_get_zone_by_name("gpu2");
-	tzd_soc1 = thermal_zone_get_zone_by_name("soc1");
-	tzd_soc2 = thermal_zone_get_zone_by_name("soc2");
-	tzd_soc3 = thermal_zone_get_zone_by_name("soc3");
-	tzd_cam1 = thermal_zone_get_zone_by_name("cam1");
-	tzd_cam2 = thermal_zone_get_zone_by_name("cam2");
+	tzd_cpu_little0 = thermal_zone_get_zone_by_name("cpu-little0-thermal");
+	tzd_cpu_little1 = thermal_zone_get_zone_by_name("cpu-little1-thermal");
+	tzd_cpu_little2 = thermal_zone_get_zone_by_name("cpu-little2-thermal");
+	tzd_cpu_little3 = thermal_zone_get_zone_by_name("cpu-little3-thermal");
+	tzd_cpu_big0 = thermal_zone_get_zone_by_name("cpu-big0-thermal");
+	tzd_cpu_big1 = thermal_zone_get_zone_by_name("cpu-big1-thermal");
+	tzd_apu = thermal_zone_get_zone_by_name("apu-thermal");
+	tzd_gpu = thermal_zone_get_zone_by_name("gpu-thermal");
+	tzd_gpu1 = thermal_zone_get_zone_by_name("gpu1-thermal");
+	tzd_adsp = thermal_zone_get_zone_by_name("adsp-thermal");
+	tzd_vdo = thermal_zone_get_zone_by_name("vdo-thermal");
+	tzd_infra = thermal_zone_get_zone_by_name("infra-thermal");
+	tzd_cam1 = thermal_zone_get_zone_by_name("cam1-thermal");
+	tzd_cam2 = thermal_zone_get_zone_by_name("cam2-thermal");
 
 	tzdev = devm_thermal_of_zone_register(dev, 0,
 			NULL, &vtemp_ops);
