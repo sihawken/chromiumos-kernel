@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f096689_10d96683",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2024-12-02T14:44:18Z",
+      "side": 1,
+      "message": "```\n/mnt/host/source/src/third_party/kernel/v5.4/net/vmw_vsock/virtio_transport_common.c:1006:37: error: \n      use of undeclared identifier \u0027skb\u0027; did you mean \u0027sk\u0027?\n 1006 |                 virtio_transport_reset_no_sock(t, skb);\n      |                                                   ^~~\n      |                                                   sk\n/mnt/host/source/src/third_party/kernel/v5.4/net/vmw_vsock/virtio_transport_common.c:984:43: note: \n      \u0027sk\u0027 declared here\n  984 | virtio_transport_recv_listen(struct sock *sk, struct virtio_vsock_pkt *pkt,\n      |                                           ^\n1 error generated.\nmake[3]: *** [/mnt/host/source/src/third_party/kernel/v5.4/scripts/Makefile.build:261: net/vmw_vsock/virtio_transport_common.o] Error 1\n```",
+      "revId": "9f5ed04cd8e1e62605b750342ba747861d6c0203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
