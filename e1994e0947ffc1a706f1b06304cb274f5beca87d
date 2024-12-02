@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca340d09_78eb5949",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-12-02T17:06:22Z",
+      "side": 1,
+      "message": "```\n/mnt/host/source/src/third_party/kernel/v6.6/drivers/gpu/drm/mediatek/mtk_disp_ovl.c:469:7: error: \n      use of undeclared identifier \u0027blend_mode\u0027; did you mean \u0027bad_mode\u0027?\n```\n\nPresumably needs commit 1f66fe62cc09 (\"drm/mediatek: Support \"None\" blending in OVL\")?",
+      "range": {
+        "startLine": 469,
+        "startChar": 6,
+        "endLine": 469,
+        "endChar": 16
+      },
+      "revId": "e1994e0947ffc1a706f1b06304cb274f5beca87d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
