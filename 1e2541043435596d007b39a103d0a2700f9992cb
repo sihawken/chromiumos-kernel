@@ -16,6 +16,24 @@
       "message": "I asked about this upstream but it\u0027s unclear to me why it\u0027s safe to do __i915_vma_evict if the vma is potentially still bound",
       "revId": "1e2541043435596d007b39a103d0a2700f9992cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96f16c95_623b16ae",
+        "filename": "drivers/gpu/drm/i915/gt/intel_ggtt.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2024-12-03T14:24:16Z",
+      "side": 1,
+      "message": "Responses upstream from Ville:\n```\nIt looked to me like __i915_vma_unbind() pretty much just calls\n__i915_vma_evict() anyway, and the sync stuff shouldn\u0027t matter\nhere.\n\nHmm, I suppose there is that vma-\u003enode handling that might screw\nus over somehow. I\u0027ll need to check what that actually does.\n```\n\nand\n\n```\nAh, we do drm_mm_remove_node(\u0026vma-\u003enode) manually anyway here.\nThat explains why it doesn\u0027t blow up later in vma_insert().\nSo yeah, this kinda just looks like a hand rolled vma_unbind()\nmore or less. Why it doesn\u0027t just call the whole thing I\ndon\u0027t know.\n```",
+      "parentUuid": "f0b85e8b_37ce2ad6",
+      "revId": "1e2541043435596d007b39a103d0a2700f9992cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
