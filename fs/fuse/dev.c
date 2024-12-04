@@ -21,9 +21,13 @@
 #include <linux/swap.h>
 #include <linux/splice.h>
 #include <linux/sched.h>
+#include <linux/kthread.h>
+#include <linux/sched/sysctl.h>
 
 MODULE_ALIAS_MISCDEV(FUSE_MINOR);
 MODULE_ALIAS("devname:fuse");
+
+#define FUSE_WATCHDOG_TIMEOUT (60 * HZ)
 
 /* Ordinary requests have even IDs, while interrupts IDs are odd */
 #define FUSE_INT_REQ_BIT (1ULL << 0)
@@ -40,6 +44,120 @@ static struct fuse_dev *fuse_get_dev(struct file *file)
 	return READ_ONCE(file->private_data);
 }
 
+static unsigned long fuse_watchdog_timeout(void)
+{
+	unsigned long hang_check = sysctl_hung_task_timeout_secs;
+
+	if (hang_check)
+		return hang_check * (HZ / 2);
+	return FUSE_WATCHDOG_TIMEOUT;
+}
+
+static bool request_expired(struct fuse_conn *fc, struct fuse_req *req)
+{
+	return time_after(jiffies, req->create_time + fuse_watchdog_timeout());
+}
+
+static int fuse_watchdog_fn(void *conn)
+{
+	struct fuse_conn *fc = (struct fuse_conn *)conn;
+	struct fuse_iqueue *fiq = &fc->iq;
+	struct fuse_req *req;
+	struct fuse_dev *fud;
+	struct fuse_pqueue *fpq;
+	bool expired = false;
+	int i;
+
+	while (!kthread_should_stop()) {
+		spin_lock(&fiq->lock);
+		req = list_first_entry_or_null(&fiq->pending, struct fuse_req,
+					       list);
+		if (req)
+			expired = request_expired(fc, req);
+		spin_unlock(&fiq->lock);
+		if (expired)
+			goto abort_conn;
+
+		spin_lock(&fc->bg_lock);
+		req = list_first_entry_or_null(&fc->bg_queue, struct fuse_req,
+					       list);
+		if (req)
+			expired = request_expired(fc, req);
+		spin_unlock(&fc->bg_lock);
+		if (expired)
+			goto abort_conn;
+
+		spin_lock(&fc->lock);
+		list_for_each_entry(fud, &fc->devices, entry) {
+			fpq = &fud->pq;
+			spin_lock(&fpq->lock);
+			req = list_first_entry_or_null(&fpq->io,
+						       struct fuse_req,
+						       list);
+			if (req && request_expired(fc, req))
+				goto fpq_abort;
+
+			for (i = 0; i < FUSE_PQ_HASH_SIZE; i++) {
+				req = list_first_entry_or_null(&fpq->processing[i],
+							       struct fuse_req,
+							       list);
+				if (req && request_expired(fc, req))
+					goto fpq_abort;
+			}
+			spin_unlock(&fpq->lock);
+		}
+		spin_unlock(&fc->lock);
+
+		schedule_timeout_interruptible(fuse_watchdog_timeout());
+	}
+
+	spin_lock(&fc->lock);
+	fc->watchdog = NULL;
+	spin_unlock(&fc->lock);
+
+	return 0;
+
+fpq_abort:
+	spin_unlock(&fpq->lock);
+	spin_unlock(&fc->lock);
+abort_conn:
+	spin_lock(&fc->lock);
+	fc->watchdog = NULL;
+	spin_unlock(&fc->lock);
+
+	pr_err("%s: connection timeout\n", current->comm);
+	fuse_abort_conn(fc);
+	return 0;
+}
+
+void init_fuse_watchdog(struct fuse_conn *fc)
+{
+	/* PIDs can have multiple connections, distinguish them */
+	static atomic_t num;
+
+	fc->watchdog = kthread_create(fuse_watchdog_fn, fc,
+				      "fusedog%d/%d",
+				      atomic_inc_return(&num),
+				      task_pid_nr(current));
+	if (!IS_ERR_OR_NULL(fc->watchdog))
+		wake_up_process(fc->watchdog);
+}
+
+void terminate_fuse_watchdog(struct fuse_conn *fc)
+{
+	struct task_struct *watchdog = NULL;
+
+	spin_lock(&fc->lock);
+	if (!IS_ERR_OR_NULL(fc->watchdog))
+		watchdog = get_task_struct(fc->watchdog);
+	spin_unlock(&fc->lock);
+
+	if (watchdog) {
+		kthread_stop(watchdog);
+		put_task_struct(watchdog);
+	}
+}
+
 static void fuse_request_init(struct fuse_mount *fm, struct fuse_req *req)
 {
 	INIT_LIST_HEAD(&req->list);
@@ -48,6 +166,7 @@ static void fuse_request_init(struct fuse_mount *fm, struct fuse_req *req)
 	refcount_set(&req->count, 1);
 	__set_bit(FR_PENDING, &req->flags);
 	req->fm = fm;
+	req->create_time = jiffies;
 }
 
 static struct fuse_req *fuse_request_alloc(struct fuse_mount *fm, gfp_t flags)
@@ -2127,6 +2246,8 @@ static void end_polls(struct fuse_conn *fc)
 void fuse_abort_conn(struct fuse_conn *fc)
 {
 	struct fuse_iqueue *fiq = &fc->iq;
+
+	terminate_fuse_watchdog(fc);
 
 	spin_lock(&fc->lock);
 	if (fc->connected) {
