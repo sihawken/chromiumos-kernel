@@ -51,6 +51,24 @@
       "parentUuid": "f0b85e8b_37ce2ad6",
       "revId": "1e2541043435596d007b39a103d0a2700f9992cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b32469_7714b648",
+        "filename": "drivers/gpu/drm/i915/gt/intel_ggtt.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1301988
+      },
+      "writtenOn": "2024-12-05T08:35:46Z",
+      "side": 1,
+      "message": "Marking resolved as per Ville comment on main patch thread.",
+      "parentUuid": "96f16c95_623b16ae",
+      "revId": "1e2541043435596d007b39a103d0a2700f9992cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
