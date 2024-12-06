@@ -5,6 +5,7 @@
 
 /dts-v1/;
 #include "mt8196-rauru.dtsi"
+#include <dt-bindings/thermal/thermal.h>
 
 / {
 	pp3300_edp_x: regulator-pp3300-edp-x {
@@ -54,6 +55,8 @@
 };
 
 &cros_ec{
+	#thermal-sensor-cells = <1>;
+
 	keyboard-backlight {
 		compatible = "google,cros-kbd-led-backlight";
 	};
@@ -285,6 +288,127 @@ pp1800_tchscr: &mt6373_vsim1 {
 		mediatek,clk-provider = "cpu";
 		codec {
 			sound-dai = <&anx_bridge>;
+		};
+	};
+};
+
+&thermal_zones {
+	board-sensor {
+		polling-delay = <1000>; // 1. Use lower polling interval
+		polling-delay-passive = <1000>;
+		thermal-sensors = <&cros_ec 0>;/* 3.3v buck，差不多是板溫 */
+
+		trips {
+			board_trip_point_0: trip-point@0 { // idle
+				temperature = <38000>;
+				hysteresis = <2000>;
+				type = "passive";
+			};
+			board_trip_point_1: trip-point@1 { // 輕微 load
+				temperature = <47000>;
+				hysteresis = <2000>;
+				type = "passive";
+			};
+			// You can insert as many trip point as you like, but we suggest just start from 2 more trip points
+			board_trip_point_max: trip-point@3 { // max custom load
+				temperature = <51000>;
+				hysteresis = <2000>;
+				type = "passive";
+			};
+	};
+
+	cooling-maps {
+			map0 { // The idle cooling map, every cooling device here is with cooling level 0 to 0
+				trip = <&board_trip_point_0>;
+				cooling-device = <&cpu7 0 0>, <&cpu4 0 0>, <&cpu0 0 0>;
+			};
+			map1 {
+				trip = <&board_trip_point_1>;
+				cooling-device = <&cpu7 11 11>, <&cpu4 3 3>, <&cpu0 3 3>;
+			};
+			// Other cooling map that maps to your trips
+			map_max { // The max cooling map, every cooling device here is with cooling level MAX to MAX
+				trip = <&board_trip_point_max>;
+				cooling-device = <&cpu7 18 18>, <&cpu4 10 10>, <&cpu0 6 6>;
+			};
+		};
+	};
+
+	cpu-sensor {
+		polling-delay = <1000>;
+		polling-delay-passive = <1000>;
+		thermal-sensors = <&cros_ec 1>;/* CPU */
+
+		trips {
+			cpu_trip_point_0: trip-point@0 { // idle
+				temperature = <38000>;
+				hysteresis = <2000>;
+				type = "passive";
+			};
+			cpu_trip_point_1: trip-point@1 { // 輕微 load
+				temperature = <68000>;
+				hysteresis = <2000>;
+				type = "passive";
+			};
+			cpu_trip_point_max: trip-point@3 { // max custom load
+				temperature = <75000>;
+				hysteresis = <2000>;
+				type = "passive";
+			};
+	};
+
+	cooling-maps {
+			map0 {
+				trip = <&cpu_trip_point_0>;
+				cooling-device = <&cpu7 0 0>, <&cpu4 0 0>, <&cpu0 0 0>;
+			};
+			map1 {
+				trip = <&cpu_trip_point_1>;
+				cooling-device = <&cpu7 11 11>, <&cpu4 3 3>, <&cpu0 3 3>;
+			};
+			map_max {
+				trip = <&cpu_trip_point_max>;
+				cooling-device = <&cpu7 18 18>, <&cpu4 10 10>, <&cpu0 6 6>;
+			};
+		};
+	};
+
+	charger-sensor {
+		polling-delay = <1000>;
+		polling-delay-passive = <1000>;
+		thermal-sensors = <&cros_ec 2>;/* charger */
+
+		trips {
+			charger_trip_point_0: trip-point@0 { // idle
+				temperature = <38000>;
+				hysteresis = <2000>;
+				type = "passive";
+			};
+			charger_trip_point_1: trip-point@1 { // 輕微 load
+				temperature = <70000>;
+				hysteresis = <2000>;
+				type = "passive";
+			};
+			charger_trip_point_max: trip-point@3 { // max custom load
+				temperature = <78000>;
+				hysteresis = <2000>;
+				type = "passive";
+			};
+	};
+
+	cooling-maps {
+			map0 {
+				trip = <&charger_trip_point_0>;
+				cooling-device = <&cpu7 0 0>, <&cpu4 0 0>, <&cpu0 0 0>;
+			};
+			map1 {
+				trip = <&charger_trip_point_1>;
+				cooling-device = <&cpu7 11 11>, <&cpu4 3 3>, <&cpu0 3 3>;
+			};
+			map_max {
+				trip = <&charger_trip_point_max>;
+				cooling-device = <&cpu7 18 18>, <&cpu4 10 10>, <&cpu0 6 6>;
+			};
 		};
 	};
 };
