@@ -11,8 +11,6 @@
 #include <linux/of_device.h>
 #include <linux/pm_runtime.h>
 #include <linux/remoteproc.h>
-#include <linux/suspend.h>
-#include <linux/rtc.h>
 #include <linux/hashtable.h>
 //#include <linux/remoteproc/mtk_scp.h>
 #include <linux/videodev2.h>
@@ -31,8 +29,6 @@
 #include "mtk_imgsys-data.h"
 
 #define CLK_READY
-
-static struct device *imgsys_pm_dev;
 
 struct mtk_imgsys_larb_device {
 	struct device	*dev;
@@ -2684,7 +2680,6 @@ static int __maybe_unused mtk_imgsys_pm_suspend(struct device *dev)
 
 		return -EBUSY;
 	}
-#ifdef NEED_PM
 
 	if (pm_runtime_suspended(dev)) {
 		dev_info(dev, "%s: pm_runtime_suspended is true, no action\n",
@@ -2692,19 +2687,18 @@ static int __maybe_unused mtk_imgsys_pm_suspend(struct device *dev)
 		return 0;
 	}
 
-	ret = pm_runtime_put_sync(dev);
+	ret = pm_runtime_force_suspend(dev);
 	if (ret) {
-		dev_info(dev, "%s: pm_runtime_put_sync failed:(%d)\n",
+		dev_info(dev, "%s: pm_runtime_force_suspend failed:(%d)\n",
 			__func__, ret);
 		return ret;
 	}
-#endif
+
 	return 0;
 }
 
 static int __maybe_unused mtk_imgsys_pm_resume(struct device *dev)
 {
-#ifdef NEED_PM
 	int ret;
 
 	if (pm_runtime_suspended(dev)) {
@@ -2713,51 +2707,15 @@ static int __maybe_unused mtk_imgsys_pm_resume(struct device *dev)
 		return 0;
 	}
 
-	ret = pm_runtime_get_sync(dev);
+	ret = pm_runtime_force_resume(dev);
 	if (ret) {
-		dev_info(dev, "%s: pm_runtime_get_sync failed:(%d)\n",
+		dev_info(dev, "%s: pm_runtime_force_resume failed:(%d)\n",
 			__func__, ret);
 		return ret;
 	}
-#endif
+
 	return 0;
 }
-
-
-#if IS_ENABLED(CONFIG_PM)
-static int imgsys_pm_event(struct notifier_block *notifier,
-			unsigned long pm_event, void *unused)
-{
-	struct timespec64 ts;
-	struct rtc_time tm;
-
-	ktime_get_ts64(&ts);
-	rtc_time64_to_tm(ts.tv_sec, &tm);
-
-	switch (pm_event) {
-	case PM_HIBERNATION_PREPARE:
-		return NOTIFY_DONE;
-	case PM_RESTORE_PREPARE:
-		return NOTIFY_DONE;
-	case PM_POST_HIBERNATION:
-		return NOTIFY_DONE;
-	case PM_SUSPEND_PREPARE: /*enter suspend*/
-		mtk_imgsys_pm_suspend(imgsys_pm_dev);
-		return NOTIFY_DONE;
-	case PM_POST_SUSPEND:    /*after resume*/
-		mtk_imgsys_pm_resume(imgsys_pm_dev);
-		return NOTIFY_DONE;
-	}
-
-	return NOTIFY_OK;
-}
-
-static struct notifier_block imgsys_notifier_block = {
-	.notifier_call = imgsys_pm_event,
-	.priority = 0,
-};
-#endif
-
 
 static int mtk_imgsys_probe(struct platform_device *pdev)
 {
@@ -2912,20 +2870,12 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 	mtk_imgsys_mmqos_init(imgsys_dev);
 	#endif
 
-	//pm_runtime_set_autosuspend_delay(&pdev->dev, 3000);
-	//pm_runtime_use_autosuspend(&pdev->dev);
+	pm_runtime_set_autosuspend_delay(&pdev->dev, 3000);
+	pm_runtime_use_autosuspend(&pdev->dev);
 	pm_runtime_enable(&pdev->dev);
 	INIT_LIST_HEAD(&imgsys_dev->imgsys_users.list);
 	mutex_init(&imgsys_dev->imgsys_users.user_lock);
 
-	imgsys_pm_dev = &pdev->dev;
-#if IS_ENABLED(CONFIG_PM)
-	ret = register_pm_notifier(&imgsys_notifier_block);
-	if (ret) {
-		dev_info(imgsys_dev->dev, "failed to register notifier block.\n");
-		return ret;
-	}
-#endif
 	ret = platform_driver_register(&mtk_imgsys_larb_driver);
 	if (ret) {
 		dev_info(imgsys_dev->dev, "register mtk_imgsys_larb_driver fail\n");
@@ -3012,6 +2962,7 @@ static int __maybe_unused mtk_imgsys_runtime_resume(struct device *dev)
 }
 
 static const struct dev_pm_ops mtk_imgsys_pm_ops = {
+	SET_SYSTEM_SLEEP_PM_OPS(mtk_imgsys_pm_suspend, mtk_imgsys_pm_resume)
 	SET_RUNTIME_PM_OPS(mtk_imgsys_runtime_suspend,
 						mtk_imgsys_runtime_resume, NULL)
 };

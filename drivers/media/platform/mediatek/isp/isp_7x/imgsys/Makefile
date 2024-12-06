@@ -24,7 +24,8 @@ platforms/isp_71/modules/mtk_imgsys-dip.o \
 platforms/isp_71/modules/mtk_imgsys-traw.o \
 platforms/isp_71/modules/mtk_imgsys-pqdip.o \
 platforms/isp_71/modules/mtk_imgsys-wpe.o \
-platforms/isp_71/modules/mtk_imgsys-adl.o
+platforms/isp_71/modules/mtk_imgsys-adl.o \
+modules/mtk_imgsys-me.o
 
 obj-y += mtk_imgsys_util.o
 obj-y += mtk_imgsys_hw_isp.o

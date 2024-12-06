@@ -2353,7 +2353,8 @@
 					 <&larb11a>,
 					 <&larb11b>,
 					 <&larb11c>,
-					 <&larb15>;
+					 <&larb15>,
+					 <&larb12>;
 			iommus = <&vdo_iommu M4U_PORT_L9_IMGI_T1_A>,
 				 <&vdo_iommu M4U_PORT_L9_UFDI_T1_A>,
 				 <&vdo_iommu M4U_PORT_L9_IMGBI_T1_A>,
@@ -2843,7 +2844,10 @@
 				 <&imgsys_wpe1 CLK_IMGSYS_WPE1>,
 				 <&imgsys_wpe2 CLK_IMGSYS_WPE2>,
 				 <&imgsys_wpe3 CLK_IMGSYS_WPE3>,
-				 <&imgsys CLK_IMGSYS_MAIN_IPE>;
+				 <&imgsys CLK_IMGSYS_MAIN_IPE>,
+				 <&ipesys CLK_IPESYS_TOP>,
+				 <&ipesys CLK_IPE_ME>,
+				 <&ipesys CLK_IPE_SMI_LARB12>;
 
 			clock-names = "IMGSYS_CG_IMG_TRAW0",
 				      "IMGSYS_CG_IMG_TRAW1",
@@ -2861,7 +2865,10 @@
 				      "WPE1_CG_DIP1_WPE",
 				      "WPE2_CG_DIP1_WPE",
 				      "WPE3_CG_DIP1_WPE",
-				      "ME_CG_IPE";
+                                      "ME_CG_IPE",
+                                      "ME_CG_IPE_TOP",
+                                      "ME_CG",
+                                      "ME_CG_LARB12";
 
 			operating-points-v2 = <&opp_table_img>, <&opp_table_ipe>;
 			dvfsrc-vmm-supply = <&vmm_proxy_label>;
@@ -3327,7 +3334,7 @@
 				 <&vdo_iommu M4U_PORT_L11C_SMTO_T6_C>,
 				 <&vdo_iommu M4U_PORT_L11C_DBGO_T1_C>;
 		};
-
+#if 0
 		ipesys_me: ipesys_me@15320000 {
 			compatible = "mediatek,ipesys-me";
 			reg = <0 0x15320000 0 0x10000>;	/* IPESYS_ME */
@@ -3347,7 +3354,7 @@
 				"ME_CG_LARB12";
 
 		};
-
+#endif
 		aie: aie@15310000 {
 			compatible = "mediatek,mt8188-aie", "mediatek,aie-hw3.1";
 			reg = <0 0x15310000 0 0x1000>;

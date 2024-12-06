@@ -62,7 +62,16 @@ struct clk_bulk_data imgsys_isp7_clks[] = {
 	},
 	{
 		.id = "ME_CG_IPE"
-	}
+	},
+	{
+                .id = "ME_CG_IPE_TOP"
+        },
+	{
+                .id = "ME_CG"
+        },
+	{
+                .id = "ME_CG_LARB12"
+        }
 };
 
 #define MTK_IMGSYS_CLK_NUM	ARRAY_SIZE(imgsys_isp7_clks)

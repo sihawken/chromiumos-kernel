@@ -1093,6 +1093,10 @@ void clk_disable(struct clk *clk)
 		return;
 
 	clk_core_disable_lock(clk->core);
+	if ((clk->core->name) && (!strcmp(clk->core->name, "imgsys_main_ipe"))){
+     //dump_stack();
+        pr_err("[OOO][%s][%d]: %s enable count : %d, prepare count : %d\n",__FUNCTION__,__LINE__, clk->core->name, clk->core->enable_count, clk->core->prepare_count);
+    }
 }
 EXPORT_SYMBOL_GPL(clk_disable);
 
@@ -1254,10 +1258,16 @@ EXPORT_SYMBOL_GPL(clk_restore_context);
  */
 int clk_enable(struct clk *clk)
 {
+	int ret;
 	if (!clk)
 		return 0;
 
-	return clk_core_enable_lock(clk->core);
+	ret = clk_core_enable_lock(clk->core);
+    if ((clk->core->name) && (!strcmp(clk->core->name, "imgsys_main_ipe"))){
+     //dump_stack();
+        pr_err("[OOO][%s][%d]: %s enable count : %d, prepare count : %d\n",__FUNCTION__,__LINE__, clk->core->name, clk->core->enable_count, clk->core->prepare_count);
+    }
+	return ret;//clk_core_enable_lock(clk->core);
 }
 EXPORT_SYMBOL_GPL(clk_enable);
 
