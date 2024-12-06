@@ -32,15 +32,32 @@ static int mtk_devfreq_governor_get_target_freq(struct devfreq *df, unsigned lon
 
 static int mtk_devfreq_governor_event_handler(struct devfreq *devfreq, unsigned int event, void *data)
 {
-	int ret = 0;
+	switch (event) {
+	case DEVFREQ_GOV_START:
+		devfreq_monitor_start(devfreq);
+		break;
 
-	if (event == DEVFREQ_GOV_START) {
-		mutex_lock(&devfreq->lock);
-		ret = update_devfreq(devfreq);
-		mutex_unlock(&devfreq->lock);
+	case DEVFREQ_GOV_STOP:
+		devfreq_monitor_stop(devfreq);
+		break;
+
+	case DEVFREQ_GOV_UPDATE_INTERVAL:
+		devfreq_update_interval(devfreq, (unsigned int *)data);
+		break;
+
+	case DEVFREQ_GOV_SUSPEND:
+		devfreq_monitor_suspend(devfreq);
+		break;
+
+	case DEVFREQ_GOV_RESUME:
+		devfreq_monitor_resume(devfreq);
+		break;
+
+	default:
+		break;
 	}
 
-	return ret;
+	return 0;
 }
 
 struct devfreq_governor mtk_devfreq_governor_gpueb = {
@@ -68,15 +85,18 @@ static int mtk_devfreq_governor_target(struct device *dev, unsigned long *freq, 
 		!strcmp(devfreq->governor->name, DEVFREQ_GOV_SIMPLE_ONDEMAND)) {
 		gpufreq_fix_target_oppidx(TARGET_STACK, -1);
 		gpufreq_set_limit(TARGET_STACK, LIMIT_THERMAL_AP, freq_khz, GPUPPM_KEEP_IDX);
+		opp_idx = gpufreq_get_cur_oppidx(TARGET_STACK);
 	} else {
 		opp_idx = gpufreq_get_oppidx_by_freq(TARGET_STACK, freq_khz);
 		gpufreq_set_limit(TARGET_STACK, LIMIT_THERMAL_AP, freq_khz, GPUPPM_KEEP_IDX);
 		gpufreq_fix_target_oppidx(TARGET_STACK, opp_idx);
 	}
 
-	kbdev->current_nominal_freq = KHZ_TO_HZ(gpufreq_get_cur_freq(TARGET_STACK));
+	*freq = KHZ_TO_HZ(gpufreq_get_freq_by_idx(TARGET_STACK, opp_idx));
+	kbdev->current_nominal_freq = *freq;
+	kbdev->csf.ipa_control.cur_gpu_rate = *freq;
 
-	pr_info("@%s: governor=%s, freq=%lu, current_nominal_freq=%lu, opp_idx=%d\n",
+	dev_dbg(kbdev->dev, "@%s: governor=%s, freq=%lu, current_nominal_freq=%lu, opp_idx=%d\n",
 		__func__, devfreq->governor->name, *freq, kbdev->current_nominal_freq, opp_idx);
 #endif /* CONFIG_MTK_GPUFREQ_V2 */
 
@@ -102,9 +122,7 @@ static int mtk_common_devfreq_status(struct device *dev, struct devfreq_dev_stat
 
 void mtk_devfreq_governor_update_profile(struct devfreq_dev_profile *dp)
 {
-	dp->polling_ms = 0;
 	dp->target = mtk_devfreq_governor_target;
-	dp->get_dev_status = mtk_common_devfreq_status;
 	dp->get_cur_freq = mtk_common_devfreq_get_cur_freq;
 	dp->exit = NULL;
 }
