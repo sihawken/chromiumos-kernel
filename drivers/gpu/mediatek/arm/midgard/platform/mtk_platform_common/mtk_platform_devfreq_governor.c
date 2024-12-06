@@ -81,8 +81,7 @@ static int mtk_devfreq_governor_target(struct device *dev, unsigned long *freq, 
 	}
 
 #if defined(CONFIG_MTK_GPUFREQ_V2)
-	if (!strcmp(devfreq->governor->name, MTK_GPU_DEVFREQ_GOVERNOR_GPUEB) ||
-		!strcmp(devfreq->governor->name, DEVFREQ_GOV_SIMPLE_ONDEMAND)) {
+	if (!strcmp(devfreq->governor->name, MTK_GPU_DEVFREQ_GOVERNOR_GPUEB)) {
 		gpufreq_fix_target_oppidx(TARGET_STACK, -1);
 		gpufreq_set_limit(TARGET_STACK, LIMIT_THERMAL_AP, freq_khz, GPUPPM_KEEP_IDX);
 		opp_idx = gpufreq_get_cur_oppidx(TARGET_STACK);
