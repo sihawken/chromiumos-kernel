@@ -36,6 +36,13 @@
 /* Intel Bluetooth PCIe device id table */
 static const struct pci_device_id btintel_pcie_table[] = {
 	{ BTINTEL_PCI_DEVICE(0xA876, PCI_ANY_ID) },
+	{ BTINTEL_PCI_DEVICE(0xE476, PCI_ANY_ID) }, /* PTL FmP2 */
+	{ BTINTEL_PCI_DEVICE(0xE376, PCI_ANY_ID) }, /* PTL-H FmP2 C0 */
+	{ BTINTEL_PCI_DEVICE(0xD346, PCI_ANY_ID) }, /* NVL PCD-H (ScP2) */
+	{ BTINTEL_PCI_DEVICE(0x6E74, PCI_ANY_ID) }, /* NVL PCD-S (ScP2) */
+	{ BTINTEL_PCI_DEVICE(0x4D76, PCI_ANY_ID) }, /* WCL */
+	{ BTINTEL_PCI_DEVICE(0x2731, PCI_ANY_ID) }, /* BZP */
+	{ BTINTEL_PCI_DEVICE(0x2732, PCI_ANY_ID) }, /* PCP 2 */	
 	{ 0 }
 };
 MODULE_DEVICE_TABLE(pci, btintel_pcie_table);
