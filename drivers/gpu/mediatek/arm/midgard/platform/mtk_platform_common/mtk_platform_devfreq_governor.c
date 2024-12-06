@@ -136,13 +136,6 @@ int mtk_devfreq_init_freq_table(struct kbase_device *kbdev,
 
 	return 0;
 }
-
-int mtk_devfreq_get_cur_gpu_rate(u32 *freq_hz)
-{
-	int oppidx = gpufreq_get_cur_oppidx(TARGET_DEFAULT);
-	*freq_hz = KHZ_TO_HZ(gpufreq_get_freq_by_idx(TARGET_DEFAULT, oppidx));
-	return oppidx != -1 ? 0 : -1;
-}
 #endif /* CONFIG_MALI_MTK_DEVFREQ_ENABLE */
 
 int mtk_devfreq_governor_init(struct kbase_device *kbdev)

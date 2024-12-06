@@ -24,10 +24,6 @@
 #include "backend/gpu/mali_kbase_clk_rate_trace_mgr.h"
 #include "mali_kbase_csf_ipa_control.h"
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_GOVERNOR)
-#include <platform/mtk_platform_common/mtk_platform_devfreq_governor.h>
-#endif /* CONFIG_MALI_MTK_DEVFREQ_GOVERNOR */
-
 /*
  * Status flags from the STATUS register of the IPA Control interface.
  */
@@ -192,10 +188,6 @@ static inline void calc_prfcnt_delta(struct kbase_device *kbdev,
 	}
 
 	delta_value *= prfcnt->scaling_factor;
-
-#if IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_ENABLE)
-	mtk_devfreq_get_cur_gpu_rate(&kbdev->csf.ipa_control.cur_gpu_rate);
-#endif /* CONFIG_MALI_MTK_DEVFREQ_ENABLE */
 
 	if (kbdev->csf.ipa_control.cur_gpu_rate == 0) {
 		static bool warned;
