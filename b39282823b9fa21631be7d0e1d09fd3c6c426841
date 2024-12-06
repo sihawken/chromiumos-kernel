@@ -33,6 +33,74 @@
       "message": "I\u0027m fine landing this one.",
       "revId": "b39282823b9fa21631be7d0e1d09fd3c6c426841",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62d26ba0_21972f74",
+        "filename": "fs/fuse/dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-12-06T06:00:29Z",
+      "side": 1,
+      "message": "Should we have some handling for suspend/resume or it would just work?",
+      "revId": "b39282823b9fa21631be7d0e1d09fd3c6c426841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd1d6650_6c1dd8d7",
+        "filename": "fs/fuse/dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-12-06T06:00:29Z",
+      "side": 1,
+      "message": "Is there any guarantee that the value of fc-\u003econnected wouldn\u0027t change from here on? Or is it just kind of an opportunistic fast path to avoid going through all the spinlocks and list iterations below?",
+      "revId": "b39282823b9fa21631be7d0e1d09fd3c6c426841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa4ccaa5_e6469ac1",
+        "filename": "fs/fuse/dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-12-06T06:00:29Z",
+      "side": 1,
+      "message": "Is the request always sent to the userspace server immediately after it\u0027s init\u0027ed? (IOW, would there be no case where some code just initialized a request, but only queues it much later in time?)",
+      "revId": "b39282823b9fa21631be7d0e1d09fd3c6c426841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cded5db9_e58b567e",
+        "filename": "fs/fuse/inode.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-12-06T06:00:29Z",
+      "side": 1,
+      "message": "Any idea how many different connections we can have open at the same time in typical cases?",
+      "revId": "b39282823b9fa21631be7d0e1d09fd3c6c426841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
