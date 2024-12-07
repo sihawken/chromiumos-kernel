@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5850e822_e82b22f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-12-07T08:20:10Z",
+      "side": 1,
+      "message": "lovely\n\n```\n2024-12-07T07:24:07.513919Z INFO tast[11846]: platform.Drivefs: OOBE Dialogue subtitle: \"Sorry, your password could not be verified. Please try again.\\nCheck your keyboard layout and try again.\\nCould not mount cryptohome.\\nLearn more\\n\"\n2024-12-07T07:24:07.517411Z INFO tast[11846]: platform.Drivefs: Error at drivefs.go:46: Failed to start Chrome: login failed: failed to finish user login: waiting for OOBE to be dismissed failed\n```",
+      "revId": "1ecafb10fa0b206b842356f13a7062cea8061163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
