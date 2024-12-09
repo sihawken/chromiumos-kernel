@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aa81ae6_7bee17d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-12-09T17:12:56Z",
+      "side": 1,
+      "message": "This change is reverted because another change in the series makes it obsolete. Why are the other changes in that series not included here?",
+      "revId": "6c9dac1838ad987fcc79ecd174d77749909596ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
