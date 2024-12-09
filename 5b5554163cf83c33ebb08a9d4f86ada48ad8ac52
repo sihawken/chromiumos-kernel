@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "279c977b_7cceb117",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-09T00:05:47Z",
+      "side": 1,
+      "message": "Adding Hsin-Te to stamp this. We don\u0027t really have a device using it6505 in `chromeos-6.1` kernel, but let\u0027s still land this.",
+      "revId": "5b5554163cf83c33ebb08a9d4f86ada48ad8ac52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
