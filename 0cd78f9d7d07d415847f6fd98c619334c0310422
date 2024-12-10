@@ -63,6 +63,30 @@
       },
       "revId": "0cd78f9d7d07d415847f6fd98c619334c0310422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee5c526_4e8911df",
+        "filename": "drivers/gpu/drm/i915/i915_vma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-12-10T23:22:15Z",
+      "side": 1,
+      "message": "The stable merge commit you reference brought in `5e3eb862df9f9 drm/i915/vma: Fix UAF on destroy against retire race`, which differs from the original commit `0e45882ca829b drm/i915/vma: Fix UAF on destroy against retire race`.\n\nPlease apply the diff between the two commits as a separate change, perhaps with the FIXUP prefix: `FIXUP: drm/i915/vma: Fix UAF on destroy against retire race`, rather than squashing it into this patch, and make that change an ancestor of this change.",
+      "parentUuid": "cf53dd6a_e4d3ee72",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 33
+      },
+      "revId": "0cd78f9d7d07d415847f6fd98c619334c0310422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
