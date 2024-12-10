@@ -39,6 +39,30 @@
       },
       "revId": "0cd78f9d7d07d415847f6fd98c619334c0310422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf53dd6a_e4d3ee72",
+        "filename": "drivers/gpu/drm/i915/i915_vma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1529272
+      },
+      "writtenOn": "2024-12-10T16:52:51Z",
+      "side": 1,
+      "message": "Actually the patch you pointed out has been merged in kernel 6.6 from \nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5493863.\nIt didn\u0027t include this change, so I patch this change back.",
+      "parentUuid": "688e3ce2_ef1853bb",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 33
+      },
+      "revId": "0cd78f9d7d07d415847f6fd98c619334c0310422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
