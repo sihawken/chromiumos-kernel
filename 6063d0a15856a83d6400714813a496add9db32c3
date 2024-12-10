@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eac429d_29a472bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-10T07:16:11Z",
+      "side": 1,
+      "message": "Should we submit the UPSTREAM patches and the re-apply in the same relation chain?",
+      "revId": "6063d0a15856a83d6400714813a496add9db32c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
