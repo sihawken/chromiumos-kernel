@@ -52,6 +52,24 @@
       "parentUuid": "03599312_9dde9d23",
       "revId": "6063d0a15856a83d6400714813a496add9db32c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd66e9c_a051a5f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-10T07:53:37Z",
+      "side": 1,
+      "message": "Well I need to backport a change that touches both `corsola.dtsi` and `voltorb.dtsi`, and any MT8186 dts file that references `\u0026rt1019p` will fail to build. The patch is on it\u0027s way into the stable kernel, so I\u0027m trying to get ahead of it.",
+      "parentUuid": "638a024a_ebbad580",
+      "revId": "6063d0a15856a83d6400714813a496add9db32c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
