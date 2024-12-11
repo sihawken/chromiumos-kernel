@@ -87,6 +87,30 @@
       },
       "revId": "0cd78f9d7d07d415847f6fd98c619334c0310422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aef8fc94_39dd8920",
+        "filename": "drivers/gpu/drm/i915/i915_vma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1529272
+      },
+      "writtenOn": "2024-12-11T15:08:07Z",
+      "side": 1,
+      "message": "Understood, I have uploaded the `FIXUP: drm/i915/vma: Fix UAF on destroy against retire race` change for the diff between `5e3eb862df9f9 drm/i915/vma: Fix UAF on destroy against retire race` and `0e45882ca829b drm/i915/vma: Fix UAF on destroy against retire race`.\nPlease refer to this FIXUP change https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6088243/2. Have added you as the reviewer. Thanks.",
+      "parentUuid": "fee5c526_4e8911df",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 33
+      },
+      "revId": "0cd78f9d7d07d415847f6fd98c619334c0310422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
