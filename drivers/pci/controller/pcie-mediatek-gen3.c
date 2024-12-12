@@ -936,6 +936,8 @@ static int mtk_pcie_power_up(struct mtk_gen3_pcie *pcie)
 {
 	struct device *dev = pcie->dev;
 	int err;
+	void __iomem *phy_reg;
+	u32 val;
 
 	/* Downstream Component power up before RC */
 	if (!device_wakeup_path(pcie->dev)){
@@ -958,6 +960,26 @@ static int mtk_pcie_power_up(struct mtk_gen3_pcie *pcie)
 		dev_err(dev, "failed to power on PHY\n");
 		goto err_phy_on;
 	}
+
+	/* AMP: 2'b10, OFFSET: 2'b11 */
+	phy_reg = ioremap(0x11c20b00, 0x100);
+
+	val = readl_relaxed(phy_reg + 0x28);
+	val &= ~GENMASK(1, 0);
+	val |= 0x2;
+	writel_relaxed(val, phy_reg + 0x28);
+
+	val = readl_relaxed(phy_reg + 0x2c);
+	val &= ~GENMASK(31, 30);
+	val |= (0x3 << 30);
+	writel_relaxed(val, phy_reg + 0x2c);
+
+	dev_info(dev, "Adjust PCIe REFCLK AMP: 0x%x\n",
+		 readl_relaxed(phy_reg + 0x28));
+	dev_info(dev, "Adjust PCIe REFCLK OFFSET: 0x%x\n",
+		 readl_relaxed(phy_reg + 0x2c));
+
+	iounmap(phy_reg);
 
 	/* MAC power on and enable transaction layer clocks */
 	reset_control_deassert(pcie->mac_reset);
