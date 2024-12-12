@@ -1452,6 +1452,7 @@ static int btintel_pcie_setup_internal(struct hci_dev *hdev)
 	 * along.
 	 */
 	switch (INTEL_HW_VARIANT(ver_tlv.cnvi_bt)) {
+	case 0x1f:
 	case 0x1e:	/* BzrI */
 		/* Display version information of TLV type */
 		btintel_version_info_tlv(hdev, &ver_tlv);
