@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de8bf8b4_2197c6b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-12-12T05:45:30Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it make sense to just squash both FIXUP CLs for the same driver since they are both very small?",
+      "revId": "4f4ff33feb6f7796ba9aa527e0610744f314758d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
