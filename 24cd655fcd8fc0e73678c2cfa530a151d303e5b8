@@ -16,6 +16,24 @@
       "message": "```suggestion\nTEST\u003dCRAS and Camera services are working on brya\n```",
       "revId": "24cd655fcd8fc0e73678c2cfa530a151d303e5b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6431d05c_9aed0dd2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2024-12-12T14:56:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa4d2eca_9e3ab86c",
+      "revId": "24cd655fcd8fc0e73678c2cfa530a151d303e5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
