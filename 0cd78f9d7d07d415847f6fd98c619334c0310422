@@ -135,6 +135,30 @@
       },
       "revId": "0cd78f9d7d07d415847f6fd98c619334c0310422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a152431_1e5525d9",
+        "filename": "drivers/gpu/drm/i915/i915_vma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1529272
+      },
+      "writtenOn": "2024-12-12T13:33:37Z",
+      "side": 1,
+      "message": "Thanks for the suggestions, will keep this in mind when meeting the same situation.\n\nRegarding the change removed mentioned in comment#45(b:361021804), it is due to the commit Revert \"drm/i915: Remove extra multi-gt pm-references\" happening after the commit \"drm/i915: Remove extra multi-gt pm-references\" landed.　The initial multi-gt pm references brought in commit (\"drm/i915: Track gt pm wakerefs\").\nTherefore, with this change is sufficient. Hope this claries.",
+      "parentUuid": "fe56deba_8d3f6a87",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 33
+      },
+      "revId": "0cd78f9d7d07d415847f6fd98c619334c0310422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
