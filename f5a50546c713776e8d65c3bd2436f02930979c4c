@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c528555_9ded4951",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-13T08:11:51Z",
+      "side": 1,
+      "message": "Add BUG\u003d and UPSTREAM-TASK\u003d links",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 33
+      },
+      "revId": "f5a50546c713776e8d65c3bd2436f02930979c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
