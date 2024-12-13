@@ -52,6 +52,24 @@
       "parentUuid": "f17c39a8_e2f91993",
       "revId": "6c9dac1838ad987fcc79ecd174d77749909596ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f4dc91_5367b656",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529272
+      },
+      "writtenOn": "2024-12-13T02:42:34Z",
+      "side": 1,
+      "message": "\u003e Patch \"drm/i915/vma: Fix UAF on destroy against retire race\") already be merged into cros kernel 6.6 at this CL 0de600e8f70b (\"CHROMIUM: Merge \u0027v6.6.29\u0027 into chromeos-6.6\").\n\u003e And \"drm/i915: Remove extra multi-gt pm-references\" was reverted due to regression problem. That\u0027s why we don\u0027t include that patch. FYI.\n\u003e commit 749670a58d93 (\"Revert \"drm/i915: Remove extra multi-gt pm-references\"\").\nReferring the the upstream commit, the change of \ncommit 5e4e06e4087e (\"drm/i915: Track gt pm wakerefs\").",
+      "parentUuid": "f17c39a8_e2f91993",
+      "revId": "6c9dac1838ad987fcc79ecd174d77749909596ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
