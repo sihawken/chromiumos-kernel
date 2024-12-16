@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2385e4ff_6f246d39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-16T09:38:28Z",
+      "side": 1,
+      "message": "Looks good, just that you need to make sure Xavier know how to pick up your new change when pushing the latest ToT",
+      "revId": "e70a15d603650f32fc7a97c77d95590bed7dc3bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
