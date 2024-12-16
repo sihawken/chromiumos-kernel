@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d803aa_505932d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1515687
+      },
+      "writtenOn": "2024-12-16T08:13:15Z",
+      "side": 1,
+      "message": "Verified on geralt on android-desktop kernel, indeed it fixes the resume path.",
+      "revId": "239cb4aae709837c66379af308df5077eb5fc23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
