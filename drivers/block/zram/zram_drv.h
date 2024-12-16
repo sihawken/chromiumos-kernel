@@ -66,8 +66,12 @@ struct zram_table_entry {
 		unsigned long handle;
 		unsigned long element;
 	};
+<<<<<<< HEAD   (4b9032 Merge "CHROMIUM: Merge 'v6.6.65' into chromeos-6.6" into chr)
 	unsigned int flags;
 	spinlock_t lock;
+=======
+	unsigned long flags;
+>>>>>>> BRANCH (a66cdc Linux 6.6.66)
 #ifdef CONFIG_ZRAM_TRACK_ENTRY_ACTIME
 	ktime_t ac_time;
 #endif
