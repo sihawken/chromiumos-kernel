@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9428772_1ad71491",
+        "filename": "drivers/media/platform/qcom/venus/helpers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2024-12-17T05:51:51Z",
+      "side": 0,
+      "message": "This block was added to ChromeOS in [commit](https://source.chromium.org/chromiumos/_/chromium/chromiumos/third_party/kernel/+/9dab51ea679bf4991d737f033f406e494cb06e13:drivers/media/platform/qcom/venus/helpers.c;dlc\u003d3c04f090b90b8a4b30255268fd582e270430f785) which is not present in upstream kernel.",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 3
+      },
+      "revId": "8d53fa36d3d49ecbcdc08f7d501ea00ed7b66ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b01c73f9_fb58fda9",
+        "filename": "drivers/media/platform/qcom/venus/helpers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2024-12-17T05:51:51Z",
+      "side": 0,
+      "message": "Replaced with free_dpb_buf function in [this](https://source.chromium.org/chromiumos/_/chromium/chromiumos/third_party/kernel/+/9dab51ea679bf4991d737f033f406e494cb06e13:drivers/media/platform/qcom/venus/helpers.c;dlc\u003d3c04f090b90b8a4b30255268fd582e270430f785) commit.",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 13
+      },
+      "revId": "8d53fa36d3d49ecbcdc08f7d501ea00ed7b66ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b15db60_fb52d34a",
+        "filename": "drivers/media/platform/qcom/venus/venc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2024-12-17T05:51:51Z",
+      "side": 0,
+      "message": "Chromeos [commit](https://source.chromium.org/chromiumos/_/chromium/chromiumos/third_party/kernel/+/d53365bea5a5a25e8ff5f73b76791f8c54e406f3:drivers/media/platform/qcom/venus/venc.c;dlc\u003d826a5191eee43963ff8cdb26e3b9d442c820fe33)",
+      "range": {
+        "startLine": 1087,
+        "startChar": 1,
+        "endLine": 1095,
+        "endChar": 2
+      },
+      "revId": "8d53fa36d3d49ecbcdc08f7d501ea00ed7b66ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
