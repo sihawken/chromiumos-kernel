@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3957731_3edc5444",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-17T12:12:34Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed since the value of `vb2_v4l2_src` will be overwriten.",
+      "revId": "e6b0bb36d15a56dbea1a6bf842dbc69bc6e62d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
