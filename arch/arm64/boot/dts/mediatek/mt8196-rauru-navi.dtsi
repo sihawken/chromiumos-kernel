@@ -54,10 +54,68 @@
 };
 
 &cros_ec{
-	keyboard-backlight {
-		compatible = "google,cros-kbd-led-backlight";
+	#thermal-sensor-cells = <1>;
+	#cooling-cells = <2>;
+        keyboard-backlight {
+                compatible = "google,cros-kbd-led-backlight";
+        };
+};
+
+&thermal_zones {
+	charge-chip { /* <--- !the name must be charge-chip, this is to make the policy on this zone `step_wise` with the udev rule we added in comment#2 */
+		polling-delay = <5000>; /* milliseconds, check https://www.kernel.org/doc/Documentation/devicetree/bindings/thermal/thermal.txt */
+		polling-delay-passive = <5000>; /* milliseconds, check https://www.kernel.org/doc/Documentation/devicetree/bindings/thermal/thermal.txt */
+		thermal-governor = "step_wise";
+		thermal-sensors = <&cros_ec 0>; /* use <&cros_ec 0>, <&cros_ec 1>, etc. The number is the index of which thermal sensor on EC */
+						/* See comment#2, please use just 1 sensor here */
+
+		trips {
+			trip_point_0: trip-point@0 {
+				temperature = <30000>; /* milli celsius, check https://www.kernel.org/doc/Documentation/devicetree/bindings/thermal/thermal.txt */
+				hysteresis = <0>;
+				type = "passive";
+			};
+			trip_point_1: trip-point@1 {
+				temperature = <40000>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+			//trip_point_2: trip-point@2 {
+			//	temperature = <50000>;
+			//	hysteresis = <2000>;
+			//	type = "passive";
+			//};
+                        //trip_point_3: trip-point@3 {
+                        //        temperature = <55000>;
+                        //        hysteresis = <2000>;
+                        //        type = "passive";
+                        //};
+			/* <--- Add as much trip as needed */
+		};
+
+		cooling-maps {
+			map0 {
+				trip = <&trip_point_0>; /* refer to the label you created in the trip block */
+				cooling-device = <&cpu0 0 0>, <&cpu4 0 0>, <&cpu7 0 0>, <&apu_top_rpmsg 0 0>; /* specify the involved cooling devices, and their cooling level range in this trip */
+			};
+			map1 {
+				trip = <&trip_point_1>;
+				cooling-device = <&cpu0 0 0>, <&cpu4 0 0>, <&cpu7 0 0>, <&apu_top_rpmsg 0 10>, <&mali 0 49>;
+				//cooling-device = <&cpu0 0 18>, <&cpu4 0 22>, <&cpu7 0 28>, <&apusys_rv 0 10>;
+			};
+			//map2 {
+			//	trip = <&trip_point_2>;
+			//	cooling-device = <&cpu0 9 16>, <&cpu4 11 20>, <&cpu7 14 20>;
+			//};
+                        //map3 {
+                        //        trip = <&trip_point_3>;
+                        //        cooling-device = <&cpu0 16 18>, <&cpu4 20 22>, <&cpu7 20 28>;
+                        //};
+        	};
 	};
 };
+
+
 
 &i2c3 {
 	/delete-node/ tas2563@4c;

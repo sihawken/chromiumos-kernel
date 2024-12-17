@@ -2477,10 +2477,11 @@
 				mediatek,rpmsg-name = "apu-ctrl-rpmsg";
 			};
 
-			apu-top-rpmsg {
+			apu_top_rpmsg: apu-top-rpmsg {
 				compatible = "mediatek,aputop-rpmsg";
 				mediatek,rpmsg-name = "mtk_apu_pwr_ipi_tx";
 				operating-points-v2 = <&apu_opp_table>;
+				#cooling-cells = <2>;
 			};
 
 			apu-mdw-rpmsg {
