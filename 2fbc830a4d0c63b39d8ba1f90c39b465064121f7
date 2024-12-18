@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b849dd46_ae141dc3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-18T02:46:25Z",
+      "side": 1,
+      "message": "This is also wrong.",
+      "range": {
+        "startLine": 24,
+        "startChar": 27,
+        "endLine": 24,
+        "endChar": 67
+      },
+      "revId": "2fbc830a4d0c63b39d8ba1f90c39b465064121f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91893652_ffa4ca32",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -14,6 +37,24 @@
       "writtenOn": "2024-12-04T12:33:32Z",
       "side": 1,
       "message": "As I mentioned at b/379620640#comment1, this patch should be ported down with https://patchwork.kernel.org/project/dri-devel/patch/20240620-igt-v3-9-a9d62d2e2c7e@mediatek.com/ and https://patchwork.kernel.org/project/dri-devel/patch/20241016-color-v3-1-e0f5f44a72d8@chromium.org/.\n\nI guess you ended up squashing those two patches to this one when you resolve the conflicts, but this makes it pretty hard to review.\n\nPlease also include the two patches above.",
+      "revId": "2fbc830a4d0c63b39d8ba1f90c39b465064121f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5949e145_bf20ae66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-18T02:46:25Z",
+      "side": 1,
+      "message": "This is still not fixed in the latest patchset.",
+      "parentUuid": "91893652_ffa4ca32",
       "revId": "2fbc830a4d0c63b39d8ba1f90c39b465064121f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
