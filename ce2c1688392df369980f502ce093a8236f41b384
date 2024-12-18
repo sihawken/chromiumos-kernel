@@ -22,6 +22,30 @@
       },
       "revId": "ce2c1688392df369980f502ce093a8236f41b384",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "573004fc_0370d9bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1292633
+      },
+      "writtenOn": "2024-12-18T03:22:19Z",
+      "side": 1,
+      "message": "Where are other modifications? We want to apply the whole patch if possible.\n\u003d\u003e codebase is different, upstream patch base 6.x, but current branch base is 5.15,\nthere is no mtk_disp_ovl_adaptor.c file in 5.15 base forexmaple.\nand the modification in mtk_disp_ovl_adaptor.c is for other soc, that is ueseless for 8173 or 8186.\n\nthe upstream patch still not merged in linux, still in review status, backport is used for merged patch.\nfromlist tag is used for reviewing patches",
+      "parentUuid": "4dc8beec_4654cf52",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 117
+      },
+      "revId": "ce2c1688392df369980f502ce093a8236f41b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
