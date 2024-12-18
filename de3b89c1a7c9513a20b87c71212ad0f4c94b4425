@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "930638f5_7e2fc07f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-18T02:37:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3732f204_078d1651",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "de3b89c1a7c9513a20b87c71212ad0f4c94b4425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "380a7368_d2dab248",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1051d24_7cbb7d6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-18T02:37:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "380a7368_d2dab248",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 12
+      },
+      "revId": "de3b89c1a7c9513a20b87c71212ad0f4c94b4425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8292bcae_88e944a8",
@@ -60,6 +108,24 @@
       "writtenOn": "2024-12-04T12:20:31Z",
       "side": 1,
       "message": "Please include a `UPSTREAM-TASK` field to include the upstream tracking issue. Create on if we don\u0027t have one for this series.",
+      "revId": "de3b89c1a7c9513a20b87c71212ad0f4c94b4425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9f57c55_5c62a610",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-18T02:37:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8292bcae_88e944a8",
       "revId": "de3b89c1a7c9513a20b87c71212ad0f4c94b4425",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

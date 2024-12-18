@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dc8beec_4654cf52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-18T02:37:44Z",
+      "side": 1,
+      "message": "This doesn\u0027t look like a clean apply. The linked patch modifies 10 files while this FROMLIST patch only modifies 2.\n\n- Where are other modifications? We want to apply the whole patch if possible.\n- If you modified the patch to fix the conflict, please add `BACKPORT:` tag to the title and list the resolved conflicts in the commit messages.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 117
+      },
+      "revId": "ce2c1688392df369980f502ce093a8236f41b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
