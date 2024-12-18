@@ -46,6 +46,30 @@
       },
       "revId": "ce2c1688392df369980f502ce093a8236f41b384",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a0e6e7b_0bec1d20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-18T03:30:22Z",
+      "side": 1,
+      "message": "\u003e there is no mtk_disp_ovl_adaptor.c file in 5.15 base forexmaple.\n\nThanks for the explanation. In this case, please mentioned the resolved conflict in the commit message.\n\n\u003e and the modification in mtk_disp_ovl_adaptor.c is for other soc, that is ueseless for 8173 or 8186.\n\nEven if the modifications are not used for 8173 or 8186, we still want to pull them down to make the future maintenance easier. This could prevent conflits in future backports.\n\n\u003e the upstream patch still not merged in linux, still in review status, backport is used for merged patch.\n\u003e fromlist tag is used for reviewing patches\n\nIf you have resolved conflicts when you pull down FROMLIST patches, you should use `BACKPORT: FROMLIST:` to indicate that, and briefly describe the resolved conflicts in the commit message. Ref: https://www.chromium.org/chromium-os/developer-library/guides/kernel/kernel-development/#upstream-backport-fromlist-and-you",
+      "parentUuid": "573004fc_0370d9bf",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 117
+      },
+      "revId": "ce2c1688392df369980f502ce093a8236f41b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
