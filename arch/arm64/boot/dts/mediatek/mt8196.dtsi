@@ -6075,6 +6075,16 @@
 			status = "disabled";
 		};
 
+		vdisp-ctrl {
+			compatible = "mediatek,mt8196-vdisp-ctrl";
+			mm-hw-ccf-regmap = <&mm_hwv>;
+			clocks = <&disp_vdisp_ao_config_clk CLK_MM_V_DISP_VDISP_AO_CONFIG_DISP>,
+				 <&disp_vdisp_ao_config_clk CLK_MM_V_DISP_DPC_DISP>,
+				 <&disp_vdisp_ao_config_clk CLK_MM_V_SMI_SUB_SOMM0_SMI>;
+	                clock-names = "apb", "dpc", "smi-subcomm";
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_DISP_VCORE>;
+		};
+
 		thermal_zones: thermal-zones {
 			soc_max: soc_max {
 				polling-delay = <0>; /* milliseconds */
