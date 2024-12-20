@@ -1,0 +1,391 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d39fbe3f_b3a14d77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-20T11:17:35Z",
+      "side": 1,
+      "message": "This patch doesn\u0027t follow the existing upstream code, and I believe that\u0027s because your downstream code has diverged so far from the upstream.....\n\nbut on the other hand I believe there are many changes in the follow-up WIPs. Please reorganize them so each patch makes sense on its own - add a specific feature e.g. MST, fix particular bug(s), formatting/reordering etc. I hope that\u0027s what you\u0027re already working on.\n\nSince it\u0027s not a completely new or downstream driver, and it conflicts with the upstream one, I can\u0027t take this to our 6.6, even CHROMIUM, unless it\u0027s properly organized.\n\nAlso, please ask the original author of these code (maybe in your smartphone team) to upstream them....... or this will come back again in the next Chromebook projects.\n\nThis is a typical case of what\u0027s going to happen if someone just don\u0027t upstream and keep working on their own downstream version.",
+      "revId": "2efa2d7d0589b5229acce57cd8f5b7b86f6f89fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bef74ad_a9484a9e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-20T11:17:35Z",
+      "side": 1,
+      "message": "pretty sure you don\u0027t need this and many other headers here. Drop and recompile to make sure what are really needed",
+      "revId": "2efa2d7d0589b5229acce57cd8f5b7b86f6f89fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cda3ecb4_80261d32",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-20T11:17:35Z",
+      "side": 1,
+      "message": "keep them at the original position where upstream places them. Upstream code beats it to you, so upstream first next time.",
+      "revId": "2efa2d7d0589b5229acce57cd8f5b7b86f6f89fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "479fb094_a410ed37",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-20T11:17:35Z",
+      "side": 1,
+      "message": "Why not `\u003clinux/extcon.h\u003e`?  if you\u0027re using another driver\u0027s private header you\u0027re likely doing the wrong thing",
+      "revId": "2efa2d7d0589b5229acce57cd8f5b7b86f6f89fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e8fef71_477a420a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-20T11:17:35Z",
+      "side": 1,
+      "message": "use `GENMASK`",
+      "revId": "2efa2d7d0589b5229acce57cd8f5b7b86f6f89fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d31b875f_f752599c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-20T11:17:35Z",
+      "side": 1,
+      "message": "use `GENMASK`, apply to all `_MASK` macros",
+      "revId": "2efa2d7d0589b5229acce57cd8f5b7b86f6f89fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e68e1cff_fdb62147",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-20T11:17:35Z",
+      "side": 1,
+      "message": "all uppercase for macros",
+      "revId": "2efa2d7d0589b5229acce57cd8f5b7b86f6f89fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8c98aff_316578a8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-20T11:17:35Z",
+      "side": 1,
+      "message": "???  drop this. the usage is nonsense.",
+      "revId": "2efa2d7d0589b5229acce57cd8f5b7b86f6f89fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a72cbd16_0187abba",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-20T11:17:35Z",
+      "side": 1,
+      "message": "...? drop this",
+      "revId": "2efa2d7d0589b5229acce57cd8f5b7b86f6f89fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82a1afb6_87fa2e88",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-20T11:17:35Z",
+      "side": 1,
+      "message": "all uppercase",
+      "revId": "2efa2d7d0589b5229acce57cd8f5b7b86f6f89fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a246490a_41487d7c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-20T11:17:35Z",
+      "side": 1,
+      "message": "not used and duplicated",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 29
+      },
+      "revId": "2efa2d7d0589b5229acce57cd8f5b7b86f6f89fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9495722e_1a3f0748",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-20T11:17:35Z",
+      "side": 1,
+      "message": "I\u0027m 100% sure this will trigger the maintainers..... drop/rewrite ALL these and the associated blocks.\n\nIf some dead code doesn\u0027t belong here, delete them; if some are conditionally used on specific platforms, define a flag in platform data for checking.",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 31
+      },
+      "revId": "2efa2d7d0589b5229acce57cd8f5b7b86f6f89fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b987897_92906432",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-20T11:17:35Z",
+      "side": 1,
+      "message": "what\u0027s the point of having macros that simply map to existing functions...",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 63
+      },
+      "revId": "2efa2d7d0589b5229acce57cd8f5b7b86f6f89fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66e24a7b_0037584e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-20T11:17:35Z",
+      "side": 1,
+      "message": "Almost if not all these remapping macros makes no sense to me. drop and use the prototype directly",
+      "revId": "2efa2d7d0589b5229acce57cd8f5b7b86f6f89fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19ca1ae9_2ca2af31",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-20T11:17:35Z",
+      "side": 1,
+      "message": "drop `\u003d xxx` if they are sequential. applies to all the other enums",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 15
+      },
+      "revId": "2efa2d7d0589b5229acce57cd8f5b7b86f6f89fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d609b61_6ee91b06",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-20T11:17:35Z",
+      "side": 1,
+      "message": "makes no sense, at least this code will never be compiled here.",
+      "range": {
+        "startLine": 446,
+        "startChar": 0,
+        "endLine": 448,
+        "endChar": 6
+      },
+      "revId": "2efa2d7d0589b5229acce57cd8f5b7b86f6f89fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4055ce5a_12af07c4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-20T11:17:35Z",
+      "side": 1,
+      "message": "not used",
+      "revId": "2efa2d7d0589b5229acce57cd8f5b7b86f6f89fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25819a7b_00ea28c1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-20T11:17:35Z",
+      "side": 1,
+      "message": "Don\u0027t drop the struct in upstream and redefine your own one. follow upstream code to add your new changes, and upstream the code first next time.\n\nthe same applies to all other structs",
+      "revId": "2efa2d7d0589b5229acce57cd8f5b7b86f6f89fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ceb182_68b30bc0",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-20T11:17:35Z",
+      "side": 1,
+      "message": "if MT8196 can\u0027t reuse MT8195\u0027s input format, redefine its own. but not to delete MT8195\u0027s format.",
+      "revId": "2efa2d7d0589b5229acce57cd8f5b7b86f6f89fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d74eee98_e48a9846",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-20T11:17:35Z",
+      "side": 1,
+      "message": "???",
+      "revId": "2efa2d7d0589b5229acce57cd8f5b7b86f6f89fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aaa9e0e_c2d0bac2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-20T11:17:35Z",
+      "side": 1,
+      "message": "until reading this I noticed that many WIP follow-up has changed the code significantly... so *maybe* you\u0027ve already fixed some issues mentioned earlier, which would be nice if true.\n\nBut now the entire stack is just un-reviewable... I\u0027m not sure what you\u0027ve fixed. You need to reorganize all the WIPs and make them follow the existing code from upstream.\n\nI\u0027ll stop reading here.",
+      "revId": "2efa2d7d0589b5229acce57cd8f5b7b86f6f89fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

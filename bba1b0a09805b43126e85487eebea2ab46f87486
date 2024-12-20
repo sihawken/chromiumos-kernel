@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d5b9136_a1675122",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-20T11:17:35Z",
+      "side": 0,
+      "message": "I believe you copy-pasted the entire files so these code just get dropped. No, restore and follow these code to add your changes.",
+      "revId": "bba1b0a09805b43126e85487eebea2ab46f87486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
