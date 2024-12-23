@@ -16,6 +16,24 @@
       "message": "So if ret \u003d\u003d 0, which means success, the while loop will continue until something went wrong?",
       "revId": "eacf8eff5615253f213093ed75e30210daa1e10e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b25dc1_3889157d",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T08:39:43Z",
+      "side": 1,
+      "message": "I mean `while(!ret)` is equivalent to `while(1)` here",
+      "parentUuid": "9868ad5c_684233c5",
+      "revId": "eacf8eff5615253f213093ed75e30210daa1e10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
