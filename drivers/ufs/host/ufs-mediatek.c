@@ -27,6 +27,18 @@
 
 #include "ufs-mediatek.h"
 #include "ufs-mediatek-sip.h"
+#include "ufs-mediatek-sysfs.h"
+#include "../core/ufshcd-priv.h"
+
+#define UFS_WAKE_LOCK_TIMEOUT_MS	5000
+
+#if 1
+static void _ufs_mtk_smc(struct ufs_mtk_smc_arg s)
+{
+	arm_smccc_smc(MTK_SIP_UFS_CONTROL,
+		      s.cmd, s.v1, s.v2, s.v3, s.v4, s.v5, s.v6, s.res);
+	}
+#endif
 
 static int  ufs_mtk_config_mcq(struct ufs_hba *hba, bool irq);
 
@@ -959,6 +971,8 @@ static int ufs_mtk_init(struct ufs_hba *hba)
 
 	ufs_mtk_init_clocks(hba);
 
+	ufs_mtk_init_sysfs(hba);
+
 	/*
 	 * ufshcd_vops_init() is invoked after
 	 * ufshcd_setup_clock(true) in ufshcd_hba_init() thus
@@ -979,6 +993,8 @@ static int ufs_mtk_init(struct ufs_hba *hba)
 	ufs_mtk_setup_clocks(hba, true, POST_CHANGE);
 
 	host->ip_ver = ufshcd_readl(hba, REG_UFS_MTK_IP_VER);
+
+	host->ufs_wake_lock = wakeup_source_register(NULL, "ufs_wake_lock");
 
 	goto out;
 
@@ -1027,6 +1043,10 @@ static int ufs_mtk_pre_pwr_change(struct ufs_hba *hba,
 		pr_info("%s: failed to determine capabilities\n",
 			__func__);
 	}
+
+	/* Assume default boot up is max gear */
+	if (host->max_gear == 0)
+		host->max_gear = dev_req_params->gear_rx;
 
 	if (ufs_mtk_pmc_via_fastauto(hba, dev_req_params)) {
 		ufshcd_dme_set(hba, UIC_ARG_MIB(PA_TXTERMINATION), true);
@@ -1320,7 +1340,7 @@ static void ufs_mtk_dev_vreg_set_lpm(struct ufs_hba *hba, bool lpm)
 	}
 }
 
-static void ufs_mtk_auto_hibern8_disable(struct ufs_hba *hba)
+void ufs_mtk_auto_hibern8_disable(struct ufs_hba *hba)
 {
 	int ret;
 
@@ -1495,6 +1515,377 @@ static void ufs_mtk_event_notify(struct ufs_hba *hba,
 		for_each_set_bit(bit, &reg, ARRAY_SIZE(ufs_uic_dl_err_str))
 			dev_info(hba->dev, "%s\n", ufs_uic_dl_err_str[bit]);
 	}
+}
+
+static u32 ufs_mtk_pending_cmds(struct ufs_hba *hba)
+{	
+	const struct scsi_device *sdev;
+	u32 pending = 0;
+
+	lockdep_assert_held(hba->host->host_lock);
+	__shost_for_each_device(sdev, hba->host)
+		pending += sbitmap_weight(&sdev->budget_map);
+	return pending;
+}
+
+static int ufs_mtk_wait_for_doorbell_clr(struct ufs_hba *hba,
+	u64 wait_timeout_us)
+{
+	unsigned long flags;
+	int ret = 0;
+	u32 tm_doorbell;
+	u32 tr_pending;
+	bool timeout = false, do_last_check = false;
+	ktime_t start;
+
+	ufshcd_hold(hba);
+	spin_lock_irqsave(hba->host->host_lock, flags);
+	/*
+	 * Wait for all the outstanding tasks/transfer requests.
+	 * Verify by checking the doorbell registers are clear.
+	 */
+	 start = ktime_get();
+	do {
+		if (hba->ufshcd_state != UFSHCD_STATE_OPERATIONAL) {
+			ret = -EBUSY;
+			goto out;
+		}
+
+		tm_doorbell = ufshcd_readl(hba, REG_UTP_TASK_REQ_DOOR_BELL);
+		tr_pending = ufs_mtk_pending_cmds(hba);
+		if (!tm_doorbell && !tr_pending) {
+			timeout = false;
+			break;
+		} else if (do_last_check) {
+			break;
+		}
+
+		spin_unlock_irqrestore(hba->host->host_lock, flags);
+		io_schedule_timeout(msecs_to_jiffies(20));
+		if (ktime_to_us(ktime_sub(ktime_get(), start)) >
+			wait_timeout_us) {
+			timeout = true;
+			/*
+			 * We might have scheduled out for long time so make
+			 * sure to check if doorbells are cleared by this time
+			 * or not.
+			 */
+			 do_last_check = true;
+		}
+		spin_lock_irqsave(hba->host->host_lock, flags);
+	} while (tm_doorbell || tr_pending);
+
+	if (timeout) {
+		dev_err(hba->dev,
+			"%s: timedout waiting for doorbell to clear (tm=0x%x, tr=0x%x)\n",
+			__func__, tm_doorbell, tr_pending);
+		ret = -EBUSY;
+	}
+out:
+	spin_unlock_irqrestore(hba->host->host_lock, flags);
+	ufshcd_release(hba);
+	return ret;
+}
+
+#if 0
+static void ufs_mtk_pm_qos(struct ufs_hba *hba, bool qos_en)
+{	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
+
+	if (host && host->pm_qos_init) {
+		if (qos_en)
+			cpu_latency_qos_update_request(
+				&host->pm_qos_req, 0);
+		else
+			cpu_latency_qos_update_request(
+				&host->pm_qos_req,
+				PM_QOS_DEFAULT_VALUE);
+		}
+}
+#endif
+
+static void _ufs_mtk_clk_scale(struct ufs_hba *hba, bool scale_up)
+{
+	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
+	struct ufs_mtk_clk *mclk = &host->mclk;
+	struct ufs_clk_info *clki = mclk->ufs_sel_clki;
+	struct ufs_clk_info *fde_clki = mclk->ufs_fde_clki;
+	struct regulator *reg;
+	int volt, ret = 0;
+	bool clk_bind_vcore = false;
+	bool clk_fde_scale = false;
+
+	reg = host->mclk.reg_vcore;
+	volt = host->mclk.vcore_volt;
+	if (reg && volt != 0)
+		clk_bind_vcore = true;
+
+	if (mclk->ufs_fde_max_clki && mclk->ufs_fde_min_clki)
+		clk_fde_scale = true;
+
+	ret = clk_prepare_enable(clki->clk);
+	if (ret) {
+		dev_info(hba->dev,
+			"clk_prepare_enable() fail, ret: %d\n", ret);
+		return;
+	}
+
+	if (clk_fde_scale) {
+		ret = clk_prepare_enable(fde_clki->clk);
+		if (ret) {
+			dev_info(hba->dev,
+				"fde clk_prepare_enable() fail, ret: %d\n", ret);
+			return;
+		}
+	}
+
+	if (scale_up) {
+		if (clk_bind_vcore) {
+			ret = regulator_set_voltage(reg, volt, INT_MAX);
+			if (ret) {
+				dev_info(hba->dev,
+					"Failed to set vcore to %d\n", volt);
+				goto out;
+			}
+		}
+
+		ret = clk_set_parent(clki->clk, mclk->ufs_sel_max_clki->clk);
+		if (ret) {
+			dev_info(hba->dev, "Failed to set clk mux, ret = %d\n",
+				ret);
+		}
+
+		if (clk_fde_scale) {
+			ret = clk_set_parent(fde_clki->clk,
+				mclk->ufs_fde_max_clki->clk);
+			if (ret) {
+				dev_info(hba->dev,
+					"Failed to set fde clk mux, ret = %d\n",
+					ret);
+			}
+		}
+	} else {
+		if (clk_fde_scale) {
+			ret = clk_set_parent(fde_clki->clk,
+				mclk->ufs_fde_min_clki->clk);
+			if (ret) {
+				dev_info(hba->dev,
+					"Failed to set fde clk mux, ret = %d\n",
+					ret);
+				goto out;	
+			}
+		}
+
+		ret = clk_set_parent(clki->clk, mclk->ufs_sel_min_clki->clk);
+		if (ret) {
+			dev_info(hba->dev, "Failed to set clk mux, ret = %d\n",
+				ret);
+			goto out;	
+		}
+
+		if (clk_bind_vcore) {
+			ret = regulator_set_voltage(reg, 0, INT_MAX);
+			if (ret) {
+				dev_info(hba->dev,
+					"failed to set vcore to MIN\n");
+			}
+		}
+	}
+out:
+	clk_disable_unprepare(clki->clk);
+
+	if (clk_fde_scale)
+		clk_disable_unprepare(fde_clki->clk);
+}
+
+static void ufs_mtk_scsi_unblock_requests(struct ufs_hba *hba)
+{
+	if (atomic_dec_and_test(&hba->scsi_block_reqs_cnt))
+		scsi_unblock_requests(hba->host);
+}
+
+static void ufs_mtk_scsi_block_requests(struct ufs_hba *hba)
+{
+	if (atomic_inc_return(&hba->scsi_block_reqs_cnt) == 1)
+		scsi_block_requests(hba->host);
+}
+
+static void ufs_mtk_config_pwr_mode(struct ufs_hba *hba, int mode,
+	bool scale_allow)
+{
+	struct ufs_pa_layer_attr pwr_info = { 0 };
+	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
+	ktime_t timeout, time_checked;
+	int err;
+
+	/* Config desired power info */
+	memcpy(&pwr_info, &hba->pwr_info, sizeof(struct ufs_pa_layer_attr));
+
+	if (mode == CLK_FORCE_SCALE_UP) {
+		pwr_info.gear_rx = host->max_gear;
+		pwr_info.gear_tx = host->max_gear;
+	} else if (mode == CLK_FORCE_SCALE_DOWN) {
+		if (scale_allow) {
+			/* min_gear is set by MTK */
+			pwr_info.gear_rx = hba->clk_scaling.min_gear;
+			pwr_info.gear_tx = hba->clk_scaling.min_gear;
+		} else {
+			/*
+			 * min_gear is set by default, which is G1.
+			 * Just set to max_gear because in this case, we only
+			 * use max gear as default gear.
+			 */
+			pwr_info.gear_rx = host->max_gear;
+			pwr_info.gear_tx = host->max_gear;
+			}
+		} else if (mode == CLK_FORCE_SCALE_G1) {
+			pwr_info.gear_rx = UFS_HS_G1;
+			pwr_info.gear_tx = UFS_HS_G1;
+		}
+
+		__pm_stay_awake(host->ufs_wake_lock);
+
+		/* make sure pm resume done */
+		timeout = ktime_add_ms(ktime_get(), UFS_WAKE_LOCK_TIMEOUT_MS);
+		do {
+			time_checked = ktime_get();
+
+			/* Wait until suspend flow exit */
+			if (pm_suspend_target_state == PM_SUSPEND_ON)
+				goto rpm;
+
+			usleep_range(100, 200);
+		} while (ktime_before(time_checked, timeout));
+
+		dev_warn(hba->dev, "Wait suspend status timeout, status = %d\n", pm_suspend_target_state);
+		__pm_relax(host->ufs_wake_lock);
+		return;
+rpm:
+	ufshcd_rpm_get_sync(hba);
+	ufs_mtk_scsi_block_requests(hba);
+	ufshcd_hold(hba);
+
+	if (ufs_mtk_wait_for_doorbell_clr(hba, 1000 * 1000)) { /* 1 sec */
+		dev_err(hba->dev, "%s: ufshcd_wait_for_doorbell_clr timeout!\n",
+				__func__);
+		goto out;
+	}
+
+	/* Scale up, change clk mux before change gear */
+	if ((mode == CLK_FORCE_SCALE_UP) && scale_allow) {
+//		ufs_mtk_pm_qos(hba, true);
+		_ufs_mtk_clk_scale(hba, true);
+	}
+
+	/* Start change power mode */
+	err = ufshcd_config_pwr_mode(hba, &pwr_info);
+	if (err) {
+		dev_err(hba->dev,
+			"%s: Failed setting power mode, err = %d\n",
+				__func__, err);
+	} else {
+		dev_info(hba->dev,
+		      "%s: PMC Success! [RX, TX]: gear=[%d, %d], pwr[%d, %d]\n",
+		      __func__,
+		      hba->pwr_info.gear_rx, hba->pwr_info.gear_tx,
+		      hba->pwr_info.pwr_rx, hba->pwr_info.pwr_tx);
+	}
+
+	/* Scale down, change clk mux after change gear */
+	if ((mode != CLK_FORCE_SCALE_UP) && scale_allow) {
+//		ufs_mtk_pm_qos(hba, false);
+		_ufs_mtk_clk_scale(hba, false);
+	}
+out:
+	ufshcd_release(hba);
+	ufs_mtk_scsi_unblock_requests(hba);
+	ufshcd_rpm_put(hba);
+	__pm_relax(host->ufs_wake_lock);
+}
+
+void ufs_mtk_dynamic_clock_scaling(struct ufs_hba *hba, int mode)
+{
+	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
+	static int scale_mode = CLK_SCALE_FREE_RUN;
+	static u32 saved_gear;
+	static bool is_forced;
+	unsigned long flags;
+	bool scale_allow = true;
+	bool scale_suspend = false;
+	bool scale_resume = false;
+
+	/* Not allow change clock scaling */
+	if (host->clk_scale_forbid)
+		return;
+
+	/* Already in desire mode */
+	if (scale_mode == mode)
+		return;
+	scale_mode = mode;
+
+	/* UFS version is below 4.0, clock scaling is not necessary */
+	if (hba->dev_info.wspecversion < 0x0400)
+		scale_allow = false;
+
+	/* Host not support clock scaling or disable by customer */
+	if (!hba->clk_scaling.is_initialized)
+		scale_allow = false;
+
+	/*
+	 * Make sure call devfreq_resume_device/devfreq_suspend_device not in
+	 * UFS runtime suspend state. Or we may have abnormal scale up in
+	 * runtime suspend which mtcmos is not on.
+	 */
+	 ufshcd_rpm_get_sync(hba);
+
+	if (mode == CLK_SCALE_FREE_RUN) {
+		ufs_mtk_scsi_block_requests(hba);
+		if (saved_gear >= UFS_HS_G5)
+			ufs_mtk_config_pwr_mode(hba, CLK_FORCE_SCALE_UP,
+			scale_allow);
+		else
+			ufs_mtk_config_pwr_mode(hba, CLK_FORCE_SCALE_DOWN,
+			scale_allow);
+
+		if (scale_allow) {
+			spin_lock_irqsave(hba->host->host_lock, flags);
+			if (hba->clk_scaling.is_suspended) {
+				scale_resume = true;
+				hba->clk_scaling.is_suspended = false;
+			}
+			spin_unlock_irqrestore(hba->host->host_lock, flags);
+
+			if (scale_resume)
+				devfreq_resume_device(hba->devfreq);
+			hba->caps |= UFSHCD_CAP_CLK_SCALING;
+			hba->clk_scaling.active_reqs = 0;
+		}
+		ufs_mtk_scsi_unblock_requests(hba);
+
+		is_forced = false;
+	} else {
+		if (!is_forced) {
+			if (scale_allow) {
+				hba->caps &= ~UFSHCD_CAP_CLK_SCALING;
+				spin_lock_irqsave(hba->host->host_lock, flags);
+				if (!hba->clk_scaling.is_suspended) {
+					scale_suspend = true;
+					hba->clk_scaling.is_suspended = true;
+					hba->clk_scaling.window_start_t = 0;
+				}
+				spin_unlock_irqrestore(hba->host->host_lock, flags);
+
+				if (scale_suspend)
+					devfreq_suspend_device(hba->devfreq);
+			}
+
+			saved_gear = hba->pwr_info.gear_rx;
+			is_forced = true;
+		}
+
+		ufs_mtk_config_pwr_mode(hba, mode, scale_allow);
+	}
+
+	ufshcd_rpm_put(hba);
 }
 
 static void ufs_mtk_config_scaling_param(struct ufs_hba *hba,
@@ -1776,6 +2167,9 @@ static int ufs_mtk_remove(struct platform_device *pdev)
 	struct ufs_hba *hba =  platform_get_drvdata(pdev);
 
 	pm_runtime_get_sync(&(pdev)->dev);
+
+	ufs_mtk_remove_sysfs(hba);
+
 	ufshcd_remove(hba);
 	return 0;
 }

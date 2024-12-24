@@ -52,13 +52,14 @@ struct ufs_mtk_smc_arg {
 	unsigned long v7;
 };
 
-
+#if 0
 static inline void _ufs_mtk_smc(struct ufs_mtk_smc_arg s)
 {
 	arm_smccc_smc(MTK_SIP_UFS_CONTROL,
 		s.cmd,
 		s.v1, s.v2, s.v3, s.v4, s.v5, s.v6, s.res);
 }
+#endif
 
 #define ufs_mtk_smc(...) \
 	_ufs_mtk_smc((struct ufs_mtk_smc_arg) {__VA_ARGS__})

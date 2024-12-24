@@ -6,6 +6,7 @@
 #ifndef _UFS_MEDIATEK_H
 #define _UFS_MEDIATEK_H
 
+#include <linux/arm-smccc.h>
 #include <linux/bitops.h>
 
 /*
@@ -139,6 +140,12 @@ struct ufs_mtk_clk {
 	struct ufs_clk_info *ufs_sel_clki; /* Mux */
 	struct ufs_clk_info *ufs_sel_max_clki; /* Max src */
 	struct ufs_clk_info *ufs_sel_min_clki; /* Min src */
+
+	struct ufs_clk_info *ufs_fde_clki; // mux
+	struct ufs_clk_info *ufs_fde_max_clki; // max src
+	struct ufs_clk_info *ufs_fde_min_clki; // min src
+	struct regulator *reg_vcore;
+	int vcore_volt;
 };
 
 struct ufs_mtk_hw_ver {
@@ -168,13 +175,30 @@ struct ufs_mtk_host {
 	bool mphy_powered_on;
 	bool unipro_lpm;
 	bool ref_clk_enabled;
+	bool clk_scale_forbid;
+	atomic_t clkscale_control;
+	atomic_t skip_btag;
+	atomic_t dbg_tp_unregister;
 	u16 ref_clk_ungating_wait_us;
 	u16 ref_clk_gating_wait_us;
 	u32 ip_ver;
+	u32 max_gear;
+
+	struct wakeup_source *ufs_wake_lock;
 
 	bool mcq_set_intr;
 	int mcq_nr_intr;
 	struct ufs_mtk_mcq_intr_info mcq_intr_info[UFSHCD_MAX_Q_NR];
 };
+
+enum {
+	CLK_SCALE_FREE_RUN,
+	CLK_FORCE_SCALE_DOWN,
+	CLK_FORCE_SCALE_UP,
+	CLK_FORCE_SCALE_G1
+};
+
+void ufs_mtk_dynamic_clock_scaling(struct ufs_hba *hba, int mode);
+void ufs_mtk_auto_hibern8_disable(struct ufs_hba *hba);
 
 #endif /* !_UFS_MEDIATEK_H */
