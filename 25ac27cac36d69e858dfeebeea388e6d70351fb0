@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa8435b7_a97c74db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-25T10:19:57Z",
+      "side": 1,
+      "message": "Split into multiple patches. Let each patch focus on one topic.",
+      "revId": "25ac27cac36d69e858dfeebeea388e6d70351fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f47ebc3_4446fac2",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-mt6681.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-25T10:19:57Z",
+      "side": 1,
+      "message": "Can\u0027t we reuse mtk_soundcard_pdata? You can refer sound/soc/mediatek/mt8188/mt8188-mt6359.c",
+      "revId": "25ac27cac36d69e858dfeebeea388e6d70351fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5144e60_e0e32e49",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-mt6681.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 2447,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-25T10:19:57Z",
+      "side": 1,
+      "message": "This function is similiar to mtk_soundcard_common_probe. Can you refine mtk_soundcard_common_probe and call mtk_soundcard_common_probe instead.",
+      "revId": "25ac27cac36d69e858dfeebeea388e6d70351fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4230464_9417f813",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-mt6681.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 2558,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-25T10:19:57Z",
+      "side": 1,
+      "message": "Check num_codecs first. See https://lore.kernel.org/all/20241126-asoc-mtk-dummy-panic-v1-1-42d53e168d2e@collabora.com/",
+      "revId": "25ac27cac36d69e858dfeebeea388e6d70351fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
