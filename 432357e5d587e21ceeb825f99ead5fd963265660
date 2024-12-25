@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf99cd1e_737633fe",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-dai-adda.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-25T10:42:51Z",
+      "side": 1,
+      "message": "ADDA_UL_MUX_MASK should not in this enum",
+      "revId": "432357e5d587e21ceeb825f99ead5fd963265660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
