@@ -16,7 +16,7 @@ int mtk_devfreq_governor_init(struct kbase_device *kbdev);
 int mtk_devfreq_governor_term(struct kbase_device *kbdev);
 
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_ENABLE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DEVFREQ_ENABLE)
 int mtk_devfreq_init_freq_table(struct kbase_device *kbdev,
 							struct devfreq_dev_profile *dp);
 #endif

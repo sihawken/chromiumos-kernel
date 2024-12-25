@@ -18,7 +18,7 @@
 #
 #
 
-ifeq ($(CONFIG_DMA_SHARED_BUFFER_TEST_EXPORTER), y)
+ifeq ($(CONFIG_MALI_AVALON_DMA_SHARED_BUFFER_TEST_EXPORTER), y)
 obj-m += dma-buf-test-exporter.o
 endif
 

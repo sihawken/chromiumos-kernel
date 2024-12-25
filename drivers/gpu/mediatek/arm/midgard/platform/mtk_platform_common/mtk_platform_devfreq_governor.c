@@ -126,7 +126,7 @@ void mtk_devfreq_governor_update_profile(struct devfreq_dev_profile *dp)
 	dp->exit = NULL;
 }
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_ENABLE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DEVFREQ_ENABLE)
 int mtk_devfreq_init_freq_table(struct kbase_device *kbdev,
 							struct devfreq_dev_profile *dp)
 {
@@ -153,7 +153,7 @@ int mtk_devfreq_init_freq_table(struct kbase_device *kbdev,
 
 	return 0;
 }
-#endif /* CONFIG_MALI_MTK_DEVFREQ_ENABLE */
+#endif /* CONFIG_MALI_AVALON_MTK_DEVFREQ_ENABLE */
 
 int mtk_devfreq_governor_init(struct kbase_device *kbdev)
 {

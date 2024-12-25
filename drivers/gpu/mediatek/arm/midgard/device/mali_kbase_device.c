@@ -53,14 +53,14 @@
 #include "mali_kbase_pbha.h"
 #include "arbiter/mali_kbase_arbiter_pm.h"
 
-#if defined(CONFIG_DEBUG_FS) && !IS_ENABLED(CONFIG_MALI_NO_MALI)
+#if defined(CONFIG_DEBUG_FS) && !IS_ENABLED(CONFIG_MALI_AVALON_NO_MALI)
 
 /* Number of register accesses for the buffer that we allocate during
  * initialization time. The buffer size can be changed later via debugfs.
  */
 #define KBASEP_DEFAULT_REGISTER_HISTORY_SIZE ((u16)512)
 
-#endif /* defined(CONFIG_DEBUG_FS) && !IS_ENABLED(CONFIG_MALI_NO_MALI) */
+#endif /* defined(CONFIG_DEBUG_FS) && !IS_ENABLED(CONFIG_MALI_AVALON_NO_MALI) */
 
 static DEFINE_MUTEX(kbase_dev_list_lock);
 static LIST_HEAD(kbase_dev_list);
@@ -501,10 +501,10 @@ int kbase_device_early_init(struct kbase_device *kbdev)
 {
 	int err;
 
-#if IS_ENABLED(CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE)
 	/* This ghpm mutex lock is initialized before using pm_callback */
 	mutex_init(&kbdev->ghpm_lock);
-#endif /* CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE */
+#endif /* CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE */
 
 	err = kbase_ktrace_init(kbdev);
 	if (err)

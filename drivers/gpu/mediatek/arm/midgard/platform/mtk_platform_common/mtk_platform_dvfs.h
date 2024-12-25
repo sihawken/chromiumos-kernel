@@ -8,8 +8,8 @@
 
 #include <ged_dvfs.h>
 
-#if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_LOADING_MODE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_DVFS) && IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_LOADING_MODE)
 void mtk_common_cal_gpu_utilization_ex(unsigned int *pui32Loading,
 						unsigned int *pui32Block,
 						unsigned int *pui32Idle,
@@ -34,8 +34,8 @@ int mtk_set_core_mask(u64 core_mask);
 u64 mtk_common_get_system_timer(void);
 #endif
 
-#if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_LOADING_MODE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_DVFS) && IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_LOADING_MODE)
 extern void (*ged_dvfs_cal_gpu_utilization_ex_fp)(unsigned int *pui32Loading,
 		unsigned int *pui32Block, unsigned int *pui32Idle, void *Util_Ex);
 #else

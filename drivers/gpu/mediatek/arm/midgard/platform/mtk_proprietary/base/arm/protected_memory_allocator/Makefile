@@ -30,40 +30,40 @@ ccflags-y = -I$(srctree)/drivers/gpu/mediatek/arm/midgard/include \
             -I$(srctree)/drivers/gpu/mediatek/gpufreq \
             -I$(srctree)/drivers/gpu/mediatek/gpueb/include
 
-#ccflags-y += -DCONFIG_MALI_MTK_GPU_PROTECTED_MEMORY_SUPPORT
-#ccflags-y += -DCONFIG_MALI_MTK_GPU_IOMMU -DCONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP
+#ccflags-y += -DCONFIG_MALI_AVALON_MTK_GPU_PROTECTED_MEMORY_SUPPORT
+#ccflags-y += -DCONFIG_MALI_AVALON_MTK_GPU_IOMMU -DCONFIG_MALI_AVALON_MTK_GPU_PMA_PAGE_HEAP
 
-ccflags-y += -DCONFIG_MALI_MTK_GHPM_STAGE1_ENABLE
+ccflags-y += -DCONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE
 ccflags-y += -DDEBUG
 
 subdir-ccflags-y += $(ccflags-y)
 
 
-ifeq ($(CONFIG_MALI_PROTECTED_MEMORY_ALLOCATOR), y)
+ifeq ($(CONFIG_MALI_AVALON_PROTECTED_MEMORY_ALLOCATOR), y)
 
 ifeq ($(MTK_PLATFORM_VERSION), mt8196)
-CONFIG_MALI_MTK_GPU_IOMMU := n
-CONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP := n
-CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE := y
-CONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP_2MB := n
+CONFIG_MALI_AVALON_MTK_GPU_IOMMU := n
+CONFIG_MALI_AVALON_MTK_GPU_PMA_PAGE_HEAP := n
+CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE := y
+CONFIG_MALI_AVALON_MTK_GPU_PMA_PAGE_HEAP_2MB := n
 endif
 
-ifeq ($(CONFIG_MALI_MTK_GPU_IOMMU), y)
-ccflags-y += -DCONFIG_MALI_MTK_GPU_IOMMU
+ifeq ($(CONFIG_MALI_AVALON_MTK_GPU_IOMMU), y)
+ccflags-y += -DCONFIG_MALI_AVALON_MTK_GPU_IOMMU
 ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/gpu/mediatek/gpufreq
-ifeq ($(CONFIG_MALI_MTK_GPU_IOMMU), y)
-ccflags-y += -DCONFIG_MALI_MTK_GHPM_STAGE1_ENABLE
+ifeq ($(CONFIG_MALI_AVALON_MTK_GPU_IOMMU), y)
+ccflags-y += -DCONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE
 ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/gpu/mediatek/gpueb/include
 endif
 endif
 
-ifeq ($(CONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP), y)
-ccflags-y += -DCONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP
+ifeq ($(CONFIG_MALI_AVALON_MTK_GPU_PMA_PAGE_HEAP), y)
+ccflags-y += -DCONFIG_MALI_AVALON_MTK_GPU_PMA_PAGE_HEAP
 ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/trusted_mem/public \
              -I$(DEVICE_MODULES_PATH)/drivers/dma-buf/heaps \
              -Wno-unused-function -Wno-unused-variable
 endif
 
-#ccflags-y += -DCONFIG_MALI_MTK_GPU_PROTECTED_MEMORY_SUPPORT
+#ccflags-y += -DCONFIG_MALI_AVALON_MTK_GPU_PROTECTED_MEMORY_SUPPORT
 obj-y += protected_memory_allocator.o
 endif

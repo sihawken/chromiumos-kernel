@@ -21,19 +21,19 @@
 KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
 
 ccflags-y += -I$(srctree)/drivers/gpu/mediatek/arm/midgard/include/
-ccflags-y += -DCONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH
+ccflags-y += -DCONFIG_MALI_AVALON_MTK_PREVENT_PRINTK_TOO_MUCH
 
 subdir-ccflags-y += $(ccflags-y)
 
 obj-y += memory_group_manager.o
 
 
-#ccflags-y += -DCONFIG_MALI_MTK_MGMM
-#CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE := y
+#ccflags-y += -DCONFIG_MALI_AVALON_MTK_MGMM
+#CONFIG_MALI_AVALON_MTK_SLC_ALL_CACHE_MODE := y
 
 
-ifeq ($(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE), y)
+ifeq ($(CONFIG_MALI_AVALON_MTK_SLC_ALL_CACHE_MODE), y)
 ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/dma-buf/heaps -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/slbc
-ccflags-y += -DCONFIG_MALI_MTK_SLC_ALL_CACHE_MODE
+ccflags-y += -DCONFIG_MALI_AVALON_MTK_SLC_ALL_CACHE_MODE
 endif
 

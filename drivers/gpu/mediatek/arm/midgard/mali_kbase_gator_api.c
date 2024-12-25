@@ -14,7 +14,7 @@
 
 #define MALI_MAX_CORES_PER_GROUP	4
 #define MALI_MAX_NUM_BLOCKS_PER_GROUP	8
-#if IS_ENABLED(CONFIG_MALI_PMU_CPB128)
+#if IS_ENABLED(CONFIG_MALI_AVALON_PMU_CPB128)
 #define MALI_COUNTERS_PER_BLOCK		128
 #else
 #define MALI_COUNTERS_PER_BLOCK		64
@@ -276,16 +276,16 @@ uint32_t kbase_gator_instr_hwcnt_dump_complete(
 		struct kbase_gator_hwcnt_handles *opaque_handles,
 		uint32_t * const success)
 {
-#if IS_ENABLED(CONFIG_MALI_MTK_COMMON)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_COMMON)
 	unsigned long flags;
 #endif
 	if (opaque_handles && success) {
-#if IS_ENABLED(CONFIG_MALI_MTK_COMMON)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_COMMON)
 		spin_lock_irqsave(&opaque_handles->dump_lock, flags);
 #endif
 		*success = opaque_handles->dump_complete;
 		opaque_handles->dump_complete = 0;
-#if IS_ENABLED(CONFIG_MALI_MTK_COMMON)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_COMMON)
 		spin_unlock_irqrestore(&opaque_handles->dump_lock, flags);
 #endif
 		return *success;

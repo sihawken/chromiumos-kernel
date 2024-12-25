@@ -22,7 +22,7 @@
 #include <platform/mtk_platform_common.h>
 #include <platform/mtk_platform_common/mtk_platform_debug.h>
 #include <ged_dvfs.h>
-#if IS_ENABLED(CONFIG_MALI_MTK_AUTOSUSPEND_DELAY) || IS_ENABLED(CONFIG_MALI_MTK_ADAPTIVE_POWER_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_AUTOSUSPEND_DELAY) || IS_ENABLED(CONFIG_MALI_AVALON_MTK_ADAPTIVE_POWER_POLICY)
 #include <ged_kpi.h>
 #include <ged_notify_sw_vsync.h>
 #endif
@@ -32,39 +32,39 @@
 #include <mboot_params.h>
 #endif /* CONFIG_MTK_AEE_IPANIC */
 
-#if IS_ENABLED(CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE)
 #include <gpueb_debug.h>
 #include <ghpm_wrapper.h>
 #include <ged_notify_sw_vsync.h>
-#endif /* CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE */
+#endif /* CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE */
 
-#if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && \
-	IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY) && \
-	IS_ENABLED(CONFIG_MALI_MTK_GPU_DVFS_HINT_26M_LOADING)
+#if IS_ENABLED(CONFIG_MALI_AVALON_DVFS) && \
+	IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY) && \
+	IS_ENABLED(CONFIG_MALI_AVALON_MTK_GPU_DVFS_HINT_26M_LOADING)
 #include <platform/mtk_platform_common/mtk_platform_dvfs_hint_26m_perf_cnting.h>
 #include "platform/mtk_platform_common/mtk_platform_dvfs_hint_26m_perf_cnting_ex.h"
 #define TOP_BASE		(0x48500000)
 #define DVFS_TOP_BASE		(0x48530000)
-#endif /* CONFIG_MALI_MIDGARD_DVFS && CONFIG_MALI_MTK_DVFS_POLICY && CONFIG_MALI_MTK_GPU_DVFS_HINT_26M_LOADING*/
+#endif /* CONFIG_MALI_AVALON_DVFS && CONFIG_MALI_AVALON_MTK_DVFS_POLICY && CONFIG_MALI_AVALON_MTK_GPU_DVFS_HINT_26M_LOADING*/
 
 /* KBASE_PLATFORM_DEBUG_ENABLE, 1 for debug log enable, 0 for disable */
 #define KBASE_PLATFORM_DEBUG_ENABLE  (0)
 
 /* KBASE_PLATFORM_SUSPEND_DELAY, the ms for autosuspend timeout */
 #define KBASE_PLATFORM_SUSPEND_DELAY (100) /* ms */
-#if IS_ENABLED(CONFIG_MALI_MTK_AUTOSUSPEND_DELAY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_AUTOSUSPEND_DELAY)
 #define KBASE_PLATFORM_MAX_SUSPEND_DELAY (25) /* ms */
 #define KBASE_PLATFORM_MIN_SUSPEND_DELAY (10) /* ms */
 #endif
-#if IS_ENABLED(CONFIG_MALI_MTK_AUTOSUSPEND_DELAY) || IS_ENABLED(CONFIG_MALI_MTK_ADAPTIVE_POWER_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_AUTOSUSPEND_DELAY) || IS_ENABLED(CONFIG_MALI_AVALON_MTK_ADAPTIVE_POWER_POLICY)
 static int gInit_autosuspend_delay_ms = KBASE_PLATFORM_SUSPEND_DELAY;
 static int gAutosuspend_delay_ms;
 #endif
 
-#if IS_ENABLED(CONFIG_MALI_MTK_ACP_DSU_REQ)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_ACP_DSU_REQ)
 static int gIsDsuRequested;
 spinlock_t g_dsu_request_lock;
-#endif /* CONFIG_MALI_MTK_ACP_DSU_REQ */
+#endif /* CONFIG_MALI_AVALON_MTK_ACP_DSU_REQ */
 
 DEFINE_MUTEX(g_mfg_lock);
 
@@ -112,7 +112,7 @@ static int pm_callback_power_on_nolock(struct kbase_device *kbdev)
 
 	if (!gpufreq_power_ctrl_enable()) {
 		mtk_common_pm_mfg_active();
-#if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_DVFS) && IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 		ged_dvfs_gpu_clock_switch_notify(GED_POWER_ON);
 #endif
 		return 0;
@@ -123,7 +123,7 @@ static int pm_callback_power_on_nolock(struct kbase_device *kbdev)
 
 	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_1);
 
-#if IS_ENABLED(CONFIG_MALI_MTK_PWR_HINT)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_PWR_HINT)
 	mtk_common_ged_pwr_hint(0); /* Off mode */
 #endif
 
@@ -144,7 +144,7 @@ static int pm_callback_power_on_nolock(struct kbase_device *kbdev)
 
 	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_3);
 
-#if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_DVFS) && IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 	ged_dvfs_gpu_clock_switch_notify(GED_POWER_ON);
 #endif
 
@@ -168,11 +168,11 @@ static void pm_callback_power_off_nolock(struct kbase_device *kbdev)
 
 	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_5);
 
-#if IS_ENABLED(CONFIG_MALI_MTK_PWR_HINT)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_PWR_HINT)
 	mtk_common_ged_pwr_hint(0); /* Off mode */
 #endif
 
-#if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_DVFS) && IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 	ged_dvfs_gpu_clock_switch_notify(GED_POWER_OFF);
 #endif
 
@@ -183,9 +183,9 @@ static void pm_callback_power_off_nolock(struct kbase_device *kbdev)
 
 	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_7);
 
-#if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && \
-	IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY) && \
-	IS_ENABLED(CONFIG_MALI_MTK_GPU_DVFS_HINT_26M_LOADING)
+#if IS_ENABLED(CONFIG_MALI_AVALON_DVFS) && \
+	IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY) && \
+	IS_ENABLED(CONFIG_MALI_AVALON_MTK_GPU_DVFS_HINT_26M_LOADING)
 	g_before_power_off_counter += mtk_dvfs_hint_26m_prfcnt_query(SELECT_UNION_ITER_MCU);
 	gpu_power_status = false;
 #endif
@@ -215,7 +215,7 @@ static int pm_callback_power_on(struct kbase_device *kbdev)
 	}
 	spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
 
-#if IS_ENABLED(CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE)
 	mutex_lock(&kbdev->ghpm_lock);
 
 	/* Stage-1 Vcore-off-allow, ghpm on
@@ -258,7 +258,7 @@ static int pm_callback_power_on(struct kbase_device *kbdev)
 	ret = pm_callback_power_on_nolock(kbdev);
 	mtk_notify_gpu_power_change(1);
 	mutex_unlock(&g_mfg_lock);
-#endif /* CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE */
+#endif /* CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE */
 
 	return ret;
 }
@@ -266,9 +266,9 @@ static int pm_callback_power_on(struct kbase_device *kbdev)
 static void pm_callback_power_off(struct kbase_device *kbdev)
 {
 	unsigned long flags;
-#if IS_ENABLED(CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE)
 	int ret = 1;
-#endif /* CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE */
+#endif /* CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE */
 
 	struct arm_smccc_res res;
 
@@ -283,7 +283,7 @@ static void pm_callback_power_off(struct kbase_device *kbdev)
 	}
 	spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
 
-#if IS_ENABLED(CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE)
 	mutex_lock(&kbdev->ghpm_lock);
 	ret = check_pm_callback_state(GED_POWER_OFF);
 	if (!ret) {
@@ -323,7 +323,7 @@ static void pm_callback_power_off(struct kbase_device *kbdev)
 	mtk_notify_gpu_power_change(0);
 	pm_callback_power_off_nolock(kbdev);
 	mutex_unlock(&g_mfg_lock);
-#endif /* CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE */
+#endif /* CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE */
 
 }
 
@@ -331,7 +331,7 @@ static void pm_callback_runtime_gpu_active(struct kbase_device *kbdev)
 {
 	unsigned long flags;
 	int error;
-#if IS_ENABLED(CONFIG_MALI_MTK_AUTOSUSPEND_DELAY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_AUTOSUSPEND_DELAY)
 	int target_fps = 0;
 	int temp_autosuspend_delay_ms = 0;
 #endif
@@ -365,11 +365,11 @@ static void pm_callback_runtime_gpu_active(struct kbase_device *kbdev)
 
 	kbdev->pm.runtime_active = true;
 
-#if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_DVFS) && IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 	ged_dvfs_gpu_clock_switch_notify(GED_POWER_ON);
 #endif
 
-#if IS_ENABLED(CONFIG_MALI_MTK_AUTOSUSPEND_DELAY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_AUTOSUSPEND_DELAY)
 if (ged_gpu_apo_support() == APO_NORMAL_SUPPORT) {
 	target_fps = ged_kpi_get_target_fps();
 
@@ -396,7 +396,7 @@ if (ged_gpu_apo_support() == APO_NORMAL_SUPPORT) {
 static void pm_callback_runtime_gpu_idle(struct kbase_device *kbdev)
 {
 	unsigned long flags;
-#if IS_ENABLED(CONFIG_MALI_MTK_ADAPTIVE_POWER_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_ADAPTIVE_POWER_POLICY)
 	int temp_autosuspend_delay_ms = 0;
 #endif
 
@@ -407,7 +407,7 @@ static void pm_callback_runtime_gpu_idle(struct kbase_device *kbdev)
 	mtk_common_ged_dvfs_write_sysram_last_commit_top_idx();
 	mtk_common_ged_dvfs_write_sysram_last_commit_dual();
 
-#if IS_ENABLED(CONFIG_MALI_MTK_ADAPTIVE_POWER_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_ADAPTIVE_POWER_POLICY)
 if (ged_gpu_apo_support() == APO_2_0_NORMAL_SUPPORT) {
 	temp_autosuspend_delay_ms = kbdev->dev->power.autosuspend_delay;
 	if (kbdev->pm.backend.mcu_state == KBASE_MCU_IN_SLEEP) {
@@ -428,9 +428,9 @@ if (ged_gpu_apo_support() == APO_2_0_NORMAL_SUPPORT) {
 		pm_runtime_set_autosuspend_delay(kbdev->dev, gAutosuspend_delay_ms);
 	}
 }
-#endif /* CONFIG_MALI_MTK_ADAPTIVE_POWER_POLICY */
+#endif /* CONFIG_MALI_AVALON_MTK_ADAPTIVE_POWER_POLICY */
 
-#if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_DVFS) && IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 	ged_dvfs_gpu_clock_switch_notify(GED_SLEEP);
 #endif
 
@@ -448,14 +448,14 @@ if (ged_gpu_apo_support() == APO_2_0_NORMAL_SUPPORT) {
 
 static int kbase_device_runtime_init(struct kbase_device *kbdev)
 {
-#if IS_ENABLED(CONFIG_MALI_MTK_AUTOSUSPEND_DELAY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_AUTOSUSPEND_DELAY)
 	struct device_node *np = kbdev->dev->of_node;
 #endif
 	int ret = 0;
 
 	dev_dbg(kbdev->dev, "%s\n", __func__);
 
-#if IS_ENABLED(CONFIG_MALI_MTK_AUTOSUSPEND_DELAY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_AUTOSUSPEND_DELAY)
 	if (!of_property_read_u32(np, "autosuspend-delay-ms", &gInit_autosuspend_delay_ms))
 		dev_info(kbdev->dev, "AutoSuspend Delay: %dms", gInit_autosuspend_delay_ms);
 	else {
@@ -545,9 +545,9 @@ int mtk_platform_pm_init(struct kbase_device *kbdev)
 	if (IS_ERR_OR_NULL(kbdev))
 		return -1;
 
-#if IS_ENABLED(CONFIG_MALI_MTK_ACP_DSU_REQ)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_ACP_DSU_REQ)
 	spin_lock_init(&g_dsu_request_lock);
-#endif /* CONFIG_MALI_MTK_ACP_DSU_REQ */
+#endif /* CONFIG_MALI_AVALON_MTK_ACP_DSU_REQ */
 
 	if (!of_property_read_u32(np, "sleep-mode-enable", &sleep_mode_enable)) {
 		dev_info(kbdev->dev, "Sleep mode %s", (sleep_mode_enable) ? "enabled" : "disabled");
@@ -566,9 +566,9 @@ int mtk_platform_pm_init(struct kbase_device *kbdev)
 	gpu_dvfs_status_reset_footprint();
 
 	dev_info(kbdev->dev, "GPU PM Callback - Initialize Done");
-#if IS_ENABLED(CONFIG_MALI_MTK_GPU_DVFS_HINT_26M_LOADING)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GPU_DVFS_HINT_26M_LOADING)
 	mtk_dvfs_hint_26m_init(kbdev, TOP_BASE, DVFS_TOP_BASE);
-#endif /* CONFIG_MALI_MTK_GPU_DVFS_HINT_26M_LOADING */
+#endif /* CONFIG_MALI_AVALON_MTK_GPU_DVFS_HINT_26M_LOADING */
 
 	return 0;
 }
@@ -579,7 +579,7 @@ void mtk_platform_pm_term(struct kbase_device *kbdev)
 		return;
 }
 
-#if IS_ENABLED(CONFIG_MALI_MTK_ACP_DSU_REQ)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_ACP_DSU_REQ)
 static const char *kbase_l2_core_state_to_string(enum kbase_l2_core_state state)
 {
 	const char *const strings[] = {
@@ -594,7 +594,7 @@ static const char *kbase_l2_core_state_to_string(enum kbase_l2_core_state state)
 }
 #endif
 
-#if IS_ENABLED(CONFIG_MALI_MTK_ACP_DSU_REQ)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_ACP_DSU_REQ)
 void mtk_platform_cpu_cache_request(struct kbase_device *kbdev, int request, enum kbase_l2_core_state l2_state)
 {
 	struct arm_smccc_res res;
@@ -648,7 +648,7 @@ void mtk_platform_cpu_cache_request(struct kbase_device *kbdev, int request, enu
 }
 #endif
 
-#ifdef CONFIG_MALI_MIDGARD_DVFS
+#ifdef CONFIG_MALI_AVALON_DVFS
 #if MALI_USE_CSF
 int kbase_platform_dvfs_event(struct kbase_device *kbdev, u32 utilisation)
 #else
@@ -658,4 +658,4 @@ int kbase_platform_dvfs_event(struct kbase_device *kbdev, u32 utilisation, u32 u
 {
 	return 1;
 }
-#endif /* CONFIG_MALI_MIDGARD_DVFS */
+#endif /* CONFIG_MALI_AVALON_DVFS */

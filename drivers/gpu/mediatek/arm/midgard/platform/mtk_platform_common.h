@@ -81,41 +81,41 @@ int mtk_common_ged_dvfs_update_step_size(int low_step, int med_step, int high_st
 int mtk_common_device_init(struct kbase_device *kbdev);
 void mtk_common_device_term(struct kbase_device *kbdev);
 
-#if IS_ENABLED(CONFIG_MALI_MTK_SYSFS)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_SYSFS)
 void mtk_common_sysfs_init(struct kbase_device *kbdev);
 void mtk_common_sysfs_term(struct kbase_device *kbdev);
-#endif /* CONFIG_MALI_MTK_SYSFS */
+#endif /* CONFIG_MALI_AVALON_MTK_SYSFS */
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_FS)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DEBUG_FS)
 void mtk_common_debugfs_init(struct kbase_device *kbdev);
 void mtk_common_csf_debugfs_init(struct kbase_device *kbdev);
-#endif /* CONFIG_MALI_MTK_DEBUG_FS */
+#endif /* CONFIG_MALI_AVALON_MTK_DEBUG_FS */
 
 int mtk_platform_pm_init(struct kbase_device *kbdev);
 void mtk_platform_pm_term(struct kbase_device *kbdev);
 
-#if IS_ENABLED(CONFIG_MALI_MTK_ACP_DSU_REQ) || IS_ENABLED(CONFIG_MALI_MTK_ACP_DSU_REQ_LEGACY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_ACP_DSU_REQ) || IS_ENABLED(CONFIG_MALI_AVALON_MTK_ACP_DSU_REQ_LEGACY)
 #define REQ_DSU_POWER_ON (1)
 #define REQ_DSU_POWER_OFF (0)
 #define GPUACP_SMC_OP_CPUPM_PWR (1)
 void mtk_platform_cpu_cache_request(struct kbase_device *kbdev, int request, enum kbase_l2_core_state l2_state);
 #endif
 
-#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_FORCE_HARD_RESET)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_WHITEBOX_FORCE_HARD_RESET)
 bool mtk_common_whitebox_force_hard_reset_enable(void);
-#endif /* CONFIG_MALI_MTK_WHITEBOX_FORCE_HARD_RESET */
+#endif /* CONFIG_MALI_AVALON_MTK_WHITEBOX_FORCE_HARD_RESET */
 
-#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_FORCE_TERMINATE_CSG)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_WHITEBOX_FORCE_TERMINATE_CSG)
 bool mtk_common_whitebox_force_terminate_csg_enable(void);
-#endif /* CONFIG_MALI_MTK_WHITEBOX_FORCE_TERMINATE_CSG */
+#endif /* CONFIG_MALI_AVALON_MTK_WHITEBOX_FORCE_TERMINATE_CSG */
 
-#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_SYNC_UPDATE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_WHITEBOX_SYNC_UPDATE)
 int mtk_common_whitebox_sync_update_test_mode(void);
-#endif /* CONFIG_MALI_MTK_WHITEBOX_SYNC_UPDATE */
+#endif /* CONFIG_MALI_AVALON_MTK_WHITEBOX_SYNC_UPDATE */
 
-#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_WHITEBOX_MISSING_DOORBELL)
 bool mtk_common_whitebox_missing_doorbell_enable(void);
-#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
+#endif /* CONFIG_MALI_AVALON_MTK_WHITEBOX_MISSING_DOORBELL */
 
 #endif /* __MTK_PLATFORM_COMMON_H__ */
 

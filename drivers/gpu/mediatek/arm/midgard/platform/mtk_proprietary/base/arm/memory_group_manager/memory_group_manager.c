@@ -31,7 +31,7 @@
 #endif
 #include <linux/mm.h>
 #include <linux/memory_group_manager.h>
-#if IS_ENABLED(CONFIG_MALI_MTK_MGMM)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_MGMM)
 #include <linux/shrinker.h>
 #include <linux/ktime.h>
 #include <linux/random.h>
@@ -54,13 +54,13 @@ enum lp_alloc_mode {
  */
 #define SP_ORDER 0
 #define LP_ORDER (__builtin_ffs(SZ_2M / PAGE_SIZE) - 1)
-#endif /* CONFIG_MALI_MTK_MGMM */
+#endif /* CONFIG_MALI_AVALON_MTK_MGMM */
 
-#if IS_ENABLED(CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_PREVENT_PRINTK_TOO_MUCH)
 #include "mtk_platform_utils.h"
-#endif /* CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH */
+#endif /* CONFIG_MALI_AVALON_MTK_PREVENT_PRINTK_TOO_MUCH */
 
-#if IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_SLC_ALL_CACHE_MODE)
 #include <mtk_heap.h>
 #include <slbc_ops.h>
 #endif
@@ -122,7 +122,7 @@ struct mgm_groups {
 	struct dentry *mgm_debugfs_root;
 #endif
 
-#if IS_ENABLED(CONFIG_MALI_MTK_MGMM)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_MGMM)
 	spinlock_t MGMFree_lst_lk;
 	spinlock_t free_SP_lst_lk;
 	struct list_head free_SP_lst;
@@ -138,7 +138,7 @@ struct mgm_groups {
 	size_t szRefillTarget;
 	size_t szSelectTarget;
 	unsigned int lp_alloc;
-#endif /* CONFIG_MALI_MTK_MGMM */
+#endif /* CONFIG_MALI_AVALON_MTK_MGMM */
 };
 
 static void mtk_mgm_pool_fill(struct mgm_groups *data, int order, int i32Rank, size_t target);
@@ -176,7 +176,7 @@ static int mgm_update_gpu_pte_get(void *data, u64 *val)
 	return 0;
 }
 
-#if IS_ENABLED(CONFIG_MALI_MTK_MGMM)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_MGMM)
 static int rank_mode_get(void *data, u64 *val)
 {
 	int rank_mode = *(int *)data;
@@ -416,7 +416,7 @@ DEFINE_DEBUGFS_ATTRIBUTE(fops_sel_count, sel_count_get, NULL, "%#2llx\n");
 DEFINE_DEBUGFS_ATTRIBUTE(fops_sel, sel_get, NULL, "%llx\n");
 DEFINE_DEBUGFS_ATTRIBUTE(fops_max_pool_mb, max_pool_mb_get, max_pool_mb_set, "%#2llx\n");
 DEFINE_DEBUGFS_ATTRIBUTE(fops_lp_alloc, lp_alloc_get, lp_alloc_set, "%llu\n");
-#endif /* CONFIG_MALI_MTK_MGMM */
+#endif /* CONFIG_MALI_AVALON_MTK_MGMM */
 DEFINE_DEBUGFS_ATTRIBUTE(fops_mgm_size, mgm_size_get, NULL, "%llu\n");
 DEFINE_DEBUGFS_ATTRIBUTE(fops_mgm_lp_size, mgm_lp_size_get, NULL, "%llu\n");
 DEFINE_DEBUGFS_ATTRIBUTE(fops_mgm_insert_pfn, mgm_insert_pfn_get, NULL, "%llu\n");
@@ -482,7 +482,7 @@ static int mgm_initialize_debugfs(struct mgm_groups *mgm_data)
 		}
 	}
 
-#if IS_ENABLED(CONFIG_MALI_MTK_MGMM)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_MGMM)
 	e = debugfs_create_file("rank_mode", 0444, mgm_data->mgm_debugfs_root, &mgm_data->rank_mode,
 			&fops_rank_mode);
 	if (IS_ERR_OR_NULL(e)) {
@@ -559,7 +559,7 @@ static int mgm_initialize_debugfs(struct mgm_groups *mgm_data)
 		dev_vdbg(mgm_data->dev, "fail to create lp_alloc\n");
 		goto remove_debugfs;
 	}
-#endif /* CONFIG_MALI_MTK_MGMM */
+#endif /* CONFIG_MALI_AVALON_MTK_MGMM */
 
 	return 0;
 
@@ -613,7 +613,7 @@ static void update_size(struct memory_group_manager_device *mgm_dev, unsigned in
 	}
 }
 
-#if IS_ENABLED(CONFIG_MALI_MTK_MGMM)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_MGMM)
 struct page *mtk_fetch_page(struct mgm_groups *data, int order, int i32Rank)
 {
 	struct page *p = NULL, *pp;
@@ -960,7 +960,7 @@ static unsigned int mtk_need_to_alloc(struct mgm_groups const *data, unsigned in
 
 	return ret;
 }
-#endif /* CONFIG_MALI_MTK_MGMM */
+#endif /* CONFIG_MALI_AVALON_MTK_MGMM */
 
 static struct page *example_mgm_alloc_page(struct memory_group_manager_device *mgm_dev,
 					   unsigned int group_id, gfp_t gfp_mask,
@@ -968,13 +968,13 @@ static struct page *example_mgm_alloc_page(struct memory_group_manager_device *m
 {
 	struct mgm_groups *const data = mgm_dev->data;
 	struct page *p;
-#if IS_ENABLED(CONFIG_MALI_MTK_MGMM)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_MGMM)
 	bool *pbRank0;
 	int rank, o = 0;
 	static int count;
 	int refill = 0;
 	size_t tmp;
-#endif /* CONFIG_MALI_MTK_MGMM */
+#endif /* CONFIG_MALI_AVALON_MTK_MGMM */
 
 	dev_dbg(data->dev, "%s(mgm_dev=%pK, group_id=%u gfp_mask=0x%x order=%u\n", __func__,
 		(void *)mgm_dev, group_id, gfp_mask, order);
@@ -982,7 +982,7 @@ static struct page *example_mgm_alloc_page(struct memory_group_manager_device *m
 	if (WARN_ON(group_id >= MEMORY_GROUP_MANAGER_NR_GROUPS))
 		return NULL;
 
-#if IS_ENABLED(CONFIG_MALI_MTK_MGMM)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_MGMM)
 	p = NULL;
 	if (mtk_need_to_alloc(data, order)) {
 		if (order == SP_ORDER || order == LP_ORDER) {
@@ -1064,29 +1064,29 @@ static struct page *example_mgm_alloc_page(struct memory_group_manager_device *m
 		} else
 			p = alloc_pages(gfp_mask, order);
 	}
-#else /* CONFIG_MALI_MTK_MGMM */
+#else /* CONFIG_MALI_AVALON_MTK_MGMM */
 	p = alloc_pages(gfp_mask, order);
-#endif /* CONFIG_MALI_MTK_MGMM */
+#endif /* CONFIG_MALI_AVALON_MTK_MGMM */
 
 	if (p) {
 		update_size(mgm_dev, group_id, order, true);
 	} else {
 		struct mgm_groups *data = mgm_dev->data;
 
-#if IS_ENABLED(CONFIG_MALI_MTK_MGMM)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_MGMM)
 		if (order)
 			dev_info(data->dev, "Return no order %u, let kbase fallback\n", order);
 		else
 			dev_err(data->dev, "alloc_pages (%u) failed\n", order);
-#else /* CONFIG_MALI_MTK_MGMM */
+#else /* CONFIG_MALI_AVALON_MTK_MGMM */
 		dev_err(data->dev, "alloc_pages failed\n");
-#endif /* CONFIG_MALI_MTK_MGMM */
+#endif /* CONFIG_MALI_AVALON_MTK_MGMM */
 	}
 
 	return p;
 }
 
-#if IS_ENABLED(CONFIG_MALI_MTK_MGMM)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_MGMM)
 static size_t mgmm_cache_pool_size(struct memory_group_manager_device *mgm_dev)
 {
 	struct mgm_groups *const data = mgm_dev->data;
@@ -1097,15 +1097,15 @@ static size_t mgmm_cache_pool_size(struct memory_group_manager_device *mgm_dev)
 
 	return ret;
 }
-#endif /* CONFIG_MALI_MTK_MGMM */
+#endif /* CONFIG_MALI_AVALON_MTK_MGMM */
 
 static void example_mgm_free_page(struct memory_group_manager_device *mgm_dev,
 				  unsigned int group_id, struct page *page, unsigned int order)
 {
 	struct mgm_groups *const data = mgm_dev->data;
-#if IS_ENABLED(CONFIG_MALI_MTK_MGMM)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_MGMM)
 	int r, i;
-#endif /* CONFIG_MALI_MTK_MGMM */
+#endif /* CONFIG_MALI_AVALON_MTK_MGMM */
 
 	dev_dbg(data->dev, "%s(mgm_dev=%pK, group_id=%u page=%pK order=%u\n", __func__,
 		(void *)mgm_dev, group_id, (void *)page, order);
@@ -1113,7 +1113,7 @@ static void example_mgm_free_page(struct memory_group_manager_device *mgm_dev,
 	if (WARN_ON(group_id >= MEMORY_GROUP_MANAGER_NR_GROUPS))
 		return;
 
-#if IS_ENABLED(CONFIG_MALI_MTK_MGMM)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_MGMM)
 	if (data->rank_mode >= 0 && data->rank_mode != BYPASS_MODE) {
 		r = (page_to_phys(page) < data->ui64RankBoundary) ? 0 : 1; // true: rank0, false: rank1
 		spin_lock(&data->MGMFree_lst_lk);
@@ -1147,9 +1147,9 @@ static void example_mgm_free_page(struct memory_group_manager_device *mgm_dev,
 BUD_SYS:
 		__free_pages(page, order);
 	}
-#else /* CONFIG_MALI_MTK_MGMM */
+#else /* CONFIG_MALI_AVALON_MTK_MGMM */
 	__free_pages(page, order);
-#endif /* CONFIG_MALI_MTK_MGMM */
+#endif /* CONFIG_MALI_AVALON_MTK_MGMM */
 
 	update_size(mgm_dev, group_id, order, false);
 }
@@ -1158,7 +1158,7 @@ static int example_mgm_get_import_memory_id(struct memory_group_manager_device *
 					    struct memory_group_manager_import_data *import_data)
 {
 	struct mgm_groups *const data = mgm_dev->data;
-#if IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_SLC_ALL_CACHE_MODE)
 	int group_id = IMPORTED_MEMORY_ID;
 	struct dma_buf *buf;
 	int gid = 0;
@@ -1172,7 +1172,7 @@ static int example_mgm_get_import_memory_id(struct memory_group_manager_device *
 
 		WARN_ON(import_data->type != MEMORY_GROUP_MANAGER_IMPORT_TYPE_DMA_BUF);
 	}
-#if IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_SLC_ALL_CACHE_MODE)
 	buf = import_data->u.dma_buf;
 	gid = dma_buf_get_gid(buf);
 	if (gid == slbc_gid_val(ID_GPU)) {
@@ -1286,11 +1286,11 @@ static int memory_group_manager_probe(struct platform_device *pdev)
 {
 	struct memory_group_manager_device *mgm_dev;
 	struct mgm_groups *mgm_data;
-#if IS_ENABLED(CONFIG_MALI_MTK_MGMM)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_MGMM)
 	struct sysinfo info;
 	size_t *nr_rank;
 	size_t *nr_LP_rank;
-#endif /* CONFIG_MALI_MTK_MGMM */
+#endif /* CONFIG_MALI_AVALON_MTK_MGMM */
 
 	mgm_dev = kzalloc(sizeof(*mgm_dev), GFP_KERNEL);
 	if (!mgm_dev)
@@ -1303,9 +1303,9 @@ static int memory_group_manager_probe(struct platform_device *pdev)
 	mgm_dev->ops.mgm_vmf_insert_pfn_prot = example_mgm_vmf_insert_pfn_prot;
 	mgm_dev->ops.mgm_update_gpu_pte = example_mgm_update_gpu_pte;
 	mgm_dev->ops.mgm_pte_to_original_pte = example_mgm_pte_to_original_pte;
-#if IS_ENABLED(CONFIG_MALI_MTK_MGMM)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_MGMM)
 	mgm_dev->ops.mgm_mtk_cache_pool_size = mgmm_cache_pool_size;
-#endif /* CONFIG_MALI_MTK_MGMM */
+#endif /* CONFIG_MALI_AVALON_MTK_MGMM */
 
 	mgm_data = kzalloc(sizeof(*mgm_data), GFP_KERNEL);
 	if (!mgm_data) {
@@ -1325,7 +1325,7 @@ static int memory_group_manager_probe(struct platform_device *pdev)
 	platform_set_drvdata(pdev, mgm_dev);
 	dev_info(&pdev->dev, "Memory group manager probed successfully\n");
 
-#if IS_ENABLED(CONFIG_MALI_MTK_MGMM)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_MGMM)
 	si_meminfo(&info);
 	dev_info(&pdev->dev, "Total kmem: %zu (pages) [%d] 0x%llx, offset: 0x%lx, LP_ORDER=%d SP_ORDER=%d\n",
 		info.totalram, mtk_emicen_get_rk_cnt(), mtk_emicen_get_rk_size(0), MTK_EMI_DRAM_OFFSET, LP_ORDER, SP_ORDER);
@@ -1388,7 +1388,7 @@ static int memory_group_manager_probe(struct platform_device *pdev)
 	dev_info(&pdev->dev,
 		"mGMM init completed(%d): [0] {%zu, %zu}, [1] {%zu, %zu}\n",
 		mgm_data->rank_mode, nr_rank[0], nr_rank[1], nr_LP_rank[0], nr_LP_rank[1]);
-#endif	/* CONFIG_MALI_MTK_MGMM */
+#endif	/* CONFIG_MALI_AVALON_MTK_MGMM */
 
 	return 0;
 }
@@ -1398,9 +1398,9 @@ static int memory_group_manager_remove(struct platform_device *pdev)
 	struct memory_group_manager_device *mgm_dev = platform_get_drvdata(pdev);
 	struct mgm_groups *mgm_data = mgm_dev->data;
 
-#if IS_ENABLED(CONFIG_MALI_MTK_MGMM)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_MGMM)
 	KBASE_UNREGISTER_SHRINKER(mgm_data->reclaim);
-#endif	/* CONFIG_MALI_MTK_MGMM */
+#endif	/* CONFIG_MALI_AVALON_MTK_MGMM */
 
 	mgm_term_data(mgm_data);
 	kfree(mgm_data);

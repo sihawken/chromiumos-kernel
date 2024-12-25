@@ -31,9 +31,9 @@
 #include <mali_kbase_reset_gpu.h>
 #include <csf/mali_kbase_csf_firmware_log.h>
 
-#if IS_ENABLED(CONFIG_MALI_MTK_GPUEB_IRQ)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GPUEB_IRQ)
 #include <gpueb_ipi.h>
-#endif /* CONFIG_MALI_MTK_GPUEB_IRQ */
+#endif /* CONFIG_MALI_AVALON_MTK_GPUEB_IRQ */
 
 enum kbasep_soft_reset_status {
 	RESET_SUCCESS = 0,
@@ -627,7 +627,7 @@ int kbase_reset_gpu_wait(struct kbase_device *kbdev)
 }
 KBASE_EXPORT_TEST_API(kbase_reset_gpu_wait);
 
-#if IS_ENABLED(CONFIG_MALI_MTK_GPUEB_IRQ)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GPUEB_IRQ)
 static irqreturn_t kbase_gpueb_irq_handler(int irq, void *data)
 {
 	struct kbase_device *kbdev = data;
@@ -638,26 +638,26 @@ static irqreturn_t kbase_gpueb_irq_handler(int irq, void *data)
 		kbdev->low_volt_count++;
 		dev_err(kbdev->dev, "%s: ++LOW_VOLT[%llu] BRCAST_TIMEOUT[%llu]", __func__,
 			kbdev->low_volt_count, kbdev->brcast_timeout_count);
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_LOG_BUFFER)
 		mtk_logbuffer_type_print(kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
 			"%s: ++LOW_VOLT[%llu] BRCAST_TIMEOUT[%llu]\n", __func__,
 			kbdev->low_volt_count, kbdev->brcast_timeout_count);
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
+#endif /* CONFIG_MALI_AVALON_MTK_LOG_BUFFER */
 	} else if (gpueb_irq_status & BIT(1)) {
 		kbdev->brcast_timeout_count++;
 		dev_err(kbdev->dev, "%s: LOW_VOLT[%llu] ++BRCAST_TIMEOUT[%llu]", __func__,
 			kbdev->low_volt_count, kbdev->brcast_timeout_count);
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_LOG_BUFFER)
 		mtk_logbuffer_type_print(kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
 			"%s: LOW_VOLT[%llu] ++BRCAST_TIMEOUT[%llu]\n", __func__,
 			kbdev->low_volt_count, kbdev->brcast_timeout_count);
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
+#endif /* CONFIG_MALI_AVALON_MTK_LOG_BUFFER */
 	}
 
 	if (kbase_prepare_to_reset_gpu(kbdev, RESET_FLAGS_NONE)) {
-#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_MBRAIN_SUPPORT)
 		ged_mali_event_update_gpu_reset_nolock(GPU_RESET_GPUEB_IRQ_NOTIFY);
-#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
+#endif /* CONFIG_MALI_AVALON_MTK_MBRAIN_SUPPORT */
 		kbase_reset_gpu(kbdev);
 	} else
 		dev_err(kbdev->dev, "%s: GPU is already under reset", __func__);
@@ -669,15 +669,15 @@ static irqreturn_t kbase_gpueb_irq_handler(int irq, void *data)
 
 	return IRQ_HANDLED;
 }
-#endif /* CONFIG_MALI_MTK_GPUEB_IRQ */
+#endif /* CONFIG_MALI_AVALON_MTK_GPUEB_IRQ */
 
 int kbase_reset_gpu_init(struct kbase_device *kbdev)
 {
-#if IS_ENABLED(CONFIG_MALI_MTK_GPUEB_IRQ)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GPUEB_IRQ)
 	int ret = -1;
 	int irq;
 	struct platform_device *pdev;
-#endif /* CONFIG_MALI_MTK_GPUEB_IRQ */
+#endif /* CONFIG_MALI_AVALON_MTK_GPUEB_IRQ */
 	kbdev->csf.reset.workq = alloc_workqueue("Mali reset workqueue", 0, 1);
 	if (kbdev->csf.reset.workq == NULL)
 		return -ENOMEM;
@@ -687,7 +687,7 @@ int kbase_reset_gpu_init(struct kbase_device *kbdev)
 	init_waitqueue_head(&kbdev->csf.reset.wait);
 	init_rwsem(&kbdev->csf.reset.sem);
 
-#if IS_ENABLED(CONFIG_MALI_MTK_GPUEB_IRQ)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GPUEB_IRQ)
 	kbdev->gpueb_irq = 0;
 	kbdev->low_volt_count = 0;
 	kbdev->brcast_timeout_count = 0;
@@ -715,7 +715,7 @@ int kbase_reset_gpu_init(struct kbase_device *kbdev)
 			kbdev->gpueb_irq, ret);
 		return -EINVAL;
 	}
-#endif /* CONFIG_MALI_MTK_GPUEB_IRQ */
+#endif /* CONFIG_MALI_AVALON_MTK_GPUEB_IRQ */
 	return 0;
 }
 
@@ -723,8 +723,8 @@ void kbase_reset_gpu_term(struct kbase_device *kbdev)
 {
 	destroy_workqueue(kbdev->csf.reset.workq);
 
-#if IS_ENABLED(CONFIG_MALI_MTK_GPUEB_IRQ)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GPUEB_IRQ)
 	if (kbdev->gpueb_irq)
 		free_irq(kbdev->gpueb_irq, kbdev);
-#endif /* CONFIG_MALI_MTK_GPUEB_IRQ */
+#endif /* CONFIG_MALI_AVALON_MTK_GPUEB_IRQ */
 }

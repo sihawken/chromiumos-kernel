@@ -31,28 +31,28 @@
 #include <linux/io.h>
 #include <linux/protected_memory_allocator.h>
 
-#if IS_ENABLED(CONFIG_MALI_MTK_GPU_IOMMU)
-#pragma message "enable CONFIG_MALI_MTK_GPU_IOMMU"
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GPU_IOMMU)
+#pragma message "enable CONFIG_MALI_AVALON_MTK_GPU_IOMMU"
 #include <mtk_gpufreq.h>
-#if IS_ENABLED(CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE)
-#pragma message "CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE enabled (pma)"
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE)
+#pragma message "CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE enabled (pma)"
 #include <ghpm_wrapper.h>
 #else
-#pragma message "CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE disabled (pma)"
-#endif /* CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE */
+#pragma message "CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE disabled (pma)"
+#endif /* CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE */
 #include <linux/err.h>
 #include <linux/of_address.h>
 #include <linux/of_device.h>
-#endif /* CONFIG_MALI_MTK_GPU_IOMMU */
+#endif /* CONFIG_MALI_AVALON_MTK_GPU_IOMMU */
 
-#if IS_ENABLED(CONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GPU_PMA_PAGE_HEAP)
 #include <linux/dma-buf.h>
 #include <linux/dma-heap.h>
 #if IS_ENABLED(CONFIG_MTK_TRUSTED_MEMORY_SUBSYSTEM) && IS_ENABLED(CONFIG_MTK_GZ_KREE)
 #include <trusted_mem_api.h>
 #include <mtk_heap.h>
 #endif /* CONFIG_MTK_TRUSTED_MEMORY_SUBSYSTEM && CONFIG_MTK_GZ_KREE */
-#endif /* CONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP */
+#endif /* CONFIG_MALI_AVALON_MTK_GPU_PMA_PAGE_HEAP */
 
 /* Size of a bitfield element in bytes */
 #define BITFIELD_ELEM_SIZE sizeof(u64)
@@ -84,9 +84,9 @@ struct simple_pma_device {
 	size_t rmem_size;
 	size_t num_free_pages;
 	spinlock_t rmem_lock;
-#if IS_ENABLED(CONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GPU_PMA_PAGE_HEAP)
 	struct dma_buf_info heap_dma_info;
-#endif /* CONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP */
+#endif /* CONFIG_MALI_AVALON_MTK_GPU_PMA_PAGE_HEAP */
 };
 
 /**
@@ -100,7 +100,7 @@ struct simple_pma_device {
 	((PAGES_PER_BITFIELD_ELEM * (0 != (num_pages % PAGES_PER_BITFIELD_ELEM)) + num_pages) / \
 	 PAGES_PER_BITFIELD_ELEM)
 
-#if IS_ENABLED(CONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GPU_PMA_PAGE_HEAP)
 static phys_addr_t alloc_sec_dma_heap(struct simple_pma_device *const epma_dev, size_t pma_size, struct dma_buf_info *dma_info)
 {
 	struct dma_heap *heap = NULL;
@@ -296,7 +296,7 @@ static void pma_alloc_test(struct protected_memory_allocator_device *pma_dev)
 	dev_err(epma_dev->dev, "pma_alloc_test: phy_addr=%llx\n", (unsigned long long) pa);
 	simple_pma_free_dma_page(pma_dev, pma);
 }
-#endif /* CONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP */
+#endif /* CONFIG_MALI_AVALON_MTK_GPU_PMA_PAGE_HEAP */
 
 /**
  * small_granularity_alloc() - Allocate 1-32 power-of-two pages.
@@ -638,7 +638,7 @@ static void simple_pma_free_page(struct protected_memory_allocator_device *pma_d
 	devm_kfree(epma_dev->dev, pma);
 }
 
-#if IS_ENABLED(CONFIG_MALI_MTK_GPU_IOMMU)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GPU_IOMMU)
 static int mtk_gpu_iommu_init(struct platform_device *pdev)
 {
 	int ret = 1;
@@ -646,14 +646,14 @@ static int mtk_gpu_iommu_init(struct platform_device *pdev)
 
 #if defined(CONFIG_MTK_GPUFREQ_V2)
 
-#if IS_ENABLED(CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE)
 	/* On mfg0 and gpueb */
 	ret = gpueb_ctrl(GHPM_ON, MFG1_OFF, SUSPEND_POWER_ON);
 	if (ret) {
 		dev_err(dev, "gpueb on fail, return value=%d \n", ret);
 		return ret;
 	}
-#endif /* CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE */
+#endif /* CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE */
 
 	/* on,off/ SWCG(BG3D)/ MTCMOS/ BUCK */
 	if (gpufreq_power_control(GPU_PWR_ON) < 0) {
@@ -689,24 +689,24 @@ static int mtk_gpu_iommu_init(struct platform_device *pdev)
 	}
 
 
-#if IS_ENABLED(CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE)
 	/* Off mfg0 and gpueb */
 	ret = gpueb_ctrl(GHPM_OFF, MFG1_OFF, SUSPEND_POWER_OFF);
 	if (ret) {
 		dev_err(dev, "gpueb off fail, return value=%d \n", ret);
 		return ret;
 	}
-#endif /* CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE */
+#endif /* CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE */
 #endif /* CONFIG_MTK_GPUFREQ_V2 */
 
 	dev_info(dev, "[gpu_iommu] init done %d", ret);
 	return ret;
 }
-#endif /* CONFIG_MALI_MTK_GPU_IOMMU */
+#endif /* CONFIG_MALI_AVALON_MTK_GPU_IOMMU */
 
-#if IS_ENABLED(CONFIG_MALI_MTK_GPU_PROTECTED_MEMORY_SUPPORT)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GPU_PROTECTED_MEMORY_SUPPORT)
 static int protected_memory_allocator_probe(struct platform_device *pdev) __attribute__((unused));
-#endif /* CONFIG_MALI_MTK_GPU_PROTECTED_MEMORY_SUPPORT */
+#endif /* CONFIG_MALI_AVALON_MTK_GPU_PROTECTED_MEMORY_SUPPORT */
 static int protected_memory_allocator_probe(struct platform_device *pdev)
 {
 	struct simple_pma_device *epma_dev;
@@ -790,7 +790,7 @@ static int protected_memory_allocator_probe(struct platform_device *pdev)
 	return 0;
 }
 
-#if IS_ENABLED(CONFIG_MALI_MTK_GPU_PROTECTED_MEMORY_SUPPORT)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GPU_PROTECTED_MEMORY_SUPPORT)
 /* Below macro is hard coded*/
 #define GPR(X, Y) (X + (Y << 2))
 static int get_gpueb_gpr_val_v1(struct platform_device *pdev, uint32_t gpr_id, uint64_t *p_GPR_target_64)
@@ -888,12 +888,12 @@ static int mtk_protected_memory_allocator_probe(struct platform_device *pdev)
 	size_t alloc_bitmap_pages_arr_size;
 	uint32_t gpr_id, gmpu_table_size, psize, pma_version;
 	uint64_t GPR_target_64;
-#if IS_ENABLED(CONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP_2MB)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GPU_PMA_PAGE_HEAP_2MB)
 	struct protected_memory_allocation *pma;
-#endif /* CONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP_2MB */
-#if IS_ENABLED(CONFIG_MALI_MTK_GPU_IOMMU)
+#endif /* CONFIG_MALI_AVALON_MTK_GPU_PMA_PAGE_HEAP_2MB */
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GPU_IOMMU)
 	uint32_t dis_init_gpu_iommu = 0;
-#endif /* CONFIG_MALI_MTK_GPU_IOMMU */
+#endif /* CONFIG_MALI_AVALON_MTK_GPU_IOMMU */
 
 	np = pdev->dev.of_node;
 
@@ -902,7 +902,7 @@ static int mtk_protected_memory_allocator_probe(struct platform_device *pdev)
 		return -ENODEV;
 	}
 
-#if IS_ENABLED(CONFIG_MALI_MTK_GPU_IOMMU)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GPU_IOMMU)
 	of_property_read_u32(np, "disable-init-gpu-iommu", &dis_init_gpu_iommu);
 	if (dis_init_gpu_iommu == 0) {
 		if (mtk_gpu_iommu_init(pdev)) {
@@ -912,7 +912,7 @@ static int mtk_protected_memory_allocator_probe(struct platform_device *pdev)
 	} else {
 		dev_info(&pdev->dev, "Skip init gpu iommu\n");
 	}
-#endif /* CONFIG_MALI_MTK_GPU_IOMMU */
+#endif /* CONFIG_MALI_AVALON_MTK_GPU_IOMMU */
 	of_property_read_u32(np, "gmpu-table-size", &gmpu_table_size);
 	of_property_read_u32(np, "gpr-id", &gpr_id);
 	of_property_read_u32(np, "protected-reserve-size", &psize);
@@ -923,7 +923,7 @@ static int mtk_protected_memory_allocator_probe(struct platform_device *pdev)
 	}
 
 	of_property_read_u32(np, "pma-version", &pma_version);
-#if IS_ENABLED(CONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP) && !IS_ENABLED(CONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP_2MB)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GPU_PMA_PAGE_HEAP) && !IS_ENABLED(CONFIG_MALI_AVALON_MTK_GPU_PMA_PAGE_HEAP_2MB)
 	of_node_put(np);
 	epma_dev = devm_kzalloc(&pdev->dev, sizeof(*epma_dev), GFP_KERNEL);
 	if (!epma_dev)
@@ -945,7 +945,7 @@ static int mtk_protected_memory_allocator_probe(struct platform_device *pdev)
 	if (dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(44)))
 		return -ENOMEM;
 #else
-#if IS_ENABLED(CONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP_2MB)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GPU_PMA_PAGE_HEAP_2MB)
 	of_node_put(np);
 	epma_dev = devm_kzalloc(&pdev->dev, sizeof(*epma_dev), GFP_KERNEL);
 	if (!epma_dev)
@@ -1004,7 +1004,7 @@ static int mtk_protected_memory_allocator_probe(struct platform_device *pdev)
 	epma_dev->rmem_size = rmem_size;
 	epma_dev->num_free_pages = rmem_size;
 	spin_lock_init(&epma_dev->rmem_lock);
-#endif /* CONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP_2MB */
+#endif /* CONFIG_MALI_AVALON_MTK_GPU_PMA_PAGE_HEAP_2MB */
 	alloc_bitmap_pages_arr_size = ALLOC_PAGES_BITFIELD_ARR_SIZE(epma_dev->rmem_size);
 
 	epma_dev->allocated_pages_bitfield_arr = devm_kzalloc(&pdev->dev,
@@ -1029,7 +1029,7 @@ static int mtk_protected_memory_allocator_probe(struct platform_device *pdev)
 			((1ULL << extra_pages) - 1) <<
 			(PAGES_PER_BITFIELD_ELEM - extra_pages);
 	}
-#endif /* CONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP */
+#endif /* CONFIG_MALI_AVALON_MTK_GPU_PMA_PAGE_HEAP */
 
 	platform_set_drvdata(pdev, &epma_dev->pma_dev);
 	dev_info(&pdev->dev,
@@ -1039,7 +1039,7 @@ static int mtk_protected_memory_allocator_probe(struct platform_device *pdev)
 
 	return 0;
 }
-#endif /* CONFIG_MALI_MTK_GPU_PROTECTED_MEMORY_SUPPORT */
+#endif /* CONFIG_MALI_AVALON_MTK_GPU_PROTECTED_MEMORY_SUPPORT */
 
 static int protected_memory_allocator_remove(struct platform_device *pdev)
 {
@@ -1074,11 +1074,11 @@ static const struct of_device_id protected_memory_allocator_dt_ids[] = {
 MODULE_DEVICE_TABLE(of, protected_memory_allocator_dt_ids);
 
 static struct platform_driver
-#if IS_ENABLED(CONFIG_MALI_MTK_GPU_PROTECTED_MEMORY_SUPPORT)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GPU_PROTECTED_MEMORY_SUPPORT)
 	protected_memory_allocator_driver = { .probe = mtk_protected_memory_allocator_probe,
 #else
 	protected_memory_allocator_driver = { .probe = protected_memory_allocator_probe,
-#endif /* CONFIG_MALI_MTK_GPU_PROTECTED_MEMORY_SUPPORT */
+#endif /* CONFIG_MALI_AVALON_MTK_GPU_PROTECTED_MEMORY_SUPPORT */
 						.remove = protected_memory_allocator_remove,
 						.driver = {
 						.name = "simple_protected_memory_allocator",

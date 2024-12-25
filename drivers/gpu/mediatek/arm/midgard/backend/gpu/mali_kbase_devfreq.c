@@ -26,7 +26,7 @@
 #include <linux/of.h>
 #include <linux/clk.h>
 #include <linux/devfreq.h>
-#if IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_GOVERNOR) && IS_ENABLED(CONFIG_MTK_GPUFREQ_V2)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DEVFREQ_GOVERNOR) && IS_ENABLED(CONFIG_MTK_GPUFREQ_V2)
 #include <mtk_gpufreq.h>
 #endif
 #if IS_ENABLED(CONFIG_DEVFREQ_THERMAL)
@@ -38,13 +38,13 @@
 #include "mali_kbase_devfreq.h"
 #include <platform/mtk_platform_utils.h> /* MTK_INLINE */
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_GOVERNOR)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DEVFREQ_GOVERNOR)
 #include <platform/mtk_platform_common/mtk_platform_devfreq_governor.h>
-#endif /* CONFIG_MALI_MTK_DEVFREQ_GOVERNOR */
+#endif /* CONFIG_MALI_AVALON_MTK_DEVFREQ_GOVERNOR */
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_THERMAL)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DEVFREQ_THERMAL)
 #include <platform/mtk_platform_common/mtk_platform_devfreq_thermal.h>
-#endif /* CONFIG_MALI_MTK_DEVFREQ_THERMAL*/
+#endif /* CONFIG_MALI_AVALON_MTK_DEVFREQ_THERMAL*/
 
 /**
  * get_voltage() - Get the voltage value corresponding to the nominal frequency
@@ -368,7 +368,7 @@ static void kbasep_devfreq_read_suspend_clock(struct kbase_device *kbdev, struct
 	 * for clk driver. If 'opp-hz-real' does not exist,
 	 * read from 'opp-hz'.
 	 */
-	if (IS_ENABLED(CONFIG_MALI_DEVFREQ))
+	if (IS_ENABLED(CONFIG_MALI_AVALON_DEVFREQ))
 		err = of_property_read_u64(node, "opp-hz", &freq);
 	else {
 		if (of_property_read_u64(node, "opp-hz-real", &freq))
@@ -662,7 +662,7 @@ int kbase_devfreq_init(struct kbase_device *kbdev)
 	struct devfreq_dev_profile *dp;
 	int err;
 	bool free_devfreq_freq_table = true;
-#if !IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_GOVERNOR)
+#if !IS_ENABLED(CONFIG_MALI_AVALON_MTK_DEVFREQ_GOVERNOR)
 	unsigned int i;
 
 	if (kbdev->nr_clocks == 0) {
@@ -675,7 +675,7 @@ int kbase_devfreq_init(struct kbase_device *kbdev)
 			kbdev->current_freqs[i] = clk_get_rate(kbdev->clocks[i]);
 	}
 	kbdev->current_nominal_freq = kbdev->current_freqs[0];
-#endif /* CONFIG_MALI_MTK_DEVFREQ_GOVERNOR */
+#endif /* CONFIG_MALI_AVALON_MTK_DEVFREQ_GOVERNOR */
 
 	dp = &kbdev->devfreq_profile;
 
@@ -686,18 +686,18 @@ int kbase_devfreq_init(struct kbase_device *kbdev)
 	dp->get_cur_freq = kbase_devfreq_cur_freq;
 	dp->exit = kbase_devfreq_exit;
 
-#if !IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_ENABLE)
+#if !IS_ENABLED(CONFIG_MALI_AVALON_MTK_DEVFREQ_ENABLE)
 	if (kbase_devfreq_init_freq_table(kbdev, dp))
 		return -EFAULT;
 #else
 	if (mtk_devfreq_init_freq_table(kbdev, dp))
 		return -EFAULT;
-#endif /* CONFIG_MALI_MTK_DEVFREQ_ENABLE */
+#endif /* CONFIG_MALI_AVALON_MTK_DEVFREQ_ENABLE */
 
 	if (dp->max_state > 0) {
 		/* Record the maximum frequency possible */
 		kbdev->gpu_props.gpu_freq_khz_max =
-#if IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_GOVERNOR) && IS_ENABLED(CONFIG_MTK_GPUFREQ_V2)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DEVFREQ_GOVERNOR) && IS_ENABLED(CONFIG_MTK_GPUFREQ_V2)
 			gpufreq_get_freq_by_idx(TARGET_DEFAULT, 0);
 #else
 			dp->freq_table[0] / 1000;
@@ -705,27 +705,27 @@ int kbase_devfreq_init(struct kbase_device *kbdev)
 	}
 
 #if IS_ENABLED(CONFIG_DEVFREQ_THERMAL)
-#if !IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_THERMAL)
+#if !IS_ENABLED(CONFIG_MALI_AVALON_MTK_DEVFREQ_THERMAL)
 	err = kbase_ipa_init(kbdev);
 	if (err) {
 		dev_err(kbdev->dev, "IPA initialization failed");
 		goto ipa_init_failed;
 	}
-#endif /* CONFIG_MALI_MTK_DEVFREQ_THERMAL */
+#endif /* CONFIG_MALI_AVALON_MTK_DEVFREQ_THERMAL */
 #endif
 
 	err = kbase_devfreq_init_core_mask_table(kbdev);
 	if (err)
 		goto init_core_mask_table_failed;
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_GOVERNOR)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DEVFREQ_GOVERNOR)
 	mtk_devfreq_governor_update_profile(dp);
 
 	kbdev->devfreq = devfreq_add_device(kbdev->dev, dp,
 				MTK_GPU_DEVFREQ_GOVERNOR_GPUEB, &kbase_ondemand_data);
 #else
 	kbdev->devfreq = devfreq_add_device(kbdev->dev, dp, "simple_ondemand", &kbase_ondemand_data);
-#endif /* CONFIG_MALI_MTK_DEVFREQ_GOVERNOR */
+#endif /* CONFIG_MALI_AVALON_MTK_DEVFREQ_GOVERNOR */
 
 	if (IS_ERR(kbdev->devfreq)) {
 		err = PTR_ERR(kbdev->devfreq);
@@ -758,11 +758,11 @@ int kbase_devfreq_init(struct kbase_device *kbdev)
 #if IS_ENABLED(CONFIG_DEVFREQ_THERMAL)
 	kbdev->devfreq_cooling = of_devfreq_cooling_register_power(
 		kbdev->dev->of_node, kbdev->devfreq,
-#if IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_THERMAL)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DEVFREQ_THERMAL)
 		&mtk_devfreq_cooling_power_ops);
 #else
 		&kbase_ipa_power_model_ops);
-#endif  /* CONFIG_MALI_MTK_DEVFREQ_THERMAL */
+#endif  /* CONFIG_MALI_AVALON_MTK_DEVFREQ_THERMAL */
 	if (IS_ERR_OR_NULL(kbdev->devfreq_cooling)) {
 		err = PTR_ERR_OR_ZERO(kbdev->devfreq_cooling);
 		dev_err(kbdev->dev, "Failed to register cooling device (%d)", err);
@@ -792,10 +792,10 @@ devfreq_add_dev_failed:
 
 init_core_mask_table_failed:
 #if IS_ENABLED(CONFIG_DEVFREQ_THERMAL)
-#if !IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_THERMAL)
+#if !IS_ENABLED(CONFIG_MALI_AVALON_MTK_DEVFREQ_THERMAL)
 	kbase_ipa_term(kbdev);
 ipa_init_failed:
-#endif /* CONFIG_MALI_MTK_DEVFREQ_THERMAL */
+#endif /* CONFIG_MALI_AVALON_MTK_DEVFREQ_THERMAL */
 #endif
 	if (free_devfreq_freq_table)
 		kbase_devfreq_term_freq_table(kbdev);
@@ -827,8 +827,8 @@ void kbase_devfreq_term(struct kbase_device *kbdev)
 	kbase_devfreq_term_core_mask_table(kbdev);
 
 #if IS_ENABLED(CONFIG_DEVFREQ_THERMAL)
-#if !IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_THERMAL)
+#if !IS_ENABLED(CONFIG_MALI_AVALON_MTK_DEVFREQ_THERMAL)
 	kbase_ipa_term(kbdev);
-#endif /* CONFIG_MALI_MTK_DEVFREQ_THERMAL */
+#endif /* CONFIG_MALI_AVALON_MTK_DEVFREQ_THERMAL */
 #endif
 }

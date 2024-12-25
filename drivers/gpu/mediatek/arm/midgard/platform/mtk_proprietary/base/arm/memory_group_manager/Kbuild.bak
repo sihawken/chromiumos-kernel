@@ -18,7 +18,7 @@
 #
 #
 
-ifeq ($(CONFIG_MALI_MEMORY_GROUP_MANAGER), y)
+ifeq ($(CONFIG_MALI_AVALON_MEMORY_GROUP_MANAGER), y)
 obj-m := memory_group_manager.o
 endif
 
