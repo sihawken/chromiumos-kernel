@@ -1,0 +1,171 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12829eee_d8f68898",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-25T08:41:48Z",
+      "side": 1,
+      "message": "Include `linux/device.h` for `devm_kcalloc()`.\n\nInclude `linux/container_of.h` for `container_of()`.\n\nInclude `linux/errno.h` for `-E*` error codes.",
+      "revId": "65dc49392aa2e772742acf75a13b9f765ea81f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1325155b_be0c56c8",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-25T08:41:48Z",
+      "side": 1,
+      "message": "Please add prefix (such as `MTK_APU_MBOX`) to the macros to avoid collision with other macros from header files.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "65dc49392aa2e772742acf75a13b9f765ea81f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ab1779_292cdc3d",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-25T08:41:48Z",
+      "side": 1,
+      "message": "You could use `memcpy_fromio()` instead.\n\nAlso you should store how many bytes were actually received based on the interrupt flag?\n\n```suggestion\n\tmemcpy_fromio(apu_mbox-\u003emsgs.data, apu_mbox-\u003eregs + OUTBOX, sizeof(*apu_mbox-\u003emsgs.data) * apu_mbox-\u003emsg_mbox_slots)\n\tfor (i \u003d 0; i \u003c apu_mbox-\u003emsg_mbox_slots; i++)\n\t\tapu_mbox-\u003emsgs.data[i] \u003d readl(apu_mbox-\u003eregs + OUTBOX + i * sizeof(u32));\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 76
+      },
+      "revId": "65dc49392aa2e772742acf75a13b9f765ea81f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d67fdd2_ab9bcefe",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-25T08:41:48Z",
+      "side": 1,
+      "message": "You could use `memcpy_toio()` instead.\n\n```suggestion\n\tmemcpy_toio(apu_mbox-\u003eregs + INBOX, msg-\u003edata, sizeof(*msg-\u003edata) * msg-\u003edata_cnt);\n```",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 65
+      },
+      "revId": "65dc49392aa2e772742acf75a13b9f765ea81f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc4cf64_46acae50",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-25T08:41:48Z",
+      "side": 1,
+      "message": "Always use `kcalloc` for allocating arrays.\n\n```suggestion\n\tapu_mbox-\u003emsgs.data \u003d devm_kcalloc(dev, apu_mbox-\u003emsg_mbox_slots,\n\t\t\t\t\t   sizeof(*apu_mbox-\u003emsgs.data), GFP_KERNEL);\n```",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 64
+      },
+      "revId": "65dc49392aa2e772742acf75a13b9f765ea81f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ede343e_2e1d2b50",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-25T08:41:48Z",
+      "side": 1,
+      "message": "Drop empty line and keep `module_platform_driver()` directly after the driver declaration.",
+      "revId": "65dc49392aa2e772742acf75a13b9f765ea81f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf655430_671acdf7",
+        "filename": "include/linux/mailbox/mtk-apu-mailbox.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-25T08:41:48Z",
+      "side": 1,
+      "message": "Move this to the .c file, since this is only used within the driver.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "58d03e36_69519c5f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/linux/mailbox/mtk-apu-mailbox.h",
+              "range": {
+                "startLine": 10,
+                "startChar": 0,
+                "endLine": 14,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "65dc49392aa2e772742acf75a13b9f765ea81f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
