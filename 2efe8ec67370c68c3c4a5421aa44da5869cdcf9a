@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62c098fb_3e836a15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-25T09:39:17Z",
+      "side": 1,
+      "message": "Is it possible to split this CL into smaller ones?\n\nFor example, split out hw_logger, deepidle, timesync into separate followup feature CLs.",
+      "revId": "2efe8ec67370c68c3c4a5421aa44da5869cdcf9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
