@@ -16,6 +16,24 @@
       "message": "Is this TEST-ONLY?",
       "revId": "5c77e5901e5b434267d82ea825ba89d2c95fd293",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d2a76df_332777a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2024-12-25T11:19:51Z",
+      "side": 1,
+      "message": "Yes, it is TEST-ONLY. I will change the prefix to TEST-ONLY in next ToT release.",
+      "parentUuid": "b6a474b1_18fec27a",
+      "revId": "5c77e5901e5b434267d82ea825ba89d2c95fd293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
