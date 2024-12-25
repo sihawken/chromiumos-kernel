@@ -17,7 +17,7 @@
 #define MDLA_RESERVE_MEM_SZ	(0x10000)
 
 #define MIN_DTIME		(0)
-#define MAX_DTIME		(10000)
+#define MAX_DTIME		(30)
 
 int mtk_apu_deepidle_power_on_aputop(struct mtk_apu *apu);
 int mtk_apu_exception_init(struct platform_device *pdev, struct mtk_apu *apu);
