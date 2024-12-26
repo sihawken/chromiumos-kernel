@@ -204,6 +204,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9421ceea_893c1585",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-26T07:18:04Z",
+      "side": 1,
+      "message": "`data_cnt` can be inferred from the interrupt status on the other side. You only enable the interrupt for the last word, so the other side knows when the transfer is complete.\n\nIf the transfer in the opposite direction also follows this, then the kernel can infer how many words were actually sent by the interrupt flag as well.",
+      "parentUuid": "2f4d4c7d_503d42de",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 76
+      },
+      "revId": "65dc49392aa2e772742acf75a13b9f765ea81f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d67fdd2_ab9bcefe",
         "filename": "drivers/mailbox/mtk-apu-mailbox.c",
         "patchSetId": 5
