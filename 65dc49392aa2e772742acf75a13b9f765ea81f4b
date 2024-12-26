@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b3437ff_3bed1aa7",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-12-26T06:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12829eee_d8f68898",
+      "revId": "65dc49392aa2e772742acf75a13b9f765ea81f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1325155b_be0c56c8",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-12-25T08:41:48Z",
       "side": 1,
       "message": "Please add prefix (such as `MTK_APU_MBOX`) to the macros to avoid collision with other macros from header files.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "65dc49392aa2e772742acf75a13b9f765ea81f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ec5eb9b_e44822c2",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-12-26T06:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1325155b_be0c56c8",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a3a7361_ac1a0214",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-12-26T06:56:48Z",
+      "side": 1,
+      "message": "Sorry, what do you mean by the interrupt flag?\nDo you mean the actual data_cnt the NPU is using? Currently we just copy all the available slots for that platform without considering the unused slots.",
+      "parentUuid": "f1ab1779_292cdc3d",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 76
+      },
+      "revId": "65dc49392aa2e772742acf75a13b9f765ea81f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d67fdd2_ab9bcefe",
         "filename": "drivers/mailbox/mtk-apu-mailbox.c",
         "patchSetId": 5
@@ -77,6 +143,30 @@
       "writtenOn": "2024-12-25T08:41:48Z",
       "side": 1,
       "message": "You could use `memcpy_toio()` instead.\n\n```suggestion\n\tmemcpy_toio(apu_mbox-\u003eregs + INBOX, msg-\u003edata, sizeof(*msg-\u003edata) * msg-\u003edata_cnt);\n```",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 65
+      },
+      "revId": "65dc49392aa2e772742acf75a13b9f765ea81f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09eefd47_01a8b9fc",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-12-26T06:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d67fdd2_ab9bcefe",
       "range": {
         "startLine": 80,
         "startChar": 0,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8920baf_d1112003",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-12-26T06:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dc4cf64_46acae50",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 64
+      },
+      "revId": "65dc49392aa2e772742acf75a13b9f765ea81f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ede343e_2e1d2b50",
@@ -123,6 +237,24 @@
       "writtenOn": "2024-12-25T08:41:48Z",
       "side": 1,
       "message": "Drop empty line and keep `module_platform_driver()` directly after the driver declaration.",
+      "revId": "65dc49392aa2e772742acf75a13b9f765ea81f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d2921a7_048e3386",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-12-26T06:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ede343e_2e1d2b50",
       "revId": "65dc49392aa2e772742acf75a13b9f765ea81f4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -164,6 +296,30 @@
           ]
         }
       ],
+      "revId": "65dc49392aa2e772742acf75a13b9f765ea81f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd520a5_8a4cb910",
+        "filename": "include/linux/mailbox/mtk-apu-mailbox.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-12-26T06:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf655430_671acdf7",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
       "revId": "65dc49392aa2e772742acf75a13b9f765ea81f4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
