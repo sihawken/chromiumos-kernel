@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a229a2ee_1fa6817c",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-26T06:59:36Z",
+      "side": 1,
+      "message": "Yes.\n\nIt would be better to store the actual number of bytes received. If not, you should still update `data_cnt`? Otherwise it would be zero, carried over from `kzalloc()`, which is bogus.",
+      "parentUuid": "5a3a7361_ac1a0214",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 76
+      },
+      "revId": "65dc49392aa2e772742acf75a13b9f765ea81f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d67fdd2_ab9bcefe",
         "filename": "drivers/mailbox/mtk-apu-mailbox.c",
         "patchSetId": 5
