@@ -180,6 +180,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f418d2cb_90d85034",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-12-26T07:14:44Z",
+      "side": 1,
+      "message": "-\u003e the message we send is `msg-\u003edata`\n\nSorry for the typo.",
+      "parentUuid": "2f4d4c7d_503d42de",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 76
+      },
+      "revId": "65dc49392aa2e772742acf75a13b9f765ea81f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d67fdd2_ab9bcefe",
         "filename": "drivers/mailbox/mtk-apu-mailbox.c",
         "patchSetId": 5
