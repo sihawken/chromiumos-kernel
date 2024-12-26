@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6e9fc99_c989abde",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-26T08:38:40Z",
+      "side": 1,
+      "message": "Include `linux/bitops.h` for `fls()`?\n\n`bitops.h` seems to be catch all for all bit operations.",
+      "revId": "932f326cf644b9007723232773eadff0d2d832ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
