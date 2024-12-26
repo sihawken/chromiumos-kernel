@@ -156,6 +156,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f4d4c7d_503d42de",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-12-26T07:13:36Z",
+      "side": 1,
+      "message": "Oh, actually we only keep the information of `data_cnt` on kernel side (from mbox client to mbox controller), the `data_cnt` is used to hint the controller how many slot it need to send.\n\nYou can see on `mtk_apu_mailbox_send_data`, the message we send is `msg-\u003edata_cnt`, without the information of `msg-\u003edata_cnt`, thus we cannot get the information of data_cnt when we receive the mbox irq.\n\nBut I think it is fine for this mechanism? We expect our mailbox client (`apusys_rv` in our case) should know the actual data slot it can use to communication with NPU side.",
+      "parentUuid": "a229a2ee_1fa6817c",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 76
+      },
+      "revId": "65dc49392aa2e772742acf75a13b9f765ea81f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d67fdd2_ab9bcefe",
         "filename": "drivers/mailbox/mtk-apu-mailbox.c",
         "patchSetId": 5
