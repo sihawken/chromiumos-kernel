@@ -252,6 +252,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a617af2_919c1f38",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-26T07:19:45Z",
+      "side": 1,
+      "message": "Personally I think it would be better if the kernel only copied the exact amount of data, and also zeroed the remaining bytes, so that no stale data sits around.",
+      "parentUuid": "fecae35d_e090e881",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 76
+      },
+      "revId": "65dc49392aa2e772742acf75a13b9f765ea81f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d67fdd2_ab9bcefe",
         "filename": "drivers/mailbox/mtk-apu-mailbox.c",
         "patchSetId": 5
