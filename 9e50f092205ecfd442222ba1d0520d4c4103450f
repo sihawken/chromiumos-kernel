@@ -16,6 +16,24 @@
       "message": "Per b/385391238 we should be able to keep the unused `mmc1`, `pciephy1` and `pcie1` disabled.\n\nSent CL:6108545 for squashing",
       "revId": "9e50f092205ecfd442222ba1d0520d4c4103450f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c8cd38c_d5f694e1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2024-12-27T09:15:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "920e7a6f_0a5756e9",
+      "revId": "9e50f092205ecfd442222ba1d0520d4c4103450f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
