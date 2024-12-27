@@ -633,7 +633,7 @@
 		pins-bus {
 			pinmux = <PINMUX_GPIO103__FUNC_SCL2>,
 				 <PINMUX_GPIO104__FUNC_SDA2>;
-			bias-disable;
+			mediatek,pull-up-adv = <3>;
 			mediatek,drive-strength-adv = <00>;
 		};
 	};
@@ -651,7 +651,7 @@
 		pins-bus {
 			pinmux = <PINMUX_GPIO105__FUNC_SCL4>,
 				 <PINMUX_GPIO106__FUNC_SDA4>;
-			bias-disable;
+			mediatek,pull-up-adv = <3>;
 			mediatek,drive-strength-adv = <00>;
 		};
 	};
@@ -669,7 +669,8 @@
 		pins-bus {
 			pinmux = <PINMUX_GPIO11__FUNC_SCL6>,
 				 <PINMUX_GPIO12__FUNC_SDA6>;
-			bias-disable;
+			mediatek,pull-up-adv = <3>;
+			mediatek,drive-strength-adv = <00>;
 		};
 	};
 
