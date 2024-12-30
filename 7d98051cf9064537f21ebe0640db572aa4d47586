@@ -1,0 +1,400 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47973371_413acf41",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-30T11:03:12Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tseq_puts(s, hw_logger_data-\u003elocal_log_buf + pSData-\u003er_ptr);\n```",
+      "range": {
+        "startLine": 1002,
+        "startChar": 0,
+        "endLine": 1002,
+        "endChar": 69
+      },
+      "revId": "7d98051cf9064537f21ebe0640db572aa4d47586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb7bcbd1_ed316d7f",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-30T11:03:12Z",
+      "side": 1,
+      "message": "Avoid generic names.\n\n```suggestion\nstatic unsigned int mtk_apu_hw_logger_seq_poll(struct file *file, poll_table *wait)\n```",
+      "revId": "7d98051cf9064537f21ebe0640db572aa4d47586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "943cfc03_2a1d5146",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-30T11:03:12Z",
+      "side": 1,
+      "message": "```suggestion\nstatic const struct seq_operations mtk_apu_hw_logger_seq_ops_locked \u003d {\n```",
+      "range": {
+        "startLine": 1045,
+        "startChar": 0,
+        "endLine": 1045,
+        "endChar": 51
+      },
+      "revId": "7d98051cf9064537f21ebe0640db572aa4d47586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e077ed5_29c56115",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-30T11:03:12Z",
+      "side": 1,
+      "message": "No error out?",
+      "range": {
+        "startLine": 1212,
+        "startChar": 0,
+        "endLine": 1215,
+        "endChar": 61
+      },
+      "revId": "7d98051cf9064537f21ebe0640db572aa4d47586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b29b1c54_52f21b62",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-30T11:03:12Z",
+      "side": 1,
+      "message": "No error out?",
+      "range": {
+        "startLine": 1223,
+        "startChar": 0,
+        "endLine": 1225,
+        "endChar": 0
+      },
+      "revId": "7d98051cf9064537f21ebe0640db572aa4d47586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22bcf12e_1babe9be",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-30T11:03:12Z",
+      "side": 1,
+      "message": "`dev_err_probe()` already prints out the (symbolized) error number.\n\n```suggestion\n\tif (IS_ERR(regmap))\n\t\treturn dev_err_probe(dev, PTR_ERR(regmap), \"failed to get mailbox regmap\\n\");\n```",
+      "range": {
+        "startLine": 1227,
+        "startChar": 0,
+        "endLine": 1230,
+        "endChar": 2
+      },
+      "revId": "7d98051cf9064537f21ebe0640db572aa4d47586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb489be2_5af774c9",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-30T11:03:12Z",
+      "side": 1,
+      "message": "Same as `regmap` error.",
+      "range": {
+        "startLine": 1233,
+        "startChar": 0,
+        "endLine": 1236,
+        "endChar": 2
+      },
+      "revId": "7d98051cf9064537f21ebe0640db572aa4d47586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6563696_3266ed52",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-30T11:03:12Z",
+      "side": 1,
+      "message": "Same as `regmap` error.",
+      "range": {
+        "startLine": 1239,
+        "startChar": 0,
+        "endLine": 1242,
+        "endChar": 2
+      },
+      "revId": "7d98051cf9064537f21ebe0640db572aa4d47586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ef29c7d_e28c7f01",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-30T11:03:12Z",
+      "side": 1,
+      "message": "Use `dev_err_probe()`.",
+      "range": {
+        "startLine": 1245,
+        "startChar": 0,
+        "endLine": 1249,
+        "endChar": 0
+      },
+      "revId": "7d98051cf9064537f21ebe0640db572aa4d47586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e7a9e7d_43370319",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-30T11:03:12Z",
+      "side": 1,
+      "message": "Drop to debug level.",
+      "revId": "7d98051cf9064537f21ebe0640db572aa4d47586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20bf5cec_c6a0117f",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-30T11:03:12Z",
+      "side": 1,
+      "message": "Place more arguments on same line and align following lines with left parenthesis.\n\nAlso, you do not need to handle trigger type. Core does it automatically.",
+      "range": {
+        "startLine": 1254,
+        "startChar": 0,
+        "endLine": 1258,
+        "endChar": 31
+      },
+      "revId": "7d98051cf9064537f21ebe0640db572aa4d47586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6db8db41_8552385c",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1357,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-30T11:03:12Z",
+      "side": 1,
+      "message": "Make this a separate module?",
+      "range": {
+        "startLine": 1339,
+        "startChar": 0,
+        "endLine": 1357,
+        "endChar": 0
+      },
+      "revId": "7d98051cf9064537f21ebe0640db572aa4d47586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c40a596_9641fab8",
+        "filename": "include/linux/remoteproc/mtk_apu_hw_logger.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-30T11:03:12Z",
+      "side": 1,
+      "message": "No. This breaks anywhere `hw_logger_data` isn\u0027t defined or is a different type.",
+      "revId": "7d98051cf9064537f21ebe0640db572aa4d47586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bb792b9_71b1bcef",
+        "filename": "include/linux/remoteproc/mtk_apu_hw_logger.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-30T11:03:12Z",
+      "side": 1,
+      "message": "Just have them as offsets. Add them to the base when they are used.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 51
+      },
+      "revId": "7d98051cf9064537f21ebe0640db572aa4d47586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "285b1773_5d4bf323",
+        "filename": "include/linux/remoteproc/mtk_apu_hw_logger.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-30T11:03:12Z",
+      "side": 1,
+      "message": "Why do you have config-like macros?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "7d98051cf9064537f21ebe0640db572aa4d47586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a82ce92_500d95bf",
+        "filename": "include/linux/remoteproc/mtk_apu_hw_logger.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-30T11:03:12Z",
+      "side": 1,
+      "message": "Don\u0027t write as macros; write them as lowercase static inline functions.\n\nAlso, use `FIELD_PREP()` and `FIELD_GET()` from `linux/bitfield.h`.\n\n`set_mask_bits()` should be called `update_bits()` instead.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 88
+      },
+      "revId": "7d98051cf9064537f21ebe0640db572aa4d47586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28273f1b_9c91dadf",
+        "filename": "include/linux/remoteproc/mtk_apu_hw_logger.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-30T11:03:12Z",
+      "side": 1,
+      "message": "This probably belongs in the smccc header file instead.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 2
+      },
+      "revId": "7d98051cf9064537f21ebe0640db572aa4d47586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3255196e_dab86ab5",
+        "filename": "include/linux/remoteproc/mtk_apu_hw_logger.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-30T11:03:12Z",
+      "side": 1,
+      "message": "No reason for a 1 field struct.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 0
+      },
+      "revId": "7d98051cf9064537f21ebe0640db572aa4d47586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
