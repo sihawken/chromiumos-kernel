@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a714f0f_e65054ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2024-12-31T08:01:42Z",
+      "side": 1,
+      "message": "Yes, we also have tool to check it.",
+      "parentUuid": "cb3138a7_03c41f98",
+      "revId": "8d6458a10550c2e66bf23e95aba5d9f826b2ead4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57c58866_ddaf2f35",
         "filename": "Documentation/devicetree/bindings/remoteproc/mtk,vcp.yaml",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2024-12-31T03:46:22Z",
       "side": 1,
       "message": "Remove the spaces here.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "8d6458a10550c2e66bf23e95aba5d9f826b2ead4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01ca8031_966ec021",
+        "filename": "Documentation/devicetree/bindings/remoteproc/mtk,vcp.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2024-12-31T08:01:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57c58866_ddaf2f35",
       "range": {
         "startLine": 50,
         "startChar": 0,
@@ -54,6 +96,30 @@
       "writtenOn": "2024-12-31T03:46:22Z",
       "side": 1,
       "message": "Writing it like this makes it an (optional) `send_table` property for the vcp node. If you take a look at the bindings for the OPP table, the OPP table actually has its own compatible string and the corresponding bindings in a separate file.\n\nAfter second thought, I think it\u0027s better to make the tables subnodes of the VCP node (like `trips` for thermal zones) instead of a reference to a external object.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 62
+      },
+      "revId": "8d6458a10550c2e66bf23e95aba5d9f826b2ead4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93ed29e7_3c37a276",
+        "filename": "Documentation/devicetree/bindings/remoteproc/mtk,vcp.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2024-12-31T08:01:42Z",
+      "side": 1,
+      "message": "Would you be willing to provide an example of trips for me to refer to?",
+      "parentUuid": "3d0ec923_4fbbc1d4",
       "range": {
         "startLine": 54,
         "startChar": 0,
