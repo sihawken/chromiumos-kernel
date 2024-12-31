@@ -267,6 +267,80 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da03aa89_cb0e4b4e",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-31T08:22:15Z",
+      "side": 1,
+      "message": "Please use `devm_ioremap_wc()` since this is actual DRAM and the `_wc` variant can provide better write performance.",
+      "revId": "7d98051cf9064537f21ebe0640db572aa4d47586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad11b2d8_09c2a039",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-31T08:22:15Z",
+      "side": 1,
+      "message": "`resv_mem_va` should be unmapped and all references to it invalidated since the memory is now secured. Some (global) flag should also be set since the securing is non-reversible.",
+      "revId": "7d98051cf9064537f21ebe0640db572aa4d47586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae07613_48592e78",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-31T08:22:15Z",
+      "side": 1,
+      "message": "Please add `mediatek,` vendor prefix.",
+      "range": {
+        "startLine": 429,
+        "startChar": 36,
+        "endLine": 429,
+        "endChar": 52
+      },
+      "revId": "7d98051cf9064537f21ebe0640db572aa4d47586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c350d68_76f34528",
+        "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8196_plat.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-31T08:22:15Z",
+      "side": 1,
+      "message": "Please add `lockdep_assert_held(\u0026apu-\u003epower_lock);` here.",
+      "revId": "7d98051cf9064537f21ebe0640db572aa4d47586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c40a596_9641fab8",
         "filename": "include/linux/remoteproc/mtk_apu_hw_logger.h",
         "patchSetId": 11
