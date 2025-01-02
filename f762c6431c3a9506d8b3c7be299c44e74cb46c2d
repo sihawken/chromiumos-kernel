@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b30f5b_cf5d5784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-02T08:28:49Z",
+      "side": 1,
+      "message": "Is this just for syncing to upstream version? If so, maybe we should cherry-pick upstream patch instead.",
+      "revId": "f762c6431c3a9506d8b3c7be299c44e74cb46c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
