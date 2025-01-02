@@ -176,6 +176,30 @@
       },
       "revId": "8d6458a10550c2e66bf23e95aba5d9f826b2ead4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "541e3fce_8c08d596",
+        "filename": "Documentation/devicetree/bindings/remoteproc/mtk,vcp.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-02T03:24:52Z",
+      "side": 1,
+      "message": "I referenced `trips` just for the reference of its style, and I think it\u0027s okay to put the tables inside the VCP node as subnodes.",
+      "parentUuid": "f08fad78_3be3dffa",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 62
+      },
+      "revId": "8d6458a10550c2e66bf23e95aba5d9f826b2ead4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
