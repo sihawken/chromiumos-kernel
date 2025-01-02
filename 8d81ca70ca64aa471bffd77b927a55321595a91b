@@ -43,6 +43,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38884b4b_6a15e06b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-02T11:45:02Z",
+      "side": 1,
+      "message": "Instead please describe what the VCP is, and why the binding is the way it is, i.e. provide background on why the binding is written this way.\n\nFor example:\n\nThe VCP is a cluster of Risc-V coprocessor cores found on some MediaTek SoCs.",
+      "parentUuid": "4a7eb64b_a62b7e75",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 66
+      },
+      "revId": "8d81ca70ca64aa471bffd77b927a55321595a91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "989af7e0_a92d93f5",
+        "filename": "Documentation/devicetree/bindings/remoteproc/mtk,vcp.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-02T11:45:02Z",
+      "side": 1,
+      "message": "The device tree binding is a description.\n\n```suggestion\n  This binding describes Risc-V Co-processor found on some MediaTek SoCs.\n\n```",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "8d81ca70ca64aa471bffd77b927a55321595a91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4839f90_e2b364d3",
         "filename": "Documentation/devicetree/bindings/remoteproc/mtk,vcp.yaml",
         "patchSetId": 4
