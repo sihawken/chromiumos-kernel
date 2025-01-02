@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb7ef111_7ad9f217",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-02T11:28:48Z",
+      "side": 1,
+      "message": "No. You are _adding_ a new binding.\n\nThere is no existing thing.",
+      "revId": "8d81ca70ca64aa471bffd77b927a55321595a91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a7eb64b_a62b7e75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-02T11:28:48Z",
+      "side": 1,
+      "message": "As mentioned, there is no existing binding.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 66
+      },
+      "revId": "8d81ca70ca64aa471bffd77b927a55321595a91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4839f90_e2b364d3",
+        "filename": "Documentation/devicetree/bindings/remoteproc/mtk,vcp.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-02T11:28:48Z",
+      "side": 1,
+      "message": "Calling it `mediatek,mt8196-vcp` to cover the whole cluster should be enough.\n\nAgain, the device tree describes hardware and hardware only, not how a project chooses to use it.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 32
+      },
+      "revId": "8d81ca70ca64aa471bffd77b927a55321595a91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce9f6a65_3394eb24",
+        "filename": "Documentation/devicetree/bindings/remoteproc/mtk,vcp.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-02T11:28:48Z",
+      "side": 1,
+      "message": "Mailbox is a separate device.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "8d81ca70ca64aa471bffd77b927a55321595a91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "078ff63a_5300ae51",
+        "filename": "Documentation/devicetree/bindings/remoteproc/mtk,vcp.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-02T11:28:48Z",
+      "side": 1,
+      "message": "Mailbox is a separate device.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "8d81ca70ca64aa471bffd77b927a55321595a91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe96c640_2b7426ea",
+        "filename": "Documentation/devicetree/bindings/remoteproc/mtk,vcp.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-02T11:28:48Z",
+      "side": 1,
+      "message": "The IPIs are not a hardware property. Rather they depend on the firmware that is running. Ideally this should be in some part of the firmware header.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 77
+      },
+      "revId": "8d81ca70ca64aa471bffd77b927a55321595a91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dacba2ed_6991c629",
+        "filename": "Documentation/devicetree/bindings/remoteproc/mtk,vcp.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-02T11:28:48Z",
+      "side": 1,
+      "message": "You aren\u0027t running ECOS on the coprocessors. `cros-ec` does not apply.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 0
+      },
+      "revId": "8d81ca70ca64aa471bffd77b927a55321595a91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
