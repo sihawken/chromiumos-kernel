@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8582a3b_2cac6e47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-03T07:58:14Z",
+      "side": 1,
+      "message": "Please pull upstream TAS2781 patches instead.\n\nYou can refer to chromeos-6.1 branch and there should be some patches you can simply cherry-pick to 6.6",
+      "revId": "512972e80a44205d52d6968ca0d114e602cf9485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
