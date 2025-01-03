@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cb691d0_18b8a02a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-03T06:13:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a714f0f_e65054ee",
+      "revId": "8d6458a10550c2e66bf23e95aba5d9f826b2ead4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57c58866_ddaf2f35",
@@ -192,6 +210,30 @@
       "side": 1,
       "message": "I referenced `trips` just for the reference of its style, and I think it\u0027s okay to put the tables inside the VCP node as subnodes.",
       "parentUuid": "f08fad78_3be3dffa",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 62
+      },
+      "revId": "8d6458a10550c2e66bf23e95aba5d9f826b2ead4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84a9d5c0_85fefd32",
+        "filename": "Documentation/devicetree/bindings/remoteproc/mtk,vcp.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-03T06:13:11Z",
+      "side": 1,
+      "message": "I write dts like below. How about it?\n      recv-table {\n        trips {\n          mbox0_1: trip0 {\n            mbox_id \u003d \u003c0\u003e;\n            chan_id \u003d \u003c1\u003e;\n            msg_size \u003d \u003c18\u003e;\n            recv_opt \u003d \u003c0\u003e;\n          };\n          mbox1_15: trip1 {\n            mbox_id \u003d \u003c1\u003e;\n            chan_id \u003d \u003c15\u003e;\n            msg_size \u003d \u003c8\u003e;\n            recv_opt \u003d \u003c1\u003e;\n          };\n          mbox1_17: trip2 {\n            mbox_id \u003d \u003c1\u003e;\n            chan_id \u003d \u003c17\u003e;\n            msg_size \u003d \u003c18\u003e;\n            recv_opt \u003d \u003c0\u003e;\n          };\n        };\n      };",
+      "parentUuid": "541e3fce_8c08d596",
       "range": {
         "startLine": 54,
         "startChar": 0,

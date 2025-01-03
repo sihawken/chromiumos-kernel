@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb563c2_a830b08d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-03T06:13:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38884b4b_6a15e06b",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 66
+      },
+      "revId": "8d81ca70ca64aa471bffd77b927a55321595a91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "989af7e0_a92d93f5",
@@ -88,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afccbc0e_ec9eaec5",
+        "filename": "Documentation/devicetree/bindings/remoteproc/mtk,vcp.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-03T06:13:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "989af7e0_a92d93f5",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "8d81ca70ca64aa471bffd77b927a55321595a91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4839f90_e2b364d3",
@@ -101,6 +149,30 @@
       "writtenOn": "2025-01-02T11:28:48Z",
       "side": 1,
       "message": "Calling it `mediatek,mt8196-vcp` to cover the whole cluster should be enough.\n\nAgain, the device tree describes hardware and hardware only, not how a project chooses to use it.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 32
+      },
+      "revId": "8d81ca70ca64aa471bffd77b927a55321595a91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c446d8f_fc32831b",
+        "filename": "Documentation/devicetree/bindings/remoteproc/mtk,vcp.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-03T06:13:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4839f90_e2b364d3",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -157,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc5f49f_739d70e9",
+        "filename": "Documentation/devicetree/bindings/remoteproc/mtk,vcp.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-03T06:13:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "078ff63a_5300ae51",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "8d81ca70ca64aa471bffd77b927a55321595a91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe96c640_2b7426ea",
@@ -182,6 +278,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3276cea_67e3b27f",
+        "filename": "Documentation/devicetree/bindings/remoteproc/mtk,vcp.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-03T06:13:11Z",
+      "side": 1,
+      "message": "OK, I should remove it.",
+      "parentUuid": "fe96c640_2b7426ea",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 77
+      },
+      "revId": "8d81ca70ca64aa471bffd77b927a55321595a91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dacba2ed_6991c629",
         "filename": "Documentation/devicetree/bindings/remoteproc/mtk,vcp.yaml",
         "patchSetId": 4
@@ -193,6 +313,30 @@
       "writtenOn": "2025-01-02T11:28:48Z",
       "side": 1,
       "message": "You aren\u0027t running ECOS on the coprocessors. `cros-ec` does not apply.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 0
+      },
+      "revId": "8d81ca70ca64aa471bffd77b927a55321595a91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "798a4155_0da4b444",
+        "filename": "Documentation/devicetree/bindings/remoteproc/mtk,vcp.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-03T06:13:11Z",
+      "side": 1,
+      "message": "OK, I wil remove it.",
+      "parentUuid": "dacba2ed_6991c629",
       "range": {
         "startLine": 75,
         "startChar": 0,
