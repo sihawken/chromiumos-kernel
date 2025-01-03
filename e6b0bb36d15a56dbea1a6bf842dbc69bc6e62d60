@@ -16,6 +16,24 @@
       "message": "I don\u0027t think this is needed since the value of `vb2_v4l2_src` will be overwriten.",
       "revId": "e6b0bb36d15a56dbea1a6bf842dbc69bc6e62d60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08906c11_321eed42",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-03T11:51:19Z",
+      "side": 1,
+      "message": "bit trivial but doesn\u0027t affect functionalities. close",
+      "parentUuid": "d3957731_3edc5444",
+      "revId": "e6b0bb36d15a56dbea1a6bf842dbc69bc6e62d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
