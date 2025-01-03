@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebe33193_6f0f1c12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-01-03T08:35:09Z",
+      "side": 1,
+      "message": "## patch set 1\n1) uploaded from mtk ToT CL:9426132#p70",
+      "revId": "c8e93ef2b45a1360aed9fa47b14b5a1b110861a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
