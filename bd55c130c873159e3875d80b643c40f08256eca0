@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e2b96c8_f5c5113f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-04T14:29:17Z",
+      "side": 1,
+      "message": "This can\u0027t pass buildtest and when TEE is built as \u003dm or \u003dn.\n\nWe need some workaround like CL:5694103 for this to land. Please add the fallback implementation in the next revision.",
+      "revId": "bd55c130c873159e3875d80b643c40f08256eca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
