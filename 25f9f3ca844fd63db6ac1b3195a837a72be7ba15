@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93be1540_551466d1",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_optee.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-04T16:16:10Z",
+      "side": 1,
+      "message": "No... this still can\u0027t pass buildtest CQ.\n\nrun `USE\u003dbuildtest emerge-arm64-generic chromeos-kernel-6_6` and fix the error.",
+      "revId": "25f9f3ca844fd63db6ac1b3195a837a72be7ba15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
