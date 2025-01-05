@@ -16,6 +16,24 @@
       "message": "No... this still can\u0027t pass buildtest CQ.\n\nrun `USE\u003dbuildtest emerge-arm64-generic chromeos-kernel-6_6` and fix the error.",
       "revId": "25f9f3ca844fd63db6ac1b3195a837a72be7ba15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4623947f_02539efc",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_optee.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-05T07:42:41Z",
+      "side": 1,
+      "message": "This time it fails with a different error: \n```\n  LD [M]  drivers/gpu/drm/arm/display/komeda/komeda.o\n/mnt/host/source/src/third_party/kernel/v6.6/drivers/iommu/iova.c:56:13: error: \n      expected parameter declarator\n   56 | early_param(\"iommu.max_align_shift\", iommu_set_def_max_align_shift);\n      |             ^\n/mnt/host/source/src/third_party/kernel/v6.6/drivers/iommu/iova.c:56:13: error: \n      expected \u0027)\u0027\n/mnt/host/source/src/third_party/kernel/v6.6/drivers/iommu/iova.c:56:12: note: \n      to match this \u0027(\u0027\n   56 | early_param(\"iommu.max_align_shift\", iommu_set_def_max_align_shift);\n      |            ^\n/mnt/host/source/src/third_party/kernel/v6.6/drivers/iommu/iova.c:56:1: error: \n      type specifier missing, defaults to \u0027int\u0027; ISO C99 and later do not\n      support implicit int [-Wimplicit-int]\n   56 | early_param(\"iommu.max_align_shift\", iommu_set_def_max_align_shift);\n      | ^\n      | int\n/mnt/host/source/src/third_party/kernel/v6.6/drivers/iommu/iova.c:56:12: error: \n      a function declaration without a prototype is deprecated in all versions\n      of C [-Werror,-Wstrict-prototypes]\n   56 | early_param(\"iommu.max_align_shift\", iommu_set_def_max_align_shift);\n      |            ^                                                      \n      |                                                                   void\n4 errors generated.\nmake[5]: *** [/mnt/host/source/src/third_party/kernel/v6.6/scripts/Makefile.build:244: drivers/iommu/iova.o] Error 1\n```",
+      "parentUuid": "93be1540_551466d1",
+      "revId": "25f9f3ca844fd63db6ac1b3195a837a72be7ba15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
