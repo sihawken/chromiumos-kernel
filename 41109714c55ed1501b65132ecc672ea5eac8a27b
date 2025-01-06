@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52cc6e15_378d3396",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 22
+      },
+      "lineNbr": 2477,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T12:03:23Z",
+      "side": 1,
+      "message": "Just `mediatek,mt8678-edp-dvo`",
+      "revId": "41109714c55ed1501b65132ecc672ea5eac8a27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19e0b729_dba28acb",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 22
