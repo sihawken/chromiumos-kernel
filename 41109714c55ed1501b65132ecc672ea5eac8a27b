@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19e0b729_dba28acb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 22
+      },
+      "lineNbr": 2483,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T10:46:26Z",
+      "side": 1,
+      "message": "Align the folded lines at the `\u003c` character.",
+      "range": {
+        "startLine": 2481,
+        "startChar": 0,
+        "endLine": 2483,
+        "endChar": 48
+      },
+      "revId": "41109714c55ed1501b65132ecc672ea5eac8a27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c4211fb_6857a600",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 22
+      },
+      "lineNbr": 2488,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T10:46:26Z",
+      "side": 1,
+      "message": "Please drop the clock sources. The device is not consuming these clocks directly. Clock reparenting should happen automatically.",
+      "range": {
+        "startLine": 2484,
+        "startChar": 0,
+        "endLine": 2488,
+        "endChar": 42
+      },
+      "revId": "41109714c55ed1501b65132ecc672ea5eac8a27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61749cfb_39feb064",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 22
+      },
+      "lineNbr": 2496,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T10:46:26Z",
+      "side": 1,
+      "message": "Please drop the clock sources. The device is not consuming these clocks directly. Clock reparenting should happen automatically.\n\nUpstream binding already has reference for PLL, so we will let that through.",
+      "range": {
+        "startLine": 2492,
+        "startChar": 0,
+        "endLine": 2496,
+        "endChar": 19
+      },
+      "revId": "41109714c55ed1501b65132ecc672ea5eac8a27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b1716a9_439dca5b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 22
+      },
+      "lineNbr": 3004,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T10:46:26Z",
+      "side": 1,
+      "message": "Drop the name if only one clock is needed.",
+      "range": {
+        "startLine": 3004,
+        "startChar": 0,
+        "endLine": 3004,
+        "endChar": 25
+      },
+      "revId": "41109714c55ed1501b65132ecc672ea5eac8a27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
