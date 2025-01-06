@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f4b024_761a32a8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T05:59:27Z",
+      "side": 1,
+      "message": "A note for other reviewers: per https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6073906/comment/cc2ea6b8_c81534cb/, these properties will be moved into platform data.",
+      "revId": "fccee8d3f345b01cafcf817e1ce572053cc6926c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
