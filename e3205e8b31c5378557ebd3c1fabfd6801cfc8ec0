@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e079f639_c61eae41",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2509,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T07:21:21Z",
+      "side": 1,
+      "message": "Change to `mmio-sram` instead",
+      "parentUuid": "4061308b_332db7d7",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7589c55b_726b3062",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 24
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "it is used to establish the memory scmi_rx_shmem needed by tinysys_mbox.",
       "parentUuid": "7589c55b_726b3062",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70594c5c_75020b80",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2535,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T07:21:21Z",
+      "side": 1,
+      "message": "Change to `mmio-sram` instead",
+      "parentUuid": "56744d34_84786247",
       "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
