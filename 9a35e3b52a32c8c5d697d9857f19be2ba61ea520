@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "687dd60d_5f9af783",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T06:31:15Z",
+      "side": 1,
+      "message": "Align with the previous line. Or just put them one the same line.\n\nWe already know this is a thermal related device. No need to add `therm_` to the reg-names.\n\nThe size of the second region looks weird. The base address is not aligned to common boundaries, yet the size claims a standard range.\n\n```suggestion\n\t\t\treg \u003d \u003c0 0x00114000 0 0x400\u003e,\n\t\t\t      \u003c0 0x0c2cd450 0 0x400\u003e;\n\t\t\treg-names \u003d \"sram\",\n\t\t\t\t    \"cputcm\";\n\t\t};\n```",
+      "range": {
+        "startLine": 656,
+        "startChar": 0,
+        "endLine": 660,
+        "endChar": 0
+      },
+      "revId": "9a35e3b52a32c8c5d697d9857f19be2ba61ea520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
