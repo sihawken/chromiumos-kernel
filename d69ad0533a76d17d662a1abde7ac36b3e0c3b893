@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c90b447_50d9071b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 14
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T06:42:42Z",
+      "side": 1,
+      "message": "After seceond thought, this is not necessary.",
+      "parentUuid": "3cbfb298_d952c57e",
+      "revId": "d69ad0533a76d17d662a1abde7ac36b3e0c3b893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bdec70c_99e4f753",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-23T12:05:30Z",
       "side": 1,
       "message": "Add \"mediatek,mt8196-ufshci\" as first entry",
+      "revId": "d69ad0533a76d17d662a1abde7ac36b3e0c3b893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28eca57a_a5bee40d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 14
+      },
+      "lineNbr": 1449,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T06:42:42Z",
+      "side": 1,
+      "message": "After seceond thought, this is not necessary.",
+      "parentUuid": "3bdec70c_99e4f753",
       "revId": "d69ad0533a76d17d662a1abde7ac36b3e0c3b893",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
