@@ -16,6 +16,23 @@
       "message": "LGTM. The -1 from seanbot is for the missing s-o-b, but that should be okay.",
       "revId": "38577cccf5ac5c727dfa8232fa02bc427c217f0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b0ac64_0fb79cfd",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/Makefile",
+        "patchSetId": 27
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-06T06:37:13Z",
+      "side": 1,
+      "message": "nit: remove this blank line?",
+      "revId": "38577cccf5ac5c727dfa8232fa02bc427c217f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
