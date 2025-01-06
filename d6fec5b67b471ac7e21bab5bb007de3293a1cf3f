@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8102c9d_22e63c1d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 22
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T10:32:46Z",
+      "side": 1,
+      "message": "This is not a generic property, nor is it used in any of the MT8196 downstream drivers. Please remove.",
+      "revId": "d6fec5b67b471ac7e21bab5bb007de3293a1cf3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d06cd1f_afdc31e4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 22
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T10:32:46Z",
+      "side": 1,
+      "message": "Please add an empty line before the child node.",
+      "revId": "d6fec5b67b471ac7e21bab5bb007de3293a1cf3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f40e5a20_9beb86d2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 22
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T10:32:46Z",
+      "side": 1,
+      "message": "Please add an empty line before the child node.",
+      "revId": "d6fec5b67b471ac7e21bab5bb007de3293a1cf3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a6d110_c4c3b0f1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 22
+      },
+      "lineNbr": 2470,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T10:32:46Z",
+      "side": 1,
+      "message": "You should not have to list clock parents unless you absolutely must force a particular parent. Reparenting according to the requested clock rate should be automatically handled by the clock driver, either finding a direct divider after you configured the PLL, or automatically configure suitable PLL rate and dividers.\n\nSo remove TVDPLL_D4, TVDPLL_D8, TVDPLL_D16, DPI_26M.\n\nSo you probably should have three clocks matching the upstream binding:\n- \"pixel\" -\u003e `MUX_DP`\n- \"engine\" -\u003e probably `hf_fdp_ck`\n- \"pll\" -\u003e `DPI_CK`\n\nI can\u0027t tell what `hf_fmm_ck` is for.",
+      "range": {
+        "startLine": 2455,
+        "startChar": 0,
+        "endLine": 2470,
+        "endChar": 15
+      },
+      "revId": "d6fec5b67b471ac7e21bab5bb007de3293a1cf3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26753ec8_22f78bb3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 22
+      },
+      "lineNbr": 2961,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T10:32:46Z",
+      "side": 1,
+      "message": "The PHY device, which is clearly a separate IP block based on the I/O range and power domain, should be a separate device node.",
+      "range": {
+        "startLine": 2957,
+        "startChar": 0,
+        "endLine": 2961,
+        "endChar": 48
+      },
+      "revId": "d6fec5b67b471ac7e21bab5bb007de3293a1cf3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
