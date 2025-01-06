@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88c7c05e_7d820d6d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-06T07:14:02Z",
+      "side": 1,
+      "message": "Currently, only scmi-cm is being used.",
+      "parentUuid": "5a26958d_c9a91af2",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2a228d1_6f746773",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 24
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4061308b_332db7d7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2509,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-06T07:14:02Z",
+      "side": 1,
+      "message": "it is used to establish the memory scmi_tx_shmem needed by tinysys_mbox.",
+      "parentUuid": "e2a228d1_6f746773",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7589c55b_726b3062",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 24
@@ -48,6 +84,42 @@
       "writtenOn": "2025-01-06T06:10:49Z",
       "side": 1,
       "message": "What\u0027s this compatible string for?",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56744d34_84786247",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2535,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-06T07:14:02Z",
+      "side": 1,
+      "message": "it is used to establish the memory scmi_rx_shmem needed by tinysys_mbox.",
+      "parentUuid": "7589c55b_726b3062",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33c88d08_5d455970",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2535,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-06T07:14:02Z",
+      "side": 1,
+      "message": "it is used to establish the memory scmi_rx_shmem needed by tinysys_mbox.",
+      "parentUuid": "7589c55b_726b3062",
       "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
