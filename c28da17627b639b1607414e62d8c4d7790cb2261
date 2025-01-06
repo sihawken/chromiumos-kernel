@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ad000f1_3935d466",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_timesync.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1deb81c7_b1442201",
+      "revId": "c28da17627b639b1607414e62d8c4d7790cb2261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74a37334_cd91dadb",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a8e6f5_693ac641",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_timesync.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74a37334_cd91dadb",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 70
+      },
+      "revId": "c28da17627b639b1607414e62d8c4d7790cb2261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5230cf12_2249cc3e",
@@ -54,6 +96,24 @@
       "writtenOn": "2024-12-26T09:19:27Z",
       "side": 1,
       "message": "Is it really necessary to allocate a separate workqueue?",
+      "revId": "c28da17627b639b1607414e62d8c4d7790cb2261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b088df5a_b128b874",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_timesync.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5230cf12_2249cc3e",
       "revId": "c28da17627b639b1607414e62d8c4d7790cb2261",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

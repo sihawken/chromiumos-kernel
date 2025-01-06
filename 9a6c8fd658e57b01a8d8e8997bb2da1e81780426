@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3e0102e_379d5ca1",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_deepidle.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:41Z",
+      "side": 1,
+      "message": "Actually this file is mainly for the platform without fast_on_off, which will use pm_runtime to control the power flow.\nAfter discussion internally, we think it is more suitable to keep this file in gerrit and do not send to upstream, eliminating the effort of 8196 APU upstream.\n\nSorry for spending your time reviewing this file, we\u0027ll keep these comments for future products once we need `mtk_apu_deepidle.c`.",
+      "parentUuid": "fe0c47dd_5fead2a3",
+      "revId": "9a6c8fd658e57b01a8d8e8997bb2da1e81780426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9092008b_af72e4df",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-26T10:40:25Z",
       "side": 1,
       "message": "Please don\u0027t use global variables. If you need a persistent copy, put it in `struct mtk_apu`. Otherwise just allocate it on the stack.",
+      "revId": "9a6c8fd658e57b01a8d8e8997bb2da1e81780426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ab5496_67e774f0",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_deepidle.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:41Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "9092008b_af72e4df",
       "revId": "9a6c8fd658e57b01a8d8e8997bb2da1e81780426",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d26c6f3d_7ec25b6b",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_deepidle.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:41Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "20292b36_fbc646ee",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 11
+      },
+      "revId": "9a6c8fd658e57b01a8d8e8997bb2da1e81780426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "782a7192_a10c185f",
@@ -71,6 +131,24 @@
       "writtenOn": "2024-12-26T10:40:25Z",
       "side": 1,
       "message": "This is already initialized in `mtk_apu_ipi_init()`? It should only happen once.",
+      "revId": "9a6c8fd658e57b01a8d8e8997bb2da1e81780426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "992d21f1_cd5610bf",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_deepidle.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:41Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "782a7192_a10c185f",
       "revId": "9a6c8fd658e57b01a8d8e8997bb2da1e81780426",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29df301f_acf607e5",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_deepidle.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:41Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "a8ff8183_503eba52",
+      "revId": "9a6c8fd658e57b01a8d8e8997bb2da1e81780426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "430faeab_658698bf",
@@ -105,6 +201,30 @@
       "writtenOn": "2024-12-26T10:40:25Z",
       "side": 1,
       "message": "What is `reg_lock` supposed to protect?\n\nThis section is also in `mtk_apu_config.c`. Please pull it out into a common function.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 55
+      },
+      "revId": "9a6c8fd658e57b01a8d8e8997bb2da1e81780426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2f0da46_4f7d17f6",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_deepidle.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:41Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "430faeab_658698bf",
       "range": {
         "startLine": 54,
         "startChar": 0,
@@ -138,6 +258,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91aedd10_28bd00ee",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_deepidle.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:41Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "95a99e9c_2332e463",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 21
+      },
+      "revId": "9a6c8fd658e57b01a8d8e8997bb2da1e81780426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b3ba275_d3bebe87",
@@ -151,6 +295,30 @@
       "writtenOn": "2024-12-26T10:40:25Z",
       "side": 1,
       "message": "Please return proper error code: `-ETIMEDOUT`.",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 13
+      },
+      "revId": "9a6c8fd658e57b01a8d8e8997bb2da1e81780426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "163110b0_41fa1d37",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_deepidle.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:41Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "1b3ba275_d3bebe87",
       "range": {
         "startLine": 96,
         "startChar": 0,
@@ -184,6 +352,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f958822b_3eae2d92",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_deepidle.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:41Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "a4e82790_225f1f48",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 15
+      },
+      "revId": "9a6c8fd658e57b01a8d8e8997bb2da1e81780426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f28058c_9151ef17",
@@ -197,6 +389,30 @@
       "writtenOn": "2024-12-26T10:40:25Z",
       "side": 1,
       "message": "Why do extra sleep? Just go back to `wait_event()`.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 13
+      },
+      "revId": "9a6c8fd658e57b01a8d8e8997bb2da1e81780426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4a6d22_580a94ed",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_deepidle.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:41Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "4f28058c_9151ef17",
       "range": {
         "startLine": 102,
         "startChar": 0,
@@ -230,6 +446,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5771eacd_adc023de",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_deepidle.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:41Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "ff3cad5d_8b6052bd",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 26
+      },
+      "revId": "9a6c8fd658e57b01a8d8e8997bb2da1e81780426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24846f7d_4c5285ea",
@@ -243,6 +483,30 @@
       "writtenOn": "2024-12-26T10:40:25Z",
       "side": 1,
       "message": "This variable is only set, but never checked. What is its use?",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 25
+      },
+      "revId": "9a6c8fd658e57b01a8d8e8997bb2da1e81780426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e35053d2_f74a5a0d",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_deepidle.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:41Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "24846f7d_4c5285ea",
       "range": {
         "startLine": 108,
         "startChar": 7,
@@ -276,6 +540,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d2588b9_c2ce9d3f",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_deepidle.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:41Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "726e1851_1cda8e46",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 12
+      },
+      "revId": "9a6c8fd658e57b01a8d8e8997bb2da1e81780426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c743579_423b767d",
@@ -289,6 +577,30 @@
       "writtenOn": "2024-12-26T10:40:25Z",
       "side": 1,
       "message": "```suggestion\n\tstruct dpidle_msg msg \u003d { .cmd \u003d cmd, .ack \u003d ack };\n\tint ret;\n\n```",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 0
+      },
+      "revId": "9a6c8fd658e57b01a8d8e8997bb2da1e81780426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7609ab9b_e0c570c6",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_deepidle.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:41Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "2c743579_423b767d",
       "range": {
         "startLine": 125,
         "startChar": 0,
@@ -322,6 +634,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8ed9a23_6be969e0",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_deepidle.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:41Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "5564b0fd_c73eadc9",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 20
+      },
+      "revId": "9a6c8fd658e57b01a8d8e8997bb2da1e81780426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "327687e5_43935f33",
@@ -339,6 +675,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95c35f26_b15fd77e",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_deepidle.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:41Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "327687e5_43935f33",
+      "revId": "9a6c8fd658e57b01a8d8e8997bb2da1e81780426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76e92335_22ca44c5",
@@ -352,6 +706,24 @@
       "writtenOn": "2024-12-26T10:40:25Z",
       "side": 1,
       "message": "Can you drop this down to `dev_warn()`?",
+      "revId": "9a6c8fd658e57b01a8d8e8997bb2da1e81780426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d501c28_19d877e9",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_deepidle.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:41Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "76e92335_22ca44c5",
       "revId": "9a6c8fd658e57b01a8d8e8997bb2da1e81780426",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -379,6 +751,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e2fd1f_3d13817b",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_deepidle.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:41Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "ac331687_31d82f94",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 25
+      },
+      "revId": "9a6c8fd658e57b01a8d8e8997bb2da1e81780426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a22f19fe_39e86b9d",
@@ -392,6 +788,30 @@
       "writtenOn": "2024-12-26T10:40:25Z",
       "side": 1,
       "message": "Replace with C style comments.\n\n```suggestion\n\t[MTK_APU_IPI_INIT] \u003d { /* 0 */\n```",
+      "range": {
+        "startLine": 25,
+        "startChar": 24,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "9a6c8fd658e57b01a8d8e8997bb2da1e81780426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a0bcaf5_a9cae0bc",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi_config.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a22f19fe_39e86b9d",
       "range": {
         "startLine": 25,
         "startChar": 24,
