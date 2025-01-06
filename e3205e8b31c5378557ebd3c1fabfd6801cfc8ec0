@@ -38,6 +38,81 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a707faa3_8cd6e467",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-06T11:50:46Z",
+      "side": 1,
+      "message": "Drop all unused properties. Plus, what is scmi-cm, and why that\u0027s a hardware property? That looks like something should be defined in the driver data or platform data.",
+      "parentUuid": "88c7c05e_7d820d6d",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c4402e_5ed27681",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-06T11:50:46Z",
+      "side": 1,
+      "message": "I doubt this should be in a standalone mbox device node. This is not part of MCUPM IP. Don\u0027t probe mbox in MCUPM driver.",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34a064e1_fdf7b3a6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-06T11:50:46Z",
+      "side": 1,
+      "message": "The mbox node should map a range for all the registers, and use base+offset to manipulate the registers in driver. Not to define every single registers in device tree.",
+      "range": {
+        "startLine": 716,
+        "startChar": 0,
+        "endLine": 719,
+        "endChar": 17
+      },
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43583214_a1745979",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-06T11:50:46Z",
+      "side": 1,
+      "message": "These also belongs to mbox I believe.",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2a228d1_6f746773",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 24
@@ -85,6 +160,80 @@
       "side": 1,
       "message": "Change to `mmio-sram` instead",
       "parentUuid": "4061308b_332db7d7",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba678332_8420b771",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2514,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-06T11:50:46Z",
+      "side": 1,
+      "message": "Redundant range when there\u0027s no bus address translation. Drop it.",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a7ab319_37a030b0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2523,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-06T11:50:46Z",
+      "side": 1,
+      "message": "no `_` in compatible string. Use `-`",
+      "range": {
+        "startLine": 2523,
+        "startChar": 17,
+        "endLine": 2523,
+        "endChar": 38
+      },
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "704fb566_f41c9a5a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2528,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-06T11:50:46Z",
+      "side": 1,
+      "message": "Missing interrupt names when it requires more than one interrupts.",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9572ae6c_1ce37558",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2532,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-06T11:50:46Z",
+      "side": 1,
+      "message": "Make it a bool property. Driver shouldn\u0027t read this as u32 but use it like a bool flag.",
       "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -156,6 +305,46 @@
       "side": 1,
       "message": "Change to `mmio-sram` instead",
       "parentUuid": "56744d34_84786247",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f702a97_13b64893",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2541,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-06T11:50:46Z",
+      "side": 1,
+      "message": "Redundant `ranges`.",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff07370d_47efe050",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2543,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-06T11:50:46Z",
+      "side": 1,
+      "message": "0",
+      "range": {
+        "startLine": 2543,
+        "startChar": 28,
+        "endLine": 2543,
+        "endChar": 29
+      },
       "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
