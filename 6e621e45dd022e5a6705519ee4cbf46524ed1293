@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaf0187a_a348f78e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T10:30:38Z",
+      "side": 1,
+      "message": "nit: only `\u0026i2c0 {` is enough",
+      "revId": "6e621e45dd022e5a6705519ee4cbf46524ed1293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b7be718_886aec86",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T10:30:38Z",
+      "side": 1,
+      "message": "nau8825: audio-codec@1a",
+      "revId": "6e621e45dd022e5a6705519ee4cbf46524ed1293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "611abeba_c4cabd13",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T10:30:38Z",
+      "side": 1,
+      "message": "Use 6 directly instead of MTK_DRIVE_6mA",
+      "revId": "6e621e45dd022e5a6705519ee4cbf46524ed1293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6854300_77d6dc8b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T10:30:38Z",
+      "side": 1,
+      "message": "Is this used anywhere?",
+      "revId": "6e621e45dd022e5a6705519ee4cbf46524ed1293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3eb8c51_0fe18ac1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T10:30:38Z",
+      "side": 1,
+      "message": "Per https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6073745/comment/c1e21d2f_f1eecd70/, this can be dropped",
+      "revId": "6e621e45dd022e5a6705519ee4cbf46524ed1293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f81cf4fe_a58fb61b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T10:30:38Z",
+      "side": 1,
+      "message": "nit: Just `\u0026spi1 {`",
+      "revId": "6e621e45dd022e5a6705519ee4cbf46524ed1293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
