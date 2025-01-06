@@ -1,6 +1,92 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e42ee366_87513147",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T07:33:49Z",
+      "side": 1,
+      "message": "The node names should be generic and descriptive.\n\n```suggestion\n\t\tdramc: memory-controller@10230000 {\n```",
+      "range": {
+        "startLine": 922,
+        "startChar": 0,
+        "endLine": 922,
+        "endChar": 25
+      },
+      "revId": "fccee8d3f345b01cafcf817e1ce572053cc6926c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9056dab4_2a0a4f95",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T07:33:49Z",
+      "side": 1,
+      "message": "No generic fallbacks.",
+      "range": {
+        "startLine": 923,
+        "startChar": 0,
+        "endLine": 924,
+        "endChar": 29
+      },
+      "revId": "fccee8d3f345b01cafcf817e1ce572053cc6926c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17861b2a_f40b32b7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T07:33:49Z",
+      "side": 1,
+      "message": "This seems like it could be 4 separate controllers?",
+      "range": {
+        "startLine": 925,
+        "startChar": 0,
+        "endLine": 940,
+        "endChar": 49
+      },
+      "revId": "fccee8d3f345b01cafcf817e1ce572053cc6926c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ac6c35_3cee54b8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T07:33:49Z",
+      "side": 1,
+      "message": "This is not used in the driver. What is it for?",
+      "revId": "fccee8d3f345b01cafcf817e1ce572053cc6926c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b9f4b024_761a32a8",
