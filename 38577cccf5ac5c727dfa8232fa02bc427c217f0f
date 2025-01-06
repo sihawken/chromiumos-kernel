@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c59ca17f_3cf71f7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-06T06:29:28Z",
+      "side": 1,
+      "message": "LGTM. The -1 from seanbot is for the missing s-o-b, but that should be okay.",
+      "revId": "38577cccf5ac5c727dfa8232fa02bc427c217f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
