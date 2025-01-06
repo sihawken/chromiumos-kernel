@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "948ddc5c_a3d3e673",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 22
+      },
+      "lineNbr": 2686,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T11:47:55Z",
+      "side": 1,
+      "message": "Just `mediatek,mt8196-disp-dsc` and also change the one in the driver",
+      "revId": "7ec61363c01745c003e731588402ac127af865ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
