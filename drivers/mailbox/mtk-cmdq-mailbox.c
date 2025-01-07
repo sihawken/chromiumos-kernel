@@ -74,6 +74,10 @@
 					  (idx) < (cmdq)->pdata->secure_thread_min + \
 					  (cmdq)->pdata->secure_thread_nr)
 
+#define MMINFRA_AO_GCE_DDR_SEL(cmdq)	((cmdq)->pdata->mminfra_ddr_sel)
+#define MMINFRA_AO_GCE_DDR_EN			BIT(0)
+#define MMINFRA_AO_GCE_DDR_SEL_MASK		GENMASK(8, 0)
+
 struct gce_plat {
 	u32 thread_nr;
 	u8 shift;
@@ -82,6 +86,7 @@ struct gce_plat {
 	bool sw_ddr_en;
 	bool gce_vm;
 	u32 dma_mask_bit;
+	u32 mminfra_ddr_sel;
 	u32 secure_thread_nr;
 	u32 secure_thread_min;
 	u32 gce_num;
@@ -97,12 +102,11 @@ static inline u32 cmdq_reg_revert_addr(u32 addr, const struct gce_plat *pdata)
 	return ((addr << pdata->shift) - pdata->mminfra_offset);
 }
 
-/* TODO: this API should be implemented by mminfra driver */
-static void cmdq_mminfra_sel_enable(struct cmdq *cmdq, bool enable)
+static void cmdq_mminfra_ao_ddr_enable(struct cmdq *cmdq, bool enable)
 {
-	/* enable mminfra_ao_gce_sel for GCE IRQ,*/
-	void *reg = ioremap(0x30080000, 0x1000) + 0x418;
-	u32 mask = BIT(0), value = enable ? BIT(0) : 0;
+	void *reg = cmdq->mminfra_base + cmdq->pdata->mminfra_ddr_sel;
+	u32 value = enable ? MMINFRA_AO_GCE_DDR_EN : 0;
+	u32 mask = MMINFRA_AO_GCE_DDR_SEL_MASK;
 
 	writel((readl(reg) & ~mask) | (value & mask), reg);
 }
@@ -117,6 +121,9 @@ static void cmdq_sw_ddr_enable(struct cmdq *cmdq, bool enable)
 		writel(GCE_CTRL_BY_SW, cmdq->base + GCE_GCTL_VALUE);
 
 	clk_bulk_disable(cmdq->pdata->gce_num, cmdq->clocks);
+
+	if (cmdq->mminfra_base)
+		cmdq_mminfra_ao_ddr_enable(cmdq, enable);
 }
 
 u8 cmdq_get_shift_pa(struct mbox_chan *chan)
@@ -193,9 +200,6 @@ static void cmdq_init(struct cmdq *cmdq)
 		writel(GCE_VM_MAP3_ALL_HOST, cmdq->base + GCE_VM_ID_MAP3);
 	}
 
-	if (cmdq->pdata->mminfra_offset)
-		cmdq_mminfra_sel_enable(cmdq, true);
-
 	if (cmdq->pdata->control_by_sw)
 		gctl_regval = GCE_CTRL_BY_SW;
 	if (cmdq->pdata->sw_ddr_en)
@@ -208,6 +212,9 @@ static void cmdq_init(struct cmdq *cmdq)
 	for (i = 0; i <= CMDQ_MAX_EVENT; i++)
 		writel(i, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
 	clk_bulk_disable(cmdq->pdata->gce_num, cmdq->clocks);
+
+	if (cmdq->mminfra_base)
+		cmdq_mminfra_ao_ddr_enable(cmdq, true);
 }
 
 static int cmdq_thread_reset(struct cmdq *cmdq, struct cmdq_thread *thread)
@@ -414,9 +421,6 @@ static int cmdq_suspend(struct device *dev)
 	if (cmdq->pdata->sw_ddr_en)
 		cmdq_sw_ddr_enable(cmdq, false);
 
-	if (cmdq->pdata->mminfra_offset)
-		cmdq_mminfra_sel_enable(cmdq, false);
-
 	return pm_runtime_force_suspend(dev);
 }
 
@@ -426,9 +430,6 @@ static int cmdq_resume(struct device *dev)
 
 	WARN_ON(pm_runtime_force_resume(dev));
 	cmdq->suspended = false;
-
-	if (cmdq->pdata->mminfra_offset)
-		cmdq_mminfra_sel_enable(cmdq, true);
 
 	if (cmdq->pdata->sw_ddr_en)
 		cmdq_sw_ddr_enable(cmdq, true);
@@ -445,9 +446,6 @@ static int cmdq_remove(struct platform_device *pdev)
 
 	if (!IS_ENABLED(CONFIG_PM))
 		cmdq_runtime_suspend(&pdev->dev);
-
-	if (cmdq->pdata->mminfra_offset)
-		cmdq_mminfra_sel_enable(cmdq, false);
 
 	clk_bulk_unprepare(cmdq->pdata->gce_num, cmdq->clocks);
 	return 0;
@@ -704,6 +702,7 @@ static int cmdq_probe(struct platform_device *pdev)
 	int alias_id = 0;
 	static const char * const clk_name = "gce";
 	static const char * const clk_names[] = { "gce0", "gce1" };
+	static const char * const mminfra_ao_name = "mminfra_ao";
 	static struct gce_sec_plat sec_plat = {0};
 	u32 hwid = 0;
 
@@ -758,6 +757,18 @@ static int cmdq_probe(struct platform_device *pdev)
 
 	if (cmdq->pdata->dma_mask_bit)
 		dma_set_coherent_mask(dev, DMA_BIT_MASK(cmdq->pdata->dma_mask_bit));
+
+	if (cmdq->pdata->mminfra_ddr_sel) {
+		for_each_child_of_node(phandle->parent, node) {
+			if (!strcmp(node->name, mminfra_ao_name)) {
+				struct platform_device *m_pdev = of_find_device_by_node(node);
+
+				cmdq->mminfra_base = devm_platform_ioremap_resource(m_pdev, 0);
+				if (IS_ERR(cmdq->mminfra_base))
+					return PTR_ERR(cmdq->mminfra_base);
+			}
+		}
+	}
 
 	cmdq->mbox.dev = dev;
 	cmdq->mbox.chans = devm_kcalloc(dev, cmdq->pdata->thread_nr,
@@ -912,6 +923,7 @@ static const struct gce_plat gce_plat_mt8196 = {
 	.sw_ddr_en = true,
 	.gce_vm = true,
 	.dma_mask_bit = 35,
+	.mminfra_ddr_sel = 0x418,
 	.secure_thread_nr = 3,
 	.secure_thread_min = 8,
 	.gce_num = 2

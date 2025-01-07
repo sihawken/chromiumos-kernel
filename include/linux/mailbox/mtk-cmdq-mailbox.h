@@ -103,6 +103,7 @@ struct cmdq {
 	struct cmdq_thread	*thread;
 	struct clk_bulk_data	clocks[CMDQ_GCE_NUM_MAX];
 	bool			suspended;
+	void __iomem		*mminfra_base;
 };
 
 struct cmdq_task {
