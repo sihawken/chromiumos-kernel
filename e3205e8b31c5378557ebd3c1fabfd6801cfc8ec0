@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03443073_e76b6427",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-07T09:39:06Z",
+      "side": 1,
+      "message": "Currently, MCUPM uses `mtk-mbox`, not the native `mbox`, so it is necessary to probe `mtk-mbox` within the driver.",
+      "parentUuid": "c8c4402e_5ed27681",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34a064e1_fdf7b3a6",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 24
@@ -96,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d31d50de_b862278a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-07T09:39:06Z",
+      "side": 1,
+      "message": "These registers will be used by `mtk_mbox`.",
+      "parentUuid": "34a064e1_fdf7b3a6",
+      "range": {
+        "startLine": 716,
+        "startChar": 0,
+        "endLine": 719,
+        "endChar": 17
+      },
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43583214_a1745979",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 24
@@ -107,6 +149,24 @@
       "writtenOn": "2025-01-06T11:50:46Z",
       "side": 1,
       "message": "These also belongs to mbox I believe.",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1fd860c_fd3f3285",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-07T09:39:06Z",
+      "side": 1,
+      "message": "Currently, MCUPM uses `mtk-mbox`, not the native `mbox`, so it is necessary to probe `mtk-mbox` within the driver.",
+      "parentUuid": "43583214_a1745979",
       "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -199,6 +259,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de0595bc_78d12746",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2514,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-07T09:39:06Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "ba678332_8420b771",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a7ab319_37a030b0",
@@ -212,6 +290,30 @@
       "writtenOn": "2025-01-06T11:50:46Z",
       "side": 1,
       "message": "no `_` in compatible string. Use `-`",
+      "range": {
+        "startLine": 2523,
+        "startChar": 17,
+        "endLine": 2523,
+        "endChar": 38
+      },
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "202c312c_93e19e16",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2523,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-07T09:39:06Z",
+      "side": 1,
+      "message": "need to modify with mtk-mbox-mailbox.c at the same time. would modify at the other commit.",
+      "parentUuid": "6a7ab319_37a030b0",
       "range": {
         "startLine": 2523,
         "startChar": 17,
@@ -239,6 +341,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4261487a_4c6db855",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2528,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-07T09:39:06Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "704fb566_f41c9a5a",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9572ae6c_1ce37558",
@@ -252,6 +372,24 @@
       "writtenOn": "2025-01-06T11:50:46Z",
       "side": 1,
       "message": "Make it a bool property. Driver shouldn\u0027t read this as u32 but use it like a bool flag.",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2518cf2d_1d3b7ff4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2532,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-07T09:39:06Z",
+      "side": 1,
+      "message": "The mtk driver uniformly uses of_property_read_u32 to read the flag from the DTS, mainly to facilitate the identification of different device settings. If a boolean is used, it is more difficult to identify false.",
+      "parentUuid": "9572ae6c_1ce37558",
       "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -362,6 +500,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "521549c7_ccf656eb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2541,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-07T09:39:06Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "7f702a97_13b64893",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff07370d_47efe050",
@@ -375,6 +531,30 @@
       "writtenOn": "2025-01-06T11:50:46Z",
       "side": 1,
       "message": "0",
+      "range": {
+        "startLine": 2543,
+        "startChar": 28,
+        "endLine": 2543,
+        "endChar": 29
+      },
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39871e05_527c9945",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2543,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-07T09:39:06Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "ff07370d_47efe050",
       "range": {
         "startLine": 2543,
         "startChar": 28,
