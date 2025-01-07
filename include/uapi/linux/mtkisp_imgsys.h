@@ -10,12 +10,24 @@
 
 #include <linux/v4l2-controls.h>
 
+/******************************************************************************
+* @enum img_resize_ratio
+*
+* @brief IMGSYS hardware supports multiple resizers.
+*        - img_resize_anyratio: Allows for any resize ratio, including
+*          down2, down4, and down42.
+*        - img_resize_down4: Specifically for downscaling by a factor of 4.
+*        - img_resize_down2: Specifically for downscaling by a factor of 2.
+*        - img_resize_down42: Used for downscaling by a factor of 4 on the
+*          first use, and by a factor of 2 on subsequent uses.
+*        - img_resize_max: Represents the maximum value.
+******************************************************************************/
 enum img_resize_ratio {
 	img_resize_anyratio,
 	img_resize_down4,
 	img_resize_down2,
 	img_resize_down42,
-	img_resiz_max
+	img_resize_max
 };
 
 /* The base for the mediatek imgsys driver controls */
