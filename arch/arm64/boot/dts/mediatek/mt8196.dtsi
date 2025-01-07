@@ -3111,17 +3111,17 @@
 			interrupts = <GIC_SPI 478 IRQ_TYPE_LEVEL_HIGH 0>;
 		};
 
-		gce: gce@300c0000 {
+		gce0: gce@300c0000 {
 			compatible = "mediatek,mt8196-gce";
 			reg = <0 0x300c0000 0 0x80000>;
 			interrupts = <GIC_SPI 483 IRQ_TYPE_LEVEL_HIGH 0>;
 			#mbox-cells = <2>;
 			iommus = <&mm_smmu 199>;
-			mboxes = <&gce 15 CMDQ_THR_PRIO_1>;
+			mboxes = <&gce0 15 CMDQ_THR_PRIO_1>;
 			mediatek,gce-events = <CMDQ_SYNC_SECURE_THR_EOF>;
 		};
 
-		gce_m: gce@30140000 {
+		gce1: gce@30140000 {
 			compatible = "mediatek,mt8196-gce";
 			reg = <0 0x30140000 0 0x80000>;
 			interrupts = <GIC_SPI 482 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -3456,7 +3456,7 @@
 			compatible = "mediatek,mt8196-dispsys0", "syscon";
 			reg = <0 0x32000000 0 0x1000>;
 			mm-hw-ccf-regmap = <&mm_hwv>;
-			mboxes = <&gce 0 CMDQ_THR_PRIO_4>,<&gce 1 CMDQ_THR_PRIO_4>;
+			mboxes = <&gce0 0 CMDQ_THR_PRIO_4>,<&gce0 1 CMDQ_THR_PRIO_4>;
 			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_DIS0_DORMANT>;
 			#clock-cells = <1>;
 			async {
@@ -3570,7 +3570,7 @@
 			compatible = "mediatek,mt8196-dispsys1", "syscon";
 			reg = <0 0x32400000 0 0x1000>;
 			mm-hw-ccf-regmap = <&mm_hwv>;
-			mboxes = <&gce 0 CMDQ_THR_PRIO_4>,<&gce 1 CMDQ_THR_PRIO_4>;
+			mboxes = <&gce0 0 CMDQ_THR_PRIO_4>,<&gce0 1 CMDQ_THR_PRIO_4>;
 			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_DIS1_DORMANT>;
 			#clock-cells = <1>;
 			async {
@@ -3713,8 +3713,8 @@
 			compatible = "mediatek,mt8196-ovlsys0", "syscon";
 			reg = <0 0x32800000 0 0x1000>;
 			mm-hw-ccf-regmap = <&mm_hwv>;
-			mboxes = <&gce 0 CMDQ_THR_PRIO_4>,<&gce 1 CMDQ_THR_PRIO_4>,
-				 <&gce 8 CMDQ_THR_PRIO_4>,<&gce 9 CMDQ_THR_PRIO_4>;
+			mboxes = <&gce0 0 CMDQ_THR_PRIO_4>,<&gce0 1 CMDQ_THR_PRIO_4>,
+				 <&gce0 8 CMDQ_THR_PRIO_4>,<&gce0 9 CMDQ_THR_PRIO_4>;
 			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_OVL0_DORMANT>;
 			#clock-cells = <1>;
 			async {
@@ -3872,7 +3872,7 @@
 			interrupts = <GIC_SPI 450 IRQ_TYPE_LEVEL_HIGH 0>;
 			reg = <0 0x32970000 0 0x1000>;
 			mediatek,gce-events = <CMDQ_EVENT_OVL0_FRAME_DONE_SEL0>;
-			mboxes = <&gce 3 CMDQ_THR_PRIO_4>;
+			mboxes = <&gce0 3 CMDQ_THR_PRIO_4>;
 		};
 
 		disp_ovl0_outproc1: outproc@32980000 {
@@ -3966,7 +3966,7 @@
 			compatible = "mediatek,mt8196-ovlsys1", "syscon";
 			reg = <0 0x32c00000 0 0x1000>;
 			mm-hw-ccf-regmap = <&mm_hwv>;
-			mboxes = <&gce 2 CMDQ_THR_PRIO_4>, <&gce 10 CMDQ_THR_PRIO_4>;
+			mboxes = <&gce0 2 CMDQ_THR_PRIO_4>, <&gce0 10 CMDQ_THR_PRIO_4>;
 			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_OVL1_DORMANT>;
 			#clock-cells = <1>;
 			async {
