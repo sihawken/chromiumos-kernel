@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05a66c8f_43d11e19",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 2487,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-07T09:58:50Z",
+      "side": 1,
+      "message": "Generic node names.\n\n```suggestion\n\t\tsram@1c350000 {\n```",
+      "revId": "aa693fdd8875202da94a54b246cf34220a02f4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c844888_02f35f18",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 2488,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-07T09:58:50Z",
+      "side": 1,
+      "message": "There should be nothing special about SRAM.\n\n```suggestion\n\t\t\tcompatible \u003d \"mmio-sram\";\n```",
+      "revId": "aa693fdd8875202da94a54b246cf34220a02f4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d146fd01_72323be3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 2489,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-07T09:58:50Z",
+      "side": 1,
+      "message": "Is this the full size?",
+      "revId": "aa693fdd8875202da94a54b246cf34220a02f4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90083aa3_74b09dea",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 2495,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-07T09:58:50Z",
+      "side": 1,
+      "message": "Prefer generic-ish name. Also, SRAM regions must follow the regex pattern: `^([a-z0-9]*-)?sram(-section)?@[a-f0-9]+$`\n\n```suggestion\n\t\t\tscmi_tx_shmem: mailbox-sram@0 {\n```",
+      "revId": "aa693fdd8875202da94a54b246cf34220a02f4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c1394d_8c5dcbef",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 2504,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-07T09:58:50Z",
+      "side": 1,
+      "message": "Alignment.\n\n```suggestion\n\t\t\treg \u003d \u003c0 0x1c351000 0 0x1000\u003e,\n\t\t\t      \u003c0 0x1c361000 0 0x1000\u003e;\n```",
+      "range": {
+        "startLine": 2503,
+        "startChar": 0,
+        "endLine": 2504,
+        "endChar": 28
+      },
+      "revId": "aa693fdd8875202da94a54b246cf34220a02f4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "481ec4ee_84f0b9fd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 2508,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-07T09:58:50Z",
+      "side": 1,
+      "message": "Alignment.\n\n```suggestion\n\t\t\tinterrupts \u003d \u003cGIC_SPI 417 IRQ_TYPE_LEVEL_HIGH 0\u003e,\n\t\t\t\t     \u003cGIC_SPI 418 IRQ_TYPE_LEVEL_HIGH 0\u003e;\n```",
+      "range": {
+        "startLine": 2507,
+        "startChar": 0,
+        "endLine": 2508,
+        "endChar": 41
+      },
+      "revId": "aa693fdd8875202da94a54b246cf34220a02f4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4113f72_256fceac",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 2514,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-07T09:58:50Z",
+      "side": 1,
+      "message": "Generic names.\n\n```suggestion\n\t\tsram@1c360000 {\n```",
+      "range": {
+        "startLine": 2514,
+        "startChar": 0,
+        "endLine": 2514,
+        "endChar": 19
+      },
+      "revId": "aa693fdd8875202da94a54b246cf34220a02f4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe8b62fb_8313ddb7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 2515,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-07T09:58:50Z",
+      "side": 1,
+      "message": "SRAM is not special.\n\n```suggestion\n\t\t\tcompatible \u003d \"mmio-sram\";\n```",
+      "range": {
+        "startLine": 2515,
+        "startChar": 0,
+        "endLine": 2515,
+        "endChar": 30
+      },
+      "revId": "aa693fdd8875202da94a54b246cf34220a02f4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1533db8_599fc055",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 2522,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-07T09:58:50Z",
+      "side": 1,
+      "message": "Prefer generic-ish name. Also, SRAM regions must follow the regex pattern: `^([a-z0-9]*-)?sram(-section)?@[a-f0-9]+$`.\n\nAddress part of node name must match `reg` property.\n\n```suggestion\n\t\t\tscmi_rx_shmem: mailbox-sram@0 {\n```",
+      "range": {
+        "startLine": 2522,
+        "startChar": 0,
+        "endLine": 2522,
+        "endChar": 31
+      },
+      "revId": "aa693fdd8875202da94a54b246cf34220a02f4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

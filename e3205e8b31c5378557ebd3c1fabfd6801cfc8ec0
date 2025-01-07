@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "569ceb37_eb691f34",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-07T09:58:50Z",
+      "side": 1,
+      "message": "They are in the same range. Merge them and deal with the offsets in the driver.",
+      "parentUuid": "03443073_e76b6427",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34a064e1_fdf7b3a6",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 24
@@ -167,6 +185,24 @@
       "side": 1,
       "message": "Currently, MCUPM uses `mtk-mbox`, not the native `mbox`, so it is necessary to probe `mtk-mbox` within the driver.",
       "parentUuid": "43583214_a1745979",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8880c7d_948a5a45",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-07T09:58:50Z",
+      "side": 1,
+      "message": "That is not an excuse for incorrect hardware description. The device tree describes hardware, not how the software chooses to use it.",
+      "parentUuid": "b1fd860c_fd3f3285",
       "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -390,6 +426,24 @@
       "side": 1,
       "message": "The mtk driver uniformly uses of_property_read_u32 to read the flag from the DTS, mainly to facilitate the identification of different device settings. If a boolean is used, it is more difficult to identify false.",
       "parentUuid": "9572ae6c_1ce37558",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bab1e60_890dba5c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2532,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-07T09:58:50Z",
+      "side": 1,
+      "message": "false is simply the property not being present in the device tree. How is that difficult?",
+      "parentUuid": "2518cf2d_1d3b7ff4",
       "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
