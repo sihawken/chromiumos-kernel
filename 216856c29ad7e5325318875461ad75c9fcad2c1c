@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69dd3b8c_21b3f6a9",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-07T16:13:59Z",
+      "side": 1,
+      "message": "dma_addr_t",
+      "range": {
+        "startLine": 110,
+        "startChar": 38,
+        "endLine": 110,
+        "endChar": 42
+      },
+      "revId": "216856c29ad7e5325318875461ad75c9fcad2c1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7fde11d_4974a28b",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-07T16:13:59Z",
+      "side": 1,
+      "message": "dma_addr_t",
+      "range": {
+        "startLine": 115,
+        "startChar": 39,
+        "endLine": 115,
+        "endChar": 43
+      },
+      "revId": "216856c29ad7e5325318875461ad75c9fcad2c1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
