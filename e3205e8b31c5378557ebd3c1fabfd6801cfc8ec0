@@ -450,6 +450,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91cda3ce_ade2d5e3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2532,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-07T10:28:18Z",
+      "side": 1,
+      "message": "Check how `of_property_present()` is used in other drivers, or `of_property_read_bool()` on older kernels.",
+      "parentUuid": "9bab1e60_890dba5c",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7589c55b_726b3062",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 24
