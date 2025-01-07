@@ -142,23 +142,49 @@ ramoops_get_next_prz(struct persistent_ram_zone *przs[], int id,
 	return prz;
 }
 
+static bool read_kmsg_hdr_with_data_type(char *buffer, struct timespec64 *time,
+					  char *data_type, int *hdr_len)
+{
+	char ignored[sizeof(RAMOOPS_KERNMSG_HDR)];
+
+	bool good_hdr = sscanf(buffer, RAMOOPS_KERNMSG_HDR "%lld.%lu-%c\n%n",
+			       (time64_t *)&time->tv_sec, &time->tv_nsec,
+			       data_type, hdr_len) == 3;
+	bool corrupted_hdr = sscanf(buffer, "%4s%lld.%lu-%c\n%n", ignored,
+				    (time64_t *)&time->tv_sec, &time->tv_nsec,
+				    data_type, hdr_len) == 4;
+
+	return good_hdr ||
+		(corrupted_hdr &&
+		 IS_ENABLED(CONFIG_PSTORE_RAM_ALLOW_CORRUPTED_HEADERS));
+}
+
+static bool read_kmsg_hdr(char *buffer, struct timespec64 *time, int *hdr_len)
+{
+	char ignored[sizeof(RAMOOPS_KERNMSG_HDR)];
+
+	bool good_hdr = sscanf(buffer, RAMOOPS_KERNMSG_HDR "%lld.%lu\n%n",
+			       (time64_t *)&time->tv_sec, &time->tv_nsec,
+			       hdr_len) == 2;
+	bool corrupted_hdr = sscanf(buffer, "%4s%lld.%lu\n%n", ignored,
+				    (time64_t *)&time->tv_sec, &time->tv_nsec,
+				    hdr_len) == 3;
+
+	return good_hdr ||
+		(corrupted_hdr &&
+		 IS_ENABLED(CONFIG_PSTORE_RAM_ALLOW_CORRUPTED_HEADERS));
+}
+
 static int ramoops_read_kmsg_hdr(char *buffer, struct timespec64 *time,
 				  bool *compressed)
 {
 	char data_type;
-	int header_length = 0;
+	int hdr_len = 0;
 
-	if (sscanf(buffer, RAMOOPS_KERNMSG_HDR "%lld.%lu-%c\n%n",
-		   (time64_t *)&time->tv_sec, &time->tv_nsec, &data_type,
-		   &header_length) == 3) {
+	if (read_kmsg_hdr_with_data_type(buffer, time, &data_type, &hdr_len)) {
 		time->tv_nsec *= 1000;
-		if (data_type == 'C')
-			*compressed = true;
-		else
-			*compressed = false;
-	} else if (sscanf(buffer, RAMOOPS_KERNMSG_HDR "%lld.%lu\n%n",
-			  (time64_t *)&time->tv_sec, &time->tv_nsec,
-			  &header_length) == 2) {
+		*compressed = (data_type == 'C');
+	} else if (read_kmsg_hdr(buffer, time, &hdr_len)) {
 		time->tv_nsec *= 1000;
 		*compressed = false;
 	} else {
@@ -166,7 +192,7 @@ static int ramoops_read_kmsg_hdr(char *buffer, struct timespec64 *time,
 		time->tv_nsec = 0;
 		*compressed = false;
 	}
-	return header_length;
+	return hdr_len;
 }
 
 static bool prz_ok(struct persistent_ram_zone *prz)

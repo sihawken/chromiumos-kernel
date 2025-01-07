@@ -81,6 +81,13 @@ config PSTORE_RAM
 
 	  For more information, see Documentation/admin-guide/ramoops.rst.
 
+config PSTORE_RAM_ALLOW_CORRUPTED_HEADERS
+	bool "Allow retrieving logs with corrupted header"
+	depends on PSTORE_RAM
+	help
+	  This allows panic and oops messages that have corrupted headers when
+	  retrieved to be exposed in the filesystem anyway.
+
 config PSTORE_ZONE
 	tristate
 	depends on PSTORE
