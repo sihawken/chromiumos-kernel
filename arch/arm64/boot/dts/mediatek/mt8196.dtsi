@@ -3111,6 +3111,11 @@
 			interrupts = <GIC_SPI 478 IRQ_TYPE_LEVEL_HIGH 0>;
 		};
 
+		mminfra_ao: mminfra_ao@30080000 {
+			compatible = "mediatek,mt8196-mminfra-ao";
+			reg = <0 0x30080000 0 0x1000>;
+		};
+
 		gce: gce@300c0000 {
 			compatible = "mediatek,mt8196-gce";
 			reg = <0 0x300c0000 0 0x80000>;
