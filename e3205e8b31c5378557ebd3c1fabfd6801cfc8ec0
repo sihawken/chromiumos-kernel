@@ -164,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c2ef179_f6e3bf90",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2509,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-07T05:27:22Z",
+      "side": 1,
+      "message": "we would fix at the other commit.",
+      "parentUuid": "e079f639_c61eae41",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba678332_8420b771",
@@ -305,6 +323,24 @@
       "side": 1,
       "message": "Change to `mmio-sram` instead",
       "parentUuid": "56744d34_84786247",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa20456_1f2f1b09",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2535,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-07T05:27:22Z",
+      "side": 1,
+      "message": "we would fix at the other commit.",
+      "parentUuid": "70594c5c_75020b80",
       "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
