@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba15fcc_df5cd014",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3808860
+      },
+      "writtenOn": "2025-01-07T08:09:17Z",
+      "side": 1,
+      "message": "Hello",
+      "revId": "975fd062e0631378d3851ddcc96c105dc508c520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
