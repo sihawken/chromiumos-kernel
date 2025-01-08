@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d52b027_44a8a74a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 25
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-08T09:46:51Z",
+      "side": 1,
+      "message": "Add empty line before child node.",
+      "revId": "fc1411ab26295b48cb181a3f70e0be83da1542fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65100668_8ec4a5f1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 25
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-08T09:46:51Z",
+      "side": 1,
+      "message": "`status` should be the last property at this level, i.e. before child nodes.",
+      "revId": "fc1411ab26295b48cb181a3f70e0be83da1542fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d81eabc_061c7171",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 25
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-08T09:46:51Z",
+      "side": 1,
+      "message": "Add empty line before child node.",
+      "revId": "fc1411ab26295b48cb181a3f70e0be83da1542fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f3a2c09_d2985b19",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 25
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-08T09:46:51Z",
+      "side": 1,
+      "message": "Add empty line before child node.",
+      "revId": "fc1411ab26295b48cb181a3f70e0be83da1542fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63f55e9b_70f3989d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 25
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-08T09:46:51Z",
+      "side": 1,
+      "message": "Seperate nodes with empty line.",
+      "revId": "fc1411ab26295b48cb181a3f70e0be83da1542fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "822ed46d_2fcd1db9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 25
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-08T09:46:51Z",
+      "side": 1,
+      "message": "Add empty line before child node.",
+      "revId": "fc1411ab26295b48cb181a3f70e0be83da1542fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb990db5_b055c7c7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 25
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-08T09:46:51Z",
+      "side": 1,
+      "message": "```suggestion\n\tedp_hpd_pins: edp-hpd-pins {\n\t\tpins-hpd {\n```",
+      "range": {
+        "startLine": 418,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 9
+      },
+      "revId": "fc1411ab26295b48cb181a3f70e0be83da1542fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "626426a8_02b8e4f5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 25
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-08T09:46:51Z",
+      "side": 1,
+      "message": "Align the folded lines with the first line\u0027s element.\n\n```suggestion\n\t\t\tpinmux \u003d \u003cPINMUX_GPIO4__FUNC_GPIO4\u003e,\n\t\t\t\t \u003cPINMUX_GPIO32__FUNC_GPIO32\u003e,\n\t\t\t\t \u003cPINMUX_GPIO26__FUNC_GPIO26\u003e,\n\t\t\t\t \u003cPINMUX_GPIO33__FUNC_GPIO33\u003e;\n```",
+      "range": {
+        "startLine": 427,
+        "startChar": 0,
+        "endLine": 430,
+        "endChar": 32
+      },
+      "revId": "fc1411ab26295b48cb181a3f70e0be83da1542fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
