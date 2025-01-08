@@ -375,7 +375,7 @@
 		};
 	};
 
-	ptn3222_p0_default: ptn3222-p0-default {
+	xhci0_pins_default: xhci0-default-pins {
 		pins-cmd-dat {
 			pinmux = <PINMUX_GPIO72__FUNC_GPIO72>;
 			output-high;
@@ -403,7 +403,7 @@
 
 &xhci0 {
 	pinctrl-names = "default";
-	pinctrl-0 = <&ptn3222_p0_default>;
+	pinctrl-0 = <&xhci0_pins_default>;
 	vbus-supply = <&usb_p0_vbus>;
 	status = "okay";
 };

@@ -963,12 +963,6 @@
 			#clock-cells = <1>;
 		};
 
-		infracfg_ao_clk: syscon@10001000 {
-			compatible = "mediatek,mt8196-infracfg_ao", "syscon";
-			reg = <0 0x10001000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
 		ifr_bus: syscon@1002c000 {
 			compatible = "mediatek,mt8196-ifr_bus", "syscon";
 			reg = <0 0x1002c000 0 0x1000>;
@@ -1890,17 +1884,16 @@
 			interrupts = <GIC_SPI 265 IRQ_TYPE_LEVEL_HIGH 0>;
 		};
 
-		xhci0: usb0@16700000 {
+		xhci0: usb@16700000 {
 			compatible = "mediatek,mtk-xhci";
 			reg = <0 0x16700000 0 0x1000>,
-				<0 0x16703e00 0 0x0100>;
+			      <0 0x16703e00 0 0x0100>;
 			reg-names = "mac", "ippc";
 			interrupts-extended = <&gic GIC_SPI 600 IRQ_TYPE_LEVEL_HIGH 0>,
 					      <&pio 273 IRQ_TYPE_LEVEL_LOW>;
 			interrupt-names = "host","wakeup";
-			phy-cells = <1>;
 			phys = <&u2port0 PHY_TYPE_USB2>,
-				   <&u3port0 PHY_TYPE_USB3>;
+			      <&u3port0 PHY_TYPE_USB3>;
 			#address-cells = <2>;
 			#size-cells = <2>;
 			clocks = <&vlp_cksys_clk CLK_VLP_CK_USB_TOP_SEL>,
@@ -1934,37 +1927,33 @@
 
 		u2phy0: usb-phy0@16730000 {
 			compatible = "mediatek,xsphy";
-			ranges;
-			#address-cells = <2>;
-			#size-cells = <2>;
+			ranges = <0x0 0x0 0x16730000 0x700>;
+			#address-cells = <1>;
+			#size-cells = <1>;
 			status = "disabled";
 
-			u2port0: usb2-phy0@16730000 {
-				reg = <0 0x16730000 0 0x400>;
+			u2port0: usb2-phy0@0 {
+				reg = <0 0x400>;
 				clocks = <&clk26m>;
 				clock-names = "ref";
 				#phy-cells = <1>;
-				mediatek,hwpll-mode;
-				mediatek,refclk-sel;
 				mediatek,discth = <10>;
-				usb2jtag = <&infracfg_ao_clk 1>;
 			};
 		};
 
 		u2phy1: usb-phy1@16740000 {
 			compatible = "mediatek,xsphy";
-			ranges;
-			#address-cells = <2>;
-			#size-cells = <2>;
+			ranges = <0x0 0x0 0x16740000 0x700>;
+			#address-cells = <1>;
+			#size-cells = <1>;
 			status = "disabled";
 
-			u2port1: usb2-phy1@16740000 {
-				reg = <0 0x16740000 0 0x400>;
+			u2port1: usb2-phy1@0 {
+				reg = <0x0 0x400>;
 				clocks = <&clk26m>;
 				clock-names = "ref";
 				#phy-cells = <1>;
 				mediatek,discth = <10>;
-				mediatek,refclk-sel;
 			};
 		};
 
@@ -1982,13 +1971,7 @@
 				clocks = <&clk26m>;
 				clock-names = "ref";
 				#phy-cells = <1>;
-				mediatek,u3-sw-efuse;
 			};
-		};
-
-		usbcfg_ao_clk: syscon@16790000 {
-			compatible = "mediatek,mt8196-usbcfg-ao", "syscon";
-			reg = <0 0x16790000 0 0x100>;
 		};
 
 		usbwkcfg_ao_clk: syscon@167a0000 {
