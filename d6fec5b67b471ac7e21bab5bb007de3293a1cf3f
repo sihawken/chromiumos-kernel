@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33d102d7_ca309a83",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 22
+      },
+      "lineNbr": 2470,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-08T09:40:38Z",
+      "side": 1,
+      "message": "Also, align the folded elements to the first element.\n\n```suggestion\n\t\t\tclocks \u003d \u003c\u0026dispsys1_config_clk CLK_MM1_DISP_DP_INTF0\u003e,\n\t\t\t\t \u003c\u0026dispsys1_config_clk CLK_MM1_MOD4\u003e,\n\t\t\t\t \u003c\u0026cksys_gp2_clk CLK_CK2_DP0_SEL\u003e,\n\t\t\t\t \u003c\u0026cksys_gp2_clk CLK_CK2_TVDPLL1_D4\u003e,\n\t\t\t\t \u003c\u0026cksys_gp2_clk CLK_CK2_TVDPLL1_D8\u003e,\n\t\t\t\t \u003c\u0026cksys_gp2_clk CLK_CK2_TVDPLL1_D16\u003e,\n\t\t\t\t \u003c\u0026apmixedsys_gp2_clk CLK_APMIXED2_TVDPLL1\u003e,\n\t\t\t\t \u003c\u0026cksys_clk CLK_CK_TCK_26M_MX9\u003e;\n\t\t\tclock-names \u003d \"hf_fmm_ck\",\n\t\t\t\t      \"hf_fdp_ck\",\n\t\t\t\t      \"MUX_DP\",\n\t\t\t\t      \"TVDPLL_D4\",\n\t\t\t\t      \"TVDPLL_D8\",\n\t\t\t\t      \"TVDPLL_D16\",\n\t\t\t\t      \"DPI_CK\",\n\t\t\t\t      \"DPI_26M\";\n```",
+      "parentUuid": "b5a6d110_c4c3b0f1",
+      "range": {
+        "startLine": 2455,
+        "startChar": 0,
+        "endLine": 2470,
+        "endChar": 15
+      },
+      "revId": "d6fec5b67b471ac7e21bab5bb007de3293a1cf3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26753ec8_22f78bb3",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 22
