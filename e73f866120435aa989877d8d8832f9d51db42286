@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a98183d_c5915f4a",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2226,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-01-08T06:37:45Z",
+      "side": 1,
+      "message": "I suspect we need to keep this exact locking order.  As far as I can tell `stream-\u003equeue.mutex` is always take under `stream-\u003emutex` in the rest of the driver.",
+      "range": {
+        "startLine": 2226,
+        "startChar": 0,
+        "endLine": 2226,
+        "endChar": 35
+      },
+      "revId": "e73f866120435aa989877d8d8832f9d51db42286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
