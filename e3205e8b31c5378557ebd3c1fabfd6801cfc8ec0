@@ -209,6 +209,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d99427a4_2b34d15c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-09T05:37:52Z",
+      "side": 1,
+      "message": "Do you suggest rewriting the MCUPM driver by referring to the approach in the following link? https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6083296/19/arch/arm64/boot/dts/mediatek/mt8196.dtsi#2359\n\nOr is it acceptable to list the used mtk-box devices in the DTS?",
+      "parentUuid": "d8880c7d_948a5a45",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2a228d1_6f746773",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 24
