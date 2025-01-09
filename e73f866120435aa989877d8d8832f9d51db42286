@@ -22,6 +22,30 @@
       },
       "revId": "e73f866120435aa989877d8d8832f9d51db42286",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af1050fd_1c474d25",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2226,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2025-01-09T08:00:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a98183d_c5915f4a",
+      "range": {
+        "startLine": 2226,
+        "startChar": 0,
+        "endLine": 2226,
+        "endChar": 35
+      },
+      "revId": "e73f866120435aa989877d8d8832f9d51db42286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
