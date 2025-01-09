@@ -227,6 +227,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd20f181_a0bb5004",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-09T05:55:35Z",
+      "side": 1,
+      "message": "The mailbox controller should be a separate node. The device tree should match the actual hardware, not how you want to model it in software.",
+      "parentUuid": "d99427a4_2b34d15c",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2a228d1_6f746773",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 24
