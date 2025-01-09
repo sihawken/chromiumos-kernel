@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0980f0c_7fe70c3e",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2025-01-09T20:18:15Z",
+      "side": 1,
+      "message": "This is used without being assigned.",
+      "range": {
+        "startLine": 414,
+        "startChar": 91,
+        "endLine": 414,
+        "endChar": 97
+      },
+      "revId": "21d02485ec2ff595ec9d0fd4a0429617fa50f693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
