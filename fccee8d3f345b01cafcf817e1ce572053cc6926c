@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2307c991_f2482c53",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1429552
+      },
+      "writtenOn": "2025-01-10T09:16:35Z",
+      "side": 1,
+      "message": "Yes, I will upstream yaml file for this controller.\nWhat\u0027s AO and NAO? \"always on\" and \"not always on\"?\n--\u003eyes, but the DDRPHY registers and ANAPHY registers are not always on, so I remove the key word \"AO\"",
+      "parentUuid": "6d043d1a_a8765947",
+      "range": {
+        "startLine": 925,
+        "startChar": 0,
+        "endLine": 940,
+        "endChar": 49
+      },
+      "revId": "fccee8d3f345b01cafcf817e1ce572053cc6926c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66ac6c35_3cee54b8",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 25
