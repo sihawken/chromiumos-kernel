@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1903d01_a7defa34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-10T07:16:09Z",
+      "side": 1,
+      "message": "Looks okay, but most problem is in the build and config files.\n\nI wonder if this will build properly with buildtest. Failing buildtest means it can\u0027t pass CQ and get merged.\n\nPlease check this and run buildtest: https://docs.google.com/document/d/111yprwpoN8-bxrAh_B1c_1JzD4M0O42WCKpiCMKMISs/edit?tab\u003dt.0#bookmark\u003did.iyatt8qmnwon",
+      "revId": "d0bee9daf6c59616b6a7665ea92797c7b0f1727b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59389b45_8daeabcd",
+        "filename": "drivers/gpu/mediatek/arm/Kbuild",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-10T07:16:09Z",
+      "side": 1,
+      "message": "No, you should add CONFIG_MALI_MIDGARD\u003dy in `chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config`",
+      "revId": "d0bee9daf6c59616b6a7665ea92797c7b0f1727b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "681e46dd_9c427d96",
+        "filename": "drivers/gpu/mediatek/arm/midgard/Kbuild",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-10T07:16:09Z",
+      "side": 1,
+      "message": "Move all configs to `chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config`.",
+      "revId": "d0bee9daf6c59616b6a7665ea92797c7b0f1727b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e8d7ab_f01ed483",
+        "filename": "drivers/gpu/mediatek/arm/midgard/Kbuild-mtk-custom-env",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-10T07:16:09Z",
+      "side": 1,
+      "message": "Don\u0027t print debug lines in Kbuild. Drop all of them. You should be able to find what you want in .config after compiling.",
+      "revId": "d0bee9daf6c59616b6a7665ea92797c7b0f1727b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24294306_33d72801",
+        "filename": "drivers/gpu/mediatek/arm/midgard/platform/mt8196/mtk_platform_common/mtk_platform_common.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-10T07:16:09Z",
+      "side": 1,
+      "message": "Return -1 in unsigned long? Are you sure this won\u0027t cause any issues?",
+      "revId": "d0bee9daf6c59616b6a7665ea92797c7b0f1727b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e686d9d_faa37312",
+        "filename": "drivers/gpu/mediatek/arm/midgard/platform/mt8196/mtk_proprietary/base/arm/memory_group_manager/Kbuild.bak",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-10T07:16:09Z",
+      "side": 1,
+      "message": ".bak file is likely not used, drop",
+      "revId": "d0bee9daf6c59616b6a7665ea92797c7b0f1727b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
