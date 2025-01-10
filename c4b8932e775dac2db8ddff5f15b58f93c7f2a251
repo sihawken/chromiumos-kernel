@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dc23823_a26b3e73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2025-01-10T17:47:23Z",
+      "side": 1,
+      "message": "Started CQ+1 to create builds for testing",
+      "revId": "c4b8932e775dac2db8ddff5f15b58f93c7f2a251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
