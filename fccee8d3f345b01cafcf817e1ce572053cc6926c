@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d043d1a_a8765947",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-10T08:23:27Z",
+      "side": 1,
+      "message": "The device tree should have the full description, even if the software only supports a subset of the features.\n\nWhen upstreaming, you will need to write a DT binding for this controller. That will describe the hardware and list the related resources used by the controller.\n\nIt\u0027s fine to list all four channels. I\u0027m just wondering if there is a better representation or structure to it. BTW what\u0027s `AO` and `NAO`? \"always on\" and \"not always on\"?",
+      "parentUuid": "c88555d4_bb31a4fc",
+      "range": {
+        "startLine": 925,
+        "startChar": 0,
+        "endLine": 940,
+        "endChar": 49
+      },
+      "revId": "fccee8d3f345b01cafcf817e1ce572053cc6926c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66ac6c35_3cee54b8",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 25
