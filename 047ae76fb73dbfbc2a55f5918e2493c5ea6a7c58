@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c746e63_50c14ba0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-11T07:19:13Z",
+      "side": 1,
+      "message": "As we\u0027ve discussed in online review session, some high level next steps are:\n\n1. Keep MST code in separate files as much as possible, and only introduce necessary changes to the upstreamed mtk_dp* files.\n\n2. Separate the debug files (*_debug.*) to another TEST-ONLY CL, so we can drop it in the future\n\n3. Drop unnecessary pr_info(), or use dev_dbg() if they are needed for debugging\n\n4. Squash all the \"Fix XXX\", \"Remove redundant XXX\" into this main CL, keeping few large CL that introduces the full MST feature with all known fixes included.",
+      "revId": "047ae76fb73dbfbc2a55f5918e2493c5ea6a7c58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
