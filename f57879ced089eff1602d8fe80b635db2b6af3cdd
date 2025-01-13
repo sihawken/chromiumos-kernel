@@ -16,6 +16,24 @@
       "message": "duplicated reg space",
       "revId": "f57879ced089eff1602d8fe80b635db2b6af3cdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a94d0408_abc68977",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 31
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-01-13T12:40:09Z",
+      "side": 1,
+      "message": "This is correct data for stage one",
+      "parentUuid": "33ce2b62_5d7c07be",
+      "revId": "f57879ced089eff1602d8fe80b635db2b6af3cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
