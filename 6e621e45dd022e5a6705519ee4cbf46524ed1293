@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e40108dc_61670580",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T04:00:59Z",
+      "side": 1,
+      "message": "Please consider not adding the extra labels. `i2cN` should be enough, since the design is not shared with any other SoC platform, the actual bus won\u0027t ever change.",
+      "parentUuid": "aaf0187a_a348f78e",
+      "revId": "6e621e45dd022e5a6705519ee4cbf46524ed1293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b7be718_886aec86",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
         "patchSetId": 24
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-06T10:30:38Z",
       "side": 1,
       "message": "Use 6 directly instead of MTK_DRIVE_6mA",
+      "revId": "6e621e45dd022e5a6705519ee4cbf46524ed1293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a07b5028_8a1c47eb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T04:00:59Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\tdrive-strength \u003d \u003c6\u003e;\n```",
+      "parentUuid": "611abeba_c4cabd13",
       "revId": "6e621e45dd022e5a6705519ee4cbf46524ed1293",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
