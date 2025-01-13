@@ -13,4 +13,4 @@
 
 export DEVICE_MODULES_PATH := $(srctree)
 
-obj-y += arm/midgard/
+obj-y += arm/

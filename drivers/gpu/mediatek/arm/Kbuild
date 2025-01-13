@@ -18,4 +18,4 @@
 #
 #
 
-obj-y += avalon/
+obj-$(CONFIG_MALI_AVALON) += avalon/

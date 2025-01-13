@@ -4,5 +4,6 @@
 # to ensure this currently.
 obj-y			+= host1x/ drm/ vga/
 obj-$(CONFIG_MTK_GPU_SUPPORT)	+= mediatek/
+obj-$(CONFIG_MALI)		+= arm/
 obj-$(CONFIG_IMX_IPUV3_CORE)	+= ipu-v3/
 obj-$(CONFIG_TRACE_GPU_MEM)		+= trace/

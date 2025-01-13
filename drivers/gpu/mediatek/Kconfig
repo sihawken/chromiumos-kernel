@@ -109,3 +109,5 @@ config MTK_GHPM_SUPPORT
 	  CONFIG_MTK_GHPM_SUPPORT defines the ghpm driver would be built as
 	  kernel module or not.
 	  Set Y or M to build ghpm kernel driver and set N to disable.
+
+source "drivers/gpu/mediatek/arm/Kconfig"
