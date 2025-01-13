@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea8464c6_88654781",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T02:43:12Z",
+      "side": 1,
+      "message": "Once comment is fixed, this would be good enough for downstream, so please also change `WIP` to `CHROMIUM`.",
+      "revId": "e7dc20c7d1ef6d965a6fc90f190b4f563d35c16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8dc0e3c_d86b5511",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 39
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T02:43:12Z",
+      "side": 1,
+      "message": "Please align.\n```suggestion\n\t\t\treg \u003d \u003c0 0x10236000 0 0x2000\u003e, /* anaphy base */\n\t\t\t      \u003c0 0x10238000 0 0x2000\u003e;  /* ddrphy base */\n```",
+      "range": {
+        "startLine": 895,
+        "startChar": 0,
+        "endLine": 896,
+        "endChar": 47
+      },
+      "revId": "e7dc20c7d1ef6d965a6fc90f190b4f563d35c16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
