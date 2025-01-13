@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23a25d2e_dd729be9",
+        "filename": "sound/soc/intel/boards/sof_sdw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2025-01-13T09:54:24Z",
+      "side": 1,
+      "message": "ChromeOS has Dell 0B34 which is not present upstream (https://source.chromium.org/chromiumos/_/chromium/chromiumos/third_party/kernel/+/b7626d10ab8293b67b437aea5ca724a0096ecf17).\n\nUpstream kernel has added Dell 08BC to this list: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/sound/soc/intel/boards/sof_sdw.c?h\u003dv6.1.124\u0026id\u003d626b6fc9a0bf779257c03e791ce0811e6d834b8a.\n\nAccepted both the changes.",
+      "range": {
+        "startLine": 432,
+        "startChar": 3,
+        "endLine": 432,
+        "endChar": 44
+      },
+      "revId": "f819b5b6645e879aa1a08d3a01195f4d2066143a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

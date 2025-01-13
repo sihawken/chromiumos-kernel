@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "522780e6_af509611",
+        "filename": "drivers/pci/pcie/aer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1477,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2025-01-13T09:54:24Z",
+      "side": 0,
+      "message": "crrev/c/3437705 added these two options also.",
+      "range": {
+        "startLine": 1476,
+        "startChar": 1,
+        "endLine": 1477,
+        "endChar": 31
+      },
+      "revId": "d2be4e2ad9cc997dd6e89c081aeb80d2c2dba056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
