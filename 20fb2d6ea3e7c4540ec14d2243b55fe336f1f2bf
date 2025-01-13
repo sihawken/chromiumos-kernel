@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95276a35_3728e242",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 40
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T09:22:31Z",
+      "side": 1,
+      "message": "Can these be derived from the hot or critical thermal trip points? The information seems similar.",
+      "range": {
+        "startLine": 624,
+        "startChar": 0,
+        "endLine": 626,
+        "endChar": 35
+      },
+      "revId": "20fb2d6ea3e7c4540ec14d2243b55fe336f1f2bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
