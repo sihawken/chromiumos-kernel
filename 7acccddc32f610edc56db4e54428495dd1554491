@@ -34,6 +34,24 @@
       "parentUuid": "7e7d2a6f_9a9f39cc",
       "revId": "7acccddc32f610edc56db4e54428495dd1554491",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2cdde9_9c079059",
+        "filename": "kernel/sched/deadline.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2426,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2025-01-14T21:32:56Z",
+      "side": 1,
+      "message": "I tried doing the backport of dlserver cleanup codes (there are about 6 patches I think) some time back, but it deemed not so feasible because of the sched_ext preparotory patches. peterz made those dlserver changes as part of a bigger sched_ext preparatory change. So I finally decided not to do it as it was complex to extract the dlserver only changes",
+      "parentUuid": "42f84070_9a347e95",
+      "revId": "7acccddc32f610edc56db4e54428495dd1554491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
