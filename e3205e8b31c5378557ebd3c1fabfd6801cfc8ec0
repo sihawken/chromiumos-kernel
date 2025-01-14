@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b80fb331_e6a8b273",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-14T08:34:30Z",
+      "side": 1,
+      "message": "move to sspm commit 6074014",
+      "parentUuid": "a707faa3_8cd6e467",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8c4402e_5ed27681",
@@ -468,6 +486,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e4fad5f_697f67ae",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2523,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-14T08:34:30Z",
+      "side": 1,
+      "message": "move to sspm commit 6074014",
+      "parentUuid": "202c312c_93e19e16",
+      "range": {
+        "startLine": 2523,
+        "startChar": 17,
+        "endLine": 2523,
+        "endChar": 38
+      },
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "704fb566_f41c9a5a",
@@ -570,6 +612,24 @@
       "side": 1,
       "message": "Check how `of_property_present()` is used in other drivers, or `of_property_read_bool()` on older kernels.",
       "parentUuid": "9bab1e60_890dba5c",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4219dc8_d1dc3ced",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2532,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-14T08:34:30Z",
+      "side": 1,
+      "message": "move to sspm commit 6074014",
+      "parentUuid": "91cda3ce_ade2d5e3",
       "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
