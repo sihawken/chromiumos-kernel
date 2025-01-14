@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4839d7d0_7dda5fd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2025-01-14T21:38:40Z",
+      "side": 1,
+      "message": "Ran `wifi_matfunc + wifi_perf` on `5.15/MT7921LS/corsola` [ ALL PASS ]",
+      "revId": "c9bfcff27ac41ca5374010d8f4591b2bf67e2838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
