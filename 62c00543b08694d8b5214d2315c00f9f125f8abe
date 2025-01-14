@@ -34,6 +34,24 @@
       "parentUuid": "05adbe14_762644b6",
       "revId": "62c00543b08694d8b5214d2315c00f9f125f8abe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc951b7e_c48e1b75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2025-01-14T05:56:39Z",
+      "side": 1,
+      "message": "Yes, I don\u0027t expect these changes to do anything unless crosvm is changed.",
+      "parentUuid": "34178120_e349c97a",
+      "revId": "62c00543b08694d8b5214d2315c00f9f125f8abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
