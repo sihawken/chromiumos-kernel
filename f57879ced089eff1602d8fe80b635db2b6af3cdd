@@ -34,6 +34,24 @@
       "parentUuid": "33ce2b62_5d7c07be",
       "revId": "f57879ced089eff1602d8fe80b635db2b6af3cdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de848a2f_6ef87be3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 31
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-01-14T11:34:25Z",
+      "side": 1,
+      "message": "The regiser address is the same for kp and smpu. Maybe it can refactor in stage two",
+      "parentUuid": "a94d0408_abc68977",
+      "revId": "f57879ced089eff1602d8fe80b635db2b6af3cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
