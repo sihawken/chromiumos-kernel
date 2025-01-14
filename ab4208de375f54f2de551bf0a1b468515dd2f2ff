@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee6317f4_ae3fd171",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2025-01-14T21:34:24Z",
+      "side": 1,
+      "message": "Ran `wifi_matfunc` on `6.1/MT7921LE/asurada/spherion` [ PASS ]",
+      "revId": "ab4208de375f54f2de551bf0a1b468515dd2f2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
