@@ -16,6 +16,24 @@
       "message": "UPSTREAM-TASK\u003db:379034565",
       "revId": "24b288ac7ee6603fe58c6674b0d2fe9017e46424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e50bd1_ced79142",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 39
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-14T15:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3aadded_c56c8348",
+      "revId": "24b288ac7ee6603fe58c6674b0d2fe9017e46424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
