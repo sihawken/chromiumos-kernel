@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e7d2a6f_9a9f39cc",
+        "filename": "kernel/sched/deadline.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2426,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2025-01-14T18:26:55Z",
+      "side": 1,
+      "message": "Slightly unrelated, I wonder why upstream does not have a WARN here. But hopefully it does not occur on our 6.6. I do agree with the warning though.\n\nAnother comment I had is, I wonder if we should backport \"Clean up DL server vs core sched\" to keep this and future backports clean. But I don\u0027t feel strongly about that.",
+      "revId": "7acccddc32f610edc56db4e54428495dd1554491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
