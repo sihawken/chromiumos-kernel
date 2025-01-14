@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12d74fe7_d3b3ff93",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-14T06:23:41Z",
+      "side": 1,
+      "message": "We are currently refactoring the MCUPM driver with the mailbox controller, but it will take some time to verify. Is it possible to consider the current version of the DTS as a transitional version?",
+      "parentUuid": "569ceb37_eb691f34",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34a064e1_fdf7b3a6",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 24
@@ -239,6 +257,24 @@
       "side": 1,
       "message": "The mailbox controller should be a separate node. The device tree should match the actual hardware, not how you want to model it in software.",
       "parentUuid": "d99427a4_2b34d15c",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d26d72ae_056093d4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-14T06:23:41Z",
+      "side": 1,
+      "message": "hi Chen-Yu\nWe are currently refactoring the MCUPM driver with the mailbox controller, but it will take some time to verify. Is it possible to consider the current version of the DTS as a transitional version?",
+      "parentUuid": "dd20f181_a0bb5004",
       "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
