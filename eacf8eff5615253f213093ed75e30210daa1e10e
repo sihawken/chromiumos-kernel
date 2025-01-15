@@ -34,6 +34,24 @@
       "parentUuid": "9868ad5c_684233c5",
       "revId": "eacf8eff5615253f213093ed75e30210daa1e10e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fb77cc6_a4fe17b5",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T09:45:23Z",
+      "side": 1,
+      "message": "close",
+      "parentUuid": "f6b25dc1_3889157d",
+      "revId": "eacf8eff5615253f213093ed75e30210daa1e10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
