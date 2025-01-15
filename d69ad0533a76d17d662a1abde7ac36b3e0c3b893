@@ -104,6 +104,24 @@
       "parentUuid": "9c0ab9c7_6572b2d1",
       "revId": "d69ad0533a76d17d662a1abde7ac36b3e0c3b893",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9213a30_31afdbe1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 14
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1546802
+      },
+      "writtenOn": "2025-01-15T12:25:41Z",
+      "side": 1,
+      "message": "yes,these clocks will be enabled, and there is no need to do scale;\n\nufshcd-pltfrm.c  ufshcd-parse-clock-info() to get thses clocks information\n\nufshcd.c  ufshcd-setup-clocks() to enabe/disable these clocks",
+      "parentUuid": "9c0ab9c7_6572b2d1",
+      "revId": "d69ad0533a76d17d662a1abde7ac36b3e0c3b893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
