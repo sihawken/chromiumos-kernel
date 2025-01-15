@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccf869a0_2933e57e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550898
+      },
+      "writtenOn": "2025-01-15T18:58:12Z",
+      "side": 1,
+      "message": "All good, assuming approval for the cherry-pick is granted.",
+      "revId": "dc35857e46911f357aaff1989ed847cbe4cef586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
