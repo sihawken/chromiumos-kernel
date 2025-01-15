@@ -335,6 +335,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "adf116e5_184b1fca",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T12:33:06Z",
+      "side": 1,
+      "message": "We wait for a few days and see how the refactor goes. Maybe it can be in a better shape when we get back to this.\nThere are still many drivers \u0026 DT that are ready and pending merge, so we won\u0027t be landing this anytime soon.",
+      "parentUuid": "4b9b6e67_0d8b33fd",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2a228d1_6f746773",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 24
