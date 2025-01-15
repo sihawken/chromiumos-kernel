@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "263c7a0b_2870b5eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T09:46:16Z",
+      "side": 1,
+      "message": "close",
+      "parentUuid": "c93b1f23_b3a6a81c",
+      "revId": "667b77efab83f498d186b3f2014455f15f543d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "210103ac_b86ae34d",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-23T09:23:44Z",
       "side": 1,
       "message": "Can this be moved into some struct instead of using global varible?",
+      "revId": "667b77efab83f498d186b3f2014455f15f543d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96be633c_4f82c900",
+        "filename": "drivers/dma-buf/heaps/system_heap.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T09:46:16Z",
+      "side": 1,
+      "message": "close",
+      "parentUuid": "210103ac_b86ae34d",
       "revId": "667b77efab83f498d186b3f2014455f15f543d29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
