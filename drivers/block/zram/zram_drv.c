@@ -2208,6 +2208,12 @@ static void zram_reset_device(struct zram *zram)
 	zram->disksize = 0;
 	zram_destroy_comps(zram);
 	memset(&zram->stats, 0, sizeof(zram->stats));
+<<<<<<< HEAD   (d6be51 CHROMIUM: Merge 'v6.1.123' into chromeos-6.1)
+=======
+	if (zram->comp)
+		zcomp_destroy(zram->comp);
+	zram->comp = NULL;
+>>>>>>> BRANCH (c63962 Linux 6.1.124)
 	reset_bdev(zram);
 
 	comp_algorithm_set(zram, ZRAM_PRIMARY_COMP, default_compressor);
