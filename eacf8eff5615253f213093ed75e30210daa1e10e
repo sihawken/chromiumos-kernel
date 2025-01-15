@@ -70,6 +70,24 @@
       "parentUuid": "4fb77cc6_a4fe17b5",
       "revId": "eacf8eff5615253f213093ed75e30210daa1e10e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23fa70b0_566f5321",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T10:49:04Z",
+      "side": 1,
+      "message": "After syncing with HsinTe I\u0027m convinced that this is unmergable.\n\nThere should be a maximum retry count. It can be a indefinite wait loop if there\u0027s no memory. A sleep call is probably needed as well.",
+      "parentUuid": "a3a29f31_aa1e49b8",
+      "revId": "eacf8eff5615253f213093ed75e30210daa1e10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
