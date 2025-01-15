@@ -86,6 +86,24 @@
       "message": "Seems like some of them are unused.",
       "revId": "d69ad0533a76d17d662a1abde7ac36b3e0c3b893",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fde6faae_f57bf81f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 14
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-15T11:00:58Z",
+      "side": 1,
+      "message": "Are all the clocks from unipro_tx_sym to ufshci_aes being used? I didn\u0027t find them in UFS driver",
+      "parentUuid": "9c0ab9c7_6572b2d1",
+      "revId": "d69ad0533a76d17d662a1abde7ac36b3e0c3b893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
