@@ -88,6 +88,24 @@
       "parentUuid": "a2dadf4d_dda09499",
       "revId": "62c00543b08694d8b5214d2315c00f9f125f8abe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45b36c71_e9df2386",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2025-01-15T03:23:29Z",
+      "side": 1,
+      "message": "Per latest investigation on the bug I guess this is no longer relevant. The guest will use `armv8_pmuv3` as specified by the VM device tree https://chromium.googlesource.com/chromiumos/platform/crosvm/+/main/aarch64/src/fdt.rs#187\n\nAnd I guess there\u0027s no benefit in emulating a PMU specialized for particular cores, as KVM anyways doesn\u0027t support utilizing multiple PMUs at once.",
+      "parentUuid": "fc06bd8c_f12bc9cc",
+      "revId": "62c00543b08694d8b5214d2315c00f9f125f8abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
