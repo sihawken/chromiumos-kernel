@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35afe4fb_6d984a2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-16T03:47:55Z",
+      "side": 1,
+      "message": "Many thanks for spotting and fixing the bug.",
+      "revId": "c22d9e585de10362a18faf61a80e9f59b87a3d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
