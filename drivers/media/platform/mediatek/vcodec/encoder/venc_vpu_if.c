@@ -13,12 +13,12 @@
 
 static void handle_enc_init_msg(struct venc_vpu_inst *vpu, const void *data)
 {
-	const struct venc_vpu_ipi_msg_init *msg = data;
+	const struct venc_vpu_ipi_msg_init_comm *msg = data;
 	struct mtk_vcodec_fw *fw = vpu->ctx->dev->fw_handler;
 	__u64 pa_start;
 	__u64 vsi_offset;
 
-	vpu->inst_addr = msg->vpu_inst_addr;
+	vpu->inst_addr = msg->init_ack.vpu_inst_addr;
 
 	if (mtk_vcodec_fw_get_type(fw) == VCP) {
 		pa_start = (__u64)mtk_vcodec_vcp_get_vsi_iova(fw);
@@ -26,21 +26,23 @@ static void handle_enc_init_msg(struct venc_vpu_inst *vpu, const void *data)
 			(pa_start & IPI_VSI_OFFSET_MASK));
 		vpu->vsi = (void *)((__u64)mtk_vcodec_vcp_get_vsi(fw, 0) +
 			vsi_offset);
-	} else
-		vpu->vsi = mtk_vcodec_fw_map_dm_addr(fw, msg->vpu_inst_addr);
+	} else {
+		vpu->vsi = mtk_vcodec_fw_map_dm_addr(fw, vpu->inst_addr);
+	}
 
 	/* Firmware version field value is unspecified on MT8173. */
 	if (mtk_vcodec_fw_get_type(fw) == VPU)
 		return;
 
 	/* Check firmware version. */
-	mtk_venc_debug(vpu->ctx, "firmware version: 0x%x\n", msg->venc_abi_version);
-	switch (msg->venc_abi_version) {
+	mtk_venc_debug(vpu->ctx, "firmware version: 0x%x\n",
+		       msg->init_ack.venc_abi_version);
+	switch (msg->init_ack.venc_abi_version) {
 	case 1:
 		break;
 	default:
 		mtk_venc_err(vpu->ctx, "unhandled firmware version 0x%x\n",
-			     msg->venc_abi_version);
+			     msg->init_ack.venc_abi_version);
 		vpu->failure = 1;
 		break;
 	}
@@ -145,7 +147,8 @@ static int vpu_enc_send_msg(struct venc_vpu_inst *vpu, void *msg,
 int vpu_enc_init(struct venc_vpu_inst *vpu)
 {
 	int status;
-	struct venc_ap_ipi_msg_init out;
+	size_t msg_size;
+	struct venc_ap_ipi_msg_init_comm out;
 
 	init_waitqueue_head(&vpu->wq_hd);
 	vpu->signaled = 0;
@@ -162,14 +165,18 @@ int vpu_enc_init(struct venc_vpu_inst *vpu)
 	}
 
 	memset(&out, 0, sizeof(out));
-	out.msg_id = AP_IPIMSG_ENC_INIT;
-	out.venc_inst = (unsigned long)vpu;
-	out.codec_type = vpu->ctx->q_data[MTK_Q_DATA_DST].fmt->fourcc;
-	if (mtk_vcodec_fw_get_type(vpu->ctx->dev->fw_handler) == VCP)
+	out.base.msg_id = AP_IPIMSG_ENC_INIT;
+	out.base.venc_inst = (unsigned long)vpu;
+	if (MTK_ENC_DRV_IS_COMM(vpu->ctx)) {
+		out.codec_type = vpu->ctx->q_data[MTK_Q_DATA_DST].fmt->fourcc;
 		out.shared_iova =
 			mtk_vcodec_vcp_get_vsi_iova(vpu->ctx->dev->fw_handler);
+		msg_size = sizeof(struct venc_ap_ipi_msg_init_comm);
+	} else {
+		msg_size = sizeof(struct venc_ap_ipi_msg_init);
+	}
 
-	if (vpu_enc_send_msg(vpu, &out, sizeof(out))) {
+	if (vpu_enc_send_msg(vpu, &out, msg_size)) {
 		mtk_venc_err(vpu->ctx, "AP_IPIMSG_ENC_INIT fail");
 		return -EINVAL;
 	}

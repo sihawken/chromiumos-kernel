@@ -33,14 +33,29 @@ enum venc_ipi_msg_id {
 /**
  * struct venc_ap_ipi_msg_init - AP to VPU init cmd structure
  * @msg_id:	message id (AP_IPIMSG_XXX_ENC_INIT)
- * @codec_type:	AP encoder type
+ * @reserved:	reserved for future use. vpu is running in 32bit. Without
+ *		this reserved field, if kernel run in 64bit. this struct size
+ *		will be different between kernel and vpu
  * @venc_inst:	AP encoder instance
  *		(struct venc_vp8_inst/venc_h264_inst *)
  */
 struct venc_ap_ipi_msg_init {
 	uint32_t msg_id;
-	uint32_t codec_type;
+	uint32_t reserved;
 	uint64_t venc_inst;
+};
+
+/**
+ * struct venc_ap_ipi_msg_init_comm - AP to VPU init cmd structure
+ * @base: AP to VPU init cmd structure
+ * @codec_type: encoder type
+ * @reserved: reserved field
+ * @shared_iova: shared iova
+ */
+struct venc_ap_ipi_msg_init_comm {
+	struct venc_ap_ipi_msg_init base;
+	uint32_t codec_type;
+	uint32_t reserved;
 	uint64_t shared_iova;
 };
 
@@ -172,7 +187,18 @@ struct venc_vpu_ipi_msg_init {
 	uint64_t venc_inst;
 	uint32_t vpu_inst_addr;
 	uint32_t venc_abi_version;
+};
+
+/**
+ * struct venc_vpu_ipi_msg_init_comm - VPU ack AP init cmd structure
+ * @init_ack: AP init cmd structure
+ * @vpu_vsi_addr: VSI address from VPU
+ * @reserved: reserved field
+ */
+struct venc_vpu_ipi_msg_init_comm {
+	struct venc_vpu_ipi_msg_init init_ack;
 	uint32_t vpu_vsi_addr;
+	uint32_t reserved;
 };
 
 /**

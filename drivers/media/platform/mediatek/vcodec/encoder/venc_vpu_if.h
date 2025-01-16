@@ -35,7 +35,6 @@ struct venc_vpu_inst {
 	void *vsi;
 	int id;
 	struct mtk_vcodec_enc_ctx *ctx;
-	int codec_type;
 };
 
 int vpu_enc_init(struct venc_vpu_inst *vpu);

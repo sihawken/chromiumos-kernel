@@ -223,9 +223,9 @@ static void venc_set_bufs(struct venc_inst *inst,
 			inst->vsi->venc.fb_size[i] =
 				frm_buf->fb_addr[i].size;
 			mtk_venc_debug(inst->ctx, "%s: fb_buf[%d]: %llx(%d)\n",
-				 __func__, i,
-				inst->vsi->venc.fb_addr[i],
-				inst->vsi->venc.fb_size[i]);
+				       __func__, i,
+				       inst->vsi->venc.fb_addr[i],
+				       inst->vsi->venc.fb_size[i]);
 		}
 	}
 

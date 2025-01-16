@@ -455,6 +455,7 @@ static const struct mtk_vcodec_enc_pdata mt8196_pdata = {
 	.min_bitrate = 64,
 	.max_bitrate = 100000000,
 	.core_id = VENC_SYS,
+	.uses_comm = true,
 };
 
 static const struct of_device_id mtk_vcodec_enc_match[] = {
