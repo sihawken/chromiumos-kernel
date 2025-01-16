@@ -87,6 +87,30 @@
       },
       "revId": "bcbd541fb6b0bc6240cbb27236762b3cc86f1d08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d73fbe87_57b62813",
+        "filename": "arch/arm64/kernel/perf_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2025-01-16T02:19:20Z",
+      "side": 1,
+      "message": "Would it make sense to rename the option to maybe `armv8pmu_pmcr_n_override` to be explicit what the number stands for?",
+      "parentUuid": "16e0e5ff_7e1072dd",
+      "range": {
+        "startLine": 1058,
+        "startChar": 0,
+        "endLine": 1059,
+        "endChar": 26
+      },
+      "revId": "bcbd541fb6b0bc6240cbb27236762b3cc86f1d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
