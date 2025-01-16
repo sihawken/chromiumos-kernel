@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f94562a_9c67ef9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2025-01-16T02:01:33Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with landing patches in ARCVM kernel; can we just make changes as we wish?",
+      "revId": "bcbd541fb6b0bc6240cbb27236762b3cc86f1d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
