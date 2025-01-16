@@ -2046,7 +2046,7 @@ static int mtk_edp_parse_capabilities(struct mtk_edp *mtk_edp)
 		mtk_edp_fec_set_capabilities(mtk_edp);
 	ret = drm_dp_dpcd_readb(&mtk_edp->aux, DP_MSTM_CAP, &val);
 	if (ret < 1) {
-		drm_err(mtk_edp->drm_dev, "Read mstm cap failed\n");
+		dev_err(mtk_edp->dev, "Read mstm cap failed: %zd\n", ret);
 		return ret == 0 ? -EIO : ret;
 	}
 	if (val & DP_MST_CAP) {
@@ -2055,7 +2055,7 @@ static int mtk_edp_parse_capabilities(struct mtk_edp *mtk_edp)
 					DP_DEVICE_SERVICE_IRQ_VECTOR_ESI0,
 					&val);
 		if (ret < 1) {
-			drm_err(mtk_edp->drm_dev, "Read irq vector failed\n");
+			dev_err(mtk_edp->dev, "Read irq vector failed: %zd\n", ret);
 			return ret == 0 ? -EIO : ret;
 		}
 
@@ -2382,7 +2382,7 @@ static int mtk_edp_wait_hpd_asserted(struct drm_dp_aux *mtk_aux, unsigned long w
 
 	ret = mtk_edp_parse_capabilities(mtk_edp);
 	if (ret) {
-		drm_err(mtk_edp->drm_dev, "Can't parse capabilities\n");
+		dev_err(mtk_edp->dev, "Can't parse capabilities: %d\n", ret);
 		return ret;
 	}
 
