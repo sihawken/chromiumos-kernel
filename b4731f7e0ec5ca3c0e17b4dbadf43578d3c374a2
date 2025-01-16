@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a73a85_048669fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-01-16T12:31:30Z",
+      "side": 1,
+      "message": "## patch set 4\n1) rebase to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6074027/48\n2) update iommu driver.\n```\n6163703\n```\n3) add skywalker dts.\n```\n6171911\n```",
+      "revId": "b4731f7e0ec5ca3c0e17b4dbadf43578d3c374a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
