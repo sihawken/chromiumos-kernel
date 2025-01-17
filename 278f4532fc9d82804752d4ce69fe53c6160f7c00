@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "460b6c73_82b586a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2025-01-17T06:48:05Z",
+      "side": 1,
+      "message": "https://gitlab.com/linux-kernel/stable/-/commit/29429a1f5871dbe54ee0da81bb12db8567f15379\n\nThis upstream commit renamed this file fs/ksmbd/smb2pdu.c to fs/smb/server/smb2pdu.c; however, this change landed in kernel \u003e\u003d 6.1. For 5.15 we still have the old file name. This fix is applicable in this kernel branch also.",
+      "revId": "278f4532fc9d82804752d4ce69fe53c6160f7c00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
