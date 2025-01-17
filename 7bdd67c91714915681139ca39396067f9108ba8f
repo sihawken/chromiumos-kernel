@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ccb6028_278479fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-17T08:33:30Z",
+      "side": 1,
+      "message": "Hi @xavier.chang@mediatek.corp-partner.google.com, could you please help pick this CL into kernel ToT? Thanks.",
+      "revId": "7bdd67c91714915681139ca39396067f9108ba8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
