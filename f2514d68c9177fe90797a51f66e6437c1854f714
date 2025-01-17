@@ -34,6 +34,24 @@
       "parentUuid": "9c6f0de4_6d9c9695",
       "revId": "f2514d68c9177fe90797a51f66e6437c1854f714",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21ad0cec_c3609087",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 50
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-17T10:16:41Z",
+      "side": 1,
+      "message": "Chen-Yu means you need to add this to the commit message.",
+      "parentUuid": "b18b2654_eeb1f278",
+      "revId": "f2514d68c9177fe90797a51f66e6437c1854f714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
