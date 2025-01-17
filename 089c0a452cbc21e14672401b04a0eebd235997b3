@@ -33,6 +33,24 @@
       "message": "The default is okay, so drop this line.\n\nAlso `status` should always go last in the list.",
       "revId": "089c0a452cbc21e14672401b04a0eebd235997b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daca5648_c9f5b4a5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-wyrdeer.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2025-01-17T01:56:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee91f2ef_c08fe557",
+      "revId": "089c0a452cbc21e14672401b04a0eebd235997b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
