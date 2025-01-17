@@ -70,6 +70,30 @@
       },
       "revId": "d6a0ff182c54f1b48f99ac988df8b638cd5ec0af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f81505f3_95139b3b",
+        "filename": "drivers/mailbox/mtk-adsp-mailbox.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1372173
+      },
+      "writtenOn": "2025-01-17T08:49:33Z",
+      "side": 1,
+      "message": "Yes, this change is not necessary, because 8189 has reuse 8186 Mbox.",
+      "parentUuid": "7452577f_090765ce",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 78
+      },
+      "revId": "d6a0ff182c54f1b48f99ac988df8b638cd5ec0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
