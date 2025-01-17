@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c6f0de4_6d9c9695",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 50
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-17T05:10:05Z",
+      "side": 1,
+      "message": "Please at least explain what `slc` is. Otherwise we are basically clueless looking at this patch.",
+      "revId": "f2514d68c9177fe90797a51f66e6437c1854f714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
