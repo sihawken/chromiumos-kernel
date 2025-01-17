@@ -22,6 +22,30 @@
       },
       "revId": "d6a0ff182c54f1b48f99ac988df8b638cd5ec0af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ced3e903_dcc50cd3",
+        "filename": "drivers/mailbox/mtk-adsp-mailbox.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1372173
+      },
+      "writtenOn": "2025-01-17T07:54:36Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "bb6b27c4_3e310e6c",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 78
+      },
+      "revId": "d6a0ff182c54f1b48f99ac988df8b638cd5ec0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
