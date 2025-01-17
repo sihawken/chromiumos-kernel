@@ -86,6 +86,24 @@
       "parentUuid": "2c315ccc_a8a54632",
       "revId": "88a2fd9e89ad457546db83e2ff61cdb8ec79c483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e40b44fe_92409f31",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-01-17T09:07:57Z",
+      "side": 1,
+      "message": "It allocate secure memory from TEE. If TEE return fail, it return at line323.\n\nIf TEE memory is OOM, We still try other blocks inside mtk_restricted_memory_cma_allocate. At the worst case, all the blocks run out, it will return Line246. and then return at line 337.\n\nthus it has no infinite loop. and the retry_cnt is not necessary.\n\nWhat\u0027s your suggestion at this case?",
+      "parentUuid": "67d5239d_8d7cfb5c",
+      "revId": "88a2fd9e89ad457546db83e2ff61cdb8ec79c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
