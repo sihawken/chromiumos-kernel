@@ -122,6 +122,24 @@
       "parentUuid": "e40b44fe_92409f31",
       "revId": "88a2fd9e89ad457546db83e2ff61cdb8ec79c483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d8a47d6_fc02587a",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-17T12:14:58Z",
+      "side": 1,
+      "message": "If this is the case, I would prefer to replace the loop with a simple control flow and possibly move the first half to a function to prevent from duplicated codes.\nOtherwise, the code looks really strange... (at least it needs to be commented)\n\nBesides, for the case when it calls `mtk_restricted_memory_cma_allocate` to allocate the block, does it need to be `mtk_restricted_memory_cma_free` properly?",
+      "parentUuid": "8bfaa762_ea87d540",
+      "revId": "88a2fd9e89ad457546db83e2ff61cdb8ec79c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
