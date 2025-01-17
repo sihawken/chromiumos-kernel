@@ -104,6 +104,24 @@
       "parentUuid": "67d5239d_8d7cfb5c",
       "revId": "88a2fd9e89ad457546db83e2ff61cdb8ec79c483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bfaa762_ea87d540",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-17T09:54:15Z",
+      "side": 1,
+      "message": "Okay I see what you mean, if it really runs out of all cma blocks, `mtk_restricted_memory_cma_allocate()` will return the error of the last `alloc_contig_range()` call, so here we\u0027ll definitely get an error and then return at some point... \n\nand the loop will only run twice at most? `mtk_tee_service_call()` will always succeed after `mtk_restricted_memory_cma_allocate()` got one cma block?\n(and if CMA allocation failed, it returns right away in the first round)\n\nIf that\u0027s the case then indeed retry_cnt is bit redundant... I think I\u0027m fine without it then",
+      "parentUuid": "e40b44fe_92409f31",
+      "revId": "88a2fd9e89ad457546db83e2ff61cdb8ec79c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
