@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0af8005_3b897dfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2025-01-17T23:27:13Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8725465166996305969) is being automatically retried for the following reasons:\n- Some tests are now retryable:brya-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "ec99473834ffd10a0f0024113eb229162b663655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
