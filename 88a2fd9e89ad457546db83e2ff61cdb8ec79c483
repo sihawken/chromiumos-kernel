@@ -68,6 +68,24 @@
       "parentUuid": "79a0e688_2881aac0",
       "revId": "88a2fd9e89ad457546db83e2ff61cdb8ec79c483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d5239d_8d7cfb5c",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-17T05:32:08Z",
+      "side": 1,
+      "message": "I forgot here\u0027s a nontrival change. Thanks giver@.\n\nI think giver@ is talking about the `retry_cnt \u003e TEE_MEM_RETRY_CNT_MAX` case, after it exits while loop.",
+      "parentUuid": "2c315ccc_a8a54632",
+      "revId": "88a2fd9e89ad457546db83e2ff61cdb8ec79c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
