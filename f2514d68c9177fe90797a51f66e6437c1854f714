@@ -16,6 +16,24 @@
       "message": "Please at least explain what `slc` is. Otherwise we are basically clueless looking at this patch.",
       "revId": "f2514d68c9177fe90797a51f66e6437c1854f714",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b18b2654_eeb1f278",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 50
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-01-17T05:37:27Z",
+      "side": 1,
+      "message": "SLC is System Level Cache.\n\nThis is related with:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6074016",
+      "parentUuid": "9c6f0de4_6d9c9695",
+      "revId": "f2514d68c9177fe90797a51f66e6437c1854f714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
