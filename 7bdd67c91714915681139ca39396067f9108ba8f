@@ -16,6 +16,23 @@
       "message": "Hi @xavier.chang@mediatek.corp-partner.google.com, could you please help pick this CL into kernel ToT? Thanks.",
       "revId": "7bdd67c91714915681139ca39396067f9108ba8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7982ed80_dceac636",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2025-01-17T12:50:16Z",
+      "side": 1,
+      "message": "It squashes into CL:6161281. Please checkout Kernel ToT PS:51",
+      "revId": "7bdd67c91714915681139ca39396067f9108ba8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
