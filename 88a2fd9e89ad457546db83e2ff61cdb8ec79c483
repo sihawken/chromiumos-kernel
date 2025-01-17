@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bfc0284_2b604846",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 49
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-17T05:17:32Z",
+      "side": 1,
+      "message": "nit: typo",
+      "revId": "88a2fd9e89ad457546db83e2ff61cdb8ec79c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1a1cc5a2_4d6e96f2",
@@ -14,6 +31,23 @@
       "writtenOn": "2025-01-17T05:11:02Z",
       "side": 1,
       "message": "Rubberstamp.",
+      "revId": "88a2fd9e89ad457546db83e2ff61cdb8ec79c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a0e688_2881aac0",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-17T05:17:32Z",
+      "side": 1,
+      "message": "Don\u0027t we need to handle the failure case afterwards?",
       "revId": "88a2fd9e89ad457546db83e2ff61cdb8ec79c483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
