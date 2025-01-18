@@ -371,6 +371,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "456a93f7_97d7b305",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-18T14:20:57Z",
+      "side": 1,
+      "message": "OK, we can land this after some minor changes are addressed. And you can update both DT and driver when phase 2 is ready.",
+      "parentUuid": "f365c0aa_561a82e8",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2a228d1_6f746773",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 24
