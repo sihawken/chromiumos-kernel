@@ -59,6 +59,13 @@
 	};
 };
 
+/* TODO(treapking): Merge vnc33_*_wifi and vcn33_*_bt and update this. */
+pp3300_ucam_x: &mt6359_vcn33_2_wifi_ldo_reg {
+	regulator-min-microvolt = <3300000>;
+	regulator-max-microvolt = <3300000>;
+};
+
+
 &auxadc {
 	status = "okay";
 };
@@ -77,7 +84,7 @@
 	sram-supply = <&mt6359_vsram_proc1_ldo_reg>;
 };
 
-scp_i2c_sensor: &i2c0{
+scp_i2c_sensor: &i2c0 {
 	clock-frequency = <400000>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c0_pins>;
@@ -85,7 +92,7 @@ scp_i2c_sensor: &i2c0{
 	status = "okay";
 };
 
-ap_i2c_aud: &i2c2{
+ap_i2c_aud: &i2c2 {
 	clock-frequency = <400000>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c2_pins>;
@@ -93,7 +100,7 @@ ap_i2c_aud: &i2c2{
 	status = "okay";
 };
 
-ap_i2c_tpm: &i2c3{
+ap_i2c_tpm: &i2c3 {
 	clock-frequency = <400000>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c3_pins>;
@@ -106,11 +113,11 @@ ap_i2c_tpm: &i2c3{
 		reg = <0x50>;
 		interrupts-extended = <&pio 138 IRQ_TYPE_EDGE_RISING>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&gsc_ap_int_odl>;
+		pinctrl-0 = <&gsc_int_pin>;
 	};
 };
 
-ap_i2c_tchscr: &i2c4{
+ap_i2c_tchscr: &i2c4 {
 	clock-frequency = <400000>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c4_pins>;
@@ -118,7 +125,7 @@ ap_i2c_tchscr: &i2c4{
 	status = "okay";
 };
 
-ap_i2c_sar: &i2c5{
+ap_i2c_sar: &i2c5 {
 	clock-frequency = <400000>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c5_pins>;
@@ -126,7 +133,7 @@ ap_i2c_sar: &i2c5{
 	status = "okay";
 };
 
-ap_i2c_hdmi: &i2c6{
+ap_i2c_hdmi: &i2c6 {
 	clock-frequency = <400000>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c6_pins>;
@@ -134,12 +141,23 @@ ap_i2c_hdmi: &i2c6{
 	status = "okay";
 };
 
-ap_i2c_tchpad: &i2c7{
+ap_i2c_tchpad: &i2c7 {
 	clock-frequency = <400000>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c7_pins>;
 
 	status = "okay";
+
+	trackpad: trackpad@2c {
+		compatible = "hid-over-i2c";
+		reg = <0x2c>;
+		hid-descr-addr = <0x0020>;
+		interrupts-extended = <&pio 125 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&trackpad_pins>;
+		wakeup-source;
+		status = "dokay";
+	};
 };
 
 &spi0 {
@@ -153,7 +171,7 @@ ap_i2c_tchpad: &i2c7{
 		reg = <0>;
 		interrupts-extended = <&pio 132 IRQ_TYPE_LEVEL_LOW>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&ec_ap_int_pins>;
+		pinctrl-0 = <&ec_int_pins>;
 		spi-max-frequency = <3000000>;
 
 		i2c_tunnel: i2c-tunnel {
@@ -200,7 +218,7 @@ ap_i2c_tchpad: &i2c7{
 		reg = <0>;
 		interrupts-extended = <&pio 12 IRQ_TYPE_LEVEL_LOW>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&fp_ap_int_odl>, <&fp_rst_l>, <&fp_fw_up>;
+		pinctrl-0 = <&fp_int_pin>, <&fp_rst_pin>, <&fp_fw_up_pin>;
 		reset-gpios = <&pio 134 GPIO_ACTIVE_LOW>;
 		boot0-gpios = <&pio 133 GPIO_ACTIVE_LOW>;
 		spi-max-frequency = <3000000>;
@@ -218,7 +236,7 @@ ap_i2c_tchpad: &i2c7{
 
 &pcie {
 	pinctrl-names = "default";
-	pinctrl-0 = <&pcie_pins_default>;
+	pinctrl-0 = <&pcie_pins>;
 
 	status = "okay";
 };
@@ -229,7 +247,7 @@ ap_i2c_tchpad: &i2c7{
 
 &nor_flash {
 	pinctrl-names = "default";
-	pinctrl-0 = <&nor_pins_default>;
+	pinctrl-0 = <&nor_pins>;
 
 	status = "okay";
 
@@ -437,62 +455,62 @@ ap_i2c_tchpad: &i2c7{
 		};
 	};
 
-	i2c0_pins: i2c0{
-		pins-bus{
+	i2c0_pins: i2c0-pins {
+		pins-bus {
 			pinmux = <PINMUX_GPIO51__FUNC_SCL0>,
 				 <PINMUX_GPIO52__FUNC_SDA0>;
 			bias-disable;
 		};
 	};
 
-	i2c2_pins: i2c2{
-		pins-bus{
+	i2c2_pins: i2c2-pins {
+		pins-bus {
 			pinmux = <PINMUX_GPIO55__FUNC_SCL2>,
 				 <PINMUX_GPIO56__FUNC_SDA2>;
 			bias-disable;
 		};
 	};
 
-	i2c3_pins: i2c3{
-		pins-bus{
+	i2c3_pins: i2c3-pins {
+		pins-bus {
 			pinmux = <PINMUX_GPIO57__FUNC_SCL3>,
 				 <PINMUX_GPIO58__FUNC_SDA3>;
 			bias-disable;
 		};
 	};
 
-	i2c4_pins: i2c4{
-		pins-bus{
+	i2c4_pins: i2c4-pins {
+		pins-bus {
 			pinmux = <PINMUX_GPIO59__FUNC_SCL4>,
 				 <PINMUX_GPIO60__FUNC_SDA4>;
 			bias-disable;
 		};
 	};
-	i2c5_pins: i2c5{
-		pins-bus{
+	i2c5_pins: i2c5-pins {
+		pins-bus {
 			pinmux = <PINMUX_GPIO61__FUNC_SCL5>,
 				 <PINMUX_GPIO62__FUNC_SDA5>;
 			bias-disable;
 		};
 	};
 
-	i2c6_pins: i2c6{
-		pins-bus{
+	i2c6_pins: i2c6-pins {
+		pins-bus {
 			pinmux = <PINMUX_GPIO63__FUNC_SCL6>,
 				 <PINMUX_GPIO64__FUNC_SDA6>;
 			bias-disable;
 		};
 	};
 
-	i2c7_pins: i2c7{
-		pins-bus{
+	i2c7_pins: i2c7-pins {
+		pins-bus {
 			pinmux = <PINMUX_GPIO65__FUNC_SCL7>,
 				 <PINMUX_GPIO66__FUNC_SDA7>;
 			bias-disable;
 		};
 	};
 
-	spi0_pins: spi0-default {
+	spi0_pins: spi0-pins {
 		pins-cmd-dat {
 			pinmux = <PINMUX_GPIO69__FUNC_SPIM0_CSB>,
 				 <PINMUX_GPIO70__FUNC_SPIM0_CLK>,
@@ -501,7 +519,7 @@ ap_i2c_tchpad: &i2c7{
 		};
 	};
 
-	spi1_pins: spi1-default {
+	spi1_pins: spi1-pins {
 		pins-cmd-dat {
 			pinmux = <PINMUX_GPIO73__FUNC_SPIM1_CSB>,
 				 <PINMUX_GPIO74__FUNC_SPIM1_CLK>,
@@ -510,7 +528,7 @@ ap_i2c_tchpad: &i2c7{
 		};
 	};
 
-	spi2_pins: spi2-default {
+	spi2_pins: spi2-pins {
 		pins-cmd-dat {
 			pinmux = <PINMUX_GPIO77__FUNC_SPIM2_CSB>,
 				<PINMUX_GPIO78__FUNC_SPIM2_CLK>,
@@ -519,7 +537,7 @@ ap_i2c_tchpad: &i2c7{
 		};
 	};
 
-	pcie_pins_default: pcie-default {
+	pcie_pins: pcie-pins {
 		pins-cmd-dat {
 			pinmux = <PINMUX_GPIO48__FUNC_WAKEN>,
 				 <PINMUX_GPIO49__FUNC_PERSTN>,
@@ -527,21 +545,21 @@ ap_i2c_tchpad: &i2c7{
 		};
 	};
 
-	ec_ap_int_pins: ec-ap-int-pins {
-		pins-ec-ap-int-odl {
+	ec_int_pins: ec-int-pins {
+		pins-int {
 			pinmux = <PINMUX_GPIO132__FUNC_GPIO132>;
 			input-enable;
 		};
 	};
 
-	gsc_ap_int_odl: gsc-ap-int-odl {
-		pins1 {
+	gsc_int_pin: gsc-ap-int-odl {
+		pins-int {
 			pinmux = <PINMUX_GPIO138__FUNC_GPIO138>;
 			input-enable;
 		};
 	};
 
-	nor_pins_default: nor-default-pins {
+	nor_pins: nor-pins {
 		pins-ck-io {
 			pinmux = <PINMUX_GPIO150__FUNC_SPINOR_CK>,
 				 <PINMUX_GPIO152__FUNC_SPINOR_IO0>,
@@ -557,55 +575,63 @@ ap_i2c_tchpad: &i2c7{
 		};
 	};
 
-	fp_ap_int_odl: fp-ap-int-odl {
-		pins-bus {
+	fp_int_pin: fp-int-pins {
+		pins-int {
 			pinmux = <PINMUX_GPIO129__FUNC_GPIO129>;
 			input-enable;
 		};
 	};
 
-	fp_rst_l: fp-rst-l {
-		pins-bus {
+	fp_rst_pin: fp-rst-pins {
+		pins-rst {
 			pinmux = <PINMUX_GPIO134__FUNC_GPIO134>;
 			bias-disable;
 		};
 	};
 
-	fp_fw_up: fp-fw-up {
-		pins-bus {
+	fp_fw_up_pin: fp-fw-up-pins {
+		pins-fw-up {
 			pinmux = <PINMUX_GPIO133__FUNC_GPIO133>;
 			bias-disable;
 		};
 	};
 
 	fp_pwr_pins: fp-pwr-pins {
-		pins-bus {
+		pins-pwr {
 			pinmux = <PINMUX_GPIO12__FUNC_GPIO12>;
 			bias-pull-up;
+		};
+	};
+
+	trackpad_pins: trackpad-pins {
+		pins-int {
+			pinmux = <PINMUX_GPIO125__FUNC_GPIO125>;
+			input-enable;
+			bias-disable;
 		};
 	};
 };
 
 
-&xhci0{
-	vbus-supply = <&pp3300_z1>;
+&xhci0 {
 	status = "okay";
 };
 
-&xhci1{
+&xhci1 {
 	vbus-supply = <&pp3300_s3>;
 	status = "okay";
 };
 
-&xhci2{
+&xhci2 {
+	vbus-supply = <&pp3300_ucam_x>;
 	status = "okay";
 };
 
-&xhci3{
+&xhci3 {
 	vbus-supply = <&pp3300_s3>;
 	status = "okay";
 };
 
-&xhci4{
+&xhci4 {
 	status = "okay";
 };
