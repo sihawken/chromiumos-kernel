@@ -9,7 +9,6 @@
 #include <linux/mfd/mt6685/registers.h>
 
 /* features */
-#define SUPPORT_PWR_OFF_ALARM
 
 #define	HWID MT6685_HWCID_L
 
@@ -181,9 +180,7 @@ enum mtk_rtc_spare_enum {
 	SPARE_FG2,
 	SPARE_FG3,
 	SPARE_SPAR0,
-#ifdef SUPPORT_PWR_OFF_ALARM
 	SPARE_KPOC,
-#endif
 	SPARE_RG_MAX,
 };
 
@@ -222,7 +219,6 @@ enum cali_field_enum {
 	CALI_FILED_MAX,
 };
 
-#ifdef SUPPORT_PWR_OFF_ALARM
 struct tag_bootmode {
 	u32 size;
 	u32 tag;
@@ -245,13 +241,12 @@ enum boot_mode_t {
 	DONGLE_BOOT = 10,
 	UNKNOWN_BOOT
 };
-#endif
 
 struct mtk_rtc_data {
-	u32         wrtgr;
-	u32         hwid;
-	u32			chip_version;
-	bool        single_read_write_is_supported;
+	u32		wrtgr;
+	u32		hwid;
+	u32		chip_version;
+	bool		single_read_write_is_supported;
 	struct reg_field *spare_reg_fields;
 	struct reg_field *cali_reg_fields;
 };
@@ -290,15 +285,15 @@ static char rtc_time_mask[MASK_COUNT] = {
 
 
 struct mt6685_rtc {
-	struct rtc_device       *rtc_dev;
+	struct rtc_device	*rtc_dev;
 
 	/* Protect register access from multiple tasks */
-	struct mutex            lock;
-	struct regmap           *regmap;
-	int                     irq;
-	u32                     addr_base;
+	struct mutex		lock;
+	struct regmap		*regmap;
+	int			irq;
+	u32			addr_base;
 	const struct mtk_rtc_data *data;
-	struct mutex            clk_lock;
+	struct mutex		clk_lock;
 	int			clk_cnt;
 };
 

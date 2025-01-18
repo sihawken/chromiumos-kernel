@@ -44,22 +44,16 @@ static void power_down_mclk(struct mt6685_rtc *rtc)
 	}
 }
 
-static int rtc_read(struct mt6685_rtc *rtc, unsigned int reg,
+static inline int rtc_read(struct mt6685_rtc *rtc, unsigned int reg,
 		    unsigned int *val)
 {
-	int ret;
-
-	ret = regmap_bulk_read(rtc->regmap, reg, val, 2);
-	return ret;
+	return regmap_bulk_read(rtc->regmap, reg, val, 2);
 }
 
-static int rtc_write(struct mt6685_rtc *rtc, unsigned int reg,
+static inline int rtc_write(struct mt6685_rtc *rtc, unsigned int reg,
 		     unsigned int val)
 {
-	int ret;
-
-	ret = regmap_bulk_write(rtc->regmap, reg, &val, 2);
-	return ret;
+	return regmap_bulk_write(rtc->regmap, reg, &val, 2);
 }
 
 static int rtc_update_bits(struct mt6685_rtc *rtc, unsigned int reg,
@@ -83,7 +77,7 @@ static int mtk_rtc_write_trigger(struct mt6685_rtc *rtc)
 {
 	unsigned long timeout = jiffies + HZ;
 	int ret;
-	u32 data = 0;
+	u32 data;
 
 	ret = rtc_write(rtc,
 			rtc->addr_base + rtc->data->wrtgr, 1);
@@ -116,17 +110,15 @@ static void mtk_rtc_reset_bbpu_alarm_status(struct mt6685_rtc *rtc)
 
 	bbpu = RTC_BBPU_KEY | RTC_BBPU_PWREN | RTC_BBPU_RESET_AL;
 	ret = rtc_write(rtc, rtc->addr_base + RTC_BBPU, bbpu);
-	if (ret < 0)
+	if (ret < 0) {
+		dev_err(rtc->rtc_dev->dev.parent, "%s: write rtc bbpu error\n", __func__);
 		goto exit;
+	}
 
 	mtk_rtc_write_trigger(rtc);
-	power_down_mclk(rtc);
-	return;
-
 exit:
 	power_down_mclk(rtc);
-	dev_err(rtc->rtc_dev->dev.parent,
-		"%s: write rtc bbpu error\n", __func__);
+	return;
 }
 
 static int mtk_rtc_is_alarm_irq(struct mt6685_rtc *rtc)
@@ -138,8 +130,7 @@ static int mtk_rtc_is_alarm_irq(struct mt6685_rtc *rtc)
 
 	/* read clear */
 	ret = rtc_read(rtc, rtc->addr_base + RTC_IRQ_STA, &irqsta);
-	dev_notice(rtc->rtc_dev->dev.parent,
-		   "%s: IRQ STA 0x%x\n", __func__, irqsta);
+	dev_dbg(rtc->rtc_dev->dev.parent, "%s: IRQ STA 0x%x\n", __func__, irqsta);
 
 	/* clear SCK_TOP rtc interrupt */
 	rtc_read(rtc, SCK_TOP_INT_STATUS0, &sck);
@@ -196,13 +187,11 @@ static irqreturn_t mtk_rtc_irq_handler_thread(int irq, void *data)
 
 	status = mtk_rtc_is_alarm_irq(rtc);
 
-	if (rtc->rtc_dev == NULL) {
+	if (rtc->rtc_dev == NULL)
 		return IRQ_NONE;
-	}
 
-	if (status == RTC_NONE) {
+	if (status == RTC_NONE)
 		return IRQ_NONE;
-	}
 
 	mtk_rtc_reset_bbpu_alarm_status(rtc);
 
@@ -231,7 +220,7 @@ static int __mtk_rtc_read_time(struct mt6685_rtc *rtc,
 	ret = regmap_bulk_read(rtc->regmap, rtc->addr_base + RTC_TC_SEC,
 			       data, RTC_OFFSET_COUNT * 2);
 	if (ret < 0)
-		goto exit;
+		return ret;
 
 	tm->tm_sec = data[RTC_OFFSET_SEC] & RTC_TC_SEC_MASK;
 	tm->tm_min = data[RTC_OFFSET_MIN] & RTC_TC_MIN_MASK;
@@ -243,7 +232,6 @@ static int __mtk_rtc_read_time(struct mt6685_rtc *rtc,
 	ret = rtc_read(rtc, rtc->addr_base + RTC_TC_SEC, sec);
 	*sec &= RTC_TC_SEC_MASK;
 
-exit:
 	return ret;
 }
 
@@ -256,7 +244,7 @@ static int mtk_rtc_read_time(struct device *dev, struct rtc_time *tm)
 	do {
 		ret = __mtk_rtc_read_time(rtc, tm, &sec);
 		if (ret < 0)
-			goto exit;
+			return ret;
 	} while (sec < tm->tm_sec);
 
 	/* HW register use 7 bits to store year data, minus
@@ -274,7 +262,6 @@ static int mtk_rtc_read_time(struct device *dev, struct rtc_time *tm)
 	days = div_s64(time, 86400);
 	tm->tm_wday = (days + 4) % 7;
 
-exit:
 	return ret;
 }
 
@@ -321,16 +308,16 @@ static int mtk_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alm)
 	guard(mutex)(&rtc->lock);
 	ret = rtc_read(rtc, rtc->addr_base + RTC_IRQ_EN, &irqen);
 	if (ret < 0)
-		goto err_exit;
+		return ret;
 
 	ret = rtc_read(rtc, rtc->addr_base + RTC_PDN2, &pdn2);
 	if (ret < 0)
-		goto err_exit;
+		return ret;
 
 	ret = regmap_bulk_read(rtc->regmap, rtc->addr_base + RTC_AL_SEC,
 			       data, RTC_OFFSET_COUNT * 2);
 	if (ret < 0)
-		goto err_exit;
+		return ret;
 
 	alm->enabled = !!(irqen & RTC_IRQ_EN_AL);
 	alm->pending = !!(pdn2 & RTC_PDN2_PWRON_ALARM);
@@ -345,9 +332,6 @@ static int mtk_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alm)
 	tm->tm_mon--;
 
 	return 0;
-
-err_exit:
-	return ret;
 }
 
 static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
@@ -430,13 +414,12 @@ static int mtk_rtc_probe(struct platform_device *pdev)
 
 	if (!of_device_is_available(np)) {
 		dev_err(&pdev->dev, "rtc disabled\n");
-		return -1;
+		return -ENODEV;
 	}
 
 	rtc = devm_kzalloc(&pdev->dev, sizeof(struct mt6685_rtc), GFP_KERNEL);
-	if (!rtc) {
+	if (!rtc)
 		return -ENOMEM;
-	}
 
 	rtc->data = of_device_get_match_data(&pdev->dev);
 	if (!rtc->data) {
@@ -453,20 +436,18 @@ static int mtk_rtc_probe(struct platform_device *pdev)
 	platform_set_drvdata(pdev, rtc);
 
 	rtc->rtc_dev = devm_rtc_allocate_device(&pdev->dev);
-	if (IS_ERR(rtc->rtc_dev)) {
+	if (IS_ERR(rtc->rtc_dev))
 		return PTR_ERR(rtc->rtc_dev);
-	}
 
 	rtc->regmap = dev_get_regmap(pdev->dev.parent, NULL);
-	if (!rtc->regmap) {
+	if (!rtc->regmap)
 		return -ENODEV;
-	}
 
 	/* Obtain interrupt ID from DTS or MFD */
 	rtc->irq = platform_get_irq(pdev, 0);
-	if (rtc->irq < 0) {
+	if (rtc->irq < 0)
 		return rtc->irq;
-	}
+
 	rtc->clk_cnt = 0;
 	ret = devm_request_threaded_irq(&pdev->dev, rtc->irq, NULL,
 					mtk_rtc_irq_handler_thread,
@@ -487,6 +468,7 @@ static int mtk_rtc_probe(struct platform_device *pdev)
 	ret = devm_rtc_register_device(rtc->rtc_dev);
 	if (ret) {
 		dev_err(&pdev->dev, "register rtc device failed\n");
+		return ret;
 	};
 
 	rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
@@ -520,11 +502,10 @@ static int mt6685_rtc_resume(struct device *dev)
 
 	return 0;
 }
-#endif
 
 static SIMPLE_DEV_PM_OPS(mt6685_pm_ops, mt6685_rtc_suspend,
 			 mt6685_rtc_resume);
-
+#endif
 
 static const struct mtk_rtc_data mt6685_rtc_data = {
 	.wrtgr = RTC_WRTGR,
@@ -540,7 +521,9 @@ static struct platform_driver mtk_rtc_driver = {
 	.driver = {
 		.name = "mt6685-rtc",
 		.of_match_table = mt6685_rtc_of_match,
+#ifdef CONFIG_PM_SLEEP
 		.pm = &mt6685_pm_ops,
+#endif
 	},
 	.probe	= mtk_rtc_probe,
 };
