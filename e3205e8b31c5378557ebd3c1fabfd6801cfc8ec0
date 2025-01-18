@@ -353,6 +353,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f365c0aa_561a82e8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-18T12:28:05Z",
+      "side": 1,
+      "message": "hi Fei Shao\nThe refactoring of MCUPM is currently in progress. It seems unlikely that it will be completed and tested on time. Can we proceed in two phases like \nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6073689/comments/0798479a_4ef6741f\n\nPhase 1: Address the comments unrelated to the refactoring of MCUPM. \nPhase 2: Handle the refactoring of MCUPM and open an issue to track the progress.",
+      "parentUuid": "adf116e5_184b1fca",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2a228d1_6f746773",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 24
