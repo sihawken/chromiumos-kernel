@@ -70,6 +70,24 @@
       "parentUuid": "de848a2f_6ef87be3",
       "revId": "f57879ced089eff1602d8fe80b635db2b6af3cdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb06e033_bdc17128",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 31
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-20T14:41:15Z",
+      "side": 1,
+      "message": "There should be only one driver controlling one address space, as multiple drivers may potentially interfere each other. But that requires driver refactor anyway so I don\u0027t think we have a choice...\n\nIf SMPU is currently working as you expected, we can take it for now. But please fix this in the next phase.",
+      "parentUuid": "3b8f3863_3754214a",
+      "revId": "f57879ced089eff1602d8fe80b635db2b6af3cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
