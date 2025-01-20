@@ -81,6 +81,30 @@
       },
       "revId": "bd61fc664c873a35aae890a1a72bdccd074baab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78e56a86_a8766bda",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovlsys_adaptor.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-20T09:04:22Z",
+      "side": 1,
+      "message": "But the first loop uses `for (i \u003d 0; i \u003c OVLSYS_ADAPTOR_ID_MAX; i++) {`. Is it only changing powering EXDMA because of `if (get_type(i) !\u003d OVLSYS_ADAPTOR_TYPE_EXDMA) continue;`?\n\nIf so, either the clean up needs the same check or the loop should use a different range.",
+      "parentUuid": "922a62ec_babd80f3",
+      "range": {
+        "startLine": 408,
+        "startChar": 5,
+        "endLine": 408,
+        "endChar": 28
+      },
+      "revId": "bd61fc664c873a35aae890a1a72bdccd074baab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
