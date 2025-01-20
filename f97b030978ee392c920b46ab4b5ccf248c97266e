@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e19c0720_556995f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-20T10:49:59Z",
+      "side": 1,
+      "message": "Just some suggestions for upstreaming.",
+      "revId": "f97b030978ee392c920b46ab4b5ccf248c97266e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "12f3b6a8_e4253746",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_outproc.c",
         "patchSetId": 2
@@ -20,6 +37,92 @@
         "endLine": 89,
         "endChar": 20
       },
+      "revId": "f97b030978ee392c920b46ab4b5ccf248c97266e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "540ceda3_d27c3d98",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_outproc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-20T10:49:59Z",
+      "side": 1,
+      "message": "```suggestion\n\tpriv-\u003eregs \u003d devm_platform_ioremap_resource(pdev, 0);\n```",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 46
+      },
+      "revId": "f97b030978ee392c920b46ab4b5ccf248c97266e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33266997_86a29690",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_outproc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-20T10:49:59Z",
+      "side": 1,
+      "message": "```suggestion\n\tif (IS_ERR(priv-\u003eregs))\n\t\tdev_err_probe(dev, PTR_ERR(priv-\u003eregs, \"failed to ioremap outproc\\n\");\n\n```",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 0
+      },
+      "revId": "f97b030978ee392c920b46ab4b5ccf248c97266e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab05899_276091a6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_outproc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-20T10:49:59Z",
+      "side": 1,
+      "message": "```suggestion\n\tif (IS_ERR(priv-\u003eclk))\n\t\tdev_err_probe(dev, PTR_ERR(priv-\u003eclk), \"failed to get outproc clk\\n\");\n```",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 2
+      },
+      "revId": "f97b030978ee392c920b46ab4b5ccf248c97266e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c364e6af_c54f741a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_outproc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-20T10:49:59Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tdev_err_probe(dev, ret, \"Failed to add component\\n\");\n```",
       "revId": "f97b030978ee392c920b46ab4b5ccf248c97266e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
