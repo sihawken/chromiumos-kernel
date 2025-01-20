@@ -16,6 +16,24 @@
       "message": "Because you are using an ARM/ARM64 specific API here, you must add `depends on ARM || ARM64` to the Kconfig option. Please do this for immediate landing.\n\nPlease look into using a more generic timer / counter API if possible when upstreaming.",
       "revId": "24820a36063000e30e31c012aee7b234215b6e87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ec9026_339092d1",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_config.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-20T15:10:37Z",
+      "side": 1,
+      "message": "I updated it in CL:6083911, PTAL",
+      "parentUuid": "58b781e7_20b11391",
+      "revId": "24820a36063000e30e31c012aee7b234215b6e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
