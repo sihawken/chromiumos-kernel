@@ -731,7 +731,7 @@ static void himax_int_enable(struct himax_ts_data *ts, bool enable)
 		enable_irq(irqnum);
 	} else if (!enable && atomic_read(&ts->irq_state) == 1) {
 		atomic_set(&ts->irq_state, 0);
-		disable_irq_nosync(irqnum);
+		disable_irq(irqnum);
 	}
 	spin_unlock_irqrestore(&ts->irq_lock, flags);
 	dev_info(ts->dev, "%s: Interrupt %s\n", __func__,
