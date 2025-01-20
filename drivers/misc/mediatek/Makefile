@@ -2,4 +2,3 @@
 
 obj-$(CONFIG_MTK_SLBC) += slbc/
 obj-$(CONFIG_MTK_CM_MGR) += cm_mgr/
-obj-$(CONFIG_MTK_VMM_NOTIFIER) += vmm/
