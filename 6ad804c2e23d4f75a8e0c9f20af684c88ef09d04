@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a7f3083_c63da184",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-01-20T13:54:08Z",
+      "side": 1,
+      "message": "## patch set 5\n1) rebase to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6074027/56\n2) update gpu driver.\n```\n6140079 6140080\n```\n3) disable ICE clock\n```\n6185017\n```",
+      "revId": "6ad804c2e23d4f75a8e0c9f20af684c88ef09d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
