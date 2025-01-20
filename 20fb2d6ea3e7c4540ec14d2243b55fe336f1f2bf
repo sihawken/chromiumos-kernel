@@ -46,6 +46,30 @@
       },
       "revId": "20fb2d6ea3e7c4540ec14d2243b55fe336f1f2bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "019e5e25_acf443c8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 40
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-20T11:21:34Z",
+      "side": 1,
+      "message": "You can always manually parse it. And the DT paths should be mostly fixed. A custom property for redundant information isn\u0027t good. May not be accepted upstream. Please think about it for the upstreaming task.",
+      "parentUuid": "e05b7c76_249e5ebe",
+      "range": {
+        "startLine": 624,
+        "startChar": 0,
+        "endLine": 626,
+        "endChar": 35
+      },
+      "revId": "20fb2d6ea3e7c4540ec14d2243b55fe336f1f2bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
