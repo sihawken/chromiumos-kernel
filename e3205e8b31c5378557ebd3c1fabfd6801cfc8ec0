@@ -389,6 +389,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e468fe67_9847157e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-20T05:12:01Z",
+      "side": 1,
+      "message": "hi Chen-Yu, Fei\nWe have already made corrections to the non-refactoring parts based on the previous comments. Is it convenient to discuss the changes via \"google chat\"\n? Or should we directly submit the commit for review?",
+      "parentUuid": "456a93f7_97d7b305",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2a228d1_6f746773",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 24
