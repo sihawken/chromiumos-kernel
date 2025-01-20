@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12f3b6a8_e4253746",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_outproc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-20T10:00:05Z",
+      "side": 1,
+      "message": "This pattern is wrong. The IRQ handler should read out the current interrupt status (`INTSTA`), and if it indicates nothing happened, `IRQ_NONE` is returned, signalling that this hardware block did not raise an interrupt.\n\nThe correctness of this is especially important when interrupt lines are shared.\nThis seems to be incorrectly done in all the MediaTek display drivers.\n\n```suggestion\n\tstruct mtk_disp_outproc *priv \u003d dev_id;\n\tu32 val;\n\n\tval \u003d readl(priv-\u003eregs + DISP_REG_OVL_OUTPROC_INTSTA);\n\tif (!val)\n\t\treturn IRQ_NONE;\n\n\twritel(0x0, priv-\u003eregs + DISP_REG_OVL_OUTPROC_INTSTA);\n\n\tif (priv-\u003evblank_cb)\n\t\tpriv-\u003evblank_cb(priv-\u003evblank_cb_data);\n\n\treturn IRQ_HANDLED;\n```",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 20
+      },
+      "revId": "f97b030978ee392c920b46ab4b5ccf248c97266e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
