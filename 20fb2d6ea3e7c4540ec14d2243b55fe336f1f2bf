@@ -22,6 +22,30 @@
       },
       "revId": "20fb2d6ea3e7c4540ec14d2243b55fe336f1f2bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e05b7c76_249e5ebe",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 40
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 3231837
+      },
+      "writtenOn": "2025-01-20T09:53:18Z",
+      "side": 1,
+      "message": "trip points defined in dts were not expected without linux thermal framwork.",
+      "parentUuid": "95276a35_3728e242",
+      "range": {
+        "startLine": 624,
+        "startChar": 0,
+        "endLine": 626,
+        "endChar": 35
+      },
+      "revId": "20fb2d6ea3e7c4540ec14d2243b55fe336f1f2bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
