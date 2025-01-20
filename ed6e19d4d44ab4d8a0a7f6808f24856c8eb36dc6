@@ -22,6 +22,30 @@
       },
       "revId": "ed6e19d4d44ab4d8a0a7f6808f24856c8eb36dc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "847b8b0a_c15b8292",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-20T08:52:51Z",
+      "side": 1,
+      "message": "Same for other commits.",
+      "parentUuid": "7806c194_0de7f6b1",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "ed6e19d4d44ab4d8a0a7f6808f24856c8eb36dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
