@@ -1007,6 +1007,7 @@ static bool adv_use_rpa(struct hci_dev *hdev, uint32_t flags)
 static int hci_pause_advertising_sync(struct hci_dev *hdev);
 static int hci_set_random_addr_sync(struct hci_dev *hdev, bdaddr_t *rpa)
 {
+<<<<<<< HEAD   (7e515c Merge "CHROMIUM: Merge 'v6.1.124' into chromeos-6.1" into ch)
 	bool adv_enabled = hci_dev_test_flag(hdev, HCI_LE_ADV);
 	int err;
 
@@ -1015,14 +1016,28 @@ static int hci_set_random_addr_sync(struct hci_dev *hdev, bdaddr_t *rpa)
 	 * the eventual initiator address used for the subsequently created
 	 * connection will be undefined (some controllers use the new address
 	 * and others the one we had when the operation started).
+=======
+	/* If a random_addr has been set we're advertising or initiating an LE
+	 * connection we can't go ahead and change the random address at this
+	 * time. This is because the eventual initiator address used for the
+	 * subsequently created connection will be undefined (some
+	 * controllers use the new address and others the one we had
+	 * when the operation started).
+>>>>>>> BRANCH (60cead Linux 6.1.125)
 	 *
 	 * In this kind of scenario skip the update and let the random address
 	 * be updated at the next cycle.
 	 */
+<<<<<<< HEAD   (7e515c Merge "CHROMIUM: Merge 'v6.1.124' into chromeos-6.1" into ch)
 
 	if (hci_lookup_le_connect(hdev) ||
 	    (hci_dev_test_flag(hdev, HCI_LE_SCAN) &&
 			hdev->le_scan_type == LE_SCAN_ACTIVE)) {
+=======
+	if (bacmp(&hdev->random_addr, BDADDR_ANY) &&
+	    (hci_dev_test_flag(hdev, HCI_LE_ADV) ||
+	    hci_lookup_le_connect(hdev))) {
+>>>>>>> BRANCH (60cead Linux 6.1.125)
 		bt_dev_dbg(hdev, "Deferring random address update");
 		hci_dev_set_flag(hdev, HCI_RPA_EXPIRED);
 		return 0;
