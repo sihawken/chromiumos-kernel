@@ -425,6 +425,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a520c8d_273303cc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-21T00:51:21Z",
+      "side": 1,
+      "message": "hi Chen-yu,\nPlease check the patch set 56 that fixed the non-refactoring parts.",
+      "parentUuid": "5ddbd281_9f078ecb",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2a228d1_6f746773",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 24
