@@ -3244,6 +3244,17 @@ static int nvme_suspend(struct device *dev)
 	    (ndev->ctrl.quirks & NVME_QUIRK_SIMPLE_SUSPEND))
 		return nvme_disable_prepare_reset(ndev, true);
 
+#ifdef CONFIG_X86
+	if (ndev->hmb && pdev->vendor == 0x1987 &&
+	    boot_cpu_data.x86_vendor == X86_VENDOR_INTEL) {
+		/*
+		 * For Phison storage - Without this quirk, the Intel Core SoC
+		 * does not enter package C10 state.
+		 */
+		return nvme_disable_prepare_reset(ndev, true);
+	}
+#endif
+
 	nvme_start_freeze(ctrl);
 	nvme_wait_freeze(ctrl);
 	nvme_sync_queues(ctrl);
