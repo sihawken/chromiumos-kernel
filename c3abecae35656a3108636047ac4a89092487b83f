@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f254df_bb348111",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-01-21T07:07:42Z",
+      "side": 1,
+      "message": "## patch set 6\n1) rebase to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6074027/56",
+      "revId": "c3abecae35656a3108636047ac4a89092487b83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
