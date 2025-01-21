@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd2886fa_3f4432b2",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_config.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-21T03:22:00Z",
+      "side": 1,
+      "message": "Add `#include \u003casm/arch_timer.h\u003e` for this?",
+      "range": {
+        "startLine": 74,
+        "startChar": 13,
+        "endLine": 74,
+        "endChar": 36
+      },
+      "revId": "7fa8d2b5ef70641118e0267d75691a46ece64b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
