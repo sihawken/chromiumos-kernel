@@ -158,6 +158,24 @@
       "parentUuid": "4d8a47d6_fc02587a",
       "revId": "88a2fd9e89ad457546db83e2ff61cdb8ec79c483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e2ae03_fc363df3",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T12:31:22Z",
+      "side": 1,
+      "message": "I think the one of concern is that this do-while loop is misleading. At least adding some comments to explain this will only run up to 2 times.",
+      "parentUuid": "87b73e3c_0f1e56b7",
+      "revId": "88a2fd9e89ad457546db83e2ff61cdb8ec79c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
