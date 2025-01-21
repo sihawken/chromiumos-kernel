@@ -140,6 +140,24 @@
       "parentUuid": "8bfaa762_ea87d540",
       "revId": "88a2fd9e89ad457546db83e2ff61cdb8ec79c483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87b73e3c_0f1e56b7",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-01-21T08:57:17Z",
+      "side": 1,
+      "message": "You are right.the code looks not good. and we have no fail rollback flow.\nCurrently we have no time to adjust this and test the SVP, thus I add some \"TODO\" comment in the code. Is this ok for now?\nThanks.",
+      "parentUuid": "4d8a47d6_fc02587a",
+      "revId": "88a2fd9e89ad457546db83e2ff61cdb8ec79c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
