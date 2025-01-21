@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77574d70_355411e0",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-21T09:45:41Z",
+      "side": 1,
+      "message": "Use correct specifier. Fixed locally.\n\n```suggestion\n\tdev_dbg(dev, \"%s: ipi_buf\u003d%p, ipi_buf_da\u003d%pad\\n\", __func__, ipi_buf, ipi_buf_da);\n```",
+      "revId": "1ca1e6f27adb153c5f8466e67eb049283024367d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
