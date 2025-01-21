@@ -16,6 +16,24 @@
       "message": "Related to comment in CL:6181679, if the postmask hardware is backward compatible or the same as MT8192 / MT8188, then this CL would not be needed, provided that the DTS is updated.",
       "revId": "530d2e295777154d010ff886bac5a673181298c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8af1cdd3_3c9f9298",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-21T11:41:13Z",
+      "side": 1,
+      "message": "Thanks, we\u0027ll drop this patch and fix the dts.",
+      "parentUuid": "7b3b6a6c_0737705f",
+      "revId": "530d2e295777154d010ff886bac5a673181298c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
