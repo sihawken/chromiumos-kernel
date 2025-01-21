@@ -176,6 +176,24 @@
       "parentUuid": "87b73e3c_0f1e56b7",
       "revId": "88a2fd9e89ad457546db83e2ff61cdb8ec79c483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6cc54cc_20506610",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-21T14:49:53Z",
+      "side": 1,
+      "message": "Re Yong:\nAs long as it\u0027s confirmed this is not an infinite loop, I\u0027m okay with comments and TODO to follow up this part given all the pressure about schedule.",
+      "parentUuid": "a0e2ae03_fc363df3",
+      "revId": "88a2fd9e89ad457546db83e2ff61cdb8ec79c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
