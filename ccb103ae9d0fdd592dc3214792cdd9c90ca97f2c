@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93060735_fbb6e546",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T12:27:40Z",
+      "side": 1,
+      "message": "I didn\u0027t find the driver. Is this being used?",
+      "range": {
+        "startLine": 719,
+        "startChar": 2,
+        "endLine": 726,
+        "endChar": 4
+      },
+      "revId": "ccb103ae9d0fdd592dc3214792cdd9c90ca97f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
