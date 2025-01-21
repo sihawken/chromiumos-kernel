@@ -161,6 +161,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebeab911_925bc345",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-21T11:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd5d51ee_4e60b686",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34a064e1_fdf7b3a6",
@@ -222,6 +240,30 @@
       "side": 1,
       "message": "we would fix this at phase 2 refactoring",
       "parentUuid": "d31d50de_b862278a",
+      "range": {
+        "startLine": 716,
+        "startChar": 0,
+        "endLine": 719,
+        "endChar": 17
+      },
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42dd7ff3_7c796797",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-21T11:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a48014d_b1b2d53c",
       "range": {
         "startLine": 716,
         "startChar": 0,
@@ -461,6 +503,24 @@
       "side": 1,
       "message": "hi Chen-yu,\nPlease check the patch set 56 that fixed the non-refactoring parts.",
       "parentUuid": "5ddbd281_9f078ecb",
+      "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62a9cb28_f695ccab",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-21T11:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a520c8d_273303cc",
       "revId": "e3205e8b31c5378557ebd3c1fabfd6801cfc8ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
