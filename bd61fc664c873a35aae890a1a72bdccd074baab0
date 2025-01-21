@@ -105,6 +105,30 @@
       },
       "revId": "bd61fc664c873a35aae890a1a72bdccd074baab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d893c12_df6dce58",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovlsys_adaptor.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-21T03:28:07Z",
+      "side": 1,
+      "message": "Oh okay, I got it.\nI\u0027ll use the same check like this:\n```\ni \u003d OVLSYS_ADAPTOR_ID_MAX;\n\npwr_err:\n\twhile (--i \u003e\u003d 0) {\n\t\tcomp \u003d priv-\u003eovl_adaptor_comp[i];\n\t\tif (!comp)\n\t\t\tcontinue;\n\t\tif (get_type(i) !\u003d OVLSYS_ADAPTOR_TYPE_EXDMA)\n\t\t\tcontinue;\n\t\tpm_runtime_put(priv-\u003eovl_adaptor_comp[i]);\n\t}\n```",
+      "parentUuid": "78e56a86_a8766bda",
+      "range": {
+        "startLine": 408,
+        "startChar": 5,
+        "endLine": 408,
+        "endChar": 28
+      },
+      "revId": "bd61fc664c873a35aae890a1a72bdccd074baab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
