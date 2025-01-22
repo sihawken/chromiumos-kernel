@@ -391,16 +391,7 @@
 			/* VENC */
 			<&venc_gcon_clk CLK_VEN1_CKE0_LARB>,
 			/* MDP0 */
-			<&mdpsys_config_clk CLK_MDP_SMI0>,
-			/*VADSP_TOP */
-			<&vlp_cksys_clk CLK_VLP_CK_VADSYS_VLP_26M_EN>,
-			/* VADSP */
-			<&vadsys_clk CLK_VAD_CORE0_EN>,
-			<&vadsys_clk CLK_VAD_BUSEMI_EN>,
-			<&vadsys_clk CLK_VAD_TIMER_EN>,
-			<&vadsys_clk CLK_VAD_DMA0_EN>,
-			<&vadsys_clk CLK_VAD_UART_EN>,
-			<&vadsys_clk CLK_VAD_VOWPLL_EN>;
+			<&mdpsys_config_clk CLK_MDP_SMI0>;
 		clock-names = "mfg1", "audio", "venc", "vdec", "ipe", "cam",
 			"img1", "disp",
 			"mdp", "mm_infra", "vadsp",
@@ -412,10 +403,7 @@
 			"mm_infra-0",
 			"disp-0",
 			"vdec-0", "venc-0",
-			"mdp0-0",
-			"vadsp-top-0",
-			"vadsp-0", "vadsp-1", "vadsp-2", "vadsp-3",
-			"vadsp-4", "vadsp-5";
+			"mdp0-0";
 		mfg0-supply = <&mt6359_vproc1_buck_reg>;
 		mfg1-supply = <&mt6359_vsram_proc1_ldo_reg>;
 	};
