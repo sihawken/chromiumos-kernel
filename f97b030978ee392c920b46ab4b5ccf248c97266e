@@ -201,6 +201,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4bc47f6_1cea5340",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_outproc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-22T08:38:07Z",
+      "side": 1,
+      "message": "Oh OK, I\u0027ll fix it.",
+      "parentUuid": "0adc7b5d_9a576e97",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 0
+      },
+      "revId": "f97b030978ee392c920b46ab4b5ccf248c97266e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4ab05899_276091a6",
@@ -272,6 +296,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "50d5df50_ed0cdf0a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_outproc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-22T08:38:07Z",
+      "side": 1,
+      "message": "Thanks for your review, I\u0027ll fix it.",
+      "parentUuid": "d993ce0f_477b38e9",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 2
+      },
+      "revId": "f97b030978ee392c920b46ab4b5ccf248c97266e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c364e6af_c54f741a",
@@ -321,6 +369,24 @@
       "side": 1,
       "message": "My bad, I meant:\n\n```\nreturn dev_err_probe(...);\n```",
       "parentUuid": "22e11d95_900250c0",
+      "revId": "f97b030978ee392c920b46ab4b5ccf248c97266e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37eb5bd6_fe15a133",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_outproc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-22T08:38:07Z",
+      "side": 1,
+      "message": "Thanks for your review, I\u0027ll fix it.",
+      "parentUuid": "0dca6e05_e4fc7e1d",
       "revId": "f97b030978ee392c920b46ab4b5ccf248c97266e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
