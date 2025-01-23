@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2603e4bc_c196b165",
+        "filename": "fs/crypto/policy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-01-23T19:58:45Z",
+      "side": 1,
+      "message": "Nit make it separate call:\n```\n\t/* Child is mark as unecrypted on purpose. */\n\tif (IS_BLKCRYPTO_PASSTHROUGH(child))\n```\n\nUntil now, it felt like 0 was considered an error. This is not the anymore. You may want to update line 625.",
+      "revId": "4389718c406137262df3a82bea203a7f9659c397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
