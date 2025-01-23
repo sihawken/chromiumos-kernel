@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7964f07_03f515db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 64
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T04:48:36Z",
+      "side": 1,
+      "message": "\"Add MCUPM device node\"\n\nAnd commit message should explain what \"MCUPM\" is.",
+      "revId": "bfd93d1e00d079b494e9c4bda311e6686e3923ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf81bef6_72b97531",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 64
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T04:48:36Z",
+      "side": 1,
+      "message": "Please use an SoC-specific compatible string. No generic ones.",
+      "revId": "bfd93d1e00d079b494e9c4bda311e6686e3923ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7161cb57_1ee5c530",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 64
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T04:48:36Z",
+      "side": 1,
+      "message": "I assume this craziness with individual I/O regions for each register will get removed after the mbox refactor. Looking more closely at the code, This is actually 16 mailbox channels, and the driver is modifying the resource size to match.",
+      "range": {
+        "startLine": 671,
+        "startChar": 0,
+        "endLine": 715,
+        "endChar": 31
+      },
+      "revId": "bfd93d1e00d079b494e9c4bda311e6686e3923ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d9f288_b6c9370f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 64
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T04:48:36Z",
+      "side": 1,
+      "message": "Based on the driver, this seems more like a software toggle or configuration, not a hardware attribute. This should be removed or reworked.",
+      "revId": "bfd93d1e00d079b494e9c4bda311e6686e3923ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
