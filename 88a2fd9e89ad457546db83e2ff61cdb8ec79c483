@@ -230,6 +230,24 @@
       "parentUuid": "b640e4db_4f4852af",
       "revId": "88a2fd9e89ad457546db83e2ff61cdb8ec79c483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4343a13c_547bbebb",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T15:44:03Z",
+      "side": 1,
+      "message": "I would like to see  something like \"If we got a new block for it, the mtk_tee_service_call of next loop always will be successful.\" in cooment block before the loop.\n\nIn the top level:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6073976/30/drivers/dma-buf/heaps/restricted_heap.c#26\nthe \"restrict_mem\" and \"alloc\" is symmetrical. Could this answer this question?\n-\u003e Yes. Thanks.",
+      "parentUuid": "e7efef29_c9cbbfb8",
+      "revId": "88a2fd9e89ad457546db83e2ff61cdb8ec79c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
