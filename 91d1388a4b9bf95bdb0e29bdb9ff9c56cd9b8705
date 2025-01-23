@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df1e099b_5ef25ebf",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_excep.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-23T06:50:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccebbf49_fb174239",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "91d1388a4b9bf95bdb0e29bdb9ff9c56cd9b8705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78852830_e7baa251",
@@ -71,6 +95,24 @@
       "writtenOn": "2025-01-22T09:46:18Z",
       "side": 1,
       "message": "This should be the inverse of `init`, so it should be `devm_free_irq()`.\n```suggestion\n\tdevm_free_irq(\u0026pdev-\u003edev, apu-\u003ewdt_irq_number, \"apusys_wdt\");\n```",
+      "revId": "91d1388a4b9bf95bdb0e29bdb9ff9c56cd9b8705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c03d02db_10b9f0a9",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_excep.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-23T06:50:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eaf5b4e_31d7ed18",
       "revId": "91d1388a4b9bf95bdb0e29bdb9ff9c56cd9b8705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
