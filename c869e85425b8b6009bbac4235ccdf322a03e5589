@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f59a1dae_586e6167",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 46
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2025-01-23T22:05:00Z",
+      "side": 1,
+      "message": "Why copy and fork the drm common code for MST? This will mean we won\u0027t get any fixes applied to that code on MTK stack.",
+      "revId": "c869e85425b8b6009bbac4235ccdf322a03e5589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1645799_a76c15d3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst_drv.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2025-01-23T22:05:00Z",
+      "side": 1,
+      "message": "This file seems to be almost verbatim copied from https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v6.6/drivers/gpu/drm/display/drm_dp_mst_topology.c",
+      "revId": "c869e85425b8b6009bbac4235ccdf322a03e5589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
