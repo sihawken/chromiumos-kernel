@@ -212,6 +212,24 @@
       "parentUuid": "b6cc54cc_20506610",
       "revId": "88a2fd9e89ad457546db83e2ff61cdb8ec79c483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7efef29_c9cbbfb8",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-01-23T06:46:20Z",
+      "side": 1,
+      "message": "mtk_tee_service_call() will always succeed after mtk_restricted_memory_cma_allocate() got one cma block?\n -\u003eyes.\n\n\nI think the one of concern is that this do-while loop is misleading. At least adding some comments to explain this will only run up to 2 times.\n  -\u003e There is a comment \"/* TEE require more memory to save meta data, alloc a new block here */\",\n   The meta data just is a structure for secure video, it\u0027s very small. If we got a new block for it, the mtk_tee_service_call of next loop always will be successful.\n   \nAnother concern is you might call mtk_restricted_memory_cma_allocate in mtk_tee_restrict_memory but I didn\u0027t\nfind mtk_restricted_memory_cma_free is called in mtk_tee_unrestrict_memory. Not sure whether it should be called or not.\n -\u003eIn the top level:\n   https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6073976/30/drivers/dma-buf/heaps/restricted_heap.c#26\n   the \"restrict_mem\" and \"alloc\" is symmetrical. Could this answer this question?",
+      "parentUuid": "b640e4db_4f4852af",
+      "revId": "88a2fd9e89ad457546db83e2ff61cdb8ec79c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
