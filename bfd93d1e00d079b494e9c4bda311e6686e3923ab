@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4d1b5b4_f93739f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 64
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T01:50:59Z",
+      "side": 1,
+      "message": "I think Chen-Yu means the title should be `arm64: dts: mt8196: Add MCUPM device node`",
+      "parentUuid": "5f6f0464_de36fc56",
+      "revId": "bfd93d1e00d079b494e9c4bda311e6686e3923ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf81bef6_72b97531",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 64
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "add mt8196 in compatible string @ patch set 66",
       "parentUuid": "bf81bef6_72b97531",
+      "revId": "bfd93d1e00d079b494e9c4bda311e6686e3923ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "522943e5_5d223f9b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 64
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T01:50:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47135c85_83a97a25",
       "revId": "bfd93d1e00d079b494e9c4bda311e6686e3923ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -125,6 +161,24 @@
       "side": 1,
       "message": "removed @ patch set 66",
       "parentUuid": "96d9f288_b6c9370f",
+      "revId": "bfd93d1e00d079b494e9c4bda311e6686e3923ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "264d7a39_b33df254",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 64
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T01:50:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f93a289_833e62e7",
       "revId": "bfd93d1e00d079b494e9c4bda311e6686e3923ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
