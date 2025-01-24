@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec706f26_f1a8f36c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-01-24T08:34:54Z",
+      "side": 1,
+      "message": "## patch set 7\n1) rebase to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6074027/71\n2) update remove vadsp clocks from scpsys node\n```\n6187822\n```\n3) squash CLs\n```\n6181746 -\u003e 6171911\n```",
+      "revId": "84a89ca6d6ab99081adc64e855f27b05a3f7a03f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
