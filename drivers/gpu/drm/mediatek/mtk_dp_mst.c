@@ -402,7 +402,7 @@ static void mtk_dp_mst_drv_stream_enable(struct mtk_dp *mtk_dp, int encoder_id)
 		mtk_dp_audio_mute_v2(mtk_dp, encoder_id, true);
 	}
 
-	mtk_dp_audio_update_plugged_status_v2(mtk_dp, true);
+	mtk_dp_audio_update_plugged_status_v2(mtk_dp);
 }
 
 static bool mtk_dp_mst_drv_first_stream_enable(struct mtk_dp *mtk_dp)
@@ -832,7 +832,7 @@ static void mtk_dp_mst_encoder_atomic_disable(struct drm_encoder *encoder, struc
 
 	mtk_con->video_enable = false;
 
-	mtk_dp_audio_update_plugged_status_v2(mtk_dp, false);
+	mtk_dp_audio_update_plugged_status_v2(mtk_dp);
 }
 
 static void mtk_dp_mst_encoder_atomic_enable(struct drm_encoder *encoder, struct drm_atomic_state *state)
@@ -1094,6 +1094,7 @@ static int mtk_dp_mst_connector_get_modes(struct drm_connector *connector)
 	audio_caps->sad_count = drm_edid_to_sad(drm_edid_raw(drm_edid), &sads);
 	kfree(sads);
 	audio_caps->detect_monitor = drm_detect_monitor_audio(drm_edid_raw(drm_edid));
+	dev_err(mtk_dp->dev, "mtk_dp_mst_connector_get_modes detect_monitor: %d\n", audio_caps->detect_monitor);
 
 	drm_edid_free(drm_edid);
 
