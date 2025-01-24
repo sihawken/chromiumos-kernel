@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8d7c14e_93d68567",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 64
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-24T05:26:55Z",
+      "side": 1,
+      "message": "fix at patch set 69",
+      "parentUuid": "a4d1b5b4_f93739f5",
+      "revId": "bfd93d1e00d079b494e9c4bda311e6686e3923ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf81bef6_72b97531",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 64
