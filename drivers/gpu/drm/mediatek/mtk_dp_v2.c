@@ -2556,6 +2556,9 @@ void mtk_dp_audio_update_plugged_status(struct mtk_dp *mtk_dp, bool video_enable
 
 	mutex_lock(&mtk_dp->update_plugged_status_lock);
 	if (mtk_dp->plugged_cb && mtk_dp->codec_dev) {
+		dev_err(mtk_dp->dev, "video_enable:%d, detect_monitor:%d\n",
+			video_enable,
+			mtk_dp->info[DP_ENCODER_ID_0].audio_cur_cfg.detect_monitor);
 		mtk_dp->plugged_cb(mtk_dp->codec_dev,
 				   video_enable &
 				   mtk_dp->info[DP_ENCODER_ID_0].audio_cur_cfg.detect_monitor);
@@ -4861,6 +4864,7 @@ static int mtk_dp_con_get_modes(struct drm_connector *connector)
 	audio_caps->sad_count = drm_edid_to_sad(mtk_con->edid, &sads);
 	kfree(sads);
 	audio_caps->detect_monitor = drm_detect_monitor_audio(mtk_con->edid);
+	dev_err(mtk_dp->dev, "mtk_dp_con_get_modes detect_monitor: %d\n", audio_caps->detect_monitor);
 
 	ret = drm_connector_update_edid_property(&mtk_con->connector, mtk_con->edid);
 	if (ret) {

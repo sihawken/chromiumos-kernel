@@ -1130,6 +1130,7 @@ static int mtk_dp_mst_connector_get_modes(struct drm_connector *connector)
 	audio_caps->sad_count = drm_edid_to_sad(drm_edid_raw(drm_edid), &sads);
 	kfree(sads);
 	audio_caps->detect_monitor = drm_detect_monitor_audio(drm_edid_raw(drm_edid));
+	dev_err(mtk_dp->dev, "mtk_dp_mst_connector_get_modes detect_monitor: %d\n", audio_caps->detect_monitor);
 
 	drm_edid_free(drm_edid);
 
