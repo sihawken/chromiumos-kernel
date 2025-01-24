@@ -103,57 +103,21 @@ void vcp_put(struct mtk_vcp_device *vcp);
 struct mtk_ipi_device *vcp_get_ipidev(struct mtk_vcp_device *vcp);
 
 /*
- * These inline functions are intended for user drivers that are loaded
+ * mtk_vcp_get_by_phandle - These inline functions are intended for user drivers that are loaded
  * earlier than the VCP driver, or for built-in drivers that cannot access
  * the symbols of VDP module.
+ * @phandle - request VCP platform device phandle for using VCP API
+ * Return: if success, return mtk_vcp_device point, otherwise return NULL
  */
 static inline struct mtk_vcp_device *mtk_vcp_get_by_phandle(phandle phandle)
 {
-	struct rproc *rproc = rproc_get_by_phandle(phandle);
+	struct rproc *rproc = NULL;
+
+	rproc = rproc_get_by_phandle(phandle);
+	if (IS_ERR_OR_NULL(rproc))
+		return NULL;
 
 	return rproc->priv;
-}
-
-static inline bool mtk_vcp_is_ready(phandle phandle, enum feature_id id)
-{
-	struct rproc *rproc = rproc_get_by_phandle(phandle);
-	struct mtk_vcp_device *vcp_device = rproc->priv;
-
-	return vcp_device->data->vcp_is_ready(id);
-}
-
-static inline void mtk_vcp_register_notify(phandle phandle, enum feature_id id,
-					   struct notifier_block *nb)
-{
-	struct rproc *rproc = rproc_get_by_phandle(phandle);
-	struct mtk_vcp_device *vcp_device = rproc->priv;
-
-	vcp_device->data->vcp_register_notify(id, nb);
-}
-
-static inline void vcp_unregister_notify(phandle phandle, enum feature_id id,
-					   struct notifier_block *nb)
-{
-	struct rproc *rproc = rproc_get_by_phandle(phandle);
-	struct mtk_vcp_device *vcp_device = rproc->priv;
-
-	vcp_device->data->vcp_unregister_notify(id, nb);
-}
-
-static inline void vcp_register_feature(phandle phandle, enum feature_id id)
-{
-	struct rproc *rproc = rproc_get_by_phandle(phandle);
-	struct mtk_vcp_device *vcp_device = rproc->priv;
-
-	vcp_device->data->vcp_register_feature(vcp_device, id);
-}
-
-static inline void vcp_deregister_feature(phandle phandle, enum feature_id id)
-{
-	struct rproc *rproc = rproc_get_by_phandle(phandle);
-	struct mtk_vcp_device *vcp_device = rproc->priv;
-
-	vcp_device->data->vcp_deregister_feature(vcp_device, id);
 }
 
 #endif
