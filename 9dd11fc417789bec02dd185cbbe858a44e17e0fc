@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4554e2a_c2684da4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_exdma.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-28T05:09:53Z",
+      "side": 1,
+      "message": "Should this be OVL_L0_SRC_PITCH_MASK?",
+      "range": {
+        "startLine": 292,
+        "startChar": 38,
+        "endLine": 292,
+        "endChar": 55
+      },
+      "revId": "9dd11fc417789bec02dd185cbbe858a44e17e0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
