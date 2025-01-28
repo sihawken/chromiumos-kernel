@@ -16,6 +16,24 @@
       "message": "Please fix the merge conflict.",
       "revId": "e19794bee5588a4fb848bdc7c9f0f60d46f27a99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a748ebc1_5d0045b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426296
+      },
+      "writtenOn": "2025-01-28T15:41:37Z",
+      "side": 1,
+      "message": "@jiangzp@google.com -   I am able to cherry-pick the patches without any merge conflicts. Am I missing any thing here ?",
+      "parentUuid": "85b0273d_f4a6ba84",
+      "revId": "e19794bee5588a4fb848bdc7c9f0f60d46f27a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
