@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3841fd36_9d5852e2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-28T04:37:18Z",
+      "side": 1,
+      "message": "Define MACRO?",
+      "revId": "e8bd7c3647f37f77b06a7d2b5177178d1da3676d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa990dc_5f1b1416",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-28T04:37:18Z",
+      "side": 1,
+      "message": "nit: return errno instead",
+      "revId": "e8bd7c3647f37f77b06a7d2b5177178d1da3676d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
