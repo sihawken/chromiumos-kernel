@@ -87,6 +87,29 @@
       },
       "revId": "4c921e444ead8a75a5ac7e1f851b061935d435fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51e23ed4_bacdebf5",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2025-01-29T22:28:30Z",
+      "side": 1,
+      "message": "Jameson I just wonder whether it would be worth replacing these two ifs with switch and print warning in default case ?",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 2
+      },
+      "revId": "4c921e444ead8a75a5ac7e1f851b061935d435fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
