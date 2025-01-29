@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b76beebb_17ab75b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2025-01-29T18:50:25Z",
+      "side": 1,
+      "message": "Hey Benson and Lukasz, can you take a look at this patch. We have an interesting bug on brox where OPM/PPM communication fails after an EC sysjump. The issue is that the PPM will re-init without notifications enabled so it stops sending any events to the OS. This will re-enable notifications if a host event is received from the EC indicating that the PPM initialized after the kernel booted.",
+      "revId": "4c921e444ead8a75a5ac7e1f851b061935d435fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
