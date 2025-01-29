@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d50c6ed0_11a648da",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovlsys_adaptor.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-29T15:09:48Z",
+      "side": 1,
+      "message": "switch case might also be a good idea if you use enum",
+      "parentUuid": "e15dd46c_ca455467",
+      "revId": "e8bd7c3647f37f77b06a7d2b5177178d1da3676d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3841fd36_9d5852e2",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
         "patchSetId": 22
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-28T04:37:18Z",
       "side": 1,
       "message": "Define MACRO?",
+      "revId": "e8bd7c3647f37f77b06a7d2b5177178d1da3676d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d85f7e76_fa7340a4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-29T15:09:48Z",
+      "side": 1,
+      "message": "or enum",
+      "parentUuid": "3841fd36_9d5852e2",
       "revId": "e8bd7c3647f37f77b06a7d2b5177178d1da3676d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
