@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f415194_44ec8d78",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2025-01-29T23:43:19Z",
+      "side": 1,
+      "message": "After taking a closer look at this, I switched it to a debug logline. During a normal reboot. the this path isn\u0027t taken because the EC isn\u0027t sending this command when the kernel boots. But on a hard reboot, the kernel does receive this event after about 2 seconds of uptime. This seems like a normal enough use case that we should not throw a warning.",
+      "parentUuid": "181bb4ad_2b24996c",
+      "range": {
+        "startLine": 234,
+        "startChar": 2,
+        "endLine": 234,
+        "endChar": 10
+      },
+      "revId": "4c921e444ead8a75a5ac7e1f851b061935d435fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51e23ed4_bacdebf5",
@@ -102,6 +126,30 @@
       "writtenOn": "2025-01-29T22:28:30Z",
       "side": 1,
       "message": "Jameson I just wonder whether it would be worth replacing these two ifs with switch and print warning in default case ?",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 2
+      },
+      "revId": "4c921e444ead8a75a5ac7e1f851b061935d435fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c038982_664f7659",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2025-01-29T23:43:19Z",
+      "side": 1,
+      "message": "I am not sure a switch case would be the correct solution here. This is using a bitmask to look for an event occuring. It\u0027s not clear to me that `host_event` variable cannot multiple events. That could impact how conditions are met in a switch case.\n\nAnd, this should run for multiple different host events. The default condition is that a host event other than `PD_EVENT_PPM` or `PD_EVENT_INIT` is received. I don\u0027t think that should result in a warning.",
+      "parentUuid": "51e23ed4_bacdebf5",
       "range": {
         "startLine": 230,
         "startChar": 0,
