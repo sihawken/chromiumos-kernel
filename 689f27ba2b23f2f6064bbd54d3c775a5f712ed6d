@@ -22,6 +22,30 @@
       },
       "revId": "689f27ba2b23f2f6064bbd54d3c775a5f712ed6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a98b8bad_a060a732",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2025-01-30T00:48:34Z",
+      "side": 1,
+      "message": "I removed them. However, I moved the changes to a separate CL due to a warning message when I ran repo upload.",
+      "parentUuid": "6ad904bf_d3daa7d1",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 16
+      },
+      "revId": "689f27ba2b23f2f6064bbd54d3c775a5f712ed6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
