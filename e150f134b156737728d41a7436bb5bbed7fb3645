@@ -33,6 +33,24 @@
       "message": "This belongs in CL:6073796.",
       "revId": "e150f134b156737728d41a7436bb5bbed7fb3645",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de68c519_b50a38cb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 65
+      },
+      "lineNbr": 2652,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2025-01-30T05:01:29Z",
+      "side": 1,
+      "message": "Done. It moved to CL:6073796",
+      "parentUuid": "69d3b409_86fec64e",
+      "revId": "e150f134b156737728d41a7436bb5bbed7fb3645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
