@@ -45,6 +45,30 @@
       },
       "revId": "9dd11fc417789bec02dd185cbbe858a44e17e0fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "336be7de_99e8389f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_exdma.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-31T09:57:47Z",
+      "side": 1,
+      "message": "Yes, I\u0027ll fix this.",
+      "parentUuid": "a4554e2a_c2684da4",
+      "range": {
+        "startLine": 292,
+        "startChar": 38,
+        "endLine": 292,
+        "endChar": 55
+      },
+      "revId": "9dd11fc417789bec02dd185cbbe858a44e17e0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
