@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4efa8d6a_ed6ed88f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-31T03:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b7be718_886aec86",
+      "revId": "6e621e45dd022e5a6705519ee4cbf46524ed1293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "611abeba_c4cabd13",
@@ -118,6 +136,24 @@
       "writtenOn": "2025-01-06T10:30:38Z",
       "side": 1,
       "message": "Per https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6073745/comment/c1e21d2f_f1eecd70/, this can be dropped",
+      "revId": "6e621e45dd022e5a6705519ee4cbf46524ed1293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6efebe7_3baba1c9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-31T03:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3eb8c51_0fe18ac1",
       "revId": "6e621e45dd022e5a6705519ee4cbf46524ed1293",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

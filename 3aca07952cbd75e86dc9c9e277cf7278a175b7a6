@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84693346_a49e25d4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 38
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-31T03:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b5133a1_0349afcc",
+      "revId": "3aca07952cbd75e86dc9c9e277cf7278a175b7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89c80faa_99b41108",
@@ -269,6 +287,30 @@
       "writtenOn": "2025-01-13T04:00:59Z",
       "side": 1,
       "message": "Please order label references alphabetically. Referenced labels do not need to appear before the actual reference location, unless it is in a included file.",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 2
+      },
+      "revId": "3aca07952cbd75e86dc9c9e277cf7278a175b7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7592e8d_a6b1b640",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 38
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-31T03:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb895151_ccc3b8a0",
       "range": {
         "startLine": 263,
         "startChar": 0,
@@ -1682,6 +1724,30 @@
       "writtenOn": "2025-01-13T04:00:59Z",
       "side": 1,
       "message": "Label references are sorted alphabetically. These should be after the USB PHYs as well.",
+      "range": {
+        "startLine": 1173,
+        "startChar": 0,
+        "endLine": 1184,
+        "endChar": 0
+      },
+      "revId": "3aca07952cbd75e86dc9c9e277cf7278a175b7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d571a6_bd1aa2e1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 38
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-31T03:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1990fa7_94057f8f",
       "range": {
         "startLine": 1173,
         "startChar": 0,
