@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09a5f6f3_5719a6d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3449641
+      },
+      "writtenOn": "2025-01-31T19:20:47Z",
+      "side": 1,
+      "message": "This change currently breaks the fatcat build. Failure occurs around patching this file with patches that are part of the private overlay.",
+      "revId": "82cfca34d2af8d34fac6675e66c91d75e8947ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
