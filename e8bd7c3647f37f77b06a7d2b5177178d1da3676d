@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7b22c00_6736544b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovlsys_adaptor.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-31T09:46:58Z",
+      "side": 1,
+      "message": "Yes, it should be:\n```\nif (ovlsys_priv-\u003euse_path \u003d\u003d CRTC_MAIN) {\n\t\tpriv-\u003epath \u003d mt8196_mtk_ovl_main;\n\t\tpriv-\u003epath_size \u003d ARRAY_SIZE(mt8196_mtk_ovl_main);\n\t} else if (ovlsys_priv-\u003euse_path \u003d\u003d CRTC_EXT) {\n\t\tpriv-\u003epath \u003d mt8196_mtk_ovl_ext;\n\t\tpriv-\u003epath_size \u003d ARRAY_SIZE(mt8196_mtk_ovl_ext);\n\t} else if (ovlsys_priv-\u003euse_path \u003d\u003d CRTC_THIRD) {\n\t\tpriv-\u003epath \u003d mt8196_mtk_ovl_third;\n\t\tpriv-\u003epath_size \u003d ARRAY_SIZE(mt8196_mtk_ovl_third);\n\t}\n```\nI think switch case is a good idea.\nBut I just want to make as less modification as I can to avoid some mistakes at this time.",
+      "parentUuid": "d50c6ed0_11a648da",
+      "revId": "e8bd7c3647f37f77b06a7d2b5177178d1da3676d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3841fd36_9d5852e2",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
         "patchSetId": 22
@@ -73,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce20a923_7d4ecd5c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-31T09:46:58Z",
+      "side": 1,
+      "message": "Yes, it should be:\n```\nstatic int mtk_drm_mmsys_comp_in_path(struct mtk_drm_private *private, int comp_id)\n{\n\tconst struct mtk_mmsys_driver_data *drv_data \u003d private-\u003edata;\n\tint i;\n\n\tif (drv_data-\u003emain_path)\n\t\tfor (i \u003d 0; i \u003c drv_data-\u003emain_len; i++)\n\t\t\tif (drv_data-\u003emain_path[i] \u003d\u003d comp_id)\n\t\t\t\treturn CRTC_MAIN;\n\n\tif (drv_data-\u003eext_path)\n\t\tfor (i \u003d 0; i \u003c drv_data-\u003eext_len; i++)\n\t\t\tif (drv_data-\u003eext_path[i] \u003d\u003d comp_id)\n\t\t\t\treturn CRTC_EXT;\n\tif (drv_data-\u003ethird_path)\n\t\tfor (i \u003d 0; i \u003c drv_data-\u003ethird_len; i++)\n\t\t\tif (drv_data-\u003ethird_path[i] \u003d\u003d comp_id)\n\t\t\t\treturn CRTC_THIRD;\n\n\treturn -EINVAL;\n}\n```",
+      "parentUuid": "d85f7e76_fa7340a4",
+      "revId": "e8bd7c3647f37f77b06a7d2b5177178d1da3676d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "efa990dc_5f1b1416",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
         "patchSetId": 22
@@ -84,6 +120,24 @@
       "writtenOn": "2025-01-28T04:37:18Z",
       "side": 1,
       "message": "nit: return errno instead",
+      "revId": "e8bd7c3647f37f77b06a7d2b5177178d1da3676d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb5f291f_b0db0eaa",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-31T09:46:58Z",
+      "side": 1,
+      "message": "OK, I\u0027ll fix this.",
+      "parentUuid": "efa990dc_5f1b1416",
       "revId": "e8bd7c3647f37f77b06a7d2b5177178d1da3676d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
