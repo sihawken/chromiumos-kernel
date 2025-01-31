@@ -16,6 +16,24 @@
       "message": "This change currently breaks the fatcat build. Failure occurs around patching this file with patches that are part of the private overlay.",
       "revId": "82cfca34d2af8d34fac6675e66c91d75e8947ab6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3ee7b0f_3e600613",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2025-01-31T19:39:57Z",
+      "side": 1,
+      "message": "The impact of D\u003ddropping this change is that `brya/eve-kernelnext` (They are not active uprev) boards will use `iwlwifi`.\n\nSide Note: for some reason the created images are not using `IWL7000`, I am debugging this now.",
+      "parentUuid": "09a5f6f3_5719a6d2",
+      "revId": "82cfca34d2af8d34fac6675e66c91d75e8947ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
