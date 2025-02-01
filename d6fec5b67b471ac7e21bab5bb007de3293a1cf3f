@@ -123,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46276fcd_87253030",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 22
+      },
+      "lineNbr": 2470,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-01T12:59:07Z",
+      "side": 1,
+      "message": "Postpone to upstreaming. Comment already copied to issue tracker.",
+      "parentUuid": "abbf7543_e28cc6ce",
+      "range": {
+        "startLine": 2455,
+        "startChar": 0,
+        "endLine": 2470,
+        "endChar": 15
+      },
+      "revId": "d6fec5b67b471ac7e21bab5bb007de3293a1cf3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26753ec8_22f78bb3",
@@ -160,6 +184,30 @@
       "side": 1,
       "message": "According to your suggestion, phy should be separately extended for dts node. If this is done by referring to MT8188 upstream standard, it will be greatly changed and cannot be achieved in the short term. Moreover, MT8188 upstream does not see the control of phy power domain, which needs to be studied how to do.\nThis does not affect 8196 dptx functionality, nor does it affect common code behavior. Can these problems be corrected later upstream? thank you!",
       "parentUuid": "26753ec8_22f78bb3",
+      "range": {
+        "startLine": 2957,
+        "startChar": 0,
+        "endLine": 2961,
+        "endChar": 48
+      },
+      "revId": "d6fec5b67b471ac7e21bab5bb007de3293a1cf3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f09b57a9_68cb3c57",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 22
+      },
+      "lineNbr": 2961,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-01T12:59:07Z",
+      "side": 1,
+      "message": "Postpone to upstreaming. Comment already copied to issue tracker.",
+      "parentUuid": "7314a114_78d15e67",
       "range": {
         "startLine": 2957,
         "startChar": 0,
