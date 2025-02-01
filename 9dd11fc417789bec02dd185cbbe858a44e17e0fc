@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4daf5402_a177cc46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 68
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2025-02-01T04:52:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c71e084_4a6929c5",
+      "range": {
+        "startLine": 16,
+        "startChar": 14,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "9dd11fc417789bec02dd185cbbe858a44e17e0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4554e2a_c2684da4",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "Yes, I\u0027ll fix this.",
       "parentUuid": "a4554e2a_c2684da4",
+      "range": {
+        "startLine": 292,
+        "startChar": 38,
+        "endLine": 292,
+        "endChar": 55
+      },
+      "revId": "9dd11fc417789bec02dd185cbbe858a44e17e0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c9757a6_b8fdc813",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_exdma.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2025-02-01T04:52:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "336be7de_99e8389f",
       "range": {
         "startLine": 292,
         "startChar": 38,
