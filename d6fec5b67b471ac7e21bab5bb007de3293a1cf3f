@@ -101,6 +101,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "abbf7543_e28cc6ce",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 22
+      },
+      "lineNbr": 2470,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-02-01T12:00:50Z",
+      "side": 1,
+      "message": "After refine dp intf clock according to the suggestion, the clock is abnormal and DPTX has no signal at present, so it will take some time to co-work with the clock owner to investigate the cause.\nThis item does not affect the function of 8196 dptx or the behavior of common code. May I ask if this item can be revised upstream? Thank you!",
+      "parentUuid": "33d102d7_ca309a83",
+      "range": {
+        "startLine": 2455,
+        "startChar": 0,
+        "endLine": 2470,
+        "endChar": 15
+      },
+      "revId": "d6fec5b67b471ac7e21bab5bb007de3293a1cf3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26753ec8_22f78bb3",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 22
@@ -112,6 +136,30 @@
       "writtenOn": "2025-01-06T10:32:46Z",
       "side": 1,
       "message": "The PHY device, which is clearly a separate IP block based on the I/O range and power domain, should be a separate device node.",
+      "range": {
+        "startLine": 2957,
+        "startChar": 0,
+        "endLine": 2961,
+        "endChar": 48
+      },
+      "revId": "d6fec5b67b471ac7e21bab5bb007de3293a1cf3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7314a114_78d15e67",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 22
+      },
+      "lineNbr": 2961,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-02-01T12:00:50Z",
+      "side": 1,
+      "message": "According to your suggestion, phy should be separately extended for dts node. If this is done by referring to MT8188 upstream standard, it will be greatly changed and cannot be achieved in the short term. Moreover, MT8188 upstream does not see the control of phy power domain, which needs to be studied how to do.\nThis does not affect 8196 dptx functionality, nor does it affect common code behavior. Can these problems be corrected later upstream? thank you!",
+      "parentUuid": "26753ec8_22f78bb3",
       "range": {
         "startLine": 2957,
         "startChar": 0,
