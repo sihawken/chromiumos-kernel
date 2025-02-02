@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa35dba_652c334e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 22
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-02-02T12:46:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d06cd1f_afdc31e4",
+      "revId": "d6fec5b67b471ac7e21bab5bb007de3293a1cf3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f40e5a20_9beb86d2",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-06T10:32:46Z",
       "side": 1,
       "message": "Please add an empty line before the child node.",
+      "revId": "d6fec5b67b471ac7e21bab5bb007de3293a1cf3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f17ac67_c6e899f6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 22
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-02-02T12:46:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f40e5a20_9beb86d2",
       "revId": "d6fec5b67b471ac7e21bab5bb007de3293a1cf3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
