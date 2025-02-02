@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75869c10_c3281c43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-02T08:34:23Z",
+      "side": 1,
+      "message": "Please add the following to the commit message. It is a tag like `BUG` or `TEST`.\n\n```\nUnresolved-Comment-Reason: Delay style cleanups until after branch.\n```",
+      "parentUuid": "5f2e819b_8a62b2f4",
+      "revId": "3aca07952cbd75e86dc9c9e277cf7278a175b7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e167d951_92559c48",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
         "patchSetId": 38
