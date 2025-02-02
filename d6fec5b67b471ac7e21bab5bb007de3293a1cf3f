@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43ed7486_98e49a30",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 22
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-02-02T12:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8102c9d_22e63c1d",
+      "revId": "d6fec5b67b471ac7e21bab5bb007de3293a1cf3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d06cd1f_afdc31e4",
@@ -267,6 +285,24 @@
       "writtenOn": "2025-01-06T12:06:42Z",
       "side": 1,
       "message": "\"mux_dp\", \"ck_26m\";",
+      "revId": "d6fec5b67b471ac7e21bab5bb007de3293a1cf3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c29e02d_379cbf5d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 22
+      },
+      "lineNbr": 2968,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-02-02T12:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "186c84b2_8d387eb9",
       "revId": "d6fec5b67b471ac7e21bab5bb007de3293a1cf3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
