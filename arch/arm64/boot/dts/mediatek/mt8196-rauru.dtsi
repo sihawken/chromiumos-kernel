@@ -1001,11 +1001,6 @@ ap_i2c_eusb: &i2c6 {
 		"";				/* 270 */
 
 	ap_flash_wp_l: ap-flash-wp-l-pins {
-		bt-kill {
-			pinmux = <PINMUX_GPIO248__FUNC_GPIO248>;
-			output-high;
-		};
-
 		pins-bus {
 			pinmux = <PINMUX_GPIO3__FUNC_GPIO3>;
 			bias-disable;
@@ -1223,6 +1218,11 @@ ap_i2c_eusb: &i2c6 {
 				 <PINMUX_GPIO243__FUNC_PCIE_CLKREQN>;
 			bias-pull-up;
 		};
+
+                wifi-kill {
+                        pinmux = <PINMUX_GPIO249__FUNC_GPIO249>;
+                        output-high;
+                };
 	};
 
 	pcie1_pins_default: pcie1-default {
@@ -1287,6 +1287,11 @@ ap_i2c_eusb: &i2c6 {
 		pins-cmd-dat {
 			pinmux = <PINMUX_GPIO28__FUNC_GPIO28>;
 			bias-pull-up;
+		};
+
+		bt-kill {
+			pinmux = <PINMUX_GPIO248__FUNC_GPIO248>;
+			output-high;
 		};
 	};
 };
