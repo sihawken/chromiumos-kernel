@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f2e819b_8a62b2f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2025-02-02T08:02:22Z",
+      "side": 1,
+      "message": "Hi \nCL:6073855 has squashed into this patch. For other unresolved comments, I try to remove it but it seems that it will cause build error. Does it need to fix this time or they could be fixed in upstream version?",
+      "parentUuid": "bd41e362_6ec95f02",
+      "revId": "3aca07952cbd75e86dc9c9e277cf7278a175b7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e167d951_92559c48",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
         "patchSetId": 38
