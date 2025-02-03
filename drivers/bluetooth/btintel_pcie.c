@@ -392,6 +392,10 @@ static inline char *btintel_pcie_alivectxt_state2str(u32 alive_intr_ctxt)
 	default:
 		return "unknown";
 	}
+<<<<<<< HEAD   (7d19e8 FROMGIT: Bluetooth: btintel_pcie: Add device id of Whale Pea)
+=======
+	return "null";
+>>>>>>> BRANCH (fa10f3 Linux 6.12.2)
 }
 
 /* This function handles the MSI-X interrupt for gp0 cause (bit 0 in
