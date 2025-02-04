@@ -744,6 +744,7 @@ static enum drm_mode_status mtk_dp_mst_drv_check_mode(struct mtk_dp *mtk_dp,
 	}
 
 end:
+	//print this
 	dev_dbg(mtk_dp->dev, "pbn_div:%d, slots:%d, valid_pbn:%d, need_pbn:%d, dsc:%d, port_full:%d, ret:%d\n",
 		dfixed_trunc(mst_state->pbn_div), slots, valid_pbn, need_pbn, *dsc,
 		mtk_con->port->full_pbn, ret);
@@ -806,7 +807,10 @@ static void mtk_dp_mst_drv_read_port_dsc_caps(struct mtk_dp *mtk_dp, struct mtk_
 			DP_DSC_SUPPORT);
 		return;
 	}
-	dev_dbg(mtk_dp->dev, "DSC DPCD: %*ph\n", DP_DSC_RECEIVER_CAP_SIZE, connector->dsc_dpcd);
+
+	//print this
+	dev_dbg(mtk_dp->dev, "DSC DPCD: %*ph, support:%d\n", DP_DSC_RECEIVER_CAP_SIZE,
+		connector->dsc_dpcd, drm_dp_sink_supports_dsc(connector->dsc_dpcd));
 
 	if (drm_dp_dpcd_readb(connector->dsc_aux, DP_FEC_CAPABILITY,
 		&connector->fec_cap) < 0) {
@@ -1117,6 +1121,7 @@ static enum drm_mode_status mtk_dp_mst_connector_mode_valid(struct drm_connector
 	mtk_dp = mtk_con->mtk_dp;
 	id = mtk_con->encoder_id;
 
+	//print this
 	dev_dbg(mtk_dp->dev, "[%d] mst Htt:%d, Vtt:%d, Hact:%d, Vact:%d, fps:%d, clk:%d, YCBCR422:%d\n",
 		id, mode->htotal, mode->vtotal,
 		mode->hdisplay, mode->vdisplay,
@@ -1127,6 +1132,7 @@ static enum drm_mode_status mtk_dp_mst_connector_mode_valid(struct drm_connector
 
 	mode_status = mtk_dp_mst_drv_check_mode(mtk_dp, mtk_con, mode, bpp, &dsc);
 
+	//print this
 	dev_dbg(mtk_dp->dev, "[%d] mst statsu:%d, dsc:%d, Htt:%d, Vtt:%d, Hact:%d, Vact:%d, fps:%d, clk:%d\n",
 		id, mode_status, dsc,
 		mode->htotal, mode->vtotal,
