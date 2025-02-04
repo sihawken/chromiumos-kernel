@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25d81ed2_95f69c91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2025-02-04T22:14:45Z",
+      "side": 1,
+      "message": "LGTM. I can give CR+1 at most :|.",
+      "revId": "90dbf54695b0401b26626f8d1f37b4ec4bb4ebbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
