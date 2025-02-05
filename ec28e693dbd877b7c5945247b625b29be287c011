@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e7fc770_1da745ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2025-02-05T15:17:22Z",
+      "side": 1,
+      "message": "please add b:391713030 here after a comma as well.\n\nBUG\u003db:365114235,b:391713030",
+      "revId": "ec28e693dbd877b7c5945247b625b29be287c011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
