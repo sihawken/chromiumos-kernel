@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c198da89_ae672d9a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-05T09:59:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a07b5028_8a1c47eb",
+      "revId": "6e621e45dd022e5a6705519ee4cbf46524ed1293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6854300_77d6dc8b",
