@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77c4355_9ca163d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-02-05T09:59:18Z",
+      "side": 1,
+      "message": "## patch set 10\n1) rebase to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6074027/109\n2) fix build error for dts\n```\n6228698\n```",
+      "revId": "59825b3e3735343f9d3fb592aa9ce98405ecce6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
