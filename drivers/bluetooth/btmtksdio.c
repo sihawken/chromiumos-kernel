@@ -142,6 +142,9 @@ struct btmtksdio_dev {
 	struct gpio_desc *reset;
 };
 
+/* tmp global func variable */
+static struct sdio_func *g_func = NULL;
+
 static int mtk_hci_wmt_sync(struct hci_dev *hdev,
 			    struct btmtk_hci_wmt_params *wmt_params)
 {
@@ -632,6 +635,19 @@ static void btmtksdio_interrupt(struct sdio_func *func)
 
 	schedule_work(&bdev->txrx_work);
 }
+
+void btmtksdio_disable_intr(void)
+{
+	struct btmtksdio_dev *bdev = sdio_get_drvdata(g_func);
+
+	bt_dev_err(bdev->hdev, "btmtksdio disable interrupt");
+	sdio_claim_host(bdev->func);
+	/* Disable interrupt */
+	sdio_release_irq(bdev->func);
+
+	sdio_release_host(bdev->func);
+}
+EXPORT_SYMBOL_GPL(btmtksdio_disable_intr);
 
 static int btmtksdio_open(struct hci_dev *hdev)
 {
@@ -1355,6 +1371,7 @@ static int btmtksdio_probe(struct sdio_func *func,
 
 	bdev->dev = &func->dev;
 	bdev->func = func;
+	g_func = func;
 
 	INIT_WORK(&bdev->txrx_work, btmtksdio_txrx_work);
 	skb_queue_head_init(&bdev->txq);
