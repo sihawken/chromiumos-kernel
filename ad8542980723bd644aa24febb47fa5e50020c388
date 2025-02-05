@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d275b56_7d7a5398",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 106
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-05T16:22:29Z",
+      "side": 1,
+      "message": "As discussed and reviewed via online session, refactoring takes time, so we\u0027ll merge this for now, and MTK to further improve the drivers and DT in the future.",
+      "revId": "ad8542980723bd644aa24febb47fa5e50020c388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
