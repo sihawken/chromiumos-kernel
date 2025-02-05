@@ -10,7 +10,11 @@
 #include "ps.h"
 #include "reg.h"
 
+<<<<<<< HEAD   (d6423f FROMLIST: Revert "media: uvcvideo: Require entities to have )
 #define RTW89_COEX_VERSION 0x07000113
+=======
+#define RTW89_COEX_VERSION 0x07000313
+>>>>>>> CHANGE (008b92 FROMGIT: wifi: rtw89: coex: Update Wi-Fi/Bluetooth coexisten)
 #define FCXDEF_STEP 50 /* MUST <= FCXMAX_STEP and match with wl fw*/
 #define BTC_E2G_LIMIT_DEF 80
 
