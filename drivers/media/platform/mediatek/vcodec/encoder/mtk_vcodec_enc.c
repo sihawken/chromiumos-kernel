@@ -11,6 +11,7 @@
 #include <linux/pm_runtime.h>
 
 #include "mtk_vcodec_enc.h"
+#include "mtk_vcodec_enc_pm.h"
 #include "venc_drv_if.h"
 
 #define MTK_VENC_MIN_W	160U
@@ -909,6 +910,13 @@ static int vb2ops_venc_start_streaming(struct vb2_queue *q, unsigned int count)
 		ctx->state = MTK_STATE_HEADER;
 	}
 
+	ret = mtk_vcodec_enc_pw_on(&ctx->dev->pm);
+	if (ret) {
+		mtk_v4l2_venc_err(ctx, "enc power on failed");
+		ctx->state = MTK_STATE_ABORT;
+		goto err_start_stream;
+	}
+
 	return 0;
 
 err_start_stream:
@@ -992,6 +1000,8 @@ static void vb2ops_venc_stop_streaming(struct vb2_queue *q)
 	ret = venc_if_deinit(ctx);
 	if (ret)
 		mtk_v4l2_venc_err(ctx, "venc_if_deinit failed=%d", ret);
+
+	mtk_vcodec_enc_pw_off(&ctx->dev->pm);
 
 	ctx->state = MTK_STATE_FREE;
 }
