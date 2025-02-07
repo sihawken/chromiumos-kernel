@@ -33,6 +33,23 @@
       "message": "Hi Sirius,\n\nPlease help to squash CL:6181746 to CL:6171911, or let me know if you prefer me to rebase the ToT directly.",
       "revId": "59825b3e3735343f9d3fb592aa9ce98405ecce6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e229a3e8_8135f925",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-02-07T07:55:06Z",
+      "side": 1,
+      "message": "Please also add CL:6242737 to the ToT.",
+      "revId": "59825b3e3735343f9d3fb592aa9ce98405ecce6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
