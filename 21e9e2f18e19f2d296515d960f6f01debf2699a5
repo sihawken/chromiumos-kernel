@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8429c4ac_75643cd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2025-02-08T01:54:42Z",
+      "side": 1,
+      "message": "Merged approved on https://partnerissuetracker.corp.google.com/issues/379941777",
+      "revId": "21e9e2f18e19f2d296515d960f6f01debf2699a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
