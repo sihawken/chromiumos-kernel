@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c01ecf_565ab0aa",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-10T03:47:51Z",
+      "side": 1,
+      "message": "I feel this should be `%x` though, if dpcd_addr is u32, and then perhaps you need `(u32)(dpcd_addr + loop)` for 64-bit builds, as size_t will be u64 in that case.",
+      "range": {
+        "startLine": 709,
+        "startChar": 29,
+        "endLine": 709,
+        "endChar": 31
+      },
+      "revId": "8576275b538d4562e967e0805d9ebbeff0ad66c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d453bffb_83727430",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-10T03:47:51Z",
+      "side": 0,
+      "message": "I think you can leave it as-is, so we know what 0x3fff means. You can constify it though.",
+      "revId": "6dcee37331b60e1d7ccd0a3c16670d3f564b832d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfdac7d8_494821a3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2078,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-10T03:47:51Z",
+      "side": 1,
+      "message": "clang-format:\n```\n        value \u003d div_u64((mtk_dp-\u003einfo[encoder_id].dp_output_timing.htt -                                                                                                                                                               \n                         mtk_dp-\u003einfo[encoder_id].dp_output_timing.hde) *                                                                                                                                                              \n                        mtk_dp-\u003etraining_info.link_rate * 27 * 200,                                                                                                                                                            \n                        mtk_dp-\u003einfo[encoder_id].dp_output_timing.pixcel_rate);\n```",
+      "range": {
+        "startLine": 2075,
+        "startChar": 0,
+        "endLine": 2078,
+        "endChar": 57
+      },
+      "revId": "86284f0bac3a444e7b81a3cc41ea0f923e4d61d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6d5c971_9a87f4fd",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3284,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-10T03:47:51Z",
+      "side": 1,
+      "message": "Maybe you need a u32 (or even u64) tmp var or casting to avoid potential overflow.\n`dp_output_timing.hbk` is u16 and `training_info.link_rate` is u8, and the constant is already 27000 here.\n\nsame for below.",
+      "range": {
+        "startLine": 3283,
+        "startChar": 12,
+        "endLine": 3284,
+        "endChar": 52
+      },
+      "revId": "86284f0bac3a444e7b81a3cc41ea0f923e4d61d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ae7422_61b14277",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3290,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-10T03:47:51Z",
+      "side": 1,
+      "message": "format\n\n```\n        div_u64(mtk_dp-\u003einfo[encoder_id].dp_output_timing.hbk *\n                mtk_dp-\u003etraining_info.link_rate * 10 * 1000 * 4 * 250,\n                mtk_dp-\u003einfo[encoder_id].dp_output_timing.pixcel_rate * 32 * 5);\n```\n\nAnd it\u0027d be nice to add a short comment explaining what those multipliers are.",
+      "range": {
+        "startLine": 3288,
+        "startChar": 0,
+        "endLine": 3290,
+        "endChar": 69
+      },
+      "revId": "86284f0bac3a444e7b81a3cc41ea0f923e4d61d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
