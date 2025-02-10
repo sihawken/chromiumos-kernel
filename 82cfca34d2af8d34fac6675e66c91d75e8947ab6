@@ -88,6 +88,23 @@
       "parentUuid": "15bd779e_1116cb0a",
       "revId": "82cfca34d2af8d34fac6675e66c91d75e8947ab6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d0f45d7_781d1247",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3449641
+      },
+      "writtenOn": "2025-02-10T18:51:58Z",
+      "side": 1,
+      "message": "Gating this temporarily to ensure complementary changes to fatcat Cq-depend on this CL.",
+      "revId": "82cfca34d2af8d34fac6675e66c91d75e8947ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
