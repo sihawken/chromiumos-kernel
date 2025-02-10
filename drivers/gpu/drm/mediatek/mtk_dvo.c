@@ -390,7 +390,7 @@ static void mtk_dvo_golden_setting(struct mtk_dvo *dvo)
 	struct mtk_dvo_gs_info *gs_info = NULL;
 
 	if (dvo->gs_level >= MTK_DVO_GSL_MAX) {
-		dev_info(dvo->dev,"%s invalid gs_level %d\n",
+		dev_err(dvo->dev,"%s invalid gs_level %d\n",
 			 __func__, dvo->gs_level);
 		return;
 	}
@@ -536,7 +536,7 @@ static void mtk_dvo_config_yuv422_disable_v2(struct mtk_dvo *dvo)
 static void mtk_dvo_config_color_format(struct mtk_dvo *dvo,
 					enum mtk_dvo_out_color_format format)
 {
-	dev_dbg(dvo->dev, "[DPTX] format:%d", format);
+	dev_dbg(dvo->dev, "[DPTX] Config color format:%d", format);
 
 	if (format == MTK_DVO_COLOR_FORMAT_YCBCR_422) {
 		mtk_dvo_config_yuv422_enable_v2(dvo);
@@ -641,7 +641,7 @@ static u32 *mtk_dvo_bridge_atomic_get_output_bus_fmts(struct drm_bridge *bridge,
 	*num_output_fmts = 0;
 
 	if (!dvo->conf->output_fmts) {
-		dev_err(dvo->dev, "output_fmts should not be null\n");
+		dev_err(dvo->dev, "output formats are not set\n");
 		return NULL;
 	}
 
@@ -738,17 +738,11 @@ static void mtk_dvo_bridge_disable(struct drm_bridge *bridge)
 	struct mtk_dvo *dvo = bridge_to_dvo(bridge);
 
 	mtk_dvo_power_off(dvo);
-
-	if (dvo->pinctrl && dvo->pins_gpio)
-		pinctrl_select_state(dvo->pinctrl, dvo->pins_gpio);
 }
 
 static void mtk_dvo_bridge_enable(struct drm_bridge *bridge)
 {
 	struct mtk_dvo *dvo = bridge_to_dvo(bridge);
-
-	if (dvo->pinctrl && dvo->pins_dvo)
-		pinctrl_select_state(dvo->pinctrl, dvo->pins_dvo);
 
 	mtk_dvo_power_on(dvo);
 	mtk_dvo_set_display_mode(dvo, &dvo->mode);
@@ -891,6 +885,19 @@ static const struct mtk_dvo_conf mt8196_conf = {
 	.hvsize_mask = PIC_HSIZE_MASK,
 };
 
+static const struct mtk_dvo_conf mt8189_conf = {
+	.cal_factor = mt8196_calculate_factor,
+	.out_np_sel = 0x2,
+	.reg_h_fre_con = 0xb0,
+	.max_clock_khz = 640000,
+	.output_fmts = mt8196_output_fmts,
+	.num_output_fmts = ARRAY_SIZE(mt8196_output_fmts),
+	.pixels_per_iter = 4,
+	.has_commit = true,
+	.dimension_mask = HFP_MASK,
+	.hvsize_mask = PIC_HSIZE_MASK,
+};
+
 static int mtk_dvo_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -905,26 +912,6 @@ static int mtk_dvo_probe(struct platform_device *pdev)
 	dvo->conf = (struct mtk_dvo_conf *)of_device_get_match_data(dev);
 	dvo->output_fmt = MEDIA_BUS_FMT_RGB888_1X24;
 
-	dvo->pinctrl = devm_pinctrl_get(&pdev->dev);
-	if (IS_ERR(dvo->pinctrl)) {
-		dvo->pinctrl = NULL;
-		dev_dbg(&pdev->dev, "Cannot find pinctrl!\n");
-	}
-	if (dvo->pinctrl) {
-		dvo->pins_gpio = pinctrl_lookup_state(dvo->pinctrl, "sleep");
-		if (IS_ERR(dvo->pins_gpio)) {
-			dvo->pins_gpio = NULL;
-			dev_dbg(&pdev->dev, "Cannot find pinctrl idle!\n");
-		}
-		if (dvo->pins_gpio)
-			pinctrl_select_state(dvo->pinctrl, dvo->pins_gpio);
-
-		dvo->pins_dvo = pinctrl_lookup_state(dvo->pinctrl, "default");
-		if (IS_ERR(dvo->pins_dvo)) {
-			dvo->pins_dvo = NULL;
-			dev_dbg(&pdev->dev, "Cannot find pinctrl active!\n");
-		}
-	}
 	dvo->regs = devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR(dvo->regs))
 		return dev_err_probe(dev, PTR_ERR(dvo->regs),
@@ -984,6 +971,7 @@ static void mtk_dvo_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id mtk_dvo_of_ids[] = {
+	{ .compatible = "mediatek,mt8189-edp-dvo", .data = &mt8189_conf },
 	{ .compatible = "mediatek,mt8196-edp-dvo", .data = &mt8196_conf },
 	{ /* sentinel */ },
 };
