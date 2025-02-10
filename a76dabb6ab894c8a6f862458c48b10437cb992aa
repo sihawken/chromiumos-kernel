@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "737b26a3_99519ffe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-10T10:25:03Z",
+      "side": 1,
+      "message": "`plat` and `rproc.c` not reviewed yet.",
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb2180f_bcc48cbb",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-10T10:25:03Z",
+      "side": 1,
+      "message": "Please include the header file with the type definition.",
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d72c4329_6dc2e39a",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-10T10:25:03Z",
+      "side": 1,
+      "message": "Please forward declare external `struct` types used here.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 65
+      },
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c11af1da_03244ed2",
+        "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8196_plat.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-10T10:25:03Z",
+      "side": 1,
+      "message": "Use the same style as the other entries.",
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7efab9ff_6054c546",
+        "filename": "include/linux/remoteproc/mtk_apu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-10T10:25:03Z",
+      "side": 1,
+      "message": "All this is only used within the driver. Put it in a header file under the driver directory.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 2
+      },
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1be49c41_59426d71",
+        "filename": "include/linux/remoteproc/mtk_apu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-10T10:25:03Z",
+      "side": 1,
+      "message": "This is remoteproc driver internal data, and really should not be put in the global scope.\n\nPlease move to `drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.h`. For the middleware functions that take this type as an argument, you can make them take the individual variables that are needed.",
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f46c7a_791c9bb6",
+        "filename": "include/linux/remoteproc/mtk_apu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-10T10:25:03Z",
+      "side": 1,
+      "message": "These are only used internally within the remoteproc driver. Please put them in `drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.h`.",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 42
+      },
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
