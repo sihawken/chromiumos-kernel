@@ -206,7 +206,7 @@ static void mtk_dp_hdcp2x_wait_for_cp_irq(struct mtk_hdcp_info *hdcp_info, int t
 			hdcp_info->hdcp2_info.cp_irq_cached != atomic_read(&hdcp_info->hdcp2_info.cp_irq),
 			msecs_to_jiffies(timeout));
 	if (!ret)
-		dev_info(mtk_dp->dev, "[HDCP2.X] Timedout at waiting for CP_IRQ\n");
+		dev_err(mtk_dp->dev, "[HDCP2.X] Timedout at waiting for CP_IRQ\n");
 }
 
 static int mtk_dp_hdcp2x_read_ake_send_cert(struct mtk_hdcp_info *hdcp_info)
@@ -216,7 +216,7 @@ static int mtk_dp_hdcp2x_read_ake_send_cert(struct mtk_hdcp_info *hdcp_info)
 	bool msg_expired;
 	ssize_t ret;
 
-	dev_dbg(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_AKE_SEND_CERT\n");
+	dev_err(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_AKE_SEND_CERT\n");
 
 	mdelay(HDCP_2_2_CERT_TIMEOUT_MS);
 
@@ -229,7 +229,7 @@ static int mtk_dp_hdcp2x_read_ake_send_cert(struct mtk_hdcp_info *hdcp_info)
 
 	msg_expired = ktime_after(ktime_get_raw(), msg_end);
 	if (msg_expired)
-		dev_info(mtk_dp->dev, "[HDCP2.X] Timeout to read Ake send cert\n");
+		dev_err(mtk_dp->dev, "[HDCP2.X] Timeout to read Ake send cert\n");
 
 	ret = drm_dp_dpcd_read(&mtk_dp->aux, DP_HDCP_2_2_REG_RRX_OFFSET,
 			       hdcp_info->hdcp2_info.hdcp_rx.send_cert.r_rx, HDCP_2_2_RRX_LEN);
@@ -254,7 +254,7 @@ static int mtk_dp_hdcp2x_read_ake_send_hprime(struct mtk_hdcp_info *hdcp_info)
 	int timeout;
 	ssize_t ret;
 
-	dev_dbg(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_AKE_SEND_HPRIME\n");
+	dev_err(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_AKE_SEND_HPRIME\n");
 
 	timeout = hdcp_info->hdcp2_info.stored_km ?
 		HDCP_2_2_HPRIME_PAIRED_TIMEOUT_MS : HDCP_2_2_HPRIME_NO_PAIRED_TIMEOUT_MS;
@@ -280,7 +280,7 @@ static int mtk_dp_hdcp2x_read_ake_send_hprime(struct mtk_hdcp_info *hdcp_info)
 
 	msg_expired = ktime_after(ktime_get_raw(), msg_end);
 	if (msg_expired)
-		dev_info(mtk_dp->dev, "[HDCP2.X] Timeout to read AKE hprime\n");
+		dev_err(mtk_dp->dev, "[HDCP2.X] Timeout to read AKE hprime\n");
 
 	return 0;
 }
@@ -293,7 +293,7 @@ static int mtk_dp_hdcp2x_read_ake_send_pairing_info(struct mtk_hdcp_info *hdcp_i
 	u8 rx_status = 0;
 	ssize_t ret;
 
-	dev_dbg(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_AKE_SEND_PAIRING_INFO\n");
+	dev_err(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_AKE_SEND_PAIRING_INFO\n");
 
 	mtk_dp_hdcp2x_wait_for_cp_irq(hdcp_info, HDCP_2_2_PAIRING_TIMEOUT_MS);
 	hdcp_info->hdcp2_info.cp_irq_cached = atomic_read(&hdcp_info->hdcp2_info.cp_irq);
@@ -326,7 +326,7 @@ static int mtk_dp_hdcp2x_read_lc_send_lprime(struct mtk_hdcp_info *hdcp_info)
 	struct mtk_dp *mtk_dp = container_of(hdcp_info, struct mtk_dp, hdcp_info);
 	ssize_t ret;
 
-	dev_dbg(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_LC_SEND_LPRIME\n");
+	dev_err(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_LC_SEND_LPRIME\n");
 
 	mdelay(HDCP_2_2_DP_LPRIME_TIMEOUT_MS);
 
@@ -345,7 +345,7 @@ static int mtk_dp_hdcp2x_read_rep_send_recvid_list(struct mtk_hdcp_info *hdcp_in
 	u8 rx_status = 0;
 	ssize_t ret;
 
-	dev_dbg(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_REP_SEND_RECVID_LIST\n");
+	dev_err(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_REP_SEND_RECVID_LIST\n");
 
 	mtk_dp_hdcp2x_wait_for_cp_irq(hdcp_info, HDCP_2_2_RECVID_LIST_TIMEOUT_MS);
 	hdcp_info->hdcp2_info.cp_irq_cached = atomic_read(&hdcp_info->hdcp2_info.cp_irq);
@@ -400,7 +400,7 @@ static int mtk_dp_hdcp2x_read_rep_stream_ready(struct mtk_hdcp_info *hdcp_info)
 	struct mtk_dp *mtk_dp = container_of(hdcp_info, struct mtk_dp, hdcp_info);
 	ssize_t ret;
 
-	dev_dbg(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_REP_STREAM_READY\n");
+	dev_err(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_REP_STREAM_READY\n");
 
 	mdelay(HDCP_2_2_STREAM_READY_TIMEOUT_MS);
 
@@ -419,7 +419,7 @@ static int mtk_dp_hdcp2x_write_ake_init(struct mtk_hdcp_info *hdcp_info)
 	ssize_t ret;
 	u8 id;
 
-	dev_dbg(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_AKE_Init\n");
+	dev_err(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_AKE_Init\n");
 
 	for (id = 0; id < DP_ENCODER_NUM; id++) {
 		ret = tee_hdcp2_soft_rst(id, hdcp_info);
@@ -446,7 +446,7 @@ static int mtk_dp_hdcp2x_write_ake_no_stored_km(struct mtk_hdcp_info *hdcp_info)
 	struct mtk_dp *mtk_dp = container_of(hdcp_info, struct mtk_dp, hdcp_info);
 	ssize_t ret;
 
-	dev_dbg(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_AKE_NO_STORED_KM\n");
+	dev_err(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_AKE_NO_STORED_KM\n");
 
 	ret = drm_dp_dpcd_write(&mtk_dp->aux, DP_HDCP_2_2_AKE_NO_STORED_KM_OFFSET,
 				hdcp_info->hdcp2_info.hdcp_tx.no_stored_km.e_kpub_km,
@@ -462,7 +462,7 @@ static int mtk_dp_hdcp2x_write_ake_stored_km(struct mtk_hdcp_info *hdcp_info)
 	struct mtk_dp *mtk_dp = container_of(hdcp_info, struct mtk_dp, hdcp_info);
 	ssize_t ret;
 
-	dev_dbg(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_AKE_STORED_KM\n");
+	dev_err(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_AKE_STORED_KM\n");
 
 	ret = drm_dp_dpcd_write(&mtk_dp->aux, DP_HDCP_2_2_AKE_STORED_KM_OFFSET,
 				hdcp_info->hdcp2_info.ake_stored_km.e_kh_km_m,
@@ -485,7 +485,7 @@ static int mtk_dp_hdcp2x_write_lc_init(struct mtk_hdcp_info *hdcp_info)
 	struct mtk_dp *mtk_dp = container_of(hdcp_info, struct mtk_dp, hdcp_info);
 	ssize_t ret;
 
-	dev_dbg(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_LC_INIT\n");
+	dev_err(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_LC_INIT\n");
 
 	ret = drm_dp_dpcd_write(&mtk_dp->aux, DP_HDCP_2_2_LC_INIT_OFFSET,
 				hdcp_info->hdcp2_info.hdcp_tx.lc_init.r_n, HDCP_2_2_RN_LEN);
@@ -500,7 +500,7 @@ static int mtk_dp_hdcp2x_write_ske_send_eks(struct mtk_hdcp_info *hdcp_info)
 	struct mtk_dp *mtk_dp = container_of(hdcp_info, struct mtk_dp, hdcp_info);
 	ssize_t ret;
 
-	dev_dbg(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_SKE_SEND_EKS\n");
+	dev_err(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_SKE_SEND_EKS\n");
 
 	ret = drm_dp_dpcd_write(&mtk_dp->aux, DP_HDCP_2_2_SKE_SEND_EKS_OFFSET,
 				hdcp_info->hdcp2_info.hdcp_tx.send_eks.e_dkey_ks,
@@ -521,7 +521,7 @@ static int mtk_dp_hdcp2x_write_stream_type(struct mtk_hdcp_info *hdcp_info)
 	struct mtk_dp *mtk_dp = container_of(hdcp_info, struct mtk_dp, hdcp_info);
 	ssize_t ret;
 
-	dev_dbg(mtk_dp->dev, "[HDCP2.X] Write stream type\n");
+	dev_err(mtk_dp->dev, "[HDCP2.X] Write stream type\n");
 
 	ret = drm_dp_dpcd_write(&mtk_dp->aux, DP_HDCP_2_2_REG_STREAM_TYPE_OFFSET,
 				&mtk_dp->con_state[DP_SST_ENCODER_PORT].content_type, 1);
@@ -536,7 +536,7 @@ static int mtk_dp_hdcp2x_write_send_ack(struct mtk_hdcp_info *hdcp_info)
 	struct mtk_dp *mtk_dp = container_of(hdcp_info, struct mtk_dp, hdcp_info);
 	ssize_t ret;
 
-	dev_dbg(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_SEND_ACK\n");
+	dev_err(mtk_dp->dev, "[HDCP2.X] HDCP_2_2_SEND_ACK\n");
 
 	ret = drm_dp_dpcd_write(&mtk_dp->aux, DP_HDCP_2_2_REP_SEND_ACK_OFFSET,
 				hdcp_info->hdcp2_info.hdcp_tx.send_ack.v,
@@ -863,7 +863,7 @@ static int mtk_dp_hdcp2x_propagate_stream_management_info(struct mtk_hdcp_info *
 			break;
 		}
 
-		dev_dbg(mtk_dp->dev, "[HDCP2.X] stream management %d of %d failed:(%d)\n",
+		dev_err(mtk_dp->dev, "[HDCP2.X] stream management %d of %d failed:(%d)\n",
 			i + 1, tries, ret);
 	}
 
@@ -891,7 +891,7 @@ int mtk_dp_hdcp2x_enable(struct mtk_hdcp_info *hdcp_info)
 
 		ret = mtk_dp_hdcp2x_propagate_stream_management_info(hdcp_info);
 		if (!ret) {
-			dev_dbg(mtk_dp->dev, "[HDCP2.X] Stream management done\n");
+			dev_err(mtk_dp->dev, "[HDCP2.X] Stream management done\n");
 			break;
 		}
 	}
@@ -917,7 +917,7 @@ int mtk_dp_hdcp2x_enable(struct mtk_hdcp_info *hdcp_info)
 
 	hdcp_info->auth_version = HDCP_VERSION_2X;
 	hdcp_info->auth_status = AUTH_PASS;
-	dev_dbg(mtk_dp->dev, "[HDCP2.X] Authentication done\n");
+	dev_err(mtk_dp->dev, "[HDCP2.X] Authentication done\n");
 
 	return 0;
 
@@ -950,7 +950,7 @@ int mtk_dp_hdcp2x_disable(struct mtk_hdcp_info *hdcp_info)
 
 	hdcp_info->auth_version = HDCP_NONE;
 	hdcp_info->auth_status = AUTH_ZERO;
-	dev_dbg(mtk_dp->dev, "[HDCP2.X] Disable Authentication\n");
+	dev_err(mtk_dp->dev, "[HDCP2.X] Disable Authentication\n");
 
 	return 0;
 }
@@ -973,7 +973,7 @@ int mtk_dp_hdcp2x_check_link(struct mtk_hdcp_info *hdcp_info)
 	ret = drm_dp_dpcd_read(&mtk_dp->aux, DP_HDCP_2_2_REG_RXSTATUS_OFFSET,
 			       &rx_status, HDCP_2_2_DP_RXSTATUS_LEN);
 	if (ret != HDCP_2_2_DP_RXSTATUS_LEN) {
-		dev_dbg(mtk_dp->dev, "[HDCP2.X] Read bstatus failed, reauth\n");
+		dev_err(mtk_dp->dev, "[HDCP2.X] Read bstatus failed, reauth\n");
 		goto err;
 	}
 	if (HDCP_2_2_DP_RXSTATUS_REAUTH_REQ(rx_status))
@@ -1028,7 +1028,7 @@ void mtk_dp_hdcp2x_get_info(struct mtk_hdcp_info *hdcp_info)
 		hdcp_info->hdcp2_info.repeater = HDCP_2_2_RX_REPEATER(tmp[2]);
 	}
 
-	dev_dbg(mtk_dp->dev, "[HDCP2.X] Capable: %d, Reapeater: %d\n",
+	dev_err(mtk_dp->dev, "[HDCP2.X] Capable: %d, Reapeater: %d\n",
 		hdcp_info->hdcp2_info.capable,
 		hdcp_info->hdcp2_info.repeater);
 }
