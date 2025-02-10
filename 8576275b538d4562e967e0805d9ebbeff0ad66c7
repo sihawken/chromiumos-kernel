@@ -22,6 +22,29 @@
       },
       "revId": "8576275b538d4562e967e0805d9ebbeff0ad66c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2c74124_a622833e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-02-10T06:44:43Z",
+      "side": 1,
+      "message": "Changing to u64 may cause overflow",
+      "range": {
+        "startLine": 593,
+        "startChar": 1,
+        "endLine": 594,
+        "endChar": 17
+      },
+      "revId": "8576275b538d4562e967e0805d9ebbeff0ad66c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
