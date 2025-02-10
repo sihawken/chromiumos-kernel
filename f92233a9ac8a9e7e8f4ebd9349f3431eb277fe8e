@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9164c23_dccce26c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-02-10T13:13:25Z",
+      "side": 1,
+      "message": "Add `-thermal` suffix.",
+      "revId": "f92233a9ac8a9e7e8f4ebd9349f3431eb277fe8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a86fba9_5cd86193",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-02-10T13:13:25Z",
+      "side": 1,
+      "message": "Replace space with tab.",
+      "revId": "f92233a9ac8a9e7e8f4ebd9349f3431eb277fe8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
