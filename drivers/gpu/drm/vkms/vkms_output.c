@@ -177,7 +177,11 @@ int vkms_output_init_default(struct vkms_device *vkmsdev)
 	connector = vkms_connector_init(vkmsdev);
 	if (IS_ERR(connector)) {
 		DRM_ERROR("Failed to init connector\n");
+<<<<<<< HEAD   (e1c306 Revert "CHROMIUM: arm64: dts: mediate: Introduce MT8186 Chin)
 		return PTR_ERR(connector);
+=======
+		return ret;
+>>>>>>> BRANCH (fa10f3 Linux 6.12.2)
 	}
 
 	encoder = vkms_encoder_init(vkmsdev, "encoder-default");
@@ -225,6 +229,7 @@ validate_vkms_configfs_no_dangling_objects(struct vkms_device *vkmsdev)
 	struct vkms_configfs *configfs = vkmsdev->configfs;
 	struct config_item *item;
 
+<<<<<<< HEAD   (e1c306 Revert "CHROMIUM: arm64: dts: mediate: Introduce MT8186 Chin)
 	// 1. Planes
 	list_for_each_entry(item, &configfs->planes_group.cg_children,
 			    ci_entry) {
@@ -433,4 +438,7 @@ int vkms_output_init(struct vkms_device *vkmsdev)
 	drm_mode_config_reset(dev);
 
 	return 0;
+=======
+	return ret;
+>>>>>>> BRANCH (fa10f3 Linux 6.12.2)
 }

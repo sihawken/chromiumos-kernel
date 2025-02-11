@@ -392,7 +392,14 @@ int ipu6_dma_map_sg(struct ipu6_bus_device *sys, struct scatterlist *sglist,
 	}
 
 	for_each_sg(sglist, sg, nents, i)
+<<<<<<< HEAD   (e1c306 Revert "CHROMIUM: arm64: dts: mediate: Introduce MT8186 Chin)
 		npages += PFN_UP(sg_dma_len(sg));
+
+	dev_dbg(dev, "dmamap trying to map %d ents %zu pages\n",
+		nents, npages);
+=======
+		npages += PHYS_PFN(PAGE_ALIGN(sg_dma_len(sg)));
+>>>>>>> BRANCH (fa10f3 Linux 6.12.2)
 
 	dev_dbg(dev, "dmamap trying to map %d ents %zu pages\n",
 		nents, npages);
