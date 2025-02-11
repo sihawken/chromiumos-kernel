@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "605b5440_9a99cfb9",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2539,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-02-11T05:56:45Z",
+      "side": 0,
+      "message": "uvc_ctrl_power_line_limited is not defined and throws a build failure.",
+      "revId": "f87e9c450d5fac3f0357a0db0b90b99d42b42227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
