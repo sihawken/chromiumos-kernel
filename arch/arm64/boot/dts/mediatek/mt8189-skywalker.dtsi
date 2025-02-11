@@ -134,6 +134,11 @@ pp3300_tchscr_x: &mt6359_vcn33_1_bt_ldo_reg {
 	regulator-max-microvolt = <3300000>;
 };
 
+/* For UFS */
+&mt6359_vemc_1_ldo_reg {
+	regulator-always-on;
+};
+
 &auxadc {
 	status = "okay";
 };
