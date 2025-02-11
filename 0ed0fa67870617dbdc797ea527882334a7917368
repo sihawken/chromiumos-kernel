@@ -16,6 +16,24 @@
       "message": "uvc_ctrl_power_line_limited is not defined which throws a build failure",
       "revId": "0ed0fa67870617dbdc797ea527882334a7917368",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83029e49_e11461f9",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2539,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-02-11T04:29:46Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "5870bd60_5e291507",
+      "revId": "0ed0fa67870617dbdc797ea527882334a7917368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
