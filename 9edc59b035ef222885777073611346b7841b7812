@@ -16,6 +16,23 @@
       "message": "rubberstamp",
       "revId": "9edc59b035ef222885777073611346b7841b7812",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5665ffc_bd651789",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 70
+      },
+      "lineNbr": 2877,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-11T10:03:40Z",
+      "side": 1,
+      "message": "Those should have been squashed to their parent CL... but anyway",
+      "revId": "9edc59b035ef222885777073611346b7841b7812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
