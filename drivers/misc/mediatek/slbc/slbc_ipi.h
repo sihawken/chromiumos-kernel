@@ -109,7 +109,7 @@ int slbc_mic_num_cmd(unsigned int num);
 int slbc_inner_cmd(unsigned int inner);
 int slbc_outer_cmd(unsigned int outer);
 int slbc_ctrl_scmi_info(unsigned int cmd, unsigned int arg1,
-			unsigned int arg2, unsigned int arg3, unsigned int arg4, void *ptr);
+		unsigned int arg2, unsigned int arg3, unsigned int arg4, void *ptr);
 int _slbc_request_cache_scmi(void *ptr);
 int _slbc_release_cache_scmi(void *ptr);
 int _slbc_buffer_status_scmi(void *ptr);
@@ -135,56 +135,55 @@ int emi_pmu_read_counter(int idx);
 int emi_gid_pmu_read_counter(void *ptr);
 int emi_slc_test_result(void);
 int _slbc_ach_scmi(unsigned int cmd, enum slc_ach_uid uid, int gid,
-		   struct slbc_gid_data *data);
+			struct slbc_gid_data *data);
 
 #else
-__weak int slbc_get_sspm_ver(u32 *major_ver, u32 *minor_ver, u32 *patch_ver) { return 0; }
-__weak int slbc_suspend_resume_notify(int suspend) { return 0; }
-__weak int slbc_scmi_init(void) { return 0; }
-__weak int slbc_sspm_slb_disable(int disable) { return 0; }
-__weak int slbc_sspm_slc_disable(int disable) { return 0; }
-__weak int slbc_sspm_enable(int enable) { return 0; }
-__weak int slbc_force_scmi_cmd(unsigned int force) { return 0; }
-__weak int slbc_mic_num_cmd(unsigned int num) { return 0; }
-__weak int slbc_inner_cmd(unsigned int inner) { return 0; }
-__weak int slbc_outer_cmd(unsigned int outer) { return 0; }
-__weak int slbc_ctrl_scmi_info(unsigned int cmd, unsigned int arg1,
+static inline int slbc_get_sspm_ver(u32 *major_ver, u32 *minor_ver, u32 *patch_ver) { return 0; }
+static inline int slbc_suspend_resume_notify(int suspend) { return 0; }
+static inline int slbc_scmi_init(void) { return 0; }
+static inline int slbc_sspm_slb_disable(int disable) { return 0; }
+static inline int slbc_sspm_slc_disable(int disable) { return 0; }
+static inline int slbc_sspm_enable(int enable) { return 0; }
+static inline int slbc_force_scmi_cmd(unsigned int force) { return 0; }
+static inline int slbc_mic_num_cmd(unsigned int num) { return 0; }
+static inline int slbc_inner_cmd(unsigned int inner) { return 0; }
+static inline int slbc_outer_cmd(unsigned int outer) { return 0; }
+static inline int slbc_ctrl_scmi_info(unsigned int cmd, unsigned int arg1,
 		unsigned int arg2, unsigned int arg3, unsigned int arg4, void *ptr)
 {
 	return 0;
 }
-__weak int slbc_get_cache_user_pmu(int uid, void *ptr) { return 0; }
-__weak int slbc_get_cache_user_status(int uid, void *ptr) { return 0; }
-__weak int _slbc_request_cache_scmi(void *ptr) { return 0; }
-__weak int _slbc_release_cache_scmi(void *ptr) { return 0; }
-__weak int _slbc_buffer_status_scmi(void *ptr) { return 0; }
-__weak int _slbc_request_buffer_scmi(void *ptr) { return 0; }
-__weak int _slbc_release_buffer_scmi(void *ptr) { return 0; }
-__weak void slbc_register_ipi_ops(struct slbc_ipi_ops *ops) {}
-__weak void slbc_unregister_ipi_ops(struct slbc_ipi_ops *ops) {}
-__weak int slbc_sspm_sram_update(void) { return 0; }
-__weak int slbc_table_gid_set(int gid, int quota, int pri) { return 0; }
-__weak int slbc_table_gid_release(int gid) { return 0; }
-__weak int slbc_table_gid_get(int gid) { return 0; }
-__weak int slbc_table_idt_set(int index, int arid, int idt) { return 0; }
-__weak int slbc_table_idt_release(int index) { return 0; }
-__weak int slbc_table_idt_get(int index) { return 0; }
-__weak int slbc_table_gid_axi_set(int index, int axiid, int pg) { return 0; }
-__weak int slbc_table_gid_axi_release(int index) { return 0; }
-__weak int slbc_table_gid_axi_get(int index) { return 0; }
-__weak int emi_slb_select(int argv1, int argv2, int argv3) { return 0; }
-__weak int emi_pmu_counter(int argv1, int argv2, int argv3) { return 0; }
-__weak int emi_pmu_set_ctrl(int argv1, int argv2, int argv3) { return 0; }
-__weak int emi_gid_pmu_counter(int argv1, int argv2) { return 0; }
-__weak int emi_pmu_read_counter(int idx) { return 0; }
-__weak int emi_gid_pmu_read_counter(void *ptr) { return 0; }
-__weak int emi_slc_test_result(void) { return 0; }
-__weak int _slbc_ach_scmi(unsigned int cmd, enum slc_ach_uid uid, int gid,
+static inline int slbc_get_cache_user_pmu(int uid, void *ptr) { return 0; }
+static inline int slbc_get_cache_user_status(int uid, void *ptr) { return 0; }
+static inline int _slbc_request_cache_scmi(void *ptr) { return 0; }
+static inline int _slbc_release_cache_scmi(void *ptr) { return 0; }
+static inline int _slbc_buffer_status_scmi(void *ptr) { return 0; }
+static inline int _slbc_request_buffer_scmi(void *ptr) { return 0; }
+static inline int _slbc_release_buffer_scmi(void *ptr) { return 0; }
+static inline void slbc_register_ipi_ops(struct slbc_ipi_ops *ops) {}
+static inline void slbc_unregister_ipi_ops(struct slbc_ipi_ops *ops) {}
+static inline int slbc_sspm_sram_update(void) { return 0; }
+static inline int slbc_table_gid_set(int gid, int quota, int pri) { return 0; }
+static inline int slbc_table_gid_release(int gid) { return 0; }
+static inline int slbc_table_gid_get(int gid) { return 0; }
+static inline int slbc_table_idt_set(int index, int arid, int idt) { return 0; }
+static inline int slbc_table_idt_release(int index) { return 0; }
+static inline int slbc_table_idt_get(int index) { return 0; }
+static inline int slbc_table_gid_axi_set(int index, int axiid, int pg) { return 0; }
+static inline int slbc_table_gid_axi_release(int index) { return 0; }
+static inline int slbc_table_gid_axi_get(int index) { return 0; }
+static inline int emi_slb_select(int argv1, int argv2, int argv3) { return 0; }
+static inline int emi_pmu_counter(int argv1, int argv2, int argv3) { return 0; }
+static inline int emi_pmu_set_ctrl(int argv1, int argv2, int argv3) { return 0; }
+static inline int emi_gid_pmu_counter(int argv1, int argv2) { return 0; }
+static inline int emi_pmu_read_counter(int idx) { return 0; }
+static inline int emi_gid_pmu_read_counter(void *ptr) { return 0; }
+static inline int emi_slc_test_result(void) { return 0; }
+static inline int _slbc_ach_scmi(unsigned int cmd, enum slc_ach_uid uid, int gid,
 			struct slbc_gid_data *data)
 {
-	return -EDISABLED;
+	return -ENODEV;
 }
 #endif /* IS_ENABLED(CONFIG_MTK_SLBC_IPI) && IS_ENABLED(CONFIG_MTK_TINYSYS_SCMI */
 
 #endif /* _SLBC_IPI_H_ */
-

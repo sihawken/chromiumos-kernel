@@ -11,8 +11,8 @@ ccflags-y += \
 	-I$(srctree)/$(src) \
 
 obj-${CONFIG_MTK_SLBC} += mtk_slbc.o
-mtk_slbc-y += slbc.o
+mtk_slbc-y += mtk_slbc.o
 
-obj-${CONFIG_MTK_SLBC_MT8196} += slbc_mt8196.o
-obj-${CONFIG_MTK_SLBC_IPI} += slbc_ipi.o
+obj-${CONFIG_MTK_SLBC_MT8196} += mtk_slbc_mt8196.o
+obj-${CONFIG_MTK_SLBC_IPI} += mtk_slbc_ipi.o
 

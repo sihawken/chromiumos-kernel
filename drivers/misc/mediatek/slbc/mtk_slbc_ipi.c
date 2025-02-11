@@ -17,8 +17,9 @@
 
 #include "slbc_ipi.h"
 #include "slbc_ops.h"
-#include "slbc.h"
 #include "mtk_slbc_sram.h"
+
+#include <linux/soc/mediatek/slbc.h>
 
 #if IS_ENABLED(CONFIG_MTK_TINYSYS_SCMI)
 static int slbc_sspm_ready;
@@ -591,7 +592,7 @@ int _slbc_ach_scmi(unsigned int cmd, enum slc_ach_uid uid, int gid, struct slbc_
 		slbc_ipi_d.arg3		= data->bw;
 		slbc_ipi_d.arg4		= data->dma_size;
 	} else if (cmd == IPI_SLBC_GID_READ_INVALID_FROM_AP) {
-		slbc_ipi_d.arg3		= data->bw;	/* reuse bw as enable argument */
+		slbc_ipi_d.arg3		= data->bw;	// re-use bw as enable argument
 	}
 
 	ret = slbc_scmi_ctrl(&slbc_ipi_d, &rvalue);
@@ -684,7 +685,7 @@ int slbc_scmi_ctrl(void *buffer, void *ptr)
 	struct scmi_tinysys_slbc_ctrl_status *rvalue = ptr;
 
 	if (slbc_sspm_ready != 1) {
-		ret = -ENOT_AVAILABLE;
+		ret = -ENODEV;
 		pr_err("slbc scmi not ready, skip cmd=%d\n", slbc_ipi_d->cmd);
 		goto error;
 	}

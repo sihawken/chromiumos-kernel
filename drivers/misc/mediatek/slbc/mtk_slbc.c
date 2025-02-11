@@ -19,7 +19,7 @@
 #include <linux/errno.h>
 #include <linux/dma-buf.h>
 
-#include "slbc.h"
+#include <linux/soc/mediatek/slbc.h>
 
 unsigned int slbc_enable;
 EXPORT_SYMBOL_GPL(slbc_enable);
@@ -30,7 +30,7 @@ EXPORT_SYMBOL_GPL(slbc_all_cache_mode);
 struct slbc_common_ops *common_ops;
 
 /* need to modify enum slbc_uid */
-char *slbc_uid_str[UID_MAX + 1] = {
+const char * const slbc_uid_str[UID_MAX + 1] = {
 	"UID_ZERO",
 	"UID_MM_VENC",
 	"UID_MM_DISP",
@@ -69,7 +69,7 @@ char *slbc_uid_str[UID_MAX + 1] = {
 EXPORT_SYMBOL_GPL(slbc_uid_str);
 
 /* need to modify enum slc_ach_uid */
-char *slc_ach_uid_str[ID_MAX + 1] = {
+const char * const slc_ach_uid_str[ID_MAX + 1] = {
 	"ID_PD",
 	"ID_CPU",
 	"ID_GPU",
@@ -95,8 +95,8 @@ u32 slbc_sram_read(u32 offset)
 {
 	if (common_ops && common_ops->slbc_sram_read)
 		return common_ops->slbc_sram_read(offset);
-	else
-		return 0;
+
+	return 0;
 }
 EXPORT_SYMBOL_GPL(slbc_sram_read);
 
@@ -104,8 +104,6 @@ void slbc_sram_write(u32 offset, u32 val)
 {
 	if (common_ops && common_ops->slbc_sram_write)
 		return common_ops->slbc_sram_write(offset, val);
-	else
-		return;
 }
 EXPORT_SYMBOL_GPL(slbc_sram_write);
 
@@ -113,8 +111,8 @@ int slbc_status(struct slbc_data *d)
 {
 	if (common_ops && common_ops->slbc_status)
 		return common_ops->slbc_status(d);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_status);
 
@@ -122,8 +120,8 @@ int slbc_request(struct slbc_data *d)
 {
 	if (common_ops && common_ops->slbc_request)
 		return common_ops->slbc_request(d);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_request);
 
@@ -131,8 +129,8 @@ int slbc_release(struct slbc_data *d)
 {
 	if (common_ops && common_ops->slbc_release)
 		return common_ops->slbc_release(d);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_release);
 
@@ -140,8 +138,8 @@ int slbc_power_on(struct slbc_data *d)
 {
 	if (common_ops && common_ops->slbc_power_on)
 		return common_ops->slbc_power_on(d);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_power_on);
 
@@ -149,8 +147,8 @@ int slbc_power_off(struct slbc_data *d)
 {
 	if (common_ops && common_ops->slbc_power_off)
 		return common_ops->slbc_power_off(d);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_power_off);
 
@@ -158,8 +156,8 @@ int slbc_secure_on(struct slbc_data *d)
 {
 	if (common_ops && common_ops->slbc_secure_on)
 		return common_ops->slbc_secure_on(d);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_secure_on);
 
@@ -167,8 +165,8 @@ int slbc_secure_off(struct slbc_data *d)
 {
 	if (common_ops && common_ops->slbc_secure_off)
 		return common_ops->slbc_secure_off(d);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_secure_off);
 
@@ -176,8 +174,8 @@ int slbc_register_activate_ops(struct slbc_ops *ops)
 {
 	if (common_ops && common_ops->slbc_register_activate_ops)
 		return common_ops->slbc_register_activate_ops(ops);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_register_activate_ops);
 
@@ -185,8 +183,8 @@ int slbc_activate_status(struct slbc_data *d)
 {
 	if (common_ops && common_ops->slbc_activate_status)
 		return common_ops->slbc_activate_status(d);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_activate_status);
 
@@ -194,8 +192,6 @@ void slbc_update_mm_bw(unsigned int bw)
 {
 	if (common_ops && common_ops->slbc_update_mm_bw)
 		return common_ops->slbc_update_mm_bw(bw);
-	else
-		return;
 }
 EXPORT_SYMBOL_GPL(slbc_update_mm_bw);
 
@@ -203,8 +199,6 @@ void slbc_update_mic_num(unsigned int num)
 {
 	if (common_ops && common_ops->slbc_update_mic_num)
 		return common_ops->slbc_update_mic_num(num);
-	else
-		return;
 }
 EXPORT_SYMBOL_GPL(slbc_update_mic_num);
 
@@ -212,8 +206,8 @@ int slbc_gid_val(enum slc_ach_uid uid)
 {
 	if (common_ops && common_ops->slbc_gid_val)
 		return common_ops->slbc_gid_val(uid);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_gid_val);
 
@@ -221,8 +215,8 @@ int slbc_gid_request(enum slc_ach_uid uid, int *gid, struct slbc_gid_data *d)
 {
 	if (common_ops && common_ops->slbc_gid_request)
 		return common_ops->slbc_gid_request(uid, gid, d);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_gid_request);
 
@@ -230,8 +224,8 @@ int slbc_gid_release(enum slc_ach_uid uid, int gid)
 {
 	if (common_ops && common_ops->slbc_gid_release)
 		return common_ops->slbc_gid_release(uid, gid);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_gid_release);
 
@@ -239,8 +233,8 @@ int slbc_roi_update(enum slc_ach_uid uid, int gid, struct slbc_gid_data *d)
 {
 	if (common_ops && common_ops->slbc_roi_update)
 		return common_ops->slbc_roi_update(uid, gid, d);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_roi_update);
 
@@ -248,8 +242,8 @@ int slbc_validate(enum slc_ach_uid uid, int gid)
 {
 	if (common_ops && common_ops->slbc_validate)
 		return common_ops->slbc_validate(uid, gid);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_validate);
 
@@ -257,8 +251,8 @@ int slbc_invalidate(enum slc_ach_uid uid, int gid)
 {
 	if (common_ops && common_ops->slbc_invalidate)
 		return common_ops->slbc_invalidate(uid, gid);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_invalidate);
 
@@ -266,8 +260,8 @@ int slbc_read_invalidate(enum slc_ach_uid uid, int gid, int enable)
 {
 	if (common_ops && common_ops->slbc_read_invalidate)
 		return common_ops->slbc_read_invalidate(uid, gid, enable);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_read_invalidate);
 
@@ -275,8 +269,8 @@ int slbc_force_cache(enum slc_ach_uid uid, unsigned int size)
 {
 	if (common_ops && common_ops->slbc_force_cache)
 		return common_ops->slbc_force_cache(uid, size);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_force_cache);
 
@@ -284,8 +278,8 @@ int slbc_force_cache_ratio(enum slc_ach_uid uid, unsigned int ratio)
 {
 	if (common_ops && common_ops->slbc_force_cache_ratio)
 		return common_ops->slbc_force_cache_ratio(uid, ratio);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_force_cache_ratio);
 
@@ -293,8 +287,8 @@ int slbc_ceil(enum slc_ach_uid uid, unsigned int ceil)
 {
 	if (common_ops && common_ops->slbc_ceil)
 		return common_ops->slbc_ceil(uid, ceil);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_ceil);
 
@@ -302,8 +296,8 @@ int slbc_total_ceil(unsigned int ceil)
 {
 	if (common_ops && common_ops->slbc_total_ceil)
 		return common_ops->slbc_total_ceil(ceil);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_total_ceil);
 
@@ -311,8 +305,8 @@ int slbc_window(unsigned int window)
 {
 	if (common_ops && common_ops->slbc_window)
 		return common_ops->slbc_window(window);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_window);
 
@@ -320,8 +314,8 @@ int slbc_cg_priority(bool gpu_first)
 {
 	if (common_ops && common_ops->slbc_cg_priority)
 		return common_ops->slbc_cg_priority(gpu_first);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_cg_priority);
 
@@ -329,8 +323,8 @@ int slbc_disable_dcc(bool disable)
 {
 	if (common_ops && common_ops->slbc_disable_dcc)
 		return common_ops->slbc_disable_dcc(disable);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_disable_dcc);
 
@@ -338,8 +332,8 @@ int slbc_disable_slc(bool disable)
 {
 	if (common_ops && common_ops->slbc_disable_slc)
 		return common_ops->slbc_disable_slc(disable);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_disable_slc);
 
@@ -347,8 +341,8 @@ int slbc_get_cache_size(enum slc_ach_uid uid)
 {
 	if (common_ops && common_ops->slbc_get_cache_size)
 		return common_ops->slbc_get_cache_size(uid);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_get_cache_size);
 
@@ -356,8 +350,8 @@ int slbc_get_cache_hit_rate(enum slc_ach_uid uid)
 {
 	if (common_ops && common_ops->slbc_get_cache_hit_rate)
 		return common_ops->slbc_get_cache_hit_rate(uid);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_get_cache_hit_rate);
 
@@ -365,8 +359,8 @@ int slbc_get_cache_hit_bw(enum slc_ach_uid uid)
 {
 	if (common_ops && common_ops->slbc_get_cache_hit_bw)
 		return common_ops->slbc_get_cache_hit_bw(uid);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_get_cache_hit_bw);
 
@@ -374,8 +368,8 @@ int slbc_get_cache_usage(int *cpu, int *gpu, int *other)
 {
 	if (common_ops && common_ops->slbc_get_cache_usage)
 		return common_ops->slbc_get_cache_usage(cpu, gpu, other);
-	else
-		return -ENODEV;
+
+	return -ENODEV;
 }
 EXPORT_SYMBOL_GPL(slbc_get_cache_usage);
 
