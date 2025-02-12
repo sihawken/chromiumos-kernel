@@ -16,6 +16,23 @@
       "message": "## patch set 13\n1) rebase to https://gerrit.mediatek.inc/c/cros-kernel/chromiumos/third_party/kernel/+/9087428/156\n2) remove ramdisk\n```\n6132504\n```\n3) fix conflict after ramdisk config. removed\n```\n6140085\n```\n4) revert LPM change on mt8196\n```\n6242978\n```\n5) enable UFS\n```\n6248490 6248491 6248492\n```\n6) add drm/display (dp,edp,mmsys) patches for test and organize to display ToT\n```\n6253417 6253418 6181829 6253419 6253420 6253457 6253458 6253459 6253460 6253461\n```",
       "revId": "a20c90d3aa7e2f51c672870af31ba149b42f5e7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d9909e1_8cc21659",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-02-12T06:31:16Z",
+      "side": 1,
+      "message": "Hi Sirius,\nPlease help to:\n- Add CL:6253924 and CL:6253925 to ToT\n- Squash CL:6253926 to CL:6253459",
+      "revId": "a20c90d3aa7e2f51c672870af31ba149b42f5e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
