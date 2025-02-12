@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa30e90e_d4038f6b",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1567852
+      },
+      "writtenOn": "2025-02-12T13:52:18Z",
+      "side": 0,
+      "message": "We probably don\u0027t want to remove `BTUSB_VALID_LE_STATES` flag. There are 3 versions of the patch which adds 0489/e111 device:\n\n1) BACKPORT in `chromeos-6.6` ([a8ca5f36fc58](https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6088712)) which contains the flag (in the same way as all other devices)\n2) the upstream `master` ([faa5fd605d20](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003dfaa5fd605d20)) which does not use this flag (in the same way as all other devices since [0fec656d08](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d0fec656d08) where the meaning of bit 22 was inverted)\n3) automerged patch from the upstream `v6.6.70` ([4f4fe3db92bb](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id\u003d4f4fe3db92bb)) which probably was incorectly backported from the upstream `master` (there are no 22 bit meaning inversion on 6.6 branch available)",
+      "range": {
+        "startLine": 667,
+        "startChar": 11,
+        "endLine": 667,
+        "endChar": 32
+      },
+      "revId": "f87e9c450d5fac3f0357a0db0b90b99d42b42227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "605b5440_9a99cfb9",
         "filename": "drivers/media/usb/uvc/uvc_driver.c",
         "patchSetId": 2
@@ -32,6 +55,24 @@
       "side": 0,
       "message": "Acknowledged",
       "parentUuid": "605b5440_9a99cfb9",
+      "revId": "f87e9c450d5fac3f0357a0db0b90b99d42b42227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbcda8d8_7166e76a",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2539,
+      "author": {
+        "id": 1567852
+      },
+      "writtenOn": "2025-02-12T13:52:18Z",
+      "side": 0,
+      "message": "LGTM",
+      "parentUuid": "099b83ab_eda08c06",
       "revId": "f87e9c450d5fac3f0357a0db0b90b99d42b42227",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
