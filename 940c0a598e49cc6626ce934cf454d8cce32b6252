@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76b70597_a8480946",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-hylia.dtsi",
+        "patchSetId": 119
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-12T12:06:12Z",
+      "side": 1,
+      "message": "Isn\u0027t the pinctrl race condition solved by Chen-Yu?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 27
+      },
+      "revId": "940c0a598e49cc6626ce934cf454d8cce32b6252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df44e5ff_bce74763",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-hylia.dtsi",
+        "patchSetId": 119
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-12T12:06:12Z",
+      "side": 1,
+      "message": "nit\n```suggestion\n\t\tpinmux \u003d \u003cPINMUX_GPIO124__FUNC_SDA3\u003e,\n\t\t\t \u003cPINMUX_GPIO123__FUNC_SCL3\u003e;\n```",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 32
+      },
+      "revId": "940c0a598e49cc6626ce934cf454d8cce32b6252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "346614b9_e64bbbd6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-hylia.dtsi",
+        "patchSetId": 119
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-12T12:06:12Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tdrive-strength \u003d \u003c4\u003e;\n```",
+      "revId": "940c0a598e49cc6626ce934cf454d8cce32b6252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
