@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "268ebda3_00818862",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-hylia.dtsi",
+        "patchSetId": 60
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-02-12T12:24:16Z",
+      "side": 1,
+      "message": "I want to add output-low to meet the timing of panel on hylia",
+      "revId": "dac3767fb67eea35f4ee4bd8f5e8546778fa55a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
