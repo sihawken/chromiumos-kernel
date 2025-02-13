@@ -16,6 +16,23 @@
       "message": "Tested by booting and checking dmesg. Warning is gone.",
       "revId": "11047ecf80fecdddeecef877b63c9b313cbb884e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "562ca9c8_0937e88c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3875375
+      },
+      "writtenOn": "2025-02-13T13:13:51Z",
+      "side": 1,
+      "message": "Adding CQ+2 per doc:\nhttps://www.chromium.org/chromium-os/developer-library/guides/development/contributing/",
+      "revId": "11047ecf80fecdddeecef877b63c9b313cbb884e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
