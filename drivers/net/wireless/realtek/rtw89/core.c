@@ -1482,8 +1482,11 @@ static int rtw89_core_rx_process_mac_ppdu(struct rtw89_dev *rtwdev,
 		phy_sts += rx_cnt_size;
 	phy_sts += plcp_size;
 
-	if (phy_sts > skb->data + skb->len)
+	if (phy_sts > skb->data + skb->len) {
+		rtw89_debug(rtwdev, RTW89_DBG_UNEXP, "%s phy_sts > skb->data + skb->len",
+			    __func__);
 		return -EINVAL;
+	}
 
 	phy_ppdu->buf = phy_sts;
 	phy_ppdu->len = skb->data + skb->len - phy_sts;
@@ -1661,8 +1664,10 @@ static int rtw89_core_rx_process_phy_ppdu(struct rtw89_dev *rtwdev,
 	bool physts_valid;
 
 	physts_valid = le32_get_bits(hdr->w0, RTW89_PHY_STS_HDR_W0_VALID);
-	if (!physts_valid)
+	if (!physts_valid) {
+		rtw89_debug(rtwdev, RTW89_DBG_UNEXP, "%s !physts_valid", __func__);
 		return -EINVAL;
+	}
 
 	len_from_header = le32_get_bits(hdr->w0, RTW89_PHY_STS_HDR_W0_LEN) << 3;
 
@@ -1685,8 +1690,11 @@ static int rtw89_core_rx_parse_phy_sts(struct rtw89_dev *rtwdev,
 	void *pos, *end;
 
 	/* mark invalid reports and bypass them */
-	if (phy_ppdu->ie < RTW89_CCK_PKT)
+	if (phy_ppdu->ie < RTW89_CCK_PKT) {
+		rtw89_debug(rtwdev, RTW89_DBG_TXRX,
+			    "phy_ppdu->ie %d < RTW89_CCK_PKT\n", phy_ppdu->ie);
 		return -EINVAL;
+	}
 
 	pos = phy_ppdu->buf + PHY_STS_HDR_LEN;
 	end = phy_ppdu->buf + phy_ppdu->len;
@@ -2178,9 +2186,12 @@ static void rtw89_core_rx_pending_skb(struct rtw89_dev *rtwdev,
 	struct sk_buff *skb_ppdu = NULL, *tmp;
 	struct ieee80211_rx_status *rx_status;
 
-	if (curr > RTW89_MAX_PPDU_CNT)
+	if (curr > RTW89_MAX_PPDU_CNT) {
+		rtw89_debug(rtwdev, RTW89_DBG_UNEXP, "%s curr > RTW89_MAX_PPDU_CNT", __func__);
 		return;
+	}
 
+	rtw89_debug(rtwdev, RTW89_DBG_UNEXP, "%s", __func__);
 	skb_queue_walk_safe(&rtwdev->ppdu_sts.rx_queue[band], skb_ppdu, tmp) {
 		skb_unlink(skb_ppdu, &rtwdev->ppdu_sts.rx_queue[band]);
 		rx_status = IEEE80211_SKB_RXCB(skb_ppdu);
@@ -2204,8 +2215,13 @@ static void rtw89_core_rx_process_ppdu_sts(struct rtw89_dev *rtwdev,
 
 	if (desc_info->mac_info_valid) {
 		ret = rtw89_core_rx_process_mac_ppdu(rtwdev, skb, &phy_ppdu);
-		if (ret)
+		if (ret) {
+			rtw89_debug(rtwdev, RTW89_DBG_UNEXP,
+				    "%s !rtw89_core_rx_process_mac_ppdu", __func__);
 			goto out;
+		}
+	} else {
+		rtw89_debug(rtwdev, RTW89_DBG_UNEXP, "%s !mac_info_valid", __func__);
 	}
 
 	ret = rtw89_core_rx_process_phy_ppdu(rtwdev, &phy_ppdu);

@@ -1922,8 +1922,10 @@ static void rtw8852bx_fill_freq_with_ppdu(struct rtw89_dev *rtwdev,
 	enum nl80211_band band;
 	u8 ch;
 
-	if (chan == 0)
+	if (chan == 0) {
+		rtw89_debug(rtwdev, RTW89_DBG_HW_SCAN, "%s chan == 0", __func__);
 		return;
+	}
 
 	rtw89_decode_chan_idx(rtwdev, chan, &ch, &band);
 	status->freq = ieee80211_channel_to_frequency(ch, band);
@@ -1939,6 +1941,7 @@ static void __rtw8852bx_query_ppdu(struct rtw89_dev *rtwdev,
 	u8 path;
 	u8 *rx_power = phy_ppdu->rssi;
 
+	rtw89_debug(rtwdev, RTW89_DBG_HW_SCAN, "%s", __func__);
 	status->signal = RTW89_RSSI_RAW_TO_DBM(max(rx_power[RF_PATH_A], rx_power[RF_PATH_B]));
 	for (path = 0; path < rtwdev->chip->rf_path_num; path++) {
 		status->chains |= BIT(path);
@@ -1946,6 +1949,8 @@ static void __rtw8852bx_query_ppdu(struct rtw89_dev *rtwdev,
 	}
 	if (phy_ppdu->valid)
 		rtw8852bx_fill_freq_with_ppdu(rtwdev, phy_ppdu, status);
+	else
+		rtw89_debug(rtwdev, RTW89_DBG_HW_SCAN, "%s !phy_ppdu->valid", __func__);
 }
 
 static int __rtw8852bx_mac_enable_bb_rf(struct rtw89_dev *rtwdev)
