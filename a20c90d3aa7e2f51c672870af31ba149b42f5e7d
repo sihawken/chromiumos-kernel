@@ -33,6 +33,24 @@
       "message": "Hi Sirius,\nPlease help to:\n- Add CL:6253924 and CL:6253925 to ToT\n- Squash CL:6253926 to CL:6253459",
       "revId": "a20c90d3aa7e2f51c672870af31ba149b42f5e7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43c267d1_5ca42cf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-02-13T07:26:02Z",
+      "side": 1,
+      "message": "Also Squash CL:6262967 to CL:6171911.",
+      "parentUuid": "0d9909e1_8cc21659",
+      "revId": "a20c90d3aa7e2f51c672870af31ba149b42f5e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
