@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0274ba9c_34cadab1",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-02-13T06:52:39Z",
+      "side": 0,
+      "message": "We aren\u0027t removing those flags, they are there just below this, this is just how the automerger show it\u0027s merge conflicts.",
+      "parentUuid": "fa30e90e_d4038f6b",
+      "range": {
+        "startLine": 667,
+        "startChar": 11,
+        "endLine": 667,
+        "endChar": 32
+      },
+      "revId": "f87e9c450d5fac3f0357a0db0b90b99d42b42227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "605b5440_9a99cfb9",
