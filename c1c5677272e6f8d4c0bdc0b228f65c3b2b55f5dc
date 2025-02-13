@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74273294_6adb6c19",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-13T13:22:26Z",
+      "side": 0,
+      "message": "There may be other platforms are using this panel, so don\u0027t drop it. Please restore this line.",
+      "revId": "c1c5677272e6f8d4c0bdc0b228f65c3b2b55f5dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

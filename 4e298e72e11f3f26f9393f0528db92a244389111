@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abefc807_88e5344c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-13T13:22:26Z",
+      "side": 1,
+      "message": "It\u0027s bit confusing, as Geralt is not on 5.15.\n\nPlease update it with the correct board you\u0027re targetting, and update all the \"Geralt\" and \"Ciri\" bits accordingly.",
+      "range": {
+        "startLine": 7,
+        "startChar": 70,
+        "endLine": 7,
+        "endChar": 76
+      },
+      "revId": "4e298e72e11f3f26f9393f0528db92a244389111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
