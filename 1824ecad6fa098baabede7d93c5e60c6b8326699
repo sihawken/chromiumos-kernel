@@ -16,6 +16,23 @@
       "message": "Tested by booting and checking dmesg.",
       "revId": "1824ecad6fa098baabede7d93c5e60c6b8326699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9d52efb_d9fb8158",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3875375
+      },
+      "writtenOn": "2025-02-13T13:13:31Z",
+      "side": 1,
+      "message": "Adding CQ+2 per doc:\nhttps://www.chromium.org/chromium-os/developer-library/guides/development/contributing/",
+      "revId": "1824ecad6fa098baabede7d93c5e60c6b8326699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
