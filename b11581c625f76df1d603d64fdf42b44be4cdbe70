@@ -16,6 +16,24 @@
       "message": "Because the keyboad part is mixed in, I have resubmitted one, I think we can track this one https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6267780",
       "revId": "b11581c625f76df1d603d64fdf42b44be4cdbe70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af6831e1_cd95d5fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-02-14T06:37:57Z",
+      "side": 1,
+      "message": "Ah, I thought that I\u0027ve already removed the keyboard lines in thie CL...\n\nBut given that I\u0027ve asked MTK to pick this CL, let me remove those two lines in this CL and keep this one.",
+      "parentUuid": "fe6eb3b2_df80fe1d",
+      "revId": "b11581c625f76df1d603d64fdf42b44be4cdbe70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
