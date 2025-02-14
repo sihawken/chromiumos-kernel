@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe6eb3b2_df80fe1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2025-02-14T06:34:34Z",
+      "side": 1,
+      "message": "Because the keyboad part is mixed in, I have resubmitted one, I think we can track this one https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6267780",
+      "revId": "b11581c625f76df1d603d64fdf42b44be4cdbe70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
