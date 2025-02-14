@@ -87,6 +87,23 @@
       "parentUuid": "bb2ca576_c9dc6951",
       "revId": "a20c90d3aa7e2f51c672870af31ba149b42f5e7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2122bbaf_b0d5e06c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-14T08:32:59Z",
+      "side": 1,
+      "message": "Hi Sirius, currently CL:6267921 is needed for including gpu driver. Please cherry-pick it for now. That commit can be dropped when mt8189 ToT is no longer based on mt8196 ToT.",
+      "revId": "a20c90d3aa7e2f51c672870af31ba149b42f5e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
