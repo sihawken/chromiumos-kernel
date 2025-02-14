@@ -16,6 +16,24 @@
       "message": "There may be other platforms are using this panel, so don\u0027t drop it. Please restore this line.",
       "revId": "c1c5677272e6f8d4c0bdc0b228f65c3b2b55f5dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9128f3f9_b9906c2e",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3727750
+      },
+      "writtenOn": "2025-02-14T09:01:27Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "74273294_6adb6c19",
+      "revId": "c1c5677272e6f8d4c0bdc0b228f65c3b2b55f5dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
