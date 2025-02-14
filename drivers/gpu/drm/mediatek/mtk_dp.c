@@ -1015,7 +1015,7 @@ static void mtk_dp_set_swing_pre_emphasis(struct mtk_dp *mtk_dp, int lane_num,
 {
 	u32 lane_shift = lane_num * DP_TX1_VOLT_SWING_SHIFT;
 
-	dev_dbg(mtk_dp->dev,
+	dev_info(mtk_dp->dev,
 		"link training: swing_val = 0x%x, pre-emphasis = 0x%x\n",
 		swing_val, preemphasis);
 
@@ -1543,7 +1543,7 @@ static void mtk_dp_video_mute(struct mtk_dp *mtk_dp, bool enable)
 		arm_smccc_smc(MTK_DP_SIP_CONTROL_AARCH32,
 			      mtk_dp->data->smc_cmd, enable, 0, 0, 0, 0, 0, &res);
 	}
-	dev_dbg(mtk_dp->dev, "smc cmd: 0x%x, p1: %s, ret: 0x%lx-0x%lx\n",
+	dev_info(mtk_dp->dev, "smc cmd: 0x%x, p1: %s, ret: 0x%lx-0x%lx\n",
 		mtk_dp->data->smc_cmd, enable ? "enable" : "disable", res.a0, res.a1);
 }
 
@@ -1817,7 +1817,7 @@ static int mtk_dp_train_setting(struct mtk_dp *mtk_dp, u8 target_link_rate,
 	mtk_dp_set_lanes(mtk_dp, target_lane_count / 2);
 	mtk_dp_phy_configure(mtk_dp, target_link_rate, target_lane_count);
 
-	dev_dbg(mtk_dp->dev,
+	dev_info(mtk_dp->dev,
 		"Link train target_link_rate = 0x%x, target_lane_count = 0x%x\n",
 		target_link_rate, target_lane_count);
 
@@ -1854,7 +1854,7 @@ static int mtk_dp_train_cr(struct mtk_dp *mtk_dp, u8 target_lane_count)
 		drm_dp_dpcd_read_link_status(&mtk_dp->aux, link_status);
 		if (drm_dp_clock_recovery_ok(link_status,
 					     target_lane_count)) {
-			dev_dbg(mtk_dp->dev, "Link train CR pass\n");
+			dev_info(mtk_dp->dev, "Link train CR pass\n");
 			return 0;
 		}
 
@@ -1874,7 +1874,7 @@ static int mtk_dp_train_cr(struct mtk_dp *mtk_dp, u8 target_lane_count)
 			 */
 			if (voltage_retries > MTK_DP_TRAIN_VOLTAGE_LEVEL_RETRY ||
 			    (prev_lane_adjust & DP_ADJUST_VOLTAGE_SWING_LANE0_MASK) == 3) {
-				dev_dbg(mtk_dp->dev, "Link train CR fail\n");
+				dev_info(mtk_dp->dev, "Link train CR fail\n");
 				break;
 			}
 		} else {
@@ -1921,7 +1921,7 @@ static int mtk_dp_train_eq(struct mtk_dp *mtk_dp, u8 target_lane_count)
 		/* check link status from sink device */
 		drm_dp_dpcd_read_link_status(&mtk_dp->aux, link_status);
 		if (drm_dp_channel_eq_ok(link_status, target_lane_count)) {
-			dev_dbg(mtk_dp->dev, "Link train EQ pass\n");
+			dev_info(mtk_dp->dev, "Link train EQ pass\n");
 
 			/* Training done, and disable pattern. */
 			drm_dp_dpcd_writeb(&mtk_dp->aux, DP_TRAINING_PATTERN_SET,
@@ -1929,7 +1929,7 @@ static int mtk_dp_train_eq(struct mtk_dp *mtk_dp, u8 target_lane_count)
 			mtk_dp_train_set_pattern(mtk_dp, 0);
 			return 0;
 		}
-		dev_dbg(mtk_dp->dev, "Link train EQ fail\n");
+		dev_info(mtk_dp->dev, "Link train EQ fail\n");
 	} while (train_retries < MTK_DP_TRAIN_DOWNSCALE_RETRY);
 
 	/* Failed to train EQ, and disable pattern. */
@@ -2603,6 +2603,7 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
 	int ret;
+	u32 m, n, Ls_clk, pix_clk;
 
 	mtk_dp->conn = drm_atomic_get_new_connector_for_encoder(old_state->base.state,
 								bridge->encoder);
@@ -2640,6 +2641,16 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 
 	mtk_dp->enabled = true;
 	mtk_dp_update_plugged_status(mtk_dp);
+
+
+	 
+		m = mtk_dp_read(mtk_dp, REG_33C8_DP_ENCODER1_P0);
+		n = 0x8000;
+		Ls_clk = mtk_dp->train_info.link_rate;
+		Ls_clk *= 27;
+	 
+		pix_clk = m * Ls_clk / n;
+		pr_info("mvid = 0x%x calc pixel clock = %d MHz, dvo clock = %d MHz\n", m, pix_clk, pix_clk/4);
 
 	return;
 power_off_aux:
@@ -2770,7 +2781,7 @@ static int mtk_dp_bridge_atomic_check(struct drm_bridge *bridge,
 
 	input_bus_format = bridge_state->input_bus_cfg.format;
 
-	dev_dbg(mtk_dp->dev, "input format 0x%04x, output format 0x%04x\n",
+	dev_info(mtk_dp->dev, "input format 0x%04x, output format 0x%04x\n",
 		bridge_state->input_bus_cfg.format,
 		 bridge_state->output_bus_cfg.format);
 
