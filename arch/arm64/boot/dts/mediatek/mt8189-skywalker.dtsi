@@ -267,8 +267,11 @@ ap_i2c_tchscr: &i2c4 {
 
 		interrupts-extended = <&pio 15 IRQ_TYPE_LEVEL_LOW>;
 
+		pinctrl-names = "default";
+		pinctrl-0 = <&touchscreen_pins>;
 		reset-gpios = <&pio 126 GPIO_ACTIVE_LOW>;
 		vcc33-supply = <&pp3300_tchscr_x>;
+		status = "okay";
 	};
 };
 
@@ -909,6 +912,24 @@ ap_i2c_tchpad: &i2c7 {
 	backlight_en_pins: backlight-en-pins {
 		pins-en {
 			pinmux = <PINMUX_GPIO13__FUNC_GPIO13>;
+			output-low;
+		};
+	};
+
+	touchscreen_pins: touchscreen-pins {
+		pins-int {
+			pinmux = <PINMUX_GPIO15__FUNC_GPIO15>;
+			input-enable;
+			bias-pull-up;
+		};
+
+		pins-reset {
+			pinmux = <PINMUX_GPIO126__FUNC_GPIO126>;
+			output-high;
+		};
+
+		pins-touch-en {
+			pinmux = <PINMUX_GPIO14__FUNC_GPIO14>;
 			output-low;
 		};
 	};
