@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d95721_475374a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-15T09:57:46Z",
+      "side": 1,
+      "message": "Per discussion we\u0027ll land this workaround to unblock suspend resume testing and FW qual. MTK is working on the official fix",
+      "revId": "b708e13cb0da9334b13dd5553b1cf969f72b3be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
