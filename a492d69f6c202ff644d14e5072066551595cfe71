@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1021c401_16743c60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-15T08:55:46Z",
+      "side": 1,
+      "message": "Eric: will our next project on v6.6 use UCSI?\nI ask this because now we have a dedicated splitconfig for MT8196 to deal with its bizarre GPU configs: CL:6210222\n\nIf yes, we\u0027ll need another similar CL for `chromiumos-mediatek-mt8196.flavour.config` as well; otherwise this change should be applied to that config instead",
+      "revId": "a492d69f6c202ff644d14e5072066551595cfe71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
