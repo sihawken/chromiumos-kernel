@@ -332,6 +332,12 @@
 					<&cpu7 THERMAL_NO_LIMIT 19>;
 				contribution = <768>;
 			};
+			map3 {
+				trip = <&bulk_target>;
+				cooling-device =
+					<&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+				contribution = <1024>;
+			};
 		};
 	};
 };
