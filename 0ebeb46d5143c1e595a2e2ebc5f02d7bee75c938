@@ -16,6 +16,24 @@
       "message": "Config check failed:\n\n```\nERROR - checkconfig failed for config chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config\nERROR - Consider running `./chromeos/scripts/kernelconfig olddefconfig` to normalize.\n\n\n  CONFIG_DRM_MEDIATEK_HDMI\u003dy\n  CONFIG_DRM_PANEL_BOE_TH101MB31UIG002_28A\u003dy\n  CONFIG_DRM_PANEL_BOE_TV101WUM_NL6\u003dy\n  CONFIG_DRM_PANEL_ILITEK_ILI9882T\u003dy\n- CONFIG_DRM_PANEL_HIMAX_HX83102\u003dy\n  CONFIG_DRM_PANEL_INNOLUX_P079ZCA\u003dy\n  CONFIG_DRM_PANEL_JADARD_JD9365DA_H3\u003dy\n  CONFIG_DRM_PARADE_PS8640\u003dy\n--- 28,35 ----\n  CONFIG_DRM_MEDIATEK_HDMI\u003dy\n  CONFIG_DRM_PANEL_BOE_TH101MB31UIG002_28A\u003dy\n  CONFIG_DRM_PANEL_BOE_TV101WUM_NL6\u003dy\n+ CONFIG_DRM_PANEL_HIMAX_HX83102\u003dy\n  CONFIG_DRM_PANEL_ILITEK_ILI9882T\u003dy\n  CONFIG_DRM_PANEL_INNOLUX_P079ZCA\u003dy\n  CONFIG_DRM_PANEL_JADARD_JD9365DA_H3\u003dy\n  CONFIG_DRM_PARADE_PS8640\u003dy\n```",
       "revId": "0ebeb46d5143c1e595a2e2ebc5f02d7bee75c938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34153947_b4a47ac5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3727750
+      },
+      "writtenOn": "2025-02-17T04:42:05Z",
+      "side": 1,
+      "message": "Alphabetical sorting completed",
+      "parentUuid": "847b107b_a4e998c9",
+      "revId": "0ebeb46d5143c1e595a2e2ebc5f02d7bee75c938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
