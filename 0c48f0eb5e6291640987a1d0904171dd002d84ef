@@ -22,6 +22,30 @@
       },
       "revId": "0c48f0eb5e6291640987a1d0904171dd002d84ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "930ca1ff_cc985931",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-17T07:17:29Z",
+      "side": 1,
+      "message": "... and if the regulator is 1.8V then the name should be `pp1800_vfp` instead.",
+      "parentUuid": "005ac66b_b5e601d6",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 25
+      },
+      "revId": "0c48f0eb5e6291640987a1d0904171dd002d84ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
