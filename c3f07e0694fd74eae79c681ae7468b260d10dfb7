@@ -16,6 +16,23 @@
       "message": "## patch set 14\n1) rebase to  https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6074027/133\n2) fix conflict issue after rebased\n```\n6253460\n```\n3) remove HACK patch\n```\n6242978\n```\n4) refector tot cls\n```\n6132501 6140086\n```\n5) Add disp dts and enable eDP panel\n```\n6253924 6253925\n```\n6) disable dptx nodes\n```\nSquash 6253926 to 6253459\n```\n7) update trackpad\n```\nSquash 6262967 to 6171911\n```\n8) enable keyboard function\n```\n6262888\n```\n9) Add HACK GPU test patch for mt8196 gpu\n```\n6267921\n```",
       "revId": "c3f07e0694fd74eae79c681ae7468b260d10dfb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf105027_d87605eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-17T10:34:53Z",
+      "side": 1,
+      "message": "Hi Sirius, Please help squash CL:6275106 into CL:6171911",
+      "revId": "c3f07e0694fd74eae79c681ae7468b260d10dfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
