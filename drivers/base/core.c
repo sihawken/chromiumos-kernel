@@ -261,6 +261,35 @@ static void device_link_remove_from_lists(struct device_link *link)
 }
 #endif /* !CONFIG_SRCU */
 
+struct device_lock_timer {
+	struct timer_list timer;
+	pid_t pid;
+};
+
+static void device_lock_timeout_cb(struct timer_list *timer)
+{
+	struct device_lock_timer *dlt = container_of(timer, struct device_lock_timer, timer);
+
+	kill_pid_info(SIGALRM, SEND_SIG_PRIV, dlt->pid);
+}
+
+int device_lock_timeout(struct device *dev, unsigned long timeout_jiffies)
+{
+	struct device_lock_timer dlt;
+	int ret;
+
+	timer_setup_on_stack(&dlt.timer, device_lock_timeout_cb, 0);
+	dlt.timer.expires = jiffies + timeout_jiffies;
+	dlt.pid = current->pid;
+	add_timer(&dlt.timer);
+
+	ret = device_lock_interruptible(dev);
+
+	del_timer(&dlt.timer);
+
+	return ret;
+}
+
 static bool device_is_ancestor(struct device *dev, struct device *target)
 {
 	while (target->parent) {
@@ -2406,7 +2435,7 @@ static ssize_t uevent_show(struct device *dev, struct device_attribute *attr,
 		return -ENOMEM;
 
 	/* Synchronize with really_probe() */
-	if (!device_trylock(dev)) {
+	if (!device_lock_timeout(dev, UEVENT_LOCK_TIMEOUT)) {
 		len = -EBUSY;
 		goto out;
 	}

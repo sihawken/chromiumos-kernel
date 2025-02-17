@@ -843,6 +843,11 @@ static inline int device_trylock(struct device *dev)
 	return mutex_trylock(&dev->mutex);
 }
 
+int device_lock_timeout(struct device *dev, unsigned long timeout_jiffies);
+
+/* Lock wait timeout of uevent file. */
+#define UEVENT_LOCK_TIMEOUT	(5 * HZ)
+
 static inline void device_unlock(struct device *dev)
 {
 	mutex_unlock(&dev->mutex);
