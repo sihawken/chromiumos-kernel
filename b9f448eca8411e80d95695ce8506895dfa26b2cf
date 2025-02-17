@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe9c40cf_1f649b81",
+        "filename": "drivers/regulator/mt6373-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-17T07:16:28Z",
+      "side": 0,
+      "message": "`/* The array is indexed by id(MT6373_ID_XXX) */`\n\nThis is not about power sequence, it\u0027s just definitions of all the regulators. Changing the order here is meaningless I believe.",
+      "revId": "b9f448eca8411e80d95695ce8506895dfa26b2cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd097c8f_60ef5ff2",
+        "filename": "include/linux/regulator/mt6373-regulator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-17T07:16:28Z",
+      "side": 0,
+      "message": "same, don\u0027t change the order.",
+      "revId": "b9f448eca8411e80d95695ce8506895dfa26b2cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

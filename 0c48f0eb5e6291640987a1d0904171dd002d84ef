@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "005ac66b_b5e601d6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-17T07:16:28Z",
+      "side": 1,
+      "message": "please refer to `mt8196-rauru.dtsi` and see how regulators are described:\n\n```\n\u0026mt6373_vfp {\n    compatible \u003d \"regulator-fixed\";\n    regulator-name \u003d \"pp3300_vfp\";\n    regulator-min-microvolt \u003d \u003c1800000\u003e;\n    regulator-max-microvolt \u003d \u003c1800000\u003e;\n    ...\n};\n```\n\nAnd this regulator is not used anyway. Don\u0027t just make it always-on, describe it in the corresponding trackpad node so kernel can control its on/off status.",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 25
+      },
+      "revId": "0c48f0eb5e6291640987a1d0904171dd002d84ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
