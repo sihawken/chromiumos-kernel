@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2e96d87_057bc43f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-17T08:51:30Z",
+      "side": 1,
+      "message": "I think the node is probably wrong. This matches to i2c-hid-of.c, where the supply name should be vdd-supply \u0026 vddl-supply. See `Documentation/devicetree/bindings/input/hid-over-i2c.yaml` for details.\n\nAnd the driver doesn\u0027t seem to have a way to control the delay between the powering on the two supplies... but there\u0027s `post-power-on-delay-ms` property to delay the device communication \"after powering on the two regulators\", which might be enough for your case.",
+      "revId": "0c48f0eb5e6291640987a1d0904171dd002d84ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "005ac66b_b5e601d6",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
         "patchSetId": 1
