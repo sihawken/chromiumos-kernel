@@ -1442,6 +1442,7 @@ static pci_ers_result_t aer_root_reset(struct pci_dev *dev)
 }
 
 static struct pcie_port_service_driver aerdriver = {
+<<<<<<< HEAD   (4a8575 UPSTREAM: mtd: rawnand: fix double free in atmel_pmecc_creat)
 	.name			= "aer",
 	.port_type		= PCIE_ANY_PORT,
 	.service		= PCIE_PORT_SERVICE_AER,
@@ -1451,6 +1452,16 @@ static struct pcie_port_service_driver aerdriver = {
 	.runtime_suspend	= aer_suspend,
 	.runtime_resume		= aer_resume,
 	.remove			= aer_remove,
+=======
+	.name		= "aer",
+	.port_type	= PCIE_ANY_PORT,
+	.service	= PCIE_PORT_SERVICE_AER,
+
+	.probe		= aer_probe,
+	.suspend	= aer_suspend,
+	.resume		= aer_resume,
+	.remove		= aer_remove,
+>>>>>>> BRANCH (14c02f Linux 5.10.233)
 };
 
 /**
