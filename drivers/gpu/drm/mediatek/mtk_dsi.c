@@ -879,10 +879,10 @@ static void mtk_dsi_bridge_atomic_enable(struct drm_bridge *bridge,
 					 struct drm_bridge_state *old_bridge_state)
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	if (dsi->refcount == 0)
 		return;
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	mtk_output_dsi_enable(dsi);
 }
 
@@ -912,7 +912,7 @@ mtk_dsi_bridge_mode_valid(struct drm_bridge *bridge,
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
 	int bpp;
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	bpp = mipi_dsi_pixel_format_to_bpp(dsi->format);
 	if (bpp < 0)
 		return MODE_ERROR;
@@ -924,7 +924,7 @@ mtk_dsi_bridge_mode_valid(struct drm_bridge *bridge,
 
 	if (mode->clock * bpp / dsi->lanes > dsi->driver_data->max_linkrate_kbps)
 		return MODE_CLOCK_HIGH;
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	return MODE_OK;
 }
 
@@ -1025,11 +1025,11 @@ static int mtk_dsi_bind(struct device *dev, struct device *master, void *data)
 	int ret;
 	struct drm_device *drm = data;
 	struct mtk_dsi *dsi = dev_get_drvdata(dev);
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	ret = mtk_dsi_encoder_init(drm, dsi);
 	if (ret)
 		return ret;
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	return device_reset_optional(dev);
 }
 
@@ -1062,14 +1062,14 @@ static int mtk_dsi_host_attach(struct mipi_dsi_host *host,
 		return PTR_ERR(dsi->next_bridge);
 
 	drm_bridge_add(&dsi->bridge);
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	ret = component_add(host->dev, &mtk_dsi_component_ops);
 	if (ret) {
 		DRM_ERROR("failed to add dsi_host component: %d\n", ret);
 		drm_bridge_remove(&dsi->bridge);
 		return ret;
 	}
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	return 0;
 }
 
@@ -1267,6 +1267,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 		return dev_err_probe(dev, PTR_ERR(dsi->engine_clk),
 				     "Failed to get engine clock\n");
 
+	pr_info("bincai %s %d\n", __func__, __LINE__);
 
 	dsi->digital_clk = devm_clk_get(dev, "digital");
 	if (IS_ERR(dsi->digital_clk))
@@ -1289,6 +1290,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	irq_num = platform_get_irq(pdev, 0);
 	if (irq_num < 0)
 		return irq_num;
+	pr_info("bincai %s %d\n", __func__, __LINE__);
 
 	dsi->host.ops = &mtk_dsi_ops;
 	dsi->host.dev = dev;
@@ -1311,7 +1313,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	dsi->bridge.of_node = dev->of_node;
 	dsi->bridge.type = DRM_MODE_CONNECTOR_DSI;
 	pm_runtime_enable(dev);
-
+	pr_info("bincai %s %d\n", __func__, __LINE__);
 	return 0;
 }
 
@@ -1362,6 +1364,16 @@ static const struct mtk_dsi_driver_data mt8188_dsi_driver_data = {
 	.max_linkrate_kbps = 1500000,
 };
 
+static const struct mtk_dsi_driver_data mt8189_dsi_driver_data = {
+	.reg_cmdq_off = 0xd00,
+	.has_shadow_ctl = true,
+	.has_size_ctl = true,
+	.cmdq_long_packet_ctl = true,
+	.support_per_frame_lp = true,
+	.dsi_vm_cmd_con = 0x200,
+	.max_linkrate_kbps = 1500000,
+};
+
 static const struct mtk_dsi_driver_data mt8196_dsi_driver_data = {
 	.reg_cmdq_off = 0x400,
 	.has_shadow_ctl = true,
@@ -1396,6 +1408,7 @@ static const struct of_device_id mtk_dsi_of_match[] = {
 	{ .compatible = "mediatek,mt8186-dsi", .data = &mt8186_dsi_driver_data },
 	{ .compatible = "mediatek,mt8188-dsi", .data = &mt8188_dsi_driver_data },
 	{ .compatible = "mediatek,mt8196-dsi", .data = &mt8196_dsi_driver_data },
+	{ .compatible = "mediatek,mt8189-dsi", .data = &mt8189_dsi_driver_data },
 	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(of, mtk_dsi_of_match);
