@@ -101,7 +101,7 @@ static int mtk_dp_hdcp1x_read_sink_b_ksv(struct mtk_hdcp_info *hdcp_info)
 
 		for (i = 0; i < DRM_HDCP_KSV_LEN; i++) {
 			hdcp_info->hdcp1x_info.b_ksv[i] = read_buffer[i];
-			dev_dbg(mtk_dp->dev, "[HDCP1.X] Bksv:0x%x\n", read_buffer[i]);
+			dev_info(mtk_dp->dev, "[HDCP1.X] Bksv:0x%x\n", read_buffer[i]);
 		}
 	}
 
@@ -135,12 +135,12 @@ static int mtk_dp_hdcp1x_read_sink_b_info(struct mtk_hdcp_info *hdcp_info)
 	hdcp_info->hdcp1x_info.b_info[1] = read_buffer[1];
 	hdcp_info->hdcp1x_info.device_count = DRM_HDCP_NUM_DOWNSTREAM(read_buffer[0]);
 
-	dev_dbg(mtk_dp->dev, "[HDCP1.X] Binfo max_cascade_EXCEEDED:%lu\n",
+	dev_info(mtk_dp->dev, "[HDCP1.X] Binfo max_cascade_EXCEEDED:%lu\n",
 		DRM_HDCP_MAX_CASCADE_EXCEEDED(read_buffer[1]));
-	dev_dbg(mtk_dp->dev, "[HDCP1.X] Binfo DEPTH:%d\n", read_buffer[1] & 0x07);
-	dev_dbg(mtk_dp->dev, "[HDCP1.X] Binfo max_devs_EXCEEDED:%lu\n",
+	dev_info(mtk_dp->dev, "[HDCP1.X] Binfo DEPTH:%d\n", read_buffer[1] & 0x07);
+	dev_info(mtk_dp->dev, "[HDCP1.X] Binfo max_devs_EXCEEDED:%lu\n",
 		DRM_HDCP_MAX_DEVICE_EXCEEDED(read_buffer[0]));
-	dev_dbg(mtk_dp->dev, "[HDCP1.X] Binfo device_count:%d\n",
+	dev_info(mtk_dp->dev, "[HDCP1.X] Binfo device_count:%d\n",
 		hdcp_info->hdcp1x_info.device_count);
 
 	return 0;
@@ -170,7 +170,7 @@ static int mtk_dp_hdcp1x_read_sink_ksv(struct mtk_hdcp_info *hdcp_info, u8 dev_c
 			return ret;
 	}
 
-	dev_dbg(mtk_dp->dev, "[HDCP1.X] Read ksvfifo:0x%x, 0x%x, 0x%x, 0x%x, 0x%x\n",
+	dev_info(mtk_dp->dev, "[HDCP1.X] Read ksvfifo:0x%x, 0x%x, 0x%x, 0x%x, 0x%x\n",
 		hdcp_info->hdcp1x_info.ksvfifo[0],
 		hdcp_info->hdcp1x_info.ksvfifo[1],
 		hdcp_info->hdcp1x_info.ksvfifo[2],
@@ -193,7 +193,7 @@ static int mtk_dp_hdcp1x_read_sink_sha_v(struct mtk_hdcp_info *hdcp_info)
 
 		for (j = 0; j < 4; j++) {
 			hdcp_info->hdcp1x_info.v[(i * 4) + j] = read_buffer[3 - j];
-			dev_dbg(mtk_dp->dev, "[HDCP1.X] Read sink V:0x%x\n",
+			dev_info(mtk_dp->dev, "[HDCP1.X] Read sink V:0x%x\n",
 				hdcp_info->hdcp1x_info.v[(i * 4) + j]);
 		}
 	}
@@ -234,7 +234,7 @@ static int mtk_dp_hdcp1x_auth_with_repeater(struct mtk_hdcp_info *hdcp_info)
 	       HDCP1X_B_INFO_LEN);
 	ret = tee_hdcp1x_compute_compare_v(hdcp_info, buffer, len, hdcp_info->hdcp1x_info.v);
 	if (!ret)
-		dev_dbg(mtk_dp->dev, "[HDCP1.X] Check V' pass\n");
+		dev_info(mtk_dp->dev, "[HDCP1.X] Check V' pass\n");
 	else
 		dev_err(mtk_dp->dev, "[HDCP1.X] Check V' fail\n");
 
@@ -284,7 +284,7 @@ static int mtk_dp_hdcp1x_write_a_ksv(struct mtk_hdcp_info *hdcp_info)
 
 		for (j = 0; j < 8; j++)
 			k += (tmp >> j) & 0x01;
-		dev_dbg(mtk_dp->dev, "[HDCP1.X] Aksv:0x%x\n", tmp);
+		dev_info(mtk_dp->dev, "[HDCP1.X] Aksv:0x%x\n", tmp);
 	}
 
 	if (k != 20) {
@@ -356,7 +356,7 @@ static int mtk_dp_hdcp1x_check_r0(struct mtk_hdcp_info *hdcp_info)
 		if (!ret)
 			return ret;
 
-		dev_dbg(mtk_dp->dev, "[HDCP1.X] R0 check FAIL, Rx_R0:0x%x, 0x%x, retry\n",
+		dev_info(mtk_dp->dev, "[HDCP1.X] R0 check FAIL, Rx_R0:0x%x, 0x%x, retry\n",
 			value[0x1], value[0x0]);
 		mdelay(5);
 
@@ -477,7 +477,7 @@ int mtk_dp_hdcp1x_enable(struct mtk_hdcp_info *hdcp_info)
 		if (!ret) {
 			hdcp_info->auth_version = HDCP_VERSION_1X;
 			hdcp_info->auth_status = AUTH_PASS;
-			dev_dbg(mtk_dp->dev, "[HDCP1.X] Authentication done\n");
+			dev_info(mtk_dp->dev, "[HDCP1.X] Authentication done\n");
 
 			return 0;
 		}
@@ -513,7 +513,7 @@ int mtk_dp_hdcp1x_disable(struct mtk_hdcp_info *hdcp_info)
 
 	hdcp_info->auth_version = HDCP_NONE;
 	hdcp_info->auth_status = AUTH_ZERO;
-	dev_dbg(mtk_dp->dev, "[HDCP1.X] Disable Authentication\n");
+	dev_info(mtk_dp->dev, "[HDCP1.X] Disable Authentication\n");
 
 	return 0;
 }
@@ -534,7 +534,7 @@ int mtk_dp_hdcp1x_check_link(struct mtk_hdcp_info *hdcp_info)
 
 	ret = drm_dp_dpcd_read(&mtk_dp->aux, DP_AUX_HDCP_BSTATUS, &bstatus, 1);
 	if (ret != 1) {
-		dev_dbg(mtk_dp->dev, "[HDCP1.X] Read bstatus failed, reauth\n");
+		dev_info(mtk_dp->dev, "[HDCP1.X] Read bstatus failed, reauth\n");
 		goto err;
 	}
 
@@ -572,7 +572,7 @@ void mtk_dp_hdcp1x_get_info(struct mtk_hdcp_info *hdcp_info)
 	hdcp_info->hdcp1x_info.capable = tmp[0x0] & DP_BCAPS_HDCP_CAPABLE;
 	hdcp_info->hdcp1x_info.repeater = tmp[0x0] & DP_BCAPS_REPEATER_PRESENT;
 
-	dev_dbg(mtk_dp->dev, "[HDCP1.X] Capable:%d, Reapeater:%d\n",
+	dev_info(mtk_dp->dev, "[HDCP1.X] Capable:%d, Reapeater:%d\n",
 		hdcp_info->hdcp1x_info.capable,
 		hdcp_info->hdcp1x_info.repeater);
 }
