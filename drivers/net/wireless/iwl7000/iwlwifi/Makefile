@@ -4,7 +4,14 @@ obj-$(CPTCFG_IWLWIFI)	+= iwlwifi.o
 iwlwifi-objs		+= iwl-io.o
 iwlwifi-objs		+= iwl-drv.o
 iwlwifi-objs		+= iwl-debug.o
+<<<<<<< HEAD   (e03bde FROMGIT: drm/i915/hdcp: Pin the hdcp gsc message high in ggt)
 iwlwifi-objs		+= iwl-eeprom-read.o iwl-eeprom-parse.o
+||||||| BASE
+iwlwifi-objs		+= iwl-nvm-utils.o
+=======
+iwlwifi-objs		+= iwl-nvm-utils.o
+iwlwifi-objs		+= iwl-utils.o
+>>>>>>> CHANGE (349f5f CHROMIUM: iwl7000: Merge "core93-90" driver updates)
 iwlwifi-objs		+= iwl-phy-db.o iwl-nvm-parse.o
 iwlwifi-objs		+= iwl-dbg-tlv.o
 iwlwifi-objs		+= iwl-trans.o
@@ -28,7 +35,15 @@ iwlwifi-$(CONFIG_PCI) += pcie/ctxt-info.o pcie/ctxt-info-gen3.o pcie/trans-gen2.
 
 iwlwifi-$(CPTCFG_IWLMVM) += cfg/7000.o cfg/8000.o
 iwlwifi-$(CPTCFG_IWLMVM) += cfg/9000.o cfg/22000.o
+<<<<<<< HEAD   (e03bde FROMGIT: drm/i915/hdcp: Pin the hdcp gsc message high in ggt)
 iwlwifi-$(CPTCFG_IWLMVM) += cfg/ax210.o cfg/bz.o cfg/sc.o
+||||||| BASE
+iwlwifi-$(CPTCFG_IWLMVM) += cfg/ax210.o cfg/bz.o cfg/sc.o
+iwlwifi-$(CPTCFG_IWLMLD) += cfg/bz.o cfg/sc.o
+=======
+iwlwifi-$(CPTCFG_IWLMVM) += cfg/ax210.o cfg/bz.o cfg/sc.o cfg/dr.o
+iwlwifi-$(CPTCFG_IWLMLD) += cfg/bz.o cfg/sc.o cfg/dr.o
+>>>>>>> CHANGE (349f5f CHROMIUM: iwl7000: Merge "core93-90" driver updates)
 
 iwlwifi-$(CPTCFG_IWLWIFI_SUPPORT_DEBUG_OVERRIDES) += iwl-dbg-cfg.o
 

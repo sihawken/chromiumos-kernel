@@ -316,6 +316,10 @@ enum iwl_d3_status {
  * @STATUS_TRANS_DEAD: trans is dead - avoid any read/write operation
  * @STATUS_SUPPRESS_CMD_ERROR_ONCE: suppress "FW error in SYNC CMD" once,
  *	e.g. for testing
+ * @STATUS_IN_SW_RESET: device is undergoing reset, cleared by opmode
+ *	via iwl_trans_finish_sw_reset()
+ * @STATUS_RESET_PENDING: reset worker was scheduled, but didn't dump
+ *	the firmware state yet
  */
 enum iwl_trans_status {
 	STATUS_SYNC_HCMD_ACTIVE,
@@ -330,6 +334,8 @@ enum iwl_trans_status {
 	STATUS_TA_ACTIVE,
 	STATUS_TRANS_DEAD,
 	STATUS_SUPPRESS_CMD_ERROR_ONCE,
+	STATUS_IN_SW_RESET,
+	STATUS_RESET_PENDING,
 };
 
 static inline int
@@ -1087,6 +1093,18 @@ struct iwl_trans_txqs {
  * @reduced_cap_sku: reduced capability supported SKU
  * @no_160: device not supporting 160Mhz
  * @step_urm: STEP is in URM, no support for MCS>9 in 320 MHz
+<<<<<<< HEAD   (e03bde FROMGIT: drm/i915/hdcp: Pin the hdcp gsc message high in ggt)
+||||||| BASE
+ * @trans_specific: data for the specific transport this is allocated for/with
+=======
+ * @restart: restart worker data
+ * @restart.wk: restart worker
+ * @restart.mode: reset/restart error mode information
+ * @restart.during_reset: error occurred during previous software reset
+ * @trans_specific: data for the specific transport this is allocated for/with
+ * @dsbr_urm_fw_dependent: switch to URM based on fw settings
+ * @dsbr_urm_permanent: switch to URM permanently
+>>>>>>> CHANGE (349f5f CHROMIUM: iwl7000: Merge "core93-90" driver updates)
  */
 struct iwl_trans {
 	bool csme_own;
@@ -1112,6 +1130,9 @@ struct iwl_trans {
 	u32 sku_id[3];
 	bool reduced_cap_sku;
 	u8 no_160:1, step_urm:1;
+
+	u8 dsbr_urm_fw_dependent:1,
+	   dsbr_urm_permanent:1;
 
 	u8 rx_mpdu_cmd, rx_mpdu_cmd_hdr_size;
 
@@ -1162,6 +1183,18 @@ struct iwl_trans {
 	u8 pcie_link_speed;
 
 	struct iwl_dma_ptr invalid_tx_cmd;
+#if IS_ENABLED(CPTCFG_IWLXVT)
+	/**
+	 * @silent_mode: used for STEP debug in xvt mode
+	 */
+	bool silent_mode;
+#endif
+
+	struct {
+		struct work_struct wk;
+		struct iwl_fw_error_dump_mode mode;
+		bool during_reset;
+	} restart;
 
 	/* pointer to trans specific struct */
 	/*Ensure that this pointer will always be aligned to sizeof pointer */
@@ -1497,6 +1530,7 @@ static inline int iwl_trans_test_mode_cmd(struct iwl_trans *trans, bool enable)
 }
 #endif
 
+<<<<<<< HEAD   (e03bde FROMGIT: drm/i915/hdcp: Pin the hdcp gsc message high in ggt)
 static inline void iwl_trans_write8(struct iwl_trans *trans, u32 ofs, u8 val)
 {
 	trans->ops->write8(trans, ofs, val);
@@ -1535,6 +1569,22 @@ static inline int iwl_trans_read_mem(struct iwl_trans *trans, u32 addr,
 			BUILD_BUG_ON((bufsize) % sizeof(u32));		      \
 		iwl_trans_read_mem(trans, addr, buf, (bufsize) / sizeof(u32));\
 	} while (0)
+||||||| BASE
+#define iwl_trans_read_mem_bytes(trans, addr, buf, bufsize)		      \
+	do {								      \
+		if (__builtin_constant_p(bufsize))			      \
+			BUILD_BUG_ON((bufsize) % sizeof(u32));		      \
+		iwl_trans_read_mem(trans, addr, buf, (bufsize) / sizeof(u32));\
+	} while (0)
+=======
+#define iwl_trans_read_mem_bytes(trans, addr, buf, bufsize)	\
+	({							\
+		if (__builtin_constant_p(bufsize))		\
+			BUILD_BUG_ON((bufsize) % sizeof(u32));	\
+		iwl_trans_read_mem(trans, addr, buf,		\
+				   (bufsize) / sizeof(u32));	\
+	})
+>>>>>>> CHANGE (349f5f CHROMIUM: iwl7000: Merge "core93-90" driver updates)
 
 static inline int iwl_trans_write_imr_mem(struct iwl_trans *trans,
 					  u32 dst_addr, u64 src_addr,
@@ -1598,16 +1648,59 @@ iwl_trans_release_nic_access(struct iwl_trans *trans)
 	__release(nic_access);
 }
 
-static inline void iwl_trans_fw_error(struct iwl_trans *trans, bool sync)
+static inline void iwl_trans_schedule_reset(struct iwl_trans *trans,
+					    enum iwl_fw_error_type type)
+{
+	if (test_bit(STATUS_TRANS_DEAD, &trans->status))
+		return;
+
+	trans->restart.mode.type = type;
+	trans->restart.mode.context = IWL_ERR_CONTEXT_WORKER;
+
+	set_bit(STATUS_RESET_PENDING, &trans->status);
+
+	/*
+	 * keep track of whether or not this happened while resetting,
+	 * by the timer the worker runs it might have finished
+	 */
+	trans->restart.during_reset = test_bit(STATUS_IN_SW_RESET,
+					       &trans->status);
+	queue_work(system_unbound_wq, &trans->restart.wk);
+}
+
+static inline void iwl_trans_fw_error(struct iwl_trans *trans,
+				      enum iwl_fw_error_type type)
 {
 	if (WARN_ON_ONCE(!trans->op_mode))
 		return;
 
 	/* prevent double restarts due to the same erroneous FW */
 	if (!test_and_set_bit(STATUS_FW_ERROR, &trans->status)) {
+<<<<<<< HEAD   (e03bde FROMGIT: drm/i915/hdcp: Pin the hdcp gsc message high in ggt)
 		iwl_op_mode_nic_error(trans->op_mode, sync);
 		trans->state = IWL_TRANS_NO_FW;
+||||||| BASE
+		trans->state = IWL_TRANS_NO_FW;
+		iwl_op_mode_nic_error(trans->op_mode, sync);
+=======
+		trans->state = IWL_TRANS_NO_FW;
+		iwl_op_mode_nic_error(trans->op_mode, type);
+		iwl_trans_schedule_reset(trans, type);
+>>>>>>> CHANGE (349f5f CHROMIUM: iwl7000: Merge "core93-90" driver updates)
 	}
+}
+
+static inline void iwl_trans_opmode_sw_reset(struct iwl_trans *trans,
+					     enum iwl_fw_error_type type)
+{
+	if (WARN_ON_ONCE(!trans->op_mode))
+		return;
+
+	set_bit(STATUS_IN_SW_RESET, &trans->status);
+
+	if (!trans->op_mode->ops->sw_reset ||
+	    !trans->op_mode->ops->sw_reset(trans->op_mode, type))
+		clear_bit(STATUS_IN_SW_RESET, &trans->status);
 }
 
 static inline bool iwl_trans_fw_running(struct iwl_trans *trans)
@@ -1664,6 +1757,11 @@ static inline void iwl_trans_interrupts(struct iwl_trans *trans, bool enable)
 {
 	if (trans->ops->interrupts)
 		trans->ops->interrupts(trans, enable);
+}
+
+static inline void iwl_trans_finish_sw_reset(struct iwl_trans *trans)
+{
+	clear_bit(STATUS_IN_SW_RESET, &trans->status);
 }
 
 /*****************************************************

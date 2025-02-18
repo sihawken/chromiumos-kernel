@@ -10,10 +10,22 @@
 #include "fw/api/txq.h"
 
 /* Highest firmware API version supported */
+<<<<<<< HEAD   (e03bde FROMGIT: drm/i915/hdcp: Pin the hdcp gsc message high in ggt)
 #define IWL_BZ_UCODE_API_MAX	88
+||||||| BASE
+#define IWL_BZ_UCODE_API_MAX	94
+=======
+#define IWL_BZ_UCODE_API_MAX	96
+>>>>>>> CHANGE (349f5f CHROMIUM: iwl7000: Merge "core93-90" driver updates)
 
 /* Lowest firmware API version supported */
+<<<<<<< HEAD   (e03bde FROMGIT: drm/i915/hdcp: Pin the hdcp gsc message high in ggt)
 #define IWL_BZ_UCODE_API_MIN	80
+||||||| BASE
+#define IWL_BZ_UCODE_API_MIN	90
+=======
+#define IWL_BZ_UCODE_API_MIN	92
+>>>>>>> CHANGE (349f5f CHROMIUM: iwl7000: Merge "core93-90" driver updates)
 
 /* NVM versions */
 #define IWL_BZ_NVM_VERSION		0x0a1d

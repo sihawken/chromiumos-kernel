@@ -142,6 +142,20 @@ iwl_mvm_ftm_responder_cmd(struct iwl_mvm *mvm,
 	}
 #endif
 
+<<<<<<< HEAD   (e03bde FROMGIT: drm/i915/hdcp: Pin the hdcp gsc message high in ggt)
+||||||| BASE
+	if (cmd_ver == 10) {
+		cmd.band =
+			iwl_mvm_phy_band_from_nl80211(chandef->chan->band);
+	}
+
+=======
+	if (cmd_ver >= 10) {
+		cmd.band =
+			iwl_mvm_phy_band_from_nl80211(chandef->chan->band);
+	}
+
+>>>>>>> CHANGE (349f5f CHROMIUM: iwl7000: Merge "core93-90" driver updates)
 	/* Use a default of bss_color=1 for now */
 	if (cmd_ver == 9) {
 		cmd.cmd_valid_fields |=

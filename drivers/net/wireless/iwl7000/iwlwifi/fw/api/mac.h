@@ -16,8 +16,16 @@
 #define NUM_MAC_INDEX		(NUM_MAC_INDEX_DRIVER + 1)
 #define NUM_MAC_INDEX_CDB	(NUM_MAC_INDEX_DRIVER + 2)
 
+<<<<<<< HEAD   (e03bde FROMGIT: drm/i915/hdcp: Pin the hdcp gsc message high in ggt)
 #define IWL_MVM_STATION_COUNT_MAX	16
 #define IWL_MVM_INVALID_STA		0xFF
+||||||| BASE
+#define IWL_STATION_COUNT_MAX	16
+#define IWL_MVM_INVALID_STA		0xFF
+=======
+#define IWL_STATION_COUNT_MAX	16
+#define IWL_INVALID_STA		0xFF
+>>>>>>> CHANGE (349f5f CHROMIUM: iwl7000: Merge "core93-90" driver updates)
 
 enum iwl_ac {
 	AC_BK,

@@ -100,6 +100,7 @@ struct iwl_txf_iter_data {
  * @dump: debug dump data
  * @uats_enabled: VLP or AFC AP is enabled
  * @uats_table: AP type table
+ * @uats_valid: is AP type table valid
  * @uefi_tables_lock_status: The status of the WIFI GUID UEFI variables lock:
  *	0: Unlocked, 1 and 2: Locked.
  *	Only read the UEFI variables if locked.
@@ -177,8 +178,15 @@ struct iwl_fw_runtime {
 #ifdef CONFIG_ACPI
 	struct iwl_sar_offset_mapping_cmd sgom_table;
 	bool sgom_enabled;
+<<<<<<< HEAD   (e03bde FROMGIT: drm/i915/hdcp: Pin the hdcp gsc message high in ggt)
 	struct iwl_uats_table_cmd uats_table;
 #endif
+||||||| BASE
+	struct iwl_mcc_allowed_ap_type_cmd uats_table;
+=======
+	struct iwl_mcc_allowed_ap_type_cmd uats_table;
+	bool uats_valid;
+>>>>>>> CHANGE (349f5f CHROMIUM: iwl7000: Merge "core93-90" driver updates)
 	u8 uefi_tables_lock_status;
 	bool uats_enabled;
 };
