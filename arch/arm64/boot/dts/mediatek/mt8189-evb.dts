@@ -86,6 +86,38 @@
 	};
 };
 
+&dsi0 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+	panel1@0 {
+		compatible = "boe,tv101wum-nl6";
+		reg = <0>;
+		reset-gpios = <&pio 25 0>;
+		enable-gpios = <&pio 14 0>;
+		gate-ic = <4831>;
+		pinctrl-names = "default";
+		status = "okay";
+		port {
+			panel_in1: endpoint {
+				remote-endpoint = <&dsi_out>;
+			};
+		};
+	};
+
+	ports {
+		port {
+			dsi_out: endpoint {
+				remote-endpoint = <&panel_in1>;
+			};
+		};
+	};
+};
+
+&mipi_tx_config0 {
+	status = "okay";
+};
+
 &edp_tx {
 	pinctrl-names = "default";
 	pinctrl-0 = <&edp_gpio_def_cfg>;
