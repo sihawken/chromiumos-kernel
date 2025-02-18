@@ -20,6 +20,223 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10335f77_0b0ff8a5",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-18T01:42:52Z",
+      "side": 1,
+      "message": "These should in be in the same group as above.\n\n`#include` statements are only grouped based on the top level directory name, such as `linux`, `dt-bindings`, `drm`, `uapi`, etc..\n\nLocal header files are put last in a separate group.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c4a79a_f6f060ed",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-18T01:42:52Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tdev_WARN_ONCE(dev, \"APU start not implemented\\n\");\n```",
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e16a286_3b040f9c",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-18T01:42:52Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tdev_WARN_ONCE(dev, \"APU stop not implemented\\n\");\n```",
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4126034_271a06d5",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-18T01:42:52Z",
+      "side": 1,
+      "message": "Give a name instead of using the device node name, which would be \"remoteproc\" to be generic, thus not actually serving to be a proper name here.\n\n```suggestion\n\trproc \u003d devm_rproc_alloc(dev, \"apusys\", \u0026mtk_apu_ops, data-\u003efw_name, sizeof(struct mtk_apu));\n```",
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3133d6_38b2fdd6",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-18T01:42:52Z",
+      "side": 1,
+      "message": "This should cause the probe to fail.\n\n```suggestion\n\t\treturn dev_err_probe(dev, -ENODEV, \"failed to get mediatek,apu-power phandle\\n\");\n```",
+      "range": {
+        "startLine": 398,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 61
+      },
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05cad1dc_b47f9a4a",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-18T01:42:52Z",
+      "side": 1,
+      "message": "This is redundant.",
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e6fe3d7_d902d29f",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-18T01:42:52Z",
+      "side": 1,
+      "message": "`dev_err_probe()` already prints out the `ret` given in the second parameter as part of the log prefix, so it does not need to be included in actual error message.\n\n```suggestion\n\t\treturn dev_err_probe(dev, ret, \"failed to get mtk_apu_hw_logger device\\n\";\n```",
+      "range": {
+        "startLine": 420,
+        "startChar": 0,
+        "endLine": 421,
+        "endChar": 14
+      },
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a775ccc5_180247ad",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-18T01:42:52Z",
+      "side": 1,
+      "message": "`dev_err_probe()` already prints out the `ret` given in the second parameter as part of the log prefix, so it does not need to be included in actual error message.\n\n```suggestion\n\t\treturn dev_err_probe(dev, ret, \"failed to get mailbox regmap\\n\");\n```",
+      "range": {
+        "startLine": 427,
+        "startChar": 0,
+        "endLine": 427,
+        "endChar": 76
+      },
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "492a66aa_ba6475e3",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-18T01:42:52Z",
+      "side": 1,
+      "message": "```suggestion\n\t\treturn dev_err_probe(dev, -EOPNOTSUPP, \"mtk_apu_memmap_init is not implemented\\n\");\n```",
+      "range": {
+        "startLine": 440,
+        "startChar": 0,
+        "endLine": 441,
+        "endChar": 21
+      },
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb7c4728_fd5cf337",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-18T01:42:52Z",
+      "side": 1,
+      "message": "For consistency:\n\n```suggestion\n\tret \u003d devm_rproc_add(dev, rproc);\n```",
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7d460fd_70d3643f",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-18T01:42:52Z",
+      "side": 1,
+      "message": "Please move this to `mtk_apu_rproc.c`, and also please consider including `apu` in the variable\u0027s name.",
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2eb2180f_bcc48cbb",
         "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.h",
         "patchSetId": 8
@@ -54,6 +271,23 @@
         "endLine": 21,
         "endChar": 65
       },
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42332617_46140961",
+        "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8196_plat.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-18T01:42:52Z",
+      "side": 1,
+      "message": "This should not be hardcoded; it should be in the DT.\n\nIs this address range shared with any other device?",
       "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
