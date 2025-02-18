@@ -2058,7 +2058,7 @@ void mtk_dp_audio_mute_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encode
 				AU_EN_DP_ENCODER0_P0_FLDMASK,
 				AU_EN_DP_ENCODER0_P0_FLDMASK);
 
-		WRITE_BYTE(mtk_dp, REG_30A4_DP_ENCODER0_P0 + reg_offset, 0x1);
+		WRITE_BYTE(mtk_dp, REG_30A4_DP_ENCODER0_P0 + reg_offset, 0xF);
 	}
 }
 
