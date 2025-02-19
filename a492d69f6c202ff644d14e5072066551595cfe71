@@ -34,6 +34,24 @@
       "parentUuid": "1021c401_16743c60",
       "revId": "a492d69f6c202ff644d14e5072066551595cfe71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e460967_6edbeadf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-19T04:57:39Z",
+      "side": 1,
+      "message": "I see, then we\u0027ll need another CL (or update in this CL) for `chromiumos-mediatek-mt8196.flavour.config` so that this will take effect on Hylia with newer builds, because CL:6210223 landed just recently.",
+      "parentUuid": "0d5f296d_edbb1042",
+      "revId": "a492d69f6c202ff644d14e5072066551595cfe71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
