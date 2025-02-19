@@ -33,6 +33,24 @@
       "message": "## patchset 15\n\n1) rebase to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6275105\n\n2) fix conflict after rebase\n```\n6132516\n```\n\n3) fix gpu conflict conflict\n```\n6267921\n```\n\n4) Please help squash CL:6275106 into CL:6171911\n```\n6275106 -\u003e 6171911\n```\n\n5) update thermal driver\n```\n6140077\n```",
       "revId": "6a501346723aa1737324e8d70cfa7e78000bba35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f60dfff_4846506f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-19T09:12:26Z",
+      "side": 1,
+      "message": "Also squash CL:6275113 into CL:6140073",
+      "parentUuid": "f22fd93f_695ade8b",
+      "revId": "6a501346723aa1737324e8d70cfa7e78000bba35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
