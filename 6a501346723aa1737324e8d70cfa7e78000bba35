@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f22fd93f_695ade8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-19T08:32:57Z",
+      "side": 1,
+      "message": "Hi Sirius, please squash CL:6278264 into CL:6140069",
+      "revId": "6a501346723aa1737324e8d70cfa7e78000bba35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
