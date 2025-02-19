@@ -61,6 +61,31 @@ static int mtk_vdec_hw_prob_done(struct mtk_vcodec_dec_dev *vdec_dev)
 	return 0;
 }
 
+static void mtk_vdec_hw_write_reg_mask(void __iomem *reg_base, u32 reg_value, u32 val, u32 mask)
+{
+	void __iomem *reg_addr = reg_base + reg_value;
+	u32 reg_val;
+
+	reg_val =  readl(reg_addr);
+	reg_val &= ~mask;
+	reg_val |= (val & mask);
+	writel(reg_val, reg_addr);
+}
+
+static void mtk_vdec_hw_clean_xpc(struct mtk_vdec_hw_dev *dev)
+{
+	if (dev->main_dev->chip_name != MTK_VDEC_MT8196)
+		return;
+
+	if (dev->hw_idx == MTK_VDEC_LAT0) {
+		mtk_vdec_hw_write_reg_mask(dev->reg_base[VDEC_HW_XPC], 12, 1, 1);
+		mtk_vdec_hw_write_reg_mask(dev->reg_base[VDEC_HW_XPC], 12, 0, 1);
+	} else {
+		mtk_vdec_hw_write_reg_mask(dev->reg_base[VDEC_HW_XPC], 12, BIT(4), BIT(4));
+		mtk_vdec_hw_write_reg_mask(dev->reg_base[VDEC_HW_XPC], 12, 0, BIT(4));
+	}
+}
+
 static irqreturn_t mtk_vdec_hw_irq_handler(int irq, void *priv)
 {
 	struct mtk_vdec_hw_dev *dev = priv;
@@ -87,6 +112,8 @@ static irqreturn_t mtk_vdec_hw_irq_handler(int irq, void *priv)
 	/* clear interrupt */
 	writel(dec_done_status | VDEC_IRQ_CFG, vdec_misc_addr);
 	writel(dec_done_status & ~VDEC_IRQ_CLR, vdec_misc_addr);
+
+	mtk_vdec_hw_clean_xpc(dev);
 
 	wake_up_dec_ctx(ctx, MTK_INST_IRQ_RECEIVED, dev->hw_idx);
 
@@ -166,6 +193,7 @@ static int mtk_vdec_hw_probe(struct platform_device *pdev)
 	subdev_dev->hw_idx = hw_idx;
 	subdev_dev->main_dev = main_dev;
 	subdev_dev->reg_base[VDEC_HW_SYS] = main_dev->reg_base[VDEC_HW_SYS];
+	subdev_dev->reg_base[VDEC_HW_XPC] = main_dev->reg_base[VDEC_HW_MISC];
 	set_bit(subdev_dev->hw_idx, main_dev->subdev_bitmap);
 
 	if (IS_SUPPORT_VDEC_HW_IRQ(hw_idx)) {
