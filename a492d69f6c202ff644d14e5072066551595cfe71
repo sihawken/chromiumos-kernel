@@ -52,6 +52,24 @@
       "parentUuid": "0d5f296d_edbb1042",
       "revId": "a492d69f6c202ff644d14e5072066551595cfe71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd54b919_28759ea1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2025-02-19T20:57:19Z",
+      "side": 1,
+      "message": "Thanks for the heads up. I\u0027ve changed this CL to update chromiumos-mediatek-mt8196.flavour.config. Given we aren\u0027t using UCSI on navi, I switched that to a module",
+      "parentUuid": "1e460967_6edbeadf",
+      "revId": "a492d69f6c202ff644d14e5072066551595cfe71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
