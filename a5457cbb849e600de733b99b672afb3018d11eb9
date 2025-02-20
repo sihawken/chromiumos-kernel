@@ -16,6 +16,23 @@
       "message": "`BUG\u003db:...`",
       "revId": "a5457cbb849e600de733b99b672afb3018d11eb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68c33cbc_5d3f1c45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-20T10:28:20Z",
+      "side": 1,
+      "message": "`UPSTREAM-TASK\u003db:379036100`",
+      "revId": "a5457cbb849e600de733b99b672afb3018d11eb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
