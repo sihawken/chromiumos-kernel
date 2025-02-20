@@ -1072,7 +1072,7 @@ static int usb_serial_probe(struct usb_interface *interface,
 		INIT_WORK(&port->work, usb_serial_port_work);
 		serial->port[i] = port;
 		port->dev.parent = &interface->dev;
-		port->dev.driver = NULL;
+		WRITE_ONCE(port->dev.driver, NULL);
 		port->dev.bus = &usb_serial_bus_type;
 		port->dev.release = &usb_serial_port_release;
 		port->dev.groups = usb_serial_port_groups;

@@ -380,7 +380,7 @@ int ccwgroup_create_dev(struct device *parent, struct ccwgroup_driver *gdrv,
 	dev_set_name(&gdev->dev, "%s", dev_name(&gdev->cdev[0]->dev));
 
 	if (gdrv) {
-		gdev->dev.driver = &gdrv->driver;
+		WRITE_ONCE(gdev->dev.driver, &gdrv->driver);
 		rc = gdrv->setup ? gdrv->setup(gdev) : 0;
 		if (rc)
 			goto error;

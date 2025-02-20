@@ -546,7 +546,7 @@ static int aem_init_aem1_inst(struct aem_ipmi_data *probe, u8 module_handle)
 	data->pdev = platform_device_alloc(DRVNAME, data->id);
 	if (!data->pdev)
 		goto dev_err;
-	data->pdev->dev.driver = &aem_driver.driver;
+	WRITE_ONCE(data->pdev->dev.driver, &aem_driver.driver);
 
 	res = platform_device_add(data->pdev);
 	if (res)
@@ -688,7 +688,7 @@ static int aem_init_aem2_inst(struct aem_ipmi_data *probe,
 	data->pdev = platform_device_alloc(DRVNAME, data->id);
 	if (!data->pdev)
 		goto dev_err;
-	data->pdev->dev.driver = &aem_driver.driver;
+	WRITE_ONCE(data->pdev->dev.driver, &aem_driver.driver);
 
 	res = platform_device_add(data->pdev);
 	if (res)

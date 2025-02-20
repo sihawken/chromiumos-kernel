@@ -32,7 +32,7 @@ static int snd_soc_tplg_test_init(struct kunit *test)
 	if (!test_dev)
 		return -ENODEV;
 
-	test_dev->driver = &test_drv;
+	WRITE_ONCE(test_dev->driver, &test_drv);
 
 	return 0;
 }

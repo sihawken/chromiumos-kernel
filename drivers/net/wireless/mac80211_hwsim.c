@@ -3094,7 +3094,7 @@ static int mac80211_hwsim_new_radio(struct genl_info *info,
 		err = -ENOMEM;
 		goto failed_drvdata;
 	}
-	data->dev->driver = &mac80211_hwsim_driver.driver;
+	WRITE_ONCE(data->dev->driver, &mac80211_hwsim_driver.driver);
 	err = device_bind_driver(data->dev);
 	if (err != 0) {
 		pr_debug("mac80211_hwsim: device_bind_driver failed (%d)\n",

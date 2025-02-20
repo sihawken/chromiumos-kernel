@@ -68,6 +68,8 @@ static inline void subsys_put(struct subsys_private *sp)
 		kset_put(&sp->subsys);
 }
 
+struct subsys_private *bus_to_subsys(const struct bus_type *bus);
+
 struct driver_private {
 	struct kobject kobj;
 	struct klist klist_devices;

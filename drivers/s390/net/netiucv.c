@@ -1718,7 +1718,7 @@ static int netiucv_register_device(struct net_device *ndev)
 		 * but legitime ...).
 		 */
 		dev->release = (void (*)(struct device *))kfree;
-		dev->driver = &netiucv_driver;
+		WRITE_ONCE(dev->driver, &netiucv_driver);
 	} else
 		return -ENOMEM;
 

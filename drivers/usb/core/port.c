@@ -601,7 +601,7 @@ int usb_hub_create_port_device(struct usb_hub *hub, int port1)
 	} else
 		port_dev->dev.groups = port_dev_group;
 	port_dev->dev.type = &usb_port_device_type;
-	port_dev->dev.driver = &usb_port_driver;
+	WRITE_ONCE(port_dev->dev.driver, &usb_port_driver);
 	if (hub_is_superspeed(hub->hdev))
 		port_dev->is_superspeed = 1;
 	dev_set_name(&port_dev->dev, "%s-port%d", dev_name(&hub->hdev->dev),

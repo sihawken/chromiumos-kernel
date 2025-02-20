@@ -562,7 +562,7 @@ static void tegra_xusb_port_unregister(struct tegra_xusb_port *port)
 		usb_role_switch_unregister(port->usb_role_sw);
 		cancel_work_sync(&port->usb_phy_work);
 		usb_remove_phy(&port->usb_phy);
-		port->usb_phy.dev->driver = NULL;
+		WRITE_ONCE(port->usb_phy.dev->driver, NULL);
 	}
 
 	if (port->ops->remove)
@@ -666,9 +666,9 @@ static int tegra_xusb_setup_usb_role_switch(struct tegra_xusb_port *port)
 	 * where an optimal solution is possible with changes to USB role
 	 * switch driver.
 	 */
-	port->dev.driver = devm_kzalloc(&port->dev,
+	WRITE_ONCE(port->dev.driver, devm_kzalloc(&port->dev,
 					sizeof(struct device_driver),
-					GFP_KERNEL);
+					GFP_KERNEL));
 	if (!port->dev.driver)
 		return -ENOMEM;
 

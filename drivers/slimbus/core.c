@@ -156,7 +156,7 @@ static int slim_add_device(struct slim_controller *ctrl,
 	sbdev->dev.bus = &slimbus_bus;
 	sbdev->dev.parent = ctrl->dev;
 	sbdev->dev.release = slim_dev_release;
-	sbdev->dev.driver = NULL;
+	WRITE_ONCE(sbdev->dev.driver, NULL);
 	sbdev->ctrl = ctrl;
 	INIT_LIST_HEAD(&sbdev->stream_list);
 	spin_lock_init(&sbdev->stream_list_lock);

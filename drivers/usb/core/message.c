@@ -2089,7 +2089,7 @@ free_interfaces:
 					configuration, ifnum);
 		}
 		ACPI_COMPANION_SET(&intf->dev, ACPI_COMPANION(&dev->dev));
-		intf->dev.driver = NULL;
+		WRITE_ONCE(intf->dev.driver, NULL);
 		intf->dev.bus = &usb_bus_type;
 		intf->dev.type = &usb_if_device_type;
 		intf->dev.groups = usb_interface_groups;

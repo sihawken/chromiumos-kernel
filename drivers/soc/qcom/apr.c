@@ -454,7 +454,7 @@ static int apr_add_device(struct device *dev, struct device_node *np,
 	adev->dev.parent = dev;
 	adev->dev.of_node = np;
 	adev->dev.release = apr_dev_release;
-	adev->dev.driver = NULL;
+	WRITE_ONCE(adev->dev.driver, NULL);
 
 	spin_lock(&apr->svcs_lock);
 	ret = idr_alloc(&apr->svcs_idr, svc, svc_id, svc_id + 1, GFP_ATOMIC);

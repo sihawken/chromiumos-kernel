@@ -552,7 +552,7 @@ int usb_driver_claim_interface(struct usb_driver *driver,
 	if (!iface->authorized)
 		return -ENODEV;
 
-	dev->driver = &driver->drvwrap.driver;
+	WRITE_ONCE(dev->driver, &driver->drvwrap.driver);
 	usb_set_intfdata(iface, data);
 	iface->needs_binding = 0;
 
@@ -577,7 +577,7 @@ int usb_driver_claim_interface(struct usb_driver *driver,
 		retval = device_bind_driver(dev);
 
 	if (retval) {
-		dev->driver = NULL;
+		WRITE_ONCE(dev->driver, NULL);
 		usb_set_intfdata(iface, NULL);
 		iface->needs_remote_wakeup = 0;
 		iface->condition = USB_INTERFACE_UNBOUND;
@@ -631,7 +631,7 @@ void usb_driver_release_interface(struct usb_driver *driver,
 	} else {
 		device_lock(dev);
 		usb_unbind_interface(dev);
-		dev->driver = NULL;
+		WRITE_ONCE(dev->driver, NULL);
 		device_unlock(dev);
 	}
 }

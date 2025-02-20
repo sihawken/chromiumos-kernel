@@ -356,7 +356,7 @@ struct pnp_dev *pnp_request_card_device(struct pnp_card_link *clink,
 
 found:
 	dev->card_link = clink;
-	dev->dev.driver = &drv->link.driver;
+	WRITE_ONCE(dev->dev.driver, &drv->link.driver);
 	if (pnp_bus_type.probe(&dev->dev))
 		goto err_out;
 	if (device_bind_driver(&dev->dev))
@@ -365,7 +365,7 @@ found:
 	return dev;
 
 err_out:
-	dev->dev.driver = NULL;
+	WRITE_ONCE(dev->dev.driver, NULL);
 	dev->card_link = NULL;
 	return NULL;
 }

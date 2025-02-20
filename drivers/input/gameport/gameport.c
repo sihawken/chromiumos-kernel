@@ -215,9 +215,9 @@ static int gameport_bind_driver(struct gameport *gameport, struct gameport_drive
 {
 	int error;
 
-	gameport->dev.driver = &drv->driver;
+	WRITE_ONCE(gameport->dev.driver, &drv->driver);
 	if (drv->connect(gameport, drv)) {
-		gameport->dev.driver = NULL;
+		WRITE_ONCE(gameport->dev.driver, NULL);
 		return -ENODEV;
 	}
 
@@ -228,7 +228,7 @@ static int gameport_bind_driver(struct gameport *gameport, struct gameport_drive
 			gameport->phys, gameport->name,
 			drv->description, error);
 		drv->disconnect(gameport);
-		gameport->dev.driver = NULL;
+		WRITE_ONCE(gameport->dev.driver, NULL);
 		return error;
 	}
 

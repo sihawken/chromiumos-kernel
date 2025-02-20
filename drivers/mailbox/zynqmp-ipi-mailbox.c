@@ -489,7 +489,7 @@ static int zynqmp_ipi_mbox_probe(struct zynqmp_ipi_mbox *ipi_mbox,
 	dev_set_name(&ipi_mbox->dev, "%s", of_node_full_name(node));
 	dev_set_drvdata(&ipi_mbox->dev, ipi_mbox);
 	ipi_mbox->dev.release = zynqmp_ipi_mbox_dev_release;
-	ipi_mbox->dev.driver = &zynqmp_ipi_mbox_driver;
+	WRITE_ONCE(ipi_mbox->dev.driver, &zynqmp_ipi_mbox_driver);
 	ret = device_register(&ipi_mbox->dev);
 	if (ret) {
 		dev_err(dev, "Failed to register ipi mbox dev.\n");

@@ -387,7 +387,7 @@ static int bdc_udc_start(struct usb_gadget *gadget,
 		goto err;
 	}
 	bdc->gadget_driver = driver;
-	bdc->gadget.dev.driver = &driver->driver;
+	WRITE_ONCE(bdc->gadget.dev.driver, &driver->driver);
 err:
 	spin_unlock_irqrestore(&bdc->lock, flags);
 
@@ -403,7 +403,7 @@ static int bdc_udc_stop(struct usb_gadget *gadget)
 	spin_lock_irqsave(&bdc->lock, flags);
 	bdc_stop(bdc);
 	bdc->gadget_driver = NULL;
-	bdc->gadget.dev.driver = NULL;
+	WRITE_ONCE(bdc->gadget.dev.driver, NULL);
 	spin_unlock_irqrestore(&bdc->lock, flags);
 
 	return 0;
