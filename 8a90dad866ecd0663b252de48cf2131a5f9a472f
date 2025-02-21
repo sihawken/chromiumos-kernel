@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f7acdc_2d513689",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-02-21T05:25:11Z",
+      "side": 1,
+      "message": "It is rate limted, see drivers/md/dm-verity-target.c +132. fio was set with a queue depth of 32, so plenty of ios got fail. In real life, I don\u0027t expect some many ios in the queue.",
+      "parentUuid": "3d925589_d894c066",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 94
+      },
+      "revId": "8a90dad866ecd0663b252de48cf2131a5f9a472f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00bbd3b8_3049d7ff",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-21T05:20:43Z",
       "side": 1,
       "message": "Would userspace always get EIO for this request?\n\nIf I\u0027m reading https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v6.6/kernel/reboot.c;l\u003d285 correctly, it looks like the system_state is set _before_ the device becomes offline. Is there a window where invalid accesses to disk can masquerade as a \"system_shutting_down\" transient error?",
+      "range": {
+        "startLine": 829,
+        "startChar": 30,
+        "endLine": 829,
+        "endChar": 50
+      },
+      "revId": "8a90dad866ecd0663b252de48cf2131a5f9a472f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54508686_27df68b3",
+        "filename": "drivers/md/dm-verity-target.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-02-21T05:25:11Z",
+      "side": 1,
+      "message": "If the error is not transient (not a transport error), we panic as usual.\nWe still return `status`, see \n`bio-\u003ebi_status` in drivers/md/dm-verity-target.c +831.",
+      "parentUuid": "00bbd3b8_3049d7ff",
       "range": {
         "startLine": 829,
         "startChar": 30,
