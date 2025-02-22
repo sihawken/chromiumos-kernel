@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58cd2a71_c4cd5c46",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-02-22T02:04:33Z",
+      "side": 1,
+      "message": "0 means success, and return to break the while.",
+      "parentUuid": "f8383afc_d9ed57da",
+      "range": {
+        "startLine": 377,
+        "startChar": 3,
+        "endLine": 377,
+        "endChar": 12
+      },
+      "revId": "2d13aa63402810ef066fe131d991fb3149a18312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcb23108_46b45079",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
         "patchSetId": 2
@@ -72,6 +96,30 @@
       "writtenOn": "2025-02-17T06:14:02Z",
       "side": 1,
       "message": "`if (ret)`",
+      "range": {
+        "startLine": 382,
+        "startChar": 4,
+        "endLine": 382,
+        "endChar": 13
+      },
+      "revId": "2d13aa63402810ef066fe131d991fb3149a18312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c7e9ee_11d51a7c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-02-22T02:04:33Z",
+      "side": 1,
+      "message": "0 means success, and return to break the while.",
+      "parentUuid": "bcb23108_46b45079",
       "range": {
         "startLine": 382,
         "startChar": 4,
@@ -107,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f867affd_b8217001",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-02-22T02:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3ae715a_c3256ff7",
+      "range": {
+        "startLine": 398,
+        "startChar": 11,
+        "endLine": 398,
+        "endChar": 39
+      },
+      "revId": "2d13aa63402810ef066fe131d991fb3149a18312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef72f2a8_a2ad7b78",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
         "patchSetId": 2
@@ -118,6 +190,30 @@
       "writtenOn": "2025-02-17T06:14:02Z",
       "side": 1,
       "message": "failed",
+      "range": {
+        "startLine": 610,
+        "startChar": 39,
+        "endLine": 610,
+        "endChar": 44
+      },
+      "revId": "2d13aa63402810ef066fe131d991fb3149a18312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e437243_bef94426",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-02-22T02:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef72f2a8_a2ad7b78",
       "range": {
         "startLine": 610,
         "startChar": 39,
@@ -153,6 +249,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43681f31_caf14de7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-02-22T02:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7339cac_ab5ebfc3",
+      "range": {
+        "startLine": 620,
+        "startChar": 1,
+        "endLine": 620,
+        "endChar": 5
+      },
+      "revId": "2d13aa63402810ef066fe131d991fb3149a18312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e20a460_d0c81f6d",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
         "patchSetId": 2
@@ -164,6 +284,30 @@
       "writtenOn": "2025-02-17T06:14:02Z",
       "side": 1,
       "message": "so only update vaule when `mtk_dp_hdcp1x_enable()` succeeded...? But previously it was `if (ret)`?",
+      "range": {
+        "startLine": 624,
+        "startChar": 1,
+        "endLine": 624,
+        "endChar": 10
+      },
+      "revId": "2d13aa63402810ef066fe131d991fb3149a18312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72cea556_27c25382",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-02-22T02:04:33Z",
+      "side": 1,
+      "message": "yes. Success means change, and update is needed",
+      "parentUuid": "7e20a460_d0c81f6d",
       "range": {
         "startLine": 624,
         "startChar": 1,
@@ -199,6 +343,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13d40619_b02057f0",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-02-22T02:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ca8e092_5271f5c1",
+      "range": {
+        "startLine": 88,
+        "startChar": 11,
+        "endLine": 88,
+        "endChar": 39
+      },
+      "revId": "2d13aa63402810ef066fe131d991fb3149a18312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d1bf862_0c807dc2",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
         "patchSetId": 2
@@ -210,6 +378,30 @@
       "writtenOn": "2025-02-17T06:14:02Z",
       "side": 1,
       "message": "this is reused several time in this func, so use a variable to hold it",
+      "range": {
+        "startLine": 181,
+        "startChar": 7,
+        "endLine": 182,
+        "endChar": 36
+      },
+      "revId": "2d13aa63402810ef066fe131d991fb3149a18312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af8ead48_d620b3d9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-02-22T02:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d1bf862_0c807dc2",
       "range": {
         "startLine": 181,
         "startChar": 7,
@@ -245,6 +437,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3873d12_ceb366e2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-02-22T02:04:33Z",
+      "side": 1,
+      "message": "ret \u003c 0 means fail. if ret \u003d\u003d write len means success",
+      "parentUuid": "0ecdb0c3_84a65654",
+      "range": {
+        "startLine": 809,
+        "startChar": 5,
+        "endLine": 809,
+        "endChar": 12
+      },
+      "revId": "2d13aa63402810ef066fe131d991fb3149a18312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72fb8a10_abacc693",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
         "patchSetId": 2
@@ -262,6 +478,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c963b757_40bccdad",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-02-22T02:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72fb8a10_abacc693",
+      "revId": "2d13aa63402810ef066fe131d991fb3149a18312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99d7b055_b3eea881",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
         "patchSetId": 2
@@ -273,6 +507,30 @@
       "writtenOn": "2025-02-17T06:14:02Z",
       "side": 1,
       "message": "redundant else, drop",
+      "range": {
+        "startLine": 1005,
+        "startChar": 1,
+        "endLine": 1005,
+        "endChar": 5
+      },
+      "revId": "2d13aa63402810ef066fe131d991fb3149a18312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0845d04b_3a829f0c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-02-22T02:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99d7b055_b3eea881",
       "range": {
         "startLine": 1005,
         "startChar": 1,
@@ -308,6 +566,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ebf5896_d6234a92",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-02-22T02:04:33Z",
+      "side": 1,
+      "message": "Success means change, and update is needed",
+      "parentUuid": "41d5a657_710bf044",
+      "range": {
+        "startLine": 1009,
+        "startChar": 1,
+        "endLine": 1009,
+        "endChar": 10
+      },
+      "revId": "2d13aa63402810ef066fe131d991fb3149a18312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "133e0dcb_9de5d2e8",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
         "patchSetId": 2
@@ -319,6 +601,30 @@
       "writtenOn": "2025-02-17T06:14:02Z",
       "side": 1,
       "message": "dumb question: so this means MTK DP HDCP has to disable-and-reenable if not all videos are disabled?",
+      "range": {
+        "startLine": 848,
+        "startChar": 0,
+        "endLine": 851,
+        "endChar": 29
+      },
+      "revId": "2d13aa63402810ef066fe131d991fb3149a18312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9199cf7d_85fbdf47",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-02-22T02:04:33Z",
+      "side": 1,
+      "message": "yes. We need to do RE-HDCP for updating the stream_id and content_type for the actual stream(one or two)",
+      "parentUuid": "133e0dcb_9de5d2e8",
       "range": {
         "startLine": 848,
         "startChar": 0,
@@ -354,6 +660,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c1215a6_87ddd8ff",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4188,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-02-22T02:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12615271_dc549fbb",
+      "range": {
+        "startLine": 4186,
+        "startChar": 1,
+        "endLine": 4188,
+        "endChar": 47
+      },
+      "revId": "2d13aa63402810ef066fe131d991fb3149a18312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70d03073_fd062659",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
         "patchSetId": 2
@@ -365,6 +695,24 @@
       "writtenOn": "2025-02-17T06:14:02Z",
       "side": 1,
       "message": "BTW I don\u0027t see any spinlock or something to ensure this check is really \"atomic\", are you sure this is safe and race-free?",
+      "revId": "2d13aa63402810ef066fe131d991fb3149a18312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeb16e39_677b4958",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4368,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-02-22T02:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70d03073_fd062659",
       "revId": "2d13aa63402810ef066fe131d991fb3149a18312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
