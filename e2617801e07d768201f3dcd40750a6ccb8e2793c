@@ -16,6 +16,23 @@
       "message": "Verified by following the TEST procedure in the patch.\n\nThanks in advance!",
       "revId": "e2617801e07d768201f3dcd40750a6ccb8e2793c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba5c593_d4c63bd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1467080
+      },
+      "writtenOn": "2025-02-22T01:09:53Z",
+      "side": 1,
+      "message": "Adding Shyam and Lalith since I think the other reviewers are either unavailable or no longer active on CrOS.",
+      "revId": "e2617801e07d768201f3dcd40750a6ccb8e2793c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
