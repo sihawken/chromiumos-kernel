@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ef12491_c107bf5a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-22T17:30:16Z",
+      "side": 1,
+      "message": "I\u0027d simplify the loop as:\n\n```\nfor (i \u003d 0; i \u003c tries; i++) {\n\tret \u003d drm_dp_dpcd_read(\u0026mtk_dp-\u003eaux, DP_AUX_HDCP_RI_PRIME, value, DRM_HDCP_RI_LEN);\n\tif (ret \u003c 0) {\n\t\tdev_dbg(mtk_dp-\u003edev, \"[HDCP1.X] R0 check FAIL, Rx_R0:0x%x, 0x%x, retry\\n\",\n\t\t\tvalue[0x1], value[0x0]);\n\t\tmdelay(5);\n\t\tcontinue;\n\t}\n\n\tret \u003d tee_compare_r0(id, hdcp_info, value, DRM_HDCP_RI_LEN);\n\tif (!ret)\n\t\treturn ret;\n}\n```",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 0
+      },
+      "revId": "7b51415cfd59e3de3fd1b4083fa297c26f84e308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eda03f0f_73cd0506",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4204,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-22T17:30:16Z",
+      "side": 1,
+      "message": "You did mtk_dp_hdcp_update_value() when auth status is zero before, but not anymore now.\n\nJust to be clear that the behavior changed here, but fine if it\u0027s intended.",
+      "range": {
+        "startLine": 4201,
+        "startChar": 0,
+        "endLine": 4204,
+        "endChar": 35
+      },
+      "revId": "7b51415cfd59e3de3fd1b4083fa297c26f84e308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
