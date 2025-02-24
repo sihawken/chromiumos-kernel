@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8d941bd_38326310",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-02-24T15:54:02Z",
+      "side": 1,
+      "message": "if failed to tee_compare_r0, it need to delay 5ms and try again too.",
+      "parentUuid": "6ef12491_c107bf5a",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 0
+      },
+      "revId": "7b51415cfd59e3de3fd1b4083fa297c26f84e308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eda03f0f_73cd0506",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
         "patchSetId": 3
@@ -60,6 +84,30 @@
       "writtenOn": "2025-02-22T17:30:16Z",
       "side": 1,
       "message": "You did mtk_dp_hdcp_update_value() when auth status is zero before, but not anymore now.\n\nJust to be clear that the behavior changed here, but fine if it\u0027s intended.",
+      "range": {
+        "startLine": 4201,
+        "startChar": 0,
+        "endLine": 4204,
+        "endChar": 35
+      },
+      "revId": "7b51415cfd59e3de3fd1b4083fa297c26f84e308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eab2a229_3739b85a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4204,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-02-24T15:54:02Z",
+      "side": 1,
+      "message": "It means no change when go to end with auth status as zero, and no need to update value again.",
+      "parentUuid": "eda03f0f_73cd0506",
       "range": {
         "startLine": 4201,
         "startChar": 0,
