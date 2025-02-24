@@ -16,6 +16,23 @@
       "message": "## patchset 16\n1) rebase tot onto aedaad1d8f146e42d22b114f4557a3c6f2c00a1d\n2) Squash CL:6278264 into CL:6140069\n3) squash CL:6275113 into CL:6140073",
       "revId": "ffc810ea0d36d25164d2f195c31b219676f98f54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "244ee401_8a22a05f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-02-24T03:51:39Z",
+      "side": 1,
+      "message": "Hi Jason, Please help to squash CL:6267958 into CL:6171911",
+      "revId": "ffc810ea0d36d25164d2f195c31b219676f98f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
