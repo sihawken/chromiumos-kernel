@@ -730,6 +730,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a1d45dd_8a975178",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-02-24T16:19:01Z",
+      "side": 1,
+      "message": "sorry, we have changed it to be \"Failed to\". Could you tell us which print errno should be correct? thank you.",
+      "parentUuid": "9b5a5173_e1e30c23",
+      "revId": "2d13aa63402810ef066fe131d991fb3149a18312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99d7b055_b3eea881",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
         "patchSetId": 2
