@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf6adb8_666ca3e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2025-02-24T09:31:08Z",
+      "side": 1,
+      "message": "hi Pin-yen, we need pick the CL to patchset to verify CPFE image, please help to add it. thanks a lot",
+      "revId": "3790fe71e20d912da5f7f5a3d743130b1156c9a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
