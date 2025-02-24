@@ -4472,10 +4472,12 @@ static void mtk_dp_encoder_enable_v2(struct drm_encoder *encoder)
 	mtk_con = encoder_to_mtk_con(encoder, DRM_DP_SST);
 	if (!mtk_con)
 		return;
+    
+    mdelay(200);
 
 	mtk_dp = mtk_con->mtk_dp;
 
-	dev_err(mtk_dp->dev, "encoder[%d] enable", mtk_con->encoder_id);
+	dev_err(mtk_dp->dev, "yuting mdelay (200) encoder[%d] enable", mtk_con->encoder_id);
 
 	if (!mtk_dp->training_info.cable_plug_in || !mtk_dp->dp_ready) {
 		dev_err(mtk_dp->dev, "encoder[%d] cable_plug_in:%d, dp_ready:%d",

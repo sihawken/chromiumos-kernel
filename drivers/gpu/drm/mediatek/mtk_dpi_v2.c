@@ -849,14 +849,16 @@ static void mtk_dpi_bridge_pre_enable_v2(struct drm_bridge *bridge)
 
 	mtk_dpi_power_on_v2(dpi);
 	mtk_dpi_set_display_mode_v2(dpi, &dpi->mode);
+    
+    dev_err(dpi->dev, "yuting mtk_dpi_bridge_pre_enable_v2\n");
+    mtk_dpi_enable_v2(dpi);
 }
 
 static void mtk_dpi_bridge_enable_v2(struct drm_bridge *bridge)
 {
 	struct mtk_dpi *dpi = bridge_to_dpi_v2(bridge);
 
-	dev_err(dpi->dev, "dpi enabled\n");
-	mtk_dpi_enable_v2(dpi);
+	dev_err(dpi->dev, "yuting mtk_dpi_bridge_enable_v2 dpi enabled\n");
 }
 
 static enum drm_mode_status
