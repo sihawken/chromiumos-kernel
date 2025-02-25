@@ -12,7 +12,7 @@
 
 static struct apummu_plat mt8196_drv = {
 	.slb_wait_time                   = 0,
-	.is_general_SLB_support          = true,
+	.is_general_SLB_support          = false,
 	.alloc_DRAM_FB_in_session_create = false,
 };
 
