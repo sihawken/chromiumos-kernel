@@ -48,6 +48,7 @@
 #include <linux/sched/mm.h>
 #include <trace/events/block.h>
 #include <linux/fscrypt.h>
+#include <linux/sched/sysctl.h>
 
 #include "internal.h"
 
@@ -119,7 +120,17 @@ EXPORT_SYMBOL(buffer_check_dirty_writeback);
  */
 void __wait_on_buffer(struct buffer_head * bh)
 {
-	wait_on_bit_io(&bh->b_state, BH_Lock, TASK_UNINTERRUPTIBLE);
+	/* Prevent hang_check timer from firing at us during very long I/O */
+	unsigned long timeout = sysctl_hung_task_timeout_secs * HZ / 2;
+
+	if (timeout) {
+		while (wait_on_bit_timeout(&bh->b_state, BH_Lock,
+					   TASK_UNINTERRUPTIBLE,
+					   timeout))
+			;
+	} else {
+		wait_on_bit_io(&bh->b_state, BH_Lock, TASK_UNINTERRUPTIBLE);
+	}
 }
 EXPORT_SYMBOL(__wait_on_buffer);
 
