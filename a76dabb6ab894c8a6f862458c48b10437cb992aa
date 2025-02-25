@@ -61,6 +61,97 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ac84052_e3185b28",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-25T09:42:56Z",
+      "side": 1,
+      "message": "Use the correct type.\n\n```suggestion\n\tstruct iommu_domain *domain \u003d iommu_get_domain_for_dev(apu-\u003edev);\n```",
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d89f0cbc_d6fbb134",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-25T09:42:56Z",
+      "side": 1,
+      "message": "This is wrong. `code_buf` is carved out from `apu_sec_mem_base`, which itself is ioremapped.\n\nSince this is carved out from another memory block, it should not be freed here.",
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "450d84fa_d3868758",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-25T09:42:56Z",
+      "side": 1,
+      "message": "Use the correct type.\n\n```suggestion\n\tstruct iommu_domain *domain;\n```",
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "936981a3_20568237",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-25T09:42:56Z",
+      "side": 1,
+      "message": "Please don\u0027t do explicit cast to drop the `__iomem` qualifier. It is there to denote I/O mapping which may not support unaligned accesses or byte accesses, so access should be done through the special accessors.\n\nBTW, please run `sparse` check to identify address space (`__iomem` vs normal pointers) mismatches.",
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9f9aba9_290e497f",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-25T09:42:56Z",
+      "side": 1,
+      "message": "Shouldn\u0027t there be a branch to handle the `bypass_iommu \u003d\u003d true` case?\n\nOtherwise this ends up passing the uninitialized `domain` to `iommu_map()`.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 15
+      },
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74c4a79a_f6f060ed",
         "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
         "patchSetId": 8
@@ -87,6 +178,23 @@
         "id": 1511663
       },
       "writtenOn": "2025-02-18T01:42:52Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tdev_WARN_ONCE(dev, \"APU stop not implemented\\n\");\n```",
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4beeed11_db632b9e",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-25T09:42:56Z",
       "side": 1,
       "message": "```suggestion\n\t\tdev_WARN_ONCE(dev, \"APU stop not implemented\\n\");\n```",
       "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
@@ -255,6 +363,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec5acf35_2488ea3a",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-25T09:42:56Z",
+      "side": 1,
+      "message": "I think I meant `mtk_apu_rproc.h`.",
+      "parentUuid": "a7d460fd_70d3643f",
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2eb2180f_bcc48cbb",
         "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.h",
         "patchSetId": 8
@@ -346,6 +472,160 @@
         "endLine": 62,
         "endChar": 2
       },
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69fd4837_88452765",
+        "filename": "include/linux/remoteproc/mtk_apu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-25T09:42:56Z",
+      "side": 1,
+      "message": "This is from `ioremap_wc()` and it should still have the `__iomem` qualifier.\n\n```suggestion\n\tvoid __iomem *md32_tcm;\n```",
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74f38c1f_3196fde9",
+        "filename": "include/linux/remoteproc/mtk_apu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-25T09:42:56Z",
+      "side": 1,
+      "message": "This is unused?",
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "899921d3_4638061c",
+        "filename": "include/linux/remoteproc/mtk_apu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-25T09:42:56Z",
+      "side": 1,
+      "message": "This is from `ioremap()` and seems like an actual register.\n\n```suggestion\n\tvoid __iomem *apu_infra_hwsem;\n```",
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eabaa78f_3b097b44",
+        "filename": "include/linux/remoteproc/mtk_apu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-25T09:42:56Z",
+      "side": 1,
+      "message": "This is physical address.\n\n```suggestion\n\tphys_addr_t apusys_sec_mem_start;\n```",
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f050d297_fae1f640",
+        "filename": "include/linux/remoteproc/mtk_apu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-25T09:42:56Z",
+      "side": 1,
+      "message": "This is size.\n\n```suggestion\n\tsize_t apusys_sec_mem_size;\n```",
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "213ec7b6_d868a871",
+        "filename": "include/linux/remoteproc/mtk_apu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-25T09:42:56Z",
+      "side": 1,
+      "message": "This is currently from `ioremap_wc()`. It should have `__iomem`.",
+      "fixSuggestions": [
+        {
+          "fixId": "83b7cfff_6f82d115",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/linux/remoteproc/mtk_apu.h",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "\tvoid *__iomem *code_buf;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e73e7b9_d2aad334",
+        "filename": "include/linux/remoteproc/mtk_apu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-25T09:42:56Z",
+      "side": 1,
+      "message": "Use the correct type. Should be `phys_addr_t`.\n\n```suggestion\n\tphys_addr_t resv_mem_pa;\n```",
+      "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16ed1dea_727e8148",
+        "filename": "include/linux/remoteproc/mtk_apu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-25T09:42:56Z",
+      "side": 1,
+      "message": "This is returned from `ioremap()` family, so it should have `__iomem` qualifier.\n\n```suggestion\n\tvoid __iomem *resv_mem_va;\n```\n\nIf you want to use it like a normal pointer without `__iomem`, you should use `memremap()` instead, provided that the reserved memory is guaranteed to be in DRAM.",
       "revId": "a76dabb6ab894c8a6f862458c48b10437cb992aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
