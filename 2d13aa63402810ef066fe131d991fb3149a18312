@@ -748,6 +748,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cb25c9d_9316b221",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-25T01:31:29Z",
+      "side": 1,
+      "message": "Oh I mean print the returned error values as well: `dev_err(mtk_dp-\u003edev, \"[HDCP2.X] Failed to write seq_num_m: %d\\n\", ret);`",
+      "parentUuid": "4a1d45dd_8a975178",
+      "revId": "2d13aa63402810ef066fe131d991fb3149a18312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99d7b055_b3eea881",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
         "patchSetId": 2
