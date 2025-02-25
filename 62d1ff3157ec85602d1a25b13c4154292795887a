@@ -33,6 +33,24 @@
       "message": "Hi Jason -- Please help to pick CL:6284408 and CL:6284409 to ToT. Thanks!",
       "revId": "62d1ff3157ec85602d1a25b13c4154292795887a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac6f9d86_7e68f723",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-25T09:40:55Z",
+      "side": 1,
+      "message": "Also squash CL:6298216 into CL:6171911",
+      "parentUuid": "6026d6d0_cc199017",
+      "revId": "62d1ff3157ec85602d1a25b13c4154292795887a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
