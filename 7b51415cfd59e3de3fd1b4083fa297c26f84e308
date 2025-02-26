@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8afd1e11_0a687889",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-02-26T11:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42852e1a_b74de93f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "7b51415cfd59e3de3fd1b4083fa297c26f84e308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ef12491_c107bf5a",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Yeah I missed mdelay()... silly bug\n\nMaybe this instead. Anyway I prefer not to have goto just within the loop and the manual `i++`:\n\n```\nfor (int i \u003d 0; i \u003c tries; i++) {\n    ret \u003d drm_dp_dpcd_read(\u0026mtk_dp-\u003eaux, DP_AUX_HDCP_RI_PRIME, value, DRM_HDCP_RI_LEN);\n    if (ret \u003e\u003d 0) {\n        ret \u003d tee_compare_r0(id, hdcp_info, value, DRM_HDCP_RI_LEN);\n        if (!ret)\n            return ret;\n    }\n    \n    dev_dbg(mtk_dp-\u003edev, \"[HDCP1.X] R0 check FAIL, Rx_R0:0x%x, 0x%x, retry\\n\",\n            value[0x1], value[0x0]);\n    mdelay(5);\n}\n```",
       "parentUuid": "d8d941bd_38326310",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 0
+      },
+      "revId": "7b51415cfd59e3de3fd1b4083fa297c26f84e308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f141473_8eca6fa6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-02-26T11:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e08a811b_b124a4e1",
       "range": {
         "startLine": 372,
         "startChar": 0,
