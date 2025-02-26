@@ -2407,7 +2407,7 @@ static void anx7625_bridge_atomic_enable(struct drm_bridge *bridge,
 							     bridge->encoder);
 	if (!connector)
 		return;
-
+	drm_connector_attach_content_protection_property(connector, true);
 	anx7625_hdcp_key_probe(ctx);
 
 	pm_runtime_get_sync(dev);
