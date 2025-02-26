@@ -63,6 +63,24 @@
       "message": "This goes against the API:\n\n```\nThe display pipe (i.e. clocks and timing signals) feeding this bridge\nwill not yet be running when this callback is called. The bridge must\nnot enable the display link feeding the next bridge in the chain (if\nthere is one) when this callback is called.\n```",
       "revId": "98b05c61557776d956479a88e1def629db193e71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76ea3fb6_58e62e43",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi_v2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-26T04:30:35Z",
+      "side": 1,
+      "message": "Why is the delay not simply added to `mtk_dpi_bridge_enable_v2()`?",
+      "parentUuid": "c57b1314_2f2baed9",
+      "revId": "98b05c61557776d956479a88e1def629db193e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
