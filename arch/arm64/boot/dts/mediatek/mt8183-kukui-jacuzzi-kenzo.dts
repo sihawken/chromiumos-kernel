@@ -21,6 +21,7 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&touchscreen_pins>;
 
+<<<<<<< HEAD   (21097c CHROMIUM: config: base: Add DM_DEFAULT_KEY)
 		interrupt-parent = <&pio>;
 		interrupts-extended = <&pio 155 IRQ_TYPE_LEVEL_LOW>;
 
@@ -31,4 +32,11 @@
 
 &i2c2 {
 	mediatek,default-timing-adjust;
+=======
+		interrupts-extended = <&pio 155 IRQ_TYPE_LEVEL_LOW>;
+
+		post-power-on-delay-ms = <70>;
+		hid-descr-addr = <0x0001>;
+	};
+>>>>>>> BRANCH (4b07fe Linux 6.12.13)
 };

@@ -14,7 +14,10 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&touchscreen_pins>;
 
+<<<<<<< HEAD   (21097c CHROMIUM: config: base: Add DM_DEFAULT_KEY)
 		interrupt-parent = <&pio>;
+=======
+>>>>>>> BRANCH (4b07fe Linux 6.12.13)
 		interrupts-extended = <&pio 155 IRQ_TYPE_LEVEL_LOW>;
 
 		post-power-on-delay-ms = <70>;

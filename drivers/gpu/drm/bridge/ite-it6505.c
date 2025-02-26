@@ -317,8 +317,11 @@
 #define MAX_EQ_LEVEL 0x03
 #define AUX_WAIT_TIMEOUT_MS 15
 #define AUX_FIFO_MAX_SIZE 16
+<<<<<<< HEAD   (21097c CHROMIUM: config: base: Add DM_DEFAULT_KEY)
 #define AUX_I2C_MAX_SIZE 4
 #define AUX_I2C_DEFER_RETRY 4
+=======
+>>>>>>> BRANCH (4b07fe Linux 6.12.13)
 #define PIXEL_CLK_DELAY 1
 #define PIXEL_CLK_INVERSE 0
 #define ADJUST_PHASE_THRESHOLD 80000
