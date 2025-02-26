@@ -69,6 +69,24 @@
       "parentUuid": "ac6f9d86_7e68f723",
       "revId": "62d1ff3157ec85602d1a25b13c4154292795887a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aa5d9ee_81ac07f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-02-26T03:54:25Z",
+      "side": 1,
+      "message": "Also squash CL:6301757 into CL:6171911. Thanks!",
+      "parentUuid": "541b2ee8_67716aad",
+      "revId": "62d1ff3157ec85602d1a25b13c4154292795887a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
