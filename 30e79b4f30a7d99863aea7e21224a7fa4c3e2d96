@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2628777f_3554f423",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2025-02-26T07:22:01Z",
+      "side": 1,
+      "message": "## patchset 19\n1) rebase tot onto e6d3a459a5e1ca70a6330fd8620b07d48d7f9c7e\n2) pick CL:6284408 and CL:6284409\n3) squash CL:6301757 into CL:6171911\n4) squash CL:6275840 into CL:6140051\n5) replace CL:6253459 with CL:6299680 and CL:6299681",
+      "revId": "30e79b4f30a7d99863aea7e21224a7fa4c3e2d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
