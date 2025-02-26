@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc8ab89_8bcc156b",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-afe-pcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4689,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-26T14:58:11Z",
+      "side": 1,
+      "message": "nit: `if ((status_mcu \u0026 (0x1 \u003c\u003c i)) || (cus_status_mcu \u0026 0x1)) {`",
+      "range": {
+        "startLine": 4689,
+        "startChar": 2,
+        "endLine": 4689,
+        "endChar": 56
+      },
+      "revId": "1bb1df74e0c8ee5e4e5a9520e0dc82fcdf8084ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
