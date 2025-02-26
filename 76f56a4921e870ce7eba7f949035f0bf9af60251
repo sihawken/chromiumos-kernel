@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfed865d_8127224a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2025-02-26T03:48:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1980fdab_63ae224e",
+      "range": {
+        "startLine": 933,
+        "startChar": 1,
+        "endLine": 933,
+        "endChar": 10
+      },
+      "revId": "76f56a4921e870ce7eba7f949035f0bf9af60251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d982381c_cb81c5ff",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-26T03:40:44Z",
       "side": 1,
       "message": "pins-eject",
+      "range": {
+        "startLine": 934,
+        "startChar": 2,
+        "endLine": 934,
+        "endChar": 6
+      },
+      "revId": "76f56a4921e870ce7eba7f949035f0bf9af60251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "020a3b22_2ee609e7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2025-02-26T03:48:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d982381c_cb81c5ff",
       "range": {
         "startLine": 934,
         "startChar": 2,
