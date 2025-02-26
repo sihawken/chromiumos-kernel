@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "470eb6f8_fb918978",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-02-26T03:52:36Z",
+      "side": 1,
+      "message": "This fits in the previous line. The line limit is 72 characters for Gerrit.",
+      "revId": "fb56920ab37abeb1cb73561d8520ec41423cecd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bab0bf3_0f960d4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-02-26T03:52:36Z",
+      "side": 1,
+      "message": "We only need one s-o-b tag.",
+      "revId": "fb56920ab37abeb1cb73561d8520ec41423cecd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
