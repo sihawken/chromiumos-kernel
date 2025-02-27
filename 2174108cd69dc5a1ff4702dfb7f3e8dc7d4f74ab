@@ -16,6 +16,23 @@
       "message": "Leave to others for a second look",
       "revId": "2174108cd69dc5a1ff4702dfb7f3e8dc7d4f74ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2efd1278_bca6cd58",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-27T08:34:26Z",
+      "side": 1,
+      "message": "Maybe not important, but I noticed that originally the last parameter is HDCP_NONE when `enable` is false. Hence, maybe the correct way is \n\n```suggestion\n\t\tret \u003d tee_hdcp_update_encrypt(DP_SST_ENCODER_PORT, hdcp_info, enable, enable ? HDCP_V1 ? HDCP_NONE);\n```",
+      "revId": "2174108cd69dc5a1ff4702dfb7f3e8dc7d4f74ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
