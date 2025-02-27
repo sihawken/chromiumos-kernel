@@ -16,6 +16,24 @@
       "message": "just out of cursioty, Why not put this `dev-\u003ehif_idle \u003d true;` in mt7925u_suspend/mt7925_pci_suspend?",
       "revId": "ee423fd1336fbc80336fec22a56511db2ef30c57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0741211a_5cf2c61f",
+        "filename": "drivers/net/wireless/mediatek/mt76/mt7925/mcu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-02-27T08:56:21Z",
+      "side": 1,
+      "message": "Since this CL is for factory branch, suggest to leave comments on the main branch and tag owners.\n\nFrom what I\u0027ve awared, separate hif_idle handling is the one which cause the suspend failure.\n\n```\nThe WiFi firmware\u0027s traffic not idle indication does\nnot need to be tied to suspend. \n```",
+      "parentUuid": "ebd8ec54_38454d6e",
+      "revId": "ee423fd1336fbc80336fec22a56511db2ef30c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
