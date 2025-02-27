@@ -52,6 +52,24 @@
       "parentUuid": "0741211a_5cf2c61f",
       "revId": "ee423fd1336fbc80336fec22a56511db2ef30c57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4179fcc_26764872",
+        "filename": "drivers/net/wireless/mediatek/mt76/mt7925/mcu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-02-27T09:28:40Z",
+      "side": 1,
+      "message": "Thanks! Since unresolve comments will block CQ, please feel free to drop comments on original CL.",
+      "parentUuid": "82693a1a_78ebc97f",
+      "revId": "ee423fd1336fbc80336fec22a56511db2ef30c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
