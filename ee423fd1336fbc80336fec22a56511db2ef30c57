@@ -34,6 +34,24 @@
       "parentUuid": "ebd8ec54_38454d6e",
       "revId": "ee423fd1336fbc80336fec22a56511db2ef30c57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82693a1a_78ebc97f",
+        "filename": "drivers/net/wireless/mediatek/mt76/mt7925/mcu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-02-27T09:04:11Z",
+      "side": 1,
+      "message": "I have no concen given this CL will/should go for upstream review/feedback. And already R+1, we can land it to the factory brnach w/o any issue.",
+      "parentUuid": "0741211a_5cf2c61f",
+      "revId": "ee423fd1336fbc80336fec22a56511db2ef30c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
