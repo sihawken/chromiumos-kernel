@@ -199,6 +199,7 @@ enum dp_video_mode {
 enum dp_source_type {
 	DP_SRC_DPINTF,
 	DP_SRC_DVO,
+	DP_SRC_PG,
 };
 
 union dp_misc {

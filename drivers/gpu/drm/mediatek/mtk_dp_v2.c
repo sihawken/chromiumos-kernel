@@ -100,6 +100,7 @@
 #define MAX_PHYD_REG_RANG			0x1500
 #define MST_HPD_EVENT_HANDLE_TIMES		200
 #define MTK_DP_SIP_ATF_VIDEO_UNMUTE		BIT(5)
+#define ENABLE_INTERNAL_PTG_TEST	TRUE
 
 static struct mtk_dp *g_mtk_dp;
 
@@ -3672,6 +3673,20 @@ static void mtk_dp_set_output_timing_v2(struct mtk_dp *mtk_dp, const enum dp_enc
 	mtk_dp_msa_set_v2(mtk_dp, encoder_id);
 }
 
+#if (ENABLE_INTERNAL_PTG_TEST)
+void mtk_dp_mvid_set_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, bool enable)
+{
+	u32 reg_offset = DP_REG_OFFSET(encoder_id);
+
+	if (enable)
+		WRITE_BYTE_MASK(mtk_dp, REG_300C_DP_ENCODER0_P0 + 1 + reg_offset,
+				BIT(4), BIT(6) | BIT(5) | BIT(4));
+	else
+		WRITE_BYTE_MASK(mtk_dp, REG_300C_DP_ENCODER0_P0 + 1 + reg_offset,
+				0, BIT(6) | BIT(5) | BIT(4));
+}
+#endif
+
 static void mtk_dp_video_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id);
 static void mtk_dp_set_dp_out_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
@@ -3689,6 +3704,14 @@ static void mtk_dp_set_dp_out_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id
 		mtk_dp_pg_enable_v2(mtk_dp, encoder_id, false);
 		dev_dbg(mtk_dp->dev, "Set DVO output\n");
 		break;
+
+#if (ENABLE_INTERNAL_PTG_TEST)
+	case DP_SRC_PG:
+		mtk_dp_pg_enable_v2(mtk_dp, encoder_id, true);
+		mtk_dp_mvid_set_v2(mtk_dp, encoder_id, false);
+		dev_info(mtk_dp->dev, "Set Pattern Gen output\n");
+		break;
+#endif
 
 	default:
 		dev_dbg(mtk_dp->dev, "not valid input_src\n");
@@ -3750,30 +3773,48 @@ static void mtk_dp_video_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 
 	mtk_dp_mn_overwrite_v2(mtk_dp, encoder_id, false, 0x0, 0x8000);
 
-	vm.hactive = mtk_dp->mode[encoder_id].hdisplay;
-	vm.hfront_porch = mtk_dp->mode[encoder_id].hsync_start - mtk_dp->mode[encoder_id].hdisplay;
-	vm.hsync_len = mtk_dp->mode[encoder_id].hsync_end - mtk_dp->mode[encoder_id].hsync_start;
-	vm.hback_porch = mtk_dp->mode[encoder_id].htotal - mtk_dp->mode[encoder_id].hsync_end;
-	vm.vactive = mtk_dp->mode[encoder_id].vdisplay;
-	vm.vfront_porch = mtk_dp->mode[encoder_id].vsync_start - mtk_dp->mode[encoder_id].vdisplay;
-	vm.vsync_len = mtk_dp->mode[encoder_id].vsync_end - mtk_dp->mode[encoder_id].vsync_start;
-	vm.vback_porch = mtk_dp->mode[encoder_id].vtotal - mtk_dp->mode[encoder_id].vsync_end;
-	vm.pixelclock = mtk_dp->mode[encoder_id].clock * 1000;
 
-	dp_timing->frame_rate = mtk_dp->mode[encoder_id].clock * 1000 /
-				mtk_dp->mode[encoder_id].htotal / mtk_dp->mode[encoder_id].vtotal;
-	dp_timing->htt = mtk_dp->mode[encoder_id].htotal;
-	dp_timing->hbp = vm.hback_porch;
-	dp_timing->hsw = vm.hsync_len;
-	dp_timing->hsp = mtk_dp->mode[encoder_id].flags & DRM_MODE_FLAG_PHSYNC;
-	dp_timing->hfp = vm.hfront_porch;
-	dp_timing->hde = vm.hactive;
-	dp_timing->vtt = mtk_dp->mode[encoder_id].vtotal;
-	dp_timing->vbp = vm.vback_porch;
-	dp_timing->vsw = vm.vsync_len;
-	dp_timing->vsp = mtk_dp->mode[encoder_id].flags & DRM_MODE_FLAG_PVSYNC;
-	dp_timing->vfp = vm.vfront_porch;
-	dp_timing->vde = vm.vactive;
+	if (ENABLE_INTERNAL_PTG_TEST) {
+		//test with FHD timing
+		dp_timing->frame_rate = 60;
+		dp_timing->htt = 2200;
+		dp_timing->hbp = 148;
+		dp_timing->hsw = 44;
+		dp_timing->hsp = 0;
+		dp_timing->hfp = 88;
+		dp_timing->hde = 1920;
+		dp_timing->vtt = 1125;
+		dp_timing->vbp = 36;
+		dp_timing->vsw = 5;
+		dp_timing->vsp = 0;
+		dp_timing->vfp = 4;
+		dp_timing->vde = 1080;
+	} else {
+		vm.hactive = mtk_dp->mode[encoder_id].hdisplay;
+		vm.hfront_porch = mtk_dp->mode[encoder_id].hsync_start - mtk_dp->mode[encoder_id].hdisplay;
+		vm.hsync_len = mtk_dp->mode[encoder_id].hsync_end - mtk_dp->mode[encoder_id].hsync_start;
+		vm.hback_porch = mtk_dp->mode[encoder_id].htotal - mtk_dp->mode[encoder_id].hsync_end;
+		vm.vactive = mtk_dp->mode[encoder_id].vdisplay;
+		vm.vfront_porch = mtk_dp->mode[encoder_id].vsync_start - mtk_dp->mode[encoder_id].vdisplay;
+		vm.vsync_len = mtk_dp->mode[encoder_id].vsync_end - mtk_dp->mode[encoder_id].vsync_start;
+		vm.vback_porch = mtk_dp->mode[encoder_id].vtotal - mtk_dp->mode[encoder_id].vsync_end;
+		vm.pixelclock = mtk_dp->mode[encoder_id].clock * 1000;
+
+		dp_timing->frame_rate = mtk_dp->mode[encoder_id].clock * 1000 /
+					mtk_dp->mode[encoder_id].htotal / mtk_dp->mode[encoder_id].vtotal;
+		dp_timing->htt = mtk_dp->mode[encoder_id].htotal;
+		dp_timing->hbp = vm.hback_porch;
+		dp_timing->hsw = vm.hsync_len;
+		dp_timing->hsp = mtk_dp->mode[encoder_id].flags & DRM_MODE_FLAG_PHSYNC;
+		dp_timing->hfp = vm.hfront_porch;
+		dp_timing->hde = vm.hactive;
+		dp_timing->vtt = mtk_dp->mode[encoder_id].vtotal;
+		dp_timing->vbp = vm.vback_porch;
+		dp_timing->vsw = vm.vsync_len;
+		dp_timing->vsp = mtk_dp->mode[encoder_id].flags & DRM_MODE_FLAG_PVSYNC;
+		dp_timing->vfp = vm.vfront_porch;
+		dp_timing->vde = vm.vactive;
+	}
 
 	dev_dbg(mtk_dp->dev, "frame_rate:%d\n", dp_timing->frame_rate);
 	dev_dbg(mtk_dp->dev, "htt:%d\n", dp_timing->htt);
@@ -4044,6 +4085,10 @@ static void mtk_dp_init_variable_v2(struct mtk_dp *mtk_dp)
 	mtk_dp->training_info.phy_status = HPD_INITIAL_STATE;
 	mtk_dp->training_info.cable_plug_in = false;
 	for (encoder_id = 0; encoder_id < mtk_dp->data->encoder_num; encoder_id++) {
+		if (ENABLE_INTERNAL_PTG_TEST) {
+			mtk_dp->info[encoder_id].input_src = DP_SRC_PG;
+			mtk_dp->info[encoder_id].pattern_gen = TRUE;
+		}
 		mtk_dp->info[encoder_id].depth = DP_COLOR_DEPTH_8BIT;
 		memset(&mtk_dp->info[encoder_id].dp_output_timing, 0,
 		       sizeof(struct dp_timing_parameter));
