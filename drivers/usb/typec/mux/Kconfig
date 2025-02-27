@@ -46,4 +46,11 @@ config TYPEC_MUX_NB7VPQ904M
 	  Say Y or M if your system has a On Semiconductor NB7VPQ904M Type-C
 	  redriver chip found on some devices with a Type-C port.
 
+config TYPEC_MUX_USB_DP_SELECTOR
+	tristate "driver for DP and USB select"
+	help
+	  Say Y or M if your USB IP needs to use internal mux to support DPOC
+	  functionality. It can support TypeC forward and reverse insertion,
+	  as well as USB and DP selection.
+
 endmenu

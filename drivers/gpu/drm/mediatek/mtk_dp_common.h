@@ -417,6 +417,7 @@ struct mtk_dp {
 	struct dp_phy_parameter phy_params[DP_PHY_LEVEL_COUNT];
 
 	bool swap_enable;
+	bool phy_flip_enable;
 	bool need_debounce;
 
 	bool init_property;

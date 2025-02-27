@@ -101,6 +101,8 @@
 #define MST_HPD_EVENT_HANDLE_TIMES		200
 #define MTK_DP_SIP_ATF_VIDEO_UNMUTE		BIT(5)
 
+static struct mtk_dp *g_mtk_dp;
+
 enum aux_reply_cmd {
 	AUX_REPLY_ACK = 0x00,
 	AUX_DPCD_NACK = BIT(0),
@@ -262,6 +264,12 @@ enum dp_video_mute {
 	DP_VIDEO_UNMUTE = 1,
 	DP_VIDEO_MUTE = 2,
 };
+
+enum dp_port_enum_2c {
+	DP_PORT_ENUM_C0 = 0,
+	DP_PORT_ENUM_C1 = 1,
+};
+
 
 union dp_rx_audio_chsts {
 	struct{
@@ -840,22 +848,40 @@ static ssize_t mtk_dp_aux_transfer_v2(struct drm_dp_aux *mtk_aux,
 	return ret;
 }
 
-void mtk_dp_aux_swap_enable_v2(struct mtk_dp *mtk_dp)
+bool mtk_dp_aux_swap_enable_v2(struct mtk_dp *mtk_dp)
 {
+	if (!mtk_dp) {
+		if (!g_mtk_dp)
+			return false;
+		else
+			mtk_dp = g_mtk_dp;
+	}
+
 	WRITE_2BYTE_MASK(mtk_dp, REG_360C_AUX_TX_P0,
 			 1 << AUX_SWAP_AUX_TX_P0_FLDMASK_POS,
 			 AUX_SWAP_AUX_TX_P0_FLDMASK);
 	WRITE_BYTE_MASK(mtk_dp, REG_3680_AUX_TX_P0,
 			1 << AUX_SWAP_TX_AUX_TX_P0_FLDMASK_POS,
 			AUX_SWAP_TX_AUX_TX_P0_FLDMASK);
+
+	return true;
 }
 
-void mtk_dp_aux_swap_disable_v2(struct mtk_dp *mtk_dp)
+bool mtk_dp_aux_swap_disable_v2(struct mtk_dp *mtk_dp)
 {
+	if (!mtk_dp) {
+		if (!g_mtk_dp)
+			return false;
+		else
+			mtk_dp = g_mtk_dp;
+	}
+
 	WRITE_2BYTE_MASK(mtk_dp, REG_360C_AUX_TX_P0, 0,
 			 AUX_SWAP_AUX_TX_P0_FLDMASK);
 	WRITE_2BYTE_MASK(mtk_dp, REG_3680_AUX_TX_P0, 0,
 			 AUX_SWAP_TX_AUX_TX_P0_FLDMASK);
+
+	return true;
 }
 
 static void mtk_dp_aux_setting_v2(struct mtk_dp *mtk_dp)
@@ -3136,7 +3162,7 @@ static void mtk_dp_phy_4lane_disable_v2(struct mtk_dp *mtk_dp)
 	}
 }
 
-void mtk_dp_phy_flip_enable_v2(struct mtk_dp *mtk_dp)
+static	void mtk_dp_phy_flip_enable_v2(struct mtk_dp *mtk_dp)
 {
 	u32 tmp;
 
@@ -3151,7 +3177,7 @@ void mtk_dp_phy_flip_enable_v2(struct mtk_dp *mtk_dp)
 	tmp |= mtk_dp->data->phy_flip_ctrl_bit;
 	writel(tmp, mtk_dp->phy_mux_regs);
 
-	dev_dbg(mtk_dp->dev, "Swap enable\n");
+	dev_info(mtk_dp->dev, "flip Swap enable\n");
 }
 
 void mtk_dp_phy_flip_disable_v2(struct mtk_dp *mtk_dp)
@@ -3169,7 +3195,7 @@ void mtk_dp_phy_flip_disable_v2(struct mtk_dp *mtk_dp)
 	tmp &= ~mtk_dp->data->phy_flip_ctrl_bit;
 	writel(tmp, mtk_dp->phy_mux_regs);
 
-	dev_dbg(mtk_dp->dev, "Swap disable\n");
+	dev_info(mtk_dp->dev, "flip Swap disable\n");
 }
 
 static void mtk_dp_phy_set_param_v2(struct mtk_dp *mtk_dp)
@@ -3196,10 +3222,31 @@ static void mtk_dp_phy_set_param_v2(struct mtk_dp *mtk_dp)
 	}
 }
 
+void mtk_dp_set_2c_switch(struct mtk_dp *mtk_dp)
+{
+	u32 tmp;
+	tmp = readl(mtk_dp->phy_mux_regs);
+	tmp &= mtk_dp->data->phy_flip_ctrl_bit;
+	tmp = (tmp >> 7);
+	if (tmp ==DP_PORT_ENUM_C0){
+		mtk_dp->phy_flip_enable = false;
+		mtk_dp->swap_enable = false;
+	}else{
+		mtk_dp->phy_flip_enable = true;
+		mtk_dp->swap_enable = false;
+	}
+	dev_info(g_mtk_dp->dev, "[dptx]%s,switch to c%d\n",__func__, tmp);
+
+	dev_info(mtk_dp->dev, "phy_flip_enable:%d, swap_enable:%d\n",mtk_dp->phy_flip_enable,mtk_dp->swap_enable);
+
+}
+
 static void mtk_dp_phy_setting_v2(struct mtk_dp *mtk_dp)
 {
-	if(mtk_dp->data->phy_patch)
-		mtk_dp->data->phy_patch(mtk_dp);
+	mtk_dp_set_2c_switch(mtk_dp);
+
+	dev_dbg(mtk_dp->dev, "phy_flip_enable:%d, aux_swap:%d\n",
+		mtk_dp->phy_flip_enable, mtk_dp->swap_enable);
 
 	/* step1: phy init */
 	if (mtk_dp->training_info.max_link_lane_count == DP_4LANE)
@@ -3207,12 +3254,16 @@ static void mtk_dp_phy_setting_v2(struct mtk_dp *mtk_dp)
 	else
 		mtk_dp_phy_4lane_disable_v2(mtk_dp);
 
-	if (mtk_dp->swap_enable)
+	if (mtk_dp->phy_flip_enable)
 		mtk_dp_phy_flip_enable_v2(mtk_dp);
 	else
 		mtk_dp_phy_flip_disable_v2(mtk_dp);
 
 	mtk_dp_phy_set_param_v2(mtk_dp);
+
+	if(mtk_dp->data->phy_patch)
+		mtk_dp->data->phy_patch(mtk_dp);
+
 	/* step2: phy power ON */
 	mtk_dp_phy_power_on_v2(mtk_dp);
 }
@@ -4922,6 +4973,7 @@ static int mtk_dp_bridge_attach_v2(struct drm_bridge *bridge,
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge_v2(bridge);
 	int ret;
 
+	dev_info(g_mtk_dp->dev, "mtk_dp_bridge_attach_v2");
 	mtk_dp->drm_dev = bridge->dev;
 
 	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)) {
@@ -6217,6 +6269,7 @@ static int mtk_drm_dp_probe_v2(struct platform_device *pdev)
 	if (!mtk_dp)
 		return -ENOMEM;
 
+	g_mtk_dp = mtk_dp;
 	memset(mtk_dp, 0, sizeof(struct mtk_dp));
 	mtk_dp->id = 0x0;
 	mtk_dp->dev = dev;
