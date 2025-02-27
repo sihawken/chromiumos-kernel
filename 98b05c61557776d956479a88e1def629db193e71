@@ -81,6 +81,24 @@
       "parentUuid": "c57b1314_2f2baed9",
       "revId": "98b05c61557776d956479a88e1def629db193e71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16edf225_acde8be3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi_v2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-02-27T08:09:20Z",
+      "side": 1,
+      "message": "refactor will fix temporary solution",
+      "parentUuid": "76ea3fb6_58e62e43",
+      "revId": "98b05c61557776d956479a88e1def629db193e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
