@@ -16,6 +16,46 @@
       "message": "Please add `UPSTREAM-TASK` as well.",
       "revId": "90086efb90d9fcd99c5441e310abfc2d776ee024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ec8bcfa_ebd33924",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-27T06:39:27Z",
+      "side": 1,
+      "message": "Do you also need to add enable/disable operations to the suspend and resume callbacks?",
+      "revId": "90086efb90d9fcd99c5441e310abfc2d776ee024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d14d00ba_499bba90",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-27T06:39:27Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 1238,
+        "startChar": 0,
+        "endLine": 1238,
+        "endChar": 1
+      },
+      "revId": "90086efb90d9fcd99c5441e310abfc2d776ee024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
