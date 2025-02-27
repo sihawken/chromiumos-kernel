@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e6a548d_69cb8e33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-02-27T10:18:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b9f3550_8fde2474",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "e5bbe35a32a1f7192ab2bfe6ea94949bd247bb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f0dff6a_8ef8c403",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-27T09:07:58Z",
       "side": 1,
       "message": "```suggestion\n\nSigned-off-by: Yu-ting Wei \u003cyu-ting.wei@mediatek.corp-partner.google.com\u003e\n```",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 73
+      },
+      "revId": "e5bbe35a32a1f7192ab2bfe6ea94949bd247bb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0da250b3_d6835db3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-02-27T10:18:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f0dff6a_8ef8c403",
       "range": {
         "startLine": 18,
         "startChar": 0,
