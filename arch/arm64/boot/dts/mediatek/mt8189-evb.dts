@@ -435,6 +435,10 @@
 	};
 };
 
+&usb_dp_selector{
+	status = "okay";
+};
+
 &xhci0{
 	vbus-supply = <&usb_p0_vbus>;
 	status = "okay";
