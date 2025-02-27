@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "68b25c7e_f887eb28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2025-02-27T04:29:02Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8721811964659374673) is being automatically retried for the following reasons:\n- Some child builders are now retryable:cq-orchestrator\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "c5df8457c454730ba503c3b4623fe27e0ed39f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "91779dd4_0ef8efc2",
         "filename": "drivers/media/usb/uvc/uvcvideo.h",
         "patchSetId": 1
