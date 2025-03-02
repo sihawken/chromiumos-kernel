@@ -3,6 +3,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "688703f1_cb0725cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-02T15:57:45Z",
+      "side": 1,
+      "message": "`:`, don\u0027t use `-` as delimiter in the title",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "90086efb90d9fcd99c5441e310abfc2d776ee024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e5fb943_c3b15d27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-02T15:57:45Z",
+      "side": 1,
+      "message": "nit: drop `.`",
+      "range": {
+        "startLine": 7,
+        "startChar": 71,
+        "endLine": 7,
+        "endChar": 72
+      },
+      "revId": "90086efb90d9fcd99c5441e310abfc2d776ee024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9955a553_a892b3ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-02T15:57:45Z",
+      "side": 1,
+      "message": "Describe which exact elan trackpad model that requires the second power supply so people can check the schmetics when needed",
+      "revId": "90086efb90d9fcd99c5441e310abfc2d776ee024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3afea445_a4450872",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -37,6 +100,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3fcf7ad6_6a408392",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-02T15:57:45Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this break other devices that only requires `vcc-supply`? it feels like you either (1) use `devm_regulator_get_optional()` instead, or (2) add a new compatible for the new elan product, and only get/enable/disable vccio for that compatible.",
+      "revId": "90086efb90d9fcd99c5441e310abfc2d776ee024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d14d00ba_499bba90",
         "filename": "drivers/input/mouse/elan_i2c_core.c",
         "patchSetId": 1
@@ -54,6 +134,23 @@
         "endLine": 1238,
         "endChar": 1
       },
+      "revId": "90086efb90d9fcd99c5441e310abfc2d776ee024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93113910_6fde1927",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-02T15:57:45Z",
+      "side": 1,
+      "message": "Add comment to tell why a 20 ms sleep is needed here",
       "revId": "90086efb90d9fcd99c5441e310abfc2d776ee024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
