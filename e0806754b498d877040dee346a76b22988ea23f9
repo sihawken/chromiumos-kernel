@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ad2681b_14bccbac",
+        "filename": "net/vmw_vsock/virtio_transport_common.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2025-03-03T18:07:54Z",
+      "side": 1,
+      "message": "This \"skb\" looks like it should be \"pkt\" instead on 5.4 based on other usage of `virtio_transport_reset_no_sock()` in this function.",
+      "range": {
+        "startLine": 1006,
+        "startChar": 36,
+        "endLine": 1006,
+        "endChar": 39
+      },
+      "revId": "e0806754b498d877040dee346a76b22988ea23f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
