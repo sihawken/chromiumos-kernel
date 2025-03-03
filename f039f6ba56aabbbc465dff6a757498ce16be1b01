@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db8b481b_a14bdcd7",
+        "filename": "drivers/regulator/mt6373-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-03T14:33:22Z",
+      "side": 0,
+      "message": "Make a separate CL for the PMIC driver change. The driver change must not be in a dts CL.",
+      "revId": "f039f6ba56aabbbc465dff6a757498ce16be1b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "817c9dcb_57b75289",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-03T14:33:22Z",
+      "side": 1,
+      "message": "Please don\u0027t leave commit message empty even it\u0027s just a workaround...\n\nThis is a shared kernel repo, not just for Rauru and not just me checking the patches, so ALWAYS provide proper information so that people know why a patch is needed, what should be reviewed, and when we can remove the workaround.\n\ne.g.\nElan trackpad model xxxxx requires two power supplies, which are vcn33-2 and vfp on Navi. Furthermore, the vcn33-2 rail must be powered on before vfp rail to meet the mentioned trackpad\u0027s power-on sequence.\n\nModify the PMIC rail probe sequence so that vfp is probed after vcn33-2 as a workaround before we have proper elan driver support. The lines with TODO comment should be reverted after having the mentioned elan driver fix.",
+      "revId": "54093bd08b017a570dc44b230aa1f8b8e9852d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "dad5eea1_9018328c",
@@ -14,6 +31,23 @@
       "writtenOn": "2025-03-03T08:30:51Z",
       "side": 1,
       "message": "hi Fei,\n\nSince navi PVT build is coming, we decide to apply this pmic changes as temporary solution.  We will change this back and commit correct dts after Elan driver is ready.\n\nPlease advise, thanks.",
+      "revId": "54093bd08b017a570dc44b230aa1f8b8e9852d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3b52133_3c3d34c0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-03T14:33:22Z",
+      "side": 1,
+      "message": "Again:\n```\n\u0026mt6373_vfp {\n    compatible \u003d \"regulator-fixed\";\n    regulator-name \u003d \"pp3300_vfp\";\n    ...\n};\n```",
       "revId": "54093bd08b017a570dc44b230aa1f8b8e9852d6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
