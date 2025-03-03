@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "291c6068_45fca622",
+        "filename": "net/core/flow_dissector.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2025-03-03T09:08:00Z",
+      "side": 1,
+      "message": "[83d85bb0](https://gitlab.com/linux-kernel/stable/-/commit/83d85bb069152b790caad905fa53e6d50cd3734d) added this struct flow_dissector_key_ports_range; it is not present in the upstream 5.4 LTS kernel. \n\nThe buggy commit is present in the 5.4 kernel upstream branch - [71bc12b1](https://gitlab.com/linux-kernel/stable/-/commit/71bc12b1fb4afedf52d558a2cfb351f68831caeb); However, this patch fixing the buggy patch isn\u0027t tagged for stable release.",
+      "range": {
+        "startLine": 708,
+        "startChar": 8,
+        "endLine": 708,
+        "endChar": 38
+      },
+      "revId": "93a2033393090a9369ad1a87db5ff5fee84db3e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
