@@ -239,7 +239,6 @@ static int lo_write_bvec(struct file *file, struct bio_vec *bvec, loff_t *ppos)
 	ssize_t bw;
 
 	iov_iter_bvec(&i, ITER_SOURCE, bvec, 1, bvec->bv_len);
-
 	file_start_write(file);
 	bw = vfs_iter_write(file, &i, ppos, 0);
 	file_end_write(file);
@@ -261,6 +260,9 @@ static int lo_write_simple(struct loop_device *lo, struct request *rq,
 	struct bio_vec bvec;
 	struct req_iterator iter;
 	int ret = 0;
+
+	// Fallocate() space apriori for the request.
+	lo_fallocate(lo->lo_backing_file, rq, &pos, 0);
 
 	rq_for_each_segment(bvec, rq, iter) {
 		ret = lo_write_bvec(lo->lo_backing_file, &bvec, &pos);
@@ -400,8 +402,11 @@ static int lo_rw_aio(struct loop_device *lo, struct loop_cmd *cmd,
 	int nr_bvec = 0;
 	int ret;
 
-	rq_for_each_bvec(tmp, rq, rq_iter)
+	rq_for_each_bvec(tmp, rq, rq_iter) {
 		nr_bvec++;
+		if (rw == ITER_SOURCE)
+			lo_fallocate(lo->lo_backing_file, rq, &pos, 0);
+	}
 
 	if (rq->bio != rq->biotail) {
 
@@ -2131,7 +2136,7 @@ static int loop_control_remove(int idx)
 		pr_warn_once("deleting an unspecified loop device is not supported.\n");
 		return -EINVAL;
 	}
-		
+
 	/* Hide this loop device for serialization. */
 	ret = mutex_lock_killable(&loop_ctl_mutex);
 	if (ret)
