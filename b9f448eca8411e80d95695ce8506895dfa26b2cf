@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39636479_3b6cdb71",
+        "filename": "drivers/regulator/mt6373-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 3808292
+      },
+      "writtenOn": "2025-03-03T08:30:51Z",
+      "side": 0,
+      "message": "We use this as temporary solution, and will change this back once Elan driver is ready.",
+      "parentUuid": "fe9c40cf_1f649b81",
+      "revId": "b9f448eca8411e80d95695ce8506895dfa26b2cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd097c8f_60ef5ff2",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-17T07:16:28Z",
       "side": 0,
       "message": "same, don\u0027t change the order.",
+      "revId": "b9f448eca8411e80d95695ce8506895dfa26b2cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9234e4e_b04152e6",
+        "filename": "include/linux/regulator/mt6373-regulator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3808292
+      },
+      "writtenOn": "2025-03-03T08:30:51Z",
+      "side": 0,
+      "message": "We use this as temporary solution, and will change this back once Elan driver is ready.",
+      "parentUuid": "dd097c8f_60ef5ff2",
       "revId": "b9f448eca8411e80d95695ce8506895dfa26b2cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

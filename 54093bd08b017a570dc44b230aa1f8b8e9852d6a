@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dad5eea1_9018328c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3808292
+      },
+      "writtenOn": "2025-03-03T08:30:51Z",
+      "side": 1,
+      "message": "hi Fei,\n\nSince navi PVT build is coming, we decide to apply this pmic changes as temporary solution.  We will change this back and commit correct dts after Elan driver is ready.\n\nPlease advise, thanks.",
+      "revId": "54093bd08b017a570dc44b230aa1f8b8e9852d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

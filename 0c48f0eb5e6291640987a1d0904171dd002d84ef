@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2043f786_d22d9274",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 3808292
+      },
+      "writtenOn": "2025-03-03T08:30:51Z",
+      "side": 1,
+      "message": "We will use post-power-on-delay-ms on Focal touchpad node.  And this will be committed in next version after Elan driver is released.",
+      "parentUuid": "f2e96d87_057bc43f",
+      "revId": "0c48f0eb5e6291640987a1d0904171dd002d84ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "005ac66b_b5e601d6",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "... and if the regulator is 1.8V then the name should be `pp1800_vfp` instead.",
       "parentUuid": "005ac66b_b5e601d6",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 25
+      },
+      "revId": "0c48f0eb5e6291640987a1d0904171dd002d84ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5354dd9a_f822f753",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 3808292
+      },
+      "writtenOn": "2025-03-03T08:30:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "930ca1ff_cc985931",
       "range": {
         "startLine": 207,
         "startChar": 0,
