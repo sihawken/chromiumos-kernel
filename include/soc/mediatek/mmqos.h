@@ -41,13 +41,9 @@ void mtk_mmqos_wait_throttle_done(void);
 s32 mtk_mmqos_set_hrt_bw(enum hrt_type type, u32 bw);
 s32 mtk_mmqos_get_hrt_ratio(enum hrt_type type);
 s32 mtk_mmqos_get_avail_hrt_bw(enum hrt_type type);
-s32 mtk_mmqos_register_bw_throttle_notifier(struct notifier_block *nb);
-s32 mtk_mmqos_unregister_bw_throttle_notifier(struct notifier_block *nb);
 s32 mtk_mmqos_hrt_scen(enum hrt_scen, bool is_start);
 s32 mtk_mmqos_system_qos_update(unsigned short qos_status);
 void mtk_mmqos_is_dualpipe_enable(bool is_enable);
-void mtk_mmqos_set_md_type(u32 md_type);
-s32 mtk_mmqos_get_cam_hrt(void);
 #else
 static inline void mtk_mmqos_wait_throttle_done(void)
 {
@@ -68,16 +64,6 @@ static inline s32 mtk_mmqos_get_avail_hrt_bw(enum hrt_type type)
 	return -1;
 }
 
-static inline s32 mtk_mmqos_register_bw_throttle_notifier(struct notifier_block *nb)
-{
-	return 0;
-}
-
-static inline s32 mtk_mmqos_unregister_bw_throttle_notifier(struct notifier_block *nb)
-{
-	return 0;
-}
-
 static inline s32 mtk_mmqos_hrt_scen(enum hrt_scen, bool is_start)
 {
 	return 0;
@@ -92,14 +78,6 @@ static inline void mtk_mmqos_is_dualpipe_enable(bool is_enable)
 {
 }
 
-static inline void mtk_mmqos_set_md_type(u32 md_type)
-{
-}
-
-static inline s32 mtk_mmqos_get_cam_hrt(void)
-{
-	return 0;
-}
 #endif
 
 #endif /* MTK_MMQOS_H */

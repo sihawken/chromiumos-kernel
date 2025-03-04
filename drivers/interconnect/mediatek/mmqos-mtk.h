@@ -8,6 +8,7 @@
 
 #include <linux/kernel.h>
 #include <linux/notifier.h>
+#include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include <linux/workqueue.h>
 #include <soc/mediatek/mmqos.h>
@@ -22,7 +23,13 @@
 #define MMQOS_MAX_REPORT_LARB_NUM     (13)
 #define MMQOS_MAX_DISP_VIRT_LARB_NUM  (3)
 #define RECORD_NUM                    (10)
-#define TRACE_MSG_LEN	              1024
+#define TRACE_MSG_LEN                 1024
+
+#define MAX_RECORD_COMM_NUM           (2)
+#define MAX_RECORD_PORT_NUM           (9)
+#define MAX_RECORD_LARB_NUM           (50)
+#define MAX_BW_VALUE_NUM              (24)
+#define MAX_REG_VALUE_NUM             (8)
 
 enum {
 	MD_SCEN_NONE,
@@ -33,37 +40,17 @@ struct hrt_record {
 	u8 idx;
 	u64 time[RECORD_NUM];
 	u32 avail_hrt[RECORD_NUM];
-	u32 cam_max_hrt[RECORD_NUM];
-	u32 cam_hrt[RECORD_NUM];
 	struct mutex lock;
-};
-
-struct cam_hrt_record {
-	u8 idx;
-	u64 time[RECORD_NUM];
-	u32 cam_max_hrt[RECORD_NUM];
 };
 
 struct mmqos_hrt {
 	u32 hrt_bw[HRT_TYPE_NUM];
 	u32 hrt_ratio[HRT_TYPE_NUM];
 	u32 hrt_total_bw;
-	u32 cam_max_bw;
-	u32 cam_occu_bw;
 	u32 md_speech_bw[4];
 	u32 emi_ratio;
 	bool blocking;
-	bool cam_bw_inc;
-	struct delayed_work work;
-	struct blocking_notifier_head hrt_bw_throttle_notifier;
-	atomic_t lock_count;
-	wait_queue_head_t hrt_wait;
-	struct mutex blocking_lock;
-	bool in_speech;
-	u8 md_type;
-	u8 md_scen;
 	struct hrt_record hrt_rec;
-	struct cam_hrt_record cam_hrt_rec;
 };
 
 struct mmqos_base_node {
@@ -145,7 +132,6 @@ struct mtk_mmqos_desc {
 	const u32 dual_pipe_larbs[MMQOS_MAX_DUAL_PIPE_LARB_NUM];
 	const u8 comm_port_channels[MMQOS_MAX_COMM_NUM][MMQOS_MAX_COMM_PORT_NUM];
 	const u8 comm_port_hrt_types[MMQOS_MAX_COMM_NUM][MMQOS_MAX_COMM_PORT_NUM];
-	const u8 md_scen;
 	const u32 mmqos_state;
 	const u32 report_bw_larbs[MMQOS_MAX_REPORT_LARB_NUM];
 	const u32 report_bw_real_larbs[MMQOS_MAX_REPORT_LARB_NUM];
@@ -153,8 +139,117 @@ struct mtk_mmqos_desc {
 	const u32 freq_mode;
 };
 
+struct last_record {
+	u64 larb_port_update_time;
+	u32 larb_port_node_id;
+	u32 larb_port_avg_bw;
+	u32 larb_port_peak_bw;
+	u64 larb_update_time;
+	u32 larb_node_id;
+	u32 larb_avg_bw;
+	u32 larb_peak_bw;
+};
+
+struct comm_port_bw_record {
+	u8 idx[MAX_RECORD_COMM_NUM][MAX_RECORD_PORT_NUM];
+	u64 time[MAX_RECORD_COMM_NUM][MAX_RECORD_PORT_NUM][RECORD_NUM];
+	u32 larb_id[MAX_RECORD_COMM_NUM][MAX_RECORD_PORT_NUM][RECORD_NUM];
+	u32 avg_bw[MAX_RECORD_COMM_NUM][MAX_RECORD_PORT_NUM][RECORD_NUM];
+	u32 peak_bw[MAX_RECORD_COMM_NUM][MAX_RECORD_PORT_NUM][RECORD_NUM];
+	u32 l_avg_bw[MAX_RECORD_COMM_NUM][MAX_RECORD_PORT_NUM][RECORD_NUM];
+	u32 l_peak_bw[MAX_RECORD_COMM_NUM][MAX_RECORD_PORT_NUM][RECORD_NUM];
+};
+
+struct chn_bw_record {
+	u8 idx[MAX_RECORD_COMM_NUM][MMQOS_COMM_CHANNEL_NUM];
+	u64 time[MAX_RECORD_COMM_NUM][MMQOS_COMM_CHANNEL_NUM][RECORD_NUM];
+	u32 srt_r_bw[MAX_RECORD_COMM_NUM][MMQOS_COMM_CHANNEL_NUM][RECORD_NUM];
+	u32 srt_w_bw[MAX_RECORD_COMM_NUM][MMQOS_COMM_CHANNEL_NUM][RECORD_NUM];
+	u32 hrt_r_bw[MAX_RECORD_COMM_NUM][MMQOS_COMM_CHANNEL_NUM][RECORD_NUM];
+	u32 hrt_w_bw[MAX_RECORD_COMM_NUM][MMQOS_COMM_CHANNEL_NUM][RECORD_NUM];
+};
+
+struct larb_port_bw_record {
+	u8 idx[MAX_RECORD_LARB_NUM];
+	u64 time[MAX_RECORD_LARB_NUM][RECORD_NUM];
+	u32 port_id[MAX_RECORD_LARB_NUM][RECORD_NUM];
+	u32 avg_bw[MAX_RECORD_LARB_NUM][RECORD_NUM];
+	u32 peak_bw[MAX_RECORD_LARB_NUM][RECORD_NUM];
+	u32 mix_bw[MAX_RECORD_LARB_NUM][RECORD_NUM];
+	u8 ostdl[MAX_RECORD_LARB_NUM][RECORD_NUM];
+};
+
+struct disp_bw {
+	u32 disp_srt_r_bw[MMQOS_MAX_COMM_NUM][MMQOS_COMM_CHANNEL_NUM];
+	u32 disp_srt_w_bw[MMQOS_MAX_COMM_NUM][MMQOS_COMM_CHANNEL_NUM];
+	u32 disp_hrt_r_bw[MMQOS_MAX_COMM_NUM][MMQOS_COMM_CHANNEL_NUM];
+	u32 disp_hrt_w_bw[MMQOS_MAX_COMM_NUM][MMQOS_COMM_CHANNEL_NUM];
+};
+
+struct chn_bw {
+	u32 chn_hrt_r_bw[MMQOS_MAX_COMM_NUM][MMQOS_COMM_CHANNEL_NUM];
+	u32 chn_srt_r_bw[MMQOS_MAX_COMM_NUM][MMQOS_COMM_CHANNEL_NUM];
+	u32 chn_hrt_w_bw[MMQOS_MAX_COMM_NUM][MMQOS_COMM_CHANNEL_NUM];
+	u32 chn_srt_w_bw[MMQOS_MAX_COMM_NUM][MMQOS_COMM_CHANNEL_NUM];
+
+#ifdef ENABLE_INTERCONNECT_V2
+	u32 v2_chn_hrt_r_bw[MMQOS_MAX_COMM_NUM][MMQOS_COMM_CHANNEL_NUM];
+	u32 v2_chn_srt_r_bw[MMQOS_MAX_COMM_NUM][MMQOS_COMM_CHANNEL_NUM];
+	u32 v2_chn_hrt_w_bw[MMQOS_MAX_COMM_NUM][MMQOS_COMM_CHANNEL_NUM];
+	u32 v2_chn_srt_w_bw[MMQOS_MAX_COMM_NUM][MMQOS_COMM_CHANNEL_NUM];
+#endif
+};
+
+struct mtk_mmqos {
+	struct platform_device *pdev;
+	struct device *dev;
+	struct mtk_vcp_device  *vcp_device;
+	struct icc_provider prov;
+	struct notifier_block nb;
+	struct list_head comm_list;
+	u32 max_ratio;
+	u32 max_disp_ostdl;
+	bool dual_pipe_enable;
+	bool qos_bound;
+	u32 disp_virt_larbs[MMQOS_MAX_DISP_VIRT_LARB_NUM];
+	struct proc_dir_entry *proc;
+	struct proc_dir_entry *last_proc;
+	void __iomem *vmmrc_base;
+	u32 apmcu_mask_offset;
+	u32 apmcu_mask_bit;
+	u32 apmcu_on_bw_offset;
+	u32 apmcu_off_bw_offset;
+	void __iomem *mminfra_base;
+	u32 mmpc_sw_en_all_on;
+	u32 mmpc_hw_bw;
+	u32 mmpc_hw_bw_hrt;
+	u32 mmpc_total_mmqos_bw;
+	u32 mmpc_total_pmqos_bw;
+	u32 vmmrc_level_hex;
+	/* Mutex to protect bandwidth-related data */
+	struct mutex bw_lock;
+	u32 mmqos_state;
+	u32 log_level;
+	struct mmqos_hrt *hrt;
+	struct last_record *last_rec;
+	struct comm_port_bw_record *comm_port_bw_rec;
+	struct chn_bw_record *chn_bw_rec;
+	struct larb_port_bw_record *larb_port_bw_rec;
+	struct disp_bw *disp_bw;
+	struct chn_bw *chn_bw;
+
+	u32 on_bw_value[MAX_BW_VALUE_NUM];
+	u32 old_on_bw_value[MAX_BW_VALUE_NUM];
+	u32 off_bw_value[MAX_BW_VALUE_NUM];
+	u32 old_off_bw_value[MAX_BW_VALUE_NUM];
+	u32 on_reg_value[MAX_REG_VALUE_NUM];
+	u32 off_reg_value[MAX_REG_VALUE_NUM];
+
+	u32 r_hrt_ostdl;
+	u32 w_hrt_ostdl;
+};
+
 enum MMQOS_PROFILE_LEVEL {
-	MMQOS_PROFILE_MET = 0,
 	MMQOS_PROFILE_SYSTRACE = 1,
 	MMQOS_PROFILE_MAX /* Always keep at the end */
 };
@@ -184,15 +279,13 @@ enum mminfra_freq_mode {
 	tracing_mark_write("E\n")
 
 #define MMQOS_SYSTRACE_BEGIN(fmt, args...) do { \
-	if (mmqos_systrace_enabled()) { \
+	if (mmqos_systrace_enabled()) \
 		MMQOS_TRACE_FORCE_BEGIN(fmt, ##args); \
-	} \
 } while (0)
 
 #define MMQOS_SYSTRACE_END() do { \
-	if (mmqos_systrace_enabled()) { \
+	if (mmqos_systrace_enabled()) \
 		MMQOS_TRACE_FORCE_END(); \
-	} \
 } while (0)
 
 int mtk_mmqos_probe(struct platform_device *pdev);
@@ -201,29 +294,34 @@ int mtk_mmqos_remove(struct platform_device *pdev);
 
 /* For HRT */
 void mtk_mmqos_init_hrt(struct mmqos_hrt *hrt);
-int mtk_mmqos_register_hrt_sysfs(struct device *dev);
-void mtk_mmqos_unregister_hrt_sysfs(struct device *dev);
 
 /* For Channel BW */
-void update_channel_bw(const u32 comm_id, const u32 chnn_id,
-		       struct icc_node *src);
-void clear_chnn_bw(void);
-void check_disp_chnn_bw(int i, int j, const int *ans);
-void check_chnn_bw(int i, int j, int srt_r, int srt_w,
-		   int hrt_r, int hrt_w);
-struct common_port_node *create_fake_comm_port_node(int hrt_type,
-						    int srt_r,
-						    int srt_w,
-						    int hrt_r,
-						    int hrt_w);
+void update_channel_bw(const u32 comm_id, const u32 chnn_id, struct icc_node *src);
 void set_mmqos_state(const u32 new_state);
 int get_mmqos_state(void);
-
-/* For MET */
-bool mmqos_met_enabled(void);
 
 /* For systrace */
 bool mmqos_systrace_enabled(void);
 int tracing_mark_write(char *fmt, ...);
 
+static inline struct mtk_mmqos *mtk_mmqos_get_drv_data(void)
+{
+	struct device_node *np;
+	struct platform_device *pdev;
+
+	np = of_find_node_by_name(NULL, "interconnect");
+	if (!np) {
+		pr_err("can't get mmqos interconnect node\n");
+		return NULL;
+	}
+
+	pdev = of_find_device_by_node(np);
+	of_node_put(np);
+	if (!pdev) {
+		pr_err("can't get mmqos device\n");
+		return NULL;
+	}
+
+	return platform_get_drvdata(pdev);
+}
 #endif /* MMQOS_MTK_H */

@@ -6,33 +6,18 @@
 #ifndef __MMQOS_GLOBAL_H__
 #define __MMQOS_GLOBAL_H__
 
-#define MMQOS_DBG(fmt, args...) \
-	pr_notice("%s: %d: "fmt"\n", __func__, __LINE__, ##args)
+extern u32 log_level;
 
-#define MMQOS_ERR(fmt, args...) \
-	pr_notice("error: %s: %d: "fmt"\n", __func__, __LINE__, ##args)
-
-#define FAIL(name) MMQOS_ERR("%s, fail!!", name)
-#define FAIL_DETAIL(a, b, name) MMQOS_ERR("%d != %d, %s, fail!!", a, b, name)
-#define PASS(name) MMQOS_DBG("%s, pass!!", name)
-
-#define _assert_eq(a, b, test_name)			\
-	do {						\
-		if (!((a) == (b))) {			\
-			FAIL_DETAIL(a, b, test_name);	\
-		} else {				\
-			PASS(test_name);		\
-		}					\
+#define mmqos_dbg(dev, level, fmt, args...)                                      \
+	do {                                                                     \
+		u32 _lvl = (level);                                              \
+		if (log_level & 1 << _lvl)                                       \
+			dev_dbg(dev, "[mmqos dbg]level=%d %s(),%d: " fmt "\n",   \
+				_lvl, __func__, __LINE__, ##args);               \
 	} while (0)
 
-#define _assert(test, test_name)		\
-	do {					\
-		if (!(test)) {			\
-			FAIL(test_name);	\
-		} else {			\
-			PASS(test_name);	\
-		}				\
-	} while (0)
+#define mmqos_err(dev, fmt, args...) \
+	dev_err(dev, "[mmqos err]%s %d: " fmt "\n", __func__, __LINE__, ##args)
 
 enum mmqos_state_level {
 	MMQOS_DISABLE = 0,
@@ -52,17 +37,12 @@ enum mmqos_state_level {
 	FORCE_BW_TO_OSTDL = BIT(13),
 };
 
-extern u32 mmqos_state;
-
 enum mmqos_log_level {
 	log_bw = 0,
-	log_comm_freq,		//1
-	log_v2_dbg,		//2
-	log_vcp_pwr,		//3
-	log_ipi,		//4
-	log_debug,		//5
+	log_comm_freq,
+	log_v2_dbg,
+	log_vcp_pwr,
+	log_ipi,
+	log_debug,
 };
-
-extern u32 log_level;
-
 #endif /* MMQOS_GLOBAL_H */

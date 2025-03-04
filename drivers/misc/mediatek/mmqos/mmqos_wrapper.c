@@ -205,18 +205,6 @@ s32 mm_hrt_get_available_hrt_bw(u32 master_id)
 }
 EXPORT_SYMBOL_GPL(mm_hrt_get_available_hrt_bw);
 
-s32 mm_hrt_add_bw_throttle_notifier(struct notifier_block *nb)
-{
-	return mtk_mmqos_register_bw_throttle_notifier(nb);
-}
-EXPORT_SYMBOL_GPL(mm_hrt_add_bw_throttle_notifier);
-
-s32 mm_hrt_remove_bw_throttle_notifier(struct notifier_block *nb)
-{
-	return mtk_mmqos_unregister_bw_throttle_notifier(nb);
-}
-EXPORT_SYMBOL_GPL(mm_hrt_remove_bw_throttle_notifier);
-
 s32 get_virtual_port(enum virtual_source_id id)
 {
 	switch (id) {
@@ -365,7 +353,7 @@ static const struct kernel_param_ops qos_ut_case_ops = {
 };
 
 module_param_cb(qos_ut_case, &qos_ut_case_ops, &qos_ut_case, 0644);
-MODULE_PARM_DESC(qos_ut_case, "force mmdvfs UT test case");
+MODULE_PARM_DESC(qos_ut_case, "force MMQoS UT test case");
 MODULE_DESCRIPTION("MTK MMQoS wrapper driver");
 MODULE_AUTHOR("Kyrie Wu<kyrie.wu@mediatek.com>");
 MODULE_LICENSE("GPL");
