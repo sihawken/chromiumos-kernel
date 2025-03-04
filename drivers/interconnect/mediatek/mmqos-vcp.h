@@ -8,6 +8,7 @@
 #define __MMQOS_VCP_H__
 
 #include "mmqos-global.h"
+#include "mmqos-mtk.h"
 #include "mmqos-vcp-memory.h"
 
 #define IPI_TIMEOUT_MS	(200U)

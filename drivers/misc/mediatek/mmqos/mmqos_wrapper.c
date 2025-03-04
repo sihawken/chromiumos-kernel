@@ -365,7 +365,7 @@ static const struct kernel_param_ops qos_ut_case_ops = {
 };
 
 module_param_cb(qos_ut_case, &qos_ut_case_ops, &qos_ut_case, 0644);
-MODULE_PARM_DESC(qos_ut_case, "force mmdvfs UT test case");
+MODULE_PARM_DESC(qos_ut_case, "force MMQoS UT test case");
 MODULE_DESCRIPTION("MTK MMQoS wrapper driver");
 MODULE_AUTHOR("Kyrie Wu<kyrie.wu@mediatek.com>");
 MODULE_LICENSE("GPL");

@@ -12,4 +12,4 @@ ccflags-y += -I$(srctree)/drivers/misc/mediatek/mmdvfs
 obj-$(CONFIG_INTERCONNECT_MTK_EMI) += mtk-emi.o
 obj-$(CONFIG_INTERCONNECT_MTK_MMQOS_MT8196) += mmqos-mt8196.o
 obj-$(CONFIG_INTERCONNECT_MTK_MMQOS_COMMON) += mmqos-common.o
-mmqos-common-objs += mmqos-mtk.o mmqos-hrt.o mmqos-vcp.o mmqos-test.o
+mmqos-common-objs += mmqos-mtk.o mmqos-hrt.o mmqos-vcp.o
