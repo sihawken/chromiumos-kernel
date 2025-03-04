@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b199bfbb_dbbfaa11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3808292
+      },
+      "writtenOn": "2025-03-04T05:47:32Z",
+      "side": 1,
+      "message": "DTS is moved to another CL (6320376), this CL keeps for pmic change.\nI also added some information in commit messsage, please advise, thanks.",
+      "revId": "f23677fabea530052b84a61935c3b4e1063562ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

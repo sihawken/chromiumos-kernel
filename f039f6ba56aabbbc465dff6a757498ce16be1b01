@@ -16,6 +16,24 @@
       "message": "Make a separate CL for the PMIC driver change. The driver change must not be in a dts CL.",
       "revId": "f039f6ba56aabbbc465dff6a757498ce16be1b01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba23cb32_6f1f55cd",
+        "filename": "drivers/regulator/mt6373-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 3808292
+      },
+      "writtenOn": "2025-03-04T05:47:32Z",
+      "side": 0,
+      "message": "I have submitted another CL (6320376) for the DTS. This CL keep for pmic changes.",
+      "parentUuid": "db8b481b_a14bdcd7",
+      "revId": "f039f6ba56aabbbc465dff6a757498ce16be1b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

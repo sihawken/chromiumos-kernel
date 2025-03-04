@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "de2d81d2_b04df94f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 3808292
+      },
+      "writtenOn": "2025-03-04T05:47:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "817c9dcb_57b75289",
+      "revId": "54093bd08b017a570dc44b230aa1f8b8e9852d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "dad5eea1_9018328c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2025-03-03T14:33:22Z",
       "side": 1,
       "message": "Again:\n```\n\u0026mt6373_vfp {\n    compatible \u003d \"regulator-fixed\";\n    regulator-name \u003d \"pp3300_vfp\";\n    ...\n};\n```",
+      "revId": "54093bd08b017a570dc44b230aa1f8b8e9852d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb1c71b6_1954535f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 3808292
+      },
+      "writtenOn": "2025-03-04T05:47:32Z",
+      "side": 1,
+      "message": "I have submitted another CL (6320376) for the DTS. This CL keep for pmic changes.",
+      "parentUuid": "f3b52133_3c3d34c0",
       "revId": "54093bd08b017a570dc44b230aa1f8b8e9852d6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
