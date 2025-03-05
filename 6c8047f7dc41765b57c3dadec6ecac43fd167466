@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d188aa3c_b19fb89f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3808292
+      },
+      "writtenOn": "2025-03-05T02:08:14Z",
+      "side": 1,
+      "message": "original CL: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6320376\n\ncherry-pick to branch factory-rauru-16167.B-chromeos-6.6\n\nplease review, thanks.",
+      "revId": "6c8047f7dc41765b57c3dadec6ecac43fd167466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
