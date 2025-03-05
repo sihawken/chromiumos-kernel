@@ -16,6 +16,24 @@
       "message": "original CL: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6325893\n\ncherry-pick to branch release-R135-16209.B-chromeos-6.6 \n\nplease review, thanks.",
       "revId": "b2c1fb616ae8c1725835e35b753679f10180240f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c89e9d60_b2a8bb86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-03-05T05:38:12Z",
+      "side": 1,
+      "message": "Please provide merge approval link.",
+      "parentUuid": "43fb4968_55bf95b1",
+      "revId": "b2c1fb616ae8c1725835e35b753679f10180240f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
