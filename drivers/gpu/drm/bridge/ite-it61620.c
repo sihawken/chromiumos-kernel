@@ -409,10 +409,9 @@ struct hdmi_afe_setting {
 
 struct it61620_platform_data {
 	struct regulator *pwr18;
+	struct regulator *ivdd;
 	struct regulator *ovdd;
-	struct gpio_desc *gpiod_hdmi_pwr;
 	struct gpio_desc *gpiod_reset;
-	struct gpio_desc *gpiod_hpd;
 };
 
 struct it61620 {
@@ -434,10 +433,6 @@ struct it61620 {
 	struct work_struct hdcp_wait_ksv_list;
 	struct delayed_work hdcp_work;
 
-	bool en_ext_hpd_irq;
-	int ext_hpd_irq;
-	int ext_hpd_value;
-	bool bridge_hpd_enable;
 	bool bridge_enable;
 
 	struct it61620_platform_data pdata;
@@ -449,8 +444,6 @@ struct it61620 {
 
 	/* operations can only be served one at the time */
 	struct mutex lock;
-
-	enum drm_connector_status status;
 
 	enum video_state video_state;
 	struct hdmi_avi_infoframe avi_info;
@@ -1420,16 +1413,20 @@ static void hdmi_irq_hpd(struct it61620 *it61620)
 		it61620_stop_hdcp(it61620);
 		hdmi_disable_afe(it61620);
 		it61620->video_state = it61620_VIDEO_OFF;
+		/*
 		drm_bridge_hpd_notify(&it61620->bridge,
 				      connector_status_disconnected);
+		*/
 	} else {
 		if (it61620->bridge_enable) {
 			hdmi_fire_afe(it61620);
 			it61620->video_state = it61620_VIDEO_ON;
 			it61620_start_hdcp(it61620);
 		}
+		/*
 		drm_bridge_hpd_notify(&it61620->bridge,
 				      connector_status_connected);
+		*/
 	}
 }
 
@@ -1752,9 +1749,13 @@ static int it61620_poweron(struct it61620 *it61620)
 		return 0;
 	}
 
-	if (pdata->gpiod_hdmi_pwr) {
-		gpiod_set_value_cansleep(pdata->gpiod_hdmi_pwr, 1);
-		usleep_range(2000, 3000);
+	if (pdata->ivdd) {
+		err = regulator_enable(pdata->ivdd);
+		if (err) {
+			dev_err(dev, "Failed to enable IVDD: %d",
+				err);
+			return err;
+		}
 	}
 
 	if (pdata->pwr18) {
@@ -1800,17 +1801,19 @@ static int it61620_poweroff(struct it61620 *it61620)
 	if (pdata->gpiod_reset)
 		gpiod_set_value_cansleep(pdata->gpiod_reset, 0);
 
-	if (pdata->gpiod_hdmi_pwr) {
-		gpiod_set_value_cansleep(pdata->gpiod_hdmi_pwr, 0);
+	if (pdata->ivdd) {
+		err = regulator_disable(pdata->ivdd);
+		if (err) {
+			dev_err(dev, "Failed to disable IVDD: %d", err);
+			return err;
+		}
 		usleep_range(2000, 3000);
 	}
 
 	if (pdata->pwr18) {
 		err = regulator_disable(pdata->pwr18);
 		if (err) {
-			dev_err(dev,
-				"Failed to enable VDD18: %d",
-				err);
+			dev_err(dev, "Failed to disable VDD18: %d", err);
 			return err;
 		}
 	}
@@ -1823,11 +1826,11 @@ static int it61620_poweroff(struct it61620 *it61620)
 		}
 	}
 	it61620->powered = false;
-	it61620->ext_hpd_value = 0;
 	dev_dbg(dev, "it61620 poweroff\n");
 	return 0;
 }
 
+/*
 static void it61620_hpd_status_change(struct it61620 *it61620)
 {
 	unsigned int val;
@@ -1836,6 +1839,7 @@ static void it61620_hpd_status_change(struct it61620 *it61620)
 	it61620->connector_status = val ? connector_status_connected :
 					  connector_status_disconnected;
 }
+*/
 
 static void it61620_config_default(struct it61620 *it61620)
 {
@@ -1845,7 +1849,7 @@ static void it61620_config_default(struct it61620 *it61620)
 	mipirx->lane_num = 4;
 	mipirx->pn_swap = 0;
 	mipirx->lane_swap = 0;
-	it61620->status = connector_status_disconnected;
+	it61620->connector_status = connector_status_disconnected;
 
 	audio_config->select = I2S;
 	audio_config->sample_rate = SAMPLE_RATE_48K;
@@ -1857,6 +1861,7 @@ static void it61620_config_default(struct it61620 *it61620)
 
 static enum drm_connector_status it61620_detect(struct it61620 *it61620)
 {
+	/*
 	enum drm_connector_status status;
 	struct device *dev = it61620->dev;
 
@@ -1868,6 +1873,7 @@ static enum drm_connector_status it61620_detect(struct it61620 *it61620)
 
 	if (it61620->connector_status != status)
 		it61620_hpd_status_change(it61620);
+	*/
 
 	return it61620->connector_status;
 }
@@ -2147,71 +2153,6 @@ static irqreturn_t it61620_int_threaded_handler(int unused, void *data)
 	pm_runtime_put_autosuspend(dev);
 
 	return IRQ_HANDLED;
-}
-
-static irqreturn_t it61620_hpd_wakeup_handler(int unused, void *data)
-{
-	struct it61620 *it61620 = data;
-	struct device *dev = it61620->dev;
-	struct it61620_platform_data *pdata = &it61620->pdata;
-	int ret;
-	int hpd;
-
-	if (!it61620->en_ext_hpd_irq)
-		return IRQ_NONE;
-
-	hpd = !gpiod_get_value_cansleep(pdata->gpiod_hpd);
-
-	if (it61620->ext_hpd_value != hpd) {
-		dev_dbg(dev, "GPIO hpd status change %d->%d",
-			it61620->ext_hpd_value, hpd);
-
-		it61620->ext_hpd_value = hpd;
-
-		if (hpd) {
-			dev_dbg(dev, "HPD_GPIO get to wake up");
-
-			if (!it61620->powered)
-				dev_dbg(dev, "IT61620 not power yet");
-
-			ret = pm_runtime_get_sync(dev);
-			if (ret < 0) {
-				dev_dbg(dev,
-					"pm_runtime_get_sync error %d",
-					ret);
-				it61620_poweron(it61620);
-			}
-		} else {
-			dev_dbg(dev, "HPD_GPIO put to sleep");
-			pm_runtime_put_sync(dev);
-		}
-
-	} else {
-		dev_dbg(dev, "GPIO hpd status NO change %d", hpd);
-	}
-	return IRQ_HANDLED;
-}
-
-static void __maybe_unused it61620_disable_hpd_int(struct it61620 *it61620)
-{
-	struct device *dev = it61620->dev;
-	int hpd_irq = it61620->ext_hpd_irq;
-
-	if (hpd_irq > 0 && it61620->en_ext_hpd_irq) {
-		it61620->en_ext_hpd_irq = false;
-		dev_dbg(dev, "disable irq %d\n", hpd_irq);
-	}
-}
-
-static void __maybe_unused it61620_enable_hpd_int(struct it61620 *it61620)
-{
-	struct device *dev = it61620->dev;
-	int hpd_irq = it61620->ext_hpd_irq;
-
-	if (hpd_irq > 0 && !it61620->en_ext_hpd_irq) {
-		it61620->en_ext_hpd_irq = true;
-		dev_dbg(dev, "enable irq %d\n", hpd_irq);
-	}
 }
 
 static void it61620_audio_update_connector_status(struct it61620 *it61620)
@@ -2595,30 +2536,23 @@ static int it61620_init_pdata(struct it61620 *it61620)
 		return PTR_ERR(pdata->gpiod_reset);
 	}
 
-	pdata->gpiod_hpd = devm_gpiod_get(dev, "hpd", GPIOD_IN);
-	if (IS_ERR(pdata->gpiod_hpd)) {
-		dev_err(dev, "gpiod_hpd not found\n");
-		return PTR_ERR(pdata->gpiod_hpd);
+	pdata->ivdd = devm_regulator_get(dev, "ivdd");
+	if (IS_ERR(pdata->ivdd)) {
+		dev_err(dev, "ivdd regulator not found");
+		return PTR_ERR(pdata->ivdd);
 	}
-	/** TODO:wait for mt8189
-	 *pdata->gpiod_hdmi_pwr = devm_gpiod_get(dev, "pwr", GPIOD_OUT_LOW);
-	 *if (IS_ERR(pdata->gpiod_hdmi_pwr)) {
-	 *	dev_err(dev, "gpiod_hdmi_pwr not found\n");
-	 *	return PTR_ERR(pdata->gpiod_hdmi_pwr);
-	 *}
-	 *
-	 *pdata->pwr18 = devm_regulator_get(dev, "pwr18");
-	 *if (IS_ERR(pdata->pwr18)) {
-	 *	dev_err(dev, "pwr18 regulator not found");
-	 *	return PTR_ERR(pdata->pwr18);
-	 *}
-	 *
-	 *pdata->ovdd = devm_regulator_get(dev, "ovdd");
-	 *if (IS_ERR(pdata->ovdd)) {
-	 *	dev_err(dev, "ovdd regulator not found");
-	 *	return PTR_ERR(pdata->ovdd);
-	 *}
-	 */
+
+	pdata->pwr18 = devm_regulator_get(dev, "pwr18");
+	if (IS_ERR(pdata->pwr18)) {
+		dev_err(dev, "pwr18 regulator not found");
+		return PTR_ERR(pdata->pwr18);
+	}
+
+	pdata->ovdd = devm_regulator_get(dev, "ovdd");
+	if (IS_ERR(pdata->ovdd)) {
+		dev_err(dev, "ovdd regulator not found");
+		return PTR_ERR(pdata->ovdd);
+	}
 
 	return 0;
 }
@@ -2656,7 +2590,6 @@ static int it61620_bridge_attach(struct drm_bridge *bridge,
 	struct drm_device *drm = bridge->dev;
 
 	it61620->drm = drm;
-	int ret = 0;
 
 	if (!drm_core_check_feature(drm, DRIVER_ATOMIC)) {
 		dev_dbg(dev,
@@ -2670,28 +2603,12 @@ static int it61620_bridge_attach(struct drm_bridge *bridge,
 		return -EINVAL;
 	}
 
-	if (it61620->en_ext_hpd_irq) {
-		if (it61620->powered)
-			dev_dbg(dev, "it61620 already powered at attach\n");
-
-		ret = pm_runtime_get_sync(dev);
-	}
-	return ret;
+	return 0;
 }
 
 static void it61620_bridge_detach(struct drm_bridge *bridge)
 {
-	struct it61620 *it61620 = bridge_to_it61620(bridge);
-	struct device *dev = it61620->dev;
-	int ret;
-
-	if (it61620->en_ext_hpd_irq) {
-		if (!it61620->powered)
-			dev_dbg(dev,
-				"it61620 already power off at detach\n");
-
-		ret = pm_runtime_put_sync(dev);
-	}
+	return ;
 }
 
 static enum drm_mode_status
@@ -2712,18 +2629,23 @@ it61620_bridge_detect(struct drm_bridge *bridge)
 	return it61620_detect(it61620);
 }
 
-static void it61620_bridge_hpd_enable(struct drm_bridge *bridge)
+static void it61620_bridge_hpd_notify(struct drm_bridge *bridge,
+				      enum drm_connector_status status)
 {
 	struct it61620 *it61620 = bridge_to_it61620(bridge);
+	struct device *dev = it61620->dev;
 
-	it61620->bridge_hpd_enable = true;
-}
+	if (status == connector_status_unknown || it61620->connector_status == status)
+		return;
 
-static void it61620_bridge_hpd_disable(struct drm_bridge *bridge)
-{
-	struct it61620 *it61620 = bridge_to_it61620(bridge);
+	dev_dbg(dev, "drm bridge hpd notify: status=%s\n",
+		status == connector_status_connected ? "connected" : "disconnected");
 
-	it61620->bridge_hpd_enable = false;
+	it61620->connector_status = status;
+	if (status == connector_status_connected)
+		pm_runtime_get_sync(dev);
+	else
+		pm_runtime_put_sync(dev);
 }
 
 static void it61620_bridge_atomic_pre_enable(struct drm_bridge *bridge,
@@ -2834,8 +2756,7 @@ static const struct drm_bridge_funcs it61620_bridge_funcs = {
 	.detach = it61620_bridge_detach,
 	.mode_valid = it61620_bridge_mode_valid,
 	.detect = it61620_bridge_detect,
-	.hpd_enable = it61620_bridge_hpd_enable,
-	.hpd_disable = it61620_bridge_hpd_disable,
+	.hpd_notify = it61620_bridge_hpd_notify,
 
 	.atomic_pre_enable = it61620_bridge_atomic_pre_enable,
 	.atomic_enable = it61620_bridge_atomic_enable,
@@ -2909,26 +2830,6 @@ static int it61620_probe(struct i2c_client *client)
 	if (ret) {
 		dev_err(dev, "Failed to request INTP threaded IRQ: %d\n", ret);
 		return ret;
-	}
-
-	it61620->ext_hpd_irq = of_irq_get_byname(np, "hpd_intp");
-	if (it61620->ext_hpd_irq) {
-		it61620->en_ext_hpd_irq = true;
-		ret = devm_request_threaded_irq(&client->dev,
-						it61620->ext_hpd_irq, NULL,
-						it61620_hpd_wakeup_handler,
-						IRQF_TRIGGER_RISING |
-						IRQF_TRIGGER_FALLING |
-						IRQF_ONESHOT,
-						"it61620-intp-hpd", it61620);
-		if (ret) {
-			dev_err(dev,
-				"request hpd_INTP threaded IRQ: %d Failed\n",
-				ret);
-			return ret;
-		}
-
-		dev_dbg(dev, "Use ext GPIO for HPD wakeup");
 	}
 
 	INIT_WORK(&it61620->hdcp_wait_ksv_list, hdmi_hdcp_wait_ksv_list);
