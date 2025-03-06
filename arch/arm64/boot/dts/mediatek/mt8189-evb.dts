@@ -140,6 +140,7 @@
 	status = "okay";
 };
 
+
 &gpu {
 	supply-names = "mali", "sram";
 	mali-supply = <&mt6359_vproc1_buck_reg>;

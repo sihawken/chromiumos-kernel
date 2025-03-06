@@ -930,20 +930,38 @@
 		};
 
 		gpu: gpu@13000000 {
-			compatible = "mediatek,mt8189-mali",
+			compatible =
+				"mediatek,mt8189-mali",
 				"arm,mali-valhall-jm";
 			reg = <0 0x13000000 0 0x4000>;
 
-			interrupts = <GIC_SPI 271 IRQ_TYPE_LEVEL_HIGH 0>,
+			interrupts =
+				<GIC_SPI 269 IRQ_TYPE_LEVEL_HIGH 0>,
 				<GIC_SPI 270 IRQ_TYPE_LEVEL_HIGH 0>,
-				<GIC_SPI 269 IRQ_TYPE_LEVEL_HIGH 0>;
-			interrupt-names = "job", "mmu", "gpu";
+				<GIC_SPI 271 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupt-names = "GPU", "MMU", "JOB";
 
 			operating-points-v2 = <&gpu_opp_table>;
+			/*
+			 * Power models are not part of upstream.
+			 * Following are required by proprietary Mali driver.
+			 */
 
-			clocks = <&mfg_clk CLK_MFG_BG3D>;
+			clocks =
+				<&topckgen_clk CLK_TOP_MFG_SEL_MFGPLL>,
+				<&apmixedsys_clk CLK_APMIXED_MFGPLL>,
+				<&topckgen_clk CLK_TOP_MFGPLL>,
+				<&topckgen_clk CLK_TOP_MFG_REF_SEL>,
+				<&mfg_clk CLK_MFG_BG3D>;
+			clock-names =
+				"clk_mux",
+				"clk_pll_src",
+				"clk_main_parent",
+				"clk_sub_parent",
+				"subsys_bg3d";
 
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_MFG2>,
+			power-domains =
+				<&scpsys MT8189_POWER_DOMAIN_MFG2>,
 				<&scpsys MT8189_POWER_DOMAIN_MFG3>;
 			power-domain-names = "core0", "core1";
 
@@ -966,102 +984,84 @@
 
 			opp-390000000 {
 				opp-hz = /bits/ 64 <390000000>;
-				opp-microvolt = <675000>, <750000>;
+				opp-microvolt = <675000>;
 			};
-
 			opp-424000000 {
 				opp-hz = /bits/ 64 <424000000>;
-				opp-microvolt = <681250>, <750000>;
+				opp-microvolt = <681250>;
 			};
-
 			opp-458000000 {
 				opp-hz = /bits/ 64 <458000000>;
-				opp-microvolt = <681250>, <750000>;
+				opp-microvolt = <681250>;
 			};
-
 			opp-492000000 {
 				opp-hz = /bits/ 64 <492000000>;
-				opp-microvolt = <687500>, <750000>;
+				opp-microvolt = <687500>;
 			};
-
 			opp-526000000 {
 				opp-hz = /bits/ 64 <526000000>;
-				opp-microvolt = <687500>, <750000>;
+				opp-microvolt = <687500>;
 			};
-
 			opp-560000000 {
 				opp-hz = /bits/ 64 <560000000>;
-				opp-microvolt = <693750>, <750000>;
+				opp-microvolt = <693750>;
 			};
-
 			opp-595000000 {
 				opp-hz = /bits/ 64 <595000000>;
-				opp-microvolt = <693750>, <750000>;
+				opp-microvolt = <693750>;
 			};
-
 			opp-630000000 {
 				opp-hz = /bits/ 64 <630000000>;
-				opp-microvolt = <700000>, <750000>;
+				opp-microvolt = <700000>;
 			};
-
 			opp-665000000 {
 				opp-hz = /bits/ 64 <665000000>;
-				opp-microvolt = <700000>, <750000>;
+				opp-microvolt = <700000>;
 			};
-
 			opp-700000000 {
 				opp-hz = /bits/ 64 <700000000>;
-				opp-microvolt = <700000>, <750000>;
+				opp-microvolt = <700000>;
 			};
-
 			opp-736000000 {
 				opp-hz = /bits/ 64 <736000000>;
-				opp-microvolt = <718750>, <750000>;
+				opp-microvolt = <718750>;
 			};
-
 			opp-772000000 {
 				opp-hz = /bits/ 64 <772000000>;
-				opp-microvolt = <737500>, <750000>;
+				opp-microvolt = <737500>;
 			};
-
 			opp-808000000 {
 				opp-hz = /bits/ 64 <808000000>;
-				opp-microvolt = <756250>, <756250>;
+				opp-microvolt = <756250>;
 			};
-
 			opp-844000000 {
 				opp-hz = /bits/ 64 <844000000>;
-				opp-microvolt = <775000>, <775000>;
+				opp-microvolt = <775000>;
 			};
-
 			opp-880000000 {
 				opp-hz = /bits/ 64 <880000000>;
-				opp-microvolt = <793750>, <793750>;
+				opp-microvolt = <793750>;
 			};
-
 			opp-935000000 {
 				opp-hz = /bits/ 64 <935000000>;
-				opp-microvolt = <818750>, <818750>;
+				opp-microvolt = <818750>;
 			};
-
 			opp-990000000 {
 				opp-hz = /bits/ 64 <990000000>;
-				opp-microvolt = <850000>, <850000>;
+				opp-microvolt = <850000>;
 			};
-
 			opp-1045000000 {
 				opp-hz = /bits/ 64 <1045000000>;
-				opp-microvolt = <875000>, <875000>;
+				opp-microvolt = <875000>;
 			};
-
 			opp-1100000000 {
 				opp-hz = /bits/ 64 <1100000000>;
-				opp-microvolt = <900000>, <900000>;
+				opp-microvolt = <900000>;
 			};
 		};
 
-		mfgcfg: syscon@13fbf000 {
-			compatible = "mediatek,mt8189-mfgcfg", "syscon";
+		mfgcfg: clock-controller@13fbf000 {
+			compatible = "mediatek,mt8189-mfgcfg";
 			reg = <0 0x13fbf000 0 0x1000>;
 			#clock-cells = <1>;
 		};
