@@ -34,6 +34,23 @@
       "parentUuid": "43fb4968_55bf95b1",
       "revId": "b2c1fb616ae8c1725835e35b753679f10180240f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87bc3988_523b148c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-03-06T01:28:17Z",
+      "side": 1,
+      "message": "Merge approval for M135 : https://b.corp.google.com/issues/394494941#comment34",
+      "revId": "b2c1fb616ae8c1725835e35b753679f10180240f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
