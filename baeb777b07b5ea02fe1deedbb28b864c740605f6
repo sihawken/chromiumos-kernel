@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0160a17a_c6ca2d91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-03-06T13:50:23Z",
+      "side": 1,
+      "message": "## patch set 20\n1) rebase to \nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6290876\n\n2) squash CL:6320375 into CL:6140051.\n```\n6320375 -\u003e 6140051\n```\n\n3) squash CL:6332829 into CL:6171911. \n```\n6332829 -\u003e 6171911\n```\n\n4) pick CL:6308386 into ToT.\n```\n6308386\n```\n\n5) fix hang issue, revert auto reparent for temporarily\n```\n6332830/3 6332831/3\n```\n\n6) add clk debugging tool\n```\n10336118\n```\n\n7) update \"disable wdt patch\"\n```\n10333410 -\u003e 6132507\n```",
+      "revId": "baeb777b07b5ea02fe1deedbb28b864c740605f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
