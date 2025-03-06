@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c56d62_70baec82",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_excep.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-06T03:08:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "941b26ea_30a1ac87",
+      "revId": "91d1388a4b9bf95bdb0e29bdb9ff9c56cd9b8705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccebbf49_fb174239",
@@ -78,6 +96,24 @@
       "writtenOn": "2025-01-22T09:46:18Z",
       "side": 1,
       "message": "The error message should state what is not supported.",
+      "revId": "91d1388a4b9bf95bdb0e29bdb9ff9c56cd9b8705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15270440_b41da139",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_excep.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-06T03:08:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78852830_e7baa251",
       "revId": "91d1388a4b9bf95bdb0e29bdb9ff9c56cd9b8705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
