@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e47923c_625efe65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2025-03-06T21:35:33Z",
+      "side": 1,
+      "message": "Add topci: `bt-devcd-cleanup`",
+      "revId": "86d0e08841e8297f158b8dbf39ef7a9f53be1efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
