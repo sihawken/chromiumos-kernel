@@ -941,7 +941,17 @@
 
 			operating-points-v2 = <&gpu_opp_table>;
 
-			clocks = <&mfg_clk CLK_MFG_BG3D>;
+			clocks = <&topckgen_clk CLK_TOP_MFG_SEL_MFGPLL>,
+				 <&apmixedsys_clk CLK_APMIXED_MFGPLL>,
+				 <&topckgen_clk CLK_TOP_MFGPLL>,
+				 <&topckgen_clk CLK_TOP_MFG_REF_SEL>,
+				 <&mfg_clk CLK_MFG_BG3D>;
+			clock-names =
+				"clk_mux",
+				"clk_pll_src",
+				"clk_main_parent",
+				"clk_sub_parent",
+				"subsys_bg3d";
 
 			power-domains = <&scpsys MT8189_POWER_DOMAIN_MFG2>,
 				<&scpsys MT8189_POWER_DOMAIN_MFG3>;
