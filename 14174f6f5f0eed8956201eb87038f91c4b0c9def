@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f8f3dc_c9a2ff7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1418383
+      },
+      "writtenOn": "2025-03-06T03:03:03Z",
+      "side": 1,
+      "message": "CL merge appproved at https://partnerissuetracker.corp.google.com/issues/398831624 comment#23",
+      "revId": "14174f6f5f0eed8956201eb87038f91c4b0c9def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
