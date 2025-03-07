@@ -640,6 +640,14 @@
 			sound-dai = <&anx_bridge>;
 		};
 	};
+
+	dai-link-4 {
+		link-name = "AP_DMIC_MULTICH_BE";
+
+		codec {
+			sound-dai = <&dmic_codec>;
+		};
+	};
 };
 
 &therm_intf {
