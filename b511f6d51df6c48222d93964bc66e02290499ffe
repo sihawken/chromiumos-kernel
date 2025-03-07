@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f9a13f2_0114fe66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3808292
+      },
+      "writtenOn": "2025-03-07T07:34:56Z",
+      "side": 1,
+      "message": "hi Fei, Knox,\n\nThis CL is to update navi thermal table, which comes from b/380359990#comment59.\nPlease review, thanks.",
+      "revId": "b511f6d51df6c48222d93964bc66e02290499ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
