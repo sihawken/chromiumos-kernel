@@ -947,7 +947,7 @@
 					&smi_larb35 &smi_larb36 &smi_larb37 &smi_larb41
 					&smi_larb42 &smi_larb47>;
 		mediatek,commons-supply = <&smi_disp_common>, <&smi_mdp_common>;
-		mmqos-state = <0x3c25>;
+		mmqos-state = <0x3c2d>;
 		mmqos-log-level = <0>;
 		clocks = <&cksys_gp2_clk CLK_CK2_MMINFRA_SEL>,
 			<&cksys_gp2_clk CLK_CK2_MMINFRA_SEL>;
@@ -968,6 +968,7 @@
 		mmpc-total-mmqos-bw = <0x98c>;
 		mmpc-total-pmqos-bw = <0x9ec>;
 		vmmrc-level-hex = <0x5f0>;
+		mediatek,vcp = <&vcp>;
 	};
 
 	soc {
