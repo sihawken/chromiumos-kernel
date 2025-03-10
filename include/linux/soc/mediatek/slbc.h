@@ -76,9 +76,9 @@ struct slbc_common_ops {
 	int (*slbc_get_cache_usage)(int *cpu, int *gpu, int *other);
 };
 
-extern u32 slbc_sram_read(u32 offset);
-extern void slbc_sram_write(u32 offset, u32 val);
-extern void slbc_register_common_ops(struct slbc_common_ops *ops);
-extern void slbc_unregister_common_ops(struct slbc_common_ops *ops);
+u32 slbc_sram_read(u32 offset);
+void slbc_sram_write(u32 offset, u32 val);
+void slbc_register_common_ops(struct slbc_common_ops *ops);
+void slbc_unregister_common_ops(struct slbc_common_ops *ops);
 
 #endif /* _SLBC_H_ */

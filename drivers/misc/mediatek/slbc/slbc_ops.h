@@ -4,20 +4,12 @@
  */
 #ifndef _SLBC_OPS_H_
 #define _SLBC_OPS_H_
+
+#include <asm-generic/errno.h>
 #include <linux/bitops.h>
 #include <linux/dma-buf.h>
 #include <linux/list.h>
-/* error code */
-#define EWAIT_RELEASE		1 /* wait for release */
-#define ENOT_AVAILABLE		2 /* not available for now */
-#define EREQ_DONE		3 /* already requested */
-#define EREQ_MASKED		4 /* req madk bit set */
-#define EDISABLED		5 /* req madk bit set */
-#define EID_WRONG		6 /* wrong id */
-#define EREF_NOT_ZERO		7 /* ref not zero */
-#define EREQ_TIMEOUT		8 /* req timeout */
-#define EREQ_WAIT_FAIL		9 /* req wait fail */
-#define EREQ_GID_RUN_OUT	10 /* req wait fail */
+
 /* call back return value */
 #define CB_DONE			0 /* no need to use*/
 #define CB_OK			1 /* ready to use/release */
@@ -129,7 +121,7 @@ enum slc_ach_uid {
 struct slbc_data {
 	unsigned int uid;
 	unsigned int type;
-	size_t size;
+	unsigned long size;
 	unsigned int flag;
 	int ret;
 	unsigned int timeout;
@@ -178,8 +170,9 @@ struct slbc_ops {
 };
 extern unsigned int slbc_enable;
 extern unsigned int slbc_all_cache_mode;
-extern char *slbc_uid_str[UID_MAX + 1];
-extern char *slc_ach_uid_str[ID_MAX + 1];
+extern const char * const slbc_uid_str[UID_MAX + 1];
+extern const char * const slc_ach_uid_str[ID_MAX + 1];
+
 #if IS_ENABLED(CONFIG_MTK_SLBC)
 int slbc_status(struct slbc_data *d);
 int slbc_request(struct slbc_data *d);
@@ -210,98 +203,98 @@ int slbc_get_cache_hit_rate(enum slc_ach_uid uid);
 int slbc_get_cache_hit_bw(enum slc_ach_uid uid);
 int slbc_get_cache_usage(int *cpu, int *gpu, int *other);
 #else
-__weak int slbc_status(struct slbc_data *d)
+static inline int slbc_status(struct slbc_data *d)
 {
-	return -EDISABLED;
+	return -ENODEV;
 };
-__weak int slbc_request(struct slbc_data *d)
+static inline int slbc_request(struct slbc_data *d)
 {
-	return -EDISABLED;
+	return -ENODEV;
 };
-__weak int slbc_release(struct slbc_data *d)
+static inline int slbc_release(struct slbc_data *d)
 {
-	return -EDISABLED;
+	return -ENODEV;
 };
-__weak int slbc_power_on(struct slbc_data *d)
+static inline int slbc_power_on(struct slbc_data *d)
 {
-	return -EDISABLED;
+	return -ENODEV;
 };
-__weak int slbc_power_off(struct slbc_data *d)
+static inline int slbc_power_off(struct slbc_data *d)
 {
-	return -EDISABLED;
+	return -ENODEV;
 };
-__weak int slbc_secure_on(struct slbc_data *d)
+static inline int slbc_secure_on(struct slbc_data *d)
 {
-	return -EDISABLED;
+	return -ENODEV;
 };
-__weak int slbc_secure_off(struct slbc_data *d)
+static inline int slbc_secure_off(struct slbc_data *d)
 {
-	return -EDISABLED;
+	return -ENODEV;
 };
-__weak int slbc_register_activate_ops(struct slbc_ops *ops)
+static inline int slbc_register_activate_ops(struct slbc_ops *ops)
 {
-	return -EDISABLED;
+	return -ENODEV;
 };
-__weak int slbc_activate_status(struct slbc_data *d)
+static inline int slbc_activate_status(struct slbc_data *d)
 {
-	return -EDISABLED;
+	return -ENODEV;
 };
-__weak void slbc_update_mm_bw(unsigned int bw) {}
-__weak void slbc_update_mic_num(unsigned int num) {}
-__weak void slbc_update_inner(unsigned int inner) {}
-__weak void slbc_update_outer(unsigned int outer) {}
-__weak int slbc_gid_val(enum slc_ach_uid uid) { return -EINVAL; }
-__weak int slbc_gid_request(enum slc_ach_uid uid, int *gid, struct slbc_gid_data *data)
+static inline void slbc_update_mm_bw(unsigned int bw) {}
+static inline void slbc_update_mic_num(unsigned int num) {}
+static inline void slbc_update_inner(unsigned int inner) {}
+static inline void slbc_update_outer(unsigned int outer) {}
+static inline int slbc_gid_val(enum slc_ach_uid uid) { return -EINVAL; }
+static inline int slbc_gid_request(enum slc_ach_uid uid, int *gid, struct slbc_gid_data *data)
 {
-	return -EDISABLED;
+	return -ENODEV;
 };
-__weak int slbc_gid_release(enum slc_ach_uid uid, int gid)
+static inline int slbc_gid_release(enum slc_ach_uid uid, int gid)
 {
-	return -EDISABLED;
+	return -ENODEV;
 };
-__weak int slbc_roi_update(enum slc_ach_uid uid, int gid, struct slbc_gid_data *data)
+static inline int slbc_roi_update(enum slc_ach_uid uid, int gid, struct slbc_gid_data *data)
 {
-	return -EDISABLED;
+	return -ENODEV;
 };
-__weak int slbc_validate(enum slc_ach_uid uid, int gid)
+static inline int slbc_validate(enum slc_ach_uid uid, int gid)
 {
-	return -EDISABLED;
+	return -ENODEV;
 };
-__weak int slbc_invalidate(enum slc_ach_uid uid, int gid)
+static inline int slbc_invalidate(enum slc_ach_uid uid, int gid)
 {
-	return -EDISABLED;
+	return -ENODEV;
 };
-__weak int slbc_read_invalidate(enum slc_ach_uid uid, int gid, int enable)
+static inline int slbc_read_invalidate(enum slc_ach_uid uid, int gid, int enable)
 {
-	return -EDISABLED;
+	return -ENODEV;
 };
-__weak int slbc_force_cache(enum slc_ach_uid uid, unsigned int size)
+static inline int slbc_force_cache(enum slc_ach_uid uid, unsigned int size)
 {
-	return -EDISABLED;
+	return -ENODEV;
 }
-__weak int slbc_ceil(enum slc_ach_uid uid, unsigned int ceil)
+static inline int slbc_ceil(enum slc_ach_uid uid, unsigned int ceil)
 {
-	return -EDISABLED;
+	return -ENODEV;
 };
-__weak int slbc_window(unsigned int window)
+static inline int slbc_window(unsigned int window)
 {
-	return -EDISABLED;
+	return -ENODEV;
 };
-__weak int slbc_get_cache_size(enum slc_ach_uid uid)
+static inline int slbc_get_cache_size(enum slc_ach_uid uid)
 {
-	return -EDISABLED;
+	return -ENODEV;
 };
-__weak int slbc_get_cache_hit_rate(enum slc_ach_uid uid)
+static inline int slbc_get_cache_hit_rate(enum slc_ach_uid uid)
 {
-	return -EDISABLED;
+	return -ENODEV;
 };
-__weak int slbc_get_cache_hit_bw(enum slc_ach_uid uid)
+static inline int slbc_get_cache_hit_bw(enum slc_ach_uid uid)
 {
-	return -EDISABLED;
+	return -ENODEV;
 }
-__weak int slbc_get_cache_usage(int *cpu, int *gpu, int *other)
+static inline int slbc_get_cache_usage(int *cpu, int *gpu, int *other)
 {
-	return -EDISABLED;
+	return -ENODEV;
 }
 #endif /* CONFIG_MTK_SLBC */
 #endif /* _SLBC_OPS_H_ */

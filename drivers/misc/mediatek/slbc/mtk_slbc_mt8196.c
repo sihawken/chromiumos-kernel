@@ -18,8 +18,8 @@
 #include <linux/proc_fs.h>
 #include <linux/seq_file.h>
 #include <linux/uaccess.h>
+#include <linux/soc/mediatek/slbc.h>
 
-#include "slbc.h"
 #include "slbc_ops.h"
 #include "slbc_ipi.h"
 #include "mtk_slbc_sram.h"
@@ -289,7 +289,7 @@ static int _slbc_activate_thread(void *arg)
 	unsigned int uid;
 
 	if (slbc_enable == 0)
-		return -EDISABLED;
+		return -ENODEV;
 
 	if (!ops)
 		return -EFAULT;
@@ -326,7 +326,7 @@ static int _slbc_deactivate_thread(void *arg)
 	unsigned int i, uid, sid;
 
 	if (slbc_enable == 0)
-		return -EDISABLED;
+		return -ENODEV;
 
 	if (!ops)
 		return -EFAULT;
@@ -501,18 +501,18 @@ static int _slbc_cb_timeout(int err, struct slbc_data *d)
 	if (!SLBC_UID_VALID(d->uid) || !SLBC_SID_VALID(d->sid))
 		return err;
 
-	if (err != -EWAIT_RELEASE)
+	if (err != -EBUSY)
 		return err;
 
 	/*  timeout handle */
 	if (d->timeout == 0) {
 		pr_err("#@# %s(%d) [LVL_WARN] %s need to wait slb release!\n",
 			__func__, __LINE__, slbc_uid_str[uid]);
-		return -ENOT_AVAILABLE;
+		return -ENODEV;
 	} else if (d->timeout >= SLBC_TIMEOUT_LIMIT) {
 		pr_err("#@# %s(%d) [LVL_WARN] %s need to wait slb release (invalid timeout: %ums)!\n",
 			__func__, __LINE__, slbc_uid_str[uid], d->timeout);
-		return -ENOT_AVAILABLE;
+		return -ENODEV;
 	}
 
 	/* cb timeout policy */
@@ -543,12 +543,14 @@ static int _slbc_cb_timeout(int err, struct slbc_data *d)
 				"slbc_sid_wait_fail", slbc_sid_wait_fail,
 				"slbc_sid_wait_done", slbc_sid_wait_done,
 				"slbc_sid_cb_fail", slbc_sid_cb_fail);
-			ret = -EREQ_WAIT_FAIL;
+
+			ret = -EBUSY;
 		}
 	} else {
 		pr_err("#@# %s(%d) [LVL_ERR] %s wait timeout!\n",
 			__func__, __LINE__, slbc_uid_str[uid]);
-		ret = -EREQ_TIMEOUT;
+
+		ret = -ETIMEDOUT;
 	}
 
 	return ret;
@@ -597,10 +599,10 @@ static int _slbc_request_buffer(struct slbc_data *d)
 	ret = _slbc_request_buffer_scmi(d);
 	mutex_unlock(&slbc_req_lock);
 
-	if (ret == -ENOT_AVAILABLE) {
+	if (ret == -ENODEV) {
 		pr_err("#@# %s(%d) [LVL_WARN] %s need to wait slb release!\n",
 			__func__, __LINE__, SLBC_UID_STR(uid));
-	} else if (ret == -EWAIT_RELEASE) {
+	} else if (ret == -EBUSY) {
 		ret = _slbc_cb_timeout(ret, d);
 	}
 	_slbc_clr_sid_wait_q(d);
@@ -635,10 +637,10 @@ static int _slbc_request(struct slbc_data *d)
 {
 	int ret = 0;
 	int sid;
-	u64 begin, val;
+	u64 begin, val, difftime;
 
 	if (slbc_enable == 0)
-		return -EDISABLED;
+		return -ENODEV;
 
 	begin = ktime_get_ns();
 
@@ -656,8 +658,9 @@ static int _slbc_request(struct slbc_data *d)
 					 & SLBC_PADDR_MASK) | SLBC_WAY_B_BASE);
 	}
 
-	pr_debug("#@# %s(%d) [LVL_QOS] uid 0x%x ret %d d->ret %d pa 0x%p emipa 0x%p size 0x%zx\n",
-		__func__, __LINE__, d->uid, ret, d->ret, d->paddr, d->emi_paddr, d->size);
+	pr_info("#@# %s(%d) [LVL_QOS] uid 0x%x ret %d d->ret %d pa 0x%lx emipa 0x%lx size 0x%lx\n",
+		__func__, __LINE__, d->uid, ret, d->ret,
+		(unsigned long)d->paddr, (unsigned long)d->emi_paddr, d->size);
 
 	if (!ret) {
 #if IS_ENABLED(CONFIG_MTK_SLBC_IPI)
@@ -667,7 +670,8 @@ static int _slbc_request(struct slbc_data *d)
 #endif /* CONFIG_MTK_SLBC_IPI */
 	}
 
-	val = div_u64((ktime_get_ns() - begin), 1000000);
+	difftime = ktime_get_ns() - begin;
+	val = do_div(difftime, 1000000);
 	req_val_count++;
 	req_val_total += val;
 	req_val_max = max(val, req_val_max);
@@ -704,7 +708,7 @@ static int _slbc_release_buffer(struct slbc_data *d)
 static int _slbc_release(struct slbc_data *d)
 {
 	int ret = 0;
-	u64 begin, val;
+	u64 begin, val, difftime;
 
 	begin = ktime_get_ns();
 
@@ -713,8 +717,9 @@ static int _slbc_release(struct slbc_data *d)
 		d->size = 0;
 	}
 
-	pr_debug("#@# %s(%d) [LVL_QOS] uid 0x%x ret %d d->ret %d pa 0x%p size 0x%zx\n",
-		__func__, __LINE__, d->uid, ret, d->ret, d->paddr, d->size);
+	pr_info("#@# %s(%d) [LVL_QOS] uid 0x%x ret %d d->ret %d pa 0x%lx size 0x%lx\n",
+		__func__, __LINE__, d->uid, ret, d->ret,
+		(unsigned long)d->paddr, d->size);
 
 	if (!ret) {
 #if IS_ENABLED(CONFIG_MTK_SLBC_IPI)
@@ -724,7 +729,8 @@ static int _slbc_release(struct slbc_data *d)
 #endif /* CONFIG_MTK_SLBC_IPI */
 	}
 
-	val = div_u64((ktime_get_ns() - begin), 1000000);
+	difftime = ktime_get_ns() - begin;
+	val = do_div(difftime, 1000000);
 	rel_val_count++;
 	rel_val_total += val;
 	rel_val_max = max(val, rel_val_max);
@@ -741,7 +747,7 @@ static int _slbc_power_on(struct slbc_data *d)
 	unsigned int uid;
 
 	if (slbc_enable == 0)
-		return -EDISABLED;
+		return -ENODEV;
 
 	if (!d)
 		return -EINVAL;
@@ -758,7 +764,7 @@ static int _slbc_power_off(struct slbc_data *d)
 	unsigned int uid;
 
 	if (slbc_enable == 0)
-		return -EDISABLED;
+		return -ENODEV;
 
 	if (!d)
 		return -EINVAL;
@@ -775,7 +781,7 @@ static int _slbc_secure_on(struct slbc_data *d)
 	unsigned int uid;
 
 	if (slbc_enable == 0)
-		return -EDISABLED;
+		return -ENODEV;
 
 	if (!d)
 		return -EINVAL;
@@ -794,7 +800,7 @@ static int _slbc_secure_off(struct slbc_data *d)
 	unsigned int uid;
 
 	if (slbc_enable == 0)
-		return -EDISABLED;
+		return -ENODEV;
 
 	if (!d)
 		return -EINVAL;
@@ -1671,7 +1677,7 @@ static struct platform_driver slbc_pdrv = {
 	.probe = slbc_probe,
 	.remove = slbc_remove,
 	.driver = {
-		.name = "slbc_mt8196",
+		.name = "mtk_slbc_mt8196",
 		.owner = THIS_MODULE,
 		.of_match_table = of_match_ptr(slbc_of_match),
 		.pm = &slbc_pm_ops,
