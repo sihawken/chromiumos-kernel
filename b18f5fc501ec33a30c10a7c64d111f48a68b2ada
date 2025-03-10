@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e389ac0e_6064bcf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-03-10T11:35:16Z",
+      "side": 1,
+      "message": "## patch set 21\n1) rebase to\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6290876\n\n2) revert 6181748\n```\ndrop 6181748 in tot\n```\n\n3) squash CL:6311880 to CL:6140057\n```\n6311880 -\u003e 6140057\n```",
+      "revId": "b18f5fc501ec33a30c10a7c64d111f48a68b2ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
