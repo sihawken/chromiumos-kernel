@@ -21,6 +21,7 @@ struct cros_ec_hwmon_priv {
 	struct cros_ec_device *cros_ec;
 	const char *temp_sensor_names[EC_TEMP_SENSOR_ENTRIES + EC_TEMP_SENSOR_B_ENTRIES];
 	u8 usable_fans;
+	u8 num_temp_sensor;
 };
 
 static int cros_ec_hwmon_read_fan_speed(struct cros_ec_device *cros_ec, u8 index, u16 *speed)
@@ -93,6 +94,9 @@ static int cros_ec_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
 				*val = cros_ec_hwmon_is_error_fan(speed);
 		}
 	} else if (type == hwmon_temp) {
+		if (channel >= priv->num_temp_sensor && channel < priv->num_temp_sensor * 2) {
+			channel -= priv->num_temp_sensor;
+		}
 		if (attr == hwmon_temp_input) {
 			ret = cros_ec_hwmon_read_temp(priv->cros_ec, channel, &temp);
 			if (ret == 0) {
@@ -200,6 +204,7 @@ static void cros_ec_hwmon_probe_temp_sensors(struct device *dev, struct cros_ec_
 	else
 		candidates = ARRAY_SIZE(priv->temp_sensor_names);
 
+	priv->num_temp_sensor = 0;
 	for (i = 0; i < candidates; i++) {
 		if (cros_ec_hwmon_read_temp(priv->cros_ec, i, &temp) < 0)
 			continue;
@@ -217,6 +222,10 @@ static void cros_ec_hwmon_probe_temp_sensors(struct device *dev, struct cros_ec_
 		priv->temp_sensor_names[i] = devm_kasprintf(dev, GFP_KERNEL, "%.*s",
 							    (int)sensor_name_size,
 							    resp.sensor_name);
+		priv->num_temp_sensor++;
+	}
+	for (i = 0; i < priv->num_temp_sensor && i + priv->num_temp_sensor < candidates; i++) {
+		priv->temp_sensor_names[i + priv->num_temp_sensor] = priv->temp_sensor_names[i];
 	}
 }
 

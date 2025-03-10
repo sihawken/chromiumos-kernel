@@ -338,6 +338,54 @@
 			};
 		};
 	};
+
+	bulk-board2-thermal {
+		polling-delay = <1000>;
+		polling-delay-passive = <1000>;
+		thermal-sensors = <&cros_ec 3>;
+
+		trips {
+			bulk2_trip0: trip-point@0 {
+				temperature = <42000>;
+				hysteresis = <2000>;
+				type = "passive";
+			};
+			bulk2_trip1: trip-point@1 {
+				temperature = <45000>;
+				hysteresis = <2000>;
+				type = "passive";
+			};
+			bulk2_trip2: trip-point@2 {
+				temperature = <47000>;
+				hysteresis = <2000>;
+				type = "passive";
+			};
+			bulk2_trip3: trip-point@3 {
+				temperature = <50000>;
+				hysteresis = <2000>;
+				type = "passive";
+			};
+		};
+
+		cooling-maps {
+			map0 {
+				trip = <&bulk2_trip0>;
+				cooling-device = <&apu_top_rpmsg 0 2>;
+			};
+			map1 {
+				trip = <&bulk2_trip1>;
+				cooling-device = <&apu_top_rpmsg 3 6>;
+			};
+			map2 {
+				trip = <&bulk2_trip2>;
+				cooling-device = <&apu_top_rpmsg 7 9>;
+			};
+			map3 {
+				trip = <&bulk2_trip3>;
+				cooling-device = <&apu_top_rpmsg 10 10>;
+			};
+		};
+	};
 };
 
 &keyboard_controller {
