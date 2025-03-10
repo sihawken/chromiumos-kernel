@@ -18,8 +18,8 @@
 #include <linux/proc_fs.h>
 #include <linux/seq_file.h>
 #include <linux/uaccess.h>
+#include <linux/soc/mediatek/slbc.h>
 
-#include "slbc.h"
 #include "slbc_ops.h"
 #include "slbc_ipi.h"
 #include "mtk_slbc_sram.h"
@@ -53,10 +53,17 @@
 #define SLBC_PADDR_MASK			0x00ffffff
 #define SLBC_UID_VALID(uid)		(((uid) > UID_ZERO) && ((uid) < UID_MAX))
 #define SLBC_SID_VALID(sid)		((sid) < ARRAY_SIZE(p_config))
-#define SLBC_UID_STR(uid)		((SLBC_UID_VALID(uid)) ? slbc_uid_str[uid] : "UID_ERROR")
 #define SLBC_CHECK_TIME			msecs_to_jiffies(1000)
 #define SLBC_CHECK_TIMEOUT		msecs_to_jiffies(5000)
 #define SLBC_TIMEOUT_LIMIT		500
+
+const char *get_slbc_uid_str(unsigned int uid)
+{
+	if (uid > UID_ZERO && uid < UID_MAX)
+		return slbc_uid_str[uid];
+
+	return "UID_ERROR";
+}
 
 #define GID_MAX					64
 #define GID_REQ					(-1)
@@ -187,7 +194,7 @@ void slbc_sram_init(struct mtk_slbc *slbc)
 {
 	int i;
 
-	pr_debug("#@# %s(%d) [LVL_QOS] slbc_sram addr:0x%p len:%d\n",
+	dev_dbg(slbc->dev, "#@# %s(%d) [LVL_QOS] slbc_sram addr:0x%p len:%d\n",
 		__func__, __LINE__, slbc->regs, slbc->regsize);
 
 	for (i = 0; i < slbc->regsize; i += 4)
@@ -203,13 +210,13 @@ static int _slbc_test_bit(unsigned long nr , unsigned long *_addr)
 
 static void _slbc_set_sram_data(struct slbc_data *d)
 {
-	pr_debug("#@# %s(%d) [LVL_NORM] set pa:0x%p va:0x%p\n",
+	dev_dbg(slbc->dev, "#@# %s(%d) [LVL_NORM] set pa:0x%p va:0x%p\n",
 		__func__, __LINE__, d->paddr, d->vaddr);
 }
 
 static void _slbc_clr_sram_data(struct slbc_data *d)
 {
-	pr_debug("#@# %s(%d) [LVL_NORM] clr pa:0x%p va:0x%p\n",
+	dev_dbg(slbc->dev, "#@# %s(%d) [LVL_NORM] clr pa:0x%p va:0x%p\n",
 		__func__, __LINE__, d->paddr, d->vaddr);
 }
 
@@ -231,17 +238,17 @@ static void _slbc_dcc_ctrl(u32 dcc_flag)
 	if (dcc_flag) {
 		if (venc_count == 0) {
 			slbc_smc_send(MTK_SLBC_KERNEL_OP_CPU_DCC, 0, 0);
-			pr_debug("[slbc] disable DCC\n");
+			dev_dbg(slbc->dev, "[slbc] disable DCC\n");
 		}
 		venc_count++;
 	} else {
 		venc_count--;
 		if (venc_count == 0) {
 			slbc_smc_send(MTK_SLBC_KERNEL_OP_CPU_DCC, 1, 1);
-			pr_debug("[slbc] enable DCC\n");
+			dev_dbg(slbc->dev, "[slbc] enable DCC\n");
 		}
 	}
-	pr_debug("#@# %s(%d) venc_count %d\n",
+	dev_dbg(slbc->dev, "#@# %s(%d) venc_count %d\n",
 		__func__, __LINE__, venc_count);
 	_slbc_sram_write(SLBC_DCC_COUNT, venc_count);
 	_slbc_sram_write(SLBC_DCC_CTRL, dcc_flag);
@@ -258,7 +265,7 @@ static int _slbc_force_cache_ratio(enum slc_ach_uid uid, unsigned int ratio)
 {
 	unsigned int force_cmd;
 
-	pr_debug("#@# %s(%d) [LVL_QOS] uid:%d, ratio:%u\n",
+	dev_dbg(slbc->dev, "#@# %s(%d) [LVL_QOS] uid:%d, ratio:%u\n",
 		__func__, __LINE__, uid, ratio);
 
 	/* set force_cmd[31] = 0x1 to indicate setting cache ratio */
@@ -272,7 +279,7 @@ static int _slbc_force_cache(enum slc_ach_uid uid, unsigned int size)
 {
 	unsigned int force_cmd;
 
-	pr_debug("#@# %s(%d) [LVL_QOS] uid:%d, size:%u\n",
+	dev_dbg(slbc->dev, "#@# %s(%d) [LVL_QOS] uid:%d, size:%u\n",
 		__func__, __LINE__, uid, size);
 
 	/* set force_cmd[31] = 0x0 to indicate setting cache size */
@@ -289,7 +296,7 @@ static int _slbc_activate_thread(void *arg)
 	unsigned int uid;
 
 	if (slbc_enable == 0)
-		return -EDISABLED;
+		return -ENODEV;
 
 	if (!ops)
 		return -EFAULT;
@@ -300,21 +307,21 @@ static int _slbc_activate_thread(void *arg)
 	uid = d->uid;
 
 	if (ops->activate) {
-		pr_debug("#@# %s(%d) [LVL_QOS] %s activate CB run!\n",
-			__func__, __LINE__, SLBC_UID_STR(uid));
+		dev_dbg(slbc->dev, "#@# %s(%d) [LVL_QOS] %s activate CB run!\n",
+			__func__, __LINE__, get_slbc_uid_str(uid));
 
 		if (ops->activate(d) == CB_DONE)
-			pr_err("#@# %s(%d) [LVL_WARN] %s activate CB run!\n",
-				__func__, __LINE__, SLBC_UID_STR(uid));
+			dev_err(slbc->dev, "#@# %s(%d) [LVL_WARN] %s activate CB run!\n",
+				__func__, __LINE__, get_slbc_uid_str(uid));
 		else
-			pr_debug("#@# %s(%d) [LVL_QOS] %s activate CB done!\n",
-				__func__, __LINE__, SLBC_UID_STR(uid));
+			dev_dbg(slbc->dev, "#@# %s(%d) [LVL_QOS] %s activate CB done!\n",
+				__func__, __LINE__, get_slbc_uid_str(uid));
 
 		return 0;
 	}
 
-	pr_err("#@# %s(%d) [LVL_WARN] %s activate CB not found!\n",
-		__func__, __LINE__, SLBC_UID_STR(uid));
+	dev_err(slbc->dev, "#@# %s(%d) [LVL_WARN] %s activate CB not found!\n",
+		__func__, __LINE__, get_slbc_uid_str(uid));
 
 	return -EFAULT;
 }
@@ -326,7 +333,7 @@ static int _slbc_deactivate_thread(void *arg)
 	unsigned int i, uid, sid;
 
 	if (slbc_enable == 0)
-		return -EDISABLED;
+		return -ENODEV;
 
 	if (!ops)
 		return -EFAULT;
@@ -341,12 +348,12 @@ static int _slbc_deactivate_thread(void *arg)
 		return -EINVAL;
 
 	if (ops->deactivate) {
-		pr_debug("#@# %s(%d) [LVL_QOS] %s deactivate CB run!\n",
-			__func__, __LINE__, SLBC_UID_STR(uid));
+		dev_dbg(slbc->dev, "#@# %s(%d) [LVL_QOS] %s deactivate CB run!\n",
+			__func__, __LINE__, get_slbc_uid_str(uid));
 
 		if (ops->deactivate(d) == CB_DONE) {
-			pr_err("#@# %s(%d) [LVL_WARN] %s deactivate CB fail!\n",
-				__func__, __LINE__, SLBC_UID_STR(uid));
+			dev_err(slbc->dev, "#@# %s(%d) [LVL_WARN] %s deactivate CB fail!\n",
+				__func__, __LINE__, get_slbc_uid_str(uid));
 
 			/* add user to cb_fail */
 			set_bit(sid, &slbc_sid_cb_fail);
@@ -359,8 +366,8 @@ static int _slbc_deactivate_thread(void *arg)
 				}
 			}
 		} else {
-			pr_debug("#@# %s(%d) [LVL_QOS] %s deactivate CB done!\n",
-				__func__, __LINE__, SLBC_UID_STR(uid));
+			dev_dbg(slbc->dev, "#@# %s(%d) [LVL_QOS] %s deactivate CB done!\n",
+				__func__, __LINE__, get_slbc_uid_str(uid));
 
 			/* clr user from cb_fail */
 			clear_bit(sid, &slbc_sid_cb_fail);
@@ -368,8 +375,8 @@ static int _slbc_deactivate_thread(void *arg)
 		return 0;
 	}
 
-	pr_err("#@# %s(%d) [LVL_WARN] %s deactivate CB not found!\n",
-		__func__, __LINE__, SLBC_UID_STR(uid));
+	dev_err(slbc->dev, "#@# %s(%d) [LVL_WARN] %s deactivate CB not found!\n",
+		__func__, __LINE__, get_slbc_uid_str(uid));
 
 	return -EFAULT;
 }
@@ -381,7 +388,7 @@ void slbc_buffer_cb_notify(u32 res, u32 sid, u32 sid_list)
 	if (!SLBC_SID_VALID(sid))
 		return;
 
-	pr_debug("#@# %s(%d) [LVL_QOS] res %u sid %u sid_list 0x%x\n",
+	dev_dbg(slbc->dev, "#@# %s(%d) [LVL_QOS] res %u sid %u sid_list 0x%x\n",
 		__func__, __LINE__, res, sid, sid_list);
 
 	switch (res) {
@@ -401,7 +408,7 @@ void slbc_buffer_cb_notify(u32 res, u32 sid, u32 sid_list)
 		fail = 0;
 		for (i = 0; i < ARRAY_SIZE(p_config); i++) {
 			if (sid_list & (1UL << i) && !ops_config[i].deactivate) {
-				pr_err("#@# %s(%d) [LVL_ERR] %s block by no deactivate cb user %s\n",
+				dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] %s block by no deactivate cb user %s\n",
 					__func__, __LINE__, slbc_uid_str[p_config[sid].uid],
 					slbc_uid_str[p_config[i].uid]);
 				fail++;
@@ -423,7 +430,7 @@ void slbc_buffer_cb_notify(u32 res, u32 sid, u32 sid_list)
 			if (!(sid_list & (1UL << i)))
 				continue;
 
-			pr_err("#@# %s(%d) [LVL_ERR] %s block by high priority user %s\n",
+			dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] %s block by high priority user %s\n",
 				__func__, __LINE__, slbc_uid_str[p_config[sid].uid],
 				slbc_uid_str[p_config[i].uid]);
 		}
@@ -444,26 +451,26 @@ static int _slbc_register_activate_ops(struct slbc_ops *ops)
 		return -EFAULT;
 
 	if (ops->data->uid == UID_MM_VENC || ops->data->uid == UID_MM_VENC_SL) {
-		pr_err("#@# %s(%d) [LVL_QOS] register slbc ops fail: venc no need to register slb callback\n",
+		dev_err(slbc->dev, "#@# %s(%d) [LVL_QOS] register slbc ops fail: venc no need to register slb callback\n",
 			__func__, __LINE__);
 		return -EFAULT;
 	}
 
 	sid = _slbc_get_sid_by_uid((enum slbc_uid)ops->data->uid);
 	if (sid == SID_NOT_FOUND) {
-		pr_err("#@# %s(%d) [LVL_ERR] register slbc ops fail: invalid uid %d!\n",
+		dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] register slbc ops fail: invalid uid %d!\n",
 			__func__, __LINE__, ops->data->uid);
 		return -EFAULT;
 	}
 
 	if (ops->data->type != TP_BUFFER) {
-		pr_err("#@# %s(%d) [LVL_ERR] %s register slbc ops fail: invalid type %d!\n",
+		dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] %s register slbc ops fail: invalid type %d!\n",
 			__func__, __LINE__, slbc_uid_str[ops->data->uid], ops->data->type);
 		return -EFAULT;
 	}
 
 	if (ops_config[sid].data) {
-		pr_debug("#@# %s(%d) [LVL_QOS] %s register slbc ops has been done!\n",
+		dev_dbg(slbc->dev, "#@# %s(%d) [LVL_QOS] %s register slbc ops has been done!\n",
 			__func__, __LINE__, slbc_uid_str[ops->data->uid]);
 		return 0;
 	}
@@ -473,7 +480,7 @@ static int _slbc_register_activate_ops(struct slbc_ops *ops)
 	ops_config[sid].activate = ops->activate;
 	ops_config[sid].deactivate = ops->deactivate;
 
-	pr_debug("#@# %s(%d) [LVL_QOS] %s register slbc ops success!\n",
+	dev_dbg(slbc->dev, "#@# %s(%d) [LVL_QOS] %s register slbc ops success!\n",
 		__func__, __LINE__, slbc_uid_str[ops->data->uid]);
 
 	return 0;
@@ -501,22 +508,22 @@ static int _slbc_cb_timeout(int err, struct slbc_data *d)
 	if (!SLBC_UID_VALID(d->uid) || !SLBC_SID_VALID(d->sid))
 		return err;
 
-	if (err != -EWAIT_RELEASE)
+	if (err != -EBUSY)
 		return err;
 
 	/*  timeout handle */
 	if (d->timeout == 0) {
-		pr_err("#@# %s(%d) [LVL_WARN] %s need to wait slb release!\n",
+		dev_err(slbc->dev, "#@# %s(%d) [LVL_WARN] %s need to wait slb release!\n",
 			__func__, __LINE__, slbc_uid_str[uid]);
-		return -ENOT_AVAILABLE;
+		return -ENODEV;
 	} else if (d->timeout >= SLBC_TIMEOUT_LIMIT) {
-		pr_err("#@# %s(%d) [LVL_WARN] %s need to wait slb release (invalid timeout: %ums)!\n",
+		dev_err(slbc->dev, "#@# %s(%d) [LVL_WARN] %s need to wait slb release (invalid timeout: %ums)!\n",
 			__func__, __LINE__, slbc_uid_str[uid], d->timeout);
-		return -ENOT_AVAILABLE;
+		return -ENODEV;
 	}
 
 	/* cb timeout policy */
-	pr_debug("#@# %s(%d) [LVL_QOS] %s start to wait slb, timeout %ums\n",
+	dev_dbg(slbc->dev, "#@# %s(%d) [LVL_QOS] %s start to wait slb, timeout %ums\n",
 		__func__, __LINE__, slbc_uid_str[uid], d->timeout);
 
 	ret = 0;
@@ -529,26 +536,28 @@ static int _slbc_cb_timeout(int err, struct slbc_data *d)
 		}
 	}
 
-	pr_err("#@# %s(%d) [LVL_QOS] %s stop to wait slb, slbc_sid_wait_done 0x%lx, slbc_sid_wait_fail 0x%lx\n",
+	dev_err(slbc->dev, "#@# %s(%d) [LVL_QOS] %s stop to wait slb, slbc_sid_wait_done 0x%lx, slbc_sid_wait_fail 0x%lx\n",
 		__func__, __LINE__, slbc_uid_str[uid], slbc_sid_wait_done, slbc_sid_wait_fail);
 
 	if (ret) {
 		if (_slbc_test_bit(d->sid, &slbc_sid_wait_done)) {
-			pr_info("#@# %s(%d) [LVL_QOS] %s wait slb success\n",
+			dev_info(slbc->dev, "#@# %s(%d) [LVL_QOS] %s wait slb success\n",
 				__func__, __LINE__, slbc_uid_str[uid]);
 			ret = _slbc_request_buffer_scmi(d);
 		} else {
-			pr_err("#@# %s(%d) [LVL_ERR] %s wait slb fail, %s 0x%lx %s 0x%lx %s 0x%lx\n",
+			dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] %s wait slb fail, %s 0x%lx %s 0x%lx %s 0x%lx\n",
 				__func__, __LINE__, slbc_uid_str[uid],
 				"slbc_sid_wait_fail", slbc_sid_wait_fail,
 				"slbc_sid_wait_done", slbc_sid_wait_done,
 				"slbc_sid_cb_fail", slbc_sid_cb_fail);
-			ret = -EREQ_WAIT_FAIL;
+
+			ret = -EBUSY;
 		}
 	} else {
-		pr_err("#@# %s(%d) [LVL_ERR] %s wait timeout!\n",
+		dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] %s wait timeout!\n",
 			__func__, __LINE__, slbc_uid_str[uid]);
-		ret = -EREQ_TIMEOUT;
+
+		ret = -ETIMEDOUT;
 	}
 
 	return ret;
@@ -582,8 +591,8 @@ static int _slbc_request_buffer(struct slbc_data *d)
 	if (uid <= UID_ZERO || uid > UID_MAX)
 		d->config = NULL;
 	else {
-		pr_debug("#@# %s(%d) [LVL_QOS] %s req TP_BUFFER\n",
-			__func__, __LINE__, SLBC_UID_STR(uid));
+		dev_dbg(slbc->dev, "#@# %s(%d) [LVL_QOS] %s req TP_BUFFER\n",
+			__func__, __LINE__, get_slbc_uid_str(uid));
 
 		sid = _slbc_get_sid_by_uid((enum slbc_uid)uid);
 		if (sid != SID_NOT_FOUND) {
@@ -597,10 +606,10 @@ static int _slbc_request_buffer(struct slbc_data *d)
 	ret = _slbc_request_buffer_scmi(d);
 	mutex_unlock(&slbc_req_lock);
 
-	if (ret == -ENOT_AVAILABLE) {
-		pr_err("#@# %s(%d) [LVL_WARN] %s need to wait slb release!\n",
-			__func__, __LINE__, SLBC_UID_STR(uid));
-	} else if (ret == -EWAIT_RELEASE) {
+	if (ret == -ENODEV) {
+		dev_err(slbc->dev, "#@# %s(%d) [LVL_WARN] %s need to wait slb release!\n",
+			__func__, __LINE__, get_slbc_uid_str(uid));
+	} else if (ret == -EBUSY) {
 		ret = _slbc_cb_timeout(ret, d);
 	}
 	_slbc_clr_sid_wait_q(d);
@@ -625,7 +634,7 @@ static int _slbc_status(struct slbc_data *d)
 	if ((d->type) == TP_BUFFER)
 		ret = _slbc_request_status(d);
 
-	pr_debug("#@# %s(%d) [LVL_QOS] uid 0x%x ret %d\n",
+	dev_dbg(slbc->dev, "#@# %s(%d) [LVL_QOS] uid 0x%x ret %d\n",
 		__func__, __LINE__, d->uid, ret);
 
 	return ret;
@@ -635,10 +644,10 @@ static int _slbc_request(struct slbc_data *d)
 {
 	int ret = 0;
 	int sid;
-	u64 begin, val;
+	u64 begin, val, difftime;
 
 	if (slbc_enable == 0)
-		return -EDISABLED;
+		return -ENODEV;
 
 	begin = ktime_get_ns();
 
@@ -652,12 +661,12 @@ static int _slbc_request(struct slbc_data *d)
 		if (!d->paddr)
 			ret = -1;
 		else
-			d->emi_paddr = (void __iomem *)((((unsigned long)d->paddr)
+			d->emi_paddr = (void *)((((unsigned long)d->paddr)
 					 & SLBC_PADDR_MASK) | SLBC_WAY_B_BASE);
 	}
 
-	pr_debug("#@# %s(%d) [LVL_QOS] uid 0x%x ret %d d->ret %d pa 0x%p emipa 0x%p size 0x%zx\n",
-		__func__, __LINE__, d->uid, ret, d->ret, d->paddr, d->emi_paddr, d->size);
+	dev_info(slbc->dev, "#@# %s(%d) [LVL_QOS] uid 0x%x ret %d d->ret %d pa %pap emipa %pap size 0x%zx\n",
+		__func__, __LINE__, d->uid, ret, d->ret, &d->paddr, &d->emi_paddr, d->size);
 
 	if (!ret) {
 #if IS_ENABLED(CONFIG_MTK_SLBC_IPI)
@@ -667,7 +676,8 @@ static int _slbc_request(struct slbc_data *d)
 #endif /* CONFIG_MTK_SLBC_IPI */
 	}
 
-	val = div_u64((ktime_get_ns() - begin), 1000000);
+	difftime = ktime_get_ns() - begin;
+	val = do_div(difftime, 1000000);
 	req_val_count++;
 	req_val_total += val;
 	req_val_max = max(val, req_val_max);
@@ -704,7 +714,7 @@ static int _slbc_release_buffer(struct slbc_data *d)
 static int _slbc_release(struct slbc_data *d)
 {
 	int ret = 0;
-	u64 begin, val;
+	u64 begin, val, difftime;
 
 	begin = ktime_get_ns();
 
@@ -713,8 +723,8 @@ static int _slbc_release(struct slbc_data *d)
 		d->size = 0;
 	}
 
-	pr_debug("#@# %s(%d) [LVL_QOS] uid 0x%x ret %d d->ret %d pa 0x%p size 0x%zx\n",
-		__func__, __LINE__, d->uid, ret, d->ret, d->paddr, d->size);
+	dev_info(slbc->dev, "#@# %s(%d) [LVL_QOS] uid 0x%x ret %d d->ret %d pa %pap size 0x%zx\n",
+		__func__, __LINE__, d->uid, ret, d->ret, &d->paddr, d->size);
 
 	if (!ret) {
 #if IS_ENABLED(CONFIG_MTK_SLBC_IPI)
@@ -724,7 +734,8 @@ static int _slbc_release(struct slbc_data *d)
 #endif /* CONFIG_MTK_SLBC_IPI */
 	}
 
-	val = div_u64((ktime_get_ns() - begin), 1000000);
+	difftime = ktime_get_ns() - begin;
+	val = do_div(difftime, 1000000);
 	rel_val_count++;
 	rel_val_total += val;
 	rel_val_max = max(val, rel_val_max);
@@ -741,7 +752,7 @@ static int _slbc_power_on(struct slbc_data *d)
 	unsigned int uid;
 
 	if (slbc_enable == 0)
-		return -EDISABLED;
+		return -ENODEV;
 
 	if (!d)
 		return -EINVAL;
@@ -758,7 +769,7 @@ static int _slbc_power_off(struct slbc_data *d)
 	unsigned int uid;
 
 	if (slbc_enable == 0)
-		return -EDISABLED;
+		return -ENODEV;
 
 	if (!d)
 		return -EINVAL;
@@ -775,7 +786,7 @@ static int _slbc_secure_on(struct slbc_data *d)
 	unsigned int uid;
 
 	if (slbc_enable == 0)
-		return -EDISABLED;
+		return -ENODEV;
 
 	if (!d)
 		return -EINVAL;
@@ -784,7 +795,7 @@ static int _slbc_secure_on(struct slbc_data *d)
 	if (uid <= UID_ZERO || uid >= UID_MAX)
 		return -EINVAL;
 
-	pr_debug("#@# %s(%d) %s flag %x\n", __func__, __LINE__, slbc_uid_str[uid], d->flag);
+	dev_dbg(slbc->dev, "#@# %s(%d) %s flag %x\n", __func__, __LINE__, slbc_uid_str[uid], d->flag);
 
 	return 0;
 }
@@ -794,7 +805,7 @@ static int _slbc_secure_off(struct slbc_data *d)
 	unsigned int uid;
 
 	if (slbc_enable == 0)
-		return -EDISABLED;
+		return -ENODEV;
 
 	if (!d)
 		return -EINVAL;
@@ -803,7 +814,7 @@ static int _slbc_secure_off(struct slbc_data *d)
 	if (uid <= UID_ZERO || uid >= UID_MAX)
 		return -EINVAL;
 
-	pr_debug("#@# %s(%d) %s flag %x\n", __func__, __LINE__, slbc_uid_str[uid], d->flag);
+	dev_dbg(slbc->dev, "#@# %s(%d) %s flag %x\n", __func__, __LINE__, slbc_uid_str[uid], d->flag);
 
 	return 0;
 }
@@ -888,7 +899,7 @@ static int _slbc_gid_val(enum slc_ach_uid uid)
 		ret = GID_GPU_OVL;
 		break;
 	default:
-		pr_err("#@# %s(%d) [LVL_ERR] unrecognized uid\n", __func__, __LINE__);
+		dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] unrecognized uid\n", __func__, __LINE__);
 		break;
 	}
 
@@ -1014,17 +1025,17 @@ static int _slbc_gid_request(enum slc_ach_uid uid, int *gid, struct slbc_gid_dat
 		return -EINVAL;
 
 	if (data->sign != SLC_DATA_MAGIC) {
-		pr_err("#@# %s(%d) [LVL_ERR] uid:%d ,invalid sign:%#x\n",
+		dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] uid:%d ,invalid sign:%#x\n",
 			__func__, __LINE__, uid, data->sign);
 		return -EINVAL;
 	}
 
 	if (uid == ID_MAE && gid_ref[GID_AOV]) {
-		pr_err("#@# %s(%d) [LVL_ERR] MAE conflicts with AOV\n",
+		dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] MAE conflicts with AOV\n",
 			__func__, __LINE__);
 		return -EINVAL;
 	} else if (uid == ID_AOV && gid_ref[GID_MAE]) {
-		pr_err("#@# %s(%d) [LVL_ERR] AOV conflicts with MAE\n",
+		dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] AOV conflicts with MAE\n",
 			__func__, __LINE__);
 		return -EINVAL;
 	}
@@ -1032,7 +1043,7 @@ static int _slbc_gid_request(enum slc_ach_uid uid, int *gid, struct slbc_gid_dat
 	_slbc_get_gid_by_req(uid, gid);
 	ret = _slbc_check_uid_gid(uid, *gid);
 	if (ret) {
-		pr_err("#@# %s(%d) [LVL_ERR] uid:%d or gid:%d unrecognized\n",
+		dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] uid:%d or gid:%d unrecognized\n",
 			__func__, __LINE__, uid, *gid);
 		return ret;
 	}
@@ -1050,13 +1061,13 @@ static int _slbc_gid_request(enum slc_ach_uid uid, int *gid, struct slbc_gid_dat
 		mutex_unlock(&slbc_req_lock);
 
 		if (ret) {
-			pr_err("#@# %s(%d) [LVL_ERR] ach scmi req fail, uid:%d, gid:%d\n",
+			dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] ach scmi req fail, uid:%d, gid:%d\n",
 				__func__, __LINE__, uid, *gid);
 			return ret;
 		}
 	}
 
-	pr_debug("#@# %s(%d) [LVL_NORM] gid:%d\n", __func__, __LINE__, *gid);
+	dev_dbg(slbc->dev, "#@# %s(%d) [LVL_NORM] gid:%d\n", __func__, __LINE__, *gid);
 
 	return ret;
 }
@@ -1072,7 +1083,7 @@ static int _slbc_gid_release(enum slc_ach_uid uid, int gid)
 
 	ret = _slbc_check_uid_gid(uid, gid);
 	if (ret) {
-		pr_err("#@# %s(%d) [LVL_ERR] uid:%d or gid:%d unrecognized\n",
+		dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] uid:%d or gid:%d unrecognized\n",
 			__func__, __LINE__, uid, gid);
 		return ret;
 	}
@@ -1090,13 +1101,13 @@ static int _slbc_gid_release(enum slc_ach_uid uid, int gid)
 		mutex_unlock(&slbc_req_lock);
 
 		if (ret) {
-			pr_err("#@# %s(%d) [LVL_ERR] ach scmi rel fail, uid:%d, gid:%d\n",
+			dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] ach scmi rel fail, uid:%d, gid:%d\n",
 				__func__, __LINE__, uid, gid);
 			return ret;
 		}
 	}
 
-	pr_debug("#@# %s(%d) [LVL_NORM] gid:%d\n", __func__, __LINE__, gid);
+	dev_dbg(slbc->dev, "#@# %s(%d) [LVL_NORM] gid:%d\n", __func__, __LINE__, gid);
 
 	return ret;
 }
@@ -1111,7 +1122,7 @@ static int _slbc_roi_update(enum slc_ach_uid uid, int gid, struct slbc_gid_data 
 	mutex_lock(&slbc_req_lock);
 	ret = _slbc_ach_scmi(IPI_SLBC_ROI_UPDATE_FROM_AP, uid, gid, data);
 	if (ret) {
-		pr_err("#@# %s(%d) [LVL_ERR] ach scmi vld fail, uid:%d, gid:%d\n",
+		dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] ach scmi vld fail, uid:%d, gid:%d\n",
 			__func__, __LINE__, uid, gid);
 		return ret;
 	}
@@ -1132,7 +1143,7 @@ static int _slbc_validate(enum slc_ach_uid uid, int gid)
 
 	ret = _slbc_check_uid_gid(uid, gid);
 	if (ret) {
-		pr_err("#@# %s(%d) [LVL_ERR] uid:%d or gid:%d unrecognized\n",
+		dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] uid:%d or gid:%d unrecognized\n",
 			__func__, __LINE__, uid, gid);
 		return ret;
 	}
@@ -1149,13 +1160,13 @@ static int _slbc_validate(enum slc_ach_uid uid, int gid)
 		mutex_unlock(&slbc_req_lock);
 
 		if (ret) {
-			pr_err("#@# %s(%d) [LVL_ERR] ach scmi vld fail, uid:%d, gid:%d\n",
+			dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] ach scmi vld fail, uid:%d, gid:%d\n",
 				__func__, __LINE__, uid, gid);
 			return ret;
 		}
 	}
 
-	pr_debug("#@# %s(%d) [LVL_NORM] gid:%d\n", __func__, __LINE__, gid);
+	dev_dbg(slbc->dev, "#@# %s(%d) [LVL_NORM] gid:%d\n", __func__, __LINE__, gid);
 
 	return ret;
 }
@@ -1171,7 +1182,7 @@ static int _slbc_invalidate(enum slc_ach_uid uid, int gid)
 
 	ret = _slbc_check_uid_gid(uid, gid);
 	if (ret) {
-		pr_err("#@# %s(%d) [LVL_ERR] uid:%d or gid:%d unrecognized\n",
+		dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] uid:%d or gid:%d unrecognized\n",
 			__func__, __LINE__, uid, gid);
 		return ret;
 	}
@@ -1188,13 +1199,13 @@ static int _slbc_invalidate(enum slc_ach_uid uid, int gid)
 		mutex_unlock(&slbc_req_lock);
 
 		if (ret) {
-			pr_err("#@# %s(%d) [LVL_ERR] ach scmi invld fail, uid:%d, gid:%d\n",
+			dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] ach scmi invld fail, uid:%d, gid:%d\n",
 				__func__, __LINE__, uid, gid);
 			return ret;
 		}
 	}
 
-	pr_debug("#@# %s(%d) [LVL_NORM] gid:%d\n", __func__, __LINE__, gid);
+	dev_dbg(slbc->dev, "#@# %s(%d) [LVL_NORM] gid:%d\n", __func__, __LINE__, gid);
 
 	return ret;
 }
@@ -1204,7 +1215,7 @@ static int _slbc_read_invalidate(enum slc_ach_uid uid, int gid, int enable)
 	struct slbc_gid_data data;
 	int ret = 0;
 
-	pr_debug("#@# %s(%d) [LVL_NORM] gid:%d\n", __func__, __LINE__, gid);
+	dev_dbg(slbc->dev, "#@# %s(%d) [LVL_NORM] gid:%d\n", __func__, __LINE__, gid);
 	if (gid >= GID_MAX)
 		return -EINVAL;
 
@@ -1212,7 +1223,7 @@ static int _slbc_read_invalidate(enum slc_ach_uid uid, int gid, int enable)
 	mutex_lock(&slbc_req_lock);
 	ret = _slbc_ach_scmi(IPI_SLBC_GID_READ_INVALID_FROM_AP, uid, gid, &data);
 	if (ret) {
-		pr_err("#@# %s(%d) [LVL_ERR] ach read invld fail, uid:%d, gid:%d\n",
+		dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] ach read invld fail, uid:%d, gid:%d\n",
 			__func__, __LINE__, uid, gid);
 		return ret;
 	}
@@ -1227,7 +1238,7 @@ static int _slbc_ceil(enum slc_ach_uid uid, unsigned int ceil)
 	int ret = 0;
 	struct scmi_tinysys_slbc_ctrl_status rvalue = {0};
 
-	pr_debug("#@# %s(%d) [LVL_QOS] uid:%d, ceil:%u\n", __func__, __LINE__, uid, ceil);
+	dev_dbg(slbc->dev, "#@# %s(%d) [LVL_QOS] uid:%d, ceil:%u\n", __func__, __LINE__, uid, ceil);
 	ret = slbc_ctrl_scmi_info(IPI_SLBC_CACHE_USER_CEIL_SET, uid ,ceil, 0, 0, &rvalue);
 
 	return ret;
@@ -1242,7 +1253,7 @@ static int _slbc_total_ceil(unsigned int ceil)
 	int ret = 0;
 	struct scmi_tinysys_slbc_ctrl_status rvalue = {0};
 
-	pr_debug("#@# %s(%d) [LVL_QOS] total ceil:%u\n", __func__, __LINE__, ceil);
+	dev_dbg(slbc->dev, "#@# %s(%d) [LVL_QOS] total ceil:%u\n", __func__, __LINE__, ceil);
 	ret = slbc_ctrl_scmi_info(IPI_SLBC_CACHE_USER_CEIL_SET, 0 ,ceil, 0, 0, &rvalue);
 
 	return ret;
@@ -1257,7 +1268,7 @@ static int _slbc_window(unsigned int window)
 	int ret = 0;
 	struct scmi_tinysys_slbc_ctrl_status rvalue = {0};
 
-	pr_debug("#@# %s(%d) [LVL_QOS] window:%d\n", __func__, __LINE__, window);
+	dev_dbg(slbc->dev, "#@# %s(%d) [LVL_QOS] window:%d\n", __func__, __LINE__, window);
 	ret = slbc_ctrl_scmi_info(IPI_SLBC_CACHE_WINDOW_SET, window, 0, 0, 0, &rvalue);
 
 	return ret;
@@ -1272,7 +1283,7 @@ static int _slbc_cg_priority(bool gpu_first)
 	int ret = 0;
 	struct scmi_tinysys_slbc_ctrl_status rvalue = {0};
 
-	pr_debug("#@# %s(%d) [LVL_QOS] CG priority:%d\n", __func__, __LINE__, gpu_first);
+	dev_dbg(slbc->dev, "#@# %s(%d) [LVL_QOS] CG priority:%d\n", __func__, __LINE__, gpu_first);
 	ret = slbc_ctrl_scmi_info(IPI_SLBC_CG_PRIORITY_SET, gpu_first, 0, 0, 0, &rvalue);
 
 	return ret;
@@ -1293,7 +1304,7 @@ static int _slbc_disable_dcc(bool disable)
 		if (venc_count == 0)
 			slbc_smc_send(MTK_SLBC_KERNEL_OP_CPU_DCC, 1, 1);
 	}
-	pr_debug("#@# %s(%d) venc_count %d\n", __func__, __LINE__, venc_count);
+	dev_dbg(slbc->dev, "#@# %s(%d) venc_count %d\n", __func__, __LINE__, venc_count);
 	_slbc_sram_write(SLBC_DCC_COUNT, venc_count);
 	mutex_unlock(&slbc_ref_lock);
 	return 0;
@@ -1303,7 +1314,7 @@ static int _slbc_disable_slc(bool disable)
 {
 #if IS_ENABLED(CONFIG_MTK_TINYSYS_SCMI)
 	slc_disable = (int)disable;
-	pr_debug("slc disable %d\n", slc_disable);
+	dev_dbg(slbc->dev, "slc disable %d\n", slc_disable);
 
 	return slbc_sspm_slc_disable(slc_disable);
 #else
@@ -1431,7 +1442,7 @@ void slbc_get_gid_for_dma(struct dma_buf *dmabuf_2)
 	memset(&map, 0, sizeof(map));
 	ret = dma_buf_vmap_unlocked(dmabuf_2, &map);
 	if (ret) {
-		pr_err("#@# %s(%d) [LVL_ERR] dma_buf_vmap_unlocked failed\n",
+		dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] dma_buf_vmap_unlocked failed\n",
 			__func__, __LINE__);
 		goto err1;
 	}
@@ -1440,11 +1451,11 @@ void slbc_get_gid_for_dma(struct dma_buf *dmabuf_2)
 	buffer_fd = gid_data->buffer_fd;
 	producer = gid_data->producer;
 	consumer = gid_data->consumer;
-	pr_debug("#@# %s(%d) [LVL_QOS] buffer_fd:%d  producer:0x%x  consumer:0x%x\n",
+	dev_dbg(slbc->dev, "#@# %s(%d) [LVL_QOS] buffer_fd:%d  producer:0x%x  consumer:0x%x\n",
 		__func__, __LINE__, buffer_fd, producer, consumer);
 
 	if (gid_data->sign != SLC_DATA_MAGIC) {
-		pr_err("#@# %s(%d) [LVL_QOS] invalid sign:%#x\n",
+		dev_err(slbc->dev, "#@# %s(%d) [LVL_QOS] invalid sign:%#x\n",
 			__func__, __LINE__, gid_data->sign);
 		goto err1;
 	}
@@ -1468,13 +1479,13 @@ void slbc_get_gid_for_dma(struct dma_buf *dmabuf_2)
 
 	dmabuf_1 = dma_buf_get(buffer_fd);
 	if (IS_ERR(dmabuf_1)) {
-		pr_err("#@# %s(%d) [LVL_ERR] dma_buf_get failed\n",
+		dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] dma_buf_get failed\n",
 			__func__, __LINE__);
 		goto err1;
 	}
 	ret = dma_buf_set_gid(dmabuf_1, gid);
 	if (ret)
-		pr_err("#@# %s(%d) [LVL_ERR] dma_buf_set_gid failed\n",
+		dev_err(slbc->dev, "#@# %s(%d) [LVL_ERR] dma_buf_set_gid failed\n",
 			__func__, __LINE__);
 
 	dma_buf_put(dmabuf_1);
@@ -1605,15 +1616,15 @@ static int slbc_suspend_cb(struct device *dev)
 		sid = _slbc_get_sid_by_uid(i);
 		if (sid != SID_NOT_FOUND && uid_ref[i]) {
 			if (sid == UID_HIFI3) {
-				pr_debug("#@# %s(%d) [LVL_QOS] uid_ref %s %x\n",
+				dev_dbg(dev, "#@# %s(%d) [LVL_QOS] uid_ref %s %x\n",
 					__func__, __LINE__, slbc_uid_str[i], uid_ref[i]);
 			} else if (sid == UID_AOV |
 					sid == UID_AOV_DC |
 					sid == UID_AOV_APU) {
-				pr_debug("#@# %s(%d) [LVL_QOS] uid_ref %s %x, screen off user\n",
+				dev_dbg(dev, "#@# %s(%d) [LVL_QOS] uid_ref %s %x, screen off user\n",
 					__func__, __LINE__, slbc_uid_str[i], uid_ref[i]);
 			} else {
-				pr_debug("#@# %s(%d) [LVL_QOS] uid_ref %s %x, screen on user\n",
+				dev_dbg(dev, "#@# %s(%d) [LVL_QOS] uid_ref %s %x, screen on user\n",
 					__func__, __LINE__, slbc_uid_str[i], uid_ref[i]);
 				WARN_ON(uid_ref[i]);
 			}
@@ -1632,16 +1643,16 @@ static int slbc_resume_cb(struct device *dev)
 		sid = _slbc_get_sid_by_uid(i);
 		if (sid != SID_NOT_FOUND && uid_ref[i]) {
 			if (sid == UID_HIFI3) {
-				pr_debug("#@# %s(%d) [LVL_QOS] uid_ref %s %x\n",
+				dev_dbg(dev, "#@# %s(%d) [LVL_QOS] uid_ref %s %x\n",
 					__func__, __LINE__, slbc_uid_str[i], uid_ref[i]);
 			} else if (sid == UID_AOV |
 					sid == UID_AOV_DC |
 					sid == UID_AOV_APU) {
-				pr_debug("#@# %s(%d) [LVL_QOS] uid_ref %s %x, screen off user\n",
+				dev_dbg(dev, "#@# %s(%d) [LVL_QOS] uid_ref %s %x, screen off user\n",
 					__func__, __LINE__, slbc_uid_str[i], uid_ref[i]);
 				WARN_ON(uid_ref[i]);
 			} else {
-				pr_debug("#@# %s(%d) [LVL_QOS] uid_ref %s %x, screen on user\n",
+				dev_dbg(dev, "#@# %s(%d) [LVL_QOS] uid_ref %s %x, screen on user\n",
 					__func__, __LINE__, slbc_uid_str[i], uid_ref[i]);
 			}
 		}
@@ -1671,7 +1682,7 @@ static struct platform_driver slbc_pdrv = {
 	.probe = slbc_probe,
 	.remove = slbc_remove,
 	.driver = {
-		.name = "slbc_mt8196",
+		.name = "mtk_slbc_mt8196",
 		.owner = THIS_MODULE,
 		.of_match_table = of_match_ptr(slbc_of_match),
 		.pm = &slbc_pm_ops,

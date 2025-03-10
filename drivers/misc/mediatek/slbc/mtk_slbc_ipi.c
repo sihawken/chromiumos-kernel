@@ -17,8 +17,9 @@
 
 #include "slbc_ipi.h"
 #include "slbc_ops.h"
-#include "slbc.h"
 #include "mtk_slbc_sram.h"
+
+#include <linux/soc/mediatek/slbc.h>
 
 #if IS_ENABLED(CONFIG_MTK_TINYSYS_SCMI)
 static int slbc_sspm_ready;
@@ -429,7 +430,7 @@ int _slbc_request_cache_scmi(void *ptr)
 	if (d->type == TP_CACHE) {
 		ret = slbc_scmi_ctrl(&slbc_ipi_d, &rvalue);
 		if (!ret) {
-			d->paddr = (void __iomem *)(long long)rvalue.slbc_resv1;
+			d->paddr = (void *)(long long)rvalue.slbc_resv1;
 			d->size = rvalue.slbc_resv2;
 			ret = d->ret = rvalue.slbc_resv3;
 		} else {
@@ -462,7 +463,7 @@ int _slbc_release_cache_scmi(void *ptr)
 	if (d->type == TP_CACHE) {
 		ret = slbc_scmi_ctrl(&slbc_ipi_d, &rvalue);
 		if (!ret) {
-			d->paddr = (void __iomem *)(long long)rvalue.slbc_resv1;
+			d->paddr = (void *)(long long)rvalue.slbc_resv1;
 			d->size = rvalue.slbc_resv2;
 			ret = d->ret = rvalue.slbc_resv3;
 		} else {
@@ -524,7 +525,7 @@ int _slbc_request_buffer_scmi(void *ptr)
 	if (d->type == TP_BUFFER) {
 		ret = slbc_scmi_ctrl(&slbc_ipi_d, &rvalue);
 		if (!ret) {
-			d->paddr = (void __iomem *)(long long)rvalue.slbc_resv1;
+			d->paddr = (void *)(long long)rvalue.slbc_resv1;
 			d->size = rvalue.slbc_resv2;
 			d->ref = rvalue.slbc_resv3;
 			ret = d->ret = rvalue.ret;
@@ -556,7 +557,7 @@ int _slbc_release_buffer_scmi(void *ptr)
 	if (d->type == TP_BUFFER) {
 		ret = slbc_scmi_ctrl(&slbc_ipi_d, &rvalue);
 		if (!ret) {
-			d->paddr = (void __iomem *)(long long)rvalue.slbc_resv1;
+			d->paddr = (void *)(long long)rvalue.slbc_resv1;
 			d->size = rvalue.slbc_resv2;
 			d->ref = rvalue.slbc_resv3;
 			ret = d->ret = rvalue.ret;
@@ -684,7 +685,7 @@ int slbc_scmi_ctrl(void *buffer, void *ptr)
 	struct scmi_tinysys_slbc_ctrl_status *rvalue = ptr;
 
 	if (slbc_sspm_ready != 1) {
-		ret = -ENOT_AVAILABLE;
+		ret = -ENODEV;
 		pr_err("slbc scmi not ready, skip cmd=%d\n", slbc_ipi_d->cmd);
 		goto error;
 	}
