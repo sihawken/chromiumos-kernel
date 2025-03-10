@@ -22,6 +22,30 @@
       },
       "revId": "e0806754b498d877040dee346a76b22988ea23f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e2e5602_8758de92",
+        "filename": "net/vmw_vsock/virtio_transport_common.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2025-03-10T10:00:31Z",
+      "side": 1,
+      "message": "Updated the fix to use pkt instead of skb. CQ has now passed. Thanks!\n\nThis patch - [\nd7b0ff5a](https://gitlab.com/linux-kernel/stable/-/commit/d7b0ff5a866724c3ad21f2628c22a63336deec3f) is not present in the upstream LTS 5.4. And upstream kernel has updated the function signature from    \n`static int virtio_transport_reset_no_sock(const struct virtio_transport *t,\n\t\t\t\t\t  struct virtio_vsock_pkt *pkt)`\nto  \n`static int\nvirtio_transport_recv_listen(struct sock *sk, struct sk_buff *skb,\n\t\t\t     struct virtio_transport *t)`.\nHowever, 5.4 continues using pkt for other helper functions including virtio_transport_reset_no_sock.",
+      "parentUuid": "1ad2681b_14bccbac",
+      "range": {
+        "startLine": 1006,
+        "startChar": 36,
+        "endLine": 1006,
+        "endChar": 39
+      },
+      "revId": "e0806754b498d877040dee346a76b22988ea23f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
