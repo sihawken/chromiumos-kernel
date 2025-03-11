@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9082042a_780b23bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-03-11T09:33:46Z",
+      "side": 1,
+      "message": "## patch set 22\n1) rebase to\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6331826\n\n2) fix conflict for dp\n```\n6253460\n```",
+      "revId": "356d24bf7dc51ae1971676b002aa69713e932706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
