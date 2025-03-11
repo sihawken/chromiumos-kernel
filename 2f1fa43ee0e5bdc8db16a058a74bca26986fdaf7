@@ -34,6 +34,24 @@
       "parentUuid": "fc12376c_ab2aab91",
       "revId": "2f1fa43ee0e5bdc8db16a058a74bca26986fdaf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e8ecea2_0227ccad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-11T04:37:03Z",
+      "side": 1,
+      "message": "No, `mediatek,ufs-broken-vcc` property was supported in 2020 and it\u0027s independent from the mentioned CL.\n\nI\u0027ll reupload a version of this anyway so stay tuned.",
+      "parentUuid": "847f4fcb_2b423aab",
+      "revId": "2f1fa43ee0e5bdc8db16a058a74bca26986fdaf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
