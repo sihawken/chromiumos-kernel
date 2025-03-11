@@ -331,6 +331,8 @@ void mtk_mmsys_default_config(struct device *dev)
 	if (!mmsys->data->num_def_config)
 		return;
 
+	dev_err(dev, "Jason: mtk_mmsys_default_config");
+
 	for (i = 0; i < mmsys->data->num_def_config; i++)
 		mtk_mmsys_update_bits(mmsys, def_config[i].offset, def_config[i].mask,
 				      def_config[i].val, NULL);
