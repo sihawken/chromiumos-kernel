@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5539f5b1_fffef634",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2025-03-11T20:43:01Z",
+      "side": 1,
+      "message": "This bug is not in the right category and so noone from the kernel tech debt reviewers will ever see it.",
+      "revId": "860a57b15f312c96acc028fa8bb58fd1cbcbf098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "400231df_0eec039b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2025-03-11T20:43:01Z",
+      "side": 1,
+      "message": "This is not the proper way of implementing this. You just sticking a delay large enough that you hope that the panel probing completes before you start talking to the touch controller hardware.\n\nIf this is needed in factory then I suppose we can get it into the fatory branch, but other wise we need a better solution. I recommend looking into how we can implement the same infrastructure that was done for touch contollers tied to panels on ARM devices on ACPI systems. We may consider reusing the same device tree bindings and add them to DSDTs of the systems that need this.",
+      "revId": "860a57b15f312c96acc028fa8bb58fd1cbcbf098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
