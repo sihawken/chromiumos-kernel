@@ -180,10 +180,21 @@ int mtk_mdp_comp_init(struct mtk_mdp_comp *comp, struct device *dev)
 	for (i = 0; i < ARRAY_SIZE(comp->clk); i++) {
 		comp->clk[i] = of_clk_get(node, i);
 		if (IS_ERR(comp->clk[i])) {
+<<<<<<< HEAD   (3e7a66 Merge "CHROMIUM: Merge 'v6.1.129' into chromeos-6.1" into ch)
 			if (PTR_ERR(comp->clk[i]) != -EPROBE_DEFER)
 				dev_err(dev, "Failed to get clock\n");
 			ret = PTR_ERR(comp->clk[i]);
 			goto err;
+||||||| BASE
+			if (PTR_ERR(comp->clk[i]) != -EPROBE_DEFER)
+				dev_err(dev, "Failed to get clock\n");
+			ret = PTR_ERR(comp->clk[i]);
+			goto put_dev;
+=======
+			ret = dev_err_probe(dev, PTR_ERR(comp->clk[i]),
+					    "Failed to get clock\n");
+			goto put_dev;
+>>>>>>> BRANCH (6ae7ac Linux 6.1.130)
 		}
 
 		/* Only RDMA needs two clocks */

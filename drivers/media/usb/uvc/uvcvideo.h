@@ -236,9 +236,14 @@ struct uvc_entity {
 			u8  *bmControls;
 			struct gpio_desc *gpio_privacy;
 			int irq;
+<<<<<<< HEAD   (3e7a66 Merge "CHROMIUM: Merge 'v6.1.129' into chromeos-6.1" into ch)
 			struct mutex event_mutex;
 			int last_event_val;
 			bool is_gpio_ready;
+||||||| BASE
+=======
+			bool initialized;
+>>>>>>> BRANCH (6ae7ac Linux 6.1.130)
 		} gpio;
 	};
 
