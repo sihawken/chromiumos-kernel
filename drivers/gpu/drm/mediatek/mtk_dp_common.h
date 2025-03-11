@@ -285,6 +285,7 @@ struct mtk_dp_data {
 	u16 audio_m_div2_bit;
 	bool dsc_support;
 	bool mst_support;
+	const char *vdisp_ao;
 };
 
 struct dp_timing_parameter {
@@ -444,6 +445,7 @@ struct mtk_dp {
 	struct platform_device *audio_pdev;
 
 	struct device *codec_dev;
+	struct device *vdisp_ao_dev;
 	/* protect the plugged_cb as it's used in both bridge ops and audio */
 	struct mutex update_plugged_status_lock;
 };
