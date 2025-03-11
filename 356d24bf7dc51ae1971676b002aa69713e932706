@@ -16,6 +16,23 @@
       "message": "## patch set 22\n1) rebase to\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6331826\n\n2) fix conflict for dp\n```\n6253460\n```",
       "revId": "356d24bf7dc51ae1971676b002aa69713e932706",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eafecd91_89b92a47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-11T09:40:46Z",
+      "side": 1,
+      "message": "Hi Sirius, please help to squash CL:6343050 into CL:6171911",
+      "revId": "356d24bf7dc51ae1971676b002aa69713e932706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
