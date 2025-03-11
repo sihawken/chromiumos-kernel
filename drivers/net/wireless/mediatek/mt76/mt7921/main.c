@@ -546,7 +546,12 @@ static int mt7921_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
 		 * reassociating. But we should trigger the deletion process
 		 * to avoid using incorrect cipher after disconnection,
 		 */
+<<<<<<< HEAD   (b191b6 CHROMIUM arm64: dts: mediatek: mt8196: hylia: link dmic DAI)
 		if (vif->cfg.assoc)
+||||||| BASE
+=======
+		if (vif->type != NL80211_IFTYPE_STATION || vif->cfg.assoc)
+>>>>>>> BRANCH (ef3ce4 Linux 6.6.76)
 			goto out;
 	}
 

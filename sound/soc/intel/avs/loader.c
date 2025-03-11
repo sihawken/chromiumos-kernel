@@ -306,7 +306,13 @@ avs_hda_init_rom(struct avs_dev *adev, unsigned int dma_id, bool purge)
 	}
 
 	/* await ROM init */
+<<<<<<< HEAD   (b191b6 CHROMIUM arm64: dts: mediatek: mt8196: hylia: link dmic DAI)
 	ret = snd_hdac_adsp_readq_poll(adev, spec->sram->rom_status_offset, reg,
+||||||| BASE
+	ret = snd_hdac_adsp_readq_poll(adev, spec->rom_status, reg,
+=======
+	ret = snd_hdac_adsp_readl_poll(adev, spec->sram->rom_status_offset, reg,
+>>>>>>> BRANCH (ef3ce4 Linux 6.6.76)
 				       (reg & 0xF) == AVS_ROM_INIT_DONE ||
 				       (reg & 0xF) == APL_ROM_FW_ENTERED,
 				       AVS_ROM_INIT_POLLING_US, APL_ROM_INIT_TIMEOUT_US);

@@ -321,6 +321,11 @@ static void sym_warn_unmet_dep(struct symbol *sym)
 			       "  Selected by [m]:\n");
 
 	fputs(str_get(&gs), stderr);
+<<<<<<< HEAD   (b191b6 CHROMIUM arm64: dts: mediatek: mt8196: hylia: link dmic DAI)
+||||||| BASE
+=======
+	str_free(&gs);
+>>>>>>> BRANCH (ef3ce4 Linux 6.6.76)
 	sym_warnings++;
 }
 

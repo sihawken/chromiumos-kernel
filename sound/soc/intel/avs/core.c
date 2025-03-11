@@ -763,6 +763,7 @@ static const struct avs_hipc_spec skl_hipc_spec = {
 	.ctl_offset = SKL_ADSP_REG_HIPCCTL,
 };
 
+<<<<<<< HEAD   (b191b6 CHROMIUM arm64: dts: mediatek: mt8196: hylia: link dmic DAI)
 static const struct avs_hipc_spec cnl_hipc_spec = {
 	.req_offset = CNL_ADSP_REG_HIPCIDR,
 	.req_ext_offset = CNL_ADSP_REG_HIPCIDD,
@@ -774,6 +775,9 @@ static const struct avs_hipc_spec cnl_hipc_spec = {
 	.ctl_offset = CNL_ADSP_REG_HIPCCTL,
 };
 
+||||||| BASE
+=======
+>>>>>>> BRANCH (ef3ce4 Linux 6.6.76)
 static const struct avs_spec skl_desc = {
 	.name = "skl",
 	.min_fw_version = { 9, 21, 0, 4732 },

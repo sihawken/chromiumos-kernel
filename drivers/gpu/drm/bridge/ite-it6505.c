@@ -316,8 +316,12 @@
 #define MAX_EQ_LEVEL 0x03
 #define AUX_WAIT_TIMEOUT_MS 15
 #define AUX_FIFO_MAX_SIZE 16
+<<<<<<< HEAD   (b191b6 CHROMIUM arm64: dts: mediatek: mt8196: hylia: link dmic DAI)
 #define AUX_I2C_MAX_SIZE 4
 #define AUX_I2C_DEFER_RETRY 4
+||||||| BASE
+=======
+>>>>>>> BRANCH (ef3ce4 Linux 6.6.76)
 #define PIXEL_CLK_DELAY 1
 #define PIXEL_CLK_INVERSE 0
 #define ADJUST_PHASE_THRESHOLD 80000
