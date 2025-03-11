@@ -2012,11 +2012,16 @@ static ssize_t uevent_show(struct device *dev, struct device_attribute *attr,
 	if (!env)
 		return -ENOMEM;
 
-	/* Synchronize with really_probe() */
-	device_lock(dev);
 	/* let the kset specific function add its keys */
+<<<<<<< HEAD   (53fcdf CHROMIUM: iwl7000: Revert "wifi: iwlwifi: set IEEE80211_HE_M)
 	retval = kset->uevent_ops->uevent(kset, &dev->kobj, env);
 	device_unlock(dev);
+||||||| BASE
+	retval = kset->uevent_ops->uevent(&dev->kobj, env);
+	device_unlock(dev);
+=======
+	retval = kset->uevent_ops->uevent(&dev->kobj, env);
+>>>>>>> CHANGE (bf50ba UPSTREAM: Revert "drivers: core: synchronize really_probe() )
 	if (retval)
 		goto out;
 
