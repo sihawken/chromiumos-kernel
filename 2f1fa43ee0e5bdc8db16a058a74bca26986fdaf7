@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc12376c_ab2aab91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-03-11T02:57:13Z",
+      "side": 1,
+      "message": "I assume we need Cq-Depend for crrev/c/6326052.",
+      "revId": "2f1fa43ee0e5bdc8db16a058a74bca26986fdaf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
