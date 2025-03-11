@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72934bef_1cb1b61d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-03-11T07:26:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6c54957_6e77000a",
+      "revId": "aacac7c33d802fbe9f7a6ca16f1eb91d69963285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41f7038e_7017b67c",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-11T07:03:58Z",
       "side": 1,
       "message": "Using dev_*",
+      "revId": "aacac7c33d802fbe9f7a6ca16f1eb91d69963285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a233814d_070f6455",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-03-11T07:26:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41f7038e_7017b67c",
       "revId": "aacac7c33d802fbe9f7a6ca16f1eb91d69963285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
