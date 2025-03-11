@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6c54957_6e77000a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2025-03-11T07:03:58Z",
+      "side": 1,
+      "message": "Add UPSTREAM-TASK\u003db:356073834",
+      "revId": "aacac7c33d802fbe9f7a6ca16f1eb91d69963285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41f7038e_7017b67c",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2025-03-11T07:03:58Z",
+      "side": 1,
+      "message": "Using dev_*",
+      "revId": "aacac7c33d802fbe9f7a6ca16f1eb91d69963285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
