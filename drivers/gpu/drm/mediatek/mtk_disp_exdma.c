@@ -17,6 +17,7 @@
 
 #include "mtk_disp_drv.h"
 #include "mtk_drm_drv.h"
+#include "mtk_disp_ovl.h"
 
 #define DISP_REG_OVL_EN_CON			0xc
 #define OVL_OP_8BIT_MODE				BIT(4)
@@ -42,26 +43,6 @@
 #define OVL_CON_CLRFMT_NB_10_BIT			BIT(8)
 #define OVL_CON_BYTE_SWAP				BIT(16)
 #define OVL_CON_RGB_SWAP				BIT(17)
-#define OVL_CON_CLRFMT_RGB565				0x000
-#define OVL_CON_CLRFMT_RGB888				0x001
-#define OVL_CON_CLRFMT_BGRA8888				0x002
-#define OVL_CON_CLRFMT_ABGRB8888			0x003
-#define OVL_CON_CLRFMT_UYVY				0x004
-#define OVL_CON_CLRFMT_YUYV				0x005
-#define OVL_CON_CLRFMT_BGR565				(0x000 | OVL_CON_BYTE_SWAP)
-#define OVL_CON_CLRFMT_BGR888				(0x001 | OVL_CON_BYTE_SWAP)
-#define OVL_CON_CLRFMT_RGBA8888				(0x002 | OVL_CON_BYTE_SWAP)
-#define OVL_CON_CLRFMT_ARGB8888				(0x003 | OVL_CON_BYTE_SWAP)
-#define OVL_CON_CLRFMT_VYUY				(0x004 | OVL_CON_BYTE_SWAP)
-#define OVL_CON_CLRFMT_YVYU				(0x005 | OVL_CON_BYTE_SWAP)
-#define OVL_CON_CLRFMT_PBGRA8888			(0x003 | OVL_CON_CLRFMT_MAN)
-#define OVL_CON_CLRFMT_PARGB8888			(OVL_CON_CLRFMT_PBGRA8888 | \
-							OVL_CON_BYTE_SWAP)
-#define OVL_CON_CLRFMT_PRGBA8888			(OVL_CON_CLRFMT_PBGRA8888 | \
-							OVL_CON_RGB_SWAP)
-#define OVL_CON_CLRFMT_PABGR8888			(OVL_CON_CLRFMT_PBGRA8888 | \
-							OVL_CON_RGB_SWAP | \
-							OVL_CON_BYTE_SWAP)
 #define DISP_REG_OVL_RDMA0_CTRL			0x100
 #define DISP_RDMA0_EN					BIT(0)
 #define DISP_REG_OVL_RDMA_BURST_CON1		0x1f4
@@ -121,73 +102,6 @@ struct mtk_disp_exdma {
 	struct cmdq_client_reg	cmdq_reg;
 	struct device		*larb;
 };
-
-static inline bool is_10bit_rgb(u32 fmt)
-{
-	switch (fmt) {
-	case DRM_FORMAT_XRGB2101010:
-	case DRM_FORMAT_ARGB2101010:
-	case DRM_FORMAT_RGBX1010102:
-	case DRM_FORMAT_RGBA1010102:
-	case DRM_FORMAT_XBGR2101010:
-	case DRM_FORMAT_ABGR2101010:
-	case DRM_FORMAT_BGRX1010102:
-	case DRM_FORMAT_BGRA1010102:
-		return true;
-	}
-	return false;
-}
-
-static unsigned int mtk_disp_exdma_fmt_convert(unsigned int fmt, unsigned int blend_mode)
-{
-	/*
-	 * DRM_FORMAT: bit 32->0, OVL_FMT: bit 0->32,
-	 * so DRM_FORMAT_RGB888 = OVL_CON_CLRFMT_BGR888
-	 */
-	switch (fmt) {
-	default:
-	case DRM_FORMAT_RGB565:
-		return OVL_CON_CLRFMT_RGB565;
-	case DRM_FORMAT_BGR565:
-		return OVL_CON_CLRFMT_BGR565;
-	case DRM_FORMAT_RGB888:
-		return OVL_CON_CLRFMT_RGB888;
-	case DRM_FORMAT_BGR888:
-		return OVL_CON_CLRFMT_BGR888;
-	case DRM_FORMAT_RGBX8888:
-	case DRM_FORMAT_RGBA8888:
-	case DRM_FORMAT_RGBA1010102:
-	case DRM_FORMAT_RGBX1010102:
-		return ((blend_mode == DRM_MODE_BLEND_PREMULTI) ?
-			OVL_CON_CLRFMT_PABGR8888 : OVL_CON_CLRFMT_ABGRB8888) |
-			(is_10bit_rgb(fmt) ? OVL_CON_CLRFMT_NB_10_BIT : 0);
-	case DRM_FORMAT_BGRX8888:
-	case DRM_FORMAT_BGRA8888:
-	case DRM_FORMAT_BGRA1010102:
-	case DRM_FORMAT_BGRX1010102:
-		return ((blend_mode == DRM_MODE_BLEND_PREMULTI) ?
-			OVL_CON_CLRFMT_PARGB8888 : OVL_CON_CLRFMT_ARGB8888) |
-			(is_10bit_rgb(fmt) ? OVL_CON_CLRFMT_NB_10_BIT : 0);
-	case DRM_FORMAT_XRGB8888:
-	case DRM_FORMAT_ARGB8888:
-	case DRM_FORMAT_ARGB2101010:
-	case DRM_FORMAT_XRGB2101010:
-		return ((blend_mode == DRM_MODE_BLEND_PREMULTI) ?
-			OVL_CON_CLRFMT_PBGRA8888 : OVL_CON_CLRFMT_BGRA8888) |
-			(is_10bit_rgb(fmt) ? OVL_CON_CLRFMT_NB_10_BIT : 0);
-	case DRM_FORMAT_XBGR8888:
-	case DRM_FORMAT_ABGR8888:
-	case DRM_FORMAT_ABGR2101010:
-	case DRM_FORMAT_XBGR2101010:
-		return ((blend_mode == DRM_MODE_BLEND_PREMULTI) ?
-			OVL_CON_CLRFMT_PRGBA8888 : OVL_CON_CLRFMT_RGBA8888) |
-			(is_10bit_rgb(fmt) ? OVL_CON_CLRFMT_NB_10_BIT : 0);
-	case DRM_FORMAT_UYVY:
-		return OVL_CON_CLRFMT_UYVY;
-	case DRM_FORMAT_YUYV:
-		return OVL_CON_CLRFMT_YUYV;
-	}
-}
 
 static unsigned int exdma_color_convert(unsigned int color_encoding)
 {
@@ -263,7 +177,11 @@ void mtk_disp_exdma_config(struct device *dev, struct mtk_plane_state *state,
 	const struct drm_format_info *fmt_info = drm_format_info(pending->format);
 	unsigned int align_width = 0;
 	bool csc_enable = fmt_info->is_yuv ? true : false;
-	unsigned int blend_mode = DRM_MODE_BLEND_PIXEL_NONE;
+	unsigned int blend_mode = mtk_ovl_get_blend_mode(state,
+							 BIT(DRM_MODE_BLEND_PREMULTI) |
+							 BIT(DRM_MODE_BLEND_COVERAGE) |
+							 BIT(DRM_MODE_BLEND_PIXEL_NONE));
+	unsigned int ignore_pixel_alpha = 0;
 	unsigned int clrfmt = 0;
 	unsigned int clrfmt_mask = OVL_CON_RGB_SWAP |
 				   OVL_CON_BYTE_SWAP |
@@ -303,12 +221,9 @@ void mtk_disp_exdma_config(struct device *dev, struct mtk_plane_state *state,
 		mtk_ddp_write_mask(cmdq_pkt, 0, &priv->cmdq_reg, priv->regs, DISP_REG_OVL_CON,
 				   DISP_OVL_CON_INT_MTX_EN);
 
-	/* alpha blend setting */
-	if (state->base.fb && state->base.fb->format->has_alpha)
-		blend_mode = state->base.pixel_blend_mode;
-
-	clrfmt = mtk_disp_exdma_fmt_convert(pending->format, blend_mode);
-
+	clrfmt = mtk_ovl_fmt_convert(pending->format, blend_mode, true, false, 0, OVL_CON_CLRFMT_MAN,
+				     OVL_CON_BYTE_SWAP, OVL_CON_RGB_SWAP);
+	clrfmt |= mtk_ovl_is_10bit_rgb(pending->format) ? OVL_CON_CLRFMT_NB_10_BIT : 0;
 	mtk_ddp_write_mask(cmdq_pkt, clrfmt, &priv->cmdq_reg, priv->regs,
 			   DISP_REG_OVL_L0_CLRFMT, clrfmt_mask);
 
@@ -320,14 +235,10 @@ void mtk_disp_exdma_config(struct device *dev, struct mtk_plane_state *state,
 			   &priv->cmdq_reg, priv->regs, DISP_REG_OVL_L0_GUSER_EXT,
 			   OVL_RDMA0_L0_VCSEL | OVL_RDMA0_HDR_L0_VCSEL);
 
-	if (blend_mode == DRM_MODE_BLEND_PIXEL_NONE) {
-		mtk_ddp_write_mask(cmdq_pkt, OVL_L0_CONST_BLD | pending->pitch,
-				   &priv->cmdq_reg, priv->regs,
-				   DISP_REG_OVL_PITCH, OVL_L0_CONST_BLD | OVL_L0_SRC_PITCH);
-	} else {
-		mtk_ddp_write_mask(cmdq_pkt, pending->pitch, &priv->cmdq_reg, priv->regs,
-				   DISP_REG_OVL_PITCH, OVL_L0_CONST_BLD | OVL_L0_SRC_PITCH);
-	}
+	ignore_pixel_alpha = mtk_ovl_is_ignore_pixel_alpha(state, blend_mode) ? OVL_L0_CONST_BLD : 0;
+	mtk_ddp_write_mask(cmdq_pkt, pending->pitch | ignore_pixel_alpha,
+			   &priv->cmdq_reg, priv->regs,
+			   DISP_REG_OVL_PITCH, OVL_L0_CONST_BLD | OVL_L0_SRC_PITCH);
 }
 
 const u32 *mtk_disp_exdma_get_formats(struct device *dev)
