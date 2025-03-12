@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8b43c71_7d7c9f80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2025-03-12T21:39:07Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8720591505981687857) is being automatically retried for the following reasons:\n- Some child builders are now retryable:arm64-generic-sdknext-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "7f1082df421e57da534d459a0e8aee89dfbdb523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
