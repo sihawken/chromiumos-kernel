@@ -713,6 +713,7 @@ static int mtk_dsi_calculate_rw_times(struct mtk_dsi *dsi,
 
 static void mtk_dsi_tx_buf_rw(struct mtk_dsi *dsi)
 {
+	struct device *dev = dsi->host.dev;
 	u32 mmsys_clk = 208;
 	u32 tmp = 0, rw_times;
 	u32 preultra_hi, preultra_lo, ultra_hi, ultra_lo, urgent_hi, urgent_lo;
