@@ -67,6 +67,8 @@
 #define RGS_BG_CORE_EN_READY			BIT(0)
 #define RGS_AUX_LDO_EN_READY			BIT(1)
 
+#define DP_PHY_DIG_GLB_PROB_VAL		0x1470
+
 #define MTK_EDP_PWR_DOMAIN		0x0074
 #define EDP_PWR_RST				BIT(0)
 #define EDP_PWR_CLK_DIS				BIT(4)
@@ -452,13 +454,14 @@
 #define REG_3F28_DP_ENC_P0_3			0x3f28
 #define DP_TX_SDP_PSR_AS_TESTBUS_MASK			GENMASK(5, 2)
 #define DP_TX_SDP_PSR_AS_TESTBUS			(0xa << 2)
+#define REG_3F40_DP_ENC_P0_3			0x3f40
 #define REG_3F44_DP_ENC_P0_3			0x3f44
 #define PHY_PWR_STATE_OW_EN_DP_ENC_P0_3			BIT(2)
 #define PHY_PWR_STATE_OW_EN_DP_ENC_P0_3_MASK		BIT(2)
-#define ALL_POWER_OFF					(0x00 << 3)
-#define BIAS_POWER_ON					(0x01 << 3)
-#define BIAS_AND_PLL_POWER_ON				(0x10 << 3)
-#define ALL_POWER_ON					(0x11 << 3)
+#define ALL_POWER_OFF					(0x0 << 3)
+#define BIAS_POWER_ON					(0x1 << 3)
+#define BIAS_AND_PLL_POWER_ON				(0x2 << 3)
+#define ALL_POWER_ON					(0x3 << 3)
 #define PHY_PWR_STATE_OW_VALUE_DP_ENC_P0_3_MASK		GENMASK(4, 3)
 
 #define REG_3F80_DP_ENC_P0_3			0x3f80
