@@ -16,6 +16,24 @@
       "message": "IIUC you need to handle the NULL case separately, otherwise `PTR_ERR()` turns NULL to 0 i.e. a spurious success.\n\n```\nif (IS_ERR_OR_NULL(pool-\u003egp)) {\n\tif (pool-\u003egp \u003d\u003d NULL)\n\t\tret \u003d -ENOMEM;\n\telse\n\t\tret \u003d PTR_ERR(pool-\u003egp);\n\t\n\t...\n}\n```",
       "revId": "c0824bd0875892ab5985c4ee3a1d9b096c98c8a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24506ec3_16080dd7",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/mdw_mem_pool.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-12T12:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c96fc734_84717e29",
+      "revId": "c0824bd0875892ab5985c4ee3a1d9b096c98c8a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
