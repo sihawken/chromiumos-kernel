@@ -16,6 +16,24 @@
       "message": "Actually, `gen_pool_create()` returns either a valid pointer or NULL. So this should just check if the return value was NULL and return `-ENOMEM` in that case.",
       "revId": "3a2de9325a9892fd827867a393da7c938d3df226",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eb880a3_9e68ae9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-13T04:16:24Z",
+      "side": 1,
+      "message": "Ah, right... \n\nChungying could you update this again to check the NULL only?",
+      "parentUuid": "5e9783b4_adba9a21",
+      "revId": "3a2de9325a9892fd827867a393da7c938d3df226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
