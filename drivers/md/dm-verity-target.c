@@ -632,8 +632,8 @@ static int verity_recheck_copy(struct dm_verity *v, struct dm_verity_io *io,
 	return 0;
 }
 
-static noinline int verity_recheck(struct dm_verity *v, struct dm_verity_io *io,
-				   struct bvec_iter start, sector_t cur_block)
+static noinline int __verity_recheck(struct dm_verity *v, struct dm_verity_io *io,
+				     struct bvec_iter start, sector_t cur_block)
 {
 	struct page *page;
 	void *buffer;
@@ -677,6 +677,18 @@ static noinline int verity_recheck(struct dm_verity *v, struct dm_verity_io *io,
 free_ret:
 	mempool_free(page, &v->recheck_pool);
 
+	return r;
+}
+
+static int verity_recheck(struct dm_verity *v, struct dm_verity_io *io,
+				   struct bvec_iter start, sector_t cur_block)
+{
+	int retries = 10, r;
+	DMERR("csdbg: %s: verity check failed, will retry %d times", __func__, retries);
+	while (retries > 0 && (r = __verity_recheck(v, io, start, cur_block)) != 0) {
+		retries--;
+		DMERR("csdbg: %s: verity recheck failed: %d, remaining retries: %d", __func__, r, retries);
+	}
 	return r;
 }
 
