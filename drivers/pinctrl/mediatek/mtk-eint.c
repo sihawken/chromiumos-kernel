@@ -175,7 +175,7 @@ static unsigned int mtk_eint_get_status(struct mtk_eint *eint,
 	return !!(readl(reg) & bit);
 }
 
-static unsigned int mtk_eint_get_pin_instance(struct mtk_eint *eint,
+static int mtk_eint_get_pin_instance(struct mtk_eint *eint,
 					      unsigned int eint_num)
 {
     if (eint->pins[eint_num].instance >= eint->nbase)
@@ -523,7 +523,7 @@ EXPORT_SYMBOL_GPL(mtk_eint_find_irq);
 
 int mtk_eint_do_init(struct mtk_eint *eint)
 {
-	unsigned int size, i, port;
+	unsigned int size, i, port, inst;
 	struct mtk_pinctrl *hw = (struct mtk_pinctrl *)eint->pctl;
 
 	/* If clients don't assign a specific regs, let's use generic one */
@@ -550,9 +550,10 @@ int mtk_eint_do_init(struct mtk_eint *eint)
 	} else {
 		eint->pins = hw->soc->eint_pin;
 		for (i = 0; i < eint->hw->ap_num; i++) {
-			if (mtk_eint_get_pin_instance(eint, i) < 0)
+			inst = mtk_eint_get_pin_instance(eint, i);
+			if (inst < 0)
 				continue;
-			eint->base_pin_num[eint->pins[i].instance]++;
+			eint->base_pin_num[inst]++;
 		}
 	}
 
