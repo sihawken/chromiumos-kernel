@@ -500,16 +500,38 @@ static void mtk_dpi_config_channel_swap_v2(struct mtk_dpi *dpi,
 	}
 }
 
+static void mtk_dvo_config_csc_enable(struct mtk_dpi *dpi)
+{
+	mtk_dpi_mask_v2(dpi, dvo_matrix_set, 0x2, dvo_int_mtx_sel_mask);
+	mtk_dpi_mask_v2(dpi, dvo_matrix_set, dvo_csc_en, dvo_csc_en);
+}
+
+static void mtk_dvo_config_csc_disable(struct mtk_dpi *dpi)
+{
+	mtk_dpi_mask_v2(dpi, dvo_matrix_set, 0, dvo_csc_en);
+	mtk_dpi_mask_v2(dpi, dvo_matrix_set, 0, dvo_csc_en);
+}
+
 static void mtk_dpi_config_yuv422_enable_v2(struct mtk_dpi *dpi)
 {
-	mtk_dpi_mask_v2(dpi, DPI_YUV, DPI_YUV_EN, DPI_YUV_EN);
-	mtk_dpi_mask_v2(dpi, DPI_YUV, DPI_YUV422_EN, DPI_YUV422_EN);
+	if(dpi->conf->hw_type == HW_TYPE_DPINTF) {
+		mtk_dpi_mask_v2(dpi, DPI_YUV, DPI_YUV_EN, DPI_YUV_EN);
+		mtk_dpi_mask_v2(dpi, DPI_YUV, DPI_YUV422_EN, DPI_YUV422_EN);
+	} else {
+		mtk_dpi_mask_v2(dpi, dvo_yuv422_set, dvo_yuv422_en, dvo_yuv422_en);
+		mtk_dpi_mask_v2(dpi, dvo_yuv422_set, dvo_crycb_map, dvo_crycb_map);
+	}
 }
 
 static void mtk_dpi_config_yuv422_disable_v2(struct mtk_dpi *dpi)
 {
-	mtk_dpi_mask_v2(dpi, DPI_YUV, 0, DPI_YUV_EN);
-	mtk_dpi_mask_v2(dpi, DPI_YUV, 0, DPI_YUV422_EN);
+	if(dpi->conf->hw_type == HW_TYPE_DPINTF) {
+		mtk_dpi_mask_v2(dpi, DPI_YUV, 0, DPI_YUV_EN);
+		mtk_dpi_mask_v2(dpi, DPI_YUV, 0, DPI_YUV422_EN);
+	} else {
+		mtk_dpi_mask_v2(dpi, dvo_yuv422_set, 0, dvo_yuv422_en);
+		mtk_dpi_mask_v2(dpi, dvo_yuv422_set, 0, dvo_crycb_map);
+	}
 }
 
 static void mtk_dpi_config_swap_input_v2(struct mtk_dpi *dpi, bool enable)
@@ -536,16 +558,15 @@ static void mtk_dpi_config_color_format_v2(struct mtk_dpi *dpi,
 	dev_dbg(dpi->dev, "format:%d", format);
 
 	if (format == MTK_DPI_COLOR_FORMAT_YCBCR_422) {
+		if(dpi->conf->hw_type == HW_TYPE_DVO)
+		mtk_dvo_config_csc_enable(dpi);
+
 		mtk_dpi_config_yuv422_enable_v2(dpi);
 
-		/*
-		 * If height is smaller than 720, we need to use RGB_TO_BT601
-		 * to transfer to yuv422. Otherwise, we use RGB_TO_JPEG.
-		 */
-		mtk_dpi_mask_v2(dpi, DPI_MATRIX_SET, dpi->mode.hdisplay <= 720 ?
-			     MATRIX_SEL_RGB_TO_BT601 : MATRIX_SEL_RGB_TO_JPEG,
-			     INT_MATRIX_SEL_MASK);
 	} else {
+		if(dpi->conf->hw_type == HW_TYPE_DVO)
+			mtk_dvo_config_csc_disable(dpi);
+
 		mtk_dpi_config_yuv422_disable_v2(dpi);
 		if (dpi->conf->swap_input_support)
 			mtk_dpi_config_swap_input_v2(dpi, false);
@@ -974,6 +995,7 @@ static int mtk_mt8189_dpi_set_display_mode_v2(struct mtk_dpi *dpi,
 		mtk_dpi_config_fb_size_v2(dpi, vm.hactive, vm.vactive >> 1);
 	else
 		mtk_dpi_config_fb_size_v2(dpi, vm.hactive, vm.vactive);
+	mtk_dpi_config_color_format_v2(dpi, dpi->color_format);
 
 	mtk_dvo_info_queue_start(dpi);
 	mtk_dvo_buffer_ctrl(dpi);

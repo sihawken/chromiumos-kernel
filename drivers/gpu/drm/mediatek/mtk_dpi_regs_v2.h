@@ -305,6 +305,14 @@
 #define dvo_infoq_start_latency_mask	(0xFFFF << 0)
 #define dvo_infoq_end_latency_mask		(0xFFFF << 16)
 
+#define dvo_matrix_set					0x140
+#define dvo_csc_en						BIT(0)
+#define dvo_int_mtx_sel_mask			GENMASK(8, 4)
+
+#define dvo_yuv422_set					0x170
+#define dvo_yuv422_en					BIT(0)
+#define dvo_crycb_map					BIT(8)
+
 #define dvo_shadow_ctrl					0x190
 #define dvo_force_commit				BIT(0)
 #define dvo_bypass_shadow				BIT(1)

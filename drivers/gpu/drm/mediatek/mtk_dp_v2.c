@@ -3223,9 +3223,6 @@ static void mtk_dp_phy_set_param_v2(struct mtk_dp *mtk_dp)
 
 static void mtk_dp_phy_setting_v2(struct mtk_dp *mtk_dp)
 {
-	if(mtk_dp->data->phy_patch)
-		mtk_dp->data->phy_patch(mtk_dp);
-
 	/* step1: phy init */
 	if (mtk_dp->training_info.max_link_lane_count == DP_4LANE)
 		mtk_dp_phy_4lane_enable_v2(mtk_dp);
@@ -3238,6 +3235,10 @@ static void mtk_dp_phy_setting_v2(struct mtk_dp *mtk_dp)
 		mtk_dp_phy_flip_disable_v2(mtk_dp);
 
 	mtk_dp_phy_set_param_v2(mtk_dp);
+
+	if(mtk_dp->data->phy_patch)
+		mtk_dp->data->phy_patch(mtk_dp);
+
 	/* step2: phy power ON */
 	mtk_dp_phy_power_on_v2(mtk_dp);
 }
