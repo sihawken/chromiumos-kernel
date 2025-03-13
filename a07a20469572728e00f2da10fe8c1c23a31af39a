@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbde7753_89d0e22a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-03-13T08:43:30Z",
+      "side": 1,
+      "message": "## patch set 23\n1) rebase to CL:6332880\n\n2) squash CL:6343050 into CL:6171911\n```\n6343050 -\u003e 6171911\n```",
+      "revId": "a07a20469572728e00f2da10fe8c1c23a31af39a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
