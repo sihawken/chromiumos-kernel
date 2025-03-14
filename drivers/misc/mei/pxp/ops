@@ -1,0 +1,2 @@
+mei_pxp.c:192:	comp_master->ops = &mei_pxp_ops;
+mei_pxp.c:193:	comp_master->tee_dev = dev;
