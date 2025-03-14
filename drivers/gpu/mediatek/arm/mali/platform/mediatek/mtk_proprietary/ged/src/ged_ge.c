@@ -327,7 +327,7 @@ err_parameter:
 
 int ged_dmabuf_set_name(int32_t share_fd, char *name)
 {
-	struct dma_buf *dmabuf;
+	struct dma_buf *dmabuf = NULL;
 	int ret = 0;
 
 	if (share_fd < 0) {

@@ -86,7 +86,7 @@ static ssize_t gpueb_mobile_log_show(struct device *kobj,
 
 	stat = (gpueb_logger_inited && gpueb_log_ctl->enable) ? 1 : 0;
 
-	return sprintf(buf, "[GPUEB] mobile log is %s\n",
+	return snprintf(buf, PAGE_SIZE, "[GPUEB] mobile log is %s\n",
 			(stat == 0x1) ? "enabled" : "disabled");
 }
 
