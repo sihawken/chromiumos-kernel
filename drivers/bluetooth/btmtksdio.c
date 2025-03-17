@@ -721,21 +721,23 @@ static int btmtksdio_close(struct hci_dev *hdev)
 {
 	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
 
-	sdio_claim_host(bdev->func);
+	if (test_bit(BTMTKSDIO_FUNC_ENABLED, &bdev->tx_state)) {
+		sdio_claim_host(bdev->func);
 
-	/* Disable interrupt */
-	sdio_writel(bdev->func, C_INT_EN_CLR, MTK_REG_CHLPCR, NULL);
+		/* Disable interrupt */
+		sdio_writel(bdev->func, C_INT_EN_CLR, MTK_REG_CHLPCR, NULL);
 
-	sdio_release_irq(bdev->func);
+		sdio_release_irq(bdev->func);
 
-	cancel_work_sync(&bdev->txrx_work);
+		cancel_work_sync(&bdev->txrx_work);
 
-	btmtksdio_fw_pmctrl(bdev);
+		btmtksdio_fw_pmctrl(bdev);
 
-	clear_bit(BTMTKSDIO_FUNC_ENABLED, &bdev->tx_state);
-	sdio_disable_func(bdev->func);
+		clear_bit(BTMTKSDIO_FUNC_ENABLED, &bdev->tx_state);
+		sdio_disable_func(bdev->func);
 
-	sdio_release_host(bdev->func);
+		sdio_release_host(bdev->func);
+	}
 
 	return 0;
 }
@@ -1446,10 +1448,15 @@ static void btmtksdio_remove(struct sdio_func *func)
 	if (!bdev)
 		return;
 
+	hdev = bdev->hdev;
+
+	/* make sure bt close was called before btmtksdio_remove */
+	if (test_bit(BTMTKSDIO_FUNC_ENABLED, &bdev->tx_state)) {
+		btmtksdio_close(hdev);
+	}
+
 	/* Be consistent the state in btmtksdio_probe */
 	pm_runtime_get_noresume(bdev->dev);
-
-	hdev = bdev->hdev;
 
 	sdio_set_drvdata(func, NULL);
 	hci_unregister_dev(hdev);
