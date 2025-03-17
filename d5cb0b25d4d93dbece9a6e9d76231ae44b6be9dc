@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a1d48fd_ff6fe095",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-03-17T09:52:50Z",
+      "side": 1,
+      "message": "## patch set 26\n1) rebase to CL:6332880\n2) update CL:6140078\n```\n6140078\n```\n3) add dts tot\n```\n6355636 6355637\n```",
+      "revId": "d5cb0b25d4d93dbece9a6e9d76231ae44b6be9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
