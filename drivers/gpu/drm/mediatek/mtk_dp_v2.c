@@ -2047,8 +2047,8 @@ void mtk_dp_audio_mute_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encode
 				0x0, AU_EN_DP_ENCODER0_P0_FLDMASK);
 		WRITE_BYTE(mtk_dp, REG_30A4_DP_ENCODER0_P0 + reg_offset, 0x00);
 
-		WRITE_2BYTE_MASK(mtk_dp, REG_33F4_DP_ENCODER1_P0 + reg_offset, BIT(9), BIT(9));
-		WRITE_2BYTE_MASK(mtk_dp, REG_33F4_DP_ENCODER1_P0 + reg_offset, 0x0, BIT(9));
+		WRITE_2BYTE_MASK(mtk_dp, REG_33F0_DP_ENCODER1_P0 + reg_offset, BIT(9), BIT(9));
+		WRITE_2BYTE_MASK(mtk_dp, REG_33F0_DP_ENCODER1_P0 + reg_offset, 0x0, BIT(9));
 	} else {
 		WRITE_2BYTE_MASK(mtk_dp, REG_3030_DP_ENCODER0_P0 + reg_offset, (0x00),
 				 VBID_AUDIO_MUTE_FLAG_SEL_DP_ENCODER0_P0_FLDMASK);
@@ -2150,7 +2150,7 @@ void mtk_dp_audio_pg_enable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 
 	dev_dbg(mtk_dp->dev, "encoder_id = %d, fs = %d, ch = %d\n", encoder_id, fs, channel);
 
-	WRITE_BYTE_MASK(mtk_dp, (REG_33F4_DP_ENCODER1_P0 + 1 + reg_offset), BIT(1), BIT(1));
+	WRITE_BYTE_MASK(mtk_dp, REG_33F0_DP_ENCODER1_P0 + 1 + reg_offset, BIT(1), BIT(1));
 
 	WRITE_2BYTE_MASK(mtk_dp, REG_3304_DP_ENCODER1_P0 + reg_offset,
 			 AU_PRTY_REGEN_DP_ENCODER1_P0_FLDMASK,
@@ -2278,19 +2278,15 @@ void mtk_dp_audio_pg_enable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 		break;
 	}
 
-	WRITE_2BYTE_MASK(mtk_dp, REG_331C_DP_ENCODER1_P0 + reg_offset,
-			 (0x1 << TDM_AUDIO_DATA_CH_NUM_DP_ENCODER1_P0_FLDMASK_POS),
-			 TDM_AUDIO_DATA_CH_NUM_DP_ENCODER1_P0_FLDMASK);
-
-	WRITE_BYTE_MASK(mtk_dp, (REG_331C_DP_ENCODER1_P0 + reg_offset),
+	/* TDM to DPTX reset [1] */
+	WRITE_BYTE_MASK(mtk_dp, REG_331C_DP_ENCODER1_P0 + reg_offset,
 			TDM_AUDIO_RST_DP_ENCODER1_P0_FLDMASK,
-				TDM_AUDIO_RST_DP_ENCODER1_P0_FLDMASK);
-
+			TDM_AUDIO_RST_DP_ENCODER1_P0_FLDMASK);
 	udelay(5);
-	WRITE_BYTE_MASK(mtk_dp, (REG_331C_DP_ENCODER1_P0 + reg_offset),
+	WRITE_BYTE_MASK(mtk_dp, REG_331C_DP_ENCODER1_P0 + reg_offset,
 			0x0, TDM_AUDIO_RST_DP_ENCODER1_P0_FLDMASK);
-
-	WRITE_BYTE_MASK(mtk_dp, (REG_33F4_DP_ENCODER1_P0 + 1 + reg_offset), 0, BIT(1));
+	/* audio channel count change reset */
+	WRITE_BYTE_MASK(mtk_dp, REG_33F0_DP_ENCODER1_P0 + 1 + reg_offset, 0, BIT(1));
 }
 
 static void mtk_dp_audio_ch_status_set_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,

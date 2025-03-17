@@ -91,7 +91,6 @@ enum audio_fs {
 };
 
 enum audio_len {
-	WL_NONE,
 	WL_16BIT,
 	WL_20BIT,
 	WL_24BIT,
