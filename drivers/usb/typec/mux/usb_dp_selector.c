@@ -266,7 +266,7 @@ static int uds_mux_set(struct typec_mux_dev *mux,
 	dev_info(uds->dev, "switch to port_num: %d\n", data->port_num);
 
 	if (data->port_num == 0) { //C0
-		uds_setbits(uds->selector_reg_address, (0 << 7));
+		uds_clrbits(uds->selector_reg_address, (1 << 7));
 	} else if(data->port_num == 1) { //C1
 		uds_setbits(uds->selector_reg_address, (1 << 7));
 	} else

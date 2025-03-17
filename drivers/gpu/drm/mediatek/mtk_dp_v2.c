@@ -3221,8 +3221,32 @@ static void mtk_dp_phy_set_param_v2(struct mtk_dp *mtk_dp)
 	}
 }
 
+void mtk_dp_set_2c_switch(struct mtk_dp *mtk_dp)
+{
+	u32 tmp;
+	tmp = readl(mtk_dp->phy_mux_regs);
+	tmp &= mtk_dp->data->phy_flip_ctrl_bit;
+	tmp = (tmp >> 7);
+	if (tmp ==DP_PORT_ENUM_C0){
+		mtk_dp->phy_flip_enable = false;
+		mtk_dp->swap_enable = false;
+	}else{
+		mtk_dp->phy_flip_enable = true;
+		mtk_dp->swap_enable = false;
+	}
+	dev_info(g_mtk_dp->dev, "[dptx]%s,switch to c%d\n",__func__, tmp);
+
+	dev_info(mtk_dp->dev, "phy_flip_enable:%d, swap_enable:%d\n",mtk_dp->phy_flip_enable,mtk_dp->swap_enable);
+
+}
+
 static void mtk_dp_phy_setting_v2(struct mtk_dp *mtk_dp)
 {
+	mtk_dp_set_2c_switch(mtk_dp);
+
+	dev_dbg(mtk_dp->dev, "phy_flip_enable:%d, aux_swap:%d\n",
+		mtk_dp->phy_flip_enable, mtk_dp->swap_enable);
+
 	/* step1: phy init */
 	if (mtk_dp->training_info.max_link_lane_count == DP_4LANE)
 		mtk_dp_phy_4lane_enable_v2(mtk_dp);
@@ -4200,30 +4224,10 @@ static void mtk_dp_analog_power_off_v2(struct mtk_dp *mtk_dp)
 	PHY_WRITE_2BYTE(mtk_dp, 0x0038, 0x555);
 }
 
-void mtk_dp_2c_switch(struct mtk_dp *mtk_dp)
-{
-	u32 tmp;
-	tmp = readl(mtk_dp->phy_mux_regs);
-	tmp &= mtk_dp->data->phy_flip_ctrl_bit;
-	tmp = (tmp >> 7);
-	if (tmp ==DP_PORT_ENUM_C0){
-		mtk_dp->phy_flip_enable = false;
-		mtk_dp->swap_enable = false;
-	}else{
-		mtk_dp->phy_flip_enable = true;
-		mtk_dp->swap_enable = false;
-	}
-	dev_info(g_mtk_dp->dev, "[dptx]%s,switch to c%d\n",__func__, tmp);
-
-	dev_info(mtk_dp->dev, "phy_flip_enable:%d, swap_enable:%d\n",mtk_dp->phy_flip_enable,mtk_dp->swap_enable);
-
-}
-
 static void mtk_dp_init_port_v2(struct mtk_dp *mtk_dp)
 {
 	enum dp_encoder_id encoder_id;
 
-	mtk_dp_2c_switch(mtk_dp);
 	mtk_dp_phy_set_idle_pattern_v2(mtk_dp, true);
 	mtk_dp_init_variable_v2(mtk_dp);
 
@@ -4968,6 +4972,7 @@ static int mtk_dp_bridge_attach_v2(struct drm_bridge *bridge,
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge_v2(bridge);
 	int ret;
 
+	dev_info(g_mtk_dp->dev, "mtk_dp_bridge_attach_v2");
 	mtk_dp->drm_dev = bridge->dev;
 
 	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)) {
