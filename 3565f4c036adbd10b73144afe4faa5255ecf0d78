@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a817a93d_2ffd58a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184140
+      },
+      "writtenOn": "2025-03-18T05:26:46Z",
+      "side": 1,
+      "message": "Hello Dmitry\n\nThank you for your comment. Could you check my answers ?\n\nThanks",
+      "revId": "3565f4c036adbd10b73144afe4faa5255ecf0d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

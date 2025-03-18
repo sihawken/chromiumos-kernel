@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0732f057_e2d17bc3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1184140
+      },
+      "writtenOn": "2025-03-18T05:26:46Z",
+      "side": 1,
+      "message": "We are planing to implment panel follower himax touchscreen driver. So, added upstream-task so that we can revert this CL when we implement custom driver. If we don\u0027t need it, I will remove it.",
+      "parentUuid": "5539f5b1_fffef634",
+      "revId": "860a57b15f312c96acc028fa8bb58fd1cbcbf098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "400231df_0eec039b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-11T20:43:01Z",
       "side": 1,
       "message": "This is not the proper way of implementing this. You just sticking a delay large enough that you hope that the panel probing completes before you start talking to the touch controller hardware.\n\nIf this is needed in factory then I suppose we can get it into the fatory branch, but other wise we need a better solution. I recommend looking into how we can implement the same infrastructure that was done for touch contollers tied to panels on ARM devices on ACPI systems. We may consider reusing the same device tree bindings and add them to DSDTs of the systems that need this.",
+      "revId": "860a57b15f312c96acc028fa8bb58fd1cbcbf098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a454feb1_c96354f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184140
+      },
+      "writtenOn": "2025-03-18T05:26:46Z",
+      "side": 1,
+      "message": "I agree with you. It is not proper implementation. To start touch related testing(AVL and other lab test), I want to use quirk.\nHere is our plan.\n1. short term : apply quirk\n2. long term: Apply custom hid driver. Touch IC vendor already started it.",
+      "parentUuid": "400231df_0eec039b",
       "revId": "860a57b15f312c96acc028fa8bb58fd1cbcbf098",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
