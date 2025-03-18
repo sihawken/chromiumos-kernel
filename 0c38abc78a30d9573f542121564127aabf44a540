@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79801f07_234aa1e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-03-18T07:42:20Z",
+      "side": 1,
+      "message": "## patch set 27\n1) rebase to CL:6332880\n2) reorder ToT",
+      "revId": "0c38abc78a30d9573f542121564127aabf44a540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
