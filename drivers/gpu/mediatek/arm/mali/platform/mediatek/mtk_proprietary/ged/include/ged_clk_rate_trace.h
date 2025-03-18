@@ -1,0 +1,16 @@
+/* SPDX-License-Identifier: GPL-2.0 */
+/*
+ * Copyright (C) 2020 MediaTek Inc.
+ */
+
+#ifndef __GED_CLK_RATE_TRACE_H__
+#define __GED_CLK_RATE_TRACE_H__
+
+#include <linux/notifier.h>
+
+int ged_clk_rate_trace_init(struct device *dev);
+void ged_clk_rate_trace_exit(void);
+struct srcu_notifier_head *ged_get_notifier_handle(void);
+void ged_clk_rate_change_notify(void);
+
+#endif
