@@ -553,9 +553,13 @@ void jpeg_drv_hybrid_dec_end_dvfs(struct mtk_jpegdec_comp_dev *jpeg)
 		if (ret)
 			dev_err(jpeg->dev, "Failed to set voltage %d", volt);
 	} else if (jpeg->jpeg_mmdvfs_clk) {
+		if (mmdvfs_get_version())
+			mtk_mmdvfs_enable_vcp(true, VCP_PWR_USR_JPEGDEC);
 		ret = clk_set_rate(jpeg->jpeg_mmdvfs_clk, 0);
 		if (ret)
 			dev_err(jpeg->dev, "Failed to set freq 0");
+		if (mmdvfs_get_version())
+			mtk_mmdvfs_enable_vcp(false, VCP_PWR_USR_JPEGDEC);
 	}
 }
 #endif
@@ -663,6 +667,7 @@ static void mtk_jpegdec_timeout_work(struct work_struct *work)
 
 static irqreturn_t mtk_jpegdec_hw_irq_handler(int irq, void *priv)
 {
+	struct mtk_jpegdec_comp_dev *jpeg = priv;
 	struct vb2_v4l2_buffer *src_buf, *dst_buf;
 	struct mtk_jpeg_src_buf *jpeg_src_buf;
 	enum vb2_buffer_state buf_state;
@@ -671,10 +676,7 @@ static irqreturn_t mtk_jpegdec_hw_irq_handler(int irq, void *priv)
 	u32 irq_status;
 	int i;
 
-	struct mtk_jpegdec_comp_dev *jpeg = priv;
-	struct mtk_jpeg_dev *master_jpeg = jpeg->master_dev;
 	ctx = jpeg->hw_param.curr_ctx;
-
 	cancel_delayed_work(&jpeg->job_timeout_work);
 
 	src_buf = jpeg->hw_param.src_buffer;
@@ -704,9 +706,6 @@ static irqreturn_t mtk_jpegdec_hw_irq_handler(int irq, void *priv)
 	jpeg->hw_state = MTK_JPEG_HW_IDLE;
 	atomic_set(&jpeg->irq_done, 1);
 	wake_up_interruptible(&jpeg->irq_queue);
-	wake_up(&master_jpeg->hw_wq);
-	atomic_inc(&master_jpeg->hw_rdy);
-	pm_runtime_put(jpeg->dev);
 
 	return IRQ_HANDLED;
 }
@@ -737,20 +736,24 @@ static int mtk_jpegdec_hw_init_irq(struct mtk_jpegdec_comp_dev *dev)
 #if IS_ENABLED(CONFIG_MTK_MMDVFS) || IS_ENABLED(CONFIG_INTERCONNECT_MTK_MMQOS_COMMON)
 static int jpeg_irq_done_kthread(void *data)
 {
-	struct mtk_jpegdec_comp_dev *dev = (struct mtk_jpegdec_comp_dev *)data;
+	struct mtk_jpegdec_comp_dev *comp_dev = (struct mtk_jpegdec_comp_dev *)data;
+	struct mtk_jpeg_dev *master_jpeg = comp_dev->master_dev;
 
 	while (!kthread_should_stop()) {
-		wait_event_interruptible(dev->irq_queue,
-					 atomic_read(&dev->irq_done) != 0);
-		atomic_set(&dev->irq_done, 0);
+		wait_event_interruptible(comp_dev->irq_queue,
+					 atomic_read(&comp_dev->irq_done) != 0);
+		atomic_set(&comp_dev->irq_done, 0);
 
 #if IS_ENABLED(CONFIG_MTK_MMDVFS)
-		jpeg_drv_hybrid_dec_end_dvfs(dev);
+		jpeg_drv_hybrid_dec_end_dvfs(comp_dev);
 #endif
 
 #if IS_ENABLED(CONFIG_INTERCONNECT_MTK_MMQOS_COMMON)
-		jpeg_drv_end_bw_request(dev);
+		jpeg_drv_end_bw_request(comp_dev);
 #endif
+		wake_up(&master_jpeg->hw_wq);
+		atomic_inc(&master_jpeg->hw_rdy);
+		pm_runtime_put(comp_dev->dev);
 	}
 
 	return 0;
