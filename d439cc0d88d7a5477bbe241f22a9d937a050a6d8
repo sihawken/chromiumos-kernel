@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d849fd12_3bb90dec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-03-19T09:18:51Z",
+      "side": 1,
+      "message": "## patch set 29\n1) rebase to CL:6267719\n2) fix eint conflict, and add dts settings. CL:6132512 and CL:6132510\n3) Squash CL:6366621 to CL:6228698.\n4) squash CL:6355991 to CL:6171911.\n5) add workaroung patch for spi CL:6356752",
+      "revId": "d439cc0d88d7a5477bbe241f22a9d937a050a6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
