@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d93f143_0554fca5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3732628
+      },
+      "writtenOn": "2025-03-19T07:40:09Z",
+      "side": 1,
+      "message": "I just confirmed that the factory does not have HDCP verification, I will abandon the CL",
+      "revId": "ee0b842c26fb7ca04c0ab96033c3fbe6eb835eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
