@@ -301,9 +301,13 @@ static void mtk_jpegenc_dvfs_end(struct mtk_jpegenc_comp_dev *jpeg)
 			dev_err(jpeg->dev, "Failed to set voltage %d\n", volt);
 
 	} else if (jpeg->jpeg_mmdvfs_clk) {
+		if (mmdvfs_get_version())
+			mtk_mmdvfs_enable_vcp(true, VCP_PWR_USR_JPEGENC);
 		ret = clk_set_rate(jpeg->jpeg_mmdvfs_clk, active_freq);
 		if (ret)
 			dev_err(jpeg->dev, "Failed to set freq %lu\n", active_freq);
+		if (mmdvfs_get_version())
+			mtk_mmdvfs_enable_vcp(false, VCP_PWR_USR_JPEGENC);
 	}
 }
 #endif
@@ -420,7 +424,9 @@ static irqreturn_t mtk_jpegenc_hw_irq_handler(int irq, void *priv)
 	u32 irq_status;
 
 	struct mtk_jpegenc_comp_dev *jpeg = priv;
+#if !(IS_ENABLED(CONFIG_MTK_MMDVFS) || IS_ENABLED(CONFIG_INTERCONNECT_MTK_MMQOS_COMMON))
 	struct mtk_jpeg_dev *master_jpeg = jpeg->master_dev;
+#endif
 
 	cancel_delayed_work(&jpeg->job_timeout_work);
 
@@ -443,13 +449,16 @@ static irqreturn_t mtk_jpegenc_hw_irq_handler(int irq, void *priv)
 	v4l2_m2m_buf_done(src_buf, buf_state);
 	mtk_jpegenc_put_buf(jpeg);
 	jpeg_buf_queue_dec(ctx);
-
 	jpeg->hw_state = MTK_JPEG_HW_IDLE;
+
+#if IS_ENABLED(CONFIG_MTK_MMDVFS) || IS_ENABLED(CONFIG_INTERCONNECT_MTK_MMQOS_COMMON)
 	atomic_set(&jpeg->irq_done, 1);
 	wake_up_interruptible(&jpeg->irq_queue);
+#else
 	wake_up(&master_jpeg->hw_wq);
 	atomic_inc(&master_jpeg->hw_rdy);
 	pm_runtime_put(jpeg->dev);
+#endif
 
 	return IRQ_HANDLED;
 }
@@ -480,20 +489,23 @@ static int mtk_jpegenc_hw_init_irq(struct mtk_jpegenc_comp_dev *dev)
 #if IS_ENABLED(CONFIG_MTK_MMDVFS) || IS_ENABLED(CONFIG_INTERCONNECT_MTK_MMQOS_COMMON)
 static int jpeg_irq_done_kthread(void *data)
 {
-	struct mtk_jpegenc_comp_dev *dev = (struct mtk_jpegenc_comp_dev *)data;
+	struct mtk_jpegenc_comp_dev *comp_dev = (struct mtk_jpegenc_comp_dev *)data;
+	struct mtk_jpeg_dev *master_jpeg = comp_dev->master_dev;
 
 	while (!kthread_should_stop()) {
-		wait_event_interruptible(dev->irq_queue,
-					 atomic_read(&dev->irq_done) != 0);
-		atomic_set(&dev->irq_done, 0);
+		wait_event_interruptible(comp_dev->irq_queue,
+					 atomic_read(&comp_dev->irq_done) != 0);
+		atomic_set(&comp_dev->irq_done, 0);
 
 #if IS_ENABLED(CONFIG_MTK_MMDVFS)
-	mtk_jpegenc_dvfs_end(dev);
+		mtk_jpegenc_dvfs_end(comp_dev);
 #endif
 #if IS_ENABLED(CONFIG_INTERCONNECT_MTK_MMQOS_COMMON)
-	mtk_jpegenc_end_bw_request(dev);
+		mtk_jpegenc_end_bw_request(comp_dev);
 #endif
-
+		wake_up(&master_jpeg->hw_wq);
+		atomic_inc(&master_jpeg->hw_rdy);
+		pm_runtime_put(master_jpeg->dev);
 	}
 
 	return 0;

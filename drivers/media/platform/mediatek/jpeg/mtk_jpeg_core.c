@@ -1663,7 +1663,6 @@ static void jpeg_drv_hybrid_dec_start_dvfs(struct mtk_jpegdec_comp_dev *jpeg)
 		if (ret)
 			dev_err(jpeg->dev, "Failed to set freq %lu",
 				jpeg->freqs[jpeg->freq_cnt - 1]);
-
 		if (mmdvfs_get_version())
 			mtk_mmdvfs_enable_vcp(false, VCP_PWR_USR_JPEGDEC);
 	}
