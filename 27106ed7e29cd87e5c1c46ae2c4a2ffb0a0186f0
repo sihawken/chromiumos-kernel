@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4d248e4_e93f85c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-20T12:21:51Z",
+      "side": 1,
+      "message": "Hi Knox, please help to review this patch.",
+      "revId": "27106ed7e29cd87e5c1c46ae2c4a2ffb0a0186f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
