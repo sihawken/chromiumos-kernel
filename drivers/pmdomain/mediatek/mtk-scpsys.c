@@ -725,7 +725,7 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 	int ret, tmp;
 
 	if (MTK_SCPD_CAPS(scpd, MTK_SCPD_BYPASS_OFF)) {
-		dev_err(scp->dev, "bypass power off %s for bringup\n", genpd->name);
+		dev_dbg(scp->dev, "bypass power off %s for bringup\n", genpd->name);
 		return 0;
 	}
 
