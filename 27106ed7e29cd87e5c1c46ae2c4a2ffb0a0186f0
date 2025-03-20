@@ -33,6 +33,24 @@
       "message": "```suggestion\n\t/* Convert total bandwidth to maximum pixel clock */\n```",
       "revId": "27106ed7e29cd87e5c1c46ae2c4a2ffb0a0186f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49198dac_4128379f",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1956,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-20T12:46:28Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "73549cb8_3827b017",
+      "revId": "27106ed7e29cd87e5c1c46ae2c4a2ffb0a0186f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
