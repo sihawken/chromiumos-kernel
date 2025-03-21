@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57354854_24e6393b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-03-21T10:21:07Z",
+      "side": 1,
+      "message": "So I rebased this CL before submission and my local v6.1 builds fine (and runs on dedede) and looking at v6.1 the fusedog CL should be there\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+log/9fa70902debcba388c1941f9517ad9ee3c04dd45 yet somehow CQ doens\u0027t see the fusedog commit...",
+      "revId": "9fa70902debcba388c1941f9517ad9ee3c04dd45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
