@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e31e439_a316c715",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1592,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-21T08:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a7f3118_6a468492",
+      "range": {
+        "startLine": 1588,
+        "startChar": 0,
+        "endLine": 1592,
+        "endChar": 27
+      },
+      "revId": "e2fa77692d59c13c735bc2e266ad08e2d1bb0d5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72f835ac_fd76da13",
@@ -55,6 +79,30 @@
       "writtenOn": "2025-03-21T07:14:59Z",
       "side": 1,
       "message": "I\u0027d do this even though it slightly exceeds the 80 character limit.\n\n```suggestion\n\tctx-\u003esupport_maximum_pixel_clock \u003d min(anx7625_get_pixel_clock(lanes, rate),\n\t\t\t\t\t       SUPPORT_PIXEL_CLOCK);\n```",
+      "range": {
+        "startLine": 1613,
+        "startChar": 1,
+        "endLine": 1615,
+        "endChar": 33
+      },
+      "revId": "e2fa77692d59c13c735bc2e266ad08e2d1bb0d5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89a22db3_3ab8e659",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1615,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-21T08:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72f835ac_fd76da13",
       "range": {
         "startLine": 1613,
         "startChar": 1,

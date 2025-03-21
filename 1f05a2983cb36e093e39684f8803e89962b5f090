@@ -356,6 +356,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72d5dbce_43ce1d09",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-21T08:24:07Z",
+      "side": 1,
+      "message": "there is no dedicate issue to tracking the upstream",
+      "parentUuid": "e17133ca_64a5405c",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 51
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed1e11be_0754defa",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 4
@@ -897,6 +921,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3309f90_94f36aa7",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2861,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-21T08:24:07Z",
+      "side": 1,
+      "message": "Yes, this is waiting time for completion of link training, but there is no register to indicate link training done. Basically, link training will be finished \u003c 200ms.",
+      "parentUuid": "d71e47a5_64d7aca4",
+      "range": {
+        "startLine": 2861,
+        "startChar": 23,
+        "endLine": 2861,
+        "endChar": 27
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5f85e18_01acdb0a",
@@ -1023,6 +1071,30 @@
       "side": 1,
       "message": "Sorry this comment was a mess... I didn\u0027t mean to attach the AI-generated fix, and `HPD_STATUS_CHANGE | HPD_STATUS_CHANGE` doesn\u0027t make sense at all.\n\nI mean, `0x90` looks like `DP_HPD_CHANGE | CC_STATUS_CHG_INT` according to the programming guide. Do you really mean to make this change? It\u0027s a bit weird to check two interrupt bits at the same time.",
       "parentUuid": "18418c9f_e78633f5",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0905f83f_48955fe4",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-21T08:24:07Z",
+      "side": 1,
+      "message": "This flag change seems not fix issue, I\u0027ll keep the original define.",
+      "parentUuid": "003666af_f8d15fcf",
       "range": {
         "startLine": 55,
         "startChar": 0,
