@@ -11,6 +11,10 @@
 #include "mtk_platform_common.h"
 #include "mtk_platform_dvfs.h"
 
+static struct kbase_pm_device_data pm_device_data;
+static struct kbasep_pm_metrics diff;
+static struct kbasep_pm_metrics dvfs_last;
+
 void mtk_common_ged_dvfs_commit(unsigned long ui32NewFreqID,
 					GED_DVFS_COMMIT_TYPE eCommitType,
 					int *pbCommited)
@@ -56,21 +60,24 @@ void mtk_common_cal_gpu_utilization_ex(unsigned int *pui32Loading,
 						  unsigned int *pui32Idle,
 						  void *Util_Ex)
 {
-	static struct kbasep_pm_metrics diff;
-	static struct kbasep_pm_metrics dvfs_last;
 	struct kbase_device *kbdev = (struct kbase_device *)mtk_common_get_kbdev();
 	struct GpuUtilization_Ex *util_ex = (struct GpuUtilization_Ex *)Util_Ex;
 	int utilisation;
 	unsigned long long delta_time;
 
 	KBASE_DEBUG_ASSERT(kbdev != NULL);
+	if (unlikely(!kbdev))
+		return;
 
-	kbase_pm_get_dvfs_metrics(kbdev, &dvfs_last, &diff);
+	mtk_pm_get_dvfs_metrics(kbdev, &pm_device_data, &dvfs_last, &diff);
 	delta_time = max(diff.time_busy + diff.time_idle, 1u);
 
-	utilisation = (100 * diff.time_busy)/delta_time;
-	util_ex->util_active = utilisation;
-	util_ex->delta_time = delta_time << 8; /* 8 = KBASE_PM_TIME_SHIFT */
+	utilisation = (100 * diff.time_busy) / delta_time;
+
+	if (util_ex) {
+		util_ex->util_active = utilisation;
+		util_ex->delta_time = delta_time << 8; /* 8 = KBASE_PM_TIME_SHIFT */
+	}
 
 	if (pui32Loading)
 		*pui32Loading = utilisation;

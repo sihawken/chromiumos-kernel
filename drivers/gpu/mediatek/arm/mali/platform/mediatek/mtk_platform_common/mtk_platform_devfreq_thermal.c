@@ -10,6 +10,8 @@
 #include "mtk_platform_common.h"
 #include "mtk_platform_devfreq_thermal.h"
 
+static struct kbase_pm_device_data pm_device_data;
+
 int mtk_devfreq_thermal_get_real_power(struct devfreq *df,
 						  u32 *power,
 						  unsigned long freq_Hz,
@@ -31,7 +33,7 @@ int mtk_devfreq_thermal_get_real_power(struct devfreq *df,
 	if (!kbdev || *power == 0)
 		return -EINVAL;
 
-	kbase_pm_get_dvfs_metrics(kbdev, &last_metrics, &diff);
+	mtk_pm_get_dvfs_metrics(kbdev, &pm_device_data, &last_metrics, &diff);
 
 	total_time = diff.time_busy + (u64)diff.time_idle;
 	*power = div_u64(*power * (u64)diff.time_busy, max(total_time, 1ull));
