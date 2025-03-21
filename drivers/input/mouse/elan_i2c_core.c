@@ -56,6 +56,7 @@ struct elan_tp_data {
 	struct input_dev	*input;
 	struct input_dev	*tp_input; /* trackpoint input node */
 	struct regulator	*vcc;
+	struct regulator	*vccio;
 
 	const struct elan_transport_ops *ops;
 
@@ -1184,6 +1185,8 @@ static void elan_disable_regulator(void *_data)
 {
 	struct elan_tp_data *data = _data;
 
+	if (data->vccio)
+		regulator_disable(data->vccio);
 	regulator_disable(data->vcc);
 }
 
@@ -1224,10 +1227,26 @@ static int elan_probe(struct i2c_client *client)
 	if (IS_ERR(data->vcc))
 		return dev_err_probe(dev, PTR_ERR(data->vcc), "Failed to get 'vcc' regulator\n");
 
+	data->vccio = devm_regulator_get_optional(dev, "vccio");
+	if (IS_ERR(data->vccio)) {
+		dev_dbg(dev, "Failed to get 'vccio' regulator: %ld\n",
+			PTR_ERR(data->vccio));
+		data->vccio = NULL;
+	}
+
 	error = regulator_enable(data->vcc);
 	if (error) {
 		dev_err(dev, "Failed to enable regulator: %d\n", error);
 		return error;
+	}
+
+	if (data->vccio) {
+		error = regulator_enable(data->vccio);
+		if (error) {
+			dev_err(dev, "Failed to enable regulator vccio: %d\n", error);
+			return error;
+		}
+		msleep(20);
 	}
 
 	error = devm_add_action_or_reset(dev, elan_disable_regulator, data);
@@ -1327,7 +1346,7 @@ static int elan_suspend(struct device *dev)
 {
 	struct i2c_client *client = to_i2c_client(dev);
 	struct elan_tp_data *data = i2c_get_clientdata(client);
-	int ret;
+	int ret, error;
 
 	/*
 	 * We are taking the mutex to make sure sysfs operations are
@@ -1347,10 +1366,26 @@ static int elan_suspend(struct device *dev)
 		if (ret)
 			goto err;
 
+		if (data->vccio) {
+			ret = regulator_disable(data->vccio);
+			if (ret) {
+				dev_err(dev, "error %d disabling regulator vccio\n", ret);
+				/* Attempt to power the chip back up */
+				elan_set_power(data, true);
+				goto err;
+			}
+		}
+
 		ret = regulator_disable(data->vcc);
 		if (ret) {
 			dev_err(dev, "error %d disabling regulator\n", ret);
 			/* Attempt to power the chip back up */
+			if (data->vccio) {
+				error = regulator_enable(data->vccio);
+				if (error)
+					dev_err(dev, "error %d re-enabling regulator vccio\n", error);
+				msleep(20);
+			}
 			elan_set_power(data, true);
 		}
 	}
@@ -1373,6 +1408,15 @@ static int elan_resume(struct device *dev)
 		if (error) {
 			dev_err(dev, "error %d enabling regulator\n", error);
 			goto err;
+		}
+
+		if (data->vccio) {
+			error = regulator_enable(data->vccio);
+			if (error) {
+				dev_err(dev, "error %d enabling regulator vccio\n", error);
+				goto err;
+			}
+			msleep(20);
 		}
 	}
 
