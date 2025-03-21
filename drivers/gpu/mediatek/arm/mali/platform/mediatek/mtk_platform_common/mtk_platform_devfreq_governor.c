@@ -8,6 +8,7 @@
 #include "mtk_gpufreq.h"
 #include "mtk_platform_common.h"
 #include "mtk_platform_devfreq_governor.h"
+#include "mtk_platform_dvfs.h"
 
 #ifndef KHZ_TO_HZ
 #define KHZ_TO_HZ(KHz)	((KHz)*1000)
@@ -113,6 +114,17 @@ static int mtk_common_devfreq_get_cur_freq(struct device *dev, unsigned long *fr
 
 static int mtk_common_devfreq_status(struct device *dev, struct devfreq_dev_status *stat)
 {
+	struct kbase_device *kbdev = (struct kbase_device *)mtk_common_get_kbdev();
+	struct kbasep_pm_metrics *diff = mtk_get_pm_metrics_diff();
+
+	stat->busy_time = diff->time_busy;
+	stat->total_time = diff->time_busy + diff->time_idle;
+	stat->current_frequency = kbdev->current_nominal_freq;
+	stat->private_data = NULL;
+
+#if MALI_USE_CSF && defined CONFIG_DEVFREQ_THERMAL
+	kbase_ipa_reset_data(kbdev);
+#endif
 	return 0;
 }
 
@@ -121,6 +133,7 @@ void mtk_devfreq_governor_update_profile(struct devfreq_dev_profile *dp)
 	dp->target = mtk_devfreq_governor_target;
 	dp->get_cur_freq = mtk_common_devfreq_get_cur_freq;
 	dp->exit = NULL;
+	dp->get_dev_status = mtk_common_devfreq_status;
 }
 
 #ifdef MALI_MTK_DEVFREQ_ENABLE

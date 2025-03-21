@@ -87,7 +87,7 @@ enum {
  * interface should sample counters with a resolution in the order of
  * milliseconds, while keeping GPU overhead as limited as possible.
  */
-#define IPA_CONTROL_TIMER_DEFAULT_VALUE_MS ((u32)10) /* 10 milliseconds */
+#define IPA_CONTROL_TIMER_DEFAULT_VALUE_MS ((u32)16) /* 16 milliseconds */
 #endif /* MALI_USE_CSF */
 
 /* Default period for DVFS sampling (can be overridden by platform header) */

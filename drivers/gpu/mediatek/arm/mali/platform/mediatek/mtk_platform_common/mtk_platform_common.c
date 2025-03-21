@@ -14,9 +14,7 @@
 #include "ged_dvfs.h"
 #include "ged_base.h"
 #include "ged_type.h"
-
 #include "mtk_platform_dvfs.h"
-
 #ifdef MALI_MTK_DEVFREQ_GOVERNOR
 #include "mtk_platform_devfreq_governor.h"
 #endif /* MALI_MTK_DEVFREQ_GOVERNOR */

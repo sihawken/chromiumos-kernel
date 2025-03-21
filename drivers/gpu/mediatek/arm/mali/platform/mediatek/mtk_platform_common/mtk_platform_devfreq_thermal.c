@@ -9,6 +9,7 @@
 #include "mtk_gpufreq.h"
 #include "mtk_platform_common.h"
 #include "mtk_platform_devfreq_thermal.h"
+#include "mtk_platform_dvfs.h"
 
 int mtk_devfreq_thermal_get_real_power(struct devfreq *df,
 						  u32 *power,
@@ -16,7 +17,7 @@ int mtk_devfreq_thermal_get_real_power(struct devfreq *df,
 						  unsigned long voltage_mV)
 {
 	static struct kbasep_pm_metrics last_metrics;
-	struct kbasep_pm_metrics diff;
+	struct kbasep_pm_metrics *diff;
 	struct kbase_device *kbdev;
 	u64 total_time;
 
@@ -27,14 +28,13 @@ int mtk_devfreq_thermal_get_real_power(struct devfreq *df,
 		 gpufreq_get_dynamic_power(TARGET_DEFAULT, freq_Hz / 1000, voltage_mV * 100);
 
 	/* apply utilization */
+	diff = mtk_get_pm_metrics_diff();
 	kbdev = dev_get_drvdata(&df->dev);
-	if (!kbdev || *power == 0)
+	if (!kbdev || *power == 0 || !diff)
 		return -EINVAL;
 
-	kbase_pm_get_dvfs_metrics(kbdev, &last_metrics, &diff);
-
-	total_time = diff.time_busy + (u64)diff.time_idle;
-	*power = div_u64(*power * (u64)diff.time_busy, max(total_time, 1ull));
+	total_time = diff->time_busy + (u64)diff->time_idle;
+	*power = div_u64(*power * (u64)diff->time_busy, max(total_time, 1ull));
 
 	return 0;
 }
