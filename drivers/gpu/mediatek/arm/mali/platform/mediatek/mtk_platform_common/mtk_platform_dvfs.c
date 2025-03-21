@@ -51,6 +51,9 @@ void mtk_common_update_gpu_utilization(void)
 	mtk_common_cal_gpu_utilization_ex(&loading, &block, &idle, &util_ex);
 }
 
+#if 0
+static struct kbase_pm_device_data pm_device_data;
+
 void mtk_common_cal_gpu_utilization_ex(unsigned int *pui32Loading,
 						  unsigned int *pui32Block,
 						  unsigned int *pui32Idle,
@@ -65,7 +68,7 @@ void mtk_common_cal_gpu_utilization_ex(unsigned int *pui32Loading,
 
 	KBASE_DEBUG_ASSERT(kbdev != NULL);
 
-	kbase_pm_get_dvfs_metrics(kbdev, &dvfs_last, &diff);
+	mtk_pm_get_dvfs_metrics(kbdev, &pm_device_data, &dvfs_last, &diff);
 	delta_time = max(diff.time_busy + diff.time_idle, 1u);
 
 	utilisation = (100 * diff.time_busy)/delta_time;
@@ -79,6 +82,42 @@ void mtk_common_cal_gpu_utilization_ex(unsigned int *pui32Loading,
 		*pui32Idle = 100 - utilisation;
 
 }
+#else
+void mtk_common_cal_gpu_utilization_ex(unsigned int *pui32Loading,
+						  unsigned int *pui32Block,
+						  unsigned int *pui32Idle,
+						  void *Util_Ex)
+{
+	int utilisation;
+	unsigned long long delta_time;
+	struct kbase_device *kbdev = mtk_common_get_kbdev();
+	struct GpuUtilization_Ex *util_ex = Util_Ex;
+	struct devfreq_dev_status stat;
+
+	KBASE_DEBUG_ASSERT(kbdev != NULL);
+	KBASE_DEBUG_ASSERT(kbdev->devfreq_profile.get_dev_status != NULL);
+
+	if (unlikely(!kbdev) || unlikely(!kbdev->devfreq_profile.get_dev_status)) {
+		dev_err(kbdev->dev, "@%s: fail", __func__);
+		return;
+	}
+
+	kbdev->devfreq_profile.get_dev_status(kbdev->dev, &stat);
+	delta_time = max(stat.total_time, 1u);
+	utilisation = (100 * stat.busy_time) / delta_time;
+
+	if (pui32Loading)
+		*pui32Loading = utilisation;
+
+	if (pui32Idle)
+		*pui32Idle = 100 - utilisation;
+
+	if (util_ex) {
+		util_ex->util_active = utilisation;
+		util_ex->delta_time = delta_time << 8; /* 8 = KBASE_PM_TIME_SHIFT */
+	}
+}
+#endif
 
 int (*mtk_common_rate_change_notify_fp)(struct kbase_device *kbdev,
 					u32 clk_index, u32 clk_rate_hz) = NULL;

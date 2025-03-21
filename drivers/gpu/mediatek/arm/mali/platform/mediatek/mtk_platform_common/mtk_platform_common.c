@@ -16,10 +16,14 @@
 #include "ged_type.h"
 
 #include "mtk_platform_dvfs.h"
+#include "mali_kbase_config_defaults.h"
+#include "csf/ipa_control/mali_kbase_csf_ipa_control.h"
 
 #ifdef MALI_MTK_DEVFREQ_GOVERNOR
 #include "mtk_platform_devfreq_governor.h"
 #endif /* MALI_MTK_DEVFREQ_GOVERNOR */
+
+#define KBASE_PM_TIME_SHIFT 8
 
 static bool mfg_powered;
 static DEFINE_MUTEX(mfg_pm_lock);
@@ -359,4 +363,129 @@ void mtk_common_device_term(struct kbase_device *kbdev)
 
 	mtk_dvfs_term(kbdev);
 	mtk_platform_pm_term(kbdev);
+}
+
+static void mtk_pm_get_dvfs_utilisation_calc(struct kbase_device *kbdev, struct kbase_pm_device_data *pm)
+{
+	int err;
+	u64 gpu_active_counter;
+	u64 protected_time;
+	ktime_t now;
+
+	lockdep_assert_held(&kbdev->pm.backend.metrics.lock);
+
+	/* Query IPA_CONTROL for the latest GPU-active and protected-time
+	 * info.
+	 */
+	err = kbase_ipa_control_query(kbdev, kbdev->pm.backend.metrics.ipa_control_client,
+				      &gpu_active_counter, 1, &protected_time);
+
+	/* Read the timestamp after reading the GPU_ACTIVE counter value.
+	 * This ensures the time gap between the 2 reads is consistent for
+	 * a meaningful comparison between the increment of GPU_ACTIVE and
+	 * elapsed time. The lock taken inside kbase_ipa_control_query()
+	 * function can cause lot of variation.
+	 */
+	now = ktime_get_raw();
+
+	if (err) {
+		dev_err(kbdev->dev, "Failed to query the increment of GPU_ACTIVE counter: err=%d",
+			err);
+	} else {
+		u64 diff_ns;
+		s64 diff_ns_signed;
+		u32 ns_time;
+		ktime_t diff = ktime_sub(now, pm->backend.metrics.time_period_start);
+
+		diff_ns_signed = ktime_to_ns(diff);
+
+		if (diff_ns_signed < 0)
+			return;
+
+		diff_ns = (u64)diff_ns_signed;
+
+#if 0//#if !IS_ENABLED(CONFIG_MALI_MTK_NO_MALI)
+		/* The GPU_ACTIVE counter shouldn't clock-up more time than has
+		 * actually elapsed - but still some margin needs to be given
+		 * when doing the comparison. There could be some drift between
+		 * the CPU and GPU clock.
+		 *
+		 * Can do the check only in a real driver build, as an arbitrary
+		 * value for GPU_ACTIVE can be fed into dummy model in no_mali
+		 * configuration which may not correspond to the real elapsed
+		 * time.
+		 */
+		if (!kbdev->pm.backend.metrics.skip_gpu_active_sanity_check) {
+			/* The margin is scaled to allow for the worst-case
+			 * scenario where the samples are maximally separated,
+			 * plus a small offset for sampling errors.
+			 */
+			u64 const MARGIN_NS =
+				IPA_CONTROL_TIMER_DEFAULT_VALUE_MS * NSEC_PER_MSEC * 3 / 2;
+
+			if (gpu_active_counter > (diff_ns + MARGIN_NS)) {
+				dev_info(
+					kbdev->dev,
+					"GPU activity takes longer than time interval: %llu ns > %llu ns (cur_gpu_rate: %u)",
+					(unsigned long long)gpu_active_counter,
+					(unsigned long long)diff_ns,
+					kbdev->csf.ipa_control.cur_gpu_rate);
+			}
+		}
+#endif
+		/* Calculate time difference in units of 256ns */
+		ns_time = (u32)(diff_ns >> KBASE_PM_TIME_SHIFT);
+
+		/* Add protected_time to gpu_active_counter so that time in
+		 * protected mode is included in the apparent GPU active time,
+		 * then convert it from units of 1ns to units of 256ns, to
+		 * match what JM GPUs use. The assumption is made here that the
+		 * GPU is 100% busy while in protected mode, so we should add
+		 * this since the GPU can't (and thus won't) update these
+		 * counters while it's actually in protected mode.
+		 *
+		 * Perform the add after dividing each value down, to reduce
+		 * the chances of overflows.
+		 */
+		protected_time >>= KBASE_PM_TIME_SHIFT;
+		gpu_active_counter >>= KBASE_PM_TIME_SHIFT;
+		gpu_active_counter += protected_time;
+
+		/* Ensure the following equations don't go wrong if ns_time is
+		 * slightly larger than gpu_active_counter somehow
+		 */
+		gpu_active_counter = MIN(gpu_active_counter, ns_time);
+
+		pm->backend.metrics.values.time_busy += gpu_active_counter;
+
+		pm->backend.metrics.values.time_idle += ns_time - gpu_active_counter;
+
+		/* Also make time in protected mode available explicitly,
+		 * so users of this data have this info, too.
+		 */
+		pm->backend.metrics.values.time_in_protm += protected_time;
+	}
+
+	pm->backend.metrics.time_period_start = now;
+}
+
+void mtk_pm_get_dvfs_metrics(struct kbase_device *kbdev, struct kbase_pm_device_data *pm,
+			     struct kbasep_pm_metrics *last, struct kbasep_pm_metrics *diff)
+{
+	struct kbasep_pm_metrics *cur = &pm->backend.metrics.values;
+	unsigned long flags;
+
+	spin_lock_irqsave(&kbdev->pm.backend.metrics.lock, flags);
+
+	mtk_pm_get_dvfs_utilisation_calc(kbdev, pm);
+
+	memset(diff, 0, sizeof(*diff));
+	diff->time_busy = cur->time_busy - last->time_busy;
+	diff->time_idle = cur->time_idle - last->time_idle;
+
+	diff->time_in_protm = cur->time_in_protm - last->time_in_protm;
+
+	*last = *cur;
+
+	spin_unlock_irqrestore(&kbdev->pm.backend.metrics.lock, flags);
 }
