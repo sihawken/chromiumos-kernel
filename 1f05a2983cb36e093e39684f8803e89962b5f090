@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c3472a8_7f1dfbba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-21T07:02:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc6628f6_eb5fa70d",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 79
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad7e8a54_24340bfa",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-21T04:00:05Z",
       "side": 1,
       "message": "nit: Use imperative tone for patches. That is, say \"do xxx\" instead of \"this patch does xxx\". This is the coding style for upstream linux development.\n\n```suggestion\nCheck the downstream capability before display output, filter\n```",
+      "range": {
+        "startLine": 11,
+        "startChar": 11,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d21845b0_bf852f01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-21T07:02:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad7e8a54_24340bfa",
       "range": {
         "startLine": 11,
         "startChar": 11,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b328111_12c2a319",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-21T07:02:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "016631aa_2a5b7dcb",
+      "range": {
+        "startLine": 14,
+        "startChar": 20,
+        "endLine": 14,
+        "endChar": 37
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a27f43d_da2eb162",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-03-21T04:00:05Z",
       "side": 1,
       "message": "```suggestion\ntraining result. If current mode\u0027s pixel clock bigger than link training\n```",
+      "range": {
+        "startLine": 15,
+        "startChar": 15,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2524790_58ed9e91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-21T07:02:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a27f43d_da2eb162",
       "range": {
         "startLine": 15,
         "startChar": 15,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41fc97c1_e67c16c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-21T07:02:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7582977f_7b7b18a2",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 20
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83b5e032_bb1ed1c1",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "553cfb21_44baffdd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-21T07:02:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83b5e032_bb1ed1c1",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 11
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "701cba8e_fcedd84c",
@@ -152,6 +296,30 @@
       "writtenOn": "2025-03-21T04:00:05Z",
       "side": 1,
       "message": "These are not UPSTREAM-TASKs. Create a dedicated issue to track the upstream work. See [1] for more information.\n\n[1]: https://developers.google.com/chromeos/software/kernel-upstreaming",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 51
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1540c0f_a65e7fb5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-21T07:02:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "701cba8e_fcedd84c",
       "range": {
         "startLine": 21,
         "startChar": 0,
@@ -233,6 +401,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91b9a2fb_87bae876",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1958,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-21T07:02:56Z",
+      "side": 1,
+      "message": "OK, I\u0027ll change them to local variable.",
+      "parentUuid": "ed1e11be_0754defa",
+      "range": {
+        "startLine": 1958,
+        "startChar": 6,
+        "endLine": 1958,
+        "endChar": 32
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0aef418b_31f2912b",
@@ -256,6 +448,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cd2f9cd_781b9418",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1972,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-21T07:02:56Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "0aef418b_31f2912b",
+      "range": {
+        "startLine": 1972,
+        "startChar": 1,
+        "endLine": 1972,
+        "endChar": 34
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78feb6a9_9cb1ece9",
@@ -269,6 +485,30 @@
       "writtenOn": "2025-03-21T04:00:05Z",
       "side": 1,
       "message": "Wrong comment style.\n```suggestion\n\t/*\n\t * Lane speed equals 0x19 and lane count equals 1\n\t * indicate OCM failed to do link training, then just\n\t * reset lane count and lane speed to 0.\n\t */\n```",
+      "range": {
+        "startLine": 2806,
+        "startChar": 1,
+        "endLine": 2809,
+        "endChar": 4
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2daf6ef0_bd52218f",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2809,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-21T07:02:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78feb6a9_9cb1ece9",
       "range": {
         "startLine": 2806,
         "startChar": 1,
@@ -356,6 +596,30 @@
           ]
         }
       ],
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e0fba61_5a7d7101",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2816,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-21T07:02:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53381660_3c9ee5a0",
+      "range": {
+        "startLine": 2814,
+        "startChar": 1,
+        "endLine": 2816,
+        "endChar": 49
+      },
       "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -561,6 +825,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b6b62e3_f9a3ce81",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2861,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-21T07:02:56Z",
+      "side": 1,
+      "message": "OK, I think 1s is OK, I\u0027ll change it",
+      "parentUuid": "b252b4be_931a24c6",
+      "range": {
+        "startLine": 2861,
+        "startChar": 23,
+        "endLine": 2861,
+        "endChar": 27
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5f85e18_01acdb0a",
@@ -621,6 +909,30 @@
           ]
         }
       ],
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18418c9f_e78633f5",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-21T07:02:56Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "2aaa40f0_a60d588d",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 30
+      },
       "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
