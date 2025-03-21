@@ -1,0 +1,628 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc6628f6_eb5fa70d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-21T04:00:05Z",
+      "side": 1,
+      "message": "Although this is not upstreamed, but I still prefer this going to right before the Change-Id line.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 79
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad7e8a54_24340bfa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-21T04:00:05Z",
+      "side": 1,
+      "message": "nit: Use imperative tone for patches. That is, say \"do xxx\" instead of \"this patch does xxx\". This is the coding style for upstream linux development.\n\n```suggestion\nCheck the downstream capability before display output, filter\n```",
+      "range": {
+        "startLine": 11,
+        "startChar": 11,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "016631aa_2a5b7dcb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-21T04:00:05Z",
+      "side": 1,
+      "message": "```suggestion\nAfter video output, launch a delay work queue to check link\n```",
+      "range": {
+        "startLine": 14,
+        "startChar": 20,
+        "endLine": 14,
+        "endChar": 37
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a27f43d_da2eb162",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-21T04:00:05Z",
+      "side": 1,
+      "message": "```suggestion\ntraining result. If current mode\u0027s pixel clock bigger than link training\n```",
+      "range": {
+        "startLine": 15,
+        "startChar": 15,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7582977f_7b7b18a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-21T04:00:05Z",
+      "side": 1,
+      "message": "```suggestion\nresult, set connector property DRM_MODE_LINK_STATUS_BAD.\n```",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 20
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83b5e032_bb1ed1c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-21T04:00:05Z",
+      "side": 1,
+      "message": "I\u0027ve never seen this tag before. We can remove this.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 11
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "701cba8e_fcedd84c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-21T04:00:05Z",
+      "side": 1,
+      "message": "These are not UPSTREAM-TASKs. Create a dedicated issue to track the upstream work. See [1] for more information.\n\n[1]: https://developers.google.com/chromeos/software/kernel-upstreaming",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 51
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed1e11be_0754defa",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1958,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-21T04:00:05Z",
+      "side": 1,
+      "message": "It seems that only `support_maxium_pixel_clock` is used when you reject modes in `.mode_valid()`? If so, all the other variables (i.e., `downstream_lanes`, `downstream_bw_per_lane`, `downstream_total_bw`) can be a local variable here.",
+      "range": {
+        "startLine": 1958,
+        "startChar": 6,
+        "endLine": 1958,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aac06042_25d00374",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 1944,
+                "startChar": 0,
+                "endLine": 1945,
+                "endChar": 0
+              },
+              "replacement": "\tctx-\u003esupport_maximum_pixel_clock \u003d SUPPORT_PIXEL_CLOCK;\n"
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 1958,
+                "startChar": 0,
+                "endLine": 1959,
+                "endChar": 0
+              },
+              "replacement": "\tctx-\u003esupport_maximum_pixel_clock \u003d min(ctx-\u003edownstream_total_bw / 24,\n"
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 1962,
+                "startChar": 0,
+                "endLine": 1963,
+                "endChar": 0
+              },
+              "replacement": "\t\tctx-\u003esupport_maximum_pixel_clock);\n"
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 2517,
+                "startChar": 0,
+                "endLine": 2518,
+                "endChar": 0
+              },
+              "replacement": "\tif (mode-\u003eclock \u003e ctx-\u003esupport_maximum_pixel_clock)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aef418b_31f2912b",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1972,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-21T04:00:05Z",
+      "side": 1,
+      "message": "I prefer to move this to `anx7625_start_dp_work()` or `dp_hpd_change_handler()` (when HPD is high), so this only does once on each plug-in event.",
+      "range": {
+        "startLine": 1972,
+        "startChar": 1,
+        "endLine": 1972,
+        "endChar": 34
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78feb6a9_9cb1ece9",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2809,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-21T04:00:05Z",
+      "side": 1,
+      "message": "Wrong comment style.\n```suggestion\n\t/*\n\t * Lane speed equals 0x19 and lane count equals 1\n\t * indicate OCM failed to do link training, then just\n\t * reset lane count and lane speed to 0.\n\t */\n```",
+      "range": {
+        "startLine": 2806,
+        "startChar": 1,
+        "endLine": 2809,
+        "endChar": 4
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53381660_3c9ee5a0",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2816,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-21T04:00:05Z",
+      "side": 1,
+      "message": "The same caculation happens twice in this driver. Introduce a helper that returns max_pixel_clock for given (lane_cnt, lane_seed).\n\nThe suggested fix is generated by AI, though I prefer it to be a single line in the helper function.",
+      "range": {
+        "startLine": 2814,
+        "startChar": 1,
+        "endLine": 2816,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7f263cea_c8f54ab5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 1937,
+                "startChar": 0,
+                "endLine": 1937,
+                "endChar": 0
+              },
+              "replacement": "\nstatic u32 anx7625_calculate_max_pixel_clock(u8 lane_cnt, u8 lane_speed)\n{\n\tu32 downstream_bw \u003d lane_cnt * lane_speed;\n\tdownstream_bw *\u003d 270000;\n\treturn downstream_bw / 24;\n}\n"
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 1955,
+                "startChar": 0,
+                "endLine": 1957,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 1958,
+                "startChar": 0,
+                "endLine": 1960,
+                "endChar": 0
+              },
+              "replacement": "\tctx-\u003esupport_maxium_pixel_clock \u003d min(\n\t\tanx7625_calculate_max_pixel_clock(ctx-\u003edownstream_lanes,\n\t\t\t\t\t\t     ctx-\u003edownstream_bw_per_lane),\n\t\tSUPPORT_PIXEL_CLOCK);\n"
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 2787,
+                "startChar": 0,
+                "endLine": 2788,
+                "endChar": 0
+              },
+              "replacement": "\tu32 downstream_max_pixel_clock;\n"
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 2814,
+                "startChar": 0,
+                "endLine": 2817,
+                "endChar": 0
+              },
+              "replacement": "\tdownstream_max_pixel_clock \u003d anx7625_calculate_max_pixel_clock(lane_cnt,\n\t\t\t\t\t\t\tlane_speed);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b252b4be_931a24c6",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2861,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-21T04:00:05Z",
+      "side": 1,
+      "message": "Do we really need to wait 5 seconds? This is pretty long... I would be even better if you can use a completion in the delayed work to do the check right after link training is finished.",
+      "range": {
+        "startLine": 2861,
+        "startChar": 23,
+        "endLine": 2861,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1a0717a0_52b951d5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 946,
+                "startChar": 0,
+                "endLine": 947,
+                "endChar": 0
+              },
+              "replacement": "static int anx7625_hdcp_key_load(struct anx7625_data *ctx,\n\t\t\t\t  enum anx7625_hdcp_version version)\n"
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 953,
+                "startChar": 0,
+                "endLine": 954,
+                "endChar": 0
+              },
+              "replacement": "\tif (version \u003d\u003d HDCP_VERSION_1_4) {\n"
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 958,
+                "startChar": 0,
+                "endLine": 959,
+                "endChar": 0
+              },
+              "replacement": "\t} else if (version \u003d\u003d HDCP_VERSION_2_2) {\n"
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 963,
+                "startChar": 0,
+                "endLine": 963,
+                "endChar": 0
+              },
+              "replacement": "\t} else {\n\t\tdev_err(dev, \"Invalid HDCP version: %d\\n\", version);\n\t\treturn -EINVAL;\n"
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 1053,
+                "startChar": 0,
+                "endLine": 1054,
+                "endChar": 0
+              },
+              "replacement": "\t\tctx-\u003ehdcp_version \u003d HDCP_VERSION_2_2;\n"
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 1067,
+                "startChar": 0,
+                "endLine": 1068,
+                "endChar": 0
+              },
+              "replacement": "\tctx-\u003ehdcp_version \u003d HDCP_VERSION_1_4;\n"
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 2332,
+                "startChar": 0,
+                "endLine": 2333,
+                "endChar": 0
+              },
+              "replacement": "\t\tif (ctx-\u003ehdcp_version \u003d\u003d HDCP_VERSION_1_4)\n"
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 2335,
+                "startChar": 0,
+                "endLine": 2336,
+                "endChar": 0
+              },
+              "replacement": "\t\telse if (ctx-\u003ehdcp_version \u003d\u003d HDCP_VERSION_2_2)\n"
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 2338,
+                "startChar": 0,
+                "endLine": 2338,
+                "endChar": 0
+              },
+              "replacement": "\t\telse {\n\t\t\tdev_err(dev, \"Invalid HDCP version: %d\\n\", ctx-\u003ehdcp_version);\n\t\t\treturn;\n\t\t}\n"
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 2339,
+                "startChar": 0,
+                "endLine": 2340,
+                "endChar": 0
+              },
+              "replacement": "\t\tif (ctx-\u003ehdcp_version \u003d\u003d HDCP_VERSION_1_4)\n"
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 2343,
+                "startChar": 0,
+                "endLine": 2344,
+                "endChar": 0
+              },
+              "replacement": "\t\telse if (ctx-\u003ehdcp_version \u003d\u003d HDCP_VERSION_2_2)\n"
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 2347,
+                "startChar": 0,
+                "endLine": 2347,
+                "endChar": 0
+              },
+              "replacement": "\t\telse {\n\t\t\tdev_err(dev, \"Invalid HDCP version: %d\\n\", ctx-\u003ehdcp_version);\n\t\t\treturn;\n\t\t}\n"
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 2348,
+                "startChar": 0,
+                "endLine": 2349,
+                "endChar": 0
+              },
+              "replacement": "\t\tif (anx7625_hdcp_key_load(ctx, ctx-\u003ehdcp_version)) {\n"
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 2359,
+                "startChar": 0,
+                "endLine": 2360,
+                "endChar": 0
+              },
+              "replacement": "\t\tif (ctx-\u003ehdcp_version \u003d\u003d HDCP_VERSION_1_4) {\n"
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 2362,
+                "startChar": 0,
+                "endLine": 2363,
+                "endChar": 0
+              },
+              "replacement": "\t\t} else if (ctx-\u003ehdcp_version \u003d\u003d HDCP_VERSION_2_2) {\n"
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 2367,
+                "startChar": 0,
+                "endLine": 2367,
+                "endChar": 0
+              },
+              "replacement": "\t\t} else {\n\t\t\tdev_err(dev, \"Invalid HDCP version: %d\\n\", ctx-\u003ehdcp_version);\n\t\t\treturn;\n"
+            },
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 2861,
+                "startChar": 0,
+                "endLine": 2862,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t   msecs_to_jiffies(1000));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f85e18_01acdb0a",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3377,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-21T04:00:05Z",
+      "side": 1,
+      "message": "I don\u0027t think we need `flush_workqueue` before `destroy_workqueue`. `destroy_workqueue` already drains the queue for you.\n\nReference: https://lore.kernel.org/all/0855d51423578ad019c0264dad3fe47a2e8af9c7.1633849511.git.christophe.jaillet@wanadoo.fr/",
+      "range": {
+        "startLine": 3377,
+        "startChar": 2,
+        "endLine": 3377,
+        "endChar": 17
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aaa40f0_a60d588d",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-21T04:00:05Z",
+      "side": 1,
+      "message": "Really? This looks like `HPD_STATUS_CHANGE | HPD_STATUS_CHANGE` to me according to the programming guide.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a6b81c4d_70e92534",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "#define HPD_STATUS_CHANGE 0x90 /* HPD_STATUS_CHANGE | HPD_STATUS */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
