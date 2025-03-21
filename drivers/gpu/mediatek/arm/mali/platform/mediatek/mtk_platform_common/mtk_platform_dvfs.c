@@ -11,6 +11,8 @@
 #include "mtk_platform_common.h"
 #include "mtk_platform_dvfs.h"
 
+static struct kbase_pm_device_data pm_device_data;
+
 void mtk_common_ged_dvfs_commit(unsigned long ui32NewFreqID,
 					GED_DVFS_COMMIT_TYPE eCommitType,
 					int *pbCommited)
@@ -65,7 +67,7 @@ void mtk_common_cal_gpu_utilization_ex(unsigned int *pui32Loading,
 
 	KBASE_DEBUG_ASSERT(kbdev != NULL);
 
-	kbase_pm_get_dvfs_metrics(kbdev, &dvfs_last, &diff);
+	mtk_pm_get_dvfs_metrics(kbdev, &pm_device_data, &dvfs_last, &diff);
 	delta_time = max(diff.time_busy + diff.time_idle, 1u);
 
 	utilisation = (100 * diff.time_busy)/delta_time;

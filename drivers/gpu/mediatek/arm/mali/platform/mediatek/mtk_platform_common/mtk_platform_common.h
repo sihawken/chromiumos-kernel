@@ -37,5 +37,7 @@ void mtk_common_debugfs_init(struct kbase_device *kbdev);
 
 int mtk_platform_pm_init(struct kbase_device *kbdev);
 void mtk_platform_pm_term(struct kbase_device *kbdev);
+void mtk_pm_get_dvfs_metrics(struct kbase_device *kbdev, struct kbase_pm_device_data *pm,
+			     struct kbasep_pm_metrics *last, struct kbasep_pm_metrics *diff);
 
 #endif /* __MTK_PLATFORM_COMMON_H__ */
