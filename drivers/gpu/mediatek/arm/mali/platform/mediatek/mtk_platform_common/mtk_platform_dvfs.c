@@ -10,6 +10,15 @@
 #include "mtk_gpu_utility.h"
 #include "mtk_platform_common.h"
 #include "mtk_platform_dvfs.h"
+#include "ged_clk_rate_trace.h"
+
+static struct kbase_pm_device_data pm_device_data;
+static struct kbasep_pm_metrics diff;
+static struct kbasep_pm_metrics dvfs_last;
+
+struct kbasep_pm_metrics *mtk_get_pm_metrics_diff(void) {
+	return &diff;
+}
 
 void mtk_common_ged_dvfs_commit(unsigned long ui32NewFreqID,
 					GED_DVFS_COMMIT_TYPE eCommitType,
@@ -56,21 +65,24 @@ void mtk_common_cal_gpu_utilization_ex(unsigned int *pui32Loading,
 						  unsigned int *pui32Idle,
 						  void *Util_Ex)
 {
-	static struct kbasep_pm_metrics diff;
-	static struct kbasep_pm_metrics dvfs_last;
 	struct kbase_device *kbdev = (struct kbase_device *)mtk_common_get_kbdev();
 	struct GpuUtilization_Ex *util_ex = (struct GpuUtilization_Ex *)Util_Ex;
 	int utilisation;
 	unsigned long long delta_time;
 
 	KBASE_DEBUG_ASSERT(kbdev != NULL);
+	if (unlikely(!kbdev))
+		return;
 
 	kbase_pm_get_dvfs_metrics(kbdev, &dvfs_last, &diff);
 	delta_time = max(diff.time_busy + diff.time_idle, 1u);
 
-	utilisation = (100 * diff.time_busy)/delta_time;
-	util_ex->util_active = utilisation;
-	util_ex->delta_time = delta_time << 8; /* 8 = KBASE_PM_TIME_SHIFT */
+	utilisation = (100 * diff.time_busy) / delta_time;
+
+	if (util_ex) {
+		util_ex->util_active = utilisation;
+		util_ex->delta_time = delta_time << 8; /* 8 = KBASE_PM_TIME_SHIFT */
+	}
 
 	if (pui32Loading)
 		*pui32Loading = utilisation;
@@ -125,6 +137,29 @@ u64 mtk_common_get_system_timer(void)
 	return system_time_tmp;
 }
 
+
+static struct notifier_block nb;
+static int notify_cb(struct notifier_block *nb,
+			unsigned long action, void *data)
+{
+	struct kbase_device *kbdev = (struct kbase_device *)mtk_common_get_kbdev();
+	struct kbase_ipa_model *model;
+
+	kbase_pm_get_dvfs_metrics(kbdev, &kbdev->ipa.last_metrics, &diff);
+
+	if (kbdev->ipa_protection_mode_switched || kbdev->ipa.force_fallback_model)
+		model = kbdev->ipa.fallback_model;
+	else
+		model = kbdev->ipa.configured_model;
+
+	if (model != kbdev->ipa.fallback_model)
+		model->ops->reset_counter_data(model);
+
+	kbdev->ipa.last_sample_time = ktime_get_raw();
+
+	return 0;
+}
+
 int mtk_dvfs_init(struct kbase_device *kbdev)
 {
 	if (IS_ERR_OR_NULL(kbdev))
@@ -137,6 +172,10 @@ int mtk_dvfs_init(struct kbase_device *kbdev)
 	ged_dvfs_set_gpu_core_mask_fp = mtk_set_core_mask;
 	mtk_get_system_timer_fp = mtk_common_get_system_timer;
 	mtk_set_gpu_idle_fp = NULL;
+
+	//nb.notifier_call = notify_cb;
+	//ged_clk_rate_trace_notifier_register(ged_get_notifier_handle(), &nb);
+
 	return 0;
 }
 
@@ -150,5 +189,7 @@ int mtk_dvfs_term(struct kbase_device *kbdev)
 	ged_dvfs_gpu_freq_dual_commit_fp = NULL;
 	ged_dvfs_set_gpu_core_mask_fp = NULL;
 	mtk_set_gpu_idle_fp = NULL;
+
+	//ged_clk_rate_trace_notifier_unregister(ged_get_notifier_handle(), &nb);
 	return 0;
 }

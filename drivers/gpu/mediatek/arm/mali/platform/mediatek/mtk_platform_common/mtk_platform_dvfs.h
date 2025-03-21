@@ -43,4 +43,6 @@ int mtk_dvfs_procfs_term(struct kbase_device *kbdev, struct proc_dir_entry *pare
 int mtk_dvfs_init(struct kbase_device *kbdev);
 int mtk_dvfs_term(struct kbase_device *kbdev);
 
+struct kbasep_pm_metrics *mtk_get_pm_metrics_diff(void);
+
 #endif /* __MTK_GPU_DVFS_H__ */
