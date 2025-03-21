@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1348dba0_3df9a767",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-03-21T10:42:24Z",
+      "side": 1,
+      "message": "## patch set 31\n1) rebase to CL:6370487\n2) refactor dts CL:6132503, and CL:6382172\n3) refactor dptx CL:6253460, and CL:6299680",
+      "revId": "852967ab30f80b1240fd00e29131034954e7bfc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
