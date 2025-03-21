@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a7f3118_6a468492",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1592,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-21T07:14:59Z",
+      "side": 1,
+      "message": "Make it a single line.\n```suggestion\n\treturn (u32) lane_cnt * rate * 270000 / 24;\n```",
+      "range": {
+        "startLine": 1588,
+        "startChar": 0,
+        "endLine": 1592,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "74f8e9c3_448e96e5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 1588,
+                "startChar": 0,
+                "endLine": 1591,
+                "endChar": 0
+              },
+              "replacement": "\tu32 downstream_bw \u003d lane_cnt * rate * 270000;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e2fa77692d59c13c735bc2e266ad08e2d1bb0d5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72f835ac_fd76da13",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1615,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-21T07:14:59Z",
+      "side": 1,
+      "message": "I\u0027d do this even though it slightly exceeds the 80 character limit.\n\n```suggestion\n\tctx-\u003esupport_maximum_pixel_clock \u003d min(anx7625_get_pixel_clock(lanes, rate),\n\t\t\t\t\t       SUPPORT_PIXEL_CLOCK);\n```",
+      "range": {
+        "startLine": 1613,
+        "startChar": 1,
+        "endLine": 1615,
+        "endChar": 33
+      },
+      "revId": "e2fa77692d59c13c735bc2e266ad08e2d1bb0d5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
