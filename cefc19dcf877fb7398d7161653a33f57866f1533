@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d67c6622_f23f3524",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_hw.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-24T05:52:59Z",
+      "side": 1,
+      "message": "nit: `reg_offset`",
+      "range": {
+        "startLine": 64,
+        "startChar": 67,
+        "endLine": 64,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2bf46244_e2288066",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_hw.c",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "static void mtk_vdec_hw_write_reg_mask(void __iomem *reg_base, u32 reg_offset, u32 val, u32 mask)\n"
+            },
+            {
+              "path": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_hw.c",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "\tvoid __iomem *reg_addr \u003d reg_base + reg_offset;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cefc19dcf877fb7398d7161653a33f57866f1533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
