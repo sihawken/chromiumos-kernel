@@ -129,6 +129,30 @@
       },
       "revId": "751103ca983216e0596283d72a754d151f98fc4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "966308fc_e3a3ac45",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1670,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-24T07:38:44Z",
+      "side": 1,
+      "message": "It might make sense if the HPD interrupt is delayed, but I also don\u0027t understand why there is no interrupt at all... I\u0027ll follow this up on the issue.\n\nAnyway, even if this is needed, please split this to a separate commit.",
+      "parentUuid": "9bbc94ed_f63e7761",
+      "range": {
+        "startLine": 1670,
+        "startChar": 24,
+        "endLine": 1670,
+        "endChar": 39
+      },
+      "revId": "751103ca983216e0596283d72a754d151f98fc4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
