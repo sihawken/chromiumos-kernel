@@ -153,6 +153,30 @@
       },
       "revId": "751103ca983216e0596283d72a754d151f98fc4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b077d373_e7e96140",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1670,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-24T08:55:46Z",
+      "side": 1,
+      "message": "OK, I\u0027ll split this patch.",
+      "parentUuid": "966308fc_e3a3ac45",
+      "range": {
+        "startLine": 1670,
+        "startChar": 24,
+        "endLine": 1670,
+        "endChar": 39
+      },
+      "revId": "751103ca983216e0596283d72a754d151f98fc4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
