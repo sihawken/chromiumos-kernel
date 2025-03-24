@@ -16,6 +16,70 @@
       "message": "Hi Pin-yen, please help to review.",
       "revId": "f0f4962ecc3f124e9e2511e8256ff2d8e38cdf7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2cdd399_a33c2552",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2299,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-24T11:07:01Z",
+      "side": 1,
+      "message": "Do we do any retry in this path? I expected we use something like `readx_poll_timeout` to wait until the video is ready.\n\nNote that this suggested fix is auto-generated and I didn\u0027t check it carefully.",
+      "range": {
+        "startLine": 2299,
+        "startChar": 3,
+        "endLine": 2299,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cf1fc672_832ea2f6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 2295,
+                "startChar": 0,
+                "endLine": 2297,
+                "endChar": 0
+              },
+              "replacement": "\t\tret \u003d readx_poll_timeout(anx7625_reg_read,\n\t\t\t\t\t ctx, val,\n\t\t\t\t\t ((val \u0026 STREAM_VALID) || (val \u003c 0)),\n\t\t\t\t\t 1000,\n\t\t\t\t\t 1000 * 10);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f0f4962ecc3f124e9e2511e8256ff2d8e38cdf7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cf1c4ec_5bc229a4",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2367,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-24T11:07:01Z",
+      "side": 1,
+      "message": "Is it possible to make this shorter as well?",
+      "range": {
+        "startLine": 2367,
+        "startChar": 0,
+        "endLine": 2367,
+        "endChar": 31
+      },
+      "revId": "f0f4962ecc3f124e9e2511e8256ff2d8e38cdf7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
