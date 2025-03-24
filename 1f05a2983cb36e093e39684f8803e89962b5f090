@@ -428,6 +428,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90ae0eab_332d09f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-24T03:45:47Z",
+      "side": 1,
+      "message": "Ah I see. I just created b:405836306, please use that as the UPSTREAM-TASK.",
+      "parentUuid": "29a225b5_f47f34a8",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 51
+      },
+      "revId": "1f05a2983cb36e093e39684f8803e89962b5f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed1e11be_0754defa",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 4
