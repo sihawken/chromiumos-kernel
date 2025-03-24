@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87487bc8_c40a268a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-24T13:03:29Z",
+      "side": 1,
+      "message": "How about b:388678903, b:378586053, b:405324559 and b:400522382? I see those bugs also mentioned this CL.\n\nPlease list all of them so our bugs can monitor the status properly.",
+      "revId": "82fe6176bac086b9267d0f65b42cce8805f3b8aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
