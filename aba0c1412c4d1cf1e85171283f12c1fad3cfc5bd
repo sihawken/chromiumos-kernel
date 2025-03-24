@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72254dd9_ce905cd8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 26
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-24T04:40:00Z",
+      "side": 1,
+      "message": "This node needs some clean up before sending to the mailing list.",
+      "revId": "aba0c1412c4d1cf1e85171283f12c1fad3cfc5bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
