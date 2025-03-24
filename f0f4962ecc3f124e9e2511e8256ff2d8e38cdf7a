@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b8d9bf_0a5bc3d4",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2299,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-24T11:35:49Z",
+      "side": 1,
+      "message": "No need readx_poll_timeout, only read 1 times, if video stream not stable, driver will check it after 500ms delay by queue_delayed_work().",
+      "parentUuid": "f2cdd399_a33c2552",
+      "range": {
+        "startLine": 2299,
+        "startChar": 3,
+        "endLine": 2299,
+        "endChar": 10
+      },
+      "revId": "f0f4962ecc3f124e9e2511e8256ff2d8e38cdf7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cf1c4ec_5bc229a4",
@@ -72,6 +96,30 @@
       "writtenOn": "2025-03-24T11:07:01Z",
       "side": 1,
       "message": "Is it possible to make this shorter as well?",
+      "range": {
+        "startLine": 2367,
+        "startChar": 0,
+        "endLine": 2367,
+        "endChar": 31
+      },
+      "revId": "f0f4962ecc3f124e9e2511e8256ff2d8e38cdf7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2f851fe_c3e5f6b9",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2367,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-24T11:35:49Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "8cf1c4ec_5bc229a4",
       "range": {
         "startLine": 2367,
         "startChar": 0,
