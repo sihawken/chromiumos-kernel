@@ -16,6 +16,23 @@
       "message": "Do we need HDCP to work on the factory branch? I\u0027m not aware of any HDCP testing in the factory process.",
       "revId": "3a3b3d4e4e8306abaf2e6d9a4ab7e2da88655fb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6acaa39_172cdfa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-25T04:21:34Z",
+      "side": 1,
+      "message": "Restore and land for code consistency across branches and reduce potential conflicts.",
+      "revId": "3a3b3d4e4e8306abaf2e6d9a4ab7e2da88655fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
