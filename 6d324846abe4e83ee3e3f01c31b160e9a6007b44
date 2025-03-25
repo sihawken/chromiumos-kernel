@@ -16,6 +16,23 @@
       "message": "## patch set 32\n1) rebase to CL:6381618\n2) fix dptx conflict CL:6389655, and CL:6253460",
       "revId": "6d324846abe4e83ee3e3f01c31b160e9a6007b44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11e55563_d57c47f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2025-03-25T05:50:18Z",
+      "side": 1,
+      "message": "Hi Sirius:\nCan we add CL:6366617 for support WLAN add CL:6390015 CL:6390016 CL:6390017 CL:6390018 for support auido to TOT first now?",
+      "revId": "6d324846abe4e83ee3e3f01c31b160e9a6007b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
