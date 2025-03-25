@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c43cc8_0a0df098",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-03-25T02:23:46Z",
+      "side": 1,
+      "message": "## patch set 32\n1) rebase to CL:6381618\n2) fix dptx conflict CL:6389655, and CL:6253460",
+      "revId": "6d324846abe4e83ee3e3f01c31b160e9a6007b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
