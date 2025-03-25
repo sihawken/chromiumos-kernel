@@ -16,6 +16,24 @@
       "message": "Revert this in factory branch as well?\n\n```suggestion\n\t\t\t\t   INTERFACE_CHANGE_INT,\n\t\t\t\t   intr_vector \u0026 (~intr_vector));\n```",
       "revId": "2333ba31357c955b3b6806616562f805b01109e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fbb8268_e19e66fc",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1737,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-25T04:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1785001_a92a311d",
+      "revId": "2333ba31357c955b3b6806616562f805b01109e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
