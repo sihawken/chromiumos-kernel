@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0aabb26_a4265e7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-25T04:33:50Z",
+      "side": 1,
+      "message": "I think we can land this for factory branch first to unblock LCFC, and further discuss about if this is really needed in the original CL.",
+      "revId": "6c5100e6e0cf38989dc45b34ceeba236b4cff8db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
