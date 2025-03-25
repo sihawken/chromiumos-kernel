@@ -152,6 +152,54 @@
       },
       "revId": "f0f4962ecc3f124e9e2511e8256ff2d8e38cdf7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9bc85a_ce6a076f",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2367,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-25T09:19:14Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "2a72b79d_24a39def",
+      "range": {
+        "startLine": 2367,
+        "startChar": 0,
+        "endLine": 2367,
+        "endChar": 31
+      },
+      "revId": "f0f4962ecc3f124e9e2511e8256ff2d8e38cdf7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b207900_28ba909f",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2367,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-25T09:19:14Z",
+      "side": 1,
+      "message": "HDCP 2.2 may takes 1~2s, so driver must delay at least 2s, readx_poll_timout() just polling 10ms",
+      "parentUuid": "2a72b79d_24a39def",
+      "range": {
+        "startLine": 2367,
+        "startChar": 0,
+        "endLine": 2367,
+        "endChar": 31
+      },
+      "revId": "f0f4962ecc3f124e9e2511e8256ff2d8e38cdf7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
