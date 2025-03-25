@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c9b6201_06a23618",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2364,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-25T08:01:03Z",
+      "side": 1,
+      "message": "Update the comment as well.",
+      "range": {
+        "startLine": 2364,
+        "startChar": 29,
+        "endLine": 2364,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "35bf81dd_6dab6824",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+              "range": {
+                "startLine": 2364,
+                "startChar": 0,
+                "endLine": 2365,
+                "endChar": 0
+              },
+              "replacement": "\t\t/* Check HDCP status after 3 seconds */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "703efe97e97b9ff6628d5f240f2722f736b5661a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
