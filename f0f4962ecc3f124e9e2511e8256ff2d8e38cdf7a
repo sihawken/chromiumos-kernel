@@ -200,6 +200,30 @@
       },
       "revId": "f0f4962ecc3f124e9e2511e8256ff2d8e38cdf7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc046869_9dabf347",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2367,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-25T09:32:19Z",
+      "side": 1,
+      "message": "Then, can we sleep for 1s, and poll for 3 seconds? We can update the polling interval a bit. In general, we want to replace long sleeps with pollings or completions if possible.\n\nBTW, I see many other drivers checks the HDCP link status periodically. Is this needed for anx7625?",
+      "parentUuid": "5b9bc85a_ce6a076f",
+      "range": {
+        "startLine": 2367,
+        "startChar": 0,
+        "endLine": 2367,
+        "endChar": 31
+      },
+      "revId": "f0f4962ecc3f124e9e2511e8256ff2d8e38cdf7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
