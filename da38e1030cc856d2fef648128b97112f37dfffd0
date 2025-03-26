@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "552ea8b4_8e862f18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-03-26T13:38:19Z",
+      "side": 1,
+      "message": "## patch set 33\n1) rebase to CL:6342211\n2) add Add subsys_clk control for clk CL:6396183\n3) update smi node CL:6395657\n4) support WLAN -\u003e CL:6366617\n5) support audio -\u003e CL:6390015 CL:6390016 CL:6390017 CL:6390018",
+      "revId": "da38e1030cc856d2fef648128b97112f37dfffd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
