@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a256251d_ea2cbec4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184140
+      },
+      "writtenOn": "2025-03-26T06:05:08Z",
+      "side": 1,
+      "message": "Dmitry,\n\nWe are discussing correct solution. \nCould you review CL so that we can use it for internal test ?",
+      "revId": "db96e7ec360aebc315d28d3f752a79ce238c3cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
