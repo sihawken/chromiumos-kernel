@@ -580,11 +580,11 @@ static void mtk_crtc_pre_update_hrt_state(struct drm_crtc *crtc)
 	}
 
 	bw = bw * count;
-	if (bw >= mtk_crtc->qos_ctx->last_hrt_req)
+	if (bw >= mtk_crtc->qos_ctx->last_hrt_req) {
 		mtk_disp_pmqos_set_hrt_bw(mtk_crtc->pmqos_dev, crtc_id, bw);
-	else if (bw < mtk_crtc->qos_ctx->last_hrt_req)
-		state->pending_hrt_bw = bw;
-	mtk_crtc->qos_ctx->last_hrt_req = bw;
+		mtk_crtc->qos_ctx->last_hrt_req = bw;
+	}
+	state->pending_hrt_bw = bw;
 
 	for (i = 0; i < BW_CHANNEL_NR; i++) {
 		unsigned int channel_bw = 0;
@@ -593,64 +593,77 @@ static void mtk_crtc_pre_update_hrt_state(struct drm_crtc *crtc)
 			if (mtk_crtc->qos_ctx->plane_channel_id[j] == i)
 				channel_bw += mtk_crtc->qos_ctx->plane_hrt_req[j];
 
-		if (channel_bw >= mtk_crtc->qos_ctx->last_channel_hrt_req[i])
+		if (channel_bw >= mtk_crtc->qos_ctx->last_channel_hrt_req[i]) {
 			mtk_disp_pmqos_set_channel_hrt_bw(mtk_crtc->pmqos_dev, crtc_id,
 							  channel_bw, i);
-		else if (channel_bw < mtk_crtc->qos_ctx->last_channel_hrt_req[i])
-			state->pending_channel_bw[i] = channel_bw;
-
-		mtk_crtc->qos_ctx->last_channel_hrt_req[i] = channel_bw;
+			mtk_crtc->qos_ctx->last_channel_hrt_req[i] = channel_bw;
+		}
+		state->pending_channel_bw[i] = channel_bw;
 	}
 
 	for (i = 0; i < mtk_crtc->layer_nr; i++) {
 		struct drm_plane *plane = &mtk_crtc->planes[i];
-		struct mtk_plane_state *plane_state;
+		struct mtk_plane_state *plane_state = to_mtk_plane_state(plane->state);
 		struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
 
-		plane_state = to_mtk_plane_state(plane->state);
-
-		if (mtk_crtc->qos_ctx->plane_hrt_req[i] < mtk_crtc->qos_ctx->last_plane_hrt_req[i])
-			plane_state->pending.hrt_bw = mtk_crtc->qos_ctx->plane_hrt_req[i];
-		else if (mtk_crtc->qos_ctx->plane_hrt_req[i] >
-			 mtk_crtc->qos_ctx->last_plane_hrt_req[i])
+		if (mtk_crtc->qos_ctx->plane_hrt_req[i] >=
+		    mtk_crtc->qos_ctx->last_plane_hrt_req[i]) {
 			mtk_ddp_comp_hrt_bw_set(comp, i, mtk_crtc->qos_ctx->plane_hrt_req[i]);
-
-		mtk_crtc->qos_ctx->last_plane_hrt_req[i] = mtk_crtc->qos_ctx->plane_hrt_req[i];
+			mtk_crtc->qos_ctx->last_plane_hrt_req[i] = mtk_crtc->qos_ctx->plane_hrt_req[i];
+		}
+		plane_state->pending.hrt_bw = mtk_crtc->qos_ctx->plane_hrt_req[i];
 	}
 }
 
 static void mtk_crtc_post_update_hrt_state(struct mtk_crtc *mtk_crtc)
 {
 	struct mtk_crtc_state *state = to_mtk_crtc_state(mtk_crtc->base.state);
+	bool has_pending_planes = mtk_crtc->pending_planes || mtk_crtc->pending_async_planes;
 	int i;
 
 	for (i = 0; i < mtk_crtc->layer_nr; i++) {
 		struct drm_plane *plane = &mtk_crtc->planes[i];
-		struct mtk_plane_state *plane_state;
+		struct mtk_plane_state *plane_state = to_mtk_plane_state(plane->state);
 		struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
 
-		plane_state = to_mtk_plane_state(plane->state);
-		if (plane_state->pending.hrt_bw != NO_PENDING_HRT) {
-			mtk_ddp_comp_hrt_bw_set(comp, i, plane_state->pending.hrt_bw);
-			plane_state->pending.hrt_bw = NO_PENDING_HRT;
-		}
-	}
+		if (plane_state->pending.hrt_bw == NO_PENDING_HRT)
+			continue;
 
-	if (state->pending_hrt_bw != NO_PENDING_HRT) {
-		mtk_disp_pmqos_set_hrt_bw(mtk_crtc->pmqos_dev, drm_crtc_index(&mtk_crtc->base),
-					  state->pending_hrt_bw);
-		state->pending_hrt_bw = NO_PENDING_HRT;
+		if (has_pending_planes &&
+		    mtk_crtc->qos_ctx->last_plane_hrt_req[i] > plane_state->pending.hrt_bw)
+			continue;
+
+		mtk_ddp_comp_hrt_bw_set(comp, i, plane_state->pending.hrt_bw);
+		mtk_crtc->qos_ctx->last_plane_hrt_req[i] = plane_state->pending.hrt_bw;
+		plane_state->pending.hrt_bw = NO_PENDING_HRT;
 	}
 
 	for (i = 0; i < BW_CHANNEL_NR; i++) {
-		if (state->pending_channel_bw[i] != NO_PENDING_HRT) {
-			mtk_disp_pmqos_set_channel_hrt_bw(mtk_crtc->pmqos_dev,
-							  drm_crtc_index(&mtk_crtc->base),
-							  state->pending_channel_bw[i],
-							  i);
-			state->pending_channel_bw[i] = NO_PENDING_HRT;
-		}
+		if (state->pending_channel_bw[i] == NO_PENDING_HRT)
+			continue;
+
+		if (has_pending_planes &&
+		    mtk_crtc->qos_ctx->last_channel_hrt_req[i] > state->pending_channel_bw[i])
+			continue;
+
+		mtk_disp_pmqos_set_channel_hrt_bw(mtk_crtc->pmqos_dev,
+						  drm_crtc_index(&mtk_crtc->base),
+						  state->pending_channel_bw[i],
+						  i);
+		mtk_crtc->qos_ctx->last_channel_hrt_req[i] = state->pending_channel_bw[i];
+		state->pending_channel_bw[i] = NO_PENDING_HRT;
 	}
+
+	if (state->pending_hrt_bw == NO_PENDING_HRT)
+		return;
+
+	if (has_pending_planes && mtk_crtc->qos_ctx->last_hrt_req > state->pending_hrt_bw)
+		return;
+
+	mtk_disp_pmqos_set_hrt_bw(mtk_crtc->pmqos_dev, drm_crtc_index(&mtk_crtc->base),
+				  state->pending_hrt_bw);
+	mtk_crtc->qos_ctx->last_hrt_req = state->pending_hrt_bw;
+	state->pending_hrt_bw = NO_PENDING_HRT;
 }
 
 static void mtk_crtc_update_srt_state(struct drm_crtc *crtc)
@@ -720,7 +733,10 @@ static int ddp_cmdq_done_kthread(void *data)
 		wait_event_interruptible(mtk_crtc->cb_blocking_queue,
 					 atomic_read(&mtk_crtc->cmdq_done));
 		atomic_set(&mtk_crtc->cmdq_done, 0);
+
+		mutex_lock(&mtk_crtc->hw_lock);
 		mtk_crtc_post_update_hrt_state(mtk_crtc);
+		mutex_unlock(&mtk_crtc->hw_lock);
 	}
 	return 0;
 }
