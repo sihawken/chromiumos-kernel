@@ -7,16 +7,16 @@
 #include <net/mac80211.h>
 
 #include "ap.h"
-#include "iface.h"
 #include "hcmd.h"
 #include "tx.h"
 #include "power.h"
+#include "key.h"
 #include "iwl-utils.h"
 
-#include "fw/api/tx.h"
+#include "fw/api/sta.h"
 
-static void iwl_mld_set_tim_idx(struct iwl_mld *mld, __le32 *tim_index,
-				u8 *beacon, u32 frame_size)
+void iwl_mld_set_tim_idx(struct iwl_mld *mld, __le32 *tim_index,
+			 u8 *beacon, u32 frame_size)
 {
 	u32 tim_idx;
 	struct ieee80211_mgmt *mgmt = (void *)beacon;
@@ -38,11 +38,11 @@ static void iwl_mld_set_tim_idx(struct iwl_mld *mld, __le32 *tim_index,
 		IWL_WARN(mld, "Unable to find TIM Element in beacon\n");
 }
 
-static u8 iwl_mld_get_rate_flags(struct iwl_mld *mld,
-				 struct ieee80211_tx_info *info,
-				 struct ieee80211_vif *vif,
-				 struct ieee80211_bss_conf *link,
-				 enum nl80211_band band)
+u8 iwl_mld_get_rate_flags(struct iwl_mld *mld,
+			  struct ieee80211_tx_info *info,
+			  struct ieee80211_vif *vif,
+			  struct ieee80211_bss_conf *link,
+			  enum nl80211_band band)
 {
 	u32 legacy = link->beacon_tx_rate.control[band].legacy;
 	u32 rate_idx, rate_flags = 0, fw_rate;
@@ -70,9 +70,9 @@ static u8 iwl_mld_get_rate_flags(struct iwl_mld *mld,
 	return fw_rate | rate_flags;
 }
 
-static int iwl_mld_send_beacon_template_cmd(struct iwl_mld *mld,
-					    struct sk_buff *beacon,
-					    struct iwl_mac_beacon_cmd *cmd)
+int iwl_mld_send_beacon_template_cmd(struct iwl_mld *mld,
+				     struct sk_buff *beacon,
+				     struct iwl_mac_beacon_cmd *cmd)
 {
 	struct iwl_host_cmd hcmd = {
 		.id = BEACON_TEMPLATE_CMD,
@@ -158,10 +158,24 @@ int iwl_mld_update_beacon_template(struct iwl_mld *mld,
 	struct iwl_mac_beacon_cmd cmd = {};
 	struct sk_buff *beacon;
 	int ret;
+#ifdef CPTCFG_IWLWIFI_DEBUGFS
+	struct iwl_mld_vif *mld_vif = iwl_mld_vif_from_mac80211(vif);
+#endif
 
 	WARN_ON(vif->type != NL80211_IFTYPE_AP &&
 		vif->type != NL80211_IFTYPE_ADHOC);
 
+	if (IWL_MLD_NON_TRANSMITTING_AP)
+		return 0;
+
+#ifdef CPTCFG_IWLWIFI_DEBUGFS
+	if (mld_vif->beacon_inject_active) {
+		IWL_DEBUG_INFO(mld,
+			       "Can't update template, beacon injection's active\n");
+		return -EBUSY;
+	}
+
+#endif
 	beacon = ieee80211_beacon_get_template(mld->hw, vif, NULL,
 					       link_conf->link_id);
 	if (!beacon)
@@ -178,22 +192,75 @@ int iwl_mld_update_beacon_template(struct iwl_mld *mld,
 	return ret;
 }
 
-static void iwl_mld_send_low_latency_cmd(struct iwl_mld *mld,
-					 bool low_latency, u16 mac_id)
+void iwl_mld_free_ap_early_key(struct iwl_mld *mld,
+			       struct ieee80211_key_conf *key,
+			       struct iwl_mld_vif *mld_vif)
 {
-	struct iwl_mac_low_latency_cmd cmd = {
-		.mac_id = cpu_to_le32(mac_id)
-	};
+	struct iwl_mld_link *link;
 
-	if (low_latency) {
-		/* currently we don't care about the direction */
-		cmd.low_latency_rx = 1;
-		cmd.low_latency_tx = 1;
+	if (WARN_ON(key->link_id < 0))
+		return;
+
+	link = iwl_mld_link_dereference_check(mld_vif, key->link_id);
+	if (WARN_ON(!link))
+		return;
+
+	for (int i = 0; i < ARRAY_SIZE(link->ap_early_keys); i++) {
+		if (link->ap_early_keys[i] != key)
+			continue;
+		/* Those weren't sent to FW, so should be marked as INVALID */
+		if (WARN_ON(key->hw_key_idx != STA_KEY_IDX_INVALID))
+			key->hw_key_idx = STA_KEY_IDX_INVALID;
+		link->ap_early_keys[i] = NULL;
+	}
+}
+
+int iwl_mld_store_ap_early_key(struct iwl_mld *mld,
+			       struct ieee80211_key_conf *key,
+			       struct iwl_mld_vif *mld_vif)
+{
+	struct iwl_mld_link *link;
+
+	if (WARN_ON(key->link_id < 0))
+		return -EINVAL;
+
+	link = iwl_mld_link_dereference_check(mld_vif, key->link_id);
+	if (WARN_ON(!link))
+		return -EINVAL;
+
+	for (int i = 0; i < ARRAY_SIZE(link->ap_early_keys); i++) {
+		if (!link->ap_early_keys[i]) {
+			link->ap_early_keys[i] = key;
+			return 0;
+		}
 	}
 
-	if (iwl_mld_send_cmd_pdu(mld, WIDE_ID(MAC_CONF_GROUP, LOW_LATENCY_CMD),
-				 &cmd))
-		IWL_ERR(mld, "Failed to send low latency command\n");
+	return -ENOSPC;
+}
+
+static int iwl_mld_send_ap_early_keys(struct iwl_mld *mld,
+				      struct ieee80211_vif *vif,
+				      struct ieee80211_bss_conf *link)
+{
+	struct iwl_mld_link *mld_link = iwl_mld_link_from_mac80211(link);
+	int ret = 0;
+
+	if (WARN_ON(!link))
+		return -EINVAL;
+
+	for (int i = 0; i < ARRAY_SIZE(mld_link->ap_early_keys); i++) {
+		struct ieee80211_key_conf *key = mld_link->ap_early_keys[i];
+
+		if (!key)
+			continue;
+
+		mld_link->ap_early_keys[i] = NULL;
+
+		ret = iwl_mld_add_key(mld, vif, NULL, key);
+		if (ret)
+			break;
+	}
+	return ret;
 }
 
 int iwl_mld_start_ap_ibss(struct ieee80211_hw *hw,
@@ -227,14 +294,30 @@ int iwl_mld_start_ap_ibss(struct ieee80211_hw *hw,
 
 	ret = iwl_mld_add_bcast_sta(mld, vif, link);
 	if (ret)
-		goto err;
+		goto rm_mcast;
 
-	/* TODO: send the previously stored early keys to FW */
+	/* Those keys were configured by the upper layers before starting the
+	 * AP. Now that it is started and the bcast and mcast sta were added to
+	 * the FW, we can add the keys too.
+	 */
+	ret = iwl_mld_send_ap_early_keys(mld, vif, link);
+	if (ret)
+		goto rm_bcast;
 
-	iwl_mld_send_low_latency_cmd(mld, true, mld_vif->fw_id);
+	if (ieee80211_vif_type_p2p(vif) == NL80211_IFTYPE_AP)
+		iwl_mld_vif_update_low_latency(mld, vif, true,
+					       LOW_LATENCY_VIF_TYPE);
+
+	mld_vif->ap_ibss_active = true;
+
+	if (vif->p2p && mld->p2p_device_vif)
+		return iwl_mld_mac_fw_action(mld, mld->p2p_device_vif,
+					     FW_CTXT_ACTION_MODIFY);
 
 	return 0;
-err:
+rm_bcast:
+	iwl_mld_remove_bcast_sta(mld, vif, link);
+rm_mcast:
 	iwl_mld_remove_mcast_sta(mld, vif, link);
 	return ret;
 }
@@ -245,7 +328,15 @@ void iwl_mld_stop_ap_ibss(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
 	struct iwl_mld *mld = IWL_MAC80211_GET_MLD(hw);
 	struct iwl_mld_vif *mld_vif = iwl_mld_vif_from_mac80211(vif);
 
-	iwl_mld_send_low_latency_cmd(mld, false, mld_vif->fw_id);
+	mld_vif->ap_ibss_active = false;
+
+	if (vif->p2p && mld->p2p_device_vif)
+		iwl_mld_mac_fw_action(mld, mld->p2p_device_vif,
+				      FW_CTXT_ACTION_MODIFY);
+
+	if (ieee80211_vif_type_p2p(vif) == NL80211_IFTYPE_AP)
+		iwl_mld_vif_update_low_latency(mld, vif, false,
+					       LOW_LATENCY_VIF_TYPE);
 
 	iwl_mld_remove_bcast_sta(mld, vif, link);
 

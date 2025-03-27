@@ -1,17 +1,20 @@
 // SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
 /*
- * Copyright (C) 2024 Intel Corporation
+ * Copyright (C) 2024-2025 Intel Corporation
  */
-
+#include <linux/rtnetlink.h>
 #include <net/mac80211.h>
 
 #include "fw/api/rx.h"
 #include "fw/api/datapath.h"
 #include "fw/api/commands.h"
+#include "fw/api/offload.h"
+#include "fw/api/coex.h"
 #include "fw/dbg.h"
 #include "fw/uefi.h"
 
 #include "mld.h"
+#include "mlo.h"
 #include "mac80211.h"
 #include "led.h"
 #include "scan.h"
@@ -19,11 +22,17 @@
 #include "sta.h"
 #include "regulatory.h"
 #include "thermal.h"
+#include "low_latency.h"
+#include "hcmd.h"
 
 #define DRV_DESCRIPTION "Intel(R) MLD wireless driver for Linux"
 MODULE_DESCRIPTION(DRV_DESCRIPTION);
 MODULE_LICENSE("GPL");
+#if LINUX_VERSION_IS_LESS(6,13,0)
 MODULE_IMPORT_NS(IWLWIFI);
+#else
+MODULE_IMPORT_NS("IWLWIFI");
+#endif /* LINUX_VERSION_IS_LESS(6,13,0) */
 
 static const struct iwl_op_mode_ops iwl_mld_ops;
 
@@ -44,13 +53,6 @@ static void __exit iwl_mld_exit(void)
 }
 module_exit(iwl_mld_exit);
 
-static bool
-iwl_is_mld_op_mode_supported(struct iwl_trans *trans)
-{
-	/* TODO: Verify also by FW version */
-	return trans->trans_cfg->device_family >= IWL_DEVICE_FAMILY_BZ;
-}
-
 #ifdef CPTCFG_IWLWIFI_SUPPORT_DEBUG_OVERRIDES
 static void iwl_mld_debug_setup_random_nmi(struct iwl_mld *mld)
 {
@@ -69,10 +71,18 @@ static void iwl_mld_debug_setup_random_nmi(struct iwl_mld *mld)
 }
 #endif
 
+static void iwl_mld_hw_set_regulatory(struct iwl_mld *mld)
+{
+	struct wiphy *wiphy = mld->wiphy;
+
+	wiphy->regulatory_flags |= REGULATORY_WIPHY_SELF_MANAGED;
+	wiphy->regulatory_flags |= REGULATORY_ENABLE_RELAX_NO_IR;
+}
+
 VISIBLE_IF_IWLWIFI_KUNIT
 void iwl_construct_mld(struct iwl_mld *mld, struct iwl_trans *trans,
 		       const struct iwl_cfg *cfg, const struct iwl_fw *fw,
-		       struct ieee80211_hw *hw)
+		       struct ieee80211_hw *hw, struct dentry *dbgfs_dir)
 {
 	mld->dev = trans->dev;
 	mld->trans = trans;
@@ -80,6 +90,11 @@ void iwl_construct_mld(struct iwl_mld *mld, struct iwl_trans *trans,
 	mld->fw = fw;
 	mld->hw = hw;
 	mld->wiphy = hw->wiphy;
+	mld->debugfs_dir = dbgfs_dir;
+
+#ifdef CPTCFG_IWL_VENDOR_CMDS
+	mld->rfi.wlan_master = true;
+#endif
 
 	iwl_notification_wait_init(&mld->notif_wait);
 
@@ -119,9 +134,28 @@ iwl_mld_fwrt_dump_end(void *ctx)
 	wiphy_unlock(mld->wiphy);
 }
 
+static bool iwl_mld_d3_debug_enable(void *ctx)
+{
+	return IWL_MLD_D3_DEBUG;
+}
+
+static int iwl_mld_fwrt_send_hcmd(void *ctx, struct iwl_host_cmd *host_cmd)
+{
+	struct iwl_mld *mld = (struct iwl_mld *)ctx;
+	int ret;
+
+	wiphy_lock(mld->wiphy);
+	ret = iwl_mld_send_cmd(mld, host_cmd);
+	wiphy_unlock(mld->wiphy);
+
+	return ret;
+}
+
 static const struct iwl_fw_runtime_ops iwl_mld_fwrt_ops = {
 	.dump_start = iwl_mld_fwrt_dump_start,
 	.dump_end = iwl_mld_fwrt_dump_end,
+	.send_hcmd = iwl_mld_fwrt_send_hcmd,
+	.d3_debug_enable = iwl_mld_d3_debug_enable,
 };
 
 static void
@@ -141,32 +175,36 @@ iwl_mld_construct_fw_runtime(struct iwl_mld *mld, struct iwl_trans *trans,
 static const struct iwl_hcmd_names iwl_mld_legacy_names[] = {
 	HCMD_NAME(UCODE_ALIVE_NTFY),
 	HCMD_NAME(INIT_COMPLETE_NOTIF),
-	HCMD_NAME(TX_CMD),
-	HCMD_NAME(LEDS_CMD),
-	HCMD_NAME(SCAN_OFFLOAD_UPDATE_PROFILES_CMD),
-	HCMD_NAME(BEACON_TEMPLATE_CMD),
-	HCMD_NAME(MAC_PM_POWER_TABLE),
-	HCMD_NAME(MFUART_LOAD_NOTIFICATION),
-	HCMD_NAME(REPLY_RX_MPDU_CMD),
-	HCMD_NAME(MCC_UPDATE_CMD),
-};
-
-/* Please keep this array *SORTED* by hex value.
- * Access is done through binary search
- */
-static const struct iwl_hcmd_names iwl_mld_long_names[] = {
 	HCMD_NAME(PHY_CONTEXT_CMD),
 	HCMD_NAME(SCAN_CFG_CMD),
 	HCMD_NAME(SCAN_REQ_UMAC),
 	HCMD_NAME(SCAN_ABORT_UMAC),
+	HCMD_NAME(SCAN_COMPLETE_UMAC),
+	HCMD_NAME(TX_CMD),
 	HCMD_NAME(TXPATH_FLUSH),
+	HCMD_NAME(LEDS_CMD),
+	HCMD_NAME(WNM_80211V_TIMING_MEASUREMENT_NOTIFICATION),
+	HCMD_NAME(WNM_80211V_TIMING_MEASUREMENT_CONFIRM_NOTIFICATION),
+	HCMD_NAME(SCAN_OFFLOAD_UPDATE_PROFILES_CMD),
 	HCMD_NAME(POWER_TABLE_CMD),
+	HCMD_NAME(PSM_UAPSD_AP_MISBEHAVING_NOTIFICATION),
+	HCMD_NAME(BEACON_NOTIFICATION),
+	HCMD_NAME(BEACON_TEMPLATE_CMD),
 	HCMD_NAME(TX_ANT_CONFIGURATION_CMD),
 	HCMD_NAME(REDUCE_TX_POWER_CMD),
+	HCMD_NAME(MISSED_BEACONS_NOTIFICATION),
+	HCMD_NAME(MAC_PM_POWER_TABLE),
+	HCMD_NAME(MFUART_LOAD_NOTIFICATION),
 	HCMD_NAME(RSS_CONFIG_CMD),
+	HCMD_NAME(SCAN_ITERATION_COMPLETE_UMAC),
+	HCMD_NAME(REPLY_RX_MPDU_CMD),
+	HCMD_NAME(BA_NOTIF),
+	HCMD_NAME(MCC_UPDATE_CMD),
+	HCMD_NAME(MCC_CHUB_UPDATE_CMD),
 	HCMD_NAME(MCAST_FILTER_CMD),
 	HCMD_NAME(REPLY_BEACON_FILTERING_CMD),
 	HCMD_NAME(PROT_OFFLOAD_CONFIG_CMD),
+	HCMD_NAME(MATCH_FOUND_NOTIFICATION),
 	HCMD_NAME(WOWLAN_PATTERNS),
 	HCMD_NAME(WOWLAN_CONFIGURATION),
 	HCMD_NAME(WOWLAN_TSC_RSC_PARAM),
@@ -182,6 +220,10 @@ static const struct iwl_hcmd_names iwl_mld_system_names[] = {
 	HCMD_NAME(SOC_CONFIGURATION_CMD),
 	HCMD_NAME(INIT_EXTENDED_CFG_CMD),
 	HCMD_NAME(FW_ERROR_RECOVERY_CMD),
+	HCMD_NAME(RFI_GET_FREQ_TABLE_CMD),
+	HCMD_NAME(SYSTEM_STATISTICS_CMD),
+	HCMD_NAME(SYSTEM_STATISTICS_END_NOTIF),
+	HCMD_NAME(RFI_SUPPORT_NOTIF),
 };
 
 /* Please keep this array *SORTED* by hex value.
@@ -190,6 +232,7 @@ static const struct iwl_hcmd_names iwl_mld_system_names[] = {
 static const struct iwl_hcmd_names iwl_mld_reg_and_nvm_names[] = {
 	HCMD_NAME(LARI_CONFIG_CHANGE),
 	HCMD_NAME(NVM_GET_INFO),
+	HCMD_NAME(TAS_CONFIG),
 	HCMD_NAME(SAR_OFFSET_MAPPING_TABLE_CMD),
 	HCMD_NAME(MCC_ALLOWED_AP_TYPE_CMD),
 };
@@ -211,9 +254,16 @@ static const struct iwl_hcmd_names iwl_mld_mac_conf_names[] = {
 	HCMD_NAME(MAC_CONFIG_CMD),
 	HCMD_NAME(LINK_CONFIG_CMD),
 	HCMD_NAME(STA_CONFIG_CMD),
+	HCMD_NAME(AUX_STA_CMD),
 	HCMD_NAME(STA_REMOVE_CMD),
+	HCMD_NAME(ROC_CMD),
 	HCMD_NAME(MISSED_BEACONS_NOTIF),
+	HCMD_NAME(EMLSR_TRANS_FAIL_NOTIF),
+	HCMD_NAME(ROC_NOTIF),
+	HCMD_NAME(CHANNEL_SWITCH_ERROR_NOTIF),
 	HCMD_NAME(SESSION_PROTECTION_NOTIF),
+	HCMD_NAME(PROBE_RESPONSE_DATA_NOTIF),
+	HCMD_NAME(CHANNEL_SWITCH_START_NOTIF),
 };
 
 /* Please keep this array *SORTED* by hex value.
@@ -221,10 +271,16 @@ static const struct iwl_hcmd_names iwl_mld_mac_conf_names[] = {
  */
 static const struct iwl_hcmd_names iwl_mld_data_path_names[] = {
 	HCMD_NAME(TRIGGER_RX_QUEUES_NOTIF_CMD),
+	HCMD_NAME(WNM_PLATFORM_PTM_REQUEST_CMD),
+	HCMD_NAME(WNM_80211V_TIMING_MEASUREMENT_CONFIG_CMD),
 	HCMD_NAME(RFH_QUEUE_CONFIG_CMD),
 	HCMD_NAME(TLC_MNG_CONFIG_CMD),
 	HCMD_NAME(RX_BAID_ALLOCATION_CONFIG_CMD),
 	HCMD_NAME(SCD_QUEUE_CONFIG_CMD),
+	HCMD_NAME(ESR_MODE_NOTIF),
+	HCMD_NAME(MONITOR_NOTIF),
+	HCMD_NAME(TLC_MNG_UPDATE_NOTIF),
+	HCMD_NAME(MU_GROUP_MGMT_NOTIF),
 };
 
 /* Please keep this array *SORTED* by hex value.
@@ -239,16 +295,41 @@ static const struct iwl_hcmd_names iwl_mld_phy_names[] = {
 	HCMD_NAME(DTS_MEASUREMENT_NOTIF_WIDE),
 };
 
+/* Please keep this array *SORTED* by hex value.
+ * Access is done through binary search
+ */
+static const struct iwl_hcmd_names iwl_mld_statistics_names[] = {
+	HCMD_NAME(STATISTICS_OPER_NOTIF),
+	HCMD_NAME(STATISTICS_OPER_PART1_NOTIF),
+};
+
+/* Please keep this array *SORTED* by hex value.
+ * Access is done through binary search
+ */
+static const struct iwl_hcmd_names iwl_mld_prot_offload_names[] = {
+	HCMD_NAME(STORED_BEACON_NTF),
+};
+
+/* Please keep this array *SORTED* by hex value.
+ * Access is done through binary search
+ */
+static const struct iwl_hcmd_names iwl_mld_coex_names[] = {
+	HCMD_NAME(PROFILE_NOTIF),
+};
+
 VISIBLE_IF_IWLWIFI_KUNIT
 const struct iwl_hcmd_arr iwl_mld_groups[] = {
 	[LEGACY_GROUP] = HCMD_ARR(iwl_mld_legacy_names),
-	[LONG_GROUP] = HCMD_ARR(iwl_mld_long_names),
+	[LONG_GROUP] = HCMD_ARR(iwl_mld_legacy_names),
 	[SYSTEM_GROUP] = HCMD_ARR(iwl_mld_system_names),
 	[MAC_CONF_GROUP] = HCMD_ARR(iwl_mld_mac_conf_names),
 	[DATA_PATH_GROUP] = HCMD_ARR(iwl_mld_data_path_names),
 	[REGULATORY_AND_NVM_GROUP] = HCMD_ARR(iwl_mld_reg_and_nvm_names),
 	[DEBUG_GROUP] = HCMD_ARR(iwl_mld_debug_names),
 	[PHY_OPS_GROUP] = HCMD_ARR(iwl_mld_phy_names),
+	[STATISTICS_GROUP] = HCMD_ARR(iwl_mld_statistics_names),
+	[PROT_OFFLOAD_GROUP] = HCMD_ARR(iwl_mld_prot_offload_names),
+	[BT_COEX_GROUP] = HCMD_ARR(iwl_mld_coex_names),
 };
 EXPORT_SYMBOL_IF_IWLWIFI_KUNIT(iwl_mld_groups);
 
@@ -281,8 +362,6 @@ iwl_mld_configure_trans(struct iwl_op_mode *op_mode)
 	trans->iml_len = mld->fw->iml_len;
 	trans->wide_cmd_header = true;
 
-	/*TODO: add more configurations here */
-
 	iwl_trans_configure(trans, &trans_cfg);
 }
 
@@ -302,9 +381,6 @@ iwl_op_mode_mld_start(struct iwl_trans *trans, const struct iwl_cfg *cfg,
 	struct iwl_mld *mld;
 	int ret;
 
-	if (WARN_ON(!iwl_is_mld_op_mode_supported(trans)))
-		return ERR_PTR(-EINVAL);
-
 	/* Allocate and initialize a new hardware device */
 	hw = ieee80211_alloc_hw(sizeof(struct iwl_op_mode) +
 				sizeof(struct iwl_mld),
@@ -318,7 +394,7 @@ iwl_op_mode_mld_start(struct iwl_trans *trans, const struct iwl_cfg *cfg,
 
 	mld = IWL_OP_MODE_GET_MLD(op_mode);
 
-	iwl_construct_mld(mld, trans, cfg, fw, hw);
+	iwl_construct_mld(mld, trans, cfg, fw, hw, dbgfs_dir);
 
 	iwl_mld_construct_fw_runtime(mld, trans, fw, dbgfs_dir);
 
@@ -327,10 +403,15 @@ iwl_op_mode_mld_start(struct iwl_trans *trans, const struct iwl_cfg *cfg,
 	iwl_uefi_get_step_table(trans);
 	iwl_bios_setup_step(trans, &mld->fwrt);
 	mld->bios_enable_puncturing = iwl_uefi_get_puncturing(&mld->fwrt);
+	mld->rfi.bios_enabled = iwl_rfi_is_enabled_in_bios(&mld->fwrt);
+
+	iwl_mld_hw_set_regulatory(mld);
 
 	/* Configure transport layer with the opmode specific params */
 	iwl_mld_configure_trans(op_mode);
 
+	/* needed for regulatory init */
+	rtnl_lock();
 	/* Needed for sending commands */
 	wiphy_lock(mld->wiphy);
 
@@ -340,36 +421,51 @@ iwl_op_mode_mld_start(struct iwl_trans *trans, const struct iwl_cfg *cfg,
 			break;
 	}
 
-	wiphy_unlock(mld->wiphy);
-
-	if (ret)
+	if (ret) {
+		wiphy_unlock(mld->wiphy);
+		rtnl_unlock();
+		iwl_fw_flush_dumps(&mld->fwrt);
 		goto free_hw;
+	}
 
 	iwl_mld_stop_fw(mld);
 
+	wiphy_unlock(mld->wiphy);
+	rtnl_unlock();
+
 	ret = iwl_mld_leds_init(mld);
 	if (ret)
-		goto free_hw;
+		goto free_nvm;
 
 	ret = iwl_mld_alloc_scan_cmd(mld);
 	if (ret)
 		goto leds_exit;
 
-	ret = iwl_mld_register_hw(mld);
+	ret = iwl_mld_low_latency_init(mld);
 	if (ret)
 		goto free_scan_cmd;
+
+	ret = iwl_mld_register_hw(mld);
+	if (ret)
+		goto low_latency_free;
 
 	iwl_mld_toggle_tx_ant(mld, &mld->mgmt_tx_ant);
 
 	iwl_mld_add_debugfs_files(mld, dbgfs_dir);
 	iwl_mld_thermal_initialize(mld);
 
+	iwl_mld_ptp_init(mld);
+
 	return op_mode;
 
+low_latency_free:
+	iwl_mld_low_latency_free(mld);
 free_scan_cmd:
 	kfree(mld->scan.cmd);
 leds_exit:
 	iwl_mld_leds_exit(mld);
+free_nvm:
+	kfree(mld->nvm_data);
 free_hw:
 	ieee80211_free_hw(mld->hw);
 	return ERR_PTR(ret);
@@ -380,14 +476,19 @@ iwl_op_mode_mld_stop(struct iwl_op_mode *op_mode)
 {
 	struct iwl_mld *mld = IWL_OP_MODE_GET_MLD(op_mode);
 
+	iwl_mld_ptp_remove(mld);
 	iwl_mld_leds_exit(mld);
+
 	wiphy_lock(mld->wiphy);
 	iwl_mld_thermal_exit(mld);
+	iwl_mld_low_latency_stop(mld);
+	iwl_mld_deinit_time_sync(mld);
 	wiphy_unlock(mld->wiphy);
 
 	ieee80211_unregister_hw(mld->hw);
 
 	iwl_fw_runtime_free(&mld->fwrt);
+	iwl_mld_low_latency_free(mld);
 
 	iwl_trans_op_mode_leave(mld->trans);
 
@@ -395,8 +496,23 @@ iwl_op_mode_mld_stop(struct iwl_op_mode *op_mode)
 	kfree(mld->scan.cmd);
 	kfree(mld->error_recovery_buf);
 	kfree(mld->mcast_filter_cmd);
+	kfree(mld->rfi.fw_table);
+#ifdef CPTCFG_IWL_VENDOR_CMDS
+	kfree(mld->rfi.external_config_info);
+#endif
 
+#ifdef CPTCFG_IWLWIFI_SUPPORT_DEBUG_OVERRIDES
+	void *iftype_free = NULL;
+
+	if (mld->trans->dbg_cfg.eml_capa_override >= 0 ||
+	    mld->trans->dbg_cfg.disable_eml)
+		iftype_free = (void *)(uintptr_t)mld->wiphy->iftype_ext_capab;
+#endif
 	ieee80211_free_hw(mld->hw);
+
+#ifdef CPTCFG_IWLWIFI_SUPPORT_DEBUG_OVERRIDES
+	kfree(iftype_free);
+#endif
 }
 
 static void iwl_mld_queue_state_change(struct iwl_op_mode *op_mode,
@@ -410,13 +526,27 @@ static void iwl_mld_queue_state_change(struct iwl_op_mode *op_mode,
 	rcu_read_lock();
 
 	txq = rcu_dereference(mld->fw_id_to_txq[hw_queue]);
-	if (!txq)
-		goto out;
+	if (!txq) {
+		rcu_read_unlock();
+
+		if (queue_full) {
+			/* An internal queue is not expected to become full */
+			IWL_WARN(mld,
+				 "Internal hw_queue %d is full! stopping all queues\n",
+				 hw_queue);
+			/* Stop all queues, as an internal queue is not
+			 * mapped to a mac80211 one
+			 */
+			ieee80211_stop_queues(mld->hw);
+		} else {
+			ieee80211_wake_queues(mld->hw);
+		}
+
+		return;
+	}
 
 	mld_txq = iwl_mld_txq_from_mac80211(txq);
 	mld_sta = txq->sta ? iwl_mld_sta_from_mac80211(txq->sta) : NULL;
-
-	/* TODO: static queues (task=DP_TX) */
 
 	mld_txq->status.stop_full = queue_full;
 
@@ -427,7 +557,6 @@ static void iwl_mld_queue_state_change(struct iwl_op_mode *op_mode,
 		local_bh_enable();
 	}
 
-out:
 	rcu_read_unlock();
 }
 

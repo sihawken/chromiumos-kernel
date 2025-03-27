@@ -18,6 +18,7 @@
 #include "coex.h"
 #include "regulatory.h"
 #include "thermal.h"
+#include "rfi.h"
 
 static int iwl_mld_send_tx_ant_cfg(struct iwl_mld *mld)
 {
@@ -335,6 +336,10 @@ int iwl_mld_load_fw(struct iwl_mld *mld)
 	if (ret)
 		return ret;
 
+	ret = iwl_mld_init_mcc(mld);
+	if (ret)
+		return ret;
+
 	mld->fw_status.running = true;
 
 	return 0;
@@ -342,6 +347,8 @@ int iwl_mld_load_fw(struct iwl_mld *mld)
 
 void iwl_mld_stop_fw(struct iwl_mld *mld)
 {
+	lockdep_assert_wiphy(mld->wiphy);
+
 	iwl_abort_notification_waits(&mld->notif_wait);
 
 	iwl_fw_dbg_stop_sync(&mld->fwrt);
@@ -453,7 +460,8 @@ static int iwl_mld_config_fw(struct iwl_mld *mld)
 		return ret;
 
 #ifdef CONFIG_THERMAL
-	ret = iwl_mld_config_ctdp(mld, mld->cooling_dev.cur_state);
+	ret = iwl_mld_config_ctdp(mld, mld->cooling_dev.cur_state,
+				  CTDP_CMD_OPERATION_START);
 	if (ret)
 		return ret;
 #endif
@@ -474,12 +482,10 @@ static int iwl_mld_config_fw(struct iwl_mld *mld)
 	if (ret)
 		return ret;
 
-	ret = iwl_mld_init_mcc(mld);
-	if (ret)
-		return ret;
-
-	if (mld->fw_status.in_hw_restart)
+	if (mld->fw_status.in_hw_restart) {
 		iwl_mld_send_recovery_cmd(mld, ERROR_RECOVERY_UPDATE_DB);
+		iwl_mld_time_sync_fw_config(mld);
+	}
 
 	iwl_mld_led_config_fw(mld);
 
@@ -495,16 +501,9 @@ static int iwl_mld_config_fw(struct iwl_mld *mld)
 	if (ret)
 		return ret;
 
+	iwl_mld_init_tas(mld);
 	iwl_mld_init_uats(mld);
-
-	/* TODO:
-	 * - ptp
-	 * - testmode
-	 * - vendor cmds
-	 * - thermal
-	 * - system_features_control
-	 * - recovery cmd
-	 */
+	iwl_mld_rfi_send_config_cmd(mld);
 
 	return 0;
 }

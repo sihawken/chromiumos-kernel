@@ -15,11 +15,12 @@ static void iwl_mld_vif_ps_iterator(void *data, u8 *mac,
 				    struct ieee80211_vif *vif)
 {
 	bool *ps_enable = (bool *)data;
+	struct iwl_mld_vif *mld_vif = iwl_mld_vif_from_mac80211(vif);
 
 	if (vif->type != NL80211_IFTYPE_STATION)
 		return;
 
-	*ps_enable &= vif->cfg.ps;
+	*ps_enable &= !mld_vif->ps_disabled;
 }
 
 int iwl_mld_update_device_power(struct iwl_mld *mld, bool d3)
@@ -52,6 +53,39 @@ int iwl_mld_update_device_power(struct iwl_mld *mld, bool d3)
 			cmd.flags);
 
 	return iwl_mld_send_cmd_pdu(mld, POWER_TABLE_CMD, &cmd);
+}
+
+int iwl_mld_enable_beacon_filter(struct iwl_mld *mld,
+				 const struct ieee80211_bss_conf *link_conf,
+				 bool d3)
+{
+	struct iwl_beacon_filter_cmd cmd = {
+		IWL_BF_CMD_CONFIG_DEFAULTS,
+		.bf_enable_beacon_filter = cpu_to_le32(1),
+		.ba_enable_beacon_abort = cpu_to_le32(1),
+	};
+
+	if (ieee80211_vif_type_p2p(link_conf->vif) != NL80211_IFTYPE_STATION)
+		return 0;
+
+#ifdef CPTCFG_IWLWIFI_DEBUGFS
+	if (iwl_mld_vif_from_mac80211(link_conf->vif)->disable_bf)
+		return 0;
+#endif
+
+	if (link_conf->cqm_rssi_thold) {
+		cmd.bf_energy_delta =
+			cpu_to_le32(link_conf->cqm_rssi_hyst);
+		/* fw uses an absolute value for this */
+		cmd.bf_roaming_state =
+			cpu_to_le32(-link_conf->cqm_rssi_thold);
+	}
+
+	if (d3)
+		cmd.ba_escape_timer = cpu_to_le32(IWL_BA_ESCAPE_TIMER_D3);
+
+	return iwl_mld_send_cmd_pdu(mld, REPLY_BEACON_FILTERING_CMD,
+				    &cmd);
 }
 
 int iwl_mld_disable_beacon_filter(struct iwl_mld *mld,
@@ -177,8 +211,6 @@ static void iwl_mld_power_build_cmd(struct iwl_mld *mld,
 	struct iwl_mld_vif *mld_vif = iwl_mld_vif_from_mac80211(vif);
 	struct ieee80211_bss_conf *link_conf = &vif->bss_conf;
 	struct iwl_mld_link *link = &mld_vif->deflink;
-	/* TODO: task=low_latency + p2p */
-	bool low_latency = false;
 	bool ps_poll = false;
 
 	cmd->id_and_color = cpu_to_le32(mld_vif->fw_id);
@@ -217,7 +249,7 @@ static void iwl_mld_power_build_cmd(struct iwl_mld *mld,
 	if (iwlmld_mod_params.power_scheme != IWL_POWER_SCHEME_CAM)
 		cmd->flags |= cpu_to_le16(POWER_FLAGS_POWER_SAVE_ENA_MSK);
 
-	if (!vif->cfg.ps)
+	if (!vif->cfg.ps || iwl_mld_tdls_sta_count(mld) > 0)
 		return;
 
 	cmd->flags |= cpu_to_le16(POWER_FLAGS_POWER_MANAGEMENT_ENA_MSK);
@@ -236,7 +268,7 @@ static void iwl_mld_power_build_cmd(struct iwl_mld *mld,
 			cpu_to_le32(IWL_MLD_WOWLAN_PS_RX_DATA_TIMEOUT);
 		cmd->tx_data_timeout =
 			cpu_to_le32(IWL_MLD_WOWLAN_PS_TX_DATA_TIMEOUT);
-	} else if (low_latency) {
+	} else if (iwl_mld_vif_low_latency(mld_vif) && vif->p2p) {
 		cmd->tx_data_timeout =
 			cpu_to_le32(IWL_MLD_SHORT_PS_TX_DATA_TIMEOUT);
 		cmd->rx_data_timeout =
@@ -262,8 +294,6 @@ int iwl_mld_update_mac_power(struct iwl_mld *mld, struct ieee80211_vif *vif,
 			     bool d3)
 {
 	struct iwl_mac_power_cmd cmd = {};
-
-	/* TODO: task=tdls don't enable power management */
 
 	iwl_mld_power_build_cmd(mld, vif, &cmd, d3);
 

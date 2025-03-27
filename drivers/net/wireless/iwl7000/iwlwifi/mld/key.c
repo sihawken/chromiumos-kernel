@@ -5,7 +5,6 @@
 #include "key.h"
 #include "iface.h"
 #include "sta.h"
-#include "fw/api/sta.h"
 #include "fw/api/datapath.h"
 
 static u32 iwl_mld_get_key_flags(struct iwl_mld *mld,
@@ -72,20 +71,23 @@ static u32 iwl_mld_get_key_sta_mask(struct iwl_mld *mld,
 				    struct ieee80211_key_conf *key)
 {
 	struct iwl_mld_vif *mld_vif = iwl_mld_vif_from_mac80211(vif);
-	u8 link_id = key->link_id >= 0 ? key->link_id : 0;
-	struct iwl_mld_link *link =
-		iwl_mld_link_dereference_check(mld_vif, link_id);
 	struct ieee80211_link_sta *link_sta;
 	int sta_id;
 
 	lockdep_assert_wiphy(mld->wiphy);
 
-	if (WARN_ON(!link))
-		return 0;
-
 	/* AP group keys are per link and should be on the mcast/bcast STA */
 	if (vif->type == NL80211_IFTYPE_AP &&
 	    !(key->flags & IEEE80211_KEY_FLAG_PAIRWISE)) {
+		struct iwl_mld_link *link = NULL;
+
+		if (key->link_id >= 0)
+			link = iwl_mld_link_dereference_check(mld_vif,
+							      key->link_id);
+
+		if (WARN_ON(!link))
+			return 0;
+
 		/* In this stage we should have both the bcast and mcast STAs */
 		if (WARN_ON(link->bcast_sta.sta_id == IWL_INVALID_STA ||
 			    link->mcast_sta.sta_id == IWL_INVALID_STA))
@@ -116,8 +118,8 @@ static u32 iwl_mld_get_key_sta_mask(struct iwl_mld *mld,
 	 */
 	link_sta = link_sta_dereference_check(sta, key->link_id);
 
-	sta_id = iwl_mld_fw_sta_id_from_link_sta(link_sta);
-	if (WARN_ON(sta_id < 0))
+	sta_id = iwl_mld_fw_sta_id_from_link_sta(mld, link_sta);
+	if (sta_id < 0)
 		return 0;
 
 	return BIT(sta_id);
@@ -157,8 +159,8 @@ static int iwl_mld_add_key_to_fw(struct iwl_mld *mld, u32 sta_mask,
 				    &cmd);
 }
 
-static int iwl_mld_remove_key_from_fw(struct iwl_mld *mld, u32 sta_mask,
-				      u32 key_flags, u32 keyidx)
+static void iwl_mld_remove_key_from_fw(struct iwl_mld *mld, u32 sta_mask,
+				       u32 key_flags, u32 keyidx)
 {
 	struct iwl_sec_key_cmd cmd = {
 		.action = cpu_to_le32(FW_CTXT_ACTION_REMOVE),
@@ -168,22 +170,23 @@ static int iwl_mld_remove_key_from_fw(struct iwl_mld *mld, u32 sta_mask,
 	};
 
 	if (WARN_ON(!sta_mask))
-		return -EINVAL;
+		return;
 
-	return iwl_mld_send_cmd_pdu(mld, WIDE_ID(DATA_PATH_GROUP, SEC_KEY_CMD),
-				    &cmd);
+	iwl_mld_send_cmd_pdu(mld, WIDE_ID(DATA_PATH_GROUP, SEC_KEY_CMD), &cmd);
 }
 
-int iwl_mld_remove_key(struct iwl_mld *mld,
-		       struct ieee80211_vif *vif,
-		       struct ieee80211_sta *sta,
-		       struct ieee80211_key_conf *key)
+void iwl_mld_remove_key(struct iwl_mld *mld, struct ieee80211_vif *vif,
+			struct ieee80211_sta *sta,
+			struct ieee80211_key_conf *key)
 {
 	u32 sta_mask = iwl_mld_get_key_sta_mask(mld, vif, sta, key);
 	u32 key_flags = iwl_mld_get_key_flags(mld, vif, sta, key);
 	struct iwl_mld_vif *mld_vif = iwl_mld_vif_from_mac80211(vif);
 
 	lockdep_assert_wiphy(mld->wiphy);
+
+	if (!sta_mask)
+		return;
 
 	if (key->keyidx == 4 || key->keyidx == 5) {
 		struct iwl_mld_link *mld_link;
@@ -195,18 +198,18 @@ int iwl_mld_remove_key(struct iwl_mld *mld,
 
 		mld_link = iwl_mld_link_dereference_check(mld_vif, link_id);
 		if (WARN_ON(!mld_link))
-			return -EINVAL;
+			return;
 
-		if (mld_link->igtk == key) {
-			/* no longer in HW - mark for later */
-			mld_link->igtk->hw_key_idx = STA_KEY_IDX_INVALID;
+		if (mld_link->igtk == key)
 			mld_link->igtk = NULL;
-		}
+
 		mld->num_igtks--;
 	}
 
-	return iwl_mld_remove_key_from_fw(mld, sta_mask, key_flags,
-					  key->keyidx);
+	iwl_mld_remove_key_from_fw(mld, sta_mask, key_flags, key->keyidx);
+
+	/* no longer in HW */
+	key->hw_key_idx = STA_KEY_IDX_INVALID;
 }
 
 int iwl_mld_add_key(struct iwl_mld *mld,
@@ -222,6 +225,9 @@ int iwl_mld_add_key(struct iwl_mld *mld,
 	int ret;
 
 	lockdep_assert_wiphy(mld->wiphy);
+
+	if (!sta_mask)
+		return -EINVAL;
 
 	if (igtk) {
 		if (mld->num_igtks == IWL_MAX_NUM_IGTKS)
@@ -241,18 +247,11 @@ int iwl_mld_add_key(struct iwl_mld *mld,
 		if (mld_link->igtk) {
 			IWL_DEBUG_MAC80211(mld, "remove old IGTK %d\n",
 					   mld_link->igtk->keyidx);
-			ret = iwl_mld_remove_key(mld, vif, sta, mld_link->igtk);
-			if (ret)
-				IWL_ERR(mld,
-					"failed to remove old IGTK (ret=%d)\n",
-					ret);
+			iwl_mld_remove_key(mld, vif, sta, mld_link->igtk);
 		}
 
 		WARN_ON(mld_link->igtk);
 	}
-
-	/* Will be set to 0 if added successfully */
-	key->hw_key_idx = STA_KEY_IDX_INVALID;
 
 	ret = iwl_mld_add_key_to_fw(mld, sta_mask, key_flags, key);
 	if (ret)
@@ -271,36 +270,98 @@ int iwl_mld_add_key(struct iwl_mld *mld,
 	return 0;
 }
 
+struct remove_ap_keys_iter_data {
+	u8 link_id;
+	struct ieee80211_sta *sta;
+};
+
 static void iwl_mld_remove_ap_keys_iter(struct ieee80211_hw *hw,
 					struct ieee80211_vif *vif,
 					struct ieee80211_sta *sta,
 					struct ieee80211_key_conf *key,
-					void *data)
+					void *_data)
 {
 	struct iwl_mld *mld = IWL_MAC80211_GET_MLD(hw);
-	unsigned int link_id = (uintptr_t)data;
+	struct remove_ap_keys_iter_data *data = _data;
 
 	if (key->hw_key_idx == STA_KEY_IDX_INVALID)
 		return;
 
-	if (sta)
+	/* All the pairwise keys should have been removed by now */
+	if (WARN_ON(sta))
 		return;
 
-	if (key->link_id >= 0 && key->link_id != link_id)
+	if (key->link_id >= 0 && key->link_id != data->link_id)
 		return;
 
-	iwl_mld_remove_key(mld, vif, NULL, key);
-	key->hw_key_idx = STA_KEY_IDX_INVALID;
+	iwl_mld_remove_key(mld, vif, data->sta, key);
 }
 
-void iwl_mld_remove_ap_keys(struct iwl_mld *mld,
-			    struct ieee80211_vif *vif,
-			    unsigned int link_id)
+void iwl_mld_remove_ap_keys(struct iwl_mld *mld, struct ieee80211_vif *vif,
+			    struct ieee80211_sta *sta, unsigned int link_id)
 {
+	struct remove_ap_keys_iter_data iter_data = {
+		.link_id = link_id,
+		.sta = sta,
+	};
+
 	if (WARN_ON_ONCE(vif->type != NL80211_IFTYPE_STATION))
 		return;
 
 	ieee80211_iter_keys(mld->hw, vif,
 			    iwl_mld_remove_ap_keys_iter,
-			    (void *)(uintptr_t)link_id);
+			    &iter_data);
+}
+
+struct iwl_mvm_sta_key_update_data {
+	struct ieee80211_sta *sta;
+	u32 old_sta_mask;
+	u32 new_sta_mask;
+	int err;
+};
+
+static void iwl_mld_update_sta_key_iter(struct ieee80211_hw *hw,
+					struct ieee80211_vif *vif,
+					struct ieee80211_sta *sta,
+					struct ieee80211_key_conf *key,
+					void *_data)
+{
+	struct iwl_mvm_sta_key_update_data *data = _data;
+	struct iwl_mld *mld = IWL_MAC80211_GET_MLD(hw);
+	struct iwl_sec_key_cmd cmd = {
+		.action = cpu_to_le32(FW_CTXT_ACTION_MODIFY),
+		.u.modify.old_sta_mask = cpu_to_le32(data->old_sta_mask),
+		.u.modify.new_sta_mask = cpu_to_le32(data->new_sta_mask),
+		.u.modify.key_id = cpu_to_le32(key->keyidx),
+		.u.modify.key_flags =
+			cpu_to_le32(iwl_mld_get_key_flags(mld, vif, sta, key)),
+	};
+	int err;
+
+	/* only need to do this for pairwise keys (link_id == -1) */
+	if (sta != data->sta || key->link_id >= 0)
+		return;
+
+	err = iwl_mld_send_cmd_pdu(mld, WIDE_ID(DATA_PATH_GROUP, SEC_KEY_CMD),
+				   &cmd);
+
+	if (err)
+		data->err = err;
+}
+
+int iwl_mld_update_sta_keys(struct iwl_mld *mld,
+			    struct ieee80211_vif *vif,
+			    struct ieee80211_sta *sta,
+			    u32 old_sta_mask,
+			    u32 new_sta_mask)
+{
+	struct iwl_mvm_sta_key_update_data data = {
+		.sta = sta,
+		.old_sta_mask = old_sta_mask,
+		.new_sta_mask = new_sta_mask,
+	};
+
+	ieee80211_iter_keys(mld->hw, vif, iwl_mld_update_sta_key_iter,
+			    &data);
+	return data.err;
 }
