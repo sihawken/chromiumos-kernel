@@ -36,7 +36,7 @@
 #include <ged_gpufreq_v1.h>
 #endif /* CONFIG_MTK_GPUFREQ_V2 */
 
-#define GED_DVFS_FB_TIMER_TIMEOUT 16666666
+#define GED_DVFS_FB_TIMER_TIMEOUT 10000000
 #define GED_DVFS_TIMER_TIMEOUT g_fallback_time_out
 
 #ifndef ENABLE_TIMER_BACKUP
