@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
 /*
- * Copyright (C) 2024 Intel Corporation
+ * Copyright (C) 2024 - 2025 Intel Corporation
  */
 #include <net/ip.h>
 
@@ -16,6 +16,7 @@
 #include "fw/api/rs.h"
 #include "fw/api/txq.h"
 #include "fw/api/datapath.h"
+#include "fw/api/time-event.h"
 
 #define MAX_ANT_NUM 2
 
@@ -116,23 +117,16 @@ static int iwl_mld_add_txq(struct iwl_mld *mld, struct ieee80211_txq *txq)
 	return 0;
 }
 
-void iwl_mld_add_txqs_wk(struct wiphy *wiphy, struct wiphy_work *wk)
+void iwl_mld_add_txq_list(struct iwl_mld *mld)
 {
-	struct iwl_mld *mld = container_of(wk, struct iwl_mld,
-					   add_txqs_wk);
-	int failed;
-
 	lockdep_assert_wiphy(mld->wiphy);
-
-	/* will reschedule to run after restart */
-	if (mld->fw_status.in_hw_restart)
-		return;
 
 	while (!list_empty(&mld->txqs_to_add)) {
 		struct ieee80211_txq *txq;
 		struct iwl_mld_txq *mld_txq =
 			list_first_entry(&mld->txqs_to_add, struct iwl_mld_txq,
 					 list);
+		int failed;
 
 		txq = container_of((void *)mld_txq, struct ieee80211_txq,
 				   drv_priv);
@@ -151,6 +145,18 @@ void iwl_mld_add_txqs_wk(struct wiphy *wiphy, struct wiphy_work *wk)
 			iwl_mld_tx_from_txq(mld, txq);
 		local_bh_enable();
 	}
+}
+
+void iwl_mld_add_txqs_wk(struct wiphy *wiphy, struct wiphy_work *wk)
+{
+	struct iwl_mld *mld = container_of(wk, struct iwl_mld,
+					   add_txqs_wk);
+
+	/* will reschedule to run after restart */
+	if (mld->fw_status.in_hw_restart)
+		return;
+
+	iwl_mld_add_txq_list(mld);
 }
 
 void
@@ -176,8 +182,10 @@ void iwl_mld_remove_txq(struct iwl_mld *mld, struct ieee80211_txq *txq)
 
 	lockdep_assert_wiphy(mld->wiphy);
 
-	/* Have all pending allocations done */
-	wiphy_work_flush(mld->wiphy, &mld->add_txqs_wk);
+	spin_lock_bh(&mld->add_txqs_lock);
+	if (!list_empty(&mld_txq->list))
+		list_del_init(&mld_txq->list);
+	spin_unlock_bh(&mld->add_txqs_lock);
 
 	if (!mld_txq->status.allocated ||
 	    WARN_ON(mld_txq->fw_id >= ARRAY_SIZE(mld->fw_id_to_txq)))
@@ -400,8 +408,6 @@ static u32 iwl_mld_get_tx_ant(struct iwl_mld *mld,
 			      struct ieee80211_tx_info *info,
 			      struct ieee80211_sta *sta, __le16 fc)
 {
-	/* TODO: non_shart_ant (task=coex) */
-
 	if (sta && ieee80211_is_data(fc)) {
 		struct iwl_mld_sta *mld_sta = iwl_mld_sta_from_mac80211(sta);
 
@@ -599,6 +605,7 @@ iwl_mld_get_tx_queue_id(struct iwl_mld *mld, struct ieee80211_txq *txq,
 	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
 	struct ieee80211_hdr *hdr = (void *)skb->data;
 	__le16 fc = hdr->frame_control;
+	struct iwl_mld_vif *mld_vif;
 	struct iwl_mld_link *link;
 
 	if (txq && txq->sta)
@@ -609,6 +616,7 @@ iwl_mld_get_tx_queue_id(struct iwl_mld *mld, struct ieee80211_txq *txq,
 
 	switch (info->control.vif->type) {
 	case NL80211_IFTYPE_AP:
+	case NL80211_IFTYPE_ADHOC:
 		link = iwl_mld_get_link_from_tx_info(info);
 
 		if (WARN_ON(!link))
@@ -627,15 +635,73 @@ iwl_mld_get_tx_queue_id(struct iwl_mld *mld, struct ieee80211_txq *txq,
 		    !ieee80211_has_order(fc))
 			return link->mcast_sta.queue_id;
 
-		WARN_ONCE(1, "Couldn't find a TXQ. fc=0x%02x", le16_to_cpu(fc));
+		WARN_ONCE(info->control.vif->type != NL80211_IFTYPE_ADHOC,
+			  "Couldn't find a TXQ. fc=0x%02x", le16_to_cpu(fc));
 		return link->bcast_sta.queue_id;
+	case NL80211_IFTYPE_P2P_DEVICE:
+		mld_vif = iwl_mld_vif_from_mac80211(info->control.vif);
+
+		if (mld_vif->roc_activity == ROC_NUM_ACTIVITIES) {
+			IWL_DEBUG_DROP(mld, "Drop tx outside ROC\n");
+			return IWL_MLD_INVALID_DROP_TX;
+		}
+
+		WARN_ON(!ieee80211_is_mgmt(fc));
+
+		return mld_vif->deflink.aux_sta.queue_id;
 	default:
+		/* TODO: consider monitor (task=monitor) */
 		WARN_ONCE(1, "Unsupported vif type\n");
 		break;
 	}
 
 	return IWL_MLD_INVALID_QUEUE;
-	/* TODO: consider IBSS, monitor and p2p device (task=IBSS, monitor, p2p) */
+}
+
+static void iwl_mld_probe_resp_set_noa(struct iwl_mld *mld,
+				       struct sk_buff *skb)
+{
+	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
+	struct iwl_mld_link *mld_link =
+		&iwl_mld_vif_from_mac80211(info->control.vif)->deflink;
+	struct iwl_probe_resp_data *resp_data;
+	u8 *pos;
+
+	if (!info->control.vif->p2p)
+		return;
+
+	rcu_read_lock();
+
+	resp_data = rcu_dereference(mld_link->probe_resp_data);
+	if (!resp_data)
+		goto out;
+
+	if (!resp_data->notif.noa_active)
+		goto out;
+
+	if (skb_tailroom(skb) < resp_data->noa_len) {
+		if (pskb_expand_head(skb, 0, resp_data->noa_len, GFP_ATOMIC)) {
+			IWL_ERR(mld,
+				"Failed to reallocate probe resp\n");
+			goto out;
+		}
+	}
+
+	pos = skb_put(skb, resp_data->noa_len);
+
+	*pos++ = WLAN_EID_VENDOR_SPECIFIC;
+	/* Set length of IE body (not including ID and length itself) */
+	*pos++ = resp_data->noa_len - 2;
+	*pos++ = (WLAN_OUI_WFA >> 16) & 0xff;
+	*pos++ = (WLAN_OUI_WFA >> 8) & 0xff;
+	*pos++ = WLAN_OUI_WFA & 0xff;
+	*pos++ = WLAN_OUI_TYPE_WFA_P2P;
+
+	memcpy(pos, &resp_data->notif.noa_attr,
+	       resp_data->noa_len - sizeof(struct ieee80211_vendor_ie));
+
+out:
+	rcu_read_unlock();
 }
 
 /* This function must be called with BHs disabled */
@@ -647,8 +713,10 @@ static int iwl_mld_tx_mpdu(struct iwl_mld *mld, struct sk_buff *skb,
 	struct ieee80211_sta *sta = txq ? txq->sta : NULL;
 	struct iwl_device_tx_cmd *dev_tx_cmd;
 	int queue = iwl_mld_get_tx_queue_id(mld, txq, skb);
+	u8 tid = IWL_MAX_TID_COUNT;
 
-	if (WARN_ONCE(queue == IWL_MLD_INVALID_QUEUE, "Invalid TX Queue id"))
+	if (WARN_ONCE(queue == IWL_MLD_INVALID_QUEUE, "Invalid TX Queue id") ||
+	    queue == IWL_MLD_INVALID_DROP_TX)
 		return -1;
 
 	if (unlikely(ieee80211_is_any_nullfunc(hdr->frame_control)))
@@ -658,11 +726,24 @@ static int iwl_mld_tx_mpdu(struct iwl_mld *mld, struct sk_buff *skb,
 	if (unlikely(!dev_tx_cmd))
 		return -1;
 
-	/* TODO: iwl_mvm_probe_resp_set_noa (task=p2p)*/
+	if (unlikely(ieee80211_is_probe_resp(hdr->frame_control))) {
+		if (IWL_MLD_NON_TRANSMITTING_AP)
+			return -1;
+
+		iwl_mld_probe_resp_set_noa(mld, skb);
+	}
 
 	iwl_mld_fill_tx_cmd(mld, skb, dev_tx_cmd, sta);
 
-	IWL_DEBUG_TX(mld, "TX from Q:%d. Len %d\n", queue, skb->len);
+	if (ieee80211_is_data(hdr->frame_control)) {
+		if (ieee80211_is_data_qos(hdr->frame_control))
+			tid = ieee80211_get_tid(hdr);
+		else
+			tid = IWL_TID_NON_QOS;
+	}
+
+	IWL_DEBUG_TX(mld, "TX TID:%d from Q:%d len %d\n",
+		     tid, queue, skb->len);
 
 	/* From now on, we cannot access info->control */
 	memset(&info->status, 0, sizeof(info->status));
@@ -672,6 +753,12 @@ static int iwl_mld_tx_mpdu(struct iwl_mld *mld, struct sk_buff *skb,
 
 	if (iwl_trans_tx(mld->trans, skb, dev_tx_cmd, queue))
 		goto err;
+
+	/* Update low-latency counter when a packet is queued instead
+	 * of after TX, it makes sense for early low-latency detection
+	 */
+	if (sta)
+		iwl_mld_low_latency_update_counters(mld, hdr, sta, 0);
 
 	return 0;
 
@@ -944,43 +1031,6 @@ static void iwl_mld_hwrate_to_tx_rate(u32 rate_n_flags,
 	}
 }
 
-static void iwl_mld_tx_failure_toggle_ant(struct iwl_mld *mld,
-					  bool mgmt, int sta_id)
-{
-	struct ieee80211_link_sta *link_sta;
-	struct iwl_mld_sta *mld_sta;
-
-	if (mgmt) {
-		iwl_mld_toggle_tx_ant(mld, &mld->mgmt_tx_ant);
-		return;
-	}
-
-	if (IWL_FW_CHECK(mld, sta_id >= mld->fw->ucode_capa.num_stations,
-			 "Got invalid sta_id (%d)\n", sta_id))
-		return;
-
-	rcu_read_lock();
-
-	/* sta can't be NULL otherwise it'd mean that the sta has been freed in
-	 * the firmware while we still have packets for it in the Tx queues.
-	 */
-	link_sta = rcu_dereference(mld->fw_id_to_link_sta[sta_id]);
-	if (IWL_FW_CHECK(mld, !link_sta,
-			 "Got valid sta_id (%d) but sta is NULL\n", sta_id))
-		goto out;
-
-	if (IS_ERR(link_sta))
-		goto out;
-
-	mld_sta = iwl_mld_sta_from_mac80211(link_sta->sta);
-
-	if (mld_sta->sta_state < IEEE80211_STA_AUTHORIZED)
-		iwl_mld_toggle_tx_ant(mld, &mld_sta->data_tx_ant);
-
-out:
-	rcu_read_unlock();
-}
-
 void iwl_mld_handle_tx_resp_notif(struct iwl_mld *mld,
 				  struct iwl_rx_packet *pkt)
 {
@@ -991,10 +1041,14 @@ void iwl_mld_handle_tx_resp_notif(struct iwl_mld *mld,
 	u32 pkt_len = iwl_rx_packet_payload_len(pkt);
 	size_t notif_size = sizeof(*tx_resp) + sizeof(u32);
 	int sta_id = IWL_TX_RES_GET_RA(tx_resp->ra_tid);
+	int tid = IWL_TX_RES_GET_TID(tx_resp->ra_tid);
+	struct ieee80211_link_sta *link_sta;
+	struct iwl_mld_sta *mld_sta;
 	u16 ssn;
 	struct sk_buff_head skbs;
 	u8 skb_freed = 0;
 	bool mgmt = false;
+	bool tx_failure = (status & TX_STATUS_MSK) != TX_STATUS_SUCCESS;
 
 	if (IWL_FW_CHECK(mld, tx_resp->frame_count != 1,
 			 "Invalid tx_resp notif frame_count (%d)\n",
@@ -1018,6 +1072,7 @@ void iwl_mld_handle_tx_resp_notif(struct iwl_mld *mld,
 	while (!skb_queue_empty(&skbs)) {
 		struct sk_buff *skb = __skb_dequeue(&skbs);
 		struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
+		struct ieee80211_hdr *hdr = (void *)skb->data;
 
 		skb_freed++;
 
@@ -1044,8 +1099,7 @@ void iwl_mld_handle_tx_resp_notif(struct iwl_mld *mld,
 		if (skb_freed > 1)
 			info->flags |= IEEE80211_TX_STAT_ACK;
 
-		if ((status & TX_STATUS_MSK) != TX_STATUS_SUCCESS) {
-			struct ieee80211_hdr *hdr = (void *)skb->data;
+		if (tx_failure) {
 			enum iwl_fw_ini_time_point tp =
 				IWL_FW_INI_TIME_POINT_TX_FAILED;
 
@@ -1060,17 +1114,48 @@ void iwl_mld_handle_tx_resp_notif(struct iwl_mld *mld,
 		iwl_mld_hwrate_to_tx_rate(le32_to_cpu(tx_resp->initial_rate),
 					  info);
 
-		ieee80211_tx_status_skb(mld->hw, skb);
+		if (likely(!iwl_mld_time_sync_frame(mld, skb, hdr->addr1)))
+			ieee80211_tx_status_skb(mld->hw, skb);
 	}
 
 	IWL_DEBUG_TX_REPLY(mld,
-			   "TXQ %d status 0x%08x ssn=%d\n",
-			   txq_id, status, ssn);
+			   "TXQ %d status 0x%08x ssn=%d initial_rate 0x%x retries %d\n",
+			   txq_id, status, ssn, le32_to_cpu(tx_resp->initial_rate),
+			   tx_resp->failure_frame);
 
-	/* TODO: print more info here */
+	if (tx_failure && mgmt)
+		iwl_mld_toggle_tx_ant(mld, &mld->mgmt_tx_ant);
 
-	if ((status & TX_STATUS_MSK) != TX_STATUS_SUCCESS)
-		iwl_mld_tx_failure_toggle_ant(mld, mgmt, sta_id);
+	if (IWL_FW_CHECK(mld, sta_id >= mld->fw->ucode_capa.num_stations,
+			 "Got invalid sta_id (%d)\n", sta_id))
+		return;
+
+	rcu_read_lock();
+
+	link_sta = rcu_dereference(mld->fw_id_to_link_sta[sta_id]);
+	if (!link_sta) {
+		/* This can happen if the TX cmd was sent before pre_rcu_remove
+		 * but the TX response was received after
+		 */
+		IWL_DEBUG_TX_REPLY(mld,
+				   "Got valid sta_id (%d) but sta is NULL\n",
+				   sta_id);
+		goto out;
+	}
+
+	if (IS_ERR(link_sta))
+		goto out;
+
+	mld_sta = iwl_mld_sta_from_mac80211(link_sta->sta);
+
+	if (tx_failure && mld_sta->sta_state < IEEE80211_STA_AUTHORIZED)
+		iwl_mld_toggle_tx_ant(mld, &mld_sta->data_tx_ant);
+
+	if (tid < IWL_MAX_TID_COUNT)
+		iwl_mld_count_mpdu_tx(link_sta, 1);
+
+out:
+	rcu_read_unlock();
 }
 
 static void iwl_mld_tx_reclaim_txq(struct iwl_mld *mld, int txq, int index,
@@ -1196,12 +1281,53 @@ int iwl_mld_ensure_queue(struct iwl_mld *mld, struct ieee80211_txq *txq)
 	return ret;
 }
 
+int iwl_mld_update_sta_txqs(struct iwl_mld *mld,
+			    struct ieee80211_sta *sta,
+			    u32 old_sta_mask, u32 new_sta_mask)
+{
+	struct iwl_scd_queue_cfg_cmd cmd = {
+		.operation = cpu_to_le32(IWL_SCD_QUEUE_MODIFY),
+		.u.modify.old_sta_mask = cpu_to_le32(old_sta_mask),
+		.u.modify.new_sta_mask = cpu_to_le32(new_sta_mask),
+	};
+
+	lockdep_assert_wiphy(mld->wiphy);
+
+	for (int tid = 0; tid <= IWL_MAX_TID_COUNT; tid++) {
+		struct ieee80211_txq *txq =
+			sta->txq[tid != IWL_MAX_TID_COUNT ?
+					tid : IEEE80211_NUM_TIDS];
+		struct iwl_mld_txq *mld_txq =
+			iwl_mld_txq_from_mac80211(txq);
+		int ret;
+
+		if (!mld_txq->status.allocated)
+			continue;
+
+		if (tid == IWL_MAX_TID_COUNT)
+			cmd.u.modify.tid = cpu_to_le32(IWL_MGMT_TID);
+		else
+			cmd.u.modify.tid = cpu_to_le32(tid);
+
+		ret = iwl_mld_send_cmd_pdu(mld,
+					   WIDE_ID(DATA_PATH_GROUP,
+						   SCD_QUEUE_CONFIG_CMD),
+					   &cmd);
+		if (ret)
+			return ret;
+	}
+
+	return 0;
+}
+
 void iwl_mld_handle_compressed_ba_notif(struct iwl_mld *mld,
 					struct iwl_rx_packet *pkt)
 {
 	struct iwl_compressed_ba_notif *ba_res = (void *)pkt->data;
 	u32 pkt_len = iwl_rx_packet_payload_len(pkt);
 	u16 tfd_cnt = le16_to_cpu(ba_res->tfd_cnt);
+	u8 sta_id = ba_res->sta_id;
+	struct ieee80211_link_sta *link_sta;
 
 	if (!tfd_cnt)
 		return;
@@ -1213,7 +1339,7 @@ void iwl_mld_handle_compressed_ba_notif(struct iwl_mld *mld,
 
 	IWL_DEBUG_TX_REPLY(mld,
 			   "BA notif received from sta_id=%d, flags=0x%x, sent:%d, acked:%d\n",
-			   ba_res->sta_id, le32_to_cpu(ba_res->flags),
+			   sta_id, le32_to_cpu(ba_res->flags),
 			   le16_to_cpu(ba_res->txed),
 			   le16_to_cpu(ba_res->done));
 
@@ -1230,6 +1356,19 @@ void iwl_mld_handle_compressed_ba_notif(struct iwl_mld *mld,
 		iwl_mld_tx_reclaim_txq(mld, txq_id, index, false);
 	}
 
-	/* TODO: count_mpdu (task=EMLSR) */
-	/* TODO: iwl_mvm_tx_airtime (task=tcm) */
+	if (IWL_FW_CHECK(mld, sta_id >= mld->fw->ucode_capa.num_stations,
+			 "Got invalid sta_id (%d)\n", sta_id))
+		return;
+
+	rcu_read_lock();
+
+	link_sta = rcu_dereference(mld->fw_id_to_link_sta[sta_id]);
+	if (IWL_FW_CHECK(mld, IS_ERR_OR_NULL(link_sta),
+			 "Got valid sta_id (%d) but link_sta is NULL\n",
+			 sta_id))
+		goto out;
+
+	iwl_mld_count_mpdu_tx(link_sta, le16_to_cpu(ba_res->txed));
+out:
+	rcu_read_unlock();
 }
