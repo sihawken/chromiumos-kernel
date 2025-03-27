@@ -19,5 +19,5 @@ ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/qos/
 
 #ccflags-y += -DDEBUG
 
-obj-y += mtk_gpu_qos.o
+obj-$(CONFIG_MALI_MTK) += mtk_gpu_qos.o
 mtk_gpu_qos-y := gpu_bm.o
