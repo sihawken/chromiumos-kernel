@@ -83,6 +83,12 @@ MALI_COVERAGE ?= 0
 # Kconfig passes in the name with quotes for in-tree builds - remove them.
 MALI_PLATFORM_DIR := $(shell echo $(CONFIG_MALI_MTK_PLATFORM_NAME))
 
+# *** MTK ***
+MTK_PLATFORM := mt8196
+include $(src)/Kbuild-mtk-custom-env
+ccflags-y += -I$(src)/include
+subdir-ccflags-y += $(ccflags-y)
+
 ifeq ($(CONFIG_MALI_MTK_CSF_SUPPORT),y)
     MALI_JIT_PRESSURE_LIMIT_BASE = 0
     MALI_USE_CSF = 1
@@ -134,12 +140,6 @@ ccflags-y += \
     -I$(src)/platform/$(MALI_PLATFORM_DIR) \
     -I$(src)/../../../base \
     -I$(src)/../../../../include
-
-# *** MTK ***
-MTK_PLATFORM := mt8196
-include $(src)/Kbuild-mtk-custom-env
-ccflags-y += -I$(src)/include
-subdir-ccflags-y += $(ccflags-y)
 
 #
 # Kernel Modules
@@ -251,4 +251,4 @@ endif
 export MALI_PLATFORM_DIR
 include $(src)/platform/$(MALI_PLATFORM_DIR)/mtk_platform_common/Kbuild
 include $(src)/base/arm/Kbuild
-obj-y += platform/$(MALI_PLATFORM_DIR)/mtk_proprietary/
+obj-$(CONFIG_MALI_MTK) += platform/$(MALI_PLATFORM_DIR)/mtk_proprietary/

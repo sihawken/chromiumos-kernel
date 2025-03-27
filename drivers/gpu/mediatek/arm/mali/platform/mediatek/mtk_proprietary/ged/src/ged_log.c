@@ -13,11 +13,9 @@
 #include <linux/proc_fs.h>
 #include <linux/seq_file.h>
 #include <linux/rtc.h>
-
+#include <linux/sched.h>
 #include <linux/module.h>
-
 #include <linux/trace_events.h>
-
 #include "ged_base.h"
 #include "ged_log.h"
 #ifdef GED_DEBUG_FS
@@ -1234,7 +1232,7 @@ static int sys_get_process_name_by_pid(int pid, char *buf, int len)
 	char *name = NULL;
 
 	rcu_read_lock();
-	task = find_task_by_vpid(pid);
+	//task = find_task_by_vpid(pid);
 	rcu_read_unlock();
 
 	if (task != NULL) {

@@ -275,8 +275,11 @@ check_current:
 	unsigned long length;
 
 	tmp_info.flags |= VM_UNMAPPED_AREA_TOPDOWN;
+
+#if 0
 	if (!(is_shader_code || is_same_4gb_page))
 		return vm_unmapped_area(&tmp_info);
+#endif
 
 	length = info->length + info->align_mask;
 
@@ -285,11 +288,13 @@ check_current:
 	 */
 	while (true) {
 		unsigned long saved_high_lmt = tmp_info.high_limit;
-		unsigned long gap_end, start, rev_high_limit;
+		unsigned long gap_end = 0, start, rev_high_limit;
 
+#if 0
 		gap_end = vm_unmapped_area(&tmp_info);
 		if (IS_ERR_VALUE(gap_end))
 			return gap_end;
+#endif
 
 		start = gap_end;
 		if (is_shader_code) {
