@@ -171,6 +171,14 @@ void cfg80211_mgmt_tx_status_ext(struct wireless_dev *wdev,
 				status->ack, gfp);
 }
 
+struct cfg80211_assoc_link {
+	struct cfg80211_bss *bss;
+	const u8 *elems;
+	size_t elems_len;
+	bool disabled;
+	int error;
+};
+
 #ifdef CONFIG_THERMAL
 static inline
 int for_each_thermal_trip(struct thermal_zone_device *tz,
@@ -308,6 +316,9 @@ bool cfg80211_valid_disable_subchannel_bitmap(u16 *bitmap,
 					      struct cfg80211_chan_def *chandef);
 #define ieee80211_amsdu_to_8023s(skb, list, addr, type, headroom, check_sa, check_da, mesh) \
 	ieee80211_amsdu_to_8023s(skb, list, addr, type, headroom, check_sa, check_da)
+
+#include <linux/cleanup.h>
+DEFINE_FREE(kfree, void *, if (!IS_ERR_OR_NULL(_T)) kfree(_T))
 
 #define SKB_CONSUMED (SKB_DROP_REASON_MAX + 1)
 #define VISIBLE_IF_KUNIT static
@@ -542,7 +553,7 @@ ssize_t wiphy_locked_debugfs_write(struct wiphy *wiphy, struct file *file,
 #else
 	rtnl_lock();
 #endif
-	ret = handler(wiphy, file, buf, bufsize, data);
+	ret = handler(wiphy, file, buf, count, data);
 #if LINUX_VERSION_IS_GEQ(5,12,0)
 	wiphy_unlock(wiphy);
 #else
@@ -740,3 +751,33 @@ enum ieee80211_ap_reg_power {
 struct cfg80211_iface_usage {
 	u32 types_mask;
 };
+
+#if LINUX_VERSION_IS_LESS(6,11,11)
+
+static inline bool wiphy_delayed_work_pending(struct wiphy *wiphy,
+				              struct wiphy_delayed_work *dwork)
+{
+	return timer_pending(&dwork->timer);
+}
+#endif
+
+
+struct cfg80211_mlo_reconf_done_data {
+	const u8 *buf;
+	size_t len;
+	u16 added_links;
+	struct {
+		struct cfg80211_bss *bss;
+	} links[IEEE80211_MLD_MAX_NUM_LINKS];
+};
+
+static inline void
+cfg80211_mlo_reconf_add_done(struct net_device *dev,
+			     struct cfg80211_mlo_reconf_done_data *data)
+{
+}
+
+static inline void
+cfg80211_epcs_changed(struct net_device *netdev, bool enabled)
+{
+}

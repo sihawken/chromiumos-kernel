@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause */
 /*
- * Copyright (C) 2012-2014, 2018-2025 Intel Corporation
+ * Copyright (C) 2012-2014, 2018-2024 Intel Corporation
  * Copyright (C) 2013-2015 Intel Mobile Communications GmbH
  * Copyright (C) 2016-2017 Intel Deutschland GmbH
  */
@@ -382,6 +382,9 @@ struct iwl_mvm_vif_link_info {
  * @IWL_MVM_ESR_EXIT_RFI: EMLSR not allowed due to RFI
  * @IWL_MVM_ESR_EXIT_LINK_USAGE: Exit EMLSR due to low tpt on secondary link
  * @IWL_MVM_ESR_EXIT_FAIL_ENTRY: Exit EMLSR due to entry failure
+ * @IWL_MVM_ESR_EXIT_EQUAL_BAND: Exit EMLSR due do equal band in the links.
+ * @IWL_MVM_ESR_EXIT_CHANNEL_LOAD: Exit EMLSR due do channel load criteria
+ *	is not satisfied in the primary link.
  */
 enum iwl_mvm_esr_state {
 	IWL_MVM_ESR_BLOCKED_PREVENTION	= 0x1,
@@ -399,6 +402,8 @@ enum iwl_mvm_esr_state {
 	IWL_MVM_ESR_EXIT_RFI		= 0x200000,
 	IWL_MVM_ESR_EXIT_LINK_USAGE	= 0x400000,
 	IWL_MVM_ESR_EXIT_FAIL_ENTRY	= 0x800000,
+	IWL_MVM_ESR_EXIT_EQUAL_BAND	= 0x1000000,
+	IWL_MVM_ESR_EXIT_CHANNEL_LOAD	= 0x2000000,
 };
 
 #define IWL_MVM_BLOCK_ESR_REASONS 0xffff
@@ -616,13 +621,13 @@ struct iwl_mvm_vif {
 		if ((mvm_vif)->link[link_id])
 
 /**
- * struct iwl_rfi_config_info - RFI DDR configuration information
+ * struct iwl_mvm_rfi_config_info - RFI DDR configuration information
  *
  * @ddr_table: a table of channels that are used by DDR
  * @desense_table: desense values per chain. see &iwl_rfi_desense_lut_entry
  * @snr_threshold: SNR threshold to be used for RSSI based RFIM.
  */
-struct iwl_rfi_config_info {
+struct iwl_mvm_rfi_config_info {
 	struct iwl_rfi_ddr_lut_entry ddr_table[IWL_RFI_DDR_LUT_SIZE];
 	struct iwl_rfi_desense_lut_entry desense_table[IWL_RFI_DDR_LUT_SIZE];
 	__le32 snr_threshold;
@@ -1459,8 +1464,6 @@ DEFINE_GUARD(mvm, struct iwl_mvm *, mutex_lock(&_T->mutex), mutex_unlock(&_T->mu
  * @IWL_MVM_STATUS_IN_D3: in D3 (or at least about to go into it)
  * @IWL_MVM_STATUS_SUPPRESS_ERROR_LOG_ONCE: suppress one error log
  *	if this is set, when intentionally triggered
- * @IWL_MVM_STATUS_STARTING: starting mac,
- *	used to disable restart flow while in STARTING state
  */
 enum iwl_mvm_status {
 	IWL_MVM_STATUS_HW_RFKILL,
@@ -1472,7 +1475,6 @@ enum iwl_mvm_status {
 	IWL_MVM_STATUS_FIRMWARE_RUNNING,
 	IWL_MVM_STATUS_IN_D3,
 	IWL_MVM_STATUS_SUPPRESS_ERROR_LOG_ONCE,
-	IWL_MVM_STATUS_STARTING,
 };
 
 struct iwl_mvm_csme_conn_info {
@@ -1797,12 +1799,19 @@ static inline bool iwl_mvm_is_ctdp_supported(struct iwl_mvm *mvm)
 
 static inline bool iwl_mvm_is_esr_supported(struct iwl_trans *trans)
 {
-	if ((CSR_HW_RFID_TYPE(trans->hw_rf_id) == IWL_CFG_RF_TYPE_FM) &&
-	    !CSR_HW_RFID_IS_CDB(trans->hw_rf_id))
+	if (CSR_HW_RFID_IS_CDB(trans->hw_rf_id))
+		return false;
+
+	switch (CSR_HW_RFID_TYPE(trans->hw_rf_id)) {
+	case IWL_CFG_RF_TYPE_FM:
 		/* Step A doesn't support eSR */
 		return CSR_HW_RFID_STEP(trans->hw_rf_id);
-
-	return false;
+	case IWL_CFG_RF_TYPE_WH:
+	case IWL_CFG_RF_TYPE_PE:
+		return true;
+	default:
+		return false;
+	}
 }
 
 static inline int iwl_mvm_max_active_links(struct iwl_mvm *mvm,
@@ -2726,19 +2735,19 @@ u32 iwl_mvm_get_sec_flags(struct iwl_mvm *mvm,
 
 /* 11ax Softap Test Mode */
 
-void iwl_vendor_send_link_info_changed_event(struct iwl_mvm *mvm,
-					     struct ieee80211_vif *vif);
-bool iwl_rfi_supported(struct iwl_mvm *mvm, bool so_rfi_mode, bool is_ddr);
-int iwl_rfi_send_config_cmd(struct iwl_mvm *mvm,
-			    struct iwl_rfi_config_info *rfi_config_info,
-			    bool is_set_master_cmd, bool force_send_table);
-void *iwl_rfi_get_freq_table(struct iwl_mvm *mvm);
+void iwl_mvm_vendor_send_link_info_changed_event(struct iwl_mvm *mvm,
+						 struct ieee80211_vif *vif);
+bool iwl_mvm_rfi_supported(struct iwl_mvm *mvm, bool so_rfi_mode, bool is_ddr);
+int iwl_mvm_rfi_send_config_cmd(struct iwl_mvm *mvm,
+				struct iwl_mvm_rfi_config_info *rfi_config_info,
+				bool is_set_master_cmd, bool force_send_table);
+void *iwl_mvm_rfi_get_freq_table(struct iwl_mvm *mvm);
 u32
 iwl_mvm_rfi_esr_state_link_pair(struct ieee80211_vif *vif,
 				const struct iwl_mvm_link_sel_data *a,
 				const struct iwl_mvm_link_sel_data *b);
-void iwl_rfi_support_notif_handler(struct iwl_mvm *mvm,
-				   struct iwl_rx_cmd_buffer *rxb);
+void iwl_mvm_rfi_support_notif_handler(struct iwl_mvm *mvm,
+				       struct iwl_rx_cmd_buffer *rxb);
 
 static inline bool iwl_mvm_rfi_desense_supported(struct iwl_mvm *mvm)
 {
@@ -3081,20 +3090,12 @@ int iwl_mvm_set_hw_timestamp(struct ieee80211_hw *hw,
 			     struct cfg80211_set_hw_timestamp *hwts);
 int iwl_mvm_update_mu_groups(struct iwl_mvm *mvm, struct ieee80211_vif *vif);
 void iwl_mvm_set_twt_testmode(struct iwl_mvm *mvm);
-bool iwl_mvm_eval_dsm_rfi(struct iwl_mvm *mvm);
 bool iwl_mvm_enable_fils(struct iwl_mvm *mvm,
+			 struct ieee80211_vif *vif,
 			 struct ieee80211_chanctx_conf *ctx);
-bool iwl_mvm_is_ftm_responder_chanctx(struct iwl_mvm *mvm,
-				      struct ieee80211_chanctx_conf *ctx);
 
-static inline struct cfg80211_chan_def *
-iwl_mvm_chanctx_def(struct iwl_mvm *mvm, struct ieee80211_chanctx_conf *ctx)
-{
-	bool use_def = iwl_mvm_is_ftm_responder_chanctx(mvm, ctx) ||
-		iwl_mvm_enable_fils(mvm, ctx);
-
-	return use_def ? &ctx->def : &ctx->min_def;
-}
+struct cfg80211_chan_def *
+iwl_mvm_chanctx_def(struct iwl_mvm *mvm, struct ieee80211_chanctx_conf *ctx);
 
 void iwl_mvm_roc_duration_and_delay(struct ieee80211_vif *vif,
 				    u32 duration_ms,
@@ -3136,7 +3137,4 @@ iwl_mvm_send_ap_tx_power_constraint_cmd(struct iwl_mvm *mvm,
 					struct ieee80211_vif *vif,
 					struct ieee80211_bss_conf *bss_conf,
 					bool is_ap);
-
-void iwl_mvm_smps_workaround(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
-			     bool update);
 #endif /* __IWL_MVM_H__ */
