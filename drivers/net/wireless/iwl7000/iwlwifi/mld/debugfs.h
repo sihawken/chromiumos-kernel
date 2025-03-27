@@ -2,18 +2,23 @@
 /*
  * Copyright (C) 2024 Intel Corporation
  */
+#include "iface.h"
+#include "sta.h"
 
 #define MLD_DEBUGFS_OPEN_WRAPPER(name, buflen, argtype)			\
 struct dbgfs_##name##_data {						\
 	argtype *arg;							\
 	bool read_done;							\
 	ssize_t rlen;							\
-	char rbuf[buflen];						\
+	char buf[buflen];						\
 };									\
 static int _iwl_dbgfs_##name##_open(struct inode *inode,		\
 				    struct file *file)			\
 {									\
 	struct dbgfs_##name##_data *data;				\
+									\
+	if ((file->f_flags & O_ACCMODE) == O_RDWR)			\
+		return -EOPNOTSUPP;					\
 									\
 	data = kzalloc(sizeof(*data), GFP_KERNEL);			\
 	if (!data)							\
@@ -36,32 +41,14 @@ static ssize_t _iwl_dbgfs_##name##_read(struct file *file,		\
 	if (!data->read_done) {						\
 		data->read_done = true;					\
 		data->rlen = iwl_dbgfs_##name##_read(data->arg,		\
-						     sizeof(data->rbuf),\
-						     data->rbuf);	\
+						     sizeof(data->buf),\
+						     data->buf);	\
 	}								\
 									\
 	if (data->rlen < 0)						\
 		return data->rlen;					\
 	return simple_read_from_buffer(user_buf, count, ppos,		\
-				       data->rbuf, data->rlen);		\
-}
-
-#define MLD_DEBUGFS_WRITE_WRAPPER(name, buflen, argtype)		\
-static ssize_t _iwl_dbgfs_##name##_write(struct file *file,		\
-					 const char __user *user_buf,	\
-					 size_t count, loff_t *ppos)	\
-{									\
-	argtype *arg =							\
-		((struct dbgfs_##name##_data *)file->private_data)->arg;\
-	char buf[buflen] = {};						\
-	size_t buf_size = min(count, sizeof(buf) -  1);			\
-									\
-	if (copy_from_user(buf, user_buf, buf_size))			\
-		return -EFAULT;						\
-	if (*ppos)							\
-		return -EINVAL;						\
-									\
-	return iwl_dbgfs_##name##_write(arg, buf, buf_size);		\
+				       data->buf, data->rlen);		\
 }
 
 static int _iwl_dbgfs_release(struct inode *inode, struct file *file)
@@ -80,28 +67,6 @@ static const struct file_operations iwl_dbgfs_##name##_ops = {		\
 	.release = _iwl_dbgfs_release,					\
 }
 
-#define _MLD_DEBUGFS_WRITE_FILE_OPS(name, buflen, argtype)		\
-MLD_DEBUGFS_OPEN_WRAPPER(name, buflen, argtype)				\
-MLD_DEBUGFS_WRITE_WRAPPER(name, buflen, argtype)			\
-static const struct file_operations iwl_dbgfs_##name##_ops = {		\
-	.write = _iwl_dbgfs_##name##_write,				\
-	.open = _iwl_dbgfs_##name##_open,				\
-	.llseek = generic_file_llseek,					\
-	.release = _iwl_dbgfs_release,					\
-}
-
-#define _MLD_DEBUGFS_READ_WRITE_FILE_OPS(name, buflen, argtype)		\
-MLD_DEBUGFS_OPEN_WRAPPER(name, buflen, argtype)				\
-MLD_DEBUGFS_WRITE_WRAPPER(name, buflen, argtype)			\
-MLD_DEBUGFS_READ_WRAPPER(name)						\
-static const struct file_operations iwl_dbgfs_##name##_ops = {		\
-	.write = _iwl_dbgfs_##name##_write,				\
-	.read = _iwl_dbgfs_##name##_read,				\
-	.open = _iwl_dbgfs_##name##_open,				\
-	.llseek = generic_file_llseek,					\
-	.release = _iwl_dbgfs_release,					\
-}
-
 #define WIPHY_DEBUGFS_HANDLER_WRAPPER(name)				\
 static ssize_t iwl_dbgfs_##name##_write_handler(struct wiphy *wiphy,	\
 				       struct file *file, char *buf,	\
@@ -112,16 +77,33 @@ static ssize_t iwl_dbgfs_##name##_write_handler(struct wiphy *wiphy,	\
 	return iwl_dbgfs_##name##_write(mld, buf, count, data);		\
 }
 
-#define WIPHY_DEBUGFS_WRITE_WRAPPER(name, bufsz, objtype, mldtype)	\
+static inline struct iwl_mld *
+iwl_mld_from_link_sta(struct ieee80211_link_sta *link_sta)
+{
+	struct ieee80211_vif *vif =
+		iwl_mld_sta_from_mac80211(link_sta->sta)->vif;
+	return iwl_mld_vif_from_mac80211(vif)->mld;
+}
+
+static inline struct iwl_mld *
+iwl_mld_from_bss_conf(struct ieee80211_bss_conf *link)
+{
+	return iwl_mld_vif_from_mac80211(link->vif)->mld;
+}
+
+static inline struct iwl_mld *iwl_mld_from_vif(struct ieee80211_vif *vif)
+{
+	return iwl_mld_vif_from_mac80211(vif)->mld;
+}
+
+#define WIPHY_DEBUGFS_WRITE_WRAPPER(name, bufsz, objtype)		\
 WIPHY_DEBUGFS_HANDLER_WRAPPER(name)					\
 static ssize_t __iwl_dbgfs_##name##_write(struct file *file,		\
 					  const char __user *user_buf,	\
 					  size_t count, loff_t *ppos)	\
 {									\
 	struct ieee80211_##objtype *arg = file->private_data;		\
-	struct iwl_mld_##mldtype *mldobj =				\
-		iwl_mld_##mldtype##_from_mac80211(arg);			\
-	struct iwl_mld *mld = mldobj->mld;				\
+	struct iwl_mld *mld = iwl_mld_from_##objtype(arg);		\
 	char buf[bufsz] = {};						\
 									\
 	return wiphy_locked_debugfs_write(mld->wiphy, file,		\
@@ -131,16 +113,13 @@ static ssize_t __iwl_dbgfs_##name##_write(struct file *file,		\
 				arg);					\
 }
 
-#define _WIPHY_DEBUGFS_WRITE_FILE_OPS(name, bufsz, objtype, mldtype)	\
-	WIPHY_DEBUGFS_WRITE_WRAPPER(name, bufsz, objtype, mldtype)	\
+#define WIPHY_DEBUGFS_WRITE_FILE_OPS(name, bufsz, objtype)		\
+	WIPHY_DEBUGFS_WRITE_WRAPPER(name, bufsz, objtype)		\
 	static const struct file_operations iwl_dbgfs_##name##_ops = {	\
 		.write = __iwl_dbgfs_##name##_write,			\
 		.open = simple_open,					\
 		.llseek = generic_file_llseek,				\
 	}
-
-#define WIPHY_DEBUGFS_WRITE_FILE_OPS(name, bufsz, objtype)		\
-	_WIPHY_DEBUGFS_WRITE_FILE_OPS(name, bufsz, objtype, objtype)
 
 #define WIPHY_DEBUGFS_HANDLER_WRAPPER_MLD(name)				\
 static ssize_t iwl_dbgfs_##name##_write_handler(struct wiphy *wiphy,	\
@@ -152,25 +131,70 @@ static ssize_t iwl_dbgfs_##name##_write_handler(struct wiphy *wiphy,	\
 	return iwl_dbgfs_##name##_write(mld, buf, count);		\
 }
 
-#define WIPHY_DEBUGFS_WRITE_WRAPPER_MLD(name, bufsz)			\
+#define WIPHY_DEBUGFS_WRITE_WRAPPER_MLD(name)				\
 WIPHY_DEBUGFS_HANDLER_WRAPPER_MLD(name)					\
 static ssize_t __iwl_dbgfs_##name##_write(struct file *file,		\
 					  const char __user *user_buf,	\
 					  size_t count, loff_t *ppos)	\
 {									\
-	struct iwl_mld *mld = file->private_data;			\
-	char buf[bufsz] = {};						\
+	struct dbgfs_##name##_data *data = file->private_data;		\
+	struct iwl_mld *mld = data->arg;				\
 									\
 	return wiphy_locked_debugfs_write(mld->wiphy, file,		\
-				buf, sizeof(buf),			\
+				data->buf, sizeof(data->buf),		\
 				user_buf, count,			\
 				iwl_dbgfs_##name##_write_handler,	\
 				NULL);					\
 }
 
 #define WIPHY_DEBUGFS_WRITE_FILE_OPS_MLD(name, bufsz)			\
-	WIPHY_DEBUGFS_WRITE_WRAPPER_MLD(name, bufsz)			\
+	MLD_DEBUGFS_OPEN_WRAPPER(name, bufsz, struct iwl_mld)		\
+	WIPHY_DEBUGFS_WRITE_WRAPPER_MLD(name)				\
 	static const struct file_operations iwl_dbgfs_##name##_ops = {	\
 		.write = __iwl_dbgfs_##name##_write,			\
-		.open = simple_open,					\
+		.open = _iwl_dbgfs_##name##_open,			\
+		.llseek = generic_file_llseek,				\
+		.release = _iwl_dbgfs_release,				\
+	}
+
+#define WIPHY_DEBUGFS_READ_WRITE_FILE_OPS_MLD(name, bufsz)		\
+	MLD_DEBUGFS_OPEN_WRAPPER(name, bufsz, struct iwl_mld)		\
+	WIPHY_DEBUGFS_WRITE_WRAPPER_MLD(name)				\
+	MLD_DEBUGFS_READ_WRAPPER(name)					\
+	static const struct file_operations iwl_dbgfs_##name##_ops = {	\
+		.write = __iwl_dbgfs_##name##_write,			\
+		.read = _iwl_dbgfs_##name##_read,			\
+		.open = _iwl_dbgfs_##name##_open,			\
+		.llseek = generic_file_llseek,				\
+		.release = _iwl_dbgfs_release,				\
+	}
+
+#define WIPHY_DEBUGFS_WRITE_WRAPPER_IEEE80211(name, bufsz, objtype)	\
+WIPHY_DEBUGFS_HANDLER_WRAPPER(name)					\
+static ssize_t _iwl_dbgfs_##name##_write(struct file *file,		\
+					  const char __user *user_buf,	\
+					  size_t count, loff_t *ppos)	\
+{									\
+	struct dbgfs_##name##_data *data = file->private_data;		\
+	struct ieee80211_##objtype *arg = data->arg;			\
+	struct iwl_mld *mld = iwl_mld_from_##objtype(arg);		\
+	char buf[bufsz] = {};						\
+									\
+	return wiphy_locked_debugfs_write(mld->wiphy, file,		\
+				buf, sizeof(buf),			\
+				user_buf, count,			\
+				iwl_dbgfs_##name##_write_handler,	\
+				arg);					\
+}
+
+#define IEEE80211_WIPHY_DEBUGFS_READ_WRITE_FILE_OPS(name, bufsz, objtype) \
+	MLD_DEBUGFS_OPEN_WRAPPER(name, bufsz, struct ieee80211_##objtype) \
+	WIPHY_DEBUGFS_WRITE_WRAPPER_IEEE80211(name, bufsz, objtype)	  \
+	MLD_DEBUGFS_READ_WRAPPER(name)					  \
+	static const struct file_operations iwl_dbgfs_##name##_ops = {	  \
+		.write = _iwl_dbgfs_##name##_write,			  \
+		.read = _iwl_dbgfs_##name##_read,			  \
+		.open = _iwl_dbgfs_##name##_open,			  \
+		.llseek = generic_file_llseek,				  \
+		.release = _iwl_dbgfs_release,				  \
 	}

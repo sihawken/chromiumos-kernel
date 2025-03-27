@@ -23,6 +23,7 @@
 #include "fw/api/rx.h"
 #include "fw/api/rs.h"
 #include "fw/api/context.h"
+#include "fw/api/coex.h"
 
 #include "fw/dbg.h"
 
@@ -30,6 +31,11 @@
 #include "scan.h"
 #include "rx.h"
 #include "thermal.h"
+#include "low_latency.h"
+#include "constants.h"
+#include "rfi.h"
+#include "ptp.h"
+#include "time_sync.h"
 
 #define IWL_MLD_MAX_ADDRESSES		5
 
@@ -51,6 +57,8 @@
  * @monitor.ampdu_toggle: the state of the previous packet to track A-MPDU
  * @monitor.cur_aid: current association id tracked by the sniffer
  * @monitor.cur_bssid: current bssid tracked by the sniffer
+ * @monitor.p80: primary channel position relative to he whole bandwidth, in
+ * steps of 80 MHz
  * @fw_id_to_link_sta: maps a fw id of a sta to the corresponding
  *	ieee80211_link_sta. This is not cleaned up on restart since we want to
  *	preserve the fw sta ids during a restart (for SN/PN restoring).
@@ -58,6 +66,8 @@
  *	re-allocated during a restart, so make sure to free it in restart
  *	cleanup using iwl_mld_free_internal_sta
  * @netdetect: indicates the FW is in suspend mode with netdetect configured
+ * @p2p_device_vif: points to the p2p device vif if exists
+ * @bt_is_active: indicates that BT is active
  * @dev: pointer to device struct. For printing purposes
  * @trans: pointer to the transport layer
  * @cfg: pointer to the device configuration
@@ -102,8 +112,16 @@
  * @mcast_filter_cmd: pointer to the multicast filter command.
  * @mgmt_tx_ant: stores the last TX antenna index; used for setting
  *	TX rate_n_flags for non-STA mgmt frames (toggles on every TX failure).
+ * @low_latency: low-latency manager.
  * @tzone: thermal zone device's data
  * @cooling_dev: cooling device's related data
+ * @ibss_manager: in IBSS mode (only one vif can be active), indicates what
+ *	firmware indicated about having transmitted the last beacon, i.e.
+ *	being IBSS manager for that time and needing to respond to probe
+ *	requests
+ * @rfi: RFI data.
+ * @ptp_data: data of the PTP clock
+ * @time_sync: time sync data.
  */
 struct iwl_mld {
 	/* Add here fields that need clean up on restart */
@@ -117,6 +135,7 @@ struct iwl_mld {
 			bool on;
 			u32 ampdu_ref;
 			bool ampdu_toggle;
+			u8 p80;
 #ifdef CPTCFG_IWLWIFI_DEBUGFS
 			__le16 cur_aid;
 			u8 cur_bssid[ETH_ALEN];
@@ -125,6 +144,8 @@ struct iwl_mld {
 #ifdef CONFIG_PM_SLEEP
 		bool netdetect;
 #endif /* CONFIG_PM_SLEEP */
+		struct ieee80211_vif *p2p_device_vif;
+		bool bt_is_active;
 	);
 	struct ieee80211_link_sta __rcu *fw_id_to_link_sta[IWL_STATION_COUNT_MAX];
 	/* And here fields that survive a fw restart */
@@ -182,6 +203,10 @@ struct iwl_mld {
 	struct iwl_mcast_filter_cmd *mcast_filter_cmd;
 
 	u8 mgmt_tx_ant;
+
+	struct iwl_mld_low_latency low_latency;
+
+	bool ibss_manager;
 #ifdef CONFIG_THERMAL
 	struct thermal_zone_device *tzone;
 	struct iwl_mld_cooling_device cooling_dev;
@@ -192,12 +217,27 @@ struct iwl_mld {
 	/* counts the number of hcmd sent */
 	u32 hcmd_counter;
 #endif
+
+	struct iwl_mld_rfi rfi;
+
+	struct ptp_data ptp_data;
+
+	struct iwl_mld_time_sync_data __rcu *time_sync;
 };
 
 /* memset the part of the struct that requires cleanup on restart */
 #define CLEANUP_STRUCT(_ptr)                             \
 	memset((void *)&(_ptr)->zeroed_on_hw_restart, 0, \
 	       sizeof((_ptr)->zeroed_on_hw_restart))
+
+static inline void
+iwl_mld_cleanup_rfi(struct iwl_mld *mld)
+{
+	CLEANUP_STRUCT(&mld->rfi);
+
+	kfree(mld->rfi.fw_table);
+	mld->rfi.fw_table = NULL;
+}
 
 /* Cleanup function for struct iwl_mld_vif, will be called in restart */
 static inline void
@@ -206,7 +246,11 @@ iwl_cleanup_mld(struct iwl_mld *mld)
 	CLEANUP_STRUCT(mld);
 	CLEANUP_STRUCT(&mld->scan);
 
+	iwl_mld_cleanup_rfi(mld);
 	mld->fw_status.in_d3 = false;
+
+	iwl_mld_low_latency_restart_cleanup(mld);
+
 	/* Empty the list of async notification handlers so we won't process
 	 * notifications from the dead fw after the reconfig flow.
 	 */
@@ -333,6 +377,56 @@ iwl_mld_legacy_hw_idx_to_mac80211_idx(u32 rate_n_flags,
 
 extern const struct ieee80211_ops iwl_mld_hw_ops;
 
+/**
+ * enum iwl_rx_handler_context: context for Rx handler
+ * @RX_HANDLER_SYNC: this means that it will be called in the Rx path
+ *	which can't acquire the wiphy->mutex.
+ * @RX_HANDLER_ASYNC: If the handler needs to hold wiphy->mutex
+ *	(and only in this case!), it should be set as ASYNC. In that case,
+ *	it will be called from a worker with wiphy->mutex held.
+ */
+enum iwl_rx_handler_context {
+	RX_HANDLER_SYNC,
+	RX_HANDLER_ASYNC,
+};
+
+/**
+ * struct iwl_rx_handler: handler for FW notification
+ * @val_fn: input validation function.
+ * @sizes: an array that mapps a version to the expected size.
+ * @fn: the function is called when notification is handled
+ * @cmd_id: command id
+ * @n_sizes: number of elements in &sizes.
+ * @context: see &iwl_rx_handler_context
+ * @obj_type: the type of the object that this handler is related to.
+ *	See &iwl_mld_object_type. Use IWL_MLD_OBJECT_TYPE_NONE if not related.
+ * @cancel: function to cancel the notification. valid only if obj_type is not
+ *	IWL_MLD_OBJECT_TYPE_NONE.
+ */
+struct iwl_rx_handler {
+	union {
+		bool (*val_fn)(struct iwl_mld *mld, struct iwl_rx_packet *pkt);
+		const struct iwl_notif_struct_size *sizes;
+	};
+	void (*fn)(struct iwl_mld *mld, struct iwl_rx_packet *pkt);
+	u16 cmd_id;
+	u8 n_sizes;
+	u8 context;
+	enum iwl_mld_object_type obj_type;
+	bool (*cancel)(struct iwl_mld *mld, struct iwl_rx_packet *pkt,
+		       u32 obj_id);
+};
+
+/**
+ * struct iwl_notif_struct_size: map a notif ver to the expected size
+ *
+ * @size: the size to expect
+ * @ver: the version of the notification
+ */
+struct iwl_notif_struct_size {
+	u32 size:24, ver:8;
+};
+
 #define IWL_MLD_INVALID_FW_ID 0xff
 
 #define IWL_MLD_ALLOC_FN(_type, _mac80211_type)						\
@@ -341,11 +435,21 @@ iwl_mld_allocate_##_type##_fw_id(struct iwl_mld *mld,					\
 				 u8 *fw_id,				\
 				 struct ieee80211_##_mac80211_type *mac80211_ptr)	\
 {											\
-	for (int i = 0; i < ARRAY_SIZE(mld->fw_id_to_##_mac80211_type); i++) {		\
-		if (rcu_access_pointer(mld->fw_id_to_##_mac80211_type[i]))		\
+	u8 rand = IWL_MLD_DIS_RANDOM_FW_ID ? 0 : get_random_u8();			\
+	u8 arr_sz = ARRAY_SIZE(mld->fw_id_to_##_mac80211_type);				\
+	if (__builtin_types_compatible_p(typeof(*mac80211_ptr),				\
+					 struct ieee80211_link_sta))			\
+		arr_sz = mld->fw->ucode_capa.num_stations;				\
+	if (__builtin_types_compatible_p(typeof(*mac80211_ptr),				\
+					 struct ieee80211_bss_conf))			\
+		arr_sz = mld->fw->ucode_capa.num_links;					\
+	for (int i = 0; i < arr_sz; i++) {						\
+		u8 idx = (i + rand) % arr_sz;						\
+		if (rcu_access_pointer(mld->fw_id_to_##_mac80211_type[idx]))		\
 			continue;							\
-		*fw_id = i;								\
-		rcu_assign_pointer(mld->fw_id_to_##_mac80211_type[i], mac80211_ptr);	\
+		IWL_DEBUG_INFO(mld, "Allocated at index %d / %d\n", idx, arr_sz);	\
+		*fw_id = idx;								\
+		rcu_assign_pointer(mld->fw_id_to_##_mac80211_type[idx], mac80211_ptr);	\
 		return 0;								\
 	}										\
 	return -ENOSPC;									\
@@ -354,7 +458,7 @@ iwl_mld_allocate_##_type##_fw_id(struct iwl_mld *mld,					\
 static inline struct ieee80211_bss_conf *
 iwl_mld_fw_id_to_link_conf(struct iwl_mld *mld, u8 fw_link_id)
 {
-	if (IWL_FW_CHECK(mld, fw_link_id >= ARRAY_SIZE(mld->fw_id_to_bss_conf),
+	if (IWL_FW_CHECK(mld, fw_link_id >= mld->fw->ucode_capa.num_links,
 			 "Invalid fw_link_id: %d\n", fw_link_id))
 		return NULL;
 
@@ -408,5 +512,7 @@ static inline bool iwl_mld_error_before_recovery(struct iwl_mld *mld)
 	return mld->fw_status.in_hw_restart &&
 		!iwl_trans_fw_running(mld->trans);
 }
+
+int iwl_mld_tdls_sta_count(struct iwl_mld *mld);
 
 #endif /* __iwl_mld_h__ */
