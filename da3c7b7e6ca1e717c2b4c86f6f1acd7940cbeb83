@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b96ead60_0c929480",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-03-27T10:35:22Z",
+      "side": 1,
+      "message": "## patch set 34\n1) rebase to CL:6394565\n2) update dts CL:6132503\n3) remove test patch CL:10170143",
+      "revId": "da3c7b7e6ca1e717c2b4c86f6f1acd7940cbeb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
