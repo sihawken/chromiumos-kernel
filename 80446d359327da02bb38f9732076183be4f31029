@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "575de8ea_d78a8267",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek-mt8196.flavour.config",
+        "patchSetId": 14
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T08:16:16Z",
+      "side": 1,
+      "message": "debug config and driver should be splitted into separate patch(es) so we can handle and revert them individually.",
+      "revId": "80446d359327da02bb38f9732076183be4f31029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
