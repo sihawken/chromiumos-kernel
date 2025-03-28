@@ -23,6 +23,7 @@ properties:
       - mediatek,mt8188-vcodec-enc
       - mediatek,mt8192-vcodec-enc
       - mediatek,mt8195-vcodec-enc
+      - mediatek,mt8196-vcodec-enc
 
   reg:
     maxItems: 1
