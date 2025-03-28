@@ -14,3 +14,7 @@
 &spi_ap_fp {
 	status = "disabled";
 };
+
+&edp_tx {
+	swing-level = <3>;
+};
