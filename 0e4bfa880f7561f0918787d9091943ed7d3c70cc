@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f077c7d2_9606958b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-31T07:41:03Z",
+      "side": 1,
+      "message": "```suggestion\nmedia: mediatek: encoder: Add support for VCP encode process\n```",
+      "revId": "0e4bfa880f7561f0918787d9091943ed7d3c70cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
