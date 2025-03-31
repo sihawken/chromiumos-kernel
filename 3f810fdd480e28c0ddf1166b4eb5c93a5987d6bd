@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd5a1cb6_08214810",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-03-31T13:12:19Z",
+      "side": 1,
+      "message": "## patch set 35\n1) rebase to CL:6406734\n2) add scp driver and dts\n  CL:6414332 CL:6414551 CL:6414552\n3) move commit to dts tot\n  CL:6395657 CL:6253457 CL:6299680 CL:6253924\n  CL:6171911 CL:6253925 CL:6308386 CL:6390015\n4) add dt-bindings tot\n  CL:6414553 CL:6415353\n5) move commit to dt-bindings tot\n  CL:6132513 CL:6140050 CL:6140053 CL:6140056\n  CL:6415352\n6) refactor CL:6132503",
+      "revId": "3f810fdd480e28c0ddf1166b4eb5c93a5987d6bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
