@@ -1,0 +1,215 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a81abeb5_ce54ffc8",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-31T06:34:38Z",
+      "side": 1,
+      "message": "Precalculate the offset, and use switch-case instead.\n\nBetter yet, just make the function take the offset instead of a full pointer. This will also shorten the lines of the function calls.\n\n```suggestion\n\n\tfor (i \u003d 0; i \u003c op_num; i++) {\n\t\tptrdiff_t offset \u003d addr[i] - hw_logger_data-\u003eapu_logtop;\n\n\t\tswitch (offset) {\n\t\tcase APU_LOG_BUF_T_SIZE_OFF:\n\t\t\tsmc_op \u003d SMC_OP_APU_LOG_BUF_T_SIZE;\n\t\t\tbreak;\n\t\tcase APU_LOG_BUF_W_PTR_OFF:\n\t\t\tsmc_op \u003d SMC_OP_APU_LOG_BUF_W_PTR;\n\t\t\tbreak;\n\t\tcase APU_LOG_BUF_R_PTR_OFF:\n\t\t\tsmc_op \u003d SMC_OP_APU_LOG_BUF_R_PTR;\n\t\t\tbreak;\n\t\tcase APU_LOGTOP_CON_OFF:\n\t\t\tsmc_op \u003d SMC_OP_APU_LOG_BUF_CON;\n\t\t\tbreak;\n\t\tdefault:\n\t\t\tdev_err(dev, \"Unsupported offset: 0x%tx\", offset);\n\t\t\treturn -EINVAL;\n\t\t}\n\n\t\top |\u003d smc_op \u003c\u003c (8 * i);\n\t}\n```",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 2
+      },
+      "revId": "0618ba31e838e706c83c5aa689779c609bc5acab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "384f3e22_ff3a23fd",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-31T06:34:38Z",
+      "side": 1,
+      "message": "Since only one `op` is supported, just move that inline.\n\n```suggestion\n\tif (addr !\u003d hw_logger_data-\u003eapu_logtop + APU_LOG_BUF_R_PTR_OFF) {\n\t\tdev_err(dev, \"Not support addr: %p\", addr);\n\t\treturn -EINVAL;\n\t}\n\n\tspin_lock_irqsave(\u0026hw_logger_data-\u003esmc_spinlock, flags);\n\tarm_smccc_smc(MTK_SIP_APUSYS_CONTROL, MTK_APUSYS_KERNEL_OP_APUSYS_LOGTOP_REG_WRITE,\n\t\t      SMC_OP_APU_LOG_BUF_R_PTR, write_val, 0, 0, 0, 0, \u0026res);\n\tspin_unlock_irqrestore(\u0026hw_logger_data-\u003esmc_spinlock, flags);\n```",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 62
+      },
+      "revId": "0618ba31e838e706c83c5aa689779c609bc5acab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c335c9bc_423ab027",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-31T06:34:38Z",
+      "side": 1,
+      "message": "This should still be an error, no?",
+      "revId": "0618ba31e838e706c83c5aa689779c609bc5acab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8640bff_e1f63aa6",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-31T06:34:38Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 62
+      },
+      "revId": "0618ba31e838e706c83c5aa689779c609bc5acab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f81d2eae_deac6f4f",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-31T06:34:38Z",
+      "side": 1,
+      "message": "Drop extra space.\n\n```suggestion\n\treturn (unsigned long long)hw_logger_data-\u003ehw_log_buf.hw_log_buf_dma_addr;\n```",
+      "revId": "0618ba31e838e706c83c5aa689779c609bc5acab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ac5be55_da8cec07",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-31T06:34:38Z",
+      "side": 1,
+      "message": "Make it debug level. Use `dev_*()`.",
+      "revId": "0618ba31e838e706c83c5aa689779c609bc5acab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b09578e1_2cc1ea6f",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-31T06:34:38Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tdev_err(apu-\u003edev, \"mtk_apu_power_on_off fail(%d)\\n\", ret);\n```",
+      "revId": "0618ba31e838e706c83c5aa689779c609bc5acab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b74096ae_31b9e1e3",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-31T06:34:38Z",
+      "side": 1,
+      "message": "Check for error.",
+      "revId": "0618ba31e838e706c83c5aa689779c609bc5acab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e1d83fe_053ea1ab",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-31T06:34:38Z",
+      "side": 1,
+      "message": "Please use SoC-specific compatible string.\n```suggestion\n\t{ .compatible \u003d \"mediatek,mt8196-apusys-hw-logger\"},\n```",
+      "revId": "0618ba31e838e706c83c5aa689779c609bc5acab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5fbf43e_4e8b7c95",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-31T06:34:38Z",
+      "side": 1,
+      "message": "Please prefix these symbols with `mtk_apu`.",
+      "range": {
+        "startLine": 1152,
+        "startChar": 0,
+        "endLine": 1155,
+        "endChar": 32
+      },
+      "revId": "0618ba31e838e706c83c5aa689779c609bc5acab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "494704eb_d3b5027c",
+        "filename": "include/linux/remoteproc/mtk_apu_hw_logger.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-31T06:34:38Z",
+      "side": 1,
+      "message": "The HW logger code is internal to the remoteproc driver; there is no need to make it global. Please move this file under the remoteproc driver directory.",
+      "revId": "0618ba31e838e706c83c5aa689779c609bc5acab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
