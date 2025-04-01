@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb57fcdd_3419569c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-01T14:07:28Z",
+      "side": 1,
+      "message": "## patch set 36\n1) rebase to CL:6406019\n2) add venc vdec:\nCL:6420113 CL:6420114 CL:6419232 CL:6419233 CL:6419234\n3) add vdec tot: CL:6419231 CL:6419235",
+      "revId": "e676f89602816d748a573f4f98bfccf9d828ad13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
