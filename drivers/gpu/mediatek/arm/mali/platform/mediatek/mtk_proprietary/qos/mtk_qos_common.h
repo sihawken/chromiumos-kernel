@@ -16,10 +16,14 @@ struct mtk_qos_soc {
 struct mtk_qos {
 	struct device *dev;
 	const struct mtk_qos_soc *soc;
+	int scmi_qos_id;
+	int qos_sspm_ready;
+	struct scmi_tinysys_info_st *tinfo;
+	struct mutex qos_ipi_mutex;
 };
 
 int mtk_qos_probe(struct platform_device *pdev, const struct mtk_qos_soc *soc);
-void qos_ipi_init(struct mtk_qos *qos);
-struct device *qos_get_device(void);
+int qos_ipi_init(struct mtk_qos *qos);
+struct mtk_qos *qos_get_handle(void);
 
 #endif

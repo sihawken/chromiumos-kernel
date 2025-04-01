@@ -10,57 +10,60 @@
 #include "mtk_qos_common.h"
 #include "mtk_qos_ipi.h"
 
-static struct device *qos_device;
+static struct mtk_qos *qos;
 
-struct device *qos_get_device(void)
+struct mtk_qos *qos_get_handle(void)
 {
-	return qos_device;
+	return qos;
 }
 
 int mtk_qos_probe(struct platform_device *pdev, const struct mtk_qos_soc *soc)
 {
-	struct resource *res;
-	struct mtk_qos *qos;
-	struct device_node *node = pdev->dev.of_node;
-	unsigned int qos_enable;
 	int ret;
+	struct device_node *node = pdev->dev.of_node;
+	unsigned int qos_enable = 0;
 
-	qos_device = &pdev->dev;
+	if (!pdev)
+		return -EINVAL;
 
 	qos = devm_kzalloc(&pdev->dev, sizeof(*qos), GFP_KERNEL);
 	if (!qos)
 		return -ENOMEM;
 
+	platform_set_drvdata(pdev, qos);
+
 	qos->soc = of_device_get_match_data(&pdev->dev);
 	if (!qos->soc)
 		return -EINVAL;
 
-	ret = of_property_read_u32(node, "mediatek,enable", &qos_enable);
-	if (!ret)
-		dev_info(&pdev->dev, "mtkqos: dts enable = %d\n", qos_enable);
+	if (!of_property_read_u32(node, "mediatek,enable", &qos_enable))
+		dev_info(&pdev->dev, "@%s: dts enable: %d", __func__,
+			 qos_enable);
 	else {
-		ret = of_property_read_u32(node, "mediatek,qos_enable",
-					   &qos_enable);
-		if (!ret)
-			dev_info(&pdev->dev, "mtkqos: dts qos enable = %d\n",
-				 qos_enable);
+		if (!of_property_read_u32(node, "mediatek,qos_enable",
+					  &qos_enable))
+			dev_info(&pdev->dev, "@%s: dts qos enable: %d",
+				 __func__, qos_enable);
 		else {
-			dev_info(&pdev->dev, "mtkqos: default enable\n");
+			dev_info(&pdev->dev, "@%s: default enable", __func__);
 			qos_enable = 1;
 		}
 	}
 
+	if (!qos_enable) {
+		dev_err(&pdev->dev, "@%s: gpu qos is not enable", __func__);
+		return -EINVAL;
+	}
+
 	qos->soc = soc;
 	qos->dev = &pdev->dev;
+	mutex_init(&qos->qos_ipi_mutex);
 
-	if (qos_enable)
-		qos_ipi_init(qos);
+	ret = qos_ipi_init(qos);
 
-	platform_set_drvdata(pdev, qos);
-	dev_info(&pdev->dev, "mtkqos:%s done (qos_enable=%d)\n", __func__,
-		 qos_enable);
-	return 0;
+	dev_info(&pdev->dev, "@%s: done (qos_ipi_init: %d)", __func__, ret);
+	return ret;
 }
 
 MODULE_LICENSE("GPL");
-MODULE_DESCRIPTION("MediaTek QoS driver");
+MODULE_DESCRIPTION("MediaTek GPU QoS driver");
