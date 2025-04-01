@@ -33,6 +33,23 @@
       "message": "As per F2F discussion let\u0027s land this temporary hack to unblock the testing and work on scoping proper solution with drm follower infrastructure.",
       "revId": "db96e7ec360aebc315d28d3f752a79ce238c3cde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e4322c_177c8eb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2025-04-01T16:31:04Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8718814759895776033) is being automatically retried for the following reasons:\n- Some tests are now retryable:strongbad-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "db96e7ec360aebc315d28d3f752a79ce238c3cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
