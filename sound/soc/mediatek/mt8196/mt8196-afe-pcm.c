@@ -669,7 +669,7 @@ static struct snd_soc_dai_driver mt8196_memif_dai_driver[] = {
 		.capture = {
 			.stream_name = "UL_CM0",
 			.channels_min = 1,
-			.channels_max = 8,
+			.channels_max = 3,
 			.rates = MTK_PCM_RATES,
 			.formats = MTK_PCM_FORMATS,
 		},
