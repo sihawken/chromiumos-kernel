@@ -7,7 +7,11 @@
 #include "mt8186-corsola-ponyta360.dtsi"
 
 / {
-	model = "Google Ponyta sku65536/unprovisioned board";
-	compatible = "google,ponyta-sku65536", "google,ponyta-sku65537",
-		     "google,ponyta-sku2147483647", "google,ponyta", "mediatek,mt8186";
+	model = "Google Ponyta sku65536 board";
+	compatible = "google,ponyta-sku65536", "google,ponyta",
+				 "mediatek,mt8186";
+};
+
+&mt6366codec {
+	mediatek,dmic-mode = <1>; /* one-wires */
 };
