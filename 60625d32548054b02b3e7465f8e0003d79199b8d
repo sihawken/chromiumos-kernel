@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44dd577f_13e34e78",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-dev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2025-04-01T08:02:37Z",
+      "side": 1,
+      "message": "I guess we don\u0027t need this if statement right? dfmt-\u003efmt-\u003eext_data will be 0 for other formats, we can just add it to the calculation above.",
+      "range": {
+        "startLine": 246,
+        "startChar": 2,
+        "endLine": 246,
+        "endChar": 61
+      },
+      "revId": "60625d32548054b02b3e7465f8e0003d79199b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
