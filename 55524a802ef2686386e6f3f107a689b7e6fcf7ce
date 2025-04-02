@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07850a3d_9631d231",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-04-02T01:40:58Z",
+      "side": 1,
+      "message": "move to start of the function.",
+      "range": {
+        "startLine": 745,
+        "startChar": 0,
+        "endLine": 748,
+        "endChar": 18
+      },
+      "revId": "55524a802ef2686386e6f3f107a689b7e6fcf7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99d2318_7c582174",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 6292,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-04-02T01:40:58Z",
+      "side": 1,
+      "message": "other IC without this setting (min means 0) will fail to check mode",
+      "range": {
+        "startLine": 6291,
+        "startChar": 0,
+        "endLine": 6292,
+        "endChar": 21
+      },
+      "revId": "55524a802ef2686386e6f3f107a689b7e6fcf7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
