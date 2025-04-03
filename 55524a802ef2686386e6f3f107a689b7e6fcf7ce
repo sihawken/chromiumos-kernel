@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3361ce08_ddab8b15",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-04-03T01:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07850a3d_9631d231",
+      "range": {
+        "startLine": 745,
+        "startChar": 0,
+        "endLine": 748,
+        "endChar": 18
+      },
+      "revId": "55524a802ef2686386e6f3f107a689b7e6fcf7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca054354_11646f88",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-04-03T01:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b8409aa_327f3b4f",
+      "range": {
+        "startLine": 746,
+        "startChar": 0,
+        "endLine": 748,
+        "endChar": 18
+      },
+      "revId": "55524a802ef2686386e6f3f107a689b7e6fcf7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ea1a8bd_eb621b53",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-04-02T06:15:44Z",
       "side": 1,
       "message": "move to start\nremove useless ()",
+      "range": {
+        "startLine": 4393,
+        "startChar": 0,
+        "endLine": 4397,
+        "endChar": 0
+      },
+      "revId": "55524a802ef2686386e6f3f107a689b7e6fcf7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cb75ba4_ba0a6a62",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 4397,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-04-03T01:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ea1a8bd_eb621b53",
       "range": {
         "startLine": 4393,
         "startChar": 0,
