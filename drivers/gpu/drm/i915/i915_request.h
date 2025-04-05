@@ -138,6 +138,11 @@ enum {
 	I915_FENCE_FLAG_BOOST,
 };
 
+enum i915_lock_flags {
+	I915_LOCK_FLAGS_CLEARED,
+	I915_LOCK_FLAGS_REQ_RECURSION,
+};
+
 /**
  * Request queue structure.
  *
@@ -160,7 +165,9 @@ enum {
  */
 struct i915_request {
 	struct dma_fence fence;
-	spinlock_t lock;
+	spinlock_t __lock;
+	struct task_struct *lock_owner;
+	u32 lock_flags;
 
 	/**
 	 * Context and ring buffer related to this request
@@ -294,6 +301,111 @@ struct i915_request {
 		unsigned long delay;
 	} mock;)
 };
+
+#define i915_lockdep_assert_held(r)	lockdep_assert_held(&(r)->__lock)
+
+static inline void __i915_lock_acquire(struct i915_request *req)
+{
+	i915_lockdep_assert_held(req);
+	WARN_ON_ONCE(req->lock_owner != NULL);
+	req->lock_owner = current;
+}
+
+static inline void __i915_lock_release(struct i915_request *req)
+{
+	i915_lockdep_assert_held(req);
+	req->lock_owner = NULL;
+}
+
+static inline void i915_request_nested_lock(struct i915_request *req)
+{
+	/*
+	 * This looks racy, but in fact it's totally fine.  Under no
+	 * circumstances current can concurrently become an owner of
+	 * this lock, nor can current unlock this req on some other
+	 * CPU.  And we only need to know if current is already owns
+	 * this lock (which would require __i915_lock_acquire()) or
+	 * not.
+	 */
+	if (req->lock_owner == current) {
+		req->lock_flags |= I915_LOCK_FLAGS_REQ_RECURSION;
+		return;
+	}
+
+	spin_lock_nested(&req->__lock, SINGLE_DEPTH_NESTING);
+}
+
+static inline void i915_request_nested_unlock(struct i915_request *req)
+{
+	if (req->lock_flags & I915_LOCK_FLAGS_REQ_RECURSION) {
+		req->lock_flags &= ~I915_LOCK_FLAGS_REQ_RECURSION;
+		return;
+	}
+
+	spin_unlock(&req->__lock);
+}
+
+#define i915_request_lock(rq)					\
+	do {							\
+		spin_lock(&(rq)->__lock);			\
+		__i915_lock_acquire((rq));			\
+	} while (0)
+
+#define i915_request_unlock(rq)					\
+	do {							\
+		__i915_lock_release((rq));			\
+		spin_unlock(&(rq)->__lock);			\
+	} while (0)
+
+#define i915_request_lock_irqsave(rq, f)			\
+	do {							\
+		spin_lock_irqsave(&(rq)->__lock, (f));		\
+		__i915_lock_acquire((rq));			\
+	} while (0)
+
+#define i915_request_trylock_irqsave(rq, f)			\
+({								\
+	int __locked;						\
+	__locked = spin_trylock_irqsave(&(rq)->__lock, (f));	\
+	if (__locked)						\
+		__i915_lock_acquire((rq));			\
+	__locked;						\
+})
+
+#define i915_request_unlock_irqrestore(rq, f)			\
+	do {							\
+		__i915_lock_release((rq));			\
+		spin_unlock_irqrestore(&(rq)->__lock, (f));	\
+	} while (0)
+
+#define i915_request_lock_irq(rq)				\
+	do {							\
+		spin_lock_irq(&(rq)->__lock);			\
+		__i915_lock_acquire((rq));			\
+	} while (0)
+
+#define i915_request_unlock_irq(rq)				\
+	do {							\
+		__i915_lock_release((rq));			\
+		spin_unlock_irq(&(rq)->__lock);			\
+	} while (0)
+
+static inline void i915_request_fence_signal(struct i915_request *req)
+{
+	unsigned long flags;
+
+	/*
+	 * We cannot let dma code lock fence->lock internally because
+	 * fence->lock is basically request->lock, which we need to
+	 * track ownership of.  Workaround by locking (the same)
+	 * lock via request and mark our ownership.
+	 */
+	spin_lock_irqsave(&req->__lock, flags);
+	__i915_lock_acquire(req);
+	dma_fence_signal_locked(&req->fence);
+	__i915_lock_release(req);
+	spin_unlock_irqrestore(&req->__lock, flags);
+}
 
 #define I915_FENCE_GFP (GFP_KERNEL | __GFP_RETRY_MAYFAIL | __GFP_NOWARN)
 
