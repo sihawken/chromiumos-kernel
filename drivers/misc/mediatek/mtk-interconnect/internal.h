@@ -2,6 +2,9 @@
 /*
  * Interconnect framework internal structs
  *
+ * Copyright (c) 2019, Linaro Ltd.
+ * Author: Georgi Djakov <georgi.djakov@linaro.org>
+ *
  * Copyright (c) 2025 MediaTek Inc.
  */
 

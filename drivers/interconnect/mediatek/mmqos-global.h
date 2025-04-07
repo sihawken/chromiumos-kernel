@@ -10,10 +10,9 @@ extern u32 log_level;
 
 #define mmqos_dbg(dev, level, fmt, args...)                                      \
 	do {                                                                     \
-		u32 _lvl = (level);                                              \
-		if (log_level & 1 << _lvl)                                       \
+		if (log_level & 1 << (level))                                    \
 			dev_err(dev, "[mmqos dbg]level=%d %s(),%d: " fmt "\n",   \
-				_lvl, __func__, __LINE__, ##args);               \
+				(level), __func__, __LINE__, ##args);            \
 	} while (0)
 
 #define mmqos_err(dev, fmt, args...) \
@@ -38,11 +37,11 @@ enum mmqos_state_level {
 };
 
 enum mmqos_log_level {
-	log_bw = 0,
-	log_comm_freq,
-	log_v2_dbg,
-	log_vcp_pwr,
-	log_ipi,
-	log_debug,
+	LOG_BW = 0,
+	LOG_COMM_FREQ,
+	LOG_V2_DBG,
+	LOG_VCP_PWR,
+	LOG_IPI,
+	LOG_DEBUG,
 };
 #endif /* MMQOS_GLOBAL_H */

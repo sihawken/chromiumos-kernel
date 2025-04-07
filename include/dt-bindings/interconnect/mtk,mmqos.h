@@ -15,16 +15,16 @@
 #define MTK_MMQOS_NODE_LARB_PORT	(0x4)
 
 #define SLAVE_COMMON(common) \
-	((MTK_MMQOS_NODE_COMMON << 16) | ((common) & 0xffff))
+	((MTK_MMQOS_NODE_COMMON << 16) | ((common) & GENMASK(15, 0)))
 
 #define MASTER_COMMON_PORT(common, port) \
 	((MTK_MMQOS_NODE_COMMON_PORT << 16) | \
-	(((common) & 0xff) << 8) | ((port) & 0xff))
+	(((common) & GENMASK(7, 0)) << 8) | ((port) & GENMASK(7, 0)))
 
 #define SLAVE_LARB(larb) \
-	((MTK_MMQOS_NODE_LARB << 16) | ((larb) & 0xffff))
+	((MTK_MMQOS_NODE_LARB << 16) | ((larb) & GENMASK(15, 0)))
 
 #define MASTER_LARB_PORT(port) \
-	((MTK_MMQOS_NODE_LARB_PORT << 16) | ((port) & 0xffff))
+	((MTK_MMQOS_NODE_LARB_PORT << 16) | ((port) & GENMASK(15, 0)))
 
 #endif
