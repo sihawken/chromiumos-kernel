@@ -16,6 +16,23 @@
       "message": "1) rebase to CL:6420171\n2) fix unresolved comments:\nCL:6253460, CL:6140074, CL:6140071, CL:6181829, CL:6140076",
       "revId": "e65102d04da98865dd69ec15028a62882c25e8a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20af61b4_416f5457",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-07T12:58:33Z",
+      "side": 1,
+      "message": "## patch set 38\n1) rebase to CL:6420171\n2) fix unresolved comments:\nCL:6253460, CL:6140074, CL:6140071, CL:6181829, CL:6140076",
+      "revId": "e65102d04da98865dd69ec15028a62882c25e8a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
