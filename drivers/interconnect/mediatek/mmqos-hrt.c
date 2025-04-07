@@ -24,12 +24,6 @@
 #define DIVIDE_RATIO(value)              ((value) / 1000)
 
 static bool disp_report_bw;
-static u32 mmqos_log_hrt_level;
-
-enum mmqos_log_hrt_level {
-	log_hrt_bw = 0,
-};
-
 static int hrt_ftrace_ena;
 
 static void record_hrt_bw(u32 avail_bw, struct mtk_mmqos *mmqos)
@@ -41,7 +35,7 @@ static void record_hrt_bw(u32 avail_bw, struct mtk_mmqos *mmqos)
 
 	mutex_lock(&rec->lock);
 	idx = rec->idx;
-	pre_idx = (idx - 1) % RECORD_NUM;
+	pre_idx = (idx + RECORD_NUM - 1) % RECORD_NUM;
 	if (rec->avail_hrt[pre_idx] != avail_bw) {
 		rec->time[idx] = sched_clock();
 		rec->avail_hrt[idx] = avail_bw;
@@ -52,20 +46,27 @@ static void record_hrt_bw(u32 avail_bw, struct mtk_mmqos *mmqos)
 
 s32 mtk_mmqos_get_avail_hrt_bw(enum hrt_type type)
 {
-	struct mtk_mmqos *mmqos = NULL;
+	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
 	struct mmqos_hrt *hrt = NULL;
 	u32 i, used_bw = 0;
 	u32 result = 0;
 
-	mmqos = mtk_mmqos_get_drv_data();
+	if (type >= HRT_TYPE_NUM) {
+		mmqos_err(mmqos->dev, "invalid type:%d.", type);
+		return -ENOENT;
+	}
+
 	if (IS_ERR_OR_NULL(mmqos)) {
-		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		mmqos_err(mmqos->dev, "not ready.");
 		return -ENOENT;
 	}
 
 	hrt = mmqos->hrt;
-	if (!hrt)
+	if (!hrt) {
+		mmqos_err(mmqos->dev, "invalid hrt.");
 		return -ENOENT;
+	}
+
 
 	for (i = 0; i < HRT_TYPE_NUM; i++) {
 		if (i != type)
@@ -107,7 +108,7 @@ s32 mtk_mmqos_set_hrt_bw(enum hrt_type type, u32 bw)
 
 	if (mmqos->hrt->hrt_bw[type] != bw) {
 		mmqos->hrt->hrt_bw[type] = bw;
-		mmqos_dbg(mmqos->dev, log_hrt_bw, "type=%d bw=%d\n", type, bw);
+		mmqos_dbg(mmqos->dev, LOG_BW, "type=%d bw=%d\n", type, bw);
 		if (hrt_ftrace_ena)
 			trace_mmqos__total_hrt_bw(type, bw);
 	}
@@ -138,18 +139,6 @@ s32 mtk_mmqos_get_hrt_ratio(enum hrt_type type)
 	return mmqos->hrt->hrt_ratio[type];
 }
 EXPORT_SYMBOL_GPL(mtk_mmqos_get_hrt_ratio);
-
-void mtk_mmqos_init_hrt(struct mmqos_hrt *hrt)
-{
-	if (!hrt)
-		return;
-
-	mutex_init(&hrt->hrt_rec.lock);
-}
-EXPORT_SYMBOL_GPL(mtk_mmqos_init_hrt);
-
-module_param(mmqos_log_hrt_level, uint, 0644);
-MODULE_PARM_DESC(mmqos_log_hrt_level, "mmqos hrt log level");
 
 module_param(hrt_ftrace_ena, uint, 0644);
 MODULE_PARM_DESC(hrt_ftrace_ena, "hrt ftrace enable");

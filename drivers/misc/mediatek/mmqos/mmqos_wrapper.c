@@ -2,6 +2,7 @@
 /*
  * Copyright (C) 2025 MediaTek Inc.
  */
+
 #include <linux/clk.h>
 #include <linux/device.h>
 #include <linux/err.h>
@@ -11,8 +12,10 @@
 
 #include "mmqos_wrapper.h"
 
-#define COMP_BW_UPDATE(bw_value)   ((bw_value) * 7 / 10)
-#define UT_MAX_REQUEST             (6)
+#define COMP_BW_UPDATE(bw_value)        ((bw_value) * 7 / 10)
+#define UT_MAX_REQUEST                  (6)
+#define PORT_VIRTUAL_DISP               SLAVE_LARB(12)
+#define PORT_VIRTUAL_CCU_COMMON         SLAVE_LARB(13)
 
 static DEFINE_MUTEX(bw_mutex);
 

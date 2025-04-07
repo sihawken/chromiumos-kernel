@@ -1,17 +1,14 @@
-/* SPDX-License-Identifier: GPL-2.0 OR BSD-2-Clause */
+/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
 /*
- * Copyright (c) 2025 MediaTek Inc.
- * Author: Echo.Zhang <echo.zhang@mediatek.com>
+ * Copyright (c) 2023 MediaTek Inc.
+ * Author: Mingyuan Ma <mingyuan.ma@mediatek.com>
  */
 
-#ifndef __DTS_IOMMU_PORT_MT8196_H__
-#define __DTS_IOMMU_PORT_MT8196_H__
+#ifndef _DTS_IOMMU_PORT_MT8196_H_
+#define _DTS_IOMMU_PORT_MT8196_H_
 
-#include <dt-bindings/memory/mtk-memory-port.h>
-
-#define MTK_M4U_PORT_ID(tab, dom, larb, port)  ((((tab) & 0x3) << 20) | (((dom) & 0xf) << 16) |\
-						(((larb) & 0x3f) << 5) | ((port) & 0x1f))
-
+#define MTK_M4U_PORT_ID(tab, dom, larb, port)	(((tab & 0x3) << 20) | ((dom & 0xf) << 16) |\
+						((larb & 0x3f) << 5) | (port & 0x1f))
 #define MTK_SMMU_PORT_ID(larb, port)		(MTK_M4U_PORT_ID(0, 0, larb, port))
 
 /* Larb0 -- 13 */

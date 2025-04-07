@@ -20,6 +20,7 @@ static DEFINE_MUTEX(mmqos_vcp_pwr_mutex);
 static DEFINE_MUTEX(mmqos_vcp_ipi_mutex);
 
 #define MAX_RETRY_COUNT            (100)
+#define MAX_RETRY_COUNT_WAIT_VCP   (1000)
 
 static int vcp_mmqos_log;
 static int vcp_smi_log;
@@ -57,7 +58,7 @@ bool mmqos_is_init_done(void)
 }
 EXPORT_SYMBOL_GPL(mmqos_is_init_done);
 
-int mmqos_vcp_ipi_send(const u8 func, const u8 idx, u32 *data)
+int mmqos_vcp_ipi_send(enum ipi_func_id func, const u8 idx, u32 *data)
 {
 	struct mmqos_ipi_data slot = {func, idx, 0, 0};
 	struct mtk_ipi_device *vcp_ipi_dev;
@@ -77,7 +78,7 @@ int mmqos_vcp_ipi_send(const u8 func, const u8 idx, u32 *data)
 		return -ENODEV;
 
 	slot.ack = (mmqos->mmqos_memory_iova) >> 32;
-	slot.base = (u32)(mmqos->mmqos_memory_iova);
+	slot.base = mmqos->mmqos_memory_iova & GENMASK(31, 0);
 
 	vcp_device = mmqos->vcp_device;
 	mmqos_state = mmqos->mmqos_state;
@@ -96,6 +97,9 @@ int mmqos_vcp_ipi_send(const u8 func, const u8 idx, u32 *data)
 		break;
 	case FUNC_SYNC_STATE:
 		/* change mmqos_state by adb command, should trigger sync state */
+		break;
+	default:
+		mmqos_err(mmqos->dev, "Unhandled enum value: %d\n", func);
 		break;
 	}
 
@@ -165,7 +169,7 @@ ipi_send_end:
 			  ret, retry, mmqos->mmqos_vcp_cb_ready, *(u64 *)&slot,
 			  mmqos->vcp_power, val);
 	else
-		mmqos_dbg(mmqos->dev, log_ipi,
+		mmqos_dbg(mmqos->dev, LOG_IPI,
 			  "ret:%d rty:%d cb_rdy:%d slot:%#llx power:%d func:%#x",
 			  ret, retry, mmqos->mmqos_vcp_cb_ready,
 			  *(u64 *)&slot, mmqos->vcp_power, val);
@@ -220,7 +224,7 @@ enable_vcp_end:
 		mmqos_err(mmqos->dev, "ret:%d enable:%d vcp_power:%d",
 			  ret, enable, mmqos->vcp_power);
 	else
-		mmqos_dbg(mmqos->dev, log_vcp_pwr, "ret:%d enable:%d vcp_power:%d",
+		mmqos_dbg(mmqos->dev, LOG_VCP_PWR, "ret:%d enable:%d vcp_power:%d",
 			  ret, enable, mmqos->vcp_power);
 
 	mutex_unlock(&mmqos_vcp_pwr_mutex);
@@ -241,7 +245,7 @@ static int mmqos_vcp_notifier_callback(struct notifier_block *nb, unsigned long 
 
 	switch (action) {
 	case VCP_EVENT_READY:
-		mmqos_dbg(mmqos->dev, log_bw,
+		mmqos_dbg(mmqos->dev, LOG_BW,
 			  "receive VCP_EVENT_READY IPI_SYNC_FUNC=%#x IPI_SYNC_DATA=%#x",
 			  readl(MEM_IPI_SYNC_FUNC), readl(MEM_IPI_SYNC_DATA));
 		mmqos_vcp_ipi_send(FUNC_MMQOS_INIT, 0, NULL);
@@ -260,7 +264,6 @@ int mmqos_vcp_init_thread(void *data)
 {
 	struct platform_device *pdev = data;
 	struct mtk_mmqos *mmqos = NULL;
-	int retry_cnt = 10000;
 	phandle  vcp_phandle;
 	u32 mmqos_state;
 	int retry = 0;
@@ -273,7 +276,7 @@ int mmqos_vcp_init_thread(void *data)
 
 	mmqos_state = mmqos->mmqos_state;
 	while (request_module("mtk-vcp")) {
-		if (++retry > retry_cnt) {
+		if (++retry > MAX_RETRY_COUNT_WAIT_VCP) {
 			mmqos_err(mmqos->dev, "failed to load mtk-vcp module");
 			return -ENODEV;
 		}
@@ -317,7 +320,7 @@ int mmqos_vcp_init_thread(void *data)
 
 	mmqos->mmqos_vcp_init_done = true;
 
-	mmqos_dbg(mmqos->dev, log_bw, "shared memory iova:%pa pa:%pa va:%#lx init_done:%d",
+	mmqos_dbg(mmqos->dev, LOG_BW, "shared memory iova:%pa pa:%pa va:%#lx init_done:%d",
 		  &mmqos->mmqos_memory_iova, &mmqos->mmqos_memory_pa,
 		  (unsigned long)mmqos->mmqos_memory_va, mmqos->mmqos_vcp_init_done);
 
@@ -345,14 +348,13 @@ int mmqos_get_vcp_mmqos_log(char *buf, const struct kernel_param *kp)
 
 int mmqos_set_vcp_mmqos_log(const char *val, const struct kernel_param *kp)
 {
-	struct mtk_mmqos *mmqos = NULL;
+	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
 	u32 mmqos_state;
 	u32 log = 0;
 	int ret;
 
-	mmqos = mtk_mmqos_get_drv_data();
 	if (IS_ERR_OR_NULL(mmqos)) {
-		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		mmqos_dbg(mmqos->dev, LOG_BW, "not ready");
 		return 0;
 	}
 
@@ -397,14 +399,13 @@ int mmqos_get_vcp_smi_log(char *buf, const struct kernel_param *kp)
 
 int mmqos_set_vcp_smi_log(const char *val, const struct kernel_param *kp)
 {
-	struct mtk_mmqos *mmqos = NULL;
+	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
 	u32 mmqos_state;
 	u32 log = 0;
 	int ret;
 
-	mmqos = mtk_mmqos_get_drv_data();
 	if (IS_ERR_OR_NULL(mmqos)) {
-		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		mmqos_dbg(mmqos->dev, LOG_BW, "not ready");
 		return 0;
 	}
 

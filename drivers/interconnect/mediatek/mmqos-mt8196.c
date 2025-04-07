@@ -107,7 +107,7 @@ static const struct mtk_node_desc node_descs_mt8196[] = {
 	DEFINE_MNODE(larb27,  SLAVE_LARB(27), 0,   false, 0x0, MASTER_COMMON_PORT(1, 6)),
 	DEFINE_MNODE(larb29,  SLAVE_LARB(29), 0,   false, 0x0, MASTER_COMMON_PORT(1, 6)),
 	DEFINE_MNODE(larb14,  SLAVE_LARB(14), 0,   false, 0x0, MASTER_COMMON_PORT(1, 7)),
-	DEFINE_MNODE(larb30,  SLAVE_LARB(30), 0,   false, 0x0, MASTER_COMMON_PORT(1, 7)), //CCU
+	DEFINE_MNODE(larb30,  SLAVE_LARB(30), 0,   false, 0x0, MASTER_COMMON_PORT(1, 7)),
 	/* LARB0 */
 	DEFINE_MNODE(larb0_0,
 		     MASTER_LARB_PORT(SMMU_L0_P0_OVL_RDMA2_HDR), 7, false, 0x0, SLAVE_LARB(0)),

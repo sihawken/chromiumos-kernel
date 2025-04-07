@@ -2,8 +2,11 @@
 /*
  * Interconnect framework core driver
  *
+ * Copyright (c) 2017-2019, Linaro Ltd.
+ * Author: Georgi Djakov <georgi.djakov@linaro.org>
+ *
  * Copyright (c) 2025 MediaTek Inc.
- */
+*/
 
 #include <linux/debugfs.h>
 #include <linux/device.h>
