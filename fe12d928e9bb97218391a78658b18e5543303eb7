@@ -16,6 +16,24 @@
       "message": "only mention dedede here since nissa is on kernel 6.6\n```suggestion\nTEST\u003dverify suite:wifi_matfunc and suite:wifi_perf on dedede\n```",
       "revId": "fe12d928e9bb97218391a78658b18e5543303eb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "389794ac_8e8e9064",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1359130
+      },
+      "writtenOn": "2025-04-08T03:27:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76614da5_a60506a9",
+      "revId": "fe12d928e9bb97218391a78658b18e5543303eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
