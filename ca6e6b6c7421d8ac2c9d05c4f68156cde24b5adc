@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380b6e03_a56fb55c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3352035
+      },
+      "writtenOn": "2025-04-08T10:37:21Z",
+      "side": 1,
+      "message": "Hey, Helen.\n\nHave you noticed any boot time change when you build with the serial support but do not enable it on the command line?\n\nIn the past, I have noticed some delays when probing serial lines that would lead to 400ms delays. So not something so easy to measure by watching it boot, but should be noticeable on dmesg, like a gap.\n\nThanks.\nCascardo.",
+      "revId": "ca6e6b6c7421d8ac2c9d05c4f68156cde24b5adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
