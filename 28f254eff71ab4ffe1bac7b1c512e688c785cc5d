@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60903e53_a0c0f9d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-08T14:12:14Z",
+      "side": 1,
+      "message": "## patch set 39\n1) rebase to CL:6344213\n2) Add thermal_zone dts node: CL:6441661\n3) Add workaround to fix conflict: CL:6441663,CL:6441664\n4) fix unresolved comment: CL:6140075",
+      "revId": "28f254eff71ab4ffe1bac7b1c512e688c785cc5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
