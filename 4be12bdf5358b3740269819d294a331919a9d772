@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c1eedea_9eeedb34",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-08T07:24:46Z",
+      "side": 1,
+      "message": "Even for kernel ToT, I prefer to not include these logs in the driver. They look like they\u0027re only used in early bring-up, and we can use ftrace to do similar tracing.",
+      "parentUuid": "6bc1ef8b_1c5d8338",
+      "revId": "4be12bdf5358b3740269819d294a331919a9d772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85f81e1a_2ccf1b45",
         "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
         "patchSetId": 6
