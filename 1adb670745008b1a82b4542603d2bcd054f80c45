@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2d9c88d_0b6aec2d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 40
+      },
+      "lineNbr": 4559,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-08T09:16:27Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\tclocks \u003d \u003c\u0026venc_gcon_clk CLK_VEN1_CKE1_VENC\u003e,\n\t\t\t\t \u003c\u0026mmdvfs_mux MMDVFS_USER_VENC\u003e;\n\t\t\tclock-names \u003d \"venc_sel\", \"mmdvfs_clk\";\n```",
+      "range": {
+        "startLine": 4557,
+        "startChar": 0,
+        "endLine": 4559,
+        "endChar": 0
+      },
+      "revId": "1adb670745008b1a82b4542603d2bcd054f80c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
