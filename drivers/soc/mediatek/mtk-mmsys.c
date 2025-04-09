@@ -130,6 +130,8 @@ static const struct mtk_mmsys_driver_data mt8189_mmsys_driver_data = {
 	.clk_driver = "clk-mt8189-mmsys",
 	.routes = mmsys_mt8189_routing_table,
 	.num_routes = ARRAY_SIZE(mmsys_mt8189_routing_table),
+	.def_config = mmsys_mt8189_disp0_default_table,
+	.num_def_config = ARRAY_SIZE(mmsys_mt8189_disp0_default_table),
 	.sw0_rst_offset = MT8189_MMSYS_SW0_RST_B,
 	.num_resets = 32,
 };

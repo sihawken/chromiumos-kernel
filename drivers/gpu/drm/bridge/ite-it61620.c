@@ -1185,6 +1185,8 @@ static bool it61620_hdmi_enable_hdcp(struct it61620 *it61620)
 
 	it61620_hdmi_reg_write(it61620, TX_REG_HDCP_PRO, B_AUTH_FIRE);
 
+	/* HDCP start requires 100ms for the first part of the authentication protocol,*/
+	/*   20ms is used to wait for 61620 HW completion.*/
 	msleep(120);
 
 	auth_cs = it61620_hdmi_reg_read(it61620, TX_REG_HDCP_AUTH_CS) & M_AUTH_CH;
@@ -1637,15 +1639,14 @@ static void it61620_hdmi_config_output(struct it61620 *it61620)
 		it61620_hdmi_reg_set(it61620, TX_REG_EN_PKT2,
 				     (B_EN_GEN | B_GEN_RP),
 				     (B_EN_GEN | B_GEN_RP));
-		it61620_hdmi_enable_avmute(it61620, false);
 	} else {
 		dev_dbg(dev, "DVI\n");
 		it61620_hdmi_enable_DVI_mode(it61620);
 		it61620_hdmi_reg_write(it61620, TX_REG_EN_PKT2, 0x00);
 		it61620_hdmi_reg_write(it61620, TX_REG_EN_PKT1, 0x00);
-		it61620_hdmi_enable_avmute(it61620, false);
 	}
 
+	it61620_hdmi_enable_avmute(it61620, false);
 	it61620_hdmi_setup_afe(it61620, it61620->vm.pixelclock / 1000);
 	it61620_hdmi_fire_afe(it61620);
 	it61620->video_state = it61620_VIDEO_ON;
@@ -1708,20 +1709,14 @@ static void it61620_hw_reset(struct it61620 *it61620)
 static int it61620_enable_devices(struct it61620 *it61620)
 {
 	struct device *dev = &it61620->it61620_i2c->dev;
-	int ret;
 	unsigned int device_id[5];
 	unsigned int i, vid, pid;
 
-	ret = it61620_mipi_reg_read(it61620, REG_VENDER_ID_L);
-
-	if (ret < 0) {
-		dev_dbg(dev, "unlock I2C %d\n", ret);
-		regmap_write(it61620->it61620_regmap, REG_CTRL_PW, 0x55);
-		regmap_write(it61620->it61620_regmap, REG_CTRL_PW, 0xAA);
-		regmap_write(it61620->it61620_regmap, REG_CTRL_PW, 0xC3);
-		regmap_write(it61620->it61620_regmap, REG_CTRL_PW, 0xA5);
-		usleep_range(1000, 2000);
-	}
+	regmap_write(it61620->it61620_regmap, REG_CTRL_PW, 0x55);
+	regmap_write(it61620->it61620_regmap, REG_CTRL_PW, 0xAA);
+	regmap_write(it61620->it61620_regmap, REG_CTRL_PW, 0xC3);
+	regmap_write(it61620->it61620_regmap, REG_CTRL_PW, 0xA5);
+	usleep_range(1000, 2000);
 
 	for (i = 0; i < 5; i++)
 		device_id[i] = it61620_mipi_reg_read(it61620, REG_VENDER_ID_L + i);
@@ -1816,11 +1811,13 @@ static int it61620_poweron(struct it61620 *it61620)
 		usleep_range(10000, 20000);
 	}
 	it61620->powered = true;
-	it61620_reset_init(it61620);
+	err = it61620_reset_init(it61620);
+	if (err < 0)
+		return err;
 
 	if (it61620->it61620_i2c->irq) {
 		enable_irq(it61620->it61620_i2c->irq);
-		dev_dbg(dev, "enable irq %d\n",
+		dev_err(dev, "enable irq %d\n",
 			it61620->it61620_i2c->irq);
 	}
 	dev_dbg(dev, "it61620 poweron end\n");
@@ -1873,21 +1870,11 @@ static int it61620_poweroff(struct it61620 *it61620)
 	}
 
 	it61620->powered = false;
-
+	it61620->connector_status = connector_status_disconnected;
 	dev_dbg(dev, "it61620 poweroff\n");
+
 	return 0;
 }
-
-/*
-static void it61620_hpd_status_change(struct it61620 *it61620)
-{
-	unsigned int val;
-
-	val = it61620_hdmi_get_hpd_status(it61620);
-	it61620->connector_status = val ? connector_status_connected :
-					  connector_status_disconnected;
-}
-*/
 
 static void it61620_config_default(struct it61620 *it61620)
 {
@@ -1907,53 +1894,40 @@ static void it61620_config_default(struct it61620 *it61620)
 	audio_config->audfmt = 0;
 }
 
-static enum drm_connector_status it61620_detect(struct it61620 *it61620)
-{
-	/*
-	enum drm_connector_status status;
-
-	status = it61620_hdmi_get_hpd_status(it61620) ? connector_status_connected :
-							connector_status_disconnected;
-
-	if (it61620->connector_status != status)
-		it61620_hpd_status_change(it61620);
-	*/
-
-	return it61620->connector_status;
-}
-
 static void it61620_show_drm_video_mode(struct it61620 *it61620,
 					const struct videomode *vm)
 {
-	drm_dbg(it61620->drm, "HActive = %u\n", vm->hactive);
-	drm_dbg(it61620->drm, "VActive = %u\n", vm->vactive);
-	drm_dbg(it61620->drm, "HTotal =  %u\n",
+	struct device *dev = it61620->dev;
+
+	dev_dbg(dev, "HActive = %u\n", vm->hactive);
+	dev_dbg(dev, "VActive = %u\n", vm->vactive);
+	dev_dbg(dev, "HTotal =  %u\n",
 		vm->hactive + vm->hfront_porch + vm->hsync_len +
 		vm->hback_porch);
-	drm_dbg(it61620->drm, "VTotal =  %u\n",
+	dev_dbg(dev, "VTotal =  %u\n",
 		vm->vactive + vm->vfront_porch + vm->vsync_len +
 		vm->vback_porch);
-	drm_dbg(it61620->drm, "PCLK =	 %lukhz\n", vm->pixelclock / 1000);
-	drm_dbg(it61620->drm, "HFP = %u\n", vm->hfront_porch);
-	drm_dbg(it61620->drm, "HSW =	 %u\n", vm->hsync_len);
-	drm_dbg(it61620->drm, "HBP =	 %u\n",	vm->hback_porch);
-	drm_dbg(it61620->drm, "VFP =	 %u\n",	vm->vfront_porch);
-	drm_dbg(it61620->drm, "VSW =	 %u\n",	vm->vsync_len);
-	drm_dbg(it61620->drm, "VBP =	 %u\n",	vm->vback_porch);
+	dev_dbg(dev, "PCLK =	 %lukhz\n", vm->pixelclock / 1000);
+	dev_dbg(dev, "HFP = %u\n", vm->hfront_porch);
+	dev_dbg(dev, "HSW =	 %u\n", vm->hsync_len);
+	dev_dbg(dev, "HBP =	 %u\n",	vm->hback_porch);
+	dev_dbg(dev, "VFP =	 %u\n",	vm->vfront_porch);
+	dev_dbg(dev, "VSW =	 %u\n",	vm->vsync_len);
+	dev_dbg(dev, "VBP =	 %u\n",	vm->vback_porch);
 	if (vm->flags & DISPLAY_FLAGS_HSYNC_HIGH)
-		drm_dbg(it61620->drm, "HPOL +\n");
+		dev_dbg(dev, "HPOL +\n");
 	else
-		drm_dbg(it61620->drm, "HPOL -\n");
+		dev_dbg(dev, "HPOL -\n");
 
 	if (vm->flags & DISPLAY_FLAGS_VSYNC_HIGH)
-		drm_dbg(it61620->drm, "VPOL +\n");
+		dev_dbg(dev, "VPOL +\n");
 	else
-		drm_dbg(it61620->drm, "VPOL -\n");
+		dev_dbg(dev, "VPOL -\n");
 
 	if (vm->flags & DISPLAY_FLAGS_INTERLACED)
-		drm_dbg(it61620->drm, "Intelaced\n");
+		dev_dbg(dev, "Intelaced\n");
 	else
-		drm_dbg(it61620->drm, "Progressive\n");
+		dev_dbg(dev, "Progressive\n");
 }
 
 static enum drm_mode_status
@@ -2195,7 +2169,7 @@ static void it61620_audio_update_connector_status(struct it61620 *it61620)
 {
 	enum drm_connector_status status;
 
-	status = it61620_detect(it61620);
+	status = it61620->connector_status;
 	if (it61620->plugged_cb && it61620->codec_dev) {
 		it61620->plugged_cb(it61620->codec_dev,
 				    status == connector_status_connected);
@@ -2401,7 +2375,6 @@ static int it61620_hdmi_i2c_xfer(struct i2c_adapter *adap,
 	struct device *dev = it61620->dev;
 	int i, j;
 
-	dev_dbg(dev, "%s %d\n", __func__, num);
 	for (i = 0 ; i < num ; i++) {
 		dev_dbg(dev,
 			" msg [%d] addr = %X, flag = %X, len = %d\n",
@@ -2498,18 +2471,42 @@ static int it61620_regmap_init(struct i2c_client *client,
 	return 0;
 }
 
+static int it61620_of_get_dsi_host(struct it61620 *it61620,
+				   struct mipi_dsi_host **host)
+{
+	struct device *dev = it61620->dev;
+	struct device_node *dsi_node;
+	struct device_node *host_node;
+
+	dsi_node = of_graph_get_next_endpoint(dev->of_node, NULL);
+
+	if (!dsi_node)
+		return dev_err_probe(dev, -ENODEV, "DSI NO endpoint at DT\n");
+
+	host_node = of_graph_get_remote_port_parent(dsi_node);
+	of_node_put(dsi_node);
+
+	if (!host_node)
+		return dev_err_probe(dev, -ENODEV, "DSI NO host node at DT\n");
+
+	*host = of_find_mipi_dsi_host_by_node(host_node);
+	of_node_put(host_node);
+
+	if (*host)
+		return 0;
+
+	return dev_err_probe(dev, -EPROBE_DEFER, "failed to find dsi host\n");
+}
+
 static int it61620_attach_dsi(struct it61620 *it61620,
-			      struct device_node *host_node)
+			      struct mipi_dsi_host *host)
 {
 	struct device *dev = it61620->dev;
 	const struct mipi_dsi_device_info info = {"it61620",
 						  0,
 						  dev->of_node};
-	struct mipi_dsi_host *host;
 	struct mipi_dsi_device *dsi;
 	int ret = 0;
-
-	host = of_find_mipi_dsi_host_by_node(host_node);
 
 	dsi = devm_mipi_dsi_device_register_full(dev, host, &info);
 	if (IS_ERR(dsi)) {
@@ -2664,18 +2661,37 @@ static void it61620_bridge_hpd_notify(struct drm_bridge *bridge,
 {
 	struct it61620 *it61620 = bridge_to_it61620(bridge);
 	struct device *dev = it61620->dev;
+	int hpd, ret;
 
-	if (status == connector_status_unknown || it61620->connector_status == status)
-		return;
+	hpd = (status == connector_status_connected) ? 1 : 0;
 
-	dev_dbg(dev, "drm bridge hpd notify: status=%s\n",
-		status == connector_status_connected ? "connected" : "disconnected");
+	if (it61620->connector_status != status) {
+		dev_dbg(dev, "GPIO hpd status change %d->%d",
+			!hpd, hpd);
 
-	it61620->connector_status = status;
-	if (status == connector_status_connected)
-		pm_runtime_get_sync(dev);
-	else
-		pm_runtime_put_sync(dev);
+		it61620->connector_status = status;
+		it61620_audio_update_connector_status(it61620);
+		if (hpd) {
+			dev_dbg(dev, "HPD_GPIO get to wake up");
+
+			if (!it61620->powered)
+				dev_dbg(dev, "IT61620 not power yet");
+
+			ret = pm_runtime_get_sync(dev);
+			if (ret < 0) {
+				dev_dbg(dev,
+					"pm_runtime_get_sync error %d",
+					ret);
+				it61620_poweron(it61620);
+			}
+		} else {
+			dev_dbg(dev, "HPD_GPIO put to sleep");
+			pm_runtime_put_sync(dev);
+		}
+
+	} else {
+		dev_dbg(dev, "GPIO hpd status NO change %d", hpd);
+	}
 }
 
 static void it61620_bridge_atomic_pre_enable(struct drm_bridge *bridge,
@@ -2769,7 +2785,7 @@ static const struct drm_edid *it61620_bridge_edid_read(struct drm_bridge *bridge
 	}
 
 	it61620_set_capability_from_edid_parse(it61620, drm_edid_raw(cached_edid));
-	return drm_edid_dup(cached_edid);
+	return cached_edid;
 }
 
 static void it61620_bridge_mode_set(struct drm_bridge *bridge,
@@ -2803,9 +2819,8 @@ static int it61620_probe(struct i2c_client *client)
 {
 	struct device *dev = &client->dev;
 	struct device_node *np = dev->of_node;
-	struct device_node *host_node;
-	struct device_node *dsi_node;
 	struct device_node *hdmi_node;
+	struct mipi_dsi_host *host;
 	struct it61620 *it61620;
 	int ret = 0;
 
@@ -2816,19 +2831,9 @@ static int it61620_probe(struct i2c_client *client)
 	it61620->dev = dev;
 	it61620->chip_info = of_device_get_match_data(dev);
 
-	dsi_node = of_graph_get_next_endpoint(dev->of_node, NULL);
-
-	if (!dsi_node)
-		return dev_err_probe(dev, -ENODEV, "DSI NO endpoint at DT\n");
-
-	host_node = of_graph_get_remote_port_parent(dsi_node);
-	if (!host_node) {
-		of_node_put(dsi_node);
-		return dev_err_probe(dev, -ENODEV, "DSI NO host node at DT\n");
-	}
-
-	if (!of_find_mipi_dsi_host_by_node(host_node))
-		return dev_err_probe(dev, -EPROBE_DEFER, "failed to find dsi host\n");
+	ret = it61620_of_get_dsi_host(it61620, &host);
+	if (ret < 0)
+		return ret;
 
 	ret = it61620_regmap_init(client, it61620);
 	if (ret != 0)
@@ -2897,10 +2902,7 @@ static int it61620_probe(struct i2c_client *client)
 
 	drm_bridge_add(&it61620->bridge);
 
-	it61620_attach_dsi(it61620, host_node);
-
-	of_node_put(dsi_node);
-	of_node_put(host_node);
+	it61620_attach_dsi(it61620, host);
 	return 0;
 }
 
