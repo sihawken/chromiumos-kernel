@@ -621,7 +621,6 @@ static void mtk_crtc_pre_update_hrt_state(struct drm_crtc *crtc)
 static void mtk_crtc_post_update_hrt_state(struct mtk_crtc *mtk_crtc)
 {
 	struct mtk_crtc_state *state = to_mtk_crtc_state(mtk_crtc->base.state);
-	bool has_pending_planes = mtk_crtc->pending_planes || mtk_crtc->pending_async_planes;
 	int i, crtc_id = drm_crtc_index(&mtk_crtc->base);
 
 	for (i = 0; i < mtk_crtc->layer_nr; i++) {
@@ -630,10 +629,6 @@ static void mtk_crtc_post_update_hrt_state(struct mtk_crtc *mtk_crtc)
 		struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
 
 		if (plane_state->pending.hrt_bw == NO_PENDING_HRT)
-			continue;
-
-		if (has_pending_planes &&
-		    mtk_crtc->qos_ctx->last_plane_hrt_req[i] > plane_state->pending.hrt_bw)
 			continue;
 
 		mtk_ddp_comp_hrt_bw_set(comp, i, plane_state->pending.hrt_bw);
@@ -645,10 +640,6 @@ static void mtk_crtc_post_update_hrt_state(struct mtk_crtc *mtk_crtc)
 		if (state->pending_channel_bw[i] == NO_PENDING_HRT)
 			continue;
 
-		if (has_pending_planes &&
-		    mtk_crtc->qos_ctx->last_channel_hrt_req[i] > state->pending_channel_bw[i])
-			continue;
-
 		mtk_disp_pmqos_set_channel_hrt_bw(mtk_crtc->pmqos_dev, crtc_id,
 						  state->pending_channel_bw[i], i);
 		mtk_crtc->qos_ctx->last_channel_hrt_req[i] = state->pending_channel_bw[i];
@@ -656,9 +647,6 @@ static void mtk_crtc_post_update_hrt_state(struct mtk_crtc *mtk_crtc)
 	}
 
 	if (state->pending_hrt_bw == NO_PENDING_HRT)
-		return;
-
-	if (has_pending_planes && mtk_crtc->qos_ctx->last_hrt_req > state->pending_hrt_bw)
 		return;
 
 	mtk_disp_pmqos_set_hrt_bw(mtk_crtc->pmqos_dev, drm_crtc_index(&mtk_crtc->base),
@@ -806,11 +794,6 @@ ddp_cmdq_cb_out:
 
 	spin_unlock_irqrestore(&mtk_crtc->config_lock, flags);
 
-	if (mtk_crtc->sec_cmdq_working) {
-		mtk_crtc->sec_cmdq_working = false;
-		wake_up(&mtk_crtc->sec_cb_blocking_queue);
-	}
-
 	if (is_secure) {
 		mtk_drm_cmdq_pkt_destroy(data->pkt);
 		kfree(data->pkt);
@@ -818,6 +801,19 @@ ddp_cmdq_cb_out:
 
 	mtk_crtc->cmdq_vblank_cnt = 0;
 	wake_up(&mtk_crtc->cb_blocking_queue);
+
+	/*
+	 * The new mtk_crtc_update_config() will do the pre update HRT earlier than
+	 * the ddp_cmdq_cb() called from mtk_crtc_disable_secure_state(), that may
+	 * cause the underflow issue if mtk_crtc_post_update_hrt_state() scales down
+	 * the HRT for the non-disabled layer in mtk_crtc_disable_secure_state().
+	 * So skip triggering the post update HRT to avoid this timing issue.
+	 */
+	if (mtk_crtc->sec_cmdq_working) {
+		mtk_crtc->sec_cmdq_working = false;
+		wake_up(&mtk_crtc->sec_cb_blocking_queue);
+		return;
+	}
 
 	/* For post update HRT */
 	atomic_set(&mtk_crtc->cmdq_done, 1);
