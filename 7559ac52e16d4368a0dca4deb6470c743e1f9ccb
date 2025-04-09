@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c09a1a_b93e9df9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-09T06:19:36Z",
+      "side": 1,
+      "message": "This will conflict with https://crrev.com/c/6425219 and needs a rebase after that CL lands.",
+      "revId": "7559ac52e16d4368a0dca4deb6470c743e1f9ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
