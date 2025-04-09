@@ -20,7 +20,8 @@ enum channel_type {
 
 int dpc_get_freq_step(struct device *dev);
 unsigned long dpc_get_freq_by_idx(struct device *dev, u32 index);
-void dpc_config(struct device *dev, const enum mtk_dpc_subsys subsys, bool en);
+void dpc_enable(struct device *dev, const enum mtk_dpc_subsys subsys);
+void dpc_disable(struct device *dev, const enum mtk_dpc_subsys subsys);
 void dpc_hrt_bw_set(struct device *dev, const enum mtk_dpc_subsys subsys, const u32 bw_in_mb);
 void dpc_srt_bw_set(struct device *dev, const enum mtk_dpc_subsys subsys, const u32 bw_in_mb);
 void dpc_dvfs_set(struct device *dev, const enum mtk_dpc_subsys subsys, const u8 level,

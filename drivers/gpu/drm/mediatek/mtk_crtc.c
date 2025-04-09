@@ -580,7 +580,7 @@ static void mtk_crtc_pre_update_hrt_state(struct drm_crtc *crtc)
 	}
 
 	bw = bw * count;
-	if (bw >= mtk_crtc->qos_ctx->last_hrt_req) {
+	if (bw > mtk_crtc->qos_ctx->last_hrt_req) {
 		mtk_disp_pmqos_set_hrt_bw(mtk_crtc->pmqos_dev, crtc_id, bw);
 		mtk_crtc->qos_ctx->last_hrt_req = bw;
 	} else if (bw < mtk_crtc->qos_ctx->last_hrt_req) {
@@ -594,7 +594,7 @@ static void mtk_crtc_pre_update_hrt_state(struct drm_crtc *crtc)
 			if (mtk_crtc->qos_ctx->plane_channel_id[j] == i)
 				channel_bw += mtk_crtc->qos_ctx->plane_hrt_req[j];
 
-		if (channel_bw >= mtk_crtc->qos_ctx->last_channel_hrt_req[i]) {
+		if (channel_bw > mtk_crtc->qos_ctx->last_channel_hrt_req[i]) {
 			mtk_disp_pmqos_set_channel_hrt_bw(mtk_crtc->pmqos_dev, crtc_id,
 							  channel_bw, i);
 			mtk_crtc->qos_ctx->last_channel_hrt_req[i] = channel_bw;
@@ -609,7 +609,7 @@ static void mtk_crtc_pre_update_hrt_state(struct drm_crtc *crtc)
 		struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
 		unsigned int plane_hrt_bw = mtk_crtc->qos_ctx->plane_hrt_req[i];
 
-		if (plane_hrt_bw >= mtk_crtc->qos_ctx->last_plane_hrt_req[i]) {
+		if (plane_hrt_bw > mtk_crtc->qos_ctx->last_plane_hrt_req[i]) {
 			mtk_ddp_comp_hrt_bw_set(comp, i, plane_hrt_bw);
 			mtk_crtc->qos_ctx->last_plane_hrt_req[i] = plane_hrt_bw;
 		} else if (plane_hrt_bw < mtk_crtc->qos_ctx->last_plane_hrt_req[i]) {
@@ -1461,7 +1461,7 @@ static void mtk_crtc_atomic_enable(struct drm_crtc *crtc,
 				      "Failed to enable power domain: %d\n", ret);
 			return;
 		}
-		dpc_config(mtk_crtc->dpc_dev, DPC_SUBSYS_DISP, true);
+		dpc_enable(mtk_crtc->dpc_dev, DPC_SUBSYS_DISP);
 	}
 #endif
 	mtk_crtc_update_output(crtc, state);
@@ -1544,7 +1544,7 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
 
 #if IS_REACHABLE(CONFIG_MTK_DPC)
 	if (mtk_crtc->dpc_dev) {
-		dpc_config(mtk_crtc->dpc_dev, DPC_SUBSYS_DISP, false);
+		dpc_disable(mtk_crtc->dpc_dev, DPC_SUBSYS_DISP);
 		ret = pm_runtime_put(mtk_crtc->dpc_dev);
 		if (ret < 0)
 			DRM_DEV_ERROR(mtk_crtc->dpc_dev,

@@ -4,6 +4,7 @@
  */
 
 #include <linux/delay.h>
+#include <linux/minmax.h>
 #include <linux/of_address.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
@@ -136,13 +137,8 @@ static struct mtk_dpc_channel_bw_cfg chan_bw_cfg[DPC_CHANNEL_NUM] = {
 static u8 dpc_max_dvfs_level(struct device *dev)
 {
 	struct mtk_dpc *priv = dev_get_drvdata(dev);
-	u8 max_level;
 
-	/* find max(disp level, mml level, bw level) */
-	max_level = priv->dvfs_bw.disp_level > priv->dvfs_bw.bw_level ?
-		    priv->dvfs_bw.disp_level : priv->dvfs_bw.bw_level;
-
-	return max_level > priv->dvfs_bw.mml_level ? max_level : priv->dvfs_bw.mml_level;
+	return max3(priv->dvfs_bw.disp_level, priv->dvfs_bw.mml_level, priv->dvfs_bw.bw_level);
 }
 
 static void dpc_ch_bw_set(struct device *dev, const enum mtk_dpc_subsys subsys,
@@ -172,22 +168,30 @@ static u8 bw_to_level(const u32 total_bw)
 		return 0;
 }
 
-void dpc_hrt_bw_set(struct device *dev, const enum mtk_dpc_subsys subsys, const u32 bw_in_mb)
+u32 dpc_update_bw(struct device *dev, enum mtk_dpc_bw_type type,
+		   const enum mtk_dpc_subsys subsys, const u32 bw_in_mb)
 {
 	struct mtk_dpc *priv = dev_get_drvdata(dev);
 	u32 total_bw;
 
 	mutex_lock(&priv->dvfs_bw.lock);
 	if (subsys == DPC_SUBSYS_DISP)
-		priv->dvfs_bw.disp_bw[DPC_TOTAL_HRT] = bw_in_mb;
+		priv->dvfs_bw.disp_bw[type] = bw_in_mb;
 	else if (subsys == DPC_SUBSYS_MML0)
-		priv->dvfs_bw.mml0_bw[DPC_TOTAL_HRT] = bw_in_mb;
+		priv->dvfs_bw.mml0_bw[type] = bw_in_mb;
 	else if (subsys == DPC_SUBSYS_MML1)
-		priv->dvfs_bw.mml1_bw[DPC_TOTAL_HRT] = bw_in_mb;
+		priv->dvfs_bw.mml1_bw[type] = bw_in_mb;
 
-	total_bw = priv->dvfs_bw.disp_bw[DPC_TOTAL_HRT] +
-		   priv->dvfs_bw.mml0_bw[DPC_TOTAL_HRT] + priv->dvfs_bw.mml1_bw[DPC_TOTAL_HRT];
+	total_bw = priv->dvfs_bw.disp_bw[type] +
+		   priv->dvfs_bw.mml0_bw[type] + priv->dvfs_bw.mml1_bw[type];
 	mutex_unlock(&priv->dvfs_bw.lock);
+	return total_bw;
+}
+
+void dpc_hrt_bw_set(struct device *dev, const enum mtk_dpc_subsys subsys, const u32 bw_in_mb)
+{
+	struct mtk_dpc *priv = dev_get_drvdata(dev);
+	u32 total_bw = dpc_update_bw(dev, DPC_TOTAL_HRT, subsys, bw_in_mb);
 
 	/* trigger dram dvfs first */
 	writel(total_bw * 10000 / DPC_HRT_EMI_EFFICIENCY / DPC_TOTAL_HRT_UNIT,
@@ -201,19 +205,7 @@ EXPORT_SYMBOL_GPL(dpc_hrt_bw_set);
 void dpc_srt_bw_set(struct device *dev, const enum mtk_dpc_subsys subsys, const u32 bw_in_mb)
 {
 	struct mtk_dpc *priv = dev_get_drvdata(dev);
-	u32 total_bw;
-
-	mutex_lock(&priv->dvfs_bw.lock);
-	if (subsys == DPC_SUBSYS_DISP)
-		priv->dvfs_bw.disp_bw[DPC_TOTAL_SRT] = bw_in_mb;
-	else if (subsys == DPC_SUBSYS_MML0)
-		priv->dvfs_bw.mml0_bw[DPC_TOTAL_SRT] = bw_in_mb;
-	else if (subsys == DPC_SUBSYS_MML1)
-		priv->dvfs_bw.mml1_bw[DPC_TOTAL_SRT] = bw_in_mb;
-
-	total_bw = priv->dvfs_bw.disp_bw[DPC_TOTAL_SRT] +
-		   priv->dvfs_bw.mml0_bw[DPC_TOTAL_SRT] + priv->dvfs_bw.mml1_bw[DPC_TOTAL_SRT];
-	mutex_unlock(&priv->dvfs_bw.lock);
+	u32 total_bw = dpc_update_bw(dev, DPC_TOTAL_SRT, subsys, bw_in_mb);
 
 	writel(total_bw * DPC_SRT_EMI_EFFICIENCY / 10000 / DPC_TOTAL_SRT_UNIT,
 	       priv->regs + DISP_REG_DPC_DISP_SW_SRT_BW);
@@ -240,9 +232,7 @@ void dpc_dvfs_set(struct device *dev, const enum mtk_dpc_subsys subsys, const u8
 			priv->dvfs_bw.mml_level = level;
 	}
 
-	max_level = dpc_max_dvfs_level(dev);
-	if (max_level < level)
-		max_level = level;
+	max_level = max(dpc_max_dvfs_level(dev), level);
 
 	if (priv->dvfs_level != max_level)
 		writel(max_level, priv->regs + DISP_REG_DPC_DISP_VDISP_DVFS_VAL);
@@ -302,28 +292,30 @@ void dpc_channel_bw_set_by_idx(struct device *dev, const enum mtk_dpc_subsys sub
 }
 EXPORT_SYMBOL_GPL(dpc_channel_bw_set_by_idx);
 
-static void dpc_disp_group_enable(struct device *dev, bool en)
+static void dpc_disp_group_enable(struct device *dev)
 {
 	struct mtk_dpc *priv = dev_get_drvdata(dev);
-	u32 value = 0;
 
-	value = en ? (DDRSRC_DISP_SW_CTRL | EMIREQ_DISP_SW_CTRL |
-		      DDRSRC_DISP_MUX | EMIREQ_DISP_MUX) :
-		      (DDRSRC_DISP_MUX | EMIREQ_DISP_MUX);
-	writel(value, priv->regs + DISP_REG_DPC_DISP_DDRSRC_EMIREQ_CFG);
-
-	value = en ? (DPC_HRTBW_DISP_KEEP | DPC_SRTBW_DISP_KEEP) : 0;
-	writel(value, priv->regs + DISP_REG_DPC_DISP_HRTBW_SRTBW_CFG);
-
-	value = en ? 1 : 0;
-	writel(value, priv->regs + DISP_REG_DPC_DISP_VDISP_DVFS_CFG);
-
-	value = en ? (MAINPLL_OFF_DISP_SW_CTRL_VAL | MMINFRA_OFF_DISP_SW_CTRL_VAL |
-		      INFRA_OFF_DISP_SW_CTRL_VAL) : 0;
-	writel(value, priv->regs + DISP_REG_DPC_DISP_INFRA_PLL_OFF_CFG);
+	writel(DDRSRC_DISP_SW_CTRL | EMIREQ_DISP_SW_CTRL | DDRSRC_DISP_MUX | EMIREQ_DISP_MUX,
+	       priv->regs + DISP_REG_DPC_DISP_DDRSRC_EMIREQ_CFG);
+	writel(DPC_HRTBW_DISP_KEEP | DPC_SRTBW_DISP_KEEP,
+	       priv->regs + DISP_REG_DPC_DISP_HRTBW_SRTBW_CFG);
+	writel(1, priv->regs + DISP_REG_DPC_DISP_VDISP_DVFS_CFG);
+	writel(MAINPLL_OFF_DISP_SW_CTRL_VAL | MMINFRA_OFF_DISP_SW_CTRL_VAL |
+	       INFRA_OFF_DISP_SW_CTRL_VAL, priv->regs + DISP_REG_DPC_DISP_INFRA_PLL_OFF_CFG);
 }
 
-static void dpc_disable(struct device *dev, const enum mtk_dpc_subsys subsys)
+static void dpc_disp_group_disable(struct device *dev)
+{
+	struct mtk_dpc *priv = dev_get_drvdata(dev);
+
+	writel(DDRSRC_DISP_MUX | EMIREQ_DISP_MUX, priv->regs + DISP_REG_DPC_DISP_DDRSRC_EMIREQ_CFG);
+	writel(0, priv->regs + DISP_REG_DPC_DISP_HRTBW_SRTBW_CFG);
+	writel(0, priv->regs + DISP_REG_DPC_DISP_VDISP_DVFS_CFG);
+	writel(0, priv->regs + DISP_REG_DPC_DISP_INFRA_PLL_OFF_CFG);
+}
+
+void dpc_disable(struct device *dev, const enum mtk_dpc_subsys subsys)
 {
 	struct mtk_dpc *priv = dev_get_drvdata(dev);
 	int i;
@@ -338,7 +330,7 @@ static void dpc_disable(struct device *dev, const enum mtk_dpc_subsys subsys)
 		if (priv->ref_cnt[i] != 0)
 			return;
 
-	dpc_disp_group_enable(dev, false);
+	dpc_disp_group_disable(dev);
 
 	writel(0, priv->regs + DISP_REG_DPC_ENABLE);
 	writel(1, priv->regs + DISP_REG_DPC_RESET);
@@ -347,8 +339,9 @@ static void dpc_disable(struct device *dev, const enum mtk_dpc_subsys subsys)
 	priv->dvfs_level = 0;
 	dev_dbg(dev, "disable DPC");
 }
+EXPORT_SYMBOL_GPL(dpc_disable);
 
-static void dpc_enable(struct device *dev, const enum mtk_dpc_subsys subsys)
+void dpc_enable(struct device *dev, const enum mtk_dpc_subsys subsys)
 {
 	struct mtk_dpc *priv = dev_get_drvdata(dev);
 
@@ -357,7 +350,7 @@ static void dpc_enable(struct device *dev, const enum mtk_dpc_subsys subsys)
 		return;
 	}
 
-	dpc_disp_group_enable(dev, true);
+	dpc_disp_group_enable(dev);
 
 	writel(WLA_DDREN_ACK, priv->regs + DISP_REG_DPC_DDREN_ACK_SEL);
 	writel(DPC_EN | DISP_DPC_MMQOS_ALWAYS_SCAN_EN | DPC_VDO_MODE,
@@ -367,15 +360,7 @@ static void dpc_enable(struct device *dev, const enum mtk_dpc_subsys subsys)
 	priv->enabled = true;
 	dev_dbg(dev, "Enable DPC");
 }
-
-void dpc_config(struct device *dev, const enum mtk_dpc_subsys subsys, bool en)
-{
-	if (en)
-		dpc_enable(dev, subsys);
-	else
-		dpc_disable(dev, subsys);
-}
-EXPORT_SYMBOL_GPL(dpc_config);
+EXPORT_SYMBOL_GPL(dpc_enable);
 
 int dpc_get_freq_step(struct device *dev)
 {
@@ -427,7 +412,7 @@ static int dpc_mmdvfs_get_avail_freq(struct device *dev)
 }
 
 static const struct of_device_id mtk_dpc_driver_dt_match[] = {
-	{.compatible = "mediatek,mt8196-disp-dpc", .data = NULL},
+	{.compatible = "mediatek,mt8196-disp-dpc"},
 	{},
 };
 MODULE_DEVICE_TABLE(of, mtk_dpc_driver_dt_match);
@@ -477,19 +462,7 @@ struct platform_driver mtk_dpc_driver = {
 		.of_match_table = mtk_dpc_driver_dt_match,
 	},
 };
-
-static int __init mtk_dpc_init(void)
-{
-	platform_driver_register(&mtk_dpc_driver);
-	return 0;
-}
-
-static void __exit mtk_dpc_exit(void)
-{
-}
-
-module_init(mtk_dpc_init);
-module_exit(mtk_dpc_exit);
+module_platform_driver(mtk_dpc_driver);
 
 MODULE_AUTHOR("Nancy Lin <nancy.lin@mediatek.com>");
 MODULE_DESCRIPTION("MediaTek DPC Driver");
