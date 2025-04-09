@@ -39,6 +39,8 @@
 #define DRIVER_MAJOR 1
 #define DRIVER_MINOR 0
 
+#define DRM_BYPASS_DSC
+
 static const struct drm_mode_config_helper_funcs mtk_drm_mode_config_helpers = {
 	.atomic_commit_tail = drm_atomic_helper_commit_tail_rpm,
 };
@@ -302,8 +304,16 @@ static enum mtk_ddp_comp_id mt8189_mtk_ddp_main[] = {
 static enum mtk_ddp_comp_id mt8189_mtk_ddp_ext[] = {
 	DDP_COMPONENT_OVL1,
 	DDP_COMPONENT_RDMA1,
+#ifndef DRM_BYPASS_DSC
+	DDP_COMPONENT_DSC0,
+#else
 	DDP_COMPONENT_COMP0_OUT_CB5,
-	DDP_COMPONENT_DP_INTF0,
+#endif
+};
+
+static const struct mtk_drm_route mt8189_mtk_ddp_ext_routes[] = {
+	{1, DDP_COMPONENT_DP_INTF0},
+	{1, DDP_COMPONENT_DSI0},
 };
 
 static const struct mtk_mmsys_driver_data mt2701_mmsys_driver_data = {
@@ -487,6 +497,8 @@ static const struct mtk_mmsys_driver_data mt8189_mmsys_driver_data = {
 	.mmsys_dev_num = 1,
 	.ext_path = mt8189_mtk_ddp_ext,
 	.ext_len = ARRAY_SIZE(mt8189_mtk_ddp_ext),
+	.conn_routes = mt8189_mtk_ddp_ext_routes,
+	.num_conn_routes = ARRAY_SIZE(mt8189_mtk_ddp_ext_routes),
 	.max_width = 8191,
 	.min_width = 1,
 	.min_height = 1,
@@ -967,6 +979,8 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	  .data = (void *)MTK_DISP_DSC },
 	{ .compatible = "mediatek,mt8196-disp-dsc",
 	  .data = (void *)MTK_DISP_DSC },
+	{.compatible = "mediatek,mt8189-disp-dsc",
+	 .data = (void *)MTK_DISP_DSC},
 	{ .compatible = "mediatek,mt8167-disp-gamma",
 	  .data = (void *)MTK_DISP_GAMMA, },
 	{ .compatible = "mediatek,mt8173-disp-gamma",
@@ -1080,6 +1094,8 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	{ .compatible = "mediatek,mt8186-dsi",
 	  .data = (void *)MTK_DSI },
 	{ .compatible = "mediatek,mt8188-dsi",
+	  .data = (void *)MTK_DSI },
+	{ .compatible = "mediatek,mt8189-dsi",
 	  .data = (void *)MTK_DSI },
 	{ .compatible = "mediatek,mt8196-dsi",
 	  .data = (void *)MTK_DSI },

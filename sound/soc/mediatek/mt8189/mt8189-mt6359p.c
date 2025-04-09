@@ -678,6 +678,8 @@ static struct snd_soc_dai_link mt8189_mt6359p_dai_links[] = {
 	},
 	{
 		.name = "PCM_0_BE",
+		.dai_fmt = SND_SOC_DAI_FORMAT_I2S | SND_SOC_DAIFMT_CBS_CFS
+		| SND_SOC_DAIFMT_GATED,
 		.no_pcm = 1,
 		.dpcm_playback = 1,
 		.dpcm_capture = 1,

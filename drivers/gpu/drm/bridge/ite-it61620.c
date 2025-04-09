@@ -33,6 +33,13 @@
 #include <crypto/hash.h>
 #include <drm/display/drm_hdcp_helper.h>
 
+#define ITE61620_DEBUG_ON
+
+#ifdef ITE61620_DEBUG_ON
+        #define ITE61620_DEBUG(fmt, args...)        printk("HDMI_TEST <ITE61620> [%d] [%s]"fmt"\n",__LINE__, __func__, ##args)
+#else
+        #define ITE61620_DEBUG(fmt, ...)
+#endif
 #define EDID_R_BURST_NUM 16
 #define DDC_FIFO_DEPTH 32
 
