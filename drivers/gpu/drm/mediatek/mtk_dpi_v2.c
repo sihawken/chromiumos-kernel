@@ -212,11 +212,12 @@ static void mtk_dpi_config_hsync_v2(struct mtk_dpi *dpi,
 				 struct mtk_dpi_sync_param *sync)
 {
 	mtk_dpi_mask_v2(dpi, DPI_TGEN_HWIDTH, sync->sync_width << HPW,
-		     dpi->conf->dimension_mask << HPW);
-	mtk_dpi_mask_v2(dpi, DPI_TGEN_HPORCH, sync->back_porch << HBP,
-		     dpi->conf->dimension_mask << HBP);
-	mtk_dpi_mask_v2(dpi, DPI_TGEN_HPORCH, sync->front_porch << HFP,
-		     dpi->conf->dimension_mask << HFP);
+			dpi->conf->dimension_mask << HPW);
+	mtk_dpi_mask_v2(dpi, DPI_TGEN_HPORCH,
+			(sync->front_porch + sync->back_porch - 1) << HBP,
+			dpi->conf->dimension_mask << HBP);
+	mtk_dpi_mask_v2(dpi, DPI_TGEN_HPORCH, 1 << HFP,
+			dpi->conf->dimension_mask << HFP);
 }
 
 static void mtk_dpi_config_vsync_v2(struct mtk_dpi *dpi,
