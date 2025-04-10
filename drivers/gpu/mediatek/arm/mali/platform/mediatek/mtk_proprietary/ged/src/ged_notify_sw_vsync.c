@@ -631,7 +631,7 @@ GED_ERROR ged_notify_sw_vsync(GED_VSYNC_TYPE eType,
 	}
 }
 
-
+#if 0
 extern unsigned int gpu_loading;
 enum hrtimer_restart ged_sw_vsync_check_cb(struct hrtimer *timer)
 {
@@ -716,6 +716,37 @@ enum hrtimer_restart ged_sw_vsync_check_cb(struct hrtimer *timer)
 	}
 	return HRTIMER_NORESTART;
 }
+#else
+enum hrtimer_restart ged_sw_vsync_check_cb(struct hrtimer *timer)
+{
+	unsigned long long temp;
+	struct GED_NOTIFY_SW_SYNC *psNotify;
+
+	temp = cpu_clock(smp_processor_id());
+
+	psNotify = &(loading_base_notify[((notify_index++) % MAX_NOTIFY_CNT)]);
+
+	if (notify_index >= MAX_NOTIFY_CNT)
+		notify_index = 0;
+
+	if (psNotify) {
+		if (psNotify->bUsed == false && ged_kpi_enabled()) {
+			psNotify->bUsed = true;
+			INIT_WORK(&psNotify->sWork,
+				ged_notify_sw_sync_work_handle);
+			psNotify->phase = GED_DVFS_TIMER_BACKUP;
+			psNotify->ul3DFenceDoneTime = 0;
+			queue_work(g_psNotifyWorkQueue, &psNotify->sWork);
+
+			ged_log_buf_print(ghLogBuf_DVFS,
+				"[GED_K] Timer queue to kick (ts=%llu)", temp);
+		}
+		g_timer_on_ts = temp;
+	}
+
+	return HRTIMER_NORESTART;
+}
+#endif
 
 #if IS_ENABLED(CONFIG_MTK_GPU_POWER_ON_OFF_TEST)
 unsigned int ged_gpu_power_stress_test_enable(void)
