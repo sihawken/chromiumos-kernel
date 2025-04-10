@@ -424,13 +424,17 @@ static void cmdq_sec_irq_notify_callback(struct mbox_client *cl, void *mssg)
 
 static void cmdq_sec_irq_notify_stop(struct cmdq_sec *cmdq)
 {
+	/* shutdown channel first */
+	mbox_free_channel(cmdq->notify_chan);
+	cmdq->notify_chan = NULL;
+	memset(&cmdq->notify_clt, 0, sizeof (cmdq->notify_clt));
+
 	dma_unmap_single(cmdq->pdata->mbox->dev, cmdq->clt_pkt.pa_base,
 			 cmdq->clt_pkt.buf_size, DMA_TO_DEVICE);
 	kfree(cmdq->clt_pkt.va_base);
 	memset(&cmdq->clt_pkt, 0, sizeof (cmdq->clt_pkt));
-	mbox_free_channel(cmdq->notify_chan);
-	cmdq->notify_chan = NULL;
-	memset(&cmdq->notify_clt, 0, sizeof (cmdq->notify_clt));
+
+	dev_err(&cmdq->dev, "%s success!", __func__);
 }
 
 static int cmdq_sec_irq_notify_start(struct cmdq_sec *cmdq)
@@ -711,7 +715,16 @@ static int cmdq_sec_mbox_startup(struct mbox_chan *chan)
 
 static void cmdq_sec_mbox_shutdown(struct mbox_chan *chan)
 {
+	struct cmdq_thread *thread = (struct cmdq_thread *)chan->con_priv;
+	struct cmdq_sec_thread *sec_thread = container_of(thread,
+							  struct cmdq_sec_thread, thread);
+
 	cmdq_sec_mbox_flush(chan, 0);
+
+	if (sec_thread->task_exec_wq) {
+		destroy_workqueue(sec_thread->task_exec_wq);
+		sec_thread->task_exec_wq = NULL;
+	}
 }
 
 static const struct mbox_chan_ops cmdq_sec_mbox_chan_ops = {
@@ -724,6 +737,47 @@ struct cmdq_sec_mailbox cmdq_sec_mbox = {
 	.ops = &cmdq_sec_mbox_chan_ops,
 };
 EXPORT_SYMBOL_GPL(cmdq_sec_mbox);
+
+static int cmdq_sec_suspend(struct device *dev)
+{
+	struct cmdq_sec *cmdq = dev_get_drvdata(dev);
+
+	if (!cmdq->notify_chan) {
+		dev_err(dev, "%s %d: irq notify thread has alreay stopped\n",
+			__func__, __LINE__);
+		return -EFAULT;
+	}
+
+	cmdq_sec_irq_notify_stop(cmdq);
+
+	return 0;
+}
+
+static int cmdq_sec_resume(struct device *dev)
+{
+	struct cmdq_sec *cmdq = dev_get_drvdata(dev);
+	int ret;
+
+	if (cmdq->notify_chan) {
+		dev_err(dev, "%s %d: irq notify thread has alreay started\n",
+			__func__, __LINE__);
+		return -EFAULT;
+	}
+
+	ret = cmdq_sec_irq_notify_start(cmdq);
+	if (ret) {
+		dev_err(dev, "%s %d: cmdq_sec_irq_notify_start() failed: %d\n",
+			__func__, __LINE__, ret);
+		cmdq_sec_irq_notify_stop(cmdq);
+	}
+
+	return ret;
+}
+
+static const struct dev_pm_ops cmdq_sec_pm_ops = {
+	.suspend = cmdq_sec_suspend,
+	.resume = cmdq_sec_resume,
+};
 
 static int cmdq_sec_probe(struct platform_device *pdev)
 {
@@ -890,6 +944,7 @@ static struct platform_driver cmdq_sec_drv = {
 	.remove = cmdq_sec_remove,
 	.driver = {
 		.name = "mtk-cmdq-sec",
+		.pm = &cmdq_sec_pm_ops,
 	},
 };
 module_platform_driver(cmdq_sec_drv);
