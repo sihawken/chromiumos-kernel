@@ -16,6 +16,24 @@
       "message": "Hey, Helen.\n\nHave you noticed any boot time change when you build with the serial support but do not enable it on the command line?\n\nIn the past, I have noticed some delays when probing serial lines that would lead to 400ms delays. So not something so easy to measure by watching it boot, but should be noticeable on dmesg, like a gap.\n\nThanks.\nCascardo.",
       "revId": "ca6e6b6c7421d8ac2c9d05c4f68156cde24b5adc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c802cb1_18d83554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3873360
+      },
+      "writtenOn": "2025-04-10T16:24:22Z",
+      "side": 1,
+      "message": "Hi Cascardo,\n\nLooks like the boot time change if you use `console\u003dttyS0,115200` or not, but not if the driver is or not enabled.\n\nCheck the timestaps on each test boot below:\n\n* With serial driver, with console\u003d boot parameter:\n[    6.066228] Run /sbin/init as init process\n[    5.965091] Run /sbin/init as init process\n[    6.082425] Run /sbin/init as init process\n\n\n* With serial driver, without console\u003d boot parameter:\n[    2.150897] Run /sbin/init as init process\n[    1.238022] Run /sbin/init as init process\n[    1.255386] Run /sbin/init as init process\n\n\n* Without serial driver\n[    2.369412] Run /sbin/init as init process\n[    1.230097] Run /sbin/init as init process\n[    1.241916] Run /sbin/init as init process",
+      "parentUuid": "380b6e03_a56fb55c",
+      "revId": "ca6e6b6c7421d8ac2c9d05c4f68156cde24b5adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
