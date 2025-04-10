@@ -3313,6 +3313,16 @@
 			reg = <0 0x31b00000 0 0x6000>;
 		};
 
+		jpeg_smmu0: syscon@380d0000 {
+			compatible = "mediatek,mt8196-jpeg_smmu0", "syscon";
+			reg = <0 0x380d0000 0 0x1000>;
+		};
+
+		jpeg_smmu1: syscon@388d0000 {
+			compatible = "mediatek,mt8196-jpeg_smmu1", "syscon";
+			reg = <0 0x388d0000 0 0x1000>;
+		};
+
 		hfrpsys: power-controller@31b50000 {
 			compatible = "mediatek,mt8196-hfrpsys-hwv", "syscon";
 			reg = <0 0x31b50000 0 0x1000>;
@@ -4692,6 +4702,7 @@
 				interrupts = <GIC_SPI 489 IRQ_TYPE_LEVEL_HIGH 0>;
 				clocks = <&venc_gcon_clk CLK_VEN1_CKE3_JPGDEC_JPGDEC>;
 				clock-names = "jpgdec";
+				mediatek,smmu-config = <&jpeg_smmu0>;
 				power-domains = <&hfrpsys MT8196_POWER_DOMAIN_VEN0>;
 			};
 
@@ -4701,6 +4712,7 @@
 				interrupts = <GIC_SPI 494 IRQ_TYPE_LEVEL_HIGH 0>;
 				clocks = <&venc_gcon_core1_clk CLK_VEN2_CKE3_JPGDEC_JPGDEC>;
 				clock-names = "jpgdec";
+				mediatek,smmu-config = <&jpeg_smmu1>;
 				power-domains = <&hfrpsys MT8196_POWER_DOMAIN_VEN1>;
 			};
 		};
@@ -4719,6 +4731,7 @@
 				interrupts = <GIC_SPI 488 IRQ_TYPE_LEVEL_HIGH 0>;
 				clocks = <&venc_gcon_clk CLK_VEN1_CKE2_JPGENC_JPGENC>;
 				clock-names = "jpgenc";
+				mediatek,smmu-config = <&jpeg_smmu0>;
 				power-domains = <&hfrpsys  MT8196_POWER_DOMAIN_VEN0>;
 			};
 
@@ -4729,6 +4742,7 @@
 				clocks = <&venc_gcon_clk CLK_VEN1_CKE2_JPGENC>,
 					<&venc_gcon_core1_clk  CLK_VEN2_CKE2_JPGENC_JPGENC>;
 				clock-names = "jpgenc", "jpgenc_c1";
+				mediatek,smmu-config = <&jpeg_smmu1>;
 				power-domains = <&hfrpsys MT8196_POWER_DOMAIN_VEN1>;
 			};
 		};
