@@ -59,7 +59,7 @@
 #define DPC_TOTAL_SRT_UNIT					64
 #define DPC_TOTAL_HRT_UNIT					64
 #define DPC_SRT_EMI_EFFICIENCY					13715
-#define DPC_HRT_EMI_EFFICIENCY					8242
+#define DPC_HRT_EMI_EFFICIENCY					12132
 #define DPC_CH_BW_URATE						70
 
 #define BW_LEVEL_1						3057
@@ -194,7 +194,7 @@ void dpc_hrt_bw_set(struct device *dev, const enum mtk_dpc_subsys subsys, const 
 	u32 total_bw = dpc_update_bw(dev, DPC_TOTAL_HRT, subsys, bw_in_mb);
 
 	/* trigger dram dvfs first */
-	writel(total_bw * 10000 / DPC_HRT_EMI_EFFICIENCY / DPC_TOTAL_HRT_UNIT,
+	writel(total_bw * DPC_HRT_EMI_EFFICIENCY / 10000 / DPC_TOTAL_HRT_UNIT,
 	       priv->regs + DISP_REG_DPC_DISP_HIGH_HRT_BW);
 
 	/* trigger vdisp dvfs */
