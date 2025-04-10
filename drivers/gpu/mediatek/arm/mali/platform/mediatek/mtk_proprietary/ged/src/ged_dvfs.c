@@ -446,6 +446,15 @@ static void _init_loading_ud_table(void)
 
 	if (num >= 2)
 		loading_ud_table[num-1].down = loading_ud_table[num-2].down;
+
+
+	for (i = 0; i < num; i++) {
+		pr_info("[Andy] loading_ud_table[%d]: freq:%d, up:%d, donw:%d",
+			i,
+			loading_ud_table[i].freq,
+			loading_ud_table[i].up,
+			loading_ud_table[i].down);
+	}
 }
 
 static void gpu_util_history_init(void)
@@ -1209,6 +1218,7 @@ int ged_dvfs_update_step_size(int low_step, int med_step, int high_step)
 }
 EXPORT_SYMBOL(ged_dvfs_update_step_size);
 
+#if 0
 bool ged_dvfs_gpu_freq_commit(unsigned long ui32NewFreqID,
 	unsigned long ui32NewFreq, GED_DVFS_COMMIT_TYPE eCommitType)
 {
@@ -1345,6 +1355,110 @@ bool ged_dvfs_gpu_freq_commit(unsigned long ui32NewFreqID,
 	}
 	return bCommited;
 }
+#else
+bool ged_dvfs_gpu_freq_commit(unsigned long ui32NewFreqID,
+	unsigned long ui32NewFreq, GED_DVFS_COMMIT_TYPE eCommitType)
+{
+	int bCommited = false;
+
+	int ui32CurFreqID, ui32CeilingID, ui32FloorID, ui32MinWorkingFreqID;
+	enum gpu_dvfs_policy_state policy_state;
+	int is_fix_dvfs = 0;
+	int top_freq_diff = 0, sc_freq_diff = 0;
+	bool commit_success = false;
+
+	ui32CurFreqID = ged_get_cur_oppidx();
+	is_fix_dvfs = ged_is_fix_dvfs();
+
+	if (ui32CurFreqID == -1)
+		return bCommited;
+
+	g_last_commit_type = eCommitType;
+
+	if (FORCE_OPP >= 0)
+		ui32NewFreqID = FORCE_OPP;
+
+	if (eCommitType == GED_DVFS_FRAME_BASE_COMMIT ||
+		eCommitType == GED_DVFS_LOADING_BASE_COMMIT)
+		g_last_def_commit_freq_id = ui32NewFreqID;
+
+	if (ged_dvfs_gpu_freq_commit_fp != NULL) {
+
+		ui32CeilingID = ged_get_cur_limit_idx_ceil();
+		ui32FloorID = ged_get_cur_limit_idx_floor();
+
+		if (g_force_disable_dcs || is_fix_dvfs > 0) {
+			ui32MinWorkingFreqID = ged_get_min_oppidx_real();
+			if (ui32NewFreqID > ui32MinWorkingFreqID)
+				ui32NewFreqID = ui32MinWorkingFreqID;
+		}
+
+		if (ui32NewFreqID < ui32CeilingID)
+			ui32NewFreqID = ui32CeilingID;
+
+		if (ui32NewFreqID > ui32FloorID)
+			ui32NewFreqID = ui32FloorID;
+
+		g_ulCommitFreq = ged_get_freq_by_idx(ui32NewFreqID);
+		ged_commit_freq = ui32NewFreq;
+		ged_commit_opp_freq = ged_get_freq_by_idx(ui32NewFreqID);
+
+		if (ui32NewFreqID != ui32CurFreqID ||
+			ui32NewFreqID != (ged_dvfs_get_last_commit_dual_idx() & 0xFF) ||
+			dcs_get_setting_dirty()) {
+
+			/* call to ged gpufreq wrapper module */
+#if 1
+#if 1
+			ged_gpufreq_commit(ui32NewFreqID, eCommitType, &bCommited);
+#else
+			//ged_gpufreq_commit(0, eCommitType, &bCommited);
+			ged_gpufreq_commit(51, eCommitType, &bCommited);
+#endif
+#endif
+
+			/*
+			 * To-Do: refine previous freq contributions,
+			 * since it is possible to have multiple freq settings
+			 * in previous execution period
+			 * Does this fatal for precision?
+			 */
+			if (ged_get_cur_stack_freq() == ged_get_freq_by_idx(ui32NewFreqID))
+				commit_success = true;
+			ged_log_buf_print2(ghLogBuf_DVFS, GED_LOG_ATTR_TIME,
+					"[GED_K] new freq ID committed: idx=%lu type=%u, g_type=%u, commit_status=%d",
+				ui32NewFreqID, eCommitType, g_CommitType,commit_success);
+			if (bCommited == true) {
+				ged_log_buf_print(ghLogBuf_DVFS,
+					"[GED_K] committed true");
+				g_ui32PreFreqID = ui32CurFreqID;
+			}
+		}
+
+		// record api_sync_flag & api_boost_counter if commit success or FRAME BASE COMMIT
+		if (commit_success || eCommitType == GED_DVFS_FRAME_BASE_COMMIT) {
+			g_last_commit_api_flag = policy_api_sync_flag;
+			g_last_api_boost_counter = policy_api_sync_counter;
+		}
+
+		// record commit freq ID if api boost disable
+		if (policy_api_sync_flag == 0)
+			g_last_commit_before_api_boost = ui32NewFreqID;
+
+		sc_freq_diff = ged_get_cur_stack_out_freq() > 0 ?
+			ged_get_cur_stack_out_freq() - ged_get_cur_real_stack_freq() : 0;
+		top_freq_diff = ged_get_cur_top_out_freq() > 0 ?
+			ged_get_cur_top_out_freq() - ged_get_cur_top_freq() : 0;
+
+		policy_state = ged_get_policy_state();
+
+		if (policy_state != POLICY_STATE_INIT && eCommitType != GED_DVFS_EB_DESIRE_COMMIT) {
+			ged_set_prev_policy_state(policy_state);
+		}
+	}
+	return bCommited;
+}
+#endif
 
 bool ged_dvfs_gpu_freq_dual_commit(unsigned long stackNewFreqID,
 	unsigned long ui32NewFreq, GED_DVFS_COMMIT_TYPE eCommitType,
@@ -2695,6 +2809,7 @@ static int ged_determine_lb_async(int gpu_target)
 		(max_mcu > max_mcu_th && avg_mcu > avg_mcu_th);
 }
 
+#if 0
 static bool ged_dvfs_policy(
 		unsigned int ui32GPULoading, unsigned int *pui32NewFreqID,
 		unsigned long t, long phase, unsigned long ul3DFenceDoneTime,
@@ -3145,6 +3260,506 @@ static bool ged_dvfs_policy(
 	return (*pui32NewFreqID != ui32GPUFreq) ||
 			(prev_async_opp_diff != g_async_opp_diff) ? GED_TRUE : GED_FALSE;
 }
+#else
+static bool ged_dvfs_policy(
+		unsigned int ui32GPULoading, unsigned int *pui32NewFreqID,
+		unsigned long t, long phase, unsigned long ul3DFenceDoneTime,
+		bool bRefreshed)
+{
+	int ui32GPUFreq = ged_get_cur_oppidx();
+	unsigned int sentinalLoading = 0;
+	unsigned int window_size_ms;
+	int i32NewFreqID = (int)ui32GPUFreq;
+	int gpu_freq_pre, gpu_freq_overdue_max;	// unit: KHZ
+	int prev_async_opp_diff = g_async_opp_diff;
+
+	int loading_mode;
+	int minfreq_idx;
+
+	unsigned int ui32GPULoading_kbase = ui32GPULoading;
+
+	pr_info("[Andy]=======  ui32GPUFreq: %d ======= ", ui32GPUFreq);
+
+	if (ui32GPUFreq < 0 || ui32GPUFreq > ged_get_min_oppidx())
+		return GED_FALSE;
+
+	gpu_freq_pre = ged_get_cur_freq();
+	gpu_freq_overdue_max =
+		div_u64(((u64)ged_get_max_freq_in_opp() * 1000), OVERDUE_FREQ_TH);
+
+	g_um_gpu_tar_freq = 0;
+	if (bRefreshed == false) {
+		if (gL_ulCalResetTS_us - g_ulPreDVFS_TS_us != 0) {
+			sentinalLoading = ((gpu_loading *
+				(gL_ulCalResetTS_us - gL_ulPreCalResetTS_us)) +
+				100 * gL_ulWorkingPeriod_us) /
+				(gL_ulCalResetTS_us - g_ulPreDVFS_TS_us);
+
+			if (sentinalLoading > 100) {
+				ged_log_buf_print(ghLogBuf_DVFS,
+						"[GED_K1] g_ulCalResetTS_us: %lu g_ulPreDVFS_TS_us: %lu",
+					gL_ulCalResetTS_us, g_ulPreDVFS_TS_us);
+				ged_log_buf_print(ghLogBuf_DVFS,
+						"[GED_K1] gpu_loading: %u g_ulPreCalResetTS_us:%lu",
+					gpu_loading, gL_ulPreCalResetTS_us);
+				ged_log_buf_print(ghLogBuf_DVFS,
+						"[GED_K1] g_ulWorkingPeriod_us: %lu",
+					gL_ulWorkingPeriod_us);
+				ged_log_buf_print(ghLogBuf_DVFS,
+						"[GED_K1] gpu_av_loading: WTF");
+
+				if (gL_ulWorkingPeriod_us == 0)
+					sentinalLoading = gpu_loading;
+				else
+					sentinalLoading = 100;
+			}
+			gpu_loading = sentinalLoading;
+		} else {
+			ged_log_buf_print(ghLogBuf_DVFS,
+						"[GED_K1] gpu_av_loading: 5566 / %u", gpu_loading);
+			gpu_loading = 0;
+		}
+
+		g_ulPreDVFS_TS_us = gL_ulCalResetTS_us;
+
+		gpu_pre_loading = gpu_av_loading;
+		ui32GPULoading = gpu_loading;
+		gpu_av_loading = gpu_loading;
+		atomic_set(&g_gpu_loading_log, gpu_av_loading);
+	}
+
+	minfreq_idx = ged_get_min_oppidx();
+	if (g_gpu_timer_based_emu) {
+		/* legacy timer-based policy */
+		if (ui32GPULoading >= 99)
+			i32NewFreqID = 0;
+		else if (ui32GPULoading <= 1)
+			i32NewFreqID = minfreq_idx;
+		else if (ui32GPULoading >= 85)
+			i32NewFreqID -= 2;
+		else if (ui32GPULoading <= 30)
+			i32NewFreqID += 2;
+		else if (ui32GPULoading >= 70)
+			i32NewFreqID -= 1;
+		else if (ui32GPULoading <= 50)
+			i32NewFreqID += 1;
+
+		if (i32NewFreqID < ui32GPUFreq) {
+			if (gpu_pre_loading * 17 / 10 < ui32GPULoading)
+				i32NewFreqID -= 1;
+		} else if (i32NewFreqID > ui32GPUFreq) {
+			if (ui32GPULoading * 17 / 10 < gpu_pre_loading)
+				i32NewFreqID += 1;
+		}
+
+		g_CommitType = MTK_GPU_DVFS_TYPE_TIMERBASED;
+	} else {
+		/* new timer-based policy */
+		int t_gpu, t_gpu_complete, t_gpu_uncomplete,
+			t_gpu_target, t_gpu_target_hd;
+		GED_ERROR ret_risky_bq;
+		struct ged_risky_bq_info info;
+		int uncomplete_flag = 0;
+		enum gpu_dvfs_policy_state policy_state;
+		int fallback_duration_flag;
+		int early_force_fallback_flag = 0;
+		struct async_counter asyncCounter = {0};
+		int adjust_ratio = 0, perf_improve = 0, apply_lb_async = 0;
+
+		int ultra_high = 0;
+		int high = 0;
+		int low = 0;
+		int ultra_low = 0;
+		int pid = 0;
+		int q = 0;
+
+		/* set t_gpu via risky BQ analysis */
+		ged_kpi_update_t_gpu_latest_uncompleted();
+		ret_risky_bq = ged_kpi_timer_based_pick_riskyBQ(&info);
+		if (ret_risky_bq == GED_OK) {
+
+			pr_err("[bq] ret_risky_bq == GED_OK");
+
+			t_gpu_complete = (int) info.completed_bq.t_gpu;
+			t_gpu_uncomplete = (int) info.uncompleted_bq.t_gpu;
+
+			// pick the largest t_gpu/t_gpu_target & set uncomplete_flag
+			t_gpu = t_gpu_uncomplete;
+			t_gpu_target = info.uncompleted_bq.t_gpu_target;
+			pid = info.uncompleted_bq.pid;
+			q = (int)(info.uncompleted_bq.ullWnd % 0xF);
+			ged_update_margin_by_fps(t_gpu_target);
+			if (g_tb_dvfs_margin_mode & DYNAMIC_TB_PERF_MODE_MASK)
+				t_gpu_target_hd = div_u64((u64)t_gpu_target
+					* (100 - g_tb_dvfs_margin_value_min), 100);
+			else
+				t_gpu_target_hd = t_gpu_target;
+			if (t_gpu > t_gpu_target_hd)
+				// priority #1: uncompleted frame overtime
+				uncomplete_flag = 1;
+			else {
+				// priority #2: frame with higher t_gpu/t_gpu_target ratio
+				unsigned long long risk_completed =
+					info.completed_bq.risk;
+				unsigned long long risk_uncompleted =
+					info.uncompleted_bq.risk;
+
+				if (risk_completed > risk_uncompleted) {
+					t_gpu = t_gpu_complete;
+					t_gpu_target = info.completed_bq.t_gpu_target;
+					pid = info.completed_bq.pid;
+					q = (int)(info.completed_bq.ullWnd % 0xF);
+				}
+				uncomplete_flag = 0;
+			}
+			//if loading is heavy and 120fps ,early force fallback in LOADING_MAX_ITERMCU
+			if (early_force_fallback && t_gpu_target <= 8333) {
+				early_force_fallback_flag = 1;
+				uncomplete_flag = early_force_fallback_flag;
+			}
+			if (g_max_core_num == SHADER_CORE &&
+				gx_dvfs_loading_mode == LOADING_MAX_ITERMCU &&
+				early_force_fallback_enable)
+				trace_ged_tracing_mark_write(5566, "early_force_fallback"
+					, early_force_fallback_flag);
+		} else {
+			// risky BQ cannot be obtained, set t_gpu to default
+			t_gpu = -1;
+			t_gpu_complete = -1;
+			t_gpu_uncomplete = -1;
+			t_gpu_target = -1;
+		}
+		t_gpu_target_hd = t_gpu_target;   // set init value
+
+		/* update margin */
+		if (g_tb_dvfs_margin_mode & DYNAMIC_TB_MASK) {
+			/* dynamic margin mode */
+			if (ret_risky_bq == GED_OK) {
+				pr_err("[Andy] dynamic margin mode");
+
+				static unsigned int prev_gpu_completed_count;
+				unsigned int gpu_completed_count =
+					info.total_gpu_completed_count;
+
+				ged_update_margin_by_fps(t_gpu_target);
+				// overwrite t_gpu_target_hd in perf mode
+				if (g_tb_dvfs_margin_mode & DYNAMIC_TB_PERF_MODE_MASK)
+					t_gpu_target_hd = div_u64((u64)t_gpu_target
+						* (100 - g_tb_dvfs_margin_value_min), 100);
+
+				// margin modifying
+				if (t_gpu != -1 && t_gpu > t_gpu_target_hd) {   // overtime
+					/* increase margin flow */
+					if (uncomplete_flag)
+						// frame still not done, so keep updating margin
+						gx_tb_dvfs_margin += g_tb_dvfs_margin_step;
+					else if (gpu_completed_count != prev_gpu_completed_count)
+						// frame already done, so update once per frame done
+						gx_tb_dvfs_margin += g_tb_dvfs_margin_step;
+				} else {   // in time
+					/* increase margin when t_gpu_uncomplete increase */
+					/* else decrease margin */
+					if (gpu_freq_pre > gpu_freq_overdue_max &&
+						t_gpu_uncomplete > t_gpu_complete &&
+						t_gpu_uncomplete > div_u64(t_gpu_target_hd, 2)) {
+						gx_tb_dvfs_margin += g_tb_dvfs_margin_step;
+					} else if (gpu_completed_count != prev_gpu_completed_count)
+						gx_tb_dvfs_margin -= g_tb_dvfs_margin_step;
+				}
+
+				// margin range clipping
+				if (gx_tb_dvfs_margin > g_tb_dvfs_margin_value)
+					gx_tb_dvfs_margin = g_tb_dvfs_margin_value;
+				if (gx_tb_dvfs_margin < g_tb_dvfs_margin_value_min)
+					gx_tb_dvfs_margin = g_tb_dvfs_margin_value_min;
+
+				// update prev_gpu_completed_count for next iteration
+				prev_gpu_completed_count = gpu_completed_count;
+			} else {
+				// use fix margin if risky BQ cannot be obtained
+				gx_tb_dvfs_margin = g_tb_dvfs_margin_value;
+				//pr_err("[Andy] ======= fix margin mode =======");
+			}
+		} else
+			/* fix margin mode */
+			gx_tb_dvfs_margin = g_tb_dvfs_margin_value;
+
+		// change to fallback mode if frame is overdued (only in LB)
+		policy_state = ged_get_policy_state();
+		policy_api_sync_flag = get_api_sync_flag();
+		if (policy_state == POLICY_STATE_LB ||
+				policy_state == POLICY_STATE_LB_FALLBACK) {
+
+			pr_err("[Andy] policy_state(%d):  POLICY_STATE_LB or POLICY_STATE_LB_FALLBACK", policy_state);
+
+			// overwrite state & timeout value set prior to ged_dvfs_run
+			if (uncomplete_flag || policy_api_sync_flag == 1 ||
+				(gpu_freq_pre > gpu_freq_overdue_max &&
+				t_gpu > div_u64(t_gpu_target * OVERDUE_TH, 10))) {
+				ged_set_policy_state(POLICY_STATE_LB_FALLBACK);
+				ged_set_backup_timer_timeout(ged_get_fallback_time());
+			} else {
+				ged_set_policy_state(POLICY_STATE_LB);
+				ged_set_backup_timer_timeout(lb_timeout);
+			}
+		} else if (policy_state == POLICY_STATE_FORCE_LB ||
+				policy_state == POLICY_STATE_FORCE_LB_FALLBACK) {
+
+
+			pr_err("[Andy] policy_state(%d):  POLICY_STATE_FORCE_LB or POLICY_STATE_FORCE_LB_FALLBACK", policy_state);
+
+			// overwrite state & timeout value set prior to ged_dvfs_run
+			if (uncomplete_flag || policy_api_sync_flag == 1) {
+				ged_set_policy_state(POLICY_STATE_FORCE_LB_FALLBACK);
+				ged_set_backup_timer_timeout(ged_get_fallback_time());
+			} else {
+				ged_set_policy_state(POLICY_STATE_FORCE_LB);
+				ged_set_backup_timer_timeout(lb_timeout);
+			}
+		} else {
+			//pr_err("[Andy] policy_state: %d", policy_state);
+			/* execute here */
+		}
+
+		// limit fallback state duration
+		policy_state = ged_get_policy_state();
+		if (policy_state == POLICY_STATE_LB_FALLBACK ||
+				policy_state == POLICY_STATE_FORCE_LB_FALLBACK ||
+				policy_state == POLICY_STATE_FB_FALLBACK)
+			fallback_duration += g_fallback_time;   // accumulate
+		else
+			fallback_duration = 0;   // reset @ LB & FORCE_LB
+		if (fallback_duration > MAX_FALLBACK_DURATION)
+			fallback_duration_flag = 1;   // fallback exceed maximum duration
+		else
+			fallback_duration_flag = 0;
+
+		//pr_err("[Andy] fallback_duration_flag: %d", fallback_duration_flag);
+
+		// use fix margin in fallback mode
+		policy_state = ged_get_policy_state();
+		if (policy_state == POLICY_STATE_FB_FALLBACK ||
+				policy_state == POLICY_STATE_LB_FALLBACK ||
+				policy_state == POLICY_STATE_FORCE_LB_FALLBACK)
+			gx_tb_dvfs_margin = g_tb_dvfs_margin_value;
+
+		// overwrite FB fallback to LB if there're no pending main head frames
+		if (policy_state == POLICY_STATE_FB_FALLBACK &&
+				ged_kpi_get_main_bq_uncomplete_count() <= 0) {
+			ged_set_policy_state(POLICY_STATE_LB);
+			g_CommitType = MTK_GPU_DVFS_TYPE_IDLE;
+		} else
+			g_CommitType = MTK_GPU_DVFS_TYPE_FALLBACK;
+
+		trace_GPU_DVFS__Policy__Loading_based__Margin(
+			g_tb_dvfs_margin_value*10, gx_tb_dvfs_margin*10,
+			g_tb_dvfs_margin_value_min*10);
+		trace_GPU_DVFS__Policy__Loading_based__Margin__Detail(
+			g_tb_dvfs_margin_mode, g_tb_dvfs_margin_step,
+			g_tb_dvfs_margin_value_min*10);
+		trace_GPU_DVFS__Policy__Loading_based__GPU_Time(t_gpu, t_gpu_target,
+			t_gpu_target_hd, t_gpu_complete, t_gpu_uncomplete , pid , q);
+		trace_ged_tracing_mark_write(5566, "t_gpu", t_gpu);
+		trace_ged_tracing_mark_write(5566, "t_gpu_target", t_gpu_target);
+
+		policy_api_sync_counter = api_sync_counter;
+
+		// set cur freq back to before api boost
+		if ((g_last_commit_api_flag == 1 && policy_api_sync_flag == 0) ||
+			(g_last_commit_api_flag == 1 && policy_api_sync_flag == 1 &&
+			g_last_api_boost_counter != policy_api_sync_counter)) {
+			ui32GPUFreq = g_last_commit_before_api_boost;
+			i32NewFreqID = ui32GPUFreq;
+		}
+		pr_err("[Andy] g_last_commit_before_api_boost: %lu", g_last_commit_before_api_boost);
+
+
+		/* bound update */
+		if (init == 0) {
+			init = 1;
+			gx_tb_dvfs_margin_cur = gx_tb_dvfs_margin;
+			_init_loading_ud_table();
+		}
+		if (gx_tb_dvfs_margin != gx_tb_dvfs_margin_cur
+				&& gx_tb_dvfs_margin < 100
+				&& gx_tb_dvfs_margin >= 0) {
+			gx_tb_dvfs_margin_cur = gx_tb_dvfs_margin;
+			_init_loading_ud_table();
+		}
+
+		ultra_high = 95;
+		high = loading_ud_table[ui32GPUFreq].up;
+		low = loading_ud_table[ui32GPUFreq].down;
+		ultra_low = 20;
+
+		if (high > ultra_high)
+			high = ultra_high;
+		if (low < ultra_low)
+			low = ultra_low;
+
+		trace_GPU_DVFS__Policy__Loading_based__Bound(ultra_high, high, low,
+			ultra_low);
+
+		//pr_err("[Andy] ged_determine_lb_async(t_gpu_target: %d)", t_gpu_target);
+
+		apply_lb_async = ged_determine_lb_async(t_gpu_target);
+
+		/* opp control */
+		// use fallback window size in fallback mode
+		if (policy_state == POLICY_STATE_FB_FALLBACK ||
+				policy_state == POLICY_STATE_LB_FALLBACK ||
+				policy_state == POLICY_STATE_FORCE_LB_FALLBACK) {
+			window_size_ms = g_fallback_window_size;
+			pr_err("[Andy] window_size_ms: %u", window_size_ms);
+		}
+		else {
+			ged_update_window_size_by_fps(t_gpu_target);
+			window_size_ms = g_loading_slide_window_size;
+			// reset if not in fallback mode
+			g_fallback_idle = 0;
+
+			//pr_err("[Andy] apply_lb_async: %d", apply_lb_async);
+
+			// lb async ratio
+			if (apply_lb_async) {
+				gpu_util_history_query_lb_counter(window_size_ms * 1000, &asyncCounter);
+				// if in DCS, async_top = g_async_id_threshold.
+				// Otherwise, async_top = ui32GPUFreq - DEFAULT_ASYNC_DIFF
+				adjust_ratio = RATIO_SCAL *
+						ged_get_top_freq_by_virt_opp(ui32GPUFreq > ged_get_min_oppidx_real() ?
+							g_async_id_threshold : ui32GPUFreq - DEFAULT_ASYNC_DIFF) /
+						ged_get_top_freq_by_virt_opp(ui32GPUFreq);
+				perf_improve = calculate_performance(&asyncCounter, adjust_ratio);
+				trace_ged_tracing_mark_write(5566, "async_perf_high", perf_improve);
+				if (perf_improve > g_lb_async_perf_diff_th)
+					g_async_opp_diff = DEFAULT_ASYNC_DIFF;
+				else
+					g_async_opp_diff = 0;
+			} else
+				g_async_opp_diff = 0;
+		}
+
+		ui32GPULoading = gpu_util_history_query_loading(window_size_ms * 1000, high, low);
+		if (ui32GPULoading != ui32GPULoading_kbase) {
+			pr_err("[Andy] ui32GPULoading: %u", ui32GPULoading);
+			pr_err("[Andy] ui32GPULoading_kbase: %u", ui32GPULoading_kbase);
+		}
+
+		loading_mode = ged_get_dvfs_loading_mode();
+
+		if (ui32GPULoading >= ultra_high)
+			i32NewFreqID -= ged_dvfs_ultra_high_step_size_query();
+		else if (ui32GPULoading < ultra_low)
+			i32NewFreqID += ged_dvfs_ultra_low_step_size_query(info.smallframe);
+		else if (ui32GPULoading >= high)
+			i32NewFreqID -= ged_dvfs_high_step_size_query();
+		else if (ui32GPULoading <= low)
+			i32NewFreqID += ged_dvfs_low_step_size_query(info.smallframe);
+
+		pr_err("[Andy] ui32GPULoading: %u", ui32GPULoading);
+		pr_err("[Andy] ultra_high: %d, step: %u", ultra_high, ged_dvfs_ultra_high_step_size_query());
+		pr_err("[Andy] ultra_low: %d, step: %u", ultra_low, ged_dvfs_ultra_low_step_size_query(info.smallframe));
+		pr_err("[Andy] high: %d, step: %u", high, ged_dvfs_high_step_size_query());
+		pr_err("[Andy] low: %d, step: %u", low, ged_dvfs_low_step_size_query(info.smallframe));
+		pr_err("[Andy] i32NewFreqID: %d, ui32GPUFreq(cur): %d", i32NewFreqID, ui32GPUFreq);
+
+		// prevent decreasing opp in fallback mode
+		if ((policy_state == POLICY_STATE_FB_FALLBACK ||
+				policy_state == POLICY_STATE_LB_FALLBACK ||
+				policy_state == POLICY_STATE_FORCE_LB_FALLBACK) &&
+				i32NewFreqID > ui32GPUFreq) {
+			bool enable_frequency_adjust = false;
+
+			trace_GPU_DVFS__Policy__Loading_based__Fallback_Tuning(
+				g_fallback_tuning, g_fallback_idle, g_uncomplete_type, uncomplete_flag, g_lb_last_opp);
+			// if gpu idle during fallback mode and incomplete time is calculated by timeStampD
+			// allow gpu freq to decrease (phase out)
+			if (g_fallback_tuning &&
+				g_fallback_idle &&
+				g_uncomplete_type == GED_TIMESTAMP_TYPE_D &&
+				uncomplete_flag &&
+				i32NewFreqID <= g_lb_last_opp &&
+				i32NewFreqID < ged_get_opp_num_real())
+				enable_frequency_adjust = true;
+
+			if (g_fallback_frequency_adjust && !fallback_duration_flag && !enable_frequency_adjust)
+				i32NewFreqID = ui32GPUFreq;
+
+			trace_GPU_DVFS__Policy__Loading_based__Loading(ui32GPULoading, loading_mode,
+				enable_frequency_adjust, window_size_ms);
+		} else
+			trace_GPU_DVFS__Policy__Loading_based__Loading(ui32GPULoading, loading_mode, 0, window_size_ms);
+
+		if (i32NewFreqID > minfreq_idx)
+			i32NewFreqID = minfreq_idx;
+		// if in DCS, adjust g_async_opp_diff to set top_opp_ID = g_async_id_threshold
+		if (g_async_opp_diff && i32NewFreqID > ged_get_min_oppidx_real())
+			g_async_opp_diff = i32NewFreqID - g_async_id_threshold;
+		trace_ged_tracing_mark_write(5566, "async_opp_diff", g_async_opp_diff);
+
+		trace_GPU_DVFS__Policy__Loading_based__Async_Ratio__Policy(
+				apply_lb_async, perf_improve, adjust_ratio, g_async_opp_diff);
+
+		ged_log_buf_print(ghLogBuf_DVFS,
+			"[GED_K][LB_DVFS] mode:0x%x, u_b:%d, l_b:%d, margin:%d, complete:%d, uncomplete:%d, t_gpu:%d, target:%d",
+			g_tb_dvfs_margin_mode,
+			g_tb_dvfs_margin_value,
+			g_tb_dvfs_margin_value_min,
+			gx_tb_dvfs_margin_cur,
+			t_gpu_complete,
+			t_gpu_uncomplete,
+			t_gpu,
+			t_gpu_target);
+		//ged_log_buf_print(ghLogBuf_DVFS,
+		pr_err(
+			"[Andy][GED_K1] rdy gpu_av_loading:%u, %d(%d)-up:%d,%d, new: %d, step: 0x%x",
+			ui32GPULoading,
+
+			ui32GPUFreq,
+			loading_ud_table[ui32GPUFreq].freq,
+
+			loading_ud_table[ui32GPUFreq].up,
+			loading_ud_table[ui32GPUFreq].down,
+
+			i32NewFreqID,
+			dvfs_step_mode);
+
+		/* Back to frame base when incomplete time is smaller than fb_timeout */
+		if (g_ged_frame_base_optimize &&
+				ged_get_policy_state() == POLICY_STATE_FB_FALLBACK &&
+				((u64)t_gpu_uncomplete * 1000) < fb_timeout) {
+			u64 fb_tmp_timer = fb_timeout - ((u64)t_gpu_uncomplete * 1000);
+			// consider workqueue latency
+			if (fb_tmp_timer > TIMER_LATENCY)
+				fb_tmp_timer -= TIMER_LATENCY;
+
+			u64 timeout_val = ged_get_fallback_time();
+
+			if (fb_tmp_timer > timeout_val) {
+				ged_set_policy_state(POLICY_STATE_FB);
+				ged_set_backup_timer_timeout(fb_tmp_timer);
+				g_CommitType = MTK_GPU_DVFS_TYPE_SKIPFALLBACK;
+			}
+		}
+	}
+
+	if (i32NewFreqID > minfreq_idx)
+		i32NewFreqID = minfreq_idx;
+	else if (i32NewFreqID < 0)
+		i32NewFreqID = 0;
+
+	trace_GPU_DVFS__Policy__Loading_based__Opp(i32NewFreqID);
+	*pui32NewFreqID = (unsigned int)i32NewFreqID;
+	g_policy_tar_freq = ged_get_freq_by_idx(i32NewFreqID);
+	if (ged_get_policy_state() == POLICY_STATE_LB)
+		g_lb_last_opp = i32NewFreqID;
+
+	g_mode = 2;
+
+	return (*pui32NewFreqID != ui32GPUFreq) ||
+			(prev_async_opp_diff != g_async_opp_diff) ? GED_TRUE : GED_FALSE;
+}
+#endif
 
 #ifdef ENABLE_COMMON_DVFS
 static void ged_dvfs_freq_input_boostCB(unsigned int ui32BoostFreqID)
@@ -3655,6 +4270,7 @@ void ged_dvfs_save_loading_page(void)
 	g_ulWorkingPeriod_us = 0;
 }
 
+#if 0
 void ged_dvfs_run(
 	unsigned long t, long phase, unsigned long ul3DFenceDoneTime,
 	GED_DVFS_COMMIT_TYPE eCommitType)
@@ -3758,6 +4374,44 @@ void ged_dvfs_run(
 EXIT_ged_dvfs_run:
 	mutex_unlock(&gsDVFSLock);
 }
+#else
+void ged_dvfs_run(
+	unsigned long t, long phase, unsigned long ul3DFenceDoneTime,
+	GED_DVFS_COMMIT_TYPE eCommitType)
+{
+	bool freq_change_flag;
+	enum gpu_dvfs_policy_state policy_state, prev_policy_state;
+
+	ged_dvfs_cal_gpu_utilization_ex(&gpu_loading,
+		&gpu_block, &gpu_idle, &g_Util_Ex);
+
+	// perform LB algorithm
+	freq_change_flag = ged_dvfs_policy(gpu_loading,
+		&g_ui32FreqIDFromPolicy, t, phase, ul3DFenceDoneTime, false);
+	policy_state = ged_get_policy_state();
+	prev_policy_state = ged_get_prev_policy_state();
+
+	pr_err("[Andy] g_ui32FreqIDFromPolicy: %u, freq: %u", g_ui32FreqIDFromPolicy, ged_get_freq_by_idx(g_ui32FreqIDFromPolicy));
+
+	// commit new frequency
+	if (freq_change_flag || policy_state != prev_policy_state) {
+		// correct eCommitType in case fallback is triggered in LB
+		if (policy_state == POLICY_STATE_LB ||
+				policy_state == POLICY_STATE_FORCE_LB)
+			eCommitType = GED_DVFS_LOADING_BASE_COMMIT;
+		else if (policy_state == POLICY_STATE_FB &&
+				g_CommitType != MTK_GPU_DVFS_TYPE_SKIPFALLBACK)
+			eCommitType = GED_DVFS_FRAME_BASE_COMMIT;
+		else
+			eCommitType = GED_DVFS_FALLBACK_COMMIT;
+
+		ged_dvfs_gpu_freq_commit(g_ui32FreqIDFromPolicy,
+			ged_get_freq_by_idx(g_ui32FreqIDFromPolicy),
+			eCommitType);
+	}
+
+}
+#endif
 
 void ged_dvfs_sw_vsync_query_data(struct GED_DVFS_UM_QUERY_PACK *psQueryData)
 {

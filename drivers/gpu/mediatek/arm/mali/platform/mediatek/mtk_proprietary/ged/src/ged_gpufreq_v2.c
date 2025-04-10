@@ -784,6 +784,7 @@ unsigned int ged_get_ud_mask_bit(void)
 	return g_ud_mask_bit;
 }
 
+#if 0
 int ged_gpufreq_commit(int oppidx, int commit_type, int *bCommited)
 {
 	int ret = GED_OK;
@@ -883,6 +884,24 @@ int ged_gpufreq_commit(int oppidx, int commit_type, int *bCommited)
 	/* TODO: return value handling */
 	return ret;
 }
+#else
+int ged_gpufreq_commit(int oppidx, int commit_type, int *bCommited)
+{
+	int ret = GED_OK;
+	int oppidx_tar = 0;
+	int oppidx_cur = 0;
+	int mask_idx = 0;
+	int freqScaleUpFlag = false;
+	unsigned int core_mask_tar = 0, core_num_tar = 0;
+	unsigned int ud_mask_bit = 0;
+
+	g_cur_oppidx = oppidx;
+
+	ged_dvfs_gpu_freq_commit_fp(oppidx_tar, commit_type, bCommited);
+
+	return ret;
+}
+#endif
 
 int ged_gpufreq_dual_commit(int gpu_oppidx, int stack_oppidx, int commit_type, int *bCommited)
 {

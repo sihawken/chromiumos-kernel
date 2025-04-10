@@ -153,3 +153,41 @@ void ged_clk_rate_change_notify(unsigned int freq_new)
 	mutex_unlock(&lock);
 }
 EXPORT_SYMBOL(ged_clk_rate_change_notify);
+
+void ged_clk_rate_chage_notify_ext(unsigned int freq_new)
+{
+	void *notifier;
+	unsigned int old_rate, new_rate;
+
+	notifier = ged_get_notifier_handle();
+	if (unlikely(!notifier)) {
+		dev_err(ged_dev, "%s: get notifiler handle fail", __func__);
+		return;
+	}
+
+	mutex_lock(&lock);
+
+	old_rate = get_last_freq();
+	if (!old_rate) {
+		mutex_unlock(&lock);
+		dev_err(ged_dev, "%s: get last frequency fail", __func__);
+		return;
+	}
+
+	new_rate = KHZ_TO_HZ(freq_new);
+	if (new_rate != old_rate) {
+		struct kbase_gpu_clk_notifier_data data;
+		data.gpu_clk_handle = notifier;
+		data.old_rate = old_rate;
+		data.new_rate = new_rate;
+
+		srcu_notifier_call_chain(notifier, POST_RATE_CHANGE, &data);
+		dev_dbg(ged_dev,
+			"@%s: clk change notify: new_rate:%u, old_rate:%u",
+			__func__, new_rate, old_rate);
+	}
+
+	update_last_freq(new_rate);
+	mutex_unlock(&lock);
+}
+EXPORT_SYMBOL(ged_clk_rate_chage_notify_ext);
