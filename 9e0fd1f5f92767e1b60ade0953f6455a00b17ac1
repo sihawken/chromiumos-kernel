@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b551f774_80956b4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-10T11:38:48Z",
+      "side": 1,
+      "message": "## patch set 40\n1) Rebase to CL:6439992\n2) Fix conflicts: CL:6253460\n3) Add clk dt-binding: CL:6446261\n4) Add clk apll12_div_tdmout: CL:6446066\n5) Add tets patch for clkdbg: CL:6445943\n6) Fix unresolved comments: CL:6140066",
+      "revId": "9e0fd1f5f92767e1b60ade0953f6455a00b17ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
