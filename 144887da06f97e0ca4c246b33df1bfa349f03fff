@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f8d3472_2265bc1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-11T10:01:29Z",
+      "side": 1,
+      "message": "## patch set 41\n1) Rebase to Cl:6420064\n2) Fix dp conflicts: CL:6441664, CL:6253460\n3) fix unresolved comments: CL:6132508",
+      "revId": "144887da06f97e0ca4c246b33df1bfa349f03fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
