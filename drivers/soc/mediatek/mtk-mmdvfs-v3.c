@@ -27,7 +27,6 @@
 #include <soc/mediatek/smi.h>
 
 #include "clk-mtk.h"
-#include "mtk-mmdebug-vcp.h"
 #include "mtk-mmdvfs-v3.h"
 #include "mtk-mmdvfs-v3-memory.h"
 
@@ -1730,15 +1729,6 @@ static int mmdvfs_vcp_init_thread(void *data)
 	       !vcp_device->data->vcp_is_ready(MMDVFS_VCP_FEATURE_ID)) {
 		if (++retry > 100) {
 			mtk_mmdvfs_err(pdev, "vcp and mmup is not ready yet");
-			return -ETIMEDOUT;
-		}
-		ssleep(1);
-	}
-
-	retry = 0;
-	while (!mmdebug_is_init_done()) {
-		if (++retry > 100) {
-			mtk_mmdvfs_err(pdev, "mmdebug is not ready yet");
 			return -ETIMEDOUT;
 		}
 		ssleep(1);

@@ -11,7 +11,6 @@
 
 #if IS_ENABLED(CONFIG_MTK_MMDVFS)
 #include <soc/mediatek/mmdvfs_v3.h>
-#include "mtk-mmdvfs-debug.h"
 #endif
 
 #include "mmqos-global.h"
