@@ -5,3 +5,4 @@ obj-$(CONFIG_MTK_SLBC) += slbc/
 obj-$(CONFIG_INTERCONNECT_MTK_EXTENSION) += mtk-interconnect/
 obj-$(CONFIG_INTERCONNECT_MTK_MMQOS_COMMON) += mmqos/
 obj-$(CONFIG_MTK_MMDEBUG) += mmdebug/
+obj-$(CONFIG_MTK_MMDVFS) += mmdvfs/
