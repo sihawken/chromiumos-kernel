@@ -3757,7 +3757,6 @@ void ged_dvfs_run(
 
 EXIT_ged_dvfs_run:
 	mutex_unlock(&gsDVFSLock);
-	ged_clk_rate_change_notify();
 }
 
 void ged_dvfs_sw_vsync_query_data(struct GED_DVFS_UM_QUERY_PACK *psQueryData)
@@ -4073,7 +4072,6 @@ int ged_dvfs_get_fallback_tuning(void)
 
 void ged_dvfs_notify_power_off(void)
 {
-	ged_clk_rate_change_notify();
 	if (g_last_commit_type == GED_DVFS_FALLBACK_COMMIT)
 		g_fallback_idle++;
 }
