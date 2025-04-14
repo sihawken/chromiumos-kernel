@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e7474b6_be2bb255",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-14T09:19:25Z",
+      "side": 1,
+      "message": "## patch set 42\n1) Rebase to CL:6361307\n2) Add config for audio: CL:6449925\n3) Add dts for dptx audio: CL:6449926, CL:6449927\n4) Add audio dpth path: CL:6450824\n5) Add mux: internal mux: CL:6450825\n6) Add dptx: 2C feature: CL:6450826\n7) Fix color abnormal for dp: CL:6450827",
+      "revId": "102a7281cd9800c66543de1eb043ff717825b332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
