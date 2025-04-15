@@ -132,6 +132,120 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72fd30eb_676218c6",
+        "filename": "mm/page-writeback.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-04-15T09:47:15Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "584f0cf4_c158a122",
+      "revId": "19898a7347dfa10395036717c1d7ad40d11b1e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e955241_638788c5",
+        "filename": "mm/page-writeback.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-04-15T09:47:15Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "584f0cf4_c158a122",
+      "fixSuggestions": [
+        {
+          "fixId": "f897eed9_f5bad98d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "mm/page-writeback.c",
+              "range": {
+                "startLine": 386,
+                "startChar": 0,
+                "endLine": 386,
+                "endChar": 0
+              },
+              "replacement": "\tunsigned long max_bytes \u003d dirty_ratio_max_bytes;\n"
+            },
+            {
+              "path": "mm/page-writeback.c",
+              "range": {
+                "startLine": 387,
+                "startChar": 0,
+                "endLine": 387,
+                "endChar": 0
+              },
+              "replacement": "\tunsigned long bg_max_bytes \u003d dirty_background_ratio_max_bytes;\n"
+            },
+            {
+              "path": "mm/page-writeback.c",
+              "range": {
+                "startLine": 408,
+                "startChar": 0,
+                "endLine": 408,
+                "endChar": 0
+              },
+              "replacement": "\t\tif (max_bytes)\n\t\t\tmax_bytes \u003d DIV_ROUND_UP(max_bytes * available_memory,\n\t\t\t\t\t\t global_avail);\n\t\tif (bg_max_bytes)\n\t\t\tbg_max_bytes \u003d DIV_ROUND_UP(bg_max_bytes *\n\t\t\t\t\t\t  available_memory,\n\t\t\t\t\t\t  global_avail);\n"
+            },
+            {
+              "path": "mm/page-writeback.c",
+              "range": {
+                "startLine": 415,
+                "startChar": 0,
+                "endLine": 416,
+                "endChar": 0
+              },
+              "replacement": "\t\tif (max_bytes)\n"
+            },
+            {
+              "path": "mm/page-writeback.c",
+              "range": {
+                "startLine": 417,
+                "startChar": 0,
+                "endLine": 418,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t       max_bytes / PAGE_SIZE);\n"
+            },
+            {
+              "path": "mm/page-writeback.c",
+              "range": {
+                "startLine": 424,
+                "startChar": 0,
+                "endLine": 425,
+                "endChar": 0
+              },
+              "replacement": "\t\tif (bg_max_bytes)\n"
+            },
+            {
+              "path": "mm/page-writeback.c",
+              "range": {
+                "startLine": 426,
+                "startChar": 0,
+                "endLine": 428,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t  bg_max_bytes / PAGE_SIZE);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "19898a7347dfa10395036717c1d7ad40d11b1e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad633f7b_9aaa5d4f",
@@ -181,6 +295,60 @@
       "side": 1,
       "message": "No idea.",
       "parentUuid": "ad633f7b_9aaa5d4f",
+      "revId": "19898a7347dfa10395036717c1d7ad40d11b1e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da79aae6_e667dfc9",
+        "filename": "mm/page-writeback.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-04-15T09:47:15Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "8a7637dd_36723c76",
+      "revId": "19898a7347dfa10395036717c1d7ad40d11b1e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "372e9d43_32eaec56",
+        "filename": "mm/page-writeback.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-04-15T09:47:15Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "8a7637dd_36723c76",
+      "fixSuggestions": [
+        {
+          "fixId": "a6b24160_25b6c840",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "mm/page-writeback.c",
+              "range": {
+                "startLine": 491,
+                "startChar": 0,
+                "endLine": 493,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tdirty \u003d min_t(unsigned long, dirty, DIV_ROUND_UP(\n\t\t\t\tdirty_ratio_max_bytes * node_memory,\n\t\t\t\tglobal_dirtyable_memory() * PAGE_SIZE));\n"
+            }
+          ]
+        }
+      ],
       "revId": "19898a7347dfa10395036717c1d7ad40d11b1e12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -244,6 +412,70 @@
       "side": 1,
       "message": "maybe",
       "parentUuid": "d5b69136_c4101921",
+      "revId": "19898a7347dfa10395036717c1d7ad40d11b1e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e359f91_9ca5eac8",
+        "filename": "mm/page-writeback.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-04-15T09:47:15Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "3295ccc9_728c8abd",
+      "revId": "19898a7347dfa10395036717c1d7ad40d11b1e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0670e442_da99f848",
+        "filename": "mm/page-writeback.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-04-15T09:47:15Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "3295ccc9_728c8abd",
+      "fixSuggestions": [
+        {
+          "fixId": "bda1b264_8589d628",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "mm/page-writeback.c",
+              "range": {
+                "startLine": 567,
+                "startChar": 0,
+                "endLine": 568,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "mm/page-writeback.c",
+              "range": {
+                "startLine": 618,
+                "startChar": 0,
+                "endLine": 619,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
       "revId": "19898a7347dfa10395036717c1d7ad40d11b1e12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
