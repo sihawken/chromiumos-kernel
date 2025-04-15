@@ -163,7 +163,8 @@ static void setupfw_work_handler(struct work_struct *work)
 {
 #if IS_ENABLED(CONFIG_MTK_GPU_QOS_FRAMEWORK)
 	struct qos_ipi_data qos_d;
-	int ret;
+	int ret, retry_cnt = 0;
+	const int RETRY_MAX = 2;
 
 	qos_d.cmd = QOS_IPI_SETUP_GPU_INFO;
 	qos_d.u.gpu_info.addr = (unsigned int)setupfw_data.phyaddr;
@@ -178,9 +179,6 @@ static void setupfw_work_handler(struct work_struct *work)
 						   qos_d.u.gpu_info.addr_hi,
 						   qos_d.u.gpu_info.size,
 						   QOS_IPI_SCMI_SET)) == -EAGAIN) {
-		static int retry_cnt = 0;
-		const int RETRY_MAX = 2;
-
 		retry_cnt++;
 		if (retry_cnt > RETRY_MAX)
 			break;
@@ -268,7 +266,7 @@ void MTKGPUQoS_mode(int seg_flag)
 				gpu_info_buf->freq = 2000;
 		}
 
-		goto RETURN;
+		goto UNLOCK;
 	}
 
 	/* default avg prediction */
@@ -330,7 +328,7 @@ void MTKGPUQoS_mode(int seg_flag)
 			gpu_info_buf->freq, gpu_info_buf->job,
 			gpu_info_buf->version, loading);
 
-		goto RETURN;
+		goto UNLOCK;
 	}
 
 	/* no bw prediction */
@@ -340,12 +338,12 @@ void MTKGPUQoS_mode(int seg_flag)
 		    g_value <= GPU_BW_NO_PRED_RATIO_CEIL)
 			/* apply a ratio for bw prediction */
 			gpu_info_buf->freq = g_value;
-		goto RETURN;
+		goto UNLOCK;
 	}
 
 	dev_err(ged_dev, "@%s: should not be here; g_mode(%u) is not defined",
 		__func__, g_mode);
-RETURN:
+UNLOCK:
 	mutex_unlock(&g_GPU_BM_lock);
 }
 EXPORT_SYMBOL(MTKGPUQoS_mode);
