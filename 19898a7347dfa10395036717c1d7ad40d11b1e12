@@ -248,6 +248,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aee761d3_3bc26602",
+        "filename": "mm/page-writeback.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-04-15T09:50:26Z",
+      "side": 1,
+      "message": "So PAGE_SIZE is just a power of two, so it\u0027s fine to just divide directly, but for the divisions by arbitrary divisors DIV_ROUND_UP seems to be used.",
+      "parentUuid": "584f0cf4_c158a122",
+      "revId": "19898a7347dfa10395036717c1d7ad40d11b1e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad633f7b_9aaa5d4f",
         "filename": "mm/page-writeback.c",
         "patchSetId": 5
@@ -349,6 +367,24 @@
           ]
         }
       ],
+      "revId": "19898a7347dfa10395036717c1d7ad40d11b1e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4aab562_dc09e606",
+        "filename": "mm/page-writeback.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-04-15T09:50:26Z",
+      "side": 1,
+      "message": "The reason I\u0027m suggesting this is that it\u0027s basically what\u0027s being done to the `bytes` and `bg_bytes` in the `if (gdtc)` case.\n\nIn practice I think the difference would be that:\n - if we scale to the domain size, each domain gets its own piece of the max_bytes cake,\n - if we don\u0027t, all the domains share the global limit, and one domain can eat the entire cake",
+      "parentUuid": "8a7637dd_36723c76",
       "revId": "19898a7347dfa10395036717c1d7ad40d11b1e12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
