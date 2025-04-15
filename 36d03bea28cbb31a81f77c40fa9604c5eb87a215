@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8673b84c_5c27f8c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-15T08:19:57Z",
+      "side": 1,
+      "message": "## patch set 43\n1) Rebase to CL:6450498\n2) Add dapc feature: CL:6457806, CL:6457150\n3) Squash CL:6390735 to CL:6171911",
+      "revId": "36d03bea28cbb31a81f77c40fa9604c5eb87a215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
