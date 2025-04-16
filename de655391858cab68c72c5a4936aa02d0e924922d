@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d27ed7_5e5d51f3",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-16T12:07:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a01ef45_863860cb",
+      "range": {
+        "startLine": 164,
+        "startChar": 8,
+        "endLine": 164,
+        "endChar": 12
+      },
+      "revId": "de655391858cab68c72c5a4936aa02d0e924922d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae3699ab_ca59341e",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-16T10:00:18Z",
       "side": 1,
       "message": "can we use `dev_pm_opp_find_freq_ceil()` to get the lowest freq instead of hard-coding it?",
+      "range": {
+        "startLine": 175,
+        "startChar": 28,
+        "endLine": 175,
+        "endChar": 37
+      },
+      "revId": "de655391858cab68c72c5a4936aa02d0e924922d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12dc448b_c3107b6e",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-16T12:07:14Z",
+      "side": 1,
+      "message": "Sure. After using it, there\u0027re many common codes between the 2 path, but not sure if it looks a bit confusion to merge them like this, or if it\u0027s better to still separate them.",
+      "parentUuid": "ae3699ab_ca59341e",
       "range": {
         "startLine": 175,
         "startChar": 28,
