@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc645288_693f688c",
+        "filename": "mm/page-writeback.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-04-16T03:27:31Z",
+      "side": 1,
+      "message": "Just had a thought of what we could do here to avoid any overflows:\n\nWe can do something like:\n\n    scale \u003d DIV_ROUND_UP(PAGE_SIZE * available_memory, global_avail);\n    max_pages \u003d DIV_ROUND_UP(scale * max_pages, PAGE_SIZE);\n\nwith PAGE_SIZE just being the denominator, not having anything to do with pages",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5bbeb0aa_d1e7e7ad",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "mm/page-writeback.c",
+              "range": {
+                "startLine": 389,
+                "startChar": 0,
+                "endLine": 389,
+                "endChar": 0
+              },
+              "replacement": "\tunsigned long scale;\n"
+            },
+            {
+              "path": "mm/page-writeback.c",
+              "range": {
+                "startLine": 413,
+                "startChar": 0,
+                "endLine": 413,
+                "endChar": 0
+              },
+              "replacement": "\t\tscale \u003d DIV_ROUND_UP(PAGE_SIZE * available_memory,\n\t\t\t\t     global_avail);\n"
+            },
+            {
+              "path": "mm/page-writeback.c",
+              "range": {
+                "startLine": 414,
+                "startChar": 0,
+                "endLine": 416,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tmax_pages \u003d DIV_ROUND_UP(max_pages * scale,\n\t\t\t\t\t\t PAGE_SIZE);\n"
+            },
+            {
+              "path": "mm/page-writeback.c",
+              "range": {
+                "startLine": 417,
+                "startChar": 0,
+                "endLine": 420,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tbg_max_pages \u003d DIV_ROUND_UP(bg_max_pages * scale,\n\t\t\t\t\t\t   PAGE_SIZE);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ceb9df71c959081183526fb72505440363e7b191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

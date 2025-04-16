@@ -46,6 +46,30 @@
       },
       "revId": "b229331c30a4663c922fc6d17c7dfdcffede4689",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d163c71_e22c1758",
+        "filename": "mm/page-writeback.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-04-16T03:27:31Z",
+      "side": 1,
+      "message": "The idea is that we get max_bytes and max_bg_bytes that are the global limits, corresponding to the total system memory. We want to obtain local limits for the domain, so we proportionally scale it down to the size of the domain, i.e. by multiplying by the available_memory/global_avail ratio.\n\nI see patchset 8 already addresses it though, so marking as resolved. Thanks!",
+      "parentUuid": "4698b4ae_cb83937b",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 59
+      },
+      "revId": "b229331c30a4663c922fc6d17c7dfdcffede4689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
