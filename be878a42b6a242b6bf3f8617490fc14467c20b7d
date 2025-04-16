@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1957758_d4b2ddd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 45
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-16T09:27:28Z",
+      "side": 1,
+      "message": "## patch set 45\n1) Rebase to CL:6450498\n2) Add pmdomain patch: CL:6459204\n3) Add dsi node: CL:6326241\n4) Add dsi driver for mt8189: CL:6326240\n5) fix unresolved comment: CL:6132511",
+      "revId": "be878a42b6a242b6bf3f8617490fc14467c20b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
