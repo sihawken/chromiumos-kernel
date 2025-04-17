@@ -602,7 +602,7 @@ ap_i2c_tchpad: &i2c7 {
 		reset-gpios = <&pio 134 GPIO_ACTIVE_LOW>;
 		boot0-gpios = <&pio 133 GPIO_ACTIVE_LOW>;
 		spi-max-frequency = <3000000>;
-		spi-cs-setup-delay-ns = <10>;
+		spi-cs-setup-delay-ns = <30>;
 		vdd-supply = <&pp3300_fp>;
 	};
 };
