@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f5d1af_4840e838",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 46
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-17T08:33:05Z",
+      "side": 1,
+      "message": "## patch set 46\n1) rebase to CL:6454705\n2) fix conflict: CL:6450826\n3) add dt-binding for mt8189-evb: CL:6468216\n4) fix WARNING:LONG_LINE, CL:6132503",
+      "revId": "10c9f8a3da8dd819c04e570e596eafb1b63ba5dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
