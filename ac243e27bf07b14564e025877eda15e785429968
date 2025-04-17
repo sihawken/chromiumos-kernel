@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c32e3106_7fb6aa1d",
+        "filename": "drivers/phy/mediatek/phy-mtk-mipi-dsi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-17T01:42:22Z",
+      "side": 1,
+      "message": "nit: Move this above mt8196 one",
+      "revId": "ac243e27bf07b14564e025877eda15e785429968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
