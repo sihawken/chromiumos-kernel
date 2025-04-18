@@ -648,6 +648,9 @@ static void mtk_dp_mst_drv_start(struct mtk_dp *mtk_dp, struct mtk_dp_con *mtk_c
 	/* update payload, after update vcpi */
 	mtk_dp_mst_drv_update_payload(mtk_dp, mtk_con);
 
+	mtk_dp_mst_hal_tx_enable(mtk_dp, true);
+	mtk_dp_mst_hal_mst_config(mtk_dp);
+
 	/* configure vcpi for DPTX HW*/
 	mtk_dp_mst_drv_configure_stream(mtk_dp, mtk_con->encoder_id);
 
@@ -717,11 +720,7 @@ end:
 
 void mtk_dp_mst_drv_prepare(struct mtk_dp *mtk_dp)
 {
-	struct drm_dp_mst_topology_state *mst_state;
 	enum dp_encoder_id id;
-	int lane_count;
-	int link_rate;
-	u8 link_coding;
 
 	guard(mutex)(&mtk_dp->mst_mutex);
 
@@ -741,27 +740,6 @@ void mtk_dp_mst_drv_prepare(struct mtk_dp *mtk_dp)
 	mtk_dp_mst_hal_tx_init(mtk_dp);
 
 	drm_dp_mst_topology_mgr_set_mst(&mtk_dp->mgr, true);
-
-	mst_state = to_drm_dp_mst_topology_state(mtk_dp->mgr.base.state);
-	if (IS_ERR(mst_state)) {
-		dev_err(mtk_dp->dev, "[DPTX] fail to get mst topology state!\n");
-		return;
-	}
-
-	lane_count = mtk_dp->training_info.link_lane_count;
-	link_rate = mtk_dp->training_info.link_rate * 27000;
-
-	mst_state->pbn_div = drm_dp_get_vc_payload_bw(&mtk_dp->mgr, link_rate, lane_count);
-	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] count:%d, rate:%d, pbn_div:%d %d\n",
-		    lane_count, link_rate,
-		    mst_state->pbn_div.full, dfixed_trunc(mst_state->pbn_div));
-
-	link_coding = mtk_dp->training_info.link_rate >= DP_LINK_RATE_UHBR10 ?
-		DP_CAP_ANSI_128B132B : DP_CAP_ANSI_8B10B;
-	drm_dp_mst_update_slots(mst_state, link_coding);
-
-	mtk_dp_mst_hal_tx_enable(mtk_dp, true);
-	mtk_dp_mst_hal_mst_config(mtk_dp);
 
 	mtk_dp->mst_start = true;
 }
@@ -1189,14 +1167,39 @@ static int mtk_dp_mst_connector_get_modes(struct drm_connector *connector)
 static enum drm_mode_status mtk_dp_mst_connector_mode_valid(struct drm_connector *connector,
 								struct drm_display_mode *mode)
 {
+	struct drm_dp_mst_topology_state *mst_state;
 	struct mtk_dp_con *mtk_con;
 	struct mtk_dp *mtk_dp;
 	enum drm_mode_status mode_status;
 	bool dsc = false;
 	u8 bpp;
+	int lane_count;
+	int link_rate;
+	u8 link_coding;
 
 	mtk_con = container_of(connector, struct mtk_dp_con, connector);
 	mtk_dp = mtk_con->mtk_dp;
+
+	if (mtk_dp->training_info.link_lane_count <= 0) {
+			mtk_dp_training_handle_v2(mtk_dp);
+			mst_state = to_drm_dp_mst_topology_state(mtk_dp->mgr.base.state);
+			if (IS_ERR(mst_state)) {
+				dev_err(mtk_dp->dev, "[DPTX] fail to get mst topology state!\n");
+				return MODE_ERROR;
+			}
+
+			lane_count = mtk_dp->training_info.link_lane_count;
+			link_rate = mtk_dp->training_info.link_rate * 27000;
+
+			mst_state->pbn_div = drm_dp_get_vc_payload_bw(&mtk_dp->mgr, link_rate, lane_count);
+			dev_err(mtk_dp->dev, "[DPTX] count:%d, rate:%d, pbn_div:%d %d\n",
+				    lane_count, link_rate,
+				    mst_state->pbn_div.full, dfixed_trunc(mst_state->pbn_div));
+
+			link_coding = mtk_dp->training_info.link_rate >= DP_LINK_RATE_UHBR10 ?
+				DP_CAP_ANSI_128B132B : DP_CAP_ANSI_8B10B;
+			drm_dp_mst_update_slots(mst_state, link_coding);
+	}
 
 	/* MST only support RGB 8bit now */
 	bpp = mtk_dp_color_get_bpp_v2(DP_PIXELFORMAT_RGB, DP_COLOR_DEPTH_8BIT);

@@ -5369,11 +5369,11 @@ static int mtk_dp_set_training_start_v2(struct mtk_dp *mtk_dp)
 	return DP_RET_TRANING_FAIL;
 }
 
-static int mtk_dp_training_handle_v2(struct mtk_dp *mtk_dp)
+int mtk_dp_training_handle_v2(struct mtk_dp *mtk_dp)
 {
 	int ret = DP_RET_NOERR;
 
-	if (!mtk_dp->training_info.cable_plug_in || mtk_dp->dp_ready)
+	if (!mtk_dp->training_info.cable_plug_in)
 		return DP_RET_PLUG_OUT;
 
 	mtk_dp_fec_disable_v2(mtk_dp);
@@ -5529,7 +5529,7 @@ static bool mtk_dp_link_ok_v2(struct mtk_dp *mtk_dp,
 
 	return false;
 }
-
+#if 0
 static bool mtk_dp_mst_link_status(struct mtk_dp *mtk_dp)
 {
 	u8 link_status[DP_LINK_STATUS_SIZE] = {};
@@ -5543,7 +5543,88 @@ static bool mtk_dp_mst_link_status(struct mtk_dp *mtk_dp)
 
 	return mtk_dp_link_ok_v2(mtk_dp, link_status);
 }
+#endif
 
+static bool mtk_dp_mst_hpd_event_handler(struct mtk_dp *mtk_dp)
+{
+	uint8_t esi[DP_PSR_ERROR_STATUS - DP_SINK_COUNT_ESI] = { 0 };
+	uint8_t dret;
+	bool new_irq_handled = false;
+	int dpcd_addr;
+	uint8_t dpcd_bytes_to_read;
+	const uint8_t max_process_count = 30;
+	uint8_t process_count = 0;
+	u8 retry;
+
+	if (1) {
+		dpcd_bytes_to_read = DP_LANE0_1_STATUS - DP_SINK_COUNT;
+		/* DPCD 0x200 - 0x201 for downstream IRQ */
+		dpcd_addr = DP_SINK_COUNT;
+	} else {
+		dpcd_bytes_to_read = DP_PSR_ERROR_STATUS - DP_SINK_COUNT_ESI;
+		/* DPCD 0x2002 - 0x2005 for downstream IRQ */
+		dpcd_addr = DP_SINK_COUNT_ESI;
+	}
+
+
+	while (process_count < max_process_count) {
+		u8 ack[DP_PSR_ERROR_STATUS - DP_SINK_COUNT_ESI] = {};
+
+		process_count++;
+
+		dret = drm_dp_dpcd_read(
+			&mtk_dp->aux,
+			dpcd_addr,
+			esi,
+			dpcd_bytes_to_read);
+
+		if (dret != dpcd_bytes_to_read) {
+			dev_err(mtk_dp->dev, "[DPTX] DPCD read and acked number is not as expected!");
+			break;
+		}
+
+		dev_err(mtk_dp->dev, "[DPTX] ESI %02x %02x %02x\n", esi[0], esi[1], esi[2]);
+
+
+		if (!esi[1])
+			break;
+
+		/* handle MST irq */
+		if (mtk_dp->mgr.mst_state)
+			drm_dp_mst_hpd_irq_handle_event(&mtk_dp->mgr,
+						 esi,
+						 ack,
+						 &new_irq_handled);
+
+		if (new_irq_handled) {
+			/* ACK at DPCD to notify down stream */
+			for (retry = 0; retry < 3; retry++) {
+				ssize_t wret;
+
+				wret = drm_dp_dpcd_writeb(&mtk_dp->aux,
+							  dpcd_addr + 1,
+							  ack[1]);
+				if (wret == 1)
+					break;
+			}
+
+			if (retry == 3) {
+				dev_err(mtk_dp->dev, "[DPTX] Failed to ack MST event.\n");
+				break;
+			}
+
+			drm_dp_mst_hpd_irq_send_new_request(&mtk_dp->mgr);
+
+			new_irq_handled = false;
+		} else {
+			break;
+		}
+	}
+
+	return true;
+}
+
+#if 0
 static bool mtk_dp_mst_hpd_event_handler(struct mtk_dp *mtk_dp)
 {
 	bool link_ok = true;
@@ -5604,6 +5685,7 @@ static bool mtk_dp_mst_hpd_event_handler(struct mtk_dp *mtk_dp)
 
 	return true;
 }
+#endif
 
 static void mtk_dp_check_device_service_irq_v2(struct mtk_dp *mtk_dp)
 {
@@ -5839,7 +5921,13 @@ static irqreturn_t mtk_dp_hpd_event_thread_v2(int hpd, void *dev)
 				msleep(100);
 			}
 
-			mtk_dp_training_handle_v2(mtk_dp);
+			enum drm_dp_mst_mode dp_mode = drm_dp_read_mst_cap(&mtk_dp->aux, mtk_dp->rx_cap);
+			if (dp_mode != DRM_DP_MST) {
+				dev_err(mtk_dp->dev, "[DPTX] support MST\n");
+				mtk_dp_training_handle_v2(mtk_dp);
+			} else {
+				mtk_dp->dp_ready = true;
+			}
 
 			mtk_dp_hotplug_uevent_v2(mtk_dp);
 		}
@@ -6337,7 +6425,7 @@ static const struct mtk_dp_data mt8196_dp_data = {
 	.audio_supported = true,
 	.audio_m_div2_bit = 0,
 	.dsc_support = true,
-	.mst_support = false,   /* Temporarily disable the MST feature */
+	.mst_support = true,   /* Temporarily disable the MST feature */
 	.max_hdisplay = 3840,
 	.max_vdisplay = 2160,
 	.min_hdisplay = 800,
