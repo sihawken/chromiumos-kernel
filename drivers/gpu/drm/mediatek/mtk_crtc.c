@@ -147,45 +147,6 @@ static void mtk_drm_finish_page_flip(struct mtk_crtc *mtk_crtc)
 	spin_unlock_irqrestore(&mtk_crtc->config_lock, flags);
 }
 
-#if IS_REACHABLE(CONFIG_MTK_CMDQ)
-static int mtk_drm_cmdq_pkt_create(struct cmdq_client *client, struct cmdq_pkt *pkt,
-				   size_t size)
-{
-	struct device *dev;
-	dma_addr_t dma_addr;
-
-	pkt->va_base = kzalloc(size, GFP_KERNEL);
-	if (!pkt->va_base)
-		return -ENOMEM;
-
-	pkt->buf_size = size;
-	pkt->cl = (void *)client;
-
-	dev = client->chan->mbox->dev;
-	dma_addr = dma_map_single(dev, pkt->va_base, pkt->buf_size,
-				  DMA_TO_DEVICE);
-	if (dma_mapping_error(dev, dma_addr)) {
-		dev_err(dev, "dma map failed, size=%u\n", (u32)(u64)size);
-		kfree(pkt->va_base);
-		return -ENOMEM;
-	}
-
-	pkt->pa_base = dma_addr;
-
-	return 0;
-}
-
-static void mtk_drm_cmdq_pkt_destroy(struct cmdq_pkt *pkt)
-{
-	struct cmdq_client *client = (struct cmdq_client *)pkt->cl;
-
-	dma_unmap_single(client->chan->mbox->dev, pkt->pa_base, pkt->buf_size,
-			 DMA_TO_DEVICE);
-	kfree(pkt->va_base);
-	cmdq_sec_pkt_free_sec_data(pkt);
-}
-#endif
-
 void mtk_crtc_disable_secure_state(struct drm_crtc *crtc)
 {
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
@@ -215,7 +176,7 @@ void mtk_crtc_disable_secure_state(struct drm_crtc *crtc)
 		return;
 	}
 
-	if (mtk_drm_cmdq_pkt_create(&mtk_crtc->sec_cmdq_client, cmdq_handle, PAGE_SIZE) < 0) {
+	if (cmdq_pkt_create(&mtk_crtc->sec_cmdq_client, cmdq_handle, PAGE_SIZE) < 0) {
 		dev_err(crtc->dev->dev, "mtk_crtc %d failed to create secure cmdq packet\n",
 			  drm_crtc_index(&mtk_crtc->base));
 		kfree(cmdq_handle);
@@ -225,7 +186,8 @@ void mtk_crtc_disable_secure_state(struct drm_crtc *crtc)
 	if (cmdq_sec_pkt_alloc_sec_data(cmdq_handle) < 0) {
 		dev_err(crtc->dev->dev, "mtk_crtc %d failed to create secure cmdq packet data\n",
 			  drm_crtc_index(&mtk_crtc->base));
-		mtk_drm_cmdq_pkt_destroy(cmdq_handle);
+		cmdq_pkt_destroy(&mtk_crtc->sec_cmdq_client, cmdq_handle);
+		cmdq_sec_pkt_free_sec_data(cmdq_handle);
 		kfree(cmdq_handle);
 		return;
 	}
@@ -348,9 +310,9 @@ static void mtk_crtc_destroy(struct drm_crtc *crtc)
 			mtk_mutex_put(mtk_crtc->mutex[i]);
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
-	mtk_drm_cmdq_pkt_destroy(&mtk_crtc->cmdq_handle);
 
 	if (mtk_crtc->cmdq_client.chan) {
+		cmdq_pkt_destroy(&mtk_crtc->cmdq_client, &mtk_crtc->cmdq_handle);
 		mbox_free_channel(mtk_crtc->cmdq_client.chan);
 		mtk_crtc->cmdq_client.chan = NULL;
 	}
@@ -525,18 +487,19 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 	unsigned long flags;
 	bool is_secure = (data->pkt && data->pkt->sec_data);
 
-	if (data->sta < 0) {
-		if (is_secure) {
-			mtk_drm_cmdq_pkt_destroy(data->pkt);
-			kfree(data->pkt);
-		}
-		return;
-	}
-
 	if (is_secure)
 		mtk_crtc = container_of(cmdq_cl, struct mtk_crtc, sec_cmdq_client);
 	else
 		mtk_crtc = container_of(cmdq_cl, struct mtk_crtc, cmdq_client);
+
+	if (data->sta < 0) {
+		if (is_secure) {
+			cmdq_pkt_destroy(&mtk_crtc->sec_cmdq_client, data->pkt);
+			cmdq_sec_pkt_free_sec_data(data->pkt);
+			kfree(data->pkt);
+		}
+		return;
+	}
 
 	state = to_mtk_crtc_state(mtk_crtc->base.state);
 
@@ -580,7 +543,8 @@ ddp_cmdq_cb_out:
 	spin_unlock_irqrestore(&mtk_crtc->config_lock, flags);
 
 	if (is_secure) {
-		mtk_drm_cmdq_pkt_destroy(data->pkt);
+		cmdq_pkt_destroy(&mtk_crtc->sec_cmdq_client, data->pkt);
+		cmdq_sec_pkt_free_sec_data(data->pkt);
 		kfree(data->pkt);
 	}
 
@@ -712,7 +676,7 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
 		plane_state->pending.enable = false;
 		comp = mtk_ddp_comp_for_plane(crtc, plane, &local_layer);
 		if (comp)
-			mtk_ddp_comp_layer_config(comp, local_layer,
+		mtk_ddp_comp_layer_config(comp, local_layer,
 						  plane_state, NULL);
 	}
 
@@ -926,8 +890,7 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 				  drm_crtc_index(&mtk_crtc->base));
 			goto update_config_err;
 		}
-		if (mtk_drm_cmdq_pkt_create(&mtk_crtc->sec_cmdq_client,
-					    cmdq_handle, PAGE_SIZE) < 0) {
+		if (cmdq_pkt_create(&mtk_crtc->sec_cmdq_client, cmdq_handle, PAGE_SIZE) < 0) {
 			DRM_ERROR("mtk_crtc %d failed to create secure cmdq packet\n",
 				  drm_crtc_index(&mtk_crtc->base));
 			goto update_config_err;
@@ -1692,9 +1655,8 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 				drm_crtc_index(&mtk_crtc->base));
 			goto cmdq_err;
 		} else {
-			ret = mtk_drm_cmdq_pkt_create(&mtk_crtc->cmdq_client,
-						      &mtk_crtc->cmdq_handle,
-						      PAGE_SIZE);
+			ret = cmdq_pkt_create(&mtk_crtc->cmdq_client,
+					      &mtk_crtc->cmdq_handle, PAGE_SIZE);
 			if (ret) {
 				dev_dbg(dev, "mtk_crtc %d failed to create cmdq packet\n",
 					drm_crtc_index(&mtk_crtc->base));
@@ -1864,10 +1826,7 @@ void mtk_crtc_create_crc_cmdq(struct device *dev, struct mtk_crtc_crc *crc)
 		cmdq_pkt_wfe(&crc->cmdq_handle, crc->cmdq_event, true);
 
 	for (i = 0; i < crc->cnt; i++) {
-		crc_pa = crc->pa + i * sizeof(*crc->va);
-
-		if (cmdq_addr_need_offset(crc->cmdq_client.chan, crc_pa))
-			crc_pa += cmdq_get_offset_pa(crc->cmdq_client.chan);
+		crc_pa = crc->pa + i * sizeof(*crc->va) + crc->cmdq_handle.priv.mminfra_offset;
 
 		/* put crc to spr1 register */
 		cmdq_pkt_assign(&crc->cmdq_handle, CMDQ_THR_SPR_IDX0,
@@ -1893,8 +1852,7 @@ void mtk_crtc_create_crc_cmdq(struct device *dev, struct mtk_crtc_crc *crc)
 			   crc->rst_ofs, crc->rst_msk);
 
 	/* jump to head of the cmdq packet */
-	cmdq_pkt_jump_abs(&crc->cmdq_handle, crc->cmdq_handle.pa_base,
-			  cmdq_get_shift_pa(crc->cmdq_client.chan));
+	cmdq_pkt_jump_abs(&crc->cmdq_handle, crc->cmdq_handle.pa_base);
 
 	return;
 
