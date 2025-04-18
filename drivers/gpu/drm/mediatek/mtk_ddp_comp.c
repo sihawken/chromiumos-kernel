@@ -75,26 +75,17 @@ struct mtk_ddp_comp_dev {
 };
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
-static void mtk_ddp_write_cmdq_pkt(struct cmdq_pkt *cmdq_pkt, struct cmdq_client_reg *cmdq_reg,
-				   unsigned int offset, unsigned int value, unsigned int mask)
+static int mtk_ddp_write_cmdq_pkt(struct cmdq_pkt *cmdq_pkt, struct cmdq_client_reg *cmdq_reg,
+				  unsigned int offset, unsigned int value, unsigned int mask)
 {
 	offset += cmdq_reg->offset;
 
-	if (cmdq_reg->subsys != CMDQ_SUBSYS_INVALID) {
-		if (mask == GENMASK(31, 0))
-			cmdq_pkt_write(cmdq_pkt, cmdq_reg->subsys, offset, value);
-		else
-			cmdq_pkt_write_mask(cmdq_pkt, cmdq_reg->subsys, offset, value, mask);
-	} else {
-		/* only MMIO access, no need to check mminfro_offset */
-		cmdq_pkt_assign(cmdq_pkt, 0, CMDQ_ADDR_HIGH(cmdq_reg->pa_base));
-		if (mask == GENMASK(31, 0))
-			cmdq_pkt_write_s_value(cmdq_pkt, CMDQ_THR_SPR_IDX0,
-					       CMDQ_ADDR_LOW(offset), value);
-		else
-			cmdq_pkt_write_s_mask_value(cmdq_pkt, CMDQ_THR_SPR_IDX0,
-						    CMDQ_ADDR_LOW(offset), value, mask);
-	}
+	if (cmdq_reg->subsys != CMDQ_SUBSYS_INVALID)
+		return cmdq_pkt_write_mask_subsys(cmdq_pkt, cmdq_reg->subsys, cmdq_reg->pa_base,
+						  offset, value, mask);
+	else /* only MMIO access, no need to check mminfro_offset */
+		return cmdq_pkt_write_mask_pa(cmdq_pkt, cmdq_reg->subsys, cmdq_reg->pa_base,
+					      offset, value, mask);
 }
 #endif
 

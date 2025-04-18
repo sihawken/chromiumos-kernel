@@ -77,12 +77,20 @@ struct cmdq_cb_data {
 	struct cmdq_pkt		*pkt;
 };
 
+struct cmdq_mbox_priv {
+	u8 shift_pa;
+	dma_addr_t mminfra_offset;
+	dma_addr_t exec_cnt_addr;
+	dma_addr_t cookie_addr;
+	u32 sec_eof_event;
+};
+
 struct cmdq_pkt {
 	void			*va_base;
 	dma_addr_t		pa_base;
 	size_t			cmd_buf_size; /* command occupied size */
 	size_t			buf_size; /* real buffer size */
-	void			*cl;
+	struct cmdq_mbox_priv	priv; /* for generating instruction */
 	bool			loop;
 	void			*sec_data;
 };
@@ -113,8 +121,17 @@ struct cmdq_task {
 	struct cmdq_pkt		*pkt; /* the packet sent from mailbox client */
 };
 
-u8 cmdq_get_shift_pa(struct mbox_chan *chan);
-dma_addr_t cmdq_get_offset_pa(struct mbox_chan *chan);
-bool cmdq_addr_need_offset(struct mbox_chan *chan, dma_addr_t addr);
+/**
+ * cmdq_get_mbox_priv() - get the private data of mailbox channel
+ * @chan: mailbox channel
+ * @priv: pointer to store the private data of mailbox channel
+ *
+ * While generating the GCE instruction to command buffer, the private data
+ * of GCE hardware may need to be referenced, such as the shift bits of
+ * physical address.
+ *
+ * This function should be called before generating the GCE instruction.
+ */
+void cmdq_get_mbox_priv(struct mbox_chan *chan, struct cmdq_mbox_priv *priv);
 
 #endif /* __MTK_CMDQ_MAILBOX_H__ */

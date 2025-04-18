@@ -295,9 +295,6 @@ static void cmdq_sec_task_done(struct cmdq_sec_task *sec_task, int sta)
 	data.sta = sta;
 	data.pkt = sec_task->task.pkt;
 
-	pr_debug("%s sec_task:%p pkt:%p err:%d",
-		 __func__, sec_task, sec_task->task.pkt, sta);
-
 	mbox_chan_received_data(sec_task->task.thread->chan, &data);
 
 	list_del_init(&sec_task->task.list_entry);

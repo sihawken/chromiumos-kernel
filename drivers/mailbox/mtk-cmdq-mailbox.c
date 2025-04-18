@@ -13,6 +13,7 @@
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
+#include <linux/sizes.h>
 #include <linux/mailbox_controller.h>
 #include <linux/mailbox/mtk-cmdq-mailbox.h>
 #include <linux/mailbox/mtk-cmdq-sec-mailbox.h>
@@ -41,16 +42,12 @@
 #define GCE_CTRL_BY_SW				GENMASK(2, 0)
 #define GCE_DDR_EN				GENMASK(18, 16)
 
-#define GCE_VM_ID_MAP0			0x5018
-#define GCE_VM_MAP0_ALL_HOST			GENMASK(29, 0)
-#define GCE_VM_ID_MAP1			0x501c
-#define GCE_VM_MAP1_ALL_HOST			GENMASK(29, 0)
-#define GCE_VM_ID_MAP2			0x5020
-#define GCE_VM_MAP2_ALL_HOST			GENMASK(29, 0)
-#define GCE_VM_ID_MAP3			0x5024
-#define GCE_VM_MAP3_ALL_HOST			GENMASK(5, 0)
+#define GCE_VM_ID_MAP(n)		(0x5018 + (n) / 10 * 4)
+#define GCE_VM_ID_MAP_THR_FLD_SHIFT(n)		((n) % 10 * 3)
+#define GCE_VM_ID_MAP_HOST_VM			GENMASK(2, 0)
 #define GCE_VM_CPR_GSIZE		0x50c4
-#define GCE_VM_CPR_GSIZE_HSOT			GENMASK(3, 0)
+#define GCE_VM_CPR_GSIZE_FLD_SHIFT(vm_id)	((vm_id) * 4)
+#define GCE_VM_CPR_GSIZE_MAX			GENMASK(3, 0)
 
 #define CMDQ_THR_ACTIVE_SLOT_CYCLES	0x3200
 #define CMDQ_THR_ENABLED		0x1
@@ -81,45 +78,77 @@ struct gce_plat {
 	bool control_by_sw;
 	bool sw_ddr_en;
 	bool gce_vm;
-	u32 dma_mask_bit;
 	u32 secure_thread_nr;
 	u32 secure_thread_min;
 	u32 gce_num;
 };
 
-static inline u32 cmdq_reg_shift_addr(u32 addr, const struct gce_plat *pdata)
+static inline u32 cmdq_reg_shift_addr(dma_addr_t addr, const struct gce_plat *pdata)
 {
 	return ((addr + pdata->mminfra_offset) >> pdata->shift);
 }
 
-static inline u32 cmdq_reg_revert_addr(u32 addr, const struct gce_plat *pdata)
+static inline dma_addr_t cmdq_reg_revert_addr(u32 addr, const struct gce_plat *pdata)
 {
-	return ((addr << pdata->shift) - pdata->mminfra_offset);
+	return (((dma_addr_t)addr << pdata->shift) - pdata->mminfra_offset);
 }
+
+void cmdq_get_mbox_priv(struct mbox_chan *chan, struct cmdq_mbox_priv *priv)
+{
+	struct cmdq *cmdq = container_of(chan->mbox, struct cmdq, mbox);
+	struct cmdq_thread *thread = (struct cmdq_thread *)chan->con_priv;
+	u32 idx = CMDQ_THR_IDX(thread, cmdq);
+
+	priv->shift_pa = cmdq->pdata->shift;
+	priv->mminfra_offset = cmdq->pdata->mminfra_offset;
+
+	if (CMDQ_IS_SECURE_THREAD(idx, cmdq)) {
+		priv->exec_cnt_addr = cmdq_sec_get_exec_cnt_addr(chan);
+		priv->cookie_addr = cmdq_sec_get_cookie_addr(chan);
+		priv->sec_eof_event = cmdq_sec_get_eof_event_id(chan);
+	}
+}
+EXPORT_SYMBOL(cmdq_get_mbox_priv);
 
 static void cmdq_vm_toggle(struct cmdq *cmdq, bool enable)
 {
-	u32 vm_cpr_gsize = 0, vm_map0 = 0, vm_map1 = 0, vm_map2 = 0, vm_map3 = 0;
+	int i;
+	u32 vm_cpr_gsize = 0, vm_id_map = 0;
+	u32 *vm_map = NULL;
 
 	if (!cmdq->pdata->gce_vm)
 		return;
 
+	vm_map = kcalloc(cmdq->pdata->thread_nr, sizeof(*vm_map), GFP_KERNEL);
+	if (!vm_map)
+		return;
+
 	if (enable) {
+		/* only configure the max CPR SRAM size to host vm (vm_id = 0) currently */
+		vm_cpr_gsize = GCE_VM_CPR_GSIZE_MAX << GCE_VM_CPR_GSIZE_FLD_SHIFT(0);
+
 		/* set all thread mapping to host vm currently */
-		vm_cpr_gsize = GCE_VM_CPR_GSIZE_HSOT;
-		vm_map0 = GCE_VM_MAP0_ALL_HOST;
-		vm_map1 = GCE_VM_MAP1_ALL_HOST;
-		vm_map2 = GCE_VM_MAP2_ALL_HOST;
-		vm_map3 = GCE_VM_MAP3_ALL_HOST;
+		for (i = 0; i < cmdq->pdata->thread_nr; i++)
+			vm_map[i] = GCE_VM_ID_MAP_HOST_VM << GCE_VM_ID_MAP_THR_FLD_SHIFT(i);
 	}
 
-	/* config cpr size for vm */
+	/* set the amount of CPR SRAM to allocate to each VM */
 	writel(vm_cpr_gsize, cmdq->base + GCE_VM_CPR_GSIZE);
+
 	/* config CPR_GSIZE before setting VM_ID_MAP to avoid data leakage */
-	writel(vm_map0, cmdq->base + GCE_VM_ID_MAP0);
-	writel(vm_map1, cmdq->base + GCE_VM_ID_MAP1);
-	writel(vm_map2, cmdq->base + GCE_VM_ID_MAP2);
-	writel(vm_map3, cmdq->base + GCE_VM_ID_MAP3);
+	for (i = 0; i < cmdq->pdata->thread_nr; i++) {
+		vm_id_map |= vm_map[i];
+		/* config every 10 threads, e.g., thread id=0~9, 10~19, ..., into one register */
+		if ((i + 1) % 10 == 0) {
+			writel(vm_id_map, cmdq->base + GCE_VM_ID_MAP(i));
+			vm_id_map = 0;
+		}
+	}
+	/* config remaining threads settings */
+	if (cmdq->pdata->thread_nr % 10 != 0)
+		writel(vm_id_map, cmdq->base + GCE_VM_ID_MAP(cmdq->pdata->thread_nr - 1));
+
+	kfree(vm_map);
 }
 
 static void cmdq_gctl_value_toggle(struct cmdq *cmdq, bool ddr_enable)
@@ -134,38 +163,6 @@ static void cmdq_gctl_value_toggle(struct cmdq *cmdq, bool ddr_enable)
 
 	writel(val, cmdq->base + GCE_GCTL_VALUE);
 }
-
-u8 cmdq_get_shift_pa(struct mbox_chan *chan)
-{
-	struct cmdq *cmdq = container_of(chan->mbox, struct cmdq, mbox);
-
-	return cmdq->pdata->shift;
-}
-EXPORT_SYMBOL(cmdq_get_shift_pa);
-
-dma_addr_t cmdq_get_offset_pa(struct mbox_chan *chan)
-{
-	struct cmdq *cmdq = container_of(chan->mbox, struct cmdq, mbox);
-
-	return cmdq->pdata->mminfra_offset;
-}
-EXPORT_SYMBOL(cmdq_get_offset_pa);
-
-bool cmdq_addr_need_offset(struct mbox_chan *chan, dma_addr_t addr)
-{
-	struct cmdq *cmdq = container_of(chan->mbox, struct cmdq, mbox);
-
-	if (cmdq->pdata->mminfra_offset == 0)
-		return false;
-
-	/*
-	 * mminfra will recognize the addr that greater than the mminfra_offset
-	 * as a transaction to DRAM.
-	 * So the caller needs to append mminfra_offset for the true case.
-	 */
-	return (addr >= cmdq->pdata->mminfra_offset);
-}
-EXPORT_SYMBOL(cmdq_addr_need_offset);
 
 static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
 {
@@ -243,13 +240,12 @@ static void cmdq_task_insert_into_thread(struct cmdq_task *task)
 	struct cmdq_task *prev_task = list_last_entry(
 			&thread->task_busy_list, typeof(*task), list_entry);
 	u64 *prev_task_base = prev_task->pkt->va_base;
+	u32 shift_addr = cmdq_reg_shift_addr(task->pa_base, task->cmdq->pdata);
 
 	/* let previous task jump to this task */
 	dma_sync_single_for_cpu(dev, prev_task->pa_base,
 				prev_task->pkt->cmd_buf_size, DMA_TO_DEVICE);
-	prev_task_base[CMDQ_NUM_CMD(prev_task->pkt) - 1] =
-		(u64)CMDQ_JUMP_BY_PA << 32 |
-		cmdq_reg_shift_addr(task->pa_base, task->cmdq->pdata);
+	prev_task_base[CMDQ_NUM_CMD(prev_task->pkt) - 1] = (u64)CMDQ_JUMP_BY_PA << 32 | shift_addr;
 	dma_sync_single_for_device(dev, prev_task->pa_base,
 				   prev_task->pkt->cmd_buf_size, DMA_TO_DEVICE);
 
@@ -292,7 +288,8 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 				    struct cmdq_thread *thread)
 {
 	struct cmdq_task *task, *tmp, *curr_task = NULL;
-	u32 curr_pa, irq_flag, task_end_pa;
+	u32 irq_flag, shift_addr;
+	dma_addr_t curr_pa, task_end_pa;
 	bool err;
 
 	irq_flag = readl(thread->base + CMDQ_THR_IRQ_STATUS);
@@ -314,7 +311,8 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 	else
 		return;
 
-	curr_pa = cmdq_reg_shift_addr(readl(thread->base + CMDQ_THR_CURR_ADDR), cmdq->pdata);
+	shift_addr = readl(thread->base + CMDQ_THR_CURR_ADDR);
+	curr_pa = cmdq_reg_revert_addr(shift_addr, cmdq->pdata);
 
 	task = list_first_entry_or_null(&thread->task_busy_list,
 					struct cmdq_task, list_entry);
@@ -447,7 +445,8 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 	struct cmdq_thread *thread = (struct cmdq_thread *)chan->con_priv;
 	struct cmdq *cmdq = dev_get_drvdata(chan->mbox->dev);
 	struct cmdq_task *task;
-	unsigned long curr_pa, end_pa;
+	u32 shift_addr;
+	dma_addr_t curr_pa, end_pa;
 	u32 idx = CMDQ_THR_IDX(thread, cmdq);
 	int ret;
 
@@ -484,20 +483,20 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 		 */
 		WARN_ON(cmdq_thread_reset(cmdq, thread) < 0);
 
-		writel(cmdq_reg_shift_addr(task->pa_base, cmdq->pdata),
-		       thread->base + CMDQ_THR_CURR_ADDR);
-		writel(cmdq_reg_shift_addr(task->pa_base + pkt->cmd_buf_size, cmdq->pdata),
-		       thread->base + CMDQ_THR_END_ADDR);
+		shift_addr = cmdq_reg_shift_addr(task->pa_base, cmdq->pdata);
+		writel(shift_addr, thread->base + CMDQ_THR_CURR_ADDR);
+		shift_addr = cmdq_reg_shift_addr(task->pa_base + pkt->cmd_buf_size, cmdq->pdata);
+		writel(shift_addr, thread->base + CMDQ_THR_END_ADDR);
 
 		writel(thread->priority, thread->base + CMDQ_THR_PRIORITY);
 		writel(CMDQ_THR_IRQ_EN, thread->base + CMDQ_THR_IRQ_ENABLE);
 		writel(CMDQ_THR_ENABLED, thread->base + CMDQ_THR_ENABLE_TASK);
 	} else {
 		WARN_ON(cmdq_thread_suspend(cmdq, thread) < 0);
-		curr_pa = cmdq_reg_revert_addr(readl(thread->base + CMDQ_THR_CURR_ADDR),
-					       cmdq->pdata);
-		end_pa = cmdq_reg_revert_addr(readl(thread->base + CMDQ_THR_END_ADDR),
-					      cmdq->pdata);
+		shift_addr = readl(thread->base + CMDQ_THR_CURR_ADDR);
+		curr_pa = cmdq_reg_revert_addr(shift_addr, cmdq->pdata);
+		shift_addr = readl(thread->base + CMDQ_THR_END_ADDR);
+		end_pa = cmdq_reg_revert_addr(shift_addr, cmdq->pdata);
 		/* check boundary */
 		if (curr_pa == end_pa - CMDQ_INST_SIZE ||
 		    curr_pa == end_pa) {
@@ -744,8 +743,8 @@ static int cmdq_probe(struct platform_device *pdev)
 		}
 	}
 
-	if (cmdq->pdata->dma_mask_bit)
-		dma_set_coherent_mask(dev, DMA_BIT_MASK(cmdq->pdata->dma_mask_bit));
+	dma_set_coherent_mask(dev,
+			      DMA_BIT_MASK(sizeof(u32) * BITS_PER_BYTE + cmdq->pdata->shift));
 
 	cmdq->mbox.dev = dev;
 	cmdq->mbox.chans = devm_kcalloc(dev, cmdq->pdata->thread_nr,
@@ -895,11 +894,10 @@ static const struct gce_plat gce_plat_mt8195 = {
 static const struct gce_plat gce_plat_mt8196 = {
 	.thread_nr = 32,
 	.shift = 3,
-	.mminfra_offset = 0x80000000, /* 2GB */
+	.mminfra_offset = SZ_2G,
 	.control_by_sw = true,
 	.sw_ddr_en = true,
 	.gce_vm = true,
-	.dma_mask_bit = 35,
 	.secure_thread_nr = 3,
 	.secure_thread_min = 8,
 	.gce_num = 2

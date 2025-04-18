@@ -18,16 +18,12 @@ do {									\
 	typeof(val) (_v) = (val);					\
 	typeof(mask) (_m) = (mask);					\
 	_m = ((_m & (ofst##_MASK)) == (ofst##_MASK)) ? 0xffffffff : _m;	\
-	if (_i != CMDQ_SUBSYS_INVALID) {				\
-		cmdq_pkt_write_mask(&_c->pkt, _i, _b + _o, _v, _m);	\
-	} else {							\
-		/* only MMIO access, no need to check mminfro_offset */	\
-		cmdq_pkt_assign(&_c->pkt, CMDQ_THR_SPR_IDX0,		\
-				CMDQ_ADDR_HIGH(_b));			\
-		cmdq_pkt_write_s_mask_value(&_c->pkt, CMDQ_THR_SPR_IDX0,\
-					    CMDQ_ADDR_LOW(_b + _o),	\
-					    _v, _m);			\
-	}								\
+	if (_i != CMDQ_SUBSYS_INVALID)					\
+		cmdq_pkt_write_mask_subsys(&_c->pkt, _i, _b, _b + _o,	\
+					   _v, _m);			\
+	else /* only MMIO access, no need to check mminfro_offset */	\
+		cmdq_pkt_write_mask_pa(&_c->pkt, _i, _b, _b + _o,	\
+				       _v, _m);				\
 } while (0)
 
 #define MM_REG_WRITE(cmd, id, base, ofst, val)				\
@@ -37,15 +33,10 @@ do {									\
 	typeof(base) (_b) = (base);					\
 	typeof(ofst) (_o) = (ofst);					\
 	typeof(val) (_v) = (val);					\
-	if (_i != CMDQ_SUBSYS_INVALID) {				\
-		cmdq_pkt_write(&_c->pkt, _i, _b + _o, _v);		\
-	} else {							\
-		/* only MMIO access, no need to check mminfro_offset */	\
-		cmdq_pkt_assign(&_c->pkt, CMDQ_THR_SPR_IDX0,		\
-				CMDQ_ADDR_HIGH(_b));			\
-		cmdq_pkt_write_s_value(&_c->pkt, CMDQ_THR_SPR_IDX0,	\
-				       CMDQ_ADDR_LOW(_b + _o), _v);	\
-	}								\
+	if (_i != CMDQ_SUBSYS_INVALID)					\
+		cmdq_pkt_write_subsys(&_c->pkt, _i, _b, _b + _o, _v);	\
+	else /* only MMIO access, no need to check mminfro_offset */	\
+		cmdq_pkt_write_pa(&_c->pkt, _i, _b, _b + _o, _v);	\
 } while (0)
 
 #define MM_REG_WAIT(cmd, evt)					\
