@@ -5,6 +5,7 @@
 
 #include <dt-bindings/clock/mmdvfs-clk.h>
 #include <linux/clk.h>
+#include <linux/debugfs.h>
 #include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/err.h>
@@ -12,7 +13,7 @@
 #include <linux/module.h>
 #include <linux/of_device.h>
 #include <linux/platform_device.h>
-#include <linux/proc_fs.h>
+//#include <linux/proc_fs.h>
 #include <linux/regulator/consumer.h>
 #include <linux/sched/clock.h>
 #include <linux/soc/mediatek/mtk_mmdvfs.h>
@@ -55,7 +56,8 @@ struct mmdvfs_record {
 
 struct mtk_mmdebug_dev {
 	struct device *dev;
-	struct proc_dir_entry *proc;
+	//struct proc_dir_entry *proc;
+	struct dentry *file;
 	u32 debug_version;
 
 	/* MMDVFS_DBG_VER1 */
@@ -187,7 +189,7 @@ const struct kernel_param_ops mmdvfs_debug_set_vote_step_ops = {
 module_param_cb(vote_step, &mmdvfs_debug_set_vote_step_ops, NULL, 0644);
 MODULE_PARM_DESC(vote_step, "vote mmdvfs to specified step");
 
-#ifndef CONFIG_64BIT
+/*#ifndef CONFIG_64BIT
 static inline u64 readq(const void __iomem *addr)
 {
 	u32 low, high;
@@ -197,7 +199,7 @@ static inline u64 readq(const void __iomem *addr)
 
 	return ((u64)high << 32) | low;
 }
-#endif
+#endif*/
 
 void mmdvfs_debug_status_dump(struct seq_file *file)
 {
@@ -236,7 +238,7 @@ void mmdvfs_debug_status_dump(struct seq_file *file)
 
 	mmdvfs_debug_dump_line(file, "VER3: mux controlled by vcp:");
 
-	// power opp
+	/* power opp */
 	i = readl(MEM_REC_PWR_CNT) % MEM_REC_CNT_MAX;
 	if (readl(MEM_REC_PWR_SEC(i)))
 		for (j = i; j < MEM_REC_CNT_MAX; j++)
@@ -566,11 +568,11 @@ static int mmdvfs_debug_opp_open(struct inode *inode, struct file *file)
 	return single_open(file, mmdvfs_debug_opp_show, inode->i_private);
 }
 
-static const struct proc_ops mmdvfs_debug_opp_fops = {
-	.proc_open = mmdvfs_debug_opp_open,
-	.proc_read = seq_read,
-	.proc_lseek = seq_lseek,
-	.proc_release = single_release,
+static struct file_operations mmdvfs_debug_opp_fops = {
+	.open = mmdvfs_debug_opp_open,
+	.read = seq_read,
+	.llseek = seq_lseek,
+	.release = single_release,
 };
 
 int mtk_mmdvfs_debug_force_vcore_notify(const u32 val)
@@ -883,9 +885,10 @@ static int mmdvfs_debug_probe(struct platform_device *pdev)
 {
 	struct mtk_mmdebug_dev *mmdebug_dev;
 	struct device *dev = &pdev->dev;
-	struct proc_dir_entry *dir, *proc;
+	//struct proc_dir_entry *dir, *proc;
 	struct task_struct *kthr;
 	struct regulator *reg;
+	struct dentry *file;
 	int ret;
 
 	mmdebug_dev = kzalloc(sizeof(*mmdebug_dev), GFP_KERNEL);
@@ -895,15 +898,23 @@ static int mmdvfs_debug_probe(struct platform_device *pdev)
 	mmdebug_dev->dev = &pdev->dev;
 	platform_set_drvdata(pdev, mmdebug_dev);
 
-	dir = proc_mkdir("mmdvfs", NULL);
-	if (IS_ERR_OR_NULL(dir))
-		mtk_mmdebug_err(dev, "proc_mkdir failed:%ld", PTR_ERR(dir));
+	struct dentry *dir;
+	dir = debugfs_create_dir("mmdvfs", NULL);
 
-	proc = proc_create("mmdvfs_opp", 0440, dir, &mmdvfs_debug_opp_fops);
-	if (IS_ERR_OR_NULL(proc))
-		mtk_mmdebug_err(dev, "proc_create failed:%ld", PTR_ERR(proc));
+	if (!dir) {
+	    pr_err("Failed to create debugfs directory\n");
+	}
+
+	//dir = proc_mkdir("mmdvfs", NULL);
+	if (IS_ERR_OR_NULL(dir))
+		mtk_mmdebug_err(dev, "debugfs_create_dir failed:%ld", PTR_ERR(dir));
+
+	file = debugfs_create_file("mmdvfs_opp", 0440, dir, &mmdvfs_debug_opp_fops, NULL);
+	//proc = proc_create("mmdvfs_opp", 0440, dir, &mmdvfs_debug_opp_fops);
+	if (IS_ERR_OR_NULL(file))
+		mtk_mmdebug_err(dev, "proc_create failed:%ld", PTR_ERR(file));
 	else
-		mmdebug_dev->proc = proc;
+		mmdebug_dev->file = file;
 
 	ret = of_property_read_u32(mmdebug_dev->dev->of_node, "debug-version",
 				   &mmdebug_dev->debug_version);
