@@ -1940,7 +1940,7 @@ int mtk_mmqos_v2_probe(struct platform_device *pdev)
 			if (!res)
 				return -ENOMEM;
 
-			mmqos->mminfra_base = devm_platform_ioremap_resource(pdev, 1);
+			mmqos->mminfra_base = devm_platform_ioremap_resource(pdev, 0);
 			if (IS_ERR(mmqos->mminfra_base)) {
 				mmqos_err(&pdev->dev, "mminfra_base ioremap fail.\n");
 				return PTR_ERR(mmqos->mminfra_base);
@@ -1963,7 +1963,7 @@ int mtk_mmqos_v2_probe(struct platform_device *pdev)
 			if (!res)
 				return -ENOMEM;
 
-			mmqos->mminfra_base = devm_platform_ioremap_resource(pdev, 1);
+			mmqos->mminfra_base = devm_platform_ioremap_resource(pdev, 0);
 			if (IS_ERR(mmqos->mminfra_base)) {
 				mmqos_err(&pdev->dev, "mminfra_base ioremap fail.\n");
 				return PTR_ERR(mmqos->mminfra_base);
