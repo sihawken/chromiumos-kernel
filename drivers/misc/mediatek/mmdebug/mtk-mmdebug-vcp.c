@@ -144,7 +144,6 @@ static int mmdebug_vcp_ipi_cb(unsigned int ipi_id, void *prdata, void *data, uns
 static int mmdebug_vcp_init_thread(void *data)
 {
 	struct mmdebug_dev *mmdebug = data;
-	struct mtk_vcp_device  *vcp_device;
 	struct platform_device *pdev = mmdebug->pdev;
 	int retry = 0, ret = 0;
 	phandle  vcp_phandle;
@@ -162,13 +161,13 @@ static int mmdebug_vcp_init_thread(void *data)
 		return -ENODEV;
 	}
 
-	vcp_device = mtk_vcp_get_by_phandle(vcp_phandle);
-	if (!vcp_device) {
+	mmdebug->vcp_device = mtk_vcp_get_by_phandle(vcp_phandle);
+	if (!mmdebug->vcp_device) {
 		MMDEBUG_ERR(&pdev->dev, "get vcp device failed\n");
 		return -ENODEV;
 	}
 
-	while (!vcp_device->data->vcp_is_ready(MMDEBUG_FEATURE_ID)) {
+	while (!mmdebug->vcp_device->data->vcp_is_ready(MMDEBUG_FEATURE_ID)) {
 		if (++retry > REQUEST_VCP_MAX_RETRY_COUNT) {
 			MMDEBUG_ERR(&pdev->dev, "mmup is not ready yet");
 			return -ETIMEDOUT;
@@ -197,6 +196,7 @@ static int mmdebug_vcp_init_thread(void *data)
 	mtk_mmdebug_enable_vcp(mmdebug, &pdev->dev, false);
 
 	mmdebug->mmdebug_init_done = true;
+
 	MMDEBUG_DBG(&pdev->dev, "mmdebug_init_done:%d", mmdebug->mmdebug_init_done);
 
 	return 0;
@@ -213,10 +213,6 @@ static int mmdebug_vcp_probe(struct platform_device *pdev)
 
 	mmdebug->mmdebug_ena = true;
 
-	kthr_vcp = kthread_run(mmdebug_vcp_init_thread, mmdebug, "mmdebug-vcp");
-	if (IS_ERR(kthr_vcp))
-		MMDEBUG_ERR(&pdev->dev, "create kthread mmdebug_vcp_init_thread failed");
-
 	mmdebug->mmdebug_workq = create_singlethread_workqueue("mmdebug_workq");
 	INIT_WORK(&mmdebug->mmdebug_work, mmdebug_work_impl);
 
@@ -224,6 +220,10 @@ static int mmdebug_vcp_probe(struct platform_device *pdev)
 
 	mmdebug->pdev = pdev;
 	platform_set_drvdata(pdev, mmdebug);
+
+	kthr_vcp = kthread_run(mmdebug_vcp_init_thread, mmdebug, "mmdebug-vcp");
+	if (IS_ERR(kthr_vcp))
+		MMDEBUG_ERR(&pdev->dev, "create kthread mmdebug_vcp_init_thread failed");
 
 	MMDEBUG_DBG(&pdev->dev, "probe success");
 	return 0;
