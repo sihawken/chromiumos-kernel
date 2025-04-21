@@ -319,6 +319,7 @@ static int ufs_mtk_setup_ref_clk(struct ufs_hba *hba, bool on)
 
 	if (host->ref_clk_enabled == on)
 		return 0;
+	dev_err(hba->dev, "%d %s on = %d\n", __LINE__, __func__, on);
 
 	ufs_mtk_ref_clk_notify(on, PRE_CHANGE, res);
 
@@ -343,6 +344,189 @@ static int ufs_mtk_setup_ref_clk(struct ufs_hba *hba, bool on)
 	} while (ktime_before(time_checked, timeout));
 
 	dev_err(hba->dev, "missing ack of refclk req, reg: 0x%x\n", value);
+	u32 val;
+	val = ufshcd_readl(hba, 0x22f0);
+	val &= ~(0xf0);
+	val |= 0x50;
+	ufshcd_writel(hba, val, 0x22f0);
+
+	val = ufshcd_readl(hba, REG_UFS_DEBUG_SEL);
+	val &= ~(0xfff0);
+	val |= 0x820;
+	ufshcd_writel(hba, val, REG_UFS_DEBUG_SEL);
+
+	val = ufshcd_readl(hba, REG_UFS_DEBUG_SEL_B0);
+	val &= ~(0xc);
+	val |= 0x0;
+	ufshcd_writel(hba, val, REG_UFS_DEBUG_SEL_B0);
+
+	val = ufshcd_readl(hba, REG_UFS_DEBUG_SEL_B1);
+	val &= ~(0xc);
+	val |= 0x4;
+	ufshcd_writel(hba, val, REG_UFS_DEBUG_SEL_B1);
+
+
+	dev_err(hba->dev, "REG_UFS_PROBE: 0x%x\n", ufshcd_readl(hba, REG_UFS_PROBE));
+
+	/* add debug info for mphy */
+	void __iomem *base_mphy = ioremap(0x16800000, 0x10000);
+
+   /* Common */
+	writel(0x0c0c0c0c, base_mphy);
+	writel(0x64473562, base_mphy + 0xa000);
+	dev_err(hba->dev, "read dump a: 0x%x\n", readl(base_mphy + 0xB0));
+
+	writel(0x0d0d0d0d, base_mphy);
+	writel(0x64473562, base_mphy + 0xa100);
+	dev_err(hba->dev, "read dump b: 0x%x\n", readl(base_mphy + 0xB0));
+
+	writel(0x0, base_mphy);
+	writel(0x09030204, base_mphy + 0x4);
+	dev_err(hba->dev, "read dump c: 0x%x\n", readl(base_mphy + 0xB0));
+
+	writel(0x09090808, base_mphy);
+	writel(0x9392, base_mphy + 0x8000);
+	writel(0x93920000, base_mphy + 0x8100);
+	dev_err(hba->dev, "read dump d: 0x%x\n", readl(base_mphy + 0xB0));
+
+	writel(0x0c0c0c0c, base_mphy);
+	writel(0x0, base_mphy + 0x4);
+	writel(0xbe4e4c00, base_mphy + 0xa000);
+	dev_err(hba->dev, "read dump e: 0x%x\n", readl(base_mphy + 0xB0));
+
+    /* rx0 */
+	writel(0x0c0c0c0c, base_mphy);
+	writel(0x21201F00, base_mphy + 0xa000);
+	dev_err(hba->dev, "read dump rx0 prb out 1: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x3a352625, base_mphy + 0xa000);
+	dev_err(hba->dev, "read dump rx0 prb out 2: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x3f3d3c3b, base_mphy + 0xa000);
+	dev_err(hba->dev, "read dump rx0 prb out 3: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x49474643, base_mphy + 0xa000);
+	dev_err(hba->dev, "read dump rx0 prb out 4: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x534e4b4a, base_mphy + 0xa000);
+	dev_err(hba->dev, "read dump rx0 prb out 5: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x62605a59, base_mphy + 0xa000);
+	dev_err(hba->dev, "read dump rx0 prb out 6: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x69686664, base_mphy + 0xa000);
+	dev_err(hba->dev, "read dump rx0 prb out 7: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x9894716b, base_mphy + 0xa000);
+	dev_err(hba->dev, "read dump rx0 prb out 8: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x83828180, base_mphy + 0xa000);
+	dev_err(hba->dev, "read dump rx0 prb out 20: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x87868584, base_mphy + 0xa000);
+	dev_err(hba->dev, "read dump rx0 prb out 21: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x8b8a8988, base_mphy + 0xa000);
+	dev_err(hba->dev, "read dump rx0 prb out 22: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x92919088, base_mphy + 0xa000);
+	dev_err(hba->dev, "read dump rx0 prb out 23: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x97969593, base_mphy + 0xa000);
+	dev_err(hba->dev, "read dump rx0 prb out 24: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x9e9d9a99, base_mphy + 0xa000);
+	dev_err(hba->dev, "read dump rx0 prb out 25: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x9f, base_mphy + 0xa000);
+	dev_err(hba->dev, "read dump rx0 prb out 26: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x45444241, base_mphy + 0xa000);
+	dev_err(hba->dev, "read dump rx0 prb out 27: 0x%x\n", readl(base_mphy + 0xB0));
+
+    /* rx1 */
+	writel(0x0d0d0d0d, base_mphy);
+	writel(0x21201f00, base_mphy + 0xa100);
+	dev_err(hba->dev, "read dump rx1 prb out 1: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x3a352625, base_mphy + 0xa100);
+	dev_err(hba->dev, "read dump rx1 prb out 2: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x3f3d3c3b, base_mphy + 0xa100);
+	dev_err(hba->dev, "read dump rx1 prb out 3: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x49474643, base_mphy + 0xa100);
+	dev_err(hba->dev, "read dump rx1 prb out 4: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x534e4b4a, base_mphy + 0xa100);
+	dev_err(hba->dev, "read dump rx1 prb out 5: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x62605a59, base_mphy + 0xa100);
+	dev_err(hba->dev, "read dump rx1 prb out 6: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x69686664, base_mphy + 0xa100);
+	dev_err(hba->dev, "read dump rx1 prb out 7: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x9894716B, base_mphy + 0xa100);
+	dev_err(hba->dev, "read dump rx1 prb out 8: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x83828180, base_mphy + 0xa100);
+	dev_err(hba->dev, "read dump rx1 prb out 9: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x87868584, base_mphy + 0xa100);
+	dev_err(hba->dev, "read dump rx1 prb out 10: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x8b8a8988, base_mphy + 0xa100);
+	dev_err(hba->dev, "read dump rx1 prb out 11: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x92919088, base_mphy + 0xa100);
+	dev_err(hba->dev, "read dump rx1 prb out 12: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x97969593, base_mphy + 0xa100);
+	dev_err(hba->dev, "read dump rx1 prb out 13: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x9e9d9a99, base_mphy + 0xa100);
+	dev_err(hba->dev, "read dump rx1 prb out 14: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x9f, base_mphy + 0xa100);
+	dev_err(hba->dev, "read dump rx1 prb out 15: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x45444241, base_mphy + 0xa100);
+	dev_err(hba->dev, "read dump rx1 prb out 16: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x5f4d4c48, base_mphy + 0xa100);
+	dev_err(hba->dev, "read dump rx1 prb out 17: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x8f8e8d8c, base_mphy + 0xa100);
+	dev_err(hba->dev, "read dump rx1 prb out 18: 0x%x\n", readl(base_mphy + 0xB0));
+
+    /* tx0 prb out */
+	writel(0x08080808, base_mphy);
+	writel(0x12111001, base_mphy + 0x8000);
+	dev_err(hba->dev, "read dump tx0 prb out 1: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x22212013, base_mphy + 0x8000);
+	dev_err(hba->dev, "read dump tx0 prb out 2: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x56553130, base_mphy + 0x8000);
+	dev_err(hba->dev, "read dump tx0 prb out 3: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x94939291, base_mphy + 0x8000);
+	dev_err(hba->dev, "read dump tx0 prb out 4: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0xb0a1a0, base_mphy + 0x8000);
+	dev_err(hba->dev, "read dump tx0 prb out 5: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x323130, base_mphy + 0x8000);
+	dev_err(hba->dev, "read dump tx0 prb out 6: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0xf5f49590, base_mphy + 0x8000);
+	dev_err(hba->dev, "read dump tx0 prb out 7: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0xd0c6c5, base_mphy + 0x8000);
+	dev_err(hba->dev, "read dump tx0 prb out 8: 0x%x\n", readl(base_mphy + 0xB0));
+
+	/* tx1 prb out */
+	writel(0x09090909, base_mphy);
+	writel(0x12111001, base_mphy + 0x8100);
+	dev_err(hba->dev, "read dump tx1 prb out 1: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x22212013, base_mphy + 0x8100);
+	dev_err(hba->dev, "read dump tx1 prb out 2: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x56553130, base_mphy + 0x8100);
+	dev_err(hba->dev, "read dump tx1 prb out 3: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x94939291, base_mphy + 0x8100);
+	dev_err(hba->dev, "read dump tx1 prb out 4: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0xb0a1a0, base_mphy + 0x8100);
+	dev_err(hba->dev, "read dump tx1 prb out 5: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x323130, base_mphy + 0x8100);
+	dev_err(hba->dev, "read dump tx1 prb out 6: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0xf5f49590, base_mphy + 0x8100);
+	dev_err(hba->dev, "read dump tx1 prb out 7: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0xd0c6c5, base_mphy + 0x8100);
+	dev_err(hba->dev, "read dump tx1 prb out 8: 0x%x\n", readl(base_mphy + 0xB0));
+
+	/* clock prb*/
+	writel(0x0, base_mphy);
+	writel(0x05040302, base_mphy + 0x4);
+	dev_err(hba->dev, "read dump misc prb 1: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x0b090807, base_mphy + 0x4);
+	dev_err(hba->dev, "read dump misc prb 2: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x1514130c, base_mphy + 0x4);
+	dev_err(hba->dev, "read dump misc prb 3: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x19181716, base_mphy + 0x4);
+	dev_err(hba->dev, "read dump misc prb 4: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x1e1d1c1b, base_mphy + 0x4);
+	dev_err(hba->dev, "read dump misc prb 5: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x2423211f, base_mphy + 0x4);
+	dev_err(hba->dev, "read dump misc prb 6: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x322912, base_mphy + 0x4);
+	dev_err(hba->dev, "read dump misc prb 7: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x31302220, base_mphy + 0x4);
+	dev_err(hba->dev, "read dump misc prb 8: 0x%x\n", readl(base_mphy + 0xB0));
+	writel(0x1a0f, base_mphy + 0x4);
+	dev_err(hba->dev, "read dump misc prb 9: 0x%x\n", readl(base_mphy + 0xB0));
+
 
 	ufs_mtk_ref_clk_notify(host->ref_clk_enabled, POST_CHANGE, res);
 
@@ -660,8 +844,8 @@ static void ufs_mtk_init_host_caps(struct ufs_hba *hba)
 	if (of_property_read_bool(np, "mediatek,ufs-disable-mcq"))
 		host->caps |= UFS_MTK_CAP_DISABLE_MCQ;
 
-	if (of_property_read_bool(np, "mediatek,ufs-rtff-mtcmos"))
-		host->caps |= UFS_MTK_CAP_RTFF_MTCMOS;
+	///if (of_property_read_bool(np, "mediatek,ufs-rtff-mtcmos"))
+	///	host->caps |= UFS_MTK_CAP_RTFF_MTCMOS;
 
 	dev_info(hba->dev, "caps: 0x%x", host->caps);
 }
@@ -1882,6 +2066,7 @@ static int ufs_mtk_system_suspend(struct device *dev)
 	struct ufs_hba *hba = dev_get_drvdata(dev);
 	struct arm_smccc_res res;
 	int ret;
+	dev_err(hba->dev, "%d %s start\n", __LINE__, __func__);
 
 	ret = ufshcd_system_suspend(dev);
 	if (ret)
@@ -1891,7 +2076,7 @@ static int ufs_mtk_system_suspend(struct device *dev)
 
 	if (ufs_mtk_is_rtff_mtcmos(hba))
 		ufs_mtk_mtcmos_ctrl(false, res);
-
+	
 	return 0;
 }
 
@@ -1899,6 +2084,7 @@ static int ufs_mtk_system_resume(struct device *dev)
 {
 	struct ufs_hba *hba = dev_get_drvdata(dev);
 	struct arm_smccc_res res;
+	dev_err(hba->dev, "%d %s start\n", __LINE__, __func__);
 
 	ufs_mtk_dev_vreg_set_lpm(hba, false);
 
