@@ -1,0 +1,489 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17bba6bd_8368c053",
+        "filename": "drivers/usb/typec/mux/usb_dp_selector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-21T11:34:29Z",
+      "side": 1,
+      "message": "I doubt if this `extern` works as you expected. Anyway, merge this driver to mtk_dp.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 6
+      },
+      "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "255a3549_772d919f",
+        "filename": "drivers/usb/typec/mux/usb_dp_selector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-21T11:34:29Z",
+      "side": 1,
+      "message": "hpd?",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e6b7d9c3_b258a4f8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/usb/typec/mux/usb_dp_selector.c",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "\tint hpd_state;\n"
+            },
+            {
+              "path": "drivers/usb/typec/mux/usb_dp_selector.c",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": "\tif (data-\u003eport_num \u003e uds-\u003enum_typec_switches)\n"
+            },
+            {
+              "path": "drivers/usb/typec/mux/usb_dp_selector.c",
+              "range": {
+                "startLine": 241,
+                "startChar": 0,
+                "endLine": 242,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tdev_err(dev, \"Didn\u0027t register Type C switches, err: %d\\n\", ret);\n"
+            },
+            {
+              "path": "drivers/usb/typec/mux/usb_dp_selector.c",
+              "range": {
+                "startLine": 255,
+                "startChar": 0,
+                "endLine": 255,
+                "endChar": 0
+              },
+              "replacement": "\tdev_info(\u0026pdev-\u003edev, \" usb_dp_selector remove done\\n\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96c8ddcc_fa16100b",
+        "filename": "drivers/usb/typec/mux/usb_dp_selector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-21T11:34:29Z",
+      "side": 1,
+      "message": "You don\u0027t need any braces in this case.",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 2
+      },
+      "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b25e4f1f_fd8d90f7",
+        "filename": "drivers/usb/typec/mux/usb_dp_selector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-21T11:34:29Z",
+      "side": 1,
+      "message": "Actually, I don\u0027t think using MACROs makes it better in this case. MACROs are great to explain the constants, but simply using USLEEP_MIN doesn\u0027t make it more informative.\n\nAlso, why do we need these sleeps?",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 91,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9b773cf3_66919b21",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/usb/typec/mux/usb_dp_selector.c",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "drivers/usb/typec/mux/usb_dp_selector.c",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "\tusleep_range(3000, 4000);\n"
+            },
+            {
+              "path": "drivers/usb/typec/mux/usb_dp_selector.c",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "\tusleep_range(3000, 4000);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afddce90_35a5ecb1",
+        "filename": "drivers/usb/typec/mux/usb_dp_selector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-21T11:34:29Z",
+      "side": 1,
+      "message": "You piled on more and more hacks because you started with the wrong direction. Please:\n- Merge this driver to mtk_dp_v2.c\n- Store the completion object at `struct mtk_dp`\n- Initialize the completion when you probe the DP driver.",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 36
+      },
+      "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c75c689e_379e3948",
+        "filename": "drivers/usb/typec/mux/usb_dp_selector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-21T11:34:29Z",
+      "side": 1,
+      "message": "nit: switches",
+      "range": {
+        "startLine": 173,
+        "startChar": 30,
+        "endLine": 173,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "103e29c7_ebbe59c9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/usb/typec/mux/usb_dp_selector.c",
+              "range": {
+                "startLine": 173,
+                "startChar": 0,
+                "endLine": 174,
+                "endChar": 0
+              },
+              "replacement": "static int uds_register_typec_switches(struct device *device, struct usb_dp_selector *uds)\n"
+            },
+            {
+              "path": "drivers/usb/typec/mux/usb_dp_selector.c",
+              "range": {
+                "startLine": 238,
+                "startChar": 0,
+                "endLine": 239,
+                "endChar": 0
+              },
+              "replacement": "\tret \u003d uds_register_typec_switches(dev, uds);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd9e4d54_158a3622",
+        "filename": "drivers/usb/typec/mux/usb_dp_selector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-21T11:34:29Z",
+      "side": 1,
+      "message": "`dev_dbg`. Same for all other debugging messages.",
+      "range": {
+        "startLine": 183,
+        "startChar": 1,
+        "endLine": 183,
+        "endChar": 9
+      },
+      "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b14f8ac6_9a982fd0",
+        "filename": "drivers/usb/typec/mux/usb_dp_selector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-21T11:34:29Z",
+      "side": 1,
+      "message": "alignment.",
+      "range": {
+        "startLine": 188,
+        "startChar": 1,
+        "endLine": 188,
+        "endChar": 2
+      },
+      "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f105e560_9691853f",
+        "filename": "drivers/usb/typec/mux/usb_dp_selector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-21T11:34:29Z",
+      "side": 1,
+      "message": "`dev_err`. Please revisit all the logging verbosities.",
+      "range": {
+        "startLine": 200,
+        "startChar": 3,
+        "endLine": 200,
+        "endChar": 11
+      },
+      "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92d3c1b2_842499fa",
+        "filename": "drivers/usb/typec/mux/usb_dp_selector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-21T11:34:29Z",
+      "side": 1,
+      "message": "I prefer a `dev_warn` here.",
+      "range": {
+        "startLine": 233,
+        "startChar": 2,
+        "endLine": 233,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b448c454_e1cd1d69",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/usb/typec/mux/usb_dp_selector.c",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 234,
+                "endChar": 0
+              },
+              "replacement": "\t\tdev_warn(dev, \"used default usb_dp selector reg version \u003d %d\\n\", uds-\u003euds_ver);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3e5ee54_4a65955d",
+        "filename": "drivers/usb/typec/mux/usb_dp_selector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-21T11:34:29Z",
+      "side": 1,
+      "message": "dev_dbg",
+      "range": {
+        "startLine": 235,
+        "startChar": 2,
+        "endLine": 235,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "60b24054_7dca23a0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/usb/typec/mux/usb_dp_selector.c",
+              "range": {
+                "startLine": 235,
+                "startChar": 0,
+                "endLine": 236,
+                "endChar": 0
+              },
+              "replacement": "\t\tdev_dbg(dev, \"uds-ver \u003d %d\\n\", uds-\u003euds_ver);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a83bf0d4_433df3b5",
+        "filename": "drivers/usb/typec/mux/usb_dp_selector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-21T11:34:29Z",
+      "side": 1,
+      "message": "dev_err",
+      "range": {
+        "startLine": 241,
+        "startChar": 3,
+        "endLine": 241,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b62a5e33_535650b6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/usb/typec/mux/usb_dp_selector.c",
+              "range": {
+                "startLine": 241,
+                "startChar": 0,
+                "endLine": 242,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tdev_err(dev, \"Didn\u0027t register Type C switches, err: %d\\n\", ret);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3153f2ee_5ce747de",
+        "filename": "drivers/usb/typec/mux/usb_dp_selector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-21T11:34:29Z",
+      "side": 1,
+      "message": "`dev_dbg`, and remove the space.",
+      "range": {
+        "startLine": 245,
+        "startChar": 1,
+        "endLine": 245,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ae768e08_18c1b088",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/usb/typec/mux/usb_dp_selector.c",
+              "range": {
+                "startLine": 245,
+                "startChar": 0,
+                "endLine": 246,
+                "endChar": 0
+              },
+              "replacement": "\tdev_dbg(dev, \"usb_dp_selector probe done\\n\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
