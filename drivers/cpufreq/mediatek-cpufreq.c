@@ -303,25 +303,19 @@ static int mtk_cpufreq_set_target(struct cpufreq_policy *policy,
 			dev_err(cpu_dev,
 				"cpu%d: failed to scale down voltage!\n", policy->cpu);
 			ret = clk_set_parent(cpu_clk, info->inter_clk);
-			if (ret) {
+			if (ret)
 				dev_err(cpu_dev,
 					"cpu%d: failed to set parent to inter_clk!\n",
 					policy->cpu);
-				goto out;
-			}
 			ret = clk_set_rate(armpll, pre_freq_hz);
-			if (ret) {
+			if (ret)
 				dev_err(cpu_dev,
 					"cpu%d: failed to set armpll rate!\n", policy->cpu);
-				goto out;
-			}
 			ret = clk_set_parent(cpu_clk, armpll);
-			if (ret) {
+			if (ret)
 				dev_err(cpu_dev,
 					"cpu%d: failed to set parent back to armpll!\n",
 					policy->cpu);
-				goto out;
-			}
 			goto out;
 		}
 	}
