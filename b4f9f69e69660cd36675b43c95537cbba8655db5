@@ -22,6 +22,30 @@
       },
       "revId": "b4f9f69e69660cd36675b43c95537cbba8655db5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09df475e_209bd5b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-22T09:37:57Z",
+      "side": 1,
+      "message": "```suggestion\nBUG\u003db:379990068\nTEST\u003daudio output available to external monitors on Navi\nUPSTREAM-TASK\u003db:379039307\n```",
+      "parentUuid": "edd2c0f7_fb56d81f",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "b4f9f69e69660cd36675b43c95537cbba8655db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
