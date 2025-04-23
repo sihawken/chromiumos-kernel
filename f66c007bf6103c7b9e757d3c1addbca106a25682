@@ -22,6 +22,30 @@
       },
       "revId": "f66c007bf6103c7b9e757d3c1addbca106a25682",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9765689c_bf1aa725",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2025-04-23T07:01:53Z",
+      "side": 1,
+      "message": "Hi Hsin-chen,\nActually, they are not dependent on each other. It is listed in the Fixes tag because it is the most recent change to the SDIO driver, and both are related to de-initializing resources.\nIt is expected that this change is currently not necessary for the Chromebook project. I think it will be okay to apply 6481034 \u0026 6481035 directly.",
+      "parentUuid": "bde68e8a_37f36561",
+      "range": {
+        "startLine": 12,
+        "startChar": 22,
+        "endLine": 12,
+        "endChar": 97
+      },
+      "revId": "f66c007bf6103c7b9e757d3c1addbca106a25682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
