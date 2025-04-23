@@ -70,6 +70,30 @@
       },
       "revId": "f66c007bf6103c7b9e757d3c1addbca106a25682",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "affc5de9_c02a6148",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2025-04-23T07:23:34Z",
+      "side": 1,
+      "message": "Thanks a lot, let\u0027s wait for the CQ results.",
+      "parentUuid": "67637c38_8656ec55",
+      "range": {
+        "startLine": 12,
+        "startChar": 22,
+        "endLine": 12,
+        "endChar": 97
+      },
+      "revId": "f66c007bf6103c7b9e757d3c1addbca106a25682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
