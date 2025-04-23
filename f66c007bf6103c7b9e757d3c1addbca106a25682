@@ -46,6 +46,30 @@
       },
       "revId": "f66c007bf6103c7b9e757d3c1addbca106a25682",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67637c38_8656ec55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1525637
+      },
+      "writtenOn": "2025-04-23T07:15:46Z",
+      "side": 1,
+      "message": "Acknowledged. Then I\u0027d be okay with these patches if they pass CQ.",
+      "parentUuid": "9765689c_bf1aa725",
+      "range": {
+        "startLine": 12,
+        "startChar": 22,
+        "endLine": 12,
+        "endChar": 97
+      },
+      "revId": "f66c007bf6103c7b9e757d3c1addbca106a25682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
