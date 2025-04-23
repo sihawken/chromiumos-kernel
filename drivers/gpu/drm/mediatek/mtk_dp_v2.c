@@ -5463,6 +5463,10 @@ static int mtk_dp_audio_startup_v2(struct device *dev, void *data)
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
 	enum dp_encoder_id encoder_id;
 
+	return 0;
+
+	dev_err(mtk_dp->dev, "[DPTX] mtk_dp_audio_startup_v2\n");
+
 	for (encoder_id = 0; encoder_id < DP_ENCODER_NUM; encoder_id++)
 		mtk_dp_audio_mute_v2(mtk_dp, encoder_id, false);
 
@@ -5474,9 +5478,26 @@ static void mtk_dp_audio_shutdown_v2(struct device *dev, void *data)
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
 	enum dp_encoder_id encoder_id;
 
+	dev_err(mtk_dp->dev, "[DPTX] mtk_dp_audio_shutdown_v2\n");
+
 	for (encoder_id = 0; encoder_id < DP_ENCODER_NUM; encoder_id++)
 		mtk_dp_audio_mute_v2(mtk_dp, encoder_id, true);
 }
+
+static int mtk_dp_audio_mute_stream_v2(struct device *dev, void *data,
+		    bool enable, int direction)
+{
+	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
+	enum dp_encoder_id encoder_id;
+
+	dev_err(mtk_dp->dev, "[DPTX] mtk_dp_audio_mute_stream_v2\n");
+
+	for (encoder_id = 0; encoder_id < DP_ENCODER_NUM; encoder_id++)
+		mtk_dp_audio_mute_v2(mtk_dp, encoder_id, enable);
+
+	return 0;
+}
+
 
 static int mtk_dp_audio_get_eld_v2(struct device *dev, void *data, uint8_t *buf,
 				size_t len)
@@ -5537,6 +5558,7 @@ static const struct hdmi_codec_ops mtk_dp_audio_codec_ops = {
 	.hw_params = mtk_dp_audio_hw_params_v2,
 	.audio_startup = mtk_dp_audio_startup_v2,
 	.audio_shutdown = mtk_dp_audio_shutdown_v2,
+	.mute_stream = mtk_dp_audio_mute_stream_v2,
 	.get_eld = mtk_dp_audio_get_eld_v2,
 	.hook_plugged_cb = mtk_dp_audio_hook_plugged_cb_v2,
 	.no_capture_mute = 1,
