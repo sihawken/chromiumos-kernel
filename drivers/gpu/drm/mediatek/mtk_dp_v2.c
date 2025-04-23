@@ -441,7 +441,7 @@ static u8 dp_aux_read_bytes_v2(struct mtk_dp *mtk_dp, u8 cmd,
 	unsigned int wait_reply_count = AUX_WAIT_REPLY_LP_CNT_NUM;
 
 	WRITE_BYTE(mtk_dp, REG_3640_AUX_TX_P0, 0x7f);
-	usleep_range(AUX_WRITE_READ_WAIT_TIME, AUX_WRITE_READ_WAIT_TIME + 1);
+	fsleep(AUX_WRITE_READ_WAIT_TIME);
 
 	if (length > 16 ||
 	    (cmd == AUX_CMD_NATIVE_R && length == 0x0))
@@ -487,7 +487,7 @@ static u8 dp_aux_read_bytes_v2(struct mtk_dp *mtk_dp, u8 cmd,
 
 		if (aux_irq_status & AUX_400US_TIMEOUT_IRQ_AUX_TX_P0_FLDMASK) {
 			/* for no reply should wait at least 3200 us */
-			usleep_range(AUX_NO_REPLY_WAIT_TIME, AUX_NO_REPLY_WAIT_TIME + 1);
+			fsleep(AUX_NO_REPLY_WAIT_TIME);
 			drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] (AUX Read)HW Timeout 400us irq");
 			break;
 		}
@@ -565,7 +565,7 @@ static u8 dp_aux_write_bytes_v2(struct mtk_dp *mtk_dp,
 			AUX_TX_FIFO_NEW_MODE_EN_AUX_TX_P0_FLDMASK);
 	WRITE_BYTE(mtk_dp, REG_3650_AUX_TX_P0 + 1, 0x01);
 	WRITE_BYTE(mtk_dp, REG_3640_AUX_TX_P0, 0x7F);
-	usleep_range(AUX_WRITE_READ_WAIT_TIME, AUX_WRITE_READ_WAIT_TIME + 1);
+	fsleep(AUX_WRITE_READ_WAIT_TIME);
 
 	WRITE_BYTE(mtk_dp, REG_3650_AUX_TX_P0 + 1, 0x01);
 	WRITE_BYTE(mtk_dp, REG_3644_AUX_TX_P0, cmd);
@@ -603,11 +603,11 @@ static u8 dp_aux_write_bytes_v2(struct mtk_dp *mtk_dp,
 
 		if (aux_irq_status & AUX_400US_TIMEOUT_IRQ_AUX_TX_P0_FLDMASK) {
 			/* for no reply should wait at least 3200 us */
-			usleep_range(AUX_NO_REPLY_WAIT_TIME, AUX_NO_REPLY_WAIT_TIME + 1);
+			fsleep(AUX_NO_REPLY_WAIT_TIME);
 			drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] (AUX write)HW Timeout 400us irq");
 			break;
 		}
-		usleep_range(1, 2);
+		fsleep(1);
 	}
 
 	if (wait_reply_count == 0x0) {
@@ -660,7 +660,7 @@ static bool mtk_dp_aux_write_bytes_v2(struct mtk_dp *mtk_dp, u8 cmd,
 		if (reply_status == AUX_REPLY_ACK)
 			return true;
 
-		usleep_range(50, 51);
+		fsleep(50);
 		drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] Retry Num:%d\n",
 			    retry_limit);
 	}
@@ -725,7 +725,7 @@ static bool mtk_dp_aux_read_bytes_v2(struct mtk_dp *mtk_dp, u8 cmd,
 		if (reply_status == AUX_REPLY_ACK)
 			return true;
 
-		usleep_range(50, 51);
+		fsleep(50);
 		drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] Retry Num:%d\n",
 			    retry_limit);
 	}
@@ -1984,9 +1984,9 @@ static void mtk_dp_spkg_vsc_ext_vesa_v2(struct mtk_dp *mtk_dp, const enum dp_enc
 	WRITE_BYTE_MASK(mtk_dp, REG_328C_DP_ENCODER1_P0 + reg_offset, BIT(0), BIT(0));
 	WRITE_BYTE_MASK(mtk_dp, REG_328C_DP_ENCODER1_P0 + reg_offset, BIT(2), BIT(2));
 
-	usleep_range(50, 51);
+	fsleep(50);
 	WRITE_BYTE_MASK(mtk_dp, REG_328C_DP_ENCODER1_P0 + reg_offset, 0, BIT(2));
-	usleep_range(50, 51);
+	fsleep(50);
 
 	for (pkg_cnt = 0; pkg_cnt < (hdr_num + 1); pkg_cnt++) {
 		sdp_offset = 0;
@@ -2255,7 +2255,7 @@ void mtk_dp_audio_pg_enable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 	WRITE_BYTE_MASK(mtk_dp, REG_331C_DP_ENCODER1_P0 + reg_offset,
 			TDM_AUDIO_RST_DP_ENCODER1_P0_FLDMASK,
 			TDM_AUDIO_RST_DP_ENCODER1_P0_FLDMASK);
-	udelay(5);
+	fsleep(5);
 	WRITE_BYTE_MASK(mtk_dp, REG_331C_DP_ENCODER1_P0 + reg_offset,
 			0x0, TDM_AUDIO_RST_DP_ENCODER1_P0_FLDMASK);
 	/* audio channel count change reset */
@@ -2507,7 +2507,7 @@ static void mtk_dp_spkg_vsc_ext_cea_v2(struct mtk_dp *mtk_dp, const enum dp_enco
 
 	WRITE_BYTE_MASK(mtk_dp, REG_32A0_DP_ENCODER1_P0  + reg_offset, BIT(0), BIT(0));
 	WRITE_BYTE_MASK(mtk_dp, REG_32A0_DP_ENCODER1_P0  + reg_offset, BIT(2), BIT(2));
-	usleep_range(50, 51);
+	fsleep(50);
 
 	WRITE_BYTE_MASK(mtk_dp, REG_32A0_DP_ENCODER1_P0  + reg_offset, 0, BIT(2));
 
@@ -3351,7 +3351,7 @@ static void mtk_dp_sdp_path_reset_v2(struct mtk_dp *mtk_dp, const enum dp_encode
 	WRITE_2BYTE_MASK(mtk_dp, (REG_3004_DP_ENCODER0_P0 + reg_offset),
 			 (0x1 << SDP_RESET_SW_DP_ENCODER0_P0_FLDMASK_POS),
 			 SDP_RESET_SW_DP_ENCODER0_P0_FLDMASK);
-	udelay(5);
+	fsleep(5);
 
 	WRITE_2BYTE_MASK(mtk_dp, (REG_3004_DP_ENCODER0_P0 + reg_offset),
 			 (0x0 << SDP_RESET_SW_DP_ENCODER0_P0_FLDMASK_POS),
@@ -4085,14 +4085,14 @@ static void mtk_dp_digital_sw_reset_v2(struct mtk_dp *mtk_dp)
 static void mtk_dp_analog_power_on_v2(struct mtk_dp *mtk_dp)
 {
 	WRITE_BYTE_MASK(mtk_dp, DP_TX_TOP_RESET_AND_PROBE, 0, BIT(4));
-	usleep_range(10, 11);
+	fsleep(10);
 	WRITE_BYTE_MASK(mtk_dp, DP_TX_TOP_RESET_AND_PROBE, BIT(4), BIT(4));
 	WRITE_2BYTE(mtk_dp, TOP_OFFSET, 0x0);
 }
 
 static void mtk_dp_analog_power_off_v2(struct mtk_dp *mtk_dp)
 {
-	usleep_range(10, 11);
+	fsleep(10);
 	PHY_WRITE_2BYTE(mtk_dp, 0x0034, 0x4aa);
 	PHY_WRITE_2BYTE(mtk_dp, 0x1040, 0x0);
 	PHY_WRITE_2BYTE(mtk_dp, 0x0038, 0x555);
@@ -5627,7 +5627,7 @@ static bool mtk_dp_mst_hpd_event_handler(struct mtk_dp *mtk_dp)
 		if (ack[1] & (DP_DOWN_REP_MSG_RDY | DP_UP_REQ_MSG_RDY))
 			drm_dp_mst_hpd_irq_send_new_request(&mtk_dp->mgr);
 
-		usleep_range(1000, 1100);
+		fsleep(1000);
 	}
 
 	if (!link_ok) {
