@@ -659,6 +659,13 @@
 		dvfs-workload-mode = <6>;
 	};
 
+	gpu_fdvfs: gpu-fdvfs@13f800 {
+		compatible = "mediatek,gpu_fdvfs";
+		reg = <0 0x13f800 0 0x800>;
+		fdvfs-policy-support = <0>;
+		gpu-freq-notify-support = <1>;
+	};
+
 	gpu_mali_opp: opp-table-gpu {
 		compatible = "operating-points-v2";
 
