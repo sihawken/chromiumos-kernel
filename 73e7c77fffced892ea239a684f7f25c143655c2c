@@ -16,6 +16,23 @@
       "message": "1) Rebase to: CL:6437806\n2) Add audio pcm clock select apll: CL:6482687\n3) Fix dp tx fail: CL:6482707\n4) DP: add test tool: CL:6482688\n5) Fix unresolved comments: CL:6132503\n6) Fix conflicts:\nCL:6140059, CL:6140069, CL:6140070",
       "revId": "73e7c77fffced892ea239a684f7f25c143655c2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff945a18_586a7cab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 48
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-24T06:41:57Z",
+      "side": 1,
+      "message": "Hi Siruis -- Please help to squash CL:6482748 into CL:6171911. Thanks!",
+      "revId": "73e7c77fffced892ea239a684f7f25c143655c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
