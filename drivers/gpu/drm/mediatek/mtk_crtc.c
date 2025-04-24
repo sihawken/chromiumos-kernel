@@ -1243,8 +1243,8 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
 				    struct drm_atomic_state *state)
 {
 	struct mtk_crtc *mtk_crtc = to_mtk_crtc(crtc);
-	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
-	int i, ret;
+	//struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
+	int i;
 	int mmsys_cnt = 0;
 
 	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
@@ -1282,6 +1282,8 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
 	drm_crtc_vblank_off(crtc);
 	mtk_crtc_ddp_hw_fini(mtk_crtc);
 
+#if 0
+	DRM_DEV_ERROR(comp->dev, "----> disable power domain \n");
 	if (mmsys_cnt == 1) {
 		ret = pm_runtime_put(comp->dev);
 		if (ret < 0)
@@ -1296,7 +1298,7 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
 			}
 		}
 	}
-
+#endif
 	mtk_crtc->enabled = false;
 }
 

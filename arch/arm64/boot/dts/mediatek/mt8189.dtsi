@@ -38,6 +38,8 @@
 		rdma0 = &disp_rdma0;
 		rdma1 = &disp_rdma1;
 		serial0 = &uart0;
+		gce0 = &gce;
+		gce1 = &gce_m;
 	};
 
 	cpus {
@@ -1447,6 +1449,11 @@
 				 <&dispsys_config_clk CLK_MMSYS_1_DISP_DSI0>,
 				 <&mipi_tx_config0>;
 			clock-names = "engine", "digital", "hs";
+			status = "disabled";
+
+			port {
+				dsi_out: endpoint { };
+			};
 		};
 
 		disp_dvo0: disp-dvo0@14017000 {
