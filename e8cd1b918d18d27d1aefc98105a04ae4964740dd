@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02fc4678_12176693",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-25T07:53:30Z",
+      "side": 1,
+      "message": "## patch set 50\n1) Rebase to CL:6481492\n2) Squash CL:6482748 into CL:6171911\n3) Fix unresolved comments: CL:6132503\n4) Fix conflict issues:\nCL:6140059, CL:6382172, CL:6414552, CL:6390015\n5) Change pmd config, enable pcie pmd: CL:6459204\n6) Squash CL:6450824 and CL:6482687 into CL: 6390016",
+      "revId": "e8cd1b918d18d27d1aefc98105a04ae4964740dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
