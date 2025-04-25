@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd2a1749_4b0661d8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6313,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-25T05:39:15Z",
+      "side": 1,
+      "message": "The one in `devm_request_threaded_irq()` can be dropped as well.\n\n```suggestion\n\t\t\t\t\t0, dev_name(\u0026pdev-\u003edev),\n```",
+      "revId": "bbc104afd77e13dff82f0c994dc02b6dae2b7148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e73c54ac_62b60b80",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6317,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-25T05:39:15Z",
+      "side": 1,
+      "message": "You need to undo everything done before this point.\n\nI suggest that instead of moving the whole block, request the IRQ with the `IRQF_NO_AUTOEN` flag (which makes the request not enable the IRQ automatically), and then call `enable_irq()` when everything is ready.",
+      "revId": "bbc104afd77e13dff82f0c994dc02b6dae2b7148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
