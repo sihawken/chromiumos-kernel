@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03496062_ad9057e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-25T07:18:57Z",
+      "side": 1,
+      "message": "To be clear, the reason I asked about the position of the `devm_request_threaded_irq()` is that after the call (without `IRQF_NO_AUTOEN`), the interrupt is enabled at the GIC, so spurious interrupts could come in while the driver is not fully setup yet.\n\nIf there is a way to guarantee that the hardware will not send spurious interrupts, for example by explicitly clearing the interrupt enable registers, then none of this extra dance is needed. The problem is I don\u0027t know, so I\u0027m asking you.",
+      "revId": "fa03740a30469ade568abe4c2e02be04e5e0ce7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e6294c8_2e7bd5bc",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
         "patchSetId": 2
