@@ -7,6 +7,7 @@
 #include <linux/clk-provider.h>
 #include <linux/delay.h>
 #include <linux/iommu.h>
+#include <linux/iopoll.h>
 #include <linux/kthread.h>
 #include <linux/module.h>
 #include <linux/of_platform.h>
@@ -47,7 +48,11 @@ static DEFINE_MUTEX(mmdvfs_vcp_cb_mutex);
 static DEFINE_MUTEX(mmdvfs_vcp_ipi_mutex);
 static DEFINE_MUTEX(mmdvfs_vmm_pwr_mutex);
 
-#define MMDVFS_IPI_SYNC_MAX_COUNT 1000000
+#define MMDVFS_IPI_SYNC_MAX_COUNT        1000000
+#define MMDVFS_VCP_MAX_RETRY_COUNT       10000
+#define MMDVFS_VCP_READY_MAX_RETRY_COUNT 100
+#define MMDVFS_DEFAULT_RATE              26000000UL
+#define MMDVFS_POLL_DELAY_US             1000
 
 int mmdvfs_log_level;
 module_param(mmdvfs_log_level, uint, 0644);
@@ -267,7 +272,16 @@ static int mmdvfs_vcp_ipi_send_ex(struct mtk_mmdvfs_dev *mmdvfs_dev, enum ipi_fu
 	if (ret != IPI_ACTION_DONE)
 		goto ipi_lock_end;
 
-	retry = 0;
+	ret = readl_poll_timeout(MEM_IPI_SYNC_DATA(vcp), val, (val & (1 << func)),
+				 MMDVFS_POLL_DELAY_US, MMDVFS_IPI_SYNC_MAX_COUNT);
+	if (ret) {
+		if (!vcp_device->data->vcp_is_ready(feature_id)) {
+			ret = -ETIMEDOUT;
+		} else {
+			ret = IPI_COMPL_TIMEOUT;
+		}
+	}
+	#if 0
 	while (!(readl(MEM_IPI_SYNC_DATA(vcp)) & (1 << func))) {
 		if (++retry > MMDVFS_IPI_SYNC_MAX_COUNT) {
 			ret = IPI_COMPL_TIMEOUT;
@@ -277,9 +291,9 @@ static int mmdvfs_vcp_ipi_send_ex(struct mtk_mmdvfs_dev *mmdvfs_dev, enum ipi_fu
 			ret = -ETIMEDOUT;
 			break;
 		}
-		udelay(1);
+		mdelay(1);
 	}
-
+	#endif
 	if (!ret)
 		writel(val & ~readl(MEM_IPI_SYNC_DATA(vcp)), MEM_IPI_SYNC_FUNC(vcp));
 
@@ -288,8 +302,8 @@ ipi_lock_end:
 	mutex_unlock(&mmdvfs_vcp_ipi_mutex);
 
 ipi_send_end:
-	mtk_mmdvfs_debug(pdev, LOG_IPI, "ret:%d %d vcp:%d id:%u %d %d %llx vcp_power:%d func:%#x",
-			 ret, retry, vcp, feature_id,
+	mtk_mmdvfs_debug(pdev, LOG_IPI, "ret:%d vcp:%d id:%u %d %d %llx vcp_power:%d func:%#x",
+			 ret, vcp, feature_id,
 			 vcp_device->data->vcp_is_ready(feature_id),
 			 mmdvfs_dev->mmdvfs_vcp_cb_ready, *(u64 *)&slot,
 			 mmdvfs_dev->vcp_power, val);
@@ -760,7 +774,7 @@ static int mtk_mmdvfs_v3_set_vcp_log(const u32 log)
 
 	if (!mmdvfs_is_init_done()) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "mmdvfs is not init done");
-		return -1;
+		return -ENODEV;
 	}
 
 	writel(log, MEM_LOG_FLAG);
@@ -817,7 +831,7 @@ static int mtk_mmdvfs_v3_set_vmrc_log(const u32 log)
 
 	if (!mmdvfs_is_init_done()) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "mmdvfs is not init done");
-		return -1;
+		return -ENODEV;
 	}
 
 	writel(log, MEM_VMRC_LOG_FLAG);
@@ -1804,11 +1818,11 @@ static int mmdvfs_vcp_init_thread(void *data)
 	struct mtk_mmdvfs_dev *mmdvfs_dev = data;
 	struct mtk_vcp_device  *vcp_device;
 	struct platform_device *pdev = mmdvfs_dev->pdev;
-	int i, retry = 0, retry_cnt = 10000;
 	phandle  vcp_phandle;
+	int i, retry = 0;
 
 	while (request_module("mtk-vcp")) {
-		if (++retry > retry_cnt) {
+		if (++retry > MMDVFS_VCP_MAX_RETRY_COUNT) {
 			mtk_mmdvfs_err(pdev, "failed to load mtk-vcp module");
 			return -ENODEV;
 		}
@@ -1830,7 +1844,7 @@ static int mmdvfs_vcp_init_thread(void *data)
 
 	while (!vcp_device->data->vcp_is_ready(MMDVFS_MMUP_FEATURE_ID) ||
 	       !vcp_device->data->vcp_is_ready(MMDVFS_VCP_FEATURE_ID)) {
-		if (++retry > 100) {
+		if (++retry > MMDVFS_VCP_READY_MAX_RETRY_COUNT) {
 			mtk_mmdvfs_err(pdev, "vcp and mmup is not ready yet");
 			return -ETIMEDOUT;
 		}
@@ -1839,7 +1853,7 @@ static int mmdvfs_vcp_init_thread(void *data)
 #if IS_ENABLED(CONFIG_MTK_MMDEBUG)
 	retry = 0;
 	while (!mmdebug_is_init_done()) {
-		if (++retry > 100) {
+		if (++retry > MMDVFS_VCP_READY_MAX_RETRY_COUNT) {
 			mtk_mmdvfs_err(pdev, "mmdebug is not ready yet");
 			return -ETIMEDOUT;
 		}
@@ -1848,7 +1862,7 @@ static int mmdvfs_vcp_init_thread(void *data)
 #endif
 	retry = 0;
 	while (mtk_mmdvfs_enable_vcp(true, VCP_PWR_USR_MMDVFS_INIT)) {
-		if (++retry > 100) {
+		if (++retry > MMDVFS_VCP_READY_MAX_RETRY_COUNT) {
 			mtk_mmdvfs_err(pdev, "vcp is not powered on yet");
 			return -ETIMEDOUT;
 		}
@@ -1950,7 +1964,7 @@ int mmdvfs_mux_set_opp(const char *name, unsigned long rate)
 	user = &mmdvfs_dev->mmdvfs_user[i];
 	mux = &mmdvfs_dev->mmdvfs_mux[user->target_id];
 
-	if (user->undo_rate <= 26000000UL && user->rate == rate)
+	if (user->undo_rate <= MMDVFS_DEFAULT_RATE && user->rate == rate)
 		return 0;
 
 	user->rate = rate;
@@ -2188,7 +2202,7 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 		of_node_put(table);
 
 		mmdvfs_dev->mmdvfs_mux[i].freq_num = j;
-		mmdvfs_dev->mmdvfs_mux[i].rate = 26000000UL;
+		mmdvfs_dev->mmdvfs_mux[i].rate = MMDVFS_DEFAULT_RATE;
 		mmdvfs_dev->mmdvfs_mux[i].opp = MAX_OPP;
 		mmdvfs_dev->mmdvfs_mux[i].last = MAX_OPP;
 
@@ -2222,8 +2236,8 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 			&mmdvfs_dev->mmdvfs_user[i];
 		mmdvfs_dev->mmdvfs_mux[j].user_num += 1;
 
-		mmdvfs_dev->mmdvfs_user[i].rate = 26000000UL;
-		mmdvfs_dev->mmdvfs_user[i].undo_rate = 26000000UL;
+		mmdvfs_dev->mmdvfs_user[i].rate = MMDVFS_DEFAULT_RATE;
+		mmdvfs_dev->mmdvfs_user[i].undo_rate = MMDVFS_DEFAULT_RATE;
 		mmdvfs_dev->mmdvfs_user[i].ops = &mtk_mux_user_ops;
 		mmdvfs_dev->mmdvfs_user[i].flags = 0;
 
