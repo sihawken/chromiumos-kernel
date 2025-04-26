@@ -16,6 +16,24 @@
       "message": "Just checked again, we didn\u0027t bring up SVS on MT8196... so this is more like a generic improvement to the upstream code and it\u0027s no-op to the project.\n\nCode-wise it looks okay to me, but you might want a confirmation to ensure the `xxx \u003e\u003d 7` parts exactly meet the hardware behavior.\n\ne.g. Currently it runs for loop only when turn_pt \u003e\u003d 7, but what about turn_pt is 0 to 6? should it be `for (i \u003d max(turn_pt - 7, 0); i \u003c turn_pt; i++)`?",
       "revId": "1cf1deba2e17cc78928e5f0dc65081d3b5758d76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af257033_9e057042",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3346633
+      },
+      "writtenOn": "2025-04-26T10:04:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de0035ab_3d493055",
+      "revId": "1cf1deba2e17cc78928e5f0dc65081d3b5758d76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
