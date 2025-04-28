@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81db643b_8a0bc914",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-28T04:40:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c7c65169_1057d7df",
+      "revId": "fa03740a30469ade568abe4c2e02be04e5e0ce7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e6294c8_2e7bd5bc",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "6e6294c8_2e7bd5bc",
+      "revId": "fa03740a30469ade568abe4c2e02be04e5e0ce7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6741e711_dc42bd67",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4862,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-28T04:40:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e5d40515_a31a9d08",
       "revId": "fa03740a30469ade568abe4c2e02be04e5e0ce7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -108,6 +144,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "ad292f65_3695ee63",
+      "range": {
+        "startLine": 6257,
+        "startChar": 0,
+        "endLine": 6261,
+        "endChar": 13
+      },
+      "revId": "fa03740a30469ade568abe4c2e02be04e5e0ce7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7570d643_6ad10f7f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6261,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-28T04:40:18Z",
+      "side": 1,
+      "message": "Wrong flag... It should be `IRQF_NO_AUTOEN`. I literally gave you a suggestion to follow.\n\nYou should use flags from `include/linux/interrupt.h` with `request_irq()` family. Please try to read the header file and understand the API instead of blindly copying or moving things.",
+      "parentUuid": "cfcbd456_507a48f7",
       "range": {
         "startLine": 6257,
         "startChar": 0,
