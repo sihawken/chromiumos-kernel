@@ -34,6 +34,24 @@
       "parentUuid": "de0035ab_3d493055",
       "revId": "1cf1deba2e17cc78928e5f0dc65081d3b5758d76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2940851a_7ed39e5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-28T10:48:29Z",
+      "side": 1,
+      "message": "Again, we can land this if you really want to, though it doesn\u0027t affect Rauru as I mentioned. Also, this patch will be in v6.6 but not all the other ChromeOS kernel branches (v6.1, v6.12, v5.15 etc.).\n\nI\u0027d strongly recommend sending this patch (maybe break down to 2 patches, one for max() and one for casting) to upstream to make sure they\u0027ll be fixed for good.\nAfter that, we can backport the UPSTREAM patches to all the other branches with more valid reason.",
+      "parentUuid": "af257033_9e057042",
+      "revId": "1cf1deba2e17cc78928e5f0dc65081d3b5758d76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
