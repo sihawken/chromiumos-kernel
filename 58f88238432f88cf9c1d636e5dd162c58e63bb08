@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "574abb49_6b03bbf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3808292
+      },
+      "writtenOn": "2025-04-28T02:25:21Z",
+      "side": 1,
+      "message": "Hi,\n\nThis CL is to extend FPMCU cs-setup-delay from 10ns to to 40ns, to fulfill hardware sequence and prevent from potential issue in b/410024438.\n\noriginal CL: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6490766\n\nPlease review and advise, thanks.",
+      "revId": "58f88238432f88cf9c1d636e5dd162c58e63bb08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
