@@ -31,6 +31,22 @@
 #include <mtk_gpufreq.h>
 #endif
 
+#define USE_ORI
+
+/* cat /sys/class/misc/mali0/device/core_mask */
+//#define NG_COREMASK	0xCE0077
+//#define NG_COREMASK	0xAE0077
+#define NG_COREMASK	0x6E0077 // NG
+//#define NG_COREMASK	0xEC0077
+//#define NG_COREMASK	0xEA0077
+//#define NG_COREMASK	0xE60077
+//#define NG_COREMASK	0xEE0067
+//#define NG_COREMASK	0xEE0057
+//#define NG_COREMASK	0xEE0037
+//#define NG_COREMASK	0xEE0076
+//#define NG_COREMASK	0xEE0075
+//#define NG_COREMASK	0xEE0073
+
 int kbase_backend_gpuprops_get(struct kbase_device *kbdev, struct kbasep_gpuprops_regdump *regdump)
 {
 	uint i;
@@ -44,7 +60,13 @@ int kbase_backend_gpuprops_get(struct kbase_device *kbdev, struct kbasep_gpuprop
 	regdump->shader_present = kbase_reg_read64(kbdev, GPU_CONTROL_ENUM(SHADER_PRESENT));
 
 #if IS_ENABLED(CONFIG_MTK_GPUFREQ_V2)
+
+#ifdef USE_ORI
 	shader_present = gpufreq_get_shader_present();
+#else
+	shader_present = NG_COREMASK;
+#endif
+
 	if (shader_present &&
 		((regdump->shader_present | shader_present) == regdump->shader_present)) {
 		regdump->shader_present &= shader_present;
@@ -133,7 +155,12 @@ int kbase_backend_gpuprops_get_curr_config(struct kbase_device *kbdev,
 		kbase_reg_read64(kbdev, GPU_CONTROL_ENUM(SHADER_PRESENT));
 
 #if IS_ENABLED(CONFIG_MTK_GPUFREQ_V2)
+
+#ifdef USE_ORI
 	shader_present = gpufreq_get_shader_present();
+#else
+	shader_present = NG_COREMASK;
+#endif
 	if (shader_present &&
 		((curr_config_regdump->shader_present | shader_present) == curr_config_regdump->shader_present)) {
 		curr_config_regdump->shader_present &= shader_present;

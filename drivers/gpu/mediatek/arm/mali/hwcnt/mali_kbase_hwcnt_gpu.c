@@ -182,8 +182,13 @@ static int kbasep_hwcnt_backend_gpu_metadata_create(const struct kbase_hwcnt_gpu
 	 * exist in the system. Error-out if there are more blocks than our implementation can
 	 * support.
 	 */
-	if ((core_block_count + non_core_block_count) > KBASE_HWCNT_AVAIL_MASK_BITS)
+	pr_info("[Andy] %s (%s, %d)", __func__, __FILE__, __LINE__);
+	pr_info("[Andy] core_block_count: %zu, non_core_block_count: %zu, KBASE_HWCNT_AVAIL_MASK_BITS: %lu",
+		core_block_count, non_core_block_count, KBASE_HWCNT_AVAIL_MASK_BITS);
+	if ((core_block_count + non_core_block_count) > KBASE_HWCNT_AVAIL_MASK_BITS) {
+		BUG();
 		return -EINVAL;
+	}
 
 	/* The dump starts with, on supporting systems, the FW blocks, and as such,
 	 * they should be taken into account first.

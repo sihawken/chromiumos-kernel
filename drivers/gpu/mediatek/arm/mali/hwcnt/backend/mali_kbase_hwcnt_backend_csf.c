@@ -441,12 +441,54 @@ static void kbasep_hwcnt_backend_csf_init_layout(
 
 	core_cnt = shader_core_cnt;
 
+
+	printk("[Andy] hw_block_cnt=%zu, %zu\n", hw_block_cnt, KBASE_HWCNT_V5_FE_BLOCK_COUNT + KBASE_HWCNT_V5_TILER_BLOCK_COUNT + prfcnt_info->l2_count + core_cnt);
+
+{
+	#define MAX_COMBINATION_NUM  12
+	int i;
+	unsigned int coremask_array[MAX_COMBINATION_NUM] = {
+		0xCE0077,
+		0xAE0077,
+		0x6E0077,
+
+		0xEC0077,
+		0xEA0077,
+		0xE60077,
+
+		0xEE0067,
+		0xEE0057,
+		0xEE0037,
+
+		0xEE0076,
+		0xEE0075,
+		0xEE0073
+	};
+
+	for (i=0; i < MAX_COMBINATION_NUM; i++) {
+		if ((size_t)fls64(coremask_array[i]) != hw_block_cnt)
+			pr_err("[Andy] coremask: %#x, fls64: %zu", coremask_array[i], (size_t)fls64(coremask_array[i]));
+	}
+}
+
+
 	/* The number of hardware counters reported by the GPU matches the legacy guess-work we
 	 * have done in the past
 	 */
 	if ((prfcnt_info->sc_core_mask & bit23_mask) != 0)
 		WARN_ON(hw_block_cnt != KBASE_HWCNT_V5_FE_BLOCK_COUNT + KBASE_HWCNT_V5_TILER_BLOCK_COUNT +
 						prfcnt_info->l2_count + core_cnt);
+
+	pr_info("[Andy] shader_core_cnt: %zu, l2_count: %zu, KBASE_HWCNT_V5_FE_BLOCK_COUNT: %u, KBASE_HWCNT_V5_TILER_BLOCK_COUNT: %u",
+		shader_core_cnt,
+		prfcnt_info->l2_count,
+		KBASE_HWCNT_V5_FE_BLOCK_COUNT,
+		KBASE_HWCNT_V5_TILER_BLOCK_COUNT);
+
+#if 0
+	unsigned int mask_OK = 0xEC0077, mask_NG=0x6E0077;
+	pr_info("[Andy] fls64(%#x): %zu, fls64(%#x): %zu", mask_OK, (size_t)fls64(mask_OK), mask_NG, (size_t)fls64(mask_NG));
+#endif
 
 	*phys_layout = (struct kbase_hwcnt_csf_physical_layout){
 		.fe_cnt = KBASE_HWCNT_V5_FE_BLOCK_COUNT,
