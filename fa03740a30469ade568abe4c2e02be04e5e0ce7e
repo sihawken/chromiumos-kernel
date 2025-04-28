@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7c65169_1057d7df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-04-28T02:27:23Z",
+      "side": 1,
+      "message": "Understood, to be safe, we\u0027ll place it later. Thank your comment.",
+      "parentUuid": "03496062_ad9057e4",
+      "revId": "fa03740a30469ade568abe4c2e02be04e5e0ce7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e6294c8_2e7bd5bc",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
         "patchSetId": 2
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5d40515_a31a9d08",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4862,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-04-28T02:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e6294c8_2e7bd5bc",
+      "revId": "fa03740a30469ade568abe4c2e02be04e5e0ce7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad292f65_3695ee63",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
         "patchSetId": 2
@@ -48,6 +84,30 @@
       "writtenOn": "2025-04-25T07:06:49Z",
       "side": 1,
       "message": "The flag (in a different form) can be passed directly. No need to call `irq_set_status_flags()`. And honestly the IRQ consumer should not be calling `irq_set_status_flags()` or anything from `include/linux/irq.h`. That is for interrupt controllers.\n\n```suggestion\n\tret \u003d devm_request_threaded_irq(\u0026pdev-\u003edev, mtk_dp-\u003eirq, mtk_dp_hpd_event_v2,\n\t\t\t\t\tmtk_dp_hpd_event_thread_v2,\n\t\t\t\t\tIRQF_NO_AUTOEN, dev_name(\u0026pdev-\u003edev),\n\t\t\t\t\tmtk_dp);\n```",
+      "range": {
+        "startLine": 6257,
+        "startChar": 0,
+        "endLine": 6261,
+        "endChar": 13
+      },
+      "revId": "fa03740a30469ade568abe4c2e02be04e5e0ce7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfcbd456_507a48f7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6261,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-04-28T02:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad292f65_3695ee63",
       "range": {
         "startLine": 6257,
         "startChar": 0,
