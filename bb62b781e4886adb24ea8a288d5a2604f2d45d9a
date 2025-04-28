@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430b87f2_ef8f8ea4",
+        "filename": "drivers/gpu/mediatek/arm/mali/Kbuild",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-28T10:04:13Z",
+      "side": 1,
+      "message": "Perhaps set the `MALI_PLATFORM_DIR` to `mediatek` as it\u0027s also used in sub-Kbuild?",
+      "revId": "bb62b781e4886adb24ea8a288d5a2604f2d45d9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
