@@ -33,6 +33,24 @@
       "message": "Hi Siruis, Please help to squash CL:6467714 and CL:6467046 into CL:6171911, thanks!",
       "revId": "e8cd1b918d18d27d1aefc98105a04ae4964740dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ebe2f80_536057b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-28T11:15:10Z",
+      "side": 1,
+      "message": "Please also:\n- Squash CL:6490667 and CL:6493334 to CL:6171911\n- Squash CL:6493331 to CL:6382172\n- Squash CL:6493332 to CL:6441661\n- Squash CL:6493333 to CL:6140069\n- Squash CL:6490813 to CL:6326241\n- Make sure the changes in CL:6490668 are included in the ToT. I assume this needs some internal review.",
+      "parentUuid": "03d0c77b_74f8506b",
+      "revId": "e8cd1b918d18d27d1aefc98105a04ae4964740dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
