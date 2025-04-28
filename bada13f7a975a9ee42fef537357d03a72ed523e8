@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea46f2a0_dffb9d7a",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mt8189.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-28T06:12:51Z",
+      "side": 1,
+      "message": "align to s_pin",
+      "revId": "bada13f7a975a9ee42fef537357d03a72ed523e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d5a1f16_bd807425",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mt8189.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-28T06:12:51Z",
+      "side": 1,
+      "message": "align to s_pin",
+      "revId": "bada13f7a975a9ee42fef537357d03a72ed523e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97e415dd_d83a8e07",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mt8189.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-28T06:12:51Z",
+      "side": 1,
+      "message": "No document definition: \"Documentation/devicetree/bindings/pinctrl/mediatek,mt8189-pinctrl.yaml\".",
+      "range": {
+        "startLine": 1671,
+        "startChar": 18,
+        "endLine": 1671,
+        "endChar": 19
+      },
+      "revId": "bada13f7a975a9ee42fef537357d03a72ed523e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d294bcea_38ad58fe",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mt8189.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-28T06:12:51Z",
+      "side": 1,
+      "message": "Should we remove this license? I checked the previous source code(pinctrl-mt8188.c) as an example, which does not contain any license declaration.",
+      "revId": "bada13f7a975a9ee42fef537357d03a72ed523e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48383ff5_d5070791",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mt8189.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 1681,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-28T06:12:51Z",
+      "side": 1,
+      "message": "remove this line",
+      "revId": "bada13f7a975a9ee42fef537357d03a72ed523e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
