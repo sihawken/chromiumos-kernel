@@ -648,7 +648,6 @@
 	ged: ged {
 		compatible = "mediatek,ged";
 		gpufreq-supply = <&gpufreq>;
-		qos-supply = <&qos>;
 	};
 
 	gpu_dcs: gpu-dcs {

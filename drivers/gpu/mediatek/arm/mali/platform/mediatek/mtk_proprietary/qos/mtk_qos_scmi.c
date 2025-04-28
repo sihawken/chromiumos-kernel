@@ -53,7 +53,7 @@ int qos_ipi_to_sspm_scmi_command(enum QOS_IPI_COMMAND cmd, unsigned int p1,
 	if (!qos->qos_sspm_ready) {
 		dev_err(qos->dev, "@%s: qos ipi not ready, skip cmd=%d",
 			__func__, cmd);
-		ret = -ENODEV;
+		ret = -EAGAIN;
 		goto ERROR;
 	}
 

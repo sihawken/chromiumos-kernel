@@ -162,7 +162,7 @@ static int _MTKGPUQoS_initDebugFS(void)
 static void setupfw_work_handler(struct work_struct *work)
 {
 #if IS_ENABLED(CONFIG_MTK_GPU_QOS_FRAMEWORK)
-	const int RETRY_MAX = 2;
+	const int RETRY_MAX = 1000000;
 	struct qos_ipi_data qos_d;
 	int ret, retry_cnt = 0;
 
@@ -182,7 +182,7 @@ static void setupfw_work_handler(struct work_struct *work)
 		retry_cnt++;
 		if (retry_cnt > RETRY_MAX)
 			break;
-		udelay(10);
+		udelay(100);
 	}
 
 	if (ret)
