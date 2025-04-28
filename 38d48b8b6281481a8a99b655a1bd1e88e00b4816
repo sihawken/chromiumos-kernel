@@ -16,6 +16,24 @@
       "message": "why we don\u0027t need mt8189_data?",
       "revId": "38d48b8b6281481a8a99b655a1bd1e88e00b4816",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eccb85c_ab2c5e21",
+        "filename": "drivers/watchdog/mtk_wdt.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 3487454
+      },
+      "writtenOn": "2025-04-28T05:57:59Z",
+      "side": 1,
+      "message": "mtxxxx_data is some parameters required by the reset controller function. The previous IC needed it, but our team found that doing so would make the mtk_wdt driver more and more redundant, like lines 81 to 116, so we added a reset-mediatek driver to implement the reset controller function, so mt8189_data is no longer needed here.",
+      "parentUuid": "0c3999e5_06d9f09a",
+      "revId": "38d48b8b6281481a8a99b655a1bd1e88e00b4816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
