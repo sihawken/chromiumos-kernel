@@ -122,6 +122,18 @@ static int mtk_apu_freq_target(struct device *dev, unsigned long *freq, u32 flag
 {
 	struct dev_pm_opp *opp;
 	unsigned long rate;
+	struct mtk_apu_pwr_rpmsg *power_rpmsg = dev_get_drvdata(dev);
+	int status;
+
+	status = mtk_apu_get_rpc_pwr_status(power_rpmsg->apu->power_pdev);
+	if (status < 0) {
+		dev_err(dev, "Failed to get APU power status, ret = %d\n", status);
+		return -EINVAL;
+	}
+
+	/* NPU powered off, bypass set target */
+	if ((status & 1) == 0)
+		return 0;
 
 	flags |= DEVFREQ_FLAG_LEAST_UPPER_BOUND;
 
@@ -139,8 +151,20 @@ static int mtk_apu_freq_target(struct device *dev, unsigned long *freq, u32 flag
 
 static int mtk_apu_get_cur_freq(struct device *dev, unsigned long *freq)
 {
-	int ret;
+	int ret, status;
 	struct mtk_apu_pwr_rpmsg *power_rpmsg = dev_get_drvdata(dev);
+
+	status = mtk_apu_get_rpc_pwr_status(power_rpmsg->apu->power_pdev);
+	if (status < 0) {
+		dev_err(dev, "Failed to get APU power status, ret = %d\n", status);
+		return -EINVAL;
+	}
+
+	/* NPU powered off, just return */
+	if ((status & 1) == 0) {
+		*freq = 0;
+		return 0;
+	}
 
 	ret = mtk_apu_get_remote_freq(dev);
 
