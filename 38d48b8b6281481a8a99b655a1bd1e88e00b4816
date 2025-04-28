@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c3999e5_06d9f09a",
+        "filename": "drivers/watchdog/mtk_wdt.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-28T05:43:50Z",
+      "side": 1,
+      "message": "why we don\u0027t need mt8189_data?",
+      "revId": "38d48b8b6281481a8a99b655a1bd1e88e00b4816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
