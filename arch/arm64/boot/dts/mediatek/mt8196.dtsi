@@ -3324,7 +3324,7 @@
 			mm-hw-ccf-regmap = <&mm_hwv>;
 			mminfra-hwv-regmap = <&mminfra_hwv>;
 			disp-vcore-supply = <&vdisp>;
-			vde-vcore0-supply = <&vdec_vcore>;
+			vde-vcore0-supply = <&vcore>;
 		};
 
 		dispsys_config_clk: syscon@32000000 {
@@ -4768,23 +4768,16 @@
 			status = "disabled";
 		};
 
-		vdisp-ctrl {
-			compatible = "mediatek,mt8196-vdisp-ctrl";
+		vmm: vmm {
+			compatible = "mediatek,mt8196-vmm";
 			mediatek,hw-ccf = <&mm_hwv>;
 			mediatek,vcp = <&vcp>;
 
 			vdisp: vdisp {
 				regulator-name = "vdisp";
 			};
-		};
-
-		vmm: vmm {
-			compatible = "mediatek,mt8196-vmm";
-			mediatek,hw-ccf = <&mm_hwv>;
-			mediatek,vcp = <&vcp>;
-
-			vdec_vcore: vdec-vcore {
-				regulator-name = "vdec-vcore";
+			vcore: vcore {
+				regulator-name = "vcore";
 			};
 		};
 
