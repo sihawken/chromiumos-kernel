@@ -1,68 +1,14 @@
-/* SPDX-License-Identifier: GPL-2.0 */
+/* SPDX-License-Identifier: (GPL-2.0 OR MIT) */
 /*
- * Copyright (C) 2024 MediaTek Inc.
+ * Copyright (c) 2025 MediaTek Inc.
  */
 
 #ifndef __MTK_VCP_RPROC_H__
 #define __MTK_VCP_RPROC_H__
 
-#include <linux/arm-smccc.h>
-#include <linux/firmware.h>
-#include <linux/io.h>
-#include <linux/soc/mediatek/mtk_sip_svc.h>
 #include <linux/remoteproc/mtk_vcp_public.h>
-#include <linux/remoteproc.h>
 
-/* vcp mcu executor code via static iova */
-#define IMG_MEMORY_STATIC_IOVA		(0x180600000)
-
-/* vcp timeout definition */
-#define VCP_READY_TIMEOUT_MS 3000
-#define VCP_AWAKE_TIMEOUT 1000
-#define WAKE_POLL_TIMES 100
-#define USDELAY_RANGE_MIN 1000
-#define USDELAY_RANGE_MAX 2000
-#define SUSPEND_WAIT_TIMEOUT_MS 100
-
-/* vcp platform define */
-#define SUSPEND_IPI_MAGIC 0x87654321
-#define RESUME_IPI_MAGIC 0x12345678
-#define MBOX_COUNT 5
-#define DMA_MAX_MASK_BIT 33
-#define PIN_OUT_C_SIZE_SLEEP_0           2
-#define PIN_OUT_SIZE_TEST_0              3
-#define PIN_OUT_C_SIZE_SLEEP_1           2
-#define PIN_OUT_SIZE_TEST_1              3
-
-#define VCP_PACK_IOVA(addr)     ((uint32_t)((addr) | (((uint64_t)(addr) >> 32) & 0xF)))
-#define VCP_UNPACK_IOVA(addr)   \
-	((uint64_t)(addr & 0xFFFFFFF0) | (((uint64_t)(addr) & 0xF) << 32))
-
-/* vcp Core ID definition */
-enum vcp_core_id {
-	VCP_ID          = 0,
-	MMUP_ID         = 1,
-	VCP_CORE_TOTAL  = 2,
-};
-
-enum mtk_ipi_dev {
-	IPI_DEV_VCP = 0,
-	IPI_DEV_TOTAL,
-};
-
-/* vcp kernel smc server id */
-enum mtk_tinysys_vcp_kernel_op {
-	MTK_TINYSYS_VCP_KERNEL_OP_RESET_SET = 0,
-	MTK_TINYSYS_VCP_KERNEL_OP_RESET_RELEASE,
-	MTK_TINYSYS_VCP_KERNEL_OP_COLD_BOOT_VCP,
-	MTK_TINYSYS_MMUP_KERNEL_OP_RESET_SET,
-	MTK_TINYSYS_MMUP_KERNEL_OP_RESET_RELEASE,
-	MTK_TINYSYS_MMUP_KERNEL_OP_SET_L2TCM_OFFSET,
-	MTK_TINYSYS_MMUP_KERNEL_OP_SET_FW_SIZE,
-	MTK_TINYSYS_MMUP_KERNEL_OP_COLD_BOOT_MMUP,
-	MTK_TINYSYS_VCP_KERNEL_OP_NUM,
-};
-
+/* vcp sleep cmd flag sync with VCP FW */
 enum {
 	SLP_WAKE_LOCK = 0,
 	SLP_WAKE_UNLOCK,
@@ -71,6 +17,12 @@ enum {
 	SLP_RESUME,
 };
 
+/**
+ * struct slp_ctrl_data - sleep ctrl data sync with AP and VCP
+ *
+ * @feature: Feature id
+ * @cmd: sleep cmd flag.
+ */
 struct slp_ctrl_data {
 	u32 feature;
 	u32 cmd;
@@ -84,76 +36,72 @@ struct vcp_work_struct {
 	u32 id;
 };
 
+/**
+ * struct mtk_vcp_of_cluster - vcp cluster priv data.
+ *
+ * @sram_base: sram_base get from dtb
+ * @cfg: cfg register get from dtb
+ * @cfg_sec: cfg_sec register get from dtb
+ * @cfg_core: cfg_core register get from dtb
+ * @vcp_rdy: vlp vcp_rdy register get from dtb
+ * @sram_size: total sram size get from dtb
+ * @core_nums: total core numbers get from dtb
+ * @twohart: core weo hart support flag
+ * @msg_vcp_ready0: core0 ready ipi msg data
+ * @msg_vcp_ready1: core1 ready ipi msg data
+ * @slp_ipi_ack_data: sleep ipi msg data
+ * @pwclkcnt: power and clock config count data
+ * @is_suspending: suspend status flag
+ * @share_mem_iova: shared memory iova base
+ * @share_mem_iova: shared memory size
+ * @vcp_ready_notify_wk: vcp_work_struct structure
+ */
 struct mtk_vcp_of_cluster {
 	void __iomem *sram_base;
 	void __iomem *cfg;
-	void __iomem *mbox_base;
-	void __iomem *mbox_init;
+	void __iomem *cfg_sec;
 	void __iomem *cfg_core;
 	void __iomem *vcp_rdy;
 	u32 sram_size;
 	u32 core_nums;
+	u32 twohart[VCP_CORE_TOTAL];
+	u32 sram_offset[VCP_CORE_TOTAL];
 	u32 msg_vcp_ready0;
 	u32 msg_vcp_ready1;
 	u32 slp_ipi_ack_data;
-	u32 twohart[VCP_CORE_TOTAL];
 	int pwclkcnt;
 	bool is_suspending;
+	dma_addr_t share_mem_iova;
+	size_t share_mem_size;
+	struct workqueue_struct *vcp_workqueue;
 	struct vcp_work_struct vcp_ready_notify_wk[VCP_CORE_TOTAL];
 };
 
-struct vcp_reserve_mblock {
-	enum vcp_reserve_mem_id_t num;
-	phys_addr_t start_phys;
-	dma_addr_t start_iova;
-	void __iomem *start_virt;
-	size_t size;
+/**
+ * struct mtk_vcp_platdata - vcp platform priv data.
+ *
+ * @auto_boot: rproc auto_boot flag
+ * @sysfs_read_only: rproc sysfs_read_only flag
+ * @rtos_static_iova: vcp dram binary static map iova
+ * @mtk_mbox_table: mtk_mbox_table structure
+ */
+struct mtk_vcp_platdata {
+	bool auto_boot;
+	bool sysfs_read_only;
+	dma_addr_t rtos_static_iova;
+	struct mtk_mbox_table *ipc_data;
+	struct mtk_vcp_ipi_ops *ipi_ops;
+	char *fw_name;
 };
 
-struct vcp_feature_tb {
-	u32 feature;
-	enum vcp_core_id core_id;
-	u32 enable;
+/**
+ * struct mtk_vcp_of_data - const vcp device data.
+ *
+ * @mtk_vcp_ops: mtk_vcp_ops structure
+ * @mtk_vcp_platdata: mtk_vcp_platdata structure
+ */
+struct mtk_vcp_of_data {
+	const struct mtk_vcp_ops ops;
+	const struct mtk_vcp_platdata platdata;
 };
-
-struct vcp_region_info_st {
-	u32 ap_loader_start; /* store loader addr[35:32] in addr[3:0] */
-	u32 ap_loader_size;
-	u32 ap_firmware_start; /* store firmware addr[35:32] in addr[3:0] */
-	u32 ap_firmware_size;
-	u32 ap_dram_start; /* store dram img addr[35:32] in addr[3:0] */
-	u32 ap_dram_size;
-	u32 ap_dram_backup_start; /* store backup dram img addr[35:32] in addr[3:0] */
-	/*
-	 * This is the size of the structure.
-	 * It can act as a version number if entries can only be
-	 * added to (not deleted from) the structure.
-	 * It should be the first entry of the structure, but for
-	 * compatibility reason, it is appended here.
-	 */
-	u32 struct_size;
-	u32 l2tcm_offset;
-	u32 TaskContext_ptr;
-	u32 vcpctl;
-	u32 regdump_start;
-	u32 regdump_size;
-	u32 ap_params_start;
-	u32 sramlog_buf_offset;
-	u32 sramlog_end_idx_offset;
-	u32 sramlog_buf_maxlen;
-	u32 ap_loader_start_pa;
-	u32 coredump_offset;
-	u32 coredump_dram_offset;
-};
-
-/* vcp ipi awake callback */
-int vcp_awake_lock(void *_vcp_id);
-int vcp_awake_unlock(void *_vcp_id);
-
-/* vcp loader */
-int mtk_vcp_load(struct rproc *rproc, const struct firmware *fw);
-
-/* vcp irq */
-int vcp_wdt_irq_init(struct mtk_vcp_device *vcp);
-
 #endif

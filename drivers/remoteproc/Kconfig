@@ -80,12 +80,13 @@ config MTK_SCP
 	  It's safe to say N here.
 
 config MTK_VCP_RPROC
-	tristate "Mediatek VCP support"
+	tristate "MediaTek VCP support"
 	depends on ARCH_MEDIATEK || COMPILE_TEST
 	depends on ARCH_DMA_ADDR_T_64BIT
-	select RPMSG_MTK_VCP
+	select MTK_VCP_IPC
+	select MTK_VCP_MBOX
 	help
-	  Say y here to support Mediatek's Video Companion Processor (VCP) via
+	  Say y here to support MediaTek's Video Companion Processor (VCP) via
 	  the remote processor framework.
 
 	  It's safe to say N here.
