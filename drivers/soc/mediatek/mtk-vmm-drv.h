@@ -29,26 +29,52 @@
 #define mtk_vmm_err(dev, fmt, args...) \
 	dev_err(dev, "[vmm] err %s(%d): " fmt "\n", __func__, __LINE__, ##args)
 
-#define HW_CCF_AP_VOTER_BIT         (1)
-#define HW_CCF_BACKUP2_DONE         (0x144c)
-#define HW_CCF_XPU0_BACKUP2_SET     (0x238)
-#define HW_CCF_BACKUP2_SET_STATUS   (0x148c)
-#define HW_CCF_XPU0_BACKUP2_CLR     (0x23c)
-#define HW_CCF_BACKUP2_CLR_STATUS   (0x1490)
-#define HW_CCF_BACKUP2_ENABLE       (0x1440)
-#define HW_CCF_BACKUP2_STATUS       (0x1444)
-#define HW_CCF_BACKUP2_STATUS_DBG   (0x1448)
+/*vdisp*/
+#define HW_CCF_AP_VOTER_BIT1        (0U)
+#define HW_CCF_XPU0_BACKUP1_SET     (0x230U)
+#define HW_CCF_XPU0_BACKUP1_CLR     (0x234U)
+#define HW_CCF_BACKUP1_ENABLE       (0x1430U)
+#define HW_CCF_BACKUP1_STATUS       (0x1434U)
+#define HW_CCF_BACKUP1_STATUS_DBG   (0x1438U)
+#define HW_CCF_BACKUP1_DONE         (0x143cU)
+#define HW_CCF_BACKUP1_SET_STATUS   (0x1484U)
+#define HW_CCF_BACKUP1_CLR_STATUS   (0x1488U)
 
+/*vdec*/
+#define HW_CCF_AP_VOTER_BIT2        (1U)
+#define HW_CCF_XPU0_BACKUP2_SET     (0x238U)
+#define HW_CCF_XPU0_BACKUP2_CLR     (0x23cU)
+#define HW_CCF_BACKUP2_ENABLE       (0x1440U)
+#define HW_CCF_BACKUP2_STATUS       (0x1444U)
+#define HW_CCF_BACKUP2_STATUS_DBG   (0x1448U)
+#define HW_CCF_BACKUP2_DONE         (0x144cU)
+#define HW_CCF_BACKUP2_SET_STATUS   (0x148cU)
+#define HW_CCF_BACKUP2_CLR_STATUS   (0x1490U)
+
+/*
+ * struct mtk_vmm_drv - mtk vmm driver' information
+ *
+ * @vcp_device: vcp device
+ * @vcp_nb: vcp notifier block
+ * @hwccf_regmap: hardware common clock framework register map
+ * @ctrl_vcore_mutex: control vcore mutex
+ * @dev: vmm device
+ * @vcp_phandle: vcp handle
+ * @vcp_is_active: vcp active status
+ * @need_update: vcore regulator enable and disable
+ * @id: regulator id.
+ */
 struct mtk_vmm_drv {
 	struct mtk_vcp_device  *vcp_device;
-	struct notifier_block vcp_nb;
+	struct notifier_block  vcp_nb;
 	struct regmap          *hwccf_regmap;
-	struct mutex           ctrl_mutex;
+	struct mutex           ctrl_vcore_mutex;
 	struct device          *dev;
 	struct task_struct     *kthr_vcp;
 	phandle                vcp_phandle;
 	bool                   vcp_is_active;
 	bool                   need_update;
+	int                    id;
 };
 
 #endif /* _MTK_VMM_DRV_H_ */
