@@ -29,26 +29,43 @@
 #define mtk_vmm_err(dev, fmt, args...) \
 	dev_err(dev, "[vmm] err %s(%d): " fmt "\n", __func__, __LINE__, ##args)
 
-#define HW_CCF_AP_VOTER_BIT         (1)
-#define HW_CCF_BACKUP2_DONE         (0x144c)
-#define HW_CCF_XPU0_BACKUP2_SET     (0x238)
-#define HW_CCF_BACKUP2_SET_STATUS   (0x148c)
-#define HW_CCF_XPU0_BACKUP2_CLR     (0x23c)
-#define HW_CCF_BACKUP2_CLR_STATUS   (0x1490)
-#define HW_CCF_BACKUP2_ENABLE       (0x1440)
-#define HW_CCF_BACKUP2_STATUS       (0x1444)
-#define HW_CCF_BACKUP2_STATUS_DBG   (0x1448)
+/* vdisp BIT, id */
+#define MTK_VMM_ID_VDISP                (0)
 
+/* vdec BIT, id */
+#define MTK_VMM_ID_VDEC_VCORE           (1)
+
+#define MTK_VMM_ID_INVALID              (0xffff)
+
+/* vdisp' id=0, vdec' id=1 */
+#define HW_CCF_XPU0_BACKUP_SET(id)      (0x230 + (id) * 0x8)
+#define HW_CCF_XPU0_BACKUP_CLR(id)      (0x234 + (id) * 0x8)
+#define HW_CCF_BACKUP_ENABLE(id)        (0x1430 + (id) * 0x10)
+#define HW_CCF_BACKUP_STATUS(id)        (0x1434 + (id) * 0x10)
+#define HW_CCF_BACKUP_STATUS_DBG(id)    (0x1438 + (id) * 0x10)
+#define HW_CCF_BACKUP_DONE(id)          (0x143c + (id) * 0x10)
+#define HW_CCF_BACKUP_SET_STATUS(id)    (0x1484 + (id) * 0x8)
+#define HW_CCF_BACKUP_CLR_STATUS(id)    (0x1488 + (id) * 0x8)
+
+/*
+ * struct mtk_vmm_drv - mtk vmm driver' information
+ *
+ * @hwccf_regmap: hardware common clock framework register map
+ * @dev: vmm device
+ * @kthr_vcp: vcp task thread
+ * @vcp_device: vcp device
+ * @vcp_phandle: vcp handle
+ * @vcp_is_active: vcp active status
+ */
 struct mtk_vmm_drv {
-	struct mtk_vcp_device  *vcp_device;
-	struct notifier_block vcp_nb;
 	struct regmap          *hwccf_regmap;
-	struct mutex           ctrl_mutex;
 	struct device          *dev;
 	struct task_struct     *kthr_vcp;
+#if IS_ENABLED(CONFIG_MTK_VCP_RPROC)
+	struct mtk_vcp_device  *vcp_device;
 	phandle                vcp_phandle;
 	bool                   vcp_is_active;
-	bool                   need_update;
+#endif
 };
 
 #endif /* _MTK_VMM_DRV_H_ */
