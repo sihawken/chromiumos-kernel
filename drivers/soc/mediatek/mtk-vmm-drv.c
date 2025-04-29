@@ -6,12 +6,13 @@
 
 #include "mtk-vmm-drv.h"
 
-#define MTK_VMM_ID_VDEC_VCORE	0
+#define MTK_VMM_ID_VDISP        (1U)
+#define MTK_VMM_ID_VDEC_VCORE   (2U)
 
 #define DELAY_US      1
 #define POLL_TIMEOUT  10000
 
-#define MTK_VMM_REGULAR(match, _name)              \
+#define MTK_VMM_REGULAR(match, _name)         \
 [MTK_VMM_ID_##_name] = {                           \
 	.desc = {                                  \
 		.name = match,                     \
@@ -46,26 +47,69 @@ struct mtk_vmm_regulator_init_data {
 static void mtk_vmm_debug_dump(struct mtk_vmm_drv *vmm_drv, int line)
 {
 	u32 value0, value1, value2, value3, value4, value5, value6, value7;
+	const struct mtk_vmm_regulator_init_data *regulator_init_data;
+	struct mtk_vmm_regulator *mtk_regulators;
+	unsigned int ccf_set;
+	unsigned int ccf_clr;
+	unsigned int ccf_enable;
+	unsigned int ccf_status;
+	unsigned int ccf_status_dbg;
+	unsigned int ccf_done;
+	unsigned int ccf_set_status;
+	unsigned int ccf_clr_status;
 
-	regmap_read(vmm_drv->hwccf_regmap, HW_CCF_XPU0_BACKUP2_SET, &value0);
-	regmap_read(vmm_drv->hwccf_regmap, HW_CCF_XPU0_BACKUP2_CLR, &value1);
-	regmap_read(vmm_drv->hwccf_regmap, HW_CCF_BACKUP2_ENABLE, &value2);
-	regmap_read(vmm_drv->hwccf_regmap, HW_CCF_BACKUP2_STATUS, &value3);
-	regmap_read(vmm_drv->hwccf_regmap, HW_CCF_BACKUP2_STATUS_DBG, &value4);
-	regmap_read(vmm_drv->hwccf_regmap, HW_CCF_BACKUP2_DONE, &value5);
-	regmap_read(vmm_drv->hwccf_regmap, HW_CCF_BACKUP2_SET_STATUS, &value6);
-	regmap_read(vmm_drv->hwccf_regmap, HW_CCF_BACKUP2_CLR_STATUS, &value7);
+	regulator_init_data = of_device_get_match_data(vmm_drv->dev);
+	mtk_regulators = regulator_init_data->regulator_info;
+	switch (mtk_regulators->desc.id) {
+	case MTK_VMM_ID_VDISP:
+		ccf_set = HW_CCF_XPU0_BACKUP1_SET;
+		ccf_clr = HW_CCF_XPU0_BACKUP1_CLR;
+		ccf_enable = HW_CCF_BACKUP1_ENABLE;
+		ccf_status = HW_CCF_BACKUP1_STATUS;
+		ccf_status_dbg = HW_CCF_BACKUP1_STATUS_DBG;
+		ccf_done = HW_CCF_BACKUP1_DONE;
+		ccf_set_status = HW_CCF_BACKUP1_SET_STATUS;
+		ccf_clr_status = HW_CCF_BACKUP1_CLR_STATUS;
+		break;
+
+	case MTK_VMM_ID_VDEC_VCORE:
+		ccf_set = HW_CCF_XPU0_BACKUP2_SET;
+		ccf_clr = HW_CCF_XPU0_BACKUP2_CLR;
+		ccf_enable = HW_CCF_BACKUP2_ENABLE;
+		ccf_status = HW_CCF_BACKUP2_STATUS;
+		ccf_status_dbg = HW_CCF_BACKUP2_STATUS_DBG;
+		ccf_done = HW_CCF_BACKUP2_DONE;
+		ccf_set_status = HW_CCF_BACKUP2_SET_STATUS;
+		ccf_clr_status = HW_CCF_BACKUP2_CLR_STATUS;
+		break;
+
+	default:
+		mtk_vmm_err(vmm_drv->dev, "desc id is error\n");
+		return ;
+	}
+
+	regmap_read(vmm_drv->hwccf_regmap, ccf_set, &value0);
+	regmap_read(vmm_drv->hwccf_regmap, ccf_clr, &value1);
+	regmap_read(vmm_drv->hwccf_regmap, ccf_enable, &value2);
+	regmap_read(vmm_drv->hwccf_regmap, ccf_status, &value3);
+	regmap_read(vmm_drv->hwccf_regmap, ccf_status_dbg, &value4);
+	regmap_read(vmm_drv->hwccf_regmap, ccf_done, &value5);
+	regmap_read(vmm_drv->hwccf_regmap, ccf_set_status, &value6);
+	regmap_read(vmm_drv->hwccf_regmap, ccf_clr_status, &value7);
 
 	mtk_vmm_err(vmm_drv->dev, "%d: (0x%x, 0x%x), (0x%x) (0x%x 0x%x) (0x%x), (0x%x 0x%x)\n",
 		    line, value0, value1, value2, value3, value4, value5, value6, value7);
+
 }
 
-static int mtk_vmm_hwccf_ctrl(struct mtk_vmm_drv *vmm_drv, bool enable, unsigned int vote_bit)
+static int mtk_vmm_hwccf_ctrl(struct mtk_vmm_drv *vmm_drv, bool enable)
 {
-	u32 ctrl_reg = enable ? HW_CCF_XPU0_BACKUP2_SET : HW_CCF_XPU0_BACKUP2_CLR;
-	u32 hwccf_ctrl_status = enable ? HW_CCF_BACKUP2_SET_STATUS : HW_CCF_BACKUP2_CLR_STATUS;
-	u32 hwccf_done = HW_CCF_BACKUP2_DONE;
-	unsigned int bit_val = BIT(vote_bit);
+	const struct mtk_vmm_regulator_init_data *regulator_init_data;
+	struct mtk_vmm_regulator *mtk_regulators;
+	u32 ctrl_reg;
+	u32 hwccf_ctrl_status;
+	u32 hwccf_done;
+	unsigned int bit_val;
 	int tmp, ret = 0;
 
 	if (IS_ERR_OR_NULL(vmm_drv->hwccf_regmap)) {
@@ -73,8 +117,33 @@ static int mtk_vmm_hwccf_ctrl(struct mtk_vmm_drv *vmm_drv, bool enable, unsigned
 		return -ENODEV;
 	}
 
+	mutex_lock(&vmm_drv->ctrl_mutex);
+
 	if (!vmm_drv->vcp_is_active) {
 		vmm_drv->need_update = true;
+		goto ctrl_end;
+	}
+
+	regulator_init_data = of_device_get_match_data(vmm_drv->dev);
+	mtk_regulators = regulator_init_data->regulator_info;
+	switch (mtk_regulators->desc.id) {
+	case MTK_VMM_ID_VDISP:
+		ctrl_reg = enable ? HW_CCF_XPU0_BACKUP1_SET : HW_CCF_XPU0_BACKUP1_CLR;
+		hwccf_ctrl_status = enable ? HW_CCF_BACKUP1_SET_STATUS : HW_CCF_BACKUP1_CLR_STATUS;
+		hwccf_done = HW_CCF_BACKUP1_DONE;
+		bit_val = BIT(HW_CCF_AP_VOTER_BIT1);
+
+		break;
+
+	case MTK_VMM_ID_VDEC_VCORE:
+		ctrl_reg = enable ? HW_CCF_XPU0_BACKUP2_SET : HW_CCF_XPU0_BACKUP2_CLR;
+		hwccf_ctrl_status = enable ? HW_CCF_BACKUP2_SET_STATUS : HW_CCF_BACKUP2_CLR_STATUS;
+		hwccf_done = HW_CCF_BACKUP2_DONE;
+		bit_val = BIT(HW_CCF_AP_VOTER_BIT2);
+		break;
+
+	default:
+		mtk_vmm_err(vmm_drv->dev, "desc id is error\n");
 		goto ctrl_end;
 	}
 
@@ -110,23 +179,52 @@ static int mtk_vmm_hwccf_ctrl(struct mtk_vmm_drv *vmm_drv, bool enable, unsigned
 	}
 
 ctrl_end:
+	mutex_unlock(&vmm_drv->ctrl_mutex);
 
 	return ret;
 }
 
 static int mtk_vmm_vdec_is_enabled(struct regulator_dev *rdev)
 {
+	const struct mtk_vmm_regulator_init_data *regulator_init_data;
+	struct mtk_vmm_regulator *mtk_regulators;
+	unsigned int hwccf_enable;
+	unsigned int bit_val;
 	struct mtk_vmm_drv *vmm_drv = rdev_get_drvdata(rdev);
-	int ret;
+	int ret = 0;
 	u32 val;
 
-	ret = regmap_read(vmm_drv->hwccf_regmap, HW_CCF_BACKUP2_ENABLE, &val);
+	regulator_init_data = of_device_get_match_data(vmm_drv->dev);
+	mtk_regulators = regulator_init_data->regulator_info;
+	switch (mtk_regulators->desc.id) {
+	case MTK_VMM_ID_VDISP:
+		hwccf_enable = HW_CCF_BACKUP1_ENABLE;
+		bit_val = BIT(HW_CCF_AP_VOTER_BIT1);
+
+		break;
+
+	case MTK_VMM_ID_VDEC_VCORE:
+		hwccf_enable = HW_CCF_BACKUP2_ENABLE;
+		bit_val = BIT(HW_CCF_AP_VOTER_BIT2);
+		break;
+
+	default:
+		mtk_vmm_err(vmm_drv->dev, "desc id is error\n");
+		goto ctrl_end;
+	}
+	mutex_lock(&vmm_drv->ctrl_mutex);
+
+	ret = regmap_read(vmm_drv->hwccf_regmap, hwccf_enable, &val);
 	if (ret < 0) {
 		mtk_vmm_err(vmm_drv->dev, "vmm read buck status failed\n");
-		return ret;
+	} else {
+		ret = !!(val & bit_val);
 	}
+	mutex_unlock(&vmm_drv->ctrl_mutex);
 
-	return !!(val & BIT(HW_CCF_AP_VOTER_BIT));
+ctrl_end:
+
+	return ret;
 }
 
 static int mtk_vmm_vdec_enable(struct regulator_dev *rdev)
@@ -136,7 +234,7 @@ static int mtk_vmm_vdec_enable(struct regulator_dev *rdev)
 
 	mtk_vmm_dbg(vmm_drv->dev, "enable vmm driver %d", vmm_drv->vcp_is_active);
 
-	ret = mtk_vmm_hwccf_ctrl(vmm_drv, true, HW_CCF_AP_VOTER_BIT);
+	ret = mtk_vmm_hwccf_ctrl(vmm_drv, true);
 	if (ret < 0)
 		mtk_vmm_err(vmm_drv->dev, "failed to enable hwccf, ret=%d\n", ret);
 
@@ -150,7 +248,7 @@ static int mtk_vmm_vdec_disable(struct regulator_dev *rdev)
 
 	mtk_vmm_dbg(vmm_drv->dev, "disable vmm driver %d", vmm_drv->vcp_is_active);
 
-	ret = mtk_vmm_hwccf_ctrl(vmm_drv, false, HW_CCF_AP_VOTER_BIT);
+	ret = mtk_vmm_hwccf_ctrl(vmm_drv, false);
 	if (ret < 0)
 		mtk_vmm_err(vmm_drv->dev, "failed to disable hwccf, ret=%d\n", ret);
 
@@ -171,11 +269,11 @@ static int vmm_vcp_notifier(struct notifier_block *nb, unsigned long vcp_event, 
 	case VCP_EVENT_READY:
 	case VCP_EVENT_RESUME:
 		if (vmm_drv->need_update) {
-			ret = mtk_vmm_hwccf_ctrl(vmm_drv, true, HW_CCF_AP_VOTER_BIT);
+			ret = mtk_vmm_hwccf_ctrl(vmm_drv, true);
 			if (ret < 0)
 				mtk_vmm_err(vmm_drv->dev, "failed to enalbe hwccf %d\n", ret);
 
-			ret = mtk_vmm_hwccf_ctrl(vmm_drv, false, HW_CCF_AP_VOTER_BIT);
+			ret = mtk_vmm_hwccf_ctrl(vmm_drv, false);
 			if (ret < 0)
 				mtk_vmm_err(vmm_drv->dev, "failed to disable hwccf %d\n", ret);
 
@@ -249,6 +347,7 @@ static const struct regulator_ops mtk_vmm_regulator_ops = {
 };
 
 static struct mtk_vmm_regulator mt8196_vmm_regulators[] = {
+	MTK_VMM_REGULAR("vdisp", VDISP),
 	MTK_VMM_REGULAR("vdec-vcore", VDEC_VCORE),
 };
 
@@ -280,6 +379,7 @@ static int mtk_vmm_probe(struct platform_device *pdev)
 		return -ENOMEM;
 
 	vmm_drv->dev = &pdev->dev;
+	mutex_init(&vmm_drv->ctrl_mutex);
 	platform_set_drvdata(pdev, vmm_drv);
 
 	vmm_drv->hwccf_regmap =
