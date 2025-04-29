@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0725b205_a5b04ad8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 51
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-29T07:47:10Z",
+      "side": 1,
+      "message": "## patch set 51\n1) Rebase to CL:6490054\n2) Fix unresolved comments: CL:6132512\n3) fix conflict:\n  CL:6140051, CL:6140062, CL:6450826,\n  CL:6441663, CL:6253460,\n4) Squash to CL:6171911:\n  CL:6467714, CL:6467046, CL:6253925,\n  CL:6308386, CL:6490667, CL:6493334,\n5) Squash CL:6490813 to CL:6326241\n6) Refactor:\n  CL:6299680, CL:6326241, CL:6390015,\n  CL:6449926, CL:6449927\n7) Squash CL:6493331 to CL:6382172\n8) Squash CL:6493332 to CL:6441661\n9) Squash CL:6493333 to CL:6140069",
+      "revId": "adaf1d4676c7a2983b8f38c130f4214397d69e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
