@@ -4768,21 +4768,14 @@
 			status = "disabled";
 		};
 
-		vdisp-ctrl {
-			compatible = "mediatek,mt8196-vdisp-ctrl";
+		vmm: vmm {
+			compatible = "mediatek,mt8196-vmm";
 			mediatek,hw-ccf = <&mm_hwv>;
 			mediatek,vcp = <&vcp>;
 
 			vdisp: vdisp {
 				regulator-name = "vdisp";
 			};
-		};
-
-		vmm: vmm {
-			compatible = "mediatek,mt8196-vmm";
-			mediatek,hw-ccf = <&mm_hwv>;
-			mediatek,vcp = <&vcp>;
-
 			vdec_vcore: vdec-vcore {
 				regulator-name = "vdec-vcore";
 			};
