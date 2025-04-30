@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2de18e3d_398e0cbe",
+        "filename": "sound/virtio/virtio_card.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-04-30T04:13:42Z",
+      "side": 0,
+      "message": "Hmm, isn\u0027t something still necessary here? I don\u0027t know what the virt* functions called above do, but I assume we could end up here with some asynchronous tasks still running, but returning a failure from probe will free the virtio_snd struct (as it\u0027s allocated using a devm_ helper).",
+      "revId": "caf0b167f106f223e7dfd5d5338bd1c4d4e23f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
