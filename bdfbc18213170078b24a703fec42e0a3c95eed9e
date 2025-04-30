@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0b18d23_6f2f013f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 52
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-30T03:44:08Z",
+      "side": 1,
+      "message": "## patch set 52\n1) rebase to CL:6422116\n2) Fix unresolved comments:\nCL:6299680, CL:6441663, CL:6253460,\nCL:6450825, CL:6450826, CL:6482688\n3) Remove CL:6450827\n4) squash to CL:6171911\nCL:6414552,CL:6449927,CL:6490667\n5) Fix audio always mute issue: CL:6497802",
+      "revId": "bdfbc18213170078b24a703fec42e0a3c95eed9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
