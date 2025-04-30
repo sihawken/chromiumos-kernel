@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f961d2e_89646c71",
+        "filename": "drivers/usb/typec/mux/usb_dp_selector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-04-30T09:25:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96c8ddcc_fa16100b",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 2
+      },
+      "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b25e4f1f_fd8d90f7",
