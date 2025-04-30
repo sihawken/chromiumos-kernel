@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4457129f_8f33c954",
+        "filename": "drivers/usb/typec/mux/usb_dp_selector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-04-30T08:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "255a3549_772d919f",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96c8ddcc_fa16100b",
@@ -253,6 +277,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f19833d7_0a645684",
+        "filename": "drivers/usb/typec/mux/usb_dp_selector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-04-30T08:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c75c689e_379e3948",
+      "range": {
+        "startLine": 173,
+        "startChar": 30,
+        "endLine": 173,
+        "endChar": 37
+      },
+      "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd9e4d54_158a3622",
@@ -299,6 +347,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dcf406f_ea003f2c",
+        "filename": "drivers/usb/typec/mux/usb_dp_selector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-04-30T08:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b14f8ac6_9a982fd0",
+      "range": {
+        "startLine": 188,
+        "startChar": 1,
+        "endLine": 188,
+        "endChar": 2
+      },
+      "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f105e560_9691853f",
@@ -312,6 +384,30 @@
       "writtenOn": "2025-04-21T11:34:29Z",
       "side": 1,
       "message": "`dev_err`. Please revisit all the logging verbosities.",
+      "range": {
+        "startLine": 200,
+        "startChar": 3,
+        "endLine": 200,
+        "endChar": 11
+      },
+      "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49f281cb_c497b818",
+        "filename": "drivers/usb/typec/mux/usb_dp_selector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-04-30T08:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f105e560_9691853f",
       "range": {
         "startLine": 200,
         "startChar": 3,
@@ -363,6 +459,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be6d90ba_8c6fc025",
+        "filename": "drivers/usb/typec/mux/usb_dp_selector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-04-30T08:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92d3c1b2_842499fa",
+      "range": {
+        "startLine": 233,
+        "startChar": 2,
+        "endLine": 233,
+        "endChar": 9
+      },
+      "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3e5ee54_4a65955d",
@@ -400,6 +520,30 @@
           ]
         }
       ],
+      "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b002476_ef4afe85",
+        "filename": "drivers/usb/typec/mux/usb_dp_selector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-04-30T08:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3e5ee54_4a65955d",
+      "range": {
+        "startLine": 235,
+        "startChar": 2,
+        "endLine": 235,
+        "endChar": 10
+      },
       "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -445,6 +589,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43d6e56c_6a495c8f",
+        "filename": "drivers/usb/typec/mux/usb_dp_selector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-04-30T08:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a83bf0d4_433df3b5",
+      "range": {
+        "startLine": 241,
+        "startChar": 3,
+        "endLine": 241,
+        "endChar": 11
+      },
+      "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3153f2ee_5ce747de",
@@ -482,6 +650,30 @@
           ]
         }
       ],
+      "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba86d56_1cc28953",
+        "filename": "drivers/usb/typec/mux/usb_dp_selector.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-04-30T08:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3153f2ee_5ce747de",
+      "range": {
+        "startLine": 245,
+        "startChar": 1,
+        "endLine": 245,
+        "endChar": 48
+      },
       "revId": "57d4d5c91b329d7c8726902e5d20a9c9dfb51290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
