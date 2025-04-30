@@ -463,6 +463,7 @@ static int mtk_iommu_domain_finalise(struct mtk_iommu_domain *dom,
 	/* Always use bank0 in sharing pgtable case */
 	m4u_dom = data->bank[0].m4u_dom;
 	if (m4u_dom) {
+		pr_info("%s %d\n", __func__, __LINE__);
 		dom->iop = m4u_dom->iop;
 		dom->cfg = m4u_dom->cfg;
 		dom->domain.pgsize_bitmap = m4u_dom->cfg.pgsize_bitmap;
@@ -489,6 +490,7 @@ static int mtk_iommu_domain_finalise(struct mtk_iommu_domain *dom,
 		return -EINVAL;
 	}
 
+	pr_info("%s %d\n", __func__, __LINE__);
 	/* Update our support page sizes bitmap */
 	dom->domain.pgsize_bitmap = dom->cfg.pgsize_bitmap;
 
@@ -505,18 +507,24 @@ static struct iommu_domain *mtk_iommu_domain_alloc(unsigned type)
 {
 	struct mtk_iommu_domain *dom;
 
-	if (type != IOMMU_DOMAIN_DMA && type != IOMMU_DOMAIN_UNMANAGED)
+	if (type != IOMMU_DOMAIN_DMA && type != IOMMU_DOMAIN_UNMANAGED) {
+		pr_info("%s %d\n", __func__, __LINE__);
 		return NULL;
+	}
 
 	dom = kzalloc(sizeof(*dom), GFP_KERNEL);
-	if (!dom)
+	if (!dom) {
+		pr_info("%s %d\n", __func__, __LINE__);
 		return NULL;
+	}
+	pr_info("%s %d\n", __func__, __LINE__);
 
 	return &dom->domain;
 }
 
 static void mtk_iommu_domain_free(struct iommu_domain *domain)
 {
+	pr_info("%s %d\n", __func__, __LINE__);
 	kfree(to_mtk_domain(domain));
 }
 
@@ -531,6 +539,7 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 	unsigned int bankid;
 	int ret, region_id;
 
+	dev_info(dev, "%s %d\n", __func__, __LINE__);
 	region_id = mtk_iommu_get_iova_region_id(dev, data->plat_data);
 	if (region_id < 0)
 		return region_id;
@@ -544,6 +553,7 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 		if (mtk_iommu_domain_finalise(dom, frstdata, region_id))
 			return -ENODEV;
 		dom->bank = bank;
+		dev_info(dev, "%s %d\n", __func__, __LINE__);
 	}
 
 	mutex_lock(&data->mutex);
@@ -562,6 +572,7 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 		       bank->base + REG_MMU_PT_BASE_ADDR);
 
 		pm_runtime_put(m4udev);
+		dev_info(dev, "%s %d\n", __func__, __LINE__);
 	}
 	mutex_unlock(&data->mutex);
 
@@ -572,6 +583,7 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 			return ret;
 		}
 	}
+	dev_info(dev, "%s %d\n", __func__, __LINE__);
 
 	return mtk_iommu_config(data, dev, true, region_id);
 
@@ -584,6 +596,7 @@ static void mtk_iommu_detach_device(struct iommu_domain *domain,
 				    struct device *dev)
 {
 	struct mtk_iommu_data *data = dev_iommu_priv_get(dev);
+	dev_info(dev, "%s %d\n", __func__, __LINE__);
 
 	mtk_iommu_config(data, dev, false, 0);
 }
@@ -594,6 +607,27 @@ static int mtk_iommu_map(struct iommu_domain *domain, unsigned long iova,
 	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
 
 	/* The "4GB mode" M4U physically can not use the lower remap of Dram. */
+	if (!domain) {
+		pr_info("%s %d domain is NULL\n", __func__, __LINE__);
+		return 0;
+	} else if (!dom) {
+		pr_info("%s %d dom is NULL\n", __func__, __LINE__);
+		return 0;
+	} else if (!dom->bank) {
+		pr_info("%s %d dom->bank is NULL\n", __func__, __LINE__);
+		return 0;
+	} else if (!dom->bank->pdata) {
+		pr_info("%s %d dom->bank->pdata is NULL\n", __func__, __LINE__);
+		return 0;
+	} else if (!dom->iop) {
+		pr_info("%s %d dom->iop is NULL\n", __func__, __LINE__);
+		return 0;
+	} else if (!dom->iop->map) {
+		pr_info("%s %d dom->iop->map is NULL\n", __func__, __LINE__);
+		return 0;
+	} else {
+	}
+
 	if (dom->bank->pdata->enable_4GB)
 		paddr |= BIT_ULL(32);
 
@@ -612,6 +646,22 @@ static size_t mtk_iommu_unmap(struct iommu_domain *domain,
 		gather->start = iova;
 	if (gather->end < end)
 		gather->end = end;
+
+	if (!domain) {
+		pr_info("%s %d domain is NULL\n", __func__, __LINE__);
+		return 0;
+	} else if (!dom) {
+		pr_info("%s %d dom is NULL\n", __func__, __LINE__);
+		return 0;
+	} else if (!dom->iop) {
+		pr_info("%s %d dom->iop is NULL\n", __func__, __LINE__);
+		return 0;
+	} else if (!dom->iop->unmap) {
+		pr_info("%s %d dom->iop->unmap is NULL\n", __func__, __LINE__);
+		return 0;
+	} else {
+	}
+
 	return dom->iop->unmap(dom->iop, iova, size, gather);
 }
 
@@ -686,6 +736,7 @@ static struct iommu_device *mtk_iommu_probe_device(struct device *dev)
 		if (!link)
 			dev_err(dev, "Unable to link %s\n", dev_name(larbdev));
 	}
+	dev_info(dev, "%s %d\n", __func__, __LINE__);
 	return &data->iommu;
 }
 
@@ -693,8 +744,11 @@ static void mtk_iommu_release_device(struct device *dev)
 {
 	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(dev);
 	struct mtk_iommu_data *data;
+	struct list_head *hw_list;
 	struct device *larbdev;
-	unsigned int larbid;
+	unsigned int larbid, bankid, groupid;
+	struct iommu_group *group;
+	int regionid;
 
 	if (!fwspec || fwspec->ops != &mtk_iommu_ops)
 		return;
@@ -706,6 +760,48 @@ static void mtk_iommu_release_device(struct device *dev)
 		larbdev = data->larb_imu[larbid].dev;
 		device_link_remove(dev, larbdev);
 	}
+
+	hw_list = data->hw_list;
+	if (!hw_list) {
+		dev_info(dev, "%s %d:hw_list is NULL\n", __func__, __LINE__);
+		return;
+	}
+
+	data = mtk_iommu_get_frst_data(hw_list);
+	if (!data) {
+		dev_info(dev, "%s %d:data is NULL\n", __func__, __LINE__);
+		return;
+	}
+
+	regionid = mtk_iommu_get_iova_region_id(dev, data->plat_data);
+	if (regionid < 0)
+		return;
+	bankid = mtk_iommu_get_bank_id(dev, data->plat_data);
+
+	groupid = bankid ? bankid : regionid;
+	mutex_lock(&data->mutex);
+	group = data->m4u_group[groupid];
+	if (!group) {
+		dev_info(dev, "%s %d:iommu group is NULL, groupid:%u, ref_count:%d\n",
+			__func__, __LINE__, groupid, atomic_read(&data->ref_cnt[groupid]));
+	} else {
+		dev_info(dev, "%s %d:iommu group not NULL, groupid:%u, ref_count:%d\n",
+			__func__, __LINE__, groupid, atomic_read(&data->ref_cnt[groupid]));
+		if (dev->iommu_group)
+			dev_info(dev, "%s %d:dev->iommu_group not NULL\n", __func__, __LINE__);
+		else
+			dev_info(dev, "%s %d:dev->iommu_group is NULL\n", __func__, __LINE__);
+	}
+	atomic_dec(&data->ref_cnt[groupid]);
+	if (atomic_read(&data->ref_cnt[groupid]) == 0)
+		data->m4u_group[groupid] = NULL;
+	mutex_unlock(&data->mutex);
+	if (data->m4u_group[groupid])
+		dev_info(dev, "%s %d:iommu group not NULL, groupid:%u, ref_count:%d\n",
+			__func__, __LINE__, groupid, atomic_read(&data->ref_cnt[groupid]));
+	else
+		dev_info(dev, "%s %d:iommu group is NULL, groupid:%u, ref_count:%d\n",
+			__func__, __LINE__, groupid, atomic_read(&data->ref_cnt[groupid]));
 
 	iommu_fwspec_free(dev);
 }
@@ -735,12 +831,20 @@ static struct iommu_group *mtk_iommu_device_group(struct device *dev)
 	mutex_lock(&data->mutex);
 	group = data->m4u_group[groupid];
 	if (!group) {
+		dev_info(dev, "%s %d:iommu group is NULL, ref_count:%d\n",
+			__func__, __LINE__, atomic_read(&data->ref_cnt[groupid]));
 		group = iommu_group_alloc();
-		if (!IS_ERR(group))
-			data->m4u_group[groupid] = group;
+		if (IS_ERR(group))
+			goto release_lock;
+		data->m4u_group[groupid] = group;
 	} else {
+		dev_info(dev, "%s %d:iommu group not NULL, ref_count:%d\n",
+			__func__, __LINE__, atomic_read(&data->ref_cnt[groupid]));
 		iommu_group_ref_get(group);
 	}
+	atomic_inc(&data->ref_cnt[groupid]);
+
+release_lock:
 	mutex_unlock(&data->mutex);
 	return group;
 }
@@ -763,6 +867,7 @@ static int mtk_iommu_of_xlate(struct device *dev, struct of_phandle_args *args)
 
 		dev_iommu_priv_set(dev, platform_get_drvdata(m4updev));
 	}
+	dev_info(dev, "%s %d\n", __func__, __LINE__);
 
 	return iommu_fwspec_add_ids(dev, args->args, 1);
 }

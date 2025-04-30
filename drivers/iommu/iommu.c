@@ -1533,8 +1533,10 @@ static int iommu_group_alloc_default_domain(struct bus_type *bus,
 		return -ENOMEM;
 
 	group->default_domain = dom;
-	if (!group->domain)
+	if (!group->domain) {
+		pr_info("%s %d, group domain init\n", __func__, __LINE__);
 		group->domain = dom;
+	}
 
 	if (!iommu_dma_strict) {
 		int attr = 1;
@@ -1556,6 +1558,7 @@ static int iommu_alloc_default_domain(struct iommu_group *group,
 
 	type = iommu_get_def_domain_type(dev) ? : iommu_def_domain_type;
 
+	dev_info(dev, "%s %d\n", __func__, __LINE__);
 	return iommu_group_alloc_default_domain(dev->bus, group, type);
 }
 
@@ -1935,12 +1938,16 @@ static struct iommu_domain *__iommu_domain_alloc(struct bus_type *bus,
 {
 	struct iommu_domain *domain;
 
-	if (bus == NULL || bus->iommu_ops == NULL)
+	if (bus == NULL || bus->iommu_ops == NULL) {
+		pr_info("%s %d domain_alloc fail\n", __func__, __LINE__);
 		return NULL;
+	}
 
 	domain = bus->iommu_ops->domain_alloc(type);
-	if (!domain)
+	if (!domain) {
+		pr_info("%s %d domain_alloc fail\n", __func__, __LINE__);
 		return NULL;
+	}
 
 	domain->ops  = bus->iommu_ops;
 	domain->type = type;
@@ -1951,7 +1958,9 @@ static struct iommu_domain *__iommu_domain_alloc(struct bus_type *bus,
 	if (type == IOMMU_DOMAIN_DMA && !domain->iova_cookie && iommu_get_dma_cookie(domain)) {
 		iommu_domain_free(domain);
 		domain = NULL;
+		pr_info("%s %d domain_alloc fail\n", __func__, __LINE__);
 	}
+	pr_info("%s %d domain_alloc pass\n", __func__, __LINE__);
 	return domain;
 }
 
