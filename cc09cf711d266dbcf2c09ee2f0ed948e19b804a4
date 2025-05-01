@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e3fe4d_bd95d173",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-05-01T02:50:50Z",
+      "side": 1,
+      "message": "Merge approved for M137： https://partnerissuetracker.corp.google.com/issues/413171047#comment13",
+      "revId": "cc09cf711d266dbcf2c09ee2f0ed948e19b804a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
