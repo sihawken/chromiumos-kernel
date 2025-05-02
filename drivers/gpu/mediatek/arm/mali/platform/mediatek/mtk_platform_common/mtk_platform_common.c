@@ -325,6 +325,24 @@ void mtk_common_debugfs_init(struct kbase_device *kbdev)
 EXPORT_SYMBOL(mtk_common_debugfs_init);
 #endif /* MALI_MTK_DEBUG_FS */
 
+void mtk_common_load_platform_coremask(struct kbase_device *kbdev)
+{
+#if IS_ENABLED(CONFIG_MTK_GPUFREQ_V2)
+	u32 shader_present;
+
+	shader_present = gpufreq_get_shader_present();
+	if (shader_present) {
+		if (shader_present == (u32)kbase_pm_ca_get_core_mask(kbdev))
+			return;
+
+		kbase_devfreq_set_core_mask(kbdev, shader_present);
+	} else {
+		dev_alert(kbdev->dev, "%s,illegal shader present(NULL)", __func__);
+		BUG();
+	}
+#endif /* CONFIG_MTK_GPUFREQ_V2*/
+}
+
 int mtk_common_device_init(struct kbase_device *kbdev)
 {
 	if (IS_ERR_OR_NULL(kbdev)) {
@@ -344,6 +362,7 @@ int mtk_common_device_init(struct kbase_device *kbdev)
 #endif /* MALI_MTK_DEVFREQ_GOVERNOR */
 
 	mtk_dvfs_init(kbdev);
+
 	return 0;
 }
 EXPORT_SYMBOL(mtk_common_device_init);

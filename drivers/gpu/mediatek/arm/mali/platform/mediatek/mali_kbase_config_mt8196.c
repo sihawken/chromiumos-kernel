@@ -28,6 +28,7 @@
 #include "mtk_gpu_utility.h"
 #include "mtk_platform_common.h"
 #include "mtk_platform_debug.h"
+#include "mali_kbase_pm_internal.h"
 
 /* KBASE_PLATFORM_DEBUG_ENABLE, 1 for debug log enable, 0 for disable */
 #define KBASE_PLATFORM_DEBUG_ENABLE  (0)
@@ -150,6 +151,8 @@ static int pm_callback_power_on(struct kbase_device *kbdev)
 			 __func__, ret);
 	}
 	mutex_unlock(&kbdev->ghpm_lock);
+
+	mtk_common_load_platform_coremask(kbdev);
 #else
 	mutex_lock(&g_mfg_lock);
 	ret = pm_callback_power_on_nolock(kbdev);
