@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a94a780e_7e8da996",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 53
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-02T06:37:22Z",
+      "side": 1,
+      "message": "## patch set 53\n1) rabase to CL:6495739\n2) fix unresovled comments: CL:6420113, CL:6132510\n3) add pinctrl yaml document: CL:6508426",
+      "revId": "3c780f3c57393884c96515c9c7b751eebb858da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
