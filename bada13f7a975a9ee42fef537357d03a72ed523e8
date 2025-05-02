@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb3cac19_53bea57f",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mt8189.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-02T06:39:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea46f2a0_dffb9d7a",
+      "revId": "bada13f7a975a9ee42fef537357d03a72ed523e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d5a1f16_bd807425",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-04-28T06:12:51Z",
       "side": 1,
       "message": "align to s_pin",
+      "revId": "bada13f7a975a9ee42fef537357d03a72ed523e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe13ea9_ed7f1a00",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mt8189.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-02T06:39:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d5a1f16_bd807425",
       "revId": "bada13f7a975a9ee42fef537357d03a72ed523e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fdeae55_be7429f7",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mt8189.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-02T06:39:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97e415dd_d83a8e07",
+      "range": {
+        "startLine": 1671,
+        "startChar": 18,
+        "endLine": 1671,
+        "endChar": 19
+      },
+      "revId": "bada13f7a975a9ee42fef537357d03a72ed523e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d294bcea_38ad58fe",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7842d522_31bcb1f4",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mt8189.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-02T06:39:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d294bcea_38ad58fe",
+      "revId": "bada13f7a975a9ee42fef537357d03a72ed523e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48383ff5_d5070791",
@@ -88,6 +166,24 @@
       "writtenOn": "2025-04-28T06:12:51Z",
       "side": 1,
       "message": "remove this line",
+      "revId": "bada13f7a975a9ee42fef537357d03a72ed523e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84b6f0e3_89457194",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mt8189.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 1681,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-02T06:39:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48383ff5_d5070791",
       "revId": "bada13f7a975a9ee42fef537357d03a72ed523e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
