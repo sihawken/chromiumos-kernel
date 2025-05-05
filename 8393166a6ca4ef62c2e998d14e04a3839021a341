@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6838511c_15de7a4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 54
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-05T11:34:07Z",
+      "side": 1,
+      "message": "## patch set 54\n1) rebase to CL:6507463\n2) remove hdcp patch CL:6389655\n3) fix unresolved comments: CL:6253457, CL:6140056\n4) squash CL:6446066 into CL:6140057\n5) fix subtitle: CL:6441663",
+      "revId": "8393166a6ca4ef62c2e998d14e04a3839021a341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
