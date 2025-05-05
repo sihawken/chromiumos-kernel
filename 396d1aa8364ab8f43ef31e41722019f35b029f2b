@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad8963f1_600efe9d",
+        "filename": "drivers/pmdomain/mediatek/mtk-scpsys.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-05T09:54:36Z",
+      "side": 1,
+      "message": "I would like to check the length of `clk_name` is greater than prefix_len + 1",
+      "revId": "396d1aa8364ab8f43ef31e41722019f35b029f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
