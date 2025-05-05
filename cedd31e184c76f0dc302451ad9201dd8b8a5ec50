@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c24ab1ef_b94dba72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-05-05T11:00:04Z",
+      "side": 1,
+      "message": "If this doesn\u0027t depend on CL:6487129, we can land this individually (up to you)",
+      "revId": "cedd31e184c76f0dc302451ad9201dd8b8a5ec50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
