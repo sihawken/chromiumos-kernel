@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "396b8009_e052ee16",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_common.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-05-06T07:55:00Z",
+      "side": 1,
+      "message": "I\u0027d prefer not moving the structure and overwriting Git blame history unless needed.\n\nAnd I thought would have caused error because L359 expects mtk_dp_data is defined beforehand?",
+      "revId": "4423eb0d471e338378e7f1c5281d707dd9ed6da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bdf85f0_ae2895d6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_common.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-05-06T07:55:00Z",
+      "side": 1,
+      "message": "I don\u0027t see the MT8196 implementation for this.\n\nIntroduce this in the patch along with a platform implementation.",
+      "revId": "4423eb0d471e338378e7f1c5281d707dd9ed6da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4eb04dfc_2427d1b6",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_common.h",
         "patchSetId": 16
@@ -59,6 +93,75 @@
         "startChar": 0,
         "endLine": 453,
         "endChar": 26
+      },
+      "revId": "4423eb0d471e338378e7f1c5281d707dd9ed6da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71dc6a42_cafaa08f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_common.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-05-06T07:55:00Z",
+      "side": 1,
+      "message": "nit: prefer `max_link_rate` and `max_lane_count`",
+      "range": {
+        "startLine": 454,
+        "startChar": 0,
+        "endLine": 455,
+        "endChar": 26
+      },
+      "revId": "4423eb0d471e338378e7f1c5281d707dd9ed6da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c714dfc_611cf5c7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 2911,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-05-06T07:55:00Z",
+      "side": 1,
+      "message": "Optionally, you can add a local\n`u32 dp_phy_dig_tx_ctl_0 \u003d mtk_dp-\u003edata-\u003ephyd_dig_glb_offset + DP_PHY_DIG_TX_CTL_0;`\nto shorten the line and replace the repeated usages in the function.\n\nYou can also apply the similar to other lines you\u0027ve changed in this patch, but it\u0027s all up to you. Feel free to keep them as-is if you think it\u0027s fine.",
+      "range": {
+        "startLine": 2910,
+        "startChar": 39,
+        "endLine": 2911,
+        "endChar": 25
+      },
+      "revId": "4423eb0d471e338378e7f1c5281d707dd9ed6da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4906d010_bd12b1b9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 6392,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-05-06T07:55:00Z",
+      "side": 1,
+      "message": "nit: just `2`",
+      "range": {
+        "startLine": 6392,
+        "startChar": 16,
+        "endLine": 6392,
+        "endChar": 19
       },
       "revId": "4423eb0d471e338378e7f1c5281d707dd9ed6da3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
