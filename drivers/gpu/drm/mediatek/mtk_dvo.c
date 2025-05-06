@@ -88,7 +88,7 @@ struct mtk_dvo_gs_info {
 
 struct mtk_dvo {
 	struct mtk_ddp_comp ddp_comp;
-	struct drm_encoder encoder;
+	struct mtk_encoder mtk_encoder;
 	struct drm_bridge bridge;
 	struct drm_bridge *next_bridge;
 	struct drm_connector *connector;
@@ -119,6 +119,11 @@ struct mtk_dvo {
 static inline struct mtk_dvo *bridge_to_dvo(struct drm_bridge *b)
 {
 	return container_of(b, struct mtk_dvo, bridge);
+}
+
+static inline struct mtk_dvo *encoder_to_dvo(struct drm_encoder *e)
+{
+	return container_of(e, struct mtk_dvo, mtk_encoder.encoder);
 }
 
 enum mtk_dvo_polarity {
@@ -620,6 +625,34 @@ void mtk_dvo_stop(struct device *dev)
 	mtk_dvo_power_off(dvo);
 }
 
+static int mtk_dvo_compute_config(struct drm_encoder *encoder,
+				  struct drm_crtc_state *crtc_state,
+				  struct drm_connector_state *conn_state)
+{
+	struct mtk_dvo *dvo = encoder_to_dvo(encoder);
+
+	dev_info(dvo->dev, "Nancy %s-%d", __func__, __LINE__);
+	return 0;
+}
+
+static int mtk_dvo_update_config(struct drm_encoder *encoder,
+				 struct drm_crtc_state *crtc_state)
+{
+	struct mtk_dvo *dvo = encoder_to_dvo(encoder);
+	struct drm_display_mode *new_mode = &crtc_state->adjusted_mode;
+
+	dev_info(dvo->dev, "Nancy %s-%d", __func__, __LINE__);
+	if (new_mode->vsync_start != dvo->mode.vsync_start) {
+		drm_mode_copy(&dvo->mode, new_mode);
+		dev_info(dvo->dev, "Nancy update vfp to %d", new_mode->vsync_start - new_mode->vdisplay);
+		mtk_dvo_mask(dvo, 0x58,
+			     new_mode->vsync_start - new_mode->vdisplay,
+			     dvo->conf->dimension_mask << VFP);
+	}
+
+	return 0;
+}
+
 static int mtk_dvo_bind(struct device *dev, struct device *master, void *data)
 {
 	struct mtk_dvo *dvo = dev_get_drvdata(dev);
@@ -628,31 +661,33 @@ static int mtk_dvo_bind(struct device *dev, struct device *master, void *data)
 	int ret;
 
 	dvo->mmsys_dev = priv->mmsys_dev;
-	ret = drm_simple_encoder_init(drm_dev, &dvo->encoder,
+	dvo->mtk_encoder.compute_config = mtk_dvo_compute_config;
+	dvo->mtk_encoder.update_config = mtk_dvo_update_config;
+	ret = drm_simple_encoder_init(drm_dev, &dvo->mtk_encoder.encoder,
 				      DRM_MODE_ENCODER_TMDS);
 	if (ret) {
 		dev_err(dev, "Failed to initialize decoder: %d\n", ret);
 		return ret;
 	}
-	dvo->encoder.possible_crtcs = mtk_find_possible_crtcs(drm_dev, dvo->dev);
+	dvo->mtk_encoder.encoder.possible_crtcs = mtk_find_possible_crtcs(drm_dev, dvo->dev);
 
-	ret = drm_bridge_attach(&dvo->encoder, &dvo->bridge, NULL,
+	ret = drm_bridge_attach(&dvo->mtk_encoder.encoder, &dvo->bridge, NULL,
 				DRM_BRIDGE_ATTACH_NO_CONNECTOR);
 	if (ret)
 		goto err_cleanup;
 
-	dvo->connector = drm_bridge_connector_init(drm_dev, &dvo->encoder);
+	dvo->connector = drm_bridge_connector_init(drm_dev, &dvo->mtk_encoder.encoder);
 	if (IS_ERR(dvo->connector)) {
 		dev_err(dev, "Unable to create bridge connector\n");
 		ret = PTR_ERR(dvo->connector);
 		goto err_cleanup;
 	}
-	drm_connector_attach_encoder(dvo->connector, &dvo->encoder);
+	drm_connector_attach_encoder(dvo->connector, &dvo->mtk_encoder.encoder);
 
 	return 0;
 
 err_cleanup:
-	drm_encoder_cleanup(&dvo->encoder);
+	drm_encoder_cleanup(&dvo->mtk_encoder.encoder);
 	return ret;
 }
 
@@ -661,7 +696,7 @@ static void mtk_dvo_unbind(struct device *dev, struct device *master,
 {
 	struct mtk_dvo *dvo = dev_get_drvdata(dev);
 
-	drm_encoder_cleanup(&dvo->encoder);
+	drm_encoder_cleanup(&dvo->mtk_encoder.encoder);
 }
 
 static const struct component_ops mtk_dvo_component_ops = {

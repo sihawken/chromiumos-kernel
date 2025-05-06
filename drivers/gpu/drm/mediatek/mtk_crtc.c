@@ -97,6 +97,7 @@ struct mtk_crtc_state {
 	unsigned int			pending_width;
 	unsigned int			pending_height;
 	unsigned int			pending_vrefresh;
+	bool				fastset;
 };
 
 struct mtk_crtc_comp_info {
@@ -400,6 +401,7 @@ static struct drm_crtc_state *mtk_crtc_duplicate_state(struct drm_crtc *crtc)
 	WARN_ON(state->base.crtc != crtc);
 	state->base.crtc = crtc;
 	state->pending_config = false;
+	state->fastset = false;
 
 	return &state->base;
 }
@@ -1175,6 +1177,7 @@ static void mtk_crtc_atomic_enable(struct drm_crtc *crtc,
 	struct mtk_drm_private *priv;
 
 	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
+	printk("Nancy: %s %d\n", __func__, crtc->base.id);
 
 	for (i = 0; i < MAX_MMSYS; i++)
 		if (mtk_crtc->exist[i])
@@ -1246,6 +1249,7 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
 	int mmsys_cnt = 0;
 
 	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
+	printk("Nancy: %s %d\n", __func__, crtc->base.id);
 	if (!mtk_crtc->enabled)
 		return;
 
@@ -1307,6 +1311,22 @@ static void mtk_crtc_atomic_begin(struct drm_crtc *crtc,
 	struct mtk_crtc_state *mtk_crtc_state = to_mtk_crtc_state(crtc_state);
 	struct mtk_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	unsigned long flags;
+
+	//Nancy test+
+	if (mtk_crtc_state->fastset) {
+		struct drm_encoder *encoder;
+
+		printk("Enter fastset flow!!!!");
+		//TODO: pull up mmclk if new mode pixel clock > old mode pixel clock after mmdvfs landing
+		
+		drm_for_each_encoder_mask(encoder, crtc->dev, crtc_state->encoder_mask) {
+			struct mtk_encoder *mtk_encoder = to_mtk_encoder(encoder);
+
+			if (mtk_encoder->update_config)
+				mtk_encoder->update_config(encoder, crtc_state);
+		}
+	}
+	//Nancy test-
 
 	if (priv->data->has_secure)
 		mtk_crtc_plane_switch_sec_state(crtc, state);
@@ -1458,6 +1478,43 @@ struct device *mtk_crtc_dma_dev_get(struct drm_crtc *crtc)
 		return NULL;
 
 	return mtk_crtc->dma_dev;
+}
+
+void mtk_crtc_check_fastset(struct drm_crtc_state *old_crtc_state,
+			    struct drm_crtc_state *new_crtc_state)
+{
+	struct mtk_crtc_state *new_mtk_state;
+	const struct drm_display_mode *old_mode, *new_mode;
+	bool fastset = false;
+
+	if (!old_crtc_state || !new_crtc_state)
+		return;
+
+	new_mtk_state = to_mtk_crtc_state(new_crtc_state);
+	old_mode = &old_crtc_state->adjusted_mode;
+	new_mode = &new_crtc_state->adjusted_mode;
+
+	if (old_mode->hdisplay    == new_mode->hdisplay &&
+	    old_mode->vdisplay    == new_mode->vdisplay &&
+	    old_mode->htotal      == new_mode->htotal &&
+	    old_mode->hskew       == new_mode->hskew &&
+	    old_mode->hsync_start == new_mode->hsync_start &&
+	    old_mode->hsync_end   == new_mode->hsync_end &&
+	    old_mode->vscan       == new_mode->vscan &&
+	    (old_mode->vsync_end - old_mode->vsync_start) ==
+	    (new_mode->vsync_end - new_mode->vsync_start) &&
+	    (old_mode->vtotal      != new_mode->vtotal))
+		fastset = true;
+
+	if (fastset)
+		new_crtc_state->mode_changed = false;
+
+	if (!drm_atomic_crtc_needs_modeset(new_crtc_state)) {
+		new_mtk_state->fastset = true;
+		printk("Nancy %s-%d, go fastset flow to vrefresh:%d", __func__, __LINE__, drm_mode_vrefresh(new_mode));
+	} else {
+		new_crtc_state->mode_changed = true;
+	}
 }
 
 int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
