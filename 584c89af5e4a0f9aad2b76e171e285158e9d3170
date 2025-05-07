@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d34aafd8_4374fc5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 55
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-07T12:34:47Z",
+      "side": 1,
+      "message": "## patch set 55\n1) rebase to CL:6516876\n2) fix unresolved comments:\nCL:6326240, CL:6326241\n3) fix warning logs for make CHECK_DTBS\u003dy:\nCL:6132503\n4) fix conflicts: CL:6140059\n5) Add uart dt_binding documents: CL:6515595",
+      "revId": "584c89af5e4a0f9aad2b76e171e285158e9d3170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
