@@ -33,7 +33,7 @@ amd_pstate-y				:= amd-pstate.o amd-pstate-trace.o
 # K8 systems. This is still the case but acpi-cpufreq errors out so that
 # powernow-k8 can load then. ACPI is preferred to all other hardware-specific drivers.
 # speedstep-* is preferred over p4-clockmod.
-
+obj-y								+= mediatek/
 obj-$(CONFIG_X86_ACPI_CPUFREQ)		+= acpi-cpufreq.o
 obj-$(CONFIG_X86_AMD_PSTATE)		+= amd_pstate.o
 obj-$(CONFIG_X86_AMD_PSTATE_UT)		+= amd-pstate-ut.o

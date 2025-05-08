@@ -518,6 +518,15 @@
 		};
 	};
 
+	wl_info: wl-info@c2bf090 {
+		compatible = "mediatek,wl-info";
+		wl-support = <0>;
+		reg = <0 0x0c2bf090 0 0x10>, /*tcm sram base*/
+			<0 0x0c2c2f10 0 0x1520>; /*tcm wl-base sram*/
+		reg-names = "wl_sram_base",
+			"wl_tbl_base";
+	 };
+
 	firmware: firmware {
 		mtk-svp-heap {
 			compatible = "mediatek,secure-heap";
@@ -1436,11 +1445,21 @@
 			      <0 0x0c2c4850 0 0x800>,
 			      <0 0x0c2c2e50 0 0xc0>;
 			reg-names = "USRAM", "CSRAM", "ESRAM", "FREQ_HW_STATE";
+			cslog-range = <0x03d0>, <0x0fa0>;
+			tbl-off = <4>, <76>, <148>, <220>;
 
 			/* pll mcucfg */
 			mcucfg-ver = <0>;
 			apmixedsys = <&cpu_pll>;
 			clk-div-base = <&cpu_mcucfg>;
+			pll-con = <0x40c>, <0x80c>, <0xc0c>, <0x00c>;
+			clk-div = <0x10c>, <0x118>, <0x124>, <0x100>;
+
+			/* regulator */
+			proc1-supply = <&mt6316_8_vbuck3>; //L
+			proc2-supply = <&mt6316_6_vbuck1>; //M
+			proc3-supply = <&mt6316_15_vbuck1>; //B
+			proc4-supply = <&mt6316_15_vbuck1>; //DSU
 
 			/* csram sysram base */
 			csram-sys-base = <&csram_sys>;
