@@ -315,7 +315,17 @@
 				hysteresis = <2000>;
 				type = "passive";
 			};
-			bulk_target: trip-point@1 {
+			throttle_2400: trip-point@1 {
+				temperature = <55000>; /* desired temperature */
+				hysteresis = <2000>;
+				type = "passive";
+			};
+			throttle_1000: trip-point@2 {
+				temperature = <55000>; /* desired temperature */
+				hysteresis = <2000>;
+				type = "passive";
+			};
+			bulk_target: trip-point@3 {
 				temperature = <50000>; /* desired temperature */
 				hysteresis = <2000>;
 				type = "passive";
@@ -357,6 +367,30 @@
 				cooling-device =
 					<&apu_top_rpmsg THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
 				contribution = <384>;
+			};
+			map5 {
+				trip = <&throttle_2400>;
+				cooling-device =
+					<&cpu4 9 THERMAL_NO_LIMIT>,
+					<&cpu5 9 THERMAL_NO_LIMIT>,
+					<&cpu6 9 THERMAL_NO_LIMIT>;
+			};
+			map6 {
+				trip = <&throttle_2400>;
+				cooling-device =
+					<&cpu7 13 THERMAL_NO_LIMIT>;
+			};
+			map7 {
+				trip = <&throttle_1000>;
+				cooling-device =
+					<&cpu4 23 THERMAL_NO_LIMIT>,
+					<&cpu5 23 THERMAL_NO_LIMIT>,
+					<&cpu6 23 THERMAL_NO_LIMIT>;
+			};
+			map8 {
+				trip = <&throttle_1000>;
+				cooling-device =
+					<&cpu7 27 THERMAL_NO_LIMIT>;
 			};
 		};
 	};

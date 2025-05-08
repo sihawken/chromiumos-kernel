@@ -594,6 +594,42 @@ static void allow_maximum_power(struct thermal_zone_device *tz, bool update)
 	}
 }
 
+static void set_trip_state(struct thermal_zone_device *tz, bool update)
+{
+	struct thermal_instance *instance;
+	struct power_allocator_params *params = tz->governor_data;
+	const struct thermal_trip *trip_max_desired_temperature =
+		&tz->trips[params->trip_max_desired_temperature];
+	bool updated = 0;
+
+	list_for_each_entry(instance, &tz->thermal_instances, tz_node) {
+		if ((instance->trip == trip_max_desired_temperature) ||
+		    (!cdev_is_power_actor(instance->cdev)))
+			continue;
+
+		if (instance->target == THERMAL_NO_TARGET &&
+		    tz->temperature >= instance->trip->temperature) {
+			instance->target = instance->lower;
+			updated = 1;
+		}
+
+		if (instance->target == instance->lower &&
+		    tz->temperature < (instance->trip->temperature -
+				       instance->trip->hysteresis)) {
+			instance->target = THERMAL_NO_TARGET;
+			updated = 1;
+		}
+	}
+
+	if (update && updated) {
+		list_for_each_entry(instance, &tz->thermal_instances, tz_node) {
+			mutex_lock(&instance->cdev->lock);
+			__thermal_cdev_update(instance->cdev);
+			mutex_unlock(&instance->cdev->lock);
+		}
+	}
+}
+
 /**
  * check_power_actors() - Check all cooling devices and warn when they are
  *			not power actors
@@ -712,6 +748,8 @@ static int power_allocator_throttle(struct thermal_zone_device *tz, int trip_id)
 	 */
 	if (trip_id != params->trip_max_desired_temperature)
 		return 0;
+
+	set_trip_state(tz, !tz->passive);
 
 	ret = __thermal_zone_get_trip(tz, params->trip_switch_on, &trip);
 	if (!ret && (tz->temperature < trip.temperature)) {
