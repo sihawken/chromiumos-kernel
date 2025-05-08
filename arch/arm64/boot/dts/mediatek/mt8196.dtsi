@@ -930,10 +930,10 @@
 
 	gpu_qos: gpu-qos {
 		compatible = "mediatek,gpu-qos";
-		reg = <0 0x13f800 0 0x20>;
 		qos-mode = <1>;
 		qos-sysram-support;
 		qos-value = <0>;
+		gpu-fdvfs = <&gpu_fdvfs>;
 	};
 
 	gpufreq_wrapper: gpufreq-wrapper {

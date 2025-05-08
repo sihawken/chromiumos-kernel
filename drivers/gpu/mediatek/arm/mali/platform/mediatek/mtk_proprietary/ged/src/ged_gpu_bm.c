@@ -36,23 +36,30 @@ static int add_check_ovf(int v1, int v2)
 static void __iomem *_gpu_bm_of_ioremap(void)
 {
 	struct resource res = {};
-	struct device_node *node = NULL;
+	struct device_node *gpu_qos_np = NULL;
+	struct device_node *gpu_fdvfs_np = NULL;
 	void __iomem *mapped_addr = NULL;
 	int ret = 0;
 
 	/* get GPU QoS pre-defined device node from dts */
-	node = of_find_compatible_node(NULL, NULL, "mediatek,gpu-qos");
-
-	if (unlikely(!node))
+	gpu_qos_np = of_find_compatible_node(NULL, NULL, "mediatek,gpu-qos");
+	if (unlikely(!gpu_qos_np))
 		dev_err(ged_get_device(),
 			"[GPU_QOS] Cannot find [gpu-qos] of_node");
 	else {
-		mapped_addr = of_iomap(node, 0);
+		gpu_fdvfs_np = of_parse_phandle(gpu_qos_np, "gpu-fdvfs", 0);
+		if (!unlikely(gpu_fdvfs_np)) {
+			dev_err(ged_get_device(),
+				"[GPU_QOS] Cannot find [gpu-fdvfs] of_node");
+			return NULL;
+		}
+
+		mapped_addr = of_iomap(gpu_fdvfs_np, 0);
 		dev_info(ged_get_device(), "[GPU_QOS] mapped_addr: %p",
 			 mapped_addr);
-		of_node_put(node);
+		of_node_put(gpu_fdvfs_np);
 		/* get sysram address from "reg" property then translate into a resource */
-		ret = of_address_to_resource(node, 0, &res);
+		ret = of_address_to_resource(gpu_fdvfs_np, 0, &res);
 		if (ret)
 			dev_err(ged_get_device(),
 				"[GPU_QOS] Cannot get physical memory addr");
