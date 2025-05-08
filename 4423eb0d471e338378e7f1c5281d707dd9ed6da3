@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fb2ad3e_726d4174",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_common.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-08T11:46:47Z",
+      "side": 1,
+      "message": "Well it\u0027s because you are referencing the type `struct mtk_dp *`, but `struct mtk_dp` hasn\u0027t been defined or forward declared yet.\n\nYou can simply add a forward declaration before `struct mtk_dp_data {` so that the compiler knows that there will be a `struct mtk_dp_data` defined later, but that such a type actually exists, and is not a typo.\n```\nstruct mtk_dp;\n\nstruct mtk_dp_data {\n...\n```",
+      "parentUuid": "64e98b0a_1bb0324f",
+      "revId": "4423eb0d471e338378e7f1c5281d707dd9ed6da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4bdf85f0_ae2895d6",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_common.h",
         "patchSetId": 16

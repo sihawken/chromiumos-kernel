@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41cafce2_ed7a6bcc",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 3474,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-08T11:46:47Z",
+      "side": 1,
+      "message": "You could further collapse this section.\n```suggestion\n\tif (lane_num \u003c DP_LANE0 || lane_num \u003e DP_LANE3) {\n\t\tdev_err(mtk_dp-\u003edev, \"[DPTX] lane number is error\\n\");\n\t\treturn false;\n\t}\n\n\tPHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp-\u003edata-\u003ephyd_dig_lan_offset[lane_num] + DRIVING_FORCE,\n\t\t\t     (swing_level \u003c\u003c DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK_POS),\n\t\t\t     DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK);\n\tPHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp-\u003edata-\u003ephyd_dig_lan_offset[lane_num] + DRIVING_FORCE,\n\t\t\t     (pre_emphasis_level \u003c\u003c DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK_POS),\n\t\t\t     DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK);\n```",
+      "range": {
+        "startLine": 3426,
+        "startChar": 0,
+        "endLine": 3474,
+        "endChar": 2
+      },
+      "revId": "49300b9ff45de405985d7591b726c9e335ed6371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
