@@ -3217,6 +3217,7 @@
 						<&dvfsrc_freq_opp7>,
 						<&dvfsrc_freq_opp8>;
 				ceil-ddr-support;
+				mediatek,init-req-bw = <25000>;
 			};
 
 			dvfsrc-mb {

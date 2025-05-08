@@ -779,6 +779,7 @@ static int mtk_dvfsrc_helper_probe(struct platform_device *pdev)
 	struct resource *res;
 	struct mtk_dvfsrc *dvfsrc;
 	struct device_node *np = pdev->dev.of_node;
+	unsigned init_req_bw;
 	int ret;
 
 	match = of_match_node(dvfsrc_helper_of_match, dev->parent->of_node);
@@ -835,6 +836,12 @@ static int mtk_dvfsrc_helper_probe(struct platform_device *pdev)
 		if (dvfsrc->ceil_ddr_support)
 			register_dvfsrc_ceiling_opp_handler(mtk_dvfsrc_ceiling_opp);
 	}
+
+	ret = of_property_read_u32(pdev->dev.of_node, "mediatek,init-req-bw", &init_req_bw);
+	if (!ret && dvfsrc->bw_path) {
+		icc_set_bw(dvfsrc->bw_path, MBps_to_icc(init_req_bw), 0);
+	}
+
 	dvfsrc_register_sysfs(dev);
 	register_dvfsrc_debug_handler(dvfsrc_query_debug_info);
 	return 0;
