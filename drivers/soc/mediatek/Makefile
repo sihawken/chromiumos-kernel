@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 obj-y += apusys/
 obj-$(CONFIG_MTK_CMDQ) += mtk-cmdq-helper.o
+obj-$(CONFIG_MTK_DPC) += mtk-dpc.o
 obj-$(CONFIG_MTK_DVFSRC) += mtk-dvfsrc.o
 obj-$(CONFIG_MTK_DVFSRC_START) += mtk-dvfsrc-start.o
 obj-$(CONFIG_MTK_DEVAPC) += mtk-devapc.o
@@ -15,5 +16,9 @@ obj-$(CONFIG_MTK_IPI) += mtk_tinysys_ipi.o
 obj-$(CONFIG_MTK_MBOX) += mtk-mbox.o
 obj-$(CONFIG_MTK_VDISP) += mtk-vdisp.o
 obj-$(CONFIG_MTK_VMM) += mtk-vmm-drv.o
+obj-$(CONFIG_MTK_MMDVFS) += mtk-mmdvfs-v3.o
 ccflags-y += -I$(srctree)/drivers/remoteproc/vcp
 ccflags-y += -I$(srctree)/drivers/remoteproc/vcp/include
+ccflags-y += -I$(srctree)/drivers/clk/mediatek/
+ccflags-y += -I$(srctree)/drivers/misc/mediatek/mmdvfs/
+ccflags-y += -I$(srctree)/drivers/misc/mediatek/mmdebug

@@ -190,6 +190,7 @@ static int mtk_vdec_hw_probe(struct platform_device *pdev)
 	subdev_dev->main_dev = main_dev;
 	subdev_dev->reg_base[VDEC_HW_SYS] = main_dev->reg_base[VDEC_HW_SYS];
 	subdev_dev->reg_base[VDEC_HW_XPC] = main_dev->reg_base[VDEC_HW_MISC];
+	subdev_dev->reg_base[VDEC_HW_MMPC] = main_dev->reg_base[VDEC_HW_XPC];
 	set_bit(subdev_dev->hw_idx, main_dev->subdev_bitmap);
 
 	if (IS_SUPPORT_VDEC_HW_IRQ(hw_idx)) {
@@ -209,6 +210,14 @@ static int mtk_vdec_hw_probe(struct platform_device *pdev)
 		main_dev->subdev_prob_done = mtk_vdec_hw_prob_done;
 
 	platform_set_drvdata(pdev, subdev_dev);
+
+#if IS_ENABLED(CONFIG_MTK_MMDVFS)
+	subdev_dev->vdec_dvfs.main_dev = main_dev;
+	subdev_dev->vdec_dvfs.sub_dev = subdev_dev;
+
+	mtk_prepare_vdec_dvfs(&subdev_dev->vdec_dvfs);
+#endif
+
 	return 0;
 }
 

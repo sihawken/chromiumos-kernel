@@ -53,6 +53,13 @@ config MTK_DEVAPC
 	  The violation information is logged for further analysis or
 	  countermeasures.
 
+config MTK_DPC
+	tristate "MediaTek DPC Support"
+	help
+	  Say yes here to add support for the MediaTek DPC driver.
+	  The DPC is used to report display bandwidth and set required
+	  display vcore voltage.
+
 config MTK_MBOX
     tristate "MediaTek Mbox Support"
     help
@@ -163,4 +170,13 @@ config MTK_VMM
 	  of each subsys to vcp when any of them is on, VMM DVFS can
 	  adjust voltage level dynamically according to the status.
 
+config MTK_MMDVFS
+	tristate "MediaTek MMDVFS Support"
+	depends on ARCH_MEDIATEK || COMPILE_TEST
+	depends on MTK_DVFSRC
+	help
+	  Say yes here to add support for the MediaTek Multimedia DVFS (MMDVFS)
+	  driver. The MMDVFS is used to set clk for Mediatek multimedia hardwares
+	  , such as display, camera, mdp and video codec. Say no if your device
+	  does not need to do DVFS for Multimedia hardwares.
 endmenu
