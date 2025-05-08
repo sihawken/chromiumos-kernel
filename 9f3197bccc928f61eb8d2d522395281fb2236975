@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed81afe_f44fad75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 56
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-08T10:19:49Z",
+      "side": 1,
+      "message": "## patch set 56\n1) rebase to CL:6512041\n2) refactor:\nCL:6482688, CL:6441663, CL:6253460, CL:6308386, CL:6171911,\nCL:6308385, CL:6449925\n3) fix conflict:\nCL:6450826, CL:6450825, CL:6382172\n4) remove CL:6441664, CL:6382059, CL:6308386",
+      "revId": "9f3197bccc928f61eb8d2d522395281fb2236975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
