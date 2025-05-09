@@ -16,6 +16,23 @@
       "message": "1) rebase to CL:6487129\n2) fix upstream comments: CL:\n3) fix conflict issues:\nCL:6140059, CL:6390015, CL:6382172\n4) fix unresoled comments (USB):CL:6140069\n5) update USB part: CL:6171911\n6) add audio new codecs: CL:6390016\n7) remove hack patch: CL:6497802",
       "revId": "543c1e168498a9cd2eb02a8fea4ce1a230c55185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7748ebe_79eb9d31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 57
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-09T07:44:33Z",
+      "side": 1,
+      "message": "## patch set 57\n1) rebase to CL:6487129\n2) fix upstream comments: CL:6132503\n3) fix conflict issues:\nCL:6140059, CL:6390015, CL:6382172\n4) fix unresoled comments (USB):CL:6140069\n5) update USB part: CL:6171911\n6) add audio new codecs: CL:6390016\n7) remove hack patch: CL:6497802",
+      "revId": "543c1e168498a9cd2eb02a8fea4ce1a230c55185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
