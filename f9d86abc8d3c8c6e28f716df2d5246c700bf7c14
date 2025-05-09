@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "449a0e7a_1c8c60ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-05-09T00:00:45Z",
+      "side": 1,
+      "message": "Merge approval M137 : b/405671135#comment21",
+      "revId": "f9d86abc8d3c8c6e28f716df2d5246c700bf7c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
