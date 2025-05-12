@@ -16,6 +16,23 @@
       "message": "All good, assuming approval for the cherry-pick is granted.",
       "revId": "dc35857e46911f357aaff1989ed847cbe4cef586",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a23c622_c96e4b62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550898
+      },
+      "writtenOn": "2025-05-12T08:04:17Z",
+      "side": 1,
+      "message": "Should this change be abandoned?",
+      "revId": "dc35857e46911f357aaff1989ed847cbe4cef586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
