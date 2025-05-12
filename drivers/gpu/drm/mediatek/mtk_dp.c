@@ -340,6 +340,14 @@ static void mtk_dp_set_msa(struct mtk_dp *mtk_dp)
 {
 	struct mtk_dp_timings *timings = &mtk_dp->info.timings;
 
+	if (!mtk_dp_is_edp(mtk_dp)) {
+		dev_err(mtk_dp->dev, "ht:%d, vt:%d, ha:%d, va:%d\n",
+			 timings->htotal,
+			 timings->vtotal,
+			 timings->vm.hactive,
+			 timings->vm.vactive);
+	}
+
 	mtk_dp_update_bits(mtk_dp, MTK_DP_ENC0_P0_3010, timings->htotal,
 			   HTOTAL_SW_DP_ENC0_P0_MASK);
 	mtk_dp_update_bits(mtk_dp, MTK_DP_ENC0_P0_3018,
@@ -2713,6 +2721,13 @@ mtk_dp_bridge_mode_valid(struct drm_bridge *bridge,
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
 	u32 rx_linkrate;
 	u32 bpp;
+
+	if (!mtk_dp_is_edp(mtk_dp)) {
+		if (mode->hdisplay == 3920)
+			return MODE_OK;
+		else
+			return MODE_BAD;
+	}
 
 	bpp = info->color_formats & DRM_COLOR_FORMAT_YCBCR422 ? 16 : 24;
 	rx_linkrate = (u32)mtk_dp->train_info.link_rate * 27000;
