@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e77c922_535ac4cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 58
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-13T09:21:26Z",
+      "side": 1,
+      "message": "## patch set 58\n1. Rebase to CL:6522105\n2. Fix unresolved comments for dp:\nCL:6299680, CL:6441663, CL:6253460,\nCL:6450826, CL:6482688\n3. Change audio codec: CL:6390016\n4. fix conflice issues: CL:6415352\n5. Add drm/bridge IT61260 driver:\nCL:6232441 and CL:6493626\n6. Update regulator and scp: CL:6171911\n7. Update timers dts node: CL:6132508\n8. Add mcdi dts: CL:6539927\n9. Add cpudvfs dts: CL:6539928\n10. Add power dt-binding: CL:6539929",
+      "revId": "8b22a3a042c4cb470a389b64cbe238ff65c0dfa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
