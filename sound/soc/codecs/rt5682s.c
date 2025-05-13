@@ -5,7 +5,7 @@
 // Copyright 2021 Realtek Semiconductor Corp.
 // Author: Derek Fang <derek.fang@realtek.com>
 //
-
+#define DEBUG
 #include <linux/module.h>
 #include <linux/moduleparam.h>
 #include <linux/init.h>
