@@ -50,6 +50,24 @@
       "message": "Hi Sirius -- Please help to\n- Pick CL:6232441 and CL:6493626\n- Squash CL:6535143 into CL:6171911\n\nAlso, many driver changes in CL:6490668 are still not included in the latest ToT. Can you check with the owners and get them included in the ToT?",
       "revId": "543c1e168498a9cd2eb02a8fea4ce1a230c55185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ab7d445_7808a978",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 57
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-13T02:57:20Z",
+      "side": 1,
+      "message": "Please also squash CL:6539167 into CL:6171911",
+      "parentUuid": "bdc210b0_08740241",
+      "revId": "543c1e168498a9cd2eb02a8fea4ce1a230c55185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
