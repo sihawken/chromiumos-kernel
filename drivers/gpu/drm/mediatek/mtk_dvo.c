@@ -632,18 +632,9 @@ static bool mtk_dvo_is_seamless_switch(struct drm_encoder *encoder,
 	struct drm_display_mode *new_mode = &crtc_state->adjusted_mode;
 	struct drm_display_mode *old_mode = &dvo->mode;
 
-	//1. check if sync device support continuous mode
-	//.......
-	//.......
-
-	//2. check if can refine mode for continuous display
-	//.......
-	//.......
-
 	//3. after refine: check new mode and existed mode
 	/* Only allow vfp/vbp change*/
-	if (old_mode->clock       == new_mode->clock &&
-	    old_mode->hdisplay    == new_mode->hdisplay &&
+	if (old_mode->hdisplay    == new_mode->hdisplay &&
 	    old_mode->vdisplay    == new_mode->vdisplay &&
 	    old_mode->htotal      == new_mode->htotal &&
 	    old_mode->hskew       == new_mode->hskew &&
@@ -653,7 +644,8 @@ static bool mtk_dvo_is_seamless_switch(struct drm_encoder *encoder,
 	    old_mode->flags       == new_mode->flags &&
 	    (old_mode->vsync_end - old_mode->vsync_start) ==
 	    (new_mode->vsync_end - new_mode->vsync_start) &&
-	    (old_mode->vtotal      != new_mode->vtotal))
+	    ((old_mode->vtotal      != new_mode->vtotal) ||
+	     (old_mode->clock      != new_mode->clock)))
 		return true;
 
 	return false;
@@ -663,9 +655,21 @@ static int mtk_dvo_compute_config(struct drm_encoder *encoder,
 				  struct drm_crtc_state *crtc_state,
 				  struct drm_connector_state *conn_state)
 {
-	//struct mtk_dvo *dvo = encoder_to_dvo(encoder);
+	struct mtk_dvo *dvo = encoder_to_dvo(encoder);
+	struct drm_display_mode *new_mode = &crtc_state->adjusted_mode;
+	struct videomode new_vm = { 0 };
+	struct videomode old_vm = { 0 };
 
-	//TODO Compute and update adjusted seamless mode in crtc_state->adjusted_mode;
+	drm_display_mode_to_videomode(new_mode, &new_vm);
+	drm_display_mode_to_videomode(&dvo->mode, &old_vm);
+
+	if (new_vm.vfront_porch != old_vm.vfront_porch)
+		dev_info(dvo->dev, "Nancy %s-%d change vfp %d %d",
+			 __func__, __LINE__, new_vm.vfront_porch, old_vm.vfront_porch);
+
+	if (new_vm.vback_porch != old_vm.vback_porch)
+		dev_info(dvo->dev, "Nancy %s-%d change vbp %d %d",
+			 __func__, __LINE__, new_vm.vback_porch, old_vm.vback_porch);
 
 	return 0;
 }
@@ -675,19 +679,54 @@ static int mtk_dvo_update_config(struct drm_encoder *encoder,
 {
 	struct mtk_dvo *dvo = encoder_to_dvo(encoder);
 	struct drm_display_mode *new_mode = &crtc_state->adjusted_mode;
+	struct videomode new_vm = { 0 };
+	struct videomode old_vm = { 0 };
 
-	//TODO final update mode in dvo
+	drm_display_mode_to_videomode(new_mode, &new_vm);
+	drm_display_mode_to_videomode(&dvo->mode, &old_vm);
 
-//Nancy test code+
-	dev_info(dvo->dev, "Nancy %s-%d", __func__, __LINE__);
-	if (new_mode->vsync_start != dvo->mode.vsync_start) {
+	dev_info(dvo->dev, "Nancy %d->%d", new_mode->clock, dvo->mode.clock);
+	dev_info(dvo->dev, "Nancy %d->%d", new_mode->vtotal, dvo->mode.vtotal);
+	if (new_mode->clock != dvo->mode.clock ||
+	    new_mode->vtotal != dvo->mode.vtotal) {
+		if (new_vm.vfront_porch != old_vm.vfront_porch) {
+			dev_info(dvo->dev, "Nancy update vfp to %d", new_vm.vfront_porch);
+				mtk_dvo_mask(dvo, DVO_TGEN_V0,
+				new_vm.vfront_porch,
+				dvo->conf->dimension_mask << VFP);
+		} else if (new_vm.vback_porch != old_vm.vback_porch) {
+			dev_info(dvo->dev, "Nancy update vbp->vfp %d %d %d",
+				 new_vm.vback_porch, new_vm.vfront_porch, old_vm.vfront_porch);
+			if (new_mode->vtotal > dvo->mode.vtotal) {
+				pr_info("bincai %d %d %d", new_vm.vfront_porch,
+					 new_mode->vtotal, dvo->mode.vtotal);
+				mtk_dvo_mask(dvo, DVO_TGEN_V0,
+				new_vm.vfront_porch + new_mode->vtotal - dvo->mode.vtotal,
+				dvo->conf->dimension_mask << VFP);
+			} else {
+				pr_info("bincai %d %d %d", new_vm.vfront_porch,
+					 new_mode->vtotal, dvo->mode.vtotal);
+				mtk_dvo_mask(dvo, DVO_TGEN_V0,
+				new_vm.vfront_porch,
+				dvo->conf->dimension_mask << VFP);
+			}	
+		} else if (new_vm.pixelclock != old_vm.pixelclock) {
+			if (new_mode->clock > dvo->mode.clock) {
+				pr_info("bincai %d %d %d", new_vm.vfront_porch,
+					 new_mode->vtotal, dvo->mode.vtotal);
+				mtk_dvo_mask(dvo, DVO_TGEN_V0,
+				new_vm.vfront_porch + new_mode->vtotal,
+				dvo->conf->dimension_mask << VFP);
+			} else {
+				pr_info("bincai %d %d %d", new_vm.vfront_porch,
+					 new_mode->vtotal, dvo->mode.vtotal);
+				mtk_dvo_mask(dvo, DVO_TGEN_V0,
+				new_vm.vfront_porch,
+				dvo->conf->dimension_mask << VFP);
+			}
+		}
 		drm_mode_copy(&dvo->mode, new_mode);
-		dev_info(dvo->dev, "Nancy update vfp to %d", new_mode->vsync_start - new_mode->vdisplay);
-		mtk_dvo_mask(dvo, 0x58,
-			     new_mode->vsync_start - new_mode->vdisplay,
-			     dvo->conf->dimension_mask << VFP);
 	}
-//Nancy test code-
 
 	return 0;
 }
