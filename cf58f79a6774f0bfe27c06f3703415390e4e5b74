@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a7c336b_d2895d25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 59
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-14T10:59:17Z",
+      "side": 1,
+      "message": "## patch set 59\n1) rebase to CL:6437950\n2) fix unresolved comments for dp: CL:6441663\n3) fix conflict issues: CL:6253460\n4) change spinor irq number: CL:6140066\n5) refactor hack patch: CL:6382172, CL:6356752\n6) fix unresolved comments for dapc: CL:6457150",
+      "revId": "cf58f79a6774f0bfe27c06f3703415390e4e5b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
