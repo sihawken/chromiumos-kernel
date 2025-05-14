@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feecaecc_9f73beed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 53
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-05-14T16:49:09Z",
+      "side": 1,
+      "message": "Note that when you send this to upstream, you want to change the topic to something like:\n```\npinctrl: mediatek: Add support for MT8189\n```\n\nYou can check the commit message for other upstream mtk pinctrl drivers.",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "b99f03796d5fc97ecad18f3c1135a5911826702b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40ff0c8e_787c5ce5",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mt8189.c",
+        "patchSetId": 53
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-05-14T16:49:09Z",
+      "side": 1,
+      "message": "Add `MODULE_LICENSE` and `MODULE_DESCRIPTION` at the end of this file.",
+      "revId": "b99f03796d5fc97ecad18f3c1135a5911826702b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ee3d141_a00b57f9",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mtk-mt8189.h",
+        "patchSetId": 53
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-05-14T16:49:09Z",
+      "side": 1,
+      "message": "Remove the blank lines between each definition.",
+      "revId": "b99f03796d5fc97ecad18f3c1135a5911826702b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
