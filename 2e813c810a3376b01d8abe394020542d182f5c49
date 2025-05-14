@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d519cab3_ed3cef16",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_common.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-14T09:48:46Z",
+      "side": 1,
+      "message": "This is a forward type declaration so that the pointer type references in `struct mtk_dp_data` won\u0027t fail, and also we don\u0027t have to move the `struct mtk_dp` definition forward just for it.\n\nSee https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6441663/comment/396b8009_e052ee16/",
+      "parentUuid": "9429a81a_06690a32",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 14
+      },
+      "revId": "2e813c810a3376b01d8abe394020542d182f5c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c6b9067_4bfbacfb",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
         "patchSetId": 20
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-14T01:33:26Z",
       "side": 1,
       "message": "alignment",
+      "range": {
+        "startLine": 2854,
+        "startChar": 17,
+        "endLine": 2856,
+        "endChar": 34
+      },
+      "revId": "2e813c810a3376b01d8abe394020542d182f5c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "652dcde9_44d3149c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 2856,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-14T09:48:46Z",
+      "side": 1,
+      "message": "The alignment is sort of correct, but the parentheses is not needed. And if the parentheses is removed, the alignment would be off a bit.\n\nI think keeping the address on the same line would make it more readable, even though it exceeds 80 characters. It\u0027s done this way in other places in this CL anyway.",
+      "parentUuid": "7c6b9067_4bfbacfb",
       "range": {
         "startLine": 2854,
         "startChar": 17,
@@ -132,6 +180,29 @@
       "range": {
         "startLine": 2896,
         "startChar": 2,
+        "endLine": 2904,
+        "endChar": 51
+      },
+      "revId": "2e813c810a3376b01d8abe394020542d182f5c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49bb4ac9_44f1cd37",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 2904,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-14T09:48:46Z",
+      "side": 1,
+      "message": "There are helpers that can extract values from bit fields.\n\n```suggestion\n#include \u003clinux/bitfield.h\u003e\n\n\t\tdrm_dbg_kms(mtk_dp-\u003edrm_dev, \"[DPTX] set lane pwr %x\\n\",\n\t\t\t    FIELD_GET(TX_LN_EN_FLDMASK,\n\t\t\t\t      PHY_READ_BYTE(mtk_dp,\n\t\t\t\t\t\t    mtk_dp-\u003edata-\u003ephyd_dig_glb_offset\n\t\t\t\t\t\t    + DP_PHY_DIG_TX_CTL_0)));\n```",
+      "range": {
+        "startLine": 2901,
+        "startChar": 0,
         "endLine": 2904,
         "endChar": 51
       },
