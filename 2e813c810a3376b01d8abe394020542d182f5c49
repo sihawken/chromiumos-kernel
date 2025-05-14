@@ -1,0 +1,372 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9429a81a_06690a32",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_common.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-05-14T01:33:26Z",
+      "side": 1,
+      "message": "why need this?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 14
+      },
+      "revId": "2e813c810a3376b01d8abe394020542d182f5c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c6b9067_4bfbacfb",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 2856,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-05-14T01:33:26Z",
+      "side": 1,
+      "message": "alignment",
+      "range": {
+        "startLine": 2854,
+        "startChar": 17,
+        "endLine": 2856,
+        "endChar": 34
+      },
+      "revId": "2e813c810a3376b01d8abe394020542d182f5c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db38503a_30ac9da6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 2863,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-05-14T01:33:26Z",
+      "side": 1,
+      "message": "alignment",
+      "range": {
+        "startLine": 2861,
+        "startChar": 17,
+        "endLine": 2863,
+        "endChar": 34
+      },
+      "revId": "2e813c810a3376b01d8abe394020542d182f5c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a46b55_d7965e45",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 2870,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-05-14T01:33:26Z",
+      "side": 1,
+      "message": "alignment",
+      "range": {
+        "startLine": 2868,
+        "startChar": 17,
+        "endLine": 2870,
+        "endChar": 34
+      },
+      "revId": "2e813c810a3376b01d8abe394020542d182f5c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f08e8743_1f65a914",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 2877,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-05-14T01:33:26Z",
+      "side": 1,
+      "message": "alignment",
+      "range": {
+        "startLine": 2875,
+        "startChar": 17,
+        "endLine": 2877,
+        "endChar": 34
+      },
+      "revId": "2e813c810a3376b01d8abe394020542d182f5c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a862f1b4_a13b5444",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 2904,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-05-14T01:33:26Z",
+      "side": 1,
+      "message": "alignment",
+      "range": {
+        "startLine": 2896,
+        "startChar": 2,
+        "endLine": 2904,
+        "endChar": 51
+      },
+      "revId": "2e813c810a3376b01d8abe394020542d182f5c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "972aca9f_987a635b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 2912,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-05-14T01:33:26Z",
+      "side": 1,
+      "message": "alignment",
+      "range": {
+        "startLine": 2910,
+        "startChar": 16,
+        "endLine": 2912,
+        "endChar": 46
+      },
+      "revId": "2e813c810a3376b01d8abe394020542d182f5c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a20034e1_10b20059",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 2920,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-05-14T01:33:26Z",
+      "side": 1,
+      "message": "alignment",
+      "range": {
+        "startLine": 2916,
+        "startChar": 21,
+        "endLine": 2920,
+        "endChar": 27
+      },
+      "revId": "2e813c810a3376b01d8abe394020542d182f5c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc7c84e_38d4adc5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 2925,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-05-14T01:33:26Z",
+      "side": 1,
+      "message": "alignment",
+      "range": {
+        "startLine": 2921,
+        "startChar": 13,
+        "endLine": 2925,
+        "endChar": 51
+      },
+      "revId": "2e813c810a3376b01d8abe394020542d182f5c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2388e845_dd22ec67",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 2988,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-05-14T01:33:26Z",
+      "side": 1,
+      "message": "alignment",
+      "range": {
+        "startLine": 2984,
+        "startChar": 21,
+        "endLine": 2988,
+        "endChar": 30
+      },
+      "revId": "2e813c810a3376b01d8abe394020542d182f5c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "562ce22e_feff2610",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 2993,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-05-14T01:33:26Z",
+      "side": 1,
+      "message": "alignment",
+      "range": {
+        "startLine": 2990,
+        "startChar": 21,
+        "endLine": 2993,
+        "endChar": 35
+      },
+      "revId": "2e813c810a3376b01d8abe394020542d182f5c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e83d99_feac63d9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 3028,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-05-14T01:33:26Z",
+      "side": 1,
+      "message": "no need",
+      "range": {
+        "startLine": 3028,
+        "startChar": 45,
+        "endLine": 3028,
+        "endChar": 46
+      },
+      "revId": "2e813c810a3376b01d8abe394020542d182f5c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c266837d_c0348ae4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 3048,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-05-14T01:33:26Z",
+      "side": 1,
+      "message": "no need",
+      "range": {
+        "startLine": 3048,
+        "startChar": 45,
+        "endLine": 3048,
+        "endChar": 46
+      },
+      "revId": "2e813c810a3376b01d8abe394020542d182f5c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "183d0148_74464e75",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 3124,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-05-14T01:33:26Z",
+      "side": 1,
+      "message": "if ()",
+      "range": {
+        "startLine": 3124,
+        "startChar": 1,
+        "endLine": 3124,
+        "endChar": 4
+      },
+      "revId": "2e813c810a3376b01d8abe394020542d182f5c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84299a68_d7924b0d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 6047,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-05-14T01:33:26Z",
+      "side": 1,
+      "message": "should disable",
+      "range": {
+        "startLine": 6046,
+        "startChar": 1,
+        "endLine": 6047,
+        "endChar": 34
+      },
+      "revId": "2e813c810a3376b01d8abe394020542d182f5c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ba44606_009ea775",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 6340,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-05-14T01:33:26Z",
+      "side": 1,
+      "message": "It is not the capability of the IC. Refer to MT8188 and define it in dts",
+      "range": {
+        "startLine": 6340,
+        "startChar": 2,
+        "endLine": 6340,
+        "endChar": 28
+      },
+      "revId": "2e813c810a3376b01d8abe394020542d182f5c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
