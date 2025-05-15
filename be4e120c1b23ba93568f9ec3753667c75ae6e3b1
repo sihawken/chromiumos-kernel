@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ddbbd083_73345fe6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-05-15T02:32:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cb229fb_9afef4a7",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 46
+      },
+      "revId": "be4e120c1b23ba93568f9ec3753667c75ae6e3b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65de9f5a_9d3ac566",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-07T07:54:03Z",
       "side": 1,
       "message": "This reimplements code that is present in multiple drivers. Instead, please backport\n```\n09cdda7a60f4 drm/dp: Pull drm_dp_link_power_up/down from Tegra to common drm_dp_helper\n```\nfrom the drm-misc-next branch of the drm-misc tree and use the new common helpers.",
+      "range": {
+        "startLine": 3787,
+        "startChar": 0,
+        "endLine": 3847,
+        "endChar": 1
+      },
+      "revId": "be4e120c1b23ba93568f9ec3753667c75ae6e3b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f101f93_8b93a537",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3847,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-05-15T02:32:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65de9f5a_9d3ac566",
       "range": {
         "startLine": 3787,
         "startChar": 0,
