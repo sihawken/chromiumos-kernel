@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4c5ee7a_6fdd3b05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 61
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-15T14:20:51Z",
+      "side": 1,
+      "message": "## patch set 61\nrevert : CL:6326239, CL:6550357",
+      "revId": "314c635339d36fee4f7bf00cf294b440fc681d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
