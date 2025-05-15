@@ -33,6 +33,24 @@
       "message": "Hi Pin-yen \u0026 Sirius,\nPlease help to squash CL:6550879 into CL:6390016, thanks",
       "revId": "409765065ba59763113ac13de9067aed963c18ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e70fc9e_4963036c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 60
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-15T14:22:34Z",
+      "side": 1,
+      "message": "I will squash CL:6550879 into CL:6390016 in next version",
+      "parentUuid": "8335b9d5_c0a2aa10",
+      "revId": "409765065ba59763113ac13de9067aed963c18ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
