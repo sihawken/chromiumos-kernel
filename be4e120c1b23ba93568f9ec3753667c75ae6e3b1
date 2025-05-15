@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22e4a556_131e3af1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-15T02:51:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ddbbd083_73345fe6",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 46
+      },
+      "revId": "be4e120c1b23ba93568f9ec3753667c75ae6e3b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65de9f5a_9d3ac566",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "65de9f5a_9d3ac566",
+      "range": {
+        "startLine": 3787,
+        "startChar": 0,
+        "endLine": 3847,
+        "endChar": 1
+      },
+      "revId": "be4e120c1b23ba93568f9ec3753667c75ae6e3b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f6b53e6_b5654c26",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3847,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-15T02:51:13Z",
+      "side": 1,
+      "message": "Confirm backported as CL:6539231 and landed.",
+      "parentUuid": "1f101f93_8b93a537",
       "range": {
         "startLine": 3787,
         "startChar": 0,
