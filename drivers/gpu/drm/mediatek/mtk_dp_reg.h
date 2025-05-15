@@ -28,6 +28,9 @@
 #define RG_PROBE_LOW_SEL			BIT(16)
 #define RG_PROBE_LOW_HIGH_SWAP_MASK		BIT(23)
 #define RG_PROBE_LOW_HIGH_SWAP			BIT(23)
+#define DP_TX_TOP_SW2_RESET		0x200c
+#define RG_LS_SW_RST_MASK			BIT(9)
+#define RG_AUX_CK_SW_RST_MASK			BIT(10)
 #define MTK_DP_0034			0x34
 #define DA_XTP_GLB_CKDET_EN_FORCE_VAL		BIT(15)
 #define DA_XTP_GLB_CKDET_EN_FORCE_EN		BIT(14)
@@ -455,10 +458,10 @@
 #define REG_3F44_DP_ENC_P0_3			0x3f44
 #define PHY_PWR_STATE_OW_EN_DP_ENC_P0_3			BIT(2)
 #define PHY_PWR_STATE_OW_EN_DP_ENC_P0_3_MASK		BIT(2)
-#define ALL_POWER_OFF					(0x00 << 3)
-#define BIAS_POWER_ON					(0x01 << 3)
-#define BIAS_AND_PLL_POWER_ON				(0x10 << 3)
-#define ALL_POWER_ON					(0x11 << 3)
+#define ALL_POWER_OFF					(0x0 << 3)
+#define BIAS_POWER_ON					(0x1 << 3)
+#define BIAS_AND_PLL_POWER_ON				(0x2 << 3)
+#define ALL_POWER_ON					(0x3 << 3)
 #define PHY_PWR_STATE_OW_VALUE_DP_ENC_P0_3_MASK		GENMASK(4, 3)
 
 #define REG_3F80_DP_ENC_P0_3			0x3f80
@@ -475,5 +478,8 @@
 
 #define DISP_EDPTX_PWR_RST_B				(1 << 0)
 #define DISP_EDPTX_PWR_CLK_DIS				(1 << 4)
+
+#define DP_PHY_DIG_GLB_PROB_VAL			0x1470
+#define REG_3F40_DP_ENC_P0_3			0x3f40
 
 #endif /*_MTK_DP_REG_H_*/

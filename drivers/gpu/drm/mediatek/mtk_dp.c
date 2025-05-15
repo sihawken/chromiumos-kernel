@@ -464,6 +464,37 @@ static int mtk_dp_update_bits(struct mtk_dp *mtk_dp, u32 offset,
 	return ret;
 }
 
+static u32 mtk_dp_phy_read(struct mtk_dp *mtk_dp, u32 offset)
+{
+	u32 read_val;
+	int ret = 0;
+
+	if(mtk_dp->phy_regs)
+		ret = regmap_read(mtk_dp->phy_regs, offset, &read_val);
+
+	if (ret) {
+		dev_err(mtk_dp->dev, "Failed to read register 0x%x: %d\n",
+			offset, ret);
+		return 0;
+	}
+
+	return read_val;
+}
+
+static int mtk_dp_phy_write(struct mtk_dp *mtk_dp, u32 offset, u32 val)
+{
+	int ret = 0;
+
+	if(mtk_dp->phy_regs)
+		ret = regmap_write(mtk_dp->phy_regs, offset, val);
+
+	if (ret)
+		dev_err(mtk_dp->dev,
+			"Failed to write register 0x%x with value 0x%x\n",
+			offset, val);
+	return ret;
+}
+
 static void mtk_dp_bulk_16bit_write(struct mtk_dp *mtk_dp, u32 offset, u8 *buf,
 				    size_t length)
 {
@@ -1242,6 +1273,52 @@ static void mtk_dp_initialize_aux_settings(struct mtk_dp *mtk_dp)
 	}
 }
 
+static void mtk_edp_phyd_wait_aux_ldo_ready(struct mtk_dp *mtk_dp,
+					    unsigned long wait_us)
+{
+	int ret = 0;
+	u32 val = 0x0;
+	u32 mask = RGS_BG_CORE_EN_READY | RGS_AUX_LDO_EN_READY;
+
+	if (mtk_dp->phy_regs) {
+		ret = regmap_read_poll_timeout(mtk_dp->phy_regs,
+					       DP_PHY_DIG_GLB_STATUS_0,
+					       val, !!(val & mask),
+					       wait_us/100, wait_us);
+	} else {
+		ret = regmap_read_poll_timeout(mtk_dp->regs,
+					       DP_PHY_DIG_GLB_STATUS_0,
+					       val, !!(val & mask),
+					       wait_us/100, wait_us);
+	}
+
+	dev_err(mtk_dp->dev,"bincai %x\n", mtk_dp_read(mtk_dp, DP_TX_TOP_SW2_RESET));
+	dev_err(mtk_dp->dev, "%s DP_PHY_DIG_GLB_STATUS_0=%x\n",
+			__func__, mtk_dp_phy_read(mtk_dp, DP_PHY_DIG_GLB_STATUS_0));
+	dev_err(mtk_dp->dev, "%s DP_TX_TOP_SOFT_PROBE=%x\n",
+			__func__, mtk_dp_read(mtk_dp, DP_TX_TOP_SOFT_PROBE));
+	dev_err(mtk_dp->dev, "%s REG_3F44_DP_ENC_P0_3=%x\n",
+			__func__, mtk_dp_read(mtk_dp, REG_3F44_DP_ENC_P0_3));
+	dev_err(mtk_dp->dev, "%s REG_3FF8_DP_ENC_P0_3=%x\n",
+			__func__, mtk_dp_read(mtk_dp, REG_3FF8_DP_ENC_P0_3));
+	dev_err(mtk_dp->dev, "%s REG_3F40_DP_ENC_P0_3=%x\n",
+			__func__, mtk_dp_read(mtk_dp, REG_3F40_DP_ENC_P0_3));
+	dev_err(mtk_dp->dev, "%s DP_PHY_DIG_GLB_STATUS_0=%x\n",
+			__func__, mtk_dp_phy_read(mtk_dp, DP_PHY_DIG_GLB_STATUS_0));
+	dev_err(mtk_dp->dev, "%s first read 0x130A1470=%x\n",
+			__func__, mtk_dp_phy_read(mtk_dp, DP_PHY_DIG_GLB_PROB_VAL));
+	mtk_dp_phy_write(mtk_dp, 0x1400, 0x56780000);
+	dev_err(mtk_dp->dev, "%s second read 0x130A1470=%x\n",
+			__func__, mtk_dp_phy_read(mtk_dp, DP_PHY_DIG_GLB_PROB_VAL));
+	mtk_dp_phy_write(mtk_dp, 0x1400, 0x56780050);
+	dev_err(mtk_dp->dev, "%s third read 0x130A1470=%x\n",
+			__func__, mtk_dp_phy_read(mtk_dp, DP_PHY_DIG_GLB_PROB_VAL));
+	dev_err(mtk_dp->dev, "%s phyd force 0x1410=%x\n",
+			__func__, mtk_dp_phy_read(mtk_dp, 0x1410));
+	if (ret)
+		dev_err(mtk_dp->dev, "%s AUX not ready\n", __func__);
+}
+
 static void mtk_dp_initialize_digital_settings(struct mtk_dp *mtk_dp)
 {
 	mtk_dp_update_bits(mtk_dp, MTK_DP_ENC0_P0_304C,
@@ -1273,6 +1350,24 @@ static void mtk_dp_initialize_digital_settings(struct mtk_dp *mtk_dp)
 		mtk_dp_update_bits(mtk_dp, REG_3F80_DP_ENC_P0_3,
 				   0, PSR_PATGEN_AVT_EN_FLDMASK);
 		/* phy D enable */
+		mtk_dp_update_bits(mtk_dp, REG_3F44_DP_ENC_P0_3,
+				   PHY_PWR_STATE_OW_EN_DP_ENC_P0_3,
+				   PHY_PWR_STATE_OW_EN_DP_ENC_P0_3_MASK);
+		mtk_dp_update_bits(mtk_dp, REG_3F44_DP_ENC_P0_3,
+				   ALL_POWER_ON,
+				   PHY_PWR_STATE_OW_VALUE_DP_ENC_P0_3_MASK);
+		mtk_dp_update_bits(mtk_dp, DP_TX_TOP_SW2_RESET,
+				   0, RG_LS_SW_RST_MASK);
+		mtk_dp_update_bits(mtk_dp, DP_TX_TOP_SW2_RESET,
+				   0, RG_AUX_CK_SW_RST_MASK);
+		mtk_dp_update_bits(mtk_dp, DP_TX_TOP_SW2_RESET,
+				   RG_LS_SW_RST_MASK, RG_LS_SW_RST_MASK);
+		mtk_dp_update_bits(mtk_dp, DP_TX_TOP_SW2_RESET,
+				   RG_AUX_CK_SW_RST_MASK, RG_AUX_CK_SW_RST_MASK);
+		mtk_edp_phyd_wait_aux_ldo_ready(mtk_dp, 100000);
+		mtk_dp_update_bits(mtk_dp, REG_3F44_DP_ENC_P0_3,
+				   0, PHY_PWR_STATE_OW_EN_DP_ENC_P0_3_MASK);
+
 		mtk_dp_update_bits(mtk_dp, REG_3FF8_DP_ENC_P0_3,
 				   PHY_STATE_W_1_DP_ENC_P0_3,
 				   PHY_STATE_W_1_DP_ENC_P0_3_MASK);
@@ -1310,30 +1405,6 @@ static void mtk_dp_digital_sw_reset(struct mtk_dp *mtk_dp)
 	mtk_dp_update_bits(mtk_dp, MTK_DP_TRANS_P0_340C,
 			   0, DP_TX_TRANSMITTER_4P_RESET_SW_DP_TRANS_P0);
 }
-
-static void mtk_edp_phyd_wait_aux_ldo_ready(struct mtk_dp *mtk_dp,
-					    unsigned long wait_us)
-{
-	int ret = 0;
-	u32 val = 0x0;
-	u32 mask = RGS_BG_CORE_EN_READY | RGS_AUX_LDO_EN_READY;
-
-	if (mtk_dp->phy_regs) {
-		ret = regmap_read_poll_timeout(mtk_dp->phy_regs,
-					       DP_PHY_DIG_GLB_STATUS_0,
-					       val, !!(val & mask),
-					       wait_us/100, wait_us);
-	} else {
-		ret = regmap_read_poll_timeout(mtk_dp->regs,
-					       DP_PHY_DIG_GLB_STATUS_0,
-					       val, !!(val & mask),
-					       wait_us/100, wait_us);
-	}
-
-	if (ret)
-		dev_err(mtk_dp->dev, "%s AUX not ready\n", __func__);
-}
-
 
 static void mtk_dp_set_lanes(struct mtk_dp *mtk_dp, int lanes)
 {
