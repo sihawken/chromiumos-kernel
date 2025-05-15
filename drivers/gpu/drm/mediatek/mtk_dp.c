@@ -1318,6 +1318,15 @@ static void mtk_edp_phyd_wait_aux_ldo_ready(struct mtk_dp *mtk_dp,
 	u32 val = 0x0;
 	u32 mask = RGS_BG_CORE_EN_READY | RGS_AUX_LDO_EN_READY;
 
+	mtk_dp_update_bits(mtk_dp, DP_TX_TOP_SW2_RESET,
+		   0, RG_LS_SW_RST_MASK);
+	mtk_dp_update_bits(mtk_dp, DP_TX_TOP_SW2_RESET,
+		   0, RG_AUX_CK_SW_RST_MASK);
+	udelay(10);
+	mtk_dp_update_bits(mtk_dp, DP_TX_TOP_SW2_RESET,
+		   1, RG_LS_SW_RST_MASK);
+	mtk_dp_update_bits(mtk_dp, DP_TX_TOP_SW2_RESET,
+		   1, RG_AUX_CK_SW_RST_MASK);
 	if (mtk_dp->phy_regs) {
 		ret = regmap_read_poll_timeout(mtk_dp->phy_regs,
 					       DP_PHY_DIG_GLB_STATUS_0,
