@@ -41,6 +41,13 @@ struct typec_partner {
 
 	struct usb_power_delivery	*pd;
 
+	unsigned long altmodes;
+	struct work_struct mode_selection_work;
+	int mode_selection_sequence[TYPEC_ALTMODE_MAX];
+	int altmode_results[TYPEC_ALTMODE_MAX];
+	int active_mode;
+	struct mutex ms_lock;
+
 	void (*attach)(struct typec_partner *partner, struct device *dev);
 	void (*deattach)(struct typec_partner *partner, struct device *dev);
 };
