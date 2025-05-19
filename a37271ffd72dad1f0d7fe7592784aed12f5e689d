@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53df2d2d_6ac54dfa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-19T10:56:14Z",
+      "side": 1,
+      "message": "```suggestion\nCHROMIUM: config: mt8196: enable mmdvfs\n```",
+      "revId": "a37271ffd72dad1f0d7fe7592784aed12f5e689d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
