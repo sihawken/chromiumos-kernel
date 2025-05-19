@@ -13,7 +13,7 @@
 #if !defined(_TRACE_MTK_INTERCONNECT_H) || defined(TRACE_HEADER_MULTI_READ)
 #define _TRACE_MTK_INTERCONNECT_H
 
-#include <soc/mediatek/mtk_interconnect/mtk-interconnect.h>
+#include <soc/mediatek/mtk-interconnect.h>
 #include <linux/tracepoint.h>
 
 TRACE_EVENT(mtk_icc_set_bw,
