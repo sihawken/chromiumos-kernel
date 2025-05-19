@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9448430_071e1ce4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 62
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-19T13:06:35Z",
+      "side": 1,
+      "message": "## patch set 62\n1) rebase to CL:6551284\n2) remove CLs to fix regression issue:\nCL:6552596, CL:6552616, CL:655037, CL:6326239\n3) remove unresolved comments for dp:\nCL:6299680, CL:6441663, CL:6253460\n4) fix conflict issues: CL:6420113\n5) audio: remove RT9123 driver: CL:6390016",
+      "revId": "73d8d3f19eb5468f32cb955f0b0ac0cb50df2130",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
