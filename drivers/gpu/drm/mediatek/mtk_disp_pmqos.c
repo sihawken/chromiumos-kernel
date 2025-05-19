@@ -220,10 +220,6 @@ void mtk_disp_pmqos_set_mmclk_by_pixclk(struct device *dev, int crtc_id, unsigne
 			mtk_disp_pmqos_set_mmclk(dev, crtc_id, i + 1, caller);
 			return;
 		}
-		if (freq == priv->freq_steps[i]) {
-			mtk_disp_pmqos_set_mmclk(dev, crtc_id, i, caller);
-			return;
-		}
 	}
 	mtk_disp_pmqos_set_mmclk(dev, crtc_id, 0, caller);
 }

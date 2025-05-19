@@ -429,6 +429,7 @@ static int mtk_dpc_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct mtk_dpc *priv;
 	struct resource *res;
+	int ret;
 
 	dev_dbg(dev, "%s probe start", __func__);
 	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
@@ -440,18 +441,24 @@ static int mtk_dpc_probe(struct platform_device *pdev)
 	priv->regs = devm_ioremap_resource(dev, res);
 	if (IS_ERR(priv->regs)) {
 		dev_err(dev, "failed to ioremap exdma\n");
-		return PTR_ERR(priv->regs);
+		ret = PTR_ERR(priv->regs);
+		goto free_priv;
 	}
 
 	mutex_init(&priv->dvfs_bw.lock);
 	platform_set_drvdata(pdev, priv);
 	if (dpc_mmdvfs_get_avail_freq(dev) < 0) {
 		dev_err(dev, "fail to get opp table");
-		return -EINVAL;
+		ret = -EINVAL;
+		goto free_priv;
 	}
 	pm_runtime_enable(dev);
 
 	return 0;
+
+free_priv:
+	devm_kfree(dev, priv);
+	return ret;
 }
 
 static int mtk_dpc_remove(struct platform_device *pdev)
