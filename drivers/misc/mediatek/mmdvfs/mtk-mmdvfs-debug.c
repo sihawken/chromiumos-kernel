@@ -67,14 +67,10 @@ struct mtk_mmdebug_dev {
 	/* MMDVFS_DBG_VER3 */
 	u32 use_v3_pwr;
 
-	/* regulator and fmeter */
+	/* regulator */
 	struct regulator *reg_vcore;
 	struct regulator *reg_vmm;
 	struct regulator *reg_vdisp;
-	u8 fmeter_count;
-	u8 *fmeter_id;
-	u8 *fmeter_type;
-	u32 clk_count;
 	struct notifier_block mmdebug_nb;
 
 	/* user & power id mapping*/
@@ -173,7 +169,6 @@ void mmdvfs_debug_status_dump(struct seq_file *file)
 		return;
 
 	spin_lock_irqsave(&mmdebug_dev->lock, flags);
-	/* MMDVFS_DBG_VER1 */
 	mmdvfs_debug_dump_line(file, "VER1: mux controlled by vcore regulator:");
 
 	if (mmdebug_dev->rec[mmdebug_dev->rec_cnt].sec)
@@ -189,7 +184,6 @@ void mmdvfs_debug_status_dump(struct seq_file *file)
 
 	spin_unlock_irqrestore(&mmdebug_dev->lock, flags);
 
-	/* MMDVFS_DBG_VER3 */
 	if (!MEM_BASE)
 		return;
 
@@ -599,56 +593,6 @@ static int mmdvfs_debug_mmdebug_cb(struct notifier_block *nb, unsigned long acti
 	return 0;
 }
 
-static int mmdvfs_debug_parse_fmeter(struct mtk_mmdebug_dev *mmdebug_dev)
-{
-	struct device *dev = mmdebug_dev->dev;
-	int ret;
-
-	ret = of_property_count_u8_elems(mmdebug_dev->dev->of_node, "fmeter-id");
-	if (ret < 0) {
-		mtk_mmdebug_err(dev, "count_elems fmeter-id failed:%d", ret);
-		return 0;
-	}
-	mmdebug_dev->fmeter_count = ret;
-
-	mmdebug_dev->fmeter_id = kcalloc(mmdebug_dev->fmeter_count,
-					 sizeof(*mmdebug_dev->fmeter_id), GFP_KERNEL);
-	if (!mmdebug_dev->fmeter_id)
-		goto err;
-
-	ret = of_property_read_u8_array(mmdebug_dev->dev->of_node, "fmeter-id",
-					mmdebug_dev->fmeter_id,
-					mmdebug_dev->fmeter_count);
-	if (ret) {
-		mtk_mmdebug_err(dev, "read_array fmeter-id failed:%d", ret);
-		return ret;
-	}
-
-	mmdebug_dev->fmeter_type = kcalloc(mmdebug_dev->fmeter_count,
-					   sizeof(*mmdebug_dev->fmeter_type), GFP_KERNEL);
-	if (!mmdebug_dev->fmeter_type)
-		goto err;
-
-	ret = of_property_read_u8_array(mmdebug_dev->dev->of_node, "fmeter-type",
-					mmdebug_dev->fmeter_type, mmdebug_dev->fmeter_count);
-	if (ret)
-		mtk_mmdebug_err(dev, "read_array fmeter-type failed:%d", ret);
-
-	return ret;
-
-err:
-	if (!mmdebug_dev->fmeter_id) {
-		kfree(mmdebug_dev->fmeter_id);
-		mmdebug_dev->fmeter_id = NULL;
-	}
-	if (!mmdebug_dev->fmeter_type) {
-		kfree(mmdebug_dev->fmeter_type);
-		mmdebug_dev->fmeter_type = NULL;
-	}
-
-	return ret;
-}
-
 static int mmdvfs_debug_probe(struct platform_device *pdev)
 {
 	struct mtk_mmdebug_dev *mmdebug_dev;
@@ -710,8 +654,6 @@ static int mmdvfs_debug_probe(struct platform_device *pdev)
 	of_property_read_u32(mmdebug_dev->dev->of_node, "release-step0",
 			     &mmdebug_dev->release_step0);
 
-	ret = mmdvfs_debug_parse_fmeter(mmdebug_dev);
-
 	ret = of_property_read_u32(mmdebug_dev->dev->of_node, "use-v3-pwr",
 				   &mmdebug_dev->use_v3_pwr);
 	if (mmdebug_dev->debug_version & MMDVFS_DBG_VER3) {
@@ -727,10 +669,6 @@ static int mmdvfs_debug_remove(struct platform_device *pdev)
 {
 	struct mtk_mmdebug_dev *mmdebug_dev = mtk_mmdebug_get_drv_data();
 
-	if (mmdebug_dev->fmeter_id)
-		kfree(mmdebug_dev->fmeter_id);
-	if (mmdebug_dev->fmeter_type)
-		kfree(mmdebug_dev->fmeter_type);
 	kfree(mmdebug_dev);
 	return 0;
 }
