@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f9b3bf6_9d0e5693",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-20T08:25:48Z",
+      "side": 0,
+      "message": "Just want to confirm this is intended to be dropped",
+      "revId": "ea6100e0c2c1dcffdf97bf4d016274b86c9284f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
