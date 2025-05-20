@@ -946,10 +946,6 @@
 		compatible = "arm,physical-memory-group-manager";
 	};
 
-	mmqos-wrapper {
-		compatible = "mediatek,mt8196-mmqos-wrapper";
-	};
-
 	opp_table_disp: opp-table-disp {
 		compatible = "operating-points-v2";
 
