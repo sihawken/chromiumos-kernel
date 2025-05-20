@@ -235,6 +235,7 @@ static int tbt_altmode_vdm(struct typec_altmode *alt,
 				data.cable_mode = tbt->plug[TYPEC_PLUG_SOP_P]->vdo;
 
 			typec_altmode_notify(alt, TYPEC_STATE_MODAL, &data);
+			typec_mode_selection_complete(alt, 0);
 			break;
 		case CMD_EXIT_MODE:
 			if (tbt->plug[TYPEC_PLUG_SOP_PP])
