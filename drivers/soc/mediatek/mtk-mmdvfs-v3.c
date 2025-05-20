@@ -1058,7 +1058,7 @@ int mtk_mmdvfs_v3_set_force_step(const u16 pwr_idx,
 
 	last = &mmdvfs_dev->last_force_step[pwr_idx];
 
-	if (*last == opp)
+	if (*last == opp || (*last < 0 && opp < 0))
 		return 0;
 
 	mtk_mmdvfs_enable_vcp(true, VCP_PWR_USR_MMDVFS_FORCE);
@@ -2089,7 +2089,8 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 				 "user:%u %s target:%s mux:%u name:%s target:%s freq:%u num:%u",
 				 mmdvfs_dev->mmdvfs_user[i].id, mmdvfs_dev->mmdvfs_user[i].name,
 				 mmdvfs_dev->mmdvfs_user[i].target_name,
-				 mmdvfs_dev->mmdvfs_mux[user_target_id].id, mmdvfs_dev->mmdvfs_mux[user_target_id].name,
+				 mmdvfs_dev->mmdvfs_mux[user_target_id].id,
+				 mmdvfs_dev->mmdvfs_mux[user_target_id].name,
 				 mmdvfs_dev->mmdvfs_mux[user_target_id].target_name,
 				 mmdvfs_dev->mmdvfs_mux[user_target_id].freq_num,
 				 mmdvfs_dev->mmdvfs_mux[user_target_id].user_num);
