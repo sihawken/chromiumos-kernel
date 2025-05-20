@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b856ba36_db92b5fb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-obiwan.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2025-05-20T08:33:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dd00cb6_a4e12bdc",
+      "revId": "ffaa4bc3feb2c4ca81d86abbc74493078bee8d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a35f894c_944ce043",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b6fabdb_721461ea",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-obiwan.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2025-05-20T08:33:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a35f894c_944ce043",
+      "revId": "ffaa4bc3feb2c4ca81d86abbc74493078bee8d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ef57c35_2aa27470",
@@ -48,6 +84,30 @@
       "writtenOn": "2025-05-20T07:50:42Z",
       "side": 1,
       "message": "Nodes should be in order of their addresses, i.e. `touchscreen@10` should come before `touchscreen@24`.",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 3
+      },
+      "revId": "ffaa4bc3feb2c4ca81d86abbc74493078bee8d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "353d627a_c2805336",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-obiwan.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2025-05-20T08:33:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ef57c35_2aa27470",
       "range": {
         "startLine": 106,
         "startChar": 0,
