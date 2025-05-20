@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55ad53b4_008a2907",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 85
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T11:50:56Z",
+      "side": 1,
+      "message": "`CHROMIUM: arm64: dts: mediatek: mt8196: `",
+      "revId": "5d367b515e2a66b955ae4357f96dbceb526466d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f07e8b17_3058a194",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 85
+      },
+      "lineNbr": 3204,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T11:50:56Z",
+      "side": 1,
+      "message": "Fix indentation (align `\u0026`).",
+      "revId": "5d367b515e2a66b955ae4357f96dbceb526466d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d8bed7d_da9a7a84",
+        "filename": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T11:50:56Z",
+      "side": 1,
+      "message": "Drop unrelated changes in the drivers in this patch. You should squash them to the driver patch if needed.",
+      "revId": "5d367b515e2a66b955ae4357f96dbceb526466d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
