@@ -517,7 +517,16 @@ static struct iommu_domain *mtk_iommu_domain_alloc(unsigned type)
 
 static void mtk_iommu_domain_free(struct iommu_domain *domain)
 {
-	kfree(to_mtk_domain(domain));
+	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
+	struct mtk_iommu_bank_data *bank = dom->bank;
+
+	if (bank->m4u_dom) {
+		free_io_pgtable_ops(bank->m4u_dom->iop);
+		bank->m4u_dom = NULL;
+	}
+	devm_free_irq(bank->pdev, bank->irq, bank);
+
+	kfree(dom);
 }
 
 static int mtk_iommu_attach_device(struct iommu_domain *domain,
@@ -689,12 +698,39 @@ static struct iommu_device *mtk_iommu_probe_device(struct device *dev)
 	return &data->iommu;
 }
 
+static int mtk_iommu_get_group_id(struct device *dev)
+{
+	struct mtk_iommu_data *data = dev_iommu_priv_get(dev);
+	unsigned int bankid, groupid;
+	struct list_head *hw_list;
+	int regionid;
+
+	hw_list = data->hw_list;
+	if (!hw_list)
+		return -EINVAL;
+
+	data = mtk_iommu_get_frst_data(hw_list);
+	if (!data)
+		return -EINVAL;
+
+	regionid = mtk_iommu_get_iova_region_id(dev, data->plat_data);
+	if (regionid < 0)
+		return regionid;
+
+	bankid = mtk_iommu_get_bank_id(dev, data->plat_data);
+	groupid = bankid ? bankid : regionid;
+
+	return groupid;
+}
+
 static void mtk_iommu_release_device(struct device *dev)
 {
 	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(dev);
 	struct mtk_iommu_data *data;
 	struct device *larbdev;
 	unsigned int larbid;
+	struct iommu_group *group;
+	int groupid;
 
 	if (!fwspec || fwspec->ops != &mtk_iommu_ops)
 		return;
@@ -707,6 +743,17 @@ static void mtk_iommu_release_device(struct device *dev)
 		device_link_remove(dev, larbdev);
 	}
 
+	groupid = mtk_iommu_get_group_id(dev);
+	if (groupid < 0)
+		return;
+
+	mutex_lock(&data->mutex);
+	group = data->m4u_group[groupid];
+	atomic_dec(&data->ref_cnt[groupid]);
+	if (atomic_read(&data->ref_cnt[groupid]) == 0)
+		data->m4u_group[groupid] = NULL;
+	mutex_unlock(&data->mutex);
+
 	iommu_fwspec_free(dev);
 }
 
@@ -715,32 +762,33 @@ static struct iommu_group *mtk_iommu_device_group(struct device *dev)
 	struct mtk_iommu_data *c_data = dev_iommu_priv_get(dev), *data;
 	struct list_head *hw_list = c_data->hw_list;
 	struct iommu_group *group;
-	unsigned int bankid, groupid;
-	int regionid;
+	int groupid;
 
 	data = mtk_iommu_get_frst_data(hw_list);
 	if (!data)
 		return ERR_PTR(-ENODEV);
 
-	regionid = mtk_iommu_get_iova_region_id(dev, data->plat_data);
-	if (regionid < 0)
-		return ERR_PTR(regionid);
-	bankid = mtk_iommu_get_bank_id(dev, data->plat_data);
-
 	/*
 	 * If the bank function is enabled, each a bank is a iommu group/domain.
 	 * otherwise, each a iova region is a iommu group/domain.
 	 */
-	groupid = bankid ? bankid : regionid;
+	groupid = mtk_iommu_get_group_id(dev);
+	if (groupid < 0)
+		return ERR_PTR(groupid);
+
 	mutex_lock(&data->mutex);
 	group = data->m4u_group[groupid];
 	if (!group) {
 		group = iommu_group_alloc();
-		if (!IS_ERR(group))
-			data->m4u_group[groupid] = group;
+		if (IS_ERR(group))
+			goto release_lock;
+		data->m4u_group[groupid] = group;
 	} else {
 		iommu_group_ref_get(group);
 	}
+	atomic_inc(&data->ref_cnt[groupid]);
+
+release_lock:
 	mutex_unlock(&data->mutex);
 	return group;
 }
