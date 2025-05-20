@@ -33,6 +33,14 @@
 #include <crypto/hash.h>
 #include <drm/display/drm_hdcp_helper.h>
 
+#define ITE61620_DEBUG_ON
+
+#ifdef ITE61620_DEBUG_ON
+        #define ITE61620_DEBUG(fmt, args...)        printk("HDMI_TEST <ITE61620> [%d] [%s]"fmt"\n",__LINE__, __func__, ##args)
+#else
+        #define ITE61620_DEBUG(fmt, ...)
+#endif
+
 #define EDID_R_BURST_NUM 16
 #define DDC_FIFO_DEPTH 32
 
@@ -2893,6 +2901,8 @@ static int it61620_probe(struct i2c_client *client)
 	struct it61620 *it61620;
 	int ret = 0;
 
+	ITE61620_DEBUG("start!");
+
 	it61620 = devm_kzalloc(dev, sizeof(*it61620), GFP_KERNEL);
 	if (!it61620)
 		return -ENOMEM;
@@ -2978,6 +2988,8 @@ static int it61620_probe(struct i2c_client *client)
 		dev_err(it61620->dev, "failed to attach to DSI host: %d", ret);
 		return ret;
 	}
+
+	ITE61620_DEBUG("end!");
 
 	return 0;
 }
