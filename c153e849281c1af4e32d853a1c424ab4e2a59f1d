@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7566863_54551717",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-obiwan.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-20T08:49:47Z",
+      "side": 1,
+      "message": "The label references should also be ordered alphabetically. So `\u0026ap_i2c_tchpad` comes before `\u0026i2c2`, which comes before `\u0026spi1`, etc..",
+      "revId": "c153e849281c1af4e32d853a1c424ab4e2a59f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
