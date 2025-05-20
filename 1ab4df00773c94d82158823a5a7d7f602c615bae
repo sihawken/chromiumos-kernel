@@ -1,0 +1,236 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aafb4eda_938ddfdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T22:23:29Z",
+      "side": 1,
+      "message": "The patch generally looks good to me. But I\u0027m not familiar with interconnect framework.\n@wenst@chromium.org, could you help review if the design and usage of this patch looks good to you? Thanks.",
+      "revId": "1ab4df00773c94d82158823a5a7d7f602c615bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb794589_1cbd5ea0",
+        "filename": "drivers/misc/mediatek/mtk-interconnect/Makefile",
+        "patchSetId": 10
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T22:23:29Z",
+      "side": 1,
+      "message": "I think it\u0027s not needed?",
+      "fixSuggestions": [
+        {
+          "fixId": "208616c9_e275c33c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/mediatek/mtk-interconnect/Makefile",
+              "range": {
+                "startLine": 3,
+                "startChar": 0,
+                "endLine": 4,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "1ab4df00773c94d82158823a5a7d7f602c615bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa054fc4_2b375613",
+        "filename": "drivers/misc/mediatek/mtk-interconnect/core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T22:23:29Z",
+      "side": 1,
+      "message": "redundant space",
+      "fixSuggestions": [
+        {
+          "fixId": "4b51daad_394f3251",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/mediatek/mtk-interconnect/core.c",
+              "range": {
+                "startLine": 238,
+                "startChar": 0,
+                "endLine": 240,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tv2_cal_w_avg \u003d node-\u003ev2_avg_w_bw - path-\u003eold_avg_bw + avg_bw;\n\t\t\tv2_cal_w_peak \u003d node-\u003ev2_peak_w_bw - path-\u003eold_peak_bw + normalize_peak;\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/mtk-interconnect/core.c",
+              "range": {
+                "startLine": 243,
+                "startChar": 0,
+                "endLine": 245,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tv2_cal_r_avg \u003d node-\u003ev2_avg_r_bw - path-\u003eold_avg_bw + avg_bw;\n\t\t\tv2_cal_r_peak \u003d node-\u003ev2_peak_r_bw - path-\u003eold_peak_bw + normalize_peak;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1ab4df00773c94d82158823a5a7d7f602c615bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f1e3646_af99d9ee",
+        "filename": "drivers/misc/mediatek/mtk-interconnect/core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T22:23:29Z",
+      "side": 1,
+      "message": "Perhaps move inside `if` block",
+      "fixSuggestions": [
+        {
+          "fixId": "269cbfaf_46567e56",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/mediatek/mtk-interconnect/core.c",
+              "range": {
+                "startLine": 715,
+                "startChar": 0,
+                "endLine": 715,
+                "endChar": 0
+              },
+              "replacement": "\t\tkfree(node);\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/mtk-interconnect/core.c",
+              "range": {
+                "startLine": 717,
+                "startChar": 0,
+                "endLine": 719,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "1ab4df00773c94d82158823a5a7d7f602c615bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b0e99c9_40d90a8e",
+        "filename": "drivers/misc/mediatek/mtk-interconnect/core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T22:23:29Z",
+      "side": 1,
+      "message": "Missing braces for outer `for`",
+      "fixSuggestions": [
+        {
+          "fixId": "b4a3724b_a4274a1a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/mediatek/mtk-interconnect/core.c",
+              "range": {
+                "startLine": 804,
+                "startChar": 0,
+                "endLine": 805,
+                "endChar": 0
+              },
+              "replacement": "\tfor (slot \u003d 0; slot \u003c src-\u003enum_links; slot++) {\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/mtk-interconnect/core.c",
+              "range": {
+                "startLine": 807,
+                "startChar": 0,
+                "endLine": 807,
+                "endChar": 0
+              },
+              "replacement": "\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1ab4df00773c94d82158823a5a7d7f602c615bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "316c3bb3_459c188d",
+        "filename": "drivers/misc/mediatek/mtk-interconnect/core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T22:23:29Z",
+      "side": 1,
+      "message": "`dev_warn`",
+      "fixSuggestions": [
+        {
+          "fixId": "95ea9d91_e74c5983",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/mediatek/mtk-interconnect/core.c",
+              "range": {
+                "startLine": 898,
+                "startChar": 0,
+                "endLine": 900,
+                "endChar": 0
+              },
+              "replacement": "\t\tdev_warn(provider-\u003edev,\n\t\t\t \"interconnect provider still has %d users\\n\",\n\t\t\t provider-\u003eusers);\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/mtk-interconnect/core.c",
+              "range": {
+                "startLine": 906,
+                "startChar": 0,
+                "endLine": 907,
+                "endChar": 0
+              },
+              "replacement": "\t\tdev_warn(provider-\u003edev, \"interconnect provider still has nodes\\n\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1ab4df00773c94d82158823a5a7d7f602c615bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
