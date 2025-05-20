@@ -1220,13 +1220,10 @@
 	mmdvfs_debug: mmdvfs-debug {
 		compatible = "mediatek,mmdvfs-debug";
 		debug-version = <2>; /* OR operation of (1 << MMDVFS_DBG_VERx) */
-		fmeter-id =	/bits/ 8 <22 23 27 15  9  7  8 11 12 20 21>;
-		fmeter-type =	/bits/ 8 < 5  5  5  5  5  5  5  5  5  5  5>;
-		vcore-supply = <&mt6316_8_vbuck1>;
-		vmm-pmic-supply = <&mt6363_vbuck2>;
-		vdisp-pmic-supply = <&mt6363_vbuck1>;
-		mediatek,met-freerun;
 		mediatek,mmdebug = <&mmdebug>;
+		vcore-supply = <&mt6316_8_vbuck1>;
+		vdisp-pmic-supply = <&mt6363_vbuck1>;
+		vmm-pmic-supply = <&mt6363_vbuck2>;
 	};
 
 	mmdebug: mmdebug-vcp {
