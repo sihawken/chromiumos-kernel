@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e588831_a0c46ebc",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-05-20T07:13:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cee705b5_1f38b73b",
+      "revId": "ea27bcf94bdc20a75452de0aebce7be7a492aaff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8b52abd_88405d79",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-05-19T10:46:27Z",
       "side": 1,
       "message": "Is it intended to enable this IRQ in secure flow?",
+      "revId": "ea27bcf94bdc20a75452de0aebce7be7a492aaff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceb6bbdf_a72d2aac",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-05-20T07:13:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8b52abd_88405d79",
       "revId": "ea27bcf94bdc20a75452de0aebce7be7a492aaff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
