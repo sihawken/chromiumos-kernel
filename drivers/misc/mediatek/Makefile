@@ -2,3 +2,6 @@
 
 obj-$(CONFIG_MTK_CM_MGR) += cm_mgr/
 obj-$(CONFIG_MTK_SLBC) += slbc/
+obj-$(CONFIG_MTK_MMDVFS) += mmdvfs/
+obj-$(CONFIG_MTK_MMDEBUG) += mmdebug/
+obj-$(CONFIG_INTERCONNECT_MTK_EXTENSION) += mtk-interconnect/
