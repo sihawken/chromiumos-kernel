@@ -189,6 +189,7 @@
 #define MT8189_MUTEX_MOD_DISP_WDMA1		26
 #define MT8189_MUTEX_MOD_DISP_PWM0		27
 #define MT8189_MUTEX_MOD_DISP_PWM1		28
+#define MT8189_MUTEX_MOD_ALL			0xff
 
 #define MT8189_MUTEX_SOF_SINGLE_MODE		0
 #define MT8189_MUTEX_SOF_DSI0			1
@@ -624,10 +625,15 @@ static const unsigned int mt8189_mutex_mod[DDP_COMPONENT_ID_MAX] = {
 	[DDP_COMPONENT_DITHER1] = MT8189_MUTEX_MOD_DISP_DITHER1,
 	[DDP_COMPONENT_MERGE0] = MT8189_MUTEX_MOD_DISP_VPP_MERGE0,
 	[DDP_COMPONENT_DSC0] = MT8189_MUTEX_MOD_DISP_DSC_WRAP0_CORE0,
+	[DDP_COMPONENT_DSC1] = MT8189_MUTEX_MOD_DISP_DSC_WRAP0_CORE1,
+	//[DDP_COMPONENT_DP_INTF0] = MT8189_MUTEX_MOD_DISP_DP_INTF0,
 	[DDP_COMPONENT_DVO0] = MT8189_MUTEX_MOD_DISP_DVO0,
+	[DDP_COMPONENT_DVO1] = MT8189_MUTEX_MOD_DISP_DP_INTF0,
 	[DDP_COMPONENT_DSI0] = MT8189_MUTEX_MOD_DISP_DSI0,
 	[DDP_COMPONENT_WDMA0] = MT8189_MUTEX_MOD_DISP_WDMA0,
 	[DDP_COMPONENT_PWM0] = MT8189_MUTEX_MOD_DISP_PWM0,
+	[DDP_COMPONENT_COMP0_OUT_CB4] = MT8189_MUTEX_MOD_ALL,
+	[DDP_COMPONENT_COMP0_OUT_CB5] = MT8189_MUTEX_MOD_ALL,
 	[MT8189_MUTEX_MOD_DISP_PWM1] = MT8189_MUTEX_MOD_DISP_PWM1,
 };
 
@@ -963,6 +969,7 @@ static const struct mtk_mutex_data mt8189_mutex_driver_data = {
 	.mutex_sof = mt8189_mutex_sof,
 	.mutex_mod_reg = MT8189_DISP_MUTEX0_MOD0,
 	.mutex_sof_reg = MT8189_DISP_MUTEX0_SOF,
+	.need_sof_mod = true,
 };
 
 static const struct mtk_mutex_data mt8192_mutex_driver_data = {
@@ -1073,6 +1080,7 @@ void mtk_mutex_write_comp_sof(struct mtk_mutex *mutex,
 		sof_id = MUTEX_SOF_DPI1;
 		break;
 	case DDP_COMPONENT_DP_INTF0:
+	case DDP_COMPONENT_DVO1:
 		sof_id = MUTEX_SOF_DP_INTF0;
 		break;
 	case DDP_COMPONENT_DP_INTF1:
@@ -1123,6 +1131,7 @@ void mtk_mutex_add_comp(struct mtk_mutex *mutex,
 		sof_id = MUTEX_SOF_DPI1;
 		break;
 	case DDP_COMPONENT_DP_INTF0:
+	case DDP_COMPONENT_DVO1:
 		sof_id = MUTEX_SOF_DP_INTF0;
 		break;
 	case DDP_COMPONENT_DP_INTF1:
@@ -1191,6 +1200,7 @@ void mtk_mutex_remove_comp(struct mtk_mutex *mutex,
 		sof_id = MUTEX_SOF_DPI1;
 		break;
 	case DDP_COMPONENT_DP_INTF0:
+	case DDP_COMPONENT_DVO1:
 		sof_id = MUTEX_SOF_DP_INTF0;
 		break;
 	case DDP_COMPONENT_DP_INTF1:

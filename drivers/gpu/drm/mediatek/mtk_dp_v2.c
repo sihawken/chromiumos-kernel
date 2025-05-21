@@ -686,6 +686,9 @@ static bool mtk_dp_aux_write_dpcd_v2(struct mtk_dp *mtk_dp, u8 cmd,
 	bool ret = true;
 	size_t i;
 
+	if (dpcd_addr == 0xa00)
+		return false;
+
 	for (i = 0; i + DP_AUX_MAX_PAYLOAD_BYTES <= length; i += DP_AUX_MAX_PAYLOAD_BYTES) {
 		ret &= mtk_dp_aux_write_bytes_v2(mtk_dp, cmd, dpcd_addr + i,
 						DP_AUX_MAX_PAYLOAD_BYTES,

@@ -104,6 +104,7 @@ void mtk_dsi_get_dsc_info(struct device *dev, struct dsc_info *dsc_info);
 
 void mtk_dvo_start(struct device *dev);
 void mtk_dvo_stop(struct device *dev);
+unsigned int mtk_dvo_encoder_index(struct device *dev);
 
 int mtk_gamma_clk_enable(struct device *dev);
 void mtk_gamma_clk_disable(struct device *dev);

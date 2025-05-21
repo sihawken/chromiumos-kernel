@@ -669,6 +669,15 @@ void mtk_dvo_stop(struct device *dev)
 	mtk_dvo_power_off(dvo);
 }
 
+unsigned int mtk_dvo_encoder_index(struct device *dev)
+{
+	struct mtk_dvo *dvo = dev_get_drvdata(dev);
+	unsigned int encoder_index = drm_encoder_index(&dvo->encoder);
+
+	dev_dbg(dev, "encoder index:%d\n", encoder_index);
+	return encoder_index;
+}
+
 static int mtk_dvo_bind(struct device *dev, struct device *master, void *data)
 {
 	struct mtk_dvo *dvo = dev_get_drvdata(dev);
@@ -876,6 +885,7 @@ static int mtk_dvo_probe(struct platform_device *pdev)
 			dev_err(dev, "[DPTX] fail to find next bridge\n");
 			return -EPROBE_DEFER;
 		}
+
 	}
 	dev_dbg(dev, "Found bridge node: %pOF\n", dvo->next_bridge->of_node);
 
