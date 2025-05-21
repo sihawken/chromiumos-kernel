@@ -33,6 +33,23 @@
       "message": "8) add gpu avs dts: CL:6140080",
       "revId": "e7578f3401d7bf56af5fd2b0782adaa917fb4721",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc55fd1_5a24909f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 64
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2025-05-21T07:50:53Z",
+      "side": 1,
+      "message": "Hi Sirius,\n\nPlease help add CL:6467189 to the ToT. Thanks.",
+      "revId": "e7578f3401d7bf56af5fd2b0782adaa917fb4721",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
