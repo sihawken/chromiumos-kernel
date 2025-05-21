@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d491adef_91ba7980",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-obiwan.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-21T06:23:14Z",
+      "side": 1,
+      "message": "Just disable the existing one.",
+      "revId": "e6c76d47080d1c70cbbccdfd1219ff66fec1e8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3342c20_548710dd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-obiwan.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-21T06:23:14Z",
+      "side": 1,
+      "message": "Just disable the existing one.",
+      "revId": "e6c76d47080d1c70cbbccdfd1219ff66fec1e8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94e8d997_4ac72d6f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-obiwan.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-21T06:23:14Z",
+      "side": 1,
+      "message": "```suggestion\n\trt5682s: audio-codec@1a {\n```",
+      "revId": "e6c76d47080d1c70cbbccdfd1219ff66fec1e8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
