@@ -235,13 +235,13 @@ static int aggregate_requests_v2(struct icc_path *path, u32 avg_bw, u32 peak_bw)
 		}
 
 		if (is_write) {
-			v2_cal_w_avg = node->v2_avg_w_bw -  path->old_avg_bw + avg_bw;
-			v2_cal_w_peak = node->v2_peak_w_bw -  path->old_peak_bw + normalize_peak;
+			v2_cal_w_avg = node->v2_avg_w_bw - path->old_avg_bw + avg_bw;
+			v2_cal_w_peak = node->v2_peak_w_bw - path->old_peak_bw + normalize_peak;
 			node->v2_avg_w_bw = v2_cal_w_avg;
 			node->v2_peak_w_bw = v2_cal_w_peak;
 		} else {
-			v2_cal_r_avg = node->v2_avg_r_bw -  path->old_avg_bw + avg_bw;
-			v2_cal_r_peak = node->v2_peak_r_bw -  path->old_peak_bw + normalize_peak;
+			v2_cal_r_avg = node->v2_avg_r_bw - path->old_avg_bw + avg_bw;
+			v2_cal_r_peak = node->v2_peak_r_bw - path->old_peak_bw + normalize_peak;
 			node->v2_avg_r_bw = v2_cal_r_avg;
 			node->v2_peak_r_bw = v2_cal_r_peak;
 		}
@@ -715,6 +715,10 @@ void mtk_icc_node_destroy(int id)
 	}
 	mutex_unlock(&icc_lock);
 
+	if (!node)
+		return;
+
+	kfree(node->links);
 	kfree(node);
 }
 EXPORT_SYMBOL_GPL(mtk_icc_node_destroy);
@@ -801,9 +805,10 @@ int mtk_icc_link_destroy(struct icc_node *src, struct icc_node *dst)
 		return -EINVAL;
 
 	mutex_lock(&icc_lock);
-	for (slot = 0; slot < src->num_links; slot++)
+	for (slot = 0; slot < src->num_links; slot++) {
 		if (src->links[slot] == dst)
 			break;
+	}
 
 	if (WARN_ON(slot == src->num_links)) {
 		ret = -ENXIO;
@@ -895,7 +900,7 @@ int mtk_icc_provider_del(struct icc_provider *provider)
 {
 	mutex_lock(&icc_lock);
 	if (provider->users) {
-		pr_warn("interconnect provider still has %d users\n",
+		dev_warn(provider->dev, "interconnect provider still has %d users\n",
 			provider->users);
 		mutex_unlock(&icc_lock);
 
@@ -903,7 +908,7 @@ int mtk_icc_provider_del(struct icc_provider *provider)
 	}
 
 	if (!list_empty(&provider->nodes)) {
-		pr_warn("interconnect provider still has nodes\n");
+		dev_warn(provider->dev, "interconnect provider still has nodes\n");
 		mutex_unlock(&icc_lock);
 
 		return -EBUSY;
