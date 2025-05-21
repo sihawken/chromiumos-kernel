@@ -23,7 +23,8 @@
 
 #include "mtk-mmdvfs-debug.h"
 
-#define MTK_MMDEBUG_MAX_OPP		(8)
+#define MTK_MMDEBUG_MAX_OPP             (8)
+#define MMDVFS_DEBUG_MAX_TRTRY          (100)
 
 #define mtk_mmdebug_err(dev, fmt, args...)                                              \
 	dev_err(dev, "[mmdebug err]%s %d: " fmt "\n", __func__, __LINE__, ##args)
@@ -171,11 +172,12 @@ void mmdvfs_debug_status_dump(struct seq_file *file)
 	spin_lock_irqsave(&mmdebug_dev->lock, flags);
 	mmdvfs_debug_dump_line(file, "VER1: mux controlled by vcore regulator:");
 
-	if (mmdebug_dev->rec[mmdebug_dev->rec_cnt].sec)
+	if (mmdebug_dev->rec[mmdebug_dev->rec_cnt].sec) {
 		for (i = mmdebug_dev->rec_cnt; i < ARRAY_SIZE(mmdebug_dev->rec); i++)
 			mmdvfs_debug_dump_line(file, "[%5llu.%06llu] opp:%u",
 					       mmdebug_dev->rec[i].sec, mmdebug_dev->rec[i].nsec,
 					       mmdebug_dev->rec[i].opp);
+	}
 
 	for (i = 0; i < mmdebug_dev->rec_cnt; i++)
 		mmdvfs_debug_dump_line(file, "[%5llu.%06llu] opp:%u",
@@ -191,12 +193,14 @@ void mmdvfs_debug_status_dump(struct seq_file *file)
 
 	/* power opp */
 	i = readl(MEM_REC_PWR_CNT) % MEM_REC_CNT_MAX;
-	if (readl(MEM_REC_PWR_SEC(i)))
+	if (readl(MEM_REC_PWR_SEC(i))) {
 		for (j = i; j < MEM_REC_CNT_MAX; j++)
 			mmdvfs_debug_dump_line(file, "[%5u.%3u] pwr:%u opp:%u",
 					       readl(MEM_REC_PWR_SEC(j)),
 					       readl(MEM_REC_PWR_NSEC(j)),
 					       readl(MEM_REC_PWR_ID(j)), readl(MEM_REC_PWR_OPP(j)));
+	}
+
 
 	for (j = 0; j < i; j++)
 		mmdvfs_debug_dump_line(file, "[%5u.%3u] pwr:%u opp:%u",
@@ -205,7 +209,7 @@ void mmdvfs_debug_status_dump(struct seq_file *file)
 
 	/* user opp */
 	i = readl(MEM_REC_USR_CNT) % MEM_REC_CNT_MAX;
-	if (readl(MEM_REC_USR_SEC(i)))
+	if (readl(MEM_REC_USR_SEC(i))) {
 		for (j = i; j < MEM_REC_CNT_MAX; j++)
 			mmdvfs_debug_dump_line(file, "[%5u.%3u] pwr:%u usr:%u opp:%u",
 					       readl(MEM_REC_USR_SEC(j)),
@@ -213,6 +217,7 @@ void mmdvfs_debug_status_dump(struct seq_file *file)
 					       readl(MEM_REC_USR_PWR(j)),
 					       readl(MEM_REC_USR_ID(j)),
 					       readl(MEM_REC_USR_OPP(j)));
+	}
 
 	for (j = 0; j < i; j++)
 		mmdvfs_debug_dump_line(file, "[%5u.%3u] pwr:%u usr:%u opp:%u",
@@ -263,7 +268,7 @@ void mmdvfs_debug_status_dump(struct seq_file *file)
 	/* mux opp records */
 	mmdvfs_debug_dump_line(file, "mux record opp/min/level");
 	i = readl(MEM_REC_MUX_CNT) % MEM_REC_CNT_MAX;
-	if (readl(MEM_REC_MUX_SEC(i)))
+	if (readl(MEM_REC_MUX_SEC(i))) {
 		for (j = i; j < MEM_REC_CNT_MAX; j++) {
 			val = readl(MEM_REC_MUX_VAL(j));
 			mmdvfs_debug_dump_line(file, "[%5u.%6u] mux:%lu opp:%lu min:%lu level:%lu",
@@ -273,7 +278,8 @@ void mmdvfs_debug_status_dump(struct seq_file *file)
 					       (val >> 16) & GENMASK(7, 0),
 					       (val >> 8) & GENMASK(7, 0),
 					       val & GENMASK(7, 0));
-		}
+			}
+	}
 
 	for (j = 0; j < i; j++) {
 		val = readl(MEM_REC_MUX_VAL(j));
@@ -287,12 +293,13 @@ void mmdvfs_debug_status_dump(struct seq_file *file)
 	mmdvfs_debug_dump_line(file, "power/alone opp records");
 	for (i = 0; i < MMDVFS_OPP_RECORD_NUM; i++) {
 		j = readl(MEM_REC_PWR_ALN_CNT(i)) % MEM_REC_CNT_MAX;
-		if (readl(MEM_REC_PWR_ALN_SEC(i, j)))
+		if (readl(MEM_REC_PWR_ALN_SEC(i, j))) {
 			for (k = j; k < MEM_REC_CNT_MAX; k++)
 				mmdvfs_debug_dump_line(file, "[%5u.%6u] pwr:%u opp:%u",
 						       readl(MEM_REC_PWR_ALN_SEC(i, k)),
 						       readl(MEM_REC_PWR_ALN_NSEC(i, k)),
 						       i, readl(MEM_REC_PWR_ALN_OPP(i, k)));
+		}
 
 		for (k = 0; k < j; k++)
 			mmdvfs_debug_dump_line(file, "[%5u.%6u] pwr:%u opp:%u",
@@ -316,12 +323,13 @@ void mmdvfs_debug_status_dump(struct seq_file *file)
 
 	/* vmm ceil records */
 	i = readl(MEM_REC_VMM_CEIL_CNT) % MEM_REC_CNT_MAX;
-	if (readl(MEM_REC_VMM_CEIL_SEC(i)))
+	if (readl(MEM_REC_VMM_CEIL_SEC(i))) {
 		for (j = i; j < MEM_REC_CNT_MAX; j++)
 			mmdvfs_debug_dump_line(file, "[%5u.%6u] vmm_ceil_enable:%#x",
 					       readl(MEM_REC_VMM_CEIL_SEC(j)),
 					       readl(MEM_REC_VMM_CEIL_USEC(j)),
 					       readl(MEM_REC_VMM_CEIL_VAL(j)));
+	}
 
 	for (j = 0; j < i; j++)
 		mmdvfs_debug_dump_line(file, "[%5u.%6u] vmm_ceil_enable:%#x",
@@ -347,7 +355,7 @@ void mmdvfs_debug_status_dump(struct seq_file *file)
 				       j, readl(MEM_VMM_OPP_VOLT(j)));
 
 	i = readl(MEM_REC_VMM_DBG_CNT) % MEM_REC_CNT_MAX;
-	if (readl(MEM_REC_VMM_SEC(i)))
+	if (readl(MEM_REC_VMM_SEC(i))) {
 		for (j = i; j < MEM_REC_CNT_MAX; j++) {
 			mmdvfs_debug_dump_line(file, "[%5u.%3u] volt:%u temp:%#x avs:%#x",
 					       readl(MEM_REC_VMM_SEC(j)),
@@ -356,6 +364,7 @@ void mmdvfs_debug_status_dump(struct seq_file *file)
 					       readl(MEM_REC_VMM_TEMP(j)),
 					       readl(MEM_REC_VMM_AVS(j)));
 		}
+	}
 
 	for (j = 0; j < i; j++)
 		mmdvfs_debug_dump_line(file, "[%5u.%3u] volt:%u temp:%#x avs:%#x",
@@ -505,11 +514,12 @@ static int mmdvfs_debug_opp_show(struct seq_file *file, void *data)
 
 	/* power total time */
 	mmdvfs_debug_dump_line(file, "power/alone total time(ms)");
-	for (i = 0; i < MMDVFS_OPP_RECORD_NUM; i++)
+	for (i = 0; i < MMDVFS_OPP_RECORD_NUM; i++) {
 		for (j = 0; j < MTK_MMDEBUG_MAX_OPP; j++)
 			mmdvfs_debug_dump_line(file, "pwr:%u opp:%u total_time:%llu", i, j,
 					       readq(!mmdvfs_get_mmup_sram_enable() ?
 					       MEM_PWR_TOTAL_TIME(i, j) : SRAM_PWR_TOTAL(i, j)));
+	}
 
 	return 0;
 }
@@ -546,9 +556,9 @@ static int mmdvfs_v3_debug_thread(void *data)
 	int retry = 0, i;
 
 	while (!mmdvfs_is_init_done()) {
-		if (++retry > 100) {
+		if (++retry > MMDVFS_DEBUG_MAX_TRTRY) {
 			mtk_mmdebug_err(mmdebug_dev->dev, "mmdvfs_v3 init not ready");
-			goto init_done;
+			return 0;
 		}
 		ssleep(2);
 	}
@@ -568,19 +578,21 @@ static int mmdvfs_v3_debug_thread(void *data)
 	if (mmdebug_dev->use_v3_pwr & (1 << PWR_MMDVFS_VMM))
 		mtk_mmdvfs_v3_set_vote_step(PWR_MMDVFS_VMM, -1, false);
 
-	if (mmdebug_dev->vote_step != 0xff)
+	if (mmdebug_dev->vote_step != 0xff) {
 		for (i = 0; i < PWR_MMDVFS_NUM; i++) {
 			mtk_mmdvfs_v3_set_vote_step(mmdebug_dev->vote_step >> 4 & 0xf,
 						    mmdebug_dev->vote_step & 0xf, false);
 			mmdebug_dev->vote_step = mmdebug_dev->vote_step >> 8;
 		}
+	}
 
-	if (mmdebug_dev->force_step != 0xff)
+	if (mmdebug_dev->force_step != 0xff) {
 		for (i = 0; i < PWR_MMDVFS_NUM; i++) {
 			mtk_mmdvfs_v3_set_force_step(mmdebug_dev->force_step >> 4 & 0xf,
 						     mmdebug_dev->force_step & 0xf, false);
 			mmdebug_dev->force_step = mmdebug_dev->force_step >> 8;
 		}
+	}
 
 init_done:
 	mmdebug_dev->mmdvfs_v3_debug_init_done = true;
@@ -648,14 +660,21 @@ static int mmdvfs_debug_probe(struct platform_device *pdev)
 	mtk_mmdebug_status_dump_register_notifier(&mmdebug_dev->mmdebug_nb);
 
 	mmdebug_dev->vote_step = 0xff;
-	of_property_read_u32(mmdebug_dev->dev->of_node, "vote-step", &mmdebug_dev->vote_step);
+	ret= of_property_read_u32(mmdebug_dev->dev->of_node, "vote-step", &mmdebug_dev->vote_step);
+	if (ret)
+		mtk_mmdebug_dbg(dev, "vote-step not found, use default 0xff");
 	mmdebug_dev->force_step = 0xff;
-	of_property_read_u32(mmdebug_dev->dev->of_node, "force-step", &mmdebug_dev->force_step);
+	ret= of_property_read_u32(mmdebug_dev->dev->of_node, "force-step", &mmdebug_dev->force_step);
+	if (ret)
+		mtk_mmdebug_dbg(dev, "force-step not found, use default 0");
 	of_property_read_u32(mmdebug_dev->dev->of_node, "release-step0",
 			     &mmdebug_dev->release_step0);
-
+	if (ret)
+		mtk_mmdebug_dbg(dev, "release-step0 not found, use default 0");
 	ret = of_property_read_u32(mmdebug_dev->dev->of_node, "use-v3-pwr",
 				   &mmdebug_dev->use_v3_pwr);
+	if (ret)
+		mtk_mmdebug_dbg(dev, "release-step0 not found, use default 0");
 	if (mmdebug_dev->debug_version & MMDVFS_DBG_VER3) {
 		kthr = kthread_run(mmdvfs_v3_debug_thread, mmdebug_dev, "mmdvfs-dbg-vcp");
 		if (IS_ERR(kthr))
