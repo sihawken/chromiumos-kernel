@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93eb2032_9e3b9c8b",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/Makefile",
+        "patchSetId": 110
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T23:37:46Z",
+      "side": 1,
+      "message": "Mistakes during rebase? Drop the change of Makefile.",
+      "revId": "dc88107b14919abee26b317765b570522f006a1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
