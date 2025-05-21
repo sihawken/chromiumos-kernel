@@ -885,6 +885,7 @@ static int mtk_dvo_probe(struct platform_device *pdev)
 			dev_err(dev, "[DPTX] fail to find next bridge\n");
 			return -EPROBE_DEFER;
 		}
+
 	}
 	dev_dbg(dev, "Found bridge node: %pOF\n", dvo->next_bridge->of_node);
 
