@@ -16,6 +16,24 @@
       "message": "Just want to confirm this is intended to be dropped",
       "revId": "ea6100e0c2c1dcffdf97bf4d016274b86c9284f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a50d90_0410c204",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-05-21T04:05:37Z",
+      "side": 0,
+      "message": "Can keep currently.",
+      "parentUuid": "1f9b3bf6_9d0e5693",
+      "revId": "ea6100e0c2c1dcffdf97bf4d016274b86c9284f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
