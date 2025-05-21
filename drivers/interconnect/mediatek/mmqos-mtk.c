@@ -1472,7 +1472,7 @@ static const struct proc_ops mmqos_debug_fops = {
 
 int mtk_mmqos_probe(struct platform_device *pdev)
 {
-	struct mtk_smi_larb_iommu *larb_imu[MTK_LARB_NR_MAX];
+	struct device *larb_imu_dev[MTK_LARB_NR_MAX];
 	struct proc_dir_entry *dir, *proc, *last_proc;
 	const struct mtk_mmqos_desc *mmqos_desc;
 	struct common_port_node *comm_port_node;
@@ -1502,16 +1502,6 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 
 	mmqos->pdev = pdev;
 	mmqos->dev = &pdev->dev;
-
-	for (i = 0; i < MTK_LARB_NR_MAX; i++) {
-		larb_imu[i] = devm_kzalloc(&pdev->dev, sizeof(struct mtk_smi_larb_iommu),
-					   GFP_KERNEL);
-		if (!larb_imu[i]) {
-			mmqos_err(&pdev->dev, "alloc larb_imu[%d](%lu) fail.\n",
-				  i, sizeof(struct mtk_smi_larb_iommu));
-			return -ENOMEM;
-		}
-	}
 
 	mmqos->last_rec = kzalloc(sizeof(struct last_record), GFP_KERNEL);
 	if (!mmqos->last_rec)
@@ -1558,7 +1548,7 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 		if (of_property_read_u32(np, "mediatek,larb-id", &id))
 			id = num_larbs;
 
-		larb_imu[id]->dev = &larb_pdev->dev;
+		larb_imu_dev[id] = &larb_pdev->dev;
 		num_larbs += 1;
 	}
 
@@ -1729,7 +1719,7 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 			}
 
 			comm_port_node = node->links[0]->data;
-			larb_dev = larb_imu[node->id & (MTK_LARB_NR_MAX - 1)]->dev;
+			larb_dev = larb_imu_dev[node->id & (MTK_LARB_NR_MAX - 1)];
 			if (larb_dev) {
 				comm_port_node->larb_dev = larb_dev;
 				larb_node->larb_dev = larb_dev;
@@ -1747,7 +1737,7 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 				if (node->id == mmqos_desc->report_bw_larbs[j]) {
 					larb_node->is_report_bw_larbs = true;
 					id = mmqos_desc->report_bw_real_larbs[j];
-					larb_dev = larb_imu[id & (MTK_LARB_NR_MAX - 1)]->dev;
+					larb_dev = larb_imu_dev[id & (MTK_LARB_NR_MAX - 1)];
 					larb_node->larb_dev = larb_dev;
 				}
 			}
@@ -1822,11 +1812,7 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 	mutex_init(&mmqos->bw_lock);
 
 	mmqos->nb.notifier_call = update_mm_clk;
-
 	platform_set_drvdata(pdev, mmqos);
-	for (i = 0; i < MTK_LARB_NR_MAX; i++)
-		if (larb_imu[i])
-			devm_kfree(&pdev->dev, larb_imu[i]);
 
 	/* create proc file */
 	dir = proc_mkdir("mmqos", NULL);
