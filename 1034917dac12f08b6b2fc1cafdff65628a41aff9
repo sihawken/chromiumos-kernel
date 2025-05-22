@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d0c8a57_490d7eb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 65
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-22T06:03:31Z",
+      "side": 1,
+      "message": "## patch set 65\n1) rebase to CL:6567507\n2) change auxadc clk: CL:6140086\n3) pmd:skip mm_infra bus prot clr ack: CL:6538508\n4) Add obiwan dts: CL:6467189\n5) Add touch function for obiwan CL:6567046",
+      "revId": "1034917dac12f08b6b2fc1cafdff65628a41aff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
