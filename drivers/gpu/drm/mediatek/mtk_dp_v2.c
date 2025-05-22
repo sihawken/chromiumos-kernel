@@ -2535,9 +2535,10 @@ void mtk_dp_dsc_support_v2(struct mtk_dp *mtk_dp)
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] sink dsc capable:%d\n",
 		    drm_dp_sink_supports_dsc(mtk_dp->mtk_con[DP_FIRST_CON]->dsc_dpcd));
 }
-
+static int set_dsc_decompression_flag_v2(struct drm_dp_aux *aux, u8 flag, bool set);
 void mtk_dp_dsc_enable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
+        int con_id;
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] DSC enable\n");
@@ -2564,10 +2565,27 @@ void mtk_dp_dsc_enable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encode
 	WRITE_2BYTE_MASK(mtk_dp, REG_31FC_DP_ENCODER0_P0 + reg_offset,
 			 0x2 << DE_LAST_NUM_SW_DP_ENCODER0_P0_FLDMASK_POS,
 			 DE_LAST_NUM_SW_DP_ENCODER0_P0_FLDMASK);
+
+	if (mtk_dp->mst_enable) {
+	con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
+	if (con_id < 0)
+		return;
+
+	if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[con_id]->dsc_dpcd))
+		set_dsc_decompression_flag_v2(mtk_dp->mtk_con[con_id]->dsc_aux,
+					      DP_DECOMPRESSION_EN,
+					      true);
+	} else {
+		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[DP_FIRST_CON]->dsc_dpcd))
+			set_dsc_decompression_flag_v2(&mtk_dp->aux,
+						      DP_DECOMPRESSION_EN,
+						      true);
+	}
 }
 
 void mtk_dp_dsc_disable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
+        int con_id;
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] DSC disable\n");
@@ -2594,6 +2612,22 @@ void mtk_dp_dsc_disable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encod
 	/* 31FC[12] : HDE last num control */
 	WRITE_2BYTE_MASK(mtk_dp, REG_31FC_DP_ENCODER0_P0 + reg_offset,
 			 0, DE_LAST_NUM_SW_DP_ENCODER0_P0_FLDMASK);
+
+	if (mtk_dp->mst_enable) {
+	con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
+	if (con_id < 0)
+		return;
+
+	if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[con_id]->dsc_dpcd))
+		set_dsc_decompression_flag_v2(mtk_dp->mtk_con[con_id]->dsc_aux,
+					      DP_DECOMPRESSION_EN,
+					      false);
+	} else {
+		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[DP_FIRST_CON]->dsc_dpcd))
+			set_dsc_decompression_flag_v2(&mtk_dp->aux,
+						      DP_DECOMPRESSION_EN,
+						      false);
+	}
 }
 
 void mtk_dp_set_chunk_size_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
@@ -3158,9 +3192,12 @@ static bool mtk_dp_ssc_check_v2(struct mtk_dp *mtk_dp, bool *p_enable)
 	u8 status = 0;
 	int ret = 0;
 
-	*p_enable = mtk_dp->training_info.sink_ssc_en;
-	/* write DPCD_00107 = BIT4 when SSC enable */
+	if (mtk_dp->data->ssc_support)
+		*p_enable = mtk_dp->training_info.sink_ssc_en;
+	else
+		*p_enable = false;
 
+	/* write DPCD_00107 = BIT4 when SSC enable */
 	status = *p_enable ? BIT(4) : 0;
 	ret = drm_dp_dpcd_write(&mtk_dp->aux, DPCD_00107, &status, 0x1);
 
@@ -3656,7 +3693,6 @@ static void mtk_dp_video_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 {
 	struct dp_timing_parameter *dp_timing = &mtk_dp->info[encoder_id].dp_output_timing;
 	struct videomode vm = {0};
-	int con_id;
 	u8 data;
 
 	if (!mtk_dp->dp_ready) {
@@ -3732,22 +3768,6 @@ static void mtk_dp_video_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 	} else {
 		mtk_dp_dsc_pps_send_v2(mtk_dp, encoder_id);
 		mtk_dp_dsc_enable_v2(mtk_dp, encoder_id);
-	}
-
-	if (mtk_dp->mst_enable) {
-		con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
-		if (con_id < 0)
-			return;
-
-		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[con_id]->dsc_dpcd))
-			set_dsc_decompression_flag_v2(mtk_dp->mtk_con[con_id]->dsc_aux,
-						      DP_DECOMPRESSION_EN,
-						      mtk_dp->dsc_enable[encoder_id]);
-	} else {
-		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[DP_FIRST_CON]->dsc_dpcd))
-			set_dsc_decompression_flag_v2(&mtk_dp->aux,
-						      DP_DECOMPRESSION_EN,
-						      mtk_dp->dsc_enable[encoder_id]);
 	}
 }
 
