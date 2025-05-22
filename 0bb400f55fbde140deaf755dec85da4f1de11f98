@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "016c23a4_28ffc6ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2025-05-22T17:26:33Z",
+      "side": 1,
+      "message": "ATTENTION: Please fix!",
+      "revId": "0bb400f55fbde140deaf755dec85da4f1de11f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f670974b_92e96cc5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2025-05-22T17:26:33Z",
+      "side": 1,
+      "message": "This changes the parameters for all mediatek devices. This issue was raised upstream and asked to fix. Mediatek, please provide a patch per the upstream guidance and confirm what the appropriate minimum width and height is for your platforms.",
+      "fixSuggestions": [
+        {
+          "fixId": "e2273858_34241ea4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+              "range": {
+                "startLine": 492,
+                "startChar": 0,
+                "endLine": 495,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+              "range": {
+                "startLine": 531,
+                "startChar": 0,
+                "endLine": 531,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tif (priv_n-\u003edata-\u003emin_width)\n\t\t\t\tdrm-\u003emode_config.min_width \u003d priv_n-\u003edata-\u003emin_width;\n\t\t\telse\n\t\t\t\tdrm-\u003emode_config.min_width \u003d 1;\n\n\t\t\tif (priv_n-\u003edata-\u003emin_height)\n\t\t\t\tdrm-\u003emode_config.min_height \u003d priv_n-\u003edata-\u003emin_height;\n\t\t\telse\n\t\t\t\tdrm-\u003emode_config.min_height \u003d 1;\n\n"
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+              "range": {
+                "startLine": 601,
+                "startChar": 0,
+                "endLine": 601,
+                "endChar": 0
+              },
+              "replacement": "\tdev_info(drm-\u003edev, \"min_width \u003d %d, min_height \u003d %d\\n\",\n\t\t drm-\u003emode_config.min_width, drm-\u003emode_config.min_height);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0bb400f55fbde140deaf755dec85da4f1de11f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
