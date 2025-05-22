@@ -136,6 +136,10 @@ static const struct hw_prober_entry hw_prober_platforms[] = {
 		.compatible = "google,obiwan",
 		.prober = chromeos_i2c_component_prober,
 		.data = &chromeos_i2c_probe_dumb_trackpad,
+	}, {
+		.compatible = "google,obiwan",
+		.prober = chromeos_i2c_component_prober,
+		.data = &chromeos_i2c_probe_hana_trackpad,
 	},
 };
 
