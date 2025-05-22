@@ -37,6 +37,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d26006c_7ebf627a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 85
+      },
+      "lineNbr": 3222,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T11:22:12Z",
+      "side": 1,
+      "message": "Remove this node if you decided to remove the `dvfsrc-mb` driver",
+      "fixSuggestions": [
+        {
+          "fixId": "add6b9ae_525da704",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 3222,
+                "startChar": 0,
+                "endLine": 3226,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "5d367b515e2a66b955ae4357f96dbceb526466d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d8bed7d_da9a7a84",
         "filename": "drivers/misc/dvfsrc/dvfsrc-debug-v3.c",
         "patchSetId": 85
