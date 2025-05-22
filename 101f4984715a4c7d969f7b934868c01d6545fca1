@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e96fb3f8_b29d2742",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 2910,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-22T02:54:30Z",
+      "side": 1,
+      "message": "Nit: You could probably shorten this with `FIELD_GET()` as well.",
+      "range": {
+        "startLine": 2908,
+        "startChar": 0,
+        "endLine": 2910,
+        "endChar": 45
+      },
+      "revId": "101f4984715a4c7d969f7b934868c01d6545fca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a94fb963_9f2f439c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 2919,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-22T02:54:30Z",
+      "side": 1,
+      "message": "Nit: You could probably shorten this with `FIELD_GET()` as well.",
+      "range": {
+        "startLine": 2918,
+        "startChar": 0,
+        "endLine": 2919,
+        "endChar": 49
+      },
+      "revId": "101f4984715a4c7d969f7b934868c01d6545fca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
