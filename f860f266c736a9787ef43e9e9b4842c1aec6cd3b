@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6770dc5b_f23ffbdb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-obiwan.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-22T08:27:43Z",
+      "side": 1,
+      "message": "If you are adding a I2C device with conflicting address, it is better to delete the existing node. Otherwise the device tree binding validation might fail because the nodes get merged together and will have stale properties inherited from `mt8189-skywalker.dtsi`.\n\nSorry I didn\u0027t know you were going to add a conflicting device.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "f860f266c736a9787ef43e9e9b4842c1aec6cd3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
