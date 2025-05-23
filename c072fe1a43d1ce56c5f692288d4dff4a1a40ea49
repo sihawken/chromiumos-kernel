@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2de54738_66094299",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 66
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-23T08:58:57Z",
+      "side": 1,
+      "message": "## patch set 66\n1) rebase to CL:6572312\n2) squash CL:6577665 and CL:6579064 into CL:6467189\n3) remove ufs hack patch CL:6248491\n4) refactor dp common code: CL:6441663\n5) add jpeg: CL:6581820, CL:6581409, CL:6581819\n6) fix conflict issues: CL:6382172\n7) add gpu avs node: CL:6581408",
+      "revId": "c072fe1a43d1ce56c5f692288d4dff4a1a40ea49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
