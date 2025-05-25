@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a6290f7_2c450887",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 2910,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-05-25T23:30:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e96fb3f8_b29d2742",
+      "range": {
+        "startLine": 2908,
+        "startChar": 0,
+        "endLine": 2910,
+        "endChar": 45
+      },
+      "revId": "101f4984715a4c7d969f7b934868c01d6545fca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a94fb963_9f2f439c",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-22T02:54:30Z",
       "side": 1,
       "message": "Nit: You could probably shorten this with `FIELD_GET()` as well.",
+      "range": {
+        "startLine": 2918,
+        "startChar": 0,
+        "endLine": 2919,
+        "endChar": 49
+      },
+      "revId": "101f4984715a4c7d969f7b934868c01d6545fca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4abeeef_e622b9f2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 2919,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-05-25T23:30:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a94fb963_9f2f439c",
       "range": {
         "startLine": 2918,
         "startChar": 0,
