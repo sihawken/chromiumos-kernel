@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a973a103_40bbbd97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 67
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-26T12:25:37Z",
+      "side": 1,
+      "message": "## patch set 67\n1) rebase to CL:6582981\n2) gpu: squash CL:6140080 into CL:6581408\n3) fix unresolved comment for mtd: CL:6140067\n4) fix unresolved comment for gpu: CL:6581408\n5) fix unresolved comment for clk: CL:6396183\n6) fix unresolved comment for iommu: CL6140052\n7) fix unresolved comment for pinctrl: CL:6132510",
+      "revId": "c1052f925a089dd541cb0b59599ad8fb30c54199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
