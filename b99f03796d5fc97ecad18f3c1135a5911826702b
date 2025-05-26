@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85660cae_26925984",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 53
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-26T12:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feecaecc_9f73beed",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "b99f03796d5fc97ecad18f3c1135a5911826702b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40ff0c8e_787c5ce5",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc8ccf5_23800277",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mt8189.c",
+        "patchSetId": 53
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-26T12:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40ff0c8e_787c5ce5",
+      "revId": "b99f03796d5fc97ecad18f3c1135a5911826702b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ee3d141_a00b57f9",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-05-14T16:49:09Z",
       "side": 1,
       "message": "Remove the blank lines between each definition.",
+      "revId": "b99f03796d5fc97ecad18f3c1135a5911826702b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a2715b_f71b80da",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mtk-mt8189.h",
+        "patchSetId": 53
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-26T12:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ee3d141_a00b57f9",
       "revId": "b99f03796d5fc97ecad18f3c1135a5911826702b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
