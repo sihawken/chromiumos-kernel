@@ -16,6 +16,24 @@
       "message": "I would like to check the length of `clk_name` is greater than prefix_len + 1",
       "revId": "396d1aa8364ab8f43ef31e41722019f35b029f2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aab538fc_d8fb7d05",
+        "filename": "drivers/pmdomain/mediatek/mtk-scpsys.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-26T12:48:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad8963f1_600efe9d",
+      "revId": "396d1aa8364ab8f43ef31e41722019f35b029f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
