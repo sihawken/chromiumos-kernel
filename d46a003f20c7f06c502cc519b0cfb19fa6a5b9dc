@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01825812_725b220d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 68
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-27T10:36:57Z",
+      "side": 1,
+      "message": "## patch set 68\n1) rebase to CL:6275269\n2) fix conflict: CL:6140055, CL:6482688\n3) fix commit msg for dp:\nCL:6299680, CL:6441663, CL:6253460, CL:6450826\n4) provide hack patch to revert CL:6158300: CL:6591041\n5) add display dts: CL:6590253, CL:6590254, CL:6591042\n6) add display patches:\nCL:6326239, CL:6550357, CL:6590316, CL:6590317",
+      "revId": "d46a003f20c7f06c502cc519b0cfb19fa6a5b9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
