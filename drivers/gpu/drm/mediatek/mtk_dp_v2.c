@@ -60,6 +60,8 @@
 #include <linux/vmalloc.h>
 #include <linux/workqueue.h>
 #include <linux/jiffies.h>
+#include <linux/tee_drv.h>
+#include <linux/uuid.h>
 
 #include <sound/hdmi-codec.h>
 #include <uapi/drm/mediatek_drm.h>
@@ -305,6 +307,38 @@ static const u32 mt8196_output_fmts[] = {
 	MEDIA_BUS_FMT_YUV8_1X24,
 	MEDIA_BUS_FMT_YUYV8_1X16,
 };
+
+// [chris]
+static bool bEnableI2CTest = true;
+
+static const uuid_t optee_i2c_uuid =
+	UUID_INIT(0xfb135981, 0x609e, 0x4c02,
+		  0x82, 0xff, 0x52, 0xbc, 0x32, 0xc0, 0x40, 0xe5);
+
+struct i2c_tran_info {
+	unsigned char bus_num;
+	unsigned char device_addr;
+	unsigned int speed_khz;
+	unsigned int rd_len;
+	unsigned int wr_len;
+	//unsigned char *rd_buf;
+	//unsigned char *wr_buf;
+	unsigned char rd_buf[16];
+	unsigned char wr_buf[16];
+};
+
+static int optee_ctx_match(struct tee_ioctl_version_data *ver, const void *data)
+{
+	if (ver->impl_id == TEE_IMPL_ID_OPTEE)
+		return 1;
+	else
+		return 0;
+}
+
+#define PTA_I2C_TEST   0
+#define PTA_I2C_WRITE  1
+#define PTA_I2C_READ  2
+#define PTA_I2C_WRITE_READ  3
 
 static unsigned long mtk_dp_atf_call_v2(struct mtk_dp *mtk_dp, unsigned int cmd, unsigned int para)
 {
@@ -5894,6 +5928,78 @@ static irqreturn_t mtk_dp_hpd_event_thread_v2(int hpd, void *dev)
 			mtk_dp_training_handle_v2(mtk_dp);
 
 			mtk_dp_hotplug_uevent_v2(mtk_dp);
+
+			// [chris]
+			if (bEnableI2CTest) {
+				printk("[chris] Enter I2C Test");
+				int ret = 0;
+				struct tee_ioctl_open_session_arg sess_arg;
+				struct tee_context *ctx = tee_client_open_context(NULL, optee_ctx_match, NULL, NULL);
+
+				memset(&sess_arg, 0, sizeof(sess_arg));
+				export_uuid(sess_arg.uuid, &optee_i2c_uuid);
+				sess_arg.clnt_login = TEE_IOCTL_LOGIN_PUBLIC;
+				sess_arg.num_params = 0;
+
+				ret = tee_client_open_session(ctx, &sess_arg, NULL);
+				if ((ret < 0) || (sess_arg.ret != 0)) {
+					printk("[chris] tee_client_open_session failed, err: %x\n", sess_arg.ret);
+					tee_client_close_context(ctx);
+				}
+				else {
+					printk("[chris] tee_client_open_session Pass\n");
+
+					struct tee_ioctl_invoke_arg tee_arg;
+					struct tee_param param[1];
+					unsigned char w_buf[2] = {0x00, 0x01};
+					unsigned char r_buf[4] = {0x00, 0x00, 0x00, 0x00};
+
+					memset(&tee_arg, 0, sizeof(tee_arg));
+					memset(&param, 0, sizeof(param));
+
+					tee_arg.func = PTA_I2C_WRITE_READ;
+					tee_arg.session = sess_arg.session;
+					tee_arg.num_params = 1;
+
+					struct tee_shm *i2c_tee_shm_pool = NULL;
+					i2c_tee_shm_pool = tee_shm_alloc_kernel_buf(ctx, sizeof(struct i2c_tran_info));
+					if (IS_ERR(i2c_tee_shm_pool)) {
+						printk("[chris] tee_shm_alloc_kernel_buf fail\n");
+					}
+					else {
+						struct i2c_tran_info *i2c_info = NULL;
+						i2c_info = tee_shm_get_va(i2c_tee_shm_pool, 0);
+
+						i2c_info->bus_num = 4;
+						i2c_info->device_addr = 0x50;
+						i2c_info->speed_khz = 400;
+						i2c_info->wr_len = 2;
+						i2c_info->rd_len = 4;
+						memcpy(i2c_info->wr_buf, w_buf, sizeof(w_buf));
+						memset(i2c_info->rd_buf, 0, sizeof(r_buf));
+
+						param[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_MEMREF_INOUT;
+						param[0].u.memref.shm = i2c_tee_shm_pool;
+						param[0].u.memref.size = sizeof(struct i2c_tran_info);
+						param[0].u.memref.shm_offs = 0;
+
+						ret = tee_client_invoke_func(ctx, &tee_arg, param);
+						if ((ret < 0) || (tee_arg.ret != 0)) {
+							printk("[chris] TA_CMD_GET_ENTROPY invoke err: %x\n", tee_arg.ret);
+						}
+						else {
+							printk("[chris] TA_CMD_GET_ENTROPY invoke Pass\n");
+						}
+
+						memcpy(r_buf, i2c_info->rd_buf, sizeof(r_buf));
+						printk("[chris] read_len = 4, [0]= 0x%x, [1]= 0x%x, [2]= 0x%x, [3]= 0x%x\n", r_buf[0], r_buf[1], r_buf[2], r_buf[3]);
+						tee_shm_free(i2c_tee_shm_pool);
+					}
+
+					tee_client_close_session(ctx, sess_arg.session);
+					tee_client_close_context(ctx);
+				}
+			}
 		}
 	}
 
