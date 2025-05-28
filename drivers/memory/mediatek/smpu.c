@@ -25,10 +25,6 @@
 
 #define aee_kernel_exception(module, msg...) WARN(1, msg)
 
-struct smpu *global_ssmpu;
-struct smpu *global_nsmpu;
-struct smpu *global_skp, *global_nkp;
-
 static void set_regs(struct smpu_reg_info_t *reg_list, unsigned int reg_cnt,
 		     void __iomem *smpu_base)
 {
@@ -71,26 +67,16 @@ static void clear_kp_violation(unsigned int emi_id)
 		      0, 0, 0, &smc_res);
 }
 
-static bool axi_id_is_gpu(unsigned int axi_id, int vio_type)
+static bool axi_id_is_gpu(void *dev_id, unsigned int axi_id)
 {
 	unsigned int port;
 	unsigned int id;
 	unsigned int i;
-	struct smpu *mpu = NULL;
+	struct smpu *mpu = (struct smpu *)dev_id;
 
 	port = axi_id & (BIT_MASK(3) - 1);
 	id = axi_id >> 3;
 
-	switch (vio_type) {
-	case VIO_TYPE_NSMPU:
-			mpu = global_nsmpu;
-			break;
-	case VIO_TYPE_SSMPU:
-			mpu = global_ssmpu;
-			break;
-	default:
-			break;
-	}
 	if (!mpu)
 		return false;
 
@@ -102,21 +88,11 @@ static bool axi_id_is_gpu(unsigned int axi_id, int vio_type)
 
 	return false;
 }
-static int bypass_info(unsigned int offset, int vio_type)
+static int bypass_info(void *dev_id, unsigned int offset)
 {
 	unsigned int i;
-	struct smpu *mpu = NULL;
+	struct smpu *mpu = (struct smpu *)dev_id;
 
-	switch (vio_type) {
-	case VIO_TYPE_NSMPU:
-			mpu = global_nsmpu;
-			break;
-	case VIO_TYPE_SSMPU:
-			mpu = global_ssmpu;
-			break;
-	default:
-			break;
-	}
 	if (!mpu)
 		return -1;
 
@@ -128,24 +104,14 @@ static int bypass_info(unsigned int offset, int vio_type)
 
 }
 
-static bool aid_is_gpu_w(int vio_type, struct smpu_reg_info_t *dump)
+static bool aid_is_gpu_w(void *dev_id, struct smpu_reg_info_t *dump)
 {
 	int i;
 	ssize_t msg_len = 0;
-	struct smpu *mpu = NULL;
+	struct smpu *mpu = (struct smpu *)dev_id;
 
-	switch (vio_type) {
-	case VIO_TYPE_NSMPU:
-			mpu = global_nsmpu;
-			break;
-	case VIO_TYPE_SSMPU:
-			mpu = global_ssmpu;
-			break;
-	default:
-			break;
-	}
 	if (!mpu)
-		return -1;
+		return false;
 
 	if (!mpu->gpu_bypass_list)
 		return false;
@@ -166,16 +132,17 @@ static bool aid_is_gpu_w(int vio_type, struct smpu_reg_info_t *dump)
 
 }
 
-static irqreturn_t smpu_isr_vio_hook(struct smpu_reg_info_t *dump, unsigned int leng, int vio_type)
+static irqreturn_t smpu_isr_vio_hook(void *dev_id, struct smpu_reg_info_t *dump, unsigned int leng)
 {
 	int i;
 	unsigned int srinfo_r = 0, axi_id_r = 0;
 	unsigned int srinfo_w = 0, axi_id_w = 0;
 	bool bypass, result;
+	struct smpu *mpu = (struct smpu *)dev_id;
 	static DEFINE_RATELIMIT_STATE(ratelimit, 1*HZ, 3);
 
 	for (i = 0; i < leng; i++) {
-		switch (bypass_info(dump[i].offset, vio_type)) {
+		switch (bypass_info((void *)mpu, dump[i].offset)) {
 		case WRITE_SRINFO:
 			srinfo_w = dump[i].value;
 			break;
@@ -208,15 +175,15 @@ static irqreturn_t smpu_isr_vio_hook(struct smpu_reg_info_t *dump, unsigned int 
 			break;
 		}
 
-		if (srinfo_r == 3 && !axi_id_is_gpu(axi_id_r, vio_type))
+		if (srinfo_r == 3 && !axi_id_is_gpu((void *)mpu, axi_id_r))
 			bypass = true;
-		else if (srinfo_w == 3 && !axi_id_is_gpu(axi_id_w, vio_type))
+		else if (srinfo_w == 3 && !axi_id_is_gpu((void *)mpu, axi_id_w))
 			bypass = true;
 		else
 			bypass = false;
 
 		/* bypass gpu w vio */
-		 result = aid_is_gpu_w(vio_type, dump);
+		 result = aid_is_gpu_w((void *)mpu, dump);
 		 bypass = bypass ||  result;
 
 		if (bypass == true) {
@@ -230,7 +197,7 @@ static irqreturn_t smpu_isr_vio_hook(struct smpu_reg_info_t *dump, unsigned int 
 	return (bypass) ? IRQ_HANDLED : IRQ_NONE;
 }
 
-static irqreturn_t smpu_violation_thread(int irq, void *dev_id)
+static void smpu_check_vio_reg(void *dev_id)
 {
 	struct smpu *mpu = (struct smpu *)dev_id;
 	struct arm_smccc_res smc_res;
@@ -244,55 +211,69 @@ static irqreturn_t smpu_violation_thread(int irq, void *dev_id)
 	int i, j, by_pass_flag = 0;
 	/* var for WCE violation end */
 
-	/* check vio region addr */
-	if (!(strcmp(mpu->name, "nsmpu")) || !(strcmp(mpu->name, "ssmpu"))) {
-		if (mpu->dump_reg[7].value != 0) {
-			/* type(0 start_addr, 1 end_addr) region aid_shift */
-			arm_smccc_smc(MTK_SIP_EMIMPU_CONTROL, MTK_EMIMPU_READ,
-				      0, mpu->dump_reg[7].value, 0, 0, 0, 0,
-				      &smc_res);
-			arm_smccc_smc(MTK_SIP_EMIMPU_CONTROL, MTK_EMIMPU_READ,
-				      1, mpu->dump_reg[7].value, 0, 0, 0, 0,
-				      &smc_res);
-		}
-		if (mpu->dump_reg[16].value != 0) {
-			arm_smccc_smc(MTK_SIP_EMIMPU_CONTROL, MTK_EMIMPU_READ,
-				      0, mpu->dump_reg[16].value, 0, 0, 0, 0,
-				      &smc_res);
-			arm_smccc_smc(MTK_SIP_EMIMPU_CONTROL, MTK_EMIMPU_READ,
-				      1, mpu->dump_reg[16].value, 0, 0, 0, 0,
-				      &smc_res);
-		}
+	if (mpu->dump_reg[7].value != 0) {
+		/* type(0 start_addr, 1 end_addr) region aid_shift */
+		arm_smccc_smc(MTK_SIP_EMIMPU_CONTROL, MTK_EMIMPU_READ,
+			      0, mpu->dump_reg[7].value, 0, 0, 0, 0,
+			      &smc_res);
+		arm_smccc_smc(MTK_SIP_EMIMPU_CONTROL, MTK_EMIMPU_READ,
+			      1, mpu->dump_reg[7].value, 0, 0, 0, 0,
+			      &smc_res);
+	}
+	if (mpu->dump_reg[16].value != 0) {
+		arm_smccc_smc(MTK_SIP_EMIMPU_CONTROL, MTK_EMIMPU_READ,
+			      0, mpu->dump_reg[16].value, 0, 0, 0, 0,
+			      &smc_res);
+		arm_smccc_smc(MTK_SIP_EMIMPU_CONTROL, MTK_EMIMPU_READ,
+			      1, mpu->dump_reg[16].value, 0, 0, 0, 0,
+			      &smc_res);
+	}
 
-		msleep(30);
+	msleep(30);
 
-		/* by pass WCE, this will be temp patch */
-		for (i = 0; i < 3; i++) {
-			for (j = 0; j < 10; j++) {
-				if (mpu->dump_reg[5].value == by_pass_aid[i] &&
-				    mpu->dump_reg[7].value ==
-					    by_pass_region[j]) {
-					by_pass_flag++;
-					break;
-				}
-			}
-			if (by_pass_flag > 0)
+	/* by pass WCE, this will be temp patch */
+	for (i = 0; i < 3; i++) {
+		for (j = 0; j < 10; j++) {
+			if (mpu->dump_reg[5].value == by_pass_aid[i] &&
+			    mpu->dump_reg[7].value ==
+				    by_pass_region[j]) {
+				by_pass_flag++;
 				break;
+			}
 		}
-		/* add prefetch mask */
-		if ((mpu->dump_reg[0].value & prefetch_mask) ||
-		    (mpu->dump_reg[9].value & prefetch_mask) ||
-		    (mpu->is_prefetch == true)) {
-			WARN(1, "Prefetch without KERNEL_API!!\n");
-		} else if (by_pass_flag > 0) {
-			WARN(1, "AID == 0x%x && region = 0x%x without KERNEL_API!!\n",
-				mpu->dump_reg[5].value,
-				mpu->dump_reg[7].value);
-		} else if (!mpu->is_bypass) /* by pass GPU write vio */
-			aee_kernel_exception("SMPU",
-					     mpu->vio_msg); /* for smpu_vio case */
-	} else
-		aee_kernel_exception("SMPU", mpu->vio_msg); /* for KP case */
+		if (by_pass_flag > 0)
+			break;
+	}
+	/* add prefetch mask */
+	if ((mpu->dump_reg[0].value & prefetch_mask) ||
+	    (mpu->dump_reg[9].value & prefetch_mask) ||
+	    (mpu->is_prefetch == true)) {
+		WARN(1, "Prefetch without KERNEL_API!!\n");
+	} else if (by_pass_flag > 0) {
+		WARN(1, "AID == 0x%x && region = 0x%x without KERNEL_API!!\n",
+			mpu->dump_reg[5].value,
+			mpu->dump_reg[7].value);
+	} else if (!mpu->is_bypass) /* by pass GPU write vio */
+		aee_kernel_exception("SMPU",
+				     mpu->vio_msg); /* for smpu_vio case */
+}
+
+static void smpu_check_vio_kp_reg(void *dev_id)
+{
+	struct smpu *mpu = (struct smpu *)dev_id;
+
+	aee_kernel_exception("SMPU", mpu->vio_msg); /* for KP case */
+}
+
+static irqreturn_t smpu_violation_thread(int irq, void *dev_id)
+{
+	struct smpu *mpu = (struct smpu *)dev_id;
+
+	/* check vio region addr */
+	if ((mpu->irq % 2) != 0)
+		mpu->by_plat_isr_reg_hook(dev_id);
+	else
+		mpu->by_plat_isr_kp_reg_hook(dev_id);
 
 	/* for chip might need to remove the kp clear node in dts */
 	clear_violation(mpu);
@@ -320,16 +301,22 @@ static irqreturn_t smpu_violation(int irq, void *dev_id)
 	violation = false;
 	mpu_base = mpu->mpu_base;
 
-	if (!(strcmp(mpu->name, "nsmpu")))
+	switch (mpu->irq) {
+	case 371:
 		vio_type = VIO_TYPE_NSMPU;
-	else if (!(strcmp(mpu->name, "ssmpu")))
-		vio_type = VIO_TYPE_SSMPU;
-	else if (!(strcmp(mpu->name, "nkp")))
+		break;
+	case 372:
 		vio_type = VIO_TYPE_NKP;
-	else if (!(strcmp(mpu->name, "skp")))
+		break;
+	case 373:
+		vio_type = VIO_TYPE_SSMPU;
+		break;
+	case 374:
 		vio_type = VIO_TYPE_SKP;
-	else
+		break;
+	default:
 		goto clear_violation;
+	}
 
 	/* record dump reg */
 	for (i = 0; i < mpu->dump_cnt; i++)
@@ -357,7 +344,7 @@ static irqreturn_t smpu_violation(int irq, void *dev_id)
 			/* smpu violation */
 			if (mpu->by_plat_isr_hook) {
 				irqret = mpu->by_plat_isr_hook(
-					dump_reg, mpu->dump_cnt, vio_type);
+					mpu, dump_reg, vio_type);
 
 				if (irqret == IRQ_HANDLED) {
 					violation = true;
@@ -402,10 +389,136 @@ clear_violation:
 	return IRQ_HANDLED;
 }
 
+static const unsigned int mtk_dump_reg_main[] = {
+	0xe00, 0xe08, 0xe0c, 0xe10, 0xe14, 0xe18, 0xe1c, 0xe20, 0xe28,
+	0xe80, 0xe88, 0xe8c, 0xe90, 0xe94, 0xe98, 0xe9c, 0xea0, 0xea8,
+};
+
+static const unsigned int mtk_clear_reg_main[] = {
+	0xe00, 0xe00, 0xe80, 0xe80,
+};
+
+static const unsigned int mtk_clear_reg_value[] = {
+	0x1, 0x0, 0x1, 0x0,
+};
+
+static const unsigned int mtk_clear_reg_leng[] = {
+	0x1, 0x1, 0x1, 0x1,
+};
+
+static const unsigned int mtk_mask_reg_main[] = {
+	0xe00, 0xe80, 0xe40, 0xec0,
+};
+
+static const unsigned int mtk_mask_reg_value[] = {
+	0x2, 0x2, 0x2, 0x2,
+};
+
+static const unsigned int mtk_mask_reg_leng[] = {
+	0x1, 0x1, 0x1, 0x1,
+};
+
+static const unsigned int mtk_vio_dump_idx[] = {
+	0x0, 0x9,
+};
+
+static const unsigned int mtk_vio_dump_pos[] = {
+	0x2, 0x2,
+};
+
+static const unsigned int mtk_bypass_miu_reg[] = {
+	0xe1c, 0xe9c, 0xe28, 0xea8,
+};
+
+static const unsigned int mtk_bypass_axi_port[] = {
+	0x6, 0x7,
+};
+
+static const unsigned int mtk_bypass_axi_mask[] = {
+	0xff80, 0xff01,
+};
+
+static const unsigned int mtk_bypass_axi_value[] = {
+	0x4000, 0x4001,
+};
+
+static const unsigned int mtk_kp_dump_reg_main[] = {
+	0xc00, 0xc04, 0xc10, 0xc14,
+};
+
+static const unsigned int mtk_kp_clear_reg_main[] = {
+	0x410, 0x410,
+};
+
+static const unsigned int mtk_kp_clear_reg_value[] = {
+	0x1, 0x0,
+};
+
+static const unsigned int mtk_kp_clear_reg_leng[] = {
+	0x1, 0x1,
+};
+
+static const unsigned int mtk_kp_mask_reg_main[] = {
+	0x410, 0xe40, 0xec0,
+};
+
+static const unsigned int mtk_kp_mask_reg_value[] = {
+	0x2, 0x2, 0x2,
+};
+
+static const unsigned int mtk_kp_mask_reg_leng[] = {
+	0x1, 0x1, 0x1,
+};
+
+static const unsigned int mtk_kp_vio_dump_idx[] = {
+	0x1, 0x3,
+};
+
+static const unsigned int mtk_kp_vio_dump_pos[] = {
+	0xf, 0xf,
+};
+
+static const struct smpu_driver_reg_info_t smpu_driver_data = {
+	.dump_reg = mtk_dump_reg_main,
+	.dump_len = ARRAY_SIZE(mtk_dump_reg_main),
+	.clear_reg = mtk_clear_reg_main,
+	.clear_value = mtk_clear_reg_value,
+	.clear_leng = mtk_clear_reg_leng,
+	.clear_len = ARRAY_SIZE(mtk_clear_reg_main),
+	.mask_reg = mtk_mask_reg_main,
+	.mask_value = mtk_mask_reg_value,
+	.mask_leng = mtk_mask_reg_leng,
+	.mask_len = ARRAY_SIZE(mtk_mask_reg_leng),
+	.vio_dump_idx = mtk_vio_dump_idx,
+	.vio_dump_pos = mtk_vio_dump_pos,
+	.vio_dump_len = ARRAY_SIZE(mtk_vio_dump_idx),
+	.bypass_miu_reg = mtk_bypass_miu_reg,
+	.bypass_miu_len = ARRAY_SIZE(mtk_bypass_miu_reg),
+	.bypass_axi_port = mtk_bypass_axi_port,
+	.bypass_axi_mask = mtk_bypass_axi_mask,
+	.bypass_axi_value = mtk_bypass_axi_value,
+	.bypass_axi_len = ARRAY_SIZE(mtk_bypass_axi_port),
+};
+
+static const struct smpu_driver_reg_info_t smpu_driver_kp_data = {
+	.dump_reg = mtk_kp_dump_reg_main,
+	.clear_reg = mtk_kp_clear_reg_main,
+	.clear_value = mtk_kp_clear_reg_value,
+	.clear_leng = mtk_kp_clear_reg_leng,
+	.mask_reg = mtk_kp_mask_reg_main,
+	.mask_value = mtk_kp_mask_reg_value,
+	.mask_leng = mtk_kp_mask_reg_leng,
+	.vio_dump_idx = mtk_kp_vio_dump_idx,
+	.vio_dump_pos = mtk_kp_vio_dump_pos,
+};
+
 static const struct of_device_id smpu_of_ids[] = {
 	{
 		.compatible = "mediatek,smpu",
-	},
+		.data = &smpu_driver_data},
+	{
+		.compatible = "mediatek,smpu,kp",
+		.data = &smpu_driver_kp_data},
 	{}
 };
 MODULE_DEVICE_TABLE(of, smpu_of_ids);
@@ -418,70 +531,57 @@ static void smpu_clean_cpu_write_vio(struct platform_device *pdev, struct smpu *
 	int sec_cpu_aid = 240;
 	int ns_cpu_aid = 241;
 	int hyp_cpu_aid = 243;
-	bool slc_enable = mpu->slc_b_mode;
 	int i;
 	void __iomem *mpu_base = mpu->mpu_base;
 	struct smpu_reg_info_t *dump_reg = mpu->dump_reg;
-	int vio_type = 6, prefetch = 0;
+	int prefetch = 0;
 	ssize_t msg_len = 0;
 	unsigned int prefetch_mask = 0x200000;
 
-	/* smpu check violation */
-	if (slc_enable) {
-		if (!(strcmp(mpu->name, "nsmpu")))
-			vio_type = VIO_TYPE_NSMPU;
-		else if (!(strcmp(mpu->name, "ssmpu")))
-			vio_type = VIO_TYPE_SSMPU;
-		else if (!(strcmp(mpu->name, "nkp")))
-			vio_type = VIO_TYPE_NKP;
-		else if (!(strcmp(mpu->name, "skp")))
-			vio_type = VIO_TYPE_SKP;
+	/* read SMPU/KP vio reg */
+	for (i = 0; i < mpu->dump_cnt; i++)
+		dump_reg[i].value =
+			readl(mpu_base + dump_reg[i].offset);
 
-		/* read SMPU/KP vio reg */
-		for (i = 0; i < mpu->dump_cnt; i++)
-			dump_reg[i].value =
-				readl(mpu_base + dump_reg[i].offset);
-
-		/* check whether cpu type master lead this smpu violation */
-		if (!(strcmp(mpu->name, "nsmpu")) ||
-		    !(strcmp(mpu->name, "ssmpu"))) {
-			/* check smpu write violation aid reg */
-			if ((mpu->dump_reg[5].value == sec_cpu_aid) ||
-			    (mpu->dump_reg[5].value == ns_cpu_aid) ||
-			    (mpu->dump_reg[5].value == hyp_cpu_aid)) {
-				if (msg_len < MTK_SMPU_MAX_CMD_LEN) {
-					prefetch = (prefetch_mask & readl(mpu_base + 0xe00)) ||
-					(prefetch_mask & readl(mpu_base + 0xe80));
-					mpu->is_prefetch = prefetch == 1 ? true : false;
-					msg_len += scnprintf(mpu->vio_msg + msg_len,
-					     MTK_SMPU_MAX_CMD_LEN - msg_len,
-					     "\ncpu-prefetch:%d", prefetch);
-					msg_len += scnprintf(mpu->vio_msg + msg_len,
-					     MTK_SMPU_MAX_CMD_LEN - msg_len,
-					     "\n[SMPU]%s\n", mpu->name);
-				}
-				for (i = 0; i < mpu->dump_cnt; i++) {
-					if (msg_len < MTK_SMPU_MAX_CMD_LEN)
-						msg_len += scnprintf(
-						mpu->vio_msg + msg_len,
-						MTK_SMPU_MAX_CMD_LEN - msg_len,
-						"[%x]%x;", dump_reg[i].offset,
-						dump_reg[i].value);
-				}
-				dev_err(&pdev->dev, "%s", mpu->vio_msg);
-				clear_violation(mpu);
+	/* check whether cpu type master lead this smpu violation */
+	if (!(strcmp(mpu->name, "nsmpu")) ||
+	    !(strcmp(mpu->name, "ssmpu"))) {
+		/* check smpu write violation aid reg */
+		if ((mpu->dump_reg[5].value == sec_cpu_aid) ||
+		    (mpu->dump_reg[5].value == ns_cpu_aid) ||
+		    (mpu->dump_reg[5].value == hyp_cpu_aid)) {
+			if (msg_len < MTK_SMPU_MAX_CMD_LEN) {
+				prefetch = (prefetch_mask & readl(mpu_base + 0xe00)) ||
+				(prefetch_mask & readl(mpu_base + 0xe80));
+				mpu->is_prefetch = prefetch == 1 ? true : false;
+				msg_len += scnprintf(mpu->vio_msg + msg_len,
+				     MTK_SMPU_MAX_CMD_LEN - msg_len,
+				     "\ncpu-prefetch:%d", prefetch);
+				msg_len += scnprintf(mpu->vio_msg + msg_len,
+				     MTK_SMPU_MAX_CMD_LEN - msg_len,
+				     "\n[SMPU]%s\n", mpu->name);
 			}
-		} else {
-			/* check kp write violation aid reg */
-			if ((MTK_SMPU_KP_AID(mpu->dump_reg[1].value) ==
-			     sec_cpu_aid) ||
-			    (MTK_SMPU_KP_AID(mpu->dump_reg[1].value) ==
-			     ns_cpu_aid) ||
-			    (MTK_SMPU_KP_AID(mpu->dump_reg[1].value) ==
-			     hyp_cpu_aid)) {
-				dev_err(&pdev->dev, "%s", mpu->vio_msg);
-				clear_violation(mpu);
+			for (i = 0; i < mpu->dump_cnt; i++) {
+				if (msg_len < MTK_SMPU_MAX_CMD_LEN)
+					msg_len += scnprintf(
+					mpu->vio_msg + msg_len,
+					MTK_SMPU_MAX_CMD_LEN - msg_len,
+					"[%x]%x;", dump_reg[i].offset,
+					dump_reg[i].value);
 			}
+			dev_err(&pdev->dev, "%s", mpu->vio_msg);
+			clear_violation(mpu);
+		}
+	} else {
+		/* check kp write violation aid reg */
+		if ((MTK_SMPU_KP_AID(mpu->dump_reg[1].value) ==
+		     sec_cpu_aid) ||
+		    (MTK_SMPU_KP_AID(mpu->dump_reg[1].value) ==
+		     ns_cpu_aid) ||
+		    (MTK_SMPU_KP_AID(mpu->dump_reg[1].value) ==
+		     hyp_cpu_aid)) {
+			dev_err(&pdev->dev, "%s", mpu->vio_msg);
+			clear_violation(mpu);
 		}
 	}
 }
@@ -490,10 +590,10 @@ static int smpu_probe(struct platform_device *pdev)
 {
 	struct device_node *smpu_node = pdev->dev.of_node;
 	struct smpu *mpu;
+	const struct of_device_id *of_id;
 	const char *name = NULL;
-
-	int ret, i, size, axi_set_num;
-	unsigned int *dump_list, *miumpu_bypass_list, *gpu_bypass_list;
+	struct smpu_driver_reg_info_t *data;
+	int ret, i;
 
 	dev_info(&pdev->dev, "driver probe");
 	if (!smpu_node) {
@@ -513,246 +613,86 @@ static int smpu_probe(struct platform_device *pdev)
 	mpu->is_vio = false;
 	mpu->is_bypass = false;
 
-	/* dump_reg */
-	size = of_property_count_elems_of_size(smpu_node, "dump", sizeof(char));
-	if (size <= 0) {
-		dev_err(&pdev->dev, "No smpu node dump\n");
-		return -ENXIO;
-	}
-	dump_list = devm_kmalloc(&pdev->dev, size, GFP_KERNEL);
-	if (!dump_list)
-		return -ENXIO;
+	of_id = of_match_node(smpu_of_ids, smpu_node);
+	if (!of_id)
+		return -ENODEV;
 
-	size >>= 2;
-	mpu->dump_cnt = size;
-	ret = of_property_read_u32_array(smpu_node, "dump", dump_list, size);
-	if (ret) {
-		dev_err(&pdev->dev, "no smpu dump\n");
-		return -ENXIO;
-	}
-
+	data = (struct smpu_driver_reg_info_t *)of_id->data;
+	/* dump_reg start */
+	mpu->dump_cnt = data->dump_len;
 	mpu->dump_reg = devm_kmalloc(
-		&pdev->dev, size * sizeof(struct smpu_reg_info_t), GFP_KERNEL);
+		&pdev->dev, mpu->dump_cnt, GFP_KERNEL);
 	if (!(mpu->dump_reg))
 		return -ENOMEM;
 
 	for (i = 0; i < mpu->dump_cnt; i++) {
-		mpu->dump_reg[i].offset = dump_list[i];
+		mpu->dump_reg[i].offset = data->dump_reg[i];
 		mpu->dump_reg[i].value = 0;
 		mpu->dump_reg[i].leng = 0;
 	}
-	/* dump_reg end
-	 * dump_clear
-	 */
-	size = of_property_count_elems_of_size(smpu_node, "clear",
-					       sizeof(char));
-	if (size <= 0) {
-		dev_err(&pdev->dev, "No clear smpu");
-		return -ENXIO;
-	}
-	mpu->clear_reg = devm_kmalloc(&pdev->dev, size, GFP_KERNEL);
+	/* dump_reg end */
+	/* clear_reg start */
+	mpu->clear_cnt = data->clear_len;
+	mpu->clear_reg = devm_kmalloc(&pdev->dev, mpu->clear_cnt, GFP_KERNEL);
 	if (!(mpu->clear_reg))
 		return -ENOMEM;
 
-	mpu->clear_cnt = size / sizeof(struct smpu_reg_info_t);
-	size >>= 2;
-	ret = of_property_read_u32_array(
-		smpu_node, "clear", (unsigned int *)(mpu->clear_reg), size);
-	if (ret) {
-		dev_err(&pdev->dev, "No clear reg");
-		return -ENXIO;
+	for (i = 0; i < mpu->clear_cnt; i++) {
+		mpu->clear_reg[i].offset = data->clear_reg[i];
+		mpu->clear_reg[i].value = data->clear_value[i];
+		mpu->clear_reg[i].leng = data->clear_leng[i];
 	}
-	/* dump_clear end
-	 * dump_clear_md
-	 */
-	size = of_property_count_elems_of_size(smpu_node, "clear-md",
-					       sizeof(char));
-	if (size <= 0)
-		dev_info(&pdev->dev, "No clear_md smpu");
-	if (size > 0) {
-		mpu->clear_md_reg = devm_kmalloc(&pdev->dev, size, GFP_KERNEL);
-		if (!(mpu->clear_md_reg))
-			return -ENOMEM;
-
-		mpu->clear_md_cnt = size / sizeof(struct smpu_reg_info_t);
-		size >>= 2;
-		ret = of_property_read_u32_array(
-			smpu_node, "clear-md",
-			(unsigned int *)(mpu->clear_md_reg), size);
-		if (ret) {
-			dev_err(&pdev->dev, "No clear-md reg");
-			return -ENXIO;
-		}
-	}
-
-	/* dump_clear_md_end
-	 * dump vio info
-	 */
-	size = of_property_count_elems_of_size(smpu_node, "vio-info",
-					       sizeof(char));
-
-	if (size <= 0)
-		return -ENXIO;
-
-	mpu->vio_dump_cnt = size / sizeof(struct smpu_vio_dump_info_t);
-	mpu->vio_reg_info = devm_kmalloc(&pdev->dev, size, GFP_KERNEL);
+	/* clear_reg end */
+	/* vio_reg_info start */
+	mpu->vio_dump_cnt = data->vio_dump_len;
+	mpu->vio_reg_info = devm_kmalloc(&pdev->dev, mpu->vio_dump_cnt, GFP_KERNEL);
 	if (!(mpu->vio_reg_info))
 		return -ENOMEM;
-	size >>= 2;
-	ret = of_property_read_u32_array(smpu_node, "vio-info",
-					 (unsigned int *)(mpu->vio_reg_info),
-					 size);
-	if (ret)
-		return -ENXIO;
-	/* dump vio-info end */
-	size = of_property_count_elems_of_size(smpu_node, "mask", sizeof(char));
-	if (size <= 0) {
-		dev_err(&pdev->dev, "No clear smpu\n");
-		return -ENXIO;
+
+	for (i = 0; i < mpu->vio_dump_cnt; i++) {
+		mpu->vio_reg_info[i].vio_dump_idx = data->vio_dump_idx[i];
+		mpu->vio_reg_info[i].vio_dump_pos = data->vio_dump_pos[i];
 	}
-	mpu->mask_reg = devm_kmalloc(&pdev->dev, size, GFP_KERNEL);
-	if (!(mpu->clear_reg))
+	/* vio-info end */
+	/* mask start */
+	mpu->mask_cnt = data->mask_len;
+	mpu->mask_reg = devm_kmalloc(&pdev->dev, mpu->mask_cnt, GFP_KERNEL);
+	if (!(mpu->mask_reg))
 		return -ENOMEM;
 
-	mpu->mask_cnt = size / sizeof(struct smpu_reg_info_t);
-	size >>= 2;
-	ret = of_property_read_u32_array(smpu_node, "mask",
-					 (unsigned int *)(mpu->mask_reg), size);
-	if (ret) {
-		dev_err(&pdev->dev, "No mask reg\n");
-		return -ENXIO;
+	for (i = 0; i < mpu->mask_cnt; i++) {
+		mpu->mask_reg[i].offset = data->mask_reg[i];
+		mpu->mask_reg[i].value = data->mask_value[i];
+		mpu->mask_reg[i].leng = data->mask_leng[i];
 	}
-
+	/* mask end */
 	/* only for smpu node */
 	if ((!(strcmp(mpu->name, "ssmpu"))) ||
 	    (!(strcmp(mpu->name, "nsmpu")))) {
-		/*
-		 *  get the md violation register content.
-		 */
-		size = of_property_count_elems_of_size(smpu_node, "dump-md",
-						       sizeof(char));
-		if (size <= 0){
-			dev_info(&pdev->dev, "No smpu node dump-md\n");
-			mpu->dump_md_cnt = 0;
-		}else{
-			dump_list = devm_kmalloc(&pdev->dev, size, GFP_KERNEL);
-			if (!dump_list)
-				return -ENXIO;
-
-			size >>= 2;
-			mpu->dump_md_cnt = size;
-			ret = of_property_read_u32_array(smpu_node, "dump-md", dump_list, size);
-			if (ret) {
-				dev_err(&pdev->dev, "no smpu dump-md\n");
-				return -ENXIO;
-			}
-
-			mpu->dump_md_reg = devm_kmalloc(
-				&pdev->dev, size * sizeof(struct smpu_reg_info_t), GFP_KERNEL);
-			if (!(mpu->dump_md_reg))
-				return -ENOMEM;
-
-			for (i = 0; i < mpu->dump_cnt; i++) {
-				mpu->dump_md_reg[i].offset = dump_list[i];
-				mpu->dump_md_reg[i].value = 0;
-				mpu->dump_md_reg[i].leng = 0;
-			}
-		}
-		/* get md reg content end*/
-		/* bypass_axi */
-		size = of_property_count_elems_of_size(smpu_node, "bypass-axi",
-						       sizeof(char));
-		if (size <= 0)
-			return -ENXIO;
-
-		miumpu_bypass_list = devm_kmalloc(&pdev->dev, size, GFP_KERNEL);
-		if (!miumpu_bypass_list)
-			return -ENOMEM;
-
-		size /= sizeof(unsigned int);
-		axi_set_num = AXI_SET_NUM(size);
-		mpu->bypass_axi_num = axi_set_num;
-		ret = of_property_read_u32_array(smpu_node, "bypass-axi",
-						 miumpu_bypass_list, size);
-		if (ret) {
-			dev_err(&pdev->dev, "No bypass miu mpu\n");
-			return -ENXIO;
-		}
-		mpu->bypass_axi = devm_kmalloc(
-			&pdev->dev,
-			axi_set_num * sizeof(struct bypass_axi_info_t),
-			GFP_KERNEL);
-		if (!(mpu->bypass_axi))
+		/* bypass_axi start */
+		mpu->bypass_axi_num = data->bypass_axi_len;
+		mpu->bypass_axi = devm_kmalloc(&pdev->dev, mpu->bypass_axi_num, GFP_KERNEL);
+		if (!mpu->bypass_axi)
 			return -ENOMEM;
 
 		for (i = 0; i < mpu->bypass_axi_num; i++) {
-			mpu->bypass_axi[i].port =
-				miumpu_bypass_list[(i * 3) + 0];
-			mpu->bypass_axi[i].axi_mask =
-				miumpu_bypass_list[(i * 3) + 1];
-			mpu->bypass_axi[i].axi_value =
-				miumpu_bypass_list[(i * 3) + 2];
+			mpu->bypass_axi[i].port = data->bypass_axi_port[i];
+			mpu->bypass_axi[i].axi_mask = data->bypass_axi_mask[i];
+			mpu->bypass_axi[i].axi_value = data->bypass_axi_value[i];
 		}
-
-		/* bypass_axi end
-		 * bypass miumpu start
-		 */
-		size = of_property_count_elems_of_size(smpu_node, "bypass",
-						       sizeof(char));
-
-		if (size <= 0)
-			return -ENXIO;
-
-		miumpu_bypass_list = devm_kmalloc(&pdev->dev, size, GFP_KERNEL);
-		if (!miumpu_bypass_list)
+		/* bypass_axi end */
+		/* bypass start */
+		mpu->bypass_miu_reg_num = data->bypass_miu_len;
+		mpu->bypass_miu_reg = devm_kmalloc(&pdev->dev, mpu->bypass_miu_reg_num, GFP_KERNEL);
+		if (!mpu->bypass_miu_reg)
 			return -ENOMEM;
 
-		size /= sizeof(unsigned int);
-		mpu->bypass_miu_reg_num = size;
-		ret = of_property_read_u32_array(smpu_node, "bypass",
-						 miumpu_bypass_list, size);
-		if (ret) {
-			dev_err(&pdev->dev, "No bypass miu mpu\n");
-			return -ENXIO;
+		for (i = 0; i < mpu->bypass_miu_reg_num; i++) {
+			mpu->bypass_miu_reg[i] = data->bypass_miu_reg[i];
 		}
-		mpu->bypass_miu_reg = devm_kmalloc(
-			&pdev->dev, size * sizeof(unsigned int), GFP_KERNEL);
-		if (!(mpu->bypass_miu_reg))
-			return -ENOMEM;
-
-		for (i = 0; i < mpu->bypass_miu_reg_num; i++)
-			mpu->bypass_miu_reg[i] = miumpu_bypass_list[i];
-
-		size = of_property_count_elems_of_size(smpu_node, "bypass-gpu",
-						       sizeof(char));
-		if (size > 0) {
-			gpu_bypass_list =
-				devm_kmalloc(&pdev->dev, size, GFP_KERNEL);
-			if (!gpu_bypass_list)
-				return -ENOMEM;
-
-			size >>= 2;
-			ret = of_property_read_u32_array(
-				smpu_node, "bypass-gpu", gpu_bypass_list, size);
-			if (!gpu_bypass_list) {
-				dev_err(&pdev->dev, "no gpu-bypass\n");
-				return -ENXIO;
-			}
-
-			mpu->gpu_bypass_list =
-				devm_kmalloc(&pdev->dev,
-					     size * sizeof(unsigned int),
-					     GFP_KERNEL);
-
-			if (!mpu->gpu_bypass_list)
-				return -ENOMEM;
-
-			for (i = 0; i < 2; i++)
-				mpu->gpu_bypass_list[i] = gpu_bypass_list[i];
-		}
-		/* bypass_miumpu end */
-
-	} /* only for smpu end */
+		/* bypass end */
+	}
+	/* only for smpu end */
 
 	/* reg base */
 	mpu->mpu_base = of_iomap(smpu_node, 0);
@@ -773,19 +713,8 @@ static int smpu_probe(struct platform_device *pdev)
 		return -ENOMEM;
 
 	mpu->by_plat_isr_hook = smpu_isr_vio_hook;
-	/* transt global */
-
-	if (!strcmp(mpu->name, "ssmpu"))
-		global_ssmpu = mpu;
-	if (!strcmp(mpu->name, "nsmpu"))
-		global_nsmpu = mpu;
-	if (!strcmp(mpu->name, "skp"))
-		global_skp = mpu;
-	if (!strcmp(mpu->name, "nkp"))
-		global_nkp = mpu;
-
-	if (of_property_read_bool(smpu_node, "mediatek,slc-b-mode"))
-		mpu->slc_b_mode = true;
+	mpu->by_plat_isr_reg_hook = smpu_check_vio_reg;
+	mpu->by_plat_isr_kp_reg_hook = smpu_check_vio_kp_reg;
 
 	smpu_clean_cpu_write_vio(pdev, mpu);
 
@@ -805,8 +734,6 @@ static int smpu_probe(struct platform_device *pdev)
 		return -EINVAL;
 	}
 
-	devm_kfree(&pdev->dev, dump_list);
-
 	return 0;
 }
 static int smpu_remove(struct platform_device *pdev)
@@ -816,11 +743,6 @@ static int smpu_remove(struct platform_device *pdev)
 	dev_info(&pdev->dev, "driver removed\n");
 
 	free_irq(mpu->irq, mpu);
-
-	global_ssmpu = NULL;
-	global_nsmpu = NULL;
-	global_skp = NULL;
-	global_nkp = NULL;
 
 	return 0;
 }
