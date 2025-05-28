@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4c4c0a_97000b72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 69
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-28T11:07:48Z",
+      "side": 1,
+      "message": "## patch set 69\n1) rebase to CL:6542389\n2) add yoda dts: CL:6549799\n3) squash CL:6591042 into CL:6171911\n4) fix commit title: CL:6441663\n5) update dptx CL:6450826\n6) remove dp test tool: CL:6482688\n7) fix unresolved comments for pinctrl: CL:6132511\n8) fix conflict issues: CL:6326241\n9) add include pinctrl header: CL:6140061\n10) refactor mt8189-evb.dts\n11) split mt8189-evb dts to new CL:6595992",
+      "revId": "bf869f5025f7fe160a8fde6a57e9bf47e9e85493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
