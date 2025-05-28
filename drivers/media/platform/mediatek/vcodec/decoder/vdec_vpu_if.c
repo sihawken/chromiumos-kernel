@@ -59,7 +59,9 @@ static void handle_init_ack_msg(const struct vdec_vpu_ipi_init_ack *msg)
 		break;
 	}
 
+#if IS_ENABLED(CONFIG_MTK_MMDVFS)
 	mtk_vdec_fill_dvfs_params(vpu->ctx->dev, (unsigned int *)vpu->vsi);
+#endif
 }
 
 static void handle_get_param_msg_ack(const struct vdec_vpu_ipi_get_param_ack *msg)

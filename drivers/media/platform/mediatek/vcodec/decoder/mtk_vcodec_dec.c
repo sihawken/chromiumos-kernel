@@ -917,8 +917,10 @@ int vb2ops_vdec_start_streaming(struct vb2_queue *q, unsigned int count)
 	if (ctx->state == MTK_STATE_FLUSH)
 		ctx->state = MTK_STATE_HEADER;
 
+#if IS_ENABLED(CONFIG_MTK_MMDVFS)
 	if (q->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE)
 		mtk_vcodec_dec_enable_hardware(ctx);
+#endif
 
 	return 0;
 }
@@ -977,10 +979,12 @@ void vb2ops_vdec_stop_streaming(struct vb2_queue *q)
 		v4l2_m2m_buf_done(dst_buf, VB2_BUF_STATE_ERROR);
 	}
 
+#if IS_ENABLED(CONFIG_MTK_MMDVFS)
 	if (q->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
 		mtk_vcodec_dec_disable_hardware(ctx);
 		ctx->update_mmpc = true;
 	}
+#endif
 }
 
 static void m2mops_vdec_device_run(void *priv)
