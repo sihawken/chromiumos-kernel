@@ -1,0 +1,59 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ff7fb3f_8cd2a02a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3163,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-05-29T03:05:26Z",
+      "side": 1,
+      "message": "I think this comment is for line 3167? If yes, please move it outside this if-else block (preferable right above line 3167).",
+      "fixSuggestions": [
+        {
+          "fixId": "4eca1b54_e9b6380a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+              "range": {
+                "startLine": 3163,
+                "startChar": 0,
+                "endLine": 3164,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+              "range": {
+                "startLine": 3167,
+                "startChar": 0,
+                "endLine": 3167,
+                "endChar": 0
+              },
+              "replacement": "\t/* write DPCD_00107 \u003d BIT4 when SSC enable */\n"
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+              "range": {
+                "startLine": 3646,
+                "startChar": 0,
+                "endLine": 3647,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e049bd00614669fe2495032c7d1a5720f77482d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
