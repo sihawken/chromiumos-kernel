@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09acb4f8_d392ab73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 35
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-29T02:43:51Z",
+      "side": 1,
+      "message": "Maybe dp_v2? This is not dedicated for mt8196.\n```suggestion\nCHROMIUM: drm/mediatek: dp_v2: add common for reusable\n```",
+      "revId": "f749a2ab514efad8d959cb2e49035eec01a32c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2db87ea9_7ded8e3f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 35
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-29T02:43:51Z",
+      "side": 1,
+      "message": "Add UPSTREAM-TASK",
+      "revId": "f749a2ab514efad8d959cb2e49035eec01a32c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
