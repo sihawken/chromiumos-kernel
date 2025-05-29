@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright (C) 2025 Google Inc.
+ */
+/dts-v1/;
+#include "mt8189-skywalker-anakin.dtsi"
+
+/ {
+	model = "Google Anakin unprovisioned design and sku0 board";
+	compatible = "google,anakin-sku2147483647", "google,anakin-sku0",
+		     "google,anakin", "mediatek,mt8189";
+};
