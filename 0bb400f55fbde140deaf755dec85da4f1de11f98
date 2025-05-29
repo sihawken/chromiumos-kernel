@@ -107,6 +107,29 @@
       "parentUuid": "0e184df8_fea38701",
       "revId": "0bb400f55fbde140deaf755dec85da4f1de11f98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d2e8a2_b9f5976d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-29T01:50:51Z",
+      "side": 1,
+      "message": "Dear @seanpaul@chromium.org,\n\nI think original logic:\n```\n\tdrm-\u003emode_config.min_width \u003d 1;\n\tdrm-\u003emode_config.min_height \u003d 1;\n\n...\n\n\t/*\n\t * 1. We currently support two fixed data streams, each optional,\n\t *    and each statically assigned to a crtc:\n\t *    OVL0 -\u003e COLOR0 -\u003e AAL -\u003e OD -\u003e RDMA0 -\u003e UFOE -\u003e DSI0 ...\n\t * 2. For multi mmsys architecture, crtc path data are located in\n\t *    different drm private data structures. Loop through crtc index to\n\t *    create crtc from the main path and then ext_path and finally the\n\t *    third path.\n\t */\n\tfor (i \u003d 0; i \u003c MAX_CRTC; i++) {\n\t\tfor (j \u003d 0; j \u003c private-\u003edata-\u003emmsys_dev_num; j++) {\n\t\t\tpriv_n \u003d private-\u003eall_drm_private[j];\n\n\t\t\tif (priv_n-\u003edata-\u003emax_width)\n\t\t\t\tdrm-\u003emode_config.max_width \u003d priv_n-\u003edata-\u003emax_width;\n\n\t\t\tif (priv_n-\u003edata-\u003emin_width)\n\t\t\t\tdrm-\u003emode_config.min_width \u003d priv_n-\u003edata-\u003emin_width;\n\n\t\t\tif (priv_n-\u003edata-\u003emin_height)\n\t\t\t\tdrm-\u003emode_config.min_height \u003d priv_n-\u003edata-\u003emin_height;\n...\n```\nis the same as your suggestion:\n```\n\t\t\tif (priv_n-\u003edata-\u003emin_width)\n\t\t\t\tdrm-\u003emode_config.min_width \u003d priv_n-\u003edata-\u003emin_width;\n\t\t\telse\n\t\t\t\tdrm-\u003emode_config.min_width \u003d 1;\n\n\t\t\tif (priv_n-\u003edata-\u003emin_height)\n\t\t\t\tdrm-\u003emode_config.min_height \u003d priv_n-\u003edata-\u003emin_height;\n\t\t\telse\n\t\t\t\tdrm-\u003emode_config.min_height \u003d 1;\n\n```\nCould you provide where this issue was raised upstream and a fix was requested, or give us more hints?\n\nThanks!",
+      "range": {
+        "startLine": 492,
+        "startChar": 0,
+        "endLine": 539,
+        "endChar": 0
+      },
+      "revId": "0bb400f55fbde140deaf755dec85da4f1de11f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
