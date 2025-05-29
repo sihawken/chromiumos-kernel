@@ -1088,6 +1088,24 @@ int iwl_mld_add_aux_sta(struct iwl_mld *mld,
 					0, NULL, IWL_MAX_TID_COUNT);
 }
 
+int iwl_mld_add_mon_sta(struct iwl_mld *mld,
+			struct ieee80211_vif *vif,
+			struct ieee80211_bss_conf *link)
+{
+	struct iwl_mld_link *mld_link = iwl_mld_link_from_mac80211(link);
+
+	if (WARN_ON(!mld_link))
+		return -EINVAL;
+
+	if (WARN_ON(vif->type != NL80211_IFTYPE_MONITOR))
+		return -EINVAL;
+
+	return iwl_mld_add_internal_sta(mld, &mld_link->mon_sta,
+					STATION_TYPE_BCAST_MGMT,
+					mld_link->fw_id, NULL,
+					IWL_MAX_TID_COUNT);
+}
+
 static void iwl_mld_remove_internal_sta(struct iwl_mld *mld,
 					struct iwl_mld_int_sta *internal_sta,
 					bool flush, u8 tid)
@@ -1154,6 +1172,22 @@ void iwl_mld_remove_aux_sta(struct iwl_mld *mld,
 		return;
 
 	iwl_mld_remove_internal_sta(mld, &mld_link->aux_sta, false,
+				    IWL_MAX_TID_COUNT);
+}
+
+void iwl_mld_remove_mon_sta(struct iwl_mld *mld,
+			    struct ieee80211_vif *vif,
+			    struct ieee80211_bss_conf *link)
+{
+	struct iwl_mld_link *mld_link = iwl_mld_link_from_mac80211(link);
+
+	if (WARN_ON(!mld_link))
+		return;
+
+	if (WARN_ON(vif->type != NL80211_IFTYPE_MONITOR))
+		return;
+
+	iwl_mld_remove_internal_sta(mld, &mld_link->mon_sta, false,
 				    IWL_MAX_TID_COUNT);
 }
 
@@ -1287,4 +1321,41 @@ remove_added_link_stas:
 	}
 
 	return ret;
+}
+
+int iwl_mld_add_pasn_sta(struct iwl_mld *mld, struct ieee80211_vif *vif,
+			 struct iwl_mld_int_sta *sta, u8 *addr, u32 cipher,
+			 u8 *key, u32 key_len,
+			 struct ieee80211_key_conf *keyconf)
+{
+	int ret;
+	struct iwl_mld_vif *mld_vif = iwl_mld_vif_from_mac80211(vif);
+	struct iwl_mld_link *link = &mld_vif->deflink;
+
+	ret = iwl_mld_add_internal_sta(mld, sta, STATION_TYPE_PEER,
+				       link->fw_id, addr, IWL_MGMT_TID);
+	if (ret)
+		return ret;
+
+	keyconf->cipher = cipher;
+	memcpy(keyconf->key, key, key_len);
+	keyconf->keylen = key_len;
+	keyconf->flags = IEEE80211_KEY_FLAG_PAIRWISE;
+
+	ret = iwl_mld_add_pasn_key(mld, vif, keyconf, sta);
+	if (ret)
+		iwl_mld_remove_internal_sta(mld, sta, true, IWL_MGMT_TID);
+
+	return ret;
+}
+
+void iwl_mld_remove_pasn_sta(struct iwl_mld *mld, struct ieee80211_vif *vif,
+			     struct iwl_mld_int_sta *sta,
+			     struct ieee80211_key_conf *keyconf)
+{
+	if (!WARN_ON(!keyconf || !keyconf->keylen))
+		iwl_mld_remove_pasn_key(mld, vif, sta, keyconf);
+
+	if (!WARN_ON(!sta))
+		iwl_mld_remove_internal_sta(mld, sta, true, IWL_MGMT_TID);
 }

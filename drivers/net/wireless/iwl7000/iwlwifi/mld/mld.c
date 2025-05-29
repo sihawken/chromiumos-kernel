@@ -25,6 +25,7 @@
 #include "low_latency.h"
 #include "hcmd.h"
 #include "fw/api/location.h"
+#include "ftm-initiator.h"
 
 #include "iwl-nvm-parse.h"
 
@@ -293,6 +294,9 @@ static const struct iwl_hcmd_names iwl_mld_data_path_names[] = {
  */
 static const struct iwl_hcmd_names iwl_mld_location_names[] = {
 	HCMD_NAME(TOF_RANGE_REQ_CMD),
+	HCMD_NAME(TOF_RESPONDER_CONFIG_CMD),
+	HCMD_NAME(TOF_RESPONDER_DYN_CONFIG_CMD),
+	HCMD_NAME(TOF_LC_NOTIF),
 	HCMD_NAME(TOF_RANGE_RESPONSE_NOTIF),
 };
 
@@ -320,7 +324,9 @@ static const struct iwl_hcmd_names iwl_mld_statistics_names[] = {
  * Access is done through binary search
  */
 static const struct iwl_hcmd_names iwl_mld_prot_offload_names[] = {
-	HCMD_NAME(STORED_BEACON_NTF),
+	HCMD_NAME(WOWLAN_WAKE_PKT_NOTIFICATION),
+	HCMD_NAME(WOWLAN_INFO_NOTIFICATION),
+	HCMD_NAME(D3_END_NOTIFICATION),
 };
 
 /* Please keep this array *SORTED* by hex value.
@@ -368,10 +374,14 @@ iwl_mld_configure_trans(struct iwl_op_mode *op_mode)
 		.n_no_reclaim_cmds = ARRAY_SIZE(no_reclaim_cmds),
 		.cb_data_offs = offsetof(struct ieee80211_tx_info,
 					 driver_data[2]),
+#ifdef CPTCFG_IWLWIFI_SUPPORT_DEBUG_OVERRIDES
+		.fseq_img = &mld->fw->fseq,
+#endif
 	};
 	struct iwl_trans *trans = mld->trans;
 
 	trans->rx_mpdu_cmd = REPLY_RX_MPDU_CMD;
+	trans->rx_mpdu_cmd_hdr_size = sizeof(struct iwl_rx_mpdu_res_start);
 	trans->iml = mld->fw->iml;
 	trans->iml_len = mld->fw->iml_len;
 	trans->wide_cmd_header = true;
@@ -486,6 +496,8 @@ iwl_op_mode_mld_start(struct iwl_trans *trans, const struct iwl_cfg *cfg,
 	iwl_mld_thermal_initialize(mld);
 
 	iwl_mld_ptp_init(mld);
+	iwl_mld_ftm_initiator_init(mld);
+	iwl_mld_ftm_responder_init(mld);
 
 	return op_mode;
 
@@ -515,6 +527,7 @@ iwl_op_mode_mld_stop(struct iwl_op_mode *op_mode)
 	iwl_mld_thermal_exit(mld);
 	iwl_mld_low_latency_stop(mld);
 	iwl_mld_deinit_time_sync(mld);
+	iwl_mld_ftm_initiator_stop(mld);
 	wiphy_unlock(mld->wiphy);
 
 	ieee80211_unregister_hw(mld->hw);
@@ -714,6 +727,13 @@ static bool iwl_mld_sw_reset(struct iwl_op_mode *op_mode,
 			     enum iwl_fw_error_type type)
 {
 	struct iwl_mld *mld = IWL_OP_MODE_GET_MLD(op_mode);
+
+	/* SW reset can happen for TOP error w/o NIC error, so
+	 * also abort scan here and set in_hw_restart, when we
+	 * had a NIC error both were already done.
+	 */
+	iwl_mld_report_scan_aborted(mld);
+	mld->fw_status.in_hw_restart = true;
 
 	/* Do restart only in the following conditions are met:
 	 * - we consider the FW as running

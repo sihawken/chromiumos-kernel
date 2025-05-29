@@ -14,6 +14,28 @@
 #include "fw/api/location.h"
 #include "ftm-initiator.h"
 
+enum iwl_mld_pasn_flags {
+	IWL_MLD_PASN_FLAG_HAS_HLTK = BIT(0),
+};
+
+struct iwl_mld_ftm_pasn_entry {
+	struct list_head list;
+	u8 addr[ETH_ALEN];
+	u8 hltk[HLTK_11AZ_LEN];
+	u8 tk[TK_11AZ_LEN];
+	u8 cipher;
+	u8 tx_pn[IEEE80211_CCMP_PN_LEN];
+	u8 rx_pn[IEEE80211_CCMP_PN_LEN];
+	u32 flags;
+};
+
+struct iwl_mld_lci_civic_entry {
+	struct list_head list;
+	u8 addr[ETH_ALEN];
+	u8 lci_len, civic_len;
+	u8 buf[];
+};
+
 static void iwl_mld_ftm_cmd_common(struct iwl_mld *mld,
 				   struct ieee80211_vif *vif,
 				   struct iwl_tof_range_req_cmd *cmd,
@@ -96,6 +118,18 @@ iwl_mld_ftm_set_target_chandef(struct iwl_mld *mld,
 			target->format_bw = IWL_LOCATION_FRAME_FORMAT_HE;
 			target->format_bw |= IWL_LOCATION_BW_160MHZ << LOCATION_BW_POS;
 			break;
+		case NL80211_CHAN_WIDTH_320:
+			if (!fw_has_capa(&mld->fw->ucode_capa,
+					 IWL_UCODE_TLV_CAPA_TOF_320MHZ_SUPPORT)) {
+				IWL_ERR(mld,
+					"No support for 320MHz measurement\n");
+				return -EOPNOTSUPP;
+			}
+
+			target->format_bw = IWL_LOCATION_FRAME_FORMAT_HE;
+			target->format_bw |=
+				IWL_LOCATION_BW_320MHZ << LOCATION_BW_POS;
+			break;
 		default:
 			IWL_ERR(mld, "Unsupported BW in FTM request (%d)\n",
 				peer->chandef.width);
@@ -174,7 +208,10 @@ static void iwl_mld_ftm_set_sta(struct iwl_mld *mld, struct ieee80211_vif *vif,
 
 	target->sta_id = IWL_INVALID_STA;
 
-	/* TODO: add ftm_unprotected debugfs support */
+#ifdef CPTCFG_IWLWIFI_DEBUGFS
+	if (mld_vif->ftm_unprotected)
+		return;
+#endif
 
 	if (!vif->cfg.assoc || !mld_vif->ap_sta)
 		return;
@@ -209,6 +246,115 @@ static void iwl_mld_ftm_set_calib(struct iwl_mld *mld, __le16 *calib,
 }
 #endif
 
+struct iwl_mld_ftm_iter_data {
+	u8 cipher;
+	u8 *bssid;
+	u8 *tk;
+};
+
+static void iwl_mld_ftm_set_assoc_tk_iter(struct ieee80211_hw *hw,
+					  struct ieee80211_vif *vif,
+					  struct ieee80211_sta *sta,
+					  struct ieee80211_key_conf *key,
+					  void *data)
+{
+	struct iwl_mld_ftm_iter_data *target = data;
+	enum iwl_location_cipher cipher;
+
+	if (!sta || memcmp(sta->addr, target->bssid, ETH_ALEN))
+		return;
+
+	if (WARN_ON(!sta->mfp))
+		return;
+
+	cipher = iwl_mld_cipher_to_location_cipher(key->cipher);
+	if (WARN_ON(cipher != target->cipher))
+		return;
+
+	target->tk = key->key;
+}
+
+static u32 iwl_mld_ftm_get_tk_len(struct iwl_mld *mld, u32 cipher)
+{
+	switch (cipher) {
+	case IWL_LOCATION_CIPHER_CCMP_128:
+	case IWL_LOCATION_CIPHER_GCMP_128:
+		return WLAN_KEY_LEN_CCMP;
+	case IWL_LOCATION_CIPHER_GCMP_256:
+		return WLAN_KEY_LEN_GCMP_256;
+	default:
+		IWL_ERR(mld, "Invalid cipher:%u\n", cipher);
+	}
+
+	return 0;
+}
+
+static int
+iwl_mld_ftm_set_secured_ranging(struct iwl_mld *mld, struct ieee80211_vif *vif,
+				struct iwl_tof_range_req_ap_entry *target)
+{
+	struct iwl_mld_ftm_pasn_entry *entry;
+	u8 *tk;
+	u32 tk_len;
+
+#ifdef CPTCFG_IWLWIFI_DEBUGFS
+	struct iwl_mld_vif *mld_vif = iwl_mld_vif_from_mac80211(vif);
+
+	if (mld_vif->ftm_unprotected)
+		return 0;
+#endif
+
+	if (!(le32_to_cpu(target->initiator_ap_flags) &
+	      (IWL_INITIATOR_AP_FLAGS_NON_TB | IWL_INITIATOR_AP_FLAGS_TB)))
+		return 0;
+
+	lockdep_assert_wiphy(mld->wiphy);
+
+	list_for_each_entry(entry, &mld->ftm_initiator.pasn_list, list) {
+		if (memcmp(entry->addr, target->bssid, sizeof(entry->addr)))
+			continue;
+
+		target->cipher = entry->cipher;
+
+		if (entry->flags & IWL_MLD_PASN_FLAG_HAS_HLTK)
+			memcpy(target->hltk, entry->hltk, sizeof(entry->hltk));
+		else
+			memset(target->hltk, 0, sizeof(target->hltk));
+
+		if (vif->cfg.assoc &&
+		    !memcmp(vif->bss_conf.bssid, target->bssid, ETH_ALEN)) {
+			struct iwl_mld_ftm_iter_data iter_data;
+
+			iter_data.bssid = target->bssid;
+			iter_data.cipher = target->cipher;
+			iter_data.tk = NULL;
+			ieee80211_iter_keys(mld->hw, vif,
+					    iwl_mld_ftm_set_assoc_tk_iter,
+					    &iter_data);
+			tk = iter_data.tk;
+		} else {
+			tk = entry->tk;
+		}
+
+		if (WARN_ON(!tk))
+			return -EINVAL;
+
+		tk_len = iwl_mld_ftm_get_tk_len(mld, target->cipher);
+		memcpy(target->tk, tk, tk_len);
+
+		memcpy(target->rx_pn, entry->rx_pn, sizeof(entry->rx_pn));
+		memcpy(target->tx_pn, entry->tx_pn, sizeof(entry->tx_pn));
+
+		if (IWL_MLD_FTM_INITIATOR_SECURE_LTF)
+			FTM_SET_FLAG(SECURED);
+
+		FTM_SET_FLAG(PMF);
+		return 0;
+	}
+
+	return 0;
+}
+
 static int
 iwl_mld_ftm_set_target(struct iwl_mld *mld, struct ieee80211_vif *vif,
 		       struct cfg80211_pmsr_request_peer *peer,
@@ -231,7 +377,9 @@ iwl_mld_ftm_set_target(struct iwl_mld *mld, struct ieee80211_vif *vif,
 	iwl_mld_ftm_set_calib(mld, target->calib, target);
 #endif
 
-	/* TODO: add secured ranging support */
+	ret = iwl_mld_ftm_set_secured_ranging(mld, vif, target);
+	if (ret)
+		return ret;
 
 	i2r_max_sts = IWL_MLD_FTM_I2R_MAX_STS > 1 ? 1 :
 		IWL_MLD_FTM_I2R_MAX_STS;
@@ -304,14 +452,40 @@ int iwl_mld_ftm_start(struct iwl_mld *mld, struct ieee80211_vif *vif,
 	return ret;
 }
 
-static void iwl_mld_ftm_reset(struct iwl_mld *mld)
+static void iwl_mld_ftm_reset_request(struct iwl_mld *mld)
 {
+	struct iwl_mld_lci_civic_entry *entry, *prev;
+
 	lockdep_assert_wiphy(mld->wiphy);
 
 	mld->ftm_initiator.req = NULL;
 	mld->ftm_initiator.req_wdev = NULL;
 	memset(mld->ftm_initiator.responses, 0,
 	       sizeof(mld->ftm_initiator.responses));
+
+	list_for_each_entry_safe(entry, prev, &mld->ftm_initiator.loc_list,
+				 list) {
+		list_del(&entry->list);
+		kfree(entry);
+	}
+}
+
+static void
+iwl_mld_ftm_pasn_update_pn(struct iwl_mld *mld,
+			   struct iwl_tof_range_rsp_ap_entry_ntfy *fw_ap)
+{
+	struct iwl_mld_ftm_pasn_entry *entry;
+
+	lockdep_assert_wiphy(mld->wiphy);
+
+	list_for_each_entry(entry, &mld->ftm_initiator.pasn_list, list) {
+		if (memcmp(fw_ap->bssid, entry->addr, sizeof(entry->addr)))
+			continue;
+
+		memcpy(entry->rx_pn, fw_ap->rx_pn, sizeof(entry->rx_pn));
+		memcpy(entry->tx_pn, fw_ap->tx_pn, sizeof(entry->tx_pn));
+		return;
+	}
 }
 
 static int iwl_mld_ftm_range_resp_valid(struct iwl_mld *mld, u8 request_id,
@@ -342,6 +516,31 @@ static int iwl_mld_ftm_find_peer(struct cfg80211_pmsr_request *req,
 	}
 
 	return -ENOENT;
+}
+
+static void iwl_mld_ftm_get_lci_civic(struct iwl_mld *mld,
+				      struct cfg80211_pmsr_result *res)
+{
+	struct iwl_mld_lci_civic_entry *entry;
+
+	lockdep_assert_wiphy(mld->wiphy);
+
+	list_for_each_entry(entry, &mld->ftm_initiator.loc_list, list) {
+		if (!ether_addr_equal_unaligned(res->addr, entry->addr))
+			continue;
+
+		if (entry->lci_len) {
+			res->ftm.lci_len = entry->lci_len;
+			res->ftm.lci = entry->buf;
+		}
+
+		if (entry->civic_len) {
+			res->ftm.civicloc_len = entry->civic_len;
+			res->ftm.civicloc = entry->buf + entry->lci_len;
+		}
+
+		break;
+	}
 }
 
 static void iwl_mld_debug_range_resp(struct iwl_mld *mld, u8 index,
@@ -393,6 +592,7 @@ void iwl_mld_handle_ftm_resp_notif(struct iwl_mld *mld,
 		result.final = fw_ap->last_burst;
 		result.ap_tsf = le32_to_cpu(fw_ap->start_tsf);
 		result.ap_tsf_valid = 1;
+		iwl_mld_ftm_pasn_update_pn(mld, fw_ap);
 
 		peer_idx = iwl_mld_ftm_find_peer(mld->ftm_initiator.req,
 						 fw_ap->bssid);
@@ -446,6 +646,8 @@ void iwl_mld_handle_ftm_resp_notif(struct iwl_mld *mld,
 		result.ftm.rtt_spread = le32_to_cpu(fw_ap->rtt_spread);
 		result.ftm.rtt_spread_valid = 1;
 
+		iwl_mld_ftm_get_lci_civic(mld, &result);
+
 		cfg80211_pmsr_report(mld->ftm_initiator.req_wdev,
 				     mld->ftm_initiator.req,
 				     &result, GFP_KERNEL);
@@ -462,7 +664,7 @@ void iwl_mld_handle_ftm_resp_notif(struct iwl_mld *mld,
 		cfg80211_pmsr_complete(mld->ftm_initiator.req_wdev,
 				       mld->ftm_initiator.req,
 				       GFP_KERNEL);
-		iwl_mld_ftm_reset(mld);
+		iwl_mld_ftm_reset_request(mld);
 	}
 }
 
@@ -489,5 +691,174 @@ void iwl_mld_ftm_restart_cleanup(struct iwl_mld *mld)
 
 	cfg80211_pmsr_complete(mld->ftm_initiator.req_wdev,
 			       mld->ftm_initiator.req, GFP_KERNEL);
-	iwl_mld_ftm_reset(mld);
+	iwl_mld_ftm_reset_request(mld);
+}
+
+void iwl_mld_ftm_remove_pasn_sta(struct iwl_mld *mld, u8 *addr)
+{
+	struct iwl_mld_ftm_pasn_entry *entry, *prev;
+
+	lockdep_assert_wiphy(mld->wiphy);
+
+	list_for_each_entry_safe(entry, prev, &mld->ftm_initiator.pasn_list,
+				 list) {
+		if (memcmp(entry->addr, addr, sizeof(entry->addr)))
+			continue;
+
+		list_del(&entry->list);
+		kfree(entry);
+		return;
+	}
+}
+
+int iwl_mld_ftm_add_pasn_sta(struct iwl_mld *mld, struct ieee80211_vif *vif,
+			     u8 *addr, u32 cipher, u8 *tk, u32 tk_len,
+			     u8 *hltk, u32 hltk_len)
+{
+	u32 expected_tk_len;
+	struct iwl_mld_ftm_pasn_entry *pasn;
+
+	lockdep_assert_wiphy(mld->wiphy);
+
+	pasn = kzalloc(sizeof(*pasn), GFP_KERNEL);
+	if (!pasn)
+		return -ENOBUFS;
+
+	iwl_mld_ftm_remove_pasn_sta(mld, addr);
+
+	pasn->cipher = iwl_mld_cipher_to_location_cipher(cipher);
+
+	expected_tk_len = iwl_mld_ftm_get_tk_len(mld, pasn->cipher);
+	if (!expected_tk_len)
+		goto out;
+
+	/* If associated to this AP and already have security context,
+	 * the TK is already configured for this station, so it
+	 * shouldn't be set again here.
+	 */
+	if (!tk)
+		expected_tk_len = 0;
+
+	if (tk_len != expected_tk_len ||
+	    (hltk_len && hltk_len != sizeof(pasn->hltk))) {
+		IWL_ERR(mld, "Invalid key length: tk_len=%u hltk_len=%u\n",
+			tk_len, hltk_len);
+		goto out;
+	}
+
+	if (!expected_tk_len && !hltk_len) {
+		IWL_ERR(mld, "TK and HLTK not set\n");
+		goto out;
+	}
+
+	memcpy(pasn->addr, addr, sizeof(pasn->addr));
+
+	if (hltk_len) {
+		memcpy(pasn->hltk, hltk, sizeof(pasn->hltk));
+		pasn->flags |= IWL_MLD_PASN_FLAG_HAS_HLTK;
+	}
+
+	if (tk && tk_len)
+		memcpy(pasn->tk, tk, tk_len);
+
+	list_add_tail(&pasn->list, &mld->ftm_initiator.pasn_list);
+	return 0;
+out:
+	kfree(pasn);
+	return -EINVAL;
+}
+
+void iwl_mld_ftm_initiator_init(struct iwl_mld *mld)
+{
+	INIT_LIST_HEAD(&mld->ftm_initiator.pasn_list);
+	INIT_LIST_HEAD(&mld->ftm_initiator.loc_list);
+}
+
+void iwl_mld_ftm_initiator_stop(struct iwl_mld *mld)
+{
+	struct iwl_mld_ftm_pasn_entry *entry, *prev;
+
+	lockdep_assert_wiphy(mld->wiphy);
+
+	list_for_each_entry_safe(entry, prev, &mld->ftm_initiator.pasn_list,
+				 list) {
+		list_del(&entry->list);
+		kfree(entry);
+	}
+
+	iwl_mld_ftm_reset_request(mld);
+}
+
+void iwl_mld_handle_lci_civic_notif(struct iwl_mld *mld,
+				    struct iwl_rx_packet *pkt)
+{
+	const struct ieee80211_mgmt *mgmt = (void *)pkt->data;
+	size_t len = iwl_rx_packet_payload_len(pkt);
+	struct iwl_mld_lci_civic_entry *entry;
+	const u8 *ies, *lci, *civic, *msr_ie;
+	size_t ies_len, lci_len = 0, civic_len = 0;
+	size_t baselen = IEEE80211_MIN_ACTION_SIZE +
+			 sizeof(mgmt->u.action.u.ftm);
+	const u8 rprt_type_lci = IEEE80211_SPCT_MSR_RPRT_TYPE_LCI;
+	const u8 rprt_type_civic = IEEE80211_SPCT_MSR_RPRT_TYPE_CIVIC;
+
+	if (IWL_FW_CHECK(mld, len <= baselen,
+			 "Invalid LCI/CIVIC notification length (%zu)\n", len))
+		return;
+
+	lockdep_assert_wiphy(mld->wiphy);
+
+	ies = mgmt->u.action.u.ftm.variable;
+	ies_len = len - baselen;
+
+	msr_ie = cfg80211_find_ie_match(WLAN_EID_MEASURE_REPORT, ies, ies_len,
+					&rprt_type_lci, 1, 4);
+	if (msr_ie) {
+		lci = msr_ie + 2;
+		lci_len = msr_ie[1];
+	}
+
+	msr_ie = cfg80211_find_ie_match(WLAN_EID_MEASURE_REPORT, ies, ies_len,
+					&rprt_type_civic, 1, 4);
+	if (msr_ie) {
+		civic = msr_ie + 2;
+		civic_len = msr_ie[1];
+	}
+
+	entry = kmalloc(sizeof(*entry) + lci_len + civic_len, GFP_KERNEL);
+	if (!entry)
+		return;
+
+	memcpy(entry->addr, mgmt->bssid, ETH_ALEN);
+
+	entry->lci_len = lci_len;
+	if (lci_len)
+		memcpy(entry->buf, lci, lci_len);
+
+	entry->civic_len = civic_len;
+	if (civic_len)
+		memcpy(entry->buf + lci_len, civic, civic_len);
+
+	list_add_tail(&entry->list, &mld->ftm_initiator.loc_list);
+}
+
+void iwl_mld_ftm_abort(struct iwl_mld *mld, struct cfg80211_pmsr_request *req)
+{
+	struct iwl_tof_range_abort_cmd cmd = {
+		.request_id = req->cookie,
+	};
+
+	lockdep_assert_wiphy(mld->wiphy);
+
+	if (req != mld->ftm_initiator.req)
+		return;
+
+	if (iwl_mld_send_cmd_pdu(mld, WIDE_ID(LOCATION_GROUP,
+					      TOF_RANGE_ABORT_CMD),
+				 &cmd))
+		IWL_ERR(mld, "failed to abort FTM process\n");
+
+	iwl_mld_cancel_notifications_of_object(mld, IWL_MLD_OBJECT_TYPE_FTM_REQ,
+					       mld->ftm_initiator.req->cookie);
+	iwl_mld_ftm_reset_request(mld);
 }
