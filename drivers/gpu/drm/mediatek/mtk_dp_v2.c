@@ -5903,11 +5903,40 @@ static void mtk_dp_init_property_v2(struct mtk_dp *mtk_dp)
 
 	mtk_dp->init_property = true;
 }
+static int mtk_dp_hpd_init(struct mtk_dp *mtk_dp)
+{
+	int i, ret;
+
+	mtk_dp_init_property_v2(mtk_dp);
+	mtk_dp_initial_setting_v2(mtk_dp);
+	mtk_dp_analog_power_on_v2(mtk_dp);
+	mtk_dp_phy_setting_v2(mtk_dp);
+
+	for (i = 0; i < DP_CHECK_SINK_CAP_TIMEOUT_COUNT; i++) {
+		if (mtk_dp_check_sink_cap_v2(mtk_dp))
+			break;
+
+		if (!mtk_dp->training_info.cable_plug_in)
+			return -1;
+
+		msleep(100);
+	}
+
+	ret = drm_dp_link_power_up(&mtk_dp->aux, mtk_dp->training_info.dpcd_rev);
+	if (ret != 0)
+		return ret;
+
+	mtk_dp_training_handle_v2(mtk_dp);
+
+	mtk_dp_hotplug_uevent_v2(mtk_dp);
+
+	return 0;
+}
 
 static irqreturn_t mtk_dp_hpd_event_thread_v2(int hpd, void *dev)
 {
 	struct mtk_dp *mtk_dp = dev;
-	bool cable_state_change;
+	bool cable_state_change, mux_set_completed;
 	unsigned long flags;
 	u16 phy_status;
 	int i, ret;
@@ -5970,40 +5999,44 @@ static irqreturn_t mtk_dp_hpd_event_thread_v2(int hpd, void *dev)
 				dev_err(mtk_dp->dev,
 					"[DPTX] connector[%d] crtc is not disabled in HPD low\n", i);
 			}
-
 		} else {
 			drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] HPD_CON\n");
 
 			if (mtk_dp->enable_2c_feature) {
 				drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] Wait mux_set to complete\n");
-				wait_for_completion(&mtk_dp->mux_completion);
-				drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] mux_set completed\n");
+				ret = wait_for_completion_timeout(&mtk_dp->mux_completion, msecs_to_jiffies(1000));
+				drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] mux_set completed: %d\n", ret);
+				if (ret) {
+					mux_set_completed = true;
+				} else {
+					mux_set_completed = false;
+				}
 			}
 			drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] reinit mux_set \n");
 			reinit_completion(&mtk_dp->mux_completion);
 
-			mtk_dp_init_property_v2(mtk_dp);
-			mtk_dp_initial_setting_v2(mtk_dp);
-			mtk_dp_analog_power_on_v2(mtk_dp);
-			mtk_dp_phy_setting_v2(mtk_dp);
-
-			for (i = 0; i < DP_CHECK_SINK_CAP_TIMEOUT_COUNT; i++) {
-				if (mtk_dp_check_sink_cap_v2(mtk_dp))
-					break;
-
-				if (!mtk_dp->training_info.cable_plug_in)
+			if (!mtk_dp->enable_2c_feature || mux_set_completed) {
+				ret = mtk_dp_hpd_init(mtk_dp);
+				drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] dp_hpd_init: %d\n", ret);
+				if (ret == -1)
 					goto end;
-
-				msleep(100);
+				else if (ret)
+					return IRQ_NONE;
+			} else {
+				mtk_dp->phy_flip_enable = false;
+				ret = mtk_dp_hpd_init(mtk_dp);
+				drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] dp_hpd_init: %d\n", ret);
+				mtk_dp_disconnect_release_v2(mtk_dp);
+				if (ret) {
+					mtk_dp->phy_flip_enable = true;
+					mtk_dp_hpd_init(mtk_dp);
+					drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] dp_hpd_init retry: %d\n", ret);
+					if (ret == -1)
+						goto end;
+					else if (ret)
+						return IRQ_NONE;
+				}
 			}
-
-			ret = drm_dp_link_power_up(&mtk_dp->aux, mtk_dp->training_info.dpcd_rev);
-			if (ret != 0)
-				return IRQ_NONE;
-
-			mtk_dp_training_handle_v2(mtk_dp);
-
-			mtk_dp_hotplug_uevent_v2(mtk_dp);
 		}
 	}
 
