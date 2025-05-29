@@ -144,6 +144,7 @@ wakealarm_show(struct device *dev, struct device_attribute *attr, char *buf)
 		alarm = rtc_tm_to_time64(&alm.time);
 		retval = sprintf(buf, "%lld\n", alarm);
 	}
+	pr_err("<debug-log-rtc-%s-%d---------------.\n>", __func__, __LINE__);
 
 	return retval;
 }
@@ -163,6 +164,7 @@ wakealarm_store(struct device *dev, struct device_attribute *attr,
 	/* Only request alarms that trigger in the future.  Disable them
 	 * by writing another time, e.g. 0 meaning Jan 1 1970 UTC.
 	 */
+	pr_err("<debug-log-rtc-%s-%d---------------.\n>", __func__, __LINE__);
 	retval = rtc_read_time(rtc, &alm.time);
 	if (retval < 0)
 		return retval;
@@ -211,6 +213,7 @@ wakealarm_store(struct device *dev, struct device_attribute *attr,
 	rtc_time64_to_tm(alarm, &alm.time);
 
 	retval = rtc_set_alarm(rtc, &alm);
+	pr_err("<debug-log-rtc-%s-%d-----retval =%zd----------.\n>", __func__, __LINE__, retval);
 	return (retval < 0) ? retval : n;
 }
 static DEVICE_ATTR_RW(wakealarm);

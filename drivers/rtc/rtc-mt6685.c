@@ -198,6 +198,10 @@ static irqreturn_t mtk_rtc_irq_handler_thread(int irq, void *data)
 	if (rtc->rtc_dev != NULL)
 		rtc_update_irq(rtc->rtc_dev, 1, RTC_IRQF | RTC_AF);
 
+
+	dev_notice(rtc->rtc_dev->dev.parent, "<debug-log-rtc> time is up\n");
+
+
 	return IRQ_HANDLED;
 }
 
@@ -263,6 +267,12 @@ static int mtk_rtc_read_time(struct device *dev, struct rtc_time *tm)
 	 */
 	days = div_s64(time, 86400);
 	tm->tm_wday = (days + 4) % 7;
+
+	dev_notice(rtc->rtc_dev->dev.parent,
+		   "<debug-log-rtc>-read tc time = %04d/%02d/%02d (%d) %02d:%02d:%02d\n",
+		   tm->tm_year + RTC_BASE_YEAR, tm->tm_mon + 1,
+		   tm->tm_mday, tm->tm_wday, tm->tm_hour,
+		   tm->tm_min, tm->tm_sec);
 
 	return ret;
 }
@@ -353,6 +363,11 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
 	tm->tm_year -= RTC_MIN_YEAR_OFFSET;
 	tm->tm_mon++;
 
+	dev_notice(rtc->rtc_dev->dev.parent,
+		   "<debug-log-rtc>, set al time = %04d/%02d/%02d %02d:%02d:%02d (%d)\n",
+		   tm->tm_year + RTC_MIN_YEAR, tm->tm_mon, tm->tm_mday,
+		   tm->tm_hour, tm->tm_min, tm->tm_sec, alm->enabled);
+
 	guard(mutex)(&rtc->lock);
 	ret = regmap_bulk_read(rtc->regmap, rtc->addr_base + RTC_AL_SEC,
 			       data, RTC_OFFSET_COUNT * 2);
@@ -405,6 +420,7 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
 
 exit:
 	power_down_mclk(rtc);
+
 	return ret;
 }
 
