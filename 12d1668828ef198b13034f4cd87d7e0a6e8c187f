@@ -16,6 +16,23 @@
       "message": "Waiting for approval for merge request.",
       "revId": "12d1668828ef198b13034f4cd87d7e0a6e8c187f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af71427_961bfb79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000741
+      },
+      "writtenOn": "2025-05-30T14:13:12Z",
+      "side": 1,
+      "message": "merge approved for M138 in b/411317352",
+      "revId": "12d1668828ef198b13034f4cd87d7e0a6e8c187f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
