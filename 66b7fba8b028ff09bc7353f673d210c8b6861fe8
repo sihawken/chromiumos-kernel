@@ -16,6 +16,23 @@
       "message": "## patch set 71\n1) rebase to CL:6441663\n2) gpu: squash CL:6572754 into CL:6140079\n3) ufs: update: CL:6140065, CL:6171911\n4) audio: squash CL:6449926 into CL:6390015\n5) update mt8189-evb.dts: CL:6595992\n6) fix unresolved comments for dapc: CL:6457150\n7) clk: fix kernel panic CL:6600853",
       "revId": "66b7fba8b028ff09bc7353f673d210c8b6861fe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46a77aa9_47e65738",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 71
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1503037
+      },
+      "writtenOn": "2025-05-30T06:38:58Z",
+      "side": 1,
+      "message": "Please help to add CL:6606880. Thanks",
+      "revId": "66b7fba8b028ff09bc7353f673d210c8b6861fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
