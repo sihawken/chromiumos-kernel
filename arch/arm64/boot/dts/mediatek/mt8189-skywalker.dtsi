@@ -755,7 +755,7 @@ ap_i2c_tchpad: &i2c7 {
 		"EDP_BL_EN_1V8",
 		"TCHSCR_REPORT_DISABLE",
 		"TCHSCR_INT_1V8_ODL",
-		"AP_WP_ODL",
+		"AP_FLASH_WP_L"
 		"EC_AP_DPOC_EN_ODL",
 		"",
 		"",

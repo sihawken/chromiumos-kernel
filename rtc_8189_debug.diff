@@ -1,0 +1,134 @@
+From be7a5e3e5d879157db568eaed956d64833f2562b Mon Sep 17 00:00:00 2001
+From: Shunxi Zhang <ot_shunxi.zhang@mediatek.com>
+Date: Thu, 03 Apr 2025 12:14:53 +0800
+Subject: [PATCH] Add rtc alarm debug info for 8189 chrome
+
+Signed-off-by: Shunxi Zhang <ot_shunxi.zhang@mediatek.com>
+Change-Id: I449d7dac5f73f28075dd2557c491d47a311f0deb
+---
+
+diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
+index 1617063..7964d55 100644
+--- a/drivers/rtc/rtc-mt6397.c
++++ b/drivers/rtc/rtc-mt6397.c
+@@ -53,6 +53,8 @@
+ 			mtk_rtc_write_trigger(rtc);
+ 		mutex_unlock(&rtc->lock);
+ 
++		dev_notice(rtc->rtc_dev->dev.parent, "<debug-log-rtc> time is up\n");
++
+ 		return IRQ_HANDLED;
+ 	}
+ 
+@@ -112,6 +114,12 @@
+ 	days = div_s64(time, 86400);
+ 	tm->tm_wday = (days + 4) % 7;
+ 
++	dev_notice(rtc->rtc_dev->dev.parent,
++		   "<debug-log-rtc>-read tc time = %04d/%02d/%02d (%d) %02d:%02d:%02d\n",
++		   tm->tm_year + RTC_BASE_YEAR, tm->tm_mon + 1,
++		   tm->tm_mday, tm->tm_wday, tm->tm_hour,
++		   tm->tm_min, tm->tm_sec);
++
+ exit:
+ 	return ret;
+ }
+@@ -197,6 +205,11 @@
+ 	tm->tm_year -= RTC_MIN_YEAR_OFFSET;
+ 	tm->tm_mon++;
+ 
++	dev_notice(rtc->rtc_dev->dev.parent,
++		   "<debug-log-rtc>, set al time = %04d/%02d/%02d %02d:%02d:%02d (%d)\n",
++		   tm->tm_year + RTC_MIN_YEAR, tm->tm_mon, tm->tm_mday,
++		   tm->tm_hour, tm->tm_min, tm->tm_sec, alm->enabled);
++
+ 	mutex_lock(&rtc->lock);
+ 	ret = regmap_bulk_read(rtc->regmap, rtc->addr_base + RTC_AL_SEC,
+ 			       data, RTC_OFFSET_COUNT);
+diff --git a/drivers/rtc/sysfs.c b/drivers/rtc/sysfs.c
+index e3062c4..31339b2 100644
+--- a/drivers/rtc/sysfs.c
++++ b/drivers/rtc/sysfs.c
+@@ -120,6 +120,7 @@
+ 		   CONFIG_RTC_HCTOSYS_DEVICE) == 0)
+ 		return sprintf(buf, "1\n");
+ #endif
++
+ 	return sprintf(buf, "0\n");
+ }
+ static DEVICE_ATTR_RO(hctosys);
+@@ -139,12 +140,16 @@
+ 	 * exact YYYY-MM-DD HH:MM[:SS] date *must* disable their RTC
+ 	 * alarms after they trigger, to ensure one-shot semantics.
+ 	 */
++
+ 	retval = rtc_read_alarm(to_rtc_device(dev), &alm);
+ 	if (retval == 0 && alm.enabled) {
+ 		alarm = rtc_tm_to_time64(&alm.time);
+ 		retval = sprintf(buf, "%lld\n", alarm);
+ 	}
+ 
++
++	pr_err("<debug-log-rtc-%s-%d-----retval =%d----------.\n>", __func__, __LINE__, retval);
++
+ 	return retval;
+ }
+ 
+@@ -211,6 +216,9 @@
+ 	rtc_time64_to_tm(alarm, &alm.time);
+ 
+ 	retval = rtc_set_alarm(rtc, &alm);
++
++	pr_err("<debug-log-rtc-%s-%d-----retval =%d----------.\n>", __func__, __LINE__, retval);
++
+ 	return (retval < 0) ? retval : n;
+ }
+ static DEVICE_ATTR_RW(wakealarm);
+diff --git a/kernel/time/alarmtimer.c b/kernel/time/alarmtimer.c
+index 4657cb8..c98daa4 100644
+--- a/kernel/time/alarmtimer.c
++++ b/kernel/time/alarmtimer.c
+@@ -158,9 +158,17 @@
+  */
+ static void alarmtimer_enqueue(struct alarm_base *base, struct alarm *alarm)
+ {
++	static DEFINE_RATELIMIT_STATE(ratelimit, HZ - 1, 5);
+ 	if (alarm->state & ALARMTIMER_STATE_ENQUEUED)
+ 		timerqueue_del(&base->timerqueue, &alarm->node);
+ 
++
++	if (__ratelimit(&ratelimit)) {
++		ratelimit.begin = jiffies;
++		pr_err("<debug-log-rtc>[%d:%s], %s, %lld\n", current->pid, current->comm,
++			__func__, alarm->node.expires);
++	}
++
+ 	timerqueue_add(&base->timerqueue, &alarm->node);
+ 	alarm->state |= ALARMTIMER_STATE_ENQUEUED;
+ }
+@@ -245,6 +253,7 @@
+ 	struct rtc_device *rtc;
+ 	unsigned long flags;
+ 	struct rtc_time tm;
++	struct rtc_time time;
+ 
+ 	spin_lock_irqsave(&freezer_delta_lock, flags);
+ 	min = freezer_delta;
+@@ -302,6 +311,17 @@
+ 	min = rtc_bound_alarmtime(rtc, min);
+ 
+ 	now = ktime_add(now, min);
++	time = rtc_ktime_to_tm(now);
++
++	pr_err("<debug-log-rtc>[%d:%s], %s\n", current->pid, current->comm, __func__);
++
++	pr_err_ratelimited("<debug-log-rtc>%s convert %lld to %04d/%02d/%02d %02d:%02d:%02d (now = %04d/%02d/%02d %02d:%02d:%02d)\n",
++			__func__, expires,
++			time.tm_year+1900, time.tm_mon+1, time.tm_mday,
++			time.tm_hour, time.tm_min, time.tm_sec,
++			tm.tm_year+1900, tm.tm_mon+1, tm.tm_mday,
++			tm.tm_hour, tm.tm_min, tm.tm_sec);
++
+ 
+ 	/* Set alarm, if in the past reject suspend briefly to handle */
+ 	ret = rtc_timer_start(rtc, &rtctimer, now, 0);
