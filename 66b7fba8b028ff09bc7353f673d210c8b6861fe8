@@ -85,6 +85,24 @@
       "parentUuid": "9682d8cb_fe8c43d3",
       "revId": "66b7fba8b028ff09bc7353f673d210c8b6861fe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "435059ac_2b05282f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 71
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4110386
+      },
+      "writtenOn": "2025-05-31T01:47:16Z",
+      "side": 1,
+      "message": "Comment removed by: Mike Frysinger; Reason: \u003cspam\u003e",
+      "tag": "mailMessageId\u003d\u003cCAK-v\u003dg1CO+KWgjfY75cDLU1fcJu5fwc_rHBZ5Mnde\u003dgC8oow\u003dw@mail.gmail.com\u003e",
+      "revId": "66b7fba8b028ff09bc7353f673d210c8b6861fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
