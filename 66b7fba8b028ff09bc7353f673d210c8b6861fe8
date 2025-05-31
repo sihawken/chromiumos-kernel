@@ -67,6 +67,24 @@
       "message": "Hi Sirius, Please help to add CL:6606381. Thanks",
       "revId": "66b7fba8b028ff09bc7353f673d210c8b6861fe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cf2f829_d44ae546",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 71
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2025-05-31T01:45:59Z",
+      "side": 1,
+      "message": "Aslo squash CL:6605145 into CL:6467189, thanks.",
+      "parentUuid": "9682d8cb_fe8c43d3",
+      "revId": "66b7fba8b028ff09bc7353f673d210c8b6861fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
