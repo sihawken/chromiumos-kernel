@@ -129,6 +129,10 @@
 	semtech,cs-idle-sleep = "gnd";
 };
 
+&backlight {
+	post-pwm-on-delay-ms = <1>;
+};
+
 &i2c2 {
 	/delete-node/ audio-codec@1a;
 
