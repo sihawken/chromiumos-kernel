@@ -130,6 +130,30 @@
       },
       "revId": "0bb400f55fbde140deaf755dec85da4f1de11f98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29d0d067_29231711",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2025-06-02T20:28:25Z",
+      "side": 1,
+      "message": "The suggestion was AI generated, I didn\u0027t intend on including it and unfortunately I cannot remove it.\n\nMy comment is that the upstream review [1] has a lot of comments which are not addressed in the downstream patch. The one I was referring to says:\n\n\u003e You change other SoC setting.\n\u003e If 8196 has different setting, query min width/height from ddp\n\u003e component and separate this to another patch.\n\n[1]- https://patchwork.kernel.org/project/linux-mediatek/patch/20250110123835.2719824-13-paul-pl.chen@mediatek.com/#26256909",
+      "parentUuid": "c0d2e8a2_b9f5976d",
+      "range": {
+        "startLine": 492,
+        "startChar": 0,
+        "endLine": 539,
+        "endChar": 0
+      },
+      "revId": "0bb400f55fbde140deaf755dec85da4f1de11f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
