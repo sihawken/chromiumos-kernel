@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f080371_17801c0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-02T06:53:53Z",
+      "side": 1,
+      "message": "nit:\n- The topic should be `WIP: arm64: dts: mt8189-skywalker`\n- Add a blank line between the topic and the description.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 29
+      },
+      "revId": "c95a5692ea10b38d912ebf5109a91d5ef7c818c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
