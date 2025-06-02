@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "735ff7d5_1b84f872",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 72
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-02T14:02:22Z",
+      "side": 1,
+      "message": "## patch set 72\n1) rebase to CL:6538914\n2) squash to mt8189-evb.dts: CL:6595992\n3) update obiwan dts: CL:6606880\n4) add anakin dts: CL:6601354\n5) add hdmi : CL:6606381\n6) keyboard: squash CL:6605145 into CL:6467189.\n7) add emmc patch CL:6611918, CL:6611919, CL:6611920",
+      "revId": "7234b26e5454e5261c4bae6b749273842a62cfee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
