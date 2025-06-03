@@ -320,6 +320,10 @@
 	status = "okay";
 };
 
+&ufshci {
+        status = "disabled";
+};
+
 &mmc0 {
 	status = "okay";
 	pinctrl-names = "default", "state_uhs";
