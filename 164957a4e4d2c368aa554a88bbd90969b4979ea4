@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebe3017b_4f8077ce",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 65
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-03T02:38:15Z",
+      "side": 1,
+      "message": "This should look like:\n```suggestion\n\t\t\tclock-names \u003d \"ufs_sel\",\n\t\t\t\t      \"ufs_sel_min_src\",\n\t\t\t\t      \"ufs_sel_max_src\",\n```\n\nSame for other multi-line values.",
+      "range": {
+        "startLine": 880,
+        "startChar": 3,
+        "endLine": 883,
+        "endChar": 22
+      },
+      "revId": "164957a4e4d2c368aa554a88bbd90969b4979ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
