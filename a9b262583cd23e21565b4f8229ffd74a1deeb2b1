@@ -16,6 +16,24 @@
       "message": "According to the dt-binding, you should describe 2 clocks used by this device, named unipro and mp seperately",
       "revId": "a9b262583cd23e21565b4f8229ffd74a1deeb2b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f189c256_a05785fc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 49
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 3590121
+      },
+      "writtenOn": "2025-06-03T01:19:27Z",
+      "side": 1,
+      "message": "ok, this node is unused now, we remove it.",
+      "parentUuid": "e7d03db6_e35b11fa",
+      "revId": "a9b262583cd23e21565b4f8229ffd74a1deeb2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
