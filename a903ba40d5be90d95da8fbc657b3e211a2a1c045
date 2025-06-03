@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf072ce8_aab57bc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 73
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-03T10:09:11Z",
+      "side": 1,
+      "message": "## patch set 73\n1) rebase to CL:6609888\n2) add emmc feature to anakin dts: CL:6601354\n3) add emmc feature to mt8189-evb dts: CL:6595992\n4) remove emmc in skywalker CL:6611920\n5) add emmc feature CL:6614321\n6) squash CL:6606381 into CL:6467189 and CL:6171911\n7) squash CL:6606380 into CL:6467189 and CL:6171911\n8) dp/edp: suqash CLs into CL:6253457\nCL:6299680, CL:6253924, CL:6590253, CL:6590254\n9) gpu: fix unresolved comments: CL:6140079",
+      "revId": "a903ba40d5be90d95da8fbc657b3e211a2a1c045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
