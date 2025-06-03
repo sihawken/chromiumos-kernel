@@ -34,6 +34,24 @@
       "parentUuid": "e7d03db6_e35b11fa",
       "revId": "a9b262583cd23e21565b4f8229ffd74a1deeb2b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a6ddf1e_ccfcd2e8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 49
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-06-03T03:28:00Z",
+      "side": 1,
+      "message": "You mean this node is not used now or this project won\u0027t use this node?",
+      "parentUuid": "f189c256_a05785fc",
+      "revId": "a9b262583cd23e21565b4f8229ffd74a1deeb2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
