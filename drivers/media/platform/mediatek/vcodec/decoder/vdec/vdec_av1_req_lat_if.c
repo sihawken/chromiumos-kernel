@@ -2122,6 +2122,8 @@ static int vdec_av1_slice_lat_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 	}
 
 	vdec_av1_slice_vsi_to_remote(vsi, instance->vsi);
+
+	vdec_msg_queue_wait_core_is_zero(instance->ctx);
 	ret = vpu_dec_start(&instance->vpu, NULL, 0);
 	if (ret) {
 		mtk_vdec_err(ctx, "failed to dec AV1 ret %d\n", ret);
@@ -2171,8 +2173,6 @@ static int vdec_av1_slice_lat_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 	if (!instance->inneracing_mode)
 		vdec_msg_queue_qbuf(&ctx->msg_queue.core_ctx, lat_buf);
 	memcpy(&instance->slots, &vsi->slots, sizeof(instance->slots));
-
-	wait_event(ctx->dev->sync_decode, ctx->dev->sync_dec_done);
 
 	return 0;
 

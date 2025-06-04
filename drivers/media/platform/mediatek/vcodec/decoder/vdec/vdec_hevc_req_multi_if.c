@@ -1020,6 +1020,7 @@ static int vdec_hevc_slice_lat_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 	if (err)
 		goto err_free_fb_out;
 
+	vdec_msg_queue_wait_core_is_zero(inst->ctx);
 	err = vpu_dec_start(vpu, data, 2);
 	if (err) {
 		mtk_vdec_debug(inst->ctx, "lat decode err: %d", err);
@@ -1067,8 +1068,6 @@ static int vdec_hevc_slice_lat_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 	mtk_vdec_debug(inst->ctx, "dec num: %d lat crc: 0x%x 0x%x 0x%x 0x%x size:%d",
 		       inst->slice_dec_num, inst->vsi->dec.crc[0], inst->vsi->dec.crc[1],
 		       inst->vsi->dec.crc[2], inst->vsi->dec.crc[3], (unsigned int)bs->size);
-
-	wait_event(inst->ctx->dev->sync_decode, inst->ctx->dev->sync_dec_done);
 
 	inst->slice_dec_num++;
 	return 0;
