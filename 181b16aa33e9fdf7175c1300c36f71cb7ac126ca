@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "066262c8_20fc85f8",
+        "filename": "drivers/acpi/fan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2025-06-04T06:47:44Z",
+      "side": 0,
+      "message": "fan.c was removed in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3548219",
+      "parentUuid": "b6b0a45e_ced1d50f",
+      "revId": "181b16aa33e9fdf7175c1300c36f71cb7ac126ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94e949fa_71251385",
         "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c",
         "patchSetId": 3
