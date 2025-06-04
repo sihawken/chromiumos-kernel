@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b70a3a9e_f638ba54",
+        "filename": "drivers/acpi/fan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-06-04T06:52:53Z",
+      "side": 0,
+      "message": "Yeah, I expected that it was due to an upstream cherry-pick, but now we\u0027re unlikely to manually pick further changes from newer kernels, while we\u0027ll keep merging more from the stable branch, so it could make sense to optimize the tree for that. No strong opinion, though. (Or maybe git can just detect this and apply further changes to the renamed file?)",
+      "parentUuid": "066262c8_20fc85f8",
+      "revId": "181b16aa33e9fdf7175c1300c36f71cb7ac126ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94e949fa_71251385",
         "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c",
         "patchSetId": 3
