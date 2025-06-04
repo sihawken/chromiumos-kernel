@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aec3a5b_c5e49c2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 74
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-04T08:31:19Z",
+      "side": 1,
+      "message": "## patch set 74\n1) rebase to CL:6580275\n2) pmd: squash CLs into: CL:6140058\nCL:6538508, CL:6459204, CL:6396183\n3) clk: squash CLs into: CL:6140057, CL:6600853\n4) pmic: fix unresolved comments:CL:6140070\n5) xhci: fix unresolved comments:CL:6140069, CL:6171911\n6) thermal: CL:6140078, CL:6441661\n7) ufs: default disable: CL:6140065, CL:6171911",
+      "revId": "e05cfe85092fe93b8846484d580099e0f29176dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
