@@ -353,6 +353,16 @@ static void mtk_vcodec_dec_get_chip_name(struct mtk_vcodec_dec_dev *vdec_dev)
 		vdec_dev->chip_name = MTK_VDEC_MT8196;
 	else
 		vdec_dev->chip_name = MTK_VDEC_INVAL;
+
+	switch (vdec_dev->chip_name) {
+	case MTK_VDEC_MT8196:
+		vdec_dev->has_dvfs = true;
+		break;
+	default:
+		vdec_dev->has_dvfs = false;
+	}
+
+	dev_dbg(dev, "vdec support dvfs: %d\n", vdec_dev->has_dvfs);
 }
 
 static int mtk_vcodec_probe(struct platform_device *pdev)
@@ -422,6 +432,7 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 		mutex_init(&dev->dec_mutex[i]);
 	mutex_init(&dev->dev_mutex);
 	mutex_init(&dev->dev_ctx_lock);
+	mutex_init(&dev->dvfs_mux);
 	spin_lock_init(&dev->irqlock);
 
 	init_waitqueue_head(&dev->sync_decode);

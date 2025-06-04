@@ -9,6 +9,7 @@
 #include <linux/of.h>
 #include <linux/pm_runtime.h>
 
+#include "mtk_vcodec_dec_dvfs.h"
 #include "mtk_vcodec_dec_hw.h"
 #include "mtk_vcodec_dec_pm.h"
 
@@ -163,8 +164,8 @@ static void mtk_vcodec_record_racing_info(struct mtk_vcodec_dec_ctx *ctx)
 	mutex_lock(&ctx->dev->dec_racing_info_mutex);
 	if (atomic_dec_and_test(&ctx->dev->dec_active_cnt)) {
 		vdec_racing_addr = ctx->dev->reg_base[VDEC_MISC] + 0x100;
-		for (j = 0; j < 132; j++)
-			ctx->dev->vdec_racing_info[j] = readl(vdec_racing_addr + j * 4);
+			for (j = 0; j < 132; j++)
+				ctx->dev->vdec_racing_info[j] = readl(vdec_racing_addr + j * 4);
 	}
 	mutex_unlock(&ctx->dev->dec_racing_info_mutex);
 }
@@ -229,12 +230,23 @@ static void mtk_vcodec_dec_child_dev_off(struct mtk_vcodec_dec_dev *vdec_dev,
 	}
 }
 
-void mtk_vcodec_dec_enable_hardware(struct mtk_vcodec_dec_ctx *ctx, int hw_idx)
+void mtk_vcodec_dec_lock_ctx(struct mtk_vcodec_dec_ctx *ctx, int hw_idx)
+{
+	mutex_lock(&ctx->dev->dec_mutex[hw_idx]);
+}
+EXPORT_SYMBOL_GPL(mtk_vcodec_dec_lock_ctx);
+
+void mtk_vcodec_dec_unlock_ctx(struct mtk_vcodec_dec_ctx *ctx, int hw_idx)
+{
+	mutex_unlock(&ctx->dev->dec_mutex[hw_idx]);
+}
+EXPORT_SYMBOL_GPL(mtk_vcodec_dec_unlock_ctx);
+
+void mtk_vcodec_dec_lock_hardware(struct mtk_vcodec_dec_ctx *ctx, int hw_idx, bool mmpc_enable)
 {
 	mutex_lock(&ctx->dev->dec_mutex[hw_idx]);
 
-	if (IS_VDEC_LAT_ARCH(ctx->dev->vdec_pdata->hw_arch) &&
-	    hw_idx == MTK_VDEC_CORE)
+	if (IS_VDEC_LAT_ARCH(ctx->dev->vdec_pdata->hw_arch) && hw_idx == MTK_VDEC_CORE)
 		mtk_vcodec_dec_child_dev_on(ctx->dev, MTK_VDEC_LAT0);
 	mtk_vcodec_dec_child_dev_on(ctx->dev, hw_idx);
 
@@ -243,22 +255,71 @@ void mtk_vcodec_dec_enable_hardware(struct mtk_vcodec_dec_ctx *ctx, int hw_idx)
 
 	if (IS_VDEC_INNER_RACING(ctx->dev->dec_capability))
 		mtk_vcodec_load_racing_info(ctx);
-}
-EXPORT_SYMBOL_GPL(mtk_vcodec_dec_enable_hardware);
 
-void mtk_vcodec_dec_disable_hardware(struct mtk_vcodec_dec_ctx *ctx, int hw_idx)
+	if (IS_ENABLED(CONFIG_VIDEO_MEDIATEK_VCODEC_DVFS) && ctx->dev->has_dvfs) {
+		vcodec_dvfs_helper_set_opp(ctx, hw_idx);
+
+		if (mmpc_enable && ctx->update_mmpc) {
+			mtk_vdec_mmpc_update(ctx, hw_idx);
+			ctx->update_mmpc = false;
+		}
+	}
+}
+EXPORT_SYMBOL_GPL(mtk_vcodec_dec_lock_hardware);
+
+void mtk_vcodec_dec_unlock_hardware(struct mtk_vcodec_dec_ctx *ctx, int hw_idx, bool mmpc_enable)
 {
 	if (IS_VDEC_INNER_RACING(ctx->dev->dec_capability))
 		mtk_vcodec_record_racing_info(ctx);
+
+	if (IS_ENABLED(CONFIG_VIDEO_MEDIATEK_VCODEC_DVFS) && ctx->dev->has_dvfs) {
+		if (mmpc_enable)
+			mtk_vdec_mmpc_update(ctx, hw_idx);
+
+		vcodec_dvfs_helper_set_opp(ctx, hw_idx);
+	}
 
 	if (!ctx->is_secure_playback)
 		mtk_vcodec_dec_disable_irq(ctx->dev, hw_idx);
 
 	mtk_vcodec_dec_child_dev_off(ctx->dev, hw_idx);
-	if (IS_VDEC_LAT_ARCH(ctx->dev->vdec_pdata->hw_arch) &&
-	    hw_idx == MTK_VDEC_CORE)
+	if (IS_VDEC_LAT_ARCH(ctx->dev->vdec_pdata->hw_arch) && hw_idx == MTK_VDEC_CORE)
 		mtk_vcodec_dec_child_dev_off(ctx->dev, MTK_VDEC_LAT0);
 
 	mutex_unlock(&ctx->dev->dec_mutex[hw_idx]);
+}
+EXPORT_SYMBOL_GPL(mtk_vcodec_dec_unlock_hardware);
+
+static void mtk_vcodec_dec_enable_dvfs(struct mtk_vcodec_dec_ctx *ctx, int hw_idx)
+{
+	mtk_vdec_dvfs_begin_inst(ctx, hw_idx);
+	vcodec_pmqos_helper_update(ctx, hw_idx);
+}
+
+static void mtk_vcodec_dec_disable_dvfs(struct mtk_vcodec_dec_ctx *ctx, int hw_idx)
+{
+	mtk_vdec_dvfs_end_inst(ctx, hw_idx);
+	vcodec_pmqos_helper_update(ctx, hw_idx);
+}
+
+void mtk_vcodec_dec_enable_hardware(struct mtk_vcodec_dec_ctx *ctx)
+{
+	mutex_lock(&ctx->dev->dvfs_mux);
+
+	mtk_vcodec_dec_enable_dvfs(ctx, MTK_VDEC_LAT0);
+	mtk_vcodec_dec_enable_dvfs(ctx, MTK_VDEC_CORE);
+
+	mutex_unlock(&ctx->dev->dvfs_mux);
+}
+EXPORT_SYMBOL_GPL(mtk_vcodec_dec_enable_hardware);
+
+void mtk_vcodec_dec_disable_hardware(struct mtk_vcodec_dec_ctx *ctx)
+{
+	mutex_lock(&ctx->dev->dvfs_mux);
+
+	mtk_vcodec_dec_disable_dvfs(ctx, MTK_VDEC_LAT0);
+	mtk_vcodec_dec_disable_dvfs(ctx, MTK_VDEC_CORE);
+
+	mutex_unlock(&ctx->dev->dvfs_mux);
 }
 EXPORT_SYMBOL_GPL(mtk_vcodec_dec_disable_hardware);
