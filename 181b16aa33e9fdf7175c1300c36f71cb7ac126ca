@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b0a45e_ced1d50f",
+        "filename": "drivers/acpi/fan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-06-04T06:45:23Z",
+      "side": 0,
+      "message": "Would it make sense to preserve fan.c instead of fan_core.c to match upstream and make future merges easier?",
+      "revId": "181b16aa33e9fdf7175c1300c36f71cb7ac126ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94e949fa_71251385",
+        "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4350,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-06-04T06:45:23Z",
+      "side": 0,
+      "message": "@ddavenport@chromium.org @seanpaul@chromium.org Could someone from the Display Team help double check the conflict resolutions in this file and other DRM changes in this merge CL, please? Thanks!",
+      "revId": "181b16aa33e9fdf7175c1300c36f71cb7ac126ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e63c0b_1d49cd9f",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1688,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-06-04T06:45:23Z",
+      "side": 0,
+      "message": "@ribalda@chromium.org could you help double check the conflict resolutions in this and other UVC driver files, please? Thanks!",
+      "revId": "181b16aa33e9fdf7175c1300c36f71cb7ac126ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4d7dca1_f9e963cb",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 5174,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-06-04T06:45:23Z",
+      "side": 0,
+      "message": "@apusaka@chromium.org @jiangzp@google.com could you double check the conflict resolution here, please? THanks!",
+      "revId": "181b16aa33e9fdf7175c1300c36f71cb7ac126ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
