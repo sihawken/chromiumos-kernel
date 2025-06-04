@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "584d1904_8eaec3c3",
+        "filename": "drivers/acpi/fan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2025-06-04T06:59:00Z",
+      "side": 0,
+      "message": "Git detected the situation automatically. I didn\u0027t have to do anything for it, so my vote is to just leave it as is.",
+      "parentUuid": "b70a3a9e_f638ba54",
+      "revId": "181b16aa33e9fdf7175c1300c36f71cb7ac126ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94e949fa_71251385",
         "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c",
         "patchSetId": 3
