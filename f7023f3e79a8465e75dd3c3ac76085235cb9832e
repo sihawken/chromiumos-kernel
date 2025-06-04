@@ -33,6 +33,23 @@
       "message": "Hi @Drew, could you help to review this CL? Thanks!",
       "revId": "f7023f3e79a8465e75dd3c3ac76085235cb9832e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d59e714_d8c1f0ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2025-06-04T23:53:31Z",
+      "side": 1,
+      "message": "Hi Dmitry, Drew, thanks for your review!",
+      "revId": "f7023f3e79a8465e75dd3c3ac76085235cb9832e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
