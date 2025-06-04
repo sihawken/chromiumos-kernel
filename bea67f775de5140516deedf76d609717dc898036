@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc961a4_7061be43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2025-06-04T21:38:30Z",
+      "side": 1,
+      "message": "You removed the support for shared effects, should this CL be removed as well?",
+      "revId": "bea67f775de5140516deedf76d609717dc898036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
