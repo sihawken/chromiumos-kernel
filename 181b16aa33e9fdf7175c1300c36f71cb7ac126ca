@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c24a579e_7f95674e",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1688,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2025-06-04T12:48:32Z",
+      "side": 0,
+      "message": "UVC: LGTM.\n\nThanks!",
+      "parentUuid": "77e63c0b_1d49cd9f",
+      "revId": "181b16aa33e9fdf7175c1300c36f71cb7ac126ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4d7dca1_f9e963cb",
