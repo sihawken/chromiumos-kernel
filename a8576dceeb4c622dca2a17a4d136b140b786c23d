@@ -16,6 +16,40 @@
       "message": "BT LGTM",
       "revId": "a8576dceeb4c622dca2a17a4d136b140b786c23d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76ef3113_2028e4c5",
+        "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 7259,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-06-04T23:36:49Z",
+      "side": 1,
+      "message": "This conflict resolution lgtm. It\u0027s functionally equivalent to both upstream and our downstream version, and retains the improved error messages from our downstream version.\n\nOfc, it wouldn\u0027t hurt to get an opinion from the display team too.",
+      "revId": "a8576dceeb4c622dca2a17a4d136b140b786c23d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed8e994_952101f3",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-06-04T23:36:49Z",
+      "side": 1,
+      "message": "The indentation is wrong here. Same is in the 5.4 merge CL.",
+      "revId": "a8576dceeb4c622dca2a17a4d136b140b786c23d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
