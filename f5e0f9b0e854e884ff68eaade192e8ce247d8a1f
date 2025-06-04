@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eb30926_4fc85304",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2025-06-04T22:01:35Z",
+      "side": 1,
+      "message": "You removed the previous parent to this patch: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4626292/4\n\nI think that patch will still be necessary to take the device out of autonomous mode, right?",
+      "revId": "f5e0f9b0e854e884ff68eaade192e8ce247d8a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
