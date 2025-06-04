@@ -16,6 +16,24 @@
       "message": "No clock?",
       "revId": "d96c6d33a52132128256e43c60e0b2ee192710fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71af97ed_73f98ef1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 21
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 3751304
+      },
+      "writtenOn": "2025-06-04T03:24:01Z",
+      "side": 1,
+      "message": "yes, scp is always on module. clk owner set scp clk in bootloader.",
+      "parentUuid": "83b56890_0287b277",
+      "revId": "d96c6d33a52132128256e43c60e0b2ee192710fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
