@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a798d7_f9592d49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2025-06-04T21:44:22Z",
+      "side": 1,
+      "message": "We want to remove the kernel-controlled mode where the kernel tracks pressure and requests press/release from the device, so much of this is extraneous.",
+      "revId": "bf834a435ad4a59d353d122f41dbcd23fba245d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
