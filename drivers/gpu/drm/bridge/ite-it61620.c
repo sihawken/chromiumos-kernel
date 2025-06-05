@@ -492,14 +492,15 @@ struct it61620 {
 	struct regmap *cec_regmap;
 
 	struct delayed_work hdcp_work;
+	struct wait_queue_head wq;
 
 	struct it61620_platform_data pdata;
 	bool powered;
 	bool is_hdmi;
 	bool en_audio;
+	bool hpd;
 	u8 dev_ver;
-
-	wait_queue_head_t wq;
+	const struct drm_edid *cached_edid;
 
 	/* operations can only be served one at the time */
 	struct mutex ddc_lock;
@@ -839,7 +840,7 @@ static void it61620_mipi_set_d2v_video_timing(struct it61620 *it61620)
 {
 	u32 htotal, hfp, hsw, hbp, hdew;
 	u32 vtotal, vfp, vsw, vbp, vdew;
-	u32 clock;
+	u32 clock, clockval;
 	bool hpol_high = 0, vpol_high = 0, prog = true;
 	struct videomode *vm = &it61620->vm;
 
@@ -871,13 +872,18 @@ static void it61620_mipi_set_d2v_video_timing(struct it61620 *it61620)
 		 vm->vback_porch;
 
 	if (it61620->dev_ver != DEV_VERSION_A0) {
-		if (clock > 180000)
+		if (it61620->dev_ver == DEV_VERSION_C0)
+			clockval = 180000;
+		else
+			clockval = 270000;
+
+		if (clock > clockval)
 			it61620_mipi_reg_set(it61620, RX_REG_SELDCLK, 0x1C, 0x0C);
 		else
 			it61620_mipi_reg_set(it61620, RX_REG_SELDCLK, 0x1C, 0x18);
 	}
 
-	if (hdew > 1920)
+	if (hdew > 2000)
 		it61620_mipi_reg_write(it61620, RX_REG_DSC_VFRD, 0x50);
 	else
 		it61620_mipi_reg_write(it61620, RX_REG_DSC_VFRD, hdew / 36);
@@ -960,7 +966,7 @@ static void it61620_mipi_set_d2v_video_timing(struct it61620 *it61620)
 static void it61620_hdmi_reset(struct it61620 *it61620)
 {
 	it61620_hdmi_reg_set(it61620, TX_REG_RESET_1_CTRL, 0x7E, 0x7E);
-	it61620_hdmi_reg_set(it61620, TX_REG_RESET_2_CTRL, 0x37, 0x37);
+	it61620_hdmi_reg_set(it61620, TX_REG_RESET_2_CTRL, 0x36, 0x36);
 	usleep_range(1000, 2000);
 
 	it61620_hdmi_reg_set(it61620, TX_REG_RESET_1_CTRL, 0x1F, 0x00);
@@ -1049,20 +1055,20 @@ static bool it61620_hdmi_get_hpd_status(struct it61620 *it61620)
 
 static void it61620_hdmi_ddc_abort(struct it61620 *it61620)
 {
-	struct device *dev = it61620->dev;
+	struct drm_device *drm = it61620->drm;
 
 	it61620_hdmi_reg_set(it61620, TX_REG_DDC_CTRL2, B_DDC_REST, B_DDC_REST);
 	usleep_range(1000, 2000);
 	it61620_hdmi_reg_set(it61620, TX_REG_DDC_CTRL2, B_DDC_REST, 0x00);
 	it61620_hdmi_reg_write(it61620, TX_REG_DDC_COMMAND, DDC_COMMAND_ABORT);
 	usleep_range(1000, 2000);
-	dev_dbg(dev, "tx ddc ststus %02X\n",
+	drm_dbg(drm, "tx ddc ststus %02X\n",
 		it61620_hdmi_reg_read(it61620, TX_REG_DDC_STATUS));
 }
 
 static int it61620_hdmi_ddc_wait(struct it61620 *it61620)
 {
-	struct device *dev = it61620->dev;
+	struct drm_device *drm = it61620->drm;
 	unsigned int ddc_status;
 	int ret = 0;
 	unsigned long timeout;
@@ -1074,7 +1080,7 @@ static int it61620_hdmi_ddc_wait(struct it61620 *it61620)
 		ddc_status = it61620_hdmi_reg_read(it61620, TX_REG_DDC_STATUS);
 
 		if (ddc_status & B_DDC_NOACK) {
-			dev_dbg(dev, "DDC no ack");
+			drm_dbg(drm, "DDC no ack");
 			ret = -EIO;
 			break;
 		}
@@ -1083,12 +1089,12 @@ static int it61620_hdmi_ddc_wait(struct it61620 *it61620)
 			break;
 
 		if (ddc_status & B_DDC_FULL) {
-			dev_dbg(dev, "DDC FULL");
+			drm_dbg(drm, "DDC FULL");
 			break;
 		}
 
 		if (time_after(jiffies, timeout)) {
-			dev_dbg(dev, "DDC SOFT timeout %x\n", ddc_status);
+			drm_dbg(drm, "DDC SOFT timeout %x\n", ddc_status);
 			ret = -ETIMEDOUT;
 			break;
 		}
@@ -1248,12 +1254,12 @@ int it61620_hdmi_hdcp_ksvlist_rd(struct it61620 *it61620,
 
 static bool it61620_hdmi_enable_hdcp(struct it61620 *it61620)
 {
-	struct device *dev = it61620->dev;
+	struct drm_device *drm = it61620->drm;
 	unsigned int sts, auth_cs;
 
 	sts = it61620_hdmi_reg_read(it61620, TX_REG_V_STS);
 	if ((sts & B_TMDS_STABLE) != B_TMDS_STABLE) {
-		dev_dbg(dev, "TMDS not stable, stop hdcp %x", sts);
+		drm_dbg(drm, "TMDS not stable, stop hdcp %x", sts);
 		return false;
 	}
 
@@ -1281,7 +1287,8 @@ static bool it61620_hdmi_enable_hdcp(struct it61620 *it61620)
 
 	/* HDCP start requires 100ms for the first part of the authentication protocol,*/
 	/* 20ms is used to wait for 61620 HW completion.*/
-	msleep(120);
+	if (wait_event_timeout(it61620->wq, !it61620->hpd, msecs_to_jiffies(120)))
+		return false;
 
 	auth_cs = it61620_hdmi_reg_read(it61620, TX_REG_HDCP_AUTH_CS) & M_AUTH_CH;
 	if (auth_cs == CS_KSVLIST_CHK) {
@@ -1294,9 +1301,11 @@ static bool it61620_hdmi_enable_hdcp(struct it61620 *it61620)
 		it61620_hdmi_enable_avmute(it61620, false);
 		it61620_hdmi_reg_set(it61620, TX_REG_INT1, B_INT_AUTH_F, B_INT_AUTH_F);
 		it61620_hdmi_reg_set(it61620, TX_REG_INT_MASK1, B_INT_AUTH_F, B_INT_AUTH_F);
+		drm_dbg(drm, "auth done");
 		return true;
 	}
 
+	drm_dbg(drm, "auth fail");
 	it61620_hdmi_enable_avmute(it61620, true);
 	return false;
 }
@@ -1344,14 +1353,13 @@ static void it61620_hdmi_disable_hdcp(struct it61620 *it61620)
 
 static bool it61620_hdmi_start_hdcp(struct it61620 *it61620)
 {
-	struct device *dev = it61620->dev;
 	struct drm_device *drm = it61620->drm;
 	u8 rx_hdmi_mode;
 	u8 bksv[DRM_HDCP_KSV_LEN];
 	bool retcheck;
 
 	if (it61620_hdmi_hdcprd(it61620, DRM_HDCP_DDC_BSTATUS, DRM_HDCP_BSTATUS_LEN) < 0) {
-		dev_dbg(dev, "read bstatus fail!\n");
+		drm_dbg(drm, "read bstatus fail!\n");
 		return false;
 	}
 
@@ -1367,7 +1375,7 @@ static bool it61620_hdmi_start_hdcp(struct it61620 *it61620)
 	bksv[4] = it61620_hdmi_reg_read(it61620, TX_REG_HDCP_BKSV5);
 	retcheck = it61620_hdmi_hdcp_is_ksv_valid(bksv);
 	if (!retcheck) {
-		dev_dbg(dev, "ksv valid!\n");
+		drm_dbg(drm, "ksv valid!\n");
 		return false;
 	}
 
@@ -1383,11 +1391,11 @@ static int it61620_hdmi_sha1_digest(struct it61620 *it61620, u8 *sha1_input,
 	struct shash_desc *desc;
 	struct crypto_shash *tfm;
 	int err;
-	struct device *dev = it61620->dev;
+	struct drm_device *drm = it61620->drm;
 
 	tfm = crypto_alloc_shash("sha1", 0, 0);
 	if (IS_ERR(tfm)) {
-		dev_dbg(dev, "crypto_alloc_shash sha1 failed");
+		drm_dbg(drm, "crypto_alloc_shash sha1 failed");
 		return PTR_ERR(tfm);
 	}
 	desc = kzalloc(sizeof(*desc) + crypto_shash_descsize(tfm), GFP_KERNEL);
@@ -1399,7 +1407,7 @@ static int it61620_hdmi_sha1_digest(struct it61620 *it61620, u8 *sha1_input,
 	desc->tfm = tfm;
 	err = crypto_shash_digest(desc, sha1_input, size, output_av);
 	if (err)
-		dev_dbg(dev, "crypto_shash_digest sha1 failed");
+		drm_dbg(drm, "crypto_shash_digest sha1 failed");
 
 	crypto_free_shash(tfm);
 	kfree(desc);
@@ -1408,7 +1416,6 @@ static int it61620_hdmi_sha1_digest(struct it61620 *it61620, u8 *sha1_input,
 
 static int it61620_hdmi_setup_sha1_input(struct it61620 *it61620, u8 *input)
 {
-	struct device *dev = it61620->dev;
 	struct drm_device *drm = it61620->drm;
 	u8 bstatus[2];
 	int down_stream_count, i, count = 0;
@@ -1427,11 +1434,11 @@ static int it61620_hdmi_setup_sha1_input(struct it61620 *it61620, u8 *input)
 
 	if (!down_stream_count ||
 	    down_stream_count > MAX_HDCP_DOWN_STREAM_COUNT) {
-		dev_dbg(dev, "HDCP down stream count Error %d",
+		drm_dbg(drm, "HDCP down stream count Error %d",
 			down_stream_count);
 		return 0;
 	}
-	dev_dbg(dev, "down stream count %d\n", down_stream_count);
+	drm_dbg(drm, "down stream count %d\n", down_stream_count);
 
 	count = down_stream_count * DRM_HDCP_KSV_LEN;
 	it61620_hdmi_hdcp_ksvlist_rd(it61620, count, input);
@@ -1453,7 +1460,7 @@ static int it61620_hdmi_setup_sha1_input(struct it61620 *it61620, u8 *input)
 
 static bool it61620_hdmi_hdcp_part2_ksvlist_check(struct it61620 *it61620)
 {
-	struct device *dev = it61620->dev;
+	struct drm_device *drm = it61620->drm;
 	u8 av[5][4], bv[5][4];
 	int i, j;
 
@@ -1481,7 +1488,7 @@ static bool it61620_hdmi_hdcp_part2_ksvlist_check(struct it61620 *it61620)
 	if (i == DRM_HDCP_V_PRIME_NUM_PARTS)
 		return true;
 
-	dev_dbg(dev, "V' Not match!!");
+	drm_dbg(drm, "V' Not match!!");
 	return false;
 }
 
@@ -1512,22 +1519,32 @@ static void it61620_hdmi_hdcp_wait_ksv_list(struct it61620 *it61620)
 	it61620_hdmi_reg_write(it61620, TX_REG_HDCP_PRO, B_LIST_CHK_DONE | B_LIST_CHK_FAIL);
 }
 
+static void it61620_remove_edid(struct it61620 *it61620)
+{
+	drm_edid_free(it61620->cached_edid);
+	it61620->cached_edid = NULL;
+}
+
 static void it61620_hdmi_irq_hdcp_auth_fail(struct it61620 *it61620)
 {
-	struct device *dev = it61620->dev;
+	struct drm_device *drm = it61620->drm;
 
 	if (it61620->hdcp_state == CP_GOING) {
 		it61620_hdmi_enable_avmute(it61620, true);
-		dev_dbg(dev, "auth fail after done, set avmute");
+		drm_dbg(drm, "auth fail after done, set avmute");
 		it61620_start_hdcp_work(it61620);
 	}
 }
 
 static void it61620_hdmi_irq_hpd(struct it61620 *it61620)
 {
-	if (!it61620_hdmi_get_hpd_status(it61620)) {
+	it61620->hpd = it61620_hdmi_get_hpd_status(it61620);
+
+	if (!it61620->hpd) {
+		wake_up(&it61620->wq);
 		it61620_stop_hdcp_work(it61620);
 		it61620_hdmi_disable_afe(it61620);
+		it61620_remove_edid(it61620);
 	} else if (it61620->video_state == it61620_VIDEO_ON) {
 		it61620_hdmi_fire_afe(it61620);
 		it61620_start_hdcp_work(it61620);
@@ -1685,11 +1702,11 @@ static inline void it61620_hdmi_enable_avmute(struct it61620 *it61620, bool enab
 
 static int it61620_hdmi_avi_infoframe_set(struct it61620 *it61620)
 {
-	struct device *dev = it61620->dev;
+	struct drm_device *drm = it61620->drm;
 	u8 buf[32], i, *ptr;
 	int ret;
 
-	dev_dbg(dev, "avinfo set\n");
+	drm_dbg(drm, "avinfo set\n");
 	it61620_hdmi_disable_avi_infoframe(it61620);
 
 	if (!it61620->is_hdmi) {
@@ -1700,7 +1717,7 @@ static int it61620_hdmi_avi_infoframe_set(struct it61620 *it61620)
 
 	ret = hdmi_avi_infoframe_pack(&it61620->avi_info, buf, sizeof(buf));
 	if (ret < 0) {
-		dev_dbg(dev, "Failed to pack AVI infoframe: %d", ret);
+		drm_dbg(drm, "Failed to pack AVI infoframe: %d", ret);
 		return ret;
 	}
 
@@ -1718,21 +1735,20 @@ static int it61620_hdmi_avi_infoframe_set(struct it61620 *it61620)
 
 static void it61620_hdmi_config_output(struct it61620 *it61620)
 {
-	struct device *dev = it61620->dev;
+	struct drm_device *drm = it61620->drm;
 
 	it61620_hdmi_reset(it61620);
 	it61620_hdmi_poweron(it61620);
 	it61620_hdmi_reg_set(it61620, TX_REG_HDMI_CTRL2, 0x70, 0x00);
 	if (it61620->is_hdmi) {
-		dev_dbg(dev, "HDMI\n");
-
+		drm_dbg(drm, "HDMI\n");
 		it61620_hdmi_avi_infoframe_set(it61620);
 		it61620_hdmi_enable_hdmi_mode(it61620);
 		it61620_hdmi_reg_set(it61620, TX_REG_EN_PKT2,
 				     (B_EN_GEN | B_GEN_RP),
 				     (B_EN_GEN | B_GEN_RP));
 	} else {
-		dev_dbg(dev, "DVI\n");
+		drm_dbg(drm, "DVI\n");
 		it61620_hdmi_enable_DVI_mode(it61620);
 		it61620_hdmi_reg_write(it61620, TX_REG_EN_PKT2, 0x00);
 		it61620_hdmi_reg_write(it61620, TX_REG_EN_PKT1, 0x00);
@@ -1864,11 +1880,12 @@ static int it61620_reset_init(struct it61620 *it61620)
 static int it61620_poweron(struct it61620 *it61620)
 {
 	struct it61620_platform_data *pdata = &it61620->pdata;
+	struct drm_device *drm = it61620->drm;
 	struct device *dev = it61620->dev;
 	int err;
 
 	if (it61620->powered) {
-		dev_dbg(dev, "Already powered on");
+		drm_dbg(drm, "Already powered on");
 		return 0;
 	}
 
@@ -1900,12 +1917,13 @@ static int it61620_poweron(struct it61620 *it61620)
 		goto disable_ovdd33;
 
 	it61620->powered = true;
+	it61620->hpd = it61620_hdmi_get_hpd_status(it61620);
 	if (it61620->it61620_i2c->irq) {
 		enable_irq(it61620->it61620_i2c->irq);
-		dev_dbg(dev, "enable irq %d\n",
+		drm_dbg(drm, "enable irq %d\n",
 			it61620->it61620_i2c->irq);
 	}
-	dev_dbg(dev, "it61620 poweron end\n");
+	drm_dbg(drm, "it61620 poweron end\n");
 	return 0;
 
 disable_ovdd33:
@@ -1921,17 +1939,18 @@ poweron_exit:
 static int it61620_poweroff(struct it61620 *it61620)
 {
 	struct it61620_platform_data *pdata = &it61620->pdata;
+	struct drm_device *drm = it61620->drm;
 	struct device *dev = it61620->dev;
 	int err;
 
 	if (!it61620->powered) {
-		dev_dbg(dev, "Already powered off");
+		drm_dbg(drm, "Already powered off");
 		return 0;
 	}
 
 	if (it61620->it61620_i2c->irq) {
 		disable_irq(it61620->it61620_i2c->irq);
-		dev_dbg(dev, "disable irq %d\n",
+		drm_dbg(drm, "disable irq %d\n",
 			it61620->it61620_i2c->irq);
 	}
 
@@ -1952,8 +1971,10 @@ static int it61620_poweroff(struct it61620 *it61620)
 		dev_err(dev, "Failed to disable ovdd1833: %d", err);
 
 	it61620->powered = false;
+	it61620->hpd = false;
 	it61620->connector_status = connector_status_disconnected;
-	dev_dbg(dev, "it61620 poweroff\n");
+	it61620_remove_edid(it61620);
+	drm_dbg(drm, "it61620 poweroff\n");
 
 	return 0;
 }
@@ -1979,37 +2000,37 @@ static void it61620_config_default(struct it61620 *it61620)
 static void it61620_show_drm_video_mode(struct it61620 *it61620,
 					const struct videomode *vm)
 {
-	struct device *dev = it61620->dev;
+	struct drm_device *drm = it61620->drm;
 
-	dev_dbg(dev, "HActive = %u\n", vm->hactive);
-	dev_dbg(dev, "VActive = %u\n", vm->vactive);
-	dev_dbg(dev, "HTotal =  %u\n",
+	drm_dbg(drm, "HActive = %u\n", vm->hactive);
+	drm_dbg(drm, "VActive = %u\n", vm->vactive);
+	drm_dbg(drm, "HTotal =  %u\n",
 		vm->hactive + vm->hfront_porch + vm->hsync_len +
 		vm->hback_porch);
-	dev_dbg(dev, "VTotal =  %u\n",
+	drm_dbg(drm, "VTotal =  %u\n",
 		vm->vactive + vm->vfront_porch + vm->vsync_len +
 		vm->vback_porch);
-	dev_dbg(dev, "PCLK =	 %lukhz\n", vm->pixelclock / 1000);
-	dev_dbg(dev, "HFP = %u\n", vm->hfront_porch);
-	dev_dbg(dev, "HSW =	 %u\n", vm->hsync_len);
-	dev_dbg(dev, "HBP =	 %u\n",	vm->hback_porch);
-	dev_dbg(dev, "VFP =	 %u\n",	vm->vfront_porch);
-	dev_dbg(dev, "VSW =	 %u\n",	vm->vsync_len);
-	dev_dbg(dev, "VBP =	 %u\n",	vm->vback_porch);
+	drm_dbg(drm, "PCLK =	 %lukhz\n", vm->pixelclock / 1000);
+	drm_dbg(drm, "HFP = %u\n", vm->hfront_porch);
+	drm_dbg(drm, "HSW =	 %u\n", vm->hsync_len);
+	drm_dbg(drm, "HBP =	 %u\n",	vm->hback_porch);
+	drm_dbg(drm, "VFP =	 %u\n",	vm->vfront_porch);
+	drm_dbg(drm, "VSW =	 %u\n",	vm->vsync_len);
+	drm_dbg(drm, "VBP =	 %u\n",	vm->vback_porch);
 	if (vm->flags & DISPLAY_FLAGS_HSYNC_HIGH)
-		dev_dbg(dev, "HPOL +\n");
+		drm_dbg(drm, "HPOL +\n");
 	else
-		dev_dbg(dev, "HPOL -\n");
+		drm_dbg(drm, "HPOL -\n");
 
 	if (vm->flags & DISPLAY_FLAGS_VSYNC_HIGH)
-		dev_dbg(dev, "VPOL +\n");
+		drm_dbg(drm, "VPOL +\n");
 	else
-		dev_dbg(dev, "VPOL -\n");
+		drm_dbg(drm, "VPOL -\n");
 
 	if (vm->flags & DISPLAY_FLAGS_INTERLACED)
-		dev_dbg(dev, "Intelaced\n");
+		drm_dbg(drm, "Intelaced\n");
 	else
-		dev_dbg(dev, "Progressive\n");
+		drm_dbg(drm, "Progressive\n");
 }
 
 static enum drm_mode_status it61620_mode_valid(struct it61620 *it61620,
@@ -2025,6 +2046,7 @@ static int it61620_get_edid_block(void *data, u8 *buf, unsigned int block,
 				  size_t len)
 {
 	struct it61620 *it61620 = data;
+	struct drm_device *drm = it61620->drm;
 	unsigned int edid_offset;
 	unsigned int cnt;
 	unsigned int i;
@@ -2034,6 +2056,11 @@ static int it61620_get_edid_block(void *data, u8 *buf, unsigned int block,
 		return -EINVAL;
 
 	guard(mutex)(&it61620->ddc_lock);
+
+	if (!it61620->hpd) {
+		drm_dbg(drm, "hpd %x", it61620->hpd);
+		return -EIO;
+	}
 
 	it61620_hdmi_reg_write(it61620, TX_REG_DDC_COMMAND, DDC_COMMAND_FIFO_CLR);
 
@@ -2068,12 +2095,12 @@ static int it61620_get_edid_block(void *data, u8 *buf, unsigned int block,
 static void it61620_set_capability_from_edid_parse(struct it61620 *it61620,
 						   const struct edid *edid)
 {
-	struct device *dev = it61620->dev;
+	struct drm_device *drm = it61620->drm;
 
 	it61620->is_hdmi = drm_detect_hdmi_monitor(edid);
 	it61620->en_audio = drm_detect_monitor_audio(edid);
 
-	dev_dbg(dev, "%s mode, monitor %ssupport audio",
+	drm_dbg(drm, "%s mode, monitor %ssupport audio",
 		it61620->is_hdmi ? "HDMI" : "DVI",
 		it61620->en_audio ? "" : "not ");
 }
@@ -2131,10 +2158,26 @@ static int it61620_ddc_xfer(struct it61620 *it61620, struct i2c_msg *msgs)
 
 static void it61620_enable_audio(struct it61620 *it61620)
 {
+	it61620_hdmi_reg_set(it61620, TX_REG_RESET_2_CTRL, 0x01, 0x00);
+}
+
+static void it61620_disable_audio(struct it61620 *it61620)
+{
+	it61620_hdmi_reg_set(it61620, TX_REG_RESET_2_CTRL, 0x01, 0x01);
+	it61620_hdmi_reg_set(it61620, TX_REG_LINK_CTRL0,
+			     B_EN_AUDIO_MUTE, B_EN_AUDIO_MUTE);
+}
+
+static void it61620_config_audio(struct it61620 *it61620)
+{
 	struct it61620_audio *config = &it61620->audio_config;
-	struct device *dev = it61620->dev;
+	struct drm_device *drm = it61620->drm;
 	u8 infoca, audsrc, chksum;
 	unsigned int i;
+
+	drm_dbg(drm, "sample rate %d", config->sample_rate);
+	drm_dbg(drm, "sample width %d", config->sample_width);
+	drm_dbg(drm, "fmt %d", config->select);
 
 	it61620_hdmi_reg_set(it61620, TX_REG_AUD_FMT, 0x7F,
 			     (config->word_length << 5) | config->audfmt);
@@ -2187,7 +2230,7 @@ static void it61620_enable_audio(struct it61620 *it61620)
 		audsrc = 0x0f;
 		break;
 	default:
-		dev_dbg(dev,
+		drm_dbg(drm,
 			"Error: Audio Channel Number Error !!!\n");
 		infoca = 0x00;
 		audsrc = 0x01;
@@ -2222,12 +2265,6 @@ static void it61620_enable_audio(struct it61620 *it61620)
 	it61620_hdmi_enable_audio_infoframe(it61620);
 	it61620_hdmi_reg_set(it61620, TX_REG_LINK_CTRL0, B_EN_AUDIO_MUTE, 0x00);
 	it61620_hdmi_reg_set(it61620, TX_REG_RESET_2_CTRL, 0x01, 0x00);
-}
-
-static void it61620_disable_audio(struct it61620 *it61620)
-{
-	it61620_hdmi_reg_set(it61620, TX_REG_LINK_CTRL0,
-			     B_EN_AUDIO_MUTE, B_EN_AUDIO_MUTE);
 }
 
 static irqreturn_t it61620_int_threaded_handler(int unused, void *data)
@@ -2324,6 +2361,7 @@ static int it61620_audio_update_hw_params(struct it61620 *it61620,
 		return -EINVAL;
 	}
 
+	it61620_config_audio(it61620);
 	it61620_hdmi_audio_infoframe_set(it61620, hparms->cea.length);
 	return 0;
 }
@@ -2438,8 +2476,7 @@ void it61620_hdmi_audio_dev_exit(struct it61620 *it61620)
 static void it61620_hdcp_work(struct work_struct *work)
 {
 	struct it61620 *it61620 = container_of(work, struct it61620,
-					     hdcp_work.work);
-
+					       hdcp_work.work);
 	it61620_hdmi_reset_hdcp(it61620);
 	if (!it61620_hdmi_start_hdcp(it61620) &&
 	    it61620->hdcp_state == CP_GOING) {
@@ -2590,7 +2627,7 @@ static int it61620_attach_dsi(struct it61620 *it61620,
 
 	dsi = devm_mipi_dsi_device_register_full(dev, host, &info);
 	if (IS_ERR(dsi)) {
-		dev_dbg(dev, "failed to create dsi device\n");
+		dev_err(dev, "failed to create dsi device\n");
 		ret = PTR_ERR(dsi);
 		return -ENODEV;
 	}
@@ -2694,14 +2731,13 @@ static int it61620_bridge_attach(struct drm_bridge *bridge,
 				 enum drm_bridge_attach_flags flags)
 {
 	struct it61620 *it61620 = bridge_to_it61620(bridge);
-	struct device *dev = it61620->dev;
 	struct drm_device *drm = bridge->dev;
 	int ret;
 
 	it61620->drm = drm;
 
 	if (!drm_core_check_feature(drm, DRIVER_ATOMIC)) {
-		dev_dbg(dev,
+		drm_dbg(drm,
 			"it61620 driver only copes with atomic updates\n");
 		return -EOPNOTSUPP;
 	}
@@ -2712,7 +2748,7 @@ static int it61620_bridge_attach(struct drm_bridge *bridge,
 		return ret;
 
 	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)) {
-		dev_dbg(dev,
+		drm_dbg(drm,
 			"DRM_BRIDGE_ATTACH_NO_CONNECTOR must be supplied");
 		return -EINVAL;
 	}
@@ -2736,30 +2772,31 @@ static void it61620_bridge_hpd_notify(struct drm_bridge *bridge,
 				      enum drm_connector_status status)
 {
 	struct it61620 *it61620 = bridge_to_it61620(bridge);
+	struct drm_device *drm = it61620->drm;
 	struct device *dev = it61620->dev;
 	int hpd, ret;
 
 	hpd = (status == connector_status_connected) ? 1 : 0;
 
 	if (it61620->connector_status != status) {
-		dev_dbg(dev, "GPIO hpd status change %d->%d",
+		drm_dbg(drm, "GPIO hpd status change %d->%d",
 			!hpd, hpd);
 
 		it61620->connector_status = status;
 		it61620_audio_update_connector_status(it61620);
 		if (hpd) {
-			dev_dbg(dev, "HPD_GPIO get to wake up");
+			drm_dbg(drm, "HPD_GPIO get to wake up");
 			ret = pm_runtime_get_sync(dev);
 			if (ret < 0)
 				dev_err(dev,
 					"pm_runtime_get_sync error %d", ret);
 		} else {
-			dev_dbg(dev, "HPD_GPIO put to sleep");
+			drm_dbg(drm, "HPD_GPIO put to sleep");
 			pm_runtime_put_sync(dev);
 		}
 
 	} else {
-		dev_dbg(dev, "GPIO hpd status NO change %d", hpd);
+		drm_dbg(drm, "GPIO hpd status NO change %d", hpd);
 	}
 }
 
@@ -2776,7 +2813,7 @@ static void it61620_bridge_atomic_enable(struct drm_bridge *bridge,
 					 struct drm_bridge_state *old_state)
 {
 	struct it61620 *it61620 = bridge_to_it61620(bridge);
-	struct device *dev = it61620->dev;
+	struct drm_device *drm = it61620->drm;
 	struct drm_atomic_state *state = old_state->base.state;
 	struct drm_crtc_state *crtc_state;
 	struct drm_connector_state *conn_state;
@@ -2808,7 +2845,7 @@ static void it61620_bridge_atomic_enable(struct drm_bridge *bridge,
 							       connector,
 							       mode);
 		if (ret)
-			dev_dbg(dev, "Failed to setup AVI infoframe: %d", ret);
+			drm_dbg(drm, "Failed to setup AVI infoframe: %d", ret);
 	}
 
 	it61620_mipi_set_d2v_video_timing(it61620);
@@ -2842,19 +2879,19 @@ static const struct drm_edid *it61620_bridge_edid_read(struct drm_bridge *bridge
 {
 	struct it61620 *it61620 = bridge_to_it61620(bridge);
 	struct device *dev = it61620->dev;
-	const struct drm_edid *cached_edid;
 
-	cached_edid = drm_edid_read_custom(connector,
-					   it61620_get_edid_block,
-					   it61620);
+	if (!it61620->cached_edid) {
+		it61620->cached_edid = drm_edid_read_custom(connector,
+							    it61620_get_edid_block,
+							    it61620);
 
-	if (!cached_edid) {
-		dev_err(dev, "failed to get edid!");
-		return NULL;
+		if (!it61620->cached_edid) {
+			dev_err(dev, "failed to get edid!");
+			return NULL;
+		}
+		it61620_set_capability_from_edid_parse(it61620, drm_edid_raw(it61620->cached_edid));
 	}
-
-	it61620_set_capability_from_edid_parse(it61620, drm_edid_raw(cached_edid));
-	return cached_edid;
+	return drm_edid_dup(it61620->cached_edid);
 }
 
 static void it61620_bridge_mode_set(struct drm_bridge *bridge,
@@ -2934,9 +2971,9 @@ static int it61620_probe(struct i2c_client *client)
 	}
 
 	INIT_DELAYED_WORK(&it61620->hdcp_work, it61620_hdcp_work);
+	init_waitqueue_head(&it61620->wq);
 
 	mutex_init(&it61620->ddc_lock);
-	init_waitqueue_head(&it61620->wq);
 
 	it61620_add_ddc_i2c_adapter(it61620);
 
@@ -2990,6 +3027,7 @@ static void it61620_remove(struct i2c_client *client)
 	disable_irq(client->irq);
 
 	pm_runtime_disable(dev);
+	it61620_remove_edid(it61620);
 	it61620_hdmi_audio_dev_exit(it61620);
 	it61620_detach_dsi(it61620);
 	drm_bridge_remove(&it61620->bridge);
