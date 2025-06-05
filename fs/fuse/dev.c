@@ -136,7 +136,8 @@ static int fuse_watchdog_fn(void *conn)
 
 sleep:
 		schedule_timeout_interruptible(fuse_watchdog_timeout());
-		try_to_freeze();
+		if (freezing(current))
+			goto abort_conn;
 	}
 
 	watchdog = fuse_watchdog_detach(fc);
@@ -152,7 +153,10 @@ abort_conn:
 	if (watchdog)
 		put_task_struct(watchdog);
 
-	pr_err("%s: connection timeout\n", current->comm);
+	if (freezing(current))
+		pr_err("%s: freezing, abort connection\n", current->comm);
+	else
+		pr_err("%s: connection timeout\n", current->comm);
 	fuse_abort_conn(fc);
 	return 0;
 }
