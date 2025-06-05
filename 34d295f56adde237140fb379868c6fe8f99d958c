@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "807b53e7_3fc6196a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-06-05T01:27:33Z",
+      "side": 1,
+      "message": "Merge approval for M136 : b/404415650#comment110",
+      "revId": "34d295f56adde237140fb379868c6fe8f99d958c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
