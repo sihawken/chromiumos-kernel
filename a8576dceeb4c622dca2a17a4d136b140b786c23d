@@ -50,6 +50,24 @@
       "message": "The indentation is wrong here. Same is in the 5.4 merge CL.",
       "revId": "a8576dceeb4c622dca2a17a4d136b140b786c23d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb72e2d_69ffb13c",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2025-06-05T01:05:23Z",
+      "side": 1,
+      "message": "I don\u0027t see what\u0027s wrong with it.",
+      "parentUuid": "7ed8e994_952101f3",
+      "revId": "a8576dceeb4c622dca2a17a4d136b140b786c23d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
