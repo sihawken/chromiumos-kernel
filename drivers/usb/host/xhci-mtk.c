@@ -121,6 +121,10 @@
 #define PERI_WK_CTRL1_8196	0x10
 #define WC1_IS_EN_P2_96		BIT(0)
 
+/* mt8189*/
+#define PERI_WK_CTRL1_8189	0x0
+#define WC_IS_EN_P_89		BIT(18)
+
 /* mt2712 etc */
 #define PERI_SSUSB_SPM_CTRL	0x0
 #define SSC_IP_SLEEP_EN	BIT(4)
@@ -140,6 +144,7 @@ enum ssusb_uwk_vers {
 	SSUSB_UWK_V1_7,		/* mt8196 IP0 */
 	SSUSB_UWK_V1_8,		/* mt8196 IP1 */
 	SSUSB_UWK_V1_9,		/* mt8196 IP2 */
+	SSUSB_UWK_V1_10,		/* mt8189 IP all */
 };
 
 /*
@@ -407,6 +412,11 @@ static void usb_wakeup_ip_sleep_set(struct xhci_hcd_mtk *mtk, bool enable)
 		msk = WC1_IS_EN_P2_96;
 		val = enable ? msk : 0;
 		break;
+	case SSUSB_UWK_V1_10:
+		reg = mtk->uwk_reg_base + PERI_WK_CTRL1_8189;
+		msk = WC_IS_EN_P_89;
+		val = enable ? msk : 0;
+		break;
 	case SSUSB_UWK_V2:
 		reg = mtk->uwk_reg_base + PERI_SSUSB_SPM_CTRL;
 		msk = SSC_IP_SLEEP_EN | SSC_SPM_INT_EN;
@@ -416,7 +426,7 @@ static void usb_wakeup_ip_sleep_set(struct xhci_hcd_mtk *mtk, bool enable)
 		return;
 	}
 	regmap_update_bits(mtk->uwk, reg, msk, val);
-}
+	}
 
 static int usb_wakeup_of_property_parse(struct xhci_hcd_mtk *mtk,
 				struct device_node *dn)
@@ -784,7 +794,7 @@ static int __maybe_unused xhci_mtk_suspend(struct device *dev)
 
 	clk_bulk_disable_unprepare(BULK_CLKS_NUM, mtk->clks);
 	usb_wakeup_set(mtk, true);
-	return 0;
+		return 0;
 
 restart_poll_rh:
 	xhci_dbg(xhci, "%s: restart port polling\n", __func__);
@@ -821,7 +831,7 @@ static int __maybe_unused xhci_mtk_resume(struct device *dev)
 	}
 	set_bit(HCD_FLAG_POLL_RH, &hcd->flags);
 	usb_hcd_poll_rh_status(hcd);
-	return 0;
+		return 0;
 
 disable_clks:
 	clk_bulk_disable_unprepare(BULK_CLKS_NUM, mtk->clks);
@@ -841,7 +851,7 @@ static int __maybe_unused xhci_mtk_runtime_suspend(struct device *dev)
 
 	if (device_may_wakeup(dev))
 		ret = xhci_mtk_suspend(dev);
-
+	
 	/* -EBUSY: let PM automatically reschedule another autosuspend */
 	return ret ? -EBUSY : 0;
 }
@@ -858,7 +868,7 @@ static int __maybe_unused xhci_mtk_runtime_resume(struct device *dev)
 	if (device_may_wakeup(dev))
 		ret = xhci_mtk_resume(dev);
 
-	return ret;
+		return ret;
 }
 
 static const struct dev_pm_ops xhci_mtk_pm_ops = {
