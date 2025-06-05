@@ -68,6 +68,24 @@
       "parentUuid": "7ed8e994_952101f3",
       "revId": "a8576dceeb4c622dca2a17a4d136b140b786c23d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34bc33cd_8265ca90",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-06-05T23:32:36Z",
+      "side": 1,
+      "message": "Based on the discussion on the 5.4 CL, I retract this feedback. Marking as resolved.",
+      "parentUuid": "4cb72e2d_69ffb13c",
+      "revId": "a8576dceeb4c622dca2a17a4d136b140b786c23d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
