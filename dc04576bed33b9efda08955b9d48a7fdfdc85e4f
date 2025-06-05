@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "065788c5_45fa96e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 75
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-05T08:29:58Z",
+      "side": 1,
+      "message": "## patch set 75\n1) rebase to CL:66136761\n2) Add IT61620 driver: CL:6622849 , and squash into CL:6232441\n3) vdec/venc: fix unresolved comments:\nCL:6419232, CL:6419232, CL6419234, CL:6420113\n4) panel-edp: add CL:6615301\n5) squash CL:6609799 into CL:6467189\n6) move clk part. in CL:6132512 to CL:6140059.\n7) fix conflict issues: CL:6140051",
+      "revId": "dc04576bed33b9efda08955b9d48a7fdfdc85e4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
