@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b23c79f7_baf57ea9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 77
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-06T09:28:29Z",
+      "side": 1,
+      "message": "## patch set 77\n1) rebase to CL:6613761\n2) sound: squash CL:6618970 into: CL:6390016\n3) edp: squash CL:6623934 into CL:6467189 and CL:6171911\n4) remove test patch: CL:6140082, CL:6140083, CL:6149981\n5) clk: squash CL:6187822 into CL:6140059\n6) update xhci patches: CL:6140069\n7) remove test build flow: CL:6171911\n8) fix conflict issues: CL:6467189,CL:6549799\n9) usb/xhci: remove test patch CL:6140085\n10) IT61620: squash CL:6622849 into CL:6232441\n11) rtc: add reset alerm function CL:6627394",
+      "revId": "b6d5e2e2457a8864b7b8d09093c4d1f8547d8096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
