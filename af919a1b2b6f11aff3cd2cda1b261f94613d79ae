@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c85628cf_3a8eea65",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-obiwan.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-06-06T06:41:21Z",
+      "side": 1,
+      "message": "Drop the empty line.",
+      "revId": "af919a1b2b6f11aff3cd2cda1b261f94613d79ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
