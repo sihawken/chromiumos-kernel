@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f853473_3cfecce0",
+        "filename": "Documentation/ABI/testing/sysfs-class-typec",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-06T21:10:02Z",
+      "side": 1,
+      "message": "nit: The priority setting determines the order in which the Displayport alt-mode, Thunderbolt alt-mode and USB4 mode will be activated.",
+      "fixSuggestions": [
+        {
+          "fixId": "12e9df61_31604dc5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "Documentation/ABI/testing/sysfs-class-typec",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "\t\tthe DisplayPort alt-mode, Thunderbolt alt-mode and USB4 mode will\n\t\tbe activated, indicating the preferred selection sequence.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "96009c958842c0681347304589b00dffd25727cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e1ee6a_abadf4ae",
+        "filename": "Documentation/ABI/testing/sysfs-class-typec",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-06T21:10:02Z",
+      "side": 1,
+      "message": "Are you saying here that the port doesn\u0027t support DP or that it can be left out?",
+      "revId": "96009c958842c0681347304589b00dffd25727cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bba6034_e981f92c",
+        "filename": "drivers/usb/typec/class.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1939,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-06T21:10:02Z",
+      "side": 1,
+      "message": "Missing entry in ternary (which seems to be gcc extension).\n\nDouble check with kernel style that this is ok. Otherwise, for readability, prefer:\n```\nif (ret)\n  return ret;\n  \nreturn size;\n```",
+      "revId": "96009c958842c0681347304589b00dffd25727cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e4f89e2_bab2015d",
+        "filename": "drivers/usb/typec/class.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-06T21:10:02Z",
+      "side": 1,
+      "message": "TYPEC_ALTMODE_MAX should probably come from \u003clinux/usb/typec_altmode.h\u003e",
+      "revId": "96009c958842c0681347304589b00dffd25727cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ea4afbe_ddeadae7",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-06T21:10:02Z",
+      "side": 1,
+      "message": "This should probably be `static const char`.",
+      "revId": "96009c958842c0681347304589b00dffd25727cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d4e3b08_c1341be3",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-06T21:10:02Z",
+      "side": 1,
+      "message": "Same comment as before about ternary style.",
+      "revId": "96009c958842c0681347304589b00dffd25727cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10ab29ce_c5efc88c",
+        "filename": "drivers/usb/typec/mode_selection.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-06T21:10:02Z",
+      "side": 1,
+      "message": "This probably belongs in linux/usb/typec_altmode.h",
+      "fixSuggestions": [
+        {
+          "fixId": "0a50f558_03845c31",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/usb/typec/mode_selection.h",
+              "range": {
+                "startLine": 3,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 0
+              },
+              "replacement": "#include \u003clinux/usb/typec_altmode.h\u003e\n"
+            }
+          ]
+        }
+      ],
+      "revId": "96009c958842c0681347304589b00dffd25727cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
