@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b41be1af_2d9cf32a",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-09T08:12:40Z",
+      "side": 1,
+      "message": "This should be a tab",
+      "range": {
+        "startLine": 206,
+        "startChar": 36,
+        "endLine": 206,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "34471304_746cdca3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/mmc/host/mtk-sd.c",
+              "range": {
+                "startLine": 206,
+                "startChar": 0,
+                "endLine": 207,
+                "endChar": 0
+              },
+              "replacement": "#define SDC_STS_SPM_RSRELEASE\tBIT(3)\t/* RW */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4676b5cb595ee8dd3762154dd4cc45741a2e9d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
