@@ -306,10 +306,64 @@ static int __init vkms_init(void)
 	int ret;
 	struct platform_device *default_pdev = NULL;
 
+<<<<<<< HEAD   (5ccfae CHROMIUM: ipu6: psys: ignore the imported dmabufs vmap)
 	ret = platform_driver_register(&vkms_platform_driver);
 	if (ret) {
 		DRM_ERROR("Unable to register platform driver\n");
 		return ret;
+||||||| BASE
+	config = kmalloc(sizeof(*config), GFP_KERNEL);
+	if (!config)
+		return -ENOMEM;
+
+	default_config = config;
+
+	config->cursor = enable_cursor;
+	config->writeback = enable_writeback;
+	config->overlay = enable_overlay;
+
+	ret = vkms_create(config);
+	if (ret)
+		kfree(config);
+
+	return ret;
+}
+
+static void vkms_destroy(struct vkms_config *config)
+{
+	struct platform_device *pdev;
+
+	if (!config->dev) {
+		DRM_INFO("vkms_device is NULL.\n");
+		return;
+=======
+	config = kmalloc(sizeof(*config), GFP_KERNEL);
+	if (!config)
+		return -ENOMEM;
+
+	config->cursor = enable_cursor;
+	config->writeback = enable_writeback;
+	config->overlay = enable_overlay;
+
+	ret = vkms_create(config);
+	if (ret) {
+		kfree(config);
+		return ret;
+	}
+
+	default_config = config;
+
+	return 0;
+}
+
+static void vkms_destroy(struct vkms_config *config)
+{
+	struct platform_device *pdev;
+
+	if (!config->dev) {
+		DRM_INFO("vkms_device is NULL.\n");
+		return;
+>>>>>>> BRANCH (b6efa8 Linux 6.12.24)
 	}
 
 	if (enable_default_device) {
@@ -341,8 +395,17 @@ static int __init vkms_init(void)
 
 static void __exit vkms_exit(void)
 {
+<<<<<<< HEAD   (5ccfae CHROMIUM: ipu6: psys: ignore the imported dmabufs vmap)
 	struct device *dev;
+||||||| BASE
+	if (default_config->dev)
+		vkms_destroy(default_config);
+=======
+	if (!default_config)
+		return;
+>>>>>>> BRANCH (b6efa8 Linux 6.12.24)
 
+<<<<<<< HEAD   (5ccfae CHROMIUM: ipu6: psys: ignore the imported dmabufs vmap)
 	vkms_unregister_configfs();
 
 	while ((dev = platform_find_device_by_driver(
@@ -354,6 +417,12 @@ static void __exit vkms_exit(void)
 	}
 
 	platform_driver_unregister(&vkms_platform_driver);
+||||||| BASE
+	kfree(default_config);
+=======
+	vkms_destroy(default_config);
+	kfree(default_config);
+>>>>>>> BRANCH (b6efa8 Linux 6.12.24)
 }
 
 module_init(vkms_init);
