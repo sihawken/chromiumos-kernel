@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6293d6b6_f8938aaf",
+        "filename": "Documentation/ABI/testing/sysfs-class-typec",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-06-09T17:02:57Z",
+      "side": 1,
+      "message": "Thanks! Done",
+      "parentUuid": "7f853473_3cfecce0",
+      "revId": "96009c958842c0681347304589b00dffd25727cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2e1ee6a_abadf4ae",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-06-06T21:10:02Z",
       "side": 1,
       "message": "Are you saying here that the port doesn\u0027t support DP or that it can be left out?",
+      "revId": "96009c958842c0681347304589b00dffd25727cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61d177bb_dbb4e4fc",
+        "filename": "Documentation/ABI/testing/sysfs-class-typec",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-06-09T17:02:57Z",
+      "side": 1,
+      "message": "It can be left out.\nagree, it is not clear. I added information about this.",
+      "parentUuid": "a2e1ee6a_abadf4ae",
       "revId": "96009c958842c0681347304589b00dffd25727cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -72,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7930801d_e8d6f7fb",
+        "filename": "drivers/usb/typec/class.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1939,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-06-09T17:02:57Z",
+      "side": 1,
+      "message": "The use of a missing true expression in the ternary operator is common in the Linux kernel. The single point of concern is the lack of a space before ‘?’, which would likely fail the scripts/checkpatch.pl validation. I\u0027ll fix it",
+      "parentUuid": "9bba6034_e981f92c",
+      "revId": "96009c958842c0681347304589b00dffd25727cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e4f89e2_bab2015d",
         "filename": "drivers/usb/typec/class.h",
         "patchSetId": 8
@@ -83,6 +137,24 @@
       "writtenOn": "2025-06-06T21:10:02Z",
       "side": 1,
       "message": "TYPEC_ALTMODE_MAX should probably come from \u003clinux/usb/typec_altmode.h\u003e",
+      "revId": "96009c958842c0681347304589b00dffd25727cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "982d6796_cc293362",
+        "filename": "drivers/usb/typec/class.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-06-09T17:02:57Z",
+      "side": 1,
+      "message": "It\u0027s not just TYPEC_ALTMODE_MAX. All typec_mode_priorities_* and typec_mode_selection_* functions are not exported, and I don\u0027t think they should be.\nAlso, \u0027struct mode_selection_state\u0027 will be introduced in the next patch. I am  trying to avoid any malloc/free operation by storing mode_selection_state as objects rather than pointers. So, the compiler needs to know the object size here",
+      "parentUuid": "9e4f89e2_bab2015d",
       "revId": "96009c958842c0681347304589b00dffd25727cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -106,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd6ce23c_f3d4b33f",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-06-09T17:02:57Z",
+      "side": 1,
+      "message": "With ‘static’ it would look like we are going to change the pointer for or the intended function entry. But we are not",
+      "parentUuid": "2ea4afbe_ddeadae7",
+      "revId": "96009c958842c0681347304589b00dffd25727cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d4e3b08_c1341be3",
         "filename": "drivers/usb/typec/mode_selection.c",
         "patchSetId": 8
@@ -117,6 +207,47 @@
       "writtenOn": "2025-06-06T21:10:02Z",
       "side": 1,
       "message": "Same comment as before about ternary style.",
+      "revId": "96009c958842c0681347304589b00dffd25727cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65db3ee4_cc55c7db",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-06-09T17:02:57Z",
+      "side": 1,
+      "message": "I understand. But there are hundreds of examples of \"a ? : b\" in the kernel and I personally like it.",
+      "parentUuid": "1d4e3b08_c1341be3",
+      "revId": "96009c958842c0681347304589b00dffd25727cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74515a3e_3c1cdd3e",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-06-09T17:02:57Z",
+      "side": 1,
+      "message": "simple_strtol is obsolete. Also the current implementation allows the garbage in the input string. The parser should be rewritten.",
+      "range": {
+        "startLine": 34,
+        "startChar": 19,
+        "endLine": 34,
+        "endChar": 32
+      },
       "revId": "96009c958842c0681347304589b00dffd25727cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -152,6 +283,24 @@
           ]
         }
       ],
+      "revId": "96009c958842c0681347304589b00dffd25727cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c8f37e4_4d9b5469",
+        "filename": "drivers/usb/typec/mode_selection.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-06-09T17:02:57Z",
+      "side": 1,
+      "message": "It definitely belongs to linux/usb/typec_altmode.h. The only point here: if we define alt modes enum in typec_altmode.h, it might be beneficial to eliminate the redundant enum `cros_ec_typec.h::CROS_EC_ALTMODE_*` in a separate patch. What do you think?",
+      "parentUuid": "10ab29ce_c5efc88c",
       "revId": "96009c958842c0681347304589b00dffd25727cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
