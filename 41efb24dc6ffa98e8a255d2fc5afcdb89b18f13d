@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d3ed4ab_8e2cd5a9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 2883,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-09T06:31:37Z",
+      "side": 1,
+      "message": "Please provide dt-binging files to describe this device.",
+      "revId": "41efb24dc6ffa98e8a255d2fc5afcdb89b18f13d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
