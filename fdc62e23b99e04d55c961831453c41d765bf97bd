@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c40e148_21e3eb23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 78
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-09T11:10:02Z",
+      "side": 1,
+      "message": "## patch set 78\n1) rebase to Cl:6625573\n2) dp: refactor CL:6450826 and CL:6482688\n3) ufs: squash CL:6615298 into CL:6601354\n4) rtc: Add reset bbpu alarm function: CL:\n5) pmd: fix unresolved comments: CL:6140058\n6) gpu: fix unresolved comments: CL:6140079\n7) wdt: remove HACK patch to enable WDT: CL:6132507",
+      "revId": "fdc62e23b99e04d55c961831453c41d765bf97bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
