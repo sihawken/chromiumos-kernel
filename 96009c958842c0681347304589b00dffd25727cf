@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a7241e_53b0bb1b",
+        "filename": "drivers/usb/typec/class.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1939,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-09T22:04:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7930801d_e8d6f7fb",
+      "revId": "96009c958842c0681347304589b00dffd25727cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e4f89e2_bab2015d",
@@ -155,6 +173,24 @@
       "side": 1,
       "message": "It\u0027s not just TYPEC_ALTMODE_MAX. All typec_mode_priorities_* and typec_mode_selection_* functions are not exported, and I don\u0027t think they should be.\nAlso, \u0027struct mode_selection_state\u0027 will be introduced in the next patch. I am  trying to avoid any malloc/free operation by storing mode_selection_state as objects rather than pointers. So, the compiler needs to know the object size here",
       "parentUuid": "9e4f89e2_bab2015d",
+      "revId": "96009c958842c0681347304589b00dffd25727cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e16b41fc_999767c8",
+        "filename": "drivers/usb/typec/class.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-09T22:04:35Z",
+      "side": 1,
+      "message": "You can include `mode_selection.h` from `class.c` instead of here.",
+      "parentUuid": "982d6796_cc293362",
       "revId": "96009c958842c0681347304589b00dffd25727cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -196,6 +232,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e429131a_4831d63b",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-09T22:04:35Z",
+      "side": 1,
+      "message": "I\u0027m saying treat this like `altmode_names` in that it\u0027s a build time constant.",
+      "parentUuid": "cd6ce23c_f3d4b33f",
+      "revId": "96009c958842c0681347304589b00dffd25727cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d4e3b08_c1341be3",
         "filename": "drivers/usb/typec/mode_selection.c",
         "patchSetId": 8
@@ -225,6 +279,24 @@
       "side": 1,
       "message": "I understand. But there are hundreds of examples of \"a ? : b\" in the kernel and I personally like it.",
       "parentUuid": "1d4e3b08_c1341be3",
+      "revId": "96009c958842c0681347304589b00dffd25727cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5506a10f_cbcd6d3f",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-09T22:04:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "65db3ee4_cc55c7db",
       "revId": "96009c958842c0681347304589b00dffd25727cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -301,6 +373,24 @@
       "side": 1,
       "message": "It definitely belongs to linux/usb/typec_altmode.h. The only point here: if we define alt modes enum in typec_altmode.h, it might be beneficial to eliminate the redundant enum `cros_ec_typec.h::CROS_EC_ALTMODE_*` in a separate patch. What do you think?",
       "parentUuid": "10ab29ce_c5efc88c",
+      "revId": "96009c958842c0681347304589b00dffd25727cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5e0ed8_de8c6d6d",
+        "filename": "drivers/usb/typec/mode_selection.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-09T22:04:35Z",
+      "side": 1,
+      "message": "CROS_EC_ALTMODE_* depends on EC definitions for those modes so I\u0027d keep the duplicates for now. Any other duplication within the kernel could be removed however.",
+      "parentUuid": "3c8f37e4_4d9b5469",
       "revId": "96009c958842c0681347304589b00dffd25727cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
