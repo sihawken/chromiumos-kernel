@@ -565,7 +565,7 @@ i2c_dw_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[], int num)
 	 * additional interrupts are a hardware bug or this driver doesn't
 	 * handle them correctly yet.
 	 */
-	__i2c_dw_disable_nowait(dev);
+	__i2c_dw_disable(dev);
 
 	if (dev->msg_err) {
 		ret = dev->msg_err;
