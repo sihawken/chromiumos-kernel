@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6832aa4a_a9821fd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 79
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-10T09:29:44Z",
+      "side": 1,
+      "message": "## patch set 79\n1) rebase to CL:6625573\n2) fix clk conflict issues: CL:6140057\n3) rtc: fix unresolved comments: CL:6627394\n4) audio: fix unresolved comments: CL:6390015,CL:6390016\n5) mmc: fix unresolved comments: CL:6614321\n6) mmsys: squash CL:6550358 into CL:6253418\n7) mmsys: squash CL:6326239 into CL:6253418\n8) mmsys: squash CL:6550357 into CL:6253418\n9) mmsys: squash CL:6590316 into CL:6253418\n10) drm: squash CL:6628989 into CL:6253418\n11) drm: squash CL:6628988 into CL:6181829\n12) fix conflict issues CL:6611918\n13) ufs: squash CL:6248490 into CL:6140065",
+      "revId": "7be3a4ce3f683241a2f5ba9fecefa14cec1ac408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
