@@ -133,6 +133,10 @@
 	post-pwm-on-delay-ms = <1>;
 };
 
+&edp_tx {
+	swing-level = <3>;
+};
+
 &i2c2 {
 	/delete-node/ audio-codec@1a;
 
