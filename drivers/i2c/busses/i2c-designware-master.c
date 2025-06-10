@@ -23,6 +23,8 @@
 
 #include "i2c-designware-core.h"
 
+DEFINE_SPINLOCK(i2c_dw_intr_mask_lock);
+
 static void i2c_dw_configure_fifo_master(struct dw_i2c_dev *dev)
 {
 	/* Configure Tx/Rx FIFO threshold levels */
@@ -218,6 +220,7 @@ static int i2c_dw_init_master(struct dw_i2c_dev *dev)
 static void i2c_dw_xfer_init(struct dw_i2c_dev *dev)
 {
 	struct i2c_msg *msgs = dev->msgs;
+	unsigned long flags;
 	u32 ic_con = 0, ic_tar = 0;
 	u32 dummy;
 
@@ -257,7 +260,10 @@ static void i2c_dw_xfer_init(struct dw_i2c_dev *dev)
 
 	/* Clear and enable interrupts */
 	regmap_read(dev->map, DW_IC_CLR_INTR, &dummy);
+
+	spin_lock_irqsave(&i2c_dw_intr_mask_lock, flags);
 	regmap_write(dev->map, DW_IC_INTR_MASK, DW_IC_INTR_MASTER_MASK);
+	spin_unlock_irqrestore(&i2c_dw_intr_mask_lock, flags);
 }
 
 /*
@@ -671,6 +677,7 @@ static u32 i2c_dw_read_clear_intrbits(struct dw_i2c_dev *dev)
 static int i2c_dw_irq_handler_master(struct dw_i2c_dev *dev)
 {
 	u32 stat, dummy;
+	unsigned long flags;
 
 	stat = i2c_dw_read_clear_intrbits(dev);
 	if (stat & DW_IC_INTR_TX_ABRT) {
@@ -704,9 +711,11 @@ tx_aborted:
 		complete(&dev->cmd_complete);
 	} else if (unlikely(dev->flags & ACCESS_INTR_MASK)) {
 		/* Workaround to trigger pending interrupt */
+		spin_lock_irqsave(&i2c_dw_intr_mask_lock, flags);
 		regmap_read(dev->map, DW_IC_INTR_MASK, &stat);
 		i2c_dw_disable_int(dev);
 		regmap_write(dev->map, DW_IC_INTR_MASK, stat);
+		spin_unlock_irqrestore(&i2c_dw_intr_mask_lock, flags);
 	}
 
 	return 0;
