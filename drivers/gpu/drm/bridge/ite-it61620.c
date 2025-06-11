@@ -493,6 +493,7 @@ struct it61620 {
 	struct regmap *cec_regmap;
 
 	struct delayed_work hdcp_work;
+	struct delayed_work plugged_cb_work;
 	struct wait_queue_head wq;
 
 	struct it61620_platform_data pdata;
@@ -535,8 +536,10 @@ static void it61620_show_drm_video_mode(struct it61620 *it61620,
 					const struct videomode *vm);
 static void it61620_stop_hdcp_work(struct it61620 *it61620);
 static void it61620_start_hdcp_work(struct it61620 *it61620);
+static void it61620_start_plugged_cb_work(struct it61620 *it61620);
 static inline void it61620_hdmi_enable_avmute(struct it61620 *it61620, bool enable);
 static void it61620_hdmi_hdcp_wait_ksv_list(struct it61620 *it61620);
+static void it61620_audio_update_connector_status(struct it61620 *it61620);
 
 static struct it61620 *bridge_to_it61620(struct drm_bridge *bridge)
 {
@@ -1582,8 +1585,10 @@ static void it61620_hdmi_irq_TMDS_stb_change(struct it61620 *it61620)
 
 	video_status = it61620_hdmi_reg_read(it61620, TX_REG_V_STS);
 
-	if (video_status & B_TMDS_STABLE)
+	if (video_status & B_TMDS_STABLE) {
 		it61620_start_hdcp_work(it61620);
+		it61620_start_plugged_cb_work(it61620);
+	}
 }
 
 static bool it61620_test_bit(unsigned int bit, const unsigned int *addr)
@@ -2479,6 +2484,24 @@ static void it61620_hdmi_audio_dev_exit(struct it61620 *it61620)
 	}
 }
 
+static void it61620_plugged_cb_work(struct work_struct *work)
+{
+	struct it61620 *it61620 = container_of(work, struct it61620,
+					       plugged_cb_work.work);
+	it61620_audio_update_connector_status(it61620);
+}
+
+static void it61620_start_plugged_cb_work(struct it61620 *it61620)
+{
+	queue_delayed_work(system_wq, &it61620->plugged_cb_work,
+			   msecs_to_jiffies(1200));
+}
+
+static void it61620_stop_plugged_cb_work(struct it61620 *it61620)
+{
+	cancel_delayed_work_sync(&it61620->plugged_cb_work);
+}
+
 static void it61620_hdcp_work(struct work_struct *work)
 {
 	struct it61620 *it61620 = container_of(work, struct it61620,
@@ -2789,7 +2812,6 @@ static void it61620_bridge_hpd_notify(struct drm_bridge *bridge,
 			!hpd, hpd);
 
 		it61620->connector_status = status;
-		it61620_audio_update_connector_status(it61620);
 		if (hpd) {
 			drm_dbg(drm, "HPD_GPIO get to wake up");
 			ret = pm_runtime_get_sync(dev);
@@ -2798,6 +2820,8 @@ static void it61620_bridge_hpd_notify(struct drm_bridge *bridge,
 					"pm_runtime_get_sync error %d", ret);
 		} else {
 			drm_dbg(drm, "HPD_GPIO put to sleep");
+			it61620_audio_update_connector_status(it61620);
+			it61620_stop_plugged_cb_work(it61620);
 			pm_runtime_put_sync(dev);
 		}
 
@@ -2977,6 +3001,7 @@ static int it61620_probe(struct i2c_client *client)
 	}
 
 	INIT_DELAYED_WORK(&it61620->hdcp_work, it61620_hdcp_work);
+	INIT_DELAYED_WORK(&it61620->plugged_cb_work, it61620_plugged_cb_work);
 	init_waitqueue_head(&it61620->wq);
 
 	mutex_init(&it61620->ddc_lock);
