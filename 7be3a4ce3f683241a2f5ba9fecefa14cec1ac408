@@ -51,6 +51,23 @@
       "parentUuid": "8f7efb4e_f6e577f6",
       "revId": "7be3a4ce3f683241a2f5ba9fecefa14cec1ac408",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2698934_178d7cf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 79
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3660090
+      },
+      "writtenOn": "2025-06-11T08:42:53Z",
+      "side": 1,
+      "message": "Hi Sirius, Please help to add https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6622849 . Thank you.",
+      "revId": "7be3a4ce3f683241a2f5ba9fecefa14cec1ac408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
