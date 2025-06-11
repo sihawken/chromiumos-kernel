@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "941d647b_a1869297",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 80
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-11T08:50:10Z",
+      "side": 1,
+      "message": "## patch set 80\n1) rebase to CL:6625300\n2) edp: squash CL:6626969 into CL:6171911\n3) clk: squash CL:6140084 into CL:6140057\n4) clk: squash CL:6390017 into CL:6140057\n5) edp: refactor for compatibility with mt8196: CL:6253420\n6) dp: refactor for compatibility with mt8196: CL:6450826\n7) gce: enable HW GCE, remove patch:CL:6284409\n8) dp: fix conflict issues: CL:6482688",
+      "revId": "48fdd82c92e6337dd6bff41dbb24a149746823b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
