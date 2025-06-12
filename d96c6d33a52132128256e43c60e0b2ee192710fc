@@ -70,6 +70,24 @@
       "parentUuid": "5c3f91b5_a94164d3",
       "revId": "d96c6d33a52132128256e43c60e0b2ee192710fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c6d58b3_a4ffd6cd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 21
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-06-12T03:33:35Z",
+      "side": 1,
+      "message": "You misunderstand. The device tree describes hardware as it is, not what the kernel driver needs or wants. If the hardware has a clock, then it shall be described.",
+      "parentUuid": "f720a6eb_8cd4b6d0",
+      "revId": "d96c6d33a52132128256e43c60e0b2ee192710fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
