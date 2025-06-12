@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9e316ca_1c472492",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 81
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-12T08:14:35Z",
+      "side": 1,
+      "message": "## patch set 81\n1) rebase to:CL:6625300\n2) dp: fix unresolved comments: CL:6253460\n3) dp: remove dummy code: CL:6482688\n4) dp: squash CL:6284408 into CL:6590317\n5) drm: refactor IT61620,\nsquash CL:6622849 into CL:6232441\n6) pci: remove hack patch CL:6366617\n7) clk: squash CL:6445943 into CL:6331877",
+      "revId": "7e2465c3abfb868b7448460f9bb553ccb5521d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
