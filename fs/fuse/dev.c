@@ -242,6 +242,11 @@ static struct fuse_req *fuse_get_req(struct fuse_mount *fm, bool for_background)
 	atomic_inc(&fc->num_waiting);
 
 	if (fuse_block_alloc(fc, for_background)) {
+		if (!fc->initialized || !fc->connected) {
+			err = -ENOTCONN;
+			goto out;
+		}
+
 		err = -EINTR;
 		if (wait_event_state_exclusive(fc->blocked_waitq,
 				!fuse_block_alloc(fc, for_background),
