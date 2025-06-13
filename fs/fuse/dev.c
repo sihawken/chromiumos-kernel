@@ -208,9 +208,21 @@ static void __fuse_put_request(struct fuse_req *req)
 
 void fuse_set_initialized(struct fuse_conn *fc)
 {
+	bool wakeup;
+
 	/* Make sure stores before this are seen on another CPU */
 	smp_wmb();
 	fc->initialized = 1;
+
+	/*
+	 * ... if we miraculously had requests before fc was initialized.
+	 * also don't preliminarily wake up waiters on the abort path.
+	 */
+	spin_lock(&fc->bg_lock);
+	wakeup = fc->connected && waitqueue_active(&fc->blocked_waitq);
+	spin_unlock(&fc->bg_lock);
+	if (wakeup)
+		wake_up_all(&fc->blocked_waitq);
 }
 
 static bool fuse_block_alloc(struct fuse_conn *fc, bool for_background)
