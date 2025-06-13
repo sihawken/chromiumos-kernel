@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50794ed2_ed9b2f38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2025-06-13T05:39:35Z",
+      "side": 1,
+      "message": "FYI: marked as verified as it worked on my shyvana without any noticeable problem",
+      "revId": "d0ec8aeff523a3bd28feee2be8ff478d5da79386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
