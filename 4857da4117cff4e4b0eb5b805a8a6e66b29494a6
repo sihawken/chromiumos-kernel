@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "547c4e61_2373881b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 82
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-13T08:50:58Z",
+      "side": 1,
+      "message": "1) rebase to CL:6627238\n2) dts: yoda: squash CL:6597639 into 6549799\n3) emmc: anakin: squash CL:6642178 into CL:6601354.\n4) pmdomain: remove hack patch CL:6369899.\n5) mcdi: suqash CL:6567045 into CL:6539927.",
+      "revId": "4857da4117cff4e4b0eb5b805a8a6e66b29494a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
