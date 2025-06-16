@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "452c6255_0d374b4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 83
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-16T10:02:00Z",
+      "side": 1,
+      "message": "## patch set 83\n1) rebase to CL:6643410\n2) venc: fix commit CL:6419234\n3) cpufreq: fix unresolved comments: CL:6566510\n4) mmsys: fix unresolved comments: CL:6181829",
+      "revId": "0f8f8d8476630ae317a341d7ccc9ce5af6b0f776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
