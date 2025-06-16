@@ -171,6 +171,7 @@
 		pinctrl-0 = <&audio_spk_en_pins>;
 		enable-gpios = <&pio 5 GPIO_ACTIVE_HIGH>;
 		#sound-dai-cells = <0>;
+		status = "okay";
 	};
 
 	dmic_codec: dmic-codec {

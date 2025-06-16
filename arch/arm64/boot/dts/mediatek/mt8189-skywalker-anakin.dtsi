@@ -28,6 +28,29 @@
 		gpio = <&pio 14 GPIO_ACTIVE_LOW>;
 	};
 
+	rt9123: audio-codec {
+		status = "disabled";
+	};
+};
+
+&ap_i2c_aud {
+	nau8825: audio-codec@1a {
+		status = "disabled";
+	};
+
+	rt5650: audio-codec@1a {
+		compatible = "realtek,rt5650";
+		reg = <0x1a>;
+		/*avdd-supply = <&mt6363_vio18>;*/
+		pinctrl-names = "default";
+		pinctrl-0 = <&audio_codec_pins>;
+		cbj-sleeve-gpio = <&pio 30 GPIO_ACTIVE_HIGH>;
+		interrupts-extended = <&pio 4 IRQ_TYPE_EDGE_BOTH>;
+		#sound-dai-cells = <0>;
+		realtek,dmic1-data-pin = <2>;
+		realtek,jd-mode = <2>;
+		status = "okay";
+	};
 };
 
 &ap_i2c_tchpad  {
@@ -45,6 +68,13 @@
 		vdd-supply = <&pp3300_s3>;
 		vddl-supply = <&pp1800_trackpad>;
 		status = "fail-needs-probe";
+	};
+};
+
+&audio_codec_pins {
+	pins-en-codec-pwr-soc {
+		pinmux = <PINMUX_GPIO30__FUNC_GPIO30>;
+		output-low;
 	};
 };
 
@@ -304,6 +334,37 @@
 		pins-rst {
 			pinmux = <PINMUX_GPIO160__FUNC_MSDC0_RSTB>;
 			bias-pull-up = <MTK_PUPD_SET_R1R0_00>;
+		};
+	};
+};
+
+&sound {
+	/delete-property/ compatible;
+	/delete-property/ model;
+	compatible = "mediatek,mt8189-rt5650-sound";
+	model = "mt8189_rt5650";
+
+	dai-link-0 {
+		link-name = "I2SOUT0_BE";
+		mediatek,clk-provider = "cpu";
+
+		codec {
+			sound-dai = <&rt5650>;
+		};
+	};
+
+	dai-link-1 {
+		link-name = "I2SIN0_BE";
+		mediatek,clk-provider = "cpu";
+
+		codec {
+			sound-dai = <&rt5650>;
+		};
+	};
+
+	dai-link-2 {
+		codec {
+			sound-dai = <&rt5650>;
 		};
 	};
 };
