@@ -144,7 +144,7 @@ void ucsi_connector_change(struct ucsi *ucsi, u8 num);
 #define UCSI_ENABLE_NTFY_CONNECTOR_CHANGE	BIT_ULL(30)
 #define UCSI_ENABLE_NTFY_ERROR			BIT_ULL(31)
 #define UCSI_ENABLE_NTFY_SINK_PATH_STS_CHANGE	BIT_ULL(32)
-#define UCSI_ENABLE_NTFY_ALL			0xdbe70000
+#define UCSI_ENABLE_NTFY_ALL			0xdbef0000
 
 /* SET_UOR command bits */
 #define UCSI_SET_UOR_ROLE(_r_)		(((_r_) == TYPEC_HOST ? 1 : 2) << 23)
