@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b99d90e9_a461646b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 84
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-17T08:00:54Z",
+      "side": 1,
+      "message": "1) rebase to CL:6596630\n2) edp: fix unresolved comments: CL:6253457, CL:6595992\n3) jpeg: add dt-binding documents: CL:6651106, CL:6651107\n4) xhci: fix unresolved comments: CL:6140069\n5) i2c: fix unresolved comments: CL:6595992\n6) scp: fix unresolved comments: CL:6414332, CL:6414551\n7) vdec: remove hack patch: CL:6591041",
+      "revId": "e66450a9240a78edc6615098ef15c50b50502dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
