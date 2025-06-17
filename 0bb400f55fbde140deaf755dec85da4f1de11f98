@@ -109,6 +109,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74c82322_ef3c5e06",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-06-17T06:38:40Z",
+      "side": 1,
+      "message": "Will follow up in CL:6619952.",
+      "parentUuid": "75bde686_44881b07",
+      "revId": "0bb400f55fbde140deaf755dec85da4f1de11f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0d2e8a2_b9f5976d",
@@ -170,6 +188,30 @@
       "side": 1,
       "message": "Got it, thanks for providing that upstream information~\n```\n-\tdrm-\u003emode_config.min_width \u003d 64;\n-\tdrm-\u003emode_config.min_height \u003d 64;\n+\tdrm-\u003emode_config.min_width \u003d 1;\n+\tdrm-\u003emode_config.min_height \u003d 1;\n```\nThis change would break other SoC settings, so that makes sense.\n\nThe fix patch CL:6619952 has sent. Thank you very much.",
       "parentUuid": "29d0d067_29231711",
+      "range": {
+        "startLine": 492,
+        "startChar": 0,
+        "endLine": 539,
+        "endChar": 0
+      },
+      "revId": "0bb400f55fbde140deaf755dec85da4f1de11f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf8d686c_cfd203bf",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-06-17T06:38:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b302575_ad5393b3",
       "range": {
         "startLine": 492,
         "startChar": 0,
