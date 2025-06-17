@@ -16,6 +16,23 @@
       "message": "1) rebase to CL:6596630\n2) edp: fix unresolved comments: CL:6253457, CL:6595992\n3) jpeg: add dt-binding documents: CL:6651106, CL:6651107\n4) xhci: fix unresolved comments: CL:6140069\n5) i2c: fix unresolved comments: CL:6595992\n6) scp: fix unresolved comments: CL:6414332, CL:6414551\n7) vdec: remove hack patch: CL:6591041",
       "revId": "e66450a9240a78edc6615098ef15c50b50502dbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7244f64_0de78b9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 84
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2025-06-17T08:46:23Z",
+      "side": 1,
+      "message": "Hi Sirius,\nWe need your help to squash CL:6646486 into CL:6601354.",
+      "revId": "e66450a9240a78edc6615098ef15c50b50502dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
