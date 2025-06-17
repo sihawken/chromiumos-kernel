@@ -16,6 +16,23 @@
       "message": "## patch set 83\n1) rebase to CL:6643410\n2) venc: fix commit CL:6419234\n3) cpufreq: fix unresolved comments: CL:6566510\n4) mmsys: fix unresolved comments: CL:6181829",
       "revId": "0f8f8d8476630ae317a341d7ccc9ce5af6b0f776",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ca1146f_c27dc6ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 83
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3660090
+      },
+      "writtenOn": "2025-06-17T07:41:35Z",
+      "side": 1,
+      "message": "Hi Sirius, \nPlease help to add CL:6622849. Thanks!",
+      "revId": "0f8f8d8476630ae317a341d7ccc9ce5af6b0f776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
