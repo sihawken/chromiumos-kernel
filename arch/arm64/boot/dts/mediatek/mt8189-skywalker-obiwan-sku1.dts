@@ -6,9 +6,9 @@
 #include "mt8189-skywalker-obiwan.dtsi"
 
 / {
-	model = "Google Obiwan sku1 board";
-	compatible = "google,obiwan-sku1", "google,obiwan",
-		     "mediatek,mt8189";
+	model = "Google Obiwan sku1/7 board";
+	compatible = "google,obiwan-sku1", "google,obiwan-sku7",
+		     "google,obiwan", "mediatek,mt8189";
 };
 
 &ap_i2c_tchscr {
