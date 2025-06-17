@@ -52,6 +52,24 @@
       "parentUuid": "03308432_7930a9dc",
       "revId": "bea67f775de5140516deedf76d609717dc898036",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6051e849_217da6e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2025-06-17T22:01:19Z",
+      "side": 1,
+      "message": "`UINTPTR_MAX` was the sentinel value we used to signify a shared effect, right?  It\u0027s userspace\u0027s job to upload the effects for click and release, as well as all of the other effects it wants to use, and this is handled by `hid_haptic_upload_effect`.\n\n`input_ff_upload` here is calling `hid_haptic_upload_effect` indirectly, but in this case with the sentinel file that marks this as a shared effect.",
+      "parentUuid": "d14f9b0b_45b51244",
+      "revId": "bea67f775de5140516deedf76d609717dc898036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
