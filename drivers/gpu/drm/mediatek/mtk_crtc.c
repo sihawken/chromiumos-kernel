@@ -8,6 +8,7 @@
 #include <linux/mailbox_controller.h>
 #include <linux/of.h>
 #include <linux/pm_runtime.h>
+#include <linux/sched/clock.h>
 #include <linux/soc/mediatek/mtk-dpc.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
 #include <linux/soc/mediatek/mtk-mmsys.h>
@@ -106,6 +107,8 @@ struct mtk_crtc {
 	bool				sec_on;
 	/* QoS setting*/
 	struct mtk_crtc_qos_ctx		*qos_ctx;
+
+	unsigned long			flush_ts;
 };
 
 struct mtk_crtc_state {
@@ -138,10 +141,12 @@ static inline struct mtk_crtc_state *to_mtk_crtc_state(struct drm_crtc_state *s)
 static void mtk_crtc_finish_page_flip(struct mtk_crtc *mtk_crtc)
 {
 	struct drm_crtc *crtc = &mtk_crtc->base;
-	unsigned long flags;
+	unsigned long flags, ts;
 
 	if (mtk_crtc->event) {
 		spin_lock_irqsave(&crtc->dev->event_lock, flags);
+		ts = sched_clock();
+		pr_info("%s %d: ts=%lu, diff=%lu ms\n", __func__, __LINE__, ts, (ts - mtk_crtc->flush_ts) / 1000000);
 		drm_crtc_send_vblank_event(crtc, mtk_crtc->event);
 		drm_crtc_vblank_put(crtc);
 		mtk_crtc->event = NULL;
@@ -151,7 +156,12 @@ static void mtk_crtc_finish_page_flip(struct mtk_crtc *mtk_crtc)
 
 static void mtk_drm_finish_page_flip(struct mtk_crtc *mtk_crtc)
 {
-	unsigned long flags;
+	unsigned long flags, ts = sched_clock();
+
+	if (ts - mtk_crtc->flush_ts > 0)
+		pr_info("%s %d: ts=%lu, diff=%lu ms\n", __func__, __LINE__, ts, (ts - mtk_crtc->flush_ts) / 1000000);
+	else
+		pr_info("%s %d: ts=%lu, diff=-%lu ms\n", __func__, __LINE__, ts, (mtk_crtc->flush_ts - ts) / 1000000);
 
 	drm_crtc_handle_vblank(&mtk_crtc->base);
 
@@ -739,7 +749,16 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 	unsigned int i;
 	unsigned long flags;
 	bool is_secure = (data->pkt && data->pkt->sec_data);
+	unsigned long ts = sched_clock();
 
+	if (is_secure)
+		mtk_crtc = container_of(cmdq_cl, struct mtk_crtc, sec_cmdq_client);
+	else
+		mtk_crtc = container_of(cmdq_cl, struct mtk_crtc, cmdq_client);
+
+	pr_info("%s %d: ts=%lu, diff=%lu ms, sta=%d, needs_vblank=%d, pending_planes=%d, pending_async_planes=%d\n",
+		__func__, __LINE__, ts, (ts - mtk_crtc->flush_ts) / 1000000, data->sta, mtk_crtc->pending_needs_vblank,
+		mtk_crtc->pending_planes, mtk_crtc->pending_async_planes);
 	if (data->sta < 0) {
 		if (is_secure) {
 			mtk_drm_cmdq_pkt_destroy(data->pkt);
@@ -747,11 +766,6 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 		}
 		return;
 	}
-
-	if (is_secure)
-		mtk_crtc = container_of(cmdq_cl, struct mtk_crtc, sec_cmdq_client);
-	else
-		mtk_crtc = container_of(cmdq_cl, struct mtk_crtc, cmdq_client);
 
 	state = to_mtk_crtc_state(mtk_crtc->base.state);
 
@@ -1185,7 +1199,7 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 			goto update_config_err;
 		}
 		sec_data = (struct cmdq_sec_data *)cmdq_handle->sec_data;
-		sec_data->needs_vblank = needs_vblank;
+  		sec_data->needs_vblank = needs_vblank;
 
 		cmdq_client = mtk_crtc->sec_cmdq_client;
 	} else if (mtk_crtc->cmdq_client.chan) {
@@ -1223,6 +1237,10 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 		mtk_crtc->config_updating = false;
 		spin_unlock_irqrestore(&mtk_crtc->config_lock, flags);
 
+		mtk_crtc->flush_ts = sched_clock();
+		pr_info("%s %d: ts=%lu, needs_vblank=%d, pending_planes=%d, pending_async_planes=%d\n",
+			__func__, __LINE__, mtk_crtc->flush_ts, mtk_crtc->pending_needs_vblank,
+			pending_planes, pending_async_planes);
 		mbox_send_message(cmdq_client.chan, cmdq_handle);
 		mbox_client_txdone(cmdq_client.chan, 0);
 		goto update_config_out;
