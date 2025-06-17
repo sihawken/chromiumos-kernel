@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4774ea_4a0229b6",
+        "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 7259,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-06-17T09:18:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "76ef3113_2028e4c5",
+      "revId": "a8576dceeb4c622dca2a17a4d136b140b786c23d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ed8e994_952101f3",
