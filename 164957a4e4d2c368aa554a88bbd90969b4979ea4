@@ -46,6 +46,30 @@
       },
       "revId": "164957a4e4d2c368aa554a88bbd90969b4979ea4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0ece7a_e788ab91",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 65
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-18T03:23:00Z",
+      "side": 1,
+      "message": "The alignment is still not fixed.",
+      "parentUuid": "1c9bfd9c_5d5fd5e2",
+      "range": {
+        "startLine": 880,
+        "startChar": 3,
+        "endLine": 883,
+        "endChar": 22
+      },
+      "revId": "164957a4e4d2c368aa554a88bbd90969b4979ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
