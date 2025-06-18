@@ -333,6 +333,7 @@ static int skl_int3472_discrete_probe(struct platform_device *pdev)
 
 static const struct acpi_device_id int3472_device_id[] = {
 	{ "INT3472", 0 },
+	{ "INT346F", 0 },
 	{ }
 };
 MODULE_DEVICE_TABLE(acpi, int3472_device_id);

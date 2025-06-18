@@ -63,6 +63,8 @@ static const struct ipu_sensor_config ipu_supported_sensors[] = {
 	IPU_SENSOR_CONFIG("OVTIDB10", 1, 560000000),
 	/* GalaxyCore GC0310 */
 	IPU_SENSOR_CONFIG("INT0310", 0),
+	/* Omnivision OV13858 */
+	IPU_SENSOR_CONFIG("OVTID858", 1, 19200000),
 };
 
 static const struct ipu_property_names prop_names = {
