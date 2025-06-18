@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72a0b90d_d193f9b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2025-06-18T04:46:55Z",
+      "side": 1,
+      "message": "Thanks, Yunfei. Are you able to mark this as verified?",
+      "revId": "fcaa5b71a974b16bbc0236fc4f8c892c0388dd1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
