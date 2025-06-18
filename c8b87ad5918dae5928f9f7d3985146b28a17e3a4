@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f82c131d_5f3b3952",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 85
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-18T13:29:48Z",
+      "side": 1,
+      "message": "## patch set 85\n1) rebase to CL:6562602\n2) IT61620: squash CL:6622849 into CL:6232441\n3) audio: squash CL:6646486 into CL:6601354 and CL:6171911\n4) dts: refactor obiwan and quigon dts:\nsquash CL:6649405 and CL:6654317 into CL:6467189\n5) fix conflict issues: CL:6549799, CL:6601354\n6) drm/edp: squash CL:6654279 into CL:6615301\n7) battery: squash CL:6646985 into CL:6601354.\n8) thermal: modify thermal zone CL:6140078\n9) dp: refactor CL:6450826, CL:6299680, CL:6253460\n10) venc/vdec: refactor CL:6420113, CL:6419233, CL:6419234\n11) vcodec: remove support HEVC: CL:6419232\n12) vcodec: fix media device node number: CL:6651673\n13) audio: fix unresolved comments:\nCL:6390016, CL:6390015, CL:6171911, CL:6390018\n14) emmc: fix unresolved comments: CL:6611918, CL:6654701\n15) gpu/clk: enable auto reparent CL:6140057\n16) gpu/clk: remove hack patch CL:6332830, CL:6332831",
+      "revId": "c8b87ad5918dae5928f9f7d3985146b28a17e3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
