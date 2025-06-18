@@ -5980,12 +5980,7 @@ static irqreturn_t mtk_dp_hpd_event_thread_v2(int hpd, void *dev)
 			drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] HPD_CON\n");
 
 			if (mtk_dp->enable_2c_feature) {
-				drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] Wait mux_set to complete\n");
-				if (wait_for_completion_timeout(&mtk_dp->mux_completion,
-							    msecs_to_jiffies(1000)) == 0)
-					drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] mux_set timeout\n");
-				else
-					drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] mux_set completed\n");
+				mtk_dp->phy_flip_enable = !!gpiod_get_value_cansleep(mtk_dp->phy_flip_pin);
 			}
 
 			mtk_dp_init_property_v2(mtk_dp);
@@ -6609,6 +6604,11 @@ static int mtk_drm_dp_probe_v2(struct platform_device *pdev)
 		mutex_init(&mtk_dp->typec_selector_lock);
 		init_completion(&mtk_dp->mux_completion);
 		mtk_dp->enable_2c_feature = true;
+		mtk_dp->phy_flip_pin = devm_gpiod_get(dev, "phy-flip", GPIOD_ASIS);
+		if (IS_ERR(mtk_dp->phy_flip_pin)) {
+			mtk_dp_typec_unregister_switches(mtk_dp);
+			return PTR_ERR(mtk_dp->phy_flip_pin);
+		}
 		dev_dbg(mtk_dp->dev, "[DPTX] 2c_feature enabled\n");
 	}
 

@@ -559,6 +559,7 @@ struct mtk_dp {
 	struct mtk_dp_typec_port_data *typec_ports;
 	int num_typec_switches;
 	struct completion mux_completion;
+	struct gpio_desc *phy_flip_pin;
 	bool enable_2c_feature;
 	struct dp_cts_auto_req cts_req;
 };

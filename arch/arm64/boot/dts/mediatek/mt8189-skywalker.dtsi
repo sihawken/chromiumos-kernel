@@ -261,6 +261,8 @@ pp3300_tchscr_x: &mt6359_vcn33_1_bt_ldo_reg {
 	pinctrl-names = "default";
 	pinctrl-0 = <&dp_hpd_pins>;
 
+	phy-flip-gpios = <&cros_ec 7 GPIO_ACTIVE_HIGH>;
+
 	status = "okay";
 
 	ports {
@@ -579,6 +581,9 @@ ap_i2c_tchpad: &i2c7 {
 		pinctrl-names = "default";
 		pinctrl-0 = <&ec_int_pins>;
 		spi-max-frequency = <3000000>;
+
+		#gpio-cells = <2>;
+		gpio-controller;
 
 		i2c_tunnel: i2c-tunnel {
 			compatible = "google,cros-ec-i2c-tunnel";
