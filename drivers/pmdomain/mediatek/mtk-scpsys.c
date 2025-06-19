@@ -231,6 +231,7 @@ struct scp_domain {
 	struct regmap *hwv_regmap;
 	bool rtff_flag;
 	bool boot_status;
+	bool is_on;
 };
 
 struct scp_ctrl_reg {
@@ -683,6 +684,7 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
 	if (ret < 0)
 		goto err_pwr_ack;
 
+	scpd->is_on = true;
 	return 0;
 
 err_pwr_ack:
@@ -794,6 +796,7 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 	if (ret < 0)
 		goto out;
 
+	scpd->is_on = false;
 	return 0;
 
 out:
