@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c079340_241d2cb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549312
+      },
+      "writtenOn": "2025-06-20T01:08:03Z",
+      "side": 1,
+      "message": "https://gerrit.mediatek.inc/c/cros/chromiumos/third_party/kernel/+/10786392\nhttps://gerrit.mediatek.inc/c/cros/chromiumos/third_party/kernel/+/10786383",
+      "revId": "42ab70102de64ba608896bcada7e8254a3820f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
