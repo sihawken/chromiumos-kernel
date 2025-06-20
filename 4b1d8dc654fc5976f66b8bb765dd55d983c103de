@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47d74fd9_b6e57e00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 86
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-20T07:28:33Z",
+      "side": 1,
+      "message": "p86 cannot bootup. please do not use this patch set version",
+      "revId": "4b1d8dc654fc5976f66b8bb765dd55d983c103de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7663b7a6_eacab1b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 86
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-20T07:28:33Z",
+      "side": 1,
+      "message": "p86 cannot bootup. please do not use this patch set version",
+      "revId": "4b1d8dc654fc5976f66b8bb765dd55d983c103de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
