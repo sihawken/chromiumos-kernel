@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e668b4c_55244889",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 87
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-20T08:01:00Z",
+      "side": 1,
+      "message": "## patch set 87\n1) rebase to CL:6651186\n2) touch: squash CL:6642739 into CL:6467189\n3) iommu/smi: Add comments for smi larb11 clk\nsquash CL:6395656 into CL:6140051\n4) drop CL:6450826 and add CL:6656081 and CL:6656083. Also,\nsquash CL:6656082 into CL:6171911\n5) emmc: enable HS400, squash CL:6656389 into CL:6601354.",
+      "revId": "3e55aac996deef53f8ea0432ff68ee4989448759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
