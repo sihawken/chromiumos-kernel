@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcdbc77e_0ba44911",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 89
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-20T08:40:44Z",
+      "side": 1,
+      "message": "## patch set 89\n1) rebase to CL:6651186\n2) dp: Support phy flip feature, add CL:6656081\n3) dp: remove test tool CL:6482688\n4) dsi: fix issue, CL:6578984",
+      "revId": "d25dc923fddef0ad752c86631c4579abbf3f6542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
