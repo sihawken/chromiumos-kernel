@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d68f6919_ea14d457",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 88
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-20T08:19:35Z",
+      "side": 1,
+      "message": "## patch set 88\n1) rebase to CL:6651186\n2) anakin: squash CL:6656091 into CL:6601354.",
+      "revId": "f78d8cbdc888d38c2e5c9593dac5f56d5ef17afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
