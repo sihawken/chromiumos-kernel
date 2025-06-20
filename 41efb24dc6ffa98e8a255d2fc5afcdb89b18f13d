@@ -16,6 +16,24 @@
       "message": "Please provide dt-binging files to describe this device.",
       "revId": "41efb24dc6ffa98e8a255d2fc5afcdb89b18f13d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cc59fd1_72de2ce9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 2883,
+      "author": {
+        "id": 1549312
+      },
+      "writtenOn": "2025-06-20T01:09:11Z",
+      "side": 1,
+      "message": "https://gerrit.mediatek.inc/c/cros/chromiumos/third_party/kernel/+/10786392\nhttps://gerrit.mediatek.inc/c/cros/chromiumos/third_party/kernel/+/10786383",
+      "parentUuid": "2d3ed4ab_8e2cd5a9",
+      "revId": "41efb24dc6ffa98e8a255d2fc5afcdb89b18f13d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
