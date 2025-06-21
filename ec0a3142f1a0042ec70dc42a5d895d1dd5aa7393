@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e18d0694_3ac85254",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-06-21T09:31:35Z",
+      "side": 1,
+      "message": "DEFER is not good. Will implement a simpler retry.",
+      "revId": "ec0a3142f1a0042ec70dc42a5d895d1dd5aa7393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
