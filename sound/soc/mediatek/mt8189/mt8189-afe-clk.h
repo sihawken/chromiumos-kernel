@@ -16,6 +16,36 @@
 /* apll2 tuner default value + 1*/
 #define APLL2_TUNER_CON0_VALUE 0x78fd5265
 
+#define AP_PLL_CON3 0x000c
+#define PLLEN_ALL 0x0070
+
+#define APLL1_CON0 0x0334
+#define APLL1_CON1 0x0338
+#define APLL1_CON2 0x033c
+#define APLL1_CON4 0x0344
+
+#define APLL2_CON0 0x0348
+#define APLL2_CON1 0x034c
+#define APLL2_CON2 0x0350
+#define APLL2_CON4 0x0358
+
+#define CLK_CFG_6 0x0070
+#define CLK_CFG_7 0x0080
+#define CLK_CFG_9 0x00a0
+#define CLK_CFG_10 0x00b0
+#define CLK_CFG_11 0x00c0
+#define CLK_CFG_12 0x00d0
+#define CLK_CFG_13 0x00e0
+#define CLK_CFG_UPDATE 0x004
+#define CLK_CFG_UPDATE1 0x008
+
+#define CLK_AUDDIV_0 0x0320
+#define CLK_AUDDIV_1 0x0324
+#define CLK_AUDDIV_2 0x0328
+#define CLK_AUDDIV_3 0x0334
+#define CLK_AUDDIV_4 0x0338
+#define CLK_AUDDIV_5 0x033c
+
 /* APLL */
 #define APLL1_W_NAME "APLL1"
 #define APLL2_W_NAME "APLL2"
