@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d307f1f_c65f0a47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-06-23T05:55:20Z",
+      "side": 1,
+      "message": "It\u0027s a bit weird that the bug has been closed while we\u0027re still trying to submit fixes.",
+      "revId": "0840022b467f90ea87f888c473956fb36ded0f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e47ebf6_fc93c612",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-06-23T05:55:20Z",
+      "side": 1,
+      "message": "JFYI, this CL doesn\u0027t build-time depend on https://crrev.com/c/6658693.",
+      "revId": "0840022b467f90ea87f888c473956fb36ded0f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ffc30f96_6c311be3",
@@ -14,6 +48,23 @@
       "writtenOn": "2025-06-21T10:17:06Z",
       "side": 1,
       "message": "Will submit a upstream patch next week.",
+      "revId": "0840022b467f90ea87f888c473956fb36ded0f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d68ba44_306ba8b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-06-23T05:55:20Z",
+      "side": 1,
+      "message": "Makes sense. Send to upstream?",
       "revId": "0840022b467f90ea87f888c473956fb36ded0f4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
