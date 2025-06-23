@@ -741,6 +741,8 @@ static int cros_ec_spi_probe(struct spi_device *spi)
 	struct cros_ec_spi *ec_spi;
 	int err;
 
+	return 0;
+
 	spi->rt = true;
 	err = spi_setup(spi);
 	if (err < 0)

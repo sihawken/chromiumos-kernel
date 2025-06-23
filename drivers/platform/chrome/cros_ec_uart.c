@@ -257,6 +257,8 @@ static int cros_ec_uart_probe(struct serdev_device *serdev)
 	struct cros_ec_uart *ec_uart;
 	int ret;
 
+	return 0;
+
 	ec_uart = devm_kzalloc(dev, sizeof(*ec_uart), GFP_KERNEL);
 	if (!ec_uart)
 		return -ENOMEM;
