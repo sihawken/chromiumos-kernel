@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c10f54_200ec771",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3703,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-06-23T05:41:26Z",
+      "side": 1,
+      "message": "nit: missing one tab indent.",
+      "revId": "b1643b8826a162876ed7ddf3fc1689ca8984ebcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc21b703_39d33832",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3712,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-06-23T05:41:26Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tset_dsc_decompression_flag_v2(aux, DP_DECOMPRESSION_EN, mtk_dp-\u003edsc_enable[encoder_id]);\n```",
+      "range": {
+        "startLine": 3712,
+        "startChar": 32,
+        "endLine": 3712,
+        "endChar": 44
+      },
+      "revId": "b1643b8826a162876ed7ddf3fc1689ca8984ebcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
