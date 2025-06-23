@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d9705ae_de064954",
+        "filename": "drivers/hid/hid-haptic.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1573387
+      },
+      "writtenOn": "2025-06-23T20:03:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "055aefdb_c4f71c7b",
+      "revId": "fbefe218d48ba7f404a4db5d1d6a1436d8d6ff3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fa9e1e9_b2ac8ef1",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-17T22:17:04Z",
       "side": 1,
       "message": "This can probably also be removed, and remove the special handling in mt-multitouch.",
+      "revId": "fbefe218d48ba7f404a4db5d1d6a1436d8d6ff3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0036b8e0_ca110748",
+        "filename": "drivers/hid/hid-haptic.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1573387
+      },
+      "writtenOn": "2025-06-23T20:03:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fa9e1e9_b2ac8ef1",
       "revId": "fbefe218d48ba7f404a4db5d1d6a1436d8d6ff3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
