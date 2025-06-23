@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc73ae01_62472943",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-06-23T06:07:27Z",
+      "side": 1,
+      "message": "reopened.",
+      "parentUuid": "9d307f1f_c65f0a47",
+      "revId": "0840022b467f90ea87f888c473956fb36ded0f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e47ebf6_fc93c612",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-23T05:55:20Z",
       "side": 1,
       "message": "JFYI, this CL doesn\u0027t build-time depend on https://crrev.com/c/6658693.",
+      "revId": "0840022b467f90ea87f888c473956fb36ded0f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24bc9d2f_96e8bc40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-06-23T06:07:27Z",
+      "side": 1,
+      "message": "Correct: but the fix is in 2 part: ISH/EC to report the sensor is not initialized yet, and kernel to retry until the ISH/EC reaches a final decision (working or broken).",
+      "parentUuid": "6e47ebf6_fc93c612",
       "revId": "0840022b467f90ea87f888c473956fb36ded0f4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
