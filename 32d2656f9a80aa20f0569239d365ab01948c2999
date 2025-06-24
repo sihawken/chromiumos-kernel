@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f4748fe_46a6fa49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 90
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-24T08:36:04Z",
+      "side": 1,
+      "message": "## patch set 90\n1) rebase to CL:6654209\n2) ufs: Remove RG mt6359_vufs_ldo_reg always-on setting\nCL:6140070\n3) vcodec: refactor: CL:6419234\n4) xhci: add hack patch: CL:6654583\n5) vcodec: fix commit msg: CL:6538507\n6) dp: fix s/r dp issue: CL:6253460, CL:6299680, CL:6595992\n7) spi-nor: add patch CL:6666680\n8) spi-nor: add axi_h node for mt8189: CL:6140066",
+      "revId": "32d2656f9a80aa20f0569239d365ab01948c2999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
