@@ -155,6 +155,8 @@
 #define REG_3290_DP_ENCODER1_P0								(0x3290)
 #define REG_32A0_DP_ENCODER1_P0								(0x32a0)
 #define REG_32A4_DP_ENCODER1_P0								(0x32a4)
+#define REG_32E8_DP_ENCODER1_P0								(0x32e8)
+#define REG_32EC_DP_ENCODER1_P0								(0x32ec)
 #define REG_3300_DP_ENCODER1_P0								(0x3300)
 #define REG_3304_DP_ENCODER1_P0								(0x3304)
 #define REG_3308_DP_ENCODER1_P0								(0x3308)
@@ -169,6 +171,7 @@
 #define REG_3374_DP_ENCODER1_P0								(0x3374)
 #define REG_33C8_DP_ENCODER1_P0								(0x33c8)
 #define REG_33D0_DP_ENCODER1_P0								(0x33d0)
+#define REG_33EC_DP_ENCODER1_P0								(0x33ec)
 #define REG_33F0_DP_ENCODER1_P0								(0x33f0)
 #define REG_33F4_DP_ENCODER1_P0								(0x33f4)
 

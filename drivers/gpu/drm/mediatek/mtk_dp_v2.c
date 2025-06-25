@@ -2149,9 +2149,6 @@ void mtk_dp_audio_pg_enable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 	WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
 			 AUDIO_8CH_SEL_DP_ENCODER0_P0_FLDMASK,
 			 AUDIO_8CH_SEL_DP_ENCODER0_P0_FLDMASK);
-	WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
-			 AU_EN_DP_ENCODER0_P0_FLDMASK,
-			 AU_EN_DP_ENCODER0_P0_FLDMASK);
 	WRITE_2BYTE_MASK(mtk_dp, REG_3040_DP_ENCODER0_P0 + reg_offset,
 			 AUDIO_16CH_SEL_DP_ENCODER0_P0_FLDMASK,
 			 AUDIO_16CH_SEL_DP_ENCODER0_P0_FLDMASK);
@@ -5332,6 +5329,8 @@ static int mtk_dp_audio_hw_params_v2(struct device *dev, void *data,
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
 	enum dp_encoder_id encoder_id;
 
+	dev_err(mtk_dp->dev, "macshen mtk_dp_audio_hw_params_v2\n");
+
 	for (encoder_id = 0; encoder_id < mtk_dp->data->encoder_num; encoder_id++) {
 		mtk_dp->info[encoder_id].audio_cur_cfg.channels = params->cea.channels;
 		mtk_dp->info[encoder_id].audio_cur_cfg.word_length_bits = params->sample_width;
@@ -5348,6 +5347,10 @@ static int mtk_dp_audio_startup_v2(struct device *dev, void *data)
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
 	enum dp_encoder_id encoder_id;
 
+	dev_err(mtk_dp->dev, "macshen mtk_dp_audio_startup_v2\n");
+
+	return 0;
+
 	for (encoder_id = 0; encoder_id < mtk_dp->data->encoder_num; encoder_id++)
 		mtk_dp_audio_mute_v2(mtk_dp, encoder_id, false);
 
@@ -5359,6 +5362,8 @@ static void mtk_dp_audio_shutdown_v2(struct device *dev, void *data)
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
 	enum dp_encoder_id encoder_id;
 
+	dev_err(mtk_dp->dev, "macshen mtk_dp_audio_shutdown_v2\n");
+
 	for (encoder_id = 0; encoder_id < mtk_dp->data->encoder_num; encoder_id++)
 		mtk_dp_audio_mute_v2(mtk_dp, encoder_id, true);
 }
@@ -5369,6 +5374,8 @@ static int mtk_dp_audio_get_eld_v2(struct device *dev, void *data, uint8_t *buf,
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
 	int con_id = -ENODEV;
 	u8 i, encoder_id;
+
+	dev_err(mtk_dp->dev, "macshen mtk_dp_audio_get_eld_v2\n");
 
 	if (!mtk_dp->mst_enable) {
 		con_id = DP_FIRST_CON;
@@ -5406,6 +5413,8 @@ static int mtk_dp_audio_hook_plugged_cb_v2(struct device *dev, void *data,
 {
 	struct mtk_dp *mtk_dp = data;
 
+	dev_err(mtk_dp->dev, "macshen mtk_dp_audio_hook_plugged_cb_v2\n");
+
 	mutex_lock(&mtk_dp->update_plugged_status_lock);
 	mtk_dp->plugged_cb = fn;
 	mtk_dp->codec_dev = codec_dev;
@@ -5416,12 +5425,84 @@ static int mtk_dp_audio_hook_plugged_cb_v2(struct device *dev, void *data,
 	return 0;
 }
 
+static void mtk_dp_audio_trigger_work(struct work_struct *work)
+{
+	struct mtk_dp *mtk_dp = container_of(work, struct mtk_dp, audio_work);
+	enum dp_encoder_id encoder_id;
+	u32 reg_offset;
+	u32 audio_sram;
+	u32 write_status_0_1;
+	u32 write_status_2_3;
+	u32 try;
+
+	dev_err(mtk_dp->dev, "macshen [DPTX] mtk_dp_audio_trigger_work go\n");
+
+	for (encoder_id = 0; encoder_id < DP_ENCODER_NUM; encoder_id++) {
+		reg_offset = DP_REG_OFFSET(encoder_id);
+		try = 0;
+
+		mtk_dp_audio_mute_v2(mtk_dp, encoder_id, true);
+
+		do {
+			WRITE_BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
+				AU_EN_DP_ENCODER0_P0_FLDMASK, AU_EN_DP_ENCODER0_P0_FLDMASK);
+			udelay(50);
+			WRITE_BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
+				0x0, AU_EN_DP_ENCODER0_P0_FLDMASK);
+
+			dev_err(mtk_dp->dev, "macshen [%d] 0x3088:0x%x [6:%d]\n", encoder_id,
+				READ_2BYTE(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset),
+				!!(READ_2BYTE(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset) & BIT(6)));
+
+			WRITE_2BYTE_MASK(mtk_dp, REG_33EC_DP_ENCODER1_P0 + reg_offset, BIT(12), BIT(12));
+			udelay(20);
+			WRITE_2BYTE_MASK(mtk_dp, REG_33EC_DP_ENCODER1_P0 + reg_offset, 0, BIT(12));
+
+			WRITE_2BYTE_MASK(mtk_dp, REG_33F0_DP_ENCODER1_P0 + reg_offset, BIT(9), BIT(9));
+			udelay(20);
+			WRITE_2BYTE_MASK(mtk_dp, REG_33F0_DP_ENCODER1_P0 + reg_offset, 0x0, BIT(9));
+
+			udelay(200);
+
+			audio_sram = READ_2BYTE(mtk_dp, REG_33EC_DP_ENCODER1_P0 + reg_offset);
+			write_status_0_1 = READ_2BYTE(mtk_dp, REG_32E8_DP_ENCODER1_P0 + reg_offset) & GENMASK(15, 0);
+			write_status_2_3 = READ_2BYTE(mtk_dp, REG_32EC_DP_ENCODER1_P0 + reg_offset) & GENMASK(15, 0);
+
+			dev_err(mtk_dp->dev, "macshen Enc[%d] audio_sram:0x%x, full:%d, empty:%d\n", encoder_id,
+				audio_sram, !!(audio_sram & BIT(11)), !!(audio_sram & BIT(13)));
+
+			dev_err(mtk_dp->dev, "macshen Enc[%d] write_status, 0_1:0x%x, 2_3:0x%x, audio reset try:%d\n",
+				encoder_id, write_status_0_1, write_status_0_1, try);
+
+			try++;
+		} while((audio_sram & BIT(11) || !(audio_sram & BIT(13)) || (write_status_0_1 | write_status_2_3)) && try < 100);
+
+		mtk_dp_audio_mute_v2(mtk_dp, encoder_id, false);
+	}
+
+	dev_err(mtk_dp->dev, "macshen [DPTX] mtk_dp_audio_trigger_work done\n");
+}
+
+static int mtk_dp_audio_trigger(struct device *dev, int event)
+{
+	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
+	dev_err(mtk_dp->dev, "macshen [DPTX] mtk_dp_audio_trigger go:%d\n", event);
+
+	if (event)
+		schedule_work(&mtk_dp->audio_work);
+
+	dev_err(mtk_dp->dev, "macshen [DPTX] mtk_dp_audio_trigger done:%d\n", event);
+
+	return 0;
+}
+
 static const struct hdmi_codec_ops mtk_dp_audio_codec_ops = {
 	.hw_params = mtk_dp_audio_hw_params_v2,
 	.audio_startup = mtk_dp_audio_startup_v2,
 	.audio_shutdown = mtk_dp_audio_shutdown_v2,
 	.get_eld = mtk_dp_audio_get_eld_v2,
 	.hook_plugged_cb = mtk_dp_audio_hook_plugged_cb_v2,
+	.trigger = mtk_dp_audio_trigger,
 	.no_capture_mute = 1,
 };
 
@@ -6205,6 +6286,7 @@ static int mtk_drm_dp_probe_v2(struct platform_device *pdev)
 	INIT_WORK(&mtk_dp->hdcp_enable_work, mtk_dp_hdcp_enable_handle);
 	INIT_WORK(&mtk_dp->hdcp_disable_work, mtk_dp_hdcp_disable_handle);
 	INIT_WORK(&mtk_dp->prop_work, mtk_dp_hdcp_prop_work);
+	INIT_WORK(&mtk_dp->audio_work, mtk_dp_audio_trigger_work);
 	INIT_DELAYED_WORK(&mtk_dp->check_work, mtk_dp_hdcp_check_work);
 	mtk_dp->hdcp_workqueue = create_workqueue("mtk_dp_hdcp_work");
 	if (!mtk_dp->hdcp_workqueue) {
