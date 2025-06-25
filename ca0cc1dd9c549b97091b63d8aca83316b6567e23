@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2920a5b1_950445be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 91
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-25T13:23:39Z",
+      "side": 1,
+      "message": "## patch set 91\n1) rebase to CL:6619952\n2) ufs: remove hack patch: CL:6140084\n3) ufs: add backport patch: CL:6672369,CL:6672370\n4) dp: add audo test tool: CL:6482688\n5) dp: refactor CL:6253460, CL:6253457\n6) venc: fix commit msg: CL6419234\n7) scmi: add device node and config: CL:6672428, CL:6672429\n8) socinfo: support mt8189: CL:6671790\n9) pmdomain: fix unresolved comments:CL6140058\n10) clk: fix unresolved comments:CL6140057\n11) clk: refactor dts: CL:6140059\n12) efuse: refactor dts: CL:6140076\n13) fix conflict issues:\nCL:6140062, CL:6140065, CL:6140066, CL:6140070,\nCL:6326241, CL:6611918, CL:6149973, CL:6140080,\nCL:6414551, CL:6253457, CL:6382172, CL:6140069,\nCL:6140076, CL:6140078, CL:6253457\n14) audio: add hack patch to fix dp issue CL:6672430\n15) pmdomain: add hack patch CL:6369899",
+      "revId": "ca0cc1dd9c549b97091b63d8aca83316b6567e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
