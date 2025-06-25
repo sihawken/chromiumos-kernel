@@ -324,6 +324,108 @@ static int cros_typec_register_port_altmodes(struct cros_typec_data *typec,
 	return 0;
 }
 
+static int cros_typec_perform_role_swap(struct typec_port *port, int target_role, u8 swap_type)
+{
+	int ret;
+	int role;
+	struct ec_params_usb_pd_control req;
+	struct cros_typec_port *cros_port = NULL;
+	struct ec_response_usb_pd_control_v2 resp;
+	struct cros_typec_data *typec = typec_get_drvdata(port);
+
+	/* Must be at least v1 to support role swap. */
+	if (!typec->pd_ctrl_ver)
+		return -EOPNOTSUPP;
+
+	for (u32 port_num = 0; port_num < typec->num_ports; ++port_num) {
+		if (typec->ports[port_num]->port == port) {
+			cros_port = typec->ports[port_num];
+			break;
+		}
+	}
+
+	if (!cros_port) {
+		dev_err(typec->dev, "Given port is out of range.");
+		return -EINVAL;
+	}
+
+	mutex_lock(&cros_port->lock);
+
+	/* First query the state */
+	req.port = cros_port->port_num;
+	req.role = USB_PD_CTRL_ROLE_NO_CHANGE;
+	req.mux = USB_PD_CTRL_MUX_NO_CHANGE;
+	req.swap = USB_PD_CTRL_SWAP_NONE;
+
+	ret = cros_ec_cmd(typec->ec, typec->pd_ctrl_ver, EC_CMD_USB_PD_CONTROL,
+				&req, sizeof(req), &resp, sizeof(resp));
+	if (ret < 0) {
+		mutex_unlock(&cros_port->lock);
+		return ret;
+	}
+
+	switch (swap_type) {
+	case USB_PD_CTRL_SWAP_DATA:
+		role = (resp.role & PD_CTRL_RESP_ROLE_DATA) ? TYPEC_HOST :
+						TYPEC_DEVICE;
+		break;
+	case USB_PD_CTRL_SWAP_POWER:
+		role = (resp.role & PD_CTRL_RESP_ROLE_POWER) ? TYPEC_SOURCE :
+						TYPEC_SINK;
+		break;
+	default:
+		mutex_unlock(&cros_port->lock);
+		dev_warn(typec->dev, "Unsupported role swap type %d", swap_type);
+		return -ENOTSUPP;
+	}
+
+	if (role == target_role) {
+		mutex_unlock(&cros_port->lock);
+		return 0;
+	}
+
+	req.swap = swap_type;
+	ret = cros_ec_cmd(typec->ec, typec->pd_ctrl_ver, EC_CMD_USB_PD_CONTROL,
+				&req, sizeof(req), &resp, sizeof(resp));
+
+	if (ret < 0) {
+		mutex_unlock(&cros_port->lock);
+		return ret;
+	}
+
+	switch (swap_type) {
+	case USB_PD_CTRL_SWAP_DATA:
+		typec_set_data_role(port, resp.role & PD_CTRL_RESP_ROLE_DATA ?
+									TYPEC_HOST :
+									TYPEC_DEVICE);
+		break;
+	case USB_PD_CTRL_SWAP_POWER:
+		typec_set_pwr_role(port, resp.role & PD_CTRL_RESP_ROLE_POWER ?
+									TYPEC_SOURCE :
+									TYPEC_SINK);
+		break;
+	// Default case handled above
+	}
+
+	mutex_unlock(&cros_port->lock);
+	return 0;
+}
+
+static int cros_typec_dr_swap(struct typec_port *port, enum typec_data_role role)
+{
+	return cros_typec_perform_role_swap(port, role, USB_PD_CTRL_SWAP_DATA);
+}
+
+static int cros_typec_pr_swap(struct typec_port *port, enum typec_role role)
+{
+	return cros_typec_perform_role_swap(port, role, USB_PD_CTRL_SWAP_POWER);
+}
+
+static const struct typec_operations typec_ops = {
+	.dr_set = cros_typec_dr_swap,
+	.pr_set = cros_typec_pr_swap
+};
+
 static int cros_typec_init_ports(struct cros_typec_data *typec)
 {
 	struct device *dev = typec->dev;
@@ -378,6 +480,10 @@ static int cros_typec_init_ports(struct cros_typec_data *typec)
 		ret = cros_typec_parse_port_props(cap, fwnode, dev);
 		if (ret < 0)
 			goto unregister_ports;
+
+		/* Set supported port operations for this driver. */
+		cap->driver_data = typec;
+		cap->ops = &typec_ops;
 
 		cros_port->port = typec_register_port(dev, cap);
 		if (IS_ERR(cros_port->port)) {
