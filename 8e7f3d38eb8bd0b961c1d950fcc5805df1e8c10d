@@ -16,6 +16,23 @@
       "message": "Please also pick to chromeos-6.12.",
       "revId": "8e7f3d38eb8bd0b961c1d950fcc5805df1e8c10d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "190ace3b_1ce9703a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333748
+      },
+      "writtenOn": "2025-06-25T16:26:37Z",
+      "side": 1,
+      "message": "Verified on both Pujjolo and Uldrenite by partners.",
+      "revId": "8e7f3d38eb8bd0b961c1d950fcc5805df1e8c10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
