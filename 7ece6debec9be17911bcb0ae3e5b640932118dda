@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e8ab96f_6a6f52d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 92
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-26T09:02:02Z",
+      "side": 1,
+      "message": "## patch set 92\n1) rebase to CL:6525946\n2) pmu Add dts node CL:6677875\n3) watchdog: add dt-binding files: CL:6677674\n4) edp: refactor CL:6253420\n5) scp: fix unresolved comments: CL:6414332\n6) dapc: fix conflict issues: CL:6457150",
+      "revId": "7ece6debec9be17911bcb0ae3e5b640932118dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
