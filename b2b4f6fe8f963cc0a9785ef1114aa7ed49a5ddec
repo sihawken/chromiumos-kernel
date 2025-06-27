@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3722131f_2e30bc9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 93
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-27T08:25:52Z",
+      "side": 1,
+      "message": "## patch set 93\n1) rebase to CL:6525946\n2) pmdomain: remove hack patch: CL:6369899\n3) audio: squash CL:6672430 into CL:6390016\n4) clk/pmdomain:fix s/r fail issue: CL:6140057 and CL:6140058\n5) clk: update clkdbg patch CL:6331877\n6) dapc: fix unresolved comments: CL:6457150",
+      "revId": "b2b4f6fe8f963cc0a9785ef1114aa7ed49a5ddec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
