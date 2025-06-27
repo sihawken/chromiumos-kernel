@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d3b4bc4_f508a69a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2025-06-27T15:55:15Z",
+      "side": 1,
+      "message": "Please add the bug tracker that necessitates pulling this patch from upstream.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "fda1cb4d585cd92b3178f8921f5781b0c02c23e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
