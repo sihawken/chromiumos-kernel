@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d29a67_3582b448",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3727750
+      },
+      "writtenOn": "2025-06-27T08:20:18Z",
+      "side": 1,
+      "message": "Hi Knox,please help CR+2,thank you~",
+      "revId": "90667eb8ba8b8ce5bed7cf9da3b2fd7074b37ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
