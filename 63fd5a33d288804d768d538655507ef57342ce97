@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3188683b_0d692de9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2025-06-27T15:53:06Z",
+      "side": 1,
+      "message": "Please add the bug tracker that necessitates pulling this patch from upstream.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "63fd5a33d288804d768d538655507ef57342ce97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09d11d1d_f3f8db1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2025-06-27T15:53:06Z",
+      "side": 1,
+      "message": "corsola isn\u0027t on kernel 5.10, so this doesn\u0027t make sense.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "63fd5a33d288804d768d538655507ef57342ce97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
