@@ -7,5 +7,6 @@
 
 / {
 	model = "Google Yoda unprovisioned 0x7FFFFFFF/sku0 board";
-	compatible = "google,yoda-sku2147483647", "google,yoda-sku0", "google,yoda", "mediatek,mt8189";
+	compatible = "google,yoda-sku2147483647", "google,yoda-sku0", "google,yoda-sku1",
+	"google,yoda-sku2", "google,yoda-sku3", "google,yoda", "mediatek,mt8189";
 };
