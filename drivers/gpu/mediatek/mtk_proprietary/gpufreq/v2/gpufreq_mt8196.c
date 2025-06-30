@@ -54,6 +54,7 @@ static unsigned int __gpufreq_get_pll_fstack1(void);
 static int __gpufreq_init_platform_info(struct platform_device *pdev);
 static int __gpufreq_pdrv_probe(struct platform_device *pdev);
 static int __gpufreq_pdrv_remove(struct platform_device *pdev);
+static int __gpufreq_sema_ctrl(uint8_t ctl_type, uint8_t sema_id, uint8_t usr_bit);
 
 /**
  * ===============================================
@@ -113,6 +114,7 @@ static struct gpufreq_bus_tracker_info g_bus_slv_error[GPUFREQ_MAX_BUSTRK_NUM];
 static struct gpufreq_bus_tracker_info g_bus_slv_timeout[GPUFREQ_MAX_BUSTRK_NUM];
 static struct gpufreq_shared_status *g_shared_status;
 static DEFINE_MUTEX(gpufreq_lock);
+static void __iomem *sem_addr_array[GPUEB_SEMA_ID_NUM];
 
 static struct gpufreq_platform_fp platform_eb_fp = {
 	.dump_infra_status = __gpufreq_dump_infra_status,
@@ -124,6 +126,7 @@ static struct gpufreq_platform_fp platform_eb_fp = {
 	.get_core_num = __gpufreq_get_core_num,
 	.set_shared_status = __gpufreq_set_shared_status,
 	.set_mfgsys_config = __gpufreq_set_mfgsys_config,
+	.gpufreq_sema_ctrl = __gpufreq_sema_ctrl,
 };
 
 /**
@@ -1196,6 +1199,80 @@ static void __iomem *__gpufreq_of_ioremap(const char *node_name, int idx)
 	return base;
 }
 
+static int __gpufreq_sema_ctrl(uint8_t ctl_type, uint8_t sema_id, uint8_t usr_bit)
+{
+	int ret = 0;
+	void __iomem *sem_addr;
+	const uint32_t timeout = GPUEB_SEMA_TIMEOUT_US;
+	uint32_t ctl_val;
+	uint32_t ctl_key;
+	uint32_t ctl_mask;
+	uint32_t regval;
+
+	sem_addr = sem_addr_array[sema_id];
+	if (!sem_addr) {
+		ret = -EINVAL;
+		goto error;
+	}
+
+	if (ctl_type >= GPUEB_SEMA_CTL_NUM) {
+		ret = -EINVAL;
+		goto error;
+	}
+
+	if (sema_id >= GPUEB_SEMA_ID_NUM) {
+		ret = -EINVAL;
+		goto error;
+	}
+
+	if (usr_bit >= GPUEB_SEMA_USER_NUM) {
+		ret = -EINVAL;
+		goto error;
+	}
+
+	ctl_key = (ctl_type == GPUEB_SEMA_CTL_REL) ? GPUEB_SEMA_KEY_REL : GPUEB_SEMA_KEY_ACQ;
+	ctl_val =  ctl_key | BIT(usr_bit);
+	ctl_mask = BIT(usr_bit);
+
+	GPUFREQ_LOGI("@%s: bit:%u ctl_type:%u, ctl_val:%u, sem:%#x timeout:%u (enter)",
+		__func__, usr_bit, ctl_type, ctl_val, DRV_Reg32(sem_addr), timeout);
+
+	/* Return fail if semaphore currently not held by this user */
+	if (ctl_type == GPUEB_SEMA_CTL_REL && (gpueb_read_field(sem_addr, ctl_mask) == 0)) {
+		GPUFREQ_LOGE("@%s: RELEASE-ERROR bit:%u ctl_type:%u sem:%#x",
+		      __func__, usr_bit, ctl_type, DRV_Reg32(sem_addr));
+		ret = -EINVAL;
+		goto error;
+	}
+
+	DRV_WriteReg32(sem_addr, ctl_val);
+
+	/* No need to check register value for semaphore release:
+	 * need to consider other host may acquire hw sem right after release
+	 * register check may be fail but actually no error occurred
+	 */
+	if (ctl_type == GPUEB_SEMA_CTL_REL)
+		goto end;
+
+	if (gpueb_poll(sem_addr, regval, (regval & ctl_mask) == ctl_mask,
+			GPUEB_SEMA_POLL_DELAY_US, timeout)) {
+		GPUFREQ_LOGE("@%s: TIMEOUT bit:%u ctl_type:%u sem:%#x timeout:%u",
+		      __func__, usr_bit, ctl_type, DRV_Reg32(sem_addr), timeout);
+		ret = -EBUSY;
+		goto error;
+	}
+
+end:
+	GPUFREQ_LOGI("@%s: bit:%u ctl_type:%u sem:%#x timeout:%u (success)",
+		__func__, usr_bit, ctl_type, DRV_Reg32(sem_addr), timeout);
+
+	return 0;
+
+error:
+	return ret;
+}
+
+
 /* API: init reg base address and flavor config of the platform */
 static int __gpufreq_init_platform_info(struct platform_device *pdev)
 {
@@ -1600,6 +1677,11 @@ static int __gpufreq_pdrv_probe(struct platform_device *pdev)
 	g_gpufreq_ready = true;
 	GPUFREQ_LOGI("gpufreq platform driver probe done");
 
+	platform_set_drvdata(pdev, &g_gpufreq_ready);
+
+	/* GPUEB Semaphore */
+	sem_addr_array[GPUEB_SEMA_ID_M0] = GPUEB_SEMA_M0_ADDR;
+	sem_addr_array[GPUEB_SEMA_ID_M1] = GPUEB_SEMA_M1_ADDR;
 done:
 	return ret;
 }

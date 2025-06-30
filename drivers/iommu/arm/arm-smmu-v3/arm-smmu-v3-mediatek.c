@@ -10,6 +10,7 @@
 #include <linux/of.h>
 #include <linux/of_address.h>
 #include <linux/of_platform.h>
+#include <linux/pm_runtime.h>
 
 #include "arm-smmu-v3.h"
 
@@ -488,6 +489,9 @@ static int mtk_smmu_power_get(struct arm_smmu_device *smmu)
 	    MTK_SMMU_HAS_FLAG(plat_data, SMMU_SKIP_PM_CLK))
 		return 0;
 
+	/* pm-domain power on */
+	pm_runtime_get(smmu->dev);
+
 	return mtk_smmu_pm_get(smmu->dev, plat_data->smmu_type);
 }
 
@@ -495,12 +499,18 @@ static int mtk_smmu_power_put(struct arm_smmu_device *smmu)
 {
 	struct mtk_smmu_v3 *mtk_smmuv3 = to_mtk_smmu_v3(smmu);
 	const struct mtk_smmu_v3_plat *plat_data = mtk_smmuv3->plat_data;
+	int ret;
 
 	if (MTK_SMMU_HAS_FLAG(plat_data, SMMU_CLK_AO_EN) ||
 	    MTK_SMMU_HAS_FLAG(plat_data, SMMU_SKIP_PM_CLK))
 		return 0;
 
-	return mtk_smmu_pm_put(smmu->dev, plat_data->smmu_type);
+	ret = mtk_smmu_pm_put(smmu->dev, plat_data->smmu_type);
+
+	/* pm-domain power off */
+	pm_runtime_put(smmu->dev);
+
+	return ret;
 }
 
 static const struct arm_smmu_v3_impl mtk_smmu_v3_impl = {
@@ -562,6 +572,15 @@ struct arm_smmu_device *arm_smmu_v3_impl_mtk_init(struct arm_smmu_device *smmu)
 		return mtk_smmu_v3->wp_base;
 	dev_info(dev, "Get wrapper platform data. wp %p -io 0x%llx\n",
 		 mtk_smmu_v3->wp_base,  wp_res.start);
+
+	/*
+	 * Fix the issue where power_off is not being called.
+	 *
+	 * If the consumer driver does not call `pm_runtime_enable()` or does not correctly
+	 * use `pm_runtime_get()`/`pm_runtime_put()`, the power domain will always be
+	 * considered active, will not enter idle, and therefore will not invoke `power_off`.
+	 */
+	pm_runtime_enable(dev);
 
 	mtk_smmu_pm_get(dev, mtk_smmu_v3->plat_data->smmu_type);
 	smmu_init_wpcfg(smmu);

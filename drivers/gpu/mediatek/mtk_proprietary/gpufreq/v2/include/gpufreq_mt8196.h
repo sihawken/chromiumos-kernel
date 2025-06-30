@@ -132,4 +132,34 @@ enum gpufreq_eco_version {
 	MT8196_B0,
 };
 
+/**************************************************
+ * GPUEB Semaphore
+ **************************************************/
+#define gpueb_read_poll_value(op, addr, val, cond, delay_us, timeout_us) \
+	({                                                         \
+		int _timeout_us = (timeout_us);                    \
+		uint64_t _delay_us = (delay_us);                   \
+		for (;;) {                                         \
+			(val) = op(addr);                          \
+			if (cond)                                  \
+				break;                             \
+			if (_delay_us)                             \
+				udelay(_delay_us);                 \
+			_timeout_us -= delay_us;                   \
+			if (_timeout_us < 0) {                     \
+				(val) = op(addr);                  \
+				break;                             \
+			}                                          \
+		}                                                  \
+		(cond) ? 0 : -ETIMEDOUT;                           \
+	})
+
+#define gpueb_poll(addr, val, cond, delay_us, timeout_us) \
+	gpueb_read_poll_value(DRV_Reg32, addr, val, cond, delay_us, timeout_us)
+
+static inline uint32_t gpueb_read_field(uint64_t addr, uint32_t mask)
+{
+	return DRV_Reg32(addr) & mask;
+}
+
 #endif /* __GPUFREQ_MT8196_H__ */

@@ -1822,6 +1822,17 @@ void gpufreq_register_gpuppm_fp(struct gpuppm_platform_fp *platform_fp)
 }
 EXPORT_SYMBOL(gpufreq_register_gpuppm_fp);
 
+int gpufreq_sema_ctrl(uint8_t ctl_type, uint8_t sema_id, uint8_t usr_bit)
+{
+	int ret = -EINVAL;
+
+	if (gpufreq_fp && gpufreq_fp->gpufreq_sema_ctrl)
+		ret = gpufreq_fp->gpufreq_sema_ctrl(ctl_type, sema_id, usr_bit);
+
+	return ret;
+}
+EXPORT_SYMBOL(gpufreq_sema_ctrl);
+
 static int gpufreq_shared_memory_init(void)
 {
 	struct device_node *of_gpueb = NULL;

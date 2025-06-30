@@ -293,6 +293,24 @@ enum gpufreq_bus_tracker_type {
 	BUS_GPUEB_AW = 5,
 };
 
+enum gpueb_hw_sema_id {
+	GPUEB_SEMA_ID_M0 = 0,
+	GPUEB_SEMA_ID_M1,
+	GPUEB_SEMA_ID_NUM
+};
+
+enum gpueb_hw_sema_ctl_type {
+	GPUEB_SEMA_CTL_REL = 0,
+	GPUEB_SEMA_CTL_ACQ,
+	GPUEB_SEMA_CTL_NUM
+};
+
+enum gpueb_hw_sema_user_bit {
+	GPUEB_SEMA_USER_BIT0 = 0,
+	GPUEB_SEMA_USER_BIT1,
+	GPUEB_SEMA_USER_NUM
+};
+
 /**************************************************
  * Structure
  **************************************************/
@@ -610,6 +628,10 @@ struct gpufreq_platform_fp {
 	unsigned int (*get_dyn_pstack)(unsigned int freq, unsigned int volt);
 	int (*fix_target_oppidx_stack)(int oppidx);
 	int (*fix_custom_freq_volt_stack)(unsigned int freq, unsigned int volt);
+
+	/* GPUEB Semaphore */
+	int (*gpufreq_sema_ctrl)(uint8_t ctl_type, uint8_t sema_id, uint8_t usr_bit);
+
 };
 
 struct gpuppm_platform_fp {
@@ -700,5 +722,6 @@ int gpufreq_fix_dual_custom_freq_volt(unsigned int fgpu, unsigned int vgpu,
 	unsigned int fstack, unsigned int vstack);
 int gpufreq_set_mfgsys_config(enum gpufreq_config_target target, enum gpufreq_config_value val);
 int gpufreq_mssv_commit(unsigned int target, unsigned int val);
+int gpufreq_sema_ctrl(uint8_t ctl_type, uint8_t sema_id, uint8_t usr_bit);
 
 #endif /* __GPUFREQ_V2_H__ */

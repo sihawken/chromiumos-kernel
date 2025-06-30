@@ -299,4 +299,12 @@
 #define SPM_BUS_PROTECT_CG_MSB_CON_CLR         (g_sleep + 0x9204)                  /* 0x1C00D204 */
 #define SPM_BUS_PROTECT_RDY_MSB                (g_sleep + 0x920C)                  /* 0x1C00D20C */
 
+/* GPUEB Semaphore */
+#define GPUEB_SEMA_M0_ADDR          (g_mfg_rpc_base + 0x0700)    /* 0x4B800700 */
+#define GPUEB_SEMA_M1_ADDR          (g_mfg_rpc_base + 0x0704)    /* 0x4B800704 */
+#define GPUEB_SEMA_TIMEOUT_US       (250)
+#define GPUEB_SEMA_POLL_DELAY_US    (1)
+#define GPUEB_SEMA_KEY_REL          (0x86860000)
+#define GPUEB_SEMA_KEY_ACQ          (0x13140000)
+
 #endif /* __GPUFREQ_REG_MT8196_H__ */
