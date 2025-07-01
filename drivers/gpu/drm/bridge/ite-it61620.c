@@ -942,8 +942,10 @@ static void it61620_mipi_set_d2v_video_timing(struct it61620 *it61620)
 	it61620_mipi_reg_set(it61620, RX_REG_POL, 0x03, ((!vpol_high) << 1) | (!hpol_high));
 
 	if (it61620->dev_ver == DEV_VERSION_A0 &&
-	    hdew == 2560 && vdew == 1440 && clock == 241500) {
-		dev_dbg(it61620->dev, "device A0 2560x1440@60");
+	    ((hdew == 2560 && vdew == 1440 && clock == 241500) ||
+	     (hdew == 720 && vdew == 400 && clock == 28320) ||
+	     (hdew == 720 && vdew == 576 && clock == 27000))) {
+		dev_dbg(it61620->dev, "device A0 %dx%d %d Khz", hdew, vdew, clock);
 		it61620_mipi_reg_set(it61620, RX_REG_MPPCLKI, 0x80, 0x80);
 		it61620_hdmi_reg_set(it61620, TX_REG_VH_TIME, 0x48, 0x48);
 
