@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc003ae_3ce36a7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 95
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-01T13:33:17Z",
+      "side": 1,
+      "message": "## patch set 95\n1) rebase to CL:6690197\n2) gpu: squash CL:6696104 into CL:6140080\n3) config: mtk nor: remove unused config CL:6140067\n4) IT61620: squash CL:6622849 into CL:6232441\n5) dp: fix unresolved comments: CL:6253460\n6) ufs: fix unresolved comments: CL:6140065\n7) spi nor: fix unresolved comments: CL:6140066\n8) mcdi: fix unresolved comments: CL:6539927\n9) emmc: fix unresolved comments: CL:6611918",
+      "revId": "4437d1e4bede56643a3e22575100568fc62071af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
