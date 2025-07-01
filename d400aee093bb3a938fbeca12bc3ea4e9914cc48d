@@ -34,6 +34,24 @@
       "parentUuid": "ffde2481_c4d92021",
       "revId": "d400aee093bb3a938fbeca12bc3ea4e9914cc48d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b595f57e_2c1cb498",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-01T09:42:13Z",
+      "side": 1,
+      "message": "Hmm, you didn\u0027t answer my previous comment. This patch changes the driver from module to a built-in. Is this needed? We prefer kernel modules if possible because that saves some boot time.",
+      "parentUuid": "6950f93a_d17f2e1d",
+      "revId": "d400aee093bb3a938fbeca12bc3ea4e9914cc48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
