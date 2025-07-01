@@ -16,6 +16,23 @@
       "message": "## patch set 94\n1) rebase to CL:6525946\n2) audio: fix unresolved comments: CL:6390016\n3) hdmi: squash CL:6682753 into CL:6232441\n4) emmc: squash CL:6440529 into CL:6171911\n5) scp: fix unresolved comments: CL:6414332\n6) clk: squash CL:6446261 into CL:6140056\n7) ufs: fix unresolved comments: CL:6672369 and CL:6672370",
       "revId": "9cff35e627c27121cafdf0aa584fda3896ae8264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98b0b5cb_83419ecf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 94
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3660090
+      },
+      "writtenOn": "2025-07-01T07:50:25Z",
+      "side": 1,
+      "message": "Hi Sirius,\nPlease help to add CL:6622849. Thanks!",
+      "revId": "9cff35e627c27121cafdf0aa584fda3896ae8264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
