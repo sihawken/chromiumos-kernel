@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5bacd22_806fb66a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1405522
+      },
+      "writtenOn": "2025-07-01T20:20:58Z",
+      "side": 1,
+      "message": "Comment removed by: Mike Frysinger; Reason: Park this for now.",
+      "revId": "0daa4de2850018105593ec49c2c048110efac362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
