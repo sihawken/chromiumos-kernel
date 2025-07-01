@@ -16,6 +16,23 @@
       "message": "+Eric, Ives for vis, confirm that we\u0027re going to disable it on M139.",
       "revId": "1e97325ffd240fae70100afed143f579fa4bd139",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c465b637_058af48b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-07-01T02:57:29Z",
+      "side": 1,
+      "message": "Awaiting for merge approval.",
+      "revId": "1e97325ffd240fae70100afed143f579fa4bd139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
