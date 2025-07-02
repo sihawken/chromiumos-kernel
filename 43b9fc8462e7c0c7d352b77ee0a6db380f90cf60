@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30f95f1d_347a676b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1287426
+      },
+      "writtenOn": "2025-07-02T19:16:51Z",
+      "side": 1,
+      "message": "Better to get Uma\u0027s proper fix instead: https://patchwork.freedesktop.org/patch/661713/",
+      "revId": "43b9fc8462e7c0c7d352b77ee0a6db380f90cf60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
