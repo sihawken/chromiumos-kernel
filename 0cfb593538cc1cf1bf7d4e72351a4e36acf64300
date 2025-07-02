@@ -33,6 +33,23 @@
       "message": "I got the green light to change DP_RECEIVER_CAP_SIZE  to 0x10 instead. this is more cleaner solution and will fix this issue to other drivers. so let\u0027s drop this and get the other solution when i send to ML",
       "revId": "0cfb593538cc1cf1bf7d4e72351a4e36acf64300",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec84dc3d_414aab1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1287426
+      },
+      "writtenOn": "2025-07-02T22:42:35Z",
+      "side": 1,
+      "message": "Updated patch: https://patchwork.freedesktop.org/patch/662176/",
+      "revId": "0cfb593538cc1cf1bf7d4e72351a4e36acf64300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
