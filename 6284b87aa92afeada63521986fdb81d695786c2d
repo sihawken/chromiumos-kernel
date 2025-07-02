@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c644fe5_30bc6c8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 96
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-02T12:44:12Z",
+      "side": 1,
+      "message": "## patch set 96\n1) rebase to CL:6695449\n2) mailbox: fix unresolved comments: CL:6140050\n3) mmsys: refactor CL:6181829\n4) iommu: refactor CL:6140051\n5) clk: fix conflict issues CL:6140059\n6) xhci: fix conflict issues CL:6140069\n7) pmic: fix conflict issues CL:6140070\n8) thermal: fix conflict issues CL:6140078\n9) mmsys: fix conflict issues CL:6181829\n10) pmu: fix unresolved comments: CL:6677875\n11) mmc: fix unresolved comments: CL:6654701\n12) dp: fix unresolved comments: CL:6253457, CL:6253460\n13) pmdomain: fix unresolved comments: CL:6140058\n14) power: fix unresolved comments: CL:6415352\n15) dts: yoda: squash CL:6688088 into CL:6549799\n16) support Elan trackpad: CL:6692575\n17) iommu: refactor dts: CL:6140051\n18) i2c: refactor dts: CL:6140061\n19) pcie: refactor dts: CL:6140062\n20) memory: refactor CL:6140053",
+      "revId": "6284b87aa92afeada63521986fdb81d695786c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
