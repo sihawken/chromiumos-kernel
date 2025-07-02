@@ -16,6 +16,24 @@
       "message": "Please try to keep the order of the clocks similar to other compatible entries. Also, please place the optional clock at the end. You cannot have optional entries in the middle.",
       "revId": "69ad08f7f684456c0d58f72fbf9dc8f1f79fbc5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba122efb_50088889",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-02T12:46:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0358f22f_e59d1d7e",
+      "revId": "69ad08f7f684456c0d58f72fbf9dc8f1f79fbc5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
