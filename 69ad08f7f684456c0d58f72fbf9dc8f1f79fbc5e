@@ -34,6 +34,24 @@
       "parentUuid": "0358f22f_e59d1d7e",
       "revId": "69ad08f7f684456c0d58f72fbf9dc8f1f79fbc5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60e8b93e_5f9b9178",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-03T03:52:37Z",
+      "side": 1,
+      "message": "You misunderstood. I meant that the items in the `clocks` and `clock-names` properties ideally should be similar if not the same as the entries for other compatible strings.\n\nAnd `crypto` needs to be the last entry in the list, since it is optional.",
+      "parentUuid": "ba122efb_50088889",
+      "revId": "69ad08f7f684456c0d58f72fbf9dc8f1f79fbc5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
