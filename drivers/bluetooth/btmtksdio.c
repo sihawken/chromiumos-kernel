@@ -442,6 +442,7 @@ static const struct h4_recv_pkt mtk_recv_pkts[] = {
 	{ H4_RECV_ACL,      .recv = btmtksdio_recv_acl },
 	{ H4_RECV_SCO,      .recv = hci_recv_frame },
 	{ H4_RECV_EVENT,    .recv = btmtksdio_recv_event },
+	{ H4_RECV_ISO,      .recv = hci_recv_frame },
 };
 
 static int btmtksdio_rx_packet(struct btmtksdio_dev *bdev, u16 rx_size)
@@ -1239,6 +1240,9 @@ static int btmtksdio_send_frame(struct hci_dev *hdev, struct sk_buff *skb)
 
 	case HCI_SCODATA_PKT:
 		hdev->stat.sco_tx++;
+		break;
+
+	case HCI_ISODATA_PKT:
 		break;
 
 	default:
