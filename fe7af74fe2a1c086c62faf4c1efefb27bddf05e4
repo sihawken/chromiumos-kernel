@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a143b5_c69629a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-03T04:21:48Z",
+      "side": 1,
+      "message": "Can you be a bit more specific? I\u0027m not sure how this happens.\n\nCould it be that a hotplug event comes in signalling the display is disconnected, and thus the pipeline gets disabled?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 48
+      },
+      "revId": "fe7af74fe2a1c086c62faf4c1efefb27bddf05e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5c238113_ac288818",
