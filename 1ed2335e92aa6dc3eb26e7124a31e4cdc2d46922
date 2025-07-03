@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "636ca702_ce1f605b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 97
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-03T08:57:40Z",
+      "side": 1,
+      "message": "## patch set 97\n1) rebase to CL:6695449\n2) emmc: refactor CL:6654701, CL:6611918\n3) venc: fix unresolved comments: CL:6419234\n4) audio: fix unresolved comments: CL:6390016",
+      "revId": "1ed2335e92aa6dc3eb26e7124a31e4cdc2d46922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
