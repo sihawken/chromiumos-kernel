@@ -731,9 +731,14 @@ out:
 	return newfg;
 }
 
+static struct zspage *__page_zspage(struct page *page)
+{
+	return (struct zspage *)page_private(page);
+}
+
 static struct zspage *get_zspage(struct page *page)
 {
-	struct zspage *zspage = (struct zspage *)page_private(page);
+	struct zspage *zspage = __page_zspage(page);
 
 	BUG_ON(zspage->magic != ZSPAGE_MAGIC);
 	return zspage;
@@ -1758,6 +1763,9 @@ static bool zs_page_isolate(struct page *page, isolate_mode_t mode)
 	 */
 	VM_BUG_ON_PAGE(PageIsolated(page), page);
 
+	/* ... but zspage might have been already destroyed */
+	if (WARN_ON_ONCE(!__page_zspage(page)))
+		return false;
 	return true;
 }
 
@@ -1776,13 +1784,18 @@ static int zs_page_migrate(struct page *newpage, struct page *page,
 
 	VM_BUG_ON_PAGE(!PageIsolated(page), page);
 
+	/*
+	 * zspage could have been destoyed in between ->isolate and ->migrate
+	 * calls, because zspage chain-page gets unlocked after ->isolate.
+	 */
+	zspage = __page_zspage(page);
+	if (!zspage)
+		return MIGRAGEPAGE_SUCCESS;
+
 	/* We're committed, tell the world that this is a Zsmalloc page. */
 	__SetPageZsmalloc(newpage);
 
-	/* The page is locked, so this pointer must remain valid */
-	zspage = get_zspage(page);
 	pool = zspage->pool;
-
 	/*
 	 * The pool migrate_lock protects the race between zpage migration
 	 * and zs_free.
