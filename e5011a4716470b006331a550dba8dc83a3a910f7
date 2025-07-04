@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d5bfdbb_c3193335",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-04T10:05:35Z",
+      "side": 1,
+      "message": "LGTM in general but just one question",
+      "revId": "e5011a4716470b006331a550dba8dc83a3a910f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6858e9a_410f67fd",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-04T10:05:35Z",
+      "side": 1,
+      "message": "To double check: how bad is it if dsc_aux is not found? Is it okay to continue, or should we do dev_err() and goto end?",
+      "revId": "e5011a4716470b006331a550dba8dc83a3a910f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
