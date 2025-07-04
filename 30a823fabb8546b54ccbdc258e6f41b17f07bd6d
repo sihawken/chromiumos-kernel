@@ -16,6 +16,24 @@
       "message": "R138-16295.40.0 + Local build R138 kernel + pick this CL, it seems that the verification of internal and external audio switching 100 times is passed.",
       "revId": "30a823fabb8546b54ccbdc258e6f41b17f07bd6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48c9b594_71b8ed58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-04T10:07:49Z",
+      "side": 1,
+      "message": "Thanks for verifying. And this is approved in b/402182595#comment64",
+      "parentUuid": "c2f575fd_aeab4c4f",
+      "revId": "30a823fabb8546b54ccbdc258e6f41b17f07bd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
