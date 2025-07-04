@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "238033ff_8758d81c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 98
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-04T09:14:47Z",
+      "side": 1,
+      "message": "## patch set 98\n1) rebase to CL:6696305\n2) dp: fix conflict: CL:6482688\n3) mcdi: refactor CL:6539927\n4) xhci: squash CL:6704804 into CL:6601354.",
+      "revId": "ddb03edc29006d919806cb15eab6283370a1cfcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
