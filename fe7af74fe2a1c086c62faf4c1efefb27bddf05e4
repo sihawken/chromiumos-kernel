@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "25988631_64021364",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-07-05T12:05:45Z",
+      "side": 1,
+      "message": "Yes, I think the root cause is a hotplug event make the pipeline disable and the cursor ioctl has already sent after that.\n\nBut somehow we cannot reproduce this, so we provide this patch to try to fix the issue that Forrest encountered in issue b:423467409.\n`Unplug cables from external monitors while using Google Meet.`",
+      "parentUuid": "d1a143b5_c69629a5",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 48
+      },
+      "revId": "fe7af74fe2a1c086c62faf4c1efefb27bddf05e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5c238113_ac288818",
