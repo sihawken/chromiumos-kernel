@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d48afdc_8d899a2c",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2025-07-07T22:46:41Z",
+      "side": 1,
+      "message": "Why include DEBUGMSG only on aarch64?",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 23
+      },
+      "revId": "72a3fabec4b0c3e5b23ff239ff7e87720c4272a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
