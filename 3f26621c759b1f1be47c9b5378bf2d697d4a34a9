@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b268e4_4cdb1334",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 99
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-08T12:42:20Z",
+      "side": 1,
+      "message": "## patch set 99\n1) rebase to CL:66222671\n2) dp: fix unresolved comments: CL:6482688\n3) clk: fix unresolved comments: CL:6140056\n4) clk: refactor: CL:6331877\n5) clk: fix unresolved comments: CL:6140057\n6) gpu: update gpu opp table: CL:6140080\n7) clk: update mfg0-supply CL:6140059\n8) pmic: Add regulator coupler node for gpu voltage control\nCL:6140070\n9) pmic: Add mt8189 regulator coupler driver CL:6713120\n10) emmc: fix unresolved comments: CL:6611918\n11) reset: Add: reset-controller: CL:6712553\n12) xhci: add usb0 top reset, CL:6140069\n13) mailbox: disable sw mode for gce, CL:6132516\n14) yoda: support Elan touchscreen, CL:6549799\n15) touchscreen: fix probe issue: CL:6692575\n16) obiwan: edp: adjust EDP wing level: CL:6467189\n17) dp: split CL:6253460 into the following CLs:\nCL:6713907,CL:6713908,CL:6713909,\nCL:6713910,CL:6713911,CL:6713912,CL:6253460\n18) mcdi: squash CL:6702816 into CL:6539927\n19) gpu: Modify dts for vgpu regulator coupler:\nCL:6171911 and CL:6595992\n20) vcode: add profile: CL:6713906",
+      "revId": "3f26621c759b1f1be47c9b5378bf2d697d4a34a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
