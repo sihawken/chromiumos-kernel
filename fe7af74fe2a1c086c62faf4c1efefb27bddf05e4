@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "93401750_8fa817db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-08T08:05:23Z",
+      "side": 1,
+      "message": "I see. I don\u0027t know enough about the details of KMS, but it feels like this shouldn\u0027t happen. Maybe it\u0027s because of how the MTK DRM driver is structured.",
+      "parentUuid": "25988631_64021364",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 48
+      },
+      "revId": "fe7af74fe2a1c086c62faf4c1efefb27bddf05e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5c238113_ac288818",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
