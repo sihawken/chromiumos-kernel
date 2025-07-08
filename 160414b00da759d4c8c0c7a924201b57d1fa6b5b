@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eec33bd_39780f87",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 55
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-07-08T08:33:13Z",
+      "side": 1,
+      "message": "The configs should be sorted alphabetically.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 31
+      },
+      "revId": "160414b00da759d4c8c0c7a924201b57d1fa6b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
