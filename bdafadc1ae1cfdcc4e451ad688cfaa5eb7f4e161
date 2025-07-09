@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccdf9b3f_ac31c4f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-07-09T11:53:40Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"pleace\" is a possible misspelling of \"please\" or \"place\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"pleace\" is a possible misspelling of \"please\" or \"place\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 9,
+        "startChar": 39,
+        "endLine": 9,
+        "endChar": 45
+      },
+      "revId": "bdafadc1ae1cfdcc4e451ad688cfaa5eb7f4e161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
