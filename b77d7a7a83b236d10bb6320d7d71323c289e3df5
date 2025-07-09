@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a229200_60430735",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 101
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-09T10:19:39Z",
+      "side": 1,
+      "message": "## patchset 101\n1) rebase to CL:6622671\n2) xhci: remove hack patch CL:6654583\n3) drm: add sip cmd for display ATF flow: CL:6716161\n4) drm: add smcc flow for disable security: CL:6716162\n5) edp: add eDP clk CL:10878878\n6) gpu: change subtitle to CHROMIUM: CL:6140079\n7) dp: change subtitle to CHROMIUM:\nCL:6713907,CL:6713908,CL:6713911,CL:6713912\n8) dp: refactor CL:6253460,CL:6713909",
+      "revId": "b77d7a7a83b236d10bb6320d7d71323c289e3df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
