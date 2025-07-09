@@ -34,6 +34,24 @@
       "parentUuid": "cda85142_287564f4",
       "revId": "160414b00da759d4c8c0c7a924201b57d1fa6b5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45e60338_158b755c",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 50
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-07-09T02:59:55Z",
+      "side": 0,
+      "message": "This commit is \"enable config for codec\", so please do not disable any existing config. It\u0027s confusing.\nI believe we don\u0027t need this config since it\u0027s used for MT8196, but please revert the original commit instead. Note that this config is supposed to be shared on all MTK platform, so everything should be fine even we don\u0027t disable CONFIG_VIDEO_MEDIATEK_VCODEC_TEE",
+      "parentUuid": "0301a39c_8bdb4caf",
+      "revId": "160414b00da759d4c8c0c7a924201b57d1fa6b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
