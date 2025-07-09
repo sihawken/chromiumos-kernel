@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7afe628_1bec87c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2025-07-09T16:14:20Z",
+      "side": 1,
+      "message": "Please include the patch which fixes monitor mode https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d914189af23b83 and the patch that fixes the deadlock https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003dde19b9c83654e",
+      "revId": "8c06018b769088d1bd79573ca449aaf90597e658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
