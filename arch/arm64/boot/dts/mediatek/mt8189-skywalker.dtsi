@@ -208,6 +208,8 @@
 pp3300_ucam_x: &mt6359_vcn33_2_wifi_ldo_reg {
 	regulator-min-microvolt = <3300000>;
 	regulator-max-microvolt = <3300000>;
+
+	regulator-always-on;
 };
 
 pp3300_vio28_x: &mt6359_vio28_ldo_reg {
