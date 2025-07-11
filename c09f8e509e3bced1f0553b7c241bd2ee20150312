@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "177a38b7_48f28a58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 102
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-11T08:15:46Z",
+      "side": 1,
+      "message": "## patch set 102\n1) rebase to CL:6654553\n2) clk: add pll control: CL:6140057\n3) pmd: refactor CL:6140058\n4) pmic: refactor dts: CL:6140070, CL:6171911 , CL:6595992\n5) rtc: fix conflict issues: CL:6140075\n6) dp: fix unresolved comments: CL:6713910\n7) dp: refactor: CL:6253460 and CL:6253418\n8) dp: refacotr cts autotest tool CL:6482688\n9) gpu: Add dts nodes for gpu energy model: CL:6140080\n10) pcie: fix suspend issue CL:6726319\n11) dp: refacotr commit msg:\nCL:6713907, CL:6713908, CL:6713909, CL:6713910,\nCL:6713911, CL:6713912, CL:6253460",
+      "revId": "c09f8e509e3bced1f0553b7c241bd2ee20150312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
