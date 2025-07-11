@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f24d2ac3_4240819a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2025-07-11T19:14:55Z",
+      "side": 1,
+      "message": "Please fix the commit message, thanks!\n```\nnit: \"We implemented this for HR and GF but the same issue started to pop up on CC as well, so apply this workaround for CC as well.\" Please fix the wording on the other CLs as well.\n```",
+      "revId": "92f2271ca039b4938142e95aa4d9a4ac61e30131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
