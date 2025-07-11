@@ -4869,6 +4869,12 @@
 			status = "disabled";
 		};
 
+		gpufreq_clk: clock-controller {
+		    compatible = "mediatek,gpufreq-clk";
+		    #clock-cells = <1>;
+		    gpufreq-supply = <&gpufreq>;
+		};
+
 		gpu: gpu@48000000 {
 			compatible = "mediatek,mali-mt8196", "mediatek,mali";
 			reg = <0 0x48000000 0 0x480000>;
@@ -4884,6 +4890,10 @@
 					  "event",
 					  "pwr",
 					  "gpueb_mbox1";
+
+			clocks = <&gpufreq_clk 0>;
+
+
 			l2-hash-values = <0xb 0xe 0x0>;
 			physical-memory-group-manager = <&mgm>;
 			protected-memory-allocator = <&gpu_protected_memory_allocator>;

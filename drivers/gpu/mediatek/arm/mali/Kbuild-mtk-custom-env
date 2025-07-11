@@ -1,8 +1,8 @@
 ccflags-y += -DCONFIG_GPU_$(shell echo $(MTK_PLATFORM) | tr a-z A-Z)
 ccflags-y += -DMALI_MTK_COMMON
 ccflags-y += -DMALI_MTK_DEBUG_FS
-ccflags-y += -DMALI_MTK_DEVFREQ_ENABLE
-ccflags-y += -DMALI_MTK_DEVFREQ_GOVERNOR
+#ccflags-y += -DMALI_MTK_DEVFREQ_ENABLE
+#ccflags-y += -DMALI_MTK_DEVFREQ_GOVERNOR
 ccflags-y += -DMALI_MTK_DEVFREQ_THERMAL
 ccflags-y += -DMALI_MTK_GHPM_STAGE1_ENABLE
 ccflags-y += -DMALI_MTK_GPUEB_IRQ

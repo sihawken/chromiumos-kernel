@@ -29,5 +29,6 @@ mtk_gpufreq_mt8196-y := \
 	gpuppm.o \
 	gpufreq_mt8196.o
 
+obj-$(CONFIG_MTK_GPU_SUPPORT) += gpufreq_clk.o
 obj-$(CONFIG_MTK_GPU_SUPPORT) += mtk_gpufreq_wrapper.o
 obj-$(CONFIG_MTK_GPU_SUPPORT) += mtk_gpufreq_mt8196.o
