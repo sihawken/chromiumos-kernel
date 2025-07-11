@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a181bb8e_591cfce6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 103
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-11T08:35:22Z",
+      "side": 1,
+      "message": "patch set 103\n1) rebase to CL:6654553\n2) socinfo: fix connect soc name:CL:6671790",
+      "revId": "155a5aa47330d8ee3aebd740f0e0707a5102d59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
