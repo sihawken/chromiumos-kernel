@@ -16,6 +16,12 @@ config MTK_GPUFREQ_V2
 	  CONFIG_MTK_GPUFREQ_V2 defines
 	  if the gpufreq driver should go to version 2
 
+config MTK_GPUFREQ_V2_CLK_REG
+	bool "Register clk and regulator for MTK GPUFREQ Version 2"
+	depends on MTK_GPUFREQ_V2
+	help
+	  Register clk and regulator for compatibility with Panthor.
+
 config MTK_GPU_QOS_FRAMEWORK
 	bool "MTK GPU QoS Framework"
 	depends on MTK_GPU_SUPPORT

@@ -24,6 +24,8 @@ mtk_gpufreq_wrapper-y := \
 	gpufreq_history.o \
 	gpufreq_debug.o
 
+mtk_gpufreq_wrapper-$(CONFIG_MTK_GPUFREQ_V2_CLK_REG) += gpufreq_clk_reg.o
+
 mtk_gpufreq_mt8196-y := \
 	gpufreq_history_mt8196.o \
 	gpuppm.o \

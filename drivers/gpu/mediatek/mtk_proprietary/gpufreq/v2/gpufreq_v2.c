@@ -2007,6 +2007,12 @@ static int gpufreq_wrapper_pdrv_probe(struct platform_device *pdev)
 			GPUFREQ_LOGE("fail to init gpueb ipi (%d)", ret);
 			goto done;
 		}
+
+		ret = gpufreq_register_clk_and_reg(&pdev->dev);
+		if (unlikely(ret)) {
+			GPUFREQ_LOGE("fail to register clk/reg (%d)", ret);
+			goto done;
+		}
 	}
 
 	GPUFREQ_LOGI("gpufreq wrapper driver probe done, dual_buck: %s, gpueb_mode: %s",

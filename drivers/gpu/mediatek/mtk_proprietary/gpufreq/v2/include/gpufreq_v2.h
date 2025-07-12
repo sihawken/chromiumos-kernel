@@ -701,4 +701,17 @@ int gpufreq_fix_dual_custom_freq_volt(unsigned int fgpu, unsigned int vgpu,
 int gpufreq_set_mfgsys_config(enum gpufreq_config_target target, enum gpufreq_config_value val);
 int gpufreq_mssv_commit(unsigned int target, unsigned int val);
 
+#ifdef CONFIG_MTK_GPUFREQ_V2_CLK_REG
+
+int gpufreq_register_clk_and_reg(struct device *dev);
+
+#else
+
+static inline int gpufreq_register_clk_and_reg(struct device *dev)
+{
+	return 0;
+}
+
+#endif
+
 #endif /* __GPUFREQ_V2_H__ */
