@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bc9b24d_d6829042",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547397
+      },
+      "writtenOn": "2025-07-14T03:59:07Z",
+      "side": 1,
+      "message": "Please review this patch and let me know if there are any parts that need to be modified. Thank you.",
+      "revId": "fa0a87088ceb764143b057f36ea7ed6b561ebb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
