@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a5c5231e_bdf071f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2025-07-14T12:50:13Z",
+      "side": 1,
+      "message": "That would be ideal, yes.",
+      "parentUuid": "97b984e3_4c1a1cc9",
+      "revId": "fa0a87088ceb764143b057f36ea7ed6b561ebb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3bc9b24d_d6829042",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
