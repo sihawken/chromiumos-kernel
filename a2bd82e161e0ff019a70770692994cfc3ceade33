@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fecdadc_6823aaa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 104
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-14T08:17:43Z",
+      "side": 1,
+      "message": "## patch set 104\n1) rebase to CL:6694160\n2) dp: refactor CL:6713910, CL:6253460\n3) gpu: Add dts nodes for gpu energy model CL:6140080",
+      "revId": "a2bd82e161e0ff019a70770692994cfc3ceade33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
