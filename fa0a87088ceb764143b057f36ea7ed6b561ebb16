@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "97b984e3_4c1a1cc9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1547397
+      },
+      "writtenOn": "2025-07-14T09:52:49Z",
+      "side": 1,
+      "message": "Hi,\nThis patch is currently only applied to Chrome OS to fix the bug, so do I still need to send it to the Linus\u0027s upstream linux kernel tree?",
+      "parentUuid": "90b3dd16_de8101b7",
+      "revId": "fa0a87088ceb764143b057f36ea7ed6b561ebb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3bc9b24d_d6829042",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
