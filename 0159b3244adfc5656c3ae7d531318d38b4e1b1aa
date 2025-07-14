@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "361517ff_29a5e5c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 106
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-14T10:23:10Z",
+      "side": 1,
+      "message": "## patch set 106\n1) rebase to CL:6694160\n2) hdmi/power: squash CL:6733739 into CL:6601354.\n3) dts: fix unresolved comments: CL:6132503",
+      "revId": "0159b3244adfc5656c3ae7d531318d38b4e1b1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
