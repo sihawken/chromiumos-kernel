@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f2edca5_73952b69",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3571791
+      },
+      "writtenOn": "2025-07-15T06:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c92a5e2_1785260c",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 170
+      },
+      "revId": "cbc97fc7da988eb208dfecde42081a37b060929d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4b13c09_3bf958af",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-07-15T04:09:47Z",
       "side": 1,
       "message": "I would add\n\n```\nFixes: 173b77e8d8fe (\"i2c: mediatek: add i2c first write then read optimization\")\n```",
+      "revId": "cbc97fc7da988eb208dfecde42081a37b060929d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17224349_dd526daa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3571791
+      },
+      "writtenOn": "2025-07-15T06:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4b13c09_3bf958af",
       "revId": "cbc97fc7da988eb208dfecde42081a37b060929d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
