@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89f82b6a_8aed7267",
+        "filename": "drivers/regulator/mt6363-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-15T03:31:06Z",
+      "side": 1,
+      "message": "```suggestion\n\tif (!config.regmap)\n\t\treturn dev_err_probe(\u0026pdev-\u003edev, -EINVAL, \"failed to get regmap\\n\");\n```",
+      "range": {
+        "startLine": 1054,
+        "startChar": 0,
+        "endLine": 1058,
+        "endChar": 2
+      },
+      "revId": "9ac92bad1475826a3a6cc0f0a8224e2e5e9cea7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
