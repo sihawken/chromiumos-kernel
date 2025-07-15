@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd90ead0_0a2490be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 107
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-15T10:02:05Z",
+      "side": 1,
+      "message": "## patch set 107\n1) rebase to CL:6694268\n2) dts: refactor base dts for comments from upstream CL:6132503\n3) vdec: fix clk setting. CL:642-113\n4) dp: refactor CL:6253460, CL:6713911, and CL:6253418\n5) dp change subtitle to CHROMIUM: CL:6713909",
+      "revId": "96267860497203857897e7259b29d5764b775140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
