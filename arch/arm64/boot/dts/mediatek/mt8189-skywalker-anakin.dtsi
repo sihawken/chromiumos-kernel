@@ -60,10 +60,13 @@
 	};
 };
 
+&hdmibrdg {
+	ivdd-supply = <&mt6359_vpa_buck_reg>;
+};
+
 &mt6359_vpa_buck_reg {
 	regulator-min-microvolt = <1000000>;
 	regulator-max-microvolt = <1000000>;
-	regulator-always-on;
 };
 
 &mt6359_vfe28_ldo_reg {
@@ -378,6 +381,10 @@
 			bias-pull-up = <MTK_PUPD_SET_R1R0_00>;
 		};
 	};
+};
+
+&pmic {
+	/delete-node/ mt6359codec;
 };
 
 &sound {
