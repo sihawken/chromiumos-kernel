@@ -51,6 +51,24 @@
       "parentUuid": "adc7d423_b8685848",
       "revId": "96267860497203857897e7259b29d5764b775140",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b827b127_c2f0f46a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 107
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-16T10:15:41Z",
+      "side": 1,
+      "message": "Sorry, I meant \"squash CL:6760017 to CL:6467189\"",
+      "parentUuid": "a938ead2_875d166f",
+      "revId": "96267860497203857897e7259b29d5764b775140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
