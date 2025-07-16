@@ -191,8 +191,20 @@
 		interrupts-extended = <&pio 8 IRQ_TYPE_LEVEL_LOW>;
 		hid-descr-addr = <0x0020>;
 		vdd-supply = <&mt6373_vcn33_2>;
+		vddl-supply = <&mt6373_vfp>;
+		post-power-on-delay-ms = <200>;
 		wakeup-source;
 	};
+
+	/* elan trackpad */
+	trackpad_elan: trackpad@15 {
+		vccio-supply = <&mt6373_vfp>;
+	};
+};
+
+&mt6373_vcn33_2 {
+	/* b/394494941, to meet power sequence */
+	/delete-property/ regulator-always-on;
 };
 
 &mt6373_vfp {
@@ -200,9 +212,6 @@
 	regulator-name = "pp1800_vfp";
 	regulator-min-microvolt = <1800000>;
 	regulator-max-microvolt = <1800000>;
-
-	/* TODO: b/394494941 fix after elan driver ready*/
-	regulator-always-on;
 };
 
 &backlight {
