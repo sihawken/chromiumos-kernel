@@ -16,6 +16,23 @@
       "message": "## patch set 107\n1) rebase to CL:6694268\n2) dts: refactor base dts for comments from upstream CL:6132503\n3) vdec: fix clk setting. CL:642-113\n4) dp: refactor CL:6253460, CL:6713911, and CL:6253418\n5) dp change subtitle to CHROMIUM: CL:6713909",
       "revId": "96267860497203857897e7259b29d5764b775140",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc7d423_b8685848",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 107
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2025-07-16T04:45:50Z",
+      "side": 1,
+      "message": "Hi Sirius,\nPlease help squash CL:6735930 into CL:6467189, squash CL:6688328 into CL:6615301, thanks.",
+      "revId": "96267860497203857897e7259b29d5764b775140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
