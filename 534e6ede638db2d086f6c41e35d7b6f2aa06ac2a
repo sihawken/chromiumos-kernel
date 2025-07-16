@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42275a2a_21482537",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545782
+      },
+      "writtenOn": "2025-07-16T21:57:54Z",
+      "side": 1,
+      "message": "I’ve verified that this CL does not enable TWT",
+      "revId": "534e6ede638db2d086f6c41e35d7b6f2aa06ac2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
