@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c14ef7c2_672fff7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3571791
+      },
+      "writtenOn": "2025-07-16T07:05:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6f8ce7a_ba753ff3",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 131
+      },
+      "revId": "46b88887cc6eb7559cad217bf820faf4c5f6a505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7ed5404_29e6faa6",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-15T10:54:38Z",
       "side": 1,
       "message": "Please remove the leading space.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 38
+      },
+      "revId": "46b88887cc6eb7559cad217bf820faf4c5f6a505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b00e24_f11577cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3571791
+      },
+      "writtenOn": "2025-07-16T07:05:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7ed5404_29e6faa6",
       "range": {
         "startLine": 14,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7310a25d_485028df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3571791
+      },
+      "writtenOn": "2025-07-16T07:05:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbdb079c_cf197590",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 67
+      },
+      "revId": "46b88887cc6eb7559cad217bf820faf4c5f6a505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76d03282_69ad2ff4",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-07-15T10:54:38Z",
       "side": 1,
       "message": "This needs to be one line.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 15
+      },
+      "revId": "46b88887cc6eb7559cad217bf820faf4c5f6a505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "563ffc90_f94317f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3571791
+      },
+      "writtenOn": "2025-07-16T07:05:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76d03282_69ad2ff4",
       "range": {
         "startLine": 20,
         "startChar": 0,
