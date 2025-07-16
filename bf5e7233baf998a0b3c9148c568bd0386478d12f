@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb4d95d_8e0b0b81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 108
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-16T11:50:15Z",
+      "side": 1,
+      "message": "## patch set 108\n1) rebase to CL:6713909\n2) dp: change commit msg:\nCL:6713907, CL:6713908, CL:6713909, CL:6713910\n3) gpu: change subtitle to CHROMIUM: CL:6140080\n4) pmic/obiwan: squash CL:6735930 into CL:6467189.\n   for delete mt6359codec\n5) drm/panel-edp: squash CL:6688328 into CL:6615301\n   to support N116BCK-EAK\n6) panel/touchscreen: squash CL:6760017 to CL:6467189\n7) drm/panel:Allow powering on panel follower after panel is enabled\n   CL:6722890\n8) hid: Make elan touch controllers power on after panel is enabled\n   CL:6722891",
+      "revId": "bf5e7233baf998a0b3c9148c568bd0386478d12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
