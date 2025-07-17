@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "210dde5e_e27b0453",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 109
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-17T14:18:38Z",
+      "side": 1,
+      "message": "## patch set 109\n1) rebase to CL:6712554\n2) pmd: Remove mminfra, disp, pcie bypass off: CL:6140058\n3) anakin/pmic: Change power supply\n  squash CL:6759990 into CL:6601354",
+      "revId": "5f49f3638924d2134102dbfca8c54c0682741fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
