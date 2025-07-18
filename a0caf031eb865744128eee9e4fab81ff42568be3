@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e07c638_f3d1ddb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2025-07-18T07:53:14Z",
+      "side": 1,
+      "message": "chromeos-6.12 already land the upstream patch, so no need to cherry-pick to 6.12.",
+      "revId": "a0caf031eb865744128eee9e4fab81ff42568be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
