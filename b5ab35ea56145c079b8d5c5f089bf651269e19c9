@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f30a908_b4ea5adc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 110
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-21T12:41:35Z",
+      "side": 1,
+      "message": "## patch set 110\n1) rebase to CL:6734229\n2) edp: fix unresolved comments: CL:6253420\n3) edp: Adjust the vm.pixelclock formula. CL:6773242\n4) mailbox: modify the clk api for suspend and resume. CL:6132516\n5) mailbox: modify the log level for drm drv. CL:6253418\n6) pmic: fix unresolved comments. CL:6140070, CL:6713120",
+      "revId": "b5ab35ea56145c079b8d5c5f089bf651269e19c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
