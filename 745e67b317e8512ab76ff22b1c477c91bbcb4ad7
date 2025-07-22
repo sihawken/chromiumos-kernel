@@ -22,6 +22,30 @@
       },
       "revId": "745e67b317e8512ab76ff22b1c477c91bbcb4ad7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9a0d6cd_249796af",
+        "filename": "drivers/regulator/mt6363-regulator.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-07-22T02:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "326b7820_828fd9c1",
+      "range": {
+        "startLine": 1054,
+        "startChar": 0,
+        "endLine": 1057,
+        "endChar": 2
+      },
+      "revId": "745e67b317e8512ab76ff22b1c477c91bbcb4ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
