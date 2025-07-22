@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e83159ee_0aa7b6ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-22T02:34:08Z",
+      "side": 1,
+      "message": "I believe this is a fix for Coverity checks, so\n\n```suggestion\nBUG\u003db:356073834,b:404648108\n```",
+      "revId": "e79927468b6dd0f5812b0c135757250cf0316511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
