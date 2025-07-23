@@ -16,6 +16,23 @@
       "message": "## patch set 111\n1) rebase to CL:6776373\n2) display/mmsys: split CL:6253418 into CL:6253418 and CL:6772831.\n3) edp: fix unresolved comments: CL:6253420",
       "revId": "18dfb8135768095d29b896158f6f9991728aa21a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "525df366_8df037e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 111
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2025-07-23T03:32:14Z",
+      "side": 1,
+      "message": "Hi Sirius,\n\nWe need your help to squash CL:6768803 into CL:6601354, CL:6779661 into CL:6601354",
+      "revId": "18dfb8135768095d29b896158f6f9991728aa21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
