@@ -46,6 +46,30 @@
       },
       "revId": "c2f90496604de1ec353ba80711ea80b57a42439d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d6a61ff_f20c4d43",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-yoda-sku0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-23T08:48:50Z",
+      "side": 1,
+      "message": "What I meant was that since the existing SKU IDs are split as \"0 1 2 3 8 9 10 11\" and \"4 5 6 7 12 13 14 15\", I expected the new SKU IDs to split similarly, and that this one should have been \"16 17 18 19 24 25 26 27\".",
+      "parentUuid": "9bf90605_0d13a97a",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 82
+      },
+      "revId": "c2f90496604de1ec353ba80711ea80b57a42439d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
