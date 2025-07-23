@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2ea213e_324f1d48",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-yoda-sku0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-23T07:14:24Z",
+      "side": 1,
+      "message": "This is a bit weird. I would assume the new SKU IDs follow the same pattern as the old ones, except starting from a different offset.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 82
+      },
+      "revId": "c2f90496604de1ec353ba80711ea80b57a42439d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
