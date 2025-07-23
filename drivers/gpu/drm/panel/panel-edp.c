@@ -409,7 +409,7 @@ static int panel_edp_disable(struct drm_panel *panel)
 static int panel_edp_suspend(struct device *dev)
 {
 	struct panel_edp *p = dev_get_drvdata(dev);
-
+	pr_info("bincia %s %d\n", __func__, __LINE__);
 	drm_dp_dpcd_set_powered(p->aux, false);
 	gpiod_set_value_cansleep(p->enable_gpio, 0);
 	regulator_disable(p->supply);
@@ -422,6 +422,7 @@ static int panel_edp_unprepare(struct drm_panel *panel)
 {
 	struct panel_edp *p = to_panel_edp(panel);
 	int ret;
+	pr_info("bincia %s %d\n", __func__, __LINE__);
 
 	/* Unpreparing when already unprepared is a no-op */
 	if (!p->prepared)
@@ -644,7 +645,7 @@ static int panel_edp_get_modes(struct drm_panel *panel,
 		num += panel_edp_get_non_edid_modes(p, connector);
 	else if (!num)
 		dev_warn(p->base.dev, "No display modes\n");
-
+	pr_info("bincia %s %d mode=%d\n", __func__, __LINE__, num);
 	/*
 	 * TODO: Remove once all drm drivers call
 	 * drm_connector_set_orientation_from_panel()
@@ -861,23 +862,23 @@ static int panel_edp_probe(struct device *dev, const struct panel_desc *desc,
 	struct display_timing dt;
 	struct device_node *ddc;
 	int err;
-
+	pr_info("bincia %s %d\n", __func__, __LINE__);
 	panel = devm_kzalloc(dev, sizeof(*panel), GFP_KERNEL);
 	if (!panel)
 		return -ENOMEM;
-
+	pr_info("bincia %s %d\n", __func__, __LINE__);
 	panel->enabled = false;
 	panel->prepared_time = 0;
 	panel->desc = desc;
 	panel->aux = aux;
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	panel->no_hpd = of_property_read_bool(dev->of_node, "no-hpd");
 	if (!panel->no_hpd) {
 		err = panel_edp_get_hpd_gpio(dev, panel);
 		if (err)
 			return err;
 	}
-
+	pr_info("bincia %s %d\n", __func__, __LINE__);
 	panel->supply = devm_regulator_get(dev, "power");
 	if (IS_ERR(panel->supply))
 		return PTR_ERR(panel->supply);
@@ -887,10 +888,11 @@ static int panel_edp_probe(struct device *dev, const struct panel_desc *desc,
 	if (IS_ERR(panel->enable_gpio))
 		return dev_err_probe(dev, PTR_ERR(panel->enable_gpio),
 				     "failed to request GPIO\n");
-
+	pr_info("bincia %s %d\n", __func__, __LINE__);
 	err = of_drm_get_panel_orientation(dev->of_node, &panel->orientation);
 	if (err) {
 		dev_err(dev, "%pOF: failed to get orientation %d\n", dev->of_node, err);
+	pr_info("bincia %s %d\n", __func__, __LINE__);
 		return err;
 	}
 
@@ -898,24 +900,24 @@ static int panel_edp_probe(struct device *dev, const struct panel_desc *desc,
 	if (ddc) {
 		panel->ddc = of_find_i2c_adapter_by_node(ddc);
 		of_node_put(ddc);
-
+	pr_info("bincia %s %d\n", __func__, __LINE__);
 		if (!panel->ddc)
 			return -EPROBE_DEFER;
 	} else if (aux) {
 		panel->ddc = &aux->ddc;
 	}
-
+	pr_info("bincia %s %d\n", __func__, __LINE__);
 	if (!of_get_display_timing(dev->of_node, "panel-timing", &dt))
 		panel_edp_parse_panel_timing_node(dev, panel, &dt);
 
 	dev_set_drvdata(dev, panel);
-
+	pr_info("bincia %s %d\n", __func__, __LINE__);
 	drm_panel_init(&panel->base, dev, &panel_edp_funcs, DRM_MODE_CONNECTOR_eDP);
 
 	err = drm_panel_of_backlight(&panel->base);
 	if (err)
 		goto err_finished_ddc_init;
-
+	pr_info("bincia %s %d\n", __func__, __LINE__);
 	/*
 	 * We use runtime PM for prepare / unprepare since those power the panel
 	 * on and off and those can be very slow operations. This is important
@@ -925,22 +927,26 @@ static int panel_edp_probe(struct device *dev, const struct panel_desc *desc,
 	pm_runtime_enable(dev);
 	pm_runtime_set_autosuspend_delay(dev, 1000);
 	pm_runtime_use_autosuspend(dev);
-
+	pr_info("bincia %s %d\n", __func__, __LINE__);
 	if (of_device_is_compatible(dev->of_node, "edp-panel")) {
+	pr_info("bincia %s %d\n", __func__, __LINE__);
 		err = generic_edp_panel_probe(dev, panel);
 		if (err) {
 			dev_err_probe(dev, err,
 				      "Couldn't detect panel nor find a fallback\n");
+	pr_info("bincia %s %d\n", __func__, __LINE__);
 			goto err_finished_pm_runtime;
 		}
 		/* generic_edp_panel_probe() replaces desc in the panel */
 		desc = panel->desc;
 	} else if (desc->bpc != 6 && desc->bpc != 8 && desc->bpc != 10) {
+	pr_info("bincia %s %d\n", __func__, __LINE__);
 		dev_warn(dev, "Expected bpc in {6,8,10} but got: %u\n", desc->bpc);
 	}
 
 	if (!panel->base.backlight && panel->aux) {
 		pm_runtime_get_sync(dev);
+	pr_info("bincia %s %d\n", __func__, __LINE__);
 		err = drm_panel_dp_aux_backlight(&panel->base, panel->aux);
 		pm_runtime_mark_last_busy(dev);
 		pm_runtime_put_autosuspend(dev);
@@ -952,13 +958,15 @@ static int panel_edp_probe(struct device *dev, const struct panel_desc *desc,
 		 */
 		if (err)
 			dev_warn(dev, "failed to register dp aux backlight: %d\n", err);
+	pr_info("bincia %s %d\n", __func__, __LINE__);
 	}
 
 	drm_panel_add(&panel->base);
-
+	pr_info("bincia %s %d\n", __func__, __LINE__);
 	return 0;
 
 err_finished_pm_runtime:
+	pr_info("bincia %s %d\n", __func__, __LINE__);
 	pm_runtime_dont_use_autosuspend(dev);
 	pm_runtime_disable(dev);
 err_finished_ddc_init:
@@ -2236,12 +2244,12 @@ static const struct edp_panel_entry *find_edp_panel(u32 panel_id, const struct d
 static int panel_edp_platform_probe(struct platform_device *pdev)
 {
 	const struct of_device_id *id;
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	/* Skip one since "edp-panel" is only supported on DP AUX bus */
 	id = of_match_node(platform_of_match + 1, pdev->dev.of_node);
 	if (!id)
 		return -ENODEV;
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	return panel_edp_probe(&pdev->dev, id->data, NULL);
 }
 
@@ -2275,11 +2283,11 @@ static struct platform_driver panel_edp_platform_driver = {
 static int panel_edp_dp_aux_ep_probe(struct dp_aux_ep_device *aux_ep)
 {
 	const struct of_device_id *id;
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	id = of_match_node(platform_of_match, aux_ep->dev.of_node);
 	if (!id)
 		return -ENODEV;
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	return panel_edp_probe(&aux_ep->dev, id->data, aux_ep->aux);
 }
 
