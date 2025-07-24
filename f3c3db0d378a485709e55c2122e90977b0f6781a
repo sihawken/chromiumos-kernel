@@ -16,6 +16,23 @@
       "message": "## patch set 112\n1) rebase to CL:6572775\n2) clk: fix clk_get_rate issue: CL:6140059\n3) edp: fix commit msg: CL:6253420\n4) spi: Reorder the property sequence in the SPI node: CL:6140073\n5) dp/obiwan: Add phy control for obiwan: CL:6467189\n6) mailbox: split CL:6132516 into CL:6132516 and CL:6780765\n7) dp: fix conflict issues: CL:6713910\n8) thermal: Modify the critical temperature to 103C: CL:6140078\n9) anakin: add new SKUID: squash CL:6768803 into CL:6601354.\n10) dmips: update capacity-dmips-mhz: CL:6132503\n## patch set 113\n11) yoda: add new SKUID: squash CL:6780001 into CL:6549799",
       "revId": "f3c3db0d378a485709e55c2122e90977b0f6781a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d24e8639_10f247d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 113
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-24T07:05:16Z",
+      "side": 1,
+      "message": "## patch set 114\n12) dp: Add phy control for obiwan CL:6780184",
+      "revId": "f3c3db0d378a485709e55c2122e90977b0f6781a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
