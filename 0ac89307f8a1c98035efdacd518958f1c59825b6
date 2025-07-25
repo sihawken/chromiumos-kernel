@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ccca6f_daa05ee5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 115
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-25T08:31:29Z",
+      "side": 1,
+      "message": "## patch set 115\n1) rebase to CL:6780773\n2) dp: add dp chromium patch CL:6774043\n3) dp: fix unresolved comments: CL:6713910\n4) pmic/clk: add hack patches for s/r: CL:6785833, CL:6785834",
+      "revId": "0ac89307f8a1c98035efdacd518958f1c59825b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
