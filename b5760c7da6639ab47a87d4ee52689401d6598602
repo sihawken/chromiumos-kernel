@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77be9cd5_a664ca74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 116
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-25T08:55:52Z",
+      "side": 1,
+      "message": "## patch set 116\n5) dp: fix conflict issues: CL:6253460",
+      "revId": "b5760c7da6639ab47a87d4ee52689401d6598602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
