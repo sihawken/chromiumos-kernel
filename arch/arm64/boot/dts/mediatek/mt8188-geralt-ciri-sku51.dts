@@ -1,18 +1,15 @@
 // SPDX-License-Identifier: (GPL-2.0 OR MIT)
 /*
  * Copyright 2025 Google LLC
- *
- * Panel ID: 0x33 (csot)
- * Unprovisioned SKU: 0x7FFFFF00UL | 0x33
  */
 /dts-v1/;
 #include "mt8188-geralt-ciri.dtsi"
 #include "mt8188-ciri-camera-v4l2.dtsi"
 
 / {
-	model = "Google Ciri sku8/unprovisioned board";
-	compatible = "google,ciri-sku8", "google,ciri-sku2147483443",
-		     "google,ciri", "mediatek,mt8188";
+	model = "Google Ciri sku51";
+	compatible = "google,ciri-sku51", "google,ciri-sku819",
+				"google,ciri", "mediatek,mt8188";
 };
 
 &dsi_panel {

@@ -12,7 +12,8 @@
 
 / {
 	model = "Google Ciri sku5(rev4) board";
-	compatible = "google,ciri-sku5", "google,ciri", "mediatek,mt8188";
+	compatible = "google,ciri-sku5", "google,ciri-sku1314",
+				"google,ciri-sku1570", "google,ciri", "mediatek,mt8188";
 };
 
 &dsi_panel {

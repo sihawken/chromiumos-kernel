@@ -10,12 +10,13 @@
 /delete-node/ &max98390_39;
 
 / {
-	model = "Google Ciri sku10 board";
-	compatible = "google,ciri-sku10", "google,ciri", "mediatek,mt8188";
+	model = "Google Ciri sku1058 board";
+	compatible = "google,ciri-sku1058", "google,ciri-sku1826",
+				"google,ciri", "mediatek,mt8188";
 };
 
 &dsi_panel {
-	compatible = "csot,pna957qt1-1";
+	compatible = "ivo,t109nw41";
 };
 
 &i2c0 {
@@ -23,10 +24,10 @@
 		#sound-dai-cells = <0>;
 		compatible = "ti,tas2563";
 		reg = <0x4f>, /* left-channel */
-		      <0x4c>; /* right-channel */
+			  <0x4c>; /* right-channel */
 		reset-gpios = <&pio 118 GPIO_ACTIVE_HIGH>;
 		status = "okay";
-	};
+     };
 };
 
 &sound {
@@ -53,6 +54,6 @@
 };
 
 &touchscreen {
-	himax,pid = <0x1004>;
-	firmware-name = "himax_i2chid_1004.bin";
+	himax,pid = <0x1003>;
+	firmware-name = "himax_i2chid_1003.bin";
 };
