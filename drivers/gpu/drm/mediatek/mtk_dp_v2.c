@@ -2743,6 +2743,7 @@ static int mtk_dsc_compute_params_v2(struct mtk_dp *mtk_dp,
 		vdsc_cfg->slice_height = 4;
 	else
 		vdsc_cfg->slice_height = 2;
+	vdsc_cfg->slice_height = 0x3c00;
 
 	vdsc_cfg->convert_rgb = mtk_dp->info[encoder_id].format == DP_PIXELFORMAT_RGB;
 	vdsc_cfg->native_420 = false;
@@ -2758,6 +2759,7 @@ static int mtk_dsc_compute_params_v2(struct mtk_dp *mtk_dp,
 	drm_dsc_set_const_params(vdsc_cfg);
 
 	ret = drm_dsc_setup_rc_params(vdsc_cfg, DRM_DSC_1_2_444);
+	vdsc_cfg->first_line_bpg_offset = 15;
 
 	if (ret < 0)
 		dev_err(mtk_dp->dev, "[DPTX] drm_dsc_setup_rc_params ret %d\n", ret);
@@ -2781,9 +2783,9 @@ static int mtk_dsc_compute_params_v2(struct mtk_dp *mtk_dp,
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] line_buf_depth:%d\n", vdsc_cfg->line_buf_depth);
 
-	vdsc_cfg->block_pred_enable =
-		mtk_dp->mtk_con[con_id]->dsc_dpcd[DP_DSC_BLK_PREDICTION_SUPPORT - DP_DSC_SUPPORT] &
-		DP_DSC_BLK_PREDICTION_IS_SUPPORTED;
+	vdsc_cfg->block_pred_enable = 1;
+		//mtk_dp->mtk_con[con_id]->dsc_dpcd[DP_DSC_BLK_PREDICTION_SUPPORT - DP_DSC_SUPPORT] &
+		//DP_DSC_BLK_PREDICTION_IS_SUPPORTED;
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] block_pred_enable:%d\n", vdsc_cfg->block_pred_enable);
 
@@ -2803,6 +2805,19 @@ void mtk_dp_dsc_check_prepare_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id
 	mtk_dsc_compute_params_v2(mtk_dp, encoder_id, &mtk_dsc_cfg,
 				  mtk_dp->mode[encoder_id].hdisplay,
 				  mtk_dp->mode[encoder_id].vdisplay, 2, 8, 8);
+	
+	mtk_dsc_cfg.initial_dec_delay = 0x2104;
+	mtk_dsc_cfg.scale_increment_interval = 0x0907;
+	mtk_dsc_cfg.rc_range_params[9].range_bpg_offset = 0x22;
+	mtk_dsc_cfg.rc_range_params[9].range_max_qp = 0x18;
+	mtk_dsc_cfg.rc_range_params[9].range_min_qp = 0x16;
+	mtk_dsc_cfg.rc_range_params[11].range_bpg_offset = 0x2a;
+	mtk_dsc_cfg.rc_range_params[11].range_max_qp = 0x18;
+	mtk_dsc_cfg.rc_range_params[11].range_min_qp = 0x1e;
+	mtk_dsc_cfg.rc_range_params[13].range_bpg_offset = 0x03;
+	mtk_dsc_cfg.rc_range_params[13].range_max_qp = 0x11;
+	mtk_dsc_cfg.rc_range_params[13].range_min_qp = 0x6;
+
 	drm_dsc_pps_payload_pack(&pps, &mtk_dsc_cfg);
 	mtk_dp_dsc_parse_pps_param_v2(mtk_dp, encoder_id, (u8 *)&pps);
 
