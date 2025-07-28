@@ -16,6 +16,24 @@
       "message": "Can you share the ToT CL? and update the commit message accordingly (cherry picked from commit ...)",
       "revId": "1fba924e74e2e9e1ff790d3374f6428ee4d103a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9225e0dc_3f4fabfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2025-07-28T02:42:53Z",
+      "side": 1,
+      "message": "Hi,Shawn \n\nCL:6238441 CHROMIUM Update boe-tv101wum-nl6 panel driver, it include TOT CL:5348575.\n\nThere is no problem in TOT. I guess the DRM component in the factory may be too old, but the CLK calculation result has some deviations, so TOT cannot be introduced in the factory branch about the display mode parameters of starry_himax83102_j02.",
+      "parentUuid": "4ed95123_0ac7151d",
+      "revId": "1fba924e74e2e9e1ff790d3374f6428ee4d103a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
