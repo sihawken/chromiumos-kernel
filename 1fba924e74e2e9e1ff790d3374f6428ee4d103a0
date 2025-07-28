@@ -34,6 +34,24 @@
       "parentUuid": "4ed95123_0ac7151d",
       "revId": "1fba924e74e2e9e1ff790d3374f6428ee4d103a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "844eceed_aad9dd21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2025-07-28T02:45:01Z",
+      "side": 1,
+      "message": "hi Shawn\n\nTo explain, this CL was not logged in the main branch, because the panel parameters of the TOT branch and the factory were different before, but in the middle, due to the cherry-pick of some other CLs, the parameters of the TOT branch were synchronized to the factory branch, resulting in the stylus being non-functional (the frequency changed), so we only rolled back this small part in the factory branch.\n\nThis is the modification of other CLs before:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6238441/4/drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c#2033\n\nthanks",
+      "parentUuid": "4ed95123_0ac7151d",
+      "revId": "1fba924e74e2e9e1ff790d3374f6428ee4d103a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
