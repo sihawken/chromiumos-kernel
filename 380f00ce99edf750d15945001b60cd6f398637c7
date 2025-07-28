@@ -1,0 +1,220 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dd07899_d12bfe2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-28T10:06:05Z",
+      "side": 1,
+      "message": "This adds duplicated DTS files without strong reasons. Please refer to https://crrev.com/c/6252177, and properly reuse the existing sku0 to sku11 DTS files.\n\nAlso, make sure to indent with 8-space width tabs, and don\u0027t modify unrelated compatibles strings (e.g. 1 line to 2 lines) in other DTS files.",
+      "revId": "380f00ce99edf750d15945001b60cd6f398637c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f5dd26_93a7db82",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-28T10:06:05Z",
+      "side": 1,
+      "message": "I strongly prefer using a sequential SKU ID if possible, unless there\u0027s no way to avoid that in Coreboot.\n\nThis will make things complicated in future upstreaming as we need to explain to maintainers why we can\u0027t keep the SKU ID simple.",
+      "revId": "380f00ce99edf750d15945001b60cd6f398637c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "364c91bd_270f93e3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-28T10:06:05Z",
+      "side": 1,
+      "message": "Use 8-space width tabs.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 37
+      },
+      "revId": "380f00ce99edf750d15945001b60cd6f398637c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4427ab2b_59c02edd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku1.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-28T10:06:05Z",
+      "side": 1,
+      "message": "Use 8-space width tabs.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 37
+      },
+      "revId": "380f00ce99edf750d15945001b60cd6f398637c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a41b891b_3b811995",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku1058.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-28T10:06:05Z",
+      "side": 1,
+      "message": "All the newly added Copyright years are wrong. Use `2025`",
+      "revId": "380f00ce99edf750d15945001b60cd6f398637c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "057dde54_c57f7e25",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku1331.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-28T10:06:05Z",
+      "side": 1,
+      "message": "This looks like `mt8188-geralt-ciri-sku11.dts`.",
+      "revId": "380f00ce99edf750d15945001b60cd6f398637c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "788bcbab_8a5b3183",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku2.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-28T10:06:05Z",
+      "side": 1,
+      "message": "Revert this and keep the original format. Up to 100 column per line is acceptable.",
+      "revId": "380f00ce99edf750d15945001b60cd6f398637c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a992109_68e1a355",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku3.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-28T10:06:05Z",
+      "side": 1,
+      "message": "Revert this and keep the original format. Up to 100 column per line is acceptable.",
+      "revId": "380f00ce99edf750d15945001b60cd6f398637c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10fbacaf_87270a2f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku34.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-28T10:06:05Z",
+      "side": 1,
+      "message": "This is `mt8188-geralt-ciri-sku3.dts`. I\u0027ll stop checking the others as I believe most new DTS files here are a dup of existing ones.",
+      "revId": "380f00ce99edf750d15945001b60cd6f398637c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3047e521_5203a4b6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku51.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-28T10:06:05Z",
+      "side": 1,
+      "message": "This file is essentially `mt8188-geralt-ciri-sku8.dts`, isn\u0027t it? Why not extend the compatibles there?",
+      "revId": "380f00ce99edf750d15945001b60cd6f398637c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dcb5c29_d1cab733",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku6.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-28T10:06:05Z",
+      "side": 1,
+      "message": "Revert this and keep the original format. Up to 100 column per line is acceptable.",
+      "revId": "380f00ce99edf750d15945001b60cd6f398637c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a063bdd4_81f77acb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku7.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-28T10:06:05Z",
+      "side": 1,
+      "message": "Revert this and keep the original format. Up to 100 column per line is acceptable.",
+      "revId": "380f00ce99edf750d15945001b60cd6f398637c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
