@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d086ecf_15fb1025",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-07-28T12:47:58Z",
+      "side": 1,
+      "message": "if we can want to detect panel by panel id, we can not use sequential SKU ID",
+      "parentUuid": "04f5dd26_93a7db82",
+      "revId": "380f00ce99edf750d15945001b60cd6f398637c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "364c91bd_270f93e3",
         "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku0.dts",
         "patchSetId": 3
@@ -48,6 +66,30 @@
       "writtenOn": "2025-07-28T10:06:05Z",
       "side": 1,
       "message": "Use 8-space width tabs.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 37
+      },
+      "revId": "380f00ce99edf750d15945001b60cd6f398637c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0bc1063_d394f753",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-07-28T12:47:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "364c91bd_270f93e3",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef61441f_6683d6f6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku1.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-07-28T12:47:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4427ab2b_59c02edd",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 37
+      },
+      "revId": "380f00ce99edf750d15945001b60cd6f398637c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a41b891b_3b811995",
@@ -98,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45df4837_97541774",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku1058.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-07-28T12:47:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a41b891b_3b811995",
+      "revId": "380f00ce99edf750d15945001b60cd6f398637c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "057dde54_c57f7e25",
@@ -111,6 +195,24 @@
       "writtenOn": "2025-07-28T10:06:05Z",
       "side": 1,
       "message": "This looks like `mt8188-geralt-ciri-sku11.dts`.",
+      "revId": "380f00ce99edf750d15945001b60cd6f398637c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e64694f_a04e30a1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku1331.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-07-28T12:47:58Z",
+      "side": 1,
+      "message": "remove mt8188-geralt-ciri-sku11.dts.",
+      "parentUuid": "057dde54_c57f7e25",
       "revId": "380f00ce99edf750d15945001b60cd6f398637c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -179,6 +281,24 @@
       "writtenOn": "2025-07-28T10:06:05Z",
       "side": 1,
       "message": "This file is essentially `mt8188-geralt-ciri-sku8.dts`, isn\u0027t it? Why not extend the compatibles there?",
+      "revId": "380f00ce99edf750d15945001b60cd6f398637c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea1c5e6d_01f60620",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku51.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-07-28T12:47:58Z",
+      "side": 1,
+      "message": "remove mt8188-geralt-ciri-sku8.dts",
+      "parentUuid": "3047e521_5203a4b6",
       "revId": "380f00ce99edf750d15945001b60cd6f398637c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
