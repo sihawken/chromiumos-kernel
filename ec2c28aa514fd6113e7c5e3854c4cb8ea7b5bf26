@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23734bc_00f8576b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2025-07-28T15:12:48Z",
+      "side": 1,
+      "message": "Please fix the issues raised by \"Sean Paul\"",
+      "revId": "ec2c28aa514fd6113e7c5e3854c4cb8ea7b5bf26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
