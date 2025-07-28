@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e66d58e_f954fd2d",
+        "filename": "Documentation/ABI/testing/sysfs-class-typec",
+        "patchSetId": 19
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-07-28T20:30:27Z",
+      "side": 1,
+      "message": "Re-word this to desired functionality (changes alt-mode to mode + describes changing multiple priorities):\n```\nIf the new value is already in use by another mode, the priority of the conflicting \nmode and any subsequent modes will be incremented until they are all unique.\n```",
+      "revId": "ff1d9c0dcf8dca50050c0b2f83c855c7a683bdf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2383906_244aa1da",
+        "filename": "Documentation/ABI/testing/sysfs-class-typec",
+        "patchSetId": 19
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-07-28T20:30:27Z",
+      "side": 1,
+      "message": "Currently, `/sys/class/typec/portN-partner/portN-partner.M/description` shows `DisplayPort`, `Thunderbolt3`, etc. \n\nIt might be a good idea to continue this convention instead of the shorthand since this is read-only now.",
+      "revId": "ff1d9c0dcf8dca50050c0b2f83c855c7a683bdf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
