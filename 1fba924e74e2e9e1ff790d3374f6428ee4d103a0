@@ -52,6 +52,24 @@
       "parentUuid": "4ed95123_0ac7151d",
       "revId": "1fba924e74e2e9e1ff790d3374f6428ee4d103a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9b9d7e_ff915419",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-07-28T03:11:58Z",
+      "side": 1,
+      "message": "With this case, we will need \"Backport:\" tag, and the same \"Change-Id:\" as ToT to indicate that this CL was picked from which CL, and reason etc...\n\nThis can keep the relation chain that help people understand the whole story.",
+      "parentUuid": "9225e0dc_3f4fabfa",
+      "revId": "1fba924e74e2e9e1ff790d3374f6428ee4d103a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
