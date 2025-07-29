@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37aafa80_e7b55baa",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-29T04:14:07Z",
+      "side": 1,
+      "message": "Acknowledged. Talked to Knox about this, and it can be costly in maintaining a mapping in FW report sequential SKUs (bin size / FW uprev cost).",
+      "parentUuid": "127e020c_3b8f447f",
+      "revId": "380f00ce99edf750d15945001b60cd6f398637c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "364c91bd_270f93e3",
