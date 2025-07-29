@@ -16,6 +16,24 @@
       "message": "Ping for review.",
       "revId": "531d77fad022b730dd7f318b5c0c3e0b92b9418e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de7826bf_3fbc7846",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-07-29T02:59:39Z",
+      "side": 1,
+      "message": "Whether user space will set sec mode even if for non-svp?",
+      "parentUuid": "425c3af5_a8d39e83",
+      "revId": "531d77fad022b730dd7f318b5c0c3e0b92b9418e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
