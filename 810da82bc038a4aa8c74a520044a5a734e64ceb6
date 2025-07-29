@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d49c6bf_3cdae81a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-07-29T02:34:30Z",
+      "side": 1,
+      "message": "Do we need to revert CL in ToT (i.e.: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5348575)?",
+      "revId": "810da82bc038a4aa8c74a520044a5a734e64ceb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
