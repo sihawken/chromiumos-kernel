@@ -9,6 +9,7 @@
 #include <linux/component.h>
 #include <linux/module.h>
 #include <linux/of.h>
+#include <linux/of_address.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
@@ -46,6 +47,11 @@
 #define DISP_RDMA_MEM_SRC_PITCH			0x002c
 #define DISP_RDMA_MEM_GMC_SETTING_0		0x0030
 #define DISP_REG_RDMA_FIFO_CON			0x0040
+#define DISP_RDMA_DEBUG				0x0090
+#define DEBUG_OUT_SEL				0x0300
+#define DISP_REG_RDMA_CRC			0x00f4
+#define DISP_REG_RDMA_DATA_SEL			0x0018
+#define DISP_REG_RDMA_SEL			0x000a
 #define RDMA_FIFO_UNDERFLOW_EN				BIT(31)
 #define RDMA_FIFO_PSEUDO_SIZE(bytes)			(((bytes) / 16) << 16)
 #define RDMA_OUTPUT_VALID_FIFO_THRESHOLD(bytes)		((bytes) / 16)
@@ -74,6 +80,20 @@ struct mtk_disp_rdma_data {
 	const u32 *formats;
 	size_t num_formats;
 	unsigned int threshold;
+<<<<<<< PATCH SET (b07449e62d3eab9c9aa7e7582e167227ad73c228 WIP: drm/mediatek: Add CRC support for MT8189)
+	unsigned int to_mminfra_out;
+	unsigned int pre_ultra_low_us;
+	unsigned int pre_ultra_high_us;
+	unsigned int ultra_low_us;
+	unsigned int ultra_high_us;
+	const struct of_device_id *rdma_probe_sys;
+||||||| BASE      (7a1e7fd2f2fb432ba553fffa63ee56f83ebd1517 CHROMIUM: arm64: dts: mediatek: mt8189: Add DRM CRC setting)
+	unsigned int pre_ultra_low_us;
+	unsigned int pre_ultra_high_us;
+	unsigned int ultra_low_us;
+	unsigned int ultra_high_us;
+=======
+>>>>>>> BASE      (002749c47ae3e91c3e05d245134c33762a0b782a CHROMIUM: drm/bridge: IT61620 Add VSIF packet to HDMI Source)
 };
 
 /*
@@ -88,6 +108,17 @@ struct mtk_disp_rdma {
 	void				(*vblank_cb)(void *data);
 	void				*vblank_cb_data;
 	u32				fifo_size;
+	struct mtk_crtc_crc		crc;
+};
+
+static const u32 rdma_crc_ofs[] = {
+	DISP_REG_RDMA_CRC,
+};
+
+enum rdma_sys_id {
+	RDMA_SYS_MMINFRA,
+	RDMA_SYS_DISPSYS,
+	RDMA_SYS_MAX
 };
 
 static irqreturn_t mtk_disp_rdma_irq_handler(int irq, void *dev_id)
@@ -113,6 +144,27 @@ static void rdma_update_bits(struct device *dev, unsigned int reg,
 
 	tmp = (tmp & ~mask) | (val & mask);
 	writel(tmp, rdma->regs + reg);
+}
+
+size_t mtk_rdma_crc_cnt(struct device *dev)
+{
+	struct mtk_disp_rdma *priv = dev_get_drvdata(dev);
+
+	return priv->crc.cnt;
+}
+
+u32 *mtk_rdma_crc_entry(struct device *dev)
+{
+	struct mtk_disp_rdma *priv = dev_get_drvdata(dev);
+
+	return priv->crc.va;
+}
+
+void mtk_rdma_crc_read(struct device *dev)
+{
+	struct mtk_disp_rdma *priv = dev_get_drvdata(dev);
+
+	mtk_crtc_read_crc(&priv->crc);
 }
 
 void mtk_rdma_register_vblank_cb(struct device *dev,
@@ -174,13 +226,31 @@ void mtk_rdma_clk_disable(struct device *dev)
 
 void mtk_rdma_start(struct device *dev)
 {
+	struct mtk_disp_rdma *priv = dev_get_drvdata(dev);
+
 	rdma_update_bits(dev, DISP_REG_RDMA_GLOBAL_CON, RDMA_ENGINE_EN,
 			 RDMA_ENGINE_EN);
+
+	if (priv->crc.cnt && priv->crc.crc_sel_reg && priv->crc.crc_out_reg) {
+		writel(DISP_REG_RDMA_SEL, priv->crc.crc_sel_reg + DEBUG_OUT_SEL);
+		writel(DISP_REG_RDMA_DATA_SEL, priv->crc.crc_out_reg + DEBUG_OUT_SEL);
+
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
+		mtk_crtc_start_crc_cmdq(&priv->crc);
+#endif
+	}
 }
 
 void mtk_rdma_stop(struct device *dev)
 {
+	struct mtk_disp_rdma *priv = dev_get_drvdata(dev);
+
 	rdma_update_bits(dev, DISP_REG_RDMA_GLOBAL_CON, RDMA_ENGINE_EN, 0);
+
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
+	if (priv->crc.cnt)
+		mtk_crtc_stop_crc_cmdq(&priv->crc);
+#endif
 }
 
 void mtk_rdma_config(struct device *dev, unsigned int width,
@@ -314,6 +384,52 @@ static const struct component_ops mtk_disp_rdma_component_ops = {
 	.unbind = mtk_disp_rdma_unbind,
 };
 
+static const struct of_device_id mt8189_disp_rdma_probe[RDMA_SYS_MAX] = {
+	[RDMA_SYS_MMINFRA] = { .compatible = "mediatek,mt8189-mm-infra" },
+	[RDMA_SYS_DISPSYS] = { .compatible = "mediatek,mt8189-mmsys" }
+};
+
+static phys_addr_t __get_reg_by_id(struct platform_device *pdev,
+						enum rdma_sys_id id)
+{
+	return 0;
+	struct device_node *node;
+	//struct platform_device *rdma_pdev = NULL;
+	const struct mtk_disp_rdma_data *rdma_data;
+	const char *compat;
+	struct resource *res = NULL;
+	int ret;
+
+	if (!pdev)
+		return NULL;
+
+	if (id < RDMA_SYS_MMINFRA || id >= RDMA_SYS_MAX) {
+		dev_err(&pdev->dev, "Illegal sys id %d\n", id);
+	}
+
+	rdma_data = of_device_get_match_data(&pdev->dev);
+	if (!rdma_data) {
+		dev_err(&pdev->dev, "have no driver data to find node\n");
+	}
+	compat = rdma_data->rdma_probe_sys[id].compatible;
+
+	node = of_find_compatible_node(NULL, NULL, compat);
+	if (WARN_ON(!node)) {
+		dev_err(&pdev->dev, "find node from id %d failed\n", id);
+	}
+	ret = of_address_to_resource(node, 0, res);
+
+	of_node_put(node);
+	/*
+	rdma_pdev = of_find_device_by_node(node);
+
+	if (WARN_ON(!rdma_pdev)) {
+		dev_err(&pdev->dev, "find pdev from id %d failed\n", id);
+	}
+	*/
+	return res->start;
+}
+
 static int mtk_disp_rdma_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -381,13 +497,53 @@ static int mtk_disp_rdma_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to add component: %d\n", ret);
 	}
 
+	/* set crc source */
+	priv->crc.cnt = ARRAY_SIZE(rdma_crc_ofs);
+	priv->crc.to_mminfra_out = priv->data->to_mminfra_out;
+	if (priv->crc.cnt) {
+		dev_err(dev, "%s %d\n", __func__, __LINE__);
+
+		priv->crc.crc_out = __get_reg_by_id(pdev, RDMA_SYS_MMINFRA);
+				dev_err(dev, "%s %d\n", __func__, __LINE__);
+		priv->crc.crc_out_reg = ioremap(0x1e800000, 0x400);
+				dev_err(dev, "%s %d\n", __func__, __LINE__);
+
+		priv->crc.crc_sel =  __get_reg_by_id(pdev, RDMA_SYS_DISPSYS);
+				dev_err(dev, "%s %d\n", __func__, __LINE__);
+		priv->crc.crc_sel_reg = ioremap(0x14000000, 0x400);
+				dev_err(dev, "%s %d\n", __func__, __LINE__);
+
+		priv->cmdq_reg.pa_base = priv->crc.crc_sel;
+		priv->cmdq_reg.offset = DISP_REG_RDMA_CRC;
+		priv->crc.ofs = rdma_crc_ofs;
+		priv->crc.rst_ofs = DISP_RDMA_DEBUG;
+		priv->crc.rst_msk = RDMA_ENGINE_EN;
+		priv->crc.va = kcalloc(priv->crc.cnt, sizeof(*priv->crc.va), GFP_KERNEL);
+		if (!priv->crc.va) {
+			dev_err(dev, "failed to allocate memory for crc\n");
+			priv->crc.cnt = 0;
+		}
+
+		if (of_property_read_u32_index(dev->of_node, "mediatek,gce-events", 0,
+					       &priv->crc.cmdq_event))
+			dev_warn(dev, "failed to get gce-events for crc\n");
+
+		priv->crc.cmdq_reg = &priv->cmdq_reg;
+		mtk_crtc_create_crc_cmdq(dev, &priv->crc);
+	}
+
 	return ret;
 }
 
 static void mtk_disp_rdma_remove(struct platform_device *pdev)
 {
-	component_del(&pdev->dev, &mtk_disp_rdma_component_ops);
+	struct mtk_disp_rdma *priv = dev_get_drvdata(&pdev->dev);
 
+	component_del(&pdev->dev, &mtk_disp_rdma_component_ops);
+	if (priv->crc.cnt) {
+		kfree(priv->crc.va);
+		memset(&priv->crc, 0, sizeof(struct mtk_crtc_crc));
+	}
 	pm_runtime_disable(&pdev->dev);
 }
 
@@ -419,6 +575,20 @@ static const struct mtk_disp_rdma_data mt8189_rdma_driver_data = {
 	.fifo_size = 2200,
 	.formats = mt8173_formats,
 	.num_formats = ARRAY_SIZE(mt8173_formats),
+<<<<<<< PATCH SET (b07449e62d3eab9c9aa7e7582e167227ad73c228 WIP: drm/mediatek: Add CRC support for MT8189)
+	.pre_ultra_low_us = 250,
+	.pre_ultra_high_us = 260,
+	.ultra_low_us = 230,
+	.ultra_high_us = 250,
+	.to_mminfra_out = 1,
+	.rdma_probe_sys = mt8189_disp_rdma_probe,
+||||||| BASE      (7a1e7fd2f2fb432ba553fffa63ee56f83ebd1517 CHROMIUM: arm64: dts: mediatek: mt8189: Add DRM CRC setting)
+	.pre_ultra_low_us = 250,
+	.pre_ultra_high_us = 260,
+	.ultra_low_us = 230,
+	.ultra_high_us = 250,
+=======
+>>>>>>> BASE      (002749c47ae3e91c3e05d245134c33762a0b782a CHROMIUM: drm/bridge: IT61620 Add VSIF packet to HDMI Source)
 };
 
 static const struct of_device_id mtk_disp_rdma_driver_dt_match[] = {
