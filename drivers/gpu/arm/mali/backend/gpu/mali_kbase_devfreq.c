@@ -142,8 +142,10 @@ static int set_voltages(struct kbase_device *kbdev, unsigned long *volts,
 		if (kbdev->current_voltages[i] == volts[i])
 			continue;
 
+		dev_err(kbdev->dev, "regulator_set_voltage enter\n");
 		err = regulator_set_voltage(kbdev->regulators[i],
 					    volts[i], volts[i]);
+		dev_err(kbdev->dev, "regulator_set_voltage exit\n");
 		if (err) {
 			dev_err(kbdev->dev,
 				"Failed to set reg %d to voltage %lu: %d\n",

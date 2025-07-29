@@ -2710,6 +2710,7 @@ static inline int _regulator_check_status_enabled(struct regulator_dev *rdev)
 static int _regulator_do_enable(struct regulator_dev *rdev)
 {
 	int ret, delay;
+	const char *rdev_name = rdev_get_name(rdev);
 
 	/* Query before enabling in case configuration dependent.  */
 	ret = _regulator_get_enable_time(rdev);
@@ -2741,7 +2742,15 @@ static int _regulator_do_enable(struct regulator_dev *rdev)
 			rdev->ena_gpio_state = 1;
 		}
 	} else if (rdev->desc->ops->enable) {
+
 		ret = rdev->desc->ops->enable(rdev);
+		if (strstr(rdev_name, "sram_gpu")) {
+			printk("this is _regulator_do_enable %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+		}
+
+		if (strstr(rdev_name, "buck_vgpu")) {
+			printk("this is _regulator_do_enable %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+		}
 		if (ret < 0)
 			return ret;
 	} else {
@@ -2860,8 +2869,19 @@ static int _regulator_enable(struct regulator *regulator)
 {
 	struct regulator_dev *rdev = regulator->rdev;
 	int ret;
+	const char *rdev_name = rdev_get_name(rdev);
 
 	lockdep_assert_held_once(&rdev->mutex.base);
+
+
+	if (strstr(rdev_name, "sram_gpu")) {
+		printk("this is _regulator_enable %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
+
+	if (strstr(rdev_name, "buck_vgpu")) {
+		printk("this is _regulator_enable %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
+
 
 	if (rdev->use_count == 0 && rdev->supply) {
 		ret = _regulator_enable(rdev->supply);
@@ -2951,7 +2971,7 @@ EXPORT_SYMBOL_GPL(regulator_enable);
 static int _regulator_do_disable(struct regulator_dev *rdev)
 {
 	int ret;
-
+	const char *rdev_name = rdev_get_name(rdev);
 	trace_regulator_disable(rdev_get_name(rdev));
 
 	if (rdev->ena_pin) {
@@ -2964,6 +2984,13 @@ static int _regulator_do_disable(struct regulator_dev *rdev)
 
 	} else if (rdev->desc->ops->disable) {
 		ret = rdev->desc->ops->disable(rdev);
+		if (strstr(rdev_name, "sram_gpu")) {
+			printk("this is _regulator_do_disable %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+		}
+
+		if (strstr(rdev_name, "buck_vgpu")) {
+			printk("this is _regulator_do_disable %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+		}
 		if (ret != 0)
 			return ret;
 	}
@@ -2981,8 +3008,16 @@ static int _regulator_disable(struct regulator *regulator)
 {
 	struct regulator_dev *rdev = regulator->rdev;
 	int ret = 0;
-
+	const char *rdev_name = rdev_get_name(rdev);
 	lockdep_assert_held_once(&rdev->mutex.base);
+
+	if (strstr(rdev_name, "sram_gpu")) {
+		printk("this is _regulator_disable %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
+
+	if (strstr(rdev_name, "buck_vgpu")) {
+		printk("this is _regulator_disable %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
 
 	if (WARN(regulator->enable_count == 0,
 		 "unbalanced disables for %s\n", rdev_get_name(rdev)))
@@ -3107,6 +3142,17 @@ int regulator_force_disable(struct regulator *regulator)
 
 	ret = _regulator_force_disable(regulator->rdev);
 
+	const char *rdev_name = rdev_get_name(rdev);
+
+	if (strstr(rdev_name, "sram_gpu")) {
+		printk("this is regulator_force_disable %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
+
+	if (strstr(rdev_name, "buck_vgpu")) {
+		printk("this is regulator_force_disable %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
+
+
 	if (rdev->coupling_desc.n_coupled > 1)
 		regulator_balance_voltage(rdev, PM_SUSPEND_ON);
 
@@ -3134,6 +3180,17 @@ static void regulator_disable_work(struct work_struct *work)
 	int total_count = 0;
 
 	regulator_lock_dependent(rdev, &ww_ctx);
+
+	const char *rdev_name = rdev_get_name(rdev);
+
+	if (strstr(rdev_name, "sram_gpu")) {
+		printk("this is regulator_disable_work %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
+
+	if (strstr(rdev_name, "buck_vgpu")) {
+		printk("this is regulator_disable_work %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
+
 
 	/*
 	 * Workqueue functions queue the new work instance while the previous
@@ -3777,6 +3834,15 @@ static int regulator_set_voltage_unlocked(struct regulator *regulator,
 	int ret = 0;
 	int old_min_uV, old_max_uV;
 	int current_uV;
+	const char *rdev_name = rdev_get_name(rdev);
+
+	if (strstr(rdev_name, "sram_gpu")) {
+		printk("this is regulator_set_voltage_unlocked %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
+
+	if (strstr(rdev_name, "buck_vgpu")) {
+		printk("this is regulator_set_voltage_unlocked %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
 
 	/* If we're setting the same range as last time the change
 	 * should be a noop (some cpufreq implementations use the same
@@ -4396,6 +4462,16 @@ int regulator_sync_voltage_rdev(struct regulator_dev *rdev)
 {
 	int ret;
 
+	const char *rdev_name = rdev_get_name(rdev);
+
+	if (strstr(rdev_name, "sram_gpu")) {
+		printk("this is regulator_sync_voltage_rdev %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
+
+	if (strstr(rdev_name, "buck_vgpu")) {
+		printk("this is regulator_sync_voltage_rdev %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
+
 	regulator_lock(rdev);
 
 	if (!rdev->desc->ops->set_voltage &&
@@ -4430,6 +4506,16 @@ int regulator_sync_voltage(struct regulator *regulator)
 	struct regulator_dev *rdev = regulator->rdev;
 	struct regulator_voltage *voltage = &regulator->voltage[PM_SUSPEND_ON];
 	int ret, min_uV, max_uV;
+
+	const char *rdev_name = rdev_get_name(rdev);
+
+	if (strstr(rdev_name, "sram_gpu")) {
+		printk("this is regulator_sync_voltage %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
+
+	if (strstr(rdev_name, "buck_vgpu")) {
+		printk("this is regulator_sync_voltage %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
 
 	if (!regulator_ops_is_valid(rdev, REGULATOR_CHANGE_VOLTAGE))
 		return 0;

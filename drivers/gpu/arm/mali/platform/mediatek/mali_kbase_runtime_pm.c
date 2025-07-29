@@ -279,6 +279,9 @@ int mtk_mfgsys_init(struct kbase_device *kbdev)
 
 
 	/* The actual initialization starts here */
+	dev_err(kbdev->dev, "mtk_mfgsys_init: %d - %d - %d, cfg->clk_names[0]=%s\n",
+		kbdev->nr_regulators, kbdev->num_pm_domains, cfg->num_clks,
+		cfg->clk_names[0]);
 	err = devm_clk_bulk_get(kbdev->dev, cfg->num_clks, ctx->clks);
 	if (err) {
 		dev_err_probe(kbdev->dev, err, "Failed to devm_clk_bulk_get: %d\n", err);
@@ -397,6 +400,7 @@ static int kbase_pm_callback_power_on(struct kbase_device *kbdev)
 		return 0;
 	}
 
+	dev_err(kbdev->dev, "regulator_enable enter\n");
 	for (reg_idx = 0; reg_idx < kbdev->nr_regulators; reg_idx++) {
 		ret = regulator_enable(kbdev->regulators[reg_idx]);
 		if (ret < 0) {
@@ -406,7 +410,9 @@ static int kbase_pm_callback_power_on(struct kbase_device *kbdev)
 			goto reg_err;
 		}
 	}
+	dev_err(kbdev->dev, "regulator_enable exit\n");
 
+	dev_err(kbdev->dev, "pm_runtime_get_sync enter\n");
 	for (pm_idx = 0; pm_idx < kbdev->num_pm_domains; pm_idx++) {
 		ret = pm_runtime_get_sync(kbdev->pm_domain_devs[pm_idx]);
 		if (ret < 0) {
@@ -416,7 +422,9 @@ static int kbase_pm_callback_power_on(struct kbase_device *kbdev)
 			goto pm_err;
 		}
 	}
+	dev_err(kbdev->dev, "pm_runtime_get_sync exit\n");
 
+	dev_err(kbdev->dev, "clk_bulk_prepare_enable enter\n");
 	ret = clk_bulk_prepare_enable(cfg->num_clks, ctx->clks);
 	if (ret < 0) {
 		dev_err(kbdev->dev,
@@ -424,6 +432,7 @@ static int kbase_pm_callback_power_on(struct kbase_device *kbdev)
 			ret);
 		goto clk_err;
 	}
+	dev_err(kbdev->dev, "clk_bulk_prepare_enable exit\n");
 
 	mtk_enable_timestamp_register(kbdev);
 
@@ -473,10 +482,15 @@ static void kbase_pm_callback_power_off(struct kbase_device *kbdev)
 
 	ctx->gpu_is_powered = false;
 
+	dev_err(kbdev->dev, "mtk_check_bus_idle enter\n");
 	mtk_check_bus_idle(kbdev);
+	dev_err(kbdev->dev, "mtk_check_bus_idle exit\n");
 
+	dev_err(kbdev->dev, "clk_bulk_disable_unprepare enter\n");
 	clk_bulk_disable_unprepare(cfg->num_clks, ctx->clks);
+	dev_err(kbdev->dev, "clk_bulk_disable_unprepare exit\n");
 
+	dev_err(kbdev->dev, "pm_runtime_put_autosuspend enter\n");
 	for (i = kbdev->num_pm_domains - 1; i >= 0; i--) {
 		pm_runtime_mark_last_busy(kbdev->pm_domain_devs[i]);
 		err = pm_runtime_put_autosuspend(kbdev->pm_domain_devs[i]);
@@ -485,7 +499,9 @@ static void kbase_pm_callback_power_off(struct kbase_device *kbdev)
 				"Failed to power off core %d: %d\n",
 				i, err);
 	}
+	dev_err(kbdev->dev, "pm_runtime_put_autosuspend exit\n");
 
+	dev_err(kbdev->dev, "regulator_disable enter\n");
 	for (i = kbdev->nr_regulators - 1; i >= 0; i--) {
 		err = regulator_disable(kbdev->regulators[i]);
 		if (err < 0)
@@ -493,6 +509,7 @@ static void kbase_pm_callback_power_off(struct kbase_device *kbdev)
 				"Failed to power off reg %d: %d\n",
 				i, err);
 	}
+	dev_err(kbdev->dev, "regulator_disable exit\n");
 }
 
 static void kbase_pm_callback_suspend(struct kbase_device *kbdev)
