@@ -9,7 +9,11 @@
 #include <linux/component.h>
 #include <linux/module.h>
 #include <linux/of.h>
+#include <linux/of_address.h>
+#include <linux/regmap.h>
+#include <linux/of_platform.h>
 #include <linux/platform_device.h>
+#include <linux/mfd/syscon.h>
 #include <linux/pm_runtime.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
 
@@ -46,6 +50,12 @@
 #define DISP_RDMA_MEM_SRC_PITCH			0x002c
 #define DISP_RDMA_MEM_GMC_SETTING_0		0x0030
 #define DISP_REG_RDMA_FIFO_CON			0x0040
+#define DISP_RDMA_DEBUG				0x0090
+#define DEBUG_OUT_SEL				0x0300
+#define DISP_REG_RDMA_CRC			0x00f4
+#define DISP_REG_RDMA_DATA_SEL			0x0018
+#define DISP_REG_RDMA_SEL			0x000a
+#define RDMA_CRC_MASK			GENMASK(15, 0)
 #define RDMA_FIFO_UNDERFLOW_EN				BIT(31)
 #define RDMA_FIFO_PSEUDO_SIZE(bytes)			(((bytes) / 16) << 16)
 #define RDMA_OUTPUT_VALID_FIFO_THRESHOLD(bytes)		((bytes) / 16)
@@ -74,6 +84,7 @@ struct mtk_disp_rdma_data {
 	const u32 *formats;
 	size_t num_formats;
 	unsigned int threshold;
+	bool to_mminfra_out;
 };
 
 /*
@@ -88,6 +99,19 @@ struct mtk_disp_rdma {
 	void				(*vblank_cb)(void *data);
 	void				*vblank_cb_data;
 	u32				fifo_size;
+	struct mtk_crtc_crc		crc;
+	struct regmap *mminfra_reg;
+	struct regmap *dispsys_reg;
+};
+
+static const u32 rdma_crc_ofs[] = {
+	DISP_REG_RDMA_CRC,
+};
+
+enum rdma_sys_id {
+	RDMA_SYS_MMINFRA,
+	RDMA_SYS_DISPSYS,
+	RDMA_SYS_MAX
 };
 
 static irqreturn_t mtk_disp_rdma_irq_handler(int irq, void *dev_id)
@@ -113,6 +137,27 @@ static void rdma_update_bits(struct device *dev, unsigned int reg,
 
 	tmp = (tmp & ~mask) | (val & mask);
 	writel(tmp, rdma->regs + reg);
+}
+
+size_t mtk_rdma_crc_cnt(struct device *dev)
+{
+	struct mtk_disp_rdma *priv = dev_get_drvdata(dev);
+
+	return priv->crc.cnt;
+}
+
+u32 *mtk_rdma_crc_entry(struct device *dev)
+{
+	struct mtk_disp_rdma *priv = dev_get_drvdata(dev);
+
+	return priv->crc.va;
+}
+
+void mtk_rdma_crc_read(struct device *dev)
+{
+	struct mtk_disp_rdma *priv = dev_get_drvdata(dev);
+
+	mtk_crtc_read_crc(&priv->crc);
 }
 
 void mtk_rdma_register_vblank_cb(struct device *dev,
@@ -174,13 +219,33 @@ void mtk_rdma_clk_disable(struct device *dev)
 
 void mtk_rdma_start(struct device *dev)
 {
+	struct mtk_disp_rdma *priv = dev_get_drvdata(dev);
+
 	rdma_update_bits(dev, DISP_REG_RDMA_GLOBAL_CON, RDMA_ENGINE_EN,
 			 RDMA_ENGINE_EN);
+
+	if (priv->crc.cnt && priv->crc.crc_sel && priv->crc.crc_out) {
+		regmap_update_bits(priv->mminfra_reg,
+			priv->crc.crc_sel + DEBUG_OUT_SEL, RDMA_CRC_MASK, DISP_REG_RDMA_SEL);
+		regmap_update_bits(priv->dispsys_reg,
+			priv->crc.crc_out + DEBUG_OUT_SEL, RDMA_CRC_MASK, DISP_REG_RDMA_DATA_SEL);
+
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
+		mtk_crtc_start_crc_cmdq(&priv->crc);
+#endif
+	}
 }
 
 void mtk_rdma_stop(struct device *dev)
 {
+	struct mtk_disp_rdma *priv = dev_get_drvdata(dev);
+
 	rdma_update_bits(dev, DISP_REG_RDMA_GLOBAL_CON, RDMA_ENGINE_EN, 0);
+
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
+	if (priv->crc.cnt)
+		mtk_crtc_stop_crc_cmdq(&priv->crc);
+#endif
 }
 
 void mtk_rdma_config(struct device *dev, unsigned int width,
@@ -314,6 +379,53 @@ static const struct component_ops mtk_disp_rdma_component_ops = {
 	.unbind = mtk_disp_rdma_unbind,
 };
 
+static phys_addr_t __get_reg_by_id(struct platform_device *pdev,
+				   enum rdma_sys_id id)
+{
+	struct mtk_disp_rdma *rdma = dev_get_drvdata(&pdev->dev);
+	struct device *dev = &pdev->dev;
+	struct device_node *node = dev->of_node;
+	int ret;
+	struct of_phandle_args args;
+	phys_addr_t reg_base;
+
+	if (!pdev)
+		return NULL;
+
+	if (id < RDMA_SYS_MMINFRA || id >= RDMA_SYS_MAX) {
+		dev_err(&pdev->dev, "Illegal sys id %d\n", id);
+	}
+
+	if (id == RDMA_SYS_MMINFRA) {
+		ret = of_parse_phandle_with_fixed_args(node,
+				"mediatek,mminfra", 0, 0, &args);
+		if (ret)
+			return ret;
+	} else if (id == RDMA_SYS_DISPSYS) {
+		ret = of_parse_phandle_with_fixed_args(node,
+				"mediatek,dispsys_config", 0, 0, &args);
+		if (ret)
+			return ret;
+	} else {
+		dev_err(&pdev->dev, "Illegal sys id %d\n", id);
+		return 0;
+	}
+
+	reg_base = args.args[0];
+
+	if (id == RDMA_SYS_MMINFRA)
+		rdma->mminfra_reg = syscon_node_to_regmap(args.np);
+	else if (id == RDMA_SYS_DISPSYS)
+		rdma->dispsys_reg = syscon_node_to_regmap(args.np);
+	else
+		dev_err(&pdev->dev, "regmap syscon node from id %d failed\n", id);
+
+	of_node_put(node);
+	of_node_put(args.np);
+
+	return reg_base;
+}
+
 static int mtk_disp_rdma_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -381,13 +493,44 @@ static int mtk_disp_rdma_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to add component: %d\n", ret);
 	}
 
+	/* set crc source */
+	priv->crc.cnt = ARRAY_SIZE(rdma_crc_ofs);
+	priv->crc.to_mminfra_out = priv->data->to_mminfra_out;
+	if (priv->crc.cnt) {
+		priv->crc.crc_out = __get_reg_by_id(pdev, RDMA_SYS_MMINFRA);
+		priv->crc.crc_sel = __get_reg_by_id(pdev, RDMA_SYS_DISPSYS);
+
+		priv->cmdq_reg.pa_base = priv->crc.crc_sel;
+		priv->cmdq_reg.offset = DISP_REG_RDMA_CRC;
+		priv->crc.ofs = rdma_crc_ofs;
+		priv->crc.rst_ofs = DISP_RDMA_DEBUG;
+		priv->crc.rst_msk = RDMA_ENGINE_EN;
+		priv->crc.va = kcalloc(priv->crc.cnt, sizeof(*priv->crc.va), GFP_KERNEL);
+		if (!priv->crc.va) {
+			dev_err(dev, "failed to allocate memory for crc\n");
+			priv->crc.cnt = 0;
+		}
+
+		if (of_property_read_u32_index(dev->of_node, "mediatek,gce-events", 0,
+					       &priv->crc.cmdq_event))
+			dev_warn(dev, "failed to get gce-events for crc\n");
+
+		priv->crc.cmdq_reg = &priv->cmdq_reg;
+		mtk_crtc_create_crc_cmdq(dev, &priv->crc);
+	}
+
 	return ret;
 }
 
 static void mtk_disp_rdma_remove(struct platform_device *pdev)
 {
-	component_del(&pdev->dev, &mtk_disp_rdma_component_ops);
+	struct mtk_disp_rdma *priv = dev_get_drvdata(&pdev->dev);
 
+	component_del(&pdev->dev, &mtk_disp_rdma_component_ops);
+	if (priv->crc.cnt) {
+		kfree(priv->crc.va);
+		memset(&priv->crc, 0, sizeof(struct mtk_crtc_crc));
+	}
 	pm_runtime_disable(&pdev->dev);
 }
 
@@ -419,6 +562,7 @@ static const struct mtk_disp_rdma_data mt8189_rdma_driver_data = {
 	.fifo_size = 2200,
 	.formats = mt8173_formats,
 	.num_formats = ARRAY_SIZE(mt8173_formats),
+	.to_mminfra_out = true,
 };
 
 static const struct of_device_id mtk_disp_rdma_driver_dt_match[] = {
