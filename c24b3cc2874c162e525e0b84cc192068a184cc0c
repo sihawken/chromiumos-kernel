@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ef8f17_0ebc4359",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 117
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-29T07:43:31Z",
+      "side": 1,
+      "message": "## patch set 117\n1) rebase to CL:6794264\n2) mmsys: fix commit msg: CL:6253418\n3) dp: refine path dvo to dptx. CL:6713910\n4) clk: add hack patches for s/r issue:\nCL:6796833, CL:6796834, CL:6796835, CL:6796836, CL:6796837",
+      "revId": "c24b3cc2874c162e525e0b84cc192068a184cc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
