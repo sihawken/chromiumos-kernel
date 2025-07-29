@@ -195,6 +195,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c25c0c9d_ef59fc12",
+        "filename": "drivers/usb/typec/class.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-07-29T13:35:01Z",
+      "side": 1,
+      "message": "Ok.\nIt\u0027s not as awful as I thought.\nmode_states is now a pointer instead of an objects array",
+      "parentUuid": "e16b41fc_999767c8",
+      "revId": "96009c958842c0681347304589b00dffd25727cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ea4afbe_ddeadae7",
@@ -244,6 +262,24 @@
       "side": 1,
       "message": "I\u0027m saying treat this like `altmode_names` in that it\u0027s a build time constant.",
       "parentUuid": "cd6ce23c_f3d4b33f",
+      "revId": "96009c958842c0681347304589b00dffd25727cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "951d54a0_2895e040",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-07-29T13:35:01Z",
+      "side": 1,
+      "message": "Got it. Let it be global",
+      "parentUuid": "e429131a_4831d63b",
       "revId": "96009c958842c0681347304589b00dffd25727cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
