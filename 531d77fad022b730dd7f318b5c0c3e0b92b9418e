@@ -34,6 +34,24 @@
       "parentUuid": "425c3af5_a8d39e83",
       "revId": "531d77fad022b730dd7f318b5c0c3e0b92b9418e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2430ecb_d4fc2502",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-29T03:03:24Z",
+      "side": 1,
+      "message": "I can\u0027t locate the exact source, but it looks like some scan or checks from userspace sent this control after booting for 8-9 seconds.",
+      "parentUuid": "de7826bf_3fbc7846",
+      "revId": "531d77fad022b730dd7f318b5c0c3e0b92b9418e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
