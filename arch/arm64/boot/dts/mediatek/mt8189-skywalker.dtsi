@@ -1671,20 +1671,24 @@ ap_i2c_tchpad: &i2c7 {
 &xhci0 {
 	phys = <&u2port0 PHY_TYPE_USB2>;
 	mediatek,u3p-dis-msk = <0x1>;
+	usb2-lpm-disable;
 	status = "okay";
 };
 
 &xhci1 {
 	vbus-supply = <&pp3300_s3>;
+	usb2-lpm-disable;
 	status = "okay";
 };
 
 &xhci2 {
 	vbus-supply = <&pp3300_ucam_x>;
+	usb2-lpm-disable;
 	status = "okay";
 };
 
 &xhci3 {
+	usb2-lpm-disable;
 	status = "okay";
 
 	/* 2.x hub on port 1 */
@@ -1727,6 +1731,7 @@ ap_i2c_tchpad: &i2c7 {
 };
 
 &xhci4 {
+	usb2-lpm-disable;
 	pinctrl-names = "default";
 	pinctrl-0 = <&bt_pins>;
 
