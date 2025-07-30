@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0e8679_24351dc6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2025-07-30T00:37:34Z",
+      "side": 1,
+      "message": "Sure, I\u0027ll update this as FROMLIST.",
+      "parentUuid": "14157a7d_006981bd",
+      "revId": "213d49f11002772bb7d80b2ae2f6c7ba11312c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e477e4e5_5f409494",
@@ -115,6 +133,30 @@
       "side": 1,
       "message": "Sorry, I still don\u0027t get it. What\u0027s the reason for not simply doing the same thing as this CL?",
       "parentUuid": "fbbf45d6_411edc52",
+      "range": {
+        "startLine": 11,
+        "startChar": 16,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "213d49f11002772bb7d80b2ae2f6c7ba11312c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74808daa_94704305",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2025-07-30T00:37:34Z",
+      "side": 1,
+      "message": "Just to clarify what I mean, this CL is effectively a partial revert of a change that happened in 6.1, the amdgpu folks landed an optimization which allows sharing of these buffer types. It\u0027s broken, so we\u0027ve decided to unblock zork uprev we will do this and if upstream comes up with a better idea we can pick that. So I\u0027ll just pull this as FROMLIST and we\u0027ll track it that way.",
+      "parentUuid": "273f0e7c_7f18954d",
       "range": {
         "startLine": 11,
         "startChar": 16,
