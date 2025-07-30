@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "831493b0_64ed1447",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-30T03:30:14Z",
+      "side": 1,
+      "message": "You should explain what the second register range is for.",
+      "revId": "ae237617ccf8ea5451ea868d8903e4ffaebbbac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b29fcdbc_30acf63d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
