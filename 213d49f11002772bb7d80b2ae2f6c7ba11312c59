@@ -182,6 +182,24 @@
       "message": "Please add a proper upstream bug.",
       "revId": "213d49f11002772bb7d80b2ae2f6c7ba11312c59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df4075d2_1b0392fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2025-07-30T01:00:36Z",
+      "side": 1,
+      "message": "PTAL",
+      "parentUuid": "c8fdb8c4_e0892533",
+      "revId": "213d49f11002772bb7d80b2ae2f6c7ba11312c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
