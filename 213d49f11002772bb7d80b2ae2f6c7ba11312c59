@@ -200,6 +200,24 @@
       "parentUuid": "c8fdb8c4_e0892533",
       "revId": "213d49f11002772bb7d80b2ae2f6c7ba11312c59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe8c5181_79d7cce4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-07-30T01:26:41Z",
+      "side": 1,
+      "message": "We still need an UPSTREAM-BUG tag with a proper bug, filed via go/cros-kernel-technical-debt-bug. Otherwise the CL looks good to me now, thanks.",
+      "parentUuid": "df4075d2_1b0392fd",
+      "revId": "213d49f11002772bb7d80b2ae2f6c7ba11312c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
