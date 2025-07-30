@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8dbecd5_4d1cd9af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-07-30T00:12:24Z",
+      "side": 1,
+      "message": "Why not FROMLIST?",
+      "revId": "213d49f11002772bb7d80b2ae2f6c7ba11312c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e477e4e5_5f409494",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-07-30T00:12:24Z",
+      "side": 1,
+      "message": "Any reason this couldn\u0027t just be merged upstream then?",
+      "range": {
+        "startLine": 11,
+        "startChar": 16,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "213d49f11002772bb7d80b2ae2f6c7ba11312c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8fdb8c4_e0892533",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-07-30T00:12:24Z",
+      "side": 1,
+      "message": "Please add a proper upstream bug.",
+      "revId": "213d49f11002772bb7d80b2ae2f6c7ba11312c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
