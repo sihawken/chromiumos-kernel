@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14157a7d_006981bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-07-30T00:33:39Z",
+      "side": 1,
+      "message": "A FROMLIST patch also serves as a sign that some attempt was put into upstreaming the change and as a pointer to the upstream discussion.",
+      "parentUuid": "4c86704b_483ea323",
+      "revId": "213d49f11002772bb7d80b2ae2f6c7ba11312c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e477e4e5_5f409494",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "There is no clear path forward at the moment, the upstream folks acknowledge this is a hard problem to solve but have yet to come up with a solution. We know that this works and is safe as it\u0027s the behavior pre 6.1 and we\u0027re trying to unblock the zork 6.6 uprev.",
       "parentUuid": "e477e4e5_5f409494",
+      "range": {
+        "startLine": 11,
+        "startChar": 16,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "213d49f11002772bb7d80b2ae2f6c7ba11312c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "273f0e7c_7f18954d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-07-30T00:33:39Z",
+      "side": 1,
+      "message": "Sorry, I still don\u0027t get it. What\u0027s the reason for not simply doing the same thing as this CL?",
+      "parentUuid": "fbbf45d6_411edc52",
       "range": {
         "startLine": 11,
         "startChar": 16,
