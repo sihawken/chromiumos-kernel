@@ -16,6 +16,23 @@
       "message": "## patch set 119\n1) rebase to CL:6796917\n2) edp: fix unresolved comments: CL:6253420, CL:6253419\n3) dp: fix conflict issues: CL:6482688, CL:6713910\n4) pmic: add hack patch as workaround for s/r issues:\nCL:6801311 ,CL:6796032 ,CL:6796031 , CL:6796030\n5) clk:\nsquash CL:6785833 into CL:6140059\nsquash CL:6796833 into CL:6140056\nsquash CL:6796835 into CL:6140059\nsquash CL:6796837 into CL:6140057\n6) xhci: fix conflict issues: CL:6140069\n7) audio: squash CL:6798634 into CL:6390015\n8) pmdomain: squash CL:6796836 into CL:6140058",
       "revId": "6454ac23b7c214fcd832a349eb3867552224e796",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a31c4e48_6de8cdd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 119
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2025-07-31T09:11:19Z",
+      "side": 1,
+      "message": "Hi Sirius,\n\nWe need your help to squash CL:6733887 into CL:6601354",
+      "revId": "6454ac23b7c214fcd832a349eb3867552224e796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
