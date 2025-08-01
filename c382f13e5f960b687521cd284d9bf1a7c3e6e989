@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e49c0dd1_0ade3f1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 121
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-01T13:26:59Z",
+      "side": 1,
+      "message": "patchset 121:\nRevert clock refactor since it causes AP hang at booting. (Looks like a race condition since it only reproduce on one of my skywalker:\nCL:6811307 CL:6811308 CL:6811309 CL:6811310",
+      "revId": "c382f13e5f960b687521cd284d9bf1a7c3e6e989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
