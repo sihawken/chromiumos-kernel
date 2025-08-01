@@ -52,6 +52,24 @@
       "parentUuid": "de7826bf_3fbc7846",
       "revId": "531d77fad022b730dd7f318b5c0c3e0b92b9418e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40fae05e_f27e4727",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-08-01T05:43:51Z",
+      "side": 1,
+      "message": "Any thoughts?\n\nMy idea is that it should be fine if the control value is 0 - the control eventually set `-\u003eis_secure_playback` and `-\u003erestricted_mem` to false, so we don\u0027t need to open TEE anyway.",
+      "parentUuid": "b2430ecb_d4fc2502",
+      "revId": "531d77fad022b730dd7f318b5c0c3e0b92b9418e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
