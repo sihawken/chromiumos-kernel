@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3795842f_71443d62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-08-01T02:40:28Z",
+      "side": 1,
+      "message": "This commit was motivated by @hikalium\u0027s feedback to my CL https://crrev.com/c/6807497 that merged v6.12.40 into chromeos-6.12.",
+      "revId": "252839dc2de5ac4ddac10f09dc7a31c7efdcbfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
