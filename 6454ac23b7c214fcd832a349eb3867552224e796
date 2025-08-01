@@ -33,6 +33,24 @@
       "message": "Hi Sirius,\n\nWe need your help to squash CL:6733887 into CL:6601354",
       "revId": "6454ac23b7c214fcd832a349eb3867552224e796",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c6d485_1500add9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 119
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-01T07:04:11Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "a31c4e48_6de8cdd3",
+      "revId": "6454ac23b7c214fcd832a349eb3867552224e796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
