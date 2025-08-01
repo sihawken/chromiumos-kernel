@@ -16,6 +16,23 @@
       "message": "## patch set 120\n1) rebase to CL:6804401\n2) clk: dts: move debug patch from CL:6140059 to CL:6331877\n3) pmic/clk: dts: move pmic patch from CL:6140059 to CL:6140070\n4) anakin: Add NTC to read temperature. CL:6601354\n5) pmic: replace old hack patch for s/r issue\n - remove CL:6801311 ,CL:6796032 ,CL:6796031 , CL:6796030\n - add CL:680046320",
       "revId": "af955cec340f1c4b230c9d5d6cab0e2cccdf786f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2738c56_2da50e9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 120
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2025-08-01T09:43:50Z",
+      "side": 1,
+      "message": "Hi,Sirius\nPlease help replace CL:6615301 and CL:6808995 ,thanks.",
+      "revId": "af955cec340f1c4b230c9d5d6cab0e2cccdf786f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
