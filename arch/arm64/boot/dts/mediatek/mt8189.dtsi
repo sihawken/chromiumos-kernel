@@ -1235,6 +1235,7 @@
 				clocks = <&topckgen_clk CLK_TOP_USB2_PHY_RF_P4_EN>;
 				clock-names = "ref";
 				#phy-cells = <1>;
+				mediatek,discth = <10>;
 			};
 		};
 
