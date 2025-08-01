@@ -16,6 +16,40 @@
       "message": "This commit was motivated by @hikalium\u0027s feedback to my CL https://crrev.com/c/6807497 that merged v6.12.40 into chromeos-6.12.",
       "revId": "252839dc2de5ac4ddac10f09dc7a31c7efdcbfaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b7c23a_7dcdc2aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-08-01T04:42:14Z",
+      "side": 1,
+      "message": "Two comments:\n- Do we need to include this as a dependency for the merge?\n- Do we actually need this hack? Both issues seem to mention cyan as the affected platform, which is long gone.",
+      "revId": "252839dc2de5ac4ddac10f09dc7a31c7efdcbfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4633ff_4df87f11",
+        "filename": "drivers/usb/host/xhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-08-01T04:42:14Z",
+      "side": 1,
+      "message": "crbug/ is only available internally - let\u0027s use crbug.com/, which is a publicly accessible domain, instead.",
+      "revId": "252839dc2de5ac4ddac10f09dc7a31c7efdcbfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
