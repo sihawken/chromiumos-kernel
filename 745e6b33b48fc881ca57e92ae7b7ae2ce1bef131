@@ -16,6 +16,23 @@
       "message": "## patch set 122\n1) rebase to CL:6808995\n2) pmic: remove debug patch: CL:6800463\n3) ufs: add signed-off: CL:6672369, CL:6672370\n4) clk: squash CL:6811307 into CL:6140057\n5) pmdomain: squash CL:6811308 into CL:6140058\n6) audio: squash CL:6811309 into CL:6390015\n7) clk: squash CL:6811310 into CL:6140056",
       "revId": "745e6b33b48fc881ca57e92ae7b7ae2ce1bef131",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec24c07b_0da3a56c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 122
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-08-04T14:34:10Z",
+      "side": 1,
+      "message": "Hi Sirius, kindly help to add CL:6817802 to ToT. Thanks.",
+      "revId": "745e6b33b48fc881ca57e92ae7b7ae2ce1bef131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
