@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebdee6b2_f19d9032",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-08-04T20:05:32Z",
+      "side": 1,
+      "message": "I agree with hikalium here, on both points.",
+      "parentUuid": "f4612b61_094868ff",
+      "revId": "252839dc2de5ac4ddac10f09dc7a31c7efdcbfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e4633ff_4df87f11",
