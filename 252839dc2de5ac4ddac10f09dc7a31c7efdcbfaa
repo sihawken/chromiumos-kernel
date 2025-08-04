@@ -86,6 +86,24 @@
       "message": "crbug/ is only available internally - let\u0027s use crbug.com/, which is a publicly accessible domain, instead.",
       "revId": "252839dc2de5ac4ddac10f09dc7a31c7efdcbfaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c9ba61f_310175ae",
+        "filename": "drivers/usb/host/xhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-08-04T20:12:56Z",
+      "side": 1,
+      "message": "Fixed in latest push.",
+      "parentUuid": "5e4633ff_4df87f11",
+      "revId": "252839dc2de5ac4ddac10f09dc7a31c7efdcbfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
