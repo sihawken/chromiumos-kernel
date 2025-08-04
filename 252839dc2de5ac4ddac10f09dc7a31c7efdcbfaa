@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4612b61_094868ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2025-08-04T05:15:41Z",
+      "side": 1,
+      "message": "\u003e Do we need to include this as a dependency for the merge?\n\nActually I asked questions around this timeout while reviewing the merge commit and I think it does make sense to make this as a dependency of merge (it\u0027s technically not a dependency but good way to represent how this is related to the merge review I think).\n\n\u003e Do we actually need this hack? Both issues seem to mention cyan as the affected platform, which is long gone.\n\nI\u0027d prefer to keep this hack for now. Proving that it\u0027s no longer necessary on any other platform is difficult, so retaining it seems like the safer option. I agree with the bot\u0027s suggestion that we should file an upstream bug to track a proper long-term fix (or drop it at some point).",
+      "parentUuid": "58b7c23a_7dcdc2aa",
+      "revId": "252839dc2de5ac4ddac10f09dc7a31c7efdcbfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e4633ff_4df87f11",
         "filename": "drivers/usb/host/xhci.c",
         "patchSetId": 1
