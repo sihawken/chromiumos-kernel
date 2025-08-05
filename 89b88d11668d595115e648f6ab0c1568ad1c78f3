@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f753fea0_084e8edb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 123
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-05T10:44:48Z",
+      "side": 1,
+      "message": "## patch set 123\n1) rebase to CL:6816256\n2) dts/baze: add init dts: CL:6817802\n3) pmic: remove debug print: CL:6800463\n4) drm/dvo:  Remove dvo mutex setting CL:6817809\n5) dem/mediatek: fix unresolved comments CL:6773242\n6) pmdomain: refine commit message: CL:6140058\n7) pmdomain: fix mfg power control flow: CL:6818717\n8) clk/dts: refine clk dts: CL:6818718\n9) clk: refine clk driver: CL:6818719\n10) clk: Remove ifdef for clk-mt8189.c: CL:6817844\n11) mmsys: fix unresolved comments: CL:6253418",
+      "revId": "89b88d11668d595115e648f6ab0c1568ad1c78f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
