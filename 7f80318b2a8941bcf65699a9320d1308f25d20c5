@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b80afd2_56744c07",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku0.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-08-05T11:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a195675a_080d92a1",
+      "revId": "7f80318b2a8941bcf65699a9320d1308f25d20c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ea5ae05_8f06f02c",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-29T04:14:07Z",
       "side": 1,
       "message": "First off, you can\u0027t remove the existing compatible string for backward compatibility. Many devices on users\u0027 end rely on that.\n\nAlso, keeping the existing -sku0 to -sku11 can be used to the dts file name clean.\n\nDo something like this and apply the same logic to other files:\n\n```\ncompatible \u003d \"google,ciri-sku0\", \"google,ciri-sku17\", \"google,ciri-sku785\",\n\t      \"google,ciri-sku2147483409\", \"google,ciri\", \"mediatek,mt8188\";\n```\n\nAnd then restore the original dts file name.",
+      "revId": "7f80318b2a8941bcf65699a9320d1308f25d20c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec54aae1_709ff24b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku0.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-08-05T11:34:17Z",
+      "side": 1,
+      "message": "sku 8 -11 have not been produced and shipped",
+      "parentUuid": "4ea5ae05_8f06f02c",
       "revId": "7f80318b2a8941bcf65699a9320d1308f25d20c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecc6c2c5_0d248b0a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku1.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-08-05T11:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a873a30b_28977f0c",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 35
+      },
+      "revId": "7f80318b2a8941bcf65699a9320d1308f25d20c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c746e69a_ed899948",
@@ -71,6 +131,24 @@
       "writtenOn": "2025-07-29T04:14:07Z",
       "side": 1,
       "message": "No need to change the year for existing files. Only the newly added dts needs to have the year in which it\u0027s created.\n\nThe same applies to the other dts files.",
+      "revId": "7f80318b2a8941bcf65699a9320d1308f25d20c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba605b0_78d8ed70",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku1058.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-08-05T11:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c746e69a_ed899948",
       "revId": "7f80318b2a8941bcf65699a9320d1308f25d20c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a2c334e_c66af7dd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku1075.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-08-05T11:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7724004b_c73c8a6d",
+      "revId": "7f80318b2a8941bcf65699a9320d1308f25d20c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c373e6a3_8d3fd3b6",
@@ -105,6 +201,24 @@
       "writtenOn": "2025-07-29T04:14:07Z",
       "side": 1,
       "message": "Restore this. The original alignment is correct.",
+      "revId": "7f80318b2a8941bcf65699a9320d1308f25d20c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "371e8676_31a7f556",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku1075.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-08-05T11:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c373e6a3_8d3fd3b6",
       "revId": "7f80318b2a8941bcf65699a9320d1308f25d20c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +240,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "523b6a54_bace37bc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku1331.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-08-05T11:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6011cb17_b13873d0",
+      "revId": "7f80318b2a8941bcf65699a9320d1308f25d20c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45874d33_a4ef194e",
@@ -139,6 +271,24 @@
       "writtenOn": "2025-07-29T04:14:07Z",
       "side": 1,
       "message": "Restore this. The original alignment is correct.",
+      "revId": "7f80318b2a8941bcf65699a9320d1308f25d20c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ded5a82_0ef8762f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku1331.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-08-05T11:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45874d33_a4ef194e",
       "revId": "7f80318b2a8941bcf65699a9320d1308f25d20c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
