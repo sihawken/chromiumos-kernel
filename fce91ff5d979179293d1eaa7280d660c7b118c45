@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e7e9667_2c4b39e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-05T08:43:14Z",
+      "side": 1,
+      "message": "Hey,\nWhile it\u0027s okay to push debugging patches to ToT, can we not push patches that spams logs to `dmesg` like this?\nThis makes it difficult to do most development, and I have to revert this locally to make my DUT practically work.",
+      "revId": "fce91ff5d979179293d1eaa7280d660c7b118c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
