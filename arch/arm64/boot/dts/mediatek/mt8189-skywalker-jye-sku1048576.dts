@@ -9,4 +9,5 @@
 	model = "Google Jye sku1048576/sku1048585 board";
 	compatible = "google,baze-sku1048576", "google,baze-sku1048585",
 		     "google,baze", "mediatek,mt8189";
+	chassis-type = "laptop";
 };

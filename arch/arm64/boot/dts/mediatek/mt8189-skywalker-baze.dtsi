@@ -6,13 +6,27 @@
 #include "mt8189-skywalker.dtsi"
 
 / {
+	rt9123: audio-codec {
+		status = "disabled";
+	};
+
 	rt1019p: audio-codec {
 		compatible = "realtek,rt1019p";
-		label = "rt1019p";
 		#sound-dai-cells = <0>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&audio_spk_en_pins>;
 		sdb-gpios = <&pio 5 GPIO_ACTIVE_HIGH>;
+	};
+
+	/* system wide LDO 3.3V power rail */
+	pp3300_z5: regulator-pp3300-ldo-z5 {
+		compatible = "regulator-fixed";
+		regulator-name = "pp3300_ldo_z5";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		vin-supply = <&ppvar_sys>;
 	};
 };
 
@@ -72,8 +86,8 @@
 		DBVDD-supply = <&mt6359_vio18_ldo_reg>;
 		LDO1-IN-supply = <&mt6359_vio18_ldo_reg>;
 		MICVDD-supply = <&pp3300_z1>;
+		VBAT-supply = <&pp3300_z5>;
 		realtek,jd-src = <1>;
-		status = "okay";
 	};
 };
 
@@ -87,7 +101,6 @@
 			"I2SOUT0", "ETDMOUT_HP_PIN",
 			"I2SIN0", "ETDMIN_HP_PIN",
 			"I2SIN0", "ETDMOUT_HP_PIN",
-			"IN1P", "Headset Mic",
 			"PCM 0 Playback", "ETDMOUT_HDMI_PIN",
 			"AP DMIC Capture", "AP_DMIC0_PIN",
 			"AP DMIC CH34 Capture", "AP_DMIC1_PIN";
@@ -129,58 +142,63 @@
 };
 
 &pio{
-	mmc0_pins_default: mmc0default {
+	mmc0_pins_default: mmc0-default-pins {
 		pins-cmd-dat {
 			pinmux = <PINMUX_GPIO156__FUNC_MSDC0_DAT7>,
-				<PINMUX_GPIO157__FUNC_MSDC0_DAT6>,
-				<PINMUX_GPIO158__FUNC_MSDC0_DAT5>,
-				<PINMUX_GPIO159__FUNC_MSDC0_DAT4>,
-				<PINMUX_GPIO161__FUNC_MSDC0_CMD>,
-				<PINMUX_GPIO163__FUNC_MSDC0_DAT3>,
-				<PINMUX_GPIO164__FUNC_MSDC0_DAT2>,
-				<PINMUX_GPIO165__FUNC_MSDC0_DAT1>,
-				<PINMUX_GPIO166__FUNC_MSDC0_DAT0>;
+				 <PINMUX_GPIO157__FUNC_MSDC0_DAT6>,
+				 <PINMUX_GPIO158__FUNC_MSDC0_DAT5>,
+				 <PINMUX_GPIO159__FUNC_MSDC0_DAT4>,
+				 <PINMUX_GPIO161__FUNC_MSDC0_CMD>,
+				 <PINMUX_GPIO163__FUNC_MSDC0_DAT3>,
+				 <PINMUX_GPIO164__FUNC_MSDC0_DAT2>,
+				 <PINMUX_GPIO165__FUNC_MSDC0_DAT1>,
+				 <PINMUX_GPIO166__FUNC_MSDC0_DAT0>;
 			input-enable;
-			drive-strength = <MTK_DRIVE_6mA>;
+			drive-strength = <6>;
 			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
 		};
+
 		pins-clk {
 			pinmux = <PINMUX_GPIO162__FUNC_MSDC0_CLK>;
-			drive-strength = <MTK_DRIVE_6mA>;
+			drive-strength = <6>;
 			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
 		};
+
 		pins-rst {
 			pinmux = <PINMUX_GPIO160__FUNC_MSDC0_RSTB>;
-			drive-strength = <MTK_DRIVE_6mA>;
+			drive-strength = <6>;
 			bias-pull-up = <MTK_PUPD_SET_R1R0_00>;
 		};
 	};
 
-	mmc0_pins_uhs: mmc0@0{
+	mmc0_pins_uhs: mmc0-uhs-pins {
 		pins-cmd-dat {
 			pinmux = <PINMUX_GPIO156__FUNC_MSDC0_DAT7>,
-				<PINMUX_GPIO157__FUNC_MSDC0_DAT6>,
-				<PINMUX_GPIO158__FUNC_MSDC0_DAT5>,
-				<PINMUX_GPIO159__FUNC_MSDC0_DAT4>,
-				<PINMUX_GPIO161__FUNC_MSDC0_CMD>,
-				<PINMUX_GPIO163__FUNC_MSDC0_DAT3>,
-				<PINMUX_GPIO164__FUNC_MSDC0_DAT2>,
-				<PINMUX_GPIO165__FUNC_MSDC0_DAT1>,
-				<PINMUX_GPIO166__FUNC_MSDC0_DAT0>;
+				 <PINMUX_GPIO157__FUNC_MSDC0_DAT6>,
+				 <PINMUX_GPIO158__FUNC_MSDC0_DAT5>,
+				 <PINMUX_GPIO159__FUNC_MSDC0_DAT4>,
+				 <PINMUX_GPIO161__FUNC_MSDC0_CMD>,
+				 <PINMUX_GPIO163__FUNC_MSDC0_DAT3>,
+				 <PINMUX_GPIO164__FUNC_MSDC0_DAT2>,
+				 <PINMUX_GPIO165__FUNC_MSDC0_DAT1>,
+				 <PINMUX_GPIO166__FUNC_MSDC0_DAT0>;
 			input-enable;
-			drive-strength = <MTK_DRIVE_8mA>;
+			drive-strength = <8>;
 			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
 		};
+
 		pins-clk {
 			pinmux = <PINMUX_GPIO162__FUNC_MSDC0_CLK>;
-			drive-strength = <MTK_DRIVE_8mA>;
+			drive-strength = <8>;
 			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
 		};
+
 		pins-ds {
 			pinmux = <PINMUX_GPIO167__FUNC_MSDC0_DSL>;
-			drive-strength = <MTK_DRIVE_8mA>;
+			drive-strength = <8>;
 			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
 		};
+
 		pins-rst {
 			pinmux = <PINMUX_GPIO160__FUNC_MSDC0_RSTB>;
 			bias-pull-up = <MTK_PUPD_SET_R1R0_00>;

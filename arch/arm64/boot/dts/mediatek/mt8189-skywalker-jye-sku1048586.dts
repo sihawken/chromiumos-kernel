@@ -8,6 +8,7 @@
 / {
 	model = "Google Jye sku1048586 board";
 	compatible = "google,baze-sku1048586", "google,baze", "mediatek,mt8189";
+	chassis-type = "laptop";
 };
 
 &ap_i2c_tchscr {
