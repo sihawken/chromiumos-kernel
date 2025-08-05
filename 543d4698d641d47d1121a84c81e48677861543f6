@@ -16,6 +16,29 @@
       "message": "Upstream is going to ask you to write a dedicated reset driver.\n\nUsing this driver is not encouraged.",
       "revId": "543d4698d641d47d1121a84c81e48677861543f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c51e3a66_5dfdf493",
+        "filename": "drivers/reset/reset-ti-syscon.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-05T08:01:20Z",
+      "side": 1,
+      "message": "```suggestion\n\tof_property_read_u32(pdev-\u003edev.of_node, \"reset-duration-us\",\n\t\t\t     \u0026data-\u003ereset_duration_us);\n```",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 28
+      },
+      "revId": "543d4698d641d47d1121a84c81e48677861543f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
