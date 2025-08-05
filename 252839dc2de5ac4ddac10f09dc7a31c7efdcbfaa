@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b0828e8_b01448a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-08-05T00:56:37Z",
+      "side": 1,
+      "message": "\u003e Proving that it\u0027s no longer necessary on any other platform is difficult\n\nGiven that we\u0027re not shipping 6.12 in production yet, so extensive validation would be needed anyway when uprevving a device to this new branch, and that the original bugs mention the exact tests that caught the issue, I\u0027m not convinced it would be that difficult.\n\nHowever, what I\u0027m saying is not to revert it right now, but to avoid adding more related changes if we could just revert it in the not so far future.\n\n\u003e I think it does make sense to make this as a dependency of merge (it\u0027s technically not a dependency but good way to represent how this is related to the merge review I think).\n\nI get the point and in principle we should do so for changes that are necessary for the merge, but in this case I\u0027d rather recommend avoiding more changes than necessary to resolve the merge conflicts, as it increases the potential to break things.\n\nHowever, for this particular change, since we have it there already, let\u0027s just pick it. But I\u0027d recommend not to do things like this for next merges.",
+      "parentUuid": "ebdee6b2_f19d9032",
+      "revId": "252839dc2de5ac4ddac10f09dc7a31c7efdcbfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e4633ff_4df87f11",
