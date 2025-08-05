@@ -40,6 +40,12 @@
 		mutex0 = &disp_mutex0;
 		ovl0 = &disp_ovl0_4l;
 		ovl1 = &disp_ovl1_4l;
+		aal1 = &disp_aal1;
+		color1 = &disp_color1;
+		ccorr1 = &disp_ccorr1;
+		ccorr3 = &disp_ccorr3;
+		gamma1 = &disp_gamma1;
+		dither1 = &disp_dither1;
 		rdma0 = &disp_rdma0;
 		rdma1 = &disp_rdma1;
 		serial0 = &uart0;
