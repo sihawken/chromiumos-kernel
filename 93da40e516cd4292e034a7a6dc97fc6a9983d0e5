@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c8e2169_79fe13ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1525637
+      },
+      "writtenOn": "2025-08-05T07:38:15Z",
+      "side": 1,
+      "message": "The upstream commit makes the change in btusb. Why is this change in btmtk instead?\n\n@jiande.lu@mediatek.corp-partner.google.com Could you please explain it with a BACKPORT note?",
+      "range": {
+        "startLine": 58,
+        "startChar": 27,
+        "endLine": 58,
+        "endChar": 67
+      },
+      "revId": "93da40e516cd4292e034a7a6dc97fc6a9983d0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3df36faa_644bcd93",
