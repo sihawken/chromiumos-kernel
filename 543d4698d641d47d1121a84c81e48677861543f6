@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7034f432_eedeab05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T07:47:32Z",
+      "side": 1,
+      "message": "Upstream is going to ask you to write a dedicated reset driver.\n\nUsing this driver is not encouraged.",
+      "revId": "543d4698d641d47d1121a84c81e48677861543f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
