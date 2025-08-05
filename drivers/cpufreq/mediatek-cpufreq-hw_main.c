@@ -30,8 +30,9 @@
 #define POLL_USEC			1000
 #define CPU_DMA_LATENCY			10000
 #define TIMEOUT_USEC			300000
-#define REG_FREQ_SCALING		0x4cc/* from csram_base */
+#define REG_FREQ_SCALING		0x4CC /* from csram_base */
 #define REG_STOP_CPUDVFS_LOG		0x128 /* from csram_base */
+#define REG_DSU_MODE			0x0F9C /* from csram_base */
 #define REG_QOS_OFF			0x20
 #define CHECK_VAL			0X55AA55AA
 #define MAX_CONTROL_GROUPS		8
@@ -613,6 +614,7 @@ static int mtk_cpufreq_hw_driver_probe(struct platform_device *pdev)
 		ret = -ENOMEM;
 		goto release_region;
 	}
+	writel_relaxed(1, csram_base + REG_DSU_MODE);
 
 	csram_sys_node = of_parse_phandle(hvfs_node, "csram-sys-base", 0);
 	if (csram_sys_node != NULL) {
@@ -701,6 +703,7 @@ static const struct of_device_id mtk_cpufreq_hw_match[] = {
 	{ .compatible = "mediatek,cpufreq-hw-v1", .data = &cpufreq_mtk_offsets },
 	{}
 };
+MODULE_DEVICE_TABLE(of, mtk_cpufreq_hw_match);
 
 static struct platform_driver mtk_cpufreq_hw_driver = {
 	.probe = mtk_cpufreq_hw_driver_probe,
