@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3df36faa_644bcd93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525637
+      },
+      "writtenOn": "2025-08-05T07:29:56Z",
+      "side": 1,
+      "message": "Hi @johnlai@google.com please help approve, thanks!",
+      "revId": "93da40e516cd4292e034a7a6dc97fc6a9983d0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
