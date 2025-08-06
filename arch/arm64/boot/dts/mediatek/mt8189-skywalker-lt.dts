@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/dts-v1/;
+
+#include "mt8189-skywalker.dtsi"
+#include "mt8189-skywalker-lt.dtsi"
+
+/ {
+    model = "MediaTek MT8189 Skywalker LTE9611";
+    compatible = "mediatek,mt8189-skywalker-lt", "mediatek,mt8189";
+};
+
