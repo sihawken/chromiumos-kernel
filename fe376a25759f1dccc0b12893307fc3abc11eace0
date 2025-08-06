@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ac394b7_b7d1b9b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 124
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-06T10:01:10Z",
+      "side": 1,
+      "message": "## patch set 124\n1) rebase to CL:6820915\n2) i2c: fix unresolved comments: CL:6140061\n3) edp: sort compatible in mtk_dvo.c: CL:6253420\n4) dp: sort compatible in mtk_dvo.c: CL:6253460\n5) edp: fix unresolved comments: CL:6773242\n6) xhci: add hack patch to hold REF_CK: CL:6821079\n7) reset-controller: fix unresolved comments: CL:6712553\n8) rtc: Add rtc shutdown function. CL:6817815\n9) move CL:6672369 and CL:6672370 to HEAD.\n10) wifi/bt: backporint CL:6819437 , CL:6818083 , CL:6817939\n11) mmsys/display: fix unresolved comments: CL:6253418, CL:6772831\n12) pmdomain: fix unresolved comments: CL:6140058\n(squash CL:6818717 into CL:6140058)\n13) clk: fix unresolved comments: CL:6140059\n(squash CL:6818718 into CL:6140059)\n14) xhci: fix conflict issues: CL:6140069\n15) clk: squash CL:6818719 into CL:6140057\n16) clk: squash CL:6140086 into CL:6331877\n17) anakin/dts: fix unresolved comments: CL:6601354\n(squash CL:6817813 into CL:6601354)",
+      "revId": "fe376a25759f1dccc0b12893307fc3abc11eace0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
