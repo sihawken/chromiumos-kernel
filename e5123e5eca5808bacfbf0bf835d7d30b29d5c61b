@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "362430db_f8ddd500",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4074701
+      },
+      "writtenOn": "2025-08-07T07:57:41Z",
+      "side": 1,
+      "message": "Verified on skyrim",
+      "revId": "e5123e5eca5808bacfbf0bf835d7d30b29d5c61b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
