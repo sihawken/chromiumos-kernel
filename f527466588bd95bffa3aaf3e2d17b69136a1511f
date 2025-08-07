@@ -16,6 +16,24 @@
       "message": "Style-wise looks fine so you have my +2 as a downstream patch. Not sure if the upstream would accept this though (as wenst@ mentioned).",
       "revId": "f527466588bd95bffa3aaf3e2d17b69136a1511f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01640b8d_7eb31be1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-07T08:03:39Z",
+      "side": 1,
+      "message": "I couldn\u0027t find the request to stop using `ti,syscon-reset`, however the MTK clock driver library already supports also providing reset controls, started in [1] and the final version landed is [2]. New drivers should use that exclusively.\n\n[1] https://lore.kernel.org/all/20220418132154.7401-1-rex-bc.chen@mediatek.com/\n[2] https://lore.kernel.org/all/20220523093346.28493-1-rex-bc.chen@mediatek.com/",
+      "parentUuid": "e087bd7a_6cd50e1e",
+      "revId": "f527466588bd95bffa3aaf3e2d17b69136a1511f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
