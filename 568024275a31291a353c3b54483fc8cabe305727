@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "274980c9_38934e36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 125
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-07T11:22:43Z",
+      "side": 1,
+      "message": "## patch set 125\n1) rebase to CL:6820915\n2) audio: fix pcm constraint to 48k: CL:6390016\n3) baze/dts: squash CL:6819940 into CL:6817802\n4) i2c: fix unresolved comments: CL:6140061\n5) rtc: fix unresolved comments: CL:6817815, CL:6627394\n6) mmsys: fix unresolved comments: CL:6772831\n7) edp: fix unresolved comments: CL:6253457, CL:6253420\n8) drm: fix unresolved comments: CL:6716161\n9) thermal: fix unresolved comments: CL:6140077\n10) vdec: use FROMLIST patches\nfrom:\nCL:6419233, CL:6419234, CL:6538507, CL:6651673, CL:6713906\nto:\nCL:6823971, CL:6823972, CL:6823973, CL:6823974, CL:6823975,\nCL:6823976, CL:6823977, CL:6823978, CL:6823979, CL:6823980\n11) pmic: refactor regulator coupler driver:\nCL:6713120, CL:6595992, CL:6171911, CL:6140059\n12) clk: fix unresolved comments: CL:6140057\n13) gpu: fix unresolved comments: CL:6140079\n14) edp: clean up eDP code: CL:6826930, CL:6827541",
+      "revId": "568024275a31291a353c3b54483fc8cabe305727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
