@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e087bd7a_6cd50e1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-07T07:14:21Z",
+      "side": 1,
+      "message": "Style-wise looks fine so you have my +2 as a downstream patch. Not sure if the upstream would accept this though (as wenst@ mentioned).",
+      "revId": "f527466588bd95bffa3aaf3e2d17b69136a1511f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
