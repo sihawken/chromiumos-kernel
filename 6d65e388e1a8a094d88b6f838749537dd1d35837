@@ -16,6 +16,23 @@
       "message": "Please re-review. The newest revision replaced crbug/ urls with crbug.com/. That\u0027s all.",
       "revId": "6d65e388e1a8a094d88b6f838749537dd1d35837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9d14d92_6205a9f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-08-07T22:24:23Z",
+      "side": 1,
+      "message": "Tomasz, if you insist, I will drop this CL.\n\nI think this CL is a positive improvement. But also I\u0027ve never maintained a kernel tree before and so don\u0027t understand the tradeoffs of maintenance burdens.\n\nFWIW, the downstream patch that this CL targets appears in all of our active kernels, going back to 5.4. For code-consistency, if we apply the CL to 6.12, then we should apply it to the other kernels too.",
+      "revId": "6d65e388e1a8a094d88b6f838749537dd1d35837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
