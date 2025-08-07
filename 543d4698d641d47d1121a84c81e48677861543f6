@@ -39,6 +39,30 @@
       },
       "revId": "543d4698d641d47d1121a84c81e48677861543f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f8076ce_7f3ba837",
+        "filename": "drivers/reset/reset-ti-syscon.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-07T05:54:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c51e3a66_5dfdf493",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 28
+      },
+      "revId": "543d4698d641d47d1121a84c81e48677861543f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
