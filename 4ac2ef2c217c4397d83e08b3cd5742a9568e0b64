@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e094d96b_99e6764b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 126
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-08T08:55:43Z",
+      "side": 1,
+      "message": "## patch set 126\n1) rebase to CL:6819437\n2) drm/mediatek: fix unrsolved comments: CL:6716162\n3) drm/mediatek: fix unrsolved comments: CL:6578984\n4) vdec: add signed-off:\nCL:6823971, CL:6823972, CL:6823973, CL:6823974, CL:6823975,\nCL:6823976, CL:6823977, CL:6823978, CL:6823979, CL:6823980\n5) audio: fix unrsolved comments: CL:6390016, CL:6390015\n6) mt8189-evb/dts: fix unrsolved comments: CL:6595992\n7) gpu: fix unrsolved comments: CL:6140079\n8) clk: fix unrsolved comments: CL:6140057, CL:6140065,\nCL:6253457, CL:6140056,\n9) audio: add constraint hdmi to 48k: CL:6390016\n10) edp: fix unrsolved comments: CL:6253420, CL:6826930, CL:6140086\n11) anakin/dts: add new SKUID: CL:6601354\n12) dp: fix unrsolved comments:\nCL:6713912, CL:6713910, CL:6713912, CL:6253460, CL:6253460, CL:6656083",
+      "revId": "4ac2ef2c217c4397d83e08b3cd5742a9568e0b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
