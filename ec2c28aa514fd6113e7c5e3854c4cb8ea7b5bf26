@@ -16,6 +16,24 @@
       "message": "Please fix the issues raised by \"Sean Paul\"",
       "revId": "ec2c28aa514fd6113e7c5e3854c4cb8ea7b5bf26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25a14587_cb4296bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-08-08T05:11:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c23734bc_00f8576b",
+      "revId": "ec2c28aa514fd6113e7c5e3854c4cb8ea7b5bf26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
