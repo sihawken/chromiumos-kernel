@@ -33,6 +33,24 @@
       "message": "display merges look fine, but I\u0027d recommend paying closer attention to grunt (which I believe is still on 5.10) to validate.",
       "revId": "d0ec8aeff523a3bd28feee2be8ff478d5da79386",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69ec6871_e257b1bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4110386
+      },
+      "writtenOn": "2025-08-09T04:18:30Z",
+      "side": 1,
+      "message": "🤬\n\nOn Fri, Aug 8, 2025, 11:17 PM Ольга Шостакова (Gerrit) \u003cnoreply-gerritcodereview+S7ABEZ5p3eLlW9vEvA8zyw\u003d\u003d@\u003e wrote:",
+      "tag": "mailMessageId\u003d\u003cCAK-v\u003dg1y0pjh0oM-5bVfbOvb8TvxMqHubyx8bt4PAX_U5o59dQ@mail.gmail.com\u003e",
+      "revId": "d0ec8aeff523a3bd28feee2be8ff478d5da79386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
