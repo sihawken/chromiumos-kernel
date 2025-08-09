@@ -4715,6 +4715,17 @@ static int mtk_dp_con_get_modes_v2(struct drm_connector *connector)
 
 	num_modes = drm_add_edid_modes(&mtk_con->connector, mtk_con->edid);
 
+	struct drm_display_mode specific_mode_2k_60 =
+		{ DRM_MODE("2560x1440", DRM_MODE_TYPE_DRIVER, 230000, 2560, 2608,
+				   2640, 2720, 0, 1440, 1443, 1448, 1525, 0,
+				   DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC),
+			  	   .picture_aspect_ratio = HDMI_PICTURE_ASPECT_16_9, };
+ 
+	struct drm_display_mode *mode;		
+	mode = drm_mode_duplicate(mtk_con->connector.dev, &specific_mode_2k_60);	
+	drm_mode_probed_add(&mtk_con->connector, mode);		
+	num_modes += 1;
+
 fail:
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] connector[%d] SST modes:%d\n", mtk_dp_con_id(mtk_dp, mtk_con), num_modes);
 	return num_modes;
@@ -5271,6 +5282,7 @@ static int mtk_dp_set_training_start_v2(struct mtk_dp *mtk_dp)
 		break;
 	};
 
+	link_rate = DP_LINK_RATE_HBR;
 	max_link_rate = link_rate;
 
 	do {
@@ -6396,7 +6408,7 @@ static const struct mtk_dp_data mt8196_dp_data = {
 	.audio_supported = true,
 	.audio_m_div2_bit = 0,
 	.dsc_support = true,
-	.mst_support = true,
+	.mst_support = false,
 	.max_hdisplay = 3840,
 	.max_vdisplay = 2160,
 	.min_hblanking = 80,
