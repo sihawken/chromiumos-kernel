@@ -16,6 +16,23 @@
       "message": "The s-o-b issue reported by seanbot is already fixed. The bot doesn\u0027t seem to work right now so it didn\u0027t come and fix its -1.",
       "revId": "64d0d54c8f1d9ae3afa8e7244b9b493635b76928",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00f964dd_02ccb97f",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-11T09:43:52Z",
+      "side": 1,
+      "message": "Only VCP need this? Won\u0027t this break other platforms?",
+      "revId": "64d0d54c8f1d9ae3afa8e7244b9b493635b76928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
