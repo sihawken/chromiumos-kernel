@@ -70,6 +70,30 @@
       },
       "revId": "c21a36088c0d1fba80452ef7244d417cf3dc263b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e2f6ed_c0ffa246",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-08-11T07:53:41Z",
+      "side": 0,
+      "message": "Yes, both mt8189 and mt8196 should both use the default value. So we don\u0027t need this function to set dvo_mutex_vsync.",
+      "parentUuid": "eccbe4bf_0bde4026",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 0
+      },
+      "revId": "c21a36088c0d1fba80452ef7244d417cf3dc263b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
