@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84f3ef21_f8d5b894",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 127
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-11T08:35:05Z",
+      "side": 1,
+      "message": "## patch set 127\n1) rebase to CL:6830706\n2) skywalker/dts: squash CL:6829896 into CL:6171911.\n3) thermal: Modify the critical temperature to 115C: CL:6140078\n4) display/drm: fix commit msg. CL:6716161\n5) pd: fix unresolved comments: CL:6140058\n6) xhci: fix unresolved comments: CL:6140069\n7) display: move the following CLs to begin for ready to merge:\nCL:6253418, CL:6772831, CL:6253420, CL:6826930, CL:6713910,\nCL:6713912, CL:6326240, CL:6656081, CL:6716161, CL:6716162,\nCL:6773242, CL:6817809, CL:6827541,\n8) vdec: move the following CLs to begin for ready to merge:\nCL:6823971, CL:6823972, CL:6823973, CL:6823974, CL:6823975,\nCL:6823976, CL:6823977, CL:6823978, CL:6823979, CL:6823980",
+      "revId": "66fa3e17c8fc4086c24820d908c9169eacd41e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
