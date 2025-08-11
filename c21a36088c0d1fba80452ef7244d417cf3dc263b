@@ -22,6 +22,30 @@
       },
       "revId": "c21a36088c0d1fba80452ef7244d417cf3dc263b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70a7f78c_b9deb345",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-08-11T07:23:46Z",
+      "side": 0,
+      "message": "Confirm with DVO designer, dvo_mutex_vsync need to set default value both in mt8189 and mt8196.",
+      "parentUuid": "291083f3_662a2965",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 0
+      },
+      "revId": "c21a36088c0d1fba80452ef7244d417cf3dc263b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
