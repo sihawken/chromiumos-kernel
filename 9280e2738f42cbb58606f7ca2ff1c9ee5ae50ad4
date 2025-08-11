@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f01a9d7_8378303c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-11T08:11:47Z",
+      "side": 1,
+      "message": "Marked as unresolved. Please keep the comments unresolved until this gerrit patch get updated.",
+      "parentUuid": "49ce51fa_81bef135",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "9280e2738f42cbb58606f7ca2ff1c9ee5ae50ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf995fab_6f50d412",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "bf995fab_6f50d412",
+      "revId": "9280e2738f42cbb58606f7ca2ff1c9ee5ae50ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ac89f2b_c4819bcb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-11T08:11:47Z",
+      "side": 1,
+      "message": "Marked as unresolved.",
+      "parentUuid": "57b2f902_e734f292",
       "revId": "9280e2738f42cbb58606f7ca2ff1c9ee5ae50ad4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
