@@ -46,6 +46,30 @@
       },
       "revId": "c21a36088c0d1fba80452ef7244d417cf3dc263b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eccbe4bf_0bde4026",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-11T07:45:52Z",
+      "side": 0,
+      "message": "Sorry, but I don\u0027t understand your comment. Do you mean mt8189 and mt8196 should both use the default value, so we can remove these code?",
+      "parentUuid": "70a7f78c_b9deb345",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 0
+      },
+      "revId": "c21a36088c0d1fba80452ef7244d417cf3dc263b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
