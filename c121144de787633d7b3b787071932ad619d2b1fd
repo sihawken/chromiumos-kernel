@@ -16,6 +16,23 @@
       "message": "## patch set 129\n1) rebase to CL:6823525\n2) configs: refactor configs : CL:6132504, CL:6835569\n3) mmsys: fix unresolved comments: CL:6253418, CL:6772831\n4) drm/bridge: update IT61620: CL:6232441\n5) rtc: change to FROMLIST patches: CL:6627394, CL:6817815\n6) dp: fix unresolved comments: CL:6449925, CL:6656083\n7) dp: fix typo CL:6780184\n8) pci: fix unresolved comments: CL:6726319\n9) xhci: fix unresolved comments: CL:6623400\n10) mtd/config: remove CL:6140067",
       "revId": "c121144de787633d7b3b787071932ad619d2b1fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5da303ff_3f4927a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 129
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3883978
+      },
+      "writtenOn": "2025-08-12T09:22:16Z",
+      "side": 1,
+      "message": "Hi Sirius, Please help to add CL/6841114, Thank you!",
+      "revId": "c121144de787633d7b3b787071932ad619d2b1fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
