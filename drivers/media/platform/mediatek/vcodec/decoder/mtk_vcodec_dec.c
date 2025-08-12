@@ -7,12 +7,13 @@
 
 #include <media/v4l2-event.h>
 #include <media/v4l2-mem2mem.h>
-#include <media/videobuf2-dma-contig.h>
 
 #include "mtk_vcodec_dec_drv.h"
 #include "mtk_vcodec_dec.h"
 #include "vdec_drv_if.h"
 #include "mtk_vcodec_dec_pm.h"
+#include "mtk-videobuf2-dma-contig.h"
+
 
 #define DFT_CFG_WIDTH	MTK_VDEC_MIN_W
 #define DFT_CFG_HEIGHT	MTK_VDEC_MIN_H
@@ -296,12 +297,63 @@ static int mtk_vcodec_dec_init_pic_info(struct mtk_vcodec_dec_ctx *ctx, enum v4l
 	return 0;
 }
 
+static bool mtk_dma_contig_get_secure_flag(struct mtk_vcodec_dec_ctx *ctx, int fd)
+{
+	struct device *dev = &ctx->dev->plat_dev->dev;
+	const char name[20] = "restricted_mtk_cm";
+	struct dma_buf_attachment *dba;
+	bool is_secure = false;
+	struct dma_buf *buf;
+	int len = -1;
+
+	if (!fd)
+		goto err_dmabuf;
+
+	buf = dma_buf_get(fd);
+	if (IS_ERR(buf)) {
+		mtk_v4l2_vdec_err(ctx, "dma_buf_get fail fd:%d", fd);
+		goto err_dmabuf;
+	}
+
+	dba = dma_buf_attach(buf, dev);
+	if (IS_ERR(dba)) {
+		mtk_v4l2_vdec_err(ctx, "dma_buf_attach fail fd:%d", fd);
+		goto err_attach;
+	}
+
+	if (IS_ERR(dba->dmabuf)) {
+		mtk_v4l2_vdec_err(ctx, "dba->dmabuf fail fd:%d", fd);
+	}
+
+	if (IS_ERR(dba->dmabuf->exp_name)) {
+		mtk_v4l2_vdec_err(ctx, "->exp_name fail fd:%d", fd);
+	}
+
+	if (dba->dmabuf && dba->dmabuf->exp_name) {
+		len = strlen(dba->dmabuf->exp_name);
+		mtk_v4l2_vdec_err(ctx, "%s, len(%d) name(%lu)", dba->dmabuf->exp_name, len, strlen(name));
+
+		if (len > 0 && len == strlen(name) &&
+		    !strncmp(dba->dmabuf->exp_name, name, len))
+		    is_secure = true;
+	}
+
+	dma_buf_detach(buf, dba);
+err_attach:
+	dma_buf_put(buf);
+err_dmabuf:
+	mtk_v4l2_vdec_err(ctx, "is_secure :%d", is_secure);
+	return is_secure;
+}
+
 static int vidioc_vdec_qbuf(struct file *file, void *priv,
 			    struct v4l2_buffer *buf)
 {
 	struct mtk_vcodec_dec_ctx *ctx = fh_to_dec_ctx(priv);
+	struct vb2_buffer *vb;
 	struct vb2_queue *vq;
 	unsigned int ret;
+	bool is_secure;
 
 	vq = v4l2_m2m_get_vq(ctx->m2m_ctx, buf->type);
 	if (!vq) {
@@ -314,16 +366,18 @@ static int vidioc_vdec_qbuf(struct file *file, void *priv,
 		return -EIO;
 	}
 
-
 	if (buf->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
-		if (vq->restricted_mem && !ctx->is_secure_playback) {
+		vb = vq->bufs[buf->index];
+		mtk_v4l2_vdec_err(ctx, "Try to Getting secure decoder fd:%d, buf->type(%d)", vb->planes[0].m.fd, buf->type);
+		is_secure = mtk_dma_contig_get_secure_flag(ctx, vb->planes[0].m.fd);
+		if (is_secure && !ctx->is_secure_playback) {
 			ret = mtk_vcodec_dec_optee_open(ctx->dev);
 			if (ret) {
 				mtk_v4l2_vdec_err(ctx, "Failed to open decoder optee os");
 				return ret;
 			}
-			ctx->is_secure_playback = vq->restricted_mem;
-			mtk_v4l2_vdec_dbg(1, ctx, "Getting secure decoder mode:%d",
+			ctx->is_secure_playback = is_secure;
+			mtk_v4l2_vdec_err(ctx, "Getting secure decoder mode:%d",
 					  ctx->is_secure_playback);
 		}
 
@@ -633,10 +687,11 @@ static int vidioc_vdec_s_fmt(struct file *file, void *priv,
 	if (dec_pdata->uses_stateless_api) {
 		ctx->picinfo.pic_w = pix_mp->width;
 		ctx->picinfo.pic_h = pix_mp->height;
+		mtk_v4l2_vdec_err(ctx, "%s f type: %d", __func__, f->type);
 
 		if (ctx->state != MTK_STATE_FREE)
-			mtk_v4l2_vdec_err(ctx, "[used to test]: type:%d ", f->type);
 			ret = mtk_vcodec_dec_init_pic_info(ctx, f->type);
+
 	}
 
 	return ret;
@@ -1103,7 +1158,7 @@ int mtk_vcodec_dec_queue_init(void *priv, struct vb2_queue *src_vq,
 	src_vq->drv_priv	= ctx;
 	src_vq->buf_struct_size = sizeof(struct mtk_video_dec_buf);
 	src_vq->ops		= ctx->dev->vdec_pdata->vdec_vb2_ops;
-	src_vq->mem_ops		= &vb2_dma_contig_memops;
+	src_vq->mem_ops		= &mtk_vb2_dma_contig_memops;
 	src_vq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
 	src_vq->lock		= &ctx->dev->dev_mutex;
 	src_vq->dev             = &ctx->dev->plat_dev->dev;
@@ -1120,7 +1175,7 @@ int mtk_vcodec_dec_queue_init(void *priv, struct vb2_queue *src_vq,
 	dst_vq->drv_priv	= ctx;
 	dst_vq->buf_struct_size = sizeof(struct mtk_video_dec_buf);
 	dst_vq->ops		= ctx->dev->vdec_pdata->vdec_vb2_ops;
-	dst_vq->mem_ops		= &vb2_dma_contig_memops;
+	dst_vq->mem_ops		= &mtk_vb2_dma_contig_memops;
 	dst_vq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
 	dst_vq->lock		= &ctx->dev->dev_mutex;
 	dst_vq->dev             = &ctx->dev->plat_dev->dev;

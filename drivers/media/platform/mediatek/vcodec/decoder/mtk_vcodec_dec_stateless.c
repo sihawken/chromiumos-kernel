@@ -580,7 +580,7 @@ static int mtk_vdec_s_ctrl(struct v4l2_ctrl *ctrl)
 			return ret;
 
 		ctrl->val = mtk_dma_contig_get_secure_handle(ctx, ctrl->val);
-		mtk_v4l2_vdec_dbg(3, ctx, "get secure handle: %d => 0x%x", sec_fd, ctrl->val);
+		mtk_v4l2_vdec_err(ctx, "get secure handle: %d => 0x%x", sec_fd, ctrl->val);
 		break;
 	case V4L2_CID_MPEG_MTK_SET_SECURE_MODE:
 		if (!ctx->is_secure_playback) {
