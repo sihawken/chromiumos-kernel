@@ -51,6 +51,24 @@
       "parentUuid": "f9d14d92_6205a9f5",
       "revId": "6d65e388e1a8a094d88b6f838749537dd1d35837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "900af2a9_e42f6d98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-08-12T02:23:31Z",
+      "side": 1,
+      "message": "I discussed this offline with Tomasz. He said to keep this CL, but in the future toupload these type of CLs in a CL chain that is separate from the merge CL.",
+      "parentUuid": "f9d14d92_6205a9f5",
+      "revId": "6d65e388e1a8a094d88b6f838749537dd1d35837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
