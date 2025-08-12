@@ -385,6 +385,20 @@ static const struct mtk_mmsys_driver_data mt8188_vdosys0_driver_data = {
 	.secure_heap = "restricted_mtk_cma",
 };
 
+static const struct mtk_mmsys_driver_data mt8189_mmsys_driver_data = {
+	.main_path = mt8189_mtk_ddp_main,
+	.main_len = ARRAY_SIZE(mt8189_mtk_ddp_main),
+	.mmsys_dev_num = 1,
+	.ext_path = mt8189_mtk_ddp_ext,
+	.ext_len = ARRAY_SIZE(mt8189_mtk_ddp_ext),
+	.conn_routes = mt8189_mtk_ddp_ext_routes,
+	.num_conn_routes = ARRAY_SIZE(mt8189_mtk_ddp_ext_routes),
+	.max_width = 8191,
+	.min_width = 1,
+	.min_height = 1,
+	.default_sec_mode = true,/* The default register status is secure mode*/
+};
+
 static const struct mtk_mmsys_driver_data mt8192_mmsys_driver_data = {
 	.main_path = mt8192_mtk_ddp_main,
 	.main_len = ARRAY_SIZE(mt8192_mtk_ddp_main),
@@ -485,20 +499,6 @@ static const struct mtk_mmsys_driver_data mt8196_ovlsys1_driver_data = {
 	.has_secure = true,
 	.sec_mbox_index = 1,
 	.secure_heap = "restricted_mtk_cma",
-};
-
-static const struct mtk_mmsys_driver_data mt8189_mmsys_driver_data = {
-	.main_path = mt8189_mtk_ddp_main,
-	.main_len = ARRAY_SIZE(mt8189_mtk_ddp_main),
-	.mmsys_dev_num = 1,
-	.ext_path = mt8189_mtk_ddp_ext,
-	.ext_len = ARRAY_SIZE(mt8189_mtk_ddp_ext),
-	.conn_routes = mt8189_mtk_ddp_ext_routes,
-	.num_conn_routes = ARRAY_SIZE(mt8189_mtk_ddp_ext_routes),
-	.max_width = 8191,
-	.min_width = 1,
-	.min_height = 1,
-	.default_sec_mode = true,/* The default register status is secure mode*/
 };
 
 static const struct of_device_id mtk_drm_of_ids[] = {
@@ -1030,8 +1030,8 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	  .data = (void *)MTK_DISP_MUTEX },
 	{ .compatible = "mediatek,mt8188-disp-mutex",
 	  .data = (void *)MTK_DISP_MUTEX },
-	{.compatible = "mediatek,mt8189-disp-mutex",
-	 .data = (void *)MTK_DISP_MUTEX},
+	{ .compatible = "mediatek,mt8189-disp-mutex",
+	  .data = (void *)MTK_DISP_MUTEX},
 	{ .compatible = "mediatek,mt8192-disp-mutex",
 	  .data = (void *)MTK_DISP_MUTEX },
 	{ .compatible = "mediatek,mt8195-disp-mutex",
@@ -1048,7 +1048,7 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	  .data = (void *)MTK_DISP_OVL },
 	{ .compatible = "mediatek,mt8183-disp-ovl",
 	  .data = (void *)MTK_DISP_OVL },
-	{.compatible = "mediatek,mt8189-disp-ovl",
+	{ .compatible = "mediatek,mt8189-disp-ovl",
 	  .data = (void *)MTK_DISP_OVL},
 	{ .compatible = "mediatek,mt8192-disp-ovl",
 	  .data = (void *)MTK_DISP_OVL },
