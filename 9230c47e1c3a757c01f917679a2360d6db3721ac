@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dd5c01f_0232bcfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 130
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-12T12:48:44Z",
+      "side": 1,
+      "message": "## patch set 130\n1) rebase to CL:6823525\n2) mmsys: fix unresolved comments: CL:6253418, CL:6716162\n3) xhci: fix unresolved comments: CL:6623400\n4) pinctrl: remove CL:6132514\n5) mmc: fix unresolved comments: CL:6614321\n6) thermal: fix unresolved comments: CL:6140077\n7) jpeg: fix unresolved comments: CL:6581820\n8) IT61620: fix unresolved comments: CL:6493626\n9) gpu: fix unresolved comments: CL:6140079\n10) mailbox: fix unresolved comments: CL:6132516\n11) iommu: fix unresolved comments: CL:6140052, CL:6140055",
+      "revId": "9230c47e1c3a757c01f917679a2360d6db3721ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
