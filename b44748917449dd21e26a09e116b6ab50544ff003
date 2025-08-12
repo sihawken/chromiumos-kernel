@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8866ac0d_b7d63330",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mt8189.c",
+        "patchSetId": 113
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-12T07:15:07Z",
+      "side": 1,
+      "message": "Why not mtk_paris_pinctrl_probe directly?",
+      "revId": "b44748917449dd21e26a09e116b6ab50544ff003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
