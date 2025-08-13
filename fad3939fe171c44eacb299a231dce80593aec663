@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b5fa72_b908ac82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 132
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-13T13:43:08Z",
+      "side": 1,
+      "message": "## patch set 132\n1) rebase to CL:6873975\n2) mtk-socinfo: fix unresolved comments CL:6671790\n3) cpufreq: fix unresolved comments CL:6566510\n4) cmdq: fix unresolved comments CL:6780765\n5) emmc: fix unresolved comments CL:6611918\n6) rtc: fix unresolved comments CL:6140075\n7) pmic: fix unresolved comments CL:6140075\n8) scp: backporting CL:6539929\n9) pinctrl: backporting CL:6508426, CL:6132513 , CL:6132510\n10) dts: mt8189-evb/mt8189-skywalker: fix conflict issues: CL:6595992 , CL:6171911",
+      "revId": "fad3939fe171c44eacb299a231dce80593aec663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
