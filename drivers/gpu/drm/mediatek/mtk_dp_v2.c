@@ -4621,6 +4621,7 @@ static enum drm_connector_status mtk_dp_con_detect_v2
 	struct mtk_dp_con *mtk_con;
 	enum drm_connector_status ret = connector_status_disconnected;
 	enum drm_dp_mst_mode dp_mode;
+	int ret_sink_power = 0;
 
 	mtk_con = container_of(connector, struct mtk_dp_con, connector);
 	mtk_dp = mtk_con->mtk_dp;
@@ -4628,6 +4629,12 @@ static enum drm_connector_status mtk_dp_con_detect_v2
 	if (!mtk_dp->training_info.cable_plug_in ||
 	    !mtk_dp->dp_ready)
 		goto end;
+
+	ret_sink_power = drm_dp_link_power_up(&mtk_dp->aux, mtk_dp->training_info.dpcd_rev);
+	if (ret_sink_power != 0) {
+		dev_err(mtk_dp->dev, "[DPTX] sink not powered up");
+		goto end;
+	}
 
 	if (mtk_dp->data->mst_support) {
 		dp_mode = drm_dp_read_mst_cap(&mtk_dp->aux, mtk_dp->rx_cap);
@@ -5880,6 +5887,7 @@ static irqreturn_t mtk_dp_hpd_event_thread_v2(int hpd, void *dev)
 	bool wait_done[DP_ENCODER_NUM] = {false};
 	u8 wait_done_count = 0;
 	unsigned long timeout = 0;
+	//u8 temp = 0;
 
 	if (mtk_dp->need_debounce && mtk_dp->training_info.cable_plug_in) {
 		msleep(HPD_DEBOUNCE);
@@ -5960,6 +5968,14 @@ static irqreturn_t mtk_dp_hpd_event_thread_v2(int hpd, void *dev)
 			ret = drm_dp_link_power_up(&mtk_dp->aux, mtk_dp->training_info.dpcd_rev);
 			if (ret != 0)
 				return IRQ_NONE;
+
+			//drm_dp_dpcd_read(&mtk_dp->aux, 0x600, &temp, 0x1);
+			//dev_err(mtk_dp->dev, "[DPTX] sink power state is %d\n", temp);
+			//if (temp != 0x1) {
+			//	temp = 0x1;
+			//	drm_dp_dpcd_write(&mtk_dp->aux, 0x600, &temp, 0x1);
+			//	dev_err(mtk_dp->dev, "[DPTX] power on sink\n");
+			//}
 
 			mtk_dp_training_handle_v2(mtk_dp);
 
@@ -6197,6 +6213,7 @@ static int mtk_dp_resume_v2(struct device *dev)
 {
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
 	int ret = 0;
+	//u8 temp = 0;
 
 	if (!mtk_dp) {
 		drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] resume, dp not initial\n");
@@ -6227,6 +6244,18 @@ static int mtk_dp_resume_v2(struct device *dev)
 		mtk_mmsys_default_config(mtk_dp->vdisp_ao_dev);
 
 	mtk_dp_hpd_interrupt_enable_v2(mtk_dp, true);
+
+	//ret = drm_dp_link_power_up(&mtk_dp->aux, mtk_dp->training_info.dpcd_rev);
+	//if (ret != 0)
+	//	dev_err(mtk_dp->dev, "[DPTX] Power up a DisplayPort link fail\n");
+
+	//drm_dp_dpcd_read(&mtk_dp->aux, 0x600, &temp, 0x1);
+	//dev_err(mtk_dp->dev, "[DPTX] resume: sink power state is %d\n", temp);
+	//if (temp != 0x1) {
+	//	temp = 0x1;
+	//	drm_dp_dpcd_write(&mtk_dp->aux, 0x600, &temp, 0x1);
+	//	dev_err(mtk_dp->dev, "[DPTX] resume: power on sink\n");
+	//}
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] resume done\n");
 
