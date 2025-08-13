@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c22d1dae_504e714c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 60
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-13T04:01:23Z",
+      "side": 1,
+      "message": "```suggestion\nBUG\u003db:419733918\n```",
+      "revId": "08da2a6a170efea51d472f5f9c9b1e2322b5205d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
