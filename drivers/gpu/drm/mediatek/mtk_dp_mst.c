@@ -1052,6 +1052,7 @@ void mtk_dp_mst_atomic_enable(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 			      struct drm_atomic_state *state)
 {
 	int con_id;
+	u8 temp = 0;
 
 	guard(mutex)(&mtk_dp->mst_mutex);
 
@@ -1059,7 +1060,14 @@ void mtk_dp_mst_atomic_enable(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 	if (con_id < 0)
 		return;
 
-	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] bridge[%d] MST enable", id);
+	//drm_dp_link_power_up(&mtk_dp->aux, mtk_dp->training_info.dpcd_rev);
+	//dev_err(mtk_dp->dev, "[DPTX] MST power on sink");
+
+	temp = 0x1;
+	drm_dp_dpcd_write(&mtk_dp->aux, 0x600, &temp, 0x1);
+	dev_err(mtk_dp->dev, "[DPTX] MST power on sink\n");
+
+	dev_err(mtk_dp->dev, "[DPTX] bridge[%d] MST enable", id);
 
 	if (!mtk_dp->training_info.cable_plug_in || !mtk_dp->dp_ready) {
 		dev_err(mtk_dp->dev, "[DPTX] bridge[%d] MST cable_plug_in:%d, dp_ready:%d",

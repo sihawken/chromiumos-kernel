@@ -4561,6 +4561,7 @@ static void mtk_dp_bridge_atomic_enable_v2(struct drm_bridge *bridge,
 	struct mtk_dp *mtk_dp = mtk_bridge->mtk_dp;
 	struct drm_atomic_state *state = old_state->base.state;
 	int con_id;
+	u8 temp = 0;
 
 	if (mtk_dp->mst_enable) {
 		mtk_dp_mst_atomic_enable(mtk_dp, id, state);
@@ -4571,7 +4572,14 @@ static void mtk_dp_bridge_atomic_enable_v2(struct drm_bridge *bridge,
 	if (con_id < 0)
 		return;
 
-	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] bridge[%d] SST enable", id);
+	//drm_dp_link_power_up(&mtk_dp->aux, mtk_dp->training_info.dpcd_rev);
+	//dev_err(mtk_dp->dev, "[DPTX] SST power on sink");
+
+	temp = 0x1;
+	drm_dp_dpcd_write(&mtk_dp->aux, 0x600, &temp, 0x1);
+	dev_err(mtk_dp->dev, "[DPTX] SST power on sink\n");
+
+	dev_err(mtk_dp->dev, "[DPTX] bridge[%d] SST enable", id);
 
 	if (!mtk_dp->training_info.cable_plug_in || !mtk_dp->dp_ready) {
 		dev_err(mtk_dp->dev, "[DPTX] bridge[%d] SST cable_plug_in:%d, dp_ready:%d",
@@ -5880,6 +5888,7 @@ static irqreturn_t mtk_dp_hpd_event_thread_v2(int hpd, void *dev)
 	bool wait_done[DP_ENCODER_NUM] = {false};
 	u8 wait_done_count = 0;
 	unsigned long timeout = 0;
+	//u8 temp = 0;
 
 	if (mtk_dp->need_debounce && mtk_dp->training_info.cable_plug_in) {
 		msleep(HPD_DEBOUNCE);
@@ -5960,6 +5969,14 @@ static irqreturn_t mtk_dp_hpd_event_thread_v2(int hpd, void *dev)
 			ret = drm_dp_link_power_up(&mtk_dp->aux, mtk_dp->training_info.dpcd_rev);
 			if (ret != 0)
 				return IRQ_NONE;
+
+			//drm_dp_dpcd_read(&mtk_dp->aux, 0x600, &temp, 0x1);
+			//dev_err(mtk_dp->dev, "[DPTX] sink power state is %d\n", temp);
+			//if (temp != 0x1) {
+			//	temp = 0x1;
+			//	drm_dp_dpcd_write(&mtk_dp->aux, 0x600, &temp, 0x1);
+			//	dev_err(mtk_dp->dev, "[DPTX] power on sink\n");
+			//}
 
 			mtk_dp_training_handle_v2(mtk_dp);
 
@@ -6197,6 +6214,7 @@ static int mtk_dp_resume_v2(struct device *dev)
 {
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
 	int ret = 0;
+	//u8 temp = 0;
 
 	if (!mtk_dp) {
 		drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] resume, dp not initial\n");
@@ -6227,6 +6245,18 @@ static int mtk_dp_resume_v2(struct device *dev)
 		mtk_mmsys_default_config(mtk_dp->vdisp_ao_dev);
 
 	mtk_dp_hpd_interrupt_enable_v2(mtk_dp, true);
+
+	//ret = drm_dp_link_power_up(&mtk_dp->aux, mtk_dp->training_info.dpcd_rev);
+	//if (ret != 0)
+	//	dev_err(mtk_dp->dev, "[DPTX] Power up a DisplayPort link fail\n");
+
+	//drm_dp_dpcd_read(&mtk_dp->aux, 0x600, &temp, 0x1);
+	//dev_err(mtk_dp->dev, "[DPTX] resume: sink power state is %d\n", temp);
+	//if (temp != 0x1) {
+	//	temp = 0x1;
+	//	drm_dp_dpcd_write(&mtk_dp->aux, 0x600, &temp, 0x1);
+	//	dev_err(mtk_dp->dev, "[DPTX] resume: power on sink\n");
+	//}
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] resume done\n");
 
