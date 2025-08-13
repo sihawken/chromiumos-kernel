@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5381cb06_4f04de63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 131
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-13T06:52:39Z",
+      "side": 1,
+      "message": "## patch set 131\n1) rebase to CL:6873975\n2) pci: move to begin of tot: CL:6726319\n3) reset: fix subtitle: CL:6712553\n4) soc-info: fix commit msg: CL:6671790\n5) wdt: move to begin of tot: CL:6132505\n6) smpi: fix commit msg: CL:6140071\n7) pmic: fix commit msg: CL:6140072\n8) spi: fix commit msg: CL:6140074\n9) audio: move to begin of tot: CL:6390016\n10) scp: fix commit msg: CL:6414332\n11) cpufreq: fix commit msg: CL:6566510\n12) spi-nor: fix commit msg: CL:6666680\n13) jpeg: fix commit msg: CL:6581820\n14) xhci: fix unresolved comments: CL:6623400",
+      "revId": "8124e2599ff80bc4ad93a71cd24477e3dbb996a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
