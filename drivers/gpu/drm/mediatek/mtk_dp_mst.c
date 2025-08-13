@@ -1059,6 +1059,9 @@ void mtk_dp_mst_atomic_enable(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 	if (con_id < 0)
 		return;
 
+	drm_dp_link_power_up(&mtk_dp->aux, mtk_dp->training_info.dpcd_rev);
+	dev_err(mtk_dp->dev, "[DPTX] MST power on sink");
+
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] bridge[%d] MST enable", id);
 
 	if (!mtk_dp->training_info.cable_plug_in || !mtk_dp->dp_ready) {
