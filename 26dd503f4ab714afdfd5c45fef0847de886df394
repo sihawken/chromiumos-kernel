@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae895ce0_93348578",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 78
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-14T09:10:02Z",
+      "side": 1,
+      "message": "I notice that MTK_SCP is build-as-module on all other platforms. Can we do the same here?",
+      "revId": "26dd503f4ab714afdfd5c45fef0847de886df394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0671f5b5_81d622ab",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 78
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-14T09:10:02Z",
+      "side": 1,
+      "message": "Will be selected by CONFIG_VIDEO_MEDIATEK_VCODEC. Remove.",
+      "revId": "26dd503f4ab714afdfd5c45fef0847de886df394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
