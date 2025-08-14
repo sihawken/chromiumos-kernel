@@ -16,6 +16,24 @@
       "message": "The patch itself looks good, but is there a plan to upstream this patch?",
       "revId": "82f67656230e4413af718341c9a9b5f34b239c70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cec7b3ee_cef73f39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-14T11:34:17Z",
+      "side": 1,
+      "message": "yes, it will be unstreamed.",
+      "parentUuid": "215fec3d_40b576c4",
+      "revId": "82f67656230e4413af718341c9a9b5f34b239c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
