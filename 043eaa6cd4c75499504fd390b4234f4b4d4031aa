@@ -16,6 +16,24 @@
       "message": "1) rebase to CL:6827541\n2) gpu: fix unresolved comments: CL:6140080\n3) cpufreq: fix unresolved comments: CL:6566510\n4) wdt: change to FROMLIST: CL:6132505 , CL:6677674\n5) jpeg: change to FROMLIST: CL:6651196 , CL:6651107\n6) evb: change to FROMLIST: CL:6468216\n7) uart: change to FROMLIST: CL:6515595\n8) fix unresolved comments: CL:6420112",
       "revId": "043eaa6cd4c75499504fd390b4234f4b4d4031aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0489351_c5f40628",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 134
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4110386
+      },
+      "writtenOn": "2025-08-14T08:22:37Z",
+      "side": 1,
+      "message": "Comment removed by: Mike Frysinger; Reason: \u003cspam\u003e",
+      "tag": "mailMessageId\u003d\u003cCAK-v\u003dg1mC2_JamTy_hNpePn1iXONAqv6\u003dSX96H1Wo9AaaCSBnQ@mail.gmail.com\u003e",
+      "revId": "043eaa6cd4c75499504fd390b4234f4b4d4031aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
