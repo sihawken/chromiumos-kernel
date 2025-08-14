@@ -33,6 +33,24 @@
       "message": "Remove this blank line",
       "revId": "010f0a65e298c6bea1216675491e613f1f8bbc19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74f8393e_c7b51f14",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mtk-mt8189.h",
+        "patchSetId": 118
+      },
+      "lineNbr": 2236,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-14T09:30:02Z",
+      "side": 1,
+      "message": "This can fix in the next version on the mailing list. For this one, I think we can just copy directly from the mailing list.",
+      "parentUuid": "28e2b98c_89bafbe0",
+      "revId": "010f0a65e298c6bea1216675491e613f1f8bbc19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
