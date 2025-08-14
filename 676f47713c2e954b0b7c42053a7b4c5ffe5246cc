@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3ecfda0_7ba18a08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 135
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-14T08:43:14Z",
+      "side": 1,
+      "message": "## patch set 135\n1) rebase to CL:6827541\n2) gpu: fix unresolved comments: CL:6140080\n3) cpufreq: fix unresolved comments: CL:6566510\n4) wdt: change to FROMLIST: CL:6132505 , CL:6677674\n5) jpeg: change to FROMLIST: CL:6651196 , CL:6651107\n6) evb: change to FROMLIST: CL:6468216\n7) uart: change to FROMLIST: CL:6515595\n8) fix unresolved comments: CL:6420112",
+      "revId": "676f47713c2e954b0b7c42053a7b4c5ffe5246cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
