@@ -51,6 +51,24 @@
       "parentUuid": "00f964dd_02ccb97f",
       "revId": "64d0d54c8f1d9ae3afa8e7244b9b493635b76928",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "655f7af1_ce18b05a",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-08-14T03:45:00Z",
+      "side": 1,
+      "message": "the msg.shared_iova is only used in vcp architecture. it doesn\u0027t be used in scp and vpu. And I also virified on rauru.",
+      "parentUuid": "b4d1a116_9e22893e",
+      "revId": "64d0d54c8f1d9ae3afa8e7244b9b493635b76928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
