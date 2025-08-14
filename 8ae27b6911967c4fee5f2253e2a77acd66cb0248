@@ -16,6 +16,24 @@
       "message": "Why this should be built-in?",
       "revId": "8ae27b6911967c4fee5f2253e2a77acd66cb0248",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a489e8a_0f04d90c",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 24
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-14T08:02:25Z",
+      "side": 1,
+      "message": "During the initial verification, it was found that if we use \u0027CONFIG_VIDEO_MEDIATEK_JPEG\u003dm\u0027, \nthe JPEG device node (/dev/videoX) would not be created, \nmeaning the JPEG module would not be loaded automatically at boot time.\n\nMaybe we consider adding into /etc/modules by following lines ?\nmtk-jpeg-dec-hw\nmtk-jpeg-enc-hw\nmtk_jpeg",
+      "parentUuid": "a6e99f24_6ac2db32",
+      "revId": "8ae27b6911967c4fee5f2253e2a77acd66cb0248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
