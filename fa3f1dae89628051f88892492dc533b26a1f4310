@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6ea3964_4deffac8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 136
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-14T14:10:36Z",
+      "side": 1,
+      "message": "## patch set 136\n1) rebase to CL:6827541\n2) pmic: fix unresolved comments: CL:6140070\n3) vcodec: fix unresolved comments: CL:6823977, CL:6823978\n4) config: IT616229: fix unresolved comments: CL:6493626\n5) pmic: fix unresolved comments: CL:6140070\n6) mminfra: fix unresolved comments: CL:6835569\n7) timer: fix unresolved comments: CL:6132508\n8) fix conflict issues: CL:6140051, CL:6140059 , CL:6140070\n9) pcie: fix unresolved comments: CL:6140062\n10) xhci: fix unresolved comments: CL:6140069\n11) gpu/clk: fix unresolved comments: CL:6140059, CL:6140080\n12) scp: fix unresolved comments: CL:6414551\n13) edp/dp: fix unresolved comments: CL:6253457, CL:6326241\n14) scp: fix unresolved comments: CL:6414332\n15) jpeg: fix unresolved comments: CL:6581820\n16) fix commit msg: CL:6420112, CL:6449925, CL:6656083",
+      "revId": "fa3f1dae89628051f88892492dc533b26a1f4310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
