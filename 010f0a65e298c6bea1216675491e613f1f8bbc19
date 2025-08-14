@@ -16,6 +16,23 @@
       "message": "Fix the s-o-b issue reported by seanbot",
       "revId": "010f0a65e298c6bea1216675491e613f1f8bbc19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28e2b98c_89bafbe0",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mtk-mt8189.h",
+        "patchSetId": 118
+      },
+      "lineNbr": 2236,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-14T06:54:49Z",
+      "side": 1,
+      "message": "Remove this blank line",
+      "revId": "010f0a65e298c6bea1216675491e613f1f8bbc19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
