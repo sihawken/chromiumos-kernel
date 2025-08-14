@@ -16,6 +16,24 @@
       "message": "Does this need a delay (for the hardware to signal to SPM) before you gate the host clock?",
       "revId": "471dfa8a82508879693c403e8ac40dc07f23d798",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87f1b0d3_a1864f03",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 3230,
+      "author": {
+        "id": 3613632
+      },
+      "writtenOn": "2025-08-14T14:02:41Z",
+      "side": 1,
+      "message": "No need delay, this is a hardware operation, this operation take only many nanoseconds.",
+      "parentUuid": "218fa84e_0e2c64fc",
+      "revId": "471dfa8a82508879693c403e8ac40dc07f23d798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
