@@ -69,6 +69,24 @@
       "parentUuid": "b4d1a116_9e22893e",
       "revId": "64d0d54c8f1d9ae3afa8e7244b9b493635b76928",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59951bd7_37140e85",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-14T04:00:39Z",
+      "side": 1,
+      "message": "I see. I was actually asking about adding the field to the ack msg, since it changes the size of the structure.",
+      "parentUuid": "655f7af1_ce18b05a",
+      "revId": "64d0d54c8f1d9ae3afa8e7244b9b493635b76928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
