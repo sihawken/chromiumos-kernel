@@ -87,6 +87,24 @@
       "parentUuid": "655f7af1_ce18b05a",
       "revId": "64d0d54c8f1d9ae3afa8e7244b9b493635b76928",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de68a7e0_ee1d9ff4",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-08-14T09:12:38Z",
+      "side": 1,
+      "message": "For the parameter is in the last, looks won\u0027t influence other platform.",
+      "parentUuid": "59951bd7_37140e85",
+      "revId": "64d0d54c8f1d9ae3afa8e7244b9b493635b76928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
