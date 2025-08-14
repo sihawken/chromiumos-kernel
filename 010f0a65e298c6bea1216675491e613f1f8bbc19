@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca1140ea_2e28f61e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 118
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-14T03:29:32Z",
+      "side": 1,
+      "message": "Fix the s-o-b issue reported by seanbot",
+      "revId": "010f0a65e298c6bea1216675491e613f1f8bbc19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
