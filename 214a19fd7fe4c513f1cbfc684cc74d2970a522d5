@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "505845b0_190bb768",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 137
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-15T06:02:59Z",
+      "side": 1,
+      "message": "## patch set 137\n1) rebase to CL:6827541\n2) vdec: replace CL:6823977 to CL:6849692\n3) vdec: replace CL:6823978 to CL:6849693\n4) pmic: rm apu/apu_sram always on CL:6595992, CL:6171911\n5) phy: Change to FROMLIST. CL:6578984\n6) regulator: fix unresolved comments: CL6713120\n7) vcodec: fix unresolved comments: CL:6420112\n8) change all dts file and add UPSTREAM-TASK",
+      "revId": "214a19fd7fe4c513f1cbfc684cc74d2970a522d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
