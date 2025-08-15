@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "323f6046_a5c1f24d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 138
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-15T09:54:43Z",
+      "side": 1,
+      "message": "## patch set 138\n1) vcodec: change CL:6823971 to CL:6853426\n2) rtc: fix unresolved comments: CL:6140075\n3) TinySys: add dt-binding files: CL:6853605",
+      "revId": "2c280a5536d8047473609130477509ae00ad093e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
