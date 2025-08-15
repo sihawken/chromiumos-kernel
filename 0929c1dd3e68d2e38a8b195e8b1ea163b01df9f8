@@ -16,6 +16,24 @@
       "message": "This needs to be `AP_FLASH_WP_L`. See the comment in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2635680/33/arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi#532.",
       "revId": "0929c1dd3e68d2e38a8b195e8b1ea163b01df9f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "762c2ac0_a3abbd20",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-obiwan.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-15T12:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "200e8ba4_f84732f0",
+      "revId": "0929c1dd3e68d2e38a8b195e8b1ea163b01df9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
