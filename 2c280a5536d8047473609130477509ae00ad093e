@@ -16,6 +16,23 @@
       "message": "## patch set 138\n1) vcodec: change CL:6823971 to CL:6853426\n2) rtc: fix unresolved comments: CL:6140075\n3) TinySys: add dt-binding files: CL:6853605",
       "revId": "2c280a5536d8047473609130477509ae00ad093e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd078e1_8d139a31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 138
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2025-08-15T15:31:32Z",
+      "side": 1,
+      "message": "Hi,sirius  \n\nPlease help squash CL:6772191 into CL:6171911 and CL:6467189. Thanks.",
+      "revId": "2c280a5536d8047473609130477509ae00ad093e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
