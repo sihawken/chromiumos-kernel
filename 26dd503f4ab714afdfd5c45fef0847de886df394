@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7770af8_b174da78",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 78
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-08-15T06:01:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae895ce0_93348578",
+      "revId": "26dd503f4ab714afdfd5c45fef0847de886df394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0671f5b5_81d622ab",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-14T09:10:02Z",
       "side": 1,
       "message": "Will be selected by CONFIG_VIDEO_MEDIATEK_VCODEC. Remove.",
+      "revId": "26dd503f4ab714afdfd5c45fef0847de886df394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "610d7aab_a56e65c8",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 78
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-08-15T06:01:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0671f5b5_81d622ab",
       "revId": "26dd503f4ab714afdfd5c45fef0847de886df394",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
