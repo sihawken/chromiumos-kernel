@@ -86,10 +86,21 @@ struct hci_uart {
 };
 
 /* HCI_UART proto flag bits */
+<<<<<<< HEAD   (562edae919d5ed37cc679efab537280e676884d4 CHROMIUM: config: Disable CONFIG_DEBUG_SPINLOCK)
 #define HCI_UART_PROTO_SET		0
 #define HCI_UART_REGISTERED		1
 #define HCI_UART_PROTO_READY		2
 #define HCI_UART_NO_SUSPEND_NOTIFIER	3
+||||||| BASE   (1b01d9c341770d4dab5a1a04a706a8eb6c389bb1 Linux 5.4.292)
+#define HCI_UART_PROTO_SET	0
+#define HCI_UART_REGISTERED	1
+#define HCI_UART_PROTO_READY	2
+=======
+#define HCI_UART_PROTO_SET	0
+#define HCI_UART_REGISTERED	1
+#define HCI_UART_PROTO_READY	2
+#define HCI_UART_PROTO_INIT	4
+>>>>>>> BRANCH (04b7726c3cdd2fb4da040c2b898bcf405ed607bd Linux 5.4.296)
 
 /* TX states  */
 #define HCI_UART_SENDING	1

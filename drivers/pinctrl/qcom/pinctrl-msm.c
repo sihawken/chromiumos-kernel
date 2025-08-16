@@ -921,6 +921,7 @@ static void msm_gpio_irq_ack(struct irq_data *d)
 	raw_spin_unlock_irqrestore(&pctrl->lock, flags);
 }
 
+<<<<<<< HEAD   (562edae919d5ed37cc679efab537280e676884d4 CHROMIUM: config: Disable CONFIG_DEBUG_SPINLOCK)
 static bool msm_gpio_needs_dual_edge_parent_workaround(struct irq_data *d,
 						       unsigned int type)
 {
@@ -930,6 +931,26 @@ static bool msm_gpio_needs_dual_edge_parent_workaround(struct irq_data *d,
 	return type == IRQ_TYPE_EDGE_BOTH &&
 	       pctrl->soc->wakeirq_dual_edge_errata && d->parent_data &&
 	       test_bit(d->hwirq, pctrl->skip_wake_irqs);
+||||||| BASE   (1b01d9c341770d4dab5a1a04a706a8eb6c389bb1 Linux 5.4.292)
+=======
+static void msm_gpio_irq_init_valid_mask(struct gpio_chip *gc,
+					 unsigned long *valid_mask,
+					 unsigned int ngpios)
+{
+	struct msm_pinctrl *pctrl = gpiochip_get_data(gc);
+	const struct msm_pingroup *g;
+	int i;
+
+	bitmap_fill(valid_mask, ngpios);
+
+	for (i = 0; i < ngpios; i++) {
+		g = &pctrl->soc->groups[i];
+
+		if (g->intr_detection_width != 1 &&
+		    g->intr_detection_width != 2)
+			clear_bit(i, valid_mask);
+	}
+>>>>>>> BRANCH (04b7726c3cdd2fb4da040c2b898bcf405ed607bd Linux 5.4.296)
 }
 
 static int msm_gpio_irq_set_type(struct irq_data *d, unsigned int type)
@@ -1271,6 +1292,7 @@ static int msm_gpio_init(struct msm_pinctrl *pctrl)
 	girq->default_type = IRQ_TYPE_NONE;
 	girq->handler = handle_bad_irq;
 	girq->parents[0] = pctrl->irq;
+	girq->init_valid_mask = msm_gpio_irq_init_valid_mask;
 
 	ret = gpiochip_add_data(&pctrl->chip, pctrl);
 	if (ret) {
