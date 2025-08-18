@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf85863b_4b38dea1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2025-08-18T18:49:18Z",
+      "side": 1,
+      "message": "Please see: https://www.chromium.org/chromium-os/developer-library/guides/development/contributing/#describe-testing-performed. It would be best to include the tests run (ideally as the comamnds run), and the results (or a link to an artefact that explains the results, if they\u0027re done in the bug or similar).\n\nNotably, this change (for kernel 6.1) would only apply to dedede, and not nissa.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "79e07fb75ccfdbf903db88a39a2578a674cec286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
