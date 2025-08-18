@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright (C) 2025 Google Inc.
+ */
+/dts-v1/;
+#include "mt8189-skywalker-tarkin.dtsi"
+
+/ {
+	model = "Google Tarkin sku4100 design";
+	compatible = "google,tarkin-sku4100", "google,tarkin",
+		     "mediatek,mt8189";
+};
+
+&touchscreen {
+	status = "disabled";
+};
+
+&hdmibrdg{
+	status = "disabled";
+};
+
+//#TODO HDMI LT9611C
