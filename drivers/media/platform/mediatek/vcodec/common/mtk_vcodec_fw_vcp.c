@@ -362,15 +362,15 @@ static void mtk_vcodec_vcp_release(struct mtk_vcodec_fw *fw)
 
 static struct device *mtk_vcodec_vcp_get_fw_dev(struct mtk_vcodec_fw *fw)
 {
-        struct mtk_vcp_device *vcp_device;
+	struct mtk_vcp_device *vcp_device;
 
-        vcp_device = vcp_get(fw->pdev);
-        if (!vcp_device) {
-                dev_dbg(&fw->pdev->dev, "get vcp device failed\n");
-                return 0;
-        }
+	vcp_device = vcp_get(fw->pdev);
+	if (!vcp_device) {
+		dev_dbg(&fw->pdev->dev, "get vcp device failed\n");
+		return 0;
+	}
 
-        return vcp_device->dev;
+	return vcp_device->dev;
 }
 
 static const struct mtk_vcodec_fw_ops mtk_vcodec_vcp_msg = {
