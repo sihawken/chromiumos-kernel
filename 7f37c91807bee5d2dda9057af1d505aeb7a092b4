@@ -34,6 +34,24 @@
       "parentUuid": "25d1dcf0_2dddc3ed",
       "revId": "7f37c91807bee5d2dda9057af1d505aeb7a092b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a752728_00579fc1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 119
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-18T08:41:00Z",
+      "side": 1,
+      "message": "Ping for UPSTREAM-TASK",
+      "parentUuid": "98b68204_95389fae",
+      "revId": "7f37c91807bee5d2dda9057af1d505aeb7a092b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
