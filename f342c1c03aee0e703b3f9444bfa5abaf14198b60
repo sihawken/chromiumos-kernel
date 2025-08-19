@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46bb40cd_3c238706",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2025-08-19T12:36:09Z",
+      "side": 1,
+      "message": "This patch is from the upstream stable branch, and has been included on M137 so its stability is verified.",
+      "revId": "f342c1c03aee0e703b3f9444bfa5abaf14198b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
