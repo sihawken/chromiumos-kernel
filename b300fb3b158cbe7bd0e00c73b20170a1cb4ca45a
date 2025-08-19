@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8042b698_e1ec5b54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 141
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-19T02:55:27Z",
+      "side": 1,
+      "message": "## patch set 141\n1) rebase to CL:6849832\n2) fix unresolved comments:\nCL:6627394\nCL:6817815\nCL:6508426\nCL:6132513",
+      "revId": "b300fb3b158cbe7bd0e00c73b20170a1cb4ca45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
