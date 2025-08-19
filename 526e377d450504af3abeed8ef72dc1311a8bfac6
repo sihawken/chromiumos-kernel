@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a174640_871fc485",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 140
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-19T02:05:01Z",
+      "side": 1,
+      "message": "## patch set 140\n1) rebase to CL:6849832\n2) vdec: fix unresolved comments:CL:6823978, CL:6823977, CL:6823976\n3) obiwan/dts: squash CL:6772191 into CL:6171911 and CL:6467189.",
+      "revId": "526e377d450504af3abeed8ef72dc1311a8bfac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
