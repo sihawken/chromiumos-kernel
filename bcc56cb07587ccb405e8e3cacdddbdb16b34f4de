@@ -16,6 +16,24 @@
       "message": "Is it expected that the `reg` range is the same of its clock?",
       "revId": "bcc56cb07587ccb405e8e3cacdddbdb16b34f4de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35af7b77_38d403e2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 2458,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-19T12:17:52Z",
+      "side": 1,
+      "message": "Yes, their register base is the same",
+      "parentUuid": "c7d943d3_7c6345ae",
+      "revId": "bcc56cb07587ccb405e8e3cacdddbdb16b34f4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
