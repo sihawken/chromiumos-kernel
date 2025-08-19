@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56170b69_9e14f366",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 144
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-19T08:43:59Z",
+      "side": 1,
+      "message": "## patch set 144\n1) rebase to CL:6671790\n2) mailbox: Add FROMLIST patch : CL:6860790\n3) mailbox: change to FROMLIST patch: CL:6140050\n4) mmsys: fix build error: CL:6181829\n5) mailbox: change to FROMLIST patch: CL:6780765\n6) dts/scmi: fix scmi commit msg: CL:6672429\n7) clk: fix audio issue: CL:6140057",
+      "revId": "899a046d8e83c97f4f1b445f9c101941fed99bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
