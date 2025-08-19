@@ -16,6 +16,23 @@
       "message": "## patch set 143\n1) fix unresolved comments:CL:6132513, CL:6132510, CL:6508426",
       "revId": "7dcaaa071b1e4766890268e0263f6d06fd915b2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d146ccf0_d3b0f1fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 143
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-19T08:08:52Z",
+      "side": 1,
+      "message": "Hi Sirius -- Please help to:\n- Add CL:6861421 and CL:6861422\n- Replace CL:6722890/CL:6722891 with CL:6861425/CL:6861426\nThanks!",
+      "revId": "7dcaaa071b1e4766890268e0263f6d06fd915b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
