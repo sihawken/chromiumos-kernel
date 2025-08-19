@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2185ab86_5fe04ce7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 145
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-19T14:06:52Z",
+      "side": 1,
+      "message": "## patch set 145\n1) rebase to CL:6671790\n2) cpudvfs: fix unresolved comments: CL:6539929, CL:6595992 , CL:6171911\n3) tinysys-mbox: fix unresolved comments: CL:6853605\n4) clk: fix unresolved comments: CL:6140059, CL:6181829\n5) mmsys: fix unresolved comments: CL:6181829, CL:6253457, CL:6140086\n6) mminfra: fix unresolved comments: CL:6836648\n7) mmc: fix unresolved comments: CL:6614321\n8) clk: change to FROMLIST: CL:6140056\n9) power: change to FROMLIST: CL:6415352\n10) mmc: change to FROMLIST: CL:6654701\n11) IT61620 :Add CL:6861421 and CL:6861422\n12) Replace CL:6722890/CL:6722891 with CL:6861425/CL:6861426\n13) timer: fix commit msg: CL:6563932",
+      "revId": "507d43c54b1f33630025cad5ad5a07a2e7ad752d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
