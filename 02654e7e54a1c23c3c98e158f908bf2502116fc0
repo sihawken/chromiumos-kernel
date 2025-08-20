@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d4e2620_f1d296ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 147
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-20T09:20:09Z",
+      "side": 1,
+      "message": "## patchset 147\n1) clk: fix unresolved comments: CL:6140059\n2) mmsys: fix unresolved comments: CL:6181829\n3) tinysys: fix unresolved comments: CL:6853605\n4) drm/panel: fix unresolved comments: CL:6861425,CL:6861426",
+      "revId": "02654e7e54a1c23c3c98e158f908bf2502116fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
