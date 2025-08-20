@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ba842a_81af3db4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 148
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-20T10:01:52Z",
+      "side": 1,
+      "message": "## patch set 148\n1) mminfra: fix unresolved comments: CL:6836648 , CL:6836628\n2) jpeg: fix unresolved comments: CL:6581819\n3) move some CLs to head of tot chain.",
+      "revId": "33da16ec33ac4ea487ca29bd5915544414e27ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
