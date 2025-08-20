@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7896867b_be7461b2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 2381,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-20T06:44:35Z",
+      "side": 1,
+      "message": "This property is no longer used by the driver. Remove it.",
+      "range": {
+        "startLine": 2381,
+        "startChar": 3,
+        "endLine": 2381,
+        "endChar": 24
+      },
+      "revId": "45e3b2874a23b4d3840d4a75a95b1b83f1af81cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
