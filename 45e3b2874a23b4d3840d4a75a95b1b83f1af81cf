@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05974616_5e8ba854",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 2380,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-20T10:05:58Z",
+      "side": 1,
+      "message": "Yes, after mminfra HRE backup/restore, the CPU will read this register for verification to verify whether the HRE operation was successful.",
+      "parentUuid": "c39ea4a0_09aad4ea",
+      "revId": "45e3b2874a23b4d3840d4a75a95b1b83f1af81cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7896867b_be7461b2",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "Same for `mediatek,mminfra-bkrs`.",
       "parentUuid": "7896867b_be7461b2",
+      "range": {
+        "startLine": 2381,
+        "startChar": 3,
+        "endLine": 2381,
+        "endChar": 24
+      },
+      "revId": "45e3b2874a23b4d3840d4a75a95b1b83f1af81cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bddf6874_c061ab1d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 2381,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-20T10:05:58Z",
+      "side": 1,
+      "message": "in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6836648 mminfra driver,\nUse this dts attribute.",
+      "parentUuid": "d1c74779_1914ef1e",
       "range": {
         "startLine": 2381,
         "startChar": 3,
