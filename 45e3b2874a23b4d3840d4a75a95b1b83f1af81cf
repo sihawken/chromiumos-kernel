@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83320de9_469483bb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 2380,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-20T10:57:44Z",
+      "side": 1,
+      "message": "Or, if SMI driver never read that register, consider include that register into the `reg` property of mminfra DT node.",
+      "parentUuid": "638b24d3_396f786b",
+      "revId": "45e3b2874a23b4d3840d4a75a95b1b83f1af81cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7896867b_be7461b2",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
         "patchSetId": 19
@@ -139,6 +157,30 @@
       "side": 1,
       "message": "I don\u0027t see where the driver read these value from device tree.",
       "parentUuid": "bddf6874_c061ab1d",
+      "range": {
+        "startLine": 2381,
+        "startChar": 3,
+        "endLine": 2381,
+        "endChar": 24
+      },
+      "revId": "45e3b2874a23b4d3840d4a75a95b1b83f1af81cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0c03f77_aeba4c29",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 2381,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-20T10:57:44Z",
+      "side": 1,
+      "message": "This property is removed from the latest patchset.",
+      "parentUuid": "4e9acd01_6e59d0c1",
       "range": {
         "startLine": 2381,
         "startChar": 3,
