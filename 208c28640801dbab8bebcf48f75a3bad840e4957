@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52f8653d_0d64e963",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-20T02:36:19Z",
+      "side": 1,
+      "message": "It\u0027d be great if we can fix the seanbot\u0027s warning, but s-o-b lines should be fine.",
+      "revId": "208c28640801dbab8bebcf48f75a3bad840e4957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
