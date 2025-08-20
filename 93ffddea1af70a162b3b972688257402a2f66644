@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe3790b_6e1d8cfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 133
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-20T11:19:58Z",
+      "side": 1,
+      "message": "Please add an api for mminfra. See https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6836628/comment/c39ea4a0_09aad4ea/",
+      "revId": "93ffddea1af70a162b3b972688257402a2f66644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
