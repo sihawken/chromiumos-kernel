@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "638b24d3_396f786b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 2380,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-20T10:52:12Z",
+      "side": 1,
+      "message": "I believe the more legalistic way is smi driver should expose a abi for this verification instead of let mminfra read smi\u0027s register.",
+      "parentUuid": "05974616_5e8ba854",
+      "revId": "45e3b2874a23b4d3840d4a75a95b1b83f1af81cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7896867b_be7461b2",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
         "patchSetId": 19
@@ -97,6 +115,30 @@
       "side": 1,
       "message": "in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6836648 mminfra driver,\nUse this dts attribute.",
       "parentUuid": "d1c74779_1914ef1e",
+      "range": {
+        "startLine": 2381,
+        "startChar": 3,
+        "endLine": 2381,
+        "endChar": 24
+      },
+      "revId": "45e3b2874a23b4d3840d4a75a95b1b83f1af81cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e9acd01_6e59d0c1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 2381,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-20T10:52:12Z",
+      "side": 1,
+      "message": "I don\u0027t see where the driver read these value from device tree.",
+      "parentUuid": "bddf6874_c061ab1d",
       "range": {
         "startLine": 2381,
         "startChar": 3,
