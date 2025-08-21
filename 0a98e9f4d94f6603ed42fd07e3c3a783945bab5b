@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc18001_bf422136",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 152
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-21T10:00:03Z",
+      "side": 1,
+      "message": "1) rebase to CL:6140079\n2) IT61620: squash CL:6622849 into CL:6232441\n3) dapc: Split devapc patch: CL:6457150 , CL:6866082\n4) obiwan/dts: fix unresoved comments: CL:6467189\n5) anakin/dts: fix unresoved comments: CL:6601354",
+      "revId": "0a98e9f4d94f6603ed42fd07e3c3a783945bab5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
