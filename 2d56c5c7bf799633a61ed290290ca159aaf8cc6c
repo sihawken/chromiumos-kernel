@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89548a93_269fb0f4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2442,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-21T09:29:14Z",
+      "side": 1,
+      "message": "FYI having two nodes with the same address range is invalid.\n\nIf mminfra is just one IP block, then there should only be one device node. How functions are divided (or not divided) amongst drivers does not dictate how the device tree looks.",
+      "revId": "2d56c5c7bf799633a61ed290290ca159aaf8cc6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
