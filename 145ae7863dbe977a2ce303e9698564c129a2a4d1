@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57d18e9e_d04d4216",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 157
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549192
+      },
+      "writtenOn": "2025-08-21T11:55:14Z",
+      "side": 1,
+      "message": "Hi Sirius,\n\nPlease help to:\n    update CL:6692575 patchset#61 to ToT,\n    thanks.",
+      "revId": "145ae7863dbe977a2ce303e9698564c129a2a4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
