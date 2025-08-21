@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb0b4aa0_d700b867",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 151
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-21T09:15:02Z",
+      "side": 1,
+      "message": "## patch set 151\n1) squash all dts file to one CL:6870249\nwhich are listed in BUG\u003db:440219016",
+      "revId": "737c97179f43a8ef57f913fe126912a27e8e16d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
