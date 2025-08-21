@@ -16,6 +16,23 @@
       "message": "## patch set 146\n1) rebase to CL:6820344\n2) mmc: fix unresolved comments: CL:6614321\n3) IT61620: Add signed-off-by : CL:6861421 , CL:6861422\n4) display: fix unresolved comments: CL:6181829\n5) iommu: change to FROMLIST: CL:6140052, CL:6140053, CL:6863663\n6) iommu: fix unresolved comments: CL:6140051\n7) clk: fix conflict issues: CL:6140059\n8) thermal: fix conflict issues: CL:6140078\n9) mmsys: fix conflict issues: CL:6181829\n10) vdec: fix conflict issues: CL:6420113\n11) mminfra: fix conflict issues: CL:6836628\n12) xhci: fix conflict issues: CL:6140069\n13) pmic: fix conflict issues: CL:6140070",
       "revId": "395b1d027452789b2d13e2ada23b000859f17265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f0d019d_6b699603",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 146
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3660090
+      },
+      "writtenOn": "2025-08-21T07:31:53Z",
+      "side": 1,
+      "message": "Hi Sirius, Please help to add CL:6622849, Thank you.",
+      "revId": "395b1d027452789b2d13e2ada23b000859f17265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
