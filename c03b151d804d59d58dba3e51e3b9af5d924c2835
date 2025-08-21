@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c246d6a5_168b60d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 89
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-21T09:15:43Z",
+      "side": 1,
+      "message": "```suggestion\nTEST\u003dcat /sys/kernel/debug/asoc/components has not MT6359-sound\nUPSTREAM-TASK\u003db:440263211\n```",
+      "revId": "c03b151d804d59d58dba3e51e3b9af5d924c2835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
