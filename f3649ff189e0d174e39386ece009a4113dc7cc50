@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f19912e_f23503bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 159
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-21T12:56:49Z",
+      "side": 1,
+      "message": "## patch set 159\nfix unresolved comments: CL:6836628 , CL:6140057 , CL:6692575",
+      "revId": "f3649ff189e0d174e39386ece009a4113dc7cc50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
