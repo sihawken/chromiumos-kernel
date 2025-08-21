@@ -52,6 +52,24 @@
       "parentUuid": "4a489e8a_0f04d90c",
       "revId": "8ae27b6911967c4fee5f2253e2a77acd66cb0248",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f362f52_72fc63c1",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 24
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-21T03:35:45Z",
+      "side": 1,
+      "message": "friendly ping",
+      "parentUuid": "c200d27f_fa0ca802",
+      "revId": "8ae27b6911967c4fee5f2253e2a77acd66cb0248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
