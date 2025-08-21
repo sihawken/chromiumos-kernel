@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "017a5325_993fae07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 149
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-21T05:31:35Z",
+      "side": 1,
+      "message": "## patch set 149\n1) rebase to CL:6140079\n2) move CL:6140058 and CL:6140057 to the end of CQ chain.\n3) jpeg: fix commit msg: CL:6713120",
+      "revId": "6c7d514b6825b2f6a9c10f53a0cb7934295631d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
