@@ -16,6 +16,24 @@
       "message": "Please add an api for mminfra. See https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6836628/comment/c39ea4a0_09aad4ea/",
       "revId": "93ffddea1af70a162b3b972688257402a2f66644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54f48c0d_e91b56d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 133
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-21T13:05:54Z",
+      "side": 1,
+      "message": "mminfra driver has changed to check its own internal register to verify the backup/restore results, no longer need smi to provide API",
+      "parentUuid": "ffe3790b_6e1d8cfb",
+      "revId": "93ffddea1af70a162b3b972688257402a2f66644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
