@@ -16,6 +16,24 @@
       "message": "FYI having two nodes with the same address range is invalid.\n\nIf mminfra is just one IP block, then there should only be one device node. How functions are divided (or not divided) amongst drivers does not dictate how the device tree looks.",
       "revId": "2d56c5c7bf799633a61ed290290ca159aaf8cc6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "138cb638_647d9af5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2442,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-21T11:56:29Z",
+      "side": 1,
+      "message": "After internal discussion, the clk owner will change the base of mminfra_config_clk: syscon@1e800000.",
+      "parentUuid": "89548a93_269fb0f4",
+      "revId": "2d56c5c7bf799633a61ed290290ca159aaf8cc6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

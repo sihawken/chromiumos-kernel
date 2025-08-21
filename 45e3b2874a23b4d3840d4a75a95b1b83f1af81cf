@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39eaea4a_7f601f82",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 2380,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-21T11:56:29Z",
+      "side": 1,
+      "message": "Changed to use the register inside mmifnra to do the check",
+      "parentUuid": "45f5b0c9_b99de436",
+      "revId": "45e3b2874a23b4d3840d4a75a95b1b83f1af81cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7896867b_be7461b2",
