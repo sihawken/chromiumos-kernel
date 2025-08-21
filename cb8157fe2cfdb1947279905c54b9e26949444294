@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "032e8b6f_80d75ec1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 150
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-21T07:06:08Z",
+      "side": 1,
+      "message": "## patch set 150\n1) jpeg: remove CL:6581819 from TOT.",
+      "revId": "cb8157fe2cfdb1947279905c54b9e26949444294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
