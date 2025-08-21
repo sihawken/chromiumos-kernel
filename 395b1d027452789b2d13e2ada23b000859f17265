@@ -33,6 +33,24 @@
       "message": "Hi Sirius, Please help to add CL:6622849, Thank you.",
       "revId": "395b1d027452789b2d13e2ada23b000859f17265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0c81dde_7f855618",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 146
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-21T07:51:24Z",
+      "side": 1,
+      "message": "Precisely, squash it into CL:6232441",
+      "parentUuid": "9f0d019d_6b699603",
+      "revId": "395b1d027452789b2d13e2ada23b000859f17265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
