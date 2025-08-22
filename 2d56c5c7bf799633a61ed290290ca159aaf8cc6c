@@ -88,6 +88,24 @@
       "parentUuid": "14858e6b_85780c28",
       "revId": "2d56c5c7bf799633a61ed290290ca159aaf8cc6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8354fd17_98ee9234",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2442,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-22T10:03:56Z",
+      "side": 1,
+      "message": "\u003e Our internal clk owner also stated that it\u0027s not possible to use this method to monitor the power domain for mminfra.\n\nWhy not? Code wise it would be the opposite: add the clk related probe calls to the mminfra driver, and move that driver under the clk driver directory.",
+      "parentUuid": "c233f6d7_d529cc9c",
+      "revId": "2d56c5c7bf799633a61ed290290ca159aaf8cc6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
