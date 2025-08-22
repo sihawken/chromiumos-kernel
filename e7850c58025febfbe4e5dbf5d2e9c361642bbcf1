@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f523ee12_c8bd008e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 163
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-22T06:34:04Z",
+      "side": 1,
+      "message": "## patch set 163\n1) rebase to CL:6666680\n2) thermal: fix unresolved comments:6140077\n3) anakin/dts: fix change-id: CL:6601354",
+      "revId": "e7850c58025febfbe4e5dbf5d2e9c361642bbcf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
