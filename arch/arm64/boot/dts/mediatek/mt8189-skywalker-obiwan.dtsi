@@ -121,7 +121,7 @@
 	};
 
 	touchscreen: touchscreen@24 {
-		compatible = "elan,ekth6a12nay";
+		compatible = "parade,tc3408";
 		reg = <0x24>;
 
 		interrupts-extended = <&pio 15 IRQ_TYPE_LEVEL_LOW>;
