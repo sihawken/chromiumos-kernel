@@ -16,6 +16,23 @@
       "message": "## patch set 163\n1) rebase to CL:6666680\n2) thermal: fix unresolved comments:6140077\n3) anakin/dts: fix change-id: CL:6601354",
       "revId": "e7850c58025febfbe4e5dbf5d2e9c361642bbcf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ddb5f3f_0630bc9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 163
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-22T08:27:08Z",
+      "side": 1,
+      "message": "Hi Sirius -- Please help to:\n- Squash CL:6874722 to CL:6171911\n- Squash CL:6874723 to CL:6467189\n- Squash CL:6874724 to CL:6549799\n- Squash CL:6874725 to CL:6865900\n- Squash CL:6874726 to CL:6857080\n\nOr let us know if we can upload a new ToT by ourselves. Thanks!",
+      "revId": "e7850c58025febfbe4e5dbf5d2e9c361642bbcf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
