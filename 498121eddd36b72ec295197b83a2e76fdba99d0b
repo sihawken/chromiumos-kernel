@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "283de58c_f9a2cda0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 164
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-22T10:00:44Z",
+      "side": 1,
+      "message": "## patch set 164\nSquash CL:6874722 to CL:6171911\nSquash CL:6874723 to CL:6467189\nSquash CL:6874724 to CL:6549799\nSquash CL:6874725 to CL:6865900\nSquash CL:6874726 to CL:6857080",
+      "revId": "498121eddd36b72ec295197b83a2e76fdba99d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
