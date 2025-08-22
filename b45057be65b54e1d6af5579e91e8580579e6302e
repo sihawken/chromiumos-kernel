@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e18d08c_96fd1080",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 105
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-22T11:09:22Z",
+      "side": 1,
+      "message": "We should update the commit message for this.",
+      "revId": "b45057be65b54e1d6af5579e91e8580579e6302e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
