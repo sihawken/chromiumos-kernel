@@ -52,6 +52,24 @@
       "parentUuid": "138cb638_647d9af5",
       "revId": "2d56c5c7bf799633a61ed290290ca159aaf8cc6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14858e6b_85780c28",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2442,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-22T09:51:24Z",
+      "side": 1,
+      "message": "I briefly reviewed the description of drivers/base/auxiliary.c and it seems that mminfra isn\u0027t well-suited for the auxiliary framework.\n\nAre you suggesting merging the mminfra kernrel driver and the clk driver corresponding to mminfra_config_clk?\nHowever, the clk driver seems to only provide centralized clk control and doesn\u0027t handle other functional requirements.\n\nOur internal clk owner also stated that it\u0027s not possible to use this method to monitor the power domain for mminfra.",
+      "parentUuid": "dc9a4ac6_aa1f0538",
+      "revId": "2d56c5c7bf799633a61ed290290ca159aaf8cc6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
