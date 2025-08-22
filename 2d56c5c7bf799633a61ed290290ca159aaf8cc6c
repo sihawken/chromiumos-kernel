@@ -70,6 +70,24 @@
       "parentUuid": "dc9a4ac6_aa1f0538",
       "revId": "2d56c5c7bf799633a61ed290290ca159aaf8cc6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c233f6d7_d529cc9c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2442,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-22T09:57:05Z",
+      "side": 1,
+      "message": "If we write mminfra_config_clk into mminfra as a child node, is that OK?",
+      "parentUuid": "14858e6b_85780c28",
+      "revId": "2d56c5c7bf799633a61ed290290ca159aaf8cc6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
