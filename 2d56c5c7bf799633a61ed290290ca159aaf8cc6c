@@ -34,6 +34,24 @@
       "parentUuid": "89548a93_269fb0f4",
       "revId": "2d56c5c7bf799633a61ed290290ca159aaf8cc6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc9a4ac6_aa1f0538",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2442,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-22T06:52:52Z",
+      "side": 1,
+      "message": "That\u0027s not what I meant. If 0x1e800000 ~ 0x1e800fff is the mminfra block, then it does not make sense to split the device node.\n\nIn some cases you can have sub nodes with address ranges within the parent range, also known by the compatible \"simple-mfd\".\n\nHowever in your case this is one piece of hardware with possible interactions. The mminfra block provides clocks to the mm subsystem, but also requires a power domain, and needs to monitor the power domain, and also needs to toggle some of its own clock controls during that process. This tells me that it is one monolithic piece of hardware and should not be split.\n\n\nFor now you can consider just moving all the extra power domain monitoring and SCMI calls and whatnot into the clock driver so that there is just one node and just one driver.\n\nFor splitting functions into different drivers, there was the MFD framework, and also just registering sub-devices. The mminfra does not seem like a MFD. And recently the ask by upstream is to not use platform devices for sub-dividing functions; instead a \"auxiliary_device\" type has been added for this purpose. See `drivers/base/auxiliary.c` and `include/linux/auxiliary_bus.h`.",
+      "parentUuid": "138cb638_647d9af5",
+      "revId": "2d56c5c7bf799633a61ed290290ca159aaf8cc6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
