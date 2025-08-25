@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcebf91c_d3c04673",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-25T08:16:11Z",
+      "side": 1,
+      "message": "We can land this version now, but please fix the part mentioned by Chen-Yu when upstreaming.",
+      "revId": "dfb89b7cb8d3dd1163be3eec4387bf0133fd9ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
