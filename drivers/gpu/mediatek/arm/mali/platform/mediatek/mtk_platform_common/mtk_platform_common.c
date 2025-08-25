@@ -21,6 +21,9 @@
 #ifdef MALI_MTK_DEVFREQ_GOVERNOR
 #include "mtk_platform_devfreq_governor.h"
 #endif /* MALI_MTK_DEVFREQ_GOVERNOR */
+#if IS_ENABLED(CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG)
+#include "mtk_platform_upf_counter.h"
+#endif /* CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG */
 
 static bool mfg_powered;
 static DEFINE_MUTEX(mfg_pm_lock);
@@ -323,6 +326,9 @@ void mtk_common_debugfs_init(struct kbase_device *kbdev)
 	mtk_dump_gpu_register_debugfs_init(kbdev);
 	mtk_debug_sleep_mode_debugfs_init(kbdev);
 	mtk_bandwidth_resource_init();
+#if IS_ENABLED(CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG)
+	mtk_upf_counter_debugfs_init(kbdev);
+#endif /* CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG */
 }
 EXPORT_SYMBOL(mtk_common_debugfs_init);
 #endif /* MALI_MTK_DEBUG_FS */
@@ -373,7 +379,18 @@ int mtk_common_device_init(struct kbase_device *kbdev)
 	mtk_devfreq_governor_init(kbdev);
 #endif /* MALI_MTK_DEVFREQ_GOVERNOR */
 
+#if IS_ENABLED(CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG)
+	mutex_init(&kbdev->register_check_lock);
+	mutex_init(&kbdev->mmu_debug_info_lock);
+	kbdev->mmu_debug_info_head = 0;
+#endif /* CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG */
+
 	mtk_dvfs_init(kbdev);
+
+#if IS_ENABLED(CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG)
+	mtk_upf_counter_init();
+#endif /* CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG */
+
 	return 0;
 }
 EXPORT_SYMBOL(mtk_common_device_init);
@@ -389,7 +406,28 @@ void mtk_common_device_term(struct kbase_device *kbdev)
 	mtk_devfreq_governor_term(kbdev);
 #endif /* MALI_MTK_DEVFREQ_GOVERNOR */
 
+#if IS_ENABLED(CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG)
+	mutex_destroy(&kbdev->register_check_lock);
+	mutex_destroy(&kbdev->mmu_debug_info_lock);
+#endif /* CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG */
+
 	mtk_dvfs_term(kbdev);
 	mtk_platform_pm_term(kbdev);
 }
 EXPORT_SYMBOL(mtk_common_device_term);
+
+#if IS_ENABLED(CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG)
+void mtk_common_upf_counter_add(void)
+{
+	return mtk_upf_counter_add();
+}
+
+unsigned long long mtk_common_upf_counter_get(void)
+{
+	return mtk_upf_counter_get();
+}
+void mtk_common_upf_counter_reset(void)
+{
+	mtk_upf_counter_reset();
+}
+#endif /* CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG */

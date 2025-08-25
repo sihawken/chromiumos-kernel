@@ -22,6 +22,8 @@ KERNEL_SRC ?= /lib/modules/$(shell uname -r)/build
 KDIR ?= $(KERNEL_SRC)
 M ?= $(shell pwd)
 
+CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG := y
+
 ifeq ($(KDIR),)
     $(error Must specify KDIR to point to the kernel to target))
 endif

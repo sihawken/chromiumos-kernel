@@ -39,4 +39,10 @@ int mtk_common_platform_coremask_init(struct kbase_device *kbdev);
 int mtk_platform_pm_init(struct kbase_device *kbdev);
 void mtk_platform_pm_term(struct kbase_device *kbdev);
 
+#if IS_ENABLED(CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG)
+void mtk_common_upf_counter_add(void);
+unsigned long long mtk_common_upf_counter_get(void);
+void mtk_common_upf_counter_reset(void);
+#endif /* CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG */
+
 #endif /* __MTK_PLATFORM_COMMON_H__ */

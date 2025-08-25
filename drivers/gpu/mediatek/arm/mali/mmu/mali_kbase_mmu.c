@@ -2704,6 +2704,10 @@ static int mmu_insert_pages_no_flush(struct kbase_device *kbdev, struct kbase_mm
 	phys_addr_t new_pgds[MIDGARD_MMU_BOTTOMLEVEL + 1];
 	int l, cur_level, insert_level;
 	struct tagged_addr *start_phys = phys;
+#if IS_ENABLED(CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG)
+	struct kbase_mmu_debug_info mmu_debug_info;
+	u64 time_in_ns;
+#endif /* CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG */
 
 	if (mmut->kctx)
 		lockdep_assert_held(&mmut->kctx->reg_lock);
@@ -2888,6 +2892,24 @@ repeat_page_table_walk:
 		remain -= count;
 		kunmap_pgd(p, pgd_page);
 	}
+
+
+#if IS_ENABLED(CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG)
+	mutex_lock(&kbdev->mmu_debug_info_lock);
+	time_in_ns = ktime_get_raw_ns() / 1000;
+	mmu_debug_info = (struct kbase_mmu_debug_info) { time_in_ns,
+							 nr,
+							 start_vpfn << PAGE_SHIFT,
+							 mmut->kctx ? mmut->kctx->tgid : 0,
+							 mmut->kctx ? mmut->kctx->id : 0,
+							 mmut->kctx ? mmut->kctx->as_nr : MCU_AS_NR,
+							 ignore_page_migration,
+							 MMU_OP_MAP};
+	kbdev->mmu_dbg[kbdev->mmu_debug_info_head % MMU_DEBUG_INFO_BUFFER_SIZE] = mmu_debug_info;
+	kbdev->mmu_debug_info_head++;
+	mutex_unlock(&kbdev->mmu_debug_info_lock);
+#endif /* CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG */
+
 
 	mutex_unlock(&mmut->mmu_lock);
 
@@ -3450,6 +3472,10 @@ static int mmu_teardown_pages(struct kbase_device *kbdev, struct kbase_mmu_table
 	struct kbase_mmu_hw_op_param op_param;
 	int err = -EFAULT;
 	u64 dirty_pgds = 0;
+#if IS_ENABLED(CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG)
+	struct kbase_mmu_debug_info mmu_debug_info;
+	u64 time_in_ns;
+#endif /* CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG */
 	LIST_HEAD(free_pgds_list);
 
 	/* Calls to this function are inherently asynchronous, with respect to
@@ -3518,6 +3544,22 @@ static int mmu_teardown_pages(struct kbase_device *kbdev, struct kbase_mmu_table
 		kbase_mmu_progress_migration_on_teardown(kbdev, phys, nr_phys_pages);
 
 	kbase_mmu_free_pgds_list(kbdev, mmut);
+
+#if IS_ENABLED(CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG)
+	mutex_lock(&kbdev->mmu_debug_info_lock);
+	time_in_ns = ktime_get_raw_ns() / 1000;
+	mmu_debug_info = (struct kbase_mmu_debug_info) { time_in_ns,
+							 nr_phys_pages,
+							 vpfn << PAGE_SHIFT,
+							 mmut->kctx ? mmut->kctx->tgid : 0,
+							 mmut->kctx ? mmut->kctx->id : 0,
+							 as_nr,
+							 ignore_page_migration,
+							 MMU_OP_UNMAP};
+	kbdev->mmu_dbg[kbdev->mmu_debug_info_head % MMU_DEBUG_INFO_BUFFER_SIZE] = mmu_debug_info;
+	kbdev->mmu_debug_info_head++;
+	mutex_unlock(&kbdev->mmu_debug_info_lock);
+#endif /* CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG */
 
 	mutex_unlock(&mmut->mmu_lock);
 
