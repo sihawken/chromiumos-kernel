@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb776d8_9bd646b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 168
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2025-08-25T07:21:27Z",
+      "side": 1,
+      "message": "Hi Sirius please Squash CL:6878866 into CL:6857080",
+      "revId": "15b7fd119f642367f61909bb2031b4f24f859ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
