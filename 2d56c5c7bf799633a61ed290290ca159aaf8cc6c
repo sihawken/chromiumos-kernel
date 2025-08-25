@@ -106,6 +106,24 @@
       "parentUuid": "c233f6d7_d529cc9c",
       "revId": "2d56c5c7bf799633a61ed290290ca159aaf8cc6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72ab6e5c_5aaff3e7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 2442,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-25T08:23:03Z",
+      "side": 1,
+      "message": "Let\u0027s follow this up when MTK send this patch to upstream. The current approach is okay to me as a downstream patch.",
+      "parentUuid": "8354fd17_98ee9234",
+      "revId": "2d56c5c7bf799633a61ed290290ca159aaf8cc6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
