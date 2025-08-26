@@ -472,6 +472,24 @@
 	status = "disabled";
 };
 
+&thermal_zones {
+	soc_max {
+		trips {
+			threshold: trip-point@0 {
+				temperature = <78000>;
+				hysteresis = <2000>;
+				type = "passive";
+			};
+
+			target: target@1 {
+				temperature = <90000>;
+				hysteresis = <2000>;
+				type = "passive";
+			};
+		};
+	};
+};
+
 &touchscreen_pins {
 	/delete-node/ pins-touch-en;
 };
