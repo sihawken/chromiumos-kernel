@@ -25,13 +25,13 @@
 	// };
 };
 
-// &connector_hdmi {
-// 	status = "disabled";
-// };
+ &connector_hdmi {
+ 	status = "disabled";
+ };
 
-// &usb_a_connector {
-// 	status = "disabled";
-// };
+ &usb_a_connector {
+ 	status = "disabled";
+ };
 
 // &usb_c1 {
 // 	status = "disabled";
@@ -79,57 +79,67 @@
 // 	status = "disabled";
 // };
 
+&pp3300_edp_x {
+	status = "disabled";
+};
+
 &xhci2 {
 	vbus-supply = <&pp3300_s3>;
 };
 
-// &dsi0 {
-// 	#address-cells = <1>;
-// 	#size-cells = <0>;
-// 	mipi_panel: panel@0 {
-// 		compatible = "boe,tv101wum-nl6";
-// 		reg = <0>;
-// 		enable-gpios = <&pio 25 0>;
-// 		pinctrl-names = "default";
-// 		pinctrl-0 = <&panel_default_pins>;
-// 		avdd-supply = <&en_pp5800_mipi_disp>;
-// 		avee-supply = <&en_pp5800_mipi_disp>;
-// 		backlight = <&backlight>;
-// 		rotation = <0>;
-// 		port {
-// 			panel_in: endpoint {
-// 				remote-endpoint = <&dsi_out>;
-// 			};
-// 		};
-// 	};
-// };
+ &dsi0 {
+	phy-names = "dphy";
+ 	#address-cells = <1>;
+ 	#size-cells = <0>;
+ 	mipi_panel: panel@0 {
+ 		compatible = "tm,tl121bvms07-00";
+		reg = <0>;
+ 		enable-gpios = <&pio 25 0>;
+		enable1-gpios = <&pio 126 0>;
+ 		pinctrl-names = "default";
+ 		pinctrl-0 = <&panel_default_pins>;
+ 		avdd-supply = <&en_pp5800_mipi_disp>;
+ 		avee-supply = <&en_pp5800_mipi_disp>;
+		pp1800-supply = <&mt6359_vcn18_ldo_reg>;
+ 		backlight = <&backlight>;
+ 		rotation = <270>;
+		status = "okay";
 
-// &dsi_out {
-// 	remote-endpoint = <&panel_in>;
-// };
+ 		port {
+ 			panel_in: endpoint {
+ 				remote-endpoint = <&dsi_out>;
+ 			};
+ 		};
+	};
 
-// &edp_tx {
-// 	status = "disabled";
-// };
+};
 
-// &disp_dvo0 {
-// 	status = "disabled";
-// 	ports {
-// 		port {
-// 			disp_dvo0_out: endpoint {
-// 				/delete-property/ remote-endpoint;
-// 			};
-// 		};
-// 	};
-// };
+ &dsi_out {
+ 	remote-endpoint = <&panel_in>;
+ };
 
-// &hdmibrdg {
-// 	status = "disabled";
-// };
+ &edp_tx {
+ 	status = "disabled";
+ };
 
-// &connector_hdmi {
-// 	status = "disabled";
-// };
+ &disp_dvo0 {
+ 	status = "disabled";
+ 	ports {
+ 		port {
+ 			disp_dvo0_out: endpoint {
+ 				/delete-property/ remote-endpoint;
+ 			};
+ 		};
+ 	};
+ };
+
+ &hdmibrdg {
+ 	status = "disabled";
+ };
+
+ &connector_hdmi {
+ 	status = "disabled";
+ };
 
 // &dp_tx {
 // 	#sound-dai-cells = <0>;
