@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4486b72_a44c0401",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 172
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-27T12:39:26Z",
+      "side": 1,
+      "message": "## patch set 172\n1) rebase to CL:6879990\n2) tarkin/dts: squash CL:6888171 to CL:6857080",
+      "revId": "729d576ad92432c951f49e384c51355d343aa250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
