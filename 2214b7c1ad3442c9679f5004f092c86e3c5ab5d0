@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ae5d2e5_fced23c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 170
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-27T05:22:42Z",
+      "side": 1,
+      "message": "## patch set 170\n1) rebase to CL:6880898\n2) pmd: fix unresolved comments: CL:6140058\n3) baze/dts: squash CL:6878867 into CL:6817802\n4) baze/dts: squash CL:6860966 into CL:6817802\n5) clk: update clkdbg to enable CVD: CL:6331877",
+      "revId": "2214b7c1ad3442c9679f5004f092c86e3c5ab5d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
