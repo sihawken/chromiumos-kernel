@@ -5,7 +5,7 @@
 //
 // Authors: David Yang <yangxiaohua@everest-semi.com>
 //
-
+#define DEBUG
 #include <linux/clk.h>
 #include <linux/i2c.h>
 #include <linux/interrupt.h>
@@ -487,6 +487,8 @@ static int es8326_set_dai_sysclk(struct snd_soc_dai *codec_dai,
 	struct es8326_priv *es8326 = snd_soc_component_get_drvdata(codec);
 
 	es8326->sysclk = freq;
+
+	printk("es8326_set_dai_sysclk: %d", es8326->sysclk);
 
 	return 0;
 }
