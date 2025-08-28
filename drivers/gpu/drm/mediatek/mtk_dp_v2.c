@@ -3278,7 +3278,9 @@ void mtk_dp_video_mute_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encode
 				GENMASK(3,2));
 		/* Video mute enable */
 		mtk_dp_atf_call_v2(mtk_dp, MTK_DP_SIP_ATF_VIDEO_UNMUTE, 1);
+		msleep(50);
 	} else {
+		msleep(50);
 		WRITE_BYTE_MASK(mtk_dp,
 				REG_3000_DP_ENCODER0_P0 + reg_offset,
 				BIT(3),
@@ -3289,8 +3291,6 @@ void mtk_dp_video_mute_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encode
 
 	WRITE_BYTE_MASK(mtk_dp, 0x402c, 0, BIT(4));
 	WRITE_BYTE_MASK(mtk_dp, 0x402c, 1, BIT(4));
-
-	msleep(100);
 }
 
 static void mtk_dp_sdp_set_asp_count_init_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
