@@ -3698,6 +3698,7 @@ static void mtk_dp_video_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 {
 	struct dp_timing_parameter *dp_timing = &mtk_dp->info[encoder_id].dp_output_timing;
 	struct videomode vm = {0};
+	struct drm_dp_aux *aux;
 	int con_id;
 	u8 data;
 
@@ -3781,16 +3782,14 @@ static void mtk_dp_video_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 		if (con_id < 0)
 			return;
 
-		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[con_id]->dsc_dpcd))
-			set_dsc_decompression_flag_v2(mtk_dp->mtk_con[con_id]->dsc_aux,
-						      DP_DECOMPRESSION_EN,
-						      mtk_dp->dsc_enable[encoder_id]);
+		aux = mtk_dp->mtk_con[con_id]->dsc_aux;
 	} else {
-		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[DP_FIRST_CON]->dsc_dpcd))
-			set_dsc_decompression_flag_v2(&mtk_dp->aux,
-						      DP_DECOMPRESSION_EN,
-						      mtk_dp->dsc_enable[encoder_id]);
+		con_id = DP_FIRST_CON;
+		aux = &mtk_dp->aux;
 	}
+
+	if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[con_id]->dsc_dpcd))
+		set_dsc_decompression_flag_v2(aux, DP_DECOMPRESSION_EN, mtk_dp->dsc_enable[encoder_id]);
 }
 
 static void mtk_dp_stop_sent_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
@@ -4635,15 +4634,33 @@ static enum drm_connector_status mtk_dp_con_detect_v2
 
 	if (mtk_dp->data->mst_support) {
 		dp_mode = drm_dp_read_mst_cap(&mtk_dp->aux, mtk_dp->rx_cap);
-		if (dp_mode == DRM_DP_MST) {
+		mtk_dp->training_info.sink_count = mtk_dp_get_sink_count_v2(mtk_dp);
+		if (dp_mode == DRM_DP_MST && mtk_dp->training_info.sink_count > 1) {
 			dev_err(mtk_dp->dev, "[DPTX] support MST\n");
+
+			if (mtk_dp->mtk_con[DP_ENCODER_ID_0]->video_enable) {
+				dev_err(mtk_dp->dev, "[DPTX] SST is true\n");
+				mtk_dp_hotplug_uevent_v2(mtk_dp);
+				mtk_dp_init_variable_v2(mtk_dp);
+				msleep(1000);
+				mtk_dp->dp_ready = false;
+				mtk_dp_training_handle_v2(mtk_dp);
+				mtk_dp_hotplug_uevent_v2(mtk_dp);
+			}
+			
 			mtk_dp->mst_enable = true;
 			mtk_dp_mst_drv_prepare(mtk_dp);
 			return connector_status_disconnected;
 		}
 
-		dev_err(mtk_dp->dev, "[DPTX] support SST\n");
-		mtk_dp_mst_drv_unprepare(mtk_dp);
+		dev_err(mtk_dp->dev, "[DPTX] support SST or sink_count = 1\n");
+		if (mtk_dp->mst_enable) {
+			dev_err(mtk_dp->dev, "[DPTX] MST is true\n");
+			mtk_dp_mst_drv_unprepare(mtk_dp);
+			msleep(1000);
+			mtk_dp->dp_ready = false;
+			mtk_dp_training_handle_v2(mtk_dp);
+		}
 		mtk_dp->mst_enable = false;
 	}
 

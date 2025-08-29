@@ -997,7 +997,6 @@ static void mtk_dp_mst_drv_read_port_dsc_caps(struct mtk_dp *mtk_dp, struct mtk_
 		DP_DSC_RECEIVER_CAP_SIZE) < 0) {
 		dev_err(mtk_dp->dev, "[DPTX] fail to read DSC DPCD 0x%x\n",
 			DP_DSC_SUPPORT);
-		return;
 	}
 	dev_err(mtk_dp->dev, "[DPTX] DSC DPCD: %*ph\n",
 		    DP_DSC_RECEIVER_CAP_SIZE, connector->dsc_dpcd);
