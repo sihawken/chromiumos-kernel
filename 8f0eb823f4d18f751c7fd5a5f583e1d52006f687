@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7062e98_6f45080e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-08-29T05:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b48abd99_b77ef0d9",
+      "range": {
+        "startLine": 7,
+        "startChar": 43,
+        "endLine": 7,
+        "endChar": 63
+      },
+      "revId": "8f0eb823f4d18f751c7fd5a5f583e1d52006f687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c1ef998_01d472e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-08-29T05:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d564d332_0e1b5ca5",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "8f0eb823f4d18f751c7fd5a5f583e1d52006f687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea094703_83033e57",
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f707dce9_a8b98812",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-08-29T05:16:17Z",
+      "side": 1,
+      "message": "This is much more clear.\nThanks for suggestion.",
+      "parentUuid": "ea094703_83033e57",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "8f0eb823f4d18f751c7fd5a5f583e1d52006f687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0504996_382c4870",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-08-29T03:06:10Z",
       "side": 1,
       "message": "nit\n```suggestion\n\t\t\t\t\tIRQF_NO_AUTOEN | IRQF_ONESHOT, dev_name(\u0026pdev-\u003edev),\n```",
+      "range": {
+        "startLine": 6413,
+        "startChar": 5,
+        "endLine": 6413,
+        "endChar": 32
+      },
+      "revId": "8f0eb823f4d18f751c7fd5a5f583e1d52006f687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8853677f_654d3df7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6413,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-08-29T05:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0504996_382c4870",
       "range": {
         "startLine": 6413,
         "startChar": 5,
