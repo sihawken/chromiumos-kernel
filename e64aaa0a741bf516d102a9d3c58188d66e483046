@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bfc787a_f8e87c41",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-09-02T03:12:46Z",
+      "side": 1,
+      "message": "Looks okay, but suggest to move this in to mtk_dp_v2.h and make it a static function that takes `mode` as an argument.",
+      "revId": "e64aaa0a741bf516d102a9d3c58188d66e483046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
