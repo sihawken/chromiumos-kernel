@@ -2411,9 +2411,9 @@
 			status = "disabled";
 		};
 
-		mminfra@1e800000 {
+		mminfra {
 			compatible = "mediatek,mt8189-mminfra";
-			reg = <0 0x1e800000 0 0x1000>;
+			mediatek,mminfra = <&mminfra_config_clk>;
 			clocks = <&mminfra_config_clk CLK_MMINFRA_GCE_D>,
 				 <&mminfra_config_clk CLK_MMINFRA_GCE_M>,
 				 <&mminfra_config_clk CLK_MMINFRA_GCE_26M>;
@@ -2421,9 +2421,9 @@
 			power-domains = <&scpsys MT8189_POWER_DOMAIN_MM_INFRA>;
 		};
 
-		mminfra_config_clk: syscon@1e800100 {
+		mminfra_config_clk: syscon@1e800000 {
 			compatible = "mediatek,mt8189-mm-infra", "syscon";
-			reg = <0 0x1e800100 0 0x20>;
+			reg = <0 0x1e800000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
