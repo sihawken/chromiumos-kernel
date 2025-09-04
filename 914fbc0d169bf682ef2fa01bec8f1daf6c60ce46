@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaa4e8d5_a7137efe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1405522
+      },
+      "writtenOn": "2025-09-04T21:13:28Z",
+      "side": 1,
+      "message": "This should be tag as BACKPORT",
+      "revId": "914fbc0d169bf682ef2fa01bec8f1daf6c60ce46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
