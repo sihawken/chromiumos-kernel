@@ -13,25 +13,25 @@
 		    "google,padme", "mediatek,mt8189";
 };
 
-&connector_hdmi {
-	status = "disabled";
-};
+// &connector_hdmi {
+// 	status = "disabled";
+// };
 
-&usb_a_connector {
-	status = "disabled";
-};
+// &usb_a_connector {
+// 	status = "disabled";
+// };
 
-&usb_c1 {
-	status = "disabled";
-};
+// &usb_c1 {
+// 	status = "disabled";
+// };
 
-&usb_hub_2_x {
-	status = "disabled";
-};
+// &usb_hub_2_x {
+// 	status = "disabled";
+// };
 
-&usb_hub_3_x {
-	status = "disabled";
-};
+// &usb_hub_3_x {
+// 	status = "disabled";
+// };
 
 &xhci2 {
 	vbus-supply = <&pp3300_s3>;

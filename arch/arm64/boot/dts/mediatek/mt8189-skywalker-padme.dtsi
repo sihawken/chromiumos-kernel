@@ -85,37 +85,37 @@
 	};
 };
 
-&dsi0 {
-	phy-names = "cphy";
-	#address-cells = <1>;
-	#size-cells = <0>;
-	mipi_panel: panel@0 {
-		compatible = "boe,tv101wum-nl6";
-		reg = <0>;
-		enable-gpios = <&pio 25 0>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&panel_default_pins>;
-		avdd-supply = <&en_pp5800_mipi_disp>;
-		avee-supply = <&en_pp5800_mipi_disp>;
-		backlight = <&backlight>;
-		rotation = <0>;
-		port {
-			panel_in: endpoint {
-				remote-endpoint = <&dsi_out>;
-				data-lanes = <0 1 2>;
-			};
-		};
-	};
-};
+// &dsi0 {
+// 	phy-names = "cphy";
+// 	#address-cells = <1>;
+// 	#size-cells = <0>;
+// 	mipi_panel: panel@0 {
+// 		compatible = "boe,tv101wum-nl6";
+// 		reg = <0>;
+// 		enable-gpios = <&pio 25 0>;
+// 		pinctrl-names = "default";
+// 		pinctrl-0 = <&panel_default_pins>;
+// 		avdd-supply = <&en_pp5800_mipi_disp>;
+// 		avee-supply = <&en_pp5800_mipi_disp>;
+// 		backlight = <&backlight>;
+// 		rotation = <0>;
+// 		port {
+// 			panel_in: endpoint {
+// 				remote-endpoint = <&dsi_out>;
+// 				data-lanes = <0 1 2>;
+// 			};
+// 		};
+// 	};
+// };
 
-&dsi_out {
-	remote-endpoint = <&panel_in>;
-	data-lanes = <0 1 2>;
-};
+// &dsi_out {
+// 	remote-endpoint = <&panel_in>;
+// 	data-lanes = <0 1 2>;
+// };
 
-&edp_tx {
-	status = "disabled";
-};
+// &edp_tx {
+// 	status = "disabled";
+// };
 
 &i2c7 {
 	status = "okay";
@@ -137,7 +137,7 @@
 
 	cs35l51_r: speaker-amp@41 {
 		compatible = "cirrus,cs35l41";
-		reg = <0x41>;
+		reg = <0x42>;
 		interrupts-extended = <&pio 8 IRQ_TYPE_LEVEL_LOW>;
 		reset-gpios = <&pio 6 GPIO_ACTIVE_HIGH>;
 		cirrus,boost-peak-milliamp = <4000>;
@@ -217,7 +217,7 @@
 };
 
 &hdmibrdg {
-	status = "disabled";
+	ivdd-supply = <&mt6359_vpa_buck_reg>;
 };
 
 &mt6359_vpa_buck_reg {
@@ -653,5 +653,8 @@
 };
 
 &xhci0 {
-	status = "okay";
+        phys = <&u2port0 PHY_TYPE_USB2>,
+	       <&u3port0 PHY_TYPE_USB3>;
+        mediatek,u3p-dis-msk = <0x0>;
+        status = "okay";
 };
