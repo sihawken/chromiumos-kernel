@@ -28,6 +28,10 @@
 #include "amdgpu.h"
 #include "amdgpu_ucode.h"
 
+static const struct kicker_device kicker_device_list[] = {
+	{0x744B, 0x00},
+};
+
 static void amdgpu_ucode_print_common_hdr(const struct common_firmware_header *hdr)
 {
 	DRM_DEBUG("size_bytes: %u\n", le32_to_cpu(hdr->size_bytes));
@@ -1091,6 +1095,7 @@ int amdgpu_ucode_init_bo(struct amdgpu_device *adev)
 	return 0;
 }
 
+<<<<<<< HEAD   (b35b703c49f24fb72d8ad6b7eefb4acf2a801e1e Change to branch owners)
 static const char *amdgpu_ucode_legacy_naming(struct amdgpu_device *adev, int block_type)
 {
 	if (block_type == MP0_HWIP) {
@@ -1300,6 +1305,20 @@ static const char *amdgpu_ucode_legacy_naming(struct amdgpu_device *adev, int bl
 		}
 	}
 	return NULL;
+||||||| BASE   (535ec20c50273d81b2cc7985fed2108dee0e65d7 Linux 6.1.135)
+=======
+bool amdgpu_is_kicker_fw(struct amdgpu_device *adev)
+{
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(kicker_device_list); i++) {
+		if (adev->pdev->device == kicker_device_list[i].device &&
+			adev->pdev->revision == kicker_device_list[i].revision)
+		return true;
+	}
+
+	return false;
+>>>>>>> BRANCH (f2198ea7eb3e7a0575505c7ce38d76841d98aa36 Linux 6.1.145)
 }
 
 void amdgpu_ucode_ip_version_decode(struct amdgpu_device *adev, int block_type, char *ucode_prefix, int len)

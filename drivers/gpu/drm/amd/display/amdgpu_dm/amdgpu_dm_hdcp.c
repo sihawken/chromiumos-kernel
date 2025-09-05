@@ -172,7 +172,16 @@ void hdcp_update_display(struct hdcp_workqueue *hdcp_work,
 	struct mod_hdcp_display_adjustment display_adjust;
 	unsigned int conn_index = aconnector->base.index;
 
+<<<<<<< HEAD   (b35b703c49f24fb72d8ad6b7eefb4acf2a801e1e Change to branch owners)
 	mutex_lock(&hdcp_w->mutex);
+||||||| BASE   (535ec20c50273d81b2cc7985fed2108dee0e65d7 Linux 6.1.135)
+	mutex_lock(&hdcp_w->mutex);
+=======
+	guard(mutex)(&hdcp_w->mutex);
+	drm_connector_get(&aconnector->base);
+	if (hdcp_w->aconnector[conn_index])
+		drm_connector_put(&hdcp_w->aconnector[conn_index]->base);
+>>>>>>> BRANCH (f2198ea7eb3e7a0575505c7ce38d76841d98aa36 Linux 6.1.145)
 	hdcp_w->aconnector[conn_index] = aconnector;
 
 	memset(&link_adjust, 0, sizeof(link_adjust));
@@ -209,7 +218,6 @@ void hdcp_update_display(struct hdcp_workqueue *hdcp_work,
 	mod_hdcp_update_display(&hdcp_w->hdcp, conn_index, &link_adjust, &display_adjust, &hdcp_w->output);
 
 	process_output(hdcp_w);
-	mutex_unlock(&hdcp_w->mutex);
 }
 
 static void hdcp_remove_display(struct hdcp_workqueue *hdcp_work,
@@ -220,8 +228,15 @@ static void hdcp_remove_display(struct hdcp_workqueue *hdcp_work,
 	struct drm_connector_state *conn_state = aconnector->base.state;
 	unsigned int conn_index = aconnector->base.index;
 
+<<<<<<< HEAD   (b35b703c49f24fb72d8ad6b7eefb4acf2a801e1e Change to branch owners)
 	mutex_lock(&hdcp_w->mutex);
 	hdcp_w->aconnector[conn_index] = aconnector;
+||||||| BASE   (535ec20c50273d81b2cc7985fed2108dee0e65d7 Linux 6.1.135)
+	mutex_lock(&hdcp_w->mutex);
+	hdcp_w->aconnector = aconnector;
+=======
+	guard(mutex)(&hdcp_w->mutex);
+>>>>>>> BRANCH (f2198ea7eb3e7a0575505c7ce38d76841d98aa36 Linux 6.1.145)
 
 	/* the removal of display will invoke auth reset -> hdcp destroy and
 	 * we'd expect the Content Protection (CP) property changed back to
@@ -237,9 +252,11 @@ static void hdcp_remove_display(struct hdcp_workqueue *hdcp_work,
 	}
 
 	mod_hdcp_remove_display(&hdcp_w->hdcp, aconnector->base.index, &hdcp_w->output);
-
+	if (hdcp_w->aconnector[conn_index]) {
+		drm_connector_put(&hdcp_w->aconnector[conn_index]->base);
+		hdcp_w->aconnector[conn_index] = NULL;
+	}
 	process_output(hdcp_w);
-	mutex_unlock(&hdcp_w->mutex);
 }
 
 void hdcp_reset_display(struct hdcp_workqueue *hdcp_work, unsigned int link_index)
@@ -247,7 +264,7 @@ void hdcp_reset_display(struct hdcp_workqueue *hdcp_work, unsigned int link_inde
 	struct hdcp_workqueue *hdcp_w = &hdcp_work[link_index];
 	unsigned int conn_index;
 
-	mutex_lock(&hdcp_w->mutex);
+	guard(mutex)(&hdcp_w->mutex);
 
 	mod_hdcp_reset_connection(&hdcp_w->hdcp,  &hdcp_w->output);
 
@@ -256,11 +273,17 @@ void hdcp_reset_display(struct hdcp_workqueue *hdcp_work, unsigned int link_inde
 	for (conn_index = 0; conn_index < AMDGPU_DM_MAX_DISPLAY_INDEX; conn_index++) {
 		hdcp_w->encryption_status[conn_index] =
 			MOD_HDCP_ENCRYPTION_STATUS_HDCP_OFF;
+<<<<<<< HEAD   (b35b703c49f24fb72d8ad6b7eefb4acf2a801e1e Change to branch owners)
+||||||| BASE   (535ec20c50273d81b2cc7985fed2108dee0e65d7 Linux 6.1.135)
+=======
+		if (hdcp_w->aconnector[conn_index]) {
+			drm_connector_put(&hdcp_w->aconnector[conn_index]->base);
+			hdcp_w->aconnector[conn_index] = NULL;
+		}
+>>>>>>> BRANCH (f2198ea7eb3e7a0575505c7ce38d76841d98aa36 Linux 6.1.145)
 	}
 
 	process_output(hdcp_w);
-
-	mutex_unlock(&hdcp_w->mutex);
 }
 
 void hdcp_handle_cpirq(struct hdcp_workqueue *hdcp_work, unsigned int link_index)
@@ -277,7 +300,7 @@ static void event_callback(struct work_struct *work)
 	hdcp_work = container_of(to_delayed_work(work), struct hdcp_workqueue,
 				 callback_dwork);
 
-	mutex_lock(&hdcp_work->mutex);
+	guard(mutex)(&hdcp_work->mutex);
 
 	cancel_delayed_work(&hdcp_work->callback_dwork);
 
@@ -285,8 +308,16 @@ static void event_callback(struct work_struct *work)
 			       &hdcp_work->output);
 
 	process_output(hdcp_work);
+<<<<<<< HEAD   (b35b703c49f24fb72d8ad6b7eefb4acf2a801e1e Change to branch owners)
 
 	mutex_unlock(&hdcp_work->mutex);
+||||||| BASE   (535ec20c50273d81b2cc7985fed2108dee0e65d7 Linux 6.1.135)
+
+	mutex_unlock(&hdcp_work->mutex);
+
+
+=======
+>>>>>>> BRANCH (f2198ea7eb3e7a0575505c7ce38d76841d98aa36 Linux 6.1.145)
 }
 
 static void event_property_update(struct work_struct *work)
@@ -306,6 +337,35 @@ static void event_property_update(struct work_struct *work)
 		if (!aconnector)
 			continue;
 
+<<<<<<< HEAD   (b35b703c49f24fb72d8ad6b7eefb4acf2a801e1e Change to branch owners)
+		connector = &aconnector->base;
+||||||| BASE   (535ec20c50273d81b2cc7985fed2108dee0e65d7 Linux 6.1.135)
+	if (aconnector->base.state && aconnector->base.state->commit) {
+		ret = wait_for_completion_interruptible_timeout(&aconnector->base.state->commit->hw_done, 10 * HZ);
+=======
+		if (!aconnector->base.index)
+			continue;
+>>>>>>> BRANCH (f2198ea7eb3e7a0575505c7ce38d76841d98aa36 Linux 6.1.145)
+
+<<<<<<< HEAD   (b35b703c49f24fb72d8ad6b7eefb4acf2a801e1e Change to branch owners)
+		/* check if display connected */
+		if (connector->status != connector_status_connected)
+			continue;
+
+		conn_state = aconnector->base.state;
+
+		if (!conn_state)
+			continue;
+
+		dev = connector->dev;
+
+		if (!dev)
+			continue;
+
+		drm_modeset_lock(&dev->mode_config.connection_mutex, NULL);
+		mutex_lock(&hdcp_work->mutex);
+||||||| BASE   (535ec20c50273d81b2cc7985fed2108dee0e65d7 Linux 6.1.135)
+=======
 		connector = &aconnector->base;
 
 		/* check if display connected */
@@ -323,7 +383,8 @@ static void event_property_update(struct work_struct *work)
 			continue;
 
 		drm_modeset_lock(&dev->mode_config.connection_mutex, NULL);
-		mutex_lock(&hdcp_work->mutex);
+		guard(mutex)(&hdcp_work->mutex);
+>>>>>>> BRANCH (f2198ea7eb3e7a0575505c7ce38d76841d98aa36 Linux 6.1.145)
 
 		if (conn_state->commit) {
 			ret = wait_for_completion_interruptible_timeout(&conn_state->commit->hw_done,
@@ -355,7 +416,11 @@ static void event_property_update(struct work_struct *work)
 			drm_hdcp_update_content_protection(connector,
 							   DRM_MODE_CONTENT_PROTECTION_DESIRED);
 		}
+<<<<<<< HEAD   (b35b703c49f24fb72d8ad6b7eefb4acf2a801e1e Change to branch owners)
 		mutex_unlock(&hdcp_work->mutex);
+||||||| BASE   (535ec20c50273d81b2cc7985fed2108dee0e65d7 Linux 6.1.135)
+=======
+>>>>>>> BRANCH (f2198ea7eb3e7a0575505c7ce38d76841d98aa36 Linux 6.1.145)
 		drm_modeset_unlock(&dev->mode_config.connection_mutex);
 	}
 }
@@ -367,16 +432,39 @@ static void event_property_validate(struct work_struct *work)
 	struct mod_hdcp_display_query query;
 	struct amdgpu_dm_connector *aconnector;
 	unsigned int conn_index;
+<<<<<<< HEAD   (b35b703c49f24fb72d8ad6b7eefb4acf2a801e1e Change to branch owners)
+||||||| BASE   (535ec20c50273d81b2cc7985fed2108dee0e65d7 Linux 6.1.135)
+	if (!aconnector)
+		return;
+=======
 
-	mutex_lock(&hdcp_work->mutex);
+	guard(mutex)(&hdcp_work->mutex);
+>>>>>>> BRANCH (f2198ea7eb3e7a0575505c7ce38d76841d98aa36 Linux 6.1.145)
 
 	for (conn_index = 0; conn_index < AMDGPU_DM_MAX_DISPLAY_INDEX;
 	     conn_index++) {
 		aconnector = hdcp_work->aconnector[conn_index];
 
+<<<<<<< HEAD   (b35b703c49f24fb72d8ad6b7eefb4acf2a801e1e Change to branch owners)
+	for (conn_index = 0; conn_index < AMDGPU_DM_MAX_DISPLAY_INDEX;
+	     conn_index++) {
+		aconnector = hdcp_work->aconnector[conn_index];
+||||||| BASE   (535ec20c50273d81b2cc7985fed2108dee0e65d7 Linux 6.1.135)
+	query.encryption_status = MOD_HDCP_ENCRYPTION_STATUS_HDCP_OFF;
+	mod_hdcp_query_display(&hdcp_work->hdcp, aconnector->base.index, &query);
+=======
+>>>>>>> BRANCH (f2198ea7eb3e7a0575505c7ce38d76841d98aa36 Linux 6.1.145)
+
 		if (!aconnector)
 			continue;
 
+<<<<<<< HEAD   (b35b703c49f24fb72d8ad6b7eefb4acf2a801e1e Change to branch owners)
+||||||| BASE   (535ec20c50273d81b2cc7985fed2108dee0e65d7 Linux 6.1.135)
+=======
+		if (!aconnector->base.index)
+			continue;
+
+>>>>>>> BRANCH (f2198ea7eb3e7a0575505c7ce38d76841d98aa36 Linux 6.1.145)
 		/* check if display connected */
 		if (aconnector->base.status != connector_status_connected)
 			continue;
@@ -408,8 +496,6 @@ static void event_property_validate(struct work_struct *work)
 			schedule_work(&hdcp_work->property_update_work);
 		}
 	}
-
-	mutex_unlock(&hdcp_work->mutex);
 }
 
 static void event_watchdog_timer(struct work_struct *work)
@@ -420,7 +506,7 @@ static void event_watchdog_timer(struct work_struct *work)
 				 struct hdcp_workqueue,
 				      watchdog_timer_dwork);
 
-	mutex_lock(&hdcp_work->mutex);
+	guard(mutex)(&hdcp_work->mutex);
 
 	cancel_delayed_work(&hdcp_work->watchdog_timer_dwork);
 
@@ -429,8 +515,15 @@ static void event_watchdog_timer(struct work_struct *work)
 			       &hdcp_work->output);
 
 	process_output(hdcp_work);
+<<<<<<< HEAD   (b35b703c49f24fb72d8ad6b7eefb4acf2a801e1e Change to branch owners)
 
 	mutex_unlock(&hdcp_work->mutex);
+||||||| BASE   (535ec20c50273d81b2cc7985fed2108dee0e65d7 Linux 6.1.135)
+
+	mutex_unlock(&hdcp_work->mutex);
+
+=======
+>>>>>>> BRANCH (f2198ea7eb3e7a0575505c7ce38d76841d98aa36 Linux 6.1.145)
 }
 
 static void event_cpirq(struct work_struct *work)
@@ -439,13 +532,20 @@ static void event_cpirq(struct work_struct *work)
 
 	hdcp_work = container_of(work, struct hdcp_workqueue, cpirq_work);
 
-	mutex_lock(&hdcp_work->mutex);
+	guard(mutex)(&hdcp_work->mutex);
 
 	mod_hdcp_process_event(&hdcp_work->hdcp, MOD_HDCP_EVENT_CPIRQ, &hdcp_work->output);
 
 	process_output(hdcp_work);
+<<<<<<< HEAD   (b35b703c49f24fb72d8ad6b7eefb4acf2a801e1e Change to branch owners)
 
 	mutex_unlock(&hdcp_work->mutex);
+||||||| BASE   (535ec20c50273d81b2cc7985fed2108dee0e65d7 Linux 6.1.135)
+
+	mutex_unlock(&hdcp_work->mutex);
+
+=======
+>>>>>>> BRANCH (f2198ea7eb3e7a0575505c7ce38d76841d98aa36 Linux 6.1.145)
 }
 
 void hdcp_destroy(struct kobject *kobj, struct hdcp_workqueue *hdcp_work)
@@ -479,7 +579,7 @@ static bool enable_assr(void *handle, struct dc_link *link)
 
 	dtm_cmd = (struct ta_dtm_shared_memory *)psp->dtm_context.context.mem_context.shared_buf;
 
-	mutex_lock(&psp->dtm_context.mutex);
+	guard(mutex)(&psp->dtm_context.mutex);
 	memset(dtm_cmd, 0, sizeof(struct ta_dtm_shared_memory));
 
 	dtm_cmd->cmd_id = TA_DTM_COMMAND__TOPOLOGY_ASSR_ENABLE;
@@ -494,8 +594,6 @@ static bool enable_assr(void *handle, struct dc_link *link)
 		res = false;
 	}
 
-	mutex_unlock(&psp->dtm_context.mutex);
-
 	return res;
 }
 
@@ -504,6 +602,7 @@ static void update_config(void *handle, struct cp_psp_stream_config *config)
 	struct hdcp_workqueue *hdcp_work = handle;
 	struct amdgpu_dm_connector *aconnector = config->dm_stream_ctx;
 	int link_index = aconnector->dc_link->link_index;
+	unsigned int conn_index = aconnector->base.index;
 	struct mod_hdcp_display *display = &hdcp_work[link_index].display;
 	struct mod_hdcp_link *link = &hdcp_work[link_index].link;
 	struct hdcp_workqueue *hdcp_w = &hdcp_work[link_index];
@@ -557,6 +656,7 @@ static void update_config(void *handle, struct cp_psp_stream_config *config)
 			 (!!aconnector->base.state) ?
 			 aconnector->base.state->hdcp_content_type : -1);
 
+<<<<<<< HEAD   (b35b703c49f24fb72d8ad6b7eefb4acf2a801e1e Change to branch owners)
 	mutex_lock(&hdcp_w->mutex);
 
 	mod_hdcp_add_display(&hdcp_w->hdcp, link, display, &hdcp_w->output);
@@ -564,6 +664,20 @@ static void update_config(void *handle, struct cp_psp_stream_config *config)
 	process_output(hdcp_w);
 	mutex_unlock(&hdcp_w->mutex);
 
+||||||| BASE   (535ec20c50273d81b2cc7985fed2108dee0e65d7 Linux 6.1.135)
+	if (conn_state)
+		hdcp_update_display(hdcp_work, link_index, aconnector,
+			conn_state->hdcp_content_type, false);
+=======
+	guard(mutex)(&hdcp_w->mutex);
+
+	mod_hdcp_add_display(&hdcp_w->hdcp, link, display, &hdcp_w->output);
+	drm_connector_get(&aconnector->base);
+	if (hdcp_w->aconnector[conn_index])
+		drm_connector_put(&hdcp_w->aconnector[conn_index]->base);
+	hdcp_w->aconnector[conn_index] = aconnector;
+	process_output(hdcp_w);
+>>>>>>> BRANCH (f2198ea7eb3e7a0575505c7ce38d76841d98aa36 Linux 6.1.145)
 }
 
 /**

@@ -903,7 +903,17 @@ static int amd_pmc_suspend_handler(struct device *dev)
 {
 	struct amd_pmc_dev *pdev = dev_get_drvdata(dev);
 
+<<<<<<< HEAD   (b35b703c49f24fb72d8ad6b7eefb4acf2a801e1e Change to branch owners)
 	if (pdev->cpu_id == AMD_CPU_ID_CZN && !disable_workarounds) {
+||||||| BASE   (535ec20c50273d81b2cc7985fed2108dee0e65d7 Linux 6.1.135)
+	if (pdev->cpu_id == AMD_CPU_ID_CZN) {
+=======
+	/*
+	* Must be called only from the same set of dev_pm_ops handlers
+	* as i8042_pm_suspend() is called: currently just from .suspend.
+	*/
+	if (pdev->cpu_id == AMD_CPU_ID_CZN) {
+>>>>>>> BRANCH (f2198ea7eb3e7a0575505c7ce38d76841d98aa36 Linux 6.1.145)
 		int rc = amd_pmc_czn_wa_irq1(pdev);
 
 		if (rc) {
@@ -915,7 +925,19 @@ static int amd_pmc_suspend_handler(struct device *dev)
 	return 0;
 }
 
+<<<<<<< HEAD   (b35b703c49f24fb72d8ad6b7eefb4acf2a801e1e Change to branch owners)
 static DEFINE_SIMPLE_DEV_PM_OPS(amd_pmc_pm, amd_pmc_suspend_handler, NULL);
+||||||| BASE   (535ec20c50273d81b2cc7985fed2108dee0e65d7 Linux 6.1.135)
+static SIMPLE_DEV_PM_OPS(amd_pmc_pm, amd_pmc_suspend_handler, NULL);
+
+#endif
+=======
+static const struct dev_pm_ops amd_pmc_pm = {
+	.suspend = amd_pmc_suspend_handler,
+};
+
+#endif
+>>>>>>> BRANCH (f2198ea7eb3e7a0575505c7ce38d76841d98aa36 Linux 6.1.145)
 
 static const struct pci_device_id pmc_pci_ids[] = {
 	{ PCI_DEVICE(PCI_VENDOR_ID_AMD, AMD_CPU_ID_PS) },
