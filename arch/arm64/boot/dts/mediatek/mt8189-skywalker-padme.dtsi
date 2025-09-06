@@ -446,6 +446,14 @@
 		};
 	};
 
+	i2c0_pins: i2c0-pins {
+		pins-bus {
+			pinmux = <PINMUX_GPIO51__FUNC_SCL0>,
+				 <PINMUX_GPIO52__FUNC_SDA0>;
+			bias-disable;
+		};
+	};
+
 	panel_default_pins: panel-default-pins {
 		pins-en {
 			pinmux = <PINMUX_GPIO25__FUNC_GPIO25>;
@@ -508,6 +516,14 @@
 		pins-rst {
 			pinmux = <PINMUX_GPIO160__FUNC_MSDC0_RSTB>;
 			bias-pull-up = <MTK_PUPD_SET_R1R0_00>;
+		};
+	};
+
+	touchpad_pins: touchpad-pins {
+		pins-int {
+			pinmux = <PINMUX_GPIO141__FUNC_GPIO141>;
+			input-enable;
+			bias-disable;
 		};
 	};
 };
@@ -642,4 +658,35 @@
 	       <&u3port0 PHY_TYPE_USB3>;
         mediatek,u3p-dis-msk = <0x0>;
         status = "okay";
+};
+
+&cros_ec {
+	cbas {
+		compatible = "google,cros-cbas";
+		disable-whisker-input;
+		hid-i2c-tp = <&trackpad>;
+	};
+};
+
+&i2c0 {
+	clock-frequency = <400000>;
+	pinctrl-0 = <&i2c0_pins>;
+	touchpad: trackpad@56 {
+		compatible = "hid-over-i2c";
+		reg = <0x56>;
+		hid-descr-addr = <0x0001>;
+		interrupts-extended = <&pio 141 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&touchpad_pins>;
+		wakeup-source;
+		status = "okay";
+	};
+};
+
+&i2c0_pins {
+	pins-bus {
+		pinmux = <PINMUX_GPIO51__FUNC_SCL0>,
+				<PINMUX_GPIO52__FUNC_SDA0>;
+		bias-disable;
+	};
 };
