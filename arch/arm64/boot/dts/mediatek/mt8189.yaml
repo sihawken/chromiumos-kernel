@@ -71,10 +71,69 @@ tarkin:
       sku: [0x3002]
 
 yoda:
+  skus:
+    - sku: 0x0
+      fw_config: 0x42800004
+    - sku: 0x1
+      fw_config: 0x42800004
+    - sku: 0x2
+      fw_config: 0x42800006
+    - sku: 0x3
+      fw_config: 0x42800006
+    - sku: 0x4
+      fw_config: 0x43000004
+    - sku: 0x5
+      fw_config: 0x43000004
+    - sku: 0x6
+      fw_config: 0x43000006
+    - sku: 0x7
+      fw_config: 0x43000006
+    - sku: 0x8
+      fw_config: 0x42800005
+    - sku: 0x9
+      fw_config: 0x42800005
+    - sku: 0xA
+      fw_config: 0x42800007
+    - sku: 0xB
+      fw_config: 0x42800007
+    - sku: 0xC
+      fw_config: 0x43000005
+    - sku: 0xD
+      fw_config: 0x43000005
+    - sku: 0xE
+      fw_config: 0x43000007
+    - sku: 0xF
+      fw_config: 0x43000007
+    - sku: 0x10
+      fw_config: 0x42800000
+    - sku: 0x11
+      fw_config: 0x42800000
+    - sku: 0x12
+      fw_config: 0x42800002
+    - sku: 0x13
+      fw_config: 0x42800002
+    - sku: 0x18
+      fw_config: 0x42800001
+    - sku: 0x19
+      fw_config: 0x42800001
+    - sku: 0x1A
+      fw_config: 0x42800003
+    - sku: 0x1B
+      fw_config: 0x42800003
+    - sku: 0x7FFFFFFF
+      fw_config: 0x42800006
   dtb:
-    mt8189-skywalker-yoda-sku0.dtb:
-      sku: [0x0, 0x1, 0x2, 0x3, 0x8, 0x9, 0xA, 0xB, 0x7FFFFFFF]
-    mt8189-skywalker-yoda-sku4.dtb:
-      sku: [0x4, 0x5, 0x6, 0x7, 0xC, 0xD, 0xE, 0xF]
-    mt8189-skywalker-yoda-sku16.dtb:
-      sku: [0x10, 0x11, 0x12, 0x13, 0x18, 0x19, 0x1A, 0x1B]
+    mt8189-skywalker-yoda.dtb: {}
+  dtbo:
+    mt8189-skywalker-yoda-rt5682i.dtbo:
+      fw_config:
+        mask: 0x1800000
+        value: 0x1000000
+    mt8189-skywalker-yoda-rt5682s.dtbo:
+      fw_config:
+        mask: 0x1800000
+        value: 0x0800000
+    mt8189-skywalker-yoda-wwan.dtbo:
+      fw_config:
+        mask: 0x4
+        value: 0x4
