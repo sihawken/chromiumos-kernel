@@ -16,6 +16,46 @@
       "message": "just would like to know if it is possible to create two dtsi for two keyboard controllers? looks like there are too many identity codes in dts files",
       "revId": "f4cad6ab0cee8c8aa9e845caf009798aafaecc11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41d1af90_18ada9af",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-09-08T15:48:38Z",
+      "side": 1,
+      "message": "This is not needed if there\u0027s only one trackpad",
+      "revId": "f4cad6ab0cee8c8aa9e845caf009798aafaecc11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3295bb46_d7bdc000",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-09-08T15:48:38Z",
+      "side": 1,
+      "message": "nit: move this node above `touchscreen@24`",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 3
+      },
+      "revId": "f4cad6ab0cee8c8aa9e845caf009798aafaecc11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
