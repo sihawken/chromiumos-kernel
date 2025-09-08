@@ -1,0 +1,134 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright (C) 2025 Google Inc.
+ *
+ * Sku id: cached_sku_code & 0xFFFFFF00 | panel_id
+ */
+/dts-v1/;
+#include "mt8189-skywalker-padme.dtsi"
+
+/ {
+	model = "Google Padme unprovisioned board";
+	compatible = "google,padme-sku2147483393", "google,padme-sku4096",
+		    "google,padme", "mediatek,mt8189";
+
+        dp_connector: connector-dp {
+             compatible = "dp-connector";
+             label = "DP";
+             type = "c"; 
+
+             port {
+                     dp_connector_in: endpoint {
+                             remote-endpoint = <&dptx_out>;
+                     };
+             };
+        };
+};
+
+&pp3300_edp_x {
+	status = "disabled";
+};
+
+// &connector_hdmi {
+// 	status = "disabled";
+// };
+
+// &usb_a_connector {
+// 	status = "disabled";
+// };
+
+// &usb_c1 {
+// 	status = "disabled";
+// };
+
+// &usb_hub_2_x {
+// 	status = "disabled";
+// };
+
+// &usb_hub_3_x {
+// 	status = "disabled";
+// };
+
+&xhci2 {
+	vbus-supply = <&pp3300_s3>;
+};
+
+&hdmibrdg {
+	status = "disabled";
+};
+
+&dsi_out {
+	remote-endpoint = <&panel_in>;
+};
+
+&dsi0 {
+	phy-names = "dphy";
+ 	#address-cells = <1>;
+ 	#size-cells = <0>;
+ 	mipi_panel: panel@0 {
+ 		compatible = "tm,tl121bvms07-00";
+		reg = <0>;
+ 		enable-gpios = <&pio 25 0>;
+		enable1-gpios = <&pio 126 0>;
+ 		pinctrl-names = "default";
+ 		pinctrl-0 = <&panel_default_pins>;
+ 		avdd-supply = <&en_pp5800_mipi_disp>;
+ 		avee-supply = <&en_pp5800_mipi_disp>;
+		pp1800-supply = <&mt6359_vcn18_ldo_reg>;
+ 		backlight = <&backlight>;
+ 		rotation = <0>;
+		status = "okay";
+
+ 		port {
+ 			panel_in: endpoint {
+ 				remote-endpoint = <&dsi_out>;
+ 			};
+ 		};
+	};
+
+};
+
+&edp_tx {
+     status = "disabled";
+};
+
+&disp_dvo0 {
+    status = "disabled";
+     ports {
+             port {
+                     disp_dvo0_out: endpoint {
+                             /delete-property/ remote-endpoint;
+                     };
+             };
+     };
+};
+
+&dp_tx {
+     #sound-dai-cells = <0>;
+     pinctrl-names = "default";
+     pinctrl-0 = <&dp_hpd_pins>;
+
+     // mediatek,phy-flip-gpios = <&cros_ec 7 GPIO_ACTIVE_HIGH>;
+
+     status = "okay";
+
+     ports {
+             #address-cells = <1>;
+             #size-cells = <0>;
+
+             port@0 {
+                     reg = <0>;
+                     dptx_in0: endpoint {
+                             remote-endpoint = <&disp1_dp_intf0_out>;
+                     };
+             };
+
+             port@1 {
+                     reg = <1>;
+                     dptx_out: endpoint {
+                             data-lanes = <0 1 2 3>;
+                             remote-endpoint = <&dp_connector_in>;
+                     };
+             };
+     };
+};
