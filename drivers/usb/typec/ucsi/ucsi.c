@@ -1994,7 +1994,12 @@ bool ucsi_con_mutex_lock(struct ucsi_connector *con)
 }
 
 /**
+<<<<<<< HEAD   (e4214135825bc2563e94b3df5c7c9c289e7b2c01 CHROMIUM: drm/mediatek: Fix null deref in error cleanup)
  * ucsi_con_mutex_lock - Release the connector mutex
+||||||| BASE   (23ec0b4057294d86cdefafe373b1f03568f75aff Linux 6.6.88)
+=======
+ * ucsi_con_mutex_unlock - Release the connector mutex
+>>>>>>> BRANCH (d96eb99e2f0e32b6d29e7f12a790b08c08825503 Linux 6.6.99)
  * @con: The connector interface to unlock
  */
 void ucsi_con_mutex_unlock(struct ucsi_connector *con)

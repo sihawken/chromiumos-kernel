@@ -2200,7 +2200,11 @@ static const struct edp_panel_entry edp_panels[] = {
 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x154c, &delay_200_500_p2e100, "LQ116M1JW10"),
 
 	EDP_PANEL_ENTRY('S', 'T', 'A', 0x0004, &delay_200_500_e200, "116KHD024006"),
+<<<<<<< HEAD   (e4214135825bc2563e94b3df5c7c9c289e7b2c01 CHROMIUM: drm/mediatek: Fix null deref in error cleanup)
 	EDP_PANEL_ENTRY('S', 'T', 'A', 0x0009, &delay_200_500_e250, "116QHD024002"),
+||||||| BASE   (23ec0b4057294d86cdefafe373b1f03568f75aff Linux 6.6.88)
+=======
+>>>>>>> BRANCH (d96eb99e2f0e32b6d29e7f12a790b08c08825503 Linux 6.6.99)
 	EDP_PANEL_ENTRY('S', 'T', 'A', 0x0100, &delay_100_500_e200, "2081116HHD028001-51D"),
 
 	EDP_PANEL_ENTRY('T', 'M', 'A', 0x0811, &delay_200_500_e80_d50, "TM140VDXP01-04"),

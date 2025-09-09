@@ -128,10 +128,16 @@ static void udl_usb_disconnect(struct usb_interface *interface)
 {
 	struct drm_device *dev = usb_get_intfdata(interface);
 
+	drm_dev_unplug(dev);
 	drm_kms_helper_poll_fini(dev);
 	udl_drop_usb(dev);
+<<<<<<< HEAD   (e4214135825bc2563e94b3df5c7c9c289e7b2c01 CHROMIUM: drm/mediatek: Fix null deref in error cleanup)
 	drm_dev_unplug(dev);
 	drm_atomic_helper_shutdown(dev);
+||||||| BASE   (23ec0b4057294d86cdefafe373b1f03568f75aff Linux 6.6.88)
+	drm_dev_unplug(dev);
+=======
+>>>>>>> BRANCH (d96eb99e2f0e32b6d29e7f12a790b08c08825503 Linux 6.6.99)
 }
 
 /*

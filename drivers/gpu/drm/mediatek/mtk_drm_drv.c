@@ -664,7 +664,7 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 
 	ret = drmm_mode_config_init(drm);
 	if (ret)
-		goto put_mutex_dev;
+		return ret;
 
 	drm->mode_config.min_width = 64;
 	drm->mode_config.min_height = 64;
@@ -685,8 +685,11 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 
 		drm->dev_private = private->all_drm_private[i];
 		ret = component_bind_all(private->all_drm_private[i]->dev, drm);
-		if (ret)
-			goto put_mutex_dev;
+		if (ret) {
+			while (--i >= 0)
+				component_unbind_all(private->all_drm_private[i]->dev, drm);
+			return ret;
+		}
 	}
 
 	/*
@@ -779,6 +782,7 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	return 0;
 
 err_component_unbind:
+<<<<<<< HEAD   (e4214135825bc2563e94b3df5c7c9c289e7b2c01 CHROMIUM: drm/mediatek: Fix null deref in error cleanup)
 	for (i = 0; i < MAX_MMSYS; i++)
 		if (private->all_drm_private[i])
 			component_unbind_all(private->all_drm_private[i]->dev, drm);
@@ -786,6 +790,16 @@ put_mutex_dev:
 	for (i = 0; i < MAX_MMSYS; i++)
 		if (private->all_drm_private[i])
 			put_device(private->all_drm_private[i]->mutex_dev);
+||||||| BASE   (23ec0b4057294d86cdefafe373b1f03568f75aff Linux 6.6.88)
+	for (i = 0; i < private->data->mmsys_dev_num; i++)
+		component_unbind_all(private->all_drm_private[i]->dev, drm);
+put_mutex_dev:
+	for (i = 0; i < private->data->mmsys_dev_num; i++)
+		put_device(private->all_drm_private[i]->mutex_dev);
+=======
+	for (i = 0; i < private->data->mmsys_dev_num; i++)
+		component_unbind_all(private->all_drm_private[i]->dev, drm);
+>>>>>>> BRANCH (d96eb99e2f0e32b6d29e7f12a790b08c08825503 Linux 6.6.99)
 
 	return ret;
 }
@@ -900,7 +914,12 @@ static int mtk_drm_bind(struct device *dev)
 	drm = drm_dev_alloc(&mtk_drm_driver, dev);
 	if (IS_ERR(drm)) {
 		ret = PTR_ERR(drm);
+<<<<<<< HEAD   (e4214135825bc2563e94b3df5c7c9c289e7b2c01 CHROMIUM: drm/mediatek: Fix null deref in error cleanup)
 		goto defer_node_put;
+||||||| BASE   (23ec0b4057294d86cdefafe373b1f03568f75aff Linux 6.6.88)
+=======
+		goto err_put_dev;
+>>>>>>> BRANCH (d96eb99e2f0e32b6d29e7f12a790b08c08825503 Linux 6.6.99)
 	}
 
 	private->drm_master = true;
@@ -940,6 +959,7 @@ err_deinit:
 err_free:
 	private->drm = NULL;
 	drm_dev_put(drm);
+<<<<<<< HEAD   (e4214135825bc2563e94b3df5c7c9c289e7b2c01 CHROMIUM: drm/mediatek: Fix null deref in error cleanup)
 	for (i = 0; i < MAX_MMSYS; i++) {
 		if (private->all_drm_private[i])
 			private->all_drm_private[i]->drm = NULL;
@@ -951,18 +971,38 @@ defer_node_put:
 		of_node_put(private->vdisp_ao_node);
 	if (private->dpc_node)
 		of_node_put(private->dpc_node);
+||||||| BASE   (23ec0b4057294d86cdefafe373b1f03568f75aff Linux 6.6.88)
+	for (i = 0; i < private->data->mmsys_dev_num; i++)
+		private->all_drm_private[i]->drm = NULL;
+=======
+	for (i = 0; i < private->data->mmsys_dev_num; i++)
+		private->all_drm_private[i]->drm = NULL;
+err_put_dev:
+	for (i = 0; i < private->data->mmsys_dev_num; i++) {
+		/* For device_find_child in mtk_drm_get_all_priv() */
+		put_device(private->all_drm_private[i]->dev);
+	}
+	put_device(private->mutex_dev);
+>>>>>>> BRANCH (d96eb99e2f0e32b6d29e7f12a790b08c08825503 Linux 6.6.99)
 	return ret;
 }
 
 static void mtk_drm_unbind(struct device *dev)
 {
 	struct mtk_drm_private *private = dev_get_drvdata(dev);
+	int i;
 
 	/* for multi mmsys dev, unregister drm dev in mmsys master */
 	if (private->drm_master) {
 		drm_dev_unregister(private->drm);
 		mtk_drm_kms_deinit(private->drm);
 		drm_dev_put(private->drm);
+
+		for (i = 0; i < private->data->mmsys_dev_num; i++) {
+			/* For device_find_child in mtk_drm_get_all_priv() */
+			put_device(private->all_drm_private[i]->dev);
+		}
+		put_device(private->mutex_dev);
 	}
 	private->mtk_drm_bound = false;
 	private->drm_master = false;
