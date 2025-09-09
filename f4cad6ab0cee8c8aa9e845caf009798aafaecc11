@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6827ca4f_dbb88ec1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2025-09-09T01:16:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41d1af90_18ada9af",
+      "revId": "f4cad6ab0cee8c8aa9e845caf009798aafaecc11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3295bb46_d7bdc000",
@@ -66,6 +84,30 @@
       "writtenOn": "2025-09-08T15:48:38Z",
       "side": 1,
       "message": "nit: move this node above `touchscreen@24`",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 3
+      },
+      "revId": "f4cad6ab0cee8c8aa9e845caf009798aafaecc11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1572fd98_e45e4108",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2025-09-09T01:16:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3295bb46_d7bdc000",
       "range": {
         "startLine": 66,
         "startChar": 8,
