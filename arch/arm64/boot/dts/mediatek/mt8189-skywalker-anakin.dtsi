@@ -587,11 +587,37 @@
 	vmmc-supply = <&mt6359_vemc_1_ldo_reg>;
 	vqmmc-supply = <&mt6359_vufs_ldo_reg>;
 };
+&pericfg_ao_clk {
+	usb_rst: reset-controller{
+				compatible = "ti,syscon-reset";
+				#reset-cells = <1>;
+				reset-duration-us = <100>;
+				ti,reset-bits = <
+					/* xhci mac reset */
+					/* 22: xhci0 */
+					0x0  22 0x0  22 0 0
+					(ASSERT_SET|ASSERT_CLEAR|STATUS_NONE)					/* xhci mac reset */
+					/* 26: xhci3 */
+					0x0  26 0x0  26 0 0
+					(ASSERT_SET|ASSERT_CLEAR|STATUS_NONE)
+
+				>;
+	};
+};
 
 &xhci0 {
+	phys = <&u2port0 PHY_TYPE_USB2>,
+		   <&u3port0 PHY_TYPE_USB3>;
+	mediatek,u3p-dis-msk = <0x0>;
 	status = "okay";
 };
 
 &xhci2 {
 	/delete-property/ vbus-supply;
+};
+&xhci3 {
+	phys = <&u2port3 PHY_TYPE_USB2>;
+	mediatek,u3p-dis-msk = <0x1>;
+	resets = <&usb_rst 1>;
+	reset-names = "usbrst1";
 };
