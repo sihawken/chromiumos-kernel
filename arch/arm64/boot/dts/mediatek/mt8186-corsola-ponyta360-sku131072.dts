@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright 2025 Google LLC
+ */
+
+/dts-v1/;
+#include "mt8186-corsola-ponyta360.dtsi"
+
+/ {
+	model = "Google Ponyta sku131072 board";
+	compatible = "google,ponyta-sku131072", "google,ponyta", "mediatek,mt8186";
+};
