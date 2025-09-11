@@ -860,7 +860,6 @@ static void it61620_mipi_irq_handler(struct it61620 *it61620)
 
 static void it61620_mipi_set_d2v_video_timing(struct it61620 *it61620)
 {
-	u8 seldckval;
 	u8 d2vffrd_adr_dly;
 	u32 htotal, hfp, hsw, hbp, hdew;
 	u32 vfp, vsw, vbp, vdew;
@@ -890,17 +889,8 @@ static void it61620_mipi_set_d2v_video_timing(struct it61620 *it61620)
 	vsw = vm->vsync_len;
 	vbp = vm->vback_porch;
 
-	if (it61620->dev_ver != DEV_VERSION_A0) {
-		if (it61620->dev_ver == DEV_VERSION_C0) {
-			seldckval = 0x04;
-		} else {
-			if (clock > 270000)
-				seldckval = 0x0C;
-			else
-				seldckval = 0x18;
-		}
-		it61620_mipi_reg_set(it61620, RX_REG_SELDCLK, 0x1C, seldckval);
-	}
+	if (it61620->dev_ver != DEV_VERSION_A0)
+		it61620_mipi_reg_set(it61620, RX_REG_SELDCLK, 0x1C, 0x04);
 
 	if (hdew > 1920) {
 		if (htotal < 4272) {
@@ -1879,7 +1869,7 @@ static int it61620_enable_devices(struct it61620 *it61620)
 	for (i = 0; i < 5; i++)
 		device_id[i] = it61620_mipi_reg_read(it61620, REG_VENDER_ID_L + i);
 
-	dev_dbg(dev, "IT61620 ver %02X", device_id[4]);
+	dev_info(dev, "IT61620 ver %02X", device_id[4]);
 
 	vid = (device_id[1] << 8) | device_id[0];
 	pid = (device_id[3] << 8) | device_id[2];
