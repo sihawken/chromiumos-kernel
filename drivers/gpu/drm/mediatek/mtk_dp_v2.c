@@ -4196,11 +4196,14 @@ static void mtk_dp_hdcp_disable_handle(struct work_struct *data)
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] [HDCP] disable HDCP\n");
 
+	//ives hdcp
+	/*
 	if (mtk_dp->hdcp_info.auth_version == HDCP_VERSION_2X)
 		mtk_dp_hdcp2x_disable(&mtk_dp->hdcp_info);
 	else if (mtk_dp->hdcp_info.auth_version == HDCP_VERSION_1X)
 		mtk_dp_hdcp1x_disable(&mtk_dp->hdcp_info);
-
+	*/
+	
 	mtk_dp_hdcp_update_value(mtk_dp);
 
 end:
@@ -4218,7 +4221,11 @@ static void mtk_dp_hdcp_check_work(struct work_struct *work)
 {
 	struct mtk_dp *mtk_dp = container_of(to_delayed_work(work),
 		struct mtk_dp, check_work);
+	u8 dpcd_20F = 0;
+	int ret;
+	static int count = 0;
 
+	/*
 	if (mtk_dp->hdcp_info.auth_version == HDCP_VERSION_2X &&
 	    (!mtk_dp_hdcp2x_check_link(&mtk_dp->hdcp_info))) {
 		schedule_delayed_work(&mtk_dp->check_work, DRM_HDCP2_CHECK_PERIOD_MS);
@@ -4226,6 +4233,20 @@ static void mtk_dp_hdcp_check_work(struct work_struct *work)
 		(!mtk_dp_hdcp1x_check_link(&mtk_dp->hdcp_info))) {
 		schedule_delayed_work(&mtk_dp->check_work, DRM_HDCP_CHECK_PERIOD_MS);
 	}
+	*/
+	if((count%2)==0) {
+		ret = drm_dp_dpcd_write(&mtk_dp->aux, 0x0020F, 0x7, 1);
+		dev_err(mtk_dp->dev, "[DPTX] write 0x0020F 0x7\n");
+		if (ret < 0)
+			return;
+	} else {
+		ret = drm_dp_dpcd_read(&mtk_dp->aux, 0x0020F, &dpcd_20F, 1);
+		if (ret < 0)
+			return;
+		dev_err(mtk_dp->dev, "[DPTX] 0x0020F %x\n", dpcd_20F);
+	}
+	count++;
+	schedule_delayed_work(&mtk_dp->check_work, 2000);
 }
 
 bool mtk_dp_hdcp_need_hdcp(struct mtk_dp *mtk_dp)
@@ -4308,8 +4329,8 @@ static void mtk_dp_hdcp_enable_handle(struct work_struct *data)
 	if (!need_type1 && ret && mtk_dp->hdcp_info.hdcp1x_info.capable)
 		ret = mtk_dp_hdcp1x_enable(&mtk_dp->hdcp_info);
 
-	if (ret)
-		goto end;
+	//if (ret)
+	//	goto end;
 
 	if (mtk_dp->mst_enable)
 		mtk_dp_mst_drv_set_hdcp_setting(mtk_dp);
