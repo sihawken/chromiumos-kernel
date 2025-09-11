@@ -181,6 +181,11 @@ struct ttm_operation_ctx {
 	bool gfp_retry_mayfail;
 	bool allow_res_evict;
 	bool force_alloc;
+	enum {
+		ttm_op_alloc_default,
+		ttm_op_alloc_latency,
+		ttm_op_alloc_throughput,
+	} alloc_method;
 	struct dma_resv *resv;
 	uint64_t bytes_moved;
 };
