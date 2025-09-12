@@ -47,6 +47,11 @@
 
 #include "ttm_module.h"
 
+static unsigned int ttm_alloc_method;
+
+MODULE_PARM_DESC(alloc_method, "TTM allocation method (0 - throughput, 1 - latency");
+module_param_named(alloc_method, ttm_alloc_method, uint, 0644);
+
 /**
  * struct ttm_pool_dma - Helper object for coherent DMA mappings
  *
@@ -448,6 +453,9 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
 
 	if (ctx->gfp_retry_mayfail)
 		gfp_flags |= __GFP_RETRY_MAYFAIL;
+
+	if (ctx->alloc_method == ttm_op_alloc_default && ttm_alloc_method == 1)
+		ctx->alloc_method = ttm_op_alloc_latency;
 
 	if (pool->use_dma32)
 		gfp_flags |= GFP_DMA32;
