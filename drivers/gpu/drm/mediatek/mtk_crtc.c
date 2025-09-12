@@ -835,14 +835,14 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
 	int i, j;
 	enum mtk_drm_mmsys mmsys;
 	struct mtk_ddp_comp *output_comp;
-
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	if (WARN_ON(!crtc->state))
 		return -EINVAL;
-
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	width = crtc->state->adjusted_mode.hdisplay;
 	height = crtc->state->adjusted_mode.vdisplay;
 	vrefresh = drm_mode_vrefresh(&crtc->state->adjusted_mode);
-
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	drm_for_each_encoder(encoder, crtc->dev) {
 		if (encoder->crtc != crtc)
 			continue;
@@ -857,26 +857,27 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
 		}
 		drm_connector_list_iter_end(&conn_iter);
 	}
-
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	ret = pm_runtime_resume_and_get(crtc->dev->dev);
 	if (ret < 0) {
 		DRM_ERROR("Failed to enable power domain: %d\n", ret);
 		return ret;
 	}
-
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	mtk_disp_pmqos_set_mmclk_by_pixclk(mtk_crtc->pmqos_dev, drm_crtc_index(crtc),
 					   crtc->state->adjusted_mode.crtc_clock / 1000, __func__);
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	DRM_DEBUG_DRIVER("crtc%d (%dx%d-%dx%d) mtk_disp_pmqos_set_mmclk_by_pixclk: %d Mpixels/s\n",
 			 drm_crtc_index(crtc), crtc->state->adjusted_mode.crtc_hdisplay,
 			 crtc->state->adjusted_mode.crtc_vdisplay,
 			 crtc->state->adjusted_mode.crtc_htotal,
 			 crtc->state->adjusted_mode.crtc_vtotal,
 			 crtc->state->adjusted_mode.crtc_clock / 1000);
-
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	for (i = 0; i < MAX_MMSYS; i++)
 		if (mtk_crtc->exist[i])
 			mtk_mmsys_top_clk_enable(mtk_crtc->mmsys_dev[i]);
-
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	for (i = 0; i < MAX_MMSYS; i++) {
 		if (!mtk_crtc->mutex[i] || !mtk_crtc->exist[i])
 			continue;
@@ -886,27 +887,27 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
 			goto err_pm_runtime_put;
 		}
 	}
-
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	ret = mtk_crtc_ddp_clk_enable(mtk_crtc);
 	if (ret < 0) {
 		DRM_ERROR("Failed to enable component clocks: %d\n", ret);
 		goto err_mutex_unprepare;
 	}
-
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	if (mtk_crtc->vdisp_ao_dev)
 		mtk_mmsys_default_config(mtk_crtc->vdisp_ao_dev);
-
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	for (i = 0; i < MAX_MMSYS; i++)
 		if (mtk_crtc->exist[i])
 			mtk_mmsys_default_config(mtk_crtc->mmsys_dev[i]);
-
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	output_comp = mtk_crtc->ddp_comp[mtk_crtc->ddp_comp_nr - 1];
 	if (output_comp) {
 		mmsys = mtk_crtc->ddp_comp_sys[0];
 		mtk_ddp_comp_fifo_sel(mtk_crtc->ddp_comp[0], mtk_crtc->mmsys_dev[mmsys],
 				      output_comp->id);
 	}
-
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	for (i = 0; i < mtk_crtc->ddp_comp_nr - 1; i++) {
 		mmsys = mtk_crtc->ddp_comp_sys[i];
 		if (!mtk_ddp_comp_connect(mtk_crtc->ddp_comp[i], mtk_crtc->mmsys_dev[mmsys],
@@ -918,22 +919,23 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
 			mtk_mutex_add_comp(mtk_crtc->mutex[mmsys],
 					   mtk_crtc->ddp_comp[i]->id);
 	}
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	mmsys = mtk_crtc->ddp_comp_sys[i];
 	if (!mtk_ddp_comp_add(mtk_crtc->ddp_comp[i], mtk_crtc->mutex[mmsys]))
 		mtk_mutex_add_comp(mtk_crtc->mutex[mmsys], mtk_crtc->ddp_comp[i]->id);
-
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	/* Need to set sof source for all mmsys mutexes in this crtc */
 	for (j = 0; j < MAX_MMSYS; j++)
 		if (mtk_crtc->exist[j] && mtk_crtc->mutex[j])
 			mtk_mutex_write_comp_sof(mtk_crtc->mutex[j], mtk_crtc->ddp_comp[i]->id);
-
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	for (i = 0; i < MAX_MMSYS; i++)
 		if (mtk_crtc->exist[i] && mtk_crtc->mutex[i])
 			mtk_mutex_enable(mtk_crtc->mutex[i]);
-
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
 		struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[i];
-
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 		if (i == 1)
 			mtk_ddp_comp_bgclr_in_on(comp);
 
@@ -944,14 +946,14 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
 			mtk_ddp_comp_config(comp, width, height, vrefresh, bpc, NULL);
 		mtk_ddp_comp_start(comp);
 	}
-
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	/* Initially configure all planes */
 	for (i = 0; i < mtk_crtc->layer_nr; i++) {
 		struct drm_plane *plane = &mtk_crtc->planes[i];
 		struct mtk_plane_state *plane_state;
 		struct mtk_ddp_comp *comp;
 		unsigned int local_layer;
-
+		DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 		plane_state = to_mtk_plane_state(plane->state);
 
 		/* should not enable layer before crtc enabled */
@@ -961,7 +963,7 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
 			mtk_ddp_comp_layer_config(comp, local_layer,
 						  plane_state, NULL);
 	}
-
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	return 0;
 
 err_mutex_unprepare:
@@ -1509,31 +1511,41 @@ static void mtk_crtc_atomic_enable(struct drm_crtc *crtc,
 	priv = ((struct mtk_drm_private *)crtc->dev->dev_private)->all_drm_private[i];
 	dev_dbg(priv->dev, "Updated DSC info path index %d\n",
 		mtk_crtc->ddp_comp_nr - 1);
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	mtk_ddp_comp_get_dsc_info(comp, &mtk_crtc_state->dsc);
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 
 	/* Set dsc_info in current crtc */
-	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
-		comp = mtk_crtc->ddp_comp[i];
-		j = mtk_crtc->conn_routes_sys;
-		priv = ((struct mtk_drm_private *)crtc->dev->dev_private)->all_drm_private[j];
+	if (mtk_crtc_state->dsc.compression_enable) {
+		DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
+		for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
+			comp = mtk_crtc->ddp_comp[i];
+			j = mtk_crtc->conn_routes_sys;
+			priv = ((struct mtk_drm_private *)crtc->dev->dev_private)->all_drm_private[j];
 
-		if (mtk_ddp_comp_get_type(comp->id) == MTK_DISP_DSC) {
-			dev_dbg(priv->dev, "Updated DSC info path index %d\n",
-				mtk_crtc->ddp_comp_nr - 1);
-			mtk_ddp_comp_set_dsc_info(comp, &mtk_crtc_state->dsc);
+			if (mtk_ddp_comp_get_type(comp->id) == MTK_DISP_DSC) {
+				dev_dbg(priv->dev, "Updated DSC info path index %d\n",
+					mtk_crtc->ddp_comp_nr - 1);
+				mtk_ddp_comp_set_dsc_info(comp, &mtk_crtc_state->dsc);
+			}
 		}
 	}
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 
 	ret = mtk_crtc_ddp_hw_init(mtk_crtc);
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	if (ret) {
 		mtk_ddp_comp_power_off(comp);
+		DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 		return;
 	}
-
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	drm_crtc_vblank_on(crtc);
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	mtk_crtc->enabled = true;
-
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 	drm_vblank_work_init(&mtk_crtc->crc_work, crtc, mtk_crtc_crc_work);
+	DRM_DEV_ERROR(comp->dev, PPA "%s, @%d\n", __func__, __LINE__);
 }
 
 static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
