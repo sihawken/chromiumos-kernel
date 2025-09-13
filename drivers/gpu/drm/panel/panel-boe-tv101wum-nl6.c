@@ -1404,18 +1404,18 @@ static int starry_qfh032011_53g_init(struct boe_panel *boe)
 static int tm_tl121bvms07_00_init(struct boe_panel *boe)
 {
 	struct mipi_dsi_multi_context ctx = { .dsi = boe->dsi };
-
+	struct mipi_dsi_device *dsi = ctx.dsi;
 	mipi_dsi_dcs_write_seq_multi(&ctx, 0xff, 0x5a, 0xa5, 0x06);
 	mipi_dsi_dcs_write_seq_multi(&ctx, 0x3e, 0x62);
-	mipi_dsi_dcs_write_seq_multi(&ctx, 0xff, 0x5a, 0xa5, 0x02);
+	mipi_dsi_generic_write_seq(dsi, 0xff, 0x5a, 0xa5, 0x02);
 	mipi_dsi_dcs_write_seq_multi(&ctx, 0x1b, 0x20);
 	mipi_dsi_dcs_write_seq_multi(&ctx, 0x5d, 0x00);
 	mipi_dsi_dcs_write_seq_multi(&ctx, 0x5e, 0x40);
 
-	mipi_dsi_dcs_write_seq_multi(&ctx, 0xff, 0x5a, 0xa5, 0x07);
+	mipi_dsi_generic_write_seq(dsi, 0xff, 0x5a, 0xa5, 0x07);
 	mipi_dsi_dcs_write_seq_multi(&ctx, 0X29, 0x00);
 
-	mipi_dsi_dcs_write_seq_multi(&ctx, 0xff, 0x5a, 0xa5, 0x00);
+	mipi_dsi_generic_write_seq(dsi, 0xff, 0x5a, 0xa5, 0x00);
 
 	mipi_dsi_dcs_write_seq_multi(&ctx, 0X11, 0x00);
 	if (ctx.accum_err)
@@ -1831,10 +1831,7 @@ static int boe_panel_get_modes(struct drm_panel *panel,
 	struct boe_panel *boe = to_boe_panel(panel);
 	const struct drm_display_mode *m = boe->desc->modes;
 	struct drm_display_mode *mode;
-	pr_err("YLY %s %d\n", __func__, __LINE__);
-	pr_err("YLY connector=%p\n", connector);
-	pr_err("YLY %s:%d enter - desc=%p m=%p h=%u v=%u clock=%u\n",__func__, __LINE__, boe->desc, m,
-						m ? m->hdisplay : 0, m ? m->vdisplay : 0, m ? m->clock : 0);
+
 	mode = drm_mode_duplicate(connector->dev, m);
 	if (!mode) {
 		dev_err(panel->dev, "failed to add mode %ux%u@%u\n",
@@ -1842,8 +1839,7 @@ static int boe_panel_get_modes(struct drm_panel *panel,
 			pr_err("YLY %s:%d drm_mode_duplicate returned NULL\n", __func__, __LINE__);
 		return -ENOMEM;
 	}
-	pr_err("YLY %s %d hdisplay=%d vdisplay=%d clock=%d\n",
-		__func__, __LINE__, m->hdisplay, m->vdisplay, m->clock);
+
 	mode->type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED;
 	drm_mode_set_name(mode);
 	drm_mode_probed_add(connector, mode);
@@ -1855,15 +1851,7 @@ static int boe_panel_get_modes(struct drm_panel *panel,
 	 * TODO: Remove once all drm drivers call
 	 * drm_connector_set_orientation_from_panel()
 	 */
-	drm_connector_set_panel_orientation(connector, boe->orientation);
-	pr_err("YLY %s:%d enter - h=%u v=%u clock=%u hs=%u he=%u\n",__func__, __LINE__,
-		mode ? mode->hdisplay : 0, mode ? mode->vdisplay : 0, mode ? mode->clock : 0
-		, mode ? mode->hsync_start : 0, mode ? mode->hsync_end : 0);
-	pr_err("YLY %s %d\n", __func__, __LINE__);
-	pr_err("YLY %s:%d after drm_mode_probed_add, probed_modes empty? %d\n",
-		__func__, __LINE__,
-		list_empty(&connector->probed_modes));
- 
+	drm_connector_set_panel_orientation(connector, boe->orientation); 
 	return 1;
 }
 
