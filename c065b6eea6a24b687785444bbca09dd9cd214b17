@@ -16,6 +16,24 @@
       "message": "## patch set 175\n1) rebase to CL: 6942121\n2) add pmic debugging patch",
       "revId": "c065b6eea6a24b687785444bbca09dd9cd214b17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6882f112_10acbe62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 175
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-09-16T06:38:25Z",
+      "side": 1,
+      "message": "I don\u0027t think we are still using ToT. Is this patch set only for sharing code with ODM?",
+      "parentUuid": "7d796a19_5545d175",
+      "revId": "c065b6eea6a24b687785444bbca09dd9cd214b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
