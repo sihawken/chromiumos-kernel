@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d796a19_5545d175",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 175
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-09-16T06:29:41Z",
+      "side": 1,
+      "message": "## patch set 175\n1) rebase to CL: 6942121\n2) add pmic debugging patch",
+      "revId": "c065b6eea6a24b687785444bbca09dd9cd214b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
