@@ -16,6 +16,23 @@
       "message": "@shawnku@google.com Please help review, thank you",
       "revId": "5578ccadba27083e32e6472e5ed5ba7fc925f710",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d041a5e_680a0ac0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-17T10:06:46Z",
+      "side": 1,
+      "message": "This patch is for testing only and we won\u0027t land the patch like this. We should send this to the mailing list first.",
+      "revId": "5578ccadba27083e32e6472e5ed5ba7fc925f710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
