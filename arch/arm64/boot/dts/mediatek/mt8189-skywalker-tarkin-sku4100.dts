@@ -1,0 +1,85 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright (C) 2025 Google Inc.
+ */
+/dts-v1/;
+#include "mt8189-skywalker-tarkin.dtsi"
+
+/ {
+	model = "Google Tarkin sku4100 design";
+	compatible = "google,tarkin-sku4100", "google,tarkin",
+		     "mediatek,mt8189";
+
+	connector-hdmi {
+		hpd-gpios;
+
+		port {
+			hdmi_connector_in: endpoint {
+				remote-endpoint = <&lt9611ex_out>;
+			};
+		};
+	};
+};
+
+&ap_i2c_tchscr {
+	status = "disabled";
+};
+
+&dsi_out {
+	remote-endpoint = <&lt9611ex_in>;
+};
+
+&i2c6 {
+	/delete-node/ ite61620@58;
+
+	hdmibrdg_lt: lt9611ex@41 {
+		compatible = "lontium,lt9611c";
+		reg = <0x41>;
+		#sound-dai-cells = <0>;
+		interrupts-extended = <&pio 128 IRQ_TYPE_LEVEL_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&it61620_pins>;
+		reset-gpios = <&pio 127 GPIO_ACTIVE_HIGH>;
+		vdd-supply = <&mt6359_vpa_buck_reg>;
+		vcc-supply = <&pp3300_vio28_x>;
+		dsi-lanes = <4>;
+		status = "okay";
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				lt9611ex_in: endpoint {
+					remote-endpoint = <&dsi_out>;
+				};
+			};
+
+			port@1 {
+				reg = <2>;
+				lt9611ex_out: endpoint {
+					remote-endpoint = <&hdmi_connector_in>;
+				};
+			};
+		};
+	};
+};
+
+&mt6359_vcamio_ldo_reg {
+	regulator-always-on;
+};
+
+&mt6359_vpa_buck_reg {
+	regulator-min-microvolt = <1200000>;
+	regulator-max-microvolt = <1200000>;
+};
+
+&sound {
+	dai-link-6 {
+		codec {
+			sound-dai = <&hdmibrdg_lt>;
+		};
+	};
+};
+
