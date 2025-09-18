@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3cf8835_b6481cd1",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_tee.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1550788
+      },
+      "writtenOn": "2025-09-18T23:06:34Z",
+      "side": 1,
+      "message": "I don\u0027t recall if this came up at the time but technically the vtag we would want here would be from the last msg that got interrupted, not from the current instance.\n\nAt the end of the day all we want is to clear the stale recv mailbox here (see https://crrev.com/c/5231527) so if it\u0027s doing that regardless of what vtag is being passed then all good, just maybe we should be explicit about it and leave the vtag as 1.\n\nCould someone follow up with the mei folks Tomas/Alex if that is the case? \n\nOtherwise port looks good. I don\u0027t consider this blocking as other kernels are like this and this is a corner^2 case but just want to make sure this doesn\u0027t cause future issues.",
+      "revId": "be297cdec9899872a9701f4ae8b0e700ddc1010f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
