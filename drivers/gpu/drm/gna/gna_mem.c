@@ -198,13 +198,13 @@ bool gna_gem_object_put_pages_sgt(struct gna_gem_object *gnagemo)
 	struct drm_gem_shmem_object *shmem = &gnagemo->base;
 	struct drm_gem_object *drmgemo = &shmem->base;
 
-	if (!mutex_trylock(&shmem->pages_lock))
+	if (!dma_resv_trylock(shmem->base.resv))
 		return false;
 	dma_unmap_sgtable(drmgemo->dev->dev, shmem->sgt, DMA_BIDIRECTIONAL, 0);
 	sg_free_table(shmem->sgt);
 	kfree(shmem->sgt);
 	shmem->sgt = NULL;
-	mutex_unlock(&shmem->pages_lock);
+	dma_resv_unlock(shmem->base.resv);
 
 	drm_gem_shmem_put_pages(shmem);
 
