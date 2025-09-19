@@ -933,10 +933,7 @@ static void mtk_dp_mst_drv_read_port_dsc_caps(struct mtk_dp *mtk_dp, struct mtk_
 	u8 dpcd_caps[DP_RECEIVER_CAP_SIZE];
 	memset(dpcd_caps, 0, sizeof(dpcd_caps));
 
-	if (!connector->dsc_aux)
-		return;
-
-	if (drm_dp_read_dpcd_caps(connector->dsc_aux, dpcd_caps) < 0)
+	if (drm_dp_read_dpcd_caps(&connector->port->aux, dpcd_caps) < 0)
 		return;
 
 	if (dpcd_caps[DP_DPCD_REV] < DP_DPCD_REV_14)
@@ -945,7 +942,7 @@ static void mtk_dp_mst_drv_read_port_dsc_caps(struct mtk_dp *mtk_dp, struct mtk_
 	memset(connector->dsc_dpcd, 0, sizeof(connector->dsc_dpcd));
 	connector->fec_cap = 0;
 
-	if (drm_dp_dpcd_read(connector->dsc_aux, DP_DSC_SUPPORT, connector->dsc_dpcd,
+	if (drm_dp_dpcd_read(&connector->port->aux, DP_DSC_SUPPORT, connector->dsc_dpcd,
 		DP_DSC_RECEIVER_CAP_SIZE) < 0) {
 		dev_err(mtk_dp->dev, "[DPTX] fail to read DSC DPCD 0x%x\n",
 			DP_DSC_SUPPORT);
@@ -954,7 +951,7 @@ static void mtk_dp_mst_drv_read_port_dsc_caps(struct mtk_dp *mtk_dp, struct mtk_
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] DSC DPCD: %*ph\n",
 		    DP_DSC_RECEIVER_CAP_SIZE, connector->dsc_dpcd);
 
-	if (drm_dp_dpcd_readb(connector->dsc_aux, DP_FEC_CAPABILITY,
+	if (drm_dp_dpcd_readb(&connector->port->aux, DP_FEC_CAPABILITY,
 		&connector->fec_cap) < 0) {
 		dev_err(mtk_dp->dev, "[DPTX] fail to read FEC DPCD\n");
 		return;
