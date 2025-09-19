@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51b9896d_15f677e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2025-09-19T00:47:29Z",
+      "side": 1,
+      "message": "Hi kernel owner. This patch series fixes a stability issue which results in secure video playback interruption. The failure is not a crash, and this is not a regression.\n\nI wanted to get your opinion on whether or not this could be merged for M142, or if we need to wait based on the kernel stability guidelines.\n\nThe first Chromium patch is already on other kernel branches, but is missing on 6.6 which is used for Nissa.",
+      "revId": "be297cdec9899872a9701f4ae8b0e700ddc1010f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3cf8835_b6481cd1",
