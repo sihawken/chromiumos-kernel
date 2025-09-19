@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d35a1e6_c050b73b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2025-09-19T04:08:27Z",
+      "side": 1,
+      "message": "Thanks for the explanation!\nI found that the 6.6 kernel is used by multiple boards with Intel SoCs so I think it\u0027s safe to wait until the next merge window (starts from Mon, Sep 29, 2025).\n\nc.f. https://screenshot.googleplex.com/4GxyKNvfJawzCJW\n\nIf an exception is needed, please make sure how this affects each board with 6.6 kernel and attach verification / testing results to prove its stability. Thank you!",
+      "parentUuid": "51b9896d_15f677e5",
+      "revId": "be297cdec9899872a9701f4ae8b0e700ddc1010f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3cf8835_b6481cd1",
         "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_tee.c",
         "patchSetId": 2
