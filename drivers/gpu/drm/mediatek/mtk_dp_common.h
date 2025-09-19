@@ -464,6 +464,7 @@ struct mtk_dp {
 	struct device *vdisp_ao_dev;
 	/* protect the plugged_cb as it's used in both bridge ops and audio */
 	struct mutex update_plugged_status_lock;
+	ktime_t last_video_mute;
 
 	struct gpio_desc *phy_flip_pin;
 };
