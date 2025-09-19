@@ -35,6 +35,7 @@
 #include <linux/kallsyms.h>
 #include <linux/kernel.h>
 #include <linux/kthread.h>
+#include <linux/ktime.h>
 #include <linux/linkage.h>
 #include <linux/mfd/syscon.h>
 #include <linux/nvmem-consumer.h>
@@ -3261,8 +3262,23 @@ static void mtk_dp_video_mute_sw_v2(struct mtk_dp *mtk_dp, const enum dp_encoder
 	WRITE_BYTE_MASK(mtk_dp, REG_304C_DP_ENCODER0_P0 + reg_offset, enable ? BIT(2) : 0, BIT(2));
 }
 
+static void mtk_dp_wait(ktime_t start_ktime, unsigned int min_ms)
+{
+	ktime_t now_ktime, min_ktime;
+
+	if (!min_ms)
+		return;
+
+	min_ktime = ktime_add(start_ktime, ms_to_ktime(min_ms));
+	now_ktime = ktime_get_boottime();
+
+	if (ktime_before(now_ktime, min_ktime))
+		msleep(ktime_to_ms(ktime_sub(min_ktime, now_ktime)) + 1);
+}
+
 void mtk_dp_video_mute_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, bool enable)
 {
+	unsigned int wait_time_ms = 100;
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] encoder:%d, enable:%d\n", encoder_id, enable);
@@ -3278,7 +3294,11 @@ void mtk_dp_video_mute_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encode
 				GENMASK(3,2));
 		/* Video mute enable */
 		mtk_dp_atf_call_v2(mtk_dp, MTK_DP_SIP_ATF_VIDEO_UNMUTE, 1);
+
+		mtk_dp->last_video_mute = ktime_get_boottime();
 	} else {
+		mtk_dp_wait(mtk_dp->last_video_mute, wait_time_ms);
+
 		WRITE_BYTE_MASK(mtk_dp,
 				REG_3000_DP_ENCODER0_P0 + reg_offset,
 				BIT(3),
@@ -3289,8 +3309,6 @@ void mtk_dp_video_mute_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encode
 
 	WRITE_BYTE_MASK(mtk_dp, 0x402c, 0, BIT(4));
 	WRITE_BYTE_MASK(mtk_dp, 0x402c, 1, BIT(4));
-
-	msleep(100);
 }
 
 static void mtk_dp_sdp_set_asp_count_init_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
