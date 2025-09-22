@@ -218,6 +218,12 @@ struct edp_panel_entry {
 
 	/** @override_edid_mode: Override the mode obtained by edid. */
 	const struct drm_display_mode *override_edid_mode;
+
+	/** @override_num_modes: Override the number of elements in modes array. */
+	unsigned int override_num_modes;
+
+	/** @override_bpc: Override the Bits per color obtained by edid. */
+	unsigned int override_bpc;
 };
 
 struct panel_edp {
@@ -319,20 +325,31 @@ static unsigned int panel_edp_get_display_modes(struct panel_edp *panel,
 
 static int panel_edp_override_edid_mode(struct panel_edp *panel,
 					struct drm_connector *connector,
-					const struct drm_display_mode *override_mode)
+					const struct drm_display_mode *override_mode,
+					unsigned int override_num_modes,
+					unsigned int override_bpc)
 {
 	struct drm_display_mode *mode;
+	unsigned int i, num = 0;
 
-	mode = drm_mode_duplicate(connector->dev, override_mode);
-	if (!mode) {
-		dev_err(panel->base.dev, "failed to add additional mode\n");
-		return 0;
+	for (i = 0; i < override_num_modes; i++) {
+		mode = drm_mode_duplicate(connector->dev, &override_mode[i]);
+		if (!mode) {
+			dev_err(panel->base.dev, "failed to add additional mode\n");
+			continue;
+		}
+
+		mode->type |= DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED;
+		drm_mode_set_name(mode);
+		drm_mode_probed_add(connector, mode);
+
+		num++;
 	}
 
-	mode->type |= DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED;
-	drm_mode_set_name(mode);
-	drm_mode_probed_add(connector, mode);
-	return 1;
+	if (num && override_bpc)
+		connector->display_info.bpc = override_bpc;
+
+	return num;
 }
 
 static int panel_edp_get_non_edid_modes(struct panel_edp *panel,
@@ -630,7 +647,9 @@ static int panel_edp_get_modes(struct drm_panel *panel,
 				 * override_edid_mode instead of from edid.
 				 */
 				num += panel_edp_override_edid_mode(p, connector,
-						p->detected_panel->override_edid_mode);
+						p->detected_panel->override_edid_mode,
+						p->detected_panel->override_num_modes,
+						p->detected_panel->override_bpc);
 			} else {
 				num += drm_add_edid_modes(connector, p->edid);
 			}
@@ -2008,7 +2027,23 @@ static const struct panel_delay delay_200_500_e250 = {
 						     product_id), \
 	}, \
 	.delay = _delay, \
-	.override_edid_mode = _mode \
+	.override_edid_mode = _mode, \
+	.override_num_modes = 1, \
+	.override_bpc = 0 \
+}
+
+#define EDP_PANEL_ENTRY3(vend_chr_0, vend_chr_1, vend_chr_2, product_id, \
+			    _delay, _name, _mode, _num_modes, _bpc) \
+{ \
+	.ident = { \
+		.name = _name, \
+		.panel_id = drm_edid_encode_panel_id(vend_chr_0, vend_chr_1, vend_chr_2, \
+						     product_id), \
+	}, \
+	.delay = _delay, \
+	.override_edid_mode = _mode, \
+	.override_num_modes = _num_modes, \
+	.override_bpc = _bpc \
 }
 
 /*
