@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f32f9cb_0c27deeb",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3303,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-22T03:10:20Z",
+      "side": 1,
+      "message": "This implementation simply re-implements `msleep(50)`.\n\nIIUC, you want to ensure a \"enable-to-disable-delay\" for `mtk_dp_video_mute_v2()`. That is, the disable has to wait at least 100 ms before the previous enable. Then, you should only set `start_time` on enable, and do the wait on disable. I\u0027d also rename the `start_time` to something like `last_enable` or `enable_time`.",
+      "range": {
+        "startLine": 3302,
+        "startChar": 2,
+        "endLine": 3303,
+        "endChar": 40
+      },
+      "revId": "8a8020d254be352a0af3997ebd24e5767f8a7c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
