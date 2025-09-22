@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "054714fc_e55cb0b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2025-09-22T22:52:37Z",
+      "side": 1,
+      "message": "Thanks for the clear response. I am waiting to see what the product team thinks about the fix. If they want an exception, I\u0027ll do some testing with the impacted Intel devices: brask, brox, brya, nissa, ovis, rex.",
+      "parentUuid": "5d35a1e6_c050b73b",
+      "revId": "be297cdec9899872a9701f4ae8b0e700ddc1010f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3cf8835_b6481cd1",
         "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_tee.c",
         "patchSetId": 2
