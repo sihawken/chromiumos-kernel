@@ -218,6 +218,12 @@ struct edp_panel_entry {
 
 	/** @override_edid_mode: Override the mode obtained by edid. */
 	const struct drm_display_mode *override_edid_mode;
+
+	/** @override_num_modes: Override the number of elements in modes array. */
+	unsigned int override_num_modes;
+
+	/** @override_bpc: Override the Bits per color obtained by edid. */
+	int override_bpc;
 };
 
 struct panel_edp {
@@ -319,20 +325,31 @@ static unsigned int panel_edp_get_display_modes(struct panel_edp *panel,
 
 static int panel_edp_override_edid_mode(struct panel_edp *panel,
 					struct drm_connector *connector,
-					const struct drm_display_mode *override_mode)
+					const struct drm_display_mode *override_mode,
+					unsigned int override_num_modes,
+					int override_bpc)
 {
 	struct drm_display_mode *mode;
+	unsigned int i, num = 0;
 
-	mode = drm_mode_duplicate(connector->dev, override_mode);
-	if (!mode) {
-		dev_err(panel->base.dev, "failed to add additional mode\n");
-		return 0;
+	for (i = 0; i < override_num_modes; i++) {
+		mode = drm_mode_duplicate(connector->dev, &override_mode[i]);
+		if (!mode) {
+			dev_err(panel->base.dev, "failed to add additional mode\n");
+			continue;
+		}
+
+		mode->type |= DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED;
+		drm_mode_set_name(mode);
+		drm_mode_probed_add(connector, mode);
+
+		num++;
 	}
 
-	mode->type |= DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED;
-	drm_mode_set_name(mode);
-	drm_mode_probed_add(connector, mode);
-	return 1;
+	if (num && override_bpc > 0)
+		connector->display_info.bpc = override_bpc;
+
+	return num;
 }
 
 static int panel_edp_get_non_edid_modes(struct panel_edp *panel,
@@ -630,7 +647,9 @@ static int panel_edp_get_modes(struct drm_panel *panel,
 				 * override_edid_mode instead of from edid.
 				 */
 				num += panel_edp_override_edid_mode(p, connector,
-						p->detected_panel->override_edid_mode);
+						p->detected_panel->override_edid_mode,
+						p->detected_panel->override_num_modes,
+						p->detected_panel->override_bpc);
 			} else {
 				num += drm_add_edid_modes(connector, p->edid);
 			}
@@ -1677,6 +1696,33 @@ static const struct panel_desc samsung_ltn140at29_301 = {
 	},
 };
 
+static const struct drm_display_mode sharp_lq116m1jw10_modes[] = {
+	{
+		.clock = 133320,
+		.hdisplay = 1920,
+		.hsync_start = 1920 + 24,
+		.hsync_end = 1920 + 24 + 16,
+		.htotal = 1920 + 24 + 16 + 40,
+		.vdisplay = 1080,
+		.vsync_start = 1080 + 3,
+		.vsync_end = 1080 + 3 + 5,
+		.vtotal = 1080 + 3 + 5 + 23,
+		.flags = DRM_MODE_FLAG_NVSYNC | DRM_MODE_FLAG_NHSYNC,
+	},
+	{
+		.clock = 81000,
+		.hdisplay = 1366,
+		.hsync_start = 1366 + 40,
+		.hsync_end = 1366 + 40 + 32,
+		.htotal = 1366 + 40 + 32 + 62,
+		.vdisplay = 768,
+		.vsync_start = 768 + 5,
+		.vsync_end = 768 + 5 + 5,
+		.vtotal = 768 + 5 + 5 + 122,
+		.flags = DRM_MODE_FLAG_NVSYNC | DRM_MODE_FLAG_NHSYNC,
+	},
+};
+
 static const struct drm_display_mode sharp_ld_d5116z01b_mode = {
 	.clock = 168480,
 	.hdisplay = 1920,
@@ -2000,7 +2046,8 @@ static const struct panel_delay delay_200_500_e250 = {
 	.delay = _delay \
 }
 
-#define EDP_PANEL_ENTRY2(vend_chr_0, vend_chr_1, vend_chr_2, product_id, _delay, _name, _mode) \
+#define EDP_PANEL_ENTRY2(vend_chr_0, vend_chr_1, vend_chr_2, product_id, \
+			    _delay, _name, _mode, _num_modes, _bpc) \
 { \
 	.ident = { \
 		.name = _name, \
@@ -2008,7 +2055,9 @@ static const struct panel_delay delay_200_500_e250 = {
 						     product_id), \
 	}, \
 	.delay = _delay, \
-	.override_edid_mode = _mode \
+	.override_edid_mode = _mode, \
+	.override_num_modes = _num_modes, \
+	.override_bpc = _bpc \
 }
 
 /*
@@ -2034,7 +2083,7 @@ static const struct edp_panel_entry edp_panels[] = {
 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x403d, &delay_200_500_e50, "B140HAN04.0"),
 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x405c, &auo_b116xak01.delay, "B116XAN04.0"),
 	EDP_PANEL_ENTRY2('A', 'U', 'O', 0x405c, &auo_b116xak01.delay, "B116XAK01.0",
-			 &auo_b116xa3_mode),
+			 &auo_b116xa3_mode, 1, -1),
 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x435c, &delay_200_500_e50, "Unknown"),
 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x582d, &delay_200_500_e50, "B133UAN01.0"),
 	EDP_PANEL_ENTRY('A', 'U', 'O', 0x615c, &delay_200_500_e50, "B116XAN06.1"),
@@ -2170,7 +2219,8 @@ static const struct edp_panel_entry edp_panels[] = {
 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x1511, &delay_200_500_e50, "LQ140M1JW48"),
 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x1523, &sharp_lq140m1jw46.delay, "LQ140M1JW46"),
 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x153a, &delay_200_500_e50, "LQ140T1JH01"),
-	EDP_PANEL_ENTRY('S', 'H', 'P', 0x154c, &delay_200_500_p2e100, "LQ116M1JW10"),
+	EDP_PANEL_ENTRY2('S', 'H', 'P', 0x154c, &delay_200_500_p2e100, "LQ116M1JW10",
+			 sharp_lq116m1jw10_modes, ARRAY_SIZE(sharp_lq116m1jw10_modes), 6),
 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x1593, &delay_200_500_p2e100, "LQ134N1"),
 
 	EDP_PANEL_ENTRY('S', 'T', 'A', 0x0004, &delay_200_500_e200, "116KHD024006"),
