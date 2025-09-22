@@ -16,6 +16,24 @@
       "message": "Unreleased device.",
       "revId": "21c4702b44343e35a232470dbe96a3eb08920f1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "343a29c2_eab2a981",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-09-22T01:47:52Z",
+      "side": 1,
+      "message": "Factory branch doesn\u0027t need OWNER\u0027s approval.",
+      "parentUuid": "f0b4026f_dcb6c6e5",
+      "revId": "21c4702b44343e35a232470dbe96a3eb08920f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
