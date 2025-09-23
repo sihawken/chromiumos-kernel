@@ -1696,6 +1696,33 @@ static const struct panel_desc samsung_ltn140at29_301 = {
 	},
 };
 
+static const struct drm_display_mode sharp_lq116m1jw10_modes[] = {
+	{
+		.clock = 133320,
+		.hdisplay = 1920,
+		.hsync_start = 1920 + 24,
+		.hsync_end = 1920 + 24 + 16,
+		.htotal = 1920 + 24 + 16 + 40,
+		.vdisplay = 1080,
+		.vsync_start = 1080 + 3,
+		.vsync_end = 1080 + 3 + 5,
+		.vtotal = 1080 + 3 + 5 + 23,
+		.flags = DRM_MODE_FLAG_NVSYNC | DRM_MODE_FLAG_NHSYNC,
+	},
+	{
+		.clock = 81000,
+		.hdisplay = 1366,
+		.hsync_start = 1366 + 40,
+		.hsync_end = 1366 + 40 + 32,
+		.htotal = 1366 + 40 + 32 + 62,
+		.vdisplay = 768,
+		.vsync_start = 768 + 5,
+		.vsync_end = 768 + 5 + 5,
+		.vtotal = 768 + 5 + 5 + 122,
+		.flags = DRM_MODE_FLAG_NVSYNC | DRM_MODE_FLAG_NHSYNC,
+	},
+};
+
 static const struct drm_display_mode sharp_ld_d5116z01b_mode = {
 	.clock = 168480,
 	.hdisplay = 1920,
@@ -2205,7 +2232,8 @@ static const struct edp_panel_entry edp_panels[] = {
 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x1511, &delay_200_500_e50, "LQ140M1JW48"),
 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x1523, &sharp_lq140m1jw46.delay, "LQ140M1JW46"),
 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x153a, &delay_200_500_e50, "LQ140T1JH01"),
-	EDP_PANEL_ENTRY('S', 'H', 'P', 0x154c, &delay_200_500_p2e100, "LQ116M1JW10"),
+	EDP_PANEL_ENTRY3('S', 'H', 'P', 0x154c, &delay_200_500_p2e100, "LQ116M1JW10",
+			 sharp_lq116m1jw10_modes, ARRAY_SIZE(sharp_lq116m1jw10_modes), 6),
 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x1593, &delay_200_500_p2e100, "LQ134N1"),
 
 	EDP_PANEL_ENTRY('S', 'T', 'A', 0x0004, &delay_200_500_e200, "116KHD024006"),
