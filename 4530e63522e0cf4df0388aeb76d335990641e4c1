@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee511c37_142d2c18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-23T03:58:16Z",
+      "side": 1,
+      "message": "The driver uses `msleep` instead of `mdelay`, and `msleep` is not busy waiting.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 12
+      },
+      "revId": "4530e63522e0cf4df0388aeb76d335990641e4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2be06b86_d581b07b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-23T03:58:16Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"efficieny\" is a possible misspelling of \"efficiency\" or \"efficiently\".\n\nTo bypa...\n\n\"efficieny\" is a possible misspelling of \"efficiency\" or \"efficiently\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 16,
+        "startChar": 54,
+        "endLine": 16,
+        "endChar": 63
+      },
+      "revId": "4530e63522e0cf4df0388aeb76d335990641e4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
