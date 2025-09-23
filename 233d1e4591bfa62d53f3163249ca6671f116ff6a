@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bace7173_c6371517",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-09-23T06:11:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe146ce3_7b686529",
+      "revId": "233d1e4591bfa62d53f3163249ca6671f116ff6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05fbdbd7_8d3fff46",

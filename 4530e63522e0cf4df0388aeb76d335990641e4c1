@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c697158e_c3f3c2ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-09-23T06:11:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee511c37_142d2c18",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 12
+      },
+      "revId": "4530e63522e0cf4df0388aeb76d335990641e4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2be06b86_d581b07b",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-23T03:58:16Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Spellchecker: \"efficieny\" is a possible misspelling of \"efficiency\" or \"efficiently\".\n\nTo bypa...\n\n\"efficieny\" is a possible misspelling of \"efficiency\" or \"efficiently\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 16,
+        "startChar": 54,
+        "endLine": 16,
+        "endChar": 63
+      },
+      "revId": "4530e63522e0cf4df0388aeb76d335990641e4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "465d034b_cb0f45a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-09-23T06:11:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2be06b86_d581b07b",
       "range": {
         "startLine": 16,
         "startChar": 54,
