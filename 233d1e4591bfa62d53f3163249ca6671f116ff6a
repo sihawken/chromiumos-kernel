@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a9020a3_19a682f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-09-23T01:58:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffdad016_86fe0d4a",
+      "revId": "233d1e4591bfa62d53f3163249ca6671f116ff6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05fbdbd7_8d3fff46",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-09-22T08:30:29Z",
       "side": 1,
       "message": "This commit message is no longer relevant with the latest version.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 68
+      },
+      "revId": "233d1e4591bfa62d53f3163249ca6671f116ff6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5789667c_4a08854c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-09-23T01:58:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05fbdbd7_8d3fff46",
       "range": {
         "startLine": 12,
         "startChar": 0,
