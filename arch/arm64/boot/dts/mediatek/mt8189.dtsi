@@ -8,7 +8,7 @@
 #include <dt-bindings/interrupt-controller/irq.h>
 #include <dt-bindings/memory/mediatek,mt8189-memory-port.h>
 #include <dt-bindings/phy/phy.h>
-#include <dt-bindings/power/mt8189-power.h>
+#include <dt-bindings/power/mediatek,mt8189-power.h>
 #include <dt-bindings/reset/ti-syscon.h>
 #include <dt-bindings/spmi/spmi.h>
 #include <dt-bindings/thermal/thermal.h>
@@ -630,7 +630,7 @@
 			compatible = "mediatek,mt8189-afe-pcm";
 			reg = <0 0x11050000 0 0x10000>;
 			interrupts = <GIC_SPI 392 IRQ_TYPE_LEVEL_HIGH 0>;
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_AUDIO>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_AUDIO>;
 			memory-region = <&afe_dma_mem_reserved>;
 			clocks = <&topckgen_clk CLK_TOP_AUD_INTBUS_SEL>,
 				 <&topckgen_clk CLK_TOP_AUD_ENGEN1_SEL>,
@@ -890,7 +890,7 @@
 				 <&pericfg_ao_clk CLK_PERAO_SSUSB1_FRMCNT>;
 			clock-names = "sys_ck", "ref_ck","mcu_ck",
 				      "dma_ck", "xhci_ck", "frmcnt_ck";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_SSUSB>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_SSUSB>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			wakeup-source;
@@ -915,7 +915,7 @@
 				 <&pericfg_ao_clk CLK_PERAO_SSUSB2_FRMCNT>;
 			clock-names = "sys_ck", "ref_ck","mcu_ck",
 				      "dma_ck", "xhci_ck", "frmcnt_ck";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_SSUSB>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_SSUSB>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			wakeup-source;
@@ -974,7 +974,7 @@
 				 <&pericfg_ao_clk CLK_PERAO_SSUSB3_FRMCNT>;
 			clock-names = "sys_ck", "ref_ck", "mcu_ck",
 				      "dma_ck", "xhci_ck", "frmcnt_ck";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_SSUSB>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_SSUSB>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			wakeup-source;
@@ -1142,7 +1142,7 @@
 
 			phys = <&pcieport PHY_TYPE_PCIE>;
 			phy-names = "pcie-phy";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_PCIE>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_PCIE>;
 
 			#interrupt-cells = <1>;
 			interrupt-map-mask = <0 0 0 7>;
@@ -1234,8 +1234,8 @@
 			      <0 0x11c10000 0 0x1500>,
 			      <0 0x10011018 0 0x4>,
 			      <0 0x1c001e80 0 0x4>;
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_DP_TX>,
-					<&scpsys MT8189_POWER_DOMAIN_SSUSB>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_DP_TX>,
+					<&spm MT8189_POWER_DOMAIN_SSUSB>;
 			power-domain-names = "pd_dp_tx", "pd_dp_phy";
 			interrupts = <GIC_SPI 199 IRQ_TYPE_LEVEL_HIGH 0>;
 			#phy-cells = <0>;
@@ -1249,7 +1249,7 @@
 			reg = <0 0x11b70000 0 0x14000>,
 			      <0 0x11e10000 0 0x1500>;
 			interrupts = <GIC_SPI 380 IRQ_TYPE_LEVEL_HIGH 0>;
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_EDP_TX_DORMANT>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_EDP_TX_DORMANT>;
 			clocks = <&topckgen_clk CLK_TOP_EDP_SEL>;
 			clock-names = "power";
 		};
@@ -1356,7 +1356,7 @@
 			#address-cells = <1>;
 			#size-cells = <1>;
 			ranges = <0x0 0x0 0x11e50700 0x700>;
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_PCIE_PHY>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_PCIE_PHY>;
 			status = "disabled";
 
 			pcieport: pcie-phy@0 {
@@ -1501,8 +1501,8 @@
 
 			clocks = <&mfg_clk CLK_MFG_BG3D>;
 
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_MFG2>,
-					<&scpsys MT8189_POWER_DOMAIN_MFG3>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_MFG2>,
+					<&spm MT8189_POWER_DOMAIN_MFG3>;
 			power-domain-names = "core0", "core1";
 
 			#cooling-cells = <2>;
@@ -1633,7 +1633,7 @@
 			#address-cells = <2>;
 			#size-cells = <2>;
 			#clock-cells = <1>;
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_DISP>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_DISP>;
 			clocks = <&dispsys_config_clk CLK_MM_DISP_MUTEX0>,
 				 <&dispsys_config_clk CLK_MM_DIPSYS_CONFIG>;
 			mboxes = <&gce 0 CMDQ_THR_PRIO_HIGHEST>,
@@ -1871,7 +1871,7 @@
 			clocks = <&dispsys_config_clk CLK_MM_SMI_LARB>,
 				 <&dispsys_config_clk CLK_MM_SMI_LARB>;
 			clock-names = "apb", "smi";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_DISP>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_DISP>;
 			mediatek,larb-id = <SMI_L0_ID>;
 			mediatek,smi = <&smi_disp_common>;
 		};
@@ -1882,7 +1882,7 @@
 			clocks = <&dispsys_config_clk CLK_MM_SMI_LARB>,
 				 <&dispsys_config_clk CLK_MM_SMI_LARB>;
 			clock-names = "apb", "smi";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_DISP>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_DISP>;
 			mediatek,larb-id = <SMI_L1_ID>;
 			mediatek,smi = <&smi_disp_common>;
 		};
@@ -1899,7 +1899,7 @@
 			clocks = <&imgsys1_clk CLK_IMGSYS1_LARB9>,
 				 <&imgsys1_clk CLK_IMGSYS1_LARB9>;
 			clock-names = "apb", "smi";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_ISP_IMG1>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_ISP_IMG1>;
 			mediatek,larb-id = <SMI_L9_ID>;
 			mediatek,smi = <&smi_img_2x1_sub_comm>;
 		};
@@ -1911,7 +1911,7 @@
 				 <&imgsys1_clk CLK_IMGSYS1_LARB11>,
 				 <&imgsys1_clk CLK_IMGSYS1_GALS>;
 			clock-names = "apb", "smi", "gals0";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_ISP_IMG1>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_ISP_IMG1>;
 			mediatek,smi = <&smi_disp_common>;
 			mediatek,common-id = <7>;
 		};
@@ -1929,7 +1929,7 @@
 			clocks = <&imgsys2_clk CLK_IMGSYS2_LARB9>,
 				 <&imgsys2_clk CLK_IMGSYS2_LARB9>;
 			clock-names = "apb", "smi";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_ISP_IMG2>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_ISP_IMG2>;
 			mediatek,larb-id = <SMI_L11_ID>;
 			mediatek,smi = <&smi_img_2x1_sub_comm>;
 		};
@@ -1965,7 +1965,7 @@
 				clock-names = "soc-vdec", "vdec";
 				assigned-clocks = <&topckgen_clk CLK_TOP_VDEC_SEL>;
 				assigned-clock-parents = <&topckgen_clk CLK_TOP_UNIVPLL_D4>;
-				power-domains = <&scpsys MT8189_POWER_DOMAIN_VDE0>;
+				power-domains = <&spm MT8189_POWER_DOMAIN_VDE0>;
 				mediatek,scp = <&scp>;
 			};
 		};
@@ -1976,7 +1976,7 @@
 			clocks = <&vdec_core_clk CLK_VDEC_CORE_LARB_CKEN>,
 				 <&vdec_core_clk CLK_VDEC_CORE_LARB_CKEN>;
 			clock-names = "apb", "smi";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_VDE0>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_VDE0>;
 			mediatek,larb-id = <SMI_L4_ID>;
 			mediatek,smi = <&smi_disp_common>;
 		};
@@ -1999,7 +1999,7 @@
 			clocks = <&venc_gcon_clk CLK_VEN1_CKE0_LARB>,
 				 <&venc_gcon_clk CLK_VEN1_CKE0_LARB>;
 			clock-names = "apb", "smi";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_VEN0>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_VEN0>;
 			mediatek,larb-id = <SMI_L7_ID>;
 			mediatek,smi = <&smi_disp_common>;
 		};
@@ -2023,7 +2023,7 @@
 			clock-names = "venc_sel";
 			assigned-clocks = <&topckgen_clk CLK_TOP_VENC_SEL>;
 			assigned-clock-parents = <&topckgen_clk CLK_TOP_UNIVPLL_D4>;
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_VEN0>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_VEN0>;
 			mediatek,scp = <&scp>;
 		};
 
@@ -2033,7 +2033,7 @@
 			interrupts = <GIC_SPI 495 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&venc_gcon_clk CLK_VEN1_CKE2_JPGENC>;
 			clock-names = "jpgenc";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_VEN0>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_VEN0>;
 			mediatek,larb = <&smi_larb7>;
 			iommus = <&mm_iommu M4U_L7_P5_JPGENC_Y_RDMA>,
 				 <&mm_iommu M4U_L7_P6_JPGENC_C_RDMA>,
@@ -2047,7 +2047,7 @@
 			interrupts = <GIC_SPI 381 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&venc_gcon_clk CLK_VEN1_CKE3_JPGDEC>;
 			clock-names = "jpgdec";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_VEN0>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_VEN0>;
 			mediatek,larb = <&smi_larb7>;
 			iommus = <&mm_iommu M4U_L7_P15_JPGDEC_WDMA>,
 				 <&mm_iommu M4U_L7_P16_JPGDEC_BSDMA>,
@@ -2075,7 +2075,7 @@
 			clocks = <&camsys_main_clk CLK_CAM_M_LARB13>,
 				 <&camsys_main_clk CLK_CAM_M_LARB13>;
 			clock-names = "apb", "smi";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_CAM_MAIN>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_CAM_MAIN>;
 			mediatek,larb-id = <SMI_L13_ID>;
 			mediatek,smi = <&smi_cam_4x1_sub_comm>;
 		};
@@ -2086,7 +2086,7 @@
 			clocks = <&camsys_main_clk CLK_CAM_M_LARB14>,
 				 <&camsys_main_clk CLK_CAM_M_LARB14>;
 			clock-names = "apb", "smi";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_CAM_MAIN>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_CAM_MAIN>;
 			mediatek,larb-id = <SMI_L14_ID>;
 			mediatek,smi = <&smi_cam_3x1_sub_comm>;
 		};
@@ -2097,7 +2097,7 @@
 			clocks = <&camsys_main_clk CLK_CAM_M_CAM2MM_GALS>,
 				 <&camsys_main_clk CLK_CAM_M_CAM2MM_GALS>;
 			clock-names = "apb", "smi";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_CAM_MAIN>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_CAM_MAIN>;
 			mediatek,common-id = <5>;
 			mediatek,smi = <&smi_disp_common>;
 		};
@@ -2108,7 +2108,7 @@
 			clocks = <&camsys_main_clk CLK_CAM_M_CAM2MM_GALS>,
 				 <&camsys_main_clk CLK_CAM_M_CAM2MM_GALS>;
 			clock-names = "apb", "smi";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_CAM_MAIN>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_CAM_MAIN>;
 			mediatek,common-id = <6>;
 			mediatek,smi = <&smi_disp_common>;
 		};
@@ -2119,7 +2119,7 @@
 			clocks = <&camsys_rawa_clk CLK_CAM_RA_CAMSYS_RAWA_LARBX>,
 				 <&camsys_rawa_clk CLK_CAM_RA_CAMSYS_RAWA_LARBX>;
 			clock-names = "apb", "smi";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_CAM_SUBA>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_CAM_SUBA>;
 			mediatek,larb-id = <SMI_L16_ID>;
 			mediatek,smi = <&smi_cam_3x1_sub_comm>;
 		};
@@ -2130,7 +2130,7 @@
 			clocks = <&camsys_rawb_clk CLK_CAM_RB_CAMSYS_RAWB_LARBX>,
 				 <&camsys_rawb_clk CLK_CAM_RB_CAMSYS_RAWB_LARBX>;
 			clock-names = "apb", "smi";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_CAM_SUBB>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_CAM_SUBB>;
 			mediatek,larb-id = <SMI_L17_ID>;
 			mediatek,smi = <&smi_cam_4x1_sub_comm>;
 		};
@@ -2159,7 +2159,7 @@
 			clocks = <&ipesys_clk CLK_IPE_SMI_SUBCOM>,
 				 <&ipesys_clk CLK_IPESYS_GALS>;
 			clock-names = "apb", "smi";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_ISP_IPE>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_ISP_IPE>;
 			mediatek,common-id = <8>;
 			mediatek,smi = <&smi_disp_common>;
 		};
@@ -2170,7 +2170,7 @@
 			clocks = <&ipesys_clk CLK_IPE_LARB19>,
 				 <&ipesys_clk CLK_IPE_LARB19>;
 			clock-names = "apb", "smi";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_ISP_IPE>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_ISP_IPE>;
 			mediatek,larb-id = <SMI_L19_ID>;
 			mediatek,smi = <&smi_ipe_2x1_sub_comm>;
 		};
@@ -2181,7 +2181,7 @@
 			clocks = <&ipesys_clk CLK_IPE_LARB20>,
 				 <&ipesys_clk CLK_IPE_LARB20>;
 			clock-names = "apb", "smi";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_ISP_IPE>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_ISP_IPE>;
 			mediatek,larb-id = <SMI_L20_ID>;
 			mediatek,smi = <&smi_ipe_2x1_sub_comm>;
 		};
@@ -2192,78 +2192,230 @@
 			#clock-cells = <1>;
 		};
 
-		scpsys: power-controller@1c001000 {
-			compatible = "mediatek,mt8189-scpsys", "syscon";
+		scpsys: syscon@1c001000 {
+			compatible = "mediatek,mt8189-scpsys", "syscon", "simple-mfd";
 			reg = <0 0x1c001000 0 0x1000>;
-			#power-domain-cells = <1>;
-			infra-infracfg-ao-reg-bus = <&infracfg_ao_clk>;
-			emicfg-ao-mem = <&emicfg_ao_mem_clk>;
-			vlpcfg-reg-bus = <&vlpcfg_reg_bus_clk>;
-			clocks = /* MFG */
-				<&topckgen_clk CLK_TOP_MFG_REF_SEL>,
-				<&apmixedsys_clk CLK_APMIXED_MFGPLL>,
-				/* AUDIO */
-				<&topckgen_clk CLK_TOP_AUD_INTBUS_SEL>,
-				/* VEN */
-				<&topckgen_clk CLK_TOP_VENC_SEL>,
-				/* VDEC */
-				<&topckgen_clk CLK_TOP_VDEC_SEL>,
-				/* IPE */
-				<&topckgen_clk CLK_TOP_IPE_SEL>,
-				/* CAM_MAIN */
-				<&topckgen_clk CLK_TOP_CAM_SEL>,
-				/* IMG1 */
-				<&topckgen_clk CLK_TOP_IMG1_SEL>,
-				/* DISP */
-				<&topckgen_clk CLK_TOP_DISP0_SEL>,
-				/* MDP0 */
-				<&topckgen_clk CLK_TOP_MDP0_SEL>,
-				/* MM_INFRA */
-				<&topckgen_clk CLK_TOP_MMINFRA_SEL>,
-				/* VADSP */
-				<&vlp_cksys_clk CLK_VLP_CK_VADSP_SEL>,
-				/* IPE */
-				<&ipesys_clk CLK_IPE_LARB19>,
-				<&ipesys_clk CLK_IPE_LARB20>,
-				<&ipesys_clk CLK_IPE_SMI_SUBCOM>,
-				<&ipesys_clk CLK_IPESYS_GALS>,
-				/* CAMSYS */
-				/* cam_main*/
-				<&camsys_main_clk CLK_CAM_M_LARB13>,
-				<&camsys_main_clk CLK_CAM_M_LARB14>,
-				<&camsys_main_clk CLK_CAM_M_CAM2MM_GALS>,
-				/* cam_suba */
-				<&camsys_rawa_clk CLK_CAM_RA_CAMSYS_RAWA_LARBX>,
-				/* cam_subb */
-				<&camsys_rawb_clk CLK_CAM_RB_CAMSYS_RAWB_LARBX>,
-				/* IMG1 */
-				<&imgsys1_clk CLK_IMGSYS1_LARB9>,
-				<&imgsys1_clk CLK_IMGSYS1_LARB11>,
-				<&imgsys1_clk CLK_IMGSYS1_GALS>,
-				/* IMG2 */
-				<&imgsys2_clk CLK_IMGSYS2_LARB9>,
-				<&imgsys2_clk CLK_IMGSYS2_LARB11>,
-				<&imgsys2_clk CLK_IMGSYS2_GALS>,
-				/* MMINFRA */
-				<&mminfra_config_clk CLK_MMINFRA_SMI>,
-				/* DISP */
-				<&dispsys_config_clk CLK_MM_SMI_LARB>,
-				/* VDEC */
-				<&vdec_core_clk CLK_VDEC_CORE_LARB_CKEN>,
-				/* VENC */
-				<&venc_gcon_clk CLK_VEN1_CKE0_LARB>,
-				/* MDP0 */
-				<&mdpsys_config_clk CLK_MDP_SMI0>;
-			clock-names = "mfg", "mfg_top", "audio", "venc", "vdec", "ipe", "cam",
-				      "img1", "disp_ao_config", "mdp", "mm", "vadsp",
-				      "ipe-0", "ipe-1", "ipe-2", "ipe-3",
-				      "cam_main-0", "cam_main-1", "cam_main-2",
-				      "cam_suba-0", "cam-subb-0",
-				      "img1-0", "img1-1", "img1-2",
-				      "img2-0", "img2-1", "img2-2",
-				      "mm_infra-0", "disp-0", "vdec-0", "venc-0", "mdp0-0";
-			mfg0-supply = <&mt6359_vproc1_buck_reg>;
-			mfg1-supply = <&mt6359_vsram_proc1_ldo_reg>;
+
+			/* System Power Manager */
+			spm: power-controller {
+				compatible = "mediatek,mt8189-power-controller";
+				mfg0-supply = <&mt6359_vproc1_buck_reg>;
+				mfg1-supply = <&mt6359_vsram_proc1_ldo_reg>;
+				#address-cells = <1>;
+				#size-cells = <0>;
+				#power-domain-cells = <1>;
+
+				/* power domain of the SoC */
+				power-domain@MT8189_POWER_DOMAIN_CONN {
+					reg = <MT8189_POWER_DOMAIN_CONN>;
+					mediatek,infracfg = <&infracfg_ao_clk>;
+					#power-domain-cells = <0>;
+				};
+
+				power-domain@MT8189_POWER_DOMAIN_AUDIO {
+					reg = <MT8189_POWER_DOMAIN_AUDIO>;
+					clocks = <&topckgen_clk CLK_TOP_AUD_INTBUS_SEL>;
+					clock-names = "audio";
+					mediatek,infracfg = <&infracfg_ao_clk>;
+					#power-domain-cells = <0>;
+				};
+
+				power-domain@MT8189_POWER_DOMAIN_ADSP_AO {
+					reg = <MT8189_POWER_DOMAIN_ADSP_AO>;
+					clocks = <&vlp_cksys_clk CLK_VLP_CK_VADSP_SEL>;
+					clock-names = "vadsp";
+					#address-cells = <1>;
+					#size-cells = <0>;
+					#power-domain-cells = <1>;
+
+					power-domain@MT8189_POWER_DOMAIN_ADSP_INFRA {
+						reg = <MT8189_POWER_DOMAIN_ADSP_INFRA>;
+						#address-cells = <1>;
+						#size-cells = <0>;
+						#power-domain-cells = <1>;
+
+						power-domain@MT8189_POWER_DOMAIN_ADSP_TOP_DORMANT {
+							reg = <MT8189_POWER_DOMAIN_ADSP_TOP_DORMANT>;
+							#power-domain-cells = <0>;
+						};
+					};
+				};
+
+				power-domain@MT8189_POWER_DOMAIN_MM_INFRA {
+					reg = <MT8189_POWER_DOMAIN_MM_INFRA>;
+					clocks = <&topckgen_clk CLK_TOP_MMINFRA_SEL>,
+						 <&mminfra_config_clk CLK_MMINFRA_SMI>;
+					clock-names = "mminfra", "ss-mminfra";
+					mediatek,infracfg = <&infracfg_ao_clk>;
+					#address-cells = <1>;
+					#size-cells = <0>;
+					#power-domain-cells = <1>;
+
+					power-domain@MT8189_POWER_DOMAIN_ISP_IMG1 {
+						reg = <MT8189_POWER_DOMAIN_ISP_IMG1>;
+						clocks = <&topckgen_clk CLK_TOP_IMG1_SEL>,
+							 <&imgsys1_clk CLK_IMGSYS1_LARB9>,
+							 <&imgsys1_clk CLK_IMGSYS1_LARB11>,
+							 <&imgsys1_clk CLK_IMGSYS1_GALS>;
+						clock-names = "img1", "ss-img1-0", "ss-img1-1", "ss-img1-2";
+						mediatek,infracfg = <&infracfg_ao_clk>;
+						#address-cells = <1>;
+						#size-cells = <0>;
+						#power-domain-cells = <1>;
+
+						power-domain@MT8189_POWER_DOMAIN_ISP_IMG2 {
+							reg = <MT8189_POWER_DOMAIN_ISP_IMG2>;
+							clocks = <&imgsys2_clk CLK_IMGSYS2_LARB9>,
+								 <&imgsys2_clk CLK_IMGSYS2_LARB11>,
+								 <&imgsys2_clk CLK_IMGSYS2_GALS>;
+							clock-names = "ss-img2-0", "ss-img2-1", "ss-img2-2";
+							#power-domain-cells = <0>;
+						};
+					};
+
+					power-domain@MT8189_POWER_DOMAIN_ISP_IPE {
+						reg = <MT8189_POWER_DOMAIN_ISP_IPE>;
+						clocks = <&topckgen_clk CLK_TOP_IPE_SEL>,
+							 <&ipesys_clk CLK_IPE_LARB19>,
+							 <&ipesys_clk CLK_IPE_LARB20>,
+							 <&ipesys_clk CLK_IPE_SMI_SUBCOM>,
+							 <&ipesys_clk CLK_IPESYS_GALS>;
+						clock-names = "ipe", "ss-ipe0", "ss-ipe1", "ss-ipe2", "ss-ipe3";
+						mediatek,infracfg = <&infracfg_ao_clk>;
+						#power-domain-cells = <0>;
+					};
+
+					power-domain@MT8189_POWER_DOMAIN_VDE0 {
+						reg = <MT8189_POWER_DOMAIN_VDE0>;
+						clocks = <&topckgen_clk CLK_TOP_VDEC_SEL>,
+							 <&vdec_core_clk CLK_VDEC_CORE_LARB_CKEN>;
+						clock-names = "vdec", "ss-vdec";
+						mediatek,infracfg = <&infracfg_ao_clk>;
+						#power-domain-cells = <0>;
+					};
+
+					power-domain@MT8189_POWER_DOMAIN_VEN0 {
+						reg = <MT8189_POWER_DOMAIN_VEN0>;
+						clocks = <&topckgen_clk CLK_TOP_VENC_SEL>,
+							 <&venc_gcon_clk CLK_VEN1_CKE0_LARB>;
+						clock-names = "venc", "ss-venc";
+						mediatek,infracfg = <&infracfg_ao_clk>;
+						#power-domain-cells = <0>;
+					};
+
+					power-domain@MT8189_POWER_DOMAIN_CAM_MAIN {
+						reg = <MT8189_POWER_DOMAIN_CAM_MAIN>;
+						clocks = <&topckgen_clk CLK_TOP_CAM_SEL>,
+							 <&camsys_main_clk CLK_CAM_M_LARB13>,
+							 <&camsys_main_clk CLK_CAM_M_LARB14>,
+							 <&camsys_main_clk CLK_CAM_M_CAM2MM_GALS>;
+						clock-names = "cam", "ss-cam0", "ss-cam1", "ss-cam2";
+						mediatek,infracfg = <&infracfg_ao_clk>;
+						#address-cells = <1>;
+						#size-cells = <0>;
+						#power-domain-cells = <1>;
+
+						power-domain@MT8189_POWER_DOMAIN_CAM_SUBA {
+							reg = <MT8189_POWER_DOMAIN_CAM_SUBA>;
+							clocks = <&camsys_rawa_clk CLK_CAM_RA_CAMSYS_RAWA_LARBX>;
+							clock-names = "ss-cam-suba";
+							#power-domain-cells = <0>;
+						};
+
+						power-domain@MT8189_POWER_DOMAIN_CAM_SUBB {
+							reg = <MT8189_POWER_DOMAIN_CAM_SUBB>;
+							clocks = <&camsys_rawb_clk CLK_CAM_RB_CAMSYS_RAWB_LARBX>;
+							clock-names = "ss-cam-subb";
+							#power-domain-cells = <0>;
+						};
+					};
+
+					power-domain@MT8189_POWER_DOMAIN_MDP0 {
+						reg = <MT8189_POWER_DOMAIN_MDP0>;
+						clocks = <&topckgen_clk CLK_TOP_MDP0_SEL>,
+							 <&mdpsys_config_clk CLK_MDP_SMI0>;
+						clock-names = "mdp", "ss-mdp";
+						mediatek,infracfg = <&infracfg_ao_clk>;
+						#power-domain-cells = <0>;
+					};
+
+					power-domain@MT8189_POWER_DOMAIN_DISP {
+						reg = <MT8189_POWER_DOMAIN_DISP>;
+						clocks = <&topckgen_clk CLK_TOP_DISP0_SEL>,
+							 <&dispsys_config_clk CLK_MM_SMI_LARB>;
+						clock-names = "disp", "ss-disp";
+						mediatek,infracfg = <&infracfg_ao_clk>;
+						#address-cells = <1>;
+						#size-cells = <0>;
+						#power-domain-cells = <1>;
+
+						power-domain@MT8189_POWER_DOMAIN_DP_TX {
+							reg = <MT8189_POWER_DOMAIN_DP_TX>;
+							#address-cells = <1>;
+							#size-cells = <0>;
+							#power-domain-cells = <1>;
+
+							power-domain@MT8189_POWER_DOMAIN_EDP_TX_DORMANT {
+								reg = <MT8189_POWER_DOMAIN_EDP_TX_DORMANT>;
+								#power-domain-cells = <0>;
+							};
+						};
+					};
+				};
+
+				power-domain@MT8189_POWER_DOMAIN_CSI_RX {
+					reg = <MT8189_POWER_DOMAIN_CSI_RX>;
+					#power-domain-cells = <0>;
+				};
+
+				power-domain@MT8189_POWER_DOMAIN_SSUSB {
+					reg = <MT8189_POWER_DOMAIN_SSUSB>;
+					mediatek,infracfg = <&infracfg_ao_clk>;
+					#power-domain-cells = <0>;
+				};
+
+				mfg0: power-domain@MT8189_POWER_DOMAIN_MFG0 {
+					reg = <MT8189_POWER_DOMAIN_MFG0>;
+					clocks = <&apmixedsys_clk CLK_APMIXED_MFGPLL>;
+					clock-names = "mfg_top";
+					#address-cells = <1>;
+					#size-cells = <0>;
+					#power-domain-cells = <1>;
+
+					mfg1: power-domain@MT8189_POWER_DOMAIN_MFG1 {
+						reg = <MT8189_POWER_DOMAIN_MFG1>;
+						clocks = <&topckgen_clk CLK_TOP_MFG_REF_SEL>;
+						clock-names = "mfg";
+						mediatek,infracfg = <&infracfg_ao_clk>;
+						mediatek,smi = <&emicfg_ao_mem_clk>;
+						#address-cells = <1>;
+						#size-cells = <0>;
+						#power-domain-cells = <1>;
+
+						power-domain@MT8189_POWER_DOMAIN_MFG2 {
+							reg = <MT8189_POWER_DOMAIN_MFG2>;
+							#power-domain-cells = <0>;
+						};
+
+						power-domain@MT8189_POWER_DOMAIN_MFG3 {
+							reg = <MT8189_POWER_DOMAIN_MFG3>;
+							#power-domain-cells = <0>;
+						};
+					};
+				};
+
+				power-domain@MT8189_POWER_DOMAIN_PCIE {
+					reg = <MT8189_POWER_DOMAIN_PCIE>;
+					#address-cells = <1>;
+					#size-cells = <0>;
+					#power-domain-cells = <1>;
+
+					power-domain@MT8189_POWER_DOMAIN_PCIE_PHY {
+						reg = <MT8189_POWER_DOMAIN_PCIE_PHY>;
+						#power-domain-cells = <0>;
+					};
+				};
+			};
 		};
 
 		watchdog: watchdog@1c00a000 {
@@ -2417,7 +2569,7 @@
 				 <&mminfra_config_clk CLK_MMINFRA_GCE_M>,
 				 <&mminfra_config_clk CLK_MMINFRA_GCE_26M>;
 			clock-names = "gce_d", "gce_m", "gce_26m";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_MM_INFRA>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_MM_INFRA>;
 			mediatek,mminfra = <&mminfra_config_clk>;
 		};
 
@@ -2433,7 +2585,7 @@
 			clocks = <&mminfra_config_clk CLK_MMINFRA_SMI>,
 				 <&mminfra_config_clk CLK_MMINFRA_SMI>;
 			clock-names = "apb", "smi";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_MM_INFRA>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_MM_INFRA>;
 			mediatek,common-id = <0>;
 		};
 
@@ -2451,7 +2603,7 @@
 			mediatek,larbs = <&smi_larb0 &smi_larb1 &smi_larb2 &smi_larb4 &smi_larb7
 					  &smi_larb9 &smi_larb11 &smi_larb13 &smi_larb14
 					  &smi_larb16 &smi_larb17 &smi_larb19 &smi_larb20>;
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_MM_INFRA>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_MM_INFRA>;
 		};
 
 		disp_ssc0_smi_2x1_sub_comm: smi@1e807000 {
@@ -2460,7 +2612,7 @@
 			clocks = <&mminfra_config_clk CLK_MMINFRA_SMI>,
 				 <&mminfra_config_clk CLK_MMINFRA_SMI>;
 			clock-names = "apb", "smi";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_MM_INFRA>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_MM_INFRA>;
 			mediatek,common-id = <1>;
 		};
 
@@ -2470,7 +2622,7 @@
 			clocks = <&mminfra_config_clk CLK_MMINFRA_SMI>,
 				 <&mminfra_config_clk CLK_MMINFRA_SMI>;
 			clock-names = "apb", "smi";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_MM_INFRA>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_MM_INFRA>;
 			mediatek,common-id = <2>;
 		};
 
@@ -2480,7 +2632,7 @@
 			clocks = <&mminfra_config_clk CLK_MMINFRA_SMI>,
 				 <&mminfra_config_clk CLK_MMINFRA_SMI>;
 			clock-names = "apb", "smi";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_MM_INFRA>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_MM_INFRA>;
 			mediatek,smi = <&smi_disp_common>;
 			mediatek,common-id = <3>;
 		};
@@ -2491,7 +2643,7 @@
 			clocks = <&mminfra_config_clk CLK_MMINFRA_SMI>,
 				 <&mminfra_config_clk CLK_MMINFRA_SMI>;
 			clock-names = "apb", "smi";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_MM_INFRA>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_MM_INFRA>;
 			mediatek,smi = <&smi_disp_common>;
 			mediatek,common-id = <4>;
 		};
@@ -2512,7 +2664,7 @@
 			clocks = <&mminfra_config_clk CLK_MMINFRA_GCE_D>,
 				 <&mminfra_config_clk CLK_MMINFRA_GCE_26M>;
 			clock-names = "gce0", "gce-timer";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_MM_INFRA>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_MM_INFRA>;
 		};
 
 		gce_d_clk: syscon@1e9800f0 {
@@ -2529,7 +2681,7 @@
 			clocks = <&mminfra_config_clk CLK_MMINFRA_GCE_M>,
 				 <&mminfra_config_clk CLK_MMINFRA_GCE_26M>;
 			clock-names = "gce1", "gce-timer";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_MM_INFRA>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_MM_INFRA>;
 		};
 
 		gce_m_clk: syscon@1e9900f0 {
@@ -2550,7 +2702,7 @@
 			clocks = <&mdpsys_config_clk CLK_MDP_SMI0>,
 				 <&mdpsys_config_clk CLK_MDP_SMI0>;
 			clock-names = "apb", "smi";
-			power-domains = <&scpsys MT8189_POWER_DOMAIN_MDP0>;
+			power-domains = <&spm MT8189_POWER_DOMAIN_MDP0>;
 			mediatek,larb-id = <SMI_L2_ID>;
 			mediatek,smi = <&smi_disp_common>;
 		};

@@ -1035,9 +1035,12 @@
 	status = "disable";
 };
 
-&scpsys {
-	mfg0-supply = <&mt6359_vproc1_buck_reg>;
-	mfg1-supply = <&mt6359_vsram_proc1_ldo_reg>;
+&mfg0 {
+	domain-supply = <&mt6359_vproc1_buck_reg>;
+};
+
+&mfg1 {
+	domain-supply = <&mt6359_vsram_proc1_ldo_reg>;
 };
 
 &uart0 {
