@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ef4f6f0_9de60799",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2025-09-24T16:28:03Z",
+      "side": 1,
+      "message": "I would prefer this as a cherry-pick via gerrit of crrev.com/c/6913243 as there. However, I do know it doesn\u0027t handle cherry-pick pushes and chains well for these cases.\n\nThe bug itself will show all the fixed changes so it won\u0027t be lost.",
+      "revId": "409a29e2a01f02e591b52fcacce2298afa90203b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
