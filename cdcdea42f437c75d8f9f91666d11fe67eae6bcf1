@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0f1842_7efa64a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2025-09-25T00:16:19Z",
+      "side": 1,
+      "message": "The window for kernel changes is currently closed, per go/cros-kernel-merge-control. We\u0027ll have to wait until the first week of the new ChromeOS branch, which should be on September 29th, according to http://go/chrome-schedule.",
+      "revId": "cdcdea42f437c75d8f9f91666d11fe67eae6bcf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
