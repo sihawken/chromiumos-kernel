@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb644b3f_379f5fdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2025-09-25T22:34:19Z",
+      "side": 1,
+      "message": "Hi Hikaru-san. I heard back from my team\u0027s PM _today_. He wants to try to get this fix into R142.\n\nThe Intel PXP is only used for protected video playback, so the code changes won\u0027t run outside of Intel and devices that support protected video playback. The board list for that intersection is brask, brox, brya, nissa, ovis, rex.\n\nThe changes are already present 6.10, which is used for Volteer, and has been running without any issues.\n\nI have verified that there are no `tast.video.PlayDRM` test failures on nissa, ovis, brox, and brya with this patchset using a cros try build [link](https://ci.chromium.org/ui/p/chromeos/builders/try-preprod/staging-release-main-orchestrator/1820/overview). My brox and rex builds failed for unrelated reasons. I\u0027m re-trying them right now and will share test results when I can.",
+      "parentUuid": "054714fc_e55cb0b5",
+      "revId": "be297cdec9899872a9701f4ae8b0e700ddc1010f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3cf8835_b6481cd1",
         "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_tee.c",
         "patchSetId": 2
