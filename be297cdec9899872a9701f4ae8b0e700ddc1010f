@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2264a8d0_cfeb5630",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2025-09-26T10:46:05Z",
+      "side": 1,
+      "message": "Thanks, Tomasz, for your response and for the suggestion. That would work. I\u0027ll wait until next week and ask the code owners to respond to your question in the meantime.",
+      "parentUuid": "c7511166_defe7194",
+      "revId": "be297cdec9899872a9701f4ae8b0e700ddc1010f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d3320bb_74d03939",
