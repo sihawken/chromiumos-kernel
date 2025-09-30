@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3cd49658_decb5b82",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_tee.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2025-09-30T17:04:56Z",
+      "side": 1,
+      "message": "This function is called in one of 3 places. Two are later in this file [here](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v6.6/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c;l\u003d355;drc\u003dd4578f0cf76cb4f520c3b7559e4f9b9fe8896099) and [here](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v6.6/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c;l\u003d398;drc\u003dd4578f0cf76cb4f520c3b7559e4f9b9fe8896099). For each of these as long as `struct pxp42_inv_stream_key_out` does not change to be zero bytes, the memcpy is safe.\n\nThe third place is [here](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v6.6/drivers/gpu/drm/i915/pxp/intel_pxp.c;l\u003d623;drc\u003d82850313dfabfc90f2d14c7fe7c2065e3f9d4257). A few lines above, the out buffer size is checked to see if it is larger than zero by `ioctl_buffer_size_valid()`.\n\nSo, today, this is guaranteed elsewhere. If you want, I am happy to add the explicit check here where we need it.",
+      "parentUuid": "9d3320bb_74d03939",
+      "revId": "be297cdec9899872a9701f4ae8b0e700ddc1010f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3cf8835_b6481cd1",
         "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_tee.c",
         "patchSetId": 2
