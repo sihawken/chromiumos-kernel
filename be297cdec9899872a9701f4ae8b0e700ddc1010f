@@ -176,6 +176,24 @@
       "parentUuid": "b3cf8835_b6481cd1",
       "revId": "be297cdec9899872a9701f4ae8b0e700ddc1010f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "300d1cc5_0804c2fb",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_tee.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1550788
+      },
+      "writtenOn": "2025-09-30T19:23:49Z",
+      "side": 1,
+      "message": "I don\u0027t recall if they have chromium accounts.\n\n@Hasan/@Sachin, could one of you follow up with the MEI team on this?",
+      "parentUuid": "e4d1b73e_4d8c20ba",
+      "revId": "be297cdec9899872a9701f4ae8b0e700ddc1010f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
