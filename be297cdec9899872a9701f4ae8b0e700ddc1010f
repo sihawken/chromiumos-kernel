@@ -212,6 +212,24 @@
       "parentUuid": "e4d1b73e_4d8c20ba",
       "revId": "be297cdec9899872a9701f4ae8b0e700ddc1010f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aef1277_92170ea5",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_tee.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2025-10-01T17:11:06Z",
+      "side": 1,
+      "message": "Since this is not blocking and the other kernels share the same code, I\u0027ll resolve this for now and land the CL\u0027s.",
+      "parentUuid": "300d1cc5_0804c2fb",
+      "revId": "be297cdec9899872a9701f4ae8b0e700ddc1010f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
