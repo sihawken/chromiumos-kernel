@@ -16,6 +16,24 @@
       "message": "Is this your project? or you simply pick all relation train to factory branch?",
       "revId": "04369d4f5357285177b60c4b18e6392c547cebcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2007617_7dd4481b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-10-01T02:18:13Z",
+      "side": 1,
+      "message": "This is not our project, simply cherry-pick all related CLs to the factory branch. Thank.",
+      "parentUuid": "9a131c1b_5d41b8a5",
+      "revId": "04369d4f5357285177b60c4b18e6392c547cebcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
