@@ -16,6 +16,24 @@
       "message": "Irrelevant error:\n \n\"Unexpected error lines, 3/6: ERROR dhcpcd-script: [../libchrome-0.0.1/platform2/libchrome/dbus/object_proxy.cc:590] Failed to call method: org.chromium.flimflam.Manager.NotifyDHCPEvent: object_path\u003d /: org.freedesktop.DBus.Error.UnknownMethod: Method \\\"NotifyDHCPEvent\\\" with signature \\\"a{ss}\\\" on interface \\\"org.chromium.flimflam.Manager\\\" doesn\u0027t exist#012, ERROR dhcpcd-script: [../libchrome-0.0.1/platform2/libchrome/dbus/object_proxy.cc:590] Failed to call method: org.chromium.flimflam.Manager.NotifyDHCPEvent: object_path\u003d /: org.freedesktop.DBus.Error.UnknownMethod: Method \\\"NotifyDHCPEvent\\\" with signature \\\"a{ss}\\\" on interface \\\"org.chromium.flimflam.Manager\\\" doesn\u0027t exist#012, ERROR dhcpcd-script: [/build/amd64-generic/usr/include/brillo/dbus/dbus_method_invoker.h:114] CallMethodAndBlockWithTimeout(...): Domain\u003ddbus, Code\u003dorg.freedesktop.DBus.Error.UnknownMethod, Message\u003dError calling D-Bus method: org.chromium.flimflam.Manager.NotifyDHCPEvent: Method \\\"NotifyDHCPEvent\\\" with signature \\\"a{ss}\\\" on interface \\\"org.chromium.flimflam.Manager\\\" doesn\u0027t exist#012\"",
       "revId": "d97febdeb37795cfbbb5af25574f66a6fc79d7b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ba4ccb_ed0afcb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438826
+      },
+      "writtenOn": "2025-10-01T03:44:41Z",
+      "side": 1,
+      "message": "Hi Shawn, thank you!  \nIt seems this error is not directly related to this CL.",
+      "parentUuid": "7676e5e5_1f011335",
+      "revId": "d97febdeb37795cfbbb5af25574f66a6fc79d7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
