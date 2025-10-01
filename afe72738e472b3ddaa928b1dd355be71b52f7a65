@@ -33,6 +33,24 @@
       "message": "Hi Sirius,\nPlease help to add CL:6976027. Thanks!",
       "revId": "afe72738e472b3ddaa928b1dd355be71b52f7a65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "733ad1bf_528a6db4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 176
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-10-01T08:50:32Z",
+      "side": 1,
+      "message": "Hi pet, we don\u0027t add patches into ToT anymore. Please directly push your patch to latest codebase, thanks.",
+      "parentUuid": "459444d6_95c3ddb6",
+      "revId": "afe72738e472b3ddaa928b1dd355be71b52f7a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
