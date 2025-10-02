@@ -16,6 +16,24 @@
       "message": "Looks like the bulk of this change was brought it in with this patch:\n\n\u003e drm/sched: Convert the GPU scheduler to variable number of run-queues\n\u003e \n\u003e https://github.com/torvalds/linux/commit/56e449603f0ac580700621a356d35d5716a62ce5\n\nCan you try applying that first so we get the full change?\n\nAlternatively, let us know if that generates a huge amount of backporting making it more trouble than it\u0027s worth.",
       "revId": "3d5520e89ffd715dde2b1194f01d0490defc1f1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318d6053_9a3906aa",
+        "filename": "drivers/gpu/drm/scheduler/sched_entity.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2025-10-02T17:09:15Z",
+      "side": 1,
+      "message": "The commit message of this backport says\n\n```\nFixes: 56e449603f0a (\"drm/sched: Convert the GPU scheduler to variable number of run-queues\")\n```\n\nIf we don\u0027t have the offending commit, do we need this fix?",
+      "parentUuid": "ce2c8c51_e3597518",
+      "revId": "3d5520e89ffd715dde2b1194f01d0490defc1f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
