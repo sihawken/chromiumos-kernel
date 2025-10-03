@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb1a4a23_90e2be08",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-03T18:13:19Z",
+      "side": 1,
+      "message": "```suggestion\nCq-Depend: chrome-internal:8638776\n```",
+      "revId": "8743fb780b6bb526ce068c6cc36655c84e2b2b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
