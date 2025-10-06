@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ba5a1d_9dda576a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-10-06T11:55:24Z",
+      "side": 1,
+      "message": "Do we have devices that are powered by pre-skylake CPUs? Is it safe to disable this feature on those boards? // full disclosure, I have no idea what iTCO is",
+      "revId": "1f59d5cdd587c8f83aeaf55204ac3b133ce58d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
