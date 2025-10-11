@@ -232,6 +232,11 @@ static const struct mtk_disp_ccorr_data mt8183_ccorr_driver_data = {
 	.mandatory_ccorr = DDP_COMPONENT_CCORR0,
 };
 
+static const struct mtk_disp_ccorr_data mt8189_ccorr_driver_data = {
+	.matrix_bits = 11,
+	.mandatory_ccorr = DDP_COMPONENT_CCORR0,
+};
+
 static const struct mtk_disp_ccorr_data mt8192_ccorr_driver_data = {
 	.matrix_bits = 11,
 	.mandatory_ccorr = DDP_COMPONENT_CCORR0,
@@ -240,11 +245,6 @@ static const struct mtk_disp_ccorr_data mt8192_ccorr_driver_data = {
 static const struct mtk_disp_ccorr_data mt8196_ccorr_driver_data = {
 	.matrix_bits = 11,
 	.mandatory_ccorr = DDP_COMPONENT_CCORR0,
-};
-
-static const struct mtk_disp_ccorr_data mt8189_ccorr_driver_data = {
-	.matrix_bits = 11,
-	.mandatory_ccorr = DDP_COMPONENT_CCORR1,
 };
 
 static const struct of_device_id mtk_disp_ccorr_driver_dt_match[] = {
