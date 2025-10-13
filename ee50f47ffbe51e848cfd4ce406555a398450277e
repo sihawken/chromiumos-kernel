@@ -33,6 +33,23 @@
       "message": "Unrelease device.",
       "revId": "ee50f47ffbe51e848cfd4ce406555a398450277e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb1fce3b_090f9290",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-10-13T05:20:39Z",
+      "side": 1,
+      "message": "+Andy who is the R142 owner",
+      "revId": "ee50f47ffbe51e848cfd4ce406555a398450277e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
