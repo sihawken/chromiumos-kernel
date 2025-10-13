@@ -296,7 +296,7 @@ static const unsigned int mt8196_mtk_ddp_disp1_third[] = {
 static enum mtk_ddp_comp_id mt8189_mtk_ddp_main[] = {
 	DDP_COMPONENT_OVL0,
 	DDP_COMPONENT_RDMA0,
-	DDP_COMPONENT_COMP0_OUT_CB4,
+	DDP_COMPONENT_DSC0,
 	DDP_COMPONENT_DSI0,
 };
 
@@ -1018,6 +1018,8 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	  .data = (void *)MTK_DISP_DITHER },
 	{ .compatible = "mediatek,mt8183-disp-dither",
 	  .data = (void *)MTK_DISP_DITHER },
+	{.compatible = "mediatek,mt8189-disp-dsc",
+	 .data = (void *)MTK_DISP_DSC},
 	{ .compatible = "mediatek,mt8195-disp-dsc",
 	  .data = (void *)MTK_DISP_DSC },
 	{ .compatible = "mediatek,mt8196-disp-dsc",

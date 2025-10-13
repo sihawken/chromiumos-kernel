@@ -29,9 +29,13 @@
 #define MIPITX_PLL_CON4		0x003c
 #define RG_DSI_PLL_IBIAS		GENMASK(11, 10)
 #define MIPITX_PHY_SEL0		0x0040
+#define MIPITX_PHY_SEL0_VAL		0x65432101
 #define MIPITX_PHY_SEL1		0x0044
+#define MIPITX_PHY_SEL1_VAL		0x24210987
 #define MIPITX_PHY_SEL2		0x0048
+#define MIPITX_PHY_SEL2_VAL		0x68543102
 #define MIPITX_PHY_SEL3		0x004c
+#define MIPITX_PHY_SEL3_VAL		0x00000007
 
 #define MIPITX_D2P_RTCODE	0x0100
 #define MIPITX_D2_SW_CTL_EN	0x0144
@@ -76,10 +80,10 @@ static int mtk_mipi_tx_pll_enable(struct clk_hw *hw)
 		return -EINVAL;
 	}
 	if (mipi_tx->is_cphy) {
-		writel(0x65432101, base + MIPITX_PHY_SEL0);
-		writel(0x24210987, base + MIPITX_PHY_SEL1);
-		writel(0x68543102, base + MIPITX_PHY_SEL2);
-		writel(0x00000007, base + MIPITX_PHY_SEL3);
+		writel(MIPITX_PHY_SEL0_VAL, base + MIPITX_PHY_SEL0);
+		writel(MIPITX_PHY_SEL1_VAL, base + MIPITX_PHY_SEL1);
+		writel(MIPITX_PHY_SEL2_VAL, base + MIPITX_PHY_SEL2);
+		writel(MIPITX_PHY_SEL3_VAL, base + MIPITX_PHY_SEL3);
 	}
 	mtk_phy_clear_bits(base + MIPITX_PLL_CON4, RG_DSI_PLL_IBIAS);
 
