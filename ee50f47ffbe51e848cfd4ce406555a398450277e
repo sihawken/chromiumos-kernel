@@ -16,6 +16,23 @@
       "message": "The merge request had been approved in https://partnerissuetracker.corp.google.com/issues/447858031#comment12.",
       "revId": "ee50f47ffbe51e848cfd4ce406555a398450277e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f497d112_abb0a961",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-10-13T01:37:06Z",
+      "side": 1,
+      "message": "Unrelease device.",
+      "revId": "ee50f47ffbe51e848cfd4ce406555a398450277e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
