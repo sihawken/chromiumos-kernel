@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f1bac62_e147a327",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4310963
+      },
+      "writtenOn": "2025-10-14T12:18:23Z",
+      "side": 1,
+      "message": "Verified on lindar-rev3, lspci correctly shows device bound to intel_gna driver, and eglinfo runs without errors.",
+      "revId": "e4c71e2f7a39e2f39ac27130263f1ea48bb05833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
