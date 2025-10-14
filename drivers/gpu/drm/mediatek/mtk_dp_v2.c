@@ -4511,6 +4511,18 @@ static int mtk_dp_bridge_atomic_check_v2(struct drm_bridge *bridge,
 		    mtk_dp->mode[id].hdisplay, mtk_dp->mode[id].vdisplay,
 		    drm_mode_vrefresh(&mtk_dp->mode[id]), mtk_dp->mode[id].clock);
 
+	dev_err(mtk_dp->dev,
+		    "[DPTX] encoder[%d] mtk_dp_bridge_atomic_check_v2 SST dump timing info, clock:%d, "
+		    "hdisplay:%d, hsync_start:%d, hsync_end:%d, "
+		    "htotal:%d, hskew:%d, vdisplay:%d, "
+		    "vsync_start:%d, vsync_end:%d, vtotal:%d, "
+		    "vscan:%d, flags:%d\n",
+		    id, mtk_dp->mode[id].clock,
+		    mtk_dp->mode[id].hdisplay, mtk_dp->mode[id].hsync_start, mtk_dp->mode[id].hsync_end,
+		    mtk_dp->mode[id].htotal, mtk_dp->mode[id].hskew, mtk_dp->mode[id].vdisplay,
+		    mtk_dp->mode[id].vsync_start, mtk_dp->mode[id].vsync_end, mtk_dp->mode[id].vtotal,
+		    mtk_dp->mode[id].vscan, mtk_dp->mode[id].flags);
+
 	return 0;
 }
 
@@ -4611,6 +4623,18 @@ static void mtk_dp_bridge_atomic_enable_v2(struct drm_bridge *bridge,
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] bridge[%d] SST pattern_gen:%d, audio_enable:%d\n",
 		    id, mtk_dp->info[id].pattern_gen, mtk_dp->audio_enable);
+
+	dev_err(mtk_dp->dev,
+		    "[DPTX] encoder[%d] SST dump timing info, clock:%d, "
+		    "hdisplay:%d, hsync_start:%d, hsync_end:%d, "
+		    "htotal:%d, hskew:%d, vdisplay:%d, "
+		    "vsync_start:%d, vsync_end:%d, vtotal:%d, "
+		    "vscan:%d, flags:%d\n",
+		    id, mtk_dp->mode[id].clock,
+		    mtk_dp->mode[id].hdisplay, mtk_dp->mode[id].hsync_start, mtk_dp->mode[id].hsync_end,
+		    mtk_dp->mode[id].htotal, mtk_dp->mode[id].hskew, mtk_dp->mode[id].vdisplay,
+		    mtk_dp->mode[id].vsync_start, mtk_dp->mode[id].vsync_end, mtk_dp->mode[id].vtotal,
+		    mtk_dp->mode[id].vscan, mtk_dp->mode[id].flags);
 
 	mtk_dp_audio_update_plugged_status_v2(mtk_dp);
 
