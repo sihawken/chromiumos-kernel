@@ -984,32 +984,22 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 
 	dsi->data_rate = DIV_ROUND_UP_ULL(dsi->vm.pixelclock * bit_per_pixel,
 					  dsi->lanes);
+	if (dsi->dsc_enable) {
+			htotal = dsi->vm.hactive + dsi->vm.hfront_porch + dsi->vm.hback_porch + dsi->vm.hsync_len;
+			vtotal = dsi->vm.vactive + dsi->vm.vfront_porch + dsi->vm.vback_porch + dsi->vm.vsync_len;
+			frame_rate = DIV_ROUND_UP_ULL(dsi->vm.pixelclock, htotal * vtotal);
+			if (dsi->is_cphy)
+				frame_rate = frame_rate * 104 / 100;
+			dsi->vm.hactive = DIV_ROUND_UP_ULL(dsi->vm.hactive, 3);
+			htotal = dsi->vm.hactive + dsi->vm.hfront_porch + dsi->vm.hback_porch + dsi->vm.hsync_len;
+			dsi->vm.pixelclock = htotal * vtotal * frame_rate;
+	}
 	if (dsi->is_cphy)
 		dsi->data_rate = DIV_ROUND_UP_ULL(dsi->vm.pixelclock * bit_per_pixel * 7,
 					  dsi->lanes * 16);
 	else
 		dsi->data_rate = DIV_ROUND_UP_ULL(dsi->vm.pixelclock * bit_per_pixel,
 					  dsi->lanes);
-		if (dsi->dsc_enable) {
-			htotal = dsi->vm.hactive + dsi->vm.hfront_porch + dsi->vm.hback_porch + dsi->vm.hsync_len;
-			vtotal = dsi->vm.vactive + dsi->vm.vfront_porch + dsi->vm.vback_porch + dsi->vm.vsync_len;
-			frame_rate = DIV_ROUND_UP_ULL(dsi->vm.pixelclock, htotal * vtotal);
-			if (dsi->is_cphy)
-				frame_rate = frame_rate * 104 / 100;
-			pr_info("bincai frame_rate = %d\n", frame_rate);
-			dsi->vm.hactive = DIV_ROUND_UP_ULL(dsi->vm.hactive, 3);
-			htotal = dsi->vm.hactive + dsi->vm.hfront_porch + dsi->vm.hback_porch + dsi->vm.hsync_len;
-			pr_info("pixelclcok=%lu\n", dsi->vm.pixelclock);
-			dsi->vm.pixelclock = htotal * vtotal * frame_rate;
-			pr_info("pixelclcok=%lu\n", dsi->vm.pixelclock);
-			if (dsi->is_cphy)
-				dsi->data_rate = DIV_ROUND_UP_ULL(dsi->vm.pixelclock * bit_per_pixel * 7,
-						dsi->lanes * 16);
-			else
-				dsi->data_rate = DIV_ROUND_UP_ULL(dsi->vm.pixelclock * bit_per_pixel,
-						dsi->lanes);
-			pr_info("bincai %s %d datarate %d\n", __func__, __LINE__, dsi->data_rate);
-	}
 	pm_runtime_get_sync(dsi->host.dev);
 	ret = clk_set_rate(dsi->hs_clk, dsi->data_rate);
 	if (ret < 0) {
@@ -1196,6 +1186,7 @@ mtk_dsi_bridge_mode_valid(struct drm_bridge *bridge,
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
 	int bpp;
+	u32 max_linkrate_kbps;
 
 	bpp = mipi_dsi_pixel_format_to_bpp(dsi->format);
 	if (bpp < 0)
@@ -1205,8 +1196,11 @@ mtk_dsi_bridge_mode_valid(struct drm_bridge *bridge,
 		return MODE_BAD_HVALUE;
 	if (mode->vdisplay > 2560)
 		return MODE_BAD_VVALUE;
-
-	if (mode->clock * bpp / dsi->lanes > dsi->driver_data->max_linkrate_kbps)
+	if (dsi->dsc_config && dsi->dsc_config->dsc_version_major == 1)
+		max_linkrate_kbps = dsi->driver_data->max_linkrate_kbps * 3;
+	else
+		max_linkrate_kbps = dsi->driver_data->max_linkrate_kbps;
+	if (mode->clock * bpp / dsi->lanes > max_linkrate_kbps)
 		return MODE_CLOCK_HIGH;
 
 	return MODE_OK;
