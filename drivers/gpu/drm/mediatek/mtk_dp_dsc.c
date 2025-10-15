@@ -103,9 +103,17 @@
 #define DSC_READ_WORKING			BIT(2)
 #define DISP_REG_DSC1_OFFSET		0x0400
 
+enum {
+	MTK_DSC_SOC_TYPE_NONE  = 0,
+	MTK_DSC_SOC_TYPE_MT8189,
+	MTK_DSC_SOC_TYPE_MT8195,
+	MTK_DSC_SOC_TYPE_MT8196,
+};
+
 struct mtk_dsc_data {
 	u32 max_clock_khz;
 	bool dsc_bypass_enable;
+	u32 version;
 };
 
 struct mtk_dsc {
@@ -184,11 +192,11 @@ void mtk_dsc_config(struct device *dev, unsigned int w, unsigned int h,
 	unsigned int bp_enable;
 	unsigned int slice_mode;
 	unsigned int rgb_swap = 0;
-	unsigned int dsc_cfg = 0x22;
-	int k;
+	unsigned int dsc_cfg = 0xb687d82b;
 
+	if (dsc->data->version == MTK_DSC_SOC_TYPE_MT8189)
+		dsc_cfg = 0x22;
 	dev_info(dsc->dev, "w:%d, h:%d, compression_enable:%d\n", w, h, dsc->compression_enable);
-	pr_info("bincai %s %d\n", __func__, __LINE__);
 
 	if(dsc->data->dsc_bypass_enable) {
 		mtk_dsc_write_mask(dsc, DISP_REG_DSC_CON, DSC_BYPASS , DSC_BYPASS);
@@ -204,7 +212,6 @@ void mtk_dsc_config(struct device *dev, unsigned int w, unsigned int h,
 		mtk_dsc_write_mask(dsc, DISP_REG_DSC_PIC_H, h, GENMASK(15, 0));
 		return;
 	}
-	pr_info("bincai %s %d\n", __func__, __LINE__);
 	bp_enable = dsc->dsc_cfg.block_pred_enable ? 1 : 0;
 	slice_mode = dsc->dsc_cfg.pic_width / dsc->dsc_cfg.slice_width - 1;
 	pic_group_width = (dsc->dsc_cfg.pic_width + 2) / 3;
@@ -222,19 +229,21 @@ void mtk_dsc_config(struct device *dev, unsigned int w, unsigned int h,
 	mtk_dsc_write_mask(dsc, DISP_REG_DSC_CON, 0, DSC_IN_SRC_SEL);
 	mtk_dsc_write_mask(dsc, DISP_REG_DSC_CON, 0, DSC_BYPASS);
 	mtk_dsc_write_mask(dsc, DISP_REG_DSC_CON, 0, DSC_RELAY);
-	mtk_dsc_write_mask(dsc, DISP_REG_DSC_CON, 0, DSC_PT_MEM_EN);
-	mtk_dsc_write_mask(dsc, DISP_REG_DSC_CON, 0, DSC_EMPTY_FLAG_SEL);
-	mtk_dsc_write_mask(dsc, DISP_REG_DSC_CON, DSC_UFOE_SEL, DSC_UFOE_SEL);
-	mtk_dsc_write_mask(dsc, DISP_REG_DSC_CON, 0,
-		DSC_ZERO_FIFO_STALL_DISABLE);
+	if (dsc->data->version != MTK_DSC_SOC_TYPE_MT8189) {
+		mtk_dsc_write_mask(dsc, DISP_REG_DSC_CON, DSC_PT_MEM_EN, DSC_PT_MEM_EN);
+		mtk_dsc_write_mask(dsc, DISP_REG_DSC_CON, DSC_EMPTY_FLAG_ALWAYS_LOW, DSC_EMPTY_FLAG_SEL);
+		mtk_dsc_write_mask(dsc, DISP_REG_DSC_CON, DSC_UFOE_SEL, DSC_UFOE_SEL);
+		mtk_dsc_write_mask(dsc, DISP_REG_DSC_CON, DSC_ZERO_FIFO_STALL_DISABLE,
+			DSC_ZERO_FIFO_STALL_DISABLE);
 
-	mtk_dsc_write_mask(dsc, DISP_REG_DSC_INTEN, 0, DSC_INTEN_SEL);
+		mtk_dsc_write_mask(dsc, DISP_REG_DSC_INTEN, 0x7F, DSC_INTEN_SEL);
 
-	//mtk_dsc_write_mask(dsc, DISP_REG_DSC_INTACK, DSC_INTACK_BUF_UNDERFLOW, DSC_INTACK_SEL);
+		mtk_dsc_write_mask(dsc, DISP_REG_DSC_INTACK, DSC_INTACK_BUF_UNDERFLOW, DSC_INTACK_SEL);
 
-	//mtk_dsc_write_mask(dsc, DISP_REG_DSC_INTACK, DSC_INTACK_BUF_UNDERFLOW, DSC_INTACK_SEL);
+		mtk_dsc_write_mask(dsc, DISP_REG_DSC_INTACK, DSC_INTACK_BUF_UNDERFLOW, DSC_INTACK_SEL);
 
-	//mtk_dsc_write(dsc, DISP_REG_DSC_SPR, 0x0);
+		mtk_dsc_write(dsc, DISP_REG_DSC_SPR, 0x0);
+	}
 
 	mtk_dsc_write_mask(dsc, DISP_REG_DSC_PIC_W, w, GENMASK(15, 0));
 	mtk_dsc_write_mask(dsc, DISP_REG_DSC_PIC_W, (pic_group_width - 1) << 16, GENMASK(31, 16));
@@ -272,9 +281,12 @@ void mtk_dsc_config(struct device *dev, unsigned int w, unsigned int h,
 	mtk_dsc_write_mask(dsc, DISP_REG_DSC_PIC_PRE_PAD_SIZE, h, DSC_PIC_PREPAD_HEIGHT_SEL);
 	mtk_dsc_write_mask(dsc, DISP_REG_DSC_PIC_PRE_PAD_SIZE, w << 16, DSC_PIC_PREPAD_WIDTH_SEL);
 
-	//mtk_dsc_write_mask(dsc, DISP_REG_DSC_DBG_CON, BIT(9), BIT(9));
+	mtk_dsc_write_mask(dsc, DISP_REG_DSC_DBG_CON, BIT(9), BIT(9));
 
-	mtk_dsc_write(dsc, DISP_REG_DSC_OBUF, 0x7c1);
+	if (dsc->data->version == MTK_DSC_SOC_TYPE_MT8189)
+		mtk_dsc_write(dsc, DISP_REG_DSC_OBUF, 0x7c1);
+	else
+		mtk_dsc_write(dsc, DISP_REG_DSC_OBUF, 0x410);
 
 	mtk_dsc_write_mask(dsc, DISP_REG_DSC_PPS0, (dsc->dsc_cfg.line_buf_depth == 0) ?
 		0x9 : dsc->dsc_cfg.line_buf_depth, GENMASK(3, 0));
@@ -410,13 +422,6 @@ void mtk_dsc_config(struct device *dev, unsigned int w, unsigned int h,
 	else
 		dev_info(dev, "wrong version minor:%d", dsc->dsc_cfg.dsc_version_minor);
 
-	for(k = 0; k < 0x230; k += 16) {
-		pr_info("dsc_reg 0x%04x: 0x%08x 0x%08x 0x%08x 0x%08x\n", k,
-			mtk_dsc_read(dsc, k),
-			mtk_dsc_read(dsc, k + 0x4),
-			mtk_dsc_read(dsc, k + 0x8),
-			mtk_dsc_read(dsc, k + 0xc));
-	}
 }
 
 int mtk_dsc_clk_enable(struct device *dev)
@@ -509,21 +514,28 @@ static int mtk_dsc_remove(struct platform_device *pdev)
 	return 0;
 }
 
+static const struct mtk_dsc_data mt8189_dsc_driver_conf = {
+	.max_clock_khz = 600000,
+	.version = MTK_DSC_SOC_TYPE_MT8189,
+};
+
 static const struct mtk_dsc_data mt8195_dsc_driver_conf = {
 	.max_clock_khz = 600000,
 	.dsc_bypass_enable = true,
+	.version = MTK_DSC_SOC_TYPE_MT8195,
 };
 
 static const struct mtk_dsc_data mt8196_dsc_driver_conf = {
 	.max_clock_khz = 600000,
+	.version = MTK_DSC_SOC_TYPE_MT8196,
 };
 
 static const struct of_device_id mtk_dsc_driver_dt_match[] = {
+	{ .compatible = "mediatek,mt8189-disp-dsc",
+	  .data = &mt8189_dsc_driver_conf},
 	{ .compatible = "mediatek,mt8195-disp-dsc",
 	  .data = &mt8195_dsc_driver_conf},
 	{ .compatible = "mediatek,mt8196-disp-dsc",
-	  .data = &mt8196_dsc_driver_conf},
-	{ .compatible = "mediatek,mt8189-disp-dsc",
 	  .data = &mt8196_dsc_driver_conf},
 	{},
 };
