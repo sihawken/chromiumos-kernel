@@ -549,3 +549,7 @@
 &xhci2 {
 	vbus-supply = <&mt6359_vpa_buck_reg>;
 };
+
+&u2port0 {
+	mediatek,pre-emphasis = <3>;
+};
