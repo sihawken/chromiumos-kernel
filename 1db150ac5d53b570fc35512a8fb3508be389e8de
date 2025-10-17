@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26c92f95_1870fced",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-17T11:00:21Z",
+      "side": 1,
+      "message": "Why is this not in padme display tot (CL:7037511)",
+      "revId": "1db150ac5d53b570fc35512a8fb3508be389e8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ae65f2b_75cebe7f",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
         "patchSetId": 1
