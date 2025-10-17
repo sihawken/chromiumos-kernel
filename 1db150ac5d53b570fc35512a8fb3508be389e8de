@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ae65f2b_75cebe7f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-17T10:59:35Z",
+      "side": 1,
+      "message": "mediatek specific property should have mediatek prefix.",
+      "revId": "1db150ac5d53b570fc35512a8fb3508be389e8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f415a8_35c3f62f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-17T10:59:35Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tenable-gpios \u003d \u003c\u0026pio 25 GPIO_ACTIVE_HIGH\u003e;\n```",
+      "revId": "1db150ac5d53b570fc35512a8fb3508be389e8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22d9cb52_870e2819",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-17T10:59:35Z",
+      "side": 1,
+      "message": "I don\u0027t found where this property is parsed",
+      "revId": "1db150ac5d53b570fc35512a8fb3508be389e8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10270a8e_472cbc50",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-17T10:59:35Z",
+      "side": 1,
+      "message": "Move this node right below `\u0026disp_dvo0` node",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 2
+      },
+      "revId": "1db150ac5d53b570fc35512a8fb3508be389e8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46cd50ee_1e715408",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-17T10:59:35Z",
+      "side": 1,
+      "message": "Do you really need to delete this property? I think disable the parent it\u0027s enough",
+      "range": {
+        "startLine": 158,
+        "startChar": 1,
+        "endLine": 164,
+        "endChar": 3
+      },
+      "revId": "1db150ac5d53b570fc35512a8fb3508be389e8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f7a4c98_13c82a32",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-17T10:59:35Z",
+      "side": 1,
+      "message": "mediatek specific property should have `mediatek` prefix.",
+      "range": {
+        "startLine": 281,
+        "startChar": 1,
+        "endLine": 282,
+        "endChar": 17
+      },
+      "revId": "1db150ac5d53b570fc35512a8fb3508be389e8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
