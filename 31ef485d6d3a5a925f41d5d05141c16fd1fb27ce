@@ -50,6 +50,24 @@
       "message": "it is better to use `dsi-main `",
       "revId": "31ef485d6d3a5a925f41d5d05141c16fd1fb27ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3caed1ef_6e656960",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1377,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-17T09:42:47Z",
+      "side": 1,
+      "message": "No, mediatek specific property should have `mediatek` prefix. However, by looking at the implementation, I would prefer to add another compatible to bind the differencent platform data. @treapking@chromium.org What do you think?",
+      "parentUuid": "c314a1eb_dff732c1",
+      "revId": "31ef485d6d3a5a925f41d5d05141c16fd1fb27ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
