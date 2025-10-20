@@ -227,7 +227,7 @@ void mtk_dsc_config(struct device *dev, unsigned int w, unsigned int h,
 		mtk_dsc_write_mask(dsc, DISP_REG_DSC_CON, DSC_EMPTY_FLAG_ALWAYS_LOW, DSC_EMPTY_FLAG_SEL);
 		mtk_dsc_write_mask(dsc, DISP_REG_DSC_CON, DSC_UFOE_SEL, DSC_UFOE_SEL);
 		mtk_dsc_write_mask(dsc, DISP_REG_DSC_CON, DSC_ZERO_FIFO_STALL_DISABLE,
-			DSC_ZERO_FIFO_STALL_DISABLE);
+				   DSC_ZERO_FIFO_STALL_DISABLE);
 
 		mtk_dsc_write_mask(dsc, DISP_REG_DSC_INTEN, 0x7F, DSC_INTEN_SEL);
 
@@ -414,7 +414,6 @@ void mtk_dsc_config(struct device *dev, unsigned int w, unsigned int h,
 		mtk_dsc_write(dsc, DISP_REG_DSC_SHADOW, 0x40);
 	else
 		dev_dbg(dev, "wrong version minor:%d", dsc->dsc_cfg.dsc_version_minor);
-
 }
 
 int mtk_dsc_clk_enable(struct device *dev)
