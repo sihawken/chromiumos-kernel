@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15096924_44e9d9b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-10-20T02:27:57Z",
+      "side": 1,
+      "message": "I have modified the property to mediatek,dsi-main",
+      "parentUuid": "63ceaf4e_af189d66",
+      "revId": "31ef485d6d3a5a925f41d5d05141c16fd1fb27ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65ee69b5_f52ee0e9",
         "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2025-10-17T08:24:28Z",
       "side": 1,
       "message": "should we handle `num_conn_routes1` case?",
+      "revId": "31ef485d6d3a5a925f41d5d05141c16fd1fb27ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3bd59f3_52a0dd15",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1823,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-10-20T02:27:57Z",
+      "side": 1,
+      "message": "now do not handle, use num_conn_routes and will modify the value for num_conn_routes1.\n\nif (priv-\u003edsi_main) {\n\t\t\t\t\tconn_routes \u003d subsys_priv-\u003edata-\u003econn_routes1;\n\t\t\t\t\tnum_conn_routes \u003d subsys_priv-\u003edata-\u003enum_conn_routes1;\n\t\t\t\t}",
+      "parentUuid": "65ee69b5_f52ee0e9",
       "revId": "31ef485d6d3a5a925f41d5d05141c16fd1fb27ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
