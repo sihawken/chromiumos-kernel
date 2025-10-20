@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d3f9fb_aaea06f1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-20T07:11:17Z",
+      "side": 1,
+      "message": "The `en_` prefix means it\u0027s an enable pin. For a regulator, you don\u0027t need such prefix.\n\n```suggestion\n\tpp5800_mipi_disp: pp5800-mipi-disp {\n```\n\nAlso, I\u0027m confused by their names. Why is this regulator named after `pp5800` but the enable pin is named `pp6000`? What is the voltage of this power rail?",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "20c3cf87bdfceadc8aa3e629351ddec406df718b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a7d206_45731a65",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-20T07:11:17Z",
+      "side": 1,
+      "message": "Should we also disable `ap_i2c_hdmi`?",
+      "revId": "20c3cf87bdfceadc8aa3e629351ddec406df718b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
