@@ -16,6 +16,24 @@
       "message": "Does this depend on the temporary ilitek driver (CL:7060952)?",
       "revId": "d6e323f7c65b7edd65dfa042a9e29dfacde25bf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c841ee8c_9f4c2ce2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-10-21T11:47:57Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "d72741fb_c8bf0e49",
+      "revId": "d6e323f7c65b7edd65dfa042a9e29dfacde25bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
