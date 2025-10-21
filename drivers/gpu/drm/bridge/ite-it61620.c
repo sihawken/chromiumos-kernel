@@ -80,6 +80,8 @@
 #define RX_REG_HTOTAL_H 0x49
 
 #define RX_REG_SELDCLK 0x24
+#define DCLK_MASK 0x1C
+#define DCLK_SEL_CONT 0x04
 #define RX_REG_VFP_L 0x3A
 #define RX_REG_VFP_H 0x3B
 #define RX_REG_VSW_L 0x3C
@@ -237,6 +239,7 @@
 #define TX_REG_EN_AUDIO 0xBB
 #define TX_REG_AUD_FIFO1 0xBC
 #define TX_REG_AUD_FIFO2 0xBD
+#define TX_REG_AUD_CTS 0x1BC
 #define TX_REG_AUD_STS1 0x1F0
 #define B_EN_AUD_NLPCM BIT(1)
 #define TX_REG_AUD_STS2 0x1F3
@@ -286,7 +289,11 @@
 #define B_AVI_RP BIT(1)
 #define B_EN_AUD BIT(2)
 #define B_EN_AUD_RP BIT(3)
+#define B_EN_VSIF BIT(6)
+#define B_EN_VSIF_RP BIT(7)
 #define TX_REG_EN_PKT2 0x1C0
+#define B_EN_NULL BIT(0)
+#define B_NULL_RP BIT(1)
 #define B_EN_GEN BIT(4)
 #define B_GEN_RP BIT(5)
 
@@ -340,6 +347,16 @@
 #define TX_REG_AUDINFO_DB09 0x1E8
 #define TX_REG_AUDINFO_DB10 0x1E9
 
+#define TX_REG_NULLPKT_HB00 0x310
+#define TX_REG_NULLPKT_HB01 0x311
+#define TX_REG_NULLPKT_HB02 0x312
+#define TX_REG_NULLPKT_PB00 0x314
+#define TX_REG_NULLPKT_PB27 0x32F
+
+#define TX_REG_VSIFPKT_HB02 0x37E
+#define TX_REG_VSIFPKT_PB00 0x380
+#define TX_REG_VSIFPKT_PB01 0x381
+
 #define TX_REG_SSC_PD 0x211
 
 #define TX_REG_TXPLL_CTRL 0x218
@@ -389,6 +406,10 @@
 #define TX_REG_AUDPKT_N_1 0x3AC
 #define TX_REG_AUDPKT_N_2 0x3AD
 
+#define TX_REG_AUDPKT_CTS_0 0x3A8
+#define TX_REG_AUDPKT_CTS_1 0x3A9
+#define TX_REG_AUDPKT_CTS_2 0x3AA
+
 #define SOFT_DDC_TIMEOUT_MS 100
 #define HDCP_KSV_LIST_TIMEOUT_MS 5000
 
@@ -397,6 +418,10 @@
 
 #define HI_BYTE(x) (((x) >> 8) & 0xFF)
 #define LO_BYTE(x) ((x) & 0xFF)
+
+#define D2V_H_LIMIT		1920
+#define D2V_HTOTAL_LIMIT	4272
+#define D2V_HTOTAL_CONS		2880
 
 enum video_state {
 	it61620_VIDEO_OFF = 0x00,
@@ -416,7 +441,6 @@ enum it61620_audio_select {
 
 enum it61620_audio_word_length {
 	WORD_LENGTH_16BIT = 0x0,
-	WORD_LENGTH_18BIT = 0x1,
 	WORD_LENGTH_20BIT = 0x2,
 	WORD_LENGTH_24BIT = 0x3,
 };
@@ -424,12 +448,12 @@ enum it61620_audio_word_length {
 enum it61620_audio_sample_rate {
 	SAMPLE_RATE_32K = 0x3,
 	SAMPLE_RATE_48K = 0x2,
-	SAMPLE_RATE_64K = 0xB,
-	SAMPLE_RATE_96K = 0xA,
-	SAMPLE_RATE_192K = 0xE,
+	SAMPLE_RATE_64K = 0xb,
+	SAMPLE_RATE_96K = 0xa,
+	SAMPLE_RATE_192K = 0xe,
 	SAMPLE_RATE_44_1K = 0x0,
 	SAMPLE_RATE_88_2K = 0x8,
-	SAMPLE_RATE_176_4K = 0xC,
+	SAMPLE_RATE_176_4K = 0xc,
 };
 
 enum it61620_audio_type {
@@ -445,8 +469,7 @@ struct it6162_chip_info {
 struct it61620_audio {
 	enum it61620_audio_select select;
 	enum it61620_audio_type type;
-	enum it61620_audio_sample_rate sample_rate;
-	u8 word_length;
+	unsigned int sample_rate;
 	u8 channel_count;
 	u8 audfmt;
 	unsigned int audio_enable;
@@ -509,7 +532,6 @@ struct it61620 {
 	struct mutex ddc_lock;
 
 	enum video_state video_state;
-	struct hdmi_avi_infoframe avi_info;
 
 	struct it61620_audio audio_config;
 
@@ -518,13 +540,13 @@ struct it61620 {
 
 	struct it61620_mipirx mipirx_config;
 
-	struct videomode vm;
-
 	struct platform_device *audio_pdev;
 	hdmi_codec_plugged_cb plugged_cb;
 	struct device *codec_dev;
 
 	struct i2c_adapter ddc;
+
+	unsigned long tmds_char_rate;
 
 	enum hdcp_state hdcp_state;
 	u8 sha1_input[HDCP_SHA1_FIFO_LEN];
@@ -580,7 +602,7 @@ static const struct regmap_config it61620_tx_regmap_config = {
 	.volatile_table = &it61620_tx_volatile_table,
 	.ranges = it61620_tx_regmap_ranges,
 	.num_ranges = ARRAY_SIZE(it61620_tx_regmap_ranges),
-	.max_register = 0x3FF,
+	.max_register = 0x3ff,
 	.cache_type = REGCACHE_NONE,
 };
 
@@ -611,7 +633,7 @@ static const struct regmap_config it61620_mipi_regmap_config = {
 	.volatile_table = &it61620_mipirx_volatile_table,
 	.ranges = it61620_mipirx_regmap_ranges,
 	.num_ranges = ARRAY_SIZE(it61620_mipirx_regmap_ranges),
-	.max_register = 0x1FF,
+	.max_register = 0x1ff,
 	.cache_type = REGCACHE_NONE,
 };
 
@@ -793,15 +815,15 @@ static void it61620_mipi_reset(struct it61620 *it61620)
 	it61620_mipi_d2p_reset(it61620);
 
 	it61620_mipi_reg_write(it61620, RX_REG_HS_CTRL, 0x93);
-	it61620_mipi_reg_write(it61620, RX_REG_LP_CTRL, 0x0C);
+	it61620_mipi_reg_write(it61620, RX_REG_LP_CTRL, 0x0c);
 	it61620_mipi_reg_write(it61620, RX_REG_AUTO_SYNC, 0x01);
-	it61620_mipi_reg_write(it61620, RX_REG_MV_MAX, 0x0F);
+	it61620_mipi_reg_write(it61620, RX_REG_MV_MAX, 0x0f);
 	it61620_mipi_reg_write(it61620, RX_REG_FORCE_M, B_FORCE_MHT_STB);
 
-	it61620_mipi_reg_write(it61620, RX_REG_MIPI_CTRL01, 0x2C);
+	it61620_mipi_reg_write(it61620, RX_REG_MIPI_CTRL01, 0x2c);
 	it61620_mipi_reg_write(it61620, RX_REG_AUTO_D2P_RESET, 0x13);
 	it61620_mipi_reg_write(it61620, RX_REG_D2P_CTRL, 0x28);
-	it61620_mipi_reg_write(it61620, RX_REG_TUNEOPT, 0x9C);
+	it61620_mipi_reg_write(it61620, RX_REG_TUNEOPT, 0x9c);
 
 	it61620_mipi_reg_set(it61620, RX_REG_CLK_CTRL, 0x30, 0x20);
 
@@ -809,7 +831,7 @@ static void it61620_mipi_reset(struct it61620 *it61620)
 		it61620_mipi_reg_write(it61620, RX_REG_TUNETHRE, 0x02);
 		it61620_mipi_reg_write(it61620, RX_REG_AUTO_D2P_RESET, 0x83);
 		it61620_mipi_reg_set(it61620, RX_REG_FORCE_M, B_FORCE_MVT_STB, B_FORCE_MVT_STB);
-		it61620_mipi_reg_set(it61620, RX_REG_SYNC_NUM, 0xF7, 0x44);
+		it61620_mipi_reg_set(it61620, RX_REG_SYNC_NUM, 0xf7, 0x44);
 		it61620_mipi_reg_set(it61620, RX_REG_BSP_SEL, 0x03, 0x02);
 		it61620_mipi_reg_set(it61620, RX_REG_PWD_CTRL, 0x24, 0x24);
 		it61620_mipi_reg_set(it61620, RX_REG_ENVRR, 0x01, 0x00);
@@ -820,7 +842,7 @@ static void it61620_mipi_reset(struct it61620 *it61620)
 	      (mipirx->pn_swap ? B_MIPI_PN_SWAP : 0x00) |
 	      (mipirx->lane_swap ? B_MIPI_LANE_SWAP : 0x00);
 
-	it61620_mipi_reg_set(it61620, RX_REG_MIPI_CONFIG, 0x0F, val);
+	it61620_mipi_reg_set(it61620, RX_REG_MIPI_CONFIG, 0x0f, val);
 
 	it61620_mipi_reset_video(it61620);
 }
@@ -858,53 +880,53 @@ static void it61620_mipi_irq_handler(struct it61620 *it61620)
 		it61620_mipi_video_change_irq(it61620);
 }
 
-static void it61620_mipi_set_d2v_video_timing(struct it61620 *it61620)
+static void it61620_mipi_set_d2v_video_timing(struct it61620 *it61620,
+					      struct drm_display_mode *mode)
 {
-	u8 seldckval;
+	struct videomode vm;
 	u8 d2vffrd_adr_dly;
 	u32 htotal, hfp, hsw, hbp, hdew;
 	u32 vfp, vsw, vbp, vdew;
 	u32 clock;
 	bool hpol_high = false, vpol_high = false;
-	struct videomode *vm = &it61620->vm;
 
-	it61620_show_drm_video_mode(it61620, &it61620->vm);
+	drm_display_mode_to_videomode(mode, &vm);
+	it61620_show_drm_video_mode(it61620, &vm);
 
-	if (vm->flags & DISPLAY_FLAGS_HSYNC_HIGH)
+	/*
+	 * Keep the video pixel clock for later N/CTS calculation and
+	 * HDMI AFE configuration
+	 */
+	it61620->tmds_char_rate = vm.pixelclock;
+	drm_dbg(it61620->drm, "tmds_char_rate = %lukhz\n",
+		it61620->tmds_char_rate / 1000);
+
+	if (vm.flags & DISPLAY_FLAGS_HSYNC_HIGH)
 		hpol_high = true;
 
-	if (vm->flags & DISPLAY_FLAGS_VSYNC_HIGH)
+	if (vm.flags & DISPLAY_FLAGS_VSYNC_HIGH)
 		vpol_high = true;
 
-	clock = vm->pixelclock / 1000;
-	hdew = vm->hactive;
+	clock = vm.pixelclock / 1000;
+	hdew = vm.hactive;
 
-	hfp = vm->hfront_porch;
-	hsw = vm->hsync_len;
-	hbp = vm->hback_porch;
-	htotal = vm->hactive + vm->hfront_porch + vm->hsync_len +
-		 vm->hback_porch;
+	hfp = vm.hfront_porch;
+	hsw = vm.hsync_len;
+	hbp = vm.hback_porch;
+	htotal = vm.hactive + vm.hfront_porch + vm.hsync_len +
+		 vm.hback_porch;
 
-	vdew = vm->vactive;
-	vfp = vm->vfront_porch;
-	vsw = vm->vsync_len;
-	vbp = vm->vback_porch;
+	vdew = vm.vactive;
+	vfp = vm.vfront_porch;
+	vsw = vm.vsync_len;
+	vbp = vm.vback_porch;
 
-	if (it61620->dev_ver != DEV_VERSION_A0) {
-		if (it61620->dev_ver == DEV_VERSION_C0) {
-			seldckval = 0x04;
-		} else {
-			if (clock > 270000)
-				seldckval = 0x0C;
-			else
-				seldckval = 0x18;
-		}
-		it61620_mipi_reg_set(it61620, RX_REG_SELDCLK, 0x1C, seldckval);
-	}
+	if (it61620->dev_ver != DEV_VERSION_A0)
+		it61620_mipi_reg_set(it61620, RX_REG_SELDCLK, DCLK_MASK, DCLK_SEL_CONT);
 
-	if (hdew > 1920) {
-		if (htotal < 4272) {
-			d2vffrd_adr_dly = abs(htotal - 2880) / 24;
+	if (hdew > D2V_H_LIMIT) {
+		if (htotal < D2V_HTOTAL_LIMIT) {
+			d2vffrd_adr_dly = abs(htotal - D2V_HTOTAL_CONS) / 24;
 			it61620_mipi_reg_write(it61620, RX_REG_DSC_VFRD, d2vffrd_adr_dly);
 		} else {
 			it61620_mipi_reg_write(it61620, RX_REG_DSC_VFRD, 0x50);
@@ -962,8 +984,8 @@ static void it61620_mipi_set_d2v_video_timing(struct it61620 *it61620)
 		it61620_hdmi_reg_write(it61620, TX_REG_PG_DEW_L, LO_BYTE(hdew));
 		it61620_hdmi_reg_write(it61620, TX_REG_PG_DEW_H, HI_BYTE(hdew));
 
-		it61620_hdmi_reg_write(it61620, TX_REG_PG_HVR2_L, 0xFF);
-		it61620_hdmi_reg_write(it61620, TX_REG_PG_HVR2_H, 0x0F);
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_HVR2_L, 0xff);
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_HVR2_H, 0x0f);
 
 		it61620_hdmi_reg_write(it61620, TX_REG_PG_VFP_L, LO_BYTE(vfp));
 		it61620_hdmi_reg_write(it61620, TX_REG_PG_VFP_H, HI_BYTE(vfp));
@@ -977,8 +999,8 @@ static void it61620_mipi_set_d2v_video_timing(struct it61620 *it61620)
 		it61620_hdmi_reg_write(it61620, TX_REG_PG_VDEW_L, LO_BYTE(vdew));
 		it61620_hdmi_reg_write(it61620, TX_REG_PG_HDEW_H, HI_BYTE(vdew));
 
-		it61620_hdmi_reg_write(it61620, TX_REG_PG_VFP2_L, 0xFF);
-		it61620_hdmi_reg_write(it61620, TX_REG_PG_VFP2_H, 0x0F);
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_VFP2_L, 0xff);
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_VFP2_H, 0x0f);
 
 		it61620_hdmi_reg_set(it61620, TX_REG_PG_POL, 0x07,
 				     ((vpol_high) << 1) | (hpol_high));
@@ -993,11 +1015,11 @@ static void it61620_mipi_set_d2v_video_timing(struct it61620 *it61620)
 
 static void it61620_hdmi_reset(struct it61620 *it61620)
 {
-	it61620_hdmi_reg_set(it61620, TX_REG_RESET_1_CTRL, 0x7E, 0x7E);
+	it61620_hdmi_reg_set(it61620, TX_REG_RESET_1_CTRL, 0x7e, 0x7e);
 	it61620_hdmi_reg_set(it61620, TX_REG_RESET_2_CTRL, 0x36, 0x36);
 	usleep_range(1000, 2000);
 
-	it61620_hdmi_reg_set(it61620, TX_REG_RESET_1_CTRL, 0x1F, 0x00);
+	it61620_hdmi_reg_set(it61620, TX_REG_RESET_1_CTRL, 0x1f, 0x00);
 	usleep_range(1000, 2000);
 	it61620_hdmi_reg_set(it61620, TX_REG_RESET_1_CTRL, 0x40, 0x00);
 
@@ -1035,7 +1057,7 @@ static void it61620_hdmi_reset(struct it61620 *it61620)
 	it61620_hdmi_reg_write(it61620, TX_REG_HPD_CONFIG, 0x06);
 	usleep_range(1000, 2000);
 
-	it61620_hdmi_reg_write(it61620, TX_REG_VD_CTRL2, 0x2E);
+	it61620_hdmi_reg_write(it61620, TX_REG_VD_CTRL2, 0x2e);
 	it61620_hdmi_reg_write(it61620, TX_REG_HDMI_CTRL1, 0x30);
 
 	it61620_hdmi_reg_write(it61620, TX_REG_HDMI_CTRL2, 0x04);
@@ -1050,7 +1072,7 @@ static void it61620_hdmi_poweron(struct it61620 *it61620)
 	it61620_hdmi_reg_set(it61620, TX_REG_TXPLL_CTRL, 0xc6, 0x84);
 	it61620_hdmi_reg_set(it61620, TX_REG_SSC_PD, 0x03, 0x03);
 
-	it61620_hdmi_reg_set(it61620, TX_REG_CLOCK_PWD_CTRL, 0x0F, 0x00);
+	it61620_hdmi_reg_set(it61620, TX_REG_CLOCK_PWD_CTRL, 0x0f, 0x00);
 	it61620_hdmi_reg_set(it61620, TX_REG_VD_CTRL2, B_VIDEO_FIFO_REST,
 			     B_VIDEO_FIFO_REST);
 	usleep_range(1000, 2000);
@@ -1069,7 +1091,7 @@ static void it61620_hdmi_powerdown(struct it61620 *it61620)
 	it61620_hdmi_reg_set(it61620, TX_REG_TXDRV_CTRL, 0xf9, 0x00);
 	it61620_hdmi_reg_set(it61620, TX_REG_AUX_CTRL, 0x90, 0x00);
 
-	it61620_hdmi_reg_set(it61620, TX_REG_CLOCK_PWD_CTRL, 0x0F, 0x0a);
+	it61620_hdmi_reg_set(it61620, TX_REG_CLOCK_PWD_CTRL, 0x0f, 0x0a);
 	it61620_hdmi_reg_set(it61620, TX_REG_CEC_CONFIG, B_EN_CEC, 0x00);
 }
 
@@ -1196,10 +1218,10 @@ static void it61620_hdmi_setup_afe(struct it61620 *it61620, int clock)
 	unsigned int reg_ofset;
 	const struct it61620_hdmi_afe_setting *afe;
 
-	it61620_hdmi_reg_set(it61620, TX_REG_AFE30, 0x1F, 0x07);
+	it61620_hdmi_reg_set(it61620, TX_REG_AFE30, 0x1f, 0x07);
 	it61620_hdmi_reg_write(it61620, TX_REG_AFEE9, 0x10);
 	it61620_hdmi_reg_write(it61620, TX_REG_AFE33, 0x00);
-	it61620_hdmi_reg_write(it61620, TX_REG_AFE34, 0xE4);
+	it61620_hdmi_reg_write(it61620, TX_REG_AFE34, 0xe4);
 
 	it61620_hdmi_reg_write(it61620, TX_REG_AFE35, 0x00);
 	it61620_hdmi_reg_write(it61620, TX_REG_AFEE9, 0x10);
@@ -1211,7 +1233,7 @@ static void it61620_hdmi_setup_afe(struct it61620 *it61620, int clock)
 
 	afe = &hdmi_afe[i];
 
-	it61620_hdmi_reg_write(it61620, TX_REG_AFE0E, 0xF0);
+	it61620_hdmi_reg_write(it61620, TX_REG_AFE0E, 0xf0);
 
 	if (clock > 100000)
 		it61620_hdmi_reg_set(it61620, TX_REG_TXPLL_CTRL, 0x19, 0x08);
@@ -1223,7 +1245,7 @@ static void it61620_hdmi_setup_afe(struct it61620 *it61620, int clock)
 		it61620_hdmi_reg_set(it61620, TX_REG_AFE_XLC1, 0x87, 0x81);
 		it61620_hdmi_reg_set(it61620, TX_REG_AFE_XLC2, 0x40, 0x00);
 		it61620_hdmi_reg_write(it61620, TX_REG_AFE_XLC3, 0x32);
-		it61620_hdmi_reg_set(it61620, TX_REG_XLC_7_CTRL, 0xFF, 0xB6);
+		it61620_hdmi_reg_set(it61620, TX_REG_XLC_7_CTRL, 0xff, 0xb6);
 	} else {
 		it61620_hdmi_reg_write(it61620, TX_REG_AFE_XP, 0x00);
 	}
@@ -1240,12 +1262,12 @@ static void it61620_hdmi_setup_afe(struct it61620 *it61620, int clock)
 
 static inline void it61620_hdmi_fire_afe(struct it61620 *it61620)
 {
-	it61620_hdmi_reg_set(it61620, TX_REG_TXDRV_CTRL, 0xF1, 0xF1);
+	it61620_hdmi_reg_set(it61620, TX_REG_TXDRV_CTRL, 0xf1, 0xf1);
 }
 
 static inline void it61620_hdmi_disable_afe(struct it61620 *it61620)
 {
-	it61620_hdmi_reg_set(it61620, TX_REG_TXDRV_CTRL, 0xF1, 0x00);
+	it61620_hdmi_reg_set(it61620, TX_REG_TXDRV_CTRL, 0xf1, 0x00);
 }
 
 static int it61620_hdmi_hdcprd(struct it61620 *it61620, int offset, int bytenum)
@@ -1322,7 +1344,7 @@ static bool it61620_hdmi_enable_hdcp(struct it61620 *it61620)
 	usleep_range(1000, 2000);
 	it61620_hdmi_reg_set(it61620, TX_REG_RESET_2_CTRL, 0x10, 0x00);
 
-	it61620_hdmi_reg_set(it61620, TX_REG_R0TM, 0xC0, 0x40);
+	it61620_hdmi_reg_set(it61620, TX_REG_R0TM, 0xc0, 0x40);
 	it61620_hdmi_reg_write(it61620, TX_REG_SHA_SEL, 0x00);
 
 	it61620_hdmi_reg_write(it61620, TX_REG_AUTOMUTE, 0x00);
@@ -1387,10 +1409,10 @@ static bool it61620_hdmi_hdcp_is_ksv_valid(u8 *ksv)
 {
 	int i, ones = 0;
 
-	if ((ksv[4] == 0x93 && ksv[3] == 0x43 && ksv[2] == 0x5C &&
-	     ksv[1] == 0xDE && ksv[0] == 0x23) ||
-	    (ksv[4] == 0x7D && ksv[3] == 0xB4 && ksv[2] == 0x21 &&
-	     ksv[1] == 0x37 && ksv[0] == 0x0B))
+	if ((ksv[4] == 0x93 && ksv[3] == 0x43 && ksv[2] == 0x5c &&
+	     ksv[1] == 0xde && ksv[0] == 0x23) ||
+	    (ksv[4] == 0x7d && ksv[3] == 0xb4 && ksv[2] == 0x21 &&
+	     ksv[1] == 0x37 && ksv[0] == 0x0b))
 		return false;
 
 	/* KSV has 20 1's and 20 0's */
@@ -1417,7 +1439,7 @@ static bool it61620_hdmi_start_hdcp(struct it61620 *it61620)
 		return false;
 	}
 
-	rx_hdmi_mode = (it61620_hdmi_reg_read(it61620, 0x7E) & 0x10) >> 4;
+	rx_hdmi_mode = (it61620_hdmi_reg_read(it61620, 0x7e) & 0x10) >> 4;
 	if (it61620->is_hdmi != rx_hdmi_mode)
 		return false;
 
@@ -1620,7 +1642,7 @@ static void it61620_hdmi_irq_rxsen_chg(struct it61620 *it61620)
 	}
 }
 
-static void it61620_hdmi_irq_TMDS_stb_change(struct it61620 *it61620)
+static void it61620_hdmi_irq_tmds_stb_change(struct it61620 *it61620)
 {
 	unsigned int video_status;
 
@@ -1630,14 +1652,9 @@ static void it61620_hdmi_irq_TMDS_stb_change(struct it61620 *it61620)
 		it61620_start_hdcp_work(it61620);
 }
 
-static bool it61620_test_bit(unsigned int bit, const unsigned int *addr)
-{
-	return 1 & (addr[bit / BITS_PER_BYTE] >> (bit % BITS_PER_BYTE));
-}
-
 static void it61620_hdmi_interrupt_handler(struct it61620 *it61620)
 {
-	unsigned int int_status[3], i;
+	unsigned long int_status[3], i;
 	static const struct {
 		int bit;
 		void (*handler)(struct it61620 *it61620);
@@ -1645,7 +1662,7 @@ static void it61620_hdmi_interrupt_handler(struct it61620 *it61620)
 		{ BIT_HPD_CHG, it61620_hdmi_irq_hpd },
 		{ BIT_RXSEN_CHANGE, it61620_hdmi_irq_rxsen_chg },
 		{ BIT_INT_AUTH_F, it61620_hdmi_irq_hdcp_auth_fail },
-		{ BIT_TMDS_STB_CHG, it61620_hdmi_irq_TMDS_stb_change },
+		{ BIT_TMDS_STB_CHG, it61620_hdmi_irq_tmds_stb_change },
 	};
 
 	int_status[0] = it61620_hdmi_reg_read(it61620, TX_REG_INT1);
@@ -1657,7 +1674,8 @@ static void it61620_hdmi_interrupt_handler(struct it61620 *it61620)
 	it61620_hdmi_reg_write(it61620, TX_REG_INT3, int_status[2]);
 
 	for (i = 0; i < ARRAY_SIZE(irq_vec); i++) {
-		if (it61620_test_bit(irq_vec[i].bit, (unsigned int *)int_status))
+		if (test_bit(irq_vec[i].bit,
+			     &int_status[irq_vec[i].bit / BITS_PER_BYTE]))
 			irq_vec[i].handler(it61620);
 	}
 }
@@ -1671,43 +1689,190 @@ static void it61620_hdmi_irq(struct it61620 *it61620)
 		it61620_hdmi_interrupt_handler(it61620);
 }
 
-static void it61620_hdmi_audio_set_ncts(struct it61620 *it61620)
-{
-	struct device *dev = it61620->dev;
+struct drm_hdmi_acr_n_cts_entry {
 	unsigned int n;
+	unsigned int cts;
+};
 
-	switch (it61620->audio_config.sample_rate) {
-	case SAMPLE_RATE_32K:
-		n = 4096;
-		break;
-	case SAMPLE_RATE_44_1K:
-		n = 6272;
-		break;
-	case SAMPLE_RATE_48K:
-		n = 6144;
-		break;
-	case SAMPLE_RATE_64K:
-		n = 8192;
-		break;
-	case SAMPLE_RATE_88_2K:
-		n = 12544;
-		break;
-	case SAMPLE_RATE_96K:
-		n = 12288;
-		break;
-	case SAMPLE_RATE_176_4K:
-		n = 25088;
-		break;
-	case SAMPLE_RATE_192K:
-		n = 24576;
-		break;
-	default:
-		dev_err(dev, "Error: AudFmt Error !!!\n");
+struct drm_hdmi_acr_data {
+	unsigned long tmds_clock_khz;
+	struct drm_hdmi_acr_n_cts_entry n_cts_32k, n_cts_44k1, n_cts_48k;
+};
+
+static const struct drm_hdmi_acr_data hdmi_acr_n_cts[] = {
+	{
+		/* "Other" entry */
+		.n_cts_32k =  { .n = 4096, },
+		.n_cts_44k1 = { .n = 6272, },
+		.n_cts_48k =  { .n = 6144, },
+	}, {
+		.tmds_clock_khz = 25175,
+		.n_cts_32k =  { .n = 4576,  .cts = 28125, },
+		.n_cts_44k1 = { .n = 7007,  .cts = 31250, },
+		.n_cts_48k =  { .n = 6864,  .cts = 28125, },
+	}, {
+		.tmds_clock_khz = 25200,
+		.n_cts_32k =  { .n = 4096,  .cts = 25200, },
+		.n_cts_44k1 = { .n = 6272,  .cts = 28000, },
+		.n_cts_48k =  { .n = 6144,  .cts = 25200, },
+	}, {
+		.tmds_clock_khz = 27000,
+		.n_cts_32k =  { .n = 4096,  .cts = 27000, },
+		.n_cts_44k1 = { .n = 6272,  .cts = 30000, },
+		.n_cts_48k =  { .n = 6144,  .cts = 27000, },
+	}, {
+		.tmds_clock_khz = 27027,
+		.n_cts_32k =  { .n = 4096,  .cts = 27027, },
+		.n_cts_44k1 = { .n = 6272,  .cts = 30030, },
+		.n_cts_48k =  { .n = 6144,  .cts = 27027, },
+	}, {
+		.tmds_clock_khz = 54000,
+		.n_cts_32k =  { .n = 4096,  .cts = 54000, },
+		.n_cts_44k1 = { .n = 6272,  .cts = 60000, },
+		.n_cts_48k =  { .n = 6144,  .cts = 54000, },
+	}, {
+		.tmds_clock_khz = 54054,
+		.n_cts_32k =  { .n = 4096,  .cts = 54054, },
+		.n_cts_44k1 = { .n = 6272,  .cts = 60060, },
+		.n_cts_48k =  { .n = 6144,  .cts = 54054, },
+	}, {
+		.tmds_clock_khz = 74176,
+		.n_cts_32k =  { .n = 11648, .cts = 210937, }, /* and 210938 */
+		.n_cts_44k1 = { .n = 17836, .cts = 234375, },
+		.n_cts_48k =  { .n = 11648, .cts = 140625, },
+	}, {
+		.tmds_clock_khz = 74250,
+		.n_cts_32k =  { .n = 4096,  .cts = 74250, },
+		.n_cts_44k1 = { .n = 6272,  .cts = 82500, },
+		.n_cts_48k =  { .n = 6144,  .cts = 74250, },
+	}, {
+		.tmds_clock_khz = 148352,
+		.n_cts_32k =  { .n = 11648, .cts = 421875, },
+		.n_cts_44k1 = { .n = 8918,  .cts = 234375, },
+		.n_cts_48k =  { .n = 5824,  .cts = 140625, },
+	}, {
+		.tmds_clock_khz = 148500,
+		.n_cts_32k =  { .n = 4096,  .cts = 148500, },
+		.n_cts_44k1 = { .n = 6272,  .cts = 165000, },
+		.n_cts_48k =  { .n = 6144,  .cts = 148500, },
+	}, {
+		.tmds_clock_khz = 296703,
+		.n_cts_32k =  { .n = 5824,  .cts = 421875, },
+		.n_cts_44k1 = { .n = 4459,  .cts = 234375, },
+		.n_cts_48k =  { .n = 5824,  .cts = 281250, },
+	}, {
+		.tmds_clock_khz = 297000,
+		.n_cts_32k =  { .n = 3072,  .cts = 222750, },
+		.n_cts_44k1 = { .n = 4704,  .cts = 247500, },
+		.n_cts_48k =  { .n = 5120,  .cts = 247500, },
+	}, {
+		.tmds_clock_khz = 593407,
+		.n_cts_32k =  { .n = 5824,  .cts = 843750, },
+		.n_cts_44k1 = { .n = 8918,  .cts = 937500, },
+		.n_cts_48k =  { .n = 5824,  .cts = 562500, },
+	}, {
+		.tmds_clock_khz = 594000,
+		.n_cts_32k =  { .n = 3072,  .cts = 445500, },
+		.n_cts_44k1 = { .n = 9408,  .cts = 990000, },
+		.n_cts_48k =  { .n = 6144,  .cts = 594000, },
+	},
+};
+
+static int drm_hdmi_acr_find_tmds_entry(unsigned long tmds_clock_khz)
+{
+	int i;
+
+	/* skip the "other" entry */
+	for (i = 1; i < ARRAY_SIZE(hdmi_acr_n_cts); i++) {
+		if (hdmi_acr_n_cts[i].tmds_clock_khz == tmds_clock_khz)
+			return i;
 	}
 
-	it61620_hdmi_reg_write(it61620, TX_REG_AUDPKT_N_0, (u8)((n) & 0xFF));
-	it61620_hdmi_reg_write(it61620, TX_REG_AUDPKT_N_1, (u8)((n >> 8) & 0xFF));
-	it61620_hdmi_reg_write(it61620, TX_REG_AUDPKT_N_2, (u8)((n >> 16) & 0x0F));
+	return 0;
+}
+
+/**
+ * drm_hdmi_acr_get_n_cts() - get N and CTS values for Audio Clock Regeneration
+ *
+ * @tmds_char_rate: TMDS clock (char rate) as used by the HDMI connector
+ * @sample_rate: audio sample rate
+ * @out_n: a pointer to write the N value
+ * @out_cts: a pointer to write the CTS value
+ *
+ * Get the N and CTS values (either by calculating them or by returning data
+ * from the tables. This follows the HDMI 1.4b Section 7.2 "Audio Sample Clock
+ * Capture and Regeneration".
+ *
+ * Note, @sample_rate corresponds to the Fs value, see sections 7.2.4 - 7.2.6
+ * on how to select Fs for non-L-PCM formats.
+ */
+static void drm_hdmi_acr_get_n_cts(unsigned long long tmds_char_rate,
+				   unsigned int sample_rate,
+				   unsigned int *out_n,
+				   unsigned int *out_cts)
+{
+	/* be a bit more tolerant, especially for the 1.001 entries */
+	unsigned long tmds_clock_khz = DIV_ROUND_CLOSEST_ULL(tmds_char_rate, 1000);
+	const struct drm_hdmi_acr_n_cts_entry *entry;
+	unsigned int n, cts, mult;
+	int tmds_idx;
+
+	tmds_idx = drm_hdmi_acr_find_tmds_entry(tmds_clock_khz);
+
+	/*
+	 * Don't change the order, 192 kHz is divisible by 48k and 32k, but it
+	 * should use 48k entry.
+	 */
+	if (sample_rate % 48000 == 0) {
+		entry = &hdmi_acr_n_cts[tmds_idx].n_cts_48k;
+		mult = sample_rate / 48000;
+	} else if (sample_rate % 44100 == 0) {
+		entry = &hdmi_acr_n_cts[tmds_idx].n_cts_44k1;
+		mult = sample_rate / 44100;
+	} else if (sample_rate % 32000 == 0) {
+		entry = &hdmi_acr_n_cts[tmds_idx].n_cts_32k;
+		mult = sample_rate / 32000;
+	} else {
+		entry = NULL;
+	}
+
+	if (entry) {
+		n = entry->n * mult;
+		cts = entry->cts;
+	} else {
+		/* Recommended optimal value, HDMI 1.4b, Section 7.2.1 */
+		n = 128 * sample_rate / 1000;
+		cts = 0;
+	}
+
+	if (!cts)
+		cts = DIV_ROUND_CLOSEST_ULL(tmds_char_rate * n,
+					    128 * sample_rate);
+
+	*out_n = n;
+	*out_cts = cts;
+}
+
+static void it61620_hdmi_audio_set_ncts(struct it61620 *it61620)
+{
+	struct drm_device *drm = it61620->drm;
+	struct it61620_audio *config = &it61620->audio_config;
+	unsigned int n, cts;
+
+	if (!it61620->en_audio)
+		return;
+	drm_hdmi_acr_get_n_cts(it61620->tmds_char_rate, config->sample_rate, &n, &cts);
+
+	it61620_hdmi_reg_write(it61620, TX_REG_AUDPKT_N_0, (u8)((n) & 0xff));
+	it61620_hdmi_reg_write(it61620, TX_REG_AUDPKT_N_1, (u8)((n >> 8) & 0xff));
+	it61620_hdmi_reg_write(it61620, TX_REG_AUDPKT_N_2, (u8)((n >> 16) & 0x0f));
+
+	it61620_hdmi_reg_write(it61620, TX_REG_AUDPKT_CTS_0, (u8)((cts) & 0xff));
+	it61620_hdmi_reg_write(it61620, TX_REG_AUDPKT_CTS_1,
+			       (u8)((cts >> 8) & 0xff));
+	it61620_hdmi_reg_write(it61620, TX_REG_AUDPKT_CTS_2,
+			       (u8)((cts >> 16) & 0x0f));
+	drm_dbg(drm, "audio N %d CTS %d", n, cts);
 }
 
 static inline void it61620_hdmi_disable_audio_infoframe(struct it61620 *it61620)
@@ -1750,40 +1915,86 @@ static inline void it61620_hdmi_enable_avmute(struct it61620 *it61620, bool enab
 	it61620_hdmi_reg_set(it61620, TX_REG_HDMI_CTRL2, B_EN_AVMUTE, enable);
 }
 
-static int it61620_hdmi_avi_infoframe_set(struct it61620 *it61620)
+static void it61620_hdmi_avi_infoframe_set(struct it61620 *it61620,
+					   const struct drm_connector *connector,
+					   const struct drm_display_mode *mode)
 {
 	struct drm_device *drm = it61620->drm;
-	u8 buf[32], i, *ptr;
+	struct hdmi_avi_infoframe avi_info;
+	u8 buf[32];
+	u8 i, *ptr;
 	int ret;
+	ssize_t len;
 
-	drm_dbg(drm, "avinfo set\n");
+	drm_dbg(drm, "avinfo set buf size %d\n", HDMI_INFOFRAME_SIZE(AVI));
 	it61620_hdmi_disable_avi_infoframe(it61620);
 
-	if (!it61620->is_hdmi) {
-		it61620_hdmi_enable_DVI_mode(it61620);
-		return 0;
-	}
-	it61620_hdmi_enable_hdmi_mode(it61620);
-
-	ret = hdmi_avi_infoframe_pack(&it61620->avi_info, buf, sizeof(buf));
-	if (ret < 0) {
-		drm_dbg(drm, "Failed to pack AVI infoframe: %d", ret);
-		return ret;
+	ret = drm_hdmi_avi_infoframe_from_display_mode(&avi_info, connector, mode);
+	if (ret) {
+		drm_dbg(drm, "Failed to setup AVI infoframe: %d", ret);
+		return;
 	}
 
+	len = hdmi_avi_infoframe_pack(&avi_info, buf, sizeof(buf));
+	if (len < 0) {
+		drm_dbg(drm, "Failed to pack AVI infoframe");
+		return;
+	}
+	drm_dbg(drm, "avi len %zd", len);
 	/* fill PB */
 	ptr = buf + HDMI_INFOFRAME_HEADER_SIZE;
-	for (i = 0; i < it61620->avi_info.length; i++)
+	for (i = 0; i < HDMI_AVI_INFOFRAME_SIZE; i++)
 		it61620_hdmi_reg_write(it61620, TX_REG_AVIINFO_DB01 + i, ptr[i]);
 
+	/* checksum */
 	it61620_hdmi_reg_write(it61620, TX_REG_AVIINFO_DB14, buf[3]);
 
 	/* Enable */
 	it61620_hdmi_enable_avi_infoframe(it61620);
-	return 0;
 }
 
-static void it61620_hdmi_config_output(struct it61620 *it61620)
+static void it61620_hdmi_vender_infoframe_set(struct it61620 *it61620,
+					      const struct drm_connector *connector,
+					      const struct drm_display_mode *mode)
+{
+	struct drm_device *drm = it61620->drm;
+	struct hdmi_vendor_infoframe frame;
+	u8 i, *ptr;
+	u8 buf[32];
+	int ret;
+	ssize_t len;
+
+	drm_dbg(drm, "VSIF set\n");
+	it61620_hdmi_reg_set(it61620, TX_REG_EN_PKT1,
+			     (B_EN_VSIF | B_EN_VSIF_RP), 0x00);
+
+	ret = drm_hdmi_vendor_infoframe_from_display_mode(&frame, connector, mode);
+	if (ret) {
+		drm_dbg(drm, "Failed to setup vendor infoframe: %d", ret);
+		return;
+	}
+	if (!frame.vic)
+		return;
+
+	len = hdmi_vendor_infoframe_pack(&frame, buf, sizeof(buf));
+	if (len < 0) {
+		drm_dbg(drm, "Failed to pack vendor infoframe\n");
+		return;
+	}
+
+	it61620_hdmi_reg_write(it61620, TX_REG_VSIFPKT_HB02, buf[2]);
+	ptr = buf + 3;
+	for (i = 0; i < (len - 3); i++)
+		it61620_hdmi_reg_write(it61620, TX_REG_VSIFPKT_PB00 + i, ptr[i]);
+
+	it61620_hdmi_reg_set(it61620, TX_REG_EN_PKT1,
+			     (B_EN_VSIF | B_EN_VSIF_RP),
+			     (B_EN_VSIF | B_EN_VSIF_RP));
+}
+
+static void it61620_hdmi_config_output(struct it61620 *it61620,
+				       const struct drm_connector *connector,
+				       const struct drm_display_mode *mode)
 {
 	struct drm_device *drm = it61620->drm;
 
@@ -1792,8 +2003,9 @@ static void it61620_hdmi_config_output(struct it61620 *it61620)
 	it61620_hdmi_reg_set(it61620, TX_REG_HDMI_CTRL2, 0x70, 0x00);
 	if (it61620->is_hdmi) {
 		drm_dbg(drm, "HDMI\n");
-		it61620_hdmi_avi_infoframe_set(it61620);
 		it61620_hdmi_enable_hdmi_mode(it61620);
+		it61620_hdmi_avi_infoframe_set(it61620, connector, mode);
+		it61620_hdmi_vender_infoframe_set(it61620, connector, mode);
 		it61620_hdmi_reg_set(it61620, TX_REG_EN_PKT2,
 				     (B_EN_GEN | B_GEN_RP),
 				     (B_EN_GEN | B_GEN_RP));
@@ -1805,7 +2017,7 @@ static void it61620_hdmi_config_output(struct it61620 *it61620)
 	}
 
 	it61620_hdmi_enable_avmute(it61620, false);
-	it61620_hdmi_setup_afe(it61620, it61620->vm.pixelclock / 1000);
+	it61620_hdmi_setup_afe(it61620, it61620->tmds_char_rate / 1000);
 	it61620_hdmi_fire_afe(it61620);
 	it61620->video_state = it61620_VIDEO_ON;
 }
@@ -1871,9 +2083,9 @@ static int it61620_enable_devices(struct it61620 *it61620)
 	unsigned int i, vid, pid;
 
 	regmap_write(it61620->it61620_regmap, REG_CTRL_PW, 0x55);
-	regmap_write(it61620->it61620_regmap, REG_CTRL_PW, 0xAA);
-	regmap_write(it61620->it61620_regmap, REG_CTRL_PW, 0xC3);
-	regmap_write(it61620->it61620_regmap, REG_CTRL_PW, 0xA5);
+	regmap_write(it61620->it61620_regmap, REG_CTRL_PW, 0xaa);
+	regmap_write(it61620->it61620_regmap, REG_CTRL_PW, 0xc3);
+	regmap_write(it61620->it61620_regmap, REG_CTRL_PW, 0xa5);
 	usleep_range(1000, 2000);
 
 	for (i = 0; i < 5; i++)
@@ -1902,7 +2114,7 @@ static void it61620_int_setup(struct it61620 *it61620)
 {
 	/* SET INT# to Active Low open-drain */
 	it61620_mipi_reg_set(it61620, RX_REG_INT_POL, 0x08, 0x08);
-	it61620_hdmi_reg_set(it61620, TX_REG_SYS_CONFIG, 0x0F, B_INT_MODE);
+	it61620_hdmi_reg_set(it61620, TX_REG_SYS_CONFIG, 0x0f, B_INT_MODE);
 	it61620_hdmi_reg_set(it61620, REG_TX_INT_CTRL, B_DIS_INT_OUTPUT, 0x00);
 }
 
@@ -2043,9 +2255,9 @@ static void it61620_config_default(struct it61620 *it61620)
 	it61620->connector_status = connector_status_disconnected;
 
 	audio_config->select = I2S;
-	audio_config->sample_rate = SAMPLE_RATE_48K;
+	audio_config->sample_rate = 48000;
 	audio_config->type = LPCM;
-	audio_config->word_length = WORD_LENGTH_16BIT;
+	audio_config->sample_width = WORD_LENGTH_16BIT;
 	audio_config->channel_count = 2;
 	audio_config->audfmt = 0;
 }
@@ -2139,19 +2351,6 @@ static int it61620_get_edid_block(void *data, u8 *buf, unsigned int block,
 	return ret;
 }
 
-static void it61620_set_capability_from_edid_parse(struct it61620 *it61620,
-						   const struct edid *edid)
-{
-	struct drm_device *drm = it61620->drm;
-
-	it61620->is_hdmi = drm_detect_hdmi_monitor(edid);
-	it61620->en_audio = drm_detect_monitor_audio(edid);
-
-	drm_dbg(drm, "%s mode, monitor %ssupport audio",
-		it61620->is_hdmi ? "HDMI" : "DVI",
-		it61620->en_audio ? "" : "not ");
-}
-
 static int it61620_ddc_xfer_write(struct it61620 *it61620,
 				  u8 *buf, unsigned int num)
 {
@@ -2215,10 +2414,29 @@ static void it61620_disable_audio(struct it61620 *it61620)
 			     B_EN_AUDIO_MUTE, B_EN_AUDIO_MUTE);
 }
 
+static void it61620_check_audio(struct it61620 *it61620)
+{
+	u32 clock;
+	struct it61620_audio *audio_config = &it61620->audio_config;
+
+	clock = it61620->tmds_char_rate / 1000;
+
+	if ((clock < 55000 || (clock > 66000 && clock < 74000)) &&
+	    audio_config->channel_count == 2 &&
+	    (audio_config->sample_rate == 176400 ||
+	     audio_config->sample_rate == 192000))
+		it61620_hdmi_reg_set(it61620, TX_REG_AUD_FULLPKT, 0x01, 0x01);
+	else
+		it61620_hdmi_reg_set(it61620, TX_REG_AUD_FULLPKT, 0x01, 0x00);
+
+	it61620_hdmi_audio_set_ncts(it61620);
+}
+
 static void it61620_config_audio(struct it61620 *it61620)
 {
 	struct it61620_audio *config = &it61620->audio_config;
 	struct drm_device *drm = it61620->drm;
+	enum it61620_audio_sample_rate it61620_audio_sample_rate;
 	u8 infoca, audsrc, chksum;
 	unsigned int i;
 
@@ -2226,12 +2444,36 @@ static void it61620_config_audio(struct it61620 *it61620)
 	drm_dbg(drm, "sample width %d", config->sample_width);
 	drm_dbg(drm, "fmt %d", config->select);
 
-	it61620_hdmi_reg_set(it61620, TX_REG_AUD_FMT, 0x7F,
-			     (config->word_length << 5) | config->audfmt);
+	switch (config->sample_rate) {
+	case 32000:
+		it61620_audio_sample_rate = SAMPLE_RATE_32K;
+		break;
+	case 44100:
+		it61620_audio_sample_rate = SAMPLE_RATE_44_1K;
+		break;
+	case 48000:
+		it61620_audio_sample_rate = SAMPLE_RATE_48K;
+		break;
+	case 88200:
+		it61620_audio_sample_rate = SAMPLE_RATE_88_2K;
+		break;
+	case 96000:
+		it61620_audio_sample_rate = SAMPLE_RATE_96K;
+		break;
+	case 176400:
+		it61620_audio_sample_rate = SAMPLE_RATE_176_4K;
+		break;
+	case 192000:
+		it61620_audio_sample_rate = SAMPLE_RATE_192K;
+		break;
+	}
+
+	it61620_hdmi_reg_set(it61620, TX_REG_AUD_FMT, 0x7f,
+			     (config->sample_width << 5) | config->audfmt);
 	if (config->select == SPDIF) {
 		it61620_hdmi_reg_write(it61620, TX_REG_AUD_FIFO1, 0x00);
 		it61620_hdmi_reg_write(it61620, TX_REG_AUD_FIFO2, 0x00);
-		it61620_hdmi_reg_set(it61620, TX_REG_AUD_SPDIF, 0x0F, 0x02);
+		it61620_hdmi_reg_set(it61620, TX_REG_AUD_SPDIF, 0x0f, 0x02);
 		it61620_hdmi_reg_write(it61620, TX_REG_AUD_CTRL, 0X01);
 	} else {
 		it61620_hdmi_reg_write(it61620, TX_REG_AUD_FIFO1, 0x10);
@@ -2243,9 +2485,10 @@ static void it61620_config_audio(struct it61620 *it61620)
 		it61620_hdmi_reg_write(it61620, TX_REG_AUD_STS1, 0x00);
 	else
 		it61620_hdmi_reg_write(it61620, TX_REG_AUD_STS1, B_EN_AUD_NLPCM);
-	it61620_hdmi_reg_write(it61620, TX_REG_AUD_STS2, (config->sample_rate));
+	it61620_hdmi_reg_write(it61620, TX_REG_AUD_STS2, (it61620_audio_sample_rate));
 	it61620_hdmi_reg_write(it61620, TX_REG_AUD_STS3,
-			       (~(config->sample_rate << 4)) & 0xF0 + 0x0B);
+			       (~(it61620_audio_sample_rate << 4)) & 0xf0 + 0x0b);
+	it61620_hdmi_reg_set(it61620, TX_REG_AUD_CTS, 0x08, 0x08);
 
 	switch (config->channel_count) {
 	case 2:
@@ -2265,11 +2508,11 @@ static void it61620_config_audio(struct it61620 *it61620)
 		audsrc = 0x07;
 		break;
 	case 6:
-		infoca = 0x0B;
+		infoca = 0x0b;
 		audsrc = 0x07;
 		break;
 	case 7:
-		infoca = 0x0F;
+		infoca = 0x0f;
 		audsrc = 0x0f;
 		break;
 	case 8:
@@ -2294,7 +2537,7 @@ static void it61620_config_audio(struct it61620 *it61620)
 
 	chksum = 0x84;
 	chksum += 0x01;
-	chksum += 0x0A;
+	chksum += 0x0a;
 	for (i = TX_REG_AUDINFO_DB01; i <= TX_REG_AUDINFO_DB05; i++)
 		chksum += it61620_hdmi_reg_read(it61620, i);
 
@@ -2353,44 +2596,16 @@ static int it61620_audio_update_hw_params(struct it61620 *it61620,
 	       AES_IEC958_STATUS_SIZE);
 
 	config->channel_number = hparms->channels;
-
-	switch (hparms->sample_rate) {
-	case 32000:
-		config->sample_rate = SAMPLE_RATE_32K;
-		break;
-	case 44100:
-		config->sample_rate = SAMPLE_RATE_44_1K;
-		break;
-	case 48000:
-		config->sample_rate = SAMPLE_RATE_48K;
-		break;
-	case 88200:
-		config->sample_rate = SAMPLE_RATE_88_2K;
-		break;
-	case 96000:
-		config->sample_rate = SAMPLE_RATE_96K;
-		break;
-	case 176400:
-		config->sample_rate = SAMPLE_RATE_176_4K;
-		break;
-	case 192000:
-		config->sample_rate = SAMPLE_RATE_192K;
-		break;
-	default:
-		return -EINVAL;
-	}
+	config->sample_rate = hparms->sample_rate;
 
 	switch (hparms->sample_width) {
 	case 16:
 		config->sample_width = WORD_LENGTH_16BIT;
 		break;
-	case 24:
-		config->sample_width = WORD_LENGTH_18BIT;
-		break;
-	case 18:
+	case 20:
 		config->sample_width = WORD_LENGTH_20BIT;
 		break;
-	case 20:
+	case 24:
 		config->sample_width = WORD_LENGTH_24BIT;
 		break;
 	default:
@@ -2409,6 +2624,7 @@ static int it61620_audio_update_hw_params(struct it61620 *it61620,
 	}
 
 	it61620_config_audio(it61620);
+	it61620_check_audio(it61620);
 	it61620_hdmi_audio_infoframe_set(it61620, hparms->cea.length);
 	return 0;
 }
@@ -2435,9 +2651,8 @@ static int it61620_hdmi_hw_params(struct device *dev, void *data,
 
 	switch (hparms->sample_width) {
 	case 16:
-	case 24:
-	case 18:
 	case 20:
+	case 24:
 		break;
 	default:
 		return -EINVAL;
@@ -2451,9 +2666,7 @@ static int it61620_hdmi_hw_params(struct device *dev, void *data,
 		return -EINVAL;
 	}
 
-	it61620_audio_update_hw_params(it61620, fmt, hparms);
-
-	return 0;
+	return it61620_audio_update_hw_params(it61620, fmt, hparms);
 }
 
 static int it61620_hdmi_audio_startup(struct device *dev, void *data)
@@ -2880,9 +3093,8 @@ static void it61620_bridge_atomic_enable(struct drm_bridge *bridge,
 	struct drm_atomic_state *state = old_state->base.state;
 	struct drm_crtc_state *crtc_state;
 	struct drm_connector_state *conn_state;
-	struct drm_display_mode *mode;
+	struct drm_display_mode *adj_mode;
 	struct drm_connector *connector;
-	int ret;
 
 	connector = drm_atomic_get_new_connector_for_encoder(state,
 							     bridge->encoder);
@@ -2899,20 +3111,19 @@ static void it61620_bridge_atomic_enable(struct drm_bridge *bridge,
 	if (WARN_ON(!crtc_state))
 		return;
 
-	mode = &crtc_state->adjusted_mode;
-	if (WARN_ON(!mode))
+	adj_mode = &crtc_state->adjusted_mode;
+	if (WARN_ON(!adj_mode))
 		return;
 
-	if (it61620->is_hdmi) {
-		ret = drm_hdmi_avi_infoframe_from_display_mode(&it61620->avi_info,
-							       connector,
-							       mode);
-		if (ret)
-			drm_dbg(drm, "Failed to setup AVI infoframe: %d", ret);
-	}
+	it61620->is_hdmi = connector->display_info.is_hdmi;
+	it61620->en_audio = connector->display_info.has_audio;
+	drm_dbg(drm, "%s mode, monitor %ssupport audio",
+		it61620->is_hdmi ? "HDMI" : "DVI",
+		it61620->en_audio ? "" : "not ");
 
-	it61620_mipi_set_d2v_video_timing(it61620);
-	it61620_hdmi_config_output(it61620);
+	it61620_mipi_set_d2v_video_timing(it61620, adj_mode);
+	it61620_check_audio(it61620);
+	it61620_hdmi_config_output(it61620, connector, adj_mode);
 }
 
 static void it61620_bridge_atomic_disable(struct drm_bridge *bridge,
@@ -2957,18 +3168,9 @@ static const struct drm_edid *it61620_bridge_edid_read(struct drm_bridge *bridge
 			it61620->en_audio = false;
 			return NULL;
 		}
-		it61620_set_capability_from_edid_parse(it61620, drm_edid_raw(it61620->cached_edid));
+		drm_edid_connector_update(connector, it61620->cached_edid);
 	}
 	return drm_edid_dup(it61620->cached_edid);
-}
-
-static void it61620_bridge_mode_set(struct drm_bridge *bridge,
-				    const struct drm_display_mode *mode,
-				    const struct drm_display_mode *adj)
-{
-	struct it61620 *it61620 = bridge_to_it61620(bridge);
-
-	drm_display_mode_to_videomode(adj, &it61620->vm);
 }
 
 static const struct drm_bridge_funcs it61620_bridge_funcs = {
@@ -2986,7 +3188,6 @@ static const struct drm_bridge_funcs it61620_bridge_funcs = {
 	.atomic_reset = drm_atomic_helper_bridge_reset,
 
 	.edid_read = it61620_bridge_edid_read,
-	.mode_set = it61620_bridge_mode_set,
 };
 
 static int it61620_probe(struct i2c_client *client)
