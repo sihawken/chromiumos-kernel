@@ -34,6 +34,24 @@
       "parentUuid": "ccdeb2ed_7a01a323",
       "revId": "35b7b6dc073141007dd339722032cb27199be3b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8867dfd_8471274c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-21T10:15:26Z",
+      "side": 1,
+      "message": "Wait. Did you test this? I don\u0027t think you can use `touchscreen_pins` directly since  the bias on interrupt pin is high and will trigger interrupt.\n\nInstead of creating a new pinctrl state, I\u0027m wondering if you can reuse `touchscreen_pins` with a different bias setting.\n```\n\n```",
+      "parentUuid": "83229e59_a3535270",
+      "revId": "35b7b6dc073141007dd339722032cb27199be3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
