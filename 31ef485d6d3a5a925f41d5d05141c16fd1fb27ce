@@ -212,6 +212,24 @@
       "parentUuid": "1501af52_6289119b",
       "revId": "31ef485d6d3a5a925f41d5d05141c16fd1fb27ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db8152c0_b09e757b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1377,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-10-21T05:54:11Z",
+      "side": 1,
+      "message": "It is not as 8196, 8189 have only one dispsys.\nThere is only one dispsys, with variations in the pipeline across different production lines. The optimal approach is to incorporate the dsi-main property within the existing node to ascertain whether this pipeline should be utilized, rather than creating a new, non-existent node.",
+      "parentUuid": "0277d9c0_123d1d77",
+      "revId": "31ef485d6d3a5a925f41d5d05141c16fd1fb27ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
