@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f814491_1615db66",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1557887
+      },
+      "writtenOn": "2025-10-21T02:09:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0699293b_7b48b1d7",
+      "range": {
+        "startLine": 314,
+        "startChar": 53,
+        "endLine": 314,
+        "endChar": 54
+      },
+      "revId": "56334c7a25ade0922e3bdf007ec91f3ef0cd2b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cef2c819_d12af242",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I think use ddp_ext_dvo_route is better.",
       "parentUuid": "cef2c819_d12af242",
+      "range": {
+        "startLine": 321,
+        "startChar": 34,
+        "endLine": 321,
+        "endChar": 60
+      },
+      "revId": "56334c7a25ade0922e3bdf007ec91f3ef0cd2b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0788576d_aae0446a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1557887
+      },
+      "writtenOn": "2025-10-21T02:09:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaf749b8_898d292e",
       "range": {
         "startLine": 321,
         "startChar": 34,
