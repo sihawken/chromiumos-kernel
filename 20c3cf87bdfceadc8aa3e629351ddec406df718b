@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f581873_84c3c248",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3727750
+      },
+      "writtenOn": "2025-10-21T01:05:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4d3f9fb_aaea06f1",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "20c3cf87bdfceadc8aa3e629351ddec406df718b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68a7d206_45731a65",
@@ -54,6 +78,24 @@
       "writtenOn": "2025-10-20T07:11:17Z",
       "side": 1,
       "message": "Should we also disable `ap_i2c_hdmi`?",
+      "revId": "20c3cf87bdfceadc8aa3e629351ddec406df718b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c695f29_55cb7ccc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 3727750
+      },
+      "writtenOn": "2025-10-21T01:05:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68a7d206_45731a65",
       "revId": "20c3cf87bdfceadc8aa3e629351ddec406df718b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
