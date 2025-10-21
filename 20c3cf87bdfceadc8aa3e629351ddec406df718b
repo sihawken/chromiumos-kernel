@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1519396e_febd9863",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-10-21T06:44:20Z",
+      "side": 1,
+      "message": "Because the pin name in the schematic is en_pp6000_mipi_disp",
+      "parentUuid": "4c655ecf_3c01e7e4",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "20c3cf87bdfceadc8aa3e629351ddec406df718b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68a7d206_45731a65",
