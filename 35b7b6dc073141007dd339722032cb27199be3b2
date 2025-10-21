@@ -16,6 +16,24 @@
       "message": "Is the reason for creating a new pinctrl state instead of reusing `touchscreen_pins` that the bias config is different?",
       "revId": "35b7b6dc073141007dd339722032cb27199be3b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83229e59_a3535270",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-10-21T06:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccdeb2ed_7a01a323",
+      "revId": "35b7b6dc073141007dd339722032cb27199be3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
