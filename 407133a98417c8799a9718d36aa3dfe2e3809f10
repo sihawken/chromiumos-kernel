@@ -16,6 +16,24 @@
       "message": "to be abandoned.",
       "revId": "407133a98417c8799a9718d36aa3dfe2e3809f10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1d48116_fd441e65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2025-10-22T19:59:36Z",
+      "side": 1,
+      "message": "Why did you abandon this. I think it is required. Otherwise early microcode loader will fail to load the microcode because it cannot find the hash for the patch.",
+      "parentUuid": "34c343b2_d8842760",
+      "revId": "407133a98417c8799a9718d36aa3dfe2e3809f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
