@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f66c4c10_1a01d4ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2025-10-22T21:59:27Z",
+      "side": 1,
+      "message": "What is the plan for this patch? Is it Chromium only or will it be upstreamed?",
+      "revId": "407133a98417c8799a9718d36aa3dfe2e3809f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "34c343b2_d8842760",
