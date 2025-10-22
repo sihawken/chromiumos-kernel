@@ -169,9 +169,9 @@ static int ish_send(struct ishtp_cl_data *client_data,
 	int rv;
 	struct header *out_hdr = (struct header *)out_msg;
 	struct ishtp_cl *cros_ish_cl = client_data->cros_ish_cl;
+	struct device *dev = cl_data_to_dev(client_data);
 
-	dev_dbg(cl_data_to_dev(client_data),
-		"%s: channel=%02u status=%02u\n",
+	dev_dbg(dev, "%s: channel=%02u status=%02u\n",
 		__func__, out_hdr->channel, out_hdr->status);
 
 	/* Setup for incoming response */
@@ -185,8 +185,7 @@ static int ish_send(struct ishtp_cl_data *client_data,
 
 	rv = ishtp_cl_send(cros_ish_cl, out_msg, out_size);
 	if (rv) {
-		dev_err(cl_data_to_dev(client_data),
-			"ishtp_cl_send error %d\n", rv);
+		dev_err(dev, "ishtp_cl_send error %d\n", rv);
 		return rv;
 	}
 
@@ -194,8 +193,7 @@ static int ish_send(struct ishtp_cl_data *client_data,
 					 client_data->response.received,
 					 ISHTP_SEND_TIMEOUT);
 	if (!client_data->response.received) {
-		dev_err(cl_data_to_dev(client_data),
-			"Timed out for response to host message\n");
+		dev_err(dev, "Timed out for response to host message\n");
 		return -ETIMEDOUT;
 	}
 
@@ -382,27 +380,24 @@ static void ish_event_cb(struct ishtp_cl_device *cl_device)
 static int cros_ish_init(struct ishtp_cl *cros_ish_cl)
 {
 	int rv;
-	struct ishtp_device *dev;
 	struct ishtp_fw_client *fw_client;
 	struct ishtp_cl_data *client_data = ishtp_get_client_data(cros_ish_cl);
+	struct device *dev = cl_data_to_dev(client_data);
 
 	rv = ishtp_cl_link(cros_ish_cl);
 	if (rv) {
-		dev_err(cl_data_to_dev(client_data),
-			"ishtp_cl_link failed\n");
+		dev_err(dev, "ishtp_cl_link failed\n");
 		return rv;
 	}
-
-	dev = ishtp_get_ishtp_device(cros_ish_cl);
 
 	/* Connect to firmware client */
 	ishtp_set_tx_ring_size(cros_ish_cl, CROS_ISH_CL_TX_RING_SIZE);
 	ishtp_set_rx_ring_size(cros_ish_cl, CROS_ISH_CL_RX_RING_SIZE);
 
-	fw_client = ishtp_fw_cl_get_client(dev, &cros_ec_ishtp_id_table[0].guid);
+	fw_client = ishtp_fw_cl_get_client(ishtp_get_ishtp_device(cros_ish_cl),
+					   &cros_ec_ishtp_id_table[0].guid);
 	if (!fw_client) {
-		dev_err(cl_data_to_dev(client_data),
-			"ish client uuid not found\n");
+		dev_err(dev, "ish client uuid not found\n");
 		rv = -ENOENT;
 		goto err_cl_unlink;
 	}
@@ -413,8 +408,7 @@ static int cros_ish_init(struct ishtp_cl *cros_ish_cl)
 
 	rv = ishtp_cl_connect(cros_ish_cl);
 	if (rv) {
-		dev_err(cl_data_to_dev(client_data),
-			"client connect fail\n");
+		dev_err(dev, "client connect fail\n");
 		goto err_cl_unlink;
 	}
 
@@ -591,7 +585,7 @@ static int cros_ec_dev_init(struct ishtp_cl_data *client_data)
 		return -ENOMEM;
 
 	client_data->ec_dev = ec_dev;
-	dev->driver_data = ec_dev;
+	dev_set_drvdata(dev, ec_dev);
 
 	ec_dev->dev = dev;
 	ec_dev->priv = client_data->cros_ish_cl;
@@ -633,20 +627,19 @@ static void reset_handler(struct work_struct *work)
 
 	ishtp_set_client_data(cros_ish_cl, client_data);
 	client_data->cros_ish_cl = cros_ish_cl;
+	dev = cl_data_to_dev(client_data);
 
 	rv = cros_ish_init(cros_ish_cl);
 	if (rv) {
 		ishtp_cl_free(cros_ish_cl);
-		dev_err(cl_data_to_dev(client_data), "Reset Failed\n");
+		dev_err(dev, "Reset Failed\n");
 		goto fail;
 	}
 
 	/* Refresh ec_dev device pointers */
 	client_data->ec_dev->priv = client_data->cros_ish_cl;
-	dev = cl_data_to_dev(client_data);
-	dev->driver_data = client_data->ec_dev;
 
-	dev_info(cl_data_to_dev(client_data), "Chrome EC ISH reset done\n");
+	dev_info(dev, "Chrome EC ISH reset done\n");
 
 	goto success;
 fail:
