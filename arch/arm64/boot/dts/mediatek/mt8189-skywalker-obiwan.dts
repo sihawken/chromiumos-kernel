@@ -6,6 +6,10 @@
 #include "mt8189-skywalker.dtsi"
 
 / {
+	compatible = "google,obiwan", "mediatek,mt8189";
+};
+
+/ {
 	pp1800_trackpad: regulator-pp1800-trackpad {
 		compatible = "regulator-fixed";
 		regulator-name = "pp1800_trackpad";
