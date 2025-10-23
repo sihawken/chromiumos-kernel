@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0
 
 DTC_FLAGS_mt8189-skywalker-obiwan += -@
+DTC_FLAGS_mt8189-skywalker-obiwan-touchscreen += -@
 
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt2712-evb.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt6755-evb.dtb
