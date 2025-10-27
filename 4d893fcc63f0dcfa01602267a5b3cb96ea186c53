@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acd752eb_9fb7ba94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 179
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-10-27T11:56:32Z",
+      "side": 1,
+      "message": "## patch set 179\nrebase to CL:7044027",
+      "revId": "4d893fcc63f0dcfa01602267a5b3cb96ea186c53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
