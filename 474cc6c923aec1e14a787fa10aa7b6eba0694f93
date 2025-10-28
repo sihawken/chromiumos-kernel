@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "650713b6_ef210140",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2025-10-28T07:26:58Z",
+      "side": 1,
+      "message": "nit: It is not a data structure but an array.",
+      "revId": "474cc6c923aec1e14a787fa10aa7b6eba0694f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bbd3781_9b3a0118",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2025-10-28T07:26:58Z",
+      "side": 1,
+      "message": "Anyway, this looks good to me. (confirm it reverts crrev/c/7033913 partially).",
+      "revId": "474cc6c923aec1e14a787fa10aa7b6eba0694f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
