@@ -2408,6 +2408,12 @@ bool mtk_dp_parse_audio_cap_v2(struct mtk_dp *mtk_dp, struct mtk_dp_audio_cfg *c
 		return false;
 	}
 
+	if (cfg->channels == 0 || cfg->sample_rate == 0) {
+		drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] Channels:%d or Sample_rate:%d is Zero\n",
+			cfg->channels, cfg->sample_rate);
+		return false;
+	}
+
 	return true;
 }
 
