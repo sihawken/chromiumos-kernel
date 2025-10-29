@@ -16,6 +16,24 @@
       "message": "Device tree node is highly related to the driver. Could we wait until driver is done?",
       "revId": "fe186b5806cdb83390cc2a52f1dbe8aae60097d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47359772_6acfd396",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-10-29T07:09:30Z",
+      "side": 1,
+      "message": "okay",
+      "parentUuid": "ca42b13c_acf15a2c",
+      "revId": "fe186b5806cdb83390cc2a52f1dbe8aae60097d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
