@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac41203_413c00a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-10-30T06:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e285bb6_30534376",
+      "revId": "3f6b0c6366e98bc07d744386070915a34cd58344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d91eb3e1_17b547dc",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c936e818_5ea0f5cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-10-30T06:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d91eb3e1_17b547dc",
+      "revId": "3f6b0c6366e98bc07d744386070915a34cd58344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90bb8352_63f872e2",
@@ -48,6 +84,30 @@
       "writtenOn": "2025-10-28T15:22:00Z",
       "side": 1,
       "message": "There\u0027s a bug for the existing anakin .dts files. After those are fixed, move this node to a separate .dtso (with fw_config field `DB`).",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 2
+      },
+      "revId": "3f6b0c6366e98bc07d744386070915a34cd58344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8c6305c_fec25495",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-anakin-touchscreen.dtso",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-10-30T06:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90bb8352_63f872e2",
       "range": {
         "startLine": 12,
         "startChar": 0,
