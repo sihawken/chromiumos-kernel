@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6afd35e1_449af10b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-30T08:16:38Z",
+      "side": 1,
+      "message": "LGTM. Let\u0027s wait fro the FROMLIST version",
+      "revId": "e51f2e3fb751b182e8b3067a2dd675be950a0c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
