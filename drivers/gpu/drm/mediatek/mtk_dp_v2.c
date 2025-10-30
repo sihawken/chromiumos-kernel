@@ -18,6 +18,7 @@
 #include <drm/drm_panel.h>
 #include <drm/drm_print.h>
 #include <drm/drm_probe_helper.h>
+#include <drm/drm_file.h>
 
 #include <linux/arm-smccc.h>
 #include <linux/atomic.h>
@@ -104,8 +105,10 @@
 #define DP_CHECK_PHY_POLLING_DELAY_TIME		0
 #define DP_CHECK_PHY_POLLING_TIMEOUT		10
 
-#define GET_DP_ENCODER_ID(dev, dp_dev) \
-	((dev) == (dp_dev) ? DP_ENCODER_ID_0 : DP_ENCODER_ID_1)
+static inline struct mtk_dp_con *to_mtk_dp_con(struct drm_connector *c)
+{
+	return container_of(c, struct mtk_dp_con, connector);
+}
 
 enum aux_reply_cmd {
 	AUX_REPLY_ACK = 0x00,
@@ -4706,6 +4709,27 @@ static void mtk_dp_con_early_unregister_v2(struct drm_connector *connector)
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] connector[%d] early unregister\n", mtk_dp_con_id(mtk_dp, mtk_con));
 }
 
+static bool g_video_mute = false;
+static int mtk_dp_video_mute_show(struct seq_file *s, void *unused)
+{
+	struct drm_connector *connector = (struct drm_connector *)s->private;
+	struct mtk_dp_con *mtk_dp_con = to_mtk_dp_con(connector);
+	struct mtk_dp *mtk_dp = mtk_dp_con->mtk_dp;
+
+	mtk_dp_video_mute_v2(mtk_dp, DP_SST_ENCODER_PORT, !g_video_mute);
+	g_video_mute = true;
+
+	return 0;
+}
+DEFINE_SHOW_ATTRIBUTE(mtk_dp_video_mute);
+
+static void mtk_dp_con_debugfs_create(struct drm_connector *connector,
+					struct dentry *root)
+{
+	debugfs_create_file("sst_video_mute",
+			0644, root, connector, &mtk_dp_video_mute_fops);
+}
+
 static const struct drm_connector_funcs mtk_dp_con_funcs = {
 	.reset = drm_atomic_helper_connector_reset,
 	.fill_modes = drm_helper_probe_single_connector_modes,
@@ -4716,6 +4740,7 @@ static const struct drm_connector_funcs mtk_dp_con_funcs = {
 	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
 	.late_register = mtk_dp_con_late_register_v2,
 	.early_unregister = mtk_dp_con_early_unregister_v2,
+	.debugfs_init = mtk_dp_con_debugfs_create,
 };
 
 static enum drm_mode_status mtk_dp_con_mode_valid_v2(struct drm_connector *connector,
