@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad9fd85f_fca047b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3613632
+      },
+      "writtenOn": "2025-10-30T03:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be0125c5_21be13f7",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "5ad37decb0ac2dfe6fd01891b67c9f717901d4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b54dec8_e3b2c4bf",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "In fact, this function is not related to the hs400es.",
       "parentUuid": "3b54dec8_e3b2c4bf",
+      "range": {
+        "startLine": 2745,
+        "startChar": 1,
+        "endLine": 2749,
+        "endChar": 2
+      },
+      "revId": "5ad37decb0ac2dfe6fd01891b67c9f717901d4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea267768_0e3d3308",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2749,
+      "author": {
+        "id": 3613632
+      },
+      "writtenOn": "2025-10-30T03:17:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "232b8eba_9c5d728e",
       "range": {
         "startLine": 2745,
         "startChar": 1,
