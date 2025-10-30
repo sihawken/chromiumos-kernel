@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be0125c5_21be13f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3613632
+      },
+      "writtenOn": "2025-10-30T03:17:24Z",
+      "side": 1,
+      "message": "We need to enable a new feature of eMMC so that eMMC can transmit on both CMD and DATA pins at the same time in CMDQ mode.",
+      "parentUuid": "20b254ce_bf1ea1ec",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "5ad37decb0ac2dfe6fd01891b67c9f717901d4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b54dec8_e3b2c4bf",
         "filename": "drivers/mmc/host/mtk-sd.c",
         "patchSetId": 9
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-29T03:58:58Z",
       "side": 1,
       "message": "Does doing this here instead of in msdc_hs400_enhanced_strobe match the spec? If so, can we send this to mailing list and land FROMLIST version instead?",
+      "range": {
+        "startLine": 2745,
+        "startChar": 1,
+        "endLine": 2749,
+        "endChar": 2
+      },
+      "revId": "5ad37decb0ac2dfe6fd01891b67c9f717901d4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "232b8eba_9c5d728e",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2749,
+      "author": {
+        "id": 3613632
+      },
+      "writtenOn": "2025-10-30T03:17:24Z",
+      "side": 1,
+      "message": "In fact, this function is not related to the hs400es.",
+      "parentUuid": "3b54dec8_e3b2c4bf",
       "range": {
         "startLine": 2745,
         "startChar": 1,
