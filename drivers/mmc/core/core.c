@@ -70,6 +70,7 @@ static int mmc_schedule_delayed_work(struct delayed_work *work,
 	 * executed simultaneously. Second, the queue becomes frozen when
 	 * userspace becomes frozen during system PM.
 	 */
+	pr_info("mmc_schedule_delayed_work ptr: %p \n", (void *)work);
 	return queue_delayed_work(system_freezable_wq, work, delay);
 }
 

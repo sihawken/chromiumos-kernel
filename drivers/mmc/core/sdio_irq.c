@@ -63,6 +63,8 @@ static int process_sdio_pending_irqs(struct mmc_host *host)
 	unsigned char pending;
 	struct sdio_func *func;
 
+	WARN_ON(!card);
+
 	/* Don't process SDIO IRQs if the card is suspended. */
 	if (mmc_card_suspended(card))
 		return 0;
@@ -77,6 +79,9 @@ static int process_sdio_pending_irqs(struct mmc_host *host)
 	 */
 	func = card->sdio_single_irq;
 	if (func && sdio_irq_pending) {
+		if (!func->irq_handler)
+			pr_err("%s: Handle single SDIO pending IRQ with no handler\n",
+			       sdio_func_id(func));
 		func->irq_handler(func);
 		return 1;
 	}
@@ -114,6 +119,9 @@ static void sdio_run_irqs(struct mmc_host *host)
 {
 	mmc_claim_host(host);
 	if (host->sdio_irqs) {
+		if (host->rescan_disable)
+			pr_err("SDIO host stopped but func irqs not release clearly, sdio_irqs: %d\n",
+			       host->sdio_irqs);
 		process_sdio_pending_irqs(host);
 		if (!host->sdio_irq_pending)
 			host->ops->ack_sdio_irq(host);
@@ -280,6 +288,7 @@ static void sdio_single_irq_set(struct mmc_card *card)
 			func = card->sdio_func[i];
 			if (func && func->irq_handler) {
 				card->sdio_single_irq = func;
+				pr_info("Set SDIO single irq as func %d\n", func->num);
 				break;
 			}
 		}
@@ -347,7 +356,7 @@ int sdio_release_irq(struct sdio_func *func)
 	if (!func)
 		return -EINVAL;
 
-	pr_debug("SDIO: Disabling IRQ for %s...\n", sdio_func_id(func));
+	pr_info("SDIO: Disabling IRQ for %s...\n", sdio_func_id(func));
 
 	if (func->irq_handler) {
 		func->irq_handler = NULL;
