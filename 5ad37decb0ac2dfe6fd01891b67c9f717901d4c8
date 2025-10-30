@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27243e4a_4f6db909",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-30T03:34:54Z",
+      "side": 1,
+      "message": "Nothing changed? I think the commit message is unclear. Please edit it directly instead of explaining here.",
+      "parentUuid": "ad9fd85f_fca047b9",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "5ad37decb0ac2dfe6fd01891b67c9f717901d4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b54dec8_e3b2c4bf",
         "filename": "drivers/mmc/host/mtk-sd.c",
         "patchSetId": 9
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "232b8eba_9c5d728e",
+      "range": {
+        "startLine": 2745,
+        "startChar": 1,
+        "endLine": 2749,
+        "endChar": 2
+      },
+      "revId": "5ad37decb0ac2dfe6fd01891b67c9f717901d4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f157d7_7e259a2d",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2749,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-30T03:34:54Z",
+      "side": 1,
+      "message": "Per offline discussions, the one in msdc_hs400_enhanced_strobe is for compatibility of some old chips. But we still need FROMLIST version.",
+      "parentUuid": "ea267768_0e3d3308",
       "range": {
         "startLine": 2745,
         "startChar": 1,
