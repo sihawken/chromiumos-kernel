@@ -70,6 +70,30 @@
       },
       "revId": "b8d36404d9c47baebc696b77687b72d55fc4a0ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aed38dc_9e9c22c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-31T08:34:12Z",
+      "side": 1,
+      "message": "1. So we know that the clock cycle is abnormal but still not sure the reason?\n2. The official solution will fix the clock cycle issue?\n\n\u003e For third question, this issue will occur on other device, so they all need this patch.\n\nIf so, instead of \"on the Anakin project\", please say \"on Skywalker\".",
+      "parentUuid": "55e79ee0_5625427a",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 410
+      },
+      "revId": "b8d36404d9c47baebc696b77687b72d55fc4a0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
