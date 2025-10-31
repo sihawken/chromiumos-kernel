@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54ef3af7_f9f55cea",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1699,
+      "author": {
+        "id": 1557887
+      },
+      "writtenOn": "2025-10-31T01:44:09Z",
+      "side": 1,
+      "message": "I will remove it.",
+      "parentUuid": "7a853878_7d122c1a",
+      "revId": "84c57c36530e76ca822e713fb24ec27905b95ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff77317e_8cbfe703",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2025-10-30T09:55:55Z",
       "side": 1,
       "message": "What\u0027s this for?",
+      "revId": "84c57c36530e76ca822e713fb24ec27905b95ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85e82029_eccab2fd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1700,
+      "author": {
+        "id": 1557887
+      },
+      "writtenOn": "2025-10-31T01:44:09Z",
+      "side": 1,
+      "message": "I will remove it.\nXD",
+      "parentUuid": "ff77317e_8cbfe703",
       "revId": "84c57c36530e76ca822e713fb24ec27905b95ec5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f98833f_c052b20b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 1557887
+      },
+      "writtenOn": "2025-10-31T01:44:09Z",
+      "side": 1,
+      "message": "It is RDMA CRC flow flag, I guess it can be add in rdma driver data?",
+      "parentUuid": "c8a0f42d_b8083998",
+      "revId": "84c57c36530e76ca822e713fb24ec27905b95ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d92d18da_fd1d8c9a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
         "patchSetId": 2
@@ -65,6 +119,30 @@
       "writtenOn": "2025-10-30T09:55:55Z",
       "side": 1,
       "message": "Do not hardcode address",
+      "range": {
+        "startLine": 1702,
+        "startChar": 3,
+        "endLine": 1703,
+        "endChar": 30
+      },
+      "revId": "84c57c36530e76ca822e713fb24ec27905b95ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f931fd54_3a7de05b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1557887
+      },
+      "writtenOn": "2025-10-31T01:44:09Z",
+      "side": 1,
+      "message": "ok, the macro ofr the addr will be add which file？",
+      "parentUuid": "d92d18da_fd1d8c9a",
       "range": {
         "startLine": 1702,
         "startChar": 3,
@@ -106,6 +184,24 @@
       "side": 1,
       "message": "Oh this is a common property. Please move this above mediatek-specific properties.",
       "parentUuid": "c2cbc869_b8c8cebc",
+      "revId": "84c57c36530e76ca822e713fb24ec27905b95ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a917467_7dae2dc5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1707,
+      "author": {
+        "id": 1557887
+      },
+      "writtenOn": "2025-10-31T01:44:09Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "c0deb226_bf568826",
       "revId": "84c57c36530e76ca822e713fb24ec27905b95ec5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
