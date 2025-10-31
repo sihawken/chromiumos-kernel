@@ -237,6 +237,30 @@
       },
       "revId": "5ad37decb0ac2dfe6fd01891b67c9f717901d4c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c160a71_0ecf4767",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2749,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-31T03:28:53Z",
+      "side": 1,
+      "message": "Per another offline sync, this is a workaround so we are not able to send this to the mailing list as it is. Mengqi will update the commit message for this, and we plan to land this as a CHROMIUM patch.",
+      "parentUuid": "29f157d7_7e259a2d",
+      "range": {
+        "startLine": 2745,
+        "startChar": 1,
+        "endLine": 2749,
+        "endChar": 2
+      },
+      "revId": "5ad37decb0ac2dfe6fd01891b67c9f717901d4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
