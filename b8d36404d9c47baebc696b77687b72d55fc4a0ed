@@ -142,6 +142,30 @@
       },
       "revId": "b8d36404d9c47baebc696b77687b72d55fc4a0ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c20d84a4_a0adcbec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-31T09:36:57Z",
+      "side": 1,
+      "message": "\u003e We know the reason, now we are trying to fix this\n\nOk, I assume  this implies that it takes time to have the official patch and we need a fix right now.",
+      "parentUuid": "3b7deaf9_958ee27c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 410
+      },
+      "revId": "b8d36404d9c47baebc696b77687b72d55fc4a0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
