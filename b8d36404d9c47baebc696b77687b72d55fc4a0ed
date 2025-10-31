@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d30f11_01acfa5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-31T05:56:13Z",
+      "side": 1,
+      "message": "First of all, this line is too long.\nSecond, could we clarify why clock frequency is abnormal by involving clock owner?\nThird, if you really need this patch, please confirm this won\u0027t break other device not only Anakin.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 410
+      },
+      "revId": "b8d36404d9c47baebc696b77687b72d55fc4a0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
