@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47091178_ab51620a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2025-10-31T19:49:37Z",
+      "side": 1,
+      "message": "Adding reviewers from the patch this depends on, and removing tfiga@ as I believe tfiga@ is OOO for some time.\n\nUnderstood that this patchset may need to wait until the next merge window.",
+      "revId": "9e33a01b34bb1a20d66c88e23df713f999640230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
