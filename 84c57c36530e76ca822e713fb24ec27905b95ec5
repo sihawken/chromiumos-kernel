@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c07704c_98245813",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-31T08:43:07Z",
+      "side": 1,
+      "message": "Isn\u0027t this only for debug? Also, the property name here seems to mismatch the one in driver (driver expect `crc-to-debug-out`)",
+      "parentUuid": "7f98833f_c052b20b",
+      "revId": "84c57c36530e76ca822e713fb24ec27905b95ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d92d18da_fd1d8c9a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
         "patchSetId": 2
@@ -143,6 +161,30 @@
       "side": 1,
       "message": "ok, the macro ofr the addr will be add which file？",
       "parentUuid": "d92d18da_fd1d8c9a",
+      "range": {
+        "startLine": 1702,
+        "startChar": 3,
+        "endLine": 1703,
+        "endChar": 30
+      },
+      "revId": "84c57c36530e76ca822e713fb24ec27905b95ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d060aef_9f347f97",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-31T08:43:07Z",
+      "side": 1,
+      "message": "Actually you should not touch other devices\u0027 register directly. Please use syscon and regmap API (see include/linux/mfd/syscon.h and drivers/base/regmap/internal.h)",
+      "parentUuid": "f931fd54_3a7de05b",
       "range": {
         "startLine": 1702,
         "startChar": 3,
