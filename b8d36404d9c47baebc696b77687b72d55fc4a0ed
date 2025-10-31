@@ -22,6 +22,30 @@
       },
       "revId": "b8d36404d9c47baebc696b77687b72d55fc4a0ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "244e300b_a61d08c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3613632
+      },
+      "writtenOn": "2025-10-31T08:26:08Z",
+      "side": 1,
+      "message": "For second question, we have confirmed this abnormal clock cycle is caused by MSDC, it\u0027s not related with clock owner.\nFor third question, this issue will occur on other device, so they all need this patch.",
+      "parentUuid": "02d30f11_01acfa5f",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 410
+      },
+      "revId": "b8d36404d9c47baebc696b77687b72d55fc4a0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
