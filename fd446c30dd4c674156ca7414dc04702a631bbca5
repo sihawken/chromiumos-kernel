@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "182fe1bc_ebe15f9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-11-03T04:57:21Z",
+      "side": 1,
+      "message": "M143 MR approval: b/442001357#comment49",
+      "revId": "fd446c30dd4c674156ca7414dc04702a631bbca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
