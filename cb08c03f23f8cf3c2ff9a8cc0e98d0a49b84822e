@@ -16,6 +16,24 @@
       "message": "@ribalda@chromium.org it seems this is the only ROI patch that is missing on 6.12 after the Chicony, I didn\u0027t test it though, let me know if we should proceed merging it anyway.",
       "revId": "cb08c03f23f8cf3c2ff9a8cc0e98d0a49b84822e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68759c50_f06edc46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2025-11-03T18:46:04Z",
+      "side": 1,
+      "message": "I think it is safe to merge without test.\n\nThanks :)",
+      "parentUuid": "95b4b56a_b1c20ddc",
+      "revId": "cb08c03f23f8cf3c2ff9a8cc0e98d0a49b84822e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
