@@ -34,6 +34,24 @@
       "parentUuid": "95b4b56a_b1c20ddc",
       "revId": "cb08c03f23f8cf3c2ff9a8cc0e98d0a49b84822e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d683f75_42f3ec09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4257463
+      },
+      "writtenOn": "2025-11-03T19:00:52Z",
+      "side": 1,
+      "message": "Should I add a \"Verified\" vote anyway? Or is it possible to merge this without this tag?",
+      "parentUuid": "68759c50_f06edc46",
+      "revId": "cb08c03f23f8cf3c2ff9a8cc0e98d0a49b84822e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
