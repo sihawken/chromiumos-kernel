@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c82dcf0_cf668602",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-11-03T03:53:29Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"diable\" is a possible misspelling of \"disable\".\n\nTo bypass Spellchecker, add a ...\n\n\"diable\" is a possible misspelling of \"disable\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 9,
+        "startChar": 39,
+        "endLine": 9,
+        "endChar": 45
+      },
+      "revId": "407d1b3f956f4b47c3e2f27b09b351b6ea86ff1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
