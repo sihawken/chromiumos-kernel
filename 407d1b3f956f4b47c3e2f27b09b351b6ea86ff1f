@@ -81,6 +81,24 @@
       "parentUuid": "cbb4c300_f8aeaee5",
       "revId": "407d1b3f956f4b47c3e2f27b09b351b6ea86ff1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e3b424_d155e2c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-11-03T09:04:45Z",
+      "side": 1,
+      "message": "The driver itself is supposed to work with every combination of configs unless it violate the dependency described in Kconfig. Also, config is not for describing what feature a certain platform supports or not. The proper way is checking the device tree or platform data in the driver.",
+      "parentUuid": "ae02fd57_e17a590f",
+      "revId": "407d1b3f956f4b47c3e2f27b09b351b6ea86ff1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
