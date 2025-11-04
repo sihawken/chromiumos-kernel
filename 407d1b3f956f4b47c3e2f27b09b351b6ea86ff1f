@@ -117,6 +117,24 @@
       "parentUuid": "49e3b424_d155e2c9",
       "revId": "407d1b3f956f4b47c3e2f27b09b351b6ea86ff1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0184edd2_a2fb5659",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-11-04T08:03:19Z",
+      "side": 1,
+      "message": "After internal discussion with treapking@ and wenst@, we think the error described in the bug is reasonable. Given MT8189 hardware actually support optee, it would be weird and inflexible to say \"not supported\" either in device tree or platform data, we think the viable solution is \n1) changing the log level of that error to warning since this is a optional feature\nOR\n2) we need to ignore this specific log in the tests.",
+      "parentUuid": "0f1246d0_6f58bf73",
+      "revId": "407d1b3f956f4b47c3e2f27b09b351b6ea86ff1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
