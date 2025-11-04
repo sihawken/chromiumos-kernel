@@ -99,6 +99,24 @@
       "parentUuid": "ae02fd57_e17a590f",
       "revId": "407d1b3f956f4b47c3e2f27b09b351b6ea86ff1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1246d0_6f58bf73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-11-04T02:13:33Z",
+      "side": 1,
+      "message": "Tee is a feature, need Linux tee core interface. If only add one tee flag in vcodec driver, how to make sure tee core is enabled?",
+      "parentUuid": "49e3b424_d155e2c9",
+      "revId": "407d1b3f956f4b47c3e2f27b09b351b6ea86ff1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
