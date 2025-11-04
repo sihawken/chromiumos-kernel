@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa67c869_6f49e966",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463882
+      },
+      "writtenOn": "2025-11-04T01:00:24Z",
+      "side": 1,
+      "message": "I have created a patch set based on the stable linux-6.6.y. Please review it.",
+      "revId": "02f7bcd8fdf1e485d7cd4fb0b88a466ae1cb7d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
