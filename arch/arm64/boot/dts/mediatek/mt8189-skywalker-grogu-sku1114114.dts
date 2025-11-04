@@ -7,18 +7,18 @@
 
 / {
 	model = "Google starros sku1114114 board";
-	compatible = "google,grogu-sku1114114", "google,grogu-sku1114115",
-		     "google,grogu-sku1114118", "google,grogu-sku1114119",
-		     "google,grogu-sku1114122", "google,grogu-sku1114123",
-		     "google,grogu-sku1114126", "google,grogu-sku1114127",
-		     "google,grogu-sku1114130", "google,grogu-sku1114131",
-		     "google,grogu-sku1114134", "google,grogu-sku1114135",
-		     "google,grogu-sku1114138", "google,grogu-sku1114139",
-		     "google,grogu-sku1114142", "google,grogu-sku1114143",
+	compatible = "google,grogu-sku1114114", "google,grogu-sku1114118",
+		     "google,grogu-sku1114122", "google,grogu-sku1114126",
+		     "google,grogu-sku1114130", "google,grogu-sku1114134",
+		     "google,grogu-sku1114138", "google,grogu-sku1114142",
 		     "google,grogu", "mediatek,mt8189";
 	chassis-type = "laptop";
 };
 
 &touchscreen_focal {
+	status = "okay";
+};
+
+&trackpad_elan {
 	status = "okay";
 };

@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright (C) 2025 Google Inc.
+ */
+/dts-v1/;
+#include "mt8189-skywalker-grogu.dtsi"
+
+/ {
+	model = "Google starros sku1114113 board";
+	compatible = "google,grogu-sku1114113", "google,grogu-sku1114117",
+		     "google,grogu-sku1114121", "google,grogu-sku1114125",
+		     "google,grogu-sku1114129", "google,grogu-sku1114133",
+		     "google,grogu-sku1114137", "google,grogu-sku1114141",
+		     "google,grogu", "mediatek,mt8189";
+	chassis-type = "laptop";
+};
+
+&ap_i2c_tchpad {
+	trackpad@38 {
+		status = "okay";
+	};
+};
