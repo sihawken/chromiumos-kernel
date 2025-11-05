@@ -16,6 +16,24 @@
       "message": "You need to revert `keypad,num-columns \u003d \u003c18\u003e;` back to 15 here?\n\nOr reverse the keyboard designation with this one being the default and changed keyboard layout being the overlay.",
       "revId": "0868c1a7462edb916417db482483dff8a499badb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aee1e4d_cbb71b5f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-anakin-kb-v10.dtso",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-11-05T04:22:53Z",
+      "side": 1,
+      "message": "Nope, all anakin revs/skus are using `keypad,num-columns \u003d \u003c18\u003e`. No matter whether that\u0027s correct or not, this patch doesn\u0027t change it.",
+      "parentUuid": "de2be75b_4466884b",
+      "revId": "0868c1a7462edb916417db482483dff8a499badb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
