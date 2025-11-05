@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6827c78d_f8de8220",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-11-05T04:28:45Z",
+      "side": 0,
+      "message": "What happened to these source files? I assume you should delete them in this CL as well?",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 65
+      },
+      "revId": "b77a53004500d18becb15b229c74fc55af9a180f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
