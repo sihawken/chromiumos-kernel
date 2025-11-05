@@ -52,6 +52,24 @@
       "parentUuid": "68759c50_f06edc46",
       "revId": "cb08c03f23f8cf3c2ff9a8cc0e98d0a49b84822e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c2ce91_4466896c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2025-11-05T07:29:31Z",
+      "side": 1,
+      "message": "Verified is needed to submit to CQ, and this shows the author of Owner of this CL verified this CL works as expected, so please set it from the next time ;) (This time I hit V+1 and CQ+2 so no problem!)",
+      "parentUuid": "2d683f75_42f3ec09",
+      "revId": "cb08c03f23f8cf3c2ff9a8cc0e98d0a49b84822e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
