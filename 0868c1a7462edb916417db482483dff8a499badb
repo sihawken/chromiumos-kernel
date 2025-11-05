@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de2be75b_4466884b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-anakin-kb-v10.dtso",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-11-05T04:08:31Z",
+      "side": 1,
+      "message": "You need to revert `keypad,num-columns \u003d \u003c18\u003e;` back to 15 here?\n\nOr reverse the keyboard designation with this one being the default and changed keyboard layout being the overlay.",
+      "revId": "0868c1a7462edb916417db482483dff8a499badb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
