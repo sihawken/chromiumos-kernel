@@ -365,6 +365,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02df8d53_fcecc236",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-11-06T03:53:46Z",
+      "side": 1,
+      "message": "It seems that the latest version is using hardcoded address in driver. The proper way is using regmap.",
+      "parentUuid": "79137bf2_f44956a2",
+      "range": {
+        "startLine": 1702,
+        "startChar": 3,
+        "endLine": 1703,
+        "endChar": 30
+      },
+      "revId": "84c57c36530e76ca822e713fb24ec27905b95ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2cbc869_b8c8cebc",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
         "patchSetId": 2

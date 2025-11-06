@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96951334_104ae158",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-11-06T03:53:46Z",
+      "side": 1,
+      "message": "Is this actually a u32 or a boolean?",
+      "revId": "ce5c40529d7f0378d8e4850a226dcb06da972028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
