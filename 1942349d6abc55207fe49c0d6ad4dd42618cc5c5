@@ -104,6 +104,24 @@
       "parentUuid": "9433f081_e5a00506",
       "revId": "1942349d6abc55207fe49c0d6ad4dd42618cc5c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba779b14_50926cba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-06T08:35:56Z",
+      "side": 1,
+      "message": "I have never seen the `retry-bot-review` thing work... If the bot doesn\u0027t come back after a new patchset, can we assume the bot is not working and submit this patch?",
+      "parentUuid": "9c0fa58f_30e3d7f6",
+      "revId": "1942349d6abc55207fe49c0d6ad4dd42618cc5c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
