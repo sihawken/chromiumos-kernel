@@ -411,6 +411,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9130ed3e_263e7da9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-11-06T07:36:07Z",
+      "side": 1,
+      "message": "Acknowledged. Let\u0027s discuss the rest on the driver CL",
+      "parentUuid": "41ff6028_ec8231b0",
+      "range": {
+        "startLine": 1702,
+        "startChar": 3,
+        "endLine": 1703,
+        "endChar": 30
+      },
+      "revId": "84c57c36530e76ca822e713fb24ec27905b95ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2cbc869_b8c8cebc",
@@ -478,6 +502,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "4a917467_7dae2dc5",
+      "revId": "84c57c36530e76ca822e713fb24ec27905b95ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c60e0171_26c997b6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1707,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-11-06T07:36:07Z",
+      "side": 1,
+      "message": "This is still unchanged.",
+      "parentUuid": "821bae56_91a68f3f",
       "revId": "84c57c36530e76ca822e713fb24ec27905b95ec5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
