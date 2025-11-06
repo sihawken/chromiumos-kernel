@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a7985ce_c4cf51ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-11-06T07:43:28Z",
+      "side": 1,
+      "message": "Add BUG, TEST, and UPSTREAM-TASK",
+      "revId": "7685683e607f1103fbb620987cbb22bf1a75b475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
