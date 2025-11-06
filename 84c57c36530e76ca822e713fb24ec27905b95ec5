@@ -221,6 +221,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ee0065d_44c2bc73",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1557887
+      },
+      "writtenOn": "2025-11-06T02:47:53Z",
+      "side": 1,
+      "message": "I can use:of_parse_phandle and of_address_to_resource to get node reg addr.",
+      "parentUuid": "7d060aef_9f347f97",
+      "range": {
+        "startLine": 1702,
+        "startChar": 3,
+        "endLine": 1703,
+        "endChar": 30
+      },
+      "revId": "84c57c36530e76ca822e713fb24ec27905b95ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2cbc869_b8c8cebc",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
         "patchSetId": 2
