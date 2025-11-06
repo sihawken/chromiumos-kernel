@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fb450d5_7e485470",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1699,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-11-06T03:20:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54ef3af7_f9f55cea",
+      "revId": "84c57c36530e76ca822e713fb24ec27905b95ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff77317e_8cbfe703",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "I will remove it.\nXD",
       "parentUuid": "ff77317e_8cbfe703",
+      "revId": "84c57c36530e76ca822e713fb24ec27905b95ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d192690f_52de60dc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1700,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-11-06T03:20:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85e82029_eccab2fd",
       "revId": "84c57c36530e76ca822e713fb24ec27905b95ec5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +156,24 @@
       "side": 1,
       "message": "Isn\u0027t this only for debug? Also, the property name here seems to mismatch the one in driver (driver expect `crc-to-debug-out`)",
       "parentUuid": "7f98833f_c052b20b",
+      "revId": "84c57c36530e76ca822e713fb24ec27905b95ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1746839a_baab3039",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-11-06T03:20:49Z",
+      "side": 1,
+      "message": "it need for rdma ,it is not for debug",
+      "parentUuid": "2c07704c_98245813",
       "revId": "84c57c36530e76ca822e713fb24ec27905b95ec5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -233,6 +287,30 @@
       "side": 1,
       "message": "I can use:of_parse_phandle and of_address_to_resource to get node reg addr.",
       "parentUuid": "7d060aef_9f347f97",
+      "range": {
+        "startLine": 1702,
+        "startChar": 3,
+        "endLine": 1703,
+        "endChar": 30
+      },
+      "revId": "84c57c36530e76ca822e713fb24ec27905b95ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "877becd6_014def10",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-11-06T03:20:49Z",
+      "side": 1,
+      "message": "I remove it,",
+      "parentUuid": "8ee0065d_44c2bc73",
       "range": {
         "startLine": 1702,
         "startChar": 3,
