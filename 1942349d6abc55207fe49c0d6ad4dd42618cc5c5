@@ -86,6 +86,24 @@
       "parentUuid": "fb801557_32716e83",
       "revId": "1942349d6abc55207fe49c0d6ad4dd42618cc5c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c0fa58f_30e3d7f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2025-11-06T07:22:25Z",
+      "side": 1,
+      "message": "Maybe you need to put it after TEST\u003d line and retry bot-review?",
+      "parentUuid": "9433f081_e5a00506",
+      "revId": "1942349d6abc55207fe49c0d6ad4dd42618cc5c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
