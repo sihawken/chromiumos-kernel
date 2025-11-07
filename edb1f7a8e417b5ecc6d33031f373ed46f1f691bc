@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "622bdb38_3464a1e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-07T07:19:44Z",
+      "side": 1,
+      "message": "While we are still waiting for the M143 merge approval, request owner\u0027s approval first so we can land this earlier.",
+      "revId": "edb1f7a8e417b5ecc6d33031f373ed46f1f691bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
