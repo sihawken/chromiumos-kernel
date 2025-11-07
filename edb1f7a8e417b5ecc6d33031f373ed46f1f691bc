@@ -16,6 +16,23 @@
       "message": "While we are still waiting for the M143 merge approval, request owner\u0027s approval first so we can land this earlier.",
       "revId": "edb1f7a8e417b5ecc6d33031f373ed46f1f691bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca6ef73_5ac917f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-07T10:54:22Z",
+      "side": 1,
+      "message": "Merge approved at b/445557837#comment54",
+      "revId": "edb1f7a8e417b5ecc6d33031f373ed46f1f691bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
