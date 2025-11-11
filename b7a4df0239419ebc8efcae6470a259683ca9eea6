@@ -33,6 +33,24 @@
       "message": "@yuanhsinte@chromium.org \nThis issue has been approved for merging（b/458221604#comment5）. Please help me with CQ + 2, thank you.",
       "revId": "b7a4df0239419ebc8efcae6470a259683ca9eea6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96c0342e_1010fc35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-11T03:41:06Z",
+      "side": 1,
+      "message": "Oops, I also filed a merge request at b/440277000...",
+      "parentUuid": "66c38b30_ca11ea3c",
+      "revId": "b7a4df0239419ebc8efcae6470a259683ca9eea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
