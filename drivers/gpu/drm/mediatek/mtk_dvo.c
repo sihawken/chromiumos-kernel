@@ -50,6 +50,7 @@
 #define ULTRA_LOW_US					23
 #define URGENT_HIGH_US					12
 #define URGENT_LOW_US					11
+#define VFP_MUTEX_TRIG_TIME				3
 
 enum mtk_dvo_out_bit_num {
 	MTK_DVO_OUT_BIT_NUM_8BITS,
@@ -433,6 +434,14 @@ static void mtk_dvo_config_vsync(struct mtk_dvo *dvo,
 	mtk_dvo_mask(dvo, porch_addr,
 		     (sync->back_porch + sync->sync_width) << VSYNC2ACT,
 	     dvo->conf->dimension_mask << VSYNC2ACT);
+	if (VFP_MUTEX_TRIG_TIME < sync->front_porch ) {
+		mtk_dvo_mask(dvo, DVO_MUTEX_VSYNC_SET,
+		     true << MUTEX_VSYNC_SEL,
+		     MUTEX_VSYNC_SEL_MASK);
+		mtk_dvo_mask(dvo, DVO_MUTEX_VSYNC_SET,
+		     VFP_MUTEX_TRIG_TIME << MUTEX_VFP,
+		     MUTEX_VFP_MASK << MUTEX_VFP);
+	}
 }
 
 static void mtk_dvo_config_vsync_lodd(struct mtk_dvo *dvo,

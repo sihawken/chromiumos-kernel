@@ -134,8 +134,10 @@
 #define EXT_TG_DLY_LINE_MASK			(0xffff << 0)
 
 #define DVO_MUTEX_VSYNC_SET		0x84
-#define MUTEX_VSYNC_SEL				BIT(0)
-#define MUTEX_VFP_MASK				GENMASK(19, 4)
+#define MUTEX_VSYNC_SEL			0
+#define MUTEX_VSYNC_SEL_MASK	BIT(0)
+#define MUTEX_VFP               4
+#define MUTEX_VFP_MASK			(0xffff)
 
 #define DVO_PATTERN_CTRL		0x100
 #define PRE_PAT_EN				BIT(0)
