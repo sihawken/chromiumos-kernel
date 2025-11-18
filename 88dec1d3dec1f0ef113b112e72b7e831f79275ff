@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aeb17be_c9979833",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291862
+      },
+      "writtenOn": "2025-11-18T08:12:45Z",
+      "side": 1,
+      "message": "Fixed the problem as Sean\u0027s suggestion. Who could help to disable his CR? Thanks.",
+      "revId": "88dec1d3dec1f0ef113b112e72b7e831f79275ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
