@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce17db38_722832d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2025-11-20T18:20:22Z",
+      "side": 1,
+      "message": "Add the test line please and mark the CL as Verfied + 1.",
+      "revId": "a6630fb885daa35f0f76f4345f8ba39052f7f7a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
