@@ -308,6 +308,8 @@ struct mtk_dsi {
 	bool is_cphy;
 };
 
+static void mtk_dsi_wait_for_idle(struct mtk_dsi *dsi);
+
 static inline struct mtk_dsi *bridge_to_dsi(struct drm_bridge *b)
 {
 	return container_of(b, struct mtk_dsi, bridge);
@@ -953,12 +955,15 @@ static irqreturn_t mtk_dsi_irq(int irq, void *dev_id)
 static s32 mtk_dsi_switch_to_cmd_mode(struct mtk_dsi *dsi, u8 irq_flag, u32 t)
 {
 	mtk_dsi_irq_data_clear(dsi, irq_flag);
-	mtk_dsi_set_cmd_mode(dsi);
-
+	mtk_dsi_stop(dsi);
 	if (!mtk_dsi_wait_for_irq_done(dsi, irq_flag, t)) {
 		DRM_ERROR("failed to switch cmd mode\n");
 		return -ETIME;
 	} else {
+		DRM_ERROR("switch cmd mode\n");
+		mtk_dsi_set_cmd_mode(dsi);
+		mtk_dsi_wait_for_idle(dsi);
+		DRM_ERROR("cmd mode wait for idle done\n");
 		return 0;
 	}
 }
@@ -1068,9 +1073,10 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 	 * mtk_dsi_start() needs to be called in mtk_output_dsi_enable(),
 	 * after dsi is fully set.
 	 */
-	mtk_dsi_stop(dsi);
 
+	DRM_ERROR("Power off switch cmd mode\n");
 	mtk_dsi_switch_to_cmd_mode(dsi, VM_DONE_INT_FLAG, 500);
+
 	mtk_dsi_reset_engine(dsi);
 	mtk_dsi_lane0_ulp_mode_enter(dsi);
 	mtk_dsi_clk_ulp_mode_enter(dsi);
@@ -1078,6 +1084,8 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 	writel(0, dsi->regs + DSI_TXRX_CTRL(dsi->driver_data));
 
 	mtk_dsi_disable(dsi);
+	//mtk_dsi_stop(dsi);
+	DRM_ERROR("Power off swith cmd mode done\n");
 
 	clk_disable_unprepare(dsi->engine_clk);
 	clk_disable_unprepare(dsi->digital_clk);
@@ -1491,10 +1499,11 @@ static ssize_t mtk_dsi_host_transfer(struct mipi_dsi_host *host,
 
 	dsi_mode = readl(dsi->regs + DSI_MODE_CTRL(dsi->driver_data));
 	if (dsi_mode & MODE) {
-		mtk_dsi_stop(dsi);
+		DRM_ERROR("host trasfer switch cmd mode\n");
 		ret = mtk_dsi_switch_to_cmd_mode(dsi, VM_DONE_INT_FLAG, 500);
 		if (ret)
 			goto restore_dsi_mode;
+		DRM_ERROR("host trasfer swith cmd mode done\n");
 	}
 
 	mtk_dsi_lane_ready(dsi);
@@ -1628,9 +1637,10 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	dsi->bridge.type = DRM_MODE_CONNECTOR_DSI;
 	pm_runtime_enable(dev);
 
-	mtk_dsi_stop(dsi);
-
+	DRM_ERROR("Probe switch cmd mode\n");
 	mtk_dsi_switch_to_cmd_mode(dsi, VM_DONE_INT_FLAG, 500);
+	//mtk_dsi_stop(dsi);
+	DRM_ERROR("Probe swith cmd mode done\n");
 	return 0;
 }
 
