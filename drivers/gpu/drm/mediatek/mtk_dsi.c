@@ -308,6 +308,8 @@ struct mtk_dsi {
 	bool is_cphy;
 };
 
+static int mtk_dsi_wait_for_idle(struct mtk_dsi *dsi);
+
 static inline struct mtk_dsi *bridge_to_dsi(struct drm_bridge *b)
 {
 	return container_of(b, struct mtk_dsi, bridge);
@@ -952,15 +954,15 @@ static irqreturn_t mtk_dsi_irq(int irq, void *dev_id)
 
 static s32 mtk_dsi_switch_to_cmd_mode(struct mtk_dsi *dsi, u8 irq_flag, u32 t)
 {
+	int ret = 0;
 	mtk_dsi_irq_data_clear(dsi, irq_flag);
+	mtk_dsi_stop(dsi);
+	ret = mtk_dsi_wait_for_idle(dsi);
 	mtk_dsi_set_cmd_mode(dsi);
+	mtk_dsi_stop(dsi);
+	ret = ret | mtk_dsi_wait_for_idle(dsi);
 
-	if (!mtk_dsi_wait_for_irq_done(dsi, irq_flag, t)) {
-		DRM_ERROR("failed to switch cmd mode\n");
-		return -ETIME;
-	} else {
-		return 0;
-	}
+	return ret;
 }
 
 static int mtk_dsi_poweron(struct mtk_dsi *dsi)
@@ -1055,6 +1057,8 @@ err_refcount:
 
 static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 {
+	u32 dsi_mode = 0;
+
 	if (WARN_ON(dsi->refcount == 0))
 		return;
 
@@ -1068,9 +1072,13 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 	 * mtk_dsi_start() needs to be called in mtk_output_dsi_enable(),
 	 * after dsi is fully set.
 	 */
-	mtk_dsi_stop(dsi);
 
-	mtk_dsi_switch_to_cmd_mode(dsi, VM_DONE_INT_FLAG, 500);
+	dsi_mode = readl(dsi->regs + DSI_MODE_CTRL(dsi->driver_data));
+	if (dsi_mode & MODE) {
+		mtk_dsi_switch_to_cmd_mode(dsi, VM_DONE_INT_FLAG, 500);
+		DRM_INFO("power off switch cmd mode\n");
+	}
+
 	mtk_dsi_reset_engine(dsi);
 	mtk_dsi_lane0_ulp_mode_enter(dsi);
 	mtk_dsi_clk_ulp_mode_enter(dsi);
@@ -1392,19 +1400,20 @@ static int mtk_dsi_host_detach(struct mipi_dsi_host *host,
 	return 0;
 }
 
-static void mtk_dsi_wait_for_idle(struct mtk_dsi *dsi)
+static int mtk_dsi_wait_for_idle(struct mtk_dsi *dsi)
 {
 	int ret;
 	u32 val;
 
 	ret = readl_poll_timeout(dsi->regs + DSI_INTSTA, val, !(val & DSI_BUSY),
-				 4, 2000000);
+				 4, 35000);
 	if (ret) {
 		DRM_WARN("polling dsi wait not busy timeout!\n");
 
 		mtk_dsi_enable(dsi);
 		mtk_dsi_reset_engine(dsi);
 	}
+	return ret;
 }
 
 static u32 mtk_dsi_recv_cnt(u8 type, u8 *read_data)
@@ -1491,12 +1500,11 @@ static ssize_t mtk_dsi_host_transfer(struct mipi_dsi_host *host,
 	u8 read_data[16];
 	void *src_addr;
 	u8 irq_flag = CMD_DONE_INT_FLAG;
-	u32 dsi_mode;
+	u32 dsi_mode = 0;
 	int ret, i;
 
 	dsi_mode = readl(dsi->regs + DSI_MODE_CTRL(dsi->driver_data));
 	if (dsi_mode & MODE) {
-		mtk_dsi_stop(dsi);
 		ret = mtk_dsi_switch_to_cmd_mode(dsi, VM_DONE_INT_FLAG, 500);
 		if (ret)
 			goto restore_dsi_mode;
@@ -1573,6 +1581,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	struct mtk_dsi *dsi;
 	struct device *dev = &pdev->dev;
 	struct resource *regs;
+	u32 dsi_mode = 0;
 	int irq_num;
 	int ret;
 
@@ -1633,9 +1642,11 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	dsi->bridge.type = DRM_MODE_CONNECTOR_DSI;
 	pm_runtime_enable(dev);
 
-	mtk_dsi_stop(dsi);
-
-	mtk_dsi_switch_to_cmd_mode(dsi, VM_DONE_INT_FLAG, 500);
+	dsi_mode = readl(dsi->regs + DSI_MODE_CTRL(dsi->driver_data));
+	if (dsi_mode & MODE) {
+		mtk_dsi_switch_to_cmd_mode(dsi, VM_DONE_INT_FLAG, 500);
+		DRM_INFO("Probe switch cmd mode done\n");
+	}
 	return 0;
 }
 
