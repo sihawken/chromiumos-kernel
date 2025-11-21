@@ -16,6 +16,23 @@
       "message": "Merge approved at b/418697181#comment59.",
       "revId": "3b65d0aed51ed97806b526b1824666d03db85cab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "137fd6f4_52efd2eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2025-11-21T14:00:46Z",
+      "side": 1,
+      "message": "This series will cause suspend abnormal restarts on R143 branch, https://partnerissuetracker.corp.google.com/issues/444097386#comment34.",
+      "revId": "3b65d0aed51ed97806b526b1824666d03db85cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
