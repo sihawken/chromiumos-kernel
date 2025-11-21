@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52f5241d_5b69908a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-11-21T11:57:00Z",
+      "side": 1,
+      "message": "Add `UPSTREAM-TASK` to link the corresponding upstream tracking bug for this component.",
+      "revId": "23fce5936b3788ff722376257fae8be61fc85200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
