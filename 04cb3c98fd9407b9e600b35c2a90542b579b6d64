@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b81ec76_440b0e24",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-21T04:58:47Z",
+      "side": 1,
+      "message": "UPSTREAM-TASK",
+      "revId": "04cb3c98fd9407b9e600b35c2a90542b579b6d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7a8673c1_dc4a2a7a",
@@ -14,6 +31,24 @@
       "writtenOn": "2025-11-21T02:02:33Z",
       "side": 1,
       "message": "I added a comment to upstream, but just to add it here:\n\nPlease add a FIXES tag. It\u0027s clear that this fixes a race condition,\nand likely should be back ported to when the race condition was\nintroduced. I think the error was introduced in [v3] wifi: mt76:\nmt7921: introduce Country Location Control support:\nhttps://patchwork.kernel.org/project/linux-wireless/patch/5ee00f581cc108b606656a9e7cdfe32e47c0b6bb.1662549232.git.deren.wu@mediatek.com/.\n\nOtherwise, LGTM.\n\nAlso, this will likely have to wait until the next branch point to merge into ChromeOS.",
+      "revId": "04cb3c98fd9407b9e600b35c2a90542b579b6d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8edaf45_b9bf9156",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-21T04:58:47Z",
+      "side": 1,
+      "message": "Given that the reproduce rate is high and this is a localized bug fix, we would like to request to merge this patch to R144.",
+      "parentUuid": "7a8673c1_dc4a2a7a",
       "revId": "04cb3c98fd9407b9e600b35c2a90542b579b6d64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
