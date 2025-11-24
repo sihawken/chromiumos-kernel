@@ -16,6 +16,24 @@
       "message": "Can this CL wait for the next \"merge window\" (go/cros-kernel-merge-control)?",
       "revId": "98aafdadc2d6696002b16fc135d90a71c1904580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f75dda4_06d5fa56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2025-11-24T11:01:57Z",
+      "side": 1,
+      "message": "IIUC, the next branch based on https://chromiumdash.appspot.com/schedule is December 1st, for R144.\n\nThis CL chain is needed for Padme project factory process. Merging on December 1st won\u0027t delay the schedule, but Huaqin will have less time to ensure that everything is working. I\u0027d prefer merging this earlier, but I don\u0027t have extremely good business justification to bypass the window.\n\n@huangyouwen5@huaqin.corp-partner.google.com for visibility.",
+      "parentUuid": "f3bbe393_3d9a72e4",
+      "revId": "98aafdadc2d6696002b16fc135d90a71c1904580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
