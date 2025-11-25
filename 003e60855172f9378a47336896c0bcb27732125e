@@ -16,6 +16,24 @@
       "message": "Can this CL wait for the next \"merge window\" (go/cros-kernel-merge-control)?",
       "revId": "003e60855172f9378a47336896c0bcb27732125e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e62a6d3_ba01c57c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438826
+      },
+      "writtenOn": "2025-11-25T02:03:19Z",
+      "side": 1,
+      "message": "Hi Tzung, \nsince we need this CL to fix the screen flickering issue, this solution must be included in the OS version for this shipment. We will use R142 for shipping (stabilize-16433.43.B-chromeos-5.15). So we hope we can merge it ASAP. \nThank you!",
+      "parentUuid": "9e43aa86_cbc0bf31",
+      "revId": "003e60855172f9378a47336896c0bcb27732125e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
