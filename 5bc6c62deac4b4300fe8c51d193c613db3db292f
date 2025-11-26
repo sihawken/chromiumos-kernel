@@ -16,6 +16,24 @@
       "message": "ToT was landed, this is a pick up to R143",
       "revId": "5bc6c62deac4b4300fe8c51d193c613db3db292f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37f2e450_abf40e15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-11-26T07:23:56Z",
+      "side": 1,
+      "message": "Was the merge approved by the Release Team?",
+      "parentUuid": "2781c603_40627bbb",
+      "revId": "5bc6c62deac4b4300fe8c51d193c613db3db292f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
