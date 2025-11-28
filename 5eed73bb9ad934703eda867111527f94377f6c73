@@ -16,6 +16,24 @@
       "message": "Just FYI, it would be easier to review if various different changes were split out as separate CLs. Like macro name changes could be separate CLs, then adding or removing function parameters more CLs, and final code movement and refactoring as separate CLs.\n\nTake this series (https://lore.kernel.org/all/20251012192330.6903-1-jernej.skrabec@gmail.com/) that I recently reviewed for example, the refactoring is split into many small patches, making each one easy to understand, and not requiring a lot of mental space to track changes throughout the patch.",
       "revId": "5eed73bb9ad934703eda867111527f94377f6c73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1de12b1_e0f479d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-11-28T06:27:30Z",
+      "side": 1,
+      "message": "The reason why I didn\u0027t split them:\n1. The first version of DRM series for MT8196 is not upstream yet, and some files in this patch are not existed. So even if I split them here, the first upstream version won\u0027t be separated.\n2. It\u0027s easy to pick only one patch for testing.\n\nBut anyway, I know it\u0027s not easy to be reviewed like this, so I\u0027ll split them and push again.\nThanks for your advice. :)",
+      "parentUuid": "93205d76_2559c86f",
+      "revId": "5eed73bb9ad934703eda867111527f94377f6c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
