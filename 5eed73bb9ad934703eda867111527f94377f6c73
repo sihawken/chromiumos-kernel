@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93205d76_2559c86f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-11-28T04:58:16Z",
+      "side": 1,
+      "message": "Just FYI, it would be easier to review if various different changes were split out as separate CLs. Like macro name changes could be separate CLs, then adding or removing function parameters more CLs, and final code movement and refactoring as separate CLs.\n\nTake this series (https://lore.kernel.org/all/20251012192330.6903-1-jernej.skrabec@gmail.com/) that I recently reviewed for example, the refactoring is split into many small patches, making each one easy to understand, and not requiring a lot of mental space to track changes throughout the patch.",
+      "revId": "5eed73bb9ad934703eda867111527f94377f6c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
