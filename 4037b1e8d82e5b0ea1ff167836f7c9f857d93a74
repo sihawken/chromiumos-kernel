@@ -16,6 +16,24 @@
       "message": "Should this been cherry picked into factory-keeby-14162-chromeos-5.4 branch? ",
       "revId": "4037b1e8d82e5b0ea1ff167836f7c9f857d93a74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f13bea8_a6ecd8c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1189324
+      },
+      "writtenOn": "2025-12-01T06:29:32Z",
+      "side": 1,
+      "message": "Yes. To fix SuspendStress fail \nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3258471",
+      "parentUuid": "3920b201_f00a02fc",
+      "revId": "4037b1e8d82e5b0ea1ff167836f7c9f857d93a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
