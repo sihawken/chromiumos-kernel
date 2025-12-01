@@ -52,6 +52,23 @@
       "parentUuid": "37f2e450_abf40e15",
       "revId": "5bc6c62deac4b4300fe8c51d193c613db3db292f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5390c345_d568d89d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4272067
+      },
+      "writtenOn": "2025-12-01T07:41:38Z",
+      "side": 1,
+      "message": "The merge request was approved at https://partnerissuetracker.corp.google.com/issues/463200831#comment12",
+      "revId": "5bc6c62deac4b4300fe8c51d193c613db3db292f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
