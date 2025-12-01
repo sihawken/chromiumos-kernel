@@ -73,6 +73,20 @@ void mtk_dither_clk_disable(struct device *dev)
 	clk_disable_unprepare(dither->clk);
 }
 
+void mtk_dither_engine_disable(void __iomem *regs, struct cmdq_client_reg *cmdq_reg,
+			       struct cmdq_pkt *cmdq_pkt)
+{
+
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(5));
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(6));
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(7));
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(12));
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(13));
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(14));
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(15));
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(16));
+}
+
 void mtk_dither_set_common(void __iomem *regs, struct cmdq_client_reg *cmdq_reg,
 			   unsigned int max_bits,
 			   unsigned int bpc, unsigned int cfg,
@@ -205,6 +219,14 @@ void mtk_dither_crc_detach(struct device *dev)
 	struct mtk_disp_dither *priv = dev_get_drvdata(dev);
 
 	mtk_crtc_destroy_crc_cmdq(&priv->crc);
+}
+
+void mtk_dither_is_crc_opened(struct device *dev, bool opened)
+{
+	struct mtk_disp_dither *priv = dev_get_drvdata(dev);
+
+	if (priv->crc.cnt && opened)
+		mtk_dither_engine_disable(priv->regs, &priv->cmdq_reg, NULL);
 }
 
 void mtk_dither_set(struct device *dev, unsigned int bpc,
