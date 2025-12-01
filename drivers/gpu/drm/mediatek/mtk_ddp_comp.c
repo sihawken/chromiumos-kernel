@@ -303,6 +303,7 @@ static const struct mtk_ddp_comp_funcs ddp_dither = {
 	.crc_reset = mtk_dither_crc_reset,
 	.crc_attach = mtk_dither_crc_attach,
 	.crc_detach = mtk_dither_crc_detach,
+	.crc_opened = mtk_dither_is_crc_opened,
 };
 
 static const struct mtk_ddp_comp_funcs ddp_dpi = {

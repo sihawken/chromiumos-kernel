@@ -1314,7 +1314,8 @@ static int mtk_crtc_verify_crc_source(struct drm_crtc *crtc, const char *src,
 			  __func__, drm_crtc_index(crtc), src);
 		return -EINVAL;
 	}
-
+	if (comp->funcs->crc_opened)
+		comp->funcs->crc_opened(comp->dev, mtk_crtc->base.crc.opened);
 	*cnt = comp->funcs->crc_cnt(comp->dev);
 
 	return 0;
