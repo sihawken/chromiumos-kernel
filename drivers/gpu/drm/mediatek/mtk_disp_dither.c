@@ -78,7 +78,6 @@ void mtk_dither_set_common(void __iomem *regs, struct cmdq_client_reg *cmdq_reg,
 			   unsigned int bpc, unsigned int cfg,
 			   unsigned int dither_en, struct cmdq_pkt *cmdq_pkt)
 {
-
 	/* Dithering function is not enabled
 	 * when bpc is 0 or bpc is greater than or equal to max_bits
 	 */
@@ -116,6 +115,23 @@ void mtk_dither_set_common(void __iomem *regs, struct cmdq_client_reg *cmdq_reg,
 	}
 }
 
+
+void mtk_dither_set_default(void __iomem *regs, struct cmdq_client_reg *cmdq_reg,
+			   unsigned int max_bits,
+			   unsigned int bpc, unsigned int cfg,
+			   unsigned int dither_en, struct cmdq_pkt *cmdq_pkt)
+{
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(5));
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(6));
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(7));
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(12));
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(13));
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(14));
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(15));
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(16));
+	mtk_ddp_write(cmdq_pkt, 0x2, cmdq_reg, regs, DISP_REG_DITHER_CFG);
+}
+
 void mtk_dither_config(struct device *dev, unsigned int w,
 		       unsigned int h, unsigned int vrefresh,
 		       unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
@@ -129,7 +145,9 @@ void mtk_dither_config(struct device *dev, unsigned int w,
 	mtk_ddp_write(cmdq_pkt, w << 16 | h, &dither->cmdq_reg, dither->regs, DISP_REG_DITHER_SIZE);
 	mtk_ddp_write(cmdq_pkt, DITHER_RELAY_MODE, &dither->cmdq_reg, dither->regs,
 		      DISP_REG_DITHER_CFG);
-	mtk_dither_set_common(dither->regs, &dither->cmdq_reg, max_bits, bpc, DISP_REG_DITHER_CFG,
+	pr_err("before mtk_crtc_crc_opended %s %d %d",__func__,__LINE__,dither->crc.crc_opened);
+	mtk_dither_set_common(dither->regs, &dither->cmdq_reg, max_bits,
+			      bpc, DISP_REG_DITHER_CFG,
 			      DITHER_ENGINE_EN, cmdq_pkt);
 }
 
@@ -205,6 +223,19 @@ void mtk_dither_crc_detach(struct device *dev)
 	struct mtk_disp_dither *priv = dev_get_drvdata(dev);
 
 	mtk_crtc_destroy_crc_cmdq(&priv->crc);
+}
+
+void mtk_dither_is_crc_opened(struct device *dev, bool opened)
+{
+	struct mtk_disp_dither *dither = dev_get_drvdata(dev);
+
+	if (dither->crc.cnt) {
+		mtk_dither_set_default(dither->regs, &dither->cmdq_reg, 10,
+			      10, DISP_REG_DITHER_CFG,
+			      DITHER_ENGINE_EN, NULL);
+	}
+
+	dither->crc.crc_opened = opened;
 }
 
 void mtk_dither_set(struct device *dev, unsigned int bpc,
