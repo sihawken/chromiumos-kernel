@@ -371,19 +371,21 @@ static int mtk_dp_phy_probe(struct platform_device *pdev)
 		return dev_err_probe(dev, -EINVAL,
 				     "No data passed, requires mtk_edp_phy_data\n");
 
-	dp_phy = devm_kzalloc(dev, sizeof(*dp_phy), GFP_KERNEL);
 	if (!dp_phy)
 		return -ENOMEM;
+
+	dp_phy = devm_kzalloc(dev, sizeof(*dp_phy), GFP_KERNEL);
+	phy = devm_phy_create(dev, NULL, &mtk_dp_phy_dev_ops);
+
+	if (IS_ERR(phy))
+		return dev_err_probe(dev, PTR_ERR(phy),
+				     "Failed to create DP PHY\n");
 
 	if (!regs->phy_regs)
 		return dev_err_probe(dev, -EINVAL, "phy_regs is NULL");
 
 	dp_phy->regs = regs->phy_regs;
 	mtk_dp_phy_initialize_priv_data(dp_phy, regs);
-	phy = devm_phy_create(dev, NULL, &mtk_dp_phy_dev_ops);
-	if (IS_ERR(phy))
-		return dev_err_probe(dev, PTR_ERR(phy),
-				     "Failed to create DP PHY\n");
 
 	phy_set_drvdata(phy, dp_phy);
 	if (!dev->of_node)
