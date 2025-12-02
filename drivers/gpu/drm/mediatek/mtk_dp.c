@@ -1431,7 +1431,7 @@ static void mtk_dp_get_calibration_data(struct mtk_dp *mtk_dp)
 	u32 *cal_data = mtk_dp->cal_data;
 	u32 *buf;
 	int i;
-	size_t len;
+	size_t len = 0;
 
 	cell = nvmem_cell_get(dev, "dp_calibration_data");
 	if (IS_ERR(cell)) {
@@ -1913,6 +1913,7 @@ static int mtk_dp_train_cr(struct mtk_dp *mtk_dp, u8 target_lane_count)
 	u8 prev_lane_adjust = 0xff;
 	int train_retries = 0;
 	int voltage_retries = 0;
+	int ret = 0;
 
 	mtk_dp_pattern(mtk_dp, true);
 
@@ -1924,8 +1925,13 @@ static int mtk_dp_train_cr(struct mtk_dp *mtk_dp, u8 target_lane_count)
 			return -ENODEV;
 		}
 
-		drm_dp_dpcd_read(&mtk_dp->aux, DP_ADJUST_REQUEST_LANE0_1,
-				 lane_adjust, sizeof(lane_adjust));
+		ret = drm_dp_dpcd_read(&mtk_dp->aux, DP_ADJUST_REQUEST_LANE0_1,
+				       lane_adjust, sizeof(lane_adjust));
+		if (ret < 0) {
+			dev_err(mtk_dp->dev, "Failed to read DP_ADJUST_REQUEST_LANE0_1: %d\n", ret);
+			return ret;
+		}
+
 		mtk_dp_train_update_swing_pre(mtk_dp, target_lane_count,
 					      lane_adjust);
 
@@ -1982,6 +1988,7 @@ static int mtk_dp_train_eq(struct mtk_dp *mtk_dp, u8 target_lane_count)
 	u8 lane_adjust[2] = {};
 	u8 link_status[DP_LINK_STATUS_SIZE] = {};
 	int train_retries = 0;
+	int ret = 0;
 
 	mtk_dp_pattern(mtk_dp, false);
 
@@ -1992,8 +1999,13 @@ static int mtk_dp_train_eq(struct mtk_dp *mtk_dp, u8 target_lane_count)
 			return -ENODEV;
 		}
 
-		drm_dp_dpcd_read(&mtk_dp->aux, DP_ADJUST_REQUEST_LANE0_1,
-				 lane_adjust, sizeof(lane_adjust));
+		ret = drm_dp_dpcd_read(&mtk_dp->aux, DP_ADJUST_REQUEST_LANE0_1,
+				       lane_adjust, sizeof(lane_adjust));
+		if (ret < 0) {
+			dev_err(mtk_dp->dev, "Failed to read DP_ADJUST_REQUEST_LANE0_1: %d\n", ret);
+			return ret;
+		}
+
 		mtk_dp_train_update_swing_pre(mtk_dp, target_lane_count,
 					      lane_adjust);
 
