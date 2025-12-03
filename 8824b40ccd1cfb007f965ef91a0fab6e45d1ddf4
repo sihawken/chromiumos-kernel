@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f79f0ec7_d24455e1",
+        "filename": "drivers/phy/mediatek/phy-mtk-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-12-03T10:10:29Z",
+      "side": 1,
+      "message": "Can we move this after the null pointer check for dp_phy?",
+      "revId": "8824b40ccd1cfb007f965ef91a0fab6e45d1ddf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
