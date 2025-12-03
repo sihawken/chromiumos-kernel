@@ -16,6 +16,29 @@
       "message": "Should we take this chance and define this as MACRO?",
       "revId": "7bd4cbb47569a8b5c81c698c3d56bcee983341b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b34550e_277061a3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-03T11:32:45Z",
+      "side": 1,
+      "message": "I don\u0027t understand why it\u0027s better to get all the resources before checking the error.",
+      "range": {
+        "startLine": 1582,
+        "startChar": 1,
+        "endLine": 1585,
+        "endChar": 0
+      },
+      "revId": "7bd4cbb47569a8b5c81c698c3d56bcee983341b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
