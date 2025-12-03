@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72f295d0_9b766bb0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-03T11:39:35Z",
+      "side": 1,
+      "message": "I don\u0027t see anything \"added\" here. They are just moved, right?",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 7
+      },
+      "revId": "8824b40ccd1cfb007f965ef91a0fab6e45d1ddf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f79f0ec7_d24455e1",
         "filename": "drivers/phy/mediatek/phy-mtk-edp.c",
         "patchSetId": 2
