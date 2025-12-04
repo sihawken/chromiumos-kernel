@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8938c708_5798b485",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 4166996
+      },
+      "writtenOn": "2025-12-04T03:31:51Z",
+      "side": 1,
+      "message": "Yes, they are juust moved",
+      "parentUuid": "72f295d0_9b766bb0",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 7
+      },
+      "revId": "8824b40ccd1cfb007f965ef91a0fab6e45d1ddf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f79f0ec7_d24455e1",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-12-03T10:10:29Z",
       "side": 1,
       "message": "Can we move this after the null pointer check for dp_phy?",
+      "revId": "8824b40ccd1cfb007f965ef91a0fab6e45d1ddf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48e620f_5748cc75",
+        "filename": "drivers/phy/mediatek/phy-mtk-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 4166996
+      },
+      "writtenOn": "2025-12-04T03:31:51Z",
+      "side": 1,
+      "message": "Yes. Moved after the null pointer check for dp_phy",
+      "parentUuid": "f79f0ec7_d24455e1",
       "revId": "8824b40ccd1cfb007f965ef91a0fab6e45d1ddf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
