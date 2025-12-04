@@ -16,6 +16,24 @@
       "message": "Can you add b:464366811 to the `BUG\u003d` field, so we can link this patch to the original UPSTREAM-TASK?",
       "revId": "dc9d95626a757312b2153ed3d3f87dd8a0dea6c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02df1347_75156620",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3727750
+      },
+      "writtenOn": "2025-12-04T06:03:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31ea9d06_a65e5b99",
+      "revId": "dc9d95626a757312b2153ed3d3f87dd8a0dea6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
