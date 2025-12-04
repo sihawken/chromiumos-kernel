@@ -814,8 +814,47 @@ int drm_sched_job_add_implicit_dependencies(struct drm_sched_job *job,
 					    struct drm_gem_object *obj,
 					    bool write)
 {
+<<<<<<< HEAD   (16b663aa3651b718d2b1ba613ad86d3b9257fbe5 CHROMIUM: Merge tag 'v6.1.157' into chromeos-6.1)
 	return drm_sched_job_add_resv_dependencies(job, obj->resv,
 						   dma_resv_usage_rw(write));
+||||||| BASE   (8e6e2188d949ddc4d8f613fd115ac7177f7e3b2b Linux 6.1.157)
+	struct dma_resv_iter cursor;
+	struct dma_fence *fence;
+	int ret;
+
+	dma_resv_assert_held(obj->resv);
+
+	dma_resv_for_each_fence(&cursor, obj->resv, dma_resv_usage_rw(write),
+				fence) {
+		/* Make sure to grab an additional ref on the added fence */
+		dma_fence_get(fence);
+		ret = drm_sched_job_add_dependency(job, fence);
+		if (ret) {
+			dma_fence_put(fence);
+			return ret;
+		}
+	}
+	return 0;
+=======
+	struct dma_resv_iter cursor;
+	struct dma_fence *fence;
+	int ret;
+
+	dma_resv_assert_held(obj->resv);
+
+	dma_resv_for_each_fence(&cursor, obj->resv, dma_resv_usage_rw(write),
+				fence) {
+		/*
+		 * As drm_sched_job_add_dependency always consumes the fence
+		 * reference (even when it fails), and dma_resv_for_each_fence
+		 * is not obtaining one, we need to grab one before calling.
+		 */
+		ret = drm_sched_job_add_dependency(job, dma_fence_get(fence));
+		if (ret)
+			return ret;
+	}
+	return 0;
+>>>>>>> BRANCH (f6e38ae624cf7eb96fb444a8ca2d07caa8d9c8fe Linux 6.1.158)
 }
 EXPORT_SYMBOL(drm_sched_job_add_implicit_dependencies);
 

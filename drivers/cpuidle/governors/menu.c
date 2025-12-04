@@ -256,8 +256,32 @@ again:
 	 *
 	 * This can deal with workloads that have long pauses interspersed
 	 * with sporadic activity with a bunch of short pauses.
+	 *
+	 * However, if the number of remaining samples is too small to exclude
+	 * any more outliers, allow the deepest available idle state to be
+	 * selected because there are systems where the time spent by CPUs in
+	 * deep idle states is correlated to the maximum frequency the CPUs
+	 * can get to.  On those systems, shallow idle states should be avoided
+	 * unless there is a clear indication that the given CPU is most likley
+	 * going to be woken up shortly.
 	 */
+<<<<<<< HEAD   (16b663aa3651b718d2b1ba613ad86d3b9257fbe5 CHROMIUM: Merge tag 'v6.1.157' into chromeos-6.1)
 	if ((divisor * 4) <= INTERVALS * 3)
+||||||| BASE   (8e6e2188d949ddc4d8f613fd115ac7177f7e3b2b Linux 6.1.157)
+	if (divisor * 4 <= INTERVALS * 3) {
+		/*
+		 * If there are sufficiently many data points still under
+		 * consideration after the outliers have been eliminated,
+		 * returning without a prediction would be a mistake because it
+		 * is likely that the next interval will not exceed the current
+		 * maximum, so return the latter in that case.
+		 */
+		if (divisor >= INTERVALS / 2)
+			return max;
+
+=======
+	if (divisor * 4 <= INTERVALS * 3)
+>>>>>>> BRANCH (f6e38ae624cf7eb96fb444a8ca2d07caa8d9c8fe Linux 6.1.158)
 		return UINT_MAX;
 
 	thresh = max - 1;

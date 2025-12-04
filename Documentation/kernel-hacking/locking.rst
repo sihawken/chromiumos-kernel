@@ -1005,7 +1005,12 @@ do::
 Another common problem is deleting timers which restart themselves (by
 calling add_timer() at the end of their timer function).
 Because this is a fairly common case which is prone to races, you should
+<<<<<<< HEAD   (16b663aa3651b718d2b1ba613ad86d3b9257fbe5 CHROMIUM: Merge tag 'v6.1.157' into chromeos-6.1)
 use timer_delete_sync() (``include/linux/timer.h``) to handle this case.
+||||||| BASE   (8e6e2188d949ddc4d8f613fd115ac7177f7e3b2b Linux 6.1.157)
+=======
+use timer_delete_sync() (``include/linux/timer.h``) to
+>>>>>>> BRANCH (f6e38ae624cf7eb96fb444a8ca2d07caa8d9c8fe Linux 6.1.158)
 
 Before freeing a timer, timer_shutdown() or timer_shutdown_sync() should be
 called which will keep it from being rearmed. Any subsequent attempt to
