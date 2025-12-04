@@ -2041,13 +2041,7 @@ int ath11k_core_start_device(struct ath11k_base *ab)
 
 	mutex_lock(&ab->core_lock);
 
-	ath11k_hal_srng_deinit(ab);
-
-	ret = ath11k_hal_srng_init(ab);
-	if (ret) {
-		ath11k_err(ab, "failed to init srng: %d\n", ret);
-		goto err_unlock;
-	}
+	ath11k_hal_srng_clear(ab);
 
 	clear_bit(ATH11K_FLAG_CRASH_FLUSH, &ab->dev_flags);
 
