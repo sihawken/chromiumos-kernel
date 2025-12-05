@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "565102e4_61d5eecb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2025-12-05T21:30:34Z",
+      "side": 1,
+      "message": "I confirm that this revert is mostly harmless, and will just disable stylus battery reporting.\n\nMy intention is to provide a replacement patch prior to the next kernel branchpoint to restore the functionality.",
+      "revId": "92487c64f21679941c3d7f15505aa6f46a70b40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
