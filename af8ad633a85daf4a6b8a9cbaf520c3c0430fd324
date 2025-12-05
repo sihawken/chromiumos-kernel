@@ -16,6 +16,23 @@
       "message": "hrtimer change looks good.",
       "revId": "af8ad633a85daf4a6b8a9cbaf520c3c0430fd324",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df48040_b93c6ec3",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_scp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-12-05T14:39:56Z",
+      "side": 1,
+      "message": "Just an idea for a future cleanup: Did git detect that the file in our tree is under commmon/ and apply changes to this file automatically or it had to be done by hand?\n\nIf the latter, maybe it would make sense to move the common files back to vcodec/ to make future merges easier?",
+      "revId": "af8ad633a85daf4a6b8a9cbaf520c3c0430fd324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
