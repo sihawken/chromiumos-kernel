@@ -16,6 +16,24 @@
       "message": "Looks like this one breaks build of drivers/gpu/arm (used by ARM targets), e.g.\n\n```\n/mnt/host/source/src/third_party/kernel/v6.1/drivers/gpu/arm/mali/mali_malisw.h:54:9: error: \n      \u0027MAX\u0027 macro redefined [-Werror,-Wmacro-redefined]\n   54 | #define MAX(x, y) ((x) \u003c (y) ? (y) : (x))\n      |         ^\n/mnt/host/source/src/third_party/kernel/v6.1/include/linux/minmax.h:315:9: note: \n      previous definition is here\n  315 | #define MAX(a, b) __cmp(max, a, b)\n      |         ^\n```",
       "revId": "8c37659201240de1f92f7e9528c610599c33df36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c521fe0f_c29f139e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-12-08T02:09:07Z",
+      "side": 1,
+      "message": "Fixed, pushed, and now re-running the CQ dry run.",
+      "parentUuid": "550b459f_d1c6a31a",
+      "revId": "8c37659201240de1f92f7e9528c610599c33df36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
