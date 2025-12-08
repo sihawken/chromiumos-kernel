@@ -1,0 +1,65 @@
+name: 'mirror'
+on:
+  push:
+    branches:
+        - __mirror
+  schedule:
+    # Run everyday at 3 AM UTC
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-24.04
+    name: mirror
+    steps:
+      - name: Maximize build space
+        uses: AdityaGarg8/maximize-build-space@master
+        with:
+          remove-android: 'true'
+          remove-dotnet: 'true'
+          remove-haskell: 'true'
+          remove-codeql: 'true'
+          remove-large-packages: 'true'
+          remove-cached-tools: 'true'
+          remove-swapfile: 'true'
+          remove-docker-images: 'false'
+      - name: Prune and Rebuild Action Image
+        run: |
+          # 1. CAPTURE: Get the exact image name(s) the runner prepared
+          TARGET_IMAGES=$(sudo docker images --format "{{.Repository}}:{{.Tag}}" | grep -v "<none>")
+          echo "Target images to restore: $TARGET_IMAGES"
+
+          # 2. PURGE: Delete everything to free space
+          sudo docker system prune --all --force
+
+          # 3. LOCATE: Find the Action's source code on the runner
+          # We search for the directory containing the mirror action's Dockerfile
+          ACTION_DIR=$(find /home/runner/work/_actions -name "Dockerfile" | grep "github-mirror-action" | head -n 1 | xargs dirname)
+          
+          if [ -z "$ACTION_DIR" ]; then
+            echo "Error: Could not find action source code to rebuild!"
+            exit 1
+          fi
+
+          echo "Rebuilding image from $ACTION_DIR..."
+          
+          # 4. REBUILD & RESTORE: Build the image correctly and tag it with the captured name(s)
+          # We build it once (temporarily named 'restored-action')
+          cd "$ACTION_DIR"
+          sudo docker build -t restored-action .
+
+          # Apply the captured hash tags to this new working image
+          for IMAGE in $TARGET_IMAGES; do
+             sudo docker tag restored-action "$IMAGE"
+             echo "Restored $IMAGE"
+          done
+      - name: mirror
+        id: mirror
+        uses: sihawken/github-mirror-action@main
+        with:
+          origin: 'https://chromium.googlesource.com/chromiumos/third_party/kernel'
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
