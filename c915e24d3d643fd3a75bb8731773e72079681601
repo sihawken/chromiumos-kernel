@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c548c74f_f203fe09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-08T10:05:33Z",
+      "side": 1,
+      "message": "Per offline discussion, we decided not to merge this into M143 branch because it\u0027s pretty hard to reproduce the issue. Remove the kernel owners reviewers for this.",
+      "revId": "c915e24d3d643fd3a75bb8731773e72079681601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
